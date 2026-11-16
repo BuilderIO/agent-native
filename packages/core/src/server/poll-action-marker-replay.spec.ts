@@ -27,6 +27,7 @@ function makeDb(
     resourceType?: string;
     resourceId?: string;
     orgId?: string;
+    resourceOrgId?: string;
   }>,
 ) {
   const persisted: Array<{ id: string; key: string; owner: string }> = [];
@@ -70,6 +71,9 @@ function makeDb(
                     actionName: m.action,
                     owner: m.session,
                     ...(m.orgId ? { orgId: m.orgId } : {}),
+                    ...(m.resourceOrgId
+                      ? { resourceOrgId: m.resourceOrgId }
+                      : {}),
                     ...(m.resourceType
                       ? {
                           resourceType: m.resourceType,
@@ -157,6 +161,7 @@ describe("action marker replay on cold start", () => {
         orgId: "org-a",
         ts: NOW - 5_000,
         action: "update-ticket",
+        resourceOrgId: "org-a",
         resourceType: "restricted-ticket-repro",
         resourceId: "ticket-1",
       },
@@ -165,6 +170,7 @@ describe("action marker replay on cold start", () => {
         orgId: "org-a",
         ts: NOW - 4_000,
         action: "update-ticket",
+        resourceOrgId: "org-a",
         resourceType: "restricted-ticket-repro",
         resourceId: "ticket-2",
       },
@@ -201,6 +207,7 @@ describe("action marker replay on cold start", () => {
         session: "writer@x.com",
         ts: NOW - 5_000,
         action: "update-ticket",
+        resourceOrgId: "org-a",
         resourceType: "late-policy-repro",
         resourceId: "ticket-1",
       },
@@ -233,6 +240,7 @@ describe("action marker replay on cold start", () => {
         session: "writer@x.com",
         ts: NOW - 5_000,
         action: "update-ticket",
+        resourceOrgId: "org-a",
         resourceType: "pipe-ticket",
         resourceId: "group|row",
       },
@@ -240,6 +248,7 @@ describe("action marker replay on cold start", () => {
         session: "writer@x.com",
         ts: NOW - 4_000,
         action: "update-ticket",
+        resourceOrgId: "org-a",
         resourceType: "pipe-ticket|group",
         resourceId: "row",
       },
@@ -289,6 +298,7 @@ describe("action marker replay on cold start", () => {
         session: "writer@x.com",
         ts: NOW - 5_000,
         action: "update-ticket",
+        resourceOrgId: "org-a",
         resourceType: "invalid-ticket-repro",
         resourceId: "ticket-1",
       },
@@ -318,6 +328,7 @@ describe("action marker replay on cold start", () => {
         session: "writer@x.com",
         ts: NOW - 5_000,
         action: "update-ticket",
+        resourceOrgId: "org-a",
         resourceType: "late-share-repro",
         resourceId: "ticket-1",
       },
@@ -358,24 +369,20 @@ describe("action marker replay on cold start", () => {
       });
       const shares = createSharesTable("replay_doc_shares");
       const sharedDb = drizzle(pg.db);
-      await sharedDb
-        .insert(docs)
-        .values({
-          id: "doc-1",
-          ownerEmail: "writer@x.com",
-          visibility: "private",
-        });
-      await sharedDb
-        .insert(shares)
-        .values({
-          id: "grant-1",
-          resourceId: "doc-1",
-          principalType: "user",
-          principalId: "reader@x.com",
-          role: "viewer",
-          createdBy: "writer@x.com",
-          createdAt: "2026-01-01",
-        });
+      await sharedDb.insert(docs).values({
+        id: "doc-1",
+        ownerEmail: "writer@x.com",
+        visibility: "private",
+      });
+      await sharedDb.insert(shares).values({
+        id: "grant-1",
+        resourceId: "doc-1",
+        principalType: "user",
+        principalId: "reader@x.com",
+        role: "viewer",
+        createdBy: "writer@x.com",
+        createdAt: "2026-01-01",
+      });
       registerShareableResource({
         type: "share-fallback-repro",
         resourceTable: docs,

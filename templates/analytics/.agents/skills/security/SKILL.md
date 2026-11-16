@@ -38,7 +38,9 @@ Choose a table's access model when designing its data:
 Do not make a team-wide catalog private by adding a per-user owner filter. For
 an organization-owned catalog, `org_id` without `owner_email` is valid: scoped
 database tools expose only the active organization's rows, while app actions
-still need their own org filter and authorization. For resources users can
+still need their own org filter and authorization. For realtime delivery of
+these non-shareable rows, use their normal read policy and bind the event to the
+changed row's org as described in `real-time-sync`. For resources users can
 share, use these helpers:
 
 - Add `accessFilter(table, sharesTable)` to list and read-many queries.

@@ -33,6 +33,7 @@ import { REALTIME_REGISTRATION_SETTING_KEY } from "../realtime-registration-key.
 import { getSettingsEmitter } from "../settings/store.js";
 import { getShareableResource } from "../sharing/registry.js";
 import { getHttpRequestTelemetryId } from "./http-response-telemetry.js";
+import { runWithIsolatedRequestContext } from "./request-context.js";
 import {
   pruneSyncEvents,
   SYNC_EVENTS_PRUNE_STATE_TABLE,
@@ -50,6 +51,7 @@ export interface ChangeEvent {
   orgId?: string;
   resourceType?: string;
   resourceId?: string;
+  resourceOrgId?: string;
   visibility?: "public";
   [k: string]: unknown;
 }
@@ -501,7 +503,10 @@ function getChangeDeliveryResolver(
  * registerChangeDeliveryAccess("ticket", (id, viewer) => canReadTicket(id, viewer));
  * ```
  * `canReadTicket()` is the app's existing normal read authorization, not a
- * check of the event actor or an organization ID alone.
+ * check of the event actor or an organization ID alone. Each event must carry
+ * `resourceOrgId` from the changed resource; events missing it or read in a
+ * different viewer org are hidden. The resolver runs in an isolated viewer
+ * request context, not the writer's context.
  *
  * The resolver must implement the exact normal read policy for the supplied
  * resource ID and authenticated user, including membership, the row's org,
@@ -984,7 +989,10 @@ export class AppSyncState {
         try {
           const resolver = getChangeDeliveryResolver(resourceType);
           const access = resolver
-            ? await resolver(resourceId, { userEmail, orgId })
+            ? await runWithIsolatedRequestContext(
+                { userEmail, ...(orgId ? { orgId } : {}) },
+                () => resolver(resourceId, { userEmail, orgId }),
+              )
             : await this.resolveAccessFn(resourceType, resourceId, {
                 userEmail,
                 orgId,
@@ -1044,7 +1052,12 @@ export class AppSyncState {
   canSeeChangeForUser(
     event: Pick<
       ChangeEvent,
-      "owner" | "orgId" | "resourceType" | "resourceId" | "visibility"
+      | "owner"
+      | "orgId"
+      | "resourceType"
+      | "resourceId"
+      | "resourceOrgId"
+      | "visibility"
     >,
     userEmail: string,
     orgId: string | undefined,
@@ -1077,7 +1090,12 @@ export class AppSyncState {
   async resolveChangeVisibilityForUser(
     event: Pick<
       ChangeEvent,
-      "owner" | "orgId" | "resourceType" | "resourceId" | "visibility"
+      | "owner"
+      | "orgId"
+      | "resourceType"
+      | "resourceId"
+      | "resourceOrgId"
+      | "visibility"
     >,
     userEmail: string,
     orgId: string | undefined,
@@ -1102,7 +1120,12 @@ export class AppSyncState {
   getChangeVisibilityForUser(
     event: Pick<
       ChangeEvent,
-      "owner" | "orgId" | "resourceType" | "resourceId" | "visibility"
+      | "owner"
+      | "orgId"
+      | "resourceType"
+      | "resourceId"
+      | "resourceOrgId"
+      | "visibility"
     >,
     userEmail: string,
     orgId: string | undefined,
@@ -1111,7 +1134,15 @@ export class AppSyncState {
     const customPolicy = event.resourceType
       ? getChangeDeliveryResolver(event.resourceType)
       : undefined;
-    if (customPolicy && !normalizedUserEmail) return "hidden";
+    if (
+      customPolicy &&
+      (!normalizedUserEmail ||
+        typeof event.resourceOrgId !== "string" ||
+        !event.resourceOrgId.trim() ||
+        !orgId ||
+        event.resourceOrgId !== orgId)
+    )
+      return "hidden";
     if (
       customPolicy &&
       event.resourceType &&
@@ -1391,6 +1422,9 @@ export class AppSyncState {
             ? {
                 resourceType: target.resourceType,
                 resourceId: target.resourceId,
+                ...(target.resourceOrgId
+                  ? { resourceOrgId: target.resourceOrgId }
+                  : {}),
               }
             : {}),
         },
@@ -2232,7 +2266,12 @@ export function __resetCollabAccessCacheForTests(): void {
 export function canSeeChangeForUser(
   event: Pick<
     ChangeEvent,
-    "owner" | "orgId" | "resourceType" | "resourceId" | "visibility"
+    | "owner"
+    | "orgId"
+    | "resourceType"
+    | "resourceId"
+    | "resourceOrgId"
+    | "visibility"
   >,
   userEmail: string,
   orgId: string | undefined,
@@ -2268,7 +2307,13 @@ setActionChangeFastPath((target) => {
       ...(target.orgId ? { orgId: target.orgId } : {}),
       ...(target.requestSource ? { requestSource: target.requestSource } : {}),
       ...(target.resourceType && target.resourceId
-        ? { resourceType: target.resourceType, resourceId: target.resourceId }
+        ? {
+            resourceType: target.resourceType,
+            resourceId: target.resourceId,
+            ...(target.resourceOrgId
+              ? { resourceOrgId: target.resourceOrgId }
+              : {}),
+          }
         : {}),
     },
     target.nonce

@@ -87,6 +87,41 @@ call is keyed by a child id (Design's `designChangeResource` for
 `delete-file`); return `null` for a call that changed nothing. Do not publish a
 parallel per-template event for the same purpose.
 
+For an org-owned, non-shareable resource, register its normal read policy with
+`registerChangeDeliveryAccess(type, resolver)` from an eagerly loaded server
+plugin in every process. The resolver receives `(resourceId, { userEmail,
+orgId })` in an isolated viewer request context; check membership and the
+resource's normal row, role and assignment restrictions. Org equality alone is
+not authorization. Return false for a missing row or denial; throw if the check
+cannot be completed. Shareable types use the sharing registry instead.
+
+For this custom policy, `changeResource` must also return `resourceOrgId` from
+the actual changed row or its authorized parent, not from the viewer or an
+unchecked input. The marker preserves it through the fast path and replay;
+missing tenant or a different viewer org receives no event. This also applies to
+`recordChange` events for registered types. For example, if an action returns
+the row it actually changed, and `canReadTicket` is the same policy used by
+its normal read action:
+
+```ts
+registerChangeDeliveryAccess("ticket", (id, viewer) => canReadTicket(id, viewer));
+// On the mutating action:
+changeResource: (_input, row) => ({
+  resourceType: "ticket",
+  resourceId: row.id,
+  resourceOrgId: row.orgId,
+}),
+```
+
+Access decisions are cached for up to 30 seconds; `invalidateCollabAccessCache(type, id)` clears only the current
+process. Arrange cross-process invalidation or avoid sensitive event metadata
+when immediate revocation matters.
+
+After deletion the missing row cannot authorize recipients. Point the event at
+a surviving authorized parent, or use a safe tombstone with sufficient retained
+scope and the same read policy. Without either, do not notify other users; never
+infer their access from the writer.
+
 Do not start `subscribeSyncEvents()` or an `EventSource` in a feature to bypass
 the decision. `subscribeSyncEvents()` is a lower-level transport subscription
 used by the existing Yjs collaboration client and narrow framework plumbing.

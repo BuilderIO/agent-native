@@ -2,4 +2,4 @@
 "@agent-native/core": patch
 ---
 
-Allow non-shareable resource types to register a scoped read policy for change-event delivery.
+Allow non-shareable organization resources to register a tenant-bound read policy for change-event delivery, evaluated in the viewer's isolated request context.

@@ -200,14 +200,20 @@ export function actionChangeResource(
     const resource = entry.changeResource(params, result);
     if (!resource) return undefined;
     // Read once here, so spreading the hint runs none of the action's code.
-    const { resourceType, resourceId } = resource;
+    const { resourceType, resourceId, resourceOrgId } = resource;
     if (
       typeof resourceType === "string" &&
       resourceType &&
       typeof resourceId === "string" &&
-      resourceId
+      resourceId &&
+      (resourceOrgId === undefined ||
+        (typeof resourceOrgId === "string" && resourceOrgId.trim()))
     ) {
-      return { resourceType, resourceId };
+      return {
+        resourceType,
+        resourceId,
+        ...(resourceOrgId ? { resourceOrgId } : {}),
+      };
     }
     console.warn(
       "[action-change] changeResource returned no resourceType/resourceId; notifying only the actor",

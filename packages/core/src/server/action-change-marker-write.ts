@@ -23,6 +23,7 @@ export interface NotifyActionChangeOptions {
   /** Also notify every user who can read this resource. See `changeResource`. */
   resourceType?: string;
   resourceId?: string;
+  resourceOrgId?: string;
 }
 
 export function actionChangeTarget(
@@ -35,7 +36,13 @@ export function actionChangeTarget(
     orgId: owner ? undefined : (options.orgId ?? getRequestOrgId()),
     requestSource: options.requestSource,
     ...(options.resourceType && options.resourceId
-      ? { resourceType: options.resourceType, resourceId: options.resourceId }
+      ? {
+          resourceType: options.resourceType,
+          resourceId: options.resourceId,
+          ...(options.resourceOrgId
+            ? { resourceOrgId: options.resourceOrgId }
+            : {}),
+        }
       : {}),
   };
 }
