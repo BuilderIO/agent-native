@@ -117,10 +117,23 @@ Access decisions are cached for up to 30 seconds; `invalidateCollabAccessCache(t
 process. Arrange cross-process invalidation or avoid sensitive event metadata
 when immediate revocation matters.
 
-After deletion the missing row cannot authorize recipients. Point the event at
-a surviving authorized parent, or use a safe tombstone with sufficient retained
-scope and the same read policy. Without either, do not notify other users; never
-infer their access from the writer.
+The hosted realtime gateway does not yet support these custom policies: it does
+not convey a verified event tenant to the access check. Token minting is disabled
+when a custom policy is registered, and publishing a custom event while the
+hosted transport is configured fails instead of writing it to the gateway's
+feed. Use local SSE or polling with hosted transport disabled. Before enabling
+custom events on a channel that previously used the gateway, revoke or confirm
+expiry of its existing gateway sessions; disabling token minting cannot close
+streams already held by the gateway. Current tokens have a 15-minute absolute
+ceiling, but older tokens without one may be rotated indefinitely and need
+gateway-side revocation or a verified disconnect.
+
+After deletion the missing row cannot authorize recipients. A surviving parent
+is safe only when everyone authorized to read it was also authorized to read
+the deleted record, and all relevant narrowed queries include the parent event's
+resource type in their `resources` tags. Otherwise use a safe tombstone with
+sufficient retained scope and the deleted record's read policy. Without either,
+do not notify other users; never infer their access from the writer.
 
 Do not start `subscribeSyncEvents()` or an `EventSource` in a feature to bypass
 the decision. `subscribeSyncEvents()` is a lower-level transport subscription

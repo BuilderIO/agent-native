@@ -1,6 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { AppSyncState, type ChangeEvent } from "./poll.js";
+import {
+  AppSyncState,
+  registerChangeDeliveryAccess,
+  type ChangeEvent,
+} from "./poll.js";
 
 vi.mock("../db/ddl-guard.js", () => ({
   ensureIndexExists: vi.fn().mockResolvedValue(undefined),
@@ -45,6 +49,48 @@ describe("AppSyncState multi-app isolation", () => {
   afterEach(() => {
     vi.useRealTimers();
     delete process.env.AGENT_NATIVE_SYNC_EVENTS_ENABLE_IN_TESTS;
+  });
+
+  it("rejects custom-policy events before they can enter a hosted gateway feed", async () => {
+    registerChangeDeliveryAccess("hosted-gate-ticket", async () => true);
+    vi.stubEnv("AGENT_NATIVE_REALTIME_TRANSPORT", "hosted");
+    try {
+      const db = makeDb();
+      const state = new AppSyncState({ getDb: () => db });
+      const event = baseEvent({
+        resourceType: "hosted-gate-ticket",
+        resourceId: "same-id",
+        resourceOrgId: "org-a",
+      });
+      expect(() => state.recordChange(event)).toThrow(/not supported/);
+      const { writeActionChangeMarker } =
+        await import("./action-change-marker-write.js");
+      await expect(
+        writeActionChangeMarker({
+          actionName: "update-ticket",
+          owner: "u@example.com",
+          resourceType: "hosted-gate-ticket",
+          resourceId: "same-id",
+          resourceOrgId: "org-a",
+        }),
+      ).rejects.toThrow(/not supported/);
+      await expect(state.prepareTransactionalChange(event)).rejects.toThrow(
+        /not supported/,
+      );
+      await expect(state.persistSyncEvent(event)).rejects.toThrow(
+        /not supported/,
+      );
+      expect(state.getChangesSince(0).events).toEqual([]);
+      expect(db.execute).not.toHaveBeenCalled();
+      state.recordChange({
+        source: "action",
+        type: "change",
+        owner: "u@example.com",
+      });
+      expect(state.getChangesSince(0).events).toHaveLength(1);
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 
   it("does not leak in-memory events or versions across apps", () => {

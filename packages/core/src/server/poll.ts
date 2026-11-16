@@ -487,6 +487,25 @@ function getChangeDeliveryResolver(
   return getChangeDeliveryRegistry().get(type);
 }
 
+export function hasChangeDeliveryAccess(resourceType?: string): boolean {
+  const registry = getChangeDeliveryRegistry();
+  return resourceType === undefined
+    ? registry.size > 0
+    : registry.has(resourceType);
+}
+
+function assertHostedChangeDeliverySupported(resourceType: unknown): void {
+  if (
+    hostedRealtimeTransportEnabled() &&
+    typeof resourceType === "string" &&
+    hasChangeDeliveryAccess(resourceType)
+  ) {
+    throw new Error(
+      "Custom change delivery is not supported by the hosted realtime gateway",
+    );
+  }
+}
+
 /**
  * Register a server-only delivery policy for a non-shareable resource type.
  * Call from an eagerly loaded server plugin or bootstrap module in every process
@@ -506,7 +525,8 @@ function getChangeDeliveryResolver(
  * check of the event actor or an organization ID alone. Each event must carry
  * `resourceOrgId` from the changed resource; events missing it or read in a
  * different viewer org are hidden. The resolver runs in an isolated viewer
- * request context, not the writer's context.
+ * request context, not the writer's context. The hosted gateway cannot verify
+ * this scope: custom-policy events are rejected while its transport is enabled.
  *
  * The resolver must implement the exact normal read policy for the supplied
  * resource ID and authenticated user, including membership, the row's org,
@@ -831,8 +851,10 @@ export class AppSyncState {
     dedupeKey?: string,
     presetId?: string,
   ): Promise<void> {
+    assertHostedChangeDeliverySupported(event.resourceType);
     if (!(await this.ensureSyncEventsTable())) return;
     const safeEvent = withoutSettingsKey(event);
+    assertHostedChangeDeliverySupported(safeEvent.resourceType);
     const client = this.getDb();
     await client.execute({
       sql: `INSERT INTO sync_events (id, version, event_json, source, type, event_key, owner, org_id, resource_type, resource_id, created_at)
@@ -861,6 +883,7 @@ export class AppSyncState {
     id: string,
   ): Promise<number | null> {
     if (!(await this.ensureSyncEventsTable())) return null;
+    assertHostedChangeDeliverySupported(event.resourceType);
     const client = this.getDb();
     const args = [
       this.version + 1,
@@ -1203,6 +1226,7 @@ export class AppSyncState {
     },
     opts?: { dedupeKey?: string },
   ): void {
+    assertHostedChangeDeliverySupported(event.resourceType);
     const safeEvent = sanitizeChangeEvent(event);
     if (this.dbAssignedVersions && !syncEventsDisabled()) {
       this.recordChain = retainRequestDbPoolScope(
@@ -1232,6 +1256,7 @@ export class AppSyncState {
     key?: string;
     [k: string]: unknown;
   }): Promise<TransactionalChange> {
+    assertHostedChangeDeliverySupported(event.resourceType);
     const safeEvent = sanitizeChangeEvent(event);
     if (!(await this.ensureSyncEventsTable())) {
       throw new Error(
@@ -1243,6 +1268,7 @@ export class AppSyncState {
     return {
       persist: async (transaction) => {
         if (persisted) return persisted;
+        assertHostedChangeDeliverySupported(safeEvent.resourceType);
         let version: number;
         if (this.dbAssignedVersions) {
           const result = await transaction.execute({
