@@ -31,6 +31,7 @@ import {
 } from "../jobs/sweep-hooks.js";
 import { REALTIME_REGISTRATION_SETTING_KEY } from "../realtime-registration-key.js";
 import { getSettingsEmitter } from "../settings/store.js";
+import { getShareableResource } from "../sharing/registry.js";
 import { getHttpRequestTelemetryId } from "./http-response-telemetry.js";
 import {
   pruneSyncEvents,
@@ -328,11 +329,18 @@ function accessCacheKey(
   resourceType: string,
   resourceId: string,
 ): string {
-  return `${userEmail}|${orgId ?? ""}|${resourceType}|${resourceId}`;
+  const policy = getChangeDeliveryResolver(resourceType) ? "custom" : "sharing";
+  return JSON.stringify([
+    policy,
+    userEmail,
+    orgId ?? null,
+    resourceType,
+    resourceId,
+  ]);
 }
 
 function accessResourceKey(resourceType: string, resourceId: string): string {
-  return `${resourceType}|${resourceId}`;
+  return JSON.stringify([resourceType, resourceId]);
 }
 
 function extensionTargetKey(target: ExtensionChangeTarget): string | null {
@@ -452,6 +460,89 @@ export type ChangeReadResult = {
   /** Set when the read stopped at an event whose access check is unresolved. */
   accessPending?: boolean;
 };
+
+/** A resource's normal read policy, evaluated for one authenticated viewer. */
+export type ChangeDeliveryAccessResolver = (
+  resourceId: string,
+  ctx: { userEmail: string; orgId: string | undefined },
+) => boolean | Promise<boolean>;
+
+const CHANGE_DELIVERY_REGISTRY_KEY = "__agentNativeChangeDeliveryAccess__";
+const changeDeliveryGlobal = globalThis as typeof globalThis & {
+  [CHANGE_DELIVERY_REGISTRY_KEY]?: Map<string, ChangeDeliveryAccessResolver>;
+};
+
+function getChangeDeliveryRegistry(): Map<
+  string,
+  ChangeDeliveryAccessResolver
+> {
+  return (changeDeliveryGlobal[CHANGE_DELIVERY_REGISTRY_KEY] ??= new Map());
+}
+
+function getChangeDeliveryResolver(
+  type: string,
+): ChangeDeliveryAccessResolver | undefined {
+  return getChangeDeliveryRegistry().get(type);
+}
+
+/**
+ * Register a server-only delivery policy for a non-shareable resource type.
+ * Call from an eagerly loaded server plugin or bootstrap module in every process
+ * before poll or SSE reads. A lazy action or database import is not sufficient.
+ * Re-registering the same function is harmless. A different policy or an
+ * existing shareable type is rejected. A shareable registration added later
+ * makes delivery for the conflicting type unreadable until the conflict is removed.
+ *
+ * @example
+ * ```ts
+ * import { registerChangeDeliveryAccess } from "@agent-native/core/server/poll";
+ * import { canReadTicket } from "./ticket-access.js";
+ *
+ * registerChangeDeliveryAccess("ticket", (id, viewer) => canReadTicket(id, viewer));
+ * ```
+ * `canReadTicket()` is the app's existing normal read authorization, not a
+ * check of the event actor or an organization ID alone.
+ *
+ * The resolver must implement the exact normal read policy for the supplied
+ * resource ID and authenticated user, including membership, the row's org,
+ * roles and assignment where applicable. The supplied orgId is context, not
+ * proof of membership. Return true only for an affirmative grant, false for a
+ * denial or missing row, and throw when access cannot be determined. Other
+ * results and errors make the event unreadable. Unregistered types retain
+ * sharing's access checks. An unknown type is unreadable to non-owners unless
+ * the event is public. This does not register the type for sharing.
+ *
+ * Decisions are cached per user, org, type and ID for 30 seconds on allow and
+ * five seconds on denial or error. `invalidateCollabAccessCache(type, id)`
+ * invalidates the default state in this process only, including in-flight
+ * checks. It is not cross-process revocation. Apps needing immediate revocation
+ * must arrange invalidation in each process or avoid exposing restricted event
+ * metadata and payloads. `recordChange()` itself does not make restricted data
+ * safe to publish.
+ */
+export function registerChangeDeliveryAccess(
+  resourceType: string,
+  resolver: ChangeDeliveryAccessResolver,
+): void {
+  if (!resourceType.trim() || typeof resolver !== "function") {
+    throw new Error(
+      "A resource type and change-delivery resolver are required",
+    );
+  }
+  if (getShareableResource(resourceType)) {
+    throw new Error(
+      `Change-delivery resource type is already shareable: "${resourceType}"`,
+    );
+  }
+  const registry = getChangeDeliveryRegistry();
+  const existing = registry.get(resourceType);
+  if (existing && existing !== resolver) {
+    throw new Error(
+      `Change-delivery access is already registered for "${resourceType}"`,
+    );
+  }
+  registry.set(resourceType, resolver);
+}
 
 export type AccessResolver = (
   resourceType: string,
@@ -851,7 +942,7 @@ export class AppSyncState {
       resourceKey,
       (this.accessInvalidationEpoch.get(resourceKey) ?? 0) + 1,
     );
-    const suffix = `|${resourceKey}`;
+    const suffix = `,${JSON.stringify(resourceType)},${JSON.stringify(resourceId)}]`;
     for (const key of Array.from(this.accessCache.keys())) {
       if (key.endsWith(suffix)) this.accessCache.delete(key);
     }
@@ -891,14 +982,24 @@ export class AppSyncState {
     const check = retainRequestDbPoolScope(
       (async () => {
         try {
-          const access = await this.resolveAccessFn(resourceType, resourceId, {
-            userEmail,
-            orgId,
-          });
+          const resolver = getChangeDeliveryResolver(resourceType);
+          const access = resolver
+            ? await resolver(resourceId, { userEmail, orgId })
+            : await this.resolveAccessFn(resourceType, resourceId, {
+                userEmail,
+                orgId,
+              });
+          if (resolver && typeof access !== "boolean") {
+            throw new Error("Change-delivery resolver must return a boolean");
+          }
           if ((this.accessInvalidationEpoch.get(resourceKey) ?? 0) !== epoch) {
             return;
           }
-          this.setAccessCache(key, access != null, Date.now());
+          this.setAccessCache(
+            key,
+            resolver ? access === true : access != null && access !== false,
+            Date.now(),
+          );
         } catch {
           if ((this.accessInvalidationEpoch.get(resourceKey) ?? 0) !== epoch) {
             return;
@@ -1007,9 +1108,21 @@ export class AppSyncState {
     orgId: string | undefined,
   ): ChangeVisibility {
     const normalizedUserEmail = userEmail.trim().toLowerCase();
-    if (event.visibility === "public") return "visible";
+    const customPolicy = event.resourceType
+      ? getChangeDeliveryResolver(event.resourceType)
+      : undefined;
+    if (customPolicy && !normalizedUserEmail) return "hidden";
+    if (
+      customPolicy &&
+      event.resourceType &&
+      getShareableResource(event.resourceType)
+    ) {
+      return "unreadable";
+    }
+    if (!customPolicy && event.visibility === "public") return "visible";
     if (!event.owner && !event.orgId && !event.resourceType) return "hidden";
     if (
+      !customPolicy &&
       typeof event.owner === "string" &&
       event.owner.trim().toLowerCase() === normalizedUserEmail
     ) {
@@ -1044,7 +1157,8 @@ export class AppSyncState {
       return "pending";
     }
 
-    if (event.orgId && orgId && event.orgId === orgId) return "visible";
+    if (!customPolicy && event.orgId && orgId && event.orgId === orgId)
+      return "visible";
 
     return "hidden";
   }
