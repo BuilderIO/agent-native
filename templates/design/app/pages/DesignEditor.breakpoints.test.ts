@@ -8,143 +8,21 @@ import {
 } from "./design-editor/pending-edits";
 
 // oracle-change: removed DesignEditor source-text greps about breakpoint wiring; the behavioural breakpoint cases in this file remain
+// oracle-change: scoped-write cases were removed with breakpoint-scoped editing; base writes and legacy-edit handling stay covered
 
 const html = `<html><head></head><body><section data-agent-native-node-id="hero" class="text-sm p-4">Hello</section></body></html>`;
 
-describe("applyScopedVisualStyleEdit (§6.4 single write path)", () => {
+describe("applyScopedVisualStyleEdit base writes", () => {
   it("base scope (null bound) writes a plain inline style", () => {
     const patch = applyScopedVisualStyleEdit({
       content: html,
       target: { nodeId: "hero" },
       property: "left",
       value: "137px",
-      upperBoundPx: null,
     });
     expect(patch.result.status).toBe("applied");
     expect(patch.content).toContain("left: 137px");
     expect(patch.content).not.toContain("data-agent-native-breakpoints");
-  });
-
-  it("Tailwind-utility values become width-scoped classes", () => {
-    const patch = applyScopedVisualStyleEdit({
-      content: html,
-      target: { nodeId: "hero" },
-      property: "fontSize",
-      value: "text-lg",
-      upperBoundPx: 809,
-    });
-    expect(patch.result.status).toBe("applied");
-    expect(patch.content).toContain("max-[809px]:text-lg");
-    expect(patch.content).toContain("text-sm");
-    expect(patch.content).not.toContain("data-agent-native-breakpoints");
-  });
-
-  it("raw CSS values become managed @media rules", () => {
-    const patch = applyScopedVisualStyleEdit({
-      content: html,
-      target: { nodeId: "hero" },
-      property: "left",
-      value: "137px",
-      upperBoundPx: 809,
-    });
-    expect(patch.result.status).toBe("applied");
-    expect(patch.content).toContain("<style data-agent-native-breakpoints>");
-    expect(patch.content).toContain("@media (max-width: 809px)");
-    expect(patch.content).toContain("left: 137px !important;");
-    expect(patch.content).not.toContain('style="');
-  });
-
-  it("bounds breakpoint-only edits to the selected responsive range", () => {
-    const patch = applyScopedVisualStyleEdit({
-      content: html,
-      target: { nodeId: "hero" },
-      property: "left",
-      value: "137px",
-      lowerBoundPx: 390,
-      upperBoundPx: 809,
-    });
-    expect(patch.result.status).toBe("applied");
-    expect(patch.content).toContain(
-      "@media (min-width: 390px) and (max-width: 809px)",
-    );
-    expect(patch.content).toContain("data-agent-native-breakpoint-range");
-    expect(patch.content).not.toContain("@media (max-width: 809px)");
-  });
-
-  it("replaces an exact-range property when switching back to the normal cascade", () => {
-    const exact = applyScopedVisualStyleEdit({
-      content: html,
-      target: { nodeId: "hero" },
-      property: "left",
-      value: "137px",
-      lowerBoundPx: 390,
-      upperBoundPx: 809,
-    });
-    const cascade = applyScopedVisualStyleEdit({
-      content: exact.content,
-      target: { nodeId: "hero" },
-      property: "left",
-      value: "144px",
-      upperBoundPx: 809,
-    });
-    expect(cascade.result.status).toBe("applied");
-    expect(cascade.content).not.toContain("data-agent-native-breakpoint-range");
-    expect(cascade.content).toContain("@media (max-width: 809px)");
-    expect(cascade.content).toContain("left: 144px");
-  });
-
-  it("scoped failures do not silently fall back to base writes", () => {
-    const patch = applyScopedVisualStyleEdit({
-      content: html,
-      target: { nodeId: "hero" },
-      property: "display",
-      value: "url(bad)",
-      upperBoundPx: 809,
-    });
-    expect(patch.result.status).not.toBe("applied");
-    expect(patch.content).toBe(html);
-  });
-
-  it("a fill (backgroundImage) commit with a breakpoint active becomes a width-scoped @media write, not a base inline style", () => {
-    const patch = applyScopedVisualStyleEdit({
-      content: html,
-      target: { nodeId: "hero" },
-      property: "backgroundImage",
-      value: 'url("https://example.com/fill.png") center / cover no-repeat',
-      upperBoundPx: 809,
-    });
-    expect(patch.result.status).toBe("applied");
-    expect(patch.content).toContain("<style data-agent-native-breakpoints>");
-    expect(patch.content).toContain("@media (max-width: 809px)");
-    expect(patch.content).toContain(
-      'background-image: url("https://example.com/fill.png") center / cover no-repeat !important;',
-    );
-    expect(patch.content).not.toContain('style="');
-  });
-
-  it("tolerates the image-fill fit marker comment in a scoped backgroundImage write", () => {
-    const patch = applyScopedVisualStyleEdit({
-      content: html,
-      target: { nodeId: "hero" },
-      property: "backgroundImage",
-      value:
-        'url("https://example.com/fill.png") /* agent-native-image-fit:fill */',
-      upperBoundPx: 809,
-    });
-    expect(patch.result.status).toBe("applied");
-    expect(patch.content).toContain("agent-native-image-fit:fill");
-  });
-
-  it("still rejects an unsafe url() scheme on backgroundImage even though url() is now allowed", () => {
-    const patch = applyScopedVisualStyleEdit({
-      content: html,
-      target: { nodeId: "hero" },
-      property: "backgroundImage",
-      value: "url(javascript:alert(1))",
-      upperBoundPx: 809,
-    });
-    expect(patch.result.status).not.toBe("applied");
-    expect(patch.content).toBe(html);
   });
 
   it("still rejects url() on the base scope for an unsafe scheme", () => {
@@ -153,7 +31,6 @@ describe("applyScopedVisualStyleEdit (§6.4 single write path)", () => {
       target: { nodeId: "hero" },
       property: "backgroundImage",
       value: "url(javascript:alert(1))",
-      upperBoundPx: null,
     });
     expect(patch.result.status).not.toBe("applied");
     expect(patch.content).toBe(html);
@@ -165,7 +42,6 @@ describe("applyScopedVisualStyleEdit (§6.4 single write path)", () => {
       target: { nodeId: "hero" },
       property: "backgroundImage",
       value: 'url("https://example.com/fill.png")',
-      upperBoundPx: null,
     });
     expect(patch.result.status).toBe("applied");
     expect(patch.content).toContain(
@@ -173,69 +49,41 @@ describe("applyScopedVisualStyleEdit (§6.4 single write path)", () => {
     );
     expect(patch.content).not.toContain("data-agent-native-breakpoints");
   });
-});
 
-describe("Fill 'Add layer' single-property commit with a breakpoint active", () => {
-  // Mirrors EditPanel's FillProperties "Add layer" button (the +) for an
-  // element with no existing visible fill: a single onStyleChange("backgroundColor",
-  // ...) call — not a multi-property patch — must still scope through
-  // applyScopedVisualStyleEdit instead of silently landing as a base inline
-  // style while a non-base breakpoint (e.g. Mobile 390) is active.
-  it("a single backgroundColor commit scopes to the active breakpoint's @media block", () => {
+  it("writes a backgroundColor commit as a plain inline style", () => {
     const patch = applyScopedVisualStyleEdit({
       content: html,
       target: { nodeId: "hero" },
       property: "backgroundColor",
       value: "#ffffff",
-      upperBoundPx: 809,
-    });
-    expect(patch.result.status).toBe("applied");
-    expect(patch.content).toContain("<style data-agent-native-breakpoints>");
-    expect(patch.content).toContain("@media (max-width: 809px)");
-    expect(patch.content).toContain("background-color: #ffffff !important;");
-    expect(patch.content).not.toContain('style="');
-  });
-
-  it("the same backgroundColor commit at the base scope still writes a plain inline style (byte-identical base behavior)", () => {
-    const patch = applyScopedVisualStyleEdit({
-      content: html,
-      target: { nodeId: "hero" },
-      property: "backgroundColor",
-      value: "#ffffff",
-      upperBoundPx: null,
     });
     expect(patch.result.status).toBe("applied");
     expect(patch.content).toContain('style="background-color: #ffffff"');
     expect(patch.content).not.toContain("data-agent-native-breakpoints");
   });
 
-  it("the 'mixed fill' Add-layer patch (color + backgroundColor + backgroundImage: none) scopes every property, none silently falls back to base", () => {
-    const properties: Array<[string, string]> = [
-      ["color", "#000000"],
-      ["backgroundColor", "#ffffff"],
-      ["backgroundImage", "none"],
-    ];
-    let content = html;
-    for (const [property, value] of properties) {
-      const patch = applyScopedVisualStyleEdit({
-        content,
-        target: { nodeId: "hero" },
-        property,
-        value,
-        upperBoundPx: 809,
-      });
-      expect(patch.result.status).toBe("applied");
-      content = patch.content;
-    }
-    expect(content).toContain("<style data-agent-native-breakpoints>");
-    expect(content).toContain("color: #000000 !important;");
-    expect(content).toContain("background-color: #ffffff !important;");
-    expect(content).toContain("background-image: none !important;");
-    expect(content).not.toContain('style="');
+  it("drops a legacy exact-range declaration for the same property", () => {
+    const legacyRange = `<style data-agent-native-breakpoint-range="hero::left::390-809">
+@media (min-width: 390px) and (max-width: 809px) {
+  [data-agent-native-node-id="hero"][data-agent-native-node-id="hero"] {
+    left: 137px !important;
+  }
+}
+</style>`;
+    const content = html.replace("</head>", `${legacyRange}\n</head>`);
+    const patch = applyScopedVisualStyleEdit({
+      content,
+      target: { nodeId: "hero" },
+      property: "left",
+      value: "144px",
+    });
+    expect(patch.result.status).toBe("applied");
+    expect(patch.content).not.toContain("data-agent-native-breakpoint-range");
+    expect(patch.content).toContain("left: 144px");
   });
 });
 
-describe("pending visual edit breakpoint stamping (gesture parity)", () => {
+describe("legacy breakpoint-scoped pending edits", () => {
   const edit = {
     screenId: "screen-1",
     filename: "home.html",
@@ -272,44 +120,6 @@ describe("pending visual edit breakpoint stamping (gesture parity)", () => {
       edits: [{ ...edit, breakpoint: undefined }],
     });
     expect(prompt).not.toContain("width-scoped overrides");
-  });
-});
-
-describe("delete-to-display:none at an active breakpoint (item 7b)", () => {
-  it("scopes a display:none delete override to the active breakpoint's @media block, leaving the base element intact", () => {
-    const patch = applyScopedVisualStyleEdit({
-      content: html,
-      target: { nodeId: "hero" },
-      property: "display",
-      value: "none",
-      upperBoundPx: 809,
-    });
-    expect(patch.result.status).toBe("applied");
-    expect(patch.content).toContain("<style data-agent-native-breakpoints>");
-    expect(patch.content).toContain("@media (max-width: 809px)");
-    expect(patch.content).toContain("display: none !important;");
-    expect(patch.content).toContain(
-      '<section data-agent-native-node-id="hero" class="text-sm p-4">Hello</section>',
-    );
-  });
-
-  it("at the base scope (no active breakpoint), a display:none write is a plain inline style — callers must route base deletes through structural removal instead", () => {
-    // This function is scope-agnostic; the base-vs-scoped BRANCHING decision
-    // (structural remove vs. display:none override) lives in
-    // handleDeleteSelection, asserted below via source checks. This case
-    // documents why: at upperBoundPx === null there is no @media scoping to
-    // hide the element at a specific width only, so a real delete must stay
-    // structural at the base scope.
-    const patch = applyScopedVisualStyleEdit({
-      content: html,
-      target: { nodeId: "hero" },
-      property: "display",
-      value: "none",
-      upperBoundPx: null,
-    });
-    expect(patch.result.status).toBe("applied");
-    expect(patch.content).toContain('style="display: none"');
-    expect(patch.content).not.toContain("data-agent-native-breakpoints");
   });
 });
 

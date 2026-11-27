@@ -215,13 +215,11 @@ export function useEditorCanvasAndScreens({
     setCameraCommand,
     cameraCommandNonceRef,
     setExplicitOverviewCanvasZoom,
-    responsiveEditScopeRef,
     exportCanvasFrameGeometryById,
     boardFileContent,
     writeFrameGeometrySnapshot,
     activeFile,
     activeRuntimeLayerReadinessScreenIdRef,
-    activeBreakpointUpperBoundPx,
     applyDesignEditorCommand,
   } = editorActiveScreenAndGeometry;
 
@@ -1303,7 +1301,6 @@ export function useEditorCanvasAndScreens({
     ) =>
       runRecordPendingVisualStyleEdit(
         {
-          activeBreakpointUpperBoundPx,
           activeBreakpointWidthState,
           activeFile,
           canEditDesign,
@@ -1321,7 +1318,6 @@ export function useEditorCanvasAndScreens({
           pendingVisualStyleRedoStackRef,
           pendingVisualStyleUndoStackRef,
           recordPendingHistoryEntry,
-          responsiveEditScopeRef,
           runtimeLayerSnapshotsById,
           selectedElement,
           onNoRenderedBox: () =>
@@ -1341,7 +1337,6 @@ export function useEditorCanvasAndScreens({
         metadata,
       ),
     [
-      activeBreakpointUpperBoundPx,
       activeBreakpointWidthState,
       activeFile?.id,
       canEditDesign,

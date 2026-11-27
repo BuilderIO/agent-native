@@ -53,7 +53,6 @@ import {
 import { externalPreviewUrlForContent } from "@/pages/design-editor/preview-html";
 
 import { normalizedDesignFileType } from "../canvas-primitive-insert";
-import type { ResponsiveEditScope } from "../command-types";
 import { runApplyDesignEditorCommand } from "../commands/apply-design-editor-command";
 import { runConfirmMakeReal } from "../commands/confirm-make-real";
 import { runGeometryCommit } from "../commands/geometry-commit";
@@ -404,7 +403,6 @@ export function useEditorActiveScreenAndGeometry({
     effectiveLiveEditRegistrationCapabilitiesByScreenId,
     setEffectiveLiveEditRegistrationCapabilitiesByScreenId,
   ] = useState<Record<string, string>>({});
-  const responsiveEditScopeRef = useRef<ResponsiveEditScope>("cascade-smaller");
   const applyGeometryHistoryContentChangesRef = useRef<
     (
       changes: readonly ContentHistoryChange[],
@@ -1386,11 +1384,6 @@ export function useEditorActiveScreenAndGeometry({
       : null;
   }, [activeFile?.id, designDataJson]);
 
-  const activeBreakpointUpperBoundPx: number | null = null;
-  const activeBreakpointUpperBoundAtEvent = useCallback(
-    (): number | null => null,
-    [],
-  );
   const activeOverviewScreenId =
     activeFile?.id ?? activeFileId ?? overviewScreens[0]?.id ?? null;
   const activeOverviewScreen = useMemo(
@@ -1750,7 +1743,6 @@ export function useEditorActiveScreenAndGeometry({
     effectivePreviewTokensByScreenId,
     effectiveLiveEditCapabilitiesByScreenId,
     effectiveLiveEditRegistrationCapabilitiesByScreenId,
-    responsiveEditScopeRef,
     applyGeometryHistoryContentChangesRef,
     localhostWriteConsent,
     makeRealDialogOpen,
@@ -1776,8 +1768,6 @@ export function useEditorActiveScreenAndGeometry({
     designBreakpoints,
     handleBreakpointBarSelect,
     activeScreenBaseWidthPx,
-    activeBreakpointUpperBoundPx,
-    activeBreakpointUpperBoundAtEvent,
     activeOverviewScreenId,
     activeOverviewScreen,
     handleEffectivePreviewTokenChange,

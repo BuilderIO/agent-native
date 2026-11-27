@@ -192,14 +192,12 @@ export function useEditorSelectionAndStyles({
     updateLiveScreenSnapshotContent,
   } = editorFilesAndSaving;
   const {
-    responsiveEditScopeRef,
     activeFile,
     designBreakpoints,
     handleBreakpointBarSelect,
     activeScreenBaseWidthPx,
     overviewCanvasZoom,
     activeCanvasSourceType,
-    activeBreakpointUpperBoundAtEvent,
   } = editorActiveScreenAndGeometry;
   const {
     localhostConnectionRootPathByIdRef,
@@ -811,8 +809,6 @@ export function useEditorSelectionAndStyles({
           : undefined);
       runCommitVisualStyles(
         {
-          activeBreakpointUpperBoundPx: activeBreakpointUpperBoundAtEvent(),
-          activeBreakpointWidthStateRef,
           activeCanvasSourceType,
           activeCodeLayerProjection,
           activeFile,
@@ -840,7 +836,6 @@ export function useEditorSelectionAndStyles({
           recordLocalContentHistoryEntry,
           recordPendingVisualStyleEdit,
           replacePreviewContent,
-          responsiveEditScopeRef,
           selectedElement,
           selectedElementRef,
           setCollabContent,
@@ -864,7 +859,6 @@ export function useEditorSelectionAndStyles({
     },
     [
       activeFile,
-      activeBreakpointUpperBoundAtEvent,
       activeCanvasSourceType,
       activeCodeLayerProjection,
       activeProjectionContent,
@@ -905,8 +899,6 @@ export function useEditorSelectionAndStyles({
       return runCommitStylesToSelectedLayers(
         {
           activeCanvasSourceType,
-          activeBreakpointUpperBoundPx: activeBreakpointUpperBoundAtEvent(),
-          activeBreakpointWidthStateRef,
           activeContent,
           activeFile,
           applyFileContentUpdate,
@@ -918,7 +910,6 @@ export function useEditorSelectionAndStyles({
           getProjectionContentForScreen,
           lastLocalContentRef,
           latestActiveContentRef,
-          responsiveEditScopeRef,
           selectedLayerTargetsRef,
           selectedLayerIdsStateRef,
           reportLinkedEditUnavailable: (reason) =>
@@ -944,7 +935,6 @@ export function useEditorSelectionAndStyles({
     },
     [
       activeCanvasSourceType,
-      activeBreakpointUpperBoundAtEvent,
       activeContent,
       activeFile?.id,
       applyFileContentUpdate,
@@ -975,8 +965,6 @@ export function useEditorSelectionAndStyles({
       return runCommitRelativeStyleDeltaToSelectedLayers(
         {
           activeCanvasSourceType,
-          activeBreakpointUpperBoundPx: activeBreakpointUpperBoundAtEvent(),
-          activeBreakpointWidthStateRef,
           activeContent,
           activeFile,
           applyFileContentUpdate,
@@ -988,7 +976,6 @@ export function useEditorSelectionAndStyles({
           getProjectionContentForScreen,
           lastLocalContentRef,
           latestActiveContentRef,
-          responsiveEditScopeRef,
           selectedLayerTargetsRef,
           reportLinkedEditUnavailable: (reason) =>
             toast.error(
@@ -1012,7 +999,6 @@ export function useEditorSelectionAndStyles({
     },
     [
       activeCanvasSourceType,
-      activeBreakpointUpperBoundAtEvent,
       activeContent,
       activeFile?.id,
       applyFileContentUpdate,
@@ -1188,7 +1174,6 @@ export function useEditorSelectionAndStyles({
         nodeId,
         state,
         Object.fromEntries(entries),
-        activeBreakpointUpperBoundAtEvent(),
       );
       if (nextContent === baseContent) return true;
       applyFileContentUpdate(activeFile.id, nextContent, {
@@ -1204,7 +1189,6 @@ export function useEditorSelectionAndStyles({
     [
       activeCodeLayerProjection,
       activeCanvasSourceType,
-      activeBreakpointUpperBoundAtEvent,
       activeFile?.id,
       applyFileContentUpdate,
       canEditActiveVisualScreen,

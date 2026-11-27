@@ -491,8 +491,6 @@ interface EditPanelProps {
     breakpointWidths: readonly number[];
     baseWidthPx: number;
     activeWidthPx: number | null;
-    upperBoundPx?: number | null;
-    lowerBoundPx?: number | null;
     html: string;
   };
 }
@@ -2203,14 +2201,8 @@ export const EditPanel = memo(function EditPanel({
         fileId: element.sourceLayerIdentity?.screenId ?? "",
         layerId: element.sourceLayerIdentity?.nodeId ?? "",
         elementInfo: element,
-        upperBoundPx: breakpointContext?.upperBoundPx ?? null,
-        lowerBoundPx: breakpointContext?.lowerBoundPx ?? null,
       })),
-    [
-      breakpointContext?.lowerBoundPx,
-      breakpointContext?.upperBoundPx,
-      effectiveSelectedElements,
-    ],
+    [effectiveSelectedElements],
   );
   const sharedSelectionRotation = useMemo(
     () =>

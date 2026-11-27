@@ -121,8 +121,6 @@ export interface PatchProofState {
   createdAt: number;
 }
 
-export type ResponsiveEditScope = "cascade-smaller" | "only";
-
 export interface RetryablePrompt {
   prompt: string;
   files: UploadedFile[];

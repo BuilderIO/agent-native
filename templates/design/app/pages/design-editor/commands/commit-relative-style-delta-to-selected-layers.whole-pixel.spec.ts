@@ -49,8 +49,6 @@ it("lands a relative X/W edit of sub-pixel layers on whole pixels", () => {
     updatedAt: "2026-01-01T00:00:00.000Z",
   };
   const args = {
-    activeBreakpointUpperBoundPx: null,
-    activeBreakpointWidthStateRef: { current: undefined },
     activeCanvasSourceType: "inline" as const,
     activeContent: content,
     activeFile,
@@ -62,7 +60,6 @@ it("lands a relative X/W edit of sub-pixel layers on whole pixels", () => {
     getScreenContent: () => content,
     lastLocalContentRef: { current: null },
     latestActiveContentRef: { current: null },
-    responsiveEditScopeRef: { current: "cascade-smaller" as const },
     selectedLayerTargetsRef: { current: selectedLayerTargets },
     setSelectedElement: vi.fn(),
   };
