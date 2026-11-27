@@ -260,7 +260,6 @@ export function useEditorToolsAndVectors({
     remoteVisualEditPending,
   } = editorFilesAndSaving;
   const {
-    responsiveEditScope,
     activeFile,
     handleBreakpointBarSelect,
     interactDeviceName,
@@ -1713,7 +1712,6 @@ export function useEditorToolsAndVectors({
         persistedSelectionContextRef,
         persistedSelectionStateRef,
         persistedSelectionWriteTimerRef,
-        responsiveEditScope,
         reviewThreadId: openReviewThreadId,
         screens: agentSelectionScreens,
         selectedElement,
@@ -1738,7 +1736,6 @@ export function useEditorToolsAndVectors({
       viewMode,
       zoom,
       activeBreakpointWidthState,
-      responsiveEditScope,
       designDataJson,
       layoutGrids,
       selectedStateId,
@@ -1783,25 +1780,10 @@ export function useEditorToolsAndVectors({
     ],
   );
 
-  // PF8: rare, discrete interactions (add/activate a breakpoint) — not a
-  // per-frame gesture path. addBreakpointMutation/setActiveBreakpointMutation
-  // are useActionMutation(...) results (packages/core/src/client/use-action.ts),
-  // which return a fresh object every render (untyped passthrough of
-  // TanStack Query's useMutation with an inline mutationFn/onSuccess), so
-  // these deps still change every render — same as the ~24 other
-  // useCallback([...Mutation...]) call sites already in this file. Hoisting
-  // still centralizes the closure and keeps the JSX prop list declarative;
-  // full stabilization would require a latest-ref wrapper around
-  // useActionMutation itself, out of scope for a call-site-only fix.
-  // (handleBreakpointBarSelect itself now lives up near designBreakpoints'
-  // own declaration — see the comment there — so handleEscapeHotkey, which
-  // is defined earlier in this component than this line, can reference it.)
   // BP-DEEP item 5 — Framer-style click-to-target: picking a BASE screen
   // frame (a regular Screen, not one of its breakpoint sub-frames) always
-  // returns the active edit target to Base. This mirrors clicking the Base
-  // chip in BreakpointBar (handleBreakpointBarSelect(undefined)) so the two
-  // entry points ("click the frame" vs "click the chip") stay in sync
-  // instead of leaving activeBreakpointWidthState pointed at a breakpoint
+  // returns the active edit target to Base. This avoids
+  // leaving activeBreakpointWidthState pointed at a breakpoint
   // that's no longer the visibly-focused frame. Only resets when a
   // breakpoint is ACTUALLY active, so plain screen-to-screen picking while
   // already on Base doesn't fire a redundant mutation on every click.

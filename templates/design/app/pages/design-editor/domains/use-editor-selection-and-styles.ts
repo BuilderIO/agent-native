@@ -10,10 +10,7 @@ import {
 } from "@shared/code-layer";
 import { linkedComponentRootForNode } from "@shared/component-links";
 import type { InteractionState } from "@shared/interaction-states";
-import {
-  breakpointUpperBoundPx,
-  utilityStem,
-} from "@shared/responsive-classes";
+import { utilityStem } from "@shared/responsive-classes";
 import {
   isRunningAppSourceType,
   normalizeDesignSourceType,
@@ -202,21 +199,8 @@ export function useEditorSelectionAndStyles({
     activeScreenBaseWidthPx,
     overviewCanvasZoom,
     activeCanvasSourceType,
+    activeBreakpointUpperBoundAtEvent,
   } = editorActiveScreenAndGeometry;
-  const activeBreakpointUpperBoundAtEvent = useCallback(() => {
-    const activeWidthPx = activeBreakpointWidthStateRef.current;
-    return activeWidthPx == null
-      ? null
-      : breakpointUpperBoundPx(
-          designBreakpoints.map((breakpoint) => breakpoint.widthPx),
-          activeWidthPx,
-          activeScreenBaseWidthPx,
-        );
-  }, [
-    activeBreakpointWidthStateRef,
-    activeScreenBaseWidthPx,
-    designBreakpoints,
-  ]);
   const {
     localhostConnectionRootPathByIdRef,
     setHoveredElementScreenId,
@@ -503,7 +487,6 @@ export function useEditorSelectionAndStyles({
             setSelectedElement,
             setSelectedLayerIdsState,
             shouldPreserveBlockedOverviewLayerSelectionRef,
-            t,
             viewModeRef,
           },
           screenId,

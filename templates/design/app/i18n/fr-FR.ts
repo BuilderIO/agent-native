@@ -277,7 +277,6 @@ export default {
       fill: "Remplir",
       stroke: "Contour",
       effects: "Effets",
-      responsive: "Responsive",
       codeConfidence: "Code",
       export: "Export",
     },
@@ -340,6 +339,8 @@ export default {
       removeGrid: "Supprimer la grille",
       showGrid: "Afficher la grille",
       hideGrid: "Masquer la grille",
+      gridColumnsAuto: "Automatique",
+      gridColumnMinWidth: "Largeur min.",
       reorderLayer: "Réorganiser le calque",
       linkSides: "Lier les côtés",
       unlinkSides: "Délier les côtés",
@@ -1065,27 +1066,6 @@ export default {
       resizeInspector: "Redimensionner l’inspecteur",
       whatsNew: "Nouveautés",
     },
-    breakpointBar: {
-      base: "Base",
-      editBaseWidth: "Modifier la largeur de base",
-      addBreakpoint: "Ajouter un point d'arrêt",
-      remove: "Supprimer le point d'arrêt",
-      options: "Options du point d'arrêt",
-      changeWidth: "Modifier la largeur",
-      customWidth: "Largeur personnalisée",
-      add: "Ajouter",
-      showAllBreakpoints: "Afficher tous les points d'arrêt",
-      desktop: "Bureau",
-      tablet: "Tablette",
-      phone: "Téléphone",
-      scope: {
-        label: "Portée de modification responsive",
-        cascadeSmaller: "Ce point et tailles inférieures",
-        only: "Ce point uniquement",
-        firstEditGuidance:
-          "Les modifications responsive affectent ce point et les tailles inférieures par défaut. Modifiez la portée à côté du contrôle.",
-      },
-    },
     responsiveInteract: {
       device: "Appareil",
       deviceCustom: "Personnalisé · {{width}}×{{height}}",
@@ -1604,7 +1584,7 @@ export default {
     addTweakControls: "Ajouter des contrôles de réglage",
     closeTweaks: "Fermer les réglages",
     tweaksHelp:
-      "Les ajustements sont des surcharges visuelles propres aux points d’arrêt et aux états, superposées au design de base. Réinitialisez un contrôle pour revenir à la valeur héritée.",
+      "Les ajustements sont des surcharges visuelles propres aux états, superposées au design de base. Réinitialisez un contrôle pour revenir à la valeur héritée.",
     tweaksDocs: "En savoir plus.",
     noTweakControls: "Pas encore de contrôles de réglage.",
     extensions: "Extensions",
@@ -2037,8 +2017,6 @@ export default {
     },
   },
   multiScreenCanvas: {
-    addBreakpointToAllScreens:
-      "Ajouter le point de rupture {{label}} ({{width}}px) à toutes les pages",
     preparingLiveEditor: "Préparation de l'éditeur en direct…",
     duplicate: "Dupliquer",
     fork: "Créer une branche",

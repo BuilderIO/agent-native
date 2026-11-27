@@ -29,7 +29,6 @@ import {
   IconPlus,
   IconRadiusTopLeft,
   IconRotateClockwise,
-  IconX,
 } from "@tabler/icons-react";
 import * as React from "react";
 
@@ -101,7 +100,6 @@ export interface DesignLayerGeometry extends LayoutDimensionsValue {
   stroke: number;
   shadow: number;
   state: "Default" | "Hover" | "Focus";
-  responsive: { maxWidth: number; padding: number } | null;
   blend: "normal" | "multiply" | "screen";
   auto: AutoLayoutValue | null;
   paints: readonly Paint[] | null;
@@ -258,17 +256,6 @@ function applyPaintUpdate<G extends LayerGeometry>(
   update: ReturnType<typeof createPaintStackEdit>,
 ): G {
   return { ...layer, paints: update(layer.paints ?? undefined) };
-}
-
-const defaultRule = { maxWidth: 640, padding: 24 };
-const breakpoints = new Map([
-  [640, "sm"],
-  [768, "md"],
-  [1024, "lg"],
-]);
-function breakpointLabel(width: number) {
-  const name = breakpoints.get(width);
-  return name ? `Below ${name} · ${width}` : `Below ${width}px`;
 }
 
 const limits = { min: 1, max: 20000 };
@@ -1129,68 +1116,6 @@ export function DesignSelectionProperties<
       </Section>
     );
   };
-  function renderResponsive() {
-    const hasRule = current.some((layer) => layer.responsive !== null);
-    const allHaveRules =
-      hasRule && current.every((layer) => layer.responsive !== null);
-    const sharedRuleValue = (field: "maxWidth" | "padding") => {
-      const first = g.responsive?.[field];
-      return first !== undefined &&
-        allHaveRules &&
-        current.every((layer) => layer.responsive?.[field] === first)
-        ? first
-        : null;
-    };
-    const breakpoint = sharedRuleValue("maxWidth");
-    const padding = sharedRuleValue("padding");
-    const setRuleValue = (field: "maxWidth" | "padding", value: number) =>
-      apply((o) => ({
-        ...o,
-        responsive: { ...(o.responsive ?? defaultRule), [field]: value },
-      }));
-    return (
-      <Section
-        title="Responsive"
-        actions={action(
-          "Add responsive rule",
-          <IconPlus />,
-          () =>
-            apply((o) =>
-              o.responsive ? o : { ...o, responsive: { ...defaultRule } },
-            ),
-          allHaveRules,
-        )}
-      >
-        {hasRule && (
-          <div className="design-property-inspector-responsive-rule">
-            <Choice
-              label="Breakpoint"
-              value={breakpoint}
-              values={[640, 768, 1024]}
-              format={breakpointLabel}
-              onChange={(value) => setRuleValue("maxWidth", value)}
-            />
-            {action("Remove responsive rule", <IconX />, () =>
-              apply((o) => ({ ...o, responsive: null })),
-            )}
-            <Choice
-              label="Responsive padding"
-              value={padding}
-              values={[8, 16, 24, 32]}
-              format={(value) => `Padding ${value}px`}
-              onChange={(value) => setRuleValue("padding", value)}
-            />
-            {breakpoint !== null && padding !== null && (
-              <code>
-                max-{breakpoints.get(breakpoint) ?? `[${breakpoint}px]`}:px-
-                {padding / 4}
-              </code>
-            )}
-          </div>
-        )}
-      </Section>
-    );
-  }
   function section(
     name: keyof NonNullable<typeof sections>,
     fallback: () => React.ReactNode,
@@ -1221,7 +1146,6 @@ export function DesignSelectionProperties<
         effects: section("effects", () =>
           propertyStyle("Effects", "shadow", [4, 12, 24]),
         ),
-        responsive: section("responsive", renderResponsive),
       }}
     >
       {children}

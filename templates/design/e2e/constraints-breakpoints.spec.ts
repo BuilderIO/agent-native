@@ -50,11 +50,6 @@ async function designData(app: App, designId: string) {
   };
 }
 
-async function breakpoints(app: App, designId: string) {
-  return ((await designData(app, designId)).data.breakpointSet?.breakpoints ??
-    []) as { label: string; widthPx: number }[];
-}
-
 async function openFixture(app: App) {
   const id = await app.seed(FIXTURE);
   await app.open(id);
@@ -98,35 +93,6 @@ async function childInParent(app: App) {
     width: child.width,
     height: child.height,
   };
-}
-
-async function editAtPhoneWidth(app: App, designId: string) {
-  await action(app, "add-breakpoint", {
-    designId,
-    label: "Tablet",
-    widthPx: 810,
-  });
-  await action(app, "add-breakpoint", {
-    designId,
-    label: "Phone",
-    widthPx: 390,
-  });
-  await action(app, "apply-visual-edit", {
-    source: { kind: "design-file", designId, filename: "index.html" },
-    intent: {
-      kind: "style",
-      target: { nodeId: "child" },
-      property: "background",
-      value: "rgb(255, 0, 0)",
-    },
-    activeFrameWidthPx: 390,
-  });
-}
-
-function mediaBounds(html: string) {
-  return [...html.matchAll(/@media[^{]*max-width:\s*(\d+)px/gi)].map((match) =>
-    Number(match[1]),
-  );
 }
 
 test.describe("constraints", () => {
@@ -231,76 +197,7 @@ test.describe("constraints", () => {
   });
 });
 
-test.describe("breakpoints", () => {
-  test("add-breakpoint records the width in the design's breakpointSet", async ({
-    app,
-  }) => {
-    const id = await app.seed(FIXTURE);
-    expect(await breakpoints(app, id), "precondition: none").toEqual([]);
-
-    await action(app, "add-breakpoint", {
-      designId: id,
-      label: "Tablet",
-      widthPx: 810,
-    });
-
-    expect(await breakpoints(app, id)).toEqual([
-      expect.objectContaining({ label: "Tablet", widthPx: 810 }),
-    ]);
-  });
-
-  test("a duplicate breakpoint width is ignored", async ({ app }) => {
-    const id = await app.seed(FIXTURE);
-    await action(app, "add-breakpoint", {
-      designId: id,
-      label: "Tablet",
-      widthPx: 810,
-    });
-    const once = await breakpoints(app, id);
-    expect(once.map((breakpoint) => breakpoint.widthPx)).toEqual([810]);
-
-    await action(app, "add-breakpoint", {
-      designId: id,
-      label: "Tablet",
-      widthPx: 810,
-    }).catch(() => {});
-
-    expect(await breakpoints(app, id)).toEqual(once);
-  });
-
-  test("an edit at a narrower breakpoint scopes to next-wider minus one", async ({
-    app,
-  }) => {
-    const id = await app.seed(FIXTURE);
-    const before = await app.savedNodes(id);
-
-    await editAtPhoneWidth(app, id);
-
-    const html = await app.savedHtml(id);
-    expect(mediaBounds(html)).toEqual([809]);
-    expect(html).toMatch(
-      /@media[^{]*max-width:\s*809px[^{]*\{[^}]*\[data-agent-native-node-id="child"\][^{]*\{[^}]*background:\s*rgb\(255, 0, 0\)/,
-    );
-    expectOnlyChanged(before, await app.savedNodes(id), []);
-  });
-
-  test("a breakpoint edit persists when the document has no head", async ({
-    app,
-  }) => {
-    const id = await app.seed(
-      FIXTURE.replace(/\s*<head>[\s\S]*?<\/head>/i, ""),
-    );
-    const before = await app.savedNodes(id);
-
-    await editAtPhoneWidth(app, id);
-
-    const html = await app.savedHtml(id);
-    expect(mediaBounds(html)).toEqual([809]);
-    expect(html.indexOf("<style")).toBeGreaterThan(html.indexOf("<html"));
-    expect(html.indexOf("<style")).toBeLessThan(html.indexOf("</html>"));
-    expectOnlyChanged(before, await app.savedNodes(id), []);
-  });
-
+test.describe("device frames", () => {
   test("the default device set is a desktop base plus mobile only", async ({
     app,
   }) => {

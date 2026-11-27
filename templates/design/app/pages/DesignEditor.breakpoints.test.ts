@@ -1,8 +1,6 @@
 // oracle-change: Exact duplicate fixture and assertions remain in this suite; every distinct regression case stays.
 import { describe, expect, it } from "vitest";
 
-import { parseBreakpointWidthInput } from "@/components/design/BreakpointBar";
-
 import { shouldPopToOverviewOnZoomOut } from "./design-editor/overview-camera";
 import {
   applyScopedVisualStyleEdit,
@@ -352,19 +350,5 @@ describe("shouldPopToOverviewOnZoomOut (BP-DEEP v2 item 2 — focused-view flick
         threshold,
       }),
     ).toBe(false);
-  });
-});
-
-describe("parseBreakpointWidthInput (BP-DEEP v2 item 6 — add/change width)", () => {
-  it("parses an in-range integer width", () => {
-    expect(parseBreakpointWidthInput("810", [390])).toBe(810);
-  });
-
-  it("rejects non-numeric, out-of-range, and duplicate widths", () => {
-    expect(parseBreakpointWidthInput("", [])).toBeNull();
-    expect(parseBreakpointWidthInput("abc", [])).toBeNull();
-    expect(parseBreakpointWidthInput("100", [])).toBeNull();
-    expect(parseBreakpointWidthInput("5000", [])).toBeNull();
-    expect(parseBreakpointWidthInput("390", [390, 810])).toBeNull();
   });
 });

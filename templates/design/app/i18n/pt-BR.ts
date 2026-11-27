@@ -276,7 +276,6 @@ export default {
       fill: "Preencher",
       stroke: "Traço",
       effects: "Efeitos",
-      responsive: "Responsivo",
       codeConfidence: "Código",
       export: "Export",
     },
@@ -339,6 +338,8 @@ export default {
       removeGrid: "Remover grade",
       showGrid: "Mostrar grade",
       hideGrid: "Ocultar grade",
+      gridColumnsAuto: "Automático",
+      gridColumnMinWidth: "Largura mínima",
       reorderLayer: "Reordenar camada",
       linkSides: "Vincular lados",
       unlinkSides: "Desvincular lados",
@@ -1056,27 +1057,6 @@ export default {
       resizeInspector: "Redimensionar inspetor",
       whatsNew: "Novidades",
     },
-    breakpointBar: {
-      base: "Base",
-      editBaseWidth: "Editar largura base",
-      addBreakpoint: "Adicionar ponto de interrupção",
-      remove: "Remover ponto de interrupção",
-      options: "Opções de ponto de interrupção",
-      changeWidth: "Alterar largura",
-      customWidth: "Largura personalizada",
-      add: "Adicionar",
-      showAllBreakpoints: "Mostrar todos os pontos de interrupção",
-      desktop: "Desktop",
-      tablet: "Tablet",
-      phone: "Telefone",
-      scope: {
-        label: "Escopo de edição responsiva",
-        cascadeSmaller: "Este ponto e tamanhos menores",
-        only: "Somente este ponto",
-        firstEditGuidance:
-          "As edições responsivas afetam este ponto e tamanhos menores por padrão. Altere o escopo ao lado do controle.",
-      },
-    },
     responsiveInteract: {
       device: "Dispositivo",
       deviceCustom: "Personalizado · {{width}}×{{height}}",
@@ -1593,7 +1573,7 @@ export default {
     addTweakControls: "Adicionar controles de ajuste",
     closeTweaks: "Fechar ajustes",
     tweaksHelp:
-      "Os ajustes são substituições visuais específicas de breakpoint e estado sobre o design base. Redefina um controle para voltar ao valor herdado.",
+      "Os ajustes são substituições visuais específicas de estado sobre o design base. Redefina um controle para voltar ao valor herdado.",
     tweaksDocs: "Saiba mais.",
     noTweakControls: "Nenhum controle de ajuste ainda.",
     extensions: "Extensões",
@@ -2022,8 +2002,6 @@ export default {
     },
   },
   multiScreenCanvas: {
-    addBreakpointToAllScreens:
-      "Adicionar o breakpoint {{label}} ({{width}}px) a todas as páginas",
     preparingLiveEditor: "Preparando o editor ao vivo…",
     duplicate: "Duplicar",
     fork: "Ramificar",

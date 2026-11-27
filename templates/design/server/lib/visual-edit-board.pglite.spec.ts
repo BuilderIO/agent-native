@@ -21,7 +21,6 @@ vi.mock("./design-versions.js", async (importOriginal) => {
   };
 });
 
-import addBreakpoint from "../../actions/add-breakpoint.js";
 import addLocalhostScreens from "../../actions/add-localhost-screens.js";
 import applyTweaks from "../../actions/apply-tweaks.js";
 import claimAction from "../../actions/claim-visual-edit-board.js";
@@ -750,7 +749,7 @@ describe("board connections", () => {
 });
 
 describe("caps on every board writer", () => {
-  it("caps the data add-breakpoint, apply-tweaks and the board migration leave", async () => {
+  it("caps the data apply-tweaks and the board migration leave", async () => {
     versions.skipSnapshots = true;
     await seedBoard("full-data", PRINCIPAL, nearlyFullBoardData());
     await exec.execute({
@@ -758,14 +757,6 @@ describe("caps on every board writer", () => {
       args: ["full-data"],
     });
     const before = (await designRow("full-data")).data;
-    await expect(
-      asCapabilityOnly("full-data", () =>
-        addBreakpoint.run(
-          { designId: "full-data", label: "Tablet", widthPx: 768 },
-          frontend,
-        ),
-      ),
-    ).rejects.toMatchObject({ errorCode: "visual_edit_board_data_too_large" });
     await expect(
       asCapabilityOnly("full-data", () =>
         applyTweaks.run(

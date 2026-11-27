@@ -1,4 +1,3 @@
-import { breakpointUpperBoundPx } from "@shared/responsive-classes";
 import { isRunningAppSourceType } from "@shared/source-mode";
 import { useEffect, useCallback, useRef, useMemo } from "react";
 
@@ -102,28 +101,13 @@ export function useEditorScreenChangeHandlers({
     updateLiveScreenSnapshotContent,
   } = editorFilesAndSaving;
   const {
-    responsiveEditScope,
     responsiveEditScopeRef,
     activeFile,
     designBreakpoints,
     activeScreenBaseWidthPx,
-    activeBreakpointUpperBoundPx,
     activeCanvasSourceType,
+    activeBreakpointUpperBoundAtEvent,
   } = editorActiveScreenAndGeometry;
-  const activeBreakpointUpperBoundAtEvent = useCallback(() => {
-    const activeWidthPx = activeBreakpointWidthStateRef.current;
-    return activeWidthPx == null
-      ? null
-      : breakpointUpperBoundPx(
-          designBreakpoints.map((breakpoint) => breakpoint.widthPx),
-          activeWidthPx,
-          activeScreenBaseWidthPx,
-        );
-  }, [
-    activeBreakpointWidthStateRef,
-    activeScreenBaseWidthPx,
-    designBreakpoints,
-  ]);
   const {
     localhostConnectionRootPathByIdRef,
     recordPendingHistoryEntry,
@@ -243,20 +227,13 @@ export function useEditorScreenChangeHandlers({
       breakpointWidths: designBreakpoints.map((bp) => bp.widthPx),
       baseWidthPx: activeScreenBaseWidthPx,
       activeWidthPx: activeBreakpointWidthState ?? null,
-      upperBoundPx: activeBreakpointUpperBoundPx,
-      lowerBoundPx:
-        responsiveEditScope === "only"
-          ? (activeBreakpointWidthState ?? null)
-          : null,
       html: activeContent,
     };
   }, [
-    activeBreakpointUpperBoundPx,
     activeBreakpointWidthState,
     activeContent,
     activeScreenBaseWidthPx,
     designBreakpoints,
-    responsiveEditScope,
   ]);
 
   const handleVisualStyleChange = useCallback(

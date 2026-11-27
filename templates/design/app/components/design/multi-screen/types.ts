@@ -339,17 +339,9 @@ export interface MultiScreenCanvasProps {
   ) => void;
   selectAllRequest?: number;
   clearSelectionRequest?: number;
-  onAddBreakpoint?: (widthPx: number) => void;
-  breakpointMutationPending?: boolean;
   onActiveBreakpointChange?: (
     screenId: string,
     widthPx: number | undefined,
-  ) => void;
-  onRemoveBreakpoint?: (screenId: string, widthPx: number) => void;
-  onChangeBreakpointWidth?: (
-    screenId: string,
-    widthPx: number,
-    nextWidthPx: number,
   ) => void;
   onEditBreakpoint?: (screenId: string, widthPx: number) => void;
   onSelectionChange?: (
@@ -633,11 +625,7 @@ export type MultiScreenCanvasBoardProps = Pick<
 
 export type MultiScreenCanvasBreakpointsProps = Pick<
   MultiScreenCanvasProps,
-  | "onAddBreakpoint"
-  | "breakpointMutationPending"
   | "onActiveBreakpointChange"
-  | "onRemoveBreakpoint"
-  | "onChangeBreakpointWidth"
   | "onEditBreakpoint"
   | "renderBreakpointContent"
   | "onBreakpointContentHeightChange"

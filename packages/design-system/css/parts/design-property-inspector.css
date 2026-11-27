@@ -197,29 +197,4 @@
     font-family: var(--font-family-mono);
     font-size: var(--font-size-1);
   }
-  .design-property-inspector-responsive-rule {
-    display: grid;
-    grid-template-columns:
-      minmax(0, var(--inspector-rule-width, 11rem))
-      var(--_action-track);
-    gap: var(--space-1) var(--_field-gap);
-    align-items: center;
-  }
-  .design-property-inspector-responsive-rule:last-child {
-    padding-block-end: var(--space-3);
-  }
-  .design-property-inspector-responsive-rule > button.icon-button {
-    justify-self: center;
-  }
-  .design-property-inspector-responsive-rule .select-trigger {
-    grid-column: 1;
-    width: 100%;
-  }
-  .design-property-inspector-responsive-rule code {
-    grid-column: 1/-1;
-    color: var(--fg-muted);
-    font-family: var(--font-family-mono);
-    font-size: var(--font-size-1);
-    line-height: var(--line-height-1);
-  }
 }

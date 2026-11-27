@@ -136,11 +136,8 @@ export interface PendingVisualStyleEdit {
   originalStyles: Record<string, string>;
   updatedAt: number;
   /**
-   * §6.4 — breakpoint scope active when the edit was made. When present the
-   * edit must be applied as a width-scoped override (apply-visual-edit with
-   * `activeFrameWidthPx`), not a base write. `upperBoundPx` is the Framer
-   * cascade bound (just below the next-wider frame); null means the active
-   * frame was the widest context (base edit).
+   * Breakpoint scope of an edit queued before width-scoped overrides were
+   * retired. New edits never carry one.
    */
   breakpoint?: {
     activeWidthPx: number;
@@ -1784,7 +1781,7 @@ export function formatPendingVisualStylePrompt(args: {
       ? "At least one React anchor is repeated at runtime or resolves to a shared component definition. Inspect map/conditional/component call sites and confirm whether the change should affect one instance or every instance before writing source."
       : "",
     hasBreakpointScopedEdits
-      ? "Edits that carry a `breakpoint` field were made while a narrower breakpoint frame was active: apply them as width-scoped overrides (apply-visual-edit with `activeFrameWidthPx` set to breakpoint.activeWidthPx), NOT as base writes — base values must keep rendering at wider viewports. When breakpoint.editScope is `only`, confine the override to breakpoint.activeWidthPx through breakpoint.upperBoundPx; otherwise use the normal desktop-down cascade."
+      ? "Edits that carry a `breakpoint` field were queued for one width before width-scoped overrides were retired, and no tool writes those overrides now. Do not apply them at every width on your own: ask the user whether to apply them everywhere or to get the same result with intrinsic layout (wrap, fill/hug, min/max sizes, auto-fit grid columns)."
       : "",
     (args.liveEdits ?? []).some(
       (edit) => edit.kind === "structure" && edit.removed,

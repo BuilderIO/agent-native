@@ -3,7 +3,6 @@ import { PresenceBar } from "@agent-native/toolkit/collab-ui";
 import type { AgentShareDestination } from "@agent-native/toolkit/sharing";
 import { maxPenCornerRadius } from "@shared/pen-path";
 import {
-  IconArrowsDown,
   IconX,
   IconCode,
   IconArchive,
@@ -17,7 +16,6 @@ import {
   IconMessageCircle,
 } from "@tabler/icons-react";
 
-import { BreakpointDeviceControl } from "@/components/design/BreakpointBar";
 import { DesignEditorSkeleton } from "@/components/design/DesignEditorSkeleton";
 import { DesignBottomToolbar } from "@/components/design/editor/DesignBottomToolbar";
 import { InteractZoomControl } from "@/components/design/editor/InteractZoomControl";
@@ -30,13 +28,6 @@ import { ReviewCommentsPanel } from "@/components/design/ReviewCommentsPanel";
 import { ShareLivePreview } from "@/components/design/ShareLivePreview";
 import { DesignAccessState } from "@/components/DesignAccessState";
 import { Button } from "@/components/ui/button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Spinner } from "@/components/ui/spinner";
 import { Switch } from "@/components/ui/switch";
 import {
@@ -52,7 +43,7 @@ import {
 } from "@/lib/design-import-file-picker";
 import { cn } from "@/lib/utils";
 
-import type { ResponsiveEditScope, ShareExportFormat } from "./command-types";
+import type { ShareExportFormat } from "./command-types";
 import { layoutMoveRefusalMessageKey } from "./commands/align-selection";
 import { resolveUrlScreen } from "./derive/url-screen";
 import type { EditorActiveScreenAndGeometry } from "./domains/use-editor-active-screen-and-geometry";
@@ -202,7 +193,6 @@ export function renderDesignEditorView({
     isMobileViewport,
     commentsPanelOpen,
     setCommentsPanelOpen,
-    activeBreakpointWidthState,
     handleInteractionStateChange,
   } = editorHistory;
   const {
@@ -245,15 +235,10 @@ export function renderDesignEditorView({
     updateScreenSourceMutation,
     exportHtmlMutation,
     exportZipMutation,
-    addBreakpointMutation,
-    removeBreakpointMutation,
-    updateBreakpointMutation,
     handleApplyReviewFeedback,
   } = editorGenerationAndAccess;
   const {
     postAuthIntent,
-    breakpointFramesHidden,
-    setBreakpointFramesHidden,
     editorPreferences,
     setEditorPreferences,
     getComponentExpectedFiles,
@@ -275,16 +260,10 @@ export function renderDesignEditorView({
     tweakMutationsEnabled,
   } = editorFilesAndSaving;
   const {
-    responsiveEditScope,
     activeFile,
-    designBreakpoints,
-    handleBreakpointBarSelect,
-    handleResponsiveEditScopeChange,
-    activeScreenBaseWidthPx,
     activeScreenSnapshotOnly,
     activeOverviewScreen,
     activeCanvasSourceType,
-    handleBreakpointBarRemove,
   } = editorActiveScreenAndGeometry;
   const {
     currentUser,
@@ -430,12 +409,7 @@ export function renderDesignEditorView({
     requestLocalhostWrite,
     localhostScreenConnections,
   } = editorSourceAndSync;
-  const {
-    applyToSourcePending,
-    handleApplyToSource,
-    handleBreakpointBarAdd,
-    handleBreakpointChangeWidth,
-  } = editorScreenRendering;
+  const { applyToSourcePending, handleApplyToSource } = editorScreenRendering;
   const signInToShareHref = buildSignInHrefForDesignIntent("share");
   const canApplyPendingVisualEditsWithAgent =
     editorToolsAndVectors.canChatWithAgent;
@@ -726,76 +700,6 @@ export function renderDesignEditorView({
   }
 
   const questionFlowActive = pendingQuestionsVisible;
-
-  const deviceFrameControl = (
-    <BreakpointDeviceControl
-      breakpoints={designBreakpoints}
-      activeWidthPx={activeBreakpointWidthState}
-      baseWidthPx={activeScreenBaseWidthPx}
-      canEdit={canEditDesign}
-      mutationPending={
-        addBreakpointMutation.isPending ||
-        removeBreakpointMutation.isPending ||
-        updateBreakpointMutation.isPending
-      }
-      showAllFrames={!breakpointFramesHidden}
-      onShowAllFramesChange={(value) => setBreakpointFramesHidden(!value)}
-      onSelect={handleBreakpointBarSelect}
-      onAdd={canEditDesign ? handleBreakpointBarAdd : undefined}
-      onRemove={canEditDesign ? handleBreakpointBarRemove : undefined}
-      onChangeWidth={canEditDesign ? handleBreakpointChangeWidth : undefined}
-    />
-  );
-  const responsiveEditScopeControl =
-    activeBreakpointWidthState === undefined ? null : (
-      <Select
-        value={responsiveEditScope}
-        onValueChange={(value) =>
-          handleResponsiveEditScopeChange(value as ResponsiveEditScope)
-        }
-      >
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <SelectTrigger
-              className="size-7 shrink-0 justify-center p-0 [&>svg:last-child]:hidden"
-              aria-label={t("designEditor.breakpointBar.scope.label")}
-              title={
-                responsiveEditScope === "only"
-                  ? t("designEditor.breakpointBar.scope.only")
-                  : t("designEditor.breakpointBar.scope.cascadeSmaller")
-              }
-            >
-              <IconArrowsDown className="size-3.5" aria-hidden="true" />
-              <SelectValue className="sr-only" />
-            </SelectTrigger>
-          </TooltipTrigger>
-          <TooltipContent side="bottom">
-            {responsiveEditScope === "only"
-              ? t("designEditor.breakpointBar.scope.only")
-              : t("designEditor.breakpointBar.scope.cascadeSmaller")}
-          </TooltipContent>
-        </Tooltip>
-        <SelectContent>
-          <SelectItem value="cascade-smaller">
-            {t("designEditor.breakpointBar.scope.cascadeSmaller")}
-          </SelectItem>
-          <SelectItem value="only">
-            {t("designEditor.breakpointBar.scope.only")}
-          </SelectItem>
-        </SelectContent>
-      </Select>
-    );
-
-  const screenBreakpointControls = (
-    <div className="design-sidebar-property-group">
-      <div className="flex min-w-0 items-center gap-1">
-        <div className="min-w-0 flex-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {deviceFrameControl}
-        </div>
-        {responsiveEditScopeControl}
-      </div>
-    </div>
-  );
 
   const projectMenu = renderProjectMenu({
     editorCore,
@@ -1272,7 +1176,6 @@ export function renderDesignEditorView({
       : undefined,
     onRemoveScreen: canEditDesign ? handleRemoveSelectedScreen : undefined,
     screenSourcePending: updateScreenSourceMutation.isPending,
-    screenBreakpointControls,
     pageStyles,
     selectedScreenElement,
     onSelectedScreenStyleChange: canEditActiveVisualScreen

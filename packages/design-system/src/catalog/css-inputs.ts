@@ -97,10 +97,6 @@ export const designPropertyInspectorCssInputs = {
   "--inspector-gap": inspectorGap,
   "--inspector-inset-end": inspectorInsetEnd,
   "--inspector-inset-start": inspectorInsetStart,
-  "--inspector-rule-width": {
-    fallback: "11rem",
-    description: "Maximum width of the responsive rule selector.",
-  },
   "--inspector-section-header-height": inspectorSectionHeaderHeight,
 } as const satisfies CssInputs;
 

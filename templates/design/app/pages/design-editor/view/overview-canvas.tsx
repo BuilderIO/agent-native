@@ -127,9 +127,6 @@ export function renderOverviewCanvas({
     canCommentDesign,
     reviewSendingThreadId,
     publicVisualEdit,
-    addBreakpointMutation,
-    removeBreakpointMutation,
-    updateBreakpointMutation,
   } = editorGenerationAndAccess;
   const {
     overviewScreens,
@@ -157,7 +154,6 @@ export function renderOverviewCanvas({
     handleOverviewBreakpointContentHeightChange,
     handleOverviewScreenContentNaturalHeightChange,
     boardFileContent,
-    handleOverviewRemoveBreakpoint,
   } = editorActiveScreenAndGeometry;
   const {
     suppressLineupRecenter,
@@ -260,9 +256,7 @@ export function renderOverviewCanvas({
     handleBoardTextEditingStateChange,
     handleBoardElementDblClickText,
     handleBoardVisualStyleBatchChange,
-    handleOverviewAddBreakpoint,
     handleOverviewActiveBreakpointChange,
-    handleOverviewChangeBreakpointWidth,
     renderScreenContent,
     renderBreakpointContent,
   } = editorScreenRendering;
@@ -396,20 +390,7 @@ export function renderOverviewCanvas({
         breakpoints={{
           onBreakpointContentHeightChange:
             handleOverviewBreakpointContentHeightChange,
-          onAddBreakpoint: widgetEmbed
-            ? undefined
-            : handleOverviewAddBreakpoint,
-          breakpointMutationPending:
-            addBreakpointMutation.isPending ||
-            removeBreakpointMutation.isPending ||
-            updateBreakpointMutation.isPending,
           onActiveBreakpointChange: handleOverviewActiveBreakpointChange,
-          onRemoveBreakpoint: canEditDesign
-            ? handleOverviewRemoveBreakpoint
-            : undefined,
-          onChangeBreakpointWidth: canEditDesign
-            ? handleOverviewChangeBreakpointWidth
-            : undefined,
           onEditBreakpoint: handleOverviewEditBreakpoint,
           renderBreakpointContent,
         }}

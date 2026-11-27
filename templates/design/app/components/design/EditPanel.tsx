@@ -385,7 +385,6 @@ interface EditPanelProps {
   onAddLocalhostScreen?: () => void;
   onRemoveScreen?: () => void;
   screenSourcePending?: boolean;
-  screenBreakpointControls?: ReactNode;
   pageStyles?: Record<string, string>;
   selectedScreenElement?: ElementInfo | null;
   onSelectedScreenStyleChange?: StyleChangeHandler;
@@ -1038,7 +1037,6 @@ function ScreenGeometryProperties({
   onAddLocalhostScreen,
   onRemoveScreen,
   screenSourcePending = false,
-  screenBreakpointControls,
 }: {
   screen: ScreenGeometrySelection;
   onGeometryChange?: (
@@ -1069,7 +1067,6 @@ function ScreenGeometryProperties({
   onAddLocalhostScreen?: () => void;
   onRemoveScreen?: () => void;
   screenSourcePending?: boolean;
-  screenBreakpointControls?: ReactNode;
 }) {
   const t = useT();
   const noop = useCallback(() => {}, []);
@@ -1294,7 +1291,6 @@ function ScreenGeometryProperties({
             </div>
           ) : null}
         </div>
-        {screenBreakpointControls}
       </PanelSection>
       <PanelSection title={t("editPanel.sections.positionLayout")}>
         <div className="design-sidebar-property-group">
@@ -2106,7 +2102,6 @@ export const EditPanel = memo(function EditPanel({
   onAddLocalhostScreen,
   onRemoveScreen,
   screenSourcePending,
-  screenBreakpointControls,
   pageStyles = {},
   selectedScreenElement,
   onSelectedScreenStyleChange,
@@ -2878,7 +2873,6 @@ export const EditPanel = memo(function EditPanel({
                         {...(screenSourcePending !== undefined
                           ? { screenSourcePending }
                           : {})}
-                        screenBreakpointControls={screenBreakpointControls}
                       />
                       {onLayoutGridChange ? (
                         <LayoutGridProperties
@@ -3200,12 +3194,6 @@ export const EditPanel = memo(function EditPanel({
                           ? { shaderContext }
                           : {})}
                       />
-                      {/* The breakpoint control also sits in the Screen section; an
-                      element's responsive edits need it within reach too. */}
-                      <PanelSection title={t("editPanel.sections.responsive")}>
-                        {screenBreakpointControls}
-                      </PanelSection>
-
                       <SelectionColorsProperties
                         elements={effectiveSelectedElements}
                         scopes={selectionColorScopes}

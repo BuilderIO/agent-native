@@ -1032,7 +1032,6 @@ export const PARTS: readonly PartDefinition[] = [
       "position-pair",
       "property-actions",
       "property-popup",
-      "responsive-rule",
       "section",
       "selection",
       "transform",
