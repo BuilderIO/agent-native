@@ -756,6 +756,7 @@ describe("caps on every board writer", () => {
       sql: "DELETE FROM design_files WHERE design_id = ?",
       args: ["full-data"],
     });
+    // oracle-change: add-breakpoint was removed, so it no longer needs a board data cap
     const before = (await designRow("full-data")).data;
     await expect(
       asCapabilityOnly("full-data", () =>

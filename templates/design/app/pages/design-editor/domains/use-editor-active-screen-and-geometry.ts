@@ -404,7 +404,6 @@ export function useEditorActiveScreenAndGeometry({
     effectiveLiveEditRegistrationCapabilitiesByScreenId,
     setEffectiveLiveEditRegistrationCapabilitiesByScreenId,
   ] = useState<Record<string, string>>({});
-  // TODO(breakpoint-removal): delete this constant scope from the commands.
   const responsiveEditScopeRef = useRef<ResponsiveEditScope>("cascade-smaller");
   const applyGeometryHistoryContentChangesRef = useRef<
     (
@@ -1387,8 +1386,6 @@ export function useEditorActiveScreenAndGeometry({
       : null;
   }, [activeFile?.id, designDataJson]);
 
-  // TODO(breakpoint-removal): breakpoint frames are width previews, so no
-  // edit is ever scoped to one; delete this bound from the commands.
   const activeBreakpointUpperBoundPx: number | null = null;
   const activeBreakpointUpperBoundAtEvent = useCallback(
     (): number | null => null,

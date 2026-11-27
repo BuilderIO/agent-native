@@ -1780,13 +1780,6 @@ export function useEditorToolsAndVectors({
     ],
   );
 
-  // BP-DEEP item 5 — Framer-style click-to-target: picking a BASE screen
-  // frame (a regular Screen, not one of its breakpoint sub-frames) always
-  // returns the active edit target to Base. This avoids
-  // leaving activeBreakpointWidthState pointed at a breakpoint
-  // that's no longer the visibly-focused frame. Only resets when a
-  // breakpoint is ACTUALLY active, so plain screen-to-screen picking while
-  // already on Base doesn't fire a redundant mutation on every click.
   // PF8: onPick has no unstable deps (state setters + refs + a
   // zero-dep useCallback) — hoisting removes a fresh-arrow-per-render prop
   // on MultiScreenCanvas without changing behavior.

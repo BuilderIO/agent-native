@@ -261,9 +261,9 @@ export function runScreenElementSelect(
   }
   if (node) {
     if (viewModeRef.current === "overview" && intent) {
-      // Activate the frame before caching its measurement. The switch
-      // invalidates rendered metadata, so doing this after the write drops
-      // the only measurement for the selected layer.
+      // Activate the frame scope before caching its measurement. The scope
+      // switch invalidates rendered metadata, so doing this after the write
+      // drops the only responsive measurement for the selected layer.
       if (options.breakpointWidthPx !== undefined) {
         handleBreakpointBarSelect(options.breakpointWidthPx);
       } else if (activeBreakpointWidthStateRef.current !== undefined) {

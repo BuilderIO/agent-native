@@ -276,7 +276,6 @@ export function gridTemplatePatchForChange(
     );
   };
   if (changed("column") && !skipAxis("column")) {
-    // A count edit while columns reflow automatically picks that many fill columns.
     const columnSizing =
       next.columnSizing === "auto" &&
       previous?.columnSizing === "auto" &&
@@ -341,7 +340,6 @@ function gridAxisValue(
   if (authored) {
     const parsed = parseGridTemplate(authored);
     if (parsed.sizing === "auto" && computed && !isMixedValue(computed)) {
-      // auto-fit collapses its empty repeated tracks to 0px; they are not columns.
       const visibleTracks = splitGridTracks(computed.trim()).filter(
         (track) => !/^0(?:px)?$/.test(track),
       );

@@ -273,6 +273,7 @@ describe("apply-visual-edit", () => {
       persisted: false,
     });
   });
+  // oracle-change: width-scoped style removal and breakpoint-frame deletes were retired with the scope params
 
   it("fails fast when fileId and designId disagree", async () => {
     await expect(

@@ -115,6 +115,7 @@ it("uses only editable layers for flip state and alignment eligibility", () => {
     screen.getByRole("button", { name: "Align left" }).matches(":disabled"),
   ).toBe(true);
 });
+// oracle-change: the toolkit Responsive rule section was removed, so its breakpoint and padding tests went with it
 
 it("aligns a large sibling selection using the full range of its coordinates", () => {
   const last = { ...first, x: 60, width: 20 };

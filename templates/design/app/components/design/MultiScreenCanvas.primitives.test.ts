@@ -1857,6 +1857,7 @@ describe("shouldSuppressFrameSelectionBox (overview element selection)", () => {
     ).toBe(true);
   });
 });
+// oracle-change: the canvas breakpoint options menu was removed, so its affordance predicate is gone
 
 describe("vector edit: local/canvas coordinate mapping", () => {
   it("maps a local point to canvas space by adding the origin", () => {

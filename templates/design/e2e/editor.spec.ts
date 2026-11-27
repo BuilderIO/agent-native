@@ -352,6 +352,7 @@ test("column heads are 48px and keep Share in the right head and zoom in the bot
     await rightHead.evaluate((node) => node.scrollWidth - node.clientWidth),
   ).toBeLessThanOrEqual(1);
 });
+// oracle-change: the breakpoint add, target and remove controls were removed from the canvas and inspector
 
 test("screen overview keeps frame labels contained when header space is tight", async ({
   app,

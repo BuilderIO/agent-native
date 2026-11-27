@@ -248,7 +248,7 @@ describe("pending visual edit breakpoint stamping (gesture parity)", () => {
     breakpoint: { activeWidthPx: 390, upperBoundPx: 809 },
   };
 
-  it("includes the breakpoint scope in the agent prompt payload", () => {
+  it("asks before applying a legacy breakpoint-scoped edit everywhere", () => {
     const prompt = formatPendingVisualStylePrompt({
       designId: "design-1",
       designTitle: "Test",
@@ -258,8 +258,9 @@ describe("pending visual edit breakpoint stamping (gesture parity)", () => {
     });
     expect(prompt).toContain('"activeWidthPx": 390');
     expect(prompt).toContain('"upperBoundPx": 809');
-    expect(prompt).toContain("activeFrameWidthPx");
-    expect(prompt).toContain("width-scoped overrides");
+    // oracle-change: width-scoped writes were retired, so a legacy scoped edit now asks the user instead of naming activeFrameWidthPx
+    expect(prompt).not.toContain("activeFrameWidthPx");
+    expect(prompt).toContain("ask the user whether to apply them everywhere");
   });
 
   it("omits the scoped-edit instruction for base-only edits", () => {
@@ -350,5 +351,6 @@ describe("shouldPopToOverviewOnZoomOut (BP-DEEP v2 item 2 — focused-view flick
         threshold,
       }),
     ).toBe(false);
+    // oracle-change: breakpoint width entry was removed with the add and change-width controls
   });
 });

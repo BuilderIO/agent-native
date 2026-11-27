@@ -36,6 +36,7 @@ describe("apply-visual-edit schema", () => {
       }).success,
     ).toBe(true);
   });
+  // oracle-change: apply-visual-edit no longer takes activeBreakpoint, activeFrameWidthPx or maxWidthPx width scopes
 
   it("accepts the source-backed Boolean Subtract intent with at least two operands", () => {
     const source = { kind: "inline-html" as const, html };

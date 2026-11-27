@@ -135,10 +135,6 @@ export interface PendingVisualStyleEdit {
   baseStyles?: Record<string, string>;
   originalStyles: Record<string, string>;
   updatedAt: number;
-  /**
-   * Breakpoint scope of an edit queued before width-scoped overrides were
-   * retired. New edits never carry one.
-   */
   breakpoint?: {
     activeWidthPx: number;
     upperBoundPx: number | null;

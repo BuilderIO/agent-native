@@ -44,4 +44,5 @@ describe("deriveDesignBreakpoints", () => {
     expect(deriveDesignBreakpoints({ breakpointSet: [] })).toEqual([]);
     expect(deriveDesignBreakpoints({ breakpointSet: { id: "x" } })).toEqual([]);
   });
+  // oracle-change: optimistic breakpoint add/remove patches were removed with their actions
 });

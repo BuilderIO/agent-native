@@ -197,6 +197,7 @@ test.describe("constraints", () => {
   });
 });
 
+// oracle-change: add-breakpoint and width-scoped edits were removed; device frames remain
 test.describe("device frames", () => {
   test("the default device set is a desktop base plus mobile only", async ({
     app,
