@@ -994,8 +994,7 @@ export default defineAction({
       const oneStyle =
         editIntents.length === 1 &&
         editIntents[0]?.kind === "style" &&
-        editIntents[0].operation !== "remove" &&
-        editIntents[0].value !== undefined;
+        editIntents[0].operation !== "remove";
       const oneText =
         editIntents.length === 1 &&
         editIntents[0]?.kind === "textContent" &&
@@ -1252,11 +1251,12 @@ export default defineAction({
     const persistChange = changed || linksAdded;
 
     const lastResult = batch.results[batch.results.length - 1];
-    if (lastResult?.target) {
+    const lastIntent = editIntents.at(-1);
+    if (lastResult?.target && lastIntent) {
       agentUpdateSelection(file.id, {
         selection: agentSelectionDescriptor(
           lastResult.target,
-          editIntentLabel(editIntents[editIntents.length - 1]!),
+          editIntentLabel(lastIntent),
         ),
         nodeId: lastResult.target.nodeId,
         editingFile: file.filename,

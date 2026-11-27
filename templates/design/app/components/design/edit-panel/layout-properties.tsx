@@ -239,8 +239,10 @@ export function gridTemplateForTracks(
   if (sizing === "custom" && authoredTemplate) return authoredTemplate;
   if (sizing === "auto") {
     const keyword =
-      authoredTemplate?.trim().match(AUTO_REPEAT_TEMPLATE)?.[1].toLowerCase() ??
-      "auto-fit";
+      authoredTemplate
+        ?.trim()
+        .match(AUTO_REPEAT_TEMPLATE)?.[1]
+        ?.toLowerCase() ?? "auto-fit";
     const min = Math.max(0, fixedSize ?? DEFAULT_AUTO_COLUMN_MIN_WIDTH);
     return `repeat(${keyword}, minmax(${min}px, 1fr))`;
   }
