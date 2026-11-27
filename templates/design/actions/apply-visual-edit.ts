@@ -1251,13 +1251,15 @@ export default defineAction({
     const persistChange = changed || linksAdded;
 
     const lastResult = batch.results[batch.results.length - 1];
-    const lastIntent = editIntents[editIntents.length - 1];
-    // oxlint-disable-next-line typescript/no-unnecessary-condition -- this project opts out of noUncheckedIndexedAccess, but an empty intent list leaves both reads undefined
-    if (lastResult?.target && lastIntent) {
+    const lastIntent = editIntents.reduce<EditIntent | null>(
+      (_, intent) => intent,
+      null,
+    );
+    if (lastResult?.target) {
       agentUpdateSelection(file.id, {
         selection: agentSelectionDescriptor(
           lastResult.target,
-          editIntentLabel(lastIntent),
+          lastIntent ? editIntentLabel(lastIntent) : undefined,
         ),
         nodeId: lastResult.target.nodeId,
         editingFile: file.filename,
