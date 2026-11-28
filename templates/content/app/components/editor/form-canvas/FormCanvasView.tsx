@@ -1,0 +1,444 @@
+import { useT } from "@agent-native/core/client/i18n";
+import { BlockRegistryProvider } from "@agent-native/toolkit/app/blocks";
+import type {
+  ContentDatabaseView,
+  DocumentProperty,
+  DocumentPropertyValue,
+} from "@shared/api";
+import type { ContentFormPage } from "@shared/form-page-schemas";
+import { FORM_TITLE_QUESTION_KEY } from "@shared/form-question-block";
+import { IconExternalLink, IconPencil } from "@tabler/icons-react";
+import { lazy, Suspense, useCallback, useMemo, useRef, useState } from "react";
+import { Link, useNavigate } from "react-router";
+import { toast } from "sonner";
+
+import {
+  contentBlockRegistry,
+  createContentBlockRenderContext,
+} from "@/blocks/contentBlockRegistry";
+import { QueryErrorState } from "@/components/QueryErrorState";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { useSubmitContentDatabaseForm } from "@/hooks/use-content-database";
+import {
+  useContentFormPage,
+  useCreateContentFormPage,
+} from "@/hooks/use-content-form-page";
+import { useDocument } from "@/hooks/use-documents";
+
+import { DatabaseFormView } from "../database/FormView";
+import {
+  FormCanvasContext,
+  type FormCanvasColumn,
+  type FormCanvasFillValue,
+} from "./form-canvas-context";
+import { mergeFormCanvasColumns } from "./FormPageProvider";
+
+const VisualEditor = lazy(async () => {
+  const module = await import("../VisualEditor");
+  return { default: module.VisualEditor };
+});
+
+function isEmptyAnswer(value: unknown) {
+  if (value === null || value === undefined) return true;
+  if (typeof value === "string") return value.trim().length === 0;
+  if (Array.isArray(value)) return value.length === 0;
+  return false;
+}
+
+function FormSkeleton() {
+  return (
+    <div className="mx-auto grid w-full max-w-2xl gap-6 px-4 py-10 sm:px-6">
+      <Skeleton className="h-8 w-1/2" />
+      <Skeleton className="h-4 w-3/4" />
+      {[0, 1, 2].map((index) => (
+        <div key={index} className="grid gap-2">
+          <Skeleton className="h-5 w-1/3" />
+          <Skeleton className="h-9 w-full" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function useMakeFormPage(
+  databaseId: string,
+  databaseDocumentId: string,
+) {
+  const t = useT();
+  const navigate = useNavigate();
+  const create = useCreateContentFormPage(databaseDocumentId);
+  const make = useCallback(
+    async (viewId: string) => {
+      try {
+        const made = await create.mutateAsync({
+          databaseId,
+          viewId,
+          idempotencyKey: `form-page-${crypto.randomUUID()}`,
+        });
+        void navigate(`/page/${made.documentId}`);
+        return true;
+      } catch {
+        toast.error(t("formCanvas.makePageFailed"));
+        return false;
+      }
+    },
+    [create, databaseId, navigate, t],
+  );
+  return { make, pending: create.isPending };
+}
+
+interface FormCanvasViewProps {
+  databaseId: string;
+  databaseDocumentId: string;
+  databaseTitle: string;
+  view: ContentDatabaseView;
+  properties: DocumentProperty[];
+  canEdit: boolean;
+  makingPage?: boolean;
+}
+
+export function FormCanvasView(props: FormCanvasViewProps) {
+  const t = useT();
+  const read = useContentFormPage(
+    props.makingPage
+      ? undefined
+      : { databaseId: props.databaseId, viewId: props.view.id },
+  );
+  const { make, pending } = useMakeFormPage(
+    props.databaseId,
+    props.databaseDocumentId,
+  );
+  if (props.makingPage || read.isLoading) return <FormSkeleton />;
+  if (read.isError) {
+    return (
+      <div className="mx-auto w-full max-w-2xl px-4 py-10 sm:px-6">
+        <QueryErrorState
+          compact
+          onRetry={() => void read.refetch()}
+          retrying={read.isFetching}
+        />
+      </div>
+    );
+  }
+  const form = read.data?.form ?? null;
+  if (!form?.pageDocumentId) {
+    return (
+      <DatabaseFormView
+        {...props}
+        action={
+          props.canEdit ? (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={pending}
+              onClick={() => void make(props.view.id)}
+            >
+              <IconPencil />
+              {t("formCanvas.makePage")}
+            </Button>
+          ) : null
+        }
+      />
+    );
+  }
+  if (!form.pageAvailable) {
+    return (
+      <div className="mx-auto grid w-full max-w-2xl justify-items-start gap-3 px-4 py-10 sm:px-6">
+        <p className="text-sm text-muted-foreground">
+          {t("formCanvas.pageMissing")}
+        </p>
+        {props.canEdit ? (
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={pending}
+            onClick={() => void make(props.view.id)}
+          >
+            {t("formCanvas.newPage")}
+          </Button>
+        ) : null}
+      </div>
+    );
+  }
+  return (
+    <CanvasForm
+      form={form}
+      pageDocumentId={form.pageDocumentId}
+      databaseTitle={props.databaseTitle}
+      canEdit={props.canEdit}
+    />
+  );
+}
+
+export function collectCanvasAnswers(
+  questions: Iterable<{ propertyId: string; required: boolean }>,
+  answers: Readonly<Record<string, DocumentPropertyValue>>,
+): {
+  missing: Record<string, string>;
+  title: string | undefined;
+  propertyValues: Record<string, DocumentPropertyValue>;
+} {
+  const asked = new Map<string, boolean>();
+  for (const question of questions) {
+    asked.set(
+      question.propertyId,
+      (asked.get(question.propertyId) ?? false) || question.required,
+    );
+  }
+  const missing: Record<string, string> = {};
+  const propertyValues: Record<string, DocumentPropertyValue> = {};
+  for (const [propertyId, required] of asked) {
+    const answer = answers[propertyId];
+    if (isEmptyAnswer(answer)) {
+      if (required) missing[propertyId] = "required";
+    } else if (propertyId !== FORM_TITLE_QUESTION_KEY) {
+      propertyValues[propertyId] = answer ?? null;
+    }
+  }
+  const title = asked.has(FORM_TITLE_QUESTION_KEY)
+    ? answers[FORM_TITLE_QUESTION_KEY]
+    : undefined;
+  return {
+    missing,
+    title: typeof title === "string" ? title : undefined,
+    propertyValues,
+  };
+}
+
+function submitProblems(error: unknown): Record<string, string> | null {
+  const details = (error as { details?: { problems?: unknown } } | null)
+    ?.details;
+  if (!Array.isArray(details?.problems)) return null;
+  const found: Record<string, string> = {};
+  for (const problem of details.problems as unknown[]) {
+    const { question, message } = (problem ?? {}) as {
+      question?: unknown;
+      message?: unknown;
+    };
+    if (typeof question === "string" && typeof message === "string") {
+      found[question] ??= message;
+    }
+  }
+  return Object.keys(found).length > 0 ? found : null;
+}
+
+function CanvasForm({
+  form,
+  pageDocumentId,
+  databaseTitle,
+  canEdit,
+}: {
+  form: ContentFormPage;
+  pageDocumentId: string;
+  databaseTitle: string;
+  canEdit: boolean;
+}) {
+  const t = useT();
+  const page = useDocument(pageDocumentId);
+  const submit = useSubmitContentDatabaseForm(form.databaseDocumentId);
+  const [answers, setAnswers] = useState<Record<string, DocumentPropertyValue>>(
+    {},
+  );
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [sentDocumentId, setSentDocumentId] = useState<string | null>(null);
+  const [generation, setGeneration] = useState(0);
+  const questions = useRef(
+    new Map<string, { propertyId: string; required: boolean }>(),
+  );
+  const keys = useRef(new Map<string, string>());
+  const rootRef = useRef<HTMLDivElement>(null);
+  const columns = useMemo<ReadonlyMap<string, FormCanvasColumn>>(
+    () => mergeFormCanvasColumns(form, new Map()),
+    [form],
+  );
+  const ctx = useMemo(
+    () =>
+      createContentBlockRenderContext({
+        documentId: pageDocumentId,
+        canEdit: false,
+      }),
+    [pageDocumentId],
+  );
+  const setAnswer = useCallback(
+    (propertyId: string, value: DocumentPropertyValue) => {
+      setAnswers((current) => ({ ...current, [propertyId]: value }));
+      setErrors((current) => {
+        if (!(propertyId in current)) return current;
+        const next = { ...current };
+        delete next[propertyId];
+        return next;
+      });
+    },
+    [],
+  );
+  const registerQuestion = useCallback<FormCanvasFillValue["registerQuestion"]>(
+    (blockId, question) => {
+      questions.current.set(blockId, question);
+      return () => {
+        if (questions.current.get(blockId) === question) {
+          questions.current.delete(blockId);
+        }
+      };
+    },
+    [],
+  );
+  const fill = useMemo<FormCanvasFillValue>(
+    () => ({
+      mode: "fill",
+      columns,
+      answers,
+      errors,
+      setAnswer,
+      registerQuestion,
+    }),
+    [answers, columns, errors, registerQuestion, setAnswer],
+  );
+
+  const focusFirstProblem = (found: Record<string, string>) => {
+    requestAnimationFrame(() => {
+      const target = [
+        ...(rootRef.current?.querySelectorAll<HTMLElement>(
+          "[data-form-question]",
+        ) ?? []),
+      ].find((element) => {
+        const key = element.dataset.formQuestion;
+        return key !== undefined && key in found;
+      });
+      target?.scrollIntoView({ block: "center" });
+      target
+        ?.querySelector<HTMLElement>("input, textarea, button")
+        ?.focus({ preventScroll: true });
+    });
+  };
+
+  async function send() {
+    const collected = collectCanvasAnswers(questions.current.values(), answers);
+    setErrors(collected.missing);
+    if (Object.keys(collected.missing).length > 0) {
+      focusFirstProblem(collected.missing);
+      return;
+    }
+    const { title, propertyValues } = collected;
+    const payload = JSON.stringify([form.viewId, title, propertyValues]);
+    const idempotencyKey = keys.current.get(payload) ?? crypto.randomUUID();
+    keys.current.set(payload, idempotencyKey);
+    try {
+      const result = await submit.mutateAsync({
+        databaseId: form.databaseId,
+        viewId: form.viewId,
+        ...(title !== undefined ? { title } : {}),
+        propertyValues,
+        idempotencyKey,
+      });
+      keys.current.clear();
+      setSentDocumentId(result.createdDocumentId);
+      setAnswers({});
+      setErrors({});
+      setGeneration((current) => current + 1);
+    } catch (error) {
+      const problems = submitProblems(error);
+      if (problems) {
+        setErrors(problems);
+        focusFirstProblem(problems);
+      }
+    }
+  }
+
+  if (page.isLoading) return <FormSkeleton />;
+  if (page.isError || !page.data) {
+    return (
+      <div className="mx-auto w-full max-w-2xl px-4 py-10 sm:px-6">
+        <QueryErrorState
+          compact
+          onRetry={() => void page.refetch()}
+          retrying={page.isFetching}
+        />
+      </div>
+    );
+  }
+  const document = page.data;
+  const submitError = submit.error as { errorCode?: unknown } | null;
+  return (
+    <div ref={rootRef} className="mx-auto w-full max-w-2xl px-4 py-10 sm:px-6">
+      <div className="mb-6 flex items-start justify-between gap-3">
+        <h2 className="min-w-0 break-words text-2xl font-semibold tracking-tight text-foreground">
+          {document.title.trim() || databaseTitle}
+        </h2>
+        {canEdit ? (
+          <Button asChild type="button" variant="outline" size="sm">
+            <Link to={`/page/${pageDocumentId}`}>
+              <IconPencil />
+              {t("formCanvas.editForm")}
+            </Link>
+          </Button>
+        ) : null}
+      </div>
+      {sentDocumentId ? (
+        <div className="mb-6 flex items-center justify-between gap-3 rounded-lg border border-border bg-muted/35 p-4">
+          <div className="grid gap-0.5">
+            <div className="text-sm font-medium">
+              {t("database.formSubmitted")}
+            </div>
+            <div className="text-xs text-muted-foreground">
+              {t("database.formSubmittedDescription")}
+            </div>
+          </div>
+          <Button asChild type="button" variant="outline" size="sm">
+            <Link to={`/page/${sentDocumentId}`}>
+              <IconExternalLink />
+              {t("database.openPage")}
+            </Link>
+          </Button>
+        </div>
+      ) : null}
+      <FormCanvasContext.Provider value={fill}>
+        <BlockRegistryProvider registry={contentBlockRegistry} ctx={ctx}>
+          <div className="form-canvas--fill">
+            <Suspense fallback={<FormSkeleton />}>
+              <VisualEditor
+                key={`${document.updatedAt}:${generation}`}
+                content={document.content}
+                onChange={() => {}}
+                editable={false}
+              />
+            </Suspense>
+          </div>
+        </BlockRegistryProvider>
+      </FormCanvasContext.Provider>
+      <div className="mt-6 grid gap-2">
+        {Object.keys(errors).length > 0 ? (
+          <p role="alert" className="text-sm text-destructive">
+            {t("formCanvas.someAnswersNeedLook")}
+          </p>
+        ) : submit.error && !submitProblems(submit.error) ? (
+          <p role="alert" className="text-sm text-destructive">
+            {submitError?.errorCode === "form_changed"
+              ? t("formCanvas.formChanged")
+              : submit.error instanceof Error
+                ? submit.error.message
+                : t("database.formSubmitFailed")}
+          </p>
+        ) : null}
+        <div>
+          <Button
+            type="button"
+            disabled={!canEdit || submit.isPending}
+            onClick={() => void send()}
+          >
+            {submit.isPending
+              ? t("database.formSubmitting")
+              : t("database.formSubmit")}
+          </Button>
+          {!canEdit ? (
+            <p className="mt-2 text-xs text-muted-foreground">
+              {t("database.formEditorAccessRequired")}
+            </p>
+          ) : null}
+        </div>
+      </div>
+    </div>
+  );
+}

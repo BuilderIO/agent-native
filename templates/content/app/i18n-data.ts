@@ -11,6 +11,7 @@ import {
   discussionMessages,
   discussionMessagesByLocale,
 } from "./discussion-messages";
+import { formCanvasMessagesByLocale } from "./form-canvas-messages";
 import { importMessagesByLocale } from "./import-messages";
 import { linkCardMessagesByLocale } from "./link-card-messages";
 import { pageCheckMessagesByLocale } from "./page-check-messages";
@@ -2589,6 +2590,7 @@ const enUS = {
   clipEmbed: clipEmbedMessagesByLocale["en-US"],
   analyticsChart: analyticsChartMessagesByLocale["en-US"],
   linkCard: linkCardMessagesByLocale["en-US"],
+  formCanvas: formCanvasMessagesByLocale["en-US"],
   pageChecks: pageCheckMessagesByLocale["en-US"],
   backlinks: backlinkMessagesByLocale["en-US"],
   designScreen: designScreenMessagesByLocale["en-US"],
@@ -2660,6 +2662,7 @@ function mergeMessages(overrides: PartialMessages): Messages {
     clipEmbed: enUS.clipEmbed,
     analyticsChart: enUS.analyticsChart,
     linkCard: enUS.linkCard,
+    formCanvas: enUS.formCanvas,
     pageChecks: enUS.pageChecks,
     backlinks: enUS.backlinks,
     designScreen: enUS.designScreen,
@@ -3189,6 +3192,7 @@ function mergeMessagesForLocale(
     clipEmbed: clipEmbedMessagesByLocale[locale],
     analyticsChart: analyticsChartMessagesByLocale[locale],
     linkCard: linkCardMessagesByLocale[locale],
+    formCanvas: formCanvasMessagesByLocale[locale],
     pageChecks: pageCheckMessagesByLocale[locale],
     backlinks: backlinkMessagesByLocale[locale],
     designScreen: designScreenMessagesByLocale[locale],

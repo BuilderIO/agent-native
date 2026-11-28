@@ -103,6 +103,7 @@ import {
   contentBlockRegistry,
   createContentBlockRenderContext,
 } from "@/blocks/contentBlockRegistry";
+import { FormPageProvider } from "@/components/editor/form-canvas/FormPageProvider";
 import { useAgentPanelSlot } from "@/components/layout/agent-panel-host";
 import {
   type ContentCommentSurfaces,
@@ -12975,5 +12976,17 @@ function PageEditorSessionBody({
     </BlockRegistryProvider>
   );
 
-  return <PageChecksProvider value={pageChecks}>{page}</PageChecksProvider>;
+  return (
+    <PageChecksProvider value={pageChecks}>
+      <FormPageProvider
+        document={document}
+        canEdit={
+          editorCanEdit &&
+          documentCanonicalMutationsEnabled(canEdit, isSuggesting)
+        }
+      >
+        {page}
+      </FormPageProvider>
+    </PageChecksProvider>
+  );
 }

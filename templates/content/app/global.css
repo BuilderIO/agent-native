@@ -2993,6 +2993,45 @@ audio.media-block__content {
   outline-offset: 0;
 }
 
+.content-editor
+  .ProseMirror-selectednode:has(
+    > .plan-block-node[data-block-type="form-question"]
+  ) {
+  outline: none;
+}
+
+.content-editor
+  .plan-block-node[data-block-type="form-question"][data-plan-block-selected]
+  .form-question {
+  background-color: hsl(var(--muted) / 0.5);
+}
+
+.form-canvas-page
+  .content-editor[contenteditable="true"]
+  > p:first-child:has(> br.ProseMirror-trailingBreak:only-child)::before {
+  content: var(--form-canvas-welcome);
+  float: left;
+  height: 0;
+  color: hsl(var(--muted-foreground));
+  pointer-events: none;
+}
+
+.form-canvas--fill .content-editor .ProseMirror-selectednode {
+  outline: none;
+}
+
+.form-canvas--fill .content-editor p.is-empty,
+.form-canvas--fill
+  .content-editor
+  p:has(> br.ProseMirror-trailingBreak:only-child) {
+  display: none;
+}
+
+.form-canvas--fill .visual-editor-wrapper,
+.form-canvas--fill .visual-editor-wrapper .content-editor {
+  min-height: 0;
+}
+
 /* The block an open block menu acts on: the editor's selection fill laid
    over the whole block, in place of a selected block's outline or ring. */
 .content-block-menu-tint {

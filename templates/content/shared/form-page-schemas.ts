@@ -1,0 +1,54 @@
+import { z } from "zod";
+
+import { CONTENT_FORM_ANSWER_TYPES } from "./content-forms";
+import { DOCUMENT_PROPERTY_TYPES } from "./properties";
+
+export const contentFormPageColumnSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  type: z.enum(DOCUMENT_PROPERTY_TYPES),
+  answerType: z.enum(CONTENT_FORM_ANSWER_TYPES).nullable(),
+  choices: z.array(
+    z.object({
+      id: z.string(),
+      label: z.string(),
+      color: z.enum([
+        "gray",
+        "brown",
+        "orange",
+        "yellow",
+        "green",
+        "blue",
+        "purple",
+        "pink",
+        "red",
+      ]),
+    }),
+  ),
+  primaryBody: z.boolean(),
+});
+export type ContentFormPageColumn = z.infer<typeof contentFormPageColumnSchema>;
+
+export const contentFormPageSchema = z.object({
+  databaseId: z.string(),
+  viewId: z.string(),
+  viewName: z.string(),
+  databaseDocumentId: z.string(),
+  pageDocumentId: z.string().nullable(),
+  pageAvailable: z.boolean(),
+  canEdit: z.boolean(),
+  columns: z.array(contentFormPageColumnSchema),
+});
+export type ContentFormPage = z.infer<typeof contentFormPageSchema>;
+
+export const contentFormPageReadSchema = z.object({
+  form: contentFormPageSchema.nullable(),
+});
+export type ContentFormPageRead = z.infer<typeof contentFormPageReadSchema>;
+
+export const contentFormQuestionSettingsSchema = z.object({
+  propertyId: z.string(),
+  required: z.boolean(),
+  help: z.string().optional(),
+  placeholder: z.string().optional(),
+});
