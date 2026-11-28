@@ -1,5 +1,5 @@
 import {
-  absorbPendingTask,
+  absorbPendingTasksIntoTask,
   listPendingTasksForThread,
   type PendingTask,
 } from "./pending-tasks-store.js";
@@ -45,15 +45,21 @@ function waitingGroupMembers(
  * update of the group has arrived for `quietMs`, at most `maxWaitMs`. An
  * update that arrives after that gets its own turn.
  *
+ * The folded tasks are closed and `payloadFor(merged)` is saved on the task in
+ * one transaction, so a retry of the task still has every update. If that
+ * transaction fails, this throws and the other updates stay queued.
+ *
  * Returns the merged message, or null when there was nothing to merge.
  */
 export async function collectMessageGroup(
   task: PendingTask,
   incoming: IncomingMessage,
   adapter: PlatformAdapter,
+  payloadFor: (merged: IncomingMessage) => string,
   options: CollectMessageGroupOptions = {},
 ): Promise<IncomingMessage | null> {
-  if (!incoming.messageGroupId || !adapter.mergeMessageGroup) return null;
+  const mergeMessageGroup = adapter.mergeMessageGroup;
+  if (!incoming.messageGroupId || !mergeMessageGroup) return null;
   const quietMs = options.quietMs ?? MESSAGE_GROUP_QUIET_MS;
   const maxWaitMs = options.maxWaitMs ?? MESSAGE_GROUP_MAX_WAIT_MS;
   const sleep =
@@ -79,14 +85,29 @@ export async function collectMessageGroup(
     quietForMs += MESSAGE_GROUP_POLL_MS;
   }
 
-  const absorbed: IncomingMessage[] = [];
-  for (const member of waitingGroupMembers(
+  const members = waitingGroupMembers(
     task,
     incoming,
     await listPendingTasksForThread(task.platform, task.externalThreadId),
-  )) {
-    if (await absorbPendingTask(member.id)) absorbed.push(member.incoming);
-  }
-  if (absorbed.length === 0) return null;
-  return adapter.mergeMessageGroup([incoming, ...absorbed]);
+  );
+  if (members.length === 0) return null;
+  const memberMessages = new Map(
+    members.map((member) => [member.id, member.incoming]),
+  );
+  const result: { merged?: IncomingMessage } = {};
+  await absorbPendingTasksIntoTask(
+    task.id,
+    members.map((member) => member.id),
+    (absorbedTaskIds) => {
+      result.merged = mergeMessageGroup([
+        incoming,
+        ...absorbedTaskIds.flatMap((id) => {
+          const message = memberMessages.get(id);
+          return message ? [message] : [];
+        }),
+      ]);
+      return payloadFor(result.merged);
+    },
+  );
+  return result.merged ?? null;
 }

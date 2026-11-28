@@ -96,7 +96,6 @@ import {
   insertPendingTask,
   isDuplicateEventError,
   stageTaskDeliveryPayload,
-  updateProcessingTaskPayload,
   type PendingTask,
 } from "./pending-tasks-store.js";
 import {
@@ -558,18 +557,15 @@ export async function processIntegrationTask(
       task,
       parsed.incoming,
       options.adapter,
-    );
-    if (merged) {
-      parsed.incoming = merged;
-      await updateProcessingTaskPayload(task.id, JSON.stringify(parsed)).catch(
-        (err) => {
-          console.error(
-            `[integrations] Could not save the merged message group on task ${task.id}:`,
-            err,
-          );
-        },
+      (incoming) => JSON.stringify({ ...parsed, incoming }),
+    ).catch((err) => {
+      console.error(
+        `[integrations] Could not fold the message group into task ${task.id}; its other updates keep their own turns:`,
+        err,
       );
-    }
+      return null;
+    });
+    if (merged) parsed.incoming = merged;
     await recordInboundIntegrationAudit(task, parsed.incoming);
   }
 

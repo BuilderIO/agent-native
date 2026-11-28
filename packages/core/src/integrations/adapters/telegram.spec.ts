@@ -216,6 +216,54 @@ describe("telegramAdapter parseIncomingMessage", () => {
     ]);
   });
 
+  it("keeps a video and its caption", async () => {
+    const msg = await telegramAdapter().parseIncomingMessage(
+      eventWithBody(
+        update({
+          text: undefined,
+          caption: "how the meter looks",
+          video: {
+            file_id: "example-video",
+            file_name: "meter.mp4",
+            mime_type: "video/mp4",
+            file_size: 2048,
+          },
+        }),
+      ),
+    );
+    expect(msg?.text).toBe("how the meter looks");
+    expect(msg?.files).toEqual([
+      {
+        id: "example-video",
+        name: "meter.mp4",
+        mimetype: "video/mp4",
+        size: 2048,
+      },
+    ]);
+  });
+
+  it("keeps an audio file", async () => {
+    const msg = await telegramAdapter().parseIncomingMessage(
+      eventWithBody(
+        update({
+          text: undefined,
+          audio: {
+            file_id: "example-audio",
+            file_name: "call.mp3",
+            mime_type: "audio/mpeg",
+          },
+        }),
+      ),
+    );
+    expect(msg?.files).toEqual([
+      expect.objectContaining({
+        id: "example-audio",
+        name: "call.mp3",
+        mimetype: "audio/mpeg",
+      }),
+    ]);
+  });
+
   it("marks each photo of an album with the album's media_group_id", async () => {
     const msg = await telegramAdapter().parseIncomingMessage(
       eventWithBody(

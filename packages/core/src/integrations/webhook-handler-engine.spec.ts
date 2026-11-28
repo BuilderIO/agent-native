@@ -45,9 +45,17 @@ const stageTaskDeliveryPayloadMock = vi.hoisted(() => vi.fn());
 const listPendingTasksForThreadMock = vi.hoisted(() =>
   vi.fn(async (): Promise<PendingTask[]> => []),
 );
-const absorbPendingTaskMock = vi.hoisted(() => vi.fn(async () => true));
-const updateProcessingTaskPayloadMock = vi.hoisted(() =>
-  vi.fn(async () => undefined),
+const absorbPendingTasksIntoTaskMock = vi.hoisted(() =>
+  vi.fn(
+    async (
+      _taskId: string,
+      pendingTaskIds: readonly string[],
+      payloadFor: (absorbedTaskIds: readonly string[]) => string,
+    ) => {
+      payloadFor(pendingTaskIds);
+      return [...pendingTaskIds];
+    },
+  ),
 );
 const createIntegrationCampaignMock = vi.hoisted(() => vi.fn());
 const claimIntegrationCampaignMock = vi.hoisted(() => vi.fn());
@@ -79,8 +87,7 @@ vi.mock("./pending-tasks-store.js", async () => {
     ...actual,
     stageTaskDeliveryPayload: stageTaskDeliveryPayloadMock,
     listPendingTasksForThread: listPendingTasksForThreadMock,
-    absorbPendingTask: absorbPendingTaskMock,
-    updateProcessingTaskPayload: updateProcessingTaskPayloadMock,
+    absorbPendingTasksIntoTask: absorbPendingTasksIntoTaskMock,
   };
 });
 
@@ -3978,10 +3985,10 @@ describe("integration webhook handler engine resolution", () => {
       listPendingTasksForThreadMock.mockImplementation(async () => []);
     }
 
-    expect(absorbPendingTaskMock.mock.calls.map((call) => call[0])).toEqual([
-      "album-2",
-      "album-3",
-    ]);
+    const [foldedInto, folded, payloadFor] =
+      absorbPendingTasksIntoTaskMock.mock.calls[0];
+    expect(foldedInto).toBe("album-1");
+    expect(folded).toEqual(["album-2", "album-3"]);
     expect(runAgentLoopMock).toHaveBeenCalledTimes(1);
     const text =
       runAgentLoopMock.mock.calls[0]?.[0]?.messages?.at(-1)?.content?.[0]?.text;
@@ -3990,10 +3997,7 @@ describe("integration webhook handler engine resolution", () => {
     expect(text).toContain("[file] photo-11 (image/jpeg)");
     expect(text).toContain("[file] photo-12 (image/jpeg)");
 
-    const savedPayload = JSON.parse(
-      String(updateProcessingTaskPayloadMock.mock.calls[0]?.[1]),
-    );
-    expect(updateProcessingTaskPayloadMock.mock.calls[0]?.[0]).toBe("album-1");
+    const savedPayload = JSON.parse(payloadFor(["album-2", "album-3"]));
     expect(savedPayload.incoming.files).toHaveLength(3);
 
     const persisted = JSON.parse(updateThreadDataMock.mock.calls.at(-1)?.[1]);
@@ -4008,6 +4012,78 @@ describe("integration webhook handler engine resolution", () => {
         "[file] photo-12 (image/jpeg)",
       ].join("\n"),
     );
+  });
+  it("answers the first photo alone when its album cannot be folded", async () => {
+    const { processIntegrationTask } = await import("./webhook-handler.js");
+    const { telegramAdapter } = await import("./adapters/telegram.js");
+    const albumPhoto = async (messageId: number, caption?: string) =>
+      telegramAdapter().parseIncomingMessage({
+        context: {
+          __rawBody: {
+            update_id: messageId,
+            message: {
+              message_id: messageId,
+              date: 1_700_000_000,
+              chat: { id: 4242, type: "private" },
+              from: { id: 99, first_name: "QA" },
+              media_group_id: "13579",
+              ...(caption ? { caption } : {}),
+              photo: [
+                { file_id: `photo-${messageId}`, width: 1280, height: 853 },
+              ],
+            },
+          },
+        },
+      } as unknown as H3Event);
+    const queued = [
+      pendingTask({
+        id: "album-2",
+        status: "pending",
+        payload: JSON.stringify({
+          incoming: await albumPhoto(11, "receipts for March"),
+        }),
+      }),
+    ];
+    listPendingTasksForThreadMock.mockImplementation(async () => queued);
+    absorbPendingTasksIntoTaskMock.mockRejectedValueOnce(
+      new Error("database unavailable"),
+    );
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const adapter = {
+      ...createAdapter(),
+      mergeMessageGroup: telegramAdapter().mergeMessageGroup,
+    };
+
+    try {
+      await processIntegrationTask(
+        pendingTask({
+          id: "album-1",
+          payload: JSON.stringify({ incoming: await albumPhoto(10) }),
+        }),
+        {
+          adapter,
+          systemPrompt: "system",
+          actions: {},
+          model: "claude-sonnet-4-6",
+          apiKey: "",
+          ownerEmail: "dispatch+qa@integration.local",
+        },
+      );
+      expect(errorSpy).toHaveBeenCalledWith(
+        expect.stringContaining("its other updates keep their own turns"),
+        expect.objectContaining({ message: "database unavailable" }),
+      );
+    } finally {
+      listPendingTasksForThreadMock.mockImplementation(async () => []);
+      errorSpy.mockRestore();
+    }
+
+    expect(runAgentLoopMock).toHaveBeenCalledTimes(1);
+    const text =
+      runAgentLoopMock.mock.calls[0]?.[0]?.messages?.at(-1)?.content?.[0]?.text;
+    expect(text).toContain("[file] photo-10 (image/jpeg)");
+    expect(text).not.toContain("photo-11");
+    expect(text).not.toContain("receipts for March");
   });
   it("saves a photo sent without a caption to history as its file line, not an empty message", async () => {
     const { processIntegrationTask } = await import("./webhook-handler.js");

@@ -29,11 +29,12 @@ vi.mock("../db/client.js", async (importOriginal) => ({
       const { changes } = await pglite.prepare(input.sql).run(...args);
       return { rows: [], rowsAffected: changes };
     },
+    transaction: pglite.transaction,
   }),
 }));
 
 const {
-  absorbPendingTask,
+  absorbPendingTasksIntoTask,
   claimPendingTask,
   ensurePendingTasksTable,
   getNextPendingTaskForThread,
@@ -45,6 +46,7 @@ const { telegramAdapter } = await import("./adapters/telegram.js");
 
 const THREAD = "chat:4242";
 const instant = async () => {};
+const savePayload = (incoming: IncomingMessage) => JSON.stringify({ incoming });
 
 beforeAll(async () => {
   pglite = await createTestPglite();
@@ -134,6 +136,7 @@ describe("Telegram albums in the integration task queue", () => {
       leader,
       incomingOf(leader),
       telegramAdapter(),
+      savePayload,
       { sleep: instant },
     );
 
@@ -145,6 +148,7 @@ describe("Telegram albums in the integration task queue", () => {
     ]);
     expect((await getPendingTask("album-2"))?.status).toBe("completed");
     expect((await getPendingTask("album-3"))?.status).toBe("completed");
+    expect((await getPendingTask("album-2"))?.payload).toBe("{}");
     expect((await getPendingTask("other-album"))?.status).toBe("pending");
     expect((await getPendingTask("text"))?.status).toBe("pending");
     expect(await claimPendingTask("album-2")).toBeNull();
@@ -152,6 +156,9 @@ describe("Telegram albums in the integration task queue", () => {
     expect((await getNextPendingTaskForThread("telegram", THREAD))?.id).toBe(
       "other-album",
     );
+    expect(
+      incomingOf(await stored("album-1")).files?.map((file) => file.id),
+    ).toEqual(["photo-10", "photo-11", "photo-12"]);
   });
 
   it("folds an album without a caption into one message of files", async () => {
@@ -163,6 +170,7 @@ describe("Telegram albums in the integration task queue", () => {
       leader,
       incomingOf(leader),
       telegramAdapter(),
+      savePayload,
       { sleep: instant },
     );
 
@@ -183,6 +191,7 @@ describe("Telegram albums in the integration task queue", () => {
       leader,
       incomingOf(leader),
       telegramAdapter(),
+      savePayload,
       {
         sleep: async () => {
           polls += 1;
@@ -209,6 +218,7 @@ describe("Telegram albums in the integration task queue", () => {
       leader,
       incomingOf(leader),
       telegramAdapter(),
+      savePayload,
       {
         maxWaitMs: 1_000,
         sleep: async () => {
@@ -226,25 +236,134 @@ describe("Telegram albums in the integration task queue", () => {
     await queue("text", await telegramMessage(51, { text: "hello" }));
     const leader = await claimed("album-1");
     expect(
-      await collectMessageGroup(leader, incomingOf(leader), telegramAdapter(), {
-        sleep: instant,
-      }),
+      await collectMessageGroup(
+        leader,
+        incomingOf(leader),
+        telegramAdapter(),
+        savePayload,
+        {
+          sleep: instant,
+        },
+      ),
     ).toBeNull();
     expect((await getPendingTask("text"))?.status).toBe("pending");
 
     const sleep = vi.fn(instant);
     const text = await stored("text");
     expect(
-      await collectMessageGroup(text, incomingOf(text), telegramAdapter(), {
-        sleep,
-      }),
+      await collectMessageGroup(
+        text,
+        incomingOf(text),
+        telegramAdapter(),
+        savePayload,
+        {
+          sleep,
+        },
+      ),
     ).toBeNull();
     expect(sleep).not.toHaveBeenCalled();
   });
 
-  it("absorbs a queued task only once", async () => {
+  it("takes a queued task only once", async () => {
     await queue("album-1", await albumPhoto(60));
-    expect(await absorbPendingTask("album-1")).toBe(true);
-    expect(await absorbPendingTask("album-1")).toBe(false);
+    await queue("album-2", await albumPhoto(61));
+    await claimed("album-1");
+    const payload = vi.fn(() => savePayload(incomingOf({ payload: "{}" })));
+    expect(
+      await absorbPendingTasksIntoTask("album-1", ["album-2"], payload),
+    ).toEqual(["album-2"]);
+    const savedPayload = (await stored("album-1")).payload;
+    expect(
+      await absorbPendingTasksIntoTask("album-1", ["album-2"], payload),
+    ).toEqual([]);
+    expect(payload).toHaveBeenCalledTimes(1);
+    expect((await stored("album-1")).payload).toBe(savedPayload);
+  });
+
+  it("leaves the album queued when the merged message cannot be saved", async () => {
+    await queue("album-1", await albumPhoto(70));
+    await queue("album-2", await albumPhoto(71, "both pages"));
+    await queue("album-3", await albumPhoto(72));
+    const leader = await claimed("album-1");
+    const queuedPayload = (await stored("album-2")).payload;
+
+    await expect(
+      collectMessageGroup(
+        leader,
+        incomingOf(leader),
+        telegramAdapter(),
+        (merged) =>
+          JSON.stringify({
+            incoming: {
+              ...merged,
+              text: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg",
+            },
+          }),
+        { sleep: instant },
+      ),
+    ).rejects.toThrow();
+
+    expect((await stored("album-2")).status).toBe("pending");
+    expect((await stored("album-2")).payload).toBe(queuedPayload);
+    expect((await stored("album-3")).status).toBe("pending");
+    expect(
+      incomingOf(await stored("album-1")).files?.map((file) => file.id),
+    ).toEqual(["photo-70"]);
+  });
+
+  it("leaves the album queued when the task is no longer processing", async () => {
+    await queue("album-1", await albumPhoto(80));
+    await queue("album-2", await albumPhoto(81));
+    const leader = await claimed("album-1");
+    await pglite.exec(
+      "UPDATE integration_pending_tasks SET status = 'pending' WHERE id = 'album-1'",
+    );
+
+    await expect(
+      collectMessageGroup(
+        leader,
+        incomingOf(leader),
+        telegramAdapter(),
+        savePayload,
+        { sleep: instant },
+      ),
+    ).rejects.toThrow("no longer processing");
+
+    expect((await stored("album-2")).status).toBe("pending");
+    expect(
+      incomingOf(await stored("album-1")).files?.map((file) => file.id),
+    ).toEqual(["photo-80"]);
+  });
+
+  it("folds a mixed album of photos and videos with every file in order", async () => {
+    await queue("album-1", await albumPhoto(90));
+    await queue(
+      "album-2",
+      await telegramMessage(91, {
+        media_group_id: "13579",
+        video: {
+          file_id: "video-91",
+          file_name: "walkthrough.mp4",
+          mime_type: "video/mp4",
+        },
+      }),
+    );
+    await queue("album-3", await albumPhoto(92, "front and back"));
+    const leader = await claimed("album-1");
+
+    const merged = await collectMessageGroup(
+      leader,
+      incomingOf(leader),
+      telegramAdapter(),
+      savePayload,
+      { sleep: instant },
+    );
+
+    expect(merged?.text).toBe("front and back");
+    expect(merged?.files?.map((file) => [file.id, file.mimetype])).toEqual([
+      ["photo-90", "image/jpeg"],
+      ["video-91", "video/mp4"],
+      ["photo-92", "image/jpeg"],
+    ]);
   });
 });

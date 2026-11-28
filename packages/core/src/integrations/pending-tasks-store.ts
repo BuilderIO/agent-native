@@ -425,34 +425,54 @@ export async function listPendingTasksForThread(
 }
 
 /**
- * Close a still-pending task whose message was folded into another task's
- * turn. Returns false when the task is no longer pending, so two turns can
- * never take the same message.
+ * Fold still-pending tasks into the turn of a task that is processing, in one
+ * transaction: each folded task is closed and the processing task's payload
+ * is replaced together. A task that is no longer pending is skipped, so two
+ * turns never take the same message. If the processing task is no longer
+ * processing, or a write fails, nothing changes and the queued tasks keep
+ * their own turns. Returns the ids of the folded tasks.
  */
-export async function absorbPendingTask(id: string): Promise<boolean> {
+export async function absorbPendingTasksIntoTask(
+  taskId: string,
+  pendingTaskIds: readonly string[],
+  payloadFor: (absorbedTaskIds: readonly string[]) => string,
+): Promise<string[]> {
   await ensureTable();
-  const now = Date.now();
-  const { rows } = await getDbExec().execute({
-    sql: `UPDATE integration_pending_tasks
-          SET status = ?, updated_at = ?, completed_at = ?, payload = ?
-          WHERE id = ? AND status = 'pending'
-          RETURNING id`,
-    args: ["completed", now, now, "{}", id],
-  });
-  return rows.length > 0;
-}
-
-export async function updateProcessingTaskPayload(
-  id: string,
-  payload: string,
-): Promise<void> {
-  validatePendingTaskPayload(payload);
-  await ensureTable();
-  await getDbExec().execute({
-    sql: `UPDATE integration_pending_tasks
-          SET payload = ?, updated_at = ?
-          WHERE id = ? AND status = 'processing'`,
-    args: [payload, Date.now(), id],
+  const db = getDbExec();
+  if (!db.transaction) {
+    throw new Error(
+      "Folding queued messages into one turn requires database transactions.",
+    );
+  }
+  return db.transaction(async (tx) => {
+    const now = Date.now();
+    const absorbed: string[] = [];
+    for (const id of pendingTaskIds) {
+      const { rows } = await tx.execute({
+        sql: `UPDATE integration_pending_tasks
+              SET status = ?, updated_at = ?, completed_at = ?, payload = ?
+              WHERE id = ? AND status = 'pending'
+              RETURNING id`,
+        args: ["completed", now, now, "{}", id],
+      });
+      if (rows.length > 0) absorbed.push(id);
+    }
+    if (absorbed.length === 0) return absorbed;
+    const payload = payloadFor(absorbed);
+    validatePendingTaskPayload(payload);
+    const { rows } = await tx.execute({
+      sql: `UPDATE integration_pending_tasks
+            SET payload = ?, updated_at = ?
+            WHERE id = ? AND status = 'processing'
+            RETURNING id`,
+      args: [payload, now, taskId],
+    });
+    if (rows.length === 0) {
+      throw new Error(
+        `Task ${taskId} is no longer processing, so its queued messages stay queued.`,
+      );
+    }
+    return absorbed;
   });
 }
 

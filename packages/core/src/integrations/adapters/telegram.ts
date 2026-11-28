@@ -134,7 +134,12 @@ export function telegramAdapter(): PlatformAdapter {
 
       const files: IntegrationFileReference[] = [];
       const photo = message.photo?.at(-1);
-      const media = photo ?? message.document ?? message.voice;
+      const media =
+        photo ??
+        message.document ??
+        message.video ??
+        message.audio ??
+        message.voice;
       if (media?.file_id) {
         files.push({
           id: media.file_id,
