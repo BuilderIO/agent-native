@@ -49,7 +49,9 @@ describe("bridge source-ownership boot on a flat dense screen", () => {
         const descriptor = Object.getOwnPropertyDescriptor(
           Element.prototype,
           "children",
-        )!;
+        );
+        if (!descriptor?.get) throw new Error("children getter missing");
+        const read = descriptor.get;
         const counter = { reads: 0 };
         (
           window as unknown as { __childrenReads: typeof counter }
@@ -58,12 +60,20 @@ describe("bridge source-ownership boot on a flat dense screen", () => {
           configurable: true,
           get() {
             if ((this as Element).id === "flat") counter.reads += 1;
-            return descriptor.get!.call(this);
+            return read.call(this);
           },
         });
       });
       await page.addScriptTag({ content: bridgeScript(ownership) });
-      await page.waitForTimeout(100);
+      await page.waitForFunction(
+        (lastId) =>
+          !!(
+            document.querySelector(
+              `[data-agent-native-node-id="${lastId}"]`,
+            ) as (Element & { __anSourceMeta?: unknown }) | null
+          )?.__anSourceMeta,
+        ids[ids.length - 1],
+      );
       const reads = await page.evaluate(
         () =>
           (window as unknown as { __childrenReads: { reads: number } })
