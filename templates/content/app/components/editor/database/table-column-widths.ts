@@ -4,6 +4,7 @@ import {
   DATABASE_PROPERTY_COLUMN_MIN_WIDTH,
   databaseColumnSizing,
   databaseColumnWidth,
+  type DatabaseColumnHeaderIndicators,
   type DatabaseLabelWidth,
   type DatabaseTableColumnSizing,
 } from "@shared/database-table-column-sizing";
@@ -35,6 +36,7 @@ export const measureDatabaseLabel: DatabaseLabelWidth = (text) => {
 
 export function databaseTableColumnSizings(
   properties: readonly Pick<DocumentProperty, "definition">[],
+  headerIndicators?: (id: string) => DatabaseColumnHeaderIndicators,
   measure: DatabaseLabelWidth = measureDatabaseLabel,
 ): DatabaseTableColumnSizings {
   return new Map([
@@ -48,6 +50,7 @@ export function databaseTableColumnSizings(
           optionNames: property.definition.options.options?.map(
             (option) => option.name,
           ),
+          headerIndicators: headerIndicators?.(property.definition.id),
         },
         measure,
       ),

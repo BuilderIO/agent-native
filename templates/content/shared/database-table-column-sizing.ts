@@ -5,7 +5,6 @@ export const DATABASE_PROPERTY_COLUMN_DEFAULT_WIDTH = 180;
 export const DATABASE_NAME_COLUMN_MIN_WIDTH = 220;
 export const DATABASE_PROPERTY_COLUMN_MIN_WIDTH = 96;
 export const DATABASE_CHECKBOX_COLUMN_MIN_WIDTH = 32;
-export const DATABASE_OPTION_COLUMN_MIN_WIDTH = 40;
 export const DATABASE_COLUMN_MAX_WIDTH = 640;
 export const DATABASE_FITTED_DEFAULT_MAX_WIDTH = 180;
 export const DATABASE_WRAPPED_COLUMN_FIT_MAX_WIDTH = 360;
@@ -15,12 +14,17 @@ export const DATABASE_NARROW_HEADER_WIDTH = 128;
 const CELL_BORDER = 1;
 const COMFORTABLE_CELL_PADDING = 20;
 const OPTION_CHIP_PADDING = 12;
+const CELL_BUTTON_PADDING = 8;
 const OPTION_CHIP_CHROME =
-  OPTION_CHIP_PADDING + COMFORTABLE_CELL_PADDING + CELL_BORDER;
+  OPTION_CHIP_PADDING +
+  CELL_BUTTON_PADDING +
+  COMFORTABLE_CELL_PADDING +
+  CELL_BORDER;
 const HEADER_PADDING = 8;
 const HEADER_DRAG_GRIP = 16;
 const HEADER_BUTTON_PADDING = 8;
 const HEADER_NARROW_GAP = 4;
+const HEADER_WIDE_GAP = 8;
 const RESIZE_HANDLE_OVERLAP = 4;
 const HEADER_CHROME =
   HEADER_PADDING +
@@ -29,14 +33,30 @@ const HEADER_CHROME =
   HEADER_NARROW_GAP +
   CELL_BORDER +
   RESIZE_HANDLE_OVERLAP;
-const HEADER_TYPE_ICON_WITH_GAP = 16 + 8;
+const HEADER_TYPE_ICON_WITH_GAP = 16 + HEADER_WIDE_GAP;
+const HEADER_SORT_ARROW = 14;
+const HEADER_FILTER_BADGE = 4 + 12 + 4;
+const HEADER_FILTER_COUNT_GAP = 2;
+const HEADER_FILTER_COUNT_DIGIT = 6;
+const HEADER_INDICATOR_GAP = 2;
 
 export type DatabaseTableColumnKind = DocumentPropertyType | "name";
+
+export type DatabaseColumnHeaderIndicators = {
+  sortDirection: string | null;
+  activeFilterCount: number;
+};
+
+const NO_HEADER_INDICATORS: DatabaseColumnHeaderIndicators = {
+  sortDirection: null,
+  activeFilterCount: 0,
+};
 
 export type DatabaseTableColumnShape = {
   kind: DatabaseTableColumnKind;
   label: string;
   optionNames?: readonly string[] | undefined;
+  headerIndicators?: DatabaseColumnHeaderIndicators | undefined;
 };
 
 export type DatabaseLabelWidth = (text: string) => number;
@@ -60,15 +80,37 @@ export function databaseColumnWrapsByDefault(kind: DatabaseTableColumnKind) {
   return kind === "name" || kind === "text";
 }
 
+function headerIndicatorWidth({
+  sortDirection,
+  activeFilterCount,
+}: DatabaseColumnHeaderIndicators) {
+  const sort = sortDirection === null ? 0 : HEADER_SORT_ARROW;
+  const filter =
+    activeFilterCount === 0
+      ? 0
+      : HEADER_FILTER_BADGE +
+        (activeFilterCount > 1
+          ? HEADER_FILTER_COUNT_GAP +
+            String(activeFilterCount).length * HEADER_FILTER_COUNT_DIGIT
+          : 0);
+  return sort + filter + (sort > 0 && filter > 0 ? HEADER_INDICATOR_GAP : 0);
+}
+
 export function databaseHeaderFitWidth(
   label: string,
   measure: DatabaseLabelWidth,
+  indicators: DatabaseColumnHeaderIndicators = NO_HEADER_INDICATORS,
 ) {
-  const bare = HEADER_CHROME + measure(label);
+  const indicator = headerIndicatorWidth(indicators);
+  const narrow =
+    HEADER_CHROME +
+    measure(label) +
+    (indicator > 0 ? indicator + HEADER_NARROW_GAP : 0);
+  if (narrow < DATABASE_NARROW_HEADER_WIDTH) return Math.ceil(narrow);
   return Math.ceil(
-    bare >= DATABASE_NARROW_HEADER_WIDTH
-      ? bare + HEADER_TYPE_ICON_WITH_GAP
-      : bare,
+    narrow +
+      HEADER_TYPE_ICON_WITH_GAP +
+      (indicator > 0 ? HEADER_WIDE_GAP - HEADER_NARROW_GAP : 0),
   );
 }
 
@@ -92,29 +134,26 @@ export function databaseColumnSizing(
       defaultWidth: DATABASE_NAME_COLUMN_DEFAULT_WIDTH,
     };
   }
+  const headerWidth = databaseHeaderFitWidth(
+    column.label,
+    measure,
+    column.headerIndicators,
+  );
   if (column.kind === "checkbox") {
     const min = DATABASE_CHECKBOX_COLUMN_MIN_WIDTH;
     return {
       min,
-      defaultWidth: clamp(
-        databaseHeaderFitWidth(column.label, measure),
-        min,
-        DATABASE_FITTED_DEFAULT_MAX_WIDTH,
-      ),
+      defaultWidth: clamp(headerWidth, min, DATABASE_FITTED_DEFAULT_MAX_WIDTH),
     };
   }
   const optionNames = column.optionNames ?? [];
   if (OPTION_COLUMN_KINDS.includes(column.kind) && optionNames.length > 0) {
     const chip = widestOptionChip(optionNames, measure);
-    const min = clamp(
-      chip,
-      DATABASE_OPTION_COLUMN_MIN_WIDTH,
-      DATABASE_PROPERTY_COLUMN_MIN_WIDTH,
-    );
+    const min = Math.min(DATABASE_PROPERTY_COLUMN_MIN_WIDTH, Math.ceil(chip));
     return {
       min,
       defaultWidth: clamp(
-        Math.max(databaseHeaderFitWidth(column.label, measure), chip),
+        Math.max(headerWidth, chip),
         min,
         DATABASE_FITTED_DEFAULT_MAX_WIDTH,
       ),

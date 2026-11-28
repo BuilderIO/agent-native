@@ -10,7 +10,7 @@ import {
 } from "./database-table-column-sizing";
 
 const measure = (text: string) => text.length * 6;
-const twoLetterChipWidth = 12 + 12 + 20 + 1;
+const optionChipChrome = 12 + 8 + 20 + 1;
 const headerChrome = 41;
 const typeIconWithGap = 16 + 8;
 
@@ -31,10 +31,10 @@ describe("table column floors", () => {
       },
       measure,
     );
-    expect(priority.min).toBe(twoLetterChipWidth);
+    expect(priority.min).toBe(12 + optionChipChrome);
   });
 
-  it("keeps option floors between 40px and the ordinary 96px floor", () => {
+  it("never raises an option column's floor above the ordinary 96px", () => {
     const tiny = databaseColumnSizing(
       { kind: "status", label: "State", optionNames: ["A"] },
       measure,
@@ -47,7 +47,7 @@ describe("table column floors", () => {
       },
       measure,
     );
-    expect(tiny.min).toBe(40);
+    expect(tiny.min).toBe(6 + optionChipChrome);
     expect(long.min).toBe(96);
   });
 
@@ -117,11 +117,48 @@ describe("table column defaults", () => {
 });
 
 describe("header fit", () => {
+  const sorted = { sortDirection: "asc", activeFilterCount: 0 };
+  const sortedAndFilteredTwice = {
+    sortDirection: "desc",
+    activeFilterCount: 2,
+  };
+  const sortArrowWithGap = 14 + 4;
+
   it("adds the type icon back once the name is long enough to show it", () => {
     expect(databaseHeaderFitWidth("Done", measure)).toBe(headerChrome + 24);
     expect(databaseHeaderFitWidth("A".repeat(20), measure)).toBe(
       headerChrome + 120 + typeIconWithGap,
     );
+  });
+
+  it("makes room for a sort arrow and a filter badge after the name", () => {
+    expect(databaseHeaderFitWidth("Due", measure, sorted)).toBe(
+      headerChrome + 18 + sortArrowWithGap,
+    );
+    expect(databaseHeaderFitWidth("Due", measure, sortedAndFilteredTwice)).toBe(
+      headerChrome + 18 + 14 + 2 + (20 + 2 + 6) + 4,
+    );
+  });
+
+  it("widens the gap before the indicators once the type icon shows", () => {
+    expect(databaseHeaderFitWidth("A".repeat(20), measure, sorted)).toBe(
+      headerChrome + 120 + 14 + 8 + typeIconWithGap,
+    );
+  });
+
+  it("opens a sorted option column wide enough for its name and arrow", () => {
+    const priority = {
+      kind: "select" as const,
+      label: "Priority",
+      optionNames: ["P0", "P1"],
+    };
+    expect(databaseColumnSizing(priority, measure).defaultWidth).toBe(
+      headerChrome + 48,
+    );
+    expect(
+      databaseColumnSizing({ ...priority, headerIndicators: sorted }, measure)
+        .defaultWidth,
+    ).toBe(headerChrome + 48 + sortArrowWithGap);
   });
 });
 

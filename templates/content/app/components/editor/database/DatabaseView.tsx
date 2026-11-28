@@ -6352,8 +6352,11 @@ function DatabaseTableView({
     return () => observer.disconnect();
   }, []);
   const columnSizings = useMemo(
-    () => databaseTableColumnSizings(properties),
-    [properties],
+    () =>
+      databaseTableColumnSizings(properties, (id) =>
+        databaseColumnHeaderState(sorts, filters, id),
+      ),
+    [properties, sorts, filters],
   );
   const columnWidths = useStableRecord(
     databaseTableColumnWidths(columnSizings, savedColumnWidths),
@@ -6514,7 +6517,11 @@ function DatabaseTableView({
     onFitColumn(
       id,
       databaseColumnFitWidth({
-        headerWidth: databaseHeaderFitWidth(label, measureDatabaseLabel),
+        headerWidth: databaseHeaderFitWidth(
+          label,
+          measureDatabaseLabel,
+          databaseColumnHeaderState(sorts, filters, id),
+        ),
         contentWidths: databaseColumnContentWidths(table, id),
         min: sizing.min,
         wraps: databaseColumnWraps(
