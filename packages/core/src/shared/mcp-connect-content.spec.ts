@@ -3,6 +3,9 @@ import { describe, expect, it } from "vitest";
 import { SUPPORTED_LOCALES } from "../localization/shared.js";
 import {
   MCP_CONNECT_GUIDES,
+  buildConnectAgentLlmsTxt,
+  buildConnectAgentLlmsTxtUrl,
+  buildConnectAgentPrompt,
   buildMcpInstallLink,
   derivedMcpServerBaseName,
   matchesMcpConnectHost,
@@ -386,5 +389,59 @@ describe("MCP client hosts", () => {
     expect(mcpConnectHostLabel("codex")).toBe("Codex CLI");
     expect(mcpConnectHostLabel("unknown")).toBeUndefined();
     expect(mcpConnectHostLabel(null)).toBeUndefined();
+  });
+});
+
+describe("Connect to your agent prompt and llms.txt", () => {
+  it("builds a concise prompt linking to the current view and llms.txt", () => {
+    expect(buildConnectAgentLlmsTxtUrl("https://fleet.agent-native.com/")).toBe(
+      "https://fleet.agent-native.com/mcp/connect/llms.txt",
+    );
+
+    const rootPrompt = buildConnectAgentPrompt({
+      appName: "Fleet",
+      appUrl: "https://fleet.agent-native.com/",
+      currentPath: "/",
+    });
+    expect(rootPrompt).toBe(
+      "Connect to Fleet (https://fleet.agent-native.com) and open it alongside our chat. Follow the setup and live-sync instructions at https://fleet.agent-native.com/mcp/connect/llms.txt",
+    );
+
+    const deepPrompt = buildConnectAgentPrompt({
+      appName: "Design",
+      appUrl: "https://design.agent-native.com",
+      currentPath: "/files/abc?tab=layers",
+    });
+    expect(deepPrompt).toContain(
+      "Design (https://design.agent-native.com/files/abc?tab=layers)",
+    );
+    expect(deepPrompt).toContain(
+      "https://design.agent-native.com/mcp/connect/llms.txt",
+    );
+  });
+
+  it("generates llms.txt covering desktop side browser, CLI, and web MCP App side view", () => {
+    const doc = buildConnectAgentLlmsTxt({
+      appName: "Community",
+      appUrl: "https://community.agent-native.com",
+      mcpUrl: "https://community.agent-native.com/mcp",
+      serverName: "agent-native-community",
+      environment: "production",
+      connect: true,
+    });
+    expect(doc).toContain("# Connect to Community");
+    expect(doc).toContain("https://community.agent-native.com/mcp");
+    expect(doc).toContain("agent-native-community");
+    expect(doc).toContain("in-app side browser");
+    expect(doc).toContain(
+      "claude mcp add --transport http agent-native-community https://community.agent-native.com/mcp",
+    );
+    expect(doc).toContain(
+      "codex mcp add agent-native-community --url https://community.agent-native.com/mcp",
+    );
+    expect(doc).toContain("ChatGPT Web & Claude Web");
+    expect(doc).toContain('chrome: "full"');
+    expect(doc).toContain("read_view");
+    expect(doc).toContain("navigate_view");
   });
 });

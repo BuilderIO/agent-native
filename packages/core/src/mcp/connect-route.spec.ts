@@ -2046,4 +2046,27 @@ describe("connect identity", () => {
       "https://beta.mail.agent-native.com/mcp",
     );
   });
+
+  it("serves public app-aware llms.txt instructions for external agents", async () => {
+    vi.stubEnv("APP_URL", "https://fleet.agent-native.com");
+    defineAppConfig({ app: { id: "fleet" } });
+    const res = await handleMcpConnect(ev({ method: "GET" }), "/llms.txt", {
+      appName: "Fleet",
+    });
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toContain("text/markdown");
+    expect(res.headers.get("access-control-allow-origin")).toBe("*");
+    const text = await res.text();
+    expect(text).toContain("# Connect to Fleet");
+    expect(text).toContain("https://fleet.agent-native.com/mcp");
+    expect(text).toContain("agent-native-fleet");
+    expect(text).toContain("ChatGPT Web & Claude Web");
+
+    const headRes = await handleMcpConnect(ev({ method: "HEAD" }), "/llms.txt");
+    expect(headRes.status).toBe(200);
+    expect(await headRes.text()).toBe("");
+
+    const postRes = await handleMcpConnect(ev({ method: "POST" }), "/llms.txt");
+    expect(postRes.status).toBe(405);
+  });
 });

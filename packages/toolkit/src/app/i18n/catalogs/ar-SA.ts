@@ -4277,6 +4277,16 @@ const messages: ToolkitAgentChatTranslation = {
   "filters.menu.remove": "إزالة",
   "filters.menu.duplicate": "تكرار",
   "filters.menu.none": "لا توجد عوامل تصفية.",
+  "settingsShell.appGroup.connectToYourAgent": "الاتصال بوكيلك",
+  "settingsShell.appGroup.connectToYourAgentDescription":
+    "عرض مطالبة بنقرة واحدة لفتح هذا التطبيق والتحكم به من Claude أو ChatGPT أو Codex أو Cursor أو وكلاء سطر الأوامر.",
+  "connectAgent.pillLabel": "الاتصال بوكيلك",
+  "connectAgent.copiedLabel": "تم نسخ المطالبة",
+  "connectAgent.copyFailed": "تعذّر نسخ المطالبة",
+  "connectAgent.menuItem": "الاتصال بوكيلك",
+  "connectAgent.copiedToast":
+    "تم نسخ المطالبة — الصقها في Claude أو ChatGPT أو Codex أو وكيلك",
+  "connectAgent.pillAriaLabel": "نسخ المطالبة لربط هذا التطبيق بوكيلك",
 };
 
 export default messages;

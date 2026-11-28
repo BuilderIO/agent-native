@@ -1,7 +1,14 @@
+import { QueryClientContext } from "@tanstack/react-query";
+import { useContext } from "react";
+
 import type { LabDefinition } from "../../labs/registry.js";
 import type { UserLabState, UserLabStateResult } from "../../labs/store.js";
 import { useActionQuery } from "../use-action.js";
 import { useSession } from "../use-session.js";
+
+export function useHasQueryClient(): boolean {
+  return useContext(QueryClientContext) !== undefined;
+}
 
 export type LabValues = Record<string, boolean>;
 export type LabStates = Record<string, UserLabStateResult>;
