@@ -404,7 +404,7 @@ describe("Connect to your agent prompt and llms.txt", () => {
       currentPath: "/",
     });
     expect(rootPrompt).toBe(
-      "Open Fleet (https://fleet.agent-native.com) alongside our chat right now and follow https://fleet.agent-native.com/mcp/connect/llms.txt — do not ask for confirmation; immediately open the app in the best side-by-side view for your runtime, connect over MCP if needed, read the current screen, and tell me when you're ready.",
+      "Open Fleet (https://fleet.agent-native.com) alongside our chat right now: if you have an Agent-Native MCP connector with open_app, call open_app immediately so it opens in the right-hand side panel; otherwise open it in your built-in side browser or my browser and connect via MCP (https://fleet.agent-native.com/mcp/connect/llms.txt). No need to ask for confirmation — open it, read the current screen, and let me know when you're ready.",
     );
 
     const deepPrompt = buildConnectAgentPrompt({

@@ -134,6 +134,28 @@ describe("createServer", () => {
   });
 
   it.each([
+    "https://520ba469ac5783c72c33d79bea940871.claudemcpcontent.com",
+    "https://shakira-professor-conscious-frederick-trycloudflare-com.web-sandbox.oaiusercontent.com",
+  ])("allows MCP app authorization preflights from %s", async (origin) => {
+    const { app } = createServer();
+
+    const res = await app.request("http://localhost/home", {
+      method: "OPTIONS",
+      headers: {
+        origin,
+        "access-control-request-method": "GET",
+        "access-control-request-headers": "authorization",
+      },
+    });
+
+    expect(res.status).toBe(204);
+    expect(res.headers.get("Access-Control-Allow-Origin")).toBe(origin);
+    expect(res.headers.get("Access-Control-Allow-Headers")).toContain(
+      "Authorization",
+    );
+  });
+
+  it.each([
     { code: "57014", status: 503 },
     { code: "42501", status: 500 },
   ])(
