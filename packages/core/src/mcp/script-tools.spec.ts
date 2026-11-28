@@ -365,18 +365,16 @@ describe("the script catalog", () => {
   });
 
   it("tells run-script's callers how much of a returned value comes back", () => {
-    for (const writes of [false, true]) {
-      const run = mcpScriptToolDescriptors(
-        buildMcpScriptCatalog({ "get-document": entry() }, { writes }),
-      )[0];
-      expect(run?.description).toContain(
-        "Limits: 64 calls, 8 at once, 8 MB of results read, 30 s, 64 KB of code.",
-      );
-      expect(run?.description).toContain(
-        "The returned value comes back in a reply of at most 30,000 characters",
-      );
-      expect(run?.description).toContain("Return the fields you will use");
-    }
+    const run = mcpScriptToolDescriptors(
+      buildMcpScriptCatalog({ "get-document": entry() }),
+    ).find((tool) => tool.name === "run-script");
+    expect(run?.description).toContain(
+      "Limits: 64 calls, 8 at once, 8 MB of results read, 30 s, 64 KB of code.",
+    );
+    expect(run?.description).toContain(
+      "The returned value comes back in a reply of at most 30,000 characters",
+    );
+    expect(run?.description).toContain("Return the fields you will use");
   });
 
   it("lists a bounded number of functions in run-script's description", () => {
@@ -2098,6 +2096,13 @@ describe("script writes", () => {
       expect.objectContaining({ readOnlyHint: false, destructiveHint: false }),
     );
     expect(saving[0]?.description).toContain("write budget");
+    const savingRun = saving.find((tool) => tool.name === "run-script");
+    expect(savingRun?.description).toContain(
+      "Limits: 64 calls, 8 at once, 8 MB of results read, 30 s, 64 KB of code.",
+    );
+    expect(savingRun?.description).toContain(
+      "The returned value comes back in a reply of at most 30,000 characters",
+    );
 
     const deleting = mcpScriptToolDescriptors(
       buildMcpScriptCatalog(
