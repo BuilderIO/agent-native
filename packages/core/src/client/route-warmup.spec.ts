@@ -296,4 +296,88 @@ describe("route warmup runtime helpers", () => {
 
     expect(renderWarmupLinksForSelector("[")).toEqual([]);
   });
+
+  it("collects route CSS assets and excludes sibling workspace apps outside basename", () => {
+    window.__reactRouterContext = { basename: "/fleet" };
+    window.__reactRouterManifest = {
+      routes: {
+        root: { id: "root", path: "", module: "/fleet/assets/root-1.js" },
+        "routes/settings": {
+          id: "routes/settings",
+          parentId: "root",
+          path: "settings",
+          module: "/fleet/assets/settings-2.js",
+          css: ["/fleet/assets/settings-2.css"],
+        },
+      },
+    };
+
+    expect(
+      __routeWarmupInternalsForTests
+        .routeCssUrlsForHref("/fleet/settings")
+        .map((href) => new URL(href).pathname),
+    ).toEqual(["/fleet/assets/settings-2.css"]);
+    expect(
+      isClientRouteUrl(new URL("/fleet/settings", window.location.origin)),
+    ).toBe(true);
+    expect(
+      isClientRouteUrl(new URL("/gtm/settings", window.location.origin)),
+    ).toBe(false);
+    expect(routeAssetUrlsForHref("/gtm/settings")).toEqual([]);
+  });
+
+  it("prioritizes interactive routes and skips share/embed/visual routes during idle manifest warmup", () => {
+    window.__reactRouterManifest = {
+      routes: {
+        root: { id: "root", path: "", module: "/assets/root-1.js" },
+        "routes/embed.$id": {
+          id: "routes/embed.$id",
+          parentId: "root",
+          path: "embed/:id",
+          module: "/assets/embed-1.js",
+        },
+        "routes/share.$token": {
+          id: "routes/share.$token",
+          parentId: "root",
+          path: "share/:token",
+          module: "/assets/share-1.js",
+        },
+        "routes/visual-week": {
+          id: "routes/visual-week",
+          parentId: "root",
+          path: "visual-week",
+          module: "/assets/visual-1.js",
+        },
+        "routes/misc": {
+          id: "routes/misc",
+          parentId: "root",
+          path: "misc",
+          module: "/assets/misc-1.js",
+        },
+        "routes/settings": {
+          id: "routes/settings",
+          parentId: "root",
+          path: "settings",
+          module: "/assets/settings-1.js",
+          css: ["/assets/settings-1.css"],
+        },
+        "routes/page.$pageId": {
+          id: "routes/page.$pageId",
+          parentId: "root",
+          path: "page/:pageId",
+          module: "/assets/page-1.js",
+        },
+      },
+    };
+
+    const idle = __routeWarmupInternalsForTests.idleManifestAssets();
+    expect(idle.modules.map((u) => new URL(u).pathname)).toEqual([
+      "/assets/page-1.js",
+      "/assets/settings-1.js",
+      "/assets/misc-1.js",
+    ]);
+    expect(idle.css.map((u) => new URL(u).pathname)).toEqual([
+      "/assets/settings-1.css",
+    ]);
+  });
 });
