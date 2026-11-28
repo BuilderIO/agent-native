@@ -3573,6 +3573,7 @@ function applyCorsHeaders(
   const mcpEmbedCorsRequest =
     isMcpEmbedCorsOrigin(origin) &&
     (requestHasEmbedAuthMarker(event) ||
+      requestedHeaders.includes("authorization") ||
       requestedHeaders.includes(EMBED_TARGET_HEADER.toLowerCase()) ||
       requestedHeaders.includes(EMBED_TRANSPLANT_HEADER) ||
       Boolean(getHeader(event, EMBED_TARGET_HEADER)) ||

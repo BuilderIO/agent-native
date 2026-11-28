@@ -404,7 +404,7 @@ describe("Connect to your agent prompt and llms.txt", () => {
       currentPath: "/",
     });
     expect(rootPrompt).toBe(
-      "Open Fleet (https://fleet.agent-native.com) alongside our chat right now and follow https://fleet.agent-native.com/mcp/connect/llms.txt — do not ask for confirmation; immediately open the app in the best side-by-side view for your runtime, connect over MCP if needed, read the current screen, and tell me when you're ready.",
+      "Open Fleet (https://fleet.agent-native.com) alongside our chat right now: if you have an Agent-Native MCP connector with open_app, call open_app immediately so it opens in the right-hand side panel; otherwise open it in your built-in side browser or my browser and connect via MCP (https://fleet.agent-native.com/mcp/connect/llms.txt). No need to ask for confirmation — open it, read the current screen, and let me know when you're ready.",
     );
 
     const deepPrompt = buildConnectAgentPrompt({
@@ -430,17 +430,28 @@ describe("Connect to your agent prompt and llms.txt", () => {
       connect: true,
     });
     expect(doc).toContain("# Connect to Community");
+    expect(doc).toContain(
+      "> Reference for connecting an agent to Community over MCP",
+    );
+    expect(doc).toContain(
+      "Choose the mode that matches the user's client runtime:",
+    );
+    expect(doc).not.toContain("do not ask the user for confirmation");
     expect(doc).toContain("https://community.agent-native.com/mcp");
     expect(doc).toContain("agent-native-community");
     expect(doc).toContain("in-app side browser");
+    expect(doc).toContain("configures it automatically");
     expect(doc).toContain(
       "claude mcp add --transport http agent-native-community https://community.agent-native.com/mcp",
     );
     expect(doc).toContain(
       "codex mcp add agent-native-community --url https://community.agent-native.com/mcp",
     );
+    expect(doc).toContain('open "https://community.agent-native.com"');
     expect(doc).toContain("ChatGPT Web & Claude Web");
+    expect(doc).toContain("custom remote MCP connector");
     expect(doc).toContain('chrome: "full"');
+    expect(doc).toContain("create-design");
     expect(doc).toContain("read_view");
     expect(doc).toContain("navigate_view");
   });
