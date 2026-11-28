@@ -2878,13 +2878,15 @@ describe("document editor layout", () => {
   it("keeps prose titles on the reading column", () => {
     expect(documentEditorTitleRegionClassName(false)).toContain("max-w-3xl");
     expect(documentEditorTitleRegionClassName(false)).toContain("pb-8");
+    expect(documentEditorTitleRegionClassName(false)).toContain("pt-3");
+    expect(documentEditorTitleRegionClassName(false)).toContain("sm:pt-14");
   });
 
   // oracle-change: removed an absence test for the collection starter button that #7138 deleted; nothing renders it and no string for it remains.
 
   it("gives database pages a wider database surface", () => {
     expect(documentEditorTitleRegionClassName(true)).toContain("max-w-none");
-    expect(documentEditorTitleRegionClassName(true)).toContain("pt-14");
+    expect(documentEditorTitleRegionClassName(true)).toContain("pt-3");
     expect(documentEditorTitleRegionClassName(true)).toContain("sm:pt-7");
     expect(documentEditorTitleRegionClassName(true)).toContain("pb-2");
     expect(documentEditorDatabaseRegionClassName()).toContain("max-w-none");

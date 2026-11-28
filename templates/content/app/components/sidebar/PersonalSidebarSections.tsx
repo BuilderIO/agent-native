@@ -24,8 +24,10 @@ import {
 import { useQueryClient } from "@tanstack/react-query";
 import {
   useEffect,
+  useId,
   useRef,
   useState,
+  type KeyboardEvent,
   type PointerEventHandler,
   type ReactNode,
 } from "react";
@@ -56,6 +58,7 @@ import { startupAnchor } from "@/lib/startup-timing";
 import { cn } from "@/lib/utils";
 
 import { contentSpaceActionArgs } from "./select-content-space";
+import { SidebarDrawerList, useSidebarDrawer } from "./sidebar-drawer";
 import {
   SidebarReorderProvider,
   useSidebarReorderItem,
@@ -64,14 +67,113 @@ import {
 import {
   SidebarNavigationRow,
   SidebarRowsSkeleton,
+  sidebarDrawerShowMoreClassName,
   sidebarShowMoreClassName,
 } from "./SidebarNavigationRow";
 import {
   SidebarPageMenu,
   SidebarRowActions,
+  sidebarDrawerRowEndPaddingClassName,
   sidebarPageLinks,
   sidebarRowTitleFadeClassName,
 } from "./SidebarRowActions";
+
+const DRAWER_TAB_KEY = "content-sidebar-drawer-tab";
+
+const SECTION_ICONS = {
+  pinned: IconPin,
+  recent: IconClock,
+  files: IconFiles,
+} satisfies Record<ContentSidebarSectionId, unknown>;
+
+function readDrawerTab(): ContentSidebarSectionId {
+  try {
+    const stored = window.sessionStorage.getItem(DRAWER_TAB_KEY);
+    if (stored === "pinned" || stored === "recent") return stored;
+  } catch (error) {
+    console.warn("Could not read the sidebar's last tab", error);
+  }
+  return "files";
+}
+
+function rememberDrawerTab(tab: ContentSidebarSectionId) {
+  try {
+    window.sessionStorage.setItem(DRAWER_TAB_KEY, tab);
+  } catch (error) {
+    console.warn("Could not remember the sidebar's tab", error);
+  }
+}
+
+function SidebarSectionTabs({
+  tabs,
+  selected,
+  labels,
+  idPrefix,
+  onSelect,
+}: {
+  tabs: ContentSidebarSectionId[];
+  selected: ContentSidebarSectionId;
+  labels: Record<ContentSidebarSectionId, string>;
+  idPrefix: string;
+  onSelect: (tab: ContentSidebarSectionId) => void;
+}) {
+  const t = useT();
+  const buttons = useRef(new Map<ContentSidebarSectionId, HTMLButtonElement>());
+  const handleKeyDown = (
+    event: KeyboardEvent<HTMLButtonElement>,
+    tab: ContentSidebarSectionId,
+  ) => {
+    const index = tabs.indexOf(tab);
+    const move = (next: number) => {
+      event.preventDefault();
+      const target = tabs[(next + tabs.length) % tabs.length];
+      if (!target) return;
+      onSelect(target);
+      buttons.current.get(target)?.focus();
+    };
+    if (event.key === "ArrowRight") move(index + 1);
+    else if (event.key === "ArrowLeft") move(index - 1);
+    else if (event.key === "Home") move(0);
+    else if (event.key === "End") move(tabs.length - 1);
+  };
+  return (
+    <div
+      role="tablist"
+      aria-label={t("sidebar.sections")}
+      className="mx-2 mb-2 grid shrink-0 auto-cols-fr grid-flow-col gap-0.5 rounded-lg border border-border p-0.5"
+    >
+      {tabs.map((tab) => {
+        const Icon = SECTION_ICONS[tab];
+        const active = tab === selected;
+        return (
+          <button
+            key={tab}
+            ref={(element) => {
+              if (element) buttons.current.set(tab, element);
+              else buttons.current.delete(tab);
+            }}
+            type="button"
+            role="tab"
+            id={`${idPrefix}-tab-${tab}`}
+            tabIndex={active ? 0 : -1}
+            aria-selected={active}
+            aria-controls={`${idPrefix}-panel`}
+            className={cn(
+              "flex h-11 min-w-0 items-center justify-center gap-1.5 rounded-md px-2 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              active &&
+                "bg-sidebar-accent font-medium text-sidebar-accent-foreground hover:text-sidebar-accent-foreground",
+            )}
+            onClick={() => onSelect(tab)}
+            onKeyDown={(event) => handleKeyDown(event, tab)}
+          >
+            <Icon aria-hidden="true" className="size-4 shrink-0" />
+            <span className="min-w-0 truncate">{labels[tab]}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
 
 function RecentSidebarRow({
   entry,
@@ -87,6 +189,7 @@ function RecentSidebarRow({
   onRemove: (target: ContentRecentResult["target"]) => void;
 }) {
   const t = useT();
+  const drawer = useSidebarDrawer();
   const title = entry.title || t("sidebar.untitled");
   const pinned = entry.isFavorite;
   return (
@@ -97,12 +200,15 @@ function RecentSidebarRow({
         active={active}
         onClick={onNavigate}
         title={entry.viewName ? `${title} · ${entry.viewName}` : title}
-        className={cn(!active && "group-hover:bg-sidebar-accent/60")}
+        className={cn(
+          !active && "group-hover:bg-sidebar-accent/60",
+          drawer && sidebarDrawerRowEndPaddingClassName(1),
+        )}
       >
         <span
           className={cn(
             "flex min-w-0 flex-1 items-center gap-1.5",
-            sidebarRowTitleFadeClassName(1),
+            !drawer && sidebarRowTitleFadeClassName(1),
           )}
         >
           <span className="min-w-0 flex-1 truncate">{title}</span>
@@ -171,6 +277,9 @@ export function PersonalSidebarSections({
   onLayoutShown: (shown: SidebarLayoutHint) => void;
 }) {
   const t = useT();
+  const drawer = useSidebarDrawer();
+  const tabIdPrefix = useId();
+  const [drawerTab, setDrawerTab] = useState(readDrawerTab);
   const queryClient = useQueryClient();
   const stateArgs = contentSpaceActionArgs(spaceId);
   const state = useActionQuery("get-content-sidebar-state", stateArgs, {
@@ -308,13 +417,145 @@ export function PersonalSidebarSections({
     }
     return <SidebarRowsSkeleton rows={hint?.rows ?? 3} more={hint?.more} />;
   }
-  if (state.isError)
+  function renderSectionList(id: "pinned" | "recent") {
+    const showMoreClassName = cn(
+      sidebarShowMoreClassName,
+      "grid-cols-[0.25rem_1.75rem_minmax(0,1fr)]",
+      drawer &&
+        cn(
+          sidebarDrawerShowMoreClassName,
+          "grid-cols-[0.75rem_1.25rem_minmax(0,1fr)]",
+        ),
+    );
     return (
+      <>
+        {id === "pinned" ? (
+          pinnedCount === null ? (
+            sectionPlaceholder("pinned")
+          ) : drawer && hideEmptyPinned ? (
+            <p className="px-3 py-3 text-sm text-muted-foreground">
+              {t("sidebar.noPinnedItems")}
+            </p>
+          ) : (
+            renderPinned(limits.pinned)
+          )
+        ) : recent.isError ? (
+          <QueryErrorState
+            compact
+            onRetry={() => void recent.refetch()}
+            retrying={recent.isFetching}
+          />
+        ) : recentCount === undefined ? (
+          sectionPlaceholder("recent")
+        ) : recent.data?.entries.length ? (
+          <nav
+            aria-label={labels.recent}
+            className={cn(
+              "grid min-w-0 gap-0.5 overflow-x-hidden py-1 ps-1",
+              drawer && "gap-0 py-0 ps-0",
+            )}
+          >
+            {recent.data.entries.slice(0, limits.recent).map((entry) => (
+              <RecentSidebarRow
+                key={contentRecentTargetKey(entry.target)}
+                entry={entry}
+                active={
+                  !!activeDocumentId &&
+                  entry.target.documentId === activeDocumentId
+                }
+                onNavigate={onNavigate}
+                onToggleFavorite={
+                  onToggleFavorite
+                    ? (documentId, isFavorite) => {
+                        setCachedRecentPinnedState(
+                          queryClient,
+                          documentId,
+                          isFavorite,
+                        );
+                        onToggleFavorite(documentId, isFavorite);
+                      }
+                    : undefined
+                }
+                onRemove={removeRecent}
+              />
+            ))}
+          </nav>
+        ) : (
+          <p
+            className={cn(
+              "px-2 py-1 text-xs text-muted-foreground",
+              drawer && "px-3 py-3 text-sm",
+            )}
+          >
+            {t("sidebar.noRecentVisits")}
+          </p>
+        )}
+        {canShowMore(id) ? (
+          <Button
+            variant="ghost"
+            size="sm"
+            className={showMoreClassName}
+            onClick={() =>
+              setLimits((current) => ({
+                ...current,
+                [id]: Math.min(50, current[id] + 5),
+              }))
+            }
+          >
+            <IconChevronDown
+              aria-hidden="true"
+              className={cn(
+                "col-start-2 size-3.5 justify-self-center",
+                drawer && "size-4",
+              )}
+            />
+            <span className={cn("min-w-0 truncate ps-1.5", drawer && "ps-3")}>
+              {t("sidebar.showMore")}
+            </span>
+          </Button>
+        ) : limits[id] > 5 ? (
+          <Button
+            variant="ghost"
+            size="sm"
+            className={showMoreClassName}
+            onClick={() => setLimits((current) => ({ ...current, [id]: 5 }))}
+          >
+            <IconChevronDown
+              aria-hidden="true"
+              className={cn(
+                "col-start-2 size-3.5 rotate-180 justify-self-center",
+                drawer && "size-4",
+              )}
+            />
+            <span className={cn("min-w-0 truncate ps-1.5", drawer && "ps-3")}>
+              {t("sidebar.showLess")}
+            </span>
+          </Button>
+        ) : null}
+      </>
+    );
+  }
+  if (state.isError) {
+    const errorList = (
       <>
         <QueryErrorState compact onRetry={() => void state.refetch()} />
         {renderFiles()}
       </>
     );
+    return drawer ? (
+      <SidebarDrawerList>{errorList}</SidebarDrawerList>
+    ) : (
+      errorList
+    );
+  }
+  const drawerTabs = sections.order.filter(
+    (id) => id === "files" || sections[id].visible,
+  );
+  const selectedTab = drawerTabs.includes(drawerTab) ? drawerTab : "files";
+  function chooseDrawerTab(tab: ContentSidebarSectionId) {
+    setDrawerTab(tab);
+    rememberDrawerTab(tab);
+  }
   return (
     <>
       <SidebarReorderProvider
@@ -328,147 +569,87 @@ export function PersonalSidebarSections({
           save({ ...sections, order: ids as ContentSidebarSectionId[] })
         }
       >
-        {renderedSections.map((id) =>
-          id === "files" ? (
-            <PersonalSection
-              key={id}
-              id={id}
-              label={labels[id]}
-              expanded={sections.files.expanded}
-              onToggle={() =>
-                change("files", { expanded: !sections.files.expanded })
-              }
-              reorderLabels={reorderLabels}
-              seeAllHref={seeAllHrefs?.[id]}
-              sections={sections}
+        {drawer ? (
+          <>
+            <SidebarSectionTabs
+              tabs={drawerTabs}
+              selected={selectedTab}
               labels={labels}
-              onChangeVisible={(sectionId, visible) =>
-                change(sectionId, { visible })
-              }
-            >
-              {sections.files.expanded ? renderFiles() : null}
-            </PersonalSection>
-          ) : sections[id].visible ? (
-            <PersonalSection
-              key={id}
-              id={id}
-              label={labels[id]}
-              expanded={sections[id].expanded}
-              onToggle={() => {
-                if (sections[id].expanded) {
-                  setLimits((current) => ({ ...current, [id]: 5 }));
+              idPrefix={tabIdPrefix}
+              onSelect={chooseDrawerTab}
+            />
+            <SidebarDrawerList>
+              <div
+                role="tabpanel"
+                id={`${tabIdPrefix}-panel`}
+                aria-labelledby={`${tabIdPrefix}-tab-${selectedTab}`}
+                className="min-w-0"
+              >
+                <PersonalSection
+                  key={selectedTab}
+                  id={selectedTab}
+                  label={labels[selectedTab]}
+                  reorderLabels={reorderLabels}
+                  seeAllHref={seeAllHrefs?.[selectedTab]}
+                  sections={sections}
+                  labels={labels}
+                  onChangeVisible={(sectionId, visible) =>
+                    change(sectionId, { visible })
+                  }
+                  drawer
+                >
+                  {selectedTab === "files"
+                    ? renderFiles()
+                    : renderSectionList(selectedTab)}
+                </PersonalSection>
+              </div>
+            </SidebarDrawerList>
+          </>
+        ) : (
+          renderedSections.map((id) =>
+            id === "files" ? (
+              <PersonalSection
+                key={id}
+                id={id}
+                label={labels[id]}
+                expanded={sections.files.expanded}
+                onToggle={() =>
+                  change("files", { expanded: !sections.files.expanded })
                 }
-                change(id, { expanded: !sections[id].expanded });
-              }}
-              reorderLabels={reorderLabels}
-              seeAllHref={seeAllHrefs?.[id]}
-              sections={sections}
-              labels={labels}
-              onChangeVisible={(sectionId, visible) =>
-                change(sectionId, { visible })
-              }
-            >
-              {sections[id].expanded && (
-                <>
-                  {id === "pinned" ? (
-                    pinnedCount === null ? (
-                      sectionPlaceholder("pinned")
-                    ) : (
-                      renderPinned(limits.pinned)
-                    )
-                  ) : recent.isError ? (
-                    <QueryErrorState
-                      compact
-                      onRetry={() => void recent.refetch()}
-                      retrying={recent.isFetching}
-                    />
-                  ) : recentCount === undefined ? (
-                    sectionPlaceholder("recent")
-                  ) : recent.data?.entries.length ? (
-                    <nav
-                      aria-label={labels.recent}
-                      className="grid min-w-0 gap-0.5 overflow-x-hidden py-1 ps-1"
-                    >
-                      {recent.data.entries
-                        .slice(0, limits.recent)
-                        .map((entry) => (
-                          <RecentSidebarRow
-                            key={contentRecentTargetKey(entry.target)}
-                            entry={entry}
-                            active={
-                              !!activeDocumentId &&
-                              entry.target.documentId === activeDocumentId
-                            }
-                            onNavigate={onNavigate}
-                            onToggleFavorite={
-                              onToggleFavorite
-                                ? (documentId, isFavorite) => {
-                                    setCachedRecentPinnedState(
-                                      queryClient,
-                                      documentId,
-                                      isFavorite,
-                                    );
-                                    onToggleFavorite(documentId, isFavorite);
-                                  }
-                                : undefined
-                            }
-                            onRemove={removeRecent}
-                          />
-                        ))}
-                    </nav>
-                  ) : (
-                    <p className="px-2 py-1 text-xs text-muted-foreground">
-                      {t("sidebar.noRecentVisits")}
-                    </p>
-                  )}
-                  {canShowMore(id) ? (
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className={cn(
-                        sidebarShowMoreClassName,
-                        "grid-cols-[0.25rem_1.75rem_minmax(0,1fr)]",
-                      )}
-                      onClick={() =>
-                        setLimits((current) => ({
-                          ...current,
-                          [id]: Math.min(50, current[id] + 5),
-                        }))
-                      }
-                    >
-                      <IconChevronDown
-                        aria-hidden="true"
-                        className="col-start-2 size-3.5 justify-self-center"
-                      />
-                      <span className="min-w-0 truncate ps-1.5">
-                        {t("sidebar.showMore")}
-                      </span>
-                    </Button>
-                  ) : limits[id] > 5 ? (
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className={cn(
-                        sidebarShowMoreClassName,
-                        "grid-cols-[0.25rem_1.75rem_minmax(0,1fr)]",
-                      )}
-                      onClick={() =>
-                        setLimits((current) => ({ ...current, [id]: 5 }))
-                      }
-                    >
-                      <IconChevronDown
-                        aria-hidden="true"
-                        className="col-start-2 size-3.5 rotate-180 justify-self-center"
-                      />
-                      <span className="min-w-0 truncate ps-1.5">
-                        {t("sidebar.showLess")}
-                      </span>
-                    </Button>
-                  ) : null}
-                </>
-              )}
-            </PersonalSection>
-          ) : null,
+                reorderLabels={reorderLabels}
+                seeAllHref={seeAllHrefs?.[id]}
+                sections={sections}
+                labels={labels}
+                onChangeVisible={(sectionId, visible) =>
+                  change(sectionId, { visible })
+                }
+              >
+                {sections.files.expanded ? renderFiles() : null}
+              </PersonalSection>
+            ) : sections[id].visible ? (
+              <PersonalSection
+                key={id}
+                id={id}
+                label={labels[id]}
+                expanded={sections[id].expanded}
+                onToggle={() => {
+                  if (sections[id].expanded) {
+                    setLimits((current) => ({ ...current, [id]: 5 }));
+                  }
+                  change(id, { expanded: !sections[id].expanded });
+                }}
+                reorderLabels={reorderLabels}
+                seeAllHref={seeAllHrefs?.[id]}
+                sections={sections}
+                labels={labels}
+                onChangeVisible={(sectionId, visible) =>
+                  change(sectionId, { visible })
+                }
+              >
+                {sections[id].expanded && renderSectionList(id)}
+              </PersonalSection>
+            ) : null,
+          )
         )}
       </SidebarReorderProvider>
     </>
@@ -485,10 +666,12 @@ function PersonalSection({
   sections,
   labels,
   onChangeVisible,
+  drawer = false,
   children,
 }: {
   id: ContentSidebarSectionId;
   label: string;
+  drawer?: boolean;
   expanded?: boolean;
   onToggle?: () => void;
   reorderLabels: SidebarReorderLabels;
@@ -512,13 +695,16 @@ function PersonalSection({
       ref={reorder.setNodeRef}
       style={reorder.style}
       data-sidebar-reorder-item-id={reorder.itemId}
-      className="mb-4 min-w-0 px-2"
+      className={cn("mb-4 min-w-0 px-2", drawer && "mb-0 flex flex-col")}
     >
       <div
         {...startupAnchor(`sidebar-section-${id}`)}
-        className="group/section-header grid h-7 min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-1"
+        className={cn(
+          "group/section-header grid h-7 min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-1",
+          drawer && "order-last h-12 grid-cols-1",
+        )}
       >
-        {onToggle && (
+        {onToggle && !drawer && (
           <button
             type="button"
             aria-label={label}
@@ -545,20 +731,35 @@ function PersonalSection({
             <span className="min-w-0 flex-1 truncate">{label}</span>
           </button>
         )}
-        <div className="flex items-center gap-0.5">
+        <div className={cn("flex items-center gap-0.5", drawer && "w-full")}>
           {/* The section menu stays quiet until the header is hovered or
               focused; devices without hover always show it. */}
-          <div className="flex has-[[data-state=open]]:opacity-100 group-hover/section-header:opacity-100 group-focus-within/section-header:opacity-100 [@media(hover:hover)]:opacity-0">
+          <div
+            className={cn(
+              "flex has-[[data-state=open]]:opacity-100 group-hover/section-header:opacity-100 group-focus-within/section-header:opacity-100 [@media(hover:hover)]:opacity-0",
+              drawer && "w-full [@media(hover:hover)]:opacity-100",
+            )}
+          >
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
                   variant="ghost"
-                  size="icon"
-                  className="size-7 text-muted-foreground hover:text-foreground focus-visible:text-foreground"
+                  size={drawer ? "default" : "icon"}
+                  className={cn(
+                    drawer
+                      ? "h-12 w-full justify-start gap-3 rounded-md px-3 text-base font-normal has-[>svg]:px-3 [&_svg]:size-5"
+                      : "size-7",
+                    "text-muted-foreground hover:text-foreground focus-visible:text-foreground",
+                  )}
                   aria-label={t("sidebar.customizeSidebar")}
                   disabled={!seeAllHref}
                 >
                   <IconDots className="size-3.5" />
+                  {drawer ? (
+                    <span className="min-w-0 truncate">
+                      {t("sidebar.customizeSidebar")}
+                    </span>
+                  ) : null}
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">

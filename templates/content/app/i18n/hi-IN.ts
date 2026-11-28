@@ -1578,6 +1578,7 @@ const reference = {
 const sidebarPinned = {
   recent: "हाल ही में देखे गए",
   customizeSidebar: "साइडबार अनुकूलित करें",
+  sections: "साइडबार अनुभाग",
   noRecentVisits: "हाल ही में कोई पेज नहीं देखा",
   noPinnedItems: "कोई पिन किया गया आइटम नहीं",
   showMore: "और दिखाएँ",

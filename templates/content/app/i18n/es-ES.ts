@@ -1906,6 +1906,7 @@ const reference = {
 const sidebarPinned = {
   recent: "Recientes",
   customizeSidebar: "Personalizar barra lateral",
+  sections: "Secciones de la barra lateral",
   noRecentVisits: "No hay visitas recientes",
   noPinnedItems: "No hay elementos fijados",
   showMore: "Mostrar más",

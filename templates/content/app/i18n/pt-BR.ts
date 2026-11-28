@@ -1653,6 +1653,7 @@ const reference = {
 const sidebarPinned = {
   recent: "Recentes",
   customizeSidebar: "Personalizar barra lateral",
+  sections: "Seções da barra lateral",
   noRecentVisits: "Nenhuma visita recente",
   noPinnedItems: "Nenhum item fixado",
   showMore: "Mostrar mais",

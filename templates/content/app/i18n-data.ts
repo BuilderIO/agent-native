@@ -2401,6 +2401,7 @@ const enUS = {
     pinned: "Pinned",
     recent: "Recent",
     customizeSidebar: "Customize sidebar",
+    sections: "Sidebar sections",
     noRecentVisits: "No recent visits",
     noPinnedItems: "No pinned items",
     showMore: "Show more",

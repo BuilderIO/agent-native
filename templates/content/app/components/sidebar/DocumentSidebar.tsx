@@ -85,7 +85,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { afterBodyPointerUnlock } from "@/components/ui/pointer-lock";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Tooltip,
@@ -228,6 +227,11 @@ import {
   selectContentSpace,
   toggleExpandedWorkspaceIds,
 } from "./select-content-space";
+import {
+  SidebarDrawerList,
+  SidebarListFrame,
+  useSidebarDrawer,
+} from "./sidebar-drawer";
 import { type SidebarReorderLabels } from "./sidebar-reorder";
 import { SidebarRowsSkeleton } from "./SidebarNavigationRow";
 import { sidebarRowClassName } from "./SidebarNavigationRow";
@@ -1267,6 +1271,7 @@ export function DocumentSidebar({
   locationRef.current = location;
   const queryClient = useQueryClient();
   const t = useT();
+  const drawer = useSidebarDrawer();
   const searchTriggerRef = useRef<HTMLButtonElement>(null);
   const handleOpenSearch = useCallback(() => {
     if (onOpenSearch) {
@@ -3353,7 +3358,10 @@ export function DocumentSidebar({
         <button
           type="button"
           aria-label={collapsed ? t("sidebar.expand") : t("sidebar.collapse")}
-          className="flex size-8 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground"
+          className={cn(
+            "flex size-8 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground",
+            drawer && "size-11",
+          )}
           onClick={onToggleCollapsed}
         >
           {collapsed ? (
@@ -3392,12 +3400,16 @@ export function DocumentSidebar({
       ref={searchTriggerRef}
       type="button"
       variant="ghost"
-      className="grid h-8 w-full grid-cols-[1.75rem_minmax(0,1fr)_auto] items-center gap-0 rounded p-0 pe-2 text-sm font-normal text-muted-foreground hover:bg-sidebar-accent/60 hover:text-foreground !px-0"
+      className={cn(
+        "grid h-8 w-full grid-cols-[1.75rem_minmax(0,1fr)_auto] items-center gap-0 rounded p-0 pe-2 text-sm font-normal text-muted-foreground hover:bg-sidebar-accent/60 hover:text-foreground !px-0",
+        drawer &&
+          "h-11 grid-cols-[2.5rem_minmax(0,1fr)_auto] rounded-lg border border-border bg-background pe-3 text-base hover:bg-background",
+      )}
       onClick={handleOpenSearch}
     >
       <IconSearch className="size-4 justify-self-center" />
       <span className="min-w-0 truncate text-start">{t("sidebar.search")}</span>
-      <kbd className="font-sans text-[11px] font-normal text-muted-foreground/70">
+      <kbd className="font-sans text-[11px] font-normal text-muted-foreground/70 [@media(hover:none)]:hidden [@media(pointer:coarse)]:hidden">
         {isMac ? "⌘ K" : "Ctrl K"}
       </kbd>
     </Button>
@@ -3405,7 +3417,10 @@ export function DocumentSidebar({
   const contentSpaceSelector = selectedSpace ? (
     <div
       {...startupAnchor("sidebar-space")}
-      className="grid min-w-0 grid-cols-[minmax(0,1fr)_2rem] items-center gap-1 ps-2 pe-2 pt-2"
+      className={cn(
+        "grid min-w-0 grid-cols-[minmax(0,1fr)_2rem] items-center gap-1 ps-2 pe-2 pt-2",
+        drawer && "grid-cols-[minmax(0,1fr)_2.75rem]",
+      )}
     >
       <WorkspaceSourceMenu
         onCreated={handleWorkspaceCreated}
@@ -3437,7 +3452,10 @@ export function DocumentSidebar({
       >
         <Button
           variant="ghost"
-          className="grid h-8 min-w-0 grid-cols-[1.75rem_minmax(0,1fr)_1.75rem] items-center gap-0 p-0 hover:bg-sidebar-accent/60 !px-0"
+          className={cn(
+            "grid h-8 min-w-0 grid-cols-[1.75rem_minmax(0,1fr)_1.75rem] items-center gap-0 p-0 hover:bg-sidebar-accent/60 !px-0",
+            drawer && "h-11 grid-cols-[0.75rem_minmax(0,1fr)_2.5rem] text-base",
+          )}
           aria-label={`${t("sidebar.contentSpace")}: ${selectedSpace.name}`}
         >
           <span className="col-start-2 min-w-0 truncate text-start">
@@ -3451,7 +3469,10 @@ export function DocumentSidebar({
           <Button
             variant="ghost"
             size="icon-sm"
-            className="shrink-0 hover:bg-sidebar-accent/60"
+            className={cn(
+              "shrink-0 hover:bg-sidebar-accent/60",
+              drawer && "size-11",
+            )}
             aria-label={`${t("sidebar.new")} — ${selectedSpace.name}`}
             disabled={createDocument.isPending || createDatabase.isPending}
           >
@@ -3478,13 +3499,17 @@ export function DocumentSidebar({
       aria-hidden="true"
       className="grid min-w-0 grid-cols-[minmax(0,1fr)_2rem] items-center gap-1 ps-3 pe-2 pt-2"
     >
-      <div className="flex h-8 items-center ps-2">
+      <div className={cn("flex h-8 items-center ps-2", drawer && "h-11")}>
         <Skeleton className="h-3.5 w-24 rounded bg-sidebar-foreground/12 dark:bg-sidebar-foreground/10" />
       </div>
     </div>
   ) : null;
   const feedbackButton = (
-    <FeedbackButton variant={collapsed ? "icon" : "sidebar"} side="right" />
+    <FeedbackButton
+      variant={collapsed ? "icon" : "sidebar"}
+      side="right"
+      className={drawer ? "min-h-11 text-sm" : undefined}
+    />
   );
   const toggleSection = (id: SidebarSectionId) => {
     setStoredCollapsedSections((current) => {
@@ -3612,14 +3637,28 @@ export function DocumentSidebar({
   const renderTrashSection = () => {
     const trashActive = location.pathname.startsWith("/trash");
     return (
-      <div className="shrink-0 border-t border-border/70 px-2 py-2">
+      <div
+        className={cn(
+          "shrink-0 border-t border-border/70 px-2 py-2",
+          drawer && "py-1",
+        )}
+      >
         <Link
           to="/trash"
           aria-current={trashActive ? "page" : undefined}
-          className={cn(sidebarRowClassName(trashActive), "ms-1")}
+          className={cn(
+            sidebarRowClassName(trashActive, drawer),
+            "ms-1",
+            drawer && "ms-0 h-11 gap-2 ps-2 text-sm",
+          )}
           onClick={onNavigate}
         >
-          <span className="flex size-7 shrink-0 items-center justify-center">
+          <span
+            className={cn(
+              "flex size-7 shrink-0 items-center justify-center",
+              drawer && "size-4",
+            )}
+          >
             <IconTrash className="size-4 text-muted-foreground" />
           </span>
           <span className="truncate">{t("sidebar.trash")}</span>
@@ -3917,127 +3956,128 @@ export function DocumentSidebar({
         brandHref="/home"
         collapsed={false}
         onBrandClick={onToggleCollapsed}
+        className={drawer ? "h-12 [&>a]:min-h-11" : undefined}
       />
       {contentSpaceSelector}
       <div className="shrink-0 ps-2 pe-2 py-2">{searchButton}</div>
 
       <SidebarPageActionsProvider value={sidebarPageActions}>
-        <ScrollArea className="min-h-0 flex-1 [&_[data-radix-scroll-area-viewport]]:!overflow-x-hidden">
-          <div className="w-full min-w-0 py-2">
-            {selectedSpace || contentSpaceState === "loading" ? (
-              <PersonalSidebarSections
-                spaceId={selectedSpaceId}
-                pinnedCount={pinnedCount}
-                pinnedError={
-                  favoritesDatabase.isError || favoritesPersonalView.isError
-                }
-                renderFiles={renderWorkspaceNavigation}
-                activeDocumentId={sidebarActiveDocumentId}
-                onNavigate={onNavigate}
-                onToggleFavorite={handleToggleFavorite}
-                reorderLabels={sidebarReorderLabels}
-                layoutHint={sidebarLayoutHint}
-                onLayoutShown={rememberLayout}
-                seeAllHrefs={
-                  selectedSpace
-                    ? {
-                        pinned: `/favorites?spaceId=${encodeURIComponent(selectedSpace.id)}`,
-                        recent: `/favorites?view=recent&spaceId=${encodeURIComponent(selectedSpace.id)}`,
-                        files: `/page/${selectedSpace.filesDocumentId}`,
-                      }
-                    : null
-                }
-                renderPinned={(limit) => {
-                  const serverOrdered = favoritesOrder.order.mode !== "custom";
-                  const renderedItems = (
-                    serverOrdered
-                      ? favoriteItems
-                      : contentSidebarOrderedItems(
-                          favoriteItems,
-                          favoritesOrder.order,
-                        )
-                  ).slice(0, limit);
-                  return favoritesDatabase.isError ||
-                    favoritesPersonalView.isError ? (
-                    <QueryErrorState
-                      compact
-                      onRetry={() => {
-                        void favoritesDatabase.refetch();
-                        void favoritesPersonalView.refetch();
-                      }}
-                    />
-                  ) : (
-                    <ContentFilesSidebarView
-                      data={
-                        pinnedData
-                          ? {
-                              ...pinnedData,
-                              items: renderedItems,
-                            }
-                          : undefined
-                      }
-                      overrides={favoritesPersonalView.data?.overrides}
-                      sidebarOrder={favoritesOrder.order}
-                      serverOrdered={serverOrdered}
-                      isLoading={
-                        !firstPinsOnly &&
-                        (favoritesDatabase.isLoading ||
-                          favoritesPersonalView.isLoading)
-                      }
-                      activeDocumentId={sidebarActiveDocumentId}
-                      manualReorder={{
-                        labels: sidebarReorderLabels,
-                        onReorder: (itemIds) =>
-                          handlePinnedReorder(
-                            itemIds,
-                            renderedItems.map((item) => item.id),
-                          ),
-                      }}
-                      onOpenItem={(item) => {
-                        const space = contentSpaces.find(
-                          (candidate) =>
-                            candidate.filesDatabaseId ===
-                            item.workspaceFilesDatabaseId,
-                        );
-                        if (!space || selectedSpace?.id === space.id) {
-                          onNavigate?.();
-                          return false;
-                        }
-                        void handleSelectContentSpace(space, item.document.id);
+        <SidebarListFrame>
+          {selectedSpace || contentSpaceState === "loading" ? (
+            <PersonalSidebarSections
+              spaceId={selectedSpaceId}
+              pinnedCount={pinnedCount}
+              pinnedError={
+                favoritesDatabase.isError || favoritesPersonalView.isError
+              }
+              renderFiles={renderWorkspaceNavigation}
+              activeDocumentId={sidebarActiveDocumentId}
+              onNavigate={onNavigate}
+              onToggleFavorite={handleToggleFavorite}
+              reorderLabels={sidebarReorderLabels}
+              layoutHint={sidebarLayoutHint}
+              onLayoutShown={rememberLayout}
+              seeAllHrefs={
+                selectedSpace
+                  ? {
+                      pinned: `/favorites?spaceId=${encodeURIComponent(selectedSpace.id)}`,
+                      recent: `/favorites?view=recent&spaceId=${encodeURIComponent(selectedSpace.id)}`,
+                      files: `/page/${selectedSpace.filesDocumentId}`,
+                    }
+                  : null
+              }
+              renderPinned={(limit) => {
+                const serverOrdered = favoritesOrder.order.mode !== "custom";
+                const renderedItems = (
+                  serverOrdered
+                    ? favoriteItems
+                    : contentSidebarOrderedItems(
+                        favoriteItems,
+                        favoritesOrder.order,
+                      )
+                ).slice(0, limit);
+                return favoritesDatabase.isError ||
+                  favoritesPersonalView.isError ? (
+                  <QueryErrorState
+                    compact
+                    onRetry={() => {
+                      void favoritesDatabase.refetch();
+                      void favoritesPersonalView.refetch();
+                    }}
+                  />
+                ) : (
+                  <ContentFilesSidebarView
+                    data={
+                      pinnedData
+                        ? {
+                            ...pinnedData,
+                            items: renderedItems,
+                          }
+                        : undefined
+                    }
+                    overrides={favoritesPersonalView.data?.overrides}
+                    sidebarOrder={favoritesOrder.order}
+                    serverOrdered={serverOrdered}
+                    isLoading={
+                      !firstPinsOnly &&
+                      (favoritesDatabase.isLoading ||
+                        favoritesPersonalView.isLoading)
+                    }
+                    activeDocumentId={sidebarActiveDocumentId}
+                    manualReorder={{
+                      labels: sidebarReorderLabels,
+                      onReorder: (itemIds) =>
+                        handlePinnedReorder(
+                          itemIds,
+                          renderedItems.map((item) => item.id),
+                        ),
+                    }}
+                    onOpenItem={(item) => {
+                      const space = contentSpaces.find(
+                        (candidate) =>
+                          candidate.filesDatabaseId ===
+                          item.workspaceFilesDatabaseId,
+                      );
+                      if (!space || selectedSpace?.id === space.id) {
                         onNavigate?.();
-                        return true;
-                      }}
-                      onCreateChildPage={(item) =>
-                        void handleCreatePage(item.document.id)
+                        return false;
                       }
-                      onCreateChildDatabase={(item) =>
-                        void handleCreateDatabase(item.document.id)
-                      }
-                      onDeleteItem={(item) =>
-                        requestDelete(
-                          item.document.id,
-                          item.document.title || t("sidebar.untitled"),
-                        )
-                      }
-                      onToggleFavorite={(item) =>
-                        handleToggleFavorite(item.document.id, false)
-                      }
-                      scroll={false}
-                      labels={{
-                        noMatchesLabel: t("database.noRowsMatchThisView"),
-                        clearLabel: t("database.clearSearchAndFilters"),
-                        navigationLabel: t("sidebar.pinned"),
-                        untitledLabel: t("sidebar.untitled"),
-                      }}
-                    />
-                  );
-                }}
-              />
-            ) : (
-              renderWorkspaceNavigation()
-            )}
-          </div>
-        </ScrollArea>
+                      void handleSelectContentSpace(space, item.document.id);
+                      onNavigate?.();
+                      return true;
+                    }}
+                    onCreateChildPage={(item) =>
+                      void handleCreatePage(item.document.id)
+                    }
+                    onCreateChildDatabase={(item) =>
+                      void handleCreateDatabase(item.document.id)
+                    }
+                    onDeleteItem={(item) =>
+                      requestDelete(
+                        item.document.id,
+                        item.document.title || t("sidebar.untitled"),
+                      )
+                    }
+                    onToggleFavorite={(item) =>
+                      handleToggleFavorite(item.document.id, false)
+                    }
+                    scroll={false}
+                    labels={{
+                      noMatchesLabel: t("database.noRowsMatchThisView"),
+                      clearLabel: t("database.clearSearchAndFilters"),
+                      navigationLabel: t("sidebar.pinned"),
+                      untitledLabel: t("sidebar.untitled"),
+                    }}
+                  />
+                );
+              }}
+            />
+          ) : drawer ? (
+            <SidebarDrawerList>{renderWorkspaceNavigation()}</SidebarDrawerList>
+          ) : (
+            renderWorkspaceNavigation()
+          )}
+        </SidebarListFrame>
       </SidebarPageActionsProvider>
 
       {renderTrashSection()}
@@ -4063,7 +4103,10 @@ export function DocumentSidebar({
         orgSwitcher={
           <OrgSwitcher
             reserveSpace
-            className="min-w-0 flex-1 !bg-transparent !text-primary hover:!bg-accent/60 hover:!text-primary"
+            className={cn(
+              "min-w-0 flex-1 !bg-transparent !text-primary hover:!bg-accent/60 hover:!text-primary",
+              drawer && "min-h-11",
+            )}
           />
         }
         footerExtras={
