@@ -437,9 +437,6 @@ export function runPublishAgentSelectionContext({
           const {
             boundingRect: _boundingRect,
             computedStyles: _computedStyles,
-            // A class-based style write (w-[Npx]) rewrites these on every
-            // preview tick; they ride the trailing debounce, not an
-            // immediate write per tick.
             classes: _classes,
             classCount: _classCount,
             ...stableSelectedElement

@@ -816,7 +816,6 @@ describe("runPublishAgentSelectionContext inspector drag write budget", () => {
     }
     vi.advanceTimersByTime(1_000);
     const writes = vi.mocked(setClientAppState).mock.calls.length - baseline;
-    // One settled snapshot, once per tab-scoped key (two keys).
     expect(writes).toBeLessThanOrEqual(2);
     const last = writtenSelection().selectedElement as { classes: string[] };
     expect(last.classes).toEqual(["w-[60px]"]);
