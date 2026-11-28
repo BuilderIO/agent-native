@@ -7,6 +7,7 @@ import { useSession } from "../use-session.js";
 
 export function useHasQueryClient(): boolean {
   try {
+    // oxlint-disable-next-line react-hooks/rules-of-hooks -- guarded read for bare unit tests without QueryClientProvider
     const client = useQueryClient();
     return typeof client.getQueryCache === "function";
   } catch {
