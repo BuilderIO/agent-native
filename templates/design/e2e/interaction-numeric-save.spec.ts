@@ -108,3 +108,39 @@ test("numeric inspector matches unary and exponent precedence", async ({
   await expect(y).toHaveValue("1");
   expect((await liveBox(app)).left).toBe("2px");
 });
+
+// 20 edits used to cost ~135 framework requests and ~42 app-state reads: each
+// agent-chat-context write was read back by the tab that made it.
+test("rapid inspector edits stay within a framework request budget", async ({
+  app,
+}) => {
+  const { id } = await openTarget(app);
+  const page = app.page;
+  const counts = { framework: 0, appStateReads: 0 };
+  page.on("request", (request) => {
+    const { pathname } = new URL(request.url());
+    if (!pathname.includes("/_agent-native/")) return;
+    counts.framework += 1;
+    if (
+      request.method() === "GET" &&
+      pathname.includes("/_agent-native/application-state")
+    ) {
+      counts.appStateReads += 1;
+    }
+  });
+
+  for (let round = 0; round < 10; round += 1) {
+    for (const label of ["W size in pixels", "X-position"] as const) {
+      const input = page.locator(`input[aria-label="${label}"]`);
+      await input.fill(String(100 + round * 3));
+      await input.press("Enter");
+    }
+  }
+  await expect
+    .poll(() => savedBox(app, id))
+    .toMatchObject({ width: "127px", left: "127px" });
+  await app.settled();
+
+  expect(counts.appStateReads).toBeLessThanOrEqual(15);
+  expect(counts.framework).toBeLessThanOrEqual(115);
+});
