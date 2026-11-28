@@ -9,6 +9,15 @@ export {
   type AgentNativeEmbeddedProps,
 } from "./AgentNativeEmbedded.js";
 export {
+  ConnectToYourAgentMenuItem,
+  ConnectToYourAgentPill,
+  useConnectToYourAgentEnabled,
+  useCopyConnectAgentPrompt,
+  type ConnectToYourAgentCopyStatus,
+  type ConnectToYourAgentPillProps,
+  type ConnectToYourAgentPillVariant,
+} from "./ConnectToYourAgent.js";
+export {
   detectExternalAgentHost,
   ExternalAgentNudge,
   getExternalAgentHost,

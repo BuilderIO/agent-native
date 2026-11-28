@@ -4326,6 +4326,17 @@ const messages: ToolkitAgentChatTranslation = {
   "filters.menu.remove": "Quitar",
   "filters.menu.duplicate": "Duplicar",
   "filters.menu.none": "Sin filtros.",
+  "settingsShell.appGroup.connectToYourAgent": "Conectar con tu agente",
+  "settingsShell.appGroup.connectToYourAgentDescription":
+    "Muestra un prompt de un clic para abrir y controlar esta aplicación desde Claude, ChatGPT, Codex, Cursor o agentes CLI.",
+  "connectAgent.pillLabel": "Conectar con tu agente",
+  "connectAgent.copiedLabel": "Prompt copiado",
+  "connectAgent.copyFailed": "No se pudo copiar el prompt",
+  "connectAgent.menuItem": "Conectar con tu agente",
+  "connectAgent.copiedToast":
+    "Prompt copiado — pégalo en Claude, ChatGPT, Codex o tu agente",
+  "connectAgent.pillAriaLabel":
+    "Copiar prompt para conectar esta aplicación con tu agente",
 };
 
 export default messages;
