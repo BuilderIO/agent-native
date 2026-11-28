@@ -33,8 +33,15 @@ describe("getClientSurface", () => {
     expect(getClientSurface()).toBe("web");
   });
 
+  it("keeps generic unrelated Electron user agents on web", () => {
+    Object.defineProperty(navigator, "userAgent", {
+      configurable: true,
+      value: "Mozilla/5.0 Electron/34.0.0 Chrome/132.0.0.0 Safari/537.36",
+    });
+    expect(getClientSurface()).toBe("web");
+  });
+
   it.each([
-    ["Electron", "Mozilla/5.0 Electron/34.0.0 Chrome/132.0.0.0 Safari/537.36"],
     ["T3 Code", "Mozilla/5.0 T3Code/1.2.0 Chrome/132.0.0.0"],
     ["ChatGPT", "Mozilla/5.0 ChatGPT/1.0 Safari/537.36"],
     ["Claude Desktop", "Mozilla/5.0 Claude/0.9.0 Chrome/132.0.0.0"],

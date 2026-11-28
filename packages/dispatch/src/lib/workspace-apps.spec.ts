@@ -574,7 +574,8 @@ describe("workspace app routes", () => {
       });
       Object.defineProperty(navigator, "userAgent", {
         configurable: true,
-        value: "Mozilla/5.0 Electron/34.0.0 Chrome/132.0.0.0 Safari/537.36",
+        value:
+          "Mozilla/5.0 T3Code/1.2.0 Electron/34.0.0 Chrome/132.0.0.0 Safari/537.36",
       });
       expect(isInIframe()).toBe(false);
       expect(isEmbeddedInExternalHost()).toBe(true);

@@ -12,7 +12,7 @@ interface SurfaceGlobals {
 }
 
 const EMBEDDED_DESKTOP_UA_RE =
-  /\b(?:AgentNativeDesktop|ChatGPT|Claude|Codex|Electron|T3Code|T3-Code|Cursor|Windsurf|Antigravity)\b/i;
+  /\b(?:AgentNativeDesktop|ChatGPT|Claude|Codex|T3Code|T3-Code|Cursor|Windsurf|Antigravity)\b/i;
 
 export function getClientSurface(): ClientSurface {
   if (typeof window === "undefined") return "web";
