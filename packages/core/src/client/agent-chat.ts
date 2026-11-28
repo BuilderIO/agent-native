@@ -679,7 +679,6 @@ function persistAgentChatContextState(state: AgentChatContextState): void {
   if (typeof window === "undefined" || typeof fetch !== "function") return;
   writeClientAppState(AGENT_CHAT_CONTEXT_STATE_KEY, state, {
     keepalive: true,
-    // Names this tab as the writer so its own sync echo is not read back.
     requestSource: getBrowserTabId(),
   }).catch(() => {});
 }

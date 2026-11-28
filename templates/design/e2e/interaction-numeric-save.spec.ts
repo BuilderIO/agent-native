@@ -109,8 +109,6 @@ test("numeric inspector matches unary and exponent precedence", async ({
   expect((await liveBox(app)).left).toBe("2px");
 });
 
-// 20 edits used to cost ~135 framework requests and ~42 app-state reads: each
-// agent-chat-context write was read back by the tab that made it.
 test("rapid inspector edits stay within a framework request budget", async ({
   app,
 }) => {
