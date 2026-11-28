@@ -51,6 +51,7 @@ import {
   suggestionTextPresentationForSource,
   type SuggestionPresentationContext,
 } from "@shared/suggestion-text";
+import { isPendingWikiHref, wikiHeadingSlug } from "@shared/wiki-link-href";
 import { IconMusic, IconPhoto, IconVideo } from "@tabler/icons-react";
 import {
   getSchema,
@@ -6383,9 +6384,53 @@ export function VisualEditor({
   }, [editable, editor, initialSelection, onInitialSelectionApplied]);
 
   useEffect(() => {
+    if (editor.isDestroyed) return;
+    const wanted = headingSlugFromHash(window.location.hash);
+    if (!wanted) return;
+    const headingPosition = (): number | null => {
+      const positions: number[] = [];
+      editor.state.doc.descendants((node, pos) => {
+        if (positions.length) return false;
+        if (
+          node.type.name === "heading" &&
+          wikiHeadingSlug(node.textContent) === wanted
+        ) {
+          positions.push(pos);
+          return false;
+        }
+        return true;
+      });
+      return positions[0] ?? null;
+    };
+    const scrollToHeading = () => {
+      const found = headingPosition();
+      if (found === null) return;
+      const dom = editor.view.nodeDOM(found);
+      if (!(dom instanceof HTMLElement) || !dom.getClientRects().length) return;
+      dom.scrollIntoView({ block: "start" });
+      stop();
+    };
+    const resized = new ResizeObserver(scrollToHeading);
+    const stop = () => {
+      resized.disconnect();
+      editor.off("transaction", scrollToHeading);
+      editor.off("focus", stop);
+    };
+    resized.observe(editor.view.dom);
+    editor.on("transaction", scrollToHeading);
+    editor.on("focus", stop);
+    scrollToHeading();
+    return stop;
+  }, [editor]);
+
+  useEffect(() => {
     if (!editor || editor.isDestroyed) return;
     const handleClick = (event: MouseEvent) => {
       const target = event.target instanceof Element ? event.target : null;
+      const link = target?.closest<HTMLAnchorElement>("a.content-link");
+      if (link && isPendingWikiHref(link.getAttribute("href"))) {
+        event.preventDefault();
+      }
       const editBoundary = target?.closest<HTMLElement>(
         "[data-suggestion-edit-boundary]",
       );
@@ -6628,4 +6673,13 @@ export function VisualEditor({
       />
     </div>
   );
+}
+
+function headingSlugFromHash(hash: string): string {
+  if (hash.length < 2) return "";
+  try {
+    return wikiHeadingSlug(decodeURIComponent(hash.slice(1)));
+  } catch {
+    return wikiHeadingSlug(hash.slice(1));
+  }
 }

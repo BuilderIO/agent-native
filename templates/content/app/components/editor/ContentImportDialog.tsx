@@ -85,6 +85,8 @@ const NOTE_MESSAGE_KEYS: Record<ImportNoteKind, string> = {
   "title-formatting-removed": "contentImport.noteTitleFormattingRemoved",
   "callout-icon-replaced": "contentImport.noteCalloutIconReplaced",
   "expiring-link-rehosted": "contentImport.noteExpiringLinkRehosted",
+  "wiki-link-not-in-content": "contentImport.noteWikiLinkNotInContent",
+  "wiki-link-ambiguous": "contentImport.noteWikiLinkAmbiguous",
   "frontmatter-not-shown": "contentImport.noteFrontmatterNotShown",
   "frontmatter-unreadable": "contentImport.noteFrontmatterUnreadable",
   "asset-missing": "contentImport.noteAssetMissing",
