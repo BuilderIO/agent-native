@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 
+import { mockEvent } from "h3";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
@@ -14,6 +15,7 @@ import {
   logOAuthStateDecodeFailure,
   OAUTH_STATE_MAX_AGE_SECONDS,
   oauthCallbackOwner,
+  oauthCallbackResponse,
   resolveOAuthOwner,
 } from "./google-oauth.js";
 
@@ -24,6 +26,18 @@ const sessionMock = vi.hoisted(() => ({
 vi.mock("./auth.js", () => sessionMock);
 
 const FALLBACK_URI = "https://app.example.com/_agent-native/google/callback";
+
+it("allows zoom on the mobile OAuth completion page", async () => {
+  const response = oauthCallbackResponse(
+    mockEvent(new Request(FALLBACK_URI)),
+    "owner@example.com",
+    { mobile: true },
+  );
+  expect(response).toBeInstanceOf(Response);
+  const html = await (response as Response).text();
+  const viewport = html.match(/<meta name="viewport" content="([^"]+)"/)?.[1];
+  expect(viewport).toBe("width=device-width, initial-scale=1");
+});
 
 function signRawState(data: string): string {
   const sig = crypto
