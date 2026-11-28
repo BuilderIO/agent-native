@@ -278,7 +278,6 @@ describe("useRetainedDesignRead", () => {
       read: "Request timed out",
       accessStatus: { hasAccess: false, signedIn: false },
       accessCheckedAt: 9,
-      viewerSignedIn: undefined,
     });
     expect(latest).toEqual({ state: "retained", metadata: design });
 

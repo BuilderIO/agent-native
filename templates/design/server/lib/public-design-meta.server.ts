@@ -34,9 +34,6 @@ export async function loadPublicDesignMeta(
         )
         .limit(1);
     } catch (error) {
-      // The loader only feeds social meta. A throw here reaches the route
-      // error boundary on client navigation (an idle tab's first request hits
-      // a cold DB) and unmounts a design that is otherwise readable.
       console.warn("[design] public metadata lookup failed", error);
     }
   }
