@@ -13,6 +13,7 @@ import type {
   DocumentPropertyValue,
 } from "@shared/api";
 import { compactContentDatabaseItems } from "@shared/database-row-properties";
+import { databaseHeaderFitWidth } from "@shared/database-table-column-sizing";
 import { describe, expect, it, vi } from "vitest";
 
 import {
@@ -21,6 +22,7 @@ import {
   databaseNavigationStateFitsKeepaliveBudget,
   fitDatabaseNavigationState,
 } from "./database/navigation-state";
+import { measureDatabaseLabel } from "./database/table-column-widths";
 import {
   addDatabaseView,
   appendDatabaseFilter,
@@ -1811,13 +1813,14 @@ describe("new database item defaults", () => {
 });
 
 describe("database column sizing", () => {
-  it("uses saved column widths in the table grid", () => {
+  it("uses saved column widths and opens a checkbox column at its header", () => {
+    const done = databaseHeaderFitWidth("Done", measureDatabaseLabel);
     expect(
       databaseGridColumns(properties, true, {
         name: 300,
         number: 220,
       }),
-    ).toBe("300px 220px 180px 180px 180px 36px");
+    ).toBe(`300px 220px ${done}px 180px 180px 36px`);
   });
 });
 

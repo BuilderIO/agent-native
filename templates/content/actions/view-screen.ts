@@ -29,6 +29,7 @@ import {
   isClipRecordingId,
 } from "../shared/clip-embed-block.js";
 import { normalizeContentDatabaseItemLayout } from "../shared/database-item-layout.js";
+import { databaseColumnWrapsByDefault } from "../shared/database-table-column-sizing.js";
 import {
   databaseColumnWraps,
   databaseFrozenColumnIds,
@@ -799,10 +800,22 @@ export function databaseCurrentViewSnapshot(
         tableColumnOrderIds,
         columnWrapOverrides,
         effectiveColumnWrapById: Object.fromEntries(
-          tableColumnOrderIds.map((columnId) => [
-            columnId,
-            databaseColumnWraps({ wrapCells, columnWrapOverrides }, columnId),
-          ]),
+          tableColumnOrderIds.map((columnId) => {
+            const kind =
+              columnId === "name"
+                ? "name"
+                : visibleProperties.find(
+                    (property) => property.definition.id === columnId,
+                  )?.definition.type;
+            return [
+              columnId,
+              databaseColumnWraps(
+                { wrapCells, columnWrapOverrides },
+                columnId,
+                kind !== undefined && databaseColumnWrapsByDefault(kind),
+              ),
+            ];
+          }),
         ),
         frozenThroughColumnId,
         intendedFrozenColumnIds,
