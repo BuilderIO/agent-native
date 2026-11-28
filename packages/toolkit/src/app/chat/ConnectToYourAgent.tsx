@@ -1,8 +1,5 @@
 import { useT } from "@agent-native/core/client/i18n";
-import {
-  useHasQueryClient,
-  useLab,
-} from "@agent-native/core/client/labs/use-lab";
+import { useLab } from "@agent-native/core/client/labs/use-lab";
 import { useMcpConnectIdentity } from "@agent-native/core/client/mcp-connect-identity";
 import { CONNECT_TO_YOUR_AGENT_LAB } from "@agent-native/core/labs/core-labs";
 import { buildConnectAgentPrompt } from "@agent-native/core/shared/mcp-connect-content";
@@ -10,7 +7,14 @@ import { writeClipboardText } from "@agent-native/toolkit/clipboard";
 import { DropdownMenuItem } from "@agent-native/toolkit/ui/dropdown-menu";
 import { cn } from "@agent-native/toolkit/utils";
 import { IconCheck, IconCopy, IconPlugConnected } from "@tabler/icons-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  Component,
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { toast } from "sonner";
 
 import { McpHostMark } from "../resources/McpAccessSettings.js";
@@ -180,10 +184,33 @@ function ConnectToYourAgentPillInner({
   );
 }
 
+class ConnectToYourAgentBoundary extends Component<
+  { children: ReactNode },
+  { hasError: boolean }
+> {
+  override state = { hasError: false };
+
+  static getDerivedStateFromError(): { hasError: boolean } {
+    return { hasError: true };
+  }
+
+  override render(): ReactNode {
+    if (this.state.hasError) return null;
+    return this.props.children;
+  }
+}
+
 export function ConnectToYourAgentPill(props: ConnectToYourAgentPillProps) {
-  const hasQueryClient = useHasQueryClient();
-  if (!hasQueryClient) return null;
-  return <ConnectToYourAgentPillInner {...props} />;
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+  if (!mounted) return null;
+  return (
+    <ConnectToYourAgentBoundary>
+      <ConnectToYourAgentPillInner {...props} />
+    </ConnectToYourAgentBoundary>
+  );
 }
 
 function ConnectToYourAgentMenuItemInner() {
@@ -212,7 +239,14 @@ function ConnectToYourAgentMenuItemInner() {
 }
 
 export function ConnectToYourAgentMenuItem() {
-  const hasQueryClient = useHasQueryClient();
-  if (!hasQueryClient) return null;
-  return <ConnectToYourAgentMenuItemInner />;
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+  if (!mounted) return null;
+  return (
+    <ConnectToYourAgentBoundary>
+      <ConnectToYourAgentMenuItemInner />
+    </ConnectToYourAgentBoundary>
+  );
 }

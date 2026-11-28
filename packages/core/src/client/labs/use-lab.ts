@@ -1,20 +1,7 @@
-import { useQueryClient } from "@tanstack/react-query";
-
 import type { LabDefinition } from "../../labs/registry.js";
 import type { UserLabState, UserLabStateResult } from "../../labs/store.js";
 import { useActionQuery } from "../use-action.js";
 import { useSession } from "../use-session.js";
-
-export function useHasQueryClient(): boolean {
-  try {
-    // oxlint-disable-next-line react-hooks/rules-of-hooks -- guarded read for bare unit tests without QueryClientProvider
-    const client = useQueryClient();
-    return typeof client.getQueryCache === "function";
-  } catch {
-    // coercion-ok: missing or partial QueryClient in bare unit tests is an expected false signal.
-    return false;
-  }
-}
 
 export type LabValues = Record<string, boolean>;
 export type LabStates = Record<string, UserLabStateResult>;

@@ -41,14 +41,9 @@ vi.mock("@agent-native/core/client/i18n", () => ({
 vi.mock("@agent-native/core/client/labs/use-lab", async () => {
   const { useQueryClient } = await import("@tanstack/react-query");
   return {
-    useLab: (...args: unknown[]) => useLabMock(...args),
-    useHasQueryClient: () => {
-      try {
-        useQueryClient();
-        return true;
-      } catch {
-        return false;
-      }
+    useLab: (...args: unknown[]) => {
+      useQueryClient();
+      return useLabMock(...args);
     },
   };
 });
