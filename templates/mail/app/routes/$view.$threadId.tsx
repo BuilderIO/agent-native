@@ -18,6 +18,13 @@ export function loader({ params }: { params: { view?: string } }) {
   return null;
 }
 
+export function clientLoader({ params }: { params: { view?: string } }) {
+  if (!isKnownMailView(params.view)) {
+    return data(null, { status: 404 });
+  }
+  return null;
+}
+
 export function meta({ params }: { params: { view?: string } }) {
   if (!isKnownMailView(params.view)) {
     return [{ title: messages.mail.routeTitles.notFound }];
