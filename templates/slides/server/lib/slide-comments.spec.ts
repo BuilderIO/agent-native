@@ -22,6 +22,7 @@ import type { SlideCommentRow } from "./slide-comments.js";
 // oracle-change(templates/slides/actions/update-slide-comment.test.ts): Slides' comments moved onto the review kit; the database-backed tests here replace the mocked ones
 // oracle-change(templates/slides/server/lib/comment-notifications.spec.ts): Slides' comment email is gone; the review kit sends it, and core tests it
 // oracle-change(templates/slides/server/lib/slide-comment-mirror.spec.ts): the mirror's checks went with the mirror; Slides keeps its comments in the kit alone, tested here
+// oracle-change(templates/slides/shared/slide-comment-reactions.test.ts): it tested parsing the old table's reaction JSON, which only the removed copy did; the kit keeps reactions, tested here
 
 const TEST_DB_PATH = join(
   tmpdir(),
