@@ -2,6 +2,14 @@ import { useChatModels } from "@agent-native/core/client/agent-chat";
 import { useAvatarUrl } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import {
+  DEFAULT_REASONING_EFFORT,
+  getReasoningEffortOptionsForModel,
+} from "@agent-native/core/shared";
+import {
+  ReviewCommentImageStrip,
+  useReviewCommentImageUpload,
+} from "@agent-native/toolkit/app/review";
+import {
   PromptComposer,
   type MentionItem,
   type ComposerTextReference,
@@ -10,16 +18,26 @@ import {
   type TiptapComposerHandle,
 } from "@agent-native/toolkit/composer";
 import { useFocusWithinThroughPress } from "@agent-native/toolkit/hooks/use-focus-within-through-press";
+import { MAX_COMMENT_IMAGES, type CommentImage } from "@shared/comment-images";
 import {
   commentMentionKey,
   findCommentMentions,
   followsNameCharacter,
   isMentionNameAt,
+  isT3AgentMention,
   literalAtSignTest,
+  T3_CODE_MENTION_ENGINE,
   type CommentAgentMention,
 } from "@shared/comment-mentions";
-import { IconArrowUp, IconAt, IconMoodSmile } from "@tabler/icons-react";
 import {
+  IconArrowUp,
+  IconAt,
+  IconLoader2,
+  IconMoodSmile,
+  IconPhoto,
+} from "@tabler/icons-react";
+import {
+  type DragEvent,
   forwardRef,
   useCallback,
   useEffect,
@@ -28,6 +46,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { flushSync } from "react-dom";
 
 import {
   Popover,
@@ -44,6 +63,11 @@ import {
   useMentionMembers,
   type MentionMember,
 } from "@/hooks/use-mention-members";
+import {
+  lastAnsweredThread,
+  useT3AgentRequestsContext,
+  type T3Agent,
+} from "@/hooks/use-t3-agents";
 import { cn } from "@/lib/utils";
 
 import { modelDisplayName } from "./agent-identity";
@@ -53,10 +77,18 @@ import {
   type MentionEntry,
 } from "./comment-drafts";
 import {
+  COMMENT_IMAGE_ACCEPT,
+  commentImageRefusal,
+  isStorageUnavailable,
+  uploadCommentImage,
+  useCommentImageStorage,
+} from "./comment-images";
+import {
   CommentAiModelList,
   CommentAiSendControl,
   commentAiSelectionKey,
   commentAiSelections,
+  connectedCommentAiModel,
   modelAliases,
   type CommentAiMode,
   type CommentAiSelection,
@@ -64,6 +96,8 @@ import {
 import { CommentConfirmDialog } from "./CommentConfirmDialog";
 import { agentMentionMedia, personMentionMedia } from "./CommentIdentity";
 import { EmojiPickerPanel } from "./EmojiPicker";
+import { imageDisplaySrc } from "./private-media-src";
+import { T3ThreadPicker } from "./T3ThreadPicker";
 
 /** The agent a comment is sent to, named the way its chip reads. */
 export function aiRecipientMention(
@@ -103,10 +137,15 @@ interface CommentComposerProps {
   mentions: readonly MentionEntry[];
   /** Called with the chips, in text order, whenever they change. */
   onMentionsChange: (mentions: MentionEntry[]) => void;
+  images?: readonly CommentImage[];
+  onImagesChange?: (images: CommentImage[]) => void;
+  imageDocumentId?: string;
+  imageDraftKey?: string;
   onAiSubmit?: (payload: CommentAiSubmitPayload) => void;
   aiDraft?: CommentAiDraft | null;
   onAiDraftChange?: (draft: CommentAiDraft | null) => void;
   aiModelStorageKey?: string;
+  t3Agents?: boolean;
   /**
    * The AI can reply or suggest changes but not apply them, as in a Blocks
    * field tab, whose changes are always suggested.
@@ -143,7 +182,15 @@ interface CommentComposerProps {
 const AI_REFERENCE_TYPE = "content-comment-ai-recipient";
 /** An agent an existing comment mentions; unlike the recipient, it sends nothing. */
 const AGENT_REFERENCE_TYPE = "content-comment-agent";
+const T3_REFERENCE_TYPE = "content-comment-t3-agent";
 const MEMBER_REFERENCE_TYPE = "content-comment-member";
+const AI_SIGN_IN_REFERENCE_TYPE = "content-comment-ai-sign-in";
+const NO_IMAGES: readonly CommentImage[] = [];
+const NO_T3_AGENTS: readonly T3Agent[] = [];
+
+function isFileDrag(event: DragEvent) {
+  return Array.from(event.dataTransfer.types).includes("Files");
+}
 /** Avatar lookups are per-person requests; bound them for large orgs. */
 const MEMBER_AVATAR_PROBE_LIMIT = 40;
 
@@ -199,6 +246,32 @@ function agentReference(agent: CommentAgentMention) {
   };
 }
 
+function t3Reference(mention: CommentAgentMention) {
+  return {
+    label: mention.name,
+    icon: "agent",
+    media: agentMentionMedia(mention.model, mention.engine, mention.provider),
+    source: "content",
+    refType: T3_REFERENCE_TYPE,
+    refId: mention.model,
+    metadata: { mention },
+  };
+}
+
+function t3Mention(
+  agent: { kind: string; name: string },
+  thread: string | null | undefined,
+): CommentAgentMention {
+  return {
+    kind: "agent",
+    model: agent.kind,
+    engine: T3_CODE_MENTION_ENGINE,
+    provider: "T3 Code",
+    name: agent.name,
+    ...(thread ? { thread } : {}),
+  };
+}
+
 /**
  * The chips a draft's plain text stands for, each at the `@name` its mention
  * resolves to; an agent's chip is the AI recipient when it is that agent. A
@@ -221,9 +294,11 @@ function textReferences(
     reference:
       mention.kind === "person"
         ? memberReference(mention)
-        : aiDraft && commentMentionKey(mention) === recipient
-          ? aiReference(aiDraft)
-          : agentReference(mention),
+        : isT3AgentMention(mention)
+          ? t3Reference(mention)
+          : aiDraft && commentMentionKey(mention) === recipient
+            ? aiReference(aiDraft)
+            : agentReference(mention),
   }));
   if (
     !aiDraft ||
@@ -302,11 +377,16 @@ export const CommentComposer = forwardRef<
     onSubmit,
     mentions,
     onMentionsChange,
+    images = NO_IMAGES,
+    onImagesChange,
+    imageDocumentId,
+    imageDraftKey,
     onAiSubmit,
     aiDraft = null,
     onAiDraftChange,
     aiModelStorageKey,
     aiSuggestOnly,
+    t3Agents: t3AgentsEnabled = true,
     onEscape,
     confirmEscape = false,
     onBlur,
@@ -327,6 +407,12 @@ export const CommentComposer = forwardRef<
   const t = useT();
   const membersQuery = useMentionMembers();
   const members = membersQuery.data ?? [];
+  const { agents: ownT3Agents, requests: t3Requests } =
+    useT3AgentRequestsContext();
+  const t3Agents = t3AgentsEnabled ? ownT3Agents : NO_T3_AGENTS;
+  const [t3ThreadTitles, setT3ThreadTitles] = useState<Record<string, string>>(
+    {},
+  );
   const wrapperRef = useRef<HTMLDivElement>(null);
   const composerRef = useRef<TiptapComposerHandle>(null);
   const [composerReady, setComposerReady] = useState(false);
@@ -396,6 +482,61 @@ export const CommentComposer = forwardRef<
     [],
   );
 
+  const imagesOn = Boolean(onImagesChange && imageDocumentId);
+  const storageConfigured = useCommentImageStorage(imagesOn);
+  const [storageMissing, setStorageMissing] = useState(false);
+  const imageStorageOff = storageConfigured === false || storageMissing;
+  const [imageNotice, setImageNotice] = useState<string | null>(null);
+  const imageInputRef = useRef<HTMLInputElement>(null);
+  const imageStripRef = useRef<HTMLDivElement>(null);
+  const imageUpload = useReviewCommentImageUpload({
+    images,
+    onImagesChange: imagesOn ? onImagesChange : undefined,
+    upload: (file) => uploadCommentImage(file, imageDocumentId ?? ""),
+    onUploadError: (error) => {
+      if (isStorageUnavailable(error)) setStorageMissing(true);
+      setImageNotice(
+        isStorageUnavailable(error)
+          ? t("comments.imagesNeedStorage")
+          : t("comments.imageUploadFailed"),
+      );
+    },
+    disabled: disabled || imageStorageOff,
+    maxImages: MAX_COMMENT_IMAGES,
+    target:
+      imageDraftKey === undefined
+        ? imageDocumentId
+        : `${imageDocumentId ?? ""}#${imageDraftKey}`,
+  });
+  const takeImageFiles = (files: readonly File[]): boolean => {
+    if (!imagesOn || !files.length) return false;
+    if (disabled) return true;
+    if (imageStorageOff) {
+      setImageNotice(t("comments.imagesNeedStorage"));
+      return true;
+    }
+    const refusals = files.map(commentImageRefusal);
+    const accepted = files.filter((_, index) => refusals[index] === null);
+    setImageNotice(
+      refusals.includes("type")
+        ? t("comments.imageTypeUnsupported")
+        : refusals.includes("size")
+          ? t("comments.imageTooLarge")
+          : accepted.length > imageUpload.remaining
+            ? t("comments.imageLimit", { count: MAX_COMMENT_IMAGES })
+            : null,
+    );
+    if (accepted.length) imageUpload.addFiles(accepted);
+    return true;
+  };
+  const pasteImages = (clipboard: DataTransfer): boolean => {
+    if (clipboard.getData("text/plain")) return false;
+    const files = Array.from(clipboard.files).filter((file) =>
+      file.type.startsWith("image/"),
+    );
+    return files.length > 0 && takeImageFiles(files);
+  };
+
   const hasText = value.trim().length > 0;
   const expanded =
     !collapsible ||
@@ -403,6 +544,8 @@ export const CommentComposer = forwardRef<
     emojiOpen ||
     modelMenuRect !== null ||
     hasText ||
+    images.length > 0 ||
+    imageUpload.uploading ||
     Boolean(aiDraft);
 
   useImperativeHandle(forwardedRef, () => ({
@@ -425,14 +568,47 @@ export const CommentComposer = forwardRef<
       composerRef.current?.addAttachment(file) ?? Promise.resolve(undefined),
   }));
 
+  const aiRecipientModel = aiDraft
+    ? connectedCommentAiModel(models.configuredModels, aiDraft.selection)
+    : null;
+  const aiRecipient = aiDraft
+    ? {
+        ...aiDraft.selection,
+        model: aiRecipientModel ?? aiDraft.selection.model,
+      }
+    : null;
+  const listedPick = models.unavailableSelection
+    ? (aiRecipient ?? models.defaultSelection)
+    : null;
+  const listedModel = listedPick?.model ?? models.selectedModel;
+  const listedEngine = listedPick?.engine ?? models.selectedEngine;
   const connectedModels = useMemo<CommentAiSelection[]>(
     () =>
       commentAiSelections(models.configuredModels ?? [], {
-        model: models.selectedModel,
-        engine: models.selectedEngine,
+        model: listedModel,
+        engine: listedEngine,
       }),
-    [models.configuredModels, models.selectedEngine, models.selectedModel],
+    [listedEngine, listedModel, models.configuredModels],
   );
+  const aiRecipientKey = aiRecipient
+    ? commentAiSelectionKey(aiRecipient)
+    : null;
+  const aiRecipientConnected = aiRecipientModel !== null;
+  const modelSwitchable =
+    aiRecipientKey !== null &&
+    connectedModels.some(
+      (selection) => commentAiSelectionKey(selection) !== aiRecipientKey,
+    );
+  const aiRecipientMissing =
+    Boolean(aiDraft) &&
+    !aiRecipientConnected &&
+    (Boolean(models.unavailableSelection) ||
+      (models.selectionReady && models.configuredModels.length > 0));
+  const aiRecipientReady =
+    !models.isLoading &&
+    !aiRecipientMissing &&
+    (models.selectionReady ||
+      (Boolean(models.unavailableSelection) && aiRecipientConnected));
 
   const mentionItems = useMemo<MentionItem[]>(() => {
     const memberItems = members.map((member) => {
@@ -453,9 +629,67 @@ export const CommentComposer = forwardRef<
         metadata: { email: member.email, name: label },
       };
     });
-    if (!aiEnabled) return memberItems;
+    const t3Items = t3Agents.map((agent) => {
+      const last = lastAnsweredThread(t3Requests, agent.kind);
+      const mention = t3Mention(agent, last?.threadId);
+      return {
+        ...t3Reference(mention),
+        id: `t3:${agent.kind}`,
+        description: t("comments.t3AgentDescription"),
+        replaceExisting: true,
+        section: t("comments.mentionYourAgents"),
+      };
+    });
+    if (!aiEnabled) return [...memberItems, ...t3Items];
     const agentsSection = t("comments.mentionAgents");
-    const aiItems = connectedModels.map((selection) => ({
+    if (!models.isLoading && models.configuredModels.length === 0) {
+      const available =
+        (models.availableModels as typeof models.availableModels | undefined) ??
+        [];
+      const savedPick = {
+        model: models.unavailableSelection?.model ?? models.selectedModel,
+        engine: models.unavailableSelection?.engine ?? models.selectedEngine,
+      };
+      const selectedGroups = available.filter(
+        (group) => group.engine === savedPick.engine,
+      );
+      return [
+        ...memberItems,
+        ...commentAiSelections(
+          selectedGroups.length > 0 ? selectedGroups : available,
+          savedPick,
+        ).map((selection) => ({
+          id: `ai-sign-in:${commentAiSelectionKey(selection)}`,
+          label: modelDisplayName(selection.model),
+          description: t("comments.aiSignInToUse"),
+          section: agentsSection,
+          source: "content",
+          refType: AI_SIGN_IN_REFERENCE_TYPE,
+          media: providerMedia(selection),
+        })),
+        ...t3Items,
+      ];
+    }
+    const fallback = models.unavailableSelection
+      ? models.defaultSelection
+      : null;
+    const fallbackGroup = fallback
+      ? models.configuredModels.find(
+          (group) =>
+            group.engine === fallback.engine &&
+            group.models.includes(fallback.model),
+        )
+      : undefined;
+    const mentionModels =
+      fallback && fallbackGroup
+        ? connectedModels.map((selection) =>
+            modelDisplayName(selection.model) ===
+            modelDisplayName(fallback.model)
+              ? { ...fallback, provider: fallbackGroup.label }
+              : selection,
+          )
+        : connectedModels;
+    const aiItems = mentionModels.map((selection) => ({
       id: `ai:${commentAiSelectionKey(selection)}`,
       label: modelDisplayName(selection.model),
       description: selection.provider,
@@ -469,12 +703,23 @@ export const CommentComposer = forwardRef<
       metadata: { selection },
     }));
     const selected = models.selectionReady
-      ? connectedModels.find(
+      ? mentionModels.find(
           (candidate) =>
             candidate.model === models.selectedModel &&
             candidate.engine === models.selectedEngine,
         )
-      : undefined;
+      : fallback
+        ? (mentionModels.find(
+            (candidate) =>
+              candidate.model === fallback.model &&
+              candidate.engine === fallback.engine,
+          ) ??
+          mentionModels.find(
+            (candidate) =>
+              modelDisplayName(candidate.model) ===
+              modelDisplayName(fallback.model),
+          ))
+        : undefined;
     const selectedKey = selected ? commentAiSelectionKey(selected) : null;
     // "@ai" finds the selected model under its own name, so it is listed once.
     return [
@@ -483,15 +728,23 @@ export const CommentComposer = forwardRef<
         .filter((item) => item.refId === selectedKey)
         .map((item) => ({ ...item, aliases: [...item.aliases, "AI"] })),
       ...aiItems.filter((item) => item.refId !== selectedKey),
+      ...t3Items,
     ];
   }, [
     aiEnabled,
     avatarUrls,
     connectedModels,
     members,
+    t3Agents,
+    t3Requests,
+    models.availableModels,
+    models.configuredModels,
+    models.defaultSelection,
+    models.isLoading,
     models.selectedEngine,
     models.selectedModel,
     models.selectionReady,
+    models.unavailableSelection,
     t,
   ]);
 
@@ -525,6 +778,26 @@ export const CommentComposer = forwardRef<
   }, [composerReady, value]);
 
   const handleReferencesChange = useCallback((references: Reference[]) => {
+    if (
+      references.some(
+        (reference) => reference.refType === AI_SIGN_IN_REFERENCE_TYPE,
+      )
+    ) {
+      setTimeout(() => {
+        flushSync(() =>
+          composerRef.current?.replaceReference(
+            AI_SIGN_IN_REFERENCE_TYPE,
+            null,
+          ),
+        );
+        window.dispatchEvent(
+          new CustomEvent("agent-panel:open-settings", {
+            detail: { section: "llm" },
+          }),
+        );
+      });
+      return;
+    }
     const currentAiDraft = aiDraftRef.current;
     const aiReferences = references.filter(
       (reference) => reference.refType === AI_REFERENCE_TYPE,
@@ -591,7 +864,11 @@ export const CommentComposer = forwardRef<
       const agent = (
         reference.metadata as { mention?: CommentAgentMention } | undefined
       )?.mention;
-      return reference.refType === AGENT_REFERENCE_TYPE && agent ? [agent] : [];
+      return (reference.refType === AGENT_REFERENCE_TYPE ||
+        reference.refType === T3_REFERENCE_TYPE) &&
+        agent
+        ? [agent]
+        : [];
     });
     if (!sameMentions(mentions, mentionsRef.current)) {
       mentionsRef.current = mentions;
@@ -607,18 +884,33 @@ export const CommentComposer = forwardRef<
     requestAnimationFrame(() => composerRef.current?.focus());
   };
 
-  const canSend = hasText && !disabled && !submitDisabled;
+  const taggedT3Agent = t3Agents.length
+    ? mentions.map(draftMention).find(isT3AgentMention)
+    : undefined;
+
+  const canSend =
+    hasText && !disabled && !submitDisabled && !imageUpload.uploading;
   const submitAi = () => {
-    if (!aiDraft || !onAiSubmit || !canSend || !models.selectionReady) return;
+    if (!aiDraft || !onAiSubmit || !canSend || !aiRecipientReady) return;
+    const { engine } = aiDraft.selection;
+    const model = aiRecipientModel ?? aiDraft.selection.model;
+    let effort = models.selectedEffort;
+    if (model !== models.selectedModel || engine !== models.selectedEngine) {
+      if (!getReasoningEffortOptionsForModel(model).includes(effort))
+        effort = DEFAULT_REASONING_EFFORT;
+      models.onModelChange(model, engine);
+    }
     onAiSubmit({
       ...aiDraft.selection,
+      model,
       intent: sendableAiMode(aiDraft.mode, aiSuggestOnly),
-      effort: models.selectedEffort,
+      effort,
     });
   };
   // One send path for Enter and the button, so an AI recipient can never be
   // bypassed by a second, human-only submit control.
   const submit = () => {
+    if (canSend) setImageNotice(null);
     if (aiDraft) submitAi();
     else if (canSend) onSubmit();
   };
@@ -661,13 +953,95 @@ export const CommentComposer = forwardRef<
       >
         <IconAt size={18} />
       </ComposerToolButton>
+      {imagesOn ? (
+        <>
+          <ComposerToolButton
+            label={
+              imageStorageOff
+                ? t("comments.imagesNeedStorage")
+                : imageUpload.uploading
+                  ? t("comments.uploadingImage")
+                  : t("comments.attachImage")
+            }
+            data-comment-image-button
+            aria-disabled={imageStorageOff || undefined}
+            className={cn(imageStorageOff && "opacity-40 hover:bg-transparent")}
+            disabled={disabled || imageUpload.remaining === 0}
+            onClick={() => {
+              if (imageStorageOff) {
+                setImageNotice(t("comments.imagesNeedStorage"));
+                return;
+              }
+              imageInputRef.current?.click();
+            }}
+          >
+            {imageUpload.uploading ? (
+              <IconLoader2 size={18} className="animate-spin" />
+            ) : (
+              <IconPhoto size={18} />
+            )}
+          </ComposerToolButton>
+          <input
+            ref={imageInputRef}
+            type="file"
+            accept={COMMENT_IMAGE_ACCEPT}
+            multiple
+            data-comment-image-input
+            tabIndex={-1}
+            aria-hidden="true"
+            className="hidden"
+            onChange={(event) => {
+              takeImageFiles(Array.from(event.currentTarget.files ?? []));
+              event.currentTarget.value = "";
+            }}
+          />
+        </>
+      ) : null}
     </div>
   ) : null;
+
+  const imageStrip =
+    imagesOn && (images.length > 0 || imageUpload.uploading) ? (
+      <div
+        ref={imageStripRef}
+        className="flex flex-wrap items-center gap-1.5"
+        data-comment-composer-images
+      >
+        <ReviewCommentImageStrip
+          images={images.map((image) => ({
+            ...image,
+            url: imageDisplaySrc(image.url),
+          }))}
+          onRemove={(index) => {
+            onImagesChange?.(images.filter((_, current) => current !== index));
+            requestAnimationFrame(() => {
+              const buttons = imageStripRef.current?.querySelectorAll(
+                "[data-review-composer-image] button",
+              );
+              const next = buttons?.[Math.min(index, buttons.length - 1)];
+              if (next instanceof HTMLElement) next.focus();
+              else composerRef.current?.focus();
+            });
+          }}
+          removeLabel={t("comments.removeImage")}
+          disabled={disabled}
+        />
+        {imageUpload.uploading ? (
+          <span
+            role="status"
+            className="inline-flex size-10 items-center justify-center rounded-md border border-dashed border-border text-muted-foreground"
+          >
+            <IconLoader2 size={16} className="animate-spin" />
+            <span className="sr-only">{t("comments.uploadingImage")}</span>
+          </span>
+        ) : null}
+      </div>
+    ) : null;
 
   const sendControl = aiDraft ? (
     <CommentAiSendControl
       mode={sendableAiMode(aiDraft.mode, aiSuggestOnly)}
-      disabled={!canSend || !models.selectionReady}
+      disabled={!canSend || !aiRecipientReady}
       suggestOnly={aiSuggestOnly}
       onModeChange={(mode) => onAiDraftChange?.({ ...aiDraft, mode })}
       onSubmit={submitAi}
@@ -696,13 +1070,22 @@ export const CommentComposer = forwardRef<
       ref={wrapperRef}
       data-comment-composer
       data-state={expanded ? "expanded" : "resting"}
-      data-model-switchable={
-        aiDraft && connectedModels.length > 1 ? "" : undefined
-      }
+      data-model-switchable={modelSwitchable ? "" : undefined}
       className={cn("relative min-w-0", className)}
       {...focusWithinProps}
+      onDragOverCapture={(event) => {
+        if (!imagesOn || !isFileDrag(event)) return;
+        event.preventDefault();
+        event.stopPropagation();
+      }}
+      onDropCapture={(event) => {
+        if (!imagesOn || !isFileDrag(event)) return;
+        event.preventDefault();
+        event.stopPropagation();
+        takeImageFiles(Array.from(event.dataTransfer.files));
+      }}
       onClickCapture={(event) => {
-        if (!aiDraft || connectedModels.length < 2) return;
+        if (!modelSwitchable) return;
         const pill = (event.target as HTMLElement).closest<HTMLElement>(
           `[data-mention-ref-type="${AI_REFERENCE_TYPE}"]`,
         );
@@ -752,6 +1135,8 @@ export const CommentComposer = forwardRef<
         mentionPopoverDensity="stacked"
         includeDefaultMentionSearch={false}
         onReferencesChange={handleReferencesChange}
+        onPasteContext={imagesOn ? pasteImages : undefined}
+        headerSlot={imageStrip}
         onEscape={onEscape ? escape : undefined}
         onFocus={onFocus}
         onBlur={onBlur}
@@ -760,6 +1145,7 @@ export const CommentComposer = forwardRef<
         ariaLabel={ariaLabel}
         autoFocus={autoFocus}
         disabled={disabled}
+        submissionDisabled={imageUpload.uploading}
         attachmentsEnabled={false}
         plusMenuMode="hidden"
         voiceEnabled={false}
@@ -786,12 +1172,59 @@ export const CommentComposer = forwardRef<
         className="comment-composer-area"
         rootClassName="comment-composer-root min-w-0"
       />
-      {aiEnabled && models.unavailableSelection ? (
+      {taggedT3Agent ? (
+        <div className="mt-1 flex min-w-0" data-t3-thread-choice>
+          <T3ThreadPicker
+            mention={taggedT3Agent}
+            threadTitle={
+              taggedT3Agent.thread
+                ? (t3ThreadTitles[taggedT3Agent.thread] ?? null)
+                : null
+            }
+            onChange={(choice) => {
+              if (choice.threadId && choice.title) {
+                const { threadId, title } = choice;
+                setT3ThreadTitles((titles) => ({
+                  ...titles,
+                  [threadId]: title,
+                }));
+              }
+              composerRef.current?.replaceReference(
+                T3_REFERENCE_TYPE,
+                t3Reference(
+                  t3Mention(
+                    { kind: taggedT3Agent.model, name: taggedT3Agent.name },
+                    choice.threadId,
+                  ),
+                ),
+              );
+            }}
+            onClose={() => composerRef.current?.focus()}
+          />
+        </div>
+      ) : null}
+      {aiEnabled && aiDraft && aiRecipientMissing ? (
         <span
           role="status"
+          data-comment-ai-model-missing
           className="mt-1 block text-xs text-muted-foreground"
         >
-          {t("comments.aiUnavailable")}
+          {modelSwitchable
+            ? t("comments.aiModelNotConnected", {
+                model: modelDisplayName(aiDraft.selection.model),
+              })
+            : t("comments.aiModelNotConnectedAlone", {
+                model: modelDisplayName(aiDraft.selection.model),
+              })}
+        </span>
+      ) : null}
+      {imageNotice ? (
+        <span
+          role="alert"
+          data-comment-image-notice
+          className="mt-1 block text-xs text-destructive"
+        >
+          {imageNotice}
         </span>
       ) : null}
       {members.slice(0, MEMBER_AVATAR_PROBE_LIMIT).map((member) => (

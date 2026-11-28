@@ -35,12 +35,6 @@ import { mergeQueuedEdit } from "@/pages/design-editor/three-way-merge";
 
 import { designMetadataQueryKey } from "../design-query-key";
 
-const warnedVersionHistoryDesigns = new Set<string>();
-
-export function __clearVersionHistoryWarningsForTests(): void {
-  warnedVersionHistoryDesigns.clear();
-}
-
 const MAX_CONFLICT_MERGES = 3;
 const KNOWN_SAVE_CONTENT_LIMIT = 24;
 // A 409 means the server moved past the content this save was computed from.
@@ -102,6 +96,10 @@ export interface SaveFileContentArgs {
   getPendingBaseContent?: (fileId: string) => string | undefined;
   /** Reads the file's current live content, the version a CAS write must match. */
   readLiveFileContent?: (fileId: string) => Promise<string>;
+  onPersistedFileVersion?: (
+    fileId: string,
+    file: { content: string; updatedAt: string },
+  ) => void;
   queryClient: QueryClient;
   setPatchProof: Dispatch<SetStateAction<PatchProofState | null>>;
   t: (key: string, options?: Record<string, unknown>) => string;
@@ -365,6 +363,7 @@ export function runSaveFileContent(
     markPendingLocalFileContent,
     getPendingBaseContent,
     readLiveFileContent,
+    onPersistedFileVersion,
     queryClient,
     setPatchProof,
     t,
@@ -532,7 +531,6 @@ export function runSaveFileContent(
             skippedStaleOperation?: boolean;
             operationAlreadyApplied?: boolean;
             versionHash?: string;
-            checkpoint?: { skipped: true; reason: string };
             updatedAt?: unknown;
           }
         | undefined;
@@ -599,6 +597,12 @@ export function runSaveFileContent(
           typeof resultInfo?.updatedAt === "string"
             ? resultInfo.updatedAt
             : undefined;
+        if (persistedUpdatedAt !== undefined) {
+          onPersistedFileVersion?.(pending.id, {
+            content: pending.content,
+            updatedAt: persistedUpdatedAt,
+          });
+        }
         queryClient.setQueryData(designQueryKey, (old: any) => {
           if (!old || typeof old !== "object" || !Array.isArray(old.files)) {
             return old;
@@ -619,15 +623,6 @@ export function runSaveFileContent(
             ),
           };
         });
-        if (
-          resultInfo?.checkpoint?.skipped &&
-          !warnedVersionHistoryDesigns.has(designId)
-        ) {
-          warnedVersionHistoryDesigns.add(designId);
-          toast.warning(t("designEditor.toasts.versionHistoryUnavailable"), {
-            id: `design-version-history-unavailable:${designId}`,
-          });
-        }
         if (
           persistedUpdatedAt === undefined ||
           queryClient.isFetching({ queryKey: designQueryKey }) > 0

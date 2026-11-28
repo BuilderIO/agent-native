@@ -161,6 +161,7 @@ import { useDeckAccessReload } from "@/hooks/use-deck-access-reload";
 import { useDeckDesignSystem } from "@/hooks/use-deck-design-system";
 import { useDeckPresence } from "@/hooks/use-deck-presence";
 import { useDeckRole } from "@/hooks/use-deck-role";
+import { useMissingDeckRecheck } from "@/hooks/use-missing-deck-recheck";
 import {
   clearNewDeckGenerationRun,
   NEW_DECK_GENERATION_SUBMIT_TARGET_EVENT,
@@ -3343,6 +3344,12 @@ export default function DeckEditor() {
     }
   }, [refetchDeckAccessStatus, refetchOrg, reloadDecks]);
 
+  useMissingDeckRecheck({
+    active: Boolean(id) && !deck,
+    autoRetry: deckAccessCheck !== "denied",
+    retry: retryOpenDeck,
+  });
+
   const openSignIn = useCallback(() => {
     window.location.href = buildSignInReturnHref({
       returnTo: appPath(id ? `/deck/${encodeURIComponent(id)}` : "/home"),
@@ -5086,7 +5093,7 @@ export default function DeckEditor() {
     activeSlideId,
   );
   const currentSlideThreads: CommentThread[] =
-    currentSlideCommentsQuery.data ?? [];
+    currentSlideCommentsQuery.data?.threads ?? [];
   const unresolvedCommentCount = currentSlideThreads.filter(
     (t) => !t.resolved,
   ).length;
@@ -6347,7 +6354,6 @@ export default function DeckEditor() {
             deckId={id}
             slideId={currentSlide?.id ?? null}
             canComment={canComment}
-            canEdit={canEdit}
             currentUserEmail={session?.email ?? null}
             selectedThreadId={selectedCommentThreadId}
             selectedThreadRequestId={selectedCommentThreadRequestId}
