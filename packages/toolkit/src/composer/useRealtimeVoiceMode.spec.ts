@@ -127,7 +127,7 @@ describe("Realtime voice client transport", () => {
         audio: {
           input: {
             transcription: {
-              model: "gpt-4o-mini-transcribe",
+              model: "gpt-transcribe",
               language: "en",
             },
           },

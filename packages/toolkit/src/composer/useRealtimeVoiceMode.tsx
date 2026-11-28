@@ -437,7 +437,7 @@ export function createRealtimeVoicePreferenceUpdate(
       audio: {
         input: {
           transcription: {
-            model: "gpt-4o-mini-transcribe",
+            model: "gpt-transcribe",
             language: resolveRealtimeVoiceLanguage(
               preferences.language,
               options.browserLanguages,

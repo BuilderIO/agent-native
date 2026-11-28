@@ -907,7 +907,7 @@ describe("realtime voice session route", () => {
       audio: {
         input: {
           transcription: {
-            model: "gpt-4o-mini-transcribe",
+            model: "gpt-transcribe",
             language: "en",
           },
           turn_detection: {
