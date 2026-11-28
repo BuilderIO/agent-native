@@ -17,6 +17,7 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
@@ -37,15 +38,13 @@ export const sidebarRowActionButtonClassName =
 export const sidebarDrawerRowActionButtonClassName =
   "h-12 w-11 rounded-md text-muted-foreground";
 
-export function sidebarDrawerRowEndPaddingClassName(actionCount: 1 | 2) {
-  return actionCount === 1 ? "pe-12" : "pe-[5.75rem]";
-}
+export const sidebarDrawerRowEndPaddingClassName = "pe-12";
 
 export function SidebarRowActions({ children }: { children: ReactNode }) {
   const drawer = useSidebarDrawer();
   if (drawer) {
     return (
-      <div className="absolute end-0 top-0 z-10 flex h-full items-center">
+      <div className="pointer-events-none absolute end-0 top-0 z-10 flex h-full items-center [&>*]:pointer-events-auto">
         {children}
       </div>
     );
@@ -154,6 +153,8 @@ export function SidebarPageMenu({
   onMove,
   onRemoveFromRecent,
   onMoveToTrash,
+  onAddChildPage,
+  onAddChildDatabase,
 }: {
   documentId: string;
   title: string;
@@ -166,6 +167,8 @@ export function SidebarPageMenu({
   onMove?: () => void;
   onRemoveFromRecent?: () => void;
   onMoveToTrash?: () => void;
+  onAddChildPage?: (() => void) | undefined;
+  onAddChildDatabase?: (() => void) | undefined;
 }) {
   const t = useT();
   const pendingRenameRef = useRef(false);
@@ -182,6 +185,24 @@ export function SidebarPageMenu({
   }
 
   const groups: ReactNode[][] = [
+    onAddChildPage
+      ? [
+          <DropdownMenuLabel
+            key="add-child"
+            className="text-xs font-medium text-muted-foreground"
+          >
+            {t("sidebar.addChild")}
+          </DropdownMenuLabel>,
+          <DropdownMenuItem key="add-page" onSelect={onAddChildPage}>
+            {t("sidebar.page")}
+          </DropdownMenuItem>,
+          onAddChildDatabase ? (
+            <DropdownMenuItem key="add-database" onSelect={onAddChildDatabase}>
+              {t("sidebar.database")}
+            </DropdownMenuItem>
+          ) : null,
+        ].filter(Boolean)
+      : [],
     onTogglePin && pinned !== undefined
       ? [
           <SidebarPinMenuItem

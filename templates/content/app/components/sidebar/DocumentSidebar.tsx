@@ -3640,7 +3640,7 @@ export function DocumentSidebar({
       <div
         className={cn(
           "shrink-0 border-t border-border/70 px-2 py-2",
-          drawer && "py-1",
+          drawer && "py-0",
         )}
       >
         <Link
@@ -3649,7 +3649,7 @@ export function DocumentSidebar({
           className={cn(
             sidebarRowClassName(trashActive, drawer),
             "ms-1",
-            drawer && "ms-0 h-11 gap-2 ps-2 text-sm",
+            drawer && "ms-0 h-11 min-h-11 gap-2 py-0 ps-2 text-sm",
           )}
           onClick={onNavigate}
         >
@@ -3946,6 +3946,7 @@ export function DocumentSidebar({
         "agent-layout-left-drawer relative flex h-full min-h-0 flex-col border-e border-border bg-sidebar",
         !isResizing && "transition-[width] duration-200 ease-out",
         width === undefined && "w-full",
+        drawer && "[&>[data-sidebar-footer-feedback-row]]:pb-0",
       )}
       style={width === undefined ? undefined : { width, flexShrink: 0 }}
     >
@@ -4100,6 +4101,9 @@ export function DocumentSidebar({
         collapsed={false}
         collapsible={false}
         feedback={feedbackButton}
+        className={
+          drawer ? "py-0 [&>[data-sidebar-footer-utilities]]:gap-0" : undefined
+        }
         orgSwitcher={
           <OrgSwitcher
             reserveSpace

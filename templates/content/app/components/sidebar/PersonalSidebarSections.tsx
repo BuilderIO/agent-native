@@ -67,6 +67,7 @@ import {
 import {
   SidebarNavigationRow,
   SidebarRowsSkeleton,
+  sidebarDrawerRowTitleClassName,
   sidebarDrawerShowMoreClassName,
   sidebarShowMoreClassName,
 } from "./SidebarNavigationRow";
@@ -88,7 +89,7 @@ const SECTION_ICONS = {
 
 function readDrawerTab(): ContentSidebarSectionId {
   try {
-    const stored = window.sessionStorage.getItem(DRAWER_TAB_KEY);
+    const stored = window.localStorage.getItem(DRAWER_TAB_KEY);
     if (stored === "pinned" || stored === "recent") return stored;
   } catch (error) {
     console.warn("Could not read the sidebar's last tab", error);
@@ -98,7 +99,7 @@ function readDrawerTab(): ContentSidebarSectionId {
 
 function rememberDrawerTab(tab: ContentSidebarSectionId) {
   try {
-    window.sessionStorage.setItem(DRAWER_TAB_KEY, tab);
+    window.localStorage.setItem(DRAWER_TAB_KEY, tab);
   } catch (error) {
     console.warn("Could not remember the sidebar's tab", error);
   }
@@ -141,7 +142,7 @@ function SidebarSectionTabs({
     <div
       role="tablist"
       aria-label={t("sidebar.sections")}
-      className="mx-2 mb-2 grid shrink-0 auto-cols-fr grid-flow-col gap-0.5 rounded-lg border border-border p-0.5"
+      className="grid min-w-0 auto-cols-fr grid-flow-col gap-0.5 rounded-lg border border-border p-0.5"
     >
       {tabs.map((tab) => {
         const Icon = SECTION_ICONS[tab];
@@ -205,7 +206,7 @@ function RecentSidebarRow({
         title={entry.viewName ? `${title} · ${entry.viewName}` : title}
         className={cn(
           !active && "group-hover:bg-sidebar-accent/60",
-          drawer && sidebarDrawerRowEndPaddingClassName(1),
+          drawer && sidebarDrawerRowEndPaddingClassName,
         )}
       >
         <span
@@ -214,7 +215,14 @@ function RecentSidebarRow({
             !drawer && sidebarRowTitleFadeClassName(1),
           )}
         >
-          <span className="min-w-0 flex-1 truncate">{title}</span>
+          <span
+            className={cn(
+              "min-w-0 flex-1",
+              drawer ? sidebarDrawerRowTitleClassName : "truncate",
+            )}
+          >
+            {title}
+          </span>
           {entry.viewName && (
             <span className="truncate text-muted-foreground">
               {entry.viewName}
@@ -573,41 +581,38 @@ export function PersonalSidebarSections({
         }
       >
         {drawer ? (
-          <>
-            <SidebarSectionTabs
-              tabs={drawerTabs}
-              selected={selectedTab}
-              labels={labels}
-              idPrefix={tabIdPrefix}
-              onSelect={chooseDrawerTab}
-            />
-            <SidebarDrawerList>
-              <div
-                role="tabpanel"
-                id={`${tabIdPrefix}-panel`}
-                aria-labelledby={`${tabIdPrefix}-tab-${selectedTab}`}
-                className="min-w-0"
-              >
-                <PersonalSection
-                  key={selectedTab}
-                  id={selectedTab}
-                  label={labels[selectedTab]}
-                  reorderLabels={reorderLabels}
-                  seeAllHref={seeAllHrefs?.[selectedTab]}
-                  sections={sections}
-                  labels={labels}
-                  onChangeVisible={(sectionId, visible) =>
-                    change(sectionId, { visible })
-                  }
-                  drawer
-                >
-                  {selectedTab === "files"
-                    ? renderFiles()
-                    : renderSectionList(selectedTab)}
-                </PersonalSection>
-              </div>
-            </SidebarDrawerList>
-          </>
+          <PersonalSection
+            id={selectedTab}
+            label={labels[selectedTab]}
+            reorderLabels={reorderLabels}
+            seeAllHref={seeAllHrefs?.[selectedTab]}
+            sections={sections}
+            labels={labels}
+            onChangeVisible={(sectionId, visible) =>
+              change(sectionId, { visible })
+            }
+            tabs={
+              <SidebarSectionTabs
+                tabs={drawerTabs}
+                selected={selectedTab}
+                labels={labels}
+                idPrefix={tabIdPrefix}
+                onSelect={chooseDrawerTab}
+              />
+            }
+          >
+            <div
+              key={selectedTab}
+              role="tabpanel"
+              id={`${tabIdPrefix}-panel`}
+              aria-labelledby={`${tabIdPrefix}-tab-${selectedTab}`}
+              className="min-w-0"
+            >
+              {selectedTab === "files"
+                ? renderFiles()
+                : renderSectionList(selectedTab)}
+            </div>
+          </PersonalSection>
         ) : (
           renderedSections.map((id) =>
             id === "files" ? (
@@ -669,12 +674,12 @@ function PersonalSection({
   sections,
   labels,
   onChangeVisible,
-  drawer = false,
+  tabs,
   children,
 }: {
   id: ContentSidebarSectionId;
   label: string;
-  drawer?: boolean;
+  tabs?: ReactNode;
   expanded?: boolean;
   onToggle?: () => void;
   reorderLabels: SidebarReorderLabels;
@@ -685,6 +690,7 @@ function PersonalSection({
   children: ReactNode;
 }) {
   const t = useT();
+  const drawer = tabs !== undefined;
   const reorder = useSidebarReorderItem(id);
   const pointerDragListener = (
     reorder.listeners as typeof reorder.listeners & {
@@ -698,15 +704,19 @@ function PersonalSection({
       ref={reorder.setNodeRef}
       style={reorder.style}
       data-sidebar-reorder-item-id={reorder.itemId}
-      className={cn("mb-4 min-w-0 px-2", drawer && "mb-0 flex flex-col")}
+      className={cn(
+        "mb-4 min-w-0 px-2",
+        drawer && "mb-0 flex min-h-0 flex-1 flex-col px-0",
+      )}
     >
       <div
         {...startupAnchor(`sidebar-section-${id}`)}
         className={cn(
           "group/section-header grid h-7 min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-1",
-          drawer && "order-last h-12 grid-cols-1",
+          drawer && "mx-2 mb-2 h-auto shrink-0",
         )}
       >
+        {tabs}
         {onToggle && !drawer && (
           <button
             type="button"
@@ -734,35 +744,28 @@ function PersonalSection({
             <span className="min-w-0 flex-1 truncate">{label}</span>
           </button>
         )}
-        <div className={cn("flex items-center gap-0.5", drawer && "w-full")}>
+        <div className="flex items-center gap-0.5">
           {/* The section menu stays quiet until the header is hovered or
               focused; devices without hover always show it. */}
           <div
             className={cn(
               "flex has-[[data-state=open]]:opacity-100 group-hover/section-header:opacity-100 group-focus-within/section-header:opacity-100 [@media(hover:hover)]:opacity-0",
-              drawer && "w-full [@media(hover:hover)]:opacity-100",
+              drawer && "[@media(hover:hover)]:opacity-100",
             )}
           >
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
                   variant="ghost"
-                  size={drawer ? "default" : "icon"}
+                  size="icon"
                   className={cn(
-                    drawer
-                      ? "h-12 w-full justify-start gap-3 rounded-md px-3 text-base font-normal has-[>svg]:px-3 [&_svg]:size-5"
-                      : "size-7",
+                    drawer ? "size-11 rounded-md [&_svg]:size-5" : "size-7",
                     "text-muted-foreground hover:text-foreground focus-visible:text-foreground",
                   )}
                   aria-label={t("sidebar.customizeSidebar")}
                   disabled={!seeAllHref}
                 >
                   <IconDots className="size-3.5" />
-                  {drawer ? (
-                    <span className="min-w-0 truncate">
-                      {t("sidebar.customizeSidebar")}
-                    </span>
-                  ) : null}
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
@@ -809,7 +812,13 @@ function PersonalSection({
           </div>
         </div>
       </div>
-      {children}
+      {drawer ? (
+        <SidebarDrawerList>
+          <div className="min-w-0 px-2">{children}</div>
+        </SidebarDrawerList>
+      ) : (
+        children
+      )}
     </section>
   );
 }

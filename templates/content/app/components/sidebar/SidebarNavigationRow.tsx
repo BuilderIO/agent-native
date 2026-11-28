@@ -12,12 +12,15 @@ import { useSidebarDrawer } from "./sidebar-drawer";
 export function sidebarRowClassName(active = false, drawer = false) {
   return cn(
     "flex h-7 min-w-0 items-center gap-1.5 rounded pe-1.5 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-    drawer && "h-12 gap-3 rounded-md ps-3 pe-3 text-base",
+    drawer && "h-auto min-h-12 gap-3 rounded-md py-1.5 ps-3 pe-3 text-base",
     active
       ? "bg-sidebar-accent font-medium text-sidebar-accent-foreground"
       : "hover:bg-sidebar-accent/60",
   );
 }
+
+export const sidebarDrawerRowTitleClassName =
+  "line-clamp-3 break-words leading-5";
 
 export const sidebarShowMoreClassName =
   "grid h-7 w-full items-center gap-0 rounded p-0 pe-1.5 text-start text-xs font-medium text-muted-foreground hover:bg-transparent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring";

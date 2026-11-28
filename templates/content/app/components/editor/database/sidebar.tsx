@@ -39,6 +39,7 @@ import {
   SidebarRowIcon,
   SidebarRowsSkeleton,
   revealActiveSidebarRow,
+  sidebarDrawerRowTitleClassName,
   sidebarDrawerShowMoreClassName,
   sidebarRowClassName,
   sidebarShowMoreClassName,
@@ -1540,7 +1541,7 @@ function DatabaseSidebarRow({
           <span
             className={cn(
               "flex size-7 shrink-0 items-center justify-center text-muted-foreground",
-              drawer && "h-12 w-11 -me-3",
+              drawer && "h-9 w-11 -me-3",
             )}
           >
             <IconChevronRight
@@ -1570,13 +1571,21 @@ function DatabaseSidebarRow({
               )
             }
           />
-          <span className="min-w-0 flex-1 truncate">{title}</span>
+          <span
+            className={cn(
+              "min-w-0 flex-1",
+              drawer ? sidebarDrawerRowTitleClassName : "truncate",
+            )}
+          >
+            {title}
+          </span>
         </button>
       </div>
     );
   }
 
   const hasRowActions = hasMenuActions || canCreateChild;
+  const addChildInMenu = drawer && hasMenuActions;
 
   return (
     <>
@@ -1587,7 +1596,8 @@ function DatabaseSidebarRow({
             type="button"
             className={cn(
               "pointer-events-none absolute top-0 z-10 flex size-7 items-center justify-center rounded text-muted-foreground opacity-0 hover:bg-background hover:text-foreground group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-              drawer && "pointer-events-auto h-12 w-11 rounded-md opacity-100",
+              drawer &&
+                "pointer-events-auto h-full w-11 rounded-md opacity-100",
             )}
             style={{
               insetInlineStart: `${indent}px`,
@@ -1630,9 +1640,7 @@ function DatabaseSidebarRow({
               !active && "group-hover:bg-sidebar-accent/60",
               reorder && "touch-none cursor-pointer select-none",
               reorder?.controls.isDragging && "cursor-grabbing",
-              drawer &&
-                hasRowActions &&
-                sidebarDrawerRowEndPaddingClassName(hasMenuActions ? 2 : 1),
+              drawer && hasRowActions && sidebarDrawerRowEndPaddingClassName,
             )}
             style={{
               paddingInlineStart: `${rowStart}px`,
@@ -1642,7 +1650,8 @@ function DatabaseSidebarRow({
           >
             <span
               className={cn(
-                "min-w-0 flex-1 truncate",
+                "min-w-0 flex-1",
+                drawer ? sidebarDrawerRowTitleClassName : "truncate",
                 hasRowActions &&
                   !drawer &&
                   sidebarRowTitleFadeClassName(hasMenuActions ? 2 : 1),
@@ -1690,10 +1699,20 @@ function DatabaseSidebarRow({
                     ? () => onDeleteItem(item)
                     : undefined
                 }
+                onAddChildPage={
+                  addChildInMenu && canCreateChild
+                    ? () => onCreateChildPage?.(item)
+                    : undefined
+                }
+                onAddChildDatabase={
+                  addChildInMenu && canCreateChild && onCreateChildDatabase
+                    ? () => onCreateChildDatabase(item)
+                    : undefined
+                }
               />
             )}
 
-            {canCreateChild ? (
+            {addChildInMenu ? null : canCreateChild ? (
               <DropdownMenu>
                 <Tooltip>
                   <TooltipTrigger asChild>
