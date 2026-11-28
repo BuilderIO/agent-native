@@ -937,16 +937,14 @@ export function embedApp(
         return url.toString();
       }
       function isPublicStaticAssetRequest(value) {
-        try {
-          var url = new URL(value, location.href);
-          var pathname = url.pathname || "";
-          if (/(?:^|\\/)(?:_agent-native|api)\\//i.test(pathname)) return false;
-          return /(?:^|\\/)assets\\/[^/]+\\.(?:m?js|css|map|woff2?|ttf|otf|svg|png|jpe?g|gif|webp|avif|ico)$/i.test(
-            pathname
-          );
-        } catch (_err) {
+        if (typeof value !== "string" || !URL.canParse(value, location.href)) {
           return false;
         }
+        var pathname = new URL(value, location.href).pathname || "";
+        if (/(?:^|\\/)(?:_agent-native|api)\\//i.test(pathname)) return false;
+        return /(?:^|\\/)assets\\/[^/]+\\.(?:m?js|css|map|woff2?|ttf|otf|svg|png|jpe?g|gif|webp|avif|ico)$/i.test(
+          pathname
+        );
       }
       function authHeaders(input, init) {
         var active = activeConfig();

@@ -48,7 +48,21 @@ function withConfiguredBasePath(path: string): string {
 
 function resolveAuthenticatedEmbedTarget(target: string): string {
   const config = getAppConfig();
-  const appHomePath = resolveAppHomePath(config.app, config.workspace);
+  const appHomePath = resolveAppHomePath(
+    {
+      ...(config.app.homePath !== undefined
+        ? { homePath: config.app.homePath }
+        : {}),
+      ...(config.app.workspaceId !== undefined
+        ? { workspaceId: config.app.workspaceId }
+        : {}),
+    },
+    {
+      ...(config.workspace.apps !== undefined
+        ? { apps: config.workspace.apps }
+        : {}),
+    },
+  );
   if (!appHomePath || appHomePath === "/") return target;
   const base = getConfiguredAppBasePath();
   const url = new URL(target, "http://agent-native.invalid");
