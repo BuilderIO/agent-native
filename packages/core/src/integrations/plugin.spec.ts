@@ -1600,6 +1600,7 @@ describe("integrations plugin routes", () => {
         userEmail: task.ownerEmail,
         orgScope: "personal",
         isIntegrationCaller: true,
+        integrationTaskPlatform: "fake",
       },
       expect.any(Function),
     );
@@ -2625,6 +2626,7 @@ describe("integrations plugin routes", () => {
         userEmail: "owner+qa@example.com",
         orgId: "org-qa",
         isIntegrationCaller: true,
+        integrationTaskPlatform: "fake",
       },
       expect.any(Function),
     );

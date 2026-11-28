@@ -2358,6 +2358,7 @@ export function createIntegrationsPlugin(
               userEmail: task.ownerEmail,
               ...integrationRequestContext(requestScope),
               isIntegrationCaller: true,
+              integrationTaskPlatform: task.platform,
             },
             async () => {
               if (
