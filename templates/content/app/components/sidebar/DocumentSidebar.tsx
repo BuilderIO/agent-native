@@ -3360,7 +3360,8 @@ export function DocumentSidebar({
           aria-label={collapsed ? t("sidebar.expand") : t("sidebar.collapse")}
           className={cn(
             "flex size-8 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground",
-            drawer && "size-11",
+            drawer &&
+              "relative size-11 before:absolute before:inset-y-0 before:start-0 before:-end-2",
           )}
           onClick={onToggleCollapsed}
         >
@@ -3508,7 +3509,10 @@ export function DocumentSidebar({
     <FeedbackButton
       variant={collapsed ? "icon" : "sidebar"}
       side="right"
-      className={cn(drawer && "min-h-11 text-sm")}
+      className={cn(
+        drawer &&
+          "relative min-h-11 text-sm before:absolute before:inset-y-0 before:-inset-x-2",
+      )}
     />
   );
   const toggleSection = (id: SidebarSectionId) => {
@@ -3649,7 +3653,8 @@ export function DocumentSidebar({
           className={cn(
             sidebarRowClassName(trashActive, drawer),
             "ms-1",
-            drawer && "ms-0 h-11 min-h-11 gap-2 py-0 ps-2 text-sm",
+            drawer &&
+              "relative ms-0 h-11 min-h-11 gap-2 py-0 ps-2 text-sm before:absolute before:inset-y-0 before:-inset-x-2",
           )}
           onClick={onNavigate}
         >
@@ -4109,7 +4114,8 @@ export function DocumentSidebar({
             reserveSpace
             className={cn(
               "min-w-0 flex-1 !bg-transparent !text-primary hover:!bg-accent/60 hover:!text-primary",
-              drawer && "min-h-11",
+              drawer &&
+                "relative min-h-11 before:absolute before:inset-y-0 before:-start-2 before:end-0",
             )}
           />
         }

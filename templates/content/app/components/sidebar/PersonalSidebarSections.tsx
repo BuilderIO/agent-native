@@ -224,7 +224,12 @@ function RecentSidebarRow({
             {title}
           </span>
           {entry.viewName && (
-            <span className="truncate text-muted-foreground">
+            <span
+              className={cn(
+                "truncate text-muted-foreground",
+                drawer && "max-w-[40%]",
+              )}
+            >
               {entry.viewName}
             </span>
           )}
@@ -290,7 +295,9 @@ export function PersonalSidebarSections({
   const t = useT();
   const drawer = useSidebarDrawer();
   const tabIdPrefix = useId();
-  const [drawerTab, setDrawerTab] = useState(readDrawerTab);
+  const [drawerTab, setDrawerTab] = useState(() =>
+    drawer ? readDrawerTab() : "files",
+  );
   const queryClient = useQueryClient();
   const stateArgs = contentSpaceActionArgs(spaceId);
   const state = useActionQuery("get-content-sidebar-state", stateArgs, {

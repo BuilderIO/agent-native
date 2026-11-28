@@ -1748,15 +1748,12 @@ function DatabaseSidebarRow({
             ) : (
               <button
                 type="button"
-                className={cn(
-                  "flex size-6 cursor-not-allowed items-center justify-center rounded text-muted-foreground/50",
-                  drawer && "h-12 w-11 rounded-md",
-                )}
+                className="flex size-6 cursor-not-allowed items-center justify-center rounded text-muted-foreground/50"
                 aria-label={t("sidebar.addChildTo", { title })}
                 data-sidebar-add-child
                 disabled
               >
-                <IconPlus size={drawer ? 18 : 14} />
+                <IconPlus size={14} />
               </button>
             )}
           </SidebarRowActions>

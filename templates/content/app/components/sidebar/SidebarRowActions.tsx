@@ -7,6 +7,7 @@ import {
   createContext,
   Fragment,
   useContext,
+  useId,
   useRef,
   useState,
   type ReactNode,
@@ -16,6 +17,7 @@ import { toast } from "sonner";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
@@ -172,6 +174,7 @@ export function SidebarPageMenu({
 }) {
   const t = useT();
   const pendingRenameRef = useRef(false);
+  const addChildLabelId = useId();
   const [open, setOpen] = useState(false);
 
   async function copyLink() {
@@ -187,21 +190,23 @@ export function SidebarPageMenu({
   const groups: ReactNode[][] = [
     onAddChildPage
       ? [
-          <DropdownMenuLabel
-            key="add-child"
-            className="text-xs font-medium text-muted-foreground"
-          >
-            {t("sidebar.addChild")}
-          </DropdownMenuLabel>,
-          <DropdownMenuItem key="add-page" onSelect={onAddChildPage}>
-            {t("sidebar.page")}
-          </DropdownMenuItem>,
-          onAddChildDatabase ? (
-            <DropdownMenuItem key="add-database" onSelect={onAddChildDatabase}>
-              {t("sidebar.database")}
+          <DropdownMenuGroup key="add-child" aria-labelledby={addChildLabelId}>
+            <DropdownMenuLabel
+              id={addChildLabelId}
+              className="text-xs font-medium text-muted-foreground"
+            >
+              {t("sidebar.addChild")}
+            </DropdownMenuLabel>
+            <DropdownMenuItem onSelect={onAddChildPage}>
+              {t("sidebar.page")}
             </DropdownMenuItem>
-          ) : null,
-        ].filter(Boolean)
+            {onAddChildDatabase ? (
+              <DropdownMenuItem onSelect={onAddChildDatabase}>
+                {t("sidebar.database")}
+              </DropdownMenuItem>
+            ) : null}
+          </DropdownMenuGroup>,
+        ]
       : [],
     onTogglePin && pinned !== undefined
       ? [
