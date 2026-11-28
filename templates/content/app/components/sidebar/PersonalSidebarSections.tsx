@@ -126,7 +126,8 @@ function SidebarSectionTabs({
     const index = tabs.indexOf(tab);
     const move = (next: number) => {
       event.preventDefault();
-      const target = tabs[(next + tabs.length) % tabs.length];
+      const target = tabs.at((next + tabs.length) % tabs.length);
+      if (!target) return;
       onSelect(target);
       buttons.current.get(target)?.focus();
     };
@@ -183,8 +184,10 @@ function RecentSidebarRow({
 }: {
   entry: ContentRecentResult;
   active: boolean;
-  onNavigate?: () => void;
-  onToggleFavorite?: (documentId: string, isFavorite: boolean) => void;
+  onNavigate?: (() => void) | undefined;
+  onToggleFavorite?:
+    | ((documentId: string, isFavorite: boolean) => void)
+    | undefined;
   onRemove: (target: ContentRecentResult["target"]) => void;
 }) {
   const t = useT();
