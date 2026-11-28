@@ -269,11 +269,15 @@ describe("useUpdateDatabaseItems", () => {
       .map(({ observer }) => observer.subscribe(() => {}));
 
     try {
-      useUpdateDatabaseItems("database-page");
+      useUpdateDatabaseItems("database-page", "database-1");
       const mutation = useActionMutation.mock.calls.find(
         ([name]) => name === "update-database-items",
       )![1];
-      mutation.onSuccess({ databaseId: "database-1" });
+      mutation.onSuccess(
+        { databaseId: "database-1", results: [] },
+        { databaseId: "database-1", itemIds: [], propertyId: "turn" },
+        undefined,
+      );
 
       await vi.waitFor(() => {
         expect(queryClient.getQueryData(boundedKey)).toEqual(returnedPage);
@@ -290,6 +294,129 @@ describe("useUpdateDatabaseItems", () => {
       );
     } finally {
       subscriptions.forEach((unsubscribe) => unsubscribe());
+      queryClient.clear();
+    }
+  });
+});
+
+describe("useUpdateDatabaseItems optimistic edits", () => {
+  const databaseKey = [
+    "action",
+    "get-content-database",
+    { documentId: "database-page" },
+  ] as const;
+  const turn = (value: string | null) => ({
+    definition: { id: "turn", position: 0 },
+    value,
+  });
+  const row = (id: string, value: string) => ({
+    id: `item-${id}`,
+    document: { id: `row-${id}` },
+    properties: [turn(value)],
+  });
+  const turns = (queryClient: QueryClient) =>
+    (
+      queryClient.getQueryData(databaseKey) as {
+        items: Array<{ properties: Array<{ value: unknown }> }>;
+      }
+    ).items.map((item) => item.properties[0]?.value);
+  const bulkEdit = {
+    databaseId: "database-1",
+    itemIds: ["item-1", "item-2"],
+    propertyId: "turn",
+    value: "agent",
+  };
+
+  function useBulkEditSetup() {
+    const queryClient = new QueryClient();
+    queryClient.setQueryData(databaseKey, {
+      properties: [turn(null)],
+      items: [row("1", "alice"), row("2", "alice"), row("3", "alice")],
+    });
+    useQueryClient.mockReturnValue(queryClient);
+    useActionMutation.mockReset();
+    useActionMutation.mockImplementation((_name, options) => options);
+    useUpdateDatabaseItems("database-page", "database-1");
+    useSetDocumentProperty("database-page", "database-1", "database-page");
+    const options = (name: string) =>
+      useActionMutation.mock.calls.find(([called]) => called === name)?.[1];
+    return {
+      queryClient,
+      bulk: options("update-database-items"),
+      cell: options("set-document-property"),
+    };
+  }
+
+  it("shows the value on every selected row before the save answers, and puts back the rows it couldn't save", async () => {
+    const { queryClient, bulk } = useBulkEditSetup();
+
+    const context = await bulk.onMutate(bulkEdit);
+    expect(turns(queryClient)).toEqual(["agent", "agent", "alice"]);
+
+    bulk.onSuccess(
+      {
+        databaseId: "database-1",
+        results: [
+          { itemId: "item-1", documentId: "row-1", success: true },
+          { itemId: "item-2", documentId: "row-2", success: false },
+        ],
+      },
+      bulkEdit,
+      context,
+    );
+    expect(turns(queryClient)).toEqual(["agent", "alice", "alice"]);
+  });
+
+  it("rolls back a refused edit without undoing a newer edit to one of its cells", async () => {
+    const { queryClient, bulk, cell } = useBulkEditSetup();
+
+    const context = await bulk.onMutate(bulkEdit);
+    await cell.onMutate({
+      documentId: "row-2",
+      databaseId: "database-1",
+      propertyId: "turn",
+      value: "sarah",
+    });
+    bulk.onError(new Error("refused"), bulkEdit, context);
+
+    expect(turns(queryClient)).toEqual(["alice", "sarah", "alice"]);
+  });
+
+  it("waits for the last queued write to the collection before refetching it", async () => {
+    const { queryClient, bulk } = useBulkEditSetup();
+    const queryFn = vi.fn(async () => queryClient.getQueryData(databaseKey));
+    const unsubscribe = new QueryObserver(queryClient, {
+      queryKey: databaseKey,
+      queryFn,
+      staleTime: Infinity,
+    }).subscribe(() => {});
+    const pending = [0, 1].map(() =>
+      new MutationObserver(queryClient, {
+        mutationFn: () => new Promise(() => {}),
+        scope: { id: "content-document-properties:database-1" },
+      }).mutate(),
+    );
+    void pending;
+
+    try {
+      const context = await bulk.onMutate(bulkEdit);
+      bulk.onSuccess(
+        {
+          databaseId: "database-1",
+          results: [
+            { itemId: "item-1", documentId: "row-1", success: true },
+            { itemId: "item-2", documentId: "row-2", success: true },
+          ],
+        },
+        bulkEdit,
+        context,
+      );
+
+      expect(queryClient.getQueryState(databaseKey)?.isInvalidated).toBe(true);
+      expect(queryFn).not.toHaveBeenCalled();
+      expect(turns(queryClient)).toEqual(["agent", "agent", "alice"]);
+    } finally {
+      unsubscribe();
       queryClient.clear();
     }
   });
@@ -854,6 +981,7 @@ describe("useSetDocumentProperty", () => {
 
   it("uses only the existing narrow cache reconciliation", () => {
     const queryClient = {
+      isMutating: vi.fn(() => 0),
       cancelQueries: vi.fn(),
       getQueriesData: vi.fn(() => []),
       getQueryState: vi.fn(),
@@ -931,6 +1059,7 @@ describe("useSetDocumentProperty", () => {
 
   it("rereads the collection's Files sidebar after a saved value, except a Blocks field's", () => {
     const queryClient = {
+      isMutating: vi.fn(() => 0),
       cancelQueries: vi.fn(),
       getQueriesData: vi.fn(() => []),
       getQueryState: vi.fn(),
@@ -980,6 +1109,7 @@ describe("useSetDocumentProperty", () => {
 
   it("refetches the field revision after a rejected stale write", () => {
     const queryClient = {
+      isMutating: vi.fn(() => 0),
       cancelQueries: vi.fn(),
       getQueriesData: vi.fn(() => []),
       setQueriesData: vi.fn(),
@@ -1013,6 +1143,7 @@ describe("useSetDocumentProperty", () => {
 
   it("leaves error notification to a caller that opts into caller ownership", () => {
     const queryClient = {
+      isMutating: vi.fn(() => 0),
       cancelQueries: vi.fn(),
       getQueriesData: vi.fn(() => []),
       setQueriesData: vi.fn(),

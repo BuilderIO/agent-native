@@ -101,7 +101,9 @@ import {
   normalizeClientDatabaseRowDensity,
   normalizeClientDatabaseViewConfig,
   orderDatabasePropertiesForView,
+  databaseRowSelectionRange,
   pruneDatabaseRowSelection,
+  setDatabaseRowsSelection,
   reconcileDatabaseViewSelection,
   reorderDatabaseView,
   reorderDatabaseViewProperty,
@@ -2377,6 +2379,24 @@ describe("database item preview", () => {
     );
     const emptySelection: string[] = [];
     expect(pruneDatabaseRowSelection(emptySelection, [])).toBe(emptySelection);
+  });
+
+  it("shift-selects the displayed rows between the last toggled row and the clicked one", () => {
+    const order = ["a", "b", "c", "d", "e"];
+
+    expect(databaseRowSelectionRange(order, "b", "d")).toEqual(["b", "c", "d"]);
+    expect(databaseRowSelectionRange(order, "d", "b")).toEqual(["b", "c", "d"]);
+    expect(databaseRowSelectionRange(order, "gone", "c")).toEqual(["c"]);
+    expect(
+      databaseRowSelectionRange(["a", "b", "c", "a", "d", "e"], "a", "e"),
+    ).toEqual(["a", "d", "e"]);
+
+    expect(setDatabaseRowsSelection(["e", "b"], ["b", "c", "c"], true)).toEqual(
+      ["e", "b", "c"],
+    );
+    expect(
+      setDatabaseRowsSelection(["a", "b", "c"], ["b", "c"], false),
+    ).toEqual(["a"]);
   });
 
   it("keeps bulk-editable selected row properties to editable non-computed fields", () => {

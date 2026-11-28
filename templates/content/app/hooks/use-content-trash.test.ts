@@ -615,6 +615,15 @@ describe("Trash selection", () => {
     expect(extendTrashSelection(["a", "b", "c", "d"], ["d"], "a", "c")).toEqual(
       ["d", "a", "b", "c"],
     );
+    expect(
+      extendTrashSelection(
+        ["a", "b", "c", "d"],
+        ["a", "b", "d"],
+        "c",
+        "a",
+        false,
+      ),
+    ).toEqual(["d"]);
   });
 
   it("restores focus to the nearest surviving row", () => {

@@ -35,6 +35,8 @@ import {
 import {
   useInfiniteQuery,
   useQueryClient,
+  type Query,
+  type QueryClient,
   type UseMutationResult,
   type UseQueryResult,
 } from "@tanstack/react-query";
@@ -73,6 +75,11 @@ type DocumentPropertyMutationContext = {
   previous?: Array<[readonly unknown[], unknown]>;
   mutationKey: string;
   sequence: number;
+};
+
+type DatabaseItemsMutationContext = {
+  previous: Array<[readonly unknown[], unknown]>;
+  rows: Array<{ documentId: string; mutationKey: string; sequence: number }>;
 };
 
 type SetDocumentPropertyOptions = {
@@ -294,6 +301,85 @@ function isLatestDocumentPropertyMutation(
       .get(queryClient)
       ?.get(context.mutationKey) === context.sequence
   );
+}
+
+function documentPropertiesScopeId(databaseId: string) {
+  return `content-document-properties:${databaseId}`;
+}
+
+function documentPropertyRefetchType(
+  queryClient: QueryClient,
+  databaseId: string,
+) {
+  const scopeId = documentPropertiesScopeId(databaseId);
+  return queryClient.isMutating({
+    predicate: (mutation) => mutation.options.scope?.id === scopeId,
+  }) > 1
+    ? "none"
+    : "active";
+}
+
+function databaseItemsRequestDocumentIds(
+  request: UpdateDatabaseItemsRequest,
+  cached: Array<[readonly unknown[], unknown]>,
+) {
+  const documentIds = new Set(request.documentIds);
+  const itemIds = new Set(request.itemIds);
+  for (const [, data] of cached) {
+    const items = (
+      data as
+        | ContentDatabaseResponse
+        | ContentDatabaseItemsPageResponse
+        | undefined
+    )?.items;
+    if (!Array.isArray(items)) continue;
+    for (const item of items) {
+      if (itemIds.has(item.id)) documentIds.add(item.document.id);
+    }
+  }
+  return [...documentIds];
+}
+
+function rollBackDatabaseItems(
+  queryClient: QueryClient,
+  context: DatabaseItemsMutationContext | undefined,
+  propertyId: string,
+  documentIds: Set<string>,
+) {
+  const rows = (context?.rows ?? []).filter(
+    (row) =>
+      documentIds.has(row.documentId) &&
+      isLatestDocumentPropertyMutation(queryClient, row),
+  );
+  if (!context || rows.length === 0) return;
+  for (const [queryKey, previousData] of context.previous) {
+    const previousItems = (
+      previousData as
+        | ContentDatabaseResponse
+        | ContentDatabaseItemsPageResponse
+        | undefined
+    )?.items;
+    if (!Array.isArray(previousItems)) continue;
+    queryClient.setQueryData<
+      ContentDatabaseResponse | ContentDatabaseItemsPageResponse
+    >(queryKey, (current) =>
+      rows.reduce((data, { documentId }) => {
+        const item = previousItems.find(
+          (row) => row.document.id === documentId,
+        );
+        if (!item) return data;
+        const property = item.properties.find(
+          (candidate) => candidate.definition.id === propertyId,
+        );
+        return applyDocumentPropertyValueToDatabaseResponse(data, {
+          documentId,
+          propertyId,
+          value: property?.value ?? null,
+          relationTargets: property?.relationTargets,
+        });
+      }, current),
+    );
+  }
 }
 
 export function documentPropertiesResponseMatchesScope(
@@ -595,7 +681,7 @@ export function useSetDocumentProperty(
   >("set-document-property", {
     skipActionQueryInvalidation: true,
     scope: {
-      id: `content-document-properties:${databaseId}`,
+      id: documentPropertiesScopeId(databaseId),
     },
     onMutate: async (variables) => {
       const sequence = nextDocumentPropertyMutationSequence(
@@ -655,15 +741,18 @@ export function useSetDocumentProperty(
       for (const [queryKey, data] of rollback?.previous ?? []) {
         queryClient.setQueryData(queryKey, data);
       }
+      const refetchType = documentPropertyRefetchType(queryClient, databaseId);
       void queryClient.invalidateQueries({
         queryKey: documentPropertiesQueryKey(variables.documentId, databaseId),
       });
-      void queryClient.invalidateQueries(
-        contentDatabaseQueryFilter(databaseDocumentId),
-      );
-      void queryClient.invalidateQueries(
-        contentDatabaseConstrainedQueryFilter(databaseDocumentId),
-      );
+      void queryClient.invalidateQueries({
+        ...contentDatabaseQueryFilter(databaseDocumentId),
+        refetchType,
+      });
+      void queryClient.invalidateQueries({
+        ...contentDatabaseConstrainedQueryFilter(databaseDocumentId),
+        refetchType,
+      });
     },
     onSuccess: (data, variables, context) => {
       const mutationContext = context as
@@ -732,9 +821,10 @@ export function useSetDocumentProperty(
       void queryClient.invalidateQueries(
         documentQueryFilter(variables.documentId),
       );
-      void queryClient.invalidateQueries(
-        contentDatabaseConstrainedQueryFilter(databaseDocumentId),
-      );
+      void queryClient.invalidateQueries({
+        ...contentDatabaseConstrainedQueryFilter(databaseDocumentId),
+        refetchType: documentPropertyRefetchType(queryClient, databaseId),
+      });
       void queryClient.invalidateQueries({
         queryKey: [
           "action",
@@ -810,22 +900,102 @@ export function useSetDocumentProperty(
   };
 }
 
-export function useUpdateDatabaseItems(databaseDocumentId: string) {
+export function useUpdateDatabaseItems(
+  databaseDocumentId: string,
+  databaseId: string,
+) {
   const queryClient = useQueryClient();
+  const databaseQueries = () => {
+    const main = contentDatabaseQueryFilter(databaseDocumentId);
+    const constrained =
+      contentDatabaseConstrainedQueryFilter(databaseDocumentId);
+    return {
+      queryKey: ["action"],
+      predicate: (query: Query) =>
+        main.predicate(query) || constrained.predicate(query),
+    };
+  };
   return useActionMutation<
     UpdateDatabaseItemsResponse,
     UpdateDatabaseItemsRequest
   >("update-database-items", {
     skipActionQueryInvalidation: true,
-    onSuccess: (data) => {
-      const databaseQueries = contentDatabaseQueryFilter(databaseDocumentId);
-      const constrainedQueries =
-        contentDatabaseConstrainedQueryFilter(databaseDocumentId);
+    scope: {
+      id: documentPropertiesScopeId(databaseId),
+    },
+    onMutate: async (variables): Promise<DatabaseItemsMutationContext> => {
+      await queryClient.cancelQueries(databaseQueries());
+      const previous = queryClient.getQueriesData<
+        ContentDatabaseResponse | ContentDatabaseItemsPageResponse
+      >(databaseQueries());
+      const documentIds = databaseItemsRequestDocumentIds(variables, previous);
+      const rows = documentIds.map((documentId) => ({
+        documentId,
+        ...nextDocumentPropertyMutationSequence(
+          queryClient,
+          documentId,
+          variables.propertyId,
+        ),
+      }));
+      queryClient.setQueriesData<
+        ContentDatabaseResponse | ContentDatabaseItemsPageResponse
+      >(databaseQueries(), (current) =>
+        documentIds.reduce(
+          (data, documentId) =>
+            applyDocumentPropertyValueToDatabaseResponse(data, {
+              documentId,
+              propertyId: variables.propertyId,
+              value: variables.value,
+            }),
+          current,
+        ),
+      );
+      return { previous, rows };
+    },
+    onError: (_error, variables, context) => {
+      const rollback = context as DatabaseItemsMutationContext | undefined;
+      rollBackDatabaseItems(
+        queryClient,
+        rollback,
+        variables.propertyId,
+        new Set(rollback?.rows.map((row) => row.documentId)),
+      );
       void queryClient.invalidateQueries({
-        queryKey: ["action"],
-        predicate: (query) =>
-          databaseQueries.predicate(query) ||
-          constrainedQueries.predicate(query),
+        ...databaseQueries(),
+        refetchType: documentPropertyRefetchType(queryClient, databaseId),
+      });
+    },
+    onSuccess: (data, variables, context) => {
+      rollBackDatabaseItems(
+        queryClient,
+        context as DatabaseItemsMutationContext | undefined,
+        variables.propertyId,
+        new Set(
+          data.results
+            .filter((result) => !result.success)
+            .map((result) => result.documentId),
+        ),
+      );
+      const savedDocumentIds = new Set(
+        data.results
+          .filter((result) => result.success)
+          .map((result) => result.documentId),
+      );
+      void queryClient.invalidateQueries({
+        queryKey: ["action", "list-document-properties"],
+        predicate: (query) => {
+          const params = query.queryKey[2] as
+            | { documentId?: unknown }
+            | undefined;
+          return (
+            typeof params?.documentId === "string" &&
+            savedDocumentIds.has(params.documentId)
+          );
+        },
+      });
+      void queryClient.invalidateQueries({
+        ...databaseQueries(),
+        refetchType: documentPropertyRefetchType(queryClient, databaseId),
       });
       void queryClient.invalidateQueries({
         queryKey: ["action", "list-documents"],
