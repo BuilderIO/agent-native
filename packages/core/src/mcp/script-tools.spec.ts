@@ -366,15 +366,16 @@ describe("the script catalog", () => {
 
   it("tells run-script's callers how much of a returned value comes back", () => {
     for (const writes of [false, true]) {
-      const [run] = mcpScriptToolDescriptors(
+      const run = mcpScriptToolDescriptors(
         buildMcpScriptCatalog({ "get-document": entry() }, { writes }),
+      )[0];
+      expect(run?.description).toContain(
+        "Limits: 64 calls, 8 at once, 8 MB of results read, 30 s, 64 KB of code.",
       );
-      expect(MCP_SCRIPT_LIMITS.resultChars).toBe(30_000);
-      expect(run!.description).toContain(
+      expect(run?.description).toContain(
         "The returned value comes back in a reply of at most 30,000 characters",
       );
-      expect(run!.description).toContain("Return the fields you will use");
-      expect(run!.description).toContain("8 MB of results read");
+      expect(run?.description).toContain("Return the fields you will use");
     }
   });
 

@@ -819,8 +819,6 @@ export function mcpScriptToolDescriptors(catalog: McpScriptCatalog): Array<{
         writes
           ? `Limits: ${limits.calls} calls, ${limits.inFlightCalls} at once, ${limits.readBytes / (1024 * 1024)} MB of results read, ${limits.timeoutMs / 1000} s, ${limits.sourceBytes / 1024} KB of code. No network, files, timers or imports. A function that changes data is recorded before it runs, and the rows it can change count against the script's write budget; a write past the budget is refused before it runs. Await every write. If a script stops before a write's result comes back, ${MCP_SCRIPT_STATUS_TOOL} says what the write did. BigInt values come back as strings ending in "n".`
           : `Limits: ${limits.calls} calls, ${limits.inFlightCalls} at once, ${limits.readBytes / (1024 * 1024)} MB of results read, ${limits.timeoutMs / 1000} s, ${limits.sourceBytes / 1024} KB of code. No network, files, timers or imports. Scripts can only read; call other tools directly. BigInt values come back as strings ending in "n".`,
-        // Models that return a whole action result go past this on a few
-        // dozen rows and pay a second run to read it again.
         `The returned value comes back in a reply of at most ${limits.resultChars.toLocaleString("en-US")} characters, together with the list of calls; past that it is cut and you have to run the script again. Return the fields you will use, not whole results: \`return items.map((item) => ({ id: item.id, title: item.title }));\``,
         `Call ${MCP_SCRIPT_SEARCH_TOOL} for exact argument and result types.`,
         catalog.byFunction.size > 0
