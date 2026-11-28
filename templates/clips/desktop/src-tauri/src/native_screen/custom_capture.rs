@@ -3961,7 +3961,11 @@ pub(crate) fn start_custom_screencapturekit_backend_at(
         .as_ref()
         .map(|(_, width, height)| (*width, *height))
         .unwrap_or((source_width, source_height));
-    let (width, height) = native_capture_dimensions(capture_width, capture_height);
+    let (width, height) = native_capture_dimensions(
+        capture_width,
+        capture_height,
+        capture_pixels_per_point(window.as_ref(), display),
+    );
 
     let params = RestartParams {
         recording_id: recording_id.map(str::to_string),

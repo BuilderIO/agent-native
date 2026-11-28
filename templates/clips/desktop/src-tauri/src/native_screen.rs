@@ -4892,7 +4892,11 @@ pub(crate) fn start_screencapturekit_backend_at(
         .as_ref()
         .map(|(_, width, height)| (*width, *height))
         .unwrap_or((source_width, source_height));
-    let (width, height) = native_capture_dimensions(capture_width, capture_height);
+    let (width, height) = native_capture_dimensions(
+        capture_width,
+        capture_height,
+        capture_pixels_per_point(window.as_ref(), display),
+    );
     let (filter, window_source_rect) = if let Some(window) = window.as_ref() {
         selected_window_capture_filter(&content, window, include_camera_overlay)?
     } else {
@@ -7140,24 +7144,109 @@ pub(crate) fn primary_monitor_size(app: &AppHandle) -> (Option<u32>, Option<u32>
     )
 }
 
-#[cfg(target_os = "macos")]
+#[cfg(any(target_os = "macos", test))]
 fn even_dimension(value: u32) -> u32 {
     ((value.max(2)) / 2) * 2
 }
 
+/// How many pixels a display draws per point: 2 on a Retina display. Falls
+/// back to 1, the size in points, when the display's mode can't be read.
 #[cfg(target_os = "macos")]
-fn native_capture_dimensions(width: u32, height: u32) -> (u32, u32) {
-    let long_side = width.max(height).max(1);
-    let max_long_edge = recording_max_long_edge();
-    let scale = if long_side > max_long_edge {
-        max_long_edge as f64 / long_side as f64
+fn display_pixels_per_point(display_id: u32) -> f64 {
+    let display = CGDisplay::new(display_id);
+    let width_pt = display.bounds().size.width;
+    display
+        .display_mode()
+        .map(|mode| mode.pixel_width() as f64)
+        .filter(|&width_px| width_px > 0.0 && width_pt > 0.0)
+        .map(|width_px| (width_px / width_pt).max(1.0))
+        .unwrap_or(1.0)
+}
+
+/// Pixels per point for what is being captured: the chosen display, or the
+/// display the chosen window's centre is on.
+#[cfg(target_os = "macos")]
+fn capture_pixels_per_point(window: Option<&SCWindow>, display: Option<&SCDisplay>) -> f64 {
+    let display_id = match window {
+        // SCWindow frames are in points, so the point-space lookup uses scale 1.
+        Some(window) => {
+            let frame = window.frame();
+            cg_display_id_at_physical_point(
+                frame.x + frame.width / 2.0,
+                frame.y + frame.height / 2.0,
+                1.0,
+            )
+        }
+        None => display.map(|display| display.display_id()),
+    };
+    display_id.map(display_pixels_per_point).unwrap_or(1.0)
+}
+
+/// The capture's output size: the source, given in points, at the pixels the
+/// display draws it with, scaled down until its long edge fits `max_long_edge`
+/// and never scaled up past those pixels, with even sides for H.264.
+#[cfg(any(target_os = "macos", test))]
+fn capture_dimensions(
+    width_pt: u32,
+    height_pt: u32,
+    pixels_per_point: f64,
+    max_long_edge: u32,
+) -> (u32, u32) {
+    let pixels_per_point = if pixels_per_point.is_finite() {
+        pixels_per_point.max(1.0)
     } else {
         1.0
     };
+    let width = (f64::from(width_pt.max(1)) * pixels_per_point).round() as u64;
+    let height = (f64::from(height_pt.max(1)) * pixels_per_point).round() as u64;
+    let long_side = width.max(height);
+    let max_long = u64::from(max_long_edge);
+    // Integer math, so a side that should land on 1920 doesn't come out 1918.
+    let (num, den) = if long_side > max_long {
+        (max_long, long_side)
+    } else {
+        (1, 1)
+    };
     (
-        even_dimension((width as f64 * scale).floor() as u32),
-        even_dimension((height as f64 * scale).floor() as u32),
+        even_dimension((width * num / den) as u32),
+        even_dimension((height * num / den) as u32),
     )
+}
+
+#[cfg(target_os = "macos")]
+fn native_capture_dimensions(width_pt: u32, height_pt: u32, pixels_per_point: f64) -> (u32, u32) {
+    capture_dimensions(
+        width_pt,
+        height_pt,
+        pixels_per_point,
+        recording_max_long_edge(),
+    )
+}
+
+#[cfg(test)]
+mod capture_dimensions_tests {
+    use super::capture_dimensions;
+
+    #[test]
+    fn a_retina_display_is_captured_at_its_pixels_up_to_the_cap() {
+        assert_eq!(capture_dimensions(2560, 1440, 2.0, 1920), (1920, 1080));
+        assert_eq!(capture_dimensions(2560, 1440, 2.0, 1280), (1280, 720));
+        assert_eq!(capture_dimensions(1147, 745, 2.0, 1920), (1920, 1246));
+        assert_eq!(capture_dimensions(1147, 745, 2.0, 1280), (1280, 830));
+    }
+
+    #[test]
+    fn a_small_window_keeps_its_own_pixels() {
+        assert_eq!(capture_dimensions(600, 400, 2.0, 1920), (1200, 800));
+        assert_eq!(capture_dimensions(600, 400, 1.0, 1920), (600, 400));
+        assert_eq!(capture_dimensions(1080, 1920, 1.0, 1920), (1080, 1920));
+    }
+
+    #[test]
+    fn an_unreadable_scale_falls_back_to_points() {
+        assert_eq!(capture_dimensions(1470, 956, 0.0, 1920), (1470, 956));
+        assert_eq!(capture_dimensions(1470, 956, f64::NAN, 1280), (1280, 832));
+    }
 }
 
 #[cfg(target_os = "macos")]
