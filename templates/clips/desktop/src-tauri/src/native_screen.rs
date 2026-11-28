@@ -4895,7 +4895,7 @@ pub(crate) fn start_screencapturekit_backend_at(
     let (width, height) = native_capture_dimensions(
         capture_width,
         capture_height,
-        capture_pixels_per_point(window.as_ref(), display),
+        capture_pixels_per_point(window.as_ref(), target_window_dimensions.is_some(), display),
     );
     let (filter, window_source_rect) = if let Some(window) = window.as_ref() {
         selected_window_capture_filter(&content, window, include_camera_overlay)?
@@ -7164,9 +7164,17 @@ fn display_pixels_per_point(display_id: u32) -> f64 {
 }
 
 /// Pixels per point for what is being captured: the chosen display, or the
-/// display the chosen window's centre is on.
+/// display the chosen window's centre is on. A window the picker sized is
+/// already in pixels (`SCPickerResult::pixel_size`), so it is not scaled again.
 #[cfg(target_os = "macos")]
-fn capture_pixels_per_point(window: Option<&SCWindow>, display: Option<&SCDisplay>) -> f64 {
+fn capture_pixels_per_point(
+    window: Option<&SCWindow>,
+    window_size_is_pixels: bool,
+    display: Option<&SCDisplay>,
+) -> f64 {
+    if window.is_some() && window_size_is_pixels {
+        return 1.0;
+    }
     let display_id = match window {
         // SCWindow frames are in points, so the point-space lookup uses scale 1.
         Some(window) => {
