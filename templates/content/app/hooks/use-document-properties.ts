@@ -317,6 +317,28 @@ function contentDatabaseTableQueries(databaseDocumentId: string) {
   };
 }
 
+const heldDatabaseRefetches = new WeakMap<object, Set<string>>();
+
+function holdDatabaseRefetch(
+  queryClient: QueryClient,
+  databaseDocumentId: string,
+  includeBase: boolean,
+) {
+  void queryClient.invalidateQueries({
+    ...(includeBase
+      ? contentDatabaseTableQueries(databaseDocumentId)
+      : contentDatabaseConstrainedQueryFilter(databaseDocumentId)),
+    refetchType: "none",
+  });
+  if (!includeBase) return;
+  let held = heldDatabaseRefetches.get(queryClient);
+  if (!held) {
+    held = new Set();
+    heldDatabaseRefetches.set(queryClient, held);
+  }
+  held.add(databaseDocumentId);
+}
+
 function refetchSettledDatabaseQueries(
   queryClient: QueryClient,
   databaseDocumentId: string,
@@ -330,16 +352,18 @@ function refetchSettledDatabaseQueries(
   ) {
     return;
   }
-  const tables = contentDatabaseTableQueries(databaseDocumentId);
-  void queryClient.refetchQueries(
-    {
+  const tables =
+    heldDatabaseRefetches.get(queryClient)?.delete(databaseDocumentId) === true
+      ? contentDatabaseTableQueries(databaseDocumentId)
+      : contentDatabaseConstrainedQueryFilter(databaseDocumentId);
+  void queryClient
+    .cancelQueries({
       ...tables,
       type: "active",
       predicate: (query) =>
-        tables.predicate(query) && query.state.isInvalidated,
-    },
-    { cancelRefetch: false },
-  );
+        tables.predicate(query) && query.state.data === undefined,
+    })
+    .then(() => queryClient.invalidateQueries(tables));
 }
 
 function databaseItemsRequestDocumentIds(
@@ -393,7 +417,9 @@ function restoreDatabaseCells(
           documentId,
           propertyId,
           value: property?.value ?? null,
-          relationTargets: property?.relationTargets,
+          ...(property?.relationTargets
+            ? { relationTargets: property.relationTargets }
+            : {}),
         });
       }, current),
     );
@@ -786,10 +812,7 @@ export function useSetDocumentProperty(
       void queryClient.invalidateQueries({
         queryKey: documentPropertiesQueryKey(variables.documentId, databaseId),
       });
-      void queryClient.invalidateQueries({
-        ...contentDatabaseTableQueries(databaseDocumentId),
-        refetchType: "none",
-      });
+      holdDatabaseRefetch(queryClient, databaseDocumentId, true);
     },
     onSuccess: (data, variables, context) => {
       const mutationContext = context as
@@ -858,10 +881,7 @@ export function useSetDocumentProperty(
       void queryClient.invalidateQueries(
         documentQueryFilter(variables.documentId),
       );
-      void queryClient.invalidateQueries({
-        ...contentDatabaseConstrainedQueryFilter(databaseDocumentId),
-        refetchType: "none",
-      });
+      holdDatabaseRefetch(queryClient, databaseDocumentId, false);
       void queryClient.invalidateQueries({
         queryKey: [
           "action",
@@ -997,7 +1017,7 @@ export function useUpdateDatabaseItems(
         variables.propertyId,
         new Set(rollback?.rows.map((row) => row.documentId)),
       );
-      void queryClient.invalidateQueries({ ...tables, refetchType: "none" });
+      holdDatabaseRefetch(queryClient, databaseDocumentId, true);
     },
     onSuccess: (data, variables, context) => {
       rollBackDatabaseItems(
@@ -1027,7 +1047,7 @@ export function useUpdateDatabaseItems(
           );
         },
       });
-      void queryClient.invalidateQueries({ ...tables, refetchType: "none" });
+      holdDatabaseRefetch(queryClient, databaseDocumentId, true);
       void queryClient.invalidateQueries({
         queryKey: ["action", "list-documents"],
       });

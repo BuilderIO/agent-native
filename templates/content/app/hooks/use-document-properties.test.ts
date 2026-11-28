@@ -456,7 +456,7 @@ describe("useUpdateDatabaseItems optimistic edits", () => {
     }
   });
 
-  it("refetches the collection when the last write settles, even a cell edit", async () => {
+  it("refetches the collection when the last write settles, even a cell edit that saved after it", async () => {
     const { queryClient, bulk, cell } = useBulkEditSetup();
     const queryFn = vi.fn(async () => queryClient.getQueryData(databaseKey));
     const unsubscribe = new QueryObserver(queryClient, {
@@ -464,9 +464,16 @@ describe("useUpdateDatabaseItems optimistic edits", () => {
       queryFn,
       staleTime: Infinity,
     }).subscribe(() => {});
+    const cellEdit = {
+      documentId: "row-3",
+      databaseId: "database-1",
+      propertyId: "turn",
+      value: "sarah",
+    };
 
     try {
       const context = await bulk.onMutate(bulkEdit);
+      const cellContext = await cell.onMutate(cellEdit);
       bulk.onSuccess(
         {
           databaseId: "database-1",
@@ -478,15 +485,60 @@ describe("useUpdateDatabaseItems optimistic edits", () => {
         bulkEdit,
         context,
       );
+      cell.onSuccess(
+        { properties: [{ ...turn("sarah") }] },
+        cellEdit,
+        cellContext,
+      );
       expect(queryFn).not.toHaveBeenCalled();
+      expect(queryClient.getQueryState(databaseKey)?.isInvalidated).toBe(false);
 
       cell.onSettled();
-      await vi.waitFor(() =>
-        expect(queryClient.getQueryState(databaseKey)?.isInvalidated).toBe(
-          false,
-        ),
-      );
+      await vi.waitFor(() => expect(queryFn).toHaveBeenCalledTimes(1));
+    } finally {
+      unsubscribe();
+      queryClient.clear();
+    }
+  });
+
+  it("rereads a filtered view whose first read started before the last write saved", async () => {
+    const { queryClient, bulk } = useBulkEditSetup();
+    const filteredKey = [
+      "action",
+      "query-content-database-items",
+      { documentId: "database-page", tableQuery: { filters: ["agent"] } },
+    ] as const;
+    const fresh = { items: [row("1", "agent")] };
+    const queryFn = vi
+      .fn()
+      .mockImplementationOnce(() => new Promise(() => {}))
+      .mockResolvedValue(fresh);
+    const context = await bulk.onMutate(bulkEdit);
+    const unsubscribe = new QueryObserver(queryClient, {
+      queryKey: filteredKey,
+      queryFn,
+      retry: false,
+    }).subscribe(() => {});
+
+    try {
       expect(queryFn).toHaveBeenCalledTimes(1);
+      bulk.onSuccess(
+        {
+          databaseId: "database-1",
+          results: [
+            { itemId: "item-1", documentId: "row-1", success: true },
+            { itemId: "item-2", documentId: "row-2", success: true },
+          ],
+        },
+        bulkEdit,
+        context,
+      );
+      bulk.onSettled();
+
+      await vi.waitFor(() =>
+        expect(queryClient.getQueryData(filteredKey)).toEqual(fresh),
+      );
+      expect(queryFn).toHaveBeenCalledTimes(2);
     } finally {
       unsubscribe();
       queryClient.clear();
