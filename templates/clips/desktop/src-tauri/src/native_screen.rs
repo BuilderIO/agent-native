@@ -452,6 +452,7 @@ struct RestartInfo {
     target_window_id: Option<u32>,
     target_window_dimensions: Option<(u32, u32)>,
     capture_region: Option<NativeCaptureRegion>,
+    max_long_edge: u32,
 }
 
 pub(crate) enum NativeFullscreenBackend {
@@ -771,6 +772,9 @@ pub(crate) fn start_segmented_custom_screencapturekit_backend_at(
         target_window_id,
         target_window_dimensions,
         capture_region,
+        // Rewind's byte budget is sized for the smaller picture, whatever
+        // storage uploads go to.
+        upload_sizing::HOSTED_MAX_LONG_EDGE,
         defer_recording_output,
         true,
         false,
@@ -4106,6 +4110,7 @@ pub async fn native_fullscreen_recording_resume(
         restart.target_window_id,
         restart.target_window_dimensions,
         restart.capture_region,
+        restart.max_long_edge,
     );
     let (backend, _w, _h) = match backend_result {
         Ok(backend) => backend,
@@ -4225,6 +4230,7 @@ fn rotate_screencapturekit_segment(
             restart.target_window_id,
             restart.target_window_dimensions,
             restart.capture_region,
+            restart.max_long_edge,
             false,
             None,
         )
@@ -4485,6 +4491,7 @@ mod detached_discard_tests {
                 target_window_id: None,
                 target_window_dimensions: None,
                 capture_region: None,
+                max_long_edge: 1280,
             },
             pending_recording_output: false,
             custom_pipeline: false,
@@ -4625,6 +4632,7 @@ fn start_segment_backend(
     target_window_id: Option<u32>,
     target_window_dimensions: Option<(u32, u32)>,
     capture_region: Option<NativeCaptureRegion>,
+    max_long_edge: u32,
 ) -> Result<(NativeFullscreenBackend, Option<u32>, Option<u32>), String> {
     #[cfg(target_os = "macos")]
     {
@@ -4645,6 +4653,7 @@ fn start_segment_backend(
                     target_window_id,
                     target_window_dimensions,
                     capture_region,
+                    max_long_edge,
                     false,
                     false,
                     true,
@@ -4666,6 +4675,7 @@ fn start_segment_backend(
                     target_window_id,
                     target_window_dimensions,
                     capture_region,
+                    max_long_edge,
                     false,
                     None,
                 )
@@ -4736,6 +4746,7 @@ fn start_segment_backend(
             target_window_id,
             target_window_dimensions,
             capture_region,
+            max_long_edge,
         );
         Err("Native full-screen recording is currently macOS-only.".into())
     }
@@ -4841,6 +4852,7 @@ pub(crate) fn start_screencapturekit_backend_at(
     target_window_id: Option<u32>,
     target_window_dimensions: Option<(u32, u32)>,
     capture_region: Option<NativeCaptureRegion>,
+    max_long_edge: u32,
     defer_recording_output: bool,
     prefetched_content: Option<SCShareableContent>,
 ) -> Result<(NativeFullscreenBackend, Option<u32>, Option<u32>), String> {
@@ -4892,10 +4904,11 @@ pub(crate) fn start_screencapturekit_backend_at(
         .as_ref()
         .map(|(_, width, height)| (*width, *height))
         .unwrap_or((source_width, source_height));
-    let (width, height) = native_capture_dimensions(
+    let (width, height) = capture_dimensions(
         capture_width,
         capture_height,
         capture_pixels_per_point(window.as_ref(), target_window_dimensions.is_some(), display),
+        max_long_edge,
     );
     let (filter, window_source_rect) = if let Some(window) = window.as_ref() {
         selected_window_capture_filter(&content, window, include_camera_overlay)?
@@ -6952,6 +6965,7 @@ fn start_screencapturekit_recording(
     } else {
         prefetched_content
     };
+    let max_long_edge = recording_max_long_edge();
     let (backend, width, height) = if use_custom_sck_pipeline {
         start_custom_screencapturekit_backend_at(
             app,
@@ -6967,6 +6981,7 @@ fn start_screencapturekit_recording(
             target_window_id,
             target_window_dimensions,
             capture_region,
+            max_long_edge,
             defer_recording_output,
             false,
             true,
@@ -6988,6 +7003,7 @@ fn start_screencapturekit_recording(
             target_window_id,
             target_window_dimensions,
             capture_region,
+            max_long_edge,
             defer_recording_output,
             prefetched_content,
         )?
@@ -7014,6 +7030,7 @@ fn start_screencapturekit_recording(
             target_window_id,
             target_window_dimensions,
             capture_region,
+            max_long_edge,
         },
     );
     session.audio_cleanup_applied = use_custom_sck_pipeline
@@ -7082,6 +7099,7 @@ fn start_screencapture_recording(
             target_window_id: None,
             target_window_dimensions: None,
             capture_region,
+            max_long_edge: recording_max_long_edge(),
         },
     );
     session.audio_cleanup_applied = false;
@@ -7149,18 +7167,26 @@ fn even_dimension(value: u32) -> u32 {
     ((value.max(2)) / 2) * 2
 }
 
-/// How many pixels a display draws per point: 2 on a Retina display. Falls
-/// back to 1, the size in points, when the display's mode can't be read.
+/// How many pixels a display draws per point: 2 on a Retina display. Both
+/// sides come from the display's mode, so a rotated display reads the same.
+/// Falls back to 1, the size in points, when the mode can't be read.
 #[cfg(target_os = "macos")]
 fn display_pixels_per_point(display_id: u32) -> f64 {
-    let display = CGDisplay::new(display_id);
-    let width_pt = display.bounds().size.width;
-    display
-        .display_mode()
-        .map(|mode| mode.pixel_width() as f64)
-        .filter(|&width_px| width_px > 0.0 && width_pt > 0.0)
-        .map(|width_px| (width_px / width_pt).max(1.0))
-        .unwrap_or(1.0)
+    let Some(mode) = CGDisplay::new(display_id).display_mode() else {
+        eprintln!(
+            "[clips-tray] display {display_id} has no readable mode; capturing at point size"
+        );
+        return 1.0;
+    };
+    let (width_px, width_pt) = (mode.pixel_width() as f64, mode.width() as f64);
+    if width_px > 0.0 && width_pt > 0.0 {
+        (width_px / width_pt).max(1.0)
+    } else {
+        eprintln!(
+            "[clips-tray] display {display_id} reports an empty mode; capturing at point size"
+        );
+        1.0
+    }
 }
 
 /// Pixels per point for what is being captured: the chosen display, or the
@@ -7187,7 +7213,15 @@ fn capture_pixels_per_point(
         }
         None => display.map(|display| display.display_id()),
     };
-    display_id.map(display_pixels_per_point).unwrap_or(1.0)
+    match display_id {
+        Some(display_id) => display_pixels_per_point(display_id),
+        None => {
+            eprintln!(
+                "[clips-tray] capture source is on no known display; capturing at point size"
+            );
+            1.0
+        }
+    }
 }
 
 /// The capture's output size: the source, given in points, at the pixels the
@@ -7218,16 +7252,6 @@ fn capture_dimensions(
     (
         even_dimension((width * num / den) as u32),
         even_dimension((height * num / den) as u32),
-    )
-}
-
-#[cfg(target_os = "macos")]
-fn native_capture_dimensions(width_pt: u32, height_pt: u32, pixels_per_point: f64) -> (u32, u32) {
-    capture_dimensions(
-        width_pt,
-        height_pt,
-        pixels_per_point,
-        recording_max_long_edge(),
     )
 }
 
@@ -11437,6 +11461,7 @@ mod segment_recovery_tests {
                 target_window_id: None,
                 target_window_dimensions: None,
                 capture_region: None,
+                max_long_edge: 1280,
             },
             pending_recording_output: false,
             custom_pipeline: false,

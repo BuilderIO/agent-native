@@ -644,10 +644,10 @@ async function hasConfiguredVideoStorage(
     maxClipDurationMs = hostedClipDurationLimitMs(status);
     if (status.mode === "hosted") hostedRemaining = status.hostedRemaining;
     ownStorage = status.mode === "own";
+    if (account)
+      saveBool(videoStorageConfiguredKey(serverUrl, account), ownStorage);
     if (status.mode === "own") {
       probe = "configured";
-      if (account)
-        saveBool(videoStorageConfiguredKey(serverUrl, account), true);
     } else {
       probe =
         status.mode === "hosted" && status.hostedRemaining > 0
@@ -1435,19 +1435,13 @@ export function App({
     string | null
   >(null);
   const [recordsForOwnStorage, setRecordsForOwnStorage] = useState(false);
-  const takeInProgress =
-    isRecording ||
-    recordingStartPending ||
-    recordingFlowActive ||
-    recordingStopFinalizing;
   useEffect(() => {
-    if (takeInProgress) return;
     void invoke("native_fullscreen_set_own_storage", {
       ownStorage: recordsForOwnStorage,
     }).catch((error) => {
       console.warn("[clips-tray] could not set the recording size", error);
     });
-  }, [recordsForOwnStorage, takeInProgress]);
+  }, [recordsForOwnStorage]);
   useEffect(() => {
     const ownStorageLastProbe = Boolean(
       signedInAs &&

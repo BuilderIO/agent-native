@@ -9,8 +9,8 @@
 //! the larger picture: 1920x1080 is about 280 MiB over 10 minutes. The
 //! clip's length matters only for a recording too long to
 //! fit under the upload limit at that rate (at the default 2 GiB, past about
-//! 80 minutes of a square region or two hours of a 16:10 screen): it gets a
-//! lower bitrate, never a smaller picture.
+//! 80 minutes of a square region or two hours of a 16:10 screen at 1280, and
+//! about half that at 1920): it gets a lower bitrate, never a smaller picture.
 //!
 //! This replaced a fixed 18 MB target (BuilderIO/agent-native#8360). It took
 //! the bitrate from 18 MB divided by the duration, so every clip past about
