@@ -24,9 +24,11 @@ const FIXTURE = `<!doctype html><html><body style="margin:0">
 
 const TICKS = 300;
 
-interface CoalesceProbeWindow extends Window {
-  __livePositions: number;
-  __selected: boolean;
+declare global {
+  interface Window {
+    __livePositions?: number;
+    __selected?: boolean;
+  }
 }
 
 describe("an in-screen layer move applies one tick per animation frame", () => {
@@ -36,7 +38,7 @@ describe("an in-screen layer move applies one tick per animation frame", () => {
       const page = await browser.newPage();
       await page.setContent(FIXTURE);
       await page.evaluate(() => {
-        const probe = window as CoalesceProbeWindow;
+        const probe = window;
         probe.__livePositions = 0;
         probe.__selected = false;
         window.addEventListener("message", (e: MessageEvent) => {
@@ -45,7 +47,7 @@ describe("an in-screen layer move applies one tick per animation frame", () => {
             e.data?.type === "agent-native:live-drag-position" &&
             e.data.active === true
           ) {
-            probe.__livePositions += 1;
+            probe.__livePositions = (probe.__livePositions ?? 0) + 1;
           }
         });
       });
@@ -59,14 +61,12 @@ describe("an in-screen layer move applies one tick per animation frame", () => {
           "*",
         );
       });
-      await page.waitForFunction(
-        () => (window as CoalesceProbeWindow).__selected,
-      );
+      await page.waitForFunction(() => window.__selected);
 
       await page.mouse.move(90, 320);
       await page.mouse.down();
       await page.evaluate((ticks) => {
-        (window as CoalesceProbeWindow).__livePositions = 0;
+        window.__livePositions = 0;
         for (let i = 1; i <= ticks; i += 1) {
           const init = {
             bubbles: true,
@@ -88,7 +88,7 @@ describe("an in-screen layer move applies one tick per animation frame", () => {
           ),
       );
       const postedAfterFrame = await page.evaluate(
-        () => (window as CoalesceProbeWindow).__livePositions,
+        () => window.__livePositions,
       );
 
       expect(postedAfterFrame).toBeGreaterThan(0);
