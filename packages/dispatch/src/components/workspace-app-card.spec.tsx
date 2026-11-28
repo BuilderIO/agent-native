@@ -381,7 +381,7 @@ describe("WorkspaceAppCard", () => {
     const newTabItem = Array.from(
       document.querySelectorAll<HTMLElement>('[role="menuitem"]'),
     ).find((item) =>
-      item.textContent?.includes("dispatch.pages.chatFirstOpenInNewTab"),
+      item.textContent.includes("dispatch.pages.chatFirstOpenInNewTab"),
     );
     expect(newTabItem).not.toBeUndefined();
     expect(newTabItem?.getAttribute("href")).toBe(
@@ -528,8 +528,77 @@ describe("WorkspaceAppCard", () => {
   });
 
   it("keeps mounted workspace apps inline outside Builder", async () => {
+    await act(async () => {
+      root.render(
+        <MemoryRouter>
+          <LocationProbe />
+          <TooltipProvider>
+            <WorkspaceAppCard
+              app={{
+                id: "feedback-leaderboard",
+                name: "Feedback leaderboard",
+                path: "/feedback-leaderboard",
+                url: "https://agent-workspace.builder.io/feedback-leaderboard/leaderboard",
+                status: "ready",
+              }}
+            />
+          </TooltipProvider>
+        </MemoryRouter>,
+      );
+    });
+
+    await act(async () =>
+      container
+        .querySelector<HTMLButtonElement>(".app-open-actions__primary")
+        ?.click(),
+    );
+    expect(container.querySelector("[data-location-path]")?.textContent).toBe(
+      "/apps/feedback-leaderboard",
+    );
+  });
+
+  it("opens in a new tab at the standalone app URL when registry url is Dispatch's host page", async () => {
+    const origin = window.location.origin;
+    await act(async () => {
+      root.render(
+        <MemoryRouter>
+          <TooltipProvider>
+            <WorkspaceAppCard
+              app={{
+                id: "coach",
+                name: "Coach",
+                path: "/coach",
+                homePath: "/",
+                url: `${origin}/dispatch/apps/coach`,
+                status: "ready",
+              }}
+            />
+          </TooltipProvider>
+        </MemoryRouter>,
+      );
+    });
+
+    await act(async () => {
+      container
+        .querySelector<HTMLButtonElement>(".app-open-actions__menu")
+        ?.dispatchEvent(
+          new MouseEvent("pointerdown", { bubbles: true, button: 0 }),
+        );
+    });
+
+    const newTabItem = Array.from(
+      document.querySelectorAll<HTMLElement>('[role="menuitem"]'),
+    ).find((item) =>
+      item.textContent.includes("dispatch.pages.chatFirstOpenInNewTab"),
+    );
+    expect(newTabItem?.getAttribute("href")).toBe("/coach");
+    expect(newTabItem?.getAttribute("target")).toBe("_blank");
+  });
+
+  it("opens mounted workspace apps directly at their standalone root when inside an external iframe", async () => {
     const originalTop = window.top;
-    const topWindow = { location: { href: "" } } as unknown as Window;
+    const originalHref = window.location.href;
+    const topWindow = { location: { href: "https://chatgpt.com/" } };
     Object.defineProperty(window, "top", {
       configurable: true,
       value: topWindow,
@@ -543,10 +612,11 @@ describe("WorkspaceAppCard", () => {
             <TooltipProvider>
               <WorkspaceAppCard
                 app={{
-                  id: "feedback-leaderboard",
-                  name: "Feedback leaderboard",
-                  path: "/feedback-leaderboard",
-                  url: "https://agent-workspace.builder.io/feedback-leaderboard/leaderboard",
+                  id: "coach",
+                  name: "Coach",
+                  path: "/coach",
+                  homePath: "/",
+                  url: `${window.location.origin}/dispatch/apps/coach`,
                   status: "ready",
                 }}
               />
@@ -560,15 +630,14 @@ describe("WorkspaceAppCard", () => {
           .querySelector<HTMLButtonElement>(".app-open-actions__primary")
           ?.click(),
       );
-      expect(topWindow.location.href).toBe("");
-      expect(container.querySelector("[data-location-path]")?.textContent).toBe(
-        "/apps/feedback-leaderboard",
-      );
+      expect(topWindow.location.href).toBe("https://chatgpt.com/");
+      expect(window.location.pathname).toBe("/coach");
     } finally {
       Object.defineProperty(window, "top", {
         configurable: true,
         value: originalTop,
       });
+      window.history.replaceState({}, "", originalHref);
     }
   });
 
