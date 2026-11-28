@@ -134,8 +134,21 @@ mod fragment_fence_backend_tests {
             .is_err());
     }
 }
-const NATIVE_CAPTURE_MAX_LONG_EDGE: u32 = 1280;
+/// Whether the signed-in server keeps clips in its own storage, as the
+/// renderer's last storage probe found. False until a probe says so, and on
+/// free hosted storage, where the per-clip cap needs the smaller picture.
+static RECORDING_FOR_OWN_STORAGE: AtomicBool = AtomicBool::new(false);
 const NATIVE_CAPTURE_FPS: u32 = 24;
+
+/// The longest side recordings are captured at and re-encoded to.
+fn recording_max_long_edge() -> u32 {
+    max_long_edge(RECORDING_FOR_OWN_STORAGE.load(Ordering::Relaxed))
+}
+
+#[tauri::command]
+pub fn native_fullscreen_set_own_storage(own_storage: bool) {
+    RECORDING_FOR_OWN_STORAGE.store(own_storage, Ordering::Relaxed);
+}
 
 #[derive(Clone, Serialize)]
 struct RecorderAudioLevelPayload {
@@ -179,8 +192,9 @@ mod screen_track;
 mod track_upload;
 mod upload_sizing;
 use upload_sizing::{
-    avconvert_presets, encode_is_worth_uploading, kept_original_expired, transcode_dimensions,
-    transcode_scale_filter, transcode_video_rate_kbps, TRANSCODE_AUDIO_BITRATE_KBPS, TRANSCODE_CRF,
+    avconvert_presets, encode_is_worth_uploading, kept_original_expired, max_long_edge,
+    transcode_dimensions, transcode_scale_filter, transcode_video_rate_kbps,
+    TRANSCODE_AUDIO_BITRATE_KBPS, TRANSCODE_CRF,
 };
 const AVCONVERT_PATH: &str = "/usr/bin/avconvert";
 const AVCONVERT_TIMEOUT: Duration = Duration::from_secs(5 * 60);
@@ -7134,8 +7148,9 @@ fn even_dimension(value: u32) -> u32 {
 #[cfg(target_os = "macos")]
 fn native_capture_dimensions(width: u32, height: u32) -> (u32, u32) {
     let long_side = width.max(height).max(1);
-    let scale = if long_side > NATIVE_CAPTURE_MAX_LONG_EDGE {
-        NATIVE_CAPTURE_MAX_LONG_EDGE as f64 / long_side as f64
+    let max_long_edge = recording_max_long_edge();
+    let scale = if long_side > max_long_edge {
+        max_long_edge as f64 / long_side as f64
     } else {
         1.0
     };
@@ -9521,7 +9536,8 @@ fn prepare_recording_file(
         return Ok(original);
     }
 
-    let dimensions = transcode_dimensions(width, height);
+    let max_long_edge = recording_max_long_edge();
+    let dimensions = transcode_dimensions(width, height, max_long_edge);
     if let Some(ffmpeg_path) = ffmpeg_path.as_deref() {
         emit_native_upload_progress(
             app,
@@ -9538,6 +9554,7 @@ fn prepare_recording_file(
             path,
             &compressed_path,
             dimensions,
+            max_long_edge,
             duration_ms,
             has_audio,
             downmix_audio,
@@ -9568,7 +9585,7 @@ fn prepare_recording_file(
     }
 
     if std::path::Path::new(AVCONVERT_PATH).exists() {
-        let presets = avconvert_presets(source_bytes, max_upload_bytes());
+        let presets = avconvert_presets(source_bytes, max_upload_bytes(), max_long_edge);
         for (index, preset) in presets.iter().enumerate() {
             emit_native_upload_progress(
                 app,
@@ -9887,6 +9904,7 @@ fn transcode_with_ffmpeg(
     source: &Path,
     output: &Path,
     dimensions: Option<(u32, u32)>,
+    max_long_edge: u32,
     duration_ms: Option<u128>,
     normalize_audio: bool,
     downmix_audio: bool,
@@ -9908,7 +9926,9 @@ fn transcode_with_ffmpeg(
 
     command.arg("-map").arg("0:a?");
 
-    command.arg("-vf").arg(transcode_scale_filter(dimensions));
+    command
+        .arg("-vf")
+        .arg(transcode_scale_filter(dimensions, max_long_edge));
 
     if normalize_audio {
         command.arg("-af").arg(audio_filter_chain(
@@ -9921,7 +9941,8 @@ fn transcode_with_ffmpeg(
     // Sized by the picture. Only a clip too long to fit under the upload limit
     // at that rate gets a lower bitrate, never a smaller picture (see
     // `upload_sizing`).
-    let video_rate_kbps = transcode_video_rate_kbps(dimensions, duration_ms, max_upload_bytes());
+    let video_rate_kbps =
+        transcode_video_rate_kbps(dimensions, duration_ms, max_upload_bytes(), max_long_edge);
     let maxrate = format!("{video_rate_kbps}k");
     let bufsize = format!("{}k", video_rate_kbps * 2);
     let audio_bitrate = format!("{TRANSCODE_AUDIO_BITRATE_KBPS}k");

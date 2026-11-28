@@ -1,0 +1,6 @@
+---
+type: improved
+date: 2026-11-28
+---
+
+The Mac desktop app records at up to 1080p, instead of 720p, when your Clips server keeps recordings in its own storage.
