@@ -380,4 +380,62 @@ describe("route warmup runtime helpers", () => {
       "/assets/settings-1.css",
     ]);
   });
+
+  it("returns empty idle manifest assets when manifest is absent, deduplicates shared assets, and enforces the 32-asset cap", () => {
+    expect(__routeWarmupInternalsForTests.idleManifestAssets()).toEqual({
+      modules: [],
+      css: [],
+    });
+
+    const routes: Record<
+      string,
+      {
+        id: string;
+        parentId?: string;
+        path?: string;
+        module?: string;
+        imports?: string[];
+        css?: string[];
+      }
+    > = {
+      root: { id: "root", path: "", module: "/assets/root-1.js" },
+    };
+    for (let i = 0; i < 40; i++) {
+      routes[`routes/page-${i}`] = {
+        id: `routes/page-${i}`,
+        parentId: "root",
+        path: `page-${i}`,
+        module: `/assets/page-${i}.js`,
+        imports: ["/assets/shared-chunk.js"],
+        css: ["/assets/shared-style.css"],
+      };
+    }
+    window.__reactRouterManifest = { routes };
+
+    const idle = __routeWarmupInternalsForTests.idleManifestAssets();
+    expect(idle.modules).toHaveLength(32);
+    expect(new Set(idle.modules).size).toBe(32);
+    expect(idle.css).toHaveLength(1);
+  });
+
+  it("distinguishes WebKit from Chromium and Firefox user agents", () => {
+    const setUa = (ua: string) => {
+      Object.defineProperty(navigator, "userAgent", {
+        configurable: true,
+        get: () => ua,
+      });
+    };
+    setUa(
+      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15",
+    );
+    expect(__routeWarmupInternalsForTests.isWebKitEngine()).toBe(true);
+    setUa(
+      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
+    );
+    expect(__routeWarmupInternalsForTests.isWebKitEngine()).toBe(false);
+    setUa(
+      "Mozilla/5.0 (X11; Linux x86_64; rv:130.0) Gecko/20100101 Firefox/130.0",
+    );
+    expect(__routeWarmupInternalsForTests.isWebKitEngine()).toBe(false);
+  });
 });

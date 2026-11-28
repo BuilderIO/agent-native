@@ -364,4 +364,146 @@ describe("AgentNativeRouteWarmup", () => {
     ]);
     expect(fetchedPaths()).toEqual(["/screenshots.data"]);
   });
+
+  it("skips already loaded document scripts/stylesheets and respects saveData / 2g connections", async () => {
+    setUserAgent(CHROME_UA);
+    setReadyState("complete");
+    document.head.innerHTML =
+      '<link rel="modulepreload" href="/assets/root-AbC123.js">' +
+      '<link rel="stylesheet" href="/assets/screenshots-DeF456.css">';
+    window.__reactRouterManifest = {
+      routes: {
+        root: { id: "root", path: "", module: "/assets/root-AbC123.js" },
+        "routes/screenshots": {
+          id: "routes/screenshots",
+          parentId: "root",
+          path: "screenshots",
+          module: "/assets/screenshots-DeF456.js",
+          css: ["/assets/screenshots-DeF456.css"],
+        },
+      },
+    };
+    await mount();
+    expect(warmedModulePaths()).toEqual(["/assets/screenshots-DeF456.js"]);
+    expect(fetchedPaths()).not.toContain("/assets/screenshots-DeF456.css");
+
+    await act(async () => root?.unmount());
+    root = null;
+    __routeWarmupInternalsForTests.resetRouteWarmupCachesForTests();
+    document.head.innerHTML = "";
+    Object.defineProperty(navigator, "connection", {
+      configurable: true,
+      value: { effectiveType: "2g" },
+    });
+    warmRoute("/screenshots");
+    expect(warmedModulePaths()).toEqual([]);
+    Object.defineProperty(navigator, "connection", {
+      configurable: true,
+      value: undefined,
+    });
+  });
+
+  it("batches idle manifest warmup on WebKit during hold, upgrades after hold, and cleans up on unmount", async () => {
+    setUserAgent(SAFARI_UA);
+    setReadyState("complete");
+    document.body.innerHTML = "<div>Empty</div>";
+    window.__reactRouterManifest = {
+      routes: {
+        root: { id: "root", path: "", module: "/assets/root-AbC123.js" },
+        "routes/page.$id": {
+          id: "routes/page.$id",
+          parentId: "root",
+          path: "page/:id",
+          module: "/assets/page-1.js",
+        },
+        "routes/settings": {
+          id: "routes/settings",
+          parentId: "root",
+          path: "settings",
+          module: "/assets/settings-1.js",
+        },
+        "routes/trash": {
+          id: "routes/trash",
+          parentId: "root",
+          path: "trash",
+          module: "/assets/trash-1.js",
+        },
+      },
+    };
+    const ricCallbacks: Array<() => void> = [];
+    const cancelIdleCallback = vi.fn();
+    Object.defineProperty(window, "requestIdleCallback", {
+      configurable: true,
+      value: (cb: () => void) => {
+        ricCallbacks.push(cb);
+        return 42;
+      },
+    });
+    Object.defineProperty(window, "cancelIdleCallback", {
+      configurable: true,
+      value: cancelIdleCallback,
+    });
+
+    container = document.createElement("div");
+    document.body.appendChild(container);
+    await act(async () => {
+      root = createRoot(container);
+      root.render(<AgentNativeRouteWarmup config={{ strategy: "viewport" }} />);
+    });
+    expect(ricCallbacks).toHaveLength(1);
+    await act(async () => {
+      ricCallbacks[0]?.();
+      await vi.advanceTimersByTimeAsync(100);
+    });
+    expect(warmedModulePaths()).toEqual([]);
+    expect(fetchedPaths()).toEqual([
+      "/assets/page-1.js",
+      "/assets/settings-1.js",
+      "/assets/trash-1.js",
+    ]);
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(4_000);
+    });
+    expect(warmedModulePaths()).toEqual([
+      "/assets/page-1.js",
+      "/assets/settings-1.js",
+      "/assets/trash-1.js",
+    ]);
+
+    await act(async () => root?.unmount());
+    root = null;
+    expect(cancelIdleCallback).toHaveBeenCalledWith(42);
+    delete (window as { requestIdleCallback?: unknown }).requestIdleCallback;
+    delete (window as { cancelIdleCallback?: unknown }).cancelIdleCallback;
+  });
+
+  it("handles warmRoute intent=false on WebKit and retries failed data fetches", async () => {
+    setUserAgent(SAFARI_UA);
+    let dataAttempts = 0;
+    const customFetch = vi.fn(async (input: unknown) => {
+      const pathname = new URL(String(input), window.location.href).pathname;
+      if (pathname === "/screenshots.data") {
+        dataAttempts += 1;
+        if (dataAttempts === 1) {
+          throw new Error("offline");
+        }
+      }
+      return new Response("{}", { status: 200 });
+    });
+    vi.stubGlobal("fetch", customFetch);
+    warmRoute("/screenshots", { data: true, intent: false });
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(warmedModulePaths()).toEqual([]);
+    const customPaths = customFetch.mock.calls.map(
+      ([input]) => new URL(String(input), window.location.href).pathname,
+    );
+    expect(customPaths).toContain("/assets/screenshots-DeF456.js");
+
+    warmRoute("/screenshots", { data: true, intent: true });
+    expect(warmedModulePaths()).toContain("/assets/screenshots-DeF456.js");
+    expect(dataAttempts).toBe(2);
+  });
 });
