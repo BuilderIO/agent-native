@@ -136,24 +136,58 @@ describe("createServer", () => {
   it.each([
     "https://520ba469ac5783c72c33d79bea940871.claudemcpcontent.com",
     "https://shakira-professor-conscious-frederick-trycloudflare-com.web-sandbox.oaiusercontent.com",
-  ])("allows MCP app authorization preflights from %s", async (origin) => {
-    const { app } = createServer();
+  ])(
+    "allows MCP app authorization preflights in production from %s",
+    async (origin) => {
+      const prevNodeEnv = process.env.NODE_ENV;
+      process.env.NODE_ENV = "production";
+      try {
+        const { app } = createServer();
 
-    const res = await app.request("http://localhost/home", {
-      method: "OPTIONS",
-      headers: {
-        origin,
-        "access-control-request-method": "GET",
-        "access-control-request-headers": "authorization",
-      },
-    });
+        const res = await app.request("http://localhost/home", {
+          method: "OPTIONS",
+          headers: {
+            origin,
+            "access-control-request-method": "GET",
+            "access-control-request-headers": "authorization",
+          },
+        });
 
-    expect(res.status).toBe(204);
-    expect(res.headers.get("Access-Control-Allow-Origin")).toBe(origin);
-    expect(res.headers.get("Access-Control-Allow-Headers")).toContain(
-      "Authorization",
-    );
-  });
+        expect(res.status).toBe(204);
+        expect(res.headers.get("Access-Control-Allow-Origin")).toBe(origin);
+        expect(res.headers.get("Access-Control-Allow-Headers")).toContain(
+          "Authorization",
+        );
+
+        const embedTargetRes = await app.request("http://localhost/home", {
+          method: "OPTIONS",
+          headers: {
+            origin,
+            "access-control-request-method": "GET",
+            "access-control-request-headers": "x-agent-native-embed-target",
+          },
+        });
+        expect(embedTargetRes.status).toBe(204);
+        expect(embedTargetRes.headers.get("Access-Control-Allow-Origin")).toBe(
+          origin,
+        );
+
+        const rejectedRes = await app.request("http://localhost/home", {
+          method: "OPTIONS",
+          headers: {
+            origin: "https://evil.example",
+            "access-control-request-method": "GET",
+            "access-control-request-headers": "authorization",
+          },
+        });
+        expect(
+          rejectedRes.headers.get("Access-Control-Allow-Origin"),
+        ).toBeNull();
+      } finally {
+        process.env.NODE_ENV = prevNodeEnv;
+      }
+    },
+  );
 
   it.each([
     { code: "57014", status: 503 },
