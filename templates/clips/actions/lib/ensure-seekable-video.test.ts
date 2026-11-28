@@ -513,8 +513,6 @@ describe("ensureRecordingSeekable timeline normalization", () => {
       const result = await pending;
 
       expect(cancel).toHaveBeenCalled();
-      // Two bytes in the first minute is far under the floor; the idle
-      // timer alone would never have fired.
       expect(settledAt - started).toBeLessThanOrEqual(61_000);
       expect(result).toEqual({
         recordingId: recording.id,

@@ -203,8 +203,6 @@ describe("video download byte limits", () => {
   it("arms the derived budget from Content-Length and fires it even when the pace is fine", async () => {
     vi.useFakeTimers();
     let cancelled = false;
-    // Claims 300 bytes, keeps sending: the floor is met every window, so
-    // only the derived budget (three windows plus one) can end it.
     const overrun = new ReadableStream<Uint8Array>({
       pull: (controller) =>
         new Promise<void>((resolve) => {
@@ -240,13 +238,9 @@ describe("video download byte limits", () => {
 
   it("derives the total budget from the floor and the expected size", () => {
     const pacing = { idleMs: 60_000, minBytesPerIdleWindow: 1024 * 1024 };
-    // 16 MB at 1 MB a minute: sixteen windows plus one.
     expect(deriveTotalMs(pacing, 16 * 1024 * 1024)).toBe(17 * 60_000);
-    // An explicit figure wins.
     expect(deriveTotalMs({ ...pacing, maxTotalMs: 5_000 }, 1e12)).toBe(5_000);
-    // No floor, no total.
     expect(deriveTotalMs({ idleMs: 60_000 }, 1e9)).toBeUndefined();
-    // The size limit with no Content-Length is held to hours, not days.
     expect(deriveTotalMs(pacing, 50 * 1024 ** 3)).toBe(6 * 60 * 60_000);
   });
 });

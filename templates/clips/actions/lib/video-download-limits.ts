@@ -20,7 +20,6 @@ export class VideoDownloadTooLargeError extends Error {
   }
 }
 
-/** The body stopped, trickled, or outran its budget; the read was cancelled. */
 export class VideoDownloadStalledError extends Error {
   constructor(message: string) {
     super(message);
@@ -45,26 +44,14 @@ function parseContentLength(value: string | null): number | null {
 }
 
 export interface ReadResponseBytesPacing {
-  /** Fail when no chunk arrives for this long. */
   idleMs: number;
-  /** Fail when an idle window delivers fewer bytes than this (or than what is
-   * left of a known Content-Length): a trickle that keeps resetting the idle
-   * timer is still a stalled download. Checked as the next chunk lands. */
   minBytesPerIdleWindow?: number;
-  /** Fail when the whole body takes longer than this. When omitted and a
-   * floor is set, it is derived from the floor and the expected size, within
-   * a ceiling of hours, so a body that respects the floor has time to finish
-   * unless it would take longer than that. */
   maxTotalMs?: number;
 }
 
-// Hours, not days: a body with no Content-Length is budgeted from the size
-// limit, which at the floor rate could otherwise run for a day or more.
 const MAX_DERIVED_TOTAL_MS = 6 * 60 * 60_000;
 const MAX_TIMER_MS = 2 ** 31 - 1;
 
-/** The total time a paced read gets: the caller's figure, or enough windows
- * at the floor rate for the expected size plus one, within a ceiling. */
 export function deriveTotalMs(
   pacing: ReadResponseBytesPacing,
   expectedBytes: number,
@@ -103,9 +90,6 @@ export async function readResponseBytesWithLimit(
   let windowStart = startedAt;
   let windowStartBytes = 0;
 
-  // One timer for the whole read, refreshed as each chunk lands. It rejects
-  // before cancelling the reader: cancel settles the pending read as done,
-  // and a race that saw that first would hand back a truncated body as whole.
   let idleTimer: ReturnType<typeof setTimeout> | undefined;
   let totalTimer: ReturnType<typeof setTimeout> | undefined;
   const failed = new Promise<never>((_, reject) => {
@@ -128,7 +112,6 @@ export async function readResponseBytesWithLimit(
       }
     }
   });
-  // A rejection nobody is racing against yet must not be unhandled.
   failed.catch(() => undefined);
 
   try {

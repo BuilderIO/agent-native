@@ -37,8 +37,6 @@ import {
 } from "./video-download-limits.js";
 
 const PROVIDER_FETCH_TIMEOUT_MS = 60_000;
-// A body that trickles a few bytes a minute resets an idle timer forever;
-// below this rate it is treated as stalled.
 const PROVIDER_FETCH_MIN_BYTES_PER_MINUTE = 1024 * 1024;
 
 export type EnsureSeekableStatus =
@@ -107,9 +105,6 @@ export async function fetchProviderBytes(
   | { ok: true; bytes: Uint8Array }
   | { ok: false; reason: "skipped-fetch-failed" | "skipped-too-large" }
 > {
-  // A private own bucket answers an unsigned read of the stored URL with
-  // 401, so own storage is read signed first; hosted must never fall back
-  // to an unsigned read.
   const hosted = options.storageMode === "hosted";
   let res: Response | null = null;
   if (options.recordingId) {
@@ -140,11 +135,6 @@ export async function fetchProviderBytes(
       if (hosted) return { ok: false, reason: "skipped-fetch-failed" };
       res = null;
     } else if (res === null && !hosted) {
-      // The signed reader answers null both for a URL outside the bucket and
-      // for a key inside it that is not this recording's, and a thrown read
-      // says nothing either way. An in-bucket key stays refused, and so does
-      // a bucket check that fails; a URL outside the bucket, or a deployment
-      // with no own storage configured, is read as stored.
       let inBucket: boolean | null;
       try {
         inBucket = await isUrlInS3Storage(videoUrl, { storageMode: "own" });
@@ -185,9 +175,6 @@ export async function fetchProviderBytes(
       }
     }
 
-    // The signed reader already cancels a stalled body, and the plain fetch
-    // has no body timeout at all. Pacing here adds a floor and a total budget
-    // to both, so a trickle cannot hold the job either.
     phase = "body read";
     const buf = await readResponseBytesWithLimit(res, MAX_UPLOAD_BYTES, {
       idleMs: PROVIDER_FETCH_TIMEOUT_MS,
