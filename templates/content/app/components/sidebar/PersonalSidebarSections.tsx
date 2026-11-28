@@ -127,7 +127,6 @@ function SidebarSectionTabs({
     const move = (next: number) => {
       event.preventDefault();
       const target = tabs[(next + tabs.length) % tabs.length];
-      if (!target) return;
       onSelect(target);
       buttons.current.get(target)?.focus();
     };

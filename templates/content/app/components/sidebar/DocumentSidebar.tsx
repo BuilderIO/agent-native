@@ -3403,7 +3403,7 @@ export function DocumentSidebar({
       className={cn(
         "grid h-8 w-full grid-cols-[1.75rem_minmax(0,1fr)_auto] items-center gap-0 rounded p-0 pe-2 text-sm font-normal text-muted-foreground hover:bg-sidebar-accent/60 hover:text-foreground !px-0",
         drawer &&
-          "h-11 grid-cols-[2.5rem_minmax(0,1fr)_auto] rounded-lg border border-border bg-background pe-3 text-base hover:bg-background",
+          "h-11 grid-cols-[2.5rem_minmax(0,1fr)_auto] rounded-lg border border-border bg-background text-base hover:bg-background !pe-3",
       )}
       onClick={handleOpenSearch}
     >
