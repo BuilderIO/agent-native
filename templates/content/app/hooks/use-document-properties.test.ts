@@ -278,6 +278,7 @@ describe("useUpdateDatabaseItems", () => {
         { databaseId: "database-1", itemIds: [], propertyId: "turn" },
         undefined,
       );
+      mutation.onSettled();
 
       await vi.waitFor(() => {
         expect(queryClient.getQueryData(boundedKey)).toEqual(returnedPage);
@@ -382,6 +383,38 @@ describe("useUpdateDatabaseItems optimistic edits", () => {
     expect(turns(queryClient)).toEqual(["alice", "sarah", "alice"]);
   });
 
+  it("puts back only its own cell when a cell edit fails beside a bulk edit", async () => {
+    const { queryClient, bulk, cell } = useBulkEditSetup();
+    const cellEdit = {
+      documentId: "row-3",
+      databaseId: "database-1",
+      propertyId: "turn",
+      value: "sarah",
+    };
+
+    await bulk.onMutate(bulkEdit);
+    const context = await cell.onMutate(cellEdit);
+    expect(turns(queryClient)).toEqual(["agent", "agent", "sarah"]);
+    cell.onError(new Error("refused"), cellEdit, context);
+
+    expect(turns(queryClient)).toEqual(["agent", "agent", "alice"]);
+  });
+
+  it("counts a cell edit made while a bulk edit is starting as the newer one", async () => {
+    const { queryClient, bulk, cell } = useBulkEditSetup();
+
+    const starting = bulk.onMutate(bulkEdit);
+    await cell.onMutate({
+      documentId: "row-2",
+      databaseId: "database-1",
+      propertyId: "turn",
+      value: "sarah",
+    });
+    bulk.onError(new Error("refused"), bulkEdit, await starting);
+
+    expect(turns(queryClient)).toEqual(["alice", "sarah", "alice"]);
+  });
+
   it("waits for the last queued write to the collection before refetching it", async () => {
     const { queryClient, bulk } = useBulkEditSetup();
     const queryFn = vi.fn(async () => queryClient.getQueryData(databaseKey));
@@ -412,9 +445,48 @@ describe("useUpdateDatabaseItems optimistic edits", () => {
         context,
       );
 
+      bulk.onSettled();
+
       expect(queryClient.getQueryState(databaseKey)?.isInvalidated).toBe(true);
       expect(queryFn).not.toHaveBeenCalled();
       expect(turns(queryClient)).toEqual(["agent", "agent", "alice"]);
+    } finally {
+      unsubscribe();
+      queryClient.clear();
+    }
+  });
+
+  it("refetches the collection when the last write settles, even a cell edit", async () => {
+    const { queryClient, bulk, cell } = useBulkEditSetup();
+    const queryFn = vi.fn(async () => queryClient.getQueryData(databaseKey));
+    const unsubscribe = new QueryObserver(queryClient, {
+      queryKey: databaseKey,
+      queryFn,
+      staleTime: Infinity,
+    }).subscribe(() => {});
+
+    try {
+      const context = await bulk.onMutate(bulkEdit);
+      bulk.onSuccess(
+        {
+          databaseId: "database-1",
+          results: [
+            { itemId: "item-1", documentId: "row-1", success: true },
+            { itemId: "item-2", documentId: "row-2", success: true },
+          ],
+        },
+        bulkEdit,
+        context,
+      );
+      expect(queryFn).not.toHaveBeenCalled();
+
+      cell.onSettled();
+      await vi.waitFor(() =>
+        expect(queryClient.getQueryState(databaseKey)?.isInvalidated).toBe(
+          false,
+        ),
+      );
+      expect(queryFn).toHaveBeenCalledTimes(1);
     } finally {
       unsubscribe();
       queryClient.clear();
@@ -1168,9 +1240,6 @@ describe("useSetDocumentProperty", () => {
     );
 
     expect(toastError).not.toHaveBeenCalled();
-    expect(queryClient.setQueryData).toHaveBeenCalledWith(["cached"], {
-      value: "Published",
-    });
     expect(queryClient.invalidateQueries).toHaveBeenCalledWith({
       queryKey: [
         "action",
@@ -1556,9 +1625,6 @@ describe("useSetDocumentProperty", () => {
       );
     expect(databaseInvalidations).toEqual(
       expect.arrayContaining([
-        expect.objectContaining({
-          queryKey: ["action", "get-content-database"],
-        }),
         expect.objectContaining({ queryKey: ["action"] }),
       ]),
     );

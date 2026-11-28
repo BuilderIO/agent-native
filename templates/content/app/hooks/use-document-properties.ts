@@ -307,16 +307,39 @@ function documentPropertiesScopeId(databaseId: string) {
   return `content-document-properties:${databaseId}`;
 }
 
-function documentPropertyRefetchType(
+function contentDatabaseTableQueries(databaseDocumentId: string) {
+  const main = contentDatabaseQueryFilter(databaseDocumentId);
+  const constrained = contentDatabaseConstrainedQueryFilter(databaseDocumentId);
+  return {
+    queryKey: ["action"],
+    predicate: (query: Query) =>
+      main.predicate(query) || constrained.predicate(query),
+  };
+}
+
+function refetchSettledDatabaseQueries(
   queryClient: QueryClient,
+  databaseDocumentId: string,
   databaseId: string,
 ) {
   const scopeId = documentPropertiesScopeId(databaseId);
-  return queryClient.isMutating({
-    predicate: (mutation) => mutation.options.scope?.id === scopeId,
-  }) > 1
-    ? "none"
-    : "active";
+  if (
+    queryClient.isMutating({
+      predicate: (mutation) => mutation.options.scope?.id === scopeId,
+    }) > 1
+  ) {
+    return;
+  }
+  const tables = contentDatabaseTableQueries(databaseDocumentId);
+  void queryClient.refetchQueries(
+    {
+      ...tables,
+      type: "active",
+      predicate: (query) =>
+        tables.predicate(query) && query.state.isInvalidated,
+    },
+    { cancelRefetch: false },
+  );
 }
 
 function databaseItemsRequestDocumentIds(
@@ -340,19 +363,14 @@ function databaseItemsRequestDocumentIds(
   return [...documentIds];
 }
 
-function rollBackDatabaseItems(
+function restoreDatabaseCells(
   queryClient: QueryClient,
-  context: DatabaseItemsMutationContext | undefined,
+  previous: Array<[readonly unknown[], unknown]>,
   propertyId: string,
-  documentIds: Set<string>,
+  documentIds: string[],
 ) {
-  const rows = (context?.rows ?? []).filter(
-    (row) =>
-      documentIds.has(row.documentId) &&
-      isLatestDocumentPropertyMutation(queryClient, row),
-  );
-  if (!context || rows.length === 0) return;
-  for (const [queryKey, previousData] of context.previous) {
+  if (documentIds.length === 0) return;
+  for (const [queryKey, previousData] of previous) {
     const previousItems = (
       previousData as
         | ContentDatabaseResponse
@@ -363,7 +381,7 @@ function rollBackDatabaseItems(
     queryClient.setQueryData<
       ContentDatabaseResponse | ContentDatabaseItemsPageResponse
     >(queryKey, (current) =>
-      rows.reduce((data, { documentId }) => {
+      documentIds.reduce((data, documentId) => {
         const item = previousItems.find(
           (row) => row.document.id === documentId,
         );
@@ -380,6 +398,27 @@ function rollBackDatabaseItems(
       }, current),
     );
   }
+}
+
+function rollBackDatabaseItems(
+  queryClient: QueryClient,
+  context: DatabaseItemsMutationContext | undefined,
+  propertyId: string,
+  documentIds: Set<string>,
+) {
+  if (!context) return;
+  restoreDatabaseCells(
+    queryClient,
+    context.previous,
+    propertyId,
+    context.rows
+      .filter(
+        (row) =>
+          documentIds.has(row.documentId) &&
+          isLatestDocumentPropertyMutation(queryClient, row),
+      )
+      .map((row) => row.documentId),
+  );
 }
 
 export function documentPropertiesResponseMatchesScope(
@@ -738,20 +777,18 @@ export function useSetDocumentProperty(
       }
       const rollback = context as DocumentPropertyMutationContext | undefined;
       if (!isLatestDocumentPropertyMutation(queryClient, rollback)) return;
-      for (const [queryKey, data] of rollback?.previous ?? []) {
-        queryClient.setQueryData(queryKey, data);
-      }
-      const refetchType = documentPropertyRefetchType(queryClient, databaseId);
+      restoreDatabaseCells(
+        queryClient,
+        rollback?.previous ?? [],
+        variables.propertyId,
+        [variables.documentId],
+      );
       void queryClient.invalidateQueries({
         queryKey: documentPropertiesQueryKey(variables.documentId, databaseId),
       });
       void queryClient.invalidateQueries({
-        ...contentDatabaseQueryFilter(databaseDocumentId),
-        refetchType,
-      });
-      void queryClient.invalidateQueries({
-        ...contentDatabaseConstrainedQueryFilter(databaseDocumentId),
-        refetchType,
+        ...contentDatabaseTableQueries(databaseDocumentId),
+        refetchType: "none",
       });
     },
     onSuccess: (data, variables, context) => {
@@ -823,7 +860,7 @@ export function useSetDocumentProperty(
       );
       void queryClient.invalidateQueries({
         ...contentDatabaseConstrainedQueryFilter(databaseDocumentId),
-        refetchType: documentPropertyRefetchType(queryClient, databaseId),
+        refetchType: "none",
       });
       void queryClient.invalidateQueries({
         queryKey: [
@@ -836,6 +873,12 @@ export function useSetDocumentProperty(
         invalidateContentDatabaseNavigationQueries(queryClient, { databaseId });
       }
     },
+    onSettled: () =>
+      refetchSettledDatabaseQueries(
+        queryClient,
+        databaseDocumentId,
+        databaseId,
+      ),
   });
   const scoped = withDatabaseScope(mutation, databaseId);
   const save = (...args: Parameters<typeof scoped.mutateAsync>) =>
@@ -905,16 +948,7 @@ export function useUpdateDatabaseItems(
   databaseId: string,
 ) {
   const queryClient = useQueryClient();
-  const databaseQueries = () => {
-    const main = contentDatabaseQueryFilter(databaseDocumentId);
-    const constrained =
-      contentDatabaseConstrainedQueryFilter(databaseDocumentId);
-    return {
-      queryKey: ["action"],
-      predicate: (query: Query) =>
-        main.predicate(query) || constrained.predicate(query),
-    };
-  };
+  const tables = contentDatabaseTableQueries(databaseDocumentId);
   return useActionMutation<
     UpdateDatabaseItemsResponse,
     UpdateDatabaseItemsRequest
@@ -924,11 +958,10 @@ export function useUpdateDatabaseItems(
       id: documentPropertiesScopeId(databaseId),
     },
     onMutate: async (variables): Promise<DatabaseItemsMutationContext> => {
-      await queryClient.cancelQueries(databaseQueries());
-      const previous = queryClient.getQueriesData<
-        ContentDatabaseResponse | ContentDatabaseItemsPageResponse
-      >(databaseQueries());
-      const documentIds = databaseItemsRequestDocumentIds(variables, previous);
+      const documentIds = databaseItemsRequestDocumentIds(
+        variables,
+        queryClient.getQueriesData(tables),
+      );
       const rows = documentIds.map((documentId) => ({
         documentId,
         ...nextDocumentPropertyMutationSequence(
@@ -937,9 +970,13 @@ export function useUpdateDatabaseItems(
           variables.propertyId,
         ),
       }));
+      await queryClient.cancelQueries(tables);
+      const previous = queryClient.getQueriesData<
+        ContentDatabaseResponse | ContentDatabaseItemsPageResponse
+      >(tables);
       queryClient.setQueriesData<
         ContentDatabaseResponse | ContentDatabaseItemsPageResponse
-      >(databaseQueries(), (current) =>
+      >(tables, (current) =>
         documentIds.reduce(
           (data, documentId) =>
             applyDocumentPropertyValueToDatabaseResponse(data, {
@@ -960,10 +997,7 @@ export function useUpdateDatabaseItems(
         variables.propertyId,
         new Set(rollback?.rows.map((row) => row.documentId)),
       );
-      void queryClient.invalidateQueries({
-        ...databaseQueries(),
-        refetchType: documentPropertyRefetchType(queryClient, databaseId),
-      });
+      void queryClient.invalidateQueries({ ...tables, refetchType: "none" });
     },
     onSuccess: (data, variables, context) => {
       rollBackDatabaseItems(
@@ -993,10 +1027,7 @@ export function useUpdateDatabaseItems(
           );
         },
       });
-      void queryClient.invalidateQueries({
-        ...databaseQueries(),
-        refetchType: documentPropertyRefetchType(queryClient, databaseId),
-      });
+      void queryClient.invalidateQueries({ ...tables, refetchType: "none" });
       void queryClient.invalidateQueries({
         queryKey: ["action", "list-documents"],
       });
@@ -1004,6 +1035,12 @@ export function useUpdateDatabaseItems(
         databaseId: data.databaseId,
       });
     },
+    onSettled: () =>
+      refetchSettledDatabaseQueries(
+        queryClient,
+        databaseDocumentId,
+        databaseId,
+      ),
   });
 }
 
