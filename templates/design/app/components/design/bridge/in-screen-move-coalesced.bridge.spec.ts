@@ -24,6 +24,11 @@ const FIXTURE = `<!doctype html><html><body style="margin:0">
 
 const TICKS = 300;
 
+interface CoalesceProbeWindow extends Window {
+  __livePositions: number;
+  __selected: boolean;
+}
+
 describe("an in-screen layer move applies one tick per animation frame", () => {
   it("coalesces a burst of pointer ticks and still lands on the last one", async () => {
     const browser = await chromium.launch({ headless: true });
@@ -31,13 +36,16 @@ describe("an in-screen layer move applies one tick per animation frame", () => {
       const page = await browser.newPage();
       await page.setContent(FIXTURE);
       await page.evaluate(() => {
-        (window as any).__livePositions = 0;
+        const probe = window as CoalesceProbeWindow;
+        probe.__livePositions = 0;
+        probe.__selected = false;
         window.addEventListener("message", (e: MessageEvent) => {
+          if (e.data?.type === "element-select") probe.__selected = true;
           if (
             e.data?.type === "agent-native:live-drag-position" &&
             e.data.active === true
           ) {
-            (window as any).__livePositions += 1;
+            probe.__livePositions += 1;
           }
         });
       });
@@ -51,12 +59,14 @@ describe("an in-screen layer move applies one tick per animation frame", () => {
           "*",
         );
       });
-      await page.waitForTimeout(30);
+      await page.waitForFunction(
+        () => (window as CoalesceProbeWindow).__selected,
+      );
 
       await page.mouse.move(90, 320);
       await page.mouse.down();
       await page.evaluate((ticks) => {
-        (window as any).__livePositions = 0;
+        (window as CoalesceProbeWindow).__livePositions = 0;
         for (let i = 1; i <= ticks; i += 1) {
           const init = {
             bubbles: true,
@@ -71,9 +81,14 @@ describe("an in-screen layer move applies one tick per animation frame", () => {
           document.dispatchEvent(new MouseEvent("mousemove", init));
         }
       }, TICKS);
-      await page.waitForTimeout(100);
+      await page.evaluate(
+        () =>
+          new Promise<void>((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+          ),
+      );
       const postedAfterFrame = await page.evaluate(
-        () => (window as any).__livePositions as number,
+        () => (window as CoalesceProbeWindow).__livePositions,
       );
 
       expect(postedAfterFrame).toBeGreaterThan(0);

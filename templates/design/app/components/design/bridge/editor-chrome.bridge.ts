@@ -26348,9 +26348,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       positionOverlay(selectionOverlay, selectedEl);
       postElementSelect(selectedEl);
     }
-    // Pointer devices report faster than the display paints; each tick snaps,
-    // restyles and posts the live position, so only the newest one per frame
-    // is applied. Release flushes the pending tick before it commits.
     var pendingMoveEvent: MouseEvent | PointerEvent | null = null;
     var pendingMoveFrame = 0;
     function onMoveCoalesced(ev: MouseEvent | PointerEvent): void {
