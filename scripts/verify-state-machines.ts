@@ -271,13 +271,13 @@ export function coveredText(entry: CoveredCode): string {
     ts.ScriptTarget.Latest,
     true,
   );
-  const [match, ...rest] = functionNodes(source, entry.name);
-  if (!match || rest.length > 0) {
+  const matches = functionNodes(source, entry.name);
+  if (matches.length !== 1) {
     throw new CouldNotRun(
-      `covered function ${entry.name} in ${entry.file} matched ${rest.length + (match ? 1 : 0)} declarations; the coverage record must name exactly one`,
+      `covered function ${entry.name} in ${entry.file} matched ${matches.length} declarations; the coverage record must name exactly one`,
     );
   }
-  return match.getText(source);
+  return matches[0].getText(source);
 }
 
 export function hashCovered(entry: CoveredCode): string {

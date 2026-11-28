@@ -71,11 +71,11 @@ describe("parseTlcOutput", () => {
       ].join("\n"),
       "0.1",
     );
-    expect(outcome.kind).toBe("violation");
-    if (outcome.kind === "violation") {
-      expect(outcome.invariant).toBe("NoDuplicateMerge");
-      expect(outcome.trace).toContain("State 1");
-    }
+    expect(outcome).toMatchObject({
+      kind: "violation",
+      invariant: "NoDuplicateMerge",
+      trace: expect.stringContaining("State 1"),
+    });
   });
 
   it("reports a liveness violation as temporal", () => {

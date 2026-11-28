@@ -15,13 +15,13 @@ code drifted, 2 could not run. The TLA+ tools pin is shared with
 
 ## Results
 
-| Model | Config | Distinct states | Depth | Proves |
-| --- | --- | --- | --- | --- |
-| collab-merge | `CollabMerge.cfg` (quick) | 513,702 | 29 | NoLostAckedWrite, MonotonicRevision, NoStaleSnapshotOverwrite, EventualConvergence |
-| collab-merge | `CollabMergeSafety.cfg` (full) | 13,293,726 | 30 | the safety half, with one SSE drop and two adoption proposals |
-| provider-write-queue | `ProviderWriteQueue.cfg` (quick) | 57,941 | 25 | SingleInFlightPerCaller, FIFOOrderPreserved, NoStaleReadAfterWrite, NoStuckLockOnCrash |
-| provider-write-queue | `ProviderWriteQueueThreeWrites.cfg` (full) | 10,862,749 | 36 | the safety half, three writes |
-| merge-gate | `RapidMergeGate.cfg` (quick) | 20,182 | 24 | NeverMergeUncheckedHead, NeverMergeZeroCi, NeverMergeRedRequiredCheck, NeverMergeUnfinishedCheck, NoDuplicateMerge, ReceiptMatchesPinned |
+| Model                | Config                                     | Distinct states | Depth | Proves                                                                                                                                   |
+| -------------------- | ------------------------------------------ | --------------- | ----- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| collab-merge         | `CollabMerge.cfg` (quick)                  | 513,702         | 29    | NoLostAckedWrite, MonotonicRevision, NoStaleSnapshotOverwrite, EventualConvergence                                                       |
+| collab-merge         | `CollabMergeSafety.cfg` (full)             | 13,293,726      | 30    | the safety half, with one SSE drop and two adoption proposals                                                                            |
+| provider-write-queue | `ProviderWriteQueue.cfg` (quick)           | 57,941          | 25    | SingleInFlightPerCaller, FIFOOrderPreserved, NoStaleReadAfterWrite, NoStuckLockOnCrash                                                   |
+| provider-write-queue | `ProviderWriteQueueThreeWrites.cfg` (full) | 10,862,749      | 36    | the safety half, three writes                                                                                                            |
+| merge-gate           | `RapidMergeGate.cfg` (quick)               | 20,182          | 24    | NeverMergeUncheckedHead, NeverMergeZeroCi, NeverMergeRedRequiredCheck, NeverMergeUnfinishedCheck, NoDuplicateMerge, ReceiptMatchesPinned |
 
 Every mutation in `mutations/` must keep violating its named invariant; each
 removes one guard the code has.
