@@ -63,9 +63,20 @@ export function workspaceAppSourceFromConnected(
 }
 
 interface WorkspaceAppHrefSource {
+  id?: string;
   path?: string | null;
   url?: string | null;
   workspaceSso?: boolean;
+}
+
+function stripHostPageUrl<T extends WorkspaceAppHrefSource>(app: T): T {
+  if (!app.id || !app.url?.trim() || !app.path?.trim()) return app;
+  const origin =
+    typeof window === "undefined" ? undefined : window.location.origin;
+  if (!isWorkspaceAppHostPageUrl({ id: app.id, url: app.url }, origin)) {
+    return app;
+  }
+  return { ...app, url: null };
 }
 
 export function isDispatchWorkspaceAppId(appId: string): boolean {
@@ -369,20 +380,24 @@ export function workspaceAppHref(app: WorkspaceAppSummary): string | null {
         })
       : null;
   }
-  const base = app.path || app.url || null;
-  if (!base || app.isDispatch) return base;
-  return workspaceAppDirectHref(app, workspaceAppTargetPath(app));
+  const normalized = stripHostPageUrl(app);
+  const base = normalized.path || normalized.url || null;
+  if (!base || normalized.isDispatch) return base;
+  return workspaceAppDirectHref(normalized, workspaceAppTargetPath(normalized));
 }
 
 export function workspaceAppTargetPath(app: {
+  id?: string;
+  path?: string | null;
   homePath?: string | null;
   url?: string | null;
 }): string {
-  if (typeof app.homePath === "string") {
-    return normalizeWorkspaceAppHomePath(app.homePath);
+  const normalized = stripHostPageUrl(app);
+  if (typeof normalized.homePath === "string") {
+    return normalizeWorkspaceAppHomePath(normalized.homePath);
   }
 
-  const rawUrl = app.url?.trim();
+  const rawUrl = normalized.url?.trim();
   if (rawUrl) {
     try {
       const url = new URL(rawUrl);
@@ -447,6 +462,7 @@ export function workspaceAppDirectHref(
   app: WorkspaceAppHrefSource,
   targetPath: string,
 ): string | null {
+  const normalized = stripHostPageUrl(app);
   const target = targetPath.trim();
   if (!target || !target.startsWith("/") || target.startsWith("//")) {
     return null;
@@ -462,7 +478,7 @@ export function workspaceAppDirectHref(
   const targetPathname = targetUrl.pathname || "/";
 
   let absoluteBase: URL | null = null;
-  const rawUrl = app.url?.trim();
+  const rawUrl = normalized.url?.trim();
   if (rawUrl) {
     try {
       const parsedBase = new URL(rawUrl);
@@ -475,7 +491,7 @@ export function workspaceAppDirectHref(
     }
   }
 
-  const mountedPath = app.path?.trim();
+  const mountedPath = normalized.path?.trim();
   const normalizedMountedPath = mountedPath
     ? `/${mountedPath.replace(/^[/\\]+/, "").split(/[?#]/, 1)[0]}`.replace(
         /\/+$/,
@@ -528,9 +544,27 @@ export function isPendingBuilderHref(app: WorkspaceAppSummary): boolean {
   return app.status === "pending" && !!app.builderUrl;
 }
 
-export function shouldOpenWorkspaceAppInTopWindow(): boolean {
+export function isInIframe(): boolean {
   if (typeof window === "undefined") return false;
-  return isInBuilderFrame() || getClientSurface() !== "web";
+  try {
+    return window.self !== window.top;
+  } catch {
+    // coercion-ok: cross-origin access error on window.top proves this window is framed.
+    return true;
+  }
+}
+
+export function isEmbeddedInExternalHost(): boolean {
+  if (typeof window === "undefined") return false;
+  if (isInBuilderFrame() || getClientSurface() !== "web" || isInIframe()) {
+    return true;
+  }
+  const search = window.location.search;
+  return new URLSearchParams(search).get("electron") === "1";
+}
+
+export function shouldOpenWorkspaceAppInTopWindow(): boolean {
+  return isEmbeddedInExternalHost();
 }
 
 export function navigateToWorkspaceApp(href: string): boolean {
@@ -541,8 +575,10 @@ export function navigateToWorkspaceApp(href: string): boolean {
     if (targetUrl.protocol !== "http:" && targetUrl.protocol !== "https:") {
       return false;
     }
-    const targetWindow =
-      shouldOpenWorkspaceAppInTopWindow() && window.top ? window.top : window;
+    const useTopWindow =
+      (isInBuilderFrame() || getClientSurface() !== "web") &&
+      Boolean(window.top);
+    const targetWindow = useTopWindow && window.top ? window.top : window;
     targetWindow.location.href = targetUrl.href;
     return true;
   } catch {

@@ -140,6 +140,7 @@ import {
   workspaceAppInitialPathFromPathname,
   workspaceAppDirectHref,
   workspaceAppDirectLaunchHref,
+  workspaceAppHref,
   workspaceAppRoute,
   workspaceAppTargetPath,
   type WorkspaceAppSummary,
@@ -500,6 +501,7 @@ const DISPATCH_CHAT_FIRST_COPY_KEYS: Record<string, string> = {
   workspaceApps: "chatFirstWorkspaceApps",
   createWorkspaceApp: "chatFirstCreateWorkspaceApp",
   openApp: "chatFirstOpenApp",
+  openInNewTab: "chatFirstOpenInNewTab",
   appsLoadError: "chatFirstAppsLoadError",
   noWorkspaceApps: "chatFirstNoWorkspaceApps",
   createApp: "chatFirstCreateApp",
@@ -1592,6 +1594,7 @@ function DispatchLayout({
         id: app.id,
         name: app.name,
         source: app.source ?? "workspace",
+        href: workspaceAppHref(app),
       })),
     [chatFirstWorkspaceApps],
   );
