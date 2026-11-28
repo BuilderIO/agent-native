@@ -52,6 +52,7 @@ import {
   AGENT_PANEL_SET_MODE_EVENT,
 } from "./agent-sidebar-events.js";
 import type { AgentChatSurfaceKind } from "./chat/surface-types.js";
+import { ConnectToYourAgentMenuItem } from "./ConnectToYourAgent.js";
 import {
   MultiTabAssistantChat,
   type MultiTabAssistantChatHeaderCallbackProps,
@@ -1657,6 +1658,7 @@ function AgentPanelInner({
                 <DropdownMenuSeparator />
               </>
             )}
+            {mode === "chat" ? <ConnectToYourAgentMenuItem /> : null}
             {feedbackEnabled ? (
               <DropdownMenuItem
                 onSelect={(event) =>

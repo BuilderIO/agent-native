@@ -2222,7 +2222,7 @@ describe("route warmup config", () => {
     expect(defineConfig().build?.rolldownOptions?.output).toBeUndefined();
   });
 
-  it("warms workspace routes on intent without competing with initial app data", () => {
+  it("enables viewport warmup for workspace child apps by default while respecting overrides", () => {
     vi.stubEnv("AGENT_NATIVE_WORKSPACE", "1");
     try {
       const config = defineConfig();
@@ -2230,16 +2230,16 @@ describe("route warmup config", () => {
         String(config.define?.__AGENT_NATIVE_ROUTE_WARMUP_CONFIG__),
       );
       expect(warmup).toMatchObject({
-        strategy: "intent",
+        strategy: "viewport",
         data: true,
         modules: true,
       });
-      const explicit = defineConfig({ routeWarmup: "viewport" });
+      const explicit = defineConfig({ routeWarmup: "intent" });
       expect(
         JSON.parse(
           String(explicit.define?.__AGENT_NATIVE_ROUTE_WARMUP_CONFIG__),
         ).strategy,
-      ).toBe("viewport");
+      ).toBe("intent");
       const disabled = defineConfig({ routeWarmup: false });
       expect(
         JSON.parse(
