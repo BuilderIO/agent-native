@@ -4907,7 +4907,7 @@ pub(crate) fn start_screencapturekit_backend_at(
     let (width, height) = capture_dimensions(
         capture_width,
         capture_height,
-        capture_pixels_per_point(window.as_ref(), target_window_dimensions.is_some(), display),
+        capture_pixels_per_point(display),
         max_long_edge,
     );
     let (filter, window_source_rect) = if let Some(window) = window.as_ref() {
@@ -7189,39 +7189,12 @@ fn display_pixels_per_point(display_id: u32) -> f64 {
     }
 }
 
-/// Pixels per point for what is being captured: the chosen display, or the
-/// display the chosen window's centre is on. A window the picker sized is
-/// already in pixels (`SCPickerResult::pixel_size`), so it is not scaled again.
+/// Pixels per point for what is being captured. A display's size is in
+/// points; a window's already arrives in pixels from the picker
+/// (`SCPickerResult::pixel_size`), so it is not scaled again.
 #[cfg(target_os = "macos")]
-fn capture_pixels_per_point(
-    window: Option<&SCWindow>,
-    window_size_is_pixels: bool,
-    display: Option<&SCDisplay>,
-) -> f64 {
-    if window.is_some() && window_size_is_pixels {
-        return 1.0;
-    }
-    let display_id = match window {
-        // SCWindow frames are in points, so the point-space lookup uses scale 1.
-        Some(window) => {
-            let frame = window.frame();
-            cg_display_id_at_physical_point(
-                frame.x + frame.width / 2.0,
-                frame.y + frame.height / 2.0,
-                1.0,
-            )
-        }
-        None => display.map(|display| display.display_id()),
-    };
-    match display_id {
-        Some(display_id) => display_pixels_per_point(display_id),
-        None => {
-            eprintln!(
-                "[clips-tray] capture source is on no known display; capturing at point size"
-            );
-            1.0
-        }
-    }
+fn capture_pixels_per_point(display: Option<&SCDisplay>) -> f64 {
+    display.map_or(1.0, |display| display_pixels_per_point(display.display_id()))
 }
 
 /// The capture's output size: the source, given in points, at the pixels the

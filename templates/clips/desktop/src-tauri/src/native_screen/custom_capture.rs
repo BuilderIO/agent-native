@@ -3965,7 +3965,7 @@ pub(crate) fn start_custom_screencapturekit_backend_at(
     let (width, height) = capture_dimensions(
         capture_width,
         capture_height,
-        capture_pixels_per_point(window.as_ref(), target_window_dimensions.is_some(), display),
+        capture_pixels_per_point(display),
         max_long_edge,
     );
 
