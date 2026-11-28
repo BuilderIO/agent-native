@@ -3508,7 +3508,7 @@ export function DocumentSidebar({
     <FeedbackButton
       variant={collapsed ? "icon" : "sidebar"}
       side="right"
-      className={drawer ? "min-h-11 text-sm" : undefined}
+      className={cn(drawer && "min-h-11 text-sm")}
     />
   );
   const toggleSection = (id: SidebarSectionId) => {

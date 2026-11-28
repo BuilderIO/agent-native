@@ -126,7 +126,8 @@ function SidebarSectionTabs({
     const index = tabs.indexOf(tab);
     const move = (next: number) => {
       event.preventDefault();
-      const target = tabs.at((next + tabs.length) % tabs.length);
+      const wrapped = (next + tabs.length) % tabs.length;
+      const target = tabs.find((_, i) => i === wrapped);
       if (!target) return;
       onSelect(target);
       buttons.current.get(target)?.focus();
@@ -271,7 +272,7 @@ export function PersonalSidebarSections({
   /** Null until the spaces arrive. */
   spaceId: string | null;
   activeDocumentId?: string | null;
-  onNavigate?: () => void;
+  onNavigate?: (() => void) | undefined;
   onToggleFavorite?: (documentId: string, isFavorite: boolean) => void;
   reorderLabels: SidebarReorderLabels;
   seeAllHrefs: Record<ContentSidebarSectionId, string> | null;
