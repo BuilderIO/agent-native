@@ -160,7 +160,7 @@ export async function fetchProviderBytes(
       }
       if (inBucket) {
         console.warn(
-          "[ensure-seekable-video] stored object is not this recording's",
+          "[ensure-seekable-video] not reading an in-bucket object the signed reader did not serve",
           {
             recordingId: options.recordingId,
           },
@@ -185,9 +185,9 @@ export async function fetchProviderBytes(
       }
     }
 
-    // The signed reader's timeout covers the headers only, so the body is
-    // paced here: a stall or a trickle cancels the read instead of hanging
-    // the job.
+    // The signed reader already cancels a stalled body, and the plain fetch
+    // has no body timeout at all. Pacing here adds a floor and a total budget
+    // to both, so a trickle cannot hold the job either.
     phase = "body read";
     const buf = await readResponseBytesWithLimit(res, MAX_UPLOAD_BYTES, {
       idleMs: PROVIDER_FETCH_TIMEOUT_MS,
