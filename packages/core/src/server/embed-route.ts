@@ -58,8 +58,8 @@ function resolveAuthenticatedEmbedTarget(target: string): string {
         : {}),
     },
     {
-      ...(config.workspace.apps !== undefined
-        ? { apps: config.workspace.apps }
+      ...(config.workspace.appsJson !== undefined
+        ? { appsJson: config.workspace.appsJson }
         : {}),
     },
   );
