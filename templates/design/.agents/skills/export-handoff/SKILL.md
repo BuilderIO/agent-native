@@ -103,7 +103,7 @@ The exported HTML:
 - With multiple HTML screens, embeds each in its own isolated viewport, stacked
   vertically
 - Includes project CSS in each screen document
-- Appends JSX files to the first screen
+- Mounts default-exported React JSX/TSX components in the first screen. Each component can import React and its JSX runtime. Keep relative modules and other package imports in a source ZIP for the target project build. JSX-typed HTML markup is also supported.
 - Works when double-clicked in any modern browser
 
 ### ZIP Export
