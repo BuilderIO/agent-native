@@ -82,11 +82,16 @@ describe("getCachedScreenContentNode", () => {
     const cache = new Map();
     const oldRenderer = makeRender();
     const currentRenderer = makeRender();
-    const metadata = makeMetadata();
+    const metadata = {
+      source: "inline",
+      previewState: "preview",
+      width: 1280,
+      height: 2560,
+    } as const;
     const geometry = makeGeometry();
     const visited = makeScreen("visited", "<main>Visited</main>");
     const warm = makeScreen("warm", "<main>Warm</main>");
-    getCachedScreenContentNode(
+    void getCachedScreenContentNode(
       cache,
       visited,
       metadata,
@@ -115,7 +120,7 @@ describe("getCachedScreenContentNode", () => {
         currentRenderer.render,
       ),
     ).toBe(reusable);
-    getCachedScreenContentNode(
+    void getCachedScreenContentNode(
       cache,
       visited,
       metadata,
