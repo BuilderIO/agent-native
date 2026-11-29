@@ -125,6 +125,44 @@ describe("coding handoff helpers", () => {
     );
   });
 
+  it("applies handoff tokens outside authored media queries", () => {
+    const styles =
+      "<style>:root{--ink:navy}@media(max-width:600px){:root{--ink:purple}}</style>";
+    const document =
+      "<html><head>" + styles + "</head><body>Card</body></html>";
+    const { files } = buildDesignHandoffPayload({
+      design: { id: "design", title: "Card" },
+      files: [{ filename: "index.html", fileType: "html", content: document }],
+      resolvedCssVars: { "--ink": "green" },
+    });
+
+    expect(files).toHaveLength(1);
+    for (const { content } of files) {
+      expect(content).toContain(styles);
+      expect(content.indexOf("--ink: green")).toBeGreaterThan(
+        content.indexOf(styles) + styles.length,
+      );
+    }
+  });
+
+  it.each([
+    { filename: "Card.jsx", fileType: "jsx" },
+    { filename: "Card.tsx", fileType: null },
+  ])("preserves $filename source alongside resolved tokens", (file) => {
+    const source =
+      'const css = ":root { --accent: red }";\nexport default () => <style>{css}</style>;';
+    const resolvedCssVars = { "--accent": "blue" };
+    const payload = buildDesignHandoffPayload({
+      design: { id: "design", title: "Card" },
+      files: [{ ...file, content: source }],
+      resolvedCssVars,
+    });
+
+    expect(payload.files[0]?.content).toBe(source);
+    expect(payload.appliedDesignTokens).toEqual(resolvedCssVars);
+    expect(buildDesignHandoffMarkdown(payload)).toContain("--accent: blue;");
+  });
+
   it("leaves files untouched when no resolved tokens are passed", () => {
     const payload = buildDesignHandoffPayload({
       design: { id: "d", title: "Plain", projectType: "prototype" },
