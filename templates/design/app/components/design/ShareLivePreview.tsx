@@ -34,8 +34,6 @@ export function ShareLivePreview({
   const [error, setError] = useState<string>();
   const [enableCollaboration, setEnableCollaboration] = useState(false);
   const mutation = useActionMutation("update-visual-edit-preview");
-  // Each open starts from the saved mapping, so a dismissed draft or a URL
-  // another editor saved since is never written back by a later Save.
   function handleOpenChange(next: boolean) {
     if (next) {
       setUrl(tunnelUrl ?? "");

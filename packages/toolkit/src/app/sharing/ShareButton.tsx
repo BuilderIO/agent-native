@@ -286,7 +286,6 @@ type OrgMemberSearch = ShareButtonOrgMemberSearch;
 type Share = ShareButtonShare;
 
 const STAGED_EMAIL = /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/;
-// Mirrors the server's `isEmailPrincipalId`; anything else is refused there.
 const USER_SHARE_PRINCIPAL = /^[^\s@]+@[^\s@]+$/;
 const BUTTON_BASE =
   "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0";
