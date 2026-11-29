@@ -15003,11 +15003,16 @@ const Screen = memo(function Screen({
         !bootDeferred &&
         (screen.breakpointWidths?.length ?? 0) > 0));
   const fitBodyToFrame = metadata.heightMode !== "hug";
-  const srcdocWithHitTest = useMemo(() => {
-    if (!staticSrcdocNeeded) return "";
-    // One injection for all three bridges: each separate one rescans the whole
-    // screen for its closing body tag.
-    return injectSessionReplayIframeBootstrap(
+  const hasBreakpoints = Boolean(screen.breakpointWidths?.length);
+  const staticPreviewSandbox = getDesignCanvasIframeSandbox({
+    externalPreview: Boolean(previewUrl),
+    readOnly: true,
+    previewUrl,
+    parentOrigin: browserOrigin ?? undefined,
+  });
+  const preview = useMemo(() => {
+    if (!staticSrcdocNeeded) return null;
+    const bridgedHtml = injectSessionReplayIframeBootstrap(
       injectDocumentMarkup(
         getEmbeddedFrameDocumentContent({
           content: withLocalRuntimes(screen.content),
@@ -15018,51 +15023,48 @@ const Screen = memo(function Screen({
           contentSizeReportBridge(metadata.heightMode),
       ),
     );
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fitBodyToFrame, metadata.heightMode, screen.content, staticSrcdocNeeded]);
-  const privateScreenshotPreview = useMemo(
-    () =>
-      preparePrivateReplayScreenshotPreviewDocument(srcdocWithHitTest, {
+    const screenshot = preparePrivateReplayScreenshotPreviewDocument(
+      bridgedHtml,
+      {
         designId,
+      },
+    );
+    return {
+      native: prepareNativePreviewSurface({
+        html: screenshot.html,
+        sandbox: staticPreviewSandbox,
+        profile: "overview",
+        approvedHashes: approvedDefinitionHashes,
+        baseHref: browserOrigin ? window.location.href : undefined,
       }),
-    [designId, srcdocWithHitTest],
-  );
-  const staticPreviewSandbox = getDesignCanvasIframeSandbox({
-    externalPreview: Boolean(previewUrl),
-    readOnly: true,
-    previewUrl,
-    parentOrigin: browserOrigin ?? undefined,
-  });
-  const nativePreview = useMemo(
-    () =>
-      staticSrcdocNeeded && !previewUrl
-        ? prepareNativePreviewSurface({
-            html: privateScreenshotPreview.html,
-            sandbox: staticPreviewSandbox,
-            profile: "overview",
-            approvedHashes: approvedDefinitionHashes,
-            baseHref: browserOrigin ? window.location.href : undefined,
-          })
-        : null,
-    [
-      approvedDefinitionHashes,
-      browserOrigin,
-      privateScreenshotPreview.html,
-      previewUrl,
-      staticPreviewSandbox,
-      staticSrcdocNeeded,
-    ],
-  );
+      screenshotPaths: screenshot.screenshotPaths,
+      nonce: screenshot.nonce,
+      breakpointHtml: hasBreakpoints ? bridgedHtml : "",
+    };
+  }, [
+    approvedDefinitionHashes,
+    browserOrigin,
+    designId,
+    fitBodyToFrame,
+    hasBreakpoints,
+    metadata.heightMode,
+    screen.content,
+    staticPreviewSandbox,
+    staticSrcdocNeeded,
+  ]);
+  const nativePreview = preview?.native ?? null;
   const setStaticPreviewFrameRef = useNativePreviewSurfaceRef(nativePreview);
   useEffect(() => {
     if (!showStaticPreview || previewUrl) return;
     return () => onStaticPreviewGone?.(screen.id);
   }, [
+    metadata.heightMode,
     onStaticPreviewGone,
     previewUrl,
+    screen.content,
     screen.id,
     showStaticPreview,
-    srcdocWithHitTest,
+    staticSrcdocNeeded,
   ]);
 
   const deferredSnapshot =
@@ -15440,11 +15442,7 @@ const Screen = memo(function Screen({
               data-screen-iframe-id={screen.id}
               data-screen-static-preview={previewUrl ? undefined : ""}
               src={previewUrl}
-              srcDoc={
-                previewUrl
-                  ? undefined
-                  : (nativePreview?.html ?? privateScreenshotPreview.html)
-              }
+              srcDoc={previewUrl ? undefined : (nativePreview?.html ?? "")}
               sandbox={staticPreviewSandbox}
               onLoad={
                 previewUrl
@@ -15453,8 +15451,8 @@ const Screen = memo(function Screen({
                       syncNativeShaderApprovals(event.currentTarget);
                       onStaticPreviewLoad?.(
                         event.currentTarget,
-                        privateScreenshotPreview.screenshotPaths,
-                        privateScreenshotPreview.nonce,
+                        preview?.screenshotPaths,
+                        preview?.nonce,
                       );
                     }
               }
@@ -15573,7 +15571,7 @@ const Screen = memo(function Screen({
           primaryScale={previewViewport.scale}
           naturalAspect={metadata.height / Math.max(1, metadata.width)}
           previewUrl={previewUrl}
-          srcdocWithHitTest={srcdocWithHitTest}
+          srcdocWithHitTest={preview?.breakpointHtml ?? ""}
           metadata={metadata}
           screenRootComputedStylesById={screenRootComputedStylesById}
           designId={designId}
