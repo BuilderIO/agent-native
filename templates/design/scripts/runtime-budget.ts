@@ -997,6 +997,13 @@ async function runSession() {
     });
     await page.keyboard.press("Escape");
     await step("finalZoom", () => zoomTo(8));
+    if (process.env.QA_RELEASE_ARM === "candidate") {
+      await page.evaluate(() => {
+        const editor = window as Window & { __qaReleaseInactive: (stage: string) => void };
+        editor.__qaReleaseInactive("keep-one");
+        editor.__qaReleaseInactive("parse-only");
+      });
+    }
     const memory = await readRendererMemory();
     await markPhase(iteration+1,"navigation");
     heapSeries.push(memory);

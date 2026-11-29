@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   e2e:
-    name: Equal-length edit comparison - ${{ matrix.profile }}
+    name: Between-round cache release - ${{ matrix.profile }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -53,8 +53,7 @@ jobs:
       - name: Apply repeated class data reuse
         run: git apply .github/qa-evidence/design-class-records/candidate.patch
 
-      - name: Reuse unshifted layers in candidate
-        if: matrix.profile == 'candidate'
+      - name: Reuse unshifted layers in both arms
         run: git apply .github/qa-evidence/design-equal-length-reuse/candidate.patch
 
       - name: Free disk for the design build and browser
