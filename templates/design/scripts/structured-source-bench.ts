@@ -18,6 +18,8 @@ assert(
     ),
   "Pass two independent local Design origins attached to the same disposable database.",
 );
+const [first, second] = origins;
+assert(first && second);
 const credentials = {
   email: randomUUID() + "@example.test",
   password: randomUUID(),
@@ -43,11 +45,13 @@ async function session(origin: string, register = false) {
 }
 const path = (name: string) => "/_agent-native/actions/" + name;
 const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM_PATH,
+  ...(process.env.CHROMIUM_PATH
+    ? { executablePath: process.env.CHROMIUM_PATH }
+    : {}),
 });
-const a = await session(origins[0]!, true);
-const b = await session(origins[1]!);
-const reader = await session(origins[1]!);
+const a = await session(first, true);
+const b = await session(second);
+const reader = await session(second);
 const design = await a.post(path("create-design"), {
   data: { title: "Structured HTML benchmark", projectType: "prototype" },
 });
@@ -138,11 +142,11 @@ try {
   const start = await read({ nodeId: "dest", depth: "1" });
   assert.equal(start.node.children[0].id, nodeId);
   const browserContext = await browser.newContext({
-    storageState: await (await session(origins[0]!)).storageState(),
+    storageState: await (await session(first)).storageState(),
     viewport: { width: 1024, height: 768 },
   });
   const page = await browserContext.newPage();
-  await page.goto(origins[0] + "/present/" + designId);
+  await page.goto(first + "/present/" + designId);
   const renderedMove = page
     .frameLocator("iframe[data-design-preview-iframe]")
     .locator(
@@ -181,7 +185,9 @@ try {
         response.ok(),
         "disjoint trial " + trial + " " + (await response.text()),
       );
-    const inserted = await responses[trial % 2]!.json();
+    const insertion = responses.at(trial % 2);
+    assert(insertion);
+    const inserted = await insertion.json();
     const added =
       '<p data-agent-native-node-id="' +
       inserted.nodeId +
@@ -213,7 +219,7 @@ try {
     write(b, snapshot.versionHash, { ...style, value: "blue" }),
   ]);
   assert.deepEqual(race.map((r) => r.status()).sort(), [200, 409]);
-  const winner = race[0]!.ok() ? "green" : "blue";
+  const winner = race[0].ok() ? "green" : "blue";
   expected = (await read()).content;
   assert.equal((await read({ nodeId: "row-0" })).node.style.color, winner);
   const missing = await write(a, snapshot.versionHash, {
@@ -222,7 +228,8 @@ try {
   });
   assert.equal(missing.status(), 409);
   const beforeRemove = await read();
-  const parent = expected.match(/<section [^>]*>[\s\S]*?<\/section>/)![0];
+  const parent = expected.match(/<section [^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert(parent);
   assert(
     (
       await write(a, beforeRemove.versionHash, {
@@ -256,7 +263,7 @@ try {
       lockedAncestor: blocked.status(),
     }),
   );
-  const fresh = await session(origins[0]!);
+  const fresh = await session(first);
   const beforeDisconnect = await read();
   const cookies = (await fresh.storageState()).cookies
     .map((cookie) => cookie.name + "=" + cookie.value)
@@ -264,11 +271,11 @@ try {
   // Simulate a client losing its receipt body after the server has acknowledged the write.
   await new Promise<void>((resolve, reject) => {
     const client = httpRequest(
-      origins[0] + path("apply-source-edit"),
+      first + path("apply-source-edit"),
       {
         method: "POST",
         headers: {
-          Origin: origins[0]!,
+          Origin: first,
           Cookie: cookies,
           "Content-Type": "application/json",
           "X-Agent-Native-CSRF": "1",
@@ -347,7 +354,7 @@ try {
       );
       assert(result.ok(), await result.text());
       const mutationMs = performance.now() - started;
-      await page.goto(origins[0] + "/present/" + designId, {
+      await page.goto(first + "/present/" + designId, {
         waitUntil: "domcontentloaded",
       });
       const frame = page.frameLocator("iframe[data-design-preview-iframe]");
@@ -433,7 +440,7 @@ try {
       })
     ).ok(),
   );
-  await page.goto(origins[0] + "/present/" + smallId, {
+  await page.goto(first + "/present/" + smallId, {
     waitUntil: "domcontentloaded",
   });
   const frame = page.frameLocator("iframe[data-design-preview-iframe]");
@@ -470,6 +477,9 @@ try {
         .filter((m) => m.mode === mode)
         .map((m) => m[metric])
         .sort((a, b) => a - b);
+      const low = values.at(4),
+        high = values.at(5);
+      assert(low !== undefined && high !== undefined && values.length === 10);
       console.log(
         JSON.stringify({
           phase: "summary",
@@ -477,7 +487,7 @@ try {
           metric,
           n: values.length,
           min: values[0],
-          median: (values[4]! + values[5]!) / 2,
+          median: (low + high) / 2,
           max: values[9],
         }),
       );

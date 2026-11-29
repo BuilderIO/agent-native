@@ -91,7 +91,7 @@ export default defineAction({
         writeInlineSourceFile({
           designId,
           file,
-          expectedVersionHash: rebaseDisjoint ? undefined : expectedVersionHash,
+          ...(rebaseDisjoint ? {} : { expectedVersionHash }),
           content: (current) => {
             before = current;
             return compileStructuredEdit(current, edit, nodeId);

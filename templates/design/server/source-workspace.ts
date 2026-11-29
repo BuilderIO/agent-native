@@ -590,7 +590,7 @@ async function writeInlineSourceFileContent(
   return withPreparedSourceFileMutation(req.file.id, "agent", async (lease) =>
     withDesignSourceMutationTransaction(req.designId, async (tx) => {
       const access = await assertAccess("design", req.designId, "editor");
-      const [currentFile] = await tx
+      const stored = await tx
         .select({
           id: schema.designFiles.id,
           designId: schema.designFiles.designId,
@@ -607,6 +607,7 @@ async function writeInlineSourceFileContent(
         .from(schema.designFiles)
         .where(eq(schema.designFiles.id, req.file.id))
         .limit(1);
+      const currentFile = stored.at(0);
       if (!currentFile || currentFile.designId !== req.designId) {
         throw new Error("Source file not found.");
       }

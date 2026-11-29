@@ -43,8 +43,10 @@ export class StructuredSourceConflict extends Error {
   readonly errorCode = "structured_source_conflict";
 }
 
-const stable = (node: CodeLayerNode) =>
-  node.dataAttributes["data-agent-native-node-id"];
+function stable(node: CodeLayerNode) {
+  const attributes: Partial<Record<string, string>> = node.dataAttributes;
+  return attributes["data-agent-native-node-id"] ?? null;
+}
 const reject = (message: string): never => {
   throw new StructuredSourceConflict(message);
 };
@@ -59,9 +61,9 @@ function sourceIndex(html: string) {
   const byProjection = new Map(nodes.map((node) => [node.id, node]));
   const resolve = (id: string) => {
     const matches = nodes.filter((node) => stable(node) === id);
-    if (matches.length !== 1)
+    const node = matches.pop();
+    if (!node || matches.length > 0)
       return reject("The persistent node ID is missing or ambiguous.");
-    const node = matches[0]!;
     const span = node.source;
     if (
       !span ||
@@ -83,12 +85,13 @@ function sourceIndex(html: string) {
   const assertEditable = (node: CodeLayerNode) => {
     let at: CodeLayerNode | undefined = node;
     while (at) {
+      const attributes = at.attributes;
       if (
         at.dataAttributes["data-agent-native-locked"] === "true" ||
         at.componentInstance ||
         ["svg", "template", "script", "style", "textarea"].includes(at.tag) ||
         ["x-for", "x-if", "x-html", "x-text", "contenteditable"].some((key) =>
-          Object.hasOwn(at!.attributes, key),
+          Object.prototype.hasOwnProperty.call(attributes, key),
         )
       )
         return reject("A locked or runtime-owned layer prevents this edit.");
@@ -115,15 +118,18 @@ export function readStructuredNode(
         ? null
         : html.slice(source.openEnd, source.closeStart);
     return {
-      id: stable(node) ?? null,
+      id: stable(node),
       tag: node.tag,
       sourceText: inner !== null && !inner.includes("<") ? inner : null,
       style: node.style,
       childCount: node.children.length,
       children: remaining
-        ? node.children.map((id) =>
-            describe(index.byProjection.get(id)!, remaining - 1),
-          )
+        ? node.children.map((id) => {
+            const child = index.byProjection.get(id);
+            if (!child)
+              return reject("The projection is missing a child node.");
+            return describe(child, remaining - 1);
+          })
         : [],
     };
   }
