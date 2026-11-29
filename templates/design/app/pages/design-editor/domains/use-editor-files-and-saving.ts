@@ -821,6 +821,7 @@ export function useEditorFilesAndSaving({
 
   const flushPendingFileContentSavesForBackground = useCallback(async () => {
     if (!canEditDesignRef.current) return;
+    for (const p of Object.values({...latestFileSaveForUnloadRef.current,...pendingFileSavesRef.current})) (window as any).__saveTrace?.("background-flush",p.id,p.operationRevision);
     const flushed = flushFileContentSavesOnBackground(
       pendingFileSavesRef.current,
       latestFileSaveForUnloadRef.current,
@@ -873,6 +874,7 @@ export function useEditorFilesAndSaving({
     window.addEventListener("pagehide", handlePageHide);
     return () => {
       window.removeEventListener("pagehide", handlePageHide);
+      for (const p of Object.values(pendingFileSavesRef.current)) (window as any).__saveTrace?.("cleanup-flush",p.id,p.operationRevision);
       flushPendingFileContentSavesOnCleanup(
         pendingFileSavesRef.current,
         Object.values(fileSaveTimersRef.current),

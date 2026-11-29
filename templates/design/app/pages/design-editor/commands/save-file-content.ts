@@ -300,6 +300,7 @@ export function runFileContentSaveKeepalive(
   if (!durableEntry || !keepaliveEntry) return;
   const journalPromise =
     outboxJournalPromise ?? journalOutboxEntry(durableEntry);
+  (window as any).__saveTrace?.("explicit-keepalive",pending.id,pending.operationRevision);
   const attempt = sendKeepalive(keepaliveEntry.payload);
   if (!attempt.accepted) {
     void journalPromise.catch(() => {});
@@ -382,6 +383,7 @@ export function runSaveFileContent(
   outboxJournalPromise?: Promise<boolean>,
   onPersistedContent?: (acceptedContent: string) => void,
 ): Promise<FileContentSaveCompletion> {
+  (window as any).__saveTrace?.("normal-save-start",pending.id,pending.operationRevision);
   if (!canEditDesignRef.current) {
     recordCanvasOutcome("save", "skipped", "no_edit_rights", { designId });
     return Promise.resolve("failed");
@@ -486,6 +488,7 @@ export function runSaveFileContent(
           ? knownBaseContent(pending)
           : undefined;
       rememberSaveContent(pending.id, pending.content);
+      (window as any).__saveTrace?.("normal-send",pending.id,pending.operationRevision);
       const request = {
         id: pending.id,
         expectedActorEmail: pending.saveScope?.actorEmail,

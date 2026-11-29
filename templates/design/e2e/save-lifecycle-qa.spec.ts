@@ -14,9 +14,19 @@ async function setWidth(page:Page,input:any,n:number){await input.fill(String(n)
 test('persist bursts, flush unmount, switch file and send pagehide keepalive',async({page,app})=>{
  test.setTimeout(210_000); const key='save-lifecycle-'+randomUUID();
  await page.addInitScript(k=>{
-  (window as any).__docInstance=crypto.randomUUID();let duringPagehide=false;window.addEventListener("pagehide",()=>{duringPagehide=true;},{capture:true});const fetch=window.fetch;
+  const inst=crypto.randomUUID();(window as any).__docInstance=inst;let eventName="";
+  function mark(kind:string,file?:string,rev?:number,extra?:any){const a=JSON.parse(localStorage.getItem(k+"-all")??"[]");
+   a.push({inst,kind,file,rev,clock:Date.now(),event:(window.event as Event|undefined)?.type,visibility:document.visibilityState,lastLifecycle:eventName,...extra});localStorage.setItem(k+"-all",JSON.stringify(a));};
+  (window as any).__saveTrace=mark;
+  window.addEventListener("pagehide",()=>{eventName="pagehide";mark("pagehide");},{capture:true});
+  window.addEventListener("beforeunload",()=>{eventName="beforeunload";mark("beforeunload");},{capture:true});
+  document.addEventListener("visibilitychange",()=>{eventName="visibilitychange";mark("visibilitychange");},{capture:true});
+  const fetch=window.fetch;
   window.fetch=function(input,opts){if(opts?.keepalive&&String(input).includes('/actions/update-file')&&typeof opts.body==='string'){
-   const o=JSON.parse(opts.body),r=JSON.parse(localStorage.getItem(k)??'[]');r.push({duringPagehide,file:o.id,revision:o.operationRevision,expectedActor:typeof o.expectedActorEmail==='string',width:/width:\s*(\d+)px/.exec(o.content??'')?.[1]});localStorage.setItem(k,JSON.stringify(r));}return fetch.call(this,input,opts);};},key);
+    const o=JSON.parse(opts.body),w=/width:\s*(\d+)px/.exec(o.content??'')?.[1],r=JSON.parse(localStorage.getItem(k)??'[]');
+    const normalized=JSON.stringify(Object.entries(o).sort(([a],[b])=>a.localeCompare(b)));let hash=2166136261;for(const c of normalized)hash=Math.imul(hash^c.charCodeAt(0),16777619);
+    mark("fetch",o.id,o.operationRevision,{width:w,shape:Object.keys(o).join(","),bodyHash:(hash>>>0).toString(16)});r.push({duringPagehide:eventName==="pagehide"||eventName==="visibilitychange",file:o.id,revision:o.operationRevision,expectedActor:typeof o.expectedActorEmail==='string',width:w});localStorage.setItem(k,JSON.stringify(r));
+  }return fetch.call(this,input,opts);};},key);
  const a=await app.seed(html,{title:'History lifecycle A'}),fa=app.screenIds.get('index.html')!;const b=await app.seed(html,{title:'History lifecycle B'}),fb=app.screenIds.get('index.html')!;
  const saved=async d=>styleOf((await app.savedNodes(d)).get('history-box')).width;
  const writes:any[]=[];page.on('response',r=>{if(!r.url().includes('/actions/update-file')||r.request().method()!=='POST')return;const p=r.request().postDataJSON();writes.push({file:p.id,width:/width:\s*(\d+)px/.exec(p.content??'')?.[1],status:r.status(),expectedActor:typeof p.expectedActorEmail==='string'});});
@@ -30,5 +40,5 @@ test('persist bursts, flush unmount, switch file and send pagehide keepalive',as
  }
  const instance=await page.evaluate(()=>(window as any).__docInstance);await setWidth(page,input,137);const link=page.getByRole('link',{name:/what.s new/i});await link.click();await expect(page).toHaveURL(/settings\/whats-new/);const nextInstance=await page.evaluate(()=>(window as any).__docInstance);expect(nextInstance).toBe(instance);await expect.poll(()=>saved(a)).toBe('137px');console.log('UNMOUNT',await saved(a),'same document',instance===nextInstance);
  await page.goto(path(a,fa));input=await select(page,fa);await setWidth(page,input,144);await page.goto(path(b,fb));await expect.poll(()=>width(page)).toBe('120px');await expect.poll(()=>saved(a)).toBe('144px');await expect.poll(()=>saved(b)).toBe('120px');console.log('SWITCH',await saved(a),await saved(b));
- input=await select(page,fb);await setWidth(page,input,155);await page.reload();await expect.poll(()=>width(page)).toBe('155px');await expect.poll(()=>saved(b)).toBe('155px');const hides=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)??'[]'),key);console.log('PAGEHIDE',JSON.stringify(hides.filter(q=>q.duringPagehide)));expect(hides).toEqual(expect.arrayContaining([expect.objectContaining({file:fb,width:'155',expectedActor:true,duringPagehide:true})]));
+ input=await select(page,fb);await setWidth(page,input,155);await page.reload();await expect.poll(()=>width(page)).toBe('155px');await expect.poll(()=>saved(b)).toBe('155px');const hides=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)??'[]'),key);const trace=await page.evaluate(k=>JSON.parse(localStorage.getItem(k+"-all")??"[]"),key);const unloading=trace.filter(e=>e.lastLifecycle!=="");console.log("CALLTREE",JSON.stringify(unloading));console.log('PAGEHIDE',JSON.stringify(hides.filter(q=>q.duringPagehide)));expect(hides).toEqual(expect.arrayContaining([expect.objectContaining({file:fb,width:'155',expectedActor:true,duringPagehide:true})]));
 });
