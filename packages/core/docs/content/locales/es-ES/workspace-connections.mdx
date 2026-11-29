@@ -464,6 +464,17 @@ Utilice `allowedApps: []` solo cuando una conexión deba estar disponible para t
 
 El código de ejecución de la aplicación resuelve los valores de credenciales de `credentialRefs` concedido a través del almacén en el alcance de la solicitud activa. `source-credentials.ts` de Brain es la implementación de referencia actual: enumera las conexiones del espacio de trabajo para el proveedor, verifica `getWorkspaceConnectionAppAccess` para `appId: "brain"`, fusiona referencias de credenciales de nivel de conexión y de nivel de concesión, y lee el primer secreto de bóveda con alcance coincidente. Otras aplicaciones deberían seguir esa forma en lugar de buscar `process.env`.
 
+### Una cuenta de Google para Mail, Calendar y Drive
+
+Gmail, Google Calendar y Google Drive son proveedores de catálogo distintos que comparten una fila de tokens por cuenta de Google. Una conexión personal a cualquiera de ellos también solicita los demás en el mismo consentimiento (`suite`), y el callback registra una conexión por cada servicio cuyos permisos tenga el token, de modo que un solo inicio de sesión deja listos Mail y Calendar. El laboratorio **Connect Google once**, activado por defecto, lo hace para Gmail y Calendar sin cambiar el código que llama. Un servicio que el usuario rechaza queda en `needs_access`; la acción `list-google-accounts` informa el estado por servicio de cada cuenta y nunca devuelve tokens.
+
+```ts
+workspaceProviderOAuthUrl("gmail", {
+  appId: "mail",
+  suite: ["gmail", "google_calendar", "google_drive"],
+});
+```
+
 ## Notas de diseño {#design-notes}
 
 <details>

@@ -462,6 +462,17 @@ await upsertWorkspaceConnectionGrant({
 
 應用程式執行程式碼透過活動請求範圍中的保管庫解析來自授予的 `credentialRefs` 的憑證值。 Brain 的 `source-credentials.ts` 是目前的參考實現：它列出了提供者的工作區連線，檢查 `getWorkspaceConnectionAppAccess` 中的 `appId: "brain"`，合併連線層級和授予層級的憑證引用，並讀取第一個匹配的作用域保管庫機密。其他應用程式應遵循該形狀，而不是達到 `process.env`。
 
+### Mail、日曆和 Drive 共用一個 Google 帳號
+
+Gmail、Google 日曆與 Google Drive 是各自獨立的目錄提供者，但每個 Google 帳號共用一列權杖。對其中任何一個進行個人連結時，會在同一次授權中一併要求其他服務（`suite`），回呼會為權杖已持有權限範圍的每個服務記錄一筆連線，因此一次登入即可讓 Mail 與日曆就緒。預設開啟的 **Connect Google once** 實驗功能無需修改呼叫端即可對 Gmail 與日曆這麼做。使用者拒絕的服務會維持 `needs_access`；`list-google-accounts` 動作會回報每個帳號各服務的狀態，且絕不傳回權杖。
+
+```ts
+workspaceProviderOAuthUrl("gmail", {
+  appId: "mail",
+  suite: ["gmail", "google_calendar", "google_drive"],
+});
+```
+
 ## 設計筆記 {#design-notes}
 
 <details>

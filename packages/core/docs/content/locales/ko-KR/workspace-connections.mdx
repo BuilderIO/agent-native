@@ -464,6 +464,17 @@ await upsertWorkspaceConnectionGrant({
 
 앱 실행 코드는 활성 요청 범위의 자격 증명 모음을 통해 부여된 `credentialRefs`의 자격 증명 값을 확인합니다. Brain의 `source-credentials.ts`는 현재 참조 구현입니다. 공급자에 대한 작업 공간 연결을 나열하고, `getWorkspaceConnectionAppAccess`에서 `appId: "brain"`를 확인하고, 연결 수준 및 권한 부여 수준 자격 증명 참조를 병합하고, 일치하는 첫 번째 범위 지정 저장소 비밀을 읽습니다. 다른 앱은 `process.env`에 도달하는 대신 그 형태를 따라야 합니다.
 
+### Mail, 캘린더, Drive를 위한 하나의 Google 계정
+
+Gmail, Google 캘린더, Google Drive는 별도의 카탈로그 공급자이지만 Google 계정당 하나의 토큰 행을 공유합니다. 이 중 하나를 개인으로 연결하면 같은 동의 화면에서 나머지도 함께 요청하고(`suite`), 콜백은 토큰이 범위를 보유한 모든 서비스의 연결을 기록하므로 한 번의 로그인으로 Mail과 캘린더가 준비됩니다. 기본으로 켜져 있는 **Connect Google once** 랩은 호출 코드를 바꾸지 않고 Gmail과 캘린더에 대해 이를 수행합니다. 사용자가 거부한 서비스는 `needs_access`로 남으며, `list-google-accounts` 액션은 계정별 서비스 상태를 알려 주고 토큰은 반환하지 않습니다.
+
+```ts
+workspaceProviderOAuthUrl("gmail", {
+  appId: "mail",
+  suite: ["gmail", "google_calendar", "google_drive"],
+});
+```
+
 ## 디자인 노트 {#design-notes}
 
 <details>

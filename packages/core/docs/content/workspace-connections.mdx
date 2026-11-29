@@ -461,6 +461,17 @@ Use `allowedApps: []` only when a connection should be available to every app in
 
 App execution code resolves credential values from granted `credentialRefs` through the vault in the active request scope. Brain's `source-credentials.ts` is the current reference implementation: it lists workspace connections for the provider, checks `getWorkspaceConnectionAppAccess` for `appId: "brain"`, merges connection-level and grant-level credential refs, and reads the first matching scoped vault secret. Other apps should follow that shape instead of reaching for `process.env`.
 
+### One Google account for Mail, Calendar, and Drive
+
+Gmail, Google Calendar, and Google Drive are separate catalog providers that share one token row per Google account. A personal connect for any of them also asks for the others in the same consent (`suite`), and the callback records a connection for every service whose scopes the token holds, so one sign-in makes Mail and Calendar ready. The **Connect Google once** lab, on by default, does this for Gmail and Calendar without any call-site change. A service the user declines stays `needs_access`; the `list-google-accounts` action reports each account's per-service state and never returns tokens.
+
+```ts
+workspaceProviderOAuthUrl("gmail", {
+  appId: "mail",
+  suite: ["gmail", "google_calendar", "google_drive"],
+});
+```
+
 ## Design notes {#design-notes}
 
 <details>

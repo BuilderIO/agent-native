@@ -226,6 +226,11 @@ const CORE_SHARING_ACTIONS: Array<{ name: string; specifier: string }> = [
       "@agent-native/core/workspace-connections/actions/list-workspace-connection-scopes",
   },
   {
+    name: "list-google-accounts",
+    specifier:
+      "@agent-native/core/workspace-connections/actions/list-google-accounts",
+  },
+  {
     name: "upsert-workspace-user-group",
     specifier:
       "@agent-native/core/workspace-connections/actions/upsert-workspace-user-group",

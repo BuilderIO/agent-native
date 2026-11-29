@@ -4103,6 +4103,9 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.appGroup.connectToYourAgent": "エージェントに接続",
   "settingsShell.appGroup.connectToYourAgentDescription":
     "Claude、ChatGPT、Codex、Cursor、CLI エージェントからこのアプリを開いて操作するためのワンクリックプロンプトを表示します。",
+  "settingsShell.appGroup.googleSuiteConnect": "Googleを一度だけ接続",
+  "settingsShell.appGroup.googleSuiteConnectDescription":
+    "GmailまたはカレンダーをつなぐとMailとカレンダーの両方の権限をまとめて確認するため、同じGoogleアカウントで再ログインなしに両方を使えます。",
   "connectAgent.pillLabel": "エージェントに接続",
   "connectAgent.copiedLabel": "プロンプトをコピーしました",
   "connectAgent.copyFailed": "プロンプトをコピーできませんでした",

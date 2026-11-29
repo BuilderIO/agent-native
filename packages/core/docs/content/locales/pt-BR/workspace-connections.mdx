@@ -464,6 +464,17 @@ Use `allowedApps: []` somente quando uma conexão estiver disponível para todos
 
 O código de execução do aplicativo resolve os valores de credenciais do `credentialRefs` concedido por meio do cofre no escopo da solicitação ativa. O `source-credentials.ts` do Brain é a implementação de referência atual: ele lista as conexões do espaço de trabalho para o provedor, verifica `getWorkspaceConnectionAppAccess` para `appId: "brain"`, mescla referências de credenciais em nível de conexão e nível de concessão e lê o primeiro segredo de cofre com escopo correspondente. Outros aplicativos deveriam seguir esse formato em vez de alcançar `process.env`.
 
+### Uma conta Google para Mail, Agenda e Drive
+
+Gmail, Google Agenda e Google Drive são provedores de catálogo separados que compartilham uma linha de token por conta Google. Uma conexão pessoal com qualquer um deles também pede os outros no mesmo consentimento (`suite`), e o callback registra uma conexão para cada serviço cujos escopos o token possui, então um único login deixa Mail e Agenda prontos. O lab **Connect Google once**, ativado por padrão, faz isso para Gmail e Agenda sem alterar quem chama. Um serviço recusado pelo usuário permanece `needs_access`; a ação `list-google-accounts` informa o estado por serviço de cada conta e nunca retorna tokens.
+
+```ts
+workspaceProviderOAuthUrl("gmail", {
+  appId: "mail",
+  suite: ["gmail", "google_calendar", "google_drive"],
+});
+```
+
 ## Notas de projeto {#design-notes}
 
 <details>

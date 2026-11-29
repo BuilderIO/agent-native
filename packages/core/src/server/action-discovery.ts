@@ -431,6 +431,7 @@ export const ALWAYS_ON_CORE_ACTIONS: ReadonlySet<string> = new Set([
   "list-mcp-client-connections",
   // Any app calling a provider API needs to see which scopes its connection holds.
   "list-workspace-connection-scopes",
+  "list-google-accounts",
   "get-agentkit-capabilities",
   "get-hosted-harness-config",
   "set-hosted-harness-enabled",
@@ -594,6 +595,10 @@ export function coreActionLoaderEntries(): Array<[string, () => Promise<any>]> {
       "list-workspace-connection-scopes",
       () =>
         import("../workspace-connections/actions/list-workspace-connection-scopes.js"),
+    ],
+    [
+      "list-google-accounts",
+      () => import("../workspace-connections/actions/list-google-accounts.js"),
     ],
     [
       "upsert-workspace-user-group",

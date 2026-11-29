@@ -464,6 +464,17 @@ Verwenden Sie `allowedApps: []` nur, wenn eine Verbindung für jede App im gleic
 
 App-Ausführungscode löst Anmeldeinformationswerte aus gewährten `credentialRefs` über den Tresor im aktiven Anforderungsbereich auf. Brains `source-credentials.ts` ist die aktuelle Referenzimplementierung: Es listet Workspace-Verbindungen für den Anbieter auf, überprüft `getWorkspaceConnectionAppAccess` auf `appId: "brain"`, führt Referenzen für Anmeldeinformationen auf Verbindungs- und Gewährungsebene zusammen und liest das erste passende, bereichsbezogene Tresorgeheimnis. Andere Apps sollten dieser Form folgen, anstatt nach `process.env` zu greifen.
 
+### Ein Google-Konto für Mail, Kalender und Drive
+
+Gmail, Google Kalender und Google Drive sind getrennte Katalog-Provider, die sich pro Google-Konto eine Token-Zeile teilen. Eine persönliche Verbindung zu einem davon fragt im selben Consent auch die anderen an (`suite`), und der Callback legt für jeden Dienst, dessen Scopes das Token enthält, eine Verbindung an – eine Anmeldung macht Mail und Kalender bereit. Das standardmäßig aktive Lab **Connect Google once** tut das für Gmail und Kalender ohne Änderung am Aufrufer. Ein vom Nutzer abgelehnter Dienst bleibt `needs_access`; die Aktion `list-google-accounts` meldet den Status je Dienst und Konto und gibt nie Tokens zurück.
+
+```ts
+workspaceProviderOAuthUrl("gmail", {
+  appId: "mail",
+  suite: ["gmail", "google_calendar", "google_drive"],
+});
+```
+
 ## Designhinweise {#design-notes}
 
 <details>

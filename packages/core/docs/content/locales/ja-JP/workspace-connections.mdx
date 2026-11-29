@@ -464,6 +464,17 @@ await upsertWorkspaceConnectionGrant({
 
 アプリ実行コードは、アクティブなリクエスト スコープ内のボールトを介して、付与された `credentialRefs` から資格情報の値を解決します。 Brain の `source-credentials.ts` は現在のリファレンス実装です。プロバイダーのワークスペース接続をリストし、`getWorkspaceConnectionAppAccess` で `appId: "brain"` をチェックし、接続レベルと許可レベルの資格情報参照をマージし、最初に一致するスコープ指定されたボールト シークレットを読み取ります。他のアプリは、`process.env` に到達するのではなく、その形状に従う必要があります。
 
+### Mail・カレンダー・Drive で 1 つの Google アカウント
+
+Gmail、Google カレンダー、Google Drive は別々のカタログ プロバイダーですが、Google アカウントごとに 1 つのトークン行を共有します。いずれかを個人で接続すると、同じ同意画面で他のサービスも要求され (`suite`)、コールバックはトークンがスコープを保持するすべてのサービスの接続を記録するため、1 回のサインインで Mail とカレンダーが使えるようになります。既定で有効な **Connect Google once** ラボは、呼び出し側を変更せずに Gmail とカレンダーに対してこれを行います。ユーザーが拒否したサービスは `needs_access` のままです。`list-google-accounts` アクションは各アカウントのサービスごとの状態を返し、トークンは返しません。
+
+```ts
+workspaceProviderOAuthUrl("gmail", {
+  appId: "mail",
+  suite: ["gmail", "google_calendar", "google_drive"],
+});
+```
+
 ## デザインノート {#design-notes}
 
 <details>
