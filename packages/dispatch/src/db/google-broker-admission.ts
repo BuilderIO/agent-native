@@ -84,8 +84,6 @@ export function createGoogleBrokerAdmission(getDb: () => DbExec) {
       const db = getDb();
       if (!db.transaction)
         throw new Error("Google broker requires database transactions");
-      // A revoke that wins during credential resolution must prevent the fetch.
-      // Once the fetch starts, hold the same row lock until it completes.
       return db.transaction(async (tx) => {
         const { rows } = await tx.execute({
           sql: `SELECT handle_hash FROM dispatch_google_broker_grants
