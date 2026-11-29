@@ -30,9 +30,6 @@ export function parseShard(value: string): { current: number; total: number } {
   return { current, total };
 }
 
-// Playwright's --shard hands each shard a contiguous slice of the run order, so
-// one slow spec file lands whole on one runner and sets the matrix wall clock.
-// Dealing tests round-robin spreads every file across the matrix instead.
 export function listedTestDescriptions(report: ListReport): string[] {
   if (report.errors?.length) {
     throw new ShardPlanError(

@@ -1531,7 +1531,6 @@ function isEligibleDesignCanvasE2eSpecPath(
   );
 }
 
-// Runner inputs that no spec imports; a change here alters every diagnostic shard.
 const DESIGN_CANVAS_E2E_RUNNER_FILES = new Set([
   "scripts/playwright-interleaved-shard.ts",
 ]);
