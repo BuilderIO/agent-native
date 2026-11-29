@@ -2,6 +2,7 @@ import { rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
+import { ActionContractError } from "@agent-native/core";
 import { runWithRequestContext } from "@agent-native/core/server";
 import { and, eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
@@ -18,6 +19,9 @@ const hooks: {
   failAttach?: boolean | undefined;
   formRowReads?: Array<(() => Promise<void>) | null> | undefined;
   editResult?: unknown;
+  editErrors?: Error[] | undefined;
+  beforeQuestionsLoad?: (() => Promise<void>) | undefined;
+  afterCollectionLock?: ((tx: unknown) => Promise<void>) | undefined;
 } = {};
 
 vi.mock("./_content-form-questions.js", async (importOriginal) => {
@@ -31,6 +35,32 @@ vi.mock("./_content-form-questions.js", async (importOriginal) => {
       const before = hooks.formRowReads?.shift();
       if (before) await before();
       return actual.readContentFormRow(...args);
+    },
+    loadContentFormQuestions: async (
+      ...args: Parameters<typeof actual.loadContentFormQuestions>
+    ) => {
+      const before = hooks.beforeQuestionsLoad;
+      hooks.beforeQuestionsLoad = undefined;
+      if (before) await before();
+      return actual.loadContentFormQuestions(...args);
+    },
+  };
+});
+
+vi.mock("./_content-database-mutation-lock.js", async (importOriginal) => {
+  const actual =
+    await importOriginal<
+      typeof import("./_content-database-mutation-lock.js")
+    >();
+  return {
+    ...actual,
+    lockContentDatabaseMutation: async (
+      ...args: Parameters<typeof actual.lockContentDatabaseMutation>
+    ) => {
+      await actual.lockContentDatabaseMutation(...args);
+      const after = hooks.afterCollectionLock;
+      hooks.afterCollectionLock = undefined;
+      if (after) await after(args[0]);
     },
   };
 });
@@ -60,6 +90,8 @@ vi.mock("./edit-document.js", async (importOriginal) => {
     default: {
       ...actual.default,
       run: async (...args: Parameters<typeof actual.default.run>) => {
+        const error = hooks.editErrors?.shift();
+        if (error) throw error;
         if (hooks.editResult !== undefined) return hooks.editResult;
         return actual.default.run(...args);
       },
@@ -81,6 +113,7 @@ const TEST_DB_PATH = join(
 const OWNER = "form-page-owner@example.com";
 const VIEWER = "form-page-viewer@example.com";
 const COLLECTION_VIEWER = "form-page-collection-viewer@example.com";
+const COLLECTION_EDITOR = "form-page-collection-editor@example.com";
 
 type Schema = typeof import("../server/db/schema.js");
 let getDb: typeof import("../server/db/index.js").getDb;
@@ -1592,5 +1625,457 @@ describe("the form's questions for answering it in the app", () => {
         { key: ids.armId, blockId: blocks[2]?.blockId, required: false },
       ],
     });
+  });
+});
+
+async function addFormView(ids: Seeded, viewId: string) {
+  const rows = await getDb()
+    .select({ viewConfigJson: schema.contentDatabases.viewConfigJson })
+    .from(schema.contentDatabases)
+    .where(eq(schema.contentDatabases.id, ids.databaseId));
+  const config = JSON.parse(rows.at(0)?.viewConfigJson ?? "{}");
+  config.views.push({ id: viewId, name: "Follow-up", type: "form" });
+  await getDb()
+    .update(schema.contentDatabases)
+    .set({ viewConfigJson: JSON.stringify(config) })
+    .where(eq(schema.contentDatabases.id, ids.databaseId));
+}
+
+async function appendToPage(documentId: string, text: string, key: string) {
+  const page = await pageOf(documentId);
+  await as(OWNER, () =>
+    editDocument.run(
+      {
+        id: documentId,
+        baseRevision: documentRevisionToken(page.bodyRevision, page.content),
+        idempotencyKey: key,
+        edits: [{ find: page.content, replace: `${page.content}\n${text}` }],
+      },
+      { caller: "tool", userEmail: OWNER },
+    ),
+  );
+}
+
+async function orphanKeyedPage(ids: Seeded, key: string) {
+  hooks.failAttach = true;
+  await expect(
+    as(OWNER, () =>
+      createPage.run({
+        databaseId: ids.databaseId,
+        viewId: ids.viewId,
+        idempotencyKey: key,
+      }),
+    ),
+  ).rejects.toThrow(/connection dropped/);
+  const [orphan] = await liveChildren(ids);
+  if (!orphan) throw new Error("The keyed page wasn't made.");
+  return orphan;
+}
+
+describe("a retried key whose page lost the race", () => {
+  it("keeps the page when another Form view uses it", async () => {
+    const ids = await seedStudy();
+    const orphan = await orphanKeyedPage(ids, "form-page-key-other-view");
+    await addFormView(ids, "followup");
+    await as(OWNER, () =>
+      configureForm(
+        {
+          databaseId: ids.databaseId,
+          viewId: "followup",
+          canvasDocumentId: orphan,
+        },
+        { caller: "tool", userEmail: OWNER },
+      ),
+    );
+    const attached = await makePage(ids);
+
+    const retried = await as(OWNER, () =>
+      createPage.run({
+        databaseId: ids.databaseId,
+        viewId: ids.viewId,
+        idempotencyKey: "form-page-key-other-view",
+      }),
+    );
+    expect(retried.documentId).toBe(attached.documentId);
+    expect((await pageOf(orphan)).trashedAt).toBeNull();
+  });
+
+  it("keeps the page once someone wrote on it", async () => {
+    const ids = await seedStudy();
+    const orphan = await orphanKeyedPage(ids, "form-page-key-edited");
+    await appendToPage(orphan, "Draft intro for the study", "orphan-intro");
+    const attached = await makePage(ids);
+
+    await as(OWNER, () =>
+      createPage.run({
+        databaseId: ids.databaseId,
+        viewId: ids.viewId,
+        idempotencyKey: "form-page-key-edited",
+      }),
+    );
+    const kept = await pageOf(orphan);
+    expect(kept.trashedAt).toBeNull();
+    expect(kept.content).toContain("Draft intro for the study");
+    expect((await pageOf(attached.documentId)).trashedAt).toBeNull();
+  });
+
+  it("still trashes the untouched page it made", async () => {
+    const ids = await seedStudy();
+    const orphan = await orphanKeyedPage(ids, "form-page-key-untouched");
+    const attached = await makePage(ids);
+
+    await as(OWNER, () =>
+      createPage.run({
+        databaseId: ids.databaseId,
+        viewId: ids.viewId,
+        idempotencyKey: "form-page-key-untouched",
+      }),
+    );
+    expect((await pageOf(orphan)).trashedAt).not.toBeNull();
+    expect(await liveChildren(ids)).toEqual([attached.documentId]);
+  });
+});
+
+describe("a stale header or board save", () => {
+  it("can't undo a form's rename with a description edit", async () => {
+    const ids = await seedStudy();
+    await makePage(ids);
+    await as(OWNER, () =>
+      updateQuestion.run({
+        databaseId: ids.databaseId,
+        viewId: ids.viewId,
+        propertyId: ids.emailId,
+        wording: "Your email",
+      }),
+    );
+    await expect(
+      as(OWNER, () =>
+        configureProperty.run({
+          id: ids.emailId,
+          documentId: ids.databaseDocumentId,
+          databaseId: ids.databaseId,
+          name: "Email",
+          description: "Where we send appointment reminders",
+          type: "email",
+          expectedName: "Email",
+          expectedType: "email",
+          expectedOptions: [],
+        }),
+      ),
+    ).rejects.toMatchObject({ errorCode: "PROPERTY_CHANGED" });
+    expect(await columnOf(ids.emailId)).toMatchObject({
+      name: "Your email",
+      description: "",
+    });
+  });
+
+  it("can't put back a board's choices after the form made the column text", async () => {
+    const ids = await seedStudy();
+    await makePage(ids);
+    const added = await as(OWNER, () =>
+      addQuestion.run({
+        databaseId: ids.databaseId,
+        viewId: ids.viewId,
+        wording: "Shift",
+        kind: "select",
+        choices: ["Day", "Night"],
+      }),
+    );
+    const read = parsePropertyOptions(
+      (await columnOf(added.column.id))?.optionsJson,
+    ).options;
+    await as(OWNER, () =>
+      updateQuestion.run({
+        databaseId: ids.databaseId,
+        viewId: ids.viewId,
+        propertyId: added.column.id,
+        kind: "text",
+      }),
+    );
+    await setValue(ids, added.column.id, "Rotating");
+
+    await expect(
+      as(OWNER, () =>
+        configureProperty.run({
+          id: added.column.id,
+          documentId: ids.databaseDocumentId,
+          databaseId: ids.databaseId,
+          name: "Shift",
+          type: "select",
+          visibility: "always_show",
+          options: {
+            options: [
+              ...(read ?? []),
+              { id: "opt_swing", name: "Swing", color: "gray" },
+            ],
+          },
+          expectedName: "Shift",
+          expectedType: "select",
+          expectedOptions: (read ?? []).map(({ id, name }) => ({ id, name })),
+        }),
+      ),
+    ).rejects.toMatchObject({ errorCode: "PROPERTY_CHANGED" });
+    expect((await columnOf(added.column.id))?.type).toBe("text");
+    const values = await getDb()
+      .select({ valueJson: schema.documentPropertyValues.valueJson })
+      .from(schema.documentPropertyValues)
+      .where(eq(schema.documentPropertyValues.propertyId, added.column.id));
+    expect(values.map((value) => value.valueJson)).toEqual([
+      JSON.stringify("Rotating"),
+    ]);
+  });
+});
+
+describe("which column a question asks", () => {
+  it("is its own propertyId, not one written in its help", async () => {
+    const ids = await seedStudy();
+    const made = await makePage(ids);
+    const page = await pageOf(made.documentId);
+    const arm = formPageQuestionBlocks(page.content).find(
+      (block) => block.propertyId === ids.armId,
+    );
+    if (!arm) throw new Error("The page doesn't ask for the study arm.");
+    const handWritten = `<FormQuestion id="${arm.blockId}" help='Pick one, or type propertyId="${ids.notesId}" to ask the coordinator' propertyId="${ids.armId}" required={false} />`;
+    await as(OWNER, () =>
+      editDocument.run(
+        {
+          id: made.documentId,
+          baseRevision: documentRevisionToken(page.bodyRevision, page.content),
+          idempotencyKey: "hand-written-arm-question",
+          edits: [{ find: arm.raw, replace: handWritten }],
+        },
+        { caller: "tool", userEmail: OWNER },
+      ),
+    );
+
+    await expect(
+      as(OWNER, () =>
+        updateQuestion.run({
+          databaseId: ids.databaseId,
+          viewId: ids.viewId,
+          propertyId: ids.notesId,
+          wording: "Renamed through help text",
+        }),
+      ),
+    ).rejects.toMatchObject({ errorCode: "question_not_on_page" });
+    expect((await columnOf(ids.notesId))?.name).toBe("Coordinator notes");
+    await as(OWNER, () =>
+      updateQuestion.run({
+        databaseId: ids.databaseId,
+        viewId: ids.viewId,
+        propertyId: ids.armId,
+        wording: "Light schedule",
+      }),
+    );
+    expect((await columnOf(ids.armId))?.name).toBe("Light schedule");
+  });
+
+  it("is checked again when the rename commits", async () => {
+    const ids = await seedStudy();
+    const made = await makePage(ids);
+    const page = await pageOf(made.documentId);
+    const email = formPageQuestionBlocks(page.content).find(
+      (block) => block.propertyId === ids.emailId,
+    );
+    if (!email) throw new Error("The page doesn't ask for the email.");
+    hooks.afterCollectionLock = async (tx) => {
+      await (tx as ReturnType<typeof getDb>)
+        .update(schema.documents)
+        .set({ content: page.content.replace(`\n${email.raw}`, "") })
+        .where(eq(schema.documents.id, made.documentId));
+    };
+    try {
+      await expect(
+        as(OWNER, () =>
+          updateQuestion.run({
+            databaseId: ids.databaseId,
+            viewId: ids.viewId,
+            propertyId: ids.emailId,
+            wording: "Contact email",
+          }),
+        ),
+      ).rejects.toMatchObject({ errorCode: "question_not_on_page" });
+    } finally {
+      hooks.afterCollectionLock = undefined;
+    }
+    expect((await columnOf(ids.emailId))?.name).toBe("Email");
+  });
+});
+
+describe("a question's settings that don't land", () => {
+  it("aren't reported as saved when the edit was displaced", async () => {
+    const ids = await seedStudy();
+    const made = await makePage(ids);
+    const before = (await pageOf(made.documentId)).content;
+    hooks.editResult = {
+      applied: 1,
+      total: 1,
+      receipt: { outcome: "displaced-preserved" },
+    };
+    try {
+      await expect(
+        as(OWNER, () =>
+          updateQuestion.run({
+            databaseId: ids.databaseId,
+            viewId: ids.viewId,
+            propertyId: ids.emailId,
+            required: false,
+          }),
+        ),
+      ).rejects.toMatchObject({ errorCode: "form_page_not_changed" });
+    } finally {
+      hooks.editResult = undefined;
+    }
+    expect((await pageOf(made.documentId)).content).toBe(before);
+  });
+
+  it("are tried again after the page moved past the read", async () => {
+    const ids = await seedStudy();
+    const made = await makePage(ids);
+    hooks.editErrors = [
+      new ActionContractError("The document changed after it was read.", {
+        errorCode: "STALE_BASE_REVISION",
+        statusCode: 409,
+      }),
+    ];
+    try {
+      await as(OWNER, () =>
+        updateQuestion.run({
+          databaseId: ids.databaseId,
+          viewId: ids.viewId,
+          propertyId: ids.emailId,
+          required: false,
+        }),
+      );
+    } finally {
+      hooks.editErrors = undefined;
+    }
+    const block = formPageQuestionBlocks(
+      (await pageOf(made.documentId)).content,
+    ).find((candidate) => candidate.propertyId === ids.emailId);
+    expect(block?.raw).toContain("required={false}");
+  });
+});
+
+describe("a new question retried with its key", () => {
+  it.each([true, false])(
+    "makes one column (placeOnPage %s)",
+    async (placeOnPage) => {
+      const ids = await seedStudy();
+      const made = await makePage(ids);
+      const input = {
+        databaseId: ids.databaseId,
+        viewId: ids.viewId,
+        wording: "How many naps a week?",
+        kind: "number" as const,
+        placeOnPage,
+        idempotencyKey: `nap-question-${placeOnPage}`,
+      };
+      const first = await as(OWNER, () => addQuestion.run(input));
+      const second = await as(OWNER, () => addQuestion.run(input));
+
+      expect(second.column.id).toBe(first.column.id);
+      expect(second.blockId).toBe(first.blockId);
+      const naps = (await columnsOf(ids)).filter(
+        (column) => column.name === "How many naps a week?",
+      );
+      expect(naps.map((column) => column.id)).toEqual([first.column.id]);
+      expect(
+        formPageQuestionBlocks((await pageOf(made.documentId)).content).filter(
+          (block) => block.propertyId === first.column.id,
+        ),
+      ).toHaveLength(placeOnPage ? 1 : 0);
+    },
+  );
+});
+
+describe("the form's questions with its page", () => {
+  it("come from the same read as the page body", async () => {
+    const ids = await seedStudy();
+    const made = await makePage(ids);
+    const page = await pageOf(made.documentId);
+    const email = formPageQuestionBlocks(page.content).find(
+      (block) => block.propertyId === ids.emailId,
+    );
+    if (!email) throw new Error("The page doesn't ask for the email.");
+    hooks.beforeQuestionsLoad = async () => {
+      await getDb()
+        .update(schema.documents)
+        .set({
+          content: page.content.replace(
+            email.raw,
+            formQuestionBlockRaw("form-question-replaced", {
+              propertyId: ids.emailId,
+              required: true,
+            }),
+          ),
+        })
+        .where(eq(schema.documents.id, made.documentId));
+    };
+    let read: Awaited<ReturnType<typeof getPage.run>>;
+    try {
+      read = await as(OWNER, () =>
+        getPage.run({ databaseId: ids.databaseId, viewId: ids.viewId }),
+      );
+    } finally {
+      hooks.beforeQuestionsLoad = undefined;
+    }
+    const body = read.form?.page?.content ?? "";
+    const fill = read.form?.fill;
+    if (fill?.status !== "ready") throw new Error("The form isn't ready.");
+    expect(fill.questions.map((question) => question.blockId)).toEqual(
+      formPageQuestionBlocks(body).map((block) => block.blockId),
+    );
+  });
+
+  it("can't be answered while two questions share a block id", async () => {
+    const ids = await seedStudy();
+    const made = await makePage(ids);
+    const page = await pageOf(made.documentId);
+    const email = formPageQuestionBlocks(page.content).find(
+      (block) => block.propertyId === ids.emailId,
+    );
+    if (!email) throw new Error("The page doesn't ask for the email.");
+    await appendToPage(
+      made.documentId,
+      formQuestionBlockRaw(email.blockId, {
+        propertyId: ids.notesId,
+        required: true,
+      }),
+      "same-block-id-question",
+    );
+    const read = await as(OWNER, () =>
+      getPage.run({ databaseId: ids.databaseId, viewId: ids.viewId }),
+    );
+    expect(read.form?.fill).toEqual({ status: "unavailable" });
+  });
+});
+
+describe("opening a form's page from its Form view", () => {
+  it("is offered only to someone the page is shared with", async () => {
+    const ids = await seedStudy();
+    await makePage(ids);
+    await getDb()
+      .insert(schema.documentShares)
+      .values({
+        id: `study_collection_editor_${ids.databaseId}`,
+        resourceId: ids.databaseDocumentId,
+        principalType: "user",
+        principalId: COLLECTION_EDITOR,
+        role: "editor",
+        createdBy: OWNER,
+        createdAt: new Date().toISOString(),
+      });
+    const editor = await as(COLLECTION_EDITOR, () =>
+      getPage.run({ databaseId: ids.databaseId, viewId: ids.viewId }),
+    );
+    expect(editor.form).toMatchObject({
+      canEdit: true,
+      page: { canOpen: false },
+    });
+    const owner = await as(OWNER, () =>
+      getPage.run({ databaseId: ids.databaseId, viewId: ids.viewId }),
+    );
+    expect(owner.form?.page?.canOpen).toBe(true);
   });
 });

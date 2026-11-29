@@ -414,6 +414,7 @@ export interface ConfigureDocumentPropertyRequest {
   type: DocumentPropertyType;
   expectedType?: DocumentPropertyType;
   expectedOptions?: Array<Pick<DocumentPropertyOption, "id" | "name">>;
+  expectedName?: string;
   description?: string;
   icon?: IconValue | null;
   visibility?: DocumentPropertyVisibility;

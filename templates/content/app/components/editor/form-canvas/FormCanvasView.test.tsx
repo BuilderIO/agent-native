@@ -16,6 +16,7 @@ const mocks = vi.hoisted(() => {
     loadEditor: () => loadEditor(),
     read: { current: undefined as unknown },
     submit: { mutateAsync: undefined as unknown },
+    formViewMounts: 0,
   };
 });
 
@@ -29,7 +30,17 @@ vi.mock("@agent-native/toolkit/app/blocks", () => ({
 vi.mock("./FormPageProvider", () => ({
   mergeFormCanvasColumns: () => new Map(),
 }));
-vi.mock("../database/FormView", () => ({ DatabaseFormView: () => null }));
+vi.mock("../database/FormView", async () => {
+  const { useEffect } = await import("react");
+  return {
+    DatabaseFormView: () => {
+      useEffect(() => {
+        mocks.formViewMounts += 1;
+      }, []);
+      return null;
+    },
+  };
+});
 vi.mock("@/blocks/contentBlockRegistry", () => ({
   contentBlockRegistry: {},
   createContentBlockRenderContext: vi.fn(() => ({})),
@@ -100,6 +111,7 @@ function formPage(
       title: "Intake",
       content: "Tell us how you slept.",
       revision: `body:1:${viewId}`,
+      canOpen: true,
     },
   };
 }
@@ -241,6 +253,33 @@ describe("the Form view of a form's page", () => {
     );
   });
 
+  it("offers Edit form only to an editor the page is shared with", async () => {
+    const form = formPage("a", [
+      { key: "email", blockId: "qa", required: true },
+    ]);
+    mocks.read.current = loaded(form);
+    await show("a");
+    expect(container.querySelector('a[href="/page/page-a"]')).not.toBeNull();
+    expect(container.textContent).not.toContain("formCanvas.pageNotShared");
+
+    mocks.read.current = loaded({
+      ...form,
+      page: form.page ? { ...form.page, canOpen: false } : null,
+    });
+    await show("a");
+    expect(container.querySelector('a[href="/page/page-a"]')).toBeNull();
+    expect(container.textContent).toContain("formCanvas.pageNotShared");
+  });
+
+  it("starts the older Form view afresh for each view without a page", async () => {
+    mocks.formViewMounts = 0;
+    mocks.read.current = loaded({ ...formPage("a", []), pageDocumentId: null });
+    await show("a");
+    mocks.read.current = loaded({ ...formPage("b", []), pageDocumentId: null });
+    await show("b");
+    expect(mocks.formViewMounts).toBe(2);
+  });
+
   it("says when the page's questions can't be read, and can't be sent", async () => {
     mocks.read.current = loaded({
       ...formPage("a", []),
@@ -301,5 +340,17 @@ describe("the Form view's answers", () => {
       }),
     ).toBeNull();
     expect(fillQuestionsByBlock({ status: "unavailable" })).toBeNull();
+  });
+
+  it("takes none when two questions share a block", () => {
+    expect(
+      fillQuestionsByBlock({
+        status: "ready",
+        questions: [
+          { key: "email", blockId: "q1", required: false },
+          { key: "nights", blockId: "q1", required: true },
+        ],
+      }),
+    ).toBeNull();
   });
 });

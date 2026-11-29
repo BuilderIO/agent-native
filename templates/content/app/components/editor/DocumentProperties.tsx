@@ -84,7 +84,6 @@ import {
   IconUserCircle,
   type Icon,
 } from "@tabler/icons-react";
-import { useQueryClient } from "@tanstack/react-query";
 import {
   useCallback,
   useEffect,
@@ -146,13 +145,9 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import {
-  invalidateContentQueries,
-  useContentActionMutation,
-} from "@/hooks/use-content-action-mutation";
+import { useContentActionMutation } from "@/hooks/use-content-action-mutation";
 import {
   contentDatabaseConstrainedQueryFilter,
-  contentDatabaseQueryFilter,
   useAddContentDatabaseSourceFieldProperty,
   useAddDatabaseItem,
   useContentDatabases,
@@ -166,10 +161,10 @@ import {
   useDeleteDocumentProperty,
   useDocumentProperties,
   useDuplicateDocumentProperty,
+  propertyReadPrecondition,
   useSetBuilderEntryStatus,
   useSetDocumentProperty,
 } from "@/hooks/use-document-properties";
-import { documentPropertiesQueryKey } from "@/hooks/use-documents";
 import {
   isStalePropertyRead,
   optionRemovalErrorMessage,
@@ -1786,7 +1781,6 @@ export function PropertyManagementPopover({
   const [optionsDraft, setOptionsDraft] = useState<DocumentPropertyOption[]>(
     property.definition.options.options ?? [],
   );
-  const queryClient = useQueryClient();
   const persistMetadataSnapshotRef = useRef<
     (
       metadata: PropertyMetadataSnapshot,
@@ -1876,32 +1870,13 @@ export function PropertyManagementPopover({
     }));
   }
 
-  persistMetadataSnapshotRef.current = async (metadata, base) => {
-    try {
-      return await configure.mutateAsync({
-        id: property.definition.id,
-        documentId,
-        ...metadata,
-        expectedType: base.type,
-        expectedOptions: (base.options.options ?? []).map(({ id, name }) => ({
-          id,
-          name,
-        })),
-      });
-    } catch (error) {
-      if (isStalePropertyRead(error)) {
-        reportWriteFailure(error, {
-          label: t("editor.properties.propertyChangedElsewhere"),
-        });
-        invalidateContentQueries(queryClient, [
-          contentDatabaseQueryFilter(databaseDocumentId),
-          contentDatabaseConstrainedQueryFilter(databaseDocumentId),
-          documentPropertiesQueryKey(documentId, databaseId),
-        ]);
-      }
-      throw error;
-    }
-  };
+  persistMetadataSnapshotRef.current = (metadata, base) =>
+    configure.mutateAsync({
+      id: property.definition.id,
+      documentId,
+      ...metadata,
+      ...propertyReadPrecondition(base),
+    });
 
   const optionDragSensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
@@ -4487,6 +4462,7 @@ function OptionValueEditor({
       name: property.definition.name,
       type: property.definition.type,
       options: { options: nextOptions },
+      ...propertyReadPrecondition(property.definition),
     });
     setOptionQuery("");
     if (property.definition.type === "multi_select") {

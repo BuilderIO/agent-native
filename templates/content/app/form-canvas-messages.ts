@@ -50,6 +50,8 @@ const en = {
   outsideForm: "A form question. It works on a form's page.",
   pageMissing:
     "This form's page is in the Trash. Restore it from Trash to keep answering it, or start a new page.",
+  pageNotShared:
+    "This form's page isn't shared with you, so you can't edit it.",
   placeholderHint: "Shown in the empty answer box",
   placeholderLabel: "Placeholder",
   removeChoice: "Remove {{name}}",
@@ -133,6 +135,8 @@ const translations: Record<
       "Una pregunta de formulario. Funciona en la página de un formulario.",
     pageMissing:
       "La página de este formulario está en la Papelera. Restáurala desde la Papelera para seguir respondiéndolo, o empieza una página nueva.",
+    pageNotShared:
+      "La página de este formulario no se ha compartido contigo, así que no puedes editarla.",
     placeholderHint: "Se muestra en el campo de respuesta vacío",
     placeholderLabel: "Texto de ejemplo",
     removeChoice: "Quitar {{name}}",
@@ -210,6 +214,8 @@ const translations: Record<
       "Une question de formulaire. Elle fonctionne sur la page d'un formulaire.",
     pageMissing:
       "La page de ce formulaire est dans la corbeille. Restaurez-la depuis la corbeille pour continuer à y répondre, ou commencez une nouvelle page.",
+    pageNotShared:
+      "La page de ce formulaire n'est pas partagée avec vous, vous ne pouvez donc pas la modifier.",
     placeholderHint: "Affiché dans le champ de réponse vide",
     placeholderLabel: "Texte indicatif",
     removeChoice: "Retirer {{name}}",
@@ -288,6 +294,8 @@ const translations: Record<
       "Eine Formularfrage. Sie funktioniert auf der Seite eines Formulars.",
     pageMissing:
       "Die Seite dieses Formulars liegt im Papierkorb. Stelle sie aus dem Papierkorb wieder her, um es weiter zu beantworten, oder beginne eine neue Seite.",
+    pageNotShared:
+      "Die Seite dieses Formulars ist nicht mit dir geteilt, daher kannst du sie nicht bearbeiten.",
     placeholderHint: "Wird im leeren Antwortfeld angezeigt",
     placeholderLabel: "Platzhalter",
     removeChoice: "{{name}} entfernen",
@@ -366,6 +374,8 @@ const translations: Record<
       "Uma pergunta de formulário. Ela funciona na página de um formulário.",
     pageMissing:
       "A página deste formulário está na Lixeira. Restaure-a da Lixeira para continuar respondendo, ou comece uma nova página.",
+    pageNotShared:
+      "A página deste formulário não foi compartilhada com você, então você não pode editá-la.",
     placeholderHint: "Aparece no campo de resposta vazio",
     placeholderLabel: "Texto de exemplo",
     removeChoice: "Remover {{name}}",
@@ -437,6 +447,7 @@ const translations: Record<
     outsideForm: "表单问题。它在表单页面上使用。",
     pageMissing:
       "这个表单的页面在回收站中。从回收站恢复它即可继续作答，或新建一个页面。",
+    pageNotShared: "此表单的页面未与你共享，因此你无法编辑它。",
     placeholderHint: "显示在空白答案框中",
     placeholderLabel: "占位文字",
     removeChoice: "移除 {{name}}",
@@ -504,6 +515,7 @@ const translations: Record<
     outsideForm: "表單問題。它在表單頁面上使用。",
     pageMissing:
       "這個表單的頁面在垃圾桶中。從垃圾桶還原即可繼續作答，或新增一個頁面。",
+    pageNotShared: "此表單的頁面未與你共用，因此你無法編輯。",
     placeholderHint: "顯示在空白答案框中",
     placeholderLabel: "預留文字",
     removeChoice: "移除 {{name}}",
@@ -575,6 +587,8 @@ const translations: Record<
     outsideForm: "フォームの質問です。フォームのページで使えます。",
     pageMissing:
       "このフォームのページはゴミ箱にあります。回答を続けるにはゴミ箱から復元するか、新しいページを作成してください。",
+    pageNotShared:
+      "このフォームのページはあなたと共有されていないため、編集できません。",
     placeholderHint: "空の回答欄に表示されます",
     placeholderLabel: "プレースホルダー",
     removeChoice: "{{name}} を削除",
@@ -650,6 +664,7 @@ const translations: Record<
     outsideForm: "양식 질문입니다. 양식 페이지에서 작동합니다.",
     pageMissing:
       "이 양식의 페이지가 휴지통에 있습니다. 계속 답변받으려면 휴지통에서 복원하거나 새 페이지를 시작하세요.",
+    pageNotShared: "이 양식의 페이지가 공유되지 않아 편집할 수 없습니다.",
     placeholderHint: "빈 답변 칸에 표시됩니다",
     placeholderLabel: "자리 표시자",
     removeChoice: "{{name}} 제거",
@@ -724,6 +739,8 @@ const translations: Record<
     outsideForm: "एक फ़ॉर्म प्रश्न। यह फ़ॉर्म के पेज पर काम करता है।",
     pageMissing:
       "इस फ़ॉर्म का पेज ट्रैश में है। इसका उत्तर लेते रहने के लिए इसे ट्रैश से वापस लाएँ, या नया पेज शुरू करें।",
+    pageNotShared:
+      "इस फ़ॉर्म का पेज आपके साथ शेयर नहीं किया गया है, इसलिए आप इसे संपादित नहीं कर सकते।",
     placeholderHint: "खाली उत्तर बॉक्स में दिखता है",
     placeholderLabel: "प्लेसहोल्डर",
     removeChoice: "{{name}} हटाएँ",
@@ -797,6 +814,7 @@ const translations: Record<
     outsideForm: "سؤال نموذج. يعمل في صفحة النموذج.",
     pageMissing:
       "صفحة هذا النموذج في سلة المهملات. استعدها من سلة المهملات لمواصلة الإجابة عنه، أو ابدأ صفحة جديدة.",
+    pageNotShared: "لم تتم مشاركة صفحة هذا النموذج معك، لذا لا يمكنك تعديلها.",
     placeholderHint: "يظهر في مربع الإجابة الفارغ",
     placeholderLabel: "نص توضيحي",
     removeChoice: "إزالة {{name}}",

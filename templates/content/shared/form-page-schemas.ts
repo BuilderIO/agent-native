@@ -63,6 +63,11 @@ export const contentFormPageSchema = z.object({
       title: z.string(),
       content: z.string(),
       revision: z.string(),
+      canOpen: z
+        .boolean()
+        .describe(
+          "Whether you can open the page itself; false when only the collection is shared with you",
+        ),
     })
     .nullable()
     .describe(

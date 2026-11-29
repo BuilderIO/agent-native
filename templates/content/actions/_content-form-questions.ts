@@ -184,45 +184,56 @@ function collectNodes(
   return found;
 }
 
-async function contentFormCanvasQuestionBlocks(
+export interface FormPageQuestionBlockRead {
+  blockId: string | undefined;
+  raw: string;
+  data: FormQuestionData | null;
+}
+
+export async function readFormPageQuestionBlocks(
   content: string,
-): Promise<Array<{ blockId: string | undefined; data: FormQuestionData }>> {
+): Promise<FormPageQuestionBlockRead[]> {
   const blocks = collectNodes(
     nfmToDoc(content),
     (node) =>
       node.type === "registryBlock" &&
       node.attrs?.blockType === FORM_QUESTION_BLOCK_TYPE,
   );
-  const questions: Array<{
-    blockId: string | undefined;
-    data: FormQuestionData;
-  }> = [];
+  const read: FormPageQuestionBlockRead[] = [];
   for (const block of blocks) {
     const raw: unknown = block.attrs?.__raw;
     const blockId: unknown = block.attrs?.blockId;
     const parsed =
       typeof raw === "string" && raw ? await parseRegistryBlockData(raw) : null;
-    const data =
-      parsed?.type === FORM_QUESTION_BLOCK_TYPE
-        ? readFormQuestionData(parsed.data)
-        : null;
+    read.push({
+      blockId: typeof blockId === "string" && blockId ? blockId : undefined,
+      raw: typeof raw === "string" ? raw : "",
+      data:
+        parsed?.type === FORM_QUESTION_BLOCK_TYPE
+          ? readFormQuestionData(parsed.data)
+          : null,
+    });
+  }
+  return read;
+}
+
+function readableQuestionBlocks(
+  blocks: readonly FormPageQuestionBlockRead[],
+): Array<{ blockId: string | undefined; data: FormQuestionData }> {
+  return blocks.map(({ blockId, data }) => {
     if (!data) {
       formUnavailable(
         "A question on this form's page can't be read, so the form can't be answered right now.",
       );
     }
-    questions.push({
-      blockId: typeof blockId === "string" && blockId ? blockId : undefined,
-      data,
-    });
-  }
-  return questions;
+    return { blockId, data };
+  });
 }
 
 export async function contentFormCanvasQuestions(
   content: string,
 ): Promise<FormQuestionData[]> {
-  return (await contentFormCanvasQuestionBlocks(content)).map(
+  return readableQuestionBlocks(await readFormPageQuestionBlocks(content)).map(
     (block) => block.data,
   );
 }
@@ -254,6 +265,41 @@ export function isAnswerableContentFormQuestion(
   return question.answerType !== null;
 }
 
+function askableDefinitions(definitions: PropertyDefinitionRow[]) {
+  return new Map(
+    definitions
+      .filter(
+        (definition) =>
+          !definition.systemRole &&
+          !isComputedPropertyType(definition.type as DocumentPropertyType),
+      )
+      .map((definition) => [definition.id, definition]),
+  );
+}
+
+export function contentFormCanvasBlockQuestions(
+  blocks: readonly FormPageQuestionBlockRead[],
+  definitions: PropertyDefinitionRow[],
+): ResolvedContentFormQuestion[] {
+  const askable = askableDefinitions(definitions);
+  const seen = new Set<string>();
+  const questions: ResolvedContentFormQuestion[] = [];
+  for (const { blockId, data } of readableQuestionBlocks(blocks)) {
+    if (seen.has(data.propertyId)) continue;
+    const definition =
+      data.propertyId === FORM_TITLE_QUESTION_KEY
+        ? null
+        : askable.get(data.propertyId);
+    if (definition === undefined) continue;
+    seen.add(data.propertyId);
+    questions.push({
+      ...resolvedQuestion(definition, data),
+      ...(blockId ? { blockId } : {}),
+    });
+  }
+  return questions;
+}
+
 export async function loadContentFormQuestions(input: {
   database: ContentDatabaseRow;
   view: ContentDatabaseView;
@@ -264,40 +310,21 @@ export async function loadContentFormQuestions(input: {
   questions: ResolvedContentFormQuestion[];
   canvas: ContentFormCanvas | null;
 }> {
-  const askable = new Map(
-    input.definitions
-      .filter(
-        (definition) =>
-          !definition.systemRole &&
-          !isComputedPropertyType(definition.type as DocumentPropertyType),
-      )
-      .map((definition) => [definition.id, definition]),
-  );
   const canvasDocumentId = input.settings?.canvasDocumentId;
   if (canvasDocumentId) {
     const canvas = await readContentFormCanvas(
       input.database,
       canvasDocumentId,
     );
-    const seen = new Set<string>();
-    const questions: ResolvedContentFormQuestion[] = [];
-    for (const { blockId, data } of await contentFormCanvasQuestionBlocks(
-      canvas.content,
-    )) {
-      if (seen.has(data.propertyId)) continue;
-      const definition =
-        data.propertyId === FORM_TITLE_QUESTION_KEY
-          ? null
-          : askable.get(data.propertyId);
-      if (definition === undefined) continue;
-      seen.add(data.propertyId);
-      questions.push({
-        ...resolvedQuestion(definition, data),
-        ...(blockId ? { blockId } : {}),
-      });
-    }
-    return { questions, canvas };
+    return {
+      questions: contentFormCanvasBlockQuestions(
+        await readFormPageQuestionBlocks(canvas.content),
+        input.definitions,
+      ),
+      canvas,
+    };
   }
+  const askable = askableDefinitions(input.definitions);
 
   const properties = input.definitions.map((definition) => ({
     definition: {

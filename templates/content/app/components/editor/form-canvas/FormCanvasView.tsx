@@ -143,6 +143,7 @@ export function FormCanvasView(props: FormCanvasViewProps) {
   if (!form.pageDocumentId) {
     return (
       <DatabaseFormView
+        key={JSON.stringify([props.databaseId, props.view.id])}
         {...props}
         action={
           props.canEdit ? (
@@ -199,7 +200,7 @@ export function fillQuestionsByBlock(
   if (fill?.status !== "ready") return null;
   const byBlock = new Map<string, FormCanvasFillQuestion>();
   for (const question of fill.questions) {
-    if (!question.blockId) return null;
+    if (!question.blockId || byBlock.has(question.blockId)) return null;
     byBlock.set(question.blockId, {
       key: question.key,
       required: question.required,
@@ -383,7 +384,7 @@ function CanvasForm({
         <h2 className="min-w-0 break-words text-2xl font-semibold tracking-tight text-foreground">
           {page.title.trim() || databaseTitle}
         </h2>
-        {canEdit ? (
+        {canEdit && page.canOpen ? (
           <Button asChild type="button" variant="outline" size="sm">
             <Link to={`/page/${pageDocumentId}`}>
               <IconPencil />
@@ -392,6 +393,11 @@ function CanvasForm({
           </Button>
         ) : null}
       </div>
+      {canEdit && !page.canOpen ? (
+        <p className="-mt-4 mb-6 text-xs text-muted-foreground">
+          {t("formCanvas.pageNotShared")}
+        </p>
+      ) : null}
       {sentDocumentId ? (
         <div className="mb-6 flex items-center justify-between gap-3 rounded-lg border border-border bg-muted/35 p-4">
           <div className="grid gap-0.5">

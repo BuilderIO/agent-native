@@ -18,7 +18,6 @@ import { contentFormAnswerType } from "../shared/content-forms.js";
 import { contentDatabaseFormQuestions } from "../shared/database-form.js";
 import {
   FORM_QUESTION_KINDS,
-  formPageQuestionBlocks,
   formPageSeedContent,
   isChoiceFormQuestionKind,
   NEW_FORM_QUESTION_COLUMN_ID,
@@ -34,10 +33,8 @@ import {
   FORM_QUESTION_BLOCK_TYPE,
   FORM_TITLE_QUESTION_KEY,
   formQuestionBlockRaw,
-  readFormQuestionData,
   type FormQuestionData,
 } from "../shared/form-question-block.js";
-import { parseRegistryBlockData } from "../shared/nfm-registry.js";
 import { appendNfmBlocks } from "../shared/nfm.js";
 import {
   isComputedPropertyType,
@@ -57,10 +54,12 @@ import {
 import { lockContentDatabaseMutation } from "./_content-database-mutation-lock.js";
 import {
   CONTENT_FORM_TITLE_WORDING,
-  loadContentFormQuestions,
+  contentFormCanvasBlockQuestions,
   readContentFormRow,
+  readFormPageQuestionBlocks,
   type ContentFormIdentity,
   type ContentFormRow,
+  type FormPageQuestionBlockRead,
 } from "./_content-form-questions.js";
 import {
   configureContentForm,
@@ -75,6 +74,7 @@ import { assertOrdinaryPropertySetupAllowed } from "./_database-setup-mutation.j
 import { flushOpenDocumentEditorToSql } from "./_document-flush.js";
 import { withPositionLock } from "./_position-utils.js";
 import { parseDatabaseViewConfig, nanoid } from "./_property-utils.js";
+import { lockDocumentRows } from "./_row-lock-order.js";
 import { propertySavesValueEditsToSource } from "./configure-document-property.js";
 import createDocument from "./create-document.js";
 import { lockLifecycleGroup, trashDocumentSubtree } from "./delete-document.js";
@@ -150,10 +150,10 @@ async function collectionDefinitions(
 }
 
 async function readFormPageDocument(
+  db: ContentDb,
   database: ContentDatabaseRow,
   pageDocumentId: string,
 ) {
-  const db = getDb();
   // guard:allow-unscoped — reads only the page attached to this collection's form, checked below to be in place under the collection with its owner; callers checked access to the collection or the page, and anyone who can read the form may read this page's title and body.
   const page = firstRow(
     await db
@@ -210,17 +210,16 @@ function formView(database: ContentDatabaseRow, viewId: string) {
   return view?.type === "form" ? view : null;
 }
 
-async function formPageFill(input: {
-  database: ContentDatabaseRow;
-  view: ContentDatabaseView;
-  definitions: DefinitionRow[];
-  settings: ContentFormRow | undefined;
-}): Promise<ContentFormPageFill> {
+function formPageFill(
+  blocks: readonly FormPageQuestionBlockRead[],
+  definitions: DefinitionRow[],
+): ContentFormPageFill {
+  const blockIds = blocks.map((block) => block.blockId);
+  if (new Set(blockIds).size !== blockIds.length) {
+    return { status: "unavailable" };
+  }
   try {
-    const { questions } = await loadContentFormQuestions({
-      ...input,
-      channel: "collection",
-    });
+    const questions = contentFormCanvasBlockQuestions(blocks, definitions);
     return {
       status: "ready",
       questions: questions.map((question) => ({
@@ -249,12 +248,11 @@ async function describeFormPage(input: {
   const db = getDb();
   const pageDocumentId = input.settings?.canvasDocumentId ?? null;
   const page = pageDocumentId
-    ? await readFormPageDocument(input.database, pageDocumentId)
+    ? await readFormPageDocument(db, input.database, pageDocumentId)
     : null;
+  const blocks = page ? await readFormPageQuestionBlocks(page.content) : [];
   const asked = new Set(
-    page
-      ? formPageQuestionBlocks(page.content).map((block) => block.propertyId)
-      : [],
+    blocks.flatMap((block) => (block.data ? [block.data.propertyId] : [])),
   );
   const all = await collectionDefinitions(db, input.database);
   const definitions = all.filter(
@@ -271,19 +269,16 @@ async function describeFormPage(input: {
     pageAvailable: page !== null,
     canEdit: await canEditCollection(input.database),
     columns: [titleColumn(), ...definitions.map(contentFormPageColumn)],
-    fill: page
-      ? await formPageFill({
-          database: input.database,
-          view: input.view,
-          definitions: all,
-          settings: input.settings,
-        })
-      : null,
+    fill: page ? formPageFill(blocks, all) : null,
     page: page
       ? {
           title: page.title,
           content: page.content,
           revision: documentRevisionToken(page.bodyRevision, page.content),
+          canOpen:
+            (await resolveAccess("document", page.id, undefined, {
+              skipResourceBody: true,
+            })) !== null,
         }
       : null,
   };
@@ -387,6 +382,38 @@ function seedQuestionBlockId(pageDocumentId: string, index: number) {
     .slice(0, 10)}`;
 }
 
+function seedPageContent(
+  view: ContentDatabaseView,
+  definitions: DefinitionRow[],
+  pageDocumentId: string,
+) {
+  const askedByDefault = (view.formQuestions ?? []).length === 0;
+  const questions = contentDatabaseFormQuestions(
+    view,
+    definitions
+      .filter(
+        (definition) =>
+          !askedByDefault || !contentFormPageColumn(definition).primaryBody,
+      )
+      .map((definition) => ({
+        definition: {
+          id: definition.id,
+          type: definition.type as DocumentPropertyType,
+          systemRole:
+            definition.systemRole as DocumentPropertySystemRole | null,
+        },
+      })),
+  )
+    .filter((question) => question.enabled)
+    .map((question) => ({
+      propertyId: question.key,
+      required: question.required,
+    }));
+  return formPageSeedContent(questions, (index) =>
+    seedQuestionBlockId(pageDocumentId, index),
+  );
+}
+
 async function readBackFormPage(form: ContentFormIdentity, documentId: string) {
   const read = await readContentFormPage(form);
   if (!read.form || read.form.pageDocumentId !== documentId) {
@@ -404,26 +431,50 @@ async function attachedFormPage(
 ) {
   const settings = await readContentFormRow(getDb(), form);
   return settings?.canvasDocumentId
-    ? readFormPageDocument(database, settings.canvasDocumentId)
+    ? readFormPageDocument(getDb(), database, settings.canvasDocumentId)
     : null;
 }
 
-async function discardUnattachedPage(
+async function discardUnusedSeedPage(
   database: ContentDatabaseRow,
-  form: ContentFormIdentity,
   pageDocumentId: string,
+  seedContent: string,
   ctx: ActionRunContext | undefined,
 ) {
-  const page = await readFormPageDocument(database, pageDocumentId);
-  if (!page) return;
-  const settings = await readContentFormRow(getDb(), form);
-  if (settings?.canvasDocumentId === page.id) return;
-  await getDb().transaction(async (transaction) => {
+  const discarded = await getDb().transaction(async (transaction) => {
     const tx = transaction as unknown as ContentDb;
+    await lockContentDatabaseMutation(tx, database.id);
+    const before = await readFormPageDocument(tx, database, pageDocumentId);
+    if (!before) return false;
     const locks = await lockLifecycleGroup(tx, {
       operation: "trash",
-      roots: [{ id: page.id, ownerEmail: page.ownerEmail }],
+      roots: [{ id: before.id, ownerEmail: before.ownerEmail }],
+      alsoLockDatabaseIds: [database.id],
     });
+    const page = await readFormPageDocument(tx, database, pageDocumentId);
+    if (!page || page.content !== seedContent) return false;
+    const attached = firstRow(
+      await tx
+        .select({ viewId: schema.contentForms.viewId })
+        .from(schema.contentForms)
+        .where(
+          and(
+            eq(schema.contentForms.databaseId, database.id),
+            eq(schema.contentForms.canvasDocumentId, page.id),
+          ),
+        )
+        .limit(1),
+    );
+    if (attached) return false;
+    // guard:allow-unscoped — looks for any child of a page this call made, whoever owns the child, only to leave the page alone when it has one.
+    const child = firstRow(
+      await tx
+        .select({ id: schema.documents.id })
+        .from(schema.documents)
+        .where(eq(schema.documents.parentId, page.id))
+        .limit(1),
+    );
+    if (child) return false;
     await trashDocumentSubtree(
       tx,
       page.id,
@@ -433,8 +484,9 @@ async function discardUnattachedPage(
       ctx?.caller,
       ctx,
     );
+    return true;
   });
-  await writeAppState("refresh-signal", { ts: Date.now() });
+  if (discarded) await writeAppState("refresh-signal", { ts: Date.now() });
 }
 
 export async function createContentFormPage(
@@ -450,10 +502,16 @@ export async function createContentFormPage(
       const keyedPageId = input.idempotencyKey
         ? formPageDocumentId(form, actor, input.idempotencyKey)
         : null;
+      const definitions = await collectionDefinitions(getDb(), database);
       const attached = await attachedFormPage(database, form);
       if (attached) {
         if (keyedPageId && keyedPageId !== attached.id) {
-          await discardUnattachedPage(database, form, keyedPageId, ctx);
+          await discardUnusedSeedPage(
+            database,
+            keyedPageId,
+            seedPageContent(view, definitions, keyedPageId),
+            ctx,
+          );
         }
         return {
           documentId: attached.id,
@@ -461,39 +519,15 @@ export async function createContentFormPage(
           form: await readBackFormPage(form, attached.id),
         };
       }
-      const definitions = await collectionDefinitions(getDb(), database);
-      const askedByDefault = (view.formQuestions ?? []).length === 0;
-      const questions = contentDatabaseFormQuestions(
-        view,
-        definitions
-          .filter(
-            (definition) =>
-              !askedByDefault || !contentFormPageColumn(definition).primaryBody,
-          )
-          .map((definition) => ({
-            definition: {
-              id: definition.id,
-              type: definition.type as DocumentPropertyType,
-              systemRole:
-                definition.systemRole as DocumentPropertySystemRole | null,
-            },
-          })),
-      )
-        .filter((question) => question.enabled)
-        .map((question) => ({
-          propertyId: question.key,
-          required: question.required,
-        }));
       const pageDocumentId =
         keyedPageId ?? formPageDocumentId(form, actor, randomUUID());
+      const seedContent = seedPageContent(view, definitions, pageDocumentId);
       const created = await createDocument.run(
         {
           id: pageDocumentId,
           title: view.name,
           parentId: database.documentId,
-          content: formPageSeedContent(questions, (index) =>
-            seedQuestionBlockId(pageDocumentId, index),
-          ),
+          content: seedContent,
           preserveLeadingTitleHeading: false,
         },
         ctx,
@@ -506,12 +540,12 @@ export async function createContentFormPage(
         );
       } catch (error) {
         if (error instanceof ActionContractError) {
-          await discardUnattachedPage(database, form, created.id, ctx);
+          await discardUnusedSeedPage(database, created.id, seedContent, ctx);
         }
         throw error;
       }
       if (settings.canvasDocumentId !== created.id) {
-        await discardUnattachedPage(database, form, created.id, ctx);
+        await discardUnusedSeedPage(database, created.id, seedContent, ctx);
         if (!settings.canvasDocumentId) {
           fail(
             "The form's page was made, but the form could not be pointed at it.",
@@ -562,17 +596,30 @@ async function requireFormPage(
   return page;
 }
 
+interface PageQuestion extends FormPageQuestionBlock {
+  data: FormQuestionData;
+}
+
+async function pageQuestions(content: string): Promise<PageQuestion[]> {
+  return (await readFormPageQuestionBlocks(content)).flatMap(
+    ({ blockId, raw, data }) =>
+      blockId && data
+        ? [{ blockId, propertyId: data.propertyId, raw, data }]
+        : [],
+  );
+}
+
 async function requireQuestionOnPage(
   database: ContentDatabaseRow,
   form: ContentFormIdentity,
   propertyId: string,
 ) {
-  const asking = (content: string) =>
-    formPageQuestionBlocks(content).filter(
+  const asking = async (content: string) =>
+    (await pageQuestions(content)).filter(
       (block) => block.propertyId === propertyId,
     );
   let page = await requireFormPage(database, form);
-  let blocks = asking(page.content);
+  let blocks = await asking(page.content);
   if (blocks.length === 0) {
     const flushed = await flushOpenDocumentEditorToSql({
       documentId: page.id,
@@ -580,7 +627,7 @@ async function requireQuestionOnPage(
     });
     if (flushed.status !== "no_open_editor") {
       page = await requireFormPage(database, form);
-      blocks = asking(page.content);
+      blocks = await asking(page.content);
     }
   }
   const first = firstRow(blocks);
@@ -608,12 +655,26 @@ function pageEditKey(parts: readonly unknown[]) {
 
 const PAGE_EDIT_ATTEMPTS = 3;
 
+const STALE_PAGE_READS = new Set([
+  "DOCUMENT_REVISION_CONFLICT",
+  "STALE_BASE_REVISION",
+]);
+
+function formPageNotChanged(cause: string | null): never {
+  questionError(
+    "form_page_not_changed",
+    "The form's page kept changing while this was being saved, so nothing on it changed. Read it again and retry.",
+    409,
+    { cause },
+  );
+}
+
 async function editFormPage(
   database: ContentDatabaseRow,
   form: ContentFormIdentity,
   change: (
     content: string,
-    blocks: FormPageQuestionBlock[],
+    blocks: PageQuestion[],
   ) => Promise<PlannedPageEdit | null> | PlannedPageEdit | null,
   ctx: ActionRunContext | undefined,
   request: { purpose: string; key: string },
@@ -622,7 +683,7 @@ async function editFormPage(
     const page = await requireFormPage(database, form);
     const planned = await change(
       page.content,
-      formPageQuestionBlocks(page.content),
+      await pageQuestions(page.content),
     );
     if (!planned) return { pageDocumentId: page.id };
     const last = attempt === PAGE_EDIT_ATTEMPTS - 1;
@@ -647,10 +708,10 @@ async function editFormPage(
       );
     } catch (error) {
       if (
-        !last &&
         error instanceof ActionContractError &&
-        error.errorCode === "DOCUMENT_REVISION_CONFLICT"
+        STALE_PAGE_READS.has(error.errorCode)
       ) {
+        if (last) formPageNotChanged(error.errorCode);
         continue;
       }
       throw error;
@@ -658,38 +719,19 @@ async function editFormPage(
     const outcome = (result as { receipt?: { outcome?: string } }).receipt
       ?.outcome;
     if (outcome === "applied" || outcome === "displaced-preserved") {
-      return { pageDocumentId: page.id };
+      const after = await attachedFormPage(database, form);
+      if (after && planned.landed(await pageQuestions(after.content))) {
+        return { pageDocumentId: page.id };
+      }
     }
-    if (last) {
-      questionError(
-        "form_page_not_changed",
-        "The form's page kept changing while this was being saved, so nothing on it changed. Read it again and retry.",
-        409,
-        { outcome: outcome ?? null },
-      );
-    }
+    if (last) formPageNotChanged(outcome ?? null);
   }
 }
 
 interface PlannedPageEdit {
   edits: Array<{ find: string; replace: string }>;
   initialize?: string;
-}
-
-async function readQuestionData(block: FormPageQuestionBlock) {
-  const parsed = await parseRegistryBlockData(block.raw);
-  const data =
-    parsed?.type === FORM_QUESTION_BLOCK_TYPE
-      ? readFormQuestionData(parsed.data)
-      : null;
-  if (!data) {
-    questionError(
-      "form_question_unreadable",
-      "A question on this form's page can't be read. Fix it on the page first.",
-      409,
-    );
-  }
-  return data;
+  landed: (blocks: PageQuestion[]) => boolean;
 }
 
 function cleanChoices(choices: readonly string[] | undefined) {
@@ -821,10 +863,21 @@ export interface AddContentFormQuestionInput extends ContentFormIdentity {
   idempotencyKey?: string | undefined;
 }
 
-function afterBlock(blocks: FormPageQuestionBlock[], after: string) {
+function afterBlock(blocks: PageQuestion[], after: string) {
   return blocks.find(
     (block) => block.propertyId === after || block.blockId === after,
   );
+}
+
+function keyedQuestionHash(
+  part: "column" | "block",
+  databaseId: string,
+  actor: string | null,
+  key: string,
+) {
+  return createHash("sha256")
+    .update(`${part}\0${databaseId}\0${actor ?? ""}\0${key}`)
+    .digest("hex");
 }
 
 export async function addContentFormQuestion(
@@ -873,9 +926,26 @@ export async function addContentFormQuestion(
       existingColumn = contentFormPageColumn(definition);
     }
   }
+  const actor = editContext(ctx).userEmail ?? null;
+  const keyed = input.idempotencyKey
+    ? {
+        propertyId: keyedQuestionHash(
+          "column",
+          database.id,
+          actor,
+          input.idempotencyKey,
+        ).slice(0, 24),
+        blockId: `${FORM_QUESTION_BLOCK_TYPE}-${keyedQuestionHash(
+          "block",
+          database.id,
+          actor,
+          input.idempotencyKey,
+        ).slice(0, 10)}`,
+      }
+    : null;
   if (placeOnPage) {
     const page = await requireFormPage(database, form);
-    const blocks = formPageQuestionBlocks(page.content);
+    const blocks = await pageQuestions(page.content);
     if (input.after && !afterBlock(blocks, input.after)) {
       questionError(
         "question_not_on_page",
@@ -899,7 +969,7 @@ export async function addContentFormQuestion(
   let createdColumn = false;
   if (input.kind) {
     const made = await createQuestionColumn(database, {
-      propertyId: input.propertyId ?? nanoid(),
+      propertyId: input.propertyId ?? keyed?.propertyId ?? nanoid(),
       wording,
       kind: input.kind,
       choices: cleanChoices(input.choices),
@@ -935,8 +1005,17 @@ export async function addContentFormQuestion(
           blockId = existing.blockId;
           return null;
         }
-        blockId = mintQuestionBlockId();
-        const raw = formQuestionBlockRaw(blockId, {
+        const placed =
+          keyed && !blocks.some((block) => block.blockId === keyed.blockId)
+            ? keyed.blockId
+            : mintQuestionBlockId();
+        blockId = placed;
+        const landed = (after: PageQuestion[]) =>
+          after.some(
+            (block) =>
+              block.blockId === placed && block.propertyId === column.id,
+          );
+        const raw = formQuestionBlockRaw(placed, {
           propertyId: column.id,
           required: input.required ?? false,
           ...(input.help?.trim() ? { help: input.help.trim() } : {}),
@@ -954,11 +1033,13 @@ export async function addContentFormQuestion(
         if (after) {
           return {
             edits: [{ find: after.raw, replace: `${after.raw}\n${raw}` }],
+            landed,
           };
         }
-        if (!content.trim()) return { edits: [], initialize: raw };
+        if (!content.trim()) return { edits: [], initialize: raw, landed };
         return {
           edits: [{ find: content, replace: appendNfmBlocks(content, raw) }],
+          landed,
         };
       },
       ctx,
@@ -1103,9 +1184,36 @@ function optionListKey(options: readonly DocumentPropertyOption[] = []) {
   return JSON.stringify(options.map((option) => [option.id, option.name]));
 }
 
+async function assertBlockStillAsks(
+  tx: ContentDb,
+  database: ContentDatabaseRow,
+  form: ContentFormIdentity,
+  question: { blockId: string; propertyId: string },
+) {
+  const settings = await readContentFormRow(tx, form);
+  const pageId = settings?.canvasDocumentId;
+  if (pageId) await lockDocumentRows(tx, [pageId]);
+  const page = pageId ? await readFormPageDocument(tx, database, pageId) : null;
+  const asks =
+    !!page &&
+    (await pageQuestions(page.content)).some(
+      (block) =>
+        block.blockId === question.blockId &&
+        block.propertyId === question.propertyId,
+    );
+  if (!asks) {
+    questionError(
+      "question_not_on_page",
+      "The question left the form's page, or asks for another column now, so its column wasn't changed.",
+      409,
+    );
+  }
+}
+
 async function changeQuestionColumn(
   database: ContentDatabaseRow,
-  propertyId: string,
+  form: ContentFormIdentity,
+  question: { blockId: string; propertyId: string },
   change: {
     wording?: string | undefined;
     kind?: FormQuestionKind | undefined;
@@ -1114,6 +1222,7 @@ async function changeQuestionColumn(
   },
   ctx: ActionRunContext | undefined,
 ): Promise<QuestionColumnChange[]> {
+  const { propertyId } = question;
   return getDb().transaction(async (transaction) => {
     const tx = transaction as unknown as ContentDb;
     await lockContentDatabaseMutation(tx, database.id);
@@ -1212,6 +1321,7 @@ async function changeQuestionColumn(
       changed.push("wording");
     }
     if (changed.length === 0) return changed;
+    await assertBlockStillAsks(tx, locked, form, question);
     await tx
       .update(schema.documentPropertyDefinitions)
       .set({
@@ -1286,12 +1396,12 @@ export async function updateContentFormQuestion(
     form,
     input.propertyId,
   );
-  if (touchesBlock) await readQuestionData(block);
   const changed =
     touchesColumn && !isTitle
       ? await changeQuestionColumn(
           database,
-          input.propertyId,
+          form,
+          { blockId: block.blockId, propertyId: input.propertyId },
           {
             wording,
             kind: input.kind,
@@ -1321,20 +1431,30 @@ export async function updateContentFormQuestion(
               409,
             );
           }
-          const current = await readQuestionData(live);
-          if (current.propertyId !== input.propertyId) {
+          if (live.propertyId !== input.propertyId) {
             questionError(
               "question_moved",
               "The question now asks for a different column, so its settings weren't changed.",
               409,
-              { propertyId: current.propertyId },
+              { propertyId: live.propertyId },
             );
           }
-          question = nextQuestionSettings(current, input);
+          question = nextQuestionSettings(live.data, input);
           const raw = formQuestionBlockRaw(block.blockId, question);
           return raw === live.raw
             ? null
-            : { edits: [{ find: live.raw, replace: raw }] };
+            : {
+                edits: [{ find: live.raw, replace: raw }],
+                landed: (after) =>
+                  after.some(
+                    (candidate) =>
+                      candidate.blockId === block.blockId &&
+                      formQuestionBlockRaw(
+                        candidate.blockId,
+                        candidate.data,
+                      ) === raw,
+                  ),
+              };
         },
         ctx,
         { purpose: "settings", key: input.idempotencyKey ?? randomUUID() },

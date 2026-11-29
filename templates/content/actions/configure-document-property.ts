@@ -177,6 +177,12 @@ const legacyConfigureDocumentPropertySchema = z
       .describe(
         "The options this caller last read; an update is refused with PROPERTY_CHANGED when they differ",
       ),
+    expectedName: z
+      .string()
+      .optional()
+      .describe(
+        "The name this caller last read; an update is refused with PROPERTY_CHANGED when the property's name differs",
+      ),
     naturalKey: z
       .boolean()
       .optional()
@@ -411,6 +417,8 @@ export default defineAction({
         if (
           (args.expectedType !== undefined &&
             lockedDefinition.type !== args.expectedType) ||
+          (args.expectedName !== undefined &&
+            lockedDefinition.name !== args.expectedName) ||
           (args.expectedOptions !== undefined &&
             optionListKey(lockedOptions.options) !==
               optionListKey(args.expectedOptions))

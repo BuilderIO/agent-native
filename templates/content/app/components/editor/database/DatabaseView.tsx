@@ -243,6 +243,7 @@ import {
   useDeleteContentSpace,
 } from "@/hooks/use-content-spaces";
 import {
+  propertyReadPrecondition,
   useConfigureDocumentProperty,
   useSetDocumentProperty,
   useUpdateDatabaseItems,
@@ -265,6 +266,7 @@ import { useStableCallback } from "@/hooks/use-stable-callback";
 import { useStableRecord } from "@/hooks/use-stable-record";
 import { messagesByLocale } from "@/i18n-data";
 import {
+  isStalePropertyRead,
   optionRemovalErrorMessage,
   workspaceReferenceErrorMessage,
 } from "@/lib/content-action-errors";
@@ -11779,6 +11781,7 @@ function DatabaseBoardView({
       type: groupProperty.definition.type,
       visibility: groupProperty.definition.visibility,
       options: { options: [...options, option] },
+      ...propertyReadPrecondition(groupProperty.definition),
     });
   }
 
@@ -11793,6 +11796,7 @@ function DatabaseBoardView({
       type: property.definition.type,
       visibility: property.definition.visibility,
       options,
+      ...propertyReadPrecondition(property.definition),
     });
   }
 
@@ -11825,6 +11829,7 @@ function DatabaseBoardView({
     try {
       await configureGroupProperty(group.property, { options: nextOptions });
     } catch (error) {
+      if (isStalePropertyRead(error)) return;
       reportWriteFailure(error, {
         label: optionRemovalErrorMessage(error, {
           inUse: t("editor.properties.optionInUse", { name: option.name }),
