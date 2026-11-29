@@ -842,8 +842,6 @@ describe("listWorkspaceApps", () => {
       () => listWorkspaceAppsForOrgAccessInventory(),
     );
     expect(apps.map((app) => app.id).sort()).toEqual(["dispatch", "shared"]);
-    // An app owned by a different org must not expose its persistence or
-    // ownership metadata in this admin-facing cross-org mounting inventory.
     for (const app of apps) {
       expect(Object.keys(app).sort()).toEqual(["id", "name", "path"]);
       expect(app).not.toHaveProperty("owner");

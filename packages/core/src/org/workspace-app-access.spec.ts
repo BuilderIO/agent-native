@@ -1031,7 +1031,8 @@ describe("isWorkspaceAppAccessAllowed", () => {
       orgId: null,
     });
 
-    expect([...ids!].sort()).toEqual(["new-live-app", "programs"]);
+    if (!ids) throw new Error("Expected an authenticated app inventory");
+    expect([...ids].sort()).toEqual(["new-live-app", "programs"]);
     expect(fetchMock).toHaveBeenCalledOnce();
     expect(String(fetchMock.mock.calls[0]?.[0])).toContain(
       "/_agent-native/actions/list-workspace-apps",
@@ -1177,7 +1178,8 @@ describe("isWorkspaceAppAccessAllowed", () => {
       email: "admin@example.com",
       orgId: null,
     });
-    expect([...ids!].sort()).toEqual(["disabled-mounted", "live-mounted"]);
+    if (!ids) throw new Error("Expected an authenticated app inventory");
+    expect([...ids].sort()).toEqual(["disabled-mounted", "live-mounted"]);
     expect(String(fetchMock.mock.calls[0]?.[0])).toContain(
       "orgAccessInventory=true",
     );

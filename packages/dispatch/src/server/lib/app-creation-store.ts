@@ -1969,10 +1969,6 @@ async function filterWorkspaceAppsByAccess(
 function filterOrgAccessInventory(
   apps: WorkspaceAppSummary[],
 ): WorkspaceAppSummary[] {
-  // The authenticated gateway inventory is already scoped to this workspace.
-  // A shared mounted app may have no row in the current organization (Dispatch
-  // itself is deliberately excluded from persistence), so DB membership cannot
-  // be used as the completeness test for the Access settings inventory.
   return apps.filter((app) => app.status === "ready" && !app.archived);
 }
 
@@ -2694,21 +2690,15 @@ async function listWorkspaceAppsWithPrincipal(
   if (gatewayApps?.kind === "apps") {
     return finalize(gatewayApps.apps);
   }
-  // The admin inventory is only complete after a verified gateway read.
-  // A domainless or unreachable configured gateway cannot be replaced with
-  // the local manifest without silently hiding mounted applications.
   const gatewayUrl = getAppConfig().workspace.gatewayUrl?.trim();
   const gatewayBase = gatewayUrl ? workspaceGatewayBaseUrl() : null;
   const requestOrigin = getRequestContext()?.requestOrigin;
-  let sameOriginHostedGateway = false;
-  if (gatewayBase && requestOrigin && !isLocalWorkspaceGateway(gatewayBase)) {
-    try {
-      sameOriginHostedGateway =
-        new URL(requestOrigin).origin === gatewayBase.origin;
-    } catch {
-      // An invalid origin never grants permission to fall back locally.
-    }
-  }
+  const sameOriginHostedGateway =
+    gatewayBase !== null &&
+    !!requestOrigin &&
+    !isLocalWorkspaceGateway(gatewayBase) &&
+    URL.canParse(requestOrigin) &&
+    new URL(requestOrigin).origin === gatewayBase.origin;
   if (
     principal === "org-access-inventory" &&
     gatewayUrl &&
@@ -2798,8 +2788,6 @@ export async function listWorkspaceAppsForOrgAccessInventory(): Promise<
     { includeAgentCards: false, includeArchived: false, audience: "all" },
     "org-access-inventory",
   );
-  // This is a mounting inventory, not a cross-organization metadata API.
-  // Never return owner, visibility, teams, creation history, or DB overrides.
   return mountedApps.map(({ id, name, path }) => ({ id, name, path }));
 }
 

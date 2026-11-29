@@ -84,7 +84,9 @@ describe("workspace access listing runtime", () => {
     ]);
   });
   it("uses the verified mounted inventory to hide retired org rows", async () => {
-    boundary.inventory.mockResolvedValue([{ id: "shared", name: "Shared", description: null, path: "/shared" }]);
+    boundary.inventory.mockResolvedValue([
+      { id: "shared", name: "Shared", description: null, path: "/shared" },
+    ]);
     boundary.execute.mockResolvedValue({
       rows: [
         { id: "retired", name: "Retired", path: "/retired" },
@@ -98,7 +100,9 @@ describe("workspace access listing runtime", () => {
   });
 
   it("lists a verified shared mounted app without a row in the current org", async () => {
-    boundary.inventory.mockResolvedValue([{ id: "shared", name: "Shared", description: null, path: "/shared" }]);
+    boundary.inventory.mockResolvedValue([
+      { id: "shared", name: "Shared", description: null, path: "/shared" },
+    ]);
     boundary.execute.mockResolvedValue({ rows: [] });
     boundary.configured.mockReturnValue([
       { id: "shared", name: "Shared", description: null, path: "/shared" },

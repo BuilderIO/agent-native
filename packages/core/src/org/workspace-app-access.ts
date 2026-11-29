@@ -270,10 +270,7 @@ function inventoryPresentation(
   const id = app.id.trim();
   if (!id) throw new Error("Workspace app inventory contains an empty app ID.");
   const name =
-    typeof app.name === "string" && app.name.trim()
-      ? app.name.trim()
-      : id;
-  // A missing legacy path falls back to a safe, encoded app route.
+    typeof app.name === "string" && app.name.trim() ? app.name.trim() : id;
   const path =
     typeof app.path === "string" && app.path.trim()
       ? app.path.trim()
@@ -284,8 +281,7 @@ function inventoryPresentation(
   return {
     id,
     name,
-    description:
-      typeof app.description === "string" ? app.description : null,
+    description: typeof app.description === "string" ? app.description : null,
     path,
   };
 }

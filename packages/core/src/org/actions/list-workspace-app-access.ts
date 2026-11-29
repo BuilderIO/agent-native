@@ -78,8 +78,6 @@ export default defineAction({
         mode: "all",
       });
     }
-    // The authenticated registry can include post-startup apps absent from
-    // both this organization's DB rows and the deployment's startup manifest.
     for (const mounted of activeApps ?? []) {
       if (apps.has(mounted.id)) continue;
       apps.set(mounted.id, { ...mounted, mode: "all" });
