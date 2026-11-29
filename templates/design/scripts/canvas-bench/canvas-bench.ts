@@ -923,6 +923,31 @@ async function measureAction(
       screenshotMs: 0,
       contextCloseMs: 0,
     };
+    const performanceSession = await context.newCDPSession(page);
+    await performanceSession.send("Performance.enable");
+    const metricNames = [
+      "Timestamp",
+      "TaskDuration",
+      "ScriptDuration",
+      "LayoutDuration",
+      "RecalcStyleDuration",
+      "LayoutCount",
+      "RecalcStyleCount",
+    ];
+    const readMetrics = async () => {
+      const { metrics } = await performanceSession.send(
+        "Performance.getMetrics",
+      );
+      return Object.fromEntries(
+        metricNames.map((name) => {
+          const metric = metrics.find((entry) => entry.name === name);
+          if (!metric) throw new Error("Missing Chromium metric " + name);
+          return [name, metric.value];
+        }),
+      );
+    };
+    let beforeMetrics: Record<string, number> | null = null;
+    let rendererDeltas: Record<string, number> | null = null;
     let sampledStartedAt = 0;
     const waitReady = async () => {
       return await waitForReady(page);
@@ -957,10 +982,17 @@ async function measureAction(
         start: async () => {
           sampledStartedAt = Date.now();
           osFocus.start();
+          beforeMetrics = await readMetrics();
           await sampler(page).start();
         },
         stop: async () => {
           const sampled = await sampler(page).stop();
+          const after = await readMetrics();
+          if (!beforeMetrics) throw new Error("Missing renderer sample start");
+          const before = beforeMetrics;
+          rendererDeltas = Object.fromEntries(
+            metricNames.map((key) => [key, after[key] - before[key]]),
+          );
           await osFocus.stop();
           pageFocus = await readFocus(page);
           focusRead.done = true;
@@ -1081,7 +1113,7 @@ async function measureAction(
       framesOver50Ms: frames.filter((ms) => ms > LONG_FRAME_MS).length,
       longAnimationFrames: longFrames,
       longAnimationFrameCount: longFrames.length,
-      extra,
+      extra: { ...extra, rendererDeltas },
       checkpoints,
       video: null,
       focus,
