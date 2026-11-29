@@ -137,12 +137,47 @@ export function computeOverlapReflowGeometry(
   return result;
 }
 
+function neighbourPairs(
+  rects: readonly AlignableRect[],
+): Array<[AlignableRect, AlignableRect]> {
+  const pairs: Array<[AlignableRect, AlignableRect]> = [];
+  rects.reduce<AlignableRect | null>((previous, rect) => {
+    if (previous) pairs.push([previous, rect]);
+    return rect;
+  }, null);
+  return pairs;
+}
+
+function tidyRows(rects: readonly AlignableRect[]): AlignableRect[][] {
+  const rows: AlignableRect[][] = [];
+  let row: AlignableRect[] | null = null;
+  let bandBottom = -Infinity;
+  for (const rect of [...rects].sort((a, b) => a.y - b.y || a.x - b.x)) {
+    if (row && rect.y < bandBottom) {
+      row.push(rect);
+      bandBottom = Math.max(bandBottom, rect.y + rect.height);
+    } else {
+      row = [rect];
+      rows.push(row);
+      bandBottom = rect.y + rect.height;
+    }
+  }
+  return rows.map((items) => items.sort((a, b) => a.x - b.x));
+}
+
 export function computeTidyPositions(
   rects: readonly AlignableRect[],
 ): Map<string, { x: number; y: number }> {
   const next = new Map<string, { x: number; y: number }>();
   if (rects.length === 0) return next;
-  const sorted = [...rects].sort((a, b) => a.y - b.y || a.x - b.x);
+  const rows = tidyRows(rects);
+  const sorted = rows.flat();
+  const singleColumn =
+    rows.length > 1 &&
+    neighbourPairs(sorted).every(
+      ([above, below]) =>
+        below.x < above.x + above.width && above.x < below.x + below.width,
+    );
   const columns = Math.max(1, Math.ceil(Math.sqrt(sorted.length)));
   const median = (values: number[]): number => {
     const sortedValues = [...values].sort((a, b) => a - b);
@@ -153,27 +188,37 @@ export function computeTidyPositions(
   };
   const cellWidth = median(sorted.map((rect) => rect.width));
   const cellHeight = median(sorted.map((rect) => rect.height));
-  let gap = 24;
-  const gapsFound: number[] = [];
-  for (let i = 0; i < sorted.length; i += 1) {
-    for (let j = 0; j < sorted.length; j += 1) {
-      if (i === j) continue;
-      const a = sorted[i]!;
-      const b = sorted[j]!;
-      const verticallyOverlaps = a.y < b.y + b.height && b.y < a.y + a.height;
-      if (!verticallyOverlaps) continue;
-      const candidateGap = b.x - (a.x + a.width);
-      if (candidateGap > 0) gapsFound.push(candidateGap);
-    }
-  }
-  if (gapsFound.length > 0) gap = Math.max(...gapsFound);
+  const gapsFound = singleColumn
+    ? neighbourPairs(sorted).map(
+        ([above, below]) => below.y - (above.y + above.height),
+      )
+    : rows.flatMap((items) =>
+        neighbourPairs(items).map(
+          ([left, right]) => right.x - (left.x + left.width),
+        ),
+      );
+  const positiveGaps = gapsFound.filter((gap) => gap > 0);
+  const gap = positiveGaps.length > 0 ? Math.max(...positiveGaps) : 24;
   const originX = Math.min(...sorted.map((rect) => rect.x));
   const originY = Math.min(...sorted.map((rect) => rect.y));
+  let cursor = rows.length === 1 ? originX : originY;
   sorted.forEach((rect, index) => {
-    const col = index % columns;
-    const row = Math.floor(index / columns);
-    const x = Math.round(originX + col * (cellWidth + gap));
-    const y = Math.round(originY + row * (cellHeight + gap));
+    let x: number;
+    let y: number;
+    if (rows.length === 1) {
+      x = Math.round(cursor);
+      y = Math.round(originY);
+      cursor += rect.width + gap;
+    } else if (singleColumn) {
+      x = Math.round(originX);
+      y = Math.round(cursor);
+      cursor += rect.height + gap;
+    } else {
+      x = Math.round(originX + (index % columns) * (cellWidth + gap));
+      y = Math.round(
+        originY + Math.floor(index / columns) * (cellHeight + gap),
+      );
+    }
     if (x !== Math.round(rect.x) || y !== Math.round(rect.y)) {
       next.set(rect.id, { x, y });
     }
