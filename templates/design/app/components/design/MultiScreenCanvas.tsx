@@ -9234,6 +9234,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
           ),
           state.handle,
           {
+            origin: state.originBounds,
             thresholdScreenPx: DEFAULT_SNAP_THRESHOLD_SCREEN_PX,
             zoom: zoomRef.current,
             bypass: ev.metaKey || ev.ctrlKey,

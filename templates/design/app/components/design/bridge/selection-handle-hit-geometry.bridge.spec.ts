@@ -55,7 +55,7 @@ describe("selection handle hit geometry", () => {
     try {
       const page = await browser.newPage();
       await page.setContent(
-        '<div id="shape" data-an-primitive="rectangle" data-agent-native-node-id="shape" style="position:absolute;left:150px;top:150px;width:200px;height:120px;background:tomato"></div>',
+        '<div id="shape" data-an-primitive="rectangle" data-agent-native-node-id="shape" style="position:absolute;left:150px;top:150px;width:200.375px;height:120.25px;background:tomato"></div>',
       );
       await page.addScriptTag({ content: hydratedEditorChromeBridgeScript(1) });
       const shape = page.locator("#shape");
@@ -76,6 +76,11 @@ describe("selection handle hit geometry", () => {
           ),
         ).toBe("nwse-resize");
         await page.mouse.down();
+        expect(await shape.boundingBox()).toEqual(before);
+        await page.mouse.move(x, y);
+        expect(await shape.boundingBox()).toEqual(before);
+        await page.mouse.move(x - 1, y - 1);
+        expect(await shape.boundingBox()).toEqual(before);
         await page.mouse.move(x - 5, y - 5);
         await page.mouse.up();
         expect(await shape.boundingBox()).toEqual({

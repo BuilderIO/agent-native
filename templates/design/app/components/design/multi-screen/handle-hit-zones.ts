@@ -126,7 +126,7 @@ export function getCornerHitGeometry(
 export function watchOuterHandlePriority(
   overlay: HTMLElement,
   handleSelector: string,
-  isNeighbor: (stack: Element[]) => boolean,
+  isNeighbor: (stack: Element[], point: { x: number; y: number }) => boolean,
 ) {
   const doc = overlay.ownerDocument;
   let yielding = false;
@@ -139,6 +139,7 @@ export function watchOuterHandlePriority(
       return;
     const next = isNeighbor(
       doc.elementsFromPoint(event.clientX, event.clientY),
+      { x: event.clientX, y: event.clientY },
     );
     if (next !== yielding) {
       yielding = next;

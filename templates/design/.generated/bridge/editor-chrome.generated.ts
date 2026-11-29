@@ -1556,7 +1556,8 @@ export const editorChromeBridgeScript: string = `"use strict";
       if (!yielding && !(overlay.contains(event.target) && event.target.matches(handleSelector)))
         return;
       const next = isNeighbor(
-        doc.elementsFromPoint(event.clientX, event.clientY)
+        doc.elementsFromPoint(event.clientX, event.clientY),
+        { x: event.clientX, y: event.clientY }
       );
       if (next !== yielding) {
         yielding = next;
@@ -7239,7 +7240,7 @@ export const editorChromeBridgeScript: string = `"use strict";
     watchOuterHandlePriority(
       selectionOverlay,
       "[data-agent-native-edit-handle],[data-agent-native-edge-handle],[data-agent-native-rotate-handle]",
-      function(stack) {
+      function(stack, point) {
         if (!selectedEl || stack.some(function(entry) {
           return selectedEl.contains(entry);
         }))
@@ -7247,7 +7248,14 @@ export const editorChromeBridgeScript: string = `"use strict";
         var hit = stack.find(function(entry) {
           return !isOverlayElement(entry);
         });
-        return !!(hit && !hit.contains(selectedEl) && !isDocumentRootElement(hit) && !isLayerInteractionBlocked(hit));
+        return !!(hit && (!hit.contains(selectedEl) || hasStableOwnSource(hit) && !isBoardRootMarqueeSurface(hit)) && !Array.from(
+          selectionOverlay.querySelectorAll(
+            "[data-agent-native-edit-handle] > span"
+          )
+        ).some(function(mark) {
+          var rect = mark.getBoundingClientRect();
+          return point.x >= rect.left && point.x < rect.right && point.y >= rect.top && point.y < rect.bottom;
+        }) && !isDocumentRootElement(hit) && !isLayerInteractionBlocked(hit));
       }
     );
     if (readOnly) setSelectionOverlayResizeChromeVisible(false);
@@ -14452,15 +14460,25 @@ export const editorChromeBridgeScript: string = `"use strict";
       var computed = window.getComputedStyle(el);
       return rotationFromTransform(computed.transform || "") + independentRotation(computed.rotate || "");
     }
-    function mergeAbsoluteRotation(transform, degrees) {
-      var rotatePattern = /rotate(?:Z)?\\((-?\\d+(?:\\.\\d+)?)deg\\)/i;
-      if (rotatePattern.test(transform)) {
-        return transform.replace(rotatePattern, "rotate(" + degrees + "deg)").trim();
+    function rotateTransformBy(transform, computedTransform, delta) {
+      var round = (angle) => Math.round(angle * 1e3) / 1e3;
+      var rotation = /rotate(?:Z)?\\((-?\\d+(?:\\.\\d+)?)deg\\)/i;
+      if (rotation.test(transform)) {
+        return transform.replace(
+          rotation,
+          (_, degrees) => "rotate(" + round(Number(degrees) + delta) + "deg)"
+        );
       }
-      if (/^matrix(?:3d)?\\(/i.test(transform.trim())) {
-        return "rotate(" + degrees + "deg)";
+      if (!transform || transform === "none")
+        return "rotate(" + round(delta) + "deg)";
+      var matrix = new DOMMatrix(computedTransform);
+      if (matrix.is2D && Math.abs(Math.hypot(matrix.a, matrix.b) - 1) < 1e-5 && matrix.a === matrix.d && matrix.b === -matrix.c && !matrix.e && !matrix.f) {
+        return "rotate(" + round(rotationFromTransform(transform) + delta) + "deg)";
       }
-      return ((transform && transform !== "none" ? transform + " " : "") + "rotate(" + degrees + "deg)").trim();
+      var rotated = new DOMMatrix().rotate(delta).multiply(matrix);
+      rotated.m41 = matrix.m41;
+      rotated.m42 = matrix.m42;
+      return rotated.toString();
     }
     function readScalePair(value) {
       if (!value || value === "none") return { x: 1, y: 1 };
@@ -21728,12 +21746,15 @@ export const editorChromeBridgeScript: string = `"use strict";
         var rect = nextRect(ev);
         if (rect.touchesWidth) widthTouched = true;
         if (rect.touchesHeight) heightTouched = true;
-        resizeEl.style.left = quantizeToLayoutGrid(rect.left) + "px";
-        resizeEl.style.top = quantizeToLayoutGrid(rect.top) + "px";
+        function snapResize(value, start) {
+          return value === start || layoutGridStep <= 1 ? start + Math.round(value - start) : quantizeToLayoutGrid(value);
+        }
+        resizeEl.style.left = snapResize(rect.left, origin.left) + "px";
+        resizeEl.style.top = snapResize(rect.top, origin.top) + "px";
         if (widthTouched)
-          resizeEl.style.width = quantizeToLayoutGrid(rect.width) + "px";
+          resizeEl.style.width = snapResize(rect.width, origin.width) + "px";
         if (heightTouched)
-          resizeEl.style.height = quantizeToLayoutGrid(rect.height) + "px";
+          resizeEl.style.height = snapResize(rect.height, origin.height) + "px";
         if (rect.flipX || rect.flipY) {
           if (mirrorUsesScale) {
             scaleTouched = true;
@@ -22233,6 +22254,8 @@ export const editorChromeBridgeScript: string = `"use strict";
       };
       var originAngle = Math.atan2(e.clientY - center.y, e.clientX - center.x) * 180 / Math.PI;
       var originRotation = currentRotation(selectedEl);
+      var startX = e.clientX;
+      var startY = e.clientY;
       var rotateEl = selectedEl;
       var originalInlineTransform = rotateEl.style.transform;
       var originalComputedTransform = window.getComputedStyle(rotateEl).transform;
@@ -22240,11 +22263,16 @@ export const editorChromeBridgeScript: string = `"use strict";
       function onMove(ev) {
         if (!rotateEl) return;
         var pointerAngle = Math.atan2(ev.clientY - center.y, ev.clientX - center.x) * 180 / Math.PI;
-        var next = originRotation + pointerAngle - originAngle;
-        if (ev.shiftKey) next = Math.round(next / 15) * 15;
-        next = Math.round(next);
-        rotateEl.style.transform = mergeAbsoluteRotation(baseTransform, next);
-        showTransformBadge(next + "deg", ev.clientX, ev.clientY);
+        var delta = (pointerAngle - originAngle + 540) % 360 - 180;
+        if (ev.shiftKey && (ev.clientX !== startX || ev.clientY !== startY)) {
+          delta = Math.round((originRotation + delta) / 15) * 15 - originRotation;
+        }
+        rotateEl.style.transform = delta ? rotateTransformBy(baseTransform, originalComputedTransform, delta) : originalInlineTransform;
+        showTransformBadge(
+          Math.round(originRotation + delta) + "deg",
+          ev.clientX,
+          ev.clientY
+        );
         refreshOverlays();
       }
       function cleanupRotateDrag() {
@@ -22273,7 +22301,8 @@ export const editorChromeBridgeScript: string = `"use strict";
       function onUp() {
         cleanupRotateDrag();
         hideTransformBadge();
-        if (!rotateEl) return;
+        if (!rotateEl || rotateEl.style.transform === originalInlineTransform)
+          return;
         var styles = { transform: rotateEl.style.transform };
         window.parent.postMessage(
           {

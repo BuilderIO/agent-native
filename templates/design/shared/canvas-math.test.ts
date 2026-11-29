@@ -82,6 +82,19 @@ describe("canvas camera math", () => {
 });
 
 describe("canvas snap and resize math", () => {
+  it("snaps resize movement from the fractional grab origin", () => {
+    const origin = { x: 20.25, y: 30.5, width: 320.375, height: 200.25 };
+    const frame = { ...origin, width: origin.width + 4.1 };
+    expect(
+      computeResizeSnap(frame, [], "e", {
+        zoom: 100,
+        thresholdScreenPx: 6,
+        snapStep: 1,
+        origin,
+      }).frame,
+    ).toEqual({ ...origin, width: 324.375 });
+  });
+
   it("uses a screen-space snap threshold across zoom levels", () => {
     const stationary = [
       { id: "target", geometry: { x: 200, y: 0, width: 100, height: 100 } },

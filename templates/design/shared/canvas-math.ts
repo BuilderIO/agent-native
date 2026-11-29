@@ -86,6 +86,7 @@ export interface DragSnapResult {
 }
 
 export interface ResizeSnapOptions extends CanvasSnapOptions {
+  origin?: FrameGeometry;
   preserveAspectRatio?: boolean;
   minWidth?: number;
   minHeight?: number;
@@ -1819,18 +1820,19 @@ function applyResizeSnapStep(
   if (step <= 0) return frame;
   const claimedX = guides.some((guide) => guide.orientation === "vertical");
   const claimedY = guides.some((guide) => guide.orientation === "horizontal");
+  function snap(key: "x" | "y" | "width" | "height") {
+    const start = options.origin?.[key];
+    if (start !== undefined && (step === 1 || frame[key] === start)) {
+      return start + Math.round(frame[key] - start);
+    }
+    return quantizeToStep(frame[key], step);
+  }
   return {
     ...frame,
-    x: claimedX ? frame.x : quantizeToStep(frame.x, step),
-    y: claimedY ? frame.y : quantizeToStep(frame.y, step),
-    width:
-      claimedX || aspectLocked
-        ? frame.width
-        : quantizeToStep(frame.width, step),
-    height:
-      claimedY || aspectLocked
-        ? frame.height
-        : quantizeToStep(frame.height, step),
+    x: claimedX ? frame.x : snap("x"),
+    y: claimedY ? frame.y : snap("y"),
+    width: claimedX || aspectLocked ? frame.width : snap("width"),
+    height: claimedY || aspectLocked ? frame.height : snap("height"),
   };
 }
 
