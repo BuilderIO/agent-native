@@ -30,30 +30,30 @@ describe("collaborative content history", () => {
     const { content, manager, write } = editor(doc);
     const versions = Array.from({ length: 56 }, (_, i) => `width:${i}px`);
     for (const version of versions) write(version);
-    write(content.toString() + abandonedLabel);
+    write(content.toJSON() + abandonedLabel);
     manager.undo();
     expect(serializedContent(doc)).toContain(abandonedLabel);
 
     Y.applyUpdate(peer, Y.encodeStateAsUpdate(doc));
     peer.getText("content").insert(0, "peer;");
     Y.applyUpdate(doc, Y.encodeStateAsUpdate(peer));
-    write(content.toString() + ";height:10px");
+    write(content.toJSON() + ";height:10px");
     await Promise.resolve();
     expect(manager.canRedo()).toBe(false);
     expect(serializedContent(doc)).not.toContain(abandonedLabel);
     manager.undo();
     for (const version of [...versions].reverse()) {
-      expect(content.toString()).toBe("peer;" + version);
+      expect(content.toJSON()).toBe("peer;" + version);
       manager.undo();
     }
-    expect(content.toString()).toBe("peer;");
+    expect(content.toJSON()).toBe("peer;");
     for (const version of versions) {
       manager.redo();
-      expect(content.toString()).toBe("peer;" + version);
+      expect(content.toJSON()).toBe("peer;" + version);
     }
     manager.redo();
     Y.applyUpdate(peer, Y.encodeStateAsUpdate(doc));
-    expect(peer.getText("content").toString()).toBe(
+    expect(peer.getText("content").toJSON()).toBe(
       "peer;width:55px;height:10px",
     );
     manager.destroy();

@@ -28,7 +28,6 @@ import { normalizeDesignSourceType } from "@shared/source-mode";
 import { useTheme } from "next-themes";
 import { useState, useEffect, useCallback, useRef, useMemo } from "react";
 import { toast } from "sonner";
-import * as Y from "yjs";
 
 import { componentInstanceHasLocalOverrides } from "@/components/design/edit-panel/component-section";
 import { findCanvasIframeForScreen } from "@/components/design/multi-screen/iframe-targeting";
