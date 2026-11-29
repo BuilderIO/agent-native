@@ -31,10 +31,10 @@ try {
     const w=window as typeof window & { __denseEvents:unknown[] };
     w.__denseEvents=[];
     window.addEventListener("message",event=>{
-      if(event.data?.type!=="element-select") return;
+      if(event.data?.type!=="element-select" && event.data?.type!=="element-hover") return;
       const frame=[...document.querySelectorAll<HTMLIFrameElement>("iframe[data-design-preview-iframe]")].find(f=>f.contentWindow===event.source);
       const payload=event.data.payload;
-      if(frame && payload) w.__denseEvents.push({sourceId:payload.sourceId,tag:payload.tagName,text:payload.textContent,filename:frame.closest("[data-screen-shell]")?.querySelector("[data-frame-title]")?.getAttribute("title"),at:performance.now()});
+      if(frame && payload) w.__denseEvents.push({type:event.data.type,sourceId:payload.sourceId,tag:payload.tagName,text:payload.textContent,filename:frame.closest("[data-screen-shell]")?.querySelector("[data-frame-title]")?.getAttribute("title"),at:performance.now()});
     });
   });
   const started=performance.now();
@@ -63,10 +63,23 @@ try {
       await page.keyboard.press("Escape");
       const data=await target.evaluate(el=>({id:el.getAttribute("data-agent-native-node-id"), count:document.querySelectorAll("section.s, section.s > p.c").length}));
       if(data.count!==5000) throw new Error("wrong mounted screen contents");
+      const outlines = async (candidate:typeof target, kind:string) => candidate.evaluate((element,which)=>{
+        const overlay=element.ownerDocument.querySelector<HTMLElement>(`[data-agent-native-edit-overlay="${which}"]`);
+        if(!overlay || getComputedStyle(overlay).display==="none") return false;
+        const a=element.getBoundingClientRect(), b=overlay.getBoundingClientRect();
+        return [a.x-b.x,a.y-b.y,a.width-b.width,a.height-b.height].every(delta=>Math.abs(delta)<1.1);
+      },kind);
+      const startedHover=await page.evaluate(()=>performance.now());
+      await page.keyboard.down("Control");
+      await target.hover({force:true});
+      await expect.poll(()=>outlines(target,"highlight"),{timeout:20000}).toBe(true);
+      const hover=await page.waitForFunction(({file,id,at})=>(window as any).__denseEvents.find((e:any)=>e.type==="element-hover"&&e.at>=at&&e.filename===file&&e.sourceId===id),{file:filename,id:data.id,at:startedHover},{timeout:20000});
+      run.hover=await hover.jsonValue();
+      await page.keyboard.up("Control");
       const input=await page.evaluate(()=>performance.now());
       run.inputAtMs=input;
       await target.click({modifiers:["Control"],force:true,timeout:45000});
-      const confirmation=await page.waitForFunction(({file,id,text,input})=>(window as typeof window & {__denseEvents:{sourceId?:string,tag:string,filename:string,text?:string,at:number}[]}).__denseEvents.find(e=>e.at>=input&&e.filename===file&&e.tag==="p"&&(id?e.sourceId===id:e.text===text)),{file:filename,id:data.id,text:targetText,input},{timeout:30000});
+      const confirmation=await page.waitForFunction(({file,id,text,input})=>(window as typeof window & {__denseEvents:{sourceId?:string,type:string,tag:string,filename:string,text?:string,at:number}[]}).__denseEvents.find(e=>e.type==="element-select"&&e.at>=input&&e.filename===file&&e.tag==="p"&&(id?e.sourceId===id:e.text===text)),{file:filename,id:data.id,text:targetText,input},{timeout:30000});
       run.event=await confirmation.jsonValue();
       await expect(page.getByRole("button",{name:"Typography details"})).toBeVisible({timeout:30000});
       run.confirmedMs=await page.evaluate(()=>performance.now());
@@ -74,6 +87,15 @@ try {
       run.mountedCount=data.count;
       run.expectedText=targetText;
       run.mountedSourceId=data.id;
+      const next=frame.locator("section.s").first().locator("p.c").nth(25);
+      await expect(next).toHaveText("Item "+index+".0.25 lorem ipsum dolor");
+      await page.keyboard.press("Tab");
+      await expect.poll(()=>outlines(next,"selection"),{timeout:20000}).toBe(true);
+      run.tab=await next.getAttribute("data-agent-native-node-id");
+      await page.keyboard.press("Shift+Tab");
+      await expect.poll(()=>outlines(target,"selection"),{timeout:20000}).toBe(true);
+      run.shiftTab=data.id;
+      if(run.tab===run.shiftTab) throw Error("Sibling selection did not change");
       run.ok=true;
       if(index===1) await save("first-source-selection");
     } catch(error) {
