@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   e2e:
-    name: Duplicate retention - ${{ matrix.profile }}
+    name: Layer classes - ${{ matrix.profile }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -23,7 +23,7 @@ jobs:
       fail-fast: false
       matrix:
         shard: [runtime-budget]
-        profile: [full, without-duplicate]
+        profile: [control, candidate]
     services:
       postgres:
         image: ghcr.io/builderio/agent-native-ci-postgres-fallback:17-alpine
@@ -47,6 +47,10 @@ jobs:
       # doing them serially cost ~110s per shard. `docker system prune` is not
       # worth its runtime here: the only image in play is the postgres service,
       # which is running and therefore never pruned.
+      - name: Apply layer class allocation change
+        if: matrix.profile == 'candidate'
+        run: git apply .github/qa-evidence/design-projection-classes/candidate.patch
+
       - name: Free disk for the design build and browser
         run: |
           for dir in /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/.ghcup \
@@ -163,7 +167,7 @@ jobs:
             tail -50 "$RUNNER_TEMP/design-server.log"
             exit 1
           fi
-          pnpm perf:runtime-budget --profile "${{ matrix.profile }}" --base-url "$APP_URL" \
+          pnpm perf:runtime-budget --profile full --base-url "$APP_URL" \
             --out "$RUNNER_TEMP/runtime-budget/result.json" \
             --summary "$GITHUB_STEP_SUMMARY"
 

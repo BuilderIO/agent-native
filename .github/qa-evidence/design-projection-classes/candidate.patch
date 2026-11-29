@@ -1,0 +1,16 @@
+diff --git a/templates/design/shared/code-layer.ts b/templates/design/shared/code-layer.ts
+index 5204d3d516..8eb13afbbf 100644
+--- a/templates/design/shared/code-layer.ts
++++ b/templates/design/shared/code-layer.ts
+@@ -1502,9 +1502,8 @@ function dataAttributeRecord(element: ParsedElement): Record<string, string> {
+ }
+
+ function classList(element: ParsedElement): string[] {
+-  return collapseWhitespace(attributeValue(element, "class") ?? "")
+-    .split(" ")
+-    .filter(Boolean);
++  const classes = collapseWhitespace(attributeValue(element, "class") ?? "");
++  return classes ? classes.split(" ") : [];
+ }
+
+ function parseStyle(value: string | null): Record<string, string> {
