@@ -889,3 +889,41 @@ test("editor readiness stays stable across ordinary overlay mutations", async ({
     )
     .toBe(1);
 });
+
+test("history sequence preserves every saved document and invalidates redo after a new edit", async ({ app }) => {
+  test.setTimeout(360_000);
+  const id = await openPage(app);
+  await clickNode(app, "plain-box");
+  await expect.poll(() => app.selectedLayers()).toEqual(["Plain Box"]);
+  const snapshots = [await app.savedNodes(id)];
+  const count = 32;
+  for (let index = 1; index <= count; index++) {
+    await app.page.keyboard.press("ArrowRight");
+    await app.settled();
+    const next = await app.savedNodes(id);
+    expect(styleOf(next.get("plain-box")).left).toBe((20 + index) + "px");
+    expectOnlyChanged(snapshots[0], next, ["plain-box"]);
+    snapshots.push(next);
+  }
+  for (let index = count - 1; index >= 0; index--) {
+    await app.page.keyboard.press("ControlOrMeta+z");
+    await app.settled();
+    expectOnlyChanged(snapshots[index], await app.savedNodes(id), []);
+  }
+  for (let index = 1; index <= count; index++) {
+    await app.page.keyboard.press("ControlOrMeta+Shift+z");
+    await app.settled();
+    expectOnlyChanged(snapshots[index], await app.savedNodes(id), []);
+  }
+  await app.page.keyboard.press("ControlOrMeta+z");
+  await app.settled();
+  expectOnlyChanged(snapshots[count - 1], await app.savedNodes(id), []);
+  await app.page.keyboard.press("ArrowDown");
+  await app.settled();
+  const fork = await app.savedNodes(id);
+  expectOnlyChanged(snapshots[count - 1], fork, ["plain-box"]);
+  expect(styleOf(fork.get("plain-box")).top).not.toBe(styleOf(snapshots[count - 1].get("plain-box")).top);
+  await app.page.keyboard.press("ControlOrMeta+Shift+z");
+  await app.settled();
+  expectOnlyChanged(fork, await app.savedNodes(id), []);
+});
