@@ -627,7 +627,9 @@ export function useEditorSelectionAndStyles({
   const handleScreenElementHover = useCallback(
     (screenId: string, info: ElementInfo | null) => {
       if (isWheelCameraGestureActive()) return;
-      const projection = getCodeLayerProjectionForScreen(screenId);
+      const projection = info
+        ? getCodeLayerProjectionForScreen(screenId)
+        : null;
       const nextHovered = info
         ? projection
           ? canonicalizeElementInfoFromProjection(projection, info)
