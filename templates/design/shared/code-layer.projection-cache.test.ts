@@ -61,9 +61,10 @@ describe("code layer projection cache", () => {
     const previous = buildCodeLayerProjection(SCREEN, { source: SOURCE });
     const edited = SCREEN.replace("Revenue", "Balance");
     const next = buildCodeLayerProjection(edited, { source: SOURCE });
-    const last = previous.nodes.at(-1)!;
+    const last = previous.nodes[previous.nodes.length - 1];
 
-    expect(next.nodes.at(-1)).toBe(last);
+    expect(last?.textSnippet).toBe("7");
+    expect(next.nodes[next.nodes.length - 1]).toBe(last);
     clearCodeLayerProjectionCache();
     expect(next).toEqual(buildCodeLayerProjection(edited, { source: SOURCE }));
   });
