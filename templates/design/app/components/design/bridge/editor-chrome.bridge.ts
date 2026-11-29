@@ -19387,6 +19387,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var reused = exactCoverSpanForRange(range);
     if (reused) {
       if (!applyInlineStyleProperty(reused, property, value)) return false;
+      unwrapTagsResettingStyle(reused, property, value);
       selection.removeAllRanges();
       var reusedRange = document.createRange();
       reusedRange.selectNodeContents(reused);
@@ -19408,6 +19409,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       span.appendChild(contents);
       range.insertNode(span);
     }
+    unwrapTagsResettingStyle(span, property, value);
     selection.removeAllRanges();
     var nextRange = document.createRange();
     nextRange.selectNodeContents(span);
@@ -19488,6 +19490,28 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     return !!text.trim() && range.toString() === text;
   }
 
+  function unwrapTagsResettingStyle(
+    root: Element,
+    property: unknown,
+    value: unknown,
+  ): void {
+    var cssProperty = normalizeCssPropertyName(property);
+    var valueText = String(value ?? "");
+    var tags = "";
+    if (cssProperty === "font-weight" && valueText !== "") {
+      if (valueText === "normal" || Number(valueText) < 600) tags = "b, strong";
+    } else if (cssProperty === "font-style" && valueText === "normal") {
+      tags = "i, em";
+    }
+    if (!tags) return;
+    Array.prototype.forEach.call(
+      root.querySelectorAll(tags),
+      function (child: Element) {
+        child.replaceWith(...Array.from(child.childNodes));
+      },
+    );
+  }
+
   // Styles the text layer itself and commits it as a layer style; the same
   // property on spans inside it would only override the new value, so it goes.
   function applyWholeTextStyle(
@@ -19508,6 +19532,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         if (!child.getAttribute("style")) child.removeAttribute("style");
       },
     );
+    unwrapTagsResettingStyle(target, cssProperty, value);
     (window.parent as Window).postMessage(
       {
         type: "visual-style-change",
