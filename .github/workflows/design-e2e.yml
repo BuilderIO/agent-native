@@ -130,6 +130,7 @@ jobs:
             exit 1
           fi
           case "$WORKLOAD" in
+            scheduler) cases=(chrome-blank dashboard empty); export DESIGN_FOOTPRINT_HEADED=1 ;;
             vector) cases=(circles path tiger) ;;
             editable) cases=(editable-circles editable-path) ;;
             media) cases=(images novel) ;;
@@ -138,9 +139,11 @@ jobs:
           esac
           [[ "$REPEATS" =~ ^[1-3]$ ]] || exit 2
           status=0
+          display=()
+          if [[ "${DESIGN_FOOTPRINT_HEADED:-0}" = 1 ]]; then display=(xvfb-run -a); fi
           for kind in "${cases[@]}"; do
             for repeat in $(seq 1 "$REPEATS"); do
-              if ! timeout -k 20s 20m pnpm exec tsx scripts/workload-footprint.ts "$kind" "$RUNNER_TEMP/runtime-budget/$kind-$repeat.ndjson"; then
+              if ! timeout -k 20s 20m "${display[@]}" pnpm exec tsx scripts/workload-footprint.ts "$kind" "$RUNNER_TEMP/runtime-budget/$kind-$repeat.ndjson"; then
                 status=1
                 if [[ "$kind" = novel || "$kind" = paste-novel ]]; then
                   fallback=small-text

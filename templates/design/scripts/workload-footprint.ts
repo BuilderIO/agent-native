@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { appendFileSync, readFileSync, readdirSync } from "node:fs";
+import { appendFileSync, readFileSync, readdirSync, existsSync } from "node:fs";
 
 import { chromium, type Page } from "@playwright/test";
 
@@ -21,6 +21,8 @@ if (
   !destination ||
   ![
     "empty",
+    "chrome-blank",
+    "dashboard",
     "circles",
     "editable-circles",
     "editable-path",
@@ -236,7 +238,8 @@ async function create(content = html(0)) {
   });
   return id;
 }
-function footprint(root: number) {
+function footprint(root: number, roles: Map<number, string>) {
+  const rolesPss: Record<string, number> = {};
   const parent = new Map<number, number>();
   for (const ent of readdirSync("/proc"))
     if (/^\d+$/.test(ent)) {
@@ -265,28 +268,35 @@ function footprint(root: number) {
       text = readFileSync("/proc/" + pid + "/smaps_rollup", "utf8");
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code === "ENOENT") continue;
-      text = execFileSync(
-        "sudo",
-        ["-n", "cat", "/proc/" + pid + "/smaps_rollup"],
-        { encoding: "utf8" },
-      );
+      try {
+        text = execFileSync(
+          "sudo",
+          ["-n", "cat", "/proc/" + pid + "/smaps_rollup"],
+          { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
+        );
+      } catch (fallbackError) {
+        if (!existsSync("/proc/" + pid + "/smaps_rollup")) continue;
+        throw fallbackError;
+      }
     }
     const number = (k: string) => {
       const m = text.match(new RegExp("^" + k + ":\\s+(\\d+) kB", "m"));
       if (!m) throw Error("Missing " + k);
       return +m[1];
     };
+    const role = roles.get(pid) ?? "unclassified";
+    rolesPss[role] = (rolesPss[role] ?? 0) + number("Pss");
     pssKiB += number("Pss");
     rssKiB += number("Rss");
     privateKiB += number("Private_Clean") + number("Private_Dirty");
     count++;
   }
   if (!count) throw Error("Browser process tree unavailable");
-  return { pssKiB, rssKiB, privateKiB, processes: count };
+  return { pssKiB, rssKiB, privateKiB, processes: count, rolesPss };
 }
 const server = await chromium.launchServer({
   channel: "chromium",
-  headless: true,
+  headless: process.env.DESIGN_FOOTPRINT_HEADED !== "1",
 });
 const browser = await chromium.connect(server.wsEndpoint());
 const ctx = await browser.newContext({
@@ -300,7 +310,15 @@ async function measure(stage: string) {
   await new Promise((r) => setTimeout(r, 2000));
   const samples = [];
   for (let i = 0; i < 3; i++) {
-    samples.push(footprint(server.process().pid!));
+    const root = await browser.newBrowserCDPSession();
+    const { processInfo } = await root.send("SystemInfo.getProcessInfo");
+    await root.detach();
+    samples.push(
+      footprint(
+        server.process().pid!,
+        new Map(processInfo.map((v) => [v.id, v.type])),
+      ),
+    );
     await new Promise((r) => setTimeout(r, 400));
   }
   const isolates = new Map<string, number>();
@@ -607,6 +625,7 @@ async function nativeEdit(page: Page) {
 try {
   emit("environment", {
     browser: browser.version(),
+    headed: process.env.DESIGN_FOOTPRINT_HEADED === "1",
     sourceBytes: Buffer.byteLength(html(0)),
     ...(rebuiltTiger
       ? {
@@ -621,9 +640,22 @@ try {
       "Linux Chromium process-tree PSS, RSS, private clean+dirty; natural settle. JS only page isolates.",
   });
   const home = await ctx.newPage();
-  await home.goto(base + "/home", { waitUntil: "networkidle" });
+  if (workload !== "chrome-blank")
+    await home.goto(base + "/home", { waitUntil: "networkidle" });
   await measure("zero");
-  if (workload.startsWith("paste-")) {
+  if (workload === "chrome-blank" || workload === "dashboard") {
+    const url = workload === "chrome-blank" ? "about:blank" : base + "/home";
+    for (let i = 1; i <= 15; i++) {
+      const p = i === 1 ? home : await ctx.newPage();
+      pages.push(p);
+      await p.goto(url, { waitUntil: "networkidle" });
+      await p.bringToFront();
+      if ([5, 10, 15].includes(i)) await measure("open-" + i);
+    }
+    for (const p of pages.slice(1)) await p.close();
+    pages.length = 0;
+    await measure("closed");
+  } else if (workload.startsWith("paste-")) {
     const id = await create();
     pages.push(home);
     await open(home, id);
@@ -700,25 +732,27 @@ try {
       }
     }
   }
-  for (const p of pages.slice(1)) await p.close();
-  pages.length = 1;
-  await home.goto(base + "/home", { waitUntil: "networkidle" });
-  pages.length = 0;
-  await measure("closed");
-  pages.push(home);
-  await open(home, ids[0]);
-  await measure("reopened");
-  try {
-    await camera(home);
-  } catch (error) {
-    emit("camera-failed", { error: String(error).slice(0, 450) });
-  }
-  if (workload !== "empty" && !workload.startsWith("paste-")) {
+  if (workload !== "chrome-blank" && workload !== "dashboard") {
+    for (const p of pages.slice(1)) await p.close();
+    pages.length = 1;
+    await home.goto(base + "/home", { waitUntil: "networkidle" });
+    pages.length = 0;
+    await measure("closed");
+    pages.push(home);
+    await open(home, ids[0]);
+    await measure("reopened");
     try {
-      await nativeEdit(home);
+      await camera(home);
     } catch (error) {
-      emit("native-edit-failed", { error: String(error).slice(0, 650) });
-      process.exitCode = 1;
+      emit("camera-failed", { error: String(error).slice(0, 450) });
+    }
+    if (workload !== "empty" && !workload.startsWith("paste-")) {
+      try {
+        await nativeEdit(home);
+      } catch (error) {
+        emit("native-edit-failed", { error: String(error).slice(0, 650) });
+        process.exitCode = 1;
+      }
     }
   }
 } catch (error) {
