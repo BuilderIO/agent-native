@@ -68,11 +68,11 @@ describe("selection handle hit geometry", () => {
         await page.mouse.move(x, y);
         expect(
           await page.evaluate(
-            ([x, y]) => {
+            ({ x, y }) => {
               const hit = document.elementFromPoint(x, y);
               return hit && getComputedStyle(hit).cursor;
             },
-            [x, y],
+            { x, y },
           ),
         ).toBe("nwse-resize");
         await page.mouse.down();
@@ -104,7 +104,7 @@ describe("selection handle hit geometry", () => {
         expect(insetX).toBeCloseTo(insetY, 1);
         await page.mouse.move(x, y);
         const overlapsResize = await page.evaluate(
-          ([x, y, radius]) => {
+          ({ x, y, radius }) => {
             return Array.from(
               { length: 32 },
               (_, index) => (index * Math.PI) / 16,
@@ -121,7 +121,7 @@ describe("selection handle hit geometry", () => {
                 );
             });
           },
-          [x, y, bounds.width / 2],
+          { x, y, radius: bounds.width / 2 },
         );
         expect(overlapsResize).toBe(false);
       }
