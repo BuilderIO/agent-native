@@ -46,15 +46,13 @@ export function selectSourceDemand({
   requiredIds?: ScreenIds;
   /** Screens showing a loaded preview or editor. */
   paintedIds?: ScreenIds;
-  /** Visible bounds after the camera commits its transform. */
   viewport?: OverscannedViewportBounds | null;
   /** Screens near the viewport, previewed after every on-screen one. */
   overscannedViewport?: OverscannedViewportBounds | null;
   previewBudget?: number;
   /**
    * `board` keeps board order within each band, so the list changes only as
-   * screens cross the viewport. During camera movement, `suspended` keeps
-   * already mounted sources pinned until the camera commits its new bounds.
+   * screens cross the viewport, not as the camera moves.
    */
   previewOrder?: "distance" | "board" | "suspended";
 }): SourceDemand {
