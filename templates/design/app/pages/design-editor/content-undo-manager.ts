@@ -7,17 +7,23 @@ export class ContentUndoManager extends Y.UndoManager {
     super.clear(clearUndoStack, clearRedoStack);
 
     if (!this.doc.gc) return;
-    if ((!clearUndoStack || !undo.length) && (!clearRedoStack || !redo.length)) {
+    if (
+      (!clearUndoStack || !undo.length) &&
+      (!clearRedoStack || !redo.length)
+    ) {
       return;
     }
     const discarded = [
       ...(clearUndoStack ? undo : []),
       ...(clearRedoStack ? redo : []),
     ];
-    const deletions = Y.mergeDeleteSets(discarded.map((item) => item.deletions));
+    const deletions = Y.mergeDeleteSets(
+      discarded.map((item) => item.deletions),
+    );
     const doc = this.doc;
     queueMicrotask(() => {
-      if (!doc.isDestroyed) Y.tryGc(deletions, doc.store, doc.gcFilter);
+      if (doc.gc && !doc.isDestroyed)
+        Y.tryGc(deletions, doc.store, doc.gcFilter);
     });
   }
 }
