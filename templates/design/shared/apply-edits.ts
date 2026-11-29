@@ -65,13 +65,29 @@ export function applyOneEdit(
         ? `${exact} places (exact) and ${flexible} places (whitespace-insensitive)`
         : `${flexible} places (whitespace-insensitive)`;
     throw new ApplyEditConflictError(
-      `Edit ${index + 1}: "search" matched ${detail} — add more surrounding context so it matches exactly one location.`,
+      `Edit ${index + 1}: "search" matched ${detail}${matchLinesHint(content, matches ? re : null)} — add more surrounding context so it matches exactly one location.`,
     );
   }
 
   throw new ApplyEditConflictError(
     `Edit ${index + 1}: search text was not found in the file.${nearMissHint(content, search)} Read the current file (get-design-snapshot) and copy the exact text you want to change.`,
   );
+}
+
+const MAX_LISTED_MATCH_LINES = 8;
+
+function matchLinesHint(content: string, re: RegExp | null): string {
+  if (!re) return "";
+  const lines: number[] = [];
+  let total = 0;
+  for (const match of content.matchAll(re)) {
+    total += 1;
+    if (lines.length < MAX_LISTED_MATCH_LINES) {
+      lines.push(content.slice(0, match.index).split("\n").length);
+    }
+  }
+  const more = total > lines.length ? `, +${total - lines.length} more` : "";
+  return ` (starting at line ${lines.join(", ")}${more})`;
 }
 
 function nearMissHint(content: string, search: string): string {
