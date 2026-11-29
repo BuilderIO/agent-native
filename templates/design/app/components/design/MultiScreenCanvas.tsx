@@ -12544,8 +12544,11 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     undrawnEditorPreviewReady,
   ]);
   const screenContentById = useMemo(() => {
-    if (!renderScreenContent) return new Map<string, ReactNode>();
     const cache = screenContentCacheRef.current;
+    if (!renderScreenContent) {
+      cache.clear();
+      return new Map<string, ReactNode>();
+    }
     const next = new Map<string, ReactNode>();
     canvasFrames.forEach(({ screen, metadata, geometry }) => {
       if (screen.sourceState && screen.sourceState !== "ready") return;
@@ -12575,6 +12578,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     pruneScreenContentCache(
       cache,
       new Set(canvasFrames.map(({ screen }) => screen.id)),
+      renderScreenContent,
     );
     contentScreenIdsRef.current = new Set(next.keys());
     return next;
