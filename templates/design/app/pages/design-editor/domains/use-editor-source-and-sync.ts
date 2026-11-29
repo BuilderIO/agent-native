@@ -6,7 +6,7 @@ import {
 } from "@agent-native/core/client/hooks";
 import { useFormatters } from "@agent-native/core/client/i18n";
 import { useFileUploadStatus } from "@agent-native/core/client/uploads";
-import { pinCodeLayerDocuments } from "@shared/code-layer";
+import { pinCodeLayerDocuments, projectionCacheCensus } from "@shared/code-layer";
 import { extractProps } from "@shared/component-model";
 import { normalizeScreenHtml } from "@shared/screen-annotation";
 import {
@@ -578,6 +578,33 @@ export function useEditorSourceAndSync({
     () => files.map((file) => file.id).join("\u0000"),
     [files],
   );
+  useEffect(() => {
+    const read = () => {
+      const queries = queryClient.getQueryCache().getAll();
+      const mutations = queryClient.getMutationCache().getAll();
+      const summarize = (input: unknown[]) => {
+        let chars = 0, strings = 0;
+        const seen = new Set<object>();
+        while (input.length && seen.size < 500_000) {
+          const value = input.pop();
+          if (typeof value === "string") { chars += value.length; strings++; }
+          else if (value && typeof value === "object" && !seen.has(value)) {
+            seen.add(value);
+            for (const item of Object.values(value)) input.push(item);
+          }
+        }
+        return {chars, strings, objects: seen.size, truncated: input.length > 0};
+      };
+      return {
+        projection: projectionCacheCensus(),
+        queries: queries.length, queryPayload: summarize(queries.map(q => q.state.data)),
+        mutations: mutations.length, mutationPayload: summarize(mutations.flatMap(m => [m.state.data, m.state.variables])),
+        undoDepth: undoManagerRef.current?.undoStack.length, redoDepth: undoManagerRef.current?.redoStack.length
+      };
+    };
+    Object.assign(window, {__designCacheCensus: read});
+    return () => { Reflect.deleteProperty(window, "__designCacheCensus"); };
+  }, [queryClient, undoManagerRef]);
   const projectionPinOwner = useId();
   const [applyingTemplateId, setApplyingTemplateId] = useState<string | null>(
     null,

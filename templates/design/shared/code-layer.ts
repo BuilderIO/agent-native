@@ -3527,6 +3527,16 @@ export function pinCodeLayerDocuments(
   else pinnedDocumentsByOwner.delete(owner);
 }
 
+export function projectionCacheCensus() {
+  let pinnedVariants = 0, variants = 0, maxVariantsPerDocument = 0, projectedNodes = 0;
+  for (const [html, sources] of projectionCache) {
+    if (isPinnedDocument(html)) pinnedVariants += sources.size;
+    variants += sources.size;
+    maxVariantsPerDocument = Math.max(maxVariantsPerDocument, sources.size);
+    for (const build of sources.values()) projectedNodes += build.projection.nodes.length;
+  }
+  return {documents: projectionCache.size, projectionCacheChars, variants, pinnedVariants, maxVariantsPerDocument, projectedNodes, parsedElementsCacheChars, styleReadCacheChars};
+}
 function isPinnedDocument(html: string): boolean {
   for (const pinned of pinnedDocumentsByOwner.values()) {
     if (pinned.has(html)) return true;

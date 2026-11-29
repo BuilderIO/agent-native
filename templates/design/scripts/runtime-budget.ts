@@ -978,7 +978,10 @@ async function runSession() {
     });
     await page.keyboard.press("Escape");
     await step("finalZoom", () => zoomTo(8));
-    heapSeries.push(await readRendererMemory());
+    const memory = await readRendererMemory();
+    const census = await page.evaluate(() => (window as any).__designCacheCensus());
+    console.log("cache-census " + JSON.stringify({round: iteration + 1, memory, census}));
+    heapSeries.push(Object.assign(memory, {census}));
     if (iteration === budgets.iterations - 1) {
       const { profile } = await cdp.send("HeapProfiler.stopSampling");
       if (values.out) writeFileSync(values.out + ".heapprofile", JSON.stringify(profile));
