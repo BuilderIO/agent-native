@@ -1575,10 +1575,15 @@ const STYLE_READ_CACHE_MAX_CHARS = 4_000_000;
 const styleReadCache = new Map<string, StyleDeclarationsRead>();
 let styleReadCacheChars = 0;
 
+// A CSS substring retained by a module cache can keep its whole source document alive.
+function detachedStyleText(value: string): string {
+  return (" " + value).slice(1);
+}
+
 function readStyleDeclarations(value: string): StyleDeclarationsRead {
   const cached = styleReadCache.get(value);
   if (cached) return cached;
-  value = (" " + value).slice(1);
+  value = detachedStyleText(value);
   let parsed: StyleDeclarationsRead;
   try {
     parsed = {
@@ -2270,7 +2275,7 @@ function styleTokensFor(element: ParsedElement): StyleToken[] {
   const tokens: StyleToken[] = [];
 
   const classValue = attributeValue(element, "class") ?? "";
-  const groups = parseClassGroups(classValue);
+  const groups = parseClassGroups(detachedStyleText(classValue));
 
   const propertyMap = new Map<
     VisualStyleProperty,
