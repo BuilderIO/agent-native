@@ -130,7 +130,7 @@ export interface QueueFileContentSaveArgs {
     deferCollabReconcile?: boolean,
   ) => void;
   operationSource: string;
-  expectedActorEmail?: string | null;
+  saveScope?: FileContentSaveRequest["saveScope"];
   pendingFileSavesRef: RefObject<Record<string, FileContentSaveRequest>>;
   saveFileContent: (
     pending: FileContentSaveRequest,
@@ -176,7 +176,7 @@ export function runQueueFileContentSave(
     latestFileSaveForUnloadRef,
     markPendingLocalFileContent,
     operationSource,
-    expectedActorEmail,
+    saveScope,
     pendingFileSavesRef,
     saveFileContent,
     setTimer,
@@ -204,7 +204,7 @@ export function runQueueFileContentSave(
       operationSource,
       operationRevision,
       expectedVersionHash,
-      expectedActorEmail,
+      saveScope,
       identityMigrationSourceContent: options.identityMigrationSourceContent,
       deferCollabReconcile: options.deferCollabReconcile,
     },
@@ -484,7 +484,7 @@ export function runSaveFileContent(
       rememberSaveContent(pending.id, pending.content);
       const request = {
         id: pending.id,
-        expectedActorEmail: pending.expectedActorEmail,
+        expectedActorEmail: pending.saveScope?.actorEmail,
         syncCollab: pending.syncCollab,
         operationSource: pending.operationSource,
         operationRevision: pending.operationRevision,

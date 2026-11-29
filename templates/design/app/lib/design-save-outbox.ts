@@ -838,12 +838,7 @@ export async function drainDesignSaveOutbox(options: {
           name: string,
           params: Record<string, unknown>,
         ) => Promise<unknown>
-      )(
-        actionName,
-        actionName === "update-file"
-          ? { expectedActorEmail: options.expectedActorEmail, ...payload }
-          : payload,
-      ));
+      )(actionName, payload));
   const storage = options.storage ?? indexedDbStorage;
   await storage.pruneOlderThan(Date.now() - DESIGN_SAVE_OUTBOX_RETENTION_MS);
   const { ownOperationSource } = options;
@@ -858,7 +853,13 @@ export async function drainDesignSaveOutbox(options: {
     drainEntries(
       options.designId,
       options.actorScope,
-      invokeAction,
+      (name, payload) =>
+        invokeAction(
+          name,
+          name === "update-file" && payload.expectedActorEmail === undefined
+            ? { ...payload, expectedActorEmail: options.expectedActorEmail }
+            : payload,
+        ),
       storage,
       options.merge,
       isReplayable,
