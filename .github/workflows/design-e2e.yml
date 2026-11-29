@@ -11,7 +11,7 @@ on:
         type: string
 
 concurrency:
-  group: design-e2e-${{ github.event.pull_request.number || github.ref }}
+  group: design-workload-${{ github.ref }}-${{ inputs.workload }}
   cancel-in-progress: true
 
 permissions:
@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   e2e:
-    name: ${{ matrix.shard == 'runtime-budget' && 'Runtime budget' || github.event_name == 'pull_request' && 'Design PR E2E' || format('Shard {0}/16', matrix.shard) }}
+    name: Footprint for ${{ inputs.workload }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -130,7 +130,7 @@ jobs:
             exit 1
           fi
           for repeat in $(seq 1 "$REPEATS"); do
-            pnpm exec tsx scripts/workload-footprint.ts "$WORKLOAD" "$RUNNER_TEMP/runtime-budget/session-$repeat.ndjson"
+            timeout -k 30s 20m pnpm exec tsx scripts/workload-footprint.ts "$WORKLOAD" "$RUNNER_TEMP/runtime-budget/session-$repeat.ndjson"
           done
 
       - name: Upload runtime budget measurements

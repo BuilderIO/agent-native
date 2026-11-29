@@ -1,106 +1,556 @@
-import { appendFileSync, readFileSync, readdirSync } from "node:fs";
-import { execFileSync } from "node:child_process";
-import { chromium, type Page } from "@playwright/test";
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { appendFileSync, readFileSync, readdirSync } from "node:fs";
+
+import { chromium, type Page } from "@playwright/test";
+
+import {
+  digest,
+  escapeText,
+  image,
+  novel,
+  tiger,
+} from "./workload-fixtures.ts";
 
 const [workload, destination] = process.argv.slice(2);
 const base = process.env.APP_URL;
-if (!base || !destination || !["empty","circles","path"].includes(workload)) throw Error("Expected a local Design URL, supported workload and results file");
+if (
+  !base ||
+  !destination ||
+  ![
+    "empty",
+    "circles",
+    "path",
+    "tiger",
+    "images",
+    "novel",
+    "small-text",
+  ].includes(workload)
+)
+  throw Error(
+    "Expected a local Design URL, supported workload and results file",
+  );
 const objectCount = 2048;
-function geometry() {
+const sample =
+  'id="bench-sample" data-agent-native-node-id="bench-sample" data-agent-native-layer-name="Workload sample"';
+const illustration =
+  workload === "tiger"
+    ? (await tiger())
+        .replace(/^[\s\S]*?(?=<svg)/, "")
+        .replace("<svg ", "<svg data-benchmark-shapes ")
+        .replace("<path ", "<path " + sample + " ")
+    : "";
+const rawText = ["novel", "small-text"].includes(workload) ? await novel() : "";
+const text = (
+  workload === "small-text"
+    ? Buffer.from(rawText).subarray(0, 200000).toString("utf8")
+    : rawText
+)
+  .replaceAll("\r\n", "\n")
+  .replaceAll("\r", "\n");
+const textHash = digest(text);
+const assets: string[] = [],
+  assetHashes = new Set<string>();
+let expected = 0;
+function geometry(count: number) {
   if (workload === "empty") return "";
-  const shape = workload === "circles" ? Array.from({length:objectCount},(_,i) => '<circle cx="'+(4+i%64*8)+'" cy="'+(8+Math.floor(i/64)*16)+'" r="3"/>').join("") : '<path d="M256 256 '+Array.from({length:objectCount},(_,i) => {
-    const a = 2*Math.PI*i/objectCount, b = 2*Math.PI*(i+.5)/objectCount;
-    return "C"+[256+230*Math.cos(a),256+230*Math.sin(a),256+230*Math.cos(b),256+230*Math.sin(b),256,256].map(n=>n.toFixed(3)).join(" ");
-  }).join(" ")+' Z"/>';
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">'+shape+'</svg>';
+  if (workload === "tiger") return illustration;
+  if (workload === "images")
+    return assets
+      .slice(0, count)
+      .map(
+        (src, i) =>
+          "<img " +
+          (i === 0 ? sample : "") +
+          ' data-benchmark-image="' +
+          i +
+          '" width="32" height="32" src="' +
+          src +
+          '" />',
+      )
+      .join("");
+  if (rawText)
+    return Array.from(
+      { length: count },
+      (_, i) =>
+        "<pre " +
+        (i === 0 ? sample : "") +
+        ' data-benchmark-text="yes" style="width:480px;white-space:pre-wrap">' +
+        escapeText(text) +
+        "</pre>",
+    ).join("");
+  const shape =
+    workload === "circles"
+      ? Array.from(
+          { length: objectCount },
+          (_, i) =>
+            "<circle " +
+            (i === 0 ? sample : "") +
+            ' cx="' +
+            (4 + (i % 64) * 8) +
+            '" cy="' +
+            (8 + Math.floor(i / 64) * 16) +
+            '" r="3"/>',
+        ).join("")
+      : "<path " +
+        sample +
+        ' d="M256 256 ' +
+        Array.from({ length: objectCount }, (_, i) => {
+          const a = (2 * Math.PI * i) / objectCount,
+            b = (2 * Math.PI * (i + 0.5)) / objectCount;
+          return (
+            "C" +
+            [
+              256 + 230 * Math.cos(a),
+              256 + 230 * Math.sin(a),
+              256 + 230 * Math.cos(b),
+              256 + 230 * Math.sin(b),
+              256,
+              256,
+            ]
+              .map((n) => n.toFixed(3))
+              .join(" ")
+          );
+        }).join(" ") +
+        ' Z"/>';
+  return (
+    '<svg data-benchmark-shapes xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">' +
+    shape +
+    "</svg>"
+  );
 }
-const content = '<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;width:512px;height:512px;background:white}</style></head><body data-benchmark-canvas="yes">'+geometry()+'</body></html>';
+const html = (count: number) =>
+  '<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;width:512px;height:512px;background:white}</style></head><body data-benchmark-canvas="yes">' +
+  geometry(count) +
+  "</body></html>";
+const fileIds: string[] = [];
+async function uploadImages(to: number) {
+  while (assets.length < to) {
+    const i = assets.length,
+      data = image(i),
+      hash = digest(data);
+    assert.ok(!assetHashes.has(hash));
+    assetHashes.add(hash);
+    const receipt = await action("upload-image", {
+      filename: "raster-" + i + ".png",
+      data: "data:image/png;base64," + data.toString("base64"),
+    });
+    assert.equal(typeof receipt.url, "string");
+    assert.ok(!assets.includes(receipt.url));
+    assets.push(receipt.url);
+  }
+}
 const ids: string[] = [];
-const emit = (phase:string,data:object) => {const row = JSON.stringify({phase,workload,...data});appendFileSync(destination,row+"\n");console.log(row);};
-async function action(name:string,input:unknown) {
- const res = await fetch(base+"/_agent-native/actions/"+name,{method:"POST",headers:{"Content-Type":"application/json","X-Agent-Native-CSRF":"1"},body:JSON.stringify(input)});
- if (!res.ok) throw Error(name+" "+res.status+" "+(await res.text()).slice(0,300));return await res.json();
+const emit = (phase: string, data: object) => {
+  const row = JSON.stringify({ phase, workload, ...data });
+  appendFileSync(destination, row + "\n");
+  console.log(row);
+};
+async function action(name: string, input: unknown) {
+  const res = await fetch(base + "/_agent-native/actions/" + name, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Agent-Native-CSRF": "1" },
+    body: JSON.stringify(input),
+    signal: AbortSignal.timeout(60_000),
+  });
+  if (!res.ok)
+    throw Error(
+      name + " " + res.status + " " + (await res.text()).slice(0, 300),
+    );
+  return await res.json();
 }
-async function create() {
- const {id} = await action("create-design",{title:"Workload footprint "+workload+" "+(ids.length+1),projectType:"prototype"}); assert.ok(id);ids.push(id);
- const file = await action("create-file",{designId:id,filename:"canvas.html",content,fileType:"html"});
- await action("update-design",{id,dataOperations:["width","height"].map(k=>({op:"set",path:["canvasFrames",file.id,k],value:512}))});
- return id;
+async function create(content = html(0)) {
+  const { id } = await action("create-design", {
+    title: "Workload footprint " + workload + " " + (ids.length + 1),
+    projectType: "prototype",
+  });
+  assert.ok(id);
+  ids.push(id);
+  const file = await action("create-file", {
+    designId: id,
+    filename: "canvas.html",
+    content,
+    fileType: "html",
+  });
+  fileIds.push(file.id);
+  await action("update-design", {
+    id,
+    dataOperations: [
+      ...["canvasFrames", "screenMetadata"].flatMap((group) =>
+        ["width", "height"].map((k) => ({
+          op: "set",
+          path: [group, file.id, k],
+          value: 512,
+        })),
+      ),
+      {
+        op: "set",
+        path: ["screenMetadata", file.id, "heightPinned"],
+        value: true,
+      },
+      {
+        op: "set",
+        path: ["screenMetadata", file.id, "heightMode"],
+        value: "fixed",
+      },
+    ],
+  });
+  return id;
 }
-function footprint(root:number) {
- const parent = new Map<number,number>();
- for (const ent of readdirSync("/proc")) if (/^\d+$/.test(ent)) {
-   try {const st = readFileSync("/proc/"+ent+"/stat","utf8");parent.set(+ent,Number(st.slice(st.lastIndexOf(")")+2).split(" ")[1]));} catch(error) {if ((error as NodeJS.ErrnoException).code!=="ENOENT") throw error;}
- }
- function owned(pid:number){while(pid>1&&pid!==root) pid=parent.get(pid)??0;return pid===root;}
- const pids = Array.from(parent.keys()).filter(owned);
- let pssKiB=0,rssKiB=0,privateKiB=0,count=0;
- for (const pid of pids) {
-   let text:string;
-   try {text=readFileSync("/proc/"+pid+"/smaps_rollup","utf8");}
-   catch(error) {
-     if ((error as NodeJS.ErrnoException).code==="ENOENT") continue;
-     text=execFileSync("sudo",["-n","cat","/proc/"+pid+"/smaps_rollup"],{encoding:"utf8"});
-   }
-   const number=(k:string)=>{const m=text.match(new RegExp("^"+k+":\\s+(\\d+) kB","m"));if(!m)throw Error("Missing "+k);return +m[1];};
-   pssKiB+=number("Pss");rssKiB+=number("Rss");privateKiB+=number("Private_Clean")+number("Private_Dirty");count++;
- }
- if (!count) throw Error("Browser process tree unavailable");
- return {pssKiB,rssKiB,privateKiB,processes:count};
+function footprint(root: number) {
+  const parent = new Map<number, number>();
+  for (const ent of readdirSync("/proc"))
+    if (/^\d+$/.test(ent)) {
+      try {
+        const st = readFileSync("/proc/" + ent + "/stat", "utf8");
+        parent.set(
+          +ent,
+          Number(st.slice(st.lastIndexOf(")") + 2).split(" ")[1]),
+        );
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+      }
+    }
+  function owned(pid: number) {
+    while (pid > 1 && pid !== root) pid = parent.get(pid) ?? 0;
+    return pid === root;
+  }
+  const pids = Array.from(parent.keys()).filter(owned);
+  let pssKiB = 0,
+    rssKiB = 0,
+    privateKiB = 0,
+    count = 0;
+  for (const pid of pids) {
+    let text: string;
+    try {
+      text = readFileSync("/proc/" + pid + "/smaps_rollup", "utf8");
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === "ENOENT") continue;
+      text = execFileSync(
+        "sudo",
+        ["-n", "cat", "/proc/" + pid + "/smaps_rollup"],
+        { encoding: "utf8" },
+      );
+    }
+    const number = (k: string) => {
+      const m = text.match(new RegExp("^" + k + ":\\s+(\\d+) kB", "m"));
+      if (!m) throw Error("Missing " + k);
+      return +m[1];
+    };
+    pssKiB += number("Pss");
+    rssKiB += number("Rss");
+    privateKiB += number("Private_Clean") + number("Private_Dirty");
+    count++;
+  }
+  if (!count) throw Error("Browser process tree unavailable");
+  return { pssKiB, rssKiB, privateKiB, processes: count };
 }
-const server=await chromium.launchServer({channel:"chromium",headless:true});
-const browser=await chromium.connect(server.wsEndpoint());
-const ctx=await browser.newContext({viewport:{width:1280,height:800},deviceScaleFactor:1});
-const pages:Page[]=[];
-async function measure(stage:string) {
- await new Promise(r=>setTimeout(r,2000));
- const samples=[];
- for(let i=0;i<3;i++){samples.push(footprint(server.process().pid!));await new Promise(r=>setTimeout(r,400));}
- const isolates=new Map<string,number>();
- for(const page of ctx.pages()){
-   const session=await ctx.newCDPSession(page);
-   const {id}=await session.send("Runtime.getIsolateId");
-   const {usedSize}=await session.send("Runtime.getHeapUsage");isolates.set(id,usedSize);await session.detach();
- }
- emit("measurement",{stage,documents:pages.length,footprint:samples,pageIsolateCount:isolates.size,pageIsolateUsedBytes:[...isolates.values()].reduce((a,b)=>a+b,0)});
+const server = await chromium.launchServer({
+  channel: "chromium",
+  headless: true,
+});
+const browser = await chromium.connect(server.wsEndpoint());
+const ctx = await browser.newContext({
+  viewport: { width: 1280, height: 800 },
+  deviceScaleFactor: 1,
+});
+const pages: Page[] = [];
+async function measure(stage: string) {
+  await new Promise((r) => setTimeout(r, 2000));
+  const samples = [];
+  for (let i = 0; i < 3; i++) {
+    samples.push(footprint(server.process().pid!));
+    await new Promise((r) => setTimeout(r, 400));
+  }
+  const isolates = new Map<string, number>();
+  for (const page of ctx.pages()) {
+    const session = await ctx.newCDPSession(page);
+    const { id } = await session.send("Runtime.getIsolateId");
+    const { usedSize } = await session.send("Runtime.getHeapUsage");
+    isolates.set(id, usedSize);
+    await session.detach();
+  }
+  emit("measurement", {
+    stage,
+    documents: pages.length,
+    footprint: samples,
+    pageIsolateCount: isolates.size,
+    pageIsolateUsedBytes: [...isolates.values()].reduce((a, b) => a + b, 0),
+  });
 }
-async function inspect(page:Page) {
- const end=Date.now()+45000;
- while(Date.now()<end) {
-   for(const frame of page.frames().slice(1)) {
-     try {
-       const data=await frame.evaluate(()=>{
-         const body=document.querySelector('body[data-benchmark-canvas]');
-         if (!body)return null;
-         const rect=body.getBoundingClientRect();
-         return {width:rect.width,height:rect.height,circles:body.querySelectorAll("svg circle").length,paths:body.querySelectorAll("svg path").length,cubics:(body.querySelector("svg path")?.getAttribute("d")?.match(/C/g)??[]).length};
-       });
-       if(data){assert.equal(data.width,512);assert.equal(data.height,512);assert.equal(data.circles,workload==="circles"?2048:0);assert.equal(data.cubics,workload==="path"?2048:0);assert.equal(data.paths,workload==="path"?1:0);return data;}
-     }catch(error){if(!/Execution context was destroyed|Frame was detached/.test(String(error)))throw error;}
-   }
-   await new Promise(r=>setTimeout(r,150));
- }
- throw Error("Rendered benchmark canvas missing; frames="+page.frames().length);
+async function inspect(page: Page) {
+  const end = Date.now() + 45000;
+  while (Date.now() < end) {
+    for (const frame of page.frames().slice(1)) {
+      try {
+        const data = await frame.evaluate(
+          async ({ kind, count }) => {
+            const body = document.querySelector("body[data-benchmark-canvas]");
+            if (!body) return null;
+            const imgs = Array.from(
+              body.querySelectorAll<HTMLImageElement>(
+                "img[data-benchmark-image]",
+              ),
+            );
+            const boxes = Array.from(
+              body.querySelectorAll("pre[data-benchmark-text]"),
+            );
+            if (
+              (kind === "images" && imgs.length !== count) ||
+              (["novel", "small-text"].includes(kind) && boxes.length !== count)
+            )
+              return null;
+            const pixelKeys = new Set<string>(),
+              textDigests = new Set<string>();
+            if (imgs.length) {
+              const c = document.createElement("canvas");
+              c.width = c.height = 1;
+              const ctx = c.getContext("2d", { willReadFrequently: true })!;
+              for (const img of imgs) {
+                await img.decode();
+                if (img.naturalWidth !== 1024 || img.naturalHeight !== 1024)
+                  throw Error("Image dimensions changed");
+                ctx.drawImage(img, 0, 0, 1, 1, 0, 0, 1, 1);
+                pixelKeys.add(
+                  Array.from(ctx.getImageData(0, 0, 1, 1).data).join(","),
+                );
+              }
+            }
+            for (const box of boxes) {
+              const hash = await crypto.subtle.digest(
+                "SHA-256",
+                new TextEncoder().encode(box.textContent ?? ""),
+              );
+              textDigests.add(
+                Array.from(new Uint8Array(hash), (b) =>
+                  b.toString(16).padStart(2, "0"),
+                ).join(""),
+              );
+            }
+            const rect = body.getBoundingClientRect();
+            return {
+              images: imgs.length,
+              pixelKeys: pixelKeys.size,
+              boxes: boxes.length,
+              textDigests: [...textDigests],
+              groups: body.querySelectorAll("svg[data-benchmark-shapes] g")
+                .length,
+              width: rect.width,
+              height: rect.height,
+              circles: body.querySelectorAll(
+                "svg[data-benchmark-shapes] circle",
+              ).length,
+              paths: body.querySelectorAll("svg[data-benchmark-shapes] path")
+                .length,
+              cubics: (
+                body
+                  .querySelector("svg[data-benchmark-shapes] path")
+                  ?.getAttribute("d")
+                  ?.match(/C/g) ?? []
+              ).length,
+            };
+          },
+          { kind: workload, count: expected },
+        );
+        if (data) {
+          assert.equal(data.width, 512, "rendered canvas width " + data.width);
+          assert.equal(
+            data.height,
+            512,
+            "rendered canvas height " + data.height,
+          );
+          assert.equal(data.circles, workload === "circles" ? 2048 : 0);
+          if (workload === "path") assert.equal(data.cubics, 2048);
+          assert.equal(
+            data.paths,
+            workload === "tiger" ? 240 : workload === "path" ? 1 : 0,
+          );
+          if (workload === "tiger") assert.equal(data.groups, 241);
+          if (workload === "images") assert.equal(data.pixelKeys, expected);
+          if (rawText && expected)
+            assert.deepEqual(data.textDigests, [textHash]);
+          return data;
+        }
+      } catch (error) {
+        if (
+          !/Execution context was destroyed|Frame was detached/.test(
+            String(error),
+          )
+        )
+          throw error;
+      }
+    }
+    await new Promise((r) => setTimeout(r, 150));
+  }
+  throw Error(
+    "Rendered benchmark canvas missing; frames=" + page.frames().length,
+  );
 }
-async function open(page:Page,id:string){
- const start=performance.now();await page.goto(base+"/design/"+id,{waitUntil:"domcontentloaded"});
- await page.getByRole("button",{name:"Move",exact:true}).waitFor({timeout:60000});const toolsMs=performance.now()-start;
- await page.locator("[data-screen-card]").first().waitFor();
- const data=await inspect(page);emit("ready",{ordinal:pages.length,toolsMs,readyMs:performance.now()-start,...data});
+async function open(page: Page, id: string) {
+  const start = performance.now();
+  await page.goto(base + "/design/" + id, { waitUntil: "domcontentloaded" });
+  await page
+    .getByRole("button", { name: "Move", exact: true })
+    .waitFor({ timeout: 60000 });
+  const toolsMs = performance.now() - start;
+  await page.locator("[data-screen-card]").first().waitFor();
+  const data = await inspect(page);
+  const frameBounds = await page
+    .locator("[data-screen-card]")
+    .first()
+    .evaluate((node) => ({
+      width: parseFloat(getComputedStyle(node).width),
+      height: parseFloat(getComputedStyle(node).height),
+    }));
+  assert.equal(frameBounds.width, 512, "screen-card width");
+  assert.equal(frameBounds.height, 512, "screen-card height");
+  emit("ready", {
+    ordinal: pages.length,
+    frameBounds,
+    toolsMs,
+    readyMs: performance.now() - start,
+    ...data,
+  });
+}
+async function nativeEdit(page: Page) {
+  const tree = page.getByRole("tree", { name: "Layers" });
+  const target = tree.getByRole("button", {
+    name: "Workload sample",
+    exact: true,
+  });
+  for (let i = 0; i < 6 && !(await target.isVisible()); i++) {
+    const next = tree
+      .getByRole("button", { name: "Expand layer", exact: true })
+      .first();
+    if (!(await next.isVisible())) break;
+    await next.click();
+  }
+  const selectStart = performance.now();
+  await target.click({ timeout: 6000 });
+  const opacity = page
+    .getByRole("heading", { name: "Appearance", exact: true })
+    .locator("xpath=ancestor::section")
+    .locator('input[aria-label="Opacity" i]')
+    .first();
+  await opacity.waitFor({ timeout: 6000 });
+  const selectMs = performance.now() - selectStart,
+    editStart = performance.now();
+  await opacity.fill("67");
+  await opacity.press("Enter");
+  let verified = false;
+  const url = new URL("/_agent-native/actions/read-source-file", base);
+  url.searchParams.set("designId", ids[0]);
+  url.searchParams.set("fileId", fileIds[0]);
+  for (let i = 0; i < 30; i++) {
+    const response = await fetch(url);
+    if (!response.ok) throw Error("Cannot verify source: " + response.status);
+    const saved = await response.json();
+    const match = String(saved.content).match(/<[^>]*id="bench-sample"[^>]*>/);
+    if (match && /opacity\s*:\s*(?:0?\.67|67%)/i.test(match[0])) {
+      verified = true;
+      break;
+    }
+    await new Promise((r) => setTimeout(r, 300));
+  }
+  assert.ok(verified, "No persisted opacity edit on the requested layer");
+  emit("native-object-edit", {
+    selectMs,
+    persistedMs: performance.now() - editStart,
+  });
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await inspect(page);
+  for (const frame of page.frames().slice(1)) {
+    const sample = frame.locator("#bench-sample").first();
+    if (
+      (await sample.count()) &&
+      (await sample.evaluate((n) => getComputedStyle(n).opacity)) === "0.67"
+    ) {
+      emit("reopened-edit", { verified: true });
+      return;
+    }
+  }
+  throw Error("Edited layer did not reopen with 67% opacity");
 }
 try {
- emit("environment",{browser:browser.version(),sourceBytes:Buffer.byteLength(content),accounting:"Linux Chromium process-tree PSS, RSS, private clean+dirty; natural settle. JS only page isolates."});
- const home=await ctx.newPage();await home.goto(base+"/home",{waitUntil:"networkidle"});await measure("zero");
- for(let i=0;i<15;i++){
-   const id=await create(),page=i===0?home:await ctx.newPage();pages.push(page);await open(page,id);
-   if([5,10,15].includes(pages.length)){
-     await measure("open-"+pages.length);
-     for(const [j,p] of pages.entries()){await p.bringToFront();assert.equal(new URL(p.url()).pathname,"/design/"+ids[j]);await inspect(p);}
-     emit("reactivation",{verified:pages.length});
-   }
- }
- for(const p of pages.slice(1))await p.close();pages.length=1;await home.goto(base+"/home",{waitUntil:"networkidle"});pages.length=0;await measure("closed");
- pages.push(home);await open(home,ids[0]);await measure("reopened");
-} catch(error){emit("failed",{documents:pages.length,error:String(error)});throw error;}
-finally{await browser.close();await server.close();for(const id of ids)await action("delete-design",{id});}
+  emit("environment", {
+    browser: browser.version(),
+    sourceBytes: Buffer.byteLength(html(0)),
+    rawNovelBytes: Buffer.byteLength(rawText),
+    normalizedTextBytes: Buffer.byteLength(text),
+    normalizedTextHash: textHash,
+    accounting:
+      "Linux Chromium process-tree PSS, RSS, private clean+dirty; natural settle. JS only page isolates.",
+  });
+  const home = await ctx.newPage();
+  await home.goto(base + "/home", { waitUntil: "networkidle" });
+  await measure("zero");
+  if (rawText || workload === "images") {
+    const id = await create();
+    pages.push(home);
+    await open(home, id);
+    for (const count of workload === "images"
+      ? [0, 100, 200, 300]
+      : [0, 1, 5, 10, 15]) {
+      if (count) {
+        const started = performance.now();
+        if (workload === "images") await uploadImages(count);
+        const created = await action("update-file", {
+          id: fileIds[0],
+          content: html(count),
+          syncCollab: true,
+        });
+        assert.ok(created);
+        emit("source-write", {
+          objects: count,
+          writeMs: performance.now() - started,
+          sourceBytes: Buffer.byteLength(html(count)),
+        });
+        expected = count;
+        await open(home, id);
+      }
+      await measure("objects-" + count);
+    }
+  } else {
+    for (let i = 0; i < 15; i++) {
+      const id = await create(),
+        page = i === 0 ? home : await ctx.newPage();
+      pages.push(page);
+      await open(page, id);
+      if ([5, 10, 15].includes(pages.length)) {
+        await measure("open-" + pages.length);
+        const reactivationMs = [];
+        for (const [j, p] of pages.entries()) {
+          const start = performance.now();
+          await p.bringToFront();
+          assert.equal(new URL(p.url()).pathname, "/design/" + ids[j]);
+          await inspect(p);
+          reactivationMs.push(performance.now() - start);
+        }
+        emit("reactivation", { verified: pages.length, reactivationMs });
+      }
+    }
+  }
+  for (const p of pages.slice(1)) await p.close();
+  pages.length = 1;
+  await home.goto(base + "/home", { waitUntil: "networkidle" });
+  pages.length = 0;
+  await measure("closed");
+  pages.push(home);
+  await open(home, ids[0]);
+  await measure("reopened");
+  if (workload !== "empty") {
+    try {
+      await nativeEdit(home);
+    } catch (error) {
+      emit("native-edit-failed", { error: String(error).slice(0, 650) });
+      process.exitCode = 1;
+    }
+  }
+} catch (error) {
+  emit("failed", { documents: pages.length, error: String(error) });
+  throw error;
+} finally {
+  await browser.close();
+  await server.close();
+  for (const id of ids) await action("delete-design", { id });
+}
