@@ -2024,6 +2024,19 @@ export const runContentMigrations = runMigrations(
     },
     {
       version: 150,
+      name: "content-page-links",
+      sql: `CREATE TABLE IF NOT EXISTS content_page_links (
+        source_document_id TEXT NOT NULL,
+        target_document_id TEXT NOT NULL,
+        created_at TEXT NOT NULL DEFAULT to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"')
+      );
+      CREATE UNIQUE INDEX IF NOT EXISTS content_page_link_unique
+        ON content_page_links (source_document_id, target_document_id);
+      CREATE INDEX IF NOT EXISTS content_page_link_target_idx
+        ON content_page_links (target_document_id)`,
+    },
+    {
+      version: 151,
       name: "content-document-version-names",
       sql: `ALTER TABLE document_versions ADD COLUMN IF NOT EXISTS name TEXT;
       ALTER TABLE document_versions ADD COLUMN IF NOT EXISTS named_by TEXT;

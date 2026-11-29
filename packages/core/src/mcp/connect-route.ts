@@ -28,6 +28,7 @@ import {
 } from "../server/local-dev-identity.js";
 import { FRAMEWORK_INTERNAL_ROUTE_PREFIX } from "../shared/framework-route-prefix.js";
 import {
+  buildConnectAgentLlmsTxt,
   buildMcpInstallLink,
   derivedMcpServerBaseName,
   getMcpConnectGuides,
@@ -80,11 +81,11 @@ const DEVICE_POLL_INTERVAL_S = 3;
 const USER_CODE_RE = /^[A-Z2-7]{4}-[A-Z2-7]{4}$/;
 
 export interface McpConnectRouteOptions {
-  appId?: string;
-  appName?: string;
-  serverName?: string;
+  appId?: string | undefined;
+  appName?: string | undefined;
+  serverName?: string | undefined;
   /** False when only the identity route is mounted (`mcp.connect: false`). */
-  connect?: boolean;
+  connect?: boolean | undefined;
 }
 
 function json(body: unknown, status = 200): Response {
@@ -1536,6 +1537,22 @@ export async function handleMcpConnect(
       return json({ error: "Method not allowed" }, 405);
     }
     return json(resolveIdentity());
+  }
+
+  if (sub === "/llms.txt") {
+    if (method !== "GET" && method !== "HEAD") {
+      return json({ error: "Method not allowed" }, 405);
+    }
+    const body =
+      method === "HEAD" ? null : buildConnectAgentLlmsTxt(resolveIdentity());
+    return new Response(body, {
+      status: 200,
+      headers: {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Cache-Control": "public, max-age=300",
+        "Access-Control-Allow-Origin": "*",
+      },
+    });
   }
 
   if (sub === "/token") {

@@ -1177,8 +1177,11 @@ describe("WorkspaceAppKeepAlive", () => {
     ).toBe("Workspace SSO is temporarily unavailable");
   });
 
-  it("keeps a normal iframe app inline", async () => {
-    const topWindow = { location: { href: "" } } as unknown as Window;
+  it("opens the standalone app in the current frame instead of nesting inside an external iframe", async () => {
+    const originalHref = window.location.href;
+    const topWindow = {
+      location: { href: "https://claude.ai/chat" },
+    } as unknown as Window;
     Object.defineProperty(window, "parent", {
       configurable: true,
       value: {},
@@ -1188,22 +1191,59 @@ describe("WorkspaceAppKeepAlive", () => {
       value: topWindow,
     });
 
-    await act(async () => {
-      root.render(
-        <WorkspaceAppFrame app={{ id: "mail", name: "Mail", path: "/mail" }} />,
-      );
-      await Promise.resolve();
-      await Promise.resolve();
-      await Promise.resolve();
+    try {
+      await act(async () => {
+        root.render(
+          <WorkspaceAppFrame
+            app={{ id: "mail", name: "Mail", path: "/mail" }}
+          />,
+        );
+        await Promise.resolve();
+        await Promise.resolve();
+      });
+
+      expect(topWindow.location.href).toBe("https://claude.ai/chat");
+      expect(window.location.pathname).toBe("/mail/home");
+      expect(clientState.legacyMutateAsync).not.toHaveBeenCalled();
+      expect(container.querySelector("iframe")).toBeNull();
+    } finally {
+      window.history.replaceState({}, "", originalHref);
+    }
+  });
+
+  it("keeps explicit ?embedded=1 host routes inline even when framed", async () => {
+    const originalHref = window.location.href;
+    window.history.replaceState({}, "", "/apps/mail?embedded=1");
+    Object.defineProperty(window, "parent", {
+      configurable: true,
+      value: {},
+    });
+    Object.defineProperty(window, "top", {
+      configurable: true,
+      value: {},
     });
 
-    expect(topWindow.location.href).toBe("");
-    expect(clientState.legacyMutateAsync).toHaveBeenCalledWith({
-      app: "mail",
-      path: "/mail/home",
-      chrome: "minimal",
-    });
-    expect(container.querySelector("iframe")).not.toBeNull();
+    try {
+      await act(async () => {
+        root.render(
+          <WorkspaceAppFrame
+            app={{ id: "mail", name: "Mail", path: "/mail" }}
+          />,
+        );
+        await Promise.resolve();
+        await Promise.resolve();
+        await Promise.resolve();
+      });
+
+      expect(clientState.legacyMutateAsync).toHaveBeenCalledWith({
+        app: "mail",
+        path: "/mail/home",
+        chrome: "minimal",
+      });
+      expect(container.querySelector("iframe")).not.toBeNull();
+    } finally {
+      window.history.replaceState({}, "", originalHref);
+    }
   });
 
   it("opens the app in the top window for a native desktop host", async () => {
