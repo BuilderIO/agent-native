@@ -369,6 +369,24 @@ export function useEditorLiveEditsAndPresence({
     um.on("stack-item-popped", handleStackItemPopped);
     um.on("stack-cleared", syncState);
 
+    (window as any).__liveHistoryProbe = () => {
+      let deletedKept = 0, deletedChars = 0, deletedRetainedStrings = 0;
+      for (const structs of ydoc.store.clients.values()) for (const item of structs) {
+        if (item instanceof Y.Item && item.deleted) {
+          if (item.keep) deletedKept++;
+          if (item.content instanceof Y.ContentString) {
+            deletedRetainedStrings++; deletedChars += item.content.str.length;
+          }
+        }
+      }
+      const doc = new DOMParser().parseFromString(ytext.toString(),"text/html");
+      return { activeFileId, undo:um.undoStack.length, redo:um.redoStack.length,
+        order:historyOrderRef.current.length, redoOrder:redoOrderRef.current.length,
+        deletedKept,deletedChars,deletedRetainedStrings,encoded:Y.encodeStateAsUpdate(ydoc).length,
+        sourceWidth:doc.querySelector<HTMLElement>('[data-agent-native-node-id="history-box"]')?.style.width,
+        peer:doc.querySelector('[data-agent-native-node-id="history-peer"]')?.textContent,
+      };
+    };
     undoManagerRef.current = um;
     syncState();
 
@@ -377,6 +395,7 @@ export function useEditorLiveEditsAndPresence({
       um.off("stack-item-updated", syncState);
       um.off("stack-item-popped", handleStackItemPopped);
       um.off("stack-cleared", syncState);
+      delete (window as any).__liveHistoryProbe;
       um.destroy();
       undoManagerRef.current = null;
       historyOrderRef.current = removeUndoRedoOrderKind(
