@@ -7295,7 +7295,7 @@ export const editorChromeBridgeScript: string = `"use strict";
     appendEditorChromeNode(gridTrackOverlay);
     var frameLabelLayer = document.createElement("div");
     frameLabelLayer.setAttribute("data-agent-native-edit-overlay", "frame-label");
-    frameLabelLayer.style.cssText = "position:fixed;inset:0;z-index:99992;display:block;pointer-events:none;";
+    frameLabelLayer.style.cssText = "position:fixed;inset:0;z-index:99999;display:block;pointer-events:none;";
     appendEditorChromeNode(frameLabelLayer);
     var measurementOverlay = document.createElement("div");
     measurementOverlay.setAttribute("data-agent-native-measurement-overlay", "");

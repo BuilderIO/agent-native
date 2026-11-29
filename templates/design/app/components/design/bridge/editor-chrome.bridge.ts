@@ -8057,7 +8057,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   var frameLabelLayer = document.createElement("div");
   frameLabelLayer.setAttribute("data-agent-native-edit-overlay", "frame-label");
   frameLabelLayer.style.cssText =
-    "position:fixed;inset:0;z-index:99992;display:block;pointer-events:none;";
+    "position:fixed;inset:0;z-index:99999;display:block;pointer-events:none;";
   appendEditorChromeNode(frameLabelLayer);
 
   var measurementOverlay = document.createElement("div");
