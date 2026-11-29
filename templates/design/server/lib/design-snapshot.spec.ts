@@ -58,4 +58,12 @@ describe("buildDesignSnapshot", () => {
       statusCode: 409,
     });
   });
+
+  it("refuses unreadable design data instead of dropping applied tweaks", async () => {
+    mocks.readLiveSourceFile.mockResolvedValue({ source: "stored" });
+
+    await expect(buildDesignSnapshot("design-1", "{not json")).rejects.toThrow(
+      /design data/i,
+    );
+  });
 });

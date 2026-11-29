@@ -33,16 +33,22 @@ export interface BuildDesignSnapshotOptions {
 
 type SnapshotDatabase = Pick<ReturnType<typeof getDb>, "select">;
 
+// Unreadable data must fail the snapshot: an empty fallback would hand off
+// code without the user's applied tweaks and report it as the tuned design.
 function parseDesignData(data?: string | null): Record<string, unknown> {
   if (!data) return {};
+  let parsed: unknown;
   try {
-    const parsed = JSON.parse(data);
-    return parsed && typeof parsed === "object" && !Array.isArray(parsed)
-      ? parsed
-      : {};
-  } catch {
-    return {};
+    parsed = JSON.parse(data);
+  } catch (error) {
+    throw new Error(
+      `Design data is not valid JSON; refusing to export it. ${error instanceof Error ? error.message : String(error)}`,
+    );
   }
+  if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+    return parsed as Record<string, unknown>;
+  }
+  throw new Error("Design data is not a JSON object; refusing to export it.");
 }
 
 export async function buildDesignSnapshot(
