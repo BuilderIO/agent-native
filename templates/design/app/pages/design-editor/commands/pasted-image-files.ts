@@ -38,6 +38,7 @@ export interface PastedImageFilesClientAnchor {
 export interface PastedImageFilesTarget {
   fileId: string;
   point: { x: number; y: number };
+  cascade?: boolean;
 }
 
 export function pngDensityScale(bytes: Uint8Array): number {
@@ -445,11 +446,13 @@ export function runPastedImageFiles(
       }
     };
 
+    const cascades = !target || ("fileId" in target && target.cascade);
+    let batchIndex = 0;
     const topLeftFor = (size: { width: number; height: number }) => {
       const centre =
         typeof localPoint === "function" ? localPoint() : localPoint;
-      const cascadeOffset = target ? 0 : pasteCascadeRef.current * 16;
-      if (!target) pasteCascadeRef.current += 1;
+      const cascadeOffset =
+        (cascades ? pasteCascadeRef.current++ : batchIndex++) * 16;
       return {
         x: Math.round(centre.x - size.width / 2 + cascadeOffset),
         y: Math.round(centre.y - size.height / 2 + cascadeOffset),
