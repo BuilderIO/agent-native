@@ -122,7 +122,10 @@ jobs:
           pnpm exec tsx e2e/fixtures/seed-perf-stress-design.ts --base-url "$APP_URL" --source "$RUNNER_TEMP/sweep.json" | tee "$DENSE_OUT/seed.txt"
           export DENSE_ID="$(awk '/^design /{print $2}' "$DENSE_OUT/seed.txt")"
           test -n "$DENSE_ID"
-          xvfb-run -a -s "-screen 0 1920x1080x24" pnpm exec tsx scripts/dense-sweep/selection.ts
+          failures=0
+          xvfb-run -a -s "-screen 0 1920x1080x24" pnpm exec tsx scripts/dense-sweep/selection.ts || failures=1
+          xvfb-run -a -s "-screen 0 1920x1080x24" pnpm exec playwright test --config dense-tab.config.ts e2e/structure-selection.spec.ts --grep 'siblings after a canvas click|Tab selects the next sibling|Tab selects the previous sibling' --reporter=line || failures=1
+          exit "$failures"
       - name: Upload dense board measurements
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
