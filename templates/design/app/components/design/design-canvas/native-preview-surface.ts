@@ -1,5 +1,5 @@
 import { injectDocumentMarkup } from "@agent-native/core/shared";
-import { sourceContentHash } from "@shared/source-workspace";
+import { hashSourceContent } from "@shared/source-workspace";
 
 import { attachNativePreviewViewportPublisher } from "../bridge/native-preview-viewport-transport";
 import { installNativeWorkerBroker } from "../bridge/native-worker-broker";
@@ -53,7 +53,7 @@ export function prepareNativePreviewSurface({
   initialPixelRatio?: number;
   animationEpochMs?: number;
 }): NativePreviewSurfaceDocument {
-  const revision = sourceContentHash(html);
+  const revision = hashSourceContent(html);
   let runtimeHtml = injectDocumentMarkup(
     withNativeShaderRuntime(html, alwaysRuntime),
     `<meta data-agent-native-preview-revision="${revision}">`,

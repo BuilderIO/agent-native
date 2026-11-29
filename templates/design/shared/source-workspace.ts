@@ -34,7 +34,7 @@ export class SourceInputError extends Error {
   }
 }
 
-function hashSourceContent(content: string): string {
+export function hashSourceContent(content: string): string {
   let hash = 2166136261;
   for (let index = 0; index < content.length; index += 1) {
     hash ^= content.charCodeAt(index);
