@@ -358,6 +358,22 @@ await page.addInitScript(() => {
         tier: content!.getAttribute("data-cull-tier"),
         frames: frames.length,
         decision: content!.getAttribute("data-handoff-decision"),
+        protectedSource: (
+          window as unknown as {
+            __sourceDemandDecision?: { pinned: Set<string> };
+          }
+        ).__sourceDemandDecision?.pinned.has(id),
+        paintedSource: (
+          window as unknown as {
+            __sourceDemandDecision?: { ready: Set<string> };
+          }
+        ).__sourceDemandDecision?.ready.has(id),
+        moving: (
+          window as unknown as { __sourceDemandDecision?: { moving: boolean } }
+        ).__sourceDemandDecision?.moving,
+        baseline: !!(window as unknown as { __baselineSourceDemand?: boolean })
+          .__baselineSourceDemand,
+
         route: location.search,
         camera: document.querySelector<HTMLElement>(
           "[data-multi-screen-canvas-world]",
@@ -367,7 +383,9 @@ await page.addInitScript(() => {
       if (
         ["dashboard-3.html", "settings-3.html"].includes(title) &&
         (sample.decision !== beforeDecision?.decision ||
-          sample.frames !== beforeDecision?.frames)
+          sample.frames !== beforeDecision?.frames ||
+          sample.protectedSource !== beforeDecision?.protectedSource ||
+          sample.moving !== beforeDecision?.moving)
       ) {
         void (
           window as unknown as {
@@ -1143,7 +1161,17 @@ async function runSession() {
 
 try {
   await runSession();
-  for (let i = 0; i < 14; i++) {
+  for (let i = 0; i < 16; i++) {
+    // Alternate control and candidate on the same warm board.
+    await page.evaluate(
+      (control) => {
+        (
+          window as unknown as { __baselineSourceDemand: boolean }
+        ).__baselineSourceDemand = control;
+      },
+      i % 2 === 0,
+    );
+
     for (const [name, zoom] of [
       ["Dashboard 2", 8],
       ["Dashboard 3", 10],

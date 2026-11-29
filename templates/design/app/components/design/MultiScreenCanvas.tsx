@@ -12638,11 +12638,18 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
           )
           .map(({ screen }) => screen.id),
       ]),
-      viewport: cameraMoving
-        ? null
-        : getOverscannedViewportCanvasBounds(surfaceSize, pan, canvasZoom, 0),
+      viewport:
+        cameraMoving &&
+        (window as unknown as { __baselineSourceDemand?: boolean })
+          .__baselineSourceDemand
+          ? null
+          : getOverscannedViewportCanvasBounds(surfaceSize, pan, canvasZoom, 0),
       overscannedViewport: nearby,
-      previewOrder: needsLiveEditorAdmission ? "distance" : "board",
+      previewOrder: cameraMoving
+        ? "suspended"
+        : needsLiveEditorAdmission
+          ? "distance"
+          : "board",
     });
     const previous = sourceDemandRef.current;
     // Mid-gesture the new view is unknown, so every source the last settled
@@ -12657,6 +12664,23 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       (id) => !pinnedSet.has(id),
     );
     sourceDemandRef.current = { pinned, settledPinned, preview };
+    (
+      window as unknown as { __sourceDemandDecision: unknown }
+    ).__sourceDemandDecision = {
+      moving: cameraMoving,
+      pinned: new Set(pinned),
+      ready: new Set([
+        ...paintedStaticPreviewIds,
+        ...screenContentById.keys(),
+        ...canvasFrames
+          .filter(
+            ({ screen }) =>
+              admittedIframeIds.has(screen.id) &&
+              (screen.sourceState ?? "ready") === "ready",
+          )
+          .map(({ screen }) => screen.id),
+      ]),
+    };
     return JSON.stringify({ pinned, preview });
   }, [
     activeId,
