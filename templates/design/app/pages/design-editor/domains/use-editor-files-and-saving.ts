@@ -215,7 +215,7 @@ export function useEditorFilesAndSaving({
     markPendingLocalFileContent,
     clearPendingLocalFileContent,
     rollbackPendingLocalFileContent,
-    updateFileMutation,
+    updateFileMutation: { mutateAsync: updateFile },
     updateDesignMutation,
     applyTweaksAsync,
     duplicateDesignMutation,
@@ -225,6 +225,7 @@ export function useEditorFilesAndSaving({
   } = editorGenerationAndAccess;
 
   const designSaveActorScope = session?.userId ?? "anonymous";
+  const expectedActorEmail = session?.email ?? null;
   const navigate = useNavigate();
   const postAuthIntent = useMemo<PostAuthDesignIntent | null>(() => {
     const value = searchParams.get("intent");
@@ -448,6 +449,7 @@ export function useEditorFilesAndSaving({
       const result = await drainDesignSaveOutbox({
         designId: id,
         actorScope: designSaveActorScope,
+        expectedActorEmail,
         merge: { readLiveFileContent, mergeContent: mergeReplayedEdit },
         ownOperationSource: designSaveOperationSourceRef.current,
       });
@@ -558,6 +560,7 @@ export function useEditorFilesAndSaving({
     refreshUnsavedChangeCount,
     resumeWhenWriterCloses,
     readLiveFileContent,
+    expectedActorEmail,
     rollbackPendingLocalFileContent,
     queryClient,
     scheduleOutboxRetry,
@@ -621,6 +624,7 @@ export function useEditorFilesAndSaving({
         payload: {
           id: pending.id,
           content: pending.content,
+          expectedActorEmail: pending.expectedActorEmail,
           syncCollab: pending.syncCollab,
           operationSource: pending.operationSource,
           operationRevision: pending.operationRevision,
@@ -690,7 +694,7 @@ export function useEditorFilesAndSaving({
           queryClient,
           setPatchProof,
           t,
-          updateFileMutation,
+          updateFileMutation: { mutateAsync: updateFile },
           warnChangesWillRetry,
         },
         pending,
@@ -714,7 +718,7 @@ export function useEditorFilesAndSaving({
       queryClient,
       sourceLoader,
       t,
-      updateFileMutation,
+      updateFile,
       warnChangesWillRetry,
     ],
   );
@@ -743,6 +747,7 @@ export function useEditorFilesAndSaving({
           latestFileSaveForUnloadRef,
           markPendingLocalFileContent,
           operationSource: designSaveOperationSourceRef.current,
+          expectedActorEmail,
           pendingFileSavesRef,
           saveFileContent,
           setTimer: (callback, delayMs) => window.setTimeout(callback, delayMs),
@@ -755,6 +760,7 @@ export function useEditorFilesAndSaving({
     },
     [
       createFileSaveOutboxEntry,
+      expectedActorEmail,
       journalOutboxEntry,
       markPendingLocalFileContent,
       saveFileContent,

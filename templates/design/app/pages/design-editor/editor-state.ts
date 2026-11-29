@@ -543,6 +543,7 @@ export function restorePendingFileContent<
 }
 
 export interface FileContentSaveRequest {
+  expectedActorEmail?: string | null;
   identityMigrationSourceContent?: string;
   deferCollabReconcile?: boolean;
   unloadExpectedVersionHash?: string;
