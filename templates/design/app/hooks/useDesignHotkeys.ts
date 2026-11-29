@@ -234,7 +234,7 @@ export function isDesignHotkeyBlockedByOpenLayer(target: EventTarget | null) {
   }
   const targetElement = target instanceof Element ? target : null;
   const layer = targetElement?.closest(
-    '[role="menu"], [role="listbox"], [role="dialog"], [data-radix-popper-content-wrapper]',
+    '[role="menu"], [role="listbox"], [role="dialog"], [role="alertdialog"], [data-radix-popper-content-wrapper]',
   );
   if (
     layer &&
@@ -250,6 +250,7 @@ export function isDesignHotkeyBlockedByOpenLayer(target: EventTarget | null) {
         '[role="menu"][data-state="open"]:not([aria-hidden="true"]):not([hidden])',
         '[role="listbox"][data-state="open"]:not([aria-hidden="true"]):not([hidden])',
         '[role="dialog"][data-state="open"]:not([aria-hidden="true"]):not([hidden])',
+        '[role="alertdialog"][data-state="open"]:not([aria-hidden="true"]):not([hidden])',
         '[data-radix-popper-content-wrapper] [data-state="open"]',
       ].join(","),
     ),
