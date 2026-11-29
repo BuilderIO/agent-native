@@ -1,5 +1,9 @@
 import { useActionMutation } from "@agent-native/core/client/hooks";
 import {
+  SAVE_ACTOR_CHANGED_ERROR_CODE,
+  saveErrorCode,
+} from "@shared/save-conflict";
+import {
   sourceContentHash,
   sourceContentPatch,
 } from "@shared/source-workspace";
@@ -686,6 +690,10 @@ export function runSaveFileContent(
       else op.fail("stale_mirror");
       return persistedContentMatches ? "persisted" : "conflict";
     } catch (error) {
+      if (saveErrorCode(error) === SAVE_ACTOR_CHANGED_ERROR_CODE) {
+        op.skip("aborted");
+        return outboxEntryJournaled ? "retryable" : "failed";
+      }
       if (
         pending.identityMigrationSourceContent !== undefined &&
         latestFileSaveForUnloadRef.current[pending.id] !== pending
