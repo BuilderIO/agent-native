@@ -3,4 +3,4 @@ type: fixed
 date: 2026-11-28
 ---
 
-Canvas previews keep their content when they appear during a pan or zoom.
+Panning or zooming a large board keeps mounted previews from losing their source while the camera moves.

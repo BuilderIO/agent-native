@@ -46,7 +46,7 @@ export function selectSourceDemand({
   requiredIds?: ScreenIds;
   /** Screens showing a loaded preview or editor. */
   paintedIds?: ScreenIds;
-  /** What is on screen; none skips previews and painted screens. */
+  /** Visible bounds after the camera commits its transform. */
   viewport?: OverscannedViewportBounds | null;
   /** Screens near the viewport, previewed after every on-screen one. */
   overscannedViewport?: OverscannedViewportBounds | null;
@@ -54,7 +54,7 @@ export function selectSourceDemand({
   /**
    * `board` keeps board order within each band, so the list changes only as
    * screens cross the viewport. During camera movement, `suspended` keeps
-   * visible sources pinned without queuing new previews.
+   * already mounted sources pinned until the camera commits its new bounds.
    */
   previewOrder?: "distance" | "board" | "suspended";
 }): SourceDemand {
@@ -68,21 +68,26 @@ export function selectSourceDemand({
       liveIds.has(frame.id) &&
       frame.geometry.width * zoom >= OVERVIEW_LEGIBLE_SCREEN_PX,
   );
-  const orderedLiveCandidates =
-    viewport && previewOrder !== "suspended"
-      ? [
-          ...liveCandidates.filter((frame) =>
-            isFrameWithinOverscannedViewport(frame.geometry, viewport),
-          ),
-          ...liveCandidates.filter(
-            (frame) =>
-              !isFrameWithinOverscannedViewport(frame.geometry, viewport),
-          ),
-        ]
-      : liveCandidates;
+  const orderedLiveCandidates = viewport
+    ? [
+        ...liveCandidates.filter((frame) =>
+          isFrameWithinOverscannedViewport(frame.geometry, viewport),
+        ),
+        ...liveCandidates.filter(
+          (frame) =>
+            !isFrameWithinOverscannedViewport(frame.geometry, viewport),
+        ),
+      ]
+    : liveCandidates;
   const live = orderedLiveCandidates
     .slice(0, OVERVIEW_LIVE_SCREEN_BUDGET)
     .map((frame) => frame.id);
+  if (previewOrder === "suspended") {
+    return {
+      pinned: [...new Set([...protectedSet, ...live, ...paintedIds])],
+      preview: [],
+    };
+  }
   if (!viewport) return { pinned: [...protectedSet, ...live], preview: [] };
   const liveSet = new Set(live);
   const painted = frames
@@ -95,7 +100,6 @@ export function selectSourceDemand({
     )
     .map((frame) => frame.id);
   const pinned = [...protectedSet, ...live, ...painted];
-  if (previewOrder === "suspended") return { pinned, preview: [] };
   const pinnedSet = new Set(pinned);
   const onScreen: (typeof frames)[number][] = [];
   const nearby: (typeof frames)[number][] = [];
