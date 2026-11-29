@@ -5,7 +5,6 @@ import { resetAppConfigForTests } from "@agent-native/core/app-config";
 import { googleSuiteScopes } from "@agent-native/core/connections";
 import { closeDbExec, getDbExec } from "@agent-native/core/db";
 import { saveOAuthTokens } from "@agent-native/core/oauth-tokens";
-import { encryptSecretValue } from "@agent-native/core/secrets";
 import { runWithRequestContext } from "@agent-native/core/server/request-context";
 import { H3 } from "h3";
 import { afterEach, expect, it, vi } from "vitest";
@@ -13,6 +12,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import drive from "../../../brain/actions/list-shared-google-drive-file-ids.js";
 import calendar from "../../../calendar/actions/list-shared-google-calendar-ids.js";
 import mail from "../../../mail/actions/list-shared-gmail-message-ids.js";
+import issueGoogleAppGrant from "../../actions/issue-google-app-grant.js";
 import { googleBrokerAdmission } from "../lib/google-broker-owner.js";
 import brokerPlugin from "./google-broker.js";
 
@@ -143,17 +143,20 @@ it.each(cases)(
       throw new Error("Unexpected fetch in the Google broker fixture");
     });
 
-    await expect(
-      googleBrokerAdmission.issue(
-        {
-          userId: "owner",
-          accountId: "fake-google-account",
-          appId,
-          service,
-        },
-        encryptSecretValue,
-      ),
-    ).resolves.toBe(true);
+    const issue = (userEmail: string) =>
+      runWithRequestContext({ userEmail }, () =>
+        issueGoogleAppGrant.run(
+          { appId, accountId: "fake-google-account" },
+          {
+            userEmail,
+            caller: "frontend",
+            actionName: "issue-google-app-grant",
+          },
+        ),
+      );
+    await expect(issue(owner)).rejects.toMatchObject({
+      errorCode: "google_broker_unavailable",
+    });
 
     const run = (email: string) =>
       runWithRequestContext({ userEmail: email }, () => action.run({}));
@@ -161,6 +164,11 @@ it.each(cases)(
       errorCode: "google_broker_denied",
     });
     fixture.labEnabled = true;
+    await expect(issue(other)).rejects.toMatchObject({
+      errorCode: "google_broker_account_unavailable",
+    });
+    await expect(issue(owner)).resolves.toEqual({ issued: true });
+    await expect(issue(owner)).resolves.toEqual({ issued: false });
     await expect(run(owner)).resolves.toEqual({ ids: ["fixture-resource-id"] });
     await expect(run(other)).rejects.toMatchObject({
       errorCode: "google_broker_denied",
