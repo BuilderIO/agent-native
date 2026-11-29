@@ -95,8 +95,13 @@ try {
       if(!originalLabel?.includes("Item "+index+".0.24")) throw Error("Wrong layer after pointer: "+originalLabel);
       const beforeFocus=await page.evaluate(()=>document.activeElement?.outerHTML.slice(0,140));
       await page.keyboard.press("Tab");
-      await page.waitForTimeout(1600);
+
       run.pointerTab={beforeFocus,selected:await layerText(),afterFocus:await page.evaluate(()=>document.activeElement?.outerHTML.slice(0,140))};
+      await expect.poll(layerText,{timeout:10000}).toContain("Item "+index+".0.25");
+      run.pointerTabLabel=await layerText();
+      await page.keyboard.press("Shift+Tab");
+      await expect.poll(layerText,{timeout:10000}).toBe(originalLabel);
+      run.pointerShiftTabLabel=await layerText();
       const originButton=tree.getByRole("button",{name:/./}).filter({hasText:"Item "+index+".0.24"}).first();
       await originButton.click();
       await expect.poll(layerText).toBe(originalLabel);
@@ -130,6 +135,15 @@ try {
       run.shiftTab=data.id;
       await expect.poll(()=>selectedRow.getAttribute("data-layer-node-id"),{timeout:20000}).toBe(run.hostHover);
       if(run.tab===run.shiftTab) throw Error("Sibling selection did not change");
+      const search=page.locator('[data-layers-panel-action="search"]');
+      const collapseButton=page.locator('[data-layers-panel-action="collapse"]');
+      await search.focus();
+      await page.keyboard.press("Tab");
+      await expect(collapseButton).toBeFocused();
+      await page.keyboard.press("Shift+Tab");
+      await expect(search).toBeFocused();
+      await expect.poll(layerText).toBe(originalLabel);
+      run.controls="Search → collapse → search";
       run.ok=true;
       if(index===1) await save("first-source-selection");
     } catch(error) {
