@@ -1,0 +1,218 @@
+{
+  "main": {
+    "productSource": "9c5a6730a18fb05847a032fd13aa79b0092a5379",
+    "run": 46219865628,
+    "trials": [
+      {
+        "screen": 1,
+        "mountedCount": 5000,
+        "mountedSourceId": "an-kvbve3",
+        "hover": {
+          "type": "element-hover",
+          "clear": false,
+          "sourceId": "an-kvbve3",
+          "tag": "p",
+          "text": "Item 1.0.24 lorem ipsum dolor",
+          "filename": "screen-0001.html",
+          "at": 9463
+        },
+        "event": {
+          "type": "element-select",
+          "clear": false,
+          "sourceId": "an-kvbve3",
+          "tag": "p",
+          "text": "Item 1.0.24 lorem ipsum dolor",
+          "filename": "screen-0001.html",
+          "at": 10344.300000000047
+        },
+        "tabLabel": "Item 1.0.25 lorem ipsum dolor",
+        "tab": "an-77fvvm",
+        "hostHover": "html:1wuviwd",
+        "clearConfirmed": true,
+        "shiftTab": "an-kvbve3",
+        "pointerTab": {
+          "beforeFocus": "<div tabindex=\"-1\" class=\"relative h-full w-full overflow-clip\"><div data-review-canvas-id=\"_r_4r_\" data-node-rewrite-canvas-target=\"true\" c",
+          "selected": "Item 1.0.24 lorem ipsum dolor",
+          "afterFocus": "<iframe srcdoc=\"&lt;!doctype html&gt;\n&lt;html lang=&quot;en&quot; data-agent-native-node-id=&quot;an-185carw&quot;&gt;\n&lt;head&gt;&lt;scri"
+        },
+        "ok": true
+      },
+      {
+        "screen": 5,
+        "mountedCount": 5000,
+        "mountedSourceId": "an-kvbve3",
+        "hover": {
+          "type": "element-hover",
+          "clear": false,
+          "sourceId": "an-kvbve3",
+          "tag": "p",
+          "text": "Item 5.0.24 lorem ipsum dolor",
+          "filename": "screen-0005.html",
+          "at": 19675
+        },
+        "event": {
+          "type": "element-select",
+          "clear": false,
+          "sourceId": "an-kvbve3",
+          "tag": "p",
+          "text": "Item 5.0.24 lorem ipsum dolor",
+          "filename": "screen-0005.html",
+          "at": 20505.800000000047
+        },
+        "tabLabel": "Item 5.0.25 lorem ipsum dolor",
+        "tab": "an-77fvvm",
+        "hostHover": "html:1yu3y8h",
+        "clearConfirmed": true,
+        "shiftTab": "an-kvbve3",
+        "pointerTab": {
+          "beforeFocus": "<div tabindex=\"-1\" class=\"relative h-full w-full overflow-clip\"><div data-review-canvas-id=\"_r_r1_\" data-node-rewrite-canvas-target=\"true\" c",
+          "selected": "Item 5.0.24 lorem ipsum dolor",
+          "afterFocus": "<iframe srcdoc=\"&lt;!doctype html&gt;\n&lt;html lang=&quot;en&quot; data-agent-native-node-id=&quot;an-185carw&quot;&gt;\n&lt;head&gt;&lt;scri"
+        },
+        "ok": true
+      },
+      {
+        "screen": 10,
+        "mountedCount": 5000,
+        "mountedSourceId": "an-12irt13",
+        "hover": {
+          "type": "element-hover",
+          "clear": false,
+          "sourceId": "an-12irt13",
+          "tag": "p",
+          "text": "Item 10.0.24 lorem ipsum dolor",
+          "filename": "screen-0010.html",
+          "at": 30106.400000000023
+        },
+        "event": {
+          "type": "element-select",
+          "clear": false,
+          "sourceId": "an-12irt13",
+          "tag": "p",
+          "text": "Item 10.0.24 lorem ipsum dolor",
+          "filename": "screen-0010.html",
+          "at": 30937.300000000047
+        },
+        "tabLabel": "Item 10.0.25 lorem ipsum dolor",
+        "tab": "an-3fvdkx",
+        "hostHover": "html:1hddhin",
+        "clearConfirmed": true,
+        "shiftTab": "an-12irt13",
+        "pointerTab": {
+          "beforeFocus": "<div tabindex=\"-1\" class=\"relative h-full w-full overflow-clip\"><div data-review-canvas-id=\"_r_1ib_\" data-node-rewrite-canvas-target=\"true\" ",
+          "selected": "Item 10.0.24 lorem ipsum dolor",
+          "afterFocus": "<iframe srcdoc=\"&lt;!doctype html&gt;\n&lt;html lang=&quot;en&quot; data-agent-native-node-id=&quot;an-185carw&quot;&gt;\n&lt;head&gt;&lt;scri"
+        },
+        "ok": true
+      }
+    ]
+  },
+  "fixed": {
+    "productSource": "8a3024126ad5d20e310682be4252e7ebba531536",
+    "run": 46219749611,
+    "trials": [
+      {
+        "screen": 1,
+        "mountedCount": 5000,
+        "mountedSourceId": "an-kvbve3",
+        "hover": {
+          "type": "element-hover",
+          "clear": false,
+          "sourceId": "an-kvbve3",
+          "tag": "p",
+          "text": "Item 1.0.24 lorem ipsum dolor",
+          "filename": "screen-0001.html",
+          "at": 10495.899999999907
+        },
+        "event": {
+          "type": "element-select",
+          "clear": false,
+          "sourceId": "an-kvbve3",
+          "tag": "p",
+          "text": "Item 1.0.24 lorem ipsum dolor",
+          "filename": "screen-0001.html",
+          "at": 11440.399999999907
+        },
+        "tabLabel": "Item 1.0.25 lorem ipsum dolor",
+        "tab": "an-77fvvm",
+        "hostHover": "html:1lc4nes",
+        "clearConfirmed": true,
+        "shiftTab": "an-kvbve3",
+        "pointerTab": {
+          "beforeFocus": "<div tabindex=\"-1\" class=\"relative h-full w-full overflow-clip\"><div data-review-canvas-id=\"_r_4r_\" data-node-rewrite-canvas-target=\"true\" c",
+          "selected": "Item 1.0.24 lorem ipsum dolor",
+          "afterFocus": "<iframe srcdoc=\"&lt;!doctype html&gt;\n&lt;html lang=&quot;en&quot; data-agent-native-node-id=&quot;an-185carw&quot;&gt;\n&lt;head&gt;&lt;scri"
+        },
+        "ok": true
+      },
+      {
+        "screen": 5,
+        "mountedCount": 5000,
+        "mountedSourceId": "an-kvbve3",
+        "hover": {
+          "type": "element-hover",
+          "clear": false,
+          "sourceId": "an-kvbve3",
+          "tag": "p",
+          "text": "Item 5.0.24 lorem ipsum dolor",
+          "filename": "screen-0005.html",
+          "at": 21193.099999999977
+        },
+        "event": {
+          "type": "element-select",
+          "clear": false,
+          "sourceId": "an-kvbve3",
+          "tag": "p",
+          "text": "Item 5.0.24 lorem ipsum dolor",
+          "filename": "screen-0005.html",
+          "at": 22087.599999999977
+        },
+        "tabLabel": "Item 5.0.25 lorem ipsum dolor",
+        "tab": "an-77fvvm",
+        "hostHover": "html:jkqum4",
+        "clearConfirmed": true,
+        "shiftTab": "an-kvbve3",
+        "pointerTab": {
+          "beforeFocus": "<div tabindex=\"-1\" class=\"relative h-full w-full overflow-clip\"><div data-review-canvas-id=\"_r_r1_\" data-node-rewrite-canvas-target=\"true\" c",
+          "selected": "Item 5.0.24 lorem ipsum dolor",
+          "afterFocus": "<iframe srcdoc=\"&lt;!doctype html&gt;\n&lt;html lang=&quot;en&quot; data-agent-native-node-id=&quot;an-185carw&quot;&gt;\n&lt;head&gt;&lt;scri"
+        },
+        "ok": true
+      },
+      {
+        "screen": 10,
+        "mountedCount": 5000,
+        "mountedSourceId": "an-12irt13",
+        "hover": {
+          "type": "element-hover",
+          "clear": false,
+          "sourceId": "an-12irt13",
+          "tag": "p",
+          "text": "Item 10.0.24 lorem ipsum dolor",
+          "filename": "screen-0010.html",
+          "at": 31640.29999999993
+        },
+        "event": {
+          "type": "element-select",
+          "clear": false,
+          "sourceId": "an-12irt13",
+          "tag": "p",
+          "text": "Item 10.0.24 lorem ipsum dolor",
+          "filename": "screen-0010.html",
+          "at": 32507.699999999953
+        },
+        "tabLabel": "Item 10.0.25 lorem ipsum dolor",
+        "tab": "an-3fvdkx",
+        "hostHover": "html:67j94q",
+        "clearConfirmed": true,
+        "shiftTab": "an-12irt13",
+        "pointerTab": {
+          "beforeFocus": "<div tabindex=\"-1\" class=\"relative h-full w-full overflow-clip\"><div data-review-canvas-id=\"_r_1ib_\" data-node-rewrite-canvas-target=\"true\" ",
+          "selected": "Item 10.0.24 lorem ipsum dolor",
+          "afterFocus": "<iframe srcdoc=\"&lt;!doctype html&gt;\n&lt;html lang=&quot;en&quot; data-agent-native-node-id=&quot;an-185carw&quot;&gt;\n&lt;head&gt;&lt;scri"
+        },
+        "ok": true
+      }
+    ]
+  }
+}
