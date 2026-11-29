@@ -1896,6 +1896,38 @@ export async function restoreDesignVersion(args: {
           const currentByFilename = new Map(
             lockedFiles.map((file) => [file.filename, file]),
           );
+          const retainedIds = new Set(
+            target.files.map(
+              (file) => file.id ?? currentByFilename.get(file.filename)?.id,
+            ),
+          );
+          for (const currentFile of lockedFiles) {
+            if (retainedIds.has(currentFile.id)) continue;
+            const deleteResult = await tx
+              .delete(schema.designFiles)
+              .where(designFileRevisionWhere(currentFile));
+            const affected = affectedRowCount(deleteResult);
+            if (affected === 0) {
+              throw new DesignVersionRestoreConflictError(
+                "A design file changed while history was being restored. Refresh and try again.",
+              );
+            }
+            if (affected === undefined) {
+              const confirmed = firstRow(
+                await tx
+                  .select({ id: schema.designFiles.id })
+                  .from(schema.designFiles)
+                  .where(eq(schema.designFiles.id, currentFile.id))
+                  .limit(1),
+              );
+              if (confirmed) {
+                throw new DesignVersionRestoreConflictError(
+                  "A design file changed while history was being restored. Refresh and try again.",
+                );
+              }
+            }
+          }
+
           const claimedIds = new Set<string>();
           const restoreFiles: RestoreFile[] = [];
 
@@ -1909,7 +1941,7 @@ export async function restoreDesignVersion(args: {
                 `Design version has conflicting identity for "${targetFile.filename}".`,
               );
             }
-            const existing = byId ?? byFilename;
+            const existing = targetFile.id ? byId : byFilename;
             let id = existing?.id ?? targetFile.id ?? nanoid();
             if (claimedIds.has(id)) {
               throw new DesignVersionRestoreConflictError(
@@ -1994,33 +2026,6 @@ export async function restoreDesignVersion(args: {
                 createdAt: targetFile.createdAt ?? updatedAt,
                 updatedAt,
               });
-            }
-          }
-
-          for (const currentFile of lockedFiles) {
-            if (claimedIds.has(currentFile.id)) continue;
-            const deleteResult = await tx
-              .delete(schema.designFiles)
-              .where(designFileRevisionWhere(currentFile));
-            const affected = affectedRowCount(deleteResult);
-            if (affected === 0) {
-              throw new DesignVersionRestoreConflictError(
-                "A design file changed while history was being restored. Refresh and try again.",
-              );
-            }
-            if (affected === undefined) {
-              const confirmed = firstRow(
-                await tx
-                  .select({ id: schema.designFiles.id })
-                  .from(schema.designFiles)
-                  .where(eq(schema.designFiles.id, currentFile.id))
-                  .limit(1),
-              );
-              if (confirmed) {
-                throw new DesignVersionRestoreConflictError(
-                  "A design file changed while history was being restored. Refresh and try again.",
-                );
-              }
             }
           }
 

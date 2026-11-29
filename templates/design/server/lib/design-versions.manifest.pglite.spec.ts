@@ -431,6 +431,36 @@ describe("restoring", () => {
     expect(design?.title).toBe("Probe design");
   });
 
+  it("restores the checkpoint file ID when a replacement reused its filename", async () => {
+    const designId = "restore-reused-name";
+    const filename = "screen.html";
+    const originalId = designId + ":" + filename;
+    const replacementId = "replacement-screen";
+    await seedDesign(exec, designId, [{ filename, content: "original" }]);
+    const version = await checkpoint(designId);
+    await exec.execute({
+      sql: "DELETE FROM design_files WHERE id = ?",
+      args: [originalId],
+    });
+    await exec.execute({
+      sql: "INSERT INTO design_files (id, design_id, filename, file_type, content) VALUES (?, ?, ?, ?, ?)",
+      args: [replacementId, designId, filename, "html", "replacement"],
+    });
+    const files = () =>
+      rows<{ id: string; content: string }>(
+        "SELECT id, content FROM design_files WHERE design_id = ?",
+        [designId],
+      );
+    const restore = (versionId: string) =>
+      asOwner(() => restoreDesignVersion({ designId, versionId }));
+    const { beforeRestoreVersionId } = await restore(version.id);
+    expect(await files()).toEqual([{ id: originalId, content: "original" }]);
+    await restore(beforeRestoreVersionId);
+    expect(await files()).toEqual([
+      { id: replacementId, content: "replacement" },
+    ]);
+  });
+
   it("saves the state it replaces as a Before restore checkpoint", async () => {
     await seedDesign(exec, "before-restore", screens(2));
     const version = await checkpoint("before-restore");
