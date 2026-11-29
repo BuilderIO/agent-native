@@ -261,6 +261,15 @@ jobs:
             --out "$RUNNER_TEMP/runtime-budget/result.json" \
             --summary "$GITHUB_STEP_SUMMARY"
 
+      - name: Verify board focus loss in full Chromium
+        if: matrix.shard == 'runtime-budget' && github.event_name != 'pull_request'
+        working-directory: templates/design
+        env:
+          E2E_BROWSER_CHANNEL: chromium
+          E2E_DATABASE_URL: postgres://postgres@127.0.0.1:5432/design_e2e
+          E2E_RUN_ID: design-native-focus-${{ github.run_id }}-${{ github.run_attempt }}
+        run: pnpm exec playwright test --grep @native-window-focus
+
       - name: Upload runtime budget measurements
         if: ${{ !cancelled() && matrix.shard == 'runtime-budget' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
