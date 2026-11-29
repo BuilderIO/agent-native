@@ -180,6 +180,13 @@ jobs:
             actions/apply-visual-edit.spec.ts \
             actions/inspect-root-css-variable.spec.ts \
             actions/write-local-file.spec.ts \
+            app/components/design/FileStorageStatusGates.test.tsx \
+            app/components/design/MultiScreenCanvas.boot-budget.test.tsx \
+            app/components/design/MultiScreenCanvas.content-cache.test.ts \
+            app/components/design/design-canvas/native-preview-surface.test.ts \
+            app/components/design/multi-screen/source-demand.test.ts \
+            app/hooks/useDesignHotkeys.test.tsx \
+            app/pages/design-editor/k-scale.spec.ts \
             app/components/design/MultiScreenCanvas.wheel.test.tsx \
             app/components/design/bridge/text-edit-insert-result.bridge.spec.ts \
             app/components/design/multi-screen/handle-hit-zones.test.ts \
