@@ -3635,7 +3635,6 @@ export function editedStableSourceElement(
   };
 }
 
-/** Replays a single text edit onto the same intact HTML leaf after a structural edit moved it. */
 export function mergeMovedTextLeaf(
   base: string,
   mine: string,
@@ -3658,11 +3657,11 @@ export function mergeMovedTextLeaf(
     attributeValue(element, key) === id;
   if (elements.filter(matches).length !== 1) return null;
   const destinations = parseHtmlElements(mine).filter(matches);
-  if (destinations.length !== 1) return null;
-  const destination = destinations[0];
+  const destination = destinations.length === 1 ? destinations[0] : undefined;
   if (
+    !destination ||
     base.slice(target.start, target.end) !==
-    mine.slice(destination.start, destination.end)
+      mine.slice(destination.start, destination.end)
   )
     return null;
   return (
