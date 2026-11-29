@@ -1503,9 +1503,8 @@ function dataAttributeRecord(element: ParsedElement): Record<string, string> {
 }
 
 function classList(element: ParsedElement): string[] {
-  return collapseWhitespace(attributeValue(element, "class") ?? "")
-    .split(" ")
-    .filter(Boolean);
+  const classes = collapseWhitespace(attributeValue(element, "class") ?? "");
+  return classes ? classes.split(" ") : [];
 }
 
 function parseStyle(value: string | null): Record<string, string> {
@@ -2995,6 +2994,7 @@ function buildNodeForElement(
   elements: ParsedElement[],
   nodeId: string,
   nodeIdByElementIndex: ReadonlyMap<number, string>,
+  projectedSelectors?: readonly string[],
 ): CodeLayerNode {
   const parentIndex = projectedParentIndexFor(
     element,
@@ -3050,7 +3050,8 @@ function buildNodeForElement(
     layout: {
       parentId,
       parentSelector: parent
-        ? primarySelector(parent, elements).selector
+        ? (projectedSelectors?.[parent.index] ??
+          primarySelector(parent, elements).selector)
         : undefined,
       ...layoutFor(element, parent),
     },
@@ -3145,19 +3146,21 @@ function buildProjection(
   }
 
   const elementByNodeId = new Map<string, ParsedElement>();
+  const projectedSelectors: string[] = [];
 
   for (const element of elements) {
     const nodeId = nodeIdByElementIndex.get(element.index);
     if (!nodeId) continue;
-    nodes.push(
-      buildNodeForElement(
-        html,
-        element,
-        elements,
-        nodeId,
-        nodeIdByElementIndex,
-      ),
+    const node = buildNodeForElement(
+      html,
+      element,
+      elements,
+      nodeId,
+      nodeIdByElementIndex,
+      projectedSelectors,
     );
+    nodes.push(node);
+    projectedSelectors[element.index] = node.selector;
     elementByNodeId.set(nodeId, element);
   }
 
