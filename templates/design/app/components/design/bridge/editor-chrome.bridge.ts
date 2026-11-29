@@ -28187,8 +28187,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     function onUp() {
       cleanupRotateDrag();
       hideTransformBadge();
-      if (!rotateEl || rotateEl.style.transform === originalInlineTransform)
-        return;
+      if (rotateEl.style.transform === originalInlineTransform) return;
       var styles = { transform: rotateEl.style.transform };
       (window.parent as Window).postMessage(
         {
