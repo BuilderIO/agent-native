@@ -39,8 +39,8 @@ import {
   resolveSelectedCodeLayerNode,
 } from "../code-layer-state";
 import type { RuntimeLayerSnapshot } from "../command-types";
-import { isRadixOverlayOpen } from "../dom-guards";
 import { ContentUndoManager } from "../content-undo-manager";
+import { isRadixOverlayOpen } from "../dom-guards";
 import { LOCAL_EDIT_ORIGIN } from "../editor-session";
 import {
   isStandaloneHttpUrl,
