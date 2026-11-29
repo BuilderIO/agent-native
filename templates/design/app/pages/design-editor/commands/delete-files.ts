@@ -438,10 +438,10 @@ export async function runDeleteFiles(
     if (
       serverDeletedFileSnapshots.some((file) => file.variantMemberships?.length)
     ) {
-      await queryClient.cancelQueries(
-        { queryKey: designQueryKey, exact: true },
-        { revert: false },
-      );
+      await queryClient.cancelQueries({
+        queryKey: designQueryKey,
+        exact: true,
+      });
       const pruneMemberships = (data: Record<string, unknown>) => {
         let sets = data.designVariantSets;
         for (const fileId of deletedIds)

@@ -1,4 +1,4 @@
-import { QueryClient, isCancelledError } from "@tanstack/react-query";
+import { QueryClient } from "@tanstack/react-query";
 import { expect, it, vi } from "vitest";
 
 import {
@@ -166,17 +166,13 @@ it("restores both deleted screens into the surviving variant set", async () => {
   };
   await removeScreen("a", screens);
   let finishRead: (() => void) | undefined;
-  const pendingRead = queryClient
-    .fetchQuery({
-      queryKey,
-      queryFn: () =>
-        new Promise<typeof cached>((resolve) => {
-          finishRead = () => resolve(cached);
-        }),
-    })
-    .catch((error: unknown) => {
-      if (!isCancelledError(error)) throw error;
-    });
+  const pendingRead = queryClient.fetchQuery({
+    queryKey,
+    queryFn: () =>
+      new Promise<typeof cached>((resolve) => {
+        finishRead = () => resolve(cached);
+      }),
+  });
   await removeScreen("c", screens.slice(1));
   finishRead?.();
   await pendingRead;
