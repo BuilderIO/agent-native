@@ -316,8 +316,6 @@ export function useEditorCanvasAndScreens({
       initialSearchCommandAppliedForIdRef.current = id;
       return;
     }
-    // The panel needs no loaded screen. Held back until the screen loads, the
-    // URL sync would first rewrite the URL from the default panel and drop it.
     const { leftPanel, ...screenCommand } = command;
     if (leftPanel && initialSearchPanelAppliedForIdRef.current !== id) {
       initialSearchPanelAppliedForIdRef.current = id;

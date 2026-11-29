@@ -4029,8 +4029,6 @@ export function createAgentNativeAgentKitTransport(
       ...thread,
       // Replay starts at sequence zero, so rebuild an active assistant instead
       // of appending the same prefix to its persisted partial projection.
-      // Its saved events go too: they would resume the run after their last
-      // sequence and skip the replay's opening events.
       messages: messagesForReplay,
       ...(eventsForReplay ? { events: eventsForReplay } : {}),
       runs: authoritativeRuns,

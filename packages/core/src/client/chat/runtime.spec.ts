@@ -1090,9 +1090,10 @@ describe("createAgentNativeChatRuntime", () => {
       apiUrl: "/_agent-native/agent-chat",
       fetch: vi.fn(async () => sseResponse(replyEvents)) as typeof fetch,
     });
+    if (!reloadedPage.subscribe) throw new Error("Runs are not resumable.");
     const replayIds = assistantIds(
       await drain(
-        await reloadedPage.subscribe!({
+        await reloadedPage.subscribe({
           sessionId: "thread-reload",
           turnId: turn.id,
           runId: "run-runtime",
