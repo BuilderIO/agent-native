@@ -441,7 +441,7 @@ export function DesignBottomToolbar({
       data-design-bottom-toolbar
       data-design-toolbar-mode={mode === "interact" ? "interact" : "design"}
       /* guard:allow-raw-color — fixed dark editor chrome, intentionally theme-independent */
-      className="pointer-events-auto flex max-w-full flex-wrap items-center justify-center gap-0.5 rounded-xl bg-[var(--design-editor-dock-bg)] p-2 text-white shadow-[0_4px_8px_rgba(0,0,0,0.18)]"
+      className="pointer-events-auto flex max-w-full flex-wrap items-center justify-center gap-0.5 overflow-x-auto overscroll-x-contain rounded-xl bg-[var(--design-editor-dock-bg)] p-2 text-white shadow-[0_4px_8px_rgba(0,0,0,0.18)]"
     >
       <input
         ref={mediaInputRef}
