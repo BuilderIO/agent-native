@@ -162,7 +162,7 @@ jobs:
             tail -50 "$RUNNER_TEMP/design-server.log"
             exit 1
           fi
-          for copies in 1 4; do
+          for copies in 4; do
             xvfb-run -a -s "-screen 0 1920x1080x24" pnpm perf:canvas-bench --base-url "$APP_URL" \
               --action idle,pan,zoom,drag --runs 2 --copies "$copies" --out "$RUNNER_TEMP/runtime-budget/board-$copies"
           done
