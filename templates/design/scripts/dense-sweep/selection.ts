@@ -47,7 +47,7 @@ try {
       const suffix=String(index).padStart(4,"0");
       const filename="screen-"+suffix+".html";
       const file=files.find((f:{filename:string})=>f.filename===filename);
-      const actualFrame=page.locator('iframe[data-screen-iframe-id="'+file.id+'"]');
+      const actualFrame=page.locator('iframe[data-design-preview-iframe][data-screen-iframe-id="'+file.id+'"]');
       await page.keyboard.press("Escape");
       const collapse=page.locator('[data-layers-panel-action="collapse"]:not(:disabled)');
       if(await collapse.count()) await collapse.click();

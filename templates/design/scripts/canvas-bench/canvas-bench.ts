@@ -10,6 +10,7 @@ import {
 import { fileURLToPath } from "node:url";
 import { parseArgs, promisify } from "node:util";
 
+import { startTrace } from "../dense-sweep/trace.ts";
 import { credentials } from "../dense-sweep/credentials.ts";
 import { chromium, type Page } from "@playwright/test";
 
@@ -566,6 +567,11 @@ const initScript = () => {
     }
     if (w.__bench.sampling && last !== undefined) {
       w.__bench.frames.push(now - last);
+      if (now - last > 80) {
+        const gap = "dense-gap-" + Math.round(now * 1000) + "-" + Math.round((now-last)*1000);
+        performance.mark(gap + "-start", { startTime:last });
+        performance.mark(gap + "-end", { startTime:now });
+      }
     }
     last = w.__bench.sampling ? now : undefined;
     requestAnimationFrame(tick);
@@ -1056,7 +1062,8 @@ async function measureAction(
 
     if (action.ownsNavigation) osFocus.start();
     const actionStartedAt = Date.now();
-    const { frames, longFrames, extra } = await action.run(ctx);
+    const finishTrace = await startTrace(browser, runDir + "/" + name + "-" + run + ".json.gz");
+    const { frames, longFrames, extra } = await action.run(ctx).finally(finishTrace);
     timings.actionMs = Date.now() - actionStartedAt;
     await osFocus.stop();
     if (!focusRead.done) pageFocus = await readFocus(page);

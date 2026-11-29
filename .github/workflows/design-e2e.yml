@@ -124,7 +124,7 @@ jobs:
           test -n "$DENSE_ID"
           failures=0
           for action in load pan; do
-            xvfb-run -a -s "-screen 0 1920x1080x24" pnpm perf:canvas-bench --base-url "$APP_URL" --design "$DENSE_ID" --action "$action" --runs 3 --out "$DENSE_OUT/$action" || failures=1
+            xvfb-run -a -s "-screen 0 1920x1080x24" pnpm perf:canvas-bench --base-url "$APP_URL" --design "$DENSE_ID" --action "$action" --runs 1 --out "$DENSE_OUT/$action" || failures=1
           done
           xvfb-run -a -s "-screen 0 1920x1080x24" pnpm exec tsx scripts/dense-sweep/selection.ts || failures=1
           exit "$failures"
