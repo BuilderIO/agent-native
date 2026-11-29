@@ -236,6 +236,21 @@ async function create(content = html(0)) {
       },
     ],
   });
+  if (workload === "editable-circles" && ids.length === 1) {
+    const url = new URL("/_agent-native/actions/read-source-file", base);
+    url.searchParams.set("designId", id);
+    url.searchParams.set("fileId", file.id);
+    const res = await fetch(url, { signal: AbortSignal.timeout(20000) });
+    assert.ok(res.ok);
+    const saved = await res.json();
+    const count = (saved.content.match(/data-an-primitive="ellipse"/g) ?? [])
+      .length;
+    emit("persisted-initial-shapes", {
+      count,
+      bytes: Buffer.byteLength(saved.content),
+    });
+    assert.equal(count, 2048);
+  }
   return id;
 }
 function footprint(root: number, roles: Map<number, string>) {
@@ -348,13 +363,14 @@ async function measure(stage: string) {
 }
 async function inspect(page: Page) {
   const end = Date.now() + 45000;
+  let latestGeometry: unknown = null;
   while (Date.now() < end) {
     for (const frame of page.frames().slice(1)) {
       try {
         const data = await frame.evaluate(
           async ({ kind, count }) => {
             const body = document.querySelector("body[data-benchmark-canvas]");
-            if (!body) return null;
+            if (!body || document.readyState !== "complete") return null;
             const imgs = Array.from(
               body.querySelectorAll<HTMLImageElement>(
                 "img[data-benchmark-image]",
@@ -403,6 +419,9 @@ async function inspect(page: Page) {
               textDigests: [...textDigests],
               editableGroups: body.querySelectorAll(
                 '[data-an-primitive="group"]',
+              ).length,
+              ellipseCount: body.querySelectorAll(
+                '[data-an-primitive="ellipse"]',
               ).length,
               nativeEllipseIds: new Set(
                 Array.from(
@@ -453,7 +472,13 @@ async function inspect(page: Page) {
           if (workload === "path" || workload === "editable-path")
             assert.equal(data.cubics, 2048);
           if (workload === "editable-circles") {
-            assert.equal(data.nativeEllipseIds, 2048);
+            latestGeometry = {
+              nativeEllipseIds: data.nativeEllipseIds,
+              ellipseCount: data.ellipseCount,
+              round: data.nativeRound,
+            };
+            if (data.nativeEllipseIds !== 2048) continue;
+            assert.equal(data.ellipseCount, 2048);
             assert.equal(data.nativeRound, true);
           }
           if (workload === "editable-path") assert.equal(data.nativePaths, 1);
@@ -487,7 +512,10 @@ async function inspect(page: Page) {
     await new Promise((r) => setTimeout(r, 150));
   }
   throw Error(
-    "Rendered benchmark canvas missing; frames=" + page.frames().length,
+    "Rendered benchmark canvas missing; frames=" +
+      page.frames().length +
+      " latestGeometry=" +
+      JSON.stringify(latestGeometry),
   );
 }
 async function open(page: Page, id: string) {
