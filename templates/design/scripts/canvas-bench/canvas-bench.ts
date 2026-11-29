@@ -1062,6 +1062,16 @@ async function measureAction(
 
     if (action.ownsNavigation) osFocus.start();
     const actionStartedAt = Date.now();
+    if (name === "pan") {
+      await page.evaluate(() => {
+        window.addEventListener("message", event => {
+          if (!window.__bench?.sampling) return;
+          if (typeof event.data?.type === "string") {
+            performance.mark("dense-message:" + event.data.type);
+          }
+        });
+      });
+    }
     const finishTrace = await startTrace(browser, runDir + "/" + name + "-" + run + ".json.gz");
     const { frames, longFrames, extra } = await action.run(ctx).finally(finishTrace);
     timings.actionMs = Date.now() - actionStartedAt;
