@@ -157,9 +157,9 @@ export default defineAction({
               filename: boundedFile.filename,
             },
             nextRequiredAction:
-              `For an in-place refinement, Call edit-design exactly once with designId ${designId} and fileId ${boundedFile.id} (${boundedFile.filename}). ` +
+              `For an in-place refinement, use edit-design in bounded passes as needed with designId ${designId} and fileId ${boundedFile.id} (${boundedFile.filename}). ` +
               'For a requested HubSpot email rebuild, use this source to author a new email-safe HTML sibling with create-file and frameType "hubspot-email", and preserve the original. ' +
-              "Do not call delete-file or get-design-snapshot again unless edit-design fails with a concrete missing context error.",
+              "Do not call delete-file for an in-place refinement. Re-read the snapshot after any edit conflict, and summarize after all intended edits are saved.",
           }
         : {}),
     };

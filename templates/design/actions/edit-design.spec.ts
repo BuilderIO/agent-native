@@ -148,6 +148,33 @@ describe("edit-design action schema", () => {
     expect(content).toBe(`<main><button>Start</button></main>`);
   });
 
+  it("does not use stable-id fallback to resolve an ambiguous match", () => {
+    const current = `<i data-agent-native-node-id="aa">aa</i>`;
+    expect(() =>
+      applySearchReplaceEdits(current, [{ search: `aa`, replace: `b` }]),
+    ).toThrow(/matched 2 places/);
+  });
+
+  it("does not cut through a stable id attribute during fallback", () => {
+    const current = `<input data-agent-native-node-id="live">`;
+    expect(() =>
+      applySearchReplaceEdits(current, [
+        { search: `input data-agent-native-node-id="old"`, replace: `section` },
+      ]),
+    ).toThrow(/not found/);
+  });
+
+  it("explains that a rejected batch was not saved and how to retry it", () => {
+    expect(() =>
+      applySearchReplaceEdits(`a b b`, [
+        { search: `a`, replace: `A` },
+        { search: `b`, replace: `B` },
+      ]),
+    ).toThrow(
+      /all edits.*unsaved.*get-design-snapshot.*all intended changes.*unique context.*smaller sequential batches/i,
+    );
+  });
+
   it("matches a unique whitespace-insensitive edit", () => {
     const { content, applied } = applySearchReplaceEdits(
       `<div>\n  <span>label</span>\n</div>`,

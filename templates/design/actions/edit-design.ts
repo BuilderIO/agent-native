@@ -91,8 +91,15 @@ function findUniqueStableIdAgnosticSpan(
   search: string,
 ): { start: number; end: number } | null {
   const strippedContent = stripStableNodeIdAttributes(content);
-  const strippedSearch = stripStableNodeIdAttributes(search).content;
-  if (!strippedSearch) return null;
+  const strippedSearchResult = stripStableNodeIdAttributes(search);
+  const strippedSearch = strippedSearchResult.content;
+  if (
+    !strippedSearch ||
+    strippedSearchResult.indexMap[0] !== 0 ||
+    strippedSearchResult.indexMap[strippedSearch.length - 1] !==
+      search.length - 1
+  )
+    return null;
 
   let count = 0;
   let onlyIndex = -1;
@@ -120,7 +127,11 @@ function applyOneEditWithStableIdFallback(
   try {
     return applyOneEdit(content, edit, index);
   } catch (error) {
-    if (!(error instanceof ApplyEditConflictError)) throw error;
+    if (
+      !(error instanceof ApplyEditConflictError) ||
+      error.reason !== "not_found"
+    )
+      throw error;
     const span = findUniqueStableIdAgnosticSpan(content, edit.search);
     if (span) {
       return `${content.slice(0, span.start)}${edit.replace}${content.slice(span.end)}`;
@@ -141,7 +152,10 @@ export function applySearchReplaceEdits(
     return applyEditsInOrder(content, edits, applyOneEditWithStableIdFallback);
   } catch (error) {
     if (!(error instanceof ApplyEditConflictError)) throw error;
-    throw new NoWriteError(error.message, designEditConflictOptions());
+    throw new NoWriteError(
+      `${error.message} All edits in this rejected batch are unsaved. Reread get-design-snapshot and retry all intended changes with unique context in smaller sequential batches.`,
+      designEditConflictOptions(),
+    );
   }
 }
 
