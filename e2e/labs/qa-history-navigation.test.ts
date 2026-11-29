@@ -41,12 +41,17 @@ await test("Back and Forward restore same-document selection and modal state", a
     const eventUrl = page.url();
     assert.equal(await page.getByRole("dialog").isVisible(), true);
 
-    await runQaHistoryNavigation(page, "back");
+    const modalBack = await runQaHistoryNavigation(page, "back");
+    assert.deepEqual(modalBack, { from: eventUrl, to: eventUrl });
     assert.equal(page.url(), eventUrl);
     assert.equal(await page.locator("#selection").textContent(), "event");
     assert.equal(await page.getByRole("dialog").isVisible(), false);
 
-    await runQaHistoryNavigation(page, "back");
+    const selectionBack = await runQaHistoryNavigation(page, "back");
+    assert.deepEqual(selectionBack, {
+      from: eventUrl,
+      to: "http://history.test/home",
+    });
     assert.equal(page.url(), "http://history.test/home");
     assert.equal(await page.locator("#selection").textContent(), "none");
     assert.equal(await page.getByRole("dialog").isVisible(), false);

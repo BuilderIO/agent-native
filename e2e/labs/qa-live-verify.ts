@@ -273,6 +273,11 @@ function interpolate<T>(value: T): T {
   return JSON.parse(text) as T;
 }
 
+const historyNavigations: {
+  direction: "back" | "forward";
+  from: string;
+  to: string;
+}[] = [];
 const shots: string[] = [];
 async function shot(page: Page, name: string) {
   const file = path.join(outDir, `${name}.png`);
@@ -407,8 +412,10 @@ async function runStep(page: Page, step: Step): Promise<void> {
   } else if ("click" in s)
     await page.locator(s.click).first().click({ timeout: 20_000 });
   else if ("press" in s) await page.keyboard.press(s.press);
-  else if ("history" in s) await runQaHistoryNavigation(page, s.history);
-  else if ("freshSignIn" in s) {
+  else if ("history" in s) {
+    const navigation = await runQaHistoryNavigation(page, s.history);
+    historyNavigations.push({ direction: s.history, ...navigation });
+  } else if ("freshSignIn" in s) {
     if (!repeatSignIn) throw new Error("QA sign-in is unavailable");
     await page.context().clearCookies();
     await repeatSignIn(page);
@@ -827,6 +834,7 @@ async function main() {
   receipt.steps = steps;
   if (emailLinkMode) receipt.buildEvidence = buildEvidence;
   receipt.actionReadbacks = actionReadbacks;
+  receipt.historyNavigations = historyNavigations;
   receipt.screenshots = shots;
   receipt.wallSec = Math.round((Date.now() - started) / 1000);
   receipt.result = failure || cleanFailed ? "FAIL" : "PASS";
