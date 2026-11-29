@@ -65,7 +65,9 @@ export function parseClassGroups(className: string): BreakpointClassGroups {
     "2xl": [],
   };
 
-  const tokens = className.trim().split(/\s+/).filter(Boolean);
+  // Cached tokens and responsive property names can outlive their source HTML.
+  const classText = (" " + className).slice(1);
+  const tokens = classText.trim().split(/\s+/).filter(Boolean);
   for (const token of tokens) {
     // Max-width-scoped tokens belong to the desktop-down cascade — they are
     // NOT base values and must not pollute the min-width groups (a
