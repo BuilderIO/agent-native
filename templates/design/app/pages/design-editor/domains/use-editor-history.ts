@@ -227,7 +227,9 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
       DEFAULT_INSPECTOR_WIDTH,
     ),
   );
-  const [viewportWidth, setViewportWidth] = useState<number | null>(null);
+  const [viewportWidth, setViewportWidth] = useState<number | null>(() =>
+    typeof window === "undefined" ? null : window.innerWidth,
+  );
   const setLeftSidebarWidth = useCallback((width: number) => {
     setLeftSidebarWidthState(width);
     writeStoredSidebarWidth(LEFT_SIDEBAR_WIDTH_STORAGE_KEY, width);
@@ -638,7 +640,6 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
     const update = () => setIsMobileViewport(mediaQuery.matches);
     const updateViewportWidth = () => setViewportWidth(window.innerWidth);
     update();
-    updateViewportWidth();
     mediaQuery.addEventListener("change", update);
     window.addEventListener("resize", updateViewportWidth);
     return () => {
