@@ -74,6 +74,45 @@ function results(page: Page) {
 }
 
 describe("the frame reports whether handed-over text landed", () => {
+  it("retains the new empty edit through a transient blur before buffered text arrives", async () => {
+    const browser = await chromium.launch();
+    try {
+      const page = await browser.newPage();
+      await startFrame(page);
+      await mountTextNode(page, "text-blur");
+      await page.evaluate(() =>
+        window.postMessage(
+          { type: "begin-text-edit", nodeId: "text-blur", force: true },
+          "*",
+        ),
+      );
+      const editable = page.locator('[data-agent-native-node-id="text-blur"]');
+      await page.waitForFunction(() =>
+        document.activeElement?.hasAttribute("data-agent-native-text-editing"),
+      );
+      await editable.evaluate((element) => (element as HTMLElement).blur());
+      await postInsertText(page, "text-blur", "my p");
+      await page.waitForFunction(
+        () =>
+          ((window as Window & { __results?: unknown[] }).__results ?? [])
+            .length > 0,
+      );
+      expect(await results(page)).toContainEqual({
+        type: "text-edit-insert-result",
+        nodeId: "text-blur",
+        inserted: true,
+      });
+      await page.keyboard.type("age");
+      await page.keyboard.press("Escape");
+      expect(await editable.textContent()).toBe("my page");
+      expect(
+        await editable.getAttribute("data-agent-native-text-editing"),
+      ).toBeNull();
+    } finally {
+      await browser.close();
+    }
+  });
+
   it("keeps typed text and Escape when activation is retried as the node mounts", async () => {
     const browser = await chromium.launch();
     try {

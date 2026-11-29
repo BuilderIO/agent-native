@@ -23804,9 +23804,10 @@ export const editorChromeBridgeScript: string = `"use strict";
       finishActiveTextEdit = finish;
       var emptyProgrammaticRefocusScheduled = false;
       function refocusEmptyProgrammaticEdit() {
-        if (emptyProgrammaticRefocusScheduled || !programmaticTextEdit || (target.textContent || "").trim()) {
+        if (!programmaticTextEdit || (target.textContent || "").trim()) {
           return false;
         }
+        if (emptyProgrammaticRefocusScheduled) return true;
         emptyProgrammaticRefocusScheduled = true;
         window.setTimeout(function() {
           emptyProgrammaticRefocusScheduled = false;
