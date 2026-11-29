@@ -238,6 +238,7 @@ export function useEditorCanvasAndScreens({
     string | null
   >(null);
   const initialSearchCommandAppliedForIdRef = useRef<string | null>(null);
+  const initialSearchPanelAppliedForIdRef = useRef<string | null>(null);
   const [overviewClearSelectionRequest, setOverviewClearSelectionRequest] =
     useState(0);
   const pendingHistoryOrderSequenceRef = useRef(0);
@@ -315,11 +316,18 @@ export function useEditorCanvasAndScreens({
       initialSearchCommandAppliedForIdRef.current = id;
       return;
     }
-    const applied = applyDesignEditorCommand(command);
+    // The panel needs no loaded screen. Held back until the screen loads, the
+    // URL sync would first rewrite the URL from the default panel and drop it.
+    const { leftPanel, ...screenCommand } = command;
+    if (leftPanel && initialSearchPanelAppliedForIdRef.current !== id) {
+      initialSearchPanelAppliedForIdRef.current = id;
+      setActiveLeftPanel(leftPanel);
+    }
+    const applied = applyDesignEditorCommand(screenCommand);
     if (applied) {
       initialSearchCommandAppliedForIdRef.current = id;
     }
-  }, [applyDesignEditorCommand, id, initialSearchParams]);
+  }, [applyDesignEditorCommand, id, initialSearchParams, setActiveLeftPanel]);
 
   const applyDesignEditorCommandRef = useRef(applyDesignEditorCommand);
   applyDesignEditorCommandRef.current = applyDesignEditorCommand;

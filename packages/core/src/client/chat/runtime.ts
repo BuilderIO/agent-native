@@ -5815,7 +5815,13 @@ export function createAgentNativeChatRuntime(
       let state = messageStates.get(stateKey);
       if (!state) {
         state = {
-          messageId: createRuntimeId("message"),
+          // A reloaded page replays the run from its first event and skips
+          // what the saved thread already holds, so the reply must keep the
+          // id it was saved under or its saved prefix is left as a second
+          // reply.
+          messageId: context.turnId
+            ? `message-${context.turnId}`
+            : createRuntimeId("message"),
           message: {
             content: [],
             started: false,
