@@ -45,10 +45,11 @@ export function findWhitespaceFlexibleMatches(
 ): { start: number; end: number }[] {
   const pattern = escapeRegExp(search).replace(/\s+/g, "\\s+");
   const boundary = /^\s/.test(search) ? "(?<!\\s)" : "";
-  const re = new RegExp(`${boundary}(?=(${pattern}))`, "g");
+  const re = new RegExp(`${boundary}(?=(?<m>${pattern}))`, "g");
   const matches: { start: number; end: number }[] = [];
   for (const match of content.matchAll(re)) {
-    matches.push({ start: match.index, end: match.index + match[1].length });
+    const text = match.groups?.m ?? "";
+    matches.push({ start: match.index, end: match.index + text.length });
   }
   return matches;
 }
@@ -81,8 +82,8 @@ export function applyOneEdit(
       "ambiguous",
     );
   }
-  if (matches.length === 1) {
-    const only = matches[0];
+  const only = matches.shift();
+  if (only) {
     return `${content.slice(0, only.start)}${replace}${content.slice(only.end)}`;
   }
 
