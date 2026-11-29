@@ -12,6 +12,7 @@ import {
   tiger,
 } from "./workload-fixtures.ts";
 import { pasteWorkout } from "./workload-text-paste.ts";
+import { nativeTiger } from "./workload-tiger.ts";
 
 const [workload, destination] = process.argv.slice(2);
 const base = process.env.APP_URL;
@@ -25,6 +26,7 @@ if (
     "editable-path",
     "path",
     "tiger",
+    "editable-tiger",
     "images",
     "novel",
     "small-text",
@@ -45,6 +47,8 @@ const illustration =
         .replace("<svg ", "<svg data-benchmark-shapes ")
         .replace("<path ", "<path " + sample + " ")
     : "";
+const rebuiltTiger =
+  workload === "editable-tiger" ? await nativeTiger(await tiger()) : null;
 const rawText = ["novel", "small-text", "paste-novel", "paste-small"].includes(
   workload,
 )
@@ -64,6 +68,7 @@ let expected = 0;
 function geometry(count: number) {
   if (workload === "empty") return "";
   if (workload === "tiger") return illustration;
+  if (rebuiltTiger) return rebuiltTiger.markup;
   if (workload === "images")
     return assets
       .slice(0, count)
@@ -378,6 +383,9 @@ async function inspect(page: Page) {
               pixelKeys: pixelKeys.size,
               boxes: boxes.length,
               textDigests: [...textDigests],
+              editableGroups: body.querySelectorAll(
+                '[data-an-primitive="group"]',
+              ).length,
               nativeEllipseIds: new Set(
                 Array.from(
                   body.querySelectorAll('[data-an-primitive="ellipse"]'),
@@ -433,13 +441,17 @@ async function inspect(page: Page) {
           if (workload === "editable-path") assert.equal(data.nativePaths, 1);
           assert.equal(
             data.paths,
-            workload === "tiger"
+            ["tiger", "editable-tiger"].includes(workload)
               ? 240
               : workload === "path" || workload === "editable-path"
                 ? 1
                 : 0,
           );
           if (workload === "tiger") assert.equal(data.groups, 241);
+          if (workload === "editable-tiger") {
+            assert.equal(data.editableGroups, 241);
+            assert.equal(data.nativePaths, 240);
+          }
           if (workload === "images") assert.equal(data.pixelKeys, expected);
           if (rawText && expected)
             assert.deepEqual(data.textDigests, [textHash]);
@@ -596,6 +608,12 @@ try {
   emit("environment", {
     browser: browser.version(),
     sourceBytes: Buffer.byteLength(html(0)),
+    ...(rebuiltTiger
+      ? {
+          tigerPixelComparison: rebuiltTiger.quality,
+          tigerGroupDepth: rebuiltTiger.maxDepth,
+        }
+      : {}),
     rawNovelBytes: Buffer.byteLength(rawText),
     normalizedTextBytes: Buffer.byteLength(text),
     normalizedTextHash: textHash,
