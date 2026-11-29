@@ -47,15 +47,28 @@ function hunksFromBase(
   return hunks;
 }
 
+interface MergeInput {
+  base: string;
+  mine: string;
+  theirs: string;
+  keepBothInsertionsAtSamePoint?: boolean;
+  refuseContainedInsertions?: boolean;
+}
+
+export function threeWayMergeContent(input: MergeInput): string | null {
+  return (
+    mergeByPosition(input) ??
+    mergeMovedTextLeaf(input.base, input.mine, input.theirs)
+  );
+}
+
 /**
  * Merges two independent edits of `base`. Both edits are expressed as hunks in
  * base coordinates and applied together only when no two hunks overlap or
  * touch, so a merge never depends on fuzzy matching: there is no match
  * threshold or distance to tune, an edit either lands exactly where it was made
  * or the merge is refused. Identical hunks (both sides made the same edit)
- * collapse into one. An overlapping hunk can still carry a plain text edit to a uniquely
- * identified leaf that the other side moved intact. Other overlaps return
- * null, so a same-spot conflict
+ * collapse into one. Returns null for any overlap, so a same-spot conflict
  * stays the caller's to surface. Two different insertions at the very same
  * point are an overlap too, unless the caller opts into
  * `keepBothInsertionsAtSamePoint`, which keeps both with theirs first and mine
@@ -64,19 +77,13 @@ function hunksFromBase(
  * when one insertion contains the other: a copy replayed after it already
  * landed reads as theirs holding mine, and keeping both would write it twice.
  */
-export function threeWayMergeContent({
+function mergeByPosition({
   base,
   mine,
   theirs,
   keepBothInsertionsAtSamePoint = false,
   refuseContainedInsertions = false,
-}: {
-  base: string;
-  mine: string;
-  theirs: string;
-  keepBothInsertionsAtSamePoint?: boolean;
-  refuseContainedInsertions?: boolean;
-}): string | null {
+}: MergeInput): string | null {
   if (theirs === mine) return theirs;
   if (theirs === base) return mine;
   if (mine === base) return theirs;
@@ -117,7 +124,7 @@ export function threeWayMergeContent({
         previous.side = "both";
         continue;
       }
-      return mergeMovedTextLeaf(base, mine, theirs);
+      return null;
     }
     merged.push(hunk);
   }
