@@ -169,7 +169,38 @@ jobs:
       - name: Summarize large live strings
         working-directory: templates/design
         run: |
-          node --max-old-space-size=8192 scripts/summarize-preview-retainers.ts "$RUNNER_TEMP/runtime-budget/result.json.snapshot-temp" > "$RUNNER_TEMP/runtime-budget/large-string-retainers.json"
+          python -m pip install --disable-pip-version-check --target "$RUNNER_TEMP/heap-tools" ijson==3.6.0
+          PYTHONPATH="$RUNNER_TEMP/heap-tools" python - "$RUNNER_TEMP/runtime-budget/result.json.snapshot-temp" "$RUNNER_TEMP/graph.json" <<'PYTHON'
+          import array, json, sys
+          import ijson
+
+          source, output = sys.argv[1:]
+          with open(source, "rb") as reader:
+              metadata = next(ijson.items(reader, "snapshot"))
+          labels = []
+          with open(source, "rb") as reader, open(output + ".nodes", "wb") as nodes, open(output + ".edges", "wb") as edges:
+              files = {"nodes": nodes, "edges": edges}
+              table = None
+              chunk = array.array("I")
+              assert chunk.itemsize == 4 and sys.byteorder == "little"
+              for prefix, event, value in ijson.parse(reader):
+                  if prefix in files and event == "start_array":
+                      table = files[prefix]
+                  elif table is not None and event == "number":
+                      chunk.append(value & 0xffffffff)
+                      if len(chunk) >= 1048576:
+                          chunk.tofile(table)
+                          del chunk[:]
+                  elif table is not None and event == "end_array":
+                      chunk.tofile(table)
+                      del chunk[:]
+                      table = None
+                  elif prefix == "strings.item" and event == "string":
+                      labels.append(value if len(value) <= 80 else ("part of key" if "part of key" in value else "[other]"))
+          with open(output, "w") as writer:
+              json.dump({"snapshot": metadata, "strings": labels}, writer)
+          PYTHON
+          node --max-old-space-size=8192 scripts/summarize-preview-retainers.ts "$RUNNER_TEMP/graph.json" > "$RUNNER_TEMP/runtime-budget/large-string-retainers.json"
 
       - name: Map sampled allocations to source
         working-directory: templates/design

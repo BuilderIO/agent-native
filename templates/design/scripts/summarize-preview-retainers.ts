@@ -10,12 +10,16 @@ interface HeapData {
       edge_types: [string[]];
     };
   };
-  nodes: number[];
-  edges: number[];
   strings: string[];
 }
 const heap: HeapData = JSON.parse(readFileSync(process.argv[2], "utf8"));
-const { nodes, edges, strings } = heap;
+const { strings } = heap;
+function numericTable(kind: string) {
+  const b = readFileSync(process.argv[2] + "." + kind);
+  return new Uint32Array(b.buffer, b.byteOffset, b.length / 4);
+}
+const nodes = numericTable("nodes");
+const edges = numericTable("edges");
 const { node_fields: nf, edge_fields: ef } = heap.snapshot.meta;
 const nodeType = nf.indexOf("type"),
   nodeName = nf.indexOf("name"),
