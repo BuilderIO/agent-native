@@ -14,10 +14,10 @@ async function setWidth(page:Page,input:any,n:number){await input.fill(String(n)
 test('persist bursts, flush unmount, switch file and send pagehide keepalive',async({page,app})=>{
  test.setTimeout(210_000); const key='save-lifecycle-'+randomUUID();
  await page.addInitScript(k=>{
-  const inst=crypto.randomUUID();(window as any).__docInstance=inst;let eventName="";
+  const inst=crypto.randomUUID();(window as any).__docInstance=inst;let eventName="";let explicitAttempt:{file:string,rev:number}|null=null;
   function mark(kind:string,file?:string,rev?:number,extra?:any){const a=JSON.parse(localStorage.getItem(k+"-all")??"[]");
    a.push({inst,kind,file,rev,clock:Date.now(),event:(window.event as Event|undefined)?.type,visibility:document.visibilityState,lastLifecycle:eventName,...extra});localStorage.setItem(k+"-all",JSON.stringify(a));};
-  (window as any).__saveTrace=mark;
+  (window as any).__saveTrace=(kind:string,file:string,rev:number)=>{mark(kind,file,rev);if(kind==="explicit-keepalive")explicitAttempt={file,rev};};
   window.addEventListener("pagehide",()=>{eventName="pagehide";mark("pagehide");},{capture:true});
   window.addEventListener("beforeunload",()=>{eventName="beforeunload";mark("beforeunload");},{capture:true});
   document.addEventListener("visibilitychange",()=>{eventName="visibilitychange";mark("visibilitychange");},{capture:true});
@@ -26,6 +26,7 @@ test('persist bursts, flush unmount, switch file and send pagehide keepalive',as
     const o=JSON.parse(opts.body),w=/width:\s*(\d+)px/.exec(o.content??'')?.[1],r=JSON.parse(localStorage.getItem(k)??'[]');
     const normalized=JSON.stringify(Object.entries(o).sort(([a],[b])=>a.localeCompare(b)));let hash=2166136261;for(const c of normalized)hash=Math.imul(hash^c.charCodeAt(0),16777619);
     mark("fetch",o.id,o.operationRevision,{width:w,shape:Object.keys(o).join(","),bodyHash:(hash>>>0).toString(16)});r.push({duringPagehide:eventName==="pagehide"||eventName==="visibilitychange",file:o.id,revision:o.operationRevision,expectedActor:typeof o.expectedActorEmail==='string',width:w});localStorage.setItem(k,JSON.stringify(r));
+    if(w==="144"&&explicitAttempt?.file===o.id&&explicitAttempt?.rev===o.operationRevision){explicitAttempt=null;mark("FAULT-explicit-request-rejected",o.id,o.operationRevision,{width:w});return Promise.reject(new TypeError("Disposable exit-write transport interruption"));}explicitAttempt=null;
   }return fetch.call(this,input,opts);};},key);
  const a=await app.seed(html,{title:'History lifecycle A'}),fa=app.screenIds.get('index.html')!;const b=await app.seed(html,{title:'History lifecycle B'}),fb=app.screenIds.get('index.html')!;
  const saved=async d=>styleOf((await app.savedNodes(d)).get('history-box')).width;
@@ -39,6 +40,6 @@ test('persist bursts, flush unmount, switch file and send pagehide keepalive',as
    const batch=writes.slice(start).filter(q=>q.file===fa);console.log('BURST',shortcut,JSON.stringify(batch));expect(batch.length).toBe(1);expect(batch[0]).toMatchObject({status:200,expectedActor:true});
  }
  const instance=await page.evaluate(()=>(window as any).__docInstance);await setWidth(page,input,137);const link=page.getByRole('link',{name:/what.s new/i});await link.click();await expect(page).toHaveURL(/settings\/whats-new/);const nextInstance=await page.evaluate(()=>(window as any).__docInstance);expect(nextInstance).toBe(instance);await expect.poll(()=>saved(a)).toBe('137px');console.log('UNMOUNT',await saved(a),'same document',instance===nextInstance);
- await page.goto(path(a,fa));input=await select(page,fa);await setWidth(page,input,144);await page.goto(path(b,fb));await expect.poll(()=>width(page)).toBe('120px');await expect.poll(()=>saved(a)).toBe('144px');await expect.poll(()=>saved(b)).toBe('120px');console.log('SWITCH',await saved(a),await saved(b));
+ await page.goto(path(a,fa));input=await select(page,fa);await setWidth(page,input,144);await page.goto(path(b,fb));await expect.poll(()=>width(page)).toBe('120px');await expect.poll(()=>saved(a)).toBe('144px');await expect.poll(()=>saved(b)).toBe('120px');console.log('SWITCH-AFTER-EXPLICIT-TRANSPORT-FAILURE',await saved(a),await saved(b));const events=await page.evaluate(k=>JSON.parse(localStorage.getItem(k+"-all")??"[]"),key);console.log('FALLBACK',JSON.stringify(events.filter(e=>e.file===fa&&e.width==="144"&&e.lastLifecycle!=="")));expect(events.filter(e=>e.file===fa&&e.kind==="FAULT-explicit-request-rejected")).toHaveLength(1);
  input=await select(page,fb);await setWidth(page,input,155);await page.reload();await expect.poll(()=>width(page)).toBe('155px');await expect.poll(()=>saved(b)).toBe('155px');const hides=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)??'[]'),key);const trace=await page.evaluate(k=>JSON.parse(localStorage.getItem(k+"-all")??"[]"),key);const unloading=trace.filter(e=>e.lastLifecycle!=="");console.log("CALLTREE",JSON.stringify(unloading));console.log('PAGEHIDE',JSON.stringify(hides.filter(q=>q.duringPagehide)));expect(hides).toEqual(expect.arrayContaining([expect.objectContaining({file:fb,width:'155',expectedActor:true,duringPagehide:true})]));
 });
