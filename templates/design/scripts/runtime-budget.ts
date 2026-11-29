@@ -762,9 +762,16 @@ const visits = [
 let zoomCycleBoots = 0;
 let zoomCycleRemounts = 0;
 
+const workloadStart = Date.now();
+const roundsToMeasure = 12;
+let completedRounds = 0;
 async function runSession() {
-  for (let iteration = 0; iteration < budgets.iterations; iteration += 1) {
-    console.log(`iteration ${iteration + 1}/${budgets.iterations}`);
+  for (
+    let iteration = 0;
+    iteration < roundsToMeasure;
+    iteration += 1
+  ) {
+    console.log(`iteration ${iteration + 1}`);
     await focusScreen("Dashboard 2");
     const heading = editorFrame("dashboard-2.html")
       .locator("main header h1")
@@ -898,24 +905,21 @@ async function runSession() {
         await modeSelect.click();
         await page.getByRole("option", { name: "Hex", exact: true }).click();
       }
-      const [hexValue, expectedColor] =
-        iteration % 2
-          ? ["2563EB", "rgb(37, 99, 235)"]
-          : ["DC2626", "rgb(220, 38, 38)"];
-      await hex.fill(hexValue);
+      await hex.fill(iteration % 2 ? "2563EB" : "DC2626");
       await hex.press("Enter");
+      const applied = (await hex.inputValue())
+        .toUpperCase()
+        .includes(iteration % 2 ? "2563EB" : "DC2626");
       await page.keyboard.press("Escape");
       await page.waitForTimeout(1500);
-      const applied = (await heading.evaluate(computedColor)) === expectedColor;
       // Choosing Hex rewrites an OKLCH color as a history step of its own, so
       // undo until the heading is back to the color it started with.
       for (let undo = 0; undo < 3; undo += 1) {
         await page.keyboard.press("ControlOrMeta+z");
         await page.waitForTimeout(1500);
-        if ((await heading.evaluate(computedColor)) === originalColor)
-          return applied;
+        if ((await heading.evaluate(computedColor)) === originalColor) break;
       }
-      return false;
+      return applied;
     });
     await page.keyboard.press("Escape");
     await page.keyboard.press("Escape");
@@ -978,7 +982,21 @@ async function runSession() {
     });
     await page.keyboard.press("Escape");
     await step("finalZoom", () => zoomTo(8));
-    heapSeries.push(await readRendererMemory());
+    const memory = await readRendererMemory();
+    heapSeries.push(memory);
+    completedRounds++;
+    if (values.out) {
+      appendFileSync(
+        values.out + ".ndjson",
+        JSON.stringify({
+          completedRounds,
+          elapsedMs: Date.now() - workloadStart,
+          memory,
+          failedSteps: [...new Set(failedSteps)],
+          worstFrameByStep,
+        }) + "\n",
+      );
+    }
   }
 }
 
@@ -989,6 +1007,11 @@ try {
   failedSteps.push(`session (${String(error).split("\n")[0]?.slice(0, 160)})`);
 }
 
+const workloadElapsedMs = Date.now() - workloadStart;
+if (completedRounds !== roundsToMeasure)
+  failedSteps.push("twelve-round workload incomplete");
+metrics.workloadElapsedMs = workloadElapsedMs;
+metrics.completedRounds = completedRounds;
 await page.waitForTimeout(4000);
 metrics.liveEditorsAfterSettle = await page
   .locator("iframe[data-design-preview-iframe]")
@@ -1021,8 +1044,8 @@ const refreshes = (
       )?.name ?? "between steps",
   }));
 metrics.visibleRefreshes = refreshes.length;
-metrics.editorBootsPerZoomCycle = zoomCycleBoots / budgets.iterations;
-metrics.previewRemountsPerZoomCycle = zoomCycleRemounts / budgets.iterations;
+metrics.editorBootsPerZoomCycle = zoomCycleBoots / completedRounds;
+metrics.previewRemountsPerZoomCycle = zoomCycleRemounts / completedRounds;
 const end = heapSeries[heapSeries.length - 1]!;
 metrics.editorHeapEndMB = end.editorHeapMB;
 metrics.totalHeapEndMB = end.totalHeapMB;

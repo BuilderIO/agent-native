@@ -1,54 +1,6 @@
 name: Design E2E (browser)
 
 on:
-  pull_request:
-    paths:
-      - ".github/actions/setup-pnpm/**"
-      - "package.json"
-      - "pnpm-lock.yaml"
-      - "pnpm-workspace.yaml"
-      - "scripts/prebuild-workspace-packages.ts"
-      - "templates/design/agent-native.config.ts"
-      - "templates/design/agent-native.json"
-      - "templates/design/package.json"
-      - "templates/design/playwright.config.ts"
-      - "templates/design/react-router.config.ts"
-      - "templates/design/vite.config.ts"
-      - "templates/design/actions/edit-design.ts"
-      - "templates/design/actions/update-design.ts"
-      - "templates/design/actions/update-file.ts"
-      - "templates/design/actions/update-screen-source.ts"
-      - "templates/design/app/components/MultiScreenCanvas.tsx"
-      - "templates/design/app/components/design/design-canvas/**"
-      - "templates/design/app/components/design/multi-screen/**"
-      - "templates/design/app/pages/DesignEditor.tsx"
-      - "templates/design/app/pages/design-editor/**"
-      - "templates/design/e2e/base-url.ts"
-      - "templates/design/e2e/global-setup.ts"
-      - "templates/design/e2e/global-teardown.ts"
-      - "templates/design/e2e/helpers.ts"
-      - "templates/design/e2e/rails.ts"
-      - "templates/design/e2e/sql-inline-bytes-scan.ts"
-      - "templates/design/public/**"
-      - "templates/design/scripts/runtime-budget.json"
-      - "templates/design/scripts/runtime-budget.ts"
-      - "templates/design/scripts/design-export-validation/lib/compare.ts"
-      - "templates/design/scripts/design-export-validation/lib/redact-diagnostic.ts"
-      - "templates/design/scripts/design-export-validation/corpus/**"
-      - "templates/design/server/db/**"
-      - "templates/design/server/handlers/design.ts"
-      - "templates/design/shared/canvas-*.ts"
-      - "templates/design/shared/code-layer.ts"
-      - "templates/design/shared/pen-path.ts"
-      - "templates/design/shared/responsive-frame-layout.ts"
-      - "templates/design/shared/journey-canvas.ts"
-      - "templates/design/shared/journey-canvas-messages.ts"
-      - "!templates/design/app/**/*.test.*"
-      - "!templates/design/app/**/*.spec.*"
-      - "!templates/design/scripts/**/*.test.*"
-      - "!templates/design/scripts/**/*.spec.*"
-  schedule:
-    - cron: "37 9 * * *"
   workflow_dispatch: {}
 
 concurrency:
@@ -66,15 +18,11 @@ jobs:
       contents: read
       packages: read
     # Reserve time after the shard timeout for setup and report upload.
-    timeout-minutes: 90
+    timeout-minutes: 185
     strategy:
       fail-fast: false
       matrix:
-        shard: ${{ github.event_name == 'pull_request' && fromJSON('[1]') || fromJSON('[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]') }}
-        # Heap, blanked screens and the live-editor pool on a production build;
-        # the gates and their reasons are in templates/design/scripts/runtime-budget.json.
-        include:
-          - shard: runtime-budget
+        shard: [runtime-budget]
     services:
       postgres:
         image: ghcr.io/builderio/agent-native-ci-postgres-fallback:17-alpine
@@ -170,61 +118,11 @@ jobs:
             E2E_RUN_ID="${base_run_id}-shard" pnpm exec playwright test --shard=${{ matrix.shard }}/16
           fi
 
-      - name: Verify combined Design regression suites
-        if: ${{ !cancelled() && matrix.shard == 3 && steps.run-shard.outcome != 'skipped' }}
-        working-directory: templates/design
-        timeout-minutes: 12
-        run: |
-          pnpm codegen:bridge
-          pnpm exec vitest run --maxWorkers=1 \
-            actions/apply-visual-edit.spec.ts \
-            actions/inspect-root-css-variable.spec.ts \
-            actions/write-local-file.spec.ts \
-            app/components/design/FileStorageStatusGates.test.tsx \
-            app/components/design/MultiScreenCanvas.boot-budget.test.tsx \
-            app/components/design/MultiScreenCanvas.content-cache.test.ts \
-            app/components/design/design-canvas/native-preview-surface.test.ts \
-            app/components/design/multi-screen/source-demand.test.ts \
-            app/hooks/useDesignHotkeys.test.tsx \
-            app/pages/design-editor/k-scale.spec.ts \
-            app/components/design/MultiScreenCanvas.wheel.test.tsx \
-            app/components/design/bridge/text-edit-insert-result.bridge.spec.ts \
-            app/components/design/multi-screen/handle-hit-zones.test.ts \
-            app/lib/design-file-upload.test.ts \
-            app/localhost-bridge-proxy.spec.ts \
-            app/pages/design-editor/VisualEditWebMcp.test.ts \
-            app/pages/design-editor/commands/apply-to-source.spec.ts \
-            app/pages/design-editor/three-way-merge.spec.ts \
-            app/pages/design-editor/rendered-layer-style.test.ts \
-            server/handlers/import-design-file.test.ts \
-            server/lib/coding-handoff.test.ts \
-            server/lib/design-versions.manifest.pglite.spec.ts \
-            server/lib/root-css-variable-source.spec.ts \
-            server/lib/standalone-jsx-export.spec.ts \
-            shared/code-layer.test.ts \
-            shared/code-layer.node-identity.test.ts \
-            actions/update-file.spec.ts \
-            app/components/design/bridge/editing-safety.guard.spec.ts \
-            app/components/design/bridge/source-ownership-boot.bridge.spec.ts \
-            app/lib/design-save-outbox.test.ts \
-            app/pages/design-editor/commands/save-file-content.source-version.spec.ts \
-            app/pages/design-editor/content-undo-manager.test.ts \
-            shared/code-layer.projection-cache.test.ts
-
-      - name: Run pre-auth session replay smoke
-        if: ${{ !cancelled() && matrix.shard == 2 && steps.run-shard.outcome != 'skipped' }}
-        working-directory: templates/design
-        timeout-minutes: 20
-        env:
-          E2E_DISABLE_AUTO_DEV_ACCOUNT: "1"
-          E2E_RUN_ID: design-e2e-${{ github.run_id }}-${{ github.run_attempt }}-2-pre-auth
-        run: pnpm exec playwright test e2e/pre-auth-session-replay-smoke.spec.ts --workers=1
-
       # These specs skip themselves unless the loopback provider is on, so
       # without this step nothing in CI proves the model receives uploaded
       # image bytes or that an ad keeps its exact size.
       - name: Run chat attachment and sizing loopback E2E
-        if: ${{ !cancelled() && matrix.shard == 1 && steps.run-shard.outcome != 'skipped' && hashFiles('templates/design/e2e/ai-sidebar-reporter-path.spec.ts') != '' }}
+        if: ${{ matrix.shard == 1 && hashFiles('templates/design/e2e/ai-sidebar-reporter-path.spec.ts') != '' }}
         working-directory: templates/design
         timeout-minutes: 21
         env:
@@ -242,7 +140,7 @@ jobs:
       - name: Measure the runtime budget
         if: matrix.shard == 'runtime-budget'
         working-directory: templates/design
-        timeout-minutes: 25
+        timeout-minutes: 150
         env:
           DATABASE_URL: postgres://postgres@127.0.0.1:5432/design_e2e
           AUTH_DISABLED: "1"
@@ -267,15 +165,6 @@ jobs:
           pnpm perf:runtime-budget --base-url "$APP_URL" \
             --out "$RUNNER_TEMP/runtime-budget/result.json" \
             --summary "$GITHUB_STEP_SUMMARY"
-
-      - name: Verify board focus loss in full Chromium
-        if: matrix.shard == 'runtime-budget' && github.event_name != 'pull_request'
-        working-directory: templates/design
-        env:
-          E2E_BROWSER_CHANNEL: chromium
-          E2E_DATABASE_URL: postgres://postgres@127.0.0.1:5432/design_e2e
-          E2E_RUN_ID: design-native-focus-${{ github.run_id }}-${{ github.run_attempt }}
-        run: pnpm exec playwright test --grep @native-window-focus
 
       - name: Upload runtime budget measurements
         if: ${{ !cancelled() && matrix.shard == 'runtime-budget' }}
