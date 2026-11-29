@@ -1,0 +1,2489 @@
+{
+  "build": "baseline",
+  "browser": "156.0.8078.79",
+  "trials": [
+    {
+      "screen": 1,
+      "k": 0,
+      "classifiedPixels": {
+        "nw": 46,
+        "ne": 46,
+        "sw": 44,
+        "se": 43
+      },
+      "scores": [
+        {
+          "ms": -97.87,
+          "by": {
+            "nw": 0.0,
+            "ne": 0.0,
+            "sw": 0.0,
+            "se": 0.0
+          },
+          "edges": {
+            "north": 0.0,
+            "south": 0.0
+          },
+          "score": 0.0
+        },
+        {
+          "ms": 75.03,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 91.69,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 375.02,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        }
+      ],
+      "times": {
+        "0.2": 75.03,
+        "0.5": 75.03,
+        "0.8": 75.03
+      },
+      "edgesVisible": 75.03,
+      "lastNegative": -97.87,
+      "dispatchToDelivered": 2.357,
+      "upToDelivered": 15.11,
+      "deliveredReleaseToPixel": 51.573,
+      "deliveryToPixel": 72.673,
+      "clickDeliveredToPixel": 22.673,
+      "downToPixel": 75.03,
+      "upToPixel": 66.683,
+      "bridgeToPixel": 4.073,
+      "eventTimestampDelta": 0.057,
+      "downToBridge": 70.957,
+      "hold": 8.347
+    },
+    {
+      "screen": 1,
+      "k": 1,
+      "classifiedPixels": {
+        "nw": 46,
+        "ne": 46,
+        "sw": 44,
+        "se": 43
+      },
+      "scores": [
+        {
+          "ms": -113.91,
+          "by": {
+            "nw": 0.0,
+            "ne": 0.0,
+            "sw": 0.0,
+            "se": 0.0
+          },
+          "edges": {
+            "north": 0.0,
+            "south": 0.0
+          },
+          "score": 0.0
+        },
+        {
+          "ms": 63.19,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 146.52,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 163.19,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 296.52,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 313.18,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        }
+      ],
+      "times": {
+        "0.2": 63.19,
+        "0.5": 63.19,
+        "0.8": 63.19
+      },
+      "edgesVisible": 63.19,
+      "lastNegative": -113.91,
+      "dispatchToDelivered": 4.84,
+      "upToDelivered": 2.712,
+      "deliveredReleaseToPixel": 49.35,
+      "deliveryToPixel": 58.35,
+      "clickDeliveredToPixel": 26.05,
+      "downToPixel": 63.19,
+      "upToPixel": 52.062,
+      "bridgeToPixel": 12.95,
+      "eventTimestampDelta": 0.04,
+      "downToBridge": 50.24,
+      "hold": 11.128
+    },
+    {
+      "screen": 1,
+      "k": 2,
+      "classifiedPixels": {
+        "nw": 46,
+        "ne": 46,
+        "sw": 44,
+        "se": 43
+      },
+      "scores": [
+        {
+          "ms": -121.23,
+          "by": {
+            "nw": 0.0,
+            "ne": 0.0,
+            "sw": 0.0,
+            "se": 0.0
+          },
+          "edges": {
+            "north": 0.0,
+            "south": 0.0
+          },
+          "score": 0.0
+        },
+        {
+          "ms": 22.03,
+          "by": {
+            "nw": 0.0,
+            "ne": 0.0,
+            "sw": 0.0,
+            "se": 0.0
+          },
+          "edges": {
+            "north": 0.0,
+            "south": 0.0
+          },
+          "score": 0.0
+        },
+        {
+          "ms": 172.02,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 288.68,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 422.01,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        }
+      ],
+      "times": {
+        "0.2": 172.02,
+        "0.5": 172.02,
+        "0.8": 172.02
+      },
+      "edgesVisible": 172.02,
+      "lastNegative": 22.03,
+      "dispatchToDelivered": 2.706,
+      "upToDelivered": 127.168,
+      "deliveredReleaseToPixel": 34.114,
+      "deliveryToPixel": 169.314,
+      "clickDeliveredToPixel": 15.314,
+      "downToPixel": 172.02,
+      "upToPixel": 161.281,
+      "bridgeToPixel": 1.314,
+      "eventTimestampDelta": 0.006,
+      "downToBridge": 170.706,
+      "hold": 10.739
+    },
+    {
+      "screen": 1,
+      "k": 3,
+      "classifiedPixels": {
+        "nw": 46,
+        "ne": 46,
+        "sw": 44,
+        "se": 43
+      },
+      "scores": [
+        {
+          "ms": -125.71,
+          "by": {
+            "nw": 0.0,
+            "ne": 0.0,
+            "sw": 0.0,
+            "se": 0.0
+          },
+          "edges": {
+            "north": 0.0,
+            "south": 0.0
+          },
+          "score": 0.0
+        },
+        {
+          "ms": 70.78,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 170.78,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 187.44,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 320.77,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 337.44,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        }
+      ],
+      "times": {
+        "0.2": 70.78,
+        "0.5": 70.78,
+        "0.8": 70.78
+      },
+      "edgesVisible": 70.78,
+      "lastNegative": -125.71,
+      "dispatchToDelivered": 8.538,
+      "upToDelivered": 5.475,
+      "deliveredReleaseToPixel": 56.542,
+      "deliveryToPixel": 62.242,
+      "clickDeliveredToPixel": 29.443,
+      "downToPixel": 70.78,
+      "upToPixel": 62.017,
+      "bridgeToPixel": 14.343,
+      "eventTimestampDelta": -0.062,
+      "downToBridge": 56.437,
+      "hold": 8.763
+    },
+    {
+      "screen": 1,
+      "k": 4,
+      "classifiedPixels": {
+        "nw": 46,
+        "ne": 46,
+        "sw": 44,
+        "se": 43
+      },
+      "scores": [
+        {
+          "ms": -99.87,
+          "by": {
+            "nw": 0.0,
+            "ne": 0.0,
+            "sw": 0.0,
+            "se": 0.0
+          },
+          "edges": {
+            "north": 0.0,
+            "south": 0.0
+          },
+          "score": 0.0
+        },
+        {
+          "ms": 126.96,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 260.28,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 276.95,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 343.61,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        }
+      ],
+      "times": {
+        "0.2": 126.96,
+        "0.5": 126.96,
+        "0.8": 126.96
+      },
+      "edgesVisible": 126.96,
+      "lastNegative": -99.87,
+      "dispatchToDelivered": 3.105,
+      "upToDelivered": 74.797,
+      "deliveredReleaseToPixel": 43.955,
+      "deliveryToPixel": 123.855,
+      "clickDeliveredToPixel": 17.755,
+      "downToPixel": 126.96,
+      "upToPixel": 118.752,
+      "bridgeToPixel": -44.144,
+      "eventTimestampDelta": 0.005,
+      "downToBridge": 171.104,
+      "hold": 8.208
+    },
+    {
+      "screen": 1,
+      "k": 5,
+      "classifiedPixels": {
+        "nw": 46,
+        "ne": 46,
+        "sw": 44,
+        "se": 43
+      },
+      "scores": [
+        {
+          "ms": -99.25,
+          "by": {
+            "nw": 0.0,
+            "ne": 0.0,
+            "sw": 0.0,
+            "se": 0.0
+          },
+          "edges": {
+            "north": 0.0,
+            "south": 0.0
+          },
+          "score": 0.0
+        },
+        {
+          "ms": 39.38,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 122.71,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 139.38,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 156.04,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 289.37,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 272.71,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        }
+      ],
+      "times": {
+        "0.2": 39.38,
+        "0.5": 39.38,
+        "0.8": 39.38
+      },
+      "edgesVisible": 39.38,
+      "lastNegative": -99.25,
+      "dispatchToDelivered": 5.427,
+      "upToDelivered": 1.641,
+      "deliveredReleaseToPixel": 29.753,
+      "deliveryToPixel": 33.953,
+      "clickDeliveredToPixel": 12.153,
+      "downToPixel": 39.38,
+      "upToPixel": 31.394,
+      "bridgeToPixel": 3.653,
+      "eventTimestampDelta": 0.027,
+      "downToBridge": 35.727,
+      "hold": 7.986
+    },
+    {
+      "screen": 1,
+      "k": 6,
+      "classifiedPixels": {
+        "nw": 46,
+        "ne": 46,
+        "sw": 44,
+        "se": 43
+      },
+      "scores": [
+        {
+          "ms": -139.95,
+          "by": {
+            "nw": 0.0,
+            "ne": 0.0,
+            "sw": 0.0,
+            "se": 0.0
+          },
+          "edges": {
+            "north": 0.0,
+            "south": 0.0
+          },
+          "score": 0.0
+        },
+        {
+          "ms": 89.81,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 373.13,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 489.79,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 539.79,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        }
+      ],
+      "times": {
+        "0.2": 89.81,
+        "0.5": 89.81,
+        "0.8": 89.81
+      },
+      "edgesVisible": 89.81,
+      "lastNegative": -139.95,
+      "dispatchToDelivered": 2.883,
+      "upToDelivered": 19.863,
+      "deliveredReleaseToPixel": 61.227,
+      "deliveryToPixel": 86.927,
+      "clickDeliveredToPixel": 15.327,
+      "downToPixel": 89.81,
+      "upToPixel": 81.09,
+      "bridgeToPixel": 3.227,
+      "eventTimestampDelta": -0.017,
+      "downToBridge": 86.583,
+      "hold": 8.72
+    },
+    {
+      "screen": 5,
+      "k": 0,
+      "classifiedPixels": {
+        "nw": 46,
+        "ne": 46,
+        "sw": 44,
+        "se": 43
+      },
+      "scores": [
+        {
+          "ms": -119.54,
+          "by": {
+            "nw": 0.0,
+            "ne": 0.0,
+            "sw": 0.0,
+            "se": 0.0
+          },
+          "edges": {
+            "north": 0.0,
+            "south": 0.0
+          },
+          "score": 0.0
+        },
+        {
+          "ms": 57.98,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 374.63,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        }
+      ],
+      "times": {
+        "0.2": 57.98,
+        "0.5": 57.98,
+        "0.8": 57.98
+      },
+      "edgesVisible": 57.98,
+      "lastNegative": -119.54,
+      "dispatchToDelivered": 2.581,
+      "upToDelivered": 15.226,
+      "deliveredReleaseToPixel": 35.0,
+      "deliveryToPixel": 55.399,
+      "clickDeliveredToPixel": 8.099,
+      "downToPixel": 57.98,
+      "upToPixel": 50.225,
+      "bridgeToPixel": -21.1,
+      "eventTimestampDelta": 0.081,
+      "downToBridge": 79.08,
+      "hold": 7.755
+    },
+    {
+      "screen": 5,
+      "k": 1,
+      "classifiedPixels": {
+        "nw": 46,
+        "ne": 46,
+        "sw": 44,
+        "se": 43
+      },
+      "scores": [
+        {
+          "ms": -104.67,
+          "by": {
+            "nw": 0.0,
+            "ne": 0.0,
+            "sw": 0.0,
+            "se": 0.0
+          },
+          "edges": {
+            "north": 0.0,
+            "south": 0.0
+          },
+          "score": 0.0
+        },
+        {
+          "ms": 107.0,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 273.66,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 306.99,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 340.32,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        }
+      ],
+      "times": {
+        "0.2": 107.0,
+        "0.5": 107.0,
+        "0.8": 107.0
+      },
+      "edgesVisible": 107.0,
+      "lastNegative": -104.67,
+      "dispatchToDelivered": 3.532,
+      "upToDelivered": 10.821,
+      "deliveredReleaseToPixel": 87.468,
+      "deliveryToPixel": 103.468,
+      "clickDeliveredToPixel": 45.068,
+      "downToPixel": 107.0,
+      "upToPixel": 98.289,
+      "bridgeToPixel": -7.032,
+      "eventTimestampDelta": 0.132,
+      "downToBridge": 114.032,
+      "hold": 8.711
+    },
+    {
+      "screen": 5,
+      "k": 2,
+      "classifiedPixels": {
+        "nw": 46,
+        "ne": 46,
+        "sw": 44,
+        "se": 43
+      },
+      "scores": [
+        {
+          "ms": -123.0,
+          "by": {
+            "nw": 0.0,
+            "ne": 0.0,
+            "sw": 0.0,
+            "se": 0.0
+          },
+          "edges": {
+            "north": 0.0,
+            "south": 0.0
+          },
+          "score": 0.0
+        },
+        {
+          "ms": 45.76,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 245.75,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 379.08,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 395.75,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 412.41,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 729.07,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 712.4,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        }
+      ],
+      "times": {
+        "0.2": 45.76,
+        "0.5": 45.76,
+        "0.8": 45.76
+      },
+      "edgesVisible": 45.76,
+      "lastNegative": -123.0,
+      "dispatchToDelivered": 2.462,
+      "upToDelivered": 0.937,
+      "deliveredReleaseToPixel": 36.098,
+      "deliveryToPixel": 43.298,
+      "clickDeliveredToPixel": 20.098,
+      "downToPixel": 45.76,
+      "upToPixel": 37.035,
+      "bridgeToPixel": -190.502,
+      "eventTimestampDelta": 0.062,
+      "downToBridge": 236.262,
+      "hold": 8.725
+    },
+    {
+      "screen": 5,
+      "k": 3,
+      "classifiedPixels": {
+        "nw": 46,
+        "ne": 46,
+        "sw": 44,
+        "se": 43
+      },
+      "scores": [
+        {
+          "ms": -100.29,
+          "by": {
+            "nw": 0.0,
+            "ne": 0.0,
+            "sw": 0.0,
+            "se": 0.0
+          },
+          "edges": {
+            "north": 0.0,
+            "south": 0.0
+          },
+          "score": 0.0
+        },
+        {
+          "ms": 55.98,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 222.64,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 289.3,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        }
+      ],
+      "times": {
+        "0.2": 55.98,
+        "0.5": 55.98,
+        "0.8": 55.98
+      },
+      "edgesVisible": 55.98,
+      "lastNegative": -100.29,
+      "dispatchToDelivered": 5.306,
+      "upToDelivered": 2.481,
+      "deliveredReleaseToPixel": 44.774,
+      "deliveryToPixel": 50.674,
+      "clickDeliveredToPixel": 24.674,
+      "downToPixel": 55.98,
+      "upToPixel": 47.255,
+      "bridgeToPixel": 7.874,
+      "eventTimestampDelta": 0.106,
+      "downToBridge": 48.106,
+      "hold": 8.725
+    },
+    {
+      "screen": 5,
+      "k": 4,
+      "classifiedPixels": {
+        "nw": 46,
+        "ne": 46,
+        "sw": 44,
+        "se": 43
+      },
+      "scores": [
+        {
+          "ms": -120.32,
+          "by": {
+            "nw": 0.0,
+            "ne": 0.0,
+            "sw": 0.0,
+            "se": 0.0
+          },
+          "edges": {
+            "north": 0.0,
+            "south": 0.0
+          },
+          "score": 0.0
+        },
+        {
+          "ms": 44.68,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 161.34,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 178.01,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 194.68,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 328.0,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 311.34,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        }
+      ],
+      "times": {
+        "0.2": 44.68,
+        "0.5": 44.68,
+        "0.8": 44.68
+      },
+      "edgesVisible": 44.68,
+      "lastNegative": -120.32,
+      "dispatchToDelivered": 3.397,
+      "upToDelivered": 2.483,
+      "deliveredReleaseToPixel": 33.783,
+      "deliveryToPixel": 41.283,
+      "clickDeliveredToPixel": 11.183,
+      "downToPixel": 44.68,
+      "upToPixel": 36.265,
+      "bridgeToPixel": 1.183,
+      "eventTimestampDelta": 0.097,
+      "downToBridge": 43.497,
+      "hold": 8.415
+    },
+    {
+      "screen": 5,
+      "k": 5,
+      "classifiedPixels": {
+        "nw": 46,
+        "ne": 46,
+        "sw": 44,
+        "se": 43
+      },
+      "scores": [
+        {
+          "ms": -340.57,
+          "by": {
+            "nw": 0.0,
+            "ne": 0.0,
+            "sw": 0.0,
+            "se": 0.0
+          },
+          "edges": {
+            "north": 0.0,
+            "south": 0.0
+          },
+          "score": 0.0
+        },
+        {
+          "ms": 447.66,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 680.98,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 697.65,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 1564.28,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        }
+      ],
+      "times": {
+        "0.2": 447.66,
+        "0.5": 447.66,
+        "0.8": 447.66
+      },
+      "edgesVisible": 447.66,
+      "lastNegative": -340.57,
+      "dispatchToDelivered": 26.639,
+      "upToDelivered": 13.941,
+      "deliveredReleaseToPixel": 413.621,
+      "deliveryToPixel": 421.021,
+      "clickDeliveredToPixel": 238.221,
+      "downToPixel": 447.66,
+      "upToPixel": 427.562,
+      "bridgeToPixel": 3.521,
+      "eventTimestampDelta": 0.039,
+      "downToBridge": 444.139,
+      "hold": 20.097
+    },
+    {
+      "screen": 5,
+      "k": 6,
+      "classifiedPixels": {
+        "nw": 46,
+        "ne": 46,
+        "sw": 44,
+        "se": 43
+      },
+      "scores": [
+        {
+          "ms": -128.34,
+          "by": {
+            "nw": 0.0,
+            "ne": 0.0,
+            "sw": 0.0,
+            "se": 0.0
+          },
+          "edges": {
+            "north": 0.0,
+            "south": 0.0
+          },
+          "score": 0.0
+        },
+        {
+          "ms": 109.5,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 276.16,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 292.83,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 309.49,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 526.15,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 509.49,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        }
+      ],
+      "times": {
+        "0.2": 109.5,
+        "0.5": 109.5,
+        "0.8": 109.5
+      },
+      "edgesVisible": 109.5,
+      "lastNegative": -128.34,
+      "dispatchToDelivered": 6.972,
+      "upToDelivered": 12.222,
+      "deliveredReleaseToPixel": 86.428,
+      "deliveryToPixel": 102.528,
+      "clickDeliveredToPixel": 50.428,
+      "downToPixel": 109.5,
+      "upToPixel": 98.65,
+      "bridgeToPixel": -2.572,
+      "eventTimestampDelta": 0.172,
+      "downToBridge": 112.072,
+      "hold": 10.85
+    },
+    {
+      "screen": 10,
+      "k": 0,
+      "classifiedPixels": {
+        "nw": 46,
+        "ne": 46,
+        "sw": 44,
+        "se": 43
+      },
+      "scores": [
+        {
+          "ms": -100.52,
+          "by": {
+            "nw": 0.0,
+            "ne": 0.0,
+            "sw": 0.0,
+            "se": 0.0
+          },
+          "edges": {
+            "north": 0.0,
+            "south": 0.0
+          },
+          "score": 0.0
+        },
+        {
+          "ms": 51.7,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 268.35,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        }
+      ],
+      "times": {
+        "0.2": 51.7,
+        "0.5": 51.7,
+        "0.8": 51.7
+      },
+      "edgesVisible": 51.7,
+      "lastNegative": -100.52,
+      "dispatchToDelivered": 2.984,
+      "upToDelivered": 9.97,
+      "deliveredReleaseToPixel": 32.816,
+      "deliveryToPixel": 48.716,
+      "clickDeliveredToPixel": 11.417,
+      "downToPixel": 51.7,
+      "upToPixel": 42.787,
+      "bridgeToPixel": 1.417,
+      "eventTimestampDelta": -0.016,
+      "downToBridge": 50.283,
+      "hold": 8.913
+    },
+    {
+      "screen": 10,
+      "k": 1,
+      "classifiedPixels": {
+        "nw": 46,
+        "ne": 46,
+        "sw": 44,
+        "se": 43
+      },
+      "scores": [
+        {
+          "ms": -343.2,
+          "by": {
+            "nw": 0.0,
+            "ne": 0.0,
+            "sw": 0.0,
+            "se": 0.0
+          },
+          "edges": {
+            "north": 0.0,
+            "south": 0.0
+          },
+          "score": 0.0
+        },
+        {
+          "ms": 251.66,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 401.65,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 418.32,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 451.65,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        }
+      ],
+      "times": {
+        "0.2": 251.66,
+        "0.5": 251.66,
+        "0.8": 251.66
+      },
+      "edgesVisible": 251.66,
+      "lastNegative": -343.2,
+      "dispatchToDelivered": 191.08,
+      "upToDelivered": 70.15,
+      "deliveredReleaseToPixel": 46.479,
+      "deliveryToPixel": 60.58,
+      "clickDeliveredToPixel": 23.08,
+      "downToPixel": 251.66,
+      "upToPixel": 116.629,
+      "bridgeToPixel": 7.78,
+      "eventTimestampDelta": -0.02,
+      "downToBridge": 243.88,
+      "hold": 135.031
+    },
+    {
+      "screen": 10,
+      "k": 2,
+      "classifiedPixels": {
+        "nw": 46,
+        "ne": 46,
+        "sw": 44,
+        "se": 43
+      },
+      "scores": [
+        {
+          "ms": -133.51,
+          "by": {
+            "nw": 0.0,
+            "ne": 0.0,
+            "sw": 0.0,
+            "se": 0.0
+          },
+          "edges": {
+            "north": 0.0,
+            "south": 0.0
+          },
+          "score": 0.0
+        },
+        {
+          "ms": 59.04,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 759.01,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 792.34,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        }
+      ],
+      "times": {
+        "0.2": 59.04,
+        "0.5": 59.04,
+        "0.8": 59.04
+      },
+      "edgesVisible": 59.04,
+      "lastNegative": -133.51,
+      "dispatchToDelivered": 3.263,
+      "upToDelivered": 4.691,
+      "deliveredReleaseToPixel": 45.577,
+      "deliveryToPixel": 55.777,
+      "clickDeliveredToPixel": 26.777,
+      "downToPixel": 59.04,
+      "upToPixel": 50.269,
+      "bridgeToPixel": -0.523,
+      "eventTimestampDelta": -0.037,
+      "downToBridge": 59.563,
+      "hold": 8.771
+    },
+    {
+      "screen": 10,
+      "k": 3,
+      "classifiedPixels": {
+        "nw": 46,
+        "ne": 46,
+        "sw": 44,
+        "se": 43
+      },
+      "scores": [
+        {
+          "ms": -123.98,
+          "by": {
+            "nw": 0.0,
+            "ne": 0.0,
+            "sw": 0.0,
+            "se": 0.0
+          },
+          "edges": {
+            "north": 0.0,
+            "south": 0.0
+          },
+          "score": 0.0
+        },
+        {
+          "ms": 80.73,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 197.39,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 230.72,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 330.72,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 580.71,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        }
+      ],
+      "times": {
+        "0.2": 80.73,
+        "0.5": 80.73,
+        "0.8": 80.73
+      },
+      "edgesVisible": 80.73,
+      "lastNegative": -123.98,
+      "dispatchToDelivered": 18.656,
+      "upToDelivered": 5.11,
+      "deliveredReleaseToPixel": 54.274,
+      "deliveryToPixel": 62.074,
+      "clickDeliveredToPixel": 17.874,
+      "downToPixel": 80.73,
+      "upToPixel": 59.384,
+      "bridgeToPixel": 7.574,
+      "eventTimestampDelta": -0.044,
+      "downToBridge": 73.156,
+      "hold": 21.346
+    },
+    {
+      "screen": 10,
+      "k": 4,
+      "classifiedPixels": {
+        "nw": 46,
+        "ne": 46,
+        "sw": 44,
+        "se": 43
+      },
+      "scores": [
+        {
+          "ms": -148.26,
+          "by": {
+            "nw": 0.0,
+            "ne": 0.0,
+            "sw": 0.0,
+            "se": 0.0
+          },
+          "edges": {
+            "north": 0.0,
+            "south": 0.0
+          },
+          "score": 0.0
+        },
+        {
+          "ms": 334.11,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 517.44,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 534.11,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        }
+      ],
+      "times": {
+        "0.2": 334.11,
+        "0.5": 334.11,
+        "0.8": 334.11
+      },
+      "edgesVisible": 334.11,
+      "lastNegative": -148.26,
+      "dispatchToDelivered": 234.845,
+      "upToDelivered": 190.888,
+      "deliveredReleaseToPixel": 85.666,
+      "deliveryToPixel": 99.265,
+      "clickDeliveredToPixel": 32.265,
+      "downToPixel": 334.11,
+      "upToPixel": 276.553,
+      "bridgeToPixel": -16.535,
+      "eventTimestampDelta": -0.055,
+      "downToBridge": 350.645,
+      "hold": 57.557
+    },
+    {
+      "screen": 10,
+      "k": 5,
+      "classifiedPixels": {
+        "nw": 46,
+        "ne": 46,
+        "sw": 44,
+        "se": 43
+      },
+      "scores": [
+        {
+          "ms": -122.47,
+          "by": {
+            "nw": 0.0,
+            "ne": 0.0,
+            "sw": 0.0,
+            "se": 0.0
+          },
+          "edges": {
+            "north": 0.0,
+            "south": 0.0
+          },
+          "score": 0.0
+        },
+        {
+          "ms": 51.7,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 151.7,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 185.03,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 201.7,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 335.02,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 318.36,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        }
+      ],
+      "times": {
+        "0.2": 51.7,
+        "0.5": 51.7,
+        "0.8": 51.7
+      },
+      "edgesVisible": 51.7,
+      "lastNegative": -122.47,
+      "dispatchToDelivered": 6.453,
+      "upToDelivered": 5.445,
+      "deliveredReleaseToPixel": 37.647,
+      "deliveryToPixel": 45.247,
+      "clickDeliveredToPixel": 12.547,
+      "downToPixel": 51.7,
+      "upToPixel": 43.092,
+      "bridgeToPixel": 1.347,
+      "eventTimestampDelta": -0.047,
+      "downToBridge": 50.353,
+      "hold": 8.608
+    },
+    {
+      "screen": 10,
+      "k": 6,
+      "classifiedPixels": {
+        "nw": 46,
+        "ne": 46,
+        "sw": 44,
+        "se": 43
+      },
+      "scores": [
+        {
+          "ms": -120.13,
+          "by": {
+            "nw": 0.0,
+            "ne": 0.0,
+            "sw": 0.0,
+            "se": 0.0
+          },
+          "edges": {
+            "north": 0.0,
+            "south": 0.0
+          },
+          "score": 0.0
+        },
+        {
+          "ms": 64.2,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 380.86,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 430.85,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 564.18,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        },
+        {
+          "ms": 664.18,
+          "by": {
+            "nw": 1.0,
+            "ne": 1.0,
+            "sw": 1.0,
+            "se": 1.0
+          },
+          "edges": {
+            "north": 1.0,
+            "south": 1.0
+          },
+          "score": 1.0
+        }
+      ],
+      "times": {
+        "0.2": 64.2,
+        "0.5": 64.2,
+        "0.8": 64.2
+      },
+      "edgesVisible": 64.2,
+      "lastNegative": -120.13,
+      "dispatchToDelivered": 4.651,
+      "upToDelivered": 6.442,
+      "deliveredReleaseToPixel": 49.249,
+      "deliveryToPixel": 59.549,
+      "clickDeliveredToPixel": 25.749,
+      "downToPixel": 64.2,
+      "upToPixel": 55.692,
+      "bridgeToPixel": 11.549,
+      "eventTimestampDelta": 0.051,
+      "downToBridge": 52.651,
+      "hold": 8.508
+    }
+  ],
+  "summary": {
+    "downToPixel": {
+      "min": 39.38,
+      "median": 70.78,
+      "p95": 334.11,
+      "max": 447.66
+    },
+    "upToPixel": {
+      "min": 31.39,
+      "median": 59.38,
+      "p95": 276.55,
+      "max": 427.56
+    },
+    "dispatchToDelivered": {
+      "min": 2.36,
+      "median": 4.65,
+      "p95": 191.08,
+      "max": 234.84
+    },
+    "upToDelivered": {
+      "min": 0.94,
+      "median": 9.97,
+      "p95": 127.17,
+      "max": 190.89
+    },
+    "deliveredReleaseToPixel": {
+      "min": 29.75,
+      "median": 46.48,
+      "p95": 87.47,
+      "max": 413.62
+    },
+    "deliveryToPixel": {
+      "min": 33.95,
+      "median": 60.58,
+      "p95": 169.31,
+      "max": 421.02
+    },
+    "clickDeliveredToPixel": {
+      "min": 8.1,
+      "median": 22.67,
+      "p95": 50.43,
+      "max": 238.22
+    },
+    "downToBridge": {
+      "min": 35.73,
+      "median": 73.16,
+      "p95": 350.64,
+      "max": 444.14
+    },
+    "bridgeToPixel": {
+      "min": -190.5,
+      "median": 1.42,
+      "p95": 12.95,
+      "max": 14.34
+    },
+    "hold": {
+      "min": 7.75,
+      "median": 8.73,
+      "p95": 57.56,
+      "max": 135.03
+    },
+    "eventTimestampDelta": {
+      "min": -0.06,
+      "median": 0.03,
+      "p95": 0.13,
+      "max": 0.17
+    },
+    "lastNegative": {
+      "min": -343.2,
+      "median": -120.32,
+      "p95": -97.87,
+      "max": 22.03
+    },
+    "idleRaf": {
+      "min": 16.5,
+      "median": 16.7,
+      "p95": 16.8,
+      "max": 116.6
+    },
+    "withinTwoVirtualIntervals": 0,
+    "deliveryAfterTwoVirtualIntervals": 5,
+    "negativeFrameAfterTwoVirtualIntervals": 0,
+    "borderHandleDisagreements": 0,
+    "thresholdDisagreements": 0
+  },
+  "cadence": [
+    {
+      "screen": 1,
+      "intervalsMs": [
+        33.3,
+        16.7,
+        50,
+        16.6,
+        16.7,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.7,
+        16.6,
+        16.6,
+        16.8,
+        16.6,
+        16.6,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.7,
+        16.7,
+        16.6,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.8,
+        16.6,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.6,
+        16.7,
+        16.8
+      ]
+    },
+    {
+      "screen": 5,
+      "intervalsMs": [
+        16.7,
+        16.6,
+        16.8,
+        16.5,
+        16.7,
+        16.7,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.7,
+        16.6,
+        16.6,
+        16.8,
+        16.6,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6
+      ]
+    },
+    {
+      "screen": 10,
+      "intervalsMs": [
+        16.7,
+        16.6,
+        16.8,
+        16.6,
+        16.6,
+        16.7,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        16.8,
+        16.6,
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.7,
+        83.3,
+        16.6,
+        16.7,
+        16.7,
+        116.6,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.7,
+        16.7,
+        16.6,
+        16.6,
+        16.8,
+        16.6,
+        16.6,
+        16.7,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.7,
+        16.6
+      ]
+    }
+  ]
+}
