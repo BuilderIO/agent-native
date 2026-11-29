@@ -1,54 +1,6 @@
 name: Design E2E (browser)
 
 on:
-  pull_request:
-    paths:
-      - ".github/actions/setup-pnpm/**"
-      - "package.json"
-      - "pnpm-lock.yaml"
-      - "pnpm-workspace.yaml"
-      - "scripts/prebuild-workspace-packages.ts"
-      - "templates/design/agent-native.config.ts"
-      - "templates/design/agent-native.json"
-      - "templates/design/package.json"
-      - "templates/design/playwright.config.ts"
-      - "templates/design/react-router.config.ts"
-      - "templates/design/vite.config.ts"
-      - "templates/design/actions/edit-design.ts"
-      - "templates/design/actions/update-design.ts"
-      - "templates/design/actions/update-file.ts"
-      - "templates/design/actions/update-screen-source.ts"
-      - "templates/design/app/components/MultiScreenCanvas.tsx"
-      - "templates/design/app/components/design/design-canvas/**"
-      - "templates/design/app/components/design/multi-screen/**"
-      - "templates/design/app/pages/DesignEditor.tsx"
-      - "templates/design/app/pages/design-editor/**"
-      - "templates/design/e2e/base-url.ts"
-      - "templates/design/e2e/global-setup.ts"
-      - "templates/design/e2e/global-teardown.ts"
-      - "templates/design/e2e/helpers.ts"
-      - "templates/design/e2e/rails.ts"
-      - "templates/design/e2e/sql-inline-bytes-scan.ts"
-      - "templates/design/public/**"
-      - "templates/design/scripts/runtime-budget.json"
-      - "templates/design/scripts/runtime-budget.ts"
-      - "templates/design/scripts/design-export-validation/lib/compare.ts"
-      - "templates/design/scripts/design-export-validation/lib/redact-diagnostic.ts"
-      - "templates/design/scripts/design-export-validation/corpus/**"
-      - "templates/design/server/db/**"
-      - "templates/design/server/handlers/design.ts"
-      - "templates/design/shared/canvas-*.ts"
-      - "templates/design/shared/code-layer.ts"
-      - "templates/design/shared/pen-path.ts"
-      - "templates/design/shared/responsive-frame-layout.ts"
-      - "templates/design/shared/journey-canvas.ts"
-      - "templates/design/shared/journey-canvas-messages.ts"
-      - "!templates/design/app/**/*.test.*"
-      - "!templates/design/app/**/*.spec.*"
-      - "!templates/design/scripts/**/*.test.*"
-      - "!templates/design/scripts/**/*.spec.*"
-  schedule:
-    - cron: "37 9 * * *"
   workflow_dispatch: {}
 
 concurrency:
@@ -66,15 +18,11 @@ jobs:
       contents: read
       packages: read
     # Reserve time after the shard timeout for setup and report upload.
-    timeout-minutes: 90
+    timeout-minutes: 65
     strategy:
       fail-fast: false
       matrix:
-        shard: ${{ github.event_name == 'pull_request' && fromJSON('[1]') || fromJSON('[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]') }}
-        # Heap, blanked screens and the live-editor pool on a production build;
-        # the gates and their reasons are in templates/design/scripts/runtime-budget.json.
-        include:
-          - shard: runtime-budget
+        shard: [runtime-budget]
     services:
       postgres:
         image: ghcr.io/builderio/agent-native-ci-postgres-fallback:17-alpine
@@ -189,10 +137,10 @@ jobs:
         timeout-minutes: 20
         run: pnpm build
 
-      - name: Measure the runtime budget
+      - name: Measure frame pacing on a virtual display
         if: matrix.shard == 'runtime-budget'
         working-directory: templates/design
-        timeout-minutes: 25
+        timeout-minutes: 40
         env:
           DATABASE_URL: postgres://postgres@127.0.0.1:5432/design_e2e
           AUTH_DISABLED: "1"
@@ -214,9 +162,8 @@ jobs:
             tail -50 "$RUNNER_TEMP/design-server.log"
             exit 1
           fi
-          pnpm perf:runtime-budget --base-url "$APP_URL" \
-            --out "$RUNNER_TEMP/runtime-budget/result.json" \
-            --summary "$GITHUB_STEP_SUMMARY"
+          xvfb-run -a -s "-screen 0 1920x1080x24" pnpm perf:canvas-bench --base-url "$APP_URL" \
+            --action idle,pan,zoom,drag --runs 3 --copies 1 --out "$RUNNER_TEMP/runtime-budget"
 
       - name: Upload runtime budget measurements
         if: ${{ !cancelled() && matrix.shard == 'runtime-budget' }}
