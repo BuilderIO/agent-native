@@ -361,14 +361,14 @@ async function measure(stage: string) {
     pageIsolateUsedBytes: [...isolates.values()].reduce((a, b) => a + b, 0),
   });
 }
-async function inspect(page: Page) {
+async function inspect(page: Page, verifyEveryPixel = true) {
   const end = Date.now() + 45000;
   let latestGeometry: unknown = null;
   while (Date.now() < end) {
     for (const frame of page.frames().slice(1)) {
       try {
         const data = await frame.evaluate(
-          async ({ kind, count }) => {
+          async ({ kind, count, verifyEveryPixel }) => {
             const body = document.querySelector("body[data-benchmark-canvas]");
             if (!body || document.readyState !== "complete") return null;
             const imgs = Array.from(
@@ -386,11 +386,24 @@ async function inspect(page: Page) {
               return null;
             const pixelKeys = new Set<string>(),
               textDigests = new Set<string>();
+            const isVisible = (img: HTMLImageElement) => {
+              const r = img.getBoundingClientRect();
+              return (
+                r.right > 0 &&
+                r.bottom > 0 &&
+                r.top < innerHeight &&
+                r.left < innerWidth
+              );
+            };
+            const initiallyVisible = imgs.filter(isVisible).length;
             if (imgs.length) {
               const c = document.createElement("canvas");
               c.width = c.height = 1;
               const ctx = c.getContext("2d", { willReadFrequently: true })!;
-              for (const img of imgs) {
+              const visit = verifyEveryPixel ? imgs : imgs.filter(isVisible);
+              for (const img of visit) {
+                if (verifyEveryPixel && !isVisible(img))
+                  img.scrollIntoView({ block: "nearest" });
                 await img.decode();
                 if (img.naturalWidth !== 1024 || img.naturalHeight !== 1024)
                   throw Error("Image dimensions changed");
@@ -414,6 +427,7 @@ async function inspect(page: Page) {
             const rect = body.getBoundingClientRect();
             return {
               images: imgs.length,
+              initiallyVisible,
               pixelKeys: pixelKeys.size,
               boxes: boxes.length,
               textDigests: [...textDigests],
@@ -459,7 +473,7 @@ async function inspect(page: Page) {
               ).length,
             };
           },
-          { kind: workload, count: expected },
+          { kind: workload, count: expected, verifyEveryPixel },
         );
         if (data) {
           assert.equal(data.width, 512, "rendered canvas width " + data.width);
@@ -508,7 +522,11 @@ async function inspect(page: Page) {
             assert.equal(data.editableGroups, 241);
             assert.equal(data.nativePaths, 240);
           }
-          if (workload === "images") assert.equal(data.pixelKeys, expected);
+          if (workload === "images")
+            assert.equal(
+              data.pixelKeys,
+              verifyEveryPixel ? expected : data.initiallyVisible,
+            );
           if (rawText && expected)
             assert.deepEqual(data.textDigests, [textHash]);
           return data;
@@ -531,7 +549,7 @@ async function inspect(page: Page) {
       JSON.stringify(latestGeometry),
   );
 }
-async function open(page: Page, id: string) {
+async function open(page: Page, id: string, verifyEveryPixel = true) {
   const start = performance.now();
   await page.goto(base + "/design/" + id, { waitUntil: "domcontentloaded" });
   await page
@@ -540,7 +558,7 @@ async function open(page: Page, id: string) {
   const toolsMs = performance.now() - start;
   timeOrigins.set(page, await page.evaluate(() => performance.timeOrigin));
   await page.locator("[data-screen-card]").first().waitFor();
-  const data = await inspect(page);
+  const data = await inspect(page, verifyEveryPixel);
   const frameBounds = await page
     .locator("[data-screen-card]")
     .first()
@@ -812,7 +830,19 @@ try {
           sourceBytes: Buffer.byteLength(html(count)),
         });
         expected = count;
-        await open(home, id);
+        const visibleFirst =
+          workload === "images" &&
+          process.env.DESIGN_FOOTPRINT_VISIBLE_FIRST === "1";
+        await open(home, id, !visibleFirst);
+        if (visibleFirst) {
+          await measure("visible-" + count);
+          const visited = await inspect(home);
+          emit("all-images-visited", {
+            count,
+            initiallyVisible: visited.initiallyVisible,
+            decoded: visited.pixelKeys,
+          });
+        }
       }
       await measure("objects-" + count);
     }
