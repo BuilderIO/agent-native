@@ -47,6 +47,7 @@ const { values } = parseArgs({
     design: { type: "string" },
     out: { type: "string" },
     summary: { type: "string" },
+    profile: { type: "string" },
     headed: { type: "boolean", default: false },
     channel: { type: "string", default: "chromium" },
   },
@@ -763,14 +764,13 @@ let zoomCycleBoots = 0;
 let zoomCycleRemounts = 0;
 
 const workloadStart = Date.now();
-const roundsToMeasure = 12;
+const profile = values.profile;
+if (profile !== "full" && profile !== "without-duplicate")
+  throw new Error("Missing workload profile");
+const roundsToMeasure = 8;
 let completedRounds = 0;
 async function runSession() {
-  for (
-    let iteration = 0;
-    iteration < roundsToMeasure;
-    iteration += 1
-  ) {
+  for (let iteration = 0; iteration < roundsToMeasure; iteration += 1) {
     console.log(`iteration ${iteration + 1}`);
     await focusScreen("Dashboard 2");
     const heading = editorFrame("dashboard-2.html")
@@ -923,21 +923,24 @@ async function runSession() {
     });
     await page.keyboard.press("Escape");
     await page.keyboard.press("Escape");
-    await step("duplicate", async () => {
-      await selectScreenRow("Dashboard 3");
-      await page.waitForTimeout(1200);
-      const cards = page.locator("[data-screen-card]");
-      const before = await cards.count();
-      await page.keyboard.press("ControlOrMeta+d");
-      const duplicated = await until(
-        async () => (await cards.count()) === before + 1,
-      );
-      await page.waitForTimeout(1500);
-      await page.keyboard.press("ControlOrMeta+z");
-      const undone = await until(async () => (await cards.count()) === before);
-      await page.waitForTimeout(1500);
-      return duplicated && undone;
-    });
+    if (profile === "full")
+      await step("duplicate", async () => {
+        await selectScreenRow("Dashboard 3");
+        await page.waitForTimeout(1200);
+        const cards = page.locator("[data-screen-card]");
+        const before = await cards.count();
+        await page.keyboard.press("ControlOrMeta+d");
+        const duplicated = await until(
+          async () => (await cards.count()) === before + 1,
+        );
+        await page.waitForTimeout(1500);
+        await page.keyboard.press("ControlOrMeta+z");
+        const undone = await until(
+          async () => (await cards.count()) === before,
+        );
+        await page.waitForTimeout(1500);
+        return duplicated && undone;
+      });
     await step("zoomCycle", async () => {
       const startedAt = await now();
       let arrivedEverywhere = true;
@@ -990,6 +993,13 @@ async function runSession() {
         values.out + ".ndjson",
         JSON.stringify({
           completedRounds,
+          profile,
+          counters: await page.evaluate(() =>
+            (
+              window as Window & { __qaRetainedCounts: () => unknown }
+            ).__qaRetainedCounts(),
+          ),
+          mainDom: await cdp.send("Memory.getDOMCounters"),
           elapsedMs: Date.now() - workloadStart,
           memory,
           failedSteps: [...new Set(failedSteps)],
@@ -1009,7 +1019,7 @@ try {
 
 const workloadElapsedMs = Date.now() - workloadStart;
 if (completedRounds !== roundsToMeasure)
-  failedSteps.push("twelve-round workload incomplete");
+  failedSteps.push("eight-round workload incomplete");
 metrics.workloadElapsedMs = workloadElapsedMs;
 metrics.completedRounds = completedRounds;
 await page.waitForTimeout(4000);

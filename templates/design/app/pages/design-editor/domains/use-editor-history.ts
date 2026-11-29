@@ -32,6 +32,7 @@ import {
   captureHistorySelectionFromOwners,
 } from "@/pages/design-editor/history-identity";
 
+import { measureRetainedLayerEntries } from "../../../../shared/code-layer";
 import {
   type CodeLayerOwner,
   collectCodeLayerAncestors,
@@ -457,6 +458,41 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
   // Disable history replay while one is in flight so a rapid second Cmd+Z
   // cannot race a create against the pending delete.
   const fileHistoryMutationPendingRef = useRef(false);
+  useEffect(() => {
+    const target = window as Window & { __qaRetainedCounts?: () => unknown };
+    target.__qaRetainedCounts = () => {
+      const queries = editorCore.queryClient.getQueryCache().getAll();
+      const mutations = editorCore.queryClient.getMutationCache().getAll();
+      const manager = undoManagerRef.current;
+      return {
+        ...measureRetainedLayerEntries(),
+        queries: queries.length,
+        activeQueries: queries.filter((q) => q.getObserversCount() > 0).length,
+        mutations: mutations.length,
+        creationUndo: fileCreationUndoStackRef.current.length,
+        creationRedo: fileCreationRedoStackRef.current.length,
+        deletionUndo: fileDeletionUndoStackRef.current.length,
+        deletionRedo: fileDeletionRedoStackRef.current.length,
+        pendingCreations: pendingFileCreationHistoryEntriesRef.current.length,
+        recovery: duplicateRecoveryRef.current.size,
+        pendingGeometry: pendingDuplicateGeometriesRef.current.size,
+        contentUndo: contentUndoStackRef.current.length,
+        contentRedo: contentRedoStackRef.current.length,
+        yUndo: manager?.undoStack.length,
+        yRedo: manager?.redoStack.length,
+        yStructs: manager
+          ? [...manager.doc.store.clients.values()].reduce(
+              (n, list) => n + list.length,
+              0,
+            )
+          : null,
+      };
+    };
+    return () => {
+      delete target.__qaRetainedCounts;
+    };
+  }, [editorCore.queryClient]);
+
   const pendingHistoryDirectionsRef = useRef<Array<"undo" | "redo">>([]);
   const pendingHistoryDrainScheduledRef = useRef(false);
   const replayPendingHistoryRef = useRef<
