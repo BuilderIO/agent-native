@@ -370,17 +370,18 @@ export function useEditorLiveEditsAndPresence({
     um.on("stack-cleared", syncState);
 
     (window as any).__liveHistoryProbe = () => {
-      let deletedKept = 0, deletedChars = 0, deletedRetainedStrings = 0;
+      let deletedKept = 0, deletedChars = 0, deletedRetainedStrings = 0, deletedUnkeptChars = 0, metaChars = 0;
+      for (const si of [...um.undoStack,...um.redoStack]) for (const v of si.meta.values()) metaChars += JSON.stringify(v).length;
       for (const structs of ydoc.store.clients.values()) for (const item of structs) {
         if (item instanceof Y.Item && item.deleted) {
           if (item.keep) deletedKept++;
           if (item.content instanceof Y.ContentString) {
-            deletedRetainedStrings++; deletedChars += item.content.str.length;
+            deletedRetainedStrings++; deletedChars += item.content.str.length; if(!item.keep) deletedUnkeptChars += item.content.str.length;
           }
         }
       }
       const doc = new DOMParser().parseFromString(ytext.toString(),"text/html");
-      return { activeFileId, undo:um.undoStack.length, redo:um.redoStack.length,
+      return {clientId:ydoc.clientID,metaChars,deletedUnkeptChars,peerWidth:doc.querySelector<HTMLElement>('[data-agent-native-node-id="history-peer"]')?.style.width, activeFileId, undo:um.undoStack.length, redo:um.redoStack.length,
         order:historyOrderRef.current.length, redoOrder:redoOrderRef.current.length,
         deletedKept,deletedChars,deletedRetainedStrings,encoded:Y.encodeStateAsUpdate(ydoc).length,
         sourceWidth:doc.querySelector<HTMLElement>('[data-agent-native-node-id="history-box"]')?.style.width,
