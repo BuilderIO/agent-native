@@ -1778,7 +1778,6 @@ export default function Index() {
       >
         <AlertDialogContent
           onOpenAutoFocus={(event) => {
-            // AlertDialog focuses Cancel on open, which would beat autoFocus.
             event.preventDefault();
             renameInputRef.current?.select();
           }}
