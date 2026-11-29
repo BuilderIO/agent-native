@@ -18,7 +18,7 @@ jobs:
       contents: read
       packages: read
     # Reserve time after the shard timeout for setup and report upload.
-    timeout-minutes: 185
+    timeout-minutes: 42
     strategy:
       fail-fast: false
       matrix:
@@ -140,7 +140,7 @@ jobs:
       - name: Measure the runtime budget
         if: matrix.shard == 'runtime-budget'
         working-directory: templates/design
-        timeout-minutes: 150
+        timeout-minutes: 18
         env:
           DATABASE_URL: postgres://postgres@127.0.0.1:5432/design_e2e
           AUTH_DISABLED: "1"

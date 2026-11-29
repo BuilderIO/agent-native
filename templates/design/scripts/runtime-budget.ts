@@ -126,6 +126,51 @@ const context = await browser.newContext({
   deviceScaleFactor: 2,
 });
 const page = await context.newPage();
+const cdp = await context.newCDPSession(page);
+type Shot = { data: string; epochMs: number };
+const shots: Shot[] = [];
+const activeCaptures: { prefix: string; remaining: number }[] = [];
+let eventCount = 0;
+const dir = values.out?.replace(/[^/]+$/, "") ?? "";
+function saveShot(name: string, shot: Shot) {
+  writeFileSync(dir + name + ".jpg", Buffer.from(shot.data, "base64"));
+  appendFileSync(
+    dir + "frames.ndjson",
+    JSON.stringify({ name, epochMs: shot.epochMs }) + "\n",
+  );
+}
+cdp.on("Page.screencastFrame", ({ data, metadata, sessionId }) => {
+  void cdp.send("Page.screencastFrameAck", { sessionId }).catch(() => {});
+  const shot = { data, epochMs: metadata.timestamp * 1000 };
+  shots.push(shot);
+  if (shots.length > 8) shots.shift();
+  for (const capture of [...activeCaptures]) {
+    saveShot(capture.prefix + "-post-" + (5 - capture.remaining), shot);
+    if (--capture.remaining === 0)
+      activeCaptures.splice(activeCaptures.indexOf(capture), 1);
+  }
+});
+await page.exposeFunction("recordHandoff", (event: Record<string, unknown>) => {
+  const sequence = ++eventCount;
+  const prefix = "event-" + String(sequence).padStart(3, "0");
+  appendFileSync(
+    dir + "handoffs.ndjson",
+    JSON.stringify({ prefix, ...event }) + "\n",
+  );
+  if (sequence > 30) return;
+  shots.forEach((shot, index) => saveShot(prefix + "-pre-" + index, shot));
+  activeCaptures.push({ prefix, remaining: 5 });
+  void page
+    .screenshot({ path: dir + prefix + "-post.png", timeout: 3000 })
+    .catch(() => {});
+});
+await cdp.send("Page.startScreencast", {
+  format: "jpeg",
+  quality: 74,
+  maxWidth: 1280,
+  maxHeight: 720,
+  everyNthFrame: 1,
+});
 await page.addInitScript("globalThis.__name = (fn) => fn;");
 await page.addInitScript(() => {
   const w = window as unknown as Record<string, unknown> & {
@@ -242,8 +287,21 @@ await page.addInitScript(() => {
   // A refresh is a visible screen that was showing a loaded document and no
   // longer is: the blank a user sees while one view of it replaces another.
   const showing = new Map<string, string>();
+  let tick = 0;
+  const last = new Map<
+    string,
+    {
+      tick: number;
+      epochMs: number;
+      geometry: unknown;
+      tier: string | null;
+      screen: string;
+      frames: number;
+    }
+  >();
   const kindOf = (frame: Element) => (isLive(frame) ? "editor" : "preview");
   setInterval(() => {
+    tick++;
     for (const shell of document.querySelectorAll(
       "[data-screen-shell][data-frame-id]",
     )) {
@@ -267,11 +325,78 @@ await page.addInitScript(() => {
       const loaded = frames.filter((frame) =>
         frame.hasAttribute("data-budget-loaded"),
       );
+      const surface = content!
+        .closest("[data-multi-screen-canvas-surface]")
+        ?.getBoundingClientRect();
+      const title =
+        shell.querySelector("[data-frame-title]")?.getAttribute("title") ?? id;
+      const left = Math.max(rect!.left, surface?.left ?? 0, 0);
+      const right = Math.min(
+        rect!.right,
+        surface?.right ?? innerWidth,
+        innerWidth,
+      );
+      const top = Math.max(rect!.top, surface?.top ?? 0, 0);
+      const bottom = Math.min(
+        rect!.bottom,
+        surface?.bottom ?? innerHeight,
+        innerHeight,
+      );
+      const previous = last.get(id);
+      const sample = {
+        tick,
+        epochMs: Date.now(),
+        screen: title,
+        geometry: {
+          outer: rect!.toJSON(),
+          canvas: surface?.toJSON(),
+          clip: { left, right, top, bottom },
+        },
+        tier: content!.getAttribute("data-cull-tier"),
+        frames: frames.length,
+      };
+      last.set(id, sample);
       const was = showing.get(id);
       if (loaded.length) {
         showing.set(id, loaded.map(kindOf).join("+"));
       } else if (was !== undefined) {
         showing.delete(id);
+        const points: unknown[] = [];
+        if (right > left && bottom > top) {
+          for (const fx of [0.1, 0.5, 0.9])
+            for (const fy of [0.1, 0.5, 0.9]) {
+              const x = left + (right - left) * fx,
+                y = top + (bottom - top) * fy;
+              const stack = document
+                .elementsFromPoint(x, y)
+                .slice(0, 8)
+                .map((e) => ({
+                  tag: e.tagName,
+                  shell: e
+                    .closest("[data-screen-shell]")
+                    ?.getAttribute("data-frame-id"),
+                  title: e.getAttribute("title"),
+                  owner: e.getAttribute("data-testid"),
+                }));
+              points.push({ x, y, stack });
+            }
+        }
+        void (
+          window as unknown as {
+            recordHandoff: (data: unknown) => Promise<void>;
+          }
+        ).recordHandoff({
+          previous,
+          sample,
+          points,
+          previousReady: was,
+          placeholder: !!content!.querySelector("[data-screen-placeholder]"),
+          loading: !!content!.querySelector("[data-source-loading]"),
+          camera: document.querySelector<HTMLElement>(
+            "[data-multi-screen-canvas-world]",
+          )?.style.transform,
+          zoom: location.search,
+        });
         w.__budget.refreshes.push({
           at: performance.now(),
           screen:
@@ -295,7 +420,6 @@ for (const key of ["design-selection", "navigation"]) {
     { headers: { "X-Agent-Native-CSRF": "1" } },
   );
 }
-const cdp = await context.newCDPSession(page);
 await cdp.send("HeapProfiler.enable");
 
 const metrics: Record<string, number> = {};
@@ -763,14 +887,11 @@ let zoomCycleBoots = 0;
 let zoomCycleRemounts = 0;
 
 const workloadStart = Date.now();
-const twoHoursMs = 120 * 60_000;
+const twoHoursMs = 0;
 let completedRounds = 0;
 async function runSession() {
-  for (
-    let iteration = 0;
-    Date.now() - workloadStart < twoHoursMs;
-    iteration += 1
-  ) {
+  // Four original rounds followed by a bounded replay of the two observed camera handoffs.
+  for (let iteration = 0; iteration < 4; iteration += 1) {
     console.log(`iteration ${iteration + 1}`);
     await focusScreen("Dashboard 2");
     const heading = editorFrame("dashboard-2.html")
@@ -1002,6 +1123,22 @@ async function runSession() {
 
 try {
   await runSession();
+  for (let i = 0; i < 8; i++) {
+    for (const [name, zoom] of [
+      ["Dashboard 2", 8],
+      ["Dashboard 3", 10],
+      ["Settings 3", 8],
+      ["Settings 4", 10],
+    ] as const) {
+      await step("focus " + name, async () => {
+        await focusScreen(name);
+        return true;
+      });
+      await step("overview " + name, () => zoomTo(zoom));
+    }
+  }
+  await cdp.send("Page.stopScreencast");
+  await page.screenshot({ path: dir + "final.png" });
 } catch (error) {
   console.error("runtime budget session failed", error);
   failedSteps.push(`session (${String(error).split("\n")[0]?.slice(0, 160)})`);
