@@ -4827,9 +4827,24 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
             "*",
           );
         };
-        const handleParentWindowBlur = () => {
-          if (document.hasFocus()) return;
+        const cancelParentDrag = (timeStamp: number) => {
           cancelPendingParentDrag();
+          crossScreenCommittedDropSeqsRef.current.delete(
+            crossScreenDropSeqRef.current,
+          );
+          crossScreenDropSeqRef.current += 1;
+          crossScreenEndSeenRef.current = true;
+          sourcePreviewIframe.contentWindow?.postMessage(
+            {
+              type: "agent-native:cancel-active-drag",
+              pressedAt: eventEpochMilliseconds(timeStamp),
+            },
+            "*",
+          );
+          clearCrossScreenDrag();
+        };
+        const handleParentWindowBlur = (ev: FocusEvent) => {
+          if (document.hasFocus()) return;
           settleAllCrossScreenModifierProbes();
           if (
             shouldClearCrossScreenSKeyTimesOnWindowBlur(document.hasFocus())
@@ -4838,7 +4853,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
             crossScreenControlPressedRef.current = false;
             crossScreenSKeyTimesRef.current = { downAt: null, upAt: null };
           }
-          clearCrossScreenDrag();
+          cancelParentDrag(ev.timeStamp);
         };
         const hostUsesSForIgnoreAutoLayout = () => !isApplePlatform();
         const syncHostIgnoreAutoLayout = (
@@ -4863,20 +4878,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
           ev.preventDefault();
           ev.stopPropagation();
           ev.stopImmediatePropagation();
-          cancelPendingParentDrag();
-          crossScreenCommittedDropSeqsRef.current.delete(
-            crossScreenDropSeqRef.current,
-          );
-          crossScreenDropSeqRef.current += 1;
-          crossScreenEndSeenRef.current = true;
-          sourcePreviewIframe.contentWindow?.postMessage(
-            {
-              type: "agent-native:cancel-active-drag",
-              pressedAt: eventEpochMilliseconds(ev.timeStamp),
-            },
-            "*",
-          );
-          clearCrossScreenDrag();
+          cancelParentDrag(ev.timeStamp);
         };
         const handleParentKeyUp = (ev: KeyboardEvent) => {
           if (isApplePlatform() && ev.key === "Control") {
