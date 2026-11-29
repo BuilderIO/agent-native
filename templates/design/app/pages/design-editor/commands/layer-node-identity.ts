@@ -67,7 +67,6 @@ export function prepareLayerNodeIdentities(args: {
     ) {
       continue;
     }
-    // Earlier iterations only stamped attributes, so the verified source path still addresses this node.
     const currentNode =
       content === args.content
         ? node
