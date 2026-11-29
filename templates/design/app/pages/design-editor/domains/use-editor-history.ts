@@ -71,6 +71,7 @@ import {
 import { handleHostChatState } from "../host-chat-state";
 import {
   DEFAULT_INSPECTOR_WIDTH,
+  fitDockedPanelWidths,
   resolveInspectorWidth,
 } from "../inspector-width";
 import { scopedLayerStateId } from "../layer-state-scope";
@@ -79,7 +80,10 @@ import {
   nextDesignLeftPanel,
   visibleLeftPanel,
 } from "../left-panel-tabs";
-import { DEFAULT_LEFT_SIDEBAR_WIDTH } from "../left-sidebar-width";
+import {
+  DEFAULT_LEFT_SIDEBAR_WIDTH,
+  resolveLeftSidebarWidth,
+} from "../left-sidebar-width";
 import {
   getPendingVisualEditCount,
   pendingLiveEditFrameTargets,
@@ -211,7 +215,7 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
     },
     [],
   );
-  const [leftSidebarWidth, setLeftSidebarWidthState] = useState(() =>
+  const [storedLeftSidebarWidth, setLeftSidebarWidthState] = useState(() =>
     storedSidebarWidthOr(
       readStoredSidebarWidth(LEFT_SIDEBAR_WIDTH_STORAGE_KEY),
       DEFAULT_LEFT_SIDEBAR_WIDTH,
@@ -223,7 +227,9 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
       DEFAULT_INSPECTOR_WIDTH,
     ),
   );
-  const rightSidebarWidth = resolveInspectorWidth(storedRightSidebarWidth);
+  const [viewportWidth, setViewportWidth] = useState<number | null>(() =>
+    typeof window === "undefined" ? null : window.innerWidth,
+  );
   const setLeftSidebarWidth = useCallback((width: number) => {
     setLeftSidebarWidthState(width);
     writeStoredSidebarWidth(LEFT_SIDEBAR_WIDTH_STORAGE_KEY, width);
@@ -234,6 +240,24 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
   }, []);
   const [minimalUiRequested, setMinimalUi] = useState(minimalUiByDefault);
   const minimalUi = minimalUiRequested || minimalUiLocked;
+  const leftPanelDocked = !hostOwnsChrome && !minimalUi;
+  const resolvedLeftSidebarWidth = resolveLeftSidebarWidth(
+    storedLeftSidebarWidth,
+  );
+  const fittedPanelWidths =
+    viewportWidth === null
+      ? null
+      : fitDockedPanelWidths({
+          left: leftPanelDocked ? resolvedLeftSidebarWidth : 0,
+          right: resolveInspectorWidth(storedRightSidebarWidth),
+          viewportWidth,
+        });
+  const leftSidebarWidth =
+    leftPanelDocked && fittedPanelWidths
+      ? fittedPanelWidths.left
+      : resolvedLeftSidebarWidth;
+  const rightSidebarWidth =
+    fittedPanelWidths?.right ?? resolveInspectorWidth(storedRightSidebarWidth);
   const collapseLeftPanel = useCallback(() => setMinimalUi(true), []);
   const [isMobileViewport, setIsMobileViewport] = useState(false);
   const leftSidebarContentRef = useRef<HTMLDivElement | null>(null);
@@ -614,9 +638,14 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
   useEffect(() => {
     const mediaQuery = window.matchMedia("(max-width: 767px)");
     const update = () => setIsMobileViewport(mediaQuery.matches);
+    const updateViewportWidth = () => setViewportWidth(window.innerWidth);
     update();
     mediaQuery.addEventListener("change", update);
-    return () => mediaQuery.removeEventListener("change", update);
+    window.addEventListener("resize", updateViewportWidth);
+    return () => {
+      mediaQuery.removeEventListener("change", update);
+      window.removeEventListener("resize", updateViewportWidth);
+    };
   }, []);
   const minimalUiRequestedRef = useRef(minimalUiRequested);
   minimalUiRequestedRef.current = minimalUiRequested;
