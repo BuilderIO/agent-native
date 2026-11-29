@@ -483,7 +483,7 @@ export function renderDesignEditorView({
       Icon: IconCode,
       disabled:
         !activeFile || exportsUnavailable || exportHtmlMutation.isPending,
-      onDownload: handleDownloadHtml,
+      onDownload: () => void handleDownloadHtml(),
     },
     {
       value: "png",
@@ -517,7 +517,7 @@ export function renderDesignEditorView({
       Icon: IconArchive,
       disabled:
         !activeFile || exportsUnavailable || exportZipMutation.isPending,
-      onDownload: handleDownloadZip,
+      onDownload: () => void handleDownloadZip(),
     },
   ];
   const selectedShareExportOption =
