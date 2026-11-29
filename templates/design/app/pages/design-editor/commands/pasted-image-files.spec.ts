@@ -941,6 +941,45 @@ describe("runPastedImageFiles placement", () => {
     expect(image.style.top).toBe("500px");
   });
 
+  it("fans out files dropped together and cascades repeated screen pastes", async () => {
+    vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:sized");
+    vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
+    const applyLocalContentUpdate = vi.fn();
+    const pasteArgs = args(
+      applyLocalContentUpdate,
+      vi.fn(),
+      async () => "https://cdn.example/photo.png",
+    );
+    const leftOf = (call: number) =>
+      new DOMParser()
+        .parseFromString(
+          applyLocalContentUpdate.mock.calls[call]?.[0] as string,
+          "text/html",
+        )
+        .querySelector<HTMLImageElement>("img")?.style.left;
+
+    runPastedImageFiles(pasteArgs, [file, file], {
+      fileId: "screen-1",
+      point: { x: 960, y: 540 },
+    });
+    await vi.waitFor(() =>
+      expect(applyLocalContentUpdate).toHaveBeenCalledTimes(2),
+    );
+    expect([leftOf(0), leftOf(1)]).toEqual(["894px", "910px"]);
+
+    for (let paste = 0; paste < 2; paste += 1) {
+      runPastedImageFiles(pasteArgs, [file], {
+        fileId: "screen-1",
+        point: { x: 960, y: 540 },
+        cascade: true,
+      });
+      await vi.waitFor(() =>
+        expect(applyLocalContentUpdate).toHaveBeenCalledTimes(3 + paste),
+      );
+    }
+    expect([leftOf(2), leftOf(3)]).toEqual(["894px", "910px"]);
+  });
+
   it("pastes an SVG file as vector layers without uploading it", async () => {
     const upload = vi.fn(async () => "https://cdn.example/unused.png");
     const applyLocalContentUpdate = vi.fn();
