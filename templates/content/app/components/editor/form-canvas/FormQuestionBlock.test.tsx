@@ -255,6 +255,33 @@ describe("a form question block", () => {
     expect(container.textContent).toContain("Consent scan");
   });
 
+  it("shows a reader a second copy of a question as the note, not a second answer box", () => {
+    const form = {
+      databaseId: "db",
+      viewId: "intake",
+      viewName: "Intake",
+      databaseDocumentId: "db-doc",
+      pageDocumentId: "page",
+      pageAvailable: true,
+      canEdit: false,
+      columns: [],
+      fill: {
+        status: "ready" as const,
+        questions: [
+          { key: "email", blockId: "form-question-0", required: true },
+        ],
+      },
+    };
+    render(editValue({ canEdit: false, form }), {
+      propertyId: "email",
+      required: false,
+    });
+    expect(container.textContent).toContain(
+      "formCanvas.askedTwice:Your email address",
+    );
+    expect(container.querySelector("input")).toBeNull();
+  });
+
   it("saves wording only when someone typed, for the column they typed for", () => {
     expect(wordingDraftCommit(null, "email", "Old wording")).toBeNull();
     expect(wordingDraftCommit("email", "email", "New")).toEqual({

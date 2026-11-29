@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 
 vi.mock("@/hooks/use-content-form-page", () => ({}));
 
-import { mergeFormCanvasColumns } from "./FormPageProvider";
+import { mayBeFormPage, mergeFormCanvasColumns } from "./FormPageProvider";
 
 const form: ContentFormPage = {
   databaseId: "db",
@@ -67,5 +67,46 @@ describe("the canvas's columns", () => {
       type: "text",
       answerType: "text",
     });
+  });
+});
+
+describe("which pages ask whether they are a form's page", () => {
+  const files = {
+    id: "files-db",
+    kind: "database" as const,
+    title: "Personal",
+    description: "",
+  };
+  it("asks for a page shared with a reader who can't see where it sits", () => {
+    expect(
+      mayBeFormPage({
+        parentId: null,
+        contextPath: [],
+      }),
+    ).toBe(true);
+  });
+
+  it("asks for a sub-page of a collection, but not for one of its rows or a top-level page", () => {
+    const study = { ...files, id: "study-db", title: "Sleep study" };
+    expect(
+      mayBeFormPage({
+        parentId: "study-doc",
+        contextPath: [study, files],
+      }),
+    ).toBe(true);
+    expect(
+      mayBeFormPage({
+        parentId: "study-doc",
+        databaseMembership: { databaseId: "study-db" },
+        contextPath: [study],
+      }),
+    ).toBe(false);
+    expect(
+      mayBeFormPage({
+        parentId: null,
+        databaseMembership: { databaseId: "files-db" },
+        contextPath: [files],
+      }),
+    ).toBe(false);
   });
 });

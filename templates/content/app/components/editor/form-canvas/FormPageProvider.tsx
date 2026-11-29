@@ -38,14 +38,18 @@ type Overlay = {
     | undefined;
 } & { id: string };
 
-function mayBeFormPage(document: Document) {
+export function mayBeFormPage(
+  document: Pick<Document, "parentId" | "database" | "contextPath"> & {
+    databaseMembership?: { databaseId?: string | null } | undefined;
+  },
+) {
+  if (document.database) return false;
+  const path = document.contextPath ?? [];
+  if (path.length === 0) return true;
   const membership = document.databaseMembership?.databaseId;
   return (
     !!document.parentId &&
-    !document.database &&
-    (document.contextPath ?? []).some(
-      (entry) => entry.kind === "database" && entry.id !== membership,
-    )
+    path.some((entry) => entry.kind === "database" && entry.id !== membership)
   );
 }
 

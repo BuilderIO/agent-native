@@ -282,9 +282,21 @@ export function FormQuestionRead({
       </div>
     );
   }
-  return (
-    <ReadOnlyQuestion data={data} column={form.columns.get(data.propertyId)} />
-  );
+  const fill = form.form?.fill;
+  const askedAt =
+    fill?.status === "ready"
+      ? fill.questions.find((question) => question.key === data.propertyId)
+          ?.blockId
+      : undefined;
+  const column = form.columns.get(data.propertyId);
+  if (askedAt && askedAt !== blockId && column) {
+    return (
+      <QuestionNotice>
+        {t("formCanvas.askedTwice", { name: column.name })}
+      </QuestionNotice>
+    );
+  }
+  return <ReadOnlyQuestion data={data} column={column} />;
 }
 
 export function wordingDraftCommit(
