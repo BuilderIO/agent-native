@@ -99,6 +99,8 @@ declare var __INTERACTION_MODE__: boolean;
   var wheelSeq = 0;
   var hostAnswersWheels = false;
 
+  var waitingForInitialLayout =
+    document.readyState === "loading" && typeof ResizeObserver !== "undefined";
   var frozenAnimationTargets = new Set<Element>();
   // Keyed by selector plus pseudo-element: a host's frozen loop says nothing about its ::after.
   var frozenAnimationSlots = new Set<string>();
@@ -235,7 +237,7 @@ declare var __INTERACTION_MODE__: boolean;
     var disableForRead = !!(sheet && hasFrozenAnimationRules);
     if (disableForRead && sheet) sheet.disabled = true;
     try {
-      css += animationSafetyRules();
+      if (!waitingForInitialLayout) css += animationSafetyRules();
       if (freezeStyle.textContent !== css) freezeStyle.textContent = css;
       if (!freezeStyle.isConnected) document.head.appendChild(freezeStyle);
     } finally {
@@ -245,6 +247,20 @@ declare var __INTERACTION_MODE__: boolean;
     }
   }
   syncEditingSafetyStyle();
+  if (waitingForInitialLayout) {
+    document.addEventListener(
+      "DOMContentLoaded",
+      function () {
+        var initialLayout = new ResizeObserver(function () {
+          initialLayout.disconnect();
+          waitingForInitialLayout = false;
+          syncEditingSafetyStyle();
+        });
+        initialLayout.observe(document.documentElement);
+      },
+      { once: true },
+    );
+  }
   function inlineAnimationDeclarations(value: string | null): string {
     return (value || "")
       .split(";")
@@ -262,7 +278,7 @@ declare var __INTERACTION_MODE__: boolean;
     });
   }
   new MutationObserver(function (records) {
-    if (!editingSafetyEnabled) return;
+    if (!editingSafetyEnabled || waitingForInitialLayout) return;
     var changed = records.some(function (record) {
       var target =
         record.target instanceof Element
