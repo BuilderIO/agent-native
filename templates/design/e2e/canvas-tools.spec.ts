@@ -1237,6 +1237,43 @@ test("top bar modes toggle the editor mode buttons", async ({ page }) => {
     .toEqual(["move", "frame", "shapes", "text", "pen", "comment"]);
 });
 
+test.describe("compact project title menu", () => {
+  test.use({ viewport: { width: 390, height: 850 } });
+
+  test("the delete confirmation owns focus and returns it to the title", async ({
+    page,
+  }) => {
+    const title = page.getByRole("button", {
+      name: "E2E Canvas Tools",
+      exact: true,
+    });
+    const dialog = page.getByRole("alertdialog");
+    const cancel = dialog.getByRole("button", { name: "Cancel", exact: true });
+    const confirm = dialog.getByRole("button", { name: "Delete", exact: true });
+    const textTool = toolButton(page, "Text");
+    await title.focus();
+    for (const close of ["Escape", "Cancel"]) {
+      await page.keyboard.press("Enter");
+      await page.keyboard.press("End");
+      await expect(
+        page.getByRole("menuitem", { name: "Delete", exact: true }),
+      ).toBeFocused();
+      await page.keyboard.press("Enter");
+      await expect(cancel).toBeFocused();
+      await page.keyboard.press("Shift+Tab");
+      await expect(confirm).toBeFocused();
+      await page.keyboard.press("Tab");
+      await expect(cancel).toBeFocused();
+      await page.keyboard.press("t");
+      await expect(textTool).toHaveAttribute("aria-pressed", "false");
+      await expect(cancel).toBeFocused();
+      await page.keyboard.press(close === "Cancel" ? "Enter" : "Escape");
+      await expect(page.locator('[role="alertdialog"]')).toHaveCount(0);
+      await expect(title).toBeFocused();
+    }
+  });
+});
+
 test("keyboard shortcuts dialog opens without remounting the overview iframe", async ({
   page,
 }) => {
