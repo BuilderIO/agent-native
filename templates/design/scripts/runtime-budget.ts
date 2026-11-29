@@ -1028,7 +1028,7 @@ try {
 }
 
 if (values.out && completedRounds === roundsToMeasure && !failedSteps.length) {
-  for (const stage of ["settled", "projections", "parses"]) {
+  for (const stage of ["settled", "keep-two", "keep-one"]) {
     if (stage !== "settled" && process.env.QA_RELEASE_ARM === "release") {
       await page.evaluate((stage) => (window as Window & {__qaReleaseInactive: (stage: string) => void}).__qaReleaseInactive(stage), stage);
     }

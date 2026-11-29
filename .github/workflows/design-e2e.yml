@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   e2e:
-    name: Class reuse - ${{ matrix.profile }}
+    name: Inactive revisions - ${{ matrix.profile }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -23,7 +23,7 @@ jobs:
       fail-fast: false
       matrix:
         shard: [runtime-budget]
-        profile: [candidate]
+        profile: [release]
     services:
       postgres:
         image: ghcr.io/builderio/agent-native-ci-postgres-fallback:17-alpine

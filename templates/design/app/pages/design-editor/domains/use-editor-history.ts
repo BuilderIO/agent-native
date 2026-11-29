@@ -32,7 +32,7 @@ import {
   captureHistorySelectionFromOwners,
 } from "@/pages/design-editor/history-identity";
 
-import { measureRetainedLayerEntries, releaseInactiveProjectionEntries, releaseInactiveParseEntries } from "../../../../shared/code-layer";
+import { measureRetainedLayerEntries, releaseOlderProjectionRevisions } from "../../../../shared/code-layer";
 import {
   type CodeLayerOwner,
   collectCodeLayerAncestors,
@@ -461,8 +461,8 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
   useEffect(() => {
     const target = window as Window & { __qaRetainedCounts?: () => unknown; __qaReleaseInactive?: (stage: string) => void };
     target.__qaReleaseInactive = (stage) => {
-      if (stage === "projections") releaseInactiveProjectionEntries();
-      else if (stage === "parses") releaseInactiveParseEntries();
+      if (stage === "keep-two") releaseOlderProjectionRevisions(2);
+      else if (stage === "keep-one") releaseOlderProjectionRevisions(1);
       else throw new Error("Unknown release stage");
     };
     target.__qaRetainedCounts = () => {

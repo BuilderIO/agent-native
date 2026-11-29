@@ -3533,29 +3533,24 @@ function incrementalProjectionBuild(
 const PROJECTION_CACHE_MAX_CHARS = 12_000_000;
 const PROJECTION_CACHE_ENTRY_FLOOR_CHARS = 2_048;
 const projectionCache = new Map<string, Map<string, ProjectionBuild>>();
-export function releaseInactiveProjectionEntries() {
+export function releaseOlderProjectionRevisions(keep: number) {
+  const deletedHtml = new Set<string>();
   for (const [html, sources] of projectionCache) {
-    for (const key of sources.keys()) {
-      if (isPinnedDocument(html, key)) continue;
+    for (const [key, build] of sources) {
+      const identity = nodeIdentityKey(build.projection.source);
+      const recent = recentHtmlByIdentity.get(identity);
+      if (!recent || recent.slice(0, keep).includes(html) || isPinnedDocument(html, key)) continue;
       sources.delete(key);
       projectionCacheChars -= projectionCacheEntryChars(html, key);
     }
     if (!sources.size) {
       projectionCache.delete(html);
-      forgetRecentHtml(html);
+      deletedHtml.add(html);
     }
   }
-}
-
-export function releaseInactiveParseEntries() {
-  const openHtml = new Set<string>();
-  for (const documents of pinnedDocumentsByOwner.values()) {
-    for (const html of documents.values()) openHtml.add(html);
-  }
-  for (const html of parsedElementsCache.keys()) {
-    if (openHtml.has(html)) continue;
-    parsedElementsCache.delete(html);
-    parsedElementsCacheChars -= html.length;
+  for (const html of deletedHtml) {
+    forgetRecentHtml(html);
+    if (parsedElementsCache.delete(html)) parsedElementsCacheChars -= html.length;
   }
 }
 
