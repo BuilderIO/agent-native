@@ -1,0 +1,963 @@
+{
+  "reachableNodes": 6666590,
+  "nodeCount": 7961110,
+  "strongNonStringBytes": 244081482,
+  "strongStringBytes": 202093352,
+  "unreachableNonString": 29463069,
+  "mappedSites": 21,
+  "documentOwnerPaths": [
+    {
+      "category": "browser/Document",
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "object.property"
+      ],
+      "count": 1,
+      "maximumDominatedNonStringBytes": 22691703
+    },
+    {
+      "category": "browser/Document",
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "object.property",
+        "browser/Document.property",
+        "object/WeakMap.property",
+        "object/WeakMap.property",
+        "closure.context",
+        "native.internal",
+        "object.property"
+      ],
+      "count": 1,
+      "maximumDominatedNonStringBytes": 59549
+    }
+  ],
+  "rows": [
+    {
+      "label": "engine/system / ExternalStringData",
+      "count": 5713,
+      "bytes": 71346532,
+      "dominatedPeak": 8163484,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.property",
+        "closure.shared @ preview-parse-warmer.ts:47",
+        "code.internal",
+        "code.source",
+        "string.internal"
+      ]
+    },
+    {
+      "label": "array",
+      "count": 431410,
+      "bytes": 40826044,
+      "dominatedPeak": 43084216,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.property",
+        "closure.context @ preview-parse-warmer.ts:47",
+        "object.context",
+        "closure.property @ postcss.js:22",
+        "closure.context @ declaration.js:10",
+        "object.context",
+        "object/Map.table"
+      ]
+    },
+    {
+      "label": "code",
+      "count": 322982,
+      "bytes": 40572992,
+      "dominatedPeak": 8355100,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.property",
+        "closure.shared @ preview-parse-warmer.ts:47",
+        "code.internal"
+      ]
+    },
+    {
+      "label": "object/Object",
+      "count": 992561,
+      "bytes": 29123592,
+      "dominatedPeak": 1081884,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "native.internal",
+        "object.property",
+        "object/Object.root",
+        "object.hidden",
+        "native.hidden",
+        "object.context",
+        "object.context"
+      ]
+    },
+    {
+      "label": "native",
+      "count": 501647,
+      "bytes": 24781692,
+      "dominatedPeak": 22389844,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "object.property",
+        "browser/Document.property",
+        "object/WeakMap.property",
+        "object/WeakMap.property",
+        "closure.context"
+      ]
+    },
+    {
+      "label": "Design/ParsedElement",
+      "count": 141894,
+      "bytes": 9081216,
+      "dominatedPeak": 8068,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.property",
+        "closure.context @ preview-parse-warmer.ts:47",
+        "object.context",
+        "closure.property @ postcss.js:22",
+        "closure.context @ declaration.js:10",
+        "object.context",
+        "object/Map.table",
+        "array.internal",
+        "object/Array.element"
+      ]
+    },
+    {
+      "label": "object/Array",
+      "count": 508713,
+      "bytes": 8139404,
+      "dominatedPeak": 5510725,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.hidden",
+        "object.context",
+        "object.context"
+      ]
+    },
+    {
+      "label": "Design/CodeLayerNode",
+      "count": 64854,
+      "bytes": 6744816,
+      "dominatedPeak": 8431,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.property",
+        "closure.context @ preview-parse-warmer.ts:47",
+        "object.context",
+        "closure.property @ postcss.js:22",
+        "closure.context @ declaration.js:10",
+        "object.context",
+        "object/Map.table",
+        "array.internal",
+        "object/Map.table",
+        "array.internal",
+        "Design/ProjectionBuild.projection",
+        "Design/CodeLayerProjection.nodes",
+        "object/Array.element"
+      ]
+    },
+    {
+      "label": "closure",
+      "count": 148214,
+      "bytes": 4193984,
+      "dominatedPeak": 15107890,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.property",
+        "closure.context @ preview-parse-warmer.ts:47",
+        "object.context"
+      ]
+    },
+    {
+      "label": "object shape",
+      "count": 60863,
+      "bytes": 3070172,
+      "dominatedPeak": 26664,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "object.property",
+        "browser/Document.property",
+        "React/Fiber.map @ react-dom-client.production.js:2421"
+      ]
+    },
+    {
+      "label": "browser/DOM",
+      "count": 36032,
+      "bytes": 2684360,
+      "dominatedPeak": 425177,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "object.property",
+        "browser/Document.property",
+        "object/WeakMap.property",
+        "object/WeakMap.property",
+        "closure.context",
+        "native.internal",
+        "object.property",
+        "browser/Document.element",
+        "native.element",
+        "native.element"
+      ]
+    },
+    {
+      "label": "object",
+      "count": 45326,
+      "bytes": 1294520,
+      "dominatedPeak": 86179880,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.property",
+        "closure.context @ preview-parse-warmer.ts:47",
+        "object.context",
+        "closure.property @ postcss.js:22",
+        "closure.context @ declaration.js:10"
+      ]
+    },
+    {
+      "label": "number",
+      "count": 686261,
+      "bytes": 1014216,
+      "dominatedPeak": 12,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.hidden",
+        "native.hidden"
+      ]
+    },
+    {
+      "label": "native/NodeList",
+      "count": 6658,
+      "bytes": 379136,
+      "dominatedPeak": 80,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.hidden",
+        "object.context",
+        "object.context",
+        "object/Array.element",
+        "object/Object.property",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element"
+      ]
+    },
+    {
+      "label": "React/Fiber",
+      "count": 3148,
+      "bytes": 327392,
+      "dominatedPeak": 18304,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "object.property",
+        "browser/Document.element",
+        "native.element",
+        "native.property",
+        "React/Fiber.return @ react-dom-client.production.js:2421",
+        "React/Fiber.return @ react-dom-client.production.js:2421",
+        "React/Fiber.child @ react-dom-client.production.js:2421",
+        "React/Fiber.child @ react-dom-client.production.js:2421"
+      ]
+    },
+    {
+      "label": "engine/system / JSArrayBufferData",
+      "count": 125,
+      "bytes": 263130,
+      "dominatedPeak": 131076,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.hidden",
+        "object.context",
+        "object.context",
+        "object.internal",
+        "object/ArrayBuffer.internal"
+      ]
+    },
+    {
+      "label": "object/Set",
+      "count": 4591,
+      "bytes": 73516,
+      "dominatedPeak": 5156,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "native.internal",
+        "object.property",
+        "object/Object.root",
+        "object.hidden",
+        "native.hidden",
+        "object.context",
+        "object.context"
+      ]
+    },
+    {
+      "label": "regexp",
+      "count": 1867,
+      "bytes": 44808,
+      "dominatedPeak": 31776,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "native.internal",
+        "object.property",
+        "object/Object.property",
+        "closure.context @ recorder.js:439",
+        "object.context"
+      ]
+    },
+    {
+      "label": "engine/V8EventListener",
+      "count": 906,
+      "bytes": 36240,
+      "dominatedPeak": 6380,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "native.internal",
+        "browser/Window.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "browser/DOM.element"
+      ]
+    },
+    {
+      "label": "object/Map",
+      "count": 1887,
+      "bytes": 30248,
+      "dominatedPeak": 43084232,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.property",
+        "closure.context @ preview-parse-warmer.ts:47",
+        "object.context",
+        "closure.property @ postcss.js:22",
+        "closure.context @ declaration.js:10",
+        "object.context"
+      ]
+    },
+    {
+      "label": "native/Uint8Array",
+      "count": 100,
+      "bytes": 11600,
+      "dominatedPeak": 30232,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "object.property",
+        "browser/Document.element",
+        "native.element",
+        "native.property",
+        "React/Fiber.child @ react-dom-client.production.js:2421",
+        "React/Fiber.property @ react-dom-client.production.js:2421",
+        "closure.context @ FileStorageSetupPopover.tsx:38",
+        "object.context"
+      ]
+    },
+    {
+      "label": "native/ArrayBuffer",
+      "count": 100,
+      "bytes": 11600,
+      "dominatedPeak": 30116,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "object.property",
+        "browser/Document.element",
+        "native.element",
+        "native.property",
+        "React/Fiber.child @ react-dom-client.production.js:2421",
+        "React/Fiber.property @ react-dom-client.production.js:2421",
+        "closure.context @ FileStorageSetupPopover.tsx:38",
+        "object.context",
+        "native/Uint8Array.internal"
+      ]
+    },
+    {
+      "label": "browser/Document",
+      "count": 10,
+      "bytes": 7920,
+      "dominatedPeak": 22691703,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "object.property"
+      ]
+    },
+    {
+      "label": "browser/Window",
+      "count": 7,
+      "bytes": 5552,
+      "dominatedPeak": 185632,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "object.property",
+        "browser/Document.property",
+        "object/WeakMap.property",
+        "object/WeakMap.property",
+        "closure.context",
+        "native.internal"
+      ]
+    },
+    {
+      "label": "object/Promise",
+      "count": 222,
+      "bytes": 4480,
+      "dominatedPeak": 1464,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "native.internal",
+        "browser/Window.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "browser/DOM.element",
+        "native.element",
+        "native.element",
+        "closure.context @ queryObserver.js:199",
+        "object.context",
+        "object.property @ queryObserver.js:19",
+        "object.property @ query.js:24",
+        "object/Object.property"
+      ]
+    },
+    {
+      "label": "symbol",
+      "count": 233,
+      "bytes": 2848,
+      "dominatedPeak": 16,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal"
+      ]
+    },
+    {
+      "label": "object/ArrayBuffer",
+      "count": 51,
+      "bytes": 2532,
+      "dominatedPeak": 131128,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.hidden",
+        "object.context",
+        "object.context",
+        "object.internal"
+      ]
+    },
+    {
+      "label": "object/WeakMap",
+      "count": 124,
+      "bytes": 2044,
+      "dominatedPeak": 22394311,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "object.property",
+        "browser/Document.property"
+      ]
+    },
+    {
+      "label": "object/Uint8Array",
+      "count": 26,
+      "bytes": 1560,
+      "dominatedPeak": 400,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.hidden",
+        "object.context",
+        "object.context"
+      ]
+    },
+    {
+      "label": "Design/CodeLayerProjection",
+      "count": 22,
+      "bytes": 792,
+      "dominatedPeak": 3749314,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.property",
+        "closure.context @ preview-parse-warmer.ts:47",
+        "object.context",
+        "closure.property @ postcss.js:22",
+        "closure.context @ declaration.js:10",
+        "object.context",
+        "object/Map.table",
+        "array.internal",
+        "object/Map.table",
+        "array.internal",
+        "Design/ProjectionBuild.projection"
+      ]
+    },
+    {
+      "label": "object/WeakSet",
+      "count": 37,
+      "bytes": 652,
+      "dominatedPeak": 1060,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "native.internal",
+        "object.property",
+        "object/Object.root",
+        "object.hidden",
+        "native.hidden",
+        "array.internal",
+        "native.value",
+        "closure.context @ QueryClientProvider.js:9",
+        "object.context"
+      ]
+    },
+    {
+      "label": "Design/ProjectionBuild",
+      "count": 23,
+      "bytes": 644,
+      "dominatedPeak": 5128835,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.property",
+        "closure.context @ preview-parse-warmer.ts:47",
+        "object.context",
+        "closure.property @ postcss.js:22",
+        "closure.context @ declaration.js:10",
+        "object.context",
+        "object/Map.table",
+        "array.internal",
+        "object/Map.table",
+        "array.internal"
+      ]
+    },
+    {
+      "label": "object/Uint32Array",
+      "count": 8,
+      "bytes": 480,
+      "dominatedPeak": 1136,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.property",
+        "closure.context @ preview-parse-warmer.ts:47",
+        "object.context"
+      ]
+    },
+    {
+      "label": "object/Function",
+      "count": 11,
+      "bytes": 180,
+      "dominatedPeak": 2912,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "object.property",
+        "browser/Document.property",
+        "object/WeakMap.property",
+        "object/WeakMap.property",
+        "closure.context",
+        "native.internal",
+        "object.property",
+        "closure.context",
+        "object.previous",
+        "object.context"
+      ]
+    },
+    {
+      "label": "engine/EventTarget",
+      "count": 1,
+      "bytes": 128,
+      "dominatedPeak": 4580,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "native.internal",
+        "object.property",
+        "closure.context @ index.js:826",
+        "object.context"
+      ]
+    },
+    {
+      "label": "object/Document",
+      "count": 3,
+      "bytes": 84,
+      "dominatedPeak": 7760,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "object.property",
+        "browser/Document.property",
+        "object/WeakMap.property",
+        "object/WeakMap.property",
+        "closure.context",
+        "native.internal",
+        "array.internal",
+        "closure.property"
+      ]
+    },
+    {
+      "label": "object/HTMLDocument",
+      "count": 3,
+      "bytes": 48,
+      "dominatedPeak": 16,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.element"
+      ]
+    },
+    {
+      "label": "Design/LayerFileModel",
+      "count": 1,
+      "bytes": 48,
+      "dominatedPeak": 1356,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.property",
+        "closure.context @ preview-parse-warmer.ts:47",
+        "object.context",
+        "closure.internal @ use-editor-layer-models.ts:75",
+        "code.value",
+        "code.hidden",
+        "code.hidden",
+        "code.value",
+        "code.hidden",
+        "code.hidden",
+        "code.value",
+        "code.hidden",
+        "code.internal"
+      ]
+    },
+    {
+      "label": "bigint",
+      "count": 4,
+      "bytes": 48,
+      "dominatedPeak": 16,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "object.property",
+        "browser/Document.property",
+        "object/WeakMap.property",
+        "object/WeakMap.property",
+        "closure.context",
+        "native.internal",
+        "object.property",
+        "browser/Document.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "closure.context",
+        "object.context",
+        "closure.internal",
+        "code.internal",
+        "code.hidden"
+      ]
+    },
+    {
+      "label": "Design/ScreenContentEntry",
+      "count": 1,
+      "bytes": 40,
+      "dominatedPeak": 616,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.property",
+        "closure.context @ preview-parse-warmer.ts:47",
+        "object.context",
+        "closure.internal @ screen-content-cache.ts:123",
+        "code.value",
+        "code.hidden",
+        "code.internal"
+      ]
+    },
+    {
+      "label": "object/HTMLIFrameElement",
+      "count": 2,
+      "bytes": 32,
+      "dominatedPeak": 16,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.element"
+      ]
+    },
+    {
+      "label": "object/HTMLDivElement",
+      "count": 2,
+      "bytes": 32,
+      "dominatedPeak": 16,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.element"
+      ]
+    },
+    {
+      "label": "object/Text",
+      "count": 2,
+      "bytes": 32,
+      "dominatedPeak": 16,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.element"
+      ]
+    },
+    {
+      "label": "object/NodeList",
+      "count": 2,
+      "bytes": 32,
+      "dominatedPeak": 16,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.element"
+      ]
+    },
+    {
+      "label": "object/CSSStyleDeclaration",
+      "count": 2,
+      "bytes": 32,
+      "dominatedPeak": 16,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.element"
+      ]
+    },
+    {
+      "label": "object/HTMLElement",
+      "count": 2,
+      "bytes": 32,
+      "dominatedPeak": 16,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.element"
+      ]
+    },
+    {
+      "label": "synthetic",
+      "count": 27,
+      "bytes": 0,
+      "dominatedPeak": 244081482,
+      "path": []
+    },
+    {
+      "label": "root/(GC roots)",
+      "count": 1,
+      "bytes": 0,
+      "dominatedPeak": 244081482,
+      "path": [
+        "synthetic.element"
+      ]
+    },
+    {
+      "label": "root/(Global handles)",
+      "count": 1,
+      "bytes": 0,
+      "dominatedPeak": 181536,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element"
+      ]
+    },
+    {
+      "label": "root/(Stack roots)",
+      "count": 1,
+      "bytes": 0,
+      "dominatedPeak": 28,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element"
+      ]
+    },
+    {
+      "label": "root/(Strong roots)",
+      "count": 1,
+      "bytes": 0,
+      "dominatedPeak": 0,
+      "path": []
+    },
+    {
+      "label": "root/(Traced handles)",
+      "count": 1,
+      "bytes": 0,
+      "dominatedPeak": 0,
+      "path": []
+    }
+  ],
+  "exclusiveDominatorBytes": {
+    "shared or unclassified": 145027516,
+    "browser/Window": 248006,
+    "browser/Document": 18690753,
+    "React/Fiber": 1071768,
+    "browser/DOM": 6855197,
+    "Design/ScreenContentEntry": 616,
+    "Design/LayerFileModel": 1356,
+    "Design/CodeLayerNode": 28462506,
+    "Design/ParsedElement": 42415942,
+    "Design/ProjectionBuild": 1074816,
+    "Design/CodeLayerProjection": 233006
+  }
+}

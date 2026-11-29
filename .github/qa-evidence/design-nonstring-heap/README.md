@@ -28,3 +28,30 @@ The dominator algorithm was checked against brute-force node deletion on four cy
 ## Twelve-round active-editor allocation sample
 
 The [twelve-round string capture](https://github.com/BuilderIO/agent-native/actions/runs/46217149144) finished the editing loop and wrote its allocation profile and script mapping. The heap snapshot did not finish within the 150-minute step limit. Its metadata could not be decoded. The available [allocation comparison](./active-allocation-comparison.json) covers 322.90 MB sampled at four rounds and 653.00 MB at twelve. Stacks containing a code-layer frame totaled 90.39 MB and 259.71 MB respectively among the top 100 stacks. Stacks containing the shared action fetch totaled 31.04 MB and 108.18 MB. These two comparisons describe allocation origin, not ownership. The JSON also gives a disjoint breakdown by the first recognized family within each top stack.
+
+## Dashboard six minutes after editor teardown
+
+Two isolated runners opened the same 48-screen fixture. One opened and immediately left the board. The other completed eight edit rounds before leaving. Both returned to the dashboard in the same JavaScript context and waited six minutes before forced GC and V8 heap capture. Both had zero visible Design screens or preview frames and six editor-renderer documents.
+
+| Metric | Zero edits | Eight rounds | Difference |
+| --- | ---: | ---: | ---: |
+| Chromium editor heap, MB | 114.63 | 396.17 | +281.54 |
+| Strongly reachable strings, MB | 48.03 | 202.09 | +154.06 |
+| Strongly reachable non-strings, MB | 122.22 | 244.08 | +121.87 |
+| Conditional/unreachable non-strings, MB | 2.11 | 29.46 | +27.35 |
+| Parsed elements | 37,390 | 141,894 | +104,504 |
+| Code Layer nodes | 5,143 | 64,854 | +59,711 |
+| Projection objects / cached builds | 7 / 7 | 22 / 23 | +15 / +16 |
+| Non-string bytes dominated by parsed elements, MB | 11.57 | 42.42 | +30.84 |
+| Non-string bytes dominated by projected nodes, MB | 2.95 | 28.46 | +25.52 |
+| Non-string bytes dominated by React fibers, MB | 1.06 | 1.07 | +0.02 |
+| Non-string bytes dominated by browser documents, MB | 19.31 | 18.69 | −0.62 |
+| Shared or unclassified non-strings, MB | 81.97 | 145.03 | +63.05 |
+
+The two representative maximum-retention projection/parse paths run from the worker callback through module contexts and strong Maps. The largest individual Map dominates 9.70 MB in the zero-edit run and 43.08 MB in the edited run. Document counts and React-fiber ownership changed little. Neither dashboard snapshot contains a strongly reachable object matching the Yjs signatures. The snapshot also counts external string backing as native non-string data; its shallow growth was 27.90 MB. The reachability and renderer counters measure different memory domains.
+
+[Zero-edit report](./dashboard-0/object-owners.json) · [Edited report](./dashboard-8/object-owners.json) · [Zero-edit run](https://github.com/BuilderIO/agent-native/actions/runs/46230525817) · [Eight-round run](https://github.com/BuilderIO/agent-native/actions/runs/46229109327)
+
+The initial zero-edit report failed during source-map decoration. Its isolated repeat accounts for 3,757,456 directly mapped and 118,458,491 unmapped non-string bytes. The compressed intermediate and location map in dashboard-0 reproduce its report using the [offline decorator](https://github.com/BuilderIO/agent-native/blob/8d34a3eab1/templates/design/scripts/decorate-object-owners.ts) with the --replay flag after decompressing both files. The original eight-round report succeeded using the earlier analyzer. It traced safe source sites on representative paths and did not calculate direct-byte source coverage. The [real V8 regression](https://github.com/BuilderIO/agent-native/blob/8d34a3eab1/.github/qa-evidence/dashboard-ownership/check-v8-reporter.py) exercises valid, empty and malformed source maps and offline replay.
+
+Both twelve-round, active-editor attempts reached the 150-minute runtime step limit. No usable full twelve-round graph was produced. Only the allocation profile and script map from the string capture provide twelve-round attribution.

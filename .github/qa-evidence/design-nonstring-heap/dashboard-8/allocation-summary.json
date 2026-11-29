@@ -1,0 +1,998 @@
+{
+  "sampledBytes": 230183660,
+  "topStacks": [
+    {
+      "sites": [
+        "[runtime]",
+        "source-workspace.ts:48",
+        "native-preview-surface.ts:37",
+        "DesignCanvas.tsx:7824",
+        "react-dom-client.production.js:5515"
+      ],
+      "sampledBytes": 47360008
+    },
+    {
+      "sites": [
+        "[runtime]",
+        "source-workspace.ts:48",
+        "native-preview-surface.ts:37",
+        "MultiScreenCanvas.tsx:15036",
+        "react-dom-client.production.js:5162"
+      ],
+      "sampledBytes": 38269712
+    },
+    {
+      "sites": [
+        "code-layer.ts:1938",
+        "code-layer.ts:1919",
+        "code-layer.ts:3042",
+        "code-layer.ts:3503",
+        "code-layer.ts:3471"
+      ],
+      "sampledBytes": 26235840
+    },
+    {
+      "sites": [
+        "DesignCanvas.tsx:1251",
+        "memoize-by-content.ts:45",
+        "DesignCanvas.tsx:3643",
+        "react-dom-client.production.js:5515",
+        "DesignCanvas.tsx:1485"
+      ],
+      "sampledBytes": 6049040
+    },
+    {
+      "sites": [
+        "code-layer.ts:2134",
+        "code-layer.ts:2952",
+        "code-layer.ts:3042",
+        "code-layer.ts:3503",
+        "code-layer.ts:3471"
+      ],
+      "sampledBytes": 5343244
+    },
+    {
+      "sites": [
+        "code-layer.ts:2952",
+        "code-layer.ts:3042",
+        "code-layer.ts:3471",
+        "use-editor-live-edits-and-presence.ts:568",
+        "react-dom-client.production.js:5162"
+      ],
+      "sampledBytes": 5246964
+    },
+    {
+      "sites": [
+        "code-layer.ts:2047",
+        "code-layer.ts:2134",
+        "code-layer.ts:2952",
+        "code-layer.ts:3042",
+        "code-layer.ts:3503"
+      ],
+      "sampledBytes": 4916720
+    },
+    {
+      "sites": [
+        "[runtime]",
+        "code-layer.ts:1938",
+        "code-layer.ts:1919",
+        "code-layer.ts:3042",
+        "code-layer.ts:3503"
+      ],
+      "sampledBytes": 4818396
+    },
+    {
+      "sites": [
+        "[runtime]",
+        "memoize-by-content.ts:45",
+        "screen-annotation.ts:31",
+        "duplicate-screen.ts:754",
+        "[runtime]"
+      ],
+      "sampledBytes": 4578624
+    },
+    {
+      "sites": [
+        "code-layer.ts:2794",
+        "code-layer.ts:2794",
+        "code-layer.ts:2794",
+        "code-layer.ts:2794",
+        "code-layer.ts:2794"
+      ],
+      "sampledBytes": 4466324
+    },
+    {
+      "sites": [
+        "code-layer.ts:1938",
+        "code-layer.ts:1919",
+        "code-layer.ts:3042",
+        "code-layer.ts:3471",
+        "code-layer.ts:3737"
+      ],
+      "sampledBytes": 4120376
+    },
+    {
+      "sites": [
+        "preview-parse-warmer.ts:88",
+        "preview-parse-warmer.ts:126",
+        "[runtime]"
+      ],
+      "sampledBytes": 3925820
+    },
+    {
+      "sites": [
+        "[runtime]",
+        "memoize-by-content.ts:45",
+        "DesignCanvas.tsx:3643",
+        "react-dom-client.production.js:5515",
+        "DesignCanvas.tsx:1485"
+      ],
+      "sampledBytes": 3815880
+    },
+    {
+      "sites": [
+        "[runtime]",
+        "code-layer.ts:3480",
+        "code-layer.ts:3503",
+        "code-layer.ts:3471",
+        "code-layer.ts:11992"
+      ],
+      "sampledBytes": 3005500
+    },
+    {
+      "sites": [
+        "DesignCanvas.tsx:1251",
+        "memoize-by-content.ts:45",
+        "DesignCanvas.tsx:3643",
+        "react-dom-client.production.js:5515",
+        "react.production.js:513"
+      ],
+      "sampledBytes": 2982076
+    },
+    {
+      "sites": [
+        "[runtime]",
+        "code-layer.ts:1504",
+        "code-layer.ts:2952",
+        "code-layer.ts:3042",
+        "code-layer.ts:3471"
+      ],
+      "sampledBytes": 2523972
+    },
+    {
+      "sites": [
+        "document-colors.ts:635",
+        "document-colors.ts:793",
+        "document-colors.ts:1155",
+        "EditPanel.tsx:1776",
+        "react-dom-client.production.js:5515"
+      ],
+      "sampledBytes": 2309004
+    },
+    {
+      "sites": [
+        "code-layer.ts:2047",
+        "code-layer.ts:2952",
+        "code-layer.ts:3042",
+        "code-layer.ts:3471",
+        "use-editor-live-edits-and-presence.ts:568"
+      ],
+      "sampledBytes": 2228900
+    },
+    {
+      "sites": [
+        "[runtime]",
+        "memoize-by-content.ts:45",
+        "DesignCanvas.tsx:3643",
+        "react-dom-client.production.js:5515",
+        "react.production.js:513"
+      ],
+      "sampledBytes": 2222316
+    },
+    {
+      "sites": [
+        "code-layer.ts:4395",
+        "code-layer.ts:4474",
+        "code-layer.ts:4447",
+        "use-editor-layer-models.ts:150",
+        "react-dom-client.production.js:5162"
+      ],
+      "sampledBytes": 2164192
+    },
+    {
+      "sites": [
+        "[runtime]",
+        "code-layer.ts:3480",
+        "code-layer.ts:3884",
+        "source-publication.ts:118",
+        "use-editor-files-and-saving.ts:1134"
+      ],
+      "sampledBytes": 2144760
+    },
+    {
+      "sites": [
+        "[runtime]",
+        "code-layer.ts:4474",
+        "code-layer.ts:4447",
+        "use-editor-layer-models.ts:150",
+        "react-dom-client.production.js:5162"
+      ],
+      "sampledBytes": 2097172
+    },
+    {
+      "sites": [
+        "[runtime]",
+        "code-layer.ts:2500",
+        "code-layer.ts:2500",
+        "code-layer.ts:2952",
+        "code-layer.ts:3042"
+      ],
+      "sampledBytes": 2097172
+    },
+    {
+      "sites": [
+        "code-layer.ts:2262",
+        "code-layer.ts:2952",
+        "code-layer.ts:3042",
+        "code-layer.ts:3471",
+        "use-editor-live-edits-and-presence.ts:568"
+      ],
+      "sampledBytes": 1640016
+    },
+    {
+      "sites": [
+        "code-layer.ts:4911",
+        "code-layer.ts:4903",
+        "document-colors.ts:1034",
+        "document-colors.ts:1054",
+        "document-colors.ts:1015"
+      ],
+      "sampledBytes": 1606332
+    },
+    {
+      "sites": [
+        "code-layer-state.ts:334",
+        "code-layer-state.ts:342",
+        "code-layer-state.ts:334",
+        "code-layer-state.ts:342",
+        "code-layer-state.ts:334"
+      ],
+      "sampledBytes": 1574116
+    },
+    {
+      "sites": [
+        "code-layer.ts:1504",
+        "code-layer.ts:2952",
+        "code-layer.ts:3042",
+        "code-layer.ts:3471",
+        "use-editor-live-edits-and-presence.ts:568"
+      ],
+      "sampledBytes": 1476032
+    },
+    {
+      "sites": [
+        "[runtime]",
+        "canvas-primitive-insert.ts:160",
+        "[runtime]",
+        "canvas-primitive-insert.ts:120",
+        "duplicate-screen.ts:443"
+      ],
+      "sampledBytes": 1410248
+    },
+    {
+      "sites": [
+        "code-layer.ts:3272",
+        "code-layer.ts:3644",
+        "code-layer.ts:3480",
+        "code-layer.ts:3471",
+        "code-layer.ts:11992"
+      ],
+      "sampledBytes": 1330088
+    },
+    {
+      "sites": [
+        "code-layer.ts:3352",
+        "[runtime]",
+        "code-layer.ts:3272",
+        "code-layer.ts:3644",
+        "code-layer.ts:3480"
+      ],
+      "sampledBytes": 1312620
+    },
+    {
+      "sites": [
+        "code-layer-state.ts:342",
+        "code-layer-state.ts:334",
+        "code-layer-state.ts:342",
+        "code-layer-state.ts:334",
+        "code-layer-state.ts:342"
+      ],
+      "sampledBytes": 1246552
+    },
+    {
+      "sites": [
+        "code-layer.ts:2952",
+        "code-layer.ts:3042",
+        "code-layer.ts:3471",
+        "code-layer.ts:3737",
+        "screen-annotation.ts:11"
+      ],
+      "sampledBytes": 1246340
+    },
+    {
+      "sites": [
+        "[runtime]",
+        "code-layer.ts:4911",
+        "code-layer.ts:4903",
+        "document-colors.ts:1034",
+        "document-colors.ts:1054"
+      ],
+      "sampledBytes": 1204364
+    },
+    {
+      "sites": [
+        "code-layer.ts:2952",
+        "code-layer.ts:3042",
+        "code-layer.ts:3471",
+        "use-editor-selection-and-styles.ts:319",
+        "use-editor-selection-and-styles.ts:627"
+      ],
+      "sampledBytes": 1049516
+    },
+    {
+      "sites": [
+        "code-layer.ts:3042",
+        "code-layer.ts:3471",
+        "use-editor-live-edits-and-presence.ts:568",
+        "react-dom-client.production.js:5162",
+        "use-editor-live-edits-and-presence.ts:77"
+      ],
+      "sampledBytes": 1049456
+    },
+    {
+      "sites": [
+        "[runtime]",
+        "code-layer.ts:2134",
+        "code-layer.ts:2952",
+        "code-layer.ts:3352",
+        "[runtime]"
+      ],
+      "sampledBytes": 1048596
+    },
+    {
+      "sites": [
+        "[runtime]",
+        "code-layer.ts:1504",
+        "code-layer.ts:2952",
+        "code-layer.ts:3042",
+        "code-layer.ts:3471"
+      ],
+      "sampledBytes": 1017560
+    },
+    {
+      "sites": [
+        "code-layer.ts:3326",
+        "[runtime]",
+        "code-layer.ts:3272",
+        "code-layer.ts:3644",
+        "code-layer.ts:3480"
+      ],
+      "sampledBytes": 1016320
+    },
+    {
+      "sites": [
+        "code-layer.ts:1481",
+        "code-layer.ts:2952",
+        "code-layer.ts:3042",
+        "code-layer.ts:3471",
+        "use-editor-live-edits-and-presence.ts:568"
+      ],
+      "sampledBytes": 1016224
+    },
+    {
+      "sites": [
+        "code-layer.ts:2134",
+        "code-layer.ts:2952",
+        "code-layer.ts:3042",
+        "code-layer.ts:3471",
+        "code-layer.ts:3737"
+      ],
+      "sampledBytes": 1016200
+    },
+    {
+      "sites": [
+        "[runtime]",
+        "layer-state-scope.ts:44",
+        "use-editor-source-and-sync.ts:1327",
+        "[runtime]",
+        "use-editor-source-and-sync.ts:1324"
+      ],
+      "sampledBytes": 975428
+    },
+    {
+      "sites": [
+        "LayersPanel.tsx:653",
+        "[runtime]",
+        "LayersPanel.tsx:653",
+        "[runtime]",
+        "LayersPanel.tsx:653"
+      ],
+      "sampledBytes": 865224
+    },
+    {
+      "sites": [
+        "code-layer.ts:2500",
+        "code-layer.ts:2500",
+        "code-layer.ts:2500",
+        "code-layer.ts:2952",
+        "code-layer.ts:3042"
+      ],
+      "sampledBytes": 852564
+    },
+    {
+      "sites": [
+        "[runtime]",
+        "code-layer.ts:1938",
+        "code-layer.ts:1919",
+        "code-layer.ts:3042",
+        "code-layer.ts:3471"
+      ],
+      "sampledBytes": 852232
+    },
+    {
+      "sites": [
+        "react-dom-client.production.js:10540",
+        "react-dom-client.production.js:10458",
+        "react-dom-client.production.js:10477",
+        "react-dom-client.production.js:10458",
+        "react-dom-client.production.js:10477"
+      ],
+      "sampledBytes": 787884
+    },
+    {
+      "sites": [
+        "code-layer.ts:2047",
+        "code-layer.ts:2134",
+        "code-layer.ts:2952",
+        "code-layer.ts:3042",
+        "code-layer.ts:3471"
+      ],
+      "sampledBytes": 622780
+    },
+    {
+      "sites": [
+        "[runtime]",
+        "code-layer.ts:3480",
+        "code-layer.ts:3471",
+        "code-layer.ts:11992",
+        "code-layer.ts:12527"
+      ],
+      "sampledBytes": 601100
+    },
+    {
+      "sites": [
+        "[runtime]",
+        "LayersPanel.tsx:653",
+        "[runtime]",
+        "LayersPanel.tsx:653",
+        "[runtime]"
+      ],
+      "sampledBytes": 573540
+    },
+    {
+      "sites": [
+        "[runtime]",
+        "[runtime]",
+        "code-layer.ts:4463",
+        "use-editor-layer-models.ts:75",
+        "DesignEditor.tsx:42"
+      ],
+      "sampledBytes": 573540
+    },
+    {
+      "sites": [
+        "document-colors.ts:635",
+        "document-colors.ts:793",
+        "document-colors.ts:1155",
+        "EditPanel.tsx:1776",
+        "react-dom-client.production.js:5162"
+      ],
+      "sampledBytes": 546572
+    },
+    {
+      "sites": [
+        "code-layer.ts:2500",
+        "code-layer.ts:2500",
+        "code-layer.ts:2500",
+        "code-layer.ts:2500",
+        "code-layer.ts:2952"
+      ],
+      "sampledBytes": 524688
+    },
+    {
+      "sites": [
+        "code-layer.ts:1510",
+        "code-layer.ts:2952",
+        "code-layer.ts:3042",
+        "code-layer.ts:3471",
+        "use-editor-live-edits-and-presence.ts:568"
+      ],
+      "sampledBytes": 491736
+    },
+    {
+      "sites": [
+        "code-layer.ts:2047",
+        "code-layer.ts:2952",
+        "code-layer.ts:3042",
+        "code-layer.ts:3471",
+        "code-layer.ts:3737"
+      ],
+      "sampledBytes": 491680
+    },
+    {
+      "sites": [
+        "code-layer.ts:3042",
+        "code-layer.ts:3471",
+        "use-editor-live-edits-and-presence.ts:568",
+        "react-dom-client.production.js:5162",
+        "react.production.js:513"
+      ],
+      "sampledBytes": 466444
+    },
+    {
+      "sites": [
+        "[runtime]",
+        "[runtime]"
+      ],
+      "sampledBytes": 462048
+    },
+    {
+      "sites": [
+        "[runtime]",
+        "code-layer.ts:3042",
+        "code-layer.ts:3471",
+        "use-editor-live-edits-and-presence.ts:568",
+        "react-dom-client.production.js:5162"
+      ],
+      "sampledBytes": 458832
+    },
+    {
+      "sites": [
+        "code-layer.ts:3029",
+        "code-layer.ts:3352",
+        "[runtime]",
+        "code-layer.ts:3272",
+        "code-layer.ts:3644"
+      ],
+      "sampledBytes": 426272
+    },
+    {
+      "sites": [
+        "code-layer.ts:2500",
+        "code-layer.ts:2500",
+        "code-layer.ts:2952",
+        "code-layer.ts:3042",
+        "code-layer.ts:3503"
+      ],
+      "sampledBytes": 426224
+    },
+    {
+      "sites": [
+        "use-action.js:491",
+        "[runtime]",
+        "[runtime]"
+      ],
+      "sampledBytes": 406124
+    },
+    {
+      "sites": [
+        "code-layer.ts:1504",
+        "code-layer.ts:2952",
+        "code-layer.ts:3042",
+        "code-layer.ts:3471",
+        "code-layer.ts:3737"
+      ],
+      "sampledBytes": 393560
+    },
+    {
+      "sites": [
+        "code-layer.ts:2500",
+        "code-layer.ts:2500",
+        "code-layer.ts:2500",
+        "code-layer.ts:2500",
+        "code-layer.ts:2500"
+      ],
+      "sampledBytes": 393500
+    },
+    {
+      "sites": [
+        "react-dom-client.production.js:9129",
+        "react-dom-client.production.js:9129",
+        "react-dom-client.production.js:10540",
+        "react-dom-client.production.js:10458",
+        "react-dom-client.production.js:10477"
+      ],
+      "sampledBytes": 361216
+    },
+    {
+      "sites": [
+        "code-layer.ts:2047",
+        "code-layer.ts:2952",
+        "code-layer.ts:3042",
+        "code-layer.ts:3471",
+        "use-editor-selection-and-styles.ts:319"
+      ],
+      "sampledBytes": 360560
+    },
+    {
+      "sites": [
+        "LayersPanel.tsx:653",
+        "LayersPanel.tsx:653",
+        "LayersPanel.tsx:653",
+        "LayersPanel.tsx:653",
+        "LayersPanel.tsx:653"
+      ],
+      "sampledBytes": 349728
+    },
+    {
+      "sites": [
+        "code-layer.ts:2262",
+        "code-layer.ts:2952",
+        "code-layer.ts:3042",
+        "code-layer.ts:3471",
+        "code-layer.ts:3737"
+      ],
+      "sampledBytes": 328008
+    },
+    {
+      "sites": [
+        "code-layer-state.ts:334",
+        "code-layer-state.ts:342",
+        "code-layer-state.ts:334",
+        "code-layer-state.ts:318",
+        "use-editor-layer-models.ts:689"
+      ],
+      "sampledBytes": 327992
+    },
+    {
+      "sites": [
+        "code-layer.ts:3042",
+        "code-layer.ts:3471",
+        "code-layer.ts:3737",
+        "screen-annotation.ts:11",
+        "screen-annotation.ts:28"
+      ],
+      "sampledBytes": 327952
+    },
+    {
+      "sites": [
+        "code-layer.ts:1504",
+        "code-layer.ts:2952",
+        "code-layer.ts:3042",
+        "code-layer.ts:3471",
+        "use-editor-selection-and-styles.ts:319"
+      ],
+      "sampledBytes": 327944
+    },
+    {
+      "sites": [
+        "code-layer.ts:2500",
+        "code-layer.ts:2952",
+        "code-layer.ts:3042",
+        "code-layer.ts:3503",
+        "code-layer.ts:3471"
+      ],
+      "sampledBytes": 327868
+    },
+    {
+      "sites": [
+        "code-layer.ts:1494",
+        "code-layer.ts:2952",
+        "code-layer.ts:3042",
+        "code-layer.ts:3471",
+        "use-editor-live-edits-and-presence.ts:568"
+      ],
+      "sampledBytes": 327824
+    },
+    {
+      "sites": [
+        "code-layer.ts:3042",
+        "code-layer.ts:3471",
+        "use-editor-selection-and-styles.ts:319",
+        "use-editor-selection-and-styles.ts:627",
+        "use-editor-screen-rendering.tsx:1076"
+      ],
+      "sampledBytes": 295052
+    },
+    {
+      "sites": [
+        "code-layer.ts:2262",
+        "code-layer.ts:2952",
+        "code-layer.ts:3042",
+        "code-layer.ts:3471",
+        "use-editor-selection-and-styles.ts:319"
+      ],
+      "sampledBytes": 229588
+    },
+    {
+      "sites": [
+        "code-layer.ts:1481",
+        "code-layer.ts:2952",
+        "code-layer.ts:3042",
+        "code-layer.ts:3471",
+        "code-layer.ts:3737"
+      ],
+      "sampledBytes": 229488
+    },
+    {
+      "sites": [
+        "[runtime]",
+        "code-layer.ts:3042",
+        "code-layer.ts:3503",
+        "code-layer.ts:3471",
+        "use-editor-live-edits-and-presence.ts:568"
+      ],
+      "sampledBytes": 229464
+    },
+    {
+      "sites": [
+        "document-colors.ts:751",
+        "[runtime]",
+        "document-colors.ts:687",
+        "document-colors.ts:793",
+        "document-colors.ts:1155"
+      ],
+      "sampledBytes": 229464
+    },
+    {
+      "sites": [
+        "[runtime]",
+        "html-document.js:29",
+        "html-document.js:68",
+        "MultiScreenCanvas.tsx:15006",
+        "react-dom-client.production.js:5162"
+      ],
+      "sampledBytes": 229448
+    },
+    {
+      "sites": [
+        "[runtime]",
+        "code-layer.ts:3352",
+        "[runtime]",
+        "code-layer.ts:3272",
+        "code-layer.ts:3644"
+      ],
+      "sampledBytes": 229416
+    },
+    {
+      "sites": [
+        "index.js:898",
+        "index.js:717",
+        "webmcp.js:1121",
+        "[runtime]",
+        "webmcp.js:981"
+      ],
+      "sampledBytes": 201840
+    },
+    {
+      "sites": [
+        "schema.js:265",
+        "index.js:898",
+        "index.js:717",
+        "webmcp.js:1121",
+        "[runtime]"
+      ],
+      "sampledBytes": 198584
+    },
+    {
+      "sites": [
+        "code-layer-state.ts:342",
+        "code-layer-state.ts:334",
+        "code-layer-state.ts:342",
+        "code-layer-state.ts:334",
+        "code-layer-state.ts:318"
+      ],
+      "sampledBytes": 196776
+    },
+    {
+      "sites": [
+        "[runtime]",
+        "code-layer.ts:2500",
+        "code-layer.ts:2500",
+        "code-layer.ts:2500",
+        "code-layer.ts:2500"
+      ],
+      "sampledBytes": 196704
+    },
+    {
+      "sites": [
+        "[runtime]",
+        "code-layer.ts:3272",
+        "code-layer.ts:3644",
+        "code-layer.ts:3480",
+        "code-layer.ts:3471"
+      ],
+      "sampledBytes": 196704
+    },
+    {
+      "sites": [
+        "code-layer.ts:1494",
+        "code-layer.ts:2952",
+        "code-layer.ts:3042",
+        "code-layer.ts:3471",
+        "code-layer.ts:3737"
+      ],
+      "sampledBytes": 196700
+    },
+    {
+      "sites": [
+        "code-layer-state.ts:342",
+        "code-layer-state.ts:334",
+        "code-layer-state.ts:318",
+        "use-editor-layer-models.ts:689",
+        "[runtime]"
+      ],
+      "sampledBytes": 164016
+    },
+    {
+      "sites": [
+        "code-layer.ts:2500",
+        "code-layer.ts:2500",
+        "code-layer.ts:2952",
+        "code-layer.ts:3042",
+        "code-layer.ts:3471"
+      ],
+      "sampledBytes": 131184
+    },
+    {
+      "sites": [
+        "react-dom-client.production.js:6489",
+        "react-dom-client.production.js:7392",
+        "react-dom-client.production.js:11300",
+        "react-dom-client.production.js:11184",
+        "react-dom-client.production.js:10681"
+      ],
+      "sampledBytes": 131140
+    },
+    {
+      "sites": [
+        "code-layer.ts:1494",
+        "code-layer.ts:2952",
+        "code-layer.ts:3042",
+        "code-layer.ts:3471",
+        "use-editor-selection-and-styles.ts:319"
+      ],
+      "sampledBytes": 131124
+    },
+    {
+      "sites": [
+        "code-layer.ts:2192",
+        "code-layer.ts:3042",
+        "code-layer.ts:3503",
+        "code-layer.ts:3471",
+        "use-editor-live-edits-and-presence.ts:568"
+      ],
+      "sampledBytes": 120468
+    },
+    {
+      "sites": [
+        "[runtime]",
+        "LayersPanel.tsx:653",
+        "LayersPanel.tsx:653",
+        "LayersPanel.tsx:653",
+        "LayersPanel.tsx:653"
+      ],
+      "sampledBytes": 114708
+    },
+    {
+      "sites": [
+        "[runtime]",
+        "[runtime]",
+        "source-publication.ts:159",
+        "apply-local-content-update.ts:106",
+        "use-editor-content-and-components.ts:603"
+      ],
+      "sampledBytes": 114708
+    },
+    {
+      "sites": [
+        "[runtime]",
+        "code-layer.ts:3042",
+        "code-layer.ts:3471",
+        "use-editor-selection-and-styles.ts:319",
+        "use-editor-selection-and-styles.ts:627"
+      ],
+      "sampledBytes": 114708
+    },
+    {
+      "sites": [
+        "[runtime]",
+        "code-layer.ts:3042",
+        "code-layer.ts:3471",
+        "code-layer.ts:3737",
+        "screen-annotation.ts:11"
+      ],
+      "sampledBytes": 114708
+    },
+    {
+      "sites": [
+        "[runtime]",
+        "react-dom-client.production.js:3622",
+        "react-dom-client.production.js:3793",
+        "react-dom-client.production.js:3961",
+        "react-dom-client.production.js:6489"
+      ],
+      "sampledBytes": 106580
+    },
+    {
+      "sites": [
+        "react-dom-client.production.js:10109",
+        "react-dom-client.production.js:10109",
+        "react-dom-client.production.js:10109",
+        "react-dom-client.production.js:10109",
+        "react-dom-client.production.js:10109"
+      ],
+      "sampledBytes": 103468
+    },
+    {
+      "sites": [
+        "[runtime]",
+        "i18next.js:875",
+        "i18next.js:820",
+        "i18next.js:813",
+        "i18next.js:802"
+      ],
+      "sampledBytes": 98344
+    },
+    {
+      "sites": [
+        "code-layer.ts:1510",
+        "code-layer.ts:2952",
+        "code-layer.ts:3042",
+        "code-layer.ts:3471",
+        "use-editor-selection-and-styles.ts:319"
+      ],
+      "sampledBytes": 98336
+    },
+    {
+      "sites": [
+        "code-layer.ts:1510",
+        "code-layer.ts:2952",
+        "code-layer.ts:3042",
+        "code-layer.ts:3471",
+        "code-layer.ts:3737"
+      ],
+      "sampledBytes": 98336
+    },
+    {
+      "sites": [
+        "[runtime]",
+        "preview-source-provenance.ts:39",
+        "preview-source-provenance.ts:78",
+        "memoize-by-content.ts:45",
+        "DesignCanvas.tsx:2600"
+      ],
+      "sampledBytes": 74936
+    },
+    {
+      "sites": [
+        "react-dom-client.production.js:11405",
+        "react-dom-client.production.js:11120",
+        "react-dom-client.production.js:10681",
+        "react-dom-client.production.js:11918",
+        "react-dom-client.production.js:11966"
+      ],
+      "sampledBytes": 66600
+    },
+    {
+      "sites": [
+        "[runtime]",
+        "board-surface-html.ts:340",
+        "board-surface-html.ts:462",
+        "MultiScreenCanvas.tsx:1334",
+        "react-dom-client.production.js:5162"
+      ],
+      "sampledBytes": 66432
+    }
+  ]
+}

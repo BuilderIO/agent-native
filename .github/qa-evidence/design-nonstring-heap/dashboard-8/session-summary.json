@@ -1,0 +1,61 @@
+{
+  "completedRounds": 8,
+  "failedSteps": 0,
+  "browserVersion": "153.0.8010.12",
+  "postGc": [
+    {
+      "editorHeapMB": 140.55748,
+      "totalHeapMB": 154.9759,
+      "editorDocuments": 6,
+      "totalDocuments": 14
+    },
+    {
+      "editorHeapMB": 491.727132,
+      "totalHeapMB": 517.887224,
+      "editorDocuments": 9,
+      "totalDocuments": 25
+    },
+    {
+      "editorHeapMB": 489.768464,
+      "totalHeapMB": 534.35638,
+      "editorDocuments": 7,
+      "totalDocuments": 34
+    },
+    {
+      "editorHeapMB": 547.396932,
+      "totalHeapMB": 583.75204,
+      "editorDocuments": 7,
+      "totalDocuments": 28
+    },
+    {
+      "editorHeapMB": 588.565436,
+      "totalHeapMB": 627.1276439999999,
+      "editorDocuments": 7,
+      "totalDocuments": 29
+    },
+    {
+      "editorHeapMB": 637.892424,
+      "totalHeapMB": 668.298348,
+      "editorDocuments": 7,
+      "totalDocuments": 25
+    },
+    {
+      "editorHeapMB": 612.936596,
+      "totalHeapMB": 656.278584,
+      "editorDocuments": 7,
+      "totalDocuments": 33
+    },
+    {
+      "editorHeapMB": 661.911592,
+      "totalHeapMB": 705.685684,
+      "editorDocuments": 7,
+      "totalDocuments": 33
+    },
+    {
+      "editorHeapMB": 717.080256,
+      "totalHeapMB": 751.93412,
+      "editorDocuments": 7,
+      "totalDocuments": 28
+    }
+  ]
+}

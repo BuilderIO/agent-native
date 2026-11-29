@@ -1,0 +1,13 @@
+{"phase":"initial-dashboard","screens":0,"previews":0,"editorHeapMB":32.168592,"totalHeapMB":34.287924,"editorDocuments":1,"totalDocuments":2}
+{"phase":"edited-board","screens":48,"previews":9,"editorHeapMB":140.07164,"totalHeapMB":154.799504,"editorDocuments":6,"totalDocuments":14}
+{"phase":"dashboard-after-unmount","screens":0,"previews":0,"editorHeapMB":116.119252,"totalHeapMB":118.400424,"editorDocuments":6,"totalDocuments":7}
+{"phase":"dashboard-one-minute","screens":0,"previews":0,"editorHeapMB":116.283884,"totalHeapMB":118.566508,"editorDocuments":6,"totalDocuments":7}
+{"phase":"dashboard-six-minutes","screens":0,"previews":0,"editorHeapMB":114.630792,"totalHeapMB":116.913416,"editorDocuments":6,"totalDocuments":7}
+{"phase":"workload-finished","rounds":0,"failures":0}
+{"phase":"stop-sampling"}
+{"phase":"sampling-finished","mappedScripts":71}
+{"phase":"snapshot-start"}
+{"phase":"snapshot-stream","chunks":1,"bytes":1048576}
+{"phase":"snapshot-stream","chunks":129,"bytes":135266097}
+{"phase":"snapshot-finished","chunks":245,"bytes":256862344}
+{"phase":"reopened-board","screens":48,"previews":9,"editorHeapMB":149.151744,"totalHeapMB":163.69050000000001,"editorDocuments":7,"totalDocuments":15}

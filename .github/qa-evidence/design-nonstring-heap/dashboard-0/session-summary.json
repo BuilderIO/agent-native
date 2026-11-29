@@ -1,0 +1,13 @@
+{
+  "completedRounds": 0,
+  "failedSteps": 0,
+  "browserVersion": "153.0.8010.12",
+  "postGc": [
+    {
+      "editorHeapMB": 140.054868,
+      "totalHeapMB": 154.782372,
+      "editorDocuments": 6,
+      "totalDocuments": 14
+    }
+  ]
+}
