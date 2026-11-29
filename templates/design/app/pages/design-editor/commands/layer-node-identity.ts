@@ -67,7 +67,15 @@ export function prepareLayerNodeIdentities(args: {
     ) {
       continue;
     }
-    const identity = ensureCodeLayerNodeIdInHtml(content, node.id, {
+    // Earlier iterations only stamped attributes, so the verified source path still addresses this node.
+    const currentNode =
+      content === args.content
+        ? node
+        : buildCodeLayerProjection(content, { source }).nodes.find(
+            (candidate) => candidate.path === node.path,
+          );
+    if (!currentNode) continue;
+    const identity = ensureCodeLayerNodeIdInHtml(content, currentNode.id, {
       source,
       selector: node.path,
     });
