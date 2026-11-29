@@ -567,10 +567,10 @@ export async function writeInlineSourceFile(
 }
 
 async function writeInlineSourceFileContent(
-  args: {
+  req: {
     designId: string;
     file: SourceWorkspaceFile;
-    content: string;
+    content: string | ((liveContent: string) => string);
     expectedVersionHash?: string;
     expectedWorkingCopyHash?: string;
     identityOnly?: boolean;
@@ -587,9 +587,9 @@ async function writeInlineSourceFileContent(
   changed: boolean;
   updatedAt: string;
 }> {
-  return withPreparedSourceFileMutation(args.file.id, "agent", async (lease) =>
-    withDesignSourceMutationTransaction(args.designId, async (tx) => {
-      const access = await assertAccess("design", args.designId, "editor");
+  return withPreparedSourceFileMutation(req.file.id, "agent", async (lease) =>
+    withDesignSourceMutationTransaction(req.designId, async (tx) => {
+      const access = await assertAccess("design", req.designId, "editor");
       const [currentFile] = await tx
         .select({
           id: schema.designFiles.id,
@@ -605,14 +605,14 @@ async function writeInlineSourceFileContent(
             schema.designFiles.contentOperationResultHash,
         })
         .from(schema.designFiles)
-        .where(eq(schema.designFiles.id, args.file.id))
+        .where(eq(schema.designFiles.id, req.file.id))
         .limit(1);
-      if (!currentFile || currentFile.designId !== args.designId) {
+      if (!currentFile || currentFile.designId !== req.designId) {
         throw new Error("Source file not found.");
       }
       let hasCollaborationState = false;
       try {
-        hasCollaborationState = await hasCollabState(args.file.id);
+        hasCollaborationState = await hasCollabState(req.file.id);
       } catch {
         throw sourceVersionUnverifiable();
       }
@@ -626,6 +626,13 @@ async function writeInlineSourceFileContent(
       const current = {
         content: liveContent,
         versionHash: sourceContentHash(liveContent),
+      };
+      const args = {
+        ...req,
+        content:
+          typeof req.content === "function"
+            ? req.content(current.content)
+            : req.content,
       };
       let storedFrameType:
         | { value: ReturnType<typeof storedScreenFrameType> }

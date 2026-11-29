@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, fail } from "@agent-native/core/action";
 import { z } from "zod";
 
 import {
@@ -6,6 +6,7 @@ import {
   readLiveSourceFile,
   resolveSourceWorkspace,
 } from "../server/source-workspace.js";
+import { readStructuredNode } from "../shared/structured-source.js";
 
 export default defineAction({
   description:
@@ -13,6 +14,14 @@ export default defineAction({
     "design_files content with a version hash for safe follow-up writes.",
   schema: z
     .object({
+      nodeId: z
+        .string()
+        .min(1)
+        .optional()
+        .describe(
+          "Return this persistent HTML node and its descendants instead of the complete file.",
+        ),
+      depth: z.coerce.number().int().min(0).max(8).default(0),
       designId: z.string().describe("Design project ID"),
       path: z
         .string()
@@ -27,10 +36,15 @@ export default defineAction({
   readOnly: true,
   requiresAuth: false,
   http: { method: "GET" },
-  run: async ({ designId, path, fileId }) => {
+  run: async ({ designId, path, fileId, nodeId, depth }) => {
     const workspace = await resolveSourceWorkspace(designId, {
       includeContent: true,
     });
+    if (nodeId && workspace.boardFileId === fileId && fileId)
+      fail("Board source has no HTML nodes.", {
+        errorCode: "structured_source_type",
+        statusCode: 400,
+      });
     if (fileId && workspace.boardFileId && fileId === workspace.boardFileId) {
       return {
         designId,
@@ -54,6 +68,20 @@ export default defineAction({
     }
     const file = findSourceWorkspaceFile(workspace.files, { fileId, path });
     const live = await readLiveSourceFile(file);
+    if (nodeId) {
+      if (workspace.sourceType !== "inline" || file.fileType !== "html")
+        fail("Node reads require an inline HTML file.", {
+          errorCode: "structured_source_type",
+          statusCode: 400,
+        });
+      return {
+        designId,
+        fileId: file.id,
+        path: file.filename,
+        versionHash: live.versionHash,
+        node: readStructuredNode(live.content, nodeId, depth),
+      };
+    }
     return {
       designId,
       path: file.filename,
