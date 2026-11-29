@@ -132,7 +132,7 @@ jobs:
           case "$WORKLOAD" in
             vector) cases=(circles path tiger) ;;
             media) cases=(images novel) ;;
-            empty|circles|path|tiger|images|novel|small-text) cases=("$WORKLOAD") ;;
+            empty|circles|path|tiger|images|novel|small-text|paste-novel|paste-small) cases=("$WORKLOAD") ;;
             *) exit 2 ;;
           esac
           [[ "$REPEATS" =~ ^[1-3]$ ]] || exit 2
@@ -141,8 +141,10 @@ jobs:
             for repeat in $(seq 1 "$REPEATS"); do
               if ! timeout -k 20s 20m pnpm exec tsx scripts/workload-footprint.ts "$kind" "$RUNNER_TEMP/runtime-budget/$kind-$repeat.ndjson"; then
                 status=1
-                if [[ "$kind" = novel ]]; then
-                  timeout -k 20s 10m pnpm exec tsx scripts/workload-footprint.ts small-text "$RUNNER_TEMP/runtime-budget/small-text-$repeat.ndjson" || true
+                if [[ "$kind" = novel || "$kind" = paste-novel ]]; then
+                  fallback=small-text
+                  [[ "$kind" != paste-novel ]] || fallback=paste-small
+                  timeout -k 20s 10m pnpm exec tsx scripts/workload-footprint.ts "$fallback" "$RUNNER_TEMP/runtime-budget/$fallback-$repeat.ndjson" || true
                 fi
                 break
               fi

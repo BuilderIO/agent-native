@@ -11,6 +11,7 @@ import {
   novel,
   tiger,
 } from "./workload-fixtures.ts";
+import { pasteWorkout } from "./workload-text-paste.ts";
 
 const [workload, destination] = process.argv.slice(2);
 const base = process.env.APP_URL;
@@ -25,6 +26,8 @@ if (
     "images",
     "novel",
     "small-text",
+    "paste-novel",
+    "paste-small",
   ].includes(workload)
 )
   throw Error(
@@ -40,9 +43,13 @@ const illustration =
         .replace("<svg ", "<svg data-benchmark-shapes ")
         .replace("<path ", "<path " + sample + " ")
     : "";
-const rawText = ["novel", "small-text"].includes(workload) ? await novel() : "";
+const rawText = ["novel", "small-text", "paste-novel", "paste-small"].includes(
+  workload,
+)
+  ? await novel()
+  : "";
 const text = (
-  workload === "small-text"
+  ["small-text", "paste-small"].includes(workload)
     ? Buffer.from(rawText).subarray(0, 200000).toString("utf8")
     : rawText
 )
@@ -273,14 +280,12 @@ async function measure(stage: string) {
     await session.detach();
   }
   const visibility = await Promise.all(
-    ctx
-      .pages()
-      .map((p) =>
-        p.evaluate(() => ({
-          state: document.visibilityState,
-          discarded: document.wasDiscarded === true,
-        })),
-      ),
+    ctx.pages().map((p) =>
+      p.evaluate(() => ({
+        state: document.visibilityState,
+        discarded: document.wasDiscarded === true,
+      })),
+    ),
   );
   emit("measurement", {
     stage,
@@ -544,7 +549,28 @@ try {
   const home = await ctx.newPage();
   await home.goto(base + "/home", { waitUntil: "networkidle" });
   await measure("zero");
-  if (rawText || workload === "images") {
+  if (workload.startsWith("paste-")) {
+    const id = await create();
+    pages.push(home);
+    await open(home, id);
+    await measure("native-boxes-0");
+    const url = new URL("/_agent-native/actions/read-source-file", base);
+    url.searchParams.set("designId", id);
+    url.searchParams.set("fileId", fileIds[0]);
+    await pasteWorkout(
+      home,
+      text,
+      async () => {
+        const res = await fetch(url, { signal: AbortSignal.timeout(20000) });
+        if (!res.ok) throw Error("Source read " + res.status);
+        const body = await res.json();
+        assert.equal(typeof body.content, "string");
+        return body.content;
+      },
+      measure,
+      emit,
+    );
+  } else if (rawText || workload === "images") {
     const id = await create();
     pages.push(home);
     await open(home, id);
@@ -613,7 +639,7 @@ try {
   } catch (error) {
     emit("camera-failed", { error: String(error).slice(0, 450) });
   }
-  if (workload !== "empty") {
+  if (workload !== "empty" && !workload.startsWith("paste-")) {
     try {
       await nativeEdit(home);
     } catch (error) {
