@@ -1,0 +1,1101 @@
+{
+  "baseline": {
+    "productionSource": "9c5a6730a18fb05847a032fd13aa79b0092a5379",
+    "qaSource": "a7454cb47e",
+    "run": 46218778166,
+    "browser": {
+      "channel": "chromium",
+      "version": "153.0.8010.12",
+      "headless": false
+    },
+    "trials": [
+      {
+        "trial": 1,
+        "p95Ms": 16.8,
+        "worstMs": 116.6,
+        "estimatedMissedRefreshes": 12,
+        "estimatedRefreshes": 657,
+        "panDistancePx": 12000,
+        "returnErrorPx": 0,
+        "visibleLoaded": [
+          [
+            4,
+            4
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "hoverEvents": [
+          {
+            "at": 12588.5,
+            "clear": true,
+            "fields": 0,
+            "steps": [
+              [
+                "message\u2192callback",
+                0.2
+              ],
+              [
+                "camera idle",
+                0.1
+              ],
+              [
+                "entry\u2192source lookup",
+                0
+              ],
+              [
+                "get unprojected source",
+                0
+              ],
+              [
+                "source content",
+                0
+              ],
+              [
+                "active projection",
+                0
+              ],
+              [
+                "get projection return",
+                0
+              ],
+              [
+                "canonicalize payload",
+                0
+              ],
+              [
+                "enqueue element",
+                0
+              ],
+              [
+                "enqueue screen",
+                0.1
+              ],
+              [
+                "callback\u2192return",
+                0
+              ]
+            ],
+            "totalMs": 0.4
+          },
+          {
+            "at": 12590.599999999977,
+            "clear": true,
+            "fields": 0,
+            "steps": [
+              [
+                "message\u2192callback",
+                0
+              ],
+              [
+                "camera idle",
+                0
+              ],
+              [
+                "entry\u2192source lookup",
+                0
+              ],
+              [
+                "get unprojected source",
+                0
+              ],
+              [
+                "source content",
+                0
+              ],
+              [
+                "source descriptor",
+                0.1
+              ],
+              [
+                "prepared projection",
+                0
+              ],
+              [
+                "build projection",
+                128.1
+              ],
+              [
+                "get projection return",
+                0
+              ],
+              [
+                "canonicalize payload",
+                0
+              ],
+              [
+                "enqueue element",
+                0
+              ],
+              [
+                "enqueue screen",
+                0
+              ],
+              [
+                "callback\u2192return",
+                0
+              ]
+            ],
+            "totalMs": 128.2
+          },
+          {
+            "at": 12720.200000000012,
+            "clear": true,
+            "fields": 0,
+            "steps": [
+              [
+                "message\u2192callback",
+                0
+              ],
+              [
+                "camera idle",
+                0
+              ],
+              [
+                "entry\u2192source lookup",
+                0
+              ],
+              [
+                "get unprojected source",
+                0
+              ],
+              [
+                "source content",
+                0
+              ],
+              [
+                "source descriptor",
+                0
+              ],
+              [
+                "prepared projection",
+                0.1
+              ],
+              [
+                "build projection",
+                55.7
+              ],
+              [
+                "get projection return",
+                0
+              ],
+              [
+                "canonicalize payload",
+                0
+              ],
+              [
+                "enqueue element",
+                0
+              ],
+              [
+                "enqueue screen",
+                0
+              ],
+              [
+                "callback\u2192return",
+                0
+              ]
+            ],
+            "totalMs": 55.8
+          }
+        ],
+        "labeledDispatchesAbove3ms": [
+          {
+            "durationMs": 129.78,
+            "type": [
+              "element-hover"
+            ],
+            "thread": "CrRendererMain",
+            "overlap": [
+              {
+                "gap": "dense-gap-12704300-116600",
+                "overlapMs": 114.94
+              }
+            ]
+          },
+          {
+            "durationMs": 56.52,
+            "type": [
+              "element-hover"
+            ],
+            "thread": "CrRendererMain",
+            "overlap": []
+          }
+        ]
+      },
+      {
+        "trial": 2,
+        "p95Ms": 16.8,
+        "worstMs": 83.3,
+        "estimatedMissedRefreshes": 10,
+        "estimatedRefreshes": 656,
+        "panDistancePx": 12000,
+        "returnErrorPx": 0,
+        "visibleLoaded": [
+          [
+            4,
+            4
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "hoverEvents": [
+          {
+            "at": 11357.299999999988,
+            "clear": true,
+            "fields": 0,
+            "steps": [
+              [
+                "message\u2192callback",
+                0.1
+              ],
+              [
+                "camera idle",
+                0.2
+              ],
+              [
+                "entry\u2192source lookup",
+                0
+              ],
+              [
+                "get unprojected source",
+                0
+              ],
+              [
+                "source content",
+                0
+              ],
+              [
+                "active projection",
+                0
+              ],
+              [
+                "get projection return",
+                0
+              ],
+              [
+                "canonicalize payload",
+                0
+              ],
+              [
+                "enqueue element",
+                0
+              ],
+              [
+                "enqueue screen",
+                0
+              ],
+              [
+                "callback\u2192return",
+                0
+              ]
+            ],
+            "totalMs": 0.3
+          },
+          {
+            "at": 11358.799999999988,
+            "clear": true,
+            "fields": 0,
+            "steps": [
+              [
+                "message\u2192callback",
+                0
+              ],
+              [
+                "camera idle",
+                0
+              ],
+              [
+                "entry\u2192source lookup",
+                0
+              ],
+              [
+                "get unprojected source",
+                0.1
+              ],
+              [
+                "source content",
+                0
+              ],
+              [
+                "source descriptor",
+                0
+              ],
+              [
+                "prepared projection",
+                0
+              ],
+              [
+                "build projection",
+                97
+              ],
+              [
+                "get projection return",
+                0
+              ],
+              [
+                "canonicalize payload",
+                0
+              ],
+              [
+                "enqueue element",
+                0
+              ],
+              [
+                "enqueue screen",
+                0
+              ],
+              [
+                "callback\u2192return",
+                0
+              ]
+            ],
+            "totalMs": 97.1
+          },
+          {
+            "at": 11457.700000000012,
+            "clear": true,
+            "fields": 0,
+            "steps": [
+              [
+                "message\u2192callback",
+                0
+              ],
+              [
+                "camera idle",
+                0
+              ],
+              [
+                "entry\u2192source lookup",
+                0
+              ],
+              [
+                "get unprojected source",
+                0
+              ],
+              [
+                "source content",
+                0
+              ],
+              [
+                "source descriptor",
+                0.1
+              ],
+              [
+                "prepared projection",
+                0
+              ],
+              [
+                "build projection",
+                43.3
+              ],
+              [
+                "get projection return",
+                0
+              ],
+              [
+                "canonicalize payload",
+                0
+              ],
+              [
+                "enqueue element",
+                0
+              ],
+              [
+                "enqueue screen",
+                0
+              ],
+              [
+                "callback\u2192return",
+                0
+              ]
+            ],
+            "totalMs": 43.4
+          }
+        ],
+        "labeledDispatchesAbove3ms": [
+          {
+            "durationMs": 98.17,
+            "type": [
+              "element-hover"
+            ],
+            "thread": "CrRendererMain",
+            "overlap": [
+              {
+                "gap": "dense-gap-11443000-83300",
+                "overlapMs": 83.3
+              }
+            ]
+          },
+          {
+            "durationMs": 44.08,
+            "type": [
+              "element-hover"
+            ],
+            "thread": "CrRendererMain",
+            "overlap": []
+          },
+          {
+            "durationMs": 3.34,
+            "type": [
+              "element-hover"
+            ],
+            "thread": "CrRendererMain",
+            "overlap": []
+          }
+        ]
+      },
+      {
+        "trial": 3,
+        "p95Ms": 16.7,
+        "worstMs": 133.3,
+        "estimatedMissedRefreshes": 10,
+        "estimatedRefreshes": 654,
+        "panDistancePx": 12000,
+        "returnErrorPx": 0,
+        "visibleLoaded": [
+          [
+            4,
+            4
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "hoverEvents": [
+          {
+            "at": 11392.799999999988,
+            "clear": true,
+            "fields": 0,
+            "steps": [
+              [
+                "message\u2192callback",
+                0
+              ],
+              [
+                "camera idle",
+                0.2
+              ],
+              [
+                "entry\u2192source lookup",
+                0
+              ],
+              [
+                "get unprojected source",
+                0
+              ],
+              [
+                "source content",
+                0
+              ],
+              [
+                "active projection",
+                0
+              ],
+              [
+                "get projection return",
+                0
+              ],
+              [
+                "canonicalize payload",
+                0
+              ],
+              [
+                "enqueue element",
+                0
+              ],
+              [
+                "enqueue screen",
+                0
+              ],
+              [
+                "callback\u2192return",
+                0.1
+              ]
+            ],
+            "totalMs": 0.3
+          },
+          {
+            "at": 11394,
+            "clear": true,
+            "fields": 0,
+            "steps": [
+              [
+                "message\u2192callback",
+                0
+              ],
+              [
+                "camera idle",
+                0
+              ],
+              [
+                "entry\u2192source lookup",
+                0
+              ],
+              [
+                "get unprojected source",
+                0
+              ],
+              [
+                "source content",
+                0
+              ],
+              [
+                "source descriptor",
+                0
+              ],
+              [
+                "prepared projection",
+                0
+              ],
+              [
+                "build projection",
+                91.8
+              ],
+              [
+                "get projection return",
+                0
+              ],
+              [
+                "canonicalize payload",
+                0
+              ],
+              [
+                "enqueue element",
+                0
+              ],
+              [
+                "enqueue screen",
+                0
+              ],
+              [
+                "callback\u2192return",
+                0
+              ]
+            ],
+            "totalMs": 91.8
+          },
+          {
+            "at": 11486.5,
+            "clear": true,
+            "fields": 0,
+            "steps": [
+              [
+                "message\u2192callback",
+                0
+              ],
+              [
+                "camera idle",
+                0
+              ],
+              [
+                "entry\u2192source lookup",
+                0
+              ],
+              [
+                "get unprojected source",
+                0
+              ],
+              [
+                "source content",
+                0
+              ],
+              [
+                "source descriptor",
+                0
+              ],
+              [
+                "prepared projection",
+                0
+              ],
+              [
+                "build projection",
+                58.2
+              ],
+              [
+                "get projection return",
+                0
+              ],
+              [
+                "canonicalize payload",
+                0
+              ],
+              [
+                "enqueue element",
+                0
+              ],
+              [
+                "enqueue screen",
+                0
+              ],
+              [
+                "callback\u2192return",
+                0
+              ]
+            ],
+            "totalMs": 58.2
+          }
+        ],
+        "labeledDispatchesAbove3ms": [
+          {
+            "durationMs": 92.6,
+            "type": [
+              "element-hover"
+            ],
+            "thread": "CrRendererMain",
+            "overlap": [
+              {
+                "gap": "dense-gap-11532100-133300",
+                "overlapMs": 87.22
+              }
+            ]
+          },
+          {
+            "durationMs": 58.86,
+            "type": [
+              "element-hover"
+            ],
+            "thread": "CrRendererMain",
+            "overlap": [
+              {
+                "gap": "dense-gap-11532100-133300",
+                "overlapMs": 46.03
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "candidate": {
+    "productionSource": "8a3024126ad5d20e310682be4252e7ebba531536",
+    "qaSource": "c2cae813e8",
+    "run": 46219163238,
+    "browser": {
+      "channel": "chromium",
+      "version": "153.0.8010.12",
+      "headless": false
+    },
+    "trials": [
+      {
+        "trial": 1,
+        "p95Ms": 16.8,
+        "worstMs": 50,
+        "estimatedMissedRefreshes": 4,
+        "estimatedRefreshes": 654,
+        "panDistancePx": 12000,
+        "returnErrorPx": 0,
+        "visibleLoaded": [
+          [
+            4,
+            4
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "hoverEvents": [
+          {
+            "at": 13165.899999999965,
+            "clear": true,
+            "fields": 0,
+            "steps": [
+              [
+                "message\u2192callback",
+                0
+              ],
+              [
+                "camera idle",
+                0.1
+              ],
+              [
+                "get projection return",
+                0
+              ],
+              [
+                "canonicalize payload",
+                0
+              ],
+              [
+                "enqueue element",
+                0.1
+              ],
+              [
+                "enqueue screen",
+                0
+              ],
+              [
+                "callback\u2192return",
+                0
+              ]
+            ],
+            "totalMs": 0.2
+          },
+          {
+            "at": 13166.699999999953,
+            "clear": true,
+            "fields": 0,
+            "steps": [
+              [
+                "message\u2192callback",
+                0
+              ],
+              [
+                "camera idle",
+                0
+              ],
+              [
+                "get projection return",
+                0
+              ],
+              [
+                "canonicalize payload",
+                0
+              ],
+              [
+                "enqueue element",
+                0
+              ],
+              [
+                "enqueue screen",
+                0.1
+              ],
+              [
+                "callback\u2192return",
+                0
+              ]
+            ],
+            "totalMs": 0.1
+          },
+          {
+            "at": 13167.099999999977,
+            "clear": true,
+            "fields": 0,
+            "steps": [
+              [
+                "message\u2192callback",
+                0
+              ],
+              [
+                "camera idle",
+                0
+              ],
+              [
+                "get projection return",
+                0
+              ],
+              [
+                "canonicalize payload",
+                0
+              ],
+              [
+                "enqueue element",
+                0
+              ],
+              [
+                "enqueue screen",
+                0
+              ],
+              [
+                "callback\u2192return",
+                0
+              ]
+            ],
+            "totalMs": 0
+          }
+        ],
+        "labeledDispatchesAbove3ms": []
+      },
+      {
+        "trial": 2,
+        "p95Ms": 16.7,
+        "worstMs": 66.7,
+        "estimatedMissedRefreshes": 5,
+        "estimatedRefreshes": 654,
+        "panDistancePx": 12000,
+        "returnErrorPx": 0,
+        "visibleLoaded": [
+          [
+            4,
+            4
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "hoverEvents": [
+          {
+            "at": 11263.900000000023,
+            "clear": true,
+            "fields": 0,
+            "steps": [
+              [
+                "message\u2192callback",
+                0.1
+              ],
+              [
+                "camera idle",
+                0.1
+              ],
+              [
+                "get projection return",
+                0
+              ],
+              [
+                "canonicalize payload",
+                0
+              ],
+              [
+                "enqueue element",
+                0
+              ],
+              [
+                "enqueue screen",
+                0
+              ],
+              [
+                "callback\u2192return",
+                0
+              ]
+            ],
+            "totalMs": 0.2
+          },
+          {
+            "at": 11264.900000000023,
+            "clear": true,
+            "fields": 0,
+            "steps": [
+              [
+                "message\u2192callback",
+                0
+              ],
+              [
+                "camera idle",
+                0
+              ],
+              [
+                "get projection return",
+                0
+              ],
+              [
+                "canonicalize payload",
+                0
+              ],
+              [
+                "enqueue element",
+                0
+              ],
+              [
+                "enqueue screen",
+                0.1
+              ],
+              [
+                "callback\u2192return",
+                0
+              ]
+            ],
+            "totalMs": 0.1
+          },
+          {
+            "at": 11265.5,
+            "clear": true,
+            "fields": 0,
+            "steps": [
+              [
+                "message\u2192callback",
+                0
+              ],
+              [
+                "camera idle",
+                0
+              ],
+              [
+                "get projection return",
+                0
+              ],
+              [
+                "canonicalize payload",
+                0
+              ],
+              [
+                "enqueue element",
+                0
+              ],
+              [
+                "enqueue screen",
+                0.1
+              ],
+              [
+                "callback\u2192return",
+                0
+              ]
+            ],
+            "totalMs": 0.1
+          }
+        ],
+        "labeledDispatchesAbove3ms": []
+      },
+      {
+        "trial": 3,
+        "p95Ms": 16.8,
+        "worstMs": 50,
+        "estimatedMissedRefreshes": 4,
+        "estimatedRefreshes": 654,
+        "panDistancePx": 12000,
+        "returnErrorPx": 0,
+        "visibleLoaded": [
+          [
+            4,
+            4
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "hoverEvents": [
+          {
+            "at": 11348.399999999965,
+            "clear": true,
+            "fields": 0,
+            "steps": [
+              [
+                "message\u2192callback",
+                0
+              ],
+              [
+                "camera idle",
+                0.1
+              ],
+              [
+                "get projection return",
+                0
+              ],
+              [
+                "canonicalize payload",
+                0
+              ],
+              [
+                "enqueue element",
+                0
+              ],
+              [
+                "enqueue screen",
+                0.1
+              ],
+              [
+                "callback\u2192return",
+                0
+              ]
+            ],
+            "totalMs": 0.2
+          },
+          {
+            "at": 11349.299999999988,
+            "clear": true,
+            "fields": 0,
+            "steps": [
+              [
+                "message\u2192callback",
+                0.1
+              ],
+              [
+                "camera idle",
+                0
+              ],
+              [
+                "get projection return",
+                0
+              ],
+              [
+                "canonicalize payload",
+                0
+              ],
+              [
+                "enqueue element",
+                0
+              ],
+              [
+                "enqueue screen",
+                0
+              ],
+              [
+                "callback\u2192return",
+                0
+              ]
+            ],
+            "totalMs": 0.1
+          },
+          {
+            "at": 11350,
+            "clear": true,
+            "fields": 0,
+            "steps": [
+              [
+                "message\u2192callback",
+                0
+              ],
+              [
+                "camera idle",
+                0
+              ],
+              [
+                "get projection return",
+                0
+              ],
+              [
+                "canonicalize payload",
+                0
+              ],
+              [
+                "enqueue element",
+                0
+              ],
+              [
+                "enqueue screen",
+                0
+              ],
+              [
+                "callback\u2192return",
+                0
+              ]
+            ],
+            "totalMs": 0
+          }
+        ],
+        "labeledDispatchesAbove3ms": []
+      }
+    ]
+  }
+}
