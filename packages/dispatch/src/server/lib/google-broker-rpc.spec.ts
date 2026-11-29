@@ -25,7 +25,11 @@ it("uses the grant's user and rejects injected targets and leaked credentials", 
     }),
   );
   const dependencies = {
-    authenticateApp: vi.fn(async () => "mail"),
+    authenticateApp: vi.fn(async () => ({
+      appId: "mail",
+      email: "owner@example.test",
+      userId: "owner",
+    })),
     admit: vi.fn(
       async () =>
         ({
@@ -65,6 +69,8 @@ it("uses the grant's user and rejects injected targets and leaked credentials", 
   expect(dependencies.resolveGoogleCredential).toHaveBeenCalledWith(
     "owner",
     "account",
+    "owner@example.test",
+    "gmail",
   );
   expect(fetchProvider).toHaveBeenCalledWith(
     "https://gmail.googleapis.com/gmail/v1/users/me/messages?maxResults=25&fields=messages(id)",

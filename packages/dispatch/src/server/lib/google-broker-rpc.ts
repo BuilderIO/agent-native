@@ -8,12 +8,16 @@ import {
 type Admission = ReturnType<typeof createGoogleBrokerAdmission>;
 
 interface Dependencies {
-  authenticateApp: (authorization: string) => Promise<string | null>;
+  authenticateApp: (
+    authorization: string,
+  ) => Promise<{ appId: string; email: string; userId: string } | null>;
   admit: Admission["admit"];
   labEnabled: (userId: string) => Promise<boolean>;
   resolveGoogleCredential: (
     userId: string,
     accountId: string,
+    assertedEmail: string,
+    service: Parameters<Admission["admit"]>[0]["service"],
   ) => Promise<{ accessToken: string; refreshToken?: string } | null>;
   fetchProvider?: typeof fetch;
 }
@@ -51,15 +55,15 @@ export async function handleGoogleBrokerRpc(
     params: { operation },
   } = parsed.data;
   try {
-    const verifiedAppId = await dependencies.authenticateApp(
-      request.authorization,
-    );
+    const app = await dependencies.authenticateApp(request.authorization);
     const denied = () => failure(id, 403, -32003, "Google access denied");
-    if (!verifiedAppId) return denied();
+    if (!app) return denied();
+    const service = googleBrokerService(operation);
     const grant = await dependencies.admit({
       handle: request.handle,
-      verifiedAppId,
-      service: googleBrokerService(operation),
+      verifiedAppId: app.appId,
+      verifiedUserId: app.userId,
+      service,
       operation,
     });
     if (grant.status === "rate_limited") {
@@ -74,6 +78,8 @@ export async function handleGoogleBrokerRpc(
     const credential = await dependencies.resolveGoogleCredential(
       grant.userId,
       grant.accountId,
+      app.email,
+      service,
     );
     if (!credential) return denied();
     return rpcResponse(id, 200, {

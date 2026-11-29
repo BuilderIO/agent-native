@@ -4297,6 +4297,10 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.appGroup.connectToYourAgent": "Mit deinem Agenten verbinden",
   "settingsShell.appGroup.connectToYourAgentDescription":
     "Zeigt einen Ein-Klick-Prompt an, um diese App in Claude, ChatGPT, Codex, Cursor oder CLI-Agenten zu öffnen und zu steuern.",
+  "settingsShell.appGroup.googleBrokerRevoke": "Widerrufen",
+  "settingsShell.appGroup.googleBroker": "Appübergreifender Google-Zugriff",
+  "settingsShell.appGroup.googleBrokerDescription":
+    "Erlaube genehmigten Apps, Google-Dienste über Dispatch zu nutzen.",
   "settingsShell.appGroup.googleSuiteConnect": "Google einmal verbinden",
   "settingsShell.appGroup.googleSuiteConnectDescription":
     "Beim Verbinden von Gmail oder Kalender werden beide Berechtigungen zusammen angefragt, sodass dasselbe Google-Konto in Mail und Kalender ohne zweite Anmeldung funktioniert.",

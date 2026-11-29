@@ -84,8 +84,8 @@ describe("dispatch migrations", () => {
     const { rows } = await freshExec.execute(
       "SELECT MAX(version) as version FROM dispatch_migrations",
     );
-    // oracle-change: migration 10 adds vault_grants.credential_key, so the highest version is now 10.
-    expect(rows[0]?.version).toBe(10);
+    // oracle-change: migration 11 adds Google broker grants, rate limits, and audit, so the highest version is now 10.
+    expect(rows[0]?.version).toBe(11);
     const { rows: identityRows } = await freshExec.execute({
       sql: `SELECT table_name FROM information_schema.tables
         WHERE table_schema = 'public' AND table_name = ?`,
@@ -326,6 +326,7 @@ it("admits and audits only active grants for the verified app and service", asyn
   const request = {
     handle,
     verifiedAppId: "mail",
+    verifiedUserId: "owner",
     service: "gmail",
     operation: "listMail",
   } as const;
@@ -339,6 +340,9 @@ it("admits and audits only active grants for the verified app and service", asyn
   ).resolves.toEqual({ status: "denied" });
   await expect(
     admission.admit({ ...request, service: "drive" }),
+  ).resolves.toEqual({ status: "denied" });
+  await expect(
+    admission.admit({ ...request, verifiedUserId: "other-user" }),
   ).resolves.toEqual({ status: "denied" });
   await expect(admission.admit(request)).resolves.toEqual({
     status: "admitted",

@@ -93,6 +93,7 @@ export function createGoogleBrokerAdmission(execute: Execute) {
     async admit(input: {
       handle: string;
       verifiedAppId: string;
+      verifiedUserId: string;
       service: GoogleBrokerService;
       operation: string;
     }) {
@@ -103,7 +104,8 @@ export function createGoogleBrokerAdmission(execute: Execute) {
         sql: `WITH candidate AS MATERIALIZED (
           SELECT owner_user_id, google_account_id, app_id, service
           FROM dispatch_google_broker_grants
-          WHERE handle_hash = ? AND app_id = ? AND service = ? AND revoked_at IS NULL
+          WHERE handle_hash = ? AND app_id = ? AND service = ?
+            AND owner_user_id = ? AND revoked_at IS NULL
           FOR SHARE
         ), admitted AS (
           INSERT INTO dispatch_google_broker_rate (owner_user_id, app_id, bucket, request_count)
@@ -128,6 +130,7 @@ export function createGoogleBrokerAdmission(execute: Execute) {
           digest(input.handle),
           input.verifiedAppId,
           input.service,
+          input.verifiedUserId,
           input.operation,
         ],
       });
