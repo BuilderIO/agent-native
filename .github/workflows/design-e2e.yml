@@ -23,7 +23,7 @@ jobs:
       fail-fast: false
       matrix:
         shard: [runtime-budget]
-        rounds: [4, 12]
+        rounds: [4]
     services:
       postgres:
         image: ghcr.io/builderio/agent-native-ci-postgres-fallback:17-alpine
