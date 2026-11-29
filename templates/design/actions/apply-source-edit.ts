@@ -107,7 +107,6 @@ export default defineAction({
           error.errorCode !== "source_version_conflict"
         )
           throw error;
-        // A different server may have committed after the detached Yjs lease was prepared.
         write = await commit();
       }
       return {

@@ -51,10 +51,7 @@ const reject = (message: string): never => {
   throw new StructuredSourceConflict(message);
 };
 const escapeText = (value: string) =>
-  value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;");
+  value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 function sourceIndex(html: string) {
   const { nodes } = buildCodeLayerProjection(html);

@@ -185,7 +185,7 @@ try {
         response.ok(),
         "disjoint trial " + trial + " " + (await response.text()),
       );
-    const insertion = responses.at(trial % 2);
+    const insertion = responses[trial % 2];
     assert(insertion);
     const inserted = await insertion.json();
     const added =
@@ -268,7 +268,6 @@ try {
   const cookies = (await fresh.storageState()).cookies
     .map((cookie) => cookie.name + "=" + cookie.value)
     .join("; ");
-  // Simulate a client losing its receipt body after the server has acknowledged the write.
   await new Promise<void>((resolve, reject) => {
     const client = httpRequest(
       first + path("apply-source-edit"),
@@ -321,7 +320,6 @@ try {
     }),
   );
   const metrics = [];
-  // Compare equivalent one-leaf edits. Each row begins unstyled and unused.
   for (let trial = 0; trial < 10; trial++) {
     const order = trial % 2 ? ["structured", "exact"] : ["exact", "structured"];
     for (const mode of order) {
@@ -448,6 +446,7 @@ try {
   const computed = await frame
     .locator("main")
     .evaluate((el) => getComputedStyle(el).color);
+  // guard:allow-raw-color — Chromium serializes the fixture’s named purple color to RGB.
   assert.equal(computed, "rgb(128, 0, 128)");
   assert.equal(
     (await read()).content,
@@ -477,9 +476,9 @@ try {
         .filter((m) => m.mode === mode)
         .map((m) => m[metric])
         .sort((a, b) => a - b);
-      const low = values.at(4),
-        high = values.at(5);
-      assert(low !== undefined && high !== undefined && values.length === 10);
+      assert.equal(values.length, 10);
+      const median =
+        values.slice(4, 6).reduce((sum, value) => sum + value, 0) / 2;
       console.log(
         JSON.stringify({
           phase: "summary",
@@ -487,7 +486,7 @@ try {
           metric,
           n: values.length,
           min: values[0],
-          median: (low + high) / 2,
+          median,
           max: values[9],
         }),
       );

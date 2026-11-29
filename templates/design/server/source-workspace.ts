@@ -607,8 +607,8 @@ async function writeInlineSourceFileContent(
         .from(schema.designFiles)
         .where(eq(schema.designFiles.id, req.file.id))
         .limit(1);
-      const currentFile = stored.at(0);
-      if (!currentFile || currentFile.designId !== req.designId) {
+      const currentFile = stored.find((row) => row.designId === req.designId);
+      if (!currentFile) {
         throw new Error("Source file not found.");
       }
       let hasCollaborationState = false;

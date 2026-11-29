@@ -8,11 +8,11 @@ Read the file through `read-source-file` for its version hash and authored sourc
 
 Pass the file ID, design ID and expected version hash to `apply-source-edit`. Its new edit kinds are:
 
-| Kind | Inputs |
-| --- | --- |
-| `insert-node` | Static container `parentId`, optional `beforeId`, `tag: "p"` and plain `text` |
-| `move-node` | Paragraph `nodeId`, `expectedParentId`, destination `parentId`, optional sibling `beforeId` |
-| `update-text` | Leaf `nodeId`, literal `expectedSourceText` (entities preserved), plain `text` |
+| Kind                  | Inputs                                                                                                                 |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `insert-node`         | Static container `parentId`, optional `beforeId`, `tag: "p"` and plain `text`                                          |
+| `move-node`           | Paragraph `nodeId`, `expectedParentId`, destination `parentId`, optional sibling `beforeId`                            |
+| `update-text`         | Leaf `nodeId`, literal `expectedSourceText` (entities preserved), plain `text`                                         |
 | `update-inline-style` | `nodeId`, `property` (color, background-color, font-size or padding), `expectedValue` (null means absent), new `value` |
 
 Each success returns the committed version hash, primary node ID and affected node IDs. Structured operations require persistent IDs and explicit closing tags. The insert assigns its UUID before the commit and returns that same ID after the transaction. Moving cuts and reinserts the original span. Structured writes refuse ambiguous targets, locked ancestors and recognized runtime-owned structures. Broader framework ownership detection, arbitrary tags and declarations, cross-file moves and client replay keys remain future work.
@@ -38,10 +38,10 @@ The runner creates independent login sessions for one disposable account, a 128-
 
 On this run the two servers retained both writes in all 10 concurrent pairs with no client retries. One of two conflicting style updates succeeded, and the other received HTTP 409. Deleted-parent and locked-ancestor attempts received HTTP 409. A client discarded its receipt body after the success response headers arrived; a separate session read the complete acknowledged change. Before the editor visited the design, the new paragraph was immediately readable, editable and movable by its returned ID. Its bytes, preserved ID, parent and running script were independently verified. A scoped source patch updated an authored shared variable on the smaller board and Chromium measured its computed color.
 
-| Median, ten paired trials | Exact source edit | Structured edit |
-| --- | ---: | ---: |
-| Read payload | 8,512 B | 213 B |
-| Action mutation | 32.49 ms | 30.85 ms |
-| Mutation through verified fresh render | 610.75 ms | 486.67 ms |
+| Median, ten paired trials              | Exact source edit | Structured edit |
+| -------------------------------------- | ----------------: | --------------: |
+| Read payload                           |           8,512 B |           213 B |
+| Action mutation                        |          32.49 ms |        30.85 ms |
+| Mutation through verified fresh render |         610.75 ms |       486.67 ms |
 
 These figures characterize a local loopback run on shared hardware. Use payload size (under 300 B for this leaf), zero partial writes and both disjoint changes in every trial as initial targets. The overlapping timing ranges call for repeated hardware-controlled runs before adopting latency limits. This PoC does not establish hosted production latency, recovery after a server or database crash, or safe client replay when a request is interrupted before acknowledgment.
