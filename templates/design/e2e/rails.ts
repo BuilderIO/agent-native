@@ -105,6 +105,9 @@ export class App {
     }
     // Vite pushes a full reload to every open page when a watched source file changes, such as a spec edited mid-run.
     let devServerReloading = false;
+    page.on("console", (message) => {
+      if (message.text().startsWith("text-trace ")) console.log(message.text());
+    });
     page.on("websocket", (socket) => {
       socket.on("framereceived", ({ payload }) => {
         if (typeof payload === "string" && payload.includes('"full-reload"'))
@@ -671,6 +674,49 @@ export async function normalizeStyleAttribute(
 export const test = base.extend<{ app: App }>({
   app: [
     async ({ page }, use, testInfo) => {
+      await page.addInitScript(() => {
+        const log = (...args: unknown[]) =>
+          console.log(
+            "text-trace " +
+              JSON.stringify([
+                Math.round(performance.timeOrigin + performance.now()),
+                window === window.top ? "host" : "iframe",
+                ...args,
+              ]),
+          );
+        window.addEventListener(
+          "keydown",
+          (e) => log("key", e.key, document.activeElement?.tagName),
+          true,
+        );
+        window.addEventListener(
+          "message",
+          (e) => {
+            const d = e.data;
+            if (
+              !d ||
+              typeof d.type !== "string" ||
+              !/^(?:agent-native:)?(?:begin-text-edit|cancel-text-edit|text-editing-state|text-edit-pending|text-content-change|text-edit-insert-text|text-edit-insert-result|design-hotkey)$/.test(
+                d.type,
+              )
+            )
+              return;
+            log(
+              d.type,
+              d.nodeId ?? d.sourceId ?? d.payload?.sourceId,
+              d.reason,
+              d.active,
+              d.pending,
+              d.insertText,
+              d.commitImmediately,
+              d.inserted,
+              d.text ?? d.value,
+              d.key,
+            );
+          },
+          true,
+        );
+      });
       const app = new App(page);
       await app.attach();
       await use(app);
