@@ -205,10 +205,21 @@ jobs:
           PYTHON
           node --max-old-space-size=8192 scripts/summarize-object-owners.ts "$RUNNER_TEMP/graph.json" "$RUNNER_TEMP/runtime-budget/result.json.scripts" > "$RUNNER_TEMP/runtime-budget/object-owners.json"
 
-      - name: Map sampled allocations to source
+      - name: Record fixture completion and numeric measurements
         if: ${{ !cancelled() }}
-        working-directory: templates/design
-        run: node scripts/map-heap-sample.ts "$RUNNER_TEMP/runtime-budget/result.json.heapprofile" > "$RUNNER_TEMP/runtime-budget/retained-sites.json"
+        run: |
+          python - "$RUNNER_TEMP/runtime-budget" <<'PYTHON'
+          import json, pathlib, sys
+          directory = pathlib.Path(sys.argv[1])
+          run = json.loads((directory / "result.json").read_text())
+          report = {
+              "completedRounds": len(run["heapSeries"]) - 1,
+              "failedSteps": len(run["failedSteps"]),
+              "browserVersion": run["browser"]["version"],
+              "postGc": [{key: row[key] for key in ("editorHeapMB", "totalHeapMB", "editorDocuments", "totalDocuments")} for row in run["heapSeries"]]
+          }
+          (directory / "session-summary.json").write_text(json.dumps(report, indent=2))
+          PYTHON
 
       - name: Upload runtime budget measurements
         if: ${{ !cancelled() && matrix.shard == 'runtime-budget' }}
@@ -217,8 +228,7 @@ jobs:
           name: design-object-owners-${{ matrix.rounds }}
           path: |
             ${{ runner.temp }}/runtime-budget/object-owners.json
-            ${{ runner.temp }}/runtime-budget/result.json
-            ${{ runner.temp }}/runtime-budget/retained-sites.json
+            ${{ runner.temp }}/runtime-budget/session-summary.json
           retention-days: 7
           if-no-files-found: warn
 
