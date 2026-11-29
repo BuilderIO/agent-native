@@ -4,6 +4,8 @@
 
 Chromium and Firefox drove the actual overview canvas component and the compiled editor bridge in a CSS-scaled iframe. Each browser ran the same coordinates with a 320 × 200 element at 100% and 32% zoom. Small-object checks used 24 × 24 document pixels (7.68 × 7.68 screen pixels at 32%). These are mounted interaction tests. The fixture supplied the screen data locally and did not exercise account login or SQL persistence.
 
+[Off-center grab measurements and raw browser trials](off-center-grabs.md)
+
 ## Radius knob placement
 
 On the previous PR revision (d7ef30476b), the northwest knob center of an unrounded rectangle was 17 px from its left edge and 5 px from its top edge at 100% zoom. The corrected center is 17 px from both. At 32% zoom the corresponding insets are 17.28 px and 17.28 px. The center follows the inward angle bisector; the visible control stays clear of the side and corner resize targets.
