@@ -67,10 +67,10 @@ export function applyOneEdit(
       `Edit ${index + 1}: "search" matched ${detail}${matchLinesHint(content, re)} — add more surrounding context so it matches exactly one location.`,
     );
   }
-  const only = matches.at(0);
-  const matched = only?.at(1);
-  if (only && matched !== undefined) {
-    return `${content.slice(0, only.index)}${replace}${content.slice(only.index + matched.length)}`;
+  if (flexible === 1) {
+    return matches.reduce((_, { index, 1: matched = "" }) => {
+      return `${content.slice(0, index)}${replace}${content.slice(index + matched.length)}`;
+    }, content);
   }
 
   throw new ApplyEditConflictError(
