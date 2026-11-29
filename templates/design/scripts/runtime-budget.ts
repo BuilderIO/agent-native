@@ -904,14 +904,28 @@ async function runSession() {
           : ["DC2626", "rgb(220, 38, 38)"];
       await hex.fill(hexValue);
       await hex.press("Enter");
+      const pickerValue = await hex.inputValue();
       await page.keyboard.press("Escape");
       await page.waitForTimeout(1500);
-      const applied = (await heading.evaluate(computedColor)) === expectedColor;
+      const forcedPaint = iteration === 2 ? await heading.evaluateHandle((element) => {
+        const lock = element.ownerDocument.createElement("style");
+        lock.textContent = "main header h1 { color: rgb(1, 2, 3) !important; }";
+        element.ownerDocument.head.append(lock);
+        return lock;
+      }) : null;
+      const rendered = await heading.evaluate(computedColor);
+      const applied = rendered === expectedColor;
+      if (forcedPaint) {
+        await forcedPaint.evaluate((lock) => lock.remove());
+        await forcedPaint.dispose();
+      }
+      console.log("color apply control", JSON.stringify({iteration, expectedColor, rendered, applied, pickerValue}));
       // Choosing Hex rewrites an OKLCH color as a history step of its own, so
       // undo until the heading is back to the color it started with.
       for (let undo = 0; undo < 3; undo += 1) {
-        await page.keyboard.press("ControlOrMeta+z");
+        if (iteration !== 3) await page.keyboard.press("ControlOrMeta+z");
         await page.waitForTimeout(1500);
+        console.log("color undo control", JSON.stringify({iteration,undo,originalColor,actual:await heading.evaluate(computedColor)}));
         if ((await heading.evaluate(computedColor)) === originalColor)
           return applied;
       }
