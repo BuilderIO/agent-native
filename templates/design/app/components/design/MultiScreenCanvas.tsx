@@ -12638,11 +12638,18 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
           )
           .map(({ screen }) => screen.id),
       ]),
-      viewport: cameraMoving
-        ? null
-        : getOverscannedViewportCanvasBounds(surfaceSize, pan, canvasZoom, 0),
+      viewport: getOverscannedViewportCanvasBounds(
+        surfaceSize,
+        pan,
+        canvasZoom,
+        0,
+      ),
       overscannedViewport: nearby,
-      previewOrder: needsLiveEditorAdmission ? "distance" : "board",
+      previewOrder: cameraMoving
+        ? "suspended"
+        : needsLiveEditorAdmission
+          ? "distance"
+          : "board",
     });
     const previous = sourceDemandRef.current;
     // Mid-gesture the new view is unknown, so every source the last settled
