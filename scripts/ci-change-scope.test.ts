@@ -5041,6 +5041,7 @@ test("Design UI, route, helper, and spec edits still select Design E2E", () => {
     "templates/design/shared/canvas-math.ts",
     "templates/design/actions/edit-design.ts",
     "templates/design/server/handlers/design.ts",
+    "scripts/playwright-interleaved-shard.ts",
   ]) {
     const scope = classifyChangedPaths([path]);
     assert.deepEqual(scope.designCanvasE2eSpecs, allSpecs, path);
