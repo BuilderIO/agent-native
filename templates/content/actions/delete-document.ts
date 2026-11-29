@@ -14,6 +14,7 @@ import { z } from "zod";
 import { getDb, schema } from "../server/db/index.js";
 import { documentChangeResource } from "../server/lib/document-change-resource.js";
 import { deleteDocumentImports } from "../server/lib/document-imports.js";
+import { clearPageLinks } from "../server/lib/page-links.js";
 import { chunks } from "./_batch-utils.js";
 import { deleteBlocksFieldIdentity } from "./_blocks-field-identity.js";
 import {
@@ -780,6 +781,7 @@ export async function trashDocumentSubtree(
         .map((document) => document.id)
         .filter(
           (documentId) =>
+            documentId === id ||
             !independentlyTrashedDatabaseDocumentIds.has(documentId),
         ),
     );
@@ -1231,6 +1233,7 @@ async function deleteCollectedDocuments(
 
   await deleteWhereIn(documentIds, async (documentIdBatch) => {
     await deleteDocumentImports(db, documentIdBatch);
+    await clearPageLinks(db, documentIdBatch);
     await db
       .delete(schema.documentSyncLinks)
       .where(
@@ -1280,6 +1283,11 @@ async function deleteCollectedDocuments(
       .delete(schema.contentWebhookDeliveries)
       .where(
         inArray(schema.contentWebhookDeliveries.documentId, documentIdBatch),
+      );
+    await db
+      .delete(schema.contentFormSubmissions)
+      .where(
+        inArray(schema.contentFormSubmissions.documentId, documentIdBatch),
       );
   });
 
@@ -1548,7 +1556,7 @@ export default defineAction({
       ? null
       : documentChangeResource(input.id),
   description:
-    "Move one page and all its sub-pages to recoverable Trash, guarded by the page's exact updatedAt and an idempotency key. Returns a receipt with the affected page ids and the Trash root to restore. Collections use delete-content-database.",
+    "Move one page and all its sub-pages to Trash, guarded by the page's exact updatedAt and an idempotency key. They become eligible for automatic deletion after 30 days in Trash, and a daily job deletes them, so it can take a little longer. Returns a receipt with the affected page ids and the Trash root to restore. Collections use delete-content-database.",
   mcpTool: true,
   mcpApp: { structuredContent: true },
   mcpAnnotations: {

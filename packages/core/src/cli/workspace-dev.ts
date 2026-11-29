@@ -36,28 +36,19 @@ import {
   escapeHtml,
 } from "./gateway-helpers.js";
 import { openUrlInBrowser } from "./open-url.js";
-import { DEV_SERVER_SUPERVISOR_ENV } from "./process.js";
+import {
+  DEV_SERVER_SUPERVISOR_ENV,
+  shimSpawnTarget,
+  type ShimSpawnTarget,
+} from "./process.js";
 import { captureSentryException } from "./sentry-telemetry.js";
 
-// Windows only resolves `pnpm.cmd` shims through a shell, and the shell needs
-// the command line quoted because app directories may contain spaces.
+// App directories may contain spaces, so Windows gets a quoted command line.
 export function pnpmSpawnTarget(
   args: string[],
   platform: NodeJS.Platform = process.platform,
-): [string, string[], boolean] {
-  if (platform !== "win32") return ["pnpm", args, false];
-  const quoted = args.map((arg) => {
-    // cmd.exe has no reliable way to escape these inside a quoted argument.
-    if (/["%]/.test(arg)) {
-      throw new Error(
-        `Cannot run pnpm on Windows: path contains '"' or '%': ${arg}`,
-      );
-    }
-    return /[\s&|<>^()!]/.test(arg)
-      ? `"${arg.replace(/(\\*)$/, "$1$1")}"`
-      : arg;
-  });
-  return [["pnpm", ...quoted].join(" "), [], true];
+): ShimSpawnTarget {
+  return shimSpawnTarget("pnpm", args, platform);
 }
 
 export interface WorkspaceApp {
@@ -1006,7 +997,7 @@ export async function runWorkspaceDev(
       });
       return;
     }
-    const [pnpmCommand, pnpmArgs, pnpmShell] = pnpmTarget;
+    const [pnpmCommand, pnpmArgs, pnpmShell, pnpmShimEnv] = pnpmTarget;
     const child = spawnProcess(pnpmCommand, pnpmArgs, {
       ...(pnpmShell ? { shell: true } : {}),
       cwd: root,
@@ -1048,6 +1039,7 @@ export async function runWorkspaceDev(
             : {}),
           PORT: String(app.port),
           WORKSPACE_GATEWAY_URL: gatewayUrl,
+          ...pnpmShimEnv,
         },
         pollingMode,
       ),

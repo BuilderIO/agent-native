@@ -30,6 +30,7 @@
 import { createCanvasGestureController } from "@agent-native/toolkit/canvas-interactions";
 import { originalPositionFor, TraceMap } from "@jridgewell/trace-mapping";
 
+import { designToolClipboardContent } from "../../../../shared/design-tool-markers";
 import {
   copyExportImageSource,
   isResponsiveExportImage,
@@ -4038,22 +4039,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var svgRoot = outermostSvgAncestor(hit);
     if (svgRoot) return pastedSvgShapeForHit(hit, svgRoot) || svgRoot;
     var target = unwrapTextOverlay(hit);
-    if (
-      typeof target.matches === "function" &&
-      target.matches("span[data-agent-native-motion-text-unit]")
-    ) {
-      var sourceTextTarget = target.parentElement;
-      while (sourceTextTarget && !isDocumentRootElement(sourceTextTarget)) {
-        if (
-          sourceTextTarget.hasAttribute("data-agent-native-node-id") &&
-          !sourceTextTarget.hasAttribute("data-agent-native-motion-text-unit")
-        ) {
-          target = sourceTextTarget;
-          break;
-        }
-        sourceTextTarget = sourceTextTarget.parentElement;
-      }
-    }
     var textPrimitive = nativeTextPrimitiveForHit(target);
     if (textPrimitive) target = textPrimitive;
     if (!descendIntoGroup) {
@@ -6457,6 +6442,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     "overflow",
     "lineHeight",
     "letterSpacing",
+    "fontSize",
+    "opacity",
     "gridTemplateColumns",
     "gridTemplateRows",
     "gridAutoFlow",
@@ -9331,9 +9318,17 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       for (var t = 0; t < held.length; t += 1) recordSourceTree(held[t]!);
       return;
     }
-    var hasTemplateChild = !!(root as Element).querySelector(
-      ":scope > template",
-    );
+    var hasTemplateChild = false;
+    for (
+      var elChild = (root as Element).firstElementChild;
+      elChild;
+      elChild = elChild.nextElementSibling
+    ) {
+      if (elChild.nodeName === "TEMPLATE") {
+        hasTemplateChild = true;
+        break;
+      }
+    }
     var children = (root as Element).childNodes;
     for (var i = 0; i < children.length; i += 1) {
       var child = children[i]!;
@@ -9425,10 +9420,11 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     });
 
     var liveNodes = new Map<string, Element[]>();
+    var templateSiblingsByParent = new WeakMap<Element, Element[]>();
     function collectLiveSourceElements(root: Node): void {
       if (root.nodeType !== 1) return;
       var element = root as Element;
-      if (isTemplateCloneElement(element)) return;
+      if (isTemplateCloneElement(element, templateSiblingsByParent)) return;
       var nodeId = element.getAttribute("data-agent-native-node-id");
       if (nodeId) {
         var matches = liveNodes.get(nodeId);
@@ -9461,7 +9457,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       var element = matches[0]!;
       if (
         !isSourceOwned(element) ||
-        isTemplateCloneElement(element) ||
+        isTemplateCloneElement(element, templateSiblingsByParent) ||
         element.tagName.toLowerCase() !== entry.tagName
       ) {
         return;
@@ -10110,7 +10106,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       document.querySelectorAll(
         [
           "[data-agent-native-edit-overlay]",
-          "script[data-agent-native-motion-preview-bridge]",
           "script[data-agent-native-shader-runtime]",
           "script[data-agent-native-shader-fill-preview-bridge]",
           "script[data-agent-native-tweak-bridge]",
@@ -10148,8 +10143,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     if (lastSourceHeadHtml === null) {
       // First patch after a srcdoc build. The document already carries the
       // head it was built from, so this seeds the baseline — but it cannot
-      // just adopt: when the first patch is itself a head edit (a breakpoint,
-      // motion or token write, none of which reload the frame any more),
+      // just adopt: when the first patch is itself a head edit (a breakpoint
+      // or token write, neither of which reloads the frame any more),
       // adopting means that stylesheet never reaches the live document and
       // every later diff is measured against a head that was never applied.
       // Insert only what is genuinely new; replaceSourceHeadNodes skips nodes
@@ -26354,6 +26349,25 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       positionOverlay(selectionOverlay, selectedEl);
       postElementSelect(selectedEl);
     }
+    var pendingMoveEvent: MouseEvent | PointerEvent | null = null;
+    var pendingMoveFrame = 0;
+    function onMoveCoalesced(ev: MouseEvent | PointerEvent): void {
+      pendingMoveEvent = ev;
+      if (pendingMoveFrame) return;
+      pendingMoveFrame = window.requestAnimationFrame(function () {
+        pendingMoveFrame = 0;
+        flushPendingMove();
+      });
+    }
+    function flushPendingMove(): void {
+      if (pendingMoveFrame) {
+        window.cancelAnimationFrame(pendingMoveFrame);
+        pendingMoveFrame = 0;
+      }
+      var pending = pendingMoveEvent;
+      pendingMoveEvent = null;
+      if (pending) onMove(pending);
+    }
     function onMove(ev, isRelease) {
       lastMoveClient = { x: ev.clientX, y: ev.clientY };
       var controllerMove = bridgeMoveController.pointerMove(
@@ -26536,7 +26550,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       restoreOverflowOnAncestors(liftedClippingAncestors);
     }
     function detachMoveDrag() {
-      document.removeEventListener(events.move, onMove, true);
+      pendingMoveEvent = null;
+      if (pendingMoveFrame) window.cancelAnimationFrame(pendingMoveFrame);
+      pendingMoveFrame = 0;
+      document.removeEventListener(events.move, onMoveCoalesced, true);
       document.removeEventListener(events.up, onUp, true);
       document.removeEventListener("keydown", onMoveKeyDown, true);
       clearActiveDragCancel(cancelMoveDrag);
@@ -26585,6 +26602,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       cancelMoveDrag();
     }
     function onUp(ev) {
+      flushPendingMove();
       // Replay only a release point no move applied: replaying the same point
       // re-snaps against drop targets resolved since and shifts the layer.
       if (ev.clientX !== lastMoveClient.x || ev.clientY !== lastMoveClient.y) {
@@ -26811,7 +26829,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         if (!isGroupDrag) postCrossScreenDrag("cancel");
       }
     }
-    document.addEventListener(events.move, onMove, true);
+    document.addEventListener(events.move, onMoveCoalesced, true);
     document.addEventListener(events.up, onUp, true);
     document.addEventListener("keydown", onMoveKeyDown, true);
     setActiveDragCancel(cancelMoveDrag, gestureStartedAt);
@@ -29536,24 +29554,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     true,
   );
 
-  function hasFigmaClipboardPayload(value) {
-    var content = String(value || "");
-    return (
-      /\((figmeta|figma)\)[\s\S]*?\(\/(figmeta|figma)\)/i.test(content) ||
-      /<[^>]+\sdata-(metadata|buffer)=["'][^"']*\((figmeta|figma)\)[^"']*["']/i.test(
-        content,
-      )
-    );
-  }
-
-  function getFigmaClipboardContent(data) {
-    if (!data || !data.getData) return "";
-    var html = data.getData("text/html") || "";
-    if (hasFigmaClipboardPayload(html)) return html;
-    var text = data.getData("text/plain") || "";
-    return hasFigmaClipboardPayload(text) ? text : "";
-  }
-
   document.addEventListener(
     "paste",
     function (e) {
@@ -29566,7 +29566,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       // Only a branch that relays the paste may cancel the deferred Cmd+V
       // hotkey: a paste this listener ignores (a copy that only lives in the
       // editor's memory) still needs the editor to run its own paste.
-      var content = getFigmaClipboardContent(e.clipboardData);
+      var content = designToolClipboardContent(e.clipboardData);
       if (content) {
         clearPendingPlainPasteHotkey();
         stopNativeInteraction(e);

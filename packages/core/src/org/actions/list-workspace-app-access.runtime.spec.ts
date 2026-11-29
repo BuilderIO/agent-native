@@ -7,6 +7,7 @@ const boundary = vi.hoisted(() => ({
   inventory: vi.fn(),
 }));
 vi.mock("../../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => ({ execute: boundary.execute }),
 }));
 vi.mock("../actions.js", () => ({ requireOrgMember: boundary.access }));

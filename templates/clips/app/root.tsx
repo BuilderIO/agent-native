@@ -30,7 +30,11 @@ import {
   useLocation,
   useRouteLoaderData,
 } from "react-router";
-import type { LinksFunction, LoaderFunctionArgs } from "react-router";
+import type {
+  LinksFunction,
+  LoaderFunctionArgs,
+  ShouldRevalidateFunctionArgs,
+} from "react-router";
 import { toast } from "sonner";
 
 import { BugReportDialog } from "@/components/bug-report/bug-report-dialog";
@@ -59,6 +63,10 @@ import {
   isStandalonePublicPath,
 } from "@/lib/public-ssr-paths";
 
+import {
+  BUILDER_SIGNUP_EXPERIMENT_ID,
+  BUILDER_SIGNUP_HOSTED_HOSTS,
+} from "../shared/builder-signup.js";
 import { i18nCatalog } from "./i18n";
 
 import stylesheet from "./global.css?url";
@@ -95,6 +103,13 @@ export async function loader({
     dir: resolved.dir,
     messages,
   };
+}
+
+export function shouldRevalidate({
+  defaultShouldRevalidate,
+  formMethod,
+}: ShouldRevalidateFunctionArgs) {
+  return formMethod ? defaultShouldRevalidate : false;
 }
 
 const THEME_INIT_SCRIPT_SELECTOR = "script[data-agent-native-theme-init]";
@@ -438,7 +453,8 @@ export default function Root() {
   return (
     <AppToolkitProvider>
       <AppProviders
-        builderSignupExperiment="clips_builder_signup_v1"
+        builderSignupExperiment={BUILDER_SIGNUP_EXPERIMENT_ID}
+        builderSignupHostedHosts={BUILDER_SIGNUP_HOSTED_HOSTS}
         queryClient={queryClient}
         skeletonLayout="prompt-library"
         isPublicPath={isPublicPath}

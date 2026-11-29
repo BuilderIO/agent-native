@@ -903,6 +903,56 @@ export const editorChromeBridgeScript: string = `"use strict";
     return index;
   }
 
+  // shared/design-tool-markers.ts
+  var FIGMA_OPEN = /\\((?:figmeta|figma)\\)/i;
+  var FIGMA_CLOSE = /\\(\\/(?:figmeta|figma)\\)/gi;
+  var FIGMA_ATTRIBUTE = /\\sdata-(?:metadata|buffer)=(["'])/gi;
+  function hasFigmaClipboardMarkers(value) {
+    const open = FIGMA_OPEN.exec(value);
+    if (open) {
+      const close = new RegExp(FIGMA_CLOSE.source, "gi");
+      close.lastIndex = open.index + open[0].length;
+      if (close.test(value)) return true;
+    }
+    const attribute = new RegExp(FIGMA_ATTRIBUTE.source, "gi");
+    for (let match = attribute.exec(value); match; match = attribute.exec(value)) {
+      const start = attribute.lastIndex;
+      const end = value.indexOf(match[0].endsWith("'") ? "'" : '"', start);
+      const slice = value.slice(start, end < 0 ? void 0 : end);
+      if (FIGMA_OPEN.test(slice)) return true;
+      if (end < 0) break;
+      attribute.lastIndex = end + 1;
+    }
+    return false;
+  }
+  function hasPaperClipboardMarker(value) {
+    return value.includes("<paper-paste-start");
+  }
+  function hasWonderClipboardMarker(value) {
+    return value.includes("wonder-clipboard:");
+  }
+  var WONDER_COMPLETE = /wonder-clipboard:[A-Za-z0-9+/=_-]{16,}/;
+  function findCompleteDesignToolMarker(value) {
+    if (value.includes("<paper-paste-start") && value.includes("></paper-paste-start>")) {
+      return "paper";
+    }
+    if (WONDER_COMPLETE.test(value)) return "wonder";
+    return hasFigmaClipboardMarkers(value) ? "figma" : null;
+  }
+  function findDesignToolMarker(value) {
+    if (hasPaperClipboardMarker(value)) return "paper";
+    if (hasWonderClipboardMarker(value)) return "wonder";
+    if (hasFigmaClipboardMarkers(value)) return "figma";
+    return null;
+  }
+  function designToolClipboardContent(data) {
+    if (!data) return "";
+    const html = data.getData("text/html") || "";
+    if (html && findDesignToolMarker(html)) return html;
+    const text = data.getData("text/plain") || "";
+    return text && findCompleteDesignToolMarker(text) ? text : "";
+  }
+
   // shared/export-image-source.ts
   var EXPORT_IMAGE_NATURAL_WIDTH = "data-agent-native-export-image-natural-width";
   function isResponsiveExportImage(image) {
@@ -4304,16 +4354,6 @@ export const editorChromeBridgeScript: string = `"use strict";
       var svgRoot = outermostSvgAncestor(hit);
       if (svgRoot) return pastedSvgShapeForHit(hit, svgRoot) || svgRoot;
       var target = unwrapTextOverlay(hit);
-      if (typeof target.matches === "function" && target.matches("span[data-agent-native-motion-text-unit]")) {
-        var sourceTextTarget = target.parentElement;
-        while (sourceTextTarget && !isDocumentRootElement(sourceTextTarget)) {
-          if (sourceTextTarget.hasAttribute("data-agent-native-node-id") && !sourceTextTarget.hasAttribute("data-agent-native-motion-text-unit")) {
-            target = sourceTextTarget;
-            break;
-          }
-          sourceTextTarget = sourceTextTarget.parentElement;
-        }
-      }
       var textPrimitive = nativeTextPrimitiveForHit(target);
       if (textPrimitive) target = textPrimitive;
       if (!descendIntoGroup) {
@@ -6058,6 +6098,8 @@ export const editorChromeBridgeScript: string = `"use strict";
       "overflow",
       "lineHeight",
       "letterSpacing",
+      "fontSize",
+      "opacity",
       "gridTemplateColumns",
       "gridTemplateRows",
       "gridAutoFlow",
@@ -8032,9 +8074,13 @@ export const editorChromeBridgeScript: string = `"use strict";
         for (var t = 0; t < held.length; t += 1) recordSourceTree(held[t]);
         return;
       }
-      var hasTemplateChild = !!root.querySelector(
-        ":scope > template"
-      );
+      var hasTemplateChild = false;
+      for (var elChild = root.firstElementChild; elChild; elChild = elChild.nextElementSibling) {
+        if (elChild.nodeName === "TEMPLATE") {
+          hasTemplateChild = true;
+          break;
+        }
+      }
       var children = root.childNodes;
       for (var i = 0; i < children.length; i += 1) {
         var child = children[i];
@@ -8094,10 +8140,11 @@ export const editorChromeBridgeScript: string = `"use strict";
         }
       });
       var liveNodes = /* @__PURE__ */ new Map();
+      var templateSiblingsByParent = /* @__PURE__ */ new WeakMap();
       function collectLiveSourceElements(root) {
         if (root.nodeType !== 1) return;
         var element = root;
-        if (isTemplateCloneElement(element)) return;
+        if (isTemplateCloneElement(element, templateSiblingsByParent)) return;
         var nodeId = element.getAttribute("data-agent-native-node-id");
         if (nodeId) {
           var matches = liveNodes.get(nodeId);
@@ -8123,7 +8170,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         var matches = liveNodes.get(nodeId);
         if (!matches || matches.length !== 1) return;
         var element = matches[0];
-        if (!isSourceOwned(element) || isTemplateCloneElement(element) || element.tagName.toLowerCase() !== entry.tagName) {
+        if (!isSourceOwned(element) || isTemplateCloneElement(element, templateSiblingsByParent) || element.tagName.toLowerCase() !== entry.tagName) {
           return;
         }
         element.__anSourceMeta = copySourceMeta(entry.meta);
@@ -8614,7 +8661,6 @@ export const editorChromeBridgeScript: string = `"use strict";
         document.querySelectorAll(
           [
             "[data-agent-native-edit-overlay]",
-            "script[data-agent-native-motion-preview-bridge]",
             "script[data-agent-native-shader-runtime]",
             "script[data-agent-native-shader-fill-preview-bridge]",
             "script[data-agent-native-tweak-bridge]",
@@ -20675,6 +20721,25 @@ export const editorChromeBridgeScript: string = `"use strict";
         positionOverlay(selectionOverlay, selectedEl);
         postElementSelect(selectedEl);
       }
+      var pendingMoveEvent = null;
+      var pendingMoveFrame = 0;
+      function onMoveCoalesced(ev) {
+        pendingMoveEvent = ev;
+        if (pendingMoveFrame) return;
+        pendingMoveFrame = window.requestAnimationFrame(function() {
+          pendingMoveFrame = 0;
+          flushPendingMove();
+        });
+      }
+      function flushPendingMove() {
+        if (pendingMoveFrame) {
+          window.cancelAnimationFrame(pendingMoveFrame);
+          pendingMoveFrame = 0;
+        }
+        var pending = pendingMoveEvent;
+        pendingMoveEvent = null;
+        if (pending) onMove(pending);
+      }
       function onMove(ev, isRelease) {
         lastMoveClient = { x: ev.clientX, y: ev.clientY };
         var controllerMove = bridgeMoveController.pointerMove(
@@ -20806,7 +20871,10 @@ export const editorChromeBridgeScript: string = `"use strict";
         restoreOverflowOnAncestors(liftedClippingAncestors);
       }
       function detachMoveDrag() {
-        document.removeEventListener(events.move, onMove, true);
+        pendingMoveEvent = null;
+        if (pendingMoveFrame) window.cancelAnimationFrame(pendingMoveFrame);
+        pendingMoveFrame = 0;
+        document.removeEventListener(events.move, onMoveCoalesced, true);
         document.removeEventListener(events.up, onUp, true);
         document.removeEventListener("keydown", onMoveKeyDown, true);
         clearActiveDragCancel(cancelMoveDrag);
@@ -20853,6 +20921,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         cancelMoveDrag();
       }
       function onUp(ev) {
+        flushPendingMove();
         if (ev.clientX !== lastMoveClient.x || ev.clientY !== lastMoveClient.y) {
           onMove(ev, true);
         }
@@ -21064,7 +21133,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           if (!isGroupDrag) postCrossScreenDrag("cancel");
         }
       }
-      document.addEventListener(events.move, onMove, true);
+      document.addEventListener(events.move, onMoveCoalesced, true);
       document.addEventListener(events.up, onUp, true);
       document.addEventListener("keydown", onMoveKeyDown, true);
       setActiveDragCancel(cancelMoveDrag, gestureStartedAt);
@@ -23314,26 +23383,13 @@ export const editorChromeBridgeScript: string = `"use strict";
       },
       true
     );
-    function hasFigmaClipboardPayload(value) {
-      var content = String(value || "");
-      return /\\((figmeta|figma)\\)[\\s\\S]*?\\(\\/(figmeta|figma)\\)/i.test(content) || /<[^>]+\\sdata-(metadata|buffer)=["'][^"']*\\((figmeta|figma)\\)[^"']*["']/i.test(
-        content
-      );
-    }
-    function getFigmaClipboardContent(data) {
-      if (!data || !data.getData) return "";
-      var html = data.getData("text/html") || "";
-      if (hasFigmaClipboardPayload(html)) return html;
-      var text = data.getData("text/plain") || "";
-      return hasFigmaClipboardPayload(text) ? text : "";
-    }
     document.addEventListener(
       "paste",
       function(e) {
         if (activeTextEditEl && e.target && activeTextEditEl.contains(e.target) || isEditorTypingTarget(e.target)) {
           return;
         }
-        var content = getFigmaClipboardContent(e.clipboardData);
+        var content = designToolClipboardContent(e.clipboardData);
         if (content) {
           clearPendingPlainPasteHotkey();
           stopNativeInteraction(e);

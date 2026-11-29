@@ -1,3 +1,9 @@
+import type { i18n as I18nInstance } from "i18next";
+import { I18nContext } from "react-i18next";
+
+import { ActionError, actionTransportError } from "./action-error.js";
+export { ActionError } from "./action-error.js";
+
 import {
   hashKey,
   CancelledError,
@@ -17,7 +23,14 @@ import type {
   UseMutationResult,
   UseQueryOptions,
 } from "@tanstack/react-query";
-import { useCallback, useContext, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 
 import { ACTION_BATCH_ACTION_NAME } from "../shared/action-batch.js";
 import {
@@ -52,14 +65,21 @@ import {
 } from "./action-failure-circuit.js";
 import { fetchActionGet } from "./action-get-batch.js";
 import { trustedActionQueryCacheBindingPendingContext } from "./action-query-cache-context.js";
-import { advanceMutationEpoch } from "./action-query-cache-mutation.js";
+import {
+  advanceMutationEpoch,
+  readMutationEpoch,
+  requestActionCacheFlush,
+} from "./action-query-cache-mutation.js";
 import {
   claimActionQueryForeground,
+  finishActionQueryOpening,
   invalidateForegroundActionQueries,
   observeActionQuerySurface,
+  refetchActionQueryInForeground,
 } from "./action-query-foreground.js";
 import {
   ACTION_RESOURCES_META_KEY,
+  ACTION_SELF_REFRESHING_META_KEY,
   actionQueryAffectedByResources,
   type ActionScopedQuery,
 } from "./action-query-scope.js";
@@ -85,6 +105,11 @@ import {
   ACTION_KEEPALIVE_BODY_BUDGET_BYTES,
   reserveKeepaliveBytes,
 } from "./keepalive-budget.js";
+import {
+  ProviderWriteFailedError,
+  ProviderWritePendingError,
+  subscribeProviderWriteCompletion,
+} from "./provider-writes.js";
 import { recordActionStart } from "./recorder.js";
 import { currentRouteTemplate } from "./route-template.js";
 import {
@@ -94,6 +119,7 @@ import {
   onSessionIdentityPublished,
   subscribeSessionScope,
 } from "./session-identity.js";
+import { retainFallbackToolDoneRefresh } from "./tool-done-refresh.js";
 import { recheckSessionAfterUnauthorized } from "./use-session.js";
 import { reportWriteFailure } from "./write-failure-event.js";
 
@@ -133,7 +159,9 @@ export function defaultActionQueryRetry(
   if (isNetworkLevelFailure(error)) return failureCount < 1;
 
   const status = actionErrorStatus(error);
-  if (status === undefined) return failureCount < 3;
+  if (status === undefined) {
+    return !(error instanceof ActionError) && failureCount < 3;
+  }
 
   return isRetryableActionStatus(status) && failureCount < 3;
 }
@@ -142,6 +170,8 @@ export function defaultActionQueryRetry(
 export const shouldRetryActionQueryForError = defaultActionQueryRetry;
 
 function isBrowserResourceExhaustion(error: unknown): boolean {
+  if (error instanceof ActionError)
+    return isBrowserResourceExhaustion(error.cause);
   const message =
     error instanceof Error
       ? error.message
@@ -153,11 +183,16 @@ function isBrowserResourceExhaustion(error: unknown): boolean {
 
 /** @internal shared with `classifyWriteFailure` */
 export function isNetworkLevelFailure(error: unknown): boolean {
-  return (
-    error instanceof Error &&
-    (error as { status?: unknown }).status === undefined &&
-    /^Action .+ failed: /.test(error.message)
-  );
+  if (!(error instanceof Error)) return false;
+  const status = (error as { status?: unknown }).status;
+  if (error instanceof ActionError) {
+    return (
+      error.code === "network_error" &&
+      (status === undefined ||
+        (typeof status === "number" && status >= 200 && status < 300))
+    );
+  }
+  return status === undefined && /^Action .+ failed: /.test(error.message);
 }
 
 /**
@@ -177,10 +212,16 @@ export function defaultActionQueryRetryDelay(failureCount: number): number {
   return Math.round(step / 2 + (Math.random() * step) / 2);
 }
 
-export function actionErrorMessage(error: unknown): string | undefined {
+export function actionErrorMessage(error: unknown, fallback: string): string;
+export function actionErrorMessage(error: unknown): string | undefined;
+export function actionErrorMessage(
+  error: unknown,
+  fallback?: string,
+): string | undefined {
+  if (error instanceof ActionError) return error.catalogMessage ?? fallback;
   const value = (error as { actionMessage?: unknown } | undefined)
     ?.actionMessage;
-  return typeof value === "string" ? value : undefined;
+  return typeof value === "string" ? value : fallback;
 }
 
 // ---------------------------------------------------------------------------
@@ -218,6 +259,8 @@ type ActionParams<T extends string> = T extends keyof ActionRegistry
 export type ClientActionMethod = "GET" | "POST" | "PUT" | "DELETE";
 
 export interface ClientActionCallOptions {
+  /** Bind imperative calls to an isolated app catalog; hooks bind their provider automatically. */
+  errorI18n?: I18nInstance | undefined;
   method?: ClientActionMethod;
   signal?: AbortSignal;
   timeoutMs?: number;
@@ -274,6 +317,7 @@ function appendActionQueryParam(
 export const KEEPALIVE_BODY_LIMIT_BYTES = 60 * 1024;
 
 export interface ActionFetchOptions {
+  errorI18n?: I18nInstance | undefined;
   signal?: AbortSignal;
   timeoutMs?: number;
   keepalive?: boolean;
@@ -289,10 +333,13 @@ export interface ActionFetchOptions {
 
 type InternalActionFetchOptions = ActionFetchOptions & {
   onResponse?: (response: Response) => void;
+  onPrivateError?: (metadata: PrivateActionErrorMetadata) => void;
+  privateErrorSchema?: PrivateActionMutationOptions["privateErrorSchema"];
   visibleOnly?: boolean;
   uiCapabilityRetry?: boolean;
   /** A GET that may share one request with the other GETs in its tick. */
   batch?: boolean;
+  batchGroup?: string;
   /** Internal: never retain a private request body beyond transport handoff. */
   privateInput?: boolean;
   /** Internal: this read was already re-sent with the method the action declared. */
@@ -309,16 +356,6 @@ const UI_CAPABILITY_MINT_TIMEOUT_MS = 10_000;
 let uiCapabilityRequest: Promise<void> | undefined;
 let uiCapabilityRequestIdentity: string | null | undefined;
 let abortUiCapabilityRequest: (() => void) | undefined;
-
-/** A caller asked to share a mint another identity's session is waiting on. */
-class UiCapabilityIdentityError extends Error {
-  constructor() {
-    super(
-      "A UI capability for a different user is still being established; retry once it settles.",
-    );
-    this.name = "UiCapabilityIdentityError";
-  }
-}
 
 // The capability is the Set-Cookie header, so the mint is answered by its
 // status. Its body must still be read, or the request stays open and the page
@@ -425,6 +462,34 @@ function abandonUiCapabilityMint(): void {
   uiCapabilityRequest = undefined;
 }
 
+class UiCapabilityIdentityError extends Error {
+  constructor() {
+    super("The signed-in session changed while waiting for the UI capability.");
+    this.name = "UiCapabilityIdentityError";
+  }
+}
+
+function waitForUiCapabilityMint(
+  request: Promise<void>,
+  signal?: AbortSignal,
+): Promise<void> {
+  return new Promise<void>((resolve, reject) => {
+    const onAbort = () => {
+      signal?.removeEventListener("abort", onAbort);
+      reject(signal?.reason);
+    };
+    if (signal?.aborted) return reject(signal.reason);
+    signal?.addEventListener("abort", onAbort, { once: true });
+    void request
+      .then(
+        () => undefined,
+        () => undefined,
+      )
+      .then(resolve)
+      .finally(() => signal?.removeEventListener("abort", onAbort));
+  });
+}
+
 // The mint is shared by concurrent callers, so one caller's abort rejects only
 // its own wait and never cancels the request the others are waiting on.
 function ensureUiActionCapability(signal?: AbortSignal): Promise<void> {
@@ -433,7 +498,13 @@ function ensureUiActionCapability(signal?: AbortSignal): Promise<void> {
   // A pending mint was sent with the cookies of the session that started it.
   // Another identity waiting on it would act under that session's capability.
   if (uiCapabilityRequest && uiCapabilityRequestIdentity !== identity) {
-    return Promise.reject(new UiCapabilityIdentityError());
+    const scope = currentSessionScope();
+    return waitForUiCapabilityMint(uiCapabilityRequest, signal).then(() => {
+      if (currentSessionScope() !== scope) {
+        throw new UiCapabilityIdentityError();
+      }
+      return ensureUiActionCapability(signal);
+    });
   }
   if (!uiCapabilityRequest) {
     uiCapabilityRequestIdentity = identity;
@@ -456,17 +527,24 @@ function ensureUiActionCapability(signal?: AbortSignal): Promise<void> {
       credentials: "same-origin",
       cache: "no-store",
       signal: controller?.signal,
-    }).then((res) => {
-      releaseMintBody(res);
-      if (!res.ok) {
-        throw new Error("Could not establish the browser UI capability.");
-      }
-      if (generation !== uiCapabilityGeneration) return;
-      uiCapability = { identity, at: Date.now() };
-      if (typeof identity === "string") {
-        rememberUiCapability(identity, uiCapability.at);
-      }
-    });
+    })
+      .catch((error: unknown) => {
+        throw actionTransportError(error);
+      })
+      .then((res) => {
+        releaseMintBody(res);
+        if (!res.ok) {
+          throw actionTransportError(
+            new Error("Could not establish the browser UI capability."),
+            res,
+          );
+        }
+        if (generation !== uiCapabilityGeneration) return;
+        uiCapability = { identity, at: Date.now() };
+        if (typeof identity === "string") {
+          rememberUiCapability(identity, uiCapability.at);
+        }
+      });
     const settled: Promise<void> = Promise.race([response, timedOut]).finally(
       () => {
         clearTimeout(timer);
@@ -551,6 +629,7 @@ function presentUiCapability(
   signal: AbortSignal | undefined,
 ): Promise<void> | undefined {
   const identity = currentSessionIdentity();
+  const scope = currentSessionScope();
   const headers = new Headers(options?.headers);
   const interactiveRead =
     method === "GET" && headers.get("x-agent-native-interactive") === "1";
@@ -571,14 +650,16 @@ function presentUiCapability(
     return undefined;
   } else {
     pending = ensureUiActionCapability(signal).catch((error) => {
-      if (signal?.aborted || error instanceof UiCapabilityIdentityError)
-        throw error;
+      if (signal?.aborted) throw error;
     });
   }
   // The request leaves only after the mint, using the browser’s current
   // cookies. Never send it under an identity that changed while waiting.
   return pending.then(() => {
-    if (currentSessionIdentity() !== identity) {
+    if (
+      currentSessionIdentity() !== identity ||
+      currentSessionScope() !== scope
+    ) {
       throw new Error(
         "The signed-in user changed before this action was sent.",
       );
@@ -615,12 +696,20 @@ function utf8ByteLength(value: string): number {
  * refused where its GETs would pass, so an embed keeps one request per call.
  */
 function canBatchActionGet(options?: InternalActionFetchOptions): boolean {
-  return (
-    options?.batch === true &&
-    options.responseType !== "blob" &&
-    options.headers === undefined &&
-    !isEmbedAuthActive()
-  );
+  if (options?.batch !== true) return false;
+  if (options.responseType === "blob") {
+    console.debug(
+      "[agent-native] Skipping action-GET batching: responseType is blob",
+    );
+    return false;
+  }
+  if (isEmbedAuthActive()) {
+    console.debug(
+      "[agent-native] Skipping action-GET batching: embed auth is active",
+    );
+    return false;
+  }
+  return true;
 }
 
 function waitForActionSend(
@@ -771,10 +860,15 @@ async function performActionFetch<T>(
               init,
               headers,
               batchUrl: `${actionPrefix()}/${ACTION_BATCH_ACTION_NAME}`,
+              ...(options?.batchGroup
+                ? { batchGroup: options.batchGroup }
+                : {}),
             })
           : (() => {
               try {
-                return fetch(url, init);
+                return fetch(url, init).catch((error: unknown) => {
+                  throw actionTransportError(error);
+                });
               } finally {
                 if (options?.privateInput) delete init.body;
               }
@@ -799,18 +893,48 @@ async function performActionFetch<T>(
       if (timedOut) throwTimeout();
       if (outerSignal?.aborted || isCancelledError(err)) throw err;
       const cause = err instanceof Error ? err.message : String(err);
-      throw new Error(`Action ${name} failed: ${cause}`);
+      const source = err as {
+        code?: unknown;
+        status?: unknown;
+        requestId?: unknown;
+        retryAfterMs?: unknown;
+      } | null;
+      const code = source?.code;
+      const failure = Object.assign(
+        new Error(`Action ${name} failed: ${cause}`, { cause: err }),
+        {
+          code: typeof code === "string" ? code : "request_failed",
+        },
+      );
+      if (typeof source?.status === "number")
+        Object.assign(failure, { status: source.status });
+      if (typeof source?.retryAfterMs === "number")
+        Object.assign(failure, { retryAfterMs: source.retryAfterMs });
+      if (typeof source?.requestId === "string")
+        Object.assign(failure, { requestId: source.requestId });
+      throw failure;
     }
 
     throwIfAborted(outerSignal);
     if (options?.privateInput) {
-      // Private callers need the HTTP completion signal, never a response body.
-      // In particular, a reflected input must not become a public error/result.
-      void res.body?.cancel().catch(() => {});
+      if (res.ok) {
+        void res.body?.cancel().catch(() => {});
+        return undefined as T;
+      }
       if (res.status === 401) recheckSessionAfterUnauthorized();
       if (res.status === 403) forgetUiActionCapability();
-      if (!res.ok) throw privateMutationError();
-      return undefined as T;
+      const schema = options.privateErrorSchema;
+      if (schema) {
+        const body: unknown = await Promise.race([res.json(), timedOutSignal]);
+        const validation = schema.safeParse(body);
+        if (validation.success) options.onPrivateError?.(validation.data);
+      } else if (res.body) {
+        await Promise.race([
+          res.body.pipeTo(new WritableStream()),
+          timedOutSignal,
+        ]);
+      }
+      throw privateMutationError();
     }
 
     if (
@@ -971,11 +1095,13 @@ async function performActionFetch<T>(
   if (readFailed) {
     const cause =
       readError instanceof Error ? readError.message : String(readError);
-    const error = new Error(
-      `Action ${name} returned ${res.status} but the body could not be read: ${cause}`,
+    throw actionTransportError(
+      new Error(
+        `Action ${name} returned ${res.status} but the body could not be read: ${cause}`,
+        { cause: readError },
+      ),
+      res,
     );
-    (error as any).status = res.status;
-    throw error;
   }
 
   if (options?.responseType === "blob") {
@@ -1130,8 +1256,11 @@ async function actionFetch<T>(
       },
     });
   } catch (caught) {
-    error = caught;
-    throw caught;
+    error =
+      isAbortError(caught) || caught instanceof ActionError
+        ? caught
+        : new ActionError(caught, options?.errorI18n);
+    throw error;
   } finally {
     try {
       recordActionEnd({ error, response, signal: options?.signal });
@@ -1245,6 +1374,7 @@ export function callAction<
   type R = TResult extends undefined ? ActionResult<TName> : TResult;
   return actionFetch<R>(actionName, options.method ?? "POST", params, {
     signal: options.signal,
+    errorI18n: options.errorI18n,
     timeoutMs: options.timeoutMs,
     includeRequestSource: false,
     headers: options.headers,
@@ -1263,6 +1393,7 @@ export function callActionBlob<TName extends ActionName = ActionName>(
 ): Promise<Blob> {
   return actionFetch<Blob>(actionName, options.method ?? "POST", params, {
     signal: options.signal,
+    errorI18n: options.errorI18n,
     timeoutMs: options.timeoutMs,
     includeRequestSource: false,
     headers: options.headers,
@@ -1414,6 +1545,8 @@ export function tryCallActionKeepalive<
 
   const completion = actionFetch<R>(actionName, method, params, {
     signal: options.signal,
+    headers: options.headers,
+    errorI18n: options.errorI18n,
     timeoutMs: options.timeoutMs,
     keepalive: true,
     serializedBody,
@@ -1761,6 +1894,14 @@ export function useActionQuery<
      */
     interactive?: boolean;
     /**
+     * With `interactive`, the returned `refetch()` is a foreground read when the
+     * surface is visible. Opt in only when every caller of `refetch()` is the
+     * person's own request (Try again, a readback after their write): a
+     * foreground-only provider pause refuses background refetches, so such a
+     * retry could otherwise never recover. Timers must not call it.
+     */
+    foregroundRefetch?: boolean;
+    /**
      * Disable the transport's capability-recovery resend. All observers of a
      * shared query must use the same setting. Query retries are separate.
      */
@@ -1779,6 +1920,7 @@ export function useActionQuery<
      * than waiting on the other reads in their batch.
      */
     batchRefetches?: boolean;
+    batchInitial?: boolean;
     /** Captures a local projection fence before the authorized read starts. */
     onRequestStart?: () => unknown;
     /** Receives canonical responses only, never optimistic query-cache writes. */
@@ -1793,11 +1935,13 @@ export function useActionQuery<
   const {
     refetchInterval,
     interactive = false,
+    foregroundRefetch = false,
     retry: callerRetry,
     enabled: callerEnabled,
     queryKeyScope,
     resources,
     batchRefetches,
+    batchInitial,
     onRequestStart,
     onServerResult,
     onServerError,
@@ -1809,6 +1953,10 @@ export function useActionQuery<
   } = options ?? {};
   const queryKey = ["action", actionName, params, ...(queryKeyScope ?? [])];
   const queryClient = useQueryClient();
+  const errorI18n = (
+    useContext(I18nContext) as { i18n: I18nInstance } | undefined
+  )?.i18n;
+  useEffect(() => retainFallbackToolDoneRefresh(queryClient), [queryClient]);
   const canFetch = useActionQueryCanFetch(queryKey);
   const circuitKey = () => hashKey(queryKey);
   const surfaceOptions = useRef({ restOptions, callerEnabled, canFetch });
@@ -1848,11 +1996,13 @@ export function useActionQuery<
         surfaceOptions.current.restOptions.refetchOnWindowFocus !== undefined,
     );
   }, [interactive, queryClient, queryHash]);
-  return useQuery<R>({
+  const result = useQuery<R>({
     queryKey,
     queryFn: async ({ signal, client }) => {
       const key = circuitKey();
       const query = client.getQueryCache().find({ queryKey, exact: true });
+      const initialBatch =
+        batchInitial === true && query?.state.data === undefined;
       if (!restOptions.refetchIntervalInBackground && isSurfaceHidden())
         throw new CancelledError({ revert: true });
       const foreground =
@@ -1875,6 +2025,7 @@ export function useActionQuery<
           (onResponse) =>
             actionFetch<R>(actionName, method, params, {
               signal,
+              errorI18n,
               ...(foreground
                 ? { headers: { "X-Agent-Native-Interactive": "1" } }
                 : {}),
@@ -1882,7 +2033,10 @@ export function useActionQuery<
               visibleOnly: !restOptions.refetchIntervalInBackground,
               uiOnly: uiOnly || interactive,
               ...(retryUiCapability === undefined ? {} : { retryUiCapability }),
-              batch: method === "GET" && canBatchActionQueryFetch(query),
+              batch:
+                method === "GET" &&
+                (initialBatch || canBatchActionQueryFetch(query)),
+              ...(initialBatch ? { batchGroup: "initial" } : {}),
               onResponse: (response) => {
                 lastResponse = response;
                 onResponse(response);
@@ -1957,7 +2111,65 @@ export function useActionQuery<
       : {}),
     refetchOnWindowFocus: false,
   });
+  // QueryObserver must apply enabled changes before closing a cached opening. The result is not
+  // read here: React Query tracks the fields a render reads, and reading extra ones narrows what
+  // re-renders a caller that reads `data` outside render.
+  useEffect(() => {
+    if (interactive)
+      finishActionQueryOpening(queryClient.getQueryCache().get<R>(queryHash));
+  });
+  // Held in a ref so the wrapper keeps one identity across renders and never reads a result field.
+  const latestResult = useRef(result);
+  latestResult.current = result;
+  const foregroundRefetchFn = useCallback(
+    (refetchOptions?: Parameters<typeof result.refetch>[0]) =>
+      refetchActionQueryInForeground(
+        queryClient.getQueryCache().get<R>(queryHash),
+        () => latestResult.current.refetch(refetchOptions),
+      ),
+    [queryClient, queryHash],
+  );
+
+  const readState = (target: typeof result): ActionReadState<R> => {
+    if (target.isError)
+      return {
+        status: "failed",
+        error: target.error,
+        data: target.data,
+        retry: foregroundRefetchFn,
+      };
+    if (target.isSuccess) return { status: "ready", data: target.data };
+    return { status: "pending" };
+  };
+
+  return new Proxy(result, {
+    get: (target, key) => {
+      if (key === "readState") return readState(target);
+      return key === "refetch" && interactive && foregroundRefetch
+        ? foregroundRefetchFn
+        : Reflect.get(target, key);
+    },
+    has: (target, key) => key === "readState" || Reflect.has(target, key),
+    ownKeys: (target) => {
+      const keys = Reflect.ownKeys(target);
+      return keys.includes("readState") ? keys : [...keys, "readState"];
+    },
+    getOwnPropertyDescriptor: (target, key) =>
+      key === "readState"
+        ? { configurable: true, enumerable: true, get: () => readState(target) }
+        : Reflect.getOwnPropertyDescriptor(target, key),
+  }) as typeof result & { readonly readState: ActionReadState<R> };
 }
+
+export type ActionReadState<T> =
+  | { status: "pending" }
+  | {
+      status: "failed";
+      error: Error;
+      data?: T | undefined;
+      retry: () => Promise<unknown>;
+    }
+  | { status: "ready"; data: T };
 
 /**
  * A write that names its resources refreshes only the action queries tagged for
@@ -1965,7 +2177,12 @@ export function useActionQuery<
  * refreshes every action query.
  */
 function actionQueryInvalidation(resources: readonly string[] | undefined) {
-  if (!resources?.length) return { queryKey: ["action"] };
+  if (!resources?.length)
+    return {
+      queryKey: ["action"],
+      predicate: (query: ActionScopedQuery) =>
+        query.meta?.[ACTION_SELF_REFRESHING_META_KEY] !== true,
+    };
   const changed = new Set(resources);
   return {
     predicate: (query: ActionScopedQuery) =>
@@ -2056,7 +2273,7 @@ function trackCallOnError<D, V>(
 
 /**
  * Private writes accept inputs only at invocation. They do not create a
- * TanStack mutation, expose input callbacks, or return/store response bodies.
+ * TanStack mutation, expose input callbacks, or return/store raw response bodies.
  * The action must separately disable tools, input auditing and persistence.
  */
 export interface PrivateActionMutationOptions {
@@ -2067,8 +2284,20 @@ export interface PrivateActionMutationOptions {
   timeoutMs?: number;
   resources?: readonly string[];
   skipActionQueryInvalidation?: boolean;
+  privateErrorSchema?: {
+    safeParse: (
+      input: unknown,
+    ) =>
+      | { success: true; data: PrivateActionErrorMetadata }
+      | { success: false };
+  };
   onSuccess?: () => unknown;
   onError?: (error: Error) => unknown;
+}
+
+interface PrivateActionErrorMetadata {
+  errorCode: string;
+  details?: Record<string, unknown>;
 }
 
 export interface PrivateActionMutationResult<V> {
@@ -2103,6 +2332,7 @@ export function useActionMutation<
 ): PrivateActionMutationResult<
   TVariables extends undefined ? ActionParams<TName> : TVariables
 >;
+/** Resolve queued results through resolveResult before success callbacks and cache invalidation. */
 export function useActionMutation<
   TData = undefined,
   TVariables = undefined,
@@ -2173,11 +2403,19 @@ function serializePrivateInput(value: unknown): string | undefined {
   return JSON.stringify(value);
 }
 
-function privateMutationError(cancelled = false): Error {
+function privateMutationError(
+  cancelled = false,
+  status?: number,
+  metadata?: PrivateActionErrorMetadata,
+): Error {
   const error = new Error(
     cancelled ? "Private action cancelled." : "Private action failed.",
   );
   if (cancelled) error.name = "AbortError";
+  if (status !== undefined) Object.assign(error, { status });
+  if (metadata) Object.assign(error, { errorCode: metadata.errorCode });
+  if (metadata?.details !== undefined)
+    Object.assign(error, { details: metadata.details });
   return Object.freeze(error);
 }
 
@@ -2224,17 +2462,25 @@ function usePrivateInputMutation<V>(
     const opts = current.options;
     const scope = currentSessionScope();
     const privateScope = currentPrivateActionScope();
+    const sessionUnavailable =
+      typeof currentSessionIdentity() !== "string" ||
+      !privateScope ||
+      isEmbedAuthActive();
     if (
       !mounted.current ||
       !opts ||
       !hasPrivateMutationFlags(opts) ||
-      typeof currentSessionIdentity() !== "string" ||
-      !privateScope ||
-      isEmbedAuthActive() ||
+      sessionUnavailable ||
       active.current
     ) {
       params = undefined as V;
-      throw privateMutationError();
+      throw privateMutationError(
+        false,
+        undefined,
+        sessionUnavailable
+          ? { errorCode: "private_action_session_unavailable" }
+          : undefined,
+      );
     }
     const invocation = { controller: new AbortController(), scope };
     active.current = invocation;
@@ -2248,6 +2494,8 @@ function usePrivateInputMutation<V>(
       config.current.actionName === current.actionName;
     setState({ status: "pending", error: null });
     let body: string | undefined;
+    let rejectedStatus: number | undefined;
+    let rejectedMetadata: PrivateActionErrorMetadata | undefined;
     try {
       try {
         body = serializePrivateInput(params);
@@ -2265,6 +2513,14 @@ function usePrivateInputMutation<V>(
         {
           serializedBody: body,
           privateInput: true,
+          ...(opts.privateErrorSchema
+            ? {
+                privateErrorSchema: opts.privateErrorSchema,
+                onPrivateError: (metadata: PrivateActionErrorMetadata) => {
+                  rejectedMetadata = metadata;
+                },
+              }
+            : {}),
           headers: {
             [PRIVATE_ACTION_SCOPE_HEADER]:
               privateActionScopeHeader(privateScope),
@@ -2276,6 +2532,7 @@ function usePrivateInputMutation<V>(
           uiOnly: true,
           retryUiCapability: false,
           onResponse: (response) => {
+            if (response.status >= 400) rejectedStatus = response.status;
             outcome.markerFailed =
               response.headers.get(ACTION_CHANGE_MARKER_HEADER) ===
               ACTION_CHANGE_MARKER_FAILED;
@@ -2292,19 +2549,29 @@ function usePrivateInputMutation<V>(
       if (typeof window !== "undefined")
         window.dispatchEvent(new Event("agentNative:syncActivity"));
       if (!valid()) throw privateMutationError(true);
+      let refetched: Promise<void> | undefined;
+      let ownEpoch: string | null | undefined;
       if (!opts.skipActionQueryInvalidation || outcome.markerFailed) {
-        if (!advanceMutationEpoch())
-          revokeActionQueryCacheForClient(queryClient);
-        void queryClient.invalidateQueries(
+        if (advanceMutationEpoch()) ownEpoch = readMutationEpoch();
+        else revokeActionQueryCacheForClient(queryClient);
+        refetched = queryClient.invalidateQueries(
           actionQueryInvalidation(opts.resources),
         );
       }
       if (!valid()) throw privateMutationError(true);
       await opts.onSuccess?.();
       if (!valid()) throw privateMutationError(true);
+      void Promise.allSettled([refetched]).then(() =>
+        requestActionCacheFlush(ownEpoch),
+      );
       setState({ status: "success", error: null });
     } catch {
-      const error = privateMutationError(!valid());
+      const isCurrent = valid();
+      const error = privateMutationError(
+        !isCurrent,
+        isCurrent ? rejectedStatus : undefined,
+        isCurrent ? rejectedMetadata : undefined,
+      );
       if (valid()) {
         setState({ status: "error", error });
         // Callback failures must not carry a reflected input to the caller.
@@ -2356,6 +2623,12 @@ function useNormalActionMutation<
   > & {
     method?: "POST" | "PUT" | "DELETE";
     skipActionQueryInvalidation?: boolean;
+    resolveResult?: (
+      data: TData extends undefined ? ActionResult<TName> : TData,
+      variables: TVariables extends undefined
+        ? ActionParams<TName>
+        : TVariables,
+    ) => Promise<TData extends undefined ? ActionResult<TName> : TData>;
     /** Commit a local canonical projection before invalidation starts new reads. */
     beforeInvalidate?: (
       data: TData extends undefined ? ActionResult<TName> : TData,
@@ -2401,11 +2674,15 @@ function useNormalActionMutation<
   TVariables extends undefined ? ActionParams<TName> : TVariables
 > {
   const queryClient = useQueryClient();
+  const errorI18n = (
+    useContext(I18nContext) as { i18n: I18nInstance } | undefined
+  )?.i18n;
   const {
     method: methodOpt,
     onSuccess,
     skipActionQueryInvalidation = false,
     beforeInvalidate,
+    resolveResult,
     resources,
     timeoutMs,
     uiOnly,
@@ -2417,6 +2694,48 @@ function useNormalActionMutation<
     ...restOptions
   } = options ?? ({} as any);
   const method = methodOpt ?? "POST";
+  const observesProviderWrites = resolveResult !== undefined;
+
+  const pendingProviderWrites = useMemo(
+    () => ({
+      active: false,
+      writes: new Map<
+        string,
+        {
+          scope: object;
+          resources: readonly string[] | undefined;
+          interactive: boolean;
+        }
+      >(),
+    }),
+    [queryClient],
+  );
+  useEffect(() => {
+    if (!observesProviderWrites) return;
+    pendingProviderWrites.active = true;
+    const unsubscribe = subscribeProviderWriteCompletion((id) => {
+      const pending = pendingProviderWrites.writes.get(id);
+      pendingProviderWrites.writes.delete(id);
+      if (!pending || pending.scope !== currentSessionScope()) return;
+      if (!advanceMutationEpoch()) revokeActionQueryCacheForClient(queryClient);
+      void invalidateForegroundActionQueries(
+        queryClient,
+        actionQueryInvalidation(pending.resources),
+        pending.interactive,
+      ).catch(() => {
+        console.warn("Provider write completion refresh failed");
+      });
+    });
+    const unsubscribeScope = subscribeSessionScope(() => {
+      pendingProviderWrites.writes.clear();
+    });
+    return () => {
+      pendingProviderWrites.active = false;
+      pendingProviderWrites.writes.clear();
+      unsubscribe();
+      unsubscribeScope();
+    };
+  }, [observesProviderWrites, pendingProviderWrites, queryClient]);
 
   type D = TData extends undefined ? ActionResult<TName> : TData;
   type V = TVariables extends undefined ? ActionParams<TName> : TVariables;
@@ -2424,13 +2743,15 @@ function useNormalActionMutation<
   const mutation = useMutation<D, Error, V>({
     ...restOptions,
     mutationFn: async (params) => {
+      const invocationScope = currentSessionScope();
       let markerFailed = false;
-      const data = await actionFetch<D>(
+      const initialData = await actionFetch<D>(
         actionName,
         method,
         params as Record<string, any>,
         {
           timeoutMs,
+          errorI18n,
           uiOnly,
           retryUiCapability,
           headers: interactive
@@ -2448,6 +2769,44 @@ function useNormalActionMutation<
           },
         },
       );
+      let data = initialData;
+      if (resolveResult) {
+        try {
+          data = await resolveResult(initialData, params);
+        } catch (error) {
+          if (
+            error instanceof ProviderWritePendingError &&
+            pendingProviderWrites.active &&
+            invocationScope === currentSessionScope()
+          ) {
+            const previous = pendingProviderWrites.writes.get(
+              error.progress.id,
+            );
+            const combinedResources = previous
+              ? previous.resources && resources?.length
+                ? [...new Set([...previous.resources, ...resources])]
+                : undefined
+              : resources?.length
+                ? [...resources]
+                : undefined;
+            pendingProviderWrites.writes.set(error.progress.id, {
+              scope: invocationScope,
+              resources: combinedResources,
+              interactive: interactive || previous?.interactive === true,
+            });
+          }
+          if (!(error instanceof ProviderWriteFailedError)) {
+            if (!advanceMutationEpoch())
+              revokeActionQueryCacheForClient(queryClient);
+            await invalidateForegroundActionQueries(
+              queryClient,
+              actionQueryInvalidation(resources),
+              interactive,
+            );
+          }
+          throw error;
+        }
+      }
       // A normal success already refreshes these queries in onSuccess. A skip
       // caller manages its own cache, so the failed marker is the only signal
       // that polling did not see this write.
@@ -2473,16 +2832,22 @@ function useNormalActionMutation<
       } catch {
         console.warn("Action mutation projection observer failed");
       }
+      let refetched: Promise<void> | undefined;
+      let ownEpoch: string | null | undefined;
       if (!skipActionQueryInvalidation) {
-        if (!advanceMutationEpoch())
-          revokeActionQueryCacheForClient(queryClient);
-        void invalidateForegroundActionQueries(
+        if (advanceMutationEpoch()) ownEpoch = readMutationEpoch();
+        else revokeActionQueryCacheForClient(queryClient);
+        refetched = invalidateForegroundActionQueries(
           queryClient,
           actionQueryInvalidation(resources),
           interactive,
         );
       }
-      return (onSuccess as Function)?.(...args);
+      const result = (onSuccess as Function | undefined)?.(...args);
+      void Promise.allSettled([result, refetched]).then(() =>
+        requestActionCacheFlush(ownEpoch),
+      );
+      return result;
     },
   });
 
