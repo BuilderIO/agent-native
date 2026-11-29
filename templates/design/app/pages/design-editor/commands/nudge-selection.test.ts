@@ -1,6 +1,11 @@
+import { buildCodeLayerProjection } from "@shared/code-layer";
 import { describe, expect, it } from "vitest";
 
 import type { ElementInfo } from "@/components/design/types";
+import type {
+  MeasuredAlignNode,
+  StylePatch,
+} from "@/pages/design-editor/layout-operations";
 
 import {
   resolveNudgeTarget,
@@ -93,6 +98,7 @@ describe("runNudgeSelection — rapid translate nudges", () => {
       designDataJsonRef: { current: {} },
       editorPreferences: { nudge: { small: 1, big: 10 } },
       files: [],
+      getActiveFileSelectedNodeIds: () => [],
       getFreshActiveContent: () => content,
       handleGeometryCommit: () => {},
       hideSelectionChromeForNudge: () => {},
@@ -144,6 +150,101 @@ describe("runNudgeSelection — rapid translate nudges", () => {
   });
 });
 
+describe("runNudgeSelection — several selected layers", () => {
+  it("moves every selected layer, and rapid taps add up while the render lags", () => {
+    let content =
+      '<div data-agent-native-node-id="a" style="position: absolute; left: 10px; top: 20px"></div>' +
+      '<div data-agent-native-node-id="b" style="position: absolute; left: 200px; top: 40px"></div>';
+    const staleRender = (id: string, left: number, top: number) =>
+      ({
+        id,
+        rect: { x: left, y: top, width: 50, height: 50 },
+        parentBox: { x: 0, y: 0, width: 1000, height: 1000 },
+        parentStableId: null,
+        offsetToShared: { a: 1, b: 0, c: 0, d: 1 },
+        layout: {
+          kind: "offset",
+          position: "absolute",
+          left,
+          top,
+          x: { start: "set", end: "auto", size: "set", sizePx: 50 },
+          y: { start: "set", end: "auto", size: "set", sizePx: 50 },
+        },
+        selectedAncestorId: null,
+        movesNestedLayers: false,
+      }) satisfies MeasuredAlignNode;
+    const projected = buildCodeLayerProjection(content, {
+      source: { kind: "design-file", fileId: "screen-a" },
+    }).nodes;
+    const projectedId = (stableId: string) => {
+      const node = projected.find(
+        (candidate) =>
+          candidate.dataAttributes["data-agent-native-node-id"] === stableId,
+      );
+      if (!node) throw new Error(`no projected layer ${stableId}`);
+      return node.id;
+    };
+    const idA = projectedId("a");
+    const idB = projectedId("b");
+    const commits: Array<Record<string, StylePatch>> = [];
+    const visualCommits: unknown[] = [];
+    const args = {
+      activeFile: { id: "screen-a", content },
+      applyLocalContentUpdate: () => {},
+      canEditDesign: true,
+      isRunningAppSource: false,
+      commitNodePositions: (
+        _base: string,
+        patches: ReadonlyMap<string, StylePatch>,
+      ) => {
+        const committed: Record<string, StylePatch> = {};
+        patches.forEach((patch, nodeId) => {
+          const stableId = nodeId === idA ? "a" : "b";
+          committed[stableId] = patch;
+          for (const [property, value] of patch) {
+            content = content.replace(
+              new RegExp(
+                `(data-agent-native-node-id="${stableId}"[^>]*${property}: )[^;"]+`,
+              ),
+              `$1${value}`,
+            );
+          }
+        });
+        commits.push(committed);
+        return { applied: true };
+      },
+      commitVisualStyles: (...call: unknown[]) => visualCommits.push(call),
+      editorPreferences: { nudge: { small: 1, big: 10 } },
+      files: [],
+      getActiveFileSelectedNodeIds: () => [idA, idB],
+      getFreshActiveContent: () => content,
+      hideSelectionChromeForNudge: () => {},
+      measureSelection: () => ({
+        status: "measured",
+        nodes: [staleRender(idA, 10, 20), staleRender(idB, 200, 40)],
+      }),
+      overviewSelectedScreenIds: [],
+      selectedElement: null,
+      selectedLayerIdsState: [idA, idB],
+      selectedLayerTargetsRef: { current: [] },
+      renderedElementInfoByLayerKeyRef: { current: new Map() },
+      t: (key: string) => key,
+      viewModeRef: { current: "single" },
+    } as unknown as NudgeSelectionArgs;
+
+    runNudgeSelection(args, "right", false);
+    runNudgeSelection(args, "right", false);
+    runNudgeSelection(args, "down", true);
+
+    expect(visualCommits).toEqual([]);
+    expect(commits).toEqual([
+      { a: [["left", "11px"]], b: [["left", "201px"]] },
+      { a: [["left", "12px"]], b: [["left", "202px"]] },
+      { a: [["top", "30px"]], b: [["top", "50px"]] },
+    ]);
+  });
+});
+
 describe("runNudgeSelection — shapes inside an SVG", () => {
   function svgNudge(
     initial: string,
@@ -181,6 +282,7 @@ describe("runNudgeSelection — shapes inside an SVG", () => {
       designDataJsonRef: { current: {} },
       editorPreferences: { nudge: { small: 1, big: 10 } },
       files: [],
+      getActiveFileSelectedNodeIds: () => [],
       getFreshActiveContent: () => content,
       handleGeometryCommit: () => {},
       hideSelectionChromeForNudge: () => {},

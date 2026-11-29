@@ -1,5 +1,5 @@
 import type { CanvasFrameGeometryById } from "@shared/canvas-frames";
-import type { MoveNodeEditIntent } from "@shared/code-layer";
+import type { CodeLayerNode, MoveNodeEditIntent } from "@shared/code-layer";
 import { applyVisualEdit, buildCodeLayerProjection } from "@shared/code-layer";
 import {
   parseSvgShapeTranslate,
@@ -17,14 +17,21 @@ import {
   elementInfoFromCodeLayerNode,
   resolveCodeLayerNodeFromElementInfo,
 } from "@/pages/design-editor/code-layer-state";
-import type { LayoutMoveRefusal } from "@/pages/design-editor/commands/align-selection";
+import {
+  runSharedLayoutMove,
+  type CommitNodeStylePatches,
+  type LayoutMoveRefusal,
+  type MeasureAlignSelection,
+} from "@/pages/design-editor/commands/align-selection";
 import type { OverviewScreen } from "@/pages/design-editor/derive/overview-screens";
 import {
   cloneCanvasFrameGeometry,
   getCanvasFrameGeometry,
 } from "@/pages/design-editor/design-data-geometry-utils";
 import type { DesignEditorPreferences } from "@/pages/design-editor/editor-preferences";
+import type { MeasuredAlignNode } from "@/pages/design-editor/layout-operations";
 import {
+  inlinePxPosition,
   resolveElementNudgeIntent,
   resolveNudgeIntent,
 } from "@/pages/design-editor/nudge-intent";
@@ -58,6 +65,7 @@ export interface NudgeSelectionArgs {
   canEditDesign: boolean;
   canEditLiveScreen?: boolean;
   isRunningAppSource: boolean;
+  commitNodePositions: CommitNodeStylePatches;
   commitVisualStyles: (
     selector: string,
     styles: Record<string, string>,
@@ -70,6 +78,7 @@ export interface NudgeSelectionArgs {
   designDataJsonRef: RefObject<Record<string, unknown>>;
   editorPreferences: DesignEditorPreferences;
   files: DesignFile[];
+  getActiveFileSelectedNodeIds: (content: string) => string[];
   getFreshActiveContent: () => string;
   handleGeometryCommit: (
     before: CanvasFrameGeometryById,
@@ -77,6 +86,7 @@ export interface NudgeSelectionArgs {
     options?: { source?: "pointer" | "keyboard" },
   ) => void;
   hideSelectionChromeForNudge: () => void;
+  measureSelection: MeasureAlignSelection;
   refuseMove: (refusal: LayoutMoveRefusal) => void;
   overviewScreens: OverviewScreen[];
   overviewSelectedScreenIds: string[];
@@ -86,6 +96,7 @@ export interface NudgeSelectionArgs {
   renderedElementInfoByLayerKeyRef: RefObject<Map<string, ElementInfo>>;
   setSelectedElement: Dispatch<SetStateAction<ElementInfo | null>>;
   setSelectedLayerIdsState: Dispatch<SetStateAction<string[]>>;
+  t: (key: string) => string;
   viewModeRef: RefObject<"single" | "overview">;
 }
 
@@ -129,13 +140,16 @@ export function runNudgeSelection(
     canEditDesign,
     canEditLiveScreen,
     isRunningAppSource,
+    commitNodePositions,
     commitVisualStyles,
     designDataJsonRef,
     editorPreferences,
     files,
+    getActiveFileSelectedNodeIds,
     getFreshActiveContent,
     handleGeometryCommit,
     hideSelectionChromeForNudge,
+    measureSelection,
     refuseMove,
     overviewScreens,
     overviewSelectedScreenIds,
@@ -145,6 +159,7 @@ export function runNudgeSelection(
     renderedElementInfoByLayerKeyRef,
     setSelectedElement,
     setSelectedLayerIdsState,
+    t,
     viewModeRef,
   }: NudgeSelectionArgs,
   direction: "up" | "right" | "down" | "left",
@@ -202,6 +217,53 @@ export function runNudgeSelection(
       handleGeometryCommit(before, after, { source: "keyboard" });
     }
     return;
+  }
+
+  if (!isRunningAppSource) {
+    const baseContent = getFreshActiveContent();
+    const nodeIds = getActiveFileSelectedNodeIds(baseContent);
+    if (nodeIds.length > 1) {
+      const source = { kind: "design-file" as const, fileId: activeFile.id };
+      const nodesById = new Map(
+        buildCodeLayerProjection(baseContent, { source }).nodes.map((node) => [
+          node.id,
+          node,
+        ]),
+      );
+      const nodes = nodeIds
+        .map((nodeId) => nodesById.get(nodeId))
+        .filter((node): node is CodeLayerNode => Boolean(node));
+      hideSelectionChromeForNudge();
+      runSharedLayoutMove({
+        baseContent,
+        commitNodePositions: (content, patches, patchSource) => {
+          const committed = commitNodePositions(content, patches, patchSource);
+          multiNudgeWrites = committed.applied
+            ? writtenPositions(nodesById, patches)
+            : new Map();
+          return committed;
+        },
+        measureSelection: (measuredNodes, options) => {
+          const measured = measureSelection(measuredNodes, options);
+          if (measured.status !== "measured") return measured;
+          return {
+            ...measured,
+            nodes: measured.nodes.map((node) =>
+              continueFromLastNudge(node, nodesById.get(node.id)),
+            ),
+          };
+        },
+        nodes,
+        source,
+        t,
+        traceName: "nudge",
+        targets: (rects) =>
+          new Map(
+            rects.map((rect) => [rect.id, { x: rect.x + dx, y: rect.y + dy }]),
+          ),
+      });
+      return;
+    }
   }
 
   const nudgeTarget = resolveNudgeTarget(
@@ -403,4 +465,44 @@ function continuedTranslateNudgeChain(
   return chain.positions.some((position) => samePosition(position, rendered))
     ? chain
     : null;
+}
+
+let multiNudgeWrites = new Map<string, NudgePosition>();
+
+function writtenPositions(
+  nodesById: ReadonlyMap<string, CodeLayerNode>,
+  patches: ReadonlyMap<string, ReadonlyArray<readonly [string, string]>>,
+): Map<string, NudgePosition> {
+  const written = new Map<string, NudgePosition>();
+  patches.forEach((patch, nodeId) => {
+    const style: Partial<Record<string, string>> = {
+      ...nodesById.get(nodeId)?.style,
+    };
+    for (const [property, value] of patch) style[property] = value;
+    const position = inlinePxPosition(style);
+    if (position) written.set(nodeId, position);
+  });
+  return written;
+}
+
+function continueFromLastNudge(
+  node: MeasuredAlignNode,
+  sourceNode: CodeLayerNode | undefined,
+): MeasuredAlignNode {
+  const written = multiNudgeWrites.get(node.id);
+  const authored = sourceNode ? inlinePxPosition(sourceNode.style) : undefined;
+  const position = sourceNode?.style.position?.trim();
+  if (
+    node.layout.kind !== "offset" ||
+    !written ||
+    !authored ||
+    !samePosition(written, authored) ||
+    (position !== "relative" && position !== "absolute" && position !== "fixed")
+  ) {
+    return node;
+  }
+  return {
+    ...node,
+    layout: { ...node.layout, position, ...authored },
+  };
 }
