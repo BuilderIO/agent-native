@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   e2e:
-    name: Layer classes - ${{ matrix.profile }}
+    name: Parent selector - ${{ matrix.profile }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -47,9 +47,9 @@ jobs:
       # doing them serially cost ~110s per shard. `docker system prune` is not
       # worth its runtime here: the only image in play is the postgres service,
       # which is running and therefore never pruned.
-      - name: Apply layer class allocation change
+      - name: Apply parent selector reuse
         if: matrix.profile == 'candidate'
-        run: git apply .github/qa-evidence/design-projection-classes/candidate.patch
+        run: git apply .github/qa-evidence/design-parent-selector/candidate.patch
 
       - name: Free disk for the design build and browser
         run: |
