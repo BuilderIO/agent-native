@@ -814,6 +814,7 @@ export function stuckDesignSaveOutboxEntries(
 }
 
 export async function drainDesignSaveOutbox(options: {
+  expectedActorEmail?: string | null;
   designId: string;
   actorScope: string;
   invokeAction?: (
@@ -837,7 +838,12 @@ export async function drainDesignSaveOutbox(options: {
           name: string,
           params: Record<string, unknown>,
         ) => Promise<unknown>
-      )(actionName, payload));
+      )(
+        actionName,
+        actionName === "update-file"
+          ? { expectedActorEmail: options.expectedActorEmail, ...payload }
+          : payload,
+      ));
   const storage = options.storage ?? indexedDbStorage;
   await storage.pruneOlderThan(Date.now() - DESIGN_SAVE_OUTBOX_RETENTION_MS);
   const { ownOperationSource } = options;

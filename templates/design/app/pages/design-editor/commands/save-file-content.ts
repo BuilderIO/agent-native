@@ -103,8 +103,9 @@ export interface SaveFileContentArgs {
   queryClient: QueryClient;
   setPatchProof: Dispatch<SetStateAction<PatchProofState | null>>;
   t: (key: string, options?: Record<string, unknown>) => string;
-  updateFileMutation: ReturnType<
-    typeof useActionMutation<undefined, undefined, "update-file">
+  updateFileMutation: Pick<
+    ReturnType<typeof useActionMutation<undefined, undefined, "update-file">>,
+    "mutateAsync"
   >;
   warnChangesWillRetry: () => void;
 }
@@ -129,6 +130,7 @@ export interface QueueFileContentSaveArgs {
     deferCollabReconcile?: boolean,
   ) => void;
   operationSource: string;
+  expectedActorEmail?: string | null;
   pendingFileSavesRef: RefObject<Record<string, FileContentSaveRequest>>;
   saveFileContent: (
     pending: FileContentSaveRequest,
@@ -174,6 +176,7 @@ export function runQueueFileContentSave(
     latestFileSaveForUnloadRef,
     markPendingLocalFileContent,
     operationSource,
+    expectedActorEmail,
     pendingFileSavesRef,
     saveFileContent,
     setTimer,
@@ -201,6 +204,7 @@ export function runQueueFileContentSave(
       operationSource,
       operationRevision,
       expectedVersionHash,
+      expectedActorEmail,
       identityMigrationSourceContent: options.identityMigrationSourceContent,
       deferCollabReconcile: options.deferCollabReconcile,
     },
@@ -480,6 +484,7 @@ export function runSaveFileContent(
       rememberSaveContent(pending.id, pending.content);
       const request = {
         id: pending.id,
+        expectedActorEmail: pending.expectedActorEmail,
         syncCollab: pending.syncCollab,
         operationSource: pending.operationSource,
         operationRevision: pending.operationRevision,

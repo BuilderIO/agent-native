@@ -6,6 +6,7 @@ import {
   type PreparedYDocMutationLease,
 } from "@agent-native/core/collab";
 import { nameTaken, nextFreeName } from "@agent-native/core/free-name/server";
+import { getRequestContext } from "@agent-native/core/server/request-context";
 import { accessFilter, assertAccess } from "@agent-native/core/sharing";
 import { and, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
@@ -152,6 +153,7 @@ export default defineAction({
         .describe(
           "Accept only the server-verified source node identity annotations for the current HTML document.",
         ),
+      expectedActorEmail: z.string().email().nullable().optional(),
       expectedVersionHash: z
         .string()
         .optional()
@@ -274,12 +276,23 @@ export default defineAction({
       frameType,
       syncCollab,
       identityOnly,
+      expectedActorEmail,
       expectedVersionHash,
       operationSource,
       operationRevision,
     },
     context,
   ) => {
+    if (
+      expectedActorEmail !== undefined &&
+      (expectedActorEmail?.toLowerCase() ?? null) !==
+        (getRequestContext()?.userEmail?.toLowerCase() ?? null)
+    ) {
+      fail("The account changed before this file could be saved.", {
+        errorCode: "save_actor_changed",
+        statusCode: 412,
+      });
+    }
     if (
       filename &&
       (filename.includes("..") ||
