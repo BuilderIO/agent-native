@@ -9424,7 +9424,11 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     function collectLiveSourceElements(root: Node): void {
       if (root.nodeType !== 1) return;
       var element = root as Element;
-      if (isTemplateCloneElement(element, templateSiblingsByParent)) return;
+      if (
+        element !== body &&
+        repeatTemplateOwning(element, templateSiblingsByParent)
+      )
+        return;
       var nodeId = element.getAttribute("data-agent-native-node-id");
       if (nodeId) {
         var matches = liveNodes.get(nodeId);
@@ -9457,7 +9461,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       var element = matches[0]!;
       if (
         !isSourceOwned(element) ||
-        isTemplateCloneElement(element, templateSiblingsByParent) ||
         element.tagName.toLowerCase() !== entry.tagName
       ) {
         return;
