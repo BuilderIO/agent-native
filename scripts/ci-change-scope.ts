@@ -1542,6 +1542,13 @@ function isDesignCanvasE2eSupportPath(path: string): boolean {
   );
 }
 
+function isDesignServerLibPath(path: string): boolean {
+  return (
+    path.startsWith("templates/design/server/lib/") &&
+    !isDesignDndRuntimePath(path)
+  );
+}
+
 function isDesignCanvasDependencyPath(path: string): boolean {
   return (
     DESIGN_CANVAS_IMPORT_GRAPH_ROOTS.some((root) =>
@@ -1880,7 +1887,7 @@ export function designCanvasE2eSpecsForPaths(
   }
 
   const selectedSpecs = new Set(directSpecs);
-  if (uncertainDependency) {
+  if (uncertainDependency && !changedHelpers.every(isDesignServerLibPath)) {
     return allEligibleSpecs();
   }
 

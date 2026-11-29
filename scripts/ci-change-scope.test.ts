@@ -5004,6 +5004,52 @@ test(
   },
 );
 
+test("Design server lib edits do not select browser E2E shards", () => {
+  const pr10069 = classifyChangedPaths([
+    "templates/design/changelog/2026-11-28-coding-handoffs-preserve-jsx-and-tsx-source-when-a-design-ha.md",
+    "templates/design/server/lib/coding-handoff.test.ts",
+    "templates/design/server/lib/coding-handoff.ts",
+  ]);
+  assert.equal(pr10069.full, false);
+  assert.deepEqual(pr10069.designCanvasE2eSpecs, []);
+  assert.deepEqual(pr10069.designCanvasE2eDiagnosticShards, []);
+  assert.deepEqual(pr10069.designCanvasBroadWorkflowShards, []);
+});
+
+test("Design UI, route, helper, and spec edits still select Design E2E", () => {
+  const allSpecs = readdirSync("templates/design/e2e")
+    .filter((name) => /\.(?:spec|test)\.[cm]?[jt]sx?$/u.test(name))
+    .map((name) => `templates/design/e2e/${name}`)
+    .filter((path) => !path.includes("pre-auth-session-replay-smoke"))
+    .sort();
+  const allShards = designCanvasE2eDiagnosticShardsFor(allSpecs, process.cwd());
+  assert.ok(allSpecs.length > 0 && allShards.length > 0);
+  for (const path of [
+    "templates/design/e2e/helpers.ts",
+    "templates/design/app/components/design/EditPanel.tsx",
+    "templates/design/shared/canvas-math.ts",
+    "templates/design/actions/edit-design.ts",
+    "templates/design/server/handlers/design.ts",
+  ]) {
+    const scope = classifyChangedPaths([path]);
+    assert.deepEqual(scope.designCanvasE2eSpecs, allSpecs, path);
+    assert.deepEqual(scope.designCanvasE2eDiagnosticShards, allShards, path);
+  }
+  const mixed = classifyChangedPaths([
+    "templates/design/server/lib/coding-handoff.ts",
+    "templates/design/e2e/helpers.ts",
+  ]);
+  assert.deepEqual(mixed.designCanvasE2eSpecs, allSpecs);
+  const spec = classifyChangedPaths([
+    "templates/design/server/lib/coding-handoff.ts",
+    "templates/design/e2e/z-order-behavior.spec.ts",
+  ]);
+  assert.deepEqual(spec.designCanvasE2eSpecs, [
+    "templates/design/e2e/z-order-behavior.spec.ts",
+  ]);
+  assert.equal(spec.designCanvasE2eDiagnosticShards.length, 1);
+});
+
 test("sizes changed-spec diagnostic shards to the selected tests", () => {
   const root = mkdtempSync(join(tmpdir(), "design-diagnostic-shards-"));
   try {
