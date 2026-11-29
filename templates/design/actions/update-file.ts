@@ -153,7 +153,7 @@ export default defineAction({
         .describe(
           "Accept only the server-verified source node identity annotations for the current HTML document.",
         ),
-      expectedActorEmail: z.string().email().nullable().optional(),
+      expectedActorEmail: z.string().trim().min(1).nullable().optional(),
       expectedVersionHash: z
         .string()
         .optional()

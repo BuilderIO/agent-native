@@ -613,10 +613,11 @@ export function useEditorFilesAndSaving({
 
   const createFileSaveOutboxEntry = useCallback(
     (pending: FileContentSaveRequest) => {
-      if (!id || shellMode) return null;
+      const designId = pending.saveScope?.designId ?? id;
+      if (!designId || shellMode) return null;
       const entry = createDesignSaveOutboxEntry({
-        designId: id ?? "",
-        actorScope: designSaveActorScope,
+        designId,
+        actorScope: pending.saveScope?.actorScope ?? designSaveActorScope,
         actionName: "update-file",
         resourceId: pending.id,
         operationSource: pending.operationSource,
@@ -624,7 +625,7 @@ export function useEditorFilesAndSaving({
         payload: {
           id: pending.id,
           content: pending.content,
-          expectedActorEmail: pending.expectedActorEmail,
+          expectedActorEmail: pending.saveScope?.actorEmail,
           syncCollab: pending.syncCollab,
           operationSource: pending.operationSource,
           operationRevision: pending.operationRevision,
@@ -747,7 +748,13 @@ export function useEditorFilesAndSaving({
           latestFileSaveForUnloadRef,
           markPendingLocalFileContent,
           operationSource: designSaveOperationSourceRef.current,
-          expectedActorEmail,
+          saveScope: id
+            ? {
+                designId: id,
+                actorScope: designSaveActorScope,
+                actorEmail: expectedActorEmail,
+              }
+            : undefined,
           pendingFileSavesRef,
           saveFileContent,
           setTimer: (callback, delayMs) => window.setTimeout(callback, delayMs),
@@ -760,6 +767,8 @@ export function useEditorFilesAndSaving({
     },
     [
       createFileSaveOutboxEntry,
+      id,
+      designSaveActorScope,
       expectedActorEmail,
       journalOutboxEntry,
       markPendingLocalFileContent,
