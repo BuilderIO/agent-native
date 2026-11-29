@@ -243,6 +243,7 @@ export function renderSingleScreenCanvas({
     handleInScreenGradientEditChange,
     statePreviewTarget,
     handleElementMarqueeSelect,
+    activeLocalhostWritablePath,
   } = editorLayerActions;
   const { handleIframeHotkey, handleKScaleStyleBatchChange } =
     editorScreenRendering;
@@ -416,6 +417,11 @@ export function renderSingleScreenCanvas({
             : undefined
         }
         blockPreviewInteraction={remoteVisualEditPending && mode === "interact"}
+        writableSourcePath={
+          canEditDesign && !activeScreenSnapshotOnly
+            ? activeLocalhostWritablePath
+            : undefined
+        }
         onExternalContentSnapshot={
           activeScreenSnapshotOnly
             ? undefined
