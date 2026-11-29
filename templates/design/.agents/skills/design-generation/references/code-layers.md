@@ -81,3 +81,5 @@ ids, component name, file, and line) before falling back to selectors.
   literal slice above and never include generic structural transforms,
   breakpoint writes, dynamic expressions, repeated renders, shared component
   definitions, generated/out-of-root paths, or remote URLs.
+
+Use `inspect-root-css-variable` to locate a named, literal custom property in the embedded stylesheets of one inline HTML screen. Pass `designId`, `fileId`, and `property` (for example, `--ink`). Each declaration includes its authored value, priority, enclosing media queries and half-open UTF-16 ranges in the returned file revision. Inspect all matching declarations and choose the intended scope before editing. Check `truncated` and `uninspectedSources` for additional candidates. Use the browser to establish the computed value at the desired viewport.
