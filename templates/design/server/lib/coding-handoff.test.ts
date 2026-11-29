@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { assert, describe, expect, it } from "vitest";
 
 import {
   buildCodingHandoffPrompt,
@@ -136,9 +136,11 @@ describe("coding handoff helpers", () => {
       resolvedCssVars: { "--ink": "green" },
     });
 
-    expect(files[0].content).toContain(styles);
-    expect(files[0].content.indexOf("--ink: green")).toBeGreaterThan(
-      files[0].content.indexOf(styles) + styles.length,
+    const html = files[0]?.content;
+    assert.isString(html);
+    expect(html).toContain(styles);
+    expect(html.indexOf("--ink: green")).toBeGreaterThan(
+      html.indexOf(styles) + styles.length,
     );
   });
 
@@ -155,7 +157,7 @@ describe("coding handoff helpers", () => {
       resolvedCssVars,
     });
 
-    expect(payload.files[0].content).toBe(source);
+    expect(payload.files[0]?.content).toBe(source);
     expect(payload.appliedDesignTokens).toEqual(resolvedCssVars);
     expect(buildDesignHandoffMarkdown(payload)).toContain("--accent: blue;");
   });

@@ -143,7 +143,7 @@ function injectResolvedTokensIntoHtml(
     body?.sourceCodeLocation?.endTag?.startOffset ??
     html?.sourceCodeLocation?.endTag?.startOffset ??
     content.length;
-  const styleBlock = `<style data-applied-design-tokens>\n:root {\n${decls.replaceAll("<", "\\3c ")}\n}</style>`;
+  const styleBlock = `<style data-applied-design-tokens>\n:root {\n${decls.replace(/</g, "\\3c ")}\n}</style>`;
   return content.slice(0, insertAt) + styleBlock + content.slice(insertAt);
 }
 
