@@ -254,7 +254,11 @@ describe("visual style controls", () => {
       expect.objectContaining({ source: "scrub", phase: "preview" }),
     );
 
-    act(() => cancelActiveScrubInputs());
+    let cancelled = false;
+    act(() => {
+      cancelled = cancelActiveScrubInputs();
+    });
+    expect(cancelled).toBe(true);
     expect(onChange.mock.calls.slice(-2)).toEqual([
       [10, expect.objectContaining({ source: "scrub", phase: "preview" })],
       [10, expect.objectContaining({ source: "scrub", phase: "cancel" })],
@@ -264,6 +268,10 @@ describe("visual style controls", () => {
       20,
       expect.objectContaining({ phase: "commit" }),
     );
+    act(() => {
+      cancelled = cancelActiveScrubInputs();
+    });
+    expect(cancelled).toBe(false);
 
     act(() => input.dispatchEvent(pointer("pointerdown", 2, 0)));
     act(() => dragContainer.dispatchEvent(pointer("pointermove", 2, 10)));

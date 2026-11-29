@@ -625,7 +625,13 @@ export function handleDesignHotkey(
     return runSharedCanvasCommand();
   }
 
-  if (event.key === "Escape") return run(props.onEscape);
+  if (event.key === "Escape") {
+    if (cancelActiveScrubInputs()) {
+      prevent();
+      return true;
+    }
+    return run(props.onEscape);
+  }
   if (event.key === "Enter") {
     if (
       isNativeKeyboardActivationTarget(event.target) &&
