@@ -269,8 +269,13 @@ export function stripGeneratedShaderRuntimes(html: string): string {
   return compact;
 }
 
-export function ensureNativeShaderRuntime(html: string): string {
-  const tag = `<script ${NATIVE_RUNTIME_ATTR} data-runtime-version="2">\n${NATIVE_SHADER_RUNTIME_SOURCE}\n</script>`;
+export function ensureNativeShaderRuntime(
+  html: string,
+  runtimeUrl?: URL,
+): string {
+  const tag = runtimeUrl
+    ? `<script ${NATIVE_RUNTIME_ATTR} data-runtime-version="2" src="${runtimeUrl.href.replaceAll("&", "&amp;").replaceAll('"', "&quot;")}"></script>`
+    : `<script ${NATIVE_RUNTIME_ATTR} data-runtime-version="2">\n${NATIVE_SHADER_RUNTIME_SOURCE}\n</script>`;
   const scripts = inspectRuntimeScripts(html).filter((script) => script.native);
   if (scripts.length > 1 || scripts.some((script) => !script.verified))
     throw new Error("Native shader runtime marker has unrecognized content");

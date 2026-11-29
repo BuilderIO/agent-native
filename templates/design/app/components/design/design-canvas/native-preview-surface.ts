@@ -1,6 +1,7 @@
 import { injectDocumentMarkup } from "@agent-native/core/shared";
 import { sourceContentHash } from "@shared/source-workspace";
 
+import nativeShaderRuntimeUrl from "../../../../.generated/preview-assets/native-shader-runtime.js?url";
 import { attachNativePreviewViewportPublisher } from "../bridge/native-preview-viewport-transport";
 import { installNativeWorkerBroker } from "../bridge/native-worker-broker";
 import { withNativeShaderRuntime } from "./local-runtime";
@@ -54,8 +55,14 @@ export function prepareNativePreviewSurface({
   animationEpochMs?: number;
 }): NativePreviewSurfaceDocument {
   const revision = sourceContentHash(html);
+  const runtimeAsset =
+    profile === "interactive" &&
+    sandbox.split(/\s+/).includes("allow-same-origin") &&
+    baseHref
+      ? new URL(nativeShaderRuntimeUrl, baseHref)
+      : undefined;
   let runtimeHtml = injectDocumentMarkup(
-    withNativeShaderRuntime(html, alwaysRuntime),
+    withNativeShaderRuntime(html, alwaysRuntime, runtimeAsset),
     `<meta data-agent-native-preview-revision="${revision}">`,
     { target: "head" },
   );

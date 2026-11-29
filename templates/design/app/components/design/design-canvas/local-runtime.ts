@@ -45,10 +45,11 @@ const NATIVE_MANIFEST_TAG =
 export function withNativeShaderRuntime(
   document: string,
   always = false,
+  runtimeUrl?: URL,
 ): string {
   return always ||
     NATIVE_MANIFEST_TAG.test(document) ||
     document.includes("data-agent-native-native-shader-runtime")
-    ? ensureNativeShaderRuntime(document)
+    ? ensureNativeShaderRuntime(document, runtimeUrl)
     : document;
 }

@@ -115,6 +115,11 @@ function generatedModuleSrc(name: string, compiled: string): string {
       : compiled;
   if (name === "native-shader-runtime" && reviewed === compiled)
     throw new Error("The generated worker bundle marker is missing.");
+  if (name === "native-shader-runtime") {
+    const assets = join(designRoot, ".generated", "preview-assets");
+    mkdirSync(assets, { recursive: true });
+    writeGeneratedFile(join(assets, "native-shader-runtime.js"), reviewed);
+  }
   const escaped = reviewed
     .replace(/\\/g, "\\\\")
     .replace(/`/g, "\\`")

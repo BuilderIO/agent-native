@@ -1076,6 +1076,32 @@ if (values.out) {
     closeSync(snapshot);
   }
 }
+if (values.out) {
+  const frames = [];
+  for (const frame of page.frames()) {
+    if (frame === page.mainFrame()) continue;
+    try {
+      frames.push(
+        await frame.evaluate(() => {
+          const script = document.querySelector<HTMLScriptElement>(
+            "script[data-agent-native-native-shader-runtime]",
+          );
+          return {
+            hasRuntime: Boolean(Reflect.get(window, "__anNativeShaders")),
+            inlineChars: script?.textContent?.length ?? 0,
+            hasExternalScript: Boolean(script?.src),
+            fetchedRuntime: Boolean(
+              script?.src && performance.getEntriesByName(script.src).length,
+            ),
+          };
+        }),
+      );
+    } catch (error) {
+      if (!frame.isDetached()) throw error;
+    }
+  }
+  writeFileSync(values.out + ".runtime-execution.json", JSON.stringify(frames));
+}
 await browser.close();
 await deleteSeededDesign();
 console.log(
