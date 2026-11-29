@@ -52,21 +52,26 @@ export function applyOneEdit(
   const exact = countOccurrences(content, search);
   if (exact === 1) return content.split(search).join(replace);
 
-  const pattern = escapeRegExp(search).replace(/\s+/g, "\\s+");
-  const re = new RegExp(pattern, "g");
-  const matches = content.match(re);
-  const flexible = matches ? matches.length : 0;
-  if (flexible === 1) {
-    return content.replace(re, () => replace);
-  }
-  if (flexible > 1) {
+  // Lookahead so self-overlapping hits ("aa" in "aaa") count as ambiguous
+  // instead of silently editing the first one.
+  const re = new RegExp(
+    `(?=(${escapeRegExp(search).replace(/\s+/g, "\\s+")}))`,
+    "g",
+  );
+  const matches = Array.from(content.matchAll(re));
+  const flexible = matches.length;
+  if (flexible > 1 || exact > 1) {
     const detail =
       exact > 1
         ? `${exact} places (exact) and ${flexible} places (whitespace-insensitive)`
         : `${flexible} places (whitespace-insensitive)`;
     throw new ApplyEditConflictError(
-      `Edit ${index + 1}: "search" matched ${detail}${matchLinesHint(content, matches ? re : null)} — add more surrounding context so it matches exactly one location.`,
+      `Edit ${index + 1}: "search" matched ${detail}${matchLinesHint(content, re)} — add more surrounding context so it matches exactly one location.`,
     );
+  }
+  const only = matches[0];
+  if (only?.index !== undefined && only[1] !== undefined) {
+    return `${content.slice(0, only.index)}${replace}${content.slice(only.index + only[1].length)}`;
   }
 
   throw new ApplyEditConflictError(

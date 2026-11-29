@@ -148,6 +148,16 @@ describe("edit-design action schema", () => {
     expect(content).toBe(`<main><button>Start</button></main>`);
   });
 
+  it("tells the agent a rejected batch was not saved", () => {
+    expect(() =>
+      applySearchReplaceEdits("<p>x</p><p>x</p>", [
+        { search: "x", replace: "y" },
+      ]),
+    ).toThrow(
+      /None of the edits in this batch were saved.*get-design-snapshot/,
+    );
+  });
+
   it("matches a unique whitespace-insensitive edit", () => {
     const { content, applied } = applySearchReplaceEdits(
       `<div>\n  <span>label</span>\n</div>`,

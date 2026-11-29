@@ -141,7 +141,10 @@ export function applySearchReplaceEdits(
     return applyEditsInOrder(content, edits, applyOneEditWithStableIdFallback);
   } catch (error) {
     if (!(error instanceof ApplyEditConflictError)) throw error;
-    throw new NoWriteError(error.message, designEditConflictOptions());
+    throw new NoWriteError(
+      `${error.message} None of the edits in this batch were saved. Re-read the current file with get-design-snapshot, then retry all intended edits with enough context to match each one uniquely, in smaller sequential batches if needed.`,
+      designEditConflictOptions(),
+    );
   }
 }
 
