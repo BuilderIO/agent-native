@@ -635,7 +635,7 @@ export function useEditorSelectionAndStyles({
     (screenId: string, info: ElementInfo | null) => {
       if (isWheelCameraGestureActive()) { hoverStep("camera active"); return; }
       hoverStep("camera idle");
-      const projection = getCodeLayerProjectionForScreen(screenId);
+      const projection = info ? getCodeLayerProjectionForScreen(screenId) : null;
       hoverStep("get projection return");
       const nextHovered = info
         ? projection
