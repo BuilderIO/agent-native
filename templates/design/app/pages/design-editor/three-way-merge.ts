@@ -1,3 +1,4 @@
+import { mergeMovedTextLeaf } from "@shared/code-layer";
 import DiffMatchPatch from "diff-match-patch";
 
 const { DIFF_DELETE, DIFF_EQUAL } = DiffMatchPatch;
@@ -52,7 +53,9 @@ function hunksFromBase(
  * touch, so a merge never depends on fuzzy matching: there is no match
  * threshold or distance to tune, an edit either lands exactly where it was made
  * or the merge is refused. Identical hunks (both sides made the same edit)
- * collapse into one. Returns null for any overlap, so a same-spot conflict
+ * collapse into one. An overlapping hunk can still carry a plain text edit to a uniquely
+ * identified leaf that the other side moved intact. Other overlaps return
+ * null, so a same-spot conflict
  * stays the caller's to surface. Two different insertions at the very same
  * point are an overlap too, unless the caller opts into
  * `keepBothInsertionsAtSamePoint`, which keeps both with theirs first and mine
@@ -114,7 +117,7 @@ export function threeWayMergeContent({
         previous.side = "both";
         continue;
       }
-      return null;
+      return mergeMovedTextLeaf(base, mine, theirs);
     }
     merged.push(hunk);
   }
