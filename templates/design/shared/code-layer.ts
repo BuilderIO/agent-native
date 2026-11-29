@@ -3554,6 +3554,18 @@ export function releaseOlderProjectionRevisions(keep: number) {
   }
 }
 
+export function releaseUnprojectedParseEntries() {
+  const pinned = new Set<string>();
+  for (const owner of pinnedDocumentsByOwner.values()) {
+    for (const html of owner.values()) pinned.add(html);
+  }
+  for (const html of parsedElementsCache.keys()) {
+    if (pinned.has(html) || projectionCache.has(html)) continue;
+    parsedElementsCache.delete(html);
+    parsedElementsCacheChars -= html.length;
+  }
+}
+
 export function measureRetainedLayerEntries() {
   let projectedNodes = 0;
   let builds = 0;

@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   e2e:
-    name: Inactive revisions - ${{ matrix.profile }}
+    name: Restore screen selection - ${{ matrix.profile }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -23,7 +23,7 @@ jobs:
       fail-fast: false
       matrix:
         shard: [runtime-budget]
-        profile: [release]
+        profile: [control, release]
     services:
       postgres:
         image: ghcr.io/builderio/agent-native-ci-postgres-fallback:17-alpine

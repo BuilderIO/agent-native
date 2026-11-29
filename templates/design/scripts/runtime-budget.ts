@@ -776,6 +776,37 @@ if (profile !== "full" && profile !== "without-duplicate")
   throw new Error("Missing workload profile");
 const roundsToMeasure = 8;
 let completedRounds = 0;
+async function visitScreenLayers(names: readonly string[]) {
+      for (const name of names) {
+        await focusScreen(name);
+        const filename = `${name.toLowerCase().replace(" ", "-")}.html`;
+        const editor = page.locator(
+          `[data-screen-shell]:has([data-frame-title][title="${filename}" i]) iframe[data-design-preview-iframe]`,
+        );
+        const box = await settledBox(editor);
+        // A selected screen's drag surface can cover its content and take the click.
+        await page.keyboard.press("Escape");
+        await editorFrame(filename)
+          .locator('[data-agent-native-edit-overlay="shield"]')
+          .first()
+          .waitFor({ state: "attached", timeout: 30_000 });
+        await page.keyboard.down("ControlOrMeta");
+        await page.mouse.click(
+          box.x + box.width / 2,
+          Math.min(box.y + Math.min(box.height / 2, 200), 680),
+        );
+        await page.keyboard.up("ControlOrMeta");
+        const selectedRows = tree.locator(
+          '[role="treeitem"][aria-selected="true"] [data-layer-row-button]',
+        );
+        const selectedInsideScreen = async () =>
+          (await selectedRows.count()) > 0 &&
+          (await selectedRows.first().innerText()).trim() !== name;
+        if (!(await until(selectedInsideScreen, 10_000))) return false;
+        await page.waitForTimeout(1200);
+      }
+      return true;
+}
 async function runSession() {
   for (let iteration = 0; iteration < roundsToMeasure; iteration += 1) {
     console.log(`iteration ${iteration + 1}`);
@@ -960,37 +991,9 @@ async function runSession() {
       zoomCycleRemounts += await countSince("previewRemounts", startedAt);
       return arrivedEverywhere;
     });
-    await step("visits", async () => {
+    await step("visits", () => {
       const start = (iteration * 3) % visits.length;
-      for (const name of visits.slice(start, start + 3)) {
-        await focusScreen(name);
-        const filename = `${name.toLowerCase().replace(" ", "-")}.html`;
-        const editor = page.locator(
-          `[data-screen-shell]:has([data-frame-title][title="${filename}" i]) iframe[data-design-preview-iframe]`,
-        );
-        const box = await settledBox(editor);
-        // A selected screen's drag surface can cover its content and take the click.
-        await page.keyboard.press("Escape");
-        await editorFrame(filename)
-          .locator('[data-agent-native-edit-overlay="shield"]')
-          .first()
-          .waitFor({ state: "attached", timeout: 30_000 });
-        await page.keyboard.down("ControlOrMeta");
-        await page.mouse.click(
-          box.x + box.width / 2,
-          Math.min(box.y + Math.min(box.height / 2, 200), 680),
-        );
-        await page.keyboard.up("ControlOrMeta");
-        const selectedRows = tree.locator(
-          '[role="treeitem"][aria-selected="true"] [data-layer-row-button]',
-        );
-        const selectedInsideScreen = async () =>
-          (await selectedRows.count()) > 0 &&
-          (await selectedRows.first().innerText()).trim() !== name;
-        if (!(await until(selectedInsideScreen, 10_000))) return false;
-        await page.waitForTimeout(1200);
-      }
-      return true;
+      return visitScreenLayers(visits.slice(start, start + 3));
     });
     await page.keyboard.press("Escape");
     await step("finalZoom", () => zoomTo(8));
@@ -1028,7 +1031,7 @@ try {
 }
 
 if (values.out && completedRounds === roundsToMeasure && !failedSteps.length) {
-  for (const stage of ["settled", "keep-two", "keep-one"]) {
+  for (const stage of ["settled", "keep-two", "keep-one", "parse-only"]) {
     if (stage !== "settled" && process.env.QA_RELEASE_ARM === "release") {
       await page.evaluate((stage) => (window as Window & {__qaReleaseInactive: (stage: string) => void}).__qaReleaseInactive(stage), stage);
     }
@@ -1037,6 +1040,14 @@ if (values.out && completedRounds === roundsToMeasure && !failedSteps.length) {
     const counters = await page.evaluate(() => (window as Window & {__qaRetainedCounts: () => unknown}).__qaRetainedCounts());
     appendFileSync(values.out + ".release.ndjson", JSON.stringify({stage,memory,counters}) + "\n");
   }
+  const revisitStart = await now();
+  const success = await visitScreenLayers(["Settings 4", "Catalog 2", "Article 3"]);
+  if (!success) failedSteps.push("post-release screen selection");
+  await page.keyboard.press("Escape");
+  if (!await zoomTo(8)) failedSteps.push("post-release zoom");
+  const memory = await readRendererMemory();
+  appendFileSync(values.out + ".revisit.json", JSON.stringify({success,memory,ms:await now()-revisitStart,worstFrameMs:await worstFrameSince(revisitStart)}));
+
 }
 
 const {profile: sampled} = await cdp.send("HeapProfiler.stopSampling");

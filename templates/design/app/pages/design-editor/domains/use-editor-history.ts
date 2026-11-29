@@ -32,7 +32,7 @@ import {
   captureHistorySelectionFromOwners,
 } from "@/pages/design-editor/history-identity";
 
-import { measureRetainedLayerEntries, releaseOlderProjectionRevisions } from "../../../../shared/code-layer";
+import { measureRetainedLayerEntries, releaseOlderProjectionRevisions, releaseUnprojectedParseEntries } from "../../../../shared/code-layer";
 import {
   type CodeLayerOwner,
   collectCodeLayerAncestors,
@@ -463,6 +463,7 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
     target.__qaReleaseInactive = (stage) => {
       if (stage === "keep-two") releaseOlderProjectionRevisions(2);
       else if (stage === "keep-one") releaseOlderProjectionRevisions(1);
+      else if (stage === "parse-only") releaseUnprojectedParseEntries();
       else throw new Error("Unknown release stage");
     };
     target.__qaRetainedCounts = () => {
