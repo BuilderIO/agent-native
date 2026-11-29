@@ -1458,6 +1458,8 @@ export default {
     returnToCurrentScreen: "Return to current page",
     openScreenOverview: "Open page overview",
     currentScreen: "Current page",
+    viewSettingOverviewOnly: "Available in page overview",
+    viewSettingPageOnly: "Available when a page is open",
     screenOverview: "Page overview",
     devicePreview: "Device preview",
     devices: {
@@ -1853,6 +1855,11 @@ export default {
     toggleCommentsHide: "Hide comments",
     sendTo: "Send to",
     sendToAgents: "Agents",
+    pasteUnavailable: "Copy a layer or image to paste it",
+    pasteToReplaceUnavailable:
+      "Copy one layer or image to replace the selection",
+    pastePropsUnavailable: "Copy properties from a layer to paste them",
+    removeAutoLayoutUnavailable: "The selection doesn't use auto layout",
     copyAgentPrompt: "Copy agent prompt",
   },
   layersPanel: {
