@@ -15724,6 +15724,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       var reused = exactCoverSpanForRange(range);
       if (reused) {
         if (!applyInlineStyleProperty(reused, property, value)) return false;
+        unwrapTagsResettingStyle(reused, property, value);
         selection.removeAllRanges();
         var reusedRange = document.createRange();
         reusedRange.selectNodeContents(reused);
@@ -15745,6 +15746,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         span.appendChild(contents);
         range.insertNode(span);
       }
+      unwrapTagsResettingStyle(span, property, value);
       selection.removeAllRanges();
       var nextRange = document.createRange();
       nextRange.selectNodeContents(span);
@@ -15806,6 +15808,23 @@ export const editorChromeBridgeScript: string = `"use strict";
       var text = target.textContent || "";
       return !!text.trim() && range.toString() === text;
     }
+    function unwrapTagsResettingStyle(root, property, value) {
+      var cssProperty = normalizeCssPropertyName(property);
+      var valueText = String(value ?? "");
+      var tags = "";
+      if (cssProperty === "font-weight" && valueText !== "") {
+        if (valueText === "normal" || Number(valueText) < 600) tags = "b, strong";
+      } else if (cssProperty === "font-style" && valueText === "normal") {
+        tags = "i, em";
+      }
+      if (!tags) return;
+      Array.prototype.forEach.call(
+        root.querySelectorAll(tags),
+        function(child) {
+          child.replaceWith(...Array.from(child.childNodes));
+        }
+      );
+    }
     function applyWholeTextStyle(target, property, value) {
       var cssProperty = normalizeCssPropertyName(property);
       if (!cssProperty) return false;
@@ -15820,6 +15839,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           if (!child.getAttribute("style")) child.removeAttribute("style");
         }
       );
+      unwrapTagsResettingStyle(target, cssProperty, value);
       window.parent.postMessage(
         {
           type: "visual-style-change",
