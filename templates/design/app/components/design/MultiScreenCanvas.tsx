@@ -2509,6 +2509,9 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       lastCameraCommandZoomRef.current = null;
       lastCameraCommandControlledZoomRef.current = null;
     }
+    if (wheelGestureActiveRef.current && zoom === lastReportedZoomRef.current) {
+      return;
+    }
     const fitZooms = widgetFitZoomsRef.current;
     if (zoom === previousZoom) {
       // The editor caught up with the latest fit; older reports can no longer
