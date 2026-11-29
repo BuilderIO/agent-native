@@ -12636,22 +12636,26 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       // Painted counts from the mount: a preview reports paint frames after
       // its document shows, and a demoted editor stays up until its preview
       // paints. Either needs its source the whole time.
-      paintedIds: new Set([
-        ...paintedStaticPreviewIds,
-        ...screenContentById.keys(),
-        ...canvasFrames
+      paintedIds: new Set(
+        canvasFrames
           .filter(
             ({ screen }) =>
-              admittedIframeIds.has(screen.id) &&
-              (screen.sourceState ?? "ready") === "ready",
+              (screen.sourceState ?? "ready") === "ready" &&
+              (paintedStaticPreviewIds.has(screen.id) ||
+                screenContentById.has(screen.id) ||
+                admittedIframeIds.has(screen.id)),
           )
           .map(({ screen }) => screen.id),
-      ]),
+      ),
       viewport: cameraMoving
         ? null
         : getOverscannedViewportCanvasBounds(surfaceSize, pan, canvasZoom, 0),
       overscannedViewport: nearby,
-      previewOrder: needsLiveEditorAdmission ? "distance" : "board",
+      previewOrder: cameraMoving
+        ? "suspended"
+        : needsLiveEditorAdmission
+          ? "distance"
+          : "board",
     });
     const previous = sourceDemandRef.current;
     // Mid-gesture the new view is unknown, so every source the last settled
