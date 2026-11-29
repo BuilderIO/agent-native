@@ -8,6 +8,14 @@ const agentNativePlugins = agentNative as unknown as (
 ) => any[];
 
 export default defineConfig({
+  ...(process.env.DESIGN_FOOTPRINT_PROFILE_MAP === "allocation"
+    ? {
+        build: {
+          sourcemap: "hidden" as const,
+          rollupOptions: { output: { sourcemapExcludeSources: true } },
+        },
+      }
+    : {}),
   plugins: [
     ...reactRouterPlugins(),
     ...agentNativePlugins({

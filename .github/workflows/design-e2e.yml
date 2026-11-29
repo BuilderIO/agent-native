@@ -100,6 +100,8 @@ jobs:
         if: matrix.shard == 'runtime-budget'
         working-directory: templates/design
         timeout-minutes: 20
+        env:
+          DESIGN_FOOTPRINT_PROFILE_MAP: ${{ inputs.workload }}
         run: pnpm build
 
       - name: Measure the runtime budget
@@ -130,6 +132,7 @@ jobs:
             exit 1
           fi
           case "$WORKLOAD" in
+            allocation) cases=(dashboard empty); export DESIGN_FOOTPRINT_PROFILE=1 ;;
             image-viewport) cases=(images); export DESIGN_FOOTPRINT_VISIBLE_FIRST=1 ;;
             drag) cases=(editable-path); export DESIGN_FOOTPRINT_DRAG=1 ;;
             scheduler) cases=(chrome-blank dashboard empty); export DESIGN_FOOTPRINT_HEADED=1 ;;

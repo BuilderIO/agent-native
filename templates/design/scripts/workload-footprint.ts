@@ -4,6 +4,7 @@ import { appendFileSync, readFileSync, readdirSync, existsSync } from "node:fs";
 
 import { chromium, type Page } from "@playwright/test";
 
+import { profileRoute } from "./workload-allocation.ts";
 import {
   digest,
   escapeText,
@@ -765,10 +766,18 @@ try {
       "Linux Chromium process-tree PSS, RSS, private clean+dirty; natural settle. JS only page isolates.",
   });
   const home = await ctx.newPage();
-  if (workload !== "chrome-blank")
+  const allocationProfile = process.env.DESIGN_FOOTPRINT_PROFILE === "1";
+  if (!allocationProfile && workload !== "chrome-blank")
     await home.goto(base + "/home", { waitUntil: "networkidle" });
   await measure("zero");
-  if (process.env.DESIGN_FOOTPRINT_DRAG === "1") {
+  if (allocationProfile) {
+    const id = workload === "empty" ? await create() : null;
+    const profile = await profileRoute(home, async () => {
+      if (id) await open(home, id);
+      else await home.goto(base + "/home", { waitUntil: "networkidle" });
+    });
+    emit("cold-retained-allocation", profile);
+  } else if (process.env.DESIGN_FOOTPRINT_DRAG === "1") {
     assert.equal(workload, "editable-path");
     const id = await create();
     pages.push(home);
@@ -877,6 +886,7 @@ try {
     }
   }
   if (
+    !allocationProfile &&
     process.env.DESIGN_FOOTPRINT_DRAG !== "1" &&
     workload !== "chrome-blank" &&
     workload !== "dashboard"
