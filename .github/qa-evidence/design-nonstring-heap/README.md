@@ -55,3 +55,21 @@ The two representative maximum-retention projection/parse paths run from the wor
 The initial zero-edit report failed during source-map decoration. Its isolated repeat accounts for 3,757,456 directly mapped and 118,458,491 unmapped non-string bytes. The compressed intermediate and location map in dashboard-0 reproduce its report using the [offline decorator](https://github.com/BuilderIO/agent-native/blob/8d34a3eab1/templates/design/scripts/decorate-object-owners.ts) with the --replay flag after decompressing both files. The original eight-round report succeeded using the earlier analyzer. It traced safe source sites on representative paths and did not calculate direct-byte source coverage. The [real V8 regression](https://github.com/BuilderIO/agent-native/blob/8d34a3eab1/.github/qa-evidence/dashboard-ownership/check-v8-reporter.py) exercises valid, empty and malformed source maps and offline replay.
 
 Both twelve-round, active-editor attempts reached the 150-minute runtime step limit. No usable full twelve-round graph was produced. Only the allocation profile and script map from the string capture provide twelve-round attribution.
+
+## Last-editor cache release and reopen cost
+
+A fresh pair of runners completed eight edit rounds and then left and reopened the 48-screen board four times in the same window. Each reopening found the Move tool, visible screen card, and an attached preview iframe. Each then selected the Dashboard 2 layer row and verified that the live heading had settled. Both arms completed every edit and reopen. The two active-session end-of-run gates remained above their 600 MB editor / 700 MB total thresholds in both arms.
+
+| Post-GC editor heap, MB | Control | Release |
+| --- | ---: | ---: |
+| Edited board | 712.01 | 709.38 |
+| Dashboard immediately after unmount | 596.83 | 515.26 |
+| Dashboard after six idle minutes | 396.16 | 246.44 |
+| Board after first reopen | 413.15 | 274.90 |
+| Board after fourth reopen | 422.44 | 284.87 |
+
+Last-editor release reduced the six-minute dashboard measurement by 149.71 MB. The median over four reopens was 1,379 / 1,280 ms for click to tool and visible card (control / release), 2,449 / 2,167 ms to attached preview iframe, and 6,937 / 6,750 ms for a separate focus command to reach a settled visible heading. First-cycle focus was 7,642 / 7,838 ms. One runner per arm and substantial per-cycle variation limit the latency comparison. Iframe attachment precedes painted pixels.
+
+[Exact cache release comparison](./cache-release-comparison.json) · [Paired production builds and browser workload](https://github.com/BuilderIO/agent-native/actions/runs/46231357379) · [Resolved #10076 integration](https://github.com/BuilderIO/agent-native/commit/6c8903a192953fc5fc8cadd315eea34421b6e8a7)
+
+Earlier allocation sampling began on the cold dashboard for zero edits and before the third round for eight edits. The matched dashboard heap snapshots above both use the six-minute post-unmount phase.

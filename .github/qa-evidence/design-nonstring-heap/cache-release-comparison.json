@@ -1,0 +1,228 @@
+{
+  "control": {
+    "completedRounds": 8,
+    "failedSteps": 0,
+    "browser": "153.0.8010.12",
+    "phases": {
+      "initial-dashboard": {
+        "screens": 0,
+        "previews": 0,
+        "editorHeapMB": 31.904812,
+        "totalHeapMB": 34.022816,
+        "editorDocuments": 1,
+        "totalDocuments": 2
+      },
+      "edited-board": {
+        "screens": 48,
+        "previews": 21,
+        "editorHeapMB": 712.007476,
+        "totalHeapMB": 746.928392,
+        "editorDocuments": 7,
+        "totalDocuments": 28
+      },
+      "dashboard-after-unmount": {
+        "screens": 0,
+        "previews": 0,
+        "editorHeapMB": 596.832448,
+        "totalHeapMB": 602.8486,
+        "editorDocuments": 6,
+        "totalDocuments": 8
+      },
+      "dashboard-one-minute": {
+        "screens": 0,
+        "previews": 0,
+        "editorHeapMB": 596.091516,
+        "totalHeapMB": 602.10898,
+        "editorDocuments": 6,
+        "totalDocuments": 8
+      },
+      "dashboard-six-minutes": {
+        "screens": 0,
+        "previews": 0,
+        "editorHeapMB": 396.1579,
+        "totalHeapMB": 402.138492,
+        "editorDocuments": 6,
+        "totalDocuments": 8
+      },
+      "reopened-board-0": {
+        "screens": 48,
+        "previews": 9,
+        "editorHeapMB": 413.15178,
+        "totalHeapMB": 430.892704,
+        "editorDocuments": 7,
+        "totalDocuments": 16
+      },
+      "reopened-board-1": {
+        "screens": 48,
+        "previews": 9,
+        "editorHeapMB": 419.748616,
+        "totalHeapMB": 437.91929600000003,
+        "editorDocuments": 7,
+        "totalDocuments": 16
+      },
+      "reopened-board-2": {
+        "screens": 48,
+        "previews": 9,
+        "editorHeapMB": 422.480992,
+        "totalHeapMB": 440.18214800000004,
+        "editorDocuments": 7,
+        "totalDocuments": 16
+      },
+      "reopened-board-3": {
+        "screens": 48,
+        "previews": 9,
+        "editorHeapMB": 422.435504,
+        "totalHeapMB": 440.08127199999996,
+        "editorDocuments": 7,
+        "totalDocuments": 16
+      }
+    },
+    "latencies": [
+      {
+        "cycle": 0,
+        "visibleMs": 1886.0475239998195,
+        "firstFrameMs": 2480.8344169999473,
+        "focusMs": 7642.005756000057
+      },
+      {
+        "cycle": 1,
+        "visibleMs": 1152.4930980000645,
+        "firstFrameMs": 2247.469250000082,
+        "focusMs": 6761.465816000011
+      },
+      {
+        "cycle": 2,
+        "visibleMs": 1606.0672730000224,
+        "firstFrameMs": 2416.6395839999896,
+        "focusMs": 7039.778794999933
+      },
+      {
+        "cycle": 3,
+        "visibleMs": 1076.2039929998573,
+        "firstFrameMs": 2521.6330440000165,
+        "focusMs": 6834.565080000088
+      }
+    ],
+    "medianLatency": {
+      "visibleMs": 1379.2801855000434,
+      "firstFrameMs": 2448.7370004999684,
+      "focusMs": 6937.17193750001
+    },
+    "editorHeapEndMB": 711.999028,
+    "visibleRefreshes": 0,
+    "editorHeapGrowthPerIterationMB": 36.788852666666656
+  },
+  "release": {
+    "completedRounds": 8,
+    "failedSteps": 0,
+    "browser": "153.0.8010.12",
+    "phases": {
+      "initial-dashboard": {
+        "screens": 0,
+        "previews": 0,
+        "editorHeapMB": 31.511128,
+        "totalHeapMB": 33.640212,
+        "editorDocuments": 1,
+        "totalDocuments": 2
+      },
+      "edited-board": {
+        "screens": 48,
+        "previews": 21,
+        "editorHeapMB": 709.376028,
+        "totalHeapMB": 744.702772,
+        "editorDocuments": 7,
+        "totalDocuments": 27
+      },
+      "dashboard-after-unmount": {
+        "screens": 0,
+        "previews": 0,
+        "editorHeapMB": 515.256952,
+        "totalHeapMB": 518.017468,
+        "editorDocuments": 6,
+        "totalDocuments": 7
+      },
+      "dashboard-one-minute": {
+        "screens": 0,
+        "previews": 0,
+        "editorHeapMB": 514.293972,
+        "totalHeapMB": 517.05586,
+        "editorDocuments": 6,
+        "totalDocuments": 7
+      },
+      "dashboard-six-minutes": {
+        "screens": 0,
+        "previews": 0,
+        "editorHeapMB": 246.443752,
+        "totalHeapMB": 249.20564,
+        "editorDocuments": 6,
+        "totalDocuments": 7
+      },
+      "reopened-board-0": {
+        "screens": 48,
+        "previews": 9,
+        "editorHeapMB": 274.90104,
+        "totalHeapMB": 289.94099200000005,
+        "editorDocuments": 7,
+        "totalDocuments": 15
+      },
+      "reopened-board-1": {
+        "screens": 48,
+        "previews": 9,
+        "editorHeapMB": 282.437308,
+        "totalHeapMB": 296.990216,
+        "editorDocuments": 7,
+        "totalDocuments": 15
+      },
+      "reopened-board-2": {
+        "screens": 48,
+        "previews": 9,
+        "editorHeapMB": 283.793276,
+        "totalHeapMB": 298.39759599999996,
+        "editorDocuments": 7,
+        "totalDocuments": 15
+      },
+      "reopened-board-3": {
+        "screens": 48,
+        "previews": 9,
+        "editorHeapMB": 284.868932,
+        "totalHeapMB": 299.36141999999995,
+        "editorDocuments": 7,
+        "totalDocuments": 15
+      }
+    },
+    "latencies": [
+      {
+        "cycle": 0,
+        "visibleMs": 1760.410947999917,
+        "firstFrameMs": 2284.1440580000635,
+        "focusMs": 7838.079015000025
+      },
+      {
+        "cycle": 1,
+        "visibleMs": 1579.5276349999476,
+        "firstFrameMs": 2335.1777009998914,
+        "focusMs": 6410.821740000043
+      },
+      {
+        "cycle": 2,
+        "visibleMs": 980.4655389999971,
+        "firstFrameMs": 1934.89824400004,
+        "focusMs": 6814.279101999942
+      },
+      {
+        "cycle": 3,
+        "visibleMs": 936.7817870001309,
+        "firstFrameMs": 2049.046377000166,
+        "focusMs": 6685.887581999879
+      }
+    ],
+    "medianLatency": {
+      "visibleMs": 1279.9965869999724,
+      "firstFrameMs": 2166.595217500115,
+      "focusMs": 6750.083341999911
+    },
+    "editorHeapEndMB": 709.450408,
+    "visibleRefreshes": 0,
+    "editorHeapGrowthPerIterationMB": 36.20792066666667
+  }
+}
