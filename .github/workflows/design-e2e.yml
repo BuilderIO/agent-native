@@ -177,6 +177,7 @@ jobs:
         run: |
           pnpm codegen:bridge
           pnpm exec vitest run --maxWorkers=1 \
+            actions/apply-visual-edit.spec.ts \
             actions/inspect-root-css-variable.spec.ts \
             actions/write-local-file.spec.ts \
             app/components/design/MultiScreenCanvas.wheel.test.tsx \
@@ -192,7 +193,8 @@ jobs:
             server/lib/design-versions.manifest.pglite.spec.ts \
             server/lib/root-css-variable-source.spec.ts \
             server/lib/standalone-jsx-export.spec.ts \
-            shared/code-layer.test.ts
+            shared/code-layer.test.ts \
+            shared/code-layer.node-identity.test.ts
 
       - name: Run pre-auth session replay smoke
         if: ${{ !cancelled() && matrix.shard == 2 && steps.run-shard.outcome != 'skipped' }}
