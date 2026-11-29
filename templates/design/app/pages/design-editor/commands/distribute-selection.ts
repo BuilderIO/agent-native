@@ -39,7 +39,7 @@ export interface DistributeSelectionArgs {
   overviewScreens: OverviewScreen[];
   overviewSelectedScreenIds: string[];
   t: (key: string) => string;
-  viewModeRef: RefObject<"single" | "overview">;
+  targetsOverviewScreens: boolean;
 }
 
 export function runDistributeSelection(
@@ -57,13 +57,13 @@ export function runDistributeSelection(
     overviewScreens,
     overviewSelectedScreenIds,
     t,
-    viewModeRef,
+    targetsOverviewScreens,
   }: DistributeSelectionArgs,
   axis: DesignHotkeyDistributeAxis,
 ) {
   if (!canEditDesign) return;
 
-  if (viewModeRef.current === "overview") {
+  if (targetsOverviewScreens) {
     if (overviewSelectedScreenIds.length < 3) return;
     const before = getCanvasFrameGeometry(designDataJsonRef.current);
     const screenRects: AlignableRect[] = [];

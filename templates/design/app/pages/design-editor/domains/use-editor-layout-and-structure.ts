@@ -91,7 +91,10 @@ import {
   type FrameMeasurement,
 } from "../measure-child-rects";
 import { resolveOverviewScreenSourceType } from "../pending-edits";
-import { buildActiveFileNodeIdSet } from "../selection-state";
+import {
+  buildActiveFileNodeIdSet,
+  overviewSelectionTargetsElement,
+} from "../selection-state";
 import { areCommentPinsHidden } from "../tool-state";
 import type { EditorActiveScreenAndGeometry } from "./use-editor-active-screen-and-geometry";
 import type { EditorCanvasAndScreens } from "./use-editor-canvas-and-screens";
@@ -611,7 +614,13 @@ export function useEditorLayoutAndStructure({
           overviewScreens,
           overviewSelectedScreenIds,
           t,
-          viewModeRef,
+          targetsOverviewScreens:
+            viewModeRef.current === "overview" &&
+            !overviewSelectionTargetsElement({
+              selectedElement,
+              selectedLayerIds: selectedLayerIdsState,
+              fileIds: files.map((file) => file.id),
+            }),
         },
         axis,
       );
@@ -628,6 +637,9 @@ export function useEditorLayoutAndStructure({
       measureAlignSelection,
       overviewScreens,
       overviewSelectedScreenIds,
+      selectedElement,
+      selectedLayerIdsState,
+      files,
       t,
     ],
   );
