@@ -903,6 +903,20 @@ async function measureAction(
   let videoPath: string | null = null;
   try {
     await page.addInitScript("globalThis.__name = (fn) => fn;");
+    page.on("console", (message) => {
+      if (message.text().startsWith("wheel-audit")) console.log(label, message.text());
+    });
+    await page.addInitScript(() => {
+      const scope = window === window.top ? "host" : "iframe";
+      window.addEventListener("wheel", (event) => {
+        if (event.ctrlKey) console.debug("wheel-audit native", scope, event.deltaY, event.deltaMode);
+      }, {capture: true, passive: true});
+      if (scope === "host") window.addEventListener("message", (event) => {
+        if (event.data?.type === "embedded-canvas-wheel") {
+          console.debug("wheel-audit forwarded", event.data.deltaY, event.data.steps);
+        }
+      });
+    });
     await page.addInitScript(initScript);
     if (injectedJank || breakInput) {
       await page.addInitScript(testHooksScript, {

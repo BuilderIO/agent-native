@@ -171,6 +171,7 @@ const action: CanvasBenchAction = {
 
     const start = await ctx.checkpoint("start");
     if (!start.visible) ctx.fail(`run ${run}: start shows no screens`);
+    console.log("wheel-audit leg", run, "in", ticksPerLeg, startScale);
     const zoomIn = await wheelZoom(ctx, "in", ticksPerLeg, at);
     const zoomPeak = await readScale(ctx, "at peak");
     if (zoomPeak < TARGET_SCALE * MIN_REACHED_FRACTION) {
@@ -183,8 +184,10 @@ const action: CanvasBenchAction = {
     const liveIframesAtPeak = await countLive(ctx);
     const staticPreviewsAtPeak = await page.locator(STATIC_PREVIEWS).count();
 
+    console.log("wheel-audit leg", run, "out", ticksPerLeg, zoomPeak);
     const zoomOut = await wheelZoom(ctx, "out", ticksPerLeg, at);
     const zoomEnd = await readScale(ctx, "at end");
+    console.log("wheel-audit end", run, zoomEnd);
     if (Math.abs(zoomEnd / startScale - 1) > MAX_RETURN_DRIFT) {
       ctx.fail(
         `run ${run}: zoom returned to ${round(zoomEnd * 100)}%, not within ${MAX_RETURN_DRIFT * 100}% of the ${round(startScale * 100)}% start`,

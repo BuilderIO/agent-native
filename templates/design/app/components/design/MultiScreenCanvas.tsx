@@ -10860,6 +10860,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
         MIN_ZOOM,
         MAX_ZOOM,
       );
+      console.debug("wheel-audit flush", JSON.stringify([currentZoom,zoomGesture.factor,nextZoom]));
       if (nextZoom !== currentZoom) {
         nextPan = getPanForZoomToCursor({
           pan: nextPan,
@@ -10954,6 +10955,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
           atMs: performance.now(),
           previous: zoomGestureDeviceRef.current,
         });
+        console.debug("wheel-audit accepted", JSON.stringify([args.deltaY,steps,device.pinch,delta.y]));
         zoomGestureDeviceRef.current = device;
         enqueueWheelGesture({
           mode: "zoom",
