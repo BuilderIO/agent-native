@@ -1014,6 +1014,20 @@ try {
   await runSession();
 } catch (error) {
   console.error("runtime budget session failed", error);
+  if (values.out) {
+    await page.screenshot({path: values.out + ".failure.png",timeout:10000});
+    const board = await page.evaluate(() => ({
+      focus: document.activeElement?.outerHTML.slice(0, 400),
+      dialogs: Array.from(document.querySelectorAll('[role="dialog"]'), el => el.textContent?.slice(0, 200)),
+      selected: Array.from(document.querySelectorAll('[role="treeitem"][aria-selected="true"]'), el => el.getAttribute('aria-label') ?? el.textContent?.slice(0,100)),
+      screens: Array.from(document.querySelectorAll('[data-screen-shell]')).map(shell => {
+        const title = shell.querySelector('[data-frame-title]')?.getAttribute('title');
+        const box = shell.getBoundingClientRect();
+        return {title,rect:[box.x,box.y,box.width,box.height],live:shell.querySelectorAll('iframe[data-design-preview-iframe]').length,preview:shell.querySelectorAll('iframe[data-screen-static-preview]').length};
+      })
+    }));
+    writeFileSync(values.out + ".failure-state.json", JSON.stringify(board));
+  }
   failedSteps.push(`session (${String(error).split("\n")[0]?.slice(0, 160)})`);
 }
 
