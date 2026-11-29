@@ -34,7 +34,7 @@ try {
       if(event.data?.type!=="element-select" && event.data?.type!=="element-hover") return;
       const frame=[...document.querySelectorAll<HTMLIFrameElement>("iframe[data-design-preview-iframe]")].find(f=>f.contentWindow===event.source);
       const payload=event.data.payload;
-      if(frame && payload) w.__denseEvents.push({type:event.data.type,sourceId:payload.sourceId,tag:payload.tagName,text:payload.textContent,filename:frame.closest("[data-screen-shell]")?.querySelector("[data-frame-title]")?.getAttribute("title"),at:performance.now()});
+      if(frame) w.__denseEvents.push({type:event.data.type,clear:payload===null,sourceId:payload?.sourceId,tag:payload?.tagName,text:payload?.textContent,filename:frame.closest("[data-screen-shell]")?.querySelector("[data-frame-title]")?.getAttribute("title"),at:performance.now()});
     });
   });
   const started=performance.now();
@@ -89,19 +89,53 @@ try {
       run.mountedSourceId=data.id;
       const next=frame.locator("section.s").first().locator("p.c").nth(25);
       await expect(next).toHaveText("Item "+index+".0.25 lorem ipsum dolor");
+      const initialRow = tree.getByRole("treeitem",{selected:true}).locator("[data-layer-row-button]").first();
+      const layerText = async ()=>(await initialRow.textContent())?.trim();
+      const originalLabel = await layerText();
+      if(!originalLabel?.includes("Item "+index+".0.24")) throw Error("Wrong layer after pointer: "+originalLabel);
+      const beforeFocus=await page.evaluate(()=>document.activeElement?.outerHTML.slice(0,140));
       await page.keyboard.press("Tab");
-      await expect.poll(()=>outlines(next,"selection"),{timeout:20000}).toBe(true);
+      await page.waitForTimeout(1600);
+      run.pointerTab={beforeFocus,selected:await layerText(),afterFocus:await page.evaluate(()=>document.activeElement?.outerHTML.slice(0,140))};
+      const originButton=tree.getByRole("button",{name:/./}).filter({hasText:"Item "+index+".0.24"}).first();
+      await originButton.click();
+      await expect.poll(layerText).toBe(originalLabel);
+      await page.keyboard.press("Tab");
+      await expect.poll(layerText,{timeout:20000}).toContain("Item "+index+".0.25");
+      run.tabLabel=await layerText();
       run.tab=await next.getAttribute("data-agent-native-node-id");
+      // Use the selected Layers row to get the source identity the host resolved.
+      // CSS pseudo-hover is scoped out by testing a complete class token.
+      const selectedRow = tree.getByRole("treeitem",{selected:true}).locator("[data-layer-row-button]").first();
+      const nextHostId = await selectedRow.getAttribute("data-layer-node-id");
+      if(!nextHostId) throw Error("Missing selected Layers row after Tab");
+      await page.keyboard.down("Control");
+      await target.hover({force:true});
+      await expect.poll(()=>outlines(target,"highlight"),{timeout:20000}).toBe(true);
+      const highlighted=tree.locator('[data-layer-row-content]').filter({has: page.locator('[data-layer-row-button]')});
+      const highlightedIds = async () => highlighted.evaluateAll(rows => rows.filter(row=>row.classList.contains("bg-[var(--design-editor-layer-hover-color)]")).map(row=>row.querySelector("[data-layer-row-button]")?.getAttribute("data-layer-node-id")));
+      await expect.poll(highlightedIds,{timeout:20000}).toHaveLength(1);
+      run.hostHover=(await highlightedIds())[0];
+      const preHoverId=await originButton.getAttribute("data-layer-node-id");
+      if(run.hostHover!==preHoverId) throw Error("Host hovered wrong layer");
+      if(run.hostHover===nextHostId) throw Error("Layers highlighted the selected sibling");
+      await page.keyboard.up("Control");
+      const beforeLeave=await page.evaluate(()=>performance.now());
+      await page.getByRole("button",{name:"Typography details"}).hover();
+      await page.waitForFunction(({file,at})=>(window as any).__denseEvents.some((e:any)=>e.type==="element-hover" && e.filename===file && e.clear && e.at>=at),{file:filename,at:beforeLeave},{timeout:20000});
+      await expect.poll(highlightedIds,{timeout:20000}).toEqual([]);
+      run.clearConfirmed=true;
       await page.keyboard.press("Shift+Tab");
-      await expect.poll(()=>outlines(target,"selection"),{timeout:20000}).toBe(true);
+      await expect.poll(layerText,{timeout:20000}).toBe(originalLabel);
       run.shiftTab=data.id;
+      await expect.poll(()=>selectedRow.getAttribute("data-layer-node-id"),{timeout:20000}).toBe(run.hostHover);
       if(run.tab===run.shiftTab) throw Error("Sibling selection did not change");
       run.ok=true;
       if(index===1) await save("first-source-selection");
     } catch(error) {
       run.error=String(error).slice(0,1500);
       run.diagnostics=await page.evaluate(()=> ({
-        title:document.title,rows:[...document.querySelectorAll("[data-layer-row-button]")].slice(0,18).map(n=>n.textContent?.slice(0,80)),frames:[...document.querySelectorAll("[data-screen-shell] iframe")].map(n=>({live:n.hasAttribute("data-design-preview-iframe"),id:n.getAttribute("data-screen-iframe-id")})), events:(window as typeof window & {__denseEvents:unknown[]}).__denseEvents.slice(-6)
+        title:document.title, selected:document.querySelector('[role="treeitem"][aria-selected="true"] [data-layer-row-button]')?.textContent,focused:document.activeElement?.outerHTML.slice(0,160), rows:[...document.querySelectorAll("[data-layer-row-button]")].slice(0,18).map(n=>n.textContent?.slice(0,80)),frames:[...document.querySelectorAll("[data-screen-shell] iframe")].map(n=>({live:n.hasAttribute("data-design-preview-iframe"),id:n.getAttribute("data-screen-iframe-id")})), events:(window as typeof window & {__denseEvents:unknown[]}).__denseEvents.slice(-6)
       })).catch(e=>({error:String(e)}));
       await save("selection-failed-"+index);
     } finally { await snap(); console.log(JSON.stringify(run)); }
