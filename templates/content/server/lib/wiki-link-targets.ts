@@ -2,6 +2,7 @@ import { and, eq, inArray, isNull, sql } from "drizzle-orm";
 
 import { accessibleDocumentIds } from "../../actions/_document-access.js";
 import { softDeletedDatabaseDocumentExclusions } from "../../actions/_document-discovery-query.js";
+import { withoutMarkdownExtension } from "../../shared/import/paths.js";
 import type { ImportedPage } from "../../shared/import/types.js";
 import {
   type ExistingWikiPage,
@@ -32,6 +33,9 @@ export async function existingWikiPages(
   const wanted = [...keys];
   for (let at = 0; at < wanted.length; at += AT_ONCE) {
     const batch = wanted.slice(at, at + AT_ONCE);
+    const titleForms = [
+      ...new Set(batch.flatMap((key) => [key, key.normalize("NFD")])),
+    ];
     // guard:allow-unscoped — ids and titles in the import's space only; accessibleDocumentIds below keeps the pages the caller can open.
     const titled = await db
       .select({ id: documents.id, title: documents.title })
@@ -40,7 +44,7 @@ export async function existingWikiPages(
         and(
           eq(documents.spaceId, spaceId),
           isNull(documents.trashedAt),
-          inArray(sql`lower(${documents.title})`, batch),
+          inArray(sql`lower(${documents.title})`, titleForms),
           ...softDeletedDatabaseDocumentExclusions(documents.id),
         ),
       );
@@ -91,9 +95,9 @@ export function importedPageNames(
   sourcePath: string,
   page: Pick<ImportedPage, "frontmatter">,
 ): Array<typeof schema.pageNames.$inferInsert> {
-  const fileName = sourcePath
-    .slice(sourcePath.lastIndexOf("/") + 1)
-    .replace(/\.(?:md|markdown|mdx)$/i, "");
+  const fileName = withoutMarkdownExtension(
+    sourcePath.slice(sourcePath.lastIndexOf("/") + 1),
+  );
   const rows = new Map<string, typeof schema.pageNames.$inferInsert>();
   const add = (name: string, kind: "file" | "alias") => {
     const nameKey = wikiNameKey(name);

@@ -6385,22 +6385,22 @@ export function VisualEditor({
 
   useEffect(() => {
     if (editor.isDestroyed) return;
-    const wanted = headingSlugFromHash(window.location.hash);
-    if (!wanted) return;
+    const wanted = headingFromHash(window.location.hash);
+    if (!wanted.slug) return;
     const headingPosition = (): number | null => {
-      const positions: number[] = [];
+      const exact: number[] = [];
+      const similar: number[] = [];
       editor.state.doc.descendants((node, pos) => {
-        if (positions.length) return false;
-        if (
-          node.type.name === "heading" &&
-          wikiHeadingSlug(node.textContent) === wanted
-        ) {
-          positions.push(pos);
-          return false;
-        }
-        return true;
+        if (exact.length) return false;
+        if (node.type.name !== "heading") return true;
+        const text = node.textContent.trim();
+        if (text === wanted.text) exact.push(pos);
+        else if (wikiHeadingSlug(text) === wanted.slug) similar.push(pos);
+        return false;
       });
-      return positions[0] ?? null;
+      const [found = null] = exact;
+      const [near = null] = similar;
+      return found ?? near;
     };
     const scrollToHeading = () => {
       const found = headingPosition();
@@ -6675,11 +6675,15 @@ export function VisualEditor({
   );
 }
 
-function headingSlugFromHash(hash: string): string {
-  if (hash.length < 2) return "";
+function headingFromHash(hash: string): { text: string; slug: string } {
+  const text = decodedHash(hash).trim();
+  return { text, slug: wikiHeadingSlug(text) };
+}
+
+function decodedHash(hash: string): string {
   try {
-    return wikiHeadingSlug(decodeURIComponent(hash.slice(1)));
+    return decodeURIComponent(hash.slice(1));
   } catch {
-    return wikiHeadingSlug(hash.slice(1));
+    return hash.slice(1);
   }
 }

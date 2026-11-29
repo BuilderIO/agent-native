@@ -1,8 +1,8 @@
-import { importImageMediaType } from "./paths";
+import { type PendingWikiTarget, pendingWikiTarget } from "../wiki-link-href";
+import { importImageMediaType, withoutMarkdownExtension } from "./paths";
 import type { WikiLinkResolution } from "./types";
 
 export interface WikiLink {
-  embed: boolean;
   target: string;
   name: string;
   heading: string | null;
@@ -40,10 +40,11 @@ interface IndexedPath {
   folder: string[];
 }
 
-const WIKI_LINK_RE = /!?\[\[([^[\]\n]+)\]\]/g;
-const WHOLE_WIKI_LINK_RE = /^(!?)\[\[([^[\]\n]+)\]\]$/;
+const WIKI_LINK_RE = /!?\[\[([^[\]\n`]+)\]\]/g;
+const WHOLE_WIKI_LINK_RE = /^(!?)\[\[([^[\]\n`]+)\]\]$/;
+const PENDING_HREF_RE = /\]\((\/wiki\/[^()\s]*)\)/g;
 const IMAGE_SIZE_RE = /^\d+(?:x\d+)?$/;
-const MARKDOWN_EXTENSION_RE = /\.(?:md|markdown|mdx)$/i;
+const EXPLICIT_PATH_RE = /^(?:\/|\.\.?\/)|(?:^|\/)\.\.(?:\/|$)/;
 const STAND_IN_MARKER_FIRST = 0xe005;
 const STAND_IN_MARKER_LAST = 0xe0ff;
 const STAND_IN_DIGIT_FIRST = 0xe100;
@@ -54,13 +55,12 @@ export function parseWikiLink(written: string): WikiLink | null {
   const match = WHOLE_WIKI_LINK_RE.exec(written);
   if (!match) return null;
   const [, mark, inner = ""] = match;
-  const embed = mark === "!";
   const bar = inner.indexOf("|");
   const rawTarget = bar === -1 ? inner : inner.slice(0, bar);
   const target = rawTarget.replace(/\\$/, "").trim();
   const hash = target.indexOf("#");
   const path = (hash === -1 ? target : target.slice(0, hash)).trim();
-  const name = path.replace(MARKDOWN_EXTENSION_RE, "").trim();
+  const name = withoutMarkdownExtension(path).trim();
   const headings =
     hash === -1
       ? []
@@ -71,7 +71,7 @@ export function parseWikiLink(written: string): WikiLink | null {
           .filter((part) => part && !part.startsWith("^"));
   const heading = headings[headings.length - 1] ?? null;
   if (!name && !heading) return null;
-  const image = embed && !heading && importImageMediaType(name) !== null;
+  const image = mark === "!" && !heading && importImageMediaType(path) !== null;
   let label = bar === -1 ? null : inner.slice(bar + 1).trim() || null;
   if (image && label) {
     label =
@@ -81,7 +81,20 @@ export function parseWikiLink(written: string): WikiLink | null {
         .filter((part) => part && !IMAGE_SIZE_RE.test(part))
         .join(" ") || null;
   }
-  return { embed, target, name, heading, label, image };
+  return { target, name, heading, label, image };
+}
+
+export function pendingWikiLink({
+  name,
+  heading,
+}: PendingWikiTarget): WikiLink {
+  return {
+    target: heading ? `${name}#${heading}` : name,
+    name,
+    heading,
+    label: null,
+    image: false,
+  };
 }
 
 export function wikiLinkText(link: WikiLink): string {
@@ -96,12 +109,16 @@ export function wikiNameKey(name: string): string {
 
 export function wikiLinkNames(texts: Iterable<string>): Set<string> {
   const names = new Set<string>();
+  const add = (name: string | undefined) => {
+    const key = name ? wikiNameKey(lastSegment(name)) : "";
+    if (key) names.add(key);
+  };
   for (const text of texts) {
     for (const match of text.matchAll(WIKI_LINK_RE)) {
-      const link = parseWikiLink(match[0]);
-      if (!link?.name) continue;
-      const key = wikiNameKey(lastSegment(link.name));
-      if (key) names.add(key);
+      add(parseWikiLink(match[0])?.name);
+    }
+    for (const [, href] of text.matchAll(PENDING_HREF_RE)) {
+      add(pendingWikiTarget(href)?.name);
     }
   }
   return names;
@@ -231,9 +248,7 @@ export function wikiLinkIndex(input: {
     }
   }
   return {
-    notes: indexPaths(input.notes, (path) =>
-      path.replace(MARKDOWN_EXTENSION_RE, ""),
-    ),
+    notes: indexPaths(input.notes, withoutMarkdownExtension),
     files: indexPaths(input.files, (path) => path),
     aliases,
     pages: input.pages ?? new Map(),
@@ -247,10 +262,17 @@ export function matchWikiLink(
 ): WikiLinkResolution {
   if (!link.name) return { kind: "missing" };
   const sourceFolder = folderOf(sourcePath);
-  const note = matchPath(index.notes, link.name, sourceFolder);
-  if (note) return { kind: "note", path: note };
-  const file = matchPath(index.files, link.name, sourceFolder);
-  if (file) return { kind: "file", path: file };
+  const note = (): WikiLinkResolution | null => {
+    const path = matchPath(index.notes, link.name, sourceFolder);
+    return path ? { kind: "note", path } : null;
+  };
+  const file = (): WikiLinkResolution | null => {
+    const path = matchPath(index.files, link.name, sourceFolder);
+    return path ? { kind: "file", path } : null;
+  };
+  const inImport = link.image ? (file() ?? note()) : (note() ?? file());
+  if (inImport) return inImport;
+  if (EXPLICIT_PATH_RE.test(link.name)) return { kind: "missing" };
 
   const key = wikiNameKey(lastSegment(link.name));
   const aliased = link.name.includes("/") ? [] : (index.aliases.get(key) ?? []);
@@ -381,7 +403,7 @@ function lastSegment(name: string): string {
 }
 
 function noteName(path: string): string {
-  return lastSegment(path).replace(MARKDOWN_EXTENSION_RE, "");
+  return withoutMarkdownExtension(lastSegment(path));
 }
 
 function escapedAt(source: string, index: number): boolean {

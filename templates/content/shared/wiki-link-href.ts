@@ -9,6 +9,7 @@ const PENDING_LINK_RE = /(!?)\[((?:\\.|[^\\[\]\n])*)\]\((\/wiki\/[^()\s]*)\)/g;
 const FENCE_OPEN_RE = /^\s*(`{3,}|~{3,})/;
 const FENCE_CLOSE_RE = /^\s*(`{3,}|~{3,})\s*$/;
 const UNESCAPED_MARKUP_RE = /(?:^|[^\\])(?:\\\\)*[*~`$<>{}^]/;
+const WRAPPING_MARKUP_RE = /^(\*\*|\*|~~)(?=\S)([\s\S]*\S)\1$/;
 
 export function pendingWikiHref(name: string, heading: string | null): string {
   const fragment = heading ? `#${encodeWikiPart(heading)}` : "";
@@ -76,8 +77,9 @@ function asWikiText(
   inTable: boolean,
 ): string | null {
   const target = pendingWikiTarget(href);
-  if (!target || UNESCAPED_MARKUP_RE.test(label)) return null;
-  const text = label.replace(/\\([!-/:-@[-`{-~])/g, "$1");
+  const { inner, wrappers } = peelWrappingMarkup(label);
+  if (!target || UNESCAPED_MARKUP_RE.test(inner)) return null;
+  const text = inner.replace(/\\([!-/:-@[-`{-~])/g, "$1");
   const { name, heading } = target;
   if (
     name.includes("#") ||
@@ -87,8 +89,29 @@ function asWikiText(
   }
   const written = heading ? `${name}#${heading}` : name;
   const plain = heading ? `${name} > ${heading}` : name;
-  if (!text || text === plain) return `[[${written}]]`;
-  return `[[${written}${inTable ? "\\|" : "|"}${text}]]`;
+  const link =
+    !text || text === plain
+      ? `[[${written}]]`
+      : `[[${written}${inTable ? "\\|" : "|"}${text}]]`;
+  return `${wrappers.join("")}${link}${[...wrappers].reverse().join("")}`;
+}
+
+function peelWrappingMarkup(label: string): {
+  inner: string;
+  wrappers: string[];
+} {
+  const wrappers: string[] = [];
+  let inner = label;
+  for (
+    let match = WRAPPING_MARKUP_RE.exec(inner);
+    match;
+    match = WRAPPING_MARKUP_RE.exec(inner)
+  ) {
+    const [, wrapper = "", rest = ""] = match;
+    wrappers.push(wrapper);
+    inner = rest;
+  }
+  return { inner, wrappers };
 }
 
 function outsideCodeSpans(

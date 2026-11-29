@@ -132,6 +132,10 @@ export function isMarkdownFilePath(path: string): boolean {
   return MARKDOWN_FILE_RE.test(path);
 }
 
+export function withoutMarkdownExtension(path: string): string {
+  return path.replace(MARKDOWN_FILE_RE, "");
+}
+
 export function importFileFormat(path: string): string | null {
   return /\.([a-z0-9]+)$/i.exec(path)?.[1]?.toLowerCase() ?? null;
 }

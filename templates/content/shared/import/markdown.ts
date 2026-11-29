@@ -36,6 +36,7 @@ import { legacyMarkdownToNfm } from "../notion-markdown";
 import {
   isPendingWikiHref,
   pendingWikiLinksAsWikiText,
+  pendingWikiTarget,
 } from "../wiki-link-href";
 import { isExpiringFileUrl } from "./expiring-links";
 import {
@@ -55,6 +56,7 @@ import type {
   MarkdownDialect,
 } from "./types";
 import {
+  pendingWikiLink,
   standInWikiLinks,
   visibleWikiText,
   type WikiLink,
@@ -589,9 +591,10 @@ function bodyOwnsOpeningHeading(
 ): boolean {
   if (!bodyField) return false;
   const opening = firstContentLine(body);
+  const stored = firstContentLine(bodyField.markdown);
   return (
     /^#\s/.test(opening) &&
-    opening === pendingWikiLinksAsWikiText(firstContentLine(bodyField.markdown))
+    (opening === stored || opening === pendingWikiLinksAsWikiText(stored))
   );
 }
 
@@ -609,7 +612,14 @@ function olderExportBodyField(
   let found: ExportManifestField | undefined;
   for (const field of fields) {
     const markdown = field.markdown.trim();
-    if (field.primary !== null || !markdown || !end.endsWith(markdown))
+    if (
+      field.primary !== null ||
+      !markdown ||
+      !(
+        end.endsWith(markdown) ||
+        end.endsWith(pendingWikiLinksAsWikiText(markdown))
+      )
+    )
       continue;
     if (!found || markdown.length > found.markdown.trim().length) found = field;
   }
@@ -760,6 +770,7 @@ class MarkdownConverter {
   private depth = 0;
   private root: Root | null = null;
   private wiki: WikiStandIns | null = null;
+  private linkTextDepth = 0;
 
   constructor(
     private readonly sourcePath: string,
@@ -1590,7 +1601,9 @@ class MarkdownConverter {
     children: (marks: PMMark[]) => InlinePiece[],
   ): InlinePiece[] {
     const mark = this.linkMark(url, title);
+    this.linkTextDepth += 1;
     const pieces = children(mark ? [...marks, mark] : [...marks]);
+    this.linkTextDepth -= 1;
     if (
       mark &&
       pieces.length > 0 &&
@@ -1648,7 +1661,7 @@ class MarkdownConverter {
   private text(value: string, marks: readonly PMMark[]): InlinePiece[] {
     const wiki = this.wiki;
     if (!wiki) return [textNode(value, marks)];
-    if (marks.some((mark) => mark.type === "link")) {
+    if (this.linkTextDepth > 0 || marks.some((mark) => mark.type === "link")) {
       return [textNode(wiki.restore(value), marks)];
     }
     return wiki
@@ -1704,6 +1717,10 @@ function importedLinkHref(
   notes: ImportNoteBag,
   slot: (value: ImportReferenceSlot) => string,
 ): string | null {
+  const pending = pendingWikiTarget(written);
+  if (pending) {
+    return slot({ role: "wiki", link: pendingWikiLink(pending), written });
+  }
   if (isPendingWikiHref(written)) return written;
   const reference = classifyImportReference(sourcePath, written);
   switch (reference.kind) {
@@ -1816,7 +1833,7 @@ function convertNfm(
     return `${referencePrefix}${slots.length - 1}`;
   };
   const visit = (node: PMNode) => {
-    if (wiki) restoreWikiAttrs(node, wiki);
+    if (wiki) restoreWikiText(node, wiki);
     if (
       (node.type === "image" ||
         node.type === "video" ||
@@ -1871,12 +1888,7 @@ function convertNfm(
   };
   for (const block of doc.content) visit(block);
   const content = wiki
-    ? withWikiLinks(
-        doc.content.map((block) => wikiImageBlock(block, wiki, slot) ?? block),
-        wiki,
-        slot,
-        false,
-      )
+    ? withWikiLinks(doc.content, wiki, slot, "doc")
     : doc.content;
   const blocks =
     content.length === 1 &&
@@ -1896,7 +1908,13 @@ function withWikiStandIns(nfm: string): {
   return { text: wiki?.text ?? nfm, wiki };
 }
 
-function restoreWikiAttrs(node: PMNode, wiki: WikiStandIns) {
+function restoreWikiText(node: PMNode, wiki: WikiStandIns) {
+  if (
+    node.type === "text" &&
+    node.marks?.some((mark) => mark.type === "code" || mark.type === "link")
+  ) {
+    node.text = wiki.restore(node.text ?? "");
+  }
   const restore = (value: unknown): unknown => {
     if (typeof value === "string") return wiki.restore(value);
     if (Array.isArray(value)) return value.map(restore);
@@ -1952,28 +1970,38 @@ function onlyItem<T>(items: readonly T[]): T | undefined {
   return items.length === 1 ? items[0] : undefined;
 }
 
+const WIKI_IMAGE_PARENTS = new Set([
+  "doc",
+  "blockquote",
+  "notionCallout",
+  "notionColumn",
+  "notionSyncedBlock",
+  "notionToggle",
+]);
+
 function withWikiLinks(
   nodes: PMNode[],
   wiki: WikiStandIns,
   slot: (value: ImportReferenceSlot) => string,
-  literal: boolean,
+  parent: string,
 ): PMNode[] {
-  return nodes.flatMap((node) => {
+  return nodes.flatMap((node, index) => {
     if (node.type !== "text") {
+      const image =
+        WIKI_IMAGE_PARENTS.has(parent) ||
+        (index > 0 && (parent === "listItem" || parent === "taskItem"))
+          ? wikiImageBlock(node, wiki, slot)
+          : null;
+      if (image) return [image];
       if (node.content) {
-        node.content = withWikiLinks(
-          node.content,
-          wiki,
-          slot,
-          literal || node.type === "codeBlock",
-        );
+        node.content = withWikiLinks(node.content, wiki, slot, node.type);
       }
       return [node];
     }
     const text = node.text ?? "";
     const marks = node.marks ?? [];
     if (
-      literal ||
+      parent === "codeBlock" ||
       marks.some((mark) => mark.type === "code" || mark.type === "link")
     ) {
       return [{ ...node, text: wiki.restore(text) }];

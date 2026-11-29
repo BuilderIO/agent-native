@@ -22,7 +22,8 @@ describe("pending wiki links on export", () => {
           "| --- | --- |",
           "| [the plan](/wiki/Plan) | **[bold](/wiki/Bold)** |",
           "",
-          "[**marked**](/wiki/Marked)",
+          "[**Marked**](/wiki/Marked), [*~~gone~~*](/wiki/Gone)",
+          "and [**half** done](/wiki/Half)",
         ].join("\n"),
       ),
     ).toBe(
@@ -40,7 +41,8 @@ describe("pending wiki links on export", () => {
         "| --- | --- |",
         "| [[Plan\\|the plan]] | **[[Bold\\|bold]]** |",
         "",
-        "[**marked**](/wiki/Marked)",
+        "**[[Marked]]**, *~~[[Gone|gone]]~~*",
+        "and [**half** done](/wiki/Half)",
       ].join("\n"),
     );
   });

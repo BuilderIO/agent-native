@@ -51,9 +51,8 @@ function docTexts(doc: unknown): string[] {
 }
 
 describe("wiki links", () => {
-  it("reads the target, heading, label and embed of a link", () => {
+  it("reads the target, heading, label and image of a link", () => {
     expect(link("[[Other note]]")).toMatchObject({
-      embed: false,
       name: "Other note",
       heading: null,
       label: null,
@@ -73,7 +72,6 @@ describe("wiki links", () => {
     });
     expect(link("[[#Goals]]")).toMatchObject({ name: "", heading: "Goals" });
     expect(link("![[diagram.png|300]]")).toMatchObject({
-      embed: true,
       image: true,
       label: null,
     });
@@ -81,7 +79,6 @@ describe("wiki links", () => {
       label: "A diagram",
     });
     expect(link("![[Other note]]")).toMatchObject({
-      embed: true,
       image: false,
     });
     expect(link("[[Note\\|label]]")).toMatchObject({
@@ -171,6 +168,20 @@ describe("wiki links", () => {
     });
   });
 
+  it("embeds an image file over a note of the same name, and links a note named like an image", () => {
+    const index = wikiLinkIndex({
+      notes: ["diagram.png.md"],
+      files: ["diagram.png"],
+    });
+    expect(matchWikiLink(index, link("![[diagram.png]]"), "Source.md")).toEqual(
+      { kind: "file", path: "diagram.png" },
+    );
+    expect(link("![[diagram.png.md]]")).toMatchObject({ image: false });
+    expect(
+      matchWikiLink(index, link("![[diagram.png.md]]"), "Source.md"),
+    ).toEqual({ kind: "note", path: "diagram.png.md" });
+  });
+
   it("matches aliases and existing pages, and names each when more than one fits", () => {
     const index = wikiLinkIndex({
       notes: ["Plan.md", "Roadmap.md", "Ideas.md"],
@@ -216,6 +227,8 @@ describe("wiki links", () => {
       names: ["Inbox", "inbox"],
     });
     expect(match("[[Plan]]")).toEqual({ kind: "note", path: "Plan.md" });
+    expect(match("[[./missing/Plan]]")).toEqual({ kind: "missing" });
+    expect(match("[[../Projects]]")).toEqual({ kind: "missing" });
     expect(match("[[Nowhere]]")).toEqual({ kind: "missing" });
   });
 
@@ -226,8 +239,11 @@ describe("wiki links", () => {
     expect(frontmatterAliases({ Alias: "Solo" })).toEqual(["Solo"]);
     expect(frontmatterAliases(null)).toEqual([]);
     expect([
-      ...wikiLinkNames(["[[a/Plan#Goals]] and ![[x.png]]", "[[ Inbox |i]]"]),
-    ]).toEqual(["plan", "x.png", "inbox"]);
+      ...wikiLinkNames([
+        "[[a/Plan#Goals]] and ![[x.png]]",
+        "[[ Inbox |i]] and [later](/wiki/Some%20day#Soon)",
+      ]),
+    ]).toEqual(["plan", "x.png", "inbox", "some day"]);
   });
 
   it("writes a pending link that names the page and heading", () => {
@@ -360,6 +376,8 @@ describe("wiki links on import", () => {
           text: [
             "Code `[[Plan]]` and [see [[Plan]]](https://example.com) and \\[[Plan]].",
             "",
+            "Not [go [[Plan]]](custom:example), nor [[a `b` c]].",
+            "",
             "```",
             "[[Plan]]",
             "```",
@@ -376,6 +394,7 @@ describe("wiki links on import", () => {
     const texts = docTexts(page.preview.doc);
     expect(texts).toContain("[[Plan]]");
     expect(texts).toContain("see [[Plan]]");
+    expect(texts.join("")).toContain("Not go [[Plan]], nor [[a b c]].");
     expect(texts).toContain("the plan");
     expect(page.preview.content).toContain("[the plan](Plan.md)");
     expect(page.preview.content).toContain(
@@ -395,6 +414,8 @@ describe("wiki links on import", () => {
           text: [
             '<callout icon="💡">',
             "See [[Other note]] and `[[Code]]`.",
+            "![[chart.png]]",
+            "Not [go [[Other note]]](custom:example).",
             "</callout>",
             "",
             "![[diagram.png]]",
@@ -404,12 +425,16 @@ describe("wiki links on import", () => {
         },
         { path: "Other note.md", text: "# Other note\n\n## Second part" },
       ],
-      imagePaths: new Set(["diagram.png"]),
+      imagePaths: new Set(["diagram.png", "chart.png"]),
     });
     expect(page.draft.dialect).toBe("nfm");
-    expect(page.uploads).toEqual([
-      expect.objectContaining({ kind: "file", path: "diagram.png" }),
-    ]);
+    expect(page.uploads).toHaveLength(2);
+    expect(page.uploads).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ kind: "file", path: "diagram.png" }),
+        expect.objectContaining({ kind: "file", path: "chart.png" }),
+      ]),
+    );
     const stored = finalizePlannedPage(page, {
       assetUrl: (request) =>
         request.kind === "file" ? assetUrl(request.path) : null,
@@ -422,6 +447,15 @@ describe("wiki links on import", () => {
       "[part two](/page/other123#Second%20part)",
     );
     expect(stored.content).toContain("[Someday](/wiki/Someday)");
+    const callout = nfmToDoc(stored.content).content.find(
+      (block) => block.type === "notionCallout",
+    );
+    expect(callout?.content?.map((block) => block.type)).toEqual([
+      "paragraph",
+      "image",
+      "paragraph",
+    ]);
+    expect(docTexts(callout)).toContain("Not go [[Other note]].");
     const notes = notesByKind(stored.report.notes);
     expect(notes["text-not-landed"]).toBeUndefined();
     expect(notes["wiki-link-not-in-content"]).toMatchObject({
@@ -489,5 +523,29 @@ describe("wiki links on import", () => {
     expect(linked.content).toContain("[Someday](/page/someday1)");
     expect(linked.content).toContain("[later on](/page/someday1#Later)");
     expect(linked.content).toContain("[in a table](/page/someday1)");
+  });
+
+  it("links a pending link written as Markdown once its page is imported", () => {
+    const page = sourcePage({
+      markdown: [
+        {
+          path: "Source.md",
+          text: "Back to [Someday](/wiki/Someday) and [later](/wiki/Someday#Later).",
+        },
+        { path: "notes/Someday.md", text: "# Someday\n\n## Later" },
+      ],
+      imagePaths: new Set(),
+    });
+    const stored = finalizePlannedPage(page, {
+      assetUrl: () => null,
+      pageHref: (path) =>
+        path === "notes/Someday.md" ? "/page/someday1" : null,
+    });
+    expect(stored.content).toContain(
+      "Back to [Someday](/page/someday1) and [later](/page/someday1#Later).",
+    );
+    expect(
+      notesByKind(stored.report.notes)["wiki-link-not-in-content"],
+    ).toBeUndefined();
   });
 });
