@@ -12,6 +12,8 @@ bridge itself.
 nodes, selectors, names, and edit intents for agent and UI workflows. This is
 the read side of the same model `apply-visual-edit` writes to.
 
+On the open editor page, call `read-rendered-layer-style` with the current design and file IDs, a rendered layer’s unique `data-agent-native-node-id`, and up to 16 CSS property names. Omit `breakpointWidth` for the primary preview or specify a mounted responsive width. Each read includes the actual viewport and focus and hover state.
+
 ## Inline HTML/Alpine — deterministic edits
 
 `apply-visual-edit` supports deterministic local edits for HTML-backed code

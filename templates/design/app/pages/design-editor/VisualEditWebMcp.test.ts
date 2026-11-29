@@ -20,6 +20,7 @@ describe("hasNativeWebMcpHost", () => {
 describe("createVisualEditWebMcpActions", () => {
   it("labels the page-local tool as the primary visual handoff", () => {
     const [action] = createVisualEditWebMcpActions({
+      isCurrentScreen: () => false,
       getPrompt: () => ({
         designId: "design_public",
         pendingEditCount: 1,
