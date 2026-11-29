@@ -684,6 +684,17 @@ export const test = base.extend<{ app: App }>({
                 ...args,
               ]),
           );
+        let lastCommand = "";
+        window.addEventListener("message", event => {
+          if (typeof event.data?.type === "string") lastCommand = event.data.type;
+        }, true);
+        const removeAttribute = Element.prototype.removeAttribute;
+        Element.prototype.removeAttribute = function (name) {
+          if (name === "data-agent-native-text-editing") {
+            log("edit-end", lastCommand, this.textContent, new Error().stack?.split("\n").slice(1, 8));
+          }
+          return removeAttribute.call(this, name);
+        };
         window.addEventListener(
           "keydown",
           (e) => log("key", e.key, document.activeElement?.tagName),

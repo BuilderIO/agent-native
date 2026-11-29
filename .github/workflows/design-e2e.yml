@@ -100,7 +100,7 @@ jobs:
           E2E_LOG_TEST_PROGRESS: "1"
         run: |
           mkdir -p .react-router/types
-          pnpm exec playwright test e2e/text-tool-board-creation.spec.ts e2e/canvas-tools.spec.ts --workers=1 --repeat-each=3 --grep 'Escape right after typing|typing into a new text layer and clicking out'
+          pnpm exec playwright test e2e/canvas-tools.spec.ts --workers=1 --repeat-each=8 --grep 'typing into a new text layer and clicking out'
 
       # These specs skip themselves unless the loopback provider is on, so
       # without this step nothing in CI proves the model receives uploaded
