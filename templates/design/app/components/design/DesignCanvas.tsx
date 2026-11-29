@@ -3467,7 +3467,6 @@ export function DesignCanvas({
         let sourceRevision: LiveScreenSnapshot["sourceRevision"];
         let sourceReadError: string | undefined;
         if (designId && connectionId && writableSourcePath) {
-          // Capture the disk revision before loading the preview it guards.
           try {
             const source = await callAction<{ versionHash: string }>(
               "read-local-file",

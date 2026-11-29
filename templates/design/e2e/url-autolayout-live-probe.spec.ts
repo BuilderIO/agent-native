@@ -244,10 +244,12 @@ test.describe("URL-backed live auto-layout probe", () => {
 
   async function openWritableSource(app: App) {
     const { designId, screens } = await openProbeDesign(app, ["/index.html"]);
+    const screen = screens.find((item) => item.path === "/index.html");
+    if (!screen) throw new Error("Missing writable /index.html screen");
     const { page } = app;
     await grantLocalNetwork(page, new URL(baseURL).origin);
     await page.goto(
-      `${baseURL}/visual-edit/${designId}?editorView=single&screen=${screens[0].id}`,
+      `${baseURL}/visual-edit/${designId}?editorView=single&screen=${screen.id}`,
     );
     const apply = page.getByRole("button", { name: /Apply to source/ });
     await expect(apply).toBeEnabled();
