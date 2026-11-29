@@ -1210,7 +1210,7 @@ export function renderDesignEditorView({
     minimalInspectorHasSelection,
     commentsPanelShown: editorToolsAndVectors.commentsPanelShown,
   });
-  const questionFlowInsetRight = rightInspectorCanvasInset({
+  const dockedInspectorInset = rightInspectorCanvasInset({
     visible: rightSidebarVisible,
     width: rightSidebarWidth,
     minimalUi,
@@ -1475,27 +1475,32 @@ export function renderDesignEditorView({
           design &&
           !questionFlowActive &&
           !leftDrawerCoversCanvas && (
-            <DesignBottomToolbar
-              mode={mode}
-              pinMode={pinMode}
-              activeTool={activeTool}
-              hasActiveFile={Boolean(activeFile)}
-              frameToolDraws={frameToolDraws}
-              onFrameToolDrawsChange={setFrameToolDraws}
-              onMove={handleMoveTool}
-              onHand={handleHandTool}
-              onScale={handleScaleTool}
-              onFrame={handleFrameTool}
-              onText={handleTextTool}
-              onShape={handleShapeTool}
-              onMediaFiles={handleDesignMediaFiles}
-              onPen={handlePenTool}
-              onCommentPin={handlePinToolToggle}
-              canComment={canCommentDesign}
-              onModeChange={handleToolbarModeChange}
-              showModeTabs
-              zoomControl={toolbarZoomControl}
-            />
+            <div
+              className="pointer-events-none fixed bottom-4 z-[70] flex justify-center px-2 md:px-4"
+              style={{ left: chromeInsetLeft, right: dockedInspectorInset }}
+            >
+              <DesignBottomToolbar
+                mode={mode}
+                pinMode={pinMode}
+                activeTool={activeTool}
+                hasActiveFile={Boolean(activeFile)}
+                frameToolDraws={frameToolDraws}
+                onFrameToolDrawsChange={setFrameToolDraws}
+                onMove={handleMoveTool}
+                onHand={handleHandTool}
+                onScale={handleScaleTool}
+                onFrame={handleFrameTool}
+                onText={handleTextTool}
+                onShape={handleShapeTool}
+                onMediaFiles={(files) => void handleDesignMediaFiles(files)}
+                onPen={handlePenTool}
+                onCommentPin={handlePinToolToggle}
+                canComment={canCommentDesign}
+                onModeChange={handleToolbarModeChange}
+                showModeTabs
+                zoomControl={toolbarZoomControl}
+              />
+            </div>
           )}
 
         {!hostOwnsChrome ? (
@@ -1521,7 +1526,7 @@ export function renderDesignEditorView({
             className="relative mx-1 h-full min-w-0 flex-1 overflow-hidden rounded-xl bg-[var(--design-editor-panel-bg)]"
             style={{
               paddingLeft: leftChromeOverlayInset,
-              paddingRight: questionFlowInsetRight,
+              paddingRight: dockedInspectorInset,
             }}
           >
             <QuestionFlow
