@@ -1018,8 +1018,11 @@ const refreshes = (
       )?.name ?? "between steps",
   }));
 metrics.completedIterations = heapSeries.length - 1;
-const end = heapSeries.at(budgets.iterations);
-if (end && metrics.completedIterations > 0) {
+if (
+  metrics.completedIterations === budgets.iterations &&
+  budgets.iterations > 0
+) {
+  const end = heapSeries[budgets.iterations];
   metrics.liveEditorsAfterSettle = liveEditorsAfterSettle;
   metrics.visibleRefreshes = refreshes.length;
   metrics.editorBootsPerZoomCycle = zoomCycleBoots / budgets.iterations;
@@ -1028,9 +1031,9 @@ if (end && metrics.completedIterations > 0) {
   metrics.totalHeapEndMB = end.totalHeapMB;
   metrics.editorDocumentsEnd = end.editorDocuments;
   metrics.totalDocumentsEnd = end.totalDocuments;
-  const firstWarmSample = heapSeries.at(2);
   const warmIntervals = metrics.completedIterations - 2;
-  if (firstWarmSample && warmIntervals > 0) {
+  if (warmIntervals > 0) {
+    const firstWarmSample = heapSeries[2];
     metrics.editorHeapGrowthPerIterationMB =
       (end.editorHeapMB - firstWarmSample.editorHeapMB) / warmIntervals;
     metrics.totalHeapGrowthPerIterationMB =
