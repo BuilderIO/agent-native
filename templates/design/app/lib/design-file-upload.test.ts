@@ -1,3 +1,4 @@
+import { callAction } from "@agent-native/core/client/hooks";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
@@ -14,6 +15,8 @@ import {
   MAX_UPLOAD_BYTES,
   MAX_UPLOAD_FILES_PER_REQUEST,
 } from "./upload-limits";
+
+vi.mock("@agent-native/core/client/hooks", () => ({ callAction: vi.fn() }));
 
 class FakeEventTarget {
   listeners = new Map<string, Array<(event: ProgressEvent) => void>>();
@@ -37,6 +40,7 @@ class FakeXMLHttpRequest extends FakeEventTarget {
   responseText = "";
   timeout = 0;
   withCredentials = false;
+  setRequestHeader = vi.fn();
   method = "";
   url = "";
   body: Document | XMLHttpRequestBodyInit | null = null;
@@ -58,6 +62,7 @@ class FakeXMLHttpRequest extends FakeEventTarget {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.mocked(callAction).mockReset();
   FakeXMLHttpRequest.latest = null;
 });
 
@@ -76,6 +81,10 @@ describe("uploadDesignFile", () => {
     expect(xhr.method).toBe("POST");
     expect(xhr.url).toBe("/api/import-design-file?designId=design%20id%2F1");
     expect(xhr.withCredentials).toBe(true);
+    expect(xhr.setRequestHeader).toHaveBeenCalledWith(
+      "X-Agent-Native-CSRF",
+      "1",
+    );
     expect(xhr.timeout).toBe(300_000);
     expect(xhr.body).toBeInstanceOf(FormData);
     expect((xhr.body as FormData).get("designId")).toBe("design id/1");
@@ -123,6 +132,11 @@ describe("uploadDesignFile", () => {
 
   it("surfaces a localized fallback for transport failures", async () => {
     vi.stubGlobal("XMLHttpRequest", FakeXMLHttpRequest);
+    vi.mocked(callAction).mockResolvedValue({
+      designId: "design-1",
+      uploadId: "different",
+      result: null,
+    });
     const upload = uploadDesignFile({
       designId: "design-1",
       file: new File(["fig"], "sample.fig"),
@@ -131,6 +145,44 @@ describe("uploadDesignFile", () => {
     FakeXMLHttpRequest.latest!.dispatch("error");
 
     await expect(upload).rejects.toThrow("Localized upload failure");
+  });
+
+  it("returns only the lost multipart completion that matches this design and upload", async () => {
+    vi.stubGlobal("XMLHttpRequest", FakeXMLHttpRequest);
+    const upload = uploadDesignFile({
+      designId: "d1",
+      file: new File(["fig"], "board.fig"),
+      fallbackErrorMessage: "Upload failed",
+    });
+    const xhr = FakeXMLHttpRequest.latest!;
+    const uploadId = (xhr.body as FormData).get("uploadId");
+    const result = {
+      designId: "d1",
+      files: [{ id: "correct", filename: "Board.html" }],
+    };
+    vi.mocked(callAction).mockResolvedValueOnce({
+      designId: "d1",
+      uploadId,
+      result,
+    });
+    xhr.dispatch("error");
+    await expect(upload).resolves.toEqual(result);
+    expect(callAction).toHaveBeenCalledWith("get-fig-upload-result", {
+      designId: "d1",
+      uploadId,
+    });
+    const other = uploadDesignFile({
+      designId: "d1",
+      file: new File(["fig"], "board.fig"),
+      fallbackErrorMessage: "Upload failed",
+    });
+    vi.mocked(callAction).mockResolvedValueOnce({
+      designId: "d1",
+      uploadId,
+      result,
+    });
+    FakeXMLHttpRequest.latest!.dispatch("error");
+    await expect(other).rejects.toThrow("Upload failed");
   });
 
   it("keeps the browser limit aligned with the server decoder cap", () => {
