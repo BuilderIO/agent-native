@@ -675,6 +675,17 @@ export const test = base.extend<{ app: App }>({
   app: [
     async ({ page }, use, testInfo) => {
       await page.addInitScript(() => {
+        let transientBlurDelivered = false;
+        window.addEventListener("focus", event => {
+          const target = event.target;
+          if (transientBlurDelivered || !(target instanceof HTMLElement) ||
+            !target.hasAttribute("data-agent-native-text-editing") || target.textContent) return;
+          transientBlurDelivered = true;
+          queueMicrotask(() => {
+            console.log("text-trace injecting transient blur");
+            target.blur();
+          });
+        }, true);
         const log = (...args: unknown[]) =>
           console.log(
             "text-trace " +
