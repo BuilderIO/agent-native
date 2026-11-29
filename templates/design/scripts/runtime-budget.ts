@@ -762,9 +762,16 @@ const visits = [
 let zoomCycleBoots = 0;
 let zoomCycleRemounts = 0;
 
+const workloadStart = Date.now();
+const twoHoursMs = 120 * 60_000;
+let completedRounds = 0;
 async function runSession() {
-  for (let iteration = 0; iteration < budgets.iterations; iteration += 1) {
-    console.log(`iteration ${iteration + 1}/${budgets.iterations}`);
+  for (
+    let iteration = 0;
+    Date.now() - workloadStart < twoHoursMs;
+    iteration += 1
+  ) {
+    console.log(`iteration ${iteration + 1}`);
     await focusScreen("Dashboard 2");
     const heading = editorFrame("dashboard-2.html")
       .locator("main header h1")
@@ -975,7 +982,21 @@ async function runSession() {
     });
     await page.keyboard.press("Escape");
     await step("finalZoom", () => zoomTo(8));
-    heapSeries.push(await readRendererMemory());
+    const memory = await readRendererMemory();
+    heapSeries.push(memory);
+    completedRounds++;
+    if (values.out) {
+      appendFileSync(
+        values.out + ".ndjson",
+        JSON.stringify({
+          completedRounds,
+          elapsedMs: Date.now() - workloadStart,
+          memory,
+          failedSteps: [...new Set(failedSteps)],
+          worstFrameByStep,
+        }) + "\n",
+      );
+    }
   }
 }
 
@@ -986,6 +1007,11 @@ try {
   failedSteps.push(`session (${String(error).split("\n")[0]?.slice(0, 160)})`);
 }
 
+const workloadElapsedMs = Date.now() - workloadStart;
+if (workloadElapsedMs < twoHoursMs || completedRounds === 0)
+  failedSteps.push("two-hour workload incomplete");
+metrics.workloadElapsedMs = workloadElapsedMs;
+metrics.completedRounds = completedRounds;
 await page.waitForTimeout(4000);
 metrics.liveEditorsAfterSettle = await page
   .locator("iframe[data-design-preview-iframe]")
@@ -1018,8 +1044,8 @@ const refreshes = (
       )?.name ?? "between steps",
   }));
 metrics.visibleRefreshes = refreshes.length;
-metrics.editorBootsPerZoomCycle = zoomCycleBoots / budgets.iterations;
-metrics.previewRemountsPerZoomCycle = zoomCycleRemounts / budgets.iterations;
+metrics.editorBootsPerZoomCycle = zoomCycleBoots / completedRounds;
+metrics.previewRemountsPerZoomCycle = zoomCycleRemounts / completedRounds;
 const end = heapSeries[heapSeries.length - 1]!;
 metrics.editorHeapEndMB = end.editorHeapMB;
 metrics.totalHeapEndMB = end.totalHeapMB;
