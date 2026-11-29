@@ -47,10 +47,20 @@ const { values } = parseArgs({
     design: { type: "string" },
     out: { type: "string" },
     summary: { type: "string" },
+    profile: { type: "string" },
     headed: { type: "boolean", default: false },
     channel: { type: "string", default: "chromium" },
   },
 });
+const workloadProfile = values.profile;
+if (workloadProfile !== "no-duplicates" && workloadProfile !== "navigation") {
+  throw new Error("Select the no-duplicates or navigation workload profile");
+}
+const omittedSteps =
+  workloadProfile === "navigation"
+    ? ["textEdit", "color", "duplicate"]
+    : ["duplicate"];
+console.log("Omitted workload steps:", omittedSteps);
 const baseUrl = values["base-url"]?.replace(/\/$/, "");
 if (!baseUrl) {
   throw new Error(
@@ -766,11 +776,7 @@ const workloadStart = Date.now();
 const roundsToMeasure = 12;
 let completedRounds = 0;
 async function runSession() {
-  for (
-    let iteration = 0;
-    iteration < roundsToMeasure;
-    iteration += 1
-  ) {
+  for (let iteration = 0; iteration < roundsToMeasure; iteration += 1) {
     console.log(`iteration ${iteration + 1}`);
     await focusScreen("Dashboard 2");
     const heading = editorFrame("dashboard-2.html")
@@ -860,84 +866,71 @@ async function runSession() {
     ) {
       return;
     }
-    const original = (await heading.textContent())?.trim() ?? "";
-    await step("textEdit", async () => {
-      const target = await settledBox(heading);
-      await page.mouse.dblclick(
-        target.x + target.width / 2,
-        target.y + target.height / 2,
-        { delay: 100 },
-      );
-      await editorFrame("dashboard-2.html")
-        .locator('[contenteditable="true"]')
-        .first()
-        .waitFor({ timeout: 10_000 });
-      const modifier = process.platform === "darwin" ? "Meta" : "Control";
-      await page.keyboard.press(`${modifier}+a`);
-      await page.keyboard.type(`Budget ${iteration}`, { delay: 20 });
-      await page.keyboard.press(`${modifier}+Enter`);
-      await page.waitForTimeout(1500);
-      const edited = (await heading.textContent())?.trim();
-      await page.keyboard.press(`${modifier}+z`);
-      await page.waitForTimeout(2000);
-      return (
-        edited === `Budget ${iteration}` &&
-        (await heading.textContent())?.trim() === original
-      );
-    });
-    await step("color", async () => {
-      const computedColor = (el: Element) => getComputedStyle(el).color;
-      const originalColor = await heading.evaluate(computedColor);
-      const fill = page
-        .locator("section")
-        .filter({ has: page.getByRole("heading", { name: /^Fill$/i }) })
-        .first();
-      await fill
-        .getByRole("button", { name: "Open color picker" })
-        .first()
-        .click();
-      // The picker opens in the notation its color was written in, and the
-      // board's Tailwind v4 palette is OKLCH, so Hex is a mode to choose.
-      const modeSelect = page.getByRole("combobox", { name: "Color model" });
-      await modeSelect.waitFor({ timeout: 10_000 });
-      const hex = page.locator('[aria-label="Hex"]').first();
-      if (!(await hex.isVisible())) {
-        await modeSelect.click();
-        await page.getByRole("option", { name: "Hex", exact: true }).click();
-      }
-      await hex.fill(iteration % 2 ? "2563EB" : "DC2626");
-      await hex.press("Enter");
-      const applied = (await hex.inputValue())
-        .toUpperCase()
-        .includes(iteration % 2 ? "2563EB" : "DC2626");
-      await page.keyboard.press("Escape");
-      await page.waitForTimeout(1500);
-      // Choosing Hex rewrites an OKLCH color as a history step of its own, so
-      // undo until the heading is back to the color it started with.
-      for (let undo = 0; undo < 3; undo += 1) {
-        await page.keyboard.press("ControlOrMeta+z");
+    if (workloadProfile !== "navigation") {
+      const original = (await heading.textContent())?.trim() ?? "";
+      await step("textEdit", async () => {
+        const target = await settledBox(heading);
+        await page.mouse.dblclick(
+          target.x + target.width / 2,
+          target.y + target.height / 2,
+          { delay: 100 },
+        );
+        await editorFrame("dashboard-2.html")
+          .locator('[contenteditable="true"]')
+          .first()
+          .waitFor({ timeout: 10_000 });
+        const modifier = process.platform === "darwin" ? "Meta" : "Control";
+        await page.keyboard.press(`${modifier}+a`);
+        await page.keyboard.type(`Budget ${iteration}`, { delay: 20 });
+        await page.keyboard.press(`${modifier}+Enter`);
         await page.waitForTimeout(1500);
-        if ((await heading.evaluate(computedColor)) === originalColor) break;
-      }
-      return applied;
-    });
+        const edited = (await heading.textContent())?.trim();
+        await page.keyboard.press(`${modifier}+z`);
+        await page.waitForTimeout(2000);
+        return (
+          edited === `Budget ${iteration}` &&
+          (await heading.textContent())?.trim() === original
+        );
+      });
+      await step("color", async () => {
+        const computedColor = (el: Element) => getComputedStyle(el).color;
+        const originalColor = await heading.evaluate(computedColor);
+        const fill = page
+          .locator("section")
+          .filter({ has: page.getByRole("heading", { name: /^Fill$/i }) })
+          .first();
+        await fill
+          .getByRole("button", { name: "Open color picker" })
+          .first()
+          .click();
+        // The picker opens in the notation its color was written in, and the
+        // board's Tailwind v4 palette is OKLCH, so Hex is a mode to choose.
+        const modeSelect = page.getByRole("combobox", { name: "Color model" });
+        await modeSelect.waitFor({ timeout: 10_000 });
+        const hex = page.locator('[aria-label="Hex"]').first();
+        if (!(await hex.isVisible())) {
+          await modeSelect.click();
+          await page.getByRole("option", { name: "Hex", exact: true }).click();
+        }
+        await hex.fill(iteration % 2 ? "2563EB" : "DC2626");
+        await hex.press("Enter");
+        const applied = (await hex.inputValue())
+          .toUpperCase()
+          .includes(iteration % 2 ? "2563EB" : "DC2626");
+        await page.keyboard.press("Escape");
+        await page.waitForTimeout(1500);
+        // Choosing Hex rewrites an OKLCH color as a history step of its own, so
+        // undo until the heading is back to the color it started with.
+        for (let undo = 0; undo < 3; undo += 1) {
+          await page.keyboard.press("ControlOrMeta+z");
+          await page.waitForTimeout(1500);
+          if ((await heading.evaluate(computedColor)) === originalColor) break;
+        }
+        return applied;
+      });
+    }
     await page.keyboard.press("Escape");
     await page.keyboard.press("Escape");
-    await step("duplicate", async () => {
-      await selectScreenRow("Dashboard 3");
-      await page.waitForTimeout(1200);
-      const cards = page.locator("[data-screen-card]");
-      const before = await cards.count();
-      await page.keyboard.press("ControlOrMeta+d");
-      const duplicated = await until(
-        async () => (await cards.count()) === before + 1,
-      );
-      await page.waitForTimeout(1500);
-      await page.keyboard.press("ControlOrMeta+z");
-      const undone = await until(async () => (await cards.count()) === before);
-      await page.waitForTimeout(1500);
-      return duplicated && undone;
-    });
     await step("zoomCycle", async () => {
       const startedAt = await now();
       let arrivedEverywhere = true;
@@ -989,6 +982,8 @@ async function runSession() {
       appendFileSync(
         values.out + ".ndjson",
         JSON.stringify({
+          workloadProfile,
+          omittedSteps,
           completedRounds,
           elapsedMs: Date.now() - workloadStart,
           memory,
