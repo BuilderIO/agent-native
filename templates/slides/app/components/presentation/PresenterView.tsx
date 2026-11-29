@@ -158,8 +158,7 @@ export default function PresenterView({
 
   useEffect(() => {
     const timer = window.setInterval(
-      () =>
-        setElapsed(Math.floor((Date.now() - startedAtRef.current) / 1000)),
+      () => setElapsed(Math.floor((Date.now() - startedAtRef.current) / 1000)),
       1000,
     );
     return () => window.clearInterval(timer);
