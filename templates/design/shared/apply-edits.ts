@@ -52,8 +52,6 @@ export function applyOneEdit(
   const exact = countOccurrences(content, search);
   if (exact === 1) return content.split(search).join(replace);
 
-  // Lookahead so self-overlapping hits ("aa" in "aaa") count as ambiguous
-  // instead of silently editing the first one.
   const re = new RegExp(
     `(?=(${escapeRegExp(search).replace(/\s+/g, "\\s+")}))`,
     "g",
@@ -69,9 +67,10 @@ export function applyOneEdit(
       `Edit ${index + 1}: "search" matched ${detail}${matchLinesHint(content, re)} — add more surrounding context so it matches exactly one location.`,
     );
   }
-  const only = matches[0];
-  if (only?.index !== undefined && only[1] !== undefined) {
-    return `${content.slice(0, only.index)}${replace}${content.slice(only.index + only[1].length)}`;
+  const only = matches.at(0);
+  const matched = only?.at(1);
+  if (only && matched !== undefined) {
+    return `${content.slice(0, only.index)}${replace}${content.slice(only.index + matched.length)}`;
   }
 
   throw new ApplyEditConflictError(
