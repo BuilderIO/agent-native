@@ -202,7 +202,14 @@ jobs:
             server/lib/root-css-variable-source.spec.ts \
             server/lib/standalone-jsx-export.spec.ts \
             shared/code-layer.test.ts \
-            shared/code-layer.node-identity.test.ts
+            shared/code-layer.node-identity.test.ts \
+            actions/update-file.spec.ts \
+            app/components/design/bridge/editing-safety.guard.spec.ts \
+            app/components/design/bridge/source-ownership-boot.bridge.spec.ts \
+            app/lib/design-save-outbox.test.ts \
+            app/pages/design-editor/commands/save-file-content.source-version.spec.ts \
+            app/pages/design-editor/content-undo-manager.test.ts \
+            shared/code-layer.projection-cache.test.ts
 
       - name: Run pre-auth session replay smoke
         if: ${{ !cancelled() && matrix.shard == 2 && steps.run-shard.outcome != 'skipped' }}
