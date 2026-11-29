@@ -1,4 +1,4 @@
-import { assert, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 
 import {
   buildCodingHandoffPrompt,
@@ -137,7 +137,7 @@ describe("coding handoff helpers", () => {
     });
 
     const html = files[0]?.content;
-    assert.isString(html);
+    if (html === undefined) throw new Error("Missing exported HTML");
     expect(html).toContain(styles);
     expect(html.indexOf("--ink: green")).toBeGreaterThan(
       html.indexOf(styles) + styles.length,
