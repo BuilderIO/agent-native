@@ -10,6 +10,7 @@ import {
 import { fileURLToPath } from "node:url";
 import { parseArgs, promisify } from "node:util";
 
+import { credentials } from "../dense-sweep/credentials.ts";
 import { chromium, type Page } from "@playwright/test";
 
 import { pnpmCommand } from "../../../../scripts/lib/pnpm-command.ts";
@@ -337,7 +338,7 @@ async function readDesignState(
 ): Promise<{ screens: number; canvasFramesHash: string } | null> {
   const response = await fetch(
     `${baseUrl}/_agent-native/actions/get-design?id=${encodeURIComponent(id)}&includeFileContent=false`,
-    { headers: { Connection: "close" } },
+    { headers: { Connection: "close", ...credentials() } },
   );
   if (response.status === 404) return null;
   if (!response.ok) {
@@ -895,6 +896,7 @@ async function measureAction(
   await ensureDesignIntact();
   const contextStartedAt = Date.now();
   const context = await browser.newContext({
+    storageState: process.env.DENSE_STATE,
     viewport: VIEWPORT,
     deviceScaleFactor: DEVICE_SCALE_FACTOR,
     ...(video ? { recordVideo: { dir: runDir, size: VIEWPORT } } : {}),

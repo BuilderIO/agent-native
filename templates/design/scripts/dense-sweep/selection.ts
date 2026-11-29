@@ -1,0 +1,89 @@
+import { chromium, expect } from "@playwright/test";
+import { writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { credentials } from "./credentials.ts";
+
+const origin = "http://127.0.0.1:9444";
+const id = process.env.DENSE_ID!;
+const out = process.env.DENSE_OUT!;
+const browser = await chromium.launch({ channel: "chromium", headless: false });
+const context = await browser.newContext({
+  viewport: { width:1280, height:720 }, deviceScaleFactor:2, storageState:process.env.DENSE_STATE,
+});
+const page = await context.newPage();
+page.setDefaultTimeout(30_000);
+const proof: Record<string, unknown> = { base: "9c5a6730a18fb05847a032fd13aa79b0092a5379", chromium:browser.version() };
+const trials: Record<string, unknown>[] = [];
+proof.trials=trials;
+const snap = async () => writeFile(join(out, "selection.json"), JSON.stringify(proof,null,2));
+const save = async (name: string) => page.screenshot({path:join(out,name + ".png"),timeout:15000}).catch(e=>console.error(name,String(e).slice(0,180)));
+try {
+  const stored=await fetch(origin+"/_agent-native/actions/get-design?id="+id,{headers:credentials()});
+  if (!stored.ok) throw new Error("get-design "+stored.status);
+  const design=await stored.json();
+  const files=design.files.filter((f: {filename: string})=>/^screen-\d{4}\.html$/.test(f.filename));
+  const counts=files.map((f: {filename:string, content:string})=>({name:f.filename,items: (f.content.match(/<p\b/g)||[]).length,sections:(f.content.match(/<section\b/g)||[]).length,bytes:Buffer.byteLength(f.content)}));
+  proof.source=counts;
+  if(files.length!==10 || counts.some((f:{items:number,sections:number})=>f.items!==4900||f.sections!==100)) throw new Error("wrong source geometry");
+  await snap();
+  await page.addInitScript(() => {
+    if(window.top!==window) return;
+    const w=window as typeof window & { __denseEvents:unknown[] };
+    w.__denseEvents=[];
+    window.addEventListener("message",event=>{
+      if(event.data?.type!=="element-select") return;
+      const frame=[...document.querySelectorAll<HTMLIFrameElement>("iframe[data-design-preview-iframe]")].find(f=>f.contentWindow===event.source);
+      const payload=event.data.payload;
+      if(frame && payload) w.__denseEvents.push({sourceId:payload.sourceId,tag:payload.tagName,text:payload.textContent,filename:frame.closest("[data-screen-shell]")?.querySelector("[data-frame-title]")?.getAttribute("title"),at:performance.now()});
+    });
+  });
+  const started=performance.now();
+  await page.goto(origin+"/design/"+id,{waitUntil:"domcontentloaded",timeout:180000});
+  const tree=page.getByRole("tree",{name:"Layers"});
+  for(const index of [1,5,10]) {
+    const run:Record<string,unknown>={screen:index};
+    trials.push(run);
+    try {
+      const suffix=String(index).padStart(4,"0");
+      const filename="screen-"+suffix+".html";
+      const file=files.find((f:{filename:string})=>f.filename===filename);
+      const actualFrame=page.locator('iframe[data-screen-iframe-id="'+file.id+'"]');
+      await page.keyboard.press("Escape");
+      const collapse=page.locator('[data-layers-panel-action="collapse"]:not(:disabled)');
+      if(await collapse.count()) await collapse.click();
+      const row=tree.getByRole("button",{name:"Screen "+suffix,exact:true});
+      await row.click({timeout:120000});
+      await page.evaluate(()=>(document.activeElement as HTMLElement|null)?.blur());
+      await page.keyboard.press("Shift+2");
+      const frame=actualFrame.contentFrame();
+      await frame.locator('[data-agent-native-edit-overlay="shield"]').first().waitFor({state:"attached",timeout:90000});
+      const target=frame.locator("section.s").first().locator("p.c").nth(24);
+      const targetText="Item "+index+".0.24 lorem ipsum dolor";
+      await expect(target).toHaveText(targetText);
+      await page.keyboard.press("Escape");
+      const data=await target.evaluate(el=>({id:el.getAttribute("data-agent-native-node-id"), count:document.querySelectorAll("section.s, section.s > p.c").length}));
+      if(data.count!==5000) throw new Error("wrong mounted screen contents");
+      const input=await page.evaluate(()=>performance.now());
+      run.inputAtMs=input;
+      await target.click({modifiers:["Control"],force:true,timeout:45000});
+      const confirmation=await page.waitForFunction(({file,id,text,input})=>(window as typeof window & {__denseEvents:{sourceId?:string,tag:string,filename:string,text?:string,at:number}[]}).__denseEvents.find(e=>e.at>=input&&e.filename===file&&e.tag==="p"&&(id?e.sourceId===id:e.text===text)),{file:filename,id:data.id,text:targetText,input},{timeout:30000});
+      run.event=await confirmation.jsonValue();
+      await expect(page.getByRole("button",{name:"Typography details"})).toBeVisible({timeout:30000});
+      run.confirmedMs=await page.evaluate(()=>performance.now());
+      run.confirmedAfterNavigationMs=Math.round(performance.now()-started);
+      run.mountedCount=data.count;
+      run.expectedText=targetText;
+      run.mountedSourceId=data.id;
+      run.ok=true;
+      if(index===1) await save("first-source-selection");
+    } catch(error) {
+      run.error=String(error).slice(0,1500);
+      run.diagnostics=await page.evaluate(()=> ({
+        title:document.title,rows:[...document.querySelectorAll("[data-layer-row-button]")].slice(0,18).map(n=>n.textContent?.slice(0,80)),frames:[...document.querySelectorAll("[data-screen-shell] iframe")].map(n=>({live:n.hasAttribute("data-design-preview-iframe"),id:n.getAttribute("data-screen-iframe-id")})), events:(window as typeof window & {__denseEvents:unknown[]}).__denseEvents.slice(-6)
+      })).catch(e=>({error:String(e)}));
+      await save("selection-failed-"+index);
+    } finally { await snap(); console.log(JSON.stringify(run)); }
+  }
+  if(trials.some(r=>!r.ok)) process.exitCode=1;
+} catch(error){proof.error=String(error);console.error(proof.error);process.exitCode=1;}
+finally {await snap();await browser.close();}

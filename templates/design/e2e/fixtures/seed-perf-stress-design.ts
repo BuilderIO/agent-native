@@ -1,3 +1,4 @@
+import { credentials } from "../../scripts/dense-sweep/credentials.ts";
 import { readFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 
@@ -1643,7 +1644,7 @@ const ARCHETYPES = [
 async function postAction<T>(name: string, input: unknown): Promise<T> {
   const response = await fetch(`${baseUrl}/_agent-native/actions/${name}`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...credentials() },
     body: JSON.stringify(input),
   });
   const body = await response.text();
