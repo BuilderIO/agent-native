@@ -1316,6 +1316,10 @@ export default {
       docs: "문서",
       joinDiscord: "Discord 참여",
     },
+    versionHistory: {
+      loadListError: "버전 기록을 불러올 수 없습니다",
+      loadVersionError: "이 버전을 불러올 수 없습니다",
+    },
     fileMenu: {
       pendingEditsBlocked:
         "복제하기 전에 보류 중인 시각적 편집을 적용하거나 취소하세요.",

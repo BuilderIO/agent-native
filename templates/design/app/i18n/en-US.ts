@@ -1251,6 +1251,10 @@ export default {
       docs: "Docs",
       joinDiscord: "Join Discord",
     },
+    versionHistory: {
+      loadListError: "Couldn't load version history",
+      loadVersionError: "Couldn't load this version",
+    },
     fileMenu: {
       pendingEditsBlocked:
         "Apply or discard your pending visual edits before duplicating.",

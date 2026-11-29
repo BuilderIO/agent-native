@@ -1338,6 +1338,10 @@ export default {
       docs: "Documentation",
       joinDiscord: "Rejoindre Discord",
     },
+    versionHistory: {
+      loadListError: "Impossible de charger l'historique des versions",
+      loadVersionError: "Impossible de charger cette version",
+    },
     fileMenu: {
       pendingEditsBlocked:
         "Appliquez ou annulez vos modifications visuelles en attente avant de dupliquer.",

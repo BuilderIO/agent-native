@@ -38,6 +38,7 @@ import {
 } from "drizzle-orm";
 import { nanoid } from "nanoid";
 
+import { BOARD_FILENAME } from "../../shared/board-file.js";
 import {
   componentDeletionGeometrySchema,
   type ComponentDeletionGeometry,
@@ -107,6 +108,7 @@ export interface DesignVersionListEntry {
   createdAt: string | null;
   source: "chat" | "editor" | "legacy";
   fileCount: number;
+  screenCount: number;
   chatContext: DesignVersionChatContext | null;
   editable: boolean;
 }
@@ -1711,6 +1713,25 @@ export async function listDesignVersions(
   const rowsById = new Map(
     [...rows, ...beginningRows].map((row) => [row.id, row]),
   );
+  const versionsWithBoard = new Set(
+    rowsById.size
+      ? (
+          await db
+            .select({ versionId: schema.designVersionFiles.versionId })
+            .from(schema.designVersionFiles)
+            .where(
+              and(
+                eq(schema.designVersionFiles.designId, designId),
+                inArray(schema.designVersionFiles.versionId, [
+                  ...rowsById.keys(),
+                ]),
+                eq(schema.designVersionFiles.entryKind, FILE_ENTRY),
+                eq(schema.designVersionFiles.filename, BOARD_FILENAME),
+              ),
+            )
+        ).map((row) => row.versionId)
+      : [],
+  );
 
   const regular: DesignVersionListEntry[] = [];
   const chat = new Map<string, DesignVersionListEntry>();
@@ -1736,6 +1757,10 @@ export async function listDesignVersions(
             ? "chat"
             : "legacy",
       fileCount: row.fileCount ?? 0,
+      screenCount: Math.max(
+        0,
+        (row.fileCount ?? 0) - (versionsWithBoard.has(row.id) ? 1 : 0),
+      ),
       chatContext: chatContext ?? null,
       editable: Boolean(chatContext),
     };

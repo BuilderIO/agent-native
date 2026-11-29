@@ -1489,6 +1489,10 @@ export default {
       docs: "文件",
       joinDiscord: "加入 Discord",
     },
+    versionHistory: {
+      loadListError: "無法載入版本記錄",
+      loadVersionError: "無法載入此版本",
+    },
     fileMenu: {
       pendingEditsBlocked: "複製前，請先套用或捨棄待處理的視覺編輯。",
       allDesigns: "所有設計",

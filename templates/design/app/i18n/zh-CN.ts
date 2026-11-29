@@ -1284,6 +1284,10 @@ export default {
       docs: "文档",
       joinDiscord: "加入 Discord",
     },
+    versionHistory: {
+      loadListError: "无法加载版本历史记录",
+      loadVersionError: "无法加载此版本",
+    },
     fileMenu: {
       pendingEditsBlocked: "复制前，请先应用或放弃待处理的可视化编辑。",
       allDesigns: "所有设计",

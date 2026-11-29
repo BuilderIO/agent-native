@@ -18,6 +18,7 @@ export interface DesignVersionListEntry {
   createdAt: string | null;
   source: "chat" | "editor" | "legacy";
   fileCount: number;
+  screenCount: number;
   chatContext: DesignVersionChatContext | null;
   editable?: boolean;
 }
