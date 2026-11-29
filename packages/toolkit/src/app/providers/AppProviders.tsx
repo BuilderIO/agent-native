@@ -688,8 +688,7 @@ function ProvidersInner({
   settingsShortcut: boolean;
   children: React.ReactNode;
 }) {
-  // Everything that translates must render inside the i18n provider; the
-  // toaster shares the app's locale but must remain outside session gates.
+  // The toaster shares the app's locale but must remain outside session gates.
   const appContent = (
     <>
       {children}

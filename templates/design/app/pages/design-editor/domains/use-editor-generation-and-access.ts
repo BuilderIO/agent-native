@@ -1190,7 +1190,6 @@ export function useEditorGenerationAndAccess({
       newestFirst: true,
       limit: 500,
     },
-    // A missing or private design answers the comment read with a 403.
     { enabled: Boolean(id) && !shellMode && designDataReady },
   );
   const reviewComments = reviewResult.data?.comments ?? [];

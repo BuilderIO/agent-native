@@ -10,7 +10,6 @@ import React, {
 } from "react";
 import {
   getI18n,
-  I18nContext,
   I18nextProvider,
   initReactI18next,
   useTranslation,
@@ -858,10 +857,9 @@ function preserveTranslatedUserValues(
     : translated;
 }
 
+const readGlobalI18n: () => I18nInstance | undefined = getI18n;
 let standaloneTranslationOptions: { i18n: I18nInstance } | undefined;
 
-// First-paint shells render translated chrome before AgentNativeI18nProvider
-// mounts; without an instance react-i18next logs NO_I18NEXT_INSTANCE.
 function standaloneSourceTranslation() {
   return (standaloneTranslationOptions ??= {
     i18n: createI18nInstance({
@@ -875,10 +873,9 @@ function standaloneSourceTranslation() {
 
 export function useT() {
   const context = useContext(LocaleContext);
-  const hasInstance = Boolean(useContext(I18nContext)?.i18n ?? getI18n());
   const { i18n, t } = useTranslation(
     undefined,
-    hasInstance ? undefined : standaloneSourceTranslation(),
+    readGlobalI18n() ? undefined : standaloneSourceTranslation(),
   );
   const sourceLocale = context?.sourceLocale ?? DEFAULT_LOCALE;
   return useCallback(

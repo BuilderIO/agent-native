@@ -1219,7 +1219,6 @@ export function useEditorExportAndHandoff({
   useNativeLocalExportRequests({
     designId: id,
     isSignedIn,
-    // A missing or private design answers every registration with a 403.
     enabled: Boolean(id && isSignedIn && designDataReady),
     onExport: handleNativeLocalPng,
     onError: (error) => {
