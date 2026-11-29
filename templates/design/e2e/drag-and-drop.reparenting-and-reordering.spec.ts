@@ -77,6 +77,11 @@ test.describe("reparenting and reordering", () => {
       /http 409 POST .*update-file|Failed to load resource: the server responded with a status of 409/i,
       "The first save may owe a retry to the independent file edit.",
     );
+    const writes: number[] = [];
+    page.on("response", (response) => {
+      if (new URL(response.url()).pathname.endsWith("/actions/update-file"))
+        writes.push(response.status());
+    });
     for (let cycle = 0; cycle < 3; cycle++) {
       await page.keyboard.press("ControlOrMeta+z");
       await expect
@@ -84,12 +89,18 @@ test.describe("reparenting and reordering", () => {
         .toBe("origin");
       await app.settled();
       expect(await app.savedNodes(id)).toEqual(undone);
+      console.info(
+        `Undo ${cycle + 1} accepted with source-write statuses ${writes.splice(0).join(",")}`,
+      );
       await page.keyboard.press("ControlOrMeta+Shift+z");
       await expect
         .poll(async () => (await app.savedNodes(id)).get("button")?.parent)
         .toBe("destination");
       await app.settled();
       expect(await app.savedNodes(id)).toEqual(redone);
+      console.info(
+        `Redo ${cycle + 1} accepted with source-write statuses ${writes.splice(0).join(",")}`,
+      );
     }
     const accepted = await app.savedHtml(id);
     await page.reload();
