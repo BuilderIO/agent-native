@@ -34,7 +34,6 @@ import {
 } from "../nfm";
 import { legacyMarkdownToNfm } from "../notion-markdown";
 import {
-  isPendingWikiHref,
   pendingWikiLinksAsWikiText,
   pendingWikiTarget,
 } from "../wiki-link-href";
@@ -48,7 +47,11 @@ import {
   type HtmlToken,
 } from "./html-fragment";
 import { describeDataUrl, ImportNoteBag } from "./notes";
-import { classifyImportReference, type ImportReference } from "./paths";
+import {
+  classifyImportReference,
+  type ImportReference,
+  isMarkdownFilePath,
+} from "./paths";
 import type {
   ImportFrontmatter,
   ImportedPage,
@@ -771,6 +774,7 @@ class MarkdownConverter {
   private root: Root | null = null;
   private wiki: WikiStandIns | null = null;
   private linkTextDepth = 0;
+  private cellDepth = 0;
 
   constructor(
     private readonly sourcePath: string,
@@ -1098,7 +1102,10 @@ class MarkdownConverter {
 
   /** Stored tables hold no images, so an image in a cell keeps its alt text. */
   private cellBlocks(cell: TableCell): PMNode[] {
-    return this.paragraphs(this.inline(cell.children, [])).flatMap((block) => {
+    this.cellDepth += 1;
+    const inline = this.inline(cell.children, []);
+    this.cellDepth -= 1;
+    return this.paragraphs(inline).flatMap((block) => {
       if (block.type !== "image") return [block];
       this.notes.add("unsupported-markdown", this.sourceSlice(cell));
       const alt = String(block.attrs?.alt ?? "");
@@ -1264,7 +1271,14 @@ class MarkdownConverter {
       }
       switch (node.type) {
         case "text":
-          pushAll(out, this.text(joinSoftBreaks(node.value), active()));
+          pushAll(
+            out,
+            this.text(
+              joinSoftBreaks(node.value),
+              active(),
+              html.stack.some((entry) => entry.name === "a"),
+            ),
+          );
           break;
         case "emphasis":
           pushAll(out, this.inline(node.children, [...active(), ITALIC]));
@@ -1658,10 +1672,18 @@ class MarkdownConverter {
     return { type: "image", attrs: { src, alt: label } };
   }
 
-  private text(value: string, marks: readonly PMMark[]): InlinePiece[] {
+  private text(
+    value: string,
+    marks: readonly PMMark[],
+    inAnchor: boolean,
+  ): InlinePiece[] {
     const wiki = this.wiki;
     if (!wiki) return [textNode(value, marks)];
-    if (this.linkTextDepth > 0 || marks.some((mark) => mark.type === "link")) {
+    if (
+      inAnchor ||
+      this.linkTextDepth > 0 ||
+      marks.some((mark) => mark.type === "link" || mark.type === "code")
+    ) {
       return [textNode(wiki.restore(value), marks)];
     }
     return wiki
@@ -1677,7 +1699,7 @@ class MarkdownConverter {
     { link, written }: WrittenWikiLink,
     marks: readonly PMMark[],
   ): InlinePiece {
-    if (link.image) {
+    if (link.image && this.cellDepth === 0) {
       return {
         block: {
           type: "image",
@@ -1718,10 +1740,9 @@ function importedLinkHref(
   slot: (value: ImportReferenceSlot) => string,
 ): string | null {
   const pending = pendingWikiTarget(written);
-  if (pending) {
+  if (pending && !written.includes("?") && !isMarkdownFilePath(pending.name)) {
     return slot({ role: "wiki", link: pendingWikiLink(pending), written });
   }
-  if (isPendingWikiHref(written)) return written;
   const reference = classifyImportReference(sourcePath, written);
   switch (reference.kind) {
     case "remote":
@@ -1972,11 +1993,15 @@ function onlyItem<T>(items: readonly T[]): T | undefined {
 
 const WIKI_IMAGE_PARENTS = new Set([
   "doc",
-  "blockquote",
   "notionCallout",
   "notionColumn",
   "notionSyncedBlock",
   "notionToggle",
+]);
+const WIKI_IMAGE_AFTER_FIRST_PARENTS = new Set([
+  "blockquote",
+  "listItem",
+  "taskItem",
 ]);
 
 function withWikiLinks(
@@ -1989,7 +2014,7 @@ function withWikiLinks(
     if (node.type !== "text") {
       const image =
         WIKI_IMAGE_PARENTS.has(parent) ||
-        (index > 0 && (parent === "listItem" || parent === "taskItem"))
+        (index > 0 && WIKI_IMAGE_AFTER_FIRST_PARENTS.has(parent))
           ? wikiImageBlock(node, wiki, slot)
           : null;
       if (image) return [image];

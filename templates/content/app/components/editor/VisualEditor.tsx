@@ -6386,7 +6386,7 @@ export function VisualEditor({
   useEffect(() => {
     if (editor.isDestroyed) return;
     const wanted = headingFromHash(window.location.hash);
-    if (!wanted.slug) return;
+    if (!wanted.text) return;
     const headingPosition = (): number | null => {
       const exact: number[] = [];
       const similar: number[] = [];
@@ -6395,7 +6395,9 @@ export function VisualEditor({
         if (node.type.name !== "heading") return true;
         const text = node.textContent.trim();
         if (text === wanted.text) exact.push(pos);
-        else if (wikiHeadingSlug(text) === wanted.slug) similar.push(pos);
+        else if (wanted.slug && wikiHeadingSlug(text) === wanted.slug) {
+          similar.push(pos);
+        }
         return false;
       });
       const [found = null] = exact;

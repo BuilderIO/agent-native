@@ -83,7 +83,8 @@ function asWikiText(
   const { name, heading } = target;
   if (
     name.includes("#") ||
-    [name, heading ?? "", text].some((part) => /[[\]|\n]/.test(part))
+    text !== text.trim() ||
+    [name, heading ?? "", text].some((part) => /[[\]|\n`]/.test(part))
   ) {
     return null;
   }

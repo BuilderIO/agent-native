@@ -180,6 +180,15 @@ describe("wiki links", () => {
     expect(
       matchWikiLink(index, link("![[diagram.png.md]]"), "Source.md"),
     ).toEqual({ kind: "note", path: "diagram.png.md" });
+
+    const noteOnly = wikiLinkIndex({ notes: ["x.png.md"], files: [] });
+    expect(matchWikiLink(noteOnly, link("![[x.png]]"), "Source.md")).toEqual({
+      kind: "missing",
+    });
+    const fileOnly = wikiLinkIndex({ notes: [], files: ["x.png"] });
+    expect(matchWikiLink(fileOnly, link("![[x.png.md]]"), "Source.md")).toEqual(
+      { kind: "missing" },
+    );
   });
 
   it("matches aliases and existing pages, and names each when more than one fits", () => {
@@ -229,6 +238,7 @@ describe("wiki links", () => {
     expect(match("[[Plan]]")).toEqual({ kind: "note", path: "Plan.md" });
     expect(match("[[./missing/Plan]]")).toEqual({ kind: "missing" });
     expect(match("[[../Projects]]")).toEqual({ kind: "missing" });
+    expect(match("[[.. /Plan]]")).toEqual({ kind: "missing" });
     expect(match("[[Nowhere]]")).toEqual({ kind: "missing" });
   });
 
@@ -242,8 +252,17 @@ describe("wiki links", () => {
       ...wikiLinkNames([
         "[[a/Plan#Goals]] and ![[x.png]]",
         "[[ Inbox |i]] and [later](/wiki/Some%20day#Soon)",
+        '[a](</wiki/Angle>) [t](/wiki/Titled "t")\n[r]: /wiki/Ref',
       ]),
-    ]).toEqual(["plan", "x.png", "inbox", "some day"]);
+    ]).toEqual([
+      "plan",
+      "x.png",
+      "inbox",
+      "some day",
+      "angle",
+      "titled",
+      "ref",
+    ]);
   });
 
   it("writes a pending link that names the page and heading", () => {
@@ -378,6 +397,8 @@ describe("wiki links on import", () => {
             "",
             "Not [go [[Plan]]](custom:example), nor [[a `b` c]].",
             "",
+            'Try <code>[[Plan]]</code> and <a href="custom:example">[[Plan]]</a>.',
+            "",
             "```",
             "[[Plan]]",
             "```",
@@ -395,6 +416,7 @@ describe("wiki links on import", () => {
     expect(texts).toContain("[[Plan]]");
     expect(texts).toContain("see [[Plan]]");
     expect(texts.join("")).toContain("Not go [[Plan]], nor [[a b c]].");
+    expect(texts.join("")).toContain("Try [[Plan]] and [[Plan]].");
     expect(texts).toContain("the plan");
     expect(page.preview.content).toContain("[the plan](Plan.md)");
     expect(page.preview.content).toContain(
@@ -546,6 +568,56 @@ describe("wiki links on import", () => {
     );
     expect(
       notesByKind(stored.report.notes)["wiki-link-not-in-content"],
+    ).toBeUndefined();
+  });
+
+  it("keeps ordinary links under a wiki folder as file links", () => {
+    const page = sourcePage({
+      markdown: [
+        {
+          path: "Source.md",
+          text: "[read](/wiki/Topic.md) and [draft](/wiki/Plan?draft=1).",
+        },
+        { path: "wiki/Topic.md", text: "# Topic" },
+      ],
+      imagePaths: new Set(),
+    });
+    const stored = finalizePlannedPage(page, {
+      assetUrl: () => null,
+      pageHref: (path) => (path === "wiki/Topic.md" ? "/page/topic1" : null),
+    });
+    expect(stored.content).toContain("[read](/page/topic1)");
+    expect(stored.content).not.toContain("%3F");
+    expect(
+      notesByKind(stored.report.notes)["wiki-link-not-in-content"],
+    ).toBeUndefined();
+  });
+
+  it("links an embedded image to its file where Content can't show an image", () => {
+    const finalize = (text: string) =>
+      finalizePlannedPage(
+        sourcePage({
+          markdown: [{ path: "Source.md", text }],
+          imagePaths: new Set(["x.png"]),
+        }),
+        {
+          assetUrl: (request) =>
+            request.kind === "file" ? assetUrl(request.path) : null,
+          pageHref: () => null,
+        },
+      );
+    const table = finalize("| Shot |\n| --- |\n| ![[x.png]] |");
+    expect(table.content).toContain("[x.png](https://files.example/x.png)");
+    expect(
+      notesByKind(table.report.notes)["unsupported-markdown"],
+    ).toBeUndefined();
+
+    const quote = finalize(
+      '<callout icon="💡">\nHi\n</callout>\n\n> ![[x.png]]',
+    );
+    expect(quote.content).toContain("[x.png](https://files.example/x.png)");
+    expect(
+      notesByKind(quote.report.notes)["structure-changed-on-save"],
     ).toBeUndefined();
   });
 });

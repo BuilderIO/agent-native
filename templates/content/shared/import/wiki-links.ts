@@ -1,5 +1,9 @@
 import { type PendingWikiTarget, pendingWikiTarget } from "../wiki-link-href";
-import { importImageMediaType, withoutMarkdownExtension } from "./paths";
+import {
+  importImageMediaType,
+  isMarkdownFilePath,
+  withoutMarkdownExtension,
+} from "./paths";
 import type { WikiLinkResolution } from "./types";
 
 export interface WikiLink {
@@ -42,9 +46,9 @@ interface IndexedPath {
 
 const WIKI_LINK_RE = /!?\[\[([^[\]\n`]+)\]\]/g;
 const WHOLE_WIKI_LINK_RE = /^(!?)\[\[([^[\]\n`]+)\]\]$/;
-const PENDING_HREF_RE = /\]\((\/wiki\/[^()\s]*)\)/g;
+const PENDING_HREF_RE =
+  /(?:\]\(<?|^[ \t]*\[[^\]\n]*\]:[ \t]*<?)(\/wiki\/[^()\s<>]*)/gm;
 const IMAGE_SIZE_RE = /^\d+(?:x\d+)?$/;
-const EXPLICIT_PATH_RE = /^(?:\/|\.\.?\/)|(?:^|\/)\.\.(?:\/|$)/;
 const STAND_IN_MARKER_FIRST = 0xe005;
 const STAND_IN_MARKER_LAST = 0xe0ff;
 const STAND_IN_DIGIT_FIRST = 0xe100;
@@ -270,9 +274,12 @@ export function matchWikiLink(
     const path = matchPath(index.files, link.name, sourceFolder);
     return path ? { kind: "file", path } : null;
   };
-  const inImport = link.image ? (file() ?? note()) : (note() ?? file());
+  const [writtenPath = ""] = link.target.split("#");
+  const inImport = link.image
+    ? file()
+    : (note() ?? (isMarkdownFilePath(writtenPath.trim()) ? null : file()));
   if (inImport) return inImport;
-  if (EXPLICIT_PATH_RE.test(link.name)) return { kind: "missing" };
+  if (isExplicitPath(link.name)) return { kind: "missing" };
 
   const key = wikiNameKey(lastSegment(link.name));
   const aliased = link.name.includes("/") ? [] : (index.aliases.get(key) ?? []);
@@ -293,6 +300,11 @@ export function matchWikiLink(
 
 function first<T>(items: readonly T[]): T | undefined {
   return items[0];
+}
+
+function isExplicitPath(name: string): boolean {
+  const parts = name.split("/").map((part) => part.trim());
+  return name.startsWith("/") || parts.includes("..") || parts[0] === ".";
 }
 
 function indexPaths(
