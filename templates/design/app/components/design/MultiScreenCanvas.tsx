@@ -15344,6 +15344,18 @@ const Screen = memo(function Screen({
           data-screen-content
           data-file-drag-over={isFileDragOver || undefined}
           data-cull-tier={cullTier}
+          data-handoff-decision={[
+            screen.sourceState ?? "ready",
+            screen.content.length,
+            Boolean(screenContent) ? "editor" : "no-editor",
+            staticPreview ? "eligible" : "ineligible",
+            staticPreviewHandoff ?? "no-handoff",
+            iframeAdmitted ? "admitted" : "not-admitted",
+            bootDeferred ? "deferred-boot" : "no-boot-delay",
+            previewParseAwaited ? "parsing" : "parsed",
+            showStaticPreview ? "show-preview" : "hide-preview",
+            shouldMountContent ? "mount" : "no-mount",
+          ].join("|")}
           className={cn(
             // guard:allow-raw-color — preserve the document's white default independently of the editor theme.
             "relative block h-full w-full overflow-clip rounded-[inherit] bg-white ring-1 ring-inset ring-border transition-colors",

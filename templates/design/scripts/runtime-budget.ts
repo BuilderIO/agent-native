@@ -131,6 +131,9 @@ type Shot = { data: string; epochMs: number };
 const shots: Shot[] = [];
 const activeCaptures: { prefix: string; remaining: number }[] = [];
 let eventCount = 0;
+await page.exposeFunction("recordFrameDecision", (event: unknown) => {
+  appendFileSync(dir + "decisions.ndjson", JSON.stringify(event) + "\n");
+});
 const dir = values.out?.replace(/[^/]+$/, "") ?? "";
 function saveShot(name: string, shot: Shot) {
   writeFileSync(dir + name + ".jpg", Buffer.from(shot.data, "base64"));
@@ -354,7 +357,24 @@ await page.addInitScript(() => {
         },
         tier: content!.getAttribute("data-cull-tier"),
         frames: frames.length,
+        decision: content!.getAttribute("data-handoff-decision"),
+        route: location.search,
+        camera: document.querySelector<HTMLElement>(
+          "[data-multi-screen-canvas-world]",
+        )?.style.transform,
       };
+      const beforeDecision = previous as typeof sample | undefined;
+      if (
+        ["dashboard-3.html", "settings-3.html"].includes(title) &&
+        (sample.decision !== beforeDecision?.decision ||
+          sample.frames !== beforeDecision?.frames)
+      ) {
+        void (
+          window as unknown as {
+            recordFrameDecision: (event: unknown) => Promise<void>;
+          }
+        ).recordFrameDecision({ previous: beforeDecision, sample });
+      }
       last.set(id, sample);
       const was = showing.get(id);
       if (loaded.length) {
@@ -891,7 +911,7 @@ const twoHoursMs = 0;
 let completedRounds = 0;
 async function runSession() {
   // Four original rounds followed by a bounded replay of the two observed camera handoffs.
-  for (let iteration = 0; iteration < 4; iteration += 1) {
+  for (let iteration = 0; iteration < 1; iteration += 1) {
     console.log(`iteration ${iteration + 1}`);
     await focusScreen("Dashboard 2");
     const heading = editorFrame("dashboard-2.html")
@@ -1123,7 +1143,7 @@ async function runSession() {
 
 try {
   await runSession();
-  for (let i = 0; i < 8; i++) {
+  for (let i = 0; i < 14; i++) {
     for (const [name, zoom] of [
       ["Dashboard 2", 8],
       ["Dashboard 3", 10],
