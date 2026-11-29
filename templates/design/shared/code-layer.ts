@@ -3240,7 +3240,7 @@ interface StructurePreservingEdit {
 }
 
 function classifyStructurePreservingEdit(
-  previous: ProjectionBuild,
+  previous: Pick<ProjectionBuild, "html" | "elements">,
   html: string,
 ): StructurePreservingEdit | null {
   const before = previous.html;
@@ -3716,6 +3716,42 @@ export function editedStableSourceElement(
     nodeId: attributeValue(stable, "data-agent-native-node-id")!,
     html: next.slice(stable.start, stable.end + edit.delta),
   };
+}
+
+export function mergeMovedTextLeaf(
+  base: string,
+  mine: string,
+  theirs: string,
+): string | null {
+  const htmlDocument = /^\s*(?:<!doctype\s+html\b|<html\b)/i;
+  if (!htmlDocument.test(base) || !htmlDocument.test(mine)) return null;
+  const elements = parseHtmlElements(base);
+  const edit = classifyStructurePreservingEdit(
+    { html: base, elements },
+    theirs,
+  );
+  if (!edit || edit.nextAttributes || edit.target.childIndexes.length !== 0)
+    return null;
+  const { target } = edit;
+  const key = "data-agent-native-node-id";
+  const id = attributeValue(target, key);
+  if (!id) return null;
+  const matches = (element: ParsedElement) =>
+    attributeValue(element, key) === id;
+  if (elements.filter(matches).length !== 1) return null;
+  const destinations = parseHtmlElements(mine).filter(matches);
+  const destination = destinations.length === 1 ? destinations[0] : undefined;
+  if (
+    !destination ||
+    base.slice(target.start, target.end) !==
+      mine.slice(destination.start, destination.end)
+  )
+    return null;
+  return (
+    mine.slice(0, destination.start) +
+    theirs.slice(target.start, target.end + edit.delta) +
+    mine.slice(destination.end)
+  );
 }
 
 // Several bases per identity, because history, snapshots, and edit
