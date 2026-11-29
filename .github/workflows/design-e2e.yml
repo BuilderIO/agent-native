@@ -118,9 +118,10 @@ jobs:
           done
           curl -sf -o /dev/null "$APP_URL/_agent-native/ping"
           pnpm exec tsx scripts/dense-sweep/account.ts
+          set -o pipefail
           export E2E_BASE_URL="$APP_URL"
           export E2E_AUTH_DIR="$RUNNER_TEMP"
-          xvfb-run -a -s "-screen 0 1920x1080x24" pnpm exec playwright test --config dense-tab.config.ts e2e/yjs-cap-qa.spec.ts --reporter=line | tee "$DENSE_OUT/history.log"
+          xvfb-run -a -s "-screen 0 1920x1080x24" pnpm exec playwright test --config dense-tab.config.ts e2e/yjs-depth-qa.spec.ts e2e/yjs-peer-qa.spec.ts e2e/yjs-discard-qa.spec.ts --reporter=line | tee "$DENSE_OUT/history.log"
       - name: Upload dense board measurements
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

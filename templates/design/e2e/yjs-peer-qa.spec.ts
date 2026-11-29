@@ -1,19 +1,22 @@
+import {expandAllLayers} from "./helpers";
 import {writeFile} from "node:fs/promises";
 import {expect,test,styleOf} from "./rails";
 import {randomUUID} from "node:crypto";
 
-const html='<!doctype html><html><head></head><body style="margin:0"><div data-agent-native-node-id="history-box" data-agent-native-layer-name="History width" style="position:absolute;left:40px;top:70px;width:120px;height:120px;background:blue">History width</div><p data-agent-native-node-id="history-peer" style="position:absolute;left:250px;top:90px;width:64px">Peer text</p></body></html>';
-test("real single-screen source history",async({app,page,browser})=>{
+const html='<!doctype html><html><head></head><body style="margin:0"><div data-agent-native-node-id="history-box" data-agent-native-layer-name="History width" style="position:absolute;left:40px;top:70px;width:120px;height:120px;background:blue">History width</div><p data-agent-native-node-id="history-peer" data-agent-native-layer-name="Peer text" style="position:absolute;left:250px;top:90px;width:64px">Peer text</p></body></html>';
+test("real single-screen peer history",async({app,page,browser})=>{
  test.setTimeout(540_000);
  const id=await app.seed(html); const file=app.screenIds.get("index.html");if(!file)throw Error("missing fixture screen");
  const snapshot=()=>page.evaluate(()=>(window as any).__liveHistoryProbe?.() ?? null);
  const samples:any[]=[];
- const mark=async(name:string)=>{const data=await snapshot();const item={name,url:new URL(page.url()).search,...data};samples.push(item);console.log("HISTORY",JSON.stringify(item));await writeFile(process.env.DENSE_OUT+"/history.json",JSON.stringify(samples));return data};
+ const mark=async(name:string)=>{const data=await snapshot();const item={scenario:"peer",name,url:new URL(page.url()).search,...data};samples.push(item);console.log("HISTORY",JSON.stringify(item));await writeFile(process.env.DENSE_OUT+"/history-peer.json",JSON.stringify(samples));return data};
  await page.goto(process.env.APP_URL+"/design/"+id+"?editorView=single&screen="+file,{waitUntil:"domcontentloaded"});
  await expect.poll(snapshot,{timeout:45_000}).toBeTruthy();
- await mark("open");const preview=page.locator('iframe[data-design-preview-iframe]').last().contentFrame();
- await preview.locator('[data-agent-native-edit-overlay="shield"]').waitFor({state:"attached",timeout:45000});
- await preview.locator('[data-agent-native-node-id="history-box"]').click({force:true,modifiers:["Control"]});const input=page.locator('input[aria-label="W size in pixels"]');await expect(input).toHaveValue("120");await mark("selected");
+ page.on("console",msg=>{if(msg.type()==="error")console.log("BROWSERERROR",msg.text().slice(0,220));});
+ console.log("ENTRY",await page.locator("[data-layer-row-button]").allTextContents(),await page.getByRole("tree",{name:"Layers"}).count());
+ await mark("open");await expandAllLayers(page);
+ await page.getByRole("tree",{name:"Layers"}).getByRole("button",{name:"History width",exact:true}).click();
+ const input=page.locator('input[aria-label="W size in pixels"]');await expect(input).toHaveValue("120");await mark("selected");
  for(let i=1;i<=56;i++){
    await input.fill(String(120+i));await input.press("Enter");
    await expect.poll(async()=>(await snapshot())?.sourceWidth,{timeout:10_000}).toBe((120+i)+"px");
@@ -29,9 +32,8 @@ test("real single-screen source history",async({app,page,browser})=>{
    const other=await ctx.newPage();await other.goto(page.url());const peerSnap=()=>other.evaluate(()=>(window as any).__liveHistoryProbe?.() ?? null);
    await expect.poll(async()=>(await peerSnap())?.sourceWidth,{timeout:45000}).toBe("176px");
    expect((await peerSnap()).clientId).not.toBe((await snapshot()).clientId);
-   const iframe=other.locator('iframe[data-design-preview-iframe]').last().contentFrame();
-   await iframe.locator('[data-agent-native-edit-overlay="shield"]').waitFor({state:"attached"});
-   await iframe.locator('[data-agent-native-node-id="history-peer"]').click({force:true,modifiers:["Control"]});
+   await expandAllLayers(other);
+   await other.getByRole("tree",{name:"Layers"}).getByRole("button",{name:"Peer text",exact:true}).click();
    const peerInput=other.locator('input[aria-label="W size in pixels"]');await expect(peerInput).toHaveValue("64");
    await peerInput.fill("211");await peerInput.press("Enter");await expect.poll(async()=>(await peerSnap())?.peerWidth).toBe("211px");
    await expect.poll(async()=>(await snapshot())?.peerWidth,{timeout:30000}).toBe("211px");
