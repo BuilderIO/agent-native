@@ -67,7 +67,6 @@ test.describe("marquee reachability", () => {
       .poll(async () => (await app.pagePoint(0, 0)).scale)
       .toBeCloseTo(0.25, 2);
 
-    // Sixteen design pixels put the pointer four CSS pixels below the north edge.
     await sweep(app, { x: 64, y: 16 }, { x: 300, y: 220 }, { deep: true });
 
     await expect.poll(() => sortedSelection(app)).toEqual(["Box A", "Box B"]);
