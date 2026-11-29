@@ -20,6 +20,7 @@ import {
   readStableZoomUntilAvailable,
   type ZoomSnapshot,
 } from "./runtime-budget-zoom.ts";
+import { observePreviewFrameOwners } from "./runtime-preview-frame-labels";
 
 type BudgetFile = {
   copies: number;
@@ -134,6 +135,7 @@ const context = await browser.newContext({
 });
 const page = await context.newPage();
 await page.addInitScript("globalThis.__name = (fn) => fn;");
+await page.addInitScript(observePreviewFrameOwners);
 await page.addInitScript(() => {
   const w = window as unknown as Record<string, unknown> & {
     __budget: {
@@ -1057,6 +1059,13 @@ for (const [name, worst] of Object.entries(worstFrameByStep)) {
   metrics[`${name}WorstFrameMs`] = worst;
 }
 if (values.out) {
+  const connectedPreviews = await page.evaluate(() =>
+    Reflect.get(window, "__qaMarkConnectedPreviews")(),
+  );
+  writeFileSync(
+    values.out + ".connected-previews.json",
+    JSON.stringify(connectedPreviews),
+  );
   const snapshot = openSync(values.out + ".snapshot-temp", "w");
   const receive = ({ chunk }: { chunk: string }) => writeSync(snapshot, chunk);
   cdp.on("HeapProfiler.addHeapSnapshotChunk", receive);

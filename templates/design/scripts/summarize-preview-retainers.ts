@@ -40,6 +40,8 @@ const et = heap.snapshot.meta.edge_types[0];
 const parent = new Int32Array(n).fill(-1);
 const parentEdge = new Uint32Array(n);
 const queue = new Uint32Array(n);
+const ownerKey = strings.indexOf("__qaPreviewOwner");
+const ownerLabels = new Map<number, string>();
 let tail = 1;
 parent[0] = 0;
 for (let head = 0; head < tail; head++) {
@@ -48,6 +50,9 @@ for (let head = 0; head < tail; head++) {
     const kind = et[edges[j + edgeType]];
     if (kind === "weak") continue;
     const to = edges[j + target] / nf.length;
+    if (kind === "property" && edges[j + edgeName] === ownerKey) {
+      ownerLabels.set(from, strings[nodes[to * nf.length + nodeName]]);
+    }
     if (parent[to] !== -1) continue;
     if (
       kind === "internal" &&
@@ -86,7 +91,10 @@ for (let i = 0; i < n; i++) {
     continue;
   }
   const path: string[] = [];
+  const labels = new Set<string>();
   for (let at = i; at !== 0; at = parent[at]) {
+    const owner = ownerLabels.get(parent[at]);
+    if (owner) labels.add(owner);
     const j = parentEdge[at],
       kind = et[edges[j + edgeType]];
     const label =
@@ -95,10 +103,13 @@ for (let i = 0; i < n; i++) {
         : safeName(strings[edges[j + edgeName]]);
     path.push(descriptor(parent[at]) + "." + label);
   }
-  const key = path
-    .slice(0, 6)
-    .map((s) => s.replace(/\.\d+$/, ".[index]"))
-    .join(" <- ");
+  const key =
+    path
+      .slice(0, 6)
+      .map((s) => s.replace(/\.\d+$/, ".[index]"))
+      .join(" <- ") +
+    " | " +
+    [...labels].join(",");
   const entry = paths.get(key) ?? {
     bytes: 0,
     strings: 0,
@@ -109,7 +120,7 @@ for (let i = 0; i < n; i++) {
   entry.strings++;
   if (bytes > entry.largest) {
     entry.largest = bytes;
-    entry.samplePath = path.reverse();
+    entry.samplePath = [...labels, ...path.reverse()];
   }
   paths.set(key, entry);
 }
@@ -117,6 +128,7 @@ console.log(
   JSON.stringify(
     {
       nodeCount: n,
+      markedOwners: ownerLabels.size,
       targetBytes,
       unreachableBytes,
       reachableNodes: tail,
