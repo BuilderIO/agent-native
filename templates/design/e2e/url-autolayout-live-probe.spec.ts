@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import http, { type Server } from "node:http";
 import os from "node:os";
@@ -239,6 +240,96 @@ test.describe("URL-backed live auto-layout probe", () => {
     await closeServer(bridge?.server ?? null);
     await closeServer(devServer);
     if (rootPath) fs.rmSync(rootPath, { recursive: true, force: true });
+  });
+
+  async function openWritableSource(app: App) {
+    const { designId, screens } = await openProbeDesign(app, ["/index.html"]);
+    const { page } = app;
+    await grantLocalNetwork(page, new URL(baseURL).origin);
+    await page.goto(
+      `${baseURL}/visual-edit/${designId}?editorView=single&screen=${screens[0].id}`,
+    );
+    const apply = page.getByRole("button", { name: /Apply to source/ });
+    await expect(apply).toBeEnabled();
+    return apply;
+  }
+
+  async function approveSourceWrite(page: Page) {
+    const consent = page.getByRole("dialog", { name: "Allow file writes" });
+    const [response] = await Promise.all([
+      page.waitForResponse((res) =>
+        new URL(res.url()).pathname.endsWith("/actions/write-local-file"),
+      ),
+      consent.getByRole("button", { name: "Allow writes" }).click(),
+    ]);
+    await expect(consent).toBeHidden();
+    return response;
+  }
+
+  for (const when of ["before Apply", "during consent"] as const) {
+    test(`Apply to source preserves a disk edit made ${when}`, async ({
+      app,
+      page,
+    }) => {
+      const apply = await openWritableSource(app);
+      const filename = path.join(rootPath, "index.html");
+      const externalEdit = SOURCE.replace(
+        "Keep focus in app",
+        "Changed on disk",
+      );
+      if (when === "before Apply") fs.writeFileSync(filename, externalEdit);
+      await apply.click();
+      const consent = page.getByRole("dialog", { name: "Allow file writes" });
+      await expect(consent).toBeVisible();
+      if (when === "during consent") {
+        fs.writeFileSync(filename, externalEdit);
+        const frame = page
+          .locator("iframe[data-design-preview-iframe]")
+          .contentFrame();
+        await frame.locator("body").evaluate(() => window.location.reload());
+        await expect(
+          frame.getByRole("button", { name: "Changed on disk" }),
+        ).toBeVisible();
+        await expect(consent).toBeVisible();
+      }
+      app.allowFailure(
+        /version conflict|changed on disk|http 409 POST .*write-local-file|Failed to load resource: the server responded with a status of 409/i,
+        "The connected file changed after the source snapshot was opened.",
+      );
+      const response = await approveSourceWrite(page);
+      expect(fs.readFileSync(filename, "utf8")).toBe(externalEdit);
+      expect(response.status()).toBe(409);
+      await expect(response.json()).resolves.toMatchObject({
+        errorCode: "local_file_version_conflict",
+      });
+      await expect(page.getByText(/index\.html changed on disk/)).toBeVisible();
+    });
+  }
+
+  test("Apply to source can save the same opened file twice", async ({
+    app,
+    page,
+  }) => {
+    const apply = await openWritableSource(app);
+    const filename = path.join(rootPath, "index.html");
+    for (let i = 0; i < 2; i++) {
+      const expectedVersionHash = createHash("sha256")
+        .update(fs.readFileSync(filename))
+        .digest("hex");
+      await apply.click();
+      const response = await approveSourceWrite(page);
+      expect(response.status()).toBe(200);
+      expect(response.request().postDataJSON()).toMatchObject({
+        expectedVersionHash,
+        requireExpectedVersionHash: true,
+      });
+      const saved = page.getByText(/Saved to index\.html/);
+      await expect(saved).toBeVisible();
+      const content = fs.readFileSync(filename, "utf8");
+      expect(content).toContain("Keep focus in app");
+      expect(content).not.toContain('data-agent-native-node-id="flow-root"');
+      await expect(saved).toBeHidden();
+    }
   });
 
   test("reclaims canvas focus after a preview's delayed autofocus so Space-pan moves the canvas by the drag", async ({

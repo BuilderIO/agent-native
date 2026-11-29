@@ -49,6 +49,7 @@ import {
   cloneCanvasFrameGeometry,
   getCanvasFrameGeometry,
 } from "../design-data-geometry-utils";
+import { LOCALHOST_WRITE_EXTENSIONS } from "../editor-constants";
 import {
   buildSignInHrefForDesignIntent,
   samePlainData,
@@ -642,16 +643,24 @@ export function useEditorLayerActions({
     activeScreenRouteSourceFile,
     activeOverviewScreen?.url,
   ]);
+  const activeLocalhostWriteExtension = (
+    activeLocalhostRelPath?.match(/\.[^.]+$/)?.[0] ?? ""
+  ).toLowerCase();
+  const activeLocalhostWritablePath = LOCALHOST_WRITE_EXTENSIONS.has(
+    activeLocalhostWriteExtension,
+  )
+    ? activeLocalhostRelPath
+    : undefined;
   const activeLocalhostSourceSnapshot = activeFile?.id
     ? liveScreenSnapshotsById[activeFile.id]
     : undefined;
   const currentLocalhostPreviewUrl = activeOverviewScreen?.url;
-  const activeLocalhostSourceSnapshotHtml =
-    activeLocalhostSourceSnapshot &&
+  const activeLocalhostWriteSnapshot =
     currentLocalhostPreviewUrl &&
-    activeLocalhostSourceSnapshot.url === currentLocalhostPreviewUrl
-      ? activeLocalhostSourceSnapshot.html
+    activeLocalhostSourceSnapshot?.url === currentLocalhostPreviewUrl
+      ? activeLocalhostSourceSnapshot
       : undefined;
+  const activeLocalhostSourceSnapshotHtml = activeLocalhostWriteSnapshot?.html;
 
   const fileIdSet = new Set(files.map((f) => f.id));
   const selectedDomLayerIds = selectedLayerIds.filter(
@@ -1584,6 +1593,9 @@ export function useEditorLayerActions({
     addLocalhostScreenFallbackPaths,
     handleAddScreenAffordance,
     activeLocalhostRelPath,
+    activeLocalhostWritablePath,
+    activeLocalhostWriteExtension,
+    activeLocalhostWriteSnapshot,
     activeLocalhostSourceSnapshotHtml,
     selectedDomLayerIds,
     selectedActiveFileNodeIds,
