@@ -100,10 +100,10 @@ export function getCornerHandleGeometry(
 
 export const CORNER_HIT_REACH_PX = 11;
 export const ROTATE_HANDLE_RADIUS = {
-  nw: "40% 0 0 0",
-  ne: "0 40% 0 0",
-  se: "0 0 40% 0",
-  sw: "0 0 0 40%",
+  nw: "18% 0 0 0",
+  ne: "0 18% 0 0",
+  se: "0 0 18% 0",
+  sw: "0 0 0 18%",
 };
 export const ROTATE_HIT_REACH_PX = 34;
 
