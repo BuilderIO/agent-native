@@ -384,7 +384,9 @@ export default function Index() {
   const deleteMutation = useActionMutation("delete-design", {
     errorNotification: "shared",
   });
-  const duplicateMutation = useActionMutation("duplicate-design");
+  const duplicateMutation = useActionMutation("duplicate-design", {
+    errorNotification: "shared",
+  });
   const updateMutation = useActionMutation("update-design", {
     errorNotification: "shared",
   });
@@ -1207,7 +1209,12 @@ export default function Index() {
             setNewDesignHandoffPending(false);
           }
         },
-        onError: () => setNewDesignHandoffPending(false),
+        onError: () => {
+          setNewDesignHandoffPending(false);
+          void queryClient.invalidateQueries({
+            queryKey: ["action", "list-designs"],
+          });
+        },
       });
     },
     [duplicateMutation, newDesignHandoffPending, queryClient, navigate],
