@@ -21,6 +21,8 @@ if (
   ![
     "empty",
     "circles",
+    "editable-circles",
+    "editable-path",
     "path",
     "tiger",
     "images",
@@ -86,6 +88,26 @@ function geometry(count: number) {
         escapeText(text) +
         "</pre>",
     ).join("");
+  if (workload === "editable-circles")
+    return Array.from({ length: objectCount }, (_, i) => {
+      const attributes =
+        i === 0
+          ? sample
+          : 'data-agent-native-node-id="bench-circle-' +
+            i +
+            '" data-agent-native-layer-name="Circle ' +
+            i +
+            '"';
+      return (
+        "<div " +
+        attributes +
+        ' data-an-primitive="ellipse" style="position:absolute;left:' +
+        (1 + (i % 64) * 8) +
+        "px;top:" +
+        (5 + Math.floor(i / 64) * 16) +
+        'px;width:6px;height:6px;border-radius:50%;background:black"></div>'
+      );
+    }).join("");
   const shape =
     workload === "circles"
       ? Array.from(
@@ -100,7 +122,7 @@ function geometry(count: number) {
             '" r="3"/>',
         ).join("")
       : "<path " +
-        sample +
+        (workload === "editable-path" ? "" : sample) +
         ' d="M256 256 ' +
         Array.from({ length: objectCount }, (_, i) => {
           const a = (2 * Math.PI * i) / objectCount,
@@ -121,7 +143,12 @@ function geometry(count: number) {
         }).join(" ") +
         ' Z"/>';
   return (
-    '<svg data-benchmark-shapes xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">' +
+    "<svg " +
+    (workload === "editable-path"
+      ? sample +
+        ' data-an-primitive="path" style="position:absolute;left:0;top:0;width:512px;height:512px" '
+      : "") +
+    'data-benchmark-shapes xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">' +
     shape +
     "</svg>"
   );
@@ -351,6 +378,25 @@ async function inspect(page: Page) {
               pixelKeys: pixelKeys.size,
               boxes: boxes.length,
               textDigests: [...textDigests],
+              nativeEllipseIds: new Set(
+                Array.from(
+                  body.querySelectorAll('[data-an-primitive="ellipse"]'),
+                  (n) => n.getAttribute("data-agent-native-node-id"),
+                ),
+              ).size,
+              nativeRound: Array.from(
+                body.querySelectorAll('[data-an-primitive="ellipse"]'),
+              ).every((n) => {
+                const css = getComputedStyle(n);
+                return (
+                  css.width === "6px" &&
+                  css.height === "6px" &&
+                  css.borderRadius === "50%"
+                );
+              }),
+              nativePaths: body.querySelectorAll(
+                'svg[data-an-primitive="path"]',
+              ).length,
               groups: body.querySelectorAll("svg[data-benchmark-shapes] g")
                 .length,
               width: rect.width,
@@ -378,10 +424,20 @@ async function inspect(page: Page) {
             "rendered canvas height " + data.height,
           );
           assert.equal(data.circles, workload === "circles" ? 2048 : 0);
-          if (workload === "path") assert.equal(data.cubics, 2048);
+          if (workload === "path" || workload === "editable-path")
+            assert.equal(data.cubics, 2048);
+          if (workload === "editable-circles") {
+            assert.equal(data.nativeEllipseIds, 2048);
+            assert.equal(data.nativeRound, true);
+          }
+          if (workload === "editable-path") assert.equal(data.nativePaths, 1);
           assert.equal(
             data.paths,
-            workload === "tiger" ? 240 : workload === "path" ? 1 : 0,
+            workload === "tiger"
+              ? 240
+              : workload === "path" || workload === "editable-path"
+                ? 1
+                : 0,
           );
           if (workload === "tiger") assert.equal(data.groups, 241);
           if (workload === "images") assert.equal(data.pixelKeys, expected);
