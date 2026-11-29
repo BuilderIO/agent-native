@@ -626,3 +626,73 @@ test("edit-design rejects malformed AI CSS without changing the styled canvas", 
   expect(reloadedSource).toContain("--></style>");
   expect(reloadedSource).toContain('style="font-size: 34px');
 });
+
+test("a source insertion cannot redirect an earlier projected layer edit", async ({
+  app,
+}) => {
+  const designId = await app.seed('<main id="root"></main>');
+  const file = { designId, path: "index.html" };
+  const source = { kind: "design-file", designId, filename: file.path };
+  async function insert(search: string, replace: string) {
+    const response = await action(app.page, "apply-source-edit", {
+      ...file,
+      edit: { kind: "exact-replace", search, replace },
+    });
+    expect(response.ok(), await response.text()).toBe(true);
+  }
+  async function paragraph() {
+    const response = await app.page.request.get(
+      appPath("/_agent-native/actions/get-code-layer-projection"),
+      {
+        params: { source: JSON.stringify(source) },
+      },
+    );
+    expect(response.ok(), await response.text()).toBe(true);
+    const { projection } = await response.json();
+    const node = projection.nodes.find(
+      (entry: { tag: string; textSnippet: string }) =>
+        entry.tag === "p" && entry.textSnippet === "Original",
+    );
+    if (!node)
+      throw new Error("Original paragraph is missing from the projection");
+    return { nodeId: String(node.id), selector: String(node.selector) };
+  }
+  async function saved() {
+    const response = await app.page.request.get(
+      appPath("/_agent-native/actions/read-source-file"),
+      { params: file },
+    );
+    expect(response.ok(), await response.text()).toBe(true);
+    const { content, versionHash } = await response.json();
+    return { content, versionHash };
+  }
+  async function edit(target: { nodeId: string; selector?: string }) {
+    const response = await action(app.page, "apply-visual-edit", {
+      source,
+      persist: true,
+      intent: { kind: "textContent", target, value: "Edited" },
+    });
+    expect(response.ok(), await response.text()).toBe(true);
+    return response.json();
+  }
+  await insert("</main>", "<p>Original</p></main>");
+  const old = await paragraph();
+  await insert("<p>Original", "<p>Sibling</p><p>Original");
+  const before = await saved();
+  for (const target of [{ nodeId: old.nodeId }, old]) {
+    const result = await edit(target);
+    expect(result.result.status).toBe("conflict");
+    expect(result.persisted).toBe(false);
+    expect(await saved()).toEqual(before);
+  }
+  const result = await edit(await paragraph());
+  expect(result.persisted).toBe(true);
+  expect((await saved()).content).toBe(
+    before.content.replace("<p>Original</p>", "<p>Edited</p>"),
+  );
+  await app.open(designId);
+  await expect(designFrame(app.page).locator("p")).toHaveText([
+    "Sibling",
+    "Edited",
+  ]);
+});
