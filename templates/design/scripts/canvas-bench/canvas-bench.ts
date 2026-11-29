@@ -490,6 +490,7 @@ const initScript = () => {
   const w = window as unknown as {
     __bench: {
       longFrames: number[];
+      longFrameDetails: unknown[];
       frames: number[];
       sampling: boolean;
       focus: { lostFocus: boolean; hidden: boolean; blurs: number };
@@ -498,6 +499,7 @@ const initScript = () => {
   };
   w.__bench = {
     longFrames: [],
+    longFrameDetails: [],
     frames: [],
     sampling: false,
     focus: { lostFocus: false, hidden: false, blurs: 0 },
@@ -541,6 +543,23 @@ const initScript = () => {
     if (!w.__bench.sampling) return;
     for (const entry of list.getEntries()) {
       w.__bench.longFrames.push(entry.duration);
+      const frame = entry.toJSON();
+      w.__bench.longFrameDetails.push({
+        duration: frame.duration,
+        blockingDuration: frame.blockingDuration,
+        startTime: frame.startTime,
+        renderStart: frame.renderStart,
+        styleAndLayoutStart: frame.styleAndLayoutStart,
+        scripts: frame.scripts?.map((script: PerformanceScriptTiming) => ({
+          invoker: script.invoker,
+          duration: script.duration,
+          forcedStyleAndLayoutDuration: script.forcedStyleAndLayoutDuration,
+          sourceURL: script.sourceURL.split("?")[0].slice(0, 240),
+          sourceFunctionName: script.sourceFunctionName,
+          sourceCharPosition: script.sourceCharPosition,
+          windowAttribution: script.windowAttribution,
+        })),
+      });
     }
   }).observe({ type: "long-animation-frame", buffered: false });
 
@@ -1081,7 +1100,8 @@ async function measureAction(
       framesOver50Ms: frames.filter((ms) => ms > LONG_FRAME_MS).length,
       longAnimationFrames: longFrames,
       longAnimationFrameCount: longFrames.length,
-      extra,
+      extra: { ...extra, longFrameDetails: await page.evaluate(() =>
+        (window as unknown as { __bench: { longFrameDetails: unknown[] } }).__bench.longFrameDetails) },
       checkpoints,
       video: null,
       focus,
