@@ -14709,12 +14709,21 @@ function ScreenTitleRenameInput({
   );
 }
 
+const UNSET_BODY_BACKGROUND_COLOR = "rgba(0, 0, 0, 0)";
+
 function screenRootRequiresTransparentHost(
   styles?: Record<string, string>,
 ): boolean {
   if (!styles) return false;
-  const background = parseCssColorExtended(styles.backgroundColor ?? "");
-  if (background && background.a > 0 && background.a < 1) return true;
+  const backgroundColor = styles.backgroundColor ?? "";
+  const background = parseCssColorExtended(backgroundColor);
+  if (
+    background &&
+    background.a < 1 &&
+    backgroundColor !== UNSET_BODY_BACKGROUND_COLOR
+  ) {
+    return true;
+  }
   const opacity = Number.parseFloat(styles.opacity ?? "1");
   if (Number.isFinite(opacity) && opacity < 1) return true;
   return [
