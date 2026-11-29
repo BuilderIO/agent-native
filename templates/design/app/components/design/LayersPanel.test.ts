@@ -296,6 +296,29 @@ describe("BUG-LAYERS-MULTISELECT — computeLayerMultiSelectIds (Cmd/Ctrl+Click 
     expect(nextAnchor).toBe("b");
   });
 
+  it("Shift+Click with no anchor selects the clicked row and makes it the anchor for the next Shift+Click", () => {
+    const first = computeLayerMultiSelectIds({
+      id: "b",
+      additive: false,
+      range: true,
+      currentSelectedIds: [],
+      anchor: null,
+      selectableVisibleIds: VISIBLE_IDS,
+      visibleRows: rows,
+    });
+    expect(first.nextAnchor).toBe("b");
+    const second = computeLayerMultiSelectIds({
+      id: "d",
+      additive: false,
+      range: true,
+      currentSelectedIds: first.nextIds,
+      anchor: first.nextAnchor,
+      selectableVisibleIds: VISIBLE_IDS,
+      visibleRows: rows,
+    });
+    expect(second.nextIds).toEqual(["b", "c", "d"]);
+  });
+
   it("Cmd/Ctrl+Click (additive, no shift) ADDS an unselected row to the selection", () => {
     const { nextIds, nextAnchor } = computeLayerMultiSelectIds({
       id: "c",
@@ -415,7 +438,7 @@ describe("BUG-LAYERS-MULTISELECT — computeLayerMultiSelectIds (Cmd/Ctrl+Click 
       visibleRows: rows,
     });
     expect(nextIds).toEqual(["c"]);
-    expect(nextAnchor).toBeNull();
+    expect(nextAnchor).toBe("c");
   });
 
   it("drops a selected descendant whose ancestor is also swept into a range (normalization still applies to range selections)", () => {

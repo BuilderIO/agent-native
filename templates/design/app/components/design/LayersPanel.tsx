@@ -801,7 +801,7 @@ export function computeLayerMultiSelectIds(args: {
   } = args;
   const currentSelectedIdSet = new Set(currentSelectedIds);
   let nextIds: string[];
-  let nextAnchor = range ? anchor : id;
+  let nextAnchor = range && anchor ? anchor : id;
   if (range && anchor) {
     let effectiveAnchor = anchor;
     if (selectableVisibleIds.indexOf(effectiveAnchor) < 0) {
