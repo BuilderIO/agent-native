@@ -2598,7 +2598,6 @@ export function MultiTabAssistantChat({
           const staged = getAgentChatContextState().items.find(
             (candidate) => candidate.key === item.key,
           );
-          // The local publisher already delivered this selection to subscribed composers.
           if (
             staged?.stagingId === item.stagingId &&
             staged.context === item.context &&
