@@ -29386,7 +29386,16 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
             }
             try {
               activeTextEditEl.focus();
-              collapseSelectionIntoContents(activeTextEditEl);
+              if (
+                collapseSelectionIntoContents(activeTextEditEl) &&
+                e.key.length === 1 &&
+                !e.ctrlKey &&
+                !e.metaKey &&
+                insertPlainTextAtSelection(e.key)
+              ) {
+                stopNativeInteraction(e);
+                return;
+              }
             } catch (_err) {
               /* focus/selection APIs unavailable — key is still swallowed */
             }

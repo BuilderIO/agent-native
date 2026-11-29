@@ -458,7 +458,7 @@ export const embeddedWheelBridgeScript: string = `"use strict";
       return !spaceKeyForwardingEnabled && editingSafetyEnabled && !!document.querySelector("[data-agent-native-editor-chrome-host]");
     }
     function onKeyDown(e) {
-      if (interactionMode || e.key !== " " || e.code !== "Space" || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || isTypingTarget(e.target)) {
+      if (interactionMode || e.key !== " " || e.code !== "Space" || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || isTypingTarget(e.target) || document.querySelector("[data-agent-native-text-editing]")) {
         return;
       }
       temporarySpacePanEnabled = true;
