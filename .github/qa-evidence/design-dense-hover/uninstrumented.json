@@ -1,0 +1,36 @@
+{
+  "productSource": "8a3024126ad5d20e310682be4252e7ebba531536",
+  "qaSource": "988178f45d",
+  "run": 46219473967,
+  "numbersValid": true,
+  "failures": [],
+  "trials": [
+    {
+      "trial": 1,
+      "p95Ms": 16.7,
+      "worstMs": 50,
+      "estimatedMissedRefreshes": 4,
+      "refreshSlots": 652,
+      "returnErrorPx": 0,
+      "panDistancePx": 12000
+    },
+    {
+      "trial": 2,
+      "p95Ms": 16.8,
+      "worstMs": 50,
+      "estimatedMissedRefreshes": 4,
+      "refreshSlots": 652,
+      "returnErrorPx": 0,
+      "panDistancePx": 12000
+    },
+    {
+      "trial": 3,
+      "p95Ms": 16.8,
+      "worstMs": 50,
+      "estimatedMissedRefreshes": 5,
+      "refreshSlots": 652,
+      "returnErrorPx": 0,
+      "panDistancePx": 12000
+    }
+  ]
+}
