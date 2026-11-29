@@ -110,6 +110,7 @@
     "./server/poll": "./dist/server/poll.js",
     "./server/interval-job": "./dist/server/interval-job.js",
     "./server/sse": "./dist/server/sse.js",
+    "./server/google-broker": "./dist/server/google-broker.js",
     "./server/short-lived-token": "./dist/server/short-lived-token.js",
     "./visual-edit-bridge-capability": "./dist/server/visual-edit-bridge-capability.js",
     "./integrations": "./dist/integrations/index.js",
