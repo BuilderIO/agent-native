@@ -23,7 +23,7 @@ jobs:
       fail-fast: false
       matrix:
         shard: [runtime-budget]
-        rounds: [4, 12]
+        rounds: [8]
     services:
       postgres:
         image: ghcr.io/builderio/agent-native-ci-postgres-fallback:17-alpine
@@ -138,10 +138,10 @@ jobs:
         timeout-minutes: 20
         run: pnpm build
 
-      - name: Measure the runtime budget
+      - name: Run and checkpoint the editing workload
         if: matrix.shard == 'runtime-budget'
         working-directory: templates/design
-        timeout-minutes: 150
+        timeout-minutes: 50
         env:
           DATABASE_URL: postgres://postgres@127.0.0.1:5432/design_e2e
           AUTH_DISABLED: "1"
@@ -164,12 +164,28 @@ jobs:
             exit 1
           fi
           node --input-type=module -e "import fs from 'node:fs'; const p='scripts/runtime-budget.json'; const b=JSON.parse(fs.readFileSync(p)); b.iterations=Number(process.argv[1]); fs.writeFileSync(p,JSON.stringify(b))" "${{ matrix.rounds }}"
-          pnpm perf:runtime-budget --base-url "$APP_URL" \
-            --out "$RUNNER_TEMP/runtime-budget/result.json" \
-            --summary "$GITHUB_STEP_SUMMARY"
+          checkpoint="$RUNNER_TEMP/runtime-budget/result.json"
+          nohup bash -c 'pnpm perf:runtime-budget --base-url "$1" --out "$2" --summary "$3"; echo "$?" > "$2.exit"' -- "$APP_URL" "$checkpoint" "$GITHUB_STEP_SUMMARY" > "$RUNNER_TEMP/editor-workload.log" 2>&1 &
+          while ! test -s "$checkpoint.ready"; do
+            if test -s "$checkpoint.exit"; then echo "Runner exited before capture"; exit 1; fi
+            sleep 4
+          done
+
+      - name: Capture dashboard heap after six idle minutes
+        timeout-minutes: 20
+        run: |
+          checkpoint="$RUNNER_TEMP/runtime-budget/result.json"
+          touch "$checkpoint.release"
+          while ! test -s "$checkpoint.exit"; do
+            available=$(awk '/MemAvailable:/ {print $2}' /proc/meminfo)
+            bytes=$(stat -c %s "$checkpoint.snapshot-temp" 2>/dev/null || echo 0)
+            printf '{"availableKiB":%s,"snapshotBytes":%s}\n' "$available" "$bytes" >> "$RUNNER_TEMP/runtime-budget/capture-pressure.jsonl"
+            sleep 15
+          done
+          if ! grep -q '"phase":"snapshot-finished"' "$checkpoint.checkpoint.jsonl"; then exit 1; fi
 
       - name: Summarize non-string ownership
-        if: ${{ !cancelled() }}
+        if: ${{ success() }}
         working-directory: templates/design
         run: |
           python -m pip install --disable-pip-version-check --target "$RUNNER_TEMP/heap-tools" ijson==3.6.0
@@ -205,6 +221,21 @@ jobs:
           PYTHON
           node --max-old-space-size=8192 scripts/summarize-object-owners.ts "$RUNNER_TEMP/graph.json" "$RUNNER_TEMP/runtime-budget/result.json.scripts" > "$RUNNER_TEMP/runtime-budget/object-owners.json"
 
+      - name: Summarize post-unmount allocation sites
+        if: ${{ !cancelled() }}
+        working-directory: templates/design
+        run: |
+          node scripts/map-heap-sample.ts "$RUNNER_TEMP/runtime-budget/result.json.heapprofile" > "$RUNNER_TEMP/mapped-sites.json"
+          python - "$RUNNER_TEMP/mapped-sites.json" "$RUNNER_TEMP/runtime-budget/allocation-summary.json" <<'PYTHON'
+          import json, pathlib, re, sys
+          source = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          def clean_frame(frame):
+              match = re.match(r"^(?:.*[/\\])?([A-Za-z0-9_.-]+\.[cm]?[tj]sx?):(\d+)(?::[-0-9]+)?(?: |$)", frame)
+              return match.group(1) + ":" + match.group(2) if match else "[runtime]"
+          stacks = [{"sites": [clean_frame(frame) for frame in stack.split(" <- ")], "sampledBytes": size} for stack, size in source["topStacks"]]
+          pathlib.Path(sys.argv[2]).write_text(json.dumps({"sampledBytes":source["sampledBytes"], "topStacks":stacks}, indent=2))
+          PYTHON
+
       - name: Record fixture completion and numeric measurements
         if: ${{ !cancelled() }}
         run: |
@@ -225,10 +256,13 @@ jobs:
         if: ${{ !cancelled() && matrix.shard == 'runtime-budget' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: design-object-owners-${{ matrix.rounds }}
+          name: design-unmounted-object-owners-${{ matrix.rounds }}
           path: |
             ${{ runner.temp }}/runtime-budget/object-owners.json
             ${{ runner.temp }}/runtime-budget/session-summary.json
+            ${{ runner.temp }}/runtime-budget/allocation-summary.json
+            ${{ runner.temp }}/runtime-budget/result.json.checkpoint.jsonl
+            ${{ runner.temp }}/runtime-budget/capture-pressure.jsonl
           retention-days: 7
           if-no-files-found: warn
 

@@ -6,6 +6,7 @@ import { execFileSync } from "node:child_process";
 import {
   appendFileSync,
   closeSync,
+  existsSync,
   openSync,
   readFileSync,
   writeFileSync,
@@ -308,10 +309,40 @@ await cdp.send("HeapProfiler.enable");
 const metrics: Record<string, number> = {};
 const failedSteps: string[] = [];
 
+const boardPath = `/design/${designId}`;
+const boardLink = page.locator(`a[href="${boardPath}"]`).first();
+await page.goto(`${baseUrl}/home`, { waitUntil: "domcontentloaded" });
+await boardLink.waitFor({ timeout: 120_000 });
+const originalWindow = await page.evaluate(() => performance.timeOrigin);
+async function checkpointRoute(phase: string) {
+  const surface = await page.evaluate(() => ({
+    timeOrigin: performance.timeOrigin,
+    path: location.pathname,
+    screens: document.querySelectorAll("[data-screen-card]").length,
+    previews: document.querySelectorAll(
+      "iframe[data-design-preview-iframe], iframe[data-screen-static-preview]",
+    ).length,
+  }));
+  if (surface.timeOrigin !== originalWindow)
+    throw new Error("Navigation replaced the JavaScript context");
+  const memory = await readRendererMemory();
+  if (values.out)
+    appendFileSync(
+      values.out + ".checkpoint.jsonl",
+      JSON.stringify({
+        phase,
+        screens: surface.screens,
+        previews: surface.previews,
+        editorHeapMB: memory.editorHeapMB,
+        totalHeapMB: memory.totalHeapMB,
+        editorDocuments: memory.editorDocuments,
+        totalDocuments: memory.totalDocuments,
+      }) + "\n",
+    );
+}
+await checkpointRoute("initial-dashboard");
 const loadStartedAt = Date.now();
-await page.goto(`${baseUrl}/design/${designId}`, {
-  waitUntil: "domcontentloaded",
-});
+await boardLink.click();
 await page
   .getByRole("button", { name: "Move", exact: true })
   .waitFor({ timeout: 180_000 });
@@ -771,9 +802,8 @@ let zoomCycleRemounts = 0;
 
 async function runSession() {
   for (let iteration = 0; iteration < budgets.iterations; iteration += 1) {
-    if (iteration === 2) {
+    if (iteration === 2)
       await cdp.send("HeapProfiler.startSampling", { samplingInterval: 32768 });
-    }
     console.log(`iteration ${iteration + 1}/${budgets.iterations}`);
     await focusScreen("Dashboard 2");
     const heading = editorFrame("dashboard-2.html")
@@ -986,11 +1016,11 @@ async function runSession() {
     await page.keyboard.press("Escape");
     await step("finalZoom", () => zoomTo(8));
     heapSeries.push(await readRendererMemory());
-    if (iteration === budgets.iterations - 1) {
-      const { profile } = await cdp.send("HeapProfiler.stopSampling");
-      if (values.out)
-        writeFileSync(values.out + ".heapprofile", JSON.stringify(profile));
-    }
+    if (values.out)
+      appendFileSync(
+        values.out + ".rounds.ndjson",
+        JSON.stringify({ round: iteration + 1, ...heapSeries.at(-1) }) + "\n",
+      );
   }
 }
 
@@ -1056,26 +1086,72 @@ metrics.totalHeapGrowthPerIterationMB = growthPerIteration(
 for (const [name, worst] of Object.entries(worstFrameByStep)) {
   metrics[`${name}WorstFrameMs`] = worst;
 }
+await checkpointRoute("edited-board");
+await page.locator("[data-design-app-menu-trigger]").click();
+await page.getByRole("menuitem", { name: "Back to dashboard" }).click();
+await boardLink.waitFor({ timeout: 30_000 });
+await page
+  .locator("[data-multi-screen-canvas-surface]")
+  .waitFor({ state: "detached" });
+await checkpointRoute("dashboard-after-unmount");
+await page.waitForTimeout(60_000);
+await checkpointRoute("dashboard-one-minute");
+await page.waitForTimeout(300_000);
+await checkpointRoute("dashboard-six-minutes");
 if (values.out) {
-  const scriptFiles: Record<string, string> = {};
-  const parsed = ({scriptId, url}: {scriptId: string; url: string}) => {
-    if (/\/assets\/[^/?]+\.js$/.test(url)) scriptFiles[scriptId] = url.split("/").pop()!;
+  const out = values.out;
+  const mark = (phase: string, details: Record<string, number> = {}) =>
+    appendFileSync(
+      out + ".checkpoint.jsonl",
+      JSON.stringify({ phase, ...details }) + "\n",
+    );
+  mark("workload-finished", {
+    rounds: heapSeries.length - 1,
+    failures: failedSteps.length,
+  });
+  writeFileSync(out + ".ready", "1");
+  while (!existsSync(out + ".release"))
+    await new Promise((resolve) => setTimeout(resolve, 500));
+  mark("stop-sampling");
+  const { profile } = await cdp.send("HeapProfiler.stopSampling");
+  writeFileSync(out + ".heapprofile", JSON.stringify(profile));
+  const scripts: Record<string, string> = {};
+  const frames = [profile.head];
+  while (frames.length) {
+    const node = frames.pop()!,
+      { scriptId, url } = node.callFrame;
+    if (/\/assets\/[^/?]+\.js$/.test(url))
+      scripts[scriptId] = url.split("/").pop()!;
+    frames.push(...node.children);
+  }
+  writeFileSync(out + ".scripts", JSON.stringify(scripts));
+  mark("sampling-finished", { mappedScripts: Object.keys(scripts).length });
+  const fd = openSync(out + ".snapshot-temp", "w");
+  let chunks = 0,
+    bytes = 0;
+  const receive = ({ chunk }: { chunk: string }) => {
+    bytes += writeSync(fd, chunk);
+    chunks++;
+    if (chunks % 128 === 1) mark("snapshot-stream", { chunks, bytes });
   };
-  cdp.on("Debugger.scriptParsed", parsed);
-  await cdp.send("Debugger.enable");
-  await cdp.send("Debugger.disable");
-  cdp.off("Debugger.scriptParsed", parsed);
-  writeFileSync(values.out + ".scripts", JSON.stringify(scriptFiles));
-  const snapshot = openSync(values.out + ".snapshot-temp", "w");
-  const receive = ({ chunk }: { chunk: string }) => writeSync(snapshot, chunk);
   cdp.on("HeapProfiler.addHeapSnapshotChunk", receive);
   try {
+    mark("snapshot-start");
     await cdp.send("HeapProfiler.takeHeapSnapshot");
+    mark("snapshot-finished", { chunks, bytes });
   } finally {
     cdp.off("HeapProfiler.addHeapSnapshotChunk", receive);
-    closeSync(snapshot);
+    closeSync(fd);
   }
 }
+
+await boardLink.click();
+await page
+  .getByRole("button", { name: "Move", exact: true })
+  .waitFor({ timeout: 120_000 });
+await page.locator("[data-screen-card]").first().waitFor();
+await page.waitForTimeout(8000);
+await checkpointRoute("reopened-board");
 await browser.close();
 await deleteSeededDesign();
 console.log(

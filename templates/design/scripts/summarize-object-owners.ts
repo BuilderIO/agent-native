@@ -189,6 +189,12 @@ const props = [
   "parentIndex",
   "nodeById",
   "styleTokens",
+  "contentNode",
+  "renderScreenContent",
+  "renderKey",
+  "result",
+  "sourceContent",
+  "structurePreviewKey",
 ];
 const propsByName = new Map(props.map((p, i) => [p, i]));
 const ids = new Int16Array(strings.length).fill(-1);
@@ -203,6 +209,24 @@ const known = new Set(
 const categories: string[] = [];
 const categoryIds = new Map<string, number>();
 const categoriesByNode = new Uint16Array(visit + 1);
+const documents: number[] = [];
+const knownNative = new Set([
+  "InternalNode",
+  "Detached InternalNode",
+  "system / JSArrayBufferData",
+  "system / ExternalStringData",
+  "ArrayBufferData",
+  "StringImpl",
+  "StyleSheetContents",
+  "CSSStyleSheet",
+  "DOMTimer",
+  "V8EventListener",
+  "EventTarget",
+  "HTMLDocument",
+  "Document",
+  "DOMWindow",
+  "LocalDOMWindow",
+]);
 const namedOwners = new Set<string>();
 const aggregates = new Map<
   string,
@@ -222,7 +246,15 @@ for (let i = 1; i <= visit; i++) {
           if (k >= 0) markers[k] = i;
         }
       const has = (p: string) => markers[propsByName.get(p)!] === i;
-      if (has("memoizedState") && has("stateNode") && has("pendingProps"))
+      if (has("contentNode") && has("renderScreenContent") && has("renderKey"))
+        c = "Design/ScreenContentEntry";
+      else if (
+        has("sourceContent") &&
+        has("structurePreviewKey") &&
+        has("projection")
+      )
+        c = "Design/LayerFileModel";
+      else if (has("memoizedState") && has("stateNode") && has("pendingProps"))
         c = "React/Fiber";
       else if (has("projectionId") && has("rootNodeIds"))
         c = "Design/CodeLayerProjection";
@@ -255,6 +287,15 @@ for (let i = 1; i <= visit; i++) {
             : raw.includes("IFrame")
               ? "IFrame"
               : "DOM");
+    if (t === "native" && c === "native" && knownNative.has(raw))
+      c = "engine/" + raw;
+    if (
+      t === "native" &&
+      /^(?:Detached )?(?:HTMLDocument|Document|DOMWindow|LocalDOMWindow)$/.test(
+        raw,
+      )
+    )
+      documents.push(i);
     if (
       t === "synthetic" &&
       /^\((?:GC roots|Global handles|Strong roots|Stack roots|Traced handles|NativeContext|DOMWrapperWorld)/.test(
@@ -315,8 +356,11 @@ for (let start = 0; start < total; start++) {
 }
 if (total !== visit) throw Error("Inconsistent reachable graph");
 const targets = new Set<number>();
-for (const row of aggregates.values()) {
-  let v = vertex[row.sample];
+for (const sample of [
+  ...Array.from(aggregates.values(), (r) => r.sample),
+  ...documents,
+]) {
+  let v = vertex[sample];
   while (v && !targets.has(v)) {
     targets.add(v);
     v = bfs[v] - 1;
@@ -425,6 +469,26 @@ function pathTo(i: number) {
   }
   return path.reverse();
 }
+const documentPaths = new Map<
+  string,
+  { count: number; maximumDominatedNonStringBytes: number }
+>();
+for (const sample of documents) {
+  const key = JSON.stringify([
+    categories[categoriesByNode[sample]],
+    pathTo(sample),
+  ]);
+  const row = documentPaths.get(key) ?? {
+    count: 0,
+    maximumDominatedNonStringBytes: 0,
+  };
+  row.count++;
+  row.maximumDominatedNonStringBytes = Math.max(
+    row.maximumDominatedNonStringBytes,
+    retained[sample],
+  );
+  documentPaths.set(key, row);
+}
 const rows = Array.from(aggregates, ([label, { sample, ...rest }]) => ({
   label,
   ...rest,
@@ -438,6 +502,17 @@ console.log(
       strongNonStringBytes: retained[1],
       strongStringBytes: stringBytes,
       unreachableNonString,
+      mappedSites: sites.size,
+      documentOwnerPaths: Array.from(documentPaths, ([key, row]) => ({
+        category: JSON.parse(key)[0],
+        path: JSON.parse(key)[1],
+        ...row,
+      }))
+        .sort(
+          (a, b) =>
+            b.maximumDominatedNonStringBytes - a.maximumDominatedNonStringBytes,
+        )
+        .slice(0, 30),
       rows,
       exclusiveDominatorBytes: Object.fromEntries(byOwner),
     },
