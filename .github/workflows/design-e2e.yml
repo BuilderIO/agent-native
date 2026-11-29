@@ -170,6 +170,29 @@ jobs:
             E2E_RUN_ID="${base_run_id}-shard" pnpm exec playwright test --shard=${{ matrix.shard }}/16
           fi
 
+      - name: Verify combined Design regression suites
+        if: ${{ !cancelled() && matrix.shard == 3 && steps.run-shard.outcome != 'skipped' }}
+        working-directory: templates/design
+        timeout-minutes: 12
+        run: |
+          pnpm codegen:bridge
+          pnpm exec vitest run --maxWorkers=1 \
+            actions/inspect-root-css-variable.spec.ts \
+            actions/write-local-file.spec.ts \
+            app/components/design/MultiScreenCanvas.wheel.test.tsx \
+            app/components/design/bridge/text-edit-insert-result.bridge.spec.ts \
+            app/components/design/multi-screen/handle-hit-zones.test.ts \
+            app/lib/design-file-upload.test.ts \
+            app/localhost-bridge-proxy.spec.ts \
+            app/pages/design-editor/VisualEditWebMcp.test.ts \
+            app/pages/design-editor/commands/apply-to-source.spec.ts \
+            app/pages/design-editor/rendered-layer-style.test.ts \
+            server/handlers/import-design-file.test.ts \
+            server/lib/coding-handoff.test.ts \
+            server/lib/design-versions.manifest.pglite.spec.ts \
+            server/lib/root-css-variable-source.spec.ts \
+            server/lib/standalone-jsx-export.spec.ts
+
       - name: Run pre-auth session replay smoke
         if: ${{ !cancelled() && matrix.shard == 2 && steps.run-shard.outcome != 'skipped' }}
         working-directory: templates/design
