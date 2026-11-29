@@ -70,6 +70,7 @@ vi.mock("../VisualEditor", async () => {
           {[...fill.questions].map(([blockId, question]) => (
             <input
               key={blockId}
+              data-block-id={blockId}
               id={`answer-${question.key}`}
               value={
                 typeof fill.answers[question.key] === "string"
@@ -88,6 +89,11 @@ vi.mock("../VisualEditor", async () => {
 });
 
 import {
+  formPageFillBlocks,
+  formPageQuestionBlocks,
+} from "@shared/form-canvas";
+
+import {
   collectCanvasAnswers,
   FormCanvasView,
   fillQuestionsByBlock,
@@ -95,7 +101,7 @@ import {
 
 function formPage(
   viewId: string,
-  questions: Array<{ key: string; blockId: string; required: boolean }>,
+  questions: Array<{ key: string; blockId: string | null; required: boolean }>,
 ): ContentFormPage {
   return {
     databaseId: "study",
@@ -289,6 +295,52 @@ describe("the Form view of a form's page", () => {
     expect(container.textContent).toContain("formCanvas.cantAnswer");
     expect(submitButton()?.disabled).toBe(true);
   });
+
+  it("asks and sends questions the page wrote without block ids", async () => {
+    const form = formPage("a", [
+      { key: "email", blockId: null, required: true },
+      { key: "nights", blockId: null, required: false },
+    ]);
+    mocks.read.current = loaded({
+      ...form,
+      page: form.page
+        ? {
+            ...form.page,
+            content: [
+              "Tell us how you slept.",
+              '<FormQuestion propertyId="email" required />',
+              '<FormQuestion propertyId="nights" />',
+            ].join("\n"),
+          }
+        : null,
+    });
+    await show("a");
+    await act(async () => {
+      mocks.loadEditor();
+      await mocks.editorLoaded;
+      await vi.dynamicImportSettled();
+    });
+
+    const rendered = formPageQuestionBlocks(
+      container.querySelector("#page-body")?.textContent ?? "",
+    ).map((block) => block.blockId);
+    expect(new Set(rendered).size).toBe(2);
+    expect(rendered).not.toContain("");
+    expect(
+      [...container.querySelectorAll<HTMLInputElement>("input")].map(
+        (input) => input.dataset.blockId,
+      ),
+    ).toEqual(rendered);
+    type(container.querySelector("#answer-email"), "p014@example.com");
+    type(container.querySelector("#answer-nights"), "Six");
+    await act(async () => submitButton()?.click());
+    expect(mocks.submit.mutateAsync).toHaveBeenCalledWith(
+      expect.objectContaining({
+        viewId: "a",
+        propertyValues: { email: "p014@example.com", nights: "Six" },
+      }),
+    );
+  });
 });
 
 describe("the Form view's answers", () => {
@@ -328,29 +380,80 @@ describe("the Form view's answers", () => {
 
   it("takes the engine's questions by block, and none it can't place", () => {
     expect(
-      fillQuestionsByBlock({
-        status: "ready",
-        questions: [{ key: "email", blockId: "q1", required: true }],
-      }),
+      fillQuestionsByBlock(
+        {
+          status: "ready",
+          questions: [{ key: "email", blockId: "q1", required: true }],
+        },
+        [],
+      ),
     ).toEqual(new Map([["q1", { key: "email", required: true }]]));
+    const noBlockId = {
+      status: "ready" as const,
+      questions: [{ key: "email", blockId: null, required: true }],
+    };
+    expect(fillQuestionsByBlock(noBlockId, [])).toBeNull();
     expect(
-      fillQuestionsByBlock({
-        status: "ready",
-        questions: [{ key: "email", blockId: null, required: true }],
-      }),
+      fillQuestionsByBlock(noBlockId, [
+        { blockId: "q1", given: true, propertyId: "email" },
+      ]),
     ).toBeNull();
-    expect(fillQuestionsByBlock({ status: "unavailable" })).toBeNull();
+    expect(fillQuestionsByBlock({ status: "unavailable" }, [])).toBeNull();
   });
 
   it("takes none when two questions share a block", () => {
     expect(
-      fillQuestionsByBlock({
-        status: "ready",
-        questions: [
-          { key: "email", blockId: "q1", required: false },
-          { key: "nights", blockId: "q1", required: true },
-        ],
-      }),
+      fillQuestionsByBlock(
+        {
+          status: "ready",
+          questions: [
+            { key: "email", blockId: "q1", required: false },
+            { key: "nights", blockId: "q1", required: true },
+          ],
+        },
+        [],
+      ),
     ).toBeNull();
+  });
+
+  it("places a question with no block id at its column's first question", () => {
+    const page = formPageFillBlocks(
+      [
+        '<FormQuestion id="form-question-at-1" propertyId="arm" />',
+        '<FormQuestion propertyId="email" required />',
+        '<FormQuestion propertyId="email" />',
+      ].join("\n"),
+    );
+    const blockIds = page?.blocks.map((block) => block.blockId) ?? [];
+    expect(new Set(blockIds).size).toBe(3);
+    expect(blockIds[0]).toBe("form-question-at-1");
+    expect(
+      formPageQuestionBlocks(page?.content ?? "").map((block) => block.blockId),
+    ).toEqual(blockIds);
+    expect(
+      fillQuestionsByBlock(
+        {
+          status: "ready",
+          questions: [
+            { key: "arm", blockId: "form-question-at-1", required: false },
+            { key: "email", blockId: null, required: true },
+          ],
+        },
+        page?.blocks ?? [],
+      ),
+    ).toEqual(
+      new Map([
+        ["form-question-at-1", { key: "arm", required: false }],
+        [blockIds[1], { key: "email", required: true }],
+      ]),
+    );
+  });
+
+  it("keeps a page whose questions all have block ids as written", () => {
+    const content = '<FormQuestion id="q1" propertyId="email" />';
+    expect(formPageFillBlocks(content)).toEqual({
+      content,
+      blocks: [{ blockId: "q1", given: true, propertyId: "email" }],
+    });
   });
 });

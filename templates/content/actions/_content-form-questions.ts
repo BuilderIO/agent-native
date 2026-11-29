@@ -1,5 +1,5 @@
 import { fail } from "@agent-native/core/action";
-import { and, eq } from "drizzle-orm";
+import { and, eq, isNull } from "drizzle-orm";
 
 import { getDb, schema } from "../server/db/index.js";
 import { firstRow } from "../server/lib/first-row.js";
@@ -29,6 +29,7 @@ import {
   type DocumentPropertyType,
   type DocumentPropertyValue,
 } from "../shared/properties.js";
+import { parseDatabaseViewConfig } from "./_property-utils.js";
 import type {
   PreparedCollectionFormRecord,
   PropertyDefinitionRow,
@@ -148,6 +149,7 @@ async function readContentFormCanvas(
     await getDb()
       .select({
         settings: schema.contentForms,
+        viewConfigJson: schema.contentDatabases.viewConfigJson,
         canvas: {
           id: schema.documents.id,
           title: schema.documents.title,
@@ -158,6 +160,13 @@ async function readContentFormCanvas(
         },
       })
       .from(schema.contentForms)
+      .leftJoin(
+        schema.contentDatabases,
+        and(
+          eq(schema.contentDatabases.id, schema.contentForms.databaseId),
+          isNull(schema.contentDatabases.deletedAt),
+        ),
+      )
       .leftJoin(
         schema.documents,
         eq(schema.documents.id, schema.contentForms.canvasDocumentId),
@@ -178,6 +187,14 @@ async function readContentFormCanvas(
       errorCode: "form_changed",
       statusCode: 409,
     });
+  }
+  const view = read?.viewConfigJson
+    ? parseDatabaseViewConfig(read.viewConfigJson).views.find(
+        (candidate) => candidate.id === settings.viewId,
+      )
+    : undefined;
+  if (view?.type !== "form") {
+    formUnavailable("This form is no longer available.");
   }
   const canvas = read?.canvas;
   if (
@@ -304,7 +321,9 @@ export function contentFormCanvasBlockQuestions(
   blocks: readonly FormPageQuestionBlockRead[],
   definitions: PropertyDefinitionRow[],
 ): ResolvedContentFormQuestion[] {
-  const blockIds = blocks.map((block) => block.blockId);
+  const blockIds = blocks.flatMap((block) =>
+    block.blockId ? [block.blockId] : [],
+  );
   if (new Set(blockIds).size !== blockIds.length) {
     formUnavailable(
       "Two questions on this form's page share one block, so the form can't be answered right now.",

@@ -3,6 +3,13 @@ import { createHash, randomUUID } from "node:crypto";
 import { ActionContractError } from "@agent-native/core";
 import { fail, type ActionRunContext } from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
+import {
+  AGENT_CLIENT_ID,
+  hasCollabState,
+  loadAwarenessRowsStrict,
+  loadAwarenessRowsWith,
+} from "@agent-native/core/collab";
+import { getDbExec, type DbExec } from "@agent-native/core/db";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { assertAccess, resolveAccess } from "@agent-native/core/sharing";
 import { and, eq, isNull, sql, type SQL } from "drizzle-orm";
@@ -72,10 +79,7 @@ import {
   lockRowsAndAssertAgentsMayEditTabs,
 } from "./_database-property-setup.js";
 import { assertOrdinaryPropertySetupAllowed } from "./_database-setup-mutation.js";
-import {
-  flushOpenDocumentEditorToSql,
-  hasOpenDocumentEditor,
-} from "./_document-flush.js";
+import { flushOpenDocumentEditorToSql } from "./_document-flush.js";
 import { withPositionLock } from "./_position-utils.js";
 import { parseDatabaseViewConfig, nanoid } from "./_property-utils.js";
 import { lockDocumentRows } from "./_row-lock-order.js";
@@ -205,8 +209,19 @@ async function readFormWithItsPage(
   // guard:allow-unscoped — reads one form of this collection with the page it points at, in one statement so the body is the one the form pointed at when read; the page counts only in place under the collection with its owner, and callers checked access to the collection or the page.
   const row = firstRow(
     await db
-      .select({ settings: schema.contentForms, page: formPageColumns })
+      .select({
+        settings: schema.contentForms,
+        viewConfigJson: schema.contentDatabases.viewConfigJson,
+        page: formPageColumns,
+      })
       .from(schema.contentForms)
+      .leftJoin(
+        schema.contentDatabases,
+        and(
+          eq(schema.contentDatabases.id, schema.contentForms.databaseId),
+          isNull(schema.contentDatabases.deletedAt),
+        ),
+      )
       .leftJoin(
         schema.documents,
         eq(schema.documents.id, schema.contentForms.canvasDocumentId),
@@ -215,7 +230,13 @@ async function readFormWithItsPage(
       .limit(1),
   );
   return row
-    ? { settings: row.settings, page: inPlaceFormPage(database, row.page) }
+    ? {
+        settings: row.settings,
+        view: row.viewConfigJson
+          ? formView(row.viewConfigJson, row.settings.viewId)
+          : null,
+        page: inPlaceFormPage(database, row.page),
+      }
     : null;
 }
 
@@ -241,11 +262,18 @@ async function canViewCollection(database: ContentDatabaseRow) {
   );
 }
 
-function formView(database: ContentDatabaseRow, viewId: string) {
-  const view = parseDatabaseViewConfig(database.viewConfigJson).views.find(
+function formView(viewConfigJson: string, viewId: string) {
+  const view = parseDatabaseViewConfig(viewConfigJson).views.find(
     (candidate) => candidate.id === viewId,
   );
   return view?.type === "form" ? view : null;
+}
+
+function notAFormView(viewId: string): never {
+  return fail(`View "${viewId}" is not a form view of this collection.`, {
+    errorCode: "not_a_form_view",
+    statusCode: 400,
+  });
 }
 
 function formPageFill(
@@ -350,7 +378,7 @@ async function readFormPageOfDocument(
     database,
     eq(schema.contentForms.canvasDocumentId, documentId),
   );
-  const view = attached ? formView(database, attached.settings.viewId) : null;
+  const view = attached?.view;
   if (!view) return { form: null };
   const seesCollection = await canViewCollection(database);
   const described = await describeFormPage({
@@ -378,18 +406,14 @@ async function readFormPageOfView(
     });
   }
   await assertAccess("document", database.documentId, "viewer");
-  const view = formView(database, input.viewId);
-  if (!view) {
-    fail(`View "${input.viewId}" is not a form view of this collection.`, {
-      errorCode: "not_a_form_view",
-      statusCode: 400,
-    });
-  }
+  const view = formView(database.viewConfigJson, input.viewId);
+  if (!view) notAFormView(input.viewId);
   const attached = await readFormWithItsPage(
     getDb(),
     database,
     eq(schema.contentForms.viewId, view.id),
   );
+  if (attached && !attached.view) notAFormView(input.viewId);
   return {
     form: collectionFormPage(
       database,
@@ -500,13 +524,37 @@ function neverUsedSeedPage(
   );
 }
 
+function openBySomeone(
+  present: Awaited<ReturnType<typeof loadAwarenessRowsWith>>,
+) {
+  return present.some(
+    (row) => !row.cleared && row.clientId !== AGENT_CLIENT_ID,
+  );
+}
+
+async function openOrSavedCollaboratively(exec: DbExec, documentId: string) {
+  if (openBySomeone(await loadAwarenessRowsWith(exec, documentId))) {
+    return true;
+  }
+  const saved = await exec.execute({
+    sql: "SELECT 1 FROM _collab_docs WHERE doc_id = ? LIMIT 1",
+    args: [documentId],
+  });
+  return saved.rows.length > 0;
+}
+
 async function discardUnusedSeedPage(
   database: ContentDatabaseRow,
   pageDocumentId: string,
   seed: SeedPage,
   ctx: ActionRunContext | undefined,
 ) {
-  if (await hasOpenDocumentEditor(pageDocumentId)) return;
+  if (
+    openBySomeone(await loadAwarenessRowsStrict(pageDocumentId)) ||
+    (await hasCollabState(pageDocumentId))
+  ) {
+    return;
+  }
   const discarded = await getDb().transaction(async (transaction) => {
     const tx = transaction as unknown as ContentDb;
     await lockContentDatabaseMutation(tx, database.id);
@@ -518,7 +566,13 @@ async function discardUnusedSeedPage(
       alsoLockDatabaseIds: [database.id],
     });
     const page = await readFormPageDocument(tx, database, pageDocumentId);
-    if (!page || !neverUsedSeedPage(page, seed)) return false;
+    if (
+      !page ||
+      !neverUsedSeedPage(page, seed) ||
+      (await openOrSavedCollaboratively(getDbExec(), page.id))
+    ) {
+      return false;
+    }
     const attached = firstRow(
       await tx
         .select({ viewId: schema.contentForms.viewId })

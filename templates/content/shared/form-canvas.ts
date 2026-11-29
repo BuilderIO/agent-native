@@ -1,9 +1,10 @@
 import {
   FORM_QUESTION_BLOCK_TYPE,
+  FORM_QUESTION_TAG,
   formQuestionBlockRaw,
   type FormQuestionData,
 } from "./form-question-block";
-import { nfmToDoc, type PMNode } from "./nfm";
+import { docToNfm, nfmToDoc, type PMNode } from "./nfm";
 import type { DocumentPropertyType } from "./properties";
 
 export const FORM_QUESTION_KINDS = [
@@ -68,6 +69,62 @@ export function formPageQuestionBlocks(
   const found: FormPageQuestionBlock[] = [];
   collectQuestionBlocks(nfmToDoc(content), found);
   return found;
+}
+
+export interface FormPageFillBlock {
+  blockId: string;
+  given: boolean;
+  propertyId: string | null;
+}
+
+function questionNodes(node: PMNode, found: PMNode[] = []): PMNode[] {
+  if (
+    node.type === "registryBlock" &&
+    node.attrs?.blockType === FORM_QUESTION_BLOCK_TYPE
+  ) {
+    found.push(node);
+  }
+  for (const child of node.content ?? []) questionNodes(child, found);
+  return found;
+}
+
+function nodeBlockId(node: PMNode): string {
+  const blockId: unknown = node.attrs?.blockId;
+  return typeof blockId === "string" ? blockId : "";
+}
+
+const QUESTION_TAG_OPEN = new RegExp(`^<${FORM_QUESTION_TAG}(?=[\\s/>]|$)`);
+
+export function formPageFillBlocks(
+  content: string,
+): { content: string; blocks: FormPageFillBlock[] } | null {
+  const doc = nfmToDoc(content);
+  const nodes = questionNodes(doc);
+  const taken = new Set(nodes.map(nodeBlockId).filter(Boolean));
+  const blocks = nodes.map((node, index): FormPageFillBlock => {
+    const raw = typeof node.attrs?.__raw === "string" ? node.attrs.__raw : "";
+    const propertyId = formQuestionTagPropertyId(raw);
+    const given = nodeBlockId(node);
+    if (given) return { blockId: given, given: true, propertyId };
+    let blockId = `${FORM_QUESTION_BLOCK_TYPE}-at-${index}`;
+    for (let attempt = 1; taken.has(blockId); attempt++) {
+      blockId = `${FORM_QUESTION_BLOCK_TYPE}-at-${index}-${attempt}`;
+    }
+    taken.add(blockId);
+    node.attrs = {
+      ...node.attrs,
+      blockId,
+      __raw: raw.replace(QUESTION_TAG_OPEN, `$& id="${blockId}"`),
+    };
+    return { blockId, given: false, propertyId };
+  });
+  if (blocks.every((block) => block.given)) return { content, blocks };
+  const withIds = docToNfm(doc);
+  const placed = questionNodes(nfmToDoc(withIds)).map(nodeBlockId);
+  return placed.length === blocks.length &&
+    placed.every((blockId, index) => blockId === blocks[index]?.blockId)
+    ? { content: withIds, blocks }
+    : null;
 }
 
 export function formPageSeedContent(

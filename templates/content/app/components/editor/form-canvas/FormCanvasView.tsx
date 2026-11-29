@@ -5,6 +5,10 @@ import type {
   DocumentProperty,
   DocumentPropertyValue,
 } from "@shared/api";
+import {
+  formPageFillBlocks,
+  type FormPageFillBlock,
+} from "@shared/form-canvas";
 import type {
   ContentFormPage,
   ContentFormPageFill,
@@ -194,14 +198,25 @@ export function FormCanvasView(props: FormCanvasViewProps) {
   );
 }
 
+function fillBlockId(
+  question: { key: string; blockId: string | null },
+  blocks: readonly FormPageFillBlock[],
+): string | null {
+  if (question.blockId) return question.blockId;
+  const first = blocks.find((block) => block.propertyId === question.key);
+  return first && !first.given ? first.blockId : null;
+}
+
 export function fillQuestionsByBlock(
   fill: ContentFormPageFill | null,
+  blocks: readonly FormPageFillBlock[],
 ): ReadonlyMap<string, FormCanvasFillQuestion> | null {
   if (fill?.status !== "ready") return null;
   const byBlock = new Map<string, FormCanvasFillQuestion>();
   for (const question of fill.questions) {
-    if (!question.blockId || byBlock.has(question.blockId)) return null;
-    byBlock.set(question.blockId, {
+    const blockId = fillBlockId(question, blocks);
+    if (!blockId || byBlock.has(blockId)) return null;
+    byBlock.set(blockId, {
       key: question.key,
       required: question.required,
     });
@@ -286,7 +301,14 @@ function CanvasForm({
   const [generation, setGeneration] = useState(0);
   const [editorReady, setEditorReady] = useState(false);
   const markEditorReady = useCallback(() => setEditorReady(true), []);
-  const questions = useMemo(() => fillQuestionsByBlock(form.fill), [form.fill]);
+  const placed = useMemo(
+    () => formPageFillBlocks(page.content),
+    [page.content],
+  );
+  const questions = useMemo(
+    () => (placed ? fillQuestionsByBlock(form.fill, placed.blocks) : null),
+    [form.fill, placed],
+  );
   const keys = useRef(new Map<string, string>());
   const rootRef = useRef<HTMLDivElement>(null);
   const columns = useMemo<ReadonlyMap<string, FormCanvasColumn>>(
@@ -422,7 +444,7 @@ function CanvasForm({
             <Suspense fallback={<FormSkeleton />}>
               <VisualEditor
                 key={`${page.revision}:${generation}`}
-                content={page.content}
+                content={placed?.content ?? page.content}
                 onChange={() => {}}
                 editable={false}
               />
