@@ -30,15 +30,17 @@ function ZoomMenuRow({
   checked,
   shortcut,
   disabled,
+  disabledReason,
   onSelect,
 }: {
   label: ReactNode;
   checked?: boolean;
   shortcut?: string;
   disabled?: boolean;
+  disabledReason?: string;
   onSelect: () => void;
 }) {
-  return (
+  const item = (
     <DropdownMenuItem onClick={onSelect} disabled={disabled ?? false}>
       <span className="flex size-4 shrink-0 items-center justify-center">
         {checked ? <IconCheck className="size-3.5" /> : null}
@@ -50,6 +52,15 @@ function ZoomMenuRow({
         </DropdownMenuShortcut>
       ) : null}
     </DropdownMenuItem>
+  );
+  if (!disabled || !disabledReason) return item;
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <span className="block">{item}</span>
+      </TooltipTrigger>
+      <TooltipContent side="left">{disabledReason}</TooltipContent>
+    </Tooltip>
   );
 }
 
@@ -209,6 +220,7 @@ export function renderZoomMenu({
           label={"Snap to pixel grid" /* i18n-ignore */}
           checked={snapToPixelGrid}
           disabled={viewMode !== "overview"}
+          disabledReason={t("designEditor.viewSettingOverviewOnly")}
           onSelect={() => toggleViewSetting("snapToPixelGrid")}
         />
         <ZoomMenuRow
@@ -216,12 +228,14 @@ export function renderZoomMenu({
           checked={rulers}
           shortcut={shortcut("shift+r")}
           disabled={viewMode !== "overview"}
+          disabledReason={t("designEditor.viewSettingOverviewOnly")}
           onSelect={() => toggleViewSetting("rulers")}
         />
         <ZoomMenuRow
           label={"Multiplayer cursors" /* i18n-ignore */}
           checked={multiplayerCursors}
           disabled={viewMode === "overview"}
+          disabledReason={t("designEditor.viewSettingPageOnly")}
           onSelect={() => toggleViewSetting("multiplayerCursors")}
         />
         <DropdownMenuSeparator />

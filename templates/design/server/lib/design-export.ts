@@ -1,6 +1,7 @@
 import { noteExternalWrite } from "@agent-native/core/action";
 import { decodeHTML } from "entities";
 
+import { safeExportBaseName } from "../../shared/export-filename.js";
 import { ensureGroupRuntime } from "../../shared/group-runtime.js";
 import { parseEffectsFromHtml } from "../../shared/native-effects.js";
 import { ensureNativeShaderRuntime } from "../../shared/shader-fills.js";
@@ -187,14 +188,6 @@ function buildStackedScreenHtml(args: {
   </main>
 </body>
 </html>`;
-}
-
-export function safeExportBaseName(title: string | null | undefined): string {
-  const safe = (title || "design")
-    .replace(/[^a-zA-Z0-9_-]/g, "-")
-    .replace(/-+/g, "-")
-    .replace(/^-|-$/g, "");
-  return safe || "design";
 }
 
 export function exportFilename(

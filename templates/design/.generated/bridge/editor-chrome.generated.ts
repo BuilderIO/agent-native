@@ -8144,7 +8144,8 @@ export const editorChromeBridgeScript: string = `"use strict";
       function collectLiveSourceElements(root) {
         if (root.nodeType !== 1) return;
         var element = root;
-        if (isTemplateCloneElement(element, templateSiblingsByParent)) return;
+        if (element !== body && repeatTemplateOwning(element, templateSiblingsByParent))
+          return;
         var nodeId = element.getAttribute("data-agent-native-node-id");
         if (nodeId) {
           var matches = liveNodes.get(nodeId);
@@ -8170,7 +8171,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         var matches = liveNodes.get(nodeId);
         if (!matches || matches.length !== 1) return;
         var element = matches[0];
-        if (!isSourceOwned(element) || isTemplateCloneElement(element, templateSiblingsByParent) || element.tagName.toLowerCase() !== entry.tagName) {
+        if (!isSourceOwned(element) || element.tagName.toLowerCase() !== entry.tagName) {
           return;
         }
         element.__anSourceMeta = copySourceMeta(entry.meta);
@@ -23284,6 +23285,10 @@ export const editorChromeBridgeScript: string = `"use strict";
       parentDocument.__agentNativeDesignModifierListeners = modifierListenerWindows;
       modifierListenerWindows.get(window)?.cleanup();
       var onParentModifierKeyDown = function(e) {
+        if (e.key === "Escape" && cancelActiveBridgeDrag()) {
+          stopNativeInteraction(e);
+          return;
+        }
         if (!isApplePlatformBridge() && normalizedHotkeyChar(e) === "s") {
           if (!bridgeIgnoreAutoLayoutKeyPressed) {
             bridgeIgnoreAutoLayoutChangedAt = eventEpochMilliseconds(
@@ -23321,7 +23326,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       modifierListenerWindows.set(window, {
         cleanup: cleanupParentModifierListeners
       });
-      window.addEventListener("unload", cleanupParentModifierListeners, {
+      window.addEventListener("pagehide", cleanupParentModifierListeners, {
         once: true
       });
     } catch (_err) {

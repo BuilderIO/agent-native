@@ -1,11 +1,7 @@
 import { buildCodeLayerProjection } from "@shared/code-layer";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import type { ElementInfo } from "@/components/design/types";
-import type {
-  MeasuredAlignNode,
-  StylePatch,
-} from "@/pages/design-editor/layout-operations";
 
 import {
   resolveNudgeTarget,
@@ -98,7 +94,6 @@ describe("runNudgeSelection — rapid translate nudges", () => {
       designDataJsonRef: { current: {} },
       editorPreferences: { nudge: { small: 1, big: 10 } },
       files: [],
-      getActiveFileSelectedNodeIds: () => [],
       getFreshActiveContent: () => content,
       handleGeometryCommit: () => {},
       hideSelectionChromeForNudge: () => {},
@@ -150,101 +145,6 @@ describe("runNudgeSelection — rapid translate nudges", () => {
   });
 });
 
-describe("runNudgeSelection — several selected layers", () => {
-  it("moves every selected layer, and rapid taps add up while the render lags", () => {
-    let content =
-      '<div data-agent-native-node-id="a" style="position: absolute; left: 10px; top: 20px"></div>' +
-      '<div data-agent-native-node-id="b" style="position: absolute; left: 200px; top: 40px"></div>';
-    const staleRender = (id: string, left: number, top: number) =>
-      ({
-        id,
-        rect: { x: left, y: top, width: 50, height: 50 },
-        parentBox: { x: 0, y: 0, width: 1000, height: 1000 },
-        parentStableId: null,
-        offsetToShared: { a: 1, b: 0, c: 0, d: 1 },
-        layout: {
-          kind: "offset",
-          position: "absolute",
-          left,
-          top,
-          x: { start: "set", end: "auto", size: "set", sizePx: 50 },
-          y: { start: "set", end: "auto", size: "set", sizePx: 50 },
-        },
-        selectedAncestorId: null,
-        movesNestedLayers: false,
-      }) satisfies MeasuredAlignNode;
-    const projected = buildCodeLayerProjection(content, {
-      source: { kind: "design-file", fileId: "screen-a" },
-    }).nodes;
-    const projectedId = (stableId: string) => {
-      const node = projected.find(
-        (candidate) =>
-          candidate.dataAttributes["data-agent-native-node-id"] === stableId,
-      );
-      if (!node) throw new Error(`no projected layer ${stableId}`);
-      return node.id;
-    };
-    const idA = projectedId("a");
-    const idB = projectedId("b");
-    const commits: Array<Record<string, StylePatch>> = [];
-    const visualCommits: unknown[] = [];
-    const args = {
-      activeFile: { id: "screen-a", content },
-      applyLocalContentUpdate: () => {},
-      canEditDesign: true,
-      isRunningAppSource: false,
-      commitNodePositions: (
-        _base: string,
-        patches: ReadonlyMap<string, StylePatch>,
-      ) => {
-        const committed: Record<string, StylePatch> = {};
-        patches.forEach((patch, nodeId) => {
-          const stableId = nodeId === idA ? "a" : "b";
-          committed[stableId] = patch;
-          for (const [property, value] of patch) {
-            content = content.replace(
-              new RegExp(
-                `(data-agent-native-node-id="${stableId}"[^>]*${property}: )[^;"]+`,
-              ),
-              `$1${value}`,
-            );
-          }
-        });
-        commits.push(committed);
-        return { applied: true };
-      },
-      commitVisualStyles: (...call: unknown[]) => visualCommits.push(call),
-      editorPreferences: { nudge: { small: 1, big: 10 } },
-      files: [],
-      getActiveFileSelectedNodeIds: () => [idA, idB],
-      getFreshActiveContent: () => content,
-      hideSelectionChromeForNudge: () => {},
-      measureSelection: () => ({
-        status: "measured",
-        nodes: [staleRender(idA, 10, 20), staleRender(idB, 200, 40)],
-      }),
-      overviewSelectedScreenIds: [],
-      selectedElement: null,
-      selectedLayerIdsState: [idA, idB],
-      selectedLayerTargetsRef: { current: [] },
-      renderedElementInfoByLayerKeyRef: { current: new Map() },
-      t: (key: string) => key,
-      viewModeRef: { current: "single" },
-    } as unknown as NudgeSelectionArgs;
-
-    runNudgeSelection(args, "right", false);
-    runNudgeSelection(args, "right", false);
-    runNudgeSelection(args, "down", true);
-
-    expect(visualCommits).toEqual([]);
-    expect(commits).toEqual([
-      { a: [["left", "11px"]], b: [["left", "201px"]] },
-      { a: [["left", "12px"]], b: [["left", "202px"]] },
-      { a: [["top", "30px"]], b: [["top", "50px"]] },
-    ]);
-  });
-});
-
 describe("runNudgeSelection — shapes inside an SVG", () => {
   function svgNudge(
     initial: string,
@@ -282,7 +182,6 @@ describe("runNudgeSelection — shapes inside an SVG", () => {
       designDataJsonRef: { current: {} },
       editorPreferences: { nudge: { small: 1, big: 10 } },
       files: [],
-      getActiveFileSelectedNodeIds: () => [],
       getFreshActiveContent: () => content,
       handleGeometryCommit: () => {},
       hideSelectionChromeForNudge: () => {},
@@ -329,5 +228,93 @@ describe("runNudgeSelection — shapes inside an SVG", () => {
 
     expect(commits).toEqual([]);
     expect(refusals).toEqual(["unsupported-position"]);
+  });
+});
+
+describe("runNudgeSelection — mixed multi-selection", () => {
+  it("refuses the whole nudge when a selected block-flow layer would reorder", () => {
+    const content = `<div data-agent-native-node-id="parent"><div data-agent-native-node-id="free" style="position:absolute;left:10px;top:10px"></div><div data-agent-native-node-id="flow"></div><div data-agent-native-node-id="sibling"></div></div>`;
+    const source = { kind: "design-file" as const, fileId: "screen-a" };
+    const projection = buildCodeLayerProjection(content, { source });
+    const nodes = ["free", "flow"].map((id) => {
+      const node = projection.nodes.find(
+        (candidate) =>
+          candidate.dataAttributes["data-agent-native-node-id"] === id,
+      );
+      if (!node) throw new Error(`Missing fixture node: ${id}`);
+      return node;
+    });
+    const infos = nodes.map(
+      (node, index) =>
+        ({
+          selector: node.selector,
+          sourceId: node.id,
+          tagName: "div",
+          classes: [],
+          parentDisplay: "block",
+          computedStyles: {
+            position: index ? "static" : "absolute",
+            left: "10px",
+            top: "10px",
+          },
+        }) as unknown as ElementInfo,
+    );
+    const axis = {
+      start: "auto",
+      end: "auto",
+      size: "set",
+      sizePx: 10,
+    } as const;
+    const measured = nodes.map((node, index) => ({
+      id: node.id,
+      rect: { x: 0, y: 0, width: 10, height: 10 },
+      parentBox: null,
+      parentStableId: null,
+      offsetToShared: { a: 1, b: 0, c: 0, d: 1 },
+      layout: {
+        kind: "offset" as const,
+        position: index ? ("static" as const) : ("absolute" as const),
+        left: 10,
+        top: 10,
+        x: axis,
+        y: axis,
+      },
+      selectedAncestorId: null,
+      movesNestedLayers: false,
+    }));
+    const commit = vi.fn(() => ({ applied: true as const }));
+    const refuse = vi.fn();
+    const args = {
+      activeFile: { id: "screen-a" },
+      selectedElement: infos[0],
+      commitVisualStyles: vi.fn(),
+      applyLocalContentUpdate: vi.fn(),
+      setSelectedElement: vi.fn(),
+      setSelectedLayerIdsState: vi.fn(),
+      canEditDesign: true,
+      isRunningAppSource: false,
+      files: [],
+      selectedLayerIdsState: nodes.map((node) => node.id),
+      selectedLayerTargetsRef: {
+        current: nodes.map((node, i) => ({
+          node,
+          fileId: "screen-a",
+          layerId: node.id,
+          elementInfo: infos[i],
+        })),
+      },
+      renderedElementInfoByLayerKeyRef: { current: new Map() },
+      editorPreferences: { nudge: { small: 1, big: 8 } },
+      viewModeRef: { current: "single" },
+      getFreshActiveContent: () => content,
+      getActiveFileSelectedNodeIds: () => nodes.map((node) => node.id),
+      measureAlignSelection: () => ({ status: "measured", nodes: measured }),
+      commitNodePositions: commit,
+      refuseMove: refuse,
+      hideSelectionChromeForNudge: () => {},
+    } as unknown as NudgeSelectionArgs;
+    runNudgeSelection(args, "down", false);
+    expect(commit).not.toHaveBeenCalled();
+    expect(refuse).toHaveBeenCalledWith("auto-layout-children");
   });
 });

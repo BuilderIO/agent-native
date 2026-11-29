@@ -4109,6 +4109,12 @@ const messages = {
   "settingsShell.appGroup.connectToYourAgent": "Connect to your agent",
   "settingsShell.appGroup.connectToYourAgentDescription":
     "Show a one-click prompt to open and drive this app from Claude, ChatGPT, Codex, Cursor, or CLI agents.",
+  "settingsShell.appGroup.googleBrokerRevoke": "Revoke",
+  "settingsShell.appGroup.googleBrokerAccount": "Choose Google account",
+  "settingsShell.appGroup.googleBrokerAllow": "Allow listing IDs",
+  "settingsShell.appGroup.googleBroker": "Cross-app Google access",
+  "settingsShell.appGroup.googleBrokerDescription":
+    "Allow approved apps to use Google services through Dispatch.",
   "settingsShell.appGroup.googleSuiteConnect": "Connect Google once",
   "settingsShell.appGroup.googleSuiteConnectDescription":
     "Connecting Gmail or Calendar asks for both together, so the same Google account works in Mail and Calendar without a second sign-in.",

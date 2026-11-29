@@ -1,3 +1,4 @@
+import { keepsPixelGrid } from "@shared/canvas-math";
 import {
   formatSvgShapeTranslate,
   parseSvgShapeTranslate,
@@ -379,10 +380,13 @@ export function unionSharedRects(rects: readonly SharedRect[]): SharedRect {
 export function offsetStylePatch(
   layout: Extract<AlignNodeLayout, { kind: "offset" }>,
   delta: SharedDelta,
+  offsetToShared?: Linear2D,
 ): StylePatch {
   const patch: StylePatch = [];
-  const moveX = Math.abs(delta.dx) >= 0.5;
-  const moveY = Math.abs(delta.dy) >= 0.5;
+  const pixelGrid = keepsPixelGrid(offsetToShared);
+  const threshold = pixelGrid ? 0.5 : 1e-6;
+  const moveX = Math.abs(delta.dx) >= threshold;
+  const moveY = Math.abs(delta.dy) >= threshold;
   if (!moveX && !moveY) return patch;
   const fromStatic = layout.position === "static";
   const outOfFlow =
@@ -396,7 +400,11 @@ export function offsetStylePatch(
     moving: boolean,
   ) => {
     if (moving) {
-      patch.push([names.start, `${Math.round(base + distance)}px`]);
+      const value = base + distance;
+      patch.push([
+        names.start,
+        `${pixelGrid ? Math.round(value) : Number(value.toFixed(6))}px`,
+      ]);
       if (axis.end !== "auto") {
         patch.push([names.end, "auto"]);
         // An end inset can be what sizes an out-of-flow box; keep its size.
@@ -501,7 +509,7 @@ export function planSharedMoves(
       ]);
       continue;
     }
-    const patch = offsetStylePatch(node.layout, local);
+    const patch = offsetStylePatch(node.layout, local, node.offsetToShared);
     if (patch.length > 0) patches.set(node.id, patch);
   }
   return { status: "planned", patches };

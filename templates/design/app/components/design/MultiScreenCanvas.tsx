@@ -15545,7 +15545,7 @@ const Screen = memo(function Screen({
               handlesEnabled
             }
             showOnHover={false}
-            showRotate
+            showRotate={isSelected}
             chromeScale={chromeScale}
             chromeSettling={chromeSettling}
             rotationDeg={geometry.rotation ?? 0}
