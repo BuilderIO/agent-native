@@ -76,6 +76,8 @@ it.each(cases)(
     vi.stubEnv("APP_URL", `https://${appId}.agent-native.com`);
     vi.stubEnv("AGENT_NATIVE_IDENTITY_HUB_URL", hub);
     vi.stubEnv("BETTER_AUTH_SECRET", keyFor("dispatch-at-rest"));
+    vi.stubEnv("SECRETS_ENCRYPTION_KEY", keyFor("dispatch-at-rest"));
+    vi.stubEnv("A2A_SECRET", "");
     vi.stubEnv("AGENT_NATIVE_IDENTITY_FEDERATION_SECRET", keyFor(appId));
     for (const { appId: registered } of cases) {
       vi.stubEnv(
