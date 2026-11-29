@@ -29484,7 +29484,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     modifierListenerWindows.set(window, {
       cleanup: cleanupParentModifierListeners,
     });
-    window.addEventListener("unload", cleanupParentModifierListeners, {
+    window.addEventListener("pagehide", cleanupParentModifierListeners, {
       once: true,
     });
   } catch (_err) {

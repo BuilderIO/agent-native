@@ -1190,7 +1190,7 @@ export function useEditorGenerationAndAccess({
       newestFirst: true,
       limit: 500,
     },
-    { enabled: Boolean(id) && !shellMode },
+    { enabled: Boolean(id) && !shellMode && designDataReady },
   );
   const reviewComments = reviewResult.data?.comments ?? [];
   const reviewUnreadCount = useMemo(
