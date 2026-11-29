@@ -1,0 +1,2 @@
+{"phase":"environment","workload":"empty","browser":"153.0.8010.12","sourceBytes":180,"rawNovelBytes":0,"normalizedTextBytes":0,"normalizedTextHash":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","accounting":"Linux Chromium process-tree PSS, RSS, private clean+dirty; natural settle. JS only page isolates."}
+{"phase":"failed","workload":"empty","documents":0,"error":"Error: Command failed: sudo -n cat /proc/11526/smaps_rollup\ncat: /proc/11526/smaps_rollup: No such file or directory\n"}

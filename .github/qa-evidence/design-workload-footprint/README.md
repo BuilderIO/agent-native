@@ -20,3 +20,33 @@ Across 15 new documents, the endpoint slope was 309.80 decimal MB of process-tre
 [Exact observations](./empty-session-1.ndjson) · [Benchmark run](https://github.com/BuilderIO/agent-native/actions/runs/46323820166) · [Initial calibration](https://github.com/BuilderIO/agent-native/actions/runs/46323237338)
 
 The initial calibration supplied canvas-frame geometry but omitted the fixed-height screen metadata used by the editor. Its initial preview was 512 px tall and later became 900 px. The calibration stopped at the failing reactivation check, and none of its observations are pooled into the fixed-geometry table.
+
+## Rendered source SVGs
+
+Each tab held one SVG nested in a Design screen. All 15 copies rendered their expected shapes and reactivated in each case. Descendants of source SVGs are absent from the normal layer projection. The UI was unable to select the marked child in each case, so the table measures source rendering. Separately authored native objects are needed to compare individual layer overhead.
+
+| Document | 0, 5, 10, 15 documents, process-tree PSS (GB) | Reactivation median | Load to verified frame median |
+| --- | --- | ---: | ---: |
+| 2,048 circles | 0.670, 2.262, 4.002, 5.620 | 19.0 ms | 4.94 s |
+| Single path with 2,048 cubics | 0.667, 2.139, 3.808, 5.218 | 13.3 ms | 4.69 s |
+| Ghostscript Tiger | 0.674, 2.251, 4.021, 5.384 | 18.2 ms | 4.53 s |
+
+This Ghostscript Tiger input is the standard Wikimedia source with 240 paths and 241 groups. Its SHA-256 is 5211e169283f43ab8ad7ea7998d917d5fbb3c568ac85c1a0217e86792822684d. The article supplies a raster illustration and describes roughly 1,000 paths. These inputs therefore cannot support exact historical parity. [Source](https://upload.wikimedia.org/wikipedia/commons/f/fd/Ghostscript_Tiger.svg) · [Stage observations](./source-svg) · [Run](https://github.com/BuilderIO/agent-native/actions/runs/46324014581)
+
+## Single-document raster and text workloads
+
+The image fixture used 300 distinct, deterministically generated 1024 × 1024 RGB PNGs, uploaded through the Design image action. Their CSS display size was 32 × 32 px across a 512 px canvas. At each stage the test decoded every image, checked its native dimensions, and read a distinct source pixel signature for every image after decoding. The source-seeded text fixture used one editable preformatted HTML element per copy. The 1,276,201-byte public-domain novel becomes 1,253,868 UTF-8 bytes after HTML newline normalization. At every stage and reopen the harness compared every text box’s full SHA-256. Both workloads completed a native layer selection, opacity write, independent saved-source read and reload.
+
+| Fixture / stage | Single empty document | 1 | 5 | 10 | 15 | Closed to dashboard | Reopened |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Novel boxes, PSS (GB) | 0.824 | 1.160 | 1.604 | 2.136 | 3.830 | 3.829 | 3.181 |
+
+| Fixture / stage | Single empty document | 100 | 200 | 300 | Closed to dashboard | Reopened |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Unique images, PSS (GB) | 0.810 | 1.500 | 1.526 | 1.640 | 1.281 | 1.494 |
+
+These first runs used the normal saved-source action to load each object count. They do not measure native clipboard paste or the duplicate shortcut. Natural memory captures begin two seconds after the route settles; post-close values can include pending collection and caches. [Raw stage observations](./media-and-text) · [Run](https://github.com/BuilderIO/agent-native/actions/runs/46324017441) · [Novel source](https://raw.githubusercontent.com/GITenberg/Moby-Dick--Or-The-Whale_2701/bdf1948e6cd00963730971e5624e764a35f238c3/2701-0.txt)
+
+## Attempted preview-worker allocation reduction
+
+Allocating preview workers on demand reduced 15-document worker counts from 45 to 30 on four logical CPUs. The two complete control sessions ended at 4.935 and 5.406 GB PSS. The three candidate sessions ended at 5.507, 5.652 and 5.574 GB. The control runner’s third session stopped before the zero measurement when a transient Chromium PID exited between enumeration and access. All 15 documents reported visible in this headless measurement. The experiment found fewer worker targets without a process-footprint reduction. Separate runners and variable load timings limit the speed comparison. The product candidate was withheld. [Paired workload](https://github.com/BuilderIO/agent-native/actions/runs/46324429424) · [Per-session observations](./preview-worker-comparison)
