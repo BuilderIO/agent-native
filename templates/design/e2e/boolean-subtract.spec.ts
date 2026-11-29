@@ -203,6 +203,7 @@ test("Subtract creates an editable, transparent mask with undo and unique duplic
   app,
   page,
 }) => {
+  test.setTimeout(180_000);
   const designId = await app.seed(FIXTURE, {
     files: {
       "about.html":
@@ -688,6 +689,52 @@ test("Subtract creates an editable, transparent mask with undo and unique duplic
   await expect
     .poll(() => designContent(page, designId, "index.html"))
     .toContain("--boolean-result-radius-x: 13px");
+  const control = process.env.BOOLEAN_PERSISTENCE_MODE;
+  const observedId = await shortcutRoot.getAttribute("data-agent-native-node-id");
+  const marker = `data-agent-native-node-id="${observedId}"`;
+  const oldContent = await designContent(page, designId, "index.html");
+  const t0 = Date.now();
+  let acceptRead: () => void;
+  const hasStaleRead = new Promise<void>(ready => {acceptRead = ready;});
+  let pendingWrite = false;
+  let repetitions = 0;
+  function log(name: string, data: object = {}) {
+    console.log("BOOLEAN_CONTROL", JSON.stringify({name,control,elapsedMs:Date.now()-t0, ...data}));
+  }
+  function targetOpacity(content: string) {
+    const style = svgSourceTag(content, marker).match(/style="([^"]+)"/)?.[1];
+    return style?.match(/(?:^|;)\s*opacity:\s*([\d.]+)(?:;|$)/)?.[1];
+  }
+  function recordRead(content: string) {
+    const opacity = targetOpacity(content);
+    log("persisted-read",{opacity,repetitions:++repetitions});
+    if (opacity === "0.5") acceptRead();
+  }
+  log("start",{storedOpacity:targetOpacity(oldContent),target:observedId});
+  page.on("response", resp=>{
+    if (pendingWrite && resp.url().includes("/actions/update-file")) {
+      log("update-response",{status:resp.status()});
+    }
+  });
+  await page.route("**/actions/update-file", async route=>{
+    const body=route.request().postDataJSON();
+    const patch=body?.contentPatch;
+    const content=body?.content ?? (patch ? oldContent.slice(0,patch.start)+patch.text+oldContent.slice(patch.start+patch.deleteCount) : null);
+    if(!pendingWrite && content && targetOpacity(content)==="0.25"){
+      pendingWrite=true;
+      log("opacity-update-request",{storedBefore:targetOpacity(oldContent),proposed:targetOpacity(content)});
+      if (control==="stale") {
+        await new Promise<void>(()=>{});
+        return;
+      }
+      if(control==="delay" || control==="prior"){
+        await hasStaleRead;
+        await new Promise<void>(resolve=>setTimeout(resolve,1000));
+      }
+      log("forward-opacity-write");
+    }
+    await route.continue();
+  });
   await setInspectorValue(page, "Opacity", "25");
   await page.screenshot({
     path: test.info().outputPath("boolean-subtract-proof.png"),
@@ -697,12 +744,23 @@ test("Subtract creates an editable, transparent mask with undo and unique duplic
   expect(roundedPixels.roundedCorner?.[3]).toBe(0);
   expect(roundedPixels.insideRoundedCorner?.[3]).toBeGreaterThanOrEqual(63);
   expect(roundedPixels.insideRoundedCorner?.[3]).toBeLessThanOrEqual(65);
+  log("pixel-controls",{outsideAlpha:roundedPixels.roundedCorner?.[3],innerAlpha:roundedPixels.insideRoundedCorner?.[3]});
+  if(control==="prior"){
+    const priorRead=await designContent(page,designId,"index.html");
+    recordRead(priorRead);
+    expect(priorRead).toContain("border-radius: 13px");
+    expect(priorRead).toContain("--boolean-result-radius-x: 13px");
+    expect(priorRead).toContain("--boolean-result-radius-y: 13px");
+    expect(priorRead).toContain("opacity: 0.25");
+    expect(priorRead).toMatch(/transform:\s*rotate\(-45deg\)/);
+  }
   const shortcutId = await shortcutRoot.getAttribute(
     "data-agent-native-node-id",
   );
   if (!shortcutId) throw new Error("The shortcut Boolean has no node ID");
   await expect(async () => {
     const styledContent = await designContent(page, designId, "index.html");
+    recordRead(styledContent);
     const styledRoot = svgSourceTag(
       styledContent,
       `data-agent-native-node-id="${shortcutId}"`,
