@@ -674,6 +674,7 @@ export function ShareButton(props: ShareButtonProps) {
       <PopoverContent
         align="end"
         sideOffset={6}
+        aria-label={triggerLabel}
         {...(props.popoverProps ?? {})}
         data-agent-native-share-overlay=""
         className={cn(
