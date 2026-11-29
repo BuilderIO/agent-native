@@ -67,21 +67,26 @@ export function selectSourceDemand({
       liveIds.has(frame.id) &&
       frame.geometry.width * zoom >= OVERVIEW_LEGIBLE_SCREEN_PX,
   );
-  const orderedLiveCandidates =
-    viewport && previewOrder !== "suspended"
-      ? [
-          ...liveCandidates.filter((frame) =>
-            isFrameWithinOverscannedViewport(frame.geometry, viewport),
-          ),
-          ...liveCandidates.filter(
-            (frame) =>
-              !isFrameWithinOverscannedViewport(frame.geometry, viewport),
-          ),
-        ]
-      : liveCandidates;
+  const orderedLiveCandidates = viewport
+    ? [
+        ...liveCandidates.filter((frame) =>
+          isFrameWithinOverscannedViewport(frame.geometry, viewport),
+        ),
+        ...liveCandidates.filter(
+          (frame) =>
+            !isFrameWithinOverscannedViewport(frame.geometry, viewport),
+        ),
+      ]
+    : liveCandidates;
   const live = orderedLiveCandidates
     .slice(0, OVERVIEW_LIVE_SCREEN_BUDGET)
     .map((frame) => frame.id);
+  if (previewOrder === "suspended") {
+    return {
+      pinned: [...new Set([...protectedSet, ...live, ...paintedIds])],
+      preview: [],
+    };
+  }
   if (!viewport) return { pinned: [...protectedSet, ...live], preview: [] };
   const liveSet = new Set(live);
   const painted = frames
@@ -94,7 +99,6 @@ export function selectSourceDemand({
     )
     .map((frame) => frame.id);
   const pinned = [...protectedSet, ...live, ...painted];
-  if (previewOrder === "suspended") return { pinned, preview: [] };
   const pinnedSet = new Set(pinned);
   const onScreen: (typeof frames)[number][] = [];
   const nearby: (typeof frames)[number][] = [];

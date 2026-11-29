@@ -12627,29 +12627,29 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       // Painted counts from the mount: a preview reports paint frames after
       // its document shows, and a demoted editor stays up until its preview
       // paints. Either needs its source the whole time.
-      paintedIds: new Set([
-        ...paintedStaticPreviewIds,
-        ...screenContentById.keys(),
-        ...canvasFrames
+      paintedIds: new Set(
+        canvasFrames
           .filter(
             ({ screen }) =>
-              admittedIframeIds.has(screen.id) &&
-              (screen.sourceState ?? "ready") === "ready",
+              (screen.sourceState ?? "ready") === "ready" &&
+              (paintedStaticPreviewIds.has(screen.id) ||
+                screenContentById.has(screen.id) ||
+                admittedIframeIds.has(screen.id)),
           )
           .map(({ screen }) => screen.id),
-      ]),
-      viewport:
-        cameraMoving &&
-        (window as unknown as { __baselineSourceDemand?: boolean })
-          .__baselineSourceDemand
-          ? null
-          : getOverscannedViewportCanvasBounds(surfaceSize, pan, canvasZoom, 0),
+      ),
+      viewport: cameraMoving
+        ? null
+        : getOverscannedViewportCanvasBounds(surfaceSize, pan, canvasZoom, 0),
       overscannedViewport: nearby,
-      previewOrder: cameraMoving
-        ? "suspended"
-        : needsLiveEditorAdmission
-          ? "distance"
-          : "board",
+      previewOrder:
+        cameraMoving &&
+        !(window as unknown as { __baselineSourceDemand?: boolean })
+          .__baselineSourceDemand
+          ? "suspended"
+          : needsLiveEditorAdmission
+            ? "distance"
+            : "board",
     });
     const previous = sourceDemandRef.current;
     // Mid-gesture the new view is unknown, so every source the last settled
@@ -12667,6 +12667,10 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     (
       window as unknown as { __sourceDemandDecision: unknown }
     ).__sourceDemandDecision = {
+      control: !!(window as unknown as { __baselineSourceDemand?: boolean })
+        .__baselineSourceDemand,
+      refs: { x: panRef.current.x, y: panRef.current.y, zoom: zoomRef.current },
+      react: { ...pan, zoom: canvasZoom },
       moving: cameraMoving,
       pinned: new Set(pinned),
       ready: new Set([

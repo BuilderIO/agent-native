@@ -371,8 +371,19 @@ await page.addInitScript(() => {
         moving: (
           window as unknown as { __sourceDemandDecision?: { moving: boolean } }
         ).__sourceDemandDecision?.moving,
-        baseline: !!(window as unknown as { __baselineSourceDemand?: boolean })
-          .__baselineSourceDemand,
+        baseline:
+          (
+            window as unknown as {
+              __sourceDemandDecision?: { control: boolean };
+            }
+          ).__sourceDemandDecision?.control ?? false,
+        cameraAtDecision: (
+          window as unknown as { __sourceDemandDecision?: { react: unknown } }
+        ).__sourceDemandDecision?.react,
+        refsAtDecision: (
+          window as unknown as { __sourceDemandDecision?: { refs: unknown } }
+        ).__sourceDemandDecision?.refs,
+        loaded: loaded.length,
 
         route: location.search,
         camera: document.querySelector<HTMLElement>(
