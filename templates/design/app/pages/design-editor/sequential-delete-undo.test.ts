@@ -1,8 +1,14 @@
+import { QueryClient, isCancelledError } from "@tanstack/react-query";
 import { expect, it, vi } from "vitest";
 
+import {
+  runDeleteFiles,
+  type DeleteFilesArgs,
+} from "@/pages/design-editor/commands/delete-files";
 import type { UndoArgs } from "@/pages/design-editor/commands/undo";
 import { runUndo } from "@/pages/design-editor/commands/undo";
 import { applyDesignDataOperations } from "@/pages/design-editor/data-operations";
+import { designMetadataQueryKey } from "@/pages/design-editor/design-query-key";
 import type {
   ContentHistoryChange,
   FileDeletionHistoryEntry,
@@ -51,17 +57,14 @@ it("restores both deleted screens into the surviving variant set", async () => {
       ],
     };
   };
-  const deletionUndoStackRef = ref<FileDeletionHistoryEntry[]>([
-    { files: [snapshot("a", screens)] },
-    { files: [snapshot("c", screens.slice(1))] },
-  ]);
+  const deletionUndoStackRef = ref<FileDeletionHistoryEntry[]>([]);
   const deletionRedoStackRef = ref<FileDeletionHistoryEntry[]>([]);
   const fileHistoryMutationPendingRef = ref(false);
   const designDataJsonRef = ref<Record<string, unknown>>({
     canvasFrames: { b: { x: 400, y: 0, width: 800, height: 600 } },
     screenMetadata: { b: { title: "Surviving B" } },
     localhostScreens: {},
-    designVariantSets: {},
+    designVariantSets: { set: { id: "set", screens } },
   });
   const createFileMutation = {
     mutateAsync: vi
@@ -69,12 +72,14 @@ it("restores both deleted screens into the surviving variant set", async () => {
       .mockResolvedValueOnce({ id: "restored-c" })
       .mockResolvedValueOnce({ id: "restored-a" }),
   };
-  const queryClient = {
-    cancelQueries: vi.fn(async () => []),
-    invalidateQueries: vi.fn(),
-    setQueryData: vi.fn(),
+  const queryClient = new QueryClient();
+  const queryKey = designMetadataQueryKey("design");
+  const cached = {
+    files: screens.map((member) => file(member.id)),
+    data: JSON.stringify({ ...designDataJsonRef.current, title: "Peer title" }),
   };
-  const historyOrderRef = ref(["file-deleted", "file-deleted"]);
+  queryClient.setQueryData(queryKey, cached);
+  const historyOrderRef = ref<string[]>([]);
   const redoOrderRef = ref<string[]>([]);
   const args = {
     activeEditorDragRef: ref(false),
@@ -140,6 +145,45 @@ it("restores both deleted screens into the surviving variant set", async () => {
         designVariantSets: Record<string, { screens: { id: string }[] }>;
       }
     ).designVariantSets.set?.screens.map((screen) => screen.id);
+
+  const removeScreen = async (id: string, members: typeof screens) => {
+    const deletion = {
+      ...args,
+      files: members.map((member) => file(member.id)),
+      canvasFrameGeometryById: {},
+      clearRedoStacks: vi.fn(),
+      latestClipboardMutationContentRef: ref(new Map()),
+      setSelectedElement: vi.fn(),
+      deleteFileMutation: {
+        mutateAsync: vi.fn(async () => ({
+          id,
+          deleted: true,
+          deletedFiles: [snapshot(id, members)],
+        })),
+      },
+    } as unknown as DeleteFilesArgs;
+    await runDeleteFiles(deletion, [file(id)], { recordDeletionHistory: true });
+  };
+  await removeScreen("a", screens);
+  let finishRead: (() => void) | undefined;
+  const pendingRead = queryClient
+    .fetchQuery({
+      queryKey,
+      queryFn: () =>
+        new Promise<typeof cached>((resolve) => {
+          finishRead = () => resolve(cached);
+        }),
+    })
+    .catch((error: unknown) => {
+      if (!isCancelledError(error)) throw error;
+    });
+  await removeScreen("c", screens.slice(1));
+  finishRead?.();
+  await pendingRead;
+  const current = queryClient.getQueryData<typeof cached>(queryKey);
+  const cachedData = current && JSON.parse(current.data);
+  expect(cachedData?.designVariantSets).toEqual({});
+  expect(cachedData?.title).toBe("Peer title");
 
   runUndo(args);
   await vi.waitFor(() => expect(deletionRedoStackRef.current).toHaveLength(1));
