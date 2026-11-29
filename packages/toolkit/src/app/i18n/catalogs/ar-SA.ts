@@ -4280,6 +4280,9 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.appGroup.connectToYourAgent": "الاتصال بوكيلك",
   "settingsShell.appGroup.connectToYourAgentDescription":
     "عرض مطالبة بنقرة واحدة لفتح هذا التطبيق والتحكم به من Claude أو ChatGPT أو Codex أو Cursor أو وكلاء سطر الأوامر.",
+  "settingsShell.appGroup.googleSuiteConnect": "اربط Google مرة واحدة",
+  "settingsShell.appGroup.googleSuiteConnectDescription":
+    "عند ربط Gmail أو التقويم يتم طلب الإذنين معًا، فيعمل حساب Google نفسه في البريد والتقويم دون تسجيل دخول ثانٍ.",
   "connectAgent.pillLabel": "الاتصال بوكيلك",
   "connectAgent.copiedLabel": "تم نسخ المطالبة",
   "connectAgent.copyFailed": "تعذّر نسخ المطالبة",

@@ -4025,6 +4025,9 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.appGroup.connectToYourAgent": "अपने एजेंट से कनेक्ट करें",
   "settingsShell.appGroup.connectToYourAgentDescription":
     "Claude, ChatGPT, Codex, Cursor या CLI एजेंट से इस ऐप को खोलने और चलाने के लिए एक-क्लिक प्रॉम्प्ट दिखाएँ।",
+  "settingsShell.appGroup.googleSuiteConnect": "Google को एक बार कनेक्ट करें",
+  "settingsShell.appGroup.googleSuiteConnectDescription":
+    "Gmail या कैलेंडर कनेक्ट करने पर दोनों की अनुमति एक साथ मांगी जाती है, इसलिए वही Google खाता बिना दोबारा साइन इन किए Mail और कैलेंडर दोनों में काम करता है।",
   "connectAgent.pillLabel": "अपने एजेंट से कनेक्ट करें",
   "connectAgent.copiedLabel": "प्रॉम्प्ट कॉपी हो गया",
   "connectAgent.copyFailed": "प्रॉम्प्ट कॉपी नहीं हो सका",

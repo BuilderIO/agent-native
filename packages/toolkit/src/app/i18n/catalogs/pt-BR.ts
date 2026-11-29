@@ -4318,6 +4318,9 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.appGroup.connectToYourAgent": "Conectar ao seu agente",
   "settingsShell.appGroup.connectToYourAgentDescription":
     "Mostra um prompt de um clique para abrir e controlar este app pelo Claude, ChatGPT, Codex, Cursor ou agentes CLI.",
+  "settingsShell.appGroup.googleSuiteConnect": "Conectar o Google uma vez",
+  "settingsShell.appGroup.googleSuiteConnectDescription":
+    "Ao conectar o Gmail ou a Agenda, os dois acessos são pedidos juntos, então a mesma conta Google funciona no Mail e na Agenda sem entrar de novo.",
   "connectAgent.pillLabel": "Conectar ao seu agente",
   "connectAgent.copiedLabel": "Prompt copiado",
   "connectAgent.copyFailed": "Não foi possível copiar o prompt",

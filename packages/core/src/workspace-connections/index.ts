@@ -110,3 +110,12 @@ export {
   type WorkspaceConnectionLifecycleEvent,
   type WorkspaceConnectionLifecycleListener,
 } from "./lifecycle.js";
+
+export {
+  listGoogleAccountSummaries,
+  reconcileGoogleSuiteConnections,
+  type GoogleAccountService,
+  type GoogleAccountSummary,
+  type ReconcileGoogleConnectionsInput,
+  type ReconcileGoogleConnectionsResult,
+} from "./google-account.js";

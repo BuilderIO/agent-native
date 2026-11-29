@@ -4109,6 +4109,9 @@ const messages = {
   "settingsShell.appGroup.connectToYourAgent": "Connect to your agent",
   "settingsShell.appGroup.connectToYourAgentDescription":
     "Show a one-click prompt to open and drive this app from Claude, ChatGPT, Codex, Cursor, or CLI agents.",
+  "settingsShell.appGroup.googleSuiteConnect": "Connect Google once",
+  "settingsShell.appGroup.googleSuiteConnectDescription":
+    "Connecting Gmail or Calendar asks for both together, so the same Google account works in Mail and Calendar without a second sign-in.",
   "connectAgent.pillLabel": "Connect to your agent",
   "connectAgent.copiedLabel": "Copied prompt",
   "connectAgent.copyFailed": "Could not copy prompt",

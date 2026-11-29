@@ -462,6 +462,17 @@ await upsertWorkspaceConnectionGrant({
 
 应用程序执行代码通过活动请求范围中的保管库解析来自授予的 `credentialRefs` 的凭证值。 Brain 的 `source-credentials.ts` 是当前的参考实现：它列出了提供者的工作区连接，检查 `getWorkspaceConnectionAppAccess` 中的 `appId: "brain"`，合并连接级别和授予级别的凭证引用，并读取第一个匹配的作用域保管库机密。其他应用程序应遵循该形状，而不是达到 `process.env`。
 
+### Mail、日历和 Drive 共用一个 Google 账号
+
+Gmail、Google 日历和 Google Drive 是各自独立的目录提供方，但每个 Google 账号共用一行令牌。对其中任何一个进行个人连接时，会在同一次授权中一并请求其他服务（`suite`），回调会为令牌已持有权限范围的每个服务记录一条连接，因此一次登录即可让 Mail 和日历就绪。默认开启的 **Connect Google once** 实验功能无需修改调用方即可对 Gmail 和日历这样做。用户拒绝的服务保持为 `needs_access`；`list-google-accounts` 操作会报告每个账号各服务的状态，且从不返回令牌。
+
+```ts
+workspaceProviderOAuthUrl("gmail", {
+  appId: "mail",
+  suite: ["gmail", "google_calendar", "google_drive"],
+});
+```
+
 ## 设计笔记 {#design-notes}
 
 <details>

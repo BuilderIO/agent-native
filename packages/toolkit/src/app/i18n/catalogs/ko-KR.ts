@@ -4036,6 +4036,9 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.appGroup.connectToYourAgent": "에이전트에 연결",
   "settingsShell.appGroup.connectToYourAgentDescription":
     "Claude, ChatGPT, Codex, Cursor 또는 CLI 에이전트에서 이 앱을 열고 제어할 수 있는 원클릭 프롬프트를 표시합니다.",
+  "settingsShell.appGroup.googleSuiteConnect": "Google 한 번만 연결",
+  "settingsShell.appGroup.googleSuiteConnectDescription":
+    "Gmail 또는 캘린더를 연결하면 두 권한을 함께 요청하므로 같은 Google 계정을 다시 로그인하지 않고 Mail과 캘린더에서 사용할 수 있습니다.",
   "connectAgent.pillLabel": "에이전트에 연결",
   "connectAgent.copiedLabel": "프롬프트 복사됨",
   "connectAgent.copyFailed": "프롬프트를 복사할 수 없습니다",
