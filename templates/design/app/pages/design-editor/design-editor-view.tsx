@@ -536,6 +536,7 @@ export function renderDesignEditorView({
             <button
               key={option.value}
               type="button"
+              aria-pressed={selected}
               onClick={() => setShareExportFormat(option.value)}
               className={cn(
                 "relative flex items-start gap-2.5 rounded-md border border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] p-2.5 text-left transition-colors hover:bg-[var(--design-editor-panel-raised-bg)]",
@@ -573,15 +574,7 @@ export function renderDesignEditorView({
           );
         })}
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--design-editor-panel-divider-color)] pt-3">
-        <div className="min-w-0">
-          <div className="text-[12px] font-medium text-foreground">
-            {selectedShareExportOption.title}
-          </div>
-          <div className="!text-[11px] text-muted-foreground">
-            {selectedShareExportOption.description}
-          </div>
-        </div>
+      <div className="flex justify-end border-t border-[var(--design-editor-panel-divider-color)] pt-3">
         <Button
           type="button"
           onClick={selectedShareExportOption.onDownload}
