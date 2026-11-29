@@ -139,6 +139,7 @@ test("rapid inspector edits stay within a framework request budget", async ({
     .toMatchObject({ width: "127px", left: "127px" });
   await app.settled();
 
+  console.log("Measured inspector requests", counts);
   expect(counts.appStateReads).toBeLessThanOrEqual(15);
   expect(counts.framework).toBeLessThanOrEqual(115);
 });
