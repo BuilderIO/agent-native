@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import enUS from "../../i18n/en-US";
 import { renderedLayerStyleAction } from "./rendered-layer-style";
 
 const runtime = {
@@ -17,6 +18,7 @@ const args = {
   properties: ["color"],
 };
 const action = renderedLayerStyleAction(
+  enUS.renderedLayerStyle,
   (designId, fileId) => designId === args.designId && fileId === args.fileId,
 );
 function mount({

@@ -77,6 +77,7 @@ function readRenderedStyle(
 }
 
 export function renderedLayerStyleAction(
+  copy: { title: string; description: string },
   isCurrentScreen: (designId: string, fileId: string) => boolean,
 ) {
   return defineClientAction<
@@ -84,9 +85,8 @@ export function renderedLayerStyleAction(
     ReturnType<typeof readRenderedStyle>
   >({
     name: "read-rendered-layer-style",
-    title: "Read computed layer styles",
-    description:
-      "Read CSSOM values for a persistent layer ID in a mounted inline Design screen. Specify breakpointWidth for a responsive preview, or omit it for the primary frame. Returns the measured viewport and current focus and hover state.",
+    title: copy.title,
+    description: copy.description,
     schema: z.toJSONSchema(styleRequest),
     annotations: { readOnlyHint: true },
     run: (args) => readRenderedStyle(args, isCurrentScreen),

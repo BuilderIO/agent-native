@@ -1,4 +1,9 @@
 export default {
+  renderedLayerStyle: {
+    title: "讀取圖層的計算樣式",
+    description:
+      "透過持久 ID 讀取圖層的 CSS 屬性。省略 breakpointWidth 可使用主畫面，也可以指定已載入斷點的寬度。傳回檢視區大小、焦點與游標停留狀態。",
+  },
   responseGuard: { noDesignChangesSaved: "本輪未儲存任何設計變更。" },
   journeyCanvas: {
     observedSessionReference: "已觀察工作階段參考",
