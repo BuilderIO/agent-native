@@ -1,0 +1,203 @@
+{
+  "main": {
+    "productSource": "9c5a6730a18fb05847a032fd13aa79b0092a5379",
+    "workflowRun": 46221052605,
+    "trials": [
+      {
+        "screen": 1,
+        "hover": {
+          "type": "element-hover",
+          "clear": false,
+          "sourceId": "an-kvbve3",
+          "tag": "p",
+          "text": "Item 1.0.24 lorem ipsum dolor",
+          "filename": "screen-0001.html",
+          "at": 7935.799999999988
+        },
+        "event": {
+          "type": "element-select",
+          "clear": false,
+          "sourceId": "an-kvbve3",
+          "tag": "p",
+          "text": "Item 1.0.24 lorem ipsum dolor",
+          "filename": "screen-0001.html",
+          "at": 8644.299999999988
+        },
+        "mountedCount": 5000,
+        "mountedSourceId": "an-kvbve3",
+        "pointerTab": {
+          "beforeFocus": "<div tabindex=\"-1\" class=\"relative h-full w-full overflow-clip\"><div data-review-canvas-id=\"_r_4r_\" data-node-rewrite-canvas-target=\"true\" c",
+          "selected": "Item 1.0.24 lorem ipsum dolor",
+          "afterFocus": "<iframe srcdoc=\"&lt;!doctype html&gt;\n&lt;html lang=&quot;en&quot; data-agent-native-node-id=&quot;an-185carw&quot;&gt;\n&lt;head&gt;&lt;scri"
+        },
+        "error": "Error: expect(received).toContain(expected) // indexOf\n\nExpected substring: \"Item 1.0.25\"\nReceived string:    \"Item 1.0.24 lorem ipsum dolor\"\n\nCall Log:\n- Timeout 10000ms exceeded while waiting on the predicate"
+      },
+      {
+        "screen": 5,
+        "hover": {
+          "type": "element-hover",
+          "clear": false,
+          "sourceId": "an-kvbve3",
+          "tag": "p",
+          "text": "Item 5.0.24 lorem ipsum dolor",
+          "filename": "screen-0005.html",
+          "at": 23762.099999999977
+        },
+        "event": {
+          "type": "element-select",
+          "clear": false,
+          "sourceId": "an-kvbve3",
+          "tag": "p",
+          "text": "Item 5.0.24 lorem ipsum dolor",
+          "filename": "screen-0005.html",
+          "at": 24501.29999999999
+        },
+        "mountedCount": 5000,
+        "mountedSourceId": "an-kvbve3",
+        "pointerTab": {
+          "beforeFocus": "<div tabindex=\"-1\" class=\"relative h-full w-full overflow-clip\"><div data-review-canvas-id=\"_r_k5_\" data-node-rewrite-canvas-target=\"true\" c",
+          "selected": "Item 5.0.24 lorem ipsum dolor",
+          "afterFocus": "<iframe srcdoc=\"&lt;!doctype html&gt;\n&lt;html lang=&quot;en&quot; data-agent-native-node-id=&quot;an-185carw&quot;&gt;\n&lt;head&gt;&lt;scri"
+        },
+        "error": "Error: expect(received).toContain(expected) // indexOf\n\nExpected substring: \"Item 5.0.25\"\nReceived string:    \"Item 5.0.24 lorem ipsum dolor\"\n\nCall Log:\n- Timeout 10000ms exceeded while waiting on the predicate"
+      },
+      {
+        "screen": 10,
+        "hover": {
+          "type": "element-hover",
+          "clear": false,
+          "sourceId": "an-12irt13",
+          "tag": "p",
+          "text": "Item 10.0.24 lorem ipsum dolor",
+          "filename": "screen-0010.html",
+          "at": 39957.40000000002
+        },
+        "event": {
+          "type": "element-select",
+          "clear": false,
+          "sourceId": "an-12irt13",
+          "tag": "p",
+          "text": "Item 10.0.24 lorem ipsum dolor",
+          "filename": "screen-0010.html",
+          "at": 40660.5
+        },
+        "mountedCount": 5000,
+        "mountedSourceId": "an-12irt13",
+        "pointerTab": {
+          "beforeFocus": "<div tabindex=\"-1\" class=\"relative h-full w-full overflow-clip\"><div data-review-canvas-id=\"_r_14j_\" data-node-rewrite-canvas-target=\"true\" ",
+          "selected": "Item 10.0.24 lorem ipsum dolor",
+          "afterFocus": "<iframe srcdoc=\"&lt;!doctype html&gt;\n&lt;html lang=&quot;en&quot; data-agent-native-node-id=&quot;an-185carw&quot;&gt;\n&lt;head&gt;&lt;scri"
+        },
+        "error": "Error: expect(received).toContain(expected) // indexOf\n\nExpected substring: \"Item 10.0.25\"\nReceived string:    \"Item 10.0.24 lorem ipsum dolor\"\n\nCall Log:\n- Timeout 10000ms exceeded while waiting on the predicate"
+      }
+    ]
+  },
+  "fixed": {
+    "productSource": "1e37b51f6520640e290f9b65d6de112148a71e4a",
+    "workflowRun": 46221059580,
+    "trials": [
+      {
+        "screen": 1,
+        "hover": {
+          "type": "element-hover",
+          "clear": false,
+          "sourceId": "an-kvbve3",
+          "tag": "p",
+          "text": "Item 1.0.24 lorem ipsum dolor",
+          "filename": "screen-0001.html",
+          "at": 6401.099999999977
+        },
+        "event": {
+          "type": "element-select",
+          "clear": false,
+          "sourceId": "an-kvbve3",
+          "tag": "p",
+          "text": "Item 1.0.24 lorem ipsum dolor",
+          "filename": "screen-0001.html",
+          "at": 6953.29999999993
+        },
+        "mountedCount": 5000,
+        "mountedSourceId": "an-kvbve3",
+        "pointerTab": {
+          "beforeFocus": "<div data-hotkeys-scope=\"canvas\" tabindex=\"-1\" class=\"relative h-full w-full overflow-clip\"><div data-review-canvas-id=\"_r_4q_\" data-node-re",
+          "selected": "Item 1.0.25 lorem ipsum dolor",
+          "afterFocus": "<div data-hotkeys-scope=\"canvas\" tabindex=\"-1\" class=\"relative h-full w-full overflow-clip\"><div data-review-canvas-id=\"_r_4q_\" data-node-re"
+        },
+        "pointerTabLabel": "Item 1.0.25 lorem ipsum dolor",
+        "pointerShiftTabLabel": "Item 1.0.24 lorem ipsum dolor",
+        "tabLabel": "Item 1.0.25 lorem ipsum dolor",
+        "clearConfirmed": true,
+        "controls": "Search \u2192 collapse \u2192 search",
+        "ok": true
+      },
+      {
+        "screen": 5,
+        "hover": {
+          "type": "element-hover",
+          "clear": false,
+          "sourceId": "an-kvbve3",
+          "tag": "p",
+          "text": "Item 5.0.24 lorem ipsum dolor",
+          "filename": "screen-0005.html",
+          "at": 12748.399999999907
+        },
+        "event": {
+          "type": "element-select",
+          "clear": false,
+          "sourceId": "an-kvbve3",
+          "tag": "p",
+          "text": "Item 5.0.24 lorem ipsum dolor",
+          "filename": "screen-0005.html",
+          "at": 13360
+        },
+        "mountedCount": 5000,
+        "mountedSourceId": "an-kvbve3",
+        "pointerTab": {
+          "beforeFocus": "<div data-hotkeys-scope=\"canvas\" tabindex=\"-1\" class=\"relative h-full w-full overflow-clip\"><div data-review-canvas-id=\"_r_11s_\" data-node-r",
+          "selected": "Item 5.0.25 lorem ipsum dolor",
+          "afterFocus": "<div data-hotkeys-scope=\"canvas\" tabindex=\"-1\" class=\"relative h-full w-full overflow-clip\"><div data-review-canvas-id=\"_r_11s_\" data-node-r"
+        },
+        "pointerTabLabel": "Item 5.0.25 lorem ipsum dolor",
+        "pointerShiftTabLabel": "Item 5.0.24 lorem ipsum dolor",
+        "tabLabel": "Item 5.0.25 lorem ipsum dolor",
+        "clearConfirmed": true,
+        "controls": "Search \u2192 collapse \u2192 search",
+        "ok": true
+      },
+      {
+        "screen": 10,
+        "hover": {
+          "type": "element-hover",
+          "clear": false,
+          "sourceId": "an-12irt13",
+          "tag": "p",
+          "text": "Item 10.0.24 lorem ipsum dolor",
+          "filename": "screen-0010.html",
+          "at": 19285.199999999953
+        },
+        "event": {
+          "type": "element-select",
+          "clear": false,
+          "sourceId": "an-12irt13",
+          "tag": "p",
+          "text": "Item 10.0.24 lorem ipsum dolor",
+          "filename": "screen-0010.html",
+          "at": 19871.099999999977
+        },
+        "mountedCount": 5000,
+        "mountedSourceId": "an-12irt13",
+        "pointerTab": {
+          "beforeFocus": "<div data-hotkeys-scope=\"canvas\" tabindex=\"-1\" class=\"relative h-full w-full overflow-clip\"><div data-review-canvas-id=\"_r_1vv_\" data-node-r",
+          "selected": "Item 10.0.25 lorem ipsum dolor",
+          "afterFocus": "<div data-hotkeys-scope=\"canvas\" tabindex=\"-1\" class=\"relative h-full w-full overflow-clip\"><div data-review-canvas-id=\"_r_1vv_\" data-node-r"
+        },
+        "pointerTabLabel": "Item 10.0.25 lorem ipsum dolor",
+        "pointerShiftTabLabel": "Item 10.0.24 lorem ipsum dolor",
+        "tabLabel": "Item 10.0.25 lorem ipsum dolor",
+        "clearConfirmed": true,
+        "controls": "Search \u2192 collapse \u2192 search",
+        "ok": true
+      }
+    ]
+  }
+}
