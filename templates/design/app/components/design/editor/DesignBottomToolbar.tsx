@@ -139,7 +139,6 @@ function buildToolVariantGroup<Tool extends string>({
 function containToolbarWheel(toolbar: HTMLDivElement | null) {
   if (!toolbar) return;
   const onWheel = (event: WheelEvent) => {
-    // A wrapped dock has no scroll range for CSS overscroll containment.
     if (
       !event.ctrlKey &&
       Math.abs(event.deltaX) > Math.abs(event.deltaY) &&
