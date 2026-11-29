@@ -56,3 +56,17 @@ Allocating preview workers on demand reduced 15-document worker counts from 45 t
 An independently selectable Design path stored all 2,048 cubic segments. Opening 5, 10 and 15 documents raised browser process-tree PSS from 0.654 GB on the dashboard to 2.181, 3.845 and 5.434 GB. The endpoint slope was 319 MB per document. The closed and reopened stages measured 0.807 and 0.912 GB. Median time to a verified rendered frame was 4.83 s, and median reactivation across 30 checks was 17.2 ms. Selecting the path took 571 ms. Changing its opacity and verifying the saved source took 941 ms. A reload independently confirmed the edited opacity. [Raw records](./native-vectors/editable-path-1.ndjson) · [Run](https://github.com/BuilderIO/agent-native/actions/runs/46324860921)
 
 The reconstructed Tiger uses 240 independent editable paths and 241 group layers. The test compared rasterized output with the original Ghostscript Tiger in Chromium at 512 × 512, with zero root-mean-square pixel error. The first session verified 14 complete documents. The fifteenth returned 230 paths during loading and the run stopped before its endpoint measurement. The first native circle attempt likewise sampled 1,861 identities during opening. Both observations prompted waiting for iframe load completion and verifying every object count before sampling memory. [Tiger run](https://github.com/BuilderIO/agent-native/actions/runs/46325217255) · [Raw records](./native-vectors)
+
+## Blank browser, application shell and empty editor
+
+Each row ran in its own headed Chromium process on the same hosted Linux runner. Data are decimal GB of process-tree PSS. The starting page was about:blank for the browser control and Design home for the application controls. The 5, 10 and 15 counts include that first tab. All fifteen pages reported visible in this Xvfb/Playwright setup, and no page reported being discarded. Renderer PSS includes the renderer's JavaScript, DOM and native allocations. Renderer and page-isolate numbers therefore overlap.
+
+| Surface | Starting PSS | 5 | 10 | 15 | 15-document renderer PSS | 15-document page-isolate JS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| about:blank | 0.404 | 0.462 | 0.514 | 0.571 | 0.290 | 0.016 |
+| Design home | 0.739 | 1.671 | 2.564 | 3.374 | 2.894 | 0.608 |
+| Empty Design editor | 0.750 | 2.255 | 3.943 | 5.450 | 4.975 | 1.695 |
+
+Returning to one dashboard after 15 editors produced 1.077 GB, and reopening one editor produced 1.145 GB. Median reactivation was 23 ms, including independent geometry checks. [Raw measurements by process role](./scheduler) · [Run](https://github.com/BuilderIO/agent-native/actions/runs/46325377942)
+
+Three independent fresh browser sessions completed the full raster and source-seeded text ladders. The 300-image endpoint was 1.640–1.649 GB. Fifteen full-novel boxes ranged from 3.281–3.830 GB, with 2.124–3.829 GB after closing and 2.503–3.599 GB on reopening. Each session verified every image or text hash and one saved native layer edit through reload. [Second and third sessions](./media-repeats) · [Run](https://github.com/BuilderIO/agent-native/actions/runs/46324902353)
