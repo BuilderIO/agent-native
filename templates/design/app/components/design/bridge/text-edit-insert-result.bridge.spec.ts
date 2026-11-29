@@ -74,6 +74,50 @@ function results(page: Page) {
 }
 
 describe("the frame reports whether handed-over text landed", () => {
+  it("keeps typed text and Escape when activation is retried as the node mounts", async () => {
+    const browser = await chromium.launch();
+    try {
+      const page = await browser.newPage();
+      await startFrame(page);
+      const layer = page.locator('[data-agent-native-node-id="text-late"]');
+      await page.evaluate(() => {
+        const begin = (insertText = "") =>
+          window.dispatchEvent(
+            new MessageEvent("message", {
+              source: window.parent,
+              data: {
+                type: "begin-text-edit",
+                nodeId: "text-late",
+                insertText,
+                force: true,
+              },
+            }),
+          );
+        begin();
+        for (const key of ["a", "g", "e", "Escape"]) {
+          document.dispatchEvent(
+            new KeyboardEvent("keydown", {
+              key,
+              bubbles: true,
+              cancelable: true,
+            }),
+          );
+        }
+        const node = document.createElement("div");
+        node.setAttribute("data-agent-native-node-id", "text-late");
+        node.setAttribute("data-an-primitive", "text");
+        document.body.appendChild(node);
+        begin("my p");
+      });
+      expect(await layer.textContent()).toBe("my page");
+      expect(
+        await layer.getAttribute("data-agent-native-text-editing"),
+      ).toBeNull();
+    } finally {
+      await browser.close();
+    }
+  });
+
   it(
     "answers inserted for a live session and dropped for a missing one",
     { timeout: 30_000 },

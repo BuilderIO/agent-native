@@ -24044,7 +24044,8 @@ export const editorChromeBridgeScript: string = `"use strict";
       if (pendingBeginTextEdit && pendingBeginTextEdit.nodeId === nodeId && sameBeginTextEditRepeat(pendingBeginTextEdit.repeat, repeat)) {
         pendingBeginTextEdit.force = pendingBeginTextEdit.force || force;
         pendingBeginTextEdit.deadline = Date.now() + PENDING_BEGIN_TEXT_EDIT_MS;
-        if (insertText) pendingBeginTextEdit.buffer += insertText;
+        if (insertText)
+          pendingBeginTextEdit.buffer = insertText + pendingBeginTextEdit.buffer;
         if (commitImmediately) pendingBeginTextEdit.commitImmediately = true;
         return;
       }
@@ -24576,6 +24577,14 @@ export const editorChromeBridgeScript: string = `"use strict";
           );
           postTextEditPending(nodeId, true);
           return;
+        }
+        if (pendingBeginTextEdit?.nodeId === nodeId && sameBeginTextEditRepeat(
+          pendingBeginTextEdit.repeat,
+          beginTextEditRepeat
+        )) {
+          beginInsertText += pendingBeginTextEdit.buffer;
+          beginCommitImmediately || (beginCommitImmediately = pendingBeginTextEdit.commitImmediately);
+          forceBeginTextEdit || (forceBeginTextEdit = pendingBeginTextEdit.force);
         }
         cancelPendingBeginTextEdit();
         activateProgrammaticTextEdit(textTarget, forceBeginTextEdit);

@@ -30421,7 +30421,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     ) {
       pendingBeginTextEdit.force = pendingBeginTextEdit.force || force;
       pendingBeginTextEdit.deadline = Date.now() + PENDING_BEGIN_TEXT_EDIT_MS;
-      if (insertText) pendingBeginTextEdit.buffer += insertText;
+      if (insertText)
+        pendingBeginTextEdit.buffer = insertText + pendingBeginTextEdit.buffer;
       if (commitImmediately) pendingBeginTextEdit.commitImmediately = true;
       return;
     }
@@ -31034,6 +31035,17 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         );
         postTextEditPending(nodeId, true);
         return;
+      }
+      if (
+        pendingBeginTextEdit?.nodeId === nodeId &&
+        sameBeginTextEditRepeat(
+          pendingBeginTextEdit.repeat,
+          beginTextEditRepeat,
+        )
+      ) {
+        beginInsertText += pendingBeginTextEdit.buffer;
+        beginCommitImmediately ||= pendingBeginTextEdit.commitImmediately;
+        forceBeginTextEdit ||= pendingBeginTextEdit.force;
       }
       cancelPendingBeginTextEdit();
       activateProgrammaticTextEdit(textTarget, forceBeginTextEdit);
