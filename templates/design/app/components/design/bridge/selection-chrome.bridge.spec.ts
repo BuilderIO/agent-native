@@ -663,7 +663,7 @@ describe("editor chrome selection overlays", () => {
       ).toBe("block");
       expect(
         await page
-          .locator('[data-agent-native-edit-handle="nw"]')
+          .locator('[data-agent-native-edit-handle="nw"] > span')
           .evaluate((element) => {
             const rect = element.getBoundingClientRect();
             const style = window.getComputedStyle(element);

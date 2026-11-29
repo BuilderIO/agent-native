@@ -1,8 +1,20 @@
 # Selecting, resizing and rotating on the Design canvas
 
-[Product PR #10133](https://github.com/BuilderIO/agent-native/pull/10133) · Baseline `d1b251145a` · Candidate `f15ccbfe81`
+[Product PR #10133](https://github.com/BuilderIO/agent-native/pull/10133) · Baseline `d1b251145a` · Candidate `09f11eeb67`
 
 Chromium and Firefox drove the actual overview canvas component and the compiled editor bridge in a CSS-scaled iframe. Each browser ran the same coordinates with a 320 × 200 element at 100% and 32% zoom. Small-object checks used 24 × 24 document pixels (7.68 × 7.68 screen pixels at 32%). These are mounted interaction tests. The fixture supplied the screen data locally and did not exercise account login or SQL persistence.
+
+## Radius knob placement
+
+On the previous PR revision (d7ef30476b), the northwest knob center of an unrounded rectangle was 17 px from its left edge and 5 px from its top edge at 100% zoom. The corrected center is 17 px from both. At 32% zoom the corresponding insets are 17.28 px and 17.28 px. The center follows the inward angle bisector; the visible control stays clear of the side and corner resize targets.
+
+![Prior and corrected radius control at both zooms](radius-bisector.png)
+
+Chromium and Firefox each drove all four knobs at both zooms, testing an ordinary rectangle, a 30° rotation, a −25° rotation with independent 1.3×/0.85× scales, and a 20° skew. Each of the 32 candidate presses per engine started the intended radius edit with object dimensions unchanged. The greatest absolute difference between the two measured perpendicular insets was 0.024 screen px in Chromium and 0.018 px in Firefox. Before the correction, the largest difference exceeded 14 px in both engines.
+
+At each center we sampled the entire circumference every 5° plus three concentric radii. The native hit stack underneath the radius knob contained resize controls in 28/32 prior conditions and 0/32 corrected conditions in each engine. A 1 px scan of the selection outline from 14 px after each corner to 14 px before the next found the correct one-axis resize target at all 19,872 tested side positions per engine. Prior misses included 94 positions in Chromium and 73 in Firefox. The number of sampled side positions changed because the rotated, scaled outline now matches the rendered dimensions. A 24 × 24 rectangle at each zoom hid the four radius knobs and its center drag moved the object without resizing it.
+
+[Prior Chromium measurements](raw/diagonal-chromium-before.json) · [Corrected Chromium measurements](raw/diagonal-chromium-after.json) · [Prior Firefox measurements](raw/diagonal-firefox-before.json) · [Corrected Firefox measurements](raw/diagonal-firefox-after.json) · [Tiny rectangle](raw/tiny-radius-center-after.json)
 
 ## First-press outcomes
 
@@ -10,10 +22,10 @@ Each of the three surfaces (frame, ordinary inner element, rectangle with a radi
 
 | Browser | Intended | Baseline first press | Candidate first press | Baseline wrong results | Candidate wrong results | Median pointer travel, base → candidate |
 |---|---|---:|---:|---|---|---:|
-| Chromium | corner | 14/42 | 42/42 | 13 edge, 3 move, 8 none, 4 radius | 0 | 132 → 133 ms |
-| Chromium | rotate | 18/36 | 36/36 | 2 move, 16 none | 0 | 131 → 133 ms |
-| Firefox | corner | 11/42 | 42/42 | 13 edge, 3 move, 11 none, 4 radius | 0 | 129 → 129 ms |
-| Firefox | rotate | 18/36 | 36/36 | 1 move, 17 none | 0 | 130 → 130 ms |
+| Chromium | corner | 14/42 | 42/42 | 13 edge, 3 move, 8 none, 4 radius | 0 | 132 → 132 ms |
+| Chromium | rotate | 18/36 | 36/36 | 2 move, 16 none | 0 | 131 → 132 ms |
+| Firefox | corner | 11/42 | 42/42 | 13 edge, 3 move, 11 none, 4 radius | 0 | 129 → 132 ms |
+| Firefox | rotate | 18/36 | 36/36 | 1 move, 17 none | 0 | 130 → 132 ms |
 
 Timing in this table is elapsed wall time for scripted mouse travel, ending immediately before hit inspection and the press. Browser scheduling controls this number. It measures neither reaction time nor human speed.
 
@@ -23,9 +35,9 @@ Chromium replayed three predefined sequences on each surface at each zoom, six i
 
 | Task | Baseline misses → candidate | Terminal failures out of 6, base → candidate | Active time to success, base → candidate | Wall time to success, base → candidate |
 |---|---:|---:|---:|---:|
-| inside | 8 → 0 | 0 → 0 | 465 → 199 ms | 787 → 199 ms |
-| outside | 8 → 0 | 0 → 0 | 522 → 200 ms | 850 → 200 ms |
-| rotation | 3 → 0 | 0 → 0 | 305 → 196 ms | 389 → 196 ms |
+| inside | 8 → 0 | 0 → 0 | 465 → 256 ms | 787 → 256 ms |
+| outside | 8 → 0 | 0 → 0 | 522 → 293 ms | 850 → 293 ms |
+| rotation | 3 → 0 | 0 → 0 | 305 → 273 ms | 389 → 273 ms |
 
 ## Effective width by approach
 
@@ -69,4 +81,4 @@ No participants were tested. Human first-time awareness, time to discover rotati
 
 ## Data and reproduction
 
-The [raw records](raw/) contain the maps, matched trials, retry trials and boundary checks. [Harness sources](harness/) are retained for inspection and replay. Copy them to the repository root’s ignored `.tmp/` on the candidate commit. Generate the production bridge and install the template dependencies and matching Playwright browsers. Write the baseline bridge with `git show d1b251145a:templates/design/.generated/bridge/editor-chrome.generated.ts > .tmp/base-bridge.ts`. Serve `.tmp/` on localhost port 19753, build each host fixture with `node .tmp/bundle.cjs before` and `after`, then run `templates/design/node_modules/.bin/tsx .tmp/maps.ts before` and `after`. Repeat with `retries.ts` or `firefox.ts` as appropriate. Only fixture data and reset logic are synthetic. The resize, rotation, move and selection handlers are production implementations.
+The [raw records](raw/) contain the maps, matched trials, retry trials and boundary checks. [Harness sources](harness/) are retained for inspection and replay. Copy them to the repository root’s ignored `.tmp/` on the candidate commit. Generate the production bridge and install the template dependencies and matching Playwright browsers. Write the baseline bridge with `git show d1b251145a:templates/design/.generated/bridge/editor-chrome.generated.ts > .tmp/base-bridge.ts`. Serve `.tmp/` on localhost port 19753, build each host fixture with `node .tmp/bundle.cjs before` and `after`, then run `templates/design/node_modules/.bin/tsx .tmp/maps.ts before` and `after`. Repeat with `retries.ts` or `firefox.ts` as appropriate. For the preceding radius revision, write `.tmp/prior-bridge.ts` from commit d7ef30476b using the same git-show command. Run `.tmp/diagonal.ts chromium before`, then `after`, and repeat with `firefox` to reproduce the knob and side measurements. Only fixture data and reset logic are synthetic. The resize, rotation, move and selection handlers are production implementations.

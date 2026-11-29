@@ -8172,7 +8172,7 @@ it(
       await page.addScriptTag({ content: hydratedEditorChromeBridgeScript() });
       await page.waitForSelector('[data-agent-native-edit-overlay="shield"]');
       await collectBridgeMessages(page);
-      await page.mouse.move(144, 144);
+      await page.mouse.move(124, 124);
       await selectElementDirect(page, "#target");
 
       const handle = page.locator('[data-agent-native-radius-handle="nw"]');
@@ -8242,7 +8242,7 @@ it(
       await page.addScriptTag({ content: hydratedEditorChromeBridgeScript() });
       await page.waitForSelector('[data-agent-native-edit-overlay="shield"]');
       await collectBridgeMessages(page);
-      await page.mouse.move(194, 144);
+      await page.mouse.move(174, 124);
       await selectElementDirect(page, "#target");
 
       const handle = page.locator('[data-agent-native-radius-handle="nw"]');
@@ -8262,8 +8262,8 @@ it(
         x: before.x + before.width / 2,
         y: before.y + before.height / 2,
       };
-      expect(Math.abs(start.x - 194)).toBeLessThan(1.5);
-      expect(Math.abs(start.y - 144)).toBeLessThan(1.5);
+      expect(Math.abs(start.x - 174)).toBeLessThan(1.5);
+      expect(Math.abs(start.y - 124)).toBeLessThan(1.5);
 
       await page.mouse.move(start.x, start.y);
       await page.keyboard.down("Alt");
@@ -8321,7 +8321,7 @@ it(
       await page.addScriptTag({ content: hydratedEditorChromeBridgeScript() });
       await page.waitForSelector('[data-agent-native-edit-overlay="shield"]');
       await collectBridgeMessages(page);
-      await page.mouse.move(194, 144);
+      await page.mouse.move(174, 124);
       await selectElementDirect(page, "#target");
 
       const handle = page.locator('[data-agent-native-radius-handle="nw"]');
@@ -8341,8 +8341,8 @@ it(
         x: initialBox.x + initialBox.width / 2,
         y: initialBox.y + initialBox.height / 2,
       };
-      expect(Math.abs(start.x - 194)).toBeLessThan(1.5);
-      expect(Math.abs(start.y - 144)).toBeLessThan(1.5);
+      expect(Math.abs(start.x - 174)).toBeLessThan(1.5);
+      expect(Math.abs(start.y - 124)).toBeLessThan(1.5);
 
       await page.mouse.move(start.x, start.y);
       await page.mouse.down();

@@ -9,8 +9,8 @@
         "dy": 8,
         "intended": "corner",
         "actual": "corner",
-        "launchToPress": 131.047595,
-        "attemptMs": 207.40985900000032,
+        "launchToPress": 155.4497050000009,
+        "attemptMs": 457.4571530000012,
         "attrs": [
           [
             "data-resize-handle",
@@ -22,8 +22,8 @@
     ],
     "misses": 0,
     "success": true,
-    "activeMs": 207.40985900000032,
-    "wallMs": 207.45333500000015
+    "activeMs": 457.4571530000012,
+    "wallMs": 457.50715800000035
   },
   {
     "kind": "frame",
@@ -35,8 +35,8 @@
         "dy": -8,
         "intended": "corner",
         "actual": "corner",
-        "launchToPress": 123.92331399999966,
-        "attemptMs": 187.69915499999934,
+        "launchToPress": 126.39842899999894,
+        "attemptMs": 551.0209279999999,
         "attrs": [
           [
             "data-resize-handle",
@@ -48,8 +48,8 @@
     ],
     "misses": 0,
     "success": true,
-    "activeMs": 187.69915499999934,
-    "wallMs": 187.72096799999963
+    "activeMs": 551.0209279999999,
+    "wallMs": 551.0704829999995
   },
   {
     "kind": "frame",
@@ -61,8 +61,8 @@
         "dy": -5,
         "intended": "rotate",
         "actual": "rotate",
-        "launchToPress": 135.01190100000076,
-        "attemptMs": 213.0568660000008,
+        "launchToPress": 134.20863100000133,
+        "attemptMs": 273.54557600000044,
         "attrs": [
           [
             "data-rotate-handle",
@@ -74,8 +74,8 @@
     ],
     "misses": 0,
     "success": true,
-    "activeMs": 213.0568660000008,
-    "wallMs": 213.08196399999997
+    "activeMs": 273.54557600000044,
+    "wallMs": 273.5692220000001
   },
   {
     "kind": "frame",
@@ -87,8 +87,8 @@
         "dy": 8,
         "intended": "corner",
         "actual": "corner",
-        "launchToPress": 132.56127500000002,
-        "attemptMs": 193.09469100000024,
+        "launchToPress": 124.91376500000115,
+        "attemptMs": 239.1064170000027,
         "attrs": [
           [
             "data-resize-handle",
@@ -100,8 +100,8 @@
     ],
     "misses": 0,
     "success": true,
-    "activeMs": 193.09469100000024,
-    "wallMs": 193.117295
+    "activeMs": 239.1064170000027,
+    "wallMs": 239.13570100000288
   },
   {
     "kind": "frame",
@@ -113,8 +113,8 @@
         "dy": -8,
         "intended": "corner",
         "actual": "corner",
-        "launchToPress": 124.5161990000006,
-        "attemptMs": 186.86362200000076,
+        "launchToPress": 143.70988099999886,
+        "attemptMs": 233.23243599999842,
         "attrs": [
           [
             "data-resize-handle",
@@ -126,8 +126,8 @@
     ],
     "misses": 0,
     "success": true,
-    "activeMs": 186.86362200000076,
-    "wallMs": 186.88796900000034
+    "activeMs": 233.23243599999842,
+    "wallMs": 233.2640539999993
   },
   {
     "kind": "frame",
@@ -139,8 +139,8 @@
         "dy": -5,
         "intended": "rotate",
         "actual": "rotate",
-        "launchToPress": 131.46373500000027,
-        "attemptMs": 188.37746199999947,
+        "launchToPress": 138.82236700000067,
+        "attemptMs": 709.9102930000008,
         "attrs": [
           [
             "data-rotate-handle",
@@ -152,8 +152,8 @@
     ],
     "misses": 0,
     "success": true,
-    "activeMs": 188.37746199999947,
-    "wallMs": 188.40042699999958
+    "activeMs": 709.9102930000008,
+    "wallMs": 709.9415909999989
   },
   {
     "kind": "plain",
@@ -165,8 +165,8 @@
         "dy": 8,
         "intended": "corner",
         "actual": "corner",
-        "launchToPress": 120.93706999999995,
-        "attemptMs": 189.02206599999954,
+        "launchToPress": 139.59519400000136,
+        "attemptMs": 272.42893299999923,
         "attrs": [
           [
             "data-agent-native-edit-handle",
@@ -178,8 +178,8 @@
     ],
     "misses": 0,
     "success": true,
-    "activeMs": 189.02206599999954,
-    "wallMs": 189.04677300000003
+    "activeMs": 272.42893299999923,
+    "wallMs": 272.4759840000006
   },
   {
     "kind": "plain",
@@ -191,8 +191,8 @@
         "dy": -8,
         "intended": "corner",
         "actual": "corner",
-        "launchToPress": 133.04836199999954,
-        "attemptMs": 199.9347179999986,
+        "launchToPress": 154.31007200000022,
+        "attemptMs": 281.8677800000005,
         "attrs": [
           [
             "data-agent-native-edit-handle",
@@ -204,8 +204,8 @@
     ],
     "misses": 0,
     "success": true,
-    "activeMs": 199.9347179999986,
-    "wallMs": 199.97725199999877
+    "activeMs": 281.8677800000005,
+    "wallMs": 281.89998899999773
   },
   {
     "kind": "plain",
@@ -217,8 +217,8 @@
         "dy": -5,
         "intended": "rotate",
         "actual": "rotate",
-        "launchToPress": 131.35152500000004,
-        "attemptMs": 194.17715900000076,
+        "launchToPress": 150.98432200000025,
+        "attemptMs": 272.92178400000194,
         "attrs": [
           [
             "data-agent-native-rotate-handle",
@@ -230,8 +230,8 @@
     ],
     "misses": 0,
     "success": true,
-    "activeMs": 194.17715900000076,
-    "wallMs": 194.28517199999987
+    "activeMs": 272.92178400000194,
+    "wallMs": 272.95648699999947
   },
   {
     "kind": "plain",
@@ -243,8 +243,8 @@
         "dy": 8,
         "intended": "corner",
         "actual": "corner",
-        "launchToPress": 126.39754999999968,
-        "attemptMs": 194.58105400000022,
+        "launchToPress": 126.95994099999734,
+        "attemptMs": 218.44312799999898,
         "attrs": [
           [
             "data-agent-native-edit-handle",
@@ -256,8 +256,8 @@
     ],
     "misses": 0,
     "success": true,
-    "activeMs": 194.58105400000022,
-    "wallMs": 194.61008799999945
+    "activeMs": 218.44312799999898,
+    "wallMs": 218.47533699999985
   },
   {
     "kind": "plain",
@@ -269,8 +269,8 @@
         "dy": -8,
         "intended": "corner",
         "actual": "corner",
-        "launchToPress": 133.7319040000002,
-        "attemptMs": 199.88109700000132,
+        "launchToPress": 128.61537599999792,
+        "attemptMs": 334.09313199999815,
         "attrs": [
           [
             "data-agent-native-edit-handle",
@@ -282,8 +282,8 @@
     ],
     "misses": 0,
     "success": true,
-    "activeMs": 199.88109700000132,
-    "wallMs": 199.90222800000083
+    "activeMs": 334.09313199999815,
+    "wallMs": 334.2189819999985
   },
   {
     "kind": "plain",
@@ -295,8 +295,8 @@
         "dy": -5,
         "intended": "rotate",
         "actual": "rotate",
-        "launchToPress": 127.08180800000082,
-        "attemptMs": 190.06490000000122,
+        "launchToPress": 134.1679150000018,
+        "attemptMs": 225.8182650000017,
         "attrs": [
           [
             "data-agent-native-rotate-handle",
@@ -308,8 +308,8 @@
     ],
     "misses": 0,
     "success": true,
-    "activeMs": 190.06490000000122,
-    "wallMs": 190.07094900000084
+    "activeMs": 225.8182650000017,
+    "wallMs": 225.82709800000157
   },
   {
     "kind": "rectangle",
@@ -321,8 +321,8 @@
         "dy": 8,
         "intended": "corner",
         "actual": "corner",
-        "launchToPress": 239.0960159999995,
-        "attemptMs": 325.52788899999905,
+        "launchToPress": 137.39373599999817,
+        "attemptMs": 304.8606770000006,
         "attrs": [
           [
             "data-agent-native-edit-handle",
@@ -334,8 +334,8 @@
     ],
     "misses": 0,
     "success": true,
-    "activeMs": 325.52788899999905,
-    "wallMs": 325.5343589999993
+    "activeMs": 304.8606770000006,
+    "wallMs": 304.86730700000044
   },
   {
     "kind": "rectangle",
@@ -347,8 +347,8 @@
         "dy": -8,
         "intended": "corner",
         "actual": "corner",
-        "launchToPress": 132.32638099999895,
-        "attemptMs": 202.34778599999845,
+        "launchToPress": 122.55383200000142,
+        "attemptMs": 219.0609250000016,
         "attrs": [
           [
             "data-agent-native-edit-handle",
@@ -360,8 +360,8 @@
     ],
     "misses": 0,
     "success": true,
-    "activeMs": 202.34778599999845,
-    "wallMs": 202.35414599999967
+    "activeMs": 219.0609250000016,
+    "wallMs": 219.0665939999999
   },
   {
     "kind": "rectangle",
@@ -373,8 +373,8 @@
         "dy": -5,
         "intended": "rotate",
         "actual": "rotate",
-        "launchToPress": 126.52130899999975,
-        "attemptMs": 202.4888749999991,
+        "launchToPress": 378.6507039999997,
+        "attemptMs": 482.2736359999981,
         "attrs": [
           [
             "data-agent-native-rotate-handle",
@@ -386,8 +386,8 @@
     ],
     "misses": 0,
     "success": true,
-    "activeMs": 202.4888749999991,
-    "wallMs": 202.4988400000002
+    "activeMs": 482.2736359999981,
+    "wallMs": 482.2795049999986
   },
   {
     "kind": "rectangle",
@@ -399,8 +399,8 @@
         "dy": 8,
         "intended": "corner",
         "actual": "corner",
-        "launchToPress": 133.7178989999993,
-        "attemptMs": 203.77533699999913,
+        "launchToPress": 136.57850900000267,
+        "attemptMs": 239.46967000000222,
         "attrs": [
           [
             "data-agent-native-edit-handle",
@@ -412,8 +412,8 @@
     ],
     "misses": 0,
     "success": true,
-    "activeMs": 203.77533699999913,
-    "wallMs": 203.78239699999904
+    "activeMs": 239.46967000000222,
+    "wallMs": 239.4767009999996
   },
   {
     "kind": "rectangle",
@@ -425,8 +425,8 @@
         "dy": -8,
         "intended": "corner",
         "actual": "corner",
-        "launchToPress": 132.30702399999973,
-        "attemptMs": 199.19491700000071,
+        "launchToPress": 131.66176500000074,
+        "attemptMs": 303.6288839999979,
         "attrs": [
           [
             "data-agent-native-edit-handle",
@@ -438,8 +438,8 @@
     ],
     "misses": 0,
     "success": true,
-    "activeMs": 199.19491700000071,
-    "wallMs": 199.20229800000016
+    "activeMs": 303.6288839999979,
+    "wallMs": 303.6352740000002
   },
   {
     "kind": "rectangle",
@@ -451,8 +451,8 @@
         "dy": -5,
         "intended": "rotate",
         "actual": "rotate",
-        "launchToPress": 132.85621700000047,
-        "attemptMs": 197.1974910000008,
+        "launchToPress": 132.24267099999997,
+        "attemptMs": 245.91557900000043,
         "attrs": [
           [
             "data-agent-native-rotate-handle",
@@ -464,7 +464,7 @@
     ],
     "misses": 0,
     "success": true,
-    "activeMs": 197.1974910000008,
-    "wallMs": 197.20370000000003
+    "activeMs": 245.91557900000043,
+    "wallMs": 245.92508299999827
   }
 ]

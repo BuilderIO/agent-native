@@ -16506,7 +16506,6 @@ function SelectionBox({
       box,
       "[data-resize-handle],[data-rotate-handle]",
       (stack) => {
-        // Native hit testing respects the rotated frame and its transformed ancestors.
         if (
           stack.some(
             (el) =>

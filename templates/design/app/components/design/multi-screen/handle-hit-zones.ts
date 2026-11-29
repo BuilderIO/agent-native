@@ -123,7 +123,6 @@ export function getCornerHitGeometry(
   };
 }
 
-/** Let native picking own the part of an outer handle that covers a neighboring object. */
 export function watchOuterHandlePriority(
   overlay: HTMLElement,
   handleSelector: string,

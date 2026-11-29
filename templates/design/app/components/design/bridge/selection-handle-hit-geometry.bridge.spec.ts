@@ -61,14 +61,17 @@ describe("selection handle hit geometry", () => {
       const shape = page.locator("#shape");
       await page.mouse.click(250, 210);
       for (const offset of [-8, 8]) {
-        const before = (await shape.boundingBox())!;
+        const before = await shape.boundingBox();
+        if (!before) throw new Error("Missing shape bounds");
         const x = before.x + offset;
         const y = before.y + offset;
         await page.mouse.move(x, y);
         expect(
           await page.evaluate(
-            ([x, y]) =>
-              getComputedStyle(document.elementFromPoint(x, y)!).cursor,
+            ([x, y]) => {
+              const hit = document.elementFromPoint(x, y);
+              return hit && getComputedStyle(hit).cursor;
+            },
             [x, y],
           ),
         ).toBe("nwse-resize");
@@ -82,8 +85,49 @@ describe("selection handle hit geometry", () => {
           height: before.height + 5,
         });
       }
+      const selectedBounds = await shape.boundingBox();
+      if (!selectedBounds) throw new Error("Missing selected bounds");
+      for (const corner of ["nw", "ne", "se", "sw"]) {
+        const knob = page.locator(
+          `[data-agent-native-radius-handle="${corner}"]`,
+        );
+        const bounds = await knob.boundingBox();
+        if (!bounds) throw new Error(`Missing radius knob at ${corner}`);
+        const x = bounds.x + bounds.width / 2;
+        const y = bounds.y + bounds.height / 2;
+        const insetX = corner.includes("w")
+          ? x - selectedBounds.x
+          : selectedBounds.x + selectedBounds.width - x;
+        const insetY = corner.includes("n")
+          ? y - selectedBounds.y
+          : selectedBounds.y + selectedBounds.height - y;
+        expect(insetX).toBeCloseTo(insetY, 1);
+        await page.mouse.move(x, y);
+        const overlapsResize = await page.evaluate(
+          ([x, y, radius]) => {
+            return Array.from(
+              { length: 32 },
+              (_, index) => (index * Math.PI) / 16,
+            ).some((angle) => {
+              return document
+                .elementsFromPoint(
+                  x + radius * Math.cos(angle),
+                  y + radius * Math.sin(angle),
+                )
+                .some((el) =>
+                  el.matches(
+                    "[data-agent-native-edit-handle],[data-agent-native-edge-handle]",
+                  ),
+                );
+            });
+          },
+          [x, y, bounds.width / 2],
+        );
+        expect(overlapsResize).toBe(false);
+      }
       const knob = page.locator('[data-agent-native-radius-handle="nw"]');
-      const bounds = (await knob.boundingBox())!;
+      const bounds = await knob.boundingBox();
+      if (!bounds) throw new Error("Missing radius knob");
       const x = bounds.x + bounds.width / 2;
       const y = bounds.y + bounds.height / 2;
       await page.mouse.move(x, y);
@@ -110,7 +154,8 @@ describe("selection handle hit geometry", () => {
       const overlay = page.locator(
         '[data-agent-native-edit-overlay="selection"]',
       );
-      const neighbor = (await page.locator("#neighbor").boundingBox())!;
+      const neighbor = await page.locator("#neighbor").boundingBox();
+      if (!neighbor) throw new Error("Missing neighbor bounds");
       const x = neighbor.x + neighbor.width / 2;
       const y = neighbor.y + neighbor.height / 2;
       await page.mouse.move(x, y);
