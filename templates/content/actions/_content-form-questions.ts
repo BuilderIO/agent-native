@@ -53,6 +53,8 @@ export interface ResolvedContentFormQuestion {
   placeholder: string | null;
   definition: PropertyDefinitionRow | null;
   answerType: ContentFormAnswerType | null;
+  /** The page block that asks it, when the form has a page. */
+  blockId?: string;
 }
 
 export type AnswerableContentFormQuestion = ResolvedContentFormQuestion & {
@@ -183,18 +185,22 @@ function collectNodes(
   return found;
 }
 
-export async function contentFormCanvasQuestions(
+async function contentFormCanvasQuestionBlocks(
   content: string,
-): Promise<FormQuestionData[]> {
+): Promise<Array<{ blockId: string | undefined; data: FormQuestionData }>> {
   const blocks = collectNodes(
     nfmToDoc(content),
     (node) =>
       node.type === "registryBlock" &&
       node.attrs?.blockType === FORM_QUESTION_BLOCK_TYPE,
   );
-  const questions: FormQuestionData[] = [];
+  const questions: Array<{
+    blockId: string | undefined;
+    data: FormQuestionData;
+  }> = [];
   for (const block of blocks) {
     const raw: unknown = block.attrs?.__raw;
+    const blockId: unknown = block.attrs?.blockId;
     const parsed =
       typeof raw === "string" && raw ? await parseRegistryBlockData(raw) : null;
     const data =
@@ -206,9 +212,20 @@ export async function contentFormCanvasQuestions(
         "A question on this form's page can't be read, so the form can't be answered right now.",
       );
     }
-    questions.push(data);
+    questions.push({
+      blockId: typeof blockId === "string" && blockId ? blockId : undefined,
+      data,
+    });
   }
   return questions;
+}
+
+export async function contentFormCanvasQuestions(
+  content: string,
+): Promise<FormQuestionData[]> {
+  return (await contentFormCanvasQuestionBlocks(content)).map(
+    (block) => block.data,
+  );
 }
 
 function resolvedQuestion(
@@ -265,15 +282,20 @@ export async function loadContentFormQuestions(input: {
     );
     const seen = new Set<string>();
     const questions: ResolvedContentFormQuestion[] = [];
-    for (const block of await contentFormCanvasQuestions(canvas.content)) {
-      if (seen.has(block.propertyId)) continue;
+    for (const { blockId, data } of await contentFormCanvasQuestionBlocks(
+      canvas.content,
+    )) {
+      if (seen.has(data.propertyId)) continue;
       const definition =
-        block.propertyId === FORM_TITLE_QUESTION_KEY
+        data.propertyId === FORM_TITLE_QUESTION_KEY
           ? null
-          : askable.get(block.propertyId);
+          : askable.get(data.propertyId);
       if (definition === undefined) continue;
-      seen.add(block.propertyId);
-      questions.push(resolvedQuestion(definition, block));
+      seen.add(data.propertyId);
+      questions.push({
+        ...resolvedQuestion(definition, data),
+        ...(blockId ? { blockId } : {}),
+      });
     }
     return { questions, canvas };
   }

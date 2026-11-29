@@ -5,10 +5,21 @@ import type {
   DocumentProperty,
   DocumentPropertyValue,
 } from "@shared/api";
-import type { ContentFormPage } from "@shared/form-page-schemas";
+import type {
+  ContentFormPage,
+  ContentFormPageFill,
+} from "@shared/form-page-schemas";
 import { FORM_TITLE_QUESTION_KEY } from "@shared/form-question-block";
 import { IconExternalLink, IconPencil } from "@tabler/icons-react";
-import { lazy, Suspense, useCallback, useMemo, useRef, useState } from "react";
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { Link, useNavigate } from "react-router";
 import { toast } from "sonner";
 
@@ -21,6 +32,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useSubmitContentDatabaseForm } from "@/hooks/use-content-database";
 import {
+  isReadOfContentFormPage,
   useContentFormPage,
   useCreateContentFormPage,
 } from "@/hooks/use-content-form-page";
@@ -30,6 +42,7 @@ import { DatabaseFormView } from "../database/FormView";
 import {
   FormCanvasContext,
   type FormCanvasColumn,
+  type FormCanvasFillQuestion,
   type FormCanvasFillValue,
 } from "./form-canvas-context";
 import { mergeFormCanvasColumns } from "./FormPageProvider";
@@ -98,13 +111,17 @@ interface FormCanvasViewProps {
   makingPage?: boolean;
 }
 
+/** One fill session per form page: switching view or page starts with no answers. */
+export function canvasFormSessionKey(form: ContentFormPage) {
+  return JSON.stringify([form.databaseId, form.viewId, form.pageDocumentId]);
+}
+
 export function FormCanvasView(props: FormCanvasViewProps) {
   const t = useT();
-  const read = useContentFormPage(
-    props.makingPage
-      ? undefined
-      : { databaseId: props.databaseId, viewId: props.view.id },
-  );
+  const params = props.makingPage
+    ? undefined
+    : { databaseId: props.databaseId, viewId: props.view.id };
+  const read = useContentFormPage(params);
   const { make, pending } = useMakeFormPage(
     props.databaseId,
     props.databaseDocumentId,
@@ -121,8 +138,11 @@ export function FormCanvasView(props: FormCanvasViewProps) {
       </div>
     );
   }
-  const form = read.data?.form ?? null;
-  if (!form?.pageDocumentId) {
+  const form = isReadOfContentFormPage(read.data, params)
+    ? read.data.form
+    : null;
+  if (!form) return <FormSkeleton />;
+  if (!form.pageDocumentId) {
     return (
       <DatabaseFormView
         {...props}
@@ -165,6 +185,7 @@ export function FormCanvasView(props: FormCanvasViewProps) {
   }
   return (
     <CanvasForm
+      key={canvasFormSessionKey(form)}
       form={form}
       pageDocumentId={form.pageDocumentId}
       databaseTitle={props.databaseTitle}
@@ -173,20 +194,34 @@ export function FormCanvasView(props: FormCanvasViewProps) {
   );
 }
 
+/** The form's questions by the block that asks each, as the engine resolved them. */
+export function fillQuestionsByBlock(
+  fill: ContentFormPageFill | null,
+): ReadonlyMap<string, FormCanvasFillQuestion> | null {
+  if (fill?.status !== "ready") return null;
+  const byBlock = new Map<string, FormCanvasFillQuestion>();
+  for (const question of fill.questions) {
+    if (!question.blockId) return null;
+    byBlock.set(question.blockId, {
+      key: question.key,
+      required: question.required,
+    });
+  }
+  return byBlock;
+}
+
 export function collectCanvasAnswers(
-  questions: Iterable<{ propertyId: string; required: boolean }>,
+  questions: Iterable<FormCanvasFillQuestion>,
   answers: Readonly<Record<string, DocumentPropertyValue>>,
 ): {
   missing: Record<string, string>;
   title: string | undefined;
   propertyValues: Record<string, DocumentPropertyValue>;
 } {
+  // The engine asks a column once, at its first question.
   const asked = new Map<string, boolean>();
   for (const question of questions) {
-    asked.set(
-      question.propertyId,
-      (asked.get(question.propertyId) ?? false) || question.required,
-    );
+    if (!asked.has(question.key)) asked.set(question.key, question.required);
   }
   const missing: Record<string, string> = {};
   const propertyValues: Record<string, DocumentPropertyValue> = {};
@@ -225,6 +260,11 @@ function submitProblems(error: unknown): Record<string, string> | null {
   return Object.keys(found).length > 0 ? found : null;
 }
 
+function EditorReady({ onReady }: { onReady: () => void }) {
+  useEffect(onReady, [onReady]);
+  return null;
+}
+
 function CanvasForm({
   form,
   pageDocumentId,
@@ -245,9 +285,9 @@ function CanvasForm({
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [sentDocumentId, setSentDocumentId] = useState<string | null>(null);
   const [generation, setGeneration] = useState(0);
-  const questions = useRef(
-    new Map<string, { propertyId: string; required: boolean }>(),
-  );
+  const [editorReady, setEditorReady] = useState(false);
+  const markEditorReady = useCallback(() => setEditorReady(true), []);
+  const questions = useMemo(() => fillQuestionsByBlock(form.fill), [form.fill]);
   const keys = useRef(new Map<string, string>());
   const rootRef = useRef<HTMLDivElement>(null);
   const columns = useMemo<ReadonlyMap<string, FormCanvasColumn>>(
@@ -274,28 +314,18 @@ function CanvasForm({
     },
     [],
   );
-  const registerQuestion = useCallback<FormCanvasFillValue["registerQuestion"]>(
-    (blockId, question) => {
-      questions.current.set(blockId, question);
-      return () => {
-        if (questions.current.get(blockId) === question) {
-          questions.current.delete(blockId);
-        }
-      };
-    },
-    [],
-  );
   const fill = useMemo<FormCanvasFillValue>(
     () => ({
       mode: "fill",
       columns,
+      questions: questions ?? new Map(),
       answers,
       errors,
       setAnswer,
-      registerQuestion,
     }),
-    [answers, columns, errors, registerQuestion, setAnswer],
+    [answers, columns, errors, questions, setAnswer],
   );
+  const ready = !!questions && editorReady;
 
   const focusFirstProblem = (found: Record<string, string>) => {
     requestAnimationFrame(() => {
@@ -315,7 +345,8 @@ function CanvasForm({
   };
 
   async function send() {
-    const collected = collectCanvasAnswers(questions.current.values(), answers);
+    if (!questions || !ready) return;
+    const collected = collectCanvasAnswers(questions.values(), answers);
     setErrors(collected.missing);
     if (Object.keys(collected.missing).length > 0) {
       focusFirstProblem(collected.missing);
@@ -404,12 +435,17 @@ function CanvasForm({
                 onChange={() => {}}
                 editable={false}
               />
+              <EditorReady onReady={markEditorReady} />
             </Suspense>
           </div>
         </BlockRegistryProvider>
       </FormCanvasContext.Provider>
       <div className="mt-6 grid gap-2">
-        {Object.keys(errors).length > 0 ? (
+        {!questions ? (
+          <p role="alert" className="text-sm text-destructive">
+            {t("formCanvas.cantAnswer")}
+          </p>
+        ) : Object.keys(errors).length > 0 ? (
           <p role="alert" className="text-sm text-destructive">
             {t("formCanvas.someAnswersNeedLook")}
           </p>
@@ -425,7 +461,7 @@ function CanvasForm({
         <div>
           <Button
             type="button"
-            disabled={!canEdit || submit.isPending}
+            disabled={!canEdit || !ready || submit.isPending}
             onClick={() => void send()}
           >
             {submit.isPending

@@ -10,6 +10,7 @@ import type {
 } from "./github-source";
 import type { NfmFidelityReport } from "./nfm";
 import type {
+  DocumentPropertyOption,
   DocumentPropertyOptions,
   DocumentPropertyType,
   DocumentPropertyValue,
@@ -411,6 +412,9 @@ export interface ConfigureDocumentPropertyRequest {
   databaseId: string;
   name: string;
   type: DocumentPropertyType;
+  /** The type and options this request was made from; a change since refuses it. */
+  expectedType?: DocumentPropertyType;
+  expectedOptions?: Array<Pick<DocumentPropertyOption, "id" | "name">>;
   description?: string;
   icon?: IconValue | null;
   visibility?: DocumentPropertyVisibility;

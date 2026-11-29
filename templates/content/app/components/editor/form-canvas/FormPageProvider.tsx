@@ -242,7 +242,7 @@ function FormPageCanvas({
       loading,
       canEdit: canEdit && !!form?.canEdit,
       columns,
-      addQuestion: (kind) => {
+      prepareQuestion: (kind) => {
         const propertyId = mintQuestionColumnId();
         const name = nextUntitledQuestionName(
           [...columnsRef.current.values()].map((column) => column.name),
@@ -256,8 +256,14 @@ function FormPageCanvas({
           choices: [],
           status: "creating",
         });
-        void createColumn(propertyId);
-        return propertyId;
+        return {
+          propertyId,
+          commit: () => void createColumn(propertyId),
+          cancel: () => {
+            pendingCreates.current.delete(propertyId);
+            setOverlay({ id: propertyId, clear: true });
+          },
+        };
       },
       retryColumn: (propertyId) => {
         void createColumn(propertyId);

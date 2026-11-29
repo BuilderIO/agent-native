@@ -9,7 +9,10 @@ import {
 } from "@shared/form-question-block";
 
 import { createContentBlockId } from "../extensions/registryBlocks";
-import type { FormCanvasColumn } from "./form-canvas-context";
+import type {
+  FormCanvasColumn,
+  PreparedFormQuestion,
+} from "./form-canvas-context";
 import { formQuestionFocusRequests } from "./form-canvas-context";
 
 export interface FormSlashEditor {
@@ -60,13 +63,33 @@ export function formPageAskedPropertyIds(
   return asked;
 }
 
+/** The first question block asking for each column, which is the one a form asks. */
+export function formPageFirstQuestionBlocks(doc: DocLike): Map<string, string> {
+  const first = new Map<string, string>();
+  doc.descendants((node) => {
+    if (
+      node.type.name === "registryBlock" &&
+      node.attrs.blockType === FORM_QUESTION_BLOCK_TYPE &&
+      typeof node.attrs.__raw === "string" &&
+      typeof node.attrs.blockId === "string"
+    ) {
+      const propertyId = formQuestionTagPropertyId(node.attrs.__raw);
+      if (propertyId && !first.has(propertyId)) {
+        first.set(propertyId, node.attrs.blockId);
+      }
+    }
+    return true;
+  });
+  return first;
+}
+
 export function insertFormQuestion(
   editor: FormSlashEditor,
   propertyId: string,
 ) {
   const blockId = createContentBlockId(FORM_QUESTION_BLOCK_TYPE);
   formQuestionFocusRequests.add(propertyId);
-  return editor
+  const inserted = editor
     .chain()
     .focus()
     .insertContent({
@@ -80,6 +103,8 @@ export function insertFormQuestion(
       },
     })
     .run();
+  if (!inserted) formQuestionFocusRequests.delete(propertyId);
+  return inserted;
 }
 
 export function buildFormSlashItems(input: {
@@ -88,7 +113,7 @@ export function buildFormSlashItems(input: {
   kindLabel: (kind: string) => string;
   questionLabel: string;
   searchWords: string;
-  addQuestion: (kind: FormQuestionKind) => string;
+  prepareQuestion: (kind: FormQuestionKind) => PreparedFormQuestion;
 }): FormSlashItem[] {
   const questions = FORM_QUESTION_KINDS.map(
     (kind): FormSlashItem => ({
@@ -97,7 +122,9 @@ export function buildFormSlashItems(input: {
       searchText: `${input.searchWords} ${kind.replace("_", " ")}`,
       group: "questions",
       action: (editor) => {
-        insertFormQuestion(editor, input.addQuestion(kind));
+        const question = input.prepareQuestion(kind);
+        if (insertFormQuestion(editor, question.propertyId)) question.commit();
+        else question.cancel();
       },
     }),
   );

@@ -28,6 +28,7 @@ import {
 } from "@tabler/icons-react";
 import type { Editor } from "@tiptap/react";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -56,7 +57,10 @@ import {
 } from "./form-canvas-context";
 import { columnAsProperty, isUntitledQuestionName } from "./form-columns";
 import { formQuestionKindLabel } from "./form-kind-labels";
-import { formPageAskedPropertyIds } from "./form-slash-items";
+import {
+  formPageAskedPropertyIds,
+  formPageFirstQuestionBlocks,
+} from "./form-slash-items";
 
 type EditorRoot = HTMLElement & { editor?: Editor };
 
@@ -182,42 +186,36 @@ function FillQuestion({
   const t = useT();
   const form = useFormCanvas();
   const fill = form?.mode === "fill" ? form : null;
-  const column = fill?.columns.get(data.propertyId);
-  const answerable = !!column?.answerType;
-  const register = fill?.registerQuestion;
-  useEffect(() => {
-    if (!register || !answerable) return;
-    return register(blockId, {
-      propertyId: data.propertyId,
-      required: data.required,
-    });
-  }, [answerable, blockId, data.propertyId, data.required, register]);
-  if (!fill || !column || !answerable) return null;
-  const inputId = `form-answer-${data.propertyId}`;
+  // Only the block the engine asks a column at answers; a second copy of a
+  // question, or one whose column is gone, shows nothing.
+  const asked = fill?.questions.get(blockId);
+  const column = asked ? fill?.columns.get(asked.key) : undefined;
+  if (!fill || !asked || !column) return null;
+  const inputId = `form-answer-${asked.key}`;
   const errorId = `${inputId}-error`;
-  const error = fill.errors[data.propertyId];
+  const error = fill.errors[asked.key];
   return (
     <div
       data-plan-interactive
-      data-form-question={data.propertyId}
+      data-form-question={asked.key}
       className="grid min-w-0 scroll-mt-24 grid-cols-1 gap-2 py-2"
     >
       <div className="grid gap-0.5">
         <QuestionLabel
           htmlFor={inputId}
           label={column.name}
-          required={data.required}
+          required={asked.required}
         />
         <QuestionHelp help={data.help} />
       </div>
       <AnswerField
         column={column}
         inputId={inputId}
-        value={fill.answers[data.propertyId]}
+        value={fill.answers[asked.key]}
         invalid={!!error}
         errorId={errorId}
         placeholder={data.placeholder}
-        onChange={(value) => fill.setAnswer(data.propertyId, value)}
+        onChange={(value) => fill.setAnswer(asked.key, value)}
       />
       {error ? (
         <p id={errorId} className="text-xs text-destructive">
@@ -291,8 +289,23 @@ export function FormQuestionRead({
   );
 }
 
+/**
+ * What a wording field saves when it loses focus: nothing unless this person
+ * typed, and nothing when the question started asking another column since
+ * they began, which is a conflict.
+ */
+export function wordingDraftCommit(
+  draftFor: string | null,
+  bindingKey: string,
+  text: string,
+): { commit: string } | "conflict" | null {
+  if (draftFor === null) return null;
+  return draftFor === bindingKey ? { commit: text } : "conflict";
+}
+
 function WordingInput({
   value,
+  bindingKey,
   label,
   placeholder,
   focusKey,
@@ -300,9 +313,11 @@ function WordingInput({
   className,
   maxLength,
   onCommit,
+  onConflict,
   onEnter,
 }: {
   value: string;
+  bindingKey: string;
   label: string;
   placeholder: string;
   focusKey?: string;
@@ -310,14 +325,22 @@ function WordingInput({
   className: string;
   maxLength: number;
   onCommit: (text: string) => void;
+  onConflict?: () => void;
   onEnter?: (input: HTMLTextAreaElement) => void;
 }) {
   const [text, setText] = useState(value);
-  const focused = useRef(false);
+  // The binding the person's typing started under; null while they haven't typed.
+  const draftFor = useRef<string | null>(null);
   const ref = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
-    if (!focused.current) setText(value);
+    if (draftFor.current === null) setText(value);
   }, [value]);
+  const commit = () => {
+    const outcome = wordingDraftCommit(draftFor.current, bindingKey, text);
+    draftFor.current = null;
+    if (outcome === "conflict") onConflict?.();
+    else if (outcome) onCommit(outcome.commit);
+  };
   useLayoutEffect(() => {
     const input = ref.current;
     if (!input) return;
@@ -341,23 +364,20 @@ function WordingInput({
       value={text}
       disabled={disabled}
       maxLength={maxLength}
-      onFocus={() => {
-        focused.current = true;
-      }}
       onBlur={() => {
-        focused.current = false;
-        onCommit(text);
+        commit();
         setText(value);
       }}
       onKeyDown={(event) => {
         if (event.key !== "Enter") return;
         event.preventDefault();
-        onCommit(text);
+        commit();
         onEnter?.(event.currentTarget);
       }}
-      onChange={(event) =>
-        setText(event.target.value.replace(/\s*\n\s*/g, " "))
-      }
+      onChange={(event) => {
+        draftFor.current ??= bindingKey;
+        setText(event.target.value.replace(/\s*\n\s*/g, " "));
+      }}
     />
   );
 }
@@ -735,8 +755,13 @@ function ChoiceEditor({
   );
 }
 
-function useAskedElsewhere(blockId: string, enabled: boolean) {
+function useAskedElsewhere(
+  blockId: string,
+  propertyId: string,
+  enabled: boolean,
+) {
   const [asked, setAsked] = useState<ReadonlySet<string>>(() => new Set());
+  const [askedFirstBy, setAskedFirstBy] = useState<string | null>(null);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!enabled) return;
@@ -750,14 +775,17 @@ function useAskedElsewhere(blockId: string, enabled: boolean) {
           ? current
           : found,
       );
+      setAskedFirstBy(
+        formPageFirstQuestionBlocks(editor.state.doc).get(propertyId) ?? null,
+      );
     };
     read();
     editor.on("update", read);
     return () => {
       editor.off("update", read);
     };
-  }, [blockId, enabled]);
-  return { asked, ref };
+  }, [blockId, enabled, propertyId]);
+  return { asked, askedFirstBy, ref };
 }
 
 function EditableQuestion({
@@ -773,7 +801,11 @@ function EditableQuestion({
 }) {
   const t = useT();
   const [showHelp, setShowHelp] = useState(!!data.help);
-  const { asked, ref } = useAskedElsewhere(blockId, true);
+  const { asked, askedFirstBy, ref } = useAskedElsewhere(
+    blockId,
+    data.propertyId,
+    true,
+  );
   const latest = useRef(data);
   latest.current = data;
   useEffect(() => {
@@ -786,7 +818,12 @@ function EditableQuestion({
     column && !isUntitledQuestionName(column.name, untitled) ? column.name : "";
   const inputId = `form-question-${blockId}`;
   const choiceColumn = !!column && isChoiceFormQuestionKind(column.type);
-  const askedTwice = asked.has(data.propertyId);
+  // The form asks a column at its first question only, so a later copy says so.
+  const askedTwice =
+    asked.has(data.propertyId) &&
+    askedFirstBy !== null &&
+    askedFirstBy !== blockId;
+  const dropWording = () => toast.error(t("formCanvas.wordingConflict"));
 
   return (
     <div
@@ -798,6 +835,7 @@ function EditableQuestion({
       <div className="grid gap-0.5">
         <div className="flex items-start gap-1">
           <WordingInput
+            bindingKey={data.propertyId}
             label={t("formCanvas.wordingLabel")}
             className="min-w-0 flex-1 bg-transparent py-0.5 text-sm font-medium leading-5 text-foreground outline-none placeholder:font-normal placeholder:text-muted-foreground/70 disabled:cursor-default"
             value={isTitle ? (column?.name ?? "") : wording}
@@ -808,6 +846,7 @@ function EditableQuestion({
             onCommit={(text) => {
               if (!isTitle && column) form.renameQuestion(column.id, text);
             }}
+            onConflict={dropWording}
             onEnter={(input) => {
               const choiceInput = document.getElementById(
                 `${inputId}-add-choice`,
@@ -837,6 +876,7 @@ function EditableQuestion({
         </div>
         {showHelp ? (
           <WordingInput
+            bindingKey={data.propertyId}
             label={t("formCanvas.helpLabel")}
             className="w-full bg-transparent text-xs leading-4 text-muted-foreground outline-none placeholder:text-muted-foreground/60"
             value={data.help ?? ""}
@@ -853,6 +893,7 @@ function EditableQuestion({
               onChange(help ? { ...rest, help } : rest);
               if (!help) setShowHelp(false);
             }}
+            onConflict={dropWording}
           />
         ) : null}
       </div>

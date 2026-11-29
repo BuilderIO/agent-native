@@ -18,7 +18,7 @@ import { updateContentFormQuestion } from "./_content-form-page.js";
 
 export default defineAction({
   description:
-    "Change one question on a collection's form page, named by the propertyId of the column it asks for. wording renames that column, since a question's wording is its column's name; only the name changes, so the column's choices, values and other settings stay. kind changes the column's type, and only while no record holds an answer in it. addChoices and removeChoices edit a choice question's choices; a choice someone picked stays. required, help and placeholder change the question on the page; null clears help or placeholder. Removing a question from the page with edit-document keeps its column and every answer in it. Needs edit access to the collection.",
+    "Change one question on a collection's form page, named by the propertyId of the column it asks for; the page must ask that column (use configure-document-property for the collection's other columns). wording renames that column, since a question's wording is its column's name; only the name changes, so the column's choices, values and other settings stay. kind changes the column's type, only while no record holds an answer in it and no saved view filters, sorts, groups or dates by it; a choice question that becomes another kind loses its choices. addChoices and removeChoices edit a choice question's choices; a choice a record or a saved view's filter uses stays. The column's changes commit together or not at all. required, help and placeholder change the question on the page; null clears help or placeholder. Removing a question from the page with edit-document keeps its column and every answer in it. Needs edit access to the collection.",
   schema: z.object({
     databaseId: z.string().min(1).describe("Content collection ID"),
     viewId: z.string().min(1).describe("The collection's Form view ID"),
@@ -48,16 +48,27 @@ export default defineAction({
       .max(FORM_QUESTION_PLACEHOLDER_MAX_LENGTH)
       .nullable()
       .optional(),
+    idempotencyKey: z
+      .string()
+      .min(16)
+      .max(200)
+      .optional()
+      .describe(
+        "Reuse unchanged to retry this change after a lost response; give each new change its own key",
+      ),
   }),
   outputSchema: z.object({
     column: contentFormPageColumnSchema,
     blockId: z.string().nullable(),
     question: contentFormQuestionSettingsSchema.nullable(),
+    changed: z
+      .array(z.enum(["wording", "kind", "choices"]))
+      .describe("What changed on the question's column"),
   }),
   mcpTool: "search",
   mcpAnnotations: {
     readOnlyHint: false,
-    destructiveHint: false,
+    destructiveHint: true,
     openWorldHint: false,
   },
   run: async (args, ctx) => updateContentFormQuestion(args, ctx),

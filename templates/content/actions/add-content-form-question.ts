@@ -60,6 +60,14 @@ export default defineAction({
       .boolean()
       .optional()
       .describe("false makes only the column and leaves the page alone"),
+    idempotencyKey: z
+      .string()
+      .min(16)
+      .max(200)
+      .optional()
+      .describe(
+        "Reuse unchanged to retry this addition after a lost response; give each new question its own key",
+      ),
   }),
   outputSchema: z.object({
     column: contentFormPageColumnSchema,

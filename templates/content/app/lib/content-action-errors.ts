@@ -9,6 +9,12 @@ export function workspaceReferenceErrorMessage(
     : undefined;
 }
 
+/** The save was refused because it was made from an old read of the property. */
+export function isStalePropertyRead(error: unknown): boolean {
+  const code = actionErrorCode(error);
+  return code === "PROPERTY_CHANGED" || code === "SCHEMA_REVISION_CONFLICT";
+}
+
 export function optionRemovalErrorMessage(
   error: unknown,
   messages: { inUse: string; keptByRule: string },

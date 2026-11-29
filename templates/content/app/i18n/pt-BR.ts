@@ -1167,6 +1167,8 @@ const editor = {
     noMatchingPropertyTypes: "Nenhum tipo de propriedade correspondente",
     typeChangeUnavailable:
       "Não é possível alterar o tipo da propriedade para proteger os valores existentes.",
+    propertyChangedElsewhere:
+      "Esta propriedade mudou em outro lugar, então sua alteração não foi salva. As configurações mais recentes dela aparecem agora.",
     notMappedToBuilder: "Não mapeado para o Builder.",
     onlyBlocksPropertyWarning:
       "Esta é a única propriedade de blocos presente neste tipo de objeto. Isso excluirá o conteúdo principal (corpo) de todos os objetos deste tipo.",

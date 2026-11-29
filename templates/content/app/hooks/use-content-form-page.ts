@@ -22,11 +22,24 @@ export type ContentFormPageParams =
   | { documentId: string }
   | { databaseId: string; viewId: string };
 
+/** Whether a read is of the form these params name, so it may stand in while they load. */
+export function isReadOfContentFormPage(
+  read: ContentFormPageRead | undefined,
+  params: ContentFormPageParams | undefined,
+): read is ContentFormPageRead {
+  const form = read?.form;
+  if (!form || !params) return false;
+  return "documentId" in params
+    ? form.pageDocumentId === params.documentId
+    : form.databaseId === params.databaseId && form.viewId === params.viewId;
+}
+
 export function useContentFormPage(params: ContentFormPageParams | undefined) {
   return useActionQuery<ContentFormPageRead>("get-content-form-page", params, {
     enabled: !!params,
     staleTime: 30_000,
-    placeholderData: (previous) => previous,
+    placeholderData: (previous) =>
+      isReadOfContentFormPage(previous, params) ? previous : undefined,
   });
 }
 
@@ -63,8 +76,9 @@ export function callContentFormQuestionAction<
 
 const QUESTION_ERROR_KEYS: Record<string, string> = {
   column_has_answers: "formCanvas.kindFixedAnswers",
+  column_in_saved_view: "formCanvas.kindFixedView",
   kind_fixed: "formCanvas.kindFixedOther",
-  choice_in_use: "formCanvas.choiceInUse",
+  OPTION_IN_USE: "formCanvas.choiceInUse",
   column_not_askable: "formCanvas.columnDeleted",
 };
 

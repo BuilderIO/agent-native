@@ -7,7 +7,10 @@ const en = {
   addHelp: "Add help text",
   askedTwice:
     "Another question on this page also asks for {{name}}. The form asks only the first one.",
-  choiceInUse: "Someone already picked that choice, so it stays.",
+  cantAnswer:
+    "This form can't be answered right now: a question on its page can't be read.",
+  choiceInUse:
+    "That choice is in use by an answer or a saved view's filter, so it stays.",
   choicesFailed: "The choices couldn't be saved.",
   columnAskedAlready: "{{name}} (asked already)",
   columnDeleted:
@@ -27,6 +30,8 @@ const en = {
   kindFixedAnswers:
     "This column already holds answers, so its kind of answer stays. Ask a new question for a different kind.",
   kindFixedOther: "This column's kind of answer can't be changed from a form.",
+  kindFixedView:
+    "A saved view filters, sorts or groups by this column, so its kind of answer stays.",
   kindLabel: "Kind of answer",
   kindMultiSelect: "Several choices",
   kindNumber: "Number",
@@ -63,6 +68,8 @@ const en = {
   unanswerable:
     "A form can't ask for this kind of column yet, so this question is skipped.",
   untitledQuestion: "Untitled question",
+  wordingConflict:
+    "This question started asking for another column while you typed, so your wording wasn't saved.",
   wordingLabel: "Question",
   wordingPlaceholder: "Type a question",
   welcomePlaceholder: "Write a welcome: what this form is for, and when.",
@@ -81,7 +88,10 @@ const translations: Record<
     addHelp: "Añadir texto de ayuda",
     askedTwice:
       "Otra pregunta de esta página también pide {{name}}. El formulario solo hace la primera.",
-    choiceInUse: "Alguien ya eligió esa opción, así que se queda.",
+    cantAnswer:
+      "Este formulario no se puede responder ahora: no se puede leer una pregunta de su página.",
+    choiceInUse:
+      "Esa opción la usa una respuesta o el filtro de una vista guardada, así que se mantiene.",
     choicesFailed: "No se pudieron guardar las opciones.",
     columnAskedAlready: "{{name}} (ya preguntada)",
     columnDeleted:
@@ -102,6 +112,8 @@ const translations: Record<
       "Esta columna ya tiene respuestas, así que su tipo de respuesta se queda. Haz una pregunta nueva para otro tipo.",
     kindFixedOther:
       "El tipo de respuesta de esta columna no se puede cambiar desde un formulario.",
+    kindFixedView:
+      "Una vista guardada filtra, ordena o agrupa por esta columna, así que su tipo de respuesta se mantiene.",
     kindLabel: "Tipo de respuesta",
     kindMultiSelect: "Varias opciones",
     kindNumber: "Número",
@@ -139,6 +151,8 @@ const translations: Record<
     unanswerable:
       "Un formulario aún no puede preguntar por este tipo de columna, así que esta pregunta se omite.",
     untitledQuestion: "Pregunta sin título",
+    wordingConflict:
+      "Esta pregunta pasó a pedir otra columna mientras escribías, así que tu redacción no se guardó.",
     wordingLabel: "Pregunta",
     wordingPlaceholder: "Escribe una pregunta",
     welcomePlaceholder:
@@ -151,8 +165,10 @@ const translations: Record<
     addHelp: "Ajouter un texte d'aide",
     askedTwice:
       "Une autre question de cette page demande aussi {{name}}. Le formulaire ne pose que la première.",
+    cantAnswer:
+      "Impossible de répondre à ce formulaire pour le moment : une question de sa page est illisible.",
     choiceInUse:
-      "Quelqu'un a déjà choisi cette option, elle est donc conservée.",
+      "Ce choix est utilisé par une réponse ou par le filtre d'une vue enregistrée, il est donc conservé.",
     choicesFailed: "Impossible d'enregistrer les choix.",
     columnAskedAlready: "{{name}} (déjà posée)",
     columnDeleted:
@@ -173,6 +189,8 @@ const translations: Record<
       "Cette colonne contient déjà des réponses, son type de réponse est donc conservé. Posez une nouvelle question pour un autre type.",
     kindFixedOther:
       "Le type de réponse de cette colonne ne peut pas être modifié depuis un formulaire.",
+    kindFixedView:
+      "Une vue enregistrée filtre, trie ou regroupe selon cette colonne, donc son type de réponse reste le même.",
     kindLabel: "Type de réponse",
     kindMultiSelect: "Plusieurs choix",
     kindNumber: "Nombre",
@@ -211,6 +229,8 @@ const translations: Record<
     unanswerable:
       "Un formulaire ne peut pas encore demander ce type de colonne, cette question est donc ignorée.",
     untitledQuestion: "Question sans titre",
+    wordingConflict:
+      "Cette question demande une autre colonne depuis que vous avez commencé à écrire, donc votre formulation n'a pas été enregistrée.",
     wordingLabel: "Question",
     wordingPlaceholder: "Saisissez une question",
     welcomePlaceholder:
@@ -223,8 +243,10 @@ const translations: Record<
     addHelp: "Hilfetext hinzufügen",
     askedTwice:
       "Eine andere Frage auf dieser Seite fragt ebenfalls nach {{name}}. Das Formular stellt nur die erste.",
+    cantAnswer:
+      "Dieses Formular kann gerade nicht beantwortet werden: Eine Frage auf seiner Seite ist nicht lesbar.",
     choiceInUse:
-      "Jemand hat diese Auswahl schon getroffen, deshalb bleibt sie.",
+      "Diese Auswahl wird von einer Antwort oder dem Filter einer gespeicherten Ansicht verwendet, deshalb bleibt sie.",
     choicesFailed: "Die Auswahlmöglichkeiten konnten nicht gespeichert werden.",
     columnAskedAlready: "{{name}} (schon gefragt)",
     columnDeleted:
@@ -245,6 +267,8 @@ const translations: Record<
       "Diese Spalte enthält schon Antworten, deshalb bleibt ihre Antwortart. Stelle für eine andere Art eine neue Frage.",
     kindFixedOther:
       "Die Antwortart dieser Spalte kann nicht im Formular geändert werden.",
+    kindFixedView:
+      "Eine gespeicherte Ansicht filtert, sortiert oder gruppiert nach dieser Spalte, deshalb bleibt ihre Antwortart.",
     kindLabel: "Art der Antwort",
     kindMultiSelect: "Mehrere Auswahlen",
     kindNumber: "Zahl",
@@ -283,6 +307,8 @@ const translations: Record<
     unanswerable:
       "Ein Formular kann nach dieser Art von Spalte noch nicht fragen, deshalb wird diese Frage übersprungen.",
     untitledQuestion: "Unbenannte Frage",
+    wordingConflict:
+      "Diese Frage fragt inzwischen nach einer anderen Spalte, während du getippt hast, deshalb wurde dein Wortlaut nicht gespeichert.",
     wordingLabel: "Frage",
     wordingPlaceholder: "Frage eingeben",
     welcomePlaceholder:
@@ -295,7 +321,10 @@ const translations: Record<
     addHelp: "Adicionar texto de ajuda",
     askedTwice:
       "Outra pergunta nesta página também pede {{name}}. O formulário só faz a primeira.",
-    choiceInUse: "Alguém já escolheu essa opção, então ela fica.",
+    cantAnswer:
+      "Não é possível responder a este formulário agora: uma pergunta da página dele não pode ser lida.",
+    choiceInUse:
+      "Essa opção é usada por uma resposta ou pelo filtro de uma visualização salva, então ela continua.",
     choicesFailed: "Não foi possível salvar as opções.",
     columnAskedAlready: "{{name}} (já perguntada)",
     columnDeleted:
@@ -316,6 +345,8 @@ const translations: Record<
       "Esta coluna já tem respostas, então o tipo de resposta fica. Faça uma pergunta nova para outro tipo.",
     kindFixedOther:
       "O tipo de resposta desta coluna não pode ser mudado em um formulário.",
+    kindFixedView:
+      "Uma visualização salva filtra, ordena ou agrupa por esta coluna, então o tipo de resposta dela continua.",
     kindLabel: "Tipo de resposta",
     kindMultiSelect: "Várias opções",
     kindNumber: "Número",
@@ -353,6 +384,8 @@ const translations: Record<
     unanswerable:
       "Um formulário ainda não pode perguntar por este tipo de coluna, então esta pergunta é pulada.",
     untitledQuestion: "Pergunta sem título",
+    wordingConflict:
+      "Esta pergunta passou a pedir outra coluna enquanto você digitava, então seu texto não foi salvo.",
     wordingLabel: "Pergunta",
     wordingPlaceholder: "Digite uma pergunta",
     welcomePlaceholder:
@@ -364,7 +397,8 @@ const translations: Record<
     addChoiceFirst: "输入一个选项，然后按回车",
     addHelp: "添加帮助文字",
     askedTwice: "此页面上的另一个问题也在问 {{name}}。表单只会问第一个。",
-    choiceInUse: "已有人选了这个选项，所以它会保留。",
+    cantAnswer: "此表单暂时无法填写：其页面上的一个问题无法读取。",
+    choiceInUse: "已有回答或已保存视图的筛选在使用该选项，所以它会保留。",
     choicesFailed: "无法保存选项。",
     columnAskedAlready: "{{name}}（已问过）",
     columnDeleted:
@@ -383,6 +417,8 @@ const translations: Record<
     kindFixedAnswers:
       "这一列已经有答案，所以答案类型保持不变。如需其他类型，请新建一个问题。",
     kindFixedOther: "这一列的答案类型无法在表单中更改。",
+    kindFixedView:
+      "有已保存的视图按此列筛选、排序或分组，所以它的回答类型保持不变。",
     kindLabel: "答案类型",
     kindMultiSelect: "多选",
     kindNumber: "数字",
@@ -417,6 +453,7 @@ const translations: Record<
     tryAgain: "重试",
     unanswerable: "表单暂时无法询问这类列，所以跳过此问题。",
     untitledQuestion: "未命名问题",
+    wordingConflict: "你输入时此问题改为询问另一列，所以你的措辞没有保存。",
     wordingLabel: "问题",
     wordingPlaceholder: "输入问题",
     welcomePlaceholder: "写一段欢迎语：这个表单的用途和时间。",
@@ -427,7 +464,8 @@ const translations: Record<
     addChoiceFirst: "輸入選項，然後按 Enter",
     addHelp: "新增說明文字",
     askedTwice: "此頁面上的另一個問題也在問 {{name}}。表單只會問第一個。",
-    choiceInUse: "已有人選了這個選項，所以它會保留。",
+    cantAnswer: "此表單暫時無法填寫：其頁面上的一個問題無法讀取。",
+    choiceInUse: "已有回答或已儲存檢視的篩選在使用該選項，所以它會保留。",
     choicesFailed: "無法儲存選項。",
     columnAskedAlready: "{{name}}（已問過）",
     columnDeleted:
@@ -446,6 +484,8 @@ const translations: Record<
     kindFixedAnswers:
       "這個欄位已經有答案，所以答案類型維持不變。若要其他類型，請新增一個問題。",
     kindFixedOther: "這個欄位的答案類型無法在表單中變更。",
+    kindFixedView:
+      "有已儲存的檢視依此欄篩選、排序或分組，所以它的回答類型保持不變。",
     kindLabel: "答案類型",
     kindMultiSelect: "多選",
     kindNumber: "數字",
@@ -480,6 +520,7 @@ const translations: Record<
     tryAgain: "重試",
     unanswerable: "表單暫時無法詢問這類欄位，所以略過此問題。",
     untitledQuestion: "未命名問題",
+    wordingConflict: "你輸入時此問題改為詢問另一欄，所以你的措辭沒有儲存。",
     wordingLabel: "問題",
     wordingPlaceholder: "輸入問題",
     welcomePlaceholder: "寫一段歡迎語：這個表單的用途和時間。",
@@ -491,7 +532,10 @@ const translations: Record<
     addHelp: "ヘルプテキストを追加",
     askedTwice:
       "このページの別の質問も {{name}} を尋ねています。フォームが尋ねるのは最初の質問だけです。",
-    choiceInUse: "この選択肢はすでに選ばれているため、残ります。",
+    cantAnswer:
+      "このフォームには今は回答できません。ページ上の質問を読み取れません。",
+    choiceInUse:
+      "この選択肢は回答または保存済みビューのフィルターで使われているため、残ります。",
     choicesFailed: "選択肢を保存できませんでした。",
     columnAskedAlready: "{{name}}（質問済み）",
     columnDeleted:
@@ -511,6 +555,8 @@ const translations: Record<
     kindFixedAnswers:
       "この列にはすでに回答があるため、回答の種類は変わりません。別の種類にするには新しい質問を作成してください。",
     kindFixedOther: "この列の回答の種類はフォームから変更できません。",
+    kindFixedView:
+      "保存済みのビューがこの列で絞り込み、並べ替え、またはグループ化しているため、回答の種類は変わりません。",
     kindLabel: "回答の種類",
     kindMultiSelect: "複数選択",
     kindNumber: "数値",
@@ -547,6 +593,8 @@ const translations: Record<
     unanswerable:
       "フォームはまだこの種類の列を尋ねられないため、この質問はスキップされます。",
     untitledQuestion: "無題の質問",
+    wordingConflict:
+      "入力中にこの質問が別の列を尋ねるように変わったため、文言は保存されませんでした。",
     wordingLabel: "質問",
     wordingPlaceholder: "質問を入力",
     welcomePlaceholder:
@@ -559,7 +607,10 @@ const translations: Record<
     addHelp: "도움말 추가",
     askedTwice:
       "이 페이지의 다른 질문도 {{name}}을(를) 묻습니다. 양식은 첫 번째 질문만 묻습니다.",
-    choiceInUse: "누군가 이미 그 선택지를 골랐으므로 유지됩니다.",
+    cantAnswer:
+      "지금은 이 양식에 답할 수 없습니다. 페이지의 질문 하나를 읽을 수 없습니다.",
+    choiceInUse:
+      "이 선택지는 답변이나 저장된 보기의 필터에서 사용 중이라 유지됩니다.",
     choicesFailed: "선택지를 저장하지 못했습니다.",
     columnAskedAlready: "{{name}}(이미 질문함)",
     columnDeleted:
@@ -579,6 +630,8 @@ const translations: Record<
     kindFixedAnswers:
       "이 열에는 이미 답변이 있어 답변 종류가 유지됩니다. 다른 종류가 필요하면 새 질문을 만드세요.",
     kindFixedOther: "이 열의 답변 종류는 양식에서 바꿀 수 없습니다.",
+    kindFixedView:
+      "저장된 보기가 이 열로 필터링, 정렬 또는 그룹화하고 있어 답변 종류가 유지됩니다.",
     kindLabel: "답변 종류",
     kindMultiSelect: "여러 개 선택",
     kindNumber: "숫자",
@@ -615,6 +668,8 @@ const translations: Record<
     unanswerable:
       "양식은 아직 이런 종류의 열을 물을 수 없어 이 질문은 건너뜁니다.",
     untitledQuestion: "제목 없는 질문",
+    wordingConflict:
+      "입력하는 동안 이 질문이 다른 열을 묻도록 바뀌어 문구가 저장되지 않았습니다.",
     wordingLabel: "질문",
     wordingPlaceholder: "질문 입력",
     welcomePlaceholder: "환영 인사를 쓰세요: 이 양식의 목적과 기간.",
@@ -626,7 +681,10 @@ const translations: Record<
     addHelp: "सहायता टेक्स्ट जोड़ें",
     askedTwice:
       "इस पेज का एक और प्रश्न भी {{name}} पूछता है। फ़ॉर्म केवल पहला प्रश्न पूछता है।",
-    choiceInUse: "किसी ने यह विकल्प पहले ही चुन लिया है, इसलिए यह बना रहेगा।",
+    cantAnswer:
+      "इस फ़ॉर्म का अभी जवाब नहीं दिया जा सकता: इसके पेज पर एक प्रश्न पढ़ा नहीं जा सकता।",
+    choiceInUse:
+      "यह विकल्प किसी जवाब या सहेजे गए व्यू के फ़िल्टर में इस्तेमाल हो रहा है, इसलिए यह बना रहेगा।",
     choicesFailed: "विकल्प सहेजे नहीं जा सके।",
     columnAskedAlready: "{{name}} (पहले से पूछा गया)",
     columnDeleted:
@@ -646,6 +704,8 @@ const translations: Record<
     kindFixedAnswers:
       "इस कॉलम में पहले से उत्तर हैं, इसलिए इसका उत्तर प्रकार नहीं बदलेगा। अलग प्रकार के लिए नया प्रश्न पूछें।",
     kindFixedOther: "इस कॉलम का उत्तर प्रकार फ़ॉर्म से नहीं बदला जा सकता।",
+    kindFixedView:
+      "एक सहेजा गया व्यू इस कॉलम से फ़िल्टर, सॉर्ट या ग्रुप करता है, इसलिए इसके जवाब का प्रकार नहीं बदलेगा।",
     kindLabel: "उत्तर का प्रकार",
     kindMultiSelect: "कई विकल्प",
     kindNumber: "संख्या",
@@ -682,6 +742,8 @@ const translations: Record<
     unanswerable:
       "फ़ॉर्म अभी इस तरह के कॉलम के बारे में नहीं पूछ सकता, इसलिए यह प्रश्न छोड़ दिया गया है।",
     untitledQuestion: "बिना शीर्षक का प्रश्न",
+    wordingConflict:
+      "आपके टाइप करते समय यह प्रश्न किसी दूसरे कॉलम के बारे में पूछने लगा, इसलिए आपका शब्दांकन सहेजा नहीं गया।",
     wordingLabel: "प्रश्न",
     wordingPlaceholder: "प्रश्न लिखें",
     welcomePlaceholder: "स्वागत लिखें: यह फ़ॉर्म किसलिए है, और कब तक।",
@@ -693,7 +755,9 @@ const translations: Record<
     addHelp: "إضافة نص مساعدة",
     askedTwice:
       "سؤال آخر في هذه الصفحة يسأل أيضًا عن {{name}}. يطرح النموذج السؤال الأول فقط.",
-    choiceInUse: "اختار أحدهم هذا الخيار بالفعل، لذا سيبقى.",
+    cantAnswer: "لا يمكن الإجابة عن هذا النموذج الآن: تعذّرت قراءة سؤال في صفحته.",
+    choiceInUse:
+      "يستخدم هذا الخيار إجابةٌ أو عامل تصفية في عرض محفوظ، لذا يبقى.",
     choicesFailed: "تعذّر حفظ الخيارات.",
     columnAskedAlready: "{{name}} (سُئل بالفعل)",
     columnDeleted:
@@ -713,6 +777,8 @@ const translations: Record<
     kindFixedAnswers:
       "يحتوي هذا العمود على إجابات بالفعل، لذا يبقى نوع إجابته. اطرح سؤالًا جديدًا لنوع مختلف.",
     kindFixedOther: "لا يمكن تغيير نوع إجابة هذا العمود من النموذج.",
+    kindFixedView:
+      "يصفّي عرض محفوظ حسب هذا العمود أو يفرز أو يجمّع حسبه، لذا يبقى نوع إجابته كما هو.",
     kindLabel: "نوع الإجابة",
     kindMultiSelect: "عدة خيارات",
     kindNumber: "رقم",
@@ -748,6 +814,8 @@ const translations: Record<
     unanswerable:
       "لا يمكن للنموذج أن يسأل عن هذا النوع من الأعمدة بعد، لذا يُتخطى هذا السؤال.",
     untitledQuestion: "سؤال بلا عنوان",
+    wordingConflict:
+      "أصبح هذا السؤال يطلب عمودًا آخر أثناء كتابتك، لذا لم تُحفظ صياغتك.",
     wordingLabel: "سؤال",
     wordingPlaceholder: "اكتب سؤالًا",
     welcomePlaceholder: "اكتب ترحيبًا: الغرض من هذا النموذج، ومتى.",

@@ -23,6 +23,7 @@ const form: ContentFormPage = {
       primaryBody: false,
     },
   ],
+  fill: null,
 };
 
 describe("the canvas's columns", () => {

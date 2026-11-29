@@ -84,6 +84,7 @@ import {
   IconUserCircle,
   type Icon,
 } from "@tabler/icons-react";
+import { useQueryClient } from "@tanstack/react-query";
 import {
   useCallback,
   useEffect,
@@ -145,9 +146,13 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { useContentActionMutation } from "@/hooks/use-content-action-mutation";
+import {
+  invalidateContentQueries,
+  useContentActionMutation,
+} from "@/hooks/use-content-action-mutation";
 import {
   contentDatabaseConstrainedQueryFilter,
+  contentDatabaseQueryFilter,
   useAddContentDatabaseSourceFieldProperty,
   useAddDatabaseItem,
   useContentDatabases,
@@ -164,7 +169,11 @@ import {
   useSetBuilderEntryStatus,
   useSetDocumentProperty,
 } from "@/hooks/use-document-properties";
-import { optionRemovalErrorMessage } from "@/lib/content-action-errors";
+import { documentPropertiesQueryKey } from "@/hooks/use-documents";
+import {
+  isStalePropertyRead,
+  optionRemovalErrorMessage,
+} from "@/lib/content-action-errors";
 import { cn } from "@/lib/utils";
 
 import { ContentIcon } from "../icons/ContentIcon";
@@ -945,7 +954,10 @@ type PropertyMetadataSnapshot = Pick<
 
 export function createPropertyMetadataUpdateQueue(
   initialMetadata: PropertyMetadataSnapshot,
-  persist: (metadata: PropertyMetadataSnapshot) => Promise<unknown>,
+  persist: (
+    metadata: PropertyMetadataSnapshot,
+    base: PropertyMetadataSnapshot,
+  ) => Promise<unknown>,
 ) {
   let current = initialMetadata;
   let tail: Promise<unknown> = Promise.resolve();
@@ -962,9 +974,10 @@ export function createPropertyMetadataUpdateQueue(
     enqueue(
       update: (metadata: PropertyMetadataSnapshot) => PropertyMetadataSnapshot,
     ) {
+      const base = current;
       current = update(current);
       const snapshot = current;
-      tail = tail.catch(() => undefined).then(() => persist(snapshot));
+      tail = tail.catch(() => undefined).then(() => persist(snapshot, base));
       return tail;
     },
   };
@@ -1773,8 +1786,12 @@ export function PropertyManagementPopover({
   const [optionsDraft, setOptionsDraft] = useState<DocumentPropertyOption[]>(
     property.definition.options.options ?? [],
   );
+  const queryClient = useQueryClient();
   const persistMetadataSnapshotRef = useRef<
-    (metadata: PropertyMetadataSnapshot) => Promise<unknown>
+    (
+      metadata: PropertyMetadataSnapshot,
+      base: PropertyMetadataSnapshot,
+    ) => Promise<unknown>
   >(async () => undefined);
   const metadataUpdateQueueRef = useRef(
     createPropertyMetadataUpdateQueue(
@@ -1786,7 +1803,7 @@ export function PropertyManagementPopover({
         options: property.definition.options,
         icon: property.definition.icon ?? null,
       },
-      (metadata) => persistMetadataSnapshotRef.current(metadata),
+      (metadata, base) => persistMetadataSnapshotRef.current(metadata, base),
     ),
   );
   const propertyNameInputRef = useRef<HTMLInputElement>(null);
@@ -1859,12 +1876,32 @@ export function PropertyManagementPopover({
     }));
   }
 
-  persistMetadataSnapshotRef.current = (metadata) =>
-    configure.mutateAsync({
-      id: property.definition.id,
-      documentId,
-      ...metadata,
-    });
+  persistMetadataSnapshotRef.current = async (metadata, base) => {
+    try {
+      return await configure.mutateAsync({
+        id: property.definition.id,
+        documentId,
+        ...metadata,
+        expectedType: base.type,
+        expectedOptions: (base.options.options ?? []).map(({ id, name }) => ({
+          id,
+          name,
+        })),
+      });
+    } catch (error) {
+      if (isStalePropertyRead(error)) {
+        reportWriteFailure(error, {
+          label: t("editor.properties.propertyChangedElsewhere"),
+        });
+        invalidateContentQueries(queryClient, [
+          contentDatabaseQueryFilter(databaseDocumentId),
+          contentDatabaseConstrainedQueryFilter(databaseDocumentId),
+          documentPropertiesQueryKey(documentId, databaseId),
+        ]);
+      }
+      throw error;
+    }
+  };
 
   const optionDragSensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
@@ -1961,6 +1998,7 @@ export function PropertyManagementPopover({
           options: restore(current.options.options ?? []),
         },
       }));
+      if (isStalePropertyRead(error)) return;
       reportWriteFailure(error, {
         label: optionRemovalErrorMessage(error, {
           inUse: t("editor.properties.optionInUse", { name: removed.name }),

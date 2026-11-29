@@ -12,13 +12,20 @@ export interface FormCanvasColumn extends ContentFormPageColumn {
   status: FormCanvasColumnStatus;
 }
 
+/** A new question's column, made only once the editor takes its block. */
+export interface PreparedFormQuestion {
+  propertyId: string;
+  commit: () => void;
+  cancel: () => void;
+}
+
 export interface FormCanvasEditValue {
   mode: "edit";
   form: ContentFormPage | null;
   loading: boolean;
   canEdit: boolean;
   columns: ReadonlyMap<string, FormCanvasColumn>;
-  addQuestion: (kind: FormQuestionKind) => string;
+  prepareQuestion: (kind: FormQuestionKind) => PreparedFormQuestion;
   retryColumn: (propertyId: string) => void;
   renameQuestion: (propertyId: string, wording: string) => void;
   changeKind: (propertyId: string, kind: FormQuestionKind) => Promise<boolean>;
@@ -28,16 +35,19 @@ export interface FormCanvasEditValue {
   ) => Promise<boolean>;
 }
 
+export interface FormCanvasFillQuestion {
+  key: string;
+  required: boolean;
+}
+
 export interface FormCanvasFillValue {
   mode: "fill";
   columns: ReadonlyMap<string, FormCanvasColumn>;
+  /** The engine's questions by the block that asks each; other blocks ask nothing. */
+  questions: ReadonlyMap<string, FormCanvasFillQuestion>;
   answers: Readonly<Record<string, DocumentPropertyValue>>;
   errors: Readonly<Record<string, string>>;
   setAnswer: (propertyId: string, value: DocumentPropertyValue) => void;
-  registerQuestion: (
-    blockId: string,
-    question: { propertyId: string; required: boolean },
-  ) => () => void;
 }
 
 export type FormCanvasValue = FormCanvasEditValue | FormCanvasFillValue;

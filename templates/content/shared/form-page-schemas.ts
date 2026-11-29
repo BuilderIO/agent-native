@@ -29,6 +29,21 @@ export const contentFormPageColumnSchema = z.object({
 });
 export type ContentFormPageColumn = z.infer<typeof contentFormPageColumnSchema>;
 
+export const contentFormPageFillSchema = z.discriminatedUnion("status", [
+  z.object({
+    status: z.literal("ready"),
+    questions: z.array(
+      z.object({
+        key: z.string(),
+        blockId: z.string().nullable(),
+        required: z.boolean(),
+      }),
+    ),
+  }),
+  z.object({ status: z.literal("unavailable") }),
+]);
+export type ContentFormPageFill = z.infer<typeof contentFormPageFillSchema>;
+
 export const contentFormPageSchema = z.object({
   databaseId: z.string(),
   viewId: z.string(),
@@ -38,6 +53,11 @@ export const contentFormPageSchema = z.object({
   pageAvailable: z.boolean(),
   canEdit: z.boolean(),
   columns: z.array(contentFormPageColumnSchema),
+  fill: contentFormPageFillSchema
+    .nullable()
+    .describe(
+      "The questions the form asks, in order, once per column, as answering it resolves them; null while the form has no live page",
+    ),
 });
 export type ContentFormPage = z.infer<typeof contentFormPageSchema>;
 

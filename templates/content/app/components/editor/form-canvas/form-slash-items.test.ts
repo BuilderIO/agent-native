@@ -6,6 +6,7 @@ import { formQuestionFocusRequests } from "./form-canvas-context";
 import {
   buildFormSlashItems,
   formPageAskedPropertyIds,
+  formPageFirstQuestionBlocks,
   type FormSlashEditor,
 } from "./form-slash-items";
 
@@ -26,19 +27,29 @@ function column(
   };
 }
 
-function recordingEditor() {
+function recordingEditor(accepts = true) {
   const inserted: unknown[] = [];
   const editor: FormSlashEditor = {
     chain: () => ({
       focus: () => ({
         insertContent: (content: unknown) => {
           inserted.push(content);
-          return { run: () => true };
+          return { run: () => accepts };
         },
       }),
     }),
   };
   return { editor, inserted };
+}
+
+function preparing(propertyId: string) {
+  const commit = vi.fn();
+  const cancel = vi.fn();
+  return {
+    prepareQuestion: vi.fn(() => ({ propertyId, commit, cancel })),
+    commit,
+    cancel,
+  };
 }
 
 describe("the form page's slash items", () => {
@@ -74,7 +85,7 @@ describe("the form page's slash items", () => {
       kindLabel: (kind) => `kind:${kind}`,
       questionLabel: "Question",
       searchWords: "question form",
-      addQuestion: () => "new",
+      prepareQuestion: preparing("new").prepareQuestion,
     });
 
     expect(
@@ -100,24 +111,43 @@ describe("the form page's slash items", () => {
   });
 
   it("adds a new question's column and asks for it with the block it inserts", () => {
-    const addQuestion = vi.fn(() => "fqNewColumn");
+    const question = preparing("fqNewColumn");
     const text = buildFormSlashItems({
       columns,
       asked: new Set(),
       kindLabel: (kind) => kind,
       questionLabel: "Question",
       searchWords: "question",
-      addQuestion,
+      prepareQuestion: question.prepareQuestion,
     }).find((item) => item.group === "questions");
     const { editor, inserted } = recordingEditor();
     text?.action(editor);
 
-    expect(addQuestion).toHaveBeenCalledWith("text");
+    expect(question.prepareQuestion).toHaveBeenCalledWith("text");
     expect(inserted).toHaveLength(1);
     expect(JSON.stringify(inserted[0])).toContain(
       'propertyId=\\"fqNewColumn\\"',
     );
+    expect(question.commit).toHaveBeenCalledTimes(1);
+    expect(question.cancel).not.toHaveBeenCalled();
     expect(formQuestionFocusRequests.has("fqNewColumn")).toBe(true);
+  });
+
+  it("makes no column when the editor refuses the question's block", () => {
+    const question = preparing("fqRefused");
+    const text = buildFormSlashItems({
+      columns,
+      asked: new Set(),
+      kindLabel: (kind) => kind,
+      questionLabel: "Question",
+      searchWords: "question",
+      prepareQuestion: question.prepareQuestion,
+    }).find((item) => item.group === "questions");
+    text?.action(recordingEditor(false).editor);
+
+    expect(question.commit).not.toHaveBeenCalled();
+    expect(question.cancel).toHaveBeenCalledTimes(1);
+    expect(formQuestionFocusRequests.has("fqRefused")).toBe(false);
   });
 
   it("reads which columns the live page already asks for", () => {
@@ -146,5 +176,31 @@ describe("the form page's slash items", () => {
         descendants: (visit) => nodes.forEach((node) => visit(node)),
       }),
     ]).toEqual(["email"]);
+  });
+});
+
+describe("which question a form asks a column at", () => {
+  it("is the first block asking for it", () => {
+    const block = (blockId: string, propertyId: string) => ({
+      type: { name: "registryBlock" },
+      attrs: {
+        blockType: "form-question",
+        blockId,
+        __raw: formQuestionBlockRaw(blockId, { propertyId, required: false }),
+      },
+    });
+    const nodes = [
+      block("q1", "email"),
+      block("q2", "arm"),
+      block("q3", "email"),
+    ];
+    expect([
+      ...formPageFirstQuestionBlocks({
+        descendants: (visit) => nodes.forEach((node) => visit(node)),
+      }),
+    ]).toEqual([
+      ["email", "q1"],
+      ["arm", "q2"],
+    ]);
   });
 });

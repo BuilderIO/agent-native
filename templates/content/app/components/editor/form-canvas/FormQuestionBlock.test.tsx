@@ -26,7 +26,11 @@ import {
   type FormCanvasFillValue,
   type FormCanvasValue,
 } from "./form-canvas-context";
-import { FormQuestionEdit, FormQuestionRead } from "./FormQuestionBlock";
+import {
+  FormQuestionEdit,
+  FormQuestionRead,
+  wordingDraftCommit,
+} from "./FormQuestionBlock";
 
 const ctx = { dialect: "nfm" } as BlockRenderContext;
 
@@ -66,7 +70,11 @@ function editValue(overrides: Partial<FormCanvasEditValue> = {}) {
     loading: false,
     canEdit: true,
     columns,
-    addQuestion: vi.fn(() => "minted"),
+    prepareQuestion: vi.fn(() => ({
+      propertyId: "minted",
+      commit: vi.fn(),
+      cancel: vi.fn(),
+    })),
     retryColumn: vi.fn(),
     renameQuestion: vi.fn(),
     changeKind: vi.fn(async () => true),
@@ -190,32 +198,104 @@ describe("a form question block", () => {
     ).not.toBeNull();
   });
 
-  it("asks someone answering for its column and registers what it asks", () => {
-    const unregister = vi.fn();
-    const registerQuestion = vi.fn(() => unregister);
+  it("asks someone answering for the column the form asks at this block", () => {
     const fill: FormCanvasFillValue = {
       mode: "fill",
       columns,
+      questions: new Map([
+        ["form-question-1", { key: "email", required: true }],
+      ]),
       answers: {},
       errors: { email: "required" },
       setAnswer: vi.fn(),
-      registerQuestion,
     };
     render(fill, {
       propertyId: "email",
       required: true,
       placeholder: "you@example.com",
     });
-    expect(registerQuestion).toHaveBeenCalledWith("form-question-1", {
-      propertyId: "email",
-      required: true,
-    });
     const input =
       container.querySelector<HTMLInputElement>("#form-answer-email");
     expect(input?.placeholder).toBe("you@example.com");
     expect(container.textContent).toContain("database.formRequiredError");
+  });
 
-    render(fill, { propertyId: "scan", required: false });
+  it("asks nothing at a second copy of a question the form already asks", () => {
+    render(
+      {
+        mode: "fill",
+        columns,
+        questions: new Map([
+          ["form-question-0", { key: "email", required: false }],
+        ]),
+        answers: {},
+        errors: {},
+        setAnswer: vi.fn(),
+      },
+      { propertyId: "email", required: true },
+    );
     expect(container.textContent).toBe("");
+  });
+
+  it("gives a required files question an answer box, as answering it requires", () => {
+    render(
+      {
+        mode: "fill",
+        columns,
+        questions: new Map([
+          ["form-question-1", { key: "scan", required: true }],
+        ]),
+        answers: {},
+        errors: {},
+        setAnswer: vi.fn(),
+      },
+      { propertyId: "scan", required: true },
+    );
+    expect(container.querySelector("#form-answer-scan")).not.toBeNull();
+    expect(container.textContent).toContain("Consent scan");
+  });
+
+  it("saves wording only when someone typed, for the column they typed for", () => {
+    expect(wordingDraftCommit(null, "email", "Old wording")).toBeNull();
+    expect(wordingDraftCommit("email", "email", "New")).toEqual({
+      commit: "New",
+    });
+    expect(wordingDraftCommit("email", "new", "New")).toBe("conflict");
+  });
+
+  it("keeps a collaborator's rename when a focused question loses focus untouched", () => {
+    const value = editValue();
+    render(value, { propertyId: "email", required: false }, { edit: true });
+    const wording = container.querySelector<HTMLTextAreaElement>(
+      'textarea[aria-label="formCanvas.wordingLabel"]',
+    );
+    act(() => wording?.focus());
+    act(() => wording?.blur());
+    expect(value.renameQuestion).not.toHaveBeenCalled();
+  });
+
+  it("drops a draft typed before the question started asking another column", () => {
+    const value = editValue();
+    render(value, { propertyId: "email", required: false }, { edit: true });
+    const wording = container.querySelector<HTMLTextAreaElement>(
+      'textarea[aria-label="formCanvas.wordingLabel"]',
+    );
+    act(() => {
+      wording?.focus();
+      Object.getOwnPropertyDescriptor(
+        HTMLTextAreaElement.prototype,
+        "value",
+      )?.set?.call(wording, "Where can we reach you?");
+      wording?.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    render(value, { propertyId: "new", required: false }, { edit: true });
+    act(() => {
+      container
+        .querySelector<HTMLTextAreaElement>(
+          'textarea[aria-label="formCanvas.wordingLabel"]',
+        )
+        ?.blur();
+    });
+    expect(value.renameQuestion).not.toHaveBeenCalled();
   });
 });

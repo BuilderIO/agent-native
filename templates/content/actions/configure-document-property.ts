@@ -17,6 +17,7 @@ import {
 } from "../server/lib/private-icon-references.js";
 import {
   CREATABLE_DOCUMENT_PROPERTY_TYPES,
+  DOCUMENT_PROPERTY_TYPES,
   DOCUMENT_PROPERTY_VISIBILITIES,
   isBlocksPropertyType,
   isComputedPropertyType,
@@ -64,14 +65,18 @@ import {
 
 type PropertyCollection = typeof schema.contentDatabases.$inferSelect;
 
-function optionListKey(options: DocumentPropertyOption[] | undefined) {
+function optionListKey(
+  options:
+    | ReadonlyArray<Pick<DocumentPropertyOption, "id" | "name">>
+    | undefined,
+) {
   return (options ?? [])
     .map((option) => `${option.id}\0${option.name}`)
     .sort()
     .join("\n");
 }
 
-async function propertySavesValueEditsToSource(
+export async function propertySavesValueEditsToSource(
   tx: ReturnType<typeof getDb>,
   propertyId: string,
 ) {
@@ -160,6 +165,18 @@ const legacyConfigureDocumentPropertySchema = z
       ),
     icon: iconValueSchema.nullable().optional(),
     type: z.enum(CREATABLE_DOCUMENT_PROPERTY_TYPES).describe("Property type"),
+    expectedType: z
+      .enum(DOCUMENT_PROPERTY_TYPES)
+      .optional()
+      .describe(
+        "The type this caller last read; an update is refused with PROPERTY_CHANGED when the property's type differs",
+      ),
+    expectedOptions: z
+      .array(z.object({ id: z.string(), name: z.string() }).strict())
+      .optional()
+      .describe(
+        "The options this caller last read; an update is refused with PROPERTY_CHANGED when they differ",
+      ),
     naturalKey: z
       .boolean()
       .optional()
@@ -391,6 +408,27 @@ export default defineAction({
         const lockedOptions = parsePropertyOptions(
           lockedDefinition.optionsJson,
         );
+        // A caller holding an old read would otherwise put back the type or
+        // options it read, and a type change deletes every value in the column.
+        if (
+          (args.expectedType !== undefined &&
+            lockedDefinition.type !== args.expectedType) ||
+          (args.expectedOptions !== undefined &&
+            optionListKey(lockedOptions.options) !==
+              optionListKey(args.expectedOptions))
+        ) {
+          throw new ActionContractError(
+            `"${lockedDefinition.name}" changed since it was read. Read it again, then make the change.`,
+            {
+              errorCode: "PROPERTY_CHANGED",
+              statusCode: 409,
+              details: {
+                propertyId: lockedDefinition.id,
+                type: lockedDefinition.type,
+              },
+            },
+          );
+        }
         const lockedRelationTarget =
           lockedDefinition.type === "relation"
             ? (lockedOptions.relation?.databaseId ?? null)

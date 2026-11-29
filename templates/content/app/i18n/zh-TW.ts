@@ -950,6 +950,8 @@ const overrides = {
       noMatchingOptions: "沒有匹配的選項",
       noMatchingPropertyTypes: "沒有匹配的屬性型別",
       typeChangeUnavailable: "為保護現有值，無法變更屬性類型。",
+      propertyChangedElsewhere:
+        "此屬性已在其他地方變更，所以你的變更沒有儲存。現在顯示的是它的最新設定。",
       notMappedToBuilder: "未對應到生成器。",
       onlyBlocksPropertyWarning:
         "這是此物件型別中存在的唯一塊屬性。這將刪除該型別的所有物件的主要內容（主體）。",

@@ -1473,7 +1473,7 @@ export function SlashCommandMenu({
             kindLabel: (kind) => formQuestionKindLabel(t, kind),
             questionLabel: t("formCanvas.slashQuestionDescription"),
             searchWords: t("formCanvas.slashSearch"),
-            addQuestion: formPage.addQuestion,
+            prepareQuestion: formPage.prepareQuestion,
           })
         : [],
     [directoryWidgetEditing, editor, formPage, isOpen, isTurnInto, t],
