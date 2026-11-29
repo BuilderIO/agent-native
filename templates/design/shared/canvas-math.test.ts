@@ -293,6 +293,18 @@ describe("canvas snap and resize math", () => {
         { resizeFromCenter: true },
       ),
     ).toEqual({ x: 60, y: 100, width: 400, height: 160 });
+
+    // Dragging an aspect-locked corner past both minimums must keep the
+    // minimum height, not shrink to width / ratio (120x90 before the fix).
+    expect(
+      resizeFrameFromDelta(
+        { x: 0, y: 0, width: 400, height: 300 },
+        "se",
+        -390,
+        -390,
+        { preserveAspectRatio: true },
+      ),
+    ).toMatchObject({ width: 160, height: 120 });
   });
 
   it("snaps a move against a rotated sibling's rotated (world-space) AABB", () => {
