@@ -40,6 +40,7 @@ import {
 } from "../code-layer-state";
 import type { RuntimeLayerSnapshot } from "../command-types";
 import { isRadixOverlayOpen } from "../dom-guards";
+import { ContentUndoManager } from "../content-undo-manager";
 import { LOCAL_EDIT_ORIGIN } from "../editor-session";
 import {
   isStandaloneHttpUrl,
@@ -332,7 +333,7 @@ export function useEditorLiveEditsAndPresence({
       return;
     }
     const ytext = ydoc.getText("content");
-    const um = new Y.UndoManager(ytext, {
+    const um = new ContentUndoManager(ytext, {
       trackedOrigins: new Set([LOCAL_EDIT_ORIGIN]),
       captureTimeout: 800,
     });
