@@ -24,3 +24,7 @@ The dominator algorithm was checked against brute-force node deletion on four cy
 - [Control and longer-session profiling jobs](https://github.com/BuilderIO/agent-native/actions/runs/46219945480)
 - [Matched four-round candidate](https://github.com/BuilderIO/agent-native/actions/runs/46221478002)
 - [Product fix and cache regression](https://github.com/BuilderIO/agent-native/pull/10085)
+
+## Twelve-round active-editor allocation sample
+
+The [twelve-round string capture](https://github.com/BuilderIO/agent-native/actions/runs/46217149144) finished the editing loop and wrote its allocation profile and script mapping. The heap snapshot did not finish within the 150-minute step limit. Its metadata could not be decoded. The available [allocation comparison](./active-allocation-comparison.json) covers 322.90 MB sampled at four rounds and 653.00 MB at twelve. Stacks containing a code-layer frame totaled 90.39 MB and 259.71 MB respectively among the top 100 stacks. Stacks containing the shared action fetch totaled 31.04 MB and 108.18 MB. These two comparisons describe allocation origin, not ownership. The JSON also gives a disjoint breakdown by the first recognized family within each top stack.

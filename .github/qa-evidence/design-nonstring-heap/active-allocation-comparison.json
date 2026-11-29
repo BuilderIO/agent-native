@@ -1,0 +1,42 @@
+{
+  "fourRounds": {
+    "sampledBytes": 322903752,
+    "topStackCount": 100,
+    "topStackBytes": 311565788,
+    "disjointFirstRecognizedFamilyWithinTopStacks": {
+      "native-public-worker-preview": 57549148,
+      "native-preview-surface": 98562528,
+      "action-fetch": 31039504,
+      "projection-and-parse": 90385084,
+      "other-known-or-runtime": 32235076,
+      "editor-layer-models": 1794448
+    },
+    "nonAdditivePresenceWithinTopStacks": {
+      "projection-and-parse": 90385084,
+      "action-fetch": 31039504,
+      "native-preview-surface": 156111676,
+      "native-public-worker-preview": 57549148,
+      "editor-layer-models": 7826616
+    }
+  },
+  "twelveRounds": {
+    "sampledBytes": 652997336,
+    "topStackCount": 100,
+    "topStackBytes": 623325568,
+    "disjointFirstRecognizedFamilyWithinTopStacks": {
+      "action-fetch": 108179884,
+      "native-public-worker-preview": 61352864,
+      "native-preview-surface": 107195172,
+      "projection-and-parse": 259714664,
+      "other-known-or-runtime": 79454684,
+      "editor-layer-models": 7428300
+    },
+    "nonAdditivePresenceWithinTopStacks": {
+      "projection-and-parse": 259714664,
+      "action-fetch": 108179884,
+      "native-preview-surface": 168548036,
+      "native-public-worker-preview": 61352864,
+      "editor-layer-models": 32167284
+    }
+  }
+}
