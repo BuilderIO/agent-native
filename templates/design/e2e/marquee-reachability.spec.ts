@@ -54,6 +54,27 @@ async function sortedSelection(app: App) {
 }
 
 test.describe("marquee reachability", () => {
+  test("a marquee starting just inside an unselected screen edge reaches the layers at 25% zoom", async ({
+    app,
+  }) => {
+    const { id, before } = await openFixture(app);
+    const zoom = app.page.getByRole("button", { name: /^\d+%$/ }).first();
+    await zoom.click();
+    const input = app.page.getByRole("textbox", { name: "Zoom percentage" });
+    await input.fill("25%");
+    await input.press("Enter");
+    await expect
+      .poll(async () => (await app.pagePoint(0, 0)).scale)
+      .toBeCloseTo(0.25, 2);
+
+    // Sixteen design pixels put the pointer four CSS pixels below the north edge.
+    await sweep(app, { x: 64, y: 16 }, { x: 300, y: 220 }, { deep: true });
+
+    await expect.poll(() => sortedSelection(app)).toEqual(["Box A", "Box B"]);
+    await app.settled();
+    expectOnlyChanged(before, await app.savedNodes(id), []);
+  });
+
   test("a Cmd-marquee from empty screen space selects exactly the boxes it crosses", async ({
     app,
   }) => {
