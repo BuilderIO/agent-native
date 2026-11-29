@@ -2205,6 +2205,12 @@ function fingerprintElements(html: string, elements: ParsedElement[]): void {
   for (let index = elements.length - 1; index >= 0; index--) {
     const element = parsedElementAt(elements, index);
     if (element.sourceFingerprint) continue;
+    if (element.childIndexes.length === 0) {
+      element.sourceFingerprint = hashStable(
+        html.slice(element.start, element.end),
+      );
+      continue;
+    }
     const parts: string[] = [];
     let start = element.start;
     for (const childIndex of element.childIndexes) {
