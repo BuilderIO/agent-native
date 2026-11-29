@@ -14830,6 +14830,10 @@ interface ScreenProps {
 function useNativePreviewSurfaceRef(
   prepared: NativePreviewSurfaceDocument | null,
 ) {
+  const connection =
+    prepared?.publicWorker || prepared?.publicAsset?.urls.length
+      ? prepared
+      : (prepared?.profile ?? null);
   const frameRef = useRef<HTMLIFrameElement | null>(null);
   const cleanupRef = useRef<(() => void) | null>(null);
   return useCallback(
@@ -14837,11 +14841,11 @@ function useNativePreviewSurfaceRef(
       if (frameRef.current === next) return;
       cleanupRef.current?.();
       cleanupRef.current = next
-        ? connectNativePreviewSurface(next, prepared)
+        ? connectNativePreviewSurface(next, connection)
         : null;
       frameRef.current = next;
     },
-    [prepared],
+    [connection],
   );
 }
 
