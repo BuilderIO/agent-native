@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   e2e:
-    name: Active cache release - ${{ matrix.profile }}
+    name: Class reuse - ${{ matrix.profile }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -23,7 +23,7 @@ jobs:
       fail-fast: false
       matrix:
         shard: [runtime-budget]
-        profile: [control, release]
+        profile: [candidate]
     services:
       postgres:
         image: ghcr.io/builderio/agent-native-ci-postgres-fallback:17-alpine
@@ -49,6 +49,9 @@ jobs:
       # which is running and therefore never pruned.
       - name: Apply parent selector reuse
         run: git apply .github/qa-evidence/design-projection-classes/candidate.patch .github/qa-evidence/design-parent-selector/candidate.patch
+
+      - name: Apply repeated class data reuse
+        run: git apply .github/qa-evidence/design-class-records/candidate.patch
 
       - name: Free disk for the design build and browser
         run: |
