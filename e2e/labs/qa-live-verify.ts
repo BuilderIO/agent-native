@@ -10,6 +10,7 @@ import {
 } from "./qa-build-evidence.ts";
 import { readCalendarSettingsFocus } from "./qa-calendar-focus.ts";
 import { LABS_QA_ORIGIN, labsQaEmailLink } from "./qa-email-link.ts";
+import { runQaHistoryNavigation } from "./qa-history-navigation.ts";
 import {
   assertReadOnlyQaTarget,
   allowsReadOnlyQaRequest,
@@ -22,6 +23,7 @@ type Step =
   | { click: string }
   | { press: string }
   | { reload: true }
+  | { history: "back" | "forward" }
   | { freshSignIn: true }
   | { ifVisible: string; then: Step[] }
   | { expectUrl: string }
@@ -405,6 +407,7 @@ async function runStep(page: Page, step: Step): Promise<void> {
   } else if ("click" in s)
     await page.locator(s.click).first().click({ timeout: 20_000 });
   else if ("press" in s) await page.keyboard.press(s.press);
+  else if ("history" in s) await runQaHistoryNavigation(page, s.history);
   else if ("freshSignIn" in s) {
     if (!repeatSignIn) throw new Error("QA sign-in is unavailable");
     await page.context().clearCookies();
@@ -623,6 +626,11 @@ async function main() {
         : (browser.contexts()[0] ?? (await browser.newContext()));
     const page = context.pages()[0] ?? (await context.newPage());
     activePage = page;
+    const pageErrors: string[] = [];
+    receipt.pageErrors = pageErrors;
+    page.on("pageerror", (error) => {
+      if (pageErrors.length < 50) pageErrors.push(error.message);
+    });
     await page.setViewportSize({ width: 1280, height: 800 });
     let signingIn = true;
     if (readOnlyMode) {
