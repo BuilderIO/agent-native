@@ -55,6 +55,25 @@ type ManagedCalendarClient = {
   accessToken: string;
 };
 
+type GoogleReadError = {
+  email: string;
+  error: string;
+  code?: "rate_limited" | "auth_failed";
+};
+
+function googleReadErrorCode(error: unknown): GoogleReadError["code"] {
+  if (!error || typeof error !== "object") return undefined;
+  const { status, reason } = error as { status?: unknown; reason?: unknown };
+  if (
+    status === 429 ||
+    (status === 403 &&
+      (reason === "rateLimitExceeded" || reason === "userRateLimitExceeded"))
+  )
+    return "rate_limited";
+  if (status === 401) return "auth_failed";
+  return undefined;
+}
+
 async function resolveManagedCalendarClient(): Promise<ManagedCalendarClient | null> {
   if (!getCredentialContext()) return null;
   const connection = await resolveWorkspaceConnectionForApp({
@@ -1186,11 +1205,11 @@ export async function resolveGoogleCalendarSource(
 
 export async function listGoogleCalendars(forEmail?: string): Promise<{
   calendars: GoogleCalendarSource[];
-  errors: Array<{ email: string; error: string }>;
+  errors: GoogleReadError[];
 }> {
   const { clients, errors: refreshErrors } =
     await getClientsForAccountsWithErrors(forEmail);
-  const errors = [...refreshErrors];
+  const errors: GoogleReadError[] = [...refreshErrors];
   const results = await mapWithConcurrency(clients, async (client) => {
     try {
       const items: any[] = [];
@@ -1235,6 +1254,7 @@ export async function listGoogleCalendars(forEmail?: string): Promise<{
       errors.push({
         email: client.email,
         error: error?.message || "Unable to list Google calendars",
+        code: googleReadErrorCode(error),
       });
       return [];
     }
@@ -1400,11 +1420,11 @@ export async function listEvents(
   } = {},
 ): Promise<{
   events: CalendarEvent[];
-  errors: Array<{ email: string; error: string }>;
+  errors: GoogleReadError[];
 }> {
   const { clients, errors: refreshErrors } =
     await getClientsForAccountsWithErrors(forEmail, options.accountEmails);
-  const errors: Array<{ email: string; error: string }> = [...refreshErrors];
+  const errors: GoogleReadError[] = [...refreshErrors];
   if (clients.length === 0) return { events: [], errors };
   const hasMultipleOwnedAccounts =
     clients.length > 1 || (await getOwnedAccountEmails(forEmail)).length > 1;
@@ -1441,6 +1461,7 @@ export async function listEvents(
       (sourceKey) => !discoveredByKey.has(sourceKey),
     );
     if (invalid.length > 0) {
+      if (discovered.errors.length > 0) return { events: [], errors };
       throw new Error(
         `Google Calendar source is not connected or no longer available: ${invalid.join(", ")}`,
       );
@@ -1526,6 +1547,7 @@ export async function listEvents(
               error: source
                 ? `Unable to read Google Calendar source ${source.name} (${source.calendarId}): ${error?.message || "Unknown provider error"}`
                 : error?.message || "Unable to load Google Calendar events",
+              code: googleReadErrorCode(error),
             });
           }
         }

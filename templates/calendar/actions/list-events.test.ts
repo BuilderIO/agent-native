@@ -1024,6 +1024,26 @@ describe("list-events inventory contract", () => {
     ).rejects.toThrow("Refresh token revoked");
   });
 
+  it("reports a Google quota refusal as a retryable rate limit", async () => {
+    listGoogleEventsMock.mockResolvedValue({
+      events: [],
+      errors: [
+        {
+          email: "user@example.test",
+          error: "Quota exceeded",
+          code: "rate_limited",
+        },
+      ],
+    });
+
+    await expect(
+      listEventsAction.run({ from: "2026-06-17", to: "2026-06-18" }),
+    ).rejects.toMatchObject({
+      errorCode: "calendar_rate_limited",
+      statusCode: 429,
+    });
+  });
+
   it("fails when one account errors and another account read succeeds with no events", async () => {
     getOwnedAccountEmailsMock.mockResolvedValue([
       "quiet@example.com",

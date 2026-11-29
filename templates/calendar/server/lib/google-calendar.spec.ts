@@ -773,6 +773,28 @@ describe("calendar event listing", () => {
     },
   );
 
+  it("retains the quota classification from a calendar read", async () => {
+    listOAuthAccountsByOwnerMock.mockResolvedValue([
+      {
+        accountId: "user@example.test",
+        tokens: { access_token: "fixture", expiry_date: Date.now() + 600_000 },
+      },
+    ]);
+    calendarListEventsMock.mockRejectedValue(
+      Object.assign(new Error("quota exceeded"), {
+        status: 403,
+        reason: "userRateLimitExceeded",
+      }),
+    );
+
+    const result = await listEvents(
+      "2026-07-06T00:00:00Z",
+      "2026-07-13T00:00:00Z",
+      "owner@example.test",
+    );
+    expect(result.errors).toMatchObject([{ code: "rate_limited" }]);
+  });
+
   it("keeps a canonical source event when its strongest account path fails", async () => {
     listOAuthAccountsByOwnerMock.mockResolvedValue([
       {

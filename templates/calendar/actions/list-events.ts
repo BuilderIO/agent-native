@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, fail } from "@agent-native/core/action";
 import {
   getRequestTimezone,
   getRequestUserEmail,
@@ -116,7 +116,11 @@ type CalendarInventorySource = "google" | "bookings" | "ics" | "overlays";
 interface CalendarEventsResult {
   events: CalendarEvent[];
   errors: Array<{ email: string; error: string }>;
-  primaryErrors: Array<{ email: string; error: string }>;
+  primaryErrors: Array<{
+    email: string;
+    error: string;
+    code?: "rate_limited" | "auth_failed";
+  }>;
   primaryEventCount: number;
   googleConnected: boolean;
   range: CalendarEventRange;
@@ -1129,6 +1133,12 @@ export default defineAction({
       };
     }
 
+    if (result.primaryErrors.some((error) => error.code === "rate_limited")) {
+      fail("Google Calendar is rate limited", {
+        errorCode: "calendar_rate_limited",
+        statusCode: 429,
+      });
+    }
     if (result.primaryEventCount === 0 && result.primaryErrors.length > 0) {
       throw new Error(
         result.primaryErrors.map((e) => `${e.email}: ${e.error}`).join("; "),

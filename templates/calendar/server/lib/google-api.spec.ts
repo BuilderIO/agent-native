@@ -60,4 +60,25 @@ describe("googleFetch", () => {
     expect(signals).toHaveLength(3);
     expect(signals.every((signal) => signal.aborted)).toBe(true);
   });
+
+  it.each([429, 403])(
+    "preserves Google rate-limit classification for status %s",
+    async (status) => {
+      fetchMock.mockResolvedValue(
+        Response.json(
+          {
+            error: {
+              message: "Quota exceeded",
+              errors: [{ reason: "rateLimitExceeded" }],
+            },
+          },
+          { status },
+        ),
+      );
+
+      await expect(
+        calendarListEvents("fixture-token", "primary", {}),
+      ).rejects.toMatchObject({ status, reason: "rateLimitExceeded" });
+    },
+  );
 });
