@@ -39,9 +39,6 @@ function countOccurrences(haystack: string, needle: string): number {
   return count;
 }
 
-// Lookahead keeps overlapping matches visible ("aa" in "aaa" is two places);
-// the lookbehind stops offsets inside one leading whitespace run from counting
-// as separate matches.
 export function findWhitespaceFlexibleMatches(
   content: string,
   search: string,
@@ -51,9 +48,7 @@ export function findWhitespaceFlexibleMatches(
   const re = new RegExp(`${boundary}(?=(${pattern}))`, "g");
   const matches: { start: number; end: number }[] = [];
   for (const match of content.matchAll(re)) {
-    const matched = match[1];
-    if (matched === undefined) continue;
-    matches.push({ start: match.index, end: match.index + matched.length });
+    matches.push({ start: match.index, end: match.index + match[1].length });
   }
   return matches;
 }
@@ -86,8 +81,8 @@ export function applyOneEdit(
       "ambiguous",
     );
   }
-  const only = matches[0];
-  if (only) {
+  if (matches.length === 1) {
+    const only = matches[0];
     return `${content.slice(0, only.start)}${replace}${content.slice(only.end)}`;
   }
 
