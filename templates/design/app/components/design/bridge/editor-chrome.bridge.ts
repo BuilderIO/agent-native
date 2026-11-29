@@ -30101,7 +30101,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       if (!programmaticTextEdit || (target.textContent || "").trim()) {
         return false;
       }
-      // Window capture and the target both receive the same blur.
       if (emptyProgrammaticRefocusScheduled) return true;
       emptyProgrammaticRefocusScheduled = true;
       window.setTimeout(function () {
