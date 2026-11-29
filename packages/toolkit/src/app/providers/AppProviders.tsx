@@ -688,7 +688,8 @@ function ProvidersInner({
   settingsShortcut: boolean;
   children: React.ReactNode;
 }) {
-  // The toaster shares the app's locale but must remain outside session gates.
+  // Everything that translates must render inside the i18n provider; the
+  // toaster shares the app's locale but must remain outside session gates.
   const appContent = (
     <>
       {children}
@@ -697,6 +698,10 @@ function ProvidersInner({
       ) : null}
       <WriteFailureToaster />
       {toaster}
+      <RuntimeConfigNotice />
+      {showEnvironmentBadge ? (
+        <EnvironmentBadge showProduction={showProductionEnvironmentBadge} />
+      ) : null}
     </>
   );
   const localizedChildren =
@@ -726,11 +731,7 @@ function ProvidersInner({
       {ownsDocument ? (
         <DocumentTitleGuard fallbackTitle={documentTitleFallback} />
       ) : null}
-      <RuntimeConfigNotice />
       <RoutedAppEnhancements settingsShortcut={settingsShortcut} />
-      {showEnvironmentBadge ? (
-        <EnvironmentBadge showProduction={showProductionEnvironmentBadge} />
-      ) : null}
     </TooltipProvider>
   );
 

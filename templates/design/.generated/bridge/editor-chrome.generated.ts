@@ -23321,7 +23321,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       modifierListenerWindows.set(window, {
         cleanup: cleanupParentModifierListeners
       });
-      window.addEventListener("unload", cleanupParentModifierListeners, {
+      window.addEventListener("pagehide", cleanupParentModifierListeners, {
         once: true
       });
     } catch (_err) {

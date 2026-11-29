@@ -172,6 +172,7 @@ export function useEditorExportAndHandoff({
     applySelectionChange,
     setPinMode,
     design,
+    designDataReady,
     canEditDesign,
     exportHtmlMutation,
     exportZipMutation,
@@ -1218,7 +1219,8 @@ export function useEditorExportAndHandoff({
   useNativeLocalExportRequests({
     designId: id,
     isSignedIn,
-    enabled: Boolean(id && isSignedIn),
+    // A missing or private design answers every registration with a 403.
+    enabled: Boolean(id && isSignedIn && designDataReady),
     onExport: handleNativeLocalPng,
     onError: (error) => {
       console.error("Native export request watcher failed:", error);

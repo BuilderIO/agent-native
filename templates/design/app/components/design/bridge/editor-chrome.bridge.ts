@@ -29481,7 +29481,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     modifierListenerWindows.set(window, {
       cleanup: cleanupParentModifierListeners,
     });
-    window.addEventListener("unload", cleanupParentModifierListeners, {
+    // Chrome's permissions policy blocks "unload" in previews and logs a
+    // violation; "pagehide" also fires when the preview document is torn down.
+    window.addEventListener("pagehide", cleanupParentModifierListeners, {
       once: true,
     });
   } catch (_err) {
