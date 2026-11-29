@@ -14714,7 +14714,7 @@ function screenRootRequiresTransparentHost(
 ): boolean {
   if (!styles) return false;
   const background = parseCssColorExtended(styles.backgroundColor ?? "");
-  if (background && background.a < 1) return true;
+  if (background && background.a > 0 && background.a < 1) return true;
   const opacity = Number.parseFloat(styles.opacity ?? "1");
   if (Number.isFinite(opacity) && opacity < 1) return true;
   return [
