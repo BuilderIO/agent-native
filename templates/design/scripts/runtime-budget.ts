@@ -763,6 +763,13 @@ const visits = [
 let zoomCycleBoots = 0;
 let zoomCycleRemounts = 0;
 
+await cdp.send("HeapProfiler.startSampling", {samplingInterval: 32768});
+const phaseMarks: {round:number;phase:string;ordinal:number}[]=[];
+async function markPhase(round:number,phase:string) {
+  const {profile} = await cdp.send("HeapProfiler.getSamplingProfile");
+  const ordinal = profile.samples.reduce((n,sample)=>Math.max(n,sample.ordinal),phaseMarks[phaseMarks.length-1]?.ordinal ?? 0);
+  phaseMarks.push({round,phase,ordinal});
+}
 const workloadStart = Date.now();
 const profile = values.profile;
 if (profile !== "full" && profile !== "without-duplicate")
@@ -923,6 +930,7 @@ async function runSession() {
     });
     await page.keyboard.press("Escape");
     await page.keyboard.press("Escape");
+    await markPhase(iteration+1,"editing");
     if (profile === "full")
       await step("duplicate", async () => {
         await selectScreenRow("Dashboard 3");
@@ -941,6 +949,7 @@ async function runSession() {
         await page.waitForTimeout(1500);
         return duplicated && undone;
       });
+    await markPhase(iteration+1,"duplicate");
     await step("zoomCycle", async () => {
       const startedAt = await now();
       let arrivedEverywhere = true;
@@ -986,6 +995,7 @@ async function runSession() {
     await page.keyboard.press("Escape");
     await step("finalZoom", () => zoomTo(8));
     const memory = await readRendererMemory();
+    await markPhase(iteration+1,"navigation");
     heapSeries.push(memory);
     completedRounds++;
     if (values.out) {
@@ -1017,6 +1027,11 @@ try {
   failedSteps.push(`session (${String(error).split("\n")[0]?.slice(0, 160)})`);
 }
 
+const {profile: sampled} = await cdp.send("HeapProfiler.stopSampling");
+if (values.out) {
+  writeFileSync(values.out+".heapprofile",JSON.stringify(sampled));
+  writeFileSync(values.out+".phases.json",JSON.stringify(phaseMarks));
+}
 const workloadElapsedMs = Date.now() - workloadStart;
 if (completedRounds !== roundsToMeasure)
   failedSteps.push("eight-round workload incomplete");
