@@ -2,7 +2,10 @@ import { readFileSync } from "node:fs";
 
 import { type Page } from "@playwright/test";
 
-import { stripEditorOnlyAttributes } from "../shared/code-layer.js";
+import {
+  stripEditorOnlyAttributes,
+  type CodeLayerProjection,
+} from "../shared/code-layer.js";
 import {
   appPath,
   designFrame,
@@ -648,14 +651,14 @@ test("a source insertion cannot redirect an earlier projected layer edit", async
       },
     );
     expect(response.ok(), await response.text()).toBe(true);
-    const { projection } = await response.json();
+    const { projection }: { projection: CodeLayerProjection } =
+      await response.json();
     const node = projection.nodes.find(
-      (entry: { tag: string; textSnippet: string }) =>
-        entry.tag === "p" && entry.textSnippet === "Original",
+      (entry) => entry.tag === "p" && entry.textSnippet === "Original",
     );
     if (!node)
       throw new Error("Original paragraph is missing from the projection");
-    return { nodeId: String(node.id), selector: String(node.selector) };
+    return { nodeId: node.id, selector: node.selector };
   }
   async function saved() {
     const response = await app.page.request.get(
