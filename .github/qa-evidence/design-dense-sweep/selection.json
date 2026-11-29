@@ -1,0 +1,119 @@
+{
+  "base": "9c5a6730a18fb05847a032fd13aa79b0092a5379",
+  "chromium": "153.0.8010.12",
+  "trials": [
+    {
+      "screen": 1,
+      "inputAtMs": 5928.800000000047,
+      "event": {
+        "sourceId": "an-kvbve3",
+        "tag": "p",
+        "text": "Item 1.0.24 lorem ipsum dolor",
+        "filename": "screen-0001.html",
+        "at": 6280.900000000023
+      },
+      "confirmedMs": 6524.5,
+      "confirmedAfterNavigationMs": 6530,
+      "mountedCount": 5000,
+      "expectedText": "Item 1.0.24 lorem ipsum dolor",
+      "mountedSourceId": "an-kvbve3",
+      "ok": true
+    },
+    {
+      "screen": 5,
+      "inputAtMs": 9944.300000000047,
+      "event": {
+        "sourceId": "an-kvbve3",
+        "tag": "p",
+        "text": "Item 5.0.24 lorem ipsum dolor",
+        "filename": "screen-0005.html",
+        "at": 10267.70000000007
+      },
+      "confirmedMs": 10611,
+      "confirmedAfterNavigationMs": 10615,
+      "mountedCount": 5000,
+      "expectedText": "Item 5.0.24 lorem ipsum dolor",
+      "mountedSourceId": "an-kvbve3",
+      "ok": true
+    },
+    {
+      "screen": 10,
+      "inputAtMs": 13734.5,
+      "event": {
+        "sourceId": "an-12irt13",
+        "tag": "p",
+        "text": "Item 10.0.24 lorem ipsum dolor",
+        "filename": "screen-0010.html",
+        "at": 14073.800000000047
+      },
+      "confirmedMs": 14402.5,
+      "confirmedAfterNavigationMs": 14407,
+      "mountedCount": 5000,
+      "expectedText": "Item 10.0.24 lorem ipsum dolor",
+      "mountedSourceId": "an-12irt13",
+      "ok": true
+    }
+  ],
+  "source": [
+    {
+      "name": "screen-0001.html",
+      "items": 4900,
+      "sections": 100,
+      "bytes": 425270
+    },
+    {
+      "name": "screen-0002.html",
+      "items": 4900,
+      "sections": 100,
+      "bytes": 425270
+    },
+    {
+      "name": "screen-0003.html",
+      "items": 4900,
+      "sections": 100,
+      "bytes": 425270
+    },
+    {
+      "name": "screen-0004.html",
+      "items": 4900,
+      "sections": 100,
+      "bytes": 425270
+    },
+    {
+      "name": "screen-0005.html",
+      "items": 4900,
+      "sections": 100,
+      "bytes": 425270
+    },
+    {
+      "name": "screen-0006.html",
+      "items": 4900,
+      "sections": 100,
+      "bytes": 425270
+    },
+    {
+      "name": "screen-0007.html",
+      "items": 4900,
+      "sections": 100,
+      "bytes": 425270
+    },
+    {
+      "name": "screen-0008.html",
+      "items": 4900,
+      "sections": 100,
+      "bytes": 425270
+    },
+    {
+      "name": "screen-0009.html",
+      "items": 4900,
+      "sections": 100,
+      "bytes": 425270
+    },
+    {
+      "name": "screen-0010.html",
+      "items": 4900,
+      "sections": 100,
+      "bytes": 430203
+    }
+  ]
+}

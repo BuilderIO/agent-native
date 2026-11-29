@@ -1,0 +1,1418 @@
+[
+  {
+    "intervalMs": 849.9,
+    "tracks": [
+      {
+        "track": "host/CrRendererMain#5487.5487",
+        "coveredMs": 849.32,
+        "events": {
+          "RunTask": 849.32,
+          "ThreadControllerImpl::RunTask": 836.76,
+          "FunctionCall": 825.96,
+          "FunctionCall ae http://127.0.0.1:9444/assets/m-DWgAL3bx.js 1 1404": 820.09,
+          "MinorGC": 155.99,
+          "V8.GC_SCAVENGER": 155.12,
+          "V8.GC_SCAVENGER_SCAVENGE": 154.9,
+          "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE": 148.04,
+          "V8.GC_SCAVENGER_SCAVENGE_PARALLEL": 53.27,
+          "MajorGC": 19.57,
+          "V8.GC_MARK_COMPACTOR": 19.5,
+          "V8.GC_MC_EVACUATE": 13.76,
+          "ParseHTML": 12.61,
+          "V8.GC_MC_EVACUATE_COPY": 10.71,
+          "V8.GC_MC_EVACUATE_COPY_PARALLEL": 10.29,
+          "BlinkScheduler_PerformMicrotaskCheckpoint": 9.39,
+          "Layout": 9.11,
+          "V8.GC_MC_INCREMENTAL": 5.16,
+          "SimpleWatcher::OnHandleReady": 3.8,
+          "V8.GC_MC_EVACUATE_UPDATE_POINTERS": 2.94,
+          "FunctionCall http://127.0.0.1:9444/assets/m-DWgAL3bx.js 8 122866": 2.89,
+          "V8.GC_MC_EVACUATE_UPDATE_POINTERS_TO_NEW_ROOTS": 2.24
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5493",
+        "coveredMs": 410.0,
+        "events": {
+          "ThreadPool_RunTask": 410.0,
+          "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL": 104.3,
+          "V8.GC_MC_BACKGROUND_MARKING": 66.76,
+          "V8.GC_BACKGROUND_UNPARK": 18.26,
+          "V8.GC_MC_BACKGROUND_SWEEPING": 12.9,
+          "V8.GC_MC_BACKGROUND_EVACUATE_COPY": 10.27,
+          "BackgroundJSStreamManager::RunScriptStreamingTask": 10.2,
+          "v8.parseOnBackground": 9.99,
+          "v8.parseOnBackgroundWaiting": 6.84,
+          "V8.GC_BACKGROUND_SAFEPOINT": 3.73,
+          "v8.parseOnBackgroundParsing": 3.11,
+          "V8.GC_BACKGROUND_FULL_ARRAY_BUFFER_SWEEP": 2.51,
+          "SimpleWatcher::OnHandleReady": 2.22
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5495",
+        "coveredMs": 278.13,
+        "events": {
+          "ThreadPool_RunTask": 278.13,
+          "V8.GC_MC_BACKGROUND_MARKING": 77.67,
+          "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL": 43.15,
+          "V8.GC_MC_BACKGROUND_SWEEPING": 15.25,
+          "V8.GC_BACKGROUND_SAFEPOINT": 12.63,
+          "BackgroundJSStreamManager::RunScriptStreamingTask": 8.59,
+          "v8.parseOnBackground": 8.44,
+          "V8.GC_MC_BACKGROUND_EVACUATE_COPY": 8.01,
+          "v8.parseOnBackgroundWaiting": 5.43,
+          "v8.parseOnBackgroundParsing": 2.94
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5579",
+        "coveredMs": 213.16,
+        "events": {
+          "ThreadPool_RunTask": 213.16,
+          "V8.GC_MC_BACKGROUND_MARKING": 73.88,
+          "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL": 45.5,
+          "V8.GC_MC_BACKGROUND_SWEEPING": 13.89,
+          "V8.GC_MC_BACKGROUND_EVACUATE_COPY": 10.37,
+          "BackgroundJSStreamManager::RunScriptStreamingTask": 7.69,
+          "v8.parseOnBackground": 7.13,
+          "v8.parseOnBackgroundWaiting": 4.69,
+          "Sweeper::ConcurrentMajorSweeper Preempted": 2.98
+        }
+      },
+      {
+        "track": "CrBrowserMain#5408.5408",
+        "coveredMs": 73.51,
+        "events": {
+          "RunTask": 73.51,
+          "ThreadControllerImpl::RunTask": 71.02,
+          "Receive mojo message": 62.51,
+          "SimpleWatcher::OnHandleReady": 7.96
+        }
+      },
+      {
+        "track": "Chrome_ChildIOThread#5439.5452",
+        "coveredMs": 44.11,
+        "events": {
+          "EpollEvent": 25.37,
+          "RunTask": 18.74,
+          "ThreadControllerImpl::RunTask": 16.75,
+          "SimpleWatcher::OnHandleReady": 4.25,
+          "Receive mojo message": 4.0
+        }
+      },
+      {
+        "track": "Chrome_ChildIOThread#5487.5494",
+        "coveredMs": 41.46,
+        "events": {
+          "EpollEvent": 22.67,
+          "RunTask": 18.79,
+          "ThreadControllerImpl::RunTask": 18.29,
+          "SimpleWatcher::OnHandleReady": 5.59
+        }
+      },
+      {
+        "track": "Chrome_IOThread#5408.5425",
+        "coveredMs": 40.3,
+        "events": {
+          "RunTask": 22.88,
+          "ThreadControllerImpl::RunTask": 19.56,
+          "EpollEvent": 17.42,
+          "SimpleWatcher::OnHandleReady": 5.49
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5580",
+        "coveredMs": 27.42,
+        "events": {
+          "ThreadPool_RunTask": 27.42,
+          "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL": 18.85,
+          "BackgroundJSStreamManager::RunScriptStreamingTask": 5.58,
+          "v8.parseOnBackground": 5.57,
+          "v8.parseOnBackgroundWaiting": 4.13
+        }
+      },
+      {
+        "track": "DedicatedWorker thread#5487.5614",
+        "coveredMs": 18.72,
+        "events": {
+          "RunTask": 18.72,
+          "ThreadControllerImpl::RunTask": 18.7,
+          "HandlePostMessage": 18.69,
+          "FunctionCall": 18.62
+        }
+      }
+    ]
+  },
+  {
+    "intervalMs": 466.6,
+    "tracks": [
+      {
+        "track": "host/CrRendererMain#5487.5487",
+        "coveredMs": 466.51,
+        "events": {
+          "RunTask": 466.51,
+          "ThreadControllerImpl::RunTask": 462.27,
+          "TimerFire": 455.23,
+          "FunctionCall": 449.44,
+          "FunctionCall http://127.0.0.1:9444/assets/m-DWgAL3bx.js 8 122866": 448.41,
+          "Layout": 34.79,
+          "MinorGC": 20.21,
+          "V8.GC_SCAVENGER": 20.08,
+          "V8.GC_SCAVENGER_SCAVENGE": 20.04,
+          "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE": 18.67,
+          "V8.GC_SCAVENGER_SCAVENGE_PARALLEL": 17.92,
+          "ProxyMain::BeginMainFrame": 6.93,
+          "UpdateLayoutTree": 6.83
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5493",
+        "coveredMs": 101.28,
+        "events": {
+          "ThreadPool_RunTask": 101.28,
+          "V8.GC_BACKGROUND_SAFEPOINT": 11.27,
+          "TaskGraphRunner::RunTask": 10.99,
+          "RasterizerTaskImpl::RunOnWorkerThread": 10.67,
+          "RasterTask": 10.63,
+          "ZeroCopyRasterBuffer::Playback": 10.6,
+          "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL": 8.43,
+          "DisplayItemList::Raster": 7.16,
+          "SimpleWatcher::OnHandleReady": 2.83
+        }
+      },
+      {
+        "track": "CrBrowserMain#5408.5408",
+        "coveredMs": 83.48,
+        "events": {
+          "RunTask": 83.48,
+          "ThreadControllerImpl::RunTask": 76.71,
+          "Receive mojo message": 48.27,
+          "SimpleWatcher::OnHandleReady": 34.19,
+          "SingleThreadProxy::DoCommit": 4.75,
+          "Commit": 4.67,
+          "LayerTreeHostImpl::FinishCommit": 4.63,
+          "LayerTreeImpl::PullProperties": 4.58,
+          "LayerTreeHost::AnimationHost::PushProperties": 4.16
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5495",
+        "coveredMs": 59.46,
+        "events": {
+          "ThreadPool_RunTask": 59.46,
+          "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL": 14.43,
+          "TaskGraphRunner::RunTask": 12.24,
+          "RasterizerTaskImpl::RunOnWorkerThread": 9.56,
+          "RasterTask": 9.53,
+          "ZeroCopyRasterBuffer::Playback": 9.34,
+          "DisplayItemList::Raster": 8.2,
+          "BackgroundJSStreamManager::RunScriptStreamingTask": 5.51,
+          "v8.parseOnBackground": 5.51,
+          "v8.parseOnBackgroundParsing": 5.5,
+          "TaskSetFinishedTaskImpl::RunOnWorkerThread": 2.66
+        }
+      },
+      {
+        "track": "Chrome_ChildIOThread#5439.5452",
+        "coveredMs": 50.07,
+        "events": {
+          "EpollEvent": 28.55,
+          "RunTask": 21.52,
+          "ThreadControllerImpl::RunTask": 21.06,
+          "SimpleWatcher::OnHandleReady": 10.74,
+          "Receive mojo message": 10.07
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5579",
+        "coveredMs": 20.98,
+        "events": {
+          "ThreadPool_RunTask": 20.98,
+          "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL": 16.48
+        }
+      },
+      {
+        "track": "VizCompositorThread#5535.5551",
+        "coveredMs": 16.96,
+        "events": {
+          "RunTask": 16.91,
+          "ThreadControllerImpl::RunTask": 16.37,
+          "Graphics.Pipeline": 14.47,
+          "DisplayScheduler::OnBeginFrameDeadline": 8.87,
+          "DisplayScheduler::DrawAndSwap": 8.84,
+          "Display::DrawAndSwap": 8.83,
+          "DirectRenderer::DrawFrame": 8.14,
+          "DelayBasedBeginFrameSource::OnTimerTick": 5.43,
+          "DirectRenderer::DrawRenderPass": 4.84,
+          "SoftwareRenderer::DoDrawQuad": 4.72
+        }
+      },
+      {
+        "track": "Chrome_IOThread#5408.5425",
+        "coveredMs": 14.88,
+        "events": {
+          "EpollEvent": 12.93
+        }
+      },
+      {
+        "track": "ThreadPoolSingleThreadForegroundBlocking#5408.5433",
+        "coveredMs": 14.61,
+        "events": {
+          "ThreadPool_RunTask": 14.61
+        }
+      },
+      {
+        "track": "Compositor#5487.5501",
+        "coveredMs": 12.03,
+        "events": {
+          "RunTask": 9.56,
+          "ThreadControllerImpl::RunTask": 9.2,
+          "Graphics.Pipeline": 4.87,
+          "TileManager::CheckForCompletedTasksAndIssueSignals": 3.85,
+          "TileManager::CheckPendingGpuWorkAndIssueSignals": 3.75,
+          "LayerTreeHostImpl::CommitComplete": 3.36,
+          "auto cc::LayerTreeHostImpl::PrepareTiles()::(lambda)::operator()()::(lambda)::operator()(uint32_t) const": 3.36,
+          "auto cc::TileManager::PrepareTiles(const GlobalStateThatImpactsTilePriority &)::(lambda)::operator()()::(lambda)::operator()(uint32_t) const": 3.36,
+          "TileManager::PrepareTiles": 3.35,
+          "TileManager::AssignGpuMemoryToTiles": 3.24,
+          "ProxyImpl::ScheduledActionDraw": 2.76,
+          "MainFrame.Draw": 2.76,
+          "EpollEvent": 2.48
+        }
+      }
+    ]
+  },
+  {
+    "intervalMs": 283.3,
+    "tracks": [
+      {
+        "track": "host/CrRendererMain#5487.5487",
+        "coveredMs": 283.26,
+        "events": {
+          "RunTask": 283.26,
+          "ThreadControllerImpl::RunTask": 283.09,
+          "FunctionCall": 279.47,
+          "FunctionCall ae http://127.0.0.1:9444/assets/m-DWgAL3bx.js 1 1404": 278.97,
+          "MinorGC": 94.24,
+          "V8.GC_SCAVENGER": 93.86,
+          "V8.GC_SCAVENGER_SCAVENGE": 93.74,
+          "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE": 90.19,
+          "V8.GC_SCAVENGER_SCAVENGE_PARALLEL": 12.7,
+          "ParseHTML": 6.89,
+          "ProxyMain::BeginMainFrame": 2.08
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5493",
+        "coveredMs": 73.3,
+        "events": {
+          "ThreadPool_RunTask": 73.3,
+          "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL": 30.23
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5495",
+        "coveredMs": 64.08,
+        "events": {
+          "ThreadPool_RunTask": 64.08,
+          "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL": 49.34
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5579",
+        "coveredMs": 50.51,
+        "events": {
+          "ThreadPool_RunTask": 50.51,
+          "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL": 40.52
+        }
+      },
+      {
+        "track": "Chrome_ChildIOThread#5487.5494",
+        "coveredMs": 19.41,
+        "events": {
+          "RunTask": 16.4,
+          "ThreadControllerImpl::RunTask": 16.29,
+          "EpollEvent": 3.01
+        }
+      },
+      {
+        "track": "Chrome_IOThread#5408.5425",
+        "coveredMs": 12.93,
+        "events": {
+          "EpollEvent": 10.37,
+          "RunTask": 2.56,
+          "ThreadControllerImpl::RunTask": 2.49,
+          "SimpleWatcher::OnHandleReady": 2.47
+        }
+      },
+      {
+        "track": "CrBrowserMain#5408.5408",
+        "coveredMs": 6.21,
+        "events": {
+          "RunTask": 6.21,
+          "ThreadControllerImpl::RunTask": 6.01,
+          "Receive mojo message": 4.69
+        }
+      },
+      {
+        "track": "Compositor#5487.5501",
+        "coveredMs": 3.39,
+        "events": {
+          "RunTask": 2.04
+        }
+      },
+      {
+        "track": "VizCompositorThread#5535.5551",
+        "coveredMs": 2.31,
+        "events": {
+          "RunTask": 2.26,
+          "ThreadControllerImpl::RunTask": 2.11
+        }
+      },
+      {
+        "track": "Chrome_ChildIOThread#5535.5550",
+        "coveredMs": 0.62,
+        "events": {}
+      }
+    ]
+  },
+  {
+    "intervalMs": 200.0,
+    "tracks": [
+      {
+        "track": "host/CrRendererMain#5487.5487",
+        "coveredMs": 199.82,
+        "events": {
+          "RunTask": 199.82,
+          "ThreadControllerImpl::RunTask": 192.18,
+          "FunctionCall": 94.75,
+          "FunctionCall ae http://127.0.0.1:9444/assets/m-DWgAL3bx.js 1 1404": 81.82,
+          "ProxyMain::BeginMainFrame": 76.7,
+          "Layout": 54.9,
+          "ParseHTML": 28.81,
+          "UpdateLayoutTree": 18.57,
+          "MinorGC": 12.42,
+          "V8.GC_SCAVENGER": 12.18,
+          "V8.GC_SCAVENGER_SCAVENGE": 12.15,
+          "PrePaint": 11.57,
+          "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE": 11.41,
+          "FunctionCall MutationObserver.observe.childList about:srcdoc 3056 34": 10.59,
+          "BlinkScheduler_PerformMicrotaskCheckpoint": 7.13,
+          "EvaluateScript": 6.65,
+          "V8.GC_SCAVENGER_SCAVENGE_PARALLEL": 3.73,
+          "v8.compile": 3.6
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5493",
+        "coveredMs": 115.89,
+        "events": {
+          "ThreadPool_RunTask": 115.89,
+          "V8.GC_BACKGROUND_UNPARK": 22.61
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5495",
+        "coveredMs": 105.34,
+        "events": {
+          "ThreadPool_RunTask": 105.34,
+          "V8.GC_BACKGROUND_SAFEPOINT": 12.22,
+          "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL": 4.6,
+          "V8.GC_BACKGROUND_UNPARK": 4.3,
+          "BackgroundJSStreamManager::RunScriptStreamingTask": 2.35,
+          "v8.parseOnBackground": 2.35
+        }
+      },
+      {
+        "track": "DedicatedWorker thread#5487.5614",
+        "coveredMs": 96.0,
+        "events": {
+          "RunTask": 96.0,
+          "ThreadControllerImpl::RunTask": 95.98,
+          "HandlePostMessage": 95.97,
+          "FunctionCall": 95.96,
+          "MinorGC": 10.59,
+          "V8.GC_SCAVENGER": 9.67,
+          "V8.GC_SCAVENGER_SCAVENGE": 9.58,
+          "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE": 9.24,
+          "V8.GC_SCAVENGER_SCAVENGE_PARALLEL": 6.45
+        }
+      },
+      {
+        "track": "DedicatedWorker thread#5487.5613",
+        "coveredMs": 87.71,
+        "events": {
+          "RunTask": 87.71,
+          "ThreadControllerImpl::RunTask": 87.66,
+          "HandlePostMessage": 87.63,
+          "FunctionCall": 87.57,
+          "MinorGC": 14.92,
+          "V8.GC_SCAVENGER": 12.19,
+          "V8.GC_SCAVENGER_SCAVENGE": 12.08,
+          "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE": 11.66,
+          "V8.GC_SCAVENGER_SCAVENGE_PARALLEL": 11.08,
+          "V8.GC_TIME_TO_SAFEPOINT": 2.21
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5579",
+        "coveredMs": 60.71,
+        "events": {
+          "ThreadPool_RunTask": 60.71,
+          "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL": 14.07,
+          "V8.GC_BACKGROUND_UNPARK": 3.34
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5580",
+        "coveredMs": 48.76,
+        "events": {
+          "ThreadPool_RunTask": 48.76,
+          "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL": 7.32,
+          "V8.GC_BACKGROUND_UNPARK": 5.89,
+          "V8.GC_BACKGROUND_SAFEPOINT": 2.65
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5581",
+        "coveredMs": 22.55,
+        "events": {
+          "ThreadPool_RunTask": 22.55,
+          "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL": 5.05,
+          "V8.GC_BACKGROUND_SAFEPOINT": 2.13
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5582",
+        "coveredMs": 17.35,
+        "events": {
+          "ThreadPool_RunTask": 17.35,
+          "V8.GC_BACKGROUND_UNPARK": 2.16
+        }
+      },
+      {
+        "track": "Chrome_ChildIOThread#5487.5494",
+        "coveredMs": 9.89,
+        "events": {
+          "RunTask": 7.91,
+          "ThreadControllerImpl::RunTask": 7.83
+        }
+      }
+    ]
+  },
+  {
+    "intervalMs": 166.7,
+    "tracks": [
+      {
+        "track": "host/CrRendererMain#5487.5487",
+        "coveredMs": 166.7,
+        "events": {
+          "RunTask": 166.7,
+          "ThreadControllerImpl::RunTask": 166.7,
+          "v8.evaluateModule": 166.7,
+          "MajorGC": 6.57,
+          "MinorGC": 6.56,
+          "V8.GC_MARK_COMPACTOR": 6.46,
+          "V8.GC_SCAVENGER": 6.22,
+          "V8.GC_SCAVENGER_SCAVENGE": 6.13,
+          "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE": 5.48,
+          "V8.GC_MC_EVACUATE": 3.74,
+          "V8.GC_SCAVENGER_SCAVENGE_PARALLEL": 2.86
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5493",
+        "coveredMs": 54.28,
+        "events": {
+          "ThreadPool_RunTask": 54.28,
+          "V8.GC_MC_BACKGROUND_MARKING": 19.04,
+          "BackgroundJSStreamManager::RunScriptStreamingTask": 5.88,
+          "v8.parseOnBackground": 5.87,
+          "v8.parseOnBackgroundParsing": 5.1,
+          "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL": 3.94
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5495",
+        "coveredMs": 33.64,
+        "events": {
+          "ThreadPool_RunTask": 33.64,
+          "V8.GC_MC_BACKGROUND_MARKING": 19.38,
+          "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL": 5.14,
+          "V8.GC_MC_BACKGROUND_SWEEPING": 2.04
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5579",
+        "coveredMs": 31.28,
+        "events": {
+          "ThreadPool_RunTask": 31.28,
+          "V8.GC_MC_BACKGROUND_MARKING": 15.79,
+          "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL": 4.58
+        }
+      },
+      {
+        "track": "VizCompositorThread#5535.5551",
+        "coveredMs": 12.48,
+        "events": {
+          "RunTask": 12.3,
+          "ThreadControllerImpl::RunTask": 12.1,
+          "Graphics.Pipeline": 10.73,
+          "DisplayScheduler::OnBeginFrameDeadline": 9.55,
+          "DisplayScheduler::DrawAndSwap": 9.53,
+          "Display::DrawAndSwap": 9.48,
+          "DirectRenderer::DrawFrame": 8.19,
+          "DirectRenderer::DrawRenderPass": 7.8,
+          "SoftwareRenderer::DoDrawQuad": 7.21
+        }
+      },
+      {
+        "track": "CrBrowserMain#5408.5408",
+        "coveredMs": 10.37,
+        "events": {
+          "RunTask": 10.37,
+          "ThreadControllerImpl::RunTask": 9.87,
+          "SimpleWatcher::OnHandleReady": 3.87,
+          "Receive mojo message": 3.46,
+          "SingleThreadProxy::DoPostCommit": 2.36,
+          "LayerTreeHostImpl::CommitComplete": 2.33,
+          "auto cc::LayerTreeHostImpl::PrepareTiles()::(lambda)::operator()()::(lambda)::operator()(uint32_t) const": 2.2,
+          "auto cc::TileManager::PrepareTiles(const GlobalStateThatImpactsTilePriority &)::(lambda)::operator()()::(lambda)::operator()(uint32_t) const": 2.19,
+          "TileManager::PrepareTiles": 2.17
+        }
+      },
+      {
+        "track": "Compositor#5487.5501",
+        "coveredMs": 8.46,
+        "events": {
+          "RunTask": 6.67,
+          "ThreadControllerImpl::RunTask": 6.51,
+          "Graphics.Pipeline": 6.29,
+          "ProxyImpl::ScheduledActionDraw": 5.56,
+          "MainFrame.Draw": 5.53,
+          "LayerTreeHostImpl::PrepareToDraw": 3.33
+        }
+      },
+      {
+        "track": "Chrome_ChildIOThread#5439.5452",
+        "coveredMs": 5.82,
+        "events": {
+          "EpollEvent": 3.62,
+          "RunTask": 2.2,
+          "ThreadControllerImpl::RunTask": 2.1
+        }
+      },
+      {
+        "track": "Chrome_ChildIOThread#5535.5550",
+        "coveredMs": 2.74,
+        "events": {
+          "EpollEvent": 2.74
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5580",
+        "coveredMs": 1.36,
+        "events": {}
+      }
+    ]
+  },
+  {
+    "intervalMs": 166.7,
+    "tracks": [
+      {
+        "track": "host/CrRendererMain#5487.5487",
+        "coveredMs": 166.62,
+        "events": {
+          "RunTask": 166.62,
+          "ThreadControllerImpl::RunTask": 165.57,
+          "FunctionCall": 147.41,
+          "FunctionCall ae http://127.0.0.1:9444/assets/m-DWgAL3bx.js 1 1404": 111.57,
+          "FunctionCall http://127.0.0.1:9444/assets/m-DWgAL3bx.js 8 122866": 34.98,
+          "Decode LazyPixelRef": 5.9,
+          "Decode Image": 5.85,
+          "SimpleWatcher::OnHandleReady": 2.44
+        }
+      },
+      {
+        "track": "CrBrowserMain#5408.5408",
+        "coveredMs": 21.74,
+        "events": {
+          "RunTask": 21.74,
+          "ThreadControllerImpl::RunTask": 20.71,
+          "Receive mojo message": 9.8,
+          "SimpleWatcher::OnHandleReady": 6.82,
+          "Graphics.Pipeline": 2.26,
+          "SingleThreadProxy::DoComposite": 2.24
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5493",
+        "coveredMs": 20.46,
+        "events": {
+          "ThreadPool_RunTask": 20.46
+        }
+      },
+      {
+        "track": "VizCompositorThread#5535.5551",
+        "coveredMs": 16.99,
+        "events": {
+          "RunTask": 16.81,
+          "ThreadControllerImpl::RunTask": 16.57,
+          "Graphics.Pipeline": 14.5,
+          "DisplayScheduler::OnBeginFrameDeadline": 12.69,
+          "DisplayScheduler::DrawAndSwap": 12.67,
+          "Display::DrawAndSwap": 12.65,
+          "DirectRenderer::DrawFrame": 10.7,
+          "DirectRenderer::DrawRenderPass": 10.08,
+          "SoftwareRenderer::DoDrawQuad": 8.04
+        }
+      },
+      {
+        "track": "Chrome_ChildIOThread#5439.5452",
+        "coveredMs": 10.85,
+        "events": {
+          "EpollEvent": 6.8,
+          "RunTask": 4.05,
+          "ThreadControllerImpl::RunTask": 3.94,
+          "SimpleWatcher::OnHandleReady": 3.78,
+          "Receive mojo message": 3.52
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5495",
+        "coveredMs": 6.57,
+        "events": {
+          "ThreadPool_RunTask": 6.57
+        }
+      },
+      {
+        "track": "Compositor#5487.5501",
+        "coveredMs": 5.38,
+        "events": {
+          "RunTask": 3.61,
+          "Graphics.Pipeline": 3.46,
+          "ThreadControllerImpl::RunTask": 3.45,
+          "ProxyImpl::ScheduledActionDraw": 2.7,
+          "MainFrame.Draw": 2.67
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5579",
+        "coveredMs": 3.46,
+        "events": {
+          "ThreadPool_RunTask": 3.46
+        }
+      },
+      {
+        "track": "Chrome_IOThread#5408.5425",
+        "coveredMs": 3.07,
+        "events": {
+          "EpollEvent": 2.91
+        }
+      },
+      {
+        "track": "CompositorTileWorker1#5408.5434",
+        "coveredMs": 1.67,
+        "events": {}
+      }
+    ]
+  },
+  {
+    "intervalMs": 150.1,
+    "tracks": [
+      {
+        "track": "host/CrRendererMain#5487.5487",
+        "coveredMs": 149.84,
+        "events": {
+          "RunTask": 149.84,
+          "ThreadControllerImpl::RunTask": 148.31,
+          "FunctionCall": 62.9,
+          "v8.evaluateModule": 60.36,
+          "ParseHTML": 31.88,
+          "TimerFire": 29.2,
+          "FunctionCall http://127.0.0.1:9444/assets/m-DWgAL3bx.js 8 122866": 28.3,
+          "FunctionCall MutationObserver.observe.childList about:srcdoc 3056 34": 24.73,
+          "UpdateLayoutTree": 24.11,
+          "EvaluateScript": 13.38,
+          "ProxyMain::BeginMainFrame": 5.31,
+          "EventDispatch": 4.43,
+          "EventDispatch DOMContentLoaded": 4.33,
+          "FunctionCall document.addEventListener.once about:srcdoc 69816 9": 4.12
+        }
+      },
+      {
+        "track": "other-renderer/CrRendererMain#5569.5569",
+        "coveredMs": 113.37,
+        "events": {
+          "RunTask": 113.37,
+          "ThreadControllerImpl::RunTask": 112.44,
+          "ProxyMain::BeginMainFrame": 87.52,
+          "FunctionCall": 47.19,
+          "FireAnimationFrame": 46.85,
+          "FunctionCall report about:srcdoc 2071 18": 46.68,
+          "UpdateLayoutTree": 31.7,
+          "Layout": 30.72,
+          "PrePaint": 23.92,
+          "ParseHTML": 11.16,
+          "Receive mojo message": 2.52,
+          "Paint": 2.39
+        }
+      },
+      {
+        "track": "DedicatedWorker thread#5487.5612",
+        "coveredMs": 29.88,
+        "events": {
+          "RunTask": 29.88,
+          "ThreadControllerImpl::RunTask": 29.84,
+          "HandlePostMessage": 29.29,
+          "FunctionCall": 29.27,
+          "MinorGC": 3.04,
+          "V8.GC_SCAVENGER": 2.95,
+          "V8.GC_SCAVENGER_SCAVENGE": 2.92
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5493",
+        "coveredMs": 24.83,
+        "events": {
+          "ThreadPool_RunTask": 24.83
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5569.5573",
+        "coveredMs": 18.38,
+        "events": {
+          "ThreadPool_RunTask": 18.38,
+          "TaskGraphRunner::RunTask": 18.2,
+          "RasterizerTaskImpl::RunOnWorkerThread": 17.99,
+          "RasterTask": 17.86,
+          "ZeroCopyRasterBuffer::Playback": 17.74,
+          "DisplayItemList::Raster": 16.99
+        }
+      },
+      {
+        "track": "Compositor#5569.5576",
+        "coveredMs": 18.24,
+        "events": {
+          "RunTask": 16.03,
+          "ThreadControllerImpl::RunTask": 15.51,
+          "ProxyImpl::ReadyToCommit": 9.18,
+          "auto cc::LayerTreeHostImpl::PrepareTiles()::(lambda)::operator()()::(lambda)::operator()(uint32_t) const": 8.66,
+          "LayerTreeHostImpl::CommitComplete": 8.66,
+          "auto cc::TileManager::PrepareTiles(const GlobalStateThatImpactsTilePriority &)::(lambda)::operator()()::(lambda)::operator()(uint32_t) const": 8.62,
+          "TileManager::PrepareTiles": 8.58,
+          "TileManager::AssignGpuMemoryToTiles": 7.65,
+          "Graphics.Pipeline": 3.72,
+          "EpollEvent": 2.21
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5569.5575",
+        "coveredMs": 15.18,
+        "events": {
+          "ThreadPool_RunTask": 15.18,
+          "TaskGraphRunner::RunTask": 15.08,
+          "RasterizerTaskImpl::RunOnWorkerThread": 14.88,
+          "RasterTask": 14.75,
+          "ZeroCopyRasterBuffer::Playback": 14.63,
+          "DisplayItemList::Raster": 11.38
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5495",
+        "coveredMs": 8.86,
+        "events": {
+          "ThreadPool_RunTask": 8.86
+        }
+      },
+      {
+        "track": "Chrome_ChildIOThread#5535.5550",
+        "coveredMs": 8.45,
+        "events": {
+          "EpollEvent": 8.45,
+          "SimpleWatcher::OnHandleReady": 5.44,
+          "Receive mojo message": 5.02
+        }
+      },
+      {
+        "track": "VizCompositorThread#5535.5551",
+        "coveredMs": 7.17,
+        "events": {
+          "RunTask": 7.1,
+          "ThreadControllerImpl::RunTask": 6.87,
+          "Graphics.Pipeline": 5.36,
+          "DisplayScheduler::OnBeginFrameDeadline": 3.79,
+          "DisplayScheduler::DrawAndSwap": 3.78,
+          "Display::DrawAndSwap": 3.77,
+          "DirectRenderer::DrawFrame": 2.48,
+          "DirectRenderer::DrawRenderPass": 2.28,
+          "SoftwareRenderer::DoDrawQuad": 2.07
+        }
+      }
+    ]
+  },
+  {
+    "intervalMs": 133.4,
+    "tracks": [
+      {
+        "track": "host/CrRendererMain#5487.5487",
+        "coveredMs": 131.27,
+        "events": {
+          "RunTask": 131.27,
+          "ThreadControllerImpl::RunTask": 100.06,
+          "Receive mojo message": 64.51,
+          "BlinkScheduler_PerformMicrotaskCheckpoint": 20.02,
+          "FunctionCall": 12.91,
+          "FunctionCall http://127.0.0.1:9444/assets/m-DWgAL3bx.js 8 122866": 9.12,
+          "ProxyMain::BeginMainFrame": 6.26,
+          "SimpleWatcher::OnHandleReady": 3.78,
+          "TimerFire": 3.14,
+          "FunctionCall 2 2345": 2.67
+        }
+      },
+      {
+        "track": "DedicatedWorker thread#5487.5614",
+        "coveredMs": 57.51,
+        "events": {
+          "RunTask": 57.51,
+          "ThreadControllerImpl::RunTask": 57.48,
+          "HandlePostMessage": 57.23,
+          "FunctionCall": 57.22,
+          "MinorGC": 10.21,
+          "V8.GC_SCAVENGER": 7.83,
+          "V8.GC_SCAVENGER_SCAVENGE": 7.74,
+          "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE": 7.36,
+          "V8.GC_SCAVENGER_SCAVENGE_PARALLEL": 6.92,
+          "V8.GC_TIME_TO_SAFEPOINT": 2.13
+        }
+      },
+      {
+        "track": "DedicatedWorker thread#5487.5613",
+        "coveredMs": 50.22,
+        "events": {
+          "RunTask": 50.22,
+          "ThreadControllerImpl::RunTask": 50.19,
+          "HandlePostMessage": 49.45,
+          "FunctionCall": 49.43,
+          "MinorGC": 13.89,
+          "V8.GC_SCAVENGER": 10.36,
+          "V8.GC_SCAVENGER_SCAVENGE": 10.26,
+          "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE": 8.23,
+          "V8.GC_TIME_TO_SAFEPOINT": 3.18
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5493",
+        "coveredMs": 46.5,
+        "events": {
+          "ThreadPool_RunTask": 46.5,
+          "V8.GC_BACKGROUND_UNPARK": 3.85,
+          "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL": 3.35
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5580",
+        "coveredMs": 40.2,
+        "events": {
+          "ThreadPool_RunTask": 40.2,
+          "V8.GC_BACKGROUND_SAFEPOINT": 14.28
+        }
+      },
+      {
+        "track": "CrBrowserMain#5408.5408",
+        "coveredMs": 40.0,
+        "events": {
+          "RunTask": 40.0,
+          "ThreadControllerImpl::RunTask": 38.28,
+          "Receive mojo message": 32.86,
+          "SimpleWatcher::OnHandleReady": 4.46
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5495",
+        "coveredMs": 37.57,
+        "events": {
+          "ThreadPool_RunTask": 37.57,
+          "V8.GC_BACKGROUND_UNPARK": 10.73,
+          "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL": 3.29
+        }
+      },
+      {
+        "track": "Chrome_IOThread#5408.5425",
+        "coveredMs": 34.46,
+        "events": {
+          "RunTask": 30.71,
+          "ThreadControllerImpl::RunTask": 29.77,
+          "EpollEvent": 3.75
+        }
+      },
+      {
+        "track": "Chrome_ChildIOThread#5487.5494",
+        "coveredMs": 30.36,
+        "events": {
+          "EpollEvent": 27.09,
+          "SimpleWatcher::OnHandleReady": 10.84,
+          "RunTask": 3.28,
+          "ThreadControllerImpl::RunTask": 2.8
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5581",
+        "coveredMs": 29.6,
+        "events": {
+          "ThreadPool_RunTask": 29.6,
+          "V8.GC_BACKGROUND_SAFEPOINT": 2.48
+        }
+      }
+    ]
+  },
+  {
+    "intervalMs": 133.3,
+    "tracks": [
+      {
+        "track": "host/CrRendererMain#5487.5487",
+        "coveredMs": 132.98,
+        "events": {
+          "RunTask": 132.98,
+          "ThreadControllerImpl::RunTask": 127.51,
+          "Receive mojo message": 86.26,
+          "FunctionCall": 33.86,
+          "TimerFire": 14.92,
+          "FireIdleCallback": 7.58,
+          "FunctionCall se http://127.0.0.1:9444/assets/m-NgHlMv1e.js 2 28827": 7.02,
+          "FunctionCall http://127.0.0.1:9444/assets/m-CNn9vA4R.js 78 6606": 7.01,
+          "HandlePostMessage": 5.47,
+          "FunctionCall e.onmessage http://127.0.0.1:9444/assets/m-BqDZTCAV.js 27744 124338": 5.32,
+          "FunctionCall ae http://127.0.0.1:9444/assets/m-DWgAL3bx.js 1 1404": 5.26,
+          "FunctionCall http://127.0.0.1:9444/assets/m-DWgAL3bx.js 8 122866": 5.13,
+          "BlinkScheduler_PerformMicrotaskCheckpoint": 4.64,
+          "SimpleWatcher::OnHandleReady": 2.64,
+          "ProxyMain::BeginMainFrame": 2.39
+        }
+      },
+      {
+        "track": "DedicatedWorker thread#5487.5613",
+        "coveredMs": 39.37,
+        "events": {
+          "RunTask": 39.37,
+          "ThreadControllerImpl::RunTask": 39.31,
+          "HandlePostMessage": 39.29,
+          "FunctionCall": 39.26,
+          "MinorGC": 3.68,
+          "V8.GC_SCAVENGER": 3.45,
+          "V8.GC_SCAVENGER_SCAVENGE": 3.37,
+          "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE": 3.04
+        }
+      },
+      {
+        "track": "DedicatedWorker thread#5487.5614",
+        "coveredMs": 35.86,
+        "events": {
+          "RunTask": 35.86,
+          "ThreadControllerImpl::RunTask": 35.81,
+          "HandlePostMessage": 35.77,
+          "FunctionCall": 35.75,
+          "MinorGC": 4.19,
+          "V8.GC_SCAVENGER": 3.97,
+          "V8.GC_SCAVENGER_SCAVENGE": 3.9,
+          "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE": 3.55
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5493",
+        "coveredMs": 34.55,
+        "events": {
+          "ThreadPool_RunTask": 34.55,
+          "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL": 2.34
+        }
+      },
+      {
+        "track": "CrBrowserMain#5408.5408",
+        "coveredMs": 26.99,
+        "events": {
+          "RunTask": 26.99,
+          "ThreadControllerImpl::RunTask": 26.18,
+          "Receive mojo message": 23.04,
+          "SimpleWatcher::OnHandleReady": 2.32
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5495",
+        "coveredMs": 22.13,
+        "events": {
+          "ThreadPool_RunTask": 22.13
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5579",
+        "coveredMs": 20.1,
+        "events": {
+          "ThreadPool_RunTask": 20.1
+        }
+      },
+      {
+        "track": "Chrome_IOThread#5408.5425",
+        "coveredMs": 17.55,
+        "events": {
+          "RunTask": 13.87,
+          "ThreadControllerImpl::RunTask": 13.65,
+          "EpollEvent": 3.68,
+          "SimpleWatcher::OnHandleReady": 2.06
+        }
+      },
+      {
+        "track": "Chrome_ChildIOThread#5487.5494",
+        "coveredMs": 17.16,
+        "events": {
+          "EpollEvent": 16.72,
+          "SimpleWatcher::OnHandleReady": 6.27
+        }
+      },
+      {
+        "track": "Chrome_ChildIOThread#5439.5452",
+        "coveredMs": 6.37,
+        "events": {
+          "EpollEvent": 5.03,
+          "SimpleWatcher::OnHandleReady": 2.88,
+          "Receive mojo message": 2.56
+        }
+      }
+    ]
+  },
+  {
+    "intervalMs": 133.3,
+    "tracks": [
+      {
+        "track": "host/CrRendererMain#5487.5487",
+        "coveredMs": 132.97,
+        "events": {
+          "RunTask": 132.97,
+          "ThreadControllerImpl::RunTask": 131.41,
+          "FunctionCall": 103.71,
+          "TimerFire": 70.74,
+          "FunctionCall 2 2345": 68.9,
+          "Layout": 60.07,
+          "HandlePostMessage": 17.23,
+          "FunctionCall ae http://127.0.0.1:9444/assets/m-DWgAL3bx.js 1 1404": 16.39,
+          "FunctionCall http://127.0.0.1:9444/assets/m-DWgAL3bx.js 8 122866": 13.51,
+          "ParseHTML": 10.07,
+          "UpdateLayoutTree": 8.17,
+          "SimpleWatcher::OnHandleReady": 6.95,
+          "ProxyMain::BeginMainFrame": 3.9
+        }
+      },
+      {
+        "track": "DedicatedWorker thread#5487.5612",
+        "coveredMs": 48.0,
+        "events": {
+          "RunTask": 48.0,
+          "ThreadControllerImpl::RunTask": 47.97,
+          "HandlePostMessage": 47.59,
+          "FunctionCall": 47.56,
+          "MinorGC": 7.68,
+          "V8.GC_TIME_TO_SAFEPOINT": 3.38,
+          "V8.GC_SCAVENGER": 3.38,
+          "V8.GC_SCAVENGER_SCAVENGE": 3.28,
+          "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE": 2.71
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5493",
+        "coveredMs": 40.93,
+        "events": {
+          "ThreadPool_RunTask": 40.93,
+          "V8.GC_BACKGROUND_SAFEPOINT": 6.5,
+          "TaskGraphRunner::RunTask": 2.78
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5495",
+        "coveredMs": 18.75,
+        "events": {
+          "ThreadPool_RunTask": 18.75
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5580",
+        "coveredMs": 16.81,
+        "events": {
+          "ThreadPool_RunTask": 16.81,
+          "V8.GC_BACKGROUND_UNPARK": 6.08
+        }
+      },
+      {
+        "track": "CrBrowserMain#5408.5408",
+        "coveredMs": 13.95,
+        "events": {
+          "RunTask": 13.95,
+          "ThreadControllerImpl::RunTask": 13.28,
+          "Receive mojo message": 7.38
+        }
+      },
+      {
+        "track": "Chrome_ChildIOThread#5487.5494",
+        "coveredMs": 13.18,
+        "events": {
+          "RunTask": 11.14,
+          "ThreadControllerImpl::RunTask": 11.01,
+          "EpollEvent": 2.04
+        }
+      },
+      {
+        "track": "Chrome_IOThread#5408.5425",
+        "coveredMs": 10.58,
+        "events": {
+          "EpollEvent": 7.3,
+          "RunTask": 3.27,
+          "SimpleWatcher::OnHandleReady": 3.22,
+          "ThreadControllerImpl::RunTask": 3.17
+        }
+      },
+      {
+        "track": "VizCompositorThread#5535.5551",
+        "coveredMs": 6.7,
+        "events": {
+          "RunTask": 6.64,
+          "ThreadControllerImpl::RunTask": 5.59,
+          "Graphics.Pipeline": 4.71,
+          "DelayBasedBeginFrameSource::OnTimerTick": 3.41
+        }
+      },
+      {
+        "track": "Compositor#5487.5501",
+        "coveredMs": 5.46,
+        "events": {
+          "RunTask": 4.68,
+          "ThreadControllerImpl::RunTask": 4.6,
+          "Graphics.Pipeline": 2.2,
+          "ProxyImpl::ReadyToCommit": 2.09
+        }
+      }
+    ]
+  },
+  {
+    "intervalMs": 133.3,
+    "tracks": [
+      {
+        "track": "host/CrRendererMain#5487.5487",
+        "coveredMs": 133.01,
+        "events": {
+          "RunTask": 133.01,
+          "ThreadControllerImpl::RunTask": 129.57,
+          "FunctionCall": 113.68,
+          "TimerFire": 113.21,
+          "FunctionCall http://127.0.0.1:9444/assets/m-DWgAL3bx.js 8 122866": 59.35,
+          "FunctionCall 2 2345": 52.07,
+          "Layout": 36.99,
+          "ParseHTML": 11.6,
+          "UpdateLayoutTree": 9.31,
+          "PrePaint": 6.1
+        }
+      },
+      {
+        "track": "DedicatedWorker thread#5487.5612",
+        "coveredMs": 84.3,
+        "events": {
+          "RunTask": 84.3,
+          "ThreadControllerImpl::RunTask": 84.28,
+          "HandlePostMessage": 84.26,
+          "FunctionCall": 84.24,
+          "MinorGC": 16.06,
+          "V8.GC_SCAVENGER": 11.73,
+          "V8.GC_SCAVENGER_SCAVENGE": 11.61,
+          "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE": 10.63,
+          "V8.GC_SCAVENGER_SCAVENGE_PARALLEL": 9.88
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5493",
+        "coveredMs": 56.5,
+        "events": {
+          "ThreadPool_RunTask": 56.5,
+          "V8.GC_BACKGROUND_UNPARK": 5.87,
+          "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL": 2.76
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5579",
+        "coveredMs": 41.11,
+        "events": {
+          "ThreadPool_RunTask": 41.11,
+          "V8.GC_BACKGROUND_SAFEPOINT": 7.38,
+          "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL": 2.24
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5495",
+        "coveredMs": 24.58,
+        "events": {
+          "ThreadPool_RunTask": 24.58,
+          "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL": 3.23
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5580",
+        "coveredMs": 21.58,
+        "events": {
+          "ThreadPool_RunTask": 21.58,
+          "V8.GC_BACKGROUND_UNPARK": 2.36
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5581",
+        "coveredMs": 7.53,
+        "events": {
+          "ThreadPool_RunTask": 7.53
+        }
+      },
+      {
+        "track": "Compositor#5487.5501",
+        "coveredMs": 3.84,
+        "events": {
+          "RunTask": 2.73,
+          "ThreadControllerImpl::RunTask": 2.54
+        }
+      },
+      {
+        "track": "Chrome_ChildIOThread#5439.5452",
+        "coveredMs": 3.44,
+        "events": {
+          "EpollEvent": 2.29
+        }
+      },
+      {
+        "track": "CrBrowserMain#5408.5408",
+        "coveredMs": 3.11,
+        "events": {
+          "RunTask": 3.11,
+          "ThreadControllerImpl::RunTask": 2.75,
+          "Receive mojo message": 2.04
+        }
+      }
+    ]
+  },
+  {
+    "intervalMs": 133.3,
+    "tracks": [
+      {
+        "track": "other-renderer/CrRendererMain#5569.5569",
+        "coveredMs": 133.26,
+        "events": {
+          "RunTask": 133.26,
+          "ThreadControllerImpl::RunTask": 133.06,
+          "ProxyMain::BeginMainFrame": 132.78,
+          "FunctionCall": 120.87,
+          "FireAnimationFrame": 120.81,
+          "FunctionCall report about:srcdoc 2071 18": 120.76,
+          "Layout": 107.78,
+          "V8.GC_MC_INCREMENTAL": 14.02,
+          "PrePaint": 10.56,
+          "UpdateLayoutTree": 7.48,
+          "V8.GC_MC_INCREMENTAL_EMBEDDER_TRACING": 6.33,
+          "V8.GC_MC_INCREMENTAL_START": 3.95,
+          "MajorGC": 2.83,
+          "V8.GC_MARK_COMPACTOR": 2.67
+        }
+      },
+      {
+        "track": "host/CrRendererMain#5487.5487",
+        "coveredMs": 132.8,
+        "events": {
+          "RunTask": 132.8,
+          "ThreadControllerImpl::RunTask": 125.4,
+          "ParseHTML": 96.68,
+          "EvaluateScript": 42.26,
+          "FunctionCall": 31.35,
+          "v8.compileModule": 25.51,
+          "FunctionCall MutationObserver.observe.childList about:srcdoc 3056 34": 20.83,
+          "UpdateLayoutTree": 19.78,
+          "v8.compile": 18.23,
+          "Receive mojo message": 7.63,
+          "SimpleWatcher::OnHandleReady": 7.11,
+          "TimerFire": 6.2,
+          "BlinkScheduler_PerformMicrotaskCheckpoint": 6.0
+        }
+      },
+      {
+        "track": "DedicatedWorker thread#5487.5614",
+        "coveredMs": 44.46,
+        "events": {
+          "RunTask": 44.46,
+          "ThreadControllerImpl::RunTask": 44.44,
+          "HandlePostMessage": 44.43,
+          "FunctionCall": 44.41,
+          "MinorGC": 9.39,
+          "V8.GC_SCAVENGER": 8.3,
+          "V8.GC_SCAVENGER_SCAVENGE": 8.27,
+          "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE": 5.6,
+          "V8.GC_SCAVENGER_SCAVENGE_PARALLEL": 3.91,
+          "V8.GC_SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_IDENTIFY": 2.39
+        }
+      },
+      {
+        "track": "DedicatedWorker thread#5487.5613",
+        "coveredMs": 36.27,
+        "events": {
+          "RunTask": 36.27,
+          "ThreadControllerImpl::RunTask": 36.21,
+          "HandlePostMessage": 28.68,
+          "FunctionCall": 28.64,
+          "MajorGC": 3.58,
+          "V8.GC_MARK_COMPACTOR": 3.53,
+          "V8.GC_MC_INCREMENTAL": 2.2
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5569.5625",
+        "coveredMs": 33.45,
+        "events": {
+          "ThreadPool_RunTask": 33.45,
+          "V8.GC_MC_BACKGROUND_MARKING": 3.55
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5493",
+        "coveredMs": 32.12,
+        "events": {
+          "ThreadPool_RunTask": 32.12,
+          "V8.GC_MC_BACKGROUND_MARKING": 3.41,
+          "BackgroundJSStreamManager::RunScriptStreamingTask": 2.69,
+          "v8.parseOnBackground": 2.66,
+          "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL": 2.45
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5579",
+        "coveredMs": 25.09,
+        "events": {
+          "ThreadPool_RunTask": 25.09,
+          "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL": 2.13
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5569.5573",
+        "coveredMs": 24.27,
+        "events": {
+          "ThreadPool_RunTask": 24.27,
+          "V8.GC_MC_BACKGROUND_MARKING": 9.17
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5487.5495",
+        "coveredMs": 20.18,
+        "events": {
+          "ThreadPool_RunTask": 20.18,
+          "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL": 3.23
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5569.5575",
+        "coveredMs": 17.98,
+        "events": {
+          "ThreadPool_RunTask": 17.98
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "markCount": 3,
+  "handlersOver3Ms": [
+    {
+      "durationMs": 113.96,
+      "type": [
+        "element-hover"
+      ],
+      "thread": "CrRendererMain",
+      "overlap": [
+        {
+          "gap": "dense-gap-12744600-99900",
+          "overlapMs": 99.9
+        }
+      ]
+    },
+    {
+      "durationMs": 57.76,
+      "type": [
+        "element-hover"
+      ],
+      "thread": "CrRendererMain",
+      "overlap": []
+    }
+  ],
+  "intervals": [
+    [
+      5809,
+      5809,
+      "dense-gap-12744600-99900"
+    ]
+  ]
+}

@@ -1,0 +1,109 @@
+[
+  {
+    "intervalMs": 99.9,
+    "tracks": [
+      {
+        "track": "host/CrRendererMain#5812.5812",
+        "coveredMs": 99.89,
+        "events": {
+          "RunTask": 99.89,
+          "ThreadControllerImpl::RunTask": 99.85,
+          "HandlePostMessage": 99.84,
+          "FunctionCall": 99.67,
+          "FunctionCall e http://127.0.0.1:9444/assets/m-BqDZTCAV.js 27744 29673": 99.36,
+          "MinorGC": 18.45,
+          "V8.GC_SCAVENGER": 18.24,
+          "V8.GC_SCAVENGER_SCAVENGE": 18.21,
+          "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE": 15.69,
+          "V8.GC_SCAVENGER_SCAVENGE_PARALLEL": 11.89
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5812.5818",
+        "coveredMs": 66.9,
+        "events": {
+          "ThreadPool_RunTask": 66.9,
+          "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL": 19.29,
+          "V8.GC_BACKGROUND_SAFEPOINT": 5.17,
+          "V8.GC_MC_BACKGROUND_MARKING": 2.4
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5812.5820",
+        "coveredMs": 60.81,
+        "events": {
+          "ThreadPool_RunTask": 60.81,
+          "V8.GC_BACKGROUND_UNPARK": 14.85,
+          "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL": 13.82
+        }
+      },
+      {
+        "track": "DedicatedWorker thread#5812.5882",
+        "coveredMs": 38.95,
+        "events": {
+          "RunTask": 38.95,
+          "ThreadControllerImpl::RunTask": 35.37,
+          "HandlePostMessage": 27.05,
+          "FunctionCall": 27.04,
+          "MinorGC": 11.01,
+          "V8.GC_SCAVENGER": 10.95,
+          "V8.GC_SCAVENGER_SCAVENGE": 10.94,
+          "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE": 8.01,
+          "V8.GC_MC_INCREMENTAL": 3.44,
+          "V8.GC_SCAVENGER_SCAVENGE_PARALLEL": 3.2,
+          "MajorGC": 2.05,
+          "V8.GC_MARK_COMPACTOR": 2.01
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5812.5860",
+        "coveredMs": 33.26,
+        "events": {
+          "ThreadPool_RunTask": 33.26,
+          "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL": 12.1
+        }
+      },
+      {
+        "track": "CrGpuMain#5826.5826",
+        "coveredMs": 26.04,
+        "events": {
+          "RunTask": 26.04,
+          "ThreadControllerImpl::RunTask": 25.72
+        }
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5812.5861",
+        "coveredMs": 23.74,
+        "events": {
+          "ThreadPool_RunTask": 23.74,
+          "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL": 16.28
+        }
+      },
+      {
+        "track": "DedicatedWorker thread#5812.5881",
+        "coveredMs": 19.77,
+        "events": {
+          "RunTask": 19.77,
+          "ThreadControllerImpl::RunTask": 19.76,
+          "HandlePostMessage": 19.75,
+          "FunctionCall": 19.73,
+          "MinorGC": 5.05,
+          "V8.GC_SCAVENGER": 4.98,
+          "V8.GC_SCAVENGER_SCAVENGE": 4.96,
+          "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE": 4.8,
+          "V8.GC_SCAVENGER_SCAVENGE_PARALLEL": 4.26
+        }
+      },
+      {
+        "track": "Compositor#5812.5827",
+        "coveredMs": 1.05,
+        "events": {}
+      },
+      {
+        "track": "ThreadPoolForegroundWorker#5812.5862",
+        "coveredMs": 1.04,
+        "events": {}
+      }
+    ]
+  }
+]
