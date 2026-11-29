@@ -10,7 +10,7 @@ import type {
 // page on large screens; workers parse ahead of mount, nearest screens first.
 const MAX_PREVIEW_PARSE_WORKERS = 3;
 type ColorCountsResolve = (counts: Map<string, number> | null) => void;
-let workers: Worker[] | null | undefined;
+let workers: Worker[] | null = [];
 // One job per worker: a posted message cannot be withdrawn, so a fast pan
 // would bury the screens now in view behind ones that scrolled away.
 let idleWorkers: Worker[] = [];
@@ -77,10 +77,29 @@ function nextJob(): PreviewParseRequest | null {
 }
 
 function dispatch() {
-  while (idleWorkers.length > 0) {
+  if (!workers || typeof Worker === "undefined") return;
+  const limit = Math.max(
+    1,
+    Math.min(
+      MAX_PREVIEW_PARSE_WORKERS,
+      (navigator.hardwareConcurrency || 2) - 1,
+    ),
+  );
+  while (idleWorkers.length > 0 || workers.length < limit) {
     const job = nextJob();
     if (!job) break;
-    idleWorkers.shift()!.postMessage(job);
+    let worker = idleWorkers.shift();
+    if (!worker) {
+      try {
+        worker = createPreviewParseWorker();
+      } catch {
+        // Construction can fail before the worker sends an error event.
+        stopWorkers();
+        return;
+      }
+      workers.push(worker);
+    }
+    worker.postMessage(job);
   }
   queuedPreviews = new Set([...requestedPreviews, ...wantedPreviews]);
 }
@@ -105,40 +124,28 @@ function receive(worker: Worker, event: MessageEvent<PreviewParseResponse>) {
   if (response.kind === "preview") notify();
 }
 
-function previewParseWorkers(): Worker[] | null {
-  if (workers !== undefined) return workers;
-  if (typeof Worker === "undefined") {
-    workers = null;
-    return workers;
-  }
-  const count = Math.max(
-    1,
-    Math.min(
-      MAX_PREVIEW_PARSE_WORKERS,
-      (navigator.hardwareConcurrency || 2) - 1,
-    ),
+function workersAvailable(): boolean {
+  return workers !== null && typeof Worker !== "undefined";
+}
+
+function createPreviewParseWorker(): Worker {
+  const worker = new Worker(
+    new URL("./preview-parse.worker.ts", import.meta.url),
+    { type: "module" },
   );
-  workers = Array.from({ length: count }, () => {
-    const worker = new Worker(
-      new URL("./preview-parse.worker.ts", import.meta.url),
-      { type: "module" },
-    );
-    worker.onmessage = (event) => receive(worker, event);
-    // Previews then parse on the main thread; nothing may wait on a result
-    // that will never arrive.
-    worker.onerror = (event) => {
-      event.preventDefault();
-      stopWorkers();
-    };
-    worker.onmessageerror = stopWorkers;
-    return worker;
-  });
-  idleWorkers = [...workers];
-  return workers;
+  worker.onmessage = (event) => receive(worker, event);
+  // Previews then parse on the main thread; nothing may wait on a result
+  // that will never arrive.
+  worker.onerror = (event) => {
+    event.preventDefault();
+    stopWorkers();
+  };
+  worker.onmessageerror = stopWorkers;
+  return worker;
 }
 
 export function requestPreviewParses(contents: readonly string[]): void {
-  if (!previewParseWorkers()) return;
+  if (!workersAvailable()) return;
   for (const content of contents) {
     if (isParsed(content)) continue;
     requestCounts.set(content, (requestCounts.get(content) ?? 0) + 1);
@@ -172,7 +179,7 @@ export function cancelPreviewParses(contents: readonly string[]): void {
  * list, so a queued screen that is no longer wanted is never parsed.
  */
 export function wantPreviewParses(contents: readonly string[]): void {
-  if (!previewParseWorkers()) return;
+  if (!workersAvailable()) return;
   wantedPreviews = [...new Set(contents)].filter(
     (content) =>
       !isParsed(content) &&
@@ -189,7 +196,7 @@ export function wantPreviewParses(contents: readonly string[]): void {
 export function requestDocumentColorCounts(
   files: readonly { id: string; content: string }[],
 ): Promise<(Map<string, number> | null)[]> {
-  if (!previewParseWorkers()) return Promise.resolve(files.map(() => null));
+  if (!workersAvailable()) return Promise.resolve(files.map(() => null));
   const counted = Promise.all(
     files.map(
       (file) =>
@@ -205,7 +212,7 @@ export function requestDocumentColorCounts(
 }
 
 export function isPreviewParseAwaited(content: string): boolean {
-  return previewParseWorkers() !== null && !isParsed(content);
+  return workersAvailable() && !isParsed(content);
 }
 
 export function isPreviewParsePending(content: string): boolean {
