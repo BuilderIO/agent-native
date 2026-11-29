@@ -1,3 +1,5 @@
+import type { AgentNativeWebMcpPageHelper } from "@agent-native/core/client/webmcp";
+
 import enUS from "../app/i18n/en-US";
 import { FIXTURE_HTML, SEED_TITLE } from "./global-setup";
 import {
@@ -62,6 +64,49 @@ async function expectBoxNear(actual: Box | null, expected: Box | null) {
     ).toBeLessThanOrEqual(2);
   }
 }
+
+test("the signed-in editor exposes computed layer styles through WebMCP", async ({
+  app,
+}) => {
+  const designId = await openFixture(app, HEADINGS);
+  const title = app.node("title");
+  await expect(title).toHaveCSS("font-size", "40px");
+  const fileId = await title.evaluate((node) =>
+    node.ownerDocument.defaultView?.frameElement?.getAttribute(
+      "data-screen-iframe-id",
+    ),
+  );
+  if (!fileId) throw new Error("The rendered title has no screen ID");
+
+  await expect
+    .poll(() =>
+      app.page.evaluate(
+        async ({ designId, fileId }) => {
+          const helper = (
+            window as Window & {
+              __agentNativeWebMcp?: AgentNativeWebMcpPageHelper;
+            }
+          ).__agentNativeWebMcp;
+          return helper?.call("read-rendered-layer-style", {
+            designId,
+            fileId,
+            nodeId: "title",
+            properties: ["font-size"],
+          });
+        },
+        { designId, fileId },
+      ),
+    )
+    .toMatchObject({
+      ok: true,
+      result: {
+        designId,
+        fileId,
+        nodeId: "title",
+        values: { "font-size": "40px" },
+      },
+    });
+});
 
 test("editor renders the toolbar and the design iframe content", async ({
   app,
