@@ -10,13 +10,14 @@ scope: dev
 
 # Mobile UX: gestures that track the finger
 
-Use `createDragGesture` / `useDragGesture` from `@agent-native/core/client`
-(`packages/core/src/client/drag-gesture.ts`) for every one-axis drag. Do not
+Use `useDragGesture` from `@agent-native/core/client/use-drag-gesture` (or
+the framework-agnostic `createDragGesture` from
+`@agent-native/core/client/drag-gesture`) for every one-axis drag. Do not
 hand-roll a `touchmove` loop. Specs and their constants are the contract;
 read `drag-gesture.spec.ts` before changing behavior.
 
 ```tsx
-import { useDragGesture } from "@agent-native/core/client";
+import { useDragGesture } from "@agent-native/core/client/use-drag-gesture";
 
 const rowRef = useRef<HTMLDivElement>(null);
 const surfaceRef = useRef<HTMLDivElement>(null);
