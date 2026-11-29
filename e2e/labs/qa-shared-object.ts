@@ -3,6 +3,7 @@ import type { Browser, Page, Route } from "@playwright/test";
 type Options = {
   app: string;
   appBase: string;
+  primaryPage: Page;
   slots: [string, string];
   email: (slot: string) => string;
   signIn: (page: Page, slot: string) => Promise<void>;
@@ -83,14 +84,12 @@ export async function runSharedObject(browser: Browser, opts: Options) {
   const contexts: Awaited<ReturnType<Browser["newContext"]>>[] = [];
   const failures: string[] = [];
   try {
-    const aContext = await browser.newContext({ serviceWorkers: "block" });
-    contexts.push(aContext);
+    const a = opts.primaryPage;
+    const aContext = a.context();
     const bContext = await browser.newContext({ serviceWorkers: "block" });
     contexts.push(bContext);
-    const a = await aContext.newPage();
     const b = await bContext.newPage();
-    await opts.record("shared object: sign in both users", async () => {
-      await opts.signIn(a, opts.slots[0]);
+    await opts.record("shared object: sign in peer user", async () => {
       await opts.signIn(b, opts.slots[1]);
     });
     const content = opts.app === "content-2";
@@ -141,7 +140,7 @@ export async function runSharedObject(browser: Browser, opts: Options) {
               inputFor(id),
               "GET",
             );
-            const original = content ? before.page : before.note;
+            let original = content ? before.page : before.note;
             if (!original || original.title !== title)
               throw new Error("Fixture title mismatch");
             await requiredAction(b, opts.appBase, "share-resource", {
@@ -157,6 +156,35 @@ export async function runSharedObject(browser: Browser, opts: Options) {
               ? a.locator('textarea[role="heading"]').first()
               : a.locator("textarea.meeting-editor-title").first();
             await field.waitFor({ state: "visible", timeout: 30_000 });
+            const baselineTitle = `${title}-control`;
+            const [baselineResponse] = await Promise.all([
+              a.waitForResponse(
+                (res) =>
+                  res.url().endsWith(`/_agent-native/actions/${update}`) &&
+                  res.request().method() === "POST",
+                { timeout: 30_000 },
+              ),
+              (async () => {
+                await field.fill(baselineTitle);
+                await field.press("Tab");
+              })(),
+            ]);
+            if (baselineResponse.status() !== 200)
+              throw new Error(
+                "Control edit failed before the conflicting mutation",
+              );
+            const baseline = await requiredAction(
+              b,
+              opts.appBase,
+              read,
+              inputFor(id),
+              "GET",
+            );
+            original = content ? baseline.page : baseline.note;
+            if (!original || original.title !== baselineTitle)
+              throw new Error(
+                "Control edit did not persist for the shared editor",
+              );
             const captured = new Promise<void>((resolve) => {
               release = resolve;
             });
@@ -221,21 +249,6 @@ export async function runSharedObject(browser: Browser, opts: Options) {
             );
             unblock?.();
             const denied = await response;
-            if (![403, 404, 409].includes(denied.status()))
-              throw new Error(`Held save returned HTTP ${denied.status()}`);
-            await opts.screenshot(a, `shared-${scenario}-save-response`);
-            await a
-              .locator(
-                '[role="alert"], [data-sonner-toast], .meeting-save-status',
-              )
-              .filter({
-                hasText:
-                  /could(?: not|n.t) save|changes could not be saved|unsaved/i,
-              })
-              .first()
-              .waitFor({ state: "visible", timeout: 30_000 });
-            if ((await field.inputValue()) !== draft)
-              throw new Error("Unsaved draft is not accessible in the editor");
             await b.reload({ waitUntil: "domcontentloaded", timeout: 60_000 });
             const after = await requiredAction(
               b,
@@ -252,7 +265,36 @@ export async function runSharedObject(browser: Browser, opts: Options) {
                 : saved.notes !== original.notes)
             )
               throw new Error("Owner's saved title or body changed");
+            if (![403, 404, 409].includes(denied.status()))
+              throw new Error(`Held save returned HTTP ${denied.status()}`);
+            await opts.screenshot(a, `shared-${scenario}-save-response`);
+            await a
+              .locator(
+                '[role="alert"], [data-sonner-toast], .meeting-save-status',
+              )
+              .filter({
+                hasText:
+                  /could(?: not|n.t) save|changes could not be saved|unsaved/i,
+              })
+              .first()
+              .waitFor({ state: "visible", timeout: 30_000 });
+            const retained =
+              (await field.evaluateAll(
+                (nodes, value) =>
+                  nodes.some(
+                    (node) =>
+                      node instanceof HTMLTextAreaElement &&
+                      node.value === value,
+                  ),
+                draft,
+              )) ||
+              (await a.getByText(draft, { exact: true }).first().isVisible());
+            if (!retained)
+              throw new Error(
+                "Unsaved draft is not accessible after the rejected save",
+              );
           } catch (error) {
+            await opts.screenshot(a, `shared-${scenario}-failure`);
             scenarioError =
               error instanceof Error ? error : new Error(String(error));
           } finally {

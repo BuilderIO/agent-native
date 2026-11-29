@@ -617,9 +617,10 @@ async function main() {
     } else {
       browser = await chromium.launch({ headless: true });
     }
-    const context = readOnlyMode
-      ? await browser.newContext({ serviceWorkers: "block" })
-      : (browser.contexts()[0] ?? (await browser.newContext()));
+    const context =
+      readOnlyMode || target.sharedObject
+        ? await browser.newContext({ serviceWorkers: "block" })
+        : (browser.contexts()[0] ?? (await browser.newContext()));
     const page = context.pages()[0] ?? (await context.newPage());
     activePage = page;
     await page.setViewportSize({ width: 1280, height: 800 });
@@ -688,6 +689,7 @@ async function main() {
       await runSharedObject(browser, {
         app: target.app,
         appBase,
+        primaryPage: page,
         slots: [slot, target.sharedObject.peerSlot],
         email: qaSlotEmail,
         signIn: signInWithQaEmailLink,
