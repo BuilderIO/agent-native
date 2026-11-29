@@ -1,0 +1,948 @@
+{
+  "reachableNodes": 9317128,
+  "nodeCount": 10710656,
+  "strongNonStringBytes": 319368932,
+  "strongStringBytes": 320015692,
+  "unreachableNonString": 38326848,
+  "rows": [
+    {
+      "label": "native",
+      "count": 721351,
+      "bytes": 111939272,
+      "dominatedPeak": 17643353,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "object.property",
+        "browser/Document.property",
+        "object/WeakMap.property",
+        "object/WeakMap.property",
+        "closure.context"
+      ]
+    },
+    {
+      "label": "array",
+      "count": 632277,
+      "bytes": 55539408,
+      "dominatedPeak": 25953056,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.property",
+        "closure.context @ preview-parse-warmer.ts:47",
+        "object.context",
+        "closure.property @ postcss.js:22",
+        "closure.context @ declaration.js:10",
+        "object.context",
+        "object/Map.table"
+      ]
+    },
+    {
+      "label": "object/Object",
+      "count": 1535033,
+      "bytes": 51753616,
+      "dominatedPeak": 1081884,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "native.internal",
+        "object.property",
+        "object/Object.root",
+        "object.hidden",
+        "native.hidden",
+        "object.context",
+        "object.context"
+      ]
+    },
+    {
+      "label": "code",
+      "count": 340192,
+      "bytes": 46251784,
+      "dominatedPeak": 8355100,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "native.internal",
+        "object.property",
+        "closure.shared @ DesignCanvas.tsx:7285",
+        "code.internal"
+      ]
+    },
+    {
+      "label": "object/Array",
+      "count": 833641,
+      "bytes": 13338252,
+      "dominatedPeak": 2974356,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.property",
+        "closure.context @ preview-parse-warmer.ts:47",
+        "object.context",
+        "closure.property @ postcss.js:22",
+        "closure.context @ declaration.js:10",
+        "object.context",
+        "object/Map.table",
+        "array.internal",
+        "object/Map.table",
+        "array.internal",
+        "Design/ProjectionBuild.projection",
+        "Design/CodeLayerProjection.nodes"
+      ]
+    },
+    {
+      "label": "Design/CodeLayerNode",
+      "count": 109156,
+      "bytes": 11352224,
+      "dominatedPeak": 8380,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "native.internal",
+        "object.property",
+        "closure.context @ DesignCanvas.tsx:7285",
+        "object.previous",
+        "object.context",
+        "closure.context @ MultiScreenCanvas.tsx:1969",
+        "object.previous",
+        "object.context",
+        "object/Object.current",
+        "object/Map.table",
+        "array.internal",
+        "object/Object.property",
+        "closure.context @ use-editor-screen-rendering.tsx:1284",
+        "object.context",
+        "closure.context @ use-editor-selection-and-styles.ts:575",
+        "object.context",
+        "Design/CodeLayerProjection.nodes",
+        "object/Array.element"
+      ]
+    },
+    {
+      "label": "Design/ParsedElement",
+      "count": 133000,
+      "bytes": 8512000,
+      "dominatedPeak": 8068,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.property",
+        "closure.context @ preview-parse-warmer.ts:47",
+        "object.context",
+        "closure.property @ postcss.js:22",
+        "closure.context @ declaration.js:10",
+        "object.context",
+        "object/Map.table",
+        "array.internal",
+        "object/Array.element"
+      ]
+    },
+    {
+      "label": "closure",
+      "count": 228613,
+      "bytes": 6455160,
+      "dominatedPeak": 13824796,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "native.internal",
+        "object.property",
+        "closure.context @ DesignCanvas.tsx:7285",
+        "object.previous",
+        "object.context",
+        "closure.context @ MultiScreenCanvas.tsx:1969",
+        "object.previous",
+        "object.context",
+        "object/Object.current",
+        "closure.context @ MultiScreenCanvas.tsx:11489",
+        "object.context",
+        "closure.context @ MultiScreenCanvas.tsx:11986",
+        "object.context",
+        "closure.context @ MultiScreenCanvas.tsx:8982",
+        "object.context",
+        "closure.context @ MultiScreenCanvas.tsx:11986",
+        "object.context",
+        "closure.context @ MultiScreenCanvas.tsx:8982",
+        "object.context",
+        "closure.context @ MultiScreenCanvas.tsx:11986",
+        "object.context",
+        "closure.context @ MultiScreenCanvas.tsx:8982",
+        "object.context",
+        "closure.context @ MultiScreenCanvas.tsx:11986",
+        "object.context",
+        "closure.context @ MultiScreenCanvas.tsx:10624",
+        "object.context",
+        "closure.context @ MultiScreenCanvas.tsx:1260",
+        "object.context",
+        "closure.context @ MultiScreenCanvas.tsx:11489",
+        "object.context",
+        "closure.context @ MultiScreenCanvas.tsx:11986",
+        "object.context",
+        "closure.context @ MultiScreenCanvas.tsx:8982",
+        "object.context",
+        "closure.context @ MultiScreenCanvas.tsx:11986",
+        "object.context"
+      ]
+    },
+    {
+      "label": "object",
+      "count": 68008,
+      "bytes": 4222432,
+      "dominatedPeak": 64400230,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.property",
+        "closure.context @ preview-parse-warmer.ts:47",
+        "object.context",
+        "closure.property @ postcss.js:22",
+        "closure.context @ declaration.js:10"
+      ]
+    },
+    {
+      "label": "object shape",
+      "count": 66247,
+      "bytes": 3413112,
+      "dominatedPeak": 20028,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "object.property",
+        "browser/Document.property",
+        "React/Fiber.map @ react-dom-client.production.js:2421"
+      ]
+    },
+    {
+      "label": "browser/DOM",
+      "count": 31666,
+      "bytes": 2330880,
+      "dominatedPeak": 425177,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "object.property",
+        "browser/Document.property",
+        "object/WeakMap.property",
+        "object/WeakMap.property",
+        "closure.context",
+        "native.internal",
+        "object.property",
+        "browser/Document.element",
+        "native.element",
+        "native.element"
+      ]
+    },
+    {
+      "label": "React/Fiber",
+      "count": 17738,
+      "bytes": 1844752,
+      "dominatedPeak": 168816,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "native.internal",
+        "object.property",
+        "closure.context @ DesignCanvas.tsx:7285",
+        "object.context",
+        "object/Object.current",
+        "closure.context @ use-editor-edit-commands.ts:261",
+        "object.context",
+        "closure.shortcut"
+      ]
+    },
+    {
+      "label": "number",
+      "count": 799269,
+      "bytes": 1680540,
+      "dominatedPeak": 12,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.hidden",
+        "native.hidden"
+      ]
+    },
+    {
+      "label": "native/NodeList",
+      "count": 7836,
+      "bytes": 442056,
+      "dominatedPeak": 80,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "object.property",
+        "browser/Document.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element"
+      ]
+    },
+    {
+      "label": "object/Set",
+      "count": 6987,
+      "bytes": 111876,
+      "dominatedPeak": 81956,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "object.property",
+        "browser/Document.element",
+        "native.element",
+        "native.property",
+        "React/Fiber.return @ react-dom-client.production.js:2421",
+        "React/Fiber.pendingProps @ react-dom-client.production.js:2421",
+        "object/Object.property",
+        "closure.context @ use-editor-source-and-sync.ts:462",
+        "object.context",
+        "object/Array.element",
+        "object/Object.property"
+      ]
+    },
+    {
+      "label": "object/Map",
+      "count": 3566,
+      "bytes": 57132,
+      "dominatedPeak": 25953072,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.property",
+        "closure.context @ preview-parse-warmer.ts:47",
+        "object.context",
+        "closure.property @ postcss.js:22",
+        "closure.context @ declaration.js:10",
+        "object.context"
+      ]
+    },
+    {
+      "label": "regexp",
+      "count": 1933,
+      "bytes": 46392,
+      "dominatedPeak": 31776,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "native.internal",
+        "object.property",
+        "object/Object.property",
+        "closure.context @ recorder.js:439",
+        "object.context"
+      ]
+    },
+    {
+      "label": "object/Promise",
+      "count": 629,
+      "bytes": 12636,
+      "dominatedPeak": 5284,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "native.internal",
+        "browser/Window.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "browser/DOM.element",
+        "native.element",
+        "native.element",
+        "closure.context @ removable.js:13",
+        "object.context",
+        "object.property @ query.js:24",
+        "object/Object.property"
+      ]
+    },
+    {
+      "label": "native/Uint8Array",
+      "count": 100,
+      "bytes": 11600,
+      "dominatedPeak": 30232,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.property",
+        "closure.context @ preview-parse-warmer.ts:47",
+        "object.context",
+        "closure.property @ awareness.js:43",
+        "closure.context @ observable.js:98",
+        "object.context"
+      ]
+    },
+    {
+      "label": "native/ArrayBuffer",
+      "count": 100,
+      "bytes": 11600,
+      "dominatedPeak": 30116,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.property",
+        "closure.context @ preview-parse-warmer.ts:47",
+        "object.context",
+        "closure.property @ awareness.js:43",
+        "closure.context @ observable.js:98",
+        "object.context",
+        "native/Uint8Array.internal"
+      ]
+    },
+    {
+      "label": "browser/Document",
+      "count": 13,
+      "bytes": 11544,
+      "dominatedPeak": 232272,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "object.property"
+      ]
+    },
+    {
+      "label": "browser/Window",
+      "count": 28,
+      "bytes": 8392,
+      "dominatedPeak": 185632,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "object.property",
+        "browser/Document.property",
+        "object/WeakMap.property",
+        "object/WeakMap.property",
+        "closure.context",
+        "native.internal"
+      ]
+    },
+    {
+      "label": "Yjs/Item",
+      "count": 79,
+      "bytes": 4424,
+      "dominatedPeak": 995554,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "native.internal",
+        "object.property",
+        "closure.context @ DesignCanvas.tsx:7285",
+        "object.previous",
+        "object.context",
+        "closure.context @ MultiScreenCanvas.tsx:1969",
+        "object.previous",
+        "object.context",
+        "object/Object.current",
+        "object/Map.table",
+        "array.internal",
+        "object/Object.property",
+        "closure.context @ use-editor-screen-rendering.tsx:1284",
+        "object.context",
+        "closure.context @ use-editor-layer-models.ts:627",
+        "object.context",
+        "closure.context @ use-editor-content-and-components.ts:552",
+        "object.context",
+        "Yjs/Doc.property @ yjs.mjs:422",
+        "object/Map.table",
+        "array.internal",
+        "Yjs/AbstractType._start @ yjs.mjs:5012"
+      ]
+    },
+    {
+      "label": "symbol",
+      "count": 245,
+      "bytes": 3040,
+      "dominatedPeak": 16,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal"
+      ]
+    },
+    {
+      "label": "object/ArrayBuffer",
+      "count": 58,
+      "bytes": 2848,
+      "dominatedPeak": 131128,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.hidden",
+        "object.context @ browser.js:31",
+        "object.context",
+        "object.internal"
+      ]
+    },
+    {
+      "label": "object/WeakMap",
+      "count": 158,
+      "bytes": 2612,
+      "dominatedPeak": 17647820,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "object.property",
+        "browser/Document.property"
+      ]
+    },
+    {
+      "label": "Yjs/Doc",
+      "count": 22,
+      "bytes": 2024,
+      "dominatedPeak": 996442,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "native.internal",
+        "object.property",
+        "closure.context @ DesignCanvas.tsx:7285",
+        "object.previous",
+        "object.context",
+        "closure.context @ MultiScreenCanvas.tsx:1969",
+        "object.previous",
+        "object.context",
+        "object/Object.current",
+        "object/Map.table",
+        "array.internal",
+        "object/Object.property",
+        "closure.context @ use-editor-screen-rendering.tsx:1284",
+        "object.context",
+        "closure.context @ use-editor-layer-models.ts:627",
+        "object.context",
+        "closure.context @ use-editor-content-and-components.ts:552",
+        "object.context"
+      ]
+    },
+    {
+      "label": "object/Uint8Array",
+      "count": 31,
+      "bytes": 1860,
+      "dominatedPeak": 400,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.hidden",
+        "object.context @ browser.js:31",
+        "object.context"
+      ]
+    },
+    {
+      "label": "Design/CodeLayerProjection",
+      "count": 31,
+      "bytes": 1116,
+      "dominatedPeak": 2974464,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.property",
+        "closure.context @ preview-parse-warmer.ts:47",
+        "object.context",
+        "closure.property @ postcss.js:22",
+        "closure.context @ declaration.js:10",
+        "object.context",
+        "object/Map.table",
+        "array.internal",
+        "object/Map.table",
+        "array.internal",
+        "Design/ProjectionBuild.projection"
+      ]
+    },
+    {
+      "label": "Yjs/AbstractType",
+      "count": 22,
+      "bytes": 968,
+      "dominatedPeak": 200,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "native.internal",
+        "object.property",
+        "closure.context @ DesignCanvas.tsx:7285",
+        "object.previous",
+        "object.context",
+        "closure.context @ use-editor-clipboard.tsx:1223",
+        "object.context",
+        "closure.context @ use-editor-clipboard.tsx:1146",
+        "object.context",
+        "closure.context @ use-editor-content-and-components.ts:699",
+        "object.context",
+        "Yjs/Doc.property @ yjs.mjs:422",
+        "object/Map.table",
+        "array.internal"
+      ]
+    },
+    {
+      "label": "object/WeakSet",
+      "count": 48,
+      "bytes": 852,
+      "dominatedPeak": 548,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "native.internal",
+        "object.property",
+        "object/Object.root",
+        "object.hidden",
+        "native.hidden",
+        "array.internal",
+        "native.value",
+        "closure.context @ QueryClientProvider.js:9",
+        "object.context"
+      ]
+    },
+    {
+      "label": "Design/ProjectionBuild",
+      "count": 23,
+      "bytes": 644,
+      "dominatedPeak": 5128820,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.property",
+        "closure.context @ preview-parse-warmer.ts:47",
+        "object.context",
+        "closure.property @ postcss.js:22",
+        "closure.context @ declaration.js:10",
+        "object.context",
+        "object/Map.table",
+        "array.internal",
+        "object/Map.table",
+        "array.internal"
+      ]
+    },
+    {
+      "label": "Yjs/StructStore",
+      "count": 22,
+      "bytes": 528,
+      "dominatedPeak": 2380,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "native.internal",
+        "object.property",
+        "closure.context @ DesignCanvas.tsx:7285",
+        "object.previous",
+        "object.context",
+        "closure.context @ MultiScreenCanvas.tsx:1969",
+        "object.previous",
+        "object.context",
+        "object/Object.current",
+        "closure.context @ MultiScreenCanvas.tsx:11489",
+        "object.context",
+        "closure.context @ MultiScreenCanvas.tsx:11986",
+        "object.previous",
+        "object.context",
+        "closure.context @ use-editor-content-and-components.ts:1205",
+        "object.context",
+        "Yjs/Doc.store @ yjs.mjs:422"
+      ]
+    },
+    {
+      "label": "object/Uint32Array",
+      "count": 8,
+      "bytes": 480,
+      "dominatedPeak": 1136,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.property",
+        "closure.context @ preview-parse-warmer.ts:47",
+        "object.context"
+      ]
+    },
+    {
+      "label": "object/Function",
+      "count": 12,
+      "bytes": 208,
+      "dominatedPeak": 2912,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "object.property",
+        "browser/Document.property",
+        "object/WeakMap.property",
+        "object/WeakMap.property",
+        "closure.context",
+        "native.internal",
+        "object.property",
+        "closure.context",
+        "object.previous",
+        "object.context"
+      ]
+    },
+    {
+      "label": "object/Document",
+      "count": 5,
+      "bytes": 140,
+      "dominatedPeak": 9508,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "object.property",
+        "object/HTMLDocument.property",
+        "object.property"
+      ]
+    },
+    {
+      "label": "object/HTMLDocument",
+      "count": 6,
+      "bytes": 96,
+      "dominatedPeak": 16,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.element"
+      ]
+    },
+    {
+      "label": "bigint",
+      "count": 8,
+      "bytes": 96,
+      "dominatedPeak": 16,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "root/(Global handles).internal",
+        "object.property",
+        "browser/Document.property",
+        "object/WeakMap.property",
+        "object/WeakMap.property",
+        "closure.context",
+        "native.internal",
+        "object.property",
+        "browser/Document.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "native.element",
+        "closure.context",
+        "object.context",
+        "closure.internal",
+        "code.internal",
+        "code.hidden"
+      ]
+    },
+    {
+      "label": "object/CSSStyleDeclaration",
+      "count": 4,
+      "bytes": 64,
+      "dominatedPeak": 16,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.element"
+      ]
+    },
+    {
+      "label": "object/NodeList",
+      "count": 4,
+      "bytes": 64,
+      "dominatedPeak": 16,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.element"
+      ]
+    },
+    {
+      "label": "object/HTMLDivElement",
+      "count": 4,
+      "bytes": 64,
+      "dominatedPeak": 16,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.element"
+      ]
+    },
+    {
+      "label": "object/HTMLElement",
+      "count": 4,
+      "bytes": 64,
+      "dominatedPeak": 16,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.element"
+      ]
+    },
+    {
+      "label": "object/Text",
+      "count": 3,
+      "bytes": 48,
+      "dominatedPeak": 16,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.element"
+      ]
+    },
+    {
+      "label": "object/HTMLIFrameElement",
+      "count": 2,
+      "bytes": 32,
+      "dominatedPeak": 16,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element",
+        "synthetic.internal",
+        "native.element",
+        "native.element",
+        "native.element"
+      ]
+    },
+    {
+      "label": "synthetic",
+      "count": 27,
+      "bytes": 0,
+      "dominatedPeak": 319368932,
+      "path": []
+    },
+    {
+      "label": "root/(GC roots)",
+      "count": 1,
+      "bytes": 0,
+      "dominatedPeak": 319368932,
+      "path": [
+        "synthetic.element"
+      ]
+    },
+    {
+      "label": "root/(Global handles)",
+      "count": 1,
+      "bytes": 0,
+      "dominatedPeak": 261824,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element"
+      ]
+    },
+    {
+      "label": "root/(Stack roots)",
+      "count": 1,
+      "bytes": 0,
+      "dominatedPeak": 28,
+      "path": [
+        "synthetic.element",
+        "root/(GC roots).element"
+      ]
+    },
+    {
+      "label": "root/(Strong roots)",
+      "count": 1,
+      "bytes": 0,
+      "dominatedPeak": 0,
+      "path": []
+    },
+    {
+      "label": "root/(Traced handles)",
+      "count": 1,
+      "bytes": 0,
+      "dominatedPeak": 0,
+      "path": []
+    }
+  ],
+  "exclusiveDominatorBytes": {
+    "shared or unclassified": 209973432,
+    "browser/Window": 376635,
+    "browser/Document": 335474,
+    "React/Fiber": 5425448,
+    "browser/DOM": 5682662,
+    "Design/CodeLayerNode": 52051568,
+    "Design/ParsedElement": 39119388,
+    "Design/ProjectionBuild": 1075772,
+    "Design/CodeLayerProjection": 451764,
+    "Yjs/Doc": 612499,
+    "Yjs/AbstractType": 4400,
+    "Yjs/Item": 4250482,
+    "Yjs/StructStore": 9408
+  }
+}

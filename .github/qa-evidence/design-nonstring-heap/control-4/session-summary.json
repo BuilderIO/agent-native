@@ -1,0 +1,37 @@
+{
+  "completedRounds": 4,
+  "failedSteps": 0,
+  "browserVersion": "153.0.8010.12",
+  "postGc": [
+    {
+      "editorHeapMB": 138.342984,
+      "totalHeapMB": 152.88424,
+      "editorDocuments": 6,
+      "totalDocuments": 14
+    },
+    {
+      "editorHeapMB": 490.817964,
+      "totalHeapMB": 517.141348,
+      "editorDocuments": 9,
+      "totalDocuments": 25
+    },
+    {
+      "editorHeapMB": 488.114392,
+      "totalHeapMB": 533.43188,
+      "editorDocuments": 7,
+      "totalDocuments": 34
+    },
+    {
+      "editorHeapMB": 541.50944,
+      "totalHeapMB": 579.12288,
+      "editorDocuments": 7,
+      "totalDocuments": 28
+    },
+    {
+      "editorHeapMB": 586.90798,
+      "totalHeapMB": 625.444612,
+      "editorDocuments": 7,
+      "totalDocuments": 29
+    }
+  ]
+}
