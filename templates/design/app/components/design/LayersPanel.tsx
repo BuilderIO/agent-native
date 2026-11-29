@@ -1456,7 +1456,7 @@ function LayersPanelImpl(
         )}
         aria-label={labels.title}
       >
-        {screenRows.length > 0 ? (
+        {screenRows.length > 0 || onAddScreen ? (
           <div
             ref={screenSectionRef}
             data-screen-section

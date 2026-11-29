@@ -129,3 +129,47 @@ describe("LayersPanel section heads", () => {
     root.unmount();
   });
 });
+
+describe("LayersPanel with no screens", () => {
+  async function renderEmpty(onAddScreen?: () => void) {
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const root = createRoot(host);
+    await act(async () => {
+      root.render(
+        <LayersPanel
+          screens={[]}
+          selectedIds={[]}
+          expandedIds={[]}
+          searchQuery=""
+          onSearchQueryChange={() => {}}
+          onExpandedIdsChange={() => {}}
+          onSelectionChange={() => {}}
+          {...(onAddScreen ? { onAddScreen } : {})}
+        />,
+      );
+    });
+    return { host, root };
+  }
+
+  it("keeps Add page reachable after the last screen is deleted", async () => {
+    const onAddScreen = vi.fn();
+    const { host, root } = await renderEmpty(onAddScreen);
+    const button = required(
+      host.querySelector<HTMLButtonElement>(
+        '[data-layers-panel-action="add-screen"]',
+      ),
+    );
+    await act(async () => {
+      button.click();
+    });
+    expect(onAddScreen).toHaveBeenCalledOnce();
+    root.unmount();
+  });
+
+  it("hides the empty pages section from viewers who cannot add screens", async () => {
+    const { host, root } = await renderEmpty(undefined);
+    expect(host.querySelector("[data-screen-section]")).toBeNull();
+    root.unmount();
+  });
+});
