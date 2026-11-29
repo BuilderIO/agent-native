@@ -67,6 +67,7 @@ import {
 } from "./_content-form-receipts.js";
 import { assertCollectionAcceptsNewRows } from "./_document-source.js";
 import { parseDatabaseViewConfig } from "./_property-utils.js";
+import { lockDocumentRows } from "./_row-lock-order.js";
 import {
   prepareCollectionFormRecord,
   propertyDefinitionFingerprint,
@@ -197,11 +198,10 @@ export async function loadEditableContentForm(form: ContentFormIdentity) {
 }
 
 async function assertContentFormCanvas(
+  db: ContentDb,
   database: ContentDatabaseRow,
   canvasDocumentId: string,
 ) {
-  await assertAccess("document", canvasDocumentId, "editor");
-  const db = getDb();
   const canvas = firstRow(
     await db
       .select({
@@ -280,7 +280,8 @@ export async function configureContentForm(
   const { database, view } = await loadEditableContentForm(input);
   const form = { databaseId: database.id, viewId: view.id };
   if (input.canvasDocumentId) {
-    await assertContentFormCanvas(database, input.canvasDocumentId);
+    await assertAccess("document", input.canvasDocumentId, "editor");
+    await assertContentFormCanvas(getDb(), database, input.canvasDocumentId);
   }
   const actor = documentAttributionActor(ctx);
   await getDb().transaction(async (tx) => {
@@ -323,6 +324,10 @@ export async function configureContentForm(
         database,
         current.canvasDocumentId,
       ));
+    if (input.canvasDocumentId && !keepsLivePage) {
+      await lockDocumentRows(lockedDb, [input.canvasDocumentId]);
+      await assertContentFormCanvas(lockedDb, database, input.canvasDocumentId);
+    }
     const audience = input.audience ?? current.audience;
     const oneAnswerPerPerson =
       input.oneAnswerPerPerson ?? current.oneAnswerPerPerson;

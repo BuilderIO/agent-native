@@ -138,6 +138,13 @@ async function openEditors(
     .map(candidate)
     .filter((value): value is Candidate => value !== null);
 }
+
+export async function hasOpenDocumentEditor(
+  documentId: string,
+): Promise<boolean> {
+  return (await openEditors(documentId, (promise) => promise)).length > 0;
+}
+
 function failure(
   errorCode: string,
   message: string,

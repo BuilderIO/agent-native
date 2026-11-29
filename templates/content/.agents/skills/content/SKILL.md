@@ -181,6 +181,8 @@ is its column's name.
 - `get-content-form-page` names the form behind a page and the columns a
   question can ask about, and returns the page's title and body to anyone who
   can view the collection; the page itself still follows its own sharing.
+  Someone only the page is shared with gets the page and the columns its
+  questions ask, and nothing else of the collection.
 
 ### Slack Follow-ups And Corrections
 

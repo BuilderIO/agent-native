@@ -141,22 +141,45 @@ export async function assertContentFormUnchanged(
 
 async function readContentFormCanvas(
   database: ContentDatabaseRow,
-  canvasDocumentId: string,
+  settings: ContentFormRow,
 ): Promise<ContentFormCanvas> {
-  const canvas = firstRow(
+  // guard:allow-unscoped — reads the form these settings were read from with the page it points at, in one statement, so the body returned is the one the form still points at; the page counts only in place under the collection with its owner.
+  const read = firstRow(
     await getDb()
       .select({
-        id: schema.documents.id,
-        title: schema.documents.title,
-        content: schema.documents.content,
-        parentId: schema.documents.parentId,
-        ownerEmail: schema.documents.ownerEmail,
-        trashedAt: schema.documents.trashedAt,
+        settings: schema.contentForms,
+        canvas: {
+          id: schema.documents.id,
+          title: schema.documents.title,
+          content: schema.documents.content,
+          parentId: schema.documents.parentId,
+          ownerEmail: schema.documents.ownerEmail,
+          trashedAt: schema.documents.trashedAt,
+        },
       })
-      .from(schema.documents)
-      .where(eq(schema.documents.id, canvasDocumentId))
+      .from(schema.contentForms)
+      .leftJoin(
+        schema.documents,
+        eq(schema.documents.id, schema.contentForms.canvasDocumentId),
+      )
+      .where(
+        and(
+          eq(schema.contentForms.databaseId, settings.databaseId),
+          eq(schema.contentForms.viewId, settings.viewId),
+        ),
+      )
       .limit(1),
   );
+  if (
+    contentFormSettingsSnapshot(read?.settings) !==
+    contentFormSettingsSnapshot(settings)
+  ) {
+    fail("This form changed while it was being read. Read it again.", {
+      errorCode: "form_changed",
+      statusCode: 409,
+    });
+  }
+  const canvas = read?.canvas;
   if (
     !canvas ||
     canvas.trashedAt !== null ||
@@ -281,6 +304,12 @@ export function contentFormCanvasBlockQuestions(
   blocks: readonly FormPageQuestionBlockRead[],
   definitions: PropertyDefinitionRow[],
 ): ResolvedContentFormQuestion[] {
+  const blockIds = blocks.map((block) => block.blockId);
+  if (new Set(blockIds).size !== blockIds.length) {
+    formUnavailable(
+      "Two questions on this form's page share one block, so the form can't be answered right now.",
+    );
+  }
   const askable = askableDefinitions(definitions);
   const seen = new Set<string>();
   const questions: ResolvedContentFormQuestion[] = [];
@@ -310,12 +339,8 @@ export async function loadContentFormQuestions(input: {
   questions: ResolvedContentFormQuestion[];
   canvas: ContentFormCanvas | null;
 }> {
-  const canvasDocumentId = input.settings?.canvasDocumentId;
-  if (canvasDocumentId) {
-    const canvas = await readContentFormCanvas(
-      input.database,
-      canvasDocumentId,
-    );
+  if (input.settings?.canvasDocumentId) {
+    const canvas = await readContentFormCanvas(input.database, input.settings);
     return {
       questions: contentFormCanvasBlockQuestions(
         await readFormPageQuestionBlocks(canvas.content),

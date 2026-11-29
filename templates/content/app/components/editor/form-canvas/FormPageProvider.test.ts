@@ -1,10 +1,35 @@
-import type { ContentFormPage } from "@shared/form-page-schemas";
+// @vitest-environment happy-dom
+
+import type { Document } from "@shared/api";
+import type {
+  ContentFormPage,
+  SharedContentFormPage,
+} from "@shared/form-page-schemas";
 import { formQuestionBlockRaw } from "@shared/form-question-block";
+import { act, createElement } from "react";
+import { createRoot } from "react-dom/client";
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("@/hooks/use-content-form-page", () => ({}));
+const mocks = vi.hoisted(() => ({
+  read: undefined as { form: SharedContentFormPage } | undefined,
+}));
 
-import { mayBeFormPage, mergeFormCanvasColumns } from "./FormPageProvider";
+vi.mock("@agent-native/core/client/i18n", () => ({
+  useT: () => (key: string) => key,
+}));
+vi.mock("@/hooks/use-content-form-page", () => ({
+  useContentFormPage: () => ({ data: mocks.read, isLoading: false }),
+  useInvalidateContentFormPage: () => () => {},
+  callContentFormQuestionAction: vi.fn(),
+  contentFormQuestionErrorMessage: () => "",
+}));
+
+import { useFormCanvas, type FormCanvasValue } from "./form-canvas-context";
+import {
+  FormPageProvider,
+  mayBeFormPage,
+  mergeFormCanvasColumns,
+} from "./FormPageProvider";
 
 const form: ContentFormPage = {
   databaseId: "db",
@@ -122,5 +147,60 @@ describe("which pages ask whether they are a form's page", () => {
         contextPath: [files],
       }),
     ).toBe(false);
+  });
+});
+
+describe("a form's page for someone only the page is shared with", () => {
+  it("still shows its questions, read-only", async () => {
+    const question = formQuestionBlockRaw("form-question-0", {
+      propertyId: "email",
+      required: true,
+    });
+    const shared: SharedContentFormPage = {
+      pageDocumentId: "page",
+      pageAvailable: true,
+      canEdit: false,
+      columns: form.columns,
+      fill: {
+        status: "ready",
+        questions: [
+          { key: "email", blockId: "form-question-0", required: true },
+        ],
+      },
+      page: {
+        title: "Intake",
+        content: question,
+        revision: "r1",
+        canOpen: true,
+      },
+    };
+    mocks.read = { form: shared };
+    let seen: FormCanvasValue | null = null;
+    function Probe() {
+      seen = useFormCanvas();
+      return null;
+    }
+    const container = document.createElement("div");
+    const root = createRoot(container);
+    await act(async () => {
+      root.render(
+        createElement(FormPageProvider, {
+          document: {
+            id: "page",
+            parentId: null,
+            contextPath: [],
+            content: question,
+            database: null,
+          } as unknown as Document,
+          canEdit: true,
+          children: createElement(Probe),
+        }),
+      );
+    });
+    expect(seen).toMatchObject({ mode: "edit", canEdit: false, form: shared });
+    expect(
+      (seen as FormCanvasValue | null)?.columns.get("email"),
+    ).toMatchObject({ name: "Email", status: "ready" });
+    await act(async () => root.unmount());
   });
 });

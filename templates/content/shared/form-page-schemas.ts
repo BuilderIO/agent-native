@@ -76,8 +76,28 @@ export const contentFormPageSchema = z.object({
 });
 export type ContentFormPage = z.infer<typeof contentFormPageSchema>;
 
+export const sharedContentFormPageSchema = contentFormPageSchema
+  .omit({
+    databaseId: true,
+    viewId: true,
+    viewName: true,
+    databaseDocumentId: true,
+  })
+  .describe(
+    "A form's page read by someone it's shared with who can't view its collection: the page and the wording and kind of each question it asks, with nothing else of the collection",
+  );
+export type SharedContentFormPage = z.infer<typeof sharedContentFormPageSchema>;
+
+export function isCollectionFormPage(
+  form: ContentFormPage | SharedContentFormPage,
+): form is ContentFormPage {
+  return "databaseId" in form;
+}
+
 export const contentFormPageReadSchema = z.object({
-  form: contentFormPageSchema.nullable(),
+  form: z
+    .union([contentFormPageSchema, sharedContentFormPageSchema])
+    .nullable(),
 });
 export type ContentFormPageRead = z.infer<typeof contentFormPageReadSchema>;
 

@@ -18,6 +18,7 @@ const hooks: {
   beforeAttach?: (() => Promise<void>) | undefined;
   failAttach?: boolean | undefined;
   formRowReads?: Array<(() => Promise<void>) | null> | undefined;
+  afterFormRowRead?: (() => Promise<void>) | undefined;
   editResult?: unknown;
   editErrors?: Error[] | undefined;
   beforeQuestionsLoad?: (() => Promise<void>) | undefined;
@@ -34,7 +35,11 @@ vi.mock("./_content-form-questions.js", async (importOriginal) => {
     ) => {
       const before = hooks.formRowReads?.shift();
       if (before) await before();
-      return actual.readContentFormRow(...args);
+      const row = await actual.readContentFormRow(...args);
+      const after = hooks.afterFormRowRead;
+      hooks.afterFormRowRead = undefined;
+      if (after) await after();
+      return row;
     },
     loadContentFormQuestions: async (
       ...args: Parameters<typeof actual.loadContentFormQuestions>
@@ -114,6 +119,8 @@ const OWNER = "form-page-owner@example.com";
 const VIEWER = "form-page-viewer@example.com";
 const COLLECTION_VIEWER = "form-page-collection-viewer@example.com";
 const COLLECTION_EDITOR = "form-page-collection-editor@example.com";
+const PAGE_READER = "form-page-page-reader@example.com";
+const RESPONDENT = "form-page-respondent@example.com";
 
 type Schema = typeof import("../server/db/schema.js");
 let getDb: typeof import("../server/db/index.js").getDb;
@@ -128,6 +135,10 @@ let editDocument: typeof import("./edit-document.js").default;
 let createDocument: typeof import("./create-document.js").default;
 let configureProperty: typeof import("./configure-document-property.js").default;
 let configureForm: typeof import("./_content-forms.js").configureContentForm;
+let getForm: typeof import("./get-content-form.js").default;
+let submitForm: typeof import("./submit-content-form.js").default;
+let updateDocument: typeof import("./update-document.js").default;
+let tabs: typeof import("../server/test-support/open-editor-tab.js");
 let documentRevisionToken: typeof import("../server/lib/document-revision.js").documentRevisionToken;
 let spaceId: string;
 
@@ -148,6 +159,10 @@ beforeAll(async () => {
   configureProperty = (await import("./configure-document-property.js"))
     .default;
   configureForm = (await import("./_content-forms.js")).configureContentForm;
+  getForm = (await import("./get-content-form.js")).default;
+  submitForm = (await import("./submit-content-form.js")).default;
+  updateDocument = (await import("./update-document.js")).default;
+  tabs = await import("../server/test-support/open-editor-tab.js");
   ({ documentRevisionToken } =
     await import("../server/lib/document-revision.js"));
   const plugin = (await import("../server/plugins/db.js")).default;
@@ -1076,6 +1091,34 @@ async function setViewConfig(
     .where(eq(schema.contentDatabases.id, ids.databaseId));
 }
 
+async function formLink(ids: Seeded) {
+  const settings = await as(OWNER, () =>
+    getSettings.run({ databaseId: ids.databaseId, viewId: ids.viewId }),
+  );
+  if (!settings.link) throw new Error("The form has no link.");
+  return `https://content.example${settings.link.path}`;
+}
+
+async function detachWithPrivateNotes(ids: Seeded, pageId: string) {
+  await getDb()
+    .update(schema.contentForms)
+    .set({ canvasDocumentId: null })
+    .where(
+      and(
+        eq(schema.contentForms.databaseId, ids.databaseId),
+        eq(schema.contentForms.viewId, ids.viewId),
+      ),
+    );
+  const page = await pageOf(pageId);
+  await getDb()
+    .update(schema.documents)
+    .set({
+      content: "Private notes on the acquisition",
+      bodyRevision: page.bodyRevision + 1,
+    })
+    .where(eq(schema.documents.id, pageId));
+}
+
 async function liveChildren(ids: Seeded) {
   const children = await getDb()
     .select({ id: schema.documents.id, trashedAt: schema.documents.trashedAt })
@@ -1719,6 +1762,46 @@ describe("a retried key whose page lost the race", () => {
     expect((await pageOf(attached.documentId)).trashedAt).toBeNull();
   });
 
+  it("keeps the page once someone renamed it", async () => {
+    const ids = await seedStudy();
+    const orphan = await orphanKeyedPage(ids, "form-page-key-renamed");
+    await as(OWNER, () =>
+      updateDocument.run(
+        { id: orphan, title: "Intake, second draft" },
+        { caller: "tool", userEmail: OWNER },
+      ),
+    );
+    await makePage(ids);
+
+    await as(OWNER, () =>
+      createPage.run({
+        databaseId: ids.databaseId,
+        viewId: ids.viewId,
+        idempotencyKey: "form-page-key-renamed",
+      }),
+    );
+    expect(await pageOf(orphan)).toMatchObject({
+      trashedAt: null,
+      title: "Intake, second draft",
+    });
+  });
+
+  it("keeps the page while an editor has it open", async () => {
+    const ids = await seedStudy();
+    const orphan = await orphanKeyedPage(ids, "form-page-key-open");
+    await tabs.openEditorTab(orphan, OWNER);
+    await makePage(ids);
+
+    await as(OWNER, () =>
+      createPage.run({
+        databaseId: ids.databaseId,
+        viewId: ids.viewId,
+        idempotencyKey: "form-page-key-open",
+      }),
+    );
+    expect((await pageOf(orphan)).trashedAt).toBeNull();
+  });
+
   it("still trashes the untouched page it made", async () => {
     const ids = await seedStudy();
     const orphan = await orphanKeyedPage(ids, "form-page-key-untouched");
@@ -2048,6 +2131,38 @@ describe("the form's questions with its page", () => {
       getPage.run({ databaseId: ids.databaseId, viewId: ids.viewId }),
     );
     expect(read.form?.fill).toEqual({ status: "unavailable" });
+
+    await expect(
+      as(OWNER, () =>
+        submitCollectionForm.run({
+          databaseId: ids.databaseId,
+          viewId: ids.viewId,
+          title: "Participant 003",
+          propertyValues: {
+            [ids.emailId]: "p003@example.com",
+            [ids.notesId]: "Prefers mornings",
+          },
+          idempotencyKey: "collection-key-same-block-id",
+        }),
+      ),
+    ).rejects.toMatchObject({ errorCode: "form_unavailable" });
+    const link = await formLink(ids);
+    await expect(
+      as(RESPONDENT, () => getForm.run({ link })),
+    ).rejects.toMatchObject({ errorCode: "form_unavailable" });
+    await expect(
+      as(RESPONDENT, () =>
+        submitForm.run({
+          link,
+          idempotencyKey: "link-key-same-block-id",
+          answers: [
+            { question: "name", value: "Participant 004" },
+            { question: ids.emailId, value: "p004@example.com" },
+            { question: ids.notesId, value: "Prefers evenings" },
+          ],
+        }),
+      ),
+    ).rejects.toMatchObject({ errorCode: "form_unavailable" });
   });
 });
 
@@ -2077,5 +2192,136 @@ describe("opening a form's page from its Form view", () => {
       getPage.run({ databaseId: ids.databaseId, viewId: ids.viewId }),
     );
     expect(owner.form?.page?.canOpen).toBe(true);
+  });
+});
+
+describe("attaching a page to a second Form view", () => {
+  it("is refused when the page went to the trash before the attach locked the collection", async () => {
+    const ids = await seedStudy();
+    const orphan = await orphanKeyedPage(ids, "form-page-key-attach-race");
+    await addFormView(ids, "followup");
+    hooks.afterCollectionLock = async (tx) => {
+      await (tx as ReturnType<typeof getDb>)
+        .update(schema.documents)
+        .set({ trashedAt: new Date().toISOString() })
+        .where(eq(schema.documents.id, orphan));
+    };
+    await expect(
+      as(OWNER, () =>
+        configureForm(
+          {
+            databaseId: ids.databaseId,
+            viewId: "followup",
+            canvasDocumentId: orphan,
+          },
+          { caller: "tool", userEmail: OWNER },
+        ),
+      ),
+    ).rejects.toMatchObject({ errorCode: "invalid_form_settings" });
+    const followup = await as(OWNER, () =>
+      getSettings.run({ databaseId: ids.databaseId, viewId: "followup" }),
+    );
+    expect(followup.canvasDocumentId).toBeNull();
+  });
+});
+
+describe("a form's page body read while the form lets go of the page", () => {
+  it("is the body the form pointed at, never what was written after", async () => {
+    const ids = await seedStudy();
+    const made = await makePage(ids);
+    const before = await pageOf(made.documentId);
+    hooks.afterFormRowRead = () => detachWithPrivateNotes(ids, made.documentId);
+    let read: Awaited<ReturnType<typeof getPage.run>>;
+    try {
+      read = await as(VIEWER, () =>
+        getPage.run({ databaseId: ids.databaseId, viewId: ids.viewId }),
+      );
+    } finally {
+      hooks.afterFormRowRead = undefined;
+    }
+    expect(JSON.stringify(read)).not.toContain("Private notes");
+    expect(read.form).toMatchObject({
+      pageDocumentId: made.documentId,
+      page: { content: before.content },
+    });
+  });
+
+  it("is refused through the form's link", async () => {
+    const ids = await seedStudy();
+    const made = await makePage(ids);
+    const link = await formLink(ids);
+    hooks.beforeQuestionsLoad = () =>
+      detachWithPrivateNotes(ids, made.documentId);
+    await expect(
+      as(RESPONDENT, () => getForm.run({ link })),
+    ).rejects.toMatchObject({ errorCode: "form_changed" });
+  });
+});
+
+describe("a form's page read by someone only the page is shared with", () => {
+  it("shows the page and its questions, and nothing else of the collection", async () => {
+    const ids = await seedStudy();
+    const made = await makePage(ids);
+    await getDb()
+      .insert(schema.documentShares)
+      .values({
+        id: `study_page_reader_${ids.databaseId}`,
+        resourceId: made.documentId,
+        principalType: "user",
+        principalId: PAGE_READER,
+        role: "viewer",
+        createdBy: OWNER,
+        createdAt: new Date().toISOString(),
+      });
+    const rows = await getDb()
+      .select({ viewConfigJson: schema.contentDatabases.viewConfigJson })
+      .from(schema.contentDatabases)
+      .where(eq(schema.contentDatabases.id, ids.databaseId));
+    const config = JSON.parse(rows.at(0)?.viewConfigJson ?? "{}");
+    config.views = config.views.map((view: { id: string }) =>
+      view.id === ids.viewId
+        ? { ...view, name: "Acquisition of Company X" }
+        : view,
+    );
+    await getDb()
+      .update(schema.contentDatabases)
+      .set({ viewConfigJson: JSON.stringify(config) })
+      .where(eq(schema.contentDatabases.id, ids.databaseId));
+
+    const read = await as(PAGE_READER, () =>
+      getPage.run({ documentId: made.documentId }),
+    );
+    const page = await pageOf(made.documentId);
+    expect(Object.keys(read.form ?? {}).sort()).toEqual([
+      "canEdit",
+      "columns",
+      "fill",
+      "page",
+      "pageAvailable",
+      "pageDocumentId",
+    ]);
+    expect(read.form).toMatchObject({
+      pageDocumentId: made.documentId,
+      canEdit: false,
+      page: { title: "Intake", content: page.content, canOpen: true },
+      fill: { status: "ready" },
+    });
+    expect(read.form?.columns.map((column) => column.id)).toEqual([
+      "name",
+      ids.emailId,
+      ids.armId,
+    ]);
+    const text = JSON.stringify(read);
+    expect(text).not.toContain("Acquisition");
+    expect(text).not.toContain(ids.databaseId);
+    expect(text).not.toContain(ids.databaseDocumentId);
+
+    const owner = await as(OWNER, () =>
+      getPage.run({ documentId: made.documentId }),
+    );
+    expect(owner.form).toMatchObject({
+      databaseId: ids.databaseId,
+      viewName: "Acquisition of Company X",
+    });
   });
 });

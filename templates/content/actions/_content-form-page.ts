@@ -5,7 +5,7 @@ import { fail, type ActionRunContext } from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { assertAccess, resolveAccess } from "@agent-native/core/sharing";
-import { and, eq, isNull, sql } from "drizzle-orm";
+import { and, eq, isNull, sql, type SQL } from "drizzle-orm";
 
 import { getDb, schema } from "../server/db/index.js";
 import { documentRevisionToken } from "../server/lib/document-revision.js";
@@ -28,6 +28,8 @@ import type {
   ContentFormPage,
   ContentFormPageColumn,
   ContentFormPageFill,
+  ContentFormPageRead,
+  SharedContentFormPage,
 } from "../shared/form-page-schemas.js";
 import {
   FORM_QUESTION_BLOCK_TYPE,
@@ -58,7 +60,6 @@ import {
   readContentFormRow,
   readFormPageQuestionBlocks,
   type ContentFormIdentity,
-  type ContentFormRow,
   type FormPageQuestionBlockRead,
 } from "./_content-form-questions.js";
 import {
@@ -71,7 +72,10 @@ import {
   lockRowsAndAssertAgentsMayEditTabs,
 } from "./_database-property-setup.js";
 import { assertOrdinaryPropertySetupAllowed } from "./_database-setup-mutation.js";
-import { flushOpenDocumentEditorToSql } from "./_document-flush.js";
+import {
+  flushOpenDocumentEditorToSql,
+  hasOpenDocumentEditor,
+} from "./_document-flush.js";
 import { withPositionLock } from "./_position-utils.js";
 import { parseDatabaseViewConfig, nanoid } from "./_property-utils.js";
 import { lockDocumentRows } from "./_row-lock-order.js";
@@ -149,6 +153,34 @@ async function collectionDefinitions(
     .orderBy(schema.documentPropertyDefinitions.position);
 }
 
+const formPageColumns = {
+  id: schema.documents.id,
+  title: schema.documents.title,
+  content: schema.documents.content,
+  bodyRevision: schema.documents.bodyRevision,
+  parentId: schema.documents.parentId,
+  ownerEmail: schema.documents.ownerEmail,
+  trashedAt: schema.documents.trashedAt,
+  createdAt: schema.documents.createdAt,
+  updatedAt: schema.documents.updatedAt,
+  liveBodySwitchedAt: schema.documents.liveBodySwitchedAt,
+};
+
+function inPlaceFormPage<
+  Page extends {
+    trashedAt: string | null;
+    parentId: string | null;
+    ownerEmail: string;
+  },
+>(database: ContentDatabaseRow, page: Page | null | undefined): Page | null {
+  return page &&
+    page.trashedAt === null &&
+    page.parentId === database.documentId &&
+    page.ownerEmail === database.ownerEmail
+    ? page
+    : null;
+}
+
 async function readFormPageDocument(
   db: ContentDb,
   database: ContentDatabaseRow,
@@ -157,28 +189,34 @@ async function readFormPageDocument(
   // guard:allow-unscoped — reads only the page attached to this collection's form, checked below to be in place under the collection with its owner; callers checked access to the collection or the page, and anyone who can read the form may read this page's title and body.
   const page = firstRow(
     await db
-      .select({
-        id: schema.documents.id,
-        title: schema.documents.title,
-        content: schema.documents.content,
-        bodyRevision: schema.documents.bodyRevision,
-        parentId: schema.documents.parentId,
-        ownerEmail: schema.documents.ownerEmail,
-        trashedAt: schema.documents.trashedAt,
-      })
+      .select(formPageColumns)
       .from(schema.documents)
       .where(eq(schema.documents.id, pageDocumentId))
       .limit(1),
   );
-  if (
-    !page ||
-    page.trashedAt !== null ||
-    page.parentId !== database.documentId ||
-    page.ownerEmail !== database.ownerEmail
-  ) {
-    return null;
-  }
-  return page;
+  return inPlaceFormPage(database, page);
+}
+
+async function readFormWithItsPage(
+  db: ContentDb,
+  database: ContentDatabaseRow,
+  which: SQL,
+) {
+  // guard:allow-unscoped — reads one form of this collection with the page it points at, in one statement so the body is the one the form pointed at when read; the page counts only in place under the collection with its owner, and callers checked access to the collection or the page.
+  const row = firstRow(
+    await db
+      .select({ settings: schema.contentForms, page: formPageColumns })
+      .from(schema.contentForms)
+      .leftJoin(
+        schema.documents,
+        eq(schema.documents.id, schema.contentForms.canvasDocumentId),
+      )
+      .where(and(eq(schema.contentForms.databaseId, database.id), which))
+      .limit(1),
+  );
+  return row
+    ? { settings: row.settings, page: inPlaceFormPage(database, row.page) }
+    : null;
 }
 
 async function canEditCollection(database: ContentDatabaseRow) {
@@ -214,10 +252,6 @@ function formPageFill(
   blocks: readonly FormPageQuestionBlockRead[],
   definitions: DefinitionRow[],
 ): ContentFormPageFill {
-  const blockIds = blocks.map((block) => block.blockId);
-  if (new Set(blockIds).size !== blockIds.length) {
-    return { status: "unavailable" };
-  }
   try {
     const questions = contentFormCanvasBlockQuestions(blocks, definitions);
     return {
@@ -241,15 +275,12 @@ function formPageFill(
 
 async function describeFormPage(input: {
   database: ContentDatabaseRow;
-  view: ContentDatabaseView;
-  settings: ContentFormRow | undefined;
+  attached: Awaited<ReturnType<typeof readFormWithItsPage>>;
   seesCollection: boolean;
-}): Promise<ContentFormPage> {
+}): Promise<SharedContentFormPage> {
   const db = getDb();
-  const pageDocumentId = input.settings?.canvasDocumentId ?? null;
-  const page = pageDocumentId
-    ? await readFormPageDocument(db, input.database, pageDocumentId)
-    : null;
+  const pageDocumentId = input.attached?.settings.canvasDocumentId ?? null;
+  const page = input.attached?.page ?? null;
   const blocks = page ? await readFormPageQuestionBlocks(page.content) : [];
   const asked = new Set(
     blocks.flatMap((block) => (block.data ? [block.data.propertyId] : [])),
@@ -261,13 +292,9 @@ async function describeFormPage(input: {
       (input.seesCollection || asked.has(definition.id)),
   );
   return {
-    databaseId: input.database.id,
-    viewId: input.view.id,
-    viewName: input.view.name,
-    databaseDocumentId: input.database.documentId,
     pageDocumentId,
     pageAvailable: page !== null,
-    canEdit: await canEditCollection(input.database),
+    canEdit: input.seesCollection && (await canEditCollection(input.database)),
     columns: [titleColumn(), ...definitions.map(contentFormPageColumn)],
     fill: page ? formPageFill(blocks, all) : null,
     page: page
@@ -284,6 +311,20 @@ async function describeFormPage(input: {
   };
 }
 
+function collectionFormPage(
+  database: ContentDatabaseRow,
+  view: ContentDatabaseView,
+  described: SharedContentFormPage,
+): ContentFormPage {
+  return {
+    databaseId: database.id,
+    viewId: view.id,
+    viewName: view.name,
+    databaseDocumentId: database.documentId,
+    ...described,
+  };
+}
+
 async function liveCollection(where: ReturnType<typeof eq>) {
   return firstRow(
     await getDb()
@@ -294,41 +335,39 @@ async function liveCollection(where: ReturnType<typeof eq>) {
   );
 }
 
-export async function readContentFormPage(
-  input: { documentId: string } | ContentFormIdentity,
-): Promise<{ form: ContentFormPage | null }> {
-  if ("documentId" in input) {
-    const access = await assertAccess("document", input.documentId, "viewer");
-    const parentId: unknown = access.resource.parentId;
-    if (typeof parentId !== "string" || !parentId) return { form: null };
-    const database = await liveCollection(
-      eq(schema.contentDatabases.documentId, parentId),
-    );
-    if (!database) return { form: null };
-    const db = getDb();
-    const settings = firstRow(
-      await db
-        .select()
-        .from(schema.contentForms)
-        .where(
-          and(
-            eq(schema.contentForms.databaseId, database.id),
-            eq(schema.contentForms.canvasDocumentId, input.documentId),
-          ),
-        )
-        .limit(1),
-    );
-    const view = settings ? formView(database, settings.viewId) : null;
-    if (!view) return { form: null };
-    return {
-      form: await describeFormPage({
-        database,
-        view,
-        settings,
-        seesCollection: await canViewCollection(database),
-      }),
-    };
-  }
+async function readFormPageOfDocument(
+  documentId: string,
+): Promise<ContentFormPageRead> {
+  const access = await assertAccess("document", documentId, "viewer");
+  const parentId: unknown = access.resource.parentId;
+  if (typeof parentId !== "string" || !parentId) return { form: null };
+  const database = await liveCollection(
+    eq(schema.contentDatabases.documentId, parentId),
+  );
+  if (!database) return { form: null };
+  const attached = await readFormWithItsPage(
+    getDb(),
+    database,
+    eq(schema.contentForms.canvasDocumentId, documentId),
+  );
+  const view = attached ? formView(database, attached.settings.viewId) : null;
+  if (!view) return { form: null };
+  const seesCollection = await canViewCollection(database);
+  const described = await describeFormPage({
+    database,
+    attached,
+    seesCollection,
+  });
+  return {
+    form: seesCollection
+      ? collectionFormPage(database, view, described)
+      : described,
+  };
+}
+
+async function readFormPageOfView(
+  input: ContentFormIdentity,
+): Promise<{ form: ContentFormPage }> {
   const database = await liveCollection(
     eq(schema.contentDatabases.id, input.databaseId),
   );
@@ -346,18 +385,26 @@ export async function readContentFormPage(
       statusCode: 400,
     });
   }
-  const settings = await readContentFormRow(getDb(), {
-    databaseId: database.id,
-    viewId: view.id,
-  });
+  const attached = await readFormWithItsPage(
+    getDb(),
+    database,
+    eq(schema.contentForms.viewId, view.id),
+  );
   return {
-    form: await describeFormPage({
+    form: collectionFormPage(
       database,
       view,
-      settings,
-      seesCollection: true,
-    }),
+      await describeFormPage({ database, attached, seesCollection: true }),
+    ),
   };
+}
+
+export async function readContentFormPage(
+  input: { documentId: string } | ContentFormIdentity,
+): Promise<ContentFormPageRead> {
+  return "documentId" in input
+    ? readFormPageOfDocument(input.documentId)
+    : readFormPageOfView(input);
 }
 
 function formPageDocumentId(
@@ -415,8 +462,8 @@ function seedPageContent(
 }
 
 async function readBackFormPage(form: ContentFormIdentity, documentId: string) {
-  const read = await readContentFormPage(form);
-  if (!read.form || read.form.pageDocumentId !== documentId) {
+  const read = await readFormPageOfView(form);
+  if (read.form.pageDocumentId !== documentId) {
     fail("This form's page could not be read back.", {
       errorCode: "form_unavailable",
       statusCode: 409,
@@ -435,12 +482,31 @@ async function attachedFormPage(
     : null;
 }
 
+interface SeedPage {
+  title: string;
+  content: string;
+}
+
+function neverUsedSeedPage(
+  page: NonNullable<Awaited<ReturnType<typeof readFormPageDocument>>>,
+  seed: SeedPage,
+) {
+  return (
+    page.content === seed.content &&
+    page.title === seed.title &&
+    page.bodyRevision === 0 &&
+    page.updatedAt === page.createdAt &&
+    page.liveBodySwitchedAt === null
+  );
+}
+
 async function discardUnusedSeedPage(
   database: ContentDatabaseRow,
   pageDocumentId: string,
-  seedContent: string,
+  seed: SeedPage,
   ctx: ActionRunContext | undefined,
 ) {
+  if (await hasOpenDocumentEditor(pageDocumentId)) return;
   const discarded = await getDb().transaction(async (transaction) => {
     const tx = transaction as unknown as ContentDb;
     await lockContentDatabaseMutation(tx, database.id);
@@ -452,7 +518,7 @@ async function discardUnusedSeedPage(
       alsoLockDatabaseIds: [database.id],
     });
     const page = await readFormPageDocument(tx, database, pageDocumentId);
-    if (!page || page.content !== seedContent) return false;
+    if (!page || !neverUsedSeedPage(page, seed)) return false;
     const attached = firstRow(
       await tx
         .select({ viewId: schema.contentForms.viewId })
@@ -509,7 +575,10 @@ export async function createContentFormPage(
           await discardUnusedSeedPage(
             database,
             keyedPageId,
-            seedPageContent(view, definitions, keyedPageId),
+            {
+              title: view.name,
+              content: seedPageContent(view, definitions, keyedPageId),
+            },
             ctx,
           );
         }
@@ -521,13 +590,16 @@ export async function createContentFormPage(
       }
       const pageDocumentId =
         keyedPageId ?? formPageDocumentId(form, actor, randomUUID());
-      const seedContent = seedPageContent(view, definitions, pageDocumentId);
+      const seed = {
+        title: view.name,
+        content: seedPageContent(view, definitions, pageDocumentId),
+      };
       const created = await createDocument.run(
         {
           id: pageDocumentId,
-          title: view.name,
+          title: seed.title,
           parentId: database.documentId,
-          content: seedContent,
+          content: seed.content,
           preserveLeadingTitleHeading: false,
         },
         ctx,
@@ -540,12 +612,12 @@ export async function createContentFormPage(
         );
       } catch (error) {
         if (error instanceof ActionContractError) {
-          await discardUnusedSeedPage(database, created.id, seedContent, ctx);
+          await discardUnusedSeedPage(database, created.id, seed, ctx);
         }
         throw error;
       }
       if (settings.canvasDocumentId !== created.id) {
-        await discardUnusedSeedPage(database, created.id, seedContent, ctx);
+        await discardUnusedSeedPage(database, created.id, seed, ctx);
         if (!settings.canvasDocumentId) {
           fail(
             "The form's page was made, but the form could not be pointed at it.",

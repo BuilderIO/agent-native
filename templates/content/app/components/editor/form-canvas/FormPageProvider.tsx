@@ -5,7 +5,11 @@ import {
   isChoiceFormQuestionKind,
   type FormQuestionKind,
 } from "@shared/form-canvas";
-import type { ContentFormPage } from "@shared/form-page-schemas";
+import {
+  isCollectionFormPage,
+  type ContentFormPage,
+  type SharedContentFormPage,
+} from "@shared/form-page-schemas";
 import { FORM_QUESTION_TAG } from "@shared/form-question-block";
 import {
   useCallback,
@@ -58,7 +62,7 @@ export function mayBeFormPage(
 }
 
 export function mergeFormCanvasColumns(
-  form: ContentFormPage | null,
+  form: ContentFormPage | SharedContentFormPage | null,
   overlays: ReadonlyMap<string, Overlay>,
 ): Map<string, FormCanvasColumn> {
   const columns = new Map<string, FormCanvasColumn>();
@@ -129,7 +133,7 @@ function FormPageCanvas({
   children,
 }: {
   active: boolean;
-  form: ContentFormPage | null;
+  form: ContentFormPage | SharedContentFormPage | null;
   loading: boolean;
   canEdit: boolean;
   children: ReactNode;
@@ -139,8 +143,9 @@ function FormPageCanvas({
   const [overlays, setOverlays] = useState<ReadonlyMap<string, Overlay>>(
     () => new Map(),
   );
-  const formRef = useRef(form);
-  formRef.current = form;
+  const collectionForm = form && isCollectionFormPage(form) ? form : null;
+  const formRef = useRef(collectionForm);
+  formRef.current = collectionForm;
   const creating = useRef(new Map<string, Promise<boolean>>());
   const pendingCreates = useRef(
     new Map<string, { kind: FormQuestionKind; name: string }>(),
@@ -248,7 +253,7 @@ function FormPageCanvas({
       mode: "edit",
       form,
       loading,
-      canEdit: canEdit && !!form?.canEdit,
+      canEdit: canEdit && !!collectionForm?.canEdit,
       columns,
       prepareQuestion: (kind) => {
         const propertyId = mintQuestionColumnId();
@@ -348,6 +353,7 @@ function FormPageCanvas({
     }),
     [
       canEdit,
+      collectionForm,
       columns,
       createColumn,
       form,

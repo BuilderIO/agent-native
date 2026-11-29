@@ -3,6 +3,7 @@ import type { FormQuestionKind } from "@shared/form-canvas";
 import type {
   ContentFormPage,
   ContentFormPageColumn,
+  SharedContentFormPage,
 } from "@shared/form-page-schemas";
 import { createContext, useContext } from "react";
 
@@ -20,7 +21,7 @@ export interface PreparedFormQuestion {
 
 export interface FormCanvasEditValue {
   mode: "edit";
-  form: ContentFormPage | null;
+  form: ContentFormPage | SharedContentFormPage | null;
   loading: boolean;
   canEdit: boolean;
   columns: ReadonlyMap<string, FormCanvasColumn>;

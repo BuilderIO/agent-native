@@ -1,5 +1,9 @@
 import { callAction, useActionQuery } from "@agent-native/core/client/hooks";
-import type { ContentFormPageRead } from "@shared/form-page-schemas";
+import {
+  isCollectionFormPage,
+  type ContentFormPage,
+  type ContentFormPageRead,
+} from "@shared/form-page-schemas";
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback } from "react";
 
@@ -22,15 +26,22 @@ export type ContentFormPageParams =
   | { documentId: string }
   | { databaseId: string; viewId: string };
 
-export function isReadOfContentFormPage(
+type ContentFormPageReadOf<Params extends ContentFormPageParams> =
+  Params extends { documentId: string }
+    ? ContentFormPageRead
+    : { form: ContentFormPage };
+
+export function isReadOfContentFormPage<Params extends ContentFormPageParams>(
   read: ContentFormPageRead | undefined,
-  params: ContentFormPageParams | undefined,
-): read is ContentFormPageRead {
+  params: Params | undefined,
+): read is ContentFormPageReadOf<Params> {
   const form = read?.form;
   if (!form || !params) return false;
   return "documentId" in params
     ? form.pageDocumentId === params.documentId
-    : form.databaseId === params.databaseId && form.viewId === params.viewId;
+    : isCollectionFormPage(form) &&
+        form.databaseId === params.databaseId &&
+        form.viewId === params.viewId;
 }
 
 export function useContentFormPage(
