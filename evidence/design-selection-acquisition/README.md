@@ -1,6 +1,6 @@
 # Selecting, resizing and rotating on the Design canvas
 
-[Product PR #10133](https://github.com/BuilderIO/agent-native/pull/10133) · Baseline `d1b251145a` · Candidate `63ca31b311`
+[Product PR #10133](https://github.com/BuilderIO/agent-native/pull/10133) · Baseline `d1b251145a` · Candidate `f15ccbfe81`
 
 Chromium and Firefox drove the actual overview canvas component and the compiled editor bridge in a CSS-scaled iframe. Each browser ran the same coordinates with a 320 × 200 element at 100% and 32% zoom. Small-object checks used 24 × 24 document pixels (7.68 × 7.68 screen pixels at 32%). These are mounted interaction tests. The fixture supplied the screen data locally and did not exercise account login or SQL persistence.
 
@@ -10,10 +10,10 @@ Each of the three surfaces (frame, ordinary inner element, rectangle with a radi
 
 | Browser | Intended | Baseline first press | Candidate first press | Baseline wrong results | Candidate wrong results | Median pointer travel, base → candidate |
 |---|---|---:|---:|---|---|---:|
-| Chromium | corner | 14/42 | 42/42 | 13 edge, 3 move, 8 none, 4 radius | 0 | 132 → 131 ms |
-| Chromium | rotate | 18/36 | 32/36 | 2 move, 16 none | 4 none | 131 → 132 ms |
-| Firefox | corner | 11/42 | 42/42 | 13 edge, 3 move, 11 none, 4 radius | 0 | 129 → 128 ms |
-| Firefox | rotate | 18/36 | 30/36 | 1 move, 17 none | 6 none | 130 → 130 ms |
+| Chromium | corner | 14/42 | 42/42 | 13 edge, 3 move, 8 none, 4 radius | 0 | 132 → 133 ms |
+| Chromium | rotate | 18/36 | 36/36 | 2 move, 16 none | 0 | 131 → 133 ms |
+| Firefox | corner | 11/42 | 42/42 | 13 edge, 3 move, 11 none, 4 radius | 0 | 129 → 129 ms |
+| Firefox | rotate | 18/36 | 36/36 | 1 move, 17 none | 0 | 130 → 130 ms |
 
 Timing in this table is elapsed wall time for scripted mouse travel, ending immediately before hit inspection and the press. Browser scheduling controls this number. It measures neither reaction time nor human speed.
 
@@ -23,9 +23,9 @@ Chromium replayed three predefined sequences on each surface at each zoom, six i
 
 | Task | Baseline misses → candidate | Terminal failures out of 6, base → candidate | Active time to success, base → candidate | Wall time to success, base → candidate |
 |---|---:|---:|---:|---:|
-| inside | 8 → 0 | 0 → 0 | 465 → 198 ms | 787 → 198 ms |
-| outside | 8 → 0 | 0 → 0 | 522 → 230 ms | 850 → 230 ms |
-| rotation | 3 → 0 | 0 → 0 | 305 → 224 ms | 389 → 224 ms |
+| inside | 8 → 0 | 0 → 0 | 465 → 199 ms | 787 → 199 ms |
+| outside | 8 → 0 | 0 → 0 | 522 → 200 ms | 850 → 200 ms |
+| rotation | 3 → 0 | 0 → 0 | 305 → 196 ms | 389 → 196 ms |
 
 ## Effective width by approach
 
@@ -34,6 +34,8 @@ The maps sample the winning DOM target at one-screen-pixel grid intervals near t
 ![Hit maps at normal zoom](hit-map-100.png)
 
 ![Hit maps at overview zoom](hit-map-32.png)
+
+![Tiny object maps at both zooms](tiny-hit-map.png)
 
 The following are Chromium estimates of the usable chord through the corner after overlays take priority. Each figure is the number of winning 1 px samples along the approach multiplied by sample spacing (1 px horizontal or vertical, √2 diagonally). Rasterization and boundary inclusion introduce roughly one sample of uncertainty. These are approach widths for a specified aim point, not a distribution of human endpoints.
 

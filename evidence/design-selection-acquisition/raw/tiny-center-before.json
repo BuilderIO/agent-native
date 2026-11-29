@@ -1,0 +1,90 @@
+[
+  {
+    "kind": "frame",
+    "zoom": 1,
+    "start": {
+      "x": 438,
+      "y": 285,
+      "width": 24,
+      "height": 24
+    },
+    "end": [
+      {
+        "selected": {
+          "x": 0,
+          "y": 0,
+          "width": 24,
+          "height": 24
+        }
+      },
+      {
+        "selected": {
+          "x": 6,
+          "y": 4,
+          "width": 24,
+          "height": 24
+        }
+      }
+    ]
+  },
+  {
+    "kind": "frame",
+    "zoom": 0.32,
+    "start": {
+      "x": 446.15997314453125,
+      "y": 312.1999816894531,
+      "width": 7.67999267578125,
+      "height": 7.680023193359375
+    },
+    "end": [
+      {
+        "selected": {
+          "x": 0,
+          "y": 0,
+          "width": 24,
+          "height": 24
+        }
+      },
+      {
+        "selected": {
+          "x": 0,
+          "y": 0,
+          "width": 43,
+          "height": 37
+        }
+      }
+    ]
+  },
+  {
+    "kind": "plain",
+    "zoom": 1,
+    "start": {
+      "x": 200,
+      "y": 160,
+      "width": 24,
+      "height": 24
+    },
+    "end": {
+      "x": 206,
+      "y": 164,
+      "width": 24,
+      "height": 24
+    }
+  },
+  {
+    "kind": "plain",
+    "zoom": 0.32,
+    "start": {
+      "x": 200,
+      "y": 160,
+      "width": 7.6875,
+      "height": 7.6875
+    },
+    "end": {
+      "x": 206.078125,
+      "y": 164.15625,
+      "width": 7.6875,
+      "height": 7.6875
+    }
+  }
+]

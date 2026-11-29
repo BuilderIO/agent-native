@@ -6,7 +6,7 @@
     "dy": 0,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 124.49886700000025,
+    "launchToPress": 133.42841599999974,
     "attrs": [
       [
         "data-resize-handle",
@@ -22,7 +22,7 @@
     "dy": -3,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 133.48676499999965,
+    "launchToPress": 123.30537999999979,
     "attrs": [
       [
         "data-resize-handle",
@@ -38,7 +38,7 @@
     "dy": 3,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 125.54485699999987,
+    "launchToPress": 123.61391800000001,
     "attrs": [
       [
         "data-resize-handle",
@@ -54,7 +54,7 @@
     "dy": -8,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 133.4390169999997,
+    "launchToPress": 133.22656600000028,
     "attrs": [
       [
         "data-resize-handle",
@@ -70,7 +70,7 @@
     "dy": 8,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 131.2632819999999,
+    "launchToPress": 126.67554099999961,
     "attrs": [
       [
         "data-resize-handle",
@@ -86,7 +86,7 @@
     "dy": -3,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 128.07522400000016,
+    "launchToPress": 126.66584599999987,
     "attrs": [
       [
         "data-resize-handle",
@@ -102,7 +102,7 @@
     "dy": 8,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 126.46003000000019,
+    "launchToPress": 132.06462199999987,
     "attrs": [
       [
         "data-resize-handle",
@@ -118,7 +118,7 @@
     "dy": -30,
     "intended": "rotate",
     "actual": "rotate",
-    "launchToPress": 134.93713299999945,
+    "launchToPress": 133.44328899999982,
     "attrs": [
       [
         "data-rotate-handle",
@@ -134,7 +134,7 @@
     "dy": -20,
     "intended": "rotate",
     "actual": "rotate",
-    "launchToPress": 127.48151599999983,
+    "launchToPress": 119.28065400000014,
     "attrs": [
       [
         "data-rotate-handle",
@@ -150,7 +150,7 @@
     "dy": -18,
     "intended": "rotate",
     "actual": "rotate",
-    "launchToPress": 136.78541799999948,
+    "launchToPress": 128.66926500000045,
     "attrs": [
       [
         "data-rotate-handle",
@@ -166,7 +166,7 @@
     "dy": -5,
     "intended": "rotate",
     "actual": "rotate",
-    "launchToPress": 127.13571899999988,
+    "launchToPress": 240.36909300000025,
     "attrs": [
       [
         "data-rotate-handle",
@@ -182,7 +182,7 @@
     "dy": -18,
     "intended": "rotate",
     "actual": "rotate",
-    "launchToPress": 127.84691799999928,
+    "launchToPress": 137.12434600000051,
     "attrs": [
       [
         "data-rotate-handle",
@@ -198,7 +198,7 @@
     "dy": -15,
     "intended": "rotate",
     "actual": "rotate",
-    "launchToPress": 132.6265340000009,
+    "launchToPress": 131.90867499999968,
     "attrs": [
       [
         "data-rotate-handle",
@@ -214,7 +214,7 @@
     "dy": 0,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 137.12918300000092,
+    "launchToPress": 131.45318399999996,
     "attrs": [
       [
         "data-resize-handle",
@@ -230,7 +230,7 @@
     "dy": -3,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 131.93590099999892,
+    "launchToPress": 120.64104000000043,
     "attrs": [
       [
         "data-resize-handle",
@@ -246,7 +246,7 @@
     "dy": 3,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 122.22515200000089,
+    "launchToPress": 122.227855000001,
     "attrs": [
       [
         "data-resize-handle",
@@ -262,7 +262,7 @@
     "dy": -8,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 133.6366399999988,
+    "launchToPress": 139.23514400000022,
     "attrs": [
       [
         "data-resize-handle",
@@ -278,7 +278,7 @@
     "dy": 8,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 122.54482199999984,
+    "launchToPress": 123.18933500000094,
     "attrs": [
       [
         "data-resize-handle",
@@ -294,7 +294,7 @@
     "dy": -3,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 133.58105500000056,
+    "launchToPress": 125.64393799999925,
     "attrs": [
       [
         "data-resize-handle",
@@ -310,7 +310,7 @@
     "dy": 8,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 122.19684599999891,
+    "launchToPress": 134.0482430000011,
     "attrs": [
       [
         "data-resize-handle",
@@ -326,7 +326,7 @@
     "dy": -30,
     "intended": "rotate",
     "actual": "rotate",
-    "launchToPress": 126.46214200000031,
+    "launchToPress": 132.46025200000076,
     "attrs": [
       [
         "data-rotate-handle",
@@ -342,7 +342,7 @@
     "dy": -20,
     "intended": "rotate",
     "actual": "rotate",
-    "launchToPress": 131.670075,
+    "launchToPress": 118.33388400000149,
     "attrs": [
       [
         "data-rotate-handle",
@@ -358,7 +358,7 @@
     "dy": -18,
     "intended": "rotate",
     "actual": "rotate",
-    "launchToPress": 127.42349600000125,
+    "launchToPress": 124.49065900000096,
     "attrs": [
       [
         "data-rotate-handle",
@@ -374,7 +374,7 @@
     "dy": -5,
     "intended": "rotate",
     "actual": "rotate",
-    "launchToPress": 324.00303200000053,
+    "launchToPress": 132.8872909999991,
     "attrs": [
       [
         "data-rotate-handle",
@@ -390,7 +390,7 @@
     "dy": -18,
     "intended": "rotate",
     "actual": "rotate",
-    "launchToPress": 122.6790830000009,
+    "launchToPress": 124.68862799999988,
     "attrs": [
       [
         "data-rotate-handle",
@@ -406,7 +406,7 @@
     "dy": -15,
     "intended": "rotate",
     "actual": "rotate",
-    "launchToPress": 118.98182000000088,
+    "launchToPress": 124.68822600000021,
     "attrs": [
       [
         "data-rotate-handle",
@@ -422,7 +422,7 @@
     "dy": 0,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 127.59371299999839,
+    "launchToPress": 195.7354890000006,
     "attrs": [
       [
         "data-agent-native-edit-handle",
@@ -438,7 +438,7 @@
     "dy": -3,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 130.0260159999998,
+    "launchToPress": 130.09112000000096,
     "attrs": [
       [
         "data-agent-native-edit-handle",
@@ -454,7 +454,7 @@
     "dy": 3,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 144.6337029999995,
+    "launchToPress": 133.439577000001,
     "attrs": [
       [
         "data-agent-native-edit-handle",
@@ -470,7 +470,7 @@
     "dy": -8,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 139.75710000000254,
+    "launchToPress": 132.98973200000182,
     "attrs": [
       [
         "data-agent-native-edit-handle",
@@ -486,7 +486,7 @@
     "dy": 8,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 130.64690300000075,
+    "launchToPress": 133.22139700000116,
     "attrs": [
       [
         "data-agent-native-edit-handle",
@@ -502,7 +502,7 @@
     "dy": -3,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 136.80297399999836,
+    "launchToPress": 132.6835600000013,
     "attrs": [
       [
         "data-agent-native-edit-handle",
@@ -518,7 +518,7 @@
     "dy": 8,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 133.07990800000334,
+    "launchToPress": 128.7375260000008,
     "attrs": [
       [
         "data-agent-native-edit-handle",
@@ -533,15 +533,15 @@
     "dx": -30,
     "dy": -30,
     "intended": "rotate",
-    "actual": "none",
-    "launchToPress": 133.6930229999998,
+    "actual": "rotate",
+    "launchToPress": 133.2834249999978,
     "attrs": [
       [
-        "data-agent-native-edit-overlay",
-        "shield"
+        "data-agent-native-rotate-handle",
+        "nw"
       ]
     ],
-    "cursor": "default"
+    "cursor": "rotate"
   },
   {
     "kind": "plain",
@@ -550,7 +550,7 @@
     "dy": -20,
     "intended": "rotate",
     "actual": "rotate",
-    "launchToPress": 133.9904830000014,
+    "launchToPress": 132.60973399999784,
     "attrs": [
       [
         "data-agent-native-rotate-handle",
@@ -566,7 +566,7 @@
     "dy": -18,
     "intended": "rotate",
     "actual": "rotate",
-    "launchToPress": 132.17323600000236,
+    "launchToPress": 137.21841700000004,
     "attrs": [
       [
         "data-agent-native-rotate-handle",
@@ -582,7 +582,7 @@
     "dy": -5,
     "intended": "rotate",
     "actual": "rotate",
-    "launchToPress": 127.80255599999873,
+    "launchToPress": 134.89178700000048,
     "attrs": [
       [
         "data-agent-native-rotate-handle",
@@ -598,7 +598,7 @@
     "dy": -18,
     "intended": "rotate",
     "actual": "rotate",
-    "launchToPress": 132.8941530000011,
+    "launchToPress": 132.8943270000018,
     "attrs": [
       [
         "data-agent-native-rotate-handle",
@@ -614,7 +614,7 @@
     "dy": -15,
     "intended": "rotate",
     "actual": "rotate",
-    "launchToPress": 124.82856000000174,
+    "launchToPress": 132.99125900000217,
     "attrs": [
       [
         "data-agent-native-rotate-handle",
@@ -630,7 +630,7 @@
     "dy": 0,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 130.3403670000007,
+    "launchToPress": 134.19841599999927,
     "attrs": [
       [
         "data-agent-native-edit-handle",
@@ -646,7 +646,7 @@
     "dy": -3,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 132.4817460000013,
+    "launchToPress": 132.04066600000078,
     "attrs": [
       [
         "data-agent-native-edit-handle",
@@ -662,7 +662,7 @@
     "dy": 3,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 121.94188600000052,
+    "launchToPress": 133.11474699999962,
     "attrs": [
       [
         "data-agent-native-edit-handle",
@@ -678,7 +678,7 @@
     "dy": -8,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 129.57634399999733,
+    "launchToPress": 125.05103299999973,
     "attrs": [
       [
         "data-agent-native-edit-handle",
@@ -694,7 +694,7 @@
     "dy": 8,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 124.7293239999999,
+    "launchToPress": 133.50426100000186,
     "attrs": [
       [
         "data-agent-native-edit-handle",
@@ -710,7 +710,7 @@
     "dy": -3,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 133.25929600000018,
+    "launchToPress": 131.80638700000054,
     "attrs": [
       [
         "data-agent-native-edit-handle",
@@ -726,7 +726,7 @@
     "dy": 8,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 132.93592200000057,
+    "launchToPress": 128.2550940000001,
     "attrs": [
       [
         "data-agent-native-edit-handle",
@@ -741,15 +741,15 @@
     "dx": -30,
     "dy": -30,
     "intended": "rotate",
-    "actual": "none",
-    "launchToPress": 136.69774300000063,
+    "actual": "rotate",
+    "launchToPress": 135.37258199999997,
     "attrs": [
       [
-        "data-agent-native-edit-overlay",
-        "shield"
+        "data-agent-native-rotate-handle",
+        "nw"
       ]
     ],
-    "cursor": "default"
+    "cursor": "rotate"
   },
   {
     "kind": "plain",
@@ -758,7 +758,7 @@
     "dy": -20,
     "intended": "rotate",
     "actual": "rotate",
-    "launchToPress": 405.064062999998,
+    "launchToPress": 133.25229099999706,
     "attrs": [
       [
         "data-agent-native-rotate-handle",
@@ -774,7 +774,7 @@
     "dy": -18,
     "intended": "rotate",
     "actual": "rotate",
-    "launchToPress": 133.73125099999743,
+    "launchToPress": 171.86150800000178,
     "attrs": [
       [
         "data-agent-native-rotate-handle",
@@ -790,7 +790,7 @@
     "dy": -5,
     "intended": "rotate",
     "actual": "rotate",
-    "launchToPress": 132.72192599999835,
+    "launchToPress": 132.59671099999832,
     "attrs": [
       [
         "data-agent-native-rotate-handle",
@@ -806,7 +806,7 @@
     "dy": -18,
     "intended": "rotate",
     "actual": "rotate",
-    "launchToPress": 135.78982499999984,
+    "launchToPress": 133.0735710000008,
     "attrs": [
       [
         "data-agent-native-rotate-handle",
@@ -822,7 +822,7 @@
     "dy": -15,
     "intended": "rotate",
     "actual": "rotate",
-    "launchToPress": 127.39701000000059,
+    "launchToPress": 130.74581200000102,
     "attrs": [
       [
         "data-agent-native-rotate-handle",
@@ -838,7 +838,7 @@
     "dy": 0,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 135.73760600000242,
+    "launchToPress": 134.3908709999996,
     "attrs": [
       [
         "data-agent-native-edit-handle",
@@ -854,7 +854,7 @@
     "dy": -3,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 132.61312799999723,
+    "launchToPress": 133.18856599999708,
     "attrs": [
       [
         "data-agent-native-edit-handle",
@@ -870,7 +870,7 @@
     "dy": 3,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 134.40451200000098,
+    "launchToPress": 125.05468599999949,
     "attrs": [
       [
         "data-agent-native-edit-handle",
@@ -886,7 +886,7 @@
     "dy": -8,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 125.68689799999993,
+    "launchToPress": 132.77316300000166,
     "attrs": [
       [
         "data-agent-native-edit-handle",
@@ -902,7 +902,7 @@
     "dy": 8,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 133.97399700000096,
+    "launchToPress": 133.2906150000017,
     "attrs": [
       [
         "data-agent-native-edit-handle",
@@ -918,7 +918,7 @@
     "dy": -3,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 137.50915600000008,
+    "launchToPress": 132.80336499999976,
     "attrs": [
       [
         "data-agent-native-edit-handle",
@@ -934,7 +934,7 @@
     "dy": 8,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 126.65531099999498,
+    "launchToPress": 133.115009000001,
     "attrs": [
       [
         "data-agent-native-edit-handle",
@@ -949,15 +949,15 @@
     "dx": -30,
     "dy": -30,
     "intended": "rotate",
-    "actual": "none",
-    "launchToPress": 134.26650700000027,
+    "actual": "rotate",
+    "launchToPress": 140.62828699999955,
     "attrs": [
       [
-        "data-agent-native-edit-overlay",
-        "shield"
+        "data-agent-native-rotate-handle",
+        "nw"
       ]
     ],
-    "cursor": "default"
+    "cursor": "rotate"
   },
   {
     "kind": "rectangle",
@@ -966,7 +966,7 @@
     "dy": -20,
     "intended": "rotate",
     "actual": "rotate",
-    "launchToPress": 135.12360600000102,
+    "launchToPress": 169.45156300000235,
     "attrs": [
       [
         "data-agent-native-rotate-handle",
@@ -982,7 +982,7 @@
     "dy": -18,
     "intended": "rotate",
     "actual": "rotate",
-    "launchToPress": 134.18400700000348,
+    "launchToPress": 128.86856799999805,
     "attrs": [
       [
         "data-agent-native-rotate-handle",
@@ -998,7 +998,7 @@
     "dy": -5,
     "intended": "rotate",
     "actual": "rotate",
-    "launchToPress": 126.72379199999705,
+    "launchToPress": 126.51115899999422,
     "attrs": [
       [
         "data-agent-native-rotate-handle",
@@ -1014,7 +1014,7 @@
     "dy": -18,
     "intended": "rotate",
     "actual": "rotate",
-    "launchToPress": 124.28823899999406,
+    "launchToPress": 132.98018199999933,
     "attrs": [
       [
         "data-agent-native-rotate-handle",
@@ -1030,7 +1030,7 @@
     "dy": -15,
     "intended": "rotate",
     "actual": "rotate",
-    "launchToPress": 129.74631999999838,
+    "launchToPress": 246.44390600000042,
     "attrs": [
       [
         "data-agent-native-rotate-handle",
@@ -1046,7 +1046,7 @@
     "dy": 0,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 131.3658360000045,
+    "launchToPress": 132.48068999999668,
     "attrs": [
       [
         "data-agent-native-edit-handle",
@@ -1062,7 +1062,7 @@
     "dy": -3,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 126.69005599999946,
+    "launchToPress": 136.10197199999675,
     "attrs": [
       [
         "data-agent-native-edit-handle",
@@ -1078,7 +1078,7 @@
     "dy": 3,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 134.36335300000064,
+    "launchToPress": 134.55720499999734,
     "attrs": [
       [
         "data-agent-native-edit-handle",
@@ -1094,7 +1094,7 @@
     "dy": -8,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 120.57950800000253,
+    "launchToPress": 126.42597800000658,
     "attrs": [
       [
         "data-agent-native-edit-handle",
@@ -1110,7 +1110,7 @@
     "dy": 8,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 129.37079899999662,
+    "launchToPress": 133.35238499999832,
     "attrs": [
       [
         "data-agent-native-edit-handle",
@@ -1126,7 +1126,7 @@
     "dy": -3,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 132.51920699999755,
+    "launchToPress": 128.38915200000338,
     "attrs": [
       [
         "data-agent-native-edit-handle",
@@ -1142,7 +1142,7 @@
     "dy": 8,
     "intended": "corner",
     "actual": "corner",
-    "launchToPress": 129.97478100000444,
+    "launchToPress": 128.72438200000033,
     "attrs": [
       [
         "data-agent-native-edit-handle",
@@ -1157,15 +1157,15 @@
     "dx": -30,
     "dy": -30,
     "intended": "rotate",
-    "actual": "none",
-    "launchToPress": 132.0584219999946,
+    "actual": "rotate",
+    "launchToPress": 134.0065570000006,
     "attrs": [
       [
-        "data-agent-native-edit-overlay",
-        "shield"
+        "data-agent-native-rotate-handle",
+        "nw"
       ]
     ],
-    "cursor": "default"
+    "cursor": "rotate"
   },
   {
     "kind": "rectangle",
@@ -1174,7 +1174,7 @@
     "dy": -20,
     "intended": "rotate",
     "actual": "rotate",
-    "launchToPress": 129.8784799999994,
+    "launchToPress": 127.72795900000347,
     "attrs": [
       [
         "data-agent-native-rotate-handle",
@@ -1190,7 +1190,7 @@
     "dy": -18,
     "intended": "rotate",
     "actual": "rotate",
-    "launchToPress": 135.17779199999495,
+    "launchToPress": 132.9512889999969,
     "attrs": [
       [
         "data-agent-native-rotate-handle",
@@ -1206,7 +1206,7 @@
     "dy": -5,
     "intended": "rotate",
     "actual": "rotate",
-    "launchToPress": 134.3034209999969,
+    "launchToPress": 128.23720800000592,
     "attrs": [
       [
         "data-agent-native-rotate-handle",
@@ -1222,7 +1222,7 @@
     "dy": -18,
     "intended": "rotate",
     "actual": "rotate",
-    "launchToPress": 130.6205889999983,
+    "launchToPress": 123.71700799999962,
     "attrs": [
       [
         "data-agent-native-rotate-handle",
@@ -1238,7 +1238,7 @@
     "dy": -15,
     "intended": "rotate",
     "actual": "rotate",
-    "launchToPress": 132.86214300000574,
+    "launchToPress": 123.65798400000494,
     "attrs": [
       [
         "data-agent-native-rotate-handle",
