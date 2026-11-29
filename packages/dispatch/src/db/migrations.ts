@@ -1,5 +1,7 @@
 import { type DbExec, type MigrationEntry } from "@agent-native/core/db";
 
+import { googleBrokerAdmissionSchema } from "./google-broker-admission.js";
+
 const dispatchTimestampColumns: Record<string, string[]> = {
   dispatch_destinations: ["created_at", "updated_at"],
   dispatch_identity_links: ["created_at", "updated_at"],
@@ -373,5 +375,10 @@ export const dispatchMigrations: MigrationEntry[] = [
         END IF;
       END $$;
     `,
+  },
+  {
+    version: 11,
+    name: "google-broker-grants-rate-and-audit",
+    sql: googleBrokerAdmissionSchema.join(";\n"),
   },
 ];

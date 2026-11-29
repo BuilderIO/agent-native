@@ -303,3 +303,59 @@ describe("dispatch migrations", () => {
     ]);
   });
 });
+
+it("admits and audits only active grants for the verified app and service", async () => {
+  const [
+    { getDbExec, runMigrations },
+    { dispatchMigrations },
+    { createGoogleBrokerAdmission },
+  ] = await Promise.all([
+    import("@agent-native/core/db"),
+    import("./migrations.js"),
+    import("./google-broker-admission.js"),
+  ]);
+  await runMigrations(dispatchMigrations, { table: "dispatch_migrations" })({});
+  const db = getDbExec();
+  const admission = createGoogleBrokerAdmission((query) => db.execute(query));
+  const handle = await admission.issue({
+    userId: "owner",
+    accountId: "google-account",
+    appId: "mail",
+    service: "gmail",
+  });
+  const request = {
+    handle,
+    verifiedAppId: "mail",
+    service: "gmail",
+    operation: "listMail",
+  } as const;
+  expect(await admission.list("other-user")).toEqual([]);
+  const [grant] = await admission.list("owner");
+  if (typeof grant?.id !== "string") throw new Error("Expected a grant id");
+  expect(grant.id).not.toBe(handle);
+  await expect(admission.revoke("other-user", grant.id)).resolves.toBe(false);
+  await expect(
+    admission.admit({ ...request, verifiedAppId: "calendar" }),
+  ).resolves.toEqual({ status: "denied" });
+  await expect(
+    admission.admit({ ...request, service: "drive" }),
+  ).resolves.toEqual({ status: "denied" });
+  await expect(admission.admit(request)).resolves.toEqual({
+    status: "admitted",
+    userId: "owner",
+    accountId: "google-account",
+  });
+  await expect(admission.revoke("owner", grant.id)).resolves.toBe(true);
+  await expect(admission.admit(request)).resolves.toEqual({ status: "denied" });
+  const audit = await db.execute(
+    "SELECT owner_user_id, app_id, service, operation FROM dispatch_google_broker_audit",
+  );
+  expect(audit.rows).toEqual([
+    {
+      owner_user_id: "owner",
+      app_id: "mail",
+      service: "gmail",
+      operation: "listMail",
+    },
+  ]);
+});
