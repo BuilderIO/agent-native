@@ -1,4 +1,3 @@
-import { startDragTrace } from "../drag-descendant-diagnostic.ts";
 import {
   LONG_FRAME_MS,
   SETTLE_AFTER_LEG_MS,
@@ -237,7 +236,6 @@ async function dragLeg(
   if (before === null) ctx.fail(`${label}: screen vanished before the drag`);
   await installLatencyProbe(ctx, pick.frameId);
   await page.mouse.move(pick.titleAt.x, pick.titleAt.y);
-  const finishTrace = await startDragTrace(page, label);
   await page.mouse.down();
   await ctx.sampler.start();
   for (let step = 1; step <= DRAG_STEPS; step += 1) {
@@ -252,7 +250,6 @@ async function dragLeg(
   await page.mouse.up();
   await page.waitForTimeout(DROP_WINDOW_MS);
   const drop = await ctx.sampler.stop();
-  await finishTrace();
   const latencies = await collectLatencies(ctx);
   if (!latencies) ctx.fail(`${label}: latency probe was not installed`);
   await page.waitForTimeout(SETTLE_AFTER_LEG_MS);

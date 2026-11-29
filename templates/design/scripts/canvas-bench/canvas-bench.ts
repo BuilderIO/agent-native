@@ -10,7 +10,6 @@ import {
 import { fileURLToPath } from "node:url";
 import { parseArgs, promisify } from "node:util";
 
-import { installGeometryProbe } from "./drag-descendant-diagnostic.ts";
 import { chromium, type Page } from "@playwright/test";
 
 import { pnpmCommand } from "../../../../scripts/lib/pnpm-command.ts";
@@ -924,7 +923,6 @@ async function measureAction(
   try {
     await page.addInitScript("globalThis.__name = (fn) => fn;");
     await page.addInitScript(initScript);
-    await installGeometryProbe(page, run);
     if (injectedJank || breakInput) {
       await page.addInitScript(testHooksScript, {
         jank: injectedJank,

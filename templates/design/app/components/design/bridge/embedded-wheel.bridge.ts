@@ -248,18 +248,12 @@ declare var __INTERACTION_MODE__: boolean;
   }
   syncEditingSafetyStyle();
   if (waitingForInitialLayout) {
-    document.addEventListener(
-      "DOMContentLoaded",
-      function () {
-        var initialLayout = new ResizeObserver(function () {
-          initialLayout.disconnect();
-          waitingForInitialLayout = false;
-          syncEditingSafetyStyle();
-        });
-        initialLayout.observe(document.documentElement);
-      },
-      { once: true },
-    );
+    var initialLayout = new ResizeObserver(function () {
+      initialLayout.disconnect();
+      waitingForInitialLayout = false;
+      syncEditingSafetyStyle();
+    });
+    initialLayout.observe(document.documentElement);
   }
   function inlineAnimationDeclarations(value: string | null): string {
     return (value || "")
