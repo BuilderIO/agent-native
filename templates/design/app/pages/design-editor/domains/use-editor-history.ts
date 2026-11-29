@@ -32,7 +32,7 @@ import {
   captureHistorySelectionFromOwners,
 } from "@/pages/design-editor/history-identity";
 
-import { measureRetainedLayerEntries } from "../../../../shared/code-layer";
+import { measureRetainedLayerEntries, releaseInactiveProjectionEntries, releaseInactiveParseEntries } from "../../../../shared/code-layer";
 import {
   type CodeLayerOwner,
   collectCodeLayerAncestors,
@@ -459,7 +459,12 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
   // cannot race a create against the pending delete.
   const fileHistoryMutationPendingRef = useRef(false);
   useEffect(() => {
-    const target = window as Window & { __qaRetainedCounts?: () => unknown };
+    const target = window as Window & { __qaRetainedCounts?: () => unknown; __qaReleaseInactive?: (stage: string) => void };
+    target.__qaReleaseInactive = (stage) => {
+      if (stage === "projections") releaseInactiveProjectionEntries();
+      else if (stage === "parses") releaseInactiveParseEntries();
+      else throw new Error("Unknown release stage");
+    };
     target.__qaRetainedCounts = () => {
       const queries = editorCore.queryClient.getQueryCache().getAll();
       const mutations = editorCore.queryClient.getMutationCache().getAll();
@@ -490,6 +495,7 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
     };
     return () => {
       delete target.__qaRetainedCounts;
+      delete target.__qaReleaseInactive;
     };
   }, [editorCore.queryClient]);
 

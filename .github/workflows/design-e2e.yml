@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   e2e:
-    name: Parent selector - ${{ matrix.profile }}
+    name: Active cache release - ${{ matrix.profile }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -23,7 +23,7 @@ jobs:
       fail-fast: false
       matrix:
         shard: [runtime-budget]
-        profile: [control, candidate]
+        profile: [control, release]
     services:
       postgres:
         image: ghcr.io/builderio/agent-native-ci-postgres-fallback:17-alpine
@@ -48,8 +48,7 @@ jobs:
       # worth its runtime here: the only image in play is the postgres service,
       # which is running and therefore never pruned.
       - name: Apply parent selector reuse
-        if: matrix.profile == 'candidate'
-        run: git apply .github/qa-evidence/design-parent-selector/candidate.patch
+        run: git apply .github/qa-evidence/design-projection-classes/candidate.patch .github/qa-evidence/design-parent-selector/candidate.patch
 
       - name: Free disk for the design build and browser
         run: |
@@ -167,7 +166,7 @@ jobs:
             tail -50 "$RUNNER_TEMP/design-server.log"
             exit 1
           fi
-          pnpm perf:runtime-budget --profile full --base-url "$APP_URL" \
+          QA_RELEASE_ARM=${{ matrix.profile }} pnpm perf:runtime-budget --profile full --base-url "$APP_URL" \
             --out "$RUNNER_TEMP/runtime-budget/result.json" \
             --summary "$GITHUB_STEP_SUMMARY"
 

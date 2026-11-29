@@ -1027,6 +1027,18 @@ try {
   failedSteps.push(`session (${String(error).split("\n")[0]?.slice(0, 160)})`);
 }
 
+if (values.out && completedRounds === roundsToMeasure && !failedSteps.length) {
+  for (const stage of ["settled", "projections", "parses"]) {
+    if (stage !== "settled" && process.env.QA_RELEASE_ARM === "release") {
+      await page.evaluate((stage) => (window as Window & {__qaReleaseInactive: (stage: string) => void}).__qaReleaseInactive(stage), stage);
+    }
+    await page.waitForTimeout(1500);
+    const memory = await readRendererMemory();
+    const counters = await page.evaluate(() => (window as Window & {__qaRetainedCounts: () => unknown}).__qaRetainedCounts());
+    appendFileSync(values.out + ".release.ndjson", JSON.stringify({stage,memory,counters}) + "\n");
+  }
+}
+
 const {profile: sampled} = await cdp.send("HeapProfiler.stopSampling");
 if (values.out) {
   writeFileSync(values.out+".heapprofile",JSON.stringify(sampled));

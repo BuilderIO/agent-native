@@ -3533,6 +3533,32 @@ function incrementalProjectionBuild(
 const PROJECTION_CACHE_MAX_CHARS = 12_000_000;
 const PROJECTION_CACHE_ENTRY_FLOOR_CHARS = 2_048;
 const projectionCache = new Map<string, Map<string, ProjectionBuild>>();
+export function releaseInactiveProjectionEntries() {
+  for (const [html, sources] of projectionCache) {
+    for (const key of sources.keys()) {
+      if (isPinnedDocument(html, key)) continue;
+      sources.delete(key);
+      projectionCacheChars -= projectionCacheEntryChars(html, key);
+    }
+    if (!sources.size) {
+      projectionCache.delete(html);
+      forgetRecentHtml(html);
+    }
+  }
+}
+
+export function releaseInactiveParseEntries() {
+  const openHtml = new Set<string>();
+  for (const documents of pinnedDocumentsByOwner.values()) {
+    for (const html of documents.values()) openHtml.add(html);
+  }
+  for (const html of parsedElementsCache.keys()) {
+    if (openHtml.has(html)) continue;
+    parsedElementsCache.delete(html);
+    parsedElementsCacheChars -= html.length;
+  }
+}
+
 export function measureRetainedLayerEntries() {
   let projectedNodes = 0;
   let builds = 0;
