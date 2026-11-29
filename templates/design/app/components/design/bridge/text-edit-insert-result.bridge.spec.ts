@@ -2,6 +2,7 @@ import { chromium, type Page } from "@playwright/test";
 import { describe, expect, it } from "vitest";
 
 import { editorChromeBridgeScript } from "../../../../.generated/bridge/editor-chrome.generated";
+import { embeddedWheelBridgeScript } from "../../../../.generated/bridge/embedded-wheel.generated";
 
 const SCREEN_ID = "board-file";
 
@@ -21,10 +22,19 @@ function hydratedEditorChromeBridgeScript(): string {
     .replace(/__INITIAL_SOURCE_HEAD__/g, '""');
 }
 
-async function startFrame(page: Page): Promise<void> {
+async function startFrame(page: Page, withPanBridge = false): Promise<void> {
   await page.setContent(
     '<!doctype html><html><head></head><body data-agent-native-node-id="an-body"></body></html>',
   );
+  if (withPanBridge) {
+    await page.addScriptTag({
+      content: embeddedWheelBridgeScript
+        .replace("__EMBEDDED_WHEEL_FORWARDING_ENABLED__", "true")
+        .replace("__EMBEDDED_SPACE_KEY_FORWARDING_ENABLED__", "true")
+        .replace("__EDITING_SAFETY_ENABLED__", "true")
+        .replace("__INTERACTION_MODE__", "false"),
+    });
+  }
   await page.addScriptTag({ content: hydratedEditorChromeBridgeScript() });
   await page.waitForSelector('[data-agent-native-edit-overlay="shield"]');
   await page.evaluate(() => {
@@ -78,7 +88,7 @@ describe("the frame reports whether handed-over text landed", () => {
     const browser = await chromium.launch();
     try {
       const page = await browser.newPage();
-      await startFrame(page);
+      await startFrame(page, true);
       await mountTextNode(page, "text-blur");
       await page.evaluate(() =>
         window.postMessage(
@@ -90,8 +100,18 @@ describe("the frame reports whether handed-over text landed", () => {
       await page.waitForFunction(() =>
         document.activeElement?.hasAttribute("data-agent-native-text-editing"),
       );
-      await editable.evaluate((element) => (element as HTMLElement).blur());
-      await postInsertText(page, "text-blur", "my p");
+      await editable.evaluate((element) => {
+        (element as HTMLElement).blur();
+        document.body.dispatchEvent(
+          new KeyboardEvent("keydown", {
+            key: " ",
+            code: "Space",
+            bubbles: true,
+            cancelable: true,
+          }),
+        );
+      });
+      await postInsertText(page, "text-blur", "my");
       await page.waitForFunction(
         () =>
           ((window as Window & { __results?: unknown[] }).__results ?? [])
@@ -102,7 +122,7 @@ describe("the frame reports whether handed-over text landed", () => {
         nodeId: "text-blur",
         inserted: true,
       });
-      await page.keyboard.type("age");
+      await page.keyboard.type("page");
       await page.keyboard.press("Escape");
       expect(await editable.textContent()).toBe("my page");
       expect(
