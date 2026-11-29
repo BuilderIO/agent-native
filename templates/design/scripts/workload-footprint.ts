@@ -482,6 +482,19 @@ async function inspect(page: Page) {
             assert.equal(data.nativeRound, true);
           }
           if (workload === "editable-path") assert.equal(data.nativePaths, 1);
+          if (workload === "editable-tiger") {
+            latestGeometry = {
+              paths: data.paths,
+              nativePaths: data.nativePaths,
+              groups: data.editableGroups,
+            };
+            if (
+              data.paths !== 240 ||
+              data.nativePaths !== 240 ||
+              data.editableGroups !== 241
+            )
+              continue;
+          }
           assert.equal(
             data.paths,
             ["tiger", "editable-tiger"].includes(workload)

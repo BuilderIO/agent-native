@@ -133,6 +133,7 @@ jobs:
             scheduler) cases=(chrome-blank dashboard empty); export DESIGN_FOOTPRINT_HEADED=1 ;;
             vector) cases=(circles path tiger) ;;
             editable) cases=(editable-circles editable-path) ;;
+            verified-vectors) cases=(editable-tiger editable-path editable-circles) ;;
             media) cases=(images novel) ;;
             empty|circles|path|editable-circles|editable-path|editable-tiger|tiger|images|novel|small-text|paste-novel|paste-small) cases=("$WORKLOAD") ;;
             *) exit 2 ;;
