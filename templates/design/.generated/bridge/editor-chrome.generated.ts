@@ -14731,6 +14731,24 @@ export const editorChromeBridgeScript: string = `"use strict";
       selection.removeAllRanges();
       selection.addRange(range);
     }
+    function unwrapLineBlocksIntoBreaks(root, authoredBlocks) {
+      var blocks = Array.prototype.filter.call(
+        root.children,
+        function(el) {
+          return el.tagName === "DIV" && authoredBlocks.indexOf(el) === -1;
+        }
+      );
+      for (var i = 0; i < blocks.length; i += 1) {
+        var block = blocks[i];
+        var parent = block.parentNode;
+        if (!parent) continue;
+        if (block.previousSibling) {
+          parent.insertBefore(document.createElement("br"), block);
+        }
+        while (block.firstChild) parent.insertBefore(block.firstChild, block);
+        parent.removeChild(block);
+      }
+    }
     function normalizeNestedIdenticalSpans(root) {
       if (!root) return;
       var spans = Array.prototype.slice.call(root.querySelectorAll("span"));
@@ -23637,6 +23655,12 @@ export const editorChromeBridgeScript: string = `"use strict";
       var programmaticTextEdit = programmaticFlag;
       var originalText = target.textContent || "";
       var originalHtml = target.innerHTML || "";
+      var authoredBlockChildren = Array.prototype.filter.call(
+        target.children,
+        function(el) {
+          return el.tagName === "DIV";
+        }
+      );
       var originalMinWidth = target.style.minWidth;
       var originalMinHeight = target.style.minHeight;
       var originalLineClamp = target.style.getPropertyValue("-webkit-line-clamp");
@@ -23781,6 +23805,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           return;
         }
         normalizeNestedIdenticalSpans(target);
+        unwrapLineBlocksIntoBreaks(target, authoredBlockChildren);
         var next = target.textContent || "";
         var nextHtml = target.innerHTML || "";
         refreshOverlays();

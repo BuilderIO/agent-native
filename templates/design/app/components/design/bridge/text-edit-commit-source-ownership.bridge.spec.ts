@@ -528,6 +528,45 @@ describe("text-edit commit claims its content as source", () => {
       }
     },
   );
+  it(
+    "commits a line break in a non-pre-wrap text as <br>, never a <div> inside it",
+    { timeout: 30_000 },
+    async () => {
+      const browser = await chromium.launch({ headless: true });
+      try {
+        const page = await browser.newPage();
+        await page.setContent(
+          `<!doctype html><html><head></head><body data-agent-native-node-id="an-body"><p data-agent-native-node-id="${NODE_ID}" data-an-primitive="text" style="position: absolute; left: 28px; top: 22px; display: inline-block;">first</p></body></html>`,
+        );
+        await page.addScriptTag({
+          content: hydratedEditorChromeBridgeScript(),
+        });
+        await page.evaluate(
+          (nodeId) =>
+            window.postMessage(
+              { type: "begin-text-edit", nodeId, force: true },
+              "*",
+            ),
+          NODE_ID,
+        );
+        await page.waitForFunction(
+          () => !!document.querySelector("[data-agent-native-text-editing]"),
+        );
+        await page.keyboard.press("End");
+        await page.keyboard.press("Enter");
+        await page.keyboard.type("second");
+        await page.evaluate(
+          (selector) =>
+            (document.querySelector(selector) as HTMLElement).blur(),
+          SELECTOR,
+        );
+        const committed = await committedContent(page);
+        expect(committed.html).toBe("first<br>second");
+      } finally {
+        await browser.close();
+      }
+    },
+  );
 });
 
 describe("text-edit buffered keystroke replay", () => {

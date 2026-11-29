@@ -18084,6 +18084,28 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     selection.addRange(range);
   }
 
+  function unwrapLineBlocksIntoBreaks(
+    root: Element,
+    authoredBlocks: Element[],
+  ): void {
+    var blocks = Array.prototype.filter.call(
+      root.children,
+      function (el: Element) {
+        return el.tagName === "DIV" && authoredBlocks.indexOf(el) === -1;
+      },
+    ) as Element[];
+    for (var i = 0; i < blocks.length; i += 1) {
+      var block = blocks[i];
+      var parent = block.parentNode;
+      if (!parent) continue;
+      if (block.previousSibling) {
+        parent.insertBefore(document.createElement("br"), block);
+      }
+      while (block.firstChild) parent.insertBefore(block.firstChild, block);
+      parent.removeChild(block);
+    }
+  }
+
   function normalizeNestedIdenticalSpans(root: Element | null): void {
     if (!root) return;
     var spans = Array.prototype.slice.call(root.querySelectorAll("span"));
@@ -29908,6 +29930,12 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var programmaticTextEdit = programmaticFlag;
     var originalText = target.textContent || "";
     var originalHtml = target.innerHTML || "";
+    var authoredBlockChildren = Array.prototype.filter.call(
+      target.children,
+      function (el: Element) {
+        return el.tagName === "DIV";
+      },
+    ) as Element[];
     var originalMinWidth = target.style.minWidth;
     var originalMinHeight = target.style.minHeight;
     var originalLineClamp = target.style.getPropertyValue("-webkit-line-clamp");
@@ -30071,6 +30099,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         return;
       }
       normalizeNestedIdenticalSpans(target);
+      unwrapLineBlocksIntoBreaks(target, authoredBlockChildren);
       var next = target.textContent || "";
       var nextHtml = target.innerHTML || "";
       refreshOverlays();
