@@ -79,7 +79,7 @@ import {
   PropSelect,
   SubsectionLabel,
 } from "./panel-primitives";
-import { compactCssValue, fourValuesEqual } from "./position-helpers";
+import { compactCssValue } from "./position-helpers";
 import { isMixedValue } from "./selection-helpers";
 import type {
   BreakpointOverrideFieldContext,
@@ -508,10 +508,13 @@ function FlexContainerControls({
     bottom: isMixedValue(styles.paddingBottom),
     left: isMixedValue(styles.paddingLeft),
   };
-  const allPaddingEqual =
+  // The linked view edits padding per axis, so it can show any padding whose
+  // opposite sides match without hiding a value.
+  const paddingAxesSymmetric =
     !Object.values(paddingMixed).some(Boolean) &&
-    fourValuesEqual([padding.top, padding.right, padding.bottom, padding.left]);
-  const [paddingLinked, setPaddingLinked] = useState(allPaddingEqual);
+    padding.top === padding.bottom &&
+    padding.left === padding.right;
+  const [paddingLinked, setPaddingLinked] = useState(paddingAxesSymmetric);
 
   const autoLayoutValue: AutoLayoutMatrixValue = {
     direction: flexDirection,
@@ -1291,7 +1294,7 @@ export function LayoutContextProperties({
           which changes on every resize. Resizing a frame on canvas is a very
           common action while its Auto layout section is open, and remounting
           on every such tick would silently reset paddingLinked back to
-          allPaddingEqual mid-session — the exact class of bug the comment
+          paddingAxesSymmetric mid-session — the exact class of bug the comment
           below (STEVE TEST BATCH 4 #4) already fixed for the *value*-driven
           case, reintroduced here via the *key*. */}
       <FlexContainerControls

@@ -58,12 +58,69 @@ import { isMixedValue, MIXED_VALUE } from "./selection-helpers";
 import type {
   BreakpointOverrideFieldContext,
   StyleChangeHandler,
+  StyleChangeMeta,
   StylesChangeHandler,
 } from "./style-change-types";
 import { BLEND_MODE_OPTIONS, parseNumericValue } from "./style-options";
 
 function cssRadiusUnit(value: string | undefined): "px" | "%" {
   return /^\s*-?(?:\d+\.?\d*|\.\d+)%/.test(value ?? "") ? "%" : "px";
+}
+
+const CORNER_RADIUS_PROPERTIES = [
+  "borderTopLeftRadius",
+  "borderTopRightRadius",
+  "borderBottomRightRadius",
+  "borderBottomLeftRadius",
+];
+
+/**
+ * A nudge on a Mixed radius field applies to each layer's own corners. The
+ * five-property patch also carries the shorthand, whose computed value lists
+ * every corner, so the relative edit names the longhands only.
+ */
+export function cornerRadiusChangeMeta(
+  meta: ScrubInputChangeMeta | undefined,
+): StyleChangeMeta | undefined {
+  if (!meta) return meta;
+  const { relativeDelta, ...rest } = meta;
+  if (typeof relativeDelta === "number" && !meta.relativeExpression) {
+    return {
+      ...rest,
+      relativeExpression: {
+        expression: `Mixed+(${relativeDelta})`,
+        min: 0,
+        precision: 0,
+      },
+      relativeDeltaProperties: CORNER_RADIUS_PROPERTIES,
+    };
+  }
+  return meta.relativeExpression
+    ? { ...meta, relativeDeltaProperties: CORNER_RADIUS_PROPERTIES }
+    : meta;
+}
+
+/**
+ * The Opacity field shows percent while CSS stores a 0–1 fraction, so a
+ * relative edit on a Mixed selection is rescaled before it reaches each layer.
+ */
+export function opacityChangeMeta(
+  meta: ScrubInputChangeMeta | undefined,
+): StyleChangeMeta | undefined {
+  if (!meta) return meta;
+  const { relativeDelta, relativeExpression, ...rest } = meta;
+  const percentExpression =
+    relativeExpression?.expression ??
+    (typeof relativeDelta === "number" ? `Mixed+(${relativeDelta})` : null);
+  if (percentExpression === null) return meta;
+  return {
+    ...rest,
+    relativeExpression: {
+      expression: `(${percentExpression.replace(/\bMixed\b/i, "(Mixed*100)")})/100`,
+      min: 0,
+      max: 1,
+    },
+  };
 }
 
 export function CornerRadiusControl({
@@ -161,12 +218,13 @@ export function CornerRadiusControl({
       borderBottomRightRadius: next,
       borderBottomLeftRadius: next,
     };
+    const changeMeta = cornerRadiusChangeMeta(meta);
     if (onStylesChange) {
-      onStylesChange(patch, meta);
+      onStylesChange(patch, changeMeta);
       return;
     }
     Object.entries(patch).forEach(([property, style]) =>
-      onStyleChange(property, style, meta),
+      onStyleChange(property, style, changeMeta),
     );
   };
   const commitRadius = (value: number, meta?: ScrubInputChangeMeta) =>
@@ -673,7 +731,7 @@ export function AppearanceProperties({
                 : parseNumericValue(styles.opacity || "1") * 100
             }
             onChange={(v, meta) =>
-              onStyleChange("opacity", String(v / 100), meta)
+              onStyleChange("opacity", String(v / 100), opacityChangeMeta(meta))
             }
             mixed={isMixedValue(styles.opacity)}
             min={0}
