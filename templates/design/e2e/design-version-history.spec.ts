@@ -167,8 +167,7 @@ test("an editor checkpoint survives reopening the editor, and restores Home afte
     designId,
     filename: "index.html",
     fileType: "html",
-    content:
-      "<!doctype html><title>Replacement</title><main>Replacement</main>",
+    content: HOME_HTML.replaceAll("Home", "Replacement"),
   });
   const replacementId = await fileIdByFilename(page, designId, "index.html");
   expect(replacementId).not.toBe(homeId);
