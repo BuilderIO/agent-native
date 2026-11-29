@@ -8507,6 +8507,7 @@ export function DesignCanvas({
       return (
         <div
           ref={scrollContainerRef}
+          data-hotkeys-scope="canvas"
           tabIndex={-1}
           onPointerEnter={handleCanvasPointerEnter}
           onMouseEnter={handleCanvasPointerEnter}
@@ -8525,6 +8526,7 @@ export function DesignCanvas({
     return (
       <div
         ref={scrollContainerRef}
+        data-hotkeys-scope="canvas"
         tabIndex={-1}
         onPointerEnter={handleCanvasPointerEnter}
         onMouseEnter={handleCanvasPointerEnter}
@@ -8579,6 +8581,7 @@ export function DesignCanvas({
   return (
     <div
       ref={scrollContainerRef}
+      data-hotkeys-scope="canvas"
       tabIndex={-1}
       onPointerEnter={handleCanvasPointerEnter}
       onMouseEnter={handleCanvasPointerEnter}

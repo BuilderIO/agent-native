@@ -693,7 +693,9 @@ export function useEditorSourceAndSync({
     onEscape: responsiveInteractActive ? undefined : handleEscapeHotkey,
     onEnter: handleEnterHotkey,
     onSelectParent: handleSelectParentLayer,
-    onTab: ({ backwards }) => handleCycleSibling(backwards),
+    onTab: selectedLayerIdsState.length
+      ? ({ backwards }) => handleCycleSibling(backwards)
+      : undefined,
     onNextFrame: () => handleCycleFile(false),
     onPreviousFrame: () => handleCycleFile(true),
     onNudge: ({ direction, largeStep }) =>
