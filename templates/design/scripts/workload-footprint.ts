@@ -604,6 +604,72 @@ async function camera(page: Page) {
   );
   emit("camera", { zoomMs, panMs: performance.now() - panStart });
 }
+async function dragPath(page: Page) {
+  const frame = page
+    .locator(
+      'iframe[data-design-preview-iframe][data-screen-iframe-id]:not([data-screen-iframe-id*="::bp-"])',
+    )
+    .first();
+  const layer = frame.contentFrame().locator("#bench-sample");
+  const rect = () =>
+    layer.evaluate((n) => {
+      const r = n.getBoundingClientRect();
+      return { x: r.x, y: r.y, width: r.width, height: r.height };
+    });
+  const savedTag = async () => {
+    const url = new URL("/_agent-native/actions/read-source-file", base);
+    url.searchParams.set("designId", ids[0]);
+    url.searchParams.set("fileId", fileIds[0]);
+    const response = await fetch(url, { signal: AbortSignal.timeout(10000) });
+    assert.ok(response.ok);
+    const tag = String((await response.json()).content).match(
+      /<svg[^>]*id="bench-sample"[^>]*>/,
+    )?.[0];
+    assert.ok(tag);
+    return tag;
+  };
+  const initial = await rect(),
+    before = await savedTag(),
+    bounds = await frame.boundingBox();
+  assert.ok(bounds);
+  const scale = bounds.width / 512;
+  const cx = bounds.x + 256 * scale,
+    cy = bounds.y + 256 * scale;
+  await page.mouse.click(cx, cy);
+  await page.mouse.move(cx, cy);
+  const start = performance.now();
+  await page.mouse.down();
+  try {
+    await page.mouse.move(cx + 32 * scale, cy + 24 * scale, { steps: 8 });
+  } finally {
+    await page.mouse.up();
+  }
+  const moved = (r: typeof initial) =>
+    Math.abs(r.x - initial.x) > 10 && Math.abs(r.y - initial.y) > 10;
+  let liveMs: number | undefined;
+  for (let i = 0; i < 50; i++) {
+    if (liveMs === undefined && moved(await rect()))
+      liveMs = performance.now() - start;
+    if (liveMs !== undefined && before !== (await savedTag())) break;
+    await page.waitForTimeout(200);
+  }
+  assert.ok(
+    liveMs !== undefined,
+    "The requested path did not move in the live frame",
+  );
+  assert.notEqual(before, await savedTag(), "Saved path tag did not change");
+  const persistedMs = performance.now() - start,
+    final = await rect();
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await inspect(page);
+  const reopened = await rect();
+  assert.ok(
+    moved(reopened) &&
+      Math.abs(final.x - reopened.x) < 1 &&
+      Math.abs(final.y - reopened.y) < 1,
+  );
+  emit("native-drag", { liveMs, persistedMs, initial, final, reopened });
+}
 async function nativeEdit(page: Page) {
   const tree = page.getByRole("tree", { name: "Layers" });
   const target = tree.getByRole("button", {
@@ -684,7 +750,14 @@ try {
   if (workload !== "chrome-blank")
     await home.goto(base + "/home", { waitUntil: "networkidle" });
   await measure("zero");
-  if (workload === "chrome-blank" || workload === "dashboard") {
+  if (process.env.DESIGN_FOOTPRINT_DRAG === "1") {
+    assert.equal(workload, "editable-path");
+    const id = await create();
+    pages.push(home);
+    await open(home, id);
+    await nativeEdit(home);
+    await dragPath(home);
+  } else if (workload === "chrome-blank" || workload === "dashboard") {
     const url = workload === "chrome-blank" ? "about:blank" : base + "/home";
     for (let i = 1; i <= 15; i++) {
       const p = i === 1 ? home : await ctx.newPage();
@@ -773,7 +846,11 @@ try {
       }
     }
   }
-  if (workload !== "chrome-blank" && workload !== "dashboard") {
+  if (
+    process.env.DESIGN_FOOTPRINT_DRAG !== "1" &&
+    workload !== "chrome-blank" &&
+    workload !== "dashboard"
+  ) {
     for (const p of pages.slice(1)) await p.close();
     pages.length = 1;
     await home.goto(base + "/home", { waitUntil: "networkidle" });
