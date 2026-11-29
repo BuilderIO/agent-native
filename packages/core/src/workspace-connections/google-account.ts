@@ -1,10 +1,16 @@
 import {
+  GOOGLE_SUITE_DEFAULT_PROVIDER_IDS,
   googleSuiteGrants,
+  googleSuiteScopes,
   normalizeGoogleScope,
   type GoogleSuiteProviderId,
   type GoogleSuiteServiceGrant,
 } from "../connections/google-suite.js";
+import { GOOGLE_SUITE_LAB } from "../labs/core-labs.js";
+import { registerLabs } from "../labs/registry.js";
+import { getUserLabEnabled } from "../labs/store.js";
 import { listOAuthAccountsByOwner } from "../oauth-tokens/store.js";
+import { runWithRequestContext } from "../server/request-context.js";
 import {
   listWorkspaceConnections,
   upsertWorkspaceConnection,
@@ -114,10 +120,127 @@ export async function reconcileGoogleSuiteConnections(
   }
 }
 
+function tokenScopeList(tokens: Record<string, unknown>): string[] {
+  const scope = tokens.scope;
+  return typeof scope === "string" ? scope.split(/[\s,]+/).filter(Boolean) : [];
+}
+
+/**
+ * Scopes an app's own Google connect flow adds so the account is ready for the
+ * whole default suite (Gmail and Calendar). Empty when the
+ * `google-suite-connect` lab is off for the user, so the flow asks only for
+ * what the app needs. A lookup failure also yields none: a narrower consent
+ * is the safe direction, and the next sync reports what is still missing.
+ */
+export async function googleSuiteSignInScopes(
+  ownerEmail: string | undefined,
+  orgId?: string | null,
+): Promise<string[]> {
+  try {
+    const enabled = await isGoogleSuiteLabEnabled(ownerEmail, orgId);
+    return enabled ? googleSuiteScopes(GOOGLE_SUITE_DEFAULT_PROVIDER_IDS) : [];
+  } catch {
+    // coercion-ok: a narrower consent is the safe direction; the card lists what is still missing
+    return [];
+  }
+}
+
+/** The `google-suite-connect` lab for a user; its default when nobody is named yet. */
+export async function isGoogleSuiteLabEnabled(
+  ownerEmail: string | undefined,
+  orgId?: string | null,
+): Promise<boolean> {
+  registerLabs([GOOGLE_SUITE_LAB]);
+  const email = ownerEmail?.trim().toLowerCase();
+  if (!email) return GOOGLE_SUITE_LAB.defaultEnabled === true;
+  return getUserLabEnabled(email, GOOGLE_SUITE_LAB, {
+    ...(orgId ? { orgId } : {}),
+  });
+}
+
+export interface ReconcileGoogleAfterSignInInput {
+  /** The Google account the app just saved tokens for. */
+  accountId: string;
+  /** The owner the token row was saved under. */
+  ownerEmail: string;
+  orgId?: string | null | undefined;
+}
+
+export type ReconcileGoogleAfterSignInResult =
+  | ReconcileGoogleConnectionsResult
+  | { ok: true; connected: []; skipped: "lab_off" | "no_token_row" };
+
+/**
+ * For an app that runs its own Google sign-in (Mail, Calendar): once the token
+ * row is saved, record every suite service it holds in the connection catalog,
+ * so connecting in one app makes the others ready. Honors the
+ * `google-suite-connect` lab. Never throws; the caller's sign-in has already
+ * succeeded and a failure here is repaired by the next sync.
+ */
+export async function reconcileGoogleSuiteAfterAppSignIn(
+  input: ReconcileGoogleAfterSignInInput,
+): Promise<ReconcileGoogleAfterSignInResult> {
+  const ownerEmail = input.ownerEmail.trim().toLowerCase();
+  const orgId = input.orgId?.trim() || undefined;
+  try {
+    return await runWithRequestContext(
+      { userEmail: ownerEmail, ...(orgId ? { orgId } : {}) },
+      async () => {
+        const enabled = await isGoogleSuiteLabEnabled(ownerEmail, orgId);
+        if (!enabled) return { ok: true, connected: [], skipped: "lab_off" };
+        const accounts = await listOAuthAccountsByOwner("google", ownerEmail);
+        const account = accounts.find((a) => a.accountId === input.accountId);
+        if (!account) {
+          return { ok: true, connected: [], skipped: "no_token_row" };
+        }
+        return reconcileGoogleSuiteConnections({
+          accountId: account.accountId,
+          accountLabel: account.accountId,
+          ownerEmail,
+          heldScopes: tokenScopeList(account.tokens),
+        });
+      },
+    );
+  } catch (error) {
+    return {
+      ok: false,
+      error:
+        error instanceof Error
+          ? error.message
+          : "Google suite connections could not be recorded.",
+    };
+  }
+}
+
+/**
+ * Repair for accounts connected before this existed: reconcile every Google
+ * account the user holds. Same idempotent, additive rules as the sign-in step.
+ */
+export async function syncGoogleSuiteConnections(
+  ownerEmail: string,
+): Promise<ReconcileGoogleConnectionsResult> {
+  const owner = ownerEmail.trim().toLowerCase();
+  const accounts = await listOAuthAccountsByOwner("google", owner);
+  const connected: string[] = [];
+  for (const account of accounts) {
+    const result = await reconcileGoogleSuiteConnections({
+      accountId: account.accountId,
+      accountLabel: account.accountId,
+      ownerEmail: owner,
+      heldScopes: tokenScopeList(account.tokens),
+    });
+    if (!result.ok) return result;
+    connected.push(...result.connected);
+  }
+  return { ok: true, connected };
+}
+
 export interface GoogleAccountService {
   providerId: GoogleSuiteProviderId;
   label: string;
   state: "connected" | "needs_access" | "needs_reconnect";
+  /** A catalog connection row records this service for the account. */
+  recorded: boolean;
   /** Required scopes this account does not hold yet. */
   missingScopes: string[];
 }
@@ -156,9 +279,7 @@ export async function listGoogleAccountSummaries(
     const own = connections.filter((connection) =>
       accountMatches(connection, account.accountId, owner),
     );
-    const scope = account.tokens.scope;
-    const tokenScopes =
-      typeof scope === "string" ? scope.split(/[\s,]+/).filter(Boolean) : [];
+    const tokenScopes = tokenScopeList(account.tokens);
     const connectionScopes = own
       .filter((connection) => connection.status === "connected")
       .flatMap((connection) => connection.scopes);
@@ -166,15 +287,18 @@ export async function listGoogleAccountSummaries(
     return {
       accountId: account.accountId,
       displayName: account.displayName,
-      services: googleSuiteGrants(held).map((grant) => ({
-        providerId: grant.id,
-        label: grant.provider.label,
-        state: serviceState(
-          grant,
-          own.find((connection) => connection.provider === grant.provider.id),
-        ),
-        missingScopes: grant.missingScopes.map(normalizeGoogleScope),
-      })),
+      services: googleSuiteGrants(held).map((grant) => {
+        const connection = own.find(
+          (candidate) => candidate.provider === grant.provider.id,
+        );
+        return {
+          providerId: grant.id,
+          label: grant.provider.label,
+          state: serviceState(grant, connection),
+          recorded: connection?.status === "connected",
+          missingScopes: grant.missingScopes.map(normalizeGoogleScope),
+        };
+      }),
     };
   });
 }

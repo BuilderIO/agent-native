@@ -475,6 +475,8 @@ workspaceProviderOAuthUrl("gmail", {
 });
 ```
 
+MailとカレンダーそれぞれのGoogleサインインも同様に動作します。トークンを保存した後、トークンが対応する各サービスを記録し、カレンダーの接続は同じ同意でGmailも求めます。アプリがGoogleを求める場所では `@agent-native/toolkit/app/setup-connections` の `GoogleServicesCard` を表示してください。各サービスを準備完了またはアクセス必要として示し、同じアカウントで不足している分だけを要求し、この機能以前に接続したアカウントを記録するため `sync-google-connections` を一度呼び出します。
+
 ## デザインノート {#design-notes}
 
 <details>

@@ -4374,6 +4374,11 @@ const messages: ToolkitAgentChatTranslation = {
     "Connecter Google une seule fois",
   "settingsShell.appGroup.googleSuiteConnectDescription":
     "Connecter Gmail ou Agenda demande les deux accès ensemble : le même compte Google fonctionne dans Mail et Agenda sans nouvelle connexion.",
+  "googleServices.ready": "Prêt",
+  "googleServices.allow": "Autoriser",
+  "googleServices.reconnect": "Reconnecter",
+  "googleServices.retry": "Réessayer",
+  "googleServices.loadFailed": "Impossible de vérifier l’accès à Google.",
   "connectAgent.pillLabel": "Connecter à votre agent",
   "connectAgent.copiedLabel": "Invite copiée",
   "connectAgent.copyFailed": "Impossible de copier l’invite",

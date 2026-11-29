@@ -4028,6 +4028,11 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.appGroup.googleSuiteConnect": "Google को एक बार कनेक्ट करें",
   "settingsShell.appGroup.googleSuiteConnectDescription":
     "Gmail या कैलेंडर कनेक्ट करने पर दोनों की अनुमति एक साथ मांगी जाती है, इसलिए वही Google खाता बिना दोबारा साइन इन किए Mail और कैलेंडर दोनों में काम करता है।",
+  "googleServices.ready": "तैयार",
+  "googleServices.allow": "अनुमति दें",
+  "googleServices.reconnect": "फिर से कनेक्ट करें",
+  "googleServices.retry": "फिर कोशिश करें",
+  "googleServices.loadFailed": "Google की पहुँच जाँची नहीं जा सकी।",
   "connectAgent.pillLabel": "अपने एजेंट से कनेक्ट करें",
   "connectAgent.copiedLabel": "प्रॉम्प्ट कॉपी हो गया",
   "connectAgent.copyFailed": "प्रॉम्प्ट कॉपी नहीं हो सका",

@@ -475,6 +475,8 @@ workspaceProviderOAuthUrl("gmail", {
 });
 ```
 
+Die eigene Google-Anmeldung von Mail und Kalender macht dasselbe: Nach dem Speichern des Tokens erfasst sie jeden Dienst, den das Token abdeckt, und die Verbindung im Kalender fragt Gmail in derselben Einwilligung mit an. Zeige `GoogleServicesCard` aus `@agent-native/toolkit/app/setup-connections` dort, wo eine App Google anfordert. Sie zeigt jeden Dienst als bereit oder zugriffsbedürftig, fordert nur den fehlenden für dasselbe Konto an und ruft einmal `sync-google-connections` auf, um zuvor verbundene Konten zu erfassen.
+
 ## Designhinweise {#design-notes}
 
 <details>

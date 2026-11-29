@@ -475,6 +475,8 @@ workspaceProviderOAuthUrl("gmail", {
 });
 ```
 
+يعمل تسجيل الدخول إلى Google الخاص بـ Mail والتقويم بالطريقة نفسها: بعد حفظ الرمز يسجّل كل خدمة يغطيها الرمز، ويطلب ربط التقويم Gmail ضمن الموافقة نفسها. اعرض `GoogleServicesCard` من `@agent-native/toolkit/app/setup-connections` حيث يطلب التطبيق Google. تعرض كل خدمة على أنها جاهزة أو تحتاج إلى وصول، وتطلب الخدمة الناقصة فقط على الحساب نفسه، وتستدعي `sync-google-connections` مرة واحدة لتسجيل الحسابات التي رُبطت قبل ذلك.
+
 ## ملاحظات التصميم {#design-notes}
 
 <details>

@@ -3760,6 +3760,11 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.appGroup.googleSuiteConnect": "只需连接一次 Google",
   "settingsShell.appGroup.googleSuiteConnectDescription":
     "连接 Gmail 或日历时会同时请求两项权限，同一个 Google 账号即可在邮件和日历中使用，无需再次登录。",
+  "googleServices.ready": "已就绪",
+  "googleServices.allow": "允许",
+  "googleServices.reconnect": "重新连接",
+  "googleServices.retry": "重试",
+  "googleServices.loadFailed": "无法检查 Google 访问权限。",
   "connectAgent.pillLabel": "连接到你的代理",
   "connectAgent.copiedLabel": "已复制提示词",
   "connectAgent.copyFailed": "无法复制提示词",

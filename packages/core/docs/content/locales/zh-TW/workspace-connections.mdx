@@ -473,6 +473,8 @@ workspaceProviderOAuthUrl("gmail", {
 });
 ```
 
+Mail 與日曆各自的 Google 登入也是如此：儲存權杖後，它會記錄權杖涵蓋的每項服務，日曆的連結會在同一次授權中一併要求 Gmail。在應用程式要求 Google 的位置顯示 `@agent-native/toolkit/app/setup-connections` 的 `GoogleServicesCard`。它會把每項服務顯示為已就緒或需要存取權，只在同一帳號上要求缺少的那一項，並呼叫一次 `sync-google-connections` 來記錄先前已連結的帳號。
+
 ## 設計筆記 {#design-notes}
 
 <details>

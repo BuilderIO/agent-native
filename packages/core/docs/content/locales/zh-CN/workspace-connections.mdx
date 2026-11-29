@@ -473,6 +473,8 @@ workspaceProviderOAuthUrl("gmail", {
 });
 ```
 
+Mail 和日历各自的 Google 登录也是如此：保存令牌后，它会记录令牌涵盖的每项服务，日历的连接会在同一次授权中一并请求 Gmail。在应用请求 Google 的位置渲染 `@agent-native/toolkit/app/setup-connections` 中的 `GoogleServicesCard`。它会把每项服务显示为已就绪或需要访问权限，只在同一账号上请求缺少的那一项，并调用一次 `sync-google-connections` 来记录此前已连接的账号。
+
 ## 设计笔记 {#design-notes}
 
 <details>

@@ -4106,6 +4106,11 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.appGroup.googleSuiteConnect": "Googleを一度だけ接続",
   "settingsShell.appGroup.googleSuiteConnectDescription":
     "GmailまたはカレンダーをつなぐとMailとカレンダーの両方の権限をまとめて確認するため、同じGoogleアカウントで再ログインなしに両方を使えます。",
+  "googleServices.ready": "利用可能",
+  "googleServices.allow": "許可",
+  "googleServices.reconnect": "再接続",
+  "googleServices.retry": "再試行",
+  "googleServices.loadFailed": "Googleのアクセス状況を確認できませんでした。",
   "connectAgent.pillLabel": "エージェントに接続",
   "connectAgent.copiedLabel": "プロンプトをコピーしました",
   "connectAgent.copyFailed": "プロンプトをコピーできませんでした",
