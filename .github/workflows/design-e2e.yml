@@ -166,6 +166,11 @@ jobs:
             --out "$RUNNER_TEMP/runtime-budget/result.json" \
             --summary "$GITHUB_STEP_SUMMARY"
 
+      - name: Summarize large live strings
+        working-directory: templates/design
+        run: |
+          node --max-old-space-size=8192 scripts/summarize-preview-retainers.ts "$RUNNER_TEMP/runtime-budget/result.json.snapshot-temp" > "$RUNNER_TEMP/runtime-budget/large-string-retainers.json"
+
       - name: Map sampled allocations to source
         working-directory: templates/design
         run: node scripts/map-heap-sample.ts "$RUNNER_TEMP/runtime-budget/result.json.heapprofile" > "$RUNNER_TEMP/runtime-budget/retained-sites.json"
@@ -177,6 +182,7 @@ jobs:
           name: design-runtime-budget
           path: |
             ${{ runner.temp }}/runtime-budget
+            !${{ runner.temp }}/runtime-budget/*.snapshot-temp
             ${{ runner.temp }}/design-server.log
           retention-days: 7
           if-no-files-found: warn

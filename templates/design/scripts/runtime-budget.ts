@@ -3,7 +3,14 @@
 // runtime-budget.json. Exit 0 within budget, 1 over budget, 2 when a step did
 // not take effect.
 import { execFileSync } from "node:child_process";
-import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  appendFileSync,
+  closeSync,
+  openSync,
+  readFileSync,
+  writeFileSync,
+  writeSync,
+} from "node:fs";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
@@ -981,7 +988,8 @@ async function runSession() {
     heapSeries.push(await readRendererMemory());
     if (iteration === budgets.iterations - 1) {
       const { profile } = await cdp.send("HeapProfiler.stopSampling");
-      if (values.out) writeFileSync(values.out + ".heapprofile", JSON.stringify(profile));
+      if (values.out)
+        writeFileSync(values.out + ".heapprofile", JSON.stringify(profile));
     }
   }
 }
@@ -1047,6 +1055,17 @@ metrics.totalHeapGrowthPerIterationMB = growthPerIteration(
 );
 for (const [name, worst] of Object.entries(worstFrameByStep)) {
   metrics[`${name}WorstFrameMs`] = worst;
+}
+if (values.out) {
+  const snapshot = openSync(values.out + ".snapshot-temp", "w");
+  const receive = ({ chunk }: { chunk: string }) => writeSync(snapshot, chunk);
+  cdp.on("HeapProfiler.addHeapSnapshotChunk", receive);
+  try {
+    await cdp.send("HeapProfiler.takeHeapSnapshot");
+  } finally {
+    cdp.off("HeapProfiler.addHeapSnapshotChunk", receive);
+    closeSync(snapshot);
+  }
 }
 await browser.close();
 await deleteSeededDesign();
