@@ -187,6 +187,7 @@ jobs:
             app/localhost-bridge-proxy.spec.ts \
             app/pages/design-editor/VisualEditWebMcp.test.ts \
             app/pages/design-editor/commands/apply-to-source.spec.ts \
+            app/pages/design-editor/three-way-merge.spec.ts \
             app/pages/design-editor/rendered-layer-style.test.ts \
             server/handlers/import-design-file.test.ts \
             server/lib/coding-handoff.test.ts \
