@@ -1,0 +1,37 @@
+{
+  "atomicA": {
+    "source": "A",
+    "effects": [
+      "canvas A"
+    ]
+  },
+  "heldFull": {
+    "source": "A",
+    "effects": [
+      "canvas A"
+    ]
+  },
+  "fullB": {
+    "source": "B",
+    "effects": [
+      "canvas B"
+    ]
+  },
+  "partialA": {
+    "source": "A",
+    "effects": null
+  },
+  "rapidB": {
+    "source": "B",
+    "effects": [
+      "canvas B"
+    ]
+  },
+  "canceledStale": true,
+  "afterGenerationCheck": {
+    "source": "B",
+    "effects": [
+      "canvas B"
+    ]
+  }
+}

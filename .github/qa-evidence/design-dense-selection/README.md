@@ -41,3 +41,19 @@ Two additional diagnostic clicks on candidate screen 1 captured Chromium event d
 The measured release-side owner prompted four interleaved geometry-walk controls. They used the mounted screen's actual DOM and kept the same bounding-box overlap predicate and SVG exclusion. Each block rotated the order of the original loop, parent-cached SVG ancestry, a DOM TreeWalker, and ranges over runs of sibling leaves. The first two blocks were warm-ups. In the mounted screen, the 14 measured scans per implementation each found two overlapping boxes. Their medians were 11.90, 9.35, 9.90, and 6.50 ms respectively. These are isolated walk costs, not click-to-presentation times.
 
 The range option grouped up to 64 consecutive sibling leaves, probing their union if there were at least 12. It skipped individual boxes only when their union was disjoint from the target. Twenty-one Chromium layout cases covered inline, transformed, fixed, hidden, contained, SVG, and replaced elements. The union enclosed the control boxes. However, on a separate 4,900-leaf overlapping fixture, the range option increased median time from 6.40 to 10.15 ms. A nested scene changed from 9.10 to 9.85 ms. This tradeoff rules out that shortcut as a general repair. No scanner changes were included in the measured candidate. [Per-variant controls](scanner-controls.json)
+
+## Immediate agent commands
+
+The editor sends the effect candidates in the initial selection message. The host copies that selection into the tab-scoped and shared SQL application-state keys as soon as its stable context changes. The read-only `view-screen` agent command reads the tab-scoped selection from SQL independently of the browser.
+
+A disposable, signed-in agent client called the actual `view-screen` tool over MCP against the candidate while the browser clicked two paragraphs with distinct, known `pointer-events: none` canvas effects. A capture-phase gate in the parent tested two proposed delivery orders while keeping the real iframe computation, host persistence and agent command intact. This controlled the interleaving deterministically; waiting for an animation frame instead would change the duration of the exposed interval.
+
+| Delivery sequence | Selection returned by the agent |
+|---|---|
+| A delivered atomically | A with canvas A |
+| User selects B, full B message withheld, agent reads immediately | A with canvas A |
+| Full B message released | B with canvas B |
+| User selects A, identity delivered without the deferred effects, agent reads the first persisted A state | A with missing effects |
+| User rapidly reselects B, full B delivered, stale A enrichment suppressed by generation | B with canvas B, before and after the generation check |
+
+A generation check protects later events from stale enrichment. It cannot fix a partial or previous selection that an independent agent command already returned. The existing React source-map remap also carries the original effect data when reposting. A simple two-phase delivery candidate was therefore excluded. [Agent RPC observations](agent-delivery-controls.json)
