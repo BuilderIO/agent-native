@@ -341,6 +341,7 @@ async function checkpointRoute(phase: string) {
     );
 }
 await checkpointRoute("initial-dashboard");
+if (budgets.iterations === 0) await cdp.send("HeapProfiler.startSampling", {samplingInterval:32768});
 const loadStartedAt = Date.now();
 await boardLink.click();
 await page
