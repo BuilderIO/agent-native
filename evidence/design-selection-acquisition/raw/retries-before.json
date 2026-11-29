@@ -1,0 +1,735 @@
+[
+  {
+    "kind": "frame",
+    "zoom": 1,
+    "task": "inside",
+    "attempts": [
+      {
+        "dx": 8,
+        "dy": 8,
+        "intended": "corner",
+        "actual": "move",
+        "launchToPress": 130.4169040000006,
+        "attemptMs": 192.07143600000018,
+        "attrs": [],
+        "cursor": "move"
+      },
+      {
+        "dx": 3,
+        "dy": 3,
+        "intended": "corner",
+        "actual": "corner",
+        "launchToPress": 119.35348799999974,
+        "attemptMs": 190.09779600000002,
+        "attrs": [
+          [
+            "data-resize-handle",
+            "nw"
+          ]
+        ],
+        "cursor": "nwse-resize"
+      }
+    ],
+    "misses": 1,
+    "success": true,
+    "activeMs": 382.1692320000002,
+    "wallMs": 518.019284
+  },
+  {
+    "kind": "frame",
+    "zoom": 1,
+    "task": "outside",
+    "attempts": [
+      {
+        "dx": -8,
+        "dy": -8,
+        "intended": "corner",
+        "actual": "none",
+        "launchToPress": 252.0257160000001,
+        "attemptMs": 327.42675000000054,
+        "attrs": [],
+        "cursor": "default"
+      },
+      {
+        "dx": -3,
+        "dy": -3,
+        "intended": "corner",
+        "actual": "corner",
+        "launchToPress": 132.79270499999984,
+        "attemptMs": 210.82423000000017,
+        "attrs": [
+          [
+            "data-resize-handle",
+            "nw"
+          ]
+        ],
+        "cursor": "nwse-resize"
+      }
+    ],
+    "misses": 1,
+    "success": true,
+    "activeMs": 538.2509800000007,
+    "wallMs": 697.8749040000002
+  },
+  {
+    "kind": "frame",
+    "zoom": 1,
+    "task": "rotation",
+    "attempts": [
+      {
+        "dx": -18,
+        "dy": -5,
+        "intended": "rotate",
+        "actual": "none",
+        "launchToPress": 143.19350900000063,
+        "attemptMs": 222.93179300000065,
+        "attrs": [],
+        "cursor": "default"
+      },
+      {
+        "dx": -14,
+        "dy": -14,
+        "intended": "rotate",
+        "actual": "rotate",
+        "launchToPress": 126.81811499999912,
+        "attemptMs": 189.00720499999989,
+        "attrs": [
+          [
+            "data-rotate-handle",
+            "true"
+          ]
+        ],
+        "cursor": "rotate"
+      }
+    ],
+    "misses": 1,
+    "success": true,
+    "activeMs": 411.93899800000054,
+    "wallMs": 578.5683120000003
+  },
+  {
+    "kind": "frame",
+    "zoom": 0.32,
+    "task": "inside",
+    "attempts": [
+      {
+        "dx": 8,
+        "dy": 8,
+        "intended": "corner",
+        "actual": "edge",
+        "launchToPress": 133.2859609999996,
+        "attemptMs": 211.31171299999914,
+        "attrs": [
+          [
+            "data-resize-handle",
+            "w"
+          ]
+        ],
+        "cursor": "ew-resize"
+      },
+      {
+        "dx": 3,
+        "dy": 3,
+        "intended": "corner",
+        "actual": "corner",
+        "launchToPress": 130.33751699999993,
+        "attemptMs": 190.51851999999963,
+        "attrs": [
+          [
+            "data-resize-handle",
+            "nw"
+          ]
+        ],
+        "cursor": "nwse-resize"
+      }
+    ],
+    "misses": 1,
+    "success": true,
+    "activeMs": 401.83023299999877,
+    "wallMs": 559.4257189999989
+  },
+  {
+    "kind": "frame",
+    "zoom": 0.32,
+    "task": "outside",
+    "attempts": [
+      {
+        "dx": -8,
+        "dy": -8,
+        "intended": "corner",
+        "actual": "none",
+        "launchToPress": 125.00942700000087,
+        "attemptMs": 213.42976100000124,
+        "attrs": [],
+        "cursor": "default"
+      },
+      {
+        "dx": -3,
+        "dy": -3,
+        "intended": "corner",
+        "actual": "corner",
+        "launchToPress": 119.7750390000001,
+        "attemptMs": 183.82327000000078,
+        "attrs": [
+          [
+            "data-resize-handle",
+            "nw"
+          ]
+        ],
+        "cursor": "nwse-resize"
+      }
+    ],
+    "misses": 1,
+    "success": true,
+    "activeMs": 397.253031000002,
+    "wallMs": 605.6046590000005
+  },
+  {
+    "kind": "frame",
+    "zoom": 0.32,
+    "task": "rotation",
+    "attempts": [
+      {
+        "dx": -18,
+        "dy": -5,
+        "intended": "rotate",
+        "actual": "rotate",
+        "launchToPress": 131.91266600000017,
+        "attemptMs": 195.3801509999994,
+        "attrs": [
+          [
+            "data-rotate-handle",
+            "true"
+          ]
+        ],
+        "cursor": "rotate"
+      }
+    ],
+    "misses": 0,
+    "success": true,
+    "activeMs": 195.3801509999994,
+    "wallMs": 195.40541999999914
+  },
+  {
+    "kind": "plain",
+    "zoom": 1,
+    "task": "inside",
+    "attempts": [
+      {
+        "dx": 8,
+        "dy": 8,
+        "intended": "corner",
+        "actual": "move",
+        "launchToPress": 136.12149099999988,
+        "attemptMs": 198.425874999999,
+        "attrs": [
+          [
+            "data-agent-native-edit-overlay",
+            "shield"
+          ]
+        ],
+        "cursor": "default"
+      },
+      {
+        "dx": 3,
+        "dy": 3,
+        "intended": "corner",
+        "actual": "corner",
+        "launchToPress": 133.0978099999993,
+        "attemptMs": 197.17965299999923,
+        "attrs": [
+          [
+            "data-agent-native-edit-handle",
+            "nw"
+          ]
+        ],
+        "cursor": "nwse-resize"
+      }
+    ],
+    "misses": 1,
+    "success": true,
+    "activeMs": 395.60552799999823,
+    "wallMs": 633.0449289999997
+  },
+  {
+    "kind": "plain",
+    "zoom": 1,
+    "task": "outside",
+    "attempts": [
+      {
+        "dx": -8,
+        "dy": -8,
+        "intended": "corner",
+        "actual": "none",
+        "launchToPress": 129.04003699999885,
+        "attemptMs": 195.38295299999845,
+        "attrs": [
+          [
+            "data-agent-native-edit-overlay",
+            "shield"
+          ]
+        ],
+        "cursor": "default"
+      },
+      {
+        "dx": -3,
+        "dy": -3,
+        "intended": "corner",
+        "actual": "corner",
+        "launchToPress": 133.22652500000004,
+        "attemptMs": 196.96530399999938,
+        "attrs": [
+          [
+            "data-agent-native-edit-handle",
+            "nw"
+          ]
+        ],
+        "cursor": "nwse-resize"
+      }
+    ],
+    "misses": 1,
+    "success": true,
+    "activeMs": 392.34825699999783,
+    "wallMs": 926.172994999999
+  },
+  {
+    "kind": "plain",
+    "zoom": 1,
+    "task": "rotation",
+    "attempts": [
+      {
+        "dx": -18,
+        "dy": -5,
+        "intended": "rotate",
+        "actual": "none",
+        "launchToPress": 129.2336489999998,
+        "attemptMs": 208.87641799999983,
+        "attrs": [
+          [
+            "data-agent-native-edit-overlay",
+            "shield"
+          ]
+        ],
+        "cursor": "default"
+      },
+      {
+        "dx": -14,
+        "dy": -14,
+        "intended": "rotate",
+        "actual": "rotate",
+        "launchToPress": 142.26526700000068,
+        "attemptMs": 265.60822200000075,
+        "attrs": [
+          [
+            "data-agent-native-rotate-handle",
+            "nw"
+          ]
+        ],
+        "cursor": "rotate"
+      }
+    ],
+    "misses": 1,
+    "success": true,
+    "activeMs": 474.4846400000006,
+    "wallMs": 813.059045
+  },
+  {
+    "kind": "plain",
+    "zoom": 0.32,
+    "task": "inside",
+    "attempts": [
+      {
+        "dx": 8,
+        "dy": 8,
+        "intended": "corner",
+        "actual": "move",
+        "launchToPress": 240.67943100000048,
+        "attemptMs": 315.3792360000007,
+        "attrs": [
+          [
+            "data-agent-native-edit-overlay",
+            "shield"
+          ]
+        ],
+        "cursor": "default"
+      },
+      {
+        "dx": 3,
+        "dy": 3,
+        "intended": "corner",
+        "actual": "corner",
+        "launchToPress": 120.54557599999862,
+        "attemptMs": 213.62708699999894,
+        "attrs": [
+          [
+            "data-agent-native-edit-handle",
+            "nw"
+          ]
+        ],
+        "cursor": "nwse-resize"
+      }
+    ],
+    "misses": 1,
+    "success": true,
+    "activeMs": 529.0063229999996,
+    "wallMs": 940.5782209999998
+  },
+  {
+    "kind": "plain",
+    "zoom": 0.32,
+    "task": "outside",
+    "attempts": [
+      {
+        "dx": -8,
+        "dy": -8,
+        "intended": "corner",
+        "actual": "none",
+        "launchToPress": 120.43072700000084,
+        "attemptMs": 180.26447499999995,
+        "attrs": [
+          [
+            "data-agent-native-edit-overlay",
+            "shield"
+          ]
+        ],
+        "cursor": "default"
+      },
+      {
+        "dx": -3,
+        "dy": -3,
+        "intended": "corner",
+        "actual": "none",
+        "launchToPress": 132.5695769999984,
+        "attemptMs": 208.23377799999798,
+        "attrs": [
+          [
+            "data-agent-native-edit-overlay",
+            "shield"
+          ]
+        ],
+        "cursor": "default"
+      },
+      {
+        "dx": 0,
+        "dy": 0,
+        "intended": "corner",
+        "actual": "corner",
+        "launchToPress": 132.32658000000083,
+        "attemptMs": 196.1784910000024,
+        "attrs": [
+          [
+            "data-agent-native-edit-handle",
+            "nw"
+          ]
+        ],
+        "cursor": "nwse-resize"
+      }
+    ],
+    "misses": 2,
+    "success": true,
+    "activeMs": 584.6767440000003,
+    "wallMs": 1580.6695889999992
+  },
+  {
+    "kind": "plain",
+    "zoom": 0.32,
+    "task": "rotation",
+    "attempts": [
+      {
+        "dx": -18,
+        "dy": -5,
+        "intended": "rotate",
+        "actual": "rotate",
+        "launchToPress": 131.37689600000158,
+        "attemptMs": 194.21248600000035,
+        "attrs": [
+          [
+            "data-agent-native-rotate-handle",
+            "nw"
+          ]
+        ],
+        "cursor": "rotate"
+      }
+    ],
+    "misses": 0,
+    "success": true,
+    "activeMs": 194.21248600000035,
+    "wallMs": 194.21867500000008
+  },
+  {
+    "kind": "rectangle",
+    "zoom": 1,
+    "task": "inside",
+    "attempts": [
+      {
+        "dx": 8,
+        "dy": 8,
+        "intended": "corner",
+        "actual": "radius",
+        "launchToPress": 226.5463099999979,
+        "attemptMs": 327.67624299999807,
+        "attrs": [
+          [
+            "data-agent-native-radius-handle",
+            "nw"
+          ]
+        ],
+        "cursor": "pointer"
+      },
+      {
+        "dx": 3,
+        "dy": 3,
+        "intended": "corner",
+        "actual": "radius",
+        "launchToPress": 125.32033599999704,
+        "attemptMs": 198.03823799999736,
+        "attrs": [
+          [
+            "data-agent-native-radius-handle",
+            "nw"
+          ]
+        ],
+        "cursor": "pointer"
+      },
+      {
+        "dx": 0,
+        "dy": 0,
+        "intended": "corner",
+        "actual": "corner",
+        "launchToPress": 128.03906199999983,
+        "attemptMs": 214.51266899999973,
+        "attrs": [
+          [
+            "data-agent-native-edit-handle",
+            "nw"
+          ]
+        ],
+        "cursor": "nwse-resize"
+      }
+    ],
+    "misses": 2,
+    "success": true,
+    "activeMs": 740.2271499999952,
+    "wallMs": 1368.1568139999981
+  },
+  {
+    "kind": "rectangle",
+    "zoom": 1,
+    "task": "outside",
+    "attempts": [
+      {
+        "dx": -8,
+        "dy": -8,
+        "intended": "corner",
+        "actual": "none",
+        "launchToPress": 133.31077300000106,
+        "attemptMs": 199.86570800000118,
+        "attrs": [
+          [
+            "data-agent-native-edit-overlay",
+            "shield"
+          ]
+        ],
+        "cursor": "default"
+      },
+      {
+        "dx": -3,
+        "dy": -3,
+        "intended": "corner",
+        "actual": "corner",
+        "launchToPress": 201.7383149999987,
+        "attemptMs": 306.8536929999973,
+        "attrs": [
+          [
+            "data-agent-native-edit-handle",
+            "nw"
+          ]
+        ],
+        "cursor": "nwse-resize"
+      }
+    ],
+    "misses": 1,
+    "success": true,
+    "activeMs": 506.71940099999847,
+    "wallMs": 773.4550899999995
+  },
+  {
+    "kind": "rectangle",
+    "zoom": 1,
+    "task": "rotation",
+    "attempts": [
+      {
+        "dx": -18,
+        "dy": -5,
+        "intended": "rotate",
+        "actual": "none",
+        "launchToPress": 129.95841599999767,
+        "attemptMs": 201.97365699999864,
+        "attrs": [
+          [
+            "data-agent-native-edit-overlay",
+            "shield"
+          ]
+        ],
+        "cursor": "default"
+      },
+      {
+        "dx": -14,
+        "dy": -14,
+        "intended": "rotate",
+        "actual": "rotate",
+        "launchToPress": 133.96354900000006,
+        "attemptMs": 210.88199800000075,
+        "attrs": [
+          [
+            "data-agent-native-rotate-handle",
+            "nw"
+          ]
+        ],
+        "cursor": "rotate"
+      }
+    ],
+    "misses": 1,
+    "success": true,
+    "activeMs": 412.8556549999994,
+    "wallMs": 676.4325529999987
+  },
+  {
+    "kind": "rectangle",
+    "zoom": 0.32,
+    "task": "inside",
+    "attempts": [
+      {
+        "dx": 8,
+        "dy": 8,
+        "intended": "corner",
+        "actual": "radius",
+        "launchToPress": 129.29217499999868,
+        "attemptMs": 208.74235599999884,
+        "attrs": [
+          [
+            "data-agent-native-radius-handle",
+            "nw"
+          ]
+        ],
+        "cursor": "pointer"
+      },
+      {
+        "dx": 3,
+        "dy": 3,
+        "intended": "corner",
+        "actual": "radius",
+        "launchToPress": 124.91208099999858,
+        "attemptMs": 351.59399799999665,
+        "attrs": [
+          [
+            "data-agent-native-radius-handle",
+            "nw"
+          ]
+        ],
+        "cursor": "pointer"
+      },
+      {
+        "dx": 0,
+        "dy": 0,
+        "intended": "corner",
+        "actual": "corner",
+        "launchToPress": 127.15452300000106,
+        "attemptMs": 204.71763999999894,
+        "attrs": [
+          [
+            "data-agent-native-edit-handle",
+            "nw"
+          ]
+        ],
+        "cursor": "nwse-resize"
+      }
+    ],
+    "misses": 2,
+    "success": true,
+    "activeMs": 765.0539939999944,
+    "wallMs": 1356.8010589999976
+  },
+  {
+    "kind": "rectangle",
+    "zoom": 0.32,
+    "task": "outside",
+    "attempts": [
+      {
+        "dx": -8,
+        "dy": -8,
+        "intended": "corner",
+        "actual": "none",
+        "launchToPress": 134.941651000001,
+        "attemptMs": 220.94851299999937,
+        "attrs": [
+          [
+            "data-agent-native-edit-overlay",
+            "shield"
+          ]
+        ],
+        "cursor": "default"
+      },
+      {
+        "dx": -3,
+        "dy": -3,
+        "intended": "corner",
+        "actual": "none",
+        "launchToPress": 128.13453200000004,
+        "attemptMs": 230.0092110000005,
+        "attrs": [
+          [
+            "data-agent-native-edit-overlay",
+            "shield"
+          ]
+        ],
+        "cursor": "default"
+      },
+      {
+        "dx": 0,
+        "dy": 0,
+        "intended": "corner",
+        "actual": "corner",
+        "launchToPress": 133.2989000000016,
+        "attemptMs": 205.46929499999897,
+        "attrs": [
+          [
+            "data-agent-native-edit-handle",
+            "nw"
+          ]
+        ],
+        "cursor": "nwse-resize"
+      }
+    ],
+    "misses": 2,
+    "success": true,
+    "activeMs": 656.4270189999988,
+    "wallMs": 1604.6007539999991
+  },
+  {
+    "kind": "rectangle",
+    "zoom": 0.32,
+    "task": "rotation",
+    "attempts": [
+      {
+        "dx": -18,
+        "dy": -5,
+        "intended": "rotate",
+        "actual": "rotate",
+        "launchToPress": 130.86354800000117,
+        "attemptMs": 198.69425899999987,
+        "attrs": [
+          [
+            "data-agent-native-rotate-handle",
+            "nw"
+          ]
+        ],
+        "cursor": "rotate"
+      }
+    ],
+    "misses": 0,
+    "success": true,
+    "activeMs": 198.69425899999987,
+    "wallMs": 198.70281199999954
+  }
+]

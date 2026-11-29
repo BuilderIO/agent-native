@@ -1,0 +1,490 @@
+[
+  {
+    "zoom": 100,
+    "name": "nw",
+    "cursor": "nwse-resize",
+    "handle": "nw",
+    "yielding": false,
+    "commit": [
+      {
+        "selected": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 200
+        }
+      },
+      {
+        "selected": {
+          "x": -5,
+          "y": -5,
+          "width": 325,
+          "height": 204.99999999999997
+        }
+      }
+    ],
+    "picks": []
+  },
+  {
+    "zoom": 100,
+    "name": "ne",
+    "cursor": "nesw-resize",
+    "handle": "ne",
+    "yielding": false,
+    "commit": [
+      {
+        "selected": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 200
+        }
+      },
+      {
+        "selected": {
+          "x": 0,
+          "y": -5,
+          "width": 325,
+          "height": 204.99999999999997
+        }
+      }
+    ],
+    "picks": []
+  },
+  {
+    "zoom": 100,
+    "name": "se",
+    "cursor": "nwse-resize",
+    "handle": "se",
+    "yielding": false,
+    "commit": [
+      {
+        "selected": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 200
+        }
+      },
+      {
+        "selected": {
+          "x": 0,
+          "y": 0,
+          "width": 325,
+          "height": 204.99999999999997
+        }
+      }
+    ],
+    "picks": []
+  },
+  {
+    "zoom": 100,
+    "name": "sw",
+    "cursor": "nesw-resize",
+    "handle": "sw",
+    "yielding": false,
+    "commit": [
+      {
+        "selected": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 200
+        }
+      },
+      {
+        "selected": {
+          "x": -5,
+          "y": 0,
+          "width": 325,
+          "height": 204.99999999999997
+        }
+      }
+    ],
+    "picks": []
+  },
+  {
+    "zoom": 100,
+    "name": "n",
+    "cursor": "ns-resize",
+    "handle": "n",
+    "yielding": false,
+    "commit": [
+      {
+        "selected": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 200
+        }
+      },
+      {
+        "selected": {
+          "x": 0,
+          "y": -5,
+          "width": 320,
+          "height": 204.99999999999997
+        }
+      }
+    ],
+    "picks": []
+  },
+  {
+    "zoom": 100,
+    "name": "e",
+    "cursor": "ew-resize",
+    "handle": "e",
+    "yielding": false,
+    "commit": [
+      {
+        "selected": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 200
+        }
+      },
+      {
+        "selected": {
+          "x": 0,
+          "y": 0,
+          "width": 325,
+          "height": 200
+        }
+      }
+    ],
+    "picks": []
+  },
+  {
+    "zoom": 100,
+    "name": "s",
+    "cursor": "ns-resize",
+    "handle": "s",
+    "yielding": false,
+    "commit": [
+      {
+        "selected": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 200
+        }
+      },
+      {
+        "selected": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 204.99999999999997
+        }
+      }
+    ],
+    "picks": []
+  },
+  {
+    "zoom": 100,
+    "name": "w",
+    "cursor": "ew-resize",
+    "handle": "w",
+    "yielding": false,
+    "commit": [
+      {
+        "selected": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 200
+        }
+      },
+      {
+        "selected": {
+          "x": -5,
+          "y": 0,
+          "width": 325,
+          "height": 200
+        }
+      }
+    ],
+    "picks": []
+  },
+  {
+    "zoom": 100,
+    "name": "tiny",
+    "cursor": "move",
+    "handle": null,
+    "yielding": false,
+    "commit": [
+      {
+        "selected": {
+          "x": 0,
+          "y": 0,
+          "width": 24,
+          "height": 24
+        }
+      },
+      {
+        "selected": {
+          "x": 5,
+          "y": -5,
+          "width": 24,
+          "height": 24
+        }
+      }
+    ],
+    "picks": []
+  },
+  {
+    "zoom": 100,
+    "name": "neighbor",
+    "cursor": "nwse-resize",
+    "handle": "se",
+    "yielding": true,
+    "picks": [
+      "neighbor"
+    ]
+  },
+  {
+    "zoom": 32,
+    "name": "nw",
+    "cursor": "nwse-resize",
+    "handle": "nw",
+    "yielding": false,
+    "commit": [
+      {
+        "selected": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 200
+        }
+      },
+      {
+        "selected": {
+          "x": -16,
+          "y": -16,
+          "width": 336,
+          "height": 216
+        }
+      }
+    ],
+    "picks": []
+  },
+  {
+    "zoom": 32,
+    "name": "ne",
+    "cursor": "nesw-resize",
+    "handle": "ne",
+    "yielding": false,
+    "commit": [
+      {
+        "selected": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 200
+        }
+      },
+      {
+        "selected": {
+          "x": 0,
+          "y": -16,
+          "width": 336,
+          "height": 216
+        }
+      }
+    ],
+    "picks": []
+  },
+  {
+    "zoom": 32,
+    "name": "se",
+    "cursor": "nwse-resize",
+    "handle": "se",
+    "yielding": false,
+    "commit": [
+      {
+        "selected": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 200
+        }
+      },
+      {
+        "selected": {
+          "x": 0,
+          "y": 0,
+          "width": 336,
+          "height": 216
+        }
+      }
+    ],
+    "picks": []
+  },
+  {
+    "zoom": 32,
+    "name": "sw",
+    "cursor": "nesw-resize",
+    "handle": "sw",
+    "yielding": false,
+    "commit": [
+      {
+        "selected": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 200
+        }
+      },
+      {
+        "selected": {
+          "x": -16,
+          "y": 0,
+          "width": 336,
+          "height": 216
+        }
+      }
+    ],
+    "picks": []
+  },
+  {
+    "zoom": 32,
+    "name": "n",
+    "cursor": "ns-resize",
+    "handle": "n",
+    "yielding": false,
+    "commit": [
+      {
+        "selected": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 200
+        }
+      },
+      {
+        "selected": {
+          "x": 0,
+          "y": -16,
+          "width": 320,
+          "height": 216
+        }
+      }
+    ],
+    "picks": []
+  },
+  {
+    "zoom": 32,
+    "name": "e",
+    "cursor": "ew-resize",
+    "handle": "e",
+    "yielding": false,
+    "commit": [
+      {
+        "selected": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 200
+        }
+      },
+      {
+        "selected": {
+          "x": 0,
+          "y": 0,
+          "width": 336,
+          "height": 200
+        }
+      }
+    ],
+    "picks": []
+  },
+  {
+    "zoom": 32,
+    "name": "s",
+    "cursor": "ns-resize",
+    "handle": "s",
+    "yielding": false,
+    "commit": [
+      {
+        "selected": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 200
+        }
+      },
+      {
+        "selected": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 216
+        }
+      }
+    ],
+    "picks": []
+  },
+  {
+    "zoom": 32,
+    "name": "w",
+    "cursor": "ew-resize",
+    "handle": "w",
+    "yielding": false,
+    "commit": [
+      {
+        "selected": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 200
+        }
+      },
+      {
+        "selected": {
+          "x": -16,
+          "y": 0,
+          "width": 336,
+          "height": 200
+        }
+      }
+    ],
+    "picks": []
+  },
+  {
+    "zoom": 32,
+    "name": "tiny",
+    "cursor": "move",
+    "handle": null,
+    "yielding": false,
+    "commit": [
+      {
+        "selected": {
+          "x": 0,
+          "y": 0,
+          "width": 24,
+          "height": 24
+        }
+      },
+      {
+        "selected": {
+          "x": 16,
+          "y": -16,
+          "width": 24,
+          "height": 24
+        }
+      }
+    ],
+    "picks": []
+  },
+  {
+    "zoom": 32,
+    "name": "neighbor",
+    "cursor": "ns-resize",
+    "handle": "s",
+    "yielding": true,
+    "picks": [
+      "neighbor"
+    ]
+  }
+]

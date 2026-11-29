@@ -1,0 +1,4 @@
+const esbuild = require('../templates/design/node_modules/esbuild');
+const fs = require('fs');const cp=require('child_process');
+const baseline=process.argv[2]==='before';
+esbuild.build({entryPoints:['.tmp/frame.tsx'],outfile:'.tmp/frame-'+process.argv[2]+'.js',bundle:true,jsx:'automatic',tsconfig:'templates/design/tsconfig.json',nodePaths:['templates/design/node_modules'],define:{'process.env.NODE_ENV':'"production"','import.meta.env.DEV':'false','import.meta.url':'location.href'},loader:{'.svg':'dataurl','.css':'empty','.wasm':'file'},plugins:[{name:'baseline',setup(b){if(baseline)b.onLoad({filter:/MultiScreenCanvas\.tsx$/},({path})=>({contents:cp.execFileSync('git',['show','d1b251145a39d22d1ab51989ff7c8c51bfb696d4:'+require('path').relative(process.cwd(),path)],{encoding:'utf8',maxBuffer:1024*1024*16}),loader:'tsx',resolveDir:require('path').dirname(path)}));}}]}).catch(()=>process.exitCode=1);

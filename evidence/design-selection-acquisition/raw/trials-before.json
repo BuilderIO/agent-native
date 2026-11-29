@@ -1,0 +1,1205 @@
+[
+  {
+    "kind": "frame",
+    "zoom": 1,
+    "dx": 0,
+    "dy": 0,
+    "intended": "corner",
+    "actual": "corner",
+    "launchToPress": 378.7860839999994,
+    "attrs": [
+      [
+        "data-resize-handle",
+        "nw"
+      ]
+    ],
+    "cursor": "nwse-resize"
+  },
+  {
+    "kind": "frame",
+    "zoom": 1,
+    "dx": -3,
+    "dy": -3,
+    "intended": "corner",
+    "actual": "corner",
+    "launchToPress": 130.36016699999982,
+    "attrs": [
+      [
+        "data-resize-handle",
+        "nw"
+      ]
+    ],
+    "cursor": "nwse-resize"
+  },
+  {
+    "kind": "frame",
+    "zoom": 1,
+    "dx": 3,
+    "dy": 3,
+    "intended": "corner",
+    "actual": "corner",
+    "launchToPress": 124.6676720000005,
+    "attrs": [
+      [
+        "data-resize-handle",
+        "nw"
+      ]
+    ],
+    "cursor": "nwse-resize"
+  },
+  {
+    "kind": "frame",
+    "zoom": 1,
+    "dx": -8,
+    "dy": -8,
+    "intended": "corner",
+    "actual": "none",
+    "launchToPress": 134.34183399999984,
+    "attrs": [],
+    "cursor": "default"
+  },
+  {
+    "kind": "frame",
+    "zoom": 1,
+    "dx": 8,
+    "dy": 8,
+    "intended": "corner",
+    "actual": "move",
+    "launchToPress": 134.99059699999998,
+    "attrs": [],
+    "cursor": "move"
+  },
+  {
+    "kind": "frame",
+    "zoom": 1,
+    "dx": 8,
+    "dy": -3,
+    "intended": "corner",
+    "actual": "edge",
+    "launchToPress": 124.0234760000003,
+    "attrs": [
+      [
+        "data-resize-handle",
+        "n"
+      ]
+    ],
+    "cursor": "ns-resize"
+  },
+  {
+    "kind": "frame",
+    "zoom": 1,
+    "dx": -3,
+    "dy": 8,
+    "intended": "corner",
+    "actual": "edge",
+    "launchToPress": 127.47578900000008,
+    "attrs": [
+      [
+        "data-resize-handle",
+        "w"
+      ]
+    ],
+    "cursor": "ew-resize"
+  },
+  {
+    "kind": "frame",
+    "zoom": 1,
+    "dx": -30,
+    "dy": -30,
+    "intended": "rotate",
+    "actual": "none",
+    "launchToPress": 134.70811800000047,
+    "attrs": [],
+    "cursor": "default"
+  },
+  {
+    "kind": "frame",
+    "zoom": 1,
+    "dx": -20,
+    "dy": -20,
+    "intended": "rotate",
+    "actual": "rotate",
+    "launchToPress": 133.90937200000008,
+    "attrs": [
+      [
+        "data-rotate-handle",
+        "true"
+      ]
+    ],
+    "cursor": "rotate"
+  },
+  {
+    "kind": "frame",
+    "zoom": 1,
+    "dx": -18,
+    "dy": -18,
+    "intended": "rotate",
+    "actual": "rotate",
+    "launchToPress": 121.52361900000051,
+    "attrs": [
+      [
+        "data-rotate-handle",
+        "true"
+      ]
+    ],
+    "cursor": "rotate"
+  },
+  {
+    "kind": "frame",
+    "zoom": 1,
+    "dx": -18,
+    "dy": -5,
+    "intended": "rotate",
+    "actual": "none",
+    "launchToPress": 132.62039600000026,
+    "attrs": [],
+    "cursor": "default"
+  },
+  {
+    "kind": "frame",
+    "zoom": 1,
+    "dx": -5,
+    "dy": -18,
+    "intended": "rotate",
+    "actual": "none",
+    "launchToPress": 140.4943600000006,
+    "attrs": [],
+    "cursor": "default"
+  },
+  {
+    "kind": "frame",
+    "zoom": 1,
+    "dx": 0,
+    "dy": -15,
+    "intended": "rotate",
+    "actual": "move",
+    "launchToPress": 128.9751209999995,
+    "attrs": [],
+    "cursor": "default"
+  },
+  {
+    "kind": "frame",
+    "zoom": 0.32,
+    "dx": 0,
+    "dy": 0,
+    "intended": "corner",
+    "actual": "corner",
+    "launchToPress": 133.0910410000015,
+    "attrs": [
+      [
+        "data-resize-handle",
+        "nw"
+      ]
+    ],
+    "cursor": "nwse-resize"
+  },
+  {
+    "kind": "frame",
+    "zoom": 0.32,
+    "dx": -3,
+    "dy": -3,
+    "intended": "corner",
+    "actual": "corner",
+    "launchToPress": 133.72064599999976,
+    "attrs": [
+      [
+        "data-resize-handle",
+        "nw"
+      ]
+    ],
+    "cursor": "nwse-resize"
+  },
+  {
+    "kind": "frame",
+    "zoom": 0.32,
+    "dx": 3,
+    "dy": 3,
+    "intended": "corner",
+    "actual": "corner",
+    "launchToPress": 132.77524900000026,
+    "attrs": [
+      [
+        "data-resize-handle",
+        "nw"
+      ]
+    ],
+    "cursor": "nwse-resize"
+  },
+  {
+    "kind": "frame",
+    "zoom": 0.32,
+    "dx": -8,
+    "dy": -8,
+    "intended": "corner",
+    "actual": "none",
+    "launchToPress": 125.3739970000006,
+    "attrs": [],
+    "cursor": "default"
+  },
+  {
+    "kind": "frame",
+    "zoom": 0.32,
+    "dx": 8,
+    "dy": 8,
+    "intended": "corner",
+    "actual": "edge",
+    "launchToPress": 232.63094400000045,
+    "attrs": [
+      [
+        "data-resize-handle",
+        "w"
+      ]
+    ],
+    "cursor": "ew-resize"
+  },
+  {
+    "kind": "frame",
+    "zoom": 0.32,
+    "dx": 8,
+    "dy": -3,
+    "intended": "corner",
+    "actual": "edge",
+    "launchToPress": 124.93987899999956,
+    "attrs": [
+      [
+        "data-resize-handle",
+        "n"
+      ]
+    ],
+    "cursor": "ns-resize"
+  },
+  {
+    "kind": "frame",
+    "zoom": 0.32,
+    "dx": -3,
+    "dy": 8,
+    "intended": "corner",
+    "actual": "edge",
+    "launchToPress": 125.84237600000051,
+    "attrs": [
+      [
+        "data-resize-handle",
+        "w"
+      ]
+    ],
+    "cursor": "ew-resize"
+  },
+  {
+    "kind": "frame",
+    "zoom": 0.32,
+    "dx": -30,
+    "dy": -30,
+    "intended": "rotate",
+    "actual": "none",
+    "launchToPress": 125.94210199999907,
+    "attrs": [],
+    "cursor": "default"
+  },
+  {
+    "kind": "frame",
+    "zoom": 0.32,
+    "dx": -20,
+    "dy": -20,
+    "intended": "rotate",
+    "actual": "rotate",
+    "launchToPress": 132.20372599999973,
+    "attrs": [
+      [
+        "data-rotate-handle",
+        "true"
+      ]
+    ],
+    "cursor": "rotate"
+  },
+  {
+    "kind": "frame",
+    "zoom": 0.32,
+    "dx": -18,
+    "dy": -18,
+    "intended": "rotate",
+    "actual": "rotate",
+    "launchToPress": 120.19428599999992,
+    "attrs": [
+      [
+        "data-rotate-handle",
+        "true"
+      ]
+    ],
+    "cursor": "rotate"
+  },
+  {
+    "kind": "frame",
+    "zoom": 0.32,
+    "dx": -18,
+    "dy": -5,
+    "intended": "rotate",
+    "actual": "rotate",
+    "launchToPress": 125.16667299999972,
+    "attrs": [
+      [
+        "data-rotate-handle",
+        "true"
+      ]
+    ],
+    "cursor": "rotate"
+  },
+  {
+    "kind": "frame",
+    "zoom": 0.32,
+    "dx": -5,
+    "dy": -18,
+    "intended": "rotate",
+    "actual": "rotate",
+    "launchToPress": 131.94017799999892,
+    "attrs": [
+      [
+        "data-rotate-handle",
+        "true"
+      ]
+    ],
+    "cursor": "rotate"
+  },
+  {
+    "kind": "frame",
+    "zoom": 0.32,
+    "dx": 0,
+    "dy": -15,
+    "intended": "rotate",
+    "actual": "move",
+    "launchToPress": 134.879359999999,
+    "attrs": [],
+    "cursor": "default"
+  },
+  {
+    "kind": "plain",
+    "zoom": 1,
+    "dx": 0,
+    "dy": 0,
+    "intended": "corner",
+    "actual": "corner",
+    "launchToPress": 118.89797299999918,
+    "attrs": [
+      [
+        "data-agent-native-edit-handle",
+        "nw"
+      ]
+    ],
+    "cursor": "nwse-resize"
+  },
+  {
+    "kind": "plain",
+    "zoom": 1,
+    "dx": -3,
+    "dy": -3,
+    "intended": "corner",
+    "actual": "corner",
+    "launchToPress": 130.02838100000008,
+    "attrs": [
+      [
+        "data-agent-native-edit-handle",
+        "nw"
+      ]
+    ],
+    "cursor": "nwse-resize"
+  },
+  {
+    "kind": "plain",
+    "zoom": 1,
+    "dx": 3,
+    "dy": 3,
+    "intended": "corner",
+    "actual": "corner",
+    "launchToPress": 111.05947300000116,
+    "attrs": [
+      [
+        "data-agent-native-edit-handle",
+        "nw"
+      ]
+    ],
+    "cursor": "nwse-resize"
+  },
+  {
+    "kind": "plain",
+    "zoom": 1,
+    "dx": -8,
+    "dy": -8,
+    "intended": "corner",
+    "actual": "none",
+    "launchToPress": 133.32980099999986,
+    "attrs": [
+      [
+        "data-agent-native-edit-overlay",
+        "shield"
+      ]
+    ],
+    "cursor": "default"
+  },
+  {
+    "kind": "plain",
+    "zoom": 1,
+    "dx": 8,
+    "dy": 8,
+    "intended": "corner",
+    "actual": "move",
+    "launchToPress": 136.86695999999938,
+    "attrs": [
+      [
+        "data-agent-native-edit-overlay",
+        "shield"
+      ]
+    ],
+    "cursor": "default"
+  },
+  {
+    "kind": "plain",
+    "zoom": 1,
+    "dx": 8,
+    "dy": -3,
+    "intended": "corner",
+    "actual": "edge",
+    "launchToPress": 132.6762579999995,
+    "attrs": [
+      [
+        "data-agent-native-edge-handle",
+        "n"
+      ]
+    ],
+    "cursor": "ns-resize"
+  },
+  {
+    "kind": "plain",
+    "zoom": 1,
+    "dx": -3,
+    "dy": 8,
+    "intended": "corner",
+    "actual": "edge",
+    "launchToPress": 122.39976599999864,
+    "attrs": [
+      [
+        "data-agent-native-edge-handle",
+        "w"
+      ]
+    ],
+    "cursor": "ew-resize"
+  },
+  {
+    "kind": "plain",
+    "zoom": 1,
+    "dx": -30,
+    "dy": -30,
+    "intended": "rotate",
+    "actual": "none",
+    "launchToPress": 128.6172630000001,
+    "attrs": [
+      [
+        "data-agent-native-edit-overlay",
+        "shield"
+      ]
+    ],
+    "cursor": "default"
+  },
+  {
+    "kind": "plain",
+    "zoom": 1,
+    "dx": -20,
+    "dy": -20,
+    "intended": "rotate",
+    "actual": "rotate",
+    "launchToPress": 130.46361199999956,
+    "attrs": [
+      [
+        "data-agent-native-rotate-handle",
+        "nw"
+      ]
+    ],
+    "cursor": "rotate"
+  },
+  {
+    "kind": "plain",
+    "zoom": 1,
+    "dx": -18,
+    "dy": -18,
+    "intended": "rotate",
+    "actual": "rotate",
+    "launchToPress": 132.22025600000052,
+    "attrs": [
+      [
+        "data-agent-native-rotate-handle",
+        "nw"
+      ]
+    ],
+    "cursor": "rotate"
+  },
+  {
+    "kind": "plain",
+    "zoom": 1,
+    "dx": -18,
+    "dy": -5,
+    "intended": "rotate",
+    "actual": "none",
+    "launchToPress": 125.37369299999773,
+    "attrs": [
+      [
+        "data-agent-native-edit-overlay",
+        "shield"
+      ]
+    ],
+    "cursor": "default"
+  },
+  {
+    "kind": "plain",
+    "zoom": 1,
+    "dx": -5,
+    "dy": -18,
+    "intended": "rotate",
+    "actual": "none",
+    "launchToPress": 131.96486100000038,
+    "attrs": [
+      [
+        "data-agent-native-edit-overlay",
+        "shield"
+      ]
+    ],
+    "cursor": "default"
+  },
+  {
+    "kind": "plain",
+    "zoom": 1,
+    "dx": 0,
+    "dy": -15,
+    "intended": "rotate",
+    "actual": "none",
+    "launchToPress": 132.29038699999728,
+    "attrs": [
+      [
+        "data-agent-native-edit-overlay",
+        "shield"
+      ]
+    ],
+    "cursor": "default"
+  },
+  {
+    "kind": "plain",
+    "zoom": 0.32,
+    "dx": 0,
+    "dy": 0,
+    "intended": "corner",
+    "actual": "corner",
+    "launchToPress": 132.8313390000003,
+    "attrs": [
+      [
+        "data-agent-native-edit-handle",
+        "nw"
+      ]
+    ],
+    "cursor": "nwse-resize"
+  },
+  {
+    "kind": "plain",
+    "zoom": 0.32,
+    "dx": -3,
+    "dy": -3,
+    "intended": "corner",
+    "actual": "none",
+    "launchToPress": 134.236366000001,
+    "attrs": [
+      [
+        "data-agent-native-edit-overlay",
+        "shield"
+      ]
+    ],
+    "cursor": "default"
+  },
+  {
+    "kind": "plain",
+    "zoom": 0.32,
+    "dx": 3,
+    "dy": 3,
+    "intended": "corner",
+    "actual": "corner",
+    "launchToPress": 130.03900200000135,
+    "attrs": [
+      [
+        "data-agent-native-edit-handle",
+        "nw"
+      ]
+    ],
+    "cursor": "nwse-resize"
+  },
+  {
+    "kind": "plain",
+    "zoom": 0.32,
+    "dx": -8,
+    "dy": -8,
+    "intended": "corner",
+    "actual": "none",
+    "launchToPress": 132.58160200000202,
+    "attrs": [
+      [
+        "data-agent-native-edit-overlay",
+        "shield"
+      ]
+    ],
+    "cursor": "default"
+  },
+  {
+    "kind": "plain",
+    "zoom": 0.32,
+    "dx": 8,
+    "dy": 8,
+    "intended": "corner",
+    "actual": "move",
+    "launchToPress": 125.91393800000151,
+    "attrs": [
+      [
+        "data-agent-native-edit-overlay",
+        "shield"
+      ]
+    ],
+    "cursor": "default"
+  },
+  {
+    "kind": "plain",
+    "zoom": 0.32,
+    "dx": 8,
+    "dy": -3,
+    "intended": "corner",
+    "actual": "edge",
+    "launchToPress": 131.8256500000025,
+    "attrs": [
+      [
+        "data-agent-native-edge-handle",
+        "n"
+      ]
+    ],
+    "cursor": "ns-resize"
+  },
+  {
+    "kind": "plain",
+    "zoom": 0.32,
+    "dx": -3,
+    "dy": 8,
+    "intended": "corner",
+    "actual": "edge",
+    "launchToPress": 127.15883399999802,
+    "attrs": [
+      [
+        "data-agent-native-edge-handle",
+        "w"
+      ]
+    ],
+    "cursor": "ew-resize"
+  },
+  {
+    "kind": "plain",
+    "zoom": 0.32,
+    "dx": -30,
+    "dy": -30,
+    "intended": "rotate",
+    "actual": "none",
+    "launchToPress": 126.9017359999998,
+    "attrs": [
+      [
+        "data-agent-native-edit-overlay",
+        "shield"
+      ]
+    ],
+    "cursor": "default"
+  },
+  {
+    "kind": "plain",
+    "zoom": 0.32,
+    "dx": -20,
+    "dy": -20,
+    "intended": "rotate",
+    "actual": "rotate",
+    "launchToPress": 128.7375030000003,
+    "attrs": [
+      [
+        "data-agent-native-rotate-handle",
+        "nw"
+      ]
+    ],
+    "cursor": "rotate"
+  },
+  {
+    "kind": "plain",
+    "zoom": 0.32,
+    "dx": -18,
+    "dy": -18,
+    "intended": "rotate",
+    "actual": "rotate",
+    "launchToPress": 131.12053899999955,
+    "attrs": [
+      [
+        "data-agent-native-rotate-handle",
+        "nw"
+      ]
+    ],
+    "cursor": "rotate"
+  },
+  {
+    "kind": "plain",
+    "zoom": 0.32,
+    "dx": -18,
+    "dy": -5,
+    "intended": "rotate",
+    "actual": "rotate",
+    "launchToPress": 127.50260999999955,
+    "attrs": [
+      [
+        "data-agent-native-rotate-handle",
+        "nw"
+      ]
+    ],
+    "cursor": "rotate"
+  },
+  {
+    "kind": "plain",
+    "zoom": 0.32,
+    "dx": -5,
+    "dy": -18,
+    "intended": "rotate",
+    "actual": "rotate",
+    "launchToPress": 127.98410700000022,
+    "attrs": [
+      [
+        "data-agent-native-rotate-handle",
+        "nw"
+      ]
+    ],
+    "cursor": "rotate"
+  },
+  {
+    "kind": "plain",
+    "zoom": 0.32,
+    "dx": 0,
+    "dy": -15,
+    "intended": "rotate",
+    "actual": "none",
+    "launchToPress": 131.94487800000206,
+    "attrs": [
+      [
+        "data-agent-native-edit-overlay",
+        "shield"
+      ]
+    ],
+    "cursor": "default"
+  },
+  {
+    "kind": "rectangle",
+    "zoom": 1,
+    "dx": 0,
+    "dy": 0,
+    "intended": "corner",
+    "actual": "corner",
+    "launchToPress": 128.6281100000051,
+    "attrs": [
+      [
+        "data-agent-native-edit-handle",
+        "nw"
+      ]
+    ],
+    "cursor": "nwse-resize"
+  },
+  {
+    "kind": "rectangle",
+    "zoom": 1,
+    "dx": -3,
+    "dy": -3,
+    "intended": "corner",
+    "actual": "corner",
+    "launchToPress": 133.6698630000028,
+    "attrs": [
+      [
+        "data-agent-native-edit-handle",
+        "nw"
+      ]
+    ],
+    "cursor": "nwse-resize"
+  },
+  {
+    "kind": "rectangle",
+    "zoom": 1,
+    "dx": 3,
+    "dy": 3,
+    "intended": "corner",
+    "actual": "radius",
+    "launchToPress": 132.98841299999913,
+    "attrs": [
+      [
+        "data-agent-native-radius-handle",
+        "nw"
+      ]
+    ],
+    "cursor": "pointer"
+  },
+  {
+    "kind": "rectangle",
+    "zoom": 1,
+    "dx": -8,
+    "dy": -8,
+    "intended": "corner",
+    "actual": "none",
+    "launchToPress": 134.86622999999963,
+    "attrs": [
+      [
+        "data-agent-native-edit-overlay",
+        "shield"
+      ]
+    ],
+    "cursor": "default"
+  },
+  {
+    "kind": "rectangle",
+    "zoom": 1,
+    "dx": 8,
+    "dy": 8,
+    "intended": "corner",
+    "actual": "radius",
+    "launchToPress": 125.3245870000028,
+    "attrs": [
+      [
+        "data-agent-native-radius-handle",
+        "nw"
+      ]
+    ],
+    "cursor": "pointer"
+  },
+  {
+    "kind": "rectangle",
+    "zoom": 1,
+    "dx": 8,
+    "dy": -3,
+    "intended": "corner",
+    "actual": "edge",
+    "launchToPress": 135.383385000001,
+    "attrs": [
+      [
+        "data-agent-native-edge-handle",
+        "n"
+      ]
+    ],
+    "cursor": "ns-resize"
+  },
+  {
+    "kind": "rectangle",
+    "zoom": 1,
+    "dx": -3,
+    "dy": 8,
+    "intended": "corner",
+    "actual": "edge",
+    "launchToPress": 131.7865329999986,
+    "attrs": [
+      [
+        "data-agent-native-edge-handle",
+        "w"
+      ]
+    ],
+    "cursor": "ew-resize"
+  },
+  {
+    "kind": "rectangle",
+    "zoom": 1,
+    "dx": -30,
+    "dy": -30,
+    "intended": "rotate",
+    "actual": "none",
+    "launchToPress": 127.76804099999572,
+    "attrs": [
+      [
+        "data-agent-native-edit-overlay",
+        "shield"
+      ]
+    ],
+    "cursor": "default"
+  },
+  {
+    "kind": "rectangle",
+    "zoom": 1,
+    "dx": -20,
+    "dy": -20,
+    "intended": "rotate",
+    "actual": "rotate",
+    "launchToPress": 130.73581600000034,
+    "attrs": [
+      [
+        "data-agent-native-rotate-handle",
+        "nw"
+      ]
+    ],
+    "cursor": "rotate"
+  },
+  {
+    "kind": "rectangle",
+    "zoom": 1,
+    "dx": -18,
+    "dy": -18,
+    "intended": "rotate",
+    "actual": "rotate",
+    "launchToPress": 132.19721199999913,
+    "attrs": [
+      [
+        "data-agent-native-rotate-handle",
+        "nw"
+      ]
+    ],
+    "cursor": "rotate"
+  },
+  {
+    "kind": "rectangle",
+    "zoom": 1,
+    "dx": -18,
+    "dy": -5,
+    "intended": "rotate",
+    "actual": "none",
+    "launchToPress": 133.73156699999527,
+    "attrs": [
+      [
+        "data-agent-native-edit-overlay",
+        "shield"
+      ]
+    ],
+    "cursor": "default"
+  },
+  {
+    "kind": "rectangle",
+    "zoom": 1,
+    "dx": -5,
+    "dy": -18,
+    "intended": "rotate",
+    "actual": "none",
+    "launchToPress": 134.34441900000093,
+    "attrs": [
+      [
+        "data-agent-native-edit-overlay",
+        "shield"
+      ]
+    ],
+    "cursor": "default"
+  },
+  {
+    "kind": "rectangle",
+    "zoom": 1,
+    "dx": 0,
+    "dy": -15,
+    "intended": "rotate",
+    "actual": "none",
+    "launchToPress": 131.26163299999462,
+    "attrs": [
+      [
+        "data-agent-native-edit-overlay",
+        "shield"
+      ]
+    ],
+    "cursor": "default"
+  },
+  {
+    "kind": "rectangle",
+    "zoom": 0.32,
+    "dx": 0,
+    "dy": 0,
+    "intended": "corner",
+    "actual": "corner",
+    "launchToPress": 127.745219000004,
+    "attrs": [
+      [
+        "data-agent-native-edit-handle",
+        "nw"
+      ]
+    ],
+    "cursor": "nwse-resize"
+  },
+  {
+    "kind": "rectangle",
+    "zoom": 0.32,
+    "dx": -3,
+    "dy": -3,
+    "intended": "corner",
+    "actual": "none",
+    "launchToPress": 134.52388000000064,
+    "attrs": [
+      [
+        "data-agent-native-edit-overlay",
+        "shield"
+      ]
+    ],
+    "cursor": "default"
+  },
+  {
+    "kind": "rectangle",
+    "zoom": 0.32,
+    "dx": 3,
+    "dy": 3,
+    "intended": "corner",
+    "actual": "radius",
+    "launchToPress": 169.58891900000162,
+    "attrs": [
+      [
+        "data-agent-native-radius-handle",
+        "nw"
+      ]
+    ],
+    "cursor": "pointer"
+  },
+  {
+    "kind": "rectangle",
+    "zoom": 0.32,
+    "dx": -8,
+    "dy": -8,
+    "intended": "corner",
+    "actual": "none",
+    "launchToPress": 128.24925000000076,
+    "attrs": [
+      [
+        "data-agent-native-edit-overlay",
+        "shield"
+      ]
+    ],
+    "cursor": "default"
+  },
+  {
+    "kind": "rectangle",
+    "zoom": 0.32,
+    "dx": 8,
+    "dy": 8,
+    "intended": "corner",
+    "actual": "radius",
+    "launchToPress": 126.80279100000189,
+    "attrs": [
+      [
+        "data-agent-native-radius-handle",
+        "nw"
+      ]
+    ],
+    "cursor": "pointer"
+  },
+  {
+    "kind": "rectangle",
+    "zoom": 0.32,
+    "dx": 8,
+    "dy": -3,
+    "intended": "corner",
+    "actual": "edge",
+    "launchToPress": 125.89726399999927,
+    "attrs": [
+      [
+        "data-agent-native-edge-handle",
+        "n"
+      ]
+    ],
+    "cursor": "ns-resize"
+  },
+  {
+    "kind": "rectangle",
+    "zoom": 0.32,
+    "dx": -3,
+    "dy": 8,
+    "intended": "corner",
+    "actual": "edge",
+    "launchToPress": 267.6721069999985,
+    "attrs": [
+      [
+        "data-agent-native-edge-handle",
+        "w"
+      ]
+    ],
+    "cursor": "ew-resize"
+  },
+  {
+    "kind": "rectangle",
+    "zoom": 0.32,
+    "dx": -30,
+    "dy": -30,
+    "intended": "rotate",
+    "actual": "none",
+    "launchToPress": 132.05161099999532,
+    "attrs": [
+      [
+        "data-agent-native-edit-overlay",
+        "shield"
+      ]
+    ],
+    "cursor": "default"
+  },
+  {
+    "kind": "rectangle",
+    "zoom": 0.32,
+    "dx": -20,
+    "dy": -20,
+    "intended": "rotate",
+    "actual": "rotate",
+    "launchToPress": 122.21048000000155,
+    "attrs": [
+      [
+        "data-agent-native-rotate-handle",
+        "nw"
+      ]
+    ],
+    "cursor": "rotate"
+  },
+  {
+    "kind": "rectangle",
+    "zoom": 0.32,
+    "dx": -18,
+    "dy": -18,
+    "intended": "rotate",
+    "actual": "rotate",
+    "launchToPress": 126.28302100000292,
+    "attrs": [
+      [
+        "data-agent-native-rotate-handle",
+        "nw"
+      ]
+    ],
+    "cursor": "rotate"
+  },
+  {
+    "kind": "rectangle",
+    "zoom": 0.32,
+    "dx": -18,
+    "dy": -5,
+    "intended": "rotate",
+    "actual": "rotate",
+    "launchToPress": 131.21218700000463,
+    "attrs": [
+      [
+        "data-agent-native-rotate-handle",
+        "nw"
+      ]
+    ],
+    "cursor": "rotate"
+  },
+  {
+    "kind": "rectangle",
+    "zoom": 0.32,
+    "dx": -5,
+    "dy": -18,
+    "intended": "rotate",
+    "actual": "rotate",
+    "launchToPress": 131.8829709999991,
+    "attrs": [
+      [
+        "data-agent-native-rotate-handle",
+        "nw"
+      ]
+    ],
+    "cursor": "rotate"
+  },
+  {
+    "kind": "rectangle",
+    "zoom": 0.32,
+    "dx": 0,
+    "dy": -15,
+    "intended": "rotate",
+    "actual": "none",
+    "launchToPress": 135.97608000000037,
+    "attrs": [
+      [
+        "data-agent-native-edit-overlay",
+        "shield"
+      ]
+    ],
+    "cursor": "default"
+  }
+]

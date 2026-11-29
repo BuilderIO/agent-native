@@ -1,0 +1,17 @@
+{
+  selectedBounds: {
+    x: 261.4359130859375,
+    y: 191.69873046875,
+    width: 377.128173828125,
+    height: 333.205078125
+  },
+  neighborBounds: { x: 346.421875, y: 191.69189453125, width: 10, height: 9 },
+  x: 351.421875,
+  y: 196.19189453125
+}
+100 {
+  hit: '<div data-screen-card="true" role="button" tabindex="0" class="group/artboard relative block overflow-visible bg-background text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 te',
+  stack: [ 'neighbor' ],
+  yielding: true
+}
+picked [ 'neighbor' ]
