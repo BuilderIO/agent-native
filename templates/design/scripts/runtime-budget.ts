@@ -1018,6 +1018,38 @@ try {
 }
 
 const workloadElapsedMs = Date.now() - workloadStart;
+if (
+  completedRounds === roundsToMeasure &&
+  failedSteps.length === 0 &&
+  values.out
+) {
+  for (const phase of ["settled-control", "mutations", "queries"]) {
+    const removed =
+      phase === "settled-control"
+        ? 0
+        : await page.evaluate(
+            (phase) =>
+              (
+                window as Window & {
+                  __qaReleaseFinishedRequests: (group: string) => number;
+                }
+              ).__qaReleaseFinishedRequests(phase),
+            phase,
+          );
+    await page.waitForTimeout(3000);
+    const memory = await readRendererMemory();
+    const counts = await page.evaluate(() =>
+      (
+        window as Window & { __qaRetainedCounts: () => unknown }
+      ).__qaRetainedCounts(),
+    );
+    appendFileSync(
+      values.out + ".release.ndjson",
+      JSON.stringify({ phase, removed, counts, memory }) + "\n",
+    );
+  }
+}
+
 if (completedRounds !== roundsToMeasure)
   failedSteps.push("eight-round workload incomplete");
 metrics.workloadElapsedMs = workloadElapsedMs;

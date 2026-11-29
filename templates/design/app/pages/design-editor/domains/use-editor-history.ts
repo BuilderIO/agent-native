@@ -460,6 +460,34 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
   const fileHistoryMutationPendingRef = useRef(false);
   useEffect(() => {
     const target = window as Window & { __qaRetainedCounts?: () => unknown };
+    Object.defineProperty(window, "__qaReleaseFinishedRequests", {
+      configurable: true,
+      value: (group: string) => {
+        const client = editorCore.queryClient;
+        if (group === "queries") {
+          const cache = client.getQueryCache();
+          const eligible = cache
+            .getAll()
+            .filter(
+              (q) =>
+                q.getObserversCount() === 0 && q.state.fetchStatus === "idle",
+            );
+          for (const query of eligible) cache.remove(query);
+          return eligible.length;
+        }
+        if (group !== "mutations") throw new Error("Unknown request group");
+        const cache = client.getMutationCache();
+        const eligible = cache
+          .getAll()
+          .filter(
+            (m) =>
+              !m.state.isPaused &&
+              (m.state.status === "success" || m.state.status === "error"),
+          );
+        for (const mutation of eligible) cache.remove(mutation);
+        return eligible.length;
+      },
+    });
     target.__qaRetainedCounts = () => {
       const queries = editorCore.queryClient.getQueryCache().getAll();
       const mutations = editorCore.queryClient.getMutationCache().getAll();
@@ -489,6 +517,7 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
       };
     };
     return () => {
+      Reflect.deleteProperty(window, "__qaReleaseFinishedRequests");
       delete target.__qaRetainedCounts;
     };
   }, [editorCore.queryClient]);
