@@ -381,7 +381,7 @@ export function useEditorLiveEditsAndPresence({
         }
       }
       const doc = new DOMParser().parseFromString(ytext.toString(),"text/html");
-      return {clientId:ydoc.clientID,metaChars,deletedUnkeptChars,peerWidth:doc.querySelector<HTMLElement>('[data-agent-native-node-id="history-peer"]')?.style.width, activeFileId, undo:um.undoStack.length, redo:um.redoStack.length,
+      return {clientId:ydoc.clientID,metaChars,deletedUnkeptChars,labelChars:doc.querySelector('[data-agent-native-node-id="history-box"]')?.getAttribute("data-agent-native-layer-name")?.length,peerWidth:doc.querySelector<HTMLElement>('[data-agent-native-node-id="history-peer"]')?.style.width, activeFileId, undo:um.undoStack.length, redo:um.redoStack.length,
         order:historyOrderRef.current.length, redoOrder:redoOrderRef.current.length,
         deletedKept,deletedChars,deletedRetainedStrings,encoded:Y.encodeStateAsUpdate(ydoc).length,
         sourceWidth:doc.querySelector<HTMLElement>('[data-agent-native-node-id="history-box"]')?.style.width,

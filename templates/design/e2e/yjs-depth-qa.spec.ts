@@ -16,23 +16,17 @@ test("real single-screen depth history",async({app,page})=>{
  await mark("open");await expandAllLayers(page);
  await page.getByRole("tree",{name:"Layers"}).getByRole("button",{name:"History width",exact:true}).click();
  const input=page.locator('input[aria-label="W size in pixels"]');await expect(input).toHaveValue("120");await mark("selected");
- for(let i=1;i<=56;i++){
-   await input.fill(String(120+i));await input.press("Enter");
-   await expect.poll(async()=>(await snapshot())?.sourceWidth,{timeout:10_000}).toBe((120+i)+"px");
-   if([1,2,25,49,50,51,56].includes(i))await mark("edit-"+i);
-   await page.waitForTimeout(850);
- }
- await app.settled();await page.evaluate(()=>{(document.activeElement as HTMLElement)?.blur()});await mark("saved");
- const key=async(cmd:string)=>{await page.keyboard.press("Control+"+cmd);};
- for (let i=1;i<=58;i++){
-   const before=await snapshot();await key("z");
-   if(before.undo>0)await expect.poll(async()=>(await snapshot())?.sourceWidth,{timeout:8000}).not.toBe(before.sourceWidth);
-   if([1,49,50,51,55,56,57,58].includes(i)) await mark("undo-"+i);
- }
- for (let i=1;i<=58;i++){
-   const before=await snapshot();await key("Shift+z");
-   if(before.redo>0)await expect.poll(async()=>(await snapshot())?.sourceWidth,{timeout:8000}).not.toBe(before.sourceWidth);
-   if([1,49,50,51,55,56,57,58].includes(i))await mark("redo-"+i);
- }
- await app.settled();await mark("final");
+ const row=page.getByRole("tree",{name:"Layers"}).getByRole("button",{name:"History width",exact:true});
+ const width=async(n:number)=>{await input.fill(String(n));await input.press("Enter");await expect.poll(async()=>(await snapshot())?.sourceWidth).toBe(n+"px");};
+ for(let i=1;i<=54;i++){await width(120+i);await page.waitForTimeout(850);}
+ await app.settled();await mark("54-edits-before-rename");
+ const big="Long label "+("large fixture text ".repeat(2048));
+ await row.dblclick(); const field=page.getByRole("textbox",{name:"Rename layer"});await field.fill(big.trim());await field.press("Enter");await expect.poll(async()=>(await snapshot())?.labelChars,{timeout:15000}).toBe(big.trim().length);await app.settled();await mark("authored-large-label");
+ await page.evaluate(()=>{(document.activeElement as HTMLElement)?.blur()});
+ await page.keyboard.press("Control+z");await expect.poll(async()=>(await snapshot())?.labelChars).toBe("History width".length);await mark("undone-large-label");
+ await width(250);await app.settled();await mark("abandoned-redo");
+ await page.evaluate(()=>{(document.activeElement as HTMLElement)?.blur()});await page.keyboard.press("Control+Shift+z");
+ await page.waitForTimeout(1000);const after=await mark("redo-after-new-edit");expect(after.labelChars).toBe("History width".length);
+ await page.keyboard.press("Control+z");await expect.poll(async()=>(await snapshot())?.sourceWidth).toBe("174px");
+ await app.settled();await mark("undo-new-branch"); const source=await app.savedHtml(id);expect(source).not.toContain("large fixture text");
 });
