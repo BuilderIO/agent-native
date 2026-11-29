@@ -2,4 +2,4 @@
 "@agent-native/dispatch": patch
 ---
 
-Add Dispatch storage and atomic admission for revocable app access to Google services.
+Let Dispatch issue and securely deliver revocable app grants for Google services behind the Cross-app Google access Lab.

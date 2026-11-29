@@ -26,16 +26,34 @@ const operations = {
   { service: GoogleBrokerService; url: string; listKey: string }
 >;
 
-export const googleBrokerRequest = z.strictObject({
+const googleBrokerOperations = z.enum([
+  "listMail",
+  "listCalendars",
+  "listDriveFiles",
+]);
+
+const googleBrokerExecute = z.strictObject({
   jsonrpc: z.literal("2.0"),
   id: z.number().int().nonnegative(),
   method: z.literal("google/execute"),
   params: z.strictObject({
-    operation: z.enum(["listMail", "listCalendars", "listDriveFiles"]),
+    operation: googleBrokerOperations,
   }),
 });
 
-type Operation = z.infer<typeof googleBrokerRequest>["params"]["operation"];
+const googleBrokerClaim = z.strictObject({
+  jsonrpc: z.literal("2.0"),
+  id: z.number().int().nonnegative(),
+  method: z.literal("google/claim"),
+  params: z.strictObject({ operation: googleBrokerOperations }),
+});
+
+export const googleBrokerRequest = z.discriminatedUnion("method", [
+  googleBrokerExecute,
+  googleBrokerClaim,
+]);
+
+type Operation = z.infer<typeof googleBrokerOperations>;
 
 export function googleBrokerService(operation: Operation): GoogleBrokerService {
   return operations[operation].service;
@@ -49,7 +67,7 @@ export async function readGoogleBrokerResponse(
   const chunks: Uint8Array[] = [];
   let length = 0;
   try {
-    while (true) {
+    for (;;) {
       const { done, value } = await reader.read();
       if (done) break;
       length += value.byteLength;

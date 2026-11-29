@@ -3758,6 +3758,8 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.appGroup.connectToYourAgentDescription":
     "显示一键提示词，以便从 Claude、ChatGPT、Codex、Cursor 或 CLI 代理打开并操作此应用。",
   "settingsShell.appGroup.googleBrokerRevoke": "撤销",
+  "settingsShell.appGroup.googleBrokerAccount": "选择 Google 账号",
+  "settingsShell.appGroup.googleBrokerAllow": "允许列出 ID",
   "settingsShell.appGroup.googleBroker": "跨应用访问 Google",
   "settingsShell.appGroup.googleBrokerDescription":
     "允许已获批准的应用通过 Dispatch 使用 Google 服务。",

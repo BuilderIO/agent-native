@@ -84,8 +84,8 @@ describe("dispatch migrations", () => {
     const { rows } = await freshExec.execute(
       "SELECT MAX(version) as version FROM dispatch_migrations",
     );
-    // oracle-change: migration 11 adds Google broker grants, rate limits, and audit, so the highest version is now 10.
-    expect(rows[0]?.version).toBe(11);
+    // oracle-change: migration 12 adds secure broker grant delivery.
+    expect(rows[0]?.version).toBe(12);
     const { rows: identityRows } = await freshExec.execute({
       sql: `SELECT table_name FROM information_schema.tables
         WHERE table_schema = 'public' AND table_name = ?`,
@@ -304,62 +304,165 @@ describe("dispatch migrations", () => {
   });
 });
 
-it("admits and audits only active grants for the verified app and service", async () => {
-  const [
-    { getDbExec, runMigrations },
-    { dispatchMigrations },
-    { createGoogleBrokerAdmission },
-  ] = await Promise.all([
-    import("@agent-native/core/db"),
-    import("./migrations.js"),
-    import("./google-broker-admission.js"),
-  ]);
-  await runMigrations(dispatchMigrations, { table: "dispatch_migrations" })({});
-  const db = getDbExec();
-  const admission = createGoogleBrokerAdmission((query) => db.execute(query));
-  const handle = await admission.issue({
-    userId: "owner",
-    accountId: "google-account",
+const googleBrokerCases = [
+  {
     appId: "mail",
     service: "gmail",
-  });
-  const request = {
-    handle,
-    verifiedAppId: "mail",
-    verifiedUserId: "owner",
-    service: "gmail",
     operation: "listMail",
-  } as const;
-  expect(await admission.list("other-user")).toEqual([]);
-  const [grant] = await admission.list("owner");
-  if (typeof grant?.id !== "string") throw new Error("Expected a grant id");
-  expect(grant.id).not.toBe(handle);
-  await expect(admission.revoke("other-user", grant.id)).resolves.toBe(false);
-  await expect(
-    admission.admit({ ...request, verifiedAppId: "calendar" }),
-  ).resolves.toEqual({ status: "denied" });
-  await expect(
-    admission.admit({ ...request, service: "drive" }),
-  ).resolves.toEqual({ status: "denied" });
-  await expect(
-    admission.admit({ ...request, verifiedUserId: "other-user" }),
-  ).resolves.toEqual({ status: "denied" });
-  await expect(admission.admit(request)).resolves.toEqual({
-    status: "admitted",
-    userId: "owner",
-    accountId: "google-account",
-  });
-  await expect(admission.revoke("owner", grant.id)).resolves.toBe(true);
-  await expect(admission.admit(request)).resolves.toEqual({ status: "denied" });
-  const audit = await db.execute(
-    "SELECT owner_user_id, app_id, service, operation FROM dispatch_google_broker_audit",
-  );
-  expect(audit.rows).toEqual([
-    {
-      owner_user_id: "owner",
-      app_id: "mail",
-      service: "gmail",
-      operation: "listMail",
-    },
-  ]);
-});
+    listKey: "messages",
+  },
+  {
+    appId: "calendar",
+    service: "calendar",
+    operation: "listCalendars",
+    listKey: "items",
+  },
+  {
+    appId: "brain",
+    service: "drive",
+    operation: "listDriveFiles",
+    listKey: "files",
+  },
+] as const;
+
+it.each(googleBrokerCases)(
+  "delivers the $service grant only to its owner and app, and fences revocation",
+  async ({ appId, service, operation, listKey }) => {
+    const [
+      { getDbExec, runMigrations },
+      { dispatchMigrations },
+      { createGoogleBrokerAdmission },
+      { handleGoogleBrokerRpc },
+    ] = await Promise.all([
+      import("@agent-native/core/db"),
+      import("./migrations.js"),
+      import("./google-broker-admission.js"),
+      import("../server/lib/google-broker-rpc.js"),
+    ]);
+    await runMigrations(dispatchMigrations, { table: "dispatch_migrations" })(
+      {},
+    );
+    const db = getDbExec();
+    const admission = createGoogleBrokerAdmission(() => db);
+    const providerCalls = vi.fn<typeof fetch>();
+    const arrived = Promise.withResolvers<void>();
+    const resume = Promise.withResolvers<void>();
+    let pause = false;
+    let enabled = true;
+    const auth = (app: string, user = "owner") =>
+      JSON.stringify({
+        appId: app,
+        userId: user,
+        email: user + "@example.test",
+      });
+    const dependencies = {
+      ...admission,
+      authenticateApp: async (authorization: string) => {
+        const { appId, userId, email } = JSON.parse(authorization);
+        return { appId, userId, email };
+      },
+      revealHandle: (ciphertext: string) =>
+        ciphertext.slice("fixture-ciphertext:".length),
+      labEnabled: async () => enabled,
+      resolveGoogleCredential: async () => {
+        if (pause) {
+          arrived.resolve();
+          await resume.promise;
+        }
+        return { accessToken: "fake-provider-token" };
+      },
+      fetchProvider: providerCalls,
+    };
+    const call = (authorization: string, operation: string, handle?: string) =>
+      handleGoogleBrokerRpc(
+        {
+          authorization,
+          handle: handle ?? "",
+          body: {
+            jsonrpc: "2.0",
+            id: 1,
+            method: handle === undefined ? "google/claim" : "google/execute",
+            params: { operation },
+          },
+        },
+        dependencies,
+      );
+
+    await expect(
+      admission.issue(
+        {
+          userId: "owner",
+          accountId: "google-account",
+          appId,
+          service,
+        },
+        (handle) => "fixture-ciphertext:" + handle,
+      ),
+    ).resolves.toBe(true);
+    const authorization = auth(appId);
+    const different = googleBrokerCases.find(
+      (option) => option.appId !== appId,
+    );
+    if (!different) throw new Error("Expected a second app");
+    const claimed = await call(authorization, operation);
+    expect(claimed.status).toBe(200);
+    expect(claimed.headers.get("cache-control")).toBe("no-store");
+    const {
+      result: { handle },
+    } = await claimed.json();
+    expect(handle).toMatch(/^[a-f0-9]{64}$/);
+    const [grant] = await admission.list("owner");
+    if (typeof grant?.id !== "string") throw new Error("Expected a grant id");
+    expect(grant.id).not.toBe(handle);
+    expect(grant).not.toHaveProperty("encrypted_handle");
+    await expect(admission.revoke("other-user", grant.id)).resolves.toBe(false);
+
+    for (const access of [
+      [auth(appId, "other-user"), operation],
+      [auth(different.appId), operation],
+      [authorization, different.operation],
+    ] as const) {
+      expect((await call(...access)).status).toBe(403);
+      expect((await call(...access, handle)).status).toBe(403);
+    }
+    providerCalls.mockResolvedValueOnce(
+      Response.json({
+        [listKey]: [{ id: "fake-result-id" }],
+        access_token: "fake-provider-token",
+      }),
+    );
+    const result = await call(authorization, operation, handle);
+    expect(await result.json()).toEqual({
+      jsonrpc: "2.0",
+      id: 1,
+      result: { ids: ["fake-result-id"] },
+    });
+
+    enabled = false;
+    expect((await call(authorization, operation, handle)).status).toBe(403);
+    expect((await call(authorization, operation)).status).toBe(403);
+    const audit = await db.execute(
+      "SELECT COUNT(*) AS count FROM dispatch_google_broker_audit",
+    );
+    expect(Number(audit.rows[0]?.count)).toBe(1);
+    const rate = await db.execute({
+      sql: "SELECT request_count FROM dispatch_google_broker_rate WHERE app_id = ?",
+      args: [appId],
+    });
+    expect(rate.rows[0]?.request_count).toBe(1);
+    enabled = true;
+    pause = true;
+    const inFlight = call(authorization, operation, handle);
+    try {
+      await arrived.promise;
+      await expect(admission.revoke("owner", grant.id)).resolves.toBe(true);
+    } finally {
+      resume.resolve();
+      pause = false;
+    }
+    expect((await inFlight).status).toBe(403);
+    expect((await call(authorization, operation)).status).toBe(403);
+    expect((await call(authorization, operation, handle)).status).toBe(403);
+    expect(providerCalls).toHaveBeenCalledTimes(1);
+  },
+);

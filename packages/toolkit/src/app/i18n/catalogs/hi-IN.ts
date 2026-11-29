@@ -4026,6 +4026,8 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.appGroup.connectToYourAgentDescription":
     "Claude, ChatGPT, Codex, Cursor या CLI एजेंट से इस ऐप को खोलने और चलाने के लिए एक-क्लिक प्रॉम्प्ट दिखाएँ।",
   "settingsShell.appGroup.googleBrokerRevoke": "ऐक्सेस हटाएँ",
+  "settingsShell.appGroup.googleBrokerAccount": "Google खाता चुनें",
+  "settingsShell.appGroup.googleBrokerAllow": "आईडी की सूची दिखाने की अनुमति दें",
   "settingsShell.appGroup.googleBroker": "ऐप्लिकेशन के बीच Google की ऐक्सेस",
   "settingsShell.appGroup.googleBrokerDescription":
     "मंज़ूरी पाए ऐप्लिकेशन को Dispatch के ज़रिए Google सेवाओं का इस्तेमाल करने दें।",

@@ -4281,6 +4281,8 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.appGroup.connectToYourAgentDescription":
     "عرض مطالبة بنقرة واحدة لفتح هذا التطبيق والتحكم به من Claude أو ChatGPT أو Codex أو Cursor أو وكلاء سطر الأوامر.",
   "settingsShell.appGroup.googleBrokerRevoke": "إلغاء الإذن",
+  "settingsShell.appGroup.googleBrokerAccount": "اختيار حساب Google",
+  "settingsShell.appGroup.googleBrokerAllow": "السماح بعرض المعرّفات",
   "settingsShell.appGroup.googleBroker": "الوصول إلى Google عبر التطبيقات",
   "settingsShell.appGroup.googleBrokerDescription":
     "اسمح للتطبيقات المعتمدة باستخدام خدمات Google عبر Dispatch.",

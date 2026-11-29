@@ -3,9 +3,9 @@ import { getDbExec } from "@agent-native/core/db";
 import { getRequestContext } from "@agent-native/core/server/request-context";
 import { createGoogleBrokerAdmission } from "@agent-native/dispatch/server";
 
-export const googleBrokerAdmission = createGoogleBrokerAdmission((query) =>
-  getDbExec().execute(query),
-);
+import { getIdentitySsoAppRegistry } from "./identity-sso.js";
+
+export const googleBrokerAdmission = createGoogleBrokerAdmission(getDbExec);
 
 export async function getGoogleBrokerOwnerId(email: string | undefined) {
   if (!email || getRequestContext()?.a2aIdentityAssurance) {
@@ -26,4 +26,24 @@ export async function getGoogleBrokerOwnerId(email: string | undefined) {
     });
   }
   return ownerId;
+}
+
+export const googleBrokerDestinations = {
+  mail: { service: "gmail", provider: "gmail" },
+  calendar: { service: "calendar", provider: "google_calendar" },
+  brain: { service: "drive", provider: "google_drive" },
+} as const;
+
+export function getGoogleBrokerAppRegistrations() {
+  const registry = getIdentitySsoAppRegistry();
+  return registry.filter(
+    (entry) =>
+      Object.hasOwn(googleBrokerDestinations, entry.appId) &&
+      entry.federationSecret &&
+      !registry.some(
+        (other) =>
+          other.appId !== entry.appId &&
+          other.federationSecret === entry.federationSecret,
+      ),
+  );
 }

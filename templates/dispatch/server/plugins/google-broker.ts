@@ -3,11 +3,9 @@ import { googleSuiteGrants } from "@agent-native/core/connections";
 import { getDbExec } from "@agent-native/core/db";
 import { getUserLabEnabled } from "@agent-native/core/labs/server";
 import { getOAuthTokens } from "@agent-native/core/oauth-tokens";
+import { decryptSecretValue } from "@agent-native/core/secrets";
 import { getH3App, type NitroPluginDef } from "@agent-native/core/server";
-import {
-  createGoogleBrokerAdmission,
-  handleGoogleBrokerRpc,
-} from "@agent-native/dispatch/server";
+import { handleGoogleBrokerRpc } from "@agent-native/dispatch/server";
 import { GOOGLE_BROKER_LAB } from "@agent-native/dispatch/shared/labs";
 import {
   assertBodySize,
@@ -18,9 +16,11 @@ import {
 } from "h3";
 
 import {
-  getIdentitySsoAppRegistry,
-  normalizeIdentityAuthority,
-} from "../lib/identity-sso.js";
+  getGoogleBrokerAppRegistrations,
+  googleBrokerAdmission,
+  googleBrokerDestinations,
+} from "../lib/google-broker-owner.js";
+import { normalizeIdentityAuthority } from "../lib/identity-sso.js";
 
 const path = "/_agent-native/a2a-google";
 const audience = "urn:agent-native:dispatch:google-broker";
@@ -60,9 +60,6 @@ const mount: NitroPluginDef = (app) => {
       } catch {
         return rpcError(400, -32600, "Invalid request");
       }
-      const admission = createGoogleBrokerAdmission((query) =>
-        getDbExec().execute(query),
-      );
       return handleGoogleBrokerRpc(
         {
           authorization: getHeader(event, "authorization") ?? "",
@@ -73,17 +70,8 @@ const mount: NitroPluginDef = (app) => {
           async authenticateApp(authorization) {
             const token = /^Bearer ([\w.-]{1,2048})$/.exec(authorization)?.[1];
             if (!token) return null;
-            const registry = getIdentitySsoAppRegistry();
-            for (const registration of registry) {
-              if (
-                !registration.federationSecret ||
-                registry.some(
-                  (other) =>
-                    other.appId !== registration.appId &&
-                    other.federationSecret === registration.federationSecret,
-                )
-              )
-                continue;
+            for (const registration of getGoogleBrokerAppRegistrations()) {
+              if (!registration.federationSecret) continue;
               const result = await verifyA2AToken(token, event, {
                 expectedAudience: audience,
                 requireAudience: true,
@@ -100,6 +88,7 @@ const mount: NitroPluginDef = (app) => {
                   registration.origin ||
                 typeof claims.iat !== "number" ||
                 typeof claims.exp !== "number" ||
+                claims.exp <= claims.iat ||
                 claims.exp - claims.iat > 120 ||
                 claims.iat > Date.now() / 1000 + 5
               )
@@ -116,7 +105,17 @@ const mount: NitroPluginDef = (app) => {
             }
             return null;
           },
-          admit: admission.admit,
+          admit: googleBrokerAdmission.admit,
+          withActiveGrant: googleBrokerAdmission.withActiveGrant,
+          async claim(userId, appId, service) {
+            const destination = Object.entries(googleBrokerDestinations).find(
+              ([id]) => id === appId,
+            )?.[1];
+            return destination?.service === service
+              ? googleBrokerAdmission.claim(userId, appId, service)
+              : undefined;
+          },
+          revealHandle: decryptSecretValue,
           async labEnabled(userId) {
             const email = await readVerifiedOwnerEmail(userId);
             return email ? getUserLabEnabled(email, GOOGLE_BROKER_LAB) : false;
