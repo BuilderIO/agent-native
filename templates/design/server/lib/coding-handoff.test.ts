@@ -125,6 +125,23 @@ describe("coding handoff helpers", () => {
     );
   });
 
+  it("applies handoff tokens outside authored media queries", () => {
+    const styles =
+      "<style>:root{--ink:navy}@media(max-width:600px){:root{--ink:purple}}</style>";
+    const document =
+      "<html><head>" + styles + "</head><body>Card</body></html>";
+    const { files } = buildDesignHandoffPayload({
+      design: { id: "design", title: "Card" },
+      files: [{ filename: "index.html", fileType: "html", content: document }],
+      resolvedCssVars: { "--ink": "green" },
+    });
+
+    expect(files[0].content).toContain(styles);
+    expect(files[0].content.indexOf("--ink: green")).toBeGreaterThan(
+      files[0].content.indexOf(styles) + styles.length,
+    );
+  });
+
   it.each([
     { filename: "Card.jsx", fileType: "jsx" },
     { filename: "Card.tsx", fileType: null },
