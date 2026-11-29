@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   e2e:
-    name: Restore screen selection - ${{ matrix.profile }}
+    name: Equal-length edit comparison - ${{ matrix.profile }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -23,7 +23,7 @@ jobs:
       fail-fast: false
       matrix:
         shard: [runtime-budget]
-        profile: [control, release]
+        profile: [control, candidate]
     services:
       postgres:
         image: ghcr.io/builderio/agent-native-ci-postgres-fallback:17-alpine
@@ -52,6 +52,10 @@ jobs:
 
       - name: Apply repeated class data reuse
         run: git apply .github/qa-evidence/design-class-records/candidate.patch
+
+      - name: Reuse unshifted layers in candidate
+        if: matrix.profile == 'candidate'
+        run: git apply .github/qa-evidence/design-equal-length-reuse/candidate.patch
 
       - name: Free disk for the design build and browser
         run: |
