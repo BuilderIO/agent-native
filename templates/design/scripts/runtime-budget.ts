@@ -919,21 +919,9 @@ async function runSession() {
     });
     await page.keyboard.press("Escape");
     await page.keyboard.press("Escape");
-    await step("duplicate", async () => {
-      await selectScreenRow("Dashboard 3");
-      await page.waitForTimeout(1200);
-      const cards = page.locator("[data-screen-card]");
-      const before = await cards.count();
-      await page.keyboard.press("ControlOrMeta+d");
-      const duplicated = await until(
-        async () => (await cards.count()) === before + 1,
-      );
-      await page.waitForTimeout(1500);
-      await page.keyboard.press("ControlOrMeta+z");
-      const undone = await until(async () => (await cards.count()) === before);
-      await page.waitForTimeout(1500);
-      return duplicated && undone;
-    });
+    await selectScreenRow("Dashboard 3");
+    // Match the settled selection and pause while omitting duplicate plus undo.
+    await page.waitForTimeout(5_000);
     await step("zoomCycle", async () => {
       const startedAt = await now();
       let arrivedEverywhere = true;

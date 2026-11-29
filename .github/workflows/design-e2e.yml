@@ -167,6 +167,7 @@ jobs:
             --summary "$GITHUB_STEP_SUMMARY"
 
       - name: Map sampled allocations to source
+        if: ${{ !cancelled() }}
         working-directory: templates/design
         run: node scripts/map-heap-sample.ts "$RUNNER_TEMP/runtime-budget/result.json.heapprofile" > "$RUNNER_TEMP/runtime-budget/retained-sites.json"
 
