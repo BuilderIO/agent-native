@@ -475,6 +475,8 @@ workspaceProviderOAuthUrl("gmail", {
 });
 ```
 
+La connexion Google propre à Mail et à Agenda fait de même : une fois le jeton enregistré, elle enregistre chaque service que le jeton couvre, et la connexion d'Agenda demande Gmail dans le même consentement. Affichez `GoogleServicesCard` depuis `@agent-native/toolkit/app/setup-connections` là où une app demande Google. Elle montre chaque service comme prêt ou nécessitant un accès, ne demande que celui qui manque sur le même compte, et appelle `sync-google-connections` une fois pour enregistrer les comptes connectés avant cette fonctionnalité.
+
 ## Notes de conception {#design-notes}
 
 <details>

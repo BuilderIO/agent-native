@@ -4283,6 +4283,11 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.appGroup.googleSuiteConnect": "اربط Google مرة واحدة",
   "settingsShell.appGroup.googleSuiteConnectDescription":
     "عند ربط Gmail أو التقويم يتم طلب الإذنين معًا، فيعمل حساب Google نفسه في البريد والتقويم دون تسجيل دخول ثانٍ.",
+  "googleServices.ready": "جاهز",
+  "googleServices.allow": "السماح",
+  "googleServices.reconnect": "إعادة الربط",
+  "googleServices.retry": "إعادة المحاولة",
+  "googleServices.loadFailed": "تعذّر التحقق من وصول Google.",
   "connectAgent.pillLabel": "الاتصال بوكيلك",
   "connectAgent.copiedLabel": "تم نسخ المطالبة",
   "connectAgent.copyFailed": "تعذّر نسخ المطالبة",

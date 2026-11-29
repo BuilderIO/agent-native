@@ -475,6 +475,8 @@ workspaceProviderOAuthUrl("gmail", {
 });
 ```
 
+Mail과 캘린더 자체의 Google 로그인도 같게 동작합니다. 토큰을 저장한 뒤 토큰이 포함하는 모든 서비스를 기록하며, 캘린더 연결은 같은 동의로 Gmail도 요청합니다. 앱이 Google을 요청하는 곳에 `@agent-native/toolkit/app/setup-connections`의 `GoogleServicesCard`를 표시하세요. 각 서비스를 준비됨 또는 액세스 필요로 보여 주고, 같은 계정에서 빠진 항목만 요청하며, 이 기능 이전에 연결된 계정을 기록하도록 `sync-google-connections`를 한 번 호출합니다.
+
 ## 디자인 노트 {#design-notes}
 
 <details>

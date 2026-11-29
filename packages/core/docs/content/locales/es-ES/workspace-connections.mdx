@@ -475,6 +475,8 @@ workspaceProviderOAuthUrl("gmail", {
 });
 ```
 
+El inicio de sesión de Google propio de Mail y Calendar hace lo mismo: al guardar el token registra cada servicio que el token cubre, y la conexión de Calendar pide Gmail en el mismo consentimiento. Muestra `GoogleServicesCard` de `@agent-native/toolkit/app/setup-connections` donde una app pida Google. Presenta cada servicio como listo o que necesita acceso, solicita solo el que falta en la misma cuenta y llama una vez a `sync-google-connections` para registrar las cuentas conectadas antes de esto.
+
 ## Notas de diseño {#design-notes}
 
 <details>

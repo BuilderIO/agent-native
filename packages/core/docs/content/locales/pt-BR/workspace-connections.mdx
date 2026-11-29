@@ -475,6 +475,8 @@ workspaceProviderOAuthUrl("gmail", {
 });
 ```
 
+O login do Google próprio do Mail e da Agenda faz o mesmo: ao salvar o token, registra cada serviço que o token cobre, e a conexão da Agenda pede o Gmail no mesmo consentimento. Renderize `GoogleServicesCard` de `@agent-native/toolkit/app/setup-connections` onde um app pedir o Google. Ele mostra cada serviço como pronto ou precisando de acesso, solicita apenas o que falta na mesma conta e chama `sync-google-connections` uma vez para registrar contas conectadas antes disso.
+
 ## Notas de projeto {#design-notes}
 
 <details>

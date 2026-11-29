@@ -4332,6 +4332,11 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.appGroup.googleSuiteConnect": "Conectar Google una vez",
   "settingsShell.appGroup.googleSuiteConnectDescription":
     "Al conectar Gmail o Calendar se piden ambos permisos a la vez, así la misma cuenta de Google funciona en Mail y Calendar sin iniciar sesión de nuevo.",
+  "googleServices.ready": "Listo",
+  "googleServices.allow": "Permitir",
+  "googleServices.reconnect": "Reconectar",
+  "googleServices.retry": "Reintentar",
+  "googleServices.loadFailed": "No se pudo comprobar el acceso a Google.",
   "connectAgent.pillLabel": "Conectar con tu agente",
   "connectAgent.copiedLabel": "Prompt copiado",
   "connectAgent.copyFailed": "No se pudo copiar el prompt",

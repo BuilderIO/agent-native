@@ -113,7 +113,13 @@ export {
 
 export {
   listGoogleAccountSummaries,
+  googleSuiteSignInScopes,
+  isGoogleSuiteLabEnabled,
+  reconcileGoogleSuiteAfterAppSignIn,
   reconcileGoogleSuiteConnections,
+  syncGoogleSuiteConnections,
+  type ReconcileGoogleAfterSignInInput,
+  type ReconcileGoogleAfterSignInResult,
   type GoogleAccountService,
   type GoogleAccountSummary,
   type ReconcileGoogleConnectionsInput,
