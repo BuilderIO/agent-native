@@ -254,7 +254,9 @@ const ctx = await browser.newContext({
   viewport: { width: 1280, height: 800 },
   deviceScaleFactor: 1,
 });
+await ctx.addInitScript("globalThis.__name = (fn) => fn");
 const pages: Page[] = [];
+const timeOrigins = new Map<Page, number>();
 async function measure(stage: string) {
   await new Promise((r) => setTimeout(r, 2000));
   const samples = [];
@@ -270,8 +272,19 @@ async function measure(stage: string) {
     isolates.set(id, usedSize);
     await session.detach();
   }
+  const visibility = await Promise.all(
+    ctx
+      .pages()
+      .map((p) =>
+        p.evaluate(() => ({
+          state: document.visibilityState,
+          discarded: document.wasDiscarded === true,
+        })),
+      ),
+  );
   emit("measurement", {
     stage,
+    visibility,
     documents: pages.length,
     footprint: samples,
     pageIsolateCount: isolates.size,
@@ -393,6 +406,7 @@ async function open(page: Page, id: string) {
     .getByRole("button", { name: "Move", exact: true })
     .waitFor({ timeout: 60000 });
   const toolsMs = performance.now() - start;
+  timeOrigins.set(page, await page.evaluate(() => performance.timeOrigin));
   await page.locator("[data-screen-card]").first().waitFor();
   const data = await inspect(page);
   const frameBounds = await page
@@ -411,6 +425,52 @@ async function open(page: Page, id: string) {
     readyMs: performance.now() - start,
     ...data,
   });
+}
+async function camera(page: Page) {
+  const world = page.locator("[data-multi-screen-canvas-world]").first();
+  const trans = () => world.evaluate((el) => getComputedStyle(el).transform);
+  const button = page.getByRole("button", { name: /^\d+%$/ }).first();
+  const original = await button.innerText(),
+    target = original === "80%" ? "100%" : "80%";
+  const zoomStart = performance.now(),
+    before = await trans();
+  await button.click();
+  const input = page.getByRole("textbox", { name: "Zoom percentage" });
+  await input.fill(target);
+  await input.press("Enter");
+  await page
+    .getByRole("button", { name: target, exact: true })
+    .first()
+    .waitFor();
+  await page.waitForFunction(
+    (prev) =>
+      getComputedStyle(
+        document.querySelector("[data-multi-screen-canvas-world]")!,
+      ).transform !== prev,
+    before,
+    { timeout: 6000 },
+  );
+  const zoomMs = performance.now() - zoomStart;
+  const surface = await page
+    .locator("[data-multi-screen-canvas-surface]")
+    .first()
+    .boundingBox();
+  if (!surface) throw Error("Canvas has no bounds");
+  const x = surface.x + surface.width / 2,
+    y = surface.y + surface.height / 2;
+  const beforePan = await trans(),
+    panStart = performance.now();
+  await page.mouse.move(x, y);
+  await page.mouse.wheel(60, 45);
+  await page.waitForFunction(
+    (prev) =>
+      getComputedStyle(
+        document.querySelector("[data-multi-screen-canvas-world]")!,
+      ).transform !== prev,
+    beforePan,
+    { timeout: 6000 },
+  );
+  emit("camera", { zoomMs, panMs: performance.now() - panStart });
 }
 async function nativeEdit(page: Page) {
   const tree = page.getByRole("tree", { name: "Layers" });
@@ -519,14 +579,24 @@ try {
       if ([5, 10, 15].includes(pages.length)) {
         await measure("open-" + pages.length);
         const reactivationMs = [];
+        let reloads = 0;
         for (const [j, p] of pages.entries()) {
           const start = performance.now();
           await p.bringToFront();
           assert.equal(new URL(p.url()).pathname, "/design/" + ids[j]);
           await inspect(p);
+          if (
+            (await p.evaluate(() => performance.timeOrigin)) !==
+            timeOrigins.get(p)
+          )
+            reloads++;
           reactivationMs.push(performance.now() - start);
         }
-        emit("reactivation", { verified: pages.length, reactivationMs });
+        emit("reactivation", {
+          verified: pages.length,
+          reloads,
+          reactivationMs,
+        });
       }
     }
   }
@@ -538,6 +608,11 @@ try {
   pages.push(home);
   await open(home, ids[0]);
   await measure("reopened");
+  try {
+    await camera(home);
+  } catch (error) {
+    emit("camera-failed", { error: String(error).slice(0, 450) });
+  }
   if (workload !== "empty") {
     try {
       await nativeEdit(home);
