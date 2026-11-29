@@ -4106,6 +4106,16 @@ const messages = {
   "filters.menu.remove": "Remove",
   "filters.menu.duplicate": "Duplicate",
   "filters.menu.none": "No filters.",
+  "settingsShell.appGroup.connectToYourAgent": "Connect to your agent",
+  "settingsShell.appGroup.connectToYourAgentDescription":
+    "Show a one-click prompt to open and drive this app from Claude, ChatGPT, Codex, Cursor, or CLI agents.",
+  "connectAgent.pillLabel": "Connect to your agent",
+  "connectAgent.copiedLabel": "Copied prompt",
+  "connectAgent.copyFailed": "Could not copy prompt",
+  "connectAgent.menuItem": "Connect to your agent",
+  "connectAgent.copiedToast":
+    "Prompt copied — paste into Claude, ChatGPT, Codex, or your agent",
+  "connectAgent.pillAriaLabel": "Copy prompt to connect this app to your agent",
 } as const;
 
 export default messages;

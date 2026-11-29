@@ -3773,6 +3773,16 @@ const messages: ToolkitAgentChatTranslation = {
   "filters.menu.remove": "移除",
   "filters.menu.duplicate": "建立副本",
   "filters.menu.none": "沒有篩選條件。",
+  "settingsShell.appGroup.connectToYourAgent": "連線到你的代理程式",
+  "settingsShell.appGroup.connectToYourAgentDescription":
+    "顯示一鍵提示詞，以便從 Claude、ChatGPT、Codex、Cursor 或 CLI 代理程式開啟並操作此應用程式。",
+  "connectAgent.pillLabel": "連線到你的代理程式",
+  "connectAgent.copiedLabel": "已複製提示詞",
+  "connectAgent.copyFailed": "無法複製提示詞",
+  "connectAgent.menuItem": "連線到你的代理程式",
+  "connectAgent.copiedToast":
+    "已複製提示詞 — 貼到 Claude、ChatGPT、Codex 或你的代理程式中",
+  "connectAgent.pillAriaLabel": "複製提示詞以將此應用程式連線到你的代理程式",
 };
 
 export default messages;

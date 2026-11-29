@@ -8140,10 +8140,11 @@ export const editorChromeBridgeScript: string = `"use strict";
         }
       });
       var liveNodes = /* @__PURE__ */ new Map();
+      var templateSiblingsByParent = /* @__PURE__ */ new WeakMap();
       function collectLiveSourceElements(root) {
         if (root.nodeType !== 1) return;
         var element = root;
-        if (isTemplateCloneElement(element)) return;
+        if (isTemplateCloneElement(element, templateSiblingsByParent)) return;
         var nodeId = element.getAttribute("data-agent-native-node-id");
         if (nodeId) {
           var matches = liveNodes.get(nodeId);
@@ -8169,7 +8170,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         var matches = liveNodes.get(nodeId);
         if (!matches || matches.length !== 1) return;
         var element = matches[0];
-        if (!isSourceOwned(element) || isTemplateCloneElement(element) || element.tagName.toLowerCase() !== entry.tagName) {
+        if (!isSourceOwned(element) || isTemplateCloneElement(element, templateSiblingsByParent) || element.tagName.toLowerCase() !== entry.tagName) {
           return;
         }
         element.__anSourceMeta = copySourceMeta(entry.meta);
@@ -20720,6 +20721,25 @@ export const editorChromeBridgeScript: string = `"use strict";
         positionOverlay(selectionOverlay, selectedEl);
         postElementSelect(selectedEl);
       }
+      var pendingMoveEvent = null;
+      var pendingMoveFrame = 0;
+      function onMoveCoalesced(ev) {
+        pendingMoveEvent = ev;
+        if (pendingMoveFrame) return;
+        pendingMoveFrame = window.requestAnimationFrame(function() {
+          pendingMoveFrame = 0;
+          flushPendingMove();
+        });
+      }
+      function flushPendingMove() {
+        if (pendingMoveFrame) {
+          window.cancelAnimationFrame(pendingMoveFrame);
+          pendingMoveFrame = 0;
+        }
+        var pending = pendingMoveEvent;
+        pendingMoveEvent = null;
+        if (pending) onMove(pending);
+      }
       function onMove(ev, isRelease) {
         lastMoveClient = { x: ev.clientX, y: ev.clientY };
         var controllerMove = bridgeMoveController.pointerMove(
@@ -20851,7 +20871,10 @@ export const editorChromeBridgeScript: string = `"use strict";
         restoreOverflowOnAncestors(liftedClippingAncestors);
       }
       function detachMoveDrag() {
-        document.removeEventListener(events.move, onMove, true);
+        pendingMoveEvent = null;
+        if (pendingMoveFrame) window.cancelAnimationFrame(pendingMoveFrame);
+        pendingMoveFrame = 0;
+        document.removeEventListener(events.move, onMoveCoalesced, true);
         document.removeEventListener(events.up, onUp, true);
         document.removeEventListener("keydown", onMoveKeyDown, true);
         clearActiveDragCancel(cancelMoveDrag);
@@ -20898,6 +20921,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         cancelMoveDrag();
       }
       function onUp(ev) {
+        flushPendingMove();
         if (ev.clientX !== lastMoveClient.x || ev.clientY !== lastMoveClient.y) {
           onMove(ev, true);
         }
@@ -21109,7 +21133,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           if (!isGroupDrag) postCrossScreenDrag("cancel");
         }
       }
-      document.addEventListener(events.move, onMove, true);
+      document.addEventListener(events.move, onMoveCoalesced, true);
       document.addEventListener(events.up, onUp, true);
       document.addEventListener("keydown", onMoveKeyDown, true);
       setActiveDragCancel(cancelMoveDrag, gestureStartedAt);

@@ -4022,6 +4022,17 @@ const messages: ToolkitAgentChatTranslation = {
   "filters.menu.remove": "हटाएं",
   "filters.menu.duplicate": "डुप्लिकेट करें",
   "filters.menu.none": "कोई फ़िल्टर नहीं।",
+  "settingsShell.appGroup.connectToYourAgent": "अपने एजेंट से कनेक्ट करें",
+  "settingsShell.appGroup.connectToYourAgentDescription":
+    "Claude, ChatGPT, Codex, Cursor या CLI एजेंट से इस ऐप को खोलने और चलाने के लिए एक-क्लिक प्रॉम्प्ट दिखाएँ।",
+  "connectAgent.pillLabel": "अपने एजेंट से कनेक्ट करें",
+  "connectAgent.copiedLabel": "प्रॉम्प्ट कॉपी हो गया",
+  "connectAgent.copyFailed": "प्रॉम्प्ट कॉपी नहीं हो सका",
+  "connectAgent.menuItem": "अपने एजेंट से कनेक्ट करें",
+  "connectAgent.copiedToast":
+    "प्रॉम्प्ट कॉपी हो गया — इसे Claude, ChatGPT, Codex या अपने एजेंट में पेस्ट करें",
+  "connectAgent.pillAriaLabel":
+    "इस ऐप को अपने एजेंट से कनेक्ट करने के लिए प्रॉम्प्ट कॉपी करें",
 };
 
 export default messages;

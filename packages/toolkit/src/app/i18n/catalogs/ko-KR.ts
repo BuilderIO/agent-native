@@ -4033,6 +4033,16 @@ const messages: ToolkitAgentChatTranslation = {
   "filters.menu.remove": "제거",
   "filters.menu.duplicate": "복제",
   "filters.menu.none": "필터가 없습니다.",
+  "settingsShell.appGroup.connectToYourAgent": "에이전트에 연결",
+  "settingsShell.appGroup.connectToYourAgentDescription":
+    "Claude, ChatGPT, Codex, Cursor 또는 CLI 에이전트에서 이 앱을 열고 제어할 수 있는 원클릭 프롬프트를 표시합니다.",
+  "connectAgent.pillLabel": "에이전트에 연결",
+  "connectAgent.copiedLabel": "프롬프트 복사됨",
+  "connectAgent.copyFailed": "프롬프트를 복사할 수 없습니다",
+  "connectAgent.menuItem": "에이전트에 연결",
+  "connectAgent.copiedToast":
+    "프롬프트가 복사되었습니다 — Claude, ChatGPT, Codex 또는 에이전트에 붙여 넣으세요",
+  "connectAgent.pillAriaLabel": "이 앱을 에이전트에 연결하는 프롬프트 복사",
 };
 
 export default messages;
