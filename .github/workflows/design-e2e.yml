@@ -219,7 +219,8 @@ jobs:
           with open(output, "w") as writer:
               json.dump({"snapshot": metadata, "strings": labels}, writer)
           PYTHON
-          node --max-old-space-size=8192 scripts/summarize-object-owners.ts "$RUNNER_TEMP/graph.json" "$RUNNER_TEMP/runtime-budget/result.json.scripts" > "$RUNNER_TEMP/runtime-budget/object-owners.json"
+          node --max-old-space-size=8192 scripts/summarize-object-owners.ts "$RUNNER_TEMP/graph.json" "$RUNNER_TEMP/runtime-budget/result.json.scripts" > "$RUNNER_TEMP/runtime-budget/owner-intermediate.json"
+          node scripts/decorate-object-owners.ts "$RUNNER_TEMP/runtime-budget/owner-intermediate.json" "$RUNNER_TEMP/runtime-budget/owner-location-map.json" > "$RUNNER_TEMP/runtime-budget/object-owners.json"
 
       - name: Summarize post-unmount allocation sites
         if: ${{ !cancelled() }}
@@ -259,6 +260,8 @@ jobs:
           name: design-unmounted-object-owners-${{ matrix.rounds }}
           path: |
             ${{ runner.temp }}/runtime-budget/object-owners.json
+            ${{ runner.temp }}/runtime-budget/owner-intermediate.json
+            ${{ runner.temp }}/runtime-budget/owner-location-map.json
             ${{ runner.temp }}/runtime-budget/session-summary.json
             ${{ runner.temp }}/runtime-budget/allocation-summary.json
             ${{ runner.temp }}/runtime-budget/result.json.checkpoint.jsonl

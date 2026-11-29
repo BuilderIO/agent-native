@@ -1,6 +1,6 @@
 // QA-only offline analyzer. Compact tables come from the streamed CDP decoder.
-import { readFileSync, existsSync } from "node:fs";
-import { SourceMap } from "node:module";
+import { readFileSync } from "node:fs";
+
 
 const [path, scriptsPath] = process.argv.slice(2);
 const { snapshot, strings } = JSON.parse(readFileSync(path, "utf8"));
@@ -366,42 +366,30 @@ for (const sample of [
     v = bfs[v] - 1;
   }
 }
-const sites = new Map<number, string>(),
-  scripts = JSON.parse(readFileSync(scriptsPath, "utf8")),
-  maps = new Map<string, SourceMap | null>();
-const lf = meta.location_fields,
-  locations = table("locations"),
-  object = field(lf, "object_index"),
-  script = field(lf, "script_id"),
-  line = field(lf, "line"),
-  column = field(lf, "column");
+const sites = new Map<number, number>();
+const generatedSites: {file: string; line: number; column: number; bytes: number}[] = [];
+const slots = new Map<string, number>();
+const scripts = JSON.parse(readFileSync(scriptsPath, "utf8"));
+const lf = meta.location_fields, locations = table("locations"),
+  object = field(lf, "object_index"), script = field(lf, "script_id"),
+  line = field(lf, "line"), column = field(lf, "column");
+const visitedLocation = new Uint8Array(n);
 for (let j = 0; j < locations.length; j += lf.length) {
   const v = locations[j + object] / w;
-  if (!targets.has(v)) continue;
+  if (!dfs[v] || visitedLocation[v] || isString(v)) continue;
   const file = scripts[locations[j + script]];
-  if (!file || !/^[-\w.]+\.js$/.test(file)) continue;
-  if (!maps.has(file)) {
-    const map = [
-      ".output/public/assets",
-      "build/client/assets",
-      "dist/client/assets",
-    ]
-      .map((d) => d + "/" + file + ".map")
-      .find(existsSync);
-    maps.set(
-      file,
-      map ? new SourceMap(JSON.parse(readFileSync(map, "utf8"))) : null,
-    );
+  if (typeof file !== "string" || !/^[-\w.]+\.js$/.test(file)) continue;
+  visitedLocation[v] = 1;
+  const row = locations[j + line], col = locations[j + column];
+  const key = JSON.stringify([file, row, col]);
+  let slot = slots.get(key);
+  if (slot === undefined) {
+    slot = generatedSites.length;
+    generatedSites.push({file, line: row, column: col, bytes: 0});
+    slots.set(key, slot);
   }
-  const entry = maps
-    .get(file)
-    ?.findEntry(locations[j + line], locations[j + column]);
-  if (entry && "originalSource" in entry) {
-    const parts = entry.originalSource.replaceAll("\\", "/").split("/");
-    const basename = parts.at(-1);
-    if (basename && /^[\w.-]+\.[cm]?[jt]sx?$/.test(basename))
-      sites.set(v, basename + ":" + (entry.originalLine + 1));
-  }
+  generatedSites[slot].bytes += bytes(v);
+  if (targets.has(v)) sites.set(v, slot);
 }
 const edgeAllow = new Set([
   ...props,
@@ -463,7 +451,7 @@ function pathTo(i: number) {
       categories[categoriesByNode[dfs[p]]] +
         "." +
         key +
-        (sites.has(p) ? " @ " + sites.get(p) : ""),
+        (sites.has(p) ? " @ slot-" + sites.get(p) : ""),
     );
     v = p;
   }
@@ -502,7 +490,7 @@ console.log(
       strongNonStringBytes: retained[1],
       strongStringBytes: stringBytes,
       unreachableNonString,
-      mappedSites: sites.size,
+      generatedSites,
       documentOwnerPaths: Array.from(documentPaths, ([key, row]) => ({
         category: JSON.parse(key)[0],
         path: JSON.parse(key)[1],
