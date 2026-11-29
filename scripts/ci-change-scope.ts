@@ -1532,7 +1532,7 @@ function isEligibleDesignCanvasE2eSpecPath(
 }
 
 const DESIGN_CANVAS_E2E_RUNNER_FILES = new Set([
-  "scripts/playwright-interleaved-shard.ts",
+  "scripts/playwright-balanced-shard.ts",
 ]);
 
 function isDesignCanvasE2eSupportPath(path: string): boolean {

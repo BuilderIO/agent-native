@@ -2340,7 +2340,7 @@ test("the Design interaction gate runs the bounded regression acceptance cases",
   );
   assert.match(
     changedSpecRegressions,
-    /playwright-interleaved-shard\.ts --shard="\$\{changed_shard\}\/\$\{\{ strategy\.job-total \}\}"/,
+    /playwright-balanced-shard\.ts --shard="\$\{changed_shard\}\/\$\{\{ strategy\.job-total \}\}"/,
     "changed-spec diagnostics must shard across the whole sized matrix",
   );
   assert.equal(
@@ -2352,7 +2352,7 @@ test("the Design interaction gate runs the bounded regression acceptance cases",
   assert.match(
     changedSpecRegressions,
     /--test-list "\$shard_tests_file"/,
-    "each diagnostic shard must run exactly its interleaved test list",
+    "each diagnostic shard must run exactly its balanced test list",
   );
   assert.ok(
     changedSpecRegressions.includes(
@@ -2818,7 +2818,7 @@ test("keeps every changed Design E2E spec in visible diagnostic shards", () => {
   );
   assert.match(
     diagnosticJob,
-    /playwright-interleaved-shard\.ts --shard="\$\{changed_shard\}\/\$\{\{ strategy\.job-total \}\}"/,
+    /playwright-balanced-shard\.ts --shard="\$\{changed_shard\}\/\$\{\{ strategy\.job-total \}\}"/,
     "changed specs must be covered across every shard in the matrix",
   );
   const fastTestsStart = workflow.indexOf("  fast-tests:\n");
@@ -5041,7 +5041,7 @@ test("Design UI, route, helper, and spec edits still select Design E2E", () => {
     "templates/design/shared/canvas-math.ts",
     "templates/design/actions/edit-design.ts",
     "templates/design/server/handlers/design.ts",
-    "scripts/playwright-interleaved-shard.ts",
+    "scripts/playwright-balanced-shard.ts",
   ]) {
     const scope = classifyChangedPaths([path]);
     assert.deepEqual(scope.designCanvasE2eSpecs, allSpecs, path);
