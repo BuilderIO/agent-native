@@ -179,7 +179,8 @@ is its column's name.
 - Write the rest of the page with `edit-document`. Removing a question's block
   keeps its column and every answer; never delete a column to drop a question.
 - `get-content-form-page` names the form behind a page and the columns a
-  question can ask about.
+  question can ask about, and returns the page's title and body to anyone who
+  can view the collection; the page itself still follows its own sharing.
 
 ### Slack Follow-ups And Corrections
 

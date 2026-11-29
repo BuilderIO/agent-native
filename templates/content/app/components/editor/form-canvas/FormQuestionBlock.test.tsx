@@ -271,6 +271,7 @@ describe("a form question block", () => {
           { key: "email", blockId: "form-question-0", required: true },
         ],
       },
+      page: null,
     };
     render(editValue({ canEdit: false, form }), {
       propertyId: "email",

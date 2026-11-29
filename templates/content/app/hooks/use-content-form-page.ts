@@ -33,10 +33,14 @@ export function isReadOfContentFormPage(
     : form.databaseId === params.databaseId && form.viewId === params.viewId;
 }
 
-export function useContentFormPage(params: ContentFormPageParams | undefined) {
+export function useContentFormPage(
+  params: ContentFormPageParams | undefined,
+  options: { refetchOnMount?: "always" } = {},
+) {
   return useActionQuery<ContentFormPageRead>("get-content-form-page", params, {
     enabled: !!params,
     staleTime: 30_000,
+    ...options,
     placeholderData: (previous) =>
       isReadOfContentFormPage(previous, params) ? previous : undefined,
   });

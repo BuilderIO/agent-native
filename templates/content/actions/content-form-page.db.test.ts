@@ -80,6 +80,7 @@ const TEST_DB_PATH = join(
 );
 const OWNER = "form-page-owner@example.com";
 const VIEWER = "form-page-viewer@example.com";
+const COLLECTION_VIEWER = "form-page-collection-viewer@example.com";
 
 type Schema = typeof import("../server/db/schema.js");
 let getDb: typeof import("../server/db/index.js").getDb;
@@ -474,6 +475,104 @@ describe("a form's page", () => {
     expect(viewer.form?.canEdit).toBe(false);
     const row = await as(OWNER, () => getPage.run({ documentId: ids.rowId }));
     expect(row.form).toBeNull();
+  });
+
+  it("shows its title and body with the form to someone only the collection is shared with", async () => {
+    const ids = await seedStudy();
+    const made = await makePage(ids);
+    const now = new Date().toISOString();
+    await getDb()
+      .insert(schema.documentShares)
+      .values({
+        id: `study_collection_viewer_${ids.databaseId}`,
+        resourceId: ids.databaseDocumentId,
+        principalType: "user",
+        principalId: COLLECTION_VIEWER,
+        role: "viewer",
+        createdBy: OWNER,
+        createdAt: now,
+      });
+    const { resolveAccess } = await import("@agent-native/core/sharing");
+    expect(
+      await as(COLLECTION_VIEWER, () =>
+        resolveAccess("document", made.documentId),
+      ),
+    ).toBeNull();
+    await expect(
+      as(COLLECTION_VIEWER, () => getPage.run({ documentId: made.documentId })),
+    ).rejects.toThrow();
+
+    const page = await pageOf(made.documentId);
+    const read = await as(COLLECTION_VIEWER, () =>
+      getPage.run({ databaseId: ids.databaseId, viewId: ids.viewId }),
+    );
+    expect(read.form).toMatchObject({
+      pageDocumentId: made.documentId,
+      canEdit: false,
+      page: {
+        title: "Intake",
+        content: page.content,
+        revision: documentRevisionToken(page.bodyRevision, page.content),
+      },
+    });
+    expect(read.form?.fill?.status).toBe("ready");
+  });
+
+  it("shows no other page's body with the form", async () => {
+    const ids = await seedStudy();
+    await makePage(ids);
+    const now = new Date().toISOString();
+    const elsewhere = `payroll_${ids.databaseId}`;
+    const someoneElses = `coordinator_draft_${ids.databaseId}`;
+    await getDb()
+      .insert(schema.documents)
+      .values([
+        {
+          id: elsewhere,
+          spaceId,
+          ownerEmail: OWNER,
+          title: "Payroll",
+          content: "Salaries for the study team",
+          visibility: "private",
+          createdAt: now,
+          updatedAt: now,
+        },
+        {
+          id: someoneElses,
+          spaceId,
+          ownerEmail: "coordinator@example.com",
+          parentId: ids.databaseDocumentId,
+          title: "Coordinator draft",
+          content: "Private notes on participant 001",
+          visibility: "private",
+          createdAt: now,
+          updatedAt: now,
+        },
+      ]);
+
+    await expect(
+      as(VIEWER, () => getPage.run({ documentId: elsewhere })),
+    ).rejects.toThrow();
+    for (const pageId of [elsewhere, someoneElses]) {
+      await getDb()
+        .update(schema.contentForms)
+        .set({ canvasDocumentId: pageId })
+        .where(
+          and(
+            eq(schema.contentForms.databaseId, ids.databaseId),
+            eq(schema.contentForms.viewId, ids.viewId),
+          ),
+        );
+      const read = await as(VIEWER, () =>
+        getPage.run({ databaseId: ids.databaseId, viewId: ids.viewId }),
+      );
+      expect(read.form).toMatchObject({
+        pageDocumentId: pageId,
+        pageAvailable: false,
+        page: null,
+        fill: null,
+      });
+    }
   });
 
   it("makes the Form view ask the page's questions", async () => {

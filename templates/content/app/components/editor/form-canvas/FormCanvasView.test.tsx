@@ -34,13 +34,6 @@ vi.mock("@/blocks/contentBlockRegistry", () => ({
   contentBlockRegistry: {},
   createContentBlockRenderContext: vi.fn(() => ({})),
 }));
-vi.mock("@/hooks/use-documents", () => ({
-  useDocument: () => ({
-    isLoading: false,
-    isError: false,
-    data: { title: "Intake", content: "", updatedAt: "t1" },
-  }),
-}));
 vi.mock("@/hooks/use-content-database", () => ({
   useSubmitContentDatabaseForm: () => ({
     mutateAsync: mocks.submit.mutateAsync,
@@ -57,11 +50,12 @@ vi.mock("../VisualEditor", async () => {
   await mocks.editorLoaded;
   const { FormCanvasContext } = await import("./form-canvas-context");
   return {
-    VisualEditor: () => {
+    VisualEditor: ({ content }: { content: string }) => {
       const fill = useContext(FormCanvasContext);
       if (fill?.mode !== "fill") return null;
       return (
         <>
+          <p id="page-body">{content}</p>
           {[...fill.questions].map(([blockId, question]) => (
             <input
               key={blockId}
@@ -102,6 +96,11 @@ function formPage(
     canEdit: true,
     columns: [],
     fill: { status: "ready", questions },
+    page: {
+      title: "Intake",
+      content: "Tell us how you slept.",
+      revision: `body:1:${viewId}`,
+    },
   };
 }
 
@@ -132,7 +131,7 @@ afterEach(() => {
   container.remove();
 });
 
-async function show(viewId: string) {
+async function show(viewId: string, canEdit = true) {
   await act(async () => {
     root.render(
       <MemoryRouter>
@@ -144,7 +143,7 @@ async function show(viewId: string) {
             { id: viewId, name: viewId, type: "form" } as ContentDatabaseView
           }
           properties={[]}
-          canEdit
+          canEdit={canEdit}
         />
       </MemoryRouter>,
     );
@@ -216,6 +215,30 @@ describe("the Form view of a form's page", () => {
     await act(async () => submitButton()?.click());
     expect(mocks.submit.mutateAsync).not.toHaveBeenCalled();
     expect(container.textContent).toContain("formCanvas.someAnswersNeedLook");
+  });
+
+  it("shows someone who can only view the collection the page it reads with the form", async () => {
+    mocks.read.current = loaded({
+      ...formPage("a", [{ key: "email", blockId: "qa", required: true }]),
+      canEdit: false,
+    });
+    await show("a", false);
+    await act(async () => {
+      mocks.loadEditor();
+      await mocks.editorLoaded;
+      await vi.dynamicImportSettled();
+    });
+
+    expect(container.querySelector("h2")?.textContent).toBe("Intake");
+    expect(container.querySelector("#page-body")?.textContent).toBe(
+      "Tell us how you slept.",
+    );
+    expect(container.querySelector("#answer-email")).not.toBeNull();
+    expect(container.querySelector('a[href="/page/page-a"]')).toBeNull();
+    expect(submitButton()?.disabled).toBe(true);
+    expect(container.textContent).toContain(
+      "database.formEditorAccessRequired",
+    );
   });
 
   it("says when the page's questions can't be read, and can't be sent", async () => {

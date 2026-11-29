@@ -6,7 +6,7 @@ import { readContentFormPage } from "./_content-form-page.js";
 
 export default defineAction({
   description:
-    "Read the form behind a form's page, or the page behind one Form view of a collection. Pass documentId (a page) or databaseId with viewId. Returns form null when the page asks no form's questions; otherwise the collection, the Form view, the page's ID (null until create-content-form-page makes one), whether the page is still in place, whether you can edit the collection, and the columns a question can ask about. A question's wording is its column's name; name is the record's title.",
+    "Read the form behind a form's page, or the page behind one Form view of a collection. Pass documentId (a page) or databaseId with viewId. Returns form null when the page asks no form's questions; otherwise the collection, the Form view, the page's ID (null until create-content-form-page makes one), whether the page is still in place with its title and body (readable by anyone who can view the collection, even when the page isn't shared with them), whether you can edit the collection, and the columns a question can ask about. A question's wording is its column's name; name is the record's title.",
   schema: z.union([
     z.object({
       documentId: z.string().min(1).describe("A page ID"),

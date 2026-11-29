@@ -154,11 +154,12 @@ async function readFormPageDocument(
   pageDocumentId: string,
 ) {
   const db = getDb();
-  // guard:allow-unscoped — reads the form's own page only to tell whether it is still in place under its collection; callers checked access to the collection or the page.
+  // guard:allow-unscoped — reads only the page attached to this collection's form, checked below to be in place under the collection with its owner; callers checked access to the collection or the page, and anyone who can read the form may read this page's title and body.
   const page = firstRow(
     await db
       .select({
         id: schema.documents.id,
+        title: schema.documents.title,
         content: schema.documents.content,
         bodyRevision: schema.documents.bodyRevision,
         parentId: schema.documents.parentId,
@@ -277,6 +278,13 @@ async function describeFormPage(input: {
           definitions: all,
           settings: input.settings,
         })
+      : null,
+    page: page
+      ? {
+          title: page.title,
+          content: page.content,
+          revision: documentRevisionToken(page.bodyRevision, page.content),
+        }
       : null,
   };
 }

@@ -36,7 +36,6 @@ import {
   useContentFormPage,
   useCreateContentFormPage,
 } from "@/hooks/use-content-form-page";
-import { useDocument } from "@/hooks/use-documents";
 
 import { DatabaseFormView } from "../database/FormView";
 import {
@@ -120,7 +119,7 @@ export function FormCanvasView(props: FormCanvasViewProps) {
   const params = props.makingPage
     ? undefined
     : { databaseId: props.databaseId, viewId: props.view.id };
-  const read = useContentFormPage(params);
+  const read = useContentFormPage(params, { refetchOnMount: "always" });
   const { make, pending } = useMakeFormPage(
     props.databaseId,
     props.databaseDocumentId,
@@ -162,7 +161,7 @@ export function FormCanvasView(props: FormCanvasViewProps) {
       />
     );
   }
-  if (!form.pageAvailable) {
+  if (!form.page) {
     return (
       <div className="mx-auto grid w-full max-w-2xl justify-items-start gap-3 px-4 py-10 sm:px-6">
         <p className="text-sm text-muted-foreground">
@@ -186,6 +185,7 @@ export function FormCanvasView(props: FormCanvasViewProps) {
     <CanvasForm
       key={canvasFormSessionKey(form)}
       form={form}
+      page={form.page}
       pageDocumentId={form.pageDocumentId}
       databaseTitle={props.databaseTitle}
       canEdit={props.canEdit}
@@ -264,17 +264,18 @@ function EditorReady({ onReady }: { onReady: () => void }) {
 
 function CanvasForm({
   form,
+  page,
   pageDocumentId,
   databaseTitle,
   canEdit,
 }: {
   form: ContentFormPage;
+  page: NonNullable<ContentFormPage["page"]>;
   pageDocumentId: string;
   databaseTitle: string;
   canEdit: boolean;
 }) {
   const t = useT();
-  const page = useDocument(pageDocumentId);
   const submit = useSubmitContentDatabaseForm(form.databaseDocumentId);
   const [answers, setAnswers] = useState<Record<string, DocumentPropertyValue>>(
     {},
@@ -375,25 +376,12 @@ function CanvasForm({
     }
   }
 
-  if (page.isLoading) return <FormSkeleton />;
-  if (page.isError || !page.data) {
-    return (
-      <div className="mx-auto w-full max-w-2xl px-4 py-10 sm:px-6">
-        <QueryErrorState
-          compact
-          onRetry={() => void page.refetch()}
-          retrying={page.isFetching}
-        />
-      </div>
-    );
-  }
-  const document = page.data;
   const submitError = submit.error as { errorCode?: unknown } | null;
   return (
     <div ref={rootRef} className="mx-auto w-full max-w-2xl px-4 py-10 sm:px-6">
       <div className="mb-6 flex items-start justify-between gap-3">
         <h2 className="min-w-0 break-words text-2xl font-semibold tracking-tight text-foreground">
-          {document.title.trim() || databaseTitle}
+          {page.title.trim() || databaseTitle}
         </h2>
         {canEdit ? (
           <Button asChild type="button" variant="outline" size="sm">
@@ -427,8 +415,8 @@ function CanvasForm({
           <div className="form-canvas--fill">
             <Suspense fallback={<FormSkeleton />}>
               <VisualEditor
-                key={`${document.updatedAt}:${generation}`}
-                content={document.content}
+                key={`${page.revision}:${generation}`}
+                content={page.content}
                 onChange={() => {}}
                 editable={false}
               />

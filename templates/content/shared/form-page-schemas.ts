@@ -58,6 +58,16 @@ export const contentFormPageSchema = z.object({
     .describe(
       "The questions the form asks, in order, once per column, as answering it resolves them; null while the form has no live page",
     ),
+  page: z
+    .object({
+      title: z.string(),
+      content: z.string(),
+      revision: z.string(),
+    })
+    .nullable()
+    .describe(
+      "The form's page as answering the form shows it: its title and body, for anyone who can read the form, even without access to the page itself; null while the form has no live page",
+    ),
 });
 export type ContentFormPage = z.infer<typeof contentFormPageSchema>;
 
