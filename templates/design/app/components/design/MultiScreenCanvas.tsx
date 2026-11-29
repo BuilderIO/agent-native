@@ -2508,8 +2508,6 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       lastCameraCommandZoomRef.current = null;
       lastCameraCommandControlledZoomRef.current = null;
     }
-    // The owner can echo the last settled zoom after another wheel frame has
-    // already moved the camera. Applying that echo would rewind those steps.
     if (wheelGestureActiveRef.current && zoom === lastReportedZoomRef.current) {
       return;
     }
