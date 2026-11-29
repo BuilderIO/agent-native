@@ -1,0 +1,5 @@
+{
+  "status": "checker-error",
+  "command": "Settings Memory two-resource pending-save, reload/delete and retrieval-exclusion journey",
+  "error": "The supplied journey is a check plan, not an executable local test; existing unit suites do not establish end-to-end persistence or retrieval exclusion."
+}
