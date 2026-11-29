@@ -216,6 +216,7 @@ function footprint(root: number) {
     return pid === root;
   }
   const pids = Array.from(parent.keys()).filter(owned);
+  const byRole: Record<string, number> = {};
   let pssKiB = 0,
     rssKiB = 0,
     privateKiB = 0,
@@ -237,13 +238,19 @@ function footprint(root: number) {
       if (!m) throw Error("Missing " + k);
       return +m[1];
     };
+    const args = readFileSync("/proc/" + pid + "/cmdline", "utf8").split("\0");
+    const role =
+      pid === root
+        ? "browser"
+        : (args.find((v) => v.startsWith("--type="))?.slice(7) ?? "other");
+    byRole[role] = (byRole[role] ?? 0) + number("Pss");
     pssKiB += number("Pss");
     rssKiB += number("Rss");
     privateKiB += number("Private_Clean") + number("Private_Dirty");
     count++;
   }
   if (!count) throw Error("Browser process tree unavailable");
-  return { pssKiB, rssKiB, privateKiB, processes: count };
+  return { pssKiB, rssKiB, privateKiB, processes: count, pssKiBByRole: byRole };
 }
 const server = await chromium.launchServer({
   channel: "chromium",
@@ -273,16 +280,28 @@ async function measure(stage: string) {
     await session.detach();
   }
   const visibility = await Promise.all(
-    ctx
-      .pages()
-      .map((p) =>
-        p.evaluate(() => ({
-          state: document.visibilityState,
-          discarded: document.wasDiscarded === true,
-        })),
-      ),
+    ctx.pages().map((p) =>
+      p.evaluate(() => ({
+        state: document.visibilityState,
+        discarded: document.wasDiscarded === true,
+      })),
+    ),
   );
+  const cdp = await browser.newBrowserCDPSession();
+  const { targetInfos } = await cdp.send("Target.getTargets");
+  await cdp.detach();
+  const workerTypes: Record<string, number> = {};
+  for (const info of targetInfos.filter((t) => t.type.includes("worker"))) {
+    const category = info.url.includes("preview-parse")
+      ? "previewParse"
+      : info.type + "Other";
+    workerTypes[category] = (workerTypes[category] ?? 0) + 1;
+  }
   emit("measurement", {
+    workerTypes,
+    logicalCpus: await ctx
+      .pages()[0]
+      .evaluate(() => navigator.hardwareConcurrency),
     stage,
     visibility,
     documents: pages.length,
