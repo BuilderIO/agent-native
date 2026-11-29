@@ -451,6 +451,7 @@ import {
 import {
   EDGE_HANDLE_HIT_OUTWARD_PX,
   getCornerHandleGeometry,
+  EDGE_HANDLE_HIT_INWARD_PX,
   getEdgeHandleHitGeometry,
   getEdgeOutwardReachClearOf,
   type EdgeHandle,
@@ -16593,6 +16594,7 @@ function ResizeHandles({
             frameWidth,
             frameHeight,
             edgeOutwardReach?.[config.handle],
+            active ? undefined : EDGE_HANDLE_HIT_INWARD_PX,
           )}
           onMouseDown={(e) => onStartResize(config.handle, e)}
         />
@@ -16679,12 +16681,14 @@ function edgeHandleStyle(
   frameWidth: number,
   frameHeight: number,
   maxOutward?: number,
+  maxInward?: number,
 ): CSSProperties {
   if (handle === "n" || handle === "s") {
     const geometry = getEdgeHandleHitGeometry(
       chromeScale,
       frameHeight,
       maxOutward,
+      maxInward,
     );
     return {
       cursor,
@@ -16699,6 +16703,7 @@ function edgeHandleStyle(
     chromeScale,
     frameWidth,
     maxOutward,
+    maxInward,
   );
   return {
     cursor,

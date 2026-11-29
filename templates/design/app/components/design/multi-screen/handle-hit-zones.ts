@@ -25,13 +25,14 @@ export function getEdgeHandleHitGeometry(
   chromeScale: number,
   frameDimension: number,
   maxOutward = Number.POSITIVE_INFINITY,
+  maxInward = Number.POSITIVE_INFINITY,
 ): EdgeHandleHitGeometry {
   const outward = Math.min(
     EDGE_HANDLE_HIT_OUTWARD_PX * chromeScale,
     maxOutward,
   );
   const inward = clampHandleInwardReach(
-    EDGE_HANDLE_HIT_INWARD_PX * chromeScale,
+    Math.min(EDGE_HANDLE_HIT_INWARD_PX * chromeScale, maxInward),
     frameDimension,
   );
   return { thickness: outward + inward, outwardOffset: -outward };
