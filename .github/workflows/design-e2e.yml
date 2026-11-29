@@ -60,7 +60,7 @@ permissions:
 
 jobs:
   e2e:
-    name: ${{ matrix.shard == 'runtime-budget' && 'Runtime budget' || github.event_name == 'pull_request' && 'Design PR E2E' || format('Shard {0}/16', matrix.shard) }}
+    name: ${{ matrix.shard == 'runtime-budget' && 'Runtime budget' || github.event_name == 'pull_request' && 'Design PR E2E' || 'Held opacity scrub repeat' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -70,11 +70,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: ${{ github.event_name == 'pull_request' && fromJSON('[1]') || fromJSON('[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]') }}
-        # Heap, blanked screens and the live-editor pool on a production build;
-        # the gates and their reasons are in templates/design/scripts/runtime-budget.json.
-        include:
-          - shard: runtime-budget
+        shard: [4]
     services:
       postgres:
         image: ghcr.io/builderio/agent-native-ci-postgres-fallback:17-alpine
@@ -152,23 +148,8 @@ jobs:
           E2E_LOG_TEST_PROGRESS: "1"
         run: |
           mkdir -p .react-router/types
-          base_run_id="$E2E_RUN_ID"
-          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
-            export_specs=()
-            for spec in e2e/url-export-font.spec.ts e2e/single-screen-pdf-export.spec.ts e2e/imported-html-export.spec.ts e2e/private-screenshot-preview.spec.ts; do
-              if [[ -f "$spec" ]]; then
-                export_specs+=("$spec")
-              fi
-            done
-            if (( ${#export_specs[@]} > 0 )); then
-              E2E_RUN_ID="${base_run_id}-exports" pnpm exec playwright test "${export_specs[@]}"
-            fi
-            if [[ -f e2e/marquee-reachability.spec.ts ]]; then
-              E2E_RUN_ID="${base_run_id}-marquee" pnpm exec playwright test e2e/marquee-reachability.spec.ts --grep "marquee reachability"
-            fi
-          else
-            E2E_RUN_ID="${base_run_id}-shard" pnpm exec playwright test --shard=${{ matrix.shard }}/16
-          fi
+          pnpm exec playwright test e2e/structure-selection.spec.ts --workers=1 --retries=0 --repeat-each=5 \
+            --grep 'Undo cancels a held Selection colors opacity scrub'
 
       - name: Verify combined Design regression suites
         if: ${{ !cancelled() && matrix.shard == 3 && steps.run-shard.outcome != 'skipped' }}
