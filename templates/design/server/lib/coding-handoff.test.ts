@@ -136,12 +136,13 @@ describe("coding handoff helpers", () => {
       resolvedCssVars: { "--ink": "green" },
     });
 
-    const html = files[0]?.content;
-    if (html === undefined) throw new Error("Missing exported HTML");
-    expect(html).toContain(styles);
-    expect(html.indexOf("--ink: green")).toBeGreaterThan(
-      html.indexOf(styles) + styles.length,
-    );
+    expect(files).toHaveLength(1);
+    for (const { content } of files) {
+      expect(content).toContain(styles);
+      expect(content.indexOf("--ink: green")).toBeGreaterThan(
+        content.indexOf(styles) + styles.length,
+      );
+    }
   });
 
   it.each([
