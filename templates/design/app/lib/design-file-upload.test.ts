@@ -1,5 +1,5 @@
 import { callAction } from "@agent-native/core/client/hooks";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, assert, describe, expect, it, vi } from "vitest";
 
 import {
   MAX_UPLOAD_BYTES as SERVER_MAX_UPLOAD_BYTES,
@@ -154,7 +154,8 @@ describe("uploadDesignFile", () => {
       file: new File(["fig"], "board.fig"),
       fallbackErrorMessage: "Upload failed",
     });
-    const xhr = FakeXMLHttpRequest.latest!;
+    const xhr = FakeXMLHttpRequest.latest;
+    assert.isNotNull(xhr);
     const uploadId = (xhr.body as FormData).get("uploadId");
     const result = {
       designId: "d1",
@@ -181,7 +182,9 @@ describe("uploadDesignFile", () => {
       uploadId,
       result,
     });
-    FakeXMLHttpRequest.latest!.dispatch("error");
+    const secondRequest = FakeXMLHttpRequest.latest;
+    assert.isNotNull(secondRequest);
+    secondRequest.dispatch("error");
     await expect(other).rejects.toThrow("Upload failed");
   });
 
