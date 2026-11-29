@@ -598,6 +598,7 @@ describe("source vector stroke overlay reconciliation", () => {
 
 const BRIDGE_SAFE_IMPORTS: Readonly<Record<string, readonly string[]>> = {
   "editor-chrome.bridge.ts": [
+    "../multi-screen/handle-hit-zones",
     "../../../../shared/design-tool-markers",
     "../../../../shared/export-image-source",
     "../../../../shared/srcset",
@@ -5836,7 +5837,7 @@ it(
 );
 
 it(
-  "editor chrome bridge clamps selection-handle inward hit reach on small elements at low zoom while keeping large-element handle geometry bit-identical",
+  "editor chrome bridge clamps selection-handle inward hit reach on small elements at low zoom while keeping large-element hit zones constant on screen",
   { timeout: 30_000 },
   async () => {
     const browser = await chromium.launch({ headless: true });
@@ -5951,8 +5952,8 @@ it(
         const expected = {
           edgeThickness: ser(10 * s),
           edgeOffset: ser(-5 * s),
-          cornerSize: ser(7 * s),
-          cornerOffset: ser(-4 * s),
+          cornerSize: ser(22 * s),
+          cornerOffset: ser(-11 * s),
         };
         const edges: { pos: string; thickness: string; offset: string }[] = [];
         document
@@ -11190,7 +11191,7 @@ it(
             '[data-agent-native-edit-overlay="selection"]',
           )!;
           const handle = document.querySelector<HTMLElement>(
-            "[data-agent-native-edit-handle]",
+            "[data-agent-native-edit-handle] > span",
           );
           const badge = document.querySelector<HTMLElement>(
             "[data-agent-native-spacing-badge]",

@@ -64,6 +64,14 @@ import {
   visualLayerKindFor,
   visualLayersOverlapping,
 } from "../../../../shared/visual-layers";
+import {
+  clampHandleInwardReach,
+  getCornerHitGeometry,
+  HANDLE_MAX_INWARD_FRACTION,
+  ROTATE_HIT_REACH_PX,
+  ROTATE_HANDLE_RADIUS,
+  watchOuterHandlePriority,
+} from "../multi-screen/handle-hit-zones";
 import { NATIVE_EDITOR_VIEWPORT_CLIP_RULE } from "./native-region-export";
 
 declare var __READ_ONLY__: boolean;
@@ -978,6 +986,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       "[data-agent-native-text-editing]{outline:none!important;outline-offset:0!important}" +
       "[data-agent-native-drawn-caret]{caret-color:transparent!important}" +
       "[data-agent-native-inspector-styling-range] ::selection{background:transparent!important}" +
+      "[data-yield-outer-handles] :is([data-agent-native-edit-handle],[data-agent-native-edge-handle],[data-agent-native-rotate-handle]){pointer-events:none!important}" +
       "[data-agent-native-edge-handle],[data-agent-native-edit-handle],[data-agent-native-rotate-handle]{transition:width 150ms ease-out,height 150ms ease-out,border-width 150ms ease-out,top 150ms ease-out,bottom 150ms ease-out,left 150ms ease-out,right 150ms ease-out}" +
       "[data-agent-native-suppress-handle-transition] [data-agent-native-edge-handle],[data-agent-native-suppress-handle-transition] [data-agent-native-edit-handle],[data-agent-native-suppress-handle-transition] [data-agent-native-rotate-handle]{transition:none!important}" +
       // A selected line is its two ends: no box, no box handles.
@@ -7833,31 +7842,13 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   ["nw", "ne", "se", "sw"].forEach(function (pos) {
     var handle = document.createElement("span");
     handle.setAttribute("data-agent-native-edit-handle", pos);
-    var cursor =
-      pos === "n" || pos === "s"
-        ? "ns-resize"
-        : pos === "e" || pos === "w"
-          ? "ew-resize"
-          : pos === "nw" || pos === "se"
-            ? "nwse-resize"
-            : "nesw-resize";
-    handle.style.cssText =
-      "position:absolute;z-index:1;width:7px;height:7px;border:1px solid var(--design-editor-accent-color);background:var(--design-editor-accent-contrast-color);box-sizing:border-box;border-radius:2px;box-shadow:0 1px 2px color-mix(in srgb,var(--design-editor-accent-color) 25%,transparent);pointer-events:auto;cursor:" +
-      cursor +
-      ";";
-    if (pos.length === 2) handle.style.zIndex = "4";
-    if (pos.indexOf("n") !== -1) handle.style.top = "-4px";
-    if (pos.indexOf("s") !== -1) handle.style.bottom = "-4px";
-    if (pos.indexOf("w") !== -1) handle.style.left = "-4px";
-    if (pos.indexOf("e") !== -1) handle.style.right = "-4px";
-    if (pos === "n" || pos === "s") {
-      handle.style.left = "50%";
-      handle.style.transform = "translateX(-50%)";
-    }
-    if (pos === "e" || pos === "w") {
-      handle.style.top = "50%";
-      handle.style.transform = "translateY(-50%)";
-    }
+    handle.style.cssText = "position:absolute;z-index:4;pointer-events:auto;";
+    handle.style.cursor =
+      pos === "nw" || pos === "se" ? "nwse-resize" : "nesw-resize";
+    var mark = document.createElement("span");
+    mark.style.cssText =
+      "position:absolute;pointer-events:none;box-sizing:border-box;border:solid var(--design-editor-accent-color);background:var(--design-editor-accent-contrast-color);border-radius:2px;box-shadow:0 1px 2px color-mix(in srgb,var(--design-editor-accent-color) 25%,transparent);";
+    handle.appendChild(mark);
     selectionOverlay.appendChild(handle);
   });
   (function () {
@@ -7880,13 +7871,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     ["nw", "ne", "se", "sw"].forEach(function (pos) {
       var handle = document.createElement("span");
       handle.setAttribute("data-agent-native-rotate-handle", pos);
-      handle.style.cssText =
-        "position:absolute;width:28px;height:28px;border-radius:999px;pointer-events:auto;";
+      handle.style.cssText = "position:absolute;pointer-events:auto;";
+      handle.style.borderRadius = ROTATE_HANDLE_RADIUS[pos];
       handle.style.cursor = rotateCursorUri(baseAngles[pos]);
-      if (pos.indexOf("n") !== -1) handle.style.top = "-34px";
-      if (pos.indexOf("s") !== -1) handle.style.bottom = "-34px";
-      if (pos.indexOf("w") !== -1) handle.style.left = "-34px";
-      if (pos.indexOf("e") !== -1) handle.style.right = "-34px";
       selectionOverlay.appendChild(handle);
     });
   })();
@@ -7923,6 +7910,24 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     "position:absolute;inset:0;display:none;pointer-events:none;";
   selectionOverlay.appendChild(spacingOverlay);
   appendEditorChromeNode(selectionOverlay);
+  watchOuterHandlePriority(
+    selectionOverlay,
+    "[data-agent-native-edit-handle],[data-agent-native-edge-handle],[data-agent-native-rotate-handle]",
+    function (stack) {
+      var hit = stack.find(function (entry) {
+        return !isOverlayElement(entry);
+      });
+      return !!(
+        selectedEl &&
+        hit &&
+        !hit.contains(selectedEl) &&
+        !selectedEl.contains(hit) &&
+        !isDocumentRootElement(hit) &&
+        !isLayerInteractionBlocked(hit)
+      );
+    },
+  );
+
   if (readOnly) setSelectionOverlayResizeChromeVisible(false);
 
   // ── Gradient edit overlay (in-iframe counterpart to MultiScreenCanvas's
@@ -11533,8 +11538,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     return false;
   }
 
-  var HANDLE_MAX_INWARD_FRACTION = 0.25;
-
   function isAxisAlignedTransform(transform: string): boolean {
     if (!transform || transform === "none") return true;
     var matrixMatch = /^matrix\(([^)]+)\)$/.exec(transform);
@@ -11568,16 +11571,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       Math.abs(matrix3dValues[11]!) < 0.001 &&
       Math.abs(matrix3dValues[10]! - 1) < 0.001 &&
       Math.abs(matrix3dValues[15]! - 1) < 0.001
-    );
-  }
-
-  function clampHandleInwardReach(nominalInward, elementDimension) {
-    if (!Number.isFinite(elementDimension) || elementDimension <= 0) {
-      return nominalInward;
-    }
-    return Math.min(
-      nominalInward,
-      elementDimension * HANDLE_MAX_INWARD_FRACTION,
     );
   }
 
@@ -12267,25 +12260,18 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       .querySelectorAll("[data-agent-native-edit-handle]")
       .forEach(function (handle) {
         var pos = handle.getAttribute("data-agent-native-edit-handle") || "";
-        var sizeX = 7 * line;
-        var sizeY = 7 * line;
-        var inwardX = clampHandleInwardReach(sizeX - 4 * line, elWidth);
-        var inwardY = clampHandleInwardReach(sizeY - 4 * line, elHeight);
-        handle.style.width = sizeX + "px";
-        handle.style.height = sizeY + "px";
-        handle.style.borderWidth = 1 * line + "px";
-        if (pos.indexOf("n") !== -1) {
-          handle.style.top = inwardY - sizeY + "px";
-        }
-        if (pos.indexOf("s") !== -1) {
-          handle.style.bottom = inwardY - sizeY + "px";
-        }
-        if (pos.indexOf("w") !== -1) {
-          handle.style.left = inwardX - sizeX + "px";
-        }
-        if (pos.indexOf("e") !== -1) {
-          handle.style.right = inwardX - sizeX + "px";
-        }
+        var hit = getCornerHitGeometry(sx, sy, elWidth, elHeight);
+        var vertical = pos.includes("n") ? "top" : "bottom";
+        var horizontal = pos.includes("w") ? "left" : "right";
+        handle.style.width = hit.width + "px";
+        handle.style.height = hit.height + "px";
+        handle.style[horizontal] = -hit.outwardX + "px";
+        handle.style[vertical] = -hit.outwardY + "px";
+        var mark = handle.firstElementChild;
+        mark.style.width = mark.style.height = 7 * line + "px";
+        mark.style.borderWidth = line + "px";
+        mark.style[horizontal] = hit.outwardX - 4 * line + "px";
+        mark.style[vertical] = hit.outwardY - 4 * line + "px";
       });
 
     var radiusHandleKeys = cornerRadiusHandleKeys(el);
@@ -12404,14 +12390,25 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         var yLength = Math.hypot(matrix.c, matrix.d) || 1;
         var signX = west ? 1 : -1;
         var signY = north ? 1 : -1;
+        // Keep an acquired knob under the pointer until its hover or drag ends.
+        if (
+          isNewSelectionTarget ||
+          !isRadiusHandleVisible ||
+          handle.radiusInsetX === undefined
+        ) {
+          var clearance = Math.max(radii.x * xLength, radii.y * yLength);
+          handle.radiusInsetX = Math.max(
+            4,
+            Math.min(16 - clearance / line, maxInset / line),
+          );
+        }
+        var knobX = handle.radiusInsetX * line;
         targetPoint.x +=
-          4 *
-          line *
-          ((signX * matrix.a) / xLength + (signY * matrix.c) / yLength);
+          (knobX * signX * matrix.a) / xLength +
+          (4 * line * signY * matrix.c) / yLength;
         targetPoint.y +=
-          4 *
-          line *
-          ((signX * matrix.b) / xLength + (signY * matrix.d) / yLength);
+          (knobX * signX * matrix.b) / xLength +
+          (4 * line * signY * matrix.d) / yLength;
         var overlayBox = borderBoxDimensions(
           window.getComputedStyle(selectionOverlay),
         );
@@ -12513,13 +12510,12 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           handle.style.top = -22 * sy + "px";
           return;
         }
-        var size = Math.min(sx, sy);
-        handle.style.width = 28 * size + "px";
-        handle.style.height = 28 * size + "px";
-        if (pos.indexOf("n") !== -1) handle.style.top = -34 * sy + "px";
-        if (pos.indexOf("s") !== -1) handle.style.bottom = -34 * sy + "px";
-        if (pos.indexOf("w") !== -1) handle.style.left = -34 * sx + "px";
-        if (pos.indexOf("e") !== -1) handle.style.right = -34 * sx + "px";
+        var reachX = ROTATE_HIT_REACH_PX * sx;
+        var reachY = ROTATE_HIT_REACH_PX * sy;
+        handle.style.width = reachX + 2 * sx + "px";
+        handle.style.height = reachY + 2 * sy + "px";
+        handle.style[pos.includes("n") ? "top" : "bottom"] = -reachY + "px";
+        handle.style[pos.includes("w") ? "left" : "right"] = -reachX + "px";
       });
   }
 

@@ -50,6 +50,54 @@ const AXIS_ALIGNED_TRANSFORM_FIXTURE = `<!doctype html><html><body style="margin
 </body></html>`;
 
 describe("selection handle hit geometry", () => {
+  it("expands both dimensions from either side of a corner while leaving the radius knob operable", async () => {
+    const browser = await chromium.launch();
+    try {
+      const page = await browser.newPage();
+      await page.setContent(
+        '<div id="shape" data-an-primitive="rectangle" data-agent-native-node-id="shape" style="position:absolute;left:150px;top:150px;width:200px;height:120px;background:tomato"></div>',
+      );
+      await page.addScriptTag({ content: hydratedEditorChromeBridgeScript(1) });
+      const shape = page.locator("#shape");
+      await page.mouse.click(250, 210);
+      for (const offset of [-8, 8]) {
+        const before = (await shape.boundingBox())!;
+        const x = before.x + offset;
+        const y = before.y + offset;
+        await page.mouse.move(x, y);
+        expect(
+          await page.evaluate(
+            ([x, y]) =>
+              getComputedStyle(document.elementFromPoint(x, y)!).cursor,
+            [x, y],
+          ),
+        ).toBe("nwse-resize");
+        await page.mouse.down();
+        await page.mouse.move(x - 5, y - 5);
+        await page.mouse.up();
+        expect(await shape.boundingBox()).toEqual({
+          x: before.x - 5,
+          y: before.y - 5,
+          width: before.width + 5,
+          height: before.height + 5,
+        });
+      }
+      const knob = page.locator('[data-agent-native-radius-handle="nw"]');
+      const bounds = (await knob.boundingBox())!;
+      const x = bounds.x + bounds.width / 2;
+      const y = bounds.y + bounds.height / 2;
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x + 6, y + 6);
+      await page.mouse.up();
+      expect(
+        await shape.evaluate((el) => getComputedStyle(el).borderTopLeftRadius),
+      ).toBe("6px");
+    } finally {
+      await browser.close();
+    }
+  });
+
   it("dragging a just-selected short element from its own center never starts a resize", async () => {
     const browser = await chromium.launch({ headless: true });
     try {
