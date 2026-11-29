@@ -74,11 +74,6 @@ const CORNER_RADIUS_PROPERTIES = [
   "borderBottomLeftRadius",
 ];
 
-/**
- * A nudge on a Mixed radius field applies to each layer's own corners. The
- * five-property patch also carries the shorthand, whose computed value lists
- * every corner, so the relative edit names the longhands only.
- */
 export function cornerRadiusChangeMeta(
   meta: ScrubInputChangeMeta | undefined,
 ): StyleChangeMeta | undefined {
@@ -100,10 +95,6 @@ export function cornerRadiusChangeMeta(
     : meta;
 }
 
-/**
- * The Opacity field shows percent while CSS stores a 0–1 fraction, so a
- * relative edit on a Mixed selection is rescaled before it reaches each layer.
- */
 export function opacityChangeMeta(
   meta: ScrubInputChangeMeta | undefined,
 ): StyleChangeMeta | undefined {

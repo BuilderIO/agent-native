@@ -32,8 +32,14 @@ function element(computedStyles: Record<string, string>): ElementInfo {
 }
 
 describe("relative edits on a Mixed selection", () => {
-  const apply = (current: string, meta: ReturnType<typeof opacityChangeMeta>) =>
-    applyRelativeExpressionToStyleValue(current, meta!.relativeExpression!);
+  const apply = (
+    current: string,
+    meta: ReturnType<typeof opacityChangeMeta>,
+  ) => {
+    const expression = meta?.relativeExpression;
+    if (!expression) throw new Error("expected a relative expression");
+    return applyRelativeExpressionToStyleValue(current, expression);
+  };
 
   it("nudges each layer's opacity by percent points, clamped to 0–1", () => {
     const nudge = opacityChangeMeta({
