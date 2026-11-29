@@ -987,7 +987,7 @@ try {
 }
 
 await page.waitForTimeout(4000);
-metrics.liveEditorsAfterSettle = await page
+const liveEditorsAfterSettle = await page
   .locator("iframe[data-design-preview-iframe]")
   .count();
 // Each refresh is named by the step it happened in, so a failing count points at the change.
@@ -1017,27 +1017,37 @@ const refreshes = (
         (window) => refresh.at >= window.start && refresh.at <= window.end,
       )?.name ?? "between steps",
   }));
-metrics.visibleRefreshes = refreshes.length;
-metrics.editorBootsPerZoomCycle = zoomCycleBoots / budgets.iterations;
-metrics.previewRemountsPerZoomCycle = zoomCycleRemounts / budgets.iterations;
-const end = heapSeries[heapSeries.length - 1]!;
-metrics.editorHeapEndMB = end.editorHeapMB;
-metrics.totalHeapEndMB = end.totalHeapMB;
-metrics.editorDocumentsEnd = end.editorDocuments;
-metrics.totalDocumentsEnd = end.totalDocuments;
-// The first iteration fills caches; growth after it is what a long session keeps paying.
-const afterWarmUp = heapSeries.slice(2);
-const growthPerIteration = (heapMB: (read: RendererMemory) => number) =>
-  afterWarmUp.length > 1
-    ? (heapMB(afterWarmUp[afterWarmUp.length - 1]!) - heapMB(afterWarmUp[0]!)) /
-      (afterWarmUp.length - 1)
-    : Number.NaN;
-metrics.editorHeapGrowthPerIterationMB = growthPerIteration(
-  (read) => read.editorHeapMB,
-);
-metrics.totalHeapGrowthPerIterationMB = growthPerIteration(
-  (read) => read.totalHeapMB,
-);
+// The first sample is the load measurement. Only completed rounds add samples.
+metrics.completedIterations = heapSeries.length - 1;
+if (metrics.completedIterations === budgets.iterations) {
+  metrics.liveEditorsAfterSettle = liveEditorsAfterSettle;
+  metrics.visibleRefreshes = refreshes.length;
+  metrics.editorBootsPerZoomCycle = zoomCycleBoots / budgets.iterations;
+  metrics.previewRemountsPerZoomCycle = zoomCycleRemounts / budgets.iterations;
+  const end = heapSeries[heapSeries.length - 1]!;
+  metrics.editorHeapEndMB = end.editorHeapMB;
+  metrics.totalHeapEndMB = end.totalHeapMB;
+  metrics.editorDocumentsEnd = end.editorDocuments;
+  metrics.totalDocumentsEnd = end.totalDocuments;
+  // The first iteration fills caches; growth after it is what a long session keeps paying.
+  const afterWarmUp = heapSeries.slice(2);
+  const growthPerIteration = (heapMB: (read: RendererMemory) => number) =>
+    afterWarmUp.length > 1
+      ? (heapMB(afterWarmUp[afterWarmUp.length - 1]!) -
+          heapMB(afterWarmUp[0]!)) /
+        (afterWarmUp.length - 1)
+      : Number.NaN;
+  metrics.editorHeapGrowthPerIterationMB = growthPerIteration(
+    (read) => read.editorHeapMB,
+  );
+  metrics.totalHeapGrowthPerIterationMB = growthPerIteration(
+    (read) => read.totalHeapMB,
+  );
+} else {
+  failedSteps.push(
+    `session completed ${metrics.completedIterations}/${budgets.iterations} iterations`,
+  );
+}
 for (const [name, worst] of Object.entries(worstFrameByStep)) {
   metrics[`${name}WorstFrameMs`] = worst;
 }
