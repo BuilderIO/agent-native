@@ -5306,9 +5306,7 @@ function createAgentNativeConfig(
         process.env.GTM_CONTAINER_ID?.trim() || "",
       ),
       __AGENT_NATIVE_ROUTE_WARMUP_CONFIG__: JSON.stringify(
-        normalizeAgentNativeRouteWarmupConfig(
-          options.routeWarmup ?? (isWorkspaceChild ? "intent" : undefined),
-        ),
+        normalizeAgentNativeRouteWarmupConfig(options.routeWarmup),
       ),
       __AGENT_NATIVE_MCP_INTEGRATIONS_CONFIG__: JSON.stringify(
         normalizeMcpIntegrationsConfig(options.mcpIntegrations),
