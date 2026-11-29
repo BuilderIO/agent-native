@@ -3530,6 +3530,15 @@ export function pinCodeLayerDocuments(
   else pinnedDocumentsByOwner.delete(owner);
 }
 
+export function releaseCodeLayerEditor(owner: string): void {
+  if (!pinnedDocumentsByOwner.delete(owner) || pinnedDocumentsByOwner.size)
+    return;
+  // A replacement editor or StrictMode remount can take ownership in this same commit.
+  queueMicrotask(() => {
+    if (!pinnedDocumentsByOwner.size) clearCodeLayerProjectionCache();
+  });
+}
+
 function isPinnedDocument(html: string, sourceKey: string): boolean {
   for (const pinned of pinnedDocumentsByOwner.values()) {
     if (pinned.get(sourceKey) === html) return true;
