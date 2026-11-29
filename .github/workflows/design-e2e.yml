@@ -166,6 +166,10 @@ jobs:
             --out "$RUNNER_TEMP/runtime-budget/result.json" \
             --summary "$GITHUB_STEP_SUMMARY"
 
+      - name: Map sampled allocations to source
+        working-directory: templates/design
+        run: node scripts/map-heap-sample.ts "$RUNNER_TEMP/runtime-budget/result.json.heapprofile" > "$RUNNER_TEMP/runtime-budget/retained-sites.json"
+
       - name: Upload runtime budget measurements
         if: ${{ !cancelled() && matrix.shard == 'runtime-budget' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
