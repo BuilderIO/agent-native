@@ -7925,10 +7925,27 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       var hit = stack.find(function (entry) {
         return !isOverlayElement(entry);
       });
+      if (hit?.contains(selectedEl)) {
+        if (!hasStableOwnSource(hit) || isBoardRootMarqueeSurface(hit))
+          return false;
+        var bounds = selectedEl.getBoundingClientRect();
+        var line = chromeLineScale();
+        var towardX = Math.sign(bounds.left + bounds.width / 2 - point.x);
+        var towardY = Math.sign(bounds.top + bounds.height / 2 - point.y);
+        if (
+          document
+            .elementsFromPoint(
+              point.x + towardX * line,
+              point.y + towardY * line,
+            )
+            .some(function (entry) {
+              return selectedEl.contains(entry);
+            })
+        )
+          return false;
+      }
       return !!(
         hit &&
-        (!hit.contains(selectedEl) ||
-          (hasStableOwnSource(hit) && !isBoardRootMarqueeSurface(hit))) &&
         !Array.from(
           selectionOverlay.querySelectorAll(
             "[data-agent-native-edit-handle] > span",
