@@ -33,6 +33,7 @@ export default defineAction({
     property: z.string(),
   }),
   readOnly: true,
+  mcpTool: "search",
   http: { method: "GET" },
   run: async ({ designId, fileId, property }) => {
     const access = await resolveAccess("design", designId);
@@ -66,7 +67,7 @@ export default defineAction({
         statusCode: 422,
         errorCode: "unsupported_css_source",
       });
-    const files = await getDb()
+    const rows = await getDb()
       .select({
         id: schema.designFiles.id,
         designId: schema.designFiles.designId,
@@ -84,9 +85,9 @@ export default defineAction({
         ),
       )
       .limit(1);
-    if (files.length === 0)
+    const file = rows.pop();
+    if (!file)
       fail("File not found.", { statusCode: 404, errorCode: "not_found" });
-    const [file] = files;
     if (file.fileType !== "html" || isBoardFile(file.filename))
       fail("This read requires an inline HTML screen.", {
         statusCode: 422,

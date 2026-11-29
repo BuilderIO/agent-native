@@ -1,3 +1,7 @@
+import { createRequire } from "node:module";
+
+import { createMCPServerForRequest } from "@agent-native/core/mcp";
+import { attachToolSearch } from "@agent-native/core/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mock = vi.hoisted(() => ({
@@ -59,6 +63,67 @@ describe("inspect-root-css-variable", () => {
     });
     const [d] = result.declarations;
     expect(content.slice(d.valueRange.start, d.valueRange.end)).toBe("live");
+  });
+  it("returns the scoped declaration to a read-only outside agent through call-tool", async () => {
+    const name = "inspect-root-css-variable";
+    mock.access.mockResolvedValue({ resource: { data: "{}" } });
+    files([file]);
+    mock.readLive.mockResolvedValue({
+      content: file.content,
+      versionHash: "mcp-revision",
+    });
+    const requireCore = createRequire(
+      createRequire(import.meta.url).resolve("@agent-native/core"),
+    );
+    const { Client } = requireCore("@modelcontextprotocol/client");
+    const { InMemoryTransport } = requireCore("@modelcontextprotocol/server");
+    const server = await createMCPServerForRequest(
+      {
+        name: "Design",
+        appId: "design",
+        description: "Design test",
+        builtinCrossAppTools: false,
+        actions: attachToolSearch({ [name]: action }),
+      },
+      {
+        userEmail: "reader@example.test",
+        orgId: "fixture-org",
+        orgDomain: undefined,
+        oauthScopes: ["mcp:read"],
+      },
+    );
+    const client = new Client(
+      { name: "design-read-test", version: "1.0.0" },
+      { versionNegotiation: { mode: "auto" } },
+    );
+    const [clientTransport, serverTransport] =
+      InMemoryTransport.createLinkedPair();
+    try {
+      await Promise.all([
+        client.connect(clientTransport),
+        server.connect(serverTransport),
+      ]);
+      const found = await client.callTool({
+        name: "tool-search",
+        arguments: { names: [name] },
+      });
+      expect(found.isError).not.toBe(true);
+      expect(JSON.parse(found.content[0].text).results).toContainEqual(
+        expect.objectContaining({ name, callWith: "call-tool" }),
+      );
+      const result = await client.callTool({
+        name: "call-tool",
+        arguments: { name, arguments: input },
+      });
+      expect(result.isError).not.toBe(true);
+      expect(result.structuredContent).toMatchObject({
+        property: "--ink",
+        versionHash: "mcp-revision",
+        declarations: [{ authoredValue: "stored" }],
+      });
+    } finally {
+      await Promise.all([client.close(), server.close()]);
+    }
   });
   it("preserves an authorization refusal before reading the file", async () => {
     mock.access.mockResolvedValue(null);

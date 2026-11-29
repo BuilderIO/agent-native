@@ -110,10 +110,11 @@ export function rootCssVariableSources(
           }
         }
         if (n.type !== "Declaration" || n.property !== property) return;
-        const owner = ancestors[ancestors.length - 1];
+        const owner = ancestors.length
+          ? ancestors[ancestors.length - 1]
+          : undefined;
         if (
-          ancestors.length === 0 ||
-          owner.type !== "Rule" ||
+          owner?.type !== "Rule" ||
           generate(owner.prelude).toLowerCase() !== ":root"
         ) {
           excluded.add("other-selector");
