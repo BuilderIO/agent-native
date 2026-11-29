@@ -679,6 +679,7 @@ interface ParsedAttribute {
 }
 
 interface ParsedElement {
+  sourceFingerprint: string;
   index: number;
   tag: string;
   start: number;
@@ -2003,6 +2004,7 @@ function parseHtmlElementsUncached(html: string): ParsedElement[] {
         ? findClosingTag(html, tag, match.index + raw.length)
         : null;
     const element: ParsedElement = {
+      sourceFingerprint: "",
       index,
       tag,
       start: match.index,
@@ -2189,10 +2191,40 @@ function nodeIdentityKey(source: CodeLayerSource): string {
   );
 }
 
+function parsedElementAt(
+  elements: readonly (ParsedElement | undefined)[],
+  index: number,
+): ParsedElement {
+  const element = elements[index];
+  if (!element)
+    throw new Error(`Projection references missing source element ${index}.`);
+  return element;
+}
+
+function fingerprintElements(html: string, elements: ParsedElement[]): void {
+  for (let index = elements.length - 1; index >= 0; index--) {
+    const element = parsedElementAt(elements, index);
+    if (element.sourceFingerprint) continue;
+    const parts: string[] = [];
+    let start = element.start;
+    for (const childIndex of element.childIndexes) {
+      const child = parsedElementAt(elements, childIndex);
+      parts.push(
+        hashStable(html.slice(start, child.start)),
+        child.sourceFingerprint,
+      );
+      start = child.end;
+    }
+    parts.push(hashStable(html.slice(start, element.end)));
+    element.sourceFingerprint = hashStable(parts.join("/"));
+  }
+}
+
 function nodeIdFor(
   element: ParsedElement,
   elements: ParsedElement[],
   source: CodeLayerSource,
+  structure: () => string,
 ): string {
   const sourceKey = nodeIdentityKey(source);
   const codeLayerId = stableSourceIdForElement(element);
@@ -2202,7 +2234,9 @@ function nodeIdFor(
   const id = attributeValue(element, "id");
   if (id) return `html:${hashStable(`${sourceKey}:id:${id}`)}`;
   const path = pathSelector(element, elements);
-  return `html:${hashStable(`${sourceKey}:${path}`)}`;
+  if (element.tag === "html" || element.tag === "body")
+    return `html:shell:${hashStable(`${sourceKey}:${path}`)}`;
+  return `html:path:${structure()}:${hashStable(`${sourceKey}:${path}`)}:${element.sourceFingerprint}`;
 }
 
 function stableSourceIdForElement(element: ParsedElement): string | null {
@@ -3054,12 +3088,24 @@ function buildProjection(
   }
   const candidateNodeIdByElementIndex = new Map<number, string>();
   const candidateNodeIdCounts = new Map<string, number>();
+  let structure: string | undefined;
+  const positionalStructure = () => {
+    if (structure === undefined) {
+      fingerprintElements(html, elements);
+      structure = hashStable(
+        elements
+          .map((item) => `${item.parentIndex ?? ""}:${item.tag}`)
+          .join("|"),
+      );
+    }
+    return structure;
+  };
 
   for (const element of elements) {
     if (NON_VISUAL_TAGS.has(element.tag)) continue;
     if (TRANSPARENT_TAGS.has(element.tag)) continue;
     if (hasSvgAncestor(element, elements)) continue;
-    const nodeId = nodeIdFor(element, elements, source);
+    const nodeId = nodeIdFor(element, elements, source, positionalStructure);
     candidateNodeIdByElementIndex.set(element.index, nodeId);
     candidateNodeIdCounts.set(
       nodeId,
@@ -3081,11 +3127,11 @@ function buildProjection(
     }
 
     const disambiguator = pathSelector(element, elements);
-    const baseId = `html:${hashStable(`${candidateId}:duplicate:${disambiguator}`)}`;
-    let nodeId = baseId;
+    const baseId = `html:path:${positionalStructure()}:${hashStable(`${candidateId}:duplicate:${disambiguator}`)}`;
+    let nodeId = `${baseId}:${element.sourceFingerprint}`;
     let suffix = 1;
     while (usedNodeIds.has(nodeId)) {
-      nodeId = `${baseId}:${suffix}`;
+      nodeId = `${baseId}:${suffix}:${element.sourceFingerprint}`;
       suffix += 1;
     }
     usedNodeIds.add(nodeId);
@@ -3301,6 +3347,7 @@ function incrementalProjectionBuild(
       const openingEdit = element === target && nextAttributes !== undefined;
       nextElements[element.index] = {
         ...element,
+        sourceFingerprint: "",
         openEnd: openingEdit ? shift(element.openEnd) : element.openEnd,
         contentStart: openingEdit
           ? shift(element.contentStart)
@@ -3335,13 +3382,27 @@ function incrementalProjectionBuild(
   for (const [nodeId, element] of previous.elementByNodeId) {
     nodeIdByElementIndex.set(element.index, nodeId);
   }
+  const renamed = new Map<string, string>();
+  for (const index of containers) {
+    const oldId = nodeIdByElementIndex.get(index);
+    if (!oldId?.startsWith("html:path:")) continue;
+    const element = parsedElementAt(nextElements, index);
+    if (!element.sourceFingerprint) fingerprintElements(html, nextElements);
+    const newId =
+      oldId.slice(0, oldId.lastIndexOf(":") + 1) + element.sourceFingerprint;
+    if (newId !== oldId) {
+      renamed.set(oldId, newId);
+      nodeIdByElementIndex.set(index, newId);
+    }
+  }
+  const mapped = (id: string) => renamed.get(id) ?? id;
   // A node reads its projected parent's style for layout, so a style edit also
   // re-derives the target's projected children.
   const rebuilt = new Set(containers);
   const targetNodeId = nodeIdByElementIndex.get(target.index);
   if (nextAttributes && targetNodeId) {
     const targetNode = previous.projection.nodes.find(
-      (node) => node.id === targetNodeId,
+      (node) => mapped(node.id) === targetNodeId,
     );
     for (const childId of targetNode?.children ?? []) {
       rebuilt.add(previous.elementByNodeId.get(childId)!.index);
@@ -3352,21 +3413,37 @@ function incrementalProjectionBuild(
   const nodes = previous.projection.nodes.map((node) => {
     const index = previous.elementByNodeId.get(node.id)!.index;
     const element = nextElements[index]!;
-    elementByNodeId.set(node.id, element);
+    const id = mapped(node.id);
+    const children = node.children.some((child) => renamed.has(child))
+      ? node.children.map(mapped)
+      : node.children;
+    const parentId = node.parentId && mapped(node.parentId);
+    elementByNodeId.set(id, element);
     if (rebuilt.has(index)) {
       const next = buildNodeForElement(
         html,
         element,
         nextElements,
-        node.id,
+        id,
         nodeIdByElementIndex,
       );
-      next.children = node.children;
+      next.children = children;
       return next;
     }
-    return element === elements[index]
+    return element === elements[index] &&
+      parentId === node.parentId &&
+      children === node.children
       ? node
-      : { ...node, source: sourceSpanFor(element) };
+      : {
+          ...node,
+          ...(parentId && { parentId }),
+          children,
+          layout:
+            !parentId || parentId === node.parentId
+              ? node.layout
+              : { ...node.layout, parentId },
+          source: sourceSpanFor(element),
+        };
   });
 
   const targetDiagnostic = nextAttributes
@@ -3410,6 +3487,7 @@ function incrementalProjectionBuild(
   return {
     projection: {
       ...previous.projection,
+      rootNodeIds: previous.projection.rootNodeIds.map(mapped),
       projectionId: projectionIdFor(html, source),
       source,
       nodes,
@@ -5041,7 +5119,7 @@ function resolveTarget(
         message: `Node id "${target.nodeId}" matched ${matches.length} code layer nodes.`,
       };
     }
-    if (!target.selector) {
+    if (!target.selector || target.nodeId.startsWith("html:")) {
       return {
         status: "conflict",
         message: `No code layer node exists for nodeId "${target.nodeId}".`,
