@@ -7247,7 +7247,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         var hit = stack.find(function(entry) {
           return !isOverlayElement(entry);
         });
-        return !!(selectedEl && hit && !hit.contains(selectedEl) && !selectedEl.contains(hit) && !isDocumentRootElement(hit) && !isLayerInteractionBlocked(hit));
+        return !!(hit && !hit.contains(selectedEl) && !isDocumentRootElement(hit) && !isLayerInteractionBlocked(hit));
       }
     );
     if (readOnly) setSelectionOverlayResizeChromeVisible(false);

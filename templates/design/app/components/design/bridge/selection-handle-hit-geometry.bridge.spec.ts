@@ -61,14 +61,17 @@ describe("selection handle hit geometry", () => {
       const shape = page.locator("#shape");
       await page.mouse.click(250, 210);
       for (const offset of [-8, 8]) {
-        const before = (await shape.boundingBox())!;
+        const before = await shape.boundingBox();
+        if (!before) throw new Error("Missing shape bounds");
         const x = before.x + offset;
         const y = before.y + offset;
         await page.mouse.move(x, y);
         expect(
           await page.evaluate(
-            ([x, y]) =>
-              getComputedStyle(document.elementFromPoint(x, y)!).cursor,
+            ([x, y]) => {
+              const hit = document.elementFromPoint(x, y);
+              return hit && getComputedStyle(hit).cursor;
+            },
             [x, y],
           ),
         ).toBe("nwse-resize");
@@ -83,7 +86,8 @@ describe("selection handle hit geometry", () => {
         });
       }
       const knob = page.locator('[data-agent-native-radius-handle="nw"]');
-      const bounds = (await knob.boundingBox())!;
+      const bounds = await knob.boundingBox();
+      if (!bounds) throw new Error("Missing radius knob");
       const x = bounds.x + bounds.width / 2;
       const y = bounds.y + bounds.height / 2;
       await page.mouse.move(x, y);
@@ -110,7 +114,8 @@ describe("selection handle hit geometry", () => {
       const overlay = page.locator(
         '[data-agent-native-edit-overlay="selection"]',
       );
-      const neighbor = (await page.locator("#neighbor").boundingBox())!;
+      const neighbor = await page.locator("#neighbor").boundingBox();
+      if (!neighbor) throw new Error("Missing neighbor bounds");
       const x = neighbor.x + neighbor.width / 2;
       const y = neighbor.y + neighbor.height / 2;
       await page.mouse.move(x, y);

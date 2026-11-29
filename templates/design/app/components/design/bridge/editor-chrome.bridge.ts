@@ -7925,10 +7925,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         return !isOverlayElement(entry);
       });
       return !!(
-        selectedEl &&
         hit &&
         !hit.contains(selectedEl) &&
-        !selectedEl.contains(hit) &&
         !isDocumentRootElement(hit) &&
         !isLayerInteractionBlocked(hit)
       );
