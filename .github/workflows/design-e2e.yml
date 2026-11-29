@@ -167,6 +167,7 @@ jobs:
             --summary "$GITHUB_STEP_SUMMARY"
 
       - name: Summarize large live strings
+        if: ${{ !cancelled() }}
         working-directory: templates/design
         run: |
           python -m pip install --disable-pip-version-check --target "$RUNNER_TEMP/heap-tools" ijson==3.6.0
@@ -178,8 +179,8 @@ jobs:
           with open(source, "rb") as reader:
               metadata = next(ijson.items(reader, "snapshot"))
           labels = []
-          with open(source, "rb") as reader, open(output + ".nodes", "wb") as nodes, open(output + ".edges", "wb") as edges:
-              files = {"nodes": nodes, "edges": edges}
+          with open(source, "rb") as reader, open(output + ".nodes", "wb") as nodes, open(output + ".edges", "wb") as edges, open(output + ".locations", "wb") as locations:
+              files = {"nodes": nodes, "edges": edges, "locations": locations}
               table = None
               chunk = array.array("I")
               assert chunk.itemsize == 4 and sys.byteorder == "little"
@@ -200,9 +201,10 @@ jobs:
           with open(output, "w") as writer:
               json.dump({"snapshot": metadata, "strings": labels}, writer)
           PYTHON
-          node --max-old-space-size=8192 scripts/summarize-preview-retainers.ts "$RUNNER_TEMP/graph.json" > "$RUNNER_TEMP/runtime-budget/large-string-retainers.json"
+          node --max-old-space-size=8192 scripts/summarize-preview-retainers.ts "$RUNNER_TEMP/graph.json" "$RUNNER_TEMP/runtime-budget/result.json.scripts" > "$RUNNER_TEMP/runtime-budget/large-string-retainers.json"
 
       - name: Map sampled allocations to source
+        if: ${{ !cancelled() }}
         working-directory: templates/design
         run: node scripts/map-heap-sample.ts "$RUNNER_TEMP/runtime-budget/result.json.heapprofile" > "$RUNNER_TEMP/runtime-budget/retained-sites.json"
 

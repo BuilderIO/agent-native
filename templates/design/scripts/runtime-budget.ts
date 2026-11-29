@@ -1057,6 +1057,15 @@ for (const [name, worst] of Object.entries(worstFrameByStep)) {
   metrics[`${name}WorstFrameMs`] = worst;
 }
 if (values.out) {
+  const scriptFiles: Record<string, string> = {};
+  const parsed = ({scriptId, url}: {scriptId: string; url: string}) => {
+    if (/\/assets\/[^/?]+\.js$/.test(url)) scriptFiles[scriptId] = url.split("/").pop()!;
+  };
+  cdp.on("Debugger.scriptParsed", parsed);
+  await cdp.send("Debugger.enable");
+  await cdp.send("Debugger.disable");
+  cdp.off("Debugger.scriptParsed", parsed);
+  writeFileSync(values.out + ".scripts", JSON.stringify(scriptFiles));
   const snapshot = openSync(values.out + ".snapshot-temp", "w");
   const receive = ({ chunk }: { chunk: string }) => writeSync(snapshot, chunk);
   cdp.on("HeapProfiler.addHeapSnapshotChunk", receive);

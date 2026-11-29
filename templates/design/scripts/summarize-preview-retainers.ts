@@ -1,4 +1,5 @@
-import { readFileSync } from "node:fs";
+import { SourceMap } from "node:module";
+import { existsSync, readFileSync } from "node:fs";
 
 interface HeapData {
   snapshot: {
@@ -6,6 +7,7 @@ interface HeapData {
     meta: {
       node_fields: string[];
       edge_fields: string[];
+      location_fields: string[];
       node_types: [string[]];
       edge_types: [string[]];
     };
@@ -64,6 +66,34 @@ function safeName(name: string) {
     ? name
     : "[other]";
 }
+const siteByNode = new Map<number, string>();
+const scripts: Record<string, string> = JSON.parse(readFileSync(process.argv[3], "utf8"));
+const sourceMaps = new Map<string, SourceMap | null>();
+const lf = heap.snapshot.meta.location_fields;
+const locations = numericTable("locations");
+const field = (name: string) => {
+  const index = lf.indexOf(name);
+  if (index < 0) throw new Error("Unknown location field: " + name);
+  return index;
+};
+const object = field("object_index"), script = field("script_id"), line = field("line"), column = field("column");
+const targets = new Set<number>();
+for (let i = 0; i < n; i++) {
+  if (nodes[i * nf.length + size] < 131072 || nt[nodes[i * nf.length + nodeType]] !== "string" || parent[i] < 0) continue;
+  for (let at = i; at && !targets.has(at); at = parent[at]) targets.add(at);
+}
+for (let j = 0; j < locations.length; j += lf.length) {
+  const i = locations[j + object] / nf.length;
+  if (!targets.has(i)) continue;
+  const file = scripts[locations[j + script]];
+  if (!file) continue;
+  if (!sourceMaps.has(file)) {
+    const path = [".output/public/assets", "build/client/assets", "dist/client/assets"].map(d => d + "/" + file + ".map").find(existsSync);
+    sourceMaps.set(file, path ? new SourceMap(JSON.parse(readFileSync(path,"utf8"))) : null);
+  }
+  const entry = sourceMaps.get(file)?.findEntry(locations[j + line],locations[j + column]);
+  if (entry && "originalSource" in entry) siteByNode.set(i, entry.originalSource + ":" + (entry.originalLine + 1));
+}
 function descriptor(i: number) {
   const type = nt[nodes[i * nf.length + nodeType]];
   return type.includes("string")
@@ -93,7 +123,8 @@ for (let i = 0; i < n; i++) {
       kind === "element" || kind === "hidden"
         ? "[" + kind + "]"
         : safeName(strings[edges[j + edgeName]]);
-    path.push(descriptor(parent[at]) + "." + label);
+    const site = siteByNode.get(parent[at]);
+    path.push(descriptor(parent[at]) + "." + label + (site ? " @ " + site : ""));
   }
   const key = path
     .slice(0, 6)
