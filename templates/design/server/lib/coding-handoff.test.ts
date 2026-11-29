@@ -125,6 +125,24 @@ describe("coding handoff helpers", () => {
     );
   });
 
+  it.each([
+    { filename: "Card.jsx", fileType: "jsx" },
+    { filename: "Card.tsx", fileType: null },
+  ])("preserves $filename source alongside resolved tokens", (file) => {
+    const source =
+      'const css = ":root { --accent: red }";\nexport default () => <style>{css}</style>;';
+    const resolvedCssVars = { "--accent": "blue" };
+    const payload = buildDesignHandoffPayload({
+      design: { id: "design", title: "Card" },
+      files: [{ ...file, content: source }],
+      resolvedCssVars,
+    });
+
+    expect(payload.files[0].content).toBe(source);
+    expect(payload.appliedDesignTokens).toEqual(resolvedCssVars);
+    expect(buildDesignHandoffMarkdown(payload)).toContain("--accent: blue;");
+  });
+
   it("leaves files untouched when no resolved tokens are passed", () => {
     const payload = buildDesignHandoffPayload({
       design: { id: "d", title: "Plain", projectType: "prototype" },

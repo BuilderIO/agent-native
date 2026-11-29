@@ -203,9 +203,9 @@ export function buildDesignHandoffPayload({
     files: sortHandoffFiles(files).map((file) => {
       const fileType = file.fileType || "html";
       const isHtml =
-        fileType === "html" ||
-        fileType === "jsx" ||
-        /\.(html?|jsx|tsx)$/i.test(file.filename);
+        fileType !== "jsx" &&
+        !/\.[jt]sx$/i.test(file.filename) &&
+        (fileType === "html" || /\.html?$/i.test(file.filename));
       return {
         filename: file.filename,
         fileType,
