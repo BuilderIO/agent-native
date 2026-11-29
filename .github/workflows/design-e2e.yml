@@ -191,7 +191,8 @@ jobs:
             server/lib/coding-handoff.test.ts \
             server/lib/design-versions.manifest.pglite.spec.ts \
             server/lib/root-css-variable-source.spec.ts \
-            server/lib/standalone-jsx-export.spec.ts
+            server/lib/standalone-jsx-export.spec.ts \
+            shared/code-layer.test.ts
 
       - name: Run pre-auth session replay smoke
         if: ${{ !cancelled() && matrix.shard == 2 && steps.run-shard.outcome != 'skipped' }}
