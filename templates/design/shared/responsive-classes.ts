@@ -65,7 +65,6 @@ export function parseClassGroups(className: string): BreakpointClassGroups {
     "2xl": [],
   };
 
-  // Cached tokens and responsive property names can outlive their source HTML.
   const classText = (" " + className).slice(1);
   const tokens = classText.trim().split(/\s+/).filter(Boolean);
   for (const token of tokens) {
