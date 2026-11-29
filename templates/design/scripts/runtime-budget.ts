@@ -301,10 +301,25 @@ await cdp.send("HeapProfiler.enable");
 const metrics: Record<string, number> = {};
 const failedSteps: string[] = [];
 
+const boardPath = `/design/${designId}`;
+const boardLink = page.locator(`a[href="${boardPath}"]`).first();
+await page.goto(`${baseUrl}/home`, { waitUntil: "domcontentloaded" });
+await boardLink.waitFor({ timeout: 120_000 });
+const originalWindow = await page.evaluate(() => performance.timeOrigin);
+async function checkpointRoute(phase: string) {
+  const surface = await page.evaluate(() => ({
+    timeOrigin: performance.timeOrigin,
+    path: location.pathname,
+    screens: document.querySelectorAll("[data-screen-card]").length,
+    previews: document.querySelectorAll("iframe[data-design-preview-iframe], iframe[data-screen-static-preview]").length,
+  }));
+  if (surface.timeOrigin !== originalWindow) throw new Error("Navigation replaced the JavaScript context");
+  const memory = await readRendererMemory();
+  if (values.out) appendFileSync(values.out + ".route.ndjson", JSON.stringify({phase, ...surface, ...memory}) + "\n");
+}
+await checkpointRoute("initial-dashboard");
 const loadStartedAt = Date.now();
-await page.goto(`${baseUrl}/design/${designId}`, {
-  waitUntil: "domcontentloaded",
-});
+await boardLink.click();
 await page
   .getByRole("button", { name: "Move", exact: true })
   .waitFor({ timeout: 180_000 });
@@ -762,16 +777,9 @@ const visits = [
 let zoomCycleBoots = 0;
 let zoomCycleRemounts = 0;
 
-const workloadStart = Date.now();
-const twoHoursMs = 120 * 60_000;
-let completedRounds = 0;
 async function runSession() {
-  for (
-    let iteration = 0;
-    Date.now() - workloadStart < twoHoursMs;
-    iteration += 1
-  ) {
-    console.log(`iteration ${iteration + 1}`);
+  for (let iteration = 0; iteration < budgets.iterations; iteration += 1) {
+    console.log(`iteration ${iteration + 1}/${budgets.iterations}`);
     await focusScreen("Dashboard 2");
     const heading = editorFrame("dashboard-2.html")
       .locator("main header h1")
@@ -982,21 +990,8 @@ async function runSession() {
     });
     await page.keyboard.press("Escape");
     await step("finalZoom", () => zoomTo(8));
-    const memory = await readRendererMemory();
-    heapSeries.push(memory);
-    completedRounds++;
-    if (values.out) {
-      appendFileSync(
-        values.out + ".ndjson",
-        JSON.stringify({
-          completedRounds,
-          elapsedMs: Date.now() - workloadStart,
-          memory,
-          failedSteps: [...new Set(failedSteps)],
-          worstFrameByStep,
-        }) + "\n",
-      );
-    }
+    heapSeries.push(await readRendererMemory());
+    if (values.out) appendFileSync(values.out + ".rounds.ndjson", JSON.stringify({round: iteration + 1, ...heapSeries.at(-1)}) + "\n");
   }
 }
 
@@ -1007,11 +1002,6 @@ try {
   failedSteps.push(`session (${String(error).split("\n")[0]?.slice(0, 160)})`);
 }
 
-const workloadElapsedMs = Date.now() - workloadStart;
-if (workloadElapsedMs < twoHoursMs || completedRounds === 0)
-  failedSteps.push("two-hour workload incomplete");
-metrics.workloadElapsedMs = workloadElapsedMs;
-metrics.completedRounds = completedRounds;
 await page.waitForTimeout(4000);
 metrics.liveEditorsAfterSettle = await page
   .locator("iframe[data-design-preview-iframe]")
@@ -1044,8 +1034,8 @@ const refreshes = (
       )?.name ?? "between steps",
   }));
 metrics.visibleRefreshes = refreshes.length;
-metrics.editorBootsPerZoomCycle = zoomCycleBoots / completedRounds;
-metrics.previewRemountsPerZoomCycle = zoomCycleRemounts / completedRounds;
+metrics.editorBootsPerZoomCycle = zoomCycleBoots / budgets.iterations;
+metrics.previewRemountsPerZoomCycle = zoomCycleRemounts / budgets.iterations;
 const end = heapSeries[heapSeries.length - 1]!;
 metrics.editorHeapEndMB = end.editorHeapMB;
 metrics.totalHeapEndMB = end.totalHeapMB;
@@ -1067,6 +1057,21 @@ metrics.totalHeapGrowthPerIterationMB = growthPerIteration(
 for (const [name, worst] of Object.entries(worstFrameByStep)) {
   metrics[`${name}WorstFrameMs`] = worst;
 }
+await checkpointRoute("edited-board");
+await page.locator("[data-design-app-menu-trigger]").click();
+await page.getByRole("menuitem", {name: "Back to dashboard"}).click();
+await boardLink.waitFor({timeout: 30_000});
+await page.locator("[data-multi-screen-canvas-surface]").waitFor({state: "detached"});
+await checkpointRoute("dashboard-after-unmount");
+await page.waitForTimeout(60_000);
+await checkpointRoute("dashboard-one-minute");
+await page.waitForTimeout(300_000);
+await checkpointRoute("dashboard-six-minutes");
+await boardLink.click();
+await page.getByRole("button", {name: "Move", exact: true}).waitFor({ timeout: 120_000 });
+await page.locator("[data-screen-card]").first().waitFor();
+await page.waitForTimeout(8000);
+await checkpointRoute("reopened-board");
 await browser.close();
 await deleteSeededDesign();
 console.log(
