@@ -20,12 +20,12 @@ function identify(key: FigUploadKey) {
 }
 
 export async function getFigUploadResult(key: FigUploadKey) {
-  const [receipt] = await getDb()
+  const receipts = await getDb()
     .select({ result: table.result })
     .from(table)
     .where(and(identify(key), gt(table.expiresAt, new Date().toISOString())))
     .limit(1);
-  return receipt?.result ?? null;
+  return receipts.length ? receipts[0].result : null;
 }
 
 export async function claimFigUpload(key: FigUploadKey) {
