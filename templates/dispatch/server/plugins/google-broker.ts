@@ -2,7 +2,10 @@ import { verifyA2AToken } from "@agent-native/core/a2a";
 import { googleSuiteGrants } from "@agent-native/core/connections";
 import { getDbExec } from "@agent-native/core/db";
 import { getUserLabEnabled } from "@agent-native/core/labs/server";
-import { getOAuthTokens } from "@agent-native/core/oauth-tokens";
+import {
+  getOAuthTokens,
+  resolveStoredGoogleAccountTokens,
+} from "@agent-native/core/oauth-tokens";
 import { decryptSecretValue } from "@agent-native/core/secrets";
 import { getH3App, type NitroPluginDef } from "@agent-native/core/server";
 import { handleGoogleBrokerRpc } from "@agent-native/dispatch/server";
@@ -128,19 +131,33 @@ const mount: NitroPluginDef = (app) => {
           ) {
             const email = await readVerifiedOwnerEmail(userId);
             if (!email || email !== assertedEmail) return null;
-            const bundle = await getOAuthTokens("google", accountId, email);
+            const stored = await getOAuthTokens("google", accountId, email);
+            if (!stored) return null;
+            const hasScope = (bundle: { scope?: unknown }) => {
+              const scopes =
+                typeof bundle.scope === "string"
+                  ? bundle.scope.split(/\s+/)
+                  : [];
+              return googleSuiteGrants(scopes).some(
+                (grant) =>
+                  grant.id === providerIds[service] &&
+                  grant.missingScopes.length === 0,
+              );
+            };
+            if (!hasScope(stored)) return null;
+            const bundle =
+              typeof stored.expiry_date === "number" &&
+              stored.expiry_date <= Date.now() &&
+              typeof stored.refresh_token === "string"
+                ? await resolveStoredGoogleAccountTokens(accountId, email)
+                : stored;
             if (
-              typeof bundle?.access_token !== "string" ||
+              typeof bundle.access_token !== "string" ||
               typeof bundle.expiry_date !== "number" ||
-              bundle.expiry_date <= Date.now()
+              bundle.expiry_date <= Date.now() ||
+              !hasScope(bundle)
             )
               return null;
-            const scopes =
-              typeof bundle.scope === "string" ? bundle.scope.split(/\s+/) : [];
-            const grant = googleSuiteGrants(scopes).find(
-              (entry) => entry.id === providerIds[service],
-            );
-            if (!grant || grant.missingScopes.length) return null;
             return {
               accessToken: bundle.access_token,
               ...(typeof bundle.refresh_token === "string" && {
