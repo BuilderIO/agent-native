@@ -6,6 +6,7 @@ import {
   type FormQuestionKind,
 } from "@shared/form-canvas";
 import type { ContentFormPage } from "@shared/form-page-schemas";
+import { FORM_QUESTION_TAG } from "@shared/form-question-block";
 import {
   useCallback,
   useEffect,
@@ -40,12 +41,15 @@ type Overlay = {
 
 export function mayBeFormPage(
   document: Pick<Document, "parentId" | "database" | "contextPath"> & {
+    content?: string | undefined;
     databaseMembership?: { databaseId?: string | null } | undefined;
   },
 ) {
   if (document.database) return false;
   const path = document.contextPath ?? [];
-  if (path.length === 0) return true;
+  if (path.length === 0) {
+    return !!document.content?.includes(`<${FORM_QUESTION_TAG}`);
+  }
   const membership = document.databaseMembership?.databaseId;
   return (
     !!document.parentId &&

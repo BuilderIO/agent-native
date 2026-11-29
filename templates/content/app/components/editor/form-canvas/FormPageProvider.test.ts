@@ -1,4 +1,5 @@
 import type { ContentFormPage } from "@shared/form-page-schemas";
+import { formQuestionBlockRaw } from "@shared/form-question-block";
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("@/hooks/use-content-form-page", () => ({}));
@@ -78,13 +79,25 @@ describe("which pages ask whether they are a form's page", () => {
     title: "Personal",
     description: "",
   };
-  it("asks for a page shared with a reader who can't see where it sits", () => {
+  it("asks for a page shared with a reader who can't see where it sits, only when it holds a question", () => {
+    const question = formQuestionBlockRaw("q1", {
+      propertyId: "email",
+      required: true,
+    });
     expect(
       mayBeFormPage({
         parentId: null,
         contextPath: [],
+        content: `Tell us about you.\n\n${question}`,
       }),
     ).toBe(true);
+    expect(
+      mayBeFormPage({
+        parentId: null,
+        contextPath: [],
+        content: "A page someone shared, with no questions on it.",
+      }),
+    ).toBe(false);
   });
 
   it("asks for a sub-page of a collection, but not for one of its rows or a top-level page", () => {
