@@ -16506,6 +16506,18 @@ function SelectionBox({
       box,
       "[data-resize-handle],[data-rotate-handle]",
       (stack) => {
+        // Native hit testing respects the rotated frame and its transformed ancestors.
+        if (
+          stack.some(
+            (el) =>
+              (box.contains(el) &&
+                el.hasAttribute("data-frame-drag-surface")) ||
+              (el.hasAttribute("data-screen-card") &&
+                el.closest("[data-frame-id]")?.getAttribute("data-frame-id") ===
+                  screenId),
+          )
+        )
+          return false;
         const shell = stack.find((el) => el.hasAttribute("data-screen-shell"));
         return !!shell && shell.getAttribute("data-frame-id") !== screenId;
       },

@@ -98,6 +98,29 @@ describe("selection handle hit geometry", () => {
     }
   });
 
+  it("picks a neighbor outside a rotated corner but inside the selection's bounding rectangle", async () => {
+    const browser = await chromium.launch();
+    try {
+      const page = await browser.newPage();
+      await page.setContent(
+        '<div id="shape" data-agent-native-node-id="shape" style="position:absolute;left:200px;top:160px;width:320px;height:200px;background:tomato;transform:rotate(30deg)"></div><div id="neighbor" data-agent-native-node-id="neighbor" style="position:absolute;left:256px;top:93px;width:10px;height:9px;background:navy"></div>',
+      );
+      await page.addScriptTag({ content: hydratedEditorChromeBridgeScript(1) });
+      await page.mouse.click(360, 260);
+      const overlay = page.locator(
+        '[data-agent-native-edit-overlay="selection"]',
+      );
+      const neighbor = (await page.locator("#neighbor").boundingBox())!;
+      const x = neighbor.x + neighbor.width / 2;
+      const y = neighbor.y + neighbor.height / 2;
+      await page.mouse.move(x, y);
+      await page.mouse.click(x, y);
+      await expect.poll(() => overlay.boundingBox()).toEqual(neighbor);
+    } finally {
+      await browser.close();
+    }
+  });
+
   it("dragging a just-selected short element from its own center never starts a resize", async () => {
     const browser = await chromium.launch({ headless: true });
     try {

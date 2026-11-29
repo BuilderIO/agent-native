@@ -138,15 +138,9 @@ export function watchOuterHandlePriority(
       !(overlay.contains(event.target) && event.target.matches(handleSelector))
     )
       return;
-    const bounds = overlay.getBoundingClientRect();
-    const outside =
-      event.clientX < bounds.left ||
-      event.clientX >= bounds.right ||
-      event.clientY < bounds.top ||
-      event.clientY >= bounds.bottom;
-    const next =
-      outside &&
-      isNeighbor(doc.elementsFromPoint(event.clientX, event.clientY));
+    const next = isNeighbor(
+      doc.elementsFromPoint(event.clientX, event.clientY),
+    );
     if (next !== yielding) {
       yielding = next;
       overlay.toggleAttribute("data-yield-outer-handles", next);

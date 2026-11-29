@@ -7914,6 +7914,13 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     selectionOverlay,
     "[data-agent-native-edit-handle],[data-agent-native-edge-handle],[data-agent-native-rotate-handle]",
     function (stack) {
+      if (
+        !selectedEl ||
+        stack.some(function (entry) {
+          return selectedEl.contains(entry);
+        })
+      )
+        return false;
       var hit = stack.find(function (entry) {
         return !isOverlayElement(entry);
       });

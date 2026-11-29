@@ -1555,9 +1555,9 @@ export const editorChromeBridgeScript: string = `"use strict";
       if (event.buttons || !(event.target instanceof Element)) return;
       if (!yielding && !(overlay.contains(event.target) && event.target.matches(handleSelector)))
         return;
-      const bounds = overlay.getBoundingClientRect();
-      const outside = event.clientX < bounds.left || event.clientX >= bounds.right || event.clientY < bounds.top || event.clientY >= bounds.bottom;
-      const next = outside && isNeighbor(doc.elementsFromPoint(event.clientX, event.clientY));
+      const next = isNeighbor(
+        doc.elementsFromPoint(event.clientX, event.clientY)
+      );
       if (next !== yielding) {
         yielding = next;
         overlay.toggleAttribute("data-yield-outer-handles", next);
@@ -7240,6 +7240,10 @@ export const editorChromeBridgeScript: string = `"use strict";
       selectionOverlay,
       "[data-agent-native-edit-handle],[data-agent-native-edge-handle],[data-agent-native-rotate-handle]",
       function(stack) {
+        if (!selectedEl || stack.some(function(entry) {
+          return selectedEl.contains(entry);
+        }))
+          return false;
         var hit = stack.find(function(entry) {
           return !isOverlayElement(entry);
         });
