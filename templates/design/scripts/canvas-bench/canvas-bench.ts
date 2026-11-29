@@ -1064,6 +1064,7 @@ async function measureAction(
     const actionStartedAt = Date.now();
     if (name === "pan") {
       await page.evaluate(() => {
+        (window as any).__denseHoverRows = [];
         window.addEventListener("message", event => {
           if (!window.__bench?.sampling) return;
           if (typeof event.data?.type === "string") {
@@ -1074,6 +1075,11 @@ async function measureAction(
     }
     const finishTrace = await startTrace(browser, runDir + "/" + name + "-" + run + ".json.gz");
     const { frames, longFrames, extra } = await action.run(ctx).finally(finishTrace);
+    if(name === "pan") {
+      const samples=await page.evaluate(()=>(window as any).__denseHoverRows);
+      writeFileSync(`${runDir}/hover-${run}.json`,JSON.stringify(samples));
+      console.log("HOVER_PHASES",JSON.stringify({run,rows:samples}));
+    }
     timings.actionMs = Date.now() - actionStartedAt;
     await osFocus.stop();
     if (!focusRead.done) pageFocus = await readFocus(page);

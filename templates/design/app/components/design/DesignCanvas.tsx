@@ -1,3 +1,4 @@
+import { startHover, finishHover } from "@/lib/dense-hover-probe";
 import {
   callAction,
   useActionQuery,
@@ -3974,6 +3975,7 @@ export function DesignCanvas({
 
   useEffect(() => {
     function handleMessage(e: MessageEvent) {
+      const messageEntry = window.__denseHoverRows ? performance.now() : 0;
       // A wheel step arrives up to 120 times a second and reaches every
       // screen's listener; MultiScreenCanvas reads it straight from the frame.
       if (e.data?.type === "embedded-canvas-wheel") return;
@@ -4727,7 +4729,8 @@ export function DesignCanvas({
         return;
       }
       if (e.data.type === "element-hover") {
-        onElementHover(e.data.payload);
+        startHover(messageEntry, e.data.payload);
+        try { onElementHover(e.data.payload); } finally { finishHover(); }
       }
       if (e.data.type === "agent-native:editor-drag-state") {
         onEditorDragStateChange?.({

@@ -1,3 +1,4 @@
+import { hoverStep } from "@/lib/dense-hover-probe";
 import { borderAreaSupportedBranch } from "@shared/border-area-fallback";
 import {
   LINKED_COMPONENT_STRUCTURE_REFUSAL,
@@ -1083,6 +1084,7 @@ export function canonicalizeElementInfoFromProjection(
     resolvedNode === undefined
       ? resolveCodeLayerNodeFromElementInfo(projection, info)
       : resolvedNode;
+  hoverStep("resolve source node");
   if (node)
     return canonicalElementInfoForCodeLayerNode(info, node, ownerScreenId);
   return ownerScreenId && info.sourceLayerIdentity

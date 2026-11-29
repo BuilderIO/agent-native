@@ -1,3 +1,4 @@
+import { hoverStep } from "@/lib/dense-hover-probe";
 import {
   useCollaborativeDoc,
   emailToColor,
@@ -1197,6 +1198,7 @@ export function useEditorCanvasAndScreens({
   const getScreenContent = useCallback(
     (screenId: string) => {
       const current = getUnprojectedScreenContent(screenId);
+      hoverStep("get unprojected source");
       const linkedQueue = linkedComponentMutationQueueRef.current;
       const projected =
         linkedQueue && linkedQueue.designId === id

@@ -1,3 +1,4 @@
+import { hoverStep } from "@/lib/dense-hover-probe";
 import type { ScrubRelativeExpression } from "@agent-native/toolkit/design-tweaks";
 import {
   getBreakpointOverrideState,
@@ -318,22 +319,28 @@ export function useEditorSelectionAndStyles({
   const getCodeLayerProjectionForScreen = useCallback(
     (screenId: string) => {
       if (!fileContentById.has(screenId)) return null;
+      hoverStep("entry→source lookup");
       const content = getProjectionContentForScreen(screenId);
+      hoverStep("source content");
       const cache = nonActiveProjectionCacheRef.current;
       if (screenId === activeFile?.id) {
         cache.set(screenId, {
           contentRef: content,
           projection: activeCodeLayerProjection,
         });
+        hoverStep("active projection");
         return activeCodeLayerProjection;
       }
       const cached = cache.get(screenId);
-      if (cached && cached.contentRef === content) return cached.projection;
+      if (cached && cached.contentRef === content) {hoverStep("cached projection"); return cached.projection;}
       const source = codeLayerSourceForScreen(screenId);
+      hoverStep("source descriptor");
       let projection = preparedSourceProjection(screenId, content, source);
+      hoverStep("prepared projection");
       if (!projection) {
         recordDesignPerformance("buildCodeLayerProjection");
         projection = buildCodeLayerProjection(content, { source });
+        hoverStep("build projection");
       }
       cache.set(screenId, { contentRef: content, projection });
       return projection;
@@ -626,13 +633,16 @@ export function useEditorSelectionAndStyles({
 
   const handleScreenElementHover = useCallback(
     (screenId: string, info: ElementInfo | null) => {
-      if (isWheelCameraGestureActive()) return;
+      if (isWheelCameraGestureActive()) { hoverStep("camera active"); return; }
+      hoverStep("camera idle");
       const projection = getCodeLayerProjectionForScreen(screenId);
+      hoverStep("get projection return");
       const nextHovered = info
         ? projection
           ? canonicalizeElementInfoFromProjection(projection, info)
           : info
         : null;
+      hoverStep("canonicalize payload");
       setHoveredElement((prev) => {
         if (prev === nextHovered) return prev;
         if (
@@ -646,10 +656,12 @@ export function useEditorSelectionAndStyles({
         }
         return nextHovered;
       });
+      hoverStep("enqueue element");
       setHoveredElementScreenId((prev) => {
         const next = info ? screenId : null;
         return prev === next ? prev : next;
       });
+      hoverStep("enqueue screen");
     },
     [getCodeLayerProjectionForScreen],
   );
