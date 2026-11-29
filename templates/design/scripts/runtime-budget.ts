@@ -1017,32 +1017,25 @@ const refreshes = (
         (window) => refresh.at >= window.start && refresh.at <= window.end,
       )?.name ?? "between steps",
   }));
-// The first sample is the load measurement. Only completed rounds add samples.
 metrics.completedIterations = heapSeries.length - 1;
-if (metrics.completedIterations === budgets.iterations) {
+const end = heapSeries[budgets.iterations];
+if (end && metrics.completedIterations > 0) {
   metrics.liveEditorsAfterSettle = liveEditorsAfterSettle;
   metrics.visibleRefreshes = refreshes.length;
   metrics.editorBootsPerZoomCycle = zoomCycleBoots / budgets.iterations;
   metrics.previewRemountsPerZoomCycle = zoomCycleRemounts / budgets.iterations;
-  const end = heapSeries[heapSeries.length - 1]!;
   metrics.editorHeapEndMB = end.editorHeapMB;
   metrics.totalHeapEndMB = end.totalHeapMB;
   metrics.editorDocumentsEnd = end.editorDocuments;
   metrics.totalDocumentsEnd = end.totalDocuments;
-  // The first iteration fills caches; growth after it is what a long session keeps paying.
-  const afterWarmUp = heapSeries.slice(2);
-  const growthPerIteration = (heapMB: (read: RendererMemory) => number) =>
-    afterWarmUp.length > 1
-      ? (heapMB(afterWarmUp[afterWarmUp.length - 1]!) -
-          heapMB(afterWarmUp[0]!)) /
-        (afterWarmUp.length - 1)
-      : Number.NaN;
-  metrics.editorHeapGrowthPerIterationMB = growthPerIteration(
-    (read) => read.editorHeapMB,
-  );
-  metrics.totalHeapGrowthPerIterationMB = growthPerIteration(
-    (read) => read.totalHeapMB,
-  );
+  const firstWarmSample = heapSeries[2];
+  const warmIntervals = metrics.completedIterations - 2;
+  if (firstWarmSample && warmIntervals > 0) {
+    metrics.editorHeapGrowthPerIterationMB =
+      (end.editorHeapMB - firstWarmSample.editorHeapMB) / warmIntervals;
+    metrics.totalHeapGrowthPerIterationMB =
+      (end.totalHeapMB - firstWarmSample.totalHeapMB) / warmIntervals;
+  }
 } else {
   failedSteps.push(
     `session completed ${metrics.completedIterations}/${budgets.iterations} iterations`,
