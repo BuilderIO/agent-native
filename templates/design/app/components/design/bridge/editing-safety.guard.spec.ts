@@ -1,4 +1,4 @@
-import { chromium } from "@playwright/test";
+import { chromium, type Route } from "@playwright/test";
 import { describe, expect, it } from "vitest";
 
 import { embeddedWheelBridgeScript } from "../../../../.generated/bridge/embedded-wheel.generated";
@@ -18,6 +18,90 @@ function editingSafetyBridgeScript(
 }
 
 describe("editing safety bridge", () => {
+  it("keeps looping animations frozen without reading layout during parsing or DOM mutations", async () => {
+    const browser = await chromium.launch({ headless: true });
+    try {
+      const page = await browser.newPage();
+      const preview = "http://127.0.0.1:9444/preview";
+      let deferred: Route | undefined;
+      await page.route(preview + "/deferred.js", (route) => {
+        deferred = route;
+      });
+      await page.route(preview, (route) =>
+        route.fulfill({
+          contentType: "text/html",
+          body: `<!doctype html><html><head>
+        <script>
+          window.earlyAnimationReads = [];
+          for (const prototype of [Document.prototype, Element.prototype]) {
+            const getAnimations = prototype.getAnimations;
+            prototype.getAnimations = function (...args) {
+              if (document.readyState === "loading" || window.beforeMutationCheckpoint) {
+                window.earlyAnimationReads.push(prototype.constructor.name);
+              }
+              return getAnimations.apply(this, args);
+            };
+          }
+        </script>
+        <script>${editingSafetyBridgeScript()}</script>
+        <script defer src="/preview/deferred.js"></script>
+        <style>
+          @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+          #loop, #late-loop { animation: fade 1s infinite; }
+          #entrance { animation: fade .1s forwards; }
+        </style></head><body>
+        <div id="loop"></div><div id="entrance"></div>
+      </body></html>`,
+        }),
+      );
+      await page.goto(preview, { waitUntil: "commit" });
+
+      await expect
+        .poll(() =>
+          page
+            .locator("#loop")
+            .evaluate((element) => getComputedStyle(element).animationName),
+        )
+        .toBe("none");
+      await expect
+        .poll(() =>
+          page
+            .locator("#entrance")
+            .evaluate((element) => getComputedStyle(element).opacity),
+        )
+        .toBe("1");
+      const earlyReads = await page.evaluate(async () => {
+        const probe = window as unknown as {
+          beforeMutationCheckpoint: boolean;
+          earlyAnimationReads: string[];
+        };
+        probe.beforeMutationCheckpoint = true;
+        const loop = document.createElement("div");
+        loop.id = "late-loop";
+        document.body.append(loop);
+        await Promise.resolve();
+        probe.beforeMutationCheckpoint = false;
+        return probe.earlyAnimationReads;
+      });
+      expect(earlyReads).toEqual([]);
+      await expect
+        .poll(() =>
+          page
+            .locator("#late-loop")
+            .evaluate((element) => getComputedStyle(element).animationName),
+        )
+        .toBe("none");
+      expect(await page.evaluate(() => document.readyState)).toBe(
+        "interactive",
+      );
+      if (!deferred)
+        throw new Error("The deferred script request did not arrive");
+      await deferred.fulfill({ contentType: "text/javascript", body: "" });
+    } finally {
+      await browser.close();
+    }
+  });
+
   it("drops a removed loop's positional rule so a new entrance in its slot plays", async () => {
     const browser = await chromium.launch({ headless: true });
     try {
