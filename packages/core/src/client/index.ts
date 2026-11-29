@@ -53,3 +53,5 @@ export * from "../collab/recent-edits.js";
 export * from "../collab/undo.js";
 export * from "../collab/client-struct.js";
 export * from "./blocks/server.js";
+export * from "./drag-gesture.js";
+export * from "./use-drag-gesture.js";
