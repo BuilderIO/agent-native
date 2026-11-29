@@ -3293,7 +3293,10 @@ function incrementalProjectionBuild(
     offset === undefined ? undefined : shift(offset);
   const nextElements: ParsedElement[] = new Array(elements.length);
   for (const element of elements) {
-    if (element.end <= prefix && !containers.has(element.index)) {
+    if (
+      !containers.has(element.index) &&
+      (element.end <= prefix || (delta === 0 && element.start >= removedEnd))
+    ) {
       nextElements[element.index] = element;
       continue;
     }

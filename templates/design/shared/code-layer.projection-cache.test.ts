@@ -57,6 +57,17 @@ describe("code layer projection cache", () => {
     );
   });
 
+  it("reuses later layers when an edit preserves their source offsets", () => {
+    const previous = buildCodeLayerProjection(SCREEN, { source: SOURCE });
+    const edited = SCREEN.replace("Revenue", "Balance");
+    const next = buildCodeLayerProjection(edited, { source: SOURCE });
+    const last = previous.nodes.at(-1)!;
+
+    expect(next.nodes.at(-1)).toBe(last);
+    clearCodeLayerProjectionCache();
+    expect(next).toEqual(buildCodeLayerProjection(edited, { source: SOURCE }));
+  });
+
   it("resolves the same layer for a selector on every lookup", () => {
     const lookups = [
       "h1",
