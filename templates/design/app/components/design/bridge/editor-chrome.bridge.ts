@@ -66,6 +66,7 @@ import {
 } from "../../../../shared/visual-layers";
 import {
   clampHandleInwardReach,
+  CORNER_HIT_REACH_PX,
   getCornerHitGeometry,
   HANDLE_MAX_INWARD_FRACTION,
   ROTATE_HIT_REACH_PX,
@@ -12395,25 +12396,47 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         var yLength = Math.hypot(matrix.c, matrix.d) || 1;
         var signX = west ? 1 : -1;
         var signY = north ? 1 : -1;
-        // Keep an acquired knob under the pointer until its hover or drag ends.
+        var sine =
+          Math.abs(matrix.a * matrix.d - matrix.b * matrix.c) /
+          (xLength * yLength);
+        var widthNormal = box.width * xLength * sine;
+        var heightNormal = box.height * yLength * sine;
+        var discClearance = size / 2 + selectionOverlay.clientLeft + 0.5 * line;
+        var clearance = CORNER_HIT_REACH_PX * Math.max(sx, sy) + discClearance;
+        if (Math.min(widthNormal, heightNormal) < 2 * (clearance + size / 2)) {
+          handle.style.display = "none";
+          return;
+        }
         if (
           isNewSelectionTarget ||
           !isRadiusHandleVisible ||
-          handle.radiusInsetX === undefined
+          handle.radiusInset === undefined
         ) {
-          var clearance = Math.max(radii.x * xLength, radii.y * yLength);
-          handle.radiusInsetX = Math.max(
-            4,
-            Math.min(16 - clearance / line, maxInset / line),
+          var radiusX = radii.x * xLength * sine;
+          var radiusY = radii.y * yLength * sine;
+          var edgeClearance = 5 * Math.max(sx, sy) + discClearance;
+          var desiredInset = Math.max(
+            4 * line * sine,
+            clearance - Math.max(radiusX, radiusY),
+            edgeClearance - Math.min(radiusX, radiusY),
           );
+          var inset = Math.min(
+            desiredInset,
+            Math.min(widthNormal - radiusX, heightNormal - radiusY) - clearance,
+          );
+          handle.radiusInset = {
+            x: Math.max(edgeClearance - radiusX, inset) / (sine * line),
+            y: Math.max(edgeClearance - radiusY, inset) / (sine * line),
+          };
         }
-        var knobX = handle.radiusInsetX * line;
+        var insetX = handle.radiusInset.x * line;
+        var insetY = handle.radiusInset.y * line;
         targetPoint.x +=
-          (knobX * signX * matrix.a) / xLength +
-          (4 * line * signY * matrix.c) / yLength;
+          (insetX * signX * matrix.a) / xLength +
+          (insetY * signY * matrix.c) / yLength;
         targetPoint.y +=
-          (knobX * signX * matrix.b) / xLength +
-          (4 * line * signY * matrix.d) / yLength;
+          (insetX * signX * matrix.b) / xLength +
+          (insetY * signY * matrix.d) / yLength;
         var overlayBox = borderBoxDimensions(
           window.getComputedStyle(selectionOverlay),
         );
@@ -12431,8 +12454,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           handle.style.display = "none";
           return;
         }
-        handle.style.left = overlayPoint.x - size / 2 + "px";
-        handle.style.top = overlayPoint.y - size / 2 + "px";
+        handle.style.left =
+          overlayPoint.x - selectionOverlay.clientLeft - size / 2 + "px";
+        handle.style.top =
+          overlayPoint.y - selectionOverlay.clientTop - size / 2 + "px";
       });
     syncLineEndpointChrome(el);
 
@@ -12460,7 +12485,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       selectedEl &&
       document.documentElement.contains(selectedEl)
     ) {
-      var threshold = 16 * chromeLineScale();
+      var threshold = 22 * chromeLineScale();
       var nearestDistance = threshold;
       selectionOverlay
         .querySelectorAll("[data-agent-native-radius-handle]")
@@ -12533,6 +12558,18 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var elH = readFinitePx((el as HTMLElement).style.height || elCs.height);
     var elRot = currentRotation(el);
     if (Math.abs(elRot) < 0.01 || elW === null || elH === null) return false;
+    var projected = radiusViewportLinearTransform(el);
+    if (projected) {
+      var xLength = Math.hypot(projected.a, projected.b);
+      var yLength = Math.hypot(projected.c, projected.d);
+      var dot = projected.a * projected.c + projected.b * projected.d;
+      if (xLength && yLength && Math.abs(dot) < 0.0001 * xLength * yLength) {
+        var box = borderBoxDimensions(elCs);
+        elW = box.width * xLength;
+        elH = box.height * yLength;
+        elRot = (Math.atan2(projected.b, projected.a) * 180) / Math.PI;
+      }
+    }
     var rect = (el as HTMLElement).getBoundingClientRect();
     var cx = rect.left + rect.width / 2;
     var cy = rect.top + rect.height / 2;
