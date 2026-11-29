@@ -38,7 +38,10 @@ export function getGoogleBrokerAppRegistrations() {
   const registry = getIdentitySsoAppRegistry();
   return registry.filter(
     (entry) =>
-      Object.hasOwn(googleBrokerDestinations, entry.appId) &&
+      Object.prototype.hasOwnProperty.call(
+        googleBrokerDestinations,
+        entry.appId,
+      ) &&
       entry.federationSecret &&
       !registry.some(
         (other) =>
