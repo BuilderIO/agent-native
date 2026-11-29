@@ -8144,7 +8144,8 @@ export const editorChromeBridgeScript: string = `"use strict";
       function collectLiveSourceElements(root) {
         if (root.nodeType !== 1) return;
         var element = root;
-        if (isTemplateCloneElement(element, templateSiblingsByParent)) return;
+        if (element !== body && repeatTemplateOwning(element, templateSiblingsByParent))
+          return;
         var nodeId = element.getAttribute("data-agent-native-node-id");
         if (nodeId) {
           var matches = liveNodes.get(nodeId);
@@ -8170,7 +8171,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         var matches = liveNodes.get(nodeId);
         if (!matches || matches.length !== 1) return;
         var element = matches[0];
-        if (!isSourceOwned(element) || isTemplateCloneElement(element, templateSiblingsByParent) || element.tagName.toLowerCase() !== entry.tagName) {
+        if (!isSourceOwned(element) || element.tagName.toLowerCase() !== entry.tagName) {
           return;
         }
         element.__anSourceMeta = copySourceMeta(entry.meta);
