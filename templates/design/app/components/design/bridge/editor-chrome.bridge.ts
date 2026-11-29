@@ -18086,23 +18086,61 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
 
   function unwrapLineBlocksIntoBreaks(
     root: Element,
-    authoredBlocks: Element[],
+    authoredElements: Element[],
   ): void {
-    var blocks = Array.prototype.filter.call(
-      root.children,
-      function (el: Element) {
-        return el.tagName === "DIV" && authoredBlocks.indexOf(el) === -1;
-      },
+    var parents = [root].concat(
+      Array.prototype.slice.call(root.querySelectorAll("*")),
     ) as Element[];
-    for (var i = 0; i < blocks.length; i += 1) {
-      var block = blocks[i];
-      var parent = block.parentNode;
-      if (!parent) continue;
-      if (block.previousSibling) {
-        parent.insertBefore(document.createElement("br"), block);
+    for (var p = parents.length - 1; p >= 0; p -= 1) {
+      var parent = parents[p];
+      var children = Array.prototype.slice.call(parent.childNodes) as Node[];
+      var previousWasBlock = false;
+      for (var i = 0; i < children.length; i += 1) {
+        var child = children[i];
+        if (
+          i === 0 &&
+          parent === root &&
+          child.nodeName === "BR" &&
+          authoredElements.indexOf(child as Element) === -1 &&
+          children[1] &&
+          children[1].nodeName === "DIV" &&
+          authoredElements.indexOf(children[1] as Element) === -1
+        ) {
+          parent.removeChild(child);
+          continue;
+        }
+        var block =
+          child.nodeType === 1 &&
+          (child as Element).tagName === "DIV" &&
+          authoredElements.indexOf(child as Element) === -1;
+        if (i > 0 && (block || previousWasBlock)) {
+          parent.insertBefore(document.createElement("br"), child);
+        }
+        if (block) {
+          var el = child as Element;
+          var leaf: Node = el;
+          var authored = false;
+          while (leaf.childNodes.length === 1 && leaf.firstChild) {
+            leaf = leaf.firstChild;
+            if (
+              leaf.nodeType === 1 &&
+              authoredElements.indexOf(leaf as Element) !== -1
+            )
+              authored = true;
+          }
+          if (
+            i < children.length - 1 &&
+            leaf.nodeName === "BR" &&
+            !authored &&
+            el.firstChild
+          ) {
+            el.removeChild(el.firstChild);
+          }
+          while (el.firstChild) parent.insertBefore(el.firstChild, el);
+          parent.removeChild(el);
+        }
+        previousWasBlock = block;
       }
-      while (block.firstChild) parent.insertBefore(block.firstChild, block);
-      parent.removeChild(block);
     }
   }
 
@@ -29955,11 +29993,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var programmaticTextEdit = programmaticFlag;
     var originalText = target.textContent || "";
     var originalHtml = target.innerHTML || "";
-    var authoredBlockChildren = Array.prototype.filter.call(
-      target.children,
-      function (el: Element) {
-        return el.tagName === "DIV";
-      },
+    var authoredElements = Array.prototype.slice.call(
+      target.querySelectorAll("*"),
     ) as Element[];
     var originalMinWidth = target.style.minWidth;
     var originalMinHeight = target.style.minHeight;
@@ -30124,7 +30159,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         return;
       }
       normalizeNestedIdenticalSpans(target);
-      unwrapLineBlocksIntoBreaks(target, authoredBlockChildren);
+      unwrapLineBlocksIntoBreaks(target, authoredElements);
       var next = target.textContent || "";
       var nextHtml = target.innerHTML || "";
       refreshOverlays();
