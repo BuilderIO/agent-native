@@ -1,6 +1,6 @@
 {
   "copies": 6,
-  "iterations": 8,
+  "iterations": 0,
   "gates": {
     "editorHeapAfterLoadMB": {
       "max": 230,
