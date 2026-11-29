@@ -881,11 +881,6 @@ async function runSession() {
     await step("color", async () => {
       const computedColor = (el: Element) => getComputedStyle(el).color;
       const originalColor = await heading.evaluate(computedColor);
-      const readPaint = () => heading.evaluate((el) => {
-        const style = getComputedStyle(el);
-        return { color: style.color, background: style.backgroundColor, fill: style.fill };
-      });
-      const beforePaint = await readPaint();
       const fill = page
         .locator("section")
         .filter({ has: page.getByRole("heading", { name: /^Fill$/i }) })
@@ -903,29 +898,24 @@ async function runSession() {
         await modeSelect.click();
         await page.getByRole("option", { name: "Hex", exact: true }).click();
       }
-      await hex.fill(iteration % 2 ? "2563EB" : "DC2626");
+      const [hexValue, expectedColor] =
+        iteration % 2
+          ? ["2563EB", "rgb(37, 99, 235)"]
+          : ["DC2626", "rgb(220, 38, 38)"];
+      await hex.fill(hexValue);
       await hex.press("Enter");
-      const applied = (await hex.inputValue())
-        .toUpperCase()
-        .includes(iteration % 2 ? "2563EB" : "DC2626");
       await page.keyboard.press("Escape");
       await page.waitForTimeout(1500);
-      const editedPaint = await readPaint();
+      const applied = (await heading.evaluate(computedColor)) === expectedColor;
       // Choosing Hex rewrites an OKLCH color as a history step of its own, so
       // undo until the heading is back to the color it started with.
       for (let undo = 0; undo < 3; undo += 1) {
         await page.keyboard.press("ControlOrMeta+z");
         await page.waitForTimeout(1500);
-        if ((await heading.evaluate(computedColor)) === originalColor) break;
+        if ((await heading.evaluate(computedColor)) === originalColor)
+          return applied;
       }
-      console.log("Color round trip", JSON.stringify({
-        requested: iteration % 2 ? "2563EB" : "DC2626",
-        pickerAcceptedValue: applied,
-        beforePaint,
-        editedPaint,
-        restoredPaint: await readPaint(),
-      }));
-      return applied;
+      return false;
     });
     await page.keyboard.press("Escape");
     await page.keyboard.press("Escape");
