@@ -39,7 +39,7 @@ function sourceArgs() {
 beforeEach(() => vi.clearAllMocks());
 
 it.each([
-  { sourceRevision: undefined, sourceReadError: "Disconnected" },
+  { sourceReadError: "Disconnected" },
   { sourceRevision: { ...revision, designId: "other" } },
   { sourceRevision: { ...revision, connectionId: "other" } },
   { sourceRevision: { ...revision, path: "other.css" } },
@@ -47,7 +47,14 @@ it.each([
   "requires a verified opening revision for the requested target (%j)",
   (snapshot) => {
     const args = sourceArgs();
-    runApplyToSource({ ...args, snapshot: { ...args.snapshot, ...snapshot } });
+    runApplyToSource({
+      ...args,
+      snapshot: {
+        url: args.snapshot.url,
+        html: args.snapshot.html,
+        ...snapshot,
+      },
+    });
     expect(toast.error).toHaveBeenCalledOnce();
     expect(args.requestLocalhostWrite).not.toHaveBeenCalled();
     expect(callAction).not.toHaveBeenCalled();
@@ -66,7 +73,9 @@ it.each([{ written: false }, { versionHash: "" }, { relPath: "other.css" }])(
       ...overrides,
     });
     runApplyToSource(args);
-    args.requestLocalhostWrite.mock.calls[0][0].onGranted({
+    const consent = args.requestLocalhostWrite.mock.lastCall?.[0];
+    if (!consent) throw new Error("Expected write consent to be requested");
+    consent.onGranted({
       grantId: "grant",
       rootPath: "/project",
       grantedUntil: "2099-01-01T00:00:00.000Z",

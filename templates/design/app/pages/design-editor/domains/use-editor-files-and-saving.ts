@@ -1769,9 +1769,8 @@ export function useEditorFilesAndSaving({
       versionHash: string,
     ) => {
       setLiveScreenSnapshotsById((current) => {
-        const snapshot = current[screenId];
-        if (!(screenId in current) || snapshot.sourceRevision !== previous)
-          return current;
+        const snapshot = screenId in current ? current[screenId] : undefined;
+        if (snapshot?.sourceRevision !== previous) return current;
         return {
           ...current,
           [screenId]: {
