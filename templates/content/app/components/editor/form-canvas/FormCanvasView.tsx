@@ -111,7 +111,6 @@ interface FormCanvasViewProps {
   makingPage?: boolean;
 }
 
-/** One fill session per form page: switching view or page starts with no answers. */
 export function canvasFormSessionKey(form: ContentFormPage) {
   return JSON.stringify([form.databaseId, form.viewId, form.pageDocumentId]);
 }
@@ -194,7 +193,6 @@ export function FormCanvasView(props: FormCanvasViewProps) {
   );
 }
 
-/** The form's questions by the block that asks each, as the engine resolved them. */
 export function fillQuestionsByBlock(
   fill: ContentFormPageFill | null,
 ): ReadonlyMap<string, FormCanvasFillQuestion> | null {
@@ -218,7 +216,6 @@ export function collectCanvasAnswers(
   title: string | undefined;
   propertyValues: Record<string, DocumentPropertyValue>;
 } {
-  // The engine asks a column once, at its first question.
   const asked = new Map<string, boolean>();
   for (const question of questions) {
     if (!asked.has(question.key)) asked.set(question.key, question.required);

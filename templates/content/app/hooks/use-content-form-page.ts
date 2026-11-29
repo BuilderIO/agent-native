@@ -22,7 +22,6 @@ export type ContentFormPageParams =
   | { documentId: string }
   | { databaseId: string; viewId: string };
 
-/** Whether a read is of the form these params name, so it may stand in while they load. */
 export function isReadOfContentFormPage(
   read: ContentFormPageRead | undefined,
   params: ContentFormPageParams | undefined,

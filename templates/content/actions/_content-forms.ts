@@ -244,7 +244,6 @@ export interface ConfigureContentFormInput extends ContentFormIdentity {
   acceptingAnswers?: boolean | undefined;
   thankYouMessage?: string | undefined;
   canvasDocumentId?: string | null | undefined;
-  /** Attach canvasDocumentId only while the form has no live page; otherwise keep that one. */
   keepLivePage?: boolean | undefined;
   rotateLink?: boolean | undefined;
 }

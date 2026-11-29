@@ -372,7 +372,6 @@ function mintQuestionBlockId() {
   return `${FORM_QUESTION_BLOCK_TYPE}-${nanoid(8).toLowerCase()}`;
 }
 
-/** A retried creation must send create-document the same body, block IDs included. */
 function seedQuestionBlockId(pageDocumentId: string, index: number) {
   return `${FORM_QUESTION_BLOCK_TYPE}-${createHash("sha256")
     .update(`${pageDocumentId}\0${index}`)
@@ -401,7 +400,6 @@ async function attachedFormPage(
     : null;
 }
 
-/** Trashes a page this caller made for the form that another caller's page beat to it. */
 async function discardUnattachedPage(
   database: ContentDatabaseRow,
   form: ContentFormIdentity,
@@ -437,8 +435,6 @@ export async function createContentFormPage(
 ): Promise<{ documentId: string; created: boolean; form: ContentFormPage }> {
   const { database, view } = await loadEditableContentForm(input);
   const form = { databaseId: database.id, viewId: view.id };
-  // Serializes this process's callers; attaching below keeps a page another
-  // process attached first, so a caller that loses there trashes its own.
   return withPositionLock(
     `contentFormPage:${database.id}:${view.id}`,
     async () => {
@@ -501,8 +497,6 @@ export async function createContentFormPage(
           ctx,
         );
       } catch (error) {
-        // A refusal is final, so the page would stay behind unattached. Any
-        // other failure leaves it for a retry with the same key to attach.
         if (error instanceof ActionContractError) {
           await discardUnattachedPage(database, form, created.id, ctx);
         }
@@ -560,11 +554,6 @@ async function requireFormPage(
   return page;
 }
 
-/**
- * The blocks on the form's page that ask for this column, first one first.
- * The editor puts a new question on the page before its save reaches SQL, so
- * a miss asks an open editor to save before it refuses.
- */
 async function requireQuestionOnPage(
   database: ContentDatabaseRow,
   form: ContentFormIdentity,
@@ -586,7 +575,7 @@ async function requireQuestionOnPage(
       blocks = asking(page.content);
     }
   }
-  const [first] = blocks;
+  const first = firstRow(blocks);
   if (!first) {
     questionError(
       "question_not_on_page",
@@ -602,7 +591,6 @@ function editContext(ctx: ActionRunContext | undefined): ActionRunContext {
   return { ...ctx, caller: "tool", ...(userEmail ? { userEmail } : {}) };
 }
 
-/** edit-document keys are at most 200 characters and name one logical edit. */
 function pageEditKey(parts: readonly unknown[]) {
   return `form-page-edit:${createHash("sha256")
     .update(JSON.stringify(parts))
@@ -664,8 +652,6 @@ async function editFormPage(
     if (outcome === "applied" || outcome === "displaced-preserved") {
       return { pageDocumentId: page.id };
     }
-    // Nothing landed, so plan again from the page as it is now: the change
-    // may already be there, or apply cleanly to the newer body.
     if (last) {
       questionError(
         "form_page_not_changed",
@@ -879,8 +865,6 @@ export async function addContentFormQuestion(
       existingColumn = contentFormPageColumn(definition);
     }
   }
-  // Everything the page needs is checked before the column is made, so a
-  // refused placement leaves no column behind.
   if (placeOnPage) {
     const page = await requireFormPage(database, form);
     const blocks = formPageQuestionBlocks(page.content);
@@ -990,7 +974,6 @@ export async function addContentFormQuestion(
   }
 }
 
-/** Empty only when every part of the stored value is empty, so an old range end counts as an answer. */
 function storedValueHoldsNothing(value: unknown) {
   if (value === null || value === undefined || value === "") return true;
   if (Array.isArray(value)) return value.length === 0;
@@ -1095,8 +1078,6 @@ async function assertRetypeAllowed(
       { viewIds: views.map((view) => view.id) },
     );
   }
-  // A value write takes its row's membership lock, so none lands between this
-  // check and the new type.
   const memberships = await tx
     .select({ id: schema.contentDatabaseItems.id })
     .from(schema.contentDatabaseItems)
@@ -1114,7 +1095,6 @@ function optionListKey(options: readonly DocumentPropertyOption[] = []) {
   return JSON.stringify(options.map((option) => [option.id, option.name]));
 }
 
-/** Renames, retypes and edits the choices of a question's column in one commit, or changes nothing. */
 async function changeQuestionColumn(
   database: ContentDatabaseRow,
   propertyId: string,

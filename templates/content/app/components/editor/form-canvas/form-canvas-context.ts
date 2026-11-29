@@ -12,7 +12,6 @@ export interface FormCanvasColumn extends ContentFormPageColumn {
   status: FormCanvasColumnStatus;
 }
 
-/** A new question's column, made only once the editor takes its block. */
 export interface PreparedFormQuestion {
   propertyId: string;
   commit: () => void;
@@ -43,7 +42,6 @@ export interface FormCanvasFillQuestion {
 export interface FormCanvasFillValue {
   mode: "fill";
   columns: ReadonlyMap<string, FormCanvasColumn>;
-  /** The engine's questions by the block that asks each; other blocks ask nothing. */
   questions: ReadonlyMap<string, FormCanvasFillQuestion>;
   answers: Readonly<Record<string, DocumentPropertyValue>>;
   errors: Readonly<Record<string, string>>;

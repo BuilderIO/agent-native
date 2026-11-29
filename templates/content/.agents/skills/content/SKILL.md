@@ -169,10 +169,13 @@ is its column's name.
   the collection a new column named after the wording, and `propertyId` alone
   asks about a column it already has (`name` is the record's title). `after`
   puts it after a question already on the page.
-- Change one with `update-content-form-question`: `wording` renames its column
-  and nothing else; `required`, `help` and `placeholder` change the question;
-  `addChoices` and `removeChoices` edit its choices; `kind` changes the
-  column's type only while no record holds an answer in it.
+- Change one with `update-content-form-question`, for a column the page asks:
+  `wording` renames its column and nothing else; `required`, `help` and
+  `placeholder` change the question; `addChoices` and `removeChoices` edit its
+  choices (one a record or a saved view's filter uses stays); `kind` changes
+  the column's type only while no record holds an answer in it and no saved
+  view filters, sorts or groups by it. Pass one `idempotencyKey` per change to
+  retry it safely.
 - Write the rest of the page with `edit-document`. Removing a question's block
   keeps its column and every answer; never delete a column to drop a question.
 - `get-content-form-page` names the form behind a page and the columns a

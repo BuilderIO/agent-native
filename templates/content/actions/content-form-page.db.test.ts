@@ -930,11 +930,11 @@ async function setViewConfig(
   ids: Seeded,
   change: (view: Record<string, unknown>) => Record<string, unknown>,
 ) {
-  const [row] = await getDb()
+  const rows = await getDb()
     .select({ viewConfigJson: schema.contentDatabases.viewConfigJson })
     .from(schema.contentDatabases)
     .where(eq(schema.contentDatabases.id, ids.databaseId));
-  const config = JSON.parse(row?.viewConfigJson ?? "{}");
+  const config = JSON.parse(rows.at(0)?.viewConfigJson ?? "{}");
   config.views = config.views.map((view: Record<string, unknown>) =>
     view.id === "grid" ? change(view) : view,
   );
@@ -980,8 +980,8 @@ describe("making a form's page at the same time", () => {
         ),
       ),
     );
-    expect(second?.documentId).toBe(first?.documentId);
-    expect(await liveChildren(ids)).toEqual([first?.documentId]);
+    expect(second.documentId).toBe(first.documentId);
+    expect(await liveChildren(ids)).toEqual([first.documentId]);
   });
 
   it("keeps a page another caller attached first and trashes its own", async () => {
@@ -1037,11 +1037,11 @@ describe("making a form's page at the same time", () => {
   it("trashes the page it made when the view stopped being a Form view", async () => {
     const ids = await seedStudy();
     hooks.beforeAttach = async () => {
-      const [row] = await getDb()
+      const rows = await getDb()
         .select({ viewConfigJson: schema.contentDatabases.viewConfigJson })
         .from(schema.contentDatabases)
         .where(eq(schema.contentDatabases.id, ids.databaseId));
-      const config = JSON.parse(row?.viewConfigJson ?? "{}");
+      const config = JSON.parse(rows.at(0)?.viewConfigJson ?? "{}");
       config.views = config.views.filter(
         (view: { id: string }) => view.id !== ids.viewId,
       );
@@ -1292,8 +1292,6 @@ describe("a question's settings saved next to someone else's edit", () => {
   it("keeps the help a collaborator wrote while required was being saved", async () => {
     const ids = await seedStudy();
     const made = await makePage(ids);
-    // The action reads the page once to find the question, then again to
-    // save; the collaborator's edit lands between the two.
     hooks.formRowReads = [
       null,
       async () => {

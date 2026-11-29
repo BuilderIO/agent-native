@@ -186,8 +186,6 @@ function FillQuestion({
   const t = useT();
   const form = useFormCanvas();
   const fill = form?.mode === "fill" ? form : null;
-  // Only the block the engine asks a column at answers; a second copy of a
-  // question, or one whose column is gone, shows nothing.
   const asked = fill?.questions.get(blockId);
   const column = asked ? fill?.columns.get(asked.key) : undefined;
   if (!fill || !asked || !column) return null;
@@ -289,11 +287,6 @@ export function FormQuestionRead({
   );
 }
 
-/**
- * What a wording field saves when it loses focus: nothing unless this person
- * typed, and nothing when the question started asking another column since
- * they began, which is a conflict.
- */
 export function wordingDraftCommit(
   draftFor: string | null,
   bindingKey: string,
@@ -329,7 +322,6 @@ function WordingInput({
   onEnter?: (input: HTMLTextAreaElement) => void;
 }) {
   const [text, setText] = useState(value);
-  // The binding the person's typing started under; null while they haven't typed.
   const draftFor = useRef<string | null>(null);
   const ref = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
@@ -818,7 +810,6 @@ function EditableQuestion({
     column && !isUntitledQuestionName(column.name, untitled) ? column.name : "";
   const inputId = `form-question-${blockId}`;
   const choiceColumn = !!column && isChoiceFormQuestionKind(column.type);
-  // The form asks a column at its first question only, so a later copy says so.
   const askedTwice =
     asked.has(data.propertyId) &&
     askedFirstBy !== null &&

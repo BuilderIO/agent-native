@@ -1125,7 +1125,7 @@ export const parityMatrix: ParityRow[] = [
     followUpPR: null,
     coverageRefs: [
       "actions/content-form-page.db.test.ts",
-      "app/components/editor/form-canvas/FormCanvasView.test.ts",
+      "app/components/editor/form-canvas/FormCanvasView.test.tsx",
     ],
   },
   {

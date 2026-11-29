@@ -53,7 +53,6 @@ export interface ResolvedContentFormQuestion {
   placeholder: string | null;
   definition: PropertyDefinitionRow | null;
   answerType: ContentFormAnswerType | null;
-  /** The page block that asks it, when the form has a page. */
   blockId?: string;
 }
 

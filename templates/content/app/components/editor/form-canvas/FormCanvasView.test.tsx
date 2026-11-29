@@ -53,7 +53,6 @@ vi.mock("@/hooks/use-content-form-page", async (importOriginal) => ({
   useContentFormPage: () => mocks.read.current,
   useCreateContentFormPage: () => ({ mutateAsync: vi.fn(), isPending: false }),
 }));
-// The page's own editor: one answer box for each block the form asks at.
 vi.mock("../VisualEditor", async () => {
   await mocks.editorLoaded;
   const { FormCanvasContext } = await import("./form-canvas-context");
@@ -179,7 +178,7 @@ describe("the Form view of a form's page", () => {
     await act(async () => {
       mocks.loadEditor();
       await mocks.editorLoaded;
-      await new Promise((resolve) => setTimeout(resolve, 0));
+      await vi.dynamicImportSettled();
     });
     expect(container.querySelector("#answer-email")).not.toBeNull();
     expect(submitButton()?.disabled).toBe(false);
@@ -192,7 +191,6 @@ describe("the Form view of a form's page", () => {
     await show("a");
     type(container.querySelector("#answer-email"), "a@example.com");
 
-    // While B loads, the query can still hold A's read.
     await show("b");
     expect(container.querySelector("#answer-email")).toBeNull();
     expect(submitButton()).toBeUndefined();

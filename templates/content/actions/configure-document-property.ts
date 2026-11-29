@@ -408,8 +408,6 @@ export default defineAction({
         const lockedOptions = parsePropertyOptions(
           lockedDefinition.optionsJson,
         );
-        // A caller holding an old read would otherwise put back the type or
-        // options it read, and a type change deletes every value in the column.
         if (
           (args.expectedType !== undefined &&
             lockedDefinition.type !== args.expectedType) ||

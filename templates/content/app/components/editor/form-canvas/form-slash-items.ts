@@ -63,7 +63,6 @@ export function formPageAskedPropertyIds(
   return asked;
 }
 
-/** The first question block asking for each column, which is the one a form asks. */
 export function formPageFirstQuestionBlocks(doc: DocLike): Map<string, string> {
   const first = new Map<string, string>();
   doc.descendants((node) => {
