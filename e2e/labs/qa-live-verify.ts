@@ -692,6 +692,7 @@ async function main() {
         email: qaSlotEmail,
         signIn: signInWithQaEmailLink,
         record: timed,
+        screenshot: shot,
       });
     }
     if (!readOnlyMode && !target.sharedObject) {

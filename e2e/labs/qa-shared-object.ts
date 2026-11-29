@@ -7,6 +7,7 @@ type Options = {
   email: (slot: string) => string;
   signIn: (page: Page, slot: string) => Promise<void>;
   record: (label: string, fn: () => Promise<void>) => Promise<void>;
+  screenshot: (page: Page, name: string) => Promise<void>;
 };
 
 type Fixture = {
@@ -109,7 +110,7 @@ export async function runSharedObject(browser: Browser, opts: Options) {
       try {
         await opts.record(`shared object: ${scenario}`, async () => {
           const title = `qa-tmp-shared-${crypto.randomUUID()}`;
-          const draft = `${title}-unsaved`;
+          const draft = `${title}-draft`;
           const body = `qa-body-${crypto.randomUUID()}`;
           let id: string | undefined;
           let trashed = false;
@@ -165,10 +166,12 @@ export async function runSharedObject(browser: Browser, opts: Options) {
             await aContext.route(
               `**/_agent-native/actions/${update}`,
               async (route) => {
-                if (held || route.request().method() !== "POST")
+                if (route.request().method() !== "POST")
                   return route.continue();
-                held = route;
-                release?.();
+                if (!held) {
+                  held = route;
+                  release?.();
+                }
                 await gate;
                 await route.continue();
               },
@@ -220,10 +223,15 @@ export async function runSharedObject(browser: Browser, opts: Options) {
             const denied = await response;
             if (![403, 404, 409].includes(denied.status()))
               throw new Error(`Held save returned HTTP ${denied.status()}`);
+            await opts.screenshot(a, `shared-${scenario}-save-response`);
             await a
-              .getByText(
-                /could(?: not|n.t) save|changes could not be saved|unsaved/i,
+              .locator(
+                '[role="alert"], [data-sonner-toast], .meeting-save-status',
               )
+              .filter({
+                hasText:
+                  /could(?: not|n.t) save|changes could not be saved|unsaved/i,
+              })
               .first()
               .waitFor({ state: "visible", timeout: 30_000 });
             if ((await field.inputValue()) !== draft)
