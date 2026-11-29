@@ -3,15 +3,7 @@
 // runtime-budget.json. Exit 0 within budget, 1 over budget, 2 when a step did
 // not take effect.
 import { execFileSync } from "node:child_process";
-import {
-  appendFileSync,
-  closeSync,
-  existsSync,
-  openSync,
-  readFileSync,
-  writeFileSync,
-  writeSync,
-} from "node:fs";
+import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
@@ -319,26 +311,11 @@ async function checkpointRoute(phase: string) {
     timeOrigin: performance.timeOrigin,
     path: location.pathname,
     screens: document.querySelectorAll("[data-screen-card]").length,
-    previews: document.querySelectorAll(
-      "iframe[data-design-preview-iframe], iframe[data-screen-static-preview]",
-    ).length,
+    previews: document.querySelectorAll("iframe[data-design-preview-iframe], iframe[data-screen-static-preview]").length,
   }));
-  if (surface.timeOrigin !== originalWindow)
-    throw new Error("Navigation replaced the JavaScript context");
+  if (surface.timeOrigin !== originalWindow) throw new Error("Navigation replaced the JavaScript context");
   const memory = await readRendererMemory();
-  if (values.out)
-    appendFileSync(
-      values.out + ".checkpoint.jsonl",
-      JSON.stringify({
-        phase,
-        screens: surface.screens,
-        previews: surface.previews,
-        editorHeapMB: memory.editorHeapMB,
-        totalHeapMB: memory.totalHeapMB,
-        editorDocuments: memory.editorDocuments,
-        totalDocuments: memory.totalDocuments,
-      }) + "\n",
-    );
+  if (values.out) appendFileSync(values.out + ".route.ndjson", JSON.stringify({phase, screens:surface.screens, previews:surface.previews, ...memory}) + "\n");
 }
 await checkpointRoute("initial-dashboard");
 const loadStartedAt = Date.now();
@@ -802,8 +779,6 @@ let zoomCycleRemounts = 0;
 
 async function runSession() {
   for (let iteration = 0; iteration < budgets.iterations; iteration += 1) {
-    if (iteration === 2)
-      await cdp.send("HeapProfiler.startSampling", { samplingInterval: 32768 });
     console.log(`iteration ${iteration + 1}/${budgets.iterations}`);
     await focusScreen("Dashboard 2");
     const heading = editorFrame("dashboard-2.html")
@@ -1016,11 +991,7 @@ async function runSession() {
     await page.keyboard.press("Escape");
     await step("finalZoom", () => zoomTo(8));
     heapSeries.push(await readRendererMemory());
-    if (values.out)
-      appendFileSync(
-        values.out + ".rounds.ndjson",
-        JSON.stringify({ round: iteration + 1, ...heapSeries.at(-1) }) + "\n",
-      );
+    if (values.out) appendFileSync(values.out + ".rounds.ndjson", JSON.stringify({round: iteration + 1, ...heapSeries.at(-1)}) + "\n");
   }
 }
 
@@ -1088,70 +1059,37 @@ for (const [name, worst] of Object.entries(worstFrameByStep)) {
 }
 await checkpointRoute("edited-board");
 await page.locator("[data-design-app-menu-trigger]").click();
-await page.getByRole("menuitem", { name: "Back to dashboard" }).click();
-await boardLink.waitFor({ timeout: 30_000 });
-await page
-  .locator("[data-multi-screen-canvas-surface]")
-  .waitFor({ state: "detached" });
+await page.getByRole("menuitem", {name: "Back to dashboard"}).click();
+await boardLink.waitFor({timeout: 30_000});
+await page.locator("[data-multi-screen-canvas-surface]").waitFor({state: "detached"});
 await checkpointRoute("dashboard-after-unmount");
 await page.waitForTimeout(60_000);
 await checkpointRoute("dashboard-one-minute");
 await page.waitForTimeout(300_000);
 await checkpointRoute("dashboard-six-minutes");
-if (values.out) {
-  const out = values.out;
-  const mark = (phase: string, details: Record<string, number> = {}) =>
-    appendFileSync(
-      out + ".checkpoint.jsonl",
-      JSON.stringify({ phase, ...details }) + "\n",
-    );
-  mark("workload-finished", {
-    rounds: heapSeries.length - 1,
-    failures: failedSteps.length,
-  });
-  writeFileSync(out + ".ready", "1");
-  while (!existsSync(out + ".release"))
-    await new Promise((resolve) => setTimeout(resolve, 500));
-  mark("stop-sampling");
-  const { profile } = await cdp.send("HeapProfiler.stopSampling");
-  writeFileSync(out + ".heapprofile", JSON.stringify(profile));
-  const scripts: Record<string, string> = {};
-  const frames = [profile.head];
-  while (frames.length) {
-    const node = frames.pop()!,
-      { scriptId, url } = node.callFrame;
-    if (/\/assets\/[^/?]+\.js$/.test(url))
-      scripts[scriptId] = url.split("/").pop()!;
-    frames.push(...node.children);
-  }
-  writeFileSync(out + ".scripts", JSON.stringify(scripts));
-  mark("sampling-finished", { mappedScripts: Object.keys(scripts).length });
-  const fd = openSync(out + ".snapshot-temp", "w");
-  let chunks = 0,
-    bytes = 0;
-  const receive = ({ chunk }: { chunk: string }) => {
-    bytes += writeSync(fd, chunk);
-    chunks++;
-    if (chunks % 128 === 1) mark("snapshot-stream", { chunks, bytes });
-  };
-  cdp.on("HeapProfiler.addHeapSnapshotChunk", receive);
-  try {
-    mark("snapshot-start");
-    await cdp.send("HeapProfiler.takeHeapSnapshot");
-    mark("snapshot-finished", { chunks, bytes });
-  } finally {
-    cdp.off("HeapProfiler.addHeapSnapshotChunk", receive);
-    closeSync(fd);
+for (let cycle = 0; cycle < 4; cycle++) {
+  const started = performance.now();
+  await boardLink.click();
+  await page.getByRole("button", {name: "Move", exact: true}).waitFor({ timeout: 120_000 });
+  await page.locator("[data-screen-card]").first().waitFor();
+  const visibleMs = performance.now() - started;
+  await page.locator("iframe[data-screen-static-preview], iframe[data-design-preview-iframe]").first().waitFor({state:"attached"});
+  const firstFrameMs = performance.now() - started;
+  await page.waitForTimeout(8000);
+  await checkpointRoute("reopened-board-" + cycle);
+  const focusStarted = performance.now();
+  await focusScreen("Dashboard 2");
+  const heading = editorFrame("dashboard-2.html").locator("main header h1").first();
+  await settledBox(heading);
+  const focusMs = performance.now() - focusStarted;
+  if (values.out) appendFileSync(values.out + ".route.ndjson", JSON.stringify({phase:"reopen-latency", cycle, visibleMs, firstFrameMs, focusMs}) + "\n");
+  if (cycle < 3) {
+    await page.locator("[data-design-app-menu-trigger]").click();
+    await page.getByRole("menuitem",{name:"Back to dashboard"}).click();
+    await boardLink.waitFor({timeout:30_000});
+    await page.locator("[data-multi-screen-canvas-surface]").waitFor({state:"detached"});
   }
 }
-
-await boardLink.click();
-await page
-  .getByRole("button", { name: "Move", exact: true })
-  .waitFor({ timeout: 120_000 });
-await page.locator("[data-screen-card]").first().waitFor();
-await page.waitForTimeout(8000);
-await checkpointRoute("reopened-board");
 await browser.close();
 await deleteSeededDesign();
 console.log(

@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   e2e:
-    name: ${{ matrix.shard == 'runtime-budget' && format('Non-string heap {0} rounds', matrix.rounds) || github.event_name == 'pull_request' && 'Design PR E2E' || format('Shard {0}/16', matrix.shard) }}
+    name: ${{ matrix.shard == 'runtime-budget' && format('Eight rounds and reopen - {0}', matrix.arm) || github.event_name == 'pull_request' && 'Design PR E2E' || format('Shard {0}/16', matrix.shard) }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -23,7 +23,7 @@ jobs:
       fail-fast: false
       matrix:
         shard: [runtime-budget]
-        rounds: [8]
+        arm: [control, release]
     services:
       postgres:
         image: ghcr.io/builderio/agent-native-ci-postgres-fallback:17-alpine
@@ -42,6 +42,13 @@ jobs:
           --health-retries 5
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+        with:
+          fetch-depth: 2
+
+      - name: Restore the unmodified product for the control
+        if: matrix.arm == 'control'
+        run: git restore --source=HEAD^ -- templates/design/shared/code-layer.ts templates/design/app/pages/design-editor/domains/use-editor-source-and-sync.ts
 
       # Deleted in parallel because these are independent inode-heavy trees and
       # doing them serially cost ~110s per shard. `docker system prune` is not
@@ -138,10 +145,10 @@ jobs:
         timeout-minutes: 20
         run: pnpm build
 
-      - name: Run and checkpoint the editing workload
+      - name: Measure the runtime budget
         if: matrix.shard == 'runtime-budget'
         working-directory: templates/design
-        timeout-minutes: 50
+        timeout-minutes: 150
         env:
           DATABASE_URL: postgres://postgres@127.0.0.1:5432/design_e2e
           AUTH_DISABLED: "1"
@@ -163,109 +170,18 @@ jobs:
             tail -50 "$RUNNER_TEMP/design-server.log"
             exit 1
           fi
-          node --input-type=module -e "import fs from 'node:fs'; const p='scripts/runtime-budget.json'; const b=JSON.parse(fs.readFileSync(p)); b.iterations=Number(process.argv[1]); fs.writeFileSync(p,JSON.stringify(b))" "${{ matrix.rounds }}"
-          checkpoint="$RUNNER_TEMP/runtime-budget/result.json"
-          nohup bash -c 'pnpm perf:runtime-budget --base-url "$1" --out "$2" --summary "$3"; echo "$?" > "$2.exit"' -- "$APP_URL" "$checkpoint" "$GITHUB_STEP_SUMMARY" > "$RUNNER_TEMP/editor-workload.log" 2>&1 &
-          while ! test -s "$checkpoint.ready"; do
-            if test -s "$checkpoint.exit"; then echo "Runner exited before capture"; exit 1; fi
-            sleep 4
-          done
-
-      - name: Capture dashboard heap after six idle minutes
-        timeout-minutes: 20
-        run: |
-          checkpoint="$RUNNER_TEMP/runtime-budget/result.json"
-          touch "$checkpoint.release"
-          while ! test -s "$checkpoint.exit"; do
-            available=$(awk '/MemAvailable:/ {print $2}' /proc/meminfo)
-            bytes=$(stat -c %s "$checkpoint.snapshot-temp" 2>/dev/null || echo 0)
-            printf '{"availableKiB":%s,"snapshotBytes":%s}\n' "$available" "$bytes" >> "$RUNNER_TEMP/runtime-budget/capture-pressure.jsonl"
-            sleep 15
-          done
-          if ! grep -q '"phase":"snapshot-finished"' "$checkpoint.checkpoint.jsonl"; then exit 1; fi
-
-      - name: Summarize non-string ownership
-        if: ${{ success() }}
-        working-directory: templates/design
-        run: |
-          python -m pip install --disable-pip-version-check --target "$RUNNER_TEMP/heap-tools" ijson==3.6.0
-          PYTHONPATH="$RUNNER_TEMP/heap-tools" python - "$RUNNER_TEMP/runtime-budget/result.json.snapshot-temp" "$RUNNER_TEMP/graph.json" <<'PYTHON'
-          import array, json, sys
-          import ijson
-
-          source, output = sys.argv[1:]
-          with open(source, "rb") as reader:
-              metadata = next(ijson.items(reader, "snapshot"))
-          labels = []
-          with open(source, "rb") as reader, open(output + ".nodes", "wb") as nodes, open(output + ".edges", "wb") as edges, open(output + ".locations", "wb") as locations:
-              files = {"nodes": nodes, "edges": edges, "locations": locations}
-              table = None
-              chunk = array.array("I")
-              assert chunk.itemsize == 4 and sys.byteorder == "little"
-              for prefix, event, value in ijson.parse(reader):
-                  if prefix in files and event == "start_array":
-                      table = files[prefix]
-                  elif table is not None and event == "number":
-                      chunk.append(value & 0xffffffff)
-                      if len(chunk) >= 1048576:
-                          chunk.tofile(table)
-                          del chunk[:]
-                  elif table is not None and event == "end_array":
-                      chunk.tofile(table)
-                      del chunk[:]
-                      table = None
-                  elif prefix == "strings.item" and event == "string":
-                      labels.append(value if len(value) <= 80 else ("part of key" if "part of key" in value else "[other]"))
-          with open(output, "w") as writer:
-              json.dump({"snapshot": metadata, "strings": labels}, writer)
-          PYTHON
-          node --max-old-space-size=8192 scripts/summarize-object-owners.ts "$RUNNER_TEMP/graph.json" "$RUNNER_TEMP/runtime-budget/result.json.scripts" > "$RUNNER_TEMP/runtime-budget/owner-intermediate.json"
-          node scripts/decorate-object-owners.ts "$RUNNER_TEMP/runtime-budget/owner-intermediate.json" "$RUNNER_TEMP/runtime-budget/owner-location-map.json" > "$RUNNER_TEMP/runtime-budget/object-owners.json"
-
-      - name: Summarize post-unmount allocation sites
-        if: ${{ !cancelled() }}
-        working-directory: templates/design
-        run: |
-          node scripts/map-heap-sample.ts "$RUNNER_TEMP/runtime-budget/result.json.heapprofile" > "$RUNNER_TEMP/mapped-sites.json"
-          python - "$RUNNER_TEMP/mapped-sites.json" "$RUNNER_TEMP/runtime-budget/allocation-summary.json" <<'PYTHON'
-          import json, pathlib, re, sys
-          source = json.loads(pathlib.Path(sys.argv[1]).read_text())
-          def clean_frame(frame):
-              match = re.match(r"^(?:.*[/\\])?([A-Za-z0-9_.-]+\.[cm]?[tj]sx?):(\d+)(?::[-0-9]+)?(?: |$)", frame)
-              return match.group(1) + ":" + match.group(2) if match else "[runtime]"
-          stacks = [{"sites": [clean_frame(frame) for frame in stack.split(" <- ")], "sampledBytes": size} for stack, size in source["topStacks"]]
-          pathlib.Path(sys.argv[2]).write_text(json.dumps({"sampledBytes":source["sampledBytes"], "topStacks":stacks}, indent=2))
-          PYTHON
-
-      - name: Record fixture completion and numeric measurements
-        if: ${{ !cancelled() }}
-        run: |
-          python - "$RUNNER_TEMP/runtime-budget" <<'PYTHON'
-          import json, pathlib, sys
-          directory = pathlib.Path(sys.argv[1])
-          run = json.loads((directory / "result.json").read_text())
-          report = {
-              "completedRounds": len(run["heapSeries"]) - 1,
-              "failedSteps": len(run["failedSteps"]),
-              "browserVersion": run["browser"]["version"],
-              "postGc": [{key: row[key] for key in ("editorHeapMB", "totalHeapMB", "editorDocuments", "totalDocuments")} for row in run["heapSeries"]]
-          }
-          (directory / "session-summary.json").write_text(json.dumps(report, indent=2))
-          PYTHON
+          pnpm perf:runtime-budget --base-url "$APP_URL" \
+            --out "$RUNNER_TEMP/runtime-budget/result.json" \
+            --summary "$GITHUB_STEP_SUMMARY"
 
       - name: Upload runtime budget measurements
         if: ${{ !cancelled() && matrix.shard == 'runtime-budget' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: design-unmounted-object-owners-${{ matrix.rounds }}
+          name: design-cache-exit-${{ matrix.arm }}
           path: |
-            ${{ runner.temp }}/runtime-budget/object-owners.json
-            ${{ runner.temp }}/runtime-budget/owner-intermediate.json
-            ${{ runner.temp }}/runtime-budget/owner-location-map.json
-            ${{ runner.temp }}/runtime-budget/session-summary.json
-            ${{ runner.temp }}/runtime-budget/allocation-summary.json
-            ${{ runner.temp }}/runtime-budget/result.json.checkpoint.jsonl
-            ${{ runner.temp }}/runtime-budget/capture-pressure.jsonl
+            ${{ runner.temp }}/runtime-budget/result.json.route.ndjson
+            ${{ runner.temp }}/runtime-budget/result.json
           retention-days: 7
           if-no-files-found: warn
 
