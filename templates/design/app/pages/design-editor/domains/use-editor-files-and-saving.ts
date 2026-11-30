@@ -215,7 +215,7 @@ export function useEditorFilesAndSaving({
     markPendingLocalFileContent,
     clearPendingLocalFileContent,
     rollbackPendingLocalFileContent,
-    updateFileMutation,
+    updateFileMutation: { mutateAsync: updateFile },
     updateDesignMutation,
     applyTweaksAsync,
     duplicateDesignMutation,
@@ -225,6 +225,7 @@ export function useEditorFilesAndSaving({
   } = editorGenerationAndAccess;
 
   const designSaveActorScope = session?.userId ?? "anonymous";
+  const expectedActorEmail = session?.email ?? null;
   const navigate = useNavigate();
   const postAuthIntent = useMemo<PostAuthDesignIntent | null>(() => {
     const value = searchParams.get("intent");
@@ -448,6 +449,7 @@ export function useEditorFilesAndSaving({
       const result = await drainDesignSaveOutbox({
         designId: id,
         actorScope: designSaveActorScope,
+        expectedActorEmail,
         merge: { readLiveFileContent, mergeContent: mergeReplayedEdit },
         ownOperationSource: designSaveOperationSourceRef.current,
       });
@@ -558,6 +560,7 @@ export function useEditorFilesAndSaving({
     refreshUnsavedChangeCount,
     resumeWhenWriterCloses,
     readLiveFileContent,
+    expectedActorEmail,
     rollbackPendingLocalFileContent,
     queryClient,
     scheduleOutboxRetry,
@@ -610,10 +613,11 @@ export function useEditorFilesAndSaving({
 
   const createFileSaveOutboxEntry = useCallback(
     (pending: FileContentSaveRequest) => {
-      if (!id || shellMode) return null;
+      const designId = pending.saveScope?.designId ?? id;
+      if (!designId || shellMode) return null;
       const entry = createDesignSaveOutboxEntry({
-        designId: id ?? "",
-        actorScope: designSaveActorScope,
+        designId,
+        actorScope: pending.saveScope?.actorScope ?? designSaveActorScope,
         actionName: "update-file",
         resourceId: pending.id,
         operationSource: pending.operationSource,
@@ -621,6 +625,7 @@ export function useEditorFilesAndSaving({
         payload: {
           id: pending.id,
           content: pending.content,
+          expectedActorEmail: pending.saveScope?.actorEmail,
           syncCollab: pending.syncCollab,
           operationSource: pending.operationSource,
           operationRevision: pending.operationRevision,
@@ -684,10 +689,13 @@ export function useEditorFilesAndSaving({
           getPendingBaseContent: (fileId) =>
             pendingLocalFileContentsRef.current.get(fileId)?.baseContent,
           readLiveFileContent: id ? readLiveFileContent : undefined,
+          onPersistedFileVersion: (fileId, file) => {
+            sourceLoader?.prime(fileId, file);
+          },
           queryClient,
           setPatchProof,
           t,
-          updateFileMutation,
+          updateFileMutation: { mutateAsync: updateFile },
           warnChangesWillRetry,
         },
         pending,
@@ -709,8 +717,9 @@ export function useEditorFilesAndSaving({
       rollbackPendingLocalFileContent,
       markPendingLocalFileContent,
       queryClient,
+      sourceLoader,
       t,
-      updateFileMutation,
+      updateFile,
       warnChangesWillRetry,
     ],
   );
@@ -739,6 +748,13 @@ export function useEditorFilesAndSaving({
           latestFileSaveForUnloadRef,
           markPendingLocalFileContent,
           operationSource: designSaveOperationSourceRef.current,
+          saveScope: id
+            ? {
+                designId: id,
+                actorScope: designSaveActorScope,
+                actorEmail: expectedActorEmail,
+              }
+            : undefined,
           pendingFileSavesRef,
           saveFileContent,
           setTimer: (callback, delayMs) => window.setTimeout(callback, delayMs),
@@ -751,6 +767,9 @@ export function useEditorFilesAndSaving({
     },
     [
       createFileSaveOutboxEntry,
+      id,
+      designSaveActorScope,
+      expectedActorEmail,
       journalOutboxEntry,
       markPendingLocalFileContent,
       saveFileContent,
@@ -1683,7 +1702,12 @@ export function useEditorFilesAndSaving({
     {
       enabled: canEditDesign && Boolean(id) && !shellMode,
       refetchInterval:
-        canEditDesign && Boolean(id) && !shellMode ? 2_000 : false,
+        canEditDesign &&
+        Boolean(id) &&
+        !shellMode &&
+        (isVisualEditSurface || hasLocalhostScreens)
+          ? 2_000
+          : false,
       notifyOnChangeProps: ["data", "error", "status"],
     },
   );

@@ -432,6 +432,35 @@ export const parityMatrix: ParityRow[] = [
     ],
   },
   {
+    id: "editor.backlinks",
+    surface: "editor",
+    label:
+      "See the pages that link to or mention a page, in its Info panel or from the count by its title",
+    uiEntrypoints: [
+      "app/components/editor/DocumentBacklinks.tsx",
+      "app/components/editor/DocumentInfoPanel.tsx",
+      "app/components/editor/DocumentEditor.tsx",
+      "app/hooks/use-backlinks.ts",
+    ],
+    durableEffect:
+      "Every save of a page body records which pages its links, page mentions and sub-page blocks point to, one row per linking page and target. A recurring sweep records the links in pages saved before the index existed.",
+    uiImplementation:
+      "Info's Linked from section and the count by the title read list-backlinks as the signed-in person, which keeps only linking pages they can open and leaves out pages in Trash until they are restored. A page write from another tab or an agent refreshes an open list.",
+    status: "action-backed",
+    actions: ["list-backlinks"],
+    exception: null,
+    reliabilityRisk: "none",
+    spinePriority: "P2",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/page-links.db.test.ts",
+      "shared/page-links-in-body.test.ts",
+      "app/components/editor/DocumentBacklinks.test.tsx",
+      "app/hooks/content-action-refresh.backlinks.test.ts",
+    ],
+  },
+  {
     id: "editor.clip-embeds",
     surface: "editor",
     label:
@@ -1646,6 +1675,7 @@ export const parityMatrix: ParityRow[] = [
       "list-comment-ai-requests",
       "reconcile-comment-ai-session",
       "reply-to-comment-ai-request",
+      "retry-comment-ai-request",
       "start-comment-ai-request",
       "submit-comment-ai-classification",
       "undo-comment-ai-request",
@@ -1661,6 +1691,33 @@ export const parityMatrix: ParityRow[] = [
       "app/components/editor/comment-ai.test.tsx",
       "server/lib/comment-ai-progress.test.ts",
     ],
+  },
+  {
+    id: "comments.t3-code-agents",
+    surface: "comments",
+    label:
+      "Tag one of your own T3 Code agents in a comment, pick the thread it answers in, see it working, and get its answer as a reply",
+    uiEntrypoints: [
+      "app/components/editor/CommentComposer.tsx",
+      "app/components/editor/T3ThreadPicker.tsx",
+      "app/components/editor/T3AgentRequestLine.tsx",
+    ],
+    durableEffect:
+      "add-comment stores the tag as a mention and, in the same transaction, a t3_agent_requests row owned by the comment's author; an agent's comment never makes one. sync-t3-agent-requests starts a thread on the author's T3 Code or messages the picked one with the comment as the request, the discussion as background and the page, follows that turn, and posts the thread's final message once as a reply attributed to the agent, for the author.",
+    uiImplementation:
+      "With the T3 Code agents Lab on and T3 Code connected, the @ menu lists the author's own agents under Your agents and a pill under the comment box picks the thread. While a request is unfinished, the author's open page calls the sync action every few seconds and shows a line under the comment; everyone sees the reply.",
+    status: "action-backed",
+    actions: [
+      "add-comment",
+      "list-t3-agent-requests",
+      "sync-t3-agent-requests",
+    ],
+    exception: null,
+    reliabilityRisk: "none",
+    spinePriority: "P2",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: ["actions/t3-agent-requests.db.test.ts"],
   },
   {
     id: "comments.email-preferences",
@@ -1768,7 +1825,7 @@ export const parityMatrix: ParityRow[] = [
       "app/hooks/use-document-versions.ts",
     ],
     durableEffect:
-      "Document versions are listed and selected versions can restore the document while snapshotting current state.",
+      "Document versions are listed and selected versions can restore the document while snapshotting current state; one History entry's changes can be read, and undone while later edits stay.",
     uiImplementation:
       "Version panel reads and restores through document version actions.",
     status: "action-backed",
@@ -1777,7 +1834,9 @@ export const parityMatrix: ParityRow[] = [
       "list-document-history",
       "list-document-history-checkpoints",
       "get-document-history-checkpoint",
+      "get-document-history-change",
       "restore-document-version",
+      "undo-document-change",
     ],
     exception: null,
     reliabilityRisk: "none",

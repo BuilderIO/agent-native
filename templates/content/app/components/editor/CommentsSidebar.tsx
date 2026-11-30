@@ -41,6 +41,7 @@ import type { CommentImage } from "@shared/comment-images";
 import {
   commentMentionsForText,
   findCommentMentions,
+  isT3AgentMention,
 } from "@shared/comment-mentions";
 import type { CommentPropertyTarget } from "@shared/comment-property-target";
 import { findReplaceSuggestionSummary } from "@shared/suggestion-diff";
@@ -57,6 +58,10 @@ import {
   type CommentThread,
 } from "@/hooks/use-comments";
 import { useLocalStorage } from "@/hooks/use-local-storage";
+import {
+  T3AgentRequestsContext,
+  useT3AgentRequests,
+} from "@/hooks/use-t3-agents";
 import { cn } from "@/lib/utils";
 
 import {
@@ -149,6 +154,8 @@ import {
   AI_RESULT_LEFT_ALONE_MS,
   CommentAiConversation,
   CommentAiRequestStatus,
+  CommentAiSuggestionReady,
+  isCommentAiRequestActive,
   isCommentAiWorkingOn,
   latestCommentAiRequest,
   startCommentAiSubmission,
@@ -225,7 +232,7 @@ function mentionsJsonFor(
   return commentMentionsForText(
     text,
     mentions.flatMap((entry) =>
-      entry.kind !== "agent"
+      entry.kind !== "agent" || isT3AgentMention(entry)
         ? [draftMention(entry)]
         : agent
           ? [aiRecipientMention(agent)]
@@ -436,12 +443,17 @@ function measureThreadQuotes(
 ): Map<string, string> {
   const marked = new Map<string, Element[]>();
   for (const element of container.querySelectorAll(
-    ".ProseMirror [data-comment-thread]",
+    ".ProseMirror [data-comment-threads], .ProseMirror [data-comment-thread]",
   )) {
-    const threadId = element.getAttribute("data-comment-thread")!;
-    const elements = marked.get(threadId);
-    if (elements) elements.push(element);
-    else marked.set(threadId, [element]);
+    const threadIds =
+      element.getAttribute("data-comment-threads") ??
+      element.getAttribute("data-comment-thread") ??
+      "";
+    for (const threadId of threadIds.split(" ")) {
+      const elements = marked.get(threadId);
+      if (elements) elements.push(element);
+      else marked.set(threadId, [element]);
+    }
   }
   const quotes = new Map<string, string>();
   for (const { threadId, quotedText } of threads) {
@@ -1292,7 +1304,16 @@ export function commentAiModelStorageKey(
   );
 }
 
-export function CommentsSidebar({
+export function CommentsSidebar(props: CommentsSidebarProps) {
+  const t3Requests = useT3AgentRequests(props.documentId);
+  return (
+    <T3AgentRequestsContext.Provider value={t3Requests}>
+      <CommentsSidebarBody {...props} />
+    </T3AgentRequestsContext.Provider>
+  );
+}
+
+function CommentsSidebarBody({
   compact = false,
   replyDrafts,
   documentId,
@@ -1710,8 +1731,6 @@ export function CommentsSidebar({
     const touch = touchCountRef.current;
     setStackTouches((prev) => new Map(prev).set(threadId, touch));
   }, []);
-  // A thread just posted is selected without moving the open stack.
-  const postedThreadIdRef = useRef<string | null>(null);
   const focusStackKeyRef = useRef<string | null>(null);
   const commentStacks = useMemo(
     () => (stacksEnabled ? groupCommentStacks(openThreads, threadBlocks) : []),
@@ -1791,9 +1810,7 @@ export function CommentsSidebar({
     if (!stacksEnabled || !selectedThreadId || selectedThreadId === previous)
       return;
     touchThread(selectedThreadId);
-    const posted = postedThreadIdRef.current === selectedThreadId;
-    postedThreadIdRef.current = null;
-    if (!posted) openStackOn(selectedThreadId);
+    openStackOn(selectedThreadId);
   }, [openStackOn, selectedThreadId, stacksEnabled, touchThread]);
   useEffect(() => {
     if (!openStack) return;
@@ -2375,11 +2392,8 @@ export function CommentsSidebar({
           });
       pendingDraft.finishSubmission(clientOperationId);
       setPendingHandoff(null);
-      // The new thread is its stack's front. Selecting it leaves its stack
-      // as it was, open or folded.
       touchThread(result.threadId);
       if (pendingCommentRef.current?.id === id) {
-        postedThreadIdRef.current = result.threadId;
         onPendingDone(id, result.threadId);
       }
       return { id: result.id, threadId: result.threadId };
@@ -2861,6 +2875,7 @@ export function CommentsSidebar({
           attributeFilter: [
             "hidden",
             "data-comment-thread",
+            "data-comment-threads",
             "data-comment-block-threads",
             "data-clip-comment-threads",
           ],
@@ -2876,6 +2891,7 @@ export function CommentsSidebar({
         attributes: true,
         attributeFilter: [
           "data-comment-thread",
+          "data-comment-threads",
           "data-comment-block-threads",
           "data-clip-comment-threads",
         ],
@@ -3197,14 +3213,65 @@ export function CommentsSidebar({
   const acceptBlocked = (suggestion: ResourceSuggestion | DraftSuggestion) =>
     !canDecideFieldSuggestions && suggestionBlocksFieldId(suggestion) !== null;
 
+  const stackAiState = (member: CommentThread) => {
+    if (!commentAi) return null;
+    const request = latestCommentAiRequest(commentAi.requests, member.threadId);
+    if (!request) return null;
+    const continuation = commentAi.continuations.get(request.operationId);
+    if (
+      isCommentAiRequestActive(request) ||
+      continuation?.status === "queued" ||
+      continuation?.status === "running"
+    )
+      return { thread: member, request, continuation, rank: 3 };
+    if (commentAi.startingThreadIds.has(member.threadId)) return null;
+    if (
+      request.status === "failed" ||
+      request.status === "needs-review" ||
+      continuation?.status === "errored" ||
+      continuation?.status === "truncated" ||
+      continuation?.status === "unavailable"
+    )
+      return { thread: member, request, continuation, rank: 2 };
+    const waiting = (threadSuggestions.get(member.threadId) ?? []).filter(
+      (suggestion) => suggestion.status === "pending",
+    );
+    const suggested = commentAi.requests
+      .filter((candidate) => candidate.threadId === member.threadId)
+      .sort(
+        (left, right) =>
+          Date.parse(right.updatedAt) - Date.parse(left.updatedAt),
+      )
+      .find((candidate) =>
+        waiting.some(
+          (suggestion) =>
+            suggestion.metadata?.commentAiRequestId === candidate.operationId,
+        ),
+      );
+    return suggested
+      ? { thread: member, request: suggested, continuation: undefined, rank: 1 }
+      : null;
+  };
+
   const renderFoldedStack = (
     stack: CommentStack<CommentThread>,
     layoutId: string,
   ) => {
     const passed = clipStackFronts.get(stack.key);
+    const touched = commentStackFront(stack.threads, stackTouches);
+    let ai: ReturnType<typeof stackAiState> = null;
+    for (const member of [
+      touched,
+      ...stack.threads.filter((other) => other !== touched),
+    ]) {
+      const state = stackAiState(member);
+      if (state && (!ai || state.rank > ai.rank)) ai = state;
+    }
     const front =
       stack.threads.find((member) => member.threadId === passed) ??
-      commentStackFront(stack.threads, stackTouches);
+      ai?.thread ??
+      touched;
+    const aiShown = ai?.thread === front ? ai : null;
     return (
       <CommentStackCard
         stackKey={stack.key}
@@ -3214,6 +3281,32 @@ export function CommentsSidebar({
         frontPlaced={placedThreadIds === openThreadIds}
         shownFronts={shownStackFronts}
         quotes={threadQuotes}
+        aiStatus={
+          !commentAi || !aiShown ? null : aiShown.rank === 1 ? (
+            <CommentAiSuggestionReady request={aiShown.request} />
+          ) : (
+            <CommentAiRequestStatus
+              request={aiShown.request}
+              {...(aiShown.continuation
+                ? { continuation: aiShown.continuation }
+                : {})}
+              stopping={commentAi.stoppingRequestIds.has(
+                aiShown.request.operationId,
+              )}
+              onRetry={() => commentAi.retry(aiShown.request)}
+              onStop={async () => {
+                try {
+                  await commentAi.stop(aiShown.request);
+                } catch (error) {
+                  toast.error(t("empty.genericError"), {
+                    description:
+                      error instanceof Error ? error.message : undefined,
+                  });
+                }
+              }}
+            />
+          )
+        }
         isActive={stack.threads.some(
           (member) => member.threadId === activeThreadId,
         )}
@@ -3385,7 +3478,11 @@ export function CommentsSidebar({
     // does not post the same reply twice. A failed start keeps the reply: the
     // request may have been saved before its response was lost.
     const submitAi = async (selection: CommentAiSubmitPayload) => {
-      if (!commentAi || !thread.comments[0] || aiWorking) return;
+      if (!commentAi || !thread.comments[0]) return;
+      if (aiWorking) {
+        toast(t("comments.aiBusyInThread"));
+        return;
+      }
       const instructions = replyDrafts.get(thread.threadId).text.trim();
       if (!instructions) return;
       const rootCommentId = thread.comments[0].id;
@@ -3415,6 +3512,7 @@ export function CommentsSidebar({
       // before the delete: a delete whose response is lost may still have
       // removed the reply, and a leftover reply is visible. A reply typed
       // meanwhile keeps the draft, so the posted one stays.
+      if (outcome === "busy") toast(t("comments.aiBusyInThread"));
       if (
         outcome === "busy" &&
         replyDrafts.restoreSubmittedDraft(thread.threadId, reply.operationId)

@@ -2711,14 +2711,14 @@ export const EditPanel = memo(function EditPanel({
                       el.tabIndex !== -1 &&
                       !el.closest('[aria-hidden="true"]'),
                   );
-                  if (focusable.length === 0) return;
-                  e.preventDefault();
                   const current = document.activeElement as HTMLElement | null;
                   const idx = current ? focusable.indexOf(current) : -1;
-                  const next = e.shiftKey
-                    ? focusable[(idx - 1 + focusable.length) % focusable.length]
-                    : focusable[(idx + 1) % focusable.length];
-                  next?.focus();
+                  const nextIdx = e.shiftKey ? idx - 1 : idx + 1;
+                  const next: HTMLElement | undefined =
+                    idx === -1 ? undefined : focusable[nextIdx];
+                  if (!next) return;
+                  e.preventDefault();
+                  next.focus();
                 }}
               >
                 <SelectionHeader

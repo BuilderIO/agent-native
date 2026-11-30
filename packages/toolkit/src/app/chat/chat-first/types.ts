@@ -17,6 +17,7 @@ export interface ChatFirstAppItem {
   icon?: string;
   color?: string;
   source?: "workspace" | "builtin" | "connected";
+  href?: string | null;
 }
 
 export type ChatFirstCopy = (

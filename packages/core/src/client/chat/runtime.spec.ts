@@ -1064,6 +1064,48 @@ describe("createHttpAgentChatRuntime", () => {
 });
 
 describe("createAgentNativeChatRuntime", () => {
+  it("replays a turn's reply under the same message id after a reload", async () => {
+    const replyEvents = [
+      { type: "text", text: "Saved prefix", seq: 1 },
+      { type: "text", text: " and the rest.", seq: 2 },
+      { type: "done", reason: "complete", seq: 3 },
+    ];
+    const assistantIds = (events: AgentChatRuntimeKnownEvent[]) =>
+      events.flatMap((event) =>
+        event.type === "message-start" && event.message.role === "assistant"
+          ? [event.message.id]
+          : [],
+      );
+    const firstPage = createAgentNativeChatRuntime({
+      apiUrl: "/_agent-native/agent-chat",
+      fetch: vi.fn(async () => sseResponse(replyEvents)) as typeof fetch,
+    });
+    const session = await firstPage.createSession({
+      threadId: "thread-reload",
+    });
+    const turn = await session.startTurn({ prompt: "Write slowly" });
+    const liveIds = assistantIds(await drain(turn.events));
+
+    const reloadedPage = createAgentNativeChatRuntime({
+      apiUrl: "/_agent-native/agent-chat",
+      fetch: vi.fn(async () => sseResponse(replyEvents)) as typeof fetch,
+    });
+    if (!reloadedPage.subscribe) throw new Error("Runs are not resumable.");
+    const replayIds = assistantIds(
+      await drain(
+        await reloadedPage.subscribe({
+          sessionId: "thread-reload",
+          turnId: turn.id,
+          runId: "run-runtime",
+          after: 0,
+        }),
+      ),
+    );
+
+    expect(liveIds).toHaveLength(1);
+    expect(replayIds).toEqual(liveIds);
+  });
+
   it("keeps private live output visible but excludes its turn from later prompt history", async () => {
     const fetchMock = vi
       .fn()

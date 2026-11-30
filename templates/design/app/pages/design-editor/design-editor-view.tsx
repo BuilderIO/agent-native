@@ -485,7 +485,7 @@ export function renderDesignEditorView({
       Icon: IconCode,
       disabled:
         !activeFile || exportsUnavailable || exportHtmlMutation.isPending,
-      onDownload: handleDownloadHtml,
+      onDownload: () => void handleDownloadHtml(),
     },
     {
       value: "png",
@@ -519,7 +519,7 @@ export function renderDesignEditorView({
       Icon: IconArchive,
       disabled:
         !activeFile || exportsUnavailable || exportZipMutation.isPending,
-      onDownload: handleDownloadZip,
+      onDownload: () => void handleDownloadZip(),
     },
   ];
   const selectedShareExportOption =
@@ -1011,6 +1011,7 @@ export function renderDesignEditorView({
           resourceTitle={design.title}
           actionEvent={actionEvent}
           hideTriggerIcon
+          autoFocusInvite
           defaultOpen={shouldOpenShare}
           shareUrl={editorShareUrl}
           shareUrlLabel={t(
@@ -1423,6 +1424,7 @@ export function renderDesignEditorView({
               variant="ghost"
               size="icon-sm"
               className="cursor-pointer"
+              aria-label={t("designEditor.close")}
               onClick={() => {
                 getDesignHostChannel().send({ type: "design:close" });
               }}

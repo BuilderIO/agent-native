@@ -90,16 +90,18 @@ export function runAddScreen({
         height: defaultGeometry.height,
       }
     : defaultGeometry;
-  createFileMutation.mutate(
-    {
+  const framesAtRequest = getCanvasFrameGeometry(designDataJsonRef.current);
+  void createFileMutation
+    .mutateAsync({
       designId: id,
       filename,
       content,
       fileType: "html",
       ifNameTaken: "next-free",
-    } as any,
-    {
-      onSuccess: (result: any) => {
+    } as Parameters<typeof createFileMutation.mutateAsync>[0])
+    .then(
+      (response: unknown) => {
+        const result = response as Record<string, unknown> | null | undefined;
         const nextId = typeof result?.id === "string" ? result.id : null;
         const savedFilename = savedFilenameFromResult(result, filename);
         if (nextId) {
@@ -110,16 +112,24 @@ export function runAddScreen({
             content,
             result,
           });
-          writeFrameGeometrySnapshot({
-            ...getCanvasFrameGeometry(designDataJsonRef.current),
-            [nextId]: nextGeometry,
-          });
-          focusCreatedScreen(nextId, nextGeometry);
+          const frames = getCanvasFrameGeometry(designDataJsonRef.current);
+          const x = Object.entries(frames)
+            .filter(([frameId]) => !(frameId in framesAtRequest))
+            .reduce(
+              (right, [, { x: left, width }]) =>
+                left === undefined || width === undefined
+                  ? right
+                  : Math.max(right, left + width + 56),
+              nextGeometry.x,
+            );
+          const geometry = { ...nextGeometry, x };
+          writeFrameGeometrySnapshot({ ...frames, [nextId]: geometry });
+          focusCreatedScreen(nextId, geometry);
           recordFileCreationHistoryEntry({
             filename: savedFilename,
             content,
             fileType: "html",
-            geometry: nextGeometry,
+            geometry,
           });
         }
         if (!nextId) {
@@ -128,13 +138,12 @@ export function runAddScreen({
           });
         }
       },
-      onError: (error) => {
+      (error: unknown) => {
         toast.error(
           error instanceof Error
             ? error.message
             : t("designEditor.toasts.screenDuplicateError"),
         );
       },
-    },
-  );
+    );
 }

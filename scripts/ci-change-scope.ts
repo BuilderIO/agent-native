@@ -529,6 +529,7 @@ const SLIDES_TYPING_CHAT_TOOLKIT_FILES = new Set([
 
 const CONTENT_DB_ACTION_RUNTIME_FILES = new Set([
   "templates/content/actions/_document-edit-mutation.ts",
+  "templates/content/actions/_document-state-restore.ts",
   "templates/content/actions/_comment-write-pool.test-fixture.ts",
   "templates/content/actions/_blocks-field-identity.ts",
   "templates/content/actions/_content-database-mutation-lock.ts",
@@ -548,6 +549,7 @@ const CONTENT_DB_ACTION_RUNTIME_FILES = new Set([
   "templates/content/actions/bind-content-database-source-field.ts",
   "templates/content/actions/cancel-prepared-builder-source-update.ts",
   "templates/content/actions/export-document.ts",
+  "templates/content/actions/get-document-history-change.ts",
   "templates/content/actions/get-trashed-document.ts",
   "templates/content/actions/import-content-source.ts",
   "templates/content/actions/import-content.ts",
@@ -566,17 +568,20 @@ const CONTENT_DB_ACTION_RUNTIME_FILES = new Set([
   "templates/content/actions/submit-content-database-form.ts",
   "templates/content/actions/suggest-document-edit.ts",
   "templates/content/actions/undo-comment-ai-request.ts",
+  "templates/content/actions/undo-document-change.ts",
   "templates/content/actions/update-document.ts",
   "templates/content/actions/upsert-database-item-by-key.ts",
   "scripts/test-content-database-lock-pglite.mjs",
 ]);
 
 const CONTENT_CONVERGENCE_ACTION_FILES = new Set([
+  "templates/content/actions/_document-state-restore.ts",
   "templates/content/actions/add-comment.ts",
   "templates/content/actions/create-document.ts",
   "templates/content/actions/delete-document.ts",
   "templates/content/actions/edit-document.ts",
   "templates/content/actions/get-document.ts",
+  "templates/content/actions/get-document-history-change.ts",
   "templates/content/actions/get-trashed-document.ts",
   "templates/content/actions/import-content.ts",
   "templates/content/actions/list-comments.ts",
@@ -591,6 +596,7 @@ const CONTENT_CONVERGENCE_ACTION_FILES = new Set([
   "templates/content/actions/restore-document.ts",
   "templates/content/actions/restore-document-version.ts",
   "templates/content/actions/suggest-document-edit.ts",
+  "templates/content/actions/undo-document-change.ts",
   "templates/content/actions/update-comment.ts",
   "templates/content/actions/update-document.ts",
   "templates/content/server/lib/chatgpt-directory-tools.ts",
@@ -598,6 +604,7 @@ const CONTENT_CONVERGENCE_ACTION_FILES = new Set([
 
 const CONTENT_CONVERGENCE_SHARED_FILES = new Set([
   "templates/content/shared/api.ts",
+  "templates/content/shared/body-rebase.ts",
   "templates/content/shared/builder-mdx.ts",
   "templates/content/shared/content-source.ts",
   "templates/content/shared/labs.ts",
@@ -802,6 +809,7 @@ const CORE_INTEGRATION_PATH_PREFIXES = [
 ] as const;
 
 const CORE_INTEGRATION_RUNTIME_FILES = new Set([
+  "packages/core/src/application-state/store.ts",
   "packages/core/src/client/route-chunk-recovery.ts",
   "packages/core/src/client/session-replay-iframe.e2e-host.tsx",
   "packages/core/src/extensions/session-replay-iframe.ts",
@@ -830,6 +838,7 @@ const CORE_INTEGRATION_TEST_FILES = new Set([
   "packages/core/src/agent/run-store.fencing.postgres.integration.spec.ts",
   "packages/core/src/client/route-chunk-recovery.e2e.spec.ts",
   "packages/core/src/client/session-replay-iframe.e2e.spec.ts",
+  "packages/core/src/db/leases.postgres.integration.spec.ts",
   "packages/core/src/mcp/script-receipt-fence.postgres.integration.spec.ts",
   "packages/core/src/scripts/db/migrate-encrypt-credentials.e2e.spec.ts",
   "packages/core/src/scripts/db/scope-isolation.e2e.spec.ts",
@@ -1540,6 +1549,13 @@ function isDesignCanvasE2eSupportPath(path: string): boolean {
   );
 }
 
+function isDesignServerLibPath(path: string): boolean {
+  return (
+    path.startsWith("templates/design/server/lib/") &&
+    !isDesignDndRuntimePath(path)
+  );
+}
+
 function isDesignCanvasDependencyPath(path: string): boolean {
   return (
     DESIGN_CANVAS_IMPORT_GRAPH_ROOTS.some((root) =>
@@ -1878,7 +1894,7 @@ export function designCanvasE2eSpecsForPaths(
   }
 
   const selectedSpecs = new Set(directSpecs);
-  if (uncertainDependency) {
+  if (uncertainDependency && !changedHelpers.every(isDesignServerLibPath)) {
     return allEligibleSpecs();
   }
 
@@ -2225,9 +2241,11 @@ function isContentDbRuntimePath(path: string): boolean {
     path === "templates/content/server/db/schema.ts" ||
     [
       "templates/content/server/lib/document-history.ts",
+      "templates/content/server/lib/document-history-changes.ts",
       "templates/content/server/lib/private-icon-references.ts",
       "templates/content/server/lib/startup-maintenance.ts",
       "templates/content/server/lib/suggested-edits.ts",
+      "templates/content/shared/body-rebase.ts",
     ].includes(path) ||
     (path.startsWith("templates/content/acceptance/") &&
       /(?:\.db\.test\.[cm]?[jt]sx?|\.(?:ts|tsx|json))$/u.test(path)) ||

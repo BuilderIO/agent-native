@@ -3869,6 +3869,7 @@ test("selects the Content two-tab convergence lane for its runtime dependencies"
     "templates/content/server/db/schema.ts",
     "templates/content/server/plugins/auth.ts",
     "templates/content/shared/document-intent-merge.ts",
+    "templates/content/shared/body-rebase.ts",
     "templates/content/shared/content-editor-structural-schema.generated.json",
     "templates/content/agent-native.config.ts",
     "templates/content/package.json",
@@ -4011,6 +4012,10 @@ test("scopes Content DB tests to Content and shared database runtime changes", (
     "templates/content/actions/_content-database-personal-view.ts",
     "templates/content/actions/_content-space-access.ts",
     "templates/content/actions/_database-utils.ts",
+    "templates/content/actions/_document-state-restore.ts",
+    "templates/content/actions/get-document-history-change.ts",
+    "templates/content/actions/undo-document-change.ts",
+    "templates/content/shared/body-rebase.ts",
     "packages/core/src/settings/store.ts",
     "packages/core/src/settings/index.ts",
     "packages/core/src/org/federation.ts",
@@ -4134,6 +4139,8 @@ test("selects Core integration E2E for its runtime dependencies and specs", () =
     "packages/core/src/client/route-chunk-recovery.e2e.spec.ts",
     "packages/core/src/client/session-replay-iframe.e2e.spec.ts",
     "packages/core/src/mcp/script-receipt-fence.postgres.integration.spec.ts",
+    "packages/core/src/db/leases.postgres.integration.spec.ts",
+    "packages/core/src/application-state/store.ts",
     "packages/core/src/server/embedded.integration.spec.ts",
     "templates/analytics/scripts/journey-capture-iframe-audit.ts",
     "templates/design/app/components/templates/TemplatePreview.tsx",
@@ -5001,6 +5008,52 @@ test(
     }
   },
 );
+
+test("Design server lib edits do not select browser E2E shards", () => {
+  const pr10069 = classifyChangedPaths([
+    "templates/design/changelog/2026-11-28-coding-handoffs-preserve-jsx-and-tsx-source-when-a-design-ha.md",
+    "templates/design/server/lib/coding-handoff.test.ts",
+    "templates/design/server/lib/coding-handoff.ts",
+  ]);
+  assert.equal(pr10069.full, false);
+  assert.deepEqual(pr10069.designCanvasE2eSpecs, []);
+  assert.deepEqual(pr10069.designCanvasE2eDiagnosticShards, []);
+  assert.deepEqual(pr10069.designCanvasBroadWorkflowShards, []);
+});
+
+test("Design UI, route, helper, and spec edits still select Design E2E", () => {
+  const allSpecs = readdirSync("templates/design/e2e")
+    .filter((name) => /\.(?:spec|test)\.[cm]?[jt]sx?$/u.test(name))
+    .map((name) => `templates/design/e2e/${name}`)
+    .filter((path) => !path.includes("pre-auth-session-replay-smoke"))
+    .sort();
+  const allShards = designCanvasE2eDiagnosticShardsFor(allSpecs, process.cwd());
+  assert.ok(allSpecs.length > 0 && allShards.length > 0);
+  for (const path of [
+    "templates/design/e2e/helpers.ts",
+    "templates/design/app/components/design/EditPanel.tsx",
+    "templates/design/shared/canvas-math.ts",
+    "templates/design/actions/edit-design.ts",
+    "templates/design/server/handlers/design.ts",
+  ]) {
+    const scope = classifyChangedPaths([path]);
+    assert.deepEqual(scope.designCanvasE2eSpecs, allSpecs, path);
+    assert.deepEqual(scope.designCanvasE2eDiagnosticShards, allShards, path);
+  }
+  const mixed = classifyChangedPaths([
+    "templates/design/server/lib/coding-handoff.ts",
+    "templates/design/e2e/helpers.ts",
+  ]);
+  assert.deepEqual(mixed.designCanvasE2eSpecs, allSpecs);
+  const spec = classifyChangedPaths([
+    "templates/design/server/lib/coding-handoff.ts",
+    "templates/design/e2e/z-order-behavior.spec.ts",
+  ]);
+  assert.deepEqual(spec.designCanvasE2eSpecs, [
+    "templates/design/e2e/z-order-behavior.spec.ts",
+  ]);
+  assert.equal(spec.designCanvasE2eDiagnosticShards.length, 1);
+});
 
 test("sizes changed-spec diagnostic shards to the selected tests", () => {
   const root = mkdtempSync(join(tmpdir(), "design-diagnostic-shards-"));

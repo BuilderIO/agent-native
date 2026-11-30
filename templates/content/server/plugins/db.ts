@@ -1996,6 +1996,45 @@ export const runContentMigrations = runMigrations(
       CREATE INDEX IF NOT EXISTS content_form_drafts_updated_idx
         ON content_form_drafts (updated_at)`,
     },
+    {
+      version: 149,
+      name: "content-t3-agent-requests",
+      sql: `CREATE TABLE IF NOT EXISTS t3_agent_requests (
+        id TEXT PRIMARY KEY,
+        owner_email TEXT NOT NULL,
+        document_id TEXT NOT NULL,
+        thread_id TEXT NOT NULL,
+        comment_id TEXT NOT NULL,
+        agent TEXT NOT NULL,
+        t3_thread_id TEXT,
+        t3_thread_title TEXT,
+        t3_thread_link TEXT,
+        base_run_ordinal INTEGER,
+        status TEXT NOT NULL DEFAULT 'sending',
+        model TEXT,
+        reply_comment_id TEXT,
+        error TEXT,
+        created_at TEXT NOT NULL DEFAULT to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'),
+        updated_at TEXT NOT NULL DEFAULT to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"')
+      );
+      CREATE UNIQUE INDEX IF NOT EXISTS t3_agent_requests_comment_idx
+        ON t3_agent_requests (comment_id, agent);
+      CREATE INDEX IF NOT EXISTS t3_agent_requests_document_owner_idx
+        ON t3_agent_requests (document_id, owner_email)`,
+    },
+    {
+      version: 150,
+      name: "content-page-links",
+      sql: `CREATE TABLE IF NOT EXISTS content_page_links (
+        source_document_id TEXT NOT NULL,
+        target_document_id TEXT NOT NULL,
+        created_at TEXT NOT NULL DEFAULT to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"')
+      );
+      CREATE UNIQUE INDEX IF NOT EXISTS content_page_link_unique
+        ON content_page_links (source_document_id, target_document_id);
+      CREATE INDEX IF NOT EXISTS content_page_link_target_idx
+        ON content_page_links (target_document_id)`,
+    },
   ],
   { table: "content_migrations" },
 );
