@@ -1315,30 +1315,14 @@ export function useEditorClipboard({
     [handlePastedImageFiles, handlePastedSvg],
   );
 
-  const handleOverviewDropFiles = useCallback(
-    (files: File[], target: { canvasPoint: Point; frameId?: string }) => {
-      if (!boardFileId) return;
-      if (target.frameId) {
-        const frame = getAllScreenFrameEntries({
-          overviewScreens,
-          canvasFrameGeometryById,
-        }).find((entry) => entry.id === target.frameId);
-        if (frame) {
-          insertDroppedImageFiles(files, target.frameId, {
-            x: target.canvasPoint.x - frame.geometry.x,
-            y: target.canvasPoint.y - frame.geometry.y,
-          });
-          return;
-        }
-      }
-      insertDroppedImageFiles(files, boardFileId, target.canvasPoint);
+  const handleOverviewDropFiles = useCallback<
+    NonNullable<MultiScreenCanvasProps["onDropFiles"]>
+  >(
+    (files, { point, screenId }) => {
+      const fileId = screenId ?? boardFileId;
+      if (fileId) insertDroppedImageFiles(files, fileId, point);
     },
-    [
-      boardFileId,
-      canvasFrameGeometryById,
-      insertDroppedImageFiles,
-      overviewScreens,
-    ],
+    [boardFileId, insertDroppedImageFiles],
   );
 
   const handleSingleScreenDropFiles = useCallback(

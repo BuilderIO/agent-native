@@ -3221,12 +3221,28 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       if (files.length === 0 || !onDropFiles) return;
       const canvasPoint = getCanvasPoint(e.clientX, e.clientY);
       const frame = getFrameEntryAtPoint(canvasPoint);
+      const screen = frame
+        ? screensRef.current.find((entry) => entry.id === frame.id)
+        : undefined;
       onDropFiles(files, {
-        canvasPoint,
-        frameId: frame?.id,
+        point:
+          frame && screen
+            ? boardPointToScreenLocalPoint(
+                canvasPoint,
+                frame.geometry,
+                getFrameViewportSize(screen),
+              )
+            : canvasPoint,
+        screenId: screen?.id,
       });
     },
-    [clearFileDragState, getCanvasPoint, getFrameEntryAtPoint, onDropFiles],
+    [
+      clearFileDragState,
+      getCanvasPoint,
+      getFrameEntryAtPoint,
+      getFrameViewportSize,
+      onDropFiles,
+    ],
   );
 
   useEffect(() => clearFileDragState, [clearFileDragState]);

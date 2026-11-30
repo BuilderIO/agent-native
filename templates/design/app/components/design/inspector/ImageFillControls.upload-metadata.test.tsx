@@ -316,6 +316,56 @@ describe("ImageFillControls upload metadata", () => {
     root = createRoot(container);
   });
 
+  it.each(["replace", "remove"] as const)(
+    "discards a delayed upload when the reopened picker is used to %s the image",
+    async (operation) => {
+      const resolvers = deferredUploadActions();
+      const onChange = vi.fn();
+      const props = {
+        url: "/before.png",
+        fit: "fit" as const,
+        targetKey: "file-a:layer-a",
+        onChange,
+      };
+      await renderControls(props);
+      await pickFile();
+      await act(async () => root.unmount());
+
+      root = createRoot(container);
+      await renderControls(props);
+      const expectedUrl = operation === "replace" ? "/newer.png" : "";
+      if (operation === "replace") {
+        const input = container.querySelector<HTMLInputElement>(
+          'input[aria-label="Image URL"]',
+        );
+        if (!input) throw new Error("Image URL input was not rendered");
+        const setValue = Object.getOwnPropertyDescriptor(
+          HTMLInputElement.prototype,
+          "value",
+        )?.set?.bind(input);
+        if (!setValue) throw new Error("Image URL input has no value setter");
+        await act(async () => {
+          input.focus();
+          setValue(expectedUrl);
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+        });
+        await act(async () => input.blur());
+      } else {
+        const remove = container.querySelector<HTMLButtonElement>(
+          'button[aria-label="Remove image"]',
+        );
+        if (!remove) throw new Error("Remove image button was not rendered");
+        await act(async () => remove.click());
+      }
+
+      expect(onChange.mock.calls).toEqual([[{ url: expectedUrl, fit: "fit" }]]);
+      const [resolve] = resolvers;
+      if (!resolve) throw new Error("Image upload action was not called");
+      await resolveUpload(resolve, { url: "/uploaded.png" });
+      expect(onChange.mock.calls).toEqual([[{ url: expectedUrl, fit: "fit" }]]);
+    },
+  );
+
   it("keeps the newest request for a target across component remounts", async () => {
     const resolvers = deferredUploadActions();
     const firstTargetChange = vi.fn();
