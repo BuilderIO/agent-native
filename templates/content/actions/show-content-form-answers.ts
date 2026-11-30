@@ -64,6 +64,7 @@ export default defineAction({
     answersViewId: z.string(),
     created: z.boolean(),
   }),
+  mcpTool: "search",
   mcpAnnotations: {
     readOnlyHint: false,
     destructiveHint: false,

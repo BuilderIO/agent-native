@@ -21,6 +21,7 @@ export default defineAction({
   outputSchema: contentFormLocationSchema,
   http: { method: "GET" },
   readOnly: true,
+  mcpTool: "search",
   mcpAnnotations: {
     readOnlyHint: true,
     destructiveHint: false,

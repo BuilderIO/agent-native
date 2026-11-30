@@ -36,6 +36,7 @@ import getContentDatabaseSource from "./get-content-database-source.js";
 import getContentDatabase from "./get-content-database.js";
 import { resolveContentDatabaseReadLimit } from "./get-content-database.js";
 import getContentFormDraft from "./get-content-form-draft.js";
+import getContentFormLocation from "./get-content-form-location.js";
 import getContentFormSettings from "./get-content-form-settings.js";
 import getContentForm from "./get-content-form.js";
 import getDocument from "./get-document.js";
@@ -65,6 +66,7 @@ import searchContentDatabaseRows from "./search-content-database-rows.js";
 import searchDocuments from "./search-documents.js";
 import setDocumentProperty from "./set-document-property.js";
 import shareLocalFileDocument from "./share-local-file-document.js";
+import showContentFormAnswers from "./show-content-form-answers.js";
 import submitContentForm from "./submit-content-form.js";
 import syncGitHubFolder from "./sync-github-folder.js";
 import updateComment from "./update-comment.js";
@@ -207,6 +209,8 @@ describe("Content action-owned agent catalogs", () => {
 
     expect(configureContentForm.mcpTool).toBe("search");
     expect(getContentFormSettings.mcpTool).toBe("search");
+    expect(getContentFormLocation.mcpTool).toBe("search");
+    expect(showContentFormAnswers.mcpTool).toBe("search");
     for (const draftAction of [
       saveContentFormDraft,
       getContentFormDraft,

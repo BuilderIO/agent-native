@@ -758,4 +758,32 @@ describe("See answers", () => {
     expect(await viewIds(ids)).toEqual(before);
     expect(await formColumnId(ids)).toHaveLength(0);
   });
+
+  it("takes an outside agent over MCP from a form's link to the view of its answers", async () => {
+    const ids = await study();
+    const agent: ActionRunContext = { caller: "mcp", userEmail: DANA };
+
+    const location = await as(DANA, () =>
+      locateForm.run({ link: ids.token }, agent),
+    );
+    const shown = await as(DANA, () =>
+      showAnswers.run(
+        {
+          databaseId: location?.databaseId ?? "",
+          viewId: location?.viewId ?? "",
+        },
+        agent,
+      ),
+    );
+
+    expect(location).toMatchObject({
+      databaseId: ids.databaseId,
+      viewId: "intake",
+    });
+    expect(shown).toMatchObject({
+      databaseId: ids.databaseId,
+      created: true,
+    });
+    expect(await viewIds(ids)).toContain(shown.answersViewId);
+  });
 });
