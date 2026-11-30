@@ -458,6 +458,16 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
   // Disable history replay while one is in flight so a rapid second Cmd+Z
   // cannot race a create against the pending delete.
   const fileHistoryMutationPendingRef = useRef(false);
+  function sourceCodeUnits(value: unknown, seen = new Set<object>()): number {
+    if (typeof value === "string") return value.length;
+    if (value === null || typeof value !== "object" || seen.has(value))
+      return 0;
+    seen.add(value);
+    return Object.values(value).reduce(
+      (sum: number, item: unknown) => sum + sourceCodeUnits(item, seen),
+      0,
+    );
+  }
   useEffect(() => {
     const target = window as Window & { __qaRetainedCounts?: () => unknown };
     target.__qaRetainedCounts = () => {
@@ -469,6 +479,39 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
         queries: queries.length,
         activeQueries: queries.filter((q) => q.getObserversCount() > 0).length,
         mutations: mutations.length,
+        retainedCodeUnits: {
+          activeQueryPayloads: sourceCodeUnits(
+            queries
+              .filter((query) => query.getObserversCount() > 0)
+              .map((query) => [query.queryKey, query.state.data]),
+          ),
+          inactiveQueryPayloads: sourceCodeUnits(
+            queries
+              .filter((query) => query.getObserversCount() === 0)
+              .map((query) => [query.queryKey, query.state.data]),
+          ),
+          mutationInputs: sourceCodeUnits(
+            mutations.map((mutation) => mutation.state.variables),
+          ),
+          mutationOutputs: sourceCodeUnits(
+            mutations.map((mutation) => mutation.state.data),
+          ),
+          fileHistory: sourceCodeUnits([
+            fileCreationUndoStackRef.current,
+            fileCreationRedoStackRef.current,
+            fileDeletionUndoStackRef.current,
+            fileDeletionRedoStackRef.current,
+            pendingFileCreationHistoryEntriesRef.current,
+          ]),
+          contentHistory: sourceCodeUnits([
+            contentUndoStackRef.current,
+            contentRedoStackRef.current,
+            localContentUndoStackRef.current,
+            localContentRedoStackRef.current,
+            clipboardPasteUndoStackRef.current,
+            clipboardPasteRedoStackRef.current,
+          ]),
+        },
         creationUndo: fileCreationUndoStackRef.current.length,
         creationRedo: fileCreationRedoStackRef.current.length,
         deletionUndo: fileDeletionUndoStackRef.current.length,
