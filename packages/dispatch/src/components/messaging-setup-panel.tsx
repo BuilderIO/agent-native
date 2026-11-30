@@ -479,8 +479,7 @@ export function MessagingSetupPanel() {
             );
           const configured = !!status?.configured || managedWorkspaceConnected;
           const enabled = !!status?.enabled;
-          const botTokenRevoked =
-            status?.details?.botTokenHealth === "revoked";
+          const botTokenRevoked = status?.details?.botTokenHealth === "revoked";
           const sharedBotTokenRejected =
             botTokenRevoked && status?.details?.botTokenShared === true;
           const legacyBotTokenRejected =
@@ -973,9 +972,12 @@ export function MessagingSetupPanel() {
                             {sharedBotTokenRejected ? (
                               <p className="text-xs text-muted-foreground">
                                 {botTokenError
-                                  ? `${t("messaging.slackBotToken.rejectedReason", {
-                                      code: botTokenError,
-                                    })} `
+                                  ? `${t(
+                                      "messaging.slackBotToken.rejectedReason",
+                                      {
+                                        code: botTokenError,
+                                      },
+                                    )} `
                                   : null}
                                 {t("messaging.slackBotToken.sharedRejected")}
                               </p>
