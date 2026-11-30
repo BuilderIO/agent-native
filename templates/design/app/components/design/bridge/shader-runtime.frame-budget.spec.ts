@@ -216,4 +216,41 @@ describe("GLSL shader runtime — frame budget", () => {
       await page.close();
     },
   );
+  it(
+    "draws a shader mounted while the editor has animations paused",
+    { timeout: 30_000 },
+    async ({ skip }) => {
+      if (!webgl) skip();
+      const { page, frame } = await openScreen(1);
+      await page.evaluate(() => {
+        (
+          document.querySelector("#screen") as HTMLIFrameElement
+        ).contentWindow!.postMessage(
+          { type: "set-animations-paused", paused: true },
+          "*",
+        );
+      });
+      await page.waitForTimeout(100);
+      await frame.evaluate((attr) => {
+        const host = document.createElement("div");
+        host.id = "late";
+        host.setAttribute("data-agent-native-node-id", "late");
+        host.setAttribute(attr, "an-shader-budget01");
+        host.style.cssText = "width:200px;height:100px";
+        document.body.appendChild(host);
+      }, SHADER_FILL_ATTR);
+      // A new canvas starts at 300px; only a draw sizes it to the 200px host.
+      await frame.waitForFunction(
+        () => {
+          const canvas = document.querySelector(
+            "#late canvas[data-an-shader-canvas]",
+          ) as HTMLCanvasElement | null;
+          return canvas?.width === 200;
+        },
+        undefined,
+        { timeout: 5_000 },
+      );
+      await page.close();
+    },
+  );
 });

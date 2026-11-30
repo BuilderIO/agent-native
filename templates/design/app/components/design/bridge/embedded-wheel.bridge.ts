@@ -135,13 +135,24 @@ declare var __INTERACTION_MODE__: boolean;
     return ":root" + (parts.length ? ">" + parts.join(">") : "");
   }
 
-  function animationSafetyRules(): string {
+  // Reset wherever a stylesheet can change, so animationstart never reads
+  // names from a motion style that has since been edited.
+  var managedNamesCache: Set<string> | null = null;
+  function managedNames(): Set<string> {
+    if (managedNamesCache) return managedNamesCache;
     var managed = new Set<string>();
     var styles = document.querySelectorAll("style[data-agent-native-motion]");
     for (var i = 0; i < styles.length; i++) {
       var sheet = (styles[i] as HTMLStyleElement).sheet;
       if (sheet) managedAnimationNames(sheet.cssRules, managed);
     }
+    managedNamesCache = managed;
+    return managed;
+  }
+
+  function animationSafetyRules(): string {
+    managedNamesCache = null;
+    var managed = managedNames();
     var output = "";
     var inspected = new Set<string>();
     frozenAnimationTargets.clear();
@@ -245,6 +256,16 @@ declare var __INTERACTION_MODE__: boolean;
     }
   }
   syncEditingSafetyStyle();
+  // animationSafetyRules walks document.getAnimations(); a burst of mutations
+  // must cost one walk per frame, not one per record batch.
+  var editingSafetySyncFrame: number | null = null;
+  function scheduleEditingSafetySync(): void {
+    if (editingSafetySyncFrame !== null) return;
+    editingSafetySyncFrame = window.requestAnimationFrame(function () {
+      editingSafetySyncFrame = null;
+      syncEditingSafetyStyle();
+    });
+  }
   function inlineAnimationDeclarations(value: string | null): string {
     return (value || "")
       .split(";")
@@ -287,9 +308,13 @@ declare var __INTERACTION_MODE__: boolean;
       if (target && containsFrozenAnimationTarget(target)) return true;
       // A removed node's animations are already cancelled, so check the
       // frozen set directly; its positional rule would hit the next sibling.
+      // Page script removing the freeze style leaves every loop running.
       if (
         Array.from(record.removedNodes).some(function (node) {
-          return node instanceof Element && containsFrozenAnimationTarget(node);
+          return (
+            node === freezeStyle ||
+            (node instanceof Element && containsFrozenAnimationTarget(node))
+          );
         })
       )
         return true;
@@ -306,7 +331,8 @@ declare var __INTERACTION_MODE__: boolean;
           );
         });
     });
-    if (changed) syncEditingSafetyStyle();
+    if (changed) managedNamesCache = null;
+    if (changed && editingSafetyEnabled) scheduleEditingSafetySync();
   }).observe(document.documentElement, {
     childList: true,
     characterData: true,
@@ -317,26 +343,34 @@ declare var __INTERACTION_MODE__: boolean;
   });
   window.addEventListener("resize", function () {
     if (!editingSafetyEnabled) return;
-    syncEditingSafetyStyle();
+    scheduleEditingSafetySync();
   });
-  // :hover, :focus and attribute selectors can start a loop without a mutation.
+  // :hover, :focus and attribute selectors can start a loop, or a managed
+  // animation, without a mutation.
   document.addEventListener(
     "animationstart",
     function (event) {
       var target = event.target;
       if (
-        editingSafetyEnabled &&
-        target instanceof Element &&
-        !frozenAnimationSlots.has(
+        !editingSafetyEnabled ||
+        !(target instanceof Element) ||
+        frozenAnimationSlots.has(
           animationTargetSelector(target) + (event.pseudoElement || ""),
-        ) &&
-        getComputedStyle(target, event.pseudoElement || null)
-          .animationIterationCount.split(",")
-          .some(function (count) {
-            return count.trim() === "infinite";
-          })
+        )
       )
-        syncEditingSafetyStyle();
+        return;
+      var style = getComputedStyle(target, event.pseudoElement || null);
+      var iterations = style.animationIterationCount.split(",");
+      var managed = managedNames();
+      if (
+        style.animationName.split(",").some(function (name, index) {
+          return (
+            managed.has(name.trim()) ||
+            iterations[index % iterations.length].trim() === "infinite"
+          );
+        })
+      )
+        scheduleEditingSafetySync();
     },
     true,
   );
@@ -344,9 +378,9 @@ declare var __INTERACTION_MODE__: boolean;
   document.addEventListener(
     "load",
     function (event) {
-      if (editingSafetyEnabled && event.target instanceof HTMLLinkElement) {
-        syncEditingSafetyStyle();
-      }
+      if (!(event.target instanceof HTMLLinkElement)) return;
+      managedNamesCache = null;
+      if (editingSafetyEnabled) scheduleEditingSafetySync();
     },
     true,
   );
@@ -727,9 +761,54 @@ declare var __INTERACTION_MODE__: boolean;
     }
   }
 
+  var animationsPaused = false;
+  var pausedAnimations: Animation[] = [];
+  function setAnimationsPaused(paused: boolean): void {
+    if (paused === animationsPaused) return;
+    animationsPaused = paused;
+    var style = document.querySelector(
+      "style[data-agent-native-animations-paused]",
+    );
+    if (paused) {
+      if (!style) {
+        style = document.createElement("style");
+        style.setAttribute("data-agent-native-animations-paused", "");
+        style.textContent =
+          "*,*::before,*::after{animation-play-state:paused!important}";
+        (document.head || document.documentElement).appendChild(style);
+      }
+      // The style covers CSS animations; script-driven ones need an explicit
+      // pause. getAnimations() flushes style, so with the style already in
+      // place CSS animations read as paused and stay out of this list. Keep
+      // that order: a CSS animation paused by script ignores the page's own
+      // animation-play-state rules (a :hover pause) from then on.
+      pausedAnimations = document.getAnimations().filter(function (animation) {
+        return animation.playState === "running";
+      });
+      pausedAnimations.forEach(function (animation) {
+        animation.pause();
+      });
+    } else {
+      if (style && style.parentNode) style.parentNode.removeChild(style);
+      pausedAnimations.forEach(function (animation) {
+        if (animation.playState === "paused") animation.play();
+      });
+      pausedAnimations = [];
+    }
+    var svgs = document.querySelectorAll("svg");
+    for (var i = 0; i < svgs.length; i++) {
+      if (paused) svgs[i].pauseAnimations();
+      else svgs[i].unpauseAnimations();
+    }
+  }
+
   function onHostMessage(e: MessageEvent): void {
     if (e.source !== window.parent) return;
     if (!e.data) return;
+    if (e.data.type === "set-animations-paused") {
+      setAnimationsPaused(e.data.paused === true);
+      return;
+    }
     if (e.data.type === "embedded-canvas-pan-cancel") {
       cancelActivePan();
       return;
@@ -770,8 +849,12 @@ declare var __INTERACTION_MODE__: boolean;
             });
           }
         }
-        editingSafetyEnabled = nextEditingSafetyEnabled;
-        syncEditingSafetyStyle();
+        // Every gesture-mode message carries the flag; the mutation observer
+        // keeps the style current, so only a flip needs a getAnimations walk.
+        if (nextEditingSafetyEnabled !== editingSafetyEnabled) {
+          editingSafetyEnabled = nextEditingSafetyEnabled;
+          syncEditingSafetyStyle();
+        }
       }
     }
   }

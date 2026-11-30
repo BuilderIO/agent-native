@@ -254,6 +254,9 @@ const CONTAINER_TYPES = new Set<LayersPanelNodeType | undefined>([
 const SECTION_CODE_ID = "__design_layers_code__";
 const SECTION_ELEMENT_ID = "__design_layers_elements__";
 
+const ROW_WINDOW_OVERSCAN = 12;
+const ROW_WINDOW_BUCKET = 6;
+
 let activeDragState: { sourceId: string; draggedIds: string[] } | null = null;
 let activeDropIntent: LayersPanelMoveIntent | null = null;
 
@@ -970,6 +973,12 @@ function LayersPanelImpl(
     now: 0,
   });
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const rowsTreeRef = useRef<HTMLDivElement>(null);
+  const [rowViewport, setRowViewport] = useState({
+    firstRow: 0,
+    visibleCount: 0,
+    rowHeight: 0,
+  });
   const autoScrollFrameRef = useRef<number | null>(null);
   const autoScrollSpeedRef = useRef(0);
   const [renamingId, setRenamingId] = useState<string | null>(null);
@@ -1077,14 +1086,87 @@ function LayersPanelImpl(
 
   useEffect(() => {
     if (!selectedScrollRowKey) return;
-    const frame = window.requestAnimationFrame(() => {
-      rowElementRefs.current
-        .get(selectedScrollRowKey)
-        ?.querySelector<HTMLElement>("[data-layer-row-icon]")
-        ?.scrollIntoView({ block: "nearest", inline: "nearest" });
-    });
+    const frame = window.requestAnimationFrame(() =>
+      scrollRowIntoViewRef.current(selectedScrollRowKey),
+    );
     return () => window.cancelAnimationFrame(frame);
   }, [selectedScrollRowKey]);
+
+  const rowsTreeOffset = useCallback(() => {
+    const container = scrollContainerRef.current;
+    const tree = rowsTreeRef.current;
+    if (!container || !tree) return 0;
+    return (
+      tree.getBoundingClientRect().top -
+      container.getBoundingClientRect().top +
+      container.scrollTop
+    );
+  }, []);
+
+  const measureRowViewport = useCallback(() => {
+    const container = scrollContainerRef.current;
+    if (!container) return;
+    const firstRowElement = rowElementRefs.current.values().next().value as
+      | HTMLDivElement
+      | undefined;
+    const rowHeight = firstRowElement?.offsetHeight ?? 0;
+    const height = container.clientHeight;
+    const next =
+      rowHeight > 0 && height > 0
+        ? {
+            firstRow:
+              Math.floor(
+                Math.max(0, container.scrollTop - rowsTreeOffset()) /
+                  rowHeight /
+                  ROW_WINDOW_BUCKET,
+              ) * ROW_WINDOW_BUCKET,
+            visibleCount: Math.ceil(height / rowHeight),
+            rowHeight,
+          }
+        : { firstRow: 0, visibleCount: 0, rowHeight: 0 };
+    setRowViewport((current) =>
+      current.firstRow === next.firstRow &&
+      current.visibleCount === next.visibleCount &&
+      current.rowHeight === next.rowHeight
+        ? current
+        : next,
+    );
+  }, [rowsTreeOffset]);
+
+  useLayoutEffect(() => {
+    measureRowViewport();
+    const container = scrollContainerRef.current;
+    if (!container || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(measureRowViewport);
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [layersExpanded, measureRowViewport, visibleRows.length]);
+
+  const scrollRowIntoView = useCallback(
+    (rowKey: string) => {
+      const element = rowElementRefs.current.get(rowKey);
+      if (element) {
+        element
+          .querySelector<HTMLElement>("[data-layer-row-icon]")
+          ?.scrollIntoView({ block: "nearest", inline: "nearest" });
+        return;
+      }
+      const container = scrollContainerRef.current;
+      const index = visibleRowsRef.current.findIndex(
+        (row) => row.rowKey === rowKey,
+      );
+      if (!container || index < 0 || rowViewport.rowHeight <= 0) return;
+      const top = rowsTreeOffset() + index * rowViewport.rowHeight;
+      const bottom = top + rowViewport.rowHeight;
+      if (top < container.scrollTop) container.scrollTop = top;
+      else if (bottom > container.scrollTop + container.clientHeight)
+        container.scrollTop = bottom - container.clientHeight;
+    },
+    [rowViewport.rowHeight, rowsTreeOffset],
+  );
+
+  const scrollRowIntoViewRef = useRef(scrollRowIntoView);
+  scrollRowIntoViewRef.current = scrollRowIntoView;
 
   const selectNode = useCallback(
     (
@@ -1258,6 +1340,29 @@ function LayersPanelImpl(
       }
     },
     [commitRename, startRename],
+  );
+
+  const mountedRowRange = (() => {
+    if (rowViewport.rowHeight <= 0 || rowViewport.visibleCount <= 0)
+      return { start: 0, end: visibleRows.length };
+    let start = Math.max(0, rowViewport.firstRow - ROW_WINDOW_OVERSCAN);
+    let end = Math.min(
+      visibleRows.length,
+      rowViewport.firstRow + rowViewport.visibleCount + ROW_WINDOW_OVERSCAN,
+    );
+    for (const pinnedId of [renamingId, activeDragState?.sourceId]) {
+      if (!pinnedId) continue;
+      const index = visibleRows.findIndex((row) => row.node.id === pinnedId);
+      if (index < 0) continue;
+      start = Math.min(start, index);
+      end = Math.max(end, index + 1);
+    }
+    return { start, end };
+  })();
+
+  const mountedRows = visibleRows.slice(
+    mountedRowRange.start,
+    mountedRowRange.end,
   );
 
   const hasAnyRows = roots.length > 0;
@@ -1661,17 +1766,27 @@ function LayersPanelImpl(
           ref={scrollContainerRef}
           hidden={!layersExpanded}
           className="min-h-0 flex-1 overflow-auto overscroll-contain pb-1"
+          onScroll={measureRowViewport}
           onDragOver={handleRowsDragOver}
           onDrop={stopAutoScroll}
           onDragEnd={stopAutoScroll}
         >
           {visibleRows.length ? (
             <div
+              ref={rowsTreeRef}
               className="w-full min-w-0"
               role="tree"
               aria-label={labels.title}
             >
-              {visibleRows.map((row) => {
+              {mountedRowRange.start > 0 ? (
+                <div
+                  aria-hidden="true"
+                  style={{
+                    height: mountedRowRange.start * rowViewport.rowHeight,
+                  }}
+                />
+              ) : null}
+              {mountedRows.map((row) => {
                 const isSelected = selectedIdSet.has(row.node.id);
                 const isInSelectedSubtree = row.ancestorIds.some((id) =>
                   selectedIdSet.has(id),
@@ -1725,6 +1840,16 @@ function LayersPanelImpl(
                   />
                 );
               })}
+              {mountedRowRange.end < visibleRows.length ? (
+                <div
+                  aria-hidden="true"
+                  style={{
+                    height:
+                      (visibleRows.length - mountedRowRange.end) *
+                      rowViewport.rowHeight,
+                  }}
+                />
+              ) : null}
             </div>
           ) : (
             <div className="px-4 py-8 text-center text-xs text-muted-foreground">
@@ -1785,7 +1910,9 @@ interface LayerRowProps {
   visibleRowsRef: RefObject<FlatLayerRow[]>;
   rootsRef: RefObject<LayersPanelNode[]>;
   searchQuery: string;
-  onOpenContextMenu?: (point: { clientX: number; clientY: number }) => void;
+  onOpenContextMenu?:
+    | ((point: { clientX: number; clientY: number }) => void)
+    | undefined;
 }
 
 function LayerDropIndicator({
@@ -1878,17 +2005,18 @@ const LayerRow = memo(function LayerRow({
   };
   useEffect(() => clearSpringLoadTimer, []);
 
-  const readSelectedIdsFromTree = (target: HTMLElement): string[] => {
-    const tree = target.closest('[role="tree"]');
-    if (!tree)
-      return selectedIdsRef.current.filter((id) => !id.startsWith("__"));
-    return Array.from(
-      tree.querySelectorAll<HTMLElement>(
-        '[role="treeitem"][aria-selected="true"] [data-layer-row-button][data-layer-node-id]',
-      ),
-    )
-      .map((button) => button.dataset.layerNodeId)
-      .filter((id): id is string => Boolean(id && !id.startsWith("__")));
+  // Read from the rows, not the DOM: the tree only mounts the rows near the
+  // viewport.
+  const readSelectedIdsFromTree = (): string[] => {
+    const selected = new Set(selectedIdsRef.current);
+    return visibleRowsRef.current
+      .filter(
+        ({ node }) =>
+          node.selectable !== false &&
+          selected.has(node.id) &&
+          !node.id.startsWith("__"),
+      )
+      .map(({ node }) => node.id);
   };
 
   const handlePointerSelect = (event: MouseEvent<HTMLElement>) => {
@@ -1902,7 +2030,7 @@ const LayerRow = memo(function LayerRow({
       nativeEvent.ctrlKey;
     onSelect(node.id, {
       additive,
-      currentSelectedIds: readSelectedIdsFromTree(event.currentTarget),
+      currentSelectedIds: readSelectedIdsFromTree(),
       range: event.shiftKey,
       source: "pointer",
     });
@@ -1945,7 +2073,7 @@ const LayerRow = memo(function LayerRow({
       if (!selectable) return;
       onSelect(node.id, {
         additive: event.metaKey || event.ctrlKey,
-        currentSelectedIds: readSelectedIdsFromTree(event.currentTarget),
+        currentSelectedIds: readSelectedIdsFromTree(),
         range: event.shiftKey,
         source: "keyboard",
       });
@@ -2285,7 +2413,7 @@ const LayerRow = memo(function LayerRow({
                 : undefined,
             )}
           >
-            {node.icon ?? <LayerGlyph node={node} />}
+            {node.icon ?? <MemoLayerGlyph node={node} />}
           </span>
           {isRenaming ? (
             <input
@@ -2591,6 +2719,15 @@ function LayerGlyph({
       return <IconArtboard className={common} />;
   }
 }
+
+const MemoLayerGlyph = memo(
+  LayerGlyph,
+  (previous, next) =>
+    previous.node.type === next.node.type &&
+    previous.node.layout === next.node.layout &&
+    previous.node.tagName === next.node.tagName &&
+    previous.node.detail === next.node.detail,
+);
 
 export function shapeLayerUsesLayoutGlyph(
   node: Pick<LayersPanelNode, "type" | "layout">,

@@ -228,6 +228,34 @@ const DUPLICATE_DRAG_THRESHOLD = 6;
 const DRAG_THRESHOLD = 3;
 const CROSS_SCREEN_MODIFIER_SNAPSHOT_TIMEOUT_MS = 50;
 
+function postAnimationsPaused(iframe: HTMLIFrameElement, paused: boolean) {
+  iframe.contentWindow?.postMessage(
+    { type: "set-animations-paused", paused },
+    "*",
+  );
+}
+
+function marqueeStyle(rect: MarqueeRect, pan: Point, scale: number) {
+  return {
+    left: `${pan.x + (SURFACE_PADDING + rect.x) * scale}px`,
+    top: `${pan.y + (SURFACE_PADDING + rect.y) * scale}px`,
+    width: `${Math.max(1, rect.width * scale)}px`,
+    height: `${Math.max(1, rect.height * scale)}px`,
+  };
+}
+
+function sameRect(
+  a: { left: number; top: number; width: number; height: number },
+  b: { left: number; top: number; width: number; height: number },
+) {
+  return (
+    a.left === b.left &&
+    a.top === b.top &&
+    a.width === b.width &&
+    a.height === b.height
+  );
+}
+
 function eventEpochMilliseconds(eventTimeStamp: number): number {
   return eventTimeStamp >= 1_000_000_000_000
     ? eventTimeStamp
@@ -568,6 +596,7 @@ import {
   orderByViewportDistance,
   OVERVIEW_LIVE_SCREEN_BUDGET,
   OVERVIEW_PAINT_OVERSCAN_FACTOR,
+  resolveAnimationPausedScreenIds,
   OVERVIEW_STATIC_PREVIEW_OVERSCAN_FACTOR,
   requiresOverviewLevelOfDetail,
   resolveLiveEditorScreenIds,
@@ -947,6 +976,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
   // Interact hands the focused screen to the page: the camera takes no wheel,
   // drag or key then, and cancels none of them.
   const focusedInteractRef = useRef(false);
+  const focusedInteractScreenIdRef = useRef<string | null>(null);
   const panPreviousCursorRef = useRef<string | null>(null);
   const initialCanvasFocusPendingRef = useRef(true);
   const initialCanvasFocusAttemptedRef = useRef(false);
@@ -2726,6 +2756,10 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       return;
     }
     handledClearSelectionRequestRef.current = clearSelectionRequest;
+    // A marquee that drops to no layers asks for this mid-drag. It sets the
+    // selection and the rectangle on every move, so clearing here only blanks
+    // both until the next move.
+    if (dragState.current?.type === "marquee") return;
     updateSelectedDraftIds(() => []);
     updateSelectedIds(() => []);
     setMarquee(null);
@@ -6326,7 +6360,10 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       e.stopPropagation();
       drillInRequestRef.current += 1;
       const cachedSurfaceRect = surfaceRef.current?.getBoundingClientRect();
-      const getCanvasPointFromCachedRect = (clientX: number, clientY: number) =>
+      const getCanvasPointFromCachedRect = (
+        clientX: number,
+        clientY: number,
+      ) =>
         cachedSurfaceRect
           ? screenToCanvasPoint(
               { x: clientX, y: clientY },
@@ -6502,7 +6539,9 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
         pendingMarqueeCollections.push(collection);
       };
       dragState.current = marqueeState;
-      setMarquee({ ...originCanvas, width: 0, height: 0 });
+      const originMarquee = { ...originCanvas, width: 0, height: 0 };
+      marqueeRef.current = originMarquee;
+      setMarquee(originMarquee);
       if (!e.shiftKey) {
         updateSelectedIds(() => [], {
           source: "marquee",
@@ -6550,7 +6589,25 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
 
         if (!state.hasMoved) return;
 
-        setMarquee(rect);
+        // The rectangle moves every frame; a state update would re-render the
+        // whole canvas for it, so it is written to the DOM and render reads
+        // marqueeRef. A clear-selection request nulls the state mid-drag (the
+        // effect then nulls the ref); the next move mounts it again.
+        const marqueeOverlay =
+          marqueeRef.current !== null ? marqueeOverlayRef.current : null;
+        marqueeRef.current = rect;
+        if (marqueeOverlay) {
+          Object.assign(
+            marqueeOverlay.style,
+            marqueeStyle(
+              rect,
+              panRef.current,
+              Math.max(0.0001, zoomRef.current / 100),
+            ),
+          );
+        } else {
+          setMarquee(rect);
+        }
 
         const chromeScale = chromeScaleFromZoom(zoomRef.current);
         const screenEntries = getSelectableFrameEntries();
@@ -8754,7 +8811,10 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       // write-then-read thrash), scoped to primitive/layer drags specifically
       // (the only path that reaches that branch).
       const cachedSurfaceRect = surfaceRef.current?.getBoundingClientRect();
-      const getCanvasPointFromCachedRect = (clientX: number, clientY: number) =>
+      const getCanvasPointFromCachedRect = (
+        clientX: number,
+        clientY: number,
+      ) =>
         cachedSurfaceRect
           ? screenToCanvasPoint(
               { x: clientX, y: clientY },
@@ -10426,7 +10486,59 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     [activeTool, localActiveTool, updateAltHoverMeasurement, updatePenPointer],
   );
 
+  const pausedAnimationScreenIdsRef = useRef<ReadonlySet<string>>(new Set());
+  const animationPauseInputsRef = useRef<{
+    candidates: unknown;
+    zoom: number;
+    focusedScreenId: string | null;
+  } | null>(null);
+  const syncScreenAnimationPause = useCallback(() => {
+    const candidates = screenPaintCandidatesRef.current;
+    const zoom = zoomRef.current;
+    const focusedScreenId = focusedInteractScreenIdRef.current;
+    const last = animationPauseInputsRef.current;
+    if (
+      last &&
+      last.candidates === candidates &&
+      last.zoom === zoom &&
+      last.focusedScreenId === focusedScreenId
+    )
+      return;
+    animationPauseInputsRef.current = { candidates, zoom, focusedScreenId };
+    const next = resolveAnimationPausedScreenIds(
+      candidates,
+      zoom,
+      focusedScreenId,
+    );
+    const previous = pausedAnimationScreenIdsRef.current;
+    pausedAnimationScreenIdsRef.current = next;
+    for (const { element, screenId } of screenPaintTargetsRef.current) {
+      const paused = next.has(screenId);
+      if (paused !== previous.has(screenId))
+        element
+          .querySelectorAll("iframe")
+          .forEach((iframe) => postAnimationsPaused(iframe, paused));
+    }
+  }, []);
+
+  // A screen that boots while paused has no earlier message to replay.
+  useEffect(() => {
+    const surface = surfaceRef.current;
+    if (!surface) return;
+    const onFrameLoad = (event: Event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLIFrameElement)) return;
+      const shell = target.closest<HTMLElement>("[data-screen-shell]");
+      const screenId = shell?.dataset.frameId;
+      if (screenId && pausedAnimationScreenIdsRef.current.has(screenId))
+        postAnimationsPaused(target, true);
+    };
+    surface.addEventListener("load", onFrameLoad, true);
+    return () => surface.removeEventListener("load", onFrameLoad, true);
+  }, []);
+
   const syncScreenPaintSuppression = useCallback(() => {
+    syncScreenAnimationPause();
     const culledPaintScreenIds = new Set<string>();
     if (isWheelCameraGestureActive()) {
       for (const candidate of screenPaintCandidatesRef.current) {
@@ -10456,7 +10568,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
         ? { deferHide: (screenId) => culledPaintScreenIds.has(screenId) }
         : undefined,
     );
-  }, []);
+  }, [syncScreenAnimationPause]);
 
   const applyViewToDom = useCallback(() => {
     lastCameraMoveAtRef.current = performance.now();
@@ -10545,10 +10657,10 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     const marqueeOverlay = marqueeOverlayRef.current;
     const activeMarquee = marqueeRef.current;
     if (marqueeOverlay && activeMarquee) {
-      marqueeOverlay.style.left = `${p.x + (SURFACE_PADDING + activeMarquee.x) * nextScale}px`;
-      marqueeOverlay.style.top = `${p.y + (SURFACE_PADDING + activeMarquee.y) * nextScale}px`;
-      marqueeOverlay.style.width = `${Math.max(1, activeMarquee.width * nextScale)}px`;
-      marqueeOverlay.style.height = `${Math.max(1, activeMarquee.height * nextScale)}px`;
+      Object.assign(
+        marqueeOverlay.style,
+        marqueeStyle(activeMarquee, p, nextScale),
+      );
     }
     syncScreenPaintSuppression();
   }, [needsLiveEditorAdmission, syncScreenPaintSuppression]);
@@ -11476,6 +11588,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
   }, [setAltHoverMeasurement]);
 
   const scale = canvasZoom / 100;
+  const liveMarquee = marquee ? (marqueeRef.current ?? marquee) : null;
   const chromeScale = scale > 0 ? 1 / scale : 1;
   // Where a newly generated screen lands: right of the existing screens, the
   // same gap `nextCanvasFramePosition` places it at.
@@ -11937,6 +12050,9 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       : undefined;
   const focusedInteract = Boolean(focusedInteractFrame);
   focusedInteractRef.current = focusedInteract;
+  focusedInteractScreenIdRef.current = focusedInteract
+    ? interactScreenId
+    : null;
   useLayoutEffect(() => {
     renderedFrameGeometryRef.current = Object.fromEntries(
       canvasFrames.map(({ screen, geometry }) => [screen.id, geometry]),
@@ -12334,7 +12450,12 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
 
   useEffect(() => {
     syncScreenPaintSuppression();
-  }, [screenCullTierById, syncScreenPaintSuppression]);
+  }, [
+    focusedInteract,
+    interactScreenId,
+    screenCullTierById,
+    syncScreenPaintSuppression,
+  ]);
 
   const topScreenId = useMemo(
     () =>
@@ -12611,7 +12732,8 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     pinned: readonly string[];
     settledPinned: readonly string[];
     preview: readonly string[];
-  }>({ pinned: [], settledPinned: [], preview: [] });
+    inView: readonly string[];
+  }>({ pinned: [], settledPinned: [], preview: [], inView: [] });
   const sourceDemandKey = useMemo(() => {
     // Re-ranking previews on every pan frame would re-render the editor per
     // frame; they follow the camera once it rests. Without live-editor
@@ -12680,8 +12802,11 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     const preview = (cameraMoving ? previous.preview : demand.preview).filter(
       (id) => !pinnedSet.has(id),
     );
-    sourceDemandRef.current = { pinned, settledPinned, preview };
-    return JSON.stringify({ pinned, preview });
+    const inView = (cameraMoving ? previous.inView : demand.inView).filter(
+      (id) => !pinnedSet.has(id),
+    );
+    sourceDemandRef.current = { pinned, settledPinned, preview, inView };
+    return JSON.stringify({ pinned, preview, inView });
   }, [
     activeId,
     admittedIframeIds,
@@ -12706,6 +12831,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       JSON.parse(sourceDemandKey) as {
         pinned: string[];
         preview: string[];
+        inView: string[];
       },
     );
   }, [onSourceDemandChange, sourceDemandKey]);
@@ -12714,7 +12840,12 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
   // Sources stay cached after the overview goes, but nothing it pinned is
   // held: the next view pins what it shows.
   useEffect(
-    () => () => onSourceDemandChangeRef.current?.({ pinned: [], preview: [] }),
+    () => () =>
+      onSourceDemandChangeRef.current?.({
+        pinned: [],
+        preview: [],
+        inView: [],
+      }),
     [],
   );
   const selectedFrameEntries = useMemo(
@@ -12751,14 +12882,17 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       );
       if (!iframe || iframe.contentWindow !== event.source) return;
       const rect = data.rect;
-      setScreenLayerSelection((current) =>
-        rect &&
-        [rect.left, rect.top, rect.width, rect.height].every(Number.isFinite)
-          ? { screenId, rect }
-          : current?.screenId === screenId
-            ? null
-            : current,
-      );
+      setScreenLayerSelection((current) => {
+        if (
+          !rect ||
+          ![rect.left, rect.top, rect.width, rect.height].every(Number.isFinite)
+        ) {
+          return current?.screenId === screenId ? null : current;
+        }
+        if (current?.screenId === screenId && sameRect(current.rect, rect))
+          return current;
+        return { screenId, rect };
+      });
     };
     window.addEventListener("message", handleScreenSelectionBounds);
     return () =>
@@ -13760,16 +13894,12 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
         />
       ) : null}
 
-      {marquee ? (
+      {liveMarquee ? (
         <span
           ref={marqueeOverlayRef}
+          data-canvas-marquee
           className="pointer-events-none absolute z-40 border border-[var(--design-editor-accent-color)] bg-[var(--design-editor-selection-color)]"
-          style={{
-            left: pan.x + (SURFACE_PADDING + marquee.x) * scale,
-            top: pan.y + (SURFACE_PADDING + marquee.y) * scale,
-            width: Math.max(1, marquee.width * scale),
-            height: Math.max(1, marquee.height * scale),
-          }}
+          style={marqueeStyle(liveMarquee, pan, scale)}
         />
       ) : null}
 
@@ -14945,13 +15075,16 @@ const Screen = memo(function Screen({
   const t = useT();
   const browserOrigin = useBrowserOrigin();
   const previewUrl = metadata.previewUrl ?? getPreviewUrl(screen.content);
+  // A render per board-wide prop change must not rescan every hydrated screen.
+  const hasEffectsManifest = useMemo(
+    () => screen.content.includes("application/x-agent-native-effects"),
+    [screen.content],
+  );
   const { syncFrame: syncNativeShaderApprovals, approvedDefinitionHashes } =
     useNativeShaderApprovals({
       designId,
       fileId: screen.id,
-      enabled:
-        !previewUrl &&
-        screen.content.includes("application/x-agent-native-effects"),
+      enabled: !previewUrl && hasEffectsManifest,
     });
   const display = screenDisplayName(screen, metadata);
   const externalPreviewPendingOrigin = Boolean(previewUrl && !browserOrigin);
@@ -15671,7 +15804,7 @@ function sameBreakpointMeasuredHeights(
   return true;
 }
 
-function areScreenPropsEqual(prev: ScreenProps, next: ScreenProps) {
+export function areScreenPropsEqual(prev: ScreenProps, next: ScreenProps) {
   return (
     prev.screen === next.screen &&
     prev.screenRootComputedStyles === next.screenRootComputedStyles &&
@@ -15696,7 +15829,9 @@ function areScreenPropsEqual(prev: ScreenProps, next: ScreenProps) {
     prev.onStaticPreviewGone === next.onStaticPreviewGone &&
     prev.onHoverIntent === next.onHoverIntent &&
     prev.snapshotHtml === next.snapshotHtml &&
-    prev.renderBreakpointContent === next.renderBreakpointContent &&
+    // Only a screen with breakpoint frames renders through it.
+    (!next.screen.breakpointWidths?.length ||
+      prev.renderBreakpointContent === next.renderBreakpointContent) &&
     prev.getBootReadyCallback === next.getBootReadyCallback &&
     prev.getBootStartCallback === next.getBootStartCallback &&
     prev.getRuntimeReloadCallback === next.getRuntimeReloadCallback &&

@@ -23,6 +23,7 @@ import type { QueryClient } from "@tanstack/react-query";
 import {
   useState,
   useEffect,
+  startTransition,
   useCallback,
   useRef,
   useMemo,
@@ -1802,11 +1803,11 @@ export function useEditorActiveScreenAndGeometry({
 
   const handleZoomIn = useCallback(() => {
     trace("tool", "zoom-in", {});
-    setZoom((z) => getNextZoomStepUp(z));
+    startTransition(() => setZoom((z) => getNextZoomStepUp(z)));
   }, [setZoom]);
 
   const handleZoomOut = useCallback(() => {
-    setZoom((z) => getNextZoomStepDown(z));
+    startTransition(() => setZoom((z) => getNextZoomStepDown(z)));
   }, [setZoom]);
   const handleInteractDeviceChange = useCallback((name: string) => {
     setInteractDeviceName(name);

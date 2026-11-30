@@ -181,6 +181,7 @@ export interface MultiScreenCanvasProps {
   onSourceDemandChange?: (demand: {
     pinned: readonly string[];
     preview: readonly string[];
+    inView: readonly string[];
   }) => void;
   onSourceRetry?: (screenId: string) => void;
   zoom: number;

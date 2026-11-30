@@ -4837,9 +4837,12 @@ const AgentKitAssistantChatBody = forwardRef<
         .filter((candidate) => candidate.key !== item.key)
         .concat(item);
       publishAgentChatContextItems(next);
-      setContextItems(
-        filterAgentChatContextItems(next, props.contextNamespace, threadId),
-      );
+      const stage = () =>
+        setContextItems(
+          filterAgentChatContextItems(next, props.contextNamespace, threadId),
+        );
+      if (focus) stage();
+      else React.startTransition(stage);
       if (focus) requestComposerFocus(threadId);
     },
     [props.contextNamespace, requestComposerFocus, threadId],
@@ -4864,8 +4867,10 @@ const AgentKitAssistantChatBody = forwardRef<
         (item) => item.key !== targetKey,
       );
       publishAgentChatContextItems(next);
-      setContextItems(
-        filterAgentChatContextItems(next, props.contextNamespace, threadId),
+      React.startTransition(() =>
+        setContextItems(
+          filterAgentChatContextItems(next, props.contextNamespace, threadId),
+        ),
       );
     },
     [props.contextNamespace, threadId],

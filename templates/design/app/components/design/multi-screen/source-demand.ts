@@ -18,6 +18,8 @@ export interface SourceDemand {
   pinned: string[];
   /** Sources for static previews, nearest the viewport first; evictable. */
   preview: string[];
+  /** The previews on screen now, nearest first; the byte budget never turns these away. */
+  inView: string[];
 }
 
 /** Every screen that can paint at once: the live pool plus the static pool. */
@@ -81,7 +83,8 @@ export function selectSourceDemand({
   const live = orderedLiveCandidates
     .slice(0, OVERVIEW_LIVE_SCREEN_BUDGET)
     .map((frame) => frame.id);
-  if (!viewport) return { pinned: [...protectedSet, ...live], preview: [] };
+  if (!viewport)
+    return { pinned: [...protectedSet, ...live], preview: [], inView: [] };
   const liveSet = new Set(live);
   const painted = frames
     .filter(
@@ -113,9 +116,14 @@ export function selectSourceDemand({
     previewOrder === "board"
       ? band.map(({ id }) => id)
       : orderByViewportDistance(band, viewport);
-  const preview = [...order(onScreen), ...order(nearby)].slice(
+  const onScreenIds = order(onScreen);
+  const preview = [...onScreenIds, ...order(nearby)].slice(
     0,
     Math.max(0, Math.floor(previewBudget)),
   );
-  return { pinned, preview };
+  return {
+    pinned,
+    preview,
+    inView: onScreenIds.slice(0, preview.length),
+  };
 }

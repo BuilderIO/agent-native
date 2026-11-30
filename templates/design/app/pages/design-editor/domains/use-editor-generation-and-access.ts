@@ -23,6 +23,7 @@ import { designRepromptPendingStateKey } from "@shared/node-rewrite";
 import { readDesignReviewSummary } from "@shared/review-summary";
 import { sourceContentHash } from "@shared/source-workspace";
 import {
+  startTransition,
   useState,
   useEffect,
   useLayoutEffect,
@@ -831,15 +832,23 @@ export function useEditorGenerationAndAccess({
   const [previewSourceIds, setPreviewSourceIds] = useState<readonly string[]>(
     [],
   );
+  const [inViewSourceIds, setInViewSourceIds] = useState<readonly string[]>([]);
   const onSourceDemandChange = useCallback(
-    (demand: { pinned: readonly string[]; preview: readonly string[] }) => {
+    (demand: {
+      pinned: readonly string[];
+      preview: readonly string[];
+      inView: readonly string[];
+    }) => {
       const keep = (ids: readonly string[]) => (previous: readonly string[]) =>
         previous.length === ids.length &&
         previous.every((id, index) => id === ids[index])
           ? previous
           : ids;
-      setVisibleSourceIds(keep(demand.pinned));
-      setPreviewSourceIds(keep(demand.preview));
+      startTransition(() => {
+        setVisibleSourceIds(keep(demand.pinned));
+        setPreviewSourceIds(keep(demand.preview));
+        setInViewSourceIds(keep(demand.inView));
+      });
     },
     [],
   );
@@ -892,6 +901,7 @@ export function useEditorGenerationAndAccess({
     pinnedSourceIds,
     dirtySourceIds,
     previewSourceIds,
+    inViewSourceIds,
   );
   const hydratedFilesCacheRef = useRef<IdentityCache<DesignFile | null>>(
     new Map(),

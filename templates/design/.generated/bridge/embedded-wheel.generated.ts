@@ -54,13 +54,21 @@ export const embeddedWheelBridgeScript: string = `"use strict";
       }
       return ":root" + (parts.length ? ">" + parts.join(">") : "");
     }
-    function animationSafetyRules() {
+    var managedNamesCache = null;
+    function managedNames() {
+      if (managedNamesCache) return managedNamesCache;
       var managed = /* @__PURE__ */ new Set();
       var styles = document.querySelectorAll("style[data-agent-native-motion]");
       for (var i = 0; i < styles.length; i++) {
         var sheet = styles[i].sheet;
         if (sheet) managedAnimationNames(sheet.cssRules, managed);
       }
+      managedNamesCache = managed;
+      return managed;
+    }
+    function animationSafetyRules() {
+      managedNamesCache = null;
+      var managed = managedNames();
       var output = "";
       var inspected = /* @__PURE__ */ new Set();
       frozenAnimationTargets.clear();
@@ -128,6 +136,14 @@ export const embeddedWheelBridgeScript: string = `"use strict";
       }
     }
     syncEditingSafetyStyle();
+    var editingSafetySyncFrame = null;
+    function scheduleEditingSafetySync() {
+      if (editingSafetySyncFrame !== null) return;
+      editingSafetySyncFrame = window.requestAnimationFrame(function() {
+        editingSafetySyncFrame = null;
+        syncEditingSafetyStyle();
+      });
+    }
     function inlineAnimationDeclarations(value) {
       return (value || "").split(";").filter(function(declaration) {
         return /^\\s*(?:--[\\w-]+|(?:-webkit-)?animation(?:-[\\w-]+)?)\\s*:/.test(
@@ -156,14 +172,15 @@ export const embeddedWheelBridgeScript: string = `"use strict";
         }
         if (target && containsFrozenAnimationTarget(target)) return true;
         if (Array.from(record.removedNodes).some(function(node) {
-          return node instanceof Element && containsFrozenAnimationTarget(node);
+          return node === freezeStyle || node instanceof Element && containsFrozenAnimationTarget(node);
         }))
           return true;
         return Array.from(record.addedNodes).concat(Array.from(record.removedNodes)).some(function(node) {
           return node instanceof Element && node !== freezeStyle && !node.hasAttribute("data-agent-native-edit-overlay") && (node.matches("style") || !!node.querySelector("style") || node.getAnimations({ subtree: true }).length > 0);
         });
       });
-      if (changed) syncEditingSafetyStyle();
+      if (changed) managedNamesCache = null;
+      if (changed && editingSafetyEnabled) scheduleEditingSafetySync();
     }).observe(document.documentElement, {
       childList: true,
       characterData: true,
@@ -174,27 +191,32 @@ export const embeddedWheelBridgeScript: string = `"use strict";
     });
     window.addEventListener("resize", function() {
       if (!editingSafetyEnabled) return;
-      syncEditingSafetyStyle();
+      scheduleEditingSafetySync();
     });
     document.addEventListener(
       "animationstart",
       function(event) {
         var target = event.target;
-        if (editingSafetyEnabled && target instanceof Element && !frozenAnimationSlots.has(
+        if (!editingSafetyEnabled || !(target instanceof Element) || frozenAnimationSlots.has(
           animationTargetSelector(target) + (event.pseudoElement || "")
-        ) && getComputedStyle(target, event.pseudoElement || null).animationIterationCount.split(",").some(function(count) {
-          return count.trim() === "infinite";
+        ))
+          return;
+        var style = getComputedStyle(target, event.pseudoElement || null);
+        var iterations = style.animationIterationCount.split(",");
+        var managed = managedNames();
+        if (style.animationName.split(",").some(function(name, index) {
+          return managed.has(name.trim()) || iterations[index % iterations.length].trim() === "infinite";
         }))
-          syncEditingSafetyStyle();
+          scheduleEditingSafetySync();
       },
       true
     );
     document.addEventListener(
       "load",
       function(event) {
-        if (editingSafetyEnabled && event.target instanceof HTMLLinkElement) {
-          syncEditingSafetyStyle();
-        }
+        if (!(event.target instanceof HTMLLinkElement)) return;
+        managedNamesCache = null;
+        if (editingSafetyEnabled) scheduleEditingSafetySync();
       },
       true
     );
@@ -496,9 +518,47 @@ export const embeddedWheelBridgeScript: string = `"use strict";
         postToParent({ type: "design-hotkey-up", key: e.key, code: e.code });
       }
     }
+    var animationsPaused = false;
+    var pausedAnimations = [];
+    function setAnimationsPaused(paused) {
+      if (paused === animationsPaused) return;
+      animationsPaused = paused;
+      var style = document.querySelector(
+        "style[data-agent-native-animations-paused]"
+      );
+      if (paused) {
+        if (!style) {
+          style = document.createElement("style");
+          style.setAttribute("data-agent-native-animations-paused", "");
+          style.textContent = "*,*::before,*::after{animation-play-state:paused!important}";
+          (document.head || document.documentElement).appendChild(style);
+        }
+        pausedAnimations = document.getAnimations().filter(function(animation) {
+          return animation.playState === "running";
+        });
+        pausedAnimations.forEach(function(animation) {
+          animation.pause();
+        });
+      } else {
+        if (style && style.parentNode) style.parentNode.removeChild(style);
+        pausedAnimations.forEach(function(animation) {
+          if (animation.playState === "paused") animation.play();
+        });
+        pausedAnimations = [];
+      }
+      var svgs = document.querySelectorAll("svg");
+      for (var i = 0; i < svgs.length; i++) {
+        if (paused) svgs[i].pauseAnimations();
+        else svgs[i].unpauseAnimations();
+      }
+    }
     function onHostMessage(e) {
       if (e.source !== window.parent) return;
       if (!e.data) return;
+      if (e.data.type === "set-animations-paused") {
+        setAnimationsPaused(e.data.paused === true);
+        return;
+      }
       if (e.data.type === "embedded-canvas-pan-cancel") {
         cancelActivePan();
         return;
@@ -539,8 +599,10 @@ export const embeddedWheelBridgeScript: string = `"use strict";
               });
             }
           }
-          editingSafetyEnabled = nextEditingSafetyEnabled;
-          syncEditingSafetyStyle();
+          if (nextEditingSafetyEnabled !== editingSafetyEnabled) {
+            editingSafetyEnabled = nextEditingSafetyEnabled;
+            syncEditingSafetyStyle();
+          }
         }
       }
     }

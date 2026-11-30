@@ -21,17 +21,21 @@ export function createSourceDependencyIndex(
   };
 }
 
-function sourceReferences(content: string): string[] {
+export function sourceReferences(content: string): string[] {
   const references: string[] = [];
+  // The value is matched with a negated class, not a lazy `.*?\1`: a screen
+  // inlines multi-megabyte data URLs, and the lazy form walks them one
+  // character at a time on the render path.
   const html =
-    /<(?:link|script|img|source|use)\b[^>]*?\b(?:href|src)\s*=\s*(["'])(.*?)\1/gi;
+    /<(?:link|script|img|source|use)\b[^>]*?\b(?:href|src)\s*=\s*(?:"([^"\n\r\u2028\u2029]*)"|'([^'\n\r\u2028\u2029]*)')/gi;
   const imports =
     /(?:\bfrom\s*|\bimport\s*(?:\(\s*)?|@import\s*(?:url\(\s*)?)(["'])(.*?)\1/g;
-  for (const pattern of [html, imports]) {
-    for (const match of content.matchAll(pattern)) {
-      const value = match.slice(2, 3).shift();
-      if (value !== undefined) references.push(value);
-    }
+  for (const match of content.matchAll(html)) {
+    references.push(match[1] ?? match[2] ?? "");
+  }
+  for (const match of content.matchAll(imports)) {
+    const value = match.slice(2, 3).shift();
+    if (value !== undefined) references.push(value);
   }
   return references;
 }

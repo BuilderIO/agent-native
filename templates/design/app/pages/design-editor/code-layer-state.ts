@@ -793,19 +793,49 @@ export function refreshedBoundingRectSize(
   };
 }
 
-function codeLayerNodeMatchesSourceId(
-  node: CodeLayerNode,
+const SOURCE_ID_DATA_ATTRIBUTES = [
+  "data-agent-native-node-id",
+  "data-code-layer-id",
+  "data-layer-id",
+  "data-builder-id",
+  "data-loc",
+] as const;
+
+function sourceIdsOf(node: CodeLayerNode): string[] {
+  return [
+    node.id,
+    node.attributes.id,
+    ...SOURCE_ID_DATA_ATTRIBUTES.map(
+      (attribute) => node.dataAttributes[attribute],
+    ),
+  ].filter((key): key is string => typeof key === "string" && !!key);
+}
+
+const sourceIdIndexByNodes = new WeakMap<
+  CodeLayerNode[],
+  Map<string, CodeLayerNode[]>
+>();
+
+// A marquee resolves every hit layer on every pointer move; a linear scan per
+// layer makes that quadratic in the screen's node count. Keyed by the nodes
+// array, so a rebuilt projection gets a fresh index.
+function codeLayerNodesMatchingSourceId(
+  nodes: CodeLayerNode[],
   sourceId: string,
-): boolean {
-  return (
-    node.id === sourceId ||
-    node.dataAttributes["data-agent-native-node-id"] === sourceId ||
-    node.dataAttributes["data-code-layer-id"] === sourceId ||
-    node.dataAttributes["data-layer-id"] === sourceId ||
-    node.dataAttributes["data-builder-id"] === sourceId ||
-    node.dataAttributes["data-loc"] === sourceId ||
-    node.attributes.id === sourceId
-  );
+): CodeLayerNode[] {
+  let index = sourceIdIndexByNodes.get(nodes);
+  if (!index) {
+    index = new Map();
+    for (const node of nodes) {
+      for (const key of new Set(sourceIdsOf(node))) {
+        const bucket = index.get(key);
+        if (bucket) bucket.push(node);
+        else index.set(key, [node]);
+      }
+    }
+    sourceIdIndexByNodes.set(nodes, index);
+  }
+  return index.get(sourceId) ?? [];
 }
 
 export function codeLayerNodeMatchesBridgeTarget(
@@ -813,7 +843,7 @@ export function codeLayerNodeMatchesBridgeTarget(
   selector?: string,
   sourceId?: string,
 ): boolean {
-  if (sourceId && codeLayerNodeMatchesSourceId(node, sourceId)) return true;
+  if (sourceId && sourceIdsOf(node).includes(sourceId)) return true;
   return codeLayerSelectorMatches(node, selector);
 }
 
@@ -843,8 +873,9 @@ export function resolveCodeLayerTargetFromBridge(
   sourceId?: string,
 ): CodeLayerResolution {
   if (sourceId) {
-    const idMatches = projection.nodes.filter((node) =>
-      codeLayerNodeMatchesSourceId(node, sourceId),
+    const idMatches = codeLayerNodesMatchingSourceId(
+      projection.nodes,
+      sourceId,
     );
     if (idMatches.length === 1) {
       return { status: "resolved", node: idMatches[0]! };
@@ -1609,20 +1640,57 @@ export function removeEmptyGeneratedGroupWrappers(
   return next;
 }
 
-export function collectCodeLayerAncestors(
-  nodes: CodeLayerTreeNode[],
-  targetId: string,
-  ancestors: string[] = [],
-): string[] {
-  for (const node of nodes) {
-    if (node.id === targetId) return ancestors;
-    const match = collectCodeLayerAncestors(node.children, targetId, [
-      ...ancestors,
-      node.id,
-    ]);
-    if (match.length > 0) return match;
+// A marquee over a screen selects hundreds of layers and each one asks for its
+// ancestors, so the ancestor chains are built once per tree. Trees are
+// replaced, never edited, once built.
+interface CodeLayerAncestorLink {
+  id: string;
+  parent: CodeLayerAncestorLink | null;
+}
+
+const codeLayerAncestorLinksByTree = new WeakMap<
+  readonly CodeLayerTreeNode[],
+  Map<string, CodeLayerAncestorLink | null>
+>();
+
+function codeLayerAncestorLinks(tree: readonly CodeLayerTreeNode[]) {
+  let links = codeLayerAncestorLinksByTree.get(tree);
+  if (links) return links;
+  links = new Map<string, CodeLayerAncestorLink | null>();
+  const stack: Array<{
+    node: CodeLayerTreeNode;
+    parent: CodeLayerAncestorLink | null;
+  }> = [];
+  for (let i = tree.length - 1; i >= 0; i--) {
+    stack.push({ node: tree[i]!, parent: null });
   }
-  return [];
+  while (stack.length) {
+    const { node, parent } = stack.pop()!;
+    // Preorder, first wins, and the link is per occurrence: a duplicated id
+    // answers with the chain of the node a depth-first search finds first.
+    if (!links.has(node.id)) links.set(node.id, parent);
+    const self = { id: node.id, parent };
+    for (let i = node.children.length - 1; i >= 0; i--) {
+      stack.push({ node: node.children[i]!, parent: self });
+    }
+  }
+  codeLayerAncestorLinksByTree.set(tree, links);
+  return links;
+}
+
+export function collectCodeLayerAncestors(
+  nodes: readonly CodeLayerTreeNode[],
+  targetId: string,
+): string[] {
+  const ancestors: string[] = [];
+  for (
+    let link = codeLayerAncestorLinks(nodes).get(targetId) ?? null;
+    link;
+    link = link.parent
+  ) {
+    ancestors.push(link.id);
+  }
+  return ancestors.reverse();
 }
 
 export function collectCodeLayerSubtreeDataNodeIds(

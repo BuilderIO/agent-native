@@ -1,7 +1,11 @@
 import { parse } from "parse5";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { createHubSpotEmailHtml, isHubSpotEmailHtml } from "./hubspot-email.js";
+import {
+  createHubSpotEmailHtml,
+  isHubSpotEmailHtml,
+  mayHaveFrameTypeMarker,
+} from "./hubspot-email.js";
 
 vi.mock("parse5", async (importOriginal) => {
   const actual = await importOriginal<typeof import("parse5")>();
@@ -102,5 +106,104 @@ describe("HubSpot email frame classification", () => {
       expect(isHubSpotEmailHtml(documentWithHead(marker))).toBe(true);
       expect(parse).toHaveBeenCalledTimes(1);
     });
+  });
+});
+
+// The reference is the gate as it was when it lowercased a copy of the whole
+// document, kept verbatim so the copy-free scan is held to its exact answers.
+function referenceMayHaveFrameTypeMarker(content: string): boolean {
+  const lower = content.toLowerCase();
+  if (lower.includes("agent-native:frame-type")) return true;
+  let from = 0;
+  for (;;) {
+    const start = lower.indexOf("<meta", from);
+    if (start === -1) return false;
+    let quote = "";
+    let expectingValue = false;
+    let hasReference = false;
+    let index = start + 5;
+    for (; index < lower.length; index += 1) {
+      const character = lower.charAt(index);
+      if (quote) {
+        if (character === quote) quote = "";
+      } else if (character === ">") {
+        break;
+      } else if (character === "=") {
+        expectingValue = true;
+      } else if (expectingValue && /\s/.test(character)) {
+        // Still waiting for the value.
+      } else {
+        if (expectingValue && (character === '"' || character === "'")) {
+          quote = character;
+        }
+        expectingValue = false;
+      }
+      if (character === "&") hasReference = true;
+    }
+    if (index >= lower.length) return hasReference;
+    if (hasReference) return true;
+    from = index;
+  }
+}
+
+describe("frame type gate", () => {
+  const FRAGMENTS = [
+    "<meta",
+    "<META ",
+    "<MeTa",
+    ' name="agent-native:frame-type"',
+    ' NAME="AGENT-NATIVE:FRAME-TYPE"',
+    " content='hubspot-email'",
+    ' content="a>b"',
+    " name='x",
+    '"',
+    "'",
+    "=",
+    " = ",
+    ">",
+    "&amp;",
+    "&#97;gent",
+    "&",
+    "<",
+    "</meta>",
+    "<head>",
+    "<body>",
+    "<div>",
+    "text",
+    "\n\t",
+    "<!-- <meta name=a& -->",
+    "İ",
+    "<ſcript>",
+  ];
+
+  function makeRandom(seed: number) {
+    let state = seed >>> 0;
+    return () => {
+      state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+      return state / 2 ** 32;
+    };
+  }
+
+  it("answers exactly as the lowercasing gate did", () => {
+    const random = makeRandom(11);
+    for (let round = 0; round < 6000; round += 1) {
+      const length = 1 + Math.floor(random() * 14);
+      let html = "";
+      for (let part = 0; part < length; part += 1) {
+        html += FRAGMENTS[Math.floor(random() * FRAGMENTS.length)];
+      }
+      expect(mayHaveFrameTypeMarker(html), html).toBe(
+        referenceMayHaveFrameTypeMarker(html),
+      );
+    }
+  });
+
+  it("finds the marker whatever the case of its name", () => {
+    expect(
+      mayHaveFrameTypeMarker('<META NAME="Agent-Native:Frame-Type">'),
+    ).toBe(true);
+    expect(mayHaveFrameTypeMarker("<meta charset='utf-8'><p>plain</p>")).toBe(
+      false,
+    );
   });
 });

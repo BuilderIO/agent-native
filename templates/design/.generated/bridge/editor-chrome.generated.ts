@@ -3595,20 +3595,18 @@ export const editorChromeBridgeScript: string = `"use strict";
               importedFrom.concat(importedUrl.href),
               depth + 1
             );
-            var importedDataUrl = await new Promise(
-              function(resolve, reject) {
-                var reader = new FileReader();
-                reader.onload = function() {
-                  resolve(typeof reader.result === "string" ? reader.result : "");
-                };
-                reader.onerror = function() {
-                  reject(reader.error || new Error("stylesheet encoding failed"));
-                };
-                reader.readAsDataURL(
-                  new Blob([importedCss], { type: "text/css;charset=utf-8" })
-                );
-              }
-            );
+            var importedDataUrl = await new Promise(function(resolve, reject) {
+              var reader = new FileReader();
+              reader.onload = function() {
+                resolve(typeof reader.result === "string" ? reader.result : "");
+              };
+              reader.onerror = function() {
+                reject(reader.error || new Error("stylesheet encoding failed"));
+              };
+              reader.readAsDataURL(
+                new Blob([importedCss], { type: "text/css;charset=utf-8" })
+              );
+            });
             if (!importedDataUrl) throw new Error("stylesheet encoding failed");
             var importQualifier = String(importMatch[3] || "").trim();
             result += '@import url("' + importedDataUrl + '")' + (importQualifier ? " " + importQualifier : "") + ";";
@@ -7878,8 +7876,13 @@ export const editorChromeBridgeScript: string = `"use strict";
       return true;
     }
     function setPassiveSelectionElements(elements, style = "default") {
-      var nextPassiveEls = elements.filter(function(el, index, all) {
-        return el && el !== selectedEl && document.documentElement.contains(el) && all.indexOf(el) === index;
+      var seenPassiveEls = /* @__PURE__ */ new Set();
+      var nextPassiveEls = elements.filter(function(el) {
+        if (!el || el === selectedEl || !document.documentElement.contains(el) || seenPassiveEls.has(el)) {
+          return false;
+        }
+        seenPassiveEls.add(el);
+        return true;
       });
       if (style === passiveSelectionOverlayPoolStyle && passiveSelectionOverlays.length === nextPassiveEls.length && samePassiveSelectionElements(passiveSelectionEls, nextPassiveEls)) {
         passiveSelectionEls = nextPassiveEls;
@@ -7894,14 +7897,27 @@ export const editorChromeBridgeScript: string = `"use strict";
       passiveSelectionOverlayRects = passiveSelectionEls.map(function(el) {
         return el.getBoundingClientRect();
       });
+      var repositioned = [];
       passiveSelectionEls.forEach(function(el, index) {
         var overlay = passiveSelectionOverlays[index];
         var previousRect = previousPassiveRects[index];
         var nextRect = passiveSelectionOverlayRects[index];
         var boundsChanged = !previousRect || previousRect.left !== nextRect.left || previousRect.top !== nextRect.top || previousRect.width !== nextRect.width || previousRect.height !== nextRect.height;
         if (overlay && (poolStyleChanged || previousPassiveEls[index] !== el || boundsChanged)) {
-          positionOverlay(overlay, el);
+          repositioned.push({
+            overlay,
+            el,
+            placement: readOverlayPlacement(el)
+          });
         }
+      });
+      repositioned.forEach(function(entry) {
+        if (entry.placement.kind === "hidden") {
+          entry.overlay.style.display = "none";
+          return;
+        }
+        writeOverlayPlacement(entry.overlay, entry.placement);
+        applyElementOverlayChrome(entry.overlay, entry.el);
       });
       positionMultiSelectionBounds();
     }
@@ -10437,23 +10453,47 @@ export const editorChromeBridgeScript: string = `"use strict";
         if (pos.indexOf("e") !== -1) handle.style.right = -34 * sx + "px";
       });
     }
-    function positionOverlayForRotatedLocalBox(overlay, el) {
+    function readOverlayPlacement(el) {
+      if (!el || !document.documentElement.contains(el) || !hasLayoutBox(el)) {
+        return { kind: "hidden" };
+      }
       var elCs = window.getComputedStyle(el);
       var elW = readFinitePx(el.style.width || elCs.width);
       var elH = readFinitePx(el.style.height || elCs.height);
       var elRot = currentRotation(el);
-      if (Math.abs(elRot) < 0.01 || elW === null || elH === null) return false;
-      var rect = el.getBoundingClientRect();
-      var cx = rect.left + rect.width / 2;
-      var cy = rect.top + rect.height / 2;
+      if (Math.abs(elRot) >= 0.01 && elW !== null && elH !== null) {
+        var rotatedRect = el.getBoundingClientRect();
+        return {
+          kind: "rotated",
+          left: rotatedRect.left + rotatedRect.width / 2 - elW / 2,
+          top: rotatedRect.top + rotatedRect.height / 2 - elH / 2,
+          width: elW,
+          height: elH,
+          rotation: elRot
+        };
+      }
+      return {
+        kind: "box",
+        rect: el.getBoundingClientRect(),
+        box: selectableBounds(el)
+      };
+    }
+    function writeOverlayPlacement(overlay, placement) {
       overlay.style.display = "block";
-      overlay.style.left = cx - elW / 2 + "px";
-      overlay.style.top = cy - elH / 2 + "px";
-      overlay.style.width = elW + "px";
-      overlay.style.height = elH + "px";
-      overlay.style.transform = "rotate(" + elRot + "deg)";
-      overlay.style.transformOrigin = "50% 50%";
-      return true;
+      if (placement.kind === "rotated") {
+        overlay.style.left = placement.left + "px";
+        overlay.style.top = placement.top + "px";
+        overlay.style.width = placement.width + "px";
+        overlay.style.height = placement.height + "px";
+        overlay.style.transform = "rotate(" + placement.rotation + "deg)";
+        overlay.style.transformOrigin = "50% 50%";
+        return;
+      }
+      overlay.style.top = placement.box.top + "px";
+      overlay.style.left = placement.box.left + "px";
+      overlay.style.width = placement.box.width + "px";
+      overlay.style.height = placement.box.height + "px";
+      overlay.style.transform = "";
     }
     function ensureMultiSelectionBoundsOverlay() {
       if (multiSelectionBoundsOverlay) return multiSelectionBoundsOverlay;
@@ -10590,7 +10630,8 @@ export const editorChromeBridgeScript: string = `"use strict";
       scalePassiveSelectionOverlay(overlay);
     }
     function positionOverlay(overlay, el) {
-      if (!el || !document.documentElement.contains(el) || !hasLayoutBox(el)) {
+      var placement = readOverlayPlacement(el);
+      if (placement.kind === "hidden") {
         overlay.style.display = "none";
         if (overlay === selectionOverlay) {
           hideSelectionOverlay();
@@ -10598,17 +10639,8 @@ export const editorChromeBridgeScript: string = `"use strict";
         }
         return;
       }
-      var placedRotatedLocalBox = positionOverlayForRotatedLocalBox(overlay, el);
-      if (!placedRotatedLocalBox) {
-        var rect = overlay === selectionOverlay ? el.getBoundingClientRect() : void 0;
-        var box = selectableBounds(el);
-        overlay.style.display = "block";
-        overlay.style.top = box.top + "px";
-        overlay.style.left = box.left + "px";
-        overlay.style.width = box.width + "px";
-        overlay.style.height = box.height + "px";
-        overlay.style.transform = "";
-      }
+      var rect = overlay === selectionOverlay && placement.kind === "box" ? placement.rect : void 0;
+      writeOverlayPlacement(overlay, placement);
       if (overlay === selectionOverlay) {
         paintRepeatInstances(el);
         applySelectionChrome(el);
@@ -24926,6 +24958,7 @@ export const editorChromeBridgeScript: string = `"use strict";
             type: "agent-native:selection-measured",
             correlationId: typeof e.data.correlationId === "string" ? e.data.correlationId : "",
             screenId: designCanvasScreenId,
+            ready: document.readyState === "complete",
             payload: !measureTarget ? null : measureAtMoveOrigin ? measureAtMoveOrigin(measureTarget, function() {
               return getElementInfo(measureTarget);
             }) : getElementInfo(measureTarget)
