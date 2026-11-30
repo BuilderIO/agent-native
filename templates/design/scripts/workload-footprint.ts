@@ -690,6 +690,14 @@ async function nativeEdit(page: Page) {
     name: "Workload sample",
     exact: true,
   });
+  if (workload === "editable-tiger") {
+    await page
+      .getByRole("button", { name: "Search layers", exact: true })
+      .click();
+    await page
+      .getByPlaceholder("Search layers", { exact: true })
+      .fill("Workload sample");
+  }
   for (let i = 0; i < 6 && !(await target.isVisible()); i++) {
     const next = tree
       .getByRole("button", { name: "Expand layer", exact: true })
