@@ -54,22 +54,31 @@ export function sourceDocumentProvenanceFromTree(
       hasExecutableScript = true;
     }
     if (node.tagName) {
-      const ids = new Set(
-        (node.attrs ?? [])
-          .filter((attribute) => SOURCE_ID_ATTRIBUTES.has(attribute.name))
-          .map((attribute) => attribute.value)
-          .filter(Boolean),
-      );
-      for (const id of ids) counts.set(id, (counts.get(id) ?? 0) + 1);
+      let firstId: string | undefined;
+      let otherIds: Set<string> | undefined;
+      for (const { name, value } of node.attrs ?? []) {
+        if (!value || !SOURCE_ID_ATTRIBUTES.has(name) || value === firstId)
+          continue;
+        if (firstId === undefined) {
+          firstId = value;
+        } else {
+          otherIds ??= new Set();
+          if (otherIds.has(value)) continue;
+          otherIds.add(value);
+        }
+        counts.set(value, (counts.get(value) ?? 0) + 1);
+      }
     }
-    stack.push(...(node.childNodes ?? []), ...(node.content?.childNodes ?? []));
+    for (const child of node.childNodes ?? []) stack.push(child);
+    for (const child of node.content?.childNodes ?? []) stack.push(child);
+  }
+  const uniqueNodeIds: string[] = [];
+  for (const [id, count] of counts) {
+    if (count === 1) uniqueNodeIds.push(id);
   }
   return {
     versionHash: hasExecutableScript ? "" : sourceContentHash(content),
-    uniqueNodeIds: [...counts]
-      .filter(([, count]) => count === 1)
-      .map(([id]) => id)
-      .sort(),
+    uniqueNodeIds: uniqueNodeIds.sort(),
   };
 }
 
