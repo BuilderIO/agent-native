@@ -46,3 +46,6 @@ export {
 export { default as dispatchCoreRoutesPlugin } from "./plugins/core-routes.js";
 
 export type { DispatchConfig } from "../config.js";
+
+export { createGoogleBrokerAdmission } from "../db/google-broker-admission.js";
+export { handleGoogleBrokerRpc } from "./lib/google-broker-rpc.js";

@@ -239,3 +239,25 @@ describe("coding handoff helpers", () => {
     expect(prompt).toContain("2 files");
   });
 });
+
+describe("coding handoff bundle contents", () => {
+  it("leaves the editor's board file out", () => {
+    const payload = buildDesignHandoffPayload({
+      design: { id: "design_123", title: "Pricing" },
+      files: [
+        { filename: "__board__.html", fileType: "html", content: "" },
+        { filename: "pricing.html", fileType: "html", content: "<main/>" },
+      ],
+    });
+
+    expect(payload.files.map((file) => file.filename)).toEqual([
+      "pricing.html",
+    ]);
+  });
+
+  it("keeps a non-Latin title in the ZIP filename", () => {
+    expect(buildHandoffZipFilename("価格ページ")).toBe(
+      "価格ページ-agent-handoff.zip",
+    );
+  });
+});

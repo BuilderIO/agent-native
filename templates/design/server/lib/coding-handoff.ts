@@ -1,5 +1,8 @@
 import { defaultTreeAdapter, parse } from "parse5";
 
+import { isBoardFile } from "../../shared/board-file.js";
+import { safeExportBaseName } from "../../shared/export-filename.js";
+
 export type HandoffFormat = "markdown" | "json";
 
 export interface HandoffDesign {
@@ -175,7 +178,9 @@ export function buildDesignHandoffPayload({
       lastPrompt,
       data,
     },
-    files: sortHandoffFiles(files).map((file) => {
+    files: sortHandoffFiles(
+      files.filter((file) => !isBoardFile(file.filename)),
+    ).map((file) => {
       const fileType = file.fileType || "html";
       const isHtml =
         fileType !== "jsx" &&
@@ -279,16 +284,8 @@ export function buildDesignHandoffMarkdown(
   return `${lines.join("\n")}\n`;
 }
 
-function safeZipBaseName(title?: string | null): string {
-  const safe = (title || "design")
-    .replace(/[^a-zA-Z0-9_-]/g, "-")
-    .replace(/-+/g, "-")
-    .replace(/^-|-$/g, "");
-  return safe || "design";
-}
-
 export function buildHandoffZipFilename(title?: string | null): string {
-  return `${safeZipBaseName(title)}-agent-handoff.zip`;
+  return `${safeExportBaseName(title)}-agent-handoff.zip`;
 }
 
 function safeZipPath(filename: string, fallback: string): string {
