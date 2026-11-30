@@ -123,6 +123,12 @@ describe("normalizeAttendees", () => {
     ).toEqual([{ email: "a@example.com", optional: true }]);
   });
 
+  it("splits text that only looks like JSON", () => {
+    expect(normalizeAttendees("{not json} a@example.com")).toEqual([
+      { email: "a@example.com" },
+    ]);
+  });
+
   it("drops JSON entries without an email", () => {
     expect(
       normalizeAttendees('[{"displayName":"No email"},"a@example.com",3]'),

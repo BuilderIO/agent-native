@@ -146,8 +146,9 @@ function parseAttendeesJson(
   let parsed: unknown;
   try {
     parsed = JSON.parse(trimmed);
-  } catch {
-    return undefined;
+  } catch (error) {
+    if (error instanceof SyntaxError) return undefined;
+    throw error;
   }
   const items: unknown[] = Array.isArray(parsed) ? parsed : [parsed];
   const attendees: z.infer<typeof attendeeObjectInput>[] = [];
