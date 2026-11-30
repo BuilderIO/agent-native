@@ -431,6 +431,68 @@ describe("restoring", () => {
     expect(design?.title).toBe("Probe design");
   });
 
+  it("brings a deleted screen back under its own id when a newer screen took its name", async () => {
+    await seedDesign(exec, "reused-name", screens(2));
+    const version = await checkpoint("reused-name");
+    await exec.execute({
+      sql: "DELETE FROM design_files WHERE id = ?",
+      args: ["reused-name:screen-01.html"],
+    });
+    await exec.execute({
+      sql: "INSERT INTO design_files (id, design_id, filename, file_type, content) VALUES (?, ?, ?, ?, ?)",
+      args: [
+        "reused-name:newer",
+        "reused-name",
+        "screen-01.html",
+        "html",
+        "<main>newer</main>",
+      ],
+    });
+
+    await asOwner(() =>
+      restoreDesignVersion({ designId: "reused-name", versionId: version.id }),
+    );
+
+    expect(
+      await rows<{ id: string }>(
+        "SELECT id FROM design_files WHERE design_id = ? ORDER BY filename",
+        ["reused-name"],
+      ),
+    ).toEqual([
+      { id: "reused-name:screen-00.html" },
+      { id: "reused-name:screen-01.html" },
+    ]);
+  });
+
+  it("restores screens whose names were swapped since the checkpoint", async () => {
+    await seedDesign(exec, "swapped", screens(2));
+    const version = await checkpoint("swapped");
+    const rename = (from: string, to: string) =>
+      exec.execute({
+        sql: "UPDATE design_files SET filename = ? WHERE id = ?",
+        args: [to, `swapped:${from}`],
+      });
+    await rename("screen-00.html", "parked.html");
+    await rename("screen-01.html", "screen-00.html");
+    await rename("screen-00.html", "screen-01.html");
+
+    await asOwner(() =>
+      restoreDesignVersion({ designId: "swapped", versionId: version.id }),
+    );
+
+    expect(
+      await rows<{ id: string; filename: string; content: string }>(
+        "SELECT id, filename, content FROM design_files WHERE design_id = ? ORDER BY filename",
+        ["swapped"],
+      ),
+    ).toEqual(
+      screens(2).map((screen) => ({
+        id: `swapped:${screen.filename}`,
+        ...screen,
+      })),
+    );
+  });
+
   it("saves the state it replaces as a Before restore checkpoint", async () => {
     await seedDesign(exec, "before-restore", screens(2));
     const version = await checkpoint("before-restore");
@@ -468,13 +530,14 @@ describe("restoring", () => {
           files: [
             {
               id: "restore-conflict:a.html",
-              filename: "b.html",
+              filename: "c.html",
               fileType: "html",
               content: "<main>x</main>",
             },
+            { filename: "a.html", fileType: "html", content: "<main>y</main>" },
           ],
         }),
-        1,
+        2,
       ],
     });
 
@@ -485,7 +548,7 @@ describe("restoring", () => {
           versionId: "conflicting-version",
         }),
       ),
-    ).rejects.toThrow("conflicting identity");
+    ).rejects.toThrow("more than one file to the same row");
     expect(
       await count(
         "SELECT COUNT(*) AS n FROM design_versions WHERE design_id = ? AND label = 'Before restore'",
