@@ -1508,10 +1508,8 @@ export const editorChromeBridgeScript: string = `"use strict";
       if (area <= 0 || exclude(el)) return;
       const match = matchFor(el, rect);
       if (!match) return;
-      const relation = target.contains(el) ? "inside" : comparePaintOrder(el, target) > 0 ? "above" : "behind";
       results.push({
         ...match,
-        relation,
         coverage: Math.round(area / targetArea * 100) / 100
       });
     });
@@ -1519,7 +1517,15 @@ export const editorChromeBridgeScript: string = `"use strict";
     results.sort(function(a, b) {
       return effectRank(b) - effectRank(a) || b.coverage - a.coverage;
     });
-    return { layers: results.slice(0, limit), truncated };
+    return {
+      layers: results.slice(0, limit).map(
+        (layer) => ({
+          ...layer,
+          relation: target.contains(layer.element) ? "inside" : comparePaintOrder(layer.element, target) > 0 ? "above" : "behind"
+        })
+      ),
+      truncated
+    };
   }
 
   // app/components/design/bridge/native-region-export.ts

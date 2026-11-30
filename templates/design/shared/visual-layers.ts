@@ -361,28 +361,34 @@ export function visualLayersOverlapping(
   const targetArea = targetRect.width * targetRect.height;
   const body = doc.querySelector("body");
   if (!body || targetArea <= 0) return { layers: [], truncated: false };
-  const results: VisualLayerOverlap[] = [];
+  const results: Array<VisualLayerMatch & { coverage: number }> = [];
   const truncated = scanElements(body, function (el, rect) {
     if (el === target) return;
     const area = overlapArea(targetRect, rect);
     if (area <= 0 || exclude(el)) return;
     const match = matchFor(el, rect);
     if (!match) return;
-    const relation: VisualLayerRelation = target.contains(el)
-      ? "inside"
-      : comparePaintOrder(el, target) > 0
-        ? "above"
-        : "behind";
     results.push({
       ...match,
-      relation,
       coverage: Math.round((area / targetArea) * 100) / 100,
     });
   });
-  const effectRank = (layer: VisualLayerOverlap) =>
+  const effectRank = (layer: VisualLayerMatch) =>
     (layer.kind === "webgl" ? 2 : 0) + (layer.animated ? 1 : 0);
   results.sort(function (a, b) {
     return effectRank(b) - effectRank(a) || b.coverage - a.coverage;
   });
-  return { layers: results.slice(0, limit), truncated };
+  return {
+    layers: results.slice(0, limit).map(
+      (layer): VisualLayerOverlap => ({
+        ...layer,
+        relation: target.contains(layer.element)
+          ? "inside"
+          : comparePaintOrder(layer.element, target) > 0
+            ? "above"
+            : "behind",
+      }),
+    ),
+    truncated,
+  };
 }
