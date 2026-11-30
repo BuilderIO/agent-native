@@ -41,6 +41,22 @@ describe("model catalog", () => {
     }
   });
 
+  it("lists current Gemini 4 models in the picker", () => {
+    for (const [id, name] of [
+      ["gemini-4-carbon", "Gemini 4 Carbon"],
+      ["gemini-4-neon", "Gemini 4 Neon"],
+      ["gemini-4-argon", "Gemini 4 Argon"],
+      ["gemini-4-hydrogen", "Gemini 4 Hydrogen"],
+    ]) {
+      expect(findModelCatalogEntry(id)).toMatchObject({
+        id,
+        name,
+        provider: "google",
+      });
+      expect(findModelCatalogEntry(id)?.ratings).toBeUndefined();
+    }
+  });
+
   it("covers every built-in engine's current Claude, GPT, and Gemini ids", () => {
     const engineIds = [
       ...BUILDER_MODEL_CONFIG.supportedModels,
