@@ -241,7 +241,6 @@
     "reprocess-recording",
     "request-transcript",
     "resolve-comment",
-    "save-browser-transcript",
     "set-chapters",
     "set-organization-branding",
     "set-recording-overlays",
