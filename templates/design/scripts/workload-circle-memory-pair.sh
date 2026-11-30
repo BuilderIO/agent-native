@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 out="$RUNNER_TEMP/runtime-budget"
+export DESIGN_FOOTPRINT_DESKTOP_TEMP="$RUNNER_TEMP/circle-benchmark-profiles"
+mkdir -p "$DESIGN_FOOTPRINT_DESKTOP_TEMP"
 mv .output "$RUNNER_TEMP/control-output"
 (cd ../.. && git apply .github/qa-evidence/design-circle-memory-comparison/candidate.patch)
 pnpm build

@@ -31,7 +31,12 @@ export async function benchmarkBrowser(
       },
     };
   }
-  const dir = mkdtempSync(join(tmpdir(), "design-visibility-"));
+  const dir = mkdtempSync(
+    join(
+      process.env.DESIGN_FOOTPRINT_DESKTOP_TEMP ?? tmpdir(),
+      "design-visibility-",
+    ),
+  );
   const proc = spawn(
     chromium.executablePath(),
     [
@@ -44,18 +49,26 @@ export async function benchmarkBrowser(
       "--window-size=1280,900",
       "about:blank",
     ],
-    { stdio: "ignore" },
+    { stdio: "ignore", detached: true },
   );
   const exit = once(proc, "exit");
   async function close() {
-    if (proc.exitCode === null && proc.signalCode === null) proc.kill();
+    if (proc.pid !== undefined) {
+      try {
+        process.kill(-proc.pid, "SIGTERM");
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== "ESRCH") throw error;
+      }
+    }
     await exit;
-    rmSync(dir, {
-      recursive: true,
-      force: true,
-      maxRetries: 10,
-      retryDelay: 200,
-    });
+    if (!process.env.DESIGN_FOOTPRINT_DESKTOP_TEMP) {
+      rmSync(dir, {
+        recursive: true,
+        force: true,
+        maxRetries: 10,
+        retryDelay: 200,
+      });
+    }
   }
   try {
     let port = "";
