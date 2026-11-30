@@ -2068,7 +2068,7 @@ describe("desktop voice dictation runs", () => {
       });
     });
 
-    it("pastes the raw text when polish takes longer than 2.5 seconds", async () => {
+    it("pastes the raw text when polish takes longer than 4 seconds", async () => {
       let cleanupAborted = false;
       respondToCleanup(
         (init) =>
@@ -2084,7 +2084,7 @@ describe("desktop voice dictation runs", () => {
       await speak(started.runId, "recognized words");
 
       expect(cleanupRequests()).toHaveLength(1);
-      await vi.advanceTimersByTimeAsync(2_400);
+      await vi.advanceTimersByTimeAsync(3_900);
       expect(tauri.invoke).not.toHaveBeenCalledWith(
         "complete_voice_dictation",
         expect.anything(),

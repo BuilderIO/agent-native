@@ -11,6 +11,13 @@ export type DictationLifecyclePhase =
   | "cancelled"
   | "failed";
 
+
+/**
+ * How long the paste waits for the AI cleanup. Cleanup often takes 2 to 3 s;
+ * at 2.5 s about half of the dictations pasted the raw text.
+ */
+export const DICTATION_CLEANUP_TIMEOUT_MS = 4_000;
+
 export type DictationFailure =
   | "permission"
   | "microphone-unavailable"
@@ -361,7 +368,7 @@ export async function finalizeDictationText(
       const result = options.cleanup(rawText, controller.signal);
       const cleaned = await withTimeout(
         result,
-        options.cleanupTimeoutMs ?? 2_500,
+        options.cleanupTimeoutMs ?? DICTATION_CLEANUP_TIMEOUT_MS,
         () => controller.abort(),
       );
       if (options.cancelled()) return { kind: "cancelled" };

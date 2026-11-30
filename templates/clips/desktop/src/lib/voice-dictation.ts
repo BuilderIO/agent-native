@@ -1120,6 +1120,9 @@ export function installDesktopVoiceDictation(
       const cleanupController = new AbortController();
       target.transcribeAbort = cleanupController;
       const cleanupStartedAtMs = monotonicNow();
+      // Set when the cleanup answered, so the log can tell a cleaned paste
+      // from one that went out raw after the timeout.
+      let cleanupAnsweredAtMs: number | null = null;
       const result = await finalizeDictationText({
         rawText,
         cancelled: () =>
@@ -1129,7 +1132,7 @@ export function installDesktopVoiceDictation(
         cleanup: target.cleanupProvider
           ? async (text, signal) => {
               const contextPack = await buildDesktopVoiceContextPack();
-              return cleanupTranscript(
+              const cleaned = await cleanupTranscript(
                 serverUrl,
                 text,
                 target.cleanupProvider as ServerVoiceProvider,
@@ -1138,6 +1141,8 @@ export function installDesktopVoiceDictation(
                 contextPack,
                 dictationLanguage(),
               );
+              cleanupAnsweredAtMs = monotonicNow();
+              return cleaned;
             }
           : undefined,
         insert: async (text) => {
@@ -1192,7 +1197,19 @@ export function installDesktopVoiceDictation(
             return;
           }
           if (stage === "pasting") {
-            logDictationTiming(target, "cleanup", "skipped", monotonicNow());
+            if (target.cleanupProvider) {
+              // A cleanup that has not answered by now was cut off by the
+              // timeout: the raw text goes out.
+              const answered = cleanupAnsweredAtMs !== null;
+              logDictationTiming(
+                target,
+                "cleanup",
+                answered ? "complete" : "skipped",
+                cleanupAnsweredAtMs ?? monotonicNow(),
+                cleanupStartedAtMs,
+                answered ? undefined : { reason: "timeout" },
+              );
+            }
             transitionRun(target.runId, "inserting", "processing", "pasting");
             return;
           }
@@ -1205,16 +1222,6 @@ export function installDesktopVoiceDictation(
         },
       });
       target.transcribeAbort = null;
-      if (target.cleanupProvider) {
-        logDictationTiming(
-          target,
-          "cleanup",
-          "complete",
-          monotonicNow(),
-          cleanupStartedAtMs,
-          { outcome: result.kind === "completed" ? "completed" : "fallback" },
-        );
-      }
       if (result.kind === "cancelled") {
         finishRun(target.runId, "cancelled", {}, 700);
         return result;
