@@ -28,12 +28,12 @@ import {
   createNativeTranscriptionCapture,
   type NativeTranscriptionCapture,
 } from "./native-transcription";
-import { CANCEL_STOP_TIMEOUT_MS, stopRecorderWithin } from "./recorder-stop";
 import {
   PAGE_TRACK_PORT_NAME,
   PageTrack,
   type PageTrackCapture,
 } from "./page-track";
+import { CANCEL_STOP_TIMEOUT_MS, stopRecorderWithin } from "./recorder-stop";
 import {
   createRecordingDurationState,
   parseClipDurationLimitMs,
