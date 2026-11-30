@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   e2e:
-    name: Preview revision memory - ${{ matrix.profile }}
+    name: Layer tree allocation - ${{ matrix.profile }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -57,8 +57,11 @@ jobs:
         run: git apply .github/qa-evidence/design-equal-length-reuse/candidate.patch
 
       - name: Apply preview revision optimization
-        if: matrix.profile == 'candidate'
         run: git apply .github/qa-evidence/design-preview-revision/candidate.patch
+
+      - name: Materialize the compacted layer tree directly
+        if: matrix.profile == 'candidate'
+        run: git apply .github/qa-evidence/design-layer-tree/candidate.patch
 
       - name: Free disk for the design build and browser
         run: |
@@ -189,7 +192,7 @@ jobs:
         if: ${{ !cancelled() && matrix.shard == 'runtime-budget' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: design-preview-revision-${{ matrix.profile }}
+          name: design-layer-tree-${{ matrix.profile }}
           path: |
             ${{ runner.temp }}/runtime-budget
             ${{ runner.temp }}/design-server.log

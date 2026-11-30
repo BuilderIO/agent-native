@@ -1,0 +1,136 @@
+diff --git a/templates/design/shared/code-layer.ts b/templates/design/shared/code-layer.ts
+index 5204d3d516..8e89e9a215 100644
+--- a/templates/design/shared/code-layer.ts
++++ b/templates/design/shared/code-layer.ts
+@@ -2787,37 +2787,43 @@ function unnamedLayerName(
+   return TYPE_DISPLAY_NAMES[type] ?? null;
+ }
+
+-function isCollapsibleDocumentShellNode(node: CodeLayerTreeNode): boolean {
+-  return node.tag === "html" || node.tag === "body";
+-}
+-
+ function compactCodeLayerTreeNodes(
+-  nodes: CodeLayerTreeNode[],
+-  nodesById: Map<string, CodeLayerNode>,
++  nodeIds: Iterable<string>,
++  fieldsById: ReadonlyMap<string, CodeLayerTreeFields>,
++  childIdsByParentId: ReadonlyMap<string, Set<string>>,
+   ancestors: Set<string> = new Set(),
+ ): CodeLayerTreeNode[] {
+   const compacted: CodeLayerTreeNode[] = [];
+   const siblingIds = new Set<string>();
+
+-  for (const node of nodes) {
+-    if (ancestors.has(node.id)) continue;
+-
+-    ancestors.add(node.id);
+-    const children = compactCodeLayerTreeNodes(
+-      node.children,
+-      nodesById,
+-      ancestors,
+-    );
+-    ancestors.delete(node.id);
+-    const compactedNode: CodeLayerTreeNode = { ...node, children };
+-    const promotedNodes = isCollapsibleDocumentShellNode(compactedNode)
+-      ? children
+-      : [compactedNode];
++  for (const id of nodeIds) {
++    const fields = fieldsById.get(id);
++    if (!fields || ancestors.has(id)) continue;
++
++    const childIds = childIdsByParentId.get(id);
++    let children: CodeLayerTreeNode[];
++    if (childIds) {
++      ancestors.add(id);
++      children = compactCodeLayerTreeNodes(
++        childIds,
++        fieldsById,
++        childIdsByParentId,
++        ancestors,
++      );
++      ancestors.delete(id);
++    } else {
++      children = [];
++    }
+
+-    for (const promotedNode of promotedNodes) {
+-      if (siblingIds.has(promotedNode.id)) continue;
+-      siblingIds.add(promotedNode.id);
+-      compacted.push(promotedNode);
++    if (fields.tag === "html" || fields.tag === "body") {
++      for (const child of children) {
++        if (siblingIds.has(child.id)) continue;
++        siblingIds.add(child.id);
++        compacted.push(child);
++      }
++    } else if (!siblingIds.has(id)) {
++      siblingIds.add(id);
++      compacted.push({ ...fields, children });
+     }
+   }
+
+@@ -4475,20 +4481,15 @@ export function buildCodeLayerTree(
+   projection: CodeLayerProjection,
+ ): CodeLayerTreeNode[] {
+   const nodesById = new Map(projection.nodes.map((node) => [node.id, node]));
+-  const treeById = new Map<string, CodeLayerTreeNode>();
+-
++  const fieldsById = new Map<string, CodeLayerTreeFields>();
+   for (const node of projection.nodes) {
+-    treeById.set(node.id, { ...treeFieldsFor(node, nodesById), children: [] });
++    fieldsById.set(node.id, treeFieldsFor(node, nodesById));
+   }
+
+   const childIdsByParentId = new Map<string, Set<string>>();
+   for (const node of projection.nodes) {
+-    const parent =
+-      node.parentId && nodesById.has(node.parentId)
+-        ? treeById.get(node.parentId)
+-        : undefined;
+-    const treeNode = treeById.get(node.id);
+-    if (!parent || !treeNode || parent.id === treeNode.id) continue;
++    const parent = node.parentId ? fieldsById.get(node.parentId) : undefined;
++    if (!parent || parent.id === node.id) continue;
+     if (
+       parent.type === "text" &&
+       INLINE_TEXT_TAGS.has(node.tag) &&
+@@ -4496,28 +4497,19 @@ export function buildCodeLayerTree(
+     ) {
+       continue;
+     }
+-    const childIds = childIdsByParentId.get(parent.id) ?? new Set<string>();
+-    if (childIds.has(treeNode.id)) continue;
+-    childIds.add(treeNode.id);
+-    childIdsByParentId.set(parent.id, childIds);
+-    parent.children.push(treeNode);
+-  }
+-
+-  const roots: CodeLayerTreeNode[] = [];
+-  const rootIds = new Set<string>();
+-  const appendRoot = (id: string) => {
+-    if (rootIds.has(id)) return;
+-    const treeNode = treeById.get(id);
+-    if (!treeNode) return;
+-    rootIds.add(id);
+-    roots.push(treeNode);
+-  };
++    let childIds = childIdsByParentId.get(parent.id);
++    if (!childIds) {
++      childIds = new Set<string>();
++      childIdsByParentId.set(parent.id, childIds);
++    }
++    childIds.add(node.id);
++  }
+
+-  projection.rootNodeIds.forEach(appendRoot);
++  const rootIds = new Set(projection.rootNodeIds);
+   for (const node of projection.nodes) {
+-    if (!node.parentId) appendRoot(node.id);
++    if (!node.parentId) rootIds.add(node.id);
+   }
+-  return compactCodeLayerTreeNodes(roots, nodesById);
++  return compactCodeLayerTreeNodes(rootIds, fieldsById, childIdsByParentId);
+ }
+
+ function normalizeSelectorForMatch(selector: string): string {
