@@ -23621,7 +23621,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       var tag = el.tagName ? el.tagName.toLowerCase() : "";
       return tag === "img" || tag === "svg" || tag === "canvas";
     }
-    function beginTextEditingFromEvent(e, forceTextEditing, resumeBookmark) {
+    function beginTextEditingFromEvent(e, forceTextEditing, { resumeBookmark, isTextCreation } = {}) {
       if (activeTextEditEl && e.target && activeTextEditEl.contains(e.target))
         return;
       if (!textEditingEnabled && !forceTextEditing) {
@@ -23845,7 +23845,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         var next = target.textContent || "";
         var nextHtml = target.innerHTML || "";
         refreshOverlays();
-        if (target.isConnected && (next !== originalText || nextHtml !== originalHtml || programmaticTextEdit && !hasTextCharacters(target))) {
+        if (target.isConnected && (next !== originalText || nextHtml !== originalHtml || isTextCreation && !hasTextCharacters(target))) {
           postTextContentChange(
             target,
             next,
@@ -23870,7 +23870,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       finishActiveTextEdit = finish;
       var emptyProgrammaticRefocusScheduled = false;
       function refocusEmptyProgrammaticEdit() {
-        if (emptyProgrammaticRefocusScheduled || !programmaticTextEdit || (target.textContent || "").trim()) {
+        if (emptyProgrammaticRefocusScheduled || !isTextCreation || (target.textContent || "").trim()) {
           return false;
         }
         emptyProgrammaticRefocusScheduled = true;
@@ -23907,7 +23907,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           scheduleTextEditingChromeUpdate();
           return;
         }
-        if (programmaticTextEdit && metaOrCtrl && !ev.altKey && normalizedHotkeyChar(ev) === "z") {
+        if (isTextCreation && metaOrCtrl && !ev.altKey && normalizedHotkeyChar(ev) === "z") {
           ev.preventDefault();
           ev.stopPropagation();
           finish(false);
@@ -24027,7 +24027,8 @@ export const editorChromeBridgeScript: string = `"use strict";
       }
       return null;
     }
-    function activateProgrammaticTextEdit(textTarget, force, resumeBookmark) {
+    function activateProgrammaticTextEdit(textTarget, force, options = {}) {
+      var resumeBookmark = options.resumeBookmark;
       if (activeTextEditEl && activeTextEditEl === textTarget) {
         if (resumeBookmark) {
           var activeResumeRange = restoreTextRangeBookmark(
@@ -24067,7 +24068,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           }
         },
         force,
-        resumeBookmark
+        options
       );
     }
     var PENDING_BEGIN_TEXT_EDIT_MS = 5e3;
@@ -24081,7 +24082,9 @@ export const editorChromeBridgeScript: string = `"use strict";
           if (entry.buffer) postTextEditInsertResult(entry.nodeId, false);
         }
         if (!activeTextEditEl) {
-          activateProgrammaticTextEdit(node, entry.force);
+          activateProgrammaticTextEdit(node, entry.force, {
+            isTextCreation: entry.isTextCreation
+          });
           var replayLanded = false;
           if (entry.buffer) {
             replayLanded = activeTextEditEl === node && insertPlainTextAtSelection(entry.buffer);
@@ -24106,9 +24109,10 @@ export const editorChromeBridgeScript: string = `"use strict";
       }
       entry.raf = window.requestAnimationFrame(pumpPendingBeginTextEdit);
     }
-    function scheduleBeginTextEditRetry(nodeId, repeat, force, insertText, commitImmediately) {
+    function scheduleBeginTextEditRetry(nodeId, repeat, force, isTextCreation, insertText, commitImmediately) {
       if (pendingBeginTextEdit && pendingBeginTextEdit.nodeId === nodeId && sameBeginTextEditRepeat(pendingBeginTextEdit.repeat, repeat)) {
         pendingBeginTextEdit.force = pendingBeginTextEdit.force || force;
+        pendingBeginTextEdit.isTextCreation || (pendingBeginTextEdit.isTextCreation = isTextCreation);
         pendingBeginTextEdit.deadline = Date.now() + PENDING_BEGIN_TEXT_EDIT_MS;
         if (insertText) pendingBeginTextEdit.buffer += insertText;
         if (commitImmediately) pendingBeginTextEdit.commitImmediately = true;
@@ -24119,6 +24123,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         nodeId,
         repeat,
         force,
+        isTextCreation,
         commitImmediately: commitImmediately === true,
         deadline: Date.now() + PENDING_BEGIN_TEXT_EDIT_MS,
         raf: window.requestAnimationFrame(pumpPendingBeginTextEdit),
@@ -24453,7 +24458,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         var resumeTarget = suspendedForResume.target;
         suspendedTextEditRange = null;
         textEditInspectorFocused = false;
-        activateProgrammaticTextEdit(resumeTarget, false, resumeBookmark);
+        activateProgrammaticTextEdit(resumeTarget, false, { resumeBookmark });
         return;
       }
       if (e.data.type === "design-hotkey") {
@@ -24624,6 +24629,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       }
       if (e.data.type === "begin-text-edit") {
         var forceBeginTextEdit = e.data.force === true;
+        var isTextCreation = e.data.isTextCreation === true;
         if ((readOnly || !textEditingEnabled) && !forceBeginTextEdit) return;
         var nodeId = typeof e.data.nodeId === "string" ? e.data.nodeId : "";
         if (!nodeId) return;
@@ -24637,6 +24643,7 @@ export const editorChromeBridgeScript: string = `"use strict";
             nodeId,
             beginTextEditRepeat,
             forceBeginTextEdit,
+            isTextCreation,
             beginInsertText,
             beginCommitImmediately
           );
@@ -24644,7 +24651,9 @@ export const editorChromeBridgeScript: string = `"use strict";
           return;
         }
         cancelPendingBeginTextEdit();
-        activateProgrammaticTextEdit(textTarget, forceBeginTextEdit);
+        activateProgrammaticTextEdit(textTarget, forceBeginTextEdit, {
+          isTextCreation
+        });
         var tookTarget = activeTextEditEl === textTarget;
         var beginInsertLanded = false;
         if (beginInsertText) {
