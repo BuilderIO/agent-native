@@ -132,7 +132,7 @@ it("deletes both selected layers when one has a native fill recorded in the docu
   runDeleteSelection(args);
 
   expect(publish).toHaveBeenCalledOnce();
-  const saved = publish.mock.calls.at(0)?.[1];
+  const saved = publish.mock.calls[0]?.[1];
   if (saved === undefined) throw new Error("The deletion published no source");
   expect(saved).not.toContain('data-agent-native-node-id="first"');
   expect(saved).not.toContain('data-agent-native-node-id="with-fill"');
