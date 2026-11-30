@@ -350,7 +350,12 @@ export async function loadSelectedSourceWorkspaceFile(
   file: SourceWorkspaceFile,
 ): Promise<SourceWorkspaceFile | null> {
   const [selected] = await getDb()
-    .select({ content: schema.designFiles.content })
+    .select({
+      content: schema.designFiles.content,
+      filename: schema.designFiles.filename,
+      fileType: schema.designFiles.fileType,
+      updatedAt: schema.designFiles.updatedAt,
+    })
     .from(schema.designFiles)
     .where(
       and(
@@ -359,7 +364,7 @@ export async function loadSelectedSourceWorkspaceFile(
       ),
     )
     .limit(1);
-  return selected ? { ...file, content: selected.content } : null;
+  return selected ? { ...file, ...selected } : null;
 }
 
 export function findSourceWorkspaceFile(
