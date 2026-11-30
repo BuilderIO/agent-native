@@ -18088,6 +18088,15 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
 
   function insertPlainTextAtSelection(text: string): boolean {
     if (!text) return false;
+    var lines = text.split(/\r\n|\r|\n/);
+    for (var i = 0; i < lines.length; i += 1) {
+      if (i > 0 && !insertLineBreak()) return false;
+      if (lines[i] && !insertTextRunAtSelection(lines[i])) return false;
+    }
+    return true;
+  }
+
+  function insertTextRunAtSelection(text: string): boolean {
     if (
       document.queryCommandSupported &&
       document.queryCommandSupported("insertText")
@@ -18115,18 +18124,34 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     return textNode.isConnected === true;
   }
 
-  function insertLineBreak(): void {
+  function selectionPreservesNewlines(): boolean {
+    var node = window.getSelection()?.anchorNode;
+    var el =
+      node && node.nodeType === 1 ? (node as Element) : node?.parentElement;
+    if (!el) return false;
+    return /^(pre|pre-wrap|pre-line|break-spaces)$/.test(
+      window.getComputedStyle(el).whiteSpace,
+    );
+  }
+
+  function insertLineBreak(): boolean {
+    if (selectionPreservesNewlines()) return insertTextRunAtSelection("\n");
     if (
       document.queryCommandSupported &&
-      document.queryCommandSupported("insertText")
+      document.queryCommandSupported("insertLineBreak")
     ) {
-      document.execCommand("insertText", false, "\n");
-      return;
+      var executed = false;
+      try {
+        executed = document.execCommand("insertLineBreak") === true;
+      } catch (_err) {
+        executed = false;
+      }
+      if (executed) return true;
     }
     var selection: Selection | null = window.getSelection
       ? window.getSelection()
       : null;
-    if (!selection || selection.rangeCount === 0) return;
+    if (!selection || selection.rangeCount === 0) return false;
     var range = selection.getRangeAt(0);
     range.deleteContents();
     var br = document.createElement("br");
