@@ -4,10 +4,7 @@ import {
   appBasePath,
   appPath,
 } from "@agent-native/core/client/api-path";
-import {
-  createAgentNativeQueryClient,
-  useSession,
-} from "@agent-native/core/client/hooks";
+import { createAgentNativeQueryClient } from "@agent-native/core/client/create-query-client";
 import { getEmbedAuthToken } from "@agent-native/core/client/host";
 import {
   getLocaleInitScript,
@@ -16,7 +13,8 @@ import {
   type LocalizationPreference,
   useT,
 } from "@agent-native/core/client/i18n";
-import { getThemeInitScript } from "@agent-native/core/client/ui";
+import { getThemeInitScript } from "@agent-native/core/client/theme";
+import { useSession } from "@agent-native/core/client/use-session";
 import { resolveLocaleFromRequest } from "@agent-native/core/server";
 import { AppProviders } from "@agent-native/toolkit/app/providers";
 import { useCommandMenuShortcut } from "@agent-native/toolkit/app/shared";

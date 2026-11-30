@@ -1,11 +1,7 @@
 import { configureTracking } from "@agent-native/core/client/analytics";
 import { appBasePath, appPath } from "@agent-native/core/client/api-path";
-import {
-  createAgentNativeQueryClient,
-  useDbSync,
-  getBrowserTabId,
-  useSession,
-} from "@agent-native/core/client/hooks";
+import { getBrowserTabId } from "@agent-native/core/client/browser-tab-id";
+import { createAgentNativeQueryClient } from "@agent-native/core/client/create-query-client";
 import {
   getEmbedAuthToken,
   isEmbedAuthActive,
@@ -16,7 +12,9 @@ import {
   useT,
   type LocaleCode,
 } from "@agent-native/core/client/i18n";
-import { getThemeInitScript } from "@agent-native/core/client/ui";
+import { getThemeInitScript } from "@agent-native/core/client/theme";
+import { useDbSync } from "@agent-native/core/client/use-db-sync";
+import { useSession } from "@agent-native/core/client/use-session";
 import {
   createHomeSuggestionOrder,
   createHomeSuggestionRandom,
