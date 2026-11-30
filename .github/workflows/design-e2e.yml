@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   e2e:
-    name: 8M versus 4M HTML memo budget - ${{ matrix.profile }}
+    name: 8M HTML memo budget and preview revision - ${{ matrix.profile }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -56,6 +56,12 @@ jobs:
           done
           wait
           df -h /
+
+      - name: Apply the preview revision candidate
+        if: matrix.profile == 'candidate'
+        run: |
+          git apply --check .github/qa-evidence/design-memory/preview-revision.patch
+          git apply .github/qa-evidence/design-memory/preview-revision.patch
 
       - uses: ./.github/actions/setup-pnpm
         with:
@@ -133,11 +139,8 @@ jobs:
         run: pnpm exec playwright test e2e/ai-sidebar-reporter-path.spec.ts
 
       - name: Set the non-preview memo ceiling for this comparison
-        env:
-          PROFILE: ${{ matrix.profile }}
         run: |
           max=8_000_000
-          if [[ "$PROFILE" == candidate ]]; then max=4_000_000; fi
           path=templates/design/shared/memoize-by-content.ts
           sed -i "s|maxCachedChars = MAX_CACHED_CONTENT_CHARS|maxCachedChars = $max|" "$path"
           grep -F "maxCachedChars = $max" "$path"
