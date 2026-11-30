@@ -4329,6 +4329,20 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.appGroup.connectToYourAgent": "Conectar con tu agente",
   "settingsShell.appGroup.connectToYourAgentDescription":
     "Muestra un prompt de un clic para abrir y controlar esta aplicación desde Claude, ChatGPT, Codex, Cursor o agentes CLI.",
+  "settingsShell.appGroup.googleBrokerRevoke": "Revocar",
+  "settingsShell.appGroup.googleBrokerAccount": "Elegir cuenta de Google",
+  "settingsShell.appGroup.googleBrokerAllow": "Permitir listar identificadores",
+  "settingsShell.appGroup.googleBroker": "Acceso a Google entre aplicaciones",
+  "settingsShell.appGroup.googleBrokerDescription":
+    "Permite que las aplicaciones autorizadas usen los servicios de Google a través de Dispatch.",
+  "settingsShell.appGroup.googleSuiteConnect": "Conectar Google una vez",
+  "settingsShell.appGroup.googleSuiteConnectDescription":
+    "Al conectar Gmail o Calendar se piden ambos permisos a la vez, así la misma cuenta de Google funciona en Mail y Calendar sin iniciar sesión de nuevo.",
+  "googleServices.ready": "Listo",
+  "googleServices.allow": "Permitir",
+  "googleServices.reconnect": "Reconectar",
+  "googleServices.retry": "Reintentar",
+  "googleServices.loadFailed": "No se pudo comprobar el acceso a Google.",
   "connectAgent.pillLabel": "Conectar con tu agente",
   "connectAgent.copiedLabel": "Prompt copiado",
   "connectAgent.copyFailed": "No se pudo copiar el prompt",

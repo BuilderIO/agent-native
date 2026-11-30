@@ -109,7 +109,7 @@ export function staleGeometryFrameIds(
     const expectedGeo = expected[frameId];
     const liveGeo = live[frameId];
     if (!expectedGeo) continue;
-    if (!liveGeo || JSON.stringify(liveGeo) !== JSON.stringify(expectedGeo)) {
+    if (!frameGeometryEquals(liveGeo, expectedGeo)) {
       stale.push(frameId);
     }
   }

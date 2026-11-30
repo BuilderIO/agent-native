@@ -1,7 +1,6 @@
 import { openAgentSidebar } from "@agent-native/toolkit/app/shared";
 import { type CanvasFrameGeometry } from "@shared/canvas-frames";
 import {
-  applyVisualEdit,
   buildCodeLayerProjection,
   type CodeLayerNode,
 } from "@shared/code-layer";
@@ -90,11 +89,11 @@ import {
   measureFrameElement,
   type FrameMeasurement,
 } from "../measure-child-rects";
-import { resolveOverviewScreenSourceType } from "../pending-edits";
 import {
-  buildActiveFileNodeIdSet,
-  overviewSelectionTargetsElement,
-} from "../selection-state";
+  applyScopedVisualStyleEdit,
+  resolveOverviewScreenSourceType,
+} from "../pending-edits";
+import { buildActiveFileNodeIdSet } from "../selection-state";
 import { areCommentPinsHidden } from "../tool-state";
 import type { EditorActiveScreenAndGeometry } from "./use-editor-active-screen-and-geometry";
 import type { EditorCanvasAndScreens } from "./use-editor-canvas-and-screens";
@@ -235,8 +234,13 @@ export function useEditorLayoutAndStructure({
     boardFileId,
     overviewScreens,
   } = editorFilesAndSaving;
-  const { handleGeometryCommit, activeFile, activeCanvasSourceType } =
-    editorActiveScreenAndGeometry;
+  const {
+    handleGeometryCommit,
+    activeFile,
+    activeBreakpointUpperBoundPx,
+    activeCanvasSourceType,
+    responsiveEditScopeRef,
+  } = editorActiveScreenAndGeometry;
   const { getScreenContent, sendRuntimeLayerMoveSemanticHandoff } =
     editorCanvasAndScreens;
   const { activeCodeLayerProjection, canEditLiveScreen } =
@@ -400,15 +404,23 @@ export function useEditorLayoutAndStructure({
         return { applied: false };
       }
       const source = providedSource ?? codeLayerSourceForScreen(activeFile.id);
+      const lowerBoundPx =
+        responsiveEditScopeRef.current === "only"
+          ? (activeBreakpointWidthStateRef.current ?? null)
+          : null;
       let content = baseContent;
       // All or nothing: a node left half-patched is worse than one not moved.
       for (const [nodeId, patch] of patches) {
         for (const [property, value] of patch) {
-          const edit = applyVisualEdit(
+          const edit = applyScopedVisualStyleEdit({
             content,
-            { kind: "style", target: { nodeId }, property, value },
-            { source },
-          );
+            target: { nodeId },
+            property,
+            value,
+            source,
+            upperBoundPx: activeBreakpointUpperBoundPx,
+            lowerBoundPx,
+          });
           if (edit.result.status !== "applied") {
             trace("structure", "layout-move-refused", {
               nodeId,
@@ -420,10 +432,24 @@ export function useEditorLayoutAndStructure({
           content = edit.content;
         }
       }
-      applyLocalContentUpdate(content, { forcePreviewFullDocument: true });
-      return { applied: true };
+      const updated = applyLocalContentUpdate(content, {
+        forcePreviewFullDocument: true,
+      });
+      if (updated.status !== "accepted") return { applied: false };
+      if (activeBreakpointUpperBoundPx == null) return { applied: true };
+      return {
+        applied: true,
+        scopedSourceHash: sourceContentHash(updated.content),
+      };
     },
-    [activeFile?.id, applyLocalContentUpdate, codeLayerSourceForScreen],
+    [
+      activeBreakpointUpperBoundPx,
+      activeBreakpointWidthStateRef,
+      activeFile?.id,
+      applyLocalContentUpdate,
+      codeLayerSourceForScreen,
+      responsiveEditScopeRef,
+    ],
   );
 
   const handleApplyLayoutFlow = useCallback(
@@ -607,20 +633,17 @@ export function useEditorLayoutAndStructure({
           canEditDesign,
           commitNodePositions,
           designDataJsonRef,
+          files,
           getActiveFileSelectedNodeIds,
           getFreshActiveContent,
           handleGeometryCommit,
           measureSelection: measureAlignSelection,
           overviewScreens,
           overviewSelectedScreenIds,
+          selectedElement,
+          selectedLayerIdsState,
           t,
-          targetsOverviewScreens:
-            viewModeRef.current === "overview" &&
-            !overviewSelectionTargetsElement({
-              selectedElement,
-              selectedLayerIds: selectedLayerIdsState,
-              fileIds: files.map((file) => file.id),
-            }),
+          viewModeRef,
         },
         axis,
       );
@@ -636,10 +659,10 @@ export function useEditorLayoutAndStructure({
       handleGeometryCommit,
       measureAlignSelection,
       overviewScreens,
+      files,
       overviewSelectedScreenIds,
       selectedElement,
       selectedLayerIdsState,
-      files,
       t,
     ],
   );
@@ -734,6 +757,9 @@ export function useEditorLayoutAndStructure({
       measureSelection: measureAlignSelection,
       overviewScreens,
       overviewSelectedScreenIds,
+      files,
+      selectedElement,
+      selectedLayerIdsState,
       t,
       viewModeRef,
     });
@@ -743,6 +769,9 @@ export function useEditorLayoutAndStructure({
     boardFrameGeometry,
     canEditDesign,
     commitNodePositions,
+    files,
+    selectedElement,
+    selectedLayerIdsState,
     getActiveFileSelectedNodeIds,
     getFreshActiveContent,
     getScreenGroupFootprint,
@@ -1632,6 +1661,8 @@ export function useEditorLayoutAndStructure({
     boardFrameGeometry,
     handleContextMenuAgentPreset,
     getActiveFileSelectedNodeIds,
+    measureAlignSelection,
+    commitNodePositions,
     handleApplyLayoutFlow,
     handleDisableAutoLayout,
     handleAlignSelection,

@@ -898,6 +898,8 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription:
+      "HTML ファイル1つ。外部リソースには接続が必要な場合があります。",
     livePreview: {
       share: "ライブプレビューを共有",
       instructions:
@@ -1540,6 +1542,8 @@ export default {
     returnToCurrentScreen: "現在のページに戻る",
     openScreenOverview: "ページの概要を開く",
     currentScreen: "現在のページ",
+    viewSettingOverviewOnly: "ページ概要で使用できます",
+    viewSettingPageOnly: "ページを開いているときに使用できます",
     screenOverview: "ページの概要",
     devicePreview: "デバイスプレビュー",
     devices: {
@@ -1942,6 +1946,12 @@ export default {
     toggleCommentsHide: "コメントを非表示",
     sendTo: "送信先",
     sendToAgents: "エージェント",
+    pasteUnavailable: "貼り付けるにはレイヤーまたは画像をコピーしてください",
+    pasteToReplaceUnavailable:
+      "選択範囲を置き換えるには、レイヤーまたは画像を1つだけコピーしてください",
+    pastePropsUnavailable:
+      "貼り付けるにはレイヤーのプロパティをコピーしてください",
+    removeAutoLayoutUnavailable: "選択範囲はオートレイアウトを使用していません",
     copyAgentPrompt: "エージェント用プロンプトをコピー",
   },
   layersPanel: {

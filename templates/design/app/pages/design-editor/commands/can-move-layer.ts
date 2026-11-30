@@ -52,7 +52,20 @@ export function runCanMoveLayer(
       ),
     );
   }
-  if (!targetOwner && !targetFile) {
+  if (intent.draggedIds.length === 0 || (!targetOwner && !targetFile)) {
+    return false;
+  }
+  const destinationFileId = targetOwner?.fileId ?? targetFile?.id;
+  const destinationContainerId = targetOwner
+    ? intent.placement === "inside"
+      ? intent.targetId
+      : targetOwner.node.parentId
+    : undefined;
+  if (
+    (destinationFileId && lockedLayerIds.has(destinationFileId)) ||
+    (destinationContainerId &&
+      effectiveCodeLayerState.lockedIds.has(destinationContainerId))
+  ) {
     return false;
   }
   const runtimeDraggedOwners = intent.draggedIds.map((draggedId) =>
@@ -84,7 +97,7 @@ export function runCanMoveLayer(
       ),
     );
   }
-  return intent.draggedIds.some((draggedId) => {
+  return intent.draggedIds.every((draggedId) => {
     const draggedOwner = codeLayerOwnerByNodeId.get(draggedId);
     if (
       draggedId === intent.targetId ||

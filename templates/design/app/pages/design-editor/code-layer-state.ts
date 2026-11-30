@@ -310,7 +310,12 @@ export function previewCodeLayerTreeMove(
 
 const panelNodesByTree = new WeakMap<
   CodeLayerTreeNode[],
-  { locked: string; hidden: string; nodes: LayersPanelNode[] }
+  {
+    screenId: string | undefined;
+    locked: string;
+    hidden: string;
+    nodes: LayersPanelNode[];
+  }
 >();
 
 // Cached per layer tree, so an edit to one screen rebuilds only that screen's
@@ -319,15 +324,27 @@ export function cachedCodeLayerTreeToPanelNodes(
   tree: CodeLayerTreeNode[],
   lockedIds: Set<string>,
   hiddenIds: Set<string>,
+  screenId: string | undefined,
 ): LayersPanelNode[] {
   const locked = [...lockedIds].sort().join("\n");
   const hidden = [...hiddenIds].sort().join("\n");
   const cached = panelNodesByTree.get(tree);
-  if (cached && cached.locked === locked && cached.hidden === hidden) {
+  if (
+    cached &&
+    cached.screenId === screenId &&
+    cached.locked === locked &&
+    cached.hidden === hidden
+  ) {
     return cached.nodes;
   }
-  const nodes = codeLayerTreeToPanelNodes(tree, lockedIds, hiddenIds);
-  panelNodesByTree.set(tree, { locked, hidden, nodes });
+  const nodes = codeLayerTreeToPanelNodes(
+    tree,
+    lockedIds,
+    hiddenIds,
+    screenId !== undefined && lockedIds.has(screenId),
+    screenId !== undefined && hiddenIds.has(screenId),
+  );
+  panelNodesByTree.set(tree, { screenId, locked, hidden, nodes });
   return nodes;
 }
 

@@ -1412,3 +1412,35 @@ describe("reconcileRejectedRestoreClaimOutboxEntryResult at board scale", () => 
     expect(result.entry.payload.restoreClaims).toEqual(claims.slice(count / 2));
   });
 });
+
+it("binds legacy file entries to the current owner and keeps an existing binding on replay", async () => {
+  const storage = new MemoryOutboxStorage();
+  const legacy = fileEntry(1);
+  await storage.putLatest(legacy);
+  const invokeAction = vi
+    .fn()
+    .mockRejectedValue(
+      Object.assign(new Error("Account changed"), { status: 412 }),
+    );
+  const drain = () =>
+    drainDesignSaveOutbox({
+      designId: legacy.designId,
+      actorScope: legacy.actorScope,
+      storage,
+      invokeAction,
+      expectedActorEmail: "owner@example.test",
+    });
+  expect((await drain()).failed).toHaveLength(1);
+  expect(invokeAction).toHaveBeenLastCalledWith("update-file", {
+    ...legacy.payload,
+    expectedActorEmail: "owner@example.test",
+  });
+  const bound = fileEntry(2);
+  bound.payload.expectedActorEmail = null;
+  await storage.putLatest(bound);
+  expect((await drain()).failed).toHaveLength(1);
+  expect(invokeAction).toHaveBeenLastCalledWith("update-file", bound.payload);
+  expect(await storage.list(legacy.designId, legacy.actorScope)).toEqual([
+    bound,
+  ]);
+});
