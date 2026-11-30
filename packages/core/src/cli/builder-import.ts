@@ -122,8 +122,15 @@ export function listImportFiles(dir: string): string[] {
     )
       .split("\0")
       .filter(Boolean)
-      // Deleted but still in the index.
-      .filter((rel) => fs.existsSync(path.join(dir, rel)));
+      // Only regular files: not ones deleted but still in the index, and not
+      // symlinks, which Builder's import skips.
+      .filter((rel) => {
+        try {
+          return fs.lstatSync(path.join(dir, rel)).isFile();
+        } catch {
+          return false;
+        }
+      });
   } catch {
     files = [];
     const walk = (rel: string) => {

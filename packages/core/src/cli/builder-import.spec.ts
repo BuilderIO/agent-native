@@ -59,6 +59,20 @@ describe("listImportFiles", () => {
       "package.json",
     ]);
   });
+
+  it.skipIf(process.platform === "win32")(
+    "leaves out symlinks, which Builder's import skips",
+    () => {
+      write("AGENTS.md");
+      fs.symlinkSync("AGENTS.md", path.join(dir, "CLAUDE.md"));
+      fs.mkdirSync(path.join(dir, ".claude"));
+      fs.symlinkSync("../app", path.join(dir, ".claude/skills"));
+      execFileSync("git", ["init", "-q"], { cwd: dir });
+      expect(listImportFiles(dir)).not.toContain("CLAUDE.md");
+      expect(listImportFiles(dir)).not.toContain(".claude/skills");
+      expect(listImportFiles(dir)).toContain("AGENTS.md");
+    },
+  );
 });
 
 describe("zipImportFiles", () => {
