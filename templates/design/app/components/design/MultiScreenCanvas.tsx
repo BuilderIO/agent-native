@@ -33,6 +33,7 @@ import {
   rotatedRectIntersects,
   screenToCanvasPoint,
   type ArrowNudgeKey,
+  type CanvasCamera,
   type FrameBounds,
 } from "@shared/canvas-math";
 import { parseCssColorExtended } from "@shared/color-utils";
@@ -226,6 +227,7 @@ const SCREEN_CARD_HEIGHT = SCREEN_HEIGHT + 26;
 const SCREEN_GAP = 56;
 const DUPLICATE_DRAG_THRESHOLD = 6;
 const DRAG_THRESHOLD = 3;
+const MOUSE_BUTTONS_BIT = [1, 4, 2, 8, 16];
 const CROSS_SCREEN_MODIFIER_SNAPSHOT_TIMEOUT_MS = 50;
 
 function eventEpochMilliseconds(eventTimeStamp: number): number {
@@ -1494,6 +1496,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
   const dragState = useRef<DragState | null>(null);
   const marqueeLifecycleRef = useRef(0);
   const dragCleanup = useRef<(() => void) | null>(null);
+  const replayDragPointerRef = useRef<(() => void) | null>(null);
   const boardElementResizeCancel = useRef<((pressedAt: number) => void) | null>(
     null,
   );
@@ -5399,9 +5402,24 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
           if (lastMouseEvent) handleMouseMove(lastMouseEvent);
         });
       };
-      const up = (ev: MouseEvent) => {
-        lastMouseEvent = ev;
+      const extraButtons = new Set<number>();
+      const holdExtraPress = (ev: MouseEvent) => {
+        const heldBefore = ev.buttons & ~(MOUSE_BUTTONS_BIT[ev.button] ?? 0);
+        // With nothing else held this is a new gesture whose release we missed.
+        if (!heldBefore) return;
+        extraButtons.add(ev.button);
         ev.preventDefault();
+        ev.stopPropagation();
+      };
+      const holdExtraContextMenu = (ev: MouseEvent) => {
+        if (!extraButtons.has(2)) return;
+        ev.preventDefault();
+        ev.stopPropagation();
+      };
+      const up = (ev: MouseEvent) => {
+        ev.preventDefault();
+        if (extraButtons.delete(ev.button)) return;
+        lastMouseEvent = ev;
         flushPendingMove();
         handleMouseUp(ev);
       };
@@ -5425,9 +5443,15 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
         window.removeEventListener("mousemove", move);
         window.removeEventListener("mouseup", up);
         window.removeEventListener("blur", cleanupOnBlur);
+        window.removeEventListener("mousedown", holdExtraPress, true);
+        window.removeEventListener("contextmenu", holdExtraContextMenu, true);
         restorePreviewPointerEvents();
+        replayDragPointerRef.current = null;
         dragCleanup.current = null;
       };
+      replayDragPointerRef.current = flushPendingMove;
+      window.addEventListener("mousedown", holdExtraPress, true);
+      window.addEventListener("contextmenu", holdExtraContextMenu, true);
       window.addEventListener("mousemove", move);
       window.addEventListener("mouseup", up);
       window.addEventListener("blur", cleanupOnBlur);
@@ -8697,6 +8721,18 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     ],
   );
 
+  const activateScreenForGesture = useCallback(
+    (id: string) => {
+      if (activeId === id) return;
+      const selected = selectedIdsRef.current;
+      // The host's pick replaces the screen selection.
+      if (selected.length > 1 && selected.includes(id)) return;
+      if (onSelectForGesture) onSelectForGesture(id);
+      else onPick(id);
+    },
+    [activeId, onPick, onSelectForGesture],
+  );
+
   const beginFrameDrag = useCallback(
     (id: string, e: React.MouseEvent) => {
       if (readOnly) return;
@@ -8717,10 +8753,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       const wasAlreadySelected = currentSelectedIds.includes(id);
       if (e.shiftKey && !wasAlreadySelected) return;
       if (!e.shiftKey) {
-        if (activeId !== id) {
-          if (onSelectForGesture) onSelectForGesture(id);
-          else onPick(id);
-        }
+        activateScreenForGesture(id);
         if (!currentSelectedIds.includes(id)) {
           updateSelectedIds(() => [id]);
         }
@@ -8979,7 +9012,6 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       installDragListeners(handleMouseMove, handleMouseUp);
     },
     [
-      activeId,
       beginDuplicateGesture,
       drillIntoScreenAtPoint,
       findPrimitiveDropTarget,
@@ -8989,8 +9021,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       handleFrameClick,
       installDragListeners,
       lockedScreenIdSet,
-      onPick,
-      onSelectForGesture,
+      activateScreenForGesture,
       readOnly,
       resolvePrimitiveScreenId,
       updateFrameGeometry,
@@ -9011,10 +9042,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       e.stopPropagation();
       suppressNextPick.current = true;
 
-      if (activeId !== id) {
-        if (onSelectForGesture) onSelectForGesture(id);
-        else onPick(id);
-      }
+      activateScreenForGesture(id);
 
       const currentSelectedIds = selectedIdsRef.current;
       const targetIds = currentSelectedIds.includes(id)
@@ -9425,13 +9453,11 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       installDragListeners(handleMouseMove, handleMouseUp);
     },
     [
-      activeId,
       finishDrag,
       getCurrentFrameEntries,
       installDragListeners,
       lockedScreenIdSet,
-      onPick,
-      onSelectForGesture,
+      activateScreenForGesture,
       showTransformFeedback,
       updateFrameGeometry,
       updateFrameGeometryPreview,
@@ -9755,10 +9781,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       e.stopPropagation();
       suppressNextPick.current = true;
 
-      if (activeId !== id) {
-        if (onSelectForGesture) onSelectForGesture(id);
-        else onPick(id);
-      }
+      activateScreenForGesture(id);
 
       const originFrame = getCurrentFrameEntries().find(
         (entry) => entry.id === id,
@@ -9860,14 +9883,12 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       installDragListeners(handleMouseMove, handleMouseUp);
     },
     [
-      activeId,
       finishDrag,
       getCanvasPoint,
       getCurrentFrameEntries,
       installDragListeners,
       lockedScreenIdSet,
-      onPick,
-      onSelectForGesture,
+      activateScreenForGesture,
       showTransformFeedback,
       updateFrameGeometry,
       updateFrameGeometryRefOnly,
@@ -10866,6 +10887,35 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     [cancelPendingStaticBoardSelection],
   );
 
+  const followCameraDuringDrag = useCallback((previous: CanvasCamera) => {
+    const state = dragState.current;
+    if (
+      !state ||
+      (state.type !== "move" &&
+        state.type !== "resize" &&
+        state.type !== "draft-move" &&
+        state.type !== "draft-resize") ||
+      !state.hasMoved
+    ) {
+      return;
+    }
+    const rect = surfaceRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const surfaceOrigin = { x: rect.left, y: rect.top };
+    state.originClient = canvasToScreenPoint(
+      screenToCanvasPoint(
+        state.originClient,
+        previous,
+        surfaceOrigin,
+        SURFACE_PADDING,
+      ),
+      { ...panRef.current, zoom: zoomRef.current },
+      surfaceOrigin,
+      SURFACE_PADDING,
+    );
+    replayDragPointerRef.current?.();
+  }, []);
+
   const flushPendingWheelGesture = useCallback(() => {
     wheelGestureFrameRef.current = null;
     const zoomGesture = pendingZoomGestureRef.current;
@@ -10873,6 +10923,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     pendingZoomGestureRef.current = null;
     pendingPanGestureRef.current = null;
 
+    const previousCamera = { ...panRef.current, zoom: zoomRef.current };
     let nextPan = panRef.current;
     let moved = false;
     let settleChrome = false;
@@ -10911,8 +10962,10 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     markWheelGestureActive(settleChrome);
     applyViewToDom();
     scheduleViewCommit(settleChrome ? { settleChrome: true } : undefined);
+    followCameraDuringDrag(previousCamera);
   }, [
     applyViewToDom,
+    followCameraDuringDrag,
     markWheelGestureActive,
     releaseWidgetFit,
     scheduleViewCommit,

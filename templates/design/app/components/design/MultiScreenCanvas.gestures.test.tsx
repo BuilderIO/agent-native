@@ -10,6 +10,7 @@ import { createPortal } from "react-dom";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { stubFaithfulWheelEvent } from "./canvas-interactions/test-wheel-event";
 import { findCanvasIframeForScreen } from "./multi-screen/iframe-targeting";
 import { SURFACE_PADDING } from "./multi-screen/overview-layout";
 import type {
@@ -2227,6 +2228,159 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
     await act(async () => {
       dispatchMouse(window, "mouseup", 490, 480);
     });
+  });
+
+  it("keeps a multi-selection when a drag starts on a screen that is not active", async () => {
+    const onGeometryCommit = vi.fn();
+    function Host() {
+      const [selectedIds, setSelectedIds] = useState(["screen-a", "screen-b"]);
+      const [activeId, setActiveId] = useState("screen-b");
+      return (
+        <>
+          <output data-selected-screen-ids>{selectedIds.join(",")}</output>
+          <MultiScreenCanvas
+            screens={[
+              { id: "screen-a", filename: "a.html", content: "<body></body>" },
+              { id: "screen-b", filename: "b.html", content: "<body></body>" },
+            ]}
+            zoom={100}
+            creation={{ activeTool: "move" }}
+            activeId={activeId}
+            selection={{
+              selectedScreenIds: selectedIds,
+              onSelectionChange: setSelectedIds,
+            }}
+            geometry={{
+              geometryById: {
+                "screen-a": { x: 0, y: 0, width: 320, height: 640 },
+                "screen-b": { x: 420, y: 100, width: 320, height: 640 },
+              },
+              onGeometryCommit,
+            }}
+            onPick={() => {}}
+            onSelectForGesture={(id) => {
+              setSelectedIds([id]);
+              setActiveId(id);
+            }}
+          />
+        </>
+      );
+    }
+    await act(async () => root.render(<Host />));
+    const dragSurface = container.querySelector<HTMLElement>(
+      "[data-frame-drag-surface]",
+    );
+
+    await act(async () => {
+      dispatchMouse(dragSurface!, "mousedown", 450, 450);
+      dispatchMouse(window, "mousemove", 490, 480);
+      await nextAnimationFrame();
+      dispatchMouse(window, "mouseup", 490, 480);
+    });
+
+    expect(
+      container.querySelector("[data-selected-screen-ids]")?.textContent,
+    ).toBe("screen-a,screen-b");
+    expect(onGeometryCommit).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps a dragged screen under the pointer when the canvas scrolls mid-drag", async () => {
+    stubFaithfulWheelEvent();
+    const { frame, label, onGeometryCommit } = await renderSelectedFrame();
+    const surface = container.querySelector<HTMLElement>(
+      "[data-multi-screen-canvas-surface]",
+    )!;
+
+    const originLeft = Number.parseFloat(frame.style.left);
+    await act(async () => {
+      dispatchMouse(label, "mousedown", 320, 100);
+      dispatchMouse(window, "mousemove", 360, 100);
+      await nextAnimationFrame();
+    });
+    const canvasPerPixel =
+      (Number.parseFloat(frame.style.left) - originLeft) / 40;
+    const draggedTop = Number.parseFloat(frame.style.top);
+    const wheel = new WheelEvent("wheel", {
+      bubbles: true,
+      cancelable: true,
+      clientX: 360,
+      clientY: 100,
+      deltaY: 200,
+    });
+    Object.defineProperty(wheel, "isTrusted", { value: true });
+    await act(async () => {
+      surface.dispatchEvent(wheel);
+      await nextAnimationFrame();
+      await nextAnimationFrame();
+    });
+
+    // Positions land on whole canvas pixels.
+    expect(
+      Math.abs(
+        Number.parseFloat(frame.style.top) - draggedTop - 200 * canvasPerPixel,
+      ),
+    ).toBeLessThan(2);
+    await act(async () => {
+      dispatchMouse(window, "mouseup", 360, 100);
+    });
+    const [, after] = onGeometryCommit.mock.calls[0]!;
+    expect(Math.abs(after["screen-a"].y - 200 * canvasPerPixel)).toBeLessThan(
+      2,
+    );
+    vi.unstubAllGlobals();
+  });
+
+  it("ignores a second mouse button while a screen drag is held", async () => {
+    const { frame, label, onGeometryCommit } = await renderSelectedFrame();
+    const surface = container.querySelector<HTMLElement>(
+      "[data-multi-screen-canvas-surface]",
+    )!;
+    const press = (
+      target: EventTarget,
+      type: "mousedown" | "mouseup",
+      button: number,
+      buttons: number,
+    ) =>
+      target.dispatchEvent(
+        new MouseEvent(type, {
+          bubbles: true,
+          cancelable: true,
+          button,
+          buttons,
+          clientX: 360,
+          clientY: 100,
+        }),
+      );
+
+    const originLeft = Number.parseFloat(frame.style.left);
+    await act(async () => {
+      dispatchMouse(label, "mousedown", 320, 100);
+      dispatchMouse(window, "mousemove", 360, 100);
+      await nextAnimationFrame();
+      press(surface, "mousedown", 2, 3);
+      press(window, "mouseup", 2, 1);
+      press(surface, "mousedown", 1, 5);
+      press(window, "mouseup", 1, 1);
+    });
+    expect(onGeometryCommit).not.toHaveBeenCalled();
+    const draggedLeft = Number.parseFloat(frame.style.left);
+
+    await act(async () => {
+      dispatchMouse(window, "mousemove", 420, 100);
+      await nextAnimationFrame();
+    });
+    expect(
+      Math.abs(
+        Number.parseFloat(frame.style.left) -
+          draggedLeft -
+          ((draggedLeft - originLeft) / 40) * 60,
+      ),
+    ).toBeLessThan(2);
+
+    await act(async () => {
+      dispatchMouse(window, "mouseup", 420, 100);
+    });
+    expect(onGeometryCommit).toHaveBeenCalledTimes(1);
   });
 
   it("leaves Cmd+D for the layer hotkey when no frame is selected", async () => {

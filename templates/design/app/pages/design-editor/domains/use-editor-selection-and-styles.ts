@@ -26,11 +26,9 @@ import type { IframeContextMenuPayload } from "@/components/design/design-canvas
 import { recordDesignPerformance } from "@/components/design/design-trace";
 import { type DesignExtensionSlotContext } from "@/components/design/DesignExtensionsPanel";
 import { sizeNeedsMeasurement } from "@/components/design/edit-panel/element-classification";
+import { authoredStyleValue } from "@/components/design/edit-panel/interaction-state-helpers";
 import type { CapturedStyleTarget } from "@/components/design/edit-panel/style-change-types";
-import {
-  mergeRotationValue,
-  parseRotationValue,
-} from "@/components/design/edit-panel/transform-helpers";
+import { rotateTransformBy } from "@/components/design/edit-panel/transform-helpers";
 import { nextTextDecorationLineValue } from "@/components/design/edit-panel/typography-helpers";
 import { type StyleChangeMeta } from "@/components/design/EditPanel";
 import { sendLinkedScreenPreviewInteractionStateStyle } from "@/components/design/multi-screen/linked-screen-preview";
@@ -1661,10 +1659,9 @@ export function useEditorSelectionAndStyles({
 
   const handleRotateSelectionClockwise = useCallback(() => {
     if (!canEditDesign || !selectedElement) return;
-    const transform = selectedElement.computedStyles.transform;
     handleStyleChange(
       "transform",
-      mergeRotationValue(transform, parseRotationValue(transform) + 90),
+      rotateTransformBy(authoredStyleValue(selectedElement, "transform"), 90),
     );
   }, [canEditDesign, handleStyleChange, selectedElement]);
 

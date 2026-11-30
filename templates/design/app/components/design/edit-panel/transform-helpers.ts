@@ -75,6 +75,17 @@ export function mergeRotationValue(
   return `${transform} ${nextRotate}`;
 }
 
+export function rotateTransformBy(
+  transform: string | undefined,
+  degrees: number,
+) {
+  // A computed matrix() already holds its angle, so only the turn is appended.
+  if (transform && transform !== "none" && !ROTATE_FN_PATTERN.test(transform)) {
+    return `${transform} rotate(${degrees}deg)`;
+  }
+  return mergeRotationValue(transform, parseRotationValue(transform) + degrees);
+}
+
 export function mergeTranslateFunction(
   transform: string | undefined,
   axis: "X" | "Y",
