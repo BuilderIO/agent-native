@@ -328,3 +328,15 @@ The shared markup insertion helper now starts its tag-name match at the current 
 ## Layer-record PR browser gate
 
 On PR #10185 head `8082db537f`, Chromium 153 completed the standard four-round runtime workload with no failed step or visible preview replacement. It passed at 576.52 MB editor heap and 613.79 MB aggregate renderer heap. The slowest frame recorded during screen visits was 2,134.1 ms. This is a single exact-head check on the short CI workload. The earlier paired eight-round results remain the evidence for a longer session. [Browser job](https://github.com/BuilderIO/agent-native/actions/runs/46412644606/job/141827364464) · [Raw gate results](https://github.com/BuilderIO/agent-native/actions/runs/46412644606/artifacts/15376435433)
+
+## Renderer trace during 48-screen navigation
+
+A production-bundle Chromium trace recorded user timing marks and the main renderer's timeline events for the first three visits in the fixed 48-screen workload. The wider trace exceeded its 128 MiB collection limit before it could emit data. The follow-up restricted the categories to user timing, timeline and V8 events and collected 25.8 MB and 109,218 events. It completed three workload rounds, with zero failed steps and visible preview refreshes. The post-collection editor and aggregate heaps were 477.2 and 516.1 MB. The browser reported a worst visit animation frame of 2,865.8 ms.
+
+| Screen visited | Layer-row click dispatch | Shift+2 keydown dispatch |
+| --- | ---: | ---: |
+| Nested 2 | 734.9 ms | 57.6 ms |
+| Absolute 1 | 167.0 ms | 2,737.3 ms |
+| Kanban 3 | 90.3 ms | 57.1 ms |
+
+In the slowest keydown dispatch, the renderer showed a nested V8 callback lasting 2,736.6 ms. The longest recorded nested HTML parse was 86.9 ms and the longest minor collection was 68.2 ms. A 113.6 ms style update started after the dispatch. The selection phases showed independent stalls, including a separate 805.3 ms JavaScript callback after the click for Kanban 3. The intervals are bounded by tracing marks at the automation call sites. Durations of nested events overlap. The compact capture identifies which steps blocked the browser but it does not resolve the source stack of the longest callback or measure physical presentation. [Run](https://github.com/BuilderIO/agent-native/actions/runs/46417571922) · [Trace summary](https://github.com/BuilderIO/agent-native/actions/runs/46417571922/artifacts/15378800506)
