@@ -39,9 +39,9 @@ export default defineAction({
     const access = await assertAccess("design", designId, "editor");
     const design = access.resource as typeof schema.designs.$inferSelect;
     const fusionApp = readFusionApp(design.data);
-    if (!fusionApp) {
-      fail("This design has no app. Call create-builder-app first.", {
-        errorCode: "builder_app_missing",
+    if (!fusionApp?.draftBranchId) {
+      fail("This design has no draft of its own to act on.", {
+        errorCode: "builder_draft_missing",
         statusCode: 412,
       });
     }

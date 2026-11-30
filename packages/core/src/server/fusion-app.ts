@@ -73,6 +73,12 @@ export interface SendFusionMessageResult {
   unconfirmed?: boolean;
   response?: string;
   error?: string;
+  /**
+   * The message was not dispatched before this call gave up. Unlike a refusal,
+   * it says nothing about the branch: a cold container can take longer than
+   * the call's budget to accept it.
+   */
+  timedOut?: true;
 }
 
 async function resolveFusionAuth(
@@ -472,6 +478,7 @@ export async function sendFusionBranchMessage(
       return {
         sent: false,
         error: "Timed out sending message to the app agent",
+        timedOut: true,
       };
     }
     return {
@@ -620,14 +627,19 @@ function requireString(value: unknown, what: string): string {
   return text;
 }
 
-async function getFusionBranchId(ref: FusionBranchRef): Promise<string> {
+async function getFusionBranch(
+  ref: FusionBranchRef,
+): Promise<{ id: string; gitBranch: string }> {
   const result = await fusionJsonRequest(
     `/projects/${encodeURIComponent(ref.projectId)}/branches/${encodeURIComponent(ref.branchName)}`,
     "builder:projects:read",
     { method: "GET" },
   );
   const branch = (result.branch ?? result) as Record<string, unknown>;
-  return requireString(branch.id, "the branch id");
+  return {
+    id: requireString(branch.id, "the branch id"),
+    gitBranch: asString(branch.gitAiBranch) ?? ref.branchName,
+  };
 }
 
 /**
@@ -693,13 +705,16 @@ export async function createFusionBranch(args: {
       failure = asString(chunk.error) ?? asString(chunk.message) ?? "failed";
       return true;
     }
-    branchName = asString(chunk.branchName) ?? branchName;
-    return chunk.type === "branch-created";
+    if (chunk.type !== "branch-created") return false;
+    branchName = asString(chunk.branchName);
+    return true;
   });
   if (failure) throw new Error(failure);
-  const name = requireString(branchName, "the draft branch name");
-  const ref = { projectId: args.projectId, branchName: name };
-  return { ...ref, branchId: await getFusionBranchId(ref) };
+  const ref = {
+    projectId: args.projectId,
+    branchName: requireString(branchName, "the draft branch name"),
+  };
+  return { ...ref, branchId: (await getFusionBranch(ref)).id };
 }
 
 export async function archiveFusionBranch(branchId: string): Promise<void> {
@@ -714,6 +729,7 @@ export async function archiveFusionBranch(branchId: string): Promise<void> {
 export async function mergeFusionBranch(
   args: FusionBranchRef & { title: string },
 ): Promise<{ prNumber: number }> {
+  const { gitBranch } = await getFusionBranch(args);
   const pr = await fusionJsonRequest(
     "/projects/branches/create-pr",
     "builder:projects:write",
@@ -723,7 +739,7 @@ export async function mergeFusionBranch(
         projectId: args.projectId,
         branchName: args.branchName,
         title: args.title,
-        head: args.branchName,
+        head: gitBranch,
         base: FUSION_MAIN_BRANCH,
       },
     },
@@ -732,7 +748,7 @@ export async function mergeFusionBranch(
   if (typeof prNumber !== "number") {
     throw new Error("Fusion did not return the pull request number");
   }
-  await fusionJsonRequest(
+  const merge = await fusionJsonRequest(
     "/projects/git/merge-pull-request",
     "builder:projects:write",
     {
@@ -740,6 +756,11 @@ export async function mergeFusionBranch(
       body: { projectId: args.projectId, prNumber, mergeMethod: "merge" },
     },
   );
+  if (merge.merged !== true) {
+    throw new Error(
+      asString(merge.message) ?? "Fusion did not merge the draft",
+    );
+  }
   return { prNumber };
 }
 

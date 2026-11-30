@@ -52,7 +52,6 @@ export default defineAction({
     let next: Awaited<ReturnType<typeof createFusionBranch>>;
     try {
       next = await createFusionBranch({ projectId: fusionApp.projectId });
-      await archiveFusionBranch(fusionApp.draftBranchId);
     } catch (error) {
       fail(failureMessage(error), {
         errorCode: "fusion_discard_failed",
@@ -76,6 +75,16 @@ export default defineAction({
       isApplied: (current) =>
         readFusionApp(current)?.draftBranchId === next.branchId,
     });
+
+    try {
+      await archiveFusionBranch(fusionApp.draftBranchId);
+    } catch (error) {
+      fail(failureMessage(error), {
+        errorCode: "fusion_discard_failed",
+        statusCode: 502,
+      });
+    }
+
     return {
       status: "building" as const,
       designId,

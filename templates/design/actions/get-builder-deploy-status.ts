@@ -15,7 +15,7 @@ export default defineAction({
   description:
     "Read-only: check the status of a fusion (full-app) design's last hosted " +
     "deploy (queued|building|migrating|uploading|deploying|live|failed|" +
-    "canceled). Call after deploy-builder-app to poll for completion. Makes no " +
+    "canceled). Makes no " +
     "database writes.",
   schema: z.object({
     designId: z.string().describe("Design project ID backed by a fusion app."),
@@ -42,10 +42,10 @@ export default defineAction({
       });
     }
     if (!fusionApp.lastDeployId) {
-      fail(
-        "This Builder app has not been deployed yet. Call deploy-builder-app first.",
-        { errorCode: "builder_app_not_deployed", statusCode: 404 },
-      );
+      fail("This app has not been deployed.", {
+        errorCode: "builder_app_not_deployed",
+        statusCode: 404,
+      });
     }
 
     const deploys = await getFusionDeploys({

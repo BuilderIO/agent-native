@@ -30,6 +30,7 @@ export default defineAction({
   outputSchema: z.object({
     completed: z.boolean(),
     unconfirmed: z.boolean().optional(),
+    error: z.string().optional(),
   }),
   run: async ({ designId, turnSummary }, ctx) => {
     if (!(await isFullAppBuildingEnabled(ctx))) {
@@ -41,9 +42,9 @@ export default defineAction({
     const access = await assertAccess("design", designId, "editor");
     const design = access.resource as typeof schema.designs.$inferSelect;
     const fusionApp = readFusionApp(design.data);
-    if (!fusionApp) {
-      fail("This design has no app. Call create-builder-app first.", {
-        errorCode: "builder_app_missing",
+    if (!fusionApp?.draftBranchId) {
+      fail("This design has no draft of its own to act on.", {
+        errorCode: "builder_draft_missing",
         statusCode: 412,
       });
     }
@@ -59,7 +60,7 @@ export default defineAction({
       fireAndForget: false,
       timeoutMs: 5 * 60_000,
     });
-    if (!result.sent || result.error) {
+    if (!result.sent) {
       fail(failureMessage(result.error ?? "The request was not sent"), {
         errorCode: "fusion_reject_failed",
         statusCode: 502,
@@ -68,6 +69,7 @@ export default defineAction({
     return {
       completed: result.completed === true,
       ...(result.unconfirmed ? { unconfirmed: true } : {}),
+      ...(result.error ? { error: failureMessage(result.error) } : {}),
     };
   },
 });

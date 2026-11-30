@@ -455,18 +455,27 @@ describe("mergeFusionBranch", () => {
     vi.unstubAllGlobals();
   });
 
-  it("opens a pull request into main, then merges it with a merge commit", async () => {
+  const json = (body: unknown) =>
+    new Response(JSON.stringify(body), { status: 200 });
+
+  it("opens a pull request from the branch's git name, then merges it with a merge commit", async () => {
     vi.mocked(fetch)
       .mockResolvedValueOnce(
-        new Response(JSON.stringify({ prNumber: 7 }), { status: 200 }),
+        json({ branch: { id: "b1", gitAiBranch: "dev-git" } }),
       )
-      .mockResolvedValueOnce(new Response("{}", { status: 200 }));
+      .mockResolvedValueOnce(json({ prNumber: 7 }))
+      .mockResolvedValueOnce(json({ merged: true }));
 
     await expect(
       mergeFusionBranch({ projectId: "p", branchName: "dev", title: "t" }),
     ).resolves.toEqual({ prNumber: 7 });
 
-    const [, mergeInit] = vi.mocked(fetch).mock.calls[1];
+    const [, prInit] = vi.mocked(fetch).mock.calls[1];
+    expect(JSON.parse(String(prInit?.body))).toMatchObject({
+      head: "dev-git",
+      base: "main",
+    });
+    const [, mergeInit] = vi.mocked(fetch).mock.calls[2];
     expect(JSON.parse(String(mergeInit?.body))).toEqual({
       projectId: "p",
       prNumber: 7,
@@ -474,12 +483,14 @@ describe("mergeFusionBranch", () => {
     });
   });
 
-  it("does not try to merge when no pull request number comes back", async () => {
-    vi.mocked(fetch).mockResolvedValueOnce(new Response("{}", { status: 200 }));
+  it("fails when Fusion answers 200 but did not merge", async () => {
+    vi.mocked(fetch)
+      .mockResolvedValueOnce(json({ branch: { id: "b1" } }))
+      .mockResolvedValueOnce(json({ prNumber: 7 }))
+      .mockResolvedValueOnce(json({ merged: false, message: "Conflicts" }));
 
     await expect(
       mergeFusionBranch({ projectId: "p", branchName: "dev", title: "t" }),
-    ).rejects.toThrow("pull request number");
-    expect(fetch).toHaveBeenCalledTimes(1);
+    ).rejects.toThrow("Conflicts");
   });
 });

@@ -13,7 +13,12 @@ import "../server/db/index.js";
 import { isFullAppBuildingEnabled } from "../server/lib/full-app-lab.js";
 import { failureMessage } from "../server/lib/fusion-errors.js";
 import { resolveBuilderStatus } from "../shared/builder-app.js";
-import { readFusionApp, writeFusionApp } from "../shared/full-app.js";
+import {
+  APP_STARTING_MESSAGE,
+  readFusionApp,
+  writeFusionApp,
+  type DesignFusionApp,
+} from "../shared/full-app.js";
 
 function buildConnectUrl(origin: string): string {
   const base = origin.replace(/\/+$/, "");
@@ -109,40 +114,53 @@ export default defineAction({
         statusCode: 502,
       });
     }
+
+    const now = new Date().toISOString();
+    const startingApp = {
+      projectId: draft.projectId,
+      branchName: draft.branchName,
+      draftBranchId: draft.branchId,
+      status: "building" as const,
+      statusMessage: APP_STARTING_MESSAGE,
+      createdAt: now,
+      updatedAt: now,
+    };
+    const writeApp = (app: DesignFusionApp) =>
+      mutateDesignData({
+        designId,
+        mutate: (current) => writeFusionApp(current, app),
+        isApplied: (current) => {
+          const persisted = readFusionApp(current);
+          return (
+            persisted?.projectId === app.projectId &&
+            persisted.branchName === app.branchName &&
+            persisted.status === app.status &&
+            persisted.statusMessage === app.statusMessage
+          );
+        },
+      });
+    await writeApp(startingApp);
+
     const sent = await sendFusionBranchMessage({
       ...draft,
       prompt: preamble,
       userEmail: ownerEmail ?? undefined,
     });
-    if (!sent.sent) {
-      fail(failureMessage(sent.error ?? "The first prompt was not sent"), {
+    if (!sent.sent && !sent.timedOut) {
+      const error = failureMessage(
+        sent.error ?? "The first prompt was not sent",
+      );
+      await writeApp({
+        ...startingApp,
+        status: "error",
+        statusMessage: error,
+        updatedAt: new Date().toISOString(),
+      });
+      fail(error, {
         errorCode: "fusion_first_prompt_failed",
         statusCode: 502,
       });
     }
-
-    const now = new Date().toISOString();
-    const nextFusionApp = {
-      projectId: draft.projectId,
-      branchName: draft.branchName,
-      draftBranchId: draft.branchId,
-      status: "building" as const,
-      statusMessage:
-        "App is being generated. Call sync-builder-app to check progress.",
-      createdAt: now,
-      updatedAt: now,
-    };
-    await mutateDesignData({
-      designId,
-      mutate: (current) => writeFusionApp(current, nextFusionApp),
-      isApplied: (current) => {
-        const persisted = readFusionApp(current);
-        return (
-          persisted?.projectId === draft.projectId &&
-          persisted.branchName === draft.branchName
-        );
-      },
-    });
 
     return {
       status: "building" as const,
