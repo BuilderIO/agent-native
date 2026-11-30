@@ -71,6 +71,7 @@ import {
 } from "./_content-form-questions.js";
 import {
   configureContentForm,
+  ensureContentFormResponseColumnLocked,
   loadEditableContentForm,
 } from "./_content-forms.js";
 import { lockDatabaseMemberships } from "./_database-membership-lock.js";
@@ -693,58 +694,6 @@ export async function createContentFormPage(
   );
   await ensureContentFormResponseColumn(database);
   return attached;
-}
-
-export const CONTENT_FORM_RESPONSE_COLUMN_NAME = "Form";
-
-function uniquePropertyName(wanted: string, taken: readonly string[]) {
-  const names = new Set(taken.map((name) => name.trim().toLowerCase()));
-  let name = wanted;
-  for (let copy = 2; names.has(name.toLowerCase()); copy += 1) {
-    name = `${wanted} ${copy}`;
-  }
-  return name;
-}
-
-export async function ensureContentFormResponseColumnLocked(
-  tx: ContentDb,
-  database: Pick<ContentDatabaseRow, "id" | "ownerEmail" | "orgId">,
-): Promise<{ id: string; name: string; added: boolean }> {
-  const definitions = await tx
-    .select({
-      id: schema.documentPropertyDefinitions.id,
-      name: schema.documentPropertyDefinitions.name,
-      type: schema.documentPropertyDefinitions.type,
-      position: schema.documentPropertyDefinitions.position,
-    })
-    .from(schema.documentPropertyDefinitions)
-    .where(eq(schema.documentPropertyDefinitions.databaseId, database.id));
-  const existing = definitions.find(
-    (definition) => definition.type === "form_response",
-  );
-  if (existing) return { id: existing.id, name: existing.name, added: false };
-  const name = uniquePropertyName(
-    CONTENT_FORM_RESPONSE_COLUMN_NAME,
-    definitions.map((definition) => definition.name),
-  );
-  const now = new Date().toISOString();
-  const id = nanoid();
-  await tx.insert(schema.documentPropertyDefinitions).values({
-    id,
-    ownerEmail: database.ownerEmail,
-    orgId: database.orgId,
-    databaseId: database.id,
-    name,
-    description: "",
-    type: "form_response",
-    visibility: "hide_when_empty",
-    optionsJson: serializePropertyOptions({}),
-    position:
-      Math.max(-1, ...definitions.map((definition) => definition.position)) + 1,
-    createdAt: now,
-    updatedAt: now,
-  });
-  return { id, name, added: true };
 }
 
 export async function ensureContentFormResponseColumn(

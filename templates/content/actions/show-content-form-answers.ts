@@ -1,6 +1,12 @@
+import { ActionContractError } from "@agent-native/core";
 import { defineAction } from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
-import { eq } from "drizzle-orm";
+import {
+  accessFilter,
+  currentAccess,
+  ForbiddenError,
+} from "@agent-native/core/sharing";
+import { and, eq } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
@@ -8,10 +14,10 @@ import { firstRow } from "../server/lib/first-row.js";
 import type { ContentDatabaseFilter } from "../shared/api.js";
 import { selectedFilterValues } from "../shared/database-query.js";
 import { lockContentDatabaseMutation } from "./_content-database-mutation-lock.js";
-import { ensureContentFormResponseColumnLocked } from "./_content-form-page.js";
 import {
   contentFormCollectionNotFound,
   contentFormViewOf,
+  ensureContentFormResponseColumnLocked,
   loadEditableContentForm,
 } from "./_content-forms.js";
 import { defaultTableView } from "./_database-view-setup.js";
@@ -69,6 +75,7 @@ export default defineAction({
       databaseId,
       viewId,
     });
+    const accessContext = currentAccess();
     const shown = await getDb().transaction(async (transaction) => {
       const tx = transaction as unknown as ContentDb;
       await lockContentDatabaseMutation(tx, database.id);
@@ -77,6 +84,9 @@ export default defineAction({
           .select({
             viewConfigJson: schema.contentDatabases.viewConfigJson,
             deletedAt: schema.contentDatabases.deletedAt,
+            spaceId: schema.contentDatabases.spaceId,
+            orgId: schema.contentDatabases.orgId,
+            ownerEmail: schema.contentDatabases.ownerEmail,
           })
           .from(schema.contentDatabases)
           .where(eq(schema.contentDatabases.id, database.id))
@@ -84,6 +94,38 @@ export default defineAction({
       );
       if (!locked || locked.deletedAt !== null) {
         contentFormCollectionNotFound(database.id);
+      }
+      if (
+        locked.spaceId !== database.spaceId ||
+        locked.orgId !== database.orgId ||
+        locked.ownerEmail !== database.ownerEmail
+      ) {
+        throw new ActionContractError(
+          "This collection moved to another workspace. Open it there and try again.",
+          { errorCode: "DATABASE_MOVED", statusCode: 409 },
+        );
+      }
+      const editable = firstRow(
+        await tx
+          .select({ id: schema.documents.id })
+          .from(schema.documents)
+          .where(
+            and(
+              eq(schema.documents.id, database.documentId),
+              accessFilter(
+                schema.documents,
+                schema.documentShares,
+                accessContext,
+                "editor",
+              ),
+            ),
+          )
+          .limit(1),
+      );
+      if (!editable) {
+        throw new ForbiddenError(
+          `Requires editor role on document ${database.documentId}`,
+        );
       }
       const view = contentFormViewOf(locked, viewId);
       const column = await ensureContentFormResponseColumnLocked(tx, database);

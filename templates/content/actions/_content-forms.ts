@@ -49,6 +49,7 @@ import {
   withoutUngrantedContentFormMedia,
 } from "../shared/form-link-canvas.js";
 import { FORM_TITLE_QUESTION_KEY } from "../shared/form-question-block.js";
+import { serializePropertyOptions } from "../shared/properties.js";
 import { lockContentDatabaseMutation } from "./_content-database-mutation-lock.js";
 import {
   CONTENT_FORM_FLOOD_WINDOW_MS,
@@ -86,7 +87,7 @@ import {
   type ContentFormSubmissionRow,
 } from "./_content-form-receipts.js";
 import { assertCollectionAcceptsNewRows } from "./_document-source.js";
-import { parseDatabaseViewConfig } from "./_property-utils.js";
+import { nanoid, parseDatabaseViewConfig } from "./_property-utils.js";
 import { lockDocumentRows } from "./_row-lock-order.js";
 import {
   prepareCollectionFormRecord,
@@ -313,6 +314,58 @@ async function isLiveContentFormCanvas(
   );
 }
 
+export const CONTENT_FORM_RESPONSE_COLUMN_NAME = "Form";
+
+function uniquePropertyName(wanted: string, taken: readonly string[]) {
+  const names = new Set(taken.map((name) => name.trim().toLowerCase()));
+  let name = wanted;
+  for (let copy = 2; names.has(name.toLowerCase()); copy += 1) {
+    name = `${wanted} ${copy}`;
+  }
+  return name;
+}
+
+export async function ensureContentFormResponseColumnLocked(
+  tx: ContentDb,
+  database: Pick<ContentDatabaseRow, "id" | "ownerEmail" | "orgId">,
+): Promise<{ id: string; name: string; added: boolean }> {
+  const definitions = await tx
+    .select({
+      id: schema.documentPropertyDefinitions.id,
+      name: schema.documentPropertyDefinitions.name,
+      type: schema.documentPropertyDefinitions.type,
+      position: schema.documentPropertyDefinitions.position,
+    })
+    .from(schema.documentPropertyDefinitions)
+    .where(eq(schema.documentPropertyDefinitions.databaseId, database.id));
+  const existing = definitions.find(
+    (definition) => definition.type === "form_response",
+  );
+  if (existing) return { id: existing.id, name: existing.name, added: false };
+  const name = uniquePropertyName(
+    CONTENT_FORM_RESPONSE_COLUMN_NAME,
+    definitions.map((definition) => definition.name),
+  );
+  const now = new Date().toISOString();
+  const id = nanoid();
+  await tx.insert(schema.documentPropertyDefinitions).values({
+    id,
+    ownerEmail: database.ownerEmail,
+    orgId: database.orgId,
+    databaseId: database.id,
+    name,
+    description: "",
+    type: "form_response",
+    visibility: "hide_when_empty",
+    optionsJson: serializePropertyOptions({}),
+    position:
+      Math.max(-1, ...definitions.map((definition) => definition.position)) + 1,
+    createdAt: now,
+    updatedAt: now,
+  });
+  return { id, name, added: true };
+}
+
 export async function configureContentForm(
   input: ConfigureContentFormInput,
   ctx?: ActionRunContext,
@@ -324,7 +377,7 @@ export async function configureContentForm(
     await assertContentFormCanvas(getDb(), database, input.canvasDocumentId);
   }
   const actor = documentAttributionActor(ctx);
-  await getDb().transaction(async (tx) => {
+  const columnAdded = await getDb().transaction(async (tx) => {
     const lockedDb = tx as unknown as ContentDb;
     await lockContentDatabaseMutation(lockedDb, database.id);
     const locked = firstRow(
@@ -403,21 +456,28 @@ export async function configureContentForm(
         linkToken: newContentFormLinkToken(),
         createdAt: now,
       });
-      return;
+    } else {
+      await tx
+        .update(schema.contentForms)
+        .set({
+          ...values,
+          ...(input.rotateLink ? { linkToken: newContentFormLinkToken() } : {}),
+        })
+        .where(
+          and(
+            eq(schema.contentForms.databaseId, form.databaseId),
+            eq(schema.contentForms.viewId, form.viewId),
+          ),
+        );
     }
-    await tx
-      .update(schema.contentForms)
-      .set({
-        ...values,
-        ...(input.rotateLink ? { linkToken: newContentFormLinkToken() } : {}),
-      })
-      .where(
-        and(
-          eq(schema.contentForms.databaseId, form.databaseId),
-          eq(schema.contentForms.viewId, form.viewId),
-        ),
-      );
+    if (!input.canvasDocumentId) return false;
+    const column = await ensureContentFormResponseColumnLocked(
+      lockedDb,
+      database,
+    );
+    return column.added;
   });
+  if (columnAdded) await writeAppState("refresh-signal", { ts: Date.now() });
   return contentFormSettings(
     form,
     await readContentFormRow(getDb(), form),

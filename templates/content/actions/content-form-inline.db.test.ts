@@ -176,6 +176,17 @@ async function formColumnId(ids: Study) {
   return rows.map((row) => row.id);
 }
 
+async function removeFormColumn(ids: Study) {
+  await getDb()
+    .delete(schema.documentPropertyDefinitions)
+    .where(
+      and(
+        eq(schema.documentPropertyDefinitions.databaseId, ids.databaseId),
+        eq(schema.documentPropertyDefinitions.type, "form_response"),
+      ),
+    );
+}
+
 async function answer(
   ids: Study,
   sender: string | null,
@@ -360,14 +371,7 @@ describe("the collection's Form column", () => {
 
   it("is put back when a form made before it opens its existing page", async () => {
     const ids = await study();
-    await getDb()
-      .delete(schema.documentPropertyDefinitions)
-      .where(
-        and(
-          eq(schema.documentPropertyDefinitions.databaseId, ids.databaseId),
-          eq(schema.documentPropertyDefinitions.type, "form_response"),
-        ),
-      );
+    await removeFormColumn(ids);
     expect(await formColumnId(ids)).toHaveLength(0);
 
     const opened = await as(DANA, () =>
@@ -379,6 +383,26 @@ describe("the collection's Form column", () => {
       created: false,
     });
     expect(await formColumnId(ids)).toHaveLength(1);
+  });
+
+  it("is added once when the form's settings attach its page", async () => {
+    const ids = await study();
+    await removeFormColumn(ids);
+    const attach = () =>
+      as(DANA, () =>
+        configureForm.run({
+          databaseId: ids.databaseId,
+          viewId: "intake",
+          canvasDocumentId: ids.canvasDocumentId,
+        }),
+      );
+
+    await attach();
+    const added = await formColumnId(ids);
+    await attach();
+
+    expect(added).toHaveLength(1);
+    expect(await formColumnId(ids)).toEqual(added);
   });
 
   it("takes the next free name when the collection has its own Form property, which formulas keep reading", async () => {
@@ -682,5 +706,56 @@ describe("See answers", () => {
         showAnswers.run({ databaseId: ids.databaseId, viewId: "intake" }),
       ),
     ).rejects.toThrow();
+  });
+
+  it("writes nothing for a collection moved to another workspace while it was opening", async () => {
+    const ids = await study();
+    await removeFormColumn(ids);
+    const before = await viewIds(ids);
+    afterFormRead.current = async () => {
+      afterFormRead.current = null;
+      await getDb()
+        .update(schema.contentDatabases)
+        .set({ spaceId: "space_another_lab" })
+        .where(eq(schema.contentDatabases.id, ids.databaseId));
+    };
+
+    await expect(
+      as(DANA, () =>
+        showAnswers.run({ databaseId: ids.databaseId, viewId: "intake" }),
+      ),
+    ).rejects.toMatchObject({ errorCode: "DATABASE_MOVED" });
+    expect(await viewIds(ids)).toEqual(before);
+    expect(await formColumnId(ids)).toHaveLength(0);
+  });
+
+  it("writes nothing for someone whose edit access ends while it was opening", async () => {
+    const ids = await study();
+    await removeFormColumn(ids);
+    const shareId = `share-${ids.databaseDocumentId}-sam`;
+    await getDb().insert(schema.documentShares).values({
+      id: shareId,
+      resourceId: ids.databaseDocumentId,
+      principalType: "user",
+      principalId: SAM,
+      role: "editor",
+      createdBy: DANA,
+      createdAt: new Date().toISOString(),
+    });
+    const before = await viewIds(ids);
+    afterFormRead.current = async () => {
+      afterFormRead.current = null;
+      await getDb()
+        .delete(schema.documentShares)
+        .where(eq(schema.documentShares.id, shareId));
+    };
+
+    await expect(
+      as(SAM, () =>
+        showAnswers.run({ databaseId: ids.databaseId, viewId: "intake" }),
+      ),
+    ).rejects.toThrow("Requires editor role");
+    expect(await viewIds(ids)).toEqual(before);
+    expect(await formColumnId(ids)).toHaveLength(0);
   });
 });
