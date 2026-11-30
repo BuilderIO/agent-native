@@ -191,7 +191,7 @@ A separate fix removes repeated sibling counting for HTML fragments with many to
 
 ## Releasing style caches in the open editor
 
-The 8-million cache configuration finished eight editing rounds on the 48-screen fixture, with zero failed steps and visible preview replacements. It ended at 609.10 MB editor heap and 647.27 MB across the measured renderer isolates. The editor and canvas stayed mounted.
+The 8-million cache configuration finished eight editing rounds on the 48-screen fixture, with zero failed steps and no visible preview replacements. It ended at 609.10 MB editor heap and 647.27 MB across the measured renderer isolates. The editor and canvas stayed mounted.
 
 | Checkpoint | Editor heap after GC | Parsed style entries | Shared style tokens | Inline token lists | Capability lists |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -201,3 +201,19 @@ The 8-million cache configuration finished eight editing rounds on the 48-screen
 | After clearing the three shared pools | 604.25 MB | 0 | 0 | 0 | 0 |
 
 The diagnostic reclaimed 4.86 MB in this session, with 7 editor documents and 29 renderer documents at each checkpoint. Subsequent visits to three screens succeeded, and editor heap after those visits was 591.20 MB. Clearing these caches left active heap above the 600 MB gate. The single sequential experiment measures what became reclaimable, with live projections still referenced. [Workflow](https://github.com/BuilderIO/agent-native/actions/runs/46393248830) · [Raw checkpoints and revisit](https://github.com/BuilderIO/agent-native/actions/runs/46393248830/artifacts/15365952406)
+
+## Combining the cache limit and preview revision
+
+Both builds use 8 million code units per non-preview memo and 24 million for each of the two preview worker memos. The candidate adds the product diff from PR #10146 at `68932333b6`, applied before workspace dependency setup. Both production builds completed eight rounds on the same 48-screen fixture and the three focused revisits. Each ran once on a separate hosted Chromium runner. Neither build recorded preview replacements with placeholders during the eight-round workload.
+
+| Measurement | 8-million cache limit | With preview revision change |
+| --- | ---: | ---: |
+| Editor heap after load | 137.94 MB | 133.70 MB |
+| Editor heap after eight active rounds | 611.74 MB | 606.50 MB |
+| Aggregate renderer heap after eight active rounds | 645.30 MB | 646.01 MB |
+| Editor heap after revisits | 599.12 MB | 593.88 MB |
+| Workload elapsed | 754.25 s | 755.04 s |
+| Revisit elapsed | 28.14 s | 26.88 s |
+| Worst frame in focused revisits | 613.0 ms | 603.7 ms |
+
+The candidate reduced active editor heap by 5.25 MB in this pair and remained 6.50 MB above the 600 MB editor gate. Both passed the 700 MB aggregate gate. The timing samples have one runner per build. The forced-GC style cache release above ran separately. Its savings cannot be added to this pair to claim a pass. [Workflow](https://github.com/BuilderIO/agent-native/actions/runs/46394095900) · [Control artifact](https://github.com/BuilderIO/agent-native/actions/runs/46394095900/artifacts/15367846834) · [Candidate artifact](https://github.com/BuilderIO/agent-native/actions/runs/46394095900/artifacts/15368650598)
