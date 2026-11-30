@@ -1115,7 +1115,7 @@ describe("a form shown inline on another page", () => {
     await act(async () => {
       root.render(
         <FormLinkView
-          token={TOKEN}
+          token={options.token ?? TOKEN}
           layout="inline"
           unreadable={options.unreadable}
           controls={<button type="button">Share form</button>}
@@ -1151,6 +1151,35 @@ describe("a form shown inline on another page", () => {
     expect(
       container.querySelector('[data-testid="explained"]')?.textContent,
     ).toBe("form_not_found");
+  });
+
+  it("starts clean when its block is relinked to another form, sending nothing typed for the old one", async () => {
+    const relinked = "ZyXwVuTsRqPoNmLkJiHgFeDc";
+    mocks.callAction.mockResolvedValue({
+      outcome: "submitted",
+      replayed: false,
+      message: "",
+      receipt: receipt(),
+    });
+    await showInline();
+    type(input("name"), "Ada");
+    type(input("bedtime"), "2026-11-29");
+
+    await showInline({ token: relinked });
+
+    expect(input("name")?.value).toBe("");
+    const reads = mocks.params.filter(
+      ({ name }) => name === "get-content-form",
+    );
+    expect(reads.pop()?.params).toMatchObject({ link: relinked });
+    type(input("name"), "Grace");
+    type(input("bedtime"), "2026-11-30");
+    await press("formShare.submit");
+    const sent = submitCalls();
+    expect(sent).toEqual([
+      ["submit-content-form", expect.objectContaining({ link: relinked })],
+    ]);
+    expect(JSON.stringify(sent)).not.toContain("Ada");
   });
 
   it("asks the form whether the page it's on is the form's own page, and shows the page's notice there instead of the form", async () => {

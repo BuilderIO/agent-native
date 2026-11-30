@@ -271,6 +271,7 @@ export function FormLinkView({
     <FormLinkLayoutContext.Provider value={layout}>
       <FormLinkEditSpaceContext.Provider value={reserveEditSpace}>
         <FormLinkRead
+          key={token}
           token={token}
           unreadable={unreadable}
           controls={controls}
