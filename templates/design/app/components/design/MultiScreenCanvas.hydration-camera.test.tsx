@@ -129,6 +129,45 @@ describe("MultiScreenCanvas geometry hydration camera", () => {
     expect(readView(container)).toEqual(userPan);
   });
 
+  it("keeps the same admitted iframe while a loaded source is evicted and deferred", async () => {
+    const render = async (
+      sourceState: "ready" | "unloaded" | "loading" | "deferred" | "error",
+    ) => {
+      await act(async () => {
+        root.render(
+          <MultiScreenCanvas
+            screens={[
+              {
+                id: "screen-a",
+                filename: "Screen.html",
+                content:
+                  sourceState === "ready" ? "<main>Written screen</main>" : "",
+                sourceState,
+              },
+            ]}
+            zoom={100}
+            onPick={() => {}}
+          />,
+        );
+      });
+    };
+    const preview = () =>
+      container.querySelector<HTMLIFrameElement>(
+        "iframe[data-screen-static-preview]",
+      );
+    await render("ready");
+    await vi.waitFor(() => expect(preview()).not.toBeNull());
+    const mounted = preview();
+    for (const state of ["unloaded", "loading", "deferred", "ready"] as const) {
+      await render(state);
+      expect(preview(), state).toBe(mounted);
+      expect(preview()?.srcdoc, state).toContain("Written screen");
+    }
+    await render("error");
+    expect(preview()).toBeNull();
+    expect(container.querySelector('[role="alert"]')).not.toBeNull();
+  });
+
   it("shows a capacity-deferred screen as an idle selectable placeholder", async () => {
     const onPick = vi.fn();
     await act(async () => {

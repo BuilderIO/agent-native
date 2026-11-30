@@ -308,7 +308,9 @@ await page.addInitScript(() => {
         loaded.length &&
         state.inCanvas &&
         state.loadingSource === false &&
-        (state.sourceState === "loading" || state.sourceState === "unloaded") &&
+        (state.sourceState === "loading" ||
+          state.sourceState === "unloaded" ||
+          state.sourceState === "deferred") &&
         content?.hasAttribute("data-qa-retained-source") &&
         (!("sourceState" in was.state) ||
           was.state.sourceState !== state.sourceState)
