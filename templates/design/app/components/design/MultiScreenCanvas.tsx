@@ -14944,14 +14944,31 @@ const Screen = memo(function Screen({
 }: ScreenProps) {
   const t = useT();
   const browserOrigin = useBrowserOrigin();
-  const previewUrl = metadata.previewUrl ?? getPreviewUrl(screen.content);
+  const lastStaticPreviewSourceRef = useRef<{
+    designId: typeof designId;
+    screenId: string;
+    content: string;
+  } | null>(null);
+  const lastSource = lastStaticPreviewSourceRef.current;
+  const heldPreviewSource =
+    (screen.sourceState === "loading" ||
+      screen.sourceState === "unloaded" ||
+      screen.sourceState === "deferred") &&
+    iframeAdmitted &&
+    !screenContent &&
+    lastSource?.designId === designId &&
+    lastSource?.screenId === screen.id
+      ? lastSource
+      : null;
+  const previewSource = heldPreviewSource?.content ?? screen.content;
+  const previewUrl = metadata.previewUrl ?? getPreviewUrl(previewSource);
   const { syncFrame: syncNativeShaderApprovals, approvedDefinitionHashes } =
     useNativeShaderApprovals({
       designId,
       fileId: screen.id,
       enabled:
         !previewUrl &&
-        screen.content.includes("application/x-agent-native-effects"),
+        previewSource.includes("application/x-agent-native-effects"),
     });
   const display = screenDisplayName(screen, metadata);
   const externalPreviewPendingOrigin = Boolean(previewUrl && !browserOrigin);
@@ -14997,12 +15014,12 @@ const Screen = memo(function Screen({
   const previewParseAwaited = useSyncExternalStore(
     subscribePreviewParses,
     () =>
-      parsedContentRef.current !== screen.content &&
-      isPreviewParseAwaited(screen.content),
+      parsedContentRef.current !== previewSource &&
+      isPreviewParseAwaited(previewSource),
   );
   useEffect(() => {
-    if (!previewParseAwaited) parsedContentRef.current = screen.content;
-  }, [previewParseAwaited, screen.content]);
+    if (!previewParseAwaited) parsedContentRef.current = previewSource;
+  }, [previewParseAwaited, previewSource]);
   const showStaticPreview =
     (Boolean(staticPreviewHandoff) && !previewUrl) ||
     (!screenContent &&
@@ -15016,26 +15033,51 @@ const Screen = memo(function Screen({
       !previewUrl &&
       !screenContent
     ) {
-      requestPreviewParses([screen.content]);
-      return () => cancelPreviewParses([screen.content]);
+      requestPreviewParses([previewSource]);
+      return () => cancelPreviewParses([previewSource]);
     }
   }, [
     iframeAdmitted,
     previewParseAwaited,
     previewUrl,
-    screen.content,
+    previewSource,
     screenContent,
   ]);
   const sourcePending = Boolean(
     screen.sourceState && screen.sourceState !== "ready",
   );
   const staticSrcdocNeeded =
-    !sourcePending &&
+    (!sourcePending || heldPreviewSource !== null) &&
     !previewUrl &&
     (showStaticPreview ||
       (shouldMountContent &&
         !bootDeferred &&
         (screen.breakpointWidths?.length ?? 0) > 0));
+  useLayoutEffect(() => {
+    if (
+      !showStaticPreview ||
+      previewUrl ||
+      (sourcePending && !heldPreviewSource)
+    ) {
+      lastStaticPreviewSourceRef.current = null;
+      return;
+    }
+    if (!sourcePending) {
+      lastStaticPreviewSourceRef.current = {
+        designId,
+        screenId: screen.id,
+        content: previewSource,
+      };
+    }
+  }, [
+    designId,
+    heldPreviewSource,
+    previewSource,
+    previewUrl,
+    screen.id,
+    showStaticPreview,
+    sourcePending,
+  ]);
   const fitBodyToFrame = metadata.heightMode !== "hug";
   const srcdocWithHitTest = useMemo(() => {
     if (!staticSrcdocNeeded) return "";
@@ -15044,16 +15086,16 @@ const Screen = memo(function Screen({
     return injectSessionReplayIframeBootstrap(
       injectDocumentMarkup(
         getEmbeddedFrameDocumentContent({
-          content: withLocalRuntimes(screen.content),
+          content: withLocalRuntimes(previewSource),
           fitBodyToFrame,
         }),
         STATIC_PREVIEW_TWEAK_BRIDGE +
-          hitTestResponderMarkup(screen.content) +
+          hitTestResponderMarkup(previewSource) +
           contentSizeReportBridge(metadata.heightMode),
       ),
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fitBodyToFrame, metadata.heightMode, screen.content, staticSrcdocNeeded]);
+  }, [fitBodyToFrame, metadata.heightMode, previewSource, staticSrcdocNeeded]);
   const privateScreenshotPreview = useMemo(
     () =>
       preparePrivateReplayScreenshotPreviewDocument(srcdocWithHitTest, {
@@ -15411,7 +15453,7 @@ const Screen = memo(function Screen({
                 }),
           }}
         >
-          {sourcePending ? (
+          {sourcePending && !heldPreviewSource ? (
             screen.sourceState === "error" ? (
               <div
                 role="alert"
