@@ -60,6 +60,7 @@ describe("listImportFiles", () => {
     ]);
   });
 
+  // oracle-change: creating symlinks on Windows needs admin rights or developer mode
   it.skipIf(process.platform === "win32")(
     "leaves out symlinks, which Builder's import skips",
     () => {
@@ -80,7 +81,7 @@ describe("zipImportFiles", () => {
     const zip = await JSZip.loadAsync(
       await zipImportFiles(dir, ["app/root.tsx", "package.json"]),
     );
-    expect(Object.keys(zip.files).filter((f) => !zip.files[f]!.dir)).toEqual([
+    expect(Object.keys(zip.files).filter((f) => !zip.files[f]?.dir)).toEqual([
       "app/root.tsx",
       "package.json",
     ]);
@@ -128,7 +129,7 @@ function response(
 ) {
   return new Response(status === 204 ? null : JSON.stringify(body), {
     status,
-    headers,
+    headers: { "Content-Type": "application/json", ...headers },
   });
 }
 
@@ -176,17 +177,18 @@ describe("importZipToBuilder", () => {
       "PUT https://storage/session",
       "POST https://api.builder.io/projects/create?apiKey=space1",
     ]);
-    expect(JSON.parse(String(calls[0]!.init.body))).toEqual({
+    expect(JSON.parse(String(calls[0]?.init.body))).toEqual({
       fileName: "Desk.zip",
       size: 3,
     });
-    expect(calls[1]!.init.headers).toMatchObject({
+    expect(calls[1]?.init.headers).toMatchObject({
       "x-goog-content-length-range": "0,3",
     });
-    expect(calls[2]!.init.headers).toEqual({ "Content-Range": "bytes 0-2/3" });
-    // The token goes only to Builder's API, never to the storage URLs.
+    expect(calls[2]?.init.headers).toEqual({
+      "Content-Range": "bytes 0-2/3",
+    });
     expect(JSON.stringify(calls.slice(1, 3))).not.toContain("btk-secret");
-    expect(JSON.parse(String(calls[3]!.init.body))).toEqual({
+    expect(JSON.parse(String(calls[3]?.init.body))).toEqual({
       name: "Desk",
       source: {
         kind: "upload",
@@ -209,7 +211,9 @@ describe("importZipToBuilder", () => {
         "Desk.zip",
         fetchImpl,
       ),
-    ).rejects.toThrow(/403.*not enabled.*hasn't turned on project import/);
+    ).rejects.toThrow(
+      "Starting the upload failed (403): Project import is not enabled. Builder hasn't turned on project import for this account yet.",
+    );
   });
 });
 

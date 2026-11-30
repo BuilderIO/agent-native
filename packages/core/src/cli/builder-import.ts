@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { parseArgs } from "node:util";
 
 import JSZip from "jszip";
 
@@ -10,8 +11,6 @@ const BUILDER_API_HOST = "https://api.builder.io";
 const TOKEN_ENV = "BUILDER_PERSONAL_ACCESS_TOKEN";
 const SPACE_ENV = "BUILDER_SPACE_ID";
 
-// Left out when the folder isn't a git work tree, mirroring the app
-// template's .gitignore: dependencies, build output, local data and state.
 const FALLBACK_SKIPPED_DIRS = new Set([
   ".agent-native",
   ".deploy-tmp",
@@ -44,7 +43,6 @@ export interface BuilderImportResult {
   url: string;
 }
 
-/** `.env` files never leave the machine, even when git tracks one. */
 function isSentFile(rel: string): boolean {
   const parts = rel.split("/");
   const base = parts[parts.length - 1] ?? "";
@@ -55,40 +53,30 @@ function isSentFile(rel: string): boolean {
   );
 }
 
-function flagValue(args: string[], flag: string): string | undefined {
-  const i = args.findIndex((a) => a === flag || a.startsWith(`${flag}=`));
-  if (i === -1) return undefined;
-  const arg = args[i]!;
-  const value = arg.includes("=") ? arg.slice(flag.length + 1) : args[i + 1];
-  if (!value || value.startsWith("--"))
-    throw new Error(`${flag} needs a value`);
-  return value;
-}
-
 export function parseBuilderImportArgs(
   args: string[],
   env: NodeJS.ProcessEnv = process.env,
   cwd = process.cwd(),
 ): BuilderImportOptions {
-  const known = new Set(["--name", "--space", "--as-is", "--dry-run"]);
-  const positional: string[] = [];
-  for (let i = 0; i < args.length; i++) {
-    const arg = args[i]!;
-    const flag = arg.split("=")[0]!;
-    if (!arg.startsWith("--")) positional.push(arg);
-    else if (!known.has(flag)) throw new Error(`Unknown option ${arg}`);
-    else if ((flag === "--name" || flag === "--space") && !arg.includes("="))
-      i++;
-  }
-  if (positional.length > 1) throw new Error("Give one app folder");
-  const dir = path.resolve(cwd, positional[0] ?? ".");
+  const { values, positionals } = parseArgs({
+    args,
+    options: {
+      name: { type: "string" },
+      space: { type: "string" },
+      "as-is": { type: "boolean" },
+      "dry-run": { type: "boolean" },
+    },
+    allowPositionals: true,
+  });
+  if (positionals.length > 1) throw new Error("Give one app folder");
+  const dir = path.resolve(cwd, positionals[0] ?? ".");
   if (!fs.existsSync(path.join(dir, "package.json"))) {
     throw new Error(
       `${dir} has no package.json; run this from the app's folder`,
     );
   }
-  const dryRun = args.includes("--dry-run");
-  const spaceId = flagValue(args, "--space") ?? env[SPACE_ENV] ?? "";
+  const dryRun = values["dry-run"] === true;
+  const spaceId = values.space ?? env[SPACE_ENV];
   if (!spaceId && !dryRun) {
     throw new Error(
       `Pass --space <space id> or set ${SPACE_ENV}: the space's Public API Key, from Builder's Account settings`,
@@ -96,9 +84,9 @@ export function parseBuilderImportArgs(
   }
   return {
     dir,
-    name: flagValue(args, "--name") ?? path.basename(dir),
-    spaceId,
-    convert: !args.includes("--as-is"),
+    name: values.name ?? path.basename(dir),
+    spaceId: spaceId ?? "",
+    convert: values["as-is"] !== true,
     dryRun,
   };
 }
@@ -122,15 +110,12 @@ export function listImportFiles(dir: string): string[] {
     )
       .split("\0")
       .filter(Boolean)
-      // Only regular files: not ones deleted but still in the index, and not
-      // symlinks, which Builder's import skips.
-      .filter((rel) => {
-        try {
-          return fs.lstatSync(path.join(dir, rel)).isFile();
-        } catch {
-          return false;
-        }
-      });
+      .filter(
+        (rel) =>
+          fs
+            .lstatSync(path.join(dir, rel), { throwIfNoEntry: false })
+            ?.isFile() === true,
+      );
   } catch {
     files = [];
     const walk = (rel: string) => {
@@ -164,16 +149,11 @@ export async function zipImportFiles(
 }
 
 async function refusal(step: string, response: Response): Promise<Error> {
-  const body = (await response.json().catch(() => ({}))) as {
-    message?: unknown;
-    error?: unknown;
-  };
+  const text = (await response.text()).trim();
   const said =
-    typeof body.message === "string"
-      ? body.message
-      : typeof body.error === "string"
-        ? body.error
-        : "";
+    text && response.headers.get("content-type")?.includes("json")
+      ? errorText(JSON.parse(text))
+      : text.slice(0, 300);
   let hint = "";
   if (response.status === 401 || response.status === 403) {
     hint = said.includes("not enabled")
@@ -183,6 +163,14 @@ async function refusal(step: string, response: Response): Promise<Error> {
   return new Error(
     `${step} failed (${response.status})${said ? `: ${said}` : ""}.${hint}`,
   );
+}
+
+function errorText(body: unknown): string {
+  if (typeof body !== "object" || body === null) return "";
+  if ("message" in body && typeof body.message === "string")
+    return body.message;
+  if ("error" in body && typeof body.error === "string") return body.error;
+  return "";
 }
 
 /**
@@ -212,7 +200,6 @@ export async function importZipToBuilder(
     uploadToken: string;
   };
 
-  // The proxy signs this range from the declared size, so it must match exactly.
   const session = await fetchImpl(uploadUrl, {
     method: "POST",
     headers: {

@@ -152,6 +152,7 @@ say so instead of deploying it.
   For Vercel, run `npx @agent-native/core@latest deploy --preset vercel`, then
   `vercel deploy --prebuilt`. Guide:
   https://www.agent-native.com/docs/workspace-deployment
+
 - **Builder, for an app built here:** when the person wants this app on
   Builder and has a Builder personal access token with write scope, run
   `npx @agent-native/core@latest builder-import --space <space id>` from the
