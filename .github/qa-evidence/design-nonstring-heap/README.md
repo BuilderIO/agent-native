@@ -140,3 +140,19 @@ Two hosted Chromium runners ran the same production build settings and eight-rou
 | Visible preview refreshes during the workload | 0 | 1 |
 
 The candidate cut final editor heap by 47.72 MB and met the aggregate renderer budget. Its editor heap still exceeded the 600 MB budget, and Settings 3 briefly became a placeholder during a visit. The candidate took 84.07 seconds longer to complete the workload on its runner. With one session per build, absolute timings include runner variation. The lower ceiling is a QA experiment. It fails the editor heap and visible-refresh criteria. [Paired run and artifacts](https://github.com/BuilderIO/agent-native/actions/runs/46380130705) · [Candidate job](https://github.com/BuilderIO/agent-native/actions/runs/46380130705/job/141716986382)
+
+## Selective cache limits with warm previews
+
+This paired run kept the two preview-worker memo ceilings at 24 million code units and lowered the other memo ceilings to 8 million. The control kept the 24 million ceiling in each memo. Both builds completed all eight rounds of the 48-screen workload and all three revisits, with no failed steps and zero visible preview refreshes during the workload.
+
+| Measurement | Control | Selective ceilings |
+| --- | ---: | ---: |
+| Editor heap after round eight and GC, MB | 669.98 | 613.44 |
+| Total renderer heap after round eight and GC, MB | 705.82 | 648.47 |
+| Memo entries after round eight | 158 | 115 |
+| Sum of memo key lengths after round eight, M code units | 131.69 | 80.23 |
+| Eight-round workload duration, s | 899.24 | 912.88 |
+| Three-screen revisit and return to overview, s | 32.67 | 32.94 |
+| Editor heap after revisit and GC, MB | 644.65 | 591.68 |
+
+The candidate retained 65 entries in the two larger preview memos and 50 entries in the smaller memos. It reduced final editor heap by 56.55 MB and met the aggregate renderer budget. The editor finished 13.44 MB above its 600 MB limit. The timing comparison uses one session per build on separate hosted runners. The smaller global ceiling from the preceding experiment produced one visible refresh. This selective pair recorded zero in either build, with more repetitions needed to estimate refresh frequency. [Paired run and artifacts](https://github.com/BuilderIO/agent-native/actions/runs/46384512680)
