@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   e2e:
-    name: Design measure same-version source reads
+    name: Design viewport-only prefetch comparison
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -22,8 +22,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [runtime-budget]
-        profile: [candidate]
+        include:
+          - shard: runtime-budget
+            profile: control
+            ref: 887968e8a635b98ff34d670649417f8b8c03c3f1
+          - shard: runtime-budget
+            profile: candidate
+            ref: 79ba5845f5d885e610a8e74673b8e0edd7fa1f1a
     services:
       postgres:
         image: ghcr.io/builderio/agent-native-ci-postgres-fallback:17-alpine
@@ -42,6 +47,8 @@ jobs:
           --health-retries 5
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ matrix.ref }}
 
       # Deleted in parallel because these are independent inode-heavy trees and
       # doing them serially cost ~110s per shard. `docker system prune` is not
@@ -62,8 +69,7 @@ jobs:
           git apply --check .github/qa-evidence/design-memory/preview-revision.patch
           git apply .github/qa-evidence/design-memory/preview-revision.patch
 
-      - name: Apply direct zoom to the candidate
-        if: matrix.profile == 'candidate'
+      - name: Apply the direct zoom experiment
         run: git apply .github/qa-evidence/design-memory/direct-camera-experiment.patch
 
       - uses: ./.github/actions/setup-pnpm
