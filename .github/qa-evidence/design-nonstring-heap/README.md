@@ -340,3 +340,15 @@ A production-bundle Chromium trace recorded user timing marks and the main rende
 | Kanban 3 | 90.3 ms | 57.1 ms |
 
 In the slowest keydown dispatch, the renderer showed a nested V8 callback lasting 2,736.6 ms. The longest recorded nested HTML parse was 86.9 ms and the longest minor collection was 68.2 ms. A 113.6 ms style update started after the dispatch. The selection phases showed independent stalls, including a separate 805.3 ms JavaScript callback after the click for Kanban 3. The intervals are bounded by tracing marks at the automation call sites. Durations of nested events overlap. The compact capture identifies which steps blocked the browser but it does not resolve the source stack of the longest callback or measure physical presentation. [Run](https://github.com/BuilderIO/agent-native/actions/runs/46417571922) · [Trace summary](https://github.com/BuilderIO/agent-native/actions/runs/46417571922/artifacts/15378800506)
+
+### Fit handler and camera effect timing
+
+A second hosted run added trace markers around the overview fit handler and the canvas camera effect. It completed all three workload rounds with zero failed steps and zero visible preview refreshes. The browser recorded a 1,793.6 ms worst visit frame.
+
+| Screen | Shift+2 keydown dispatch | Fit handler | Handler return to camera effect | Camera effect |
+| --- | ---: | ---: | ---: | ---: |
+| Nested 2 | 31.71 ms | 0.19 ms | 27.77 ms | 0.30 ms |
+| Absolute 1 | 1,739.54 ms | 0.23 ms | 1,644.39 ms | 0.25 ms |
+| Kanban 3 | 695.90 ms | 0.14 ms | 620.07 ms | 0.25 ms |
+
+The longest wait was between returning from the fit handler and entering the camera effect. The selected-frame calculation and imperative camera application each completed within 0.30 ms for these visits. Source attribution for the intervening main-thread work and physical presentation timing remain open. [Timing run](https://github.com/BuilderIO/agent-native/actions/runs/46420575176) · [Trace artifact](https://github.com/BuilderIO/agent-native/actions/runs/46420575176/artifacts/15380330605)
