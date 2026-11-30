@@ -304,7 +304,9 @@ describe("ImageFillControls upload metadata", () => {
 
     await pickFile();
     await act(async () => root.unmount());
-    await resolveUpload(resolvers[0]!, { error: "Storage unavailable" });
+    await resolveUpload(resolvers[0] as (value: unknown) => void, {
+      error: "Storage unavailable",
+    });
 
     expect(toastError).toHaveBeenCalledWith(
       "designEditor.import.errors.uploadFailed",
