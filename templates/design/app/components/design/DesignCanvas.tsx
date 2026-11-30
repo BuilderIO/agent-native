@@ -6264,6 +6264,7 @@ export function DesignCanvas({
       const iframe = iframeRef.current;
       if (!iframe?.contentWindow || !nodeId) return false;
       const owner = capturedOwnerRef.current;
+      const isTextCreation = !!owner && isPendingTextRequestLive(owner, nodeId);
       const adopted = owner ? takePendingTextCapture(owner, nodeId) : null;
       if (pendingTextEditRef.current?.nodeId !== nodeId) {
         pendingTextEditRef.current = {
@@ -6295,6 +6296,7 @@ export function DesignCanvas({
           type: "begin-text-edit",
           nodeId,
           force: true,
+          isTextCreation,
           insertText,
           ...(commitImmediately ? { commitImmediately: true } : {}),
         });
@@ -6319,6 +6321,7 @@ export function DesignCanvas({
             type: "begin-text-edit",
             nodeId,
             force: true,
+            isTextCreation,
           });
         },
         { afterPointerGesture: options?.afterPointerGesture },

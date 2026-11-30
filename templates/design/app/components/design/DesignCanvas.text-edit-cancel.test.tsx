@@ -344,6 +344,7 @@ it("commits keystrokes escaped before the session opened, on a bridge that is no
       type: "begin-text-edit",
       nodeId: "text-kept",
       force: true,
+      isTextCreation: true,
       insertText: "Sta",
       commitImmediately: true,
     },
@@ -480,6 +481,7 @@ it("a remounted owner begins the edit holding the buffer the old instance held",
       type: "begin-text-edit",
       nodeId: "text-remount",
       force: true,
+      isTextCreation: true,
       insertText: "Un",
     });
   });
@@ -704,6 +706,7 @@ it("opens the session holding text typed before the cap, and intercepts nothing 
       type: "begin-text-edit",
       nodeId: "text-owed",
       force: true,
+      isTextCreation: true,
       insertText: "Standalone",
     },
   ]);

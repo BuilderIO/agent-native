@@ -265,3 +265,21 @@ describe("edit-design action schema", () => {
     });
   });
 });
+
+describe("stable-id fallback boundaries", () => {
+  it("does not use stable-id fallback to resolve an ambiguous match", () => {
+    const current = `<i data-agent-native-node-id="aa">aa</i>`;
+    expect(() =>
+      applySearchReplaceEdits(current, [{ search: `aa`, replace: `b` }]),
+    ).toThrow(/matched 2 places/);
+  });
+
+  it("does not cut through a stable id attribute during fallback", () => {
+    const current = `<input data-agent-native-node-id="live">`;
+    expect(() =>
+      applySearchReplaceEdits(current, [
+        { search: `input data-agent-native-node-id="old"`, replace: `section` },
+      ]),
+    ).toThrow(/not found/);
+  });
+});

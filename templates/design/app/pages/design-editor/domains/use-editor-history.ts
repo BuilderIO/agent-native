@@ -956,7 +956,11 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
       const activeHistoryFileId = activeFileIdForUndoRef.current;
       if (
         activeHistoryFileId &&
-        changes.some((change) => change.fileId === activeHistoryFileId)
+        changes.some(
+          (change) =>
+            change.fileId === activeHistoryFileId &&
+            change.before !== change.after,
+        )
       ) {
         undoManagerRef.current?.clear(true, false);
         localContentUndoStackRef.current =
