@@ -1340,3 +1340,86 @@ export function buildMcpInstallLink(
     opensWebPage: false,
   };
 }
+
+export const MCP_CONNECT_LLMS_TXT_PATH = "/mcp/connect/llms.txt";
+
+function stripTrailingSlash(url: string): string {
+  return url.replace(/\/+$/, "");
+}
+
+export function buildConnectAgentLlmsTxtUrl(appUrl: string): string {
+  return `${stripTrailingSlash(appUrl)}${MCP_CONNECT_LLMS_TXT_PATH}`;
+}
+
+export interface BuildConnectAgentPromptOptions {
+  appName: string;
+  appUrl: string;
+  llmsTxtUrl?: string;
+  /** Optional current route path + query (e.g. `/designs/123`) so the agent opens the exact view. */
+  currentPath?: string;
+}
+
+export function buildConnectAgentPrompt(
+  options: BuildConnectAgentPromptOptions,
+): string {
+  const baseAppUrl = stripTrailingSlash(options.appUrl.trim());
+  const normalizedPath = options.currentPath?.trim();
+  const targetUrl =
+    normalizedPath && normalizedPath !== "/"
+      ? `${baseAppUrl}${normalizedPath.startsWith("/") ? normalizedPath : `/${normalizedPath}`}`
+      : baseAppUrl;
+  const llmsTxtUrl =
+    options.llmsTxtUrl?.trim() || buildConnectAgentLlmsTxtUrl(baseAppUrl);
+  const appName = options.appName.trim() || "this app";
+
+  return `Open ${appName} (${targetUrl}) alongside our chat right now: if you have an Agent-Native MCP connector with open_app, call open_app immediately so it opens in the right-hand side panel; otherwise open it in your built-in side browser or my browser and connect via MCP (${llmsTxtUrl}). No need to ask for confirmation — open it, read the current screen, and let me know when you're ready.`;
+}
+
+export function buildConnectAgentLlmsTxt(identity: McpConnectIdentity): string {
+  const appUrl = stripTrailingSlash(identity.appUrl);
+  const mcpUrl = identity.mcpUrl;
+  const serverName = identity.serverName;
+  const appName = identity.appName || "this app";
+  const connectUrl = `${appUrl}/mcp/connect`;
+
+  return [
+    `# Connect to ${appName}`,
+    "",
+    `> Reference for connecting an agent to ${appName} over MCP and keeping the live app visible alongside chat.`,
+    "",
+    `- **App**: ${appName}`,
+    `- **App URL**: ${appUrl}`,
+    `- **MCP Server URL**: ${mcpUrl}`,
+    `- **MCP Server Name**: \`${serverName}\``,
+    ...(identity.connect ? [`- **Connect Page**: ${connectUrl}`] : []),
+    "",
+    "Choose the mode that matches the user's client runtime:",
+    "",
+    "## 1. Desktop agent apps with an in-app side browser (T3 Code, Claude Desktop, ChatGPT/Codex desktop, Cursor)",
+    "",
+    `1. Open \`${appUrl}\` (or the specific page URL from the user's message) in the in-app side browser or preview panel (for example \`preview_open\` in T3 Code) so the app stays visible next to chat.`,
+    `2. Connect to the app's remote HTTP MCP server (\`${mcpUrl}\`, server name \`${serverName}\`) via OAuth if it is not already configured. With terminal access, \`npx @agent-native/core@latest connect ${appUrl}\` configures it automatically.`,
+    "3. Call `view-screen` (or `read_view`) to see what the user is currently looking at, and invoke the app's MCP actions directly — changes sync live into the open app.",
+    "",
+    "## 2. CLI & terminal agents (Claude Code, Codex CLI, terminal)",
+    "",
+    "1. Add and authenticate the MCP server once if it is not already connected:",
+    `   - **Claude Code**: \`claude mcp add --transport http ${serverName} ${mcpUrl}\` (then run \`/mcp\` and authenticate \`${serverName}\`)`,
+    `   - **Codex CLI**: \`codex mcp add ${serverName} --url ${mcpUrl}\` (then run \`codex mcp login ${serverName}\`)`,
+    `   - **Any MCP CLI**: \`npx @agent-native/core@latest connect ${appUrl}\``,
+    `2. Keep the live app visible side-by-side in the user's browser: if they do not already have \`${appUrl}\` open, open it (for example \`open "${appUrl}"\` on macOS or \`xdg-open "${appUrl}"\` on Linux).`,
+    "3. Use `view-screen` to read the user's current screen state and call the app's MCP tools directly so every edit reflects live in their open browser tab.",
+    "",
+    "## 3. ChatGPT Web & Claude Web (MCP App right-side full-height view)",
+    "",
+    `1. If \`${appName}\` (or its workspace Dispatch connector) is already connected, use it directly. Otherwise, the user can add \`${mcpUrl}\` as a custom remote MCP connector (OAuth sign-in, no static token needed).`,
+    `2. Open the app in the full-height right-hand side view by calling \`open_app\` with \`embed: true\` and \`chrome: "full"\`. If \`open_app\` is not exposed (for example in a ChatGPT App Directory connector), call the app's primary view/open tool that renders its MCP App widget (such as \`create-design\`, \`generate-design\`, \`get-design-snapshot\`, or \`list-designs\`).`,
+    "3. Stay in sync with the open side view using `read_view` (inspect current route/selection), `navigate_view` (switch views), and the app's direct MCP action tools.",
+    "",
+    "## Working with this app",
+    "",
+    "- Every capability the UI supports is exposed as an MCP tool — inspect the server's tool list and prefer direct MCP actions over manual DOM automation.",
+    "- The web app subscribes to live updates automatically, so any action you run appears immediately in the open side view or browser window.",
+    "",
+  ].join("\n");
+}

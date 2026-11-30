@@ -1089,6 +1089,7 @@ const messages = {
     visibilityDescription:
       "套用於你建立的錄製內容。你可以在任何錄製內容上變更。",
     useOrgDefault: "使用 {{org}} 的預設值（{{visibility}}）",
+    enforceOrgDefault: "成員無法設定自己的預設值",
     useDefault: "使用預設值（{{visibility}}）",
     transcriptExport: "逐字稿匯出",
     logoDescription: "顯示在分享郵件和公開 Clip 頁面中。",
@@ -1237,11 +1238,9 @@ const messages = {
     transcript: "逐字稿",
     transcriptYes: "有逐字稿",
     transcriptNo: "沒有逐字稿",
-    items: "剪輯",
     matchCount_one: "{{count}} 個剪輯符合",
     matchCount_other: "{{count}} 個剪輯符合",
-    showCount_one: "顯示 {{count}} 個剪輯",
-    showCount_other: "顯示 {{count}} 個剪輯",
+    showingWhere: "顯示符合以下條件的剪輯",
     emptyTitle: "沒有符合這些篩選條件的剪輯",
     emptyBody: "變更或清除篩選條件即可查看更多剪輯。",
     showAll: "顯示所有來源的剪輯",
@@ -1298,6 +1297,7 @@ const messages = {
     connectStorage:
       "拼接錄影前，請使用 Builder.io 儲存空間（免費方案儲存空間和 AI）或 S3 相容儲存空間。",
     created: "拼接錄製已建立",
+    timeout: "合併錄製逾時。請嘗試較短的錄製，或重試。",
     failed: "拼接錄製失敗",
     noOtherRecordings: "沒有其他可用錄製。",
     combineOrder: "合併順序",

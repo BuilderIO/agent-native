@@ -33,7 +33,11 @@ import {
   useLocation,
   useRouteLoaderData,
 } from "react-router";
-import type { LinksFunction, LoaderFunctionArgs } from "react-router";
+import type {
+  LinksFunction,
+  LoaderFunctionArgs,
+  ShouldRevalidateFunctionArgs,
+} from "react-router";
 import { Toaster } from "sonner";
 
 import { AppToolkitProvider } from "@/components/ui/toolkit-provider";
@@ -79,6 +83,13 @@ export async function loader({
     dir: resolved.dir,
     messages,
   };
+}
+
+export function shouldRevalidate({
+  defaultShouldRevalidate,
+  formMethod,
+}: ShouldRevalidateFunctionArgs) {
+  return formMethod ? defaultShouldRevalidate : false;
 }
 
 const THEME_INIT_SCRIPT = getThemeInitScript();

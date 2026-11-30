@@ -2,7 +2,11 @@ import {
   ContextMenuItem,
   ContextMenuShortcut,
 } from "@/components/ui/context-menu";
-import { cn } from "@/lib/utils";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 export const MENU_CONTENT_CLASS =
   "w-52 min-w-[200px] data-[state=open]:!animate-none data-[state=closed]:!animate-none";
@@ -13,6 +17,7 @@ export function CanvasMenuItem({
   destructive,
   label,
   description,
+  disabledReason,
   shortcut,
   onSelect,
 }: {
@@ -21,19 +26,17 @@ export function CanvasMenuItem({
   destructive?: boolean;
   label: string;
   description?: string;
+  disabledReason?: string;
   shortcut?: string;
   onSelect: (event: Event) => void;
 }) {
   if (hidden) return null;
 
-  return (
+  const item = (
     <ContextMenuItem
       disabled={disabled}
       onSelect={onSelect}
-      className={cn(
-        destructive &&
-          "text-destructive focus:bg-destructive/10 focus:text-destructive",
-      )}
+      variant={destructive ? "destructive" : "default"}
     >
       {description ? (
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -45,5 +48,16 @@ export function CanvasMenuItem({
       )}
       {shortcut ? <ContextMenuShortcut>{shortcut}</ContextMenuShortcut> : null}
     </ContextMenuItem>
+  );
+
+  if (!disabled || !disabledReason) return item;
+
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <span className="block">{item}</span>
+      </TooltipTrigger>
+      <TooltipContent side="right">{disabledReason}</TooltipContent>
+    </Tooltip>
   );
 }

@@ -1467,6 +1467,8 @@ const messages: ToolkitAgentChatTranslation = {
     "Le schéma d’un outil n’était pas valide. Le modèle a donc rejeté la demande avant son démarrage. Vous pouvez ignorer cet outil et réessayer.",
   "errorMessages.malformedRequest":
     "Le fournisseur du modèle a rejeté cette demande car elle était mal formée, elle n’a donc pas été réessayée. Réessayez ou démarrez une nouvelle conversation si le problème persiste.",
+  "errorMessages.requestNotRead":
+    "Le modèle n’a pas pu lire cette demande car elle était trop volumineuse ou trop complexe, par exemple à cause d’un trop grand nombre d’outils, elle n’a donc pas été réessayée. Démarrez une nouvelle conversation ou choisissez un autre modèle.",
   "errorMessages.requestTooLarge":
     "Cette requête a dépassé la limite de taille du serveur (HTTP 413). Démarrez un nouveau chat ou supprimez les pièces jointes ou références volumineuses, puis réessayez.",
   "errorMessages.capabilityUnavailable":
@@ -1475,6 +1477,8 @@ const messages: ToolkitAgentChatTranslation = {
     "Cette application ne peut pas encore réessayer votre message enregistré en toute sécurité. Mettez l’application à jour, puis réessayez.",
   "errorMessages.runInterrupted": "L’agent s’est arrêté avant de terminer.",
   "errorMessages.runFailed": "L’exécution de l’agent a échoué.",
+  "errorMessages.writeOutcomeUnknown":
+    "Je me suis arrêté avant de répéter une action d’écriture, car une tentative précédente a peut-être déjà enregistré des modifications sans que je puisse confirmer le résultat. Vérifiez ce qui a été enregistré avant de réessayer.",
   "errorMessages.runUnverified":
     "Cette conversation a perdu la trace de l’agent, qui est peut-être encore en cours. Rechargez pour voir sa progression.",
   "errorMessages.runSignedOut":
@@ -2378,6 +2382,10 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.account.languageDescription":
     "S’applique sur tous vos appareils.",
   "settingsShell.account.appearance": "Apparence",
+  "settingsShell.account.theme": "Thème",
+  "settingsShell.account.themeSystem": "Système",
+  "settingsShell.account.themeLight": "Clair",
+  "settingsShell.account.themeDark": "Sombre",
   "settingsShell.account.themeFamily": "Famille de thème",
   "settingsShell.account.themeFamilyAgentNative": "Agent-Native",
   "settingsShell.account.themeFamilyOriginal":
@@ -3494,6 +3502,45 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsModel.chatgptSelectAccount": "Compte ChatGPT",
   "settingsModel.chatgptUsageLimit":
     "La limite d’utilisation de votre forfait ChatGPT a été atteinte.",
+  "settingsModel.t3CodeTitle": "T3 Code",
+  "settingsModel.t3CodeDescription":
+    "Mentionnez Claude Code et Codex dans les commentaires. Ils fonctionnent avec vos propres forfaits, sur votre ordinateur, via T3 Code.",
+  "settingsModel.t3CodeConnect": "Connecter",
+  "settingsModel.t3CodeReadOnly": "Lecture seule",
+  "settingsModel.t3CodeCanStart": "Peut démarrer des fils",
+  "settingsModel.t3CodeReadOnlyHint":
+    "La lecture seule ne permet pas de démarrer des fils. Reconnectez-vous et choisissez Supervised ou plus pour que vos agents puissent répondre.",
+  "settingsModel.t3CodeNoAgents":
+    "Aucun Claude Code ni Codex n’est connecté dans T3 Code.",
+  "settingsModel.t3CodeSignInAgain":
+    "T3 vous demandera de vous reconnecter le {{date}}.",
+  "settingsModel.t3CodeReconnectHint":
+    "T3 Code a mis fin à cette connexion. Reconnectez-vous pour mentionner à nouveau vos agents.",
+  "settingsModel.t3CodeUnreachable":
+    "Impossible de joindre T3 Code. Vérifiez qu’il est lancé et que T3 Connect est activé pour cet ordinateur.",
+  "settingsModel.t3CodeDialogTitle": "Connecter T3 Code",
+  "settingsModel.t3CodeDialogDescription":
+    "Vos mentions vont à T3 Code sur votre ordinateur. Vos connexions à Claude Code et Codex y restent ; cette app ne les voit jamais.",
+  "settingsModel.t3CodeDialogStep1":
+    "Dans T3 Code, ouvrez Settings › Environments, ouvrez le menu de cet ordinateur et choisissez Copy MCP URL.",
+  "settingsModel.t3CodeDialogStep2":
+    "Collez-la ici. T3 Connect doit être activé pour que cette app puisse joindre votre ordinateur.",
+  "settingsModel.t3CodeAddressLabel": "URL MCP de T3 Code",
+  "settingsModel.t3CodeAccessHint":
+    "Ensuite, T3 Code demande ce que cette app peut faire. Choisissez Supervised ou plus pour que vos agents puissent répondre.",
+  "settingsModel.t3CodeContinue": "Continuer vers T3 Code",
+  "settingsModel.t3CodeChecking": "Vérification…",
+  "settingsModel.t3CodeAddressHttp":
+    "Utilisez l’adresse https fournie par T3 Connect. Une simple adresse http ne permet pas de terminer la connexion.",
+  "settingsModel.t3CodeAddressInvalid":
+    "Ce n’est pas une adresse web. Copiez-la avec Copy MCP URL dans T3 Code.",
+  "settingsModel.t3CodeAddressNotMcp":
+    "L’adresse doit se terminer par /mcp. Copiez-la avec Copy MCP URL dans T3 Code.",
+  "settingsModel.t3CodeAddressUnreachable":
+    "Impossible de joindre T3 Code à cette adresse. Activez T3 Connect pour cet ordinateur dans T3 Code et utilisez l’adresse donnée par Copy MCP URL.",
+  "settingsModel.t3CodeDisconnectTitle": "Déconnecter T3 Code ?",
+  "settingsModel.t3CodeDisconnectDescription":
+    "Claude Code et Codex quittent votre menu @, et T3 Code est invité à mettre fin à cette connexion. Vous pouvez vous reconnecter à tout moment.",
   "settingsModel.checkAgain": "Vérifier à nouveau",
   "settingsModel.checkedJustNow": "Vérifiée à l’instant.",
   "settingsModel.checkedOn": "Vérifiée le {{date}}.",
@@ -3796,6 +3843,7 @@ const messages: ToolkitAgentChatTranslation = {
   "mcpApps.openInNewTab": "Ouvrir dans un nouvel onglet",
   "mcpApps.initFailed": "Impossible d’initialiser l’application MCP.",
   "mcpApps.readOnly": "Cette application MCP enregistrée est en lecture seule.",
+  "markdown.opensInNewTab": "(s'ouvre dans un nouvel onglet)",
   "iframeEmbed.blocked": "Intégration bloquée",
   "iframeEmbed.missingSrc": "Source manquante",
   "iframeEmbed.crossOrigin": "URL d’une autre origine non autorisée",
@@ -4211,6 +4259,7 @@ const messages: ToolkitAgentChatTranslation = {
   "filters.typeValue": "Saisir une valeur",
   "filters.enterNumber": "Saisir un nombre",
   "filters.exactDate": "Date exacte",
+  "filters.relativeRange": "Période relative",
   "filters.startDate": "Date de début",
   "filters.endDate": "Date de fin",
   "filters.dateBetween": "{{start}} – {{end}}",
@@ -4250,6 +4299,8 @@ const messages: ToolkitAgentChatTranslation = {
   "filters.date.this.year": "Cette année",
   "filters.date.past": "{{duration}} passés",
   "filters.date.next": "{{duration}} à venir",
+  "filters.date.direction.past": "Derniers",
+  "filters.date.direction.next": "Prochains",
   "filters.views.notSaved": "Non enregistré",
   "filters.views.save": "Enregistrer",
   "filters.views.saveForMe": "Enregistrer pour moi",
@@ -4271,6 +4322,78 @@ const messages: ToolkitAgentChatTranslation = {
   "filters.views.yours": "Vos vues",
   "filters.views.team": "Partagées avec tous",
   "filters.views.menu": "Options de {{name}}",
+  "filters.menu.title": "Filtrer",
+  "filters.menu.where": "Où",
+  "filters.menu.either": "soit",
+  "filters.menu.both": "les deux",
+  "filters.menu.allOf": "toutes",
+  "filters.menu.wholeGroup": "pour tout le groupe",
+  "filters.menu.everyLine": "pour chaque ligne",
+  "filters.menu.joinLabel": "« {{word}} » avant {{line}}. Modifier",
+  "filters.menu.theGroup": "le groupe",
+  "filters.menu.nowWord": "Désormais « {{word}} »",
+  "filters.menu.nowWordWhole": "Désormais « {{word}} » {{scope}}",
+  "filters.menu.boxEither": "Groupe : une seule suffit",
+  "filters.menu.boxAll": "Groupe : chaque ligne doit être vraie",
+  "filters.menu.addFilter": "Ajouter un filtre",
+  "filters.menu.addGroup": "Ajouter un groupe",
+  "filters.menu.addToGroup": "Ajouter au groupe",
+  "filters.menu.already": "{{field}} est déjà un filtre",
+  "filters.menu.closeLine": "Fermer ce filtre",
+  "filters.menu.removeLine": "Retirer le filtre : {{line}}",
+  "filters.menu.removed": "{{line}} retiré",
+  "filters.menu.cleared": "Filtres effacés",
+  "filters.menu.moreFor": "Plus pour {{line}}",
+  "filters.menu.moreForGroup": "Plus pour ce groupe",
+  "filters.menu.turnIntoGroup": "Transformer en groupe",
+  "filters.menu.groupWith": "Grouper {{line}} avec",
+  "filters.menu.takeOut": "Sortir du groupe",
+  "filters.menu.takenOut": "Sorti du groupe",
+  "filters.menu.ungroup": "Dégrouper",
+  "filters.menu.ungrouped": "Dégroupé",
+  "filters.menu.removeGroup": "Retirer le groupe",
+  "filters.menu.duplicated": "Dupliqué",
+  "filters.menu.dragHandle": "Faire glisser {{line}}",
+  "filters.menu.dragStart": "{{line}} saisi",
+  "filters.menu.dragOver": "{{line}} : {{place}}",
+  "filters.menu.dragBefore": "avant {{line}}",
+  "filters.menu.dragEndOfList": "à la fin",
+  "filters.menu.dragEndOfGroup": "à la fin du groupe",
+  "filters.menu.dragEnd": "{{line}} déposé",
+  "filters.menu.dragCancel": "{{line}} remis à sa place",
+  "filters.menu.cantMoveThere":
+    "Les groupes ont au plus deux niveaux, il ne peut donc pas aller là",
+  "filters.menu.clear": "Effacer les filtres",
+  "filters.menu.remove": "Retirer",
+  "filters.menu.duplicate": "Dupliquer",
+  "filters.menu.none": "Aucun filtre.",
+  "settingsShell.appGroup.connectToYourAgent": "Connecter à votre agent",
+  "settingsShell.appGroup.connectToYourAgentDescription":
+    "Affiche une invite en un clic pour ouvrir et piloter cette application depuis Claude, ChatGPT, Codex, Cursor ou un agent CLI.",
+  "settingsShell.appGroup.googleBrokerRevoke": "Révoquer",
+  "settingsShell.appGroup.googleBrokerAccount": "Choisir un compte Google",
+  "settingsShell.appGroup.googleBrokerAllow":
+    "Autoriser la liste des identifiants",
+  "settingsShell.appGroup.googleBroker": "Accès à Google entre applications",
+  "settingsShell.appGroup.googleBrokerDescription":
+    "Autoriser les applications approuvées à utiliser les services Google via Dispatch.",
+  "settingsShell.appGroup.googleSuiteConnect":
+    "Connecter Google une seule fois",
+  "settingsShell.appGroup.googleSuiteConnectDescription":
+    "Connecter Gmail ou Agenda demande les deux accès ensemble : le même compte Google fonctionne dans Mail et Agenda sans nouvelle connexion.",
+  "googleServices.ready": "Prêt",
+  "googleServices.allow": "Autoriser",
+  "googleServices.reconnect": "Reconnecter",
+  "googleServices.retry": "Réessayer",
+  "googleServices.loadFailed": "Impossible de vérifier l’accès à Google.",
+  "connectAgent.pillLabel": "Connecter à votre agent",
+  "connectAgent.copiedLabel": "Invite copiée",
+  "connectAgent.copyFailed": "Impossible de copier l’invite",
+  "connectAgent.menuItem": "Connecter à votre agent",
+  "connectAgent.copiedToast":
+    "Invite copiée — collez-la dans Claude, ChatGPT, Codex ou votre agent",
+  "connectAgent.pillAriaLabel":
+    "Copier l’invite pour connecter cette application à votre agent",
 };
 
 export default messages;

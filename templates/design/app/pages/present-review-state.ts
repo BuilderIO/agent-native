@@ -22,3 +22,16 @@ export function shouldBlockPresentPageNavigation(
 ): boolean {
   return state.commentsOpen || state.commentMode;
 }
+
+export const PRESENT_FORWARDED_KEY_MESSAGE = "agent-native:present-key";
+
+export const PRESENT_KEY_FORWARDER_SCRIPT = `<script data-agent-native-present-keys>(function(){var keys={Escape:1,ArrowLeft:1,ArrowRight:1};document.addEventListener("keydown",function(e){if(e.defaultPrevented||!keys[e.key]||e.metaKey||e.ctrlKey||e.altKey)return;var t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;parent.postMessage({type:"${PRESENT_FORWARDED_KEY_MESSAGE}",key:e.key},"*");});})();</script>`;
+
+export function readPresentForwardedKey(data: unknown): string | null {
+  if (!data || typeof data !== "object") return null;
+  const { type, key } = data as { type?: unknown; key?: unknown };
+  if (type !== PRESENT_FORWARDED_KEY_MESSAGE) return null;
+  return key === "Escape" || key === "ArrowLeft" || key === "ArrowRight"
+    ? key
+    : null;
+}

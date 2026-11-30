@@ -778,7 +778,7 @@ describe("SuggestionHighlight", () => {
       encoding: "utf8",
     });
     expect(css).toMatch(
-      /\.content-editor\s+\.suggestion-inline-widget\.suggestion-insert--spaced\[data-suggestion-widget\]\s*\{[^}]*margin-inline-start: 0\.3em;/,
+      /\.content-editor\s+\.suggestion-inline-widget\.suggestion-insert--spaced\[data-suggestion-widget\]\s*\{[^}]*margin-inline-start: 0\.55em;/,
     );
 
     const text = "Clips keeps the recording you already made. Colour";
@@ -2328,8 +2328,11 @@ describe("settling suggestions", () => {
         ".suggestion-settling-text .comment-highlight",
       );
       expect(highlight?.getAttribute("data-comment-thread")).toBe("second");
+      expect(highlight?.getAttribute("data-comment-threads")).toBe(
+        "first second",
+      );
       expect(highlight?.className).toBe(
-        "comment-highlight comment-highlight--active",
+        "comment-highlight comment-highlight--overlap comment-highlight--active",
       );
     } finally {
       view.destroy();

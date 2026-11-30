@@ -1193,6 +1193,8 @@ const messages = {
     visibilityDescription:
       "Se aplica a las grabaciones que creas. Puedes cambiarla en cualquier grabación.",
     useOrgDefault: "Usar el valor predeterminado de {{org}} ({{visibility}})",
+    enforceOrgDefault:
+      "Los miembros no pueden definir su propio valor predeterminado",
     useDefault: "Usar el valor predeterminado ({{visibility}})",
     transcriptExport: "Exportación de transcripciones",
     logoDescription:
@@ -1351,13 +1353,10 @@ const messages = {
     transcript: "Transcripción",
     transcriptYes: "Con transcripción",
     transcriptNo: "Sin transcripción",
-    items: "clips",
     matchCount_one: "{{count}} clip coincide",
     matchCount_many: "{{count}} de clips coinciden",
     matchCount_other: "{{count}} clips coinciden",
-    showCount_one: "Mostrar {{count}} clip",
-    showCount_many: "Mostrar {{count}} de clips",
-    showCount_other: "Mostrar {{count}} clips",
+    showingWhere: "Se muestran los clips donde",
     emptyTitle: "Ningún clip coincide con estos filtros",
     emptyBody: "Cambia o borra los filtros para ver más clips.",
     showAll: "Mostrar clips de cualquier origen",
@@ -1417,6 +1416,8 @@ const messages = {
     connectStorage:
       "Usa el almacenamiento de Builder.io (almacenamiento e IA en el plan gratuito) o almacenamiento compatible con S3 antes de unir grabaciones.",
     created: "Grabación unida creada",
+    timeout:
+      "Se agotó el tiempo al unir las grabaciones. Prueba con grabaciones más cortas o inténtalo de nuevo.",
     failed: "No se pudieron unir las grabaciones",
     noOtherRecordings: "No hay otras grabaciones disponibles.",
     combineOrder: "Orden de combinación",

@@ -165,7 +165,7 @@ async function commandLayerState(app: App, screens: Screens) {
 }
 
 async function editSelectedWidth(page: Page, width: string) {
-  const input = page.getByRole("textbox", {
+  const input = page.getByRole("combobox", {
     name: /^W(?: size in pixels)?$/,
   });
   await expect(input).toBeVisible();
@@ -204,7 +204,7 @@ test("a legacy unscoped selection link resolves inside the Screen the link names
 
   await expect.poll(() => app.selectedLayers()).toEqual(["Screen A Button"]);
   await expect(
-    app.page.getByRole("textbox", { name: /^W(?: size in pixels)?$/ }),
+    app.page.getByRole("combobox", { name: /^W(?: size in pixels)?$/ }),
   ).toHaveValue("100");
 });
 
@@ -224,8 +224,44 @@ test("a legacy unscoped selection link without a Screen selects nothing", async 
 
   expect(await app.selectedLayers()).toEqual([]);
   await expect(
-    app.page.getByRole("textbox", { name: /^W(?: size in pixels)?$/ }),
+    app.page.getByRole("combobox", { name: /^W(?: size in pixels)?$/ }),
   ).toHaveCount(0);
+});
+
+test("refresh restores the selected layer in single-screen view", async ({
+  app,
+  page,
+}) => {
+  const { designId, screenBId } = await seedTwoScreens(
+    app,
+    SCREEN_A_HTML,
+    SCREEN_B_HTML,
+  );
+  await page.goto(
+    appPath(`/design/${designId}?editorView=single&screen=${screenBId}`),
+    { waitUntil: "domcontentloaded" },
+  );
+  const target = page
+    .getByRole("tree", { name: "Layers" })
+    .getByRole("button", { name: "Screen B Button", exact: true });
+  await target.click();
+  await expect.poll(() => app.selectedLayers()).toEqual(["Screen B Button"]);
+  await page.waitForURL((url) => url.searchParams.has("selection"));
+  const selectionId = new URL(page.url()).searchParams.get("selection");
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+
+  await expect.poll(() => app.selectedLayers()).toEqual(["Screen B Button"]);
+  await expect
+    .poll(() => {
+      const route = new URL(page.url()).searchParams;
+      return [
+        route.get("editorView"),
+        route.get("screen"),
+        route.get("selection"),
+      ];
+    })
+    .toEqual(["single", screenBId, selectionId]);
 });
 
 test("identical authored node IDs stay scoped to their Screen", async ({
@@ -250,7 +286,7 @@ test("identical authored node IDs stay scoped to their Screen", async ({
   expect(new Set(rowIds).size).toBe(2);
 
   await clickNode(app, SHARED_NODE_ID, screenAId);
-  const widthInput = page.getByRole("textbox", {
+  const widthInput = page.getByRole("combobox", {
     name: /^W(?: size in pixels)?$/,
   });
   await expect(widthInput).toHaveValue("100");
@@ -339,7 +375,7 @@ test("structural commands stay in the selected Screen with duplicate authored ID
   expect(initial.screenB.companion).toHaveLength(1);
 
   await clickNode(app, SHARED_NODE_ID, screenAId);
-  const widthInput = page.getByRole("textbox", {
+  const widthInput = page.getByRole("combobox", {
     name: /^W(?: size in pixels)?$/,
   });
   await expect(widthInput).toHaveValue("100");

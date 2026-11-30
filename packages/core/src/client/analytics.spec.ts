@@ -453,6 +453,8 @@ describe("browser analytics pageviews", () => {
     expect(analyticsCalls).toHaveLength(2);
     const [url, init] = analyticsCalls[0];
     expect(url).toBe("https://analytics.example.test/track");
+    expect(init).toMatchObject({ credentials: "omit", keepalive: true });
+    expect(navigator.sendBeacon).not.toHaveBeenCalled();
     const body = JSON.parse(String(init.body));
     expect(body).toMatchObject({
       publicKey: "anpk_test",
@@ -1737,6 +1739,30 @@ describe("browser analytics pageviews", () => {
         duration_ms: 42,
         outcome: "success",
       }),
+      "client",
+    );
+  });
+
+  it("sends the session status trigger only when the caller names one", async () => {
+    installBrowser();
+    const { trackSessionStatus } = await freshAnalytics();
+
+    trackSessionStatus(true, "focus");
+    trackSessionStatus(false);
+
+    expect(tracingMock.recordTrackingEvent).toHaveBeenCalledWith(
+      "session status",
+      expect.objectContaining({ signed_in: true, trigger: "focus" }),
+      "client",
+    );
+    expect(tracingMock.recordTrackingEvent).toHaveBeenCalledWith(
+      "session status",
+      expect.objectContaining({ signed_in: false }),
+      "client",
+    );
+    expect(tracingMock.recordTrackingEvent).not.toHaveBeenCalledWith(
+      "session status",
+      expect.objectContaining({ signed_in: false, trigger: expect.anything() }),
       "client",
     );
   });

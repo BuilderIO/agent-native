@@ -1,4 +1,18 @@
 import {
+  createCipheriv,
+  createDecipheriv,
+  createHash,
+  createHmac,
+  randomBytes,
+} from "node:crypto";
+
+import {
+  appCapabilityManifestSchema,
+  resolveManifestScreenPath,
+  validateAppManifestPath,
+  type AppCapabilityManifest,
+} from "@agent-native/core";
+import {
   A2AClient,
   canonicalA2AAudience,
   extractA2APersistedMutationReceipts,
@@ -15,6 +29,8 @@ import { getAppConfig } from "@agent-native/core/app-config";
 import { isFeatureFlagEnabled } from "@agent-native/core/feature-flags";
 import {
   buildMcpToolName,
+  getMcpOAuthAccessToken,
+  listRemoteServers,
   McpClientManager,
   mcpToolCallWasNotSent,
 } from "@agent-native/core/mcp-client";
@@ -32,6 +48,7 @@ import {
   getRequestUserEmail,
   platformWaitUntil,
   resolveAppRuntimeUrl,
+  type ViewportMode,
 } from "@agent-native/core/server";
 import {
   discoverAgents,
@@ -88,6 +105,212 @@ const DISPATCH_ASK_APP_TERMINAL_STATES = new Set([
   "canceled",
   "input-required",
 ]);
+const DISPATCH_TASK_HANDLE_VERSION = 1;
+const DISPATCH_TASK_HANDLE_TTL_SECONDS = 60 * 60;
+const DISPATCH_TASK_HANDLE_DOMAIN =
+  "agent-native:dispatch-ask-app-task-handle:v1";
+const DISPATCH_TASK_HANDLE_PREFIX = "v1";
+const DISPATCH_TASK_HANDLE_IV_BYTES = 12;
+const DISPATCH_TASK_HANDLE_AUTH_TAG_BYTES = 16;
+const INVALID_DISPATCH_ASK_APP_TASK_HANDLE_ERROR =
+  "Invalid or expired ask_app task handle. To keep polling the same task, " +
+  "call ask_app_status with the app and taskId from the ask_app result and " +
+  "leave out taskHandle. Do not resubmit ask_app; that can duplicate work.";
+
+let ephemeralDevTaskHandleSecret: string | null = null;
+
+function getEphemeralDevTaskHandleSecret(): string {
+  if (ephemeralDevTaskHandleSecret === null) {
+    ephemeralDevTaskHandleSecret = randomBytes(32).toString("hex");
+  }
+  return ephemeralDevTaskHandleSecret;
+}
+
+function dispatchTaskHandleSecrets(orgSecret?: string | null): string[] {
+  const globalA2A = getGlobalA2ASecret()?.trim();
+  const betterAuth = process.env.BETTER_AUTH_SECRET?.trim();
+  const org = orgSecret?.trim();
+  const configured = [globalA2A, betterAuth, org].filter(
+    (value): value is string => Boolean(value),
+  );
+  if (configured.length > 0) return [...new Set(configured)];
+  if (process.env.NODE_ENV === "production") return [];
+  return [getEphemeralDevTaskHandleSecret()];
+}
+
+function dispatchTaskHandleKey(rootSecret: string): Buffer {
+  return createHmac("sha256", rootSecret)
+    .update(DISPATCH_TASK_HANDLE_DOMAIN)
+    .digest();
+}
+
+function normalizeTaskHandleIdentity(value: string): string {
+  return value.trim().toLowerCase();
+}
+
+function validDispatchTaskTargetUrl(value: string): string | null {
+  const trimmed = value.trim();
+  if (!trimmed) return null;
+  let parsed: URL;
+  try {
+    parsed = new URL(trimmed);
+  } catch {
+    // coercion-ok: invalid target URL fails task handle validation closed.
+    return null;
+  }
+  if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+    return null;
+  }
+  if (parsed.username || parsed.password || parsed.search || parsed.hash) {
+    return null;
+  }
+  return parsed.toString().replace(/\/+$/, "");
+}
+
+function sealDispatchAskAppTaskHandle(params: {
+  app: string;
+  targetUrl: string;
+  taskId: string;
+  userEmail: string;
+  orgId: string | null;
+  orgSecret: string | null;
+  expiresInSeconds?: number;
+}): string | undefined {
+  const secrets = dispatchTaskHandleSecrets(params.orgSecret);
+  const primarySecret = secrets[0];
+  if (!primarySecret) return undefined;
+  const app = normalizeAppId(params.app);
+  const targetUrl = validDispatchTaskTargetUrl(params.targetUrl);
+  const taskId = params.taskId.trim();
+  const userEmail = normalizeTaskHandleIdentity(params.userEmail);
+  const orgId = normalizeTaskHandleIdentity(params.orgId ?? "");
+  if (!app || !targetUrl || !taskId || !userEmail) return undefined;
+
+  const payload = Buffer.from(
+    JSON.stringify({
+      version: DISPATCH_TASK_HANDLE_VERSION,
+      app,
+      targetUrl,
+      taskId,
+      userEmail,
+      orgId,
+      expiresAt:
+        Math.floor(Date.now() / 1000) +
+        (params.expiresInSeconds ?? DISPATCH_TASK_HANDLE_TTL_SECONDS),
+    }),
+    "utf8",
+  );
+  const iv = randomBytes(DISPATCH_TASK_HANDLE_IV_BYTES);
+  const cipher = createCipheriv(
+    "aes-256-gcm",
+    dispatchTaskHandleKey(primarySecret),
+    iv,
+  );
+  cipher.setAAD(Buffer.from(DISPATCH_TASK_HANDLE_DOMAIN, "utf8"));
+  const ciphertext = Buffer.concat([cipher.update(payload), cipher.final()]);
+  const authTag = cipher.getAuthTag();
+  return [
+    DISPATCH_TASK_HANDLE_PREFIX,
+    iv.toString("base64url"),
+    ciphertext.toString("base64url"),
+    authTag.toString("base64url"),
+  ].join(".");
+}
+
+function unsealDispatchAskAppTaskHandle(
+  handle: string,
+  expected: {
+    app: string;
+    taskId: string;
+    userEmail: string;
+    orgId: string | null;
+    orgSecret: string | null;
+  },
+): { app: string; targetUrl: string; taskId: string } {
+  const invalid = () => new Error(INVALID_DISPATCH_ASK_APP_TASK_HANDLE_ERROR);
+  const trimmedHandle = handle.trim();
+  const expectedApp = normalizeAppId(expected.app);
+  const expectedTaskId = expected.taskId.trim();
+  const expectedUserEmail = normalizeTaskHandleIdentity(expected.userEmail);
+  const expectedOrgId = normalizeTaskHandleIdentity(expected.orgId ?? "");
+  if (!trimmedHandle || !expectedApp || !expectedTaskId || !expectedUserEmail) {
+    throw invalid();
+  }
+
+  const parts = trimmedHandle.split(".");
+  const [prefix, ivPart, ciphertextPart, authTagPart] = parts;
+  if (
+    parts.length !== 4 ||
+    prefix !== DISPATCH_TASK_HANDLE_PREFIX ||
+    !ivPart ||
+    !ciphertextPart ||
+    !authTagPart
+  ) {
+    throw invalid();
+  }
+  const iv = Buffer.from(ivPart, "base64url");
+  const ciphertext = Buffer.from(ciphertextPart, "base64url");
+  const authTag = Buffer.from(authTagPart, "base64url");
+  if (
+    iv.length !== DISPATCH_TASK_HANDLE_IV_BYTES ||
+    ciphertext.length === 0 ||
+    authTag.length !== DISPATCH_TASK_HANDLE_AUTH_TAG_BYTES ||
+    iv.toString("base64url") !== ivPart ||
+    ciphertext.toString("base64url") !== ciphertextPart ||
+    authTag.toString("base64url") !== authTagPart
+  ) {
+    throw invalid();
+  }
+
+  const secrets = dispatchTaskHandleSecrets(expected.orgSecret);
+  const nowSeconds = Math.floor(Date.now() / 1000);
+  for (const rootSecret of secrets) {
+    let parsed: unknown;
+    try {
+      const decipher = createDecipheriv(
+        "aes-256-gcm",
+        dispatchTaskHandleKey(rootSecret),
+        iv,
+      );
+      decipher.setAAD(Buffer.from(DISPATCH_TASK_HANDLE_DOMAIN, "utf8"));
+      decipher.setAuthTag(authTag);
+      const plaintext = Buffer.concat([
+        decipher.update(ciphertext),
+        decipher.final(),
+      ]);
+      parsed = JSON.parse(plaintext.toString("utf8")) as unknown;
+    } catch {
+      continue;
+    }
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      continue;
+    }
+    const claims = parsed as Record<string, unknown>;
+    const targetUrl =
+      typeof claims.targetUrl === "string"
+        ? validDispatchTaskTargetUrl(claims.targetUrl)
+        : null;
+    if (
+      claims.version !== DISPATCH_TASK_HANDLE_VERSION ||
+      claims.app !== expectedApp ||
+      claims.taskId !== expectedTaskId ||
+      claims.userEmail !== expectedUserEmail ||
+      claims.orgId !== expectedOrgId ||
+      targetUrl === null ||
+      typeof claims.expiresAt !== "number" ||
+      !Number.isFinite(claims.expiresAt) ||
+      claims.expiresAt <= nowSeconds
+    ) {
+      continue;
+    }
+    return {
+      app: expectedApp,
+      targetUrl,
+      taskId: expectedTaskId,
+    };
+  }
+  throw invalid();
+}
 
 class DispatchAskAppInlineDeadlineError extends Error {
   constructor() {
@@ -103,11 +326,66 @@ export interface DispatchMcpAccessibleApp {
   url: string;
   homeUrl?: string;
   mcpUrl?: string;
+  workspaceMount?: boolean;
   color: string;
   source?: DiscoveredAgent["source"];
   aliases?: string[];
   granted: boolean;
   mountedPathUnavailable?: boolean;
+  manifest?: AppCapabilityManifest;
+}
+
+const grantedAppManifestCache = new Map<string, AppCapabilityManifest>();
+
+/** Registers or clears a parsed capability manifest for a granted app id. */
+export function registerGrantedAppManifest(
+  appId: string,
+  manifest: unknown,
+): AppCapabilityManifest | undefined {
+  const key = normalizeAppId(appId);
+  if (!key) return undefined;
+  if (manifest === undefined || manifest === null) {
+    grantedAppManifestCache.delete(key);
+    return undefined;
+  }
+  const parsed = appCapabilityManifestSchema.safeParse(manifest);
+  if (!parsed.success) return undefined;
+  grantedAppManifestCache.set(key, parsed.data);
+  return parsed.data;
+}
+
+/** Clears cached granted app capability manifests. */
+export function clearGrantedAppManifestCache(): void {
+  grantedAppManifestCache.clear();
+}
+
+function getGrantedAppManifest(
+  target: DispatchMcpAccessibleApp,
+): AppCapabilityManifest | undefined {
+  if (target.manifest) {
+    const parsed = appCapabilityManifestSchema.safeParse(target.manifest);
+    if (parsed.success) return parsed.data;
+  }
+  return grantedAppManifestCache.get(normalizeAppId(target.id));
+}
+
+function stripTargetBasePath(
+  target: DispatchMcpAccessibleApp,
+  rawPath: string,
+): string {
+  const basePath = appBasePath(target);
+  if (!basePath) return rawPath;
+  const parsed = new URL(rawPath, "https://agent-native.invalid");
+  const lowerBase = basePath.toLowerCase();
+  const lowerPathname = parsed.pathname.toLowerCase();
+  if (lowerPathname === lowerBase) {
+    return `/${parsed.search}${parsed.hash}`;
+  }
+  if (lowerPathname.startsWith(`${lowerBase}/`)) {
+    const stripped = parsed.pathname.slice(basePath.length) || "/";
+    return `${stripped}${parsed.search}${parsed.hash}`;
+  }
+  return rawPath;
 }
 
 function normalizeAppId(value: string): string {
@@ -210,6 +488,7 @@ type DispatchAskAppTaskResult = {
   app: string;
   routedVia: "a2a";
   taskId: string;
+  taskHandle?: string;
   status: string;
   response?: string;
   receipts?: DispatchMutationReceipt[];
@@ -220,7 +499,10 @@ type DispatchAskAppTaskResult = {
   errorCategory?: DispatchAskAppStatusErrorCategory;
   attempts?: number;
   pollAfterMs?: number;
-  poll?: { tool: "ask_app_status"; arguments: { app: string; taskId: string } };
+  poll?: {
+    tool: "ask_app_status";
+    arguments: { app: string; taskId: string; taskHandle?: string };
+  };
   message?: string;
 };
 
@@ -232,6 +514,7 @@ function dispatchAskAppTaskResult(
     orgId: string | null;
     orgSecret: string | null;
   },
+  taskHandle?: string,
 ): DispatchAskAppTaskResult {
   const status = String(task.status.state);
   const response = stripA2APersistedArtifactMarkers(dispatchTaskText(task));
@@ -269,14 +552,21 @@ function dispatchAskAppTaskResult(
   }
   return {
     ...base,
+    ...(taskHandle ? { taskHandle } : {}),
     pollAfterMs: DISPATCH_ASK_APP_POLL_INTERVAL_MS,
     poll: {
       tool: "ask_app_status",
-      arguments: { app, taskId: task.id },
+      arguments: {
+        app,
+        taskId: task.id,
+        ...(taskHandle ? { taskHandle } : {}),
+      },
     },
     message:
       `ask_app is still ${status}. Call ask_app_status with ` +
-      `taskId "${task.id}" to retrieve the final response.`,
+      (taskHandle
+        ? `taskId "${task.id}" and the returned taskHandle to retrieve the final response.`
+        : `taskId "${task.id}" to retrieve the final response.`),
   };
 }
 
@@ -287,6 +577,8 @@ async function createDispatchA2AClient(input: {
   orgDomain?: string;
   orgSecret?: string;
   deadline?: number;
+  childBrowserTabId?: string;
+  viewportMode?: ViewportMode;
 }): Promise<{
   client: A2AClient;
   metadata: Record<string, unknown>;
@@ -325,6 +617,18 @@ async function createDispatchA2AClient(input: {
     ...(getRequestContext()?.requestOrigin
       ? { requestOrigin: getRequestContext()?.requestOrigin }
       : {}),
+    ...(input.childBrowserTabId
+      ? { browserTabId: input.childBrowserTabId }
+      : {}),
+    ...(input.viewportMode ? { viewportMode: input.viewportMode } : {}),
+  };
+  const transportHeaders: Record<string, string> = {
+    ...(input.childBrowserTabId
+      ? { "x-agent-native-browser-tab": input.childBrowserTabId }
+      : {}),
+    ...(input.viewportMode
+      ? { "x-agent-native-viewport-mode": input.viewportMode }
+      : {}),
   };
   const remainingMs =
     input.deadline == null ? null : input.deadline - Date.now();
@@ -335,6 +639,7 @@ async function createDispatchA2AClient(input: {
           ? DISPATCH_A2A_REQUEST_TIMEOUT_MS
           : Math.max(1, Math.min(DISPATCH_A2A_REQUEST_TIMEOUT_MS, remainingMs)),
       ...(apiKeys.length > 1 ? { fallbackApiKeys: apiKeys.slice(1) } : {}),
+      ...(Object.keys(transportHeaders).length > 0 ? { transportHeaders } : {}),
     }),
     metadata,
   };
@@ -391,11 +696,13 @@ function dispatchAskAppStatusReadUnavailableResult(
   taskId: string,
   errorCategory: DispatchAskAppStatusErrorCategory,
   attempts: number,
+  taskHandle?: string,
 ): DispatchAskAppTaskResult {
   return {
     app,
     routedVia: "a2a",
     taskId,
+    ...(taskHandle ? { taskHandle } : {}),
     status: "unknown",
     statusRead: "unavailable",
     retryable: true,
@@ -404,12 +711,18 @@ function dispatchAskAppStatusReadUnavailableResult(
     pollAfterMs: DISPATCH_ASK_APP_POLL_INTERVAL_MS,
     poll: {
       tool: "ask_app_status",
-      arguments: { app, taskId },
+      arguments: {
+        app,
+        taskId,
+        ...(taskHandle ? { taskHandle } : {}),
+      },
     },
     message:
       "The durable ask_app task status could not be read after bounded retries. " +
       "The task may still be running or completed. Retry ask_app_status " +
-      "with the same app and taskId; do not resubmit ask_app.",
+      (taskHandle
+        ? "with the same app, taskId, and taskHandle; do not resubmit ask_app."
+        : "with the same app and taskId; do not resubmit ask_app."),
   };
 }
 
@@ -657,21 +970,87 @@ function targetEndpointKeepsCredentialsPrivate(endpoint: string): boolean {
   }
 }
 
-function appHomeBaseUrl(app: DispatchMcpAccessibleApp): string {
+function collapseRepeatedLeadingPathSegment(pathname: string): string {
+  const segments = pathname.split("/").filter(Boolean);
+  if (segments.length < 2) return pathname;
+  let start = 0;
+  while (start + 1 < segments.length) {
+    const current = segments[start];
+    const next = segments[start + 1];
+    if (!current || !next || current.toLowerCase() !== next.toLowerCase()) {
+      break;
+    }
+    start += 1;
+  }
+  if (start === 0) return pathname;
+  return `/${segments.slice(start).join("/")}`;
+}
+
+export function appHomeBaseUrl(
+  app: Pick<DispatchMcpAccessibleApp, "url" | "homeUrl">,
+): string {
+  const normalize = (raw: string): string => {
+    const parsed = new URL(raw);
+    parsed.pathname = collapseRepeatedLeadingPathSegment(parsed.pathname);
+    return parsed.toString().replace(/\/+$/, "");
+  };
   const configured = app.homeUrl?.trim();
   if (configured) {
     try {
       const url = new URL(configured);
       if (url.protocol === "http:" || url.protocol === "https:") {
-        return url.toString().replace(/\/+$/, "");
+        return normalize(configured);
       }
     } catch {
       // coercion-ok: invalid optional home URL falls back to endpoint.
-      // Fall back to the registered endpoint below. The endpoint has already
-      // passed the app-origin validation before this helper is reached.
     }
   }
-  return appBaseUrl(app);
+  try {
+    return normalize(app.url);
+  } catch {
+    // coercion-ok: fallback preserves pre-validated app base URL string.
+    return app.url.replace(/\/+$/, "");
+  }
+}
+
+export function joinAppBaseUrlAndPath(
+  baseUrl: string,
+  relPath: string,
+): string {
+  const cleanBase = baseUrl.replace(/\/+$/, "");
+  let parsedBase: URL;
+  let parsedRel: URL;
+  try {
+    parsedBase = new URL(cleanBase);
+    parsedRel = new URL(relPath, "https://agent-native.invalid");
+  } catch {
+    // coercion-ok: fallback preserves direct concatenation for non-URL test inputs.
+    return `${cleanBase}${relPath}`;
+  }
+  const basePath = collapseRepeatedLeadingPathSegment(
+    parsedBase.pathname.replace(/\/+$/, "") || "/",
+  );
+  const relPathname = collapseRepeatedLeadingPathSegment(
+    parsedRel.pathname || "/",
+  );
+  const normalizedBasePath = basePath === "/" ? "" : basePath;
+  const suffix = `${parsedRel.search}${parsedRel.hash}`;
+  if (!normalizedBasePath) {
+    return `${parsedBase.origin}${relPathname}${suffix}`;
+  }
+  const lowerBase = normalizedBasePath.toLowerCase();
+  const lowerRel = relPathname.toLowerCase();
+  const effectiveRel =
+    lowerRel === lowerBase
+      ? "/"
+      : lowerRel.startsWith(`${lowerBase}/`)
+        ? relPathname.slice(normalizedBasePath.length)
+        : relPathname;
+  const joinedPath =
+    effectiveRel === "/"
+      ? `${normalizedBasePath}/`
+      : `${normalizedBasePath}${effectiveRel.startsWith("/") ? effectiveRel : `/${effectiveRel}`}`;
+  return `${parsedBase.origin}${joinedPath}${suffix}`;
 }
 
 function workspaceGatewayMcpUrl(appUrl: string): string | undefined {
@@ -868,7 +1247,7 @@ export async function listDispatchMcpApps(): Promise<{
             mountedApp && sameOriginMount
               ? mountedWorkspaceAppHomeUrl(mountedApp)
               : null;
-          if (homeUrl) return { ...accessible, homeUrl };
+          if (homeUrl) return { ...accessible, homeUrl, workspaceMount: true };
           return agent.source === "workspace" ||
             isDispatchAppPageUrl(accessible.url)
             ? { ...accessible, mountedPathUnavailable: true }
@@ -985,6 +1364,7 @@ async function listWorkspaceSsoApps(): Promise<DispatchMcpAccessibleApp[]> {
       description: app.description,
       url: app.url,
       homeUrl,
+      workspaceMount: true,
       ...(mcpUrl ? { mcpUrl } : {}),
       color: DISPATCH_COLOR,
       granted: true,
@@ -1034,7 +1414,11 @@ async function resolveWorkspaceSsoApp(
 export async function askGrantedDispatchMcpApp(
   app: string,
   message: string,
-  options?: { async?: boolean; maxWaitMs?: number },
+  options?: {
+    async?: boolean;
+    maxWaitMs?: number;
+    viewportMode?: ViewportMode;
+  },
 ): Promise<ReturnType<typeof dispatchAskAppTaskResult>> {
   const trimmedMessage = message.trim();
   if (!trimmedMessage) throw new Error("message is required");
@@ -1049,6 +1433,15 @@ export async function askGrantedDispatchMcpApp(
         getOrgA2ASecret(orgId).catch(() => null),
       ])
     : [null, null];
+
+  const requestedViewportMode =
+    options?.viewportMode ?? getRequestRunContext()?.viewportMode;
+  const childBrowserTabId =
+    requestedViewportMode === "background"
+      ? undefined
+      : await resolveDispatchChildBrowserTab(target);
+  const viewportMode: ViewportMode | undefined =
+    requestedViewportMode ?? (childBrowserTabId ? "foreground" : undefined);
 
   const inlineWaitMs =
     options?.async === true
@@ -1065,6 +1458,8 @@ export async function askGrantedDispatchMcpApp(
     orgDomain: orgDomain ?? undefined,
     orgSecret: orgSecret ?? undefined,
     deadline: submissionDeadline,
+    ...(childBrowserTabId ? { childBrowserTabId } : {}),
+    ...(viewportMode ? { viewportMode } : {}),
   });
   const idempotencyKey = await dispatchAskAppIdempotencyKey(
     target,
@@ -1083,20 +1478,36 @@ export async function askGrantedDispatchMcpApp(
     },
   );
   const finalOrRunning = await waitForDispatchA2ATask(client, task, deadline);
-  return dispatchAskAppTaskResult(target.id, finalOrRunning, {
-    userEmail,
-    orgId: orgId ?? null,
-    orgSecret: orgSecret ?? null,
-  });
+  const taskHandle = isTerminalDispatchTask(finalOrRunning)
+    ? undefined
+    : sealDispatchAskAppTaskHandle({
+        app: target.id,
+        targetUrl: target.url,
+        taskId: finalOrRunning.id,
+        userEmail,
+        orgId: orgId ?? null,
+        orgSecret: orgSecret ?? null,
+      });
+  return dispatchAskAppTaskResult(
+    target.id,
+    finalOrRunning,
+    {
+      userEmail,
+      orgId: orgId ?? null,
+      orgSecret: orgSecret ?? null,
+    },
+    taskHandle,
+  );
 }
 
 export async function getGrantedDispatchMcpAppTask(
   app: string,
   taskId: string,
+  options?: { taskHandle?: string },
 ): Promise<DispatchAskAppTaskResult> {
   const trimmedTaskId = taskId.trim();
   if (!trimmedTaskId) throw new Error("taskId is required");
-  const target = await resolveGrantedDispatchMcpApp(app);
+  if (!normalizeAppId(app)) throw new Error("app is required");
   const userEmail = getRequestUserEmail();
   if (!userEmail) throw new Error("no authenticated user");
 
@@ -1107,8 +1518,36 @@ export async function getGrantedDispatchMcpAppTask(
         getOrgA2ASecret(orgId).catch(() => null),
       ])
     : [null, null];
+
+  let targetAppId: string;
+  let targetUrl: string;
+  let verifiedHandle: string | undefined;
+
+  if (options?.taskHandle !== undefined) {
+    const verified = unsealDispatchAskAppTaskHandle(options.taskHandle, {
+      app,
+      taskId: trimmedTaskId,
+      userEmail,
+      orgId: orgId ?? null,
+      orgSecret: orgSecret ?? null,
+    });
+    const settings = await getDispatchMcpAppAccessSettings();
+    if (!isAppAllowedByMcpAccess(verified.app, settings)) {
+      throw new Error(
+        `Dispatch MCP access to "${verified.app}" is not granted. Open Dispatch > Agents to change MCP app access.`,
+      );
+    }
+    targetAppId = verified.app;
+    targetUrl = verified.targetUrl;
+    verifiedHandle = options.taskHandle.trim();
+  } else {
+    const target = await resolveGrantedDispatchMcpApp(app);
+    targetAppId = target.id;
+    targetUrl = target.url;
+  }
+
   const { client } = await createDispatchA2AClient({
-    targetUrl: target.url,
+    targetUrl,
     userEmail,
     orgId: orgId ?? undefined,
     orgDomain: orgDomain ?? undefined,
@@ -1123,11 +1562,16 @@ export async function getGrantedDispatchMcpAppTask(
     const startedAt = Date.now();
     try {
       const task = await client.getTask(trimmedTaskId);
-      return dispatchAskAppTaskResult(target.id, task, {
-        userEmail,
-        orgId: orgId ?? null,
-        orgSecret: orgSecret ?? null,
-      });
+      return dispatchAskAppTaskResult(
+        targetAppId,
+        task,
+        {
+          userEmail,
+          orgId: orgId ?? null,
+          orgSecret: orgSecret ?? null,
+        },
+        verifiedHandle,
+      );
     } catch (err) {
       const delayMs = DISPATCH_ASK_APP_STATUS_RETRY_DELAYS_MS[attempt];
       const errorCategory = dispatchAskAppStatusErrorCategory(err);
@@ -1135,10 +1579,10 @@ export async function getGrantedDispatchMcpAppTask(
       const willRetry = retryable && delayMs != null;
       if (retryable) {
         console.warn("[ask_app_status] tasks/get attempt failed", {
-          app: target.id,
+          app: targetAppId,
           routedVia: "a2a",
           taskId: trimmedTaskId,
-          originHost: dispatchAskAppStatusOriginHost(target.url),
+          originHost: dispatchAskAppStatusOriginHost(targetUrl),
           attempt: attempt + 1,
           maxAttempts,
           elapsedMs: Date.now() - startedAt,
@@ -1151,10 +1595,11 @@ export async function getGrantedDispatchMcpAppTask(
       if (!retryable) throw err;
       if (delayMs == null) {
         return dispatchAskAppStatusReadUnavailableResult(
-          target.id,
+          targetAppId,
           trimmedTaskId,
           errorCategory,
           maxAttempts,
+          verifiedHandle,
         );
       }
       await new Promise((resolve) => setTimeout(resolve, delayMs));
@@ -1166,18 +1611,22 @@ export async function getGrantedDispatchMcpAppTask(
 export async function openGrantedDispatchMcpApp(
   input: {
     app: string;
+    screen?: string | undefined;
     view?: string | undefined;
     path?: string | undefined;
     params?: Record<string, string | number | boolean> | undefined;
+    focus?: boolean | undefined;
     embed?: boolean | undefined;
     chrome?: "full" | "minimal" | undefined;
   },
   options?: { prefetchEmbed: boolean },
 ): Promise<{
   app: string;
+  screen?: string;
   view?: string;
   path?: string;
   url: string;
+  focus?: boolean;
   embed?: boolean;
   chrome?: "full" | "minimal";
   embedStartUrl?: string;
@@ -1185,23 +1634,68 @@ export async function openGrantedDispatchMcpApp(
   embedExpiresAt?: number;
   embedUnavailable?: string;
 }> {
+  const screen = input.screen?.trim() ?? "";
   const view = input.view?.trim() ?? "";
   const hasPathInput = input.path != null;
-  // Naming only the app opens its home page.
-  const path = safeAppPath(input.path ?? (view ? undefined : "/"));
+  let path = safeAppPath(input.path ?? (view || screen ? undefined : "/"));
   if (hasPathInput && !path) {
     throw new Error("path must be a safe app-relative route");
   }
   const target = await resolveGrantedDispatchMcpApp(input.app);
-  if (path) assertAppCanOpenPath(target, path);
+  const manifest = getGrantedAppManifest(target);
+  let effectiveParams = input.params;
+  if (screen && !path) {
+    if (manifest?.screens && Object.keys(manifest.screens).length > 0) {
+      const resolvedScreen = resolveManifestScreenPath(
+        manifest,
+        screen,
+        input.params,
+      );
+      if ("error" in resolvedScreen) {
+        fail(
+          `Cannot open screen "${screen}" on app "${target.id}": ${resolvedScreen.error}`,
+          { errorCode: "invalid_app_route", statusCode: 400 },
+        );
+      }
+      path = safeAppPath(resolvedScreen.path);
+      if (!path) {
+        fail(
+          `Resolved route "${resolvedScreen.path}" for screen "${screen}" on app "${target.id}" is not a safe app-relative route.`,
+          { errorCode: "invalid_app_route", statusCode: 400 },
+        );
+      }
+      effectiveParams =
+        Object.keys(resolvedScreen.remainingParams).length > 0
+          ? resolvedScreen.remainingParams
+          : undefined;
+    } else if (!view) {
+      path = "/";
+    }
+  }
+  if (path) {
+    assertAppCanOpenPath(target, path);
+    if (manifest) {
+      const manifestPath = stripTargetBasePath(target, path);
+      const validation = validateAppManifestPath(manifest, manifestPath);
+      if (!validation.valid) {
+        const templates = validation.validTemplates
+          .map((entry) => `${entry.screenId} (${entry.route})`)
+          .join(", ");
+        fail(
+          `Invalid route "${path}" for app "${target.id}". Valid screens: ${templates}.`,
+          { errorCode: "invalid_app_route", statusCode: 400 },
+        );
+      }
+    }
+  }
   const relUrl = path
-    ? appendParamsToPath(path, input.params)
+    ? appendParamsToPath(path, effectiveParams)
     : buildDeepLink({
         app: target.id,
-        view,
-        params: input.params,
+        view: view || screen,
+        params: effectiveParams,
       });
-  const url = `${appHomeBaseUrl(target)}${relUrl}`;
+  const url = joinAppBaseUrlAndPath(appHomeBaseUrl(target), relUrl);
   let embedSession: Awaited<
     ReturnType<typeof createGrantedDispatchMcpEmbedSession>
   > | null = null;
@@ -1248,9 +1742,11 @@ export async function openGrantedDispatchMcpApp(
   }
   return {
     app: target.id,
+    ...(screen ? { screen } : {}),
     ...(view ? { view } : {}),
     ...(path ? { path } : {}),
     url,
+    ...(input.focus === true ? { focus: true } : {}),
     ...(input.embed === true ? { embed: true } : {}),
     ...(input.chrome ? { chrome: input.chrome } : {}),
     ...(embedSession?.startUrl ? { embedStartUrl: embedSession.startUrl } : {}),
@@ -1578,6 +2074,7 @@ async function appActionHeaders(
     if (
       name.toLowerCase() === "authorization" ||
       name.toLowerCase() === "x-agent-native-browser-tab" ||
+      name.toLowerCase() === "x-agent-native-viewport-mode" ||
       typeof value !== "string"
     ) {
       throw new Error(
@@ -1588,6 +2085,94 @@ async function appActionHeaders(
   return headers;
 }
 
+type RemoteAppOAuth = {
+  serverId?: string;
+  credential?: TargetMcpCredential;
+};
+
+async function findRemoteAppOAuth(
+  mcpUrl: string,
+  ownerEmail: string,
+): Promise<RemoteAppOAuth> {
+  try {
+    const resource = new URL(mcpUrl).href;
+    const servers = await listRemoteServers("user", ownerEmail);
+    let reconnectServerId: string | undefined;
+    for (const server of servers) {
+      if (
+        !server.oauthSecretKey ||
+        !URL.canParse(server.url) ||
+        new URL(server.url).href !== resource
+      )
+        continue;
+      reconnectServerId ??= server.id;
+      const options = {
+        key: server.oauthSecretKey,
+        scope: "user" as const,
+        scopeId: ownerEmail,
+        serverUrl: mcpUrl,
+        throwOnTransientRefreshFailure: true,
+      };
+      const token = await getMcpOAuthAccessToken(options);
+      if (!token) continue;
+      return {
+        serverId: server.id,
+        credential: {
+          strategy: "oauth",
+          token,
+          oauthAccessRefresh: {
+            identity: createHash("sha256")
+              .update(
+                JSON.stringify([ownerEmail, server.oauthSecretKey, resource]),
+              )
+              .digest("hex"),
+            refresh: () =>
+              getMcpOAuthAccessToken({ ...options, forceRefresh: true }),
+          },
+        },
+      };
+    }
+    return reconnectServerId ? { serverId: reconnectServerId } : {};
+  } catch {
+    throw new NoWriteError(
+      "The app's saved connection is unavailable. Try again.",
+      {
+        errorCode: "app_connection_unavailable",
+        statusCode: 503,
+      },
+    );
+  }
+}
+
+function appOAuthStartUrl(
+  target: DispatchMcpAccessibleApp,
+  mcpUrl: string,
+  serverId?: string,
+): string {
+  const params = serverId
+    ? new URLSearchParams({ scope: "user", serverId })
+    : new URLSearchParams({
+        scope: "user",
+        name: `app-${createHash("sha256").update(mcpUrl).digest("hex").slice(0, 16)}`,
+        url: mcpUrl,
+        description: target.name,
+      });
+  return `${dispatchSelfBaseUrl()}/_agent-native/mcp/servers/oauth/start?${params}`;
+}
+
+function appAuthorizationRequired(
+  target: DispatchMcpAccessibleApp,
+  mcpUrl: string,
+  serverId?: string,
+): never {
+  const authorizationUrl = appOAuthStartUrl(target, mcpUrl, serverId);
+  throw new NoWriteError(`Connect ${target.name} to use its actions.`, {
+    errorCode: "authorization_required",
+    statusCode: 401,
+    details: { app: target.id, authorizationUrl },
+  });
+}
+
 // Runs `withClient` against a connected MCP client for the granted app, signed
 // as the requesting user, the way embed sessions reach the same target. Without a
 // header provider no per-turn grant is attached, so a target action that
@@ -1596,6 +2181,7 @@ async function withGrantedAppMcp<T>(
   app: string,
   action: string | undefined,
   withClient: (manager: McpClientManager, serverId: string) => Promise<T>,
+  options?: { viewportMode?: ViewportMode },
 ): Promise<T> {
   if (!dispatchDirectAppActionsEnabled()) {
     fail("Direct app actions are not enabled on this Dispatch deployment.", {
@@ -1620,18 +2206,46 @@ async function withGrantedAppMcp<T>(
     { id: target.id, url: mcpUrl },
     { nodeEnv: "production", environmentLane: requestEnvironmentLane() },
   );
-  const prepared = await createTargetMcpUserCredentials({
-    mcpUrl,
-    ownerEmail,
-    fullCatalog: true,
-    ...(firstPartyMcp ? { firstPartyMcp: true } : {}),
-    ...(orgId !== undefined ? { orgId } : {}),
-  });
-  const credentials = [...prepared.credentials];
+  let remote: RemoteAppOAuth | undefined;
+  const loadRemote = async () => {
+    remote ??= await findRemoteAppOAuth(mcpUrl, ownerEmail);
+    return remote;
+  };
+  if (
+    !firstPartyMcp &&
+    new URL(mcpUrl).origin !== new URL(dispatchSelfBaseUrl()).origin
+  ) {
+    await loadRemote();
+  }
+  const prepared = remote?.credential
+    ? undefined
+    : await createTargetMcpUserCredentials({
+        mcpUrl,
+        ownerEmail,
+        fullCatalog: true,
+        allowMissing: true,
+        ...(firstPartyMcp ? { firstPartyMcp: true } : {}),
+        ...(orgId !== undefined ? { orgId } : {}),
+      });
+  const credentials = remote?.credential
+    ? [remote.credential]
+    : [...(prepared?.credentials ?? [])];
+  if (credentials.length === 0) {
+    const oauth = await loadRemote();
+    if (oauth.credential) credentials.push(oauth.credential);
+    else appAuthorizationRequired(target, mcpUrl, oauth.serverId);
+  }
+  const requestedViewportMode =
+    options?.viewportMode ?? getRequestRunContext()?.viewportMode;
   const childBrowserTabId =
-    action === undefined
+    action === undefined || requestedViewportMode === "background"
       ? undefined
       : await resolveDispatchChildBrowserTab(target);
+  const viewportMode: ViewportMode | undefined =
+    action === undefined
+      ? undefined
+      : (requestedViewportMode ??
+        (childBrowserTabId ? "foreground" : undefined));
   const extraHeaders = await appActionHeaders({
     app: target.id,
     action,
@@ -1639,7 +2253,9 @@ async function withGrantedAppMcp<T>(
     ...(orgId !== undefined ? { orgId } : {}),
   });
   const serverId = "target";
-  let orgMemberTried = false;
+  let orgMemberTried = credentials.some(
+    (credential) => credential.strategy === "org-member-delegation",
+  );
   for (const [index, credential] of credentials.entries()) {
     const manager = new McpClientManager(
       {
@@ -1647,10 +2263,16 @@ async function withGrantedAppMcp<T>(
           [serverId]: {
             type: "http",
             url: mcpUrl,
+            ...(credential.oauthAccessRefresh
+              ? { oauthAccessRefresh: credential.oauthAccessRefresh }
+              : {}),
             headers: {
               ...extraHeaders,
               ...(childBrowserTabId
                 ? { "x-agent-native-browser-tab": childBrowserTabId }
+                : {}),
+              ...(viewportMode
+                ? { "x-agent-native-viewport-mode": viewportMode }
                 : {}),
               Authorization: `Bearer ${credential.token}`,
               ...(credential.firstPartyMcp
@@ -1666,17 +2288,44 @@ async function withGrantedAppMcp<T>(
       await manager.start();
       const status = manager.getConnectErrorStatus(serverId);
       if (status === 401 || status === 403) {
-        // The org-member fallback is tried once; its own rejection is final.
+        if (credential.strategy === "oauth") {
+          throw new NoWriteError(
+            `The ${target.name} app rejected the saved connection.`,
+            {
+              errorCode: "app_connection_rejected",
+              statusCode: 403,
+              details: {
+                app: target.id,
+                authorizationUrl: appOAuthStartUrl(
+                  target,
+                  mcpUrl,
+                  remote?.serverId,
+                ),
+              },
+            },
+          );
+        }
         if (index === credentials.length - 1 && !orgMemberTried) {
           orgMemberTried = true;
-          const orgMember = await prepared.loadOrgMemberCredential();
+          const orgMember = await prepared?.loadOrgMemberCredential();
           if (orgMember) credentials.push(orgMember);
         }
         if (index < credentials.length - 1) continue;
-        throw new Error(`The ${target.id} app rejected this connection.`);
+        const oauth = await loadRemote();
+        if (oauth.credential) {
+          credentials.push(oauth.credential);
+          continue;
+        }
+        appAuthorizationRequired(target, mcpUrl, oauth.serverId);
       }
       if (!manager.hasServer(serverId)) {
-        throw new Error(`The ${target.id} app's actions are unavailable.`);
+        throw new NoWriteError(
+          `The ${target.name} app's actions are unreachable.`,
+          {
+            errorCode: "app_connection_unreachable",
+            statusCode: 502,
+          },
+        );
       }
       return await withClient(manager, serverId);
     } finally {
@@ -1685,7 +2334,7 @@ async function withGrantedAppMcp<T>(
       });
     }
   }
-  throw new Error(`The ${target.id} app rejected this connection.`);
+  appAuthorizationRequired(target, mcpUrl, remote?.serverId);
 }
 
 export async function listGrantedDispatchMcpAppActions(
@@ -1735,6 +2384,7 @@ export async function callGrantedDispatchMcpAppAction(
   app: string,
   action: string,
   args: Record<string, unknown>,
+  options?: { viewportMode?: ViewportMode },
 ): Promise<GrantedAppActionResult> {
   if (TARGET_APP_HIDDEN_ACTIONS.has(action)) {
     throw new NoWriteError(`"${action}" is not an app action.`, {
@@ -1742,61 +2392,72 @@ export async function callGrantedDispatchMcpAppAction(
       statusCode: 404,
     });
   }
-  return withGrantedAppMcp(app, action, async (manager, serverId) => {
-    const toolName = buildMcpToolName(serverId, action);
-    if (!manager.getTool(toolName)) {
-      throw new NoWriteError(
-        `The app has no action named "${action}". Call list_app_actions to see them.`,
-        { errorCode: "app_action_not_found", statusCode: 404 },
-      );
-    }
-    let result: unknown;
-    try {
-      result = await manager.callTool(toolName, args);
-    } catch (error) {
-      const reason = error instanceof Error ? error.message : String(error);
-      if (mcpToolCallWasNotSent(error)) {
-        throw new NoWriteError(`The app action did not run (${reason}).`, {
-          errorCode: "app_action_not_sent",
-          statusCode:
-            (error as { statusCode?: unknown }).statusCode === 403 ? 403 : 502,
-        });
+  return withGrantedAppMcp(
+    app,
+    action,
+    async (manager, serverId) => {
+      const toolName = buildMcpToolName(serverId, action);
+      if (!manager.getTool(toolName)) {
+        throw new NoWriteError(
+          `The app has no action named "${action}". Call list_app_actions to see them.`,
+          { errorCode: "app_action_not_found", statusCode: 404 },
+        );
       }
-      fail(
-        `The app action failed before returning a result (${reason}). Its write outcome may be unknown; inspect the app before retrying.`,
-        { errorCode: "app_action_outcome_unknown", statusCode: 502 },
-      );
-    }
-    if (
-      result === null ||
-      typeof result !== "object" ||
-      !("content" in result) ||
-      !Array.isArray(result.content)
-    ) {
-      fail(
-        "The app action returned an unreadable result. Its write outcome may be unknown; inspect the app before retrying.",
-        { errorCode: "app_action_result_unreadable", statusCode: 502 },
-      );
-    }
-    const approvalReview = approvalReviewFrom(result);
-    return {
-      ...("isError" in result && result.isError === true
-        ? { isError: true }
-        : {}),
-      ...(approvalReview ? { approvalReview } : {}),
-      ...("structuredContent" in result &&
-      result.structuredContent !== undefined
-        ? { structuredContent: result.structuredContent }
-        : {}),
-      content: result.content as unknown[],
-    };
-  });
+      let result: unknown;
+      try {
+        result = await manager.callTool(toolName, args);
+      } catch (error) {
+        const reason = error instanceof Error ? error.message : String(error);
+        if (mcpToolCallWasNotSent(error)) {
+          throw new NoWriteError(`The app action did not run (${reason}).`, {
+            errorCode: "app_action_not_sent",
+            statusCode:
+              (error as { statusCode?: unknown }).statusCode === 403
+                ? 403
+                : 502,
+          });
+        }
+        fail(
+          `The app action failed before returning a result (${reason}). Its write outcome may be unknown; inspect the app before retrying.`,
+          { errorCode: "app_action_outcome_unknown", statusCode: 502 },
+        );
+      }
+      if (
+        result === null ||
+        typeof result !== "object" ||
+        !("content" in result) ||
+        !Array.isArray(result.content)
+      ) {
+        fail(
+          "The app action returned an unreadable result. Its write outcome may be unknown; inspect the app before retrying.",
+          { errorCode: "app_action_result_unreadable", statusCode: 502 },
+        );
+      }
+      const approvalReview = approvalReviewFrom(result);
+      return {
+        ...("isError" in result && result.isError === true
+          ? { isError: true }
+          : {}),
+        ...(approvalReview ? { approvalReview } : {}),
+        ...("structuredContent" in result &&
+        result.structuredContent !== undefined
+          ? { structuredContent: result.structuredContent }
+          : {}),
+        content: result.content as unknown[],
+      };
+    },
+    options,
+  );
 }
 
 type TargetMcpCredential = {
-  strategy: "deployment-user" | "org-member-delegation";
+  strategy: "deployment-user" | "org-member-delegation" | "oauth";
   token: string;
   firstPartyMcp?: boolean;
+  oauthAccessRefresh?: {
+    identity: string;
+    refresh: () => Promise<string | null>;
+  };
 };
 
 async function createTargetMcpUserCredentials(input: {
@@ -1805,6 +2466,7 @@ async function createTargetMcpUserCredentials(input: {
   orgId?: string;
   firstPartyMcp?: boolean;
   fullCatalog?: boolean;
+  allowMissing?: boolean;
   runtime?: "workspace-app-chat";
 }): Promise<{
   credentials: TargetMcpCredential[];
@@ -1892,7 +2554,7 @@ async function createTargetMcpUserCredentials(input: {
     const orgMemberCredential = await loadOrgMemberCredential();
     if (orgMemberCredential) credentials.push(orgMemberCredential);
   }
-  if (credentials.length === 0) {
+  if (credentials.length === 0 && !input.allowMissing) {
     throw new Error(
       "Cross-app embed sessions require a deployment A2A secret or an organization secret with member delegation enabled on the target.",
     );
@@ -1923,7 +2585,7 @@ async function resolveEmbedTarget(
     return {
       app: explicitApp,
       path,
-      url: `${appHomeBaseUrl(explicitApp)}${path}`,
+      url: joinAppBaseUrlAndPath(appHomeBaseUrl(explicitApp), path),
     };
   }
 
@@ -1943,7 +2605,7 @@ async function resolveEmbedTarget(
     return {
       app: explicitApp,
       path,
-      url: `${appHomeBaseUrl(explicitApp)}${path}`,
+      url: joinAppBaseUrlAndPath(appHomeBaseUrl(explicitApp), path),
     };
   }
 
@@ -1957,7 +2619,11 @@ async function resolveEmbedTarget(
   const path = safeAppPath(appRelativePath(target, parsed));
   if (!path) throw new Error("Embed URL path is not safe.");
   assertAppCanOpenPath(target, path);
-  return { app: target, path, url: `${appHomeBaseUrl(target)}${path}` };
+  return {
+    app: target,
+    path,
+    url: joinAppBaseUrlAndPath(appHomeBaseUrl(target), path),
+  };
 }
 
 async function resolveDispatchEmbedTarget(input: {
@@ -2269,7 +2935,10 @@ async function createEmbedSessionForResolvedApp(input: {
     };
   }
 
-  const targetMcpUrl = appMcpUrl(target.app);
+  const targetMcpUrl =
+    input.runtime && target.app.workspaceMount
+      ? `${appHomeBaseUrl(target.app)}/mcp`
+      : appMcpUrl(target.app);
   const firstPartyMcp = isWorkspaceSsoAppUrl(
     { id: target.app.id, url: targetMcpUrl },
     {
@@ -2385,7 +3054,9 @@ async function createEmbedSessionForResolvedApp(input: {
       targetPath: parsed.targetPath,
       expiresAt: parsed.expiresAt,
       app: target.app.id,
-      appBaseUrl: appChatBaseUrl(target.app),
+      appBaseUrl: target.app.workspaceMount
+        ? appHomeBaseUrl(target.app)
+        : appChatBaseUrl(target.app),
     };
   }
   if (!parsed.startUrl || parsed.token) {

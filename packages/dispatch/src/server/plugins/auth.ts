@@ -28,6 +28,7 @@ const dispatchAuthPlugin = async (nitroApp: any) => {
     publicPaths: [
       ...(authConfig.publicPaths ?? []),
       "/_agent-native/private-icons",
+      "/_agent-native/a2a-google",
     ],
   });
   return plugin(nitroApp);

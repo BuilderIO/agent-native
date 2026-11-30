@@ -2442,33 +2442,49 @@ describe("U2: geometry history pruning on screen deletion", () => {
 });
 
 describe("U11: geometry undo/redo merges a per-frame diff onto the live map", () => {
-  it("undo does not drop a frame created after the entry was recorded", () => {
+  it("undo preserves frames later created or moved by another edit", () => {
     const entry = {
-      before: { "screen-a": { x: 0, y: 0 } },
-      after: { "screen-a": { x: 100, y: 100 } },
+      before: {
+        "screen-a": { x: 0, y: 0 },
+        "screen-c": { x: 100, y: 200 },
+      },
+      after: {
+        "screen-a": { x: 100, y: 100 },
+        "screen-c": { x: 100, y: 200 },
+      },
     };
     const currentGeometry = {
       "screen-a": { x: 100, y: 100 },
       "screen-b": { x: 500, y: 500 },
+      "screen-c": { x: 200, y: 200 },
     };
     expect(applyGeometryHistoryDiff(currentGeometry, entry, "undo")).toEqual({
       "screen-a": { x: 0, y: 0 },
       "screen-b": { x: 500, y: 500 },
+      "screen-c": { x: 200, y: 200 },
     });
   });
 
   it("redo re-applies only the entry's own frames", () => {
     const entry = {
-      before: { "screen-a": { x: 0, y: 0 } },
-      after: { "screen-a": { x: 100, y: 100 } },
+      before: {
+        "screen-a": { x: 0, y: 0 },
+        "screen-c": { x: 100, y: 200 },
+      },
+      after: {
+        "screen-a": { x: 100, y: 100 },
+        "screen-c": { x: 100, y: 200 },
+      },
     };
     const currentGeometry = {
       "screen-a": { x: 0, y: 0 },
       "screen-b": { x: 500, y: 500 },
+      "screen-c": { x: 200, y: 200 },
     };
     expect(applyGeometryHistoryDiff(currentGeometry, entry, "redo")).toEqual({
       "screen-a": { x: 100, y: 100 },
       "screen-b": { x: 500, y: 500 },
+      "screen-c": { x: 200, y: 200 },
     });
   });
 
