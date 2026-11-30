@@ -174,3 +174,9 @@ Both production builds completed eight rounds on the same 48-screen fixture, inc
 Both builds exceeded the 600 MB active editor budget and stayed below the 700 MB aggregate budget. Halving the non-preview cache limit saved 2.95 MB of active editor heap in this run. The separate runners and single sample per build limit timing comparisons. Keep the 8-million limit in PR #10177 while investigating the remaining active heap.
 
 [Workflow](https://github.com/BuilderIO/agent-native/actions/runs/46388772013) · [8-million artifact](https://github.com/BuilderIO/agent-native/actions/runs/46388772013/artifacts/15365546344) · [4-million artifact](https://github.com/BuilderIO/agent-native/actions/runs/46388772013/artifacts/15365146398)
+
+#### Matched round-three and round-eight counters
+
+The 8-million build gained 130.59 MB of editor heap from round three to round eight after forced collection. The 4-million build gained 132.74 MB over the same interval. In both builds the two checkpoints each had seven editor documents, 57,606 DOM nodes, and 8,607 cached style declarations. The projection cache held 90,168 versus 90,928 nodes and the HTML parse cache held 84,260 versus 84,725 elements. HTML-keyed memo keys totaled 80.20 versus 80.22 million UTF-16 code units at 8 million, and 69.26 versus 68.69 million at 4 million. These counts describe what the harness could enumerate. Equal counts allow different object sizes and retaining paths, and they do not account for every live object.
+
+Two follow-up runs test whether parsed CSS and shared style records account for reclaimable heap in the open editor, and whether the preview revision change in PR #10146 brings the 8-million build under the 600 MB ceiling when both optimizations run together. [Style cache release](https://github.com/BuilderIO/agent-native/actions/runs/46393248830) · [Combined optimization](https://github.com/BuilderIO/agent-native/actions/runs/46394095900)
