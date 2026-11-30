@@ -188,3 +188,16 @@ A Node 24.22.3 diagnostic based on `e9152a9c0d` built eight different 300,000-ch
 A local candidate charged each cache the larger of source length or 256 units per parsed element. It retained six of eight dense documents, lowering measured heap growth after projection from 117.60–117.95 MB to 89.78–90.03 MB over two fresh processes per build. The latest three screens were still quick to revisit. Revisiting all eight in order now took 755–808 ms, compared with under 1 ms when all eight stayed cached. The node counts, projection IDs and final node IDs matched during both revisit sequences. The sparse fixture still kept all eight builds and about 2.8 MB of heap growth. Keep the current eviction behavior while looking for a way to reduce representation size without losing warm projections. The figures describe isolated Code Layer execution in Node.
 
 A separate fix removes repeated sibling counting for HTML fragments with many top-level elements. In a fresh-process comparison on main revision `2a05357ac1`, two 12,000-root runs took 761–936 ms before the change and 253–318 ms after it. Two 2,048-root runs took 104–144 ms before and 71–102 ms after. The complete serialized projection matched by SHA-256 at both sizes, and 469 Code Layer and selector tests passed. [PR #10180](https://github.com/BuilderIO/agent-native/pull/10180)
+
+## Releasing style caches in the open editor
+
+The 8-million cache configuration finished eight editing rounds on the 48-screen fixture, with zero failed steps and visible preview replacements. It ended at 609.10 MB editor heap and 647.27 MB across the measured renderer isolates. The editor and canvas stayed mounted.
+
+| Checkpoint | Editor heap after GC | Parsed style entries | Shared style tokens | Inline token lists | Capability lists |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| First idle | 609.07 MB | 8,607 | 10,890 | 8,607 | 3 |
+| Second idle | 609.11 MB | 8,607 | 10,890 | 8,607 | 3 |
+| After clearing parsed style declarations | 605.15 MB | 0 | 10,890 | 8,607 | 3 |
+| After clearing the three shared pools | 604.25 MB | 0 | 0 | 0 | 0 |
+
+The diagnostic reclaimed 4.86 MB in this session, with 7 editor documents and 29 renderer documents at each checkpoint. Subsequent visits to three screens succeeded, and editor heap after those visits was 591.20 MB. Clearing these caches left active heap above the 600 MB gate. The single sequential experiment measures what became reclaimable, with live projections still referenced. [Workflow](https://github.com/BuilderIO/agent-native/actions/runs/46393248830) · [Raw checkpoints and revisit](https://github.com/BuilderIO/agent-native/actions/runs/46393248830/artifacts/15365952406)
