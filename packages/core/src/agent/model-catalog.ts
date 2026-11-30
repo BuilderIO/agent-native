@@ -122,6 +122,8 @@ export const MODEL_CATALOG: readonly ModelCatalogEntry[] = [
     ratings: FLAGSHIP,
     recommended: true,
   },
+  { id: "gpt-6-sol", name: "GPT-6 Sol", provider: "openai" },
+  { id: "gpt-6-1-terra", name: "GPT-6.1 Terra", provider: "openai" },
   {
     id: "gemini-3-1-pro",
     name: "Gemini 3.1 Pro",
