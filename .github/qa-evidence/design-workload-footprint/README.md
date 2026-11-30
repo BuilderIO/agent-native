@@ -97,3 +97,15 @@ A separate profiler opened a cold home page or cold empty editor in a fresh brow
 | Empty editor | 94.70 MB | 45.54 MB | 22.40 MB | 248 | 12.16 MB |
 
 The empty-editor allocation stacks attribute 6.73 MB to a string search while injecting the revision marker into assembled preview HTML, 2.44 MB to content-hash cache lookup for the same preview, and 2.16 MB to repeated string replacement constructing the editor bridge. Zod classic schemas account for 1.45 MB on home and 4.88 MB on the editor before adding other Zod sites. WebMCP schema conversion appears in both profiles. These are measured JS allocation sites; totals do not attribute all renderer memory or prove which routes can release it. [Sanitized allocation stacks](./startup) · [Run](https://github.com/BuilderIO/agent-native/actions/runs/46326247819)
+
+## Desktop Chromium with background tab scheduling
+
+The regular Playwright context enables focus emulation on each page and launches Chrome with background throttling disabled. A second run launched stock Chromium in Xvfb and attached to the original browser context with no default overrides. At 15 tabs the desktop run observed 14 hidden pages, one visible page, no discarded pages and no reloads during 30 editor reactivations. The one-visible-tab setup is closer to desktop tab use.
+
+| Surface | Starting PSS | 5 | 10 | 15 | After returning to one tab | One editor reopened |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| about:blank | 0.503 | 0.573 | 0.637 | 0.694 | 0.650 | |
+| Design home | 0.887 | 2.034 | | | | |
+| Empty Design editor | 0.886 | 2.383 | 3.456 | 4.520 | 3.275 | 3.085 |
+
+Stock editor reactivation took a median 86.6 ms across 30 checks, with a maximum of 179.3 ms. After closing to one dashboard, the renderer processes still accounted for approximately 2.800 GB of 3.275 GB PSS. This snapshot does not distinguish delayed process eviction, browsing history or app-owned references. The dashboard navigation for the seventh tab timed out waiting for network idle, so the home row ends at five. [Per-role and visibility evidence](./desktop-tabs) · [Run](https://github.com/BuilderIO/agent-native/actions/runs/46326403067)
