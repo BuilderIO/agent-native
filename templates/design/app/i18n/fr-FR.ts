@@ -1311,6 +1311,7 @@ export default {
     signInToRequestAccessTitle: "Connectez-vous pour demander l’accès",
     signInToRequestAccessDescription:
       "Connectez-vous ou créez un compte pour demander l’accès au propriétaire.",
+    designLoadFailed: "Impossible de charger cette création.",
     accessCheckFailed: "Impossible de vérifier l’accès à cette création.",
     retryAccessCheck: "Réessayer",
     saveAsTemplate: "Enregistrer comme modèle…",

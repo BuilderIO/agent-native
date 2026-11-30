@@ -705,6 +705,9 @@ export function renderDesignEditorView({
           !designAccessStatus ||
           designAccessStatus.hasAccess
         }
+        readFailed={
+          !designAccessStatusError && Boolean(designAccessStatus?.hasAccess)
+        }
         accessRequestPending={requestDesignAccessMutation.isPending}
         accessRequestSent={designAccessRequestSent}
         signInHref={buildSignInHrefForComment()}
