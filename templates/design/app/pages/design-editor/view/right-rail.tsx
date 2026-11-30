@@ -28,7 +28,7 @@ export function renderRightRail({
   minimalUiToggle,
   minimalPageSwitcher,
   rightSidebarActions,
-  interactFloatingBar,
+  urlScreenBar,
   rightSidebarVisible,
   floatingHeadAllowed,
   leftDrawerCoversCanvas,
@@ -43,7 +43,7 @@ export function renderRightRail({
   minimalUiToggle: ReactElement | null;
   minimalPageSwitcher: ReactElement | null;
   rightSidebarActions: ReactElement;
-  interactFloatingBar: ReactElement | null;
+  urlScreenBar: ReactElement | null;
   rightSidebarVisible: boolean;
   floatingHeadAllowed: boolean;
   leftDrawerCoversCanvas: boolean;
@@ -73,7 +73,7 @@ export function renderRightRail({
     !uiHidden &&
     !leftDrawerCoversCanvas;
   const floatingBarVisible =
-    interactFloatingBar !== null && !minimalUi && !leftDrawerCoversCanvas;
+    urlScreenBar !== null && !minimalUi && !leftDrawerCoversCanvas;
 
   return (
     <>
@@ -128,10 +128,10 @@ export function renderRightRail({
         >
           {floatingBarVisible ? (
             <div
-              data-design-interact-floating
+              data-design-url-screen-slot
               className="pointer-events-none flex min-w-0 flex-1 justify-center"
             >
-              {interactFloatingBar}
+              {urlScreenBar}
             </div>
           ) : (
             <div aria-hidden="true" className="flex-1" />
@@ -152,10 +152,10 @@ export function renderRightRail({
           data-design-minimal-ui
           className="pointer-events-none absolute inset-x-0 top-0 z-[90]"
         >
-          <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,auto)] items-start gap-3 px-3 pt-3 md:grid-cols-[minmax(0,auto)_minmax(0,1fr)_minmax(0,auto)]">
+          <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,auto)] items-start gap-3 px-3 pt-3">
             <div
               data-design-minimal-bar="left"
-              className="pointer-events-auto flex min-h-10 min-w-0 max-w-full items-center overflow-hidden rounded-lg border border-border bg-[var(--design-editor-panel-bg)] px-1 py-1 shadow-xl"
+              className="pointer-events-auto flex min-h-10 min-w-0 max-w-full items-center md:justify-self-start overflow-hidden rounded-lg border border-border bg-[var(--design-editor-panel-bg)] px-1 py-1 shadow-xl"
             >
               <AgentNativeMenuMark className="mx-1 size-5 shrink-0 text-foreground dark:text-white" />
               <div className="flex min-w-0 flex-1 flex-col items-start px-1">
@@ -163,12 +163,6 @@ export function renderRightRail({
                 {minimalPageSwitcher}
               </div>
               {minimalUiToggle}
-            </div>
-            <div
-              data-design-minimal-bar="interact"
-              className="pointer-events-none order-last col-span-2 flex min-w-0 justify-center md:order-none md:col-span-1"
-            >
-              {interactFloatingBar}
             </div>
             {!rightSidebarVisible || uiHidden ? (
               <div

@@ -27,7 +27,7 @@ function railArgs(overrides: {
   widgetEmbed: boolean;
   rightSidebarVisible: boolean;
   minimalUi?: boolean;
-  interactFloatingBar?: ReactElement | null;
+  urlScreenBar?: ReactElement | null;
   commentsPanelOpen?: boolean;
   leftDrawerCoversCanvas?: boolean;
   leftInset?: number;
@@ -56,7 +56,7 @@ function railArgs(overrides: {
     minimalUiToggle: <button data-slot="minimal-toggle" />,
     minimalPageSwitcher: overrides.minimalPageSwitcher ?? null,
     rightSidebarActions: <div data-slot="actions">Share</div>,
-    interactFloatingBar: overrides.interactFloatingBar ?? null,
+    urlScreenBar: overrides.urlScreenBar ?? null,
     rightSidebarVisible: overrides.rightSidebarVisible,
     floatingHeadAllowed: true,
     leftDrawerCoversCanvas: overrides.leftDrawerCoversCanvas ?? false,
@@ -159,29 +159,9 @@ describe.each([
   });
 });
 
-describe("Interact floating bar in the right rail", () => {
-  const interactBar = <div data-slot="interact-bar" />;
-
-  it("sits in the minimal-UI bar's centre", async () => {
-    const { host, unmount } = await mount(
-      <>
-        {renderRightRail(
-          railArgs({
-            widgetEmbed: false,
-            rightSidebarVisible: false,
-            interactFloatingBar: interactBar,
-          }),
-        )}
-      </>,
-    );
-    expect(
-      host.querySelector(
-        '[data-design-minimal-bar="interact"] [data-slot="interact-bar"]',
-      ),
-    ).not.toBeNull();
-    expect(host.querySelector("[data-design-interact-floating]")).toBeNull();
-    await unmount();
-  });
+// oracle-change: Interact's controls moved into the bottom toolbar, so the top slot only carries a URL screen's bar, which Design shows outside minimal UI alone; minimal UI has no centre slot any more
+describe("URL screen bar in the right rail", () => {
+  const urlBar = <div data-slot="url-bar" />;
 
   it("floats over the canvas where the docked editor has no top bar", async () => {
     const { host, unmount } = await mount(
@@ -191,17 +171,31 @@ describe("Interact floating bar in the right rail", () => {
             widgetEmbed: false,
             rightSidebarVisible: false,
             minimalUi: false,
-            interactFloatingBar: interactBar,
+            urlScreenBar: urlBar,
           }),
         )}
       </>,
     );
     expect(
-      host.querySelector(
-        '[data-design-interact-floating] [data-slot="interact-bar"]',
-      ),
+      host.querySelector('[data-design-url-screen-slot] [data-slot="url-bar"]'),
     ).not.toBeNull();
     expect(host.querySelector("[data-design-minimal-ui]")).toBeNull();
+    await unmount();
+  });
+
+  it("gives minimal UI no centre slot, only the left and right bars", async () => {
+    const { host, unmount } = await mount(
+      <>
+        {renderRightRail(
+          railArgs({ widgetEmbed: false, rightSidebarVisible: false }),
+        )}
+      </>,
+    );
+    expect(
+      Array.from(
+        host.querySelectorAll<HTMLElement>("[data-design-minimal-bar]"),
+      ).map((bar) => bar.dataset.designMinimalBar),
+    ).toEqual(["left", "right"]);
     await unmount();
   });
 });
@@ -281,13 +275,13 @@ describe("right column", () => {
             rightSidebarVisible: false,
             minimalUi: false,
             leftDrawerCoversCanvas: true,
-            interactFloatingBar: <div data-slot="interact-bar" />,
+            urlScreenBar: <div data-slot="url-bar" />,
           }),
         )}
       </>,
     );
     expect(host.querySelector("[data-design-floating-right-head]")).toBeNull();
-    expect(host.querySelector('[data-slot="interact-bar"]')).toBeNull();
+    expect(host.querySelector('[data-slot="url-bar"]')).toBeNull();
     await unmount();
   });
 
@@ -300,7 +294,7 @@ describe("right column", () => {
             rightSidebarVisible: false,
             minimalUi: false,
             leftInset: 320,
-            interactFloatingBar: <div data-slot="interact-bar" />,
+            urlScreenBar: <div data-slot="url-bar" />,
           }),
         )}
       </>,
@@ -310,7 +304,7 @@ describe("right column", () => {
     );
     expect(row.style.left).toBe("320px");
     expect(row.style.right).toBe("0px");
-    const bar = must(row.querySelector("[data-design-interact-floating]"));
+    const bar = must(row.querySelector("[data-design-url-screen-slot]"));
     const head = must(row.querySelector("[data-design-floating-right-head]"));
     expect(
       Boolean(
@@ -328,7 +322,7 @@ describe("right column", () => {
             widgetEmbed: false,
             rightSidebarVisible: true,
             minimalUi: false,
-            interactFloatingBar: <div data-slot="interact-bar" />,
+            urlScreenBar: <div data-slot="url-bar" />,
           }),
         )}
       </>,

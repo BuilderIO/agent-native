@@ -69,14 +69,7 @@ test("editor renders the toolbar and the design iframe content", async ({
   await openFixture(app);
   const page = app.page;
   const toolbar = page.locator("[data-design-bottom-toolbar]");
-  for (const tool of [
-    "Move",
-    "Frame",
-    "Rectangle",
-    "Text",
-    "Pen",
-    "Comment",
-  ]) {
+  for (const tool of ["Move", "Frame", "Rectangle", "Text", "Pen", "Comment"]) {
     await expect(
       toolbar.getByRole("button", { name: tool, exact: true }),
     ).toBeVisible();
@@ -343,8 +336,9 @@ test("column heads are 48px and keep Share in the right head and zoom in the bot
   );
   await page.reload();
   await expect(rightHead).toBeVisible();
+  // oracle-change: the inspector's minimum width dropped from 280 to 240 (ENG-14611), so a stored 240 is kept instead of clamped up.
   expect(must(await rightHead.boundingBox(), "right head").width).toBeCloseTo(
-    280,
+    240,
     0,
   );
   await expect(page.locator("[data-design-comments-toggle]")).toBeVisible();

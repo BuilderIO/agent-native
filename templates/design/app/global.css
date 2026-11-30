@@ -112,7 +112,6 @@
   --review-avatar-foreground: 0 0% 100%;
   --review-composer-focus: var(--design-editor-accent-color);
   --review-pin-ring: 205 100% 42%;
-  --design-editor-dock-bg: hsl(0 0% 24%);
   --design-editor-accent-color: hsl(205 100% 53%);
   --design-editor-accent-hover-color: hsl(205 81% 42%);
   --design-editor-selection-color: color-mix(

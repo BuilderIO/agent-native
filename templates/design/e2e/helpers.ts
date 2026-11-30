@@ -776,9 +776,7 @@ export async function enterInteractView(
     "true",
   );
   await expect(
-    page.locator(
-      "[data-design-interact-floating-bar] [data-design-interact-route]",
-    ),
+    page.locator("[data-design-bottom-toolbar] [data-design-interact-route]"),
   ).toBeVisible();
   // Interact loads the page afresh with only its own bridges, so the preview
   // is a new iframe; the screen still has exactly one.

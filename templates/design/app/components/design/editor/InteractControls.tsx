@@ -8,32 +8,30 @@ import {
   IconArrowLeft,
   IconArrowRight,
   IconChevronDown,
-  IconContrast,
   IconDeviceLaptop,
   IconDeviceMobile,
   IconDeviceTablet,
-  IconMoon,
   IconRefresh,
-  IconSun,
-  IconX,
-  type Icon,
 } from "@tabler/icons-react";
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 
+import { ShortcutTooltipContent } from "@/components/design/editor/shortcut-tooltip";
+import { DesignToolbarButton } from "@/components/design/editor/toolbar-controls";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
+  SelectLabel,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import {
   Tooltip,
   TooltipContent,
@@ -51,14 +49,13 @@ import {
   type InteractDeviceCategory,
 } from "@/pages/design-editor/responsive-interact";
 
-import {
-  TOP_BAR_SELECT_TRIGGER_CLASS,
-  TopBarIconAction,
-  TopBarScreenLabel,
-  TopBarStatusDot,
-} from "./top-bar-controls";
+import { TopBarScreenLabel } from "./top-bar-controls";
 
 const MENU_CONTENT_Z = "z-[100030]";
+
+const SEGMENTED_GROUP_CLASS = "justify-start gap-0.5 rounded-md bg-muted p-0.5";
+const SEGMENTED_ITEM_CLASS =
+  "h-6 min-w-0 cursor-pointer px-2 text-xs font-normal text-muted-foreground hover:bg-transparent hover:text-foreground data-[state=on]:bg-[var(--design-editor-panel-bg)] data-[state=on]:text-foreground data-[state=on]:shadow-sm";
 
 function DeviceCategoryIcon({
   category,
@@ -79,113 +76,91 @@ function DeviceCategoryIcon({
   }
 }
 
-/**
- * Device presets for the previewed screen. A screen whose size matches no
- * preset shows read-only as "Custom · W×H": the size can only change in Design.
- */
-export function InteractDevicePicker({
-  deviceName,
-  width,
-  height,
-  onChange,
-}: {
-  deviceName: string;
-  width: number;
-  height: number;
-  onChange: (name: string) => void;
-}) {
-  const t = useT();
-  const preset = findInteractDevicePreset(deviceName);
-  const isCustom = !preset || preset.category === "custom";
-  const customLabel = t("designEditor.responsiveInteract.deviceCustom", {
-    width,
-    height,
-  });
-  const label = isCustom ? customLabel : deviceName;
-  return (
-    <Select
-      value={isCustom ? INTERACT_CUSTOM_DEVICE_NAME : deviceName}
-      onValueChange={onChange}
-    >
-      <SelectTrigger
-        size="sm"
-        data-design-interact-device
-        aria-label={t("designEditor.responsiveInteract.device")}
-        className={TOP_BAR_SELECT_TRIGGER_CLASS}
-      >
-        <SelectValue>
-          <span className="flex min-w-0 items-center gap-1.5">
-            <DeviceCategoryIcon
-              category={preset?.category ?? "custom"}
-              className="size-4 shrink-0 text-muted-foreground xl:hidden"
-            />
-            <span className="hidden truncate xl:inline">{label}</span>
-          </span>
-        </SelectValue>
-      </SelectTrigger>
-      <SelectContent className={MENU_CONTENT_Z}>
-        {isCustom ? (
-          <SelectItem
-            value={INTERACT_CUSTOM_DEVICE_NAME}
-            disabled
-            className="!text-xs"
-          >
-            <span className="flex w-full items-center gap-2">
-              <DeviceCategoryIcon
-                category="custom"
-                className="size-3.5 shrink-0 text-muted-foreground"
-              />
-              <span className="flex-1 truncate">{customLabel}</span>
-            </span>
-          </SelectItem>
-        ) : null}
-        {SELECTABLE_INTERACT_DEVICE_PRESETS.map((option) => (
-          <SelectItem
-            key={option.name}
-            value={option.name}
-            className="!text-xs"
-          >
-            <span className="flex w-full items-center gap-2">
-              <DeviceCategoryIcon
-                category={option.category}
-                className="size-3.5 shrink-0 text-muted-foreground"
-              />
-              <span className="flex-1 truncate">{option.name}</span>
-              <span className="shrink-0 tabular-nums text-muted-foreground/60">
-                {option.width}×{option.height}
-              </span>
-            </span>
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
-  );
-}
+const DEVICE_CATEGORIES: ReadonlyArray<{
+  category: Exclude<InteractDeviceCategory, "custom">;
+  labelKey: string;
+}> = [
+  {
+    category: "desktop",
+    labelKey: "designEditor.responsiveInteract.deviceDesktop",
+  },
+  {
+    category: "tablet",
+    labelKey: "designEditor.responsiveInteract.deviceTablet",
+  },
+  {
+    category: "phone",
+    labelKey: "designEditor.responsiveInteract.devicePhone",
+  },
+];
 
 const THEME_OPTIONS: ReadonlyArray<{
   mode: InteractThemeMode;
   labelKey: string;
   /** Hover text for an option whose name alone does not say what it does. */
   hintKey?: string;
-  Icon: Icon;
 }> = [
-  {
-    mode: "light",
-    labelKey: "designEditor.responsiveInteract.themeLight",
-    Icon: IconSun,
-  },
-  {
-    mode: "dark",
-    labelKey: "designEditor.responsiveInteract.themeDark",
-    Icon: IconMoon,
-  },
+  { mode: "light", labelKey: "designEditor.responsiveInteract.themeLight" },
+  { mode: "dark", labelKey: "designEditor.responsiveInteract.themeDark" },
   {
     mode: "system",
     labelKey: "designEditor.responsiveInteract.themeSystem",
     hintKey: "designEditor.responsiveInteract.themeSystemHint",
-    Icon: IconContrast,
   },
 ];
+
+export interface InteractThemeControl {
+  mode: InteractThemeMode;
+  darkAvailable: boolean;
+  onChange: (mode: InteractThemeMode) => void;
+}
+
+function PanelRow({
+  label,
+  labelId,
+  children,
+}: {
+  label: string;
+  labelId: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="grid grid-cols-[3.5rem_minmax(0,1fr)] items-center gap-2">
+      <span id={labelId} className="text-xs text-muted-foreground">
+        {label}
+      </span>
+      <div className="flex min-w-0 items-center gap-1.5">{children}</div>
+    </div>
+  );
+}
+
+function SizeField({
+  prefix,
+  label,
+  value,
+}: {
+  prefix: string;
+  label: string;
+  value: number;
+}) {
+  const t = useT();
+  return (
+    <span className="flex h-6 min-w-0 flex-1 items-center gap-1 rounded-md bg-muted px-2 text-xs">
+      <span aria-hidden="true" className="text-muted-foreground">
+        {prefix}
+      </span>
+      <output
+        aria-label={label}
+        className="min-w-0 flex-1 truncate tabular-nums text-foreground"
+      >
+        {value}
+      </output>
+      <span aria-hidden="true" className="text-muted-foreground">
+        {t("designEditor.responsiveInteract.pixels")}
+      </span>
+    </span>
+  );
+}
 
 /**
  * Light / Dark / System for the preview; System shows the design as authored.
@@ -194,76 +169,221 @@ const THEME_OPTIONS: ReadonlyArray<{
  * them. A screen that cannot take a theme gets no picker at all: the caller
  * leaves it out rather than rendering a disabled one.
  */
-export function InteractThemePicker({
-  mode,
-  darkAvailable,
-  onChange,
+function InteractThemeRow({ theme }: { theme: InteractThemeControl }) {
+  const t = useT();
+  const labelId = useId();
+  return (
+    <PanelRow
+      label={t("designEditor.responsiveInteract.themeLabel")}
+      labelId={labelId}
+    >
+      <ToggleGroup
+        type="single"
+        data-design-interact-theme
+        aria-labelledby={labelId}
+        value={theme.mode}
+        onValueChange={(next) => {
+          if (isInteractThemeMode(next)) theme.onChange(next);
+        }}
+        className={SEGMENTED_GROUP_CLASS}
+      >
+        {THEME_OPTIONS.map((option) => {
+          const unavailable = option.mode === "dark" && !theme.darkAvailable;
+          const hintKey = unavailable
+            ? "designEditor.responsiveInteract.themeNoDarkStyles"
+            : option.hintKey;
+          const item = (
+            <ToggleGroupItem
+              key={option.mode}
+              value={option.mode}
+              data-design-theme-unavailable={unavailable || undefined}
+              className={cn(SEGMENTED_ITEM_CLASS, unavailable && "opacity-60")}
+            >
+              {t(option.labelKey)}
+            </ToggleGroupItem>
+          );
+          if (!hintKey) return item;
+          return (
+            <Tooltip key={option.mode}>
+              <TooltipTrigger asChild>
+                <span className="flex">{item}</span>
+              </TooltipTrigger>
+              <TooltipContent side="top" className="max-w-60">
+                {t(hintKey)}
+              </TooltipContent>
+            </Tooltip>
+          );
+        })}
+      </ToggleGroup>
+    </PanelRow>
+  );
+}
+
+export function InteractDevicePanel({
+  deviceName,
+  width,
+  height,
+  onDeviceChange,
+  theme,
 }: {
-  mode: InteractThemeMode;
-  darkAvailable: boolean;
-  onChange: (mode: InteractThemeMode) => void;
+  deviceName: string;
+  width: number;
+  height: number;
+  onDeviceChange: (name: string) => void;
+  theme: InteractThemeControl | null;
 }) {
   const t = useT();
-  const current =
-    THEME_OPTIONS.find((option) => option.mode === mode) ?? THEME_OPTIONS[0]!;
+  const deviceLabelId = useId();
+  const sizeLabelId = useId();
+  const preset = findInteractDevicePreset(deviceName);
+  const category = preset?.category ?? "custom";
+  const isCustom = category === "custom";
+  const customLabel = t("designEditor.responsiveInteract.deviceCustom", {
+    width,
+    height,
+  });
+  const sizeLabel = t("designEditor.responsiveInteract.deviceSize", {
+    width,
+    height,
+  });
+  const summary = t("designEditor.responsiveInteract.deviceSummary", {
+    device: isCustom ? INTERACT_CUSTOM_DEVICE_NAME : deviceName,
+    size: sizeLabel,
+  });
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <button
-          type="button"
-          data-design-interact-theme
-          aria-label={t("designEditor.responsiveInteract.theme")}
-          className={cn(
-            "flex cursor-pointer items-center rounded-md border border-border bg-background text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-            TOP_BAR_SELECT_TRIGGER_CLASS,
-          )}
-        >
-          <current.Icon className="size-4 shrink-0" />
-          <span className="hidden truncate lg:inline">
-            {t(current.labelKey)}
-          </span>
-          <IconChevronDown className="size-4 shrink-0 opacity-50" />
-        </button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent
-        align="start"
-        className={cn("min-w-32", MENU_CONTENT_Z)}
+    <Popover>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <PopoverTrigger asChild>
+            <button
+              type="button"
+              data-design-interact-device
+              aria-label={t("designEditor.responsiveInteract.deviceScreen")}
+              className="flex h-8 shrink-0 cursor-pointer items-center gap-0.5 rounded-lg px-1.5 text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-expanded:bg-accent"
+            >
+              <span className="flex flex-col items-center leading-none">
+                <DeviceCategoryIcon category={category} className="size-3.5" />
+                <span className="mt-0.5 text-[10px] tabular-nums text-muted-foreground">
+                  {sizeLabel}
+                </span>
+              </span>
+              <IconChevronDown className="size-3 text-muted-foreground" />
+            </button>
+          </PopoverTrigger>
+        </TooltipTrigger>
+        <ShortcutTooltipContent
+          side="top"
+          label={t("designEditor.responsiveInteract.deviceScreen")}
+          description={summary}
+        />
+      </Tooltip>
+      <PopoverContent
+        side="top"
+        align="center"
+        sideOffset={12}
+        data-design-interact-device-panel
+        className={cn("flex w-64 flex-col gap-2 p-3", MENU_CONTENT_Z)}
       >
-        <DropdownMenuRadioGroup
-          value={mode}
-          onValueChange={(next) => {
-            if (isInteractThemeMode(next)) onChange(next);
-          }}
+        <PanelRow
+          label={t("designEditor.responsiveInteract.device")}
+          labelId={deviceLabelId}
         >
-          {THEME_OPTIONS.map((option) => {
-            const { mode: optionMode, labelKey, Icon: Glyph } = option;
-            const unavailable = optionMode === "dark" && !darkAvailable;
-            const hintKey = unavailable
-              ? "designEditor.responsiveInteract.themeNoDarkStyles"
-              : option.hintKey;
-            const item = (
-              <DropdownMenuRadioItem
-                key={optionMode}
-                value={optionMode}
-                indicator="check"
-                data-design-theme-unavailable={unavailable || undefined}
-                className={cn(unavailable && "opacity-60")}
+          <ToggleGroup
+            type="single"
+            data-design-interact-device-kind
+            aria-labelledby={deviceLabelId}
+            value={isCustom ? "" : category}
+            onValueChange={(next) => {
+              if (next === "" || next === category) return;
+              const first = SELECTABLE_INTERACT_DEVICE_PRESETS.find(
+                (option) => option.category === next,
+              );
+              if (first) onDeviceChange(first.name);
+            }}
+            className={SEGMENTED_GROUP_CLASS}
+          >
+            {DEVICE_CATEGORIES.map((option) => (
+              <ToggleGroupItem
+                key={option.category}
+                value={option.category}
+                aria-label={t(option.labelKey)}
+                className={SEGMENTED_ITEM_CLASS}
               >
-                <Glyph className="size-4 shrink-0 text-muted-foreground" />
-                {t(labelKey)}
-              </DropdownMenuRadioItem>
-            );
-            if (!hintKey) return item;
-            return (
-              <Tooltip key={optionMode}>
-                <TooltipTrigger asChild>{item}</TooltipTrigger>
-                <TooltipContent side="right">{t(hintKey)}</TooltipContent>
-              </Tooltip>
-            );
-          })}
-        </DropdownMenuRadioGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
+                <DeviceCategoryIcon
+                  category={option.category}
+                  className="size-3.5"
+                />
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
+        </PanelRow>
+        <PanelRow
+          label={t("designEditor.responsiveInteract.size")}
+          labelId={sizeLabelId}
+        >
+          <SizeField
+            prefix={t("designEditor.responsiveInteract.widthShort")}
+            label={t("designEditor.responsiveInteract.width")}
+            value={width}
+          />
+          <SizeField
+            prefix={t("designEditor.responsiveInteract.heightShort")}
+            label={t("designEditor.responsiveInteract.height")}
+            value={height}
+          />
+        </PanelRow>
+        <div className="ps-[calc(3.5rem+0.5rem)]">
+          <Select
+            value={isCustom ? INTERACT_CUSTOM_DEVICE_NAME : deviceName}
+            onValueChange={onDeviceChange}
+          >
+            <SelectTrigger
+              size="sm"
+              data-design-interact-device-preset
+              aria-label={t("designEditor.responsiveInteract.devicePreset")}
+              className="w-full border-border shadow-none"
+            >
+              <SelectValue>
+                <span className="truncate">
+                  {isCustom ? customLabel : deviceName}
+                </span>
+              </SelectValue>
+            </SelectTrigger>
+            <SelectContent className={MENU_CONTENT_Z}>
+              {isCustom ? (
+                <SelectItem value={INTERACT_CUSTOM_DEVICE_NAME} disabled>
+                  <span className="flex w-full items-center gap-2">
+                    <DeviceCategoryIcon
+                      category="custom"
+                      className="size-3.5 shrink-0 text-muted-foreground"
+                    />
+                    <span className="flex-1 truncate">{customLabel}</span>
+                  </span>
+                </SelectItem>
+              ) : null}
+              {SELECTABLE_INTERACT_DEVICE_PRESETS.map((option) => (
+                <SelectItem key={option.name} value={option.name}>
+                  <span className="flex w-full items-center gap-2">
+                    <DeviceCategoryIcon
+                      category={option.category}
+                      className="size-3.5 shrink-0 text-muted-foreground"
+                    />
+                    <span className="flex-1 truncate">{option.name}</span>
+                    <span className="shrink-0 tabular-nums text-muted-foreground/60">
+                      {t("designEditor.responsiveInteract.deviceSize", {
+                        width: option.width,
+                        height: option.height,
+                      })}
+                    </span>
+                  </span>
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+        {theme ? <InteractThemeRow theme={theme} /> : null}
+      </PopoverContent>
+    </Popover>
   );
 }
 
@@ -276,7 +396,6 @@ export interface InteractScreenControlsProps {
   onBack: () => void;
   onForward: () => void;
   onReload: () => void;
-  className?: string;
 }
 
 /**
@@ -295,119 +414,70 @@ export function InteractScreenControls({
   onBack,
   onForward,
   onReload,
-  className,
 }: InteractScreenControlsProps) {
   const t = useT();
   const active = resolveActiveInteractScreen(screens, activeScreenId);
   return (
     <div
       data-design-interact-routes
-      className={cn("flex min-w-0 items-center gap-2", className)}
+      className="flex min-w-0 items-center gap-0.5"
     >
       <div className="hidden shrink-0 items-center gap-0.5 sm:flex">
-        <TopBarIconAction
+        <DesignToolbarButton
           label={t("designEditor.responsiveInteract.back")}
           disabled={!canGoBack}
           onClick={onBack}
-        >
-          <IconArrowLeft className="size-4 rtl:-scale-x-100" />
-        </TopBarIconAction>
-        <TopBarIconAction
+          icon={<IconArrowLeft className="size-4 rtl:-scale-x-100" />}
+        />
+        <DesignToolbarButton
           label={t("designEditor.responsiveInteract.forward")}
           disabled={!canGoForward}
           onClick={onForward}
-        >
-          <IconArrowRight className="size-4 rtl:-scale-x-100" />
-        </TopBarIconAction>
+          icon={<IconArrowRight className="size-4 rtl:-scale-x-100" />}
+        />
+        <DesignToolbarButton
+          label={t("designEditor.responsiveInteract.reload")}
+          onClick={onReload}
+          icon={<IconRefresh className="size-4" />}
+        />
       </div>
       <Select
         value={active?.screenId ?? ""}
         onValueChange={onSelect}
         disabled={!active}
       >
-        <SelectTrigger
-          size="sm"
-          data-design-interact-route
-          aria-label={t("designEditor.responsiveInteract.screen")}
-          className={cn(
-            TOP_BAR_SELECT_TRIGGER_CLASS,
-            "w-66 min-w-24 max-w-full shrink justify-between",
-          )}
-        >
-          <SelectValue>
-            <span className="flex min-w-0 items-center gap-1">
-              <TopBarStatusDot />
-              {active ? <TopBarScreenLabel title={active.title} /> : null}
-            </span>
-          </SelectValue>
-        </SelectTrigger>
-        <SelectContent className={MENU_CONTENT_Z}>
-          {screens.map((screen) => (
-            <SelectItem
-              key={screen.screenId}
-              value={screen.screenId}
-              className="!text-xs"
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <SelectTrigger
+              size="sm"
+              data-design-interact-route
+              aria-label={t("designEditor.responsiveInteract.screen")}
+              // guard:allow-part-geometry the page dropdown sits among 32px toolbar tools
+              className="ms-1 h-8 w-44 min-w-24 max-w-full shrink justify-between gap-1 rounded-lg border-border bg-transparent px-2 text-xs font-normal text-foreground shadow-none"
             >
-              <TopBarScreenLabel title={screen.title} />
-            </SelectItem>
-          ))}
+              <SelectValue>
+                {active ? <TopBarScreenLabel title={active.title} /> : null}
+              </SelectValue>
+            </SelectTrigger>
+          </TooltipTrigger>
+          <ShortcutTooltipContent
+            side="top"
+            label={t("designEditor.responsiveInteract.goToPage")}
+          />
+        </Tooltip>
+        <SelectContent className={MENU_CONTENT_Z}>
+          <SelectGroup>
+            <SelectLabel className="ps-2 text-xs font-normal text-muted-foreground">
+              {t("designEditor.responsiveInteract.goTo")}
+            </SelectLabel>
+            {screens.map((screen) => (
+              <SelectItem key={screen.screenId} value={screen.screenId}>
+                <TopBarScreenLabel title={screen.title} />
+              </SelectItem>
+            ))}
+          </SelectGroup>
         </SelectContent>
       </Select>
-      <div className="hidden shrink-0 items-center sm:flex">
-        <TopBarIconAction
-          label={t("designEditor.responsiveInteract.reload")}
-          onClick={onReload}
-        >
-          <IconRefresh className="size-4" />
-        </TopBarIconAction>
-      </div>
-    </div>
-  );
-}
-
-export interface InteractFloatingBarProps {
-  devicePicker: ReactNode;
-  themePicker: ReactNode;
-  screenControls: ReactNode;
-  onExit: () => void;
-  className?: string;
-}
-
-/**
- * Minimal UI hides the top bar, and with it the mode switch that leaves
- * Interact, so the same controls float with an explicit exit.
- */
-export function InteractFloatingBar({
-  devicePicker,
-  themePicker,
-  screenControls,
-  onExit,
-  className,
-}: InteractFloatingBarProps) {
-  const t = useT();
-  return (
-    <div
-      data-design-interact-floating-bar
-      className={cn(
-        "pointer-events-auto flex h-10 w-full min-w-0 items-center gap-2 overflow-hidden rounded-lg border border-border bg-[var(--design-editor-panel-bg)] px-2 shadow-xl md:grid md:w-max md:max-w-full md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]",
-        className,
-      )}
-    >
-      <div className="flex min-w-0 items-center gap-2">
-        {devicePicker}
-        {themePicker}
-      </div>
-      <div className="flex min-w-0 flex-1 justify-center md:flex-none">
-        {screenControls}
-      </div>
-      <div className="flex shrink-0 justify-end">
-        <TopBarIconAction
-          label={t("designEditor.responsiveInteract.exit")}
-          onClick={onExit}
-        >
-          <IconX className="size-4" />
-        </TopBarIconAction>
-      </div>
     </div>
   );
 }

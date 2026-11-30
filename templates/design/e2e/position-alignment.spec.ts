@@ -223,7 +223,7 @@ async function openEditPanel(page: Page, designId: string) {
 
 async function leaveResponsivePreview(page: Page) {
   const previewControls = page.locator(
-    "[data-design-interact-floating-bar] [data-design-interact-route]",
+    "[data-design-bottom-toolbar] [data-design-interact-route]",
   );
   if ((await previewControls.count()) > 0) {
     await page

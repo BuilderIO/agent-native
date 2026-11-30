@@ -113,7 +113,7 @@ import { renderProjectMenu } from "./view/project-menu";
 import { renderProjectTitleControl } from "./view/project-title-control";
 import { renderPromptPopovers } from "./view/prompt-popovers";
 import { renderPublishWaitlistControl } from "./view/publish-waitlist-control";
-import { renderInteractFloatingBar } from "./view/responsive-interact-toolbar";
+import { renderInteractBrowserControls } from "./view/responsive-interact-toolbar";
 import { renderRightRail } from "./view/right-rail";
 import { renderRightSidebarActions } from "./view/right-sidebar-actions";
 import { renderSignedOutPersistenceActions } from "./view/signed-out-persistence-actions";
@@ -1148,11 +1148,13 @@ export function renderDesignEditorView({
       renderZoomControl("toolbar")
     );
 
-  const interactControlArgs = {
-    editorActiveScreenAndGeometry,
-    editorModes,
-    activeScreenId: activeFile?.id ?? null,
-  };
+  const interactBrowserControls = responsiveInteractActive
+    ? renderInteractBrowserControls({
+        editorActiveScreenAndGeometry,
+        editorModes,
+        activeScreenId: activeFile?.id ?? null,
+      })
+    : null;
   const activeUrlScreen =
     mode === "edit" &&
     !responsiveInteractActive &&
@@ -1170,10 +1172,8 @@ export function renderDesignEditorView({
             : undefined,
         })
       : null;
-  const interactFloatingBar =
-    hostOwnsChrome ? null : responsiveInteractActive ? (
-      renderInteractFloatingBar(interactControlArgs)
-    ) : activeUrlScreen ? (
+  const urlScreenBar =
+    !hostOwnsChrome && activeUrlScreen ? (
       <div
         data-design-url-screen-floating
         className="pointer-events-auto flex h-10 min-w-0 items-center rounded-lg border border-border bg-[var(--design-editor-panel-bg)] px-2 shadow-xl"
@@ -1487,6 +1487,7 @@ export function renderDesignEditorView({
                 onPen={handlePenTool}
                 onCommentPin={handlePinToolToggle}
                 canComment={canCommentDesign}
+                interactControls={interactBrowserControls}
                 onModeChange={handleToolbarModeChange}
                 showModeTabs
                 zoomControl={toolbarZoomControl}
@@ -1579,7 +1580,7 @@ export function renderDesignEditorView({
               })
             : null,
           rightSidebarActions,
-          interactFloatingBar,
+          urlScreenBar,
           rightSidebarVisible,
           floatingHeadAllowed: chromeControlsVisible,
           leftDrawerCoversCanvas,

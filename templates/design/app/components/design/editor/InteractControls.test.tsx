@@ -7,9 +7,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
 import {
-  InteractDevicePicker,
+  InteractDevicePanel,
   InteractScreenControls,
-  InteractThemePicker,
+  type InteractThemeControl,
 } from "./InteractControls";
 
 vi.mock("@agent-native/core/client/i18n", () => ({
@@ -58,18 +58,6 @@ async function click(element: Element | null | undefined) {
   });
 }
 
-async function openMenu(trigger: Element | null) {
-  await act(async () => {
-    trigger?.dispatchEvent(
-      new MouseEvent("pointerdown", {
-        bubbles: true,
-        cancelable: true,
-        button: 0,
-      }),
-    );
-  });
-}
-
 /** Radix Select opens on ArrowDown and picks on Enter; it ignores synthetic clicks. */
 async function openSelect(trigger: Element | null) {
   await act(async () => {
@@ -97,137 +85,169 @@ async function chooseSelectOption(option: HTMLElement | undefined) {
   });
 }
 
-describe("InteractDevicePicker", () => {
-  it("names the device preset", async () => {
+// oracle-change: the device picker and theme picker moved from the floating top bar into the toolbar's device panel; the theme is a segmented row there instead of a dropdown, so these tests open the panel
+function must<T>(value: T | null | undefined): T {
+  if (value == null) throw new Error("expected element is missing");
+  return value;
+}
+
+describe("InteractDevicePanel", () => {
+  const theme = (overrides: Partial<InteractThemeControl> = {}) => ({
+    mode: "light" as const,
+    darkAvailable: true,
+    onChange: vi.fn(),
+    ...overrides,
+  });
+
+  async function openPanel(
+    overrides: Partial<Parameters<typeof InteractDevicePanel>[0]> = {},
+  ) {
+    const onDeviceChange = vi.fn();
     const host = await mount(
-      <InteractDevicePicker
+      <InteractDevicePanel
         deviceName="iPhone 17"
         width={402}
         height={874}
-        onChange={vi.fn()}
+        onDeviceChange={onDeviceChange}
+        theme={theme()}
+        {...overrides}
       />,
     );
     const trigger = host.querySelector("[data-design-interact-device]");
-    expect(trigger?.textContent).toContain("iPhone 17");
+    await click(trigger);
+    const panel = document.querySelector<HTMLElement>(
+      "[data-design-interact-device-panel]",
+    );
+    return { host, trigger, panel, onDeviceChange };
+  }
+
+  const kinds = (panel: HTMLElement | null) =>
+    Array.from(
+      panel?.querySelectorAll<HTMLElement>(
+        "[data-design-interact-device-kind] button",
+      ) ?? [],
+    );
+  const themeItems = (panel: HTMLElement | null) =>
+    Array.from(
+      panel?.querySelectorAll<HTMLElement>(
+        "[data-design-interact-theme] button",
+      ) ?? [],
+    );
+
+  it("reads the screen size on a button named Screen that opens the panel", async () => {
+    const { trigger, panel } = await openPanel();
     expect(trigger?.getAttribute("aria-label")).toBe(
-      "designEditor.responsiveInteract.device",
+      "designEditor.responsiveInteract.deviceScreen",
+    );
+    expect(trigger?.textContent).toContain(
+      "designEditor.responsiveInteract.deviceSize|402x874",
+    );
+    expect(panel).not.toBeNull();
+  });
+
+  it("marks the preset's device kind and picks a kind's first preset", async () => {
+    const { panel, onDeviceChange } = await openPanel();
+    const items = kinds(panel);
+    const tablet = must(items[1]);
+    const phone = must(items[2]);
+    expect(items.map((item) => item.getAttribute("aria-label"))).toEqual([
+      "designEditor.responsiveInteract.deviceDesktop",
+      "designEditor.responsiveInteract.deviceTablet",
+      "designEditor.responsiveInteract.devicePhone",
+    ]);
+    expect(phone.getAttribute("data-state")).toBe("on");
+    await click(phone);
+    expect(onDeviceChange).not.toHaveBeenCalled();
+    await click(tablet);
+    expect(onDeviceChange).toHaveBeenCalledExactlyOnceWith(
+      'iPad Pro 11" Portrait',
     );
   });
 
-  it("shows a screen that matches no preset read-only as Custom with its size", async () => {
-    const host = await mount(
-      <InteractDevicePicker
-        deviceName="Custom"
-        width={1000}
-        height={700}
-        onChange={vi.fn()}
-      />,
-    );
+  it("shows W and H as readings, not inputs", async () => {
+    const { panel } = await openPanel();
+    expect(panel?.querySelector("input")).toBeNull();
     expect(
-      host.querySelector("[data-design-interact-device]")?.textContent,
-    ).toContain("designEditor.responsiveInteract.deviceCustom|1000x700");
+      Array.from(panel?.querySelectorAll("output") ?? []).map((field) => [
+        field.getAttribute("aria-label"),
+        field.textContent,
+      ]),
+    ).toEqual([
+      ["designEditor.responsiveInteract.width", "402"],
+      ["designEditor.responsiveInteract.height", "874"],
+    ]);
   });
-});
 
-describe("InteractThemePicker", () => {
-  const menuItems = () =>
-    Array.from(document.querySelectorAll<HTMLElement>("[role=menuitemradio]"));
+  it("names the preset, and picks another through the preset dropdown", async () => {
+    const { panel, onDeviceChange } = await openPanel();
+    const preset = panel?.querySelector("[data-design-interact-device-preset]");
+    expect(preset?.textContent).toContain("iPhone 17");
+    await openSelect(preset ?? null);
+    const desktop = Array.from(
+      document.querySelectorAll<HTMLElement>("[role=option]"),
+    ).find((option) => option.textContent.includes("MacBook"));
+    await chooseSelectOption(desktop);
+    expect(onDeviceChange).toHaveBeenCalledWith('MacBook Air 13"');
+  });
 
-  it("opens to Light, Dark and System, with the current one checked, and reports a pick", async () => {
+  it("shows a screen that matches no preset as Custom with its size and no kind", async () => {
+    const { panel } = await openPanel({
+      deviceName: "Custom",
+      width: 1000,
+      height: 700,
+    });
+    expect(
+      panel?.querySelector("[data-design-interact-device-preset]")?.textContent,
+    ).toContain("designEditor.responsiveInteract.deviceCustom|1000x700");
+    expect(
+      kinds(panel).filter((item) => item.getAttribute("data-state") === "on"),
+    ).toEqual([]);
+  });
+
+  it("ends with a Theme row of Light, Dark and System, the current one on, and reports a pick", async () => {
     const onChange = vi.fn();
-    const host = await mount(
-      <InteractThemePicker mode="light" darkAvailable onChange={onChange} />,
-    );
-    await openMenu(host.querySelector("[data-design-interact-theme]"));
-    const items = menuItems();
+    const { panel } = await openPanel({ theme: theme({ onChange }) });
+    const items = themeItems(panel);
     expect(items.map((item) => item.textContent)).toEqual([
       "designEditor.responsiveInteract.themeLight",
       "designEditor.responsiveInteract.themeDark",
       "designEditor.responsiveInteract.themeSystem",
     ]);
-    expect(items.map((item) => item.getAttribute("aria-checked"))).toEqual([
-      "true",
-      "false",
-      "false",
+    expect(items.map((item) => item.getAttribute("data-state"))).toEqual([
+      "on",
+      "off",
+      "off",
     ]);
-    await click(items[1]);
-    expect(onChange).toHaveBeenCalledWith("dark");
-  });
-
-  it("reports System", async () => {
-    const onChange = vi.fn();
-    const host = await mount(
-      <InteractThemePicker mode="light" darkAvailable onChange={onChange} />,
-    );
-    await openMenu(host.querySelector("[data-design-interact-theme]"));
-    await click(menuItems()[2]);
-    expect(onChange).toHaveBeenCalledWith("system");
-  });
-
-  it("shows the chosen mode on the trigger", async () => {
-    for (const [mode, label] of [
-      ["dark", "themeDark"],
-      ["system", "themeSystem"],
-    ] as const) {
-      const host = await mount(
-        <InteractThemePicker mode={mode} darkAvailable onChange={vi.fn()} />,
-      );
-      expect(
-        host.querySelector("[data-design-interact-theme]")?.textContent,
-      ).toContain(label);
-    }
-  });
-
-  it("checks System when System is the mode", async () => {
-    const host = await mount(
-      <InteractThemePicker mode="system" darkAvailable onChange={vi.fn()} />,
-    );
-    await openMenu(host.querySelector("[data-design-interact-theme]"));
     expect(
-      menuItems().map((item) => item.getAttribute("aria-checked")),
-    ).toEqual(["false", "false", "true"]);
+      panel?.lastElementChild?.querySelector("[data-design-interact-theme]"),
+    ).not.toBeNull();
+    await click(items[2]);
+    expect(onChange).toHaveBeenCalledWith("system");
+    await click(items[0]);
+    expect(onChange).toHaveBeenCalledTimes(1);
   });
 
   it("marks Dark, and only Dark, as unavailable when the design has no dark styles, but still reports the pick", async () => {
     const onChange = vi.fn();
-    const host = await mount(
-      <InteractThemePicker
-        mode="light"
-        darkAvailable={false}
-        onChange={onChange}
-      />,
-    );
-    await openMenu(host.querySelector("[data-design-interact-theme]"));
-    const [light, dark, system] = menuItems();
-    expect(light?.hasAttribute("data-design-theme-unavailable")).toBe(false);
-    expect(dark?.hasAttribute("data-design-theme-unavailable")).toBe(true);
-    expect(system?.hasAttribute("data-design-theme-unavailable")).toBe(false);
-    expect(dark?.getAttribute("aria-disabled")).toBeNull();
+    const { panel } = await openPanel({
+      theme: theme({ darkAvailable: false, onChange }),
+    });
+    const items = themeItems(panel);
+    const light = must(items[0]);
+    const dark = must(items[1]);
+    const system = must(items[2]);
+    expect(light.hasAttribute("data-design-theme-unavailable")).toBe(false);
+    expect(dark.hasAttribute("data-design-theme-unavailable")).toBe(true);
+    expect(system.hasAttribute("data-design-theme-unavailable")).toBe(false);
+    expect(dark.hasAttribute("disabled")).toBe(false);
     await click(dark);
     expect(onChange).toHaveBeenCalledWith("dark");
   });
 
-  it("does not mark Dark unavailable when the design has dark styles", async () => {
-    const host = await mount(
-      <InteractThemePicker mode="light" darkAvailable onChange={vi.fn()} />,
-    );
-    await openMenu(host.querySelector("[data-design-interact-theme]"));
-    expect(
-      document.querySelector("[data-design-theme-unavailable]"),
-    ).toBeNull();
-  });
-
-  it("is always a live menu: it has no disabled state to explain", async () => {
-    const host = await mount(
-      <InteractThemePicker mode="light" darkAvailable onChange={vi.fn()} />,
-    );
-    const trigger = host.querySelector<HTMLButtonElement>(
-      "[data-design-interact-theme]",
-    );
-    expect(trigger?.disabled).toBe(false);
-    expect(
-      host.querySelector("[data-design-interact-theme-unavailable]"),
-    ).toBeNull();
+  it("has no Theme row when the screen cannot take a theme", async () => {
+    const { panel } = await openPanel({ theme: null });
+    expect(panel).not.toBeNull();
+    expect(panel?.querySelector("[data-design-interact-theme]")).toBeNull();
   });
 });
 
@@ -302,7 +322,7 @@ describe("InteractScreenControls", () => {
     expect(trigger(host)?.textContent).toBe("Home");
   });
 
-  it("shows nothing but the dot for a design with no screens", async () => {
+  it("shows nothing for a design with no screens", async () => {
     const { host } = await renderControls({
       screens: [],
       activeScreenId: null,
@@ -355,14 +375,13 @@ describe("InteractScreenControls", () => {
     ]);
   });
 
-  it("marks the screen with a solid colored dot, not a dashed circle", async () => {
+  it("heads the page menu with Go to", async () => {
     const { host } = await renderControls();
-    const trigger = host.querySelector("[data-design-interact-route]");
-    const dot = trigger?.querySelector("[data-design-status-dot]");
-    expect(dot).not.toBeNull();
-    expect(dot?.className).toContain("rounded-full");
-    expect(dot?.className).toContain("bg-emerald-500");
-    expect(trigger?.querySelector(".tabler-icon-circle-dashed")).toBeNull();
+    await openSelect(trigger(host));
+    expect(
+      document.querySelector("[role=listbox] [role=group]")?.firstElementChild
+        ?.textContent,
+    ).toBe("designEditor.responsiveInteract.goTo");
   });
 
   it("calls back, forward and reload", async () => {

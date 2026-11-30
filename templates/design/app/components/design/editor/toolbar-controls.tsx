@@ -6,6 +6,7 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuShortcut,
   DropdownMenuTrigger,
@@ -52,6 +53,113 @@ export function DesignPenToolIcon({ className }: { className?: string }) {
   );
 }
 
+const TOOL_BUTTON_CLASS =
+  "flex size-8 cursor-pointer items-center justify-center rounded-lg text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+const TOOL_BUTTON_IDLE_CLASS =
+  "hover:bg-accent hover:text-accent-foreground aria-expanded:bg-accent";
+
+export function DesignToolbarButton({
+  label,
+  description,
+  disabled,
+  icon,
+  onClick,
+}: {
+  label: string;
+  description?: string | undefined;
+  disabled?: boolean;
+  icon: ReactNode;
+  onClick: () => void;
+}) {
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <button
+          type="button"
+          disabled={disabled}
+          aria-label={label}
+          onClick={onClick}
+          className={cn(
+            TOOL_BUTTON_CLASS,
+            TOOL_BUTTON_IDLE_CLASS,
+            "disabled:pointer-events-none disabled:opacity-35",
+          )}
+        >
+          {icon}
+        </button>
+      </TooltipTrigger>
+      <ShortcutTooltipContent
+        side="top"
+        label={label}
+        description={description}
+      />
+    </Tooltip>
+  );
+}
+
+export function DesignToolbarMenuTool({
+  groupId,
+  label,
+  description,
+  icon,
+  heading,
+  options,
+}: {
+  groupId: string;
+  label: string;
+  description?: string | undefined;
+  icon: ReactNode;
+  heading: string;
+  options: DesignToolbarOption[];
+}) {
+  return (
+    <div data-design-toolbar-group={groupId} className="flex h-8 items-center">
+      <DropdownMenu>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <DropdownMenuTrigger asChild>
+              <button
+                type="button"
+                aria-label={label}
+                className={cn(TOOL_BUTTON_CLASS, TOOL_BUTTON_IDLE_CLASS)}
+              >
+                {icon}
+              </button>
+            </DropdownMenuTrigger>
+          </TooltipTrigger>
+          <ShortcutTooltipContent
+            side="top"
+            label={label}
+            description={description}
+          />
+        </Tooltip>
+        <DropdownMenuContent
+          side="top"
+          align="center"
+          sideOffset={12}
+          className="min-w-[151px] border-border bg-popover text-popover-foreground shadow-md"
+        >
+          <DropdownMenuLabel className="text-xs font-normal text-muted-foreground">
+            {heading}
+          </DropdownMenuLabel>
+          {options.map((option) => (
+            <DropdownMenuItem
+              key={option.key}
+              data-option={option.key}
+              onSelect={option.onSelect}
+            >
+              <span className="flex w-5 shrink-0 items-center justify-center p-0.5">
+                {option.icon}
+              </span>
+              <span className="min-w-0 flex-1 truncate">{option.label}</span>
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+}
+
 /**
  * One toolbar group as a split button: the 32px tool, a 1px seam and a 16px
  * chevron that opens the group's menu. A group with a single item has no
@@ -91,12 +199,10 @@ export function DesignToolbarTool({
           <button
             type="button"
             className={cn(
-              // guard:allow-raw-color - fixed dark editor chrome, intentionally theme-independent
-              "flex size-8 cursor-pointer items-center justify-center rounded-lg text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              TOOL_BUTTON_CLASS,
               active
                 ? "bg-[var(--design-editor-accent-color)] text-[var(--design-editor-accent-contrast-color)] hover:bg-[var(--design-editor-accent-hover-color)]"
-                : // guard:allow-raw-color - fixed dark editor chrome, intentionally theme-independent
-                  "hover:bg-white/10",
+                : TOOL_BUTTON_IDLE_CLASS,
             )}
             onClick={onPrimary}
             aria-label={label}
@@ -118,10 +224,7 @@ export function DesignToolbarTool({
           <DropdownMenuTrigger asChild>
             <button
               type="button"
-              className={cn(
-                // guard:allow-raw-color - fixed dark editor chrome, intentionally theme-independent
-                "flex h-8 w-4 cursor-pointer items-center justify-center rounded-md text-white/65 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-white/15 data-[state=open]:text-white",
-              )}
+              className="flex h-8 w-4 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-accent data-[state=open]:text-foreground"
               aria-label={optionsLabel}
             >
               <IconChevronDown className="size-3" />
@@ -193,11 +296,9 @@ export function DesignModeTab({
           aria-pressed={active}
           onClick={onClick}
           className={cn(
-            // guard:allow-raw-color - fixed dark editor chrome, intentionally theme-independent
-            "flex size-8 cursor-pointer items-center justify-center rounded-md text-neutral-300 transition-colors hover:bg-white/10 hover:text-white disabled:pointer-events-none disabled:opacity-40",
+            "flex size-8 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground disabled:pointer-events-none disabled:opacity-40",
             active &&
-              // guard:allow-raw-color - fixed dark editor chrome, intentionally theme-independent
-              "bg-neutral-950/70 text-[#38bdf8] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08),0_8px_18px_-12px_rgba(0,0,0,0.95)] hover:bg-neutral-950/70 hover:text-[#38bdf8]",
+              "bg-[var(--design-editor-panel-bg)] text-[var(--design-editor-accent-color)] shadow-sm hover:text-[var(--design-editor-accent-color)]",
           )}
         >
           {icon}

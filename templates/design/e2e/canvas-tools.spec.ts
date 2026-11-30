@@ -1209,9 +1209,7 @@ test("top bar modes toggle the editor mode buttons", async ({ page }) => {
 
   await modeButton(page, "interact").click();
   await expect(
-    page.locator(
-      "[data-design-interact-floating-bar] [data-design-interact-route]",
-    ),
+    page.locator("[data-design-bottom-toolbar] [data-design-interact-route]"),
   ).toBeVisible();
   // oracle-change: Interact keeps the bottom toolbar for its mode switch and zoom; only the tool groups leave, and return with Design.
   const toolbarGroups = () =>

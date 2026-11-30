@@ -940,7 +940,9 @@ test("active Screen upload conflict preserves SQL and live-collaboration source"
     await expect(
       modeSwitch.locator('button[aria-label="Design"]'),
     ).toHaveAttribute("aria-pressed", "false");
-    await expect(modeSwitch.locator('button[aria-label="Design"]')).toBeEnabled();
+    await expect(
+      modeSwitch.locator('button[aria-label="Design"]'),
+    ).toBeEnabled();
     await expect(
       page.locator(`[data-screen-shell][data-frame-id="${screenBId}"]`),
     ).toHaveAttribute("data-screen-interact-mode", "false");

@@ -1343,7 +1343,6 @@ export function useEditorModes({
     responsiveInteractActive,
     suppressOverviewPopForExplicitZoomRef,
     handleModeChange,
-    handleExitResponsiveInteract,
     handleOverviewFrameAction,
     handleViewModeToggle,
     handleSidebarScreenSelect,

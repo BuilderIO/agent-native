@@ -1,10 +1,8 @@
 import type { ReactElement } from "react";
 
 import {
-  InteractDevicePicker,
-  InteractFloatingBar,
+  InteractDevicePanel,
   InteractScreenControls,
-  InteractThemePicker,
 } from "@/components/design/editor/InteractControls";
 
 import type { EditorActiveScreenAndGeometry } from "../domains/use-editor-active-screen-and-geometry";
@@ -16,11 +14,11 @@ interface InteractControlsArgs {
   activeScreenId: string | null;
 }
 
-function renderInteractPieces({
+export function renderInteractBrowserControls({
   editorActiveScreenAndGeometry,
   editorModes,
   activeScreenId,
-}: InteractControlsArgs) {
+}: InteractControlsArgs): ReactElement {
   const { interactDeviceName, interactDeviceSize, handleInteractDeviceChange } =
     editorActiveScreenAndGeometry;
   const {
@@ -34,25 +32,8 @@ function renderInteractPieces({
     interactPreviewTheme,
     handleInteractThemeChange,
   } = editorModes;
-  return {
-    devicePicker: (
-      <InteractDevicePicker
-        deviceName={interactDeviceName}
-        width={interactDeviceSize.width}
-        height={interactDeviceSize.height}
-        onChange={handleInteractDeviceChange}
-      />
-    ),
-    // Absent, not disabled, on a URL-backed screen: the grid columns around it
-    // do not move, so the screen controls stay centred either way.
-    themePicker: interactPreviewTheme.pickerVisible ? (
-      <InteractThemePicker
-        mode={interactPreviewTheme.displayMode}
-        darkAvailable={interactPreviewTheme.darkAvailable}
-        onChange={handleInteractThemeChange}
-      />
-    ) : null,
-    screenControls: (
+  return (
+    <>
       <InteractScreenControls
         screens={interactScreens}
         activeScreenId={activeScreenId}
@@ -63,18 +44,21 @@ function renderInteractPieces({
         onForward={handleInteractScreenForward}
         onReload={handleScreenReload}
       />
-    ),
-  };
-}
-
-export function renderInteractFloatingBar(
-  args: InteractControlsArgs,
-): ReactElement {
-  const pieces = renderInteractPieces(args);
-  return (
-    <InteractFloatingBar
-      {...pieces}
-      onExit={args.editorModes.handleExitResponsiveInteract}
-    />
+      <InteractDevicePanel
+        deviceName={interactDeviceName}
+        width={interactDeviceSize.width}
+        height={interactDeviceSize.height}
+        onDeviceChange={handleInteractDeviceChange}
+        theme={
+          interactPreviewTheme.pickerVisible
+            ? {
+                mode: interactPreviewTheme.displayMode,
+                darkAvailable: interactPreviewTheme.darkAvailable,
+                onChange: handleInteractThemeChange,
+              }
+            : null
+        }
+      />
+    </>
   );
 }

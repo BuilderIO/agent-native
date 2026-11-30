@@ -1,7 +1,13 @@
 import { useT } from "@agent-native/core/client/i18n";
 import { useFileUploadStatus } from "@agent-native/core/client/uploads";
 import { FileStorageSetupPopover } from "@agent-native/toolkit/app/chat/FileStorageSetupPopover";
-import { Pencil2Icon, PlayIcon, RadiobuttonIcon } from "@radix-ui/react-icons";
+import {
+  CornersIcon,
+  CursorArrowIcon,
+  Pencil2Icon,
+  PlayIcon,
+  RadiobuttonIcon,
+} from "@radix-ui/react-icons";
 import {
   IconArrowRight,
   IconDevices,
@@ -23,6 +29,7 @@ import type { DesignToolbarOption } from "@/components/design/editor/toolbar-con
 import {
   DesignModeTab,
   DesignPenToolIcon,
+  DesignToolbarMenuTool,
   DesignToolbarTool,
 } from "@/components/design/editor/toolbar-controls";
 import { IconText } from "@/components/design/inspector/design-icons";
@@ -51,6 +58,8 @@ import type {
 
 export const DESIGN_FILE_STORAGE_REQUIRED_EVENT =
   "design:file-storage-required";
+
+export type InteractCaptureTarget = "page" | "visible" | "pick";
 
 /** One tool of a group: its menu row, and the group's main button while it is the one shown. */
 type ToolDescriptor<Tool extends string> = {
@@ -176,6 +185,12 @@ export function DesignBottomToolbar({
   canComment,
   onAskAgent,
   askAgentActive = false,
+  interactControls,
+  onSelectToEdit,
+  selectToEditActive = false,
+  onInteractComment,
+  interactCommentActive = false,
+  onCapture,
   onModeChange,
   showModeTabs,
   zoomControl,
@@ -200,6 +215,12 @@ export function DesignBottomToolbar({
   canComment: boolean;
   onAskAgent?: () => void;
   askAgentActive?: boolean;
+  interactControls?: ReactNode;
+  onSelectToEdit?: () => void;
+  selectToEditActive?: boolean;
+  onInteractComment?: () => void;
+  interactCommentActive?: boolean;
+  onCapture?: (target: InteractCaptureTarget) => void;
   onModeChange: (mode: EditorMode) => void;
   showModeTabs: boolean;
   zoomControl?: ReactNode;
@@ -463,8 +484,9 @@ export function DesignBottomToolbar({
       description={group.description}
     />
   );
+  const interact = mode === "interact";
   const askAgentButton =
-    onAskAgent && groups.length > 0 ? (
+    onAskAgent && (interact || groups.length > 0) ? (
       <DesignToolbarTool
         key="ask-agent"
         groupId="ask-agent"
@@ -478,13 +500,80 @@ export function DesignBottomToolbar({
         description={t("designEditor.toolHelp.askAgent")}
       />
     ) : null;
-  const toolControls = (
+  const separator = <div className="mx-1 h-6 w-px shrink-0 bg-border" />;
+  const interactTools = interact
+    ? [
+        onSelectToEdit ? (
+          <DesignToolbarTool
+            key="select"
+            groupId="select"
+            active={selectToEditActive}
+            label={t("designEditor.responsiveInteract.selectToEdit")}
+            icon={<CursorArrowIcon className="size-4" />}
+            optionsLabel={optionsLabel(
+              t("designEditor.responsiveInteract.selectToEdit"),
+            )}
+            options={[]}
+            onPrimary={onSelectToEdit}
+            primaryShortcut="V"
+            description={t("designEditor.responsiveInteract.selectToEditHint")}
+          />
+        ) : null,
+        askAgentButton,
+        onInteractComment ? (
+          <DesignToolbarTool
+            key="comment"
+            groupId="comment"
+            active={interactCommentActive}
+            label={t("designEditor.modes.comment")}
+            icon={<IconMessage className="size-4" />}
+            optionsLabel={optionsLabel(t("designEditor.modes.comment"))}
+            options={[]}
+            onPrimary={onInteractComment}
+            primaryShortcut="C"
+            description={t("designEditor.toolHelp.comment")}
+          />
+        ) : null,
+        onCapture ? (
+          <DesignToolbarMenuTool
+            key="capture"
+            groupId="capture"
+            label={t("designEditor.responsiveInteract.capture")}
+            description={t("designEditor.responsiveInteract.captureHint")}
+            icon={<CornersIcon className="size-4" />}
+            heading={t("designEditor.responsiveInteract.capture")}
+            options={(
+              [
+                ["page", "captureWholePage"],
+                ["visible", "captureVisible"],
+                ["pick", "capturePick"],
+              ] as const
+            ).map(([target, key]) => ({
+              key: target,
+              label: t(`designEditor.responsiveInteract.${key}`),
+              icon: null,
+              onSelect: () => onCapture(target),
+            }))}
+          />
+        ) : null,
+      ].filter(Boolean)
+    : [];
+  const toolControls = interact ? (
+    <>
+      {interactControls}
+      {interactControls && interactTools.length > 0 ? separator : null}
+      {interactTools}
+    </>
+  ) : (
     <>
       {groups.filter((group) => group.id !== "comment").map(renderGroup)}
       {askAgentButton}
       {groups.filter((group) => group.id === "comment").map(renderGroup)}
     </>
   );
+  const hasToolControls = interact
+    ? Boolean(interactControls) || interactTools.length > 0
+    : groups.length > 0;
 
   const modes: Array<{
     key: EditorMode;
@@ -512,8 +601,7 @@ export function DesignBottomToolbar({
     },
   ];
   const modeTabs = showModeTabs ? (
-    /* guard:allow-raw-color — fixed dark editor chrome, intentionally theme-independent */
-    <div className="flex shrink-0 items-center gap-0.5 rounded-md bg-white/10 p-0.5">
+    <div className="flex shrink-0 items-center gap-0.5 rounded-md bg-muted p-0.5">
       {modes.map((item) => (
         <DesignModeTab
           key={item.key}
@@ -529,20 +617,19 @@ export function DesignBottomToolbar({
   const zoom = zoomControl ? (
     <div
       data-design-toolbar-zoom
-      className="dark ms-1 flex shrink-0 items-center text-foreground"
+      className="ms-1 flex shrink-0 items-center text-foreground"
     >
       {zoomControl}
     </div>
   ) : null;
-  if (groups.length === 0 && !showModeTabs && !zoomControl) return null;
+  if (!hasToolControls && !showModeTabs && !zoomControl) return null;
   return (
     <TooltipProvider delayDuration={250}>
       <div
         ref={containToolbarWheel}
         data-design-bottom-toolbar
         data-design-toolbar-mode={mode === "interact" ? "interact" : "design"}
-        /* guard:allow-raw-color — fixed dark editor chrome, intentionally theme-independent */
-        className="pointer-events-auto flex max-w-full flex-wrap items-center justify-center gap-0.5 overflow-x-auto overscroll-x-contain rounded-xl bg-[var(--design-editor-dock-bg)] p-2 text-white shadow-[0_4px_8px_rgba(0,0,0,0.18)]"
+        className="pointer-events-auto flex max-w-full flex-wrap items-center justify-center gap-0.5 overflow-x-auto overscroll-x-contain rounded-xl border border-border bg-[var(--design-editor-panel-bg)] p-2 text-foreground shadow-xl"
       >
         <input
           ref={mediaInputRef}
@@ -572,23 +659,13 @@ export function DesignBottomToolbar({
             : { status: "missing" as const })}
         />
 
-        {groups.length > 0 ? (
+        {zoom}
+        {modeTabs ? (
           <>
-            {zoom}
-            {modeTabs ? (
-              <>
-                {/* guard:allow-raw-color — fixed dark editor chrome, intentionally theme-independent */}
-                <div className="mx-1 h-8 w-px shrink-0 bg-white/15" />
-                {modeTabs}
-              </>
-            ) : null}
-          </>
-        ) : (
-          <>
+            {hasToolControls || zoom ? separator : null}
             {modeTabs}
-            {zoom}
           </>
-        )}
+        ) : null}
       </div>
     </TooltipProvider>
   );

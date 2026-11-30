@@ -124,6 +124,38 @@ vi.mock("@/components/design/editor/toolbar-controls", () => ({
     />
   ),
   DesignPenToolIcon: () => <svg data-icon="pen" />,
+  DesignToolbarMenuTool: ({
+    groupId,
+    label,
+    description,
+    heading,
+    options,
+  }: {
+    groupId: string;
+    label: string;
+    description?: string;
+    heading: string;
+    options: Array<{ key: string; label: string; onSelect: () => void }>;
+  }) => (
+    <div data-group={groupId} data-heading={heading}>
+      <button
+        type="button"
+        data-main={groupId}
+        data-description={description}
+        aria-label={label}
+      />
+      {options.map((option) => (
+        <button
+          key={option.key}
+          type="button"
+          data-option={option.key}
+          onClick={option.onSelect}
+        >
+          {option.label}
+        </button>
+      ))}
+    </div>
+  ),
   DesignToolbarTool: ({
     groupId,
     active,
@@ -438,28 +470,113 @@ describe("DesignBottomToolbar", () => {
     ]);
   });
 
-  it("keeps Interact as it was: the mode switch, then zoom, and no Ask agent", async () => {
+  // oracle-change: Interact's browser controls moved from the floating top bar into this toolbar, so Interact now runs the controls, its tools, zoom, then the Interact | Design switch last
+  const interactOrder = () =>
+    Array.from(
+      container.querySelectorAll<HTMLElement>(
+        "[data-slot=interact-controls], [data-group], [data-design-toolbar-zoom], [data-mode-tab]",
+      ),
+    ).map(
+      (item) =>
+        item.dataset.slot ??
+        item.dataset.group ??
+        (item.hasAttribute("data-design-toolbar-zoom")
+          ? "zoom"
+          : item.getAttribute("aria-label")),
+    );
+
+  it("runs Interact as the browser controls, Select, Ask agent, Comment, Capture, zoom, then the switch", async () => {
     await renderToolbar({
       mode: "interact",
+      showModeTabs: true,
+      interactControls: <div data-slot="interact-controls" />,
+      onSelectToEdit: vi.fn(),
       onAskAgent: vi.fn(),
+      onInteractComment: vi.fn(),
+      onCapture: vi.fn(),
+      zoomControl: <button type="button">50%</button>,
+    });
+
+    expect(interactOrder()).toEqual([
+      "interact-controls",
+      "select",
+      "ask-agent",
+      "comment",
+      "capture",
+      "zoom",
+      "designEditor.modes.interact",
+      "designEditor.topBar.modeDesign",
+    ]);
+    expect(mainButton("select")?.dataset.primaryShortcut).toBe("V");
+    expect(mainButton("select")?.dataset.description).toBe(
+      "designEditor.responsiveInteract.selectToEditHint",
+    );
+    expect(mainButton("comment")?.dataset.description).toBe(
+      "designEditor.toolHelp.comment",
+    );
+    expect(mainButton("capture")?.dataset.description).toBe(
+      "designEditor.responsiveInteract.captureHint",
+    );
+  });
+
+  it("leaves Interact's tools out until their callers wire them", async () => {
+    const onCommentPin = vi.fn();
+    await renderToolbar({
+      mode: "interact",
+      showModeTabs: true,
+      onCommentPin,
+      interactControls: <div data-slot="interact-controls" />,
+      zoomControl: <button type="button">50%</button>,
+    });
+
+    expect(interactOrder()).toEqual([
+      "interact-controls",
+      "zoom",
+      "designEditor.modes.interact",
+      "designEditor.topBar.modeDesign",
+    ]);
+    expect(container.querySelector('[aria-label*="exit" i]')).toBeNull();
+  });
+
+  it("captures the whole page, what is on screen, or a picked part", async () => {
+    const onCapture = vi.fn();
+    await renderToolbar({ mode: "interact", onCapture });
+
+    expect(
+      container
+        .querySelector('[data-group="capture"]')
+        ?.getAttribute("data-heading"),
+    ).toBe("designEditor.responsiveInteract.capture");
+    expect(optionKeys("capture")).toEqual(["page", "visible", "pick"]);
+    await act(async () => option("visible")?.click());
+    expect(onCapture).toHaveBeenCalledExactlyOnceWith("visible");
+  });
+
+  it("keeps multi-screen Interact, which has no browser controls, to zoom and the switch", async () => {
+    await renderToolbar({
+      mode: "interact",
       showModeTabs: true,
       zoomControl: <button type="button">50%</button>,
     });
 
-    const order = Array.from(
-      container.querySelectorAll<HTMLElement>(
-        "[data-group], [data-design-toolbar-zoom], [data-mode-tab]",
-      ),
-    ).map((item) =>
-      item.hasAttribute("data-design-toolbar-zoom")
-        ? "zoom"
-        : (item.dataset.group ?? item.getAttribute("aria-label")),
-    );
-    expect(order).toEqual([
+    expect(interactOrder()).toEqual([
+      "zoom",
       "designEditor.modes.interact",
       "designEditor.topBar.modeDesign",
-      "zoom",
     ]);
+  });
+
+  it("sits on the chrome's panel surface in either theme, not a dark dock", async () => {
+    await renderToolbar({ showModeTabs: true });
+
+    const toolbar = container.querySelector<HTMLElement>(
+      "[data-design-bottom-toolbar]",
+    );
+    expect(toolbar?.className).toContain("bg-[var(--design-editor-panel-bg)]");
+    expect(toolbar?.className).toContain("border-border");
+    expect(toolbar?.className).toContain("text-foreground");
+    expect(toolbar?.className).not.toContain("dock");
+    expect(toolbar?.className).not.toContain("text-white");
   });
 
   it("shows Ask agent only when asked for, armed by its caller and on /", async () => {
