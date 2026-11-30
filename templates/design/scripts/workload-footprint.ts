@@ -2,9 +2,10 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { appendFileSync, readFileSync, readdirSync, existsSync } from "node:fs";
 
-import { chromium, type Page } from "@playwright/test";
+import type { Page } from "@playwright/test";
 
 import { profileRoute } from "./workload-allocation.ts";
+import { benchmarkBrowser } from "./workload-browser.ts";
 import {
   digest,
   escapeText,
@@ -310,15 +311,12 @@ function footprint(root: number, roles: Map<number, string>) {
   if (!count) throw Error("Browser process tree unavailable");
   return { pssKiB, rssKiB, privateKiB, processes: count, rolesPss };
 }
-const server = await chromium.launchServer({
-  channel: "chromium",
-  headless: process.env.DESIGN_FOOTPRINT_HEADED !== "1",
-});
-const browser = await chromium.connect(server.wsEndpoint());
-const ctx = await browser.newContext({
-  viewport: { width: 1280, height: 800 },
-  deviceScaleFactor: 1,
-});
+const desktopScheduling = process.env.DESIGN_FOOTPRINT_DESKTOP === "1";
+const session = await benchmarkBrowser(
+  desktopScheduling,
+  process.env.DESIGN_FOOTPRINT_HEADED === "1",
+);
+const { browser, context: ctx } = session;
 await ctx.addInitScript("globalThis.__name = (fn) => fn");
 const pages: Page[] = [];
 const timeOrigins = new Map<Page, number>();
@@ -330,10 +328,7 @@ async function measure(stage: string) {
     const { processInfo } = await root.send("SystemInfo.getProcessInfo");
     await root.detach();
     samples.push(
-      footprint(
-        server.process().pid!,
-        new Map(processInfo.map((v) => [v.id, v.type])),
-      ),
+      footprint(session.pid, new Map(processInfo.map((v) => [v.id, v.type]))),
     );
     await new Promise((r) => setTimeout(r, 400));
   }
@@ -751,6 +746,7 @@ async function nativeEdit(page: Page) {
 try {
   emit("environment", {
     browser: browser.version(),
+    desktopScheduling,
     headed: process.env.DESIGN_FOOTPRINT_HEADED === "1",
     sourceBytes: Buffer.byteLength(html(0)),
     ...(rebuiltTiger
@@ -765,7 +761,7 @@ try {
     accounting:
       "Linux Chromium process-tree PSS, RSS, private clean+dirty; natural settle. JS only page isolates.",
   });
-  const home = await ctx.newPage();
+  const home = await session.newPage();
   const allocationProfile = process.env.DESIGN_FOOTPRINT_PROFILE === "1";
   if (!allocationProfile && workload !== "chrome-blank")
     await home.goto(base + "/home", { waitUntil: "networkidle" });
@@ -787,7 +783,7 @@ try {
   } else if (workload === "chrome-blank" || workload === "dashboard") {
     const url = workload === "chrome-blank" ? "about:blank" : base + "/home";
     for (let i = 1; i <= 15; i++) {
-      const p = i === 1 ? home : await ctx.newPage();
+      const p = i === 1 ? home : await session.newPage();
       pages.push(p);
       await p.goto(url, { waitUntil: "networkidle" });
       await p.bringToFront();
@@ -858,7 +854,7 @@ try {
   } else {
     for (let i = 0; i < 15; i++) {
       const id = await create(),
-        page = i === 0 ? home : await ctx.newPage();
+        page = i === 0 ? home : await session.newPage();
       pages.push(page);
       await open(page, id);
       if ([5, 10, 15].includes(pages.length)) {
@@ -917,7 +913,6 @@ try {
   emit("failed", { documents: pages.length, error: String(error) });
   throw error;
 } finally {
-  await browser.close();
-  await server.close();
+  await session.close();
   for (const id of ids) await action("delete-design", { id });
 }
