@@ -97,13 +97,12 @@ export function runPasteCopiedScreens(
   pasteScreensBatchSequence += 1;
   const historyBatchId = `paste-screens-${pasteScreensBatchSequence}`;
   const pastedFrames: CanvasFrameGeometryById = {};
-  // `mutate()` runs its callbacks for the latest call only, so each screen
-  // needs its own `mutateAsync` promise.
   const creations = screens.map(async (screen, index) => {
     const filename = nextDuplicatedFilename(files, screen.filename);
     const content = reassignDuplicatedNodeIds(screen.content);
     const fileType = normalizedDesignFileType(screen.fileType ?? "html");
     const sourceFrame = sourceFrames[index];
+    const viewPosition = viewPositions?.[index];
     try {
       const result = (await createFileMutation.mutateAsync({
         designId: id,
@@ -125,13 +124,13 @@ export function runPasteCopiedScreens(
         ...screen.canvasFrame,
         x: position
           ? position.x + index * 16
-          : viewPositions
-            ? viewPositions[index]!.x
+          : viewPosition
+            ? viewPosition.x
             : (sourceFrame?.x ?? 0) + pasteOffset,
         y: position
           ? position.y + index * 16
-          : viewPositions
-            ? viewPositions[index]!.y
+          : viewPosition
+            ? viewPosition.y
             : (sourceFrame?.y ?? 0) + pasteOffset,
       };
       pastedFrames[nextId] = geometry;

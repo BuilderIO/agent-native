@@ -51,7 +51,6 @@ function harness(
 ) {
   const saved: CanvasFrameGeometryById[] = [];
   let created = 0;
-  // A real observer, because only it drops callbacks for superseded calls.
   const observer = new MutationObserver(new QueryClient(), {
     mutationFn: async (_variables: unknown) => ({ id: `copy-${++created}` }),
   });
@@ -60,8 +59,8 @@ function harness(
     canEditDesign: true,
     canvasFrameGeometryById: overrides.currentFrames ?? {},
     createFileMutation: {
-      mutate: (variables: unknown, options: any) =>
-        void observer.mutate(variables, options),
+      mutate: (...call: Parameters<typeof observer.mutate>) =>
+        void observer.mutate(...call),
       mutateAsync: (variables: unknown) => observer.mutate(variables),
     } as unknown as PasteCopiedScreensArgs["createFileMutation"],
     designDataJsonRef: ref<Record<string, unknown>>({
@@ -303,7 +302,10 @@ describe("pasting several copied screens", () => {
       screen({ x: 500, y: 100, width: 390, height: 844 }, "second.html"),
     ]);
 
-    expect(Object.keys(saved[saved.length - 1]!)).toEqual(["copy-1", "copy-2"]);
+    expect(Object.keys(saved[saved.length - 1] ?? {})).toEqual([
+      "copy-1",
+      "copy-2",
+    ]);
     expect(args.setOverviewSelectedScreenIds).toHaveBeenCalledWith([
       "copy-1",
       "copy-2",
@@ -315,8 +317,8 @@ describe("pasting several copied screens", () => {
       "copy-1",
       "copy-2",
     ]);
-    expect(recorded[0]!.historyBatchId).toBeDefined();
-    expect(recorded[1]!.historyBatchId).toBe(recorded[0]!.historyBatchId);
+    expect(recorded[0]?.historyBatchId).toBeDefined();
+    expect(recorded[1]?.historyBatchId).toBe(recorded[0]?.historyBatchId);
   });
 });
 

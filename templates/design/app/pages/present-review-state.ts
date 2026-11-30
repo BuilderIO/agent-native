@@ -23,7 +23,6 @@ export function shouldBlockPresentPageNavigation(
   return state.commentsOpen || state.commentMode;
 }
 
-/** Space belongs to a focused control, which it activates. */
 export function isPresentControlKey(
   key: string,
   target: EventTarget | null,
@@ -35,7 +34,6 @@ export function isPresentControlKey(
   );
 }
 
-/** The screen a links-bridge message from the preview points at, if any. */
 export function resolvePresentLinkTarget(
   filenames: readonly string[],
   data: unknown,
