@@ -132,7 +132,7 @@ The trace does not record wheel deltas, wheel direction or pinch scale, so those
 
 Replayed clicks and drags can save edits, so the action is marked `mutatesDesign` and exits 2 with `--design`, like `drag`.
 
-Fails when the start shows no screens, the trace window has no input, or none of the replayed input reaches the page (no wheel, pointer down or pointer move arrives at the top document), as with `--break-input`. Input over a screen's iframe does not reach the top document, so this checks delivery, not that the canvas reacted. It does not check that the camera moved or returned, because the replay does not guarantee either.
+Fails when the start shows no screens, the trace window has no input, or none of the replayed input reaches the page (no wheel, pointer down or pointer move arrives at the top document), as with `--break-input`. Wheels over a screen's iframe count through the `embedded-canvas-wheel` message the iframe forwards to the canvas; pointer events over an iframe do not reach the top document. This checks delivery, not that the canvas reacted. It does not check that the camera moved or returned, because the replay does not guarantee either.
 
 `extra`: `trace` (sha256 of the file, window, wheel and pinch deltas; `compare` refuses results where these differ), `traceFile`, `replayedSteps` (count per kind), `eventsReachedPage`, `traceSpanMs`, `replayElapsedMs`, `maxBehindScheduleMs` (how far input dispatch fell behind the trace schedule; Playwright dispatch takes about 17 ms per event, so dense mouse moves run late), `cameraBefore`, `cameraAfter`, `endVisibleScreens`, `approximations`.
 

@@ -52,6 +52,10 @@ const action: CanvasBenchAction = {
           passive: true,
         });
       }
+      window.addEventListener("message", (event: MessageEvent<unknown>) => {
+        const data = event.data as { type?: unknown } | null;
+        if (data?.type === "embedded-canvas-wheel") seen.wheel += 1;
+      });
     });
     await page.waitForTimeout(300);
 
