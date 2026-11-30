@@ -1060,6 +1060,7 @@ export default {
     columnHead: {
       comments: "コメント",
       unreadComments: "未読のコメント",
+      shareAndPeople: "共有と参加者",
       resizeLeftPanel: "左パネルのサイズを変更",
       resizeInspector: "インスペクターのサイズを変更",
       whatsNew: "新機能",
@@ -1099,6 +1100,9 @@ export default {
       deviceDesktop: "デスクトップ",
       deviceTablet: "タブレット",
       devicePhone: "モバイル",
+      format: "フォーマット",
+      formatResponsive: "レスポンシブ",
+      formatFixed: "固定",
       size: "サイズ",
       width: "幅",
       widthShort: "W",
@@ -1441,6 +1445,18 @@ export default {
       comment: "チームメンバーやエージェント向けに、どの要素にもメモを残す",
       interact: "実行中のアプリを使う",
       design: "キャンバス上で編集",
+    },
+    askAgentBar: {
+      placeholder: "エージェントに質問、または先にレイヤーを選択",
+      placeholderSelection_other:
+        "選択した{{count}}件に、エージェントに何をさせますか？",
+      moreLayers: "+{{count}}",
+      escKey: "esc",
+      onIt: "エージェントが対応中",
+      onItWithLayers: "エージェントが対応中 · {{layers}}",
+      openChat: "チャットを開く",
+      sendFailed:
+        "エージェントに送信できませんでした。プロンプトはバーに戻っています。",
     },
     keyboardShortcuts: {
       title: "キーボードショートカット",

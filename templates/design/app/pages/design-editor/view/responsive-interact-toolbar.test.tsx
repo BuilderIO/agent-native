@@ -48,6 +48,7 @@ async function mount(node: ReactNode) {
 function makeArgs() {
   const editorModes = {
     interactZoom: 67,
+    interactPreviewSize: { width: 1104, height: 848 },
     interactScreens: [
       { screenId: "home", title: "Home" },
       { screenId: "docs", title: "Docs" },
@@ -69,7 +70,10 @@ function makeArgs() {
   const editorActiveScreenAndGeometry = {
     interactDeviceName: 'MacBook Air 13"',
     interactDeviceSize: { width: 1440, height: 900 },
+    interactFormat: "responsive",
+    setInteractFormat: vi.fn(),
     handleInteractDeviceChange: vi.fn(),
+    handleInteractFixedSizeChange: vi.fn(),
   };
   return {
     editorModes,
@@ -152,5 +156,27 @@ describe("renderInteractBrowserControls", () => {
     expect(args.editorModes.handleInteractScreenBack).toHaveBeenCalledTimes(1);
     expect(args.editorModes.handleInteractScreenForward).not.toHaveBeenCalled();
     expect(args.editorModes.handleScreenReload).toHaveBeenCalledTimes(1);
+  });
+
+  it("reads the pane's rendered size on the device button, not the device's, and wires Format", async () => {
+    const args = makeArgs();
+    const host = await mount(renderInteractBrowserControls(asArgs(args)));
+    const device = host.querySelector("[data-design-interact-device]");
+    expect(device?.textContent).toContain(
+      "designEditor.responsiveInteract.deviceSize|1104|848",
+    );
+    await click(device);
+    const fixed = Array.from(
+      document.querySelectorAll<HTMLElement>(
+        "[data-design-interact-format] button",
+      ),
+    ).find(
+      (item) =>
+        item.textContent === "designEditor.responsiveInteract.formatFixed",
+    );
+    await click(fixed ?? null);
+    expect(
+      args.editorActiveScreenAndGeometry.setInteractFormat,
+    ).toHaveBeenCalledExactlyOnceWith("fixed");
   });
 });

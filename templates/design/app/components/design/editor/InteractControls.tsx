@@ -13,10 +13,11 @@ import {
   IconDeviceTablet,
   IconRefresh,
 } from "@tabler/icons-react";
-import { useId, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 
 import { ShortcutTooltipContent } from "@/components/design/editor/shortcut-tooltip";
 import { DesignToolbarButton } from "@/components/design/editor/toolbar-controls";
+import { Input } from "@/components/ui/input";
 import {
   Popover,
   PopoverContent,
@@ -45,8 +46,12 @@ import {
 import {
   findInteractDevicePreset,
   INTERACT_CUSTOM_DEVICE_NAME,
+  INTERACT_FIXED_HEIGHT_RANGE,
+  INTERACT_FIXED_WIDTH_RANGE,
+  isInteractFormat,
   SELECTABLE_INTERACT_DEVICE_PRESETS,
   type InteractDeviceCategory,
+  type InteractFormat,
 } from "@/pages/design-editor/responsive-interact";
 
 import { TopBarScreenLabel } from "./top-bar-controls";
@@ -94,6 +99,17 @@ const DEVICE_CATEGORIES: ReadonlyArray<{
   },
 ];
 
+const FORMAT_OPTIONS: ReadonlyArray<{
+  format: InteractFormat;
+  labelKey: string;
+}> = [
+  {
+    format: "responsive",
+    labelKey: "designEditor.responsiveInteract.formatResponsive",
+  },
+  { format: "fixed", labelKey: "designEditor.responsiveInteract.formatFixed" },
+];
+
 const THEME_OPTIONS: ReadonlyArray<{
   mode: InteractThemeMode;
   labelKey: string;
@@ -134,7 +150,10 @@ function PanelRow({
   );
 }
 
-function SizeField({
+const SIZE_FIELD_CLASS =
+  "flex h-6 min-w-0 flex-1 items-center gap-1 rounded-md bg-muted px-2 text-xs";
+
+function SizeReading({
   prefix,
   label,
   value,
@@ -145,13 +164,13 @@ function SizeField({
 }) {
   const t = useT();
   return (
-    <span className="flex h-6 min-w-0 flex-1 items-center gap-1 rounded-md bg-muted px-2 text-xs">
+    <span className={SIZE_FIELD_CLASS}>
       <span aria-hidden="true" className="text-muted-foreground">
         {prefix}
       </span>
       <output
         aria-label={label}
-        className="min-w-0 flex-1 truncate tabular-nums text-foreground"
+        className="min-w-0 flex-1 truncate tabular-nums text-muted-foreground"
       >
         {value}
       </output>
@@ -159,6 +178,107 @@ function SizeField({
         {t("designEditor.responsiveInteract.pixels")}
       </span>
     </span>
+  );
+}
+
+function SizeInput({
+  prefix,
+  label,
+  value,
+  range,
+  onCommit,
+}: {
+  prefix: string;
+  label: string;
+  value: number;
+  range: { min: number; max: number };
+  onCommit: (value: number) => void;
+}) {
+  const t = useT();
+  const [draft, setDraft] = useState<string | null>(null);
+  const commit = () => {
+    if (draft === null) return;
+    setDraft(null);
+    const next = Number(draft);
+    if (draft.trim() !== "" && Number.isFinite(next) && next !== value) {
+      onCommit(next);
+    }
+  };
+  return (
+    <label
+      className={cn(
+        SIZE_FIELD_CLASS,
+        "focus-within:ring-2 focus-within:ring-ring",
+      )}
+    >
+      <span aria-hidden="true" className="text-muted-foreground">
+        {prefix}
+      </span>
+      <Input
+        type="number"
+        inputMode="numeric"
+        min={range.min}
+        max={range.max}
+        step={1}
+        aria-label={label}
+        value={draft ?? String(value)}
+        onChange={(event) => setDraft(event.target.value)}
+        onBlur={commit}
+        onKeyDown={(event) => {
+          if (event.key === "Enter") {
+            event.preventDefault();
+            commit();
+          } else if (event.key === "Escape" && draft !== null) {
+            event.preventDefault();
+            event.stopPropagation();
+            setDraft(null);
+          }
+        }}
+        // guard:allow-part-geometry the bare input sits inside the 24px size chip
+        className="h-auto min-w-0 flex-1 rounded-none border-0 bg-transparent p-0 text-xs tabular-nums text-foreground shadow-none [appearance:textfield] focus-visible:ring-0 focus-visible:ring-offset-0 md:text-xs [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+      />
+      <span aria-hidden="true" className="text-muted-foreground">
+        {t("designEditor.responsiveInteract.pixels")}
+      </span>
+    </label>
+  );
+}
+
+function InteractFormatRow({
+  format,
+  onChange,
+}: {
+  format: InteractFormat;
+  onChange: (format: InteractFormat) => void;
+}) {
+  const t = useT();
+  const labelId = useId();
+  return (
+    <PanelRow
+      label={t("designEditor.responsiveInteract.format")}
+      labelId={labelId}
+    >
+      <ToggleGroup
+        type="single"
+        data-design-interact-format
+        aria-labelledby={labelId}
+        value={format}
+        onValueChange={(next) => {
+          if (isInteractFormat(next)) onChange(next);
+        }}
+        className={SEGMENTED_GROUP_CLASS}
+      >
+        {FORMAT_OPTIONS.map((option) => (
+          <ToggleGroupItem
+            key={option.format}
+            value={option.format}
+            className={SEGMENTED_ITEM_CLASS}
+          >
+            {t(option.labelKey)}
+          </ToggleGroupItem>
+        ))}
+      </ToggleGroup>
+    </PanelRow>
   );
 }
 
@@ -221,15 +341,21 @@ function InteractThemeRow({ theme }: { theme: InteractThemeControl }) {
 
 export function InteractDevicePanel({
   deviceName,
+  format,
   width,
   height,
   onDeviceChange,
+  onFormatChange,
+  onFixedSizeChange,
   theme,
 }: {
   deviceName: string;
+  format: InteractFormat;
   width: number;
   height: number;
   onDeviceChange: (name: string) => void;
+  onFormatChange: (format: InteractFormat) => void;
+  onFixedSizeChange: (size: { width?: number; height?: number }) => void;
   theme: InteractThemeControl | null;
 }) {
   const t = useT();
@@ -238,6 +364,13 @@ export function InteractDevicePanel({
   const preset = findInteractDevicePreset(deviceName);
   const category = preset?.category ?? "custom";
   const isCustom = category === "custom";
+  const fixed = format === "fixed";
+  const presets = isCustom
+    ? SELECTABLE_INTERACT_DEVICE_PRESETS
+    : SELECTABLE_INTERACT_DEVICE_PRESETS.filter(
+        (option) => option.category === category,
+      );
+  const showPresets = fixed && (isCustom || presets.length > 1);
   const customLabel = t("designEditor.responsiveInteract.deviceCustom", {
     width,
     height,
@@ -317,70 +450,94 @@ export function InteractDevicePanel({
             ))}
           </ToggleGroup>
         </PanelRow>
+        <InteractFormatRow format={format} onChange={onFormatChange} />
         <PanelRow
           label={t("designEditor.responsiveInteract.size")}
           labelId={sizeLabelId}
         >
-          <SizeField
-            prefix={t("designEditor.responsiveInteract.widthShort")}
-            label={t("designEditor.responsiveInteract.width")}
-            value={width}
-          />
-          <SizeField
-            prefix={t("designEditor.responsiveInteract.heightShort")}
-            label={t("designEditor.responsiveInteract.height")}
-            value={height}
-          />
+          {fixed ? (
+            <>
+              <SizeInput
+                prefix={t("designEditor.responsiveInteract.widthShort")}
+                label={t("designEditor.responsiveInteract.width")}
+                value={width}
+                range={INTERACT_FIXED_WIDTH_RANGE}
+                onCommit={(next) => onFixedSizeChange({ width: next })}
+              />
+              <SizeInput
+                prefix={t("designEditor.responsiveInteract.heightShort")}
+                label={t("designEditor.responsiveInteract.height")}
+                value={height}
+                range={INTERACT_FIXED_HEIGHT_RANGE}
+                onCommit={(next) => onFixedSizeChange({ height: next })}
+              />
+            </>
+          ) : (
+            <>
+              <SizeReading
+                prefix={t("designEditor.responsiveInteract.widthShort")}
+                label={t("designEditor.responsiveInteract.width")}
+                value={width}
+              />
+              <SizeReading
+                prefix={t("designEditor.responsiveInteract.heightShort")}
+                label={t("designEditor.responsiveInteract.height")}
+                value={height}
+              />
+            </>
+          )}
         </PanelRow>
-        <div className="ps-[calc(3.5rem+0.5rem)]">
-          <Select
-            value={isCustom ? INTERACT_CUSTOM_DEVICE_NAME : deviceName}
-            onValueChange={onDeviceChange}
-          >
-            <SelectTrigger
-              size="sm"
-              data-design-interact-device-preset
-              aria-label={t("designEditor.responsiveInteract.devicePreset")}
-              className="w-full border-border shadow-none"
+        {showPresets ? (
+          <div className="ps-[calc(3.5rem+0.5rem)]">
+            <Select
+              value={isCustom ? INTERACT_CUSTOM_DEVICE_NAME : deviceName}
+              onValueChange={onDeviceChange}
             >
-              <SelectValue>
-                <span className="truncate">
-                  {isCustom ? customLabel : deviceName}
-                </span>
-              </SelectValue>
-            </SelectTrigger>
-            <SelectContent className={MENU_CONTENT_Z}>
-              {isCustom ? (
-                <SelectItem value={INTERACT_CUSTOM_DEVICE_NAME} disabled>
-                  <span className="flex w-full items-center gap-2">
-                    <DeviceCategoryIcon
-                      category="custom"
-                      className="size-3.5 shrink-0 text-muted-foreground"
-                    />
-                    <span className="flex-1 truncate">{customLabel}</span>
+              <SelectTrigger
+                size="sm"
+                data-design-interact-device-preset
+                aria-label={t("designEditor.responsiveInteract.devicePreset")}
+                className="w-full border-border shadow-none"
+              >
+                <SelectValue>
+                  <span className="truncate">
+                    {isCustom ? customLabel : deviceName}
                   </span>
-                </SelectItem>
-              ) : null}
-              {SELECTABLE_INTERACT_DEVICE_PRESETS.map((option) => (
-                <SelectItem key={option.name} value={option.name}>
-                  <span className="flex w-full items-center gap-2">
-                    <DeviceCategoryIcon
-                      category={option.category}
-                      className="size-3.5 shrink-0 text-muted-foreground"
-                    />
-                    <span className="flex-1 truncate">{option.name}</span>
-                    <span className="shrink-0 tabular-nums text-muted-foreground/60">
-                      {t("designEditor.responsiveInteract.deviceSize", {
-                        width: option.width,
-                        height: option.height,
-                      })}
+                </SelectValue>
+              </SelectTrigger>
+              <SelectContent className={MENU_CONTENT_Z}>
+                {isCustom ? (
+                  <SelectItem value={INTERACT_CUSTOM_DEVICE_NAME} disabled>
+                    <span className="flex w-full items-center gap-2">
+                      <DeviceCategoryIcon
+                        category="custom"
+                        className="size-3.5 shrink-0 text-muted-foreground"
+                      />
+                      <span className="flex-1 truncate">{customLabel}</span>
                     </span>
-                  </span>
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
+                  </SelectItem>
+                ) : null}
+                {presets.map((option) => (
+                  <SelectItem key={option.name} value={option.name}>
+                    <span className="flex w-full items-center gap-2">
+                      <DeviceCategoryIcon
+                        category={option.category}
+                        className="size-3.5 shrink-0 text-muted-foreground"
+                      />
+                      <span className="flex-1 truncate">{option.name}</span>
+                      <span className="shrink-0 tabular-nums text-muted-foreground/60">
+                        {t("designEditor.responsiveInteract.deviceSize", {
+                          width: option.width,
+                          height: option.height,
+                        })}
+                      </span>
+                    </span>
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        ) : null}
         {theme ? <InteractThemeRow theme={theme} /> : null}
       </PopoverContent>
     </Popover>

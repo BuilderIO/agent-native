@@ -19,6 +19,7 @@ import {
 
 import { BreakpointDeviceControl } from "@/components/design/BreakpointBar";
 import { DesignEditorSkeleton } from "@/components/design/DesignEditorSkeleton";
+import { AskAgentDock } from "@/components/design/editor/AskAgentBar";
 import { DesignBottomToolbar } from "@/components/design/editor/DesignBottomToolbar";
 import { InteractZoomControl } from "@/components/design/editor/InteractZoomControl";
 import { ShortcutTooltipContent } from "@/components/design/editor/shortcut-tooltip";
@@ -47,6 +48,7 @@ import {
 } from "@/components/ui/tooltip";
 import { SaveStatusIndicator } from "@/components/visual-editor/SaveStatusIndicator";
 import { getDesignHostChannel } from "@/host/design-host-channel";
+import { isDesignHostChatEmbed } from "@/lib/agent-chat";
 import {
   DESIGN_IMPORT_FORMATS,
   importFormatsAccept,
@@ -55,6 +57,7 @@ import { cn } from "@/lib/utils";
 
 import type { ResponsiveEditScope, ShareExportFormat } from "./command-types";
 import { layoutMoveRefusalMessageKey } from "./commands/align-selection";
+import { runAskAgentSubmit } from "./commands/ask-agent-submit";
 import { resolveUrlScreen } from "./derive/url-screen";
 import type { EditorActiveScreenAndGeometry } from "./domains/use-editor-active-screen-and-geometry";
 import type { EditorCanvasAndScreens } from "./domains/use-editor-canvas-and-screens";
@@ -1470,28 +1473,55 @@ export function renderDesignEditorView({
               className="pointer-events-none fixed bottom-4 z-[70] flex justify-center px-2 md:px-4"
               style={{ left: chromeInsetLeft, right: dockedInspectorInset }}
             >
-              <DesignBottomToolbar
-                mode={mode}
-                pinMode={pinMode}
-                activeTool={activeTool}
-                hasActiveFile={Boolean(activeFile)}
-                frameToolDraws={frameToolDraws}
-                onFrameToolDrawsChange={setFrameToolDraws}
-                onMove={handleMoveTool}
-                onHand={handleHandTool}
-                onScale={handleScaleTool}
-                onFrame={handleFrameTool}
-                onText={handleTextTool}
-                onShape={handleShapeTool}
-                onMediaFiles={(files) => void handleDesignMediaFiles(files)}
-                onPen={handlePenTool}
-                onCommentPin={handlePinToolToggle}
-                canComment={canCommentDesign}
-                interactControls={interactBrowserControls}
-                onModeChange={handleToolbarModeChange}
-                showModeTabs
-                zoomControl={toolbarZoomControl}
-              />
+              <AskAgentDock
+                available={
+                  chromeControlsVisible &&
+                  canApplyPendingVisualEditsWithAgent &&
+                  isSignedIn &&
+                  !hostEmbeddedEditor &&
+                  !widgetEmbed &&
+                  !isDesignHostChatEmbed()
+                }
+                selectedLayers={editorLayerModels.selectedLayerTargets}
+                onSubmit={(prompt, layers) =>
+                  runAskAgentSubmit(
+                    {
+                      designId: id,
+                      designTitle: design.title,
+                      activeFile,
+                      layers,
+                    },
+                    prompt,
+                  )
+                }
+              >
+                {(askAgent) => (
+                  <DesignBottomToolbar
+                    mode={mode}
+                    pinMode={pinMode}
+                    activeTool={activeTool}
+                    hasActiveFile={Boolean(activeFile)}
+                    frameToolDraws={frameToolDraws}
+                    onFrameToolDrawsChange={setFrameToolDraws}
+                    onMove={handleMoveTool}
+                    onHand={handleHandTool}
+                    onScale={handleScaleTool}
+                    onFrame={handleFrameTool}
+                    onText={handleTextTool}
+                    onShape={handleShapeTool}
+                    onMediaFiles={(files) => void handleDesignMediaFiles(files)}
+                    onPen={handlePenTool}
+                    onCommentPin={handlePinToolToggle}
+                    canComment={canCommentDesign}
+                    onAskAgent={askAgent.onAskAgent}
+                    askAgentActive={askAgent.askAgentActive}
+                    interactControls={interactBrowserControls}
+                    onModeChange={handleToolbarModeChange}
+                    showModeTabs
+                    zoomControl={toolbarZoomControl}
+                  />
+                )}
+              </AskAgentDock>
             </div>
           )}
 
@@ -1586,6 +1616,7 @@ export function renderDesignEditorView({
           leftDrawerCoversCanvas,
           leftInset: chromeInsetLeft,
           commentsPanel,
+          reviewUnreadCount,
           editPanelProps,
         })}
       </div>

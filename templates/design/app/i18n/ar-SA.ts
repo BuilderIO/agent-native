@@ -1039,6 +1039,7 @@ export default {
     columnHead: {
       comments: "التعليقات",
       unreadComments: "تعليقات غير مقروءة",
+      shareAndPeople: "المشاركة والأشخاص",
       resizeLeftPanel: "تغيير حجم اللوحة اليسرى",
       resizeInspector: "تغيير حجم المفتش",
       whatsNew: "ما الجديد",
@@ -1078,6 +1079,9 @@ export default {
       deviceDesktop: "سطح المكتب",
       deviceTablet: "الجهاز اللوحي",
       devicePhone: "الهاتف",
+      format: "التنسيق",
+      formatResponsive: "متجاوب",
+      formatFixed: "ثابت",
       size: "مقاس",
       width: "عرض",
       widthShort: "W",
@@ -1407,6 +1411,26 @@ export default {
       comment: "اترك ملاحظة على أي شيء لزميل أو للوكيل",
       interact: "استخدم التطبيق قيد التشغيل",
       design: "حرر على اللوحة",
+    },
+    askAgentBar: {
+      placeholder: "اسأل الوكيل، أو حدّد الطبقات أولاً",
+      placeholderSelection_one: "ماذا ينبغي للوكيل أن يفعل بـ{{count}} عنصر؟",
+      placeholderSelection_zero:
+        "ماذا ينبغي للوكيل أن يفعل بـ{{count}} من العناصر؟",
+      placeholderSelection_two:
+        "ماذا ينبغي للوكيل أن يفعل بـ{{count}} من العناصر؟",
+      placeholderSelection_few:
+        "ماذا ينبغي للوكيل أن يفعل بـ{{count}} من العناصر؟",
+      placeholderSelection_many:
+        "ماذا ينبغي للوكيل أن يفعل بـ{{count}} من العناصر؟",
+      placeholderSelection_other:
+        "ماذا ينبغي للوكيل أن يفعل بـ{{count}} من العناصر؟",
+      moreLayers: "+{{count}}",
+      escKey: "esc",
+      onIt: "الوكيل يعمل على ذلك",
+      onItWithLayers: "الوكيل يعمل على ذلك · {{layers}}",
+      openChat: "فتح الدردشة",
+      sendFailed: "تعذّر إرسال ذلك إلى الوكيل. ما كتبته ما زال في الشريط.",
     },
     keyboardShortcuts: {
       title: "اختصارات لوحة المفاتيح",

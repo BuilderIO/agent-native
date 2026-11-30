@@ -1046,6 +1046,7 @@ export default {
     columnHead: {
       comments: "댓글",
       unreadComments: "읽지 않은 댓글",
+      shareAndPeople: "공유 및 구성원",
       resizeLeftPanel: "왼쪽 패널 크기 조정",
       resizeInspector: "인스펙터 크기 조정",
       whatsNew: "새로운 기능",
@@ -1085,6 +1086,9 @@ export default {
       deviceDesktop: "데스크톱",
       deviceTablet: "태블릿",
       devicePhone: "휴대폰",
+      format: "형식",
+      formatResponsive: "반응형",
+      formatFixed: "고정",
       size: "크기",
       width: "너비",
       widthShort: "W",
@@ -1425,6 +1429,18 @@ export default {
       comment: "팀원이나 에이전트에게 전달할 메모를 아무 항목에나 남기기",
       interact: "실행 중인 앱 사용",
       design: "캔버스에서 편집",
+    },
+    askAgentBar: {
+      placeholder: "에이전트에게 질문하거나 먼저 레이어를 선택하세요",
+      placeholderSelection_other:
+        "선택한 {{count}}개에 에이전트가 무엇을 해야 할까요?",
+      moreLayers: "+{{count}}",
+      escKey: "esc",
+      onIt: "에이전트가 처리 중입니다",
+      onItWithLayers: "에이전트가 처리 중입니다 · {{layers}}",
+      openChat: "채팅 열기",
+      sendFailed:
+        "에이전트에 보내지 못했습니다. 프롬프트가 입력창에 다시 돌아와 있습니다.",
     },
     keyboardShortcuts: {
       title: "키보드 단축키",

@@ -32,11 +32,12 @@ function railArgs(overrides: {
   leftDrawerCoversCanvas?: boolean;
   leftInset?: number;
   minimalPageSwitcher?: ReactElement | null;
+  mode?: "edit" | "interact";
 }): RailArgs {
   return {
     editorCore: {
       t: (key: string) => key,
-      mode: "edit",
+      mode: overrides.mode ?? "edit",
       hostOwnsChrome: false,
       widgetEmbed: overrides.widgetEmbed,
     } as unknown as EditorCore,
@@ -64,6 +65,7 @@ function railArgs(overrides: {
     commentsPanel: overrides.commentsPanelOpen ? (
       <div data-slot="comments-panel" />
     ) : null,
+    reviewUnreadCount: 0,
     editPanelProps: {} as RailArgs["editPanelProps"],
   };
 }
@@ -331,6 +333,56 @@ describe("right column", () => {
       must(host.querySelector<HTMLElement>("[data-design-floating-top]")).style
         .right,
     ).toBe("240px");
+    await unmount();
+  });
+});
+
+describe("Interact's floating actions", () => {
+  it.each([
+    ["the floating head", false, "[data-design-floating-right-head]"],
+    ["the minimal-UI right card", true, '[data-design-minimal-bar="right"]'],
+  ])("fold %s into one button", async (_name, minimalUi, slot) => {
+    const { host, unmount } = await mount(
+      <>
+        {renderRightRail(
+          railArgs({
+            widgetEmbed: false,
+            rightSidebarVisible: false,
+            minimalUi,
+            mode: "interact",
+          }),
+        )}
+      </>,
+    );
+    const island = must(
+      host.querySelector(`${slot} [data-design-actions-island="folded"]`),
+    );
+    expect(
+      island
+        .querySelector("[data-design-actions-island-toggle]")
+        ?.getAttribute("aria-label"),
+    ).toBe("designEditor.columnHead.shareAndPeople");
+    await unmount();
+  });
+
+  it("leaves Design's floating head unfolded", async () => {
+    const { host, unmount } = await mount(
+      <>
+        {renderRightRail(
+          railArgs({
+            widgetEmbed: false,
+            rightSidebarVisible: false,
+            minimalUi: false,
+          }),
+        )}
+      </>,
+    );
+    expect(host.querySelector("[data-design-actions-island]")).toBeNull();
+    expect(
+      host.querySelector(
+        '[data-design-floating-right-head] [data-slot="actions"]',
+      ),
+    ).not.toBeNull();
     await unmount();
   });
 });

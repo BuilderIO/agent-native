@@ -1063,6 +1063,7 @@ export default {
     columnHead: {
       comments: "Commentaires",
       unreadComments: "Commentaires non lus",
+      shareAndPeople: "Partage et personnes",
       resizeLeftPanel: "Redimensionner le panneau gauche",
       resizeInspector: "Redimensionner l’inspecteur",
       whatsNew: "Nouveautés",
@@ -1102,6 +1103,9 @@ export default {
       deviceDesktop: "Bureau",
       deviceTablet: "Tablette",
       devicePhone: "Téléphone",
+      format: "Format",
+      formatResponsive: "Adaptatif",
+      formatFixed: "Fixe",
       size: "Taille",
       width: "Largeur",
       widthShort: "W",
@@ -1452,6 +1456,20 @@ export default {
         "Laissez une note sur un élément pour un collègue ou pour l’agent",
       interact: "Utiliser l’application en cours d’exécution",
       design: "Modifier sur le canevas",
+    },
+    askAgentBar: {
+      placeholder: "Demander à l’agent, ou sélectionner d’abord des calques",
+      placeholderSelection_one:
+        "Que doit faire l’agent avec {{count}} élément ?",
+      placeholderSelection_many: "Que doit faire l’agent avec ces {{count}} ?",
+      placeholderSelection_other: "Que doit faire l’agent avec ces {{count}} ?",
+      moreLayers: "+{{count}}",
+      escKey: "esc",
+      onIt: "L’agent s’en occupe",
+      onItWithLayers: "L’agent s’en occupe · {{layers}}",
+      openChat: "Ouvrir le chat",
+      sendFailed:
+        "Impossible d’envoyer ceci à l’agent. Votre message est revenu dans la barre.",
     },
     keyboardShortcuts: {
       title: "Raccourcis clavier",

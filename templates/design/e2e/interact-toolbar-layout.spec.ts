@@ -51,8 +51,14 @@ async function closeDevicePanel(page: Page): Promise<void> {
   await expect(page.locator(DEVICE_PANEL)).toHaveCount(0);
 }
 
+// oracle-change: the preset dropdown lists only the current device kind's presets, so a phone preset is reached through the Mobile kind first.
 async function pickDevice(page: Page, name: RegExp): Promise<void> {
   await openDevicePanel(page);
+  await page
+    .locator(
+      `${DEVICE_PANEL} [data-design-interact-device-kind] [aria-label="Mobile"]`,
+    )
+    .click();
   await page
     .locator(`${DEVICE_PANEL} [data-design-interact-device-preset]`)
     .click();
@@ -714,6 +720,15 @@ async function toggleCommentsAndExpectPanel(page: Page): Promise<void> {
   await expect(page.locator(COMMENTS_PANEL)).toHaveCount(0);
 }
 
+async function unfoldInteractActions(page: Page): Promise<void> {
+  const toggle = page.locator("[data-design-actions-island-toggle]");
+  await expect(toggle).toBeVisible();
+  await toggle.click();
+  await expect(
+    page.locator('[data-design-actions-island="open"]'),
+  ).toBeVisible();
+}
+
 test("a phone opens with the left drawer closed and Share, Comments and the mode switch in reach", async ({
   app,
   page,
@@ -757,6 +772,7 @@ test("Comments opens a visible panel in Design, Interact and minimal UI", async 
 
   await enterInteractOnceSettled(page);
   await expect(page.locator(CONTROL_SELECTORS.screen)).toBeVisible();
+  await unfoldInteractActions(page);
   await toggleCommentsAndExpectPanel(page);
   await page
     .locator('[data-design-bottom-toolbar] button[aria-label="Design"]')

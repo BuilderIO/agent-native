@@ -213,7 +213,7 @@ export function DesignBottomToolbar({
   onCommentPin: () => void;
   /** Comments need a signed-in commenter; a widget's write ticket does not cover them. */
   canComment: boolean;
-  onAskAgent?: () => void;
+  onAskAgent?: (() => void) | undefined;
   askAgentActive?: boolean;
   interactControls?: ReactNode;
   onSelectToEdit?: () => void;

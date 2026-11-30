@@ -1061,6 +1061,7 @@ export default {
     columnHead: {
       comments: "Comentarios",
       unreadComments: "Comentarios no leídos",
+      shareAndPeople: "Compartir y personas",
       resizeLeftPanel: "Cambiar tamaño del panel izquierdo",
       resizeInspector: "Cambiar tamaño del inspector",
       whatsNew: "Novedades",
@@ -1100,6 +1101,9 @@ export default {
       deviceDesktop: "Escritorio",
       deviceTablet: "Tableta",
       devicePhone: "Teléfono",
+      format: "Formato",
+      formatResponsive: "Responsivo",
+      formatFixed: "Fijo",
       size: "Tamaño",
       width: "Ancho",
       widthShort: "W",
@@ -1448,6 +1452,22 @@ export default {
         "Deja una nota en cualquier elemento para un compañero o para el agente",
       interact: "Usa la app en ejecución",
       design: "Edita en el lienzo",
+    },
+    askAgentBar: {
+      placeholder: "Pide algo al agente o selecciona capas primero",
+      placeholderSelection_one:
+        "¿Qué debe hacer el agente con {{count}} elemento?",
+      placeholderSelection_many:
+        "¿Qué debe hacer el agente con estos {{count}}?",
+      placeholderSelection_other:
+        "¿Qué debe hacer el agente con estos {{count}}?",
+      moreLayers: "+{{count}}",
+      escKey: "esc",
+      onIt: "El agente se está encargando",
+      onItWithLayers: "El agente se está encargando · {{layers}}",
+      openChat: "Abrir chat",
+      sendFailed:
+        "No se pudo enviar eso al agente. Tu mensaje sigue en la barra.",
     },
     keyboardShortcuts: {
       title: "Atajos de teclado",

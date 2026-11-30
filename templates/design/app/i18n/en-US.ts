@@ -979,6 +979,7 @@ export default {
     columnHead: {
       comments: "Comments",
       unreadComments: "Unread comments",
+      shareAndPeople: "Share and people",
       resizeLeftPanel: "Resize left panel",
       resizeInspector: "Resize inspector",
       whatsNew: "What’s new",
@@ -1018,6 +1019,9 @@ export default {
       deviceDesktop: "Desktop",
       deviceTablet: "Tablet",
       devicePhone: "Mobile",
+      format: "Format",
+      formatResponsive: "Responsive",
+      formatFixed: "Fixed",
       size: "Size",
       width: "Width",
       widthShort: "W",
@@ -1359,6 +1363,19 @@ export default {
       comment: "Leave a note on anything for a teammate or the agent",
       interact: "Use the running app",
       design: "Edit on the canvas",
+    },
+    askAgentBar: {
+      placeholder: "Ask agent, or select layers first",
+      placeholderSelection_one: "What should the agent do with this?",
+      placeholderSelection_other:
+        "What should the agent do with these {{count}}?",
+      moreLayers: "+{{count}}",
+      escKey: "esc",
+      onIt: "Agent is on it",
+      onItWithLayers: "Agent is on it · {{layers}}",
+      openChat: "Open chat",
+      sendFailed:
+        "Couldn't send that to the agent. Your prompt is back in the bar.",
     },
     keyboardShortcuts: {
       title: "Keyboard shortcuts",

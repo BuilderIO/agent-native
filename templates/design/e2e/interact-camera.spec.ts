@@ -102,6 +102,12 @@ test("the zoom control scales the preview, keeps its choice across devices and r
   await page
     .locator("[data-design-bottom-toolbar] [data-design-interact-device]")
     .click();
+  // oracle-change: the preset dropdown lists only the current device kind's presets, so a phone preset is reached through the Mobile kind first.
+  await page
+    .locator(
+      '[data-design-interact-device-panel] [data-design-interact-device-kind] [aria-label="Mobile"]',
+    )
+    .click();
   await page
     .locator(
       "[data-design-interact-device-panel] [data-design-interact-device-preset]",

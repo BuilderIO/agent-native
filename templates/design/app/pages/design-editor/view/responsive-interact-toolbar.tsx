@@ -19,9 +19,15 @@ export function renderInteractBrowserControls({
   editorModes,
   activeScreenId,
 }: InteractControlsArgs): ReactElement {
-  const { interactDeviceName, interactDeviceSize, handleInteractDeviceChange } =
-    editorActiveScreenAndGeometry;
   const {
+    interactDeviceName,
+    interactFormat,
+    setInteractFormat,
+    handleInteractDeviceChange,
+    handleInteractFixedSizeChange,
+  } = editorActiveScreenAndGeometry;
+  const {
+    interactPreviewSize,
     interactScreens,
     canGoBackInteractScreen,
     canGoForwardInteractScreen,
@@ -46,9 +52,12 @@ export function renderInteractBrowserControls({
       />
       <InteractDevicePanel
         deviceName={interactDeviceName}
-        width={interactDeviceSize.width}
-        height={interactDeviceSize.height}
+        format={interactFormat}
+        width={interactPreviewSize.width}
+        height={interactPreviewSize.height}
         onDeviceChange={handleInteractDeviceChange}
+        onFormatChange={setInteractFormat}
+        onFixedSizeChange={handleInteractFixedSizeChange}
         theme={
           interactPreviewTheme.pickerVisible
             ? {

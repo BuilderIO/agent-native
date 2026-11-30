@@ -19,6 +19,7 @@ import {
   snapInspectorDragWidth,
 } from "../inspector-width";
 import { rightInspectorPanelClassName } from "../minimal-inspector";
+import { InteractActionsIsland } from "./interact-actions-island";
 
 export function renderRightRail({
   editorCore,
@@ -34,6 +35,7 @@ export function renderRightRail({
   leftDrawerCoversCanvas,
   leftInset,
   commentsPanel,
+  reviewUnreadCount,
   editPanelProps,
 }: {
   editorCore: EditorCore;
@@ -49,6 +51,7 @@ export function renderRightRail({
   leftDrawerCoversCanvas: boolean;
   leftInset: number;
   commentsPanel: ReactElement | null;
+  reviewUnreadCount: number;
   editPanelProps: Omit<
     import("react").ComponentProps<typeof EditPanel>,
     "width"
@@ -74,6 +77,18 @@ export function renderRightRail({
     !leftDrawerCoversCanvas;
   const floatingBarVisible =
     urlScreenBar !== null && !minimalUi && !leftDrawerCoversCanvas;
+  const floatingActions =
+    mode === "interact" ? (
+      <InteractActionsIsland
+        label={t("designEditor.columnHead.shareAndPeople")}
+        unreadLabel={t("designEditor.columnHead.unreadComments")}
+        hasUnreadComments={reviewUnreadCount > 0}
+      >
+        {rightSidebarActions}
+      </InteractActionsIsland>
+    ) : (
+      rightSidebarActions
+    );
 
   return (
     <>
@@ -141,7 +156,7 @@ export function renderRightRail({
               data-design-floating-right-head
               className="pointer-events-auto min-w-0 max-w-[680px] shrink overflow-hidden rounded-lg border border-border bg-[var(--design-editor-panel-bg)] shadow-xl"
             >
-              {rightSidebarActions}
+              {floatingActions}
             </div>
           ) : null}
         </FloatingTopChrome>
@@ -169,7 +184,7 @@ export function renderRightRail({
                 data-design-minimal-bar="right"
                 className="pointer-events-auto min-w-0 max-w-full overflow-hidden rounded-lg border border-border bg-[var(--design-editor-panel-bg)] shadow-xl md:max-w-[680px]"
               >
-                {rightSidebarActions}
+                {floatingActions}
               </div>
             ) : (
               <div aria-hidden="true" style={{ width: rightSidebarWidth }} />

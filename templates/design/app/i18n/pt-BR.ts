@@ -1054,6 +1054,7 @@ export default {
     columnHead: {
       comments: "Comentários",
       unreadComments: "Comentários não lidos",
+      shareAndPeople: "Compartilhar e pessoas",
       resizeLeftPanel: "Redimensionar painel esquerdo",
       resizeInspector: "Redimensionar inspetor",
       whatsNew: "Novidades",
@@ -1093,6 +1094,9 @@ export default {
       deviceDesktop: "Desktop",
       deviceTablet: "Tablet",
       devicePhone: "Celular",
+      format: "Formato",
+      formatResponsive: "Responsivo",
+      formatFixed: "Fixo",
       size: "Tamanho",
       width: "Largura",
       widthShort: "W",
@@ -1441,6 +1445,21 @@ export default {
         "Deixe uma nota em qualquer elemento para um colega ou para o agente",
       interact: "Use o app em execução",
       design: "Edite na tela",
+    },
+    askAgentBar: {
+      placeholder: "Pergunte ao agente ou selecione camadas primeiro",
+      placeholderSelection_one: "O que o agente deve fazer com {{count}} item?",
+      placeholderSelection_many:
+        "O que o agente deve fazer com estes {{count}}?",
+      placeholderSelection_other:
+        "O que o agente deve fazer com estes {{count}}?",
+      moreLayers: "+{{count}}",
+      escKey: "esc",
+      onIt: "O agente está cuidando disso",
+      onItWithLayers: "O agente está cuidando disso · {{layers}}",
+      openChat: "Abrir chat",
+      sendFailed:
+        "Não foi possível enviar isso ao agente. Seu prompt voltou para a barra.",
     },
     keyboardShortcuts: {
       title: "Atalhos de teclado",

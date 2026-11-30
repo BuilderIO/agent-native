@@ -103,12 +103,17 @@ describe("InteractDevicePanel", () => {
     overrides: Partial<Parameters<typeof InteractDevicePanel>[0]> = {},
   ) {
     const onDeviceChange = vi.fn();
+    const onFormatChange = vi.fn();
+    const onFixedSizeChange = vi.fn();
     const host = await mount(
       <InteractDevicePanel
         deviceName="iPhone 17"
+        format="fixed"
         width={402}
         height={874}
         onDeviceChange={onDeviceChange}
+        onFormatChange={onFormatChange}
+        onFixedSizeChange={onFixedSizeChange}
         theme={theme()}
         {...overrides}
       />,
@@ -118,7 +123,14 @@ describe("InteractDevicePanel", () => {
     const panel = document.querySelector<HTMLElement>(
       "[data-design-interact-device-panel]",
     );
-    return { host, trigger, panel, onDeviceChange };
+    return {
+      host,
+      trigger,
+      panel,
+      onDeviceChange,
+      onFormatChange,
+      onFixedSizeChange,
+    };
   }
 
   const kinds = (panel: HTMLElement | null) =>
@@ -127,6 +139,37 @@ describe("InteractDevicePanel", () => {
         "[data-design-interact-device-kind] button",
       ) ?? [],
     );
+  const formatItems = (panel: HTMLElement | null) =>
+    Array.from(
+      panel?.querySelectorAll<HTMLElement>(
+        "[data-design-interact-format] button",
+      ) ?? [],
+    );
+  const sizeInput = (panel: HTMLElement | null, axis: "width" | "height") =>
+    must(
+      panel?.querySelector<HTMLInputElement>(
+        `input[aria-label='designEditor.responsiveInteract.${axis}']`,
+      ),
+    );
+  const presetTrigger = (panel: HTMLElement | null) =>
+    panel?.querySelector("[data-design-interact-device-preset]") ?? null;
+
+  async function type(input: HTMLInputElement, text: string, key?: string) {
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set?.call(input, text);
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    if (!key) return;
+    await act(async () => {
+      input.dispatchEvent(
+        new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }),
+      );
+    });
+  }
+
   const themeItems = (panel: HTMLElement | null) =>
     Array.from(
       panel?.querySelectorAll<HTMLElement>(
@@ -164,8 +207,47 @@ describe("InteractDevicePanel", () => {
     );
   });
 
-  it("shows W and H as readings, not inputs", async () => {
-    const { panel } = await openPanel();
+  it("puts Responsive and Fixed after the device kind, the current one on, and reports a pick", async () => {
+    const { panel, onFormatChange } = await openPanel();
+    const items = formatItems(panel);
+    expect(items.map((item) => item.textContent)).toEqual([
+      "designEditor.responsiveInteract.formatResponsive",
+      "designEditor.responsiveInteract.formatFixed",
+    ]);
+    expect(items.map((item) => item.getAttribute("data-state"))).toEqual([
+      "off",
+      "on",
+    ]);
+    const rows = Array.from(panel?.children ?? []);
+    const kindRow = rows.findIndex((row) =>
+      row.querySelector("[data-design-interact-device-kind]"),
+    );
+    const formatRow = rows.findIndex((row) =>
+      row.querySelector("[data-design-interact-format]"),
+    );
+    expect(kindRow).toBeGreaterThan(-1);
+    expect(formatRow).toBe(kindRow + 1);
+    await click(items[1]);
+    expect(onFormatChange).not.toHaveBeenCalled();
+    await click(items[0]);
+    expect(onFormatChange).toHaveBeenCalledExactlyOnceWith("responsive");
+  });
+
+  it("reads the pane's size on the toolbar button in both formats", async () => {
+    const { trigger } = await openPanel({
+      format: "responsive",
+      deviceName: 'MacBook Air 13"',
+      width: 1104,
+      height: 848,
+    });
+    expect(trigger?.textContent).toContain(
+      "designEditor.responsiveInteract.deviceSize|1104x848",
+    );
+  });
+
+  // oracle-change: W and H are typed-in fields in Fixed now; they stay read-only readings in Responsive, which is what this case covers
+  it("shows W and H as readings, not inputs, in Responsive", async () => {
+    const { panel } = await openPanel({ format: "responsive" });
     expect(panel?.querySelector("input")).toBeNull();
     expect(
       Array.from(panel?.querySelectorAll("output") ?? []).map((field) => [
@@ -178,16 +260,85 @@ describe("InteractDevicePanel", () => {
     ]);
   });
 
-  it("names the preset, and picks another through the preset dropdown", async () => {
+  it("types W and H in Fixed, committing on Enter and on blur", async () => {
+    const { panel, onFixedSizeChange } = await openPanel();
+    const width = sizeInput(panel, "width");
+    const height = sizeInput(panel, "height");
+    expect([width.value, height.value]).toEqual(["402", "874"]);
+    await type(width, "1280");
+    expect(onFixedSizeChange).not.toHaveBeenCalled();
+    await type(width, "1280", "Enter");
+    expect(onFixedSizeChange).toHaveBeenCalledExactlyOnceWith({ width: 1280 });
+    await type(height, "700");
+    await act(async () => {
+      height.dispatchEvent(new FocusEvent("focusout", { bubbles: true }));
+    });
+    expect(onFixedSizeChange).toHaveBeenLastCalledWith({ height: 700 });
+  });
+
+  it("drops an empty or Escaped entry instead of committing it", async () => {
+    const { panel, onFixedSizeChange } = await openPanel();
+    const width = sizeInput(panel, "width");
+    await type(width, "", "Enter");
+    expect(width.value).toBe("402");
+    await type(width, "900", "Escape");
+    expect(width.value).toBe("402");
+    await type(width, "402", "Enter");
+    expect(onFixedSizeChange).not.toHaveBeenCalled();
+  });
+
+  // oracle-change: the preset dropdown lists only the current device kind's presets, so it picks another phone instead of jumping to a desktop
+  it("names the preset, and picks another of its kind through the preset dropdown", async () => {
     const { panel, onDeviceChange } = await openPanel();
-    const preset = panel?.querySelector("[data-design-interact-device-preset]");
+    const preset = presetTrigger(panel);
     expect(preset?.textContent).toContain("iPhone 17");
-    await openSelect(preset ?? null);
-    const desktop = Array.from(
+    await openSelect(preset);
+    const options = Array.from(
       document.querySelectorAll<HTMLElement>("[role=option]"),
-    ).find((option) => option.textContent.includes("MacBook"));
-    await chooseSelectOption(desktop);
-    expect(onDeviceChange).toHaveBeenCalledWith('MacBook Air 13"');
+    );
+    expect(options.map((option) => option.textContent)).toEqual([
+      "iPhone SEdesignEditor.responsiveInteract.deviceSize|320x568",
+      "iPhone 17designEditor.responsiveInteract.deviceSize|402x874",
+      "iPhone 17 Pro MaxdesignEditor.responsiveInteract.deviceSize|440x956",
+      "Android CompactdesignEditor.responsiveInteract.deviceSize|412x917",
+    ]);
+    await chooseSelectOption(
+      options.find((option) => option.textContent.includes("Pro Max")),
+    );
+    expect(onDeviceChange).toHaveBeenCalledWith("iPhone 17 Pro Max");
+  });
+
+  it("shows the preset dropdown only in Fixed, and not for a kind with one preset", async () => {
+    let { panel } = await openPanel({ format: "responsive" });
+    expect(presetTrigger(panel)).toBeNull();
+    for (const unmount of unmounts.splice(0).reverse()) await unmount();
+    ({ panel } = await openPanel({
+      deviceName: 'MacBook Air 13"',
+      width: 1440,
+      height: 900,
+    }));
+    expect(presetTrigger(panel)).toBeNull();
+    for (const unmount of unmounts.splice(0).reverse()) await unmount();
+    ({ panel } = await openPanel({
+      deviceName: 'iPad Pro 11" Portrait',
+      width: 834,
+      height: 1194,
+    }));
+    expect(presetTrigger(panel)).not.toBeNull();
+  });
+
+  it("offers every preset from Custom, so it can be left", async () => {
+    const { panel } = await openPanel({
+      deviceName: "Custom",
+      width: 1000,
+      height: 700,
+    });
+    await openSelect(presetTrigger(panel));
+    const options = Array.from(
+      document.querySelectorAll<HTMLElement>("[role=option]"),
+    );
+    expect(options).toHaveLength(8);
+    expect(options[0]?.getAttribute("aria-disabled")).toBe("true");
   });
 
   it("shows a screen that matches no preset as Custom with its size and no kind", async () => {

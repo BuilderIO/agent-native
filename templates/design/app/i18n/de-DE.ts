@@ -1069,6 +1069,7 @@ export default {
     columnHead: {
       comments: "Kommentare",
       unreadComments: "Ungelesene Kommentare",
+      shareAndPeople: "Teilen und Personen",
       resizeLeftPanel: "Linkes Panel anpassen",
       resizeInspector: "Inspektor anpassen",
       whatsNew: "Neuigkeiten",
@@ -1108,6 +1109,9 @@ export default {
       deviceDesktop: "Desktop",
       deviceTablet: "Tablet",
       devicePhone: "Telefon",
+      format: "Format",
+      formatResponsive: "Responsiv",
+      formatFixed: "Fest",
       size: "Größe",
       width: "Breite",
       widthShort: "W",
@@ -1458,6 +1462,19 @@ export default {
         "Eine Notiz zu allem hinterlassen, für ein Teammitglied oder den Agenten",
       interact: "Die laufende App verwenden",
       design: "Auf der Zeichenfläche bearbeiten",
+    },
+    askAgentBar: {
+      placeholder: "Agent fragen oder zuerst Ebenen auswählen",
+      placeholderSelection_one: "Was soll der Agent mit {{count}} Element tun?",
+      placeholderSelection_other:
+        "Was soll der Agent mit diesen {{count}} tun?",
+      moreLayers: "+{{count}}",
+      escKey: "esc",
+      onIt: "Agent kümmert sich darum",
+      onItWithLayers: "Agent kümmert sich darum · {{layers}}",
+      openChat: "Chat öffnen",
+      sendFailed:
+        "Das konnte nicht an den Agenten gesendet werden. Dein Prompt ist zurück in der Leiste.",
     },
     keyboardShortcuts: {
       title: "Tastenkürzel",

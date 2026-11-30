@@ -1126,6 +1126,9 @@ export default {
       deviceDesktop: "桌面",
       deviceTablet: "平板",
       devicePhone: "手機",
+      format: "格式",
+      formatResponsive: "響應式",
+      formatFixed: "固定",
       size: "尺寸",
       width: "寬度",
       widthShort: "W",
@@ -1332,6 +1335,7 @@ export default {
     columnHead: {
       comments: "留言",
       unreadComments: "未讀留言",
+      shareAndPeople: "分享與成員",
       resizeLeftPanel: "調整左側面板大小",
       resizeInspector: "調整檢查器大小",
       whatsNew: "新功能",
@@ -1902,6 +1906,16 @@ export default {
       sourceLocationSnapshotFailed: "無法檢查此預覽的原始碼位置。",
       designStateLiveScreen:
         "無法在即時頁面上預覽設計狀態：它的內容是正在執行的應用程式，而不是文件。",
+    },
+    askAgentBar: {
+      placeholder: "詢問代理，或先選取圖層",
+      placeholderSelection_other: "要讓代理對這 {{count}} 項做什麼？",
+      moreLayers: "+{{count}}",
+      escKey: "esc",
+      onIt: "代理正在處理",
+      onItWithLayers: "代理正在處理 · {{layers}}",
+      openChat: "開啟聊天",
+      sendFailed: "無法將其傳送給代理。你的提示已放回輸入列。",
     },
     keyboardShortcuts: {
       title: "鍵盤快速鍵",

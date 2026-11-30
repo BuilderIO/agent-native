@@ -147,7 +147,6 @@ export function renderSingleScreenCanvas({
     handleLiveEditCapabilityChange,
     handleLiveEditRegistrationCapabilityChange,
     handleActiveScreenRuntimeReload,
-    interactDeviceSize,
   } = editorActiveScreenAndGeometry;
   const {
     activeContent,
@@ -226,6 +225,7 @@ export function renderSingleScreenCanvas({
   const {
     responsiveInteractActive,
     interactZoom,
+    interactPreviewSize,
     previewColorScheme,
     screenReloadNonces,
     handleExitReviewCommentMode,
@@ -458,11 +458,11 @@ export function renderSingleScreenCanvas({
         appStarting={fusionAppStarting}
         previewWidthPx={
           responsiveInteractActive
-            ? interactDeviceSize.width
+            ? interactPreviewSize.width
             : activeBreakpointWidthState
         }
         previewHeightPx={
-          responsiveInteractActive ? interactDeviceSize.height : undefined
+          responsiveInteractActive ? interactPreviewSize.height : undefined
         }
         onComponentSourceJump={handleComponentSourceJump}
         gradientEditTarget={inScreenGradientEditTarget}
