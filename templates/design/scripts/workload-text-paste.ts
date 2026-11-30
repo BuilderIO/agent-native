@@ -7,7 +7,13 @@ import { digest } from "./workload-fixtures.ts";
 
 function contents(node: Tree.Node): string {
   if (node.nodeName === "#text") return (node as Tree.TextNode).value;
-  if (node.nodeName === "br") return "\n";
+  if (node.nodeName === "br") {
+    return node.attrs.some(
+      ({ name }) => name === "data-an-text-paste-placeholder",
+    )
+      ? ""
+      : "\n";
+  }
   if (!("childNodes" in node)) return "";
   return node.childNodes
     .map(
@@ -58,9 +64,14 @@ export async function pasteWorkout(
   const start = performance.now();
   await page.keyboard.press("ControlOrMeta+v");
   emit("native-paste-key-returned", { ms: performance.now() - start });
+  const pasted = boxes(parse(await edit.evaluate((node) => node.outerHTML)));
+  assert.deepEqual(pasted.map(digest), [digest(text)]);
+  assert.ok(text.endsWith("\n"), "The fixture must exercise a terminal line");
+  await page.keyboard.press("x");
+  emit("native-post-paste-type-returned", { ms: performance.now() - start });
   await page.keyboard.press("ControlOrMeta+Enter");
   emit("native-commit-key-returned", { ms: performance.now() - start });
-  const expectedHash = digest(text);
+  const expectedHash = digest(text + "x");
   async function verify(count: number, hash = expectedHash) {
     const deadline = performance.now() + 25000;
     let last:
