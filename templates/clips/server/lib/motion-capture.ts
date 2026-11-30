@@ -404,6 +404,50 @@ export async function startCapture(args: {
   }
 }
 
+const REARM_NEXT =
+  "To record again, ask the person to arm a surface in Clips first.";
+
+function asSentence(text: string): string {
+  const trimmed = text.trim();
+  return /[.!?]$/.test(trimmed) ? trimmed : `${trimmed}.`;
+}
+
+export function captureSessionMessage(status: {
+  id: string;
+  state: string;
+  recordingId: string | null;
+  error: string | null;
+  mediaStatus: string | null;
+  mediaReady: boolean;
+  mediaProblem: string | null;
+}): string {
+  const { id, state, recordingId } = status;
+  switch (state) {
+    case "queued":
+    case "starting":
+    case "beginning":
+      return `Capture ${id} is ${state} and not recording yet. Poll get-capture-session until state is "recording" before you act on the page.`;
+    case "recording":
+      return `Capture ${id} is recording. Act on the page now, marking moments with mark-capture as you go, then call stop-capture.`;
+    case "stop-requested":
+      return `Stop requested for capture ${id}. Poll get-capture-session until it ends: a take stopped before it was recording is discarded, and one stopped while recording is saved.`;
+    case "finalizing":
+      return `Capture ${id} stopped and its Clip is being saved. Poll get-capture-session until state is "complete" and mediaReady is true.`;
+    case "complete":
+      if (status.mediaReady)
+        return `Capture ${id} is complete and Clip ${recordingId ?? "(unknown)"} is ready. ${REARM_NEXT}`;
+      if (status.mediaProblem)
+        return `Capture ${id} is complete, but Clip ${recordingId ?? "(unknown)"} isn't ready: ${asSentence(status.mediaProblem)} Waiting won't fix this, so tell the person.`;
+      return `Capture ${id} is complete and Clip ${recordingId ?? "(unknown)"} is still processing (${status.mediaStatus ?? "status unknown"}). Poll get-capture-session until mediaReady is true.`;
+    case "failed":
+      return `Capture ${id} failed: ${asSentence(status.error ?? "no reason was given")} If the person's browser still shows a recording, ask them to stop it. ${REARM_NEXT}`;
+    case "cancelled":
+      return `Capture ${id} was cancelled${status.error ? `: ${asSentence(status.error)}` : "."} ${REARM_NEXT}`;
+    default:
+      return `Capture ${id} is ${state}.`;
+  }
+}
+
 export async function getCaptureSession(id: string) {
   let session = await requireCaptureSession(id);
   let host = await requireHost(session.hostId);
@@ -445,16 +489,23 @@ export async function getCaptureSession(id: string) {
       mediaProblem = recording?.failureReason ?? null;
     }
   }
+  const mediaReady = mediaStatus === "ready";
   return {
     ...session,
     recorderConnected:
       host.state === "armed" && Date.parse(host.expiresAt) > Date.now(),
     mediaStatus,
-    mediaReady: mediaStatus === "ready",
+    mediaReady,
     mediaProblem,
     markers: entries,
     timingNote:
       "Marker mediaTimeMs is the recorder receipt time. The request lies within [mediaTimeMs - uncertaintyMs, mediaTimeMs + uncertaintyMs]; this is intent/endpoint timing, never exact input-to-paint timing.",
+    message: captureSessionMessage({
+      ...session,
+      mediaStatus,
+      mediaReady,
+      mediaProblem,
+    }),
   };
 }
 
@@ -504,6 +555,17 @@ export async function stopCapture(id: string) {
     .returning({ id: sessions.id });
   if (!changed.length) await requireCaptureSession(id);
   return getCaptureSession(id);
+}
+
+export function captureMarkerMessage(marker: {
+  id: string;
+  label: string;
+  mediaTimeMs: number | null;
+  uncertaintyMs: number | null;
+}): string {
+  if (marker.mediaTimeMs === null)
+    return `Marker ${marker.id} ("${marker.label}") is saved. The recorder places it in the video shortly: read its mediaTimeMs from get-capture-session's markers before you rely on it.`;
+  return `Marker ${marker.id} ("${marker.label}") is at ${marker.mediaTimeMs} ms, give or take ${marker.uncertaintyMs ?? 0} ms.`;
 }
 
 export async function addCaptureMarker(args: {
@@ -835,9 +897,13 @@ export async function acknowledgeCaptureMarker(args: {
   const session = await requireCaptureSession(args.sessionId);
   if (session.hostId !== host.id || host.activeSessionId !== session.id)
     throw new Error("Recorder does not own marker session.");
+  const mediaTimeMs = Math.round(args.mediaTimeMs);
+  const uncertaintyMs = Math.ceil(
+    args.uncertaintyMs + Math.abs(mediaTimeMs - args.mediaTimeMs),
+  );
   const result = await getDb()
     .update(markers)
-    .set({ mediaTimeMs: args.mediaTimeMs, uncertaintyMs: args.uncertaintyMs })
+    .set({ mediaTimeMs, uncertaintyMs })
     .where(
       and(
         eq(markers.id, args.markerId),

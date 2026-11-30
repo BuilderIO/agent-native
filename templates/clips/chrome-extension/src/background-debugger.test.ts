@@ -20,6 +20,7 @@ async function restoreRecording(
   vi.spyOn(Date, "now").mockReturnValue(NOW);
   const attached: number[] = [];
   const detached: number[] = [];
+  const createdTabs: string[] = [];
   const failedDetaches = new Set<number>();
   const heldDetaches = new Set<number>();
   const pendingDetaches = new Map<number, () => void>();
@@ -79,6 +80,10 @@ async function restoreRecording(
       },
     },
     tabs: {
+      create: ({ url }: { url: string }, callback?: () => void) => {
+        createdTabs.push(url);
+        callback?.();
+      },
       get: async (tabId: number) => {
         if (failLookup?.(tabId, attached))
           throw new Error(`lookup failed: ${tabId}`);
@@ -155,6 +160,7 @@ async function restoreRecording(
   return {
     attached,
     detached,
+    createdTabs,
     failedDetaches,
     heldDetaches,
     debuggerTabs,
@@ -421,6 +427,32 @@ describe("background debugger restore", () => {
     );
     expect(result.attached).toEqual([1, 7]);
     expect(result.detached).toEqual([7]);
+  });
+});
+
+describe("background saved take", () => {
+  it.each([
+    ["opens a person's saved Clip in a new tab", {}, 1],
+    [
+      "leaves the person's tabs alone when an agent take is saved",
+      { agentCapture: true },
+      0,
+    ],
+  ])("%s", async (_title, fields, opened) => {
+    const harness = await restoreRecording(
+      [{ tabId: 1, windowId: 1, lastActiveMs: NOW }],
+      { 1: 1 },
+      undefined,
+      undefined,
+      {
+        ...fields,
+        status: "complete",
+        clipsBaseUrl: "https://clips.example.test",
+      },
+    );
+
+    expect(harness.createdTabs).toHaveLength(opened);
+    expect(harness.stored.activeNativeRecording).toBeUndefined();
   });
 });
 

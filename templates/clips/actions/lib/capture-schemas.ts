@@ -28,6 +28,10 @@ export const captureMarkerSchema = z.object({
   uncertaintyMs: z.number().nullable(),
 });
 
+export const captureMarkResultSchema = captureMarkerSchema.extend({
+  message: z.string(),
+});
+
 export const captureHostSchema = z.object({
   id: z.string(),
   kind: z.string(),
@@ -49,6 +53,11 @@ export const captureSessionStatusSchema = captureSessionSchema.extend({
   mediaProblem: z.string().nullable(),
   markers: z.array(captureMarkerSchema),
   timingNote: z.string(),
+  message: z.string(),
+});
+
+export const captureStartSchema = captureSessionSchema.extend({
+  message: z.string(),
 });
 
 export const captureHostTransportSchema = z.union([

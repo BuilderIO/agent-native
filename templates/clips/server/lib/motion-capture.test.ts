@@ -27,7 +27,10 @@ import {
   CAPTURE_DISARMED_BEFORE_START_ERROR,
   CAPTURE_OUTCOME_UNCONFIRMED_ERROR,
   CAPTURE_RECOVERY_GRACE_MS,
+  acknowledgeCaptureMarker,
   addCaptureMarker,
+  captureMarkerMessage,
+  captureSessionMessage,
   getCaptureSession,
   listCaptureHosts,
   pollCaptureHost,
@@ -652,13 +655,74 @@ it("says why a take's media is stuck, and drops the reason once it is ready", as
       mediaStatus: "uploading",
       mediaReady: false,
       mediaProblem: "Video storage is not connected yet.",
+      message: expect.stringContaining("Waiting won't fix this"),
     }),
   );
   await client.query("UPDATE recordings SET status = 'ready' WHERE id = $1", [
     "media-problem-recording",
   ]);
   expect(await getCaptureSession(session.id)).toEqual(
-    expect.objectContaining({ mediaReady: true, mediaProblem: null }),
+    expect.objectContaining({
+      mediaReady: true,
+      mediaProblem: null,
+      message: expect.stringContaining("Clip media-problem-recording is ready"),
+    }),
+  );
+});
+
+const messageStatus = {
+  id: "cap-1",
+  recordingId: null,
+  error: null,
+  mediaStatus: null,
+  mediaReady: false,
+  mediaProblem: null,
+};
+
+it.each([
+  ["queued", 'Poll get-capture-session until state is "recording"'],
+  ["starting", 'Poll get-capture-session until state is "recording"'],
+  ["beginning", 'Poll get-capture-session until state is "recording"'],
+  [
+    "recording",
+    "marking moments with mark-capture as you go, then call stop-capture.",
+  ],
+  ["stop-requested", "one stopped while recording is saved"],
+  ["finalizing", 'until state is "complete" and mediaReady is true'],
+])("tells an agent what to do next while a take is %s", (state, next) => {
+  expect(captureSessionMessage({ ...messageStatus, state })).toContain(next);
+});
+
+it("tells an agent to wait for a complete take's media, then that it is ready", () => {
+  const complete = {
+    ...messageStatus,
+    state: "complete",
+    recordingId: "rec-1",
+    mediaStatus: "processing",
+  };
+  expect(captureSessionMessage(complete)).toContain(
+    "Clip rec-1 is still processing (processing). Poll get-capture-session until mediaReady is true.",
+  );
+  expect(
+    captureSessionMessage({
+      ...complete,
+      mediaStatus: "ready",
+      mediaReady: true,
+    }),
+  ).toContain("Clip rec-1 is ready. To record again, ask the person to arm");
+});
+
+it("gives the reason and the person's next step when a take fails or is cancelled", () => {
+  const failed = captureSessionMessage({
+    ...messageStatus,
+    state: "failed",
+    error: "Recorder lease expired",
+  });
+  expect(failed).toContain("Capture cap-1 failed: Recorder lease expired. If");
+  expect(failed).toContain("still shows a recording, ask them to stop it");
+  expect(failed).toContain("ask the person to arm a surface in Clips first");
+  expect(captureSessionMessage({ ...messageStatus, state: "cancelled" })).toBe(
+    "Capture cap-1 was cancelled. To record again, ask the person to arm a surface in Clips first.",
   );
 });
 
@@ -842,6 +906,43 @@ it("keeps a take stopped after READY and saves it as complete", async () => {
       kind: "observed-endpoint",
     }),
   ).rejects.toThrow("this one is complete");
+});
+
+it("stores a marker's place in whole milliseconds without narrowing its bound", async () => {
+  const { host, session, auth } = await startedTake("marker-rounding");
+  await reportCaptureHost({ ...auth, state: "beginning" });
+  await insertRecording("marker-rounding-recording");
+  await reportCaptureHost({
+    ...auth,
+    state: "recording",
+    recordingId: "marker-rounding-recording",
+    startedAtMs: 100,
+    startUncertaintyMs: 1,
+  });
+  const marker = await addCaptureMarker({
+    sessionId: session.id,
+    requestId: "click",
+    label: "click the button",
+    kind: "action-intent",
+  });
+  expect(captureMarkerMessage(marker)).toContain(
+    "read its mediaTimeMs from get-capture-session's markers",
+  );
+  await acknowledgeCaptureMarker({
+    hostId: host.id,
+    secret: host.secret,
+    sessionId: session.id,
+    markerId: marker.id,
+    mediaTimeMs: 1204.3,
+    uncertaintyMs: 1062.6000000001,
+  });
+  const { markers } = await getCaptureSession(session.id);
+  expect(markers).toEqual([
+    expect.objectContaining({ mediaTimeMs: 1204, uncertaintyMs: 1063 }),
+  ]);
+  expect(markers.map((placed) => captureMarkerMessage(placed))).toEqual([
+    `Marker ${marker.id} ("click the button") is at 1204 ms, give or take 1063 ms.`,
+  ]);
 });
 
 it("shows an outcome the recorder has not delivered and clears it once delivered", async () => {
