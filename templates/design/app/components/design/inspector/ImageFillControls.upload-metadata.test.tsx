@@ -14,6 +14,9 @@ const uploadStatus = vi.hoisted(() => ({
   value: { isSuccess: true, data: { configured: true } },
 }));
 
+const toastError = vi.hoisted(() => vi.fn());
+
+vi.mock("sonner", () => ({ toast: { error: toastError } }));
 vi.mock("@agent-native/core/client/hooks", () => ({
   callAction: uploadAction.call,
 }));
@@ -287,6 +290,28 @@ describe("ImageFillControls upload metadata", () => {
       ],
       [{ url: "", fit: "fill" }],
     ]);
+  });
+
+  it("reports a failed upload after the picker has closed", async () => {
+    const resolvers = deferredUploadActions();
+    const onChange = vi.fn();
+    await renderControls({
+      url: "",
+      fit: "fill",
+      targetKey: "file-a:layer-a",
+      onChange,
+    });
+
+    await pickFile();
+    await act(async () => root.unmount());
+    await resolveUpload(resolvers[0]!, { error: "Storage unavailable" });
+
+    expect(toastError).toHaveBeenCalledWith(
+      "designEditor.import.errors.uploadFailed",
+      { description: "Storage unavailable" },
+    );
+    expect(onChange).not.toHaveBeenCalled();
+    root = createRoot(container);
   });
 
   it("keeps the newest request for a target across component remounts", async () => {
