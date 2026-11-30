@@ -1,0 +1,226 @@
+diff --git a/templates/design/app/components/design/DesignCanvas.tsx b/templates/design/app/components/design/DesignCanvas.tsx
+index 0f9a3794fa..da5e49a316 100644
+--- a/templates/design/app/components/design/DesignCanvas.tsx
++++ b/templates/design/app/components/design/DesignCanvas.tsx
+@@ -121,7 +121,7 @@ import type {
+   ReviewBoardGeometry,
+ } from "../../../shared/review-anchor";
+ import { isTrustedCanvasBridgeMessage } from "./bridge-security";
+-import { hydrateInitialSourceTokens } from "./bridge/source-token-hydration";
++import { compileEditorBridgeScript } from "./bridge/source-token-hydration";
+ import { isCanvasOverlayInteractionTarget } from "./canvas-interactions/review-overlay-interaction";
+ import { appendContentSizeReporter } from "./design-canvas/content-size-report";
+ import {
+@@ -549,11 +549,11 @@ function createEditorBridgeThemeScript(vars: Record<string, string>) {
+ `;
+ }
+ 
+-const EDITOR_CHROME_BRIDGE_SCRIPT = `
++const renderEditorChromeBridge = compileEditorBridgeScript(`
+ <script type="module" data-agent-native-editor-chrome-bridge>
+ ${editorChromeBridgeScript}
+ </script>
+-`;
++`);
+ 
+ /**
+  * A markup document replaced by the Interact or Edit one. It stays under its
+@@ -1203,42 +1203,21 @@ function buildEditorChromeBridgeScript(args: {
+ }) {
+   return (
+     createEditorBridgeThemeScript(readEditorBridgeThemeVars()) +
+-    hydrateInitialSourceTokens(
+-      EDITOR_CHROME_BRIDGE_SCRIPT.replace(
+-        "__READ_ONLY__",
+-        args.readOnly ? "true" : "false",
+-      )
+-        .replace("__TEXT_EDITING_ENABLED__", args.editMode ? "true" : "false")
+-        .replace("__EDITOR_CHROME_SCALE_X__", String(args.editorChromeScaleX))
+-        .replace("__EDITOR_CHROME_SCALE_Y__", String(args.editorChromeScaleY))
+-        .replace("__DESIGN_CANVAS_SCREEN_ID__", JSON.stringify(args.screenId))
+-        .replace(
+-          "__DESIGN_CANVAS_BOARD_SURFACE__",
+-          args.boardSurface ? "true" : "false",
+-        )
+-        .replace(
+-          "__DESIGN_CANVAS_CONTENT_OFFSET_X__",
+-          String(Math.round(args.contentOffsetX)),
+-        )
+-        .replace(
+-          "__DESIGN_CANVAS_CONTENT_OFFSET_Y__",
+-          String(Math.round(args.contentOffsetY)),
+-        )
+-        .replace(
+-          "__RUNTIME_LAYER_SNAPSHOT_ENABLED__",
+-          args.runtimeLayerSnapshotEnabled ? "true" : "false",
+-        )
+-        .replace(
+-          "__LIVE_REFLOW_ENABLED__",
+-          LIVE_REFLOW_ENABLED ? "true" : "false",
+-        )
+-        .replace(
+-          "__SELECTED_LAYER_DRAG_PRIORITY__",
+-          SELECTED_LAYER_DRAG_PRIORITY_ENABLED ? "true" : "false",
+-        ),
+-      args.initialSourceHead,
+-      args.initialSourceOwnership,
+-    )
++    renderEditorChromeBridge({
++      __READ_ONLY__: args.readOnly,
++      __TEXT_EDITING_ENABLED__: args.editMode,
++      __EDITOR_CHROME_SCALE_X__: args.editorChromeScaleX,
++      __EDITOR_CHROME_SCALE_Y__: args.editorChromeScaleY,
++      __DESIGN_CANVAS_SCREEN_ID__: args.screenId,
++      __DESIGN_CANVAS_BOARD_SURFACE__: args.boardSurface,
++      __DESIGN_CANVAS_CONTENT_OFFSET_X__: Math.round(args.contentOffsetX),
++      __DESIGN_CANVAS_CONTENT_OFFSET_Y__: Math.round(args.contentOffsetY),
++      __RUNTIME_LAYER_SNAPSHOT_ENABLED__: args.runtimeLayerSnapshotEnabled,
++      __LIVE_REFLOW_ENABLED__: LIVE_REFLOW_ENABLED,
++      __SELECTED_LAYER_DRAG_PRIORITY__: SELECTED_LAYER_DRAG_PRIORITY_ENABLED,
++      __INITIAL_SOURCE_HEAD__: args.initialSourceHead,
++      __INITIAL_SOURCE_OWNERSHIP__: args.initialSourceOwnership,
++    })
+   );
+ }
+ 
+@@ -3667,50 +3646,19 @@ export function DesignCanvas({
+       contentOffsetY: embeddedFrame?.contentOffsetY ?? 0,
+       fitBodyToFrame: fitRootBodyToFrame ?? !boardSurface,
+     });
+-    const editorChromeBridge =
+-      createEditorBridgeThemeScript(readEditorBridgeThemeVars()) +
+-      hydrateInitialSourceTokens(
+-        EDITOR_CHROME_BRIDGE_SCRIPT.replace(
+-          "__READ_ONLY__",
+-          readOnly ? "true" : "false",
+-        )
+-          .replace("__TEXT_EDITING_ENABLED__", editMode ? "true" : "false")
+-          .replace(
+-            "__EDITOR_CHROME_SCALE_X__",
+-            String(effectiveEditorChromeScaleX),
+-          )
+-          .replace(
+-            "__EDITOR_CHROME_SCALE_Y__",
+-            String(effectiveEditorChromeScaleY),
+-          )
+-          .replace(
+-            "__DESIGN_CANVAS_SCREEN_ID__",
+-            JSON.stringify(screenId ?? contentKey ?? ""),
+-          )
+-          .replace(
+-            "__DESIGN_CANVAS_BOARD_SURFACE__",
+-            boardSurface ? "true" : "false",
+-          )
+-          .replace(
+-            "__DESIGN_CANVAS_CONTENT_OFFSET_X__",
+-            String(Math.round(embeddedFrame?.contentOffsetX ?? 0)),
+-          )
+-          .replace(
+-            "__DESIGN_CANVAS_CONTENT_OFFSET_Y__",
+-            String(Math.round(embeddedFrame?.contentOffsetY ?? 0)),
+-          )
+-          .replace("__RUNTIME_LAYER_SNAPSHOT_ENABLED__", "false")
+-          .replace(
+-            "__LIVE_REFLOW_ENABLED__",
+-            LIVE_REFLOW_ENABLED ? "true" : "false",
+-          )
+-          .replace(
+-            "__SELECTED_LAYER_DRAG_PRIORITY__",
+-            SELECTED_LAYER_DRAG_PRIORITY_ENABLED ? "true" : "false",
+-          ),
+-        sourceHeadInnerHtml(localizedContent),
+-        initialSourceOwnershipJson(frameContent),
+-      );
++    const editorChromeBridge = buildEditorChromeBridgeScript({
++      readOnly,
++      editMode,
++      editorChromeScaleX: effectiveEditorChromeScaleX,
++      editorChromeScaleY: effectiveEditorChromeScaleY,
++      screenId: screenId ?? contentKey ?? "",
++      boardSurface,
++      contentOffsetX: embeddedFrame?.contentOffsetX ?? 0,
++      contentOffsetY: embeddedFrame?.contentOffsetY ?? 0,
++      runtimeLayerSnapshotEnabled: false,
++      initialSourceHead: sourceHeadInnerHtml(localizedContent),
++      initialSourceOwnership: initialSourceOwnershipJson(frameContent),
++    });
+     const imageDiagBridge = "";
+     const bridgeToInject =
+       sourceProvenanceBootstrap(iframeSourceProvenance) +
+diff --git a/templates/design/app/components/design/bridge/source-token-hydration.spec.ts b/templates/design/app/components/design/bridge/source-token-hydration.spec.ts
+index 75fd5ec8fd..7ddc4f8eb8 100644
+--- a/templates/design/app/components/design/bridge/source-token-hydration.spec.ts
++++ b/templates/design/app/components/design/bridge/source-token-hydration.spec.ts
+@@ -1,6 +1,6 @@
+ import { describe, expect, it } from "vitest";
+ 
+-import { hydrateInitialSourceTokens } from "./source-token-hydration";
++import { compileEditorBridgeScript } from "./source-token-hydration";
+ 
+ // oracle-change: removed the byte-identical-to-previous-output case, a copy of the hydrator; the source token literal case pins the output
+ 
+@@ -9,18 +9,17 @@ const INITIAL_SOURCE_OWNERSHIP_TOKEN = "__INITIAL_SOURCE_OWNERSHIP__";
+ const BRIDGE_TEMPLATE = `const sourceHead = ${INITIAL_SOURCE_HEAD_TOKEN};
+ const sourceOwnership = ${INITIAL_SOURCE_OWNERSHIP_TOKEN};`;
+ 
+-describe("hydrateInitialSourceTokens", () => {
++describe("compileEditorBridgeScript", () => {
+   it("preserves source token literals and escapes closing script text", () => {
+     const initialSourceHead = `<meta content="${INITIAL_SOURCE_OWNERSHIP_TOKEN}"><meta content="</script>">`;
+     const initialSourceOwnership = JSON.stringify({
+       className: INITIAL_SOURCE_HEAD_TOKEN,
+       style: `--authored: "${INITIAL_SOURCE_HEAD_TOKEN}"`,
+     });
+-    const hydrated = hydrateInitialSourceTokens(
+-      BRIDGE_TEMPLATE,
+-      initialSourceHead,
+-      initialSourceOwnership,
+-    );
++    const hydrated = compileEditorBridgeScript(BRIDGE_TEMPLATE)({
++      [INITIAL_SOURCE_HEAD_TOKEN]: initialSourceHead,
++      [INITIAL_SOURCE_OWNERSHIP_TOKEN]: initialSourceOwnership,
++    });
+ 
+     expect(hydrated).toContain(INITIAL_SOURCE_OWNERSHIP_TOKEN);
+     expect(hydrated).toContain(INITIAL_SOURCE_HEAD_TOKEN);
+diff --git a/templates/design/app/components/design/bridge/source-token-hydration.ts b/templates/design/app/components/design/bridge/source-token-hydration.ts
+index 792892b43c..d80d008889 100644
+--- a/templates/design/app/components/design/bridge/source-token-hydration.ts
++++ b/templates/design/app/components/design/bridge/source-token-hydration.ts
+@@ -1,21 +1,16 @@
+-const INITIAL_SOURCE_HEAD_TOKEN = "__INITIAL_SOURCE_HEAD__";
+-
+-function inlineScriptJson(value: string): string {
+-  return JSON.stringify(value).replace(/</g, "\\u003c");
+-}
+-
+-export function hydrateInitialSourceTokens(
+-  script: string,
+-  initialSourceHead: string,
+-  initialSourceOwnership: string,
+-): string {
+-  return script.replace(
+-    /__INITIAL_SOURCE_HEAD__|__INITIAL_SOURCE_OWNERSHIP__/g,
+-    (token) =>
+-      inlineScriptJson(
+-        token === INITIAL_SOURCE_HEAD_TOKEN
+-          ? initialSourceHead
+-          : initialSourceOwnership,
+-      ),
+-  );
++export function compileEditorBridgeScript(script: string) {
++  const parts = script.split(/(__[A-Z][A-Z_]*__)/g);
++  return (values: Readonly<Record<string, string | number | boolean>>) => {
++    const output = parts.slice();
++    for (let i = 1; i < parts.length; i += 2) {
++      const value = values[parts[i]!];
++      if (value !== undefined) {
++        output[i] =
++          typeof value === "string"
++            ? JSON.stringify(value).replace(/</g, "\\u003c")
++            : String(value);
++      }
++    }
++    return output.join("");
++  };
+ }

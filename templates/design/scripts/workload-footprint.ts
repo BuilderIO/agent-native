@@ -786,6 +786,12 @@ try {
     const id = await create();
     pages.push(home);
     await open(home, id);
+    const frame = home.locator("iframe[data-design-preview-iframe]").first();
+    const screenshot = await frame.screenshot({ animations: "disabled" });
+    emit("path-visual-reference", {
+      sha256: digest(screenshot),
+      pngBytes: screenshot.length,
+    });
     await nativeEdit(home);
     await dragPath(home);
   } else if (workload === "chrome-blank" || workload === "dashboard") {
