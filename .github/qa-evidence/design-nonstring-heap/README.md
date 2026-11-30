@@ -123,3 +123,20 @@ The instrumented production build completed all eight rounds of the 48-screen du
 | After settling | 595.24 | 630.03 |
 
 At the second idle checkpoint the caches held 158 entries with 131.72 million UTF-16 code units across keys. That sum counts each cache separately, including any shared source keys. The settled checkpoint recorded zero entries. Editor heap fell by 72.94 MB after the clear. The rendered workload finished before the clear and no subsequent editing was performed. This is a one-session intervention that identifies reclaimable memory. It leaves performance and correctness after practical cache eviction to verify. [Browser run and raw checkpoints](https://github.com/BuilderIO/agent-native/actions/runs/46376453325) · [Diagnostic implementation](https://github.com/BuilderIO/agent-native/commit/52ad80a54a98d94ad207107dc8d39ac9f6ee050a)
+
+## Lower HTML memo ceilings during active editing
+
+Two hosted Chromium runners ran the same production build settings and eight-round, 48-screen workload. The candidate gave each HTML-keyed memo a 12 million code-unit limit, down from 24 million. It kept the existing exception for a single oversized entry and did not change the HTML-integrity cache's separate limit. Both runs completed all edits and selected all three revisited screens.
+
+| Measurement | Control | Lower ceiling |
+| --- | ---: | ---: |
+| Editor heap after round eight and GC, MB | 671.02 | 623.30 |
+| Total renderer heap after round eight and GC, MB | 704.94 | 658.92 |
+| Memo entries after round eight | 161 | 102 |
+| Sum of memo key lengths after round eight, M code units | 132.22 | 72.88 |
+| Eight-round workload duration, s | 746.58 | 830.65 |
+| Three-screen revisit and return to overview, s | 26.10 | 29.25 |
+| Editor heap after revisit and GC, MB | 645.62 | 607.37 |
+| Visible preview refreshes during the workload | 0 | 1 |
+
+The candidate cut final editor heap by 47.72 MB and met the aggregate renderer budget. Its editor heap still exceeded the 600 MB budget, and Settings 3 briefly became a placeholder during a visit. The candidate took 84.07 seconds longer to complete the workload on its runner. With one session per build, absolute timings include runner variation. The lower ceiling is a QA experiment. It fails the editor heap and visible-refresh criteria. [Paired run and artifacts](https://github.com/BuilderIO/agent-native/actions/runs/46380130705) · [Candidate job](https://github.com/BuilderIO/agent-native/actions/runs/46380130705/job/141716986382)
