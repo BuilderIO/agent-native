@@ -742,14 +742,41 @@ async function selectScreenRow(name: string) {
   );
   await tree.getByRole("button", { name, exact: true }).click();
 }
+let focusProfileCount = 0;
+const focusProfileLimit = 8;
+const focusProfileSummaries: unknown[] = [];
+
 async function focusScreen(name: string) {
   await page.keyboard.press("Escape");
   await selectScreenRow(name);
   await page.evaluate(() =>
     (document.activeElement as HTMLElement | null)?.blur(),
   );
-  await page.keyboard.press("Shift+2");
-  await page.waitForTimeout(2500);
+  if (!values.out || focusProfileCount >= focusProfileLimit) {
+    await page.keyboard.press("Shift+2");
+    await page.waitForTimeout(2500);
+    return;
+  }
+
+  await cdp.send("Profiler.enable");
+  await cdp.send("Profiler.setSamplingInterval", { interval: 1000 });
+  const startedAt = await now();
+  await cdp.send("Profiler.start");
+  try {
+    await page.keyboard.press("Shift+2");
+    await page.waitForTimeout(2500);
+  } finally {
+    const { profile } = await cdp.send("Profiler.stop");
+    await cdp.send("Profiler.disable");
+    const observedWorstFrameMs = await worstFrameSince(startedAt);
+    focusProfileSummaries.push({
+      name,
+      startedAt,
+      observedWorstFrameMs,
+      profile,
+    });
+    focusProfileCount += 1;
+  }
 }
 const worstFrameByStep: Record<string, number> = {};
 const stepWindows: { name: string; start: number; end: number }[] = [];
@@ -817,7 +844,7 @@ const workloadStart = Date.now();
 const profile = values.profile;
 if (profile !== "full" && profile !== "without-duplicate")
   throw new Error("Missing workload profile");
-const roundsToMeasure = 2;
+const roundsToMeasure = 3;
 let completedRounds = 0;
 async function visitScreenLayers(names: readonly string[]) {
   for (const name of names) {
@@ -1255,6 +1282,12 @@ if (values.out) {
   writeFileSync(
     values.out + ".frame-attribution.json",
     JSON.stringify({ completedRounds, failedSteps, slowestByStep }),
+  );
+}
+if (values.out && focusProfileSummaries.length > 0) {
+  writeFileSync(
+    values.out + ".zoom-cpu.json",
+    JSON.stringify(focusProfileSummaries),
   );
 }
 await browser.close();

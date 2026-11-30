@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   e2e:
-    name: Design dense-board frame attribution
+    name: Design zoom-shortcut CPU profile
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -148,7 +148,14 @@ jobs:
         if: matrix.shard == 'runtime-budget'
         working-directory: templates/design
         timeout-minutes: 20
-        run: pnpm build
+        run: |
+          pnpm codegen:bridge
+          pnpm exec agent-native build
+          private_maps="$RUNNER_TEMP/design-private-source-maps"
+          mkdir -p "$private_maps"
+          find build/client/assets -maxdepth 1 -type f -name '*.js.map' -exec mv -t "$private_maps" -- {} +
+          find .output/public -type f -name '*.map' -delete
+          pnpm exec tsx scripts/check-client-server-boundary.ts
 
       - name: Measure the runtime budget
         if: matrix.shard == 'runtime-budget'
@@ -178,6 +185,14 @@ jobs:
           pnpm perf:runtime-budget --profile full --base-url "$APP_URL" \
             --out "$RUNNER_TEMP/runtime-budget/result.json" \
             --summary "$GITHUB_STEP_SUMMARY"
+
+      - name: Resolve sampled zoom stacks
+        if: ${{ !cancelled() }}
+        working-directory: templates/design
+        run: |
+          output="$RUNNER_TEMP/runtime-budget"
+          node scripts/map-zoom-cpu-profile.ts "$output/result.json.zoom-cpu.json" "$RUNNER_TEMP/design-private-source-maps" > "$output/result.json.zoom-stacks.json"
+          rm -- "$output/result.json.zoom-cpu.json"
 
       - name: Upload runtime budget measurements
         if: ${{ !cancelled() && matrix.shard == 'runtime-budget' }}
