@@ -216,3 +216,18 @@ The first stock Chromium scene ladder opened 15 complete editable circle documen
 The benchmark completed these checks and then halted during temporary Chromium profile removal. The harness now retries removal of this disposable directory when a child process is still closing its handles. The completed control is a standalone baseline. The restarted matched run measures control and candidate on the same runner. [Control evidence](https://github.com/BuilderIO/agent-native/actions/runs/46416749943/artifacts/15378251840) · [Matched retry](https://github.com/BuilderIO/agent-native/actions/runs/46418330074)
 
 A second stock control reproduced the profile: 5.427 GB at 15 editors and 0.950 GB after 60 seconds. Median open-to-verified-canvas was 3.57 s and median tab reactivation was 232 ms. All 30 reactivations and the persisted opacity check passed. The cleanup retry still encountered a profile writer after these checks. The matched rerun isolates each Chromium process group and gives each session a fresh profile on the ephemeral runner, which removes the profiles after the job. [Second control](https://github.com/BuilderIO/agent-native/actions/runs/46418330074/artifacts/15377704259) · [Matched comparison](https://github.com/BuilderIO/agent-native/actions/runs/46419983223)
+
+### Matched stock Chromium circle comparison
+
+One hosted Linux runner alternated control, candidate, candidate, control in four fresh stock Chromium 153.0.8010.12 sessions. The candidate contained the shared layer record change in Design PR #10185. Each session verified all 15 documents, with 2,048 editable circles per document, one visible tab, 14 hidden tabs, and no discarded tabs. All 120 reactivations preserved the correct document without reload. The opacity edit persisted through reload in each session.
+
+| Session | PSS at 5 tabs | PSS at 10 tabs | PSS at 15 tabs | PSS 60 s after close | Median open to verified canvas | Median tab reactivation | Opacity edit to independent save verification |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Control 1 | 2.496 GB | 3.827 GB | 5.111 GB | 1.037 GB | 4.950 s | 327 ms | 1.308 s |
+| Candidate 1 | 2.640 GB | 3.960 GB | 5.034 GB | 1.027 GB | 4.914 s | 314 ms | 2.235 s |
+| Candidate 2 | 2.514 GB | 3.766 GB | 4.867 GB | 0.952 GB | 4.553 s | 321 ms | 2.390 s |
+| Control 2 | 2.658 GB | 3.821 GB | 4.993 GB | 0.946 GB | 4.608 s | 319 ms | 2.251 s |
+
+The two neighboring pairs saved 77 and 126 MB at 15 open documents, about 2.0% on average. The 5- and 10-document comparisons varied by pair. Median open and reactivation times remained close. The single independently verified edit per session took longer in both candidate pairs. Edit-save latency needs more repetitions to establish the effect. These measurements use decimal Linux Chromium process-tree PSS. Same-hardware competitor comparisons remain open.
+
+The successful run isolated Chromium process groups and profiles. Its memory sampler handles exited child processes whose procfs files still appear. It preserves errors that would invalidate a sample, including failure to read the root browser process. [Successful matched run](https://github.com/BuilderIO/agent-native/actions/runs/46421443434) · [Four raw sessions](https://github.com/BuilderIO/agent-native/actions/runs/46421443434/artifacts/15378864917) · [Candidate PR](https://github.com/BuilderIO/agent-native/pull/10185)
