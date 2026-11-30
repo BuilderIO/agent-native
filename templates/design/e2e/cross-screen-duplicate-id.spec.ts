@@ -228,6 +228,42 @@ test("a legacy unscoped selection link without a Screen selects nothing", async 
   ).toHaveCount(0);
 });
 
+test("refresh restores the selected layer in single-screen view", async ({
+  app,
+  page,
+}) => {
+  const { designId, screenBId } = await seedTwoScreens(
+    app,
+    SCREEN_A_HTML,
+    SCREEN_B_HTML,
+  );
+  await page.goto(
+    appPath(`/design/${designId}?editorView=single&screen=${screenBId}`),
+    { waitUntil: "domcontentloaded" },
+  );
+  const target = page
+    .getByRole("tree", { name: "Layers" })
+    .getByRole("button", { name: "Screen B Button", exact: true });
+  await target.click();
+  await expect.poll(() => app.selectedLayers()).toEqual(["Screen B Button"]);
+  await page.waitForURL((url) => url.searchParams.has("selection"));
+  const selectionId = new URL(page.url()).searchParams.get("selection");
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+
+  await expect.poll(() => app.selectedLayers()).toEqual(["Screen B Button"]);
+  await expect
+    .poll(() => {
+      const route = new URL(page.url()).searchParams;
+      return [
+        route.get("editorView"),
+        route.get("screen"),
+        route.get("selection"),
+      ];
+    })
+    .toEqual(["single", screenBId, selectionId]);
+});
+
 test("identical authored node IDs stay scoped to their Screen", async ({
   app,
 }) => {

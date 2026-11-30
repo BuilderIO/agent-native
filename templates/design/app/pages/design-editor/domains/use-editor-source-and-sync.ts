@@ -346,10 +346,10 @@ export function useEditorSourceAndSync({
   const {
     pendingVisualEditPublicationQueueRef,
     pendingVisualEditClearFenceRef,
-    layersPanelRef,
     handleSelectAllFrames,
     handleShowLayersPanel,
     handleFindLayers,
+    handleBeginLayerRename,
     pendingApplyPrompt,
     pendingApplyEditCount,
     pendingApplyRecords,
@@ -646,7 +646,7 @@ export function useEditorSourceAndSync({
       if (!canEditDesign && !canEditSingleSelectedLiveLayer) return;
       const layerId =
         getSingleSelectedRenamableLayerId() ?? selectedLayerIds[0];
-      if (layerId) layersPanelRef.current?.beginRename(layerId);
+      if (layerId) handleBeginLayerRename(layerId);
     },
     onFind: initialGenerationChromeLimited ? undefined : handleFindLayers,
     onShowLayersPanel: initialGenerationChromeLimited
@@ -1388,10 +1388,6 @@ export function useEditorSourceAndSync({
     }
     const owner = codeLayerOwnerByNodeId.get(resolvedInitialRouteSelectionId);
     if (!owner) return;
-    if (viewModeRef.current === "single") {
-      initialUrlSelectionHydratedForIdRef.current = id;
-      return;
-    }
     const selectionBlocked =
       effectiveCodeLayerState.lockedIds.has(owner.fileId) ||
       effectiveCodeLayerState.hiddenIds.has(owner.fileId) ||
@@ -1416,14 +1412,14 @@ export function useEditorSourceAndSync({
     setSelectedLayerIdsState([resolvedInitialRouteSelectionId]);
     if (viewModeRef.current === "overview") {
       setOverviewSelectedScreenIds([]);
+      setActiveTool("move");
+      setMode("edit");
     }
     setSelectedElement(
       selectionBlocked ? null : elementInfoFromCodeLayerNode(owner.node),
     );
     setHoveredElement(null);
     setHoveredElementScreenId(null);
-    setActiveTool("move");
-    setMode("edit");
     initialUrlSelectionHydratedForIdRef.current = id;
   }, [
     activeFileId,
