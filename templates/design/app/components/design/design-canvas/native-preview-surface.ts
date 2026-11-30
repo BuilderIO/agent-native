@@ -59,7 +59,6 @@ export function prepareNativePreviewSurface({
     target: "head",
     onlyIfTargetExists: true,
   });
-  // Fragments place the revision after the generated runtime at the fallback insertion point.
   let runtimeHtml =
     markedHead !== html
       ? withNativeShaderRuntime(markedHead, alwaysRuntime)
