@@ -1431,6 +1431,13 @@ function DatabaseTable({
   const { session } = useSession();
   const currentUserEmail =
     typeof session?.email === "string" ? session.email.trim() : "";
+  const formChoices = useMemo(
+    () =>
+      viewConfig.views
+        .filter((view) => view.type === "form")
+        .map((view) => ({ id: view.id, name: view.name })),
+    [viewConfig.views],
+  );
   const filterFields = useMemo(
     () =>
       contentFilterFields(orderedProperties, {
@@ -1441,9 +1448,10 @@ function DatabaseTable({
             orderedProperties,
             items,
             currentUserEmail,
+            formChoices,
           ),
       }),
-    [orderedProperties, items, currentUserEmail],
+    [orderedProperties, items, currentUserEmail, formChoices],
   );
   const filterKit = useContentFilterKitState({
     filters,
@@ -16411,8 +16419,12 @@ export function databaseFilterOptionChoices(
   properties: DocumentProperty[],
   items: ContentDatabaseItem[] = [],
   currentUserEmail = "",
+  forms: ReadonlyArray<{ id: string; name: string }> = [],
 ): DatabaseFilterChoice[] {
   const property = databaseFilterPropertyForKey(key, properties);
+  if (property?.definition.type === "form_response") {
+    return forms.map((form) => ({ ...form, color: "gray" }));
+  }
   if (property?.definition.type === "person") {
     return databaseFilterPersonChoices(
       property.definition.id,

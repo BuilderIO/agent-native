@@ -9,6 +9,7 @@ import {
 } from "@tanstack/react-query";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
+import { MemoryRouter, Route, Routes } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -93,11 +94,28 @@ async function settle() {
   }
 }
 
-async function show() {
+async function show(onLeave?: () => void) {
   await act(async () => {
     root.render(
       <QueryClientProvider client={client}>
-        <ShareFormPanel form={FORM} />
+        <MemoryRouter initialEntries={["/page/page-1"]}>
+          <Routes>
+            <Route
+              path="/page/page-1"
+              element={
+                <ShareFormPanel
+                  form={FORM}
+                  formName="Sleep study intake"
+                  onLeave={onLeave}
+                />
+              }
+            />
+            <Route
+              path="/page/study-page"
+              element={<p data-testid="answers-view">answers</p>}
+            />
+          </Routes>
+        </MemoryRouter>
       </QueryClientProvider>,
     );
   });
@@ -339,5 +357,44 @@ describe("the Share form panel", () => {
     await settle();
     expect(shown()).toBe("formShare.audienceOrganization");
     expect(mocks.callAction).toHaveBeenCalledTimes(2);
+  });
+
+  it("opens a view of the collection filtered to this form's answers in one step", async () => {
+    mocks.settings.current = settings();
+    mocks.callAction.mockResolvedValue({
+      databaseId: "study",
+      databaseDocumentId: "study-page",
+      formColumnId: "form-column",
+      answersViewId: "answers-view",
+      created: true,
+    });
+    const onLeave = vi.fn();
+    await show(onLeave);
+
+    await act(async () => byText("button", "formInline.seeAnswers")?.click());
+    await settle();
+
+    expect(mocks.callAction).toHaveBeenCalledWith("show-content-form-answers", {
+      ...FORM,
+      name: "formInline.answersViewName",
+    });
+    expect(onLeave).toHaveBeenCalledOnce();
+    expect(
+      document.querySelector('[data-testid="answers-view"]'),
+    ).not.toBeNull();
+  });
+
+  it("stays put and says so when the answers can't be opened", async () => {
+    mocks.settings.current = settings();
+    mocks.callAction.mockRejectedValue(new Error("No access"));
+    await show();
+
+    await act(async () => byText("button", "formInline.seeAnswers")?.click());
+    await settle();
+
+    expect(mocks.toastError).toHaveBeenCalledWith(
+      "formInline.seeAnswersFailed",
+    );
+    expect(document.querySelector('[data-testid="answers-view"]')).toBeNull();
   });
 });

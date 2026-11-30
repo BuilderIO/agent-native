@@ -684,6 +684,7 @@ export async function createContentFormPage(
           form: await readBackFormPage(form, settings.canvasDocumentId),
         };
       }
+      await ensureContentFormResponseColumn(database);
       return {
         documentId: created.id,
         created: true,
@@ -691,6 +692,55 @@ export async function createContentFormPage(
       };
     },
   );
+}
+
+export const CONTENT_FORM_RESPONSE_COLUMN_NAME = "Form";
+
+export async function ensureContentFormResponseColumn(
+  database: ContentDatabaseRow,
+): Promise<string> {
+  const ensured = await getDb().transaction(async (transaction) => {
+    const tx = transaction as unknown as ContentDb;
+    await lockContentDatabaseMutation(tx, database.id);
+    const existing = firstRow(
+      await tx
+        .select({ id: schema.documentPropertyDefinitions.id })
+        .from(schema.documentPropertyDefinitions)
+        .where(
+          and(
+            eq(schema.documentPropertyDefinitions.databaseId, database.id),
+            eq(schema.documentPropertyDefinitions.type, "form_response"),
+          ),
+        )
+        .limit(1),
+    );
+    if (existing) return { id: existing.id, added: false };
+    const maxPosition = firstRow(
+      await tx
+        .select({ max: sql<unknown>`COALESCE(MAX(position), -1)` })
+        .from(schema.documentPropertyDefinitions)
+        .where(eq(schema.documentPropertyDefinitions.databaseId, database.id)),
+    );
+    const now = new Date().toISOString();
+    const id = nanoid();
+    await tx.insert(schema.documentPropertyDefinitions).values({
+      id,
+      ownerEmail: database.ownerEmail,
+      orgId: database.orgId,
+      databaseId: database.id,
+      name: CONTENT_FORM_RESPONSE_COLUMN_NAME,
+      description: "",
+      type: "form_response",
+      visibility: "hide_when_empty",
+      optionsJson: serializePropertyOptions({}),
+      position: Number(maxPosition?.max ?? -1) + 1,
+      createdAt: now,
+      updatedAt: now,
+    });
+    return { id, added: true };
+  });
+  if (ensured.added) await writeAppState("refresh-signal", { ts: Date.now() });
+  return ensured.id;
 }
 
 function questionError(

@@ -24,6 +24,7 @@ export const COMPUTED_DOCUMENT_PROPERTY_TYPES = [
   "created_by",
   "last_edited_time",
   "last_edited_by",
+  "form_response",
 ] as const;
 
 export const DOCUMENT_PROPERTY_TYPES = [
@@ -70,6 +71,7 @@ export const CREATABLE_DOCUMENT_PROPERTY_TYPES = [
   "created_by",
   "last_edited_time",
   "last_edited_by",
+  "form_response",
 ] as const satisfies readonly DocumentPropertyType[];
 
 export const FILES_PROPERTY_TYPES = [
@@ -204,6 +206,7 @@ export const DOCUMENT_PROPERTY_TYPE_LABELS: Record<
   created_by: "Created by",
   last_edited_time: "Last edited time",
   last_edited_by: "Last edited by",
+  form_response: "Form",
 };
 
 export const DOCUMENT_PROPERTY_VISIBILITY_LABELS: Record<
@@ -214,6 +217,28 @@ export const DOCUMENT_PROPERTY_VISIBILITY_LABELS: Record<
   hide_when_empty: "Hide when empty",
   always_hide: "Always hide",
 };
+
+export const CONTENT_FORM_RESPONSE_ANONYMOUS = "anonymous";
+
+export interface ContentFormResponse {
+  viewId: string;
+  form: string;
+  sender: string;
+}
+
+export function contentFormResponseValue(response: ContentFormResponse) {
+  return [response.viewId, response.form, response.sender];
+}
+
+export function readContentFormResponse(
+  value: DocumentPropertyValue | undefined,
+): ContentFormResponse | null {
+  if (!Array.isArray(value) || value.length !== 3) return null;
+  const [viewId, form, sender] = value;
+  return viewId && form !== undefined && sender
+    ? { viewId, form, sender }
+    : null;
+}
 
 export function isComputedPropertyType(
   type: DocumentPropertyType,
