@@ -11,7 +11,8 @@ export function renameFilenamePreservingExtension(
     currentExtension &&
     trimmed.toLowerCase().endsWith(currentExtension.toLowerCase())
   ) {
-    return trimmed;
+    const base = trimmed.slice(0, -currentExtension.length).trim();
+    return base ? `${base}${currentExtension}` : currentFilename;
   }
   return currentExtension ? `${trimmed}${currentExtension}` : trimmed;
 }

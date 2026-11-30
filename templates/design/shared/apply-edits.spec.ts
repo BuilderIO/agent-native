@@ -89,26 +89,21 @@ describe("applyEdits", () => {
     );
   });
 
-  // oracle-change: overlapping matches are ambiguous and must not choose a location.
-  it("rejects self-overlapping exact matches", () => {
-    expect(() => applyEdits(`aaa`, [{ search: `aa`, replace: `b` }])).toThrow(
+  it.each([
+    ["exact", "aaa", "aa"],
+    ["whitespace-flexible", "a a a", "a  a"],
+  ])("rejects overlapping %s matches", (_kind, content, search) => {
+    expect(() => applyEdits(content, [{ search, replace: "b" }])).toThrow(
       /matched 2 places/,
     );
   });
 
-  it("rejects overlapping whitespace-flexible matches", () => {
-    expect(() =>
-      applyEdits(`a  a  a`, [{ search: `a a`, replace: `b` }]),
-    ).toThrow(/matched 2 places/);
-  });
-
-  it("treats a leading whitespace run as one match", () => {
-    expect(applyEdits(`  a`, [{ search: ` a`, replace: `b` }]).content).toBe(
-      ` b`,
-    );
-    expect(applyEdits("\n  a", [{ search: `  a`, replace: `b` }]).content).toBe(
-      "\nb",
-    );
+  it("treats offsets in one leading whitespace run as one flexible match", () => {
+    expect(
+      applyEdits("start\n    color: red; end", [
+        { search: "\n  color: red;", replace: " UPDATED" },
+      ]).content,
+    ).toBe("start UPDATED end");
   });
 
   it("throws ambiguous when both strategies find multiple matches", () => {

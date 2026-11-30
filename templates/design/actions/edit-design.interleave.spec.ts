@@ -138,7 +138,7 @@ describe("edit-design conflict retry", () => {
       noWrite: true,
       errorCode: "design_edit_conflict",
       message: expect.stringContaining(
-        "All edits in this rejected batch are unsaved",
+        "None of the edits in this batch were saved",
       ),
     });
     expect(mocks.writeInlineSourceFile).not.toHaveBeenCalled();

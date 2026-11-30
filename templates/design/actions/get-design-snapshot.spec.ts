@@ -89,12 +89,12 @@ describe("get-design-snapshot", () => {
       fileId: "file-b",
       filename: "variant-b.html",
     });
-    expect(result.nextRequiredAction).toContain(
-      "use edit-design in bounded passes as needed",
-    );
+    expect(result.nextRequiredAction).toContain("call edit-design");
     expect(result.nextRequiredAction).toContain("fileId file-b");
+    expect(result.nextRequiredAction).toContain("none of its edits were saved");
+    expect(result.nextRequiredAction).toContain("re-read the current file");
     expect(result.nextRequiredAction).toContain(
-      "Re-read the snapshot after any edit conflict",
+      "Do not call delete-file unless",
     );
   });
 

@@ -17,7 +17,7 @@ export interface ApplyEditsResult {
 export class ApplyEditConflictError extends Error {
   constructor(
     message: string,
-    readonly reason: "ambiguous" | "not_found",
+    readonly kind: "ambiguous" | "not_found",
   ) {
     super(message);
     this.name = "ApplyEditConflictError";
@@ -39,6 +39,21 @@ function countOccurrences(haystack: string, needle: string): number {
   return count;
 }
 
+export function findWhitespaceFlexibleMatches(
+  content: string,
+  search: string,
+): { start: number; end: number }[] {
+  const pattern = escapeRegExp(search).replace(/\s+/g, "\\s+");
+  const boundary = /^\s/.test(search) ? "(?<!\\s)" : "";
+  const re = new RegExp(`${boundary}(?=(?<m>${pattern}))`, "g");
+  const matches: { start: number; end: number }[] = [];
+  for (const match of content.matchAll(re)) {
+    const text = match.groups?.m ?? "";
+    matches.push({ start: match.index, end: match.index + text.length });
+  }
+  return matches;
+}
+
 export function applyOneEdit(
   content: string,
   edit: DesignEdit,
@@ -55,34 +70,21 @@ export function applyOneEdit(
   const exact = countOccurrences(content, search);
   if (exact === 1) return content.split(search).join(replace);
 
-  const pattern = escapeRegExp(search).replace(/\s+/g, "\\s+");
-  const re = new RegExp(
-    `${/^\s/.test(search) ? "(?<!\\s)" : ""}${pattern}`,
-    "g",
-  );
-  const matches: { start: number; end: number }[] = [];
-  let match: RegExpExecArray | null;
-  while ((match = re.exec(content))) {
-    matches.push({ start: match.index, end: re.lastIndex });
-    re.lastIndex = match.index + 1;
-  }
-  if (exact <= 1 && matches.length === 1) {
-    for (const span of matches) {
-      return content.slice(0, span.start) + replace + content.slice(span.end);
-    }
-  }
-  if (exact > 1 || matches.length > 1) {
+  const matches = findWhitespaceFlexibleMatches(content, search);
+  const flexible = matches.length;
+  if (exact > 1 || flexible > 1) {
     const detail =
       exact > 1
-        ? `${exact} places (exact) and ${matches.length} places (whitespace-insensitive)`
-        : `${matches.length} places (whitespace-insensitive)`;
+        ? `${exact} places (exact) and ${flexible} places (whitespace-insensitive)`
+        : `${flexible} places (whitespace-insensitive)`;
     throw new ApplyEditConflictError(
-      `Edit ${index + 1}: "search" matched ${detail}${matchLinesHint(
-        content,
-        matches.map((match) => match.start),
-      )} — add more surrounding context so it matches exactly one location.`,
+      `Edit ${index + 1}: "search" matched ${detail}${matchLinesHint(content, matches)} — add more surrounding context so it matches exactly one location.`,
       "ambiguous",
     );
+  }
+  const only = matches.shift();
+  if (only) {
+    return `${content.slice(0, only.start)}${replace}${content.slice(only.end)}`;
   }
 
   throw new ApplyEditConflictError(
@@ -93,14 +95,13 @@ export function applyOneEdit(
 
 const MAX_LISTED_MATCH_LINES = 8;
 
-function matchLinesHint(content: string, indices: number[]): string {
-  if (!indices.length) return "";
-  const lines = indices
+function matchLinesHint(content: string, matches: { start: number }[]): string {
+  const lines = matches
     .slice(0, MAX_LISTED_MATCH_LINES)
-    .map((index) => content.slice(0, index).split("\n").length);
+    .map((m) => content.slice(0, m.start).split("\n").length);
   const more =
-    indices.length > lines.length
-      ? `, +${indices.length - lines.length} more`
+    matches.length > lines.length
+      ? `, +${matches.length - lines.length} more`
       : "";
   return ` (starting at line ${lines.join(", ")}${more})`;
 }
@@ -135,18 +136,14 @@ export function applyEditsInOrder(
     try {
       next = applyOne(next, edit, i);
     } catch (error) {
-      if (
-        !(error instanceof ApplyEditConflictError) ||
-        error.reason !== "not_found"
-      )
-        throw error;
+      if (!(error instanceof ApplyEditConflictError)) throw error;
       const removerIndex = next.includes(edit.search)
         ? null
         : findEditThatRemovedText(contentBeforeEachEdit, edit.search);
       if (removerIndex === null) throw error;
       throw new ApplyEditConflictError(
         editRemovedTextMessage(i, removerIndex),
-        "not_found",
+        error.kind,
       );
     }
   });

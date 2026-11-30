@@ -25,6 +25,7 @@ import {
   ApplyEditConflictError,
   applyEditsInOrder,
   applyOneEdit,
+  findWhitespaceFlexibleMatches,
   type ApplyEditsResult,
   type DesignEdit,
 } from "../shared/apply-edits.js";
@@ -89,6 +90,7 @@ function stripStableNodeIdAttributes(value: string): {
 function findUniqueStableIdAgnosticSpan(
   content: string,
   search: string,
+  editIndex: number,
 ): { start: number; end: number } | null {
   const strippedContent = stripStableNodeIdAttributes(content);
   const strippedSearchResult = stripStableNodeIdAttributes(search);
@@ -101,20 +103,22 @@ function findUniqueStableIdAgnosticSpan(
   )
     return null;
 
-  let count = 0;
-  let onlyIndex = -1;
-  let index = strippedContent.content.indexOf(strippedSearch);
-  while (index !== -1) {
-    count += 1;
-    onlyIndex = index;
-    if (count > 1) return null;
-    index = strippedContent.content.indexOf(strippedSearch, index + 1);
+  const first = strippedContent.content.indexOf(strippedSearch);
+  if (first === -1) return null;
+  const ambiguous =
+    strippedContent.content.indexOf(strippedSearch, first + 1) !== -1 ||
+    findWhitespaceFlexibleMatches(strippedContent.content, strippedSearch)
+      .length > 1;
+  if (ambiguous) {
+    throw new ApplyEditConflictError(
+      `Edit ${editIndex + 1}: "search" matched multiple places once stable IDs are ignored — add more surrounding context so it matches exactly one location.`,
+      "ambiguous",
+    );
   }
-  if (count !== 1) return null;
 
-  const lastMatched = onlyIndex + strippedSearch.length - 1;
+  const lastMatched = first + strippedSearch.length - 1;
   return {
-    start: strippedContent.indexMap[onlyIndex] ?? 0,
+    start: strippedContent.indexMap[first] ?? 0,
     end: (strippedContent.indexMap[lastMatched] ?? content.length - 1) + 1,
   };
 }
@@ -127,14 +131,12 @@ function applyOneEditWithStableIdFallback(
   try {
     return applyOneEdit(content, edit, index);
   } catch (error) {
-    if (
-      !(error instanceof ApplyEditConflictError) ||
-      error.reason !== "not_found"
-    )
-      throw error;
-    const span = findUniqueStableIdAgnosticSpan(content, edit.search);
-    if (span) {
-      return `${content.slice(0, span.start)}${edit.replace}${content.slice(span.end)}`;
+    if (!(error instanceof ApplyEditConflictError)) throw error;
+    if (error.kind === "not_found") {
+      const span = findUniqueStableIdAgnosticSpan(content, edit.search, index);
+      if (span) {
+        return `${content.slice(0, span.start)}${edit.replace}${content.slice(span.end)}`;
+      }
     }
     throw error;
   }
@@ -153,7 +155,7 @@ export function applySearchReplaceEdits(
   } catch (error) {
     if (!(error instanceof ApplyEditConflictError)) throw error;
     throw new NoWriteError(
-      `${error.message} All edits in this rejected batch are unsaved. Reread get-design-snapshot and retry all intended changes with unique context in smaller sequential batches.`,
+      `${error.message} None of the edits in this batch were saved to the file. Re-read the current file with get-design-snapshot, then retry all intended edits in the rejected batch with enough context to uniquely identify each match. Use one pass or smaller sequential batches when appropriate.`,
       designEditConflictOptions(),
     );
   }

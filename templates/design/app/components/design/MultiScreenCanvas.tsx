@@ -14709,12 +14709,22 @@ function ScreenTitleRenameInput({
   );
 }
 
+// guard:allow-raw-color — the computed value of a body with no background, compared against, never painted
+const UNSET_BODY_BACKGROUND_COLOR = "rgba(0, 0, 0, 0)";
+
 function screenRootRequiresTransparentHost(
-  styles?: Record<string, string>,
+  styles?: Partial<Record<string, string>>,
 ): boolean {
   if (!styles) return false;
-  const background = parseCssColorExtended(styles.backgroundColor ?? "");
-  if (background && background.a < 1) return true;
+  const { backgroundColor } = styles;
+  const background =
+    backgroundColor === undefined ||
+    backgroundColor === UNSET_BODY_BACKGROUND_COLOR
+      ? null
+      : parseCssColorExtended(backgroundColor);
+  if (background && background.a < 1) {
+    return true;
+  }
   const opacity = Number.parseFloat(styles.opacity ?? "1");
   if (Number.isFinite(opacity) && opacity < 1) return true;
   return [

@@ -1,8 +1,4 @@
-import {
-  applyVisualEdit,
-  buildCodeLayerProjection,
-  removeCodeLayerNodeFromHtml,
-} from "@shared/code-layer";
+import { applyVisualEdit, buildCodeLayerProjection } from "@shared/code-layer";
 import { linkedComponentRootForNode } from "@shared/component-links";
 import { isRunningAppSourceType } from "@shared/source-mode";
 import type { Dispatch, SetStateAction } from "react";
@@ -44,7 +40,10 @@ import {
   mapAcceptedSelectionNode,
   projectAcceptedSource,
 } from "./selection-publication";
-import { textCommitSelectionMovedOn } from "./text-content-change";
+import {
+  removeEmptiedTextLayer,
+  textCommitSelectionMovedOn,
+} from "./text-content-change";
 
 export interface ScreenTextContentChangeArgs {
   activeFile: DesignFile;
@@ -211,11 +210,7 @@ export function runScreenTextContentChange(
     setMode("edit");
     return "accepted";
   }
-  const isEmpty = value.trim().length === 0;
-  const removedContent =
-    isEmpty && targetNode
-      ? removeCodeLayerNodeFromHtml(baseContent, targetNode)
-      : null;
+  const removedContent = removeEmptiedTextLayer(baseContent, targetNode, value);
   const patch = !removedContent
     ? applyVisualEdit(
         baseContent,
