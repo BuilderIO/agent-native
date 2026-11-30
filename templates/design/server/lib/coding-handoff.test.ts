@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { assert, describe, expect, it } from "vitest";
 
 import {
   buildCodingHandoffPrompt,
@@ -146,6 +146,17 @@ describe("coding handoff helpers", () => {
         id: "design_123",
         title: "Launch Page!",
         projectType: "prototype",
+        data: JSON.stringify({
+          lastPrompt: "Make a launch page",
+          localhostScreens: {
+            home: {
+              path: "/home",
+              bridgeToken: "fixture-bridge-token",
+              previewToken: "fixture-preview-token",
+              tunnelUrl: "https://fixture.invalid",
+            },
+          },
+        }),
       },
       files: [
         {
@@ -179,6 +190,13 @@ describe("coding handoff helpers", () => {
       "color: red",
     );
     expect(zip.file("../index.html")).toBeNull();
+    const manifestFile = zip.file("design-handoff.json");
+    assert(manifestFile, "Expected a handoff manifest in the ZIP");
+    const manifest = JSON.parse(await manifestFile.async("string"));
+    expect(manifest.design.data).toEqual({
+      lastPrompt: "Make a launch page",
+      localhostScreens: { home: { path: "/home" } },
+    });
   });
 
   it("copies the raw and zip URLs into the agent prompt", () => {

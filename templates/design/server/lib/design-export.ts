@@ -1,5 +1,6 @@
 import { noteExternalWrite } from "@agent-native/core/action";
 import { decodeHTML } from "entities";
+import { defaultTreeAdapter, parse } from "parse5";
 
 import { safeExportBaseName } from "../../shared/export-filename.js";
 import { ensureGroupRuntime } from "../../shared/group-runtime.js";
@@ -40,19 +41,40 @@ export function hiddenLayerExportStyleTag(): string {
 }
 
 export function injectHiddenLayerExportStyle(html: string): string {
+  return injectExportStyles(html, "");
+}
+
+function injectExportStyles(html: string, combinedCss: string): string {
+  const styleTags = [];
   if (
-    new RegExp(`<style[^>]*${HIDDEN_LAYER_EXPORT_STYLE_MARKER}\\b`, "i").test(
-      html,
-    )
+    combinedCss.trim() &&
+    !/<style[^>]*data-agent-native-export\b/i.test(html)
   ) {
-    return html;
+    styleTags.push(
+      `<style data-agent-native-export>\n${combinedCss}\n</style>`,
+    );
   }
-  const styleTag = hiddenLayerExportStyleTag();
-  const closeHead = html.lastIndexOf("</head>");
-  if (closeHead !== -1) {
-    return `${html.slice(0, closeHead)}${styleTag}\n${html.slice(closeHead)}`;
+  if (!/<style[^>]*data-agent-native-export-hidden\b/i.test(html)) {
+    styleTags.push(hiddenLayerExportStyleTag());
   }
-  return `${styleTag}\n${html}`;
+  if (styleTags.length === 0) return html;
+
+  const document = parse(html, { sourceCodeLocationInfo: true });
+  const root = document.childNodes.find(defaultTreeAdapter.isElementNode);
+  const head = root?.childNodes.find(defaultTreeAdapter.isElementNode);
+  const doctype = document.childNodes.find(
+    defaultTreeAdapter.isDocumentTypeNode,
+  );
+  const headLocation = head?.sourceCodeLocation;
+  const lastHeadChild = head?.childNodes[head.childNodes.length - 1];
+  const offset =
+    headLocation?.endTag?.startOffset ??
+    headLocation?.endOffset ??
+    lastHeadChild?.sourceCodeLocation?.endOffset ??
+    root?.sourceCodeLocation?.startTag?.endOffset ??
+    doctype?.sourceCodeLocation?.endOffset ??
+    0;
+  return `${html.slice(0, offset)}${styleTags.join("\n")}\n${html.slice(offset)}`;
 }
 
 function extractRenderableHtml(content: string): string {
@@ -66,22 +88,6 @@ function appendToBody(html: string, bodyContent: string): string {
   return closeBody === -1
     ? `${html}\n${bodyContent}`
     : `${html.slice(0, closeBody)}${bodyContent}\n${html.slice(closeBody)}`;
-}
-
-function injectExportCss(html: string, combinedCss: string): string {
-  if (
-    !combinedCss.trim() ||
-    /<style[^>]*data-agent-native-export\b/i.test(html)
-  ) {
-    return html;
-  }
-  const styleBlock = `<style data-agent-native-export>
-${combinedCss}
-</style>`;
-  const closeHead = html.lastIndexOf("</head>");
-  return closeHead === -1
-    ? `${styleBlock}\n${html}`
-    : `${html.slice(0, closeHead)}${styleBlock}\n${html.slice(closeHead)}`;
 }
 
 function ensureNativeExportRuntime(html: string): string {
@@ -104,9 +110,7 @@ function standaloneScreenDocument(args: {
   const { title, content, combinedCss } = args;
   if (/<!doctype html|<html[\s>]/i.test(content)) {
     return ensureNativeExportRuntime(
-      ensureGroupRuntime(
-        injectHiddenLayerExportStyle(injectExportCss(content, combinedCss)),
-      ),
+      ensureGroupRuntime(injectExportStyles(content, combinedCss)),
     );
   }
   const bodyContent = extractRenderableHtml(content);
@@ -214,12 +218,9 @@ export function buildStandaloneHtml(args: {
     .replace(/<\/style/gi, "<\\/style");
 
   if (screenLayout === "stacked" && htmlFiles.length > 1) {
-    const screens = indexHtml
-      ? [indexHtml, ...htmlFiles.filter((file) => file !== indexHtml)]
-      : htmlFiles;
     return buildStackedScreenHtml({
       title,
-      screens,
+      screens: htmlFiles,
       jsxFiles,
       combinedCss,
     });
@@ -243,10 +244,8 @@ export function buildStandaloneHtml(args: {
       }
     }
 
-    html = injectExportCss(html, combinedCss);
-
     return ensureNativeExportRuntime(
-      ensureGroupRuntime(injectHiddenLayerExportStyle(html)),
+      ensureGroupRuntime(injectExportStyles(html, combinedCss)),
     );
   }
 

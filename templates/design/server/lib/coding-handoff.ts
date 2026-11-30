@@ -1,3 +1,5 @@
+import { designDataForAccessRole } from "./design-data-access.js";
+
 export type HandoffFormat = "markdown" | "json";
 
 export interface HandoffDesign {
@@ -97,12 +99,12 @@ export function buildHandoffZipUrl({
   return normalizedOrigin ? `${normalizedOrigin}${path}` : path;
 }
 
-function parseDesignData(data?: string | null): Record<string, unknown> {
+function parseHandoffDesignData(data?: string | null): Record<string, unknown> {
   if (!data) return {};
   try {
-    const parsed = JSON.parse(data);
+    const parsed = designDataForAccessRole(JSON.parse(data), "viewer");
     return parsed && typeof parsed === "object" && !Array.isArray(parsed)
-      ? parsed
+      ? (parsed as Record<string, unknown>)
       : {};
   } catch {
     return {};
@@ -183,7 +185,7 @@ export function buildDesignHandoffPayload({
   resolvedCssVars?: Record<string, string>;
   exportedAt?: string;
 }): DesignHandoffPayload {
-  const data = parseDesignData(design.data);
+  const data = parseHandoffDesignData(design.data);
   const lastPrompt =
     typeof data.lastPrompt === "string" ? data.lastPrompt : undefined;
   const tokens = resolvedCssVars ?? {};

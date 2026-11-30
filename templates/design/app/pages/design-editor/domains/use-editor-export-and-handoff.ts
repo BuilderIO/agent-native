@@ -1,4 +1,7 @@
-import { callAction } from "@agent-native/core/client/hooks";
+import {
+  actionErrorMessage,
+  callAction,
+} from "@agent-native/core/client/hooks";
 import { writeClipboardText } from "@agent-native/toolkit/clipboard";
 import {
   buildAgentShareDeepLink,
@@ -335,10 +338,10 @@ export function useEditorExportAndHandoff({
         setCodingHandoffResult(result);
         return result;
       } catch (error) {
-        const message =
-          error instanceof Error
-            ? error.message
-            : t("designEditor.toasts.codingHandoffError");
+        const message = actionErrorMessage(
+          error,
+          t("designEditor.toasts.codingHandoffError"),
+        );
         setCodingHandoffError(message);
         if (!options?.silent) toast.error(message);
         return null;
@@ -371,9 +374,9 @@ export function useEditorExportAndHandoff({
       );
       return "";
     }
-    const text = getCodingHandoffClipboardText(
-      await ensureCodingHandoff({ refresh: true }),
-    );
+    const result = await ensureCodingHandoff({ refresh: true });
+    if (!result) return null;
+    const text = getCodingHandoffClipboardText(result);
     if (!text) toast.error(t("designEditor.toasts.codingHandoffError"));
     return text;
   }, [

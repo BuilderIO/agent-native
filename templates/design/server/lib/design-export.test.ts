@@ -1,4 +1,5 @@
 import { decodeHTML } from "entities";
+import { parse } from "parse5";
 import { describe, expect, it } from "vitest";
 
 import { ensureGroupRuntime } from "../../shared/group-runtime";
@@ -55,13 +56,13 @@ describe("design export helpers", () => {
     expect(html).toContain("<p>Two</p>");
   });
 
-  it("stacks multi-file HTML screens in isolated viewports when requested", () => {
+  it("stacks HTML screens in input order in isolated viewports", () => {
     const html = buildStandaloneHtml({
       title: "Export",
       screenLayout: "stacked",
       files: [
         {
-          filename: "index.html",
+          filename: "screen-1.html",
           fileType: "html",
           content: `<!doctype html>
 <html>
@@ -81,7 +82,7 @@ describe("design export helpers", () => {
 </html>`,
         },
         {
-          filename: "screen-2.html",
+          filename: "index.html",
           fileType: "html",
           content: `<!doctype html>
 <html>
@@ -243,6 +244,29 @@ describe("design export helpers", () => {
       ],
     });
 
+    expect(html).toContain(HIDDEN_LAYER_EXPORT_CSS);
+  });
+
+  it("keeps the document in standards mode when bundling styles without an explicit head", () => {
+    const html = buildStandaloneHtml({
+      title: "Export",
+      screenLayout: "stacked",
+      files: [
+        {
+          filename: "index.html",
+          fileType: "html",
+          content: `<!-- exported screen --><!doctype html><html lang="en"><title>Screen</title><body><main>Screen content</main></body></html>`,
+        },
+        {
+          filename: "styles.css",
+          fileType: "css",
+          content: "main { margin: 12px; }",
+        },
+      ],
+    });
+
+    expect(parse(html).mode).toBe("no-quirks");
+    expect(html).toContain("main { margin: 12px; }");
     expect(html).toContain(HIDDEN_LAYER_EXPORT_CSS);
   });
 

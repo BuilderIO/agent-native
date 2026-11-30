@@ -1,5 +1,6 @@
 import { useT } from "@agent-native/core/client/i18n";
 import { recorder } from "@agent-native/core/client/recorder";
+import { writeClipboardText } from "@agent-native/toolkit/clipboard";
 import { readVisualScrubInputs } from "@agent-native/toolkit/design-tweaks";
 import type { TweakDefinition } from "@shared/api";
 import { alphaToOpacity, parseCssColor } from "@shared/color-utils";
@@ -43,6 +44,7 @@ import {
   type ComponentProps,
   type ReactNode,
 } from "react";
+import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -758,23 +760,21 @@ function InspectCodePopover({ data }: { data: InspectCodeData }) {
 // Formatting a large element's markup costs hundreds of ms, so it runs only
 // while the popover is open (closed PopoverContent is unmounted).
 function InspectCodePopoverBody({ data }: { data: InspectCodeData }) {
+  const t = useT();
   const [copied, setCopied] = useState(false);
   const html = data.html ?? "";
   const source = data.sourceLocation ?? null;
   const snippet =
     elementHtmlPreview(data) ?? source?.snippet ?? (html.trim() || null);
 
-  const handleCopy = () => {
+  const handleCopy = async () => {
     if (!snippet) return;
-    void navigator.clipboard
-      ?.writeText(snippet)
-      .then(() => {
-        setCopied(true);
-        window.setTimeout(() => setCopied(false), 1200);
-      })
-      .catch(() => {
-        /* clipboard may be unavailable; ignore */
-      });
+    if (!(await writeClipboardText(snippet))) {
+      toast.error(t("designEditor.toasts.clipboardBlocked"));
+      return;
+    }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1200);
   };
 
   return (
