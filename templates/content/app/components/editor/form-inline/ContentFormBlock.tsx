@@ -32,7 +32,11 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
-import { formCopyKey, useFirstCopyOfFormOnPage } from "./form-copies-on-page";
+import {
+  firstCopyOfFormOnPage,
+  formCopyKey,
+  useFirstCopyOfFormOnPage,
+} from "./form-copies-on-page";
 
 type ContentBlockRenderContext = BlockRenderContext & {
   documentId?: string | null;
@@ -51,16 +55,33 @@ function InlineNotice({
   message,
   detail,
   icon = <IconLinkOff size={16} />,
+  action,
 }: {
   message: string;
   detail?: string | undefined;
   icon?: ReactNode;
+  action?: ReactNode;
 }) {
   return (
     <FormLinkInline>
-      <FormLinkNotice icon={icon} message={message} detail={detail} />
+      <FormLinkNotice
+        icon={icon}
+        message={message}
+        detail={detail}
+        action={action}
+      />
     </FormLinkInline>
   );
+}
+
+const FORM_FIELDS =
+  "[data-form-question] input, [data-form-question] textarea, [data-form-question] button";
+
+function goToFirstCopy(key: string) {
+  const first = firstCopyOfFormOnPage(key);
+  if (!first) return;
+  first.scrollIntoView({ block: "center" });
+  first.querySelector<HTMLElement>(FORM_FIELDS)?.focus({ preventScroll: true });
 }
 
 function FormEditorControls({ location }: { location: ContentFormLocation }) {
@@ -163,10 +184,8 @@ function FirstCopyOfForm({
 }) {
   const t = useT();
   const [element, setElement] = useState<HTMLDivElement | null>(null);
-  const first = useFirstCopyOfFormOnPage(
-    formCopyKey(hostDocumentId, token),
-    element,
-  );
+  const key = formCopyKey(hostDocumentId, token);
+  const first = useFirstCopyOfFormOnPage(key, element);
   return (
     <div ref={setElement} data-content-form-copy="">
       {first === null ? null : first ? (
@@ -175,6 +194,16 @@ function FirstCopyOfForm({
         <InlineNotice
           message={t("formInline.alreadyOnPage")}
           icon={<IconForms size={16} />}
+          action={
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={() => goToFirstCopy(key)}
+            >
+              {t("formInline.goToForm")}
+            </Button>
+          }
         />
       )}
     </div>

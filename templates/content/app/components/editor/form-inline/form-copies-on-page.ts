@@ -2,6 +2,7 @@ import { useLayoutEffect, useSyncExternalStore } from "react";
 
 const copiesByForm = new Map<string, Set<HTMLElement>>();
 const listeners = new Set<() => void>();
+let orderWatch: MutationObserver | null = null;
 
 function changed() {
   for (const listener of listeners) listener();
@@ -14,7 +15,19 @@ function subscribe(listener: () => void) {
   };
 }
 
-function firstCopy(key: string): HTMLElement | null {
+function watchOrder(page: Node) {
+  const copied = [...copiesByForm.values()].some((copies) => copies.size > 1);
+  if (!copied) {
+    orderWatch?.disconnect();
+    orderWatch = null;
+    return;
+  }
+  if (orderWatch) return;
+  orderWatch = new MutationObserver(changed);
+  orderWatch.observe(page, { childList: true, subtree: true });
+}
+
+export function firstCopyOfFormOnPage(key: string): HTMLElement | null {
   let first: HTMLElement | null = null;
   for (const copy of copiesByForm.get(key) ?? []) {
     if (!copy.isConnected) continue;
@@ -44,16 +57,19 @@ export function useFirstCopyOfFormOnPage(
       copiesByForm.set(key, copies);
     }
     copies.add(element);
+    const page = element.ownerDocument.body;
+    watchOrder(page);
     changed();
     return () => {
       copies.delete(element);
       if (copies.size === 0) copiesByForm.delete(key);
+      watchOrder(page);
       changed();
     };
   }, [element, key]);
   const first = useSyncExternalStore(
     subscribe,
-    () => firstCopy(key),
+    () => firstCopyOfFormOnPage(key),
     () => null,
   );
   if (!element || !first) return null;

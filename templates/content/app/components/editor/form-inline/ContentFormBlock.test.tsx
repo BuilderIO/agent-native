@@ -49,14 +49,19 @@ vi.mock("@/components/form-link/FormLinkPage", () => ({
   FormLinkNotice: ({
     message,
     detail,
+    action,
   }: {
     message: string;
     detail?: string;
+    action?: ReactNode;
   }) => (
-    <p data-testid="notice">
-      {message}
-      {detail ? ` ${detail}` : ""}
-    </p>
+    <div>
+      <p data-testid="notice">
+        {message}
+        {detail ? ` ${detail}` : ""}
+      </p>
+      {action}
+    </div>
   ),
   FormLinkView: ({
     token,
@@ -85,6 +90,9 @@ vi.mock("@/components/form-link/FormLinkPage", () => ({
         data-layout={layout}
         data-edit-space={String(reserveEditSpace)}
       >
+        <div data-form-question="name">
+          <input data-testid="field" />
+        </div>
         {controls}
       </div>
     );
@@ -133,6 +141,32 @@ function read(
         } as never
       }
     />
+  );
+}
+
+function copiesOnPage(copies: Array<[string, string]>) {
+  return (
+    <>
+      {copies.map(([key, link]) => (
+        <div key={key} data-copy={key}>
+          {read({ link })}
+        </div>
+      ))}
+    </>
+  );
+}
+
+function copyNamed(name: string): Element {
+  const copy = host.querySelector(`[data-copy=${name}]`);
+  if (!copy) throw new Error(`No copy named ${name} is on the page.`);
+  return copy;
+}
+
+function shownCopies() {
+  return [...host.querySelectorAll("[data-copy]")].map((copy) =>
+    copy.querySelector("[data-testid=form]")
+      ? copy.querySelector("[data-testid=form]")?.getAttribute("data-token")
+      : copy.querySelector("[data-testid=notice]")?.textContent,
   );
 }
 
@@ -222,44 +256,80 @@ describe("a form on a page", () => {
 
   it("lets only the first copy of a form on a page be answered, and says so at the others", () => {
     const other = "Q9rS8tU7vW6xY5zA4bC3dE2fG1hJ0kLmNoPqRsTuVwX";
-    function page(copies: Array<[string, string]>) {
-      return (
-        <>
-          {copies.map(([key, link]) => (
-            <div key={key} data-copy={key}>
-              {read({ link })}
-            </div>
-          ))}
-        </>
-      );
-    }
     render(
-      page([
+      copiesOnPage([
         ["first", TOKEN],
         ["other", other],
         ["second", TOKEN],
       ]),
     );
-    const shown = () =>
-      [...host.querySelectorAll("[data-copy]")].map((copy) =>
-        copy.querySelector("[data-testid=form]")
-          ? copy.querySelector("[data-testid=form]")?.getAttribute("data-token")
-          : copy.textContent,
-      );
 
-    expect(shown()).toEqual([TOKEN, other, "formInline.alreadyOnPage"]);
+    expect(shownCopies()).toEqual([TOKEN, other, "formInline.alreadyOnPage"]);
 
     act(() =>
       root?.render(
         <MemoryRouter>
-          {page([
+          {copiesOnPage([
             ["other", other],
             ["second", TOKEN],
           ])}
         </MemoryRouter>,
       ),
     );
-    expect(shown()).toEqual([other, TOKEN]);
+    expect(shownCopies()).toEqual([other, TOKEN]);
+  });
+
+  it("hands answering to whichever copy is first after the page's blocks move", async () => {
+    render(
+      copiesOnPage([
+        ["first", TOKEN],
+        ["second", TOKEN],
+      ]),
+    );
+    const first = copyNamed("first");
+    const second = copyNamed("second");
+    expect(shownCopies()).toEqual([TOKEN, "formInline.alreadyOnPage"]);
+
+    await act(async () => {
+      const delivered = new Promise<void>((done) => {
+        const watch = new MutationObserver(() => {
+          watch.disconnect();
+          done();
+        });
+        watch.observe(document.body, { childList: true, subtree: true });
+      });
+      host.insertBefore(second, first);
+      await delivered;
+    });
+
+    expect(shownCopies()).toEqual([TOKEN, "formInline.alreadyOnPage"]);
+    expect(second.querySelector("[data-testid=form]")).not.toBeNull();
+    expect(first.querySelector("[data-testid=form]")).toBeNull();
+  });
+
+  it("takes a later copy's reader to the first copy and its first question", () => {
+    render(
+      copiesOnPage([
+        ["first", TOKEN],
+        ["second", TOKEN],
+      ]),
+    );
+    const firstCopy = host.querySelector<HTMLElement>(
+      "[data-copy=first] [data-content-form-copy]",
+    );
+    const scrolled = vi.fn();
+    if (firstCopy) firstCopy.scrollIntoView = scrolled;
+
+    act(() => {
+      [...host.querySelectorAll("[data-copy=second] button")]
+        .find((button) => button.textContent === "formInline.goToForm")
+        ?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    });
+
+    expect(scrolled).toHaveBeenCalledWith({ block: "center" });
+    expect(document.activeElement).toBe(
+      firstCopy?.querySelector("[data-testid=field]"),
+    );
   });
 });
 
