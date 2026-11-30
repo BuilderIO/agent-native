@@ -266,3 +266,11 @@ A build-only follow-up resolved two positions in a chunk whose hashed filename m
 ## Bounds for large selections
 
 The frame-group calculation threw a JavaScript argument-limit error on a 150,000-rectangle fixture. A running minimum and maximum returned the exact expected bounds. Direct comparisons returned identical coordinates for 0, 48, 2,048 and 20,000 inputs. The new regression failed with `RangeError` on the original implementation. All 171 canvas-math and overview-camera tests passed with the fix. This isolates the bounds calculation. It does not explain the long navigation frame above. [PR #10182](https://github.com/BuilderIO/agent-native/pull/10182)
+
+## Sampled work during Zoom to selection
+
+The production Chromium workload completed three rounds with no failed step or preview replacement. Eight profiles started immediately before pressing Shift+2 on the selected screen and ran through the following 2.5-second settle interval. The run resolved 88 bundle source maps. Across the eight windows, the longest observed frames ranged from 645 to 2,294 ms.
+
+In the longest window, for Absolute 1, the profiler assigned about 972 ms of samples to garbage collection and 276 ms to two parse5 tokenizer sites. One 102 ms tokenizer stack ran through native shader runtime inspection. In the first Dashboard 2 window, 183 ms of samples were attributed to parsing HTML to check canonical source node IDs in file preparation. React DOM insertion and native selector queries appeared in several other windows. Unattributed `(program)` samples ranged from 1.38 to 2.86 seconds per window. None of these totals assigns all work inside a single slow frame.
+
+The samples identify full-document runtime inspection and source preparation as concrete paths to measure. They do not isolate the scheduling or native browser work behind the unexplained samples. The fixture and timings are from one hosted browser. Physical display pacing remains unmeasured. [Profile workflow](https://github.com/BuilderIO/agent-native/actions/runs/46403023934) · [Mapped stacks](https://github.com/BuilderIO/agent-native/actions/runs/46403023934/artifacts/15370154641)
