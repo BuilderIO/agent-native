@@ -64,6 +64,11 @@ import {
   sendWithInjectionFallback,
   shouldFollowOverlay,
 } from "./overlay-follow";
+import {
+  overlayParts,
+  type OverlayPart,
+  type OverlayPhase,
+} from "./overlay-parts";
 import { parseClipDurationLimitMs } from "./recording-duration";
 import { captureExtensionError, initExtensionSentry } from "./sentry";
 
@@ -357,8 +362,6 @@ const tabToSession = new Map<number, string>();
 let activeNativeRecording: NativeRecording | null = null;
 
 type CaptureMode = "screen" | "camera";
-type OverlayPhase = "idle" | "countdown" | "recording" | "paused" | "saving";
-type OverlayPart = "bubble" | "countdown" | "toolbar" | "saving";
 
 let overlayPhase: OverlayPhase = "idle";
 let overlayBaseElapsedMs = 0;
@@ -372,16 +375,12 @@ let armingNativeRecordingSessionId: string | null = null;
 const ARMING_GUARD_TTL_MS = 120000;
 
 function desiredParts(): OverlayPart[] {
-  if (overlayPhase === "countdown") {
-    return overlayShowsBubble ? ["bubble", "countdown"] : ["countdown"];
-  }
-  if (overlayPhase === "recording" || overlayPhase === "paused") {
-    return recordingShowsBubble ? ["bubble", "toolbar"] : ["toolbar"];
-  }
-  if (overlayPhase === "saving") {
-    return ["saving"];
-  }
-  return [];
+  return overlayParts({
+    phase: overlayPhase,
+    showsBubble: overlayShowsBubble,
+    recordingShowsBubble,
+    agentTake: activeNativeRecording?.agentCapture === true,
+  });
 }
 
 function overlayStateForBroadcast(): {
@@ -2527,9 +2526,9 @@ async function finishSaving(
     await deleteSession(recording.sessionId);
     await broadcastUnmount();
     broadcastOverlayState();
-    await copyRecordingUrlToClipboard(recording);
+    if (!recording.agentCapture) await copyRecordingUrlToClipboard(recording);
     await clearNativeRecording();
-    await createTab(recording.recordingUrl);
+    if (!recording.agentCapture) await createTab(recording.recordingUrl);
     return true;
   } finally {
     releaseFinalization();
