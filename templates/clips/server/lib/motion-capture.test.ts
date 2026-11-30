@@ -709,7 +709,9 @@ it("tells an agent to wait for a complete take's media, then that it is ready", 
       mediaStatus: "ready",
       mediaReady: true,
     }),
-  ).toContain("Clip rec-1 is ready. To record again, ask the person to arm");
+  ).toContain(
+    'Clip rec-1 is ready. Read its frames around a marker with get-recording-frames (timeline "source").',
+  );
 });
 
 it("gives the reason and the person's next step when a take fails or is cancelled", () => {

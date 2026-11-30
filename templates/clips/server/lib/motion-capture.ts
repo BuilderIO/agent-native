@@ -435,7 +435,7 @@ export function captureSessionMessage(status: {
       return `Capture ${id} stopped and its Clip is being saved. Poll get-capture-session until state is "complete" and mediaReady is true.`;
     case "complete":
       if (status.mediaReady)
-        return `Capture ${id} is complete and Clip ${recordingId ?? "(unknown)"} is ready. ${REARM_NEXT}`;
+        return `Capture ${id} is complete and Clip ${recordingId ?? "(unknown)"} is ready. Read its frames around a marker with get-recording-frames (timeline "source"). ${REARM_NEXT}`;
       if (status.mediaProblem)
         return `Capture ${id} is complete, but Clip ${recordingId ?? "(unknown)"} isn't ready: ${asSentence(status.mediaProblem)} Waiting won't fix this, so tell the person.`;
       return `Capture ${id} is complete and Clip ${recordingId ?? "(unknown)"} is still processing (${status.mediaStatus ?? "status unknown"}). Poll get-capture-session until mediaReady is true.`;
