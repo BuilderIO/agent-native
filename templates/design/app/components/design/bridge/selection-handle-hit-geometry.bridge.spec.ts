@@ -230,9 +230,6 @@ describe("rotated selection resize handles", () => {
           height: px("height"),
         };
       };
-      // The west edge's midpoint is the visual anchor of an east-handle drag.
-      // CSS rotate(θ) maps local (-w/2, 0) to (-w/2·cos θ, -w/2·sin θ) about the
-      // center, so the anchor is fixed exactly when the rotated box keeps it.
       const ROTATION_RAD = (45 * Math.PI) / 180;
       const westAnchorOf = (style: string) => {
         const g = geometryOf(style);
