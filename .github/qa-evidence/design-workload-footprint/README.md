@@ -231,3 +231,15 @@ One hosted Linux runner alternated control, candidate, candidate, control in fou
 The two neighboring pairs saved 77 and 126 MB at 15 open documents, about 2.0% on average. The 5- and 10-document comparisons varied by pair. Median open and reactivation times remained close. The single independently verified edit per session took longer in both candidate pairs. Edit-save latency needs more repetitions to establish the effect. These measurements use decimal Linux Chromium process-tree PSS. Same-hardware competitor comparisons remain open.
 
 The successful run isolated Chromium process groups and profiles. Its memory sampler handles exited child processes whose procfs files still appear. It preserves errors that would invalidate a sample, including failure to read the root browser process. [Successful matched run](https://github.com/BuilderIO/agent-native/actions/runs/46421443434) · [Four raw sessions](https://github.com/BuilderIO/agent-native/actions/runs/46421443434/artifacts/15378864917) · [Candidate PR](https://github.com/BuilderIO/agent-native/pull/10185)
+
+### Repeated circle save latency
+
+The focused save experiment used one 2,048-circle document per fresh browser, with eight distinct successive opacity changes. The harness independently read back each saved source value and verified the exact browser-computed opacity after reloading. Both candidates and the first control completed all eight edits. The final control opened and verified the 2,048-layer document, but the local server stopped accepting connections before the first save could be verified. The full crossover therefore remains incomplete.
+
+| Session | Verified saves and reloads | Median save verification | Range |
+| --- | ---: | ---: | ---: |
+| Control 1 | 8 | 1.923 s | 1.863–2.281 s |
+| Candidate 1 | 8 | 1.914 s | 1.320–1.961 s |
+| Candidate 2 | 8 | 2.222 s | 1.890–2.389 s |
+
+The first matched pair was within 9 ms at the median. The second candidate's higher median lacks its corresponding control. The experiment verifies 24 consecutive saves and reloads and leaves the effect on save latency open. Server loss in the final session was a failed measurement. [Run](https://github.com/BuilderIO/agent-native/actions/runs/46425298619) · [Raw session results](https://github.com/BuilderIO/agent-native/actions/runs/46425298619/artifacts/15382795966)
