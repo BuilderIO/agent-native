@@ -198,11 +198,6 @@ export async function authorizeClipReader(
   return { kind: "public", visitorKey: visitor.key };
 }
 
-/**
- * The reader Content may vouch for to Clips about a Clip on a form's page,
- * reached through the form's link: whoever the link lets in, for a Clip the
- * page the link shows still plays. The page's ID stays on the server.
- */
 export async function authorizeClipReaderThroughForm(
   link: string,
   recordingId: string,

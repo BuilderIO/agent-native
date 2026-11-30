@@ -278,7 +278,13 @@ function AnswerPreview({
   );
 }
 
-function QuestionHelp({ help, id }: { help: string | undefined; id?: string }) {
+function QuestionHelp({
+  help,
+  id,
+}: {
+  help: string | undefined;
+  id?: string | undefined;
+}) {
   return help?.trim() ? (
     <p id={id} className="whitespace-pre-line text-xs text-muted-foreground">
       {help}

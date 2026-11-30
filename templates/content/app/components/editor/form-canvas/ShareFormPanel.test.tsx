@@ -86,6 +86,7 @@ afterEach(() => {
 async function settle() {
   for (let index = 0; index < 5; index += 1) {
     await act(async () => {
+      // fixed-sleep-ok: React Query hands each result to React on a zero-delay timer, and nothing else marks that moment
       await new Promise((resolve) => setTimeout(resolve, 0));
     });
   }
@@ -104,7 +105,7 @@ async function show() {
 
 function byText(selector: string, text: string) {
   return [...document.querySelectorAll<HTMLElement>(selector)].find(
-    (element) => element.textContent?.trim() === text,
+    (element) => element.textContent.trim() === text,
   );
 }
 
@@ -129,7 +130,7 @@ async function chooseAudience(label: string) {
 
 function audiences() {
   return [...document.querySelectorAll('[role="menuitemradio"]')].map((item) =>
-    item.textContent?.trim(),
+    item.textContent.trim(),
   );
 }
 

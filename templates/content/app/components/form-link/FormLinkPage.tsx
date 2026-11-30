@@ -311,7 +311,7 @@ function FormLinkAnswering({
   reload: () => void;
 }) {
   const t = useT();
-  const storage = useMemo(formLinkBrowserStorage, []);
+  const storage = useMemo(() => formLinkBrowserStorage(), []);
   const initial = useMemo(
     () => readFormLinkBrowserDraft(storage, token),
     [storage, token],
@@ -647,7 +647,7 @@ function FormLinkAnswering({
   }
 
   if (refusal?.code === "already_answered") {
-    const latest = read.sent[0];
+    const [latest = null] = read.sent;
     return (
       <FormLinkFrame>
         <div className="grid gap-6">

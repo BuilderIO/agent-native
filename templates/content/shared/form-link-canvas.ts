@@ -59,14 +59,15 @@ function shownThroughLink(node: PMNode, asked: ReadonlySet<string>): boolean {
 function dropHidden(node: PMNode, asked: ReadonlySet<string>): boolean {
   if (!node.content) return false;
   let dropped = false;
-  const kept = node.content.filter((child) => {
+  const kept: PMNode[] = [];
+  for (const child of node.content) {
     if (!shownThroughLink(child, asked)) {
       dropped = true;
-      return false;
+      continue;
     }
     if (dropHidden(child, asked)) dropped = true;
-    return true;
-  });
+    kept.push(child);
+  }
   if (dropped) node.content = kept;
   return dropped;
 }

@@ -239,7 +239,7 @@ function type(field: HTMLInputElement | null, text: string) {
 
 function button(label: string) {
   return [...container.querySelectorAll("button")].find((candidate) =>
-    candidate.textContent?.startsWith(label),
+    candidate.textContent.startsWith(label),
   );
 }
 
@@ -332,15 +332,19 @@ describe("a form's link page", () => {
     });
     await press("formShare.submit");
 
-    const [first, second] = submitCalls();
-    expect(second?.[1]).toEqual(first?.[1]);
-    expect(second?.[1]).toMatchObject({
+    const sent = submitCalls().map(([, params]) => params);
+    const once = {
       link: TOKEN,
       answers: [
         { question: "name", value: "Ada" },
         { question: "bedtime", value: "2026-11-29" },
       ],
-    });
+    };
+    expect(sent).toEqual([
+      expect.objectContaining(once),
+      expect.objectContaining(once),
+    ]);
+    expect(new Set(sent.map((params) => JSON.stringify(params))).size).toBe(1);
     expect(container.querySelector("h1")?.textContent).toBe(
       "Thanks! We'll email you about your first night.",
     );
