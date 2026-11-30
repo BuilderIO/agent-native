@@ -22,7 +22,76 @@ function bridgeScript(ownership: string): string {
     .replace(/__INITIAL_SOURCE_OWNERSHIP__/g, () => JSON.stringify(ownership));
 }
 
-describe("bridge source-ownership boot on a flat dense screen", () => {
+describe("bridge source-ownership boot", () => {
+  it("skips a runtime clone subtree without repeatedly checking an authored ancestor", async () => {
+    const nodeIds = Array.from(
+      { length: 120 },
+      (_, index) => "source-" + index,
+    );
+    const authored = nodeIds
+      .map((id) => '<div data-agent-native-node-id="' + id + '">Source</div>')
+      .join("");
+    const meta = { attrs: [], className: "authored", style: "" };
+    const ownership = JSON.stringify({
+      body: meta,
+      sourceNodeIds: nodeIds,
+      nodes: nodeIds.map((nodeId) => ({ nodeId, tagName: "div", meta })),
+    });
+    const browser = await chromium.launch({ headless: true });
+    try {
+      const page = await browser.newPage();
+      await page.setContent(
+        '<main id="ancestor"><section><article>' +
+          authored +
+          '</article></section><template></template><aside id="runtime">' +
+          authored +
+          "</aside></main>",
+      );
+      await page.evaluate(() => {
+        const anchor = document.querySelector("#ancestor");
+        const clone = document.querySelector("#runtime");
+        const template = document.querySelector("template");
+        const descriptor = Object.getOwnPropertyDescriptor(
+          Node.prototype,
+          "parentElement",
+        );
+        if (!anchor || !template || !clone || !descriptor?.get)
+          throw new Error("Missing source ownership fixture");
+        Reflect.set(template, "_x_currentIfEl", clone);
+        const read = descriptor.get;
+        const probe = { reads: 0 };
+        Reflect.set(window, "ownershipProbe", probe);
+        Object.defineProperty(Node.prototype, "parentElement", {
+          ...descriptor,
+          get() {
+            if (this === anchor) probe.reads++;
+            return read.call(this);
+          },
+        });
+      });
+      await page.addScriptTag({ content: bridgeScript(ownership) });
+      const result = await page.evaluate(() => {
+        const owned = (element: Element) =>
+          (element as Element & { __anSourceMeta?: { className: string } })
+            .__anSourceMeta?.className === "authored";
+        const probe = (
+          window as unknown as { ownershipProbe: { reads: number } }
+        ).ownershipProbe;
+        return {
+          authored: [...document.querySelectorAll("article div")].filter(owned)
+            .length,
+          cloned: [...document.querySelectorAll("aside div")].filter(owned)
+            .length,
+          ancestorReads: probe.reads,
+        };
+      });
+      expect(result.authored).toBe(nodeIds.length);
+      expect(result.cloned).toBe(0);
+      expect(result.ancestorReads).toBeLessThan(nodeIds.length);
+    } finally {
+      await browser.close();
+    }
+  });
   it("reads a shared parent's children a bounded number of times", async () => {
     const ids = Array.from({ length: CHILD_COUNT }, (_, i) => `n${i}`);
     const body = ids

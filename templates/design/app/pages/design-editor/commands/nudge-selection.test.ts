@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { buildCodeLayerProjection } from "@shared/code-layer";
+import { describe, expect, it, vi } from "vitest";
 
 import type { ElementInfo } from "@/components/design/types";
 
@@ -227,5 +228,93 @@ describe("runNudgeSelection — shapes inside an SVG", () => {
 
     expect(commits).toEqual([]);
     expect(refusals).toEqual(["unsupported-position"]);
+  });
+});
+
+describe("runNudgeSelection — mixed multi-selection", () => {
+  it("refuses the whole nudge when a selected block-flow layer would reorder", () => {
+    const content = `<div data-agent-native-node-id="parent"><div data-agent-native-node-id="free" style="position:absolute;left:10px;top:10px"></div><div data-agent-native-node-id="flow"></div><div data-agent-native-node-id="sibling"></div></div>`;
+    const source = { kind: "design-file" as const, fileId: "screen-a" };
+    const projection = buildCodeLayerProjection(content, { source });
+    const nodes = ["free", "flow"].map((id) => {
+      const node = projection.nodes.find(
+        (candidate) =>
+          candidate.dataAttributes["data-agent-native-node-id"] === id,
+      );
+      if (!node) throw new Error(`Missing fixture node: ${id}`);
+      return node;
+    });
+    const infos = nodes.map(
+      (node, index) =>
+        ({
+          selector: node.selector,
+          sourceId: node.id,
+          tagName: "div",
+          classes: [],
+          parentDisplay: "block",
+          computedStyles: {
+            position: index ? "static" : "absolute",
+            left: "10px",
+            top: "10px",
+          },
+        }) as unknown as ElementInfo,
+    );
+    const axis = {
+      start: "auto",
+      end: "auto",
+      size: "set",
+      sizePx: 10,
+    } as const;
+    const measured = nodes.map((node, index) => ({
+      id: node.id,
+      rect: { x: 0, y: 0, width: 10, height: 10 },
+      parentBox: null,
+      parentStableId: null,
+      offsetToShared: { a: 1, b: 0, c: 0, d: 1 },
+      layout: {
+        kind: "offset" as const,
+        position: index ? ("static" as const) : ("absolute" as const),
+        left: 10,
+        top: 10,
+        x: axis,
+        y: axis,
+      },
+      selectedAncestorId: null,
+      movesNestedLayers: false,
+    }));
+    const commit = vi.fn(() => ({ applied: true as const }));
+    const refuse = vi.fn();
+    const args = {
+      activeFile: { id: "screen-a" },
+      selectedElement: infos[0],
+      commitVisualStyles: vi.fn(),
+      applyLocalContentUpdate: vi.fn(),
+      setSelectedElement: vi.fn(),
+      setSelectedLayerIdsState: vi.fn(),
+      canEditDesign: true,
+      isRunningAppSource: false,
+      files: [],
+      selectedLayerIdsState: nodes.map((node) => node.id),
+      selectedLayerTargetsRef: {
+        current: nodes.map((node, i) => ({
+          node,
+          fileId: "screen-a",
+          layerId: node.id,
+          elementInfo: infos[i],
+        })),
+      },
+      renderedElementInfoByLayerKeyRef: { current: new Map() },
+      editorPreferences: { nudge: { small: 1, big: 8 } },
+      viewModeRef: { current: "single" },
+      getFreshActiveContent: () => content,
+      getActiveFileSelectedNodeIds: () => nodes.map((node) => node.id),
+      measureAlignSelection: () => ({ status: "measured", nodes: measured }),
+      commitNodePositions: commit,
+      refuseMove: refuse,
+      hideSelectionChromeForNudge: () => {},
+    } as unknown as NudgeSelectionArgs;
+    runNudgeSelection(args, "down", false);
+    expect(commit).not.toHaveBeenCalled();
+    expect(refuse).toHaveBeenCalledWith("auto-layout-children");
   });
 });

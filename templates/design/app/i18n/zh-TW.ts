@@ -1552,6 +1552,8 @@ export default {
     returnToCurrentScreen: "返回目前頁面",
     openScreenOverview: "開啟頁面總覽",
     currentScreen: "目前頁面",
+    viewSettingOverviewOnly: "在頁面概覽中可用",
+    viewSettingPageOnly: "開啟頁面時可用",
     screenOverview: "頁面總覽",
     devicePreview: "設備預覽",
     devices: {
@@ -2019,6 +2021,10 @@ export default {
     toggleCommentsHide: "隱藏留言",
     sendTo: "傳送到",
     sendToAgents: "智慧代理",
+    pasteUnavailable: "複製一個圖層或圖片後即可貼上",
+    pasteToReplaceUnavailable: "僅複製一個圖層或圖片即可取代所選內容",
+    pastePropsUnavailable: "複製圖層的屬性後即可貼上",
+    removeAutoLayoutUnavailable: "所選內容未使用自動版面",
     copyAgentPrompt: "複製智慧代理提示詞",
   },
   layersPanel: {

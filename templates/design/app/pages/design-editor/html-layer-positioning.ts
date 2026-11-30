@@ -500,18 +500,56 @@ export function isAbsoluteCodeLayerNode(
   return position === "absolute" || position === "fixed";
 }
 
+function spanHoldsOpenTag(content: string, node: CodeLayerNode): boolean {
+  const span = node.source;
+  if (!span) return false;
+  const { openStart, openEnd } = span;
+  if (openStart < 0 || openEnd <= openStart || openEnd > content.length) {
+    return false;
+  }
+  const openTag = content.slice(openStart, openEnd);
+  const tagName = /^<([A-Za-z][^\s/>]*)/.exec(openTag)?.[1];
+  if (
+    tagName?.toLowerCase() !== node.tag.toLowerCase() ||
+    !openTag.endsWith(">")
+  ) {
+    return false;
+  }
+  const nodeId = node.dataAttributes["data-agent-native-node-id"];
+  if (!nodeId) return true;
+  const escapedId = nodeId.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(
+    `\\sdata-agent-native-node-id\\s*=\\s*(["']?)${escapedId}\\1(?=[\\s/>])`,
+    "i",
+  ).test(openTag);
+}
+
+function relocateCodeLayerNode(
+  content: string,
+  node: CodeLayerNode,
+): CodeLayerNode | undefined {
+  const nodeId = node.dataAttributes["data-agent-native-node-id"];
+  const nodes = buildCodeLayerProjection(content).nodes;
+  const found = nodeId
+    ? nodes.find(
+        (candidate) =>
+          candidate.dataAttributes["data-agent-native-node-id"] === nodeId,
+      )
+    : nodes.find((candidate) => candidate.id === node.id);
+  return found && spanHoldsOpenTag(content, found) ? found : undefined;
+}
+
 export function setCodeLayerAttributeInHtml(
   content: string,
   node: CodeLayerNode,
   name: string,
   value: string | null,
 ): string | null {
-  if (!node.source) return null;
-  const openStart = node.source.openStart;
-  const openEnd = node.source.openEnd;
-  if (openStart < 0 || openEnd <= openStart || openEnd > content.length) {
-    return null;
-  }
+  const source = spanHoldsOpenTag(content, node)
+    ? node.source
+    : relocateCodeLayerNode(content, node)?.source;
+  if (!source) return null;
+  const { openStart, openEnd } = source;
 
   const openTag = content.slice(openStart, openEnd);
   const attrPattern = new RegExp(

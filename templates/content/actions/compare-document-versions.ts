@@ -1,5 +1,4 @@
 import { defineAction } from "@agent-native/core/action";
-import { assertAccess } from "@agent-native/core/sharing";
 import { z } from "zod";
 
 import {
@@ -11,6 +10,7 @@ import type {
   DocumentVersionComparison,
   DocumentVersionComparisonSide,
 } from "../shared/document-history.js";
+import { assertHistoryAccess } from "./_document-history-access.js";
 import { documentVersionComparisonOutput } from "./_document-version-schemas.js";
 
 const COMPARISON_OPTIONS = {
@@ -66,7 +66,7 @@ export default defineAction({
     "version differences",
   ],
   run: async (args): Promise<DocumentVersionComparison> => {
-    const access = await assertAccess("document", args.documentId, "viewer");
+    const access = await assertHistoryAccess(args.documentId);
     const ownerEmail = access.resource.ownerEmail as string;
     const checkpointVersion = async (
       versionId: string | undefined,

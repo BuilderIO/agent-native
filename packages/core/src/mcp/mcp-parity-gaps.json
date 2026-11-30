@@ -250,8 +250,6 @@
     "list-builder-docs",
     "list-clip-comments",
     "list-comment-ai-requests",
-    "list-document-history",
-    "list-document-history-checkpoints",
     "list-document-properties",
     "list-local-component-files",
     "list-notion-database-sources",

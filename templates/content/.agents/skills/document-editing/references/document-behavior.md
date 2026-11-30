@@ -64,6 +64,8 @@ Content saves a page's versions on its own as people and agents edit; they
 show under Version history. `list-document-versions` lists them newest first,
 and `restore-document-version` puts one back, replacing the current title and
 body wholesale (the current state stays in history).
+`undo-document-change` takes back one History entry instead, such as one
+agent's edits, and keeps every change made since; see SKILL.md.
 
 A version can carry a name, such as "Week of Nov 17", so people and agents can
 find it again:

@@ -1553,6 +1553,8 @@ export default {
     returnToCurrentScreen: "Zur aktuellen Seite zurück",
     openScreenOverview: "Seitenübersicht öffnen",
     currentScreen: "Aktuelle Seite",
+    viewSettingOverviewOnly: "In der Seitenübersicht verfügbar",
+    viewSettingPageOnly: "Verfügbar, wenn eine Seite geöffnet ist",
     screenOverview: "Seitenübersicht",
     devicePreview: "Gerätevorschau",
     devices: {
@@ -1970,6 +1972,12 @@ export default {
     toggleCommentsHide: "Kommentare ausblenden",
     sendTo: "Senden an",
     sendToAgents: "Agents",
+    pasteUnavailable: "Kopiere eine Ebene oder ein Bild, um es einzufügen",
+    pasteToReplaceUnavailable:
+      "Kopiere genau eine Ebene oder ein Bild, um die Auswahl zu ersetzen",
+    pastePropsUnavailable:
+      "Kopiere die Eigenschaften einer Ebene, um sie einzufügen",
+    removeAutoLayoutUnavailable: "Die Auswahl verwendet kein Auto-Layout",
     copyAgentPrompt: "Agent-Prompt kopieren",
   },
   layersPanel: {

@@ -1826,7 +1826,7 @@ export const parityMatrix: ParityRow[] = [
       "app/hooks/use-document-versions.ts",
     ],
     durableEffect:
-      "Document versions are listed with named ones first, can be named or unnamed, compare with the current page, and restore the document while snapshotting current state.",
+      "Document versions are listed with named ones first, can be named or unnamed, compare with the current page, and restore the document while snapshotting current state; one History entry's changes can be read, and undone while later edits stay.",
     uiImplementation:
       "Version panel reads, names, compares, and restores through document version actions.",
     status: "action-backed",
@@ -1835,9 +1835,11 @@ export const parityMatrix: ParityRow[] = [
       "list-document-history",
       "list-document-history-checkpoints",
       "get-document-history-checkpoint",
+      "get-document-history-change",
       "name-document-version",
       "compare-document-versions",
       "restore-document-version",
+      "undo-document-change",
     ],
     exception: null,
     reliabilityRisk: "none",

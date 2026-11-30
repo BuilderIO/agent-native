@@ -1620,6 +1620,8 @@ export function useEditorLayoutAndStructure({
     boardFrameGeometry,
     handleContextMenuAgentPreset,
     getActiveFileSelectedNodeIds,
+    measureAlignSelection,
+    commitNodePositions,
     handleApplyLayoutFlow,
     handleDisableAutoLayout,
     handleAlignSelection,

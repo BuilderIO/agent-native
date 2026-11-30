@@ -79,7 +79,7 @@ import {
   PropSelect,
   SubsectionLabel,
 } from "./panel-primitives";
-import { compactCssValue, fourValuesEqual } from "./position-helpers";
+import { compactCssValue } from "./position-helpers";
 import { isMixedValue } from "./selection-helpers";
 import type {
   BreakpointOverrideFieldContext,
@@ -508,10 +508,11 @@ function FlexContainerControls({
     bottom: isMixedValue(styles.paddingBottom),
     left: isMixedValue(styles.paddingLeft),
   };
-  const allPaddingEqual =
+  const paddingAxesSymmetric =
     !Object.values(paddingMixed).some(Boolean) &&
-    fourValuesEqual([padding.top, padding.right, padding.bottom, padding.left]);
-  const [paddingLinked, setPaddingLinked] = useState(allPaddingEqual);
+    padding.top === padding.bottom &&
+    padding.left === padding.right;
+  const [paddingLinked, setPaddingLinked] = useState(paddingAxesSymmetric);
 
   const autoLayoutValue: AutoLayoutMatrixValue = {
     direction: flexDirection,

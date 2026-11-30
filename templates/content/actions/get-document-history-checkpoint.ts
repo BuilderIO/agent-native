@@ -1,5 +1,4 @@
 import { defineAction } from "@agent-native/core/action";
-import { assertAccess } from "@agent-native/core/sharing";
 import { z } from "zod";
 
 import {
@@ -7,10 +6,11 @@ import {
   findDocumentCheckpoint,
 } from "../server/lib/document-version-names.js";
 import type { DocumentHistoryCheckpointDetail } from "../shared/document-history.js";
+import { assertHistoryAccess } from "./_document-history-access.js";
 
 export default defineAction({
   description:
-    "Read a page as it was at one saved version: its title and full body. Pass versionId (from list-document-versions) or the version's exact versionName, ignoring case.",
+    "Read a page as it was at one saved version or History checkpoint: its title and full Markdown body. Pass versionId (from list-document-versions or list-document-history-checkpoints) or the version's exact versionName, ignoring case. Read a change's before and after checkpoints to see what it changed.",
   schema: z.object({
     documentId: z.string().min(1).describe("Document ID"),
     versionId: z.string().min(1).optional().describe("Checkpoint version ID"),
@@ -32,7 +32,7 @@ export default defineAction({
   run: async (
     args,
   ): Promise<{ checkpoint: DocumentHistoryCheckpointDetail }> => {
-    const access = await assertAccess("document", args.documentId, "viewer");
+    const access = await assertHistoryAccess(args.documentId);
     const row = await findDocumentCheckpoint({
       ownerEmail: access.resource.ownerEmail as string,
       documentId: args.documentId,
