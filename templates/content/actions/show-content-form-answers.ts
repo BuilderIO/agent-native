@@ -23,7 +23,7 @@ function onlyThisForm(
   columnId: string,
   formViewId: string,
 ) {
-  const [filter] = filters;
+  const filter = firstRow(filters);
   if (!filter || filters.length !== 1) return false;
   const selected = selectedFilterValues(filter.value);
   return (

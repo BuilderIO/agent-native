@@ -218,7 +218,8 @@ describe("the form block's settings", () => {
         ctx={{ dialect: "nfm" } as never}
       />,
     );
-    const input = host.querySelector("input")!;
+    const input = host.querySelector("input");
+    if (!input) throw new Error("The settings have no link field.");
     const paste = new Event("paste", { bubbles: true, cancelable: true });
     Object.assign(paste, {
       clipboardData: {

@@ -234,10 +234,8 @@ export function readContentFormResponse(
   value: DocumentPropertyValue | undefined,
 ): ContentFormResponse | null {
   if (!Array.isArray(value) || value.length !== 3) return null;
-  const [viewId, form, sender] = value;
-  return viewId && form !== undefined && sender
-    ? { viewId, form, sender }
-    : null;
+  const [viewId, form, sender] = value as [string, string, string];
+  return viewId && sender ? { viewId, form, sender } : null;
 }
 
 export function isComputedPropertyType(

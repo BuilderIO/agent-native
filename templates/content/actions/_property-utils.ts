@@ -18,6 +18,7 @@ import {
 
 import { getDb, schema } from "../server/db/index.js";
 import { lockLegacyBodyWrites } from "../server/lib/document-body-revision.js";
+import { firstRow } from "../server/lib/first-row.js";
 import type {
   ContentDatabaseFilter,
   ContentDatabaseFilterMode,
@@ -1403,10 +1404,12 @@ export async function contentFormResponsesByDocumentId(
   const responses = new Map<string, string[]>();
   if (documentIds.length === 0) return responses;
   const db = getDb();
-  const [database] = await db
-    .select({ viewConfigJson: schema.contentDatabases.viewConfigJson })
-    .from(schema.contentDatabases)
-    .where(eq(schema.contentDatabases.id, databaseId));
+  const database = firstRow(
+    await db
+      .select({ viewConfigJson: schema.contentDatabases.viewConfigJson })
+      .from(schema.contentDatabases)
+      .where(eq(schema.contentDatabases.id, databaseId)),
+  );
   const formNames = new Map(
     parseDatabaseViewConfig(database?.viewConfigJson)
       .views.filter((view) => view.type === "form")

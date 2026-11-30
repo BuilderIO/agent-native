@@ -7,6 +7,7 @@ import { runWithRequestContext } from "@agent-native/core/server";
 import { and, eq } from "drizzle-orm";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 
+import { firstRow } from "../server/lib/first-row.js";
 import type { ContentDatabaseItem } from "../shared/api.js";
 import { contentFormBlockRaw } from "../shared/content-form-block.js";
 import { databasePropertyValueText } from "../shared/database-csv-export.js";
@@ -390,10 +391,12 @@ describe("See answers", () => {
     const again = await as(DANA, () =>
       showAnswers.run({ databaseId: ids.databaseId, viewId: "intake" }),
     );
-    const [database] = await getDb()
-      .select({ viewConfigJson: schema.contentDatabases.viewConfigJson })
-      .from(schema.contentDatabases)
-      .where(eq(schema.contentDatabases.id, ids.databaseId));
+    const database = firstRow(
+      await getDb()
+        .select({ viewConfigJson: schema.contentDatabases.viewConfigJson })
+        .from(schema.contentDatabases)
+        .where(eq(schema.contentDatabases.id, ids.databaseId)),
+    );
     const views = JSON.parse(database?.viewConfigJson ?? "{}").views as Array<{
       id: string;
       name: string;

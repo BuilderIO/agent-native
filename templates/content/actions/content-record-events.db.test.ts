@@ -20,6 +20,7 @@ import {
   CONTENT_RECORD_CREATED_EVENT,
   type ContentRecordCreatedPayload,
 } from "../server/lib/content-record-events.js";
+import { firstRow } from "../server/lib/first-row.js";
 import { formQuestionBlockRaw } from "../shared/form-question-block.js";
 
 // guard:allow-unscoped — isolated PGlite fixtures inspect rows directly.
@@ -182,10 +183,12 @@ async function addProperty(
 
 async function withForm(ids: Collection, bedtimeId: string) {
   const db = getDb();
-  const [database] = await db
-    .select()
-    .from(schema.contentDatabases)
-    .where(eq(schema.contentDatabases.id, ids.databaseId));
+  const database = firstRow(
+    await db
+      .select()
+      .from(schema.contentDatabases)
+      .where(eq(schema.contentDatabases.id, ids.databaseId)),
+  );
   if (!database) throw new Error("The collection is missing.");
   const viewConfig = JSON.parse(database.viewConfigJson) as {
     views?: unknown[];
@@ -269,10 +272,12 @@ describe("content.record.created", () => {
         },
       },
     ]);
-    const [saved] = await getDb()
-      .select({ id: schema.contentDatabaseItems.id })
-      .from(schema.contentDatabaseItems)
-      .where(eq(schema.contentDatabaseItems.id, result.receipt.row.itemId));
+    const saved = firstRow(
+      await getDb()
+        .select({ id: schema.contentDatabaseItems.id })
+        .from(schema.contentDatabaseItems)
+        .where(eq(schema.contentDatabaseItems.id, result.receipt.row.itemId)),
+    );
     expect(saved?.id).toBe(result.receipt.row.itemId);
     expect(JSON.stringify(events)).not.toContain("Ada");
   });
@@ -345,7 +350,7 @@ describe("content.record.created", () => {
       duplicateRows.run(
         {
           databaseId: ids.databaseId,
-          itemIds: [original.receipt.row.itemId, one.duplicatedItemId ?? ""],
+          itemIds: [original.receipt.row.itemId, one.duplicatedItemId],
         },
         app,
       ),
