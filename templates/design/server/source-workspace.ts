@@ -364,8 +364,8 @@ export async function loadSelectedSourceWorkspaceFile(
       ),
     )
     .limit(1);
-  const selected = rows.at(0);
-  return selected ? { ...file, ...selected } : null;
+  if (rows.length === 0) return null;
+  return { ...file, ...rows[0] };
 }
 
 export function findSourceWorkspaceFile(
