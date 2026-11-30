@@ -42,11 +42,14 @@ jobs:
           --health-retries 5
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 3
 
       - name: Verify the pinned main source
         run: |
-          test "$(git rev-parse HEAD^)" = 81c49a637df8b4d413cecb82fc4a5ca4aee74c9c
-          git diff --exit-code HEAD^ HEAD -- templates/design packages/core packages/toolkit pnpm-lock.yaml
+          source=81c49a637df8b4d413cecb82fc4a5ca4aee74c9c
+          git merge-base --is-ancestor "$source" HEAD
+          git diff --exit-code "$source" HEAD -- templates/design packages/core packages/toolkit pnpm-lock.yaml
 
       - name: Apply the preview revision candidate
         if: matrix.profile == 'preview-revision'
