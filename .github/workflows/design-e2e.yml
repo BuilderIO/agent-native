@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   e2e:
-    name: Shared Code Layer projection records - ${{ matrix.profile }}
+    name: Shared records crossover - ${{ matrix.profile }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -61,12 +61,6 @@ jobs:
         run: |
           git apply --check .github/qa-evidence/design-memory/preview-revision.patch
           git apply .github/qa-evidence/design-memory/preview-revision.patch
-
-      - name: Share projection records in the candidate build
-        if: matrix.profile == 'candidate'
-        run: |
-          git apply --check .github/qa-evidence/design-memory/projection-records.patch
-          git apply .github/qa-evidence/design-memory/projection-records.patch
 
       - uses: ./.github/actions/setup-pnpm
         with:
@@ -150,49 +144,92 @@ jobs:
           sed -i "s|maxCachedChars = MAX_CACHED_CONTENT_CHARS|maxCachedChars = $max|" "$path"
           grep -F "maxCachedChars = $max" "$path"
 
-      - name: Build Design for production
-        if: matrix.shard == 'runtime-budget'
+      - name: Compare both revisions on this runner
         working-directory: templates/design
-        timeout-minutes: 20
-        run: pnpm build
-
-      - name: Measure the runtime budget
-        if: matrix.shard == 'runtime-budget'
-        working-directory: templates/design
-        timeout-minutes: 150
+        timeout-minutes: 90
         env:
+          PROFILE: ${{ matrix.profile }}
           DATABASE_URL: postgres://postgres@127.0.0.1:5432/design_e2e
           AUTH_DISABLED: "1"
-          # Undoing a duplicate checkpoints the screen, which needs blob storage.
           AGENT_NATIVE_DESIGN_QA_LOCAL_UPLOADS: "1"
           # guard:allow-secret-literal — local ephemeral CI server only.
           BETTER_AUTH_SECRET: design-runtime-budget-test-secret
           PORT: "9444"
           APP_URL: http://127.0.0.1:9444
         run: |
-          mkdir -p "$RUNNER_TEMP/runtime-budget"
-          nohup pnpm start > "$RUNNER_TEMP/design-server.log" 2>&1 &
-          for _ in $(seq 1 120); do
-            curl -sf -o /dev/null "$APP_URL/_agent-native/ping" && break
-            sleep 1
-          done
-          if ! curl -sf -o /dev/null "$APP_URL/_agent-native/ping"; then
-            echo "::error::Design did not answer on $APP_URL"
-            tail -50 "$RUNNER_TEMP/design-server.log"
-            exit 1
+          set -euo pipefail
+          output="$RUNNER_TEMP/runtime-budget"
+          mkdir -p "$output"
+          lscpu | awk '/^(Architecture|CPU\(s\)|Model name):/' > "$output/runner.txt"
+
+          server_pid=""
+          stop_server() {
+            if [[ -n "$server_pid" ]]; then
+              if kill -0 -- "-$server_pid" 2>/dev/null; then
+                kill -TERM -- "-$server_pid"
+              fi
+              wait "$server_pid" || true
+              server_pid=""
+            fi
+          }
+          trap stop_server EXIT
+
+          patch_file=.github/qa-evidence/design-memory/projection-records.patch
+          applied=false
+          failed=0
+          if [[ "$PROFILE" == control ]]; then
+            revisions=(control candidate)
+          else
+            revisions=(candidate control)
           fi
-          pnpm perf:runtime-budget --profile full --base-url "$APP_URL" \
-            --out "$RUNNER_TEMP/runtime-budget/result.json" \
-            --summary "$GITHUB_STEP_SUMMARY"
+          for revision in "${revisions[@]}"; do
+            mkdir -p "$output/$revision"
+            if [[ "$revision" == candidate ]]; then
+              git -C "$GITHUB_WORKSPACE" apply --check "$patch_file"
+              git -C "$GITHUB_WORKSPACE" apply "$patch_file"
+              applied=true
+            elif [[ "$applied" == true ]]; then
+              git -C "$GITHUB_WORKSPACE" apply -R --check "$patch_file"
+              git -C "$GITHUB_WORKSPACE" apply -R "$patch_file"
+              applied=false
+            fi
+
+            pnpm build > "$output/$revision/build.log" 2>&1 || {
+              tail -60 "$output/$revision/build.log"
+              exit 1
+            }
+            setsid pnpm start > "$output/$revision/design-server.log" 2>&1 &
+            server_pid=$!
+            for _ in $(seq 1 120); do
+              curl -sf -o /dev/null "$APP_URL/_agent-native/ping" && break
+              sleep 1
+            done
+            if ! curl -sf -o /dev/null "$APP_URL/_agent-native/ping"; then
+              echo "::error::The $revision build failed to start"
+              tail -50 "$output/$revision/design-server.log"
+              exit 1
+            fi
+
+            status=0
+            pnpm perf:runtime-budget --profile full --base-url "$APP_URL" \
+              --out "$output/$revision/result.json" \
+              --summary "$GITHUB_STEP_SUMMARY" || status=$?
+            printf '%s\n' "$status" > "$output/$revision/exit-code.txt"
+            if [[ "$status" -gt 1 || ! -s "$output/$revision/result.json" || ! -s "$output/$revision/result.json.revisit.json" ]]; then
+              echo "::error::The $revision workload did not complete"
+              failed=1
+            fi
+            stop_server
+          done
+          exit "$failed"
 
       - name: Upload runtime budget measurements
         if: ${{ !cancelled() && matrix.shard == 'runtime-budget' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: design-retention-${{ matrix.profile }}
+          name: design-records-crossover-${{ matrix.profile }}-first
           path: |
             ${{ runner.temp }}/runtime-budget
-            ${{ runner.temp }}/design-server.log
           retention-days: 7
           if-no-files-found: warn
 
