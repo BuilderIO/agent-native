@@ -7495,6 +7495,7 @@ export const editorChromeBridgeScript: string = `"use strict";
     var textEditInspectorFocused = false;
     var activeTextEditOriginalMinWidth = "";
     var activeTextEditOriginalMinHeight = "";
+    var activeTextEditDirty = false;
     var finishActiveTextEdit = null;
     var pendingRuntimeDocumentUpdate = null;
     var textEditPointerState = null;
@@ -14718,6 +14719,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         {
           type: "text-editing-state",
           active: !!active,
+          dirty: !!active && activeTextEditDirty,
           selector,
           sourceId: el ? getSourceId(el) || void 0 : void 0,
           hasRange,
@@ -15796,6 +15798,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       if (TEXT_BOX_STYLE_PROPERTIES.has(cssProperty)) {
         return applyTextLayerStyle(layerTarget || target, cssProperty, value, false) && "box";
       }
+      activeTextEditDirty = true;
       if (rangeCoversWholeText(range, target)) {
         return applyTextLayerStyle(target, cssProperty, value, true) && "text";
       }
@@ -23808,6 +23811,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       var originalOutlineOffset = target.style.outlineOffset;
       var committed = false;
       activeTextEditEl = target;
+      activeTextEditDirty = false;
       activeTextEditRange = null;
       activeTextEditStyleSelector = getSelector(selectedEl);
       activeTextEditOriginalMinWidth = originalMinWidth;
@@ -23992,6 +23996,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         scheduleTextEditingChromeUpdate();
       }
       function onInput() {
+        activeTextEditDirty = true;
         captureActiveTextEditRange(target);
         clearActiveTextEditRangeIfCollapsed(target);
         scheduleTextEditingChromeUpdate();

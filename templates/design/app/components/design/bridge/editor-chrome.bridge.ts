@@ -8338,6 +8338,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   var textEditInspectorFocused = false;
   var activeTextEditOriginalMinWidth = "";
   var activeTextEditOriginalMinHeight = "";
+  var activeTextEditDirty = false;
   var finishActiveTextEdit: ((commit: boolean) => void) | null = null;
   var pendingRuntimeDocumentUpdate: {
     html: string;
@@ -18067,6 +18068,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       {
         type: "text-editing-state",
         active: !!active,
+        dirty: !!active && activeTextEditDirty,
         selector,
         sourceId: el ? getSourceId(el) || undefined : undefined,
         hasRange,
@@ -19498,6 +19500,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         "box"
       );
     }
+    activeTextEditDirty = true;
     if (rangeCoversWholeText(range, target)) {
       return applyTextLayerStyle(target, cssProperty, value, true) && "text";
     }
@@ -30143,6 +30146,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var originalOutlineOffset = target.style.outlineOffset;
     var committed = false;
     activeTextEditEl = target;
+    activeTextEditDirty = false;
     activeTextEditRange = null;
     activeTextEditStyleSelector = getSelector(selectedEl);
     activeTextEditOriginalMinWidth = originalMinWidth;
@@ -30364,6 +30368,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     }
 
     function onInput() {
+      activeTextEditDirty = true;
       captureActiveTextEditRange(target);
       clearActiveTextEditRangeIfCollapsed(target);
       scheduleTextEditingChromeUpdate();

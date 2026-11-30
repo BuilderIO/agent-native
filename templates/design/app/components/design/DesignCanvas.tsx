@@ -5519,6 +5519,7 @@ export function DesignCanvas({
           sourceId:
             typeof e.data.sourceId === "string" ? e.data.sourceId : undefined,
           hasRange: Boolean(e.data.hasRange),
+          dirty: e.data.dirty === true,
           computedStyles:
             e.data.computedStyles &&
             typeof e.data.computedStyles === "object" &&
