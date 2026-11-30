@@ -529,6 +529,7 @@ const SLIDES_TYPING_CHAT_TOOLKIT_FILES = new Set([
 
 const CONTENT_DB_ACTION_RUNTIME_FILES = new Set([
   "templates/content/actions/_document-edit-mutation.ts",
+  "templates/content/actions/_document-state-restore.ts",
   "templates/content/actions/_comment-write-pool.test-fixture.ts",
   "templates/content/actions/_blocks-field-identity.ts",
   "templates/content/actions/_content-database-mutation-lock.ts",
@@ -548,6 +549,7 @@ const CONTENT_DB_ACTION_RUNTIME_FILES = new Set([
   "templates/content/actions/bind-content-database-source-field.ts",
   "templates/content/actions/cancel-prepared-builder-source-update.ts",
   "templates/content/actions/export-document.ts",
+  "templates/content/actions/get-document-history-change.ts",
   "templates/content/actions/get-trashed-document.ts",
   "templates/content/actions/import-content-source.ts",
   "templates/content/actions/import-content.ts",
@@ -566,6 +568,7 @@ const CONTENT_DB_ACTION_RUNTIME_FILES = new Set([
   "templates/content/actions/submit-content-database-form.ts",
   "templates/content/actions/suggest-document-edit.ts",
   "templates/content/actions/undo-comment-ai-request.ts",
+  "templates/content/actions/undo-document-change.ts",
   "templates/content/actions/update-document.ts",
   "templates/content/actions/upsert-database-item-by-key.ts",
   "scripts/test-content-database-lock-pglite.mjs",
@@ -601,6 +604,7 @@ const CONTENT_CONVERGENCE_ACTION_FILES = new Set([
 
 const CONTENT_CONVERGENCE_SHARED_FILES = new Set([
   "templates/content/shared/api.ts",
+  "templates/content/shared/body-rebase.ts",
   "templates/content/shared/builder-mdx.ts",
   "templates/content/shared/content-source.ts",
   "templates/content/shared/labs.ts",
@@ -2241,6 +2245,7 @@ function isContentDbRuntimePath(path: string): boolean {
       "templates/content/server/lib/private-icon-references.ts",
       "templates/content/server/lib/startup-maintenance.ts",
       "templates/content/server/lib/suggested-edits.ts",
+      "templates/content/shared/body-rebase.ts",
     ].includes(path) ||
     (path.startsWith("templates/content/acceptance/") &&
       /(?:\.db\.test\.[cm]?[jt]sx?|\.(?:ts|tsx|json))$/u.test(path)) ||
