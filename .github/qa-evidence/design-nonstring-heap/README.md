@@ -87,3 +87,20 @@ The matched twelve-round jobs used the same integrated product code and 48-scree
 [Full browser workload](https://github.com/BuilderIO/agent-native/actions/runs/46232600616) · [Reduced workload controls](https://github.com/BuilderIO/agent-native/actions/runs/46235169085)
 
 A separate eight-round profiling pair isolated screen duplicate and undo. Final editor heap was 672.52 MB with duplicate and 543.26 MB without it. Of the 167.6 MB in sampled allocations still present at capture and attributed to the duplicate window, allocation stacks first reached mapped application code in `code-layer.ts` for 83.0 MB, `source-workspace.ts` for 28.6 MB, and `memoize-by-content.ts` for 13.7 MB. Navigation-window samples totaled 397.9 MB with duplicate and 395.9 MB without it. These samples locate allocation sites. A retainer graph would be needed to establish why they remain reachable. The pair isolates duplicate and undo as an additional source of growth, and the twelve-round controls show substantial growth from text and color editing even without duplication. [Eight-round profiles and source maps](https://github.com/BuilderIO/agent-native/actions/runs/46295696250)
+
+## Source text in editor history and action caches
+
+The same instrumented product build ran the 48-screen workload with and without screen duplicate and undo. Each arm completed eight rounds without a failed step or visible preview refresh. Editor heap after GC was 543.86 MB without duplication and 668.31 MB with it. Total renderer heap was 576.53 MB and 707.65 MB, respectively. Both heap figures for the full workload exceeded their budgets.
+
+| End-of-round-eight payload | Without duplicate | With duplicate and undo |
+| --- | ---: | ---: |
+| Active query keys and data | 15,675 | 17,303 |
+| Inactive query keys and data | 4,032,879 | 6,161,547 |
+| Mutation variables | 150 | 763,598 |
+| Mutation results | 294 | 763,874 |
+| File history | 0 | 763,148 |
+| Content history | 2,404,579 | 0 |
+
+Payload counts sum the lengths of strings reachable through enumerable values in each category, in UTF-16 code units. Shared objects count once within a category. Results describe text volume and do not include object overhead, backing storage for slices, Maps, or DOM state. Across the run that duplicated screens, file history and mutation results both stayed at the round-one counts in the table. Inactive query data peaked at 8.97 million code units in round three, then fell to 6.16 million while editor heap continued to increase. These measurements limit how much of the growing editor heap can be explained by additional text in these directly measured containers. The retaining paths for the remaining growth are unresolved.
+
+[Paired browser run and per-round artifacts](https://github.com/BuilderIO/agent-native/actions/runs/46372313311) · [Instrumentation](https://github.com/BuilderIO/agent-native/commit/c186339c872128f0951696482acc430728f04663)
