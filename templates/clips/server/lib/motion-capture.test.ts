@@ -588,7 +588,7 @@ it("says why a take's media is stuck, and drops the reason once it is ready", as
     expect.objectContaining({
       mediaReady: true,
       mediaProblem: null,
-      message: expect.stringContaining("Clip media-problem-recording is ready"),
+      message: expect.stringContaining("is recording. Act on the page now"),
     }),
   );
 });
