@@ -898,6 +898,8 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription:
+      "HTML ファイル1つ。外部リソースには接続が必要な場合があります。",
     livePreview: {
       share: "ライブプレビューを共有",
       instructions:

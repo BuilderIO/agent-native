@@ -1050,6 +1050,7 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription: "一個 HTML 檔案；外部資源可能需要網路連線。",
     livePreview: {
       share: "分享即時預覽",
       instructions:
