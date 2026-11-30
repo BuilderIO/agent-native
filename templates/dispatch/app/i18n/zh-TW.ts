@@ -254,7 +254,7 @@ const messages = {
         "請重新安裝 Slack 應用程式並儲存新的機器人權杖，或透過「新增至 Slack」連接工作區。",
       rejected: "已拒絕",
       sharedRejected:
-        "此伺服器提供的機器人權杖無法使用，請在下方儲存你自己的機器人權杖，或透過「新增至 Slack」連接工作區。",
+        "此伺服器提供的機器人權杖無法使用，請透過「新增至 Slack」連接工作區。",
     },
     managed: {
       connectionChecked: "已檢查 Slack 連線",

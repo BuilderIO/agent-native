@@ -384,6 +384,7 @@ export function MessagingSetupPanel() {
         ? testManagedIntegrationInstallation(installation.id)
         : disconnectManagedIntegrationInstallation(installation.id));
       setInstallations(await listManagedIntegrationInstallations("slack"));
+      setStatuses(await listIntegrationStatuses());
       toast.success(
         action === "test"
           ? t("messaging.managed.connectionChecked")
@@ -497,15 +498,15 @@ export function MessagingSetupPanel() {
           const legacyEnvKeys = envKeys.filter(
             (envKey) => envKey.key === "SLACK_BOT_TOKEN",
           );
-          const legacyKeySaved = (key: string) =>
+          const credentialSaved = (key: string) =>
             Boolean(envStatusByKey.get(key)?.configured) &&
-            !sharedBotTokenRejected;
+            !(sharedBotTokenRejected && key === "SLACK_BOT_TOKEN");
           const missingRequiredCredentials = hasMissingRequiredCredentials(
             envKeys,
             (key) => Boolean(envStatusByKey.get(key)?.configured),
           );
-          const configuredCredentialCount = envKeys.filter(
-            (envKey) => envStatusByKey.get(envKey.key)?.configured,
+          const configuredCredentialCount = envKeys.filter((envKey) =>
+            credentialSaved(envKey.key),
           ).length;
           const credentialSummary = envLoading
             ? "Checking saved credentials"
@@ -984,7 +985,7 @@ export function MessagingSetupPanel() {
                             ) : null}
                             {legacyEnvKeys.map((envKey) => {
                               const envStatus = envStatusByKey.get(envKey.key);
-                              const isConfigured = legacyKeySaved(envKey.key);
+                              const isConfigured = credentialSaved(envKey.key);
                               const helpText =
                                 envKey.helpText ?? envStatus?.helpText;
                               const label =
@@ -1037,7 +1038,7 @@ export function MessagingSetupPanel() {
                               );
                             })}
                             {legacyEnvKeys.some(
-                              (envKey) => !legacyKeySaved(envKey.key),
+                              (envKey) => !credentialSaved(envKey.key),
                             ) ? (
                               <>
                                 {credentialScope.canChoose &&
