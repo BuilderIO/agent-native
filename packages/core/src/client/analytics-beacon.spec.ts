@@ -1,10 +1,15 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 const ENDPOINT = "https://analytics.example.test/api/analytics/track";
+const BODY = '{"event":"pageview"}';
 
-async function freshBeacon() {
+async function freshModules() {
   vi.resetModules();
-  return (await import("./analytics-beacon.js")).postAnalyticsBeacon;
+  const [{ postAnalyticsBeacon }, budget] = await Promise.all([
+    import("./analytics-beacon.js"),
+    import("./keepalive-budget.js"),
+  ]);
+  return { postAnalyticsBeacon, budget };
 }
 
 function installBrowser({ keepalive = true } = {}) {
@@ -29,13 +34,13 @@ afterEach(() => {
 describe("postAnalyticsBeacon", () => {
   it("sends a cookieless keepalive fetch instead of a beacon", async () => {
     const { fetchMock, sendBeacon } = installBrowser();
-    const postAnalyticsBeacon = await freshBeacon();
+    const { postAnalyticsBeacon } = await freshModules();
 
-    postAnalyticsBeacon(ENDPOINT, '{"event":"pageview"}');
+    postAnalyticsBeacon(ENDPOINT, BODY);
 
     expect(fetchMock).toHaveBeenCalledWith(ENDPOINT, {
       method: "POST",
-      body: '{"event":"pageview"}',
+      body: BODY,
       keepalive: true,
       credentials: "omit",
       headers: { "Content-Type": "text/plain;charset=UTF-8" },
@@ -45,76 +50,99 @@ describe("postAnalyticsBeacon", () => {
 
   it("falls back to sendBeacon where fetch has no keepalive", async () => {
     const { fetchMock, sendBeacon } = installBrowser({ keepalive: false });
-    const postAnalyticsBeacon = await freshBeacon();
+    const { postAnalyticsBeacon } = await freshModules();
 
-    postAnalyticsBeacon(ENDPOINT, '{"event":"pageview"}');
+    postAnalyticsBeacon(ENDPOINT, BODY);
 
-    expect(sendBeacon).toHaveBeenCalledWith(ENDPOINT, '{"event":"pageview"}');
+    expect(sendBeacon).toHaveBeenCalledWith(ENDPOINT, BODY);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it("falls back to sendBeacon where fetch is missing", async () => {
     const { sendBeacon } = installBrowser();
     vi.stubGlobal("fetch", undefined);
-    const postAnalyticsBeacon = await freshBeacon();
+    const { postAnalyticsBeacon } = await freshModules();
 
-    postAnalyticsBeacon(ENDPOINT, '{"event":"pageview"}');
+    postAnalyticsBeacon(ENDPOINT, BODY);
 
-    expect(sendBeacon).toHaveBeenCalledWith(ENDPOINT, '{"event":"pageview"}');
+    expect(sendBeacon).toHaveBeenCalledWith(ENDPOINT, BODY);
   });
 
-  it("sends a cookieless fetch when the beacon is refused", async () => {
+  it("sends a cookieless fetch when the beacon is refused or missing", async () => {
     const { fetchMock, sendBeacon } = installBrowser({ keepalive: false });
     sendBeacon.mockReturnValue(false);
-    const postAnalyticsBeacon = await freshBeacon();
+    const { postAnalyticsBeacon } = await freshModules();
 
-    postAnalyticsBeacon(ENDPOINT, '{"event":"pageview"}');
+    postAnalyticsBeacon(ENDPOINT, BODY);
+    vi.stubGlobal("navigator", {});
+    postAnalyticsBeacon(ENDPOINT, BODY);
 
     expect(sentInit(fetchMock)).toEqual([
-      expect.objectContaining({ credentials: "omit" }),
+      expect.objectContaining({ keepalive: false, credentials: "omit" }),
+      expect.objectContaining({ keepalive: false, credentials: "omit" }),
     ]);
   });
 
-  it("keeps in-flight keepalive bodies under the 64 KiB page budget", async () => {
+  it("takes keepalive room from the page budget it shares with actions", async () => {
     const { fetchMock } = installBrowser();
-    const pending: Array<() => void> = [];
-    fetchMock.mockImplementation(
-      () =>
-        new Promise((resolve) => {
-          pending.push(() => resolve(new Response(null, { status: 202 })));
-        }),
+    fetchMock.mockImplementation(() => new Promise(() => {}));
+    const { postAnalyticsBeacon, budget } = await freshModules();
+    const half = "x".repeat(
+      Math.floor(budget.availableKeepaliveBytes("analytics") / 2),
     );
-    const postAnalyticsBeacon = await freshBeacon();
-    const body = "x".repeat(25 * 1024);
 
-    postAnalyticsBeacon(ENDPOINT, body);
-    postAnalyticsBeacon(ENDPOINT, body);
-    postAnalyticsBeacon(ENDPOINT, body);
+    postAnalyticsBeacon(ENDPOINT, half);
+    postAnalyticsBeacon(ENDPOINT, half);
+    postAnalyticsBeacon(ENDPOINT, half);
 
     expect(sentInit(fetchMock).map((init) => init.keepalive)).toEqual([
       true,
       true,
       false,
     ]);
-    expect(
-      sentInit(fetchMock).every((init) => init.credentials === "omit"),
-    ).toBe(true);
-
-    pending.shift()?.();
-    for (let i = 0; i < 5; i++) await Promise.resolve();
-    postAnalyticsBeacon(ENDPOINT, body);
-
-    expect(sentInit(fetchMock).at(-1)?.keepalive).toBe(true);
+    expect(budget.availableKeepaliveBytes("action")).toBe(
+      budget.ACTION_KEEPALIVE_BODY_BUDGET_BYTES,
+    );
   });
 
-  it("never sends one payload over the budget as keepalive", async () => {
+  it("goes without keepalive while actions hold the shared budget", async () => {
     const { fetchMock } = installBrowser();
-    const postAnalyticsBeacon = await freshBeacon();
+    const { postAnalyticsBeacon, budget } = await freshModules();
+    budget.reserveKeepaliveBytes(
+      "action",
+      budget.ACTION_KEEPALIVE_BODY_BUDGET_BYTES,
+    );
 
-    postAnalyticsBeacon(ENDPOINT, "x".repeat(61 * 1024));
+    postAnalyticsBeacon(
+      ENDPOINT,
+      "x".repeat(budget.availableKeepaliveBytes("analytics") + 1),
+    );
 
     expect(sentInit(fetchMock)).toEqual([
       expect.objectContaining({ keepalive: false, credentials: "omit" }),
     ]);
+  });
+
+  it("returns its keepalive room once the request settles", async () => {
+    const { fetchMock } = installBrowser();
+    let settle!: () => void;
+    fetchMock.mockImplementation(
+      () =>
+        new Promise((resolve) => {
+          settle = () => resolve(new Response(null, { status: 202 }));
+        }),
+    );
+    const { postAnalyticsBeacon, budget } = await freshModules();
+    const pool = budget.availableKeepaliveBytes("analytics");
+
+    postAnalyticsBeacon(ENDPOINT, BODY);
+    expect(budget.availableKeepaliveBytes("analytics")).toBe(
+      pool - BODY.length,
+    );
+
+    settle();
+    await vi.waitFor(() =>
+      expect(budget.availableKeepaliveBytes("analytics")).toBe(pool),
+    );
   });
 });
