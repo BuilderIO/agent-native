@@ -229,8 +229,7 @@ function parseRuntimeScripts(html: string): readonly RuntimeScript[] {
   const stack: LocatedHtmlNode[] = [
     parse(html, { sourceCodeLocationInfo: true }),
   ];
-  while (stack.length > 0) {
-    const node = stack.pop()!;
+  for (let node = stack.pop(); node; node = stack.pop()) {
     if (node.nodeName === "script") {
       const script = node as DefaultTreeAdapterTypes.Element;
       const native = script.attrs.some(
@@ -260,7 +259,8 @@ function parseRuntimeScripts(html: string): readonly RuntimeScript[] {
     }
     if ("childNodes" in node) {
       for (let i = node.childNodes.length - 1; i >= 0; i--) {
-        stack.push(node.childNodes[i]!);
+        const child = node.childNodes[i];
+        if (child) stack.push(child);
       }
     }
   }
