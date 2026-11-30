@@ -114,6 +114,25 @@ describe("exportConcat", () => {
     expect(result).toMatchObject({ width: 1920, height: 1080 });
   });
 
+  it("keeps variable-frame-rate timestamps instead of duplicating frames", async () => {
+    Object.defineProperty(globalThis, "window", {
+      configurable: true,
+      value: {},
+    });
+
+    await exportConcat([
+      { url: "/one.webm", width: 1280, height: 720 },
+      { url: "/two.webm", width: 1280, height: 720 },
+    ]);
+
+    const flag = lastExecArgs.indexOf("-fps_mode");
+    expect(flag).toBeGreaterThan(-1);
+    expect(lastExecArgs[flag + 1]).toBe("vfr");
+    expect(flag).toBeGreaterThan(lastExecArgs.indexOf("-filter_complex"));
+    expect(flag).toBeLessThan(lastExecArgs.indexOf("stitched.mp4"));
+    expect(lastExecArgs).not.toContain("-r");
+  });
+
   it("uses supplied dimensions for fragmented MP4 sources", async () => {
     Object.defineProperty(globalThis, "window", {
       configurable: true,
