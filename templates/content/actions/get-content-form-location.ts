@@ -21,5 +21,10 @@ export default defineAction({
   outputSchema: contentFormLocationSchema,
   http: { method: "GET" },
   readOnly: true,
+  mcpAnnotations: {
+    readOnlyHint: true,
+    destructiveHint: false,
+    openWorldHint: false,
+  },
   run: async ({ link }) => readContentFormLocation(link),
 });
