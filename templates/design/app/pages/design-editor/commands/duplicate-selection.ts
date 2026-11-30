@@ -265,7 +265,9 @@ export function runDuplicateSelection({
       t("designEditor.componentInstances.linkedStructureUnsupported"),
     );
   };
+  const snapshotsStart = performance.now();
   const snapshots = getSelectedLayerSnapshots();
+  performance.measure("qa-duplicate:snapshots", { start: snapshotsStart });
   const liveScreenSelection =
     canEditLiveScreen &&
     Boolean(
@@ -427,6 +429,7 @@ export function runDuplicateSelection({
           targetSource: source,
           documents: componentDocuments,
         };
+        const planStart = performance.now();
         const plan = planLinkedDuplicateSelection({
           content: getScreenContent(file.id),
           group,
@@ -435,6 +438,7 @@ export function runDuplicateSelection({
           repeatTransform,
           onUnsupportedStructure,
         });
+        performance.measure("qa-duplicate:linked-plan", { start: planStart });
         if (plan) {
           clearExplicitOverviewScreenSelection?.();
           applyLinkedComponentEdit(
@@ -469,6 +473,7 @@ export function runDuplicateSelection({
         { x: number; y: number }
       >();
       const clonedNodeIdMap = new Map<string, string>();
+      const cloneStart = performance.now();
       for (const snapshot of group) {
         const projection = buildCodeLayerProjection(content, { source });
         const anchorNode =
@@ -512,9 +517,14 @@ export function runDuplicateSelection({
           }
         }
       }
+      performance.measure("qa-duplicate:clone", { start: cloneStart });
       if (insertedRootNodeIds.length === 0) continue;
+      const projectionStart = performance.now();
       content = remapClonedNativeEffectBindings(content, clonedNodeIdMap);
       const submittedProjection = buildCodeLayerProjection(content, { source });
+      performance.measure("qa-duplicate:projection", {
+        start: projectionStart,
+      });
       const tracksActiveSelectionHistory = file.id === activeFile?.id;
       if (tracksActiveSelectionHistory) {
         activeSelectionBefore = {
@@ -545,6 +555,7 @@ export function runDuplicateSelection({
           );
         }
       }
+      const publishStart = performance.now();
       const publication = applyFileContentUpdate(file.id, content, {
         forcePreviewFullDocument: true,
         refreshPreview: false,
@@ -552,7 +563,9 @@ export function runDuplicateSelection({
           ? { selectionBefore: activeSelectionBefore }
           : {}),
       });
+      performance.measure("qa-duplicate:publication", { start: publishStart });
       if (publication.status !== "accepted") continue;
+      const selectionStart = performance.now();
       selectedScreenIds.push(file.id);
       if (tracksActiveSelectionHistory) {
         activeContentAfter = publication.content;
@@ -586,6 +599,9 @@ export function runDuplicateSelection({
           };
         }
         if (file.id === activeFile?.id) lastActiveNode = insertedNode;
+      });
+      performance.measure("qa-duplicate:accepted-selection", {
+        start: selectionStart,
       });
     }
 

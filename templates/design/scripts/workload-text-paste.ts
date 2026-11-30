@@ -74,18 +74,29 @@ export async function pasteWorkout(
   const expectedHash = digest(text + "x");
   async function verify(count: number, hash = expectedHash) {
     const deadline = performance.now() + 25000;
+    let readMs = 0,
+      parseMs = 0,
+      reads = 0;
     let last:
       | { count: number; lengths: number[]; hashes: string[] }
       | undefined;
     while (performance.now() < deadline) {
-      const result = boxes(parse(await readSource())),
+      const readStart = performance.now();
+      const source = await readSource();
+      const parseStart = performance.now();
+      readMs += parseStart - readStart;
+      reads++;
+      const result = boxes(parse(source)),
         hashes = result.map(digest);
+      parseMs += performance.now() - parseStart;
       last = {
         count: result.length,
         lengths: result.map((s) => s.length),
         hashes,
       };
-      if (result.length === count && hashes.every((h) => h === hash)) return;
+      if (result.length === count && hashes.every((h) => h === hash)) {
+        return { readMs, parseMs, reads };
+      }
       await new Promise((r) => setTimeout(r, 500));
     }
     throw Error("Saved native text mismatch " + JSON.stringify(last));
@@ -96,8 +107,27 @@ export async function pasteWorkout(
   for (let count = 2; count <= 15; count++) {
     const start = performance.now();
     await page.keyboard.press("ControlOrMeta+d");
-    await verify(count);
-    emit("native-duplicate", { count, ms: performance.now() - start });
+    const keyMs = performance.now() - start;
+    const verification = await verify(count);
+    const elapsedMs = performance.now() - start;
+    const phases = await page.evaluate(() => {
+      const entries = performance
+        .getEntriesByType("measure")
+        .filter((entry) => entry.name.startsWith("qa-duplicate:"));
+      const durations = entries.map(({ name, duration }) => ({
+        name,
+        duration,
+      }));
+      for (const { name } of entries) performance.clearMeasures(name);
+      return durations;
+    });
+    emit("native-duplicate", {
+      count,
+      ms: elapsedMs,
+      keyMs,
+      ...verification,
+      phases,
+    });
     if ([5, 10, 15].includes(count)) await measure("native-boxes-" + count);
   }
   await page.reload({ waitUntil: "domcontentloaded" });
