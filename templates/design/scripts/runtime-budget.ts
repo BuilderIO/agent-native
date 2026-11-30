@@ -308,9 +308,10 @@ await page.addInitScript(() => {
         loaded.length &&
         state.inCanvas &&
         state.loadingSource === false &&
-        state.sourceState === "loading" &&
+        (state.sourceState === "loading" || state.sourceState === "unloaded") &&
         content?.hasAttribute("data-qa-retained-source") &&
-        (!("sourceState" in was.state) || was.state.sourceState !== "loading")
+        (!("sourceState" in was.state) ||
+          was.state.sourceState !== state.sourceState)
       ) {
         performance.mark("qa-source-cache-transition", {
           detail: { id, reason: "visible-retained-preview", ...state },

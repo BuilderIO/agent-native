@@ -14946,7 +14946,7 @@ const Screen = memo(function Screen({
   } | null>(null);
   const lastSource = lastStaticPreviewSourceRef.current;
   const heldPreviewSource =
-    screen.sourceState === "loading" &&
+    (screen.sourceState === "loading" || screen.sourceState === "unloaded") &&
     iframeAdmitted &&
     !screenContent &&
     lastSource?.designId === designId &&
