@@ -5,8 +5,8 @@ export const FULL_APP_BUILDING_LAB = defineLab({
   defaultEnabled: false,
   legacyFlagKeys: ["full-app-building"],
   displayName: "Full app building",
-  description: "Try building working apps from your designs with Builder.",
-  keywords: "apps builder fusion build",
+  description: "Try building working apps from your designs.",
+  keywords: "apps fusion build",
 });
 
 export const DESIGN_LABS = defineLabs([FULL_APP_BUILDING_LAB]);

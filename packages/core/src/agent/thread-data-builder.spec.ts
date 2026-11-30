@@ -69,7 +69,7 @@ describe("foldUnstartedTurnFailure", () => {
       threadId: "thread-1",
       turnId: "turn-1",
       code: "AGENT_CHAT_AI_SETUP_REQUIRED",
-      message: "Use Builder.io or a provider API key before chatting.",
+      message: "Set up an AI model or API key before chatting.",
     };
     const withPrompt = upsertUserMessage(
       {},

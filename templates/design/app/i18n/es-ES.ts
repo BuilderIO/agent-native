@@ -120,7 +120,7 @@ export default {
     labTweaksDescription: "Prueba los ajustes de diseño con IA.",
     labFullAppBuilding: "Creación de aplicaciones completas",
     labFullAppBuildingDescription:
-      "Prueba a crear aplicaciones funcionales a partir de tus diseños con Builder.",
+      "Prueba a crear aplicaciones funcionales a partir de tus diseños.",
     mcpAbout:
       "Conecta Design con Claude, ChatGPT, Cursor o cualquier app de IA compatible con MCP. Esa app podrá trabajar en Design por ti: crear diseños y editarlos. Solo ve lo que tú puedes ver.",
   },

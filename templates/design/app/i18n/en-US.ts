@@ -48,7 +48,7 @@ export default {
     labTweaksDescription: "Try AI-powered design tweaks.",
     labFullAppBuilding: "Full app building",
     labFullAppBuildingDescription:
-      "Try building working apps from your designs with Builder.",
+      "Try building working apps from your designs.",
     mcpAbout:
       "Connect Design to Claude, ChatGPT, Cursor, or any AI app that supports MCP. That app can then work in Design for you: create designs and edit them. It sees only what you can see.",
   },

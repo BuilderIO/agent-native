@@ -119,7 +119,7 @@ export default {
     labTweaksDescription: "AI によるデザイン調整をお試しください。",
     labFullAppBuilding: "アプリ全体の構築",
     labFullAppBuildingDescription:
-      "Builder を使って、デザインから動作するアプリを構築してみましょう。",
+      "デザインから動作するアプリを構築してみましょう。",
     mcpAbout:
       "Design を Claude、ChatGPT、Cursor など、MCP に対応した AI アプリに接続します。接続したアプリは、あなたに代わって Design でデザインを作成、編集できます。アプリが見られるのは、あなたが見られるものだけです。",
   },
