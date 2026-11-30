@@ -48,7 +48,7 @@ export function injectHiddenLayerExportStyle(html: string): string {
     return html;
   }
   const styleTag = hiddenLayerExportStyleTag();
-  const closeHead = html.lastIndexOf("</head>");
+  const closeHead = html.search(/<\/head\s*>/i);
   if (closeHead !== -1) {
     return `${html.slice(0, closeHead)}${styleTag}\n${html.slice(closeHead)}`;
   }
@@ -71,14 +71,14 @@ function appendToBody(html: string, bodyContent: string): string {
 function injectExportCss(html: string, combinedCss: string): string {
   if (
     !combinedCss.trim() ||
-    /<style[^>]*data-agent-native-export\b/i.test(html)
+    /<style[^>]*data-agent-native-export(?=[\s=/>])/i.test(html)
   ) {
     return html;
   }
   const styleBlock = `<style data-agent-native-export>
 ${combinedCss}
 </style>`;
-  const closeHead = html.lastIndexOf("</head>");
+  const closeHead = html.search(/<\/head\s*>/i);
   return closeHead === -1
     ? `${styleBlock}\n${html}`
     : `${html.slice(0, closeHead)}${styleBlock}\n${html.slice(closeHead)}`;

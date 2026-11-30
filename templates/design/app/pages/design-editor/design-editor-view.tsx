@@ -477,9 +477,7 @@ export function renderDesignEditorView({
       value: "html",
       title: "Standalone HTML" /* i18n-ignore share export format */,
       extension: ".html",
-      description:
-        // i18n-ignore share export description
-        "One self-contained file that works offline.",
+      description: t("designEditor.standaloneHtmlDescription"),
       Icon: IconCode,
       disabled:
         !activeFile || exportsUnavailable || exportHtmlMutation.isPending,
