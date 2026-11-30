@@ -174,10 +174,16 @@ describe("container-first click selection", () => {
       await page.waitForFunction(
         () => Reflect.get(window, "selectionEchoTest").ids.length === 1,
       );
+      expect(
+        await page.evaluate(() => Reflect.get(window, "selectionEchoTest").ids),
+      ).toEqual(["podcast-row"]);
       await page.mouse.click(80, 60);
       await page.waitForFunction(
         () => Reflect.get(window, "selectionEchoTest").ids.length === 2,
       );
+      expect(
+        await page.evaluate(() => Reflect.get(window, "selectionEchoTest").ids),
+      ).toEqual(["podcast-row", "card-a"]);
 
       const selected = await page.evaluate(async () => {
         const state = Reflect.get(window, "selectionEchoTest");
