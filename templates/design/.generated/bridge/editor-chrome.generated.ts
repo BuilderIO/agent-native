@@ -14768,14 +14768,14 @@ export const editorChromeBridgeScript: string = `"use strict";
         }
       }
     }
-    function normalizeNestedIdenticalSpans(root) {
+    function normalizeNestedIdenticalSpans(root, authoredElements) {
       if (!root) return;
       var spans = Array.prototype.slice.call(root.querySelectorAll("span"));
       for (var i = 0; i < spans.length; i += 1) {
         var span = spans[i];
         if (!span || !span.parentNode) continue;
         var parent = span.parentNode;
-        while (parent && parent.nodeType === 1 && parent.tagName === "SPAN" && parent.childNodes.length === 1 && parent.getAttribute("style") === span.getAttribute("style") && parent.attributes.length === span.attributes.length) {
+        while (parent && parent.nodeType === 1 && parent.tagName === "SPAN" && authoredElements.indexOf(parent) === -1 && parent.childNodes.length === 1 && parent.getAttribute("style") === span.getAttribute("style") && parent.attributes.length === span.attributes.length) {
           var grandparent = parent.parentNode;
           if (!grandparent) break;
           grandparent.insertBefore(span, parent);
@@ -15741,7 +15741,8 @@ export const editorChromeBridgeScript: string = `"use strict";
         return null;
       return el;
     }
-    function applyTextRangeStyle(property, value) {
+    var TEXT_BOX_STYLE_PROPERTIES = /* @__PURE__ */ new Set(["width", "height", "white-space"]);
+    function applyTextRangeStyle(property, value, layerTarget) {
       var target = activeTextEditEl || suspendedTextEditRange?.target || null;
       if (!target || !property) return false;
       var selection = window.getSelection ? window.getSelection() : null;
@@ -15750,8 +15751,12 @@ export const editorChromeBridgeScript: string = `"use strict";
       if (!range || range.collapsed || !rangeBelongsToElement(range, target)) {
         return false;
       }
+      var cssProperty = normalizeCssPropertyName(property);
+      if (TEXT_BOX_STYLE_PROPERTIES.has(cssProperty)) {
+        return applyTextLayerStyle(layerTarget || target, cssProperty, value, false) && "box";
+      }
       if (rangeCoversWholeText(range, target)) {
-        return applyWholeTextStyle(target, property, value);
+        return applyTextLayerStyle(target, cssProperty, value, true) && "text";
       }
       if (selection.rangeCount === 0 || selection.isCollapsed || !selectionBelongsToElement(selection, target)) {
         selection.removeAllRanges();
@@ -15771,7 +15776,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         } else if (suspendedTextEditRange?.target === target) {
           suspendedTextEditRange.range = reusedRange.cloneRange();
         }
-        return true;
+        return "text";
       }
       var span = document.createElement("span");
       applyInlineStyleProperty(span, property, value);
@@ -15793,7 +15798,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       } else if (suspendedTextEditRange?.target === target) {
         suspendedTextEditRange.range = nextRange.cloneRange();
       }
-      return true;
+      return "text";
     }
     var TEXT_EDIT_FORMATS = {
       b: {
@@ -15862,21 +15867,22 @@ export const editorChromeBridgeScript: string = `"use strict";
         }
       );
     }
-    function applyWholeTextStyle(target, property, value) {
-      var cssProperty = normalizeCssPropertyName(property);
+    function applyTextLayerStyle(target, cssProperty, value, replaceTextRunOverrides) {
       if (!cssProperty) return false;
       var styles = {};
       styles[cssProperty] = String(value ?? "");
       var originalStyles = originalInlineStylesForPatch(target, styles);
       if (!applyInlineStyleProperty(target, cssProperty, value)) return false;
-      Array.prototype.forEach.call(
-        target.querySelectorAll("[style]"),
-        function(child) {
-          child.style.removeProperty(cssProperty);
-          if (!child.getAttribute("style")) child.removeAttribute("style");
-        }
-      );
-      unwrapTagsResettingStyle(target, cssProperty, value);
+      if (replaceTextRunOverrides) {
+        Array.prototype.forEach.call(
+          target.querySelectorAll("[style]"),
+          function(child) {
+            child.style.removeProperty(cssProperty);
+            if (!child.getAttribute("style")) child.removeAttribute("style");
+          }
+        );
+        unwrapTagsResettingStyle(target, cssProperty, value);
+      }
       window.parent.postMessage(
         {
           type: "visual-style-change",
@@ -15896,7 +15902,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       if (!selection || selection.rangeCount === 0) return false;
       var range = selection.getRangeAt(0);
       var next = rangeFormatIsOn(range, spec) ? spec.off : spec.on;
-      return applyTextRangeStyle(spec.property, next);
+      return Boolean(applyTextRangeStyle(spec.property, next));
     }
     function showTransformBadge(text, clientX, clientY) {
       var line = chromeLineScale();
@@ -23149,6 +23155,8 @@ export const editorChromeBridgeScript: string = `"use strict";
       true
     );
     function openContextMenuUnlessCtrlDrag(e) {
+      if (e.target instanceof Node && activeTextEditEl?.contains(e.target))
+        return;
       var press = macCtrlPrimaryPress;
       if (!press) {
         openContextMenuAtEvent(e);
@@ -23699,21 +23707,33 @@ export const editorChromeBridgeScript: string = `"use strict";
       );
       var originalMinWidth = target.style.minWidth;
       var originalMinHeight = target.style.minHeight;
-      var originalLineClamp = target.style.getPropertyValue("-webkit-line-clamp");
-      var originalLineClampPriority = target.style.getPropertyPriority("-webkit-line-clamp");
-      var originalOverflow = target.style.getPropertyValue("overflow");
-      var originalOverflowPriority = target.style.getPropertyPriority("overflow");
-      var originalHeight = target.style.getPropertyValue("height");
-      var originalHeightPriority = target.style.getPropertyPriority("height");
       var computedTextStyle = window.getComputedStyle(target);
       var hasLineClamp = /^\\d+$/.test(
         computedTextStyle.getPropertyValue("-webkit-line-clamp").trim()
       );
-      var clampedTextEditHeight = "";
+      var textEditStyleOverrides = [];
+      if (hasLineClamp || computedTextStyle.textOverflow === "ellipsis") {
+        textEditStyleOverrides.push(
+          ["overflow-x", "visible"],
+          ["overflow-y", "visible"]
+        );
+      }
       if (hasLineClamp) {
         var verticalInset = computedTextStyle.boxSizing === "border-box" ? 0 : parseFloat(computedTextStyle.paddingTop || "0") + parseFloat(computedTextStyle.paddingBottom || "0") + parseFloat(computedTextStyle.borderTopWidth || "0") + parseFloat(computedTextStyle.borderBottomWidth || "0");
-        clampedTextEditHeight = Math.max(0, target.offsetHeight - verticalInset) + "px";
+        textEditStyleOverrides.push(
+          ["-webkit-line-clamp", "none"],
+          ["height", Math.max(0, target.offsetHeight - verticalInset) + "px"]
+        );
       }
+      var originalTextEditStyles = textEditStyleOverrides.map(function([
+        property
+      ]) {
+        return [
+          property,
+          target.style.getPropertyValue(property),
+          target.style.getPropertyPriority(property)
+        ];
+      });
       var originalBorderColor = target.style.borderColor;
       var originalOutline = target.style.outline;
       var originalOutlineOffset = target.style.outlineOffset;
@@ -23753,11 +23773,9 @@ export const editorChromeBridgeScript: string = `"use strict";
           "*"
         );
       }
-      if (hasLineClamp) {
-        target.style.setProperty("-webkit-line-clamp", "none", "important");
-        target.style.setProperty("overflow", "visible", "important");
-        target.style.setProperty("height", clampedTextEditHeight, "important");
-      }
+      textEditStyleOverrides.forEach(function([property, value]) {
+        target.style.setProperty(property, value, "important");
+      });
       postTextEditingState(target, true);
       function finish(commit, preserveRangeForInspector) {
         if (committed) return;
@@ -23785,35 +23803,10 @@ export const editorChromeBridgeScript: string = `"use strict";
         target.style.outlineOffset = originalOutlineOffset;
         target.style.minWidth = originalMinWidth;
         target.style.minHeight = originalMinHeight;
-        if (hasLineClamp) {
-          if (originalLineClamp) {
-            target.style.setProperty(
-              "-webkit-line-clamp",
-              originalLineClamp,
-              originalLineClampPriority
-            );
-          } else {
-            target.style.removeProperty("-webkit-line-clamp");
-          }
-          if (originalOverflow) {
-            target.style.setProperty(
-              "overflow",
-              originalOverflow,
-              originalOverflowPriority
-            );
-          } else {
-            target.style.removeProperty("overflow");
-          }
-          if (originalHeight) {
-            target.style.setProperty(
-              "height",
-              originalHeight,
-              originalHeightPriority
-            );
-          } else {
-            target.style.removeProperty("height");
-          }
-        }
+        originalTextEditStyles.forEach(function([property, value, priority]) {
+          if (value) target.style.setProperty(property, value, priority);
+          else target.style.removeProperty(property);
+        });
         target.style.borderColor = originalBorderColor;
         setTextEditingPointerPassthrough(false);
         setSelectionOverlayResizeChromeVisible(true);
@@ -23840,7 +23833,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           refreshOverlays();
           return;
         }
-        normalizeNestedIdenticalSpans(target);
+        normalizeNestedIdenticalSpans(target, authoredElements);
         unwrapLineBlocksIntoBreaks(target, authoredElements);
         var next = target.textContent || "";
         var nextHtml = target.innerHTML || "";
@@ -25742,15 +25735,18 @@ export const editorChromeBridgeScript: string = `"use strict";
       var textEditStyleTarget = activeTextEditEl || suspendedTextEditRange?.target || null;
       var textEditStyleSelector = activeTextEditEl ? activeTextEditStyleSelector : suspendedTextEditRange?.selector || "";
       var styleChangeTargetsActiveTextEdit = !!textEditStyleTarget && !!el && (el === textEditStyleTarget || el.contains(textEditStyleTarget)) && (!!activeTextEditEl || !textEditStyleSelector || candidatesForStyle.indexOf(textEditStyleSelector) !== -1);
-      if (prop && styleChangeTargetsActiveTextEdit && applyTextRangeStyle(prop, val)) {
-        postTextContentChange(
-          textEditStyleTarget,
-          textEditStyleTarget.textContent || "",
-          textEditStyleTarget.innerHTML || "",
-          void 0,
-          void 0,
-          prop && e.data.relativeOperation ? { [prop]: e.data.relativeOperation } : void 0
-        );
+      var appliedTextRangeStyle = prop && styleChangeTargetsActiveTextEdit && applyTextRangeStyle(prop, val, el);
+      if (appliedTextRangeStyle && textEditStyleTarget) {
+        if (appliedTextRangeStyle === "text") {
+          postTextContentChange(
+            textEditStyleTarget,
+            textEditStyleTarget.textContent || "",
+            textEditStyleTarget.innerHTML || "",
+            void 0,
+            void 0,
+            e.data.relativeOperation ? { [prop]: e.data.relativeOperation } : void 0
+          );
+        }
         postTextEditingState(
           textEditStyleTarget,
           !!activeTextEditEl,

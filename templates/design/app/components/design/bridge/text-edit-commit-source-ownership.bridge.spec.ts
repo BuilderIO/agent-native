@@ -588,6 +588,34 @@ describe("text-edit commit claims its content as source", () => {
   );
 
   it(
+    "preserves nested authored text wrappers when leaving an unchanged edit",
+    { timeout: 30_000 },
+    async () => {
+      const browser = await chromium.launch({ headless: true });
+      try {
+        const page = await browser.newPage();
+        await startSession(
+          page,
+          '<span id="outer-run" style="color: green"><span id="inner-run" style="color: green">Original label</span></span>',
+          "p",
+        );
+        await page.keyboard.press("Escape");
+        expect(
+          await page
+            .locator(SELECTOR)
+            .evaluate(
+              (editor) =>
+                editor.querySelector(":scope > #outer-run > #inner-run")
+                  ?.textContent,
+            ),
+        ).toBe("Original label");
+      } finally {
+        await browser.close();
+      }
+    },
+  );
+
+  it(
     "preserves authored blocks and breaks when committing text",
     { timeout: 30_000 },
     async () => {
