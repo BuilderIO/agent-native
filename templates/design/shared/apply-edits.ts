@@ -82,8 +82,8 @@ export function applyOneEdit(
       "ambiguous",
     );
   }
-  const only = matches.shift();
-  if (only) {
+  const only = matches[0];
+  if (flexible === 1 && only) {
     return `${content.slice(0, only.start)}${replace}${content.slice(only.end)}`;
   }
 
