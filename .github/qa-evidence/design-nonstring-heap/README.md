@@ -73,3 +73,17 @@ Last-editor release reduced the six-minute dashboard measurement by 149.71 MB. T
 [Exact cache release comparison](./cache-release-comparison.json) · [Paired production builds and browser workload](https://github.com/BuilderIO/agent-native/actions/runs/46231357379) · [Resolved #10076 integration](https://github.com/BuilderIO/agent-native/commit/6c8903a192953fc5fc8cadd315eea34421b6e8a7)
 
 Earlier allocation sampling began on the cold dashboard for zero edits and before the third round for eight edits. The matched dashboard heap snapshots above both use the six-minute post-unmount phase.
+
+## Active-session workload controls
+
+The matched twelve-round jobs used the same integrated product code and 48-screen fixture. The two controls varied which gestures the workload performed. All three arms completed all rounds with zero failed steps and zero visible preview refreshes.
+
+| Twelve-round workload | Editor JS heap after GC, MB | All renderer JS heap after GC, MB | Editor heap growth per measured round, MB |
+| --- | ---: | ---: | ---: |
+| Navigation and selection | 457.09 | 493.67 | 4.28 |
+| Navigation and selection, plus text and color edits with undo | 593.95 | 630.34 | 15.66 |
+| All of the above, plus screen duplicate and undo | 763.12 | 804.18 | 29.05 |
+
+[Full browser workload](https://github.com/BuilderIO/agent-native/actions/runs/46232600616) · [Reduced workload controls](https://github.com/BuilderIO/agent-native/actions/runs/46235169085)
+
+A separate eight-round profiling pair isolated screen duplicate and undo. Final editor heap was 672.52 MB with duplicate and 543.26 MB without it. Of the 167.6 MB in sampled allocations still present at capture and attributed to the duplicate window, allocation stacks first reached mapped application code in `code-layer.ts` for 83.0 MB, `source-workspace.ts` for 28.6 MB, and `memoize-by-content.ts` for 13.7 MB. Navigation-window samples totaled 397.9 MB with duplicate and 395.9 MB without it. These samples locate allocation sites. A retainer graph would be needed to establish why they remain reachable. The pair isolates duplicate and undo as an additional source of growth, and the twelve-round controls show substantial growth from text and color editing even without duplication. [Eight-round profiles and source maps](https://github.com/BuilderIO/agent-native/actions/runs/46295696250)
