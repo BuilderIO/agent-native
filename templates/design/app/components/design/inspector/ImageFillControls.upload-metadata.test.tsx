@@ -359,9 +359,10 @@ describe("ImageFillControls upload metadata", () => {
       }
 
       expect(onChange.mock.calls).toEqual([[{ url: expectedUrl, fit: "fit" }]]);
-      const [resolve] = resolvers;
-      if (!resolve) throw new Error("Image upload action was not called");
-      await resolveUpload(resolve, { url: "/uploaded.png" });
+      expect(resolvers).toHaveLength(1);
+      for (const resolve of resolvers) {
+        await resolveUpload(resolve, { url: "/uploaded.png" });
+      }
       expect(onChange.mock.calls).toEqual([[{ url: expectedUrl, fit: "fit" }]]);
     },
   );
