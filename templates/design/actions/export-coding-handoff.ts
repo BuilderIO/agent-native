@@ -14,6 +14,7 @@ import {
   buildHandoffZipUrl,
   buildRawHandoffUrl,
   normalizeHandoffFormat,
+  normalizeHandoffOrigin,
 } from "../server/lib/coding-handoff.js";
 import {
   trackDesignExported,
@@ -95,6 +96,13 @@ export default defineAction({
       ttlSeconds: HANDOFF_TTL_SECONDS,
     });
     const handoffFormat = normalizeHandoffFormat(format);
+    // A supplied origin that does not parse would otherwise yield a relative
+    // URL, and the caller would hand out a broken bearer-token link.
+    if (origin !== undefined && normalizeHandoffOrigin(origin) === null) {
+      throw new Error(
+        `Invalid origin "${origin}": expected an absolute http(s) origin such as https://design.example.com.`,
+      );
+    }
     const resolvedOrigin =
       origin || getRequestContext()?.requestOrigin || getAppProductionUrl();
     const rawUrl = buildRawHandoffUrl({

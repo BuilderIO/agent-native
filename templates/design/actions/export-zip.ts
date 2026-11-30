@@ -69,11 +69,21 @@ export default defineAction({
 
     zip.file(`${METADATA_ARCHIVE_DIR}/README.md`, readme);
 
+    // JSZip silently replaces an existing entry, so two design files that
+    // normalize to one path would ship only the last one.
+    const archivePaths = new Map<string, string>();
     for (const [index, file] of exportFiles.entries()) {
       const filename = safeArchivePath(
         file.filename,
         `design-file-${index + 1}.txt`,
       );
+      const previous = archivePaths.get(filename);
+      if (previous !== undefined) {
+        throw new Error(
+          `Cannot export design: "${previous}" and "${file.filename}" both map to the same archive path "${filename}".`,
+        );
+      }
+      archivePaths.set(filename, file.filename);
       const content =
         file.fileType === "html"
           ? injectHiddenLayerExportStyle(file.content ?? "")
