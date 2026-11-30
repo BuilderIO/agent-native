@@ -1039,62 +1039,54 @@ async function submitNewContentFormAnswers(
   let created: CollectionFormRecordCreated & {
     inserted: ContentFormSubmissionRow;
   };
+  const asCollectionOwner = {
+    userEmail: database.ownerEmail,
+    ...(database.orgId ? { orgId: database.orgId } : {}),
+  };
   try {
-    created = await runWithRequestContext(
-      {
-        userEmail: database.ownerEmail,
-        ...(database.orgId ? { orgId: database.orgId } : {}),
-      },
-      async () => {
-        const written = await writeCollectionFormRecord({
-          database,
-          databaseDocument: linked.databaseDocument,
-          definitionsFingerprint: propertyDefinitionFingerprint(
-            linked.definitions,
-          ),
-          record,
-          createdBy: sender.kind === "signed_in" ? sender.email : null,
-          shareCreatedBy: database.ownerEmail,
-          privateMediaActor: false,
-          assertNotSubmitted: (tx) =>
-            assertNoContentFormSubmission(tx, linked.identity, idempotencyKey),
-          verifyLocked: async (tx) => {
-            await assertContentFormUnchanged(tx, linked.identity, {
-              settings: linked.settings,
-              canvas,
-            });
-            await assertNotAnsweredYet(tx, linked, sender, idempotencyKey);
-            await assertLinkedCollectionOpen(linked, tx);
-          },
-          afterInsert: async (tx, inserted) => {
-            const submission = await insertContentFormSubmission(tx, {
-              form: linked.identity,
-              created: inserted,
-              channel: "link",
-              sender,
-              idempotencyKey,
-              digest: attempt.digest,
-              receipt: {
-                formTitle: contentFormTitle(linked, canvas),
-                answers: contentFormReceiptAnswers(questions, record),
-                thankYouMessage: linked.settings.thankYouMessage,
-                submittedProperties: record.submittedProperties,
-                submittedContent: record.documentContent !== "",
-              },
-            });
-            if (sender.kind === "signed_in") {
-              await deleteContentFormDraftRow(
-                tx,
-                linked.identity,
-                sender.email,
-              );
-            }
-            return submission;
-          },
-        });
-        await writeAppState("refresh-signal", { ts: Date.now() });
-        return written;
-      },
+    created = await runWithRequestContext(asCollectionOwner, () =>
+      writeCollectionFormRecord({
+        database,
+        databaseDocument: linked.databaseDocument,
+        definitionsFingerprint: propertyDefinitionFingerprint(
+          linked.definitions,
+        ),
+        record,
+        createdBy: sender.kind === "signed_in" ? sender.email : null,
+        shareCreatedBy: database.ownerEmail,
+        privateMediaActor: false,
+        assertNotSubmitted: (tx) =>
+          assertNoContentFormSubmission(tx, linked.identity, idempotencyKey),
+        verifyLocked: async (tx) => {
+          await assertContentFormUnchanged(tx, linked.identity, {
+            settings: linked.settings,
+            canvas,
+          });
+          await assertNotAnsweredYet(tx, linked, sender, idempotencyKey);
+          await assertLinkedCollectionOpen(linked, tx);
+        },
+        afterInsert: async (tx, inserted) => {
+          const submission = await insertContentFormSubmission(tx, {
+            form: linked.identity,
+            created: inserted,
+            channel: "link",
+            sender,
+            idempotencyKey,
+            digest: attempt.digest,
+            receipt: {
+              formTitle: contentFormTitle(linked, canvas),
+              answers: contentFormReceiptAnswers(questions, record),
+              thankYouMessage: linked.settings.thankYouMessage,
+              submittedProperties: record.submittedProperties,
+              submittedContent: record.documentContent !== "",
+            },
+          });
+          if (sender.kind === "signed_in") {
+            await deleteContentFormDraftRow(tx, linked.identity, sender.email);
+          }
+          return submission;
+        },
+      }),
     );
   } catch (error) {
     const takenKey = naturalKeyQuestion(error, questions);
@@ -1105,6 +1097,9 @@ async function submitNewContentFormAnswers(
     [{ database, itemId: created.itemId, documentId: created.documentId }],
     contentRecordOrigin(ctx, "form"),
     { viewId: linked.identity.viewId, sender: sender.kind },
+  );
+  await runWithRequestContext(asCollectionOwner, () =>
+    writeAppState("refresh-signal", { ts: Date.now() }),
   );
   const receipt = contentFormReceipt(created.inserted);
   return {

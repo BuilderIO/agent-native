@@ -14,6 +14,7 @@ import {
   describe,
   expect,
   it,
+  vi,
 } from "vitest";
 
 import {
@@ -24,6 +25,24 @@ import { firstRow } from "../server/lib/first-row.js";
 import { formQuestionBlockRaw } from "../shared/form-question-block.js";
 
 // guard:allow-unscoped — isolated PGlite fixtures inspect rows directly.
+
+const refreshSignal = vi.hoisted(() => ({ fails: false }));
+
+vi.mock("@agent-native/core/application-state", async (importOriginal) => {
+  const actual =
+    await importOriginal<
+      typeof import("@agent-native/core/application-state")
+    >();
+  return {
+    ...actual,
+    writeAppState: async (...args: Parameters<typeof actual.writeAppState>) => {
+      if (refreshSignal.fails && args[0] === "refresh-signal") {
+        throw new Error("The refresh signal could not be written.");
+      }
+      return actual.writeAppState(...args);
+    },
+  };
+});
 
 const TEST_DB_PATH = join(
   tmpdir(),
@@ -135,6 +154,7 @@ beforeEach(() => {
 
 afterEach(() => {
   unsubscribe(subscription);
+  refreshSignal.fails = false;
 });
 
 async function collection(title = "Sleep study participants") {
@@ -481,6 +501,37 @@ describe("content.record.created", () => {
     expect(said).not.toContain(TEAMMATE);
     expect(said).not.toContain("Ada");
     expect(said).not.toContain("2026-11-30");
+  });
+
+  it("is still sent once for an answer through a form's link when the refresh signal after it can't be written", async () => {
+    const ids = await collection();
+    const bedtimeId = await addProperty(ids, "When do you go to bed?", "date");
+    const form = await withForm(ids, bedtimeId);
+    heard.length = 0;
+    const answer = {
+      link: form.link,
+      idempotencyKey: "refresh-fails-0001",
+      answers: [{ question: "name", value: "Ada" }],
+    };
+
+    refreshSignal.fails = true;
+    await expect(as(null, () => submitForm.run(answer, app))).rejects.toThrow(
+      "The refresh signal could not be written.",
+    );
+    refreshSignal.fails = false;
+    const resent = await as(null, () => submitForm.run(answer, app));
+    if (resent.outcome !== "submitted")
+      throw new Error("The answer wasn't kept.");
+
+    expect(resent.replayed).toBe(true);
+    expect(await itemCount(ids)).toBe(1);
+    expect(heardFor(ids).map((event) => event.payload)).toEqual([
+      expect.objectContaining({
+        itemId: resent.receipt.record.itemId,
+        origin: "form",
+        form: { viewId: form.viewId, sender: "anonymous" },
+      }),
+    ]);
   });
 
   it("is sent for an answer in the collection's own Form view, as the signed-in sender's", async () => {
