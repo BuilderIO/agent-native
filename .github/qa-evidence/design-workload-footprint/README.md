@@ -74,3 +74,26 @@ Three independent fresh browser sessions completed the full raster and source-se
 The completed native circle trial found 2,048 distinct editable IDs, each on a 6 × 6 px round primitive, in all 15 designs. PSS at 0, 5, 10 and 15 documents was 0.659, 2.561, 4.359 and 6.510 GB. The endpoint slope was 390 MB per document. Closing returned to 1.027 GB, reopening reached 1.065 GB, and the saved circle opacity survived reload. Median readiness and reactivation were 4.01 s and 25.9 ms. Selecting the circle took 3.17 s. Updating opacity and independently reading back its saved source took 1.89 s. [Stage observations](./native-vectors/circles-after-load.ndjson) · [Run](https://github.com/BuilderIO/agent-native/actions/runs/46325619415)
 
 In a separate interaction trial, a pointer drag moved the 2,048-cubic-segment path from (0, 0) to (32, 24) and maintained its 512 × 512 dimensions through reload. The harness first observed the new geometry 1.435 s after pointer-down, including eight input steps and the pointer-up. It verified the saved change by 1.900 s. These are end-to-end upper bounds, including automation. [Raw observations](./native-vectors/path-pointer-drag.ndjson) · [Run](https://github.com/BuilderIO/agent-native/actions/runs/46325946328)
+
+Three native circle trials reached 6.510–6.664 GB at 15 documents. Three native path trials reached 5.434–5.861 GB. All six preserved selected-object edits through reload. The completed reconstructed Tiger geometry ladder reached 6.235 GB at 15 documents, with all 240 paths, all 241 groups and zero reference pixel error. Its attempt to expand to a deeply nested sample in the unfiltered tree timed out. [Vector repetitions](./native-repeats) · [Run](https://github.com/BuilderIO/agent-native/actions/runs/46325835554)
+
+## Native clipboard and duplicate
+
+The editor opened a text insertion and staged the normalized 1,253,868-byte novel in the clipboard. The last emitted checkpoint was the start of native paste. A keyboard command then reported the target closed at the 20-minute worker limit. The harness could not verify the first saved text, establish which key stopped returning, or distinguish an application crash from timeout termination. The independent source-seeded ladder above verifies that documents containing 15 complete boxes can open.
+
+A 200,000-byte source prefix became 196,283 UTF-8 bytes after newline normalization. Native paste and independent full-text verification took 32.58 s. The first duplicate saved a second identical box in 11.35 s. After a second duplicate request, the 25-second verification window ended with both prior boxes intact and no third saved box. [Native-stage evidence](./paste) · [Run](https://github.com/BuilderIO/agent-native/actions/runs/46324528182)
+
+## Image viewport and working set
+
+At 300 embedded images, 240 intersected the 512 px iframe viewport. The harness verified each visible tile, sampled process-tree PSS at 1.538 GB, then scrolled the remaining images into view, decoded and independently checked all 300 source pixels, and sampled 1.310 GB. At 100 and 200 all tiles initially intersected the viewport. Natural memory collection can reduce the later sample. [Viewport stages](./image-viewport) · [Run](https://github.com/BuilderIO/agent-native/actions/runs/46326054064)
+
+## Startup allocation attribution
+
+A separate profiler opened a cold home page or cold empty editor in a fresh browser from about:blank. Sampling started before navigation at a 16 KiB interval. After 2.5 s the harness read page-isolate V8 and DOM counters, then explicitly collected garbage before recording sampled surviving allocations. The natural PSS figures earlier in the report came from separate runs.
+
+| Route | JS before collection | Sampled surviving allocations | Unmapped sampled leaf frames | Loaded JS resources | Decoded JS bytes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Home | 48.60 MB | 17.33 MB | 7.02 MB | 244 | 10.85 MB |
+| Empty editor | 94.70 MB | 45.54 MB | 22.40 MB | 248 | 12.16 MB |
+
+The empty-editor allocation stacks attribute 6.73 MB to a string search while injecting the revision marker into assembled preview HTML, 2.44 MB to content-hash cache lookup for the same preview, and 2.16 MB to repeated string replacement constructing the editor bridge. Zod classic schemas account for 1.45 MB on home and 4.88 MB on the editor before adding other Zod sites. WebMCP schema conversion appears in both profiles. These are measured JS allocation sites; totals do not attribute all renderer memory or prove which routes can release it. [Sanitized allocation stacks](./startup) · [Run](https://github.com/BuilderIO/agent-native/actions/runs/46326247819)
