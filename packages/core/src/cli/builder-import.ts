@@ -229,7 +229,7 @@ export async function importZipToBuilder(
     headers: {
       "Content-Range": `bytes 0-${zip.byteLength - 1}/${zip.byteLength}`,
     },
-    body: zip,
+    body: zip as unknown as BodyInit,
   });
   if (put.status !== 200 && put.status !== 201)
     throw await refusal("Uploading the ZIP", put);
