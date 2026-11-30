@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   e2e:
-    name: Design eight-round deferred preview comparison
+    name: Design non-preview memo budget comparison
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -26,9 +26,11 @@ jobs:
           - shard: runtime-budget
             profile: candidate
             ref: 5290807b242db1583834aff4846245d35edf9bc6
+            memo_budget: "2_000_000"
           - shard: runtime-budget
             profile: control
-            ref: ab31e810c1ddb7e8990e580e7389bb0457253c4d
+            ref: 5290807b242db1583834aff4846245d35edf9bc6
+            memo_budget: "8_000_000"
     services:
       postgres:
         image: ghcr.io/builderio/agent-native-ci-postgres-fallback:17-alpine
@@ -148,8 +150,10 @@ jobs:
         run: pnpm exec playwright test e2e/ai-sidebar-reporter-path.spec.ts
 
       - name: Set the non-preview memo ceiling for this comparison
+        env:
+          NON_PREVIEW_MEMO_BUDGET: ${{ matrix.memo_budget }}
         run: |
-          max=8_000_000
+          max="$NON_PREVIEW_MEMO_BUDGET"
           path=templates/design/shared/memoize-by-content.ts
           sed -i "s|maxCachedChars = MAX_CACHED_CONTENT_CHARS|maxCachedChars = $max|" "$path"
           grep -F "maxCachedChars = $max" "$path"
