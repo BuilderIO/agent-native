@@ -148,7 +148,7 @@ describe("screen creation geometry snapshots", () => {
     const frames = designDataJsonRef.current
       .canvasFrames as CanvasFrameGeometryById;
     expect(frames.second.x).toBeGreaterThanOrEqual(
-      frames.first.x + frames.first.width!,
+      frames.first.x! + frames.first.width!,
     );
   });
 

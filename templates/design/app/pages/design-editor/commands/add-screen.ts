@@ -118,8 +118,10 @@ export function runAddScreen({
           const x = Object.entries(frames)
             .filter(([frameId]) => !(frameId in framesAtRequest))
             .reduce(
-              (right, [, frame]) =>
-                Math.max(right, frame.x + (frame.width ?? 0) + 56),
+              (right, [, { x: left, width }]) =>
+                left === undefined || width === undefined
+                  ? right
+                  : Math.max(right, left + width + 56),
               nextGeometry.x,
             );
           const geometry = { ...nextGeometry, x };
