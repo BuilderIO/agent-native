@@ -43,7 +43,7 @@ beforeAll(async () => {
   await client.exec(captureSessionPendingOutcomeMigration);
   await client.exec(captureMarkersMigration);
   await client.exec(
-    "CREATE TABLE recordings (id TEXT PRIMARY KEY, owner_email TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'uploading', made_by TEXT, made_by_agent TEXT, created_at TEXT NOT NULL, trashed_at TEXT, updated_at TEXT NOT NULL)",
+    "CREATE TABLE recordings (id TEXT PRIMARY KEY, owner_email TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'uploading', failure_reason TEXT, made_by TEXT, made_by_agent TEXT, created_at TEXT NOT NULL, trashed_at TEXT, updated_at TEXT NOT NULL)",
   );
   database = drizzle(client, { schema });
 });
