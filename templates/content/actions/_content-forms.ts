@@ -8,13 +8,14 @@ import {
 import { writeAppState } from "@agent-native/core/application-state";
 import { isOrgMember } from "@agent-native/core/org";
 import { runWithRequestContext } from "@agent-native/core/server";
+import { getRequestContext } from "@agent-native/core/server/request-context";
 import { assertAccess } from "@agent-native/core/sharing";
 import { and, eq, isNull } from "drizzle-orm";
 
 import { getDb, schema } from "../server/db/index.js";
 import { documentAttributionActor } from "../server/lib/document-attribution.js";
 import { firstRow } from "../server/lib/first-row.js";
-import { privateMediaAgentLinks } from "../server/lib/private-media-agent-links.js";
+import { boundPrivateMediaAgentLinks } from "../server/lib/private-media-agent-links.js";
 import type { ContentDatabaseView } from "../shared/api.js";
 import {
   CONTENT_FORM_AUDIENCES,
@@ -33,7 +34,9 @@ import {
 } from "../shared/content-forms.js";
 import {
   contentFormCanvasClips,
+  contentFormCanvasMediaIds,
   contentFormLinkCanvas,
+  withoutUngrantedContentFormMedia,
 } from "../shared/form-link-canvas.js";
 import { FORM_TITLE_QUESTION_KEY } from "../shared/form-question-block.js";
 import { lockContentDatabaseMutation } from "./_content-database-mutation-lock.js";
@@ -51,6 +54,7 @@ import {
   linkContentFormQuestions,
   loadContentFormQuestions,
   publicContentFormQuestion,
+  readContentFormCanvas,
   readContentFormRow,
   type AnswerableContentFormQuestion,
   type ContentFormCanvas,
@@ -125,6 +129,12 @@ function alreadyAnswered(submission: ContentFormSubmissionRow) {
 
 export function newContentFormLinkToken(): string {
   return randomBytes(24).toString("base64url");
+}
+
+export function assertContentFormAcceptingAnswers(
+  linked: Pick<LinkedContentForm, "settings">,
+) {
+  if (linked.settings.acceptingAnswers !== 1) refuseContentForm(FORM_CLOSED);
 }
 
 function parseContentFormAudience(value: string): ContentFormAudience {
@@ -560,6 +570,51 @@ function contentFormTitle(
   return canvas?.title.trim() || linked.view.name;
 }
 
+function linkCanvasForReader(
+  canvas: ContentFormCanvas,
+  questions: AnswerableContentFormQuestion[],
+) {
+  return contentFormLinkCanvas(
+    canvas.content,
+    questions.map((question) => question.key),
+    getRequestContext()?.requestOrigin ?? null,
+  );
+}
+
+async function sentBy(linked: LinkedContentForm, sender: ContentFormSender) {
+  return sender.kind === "signed_in"
+    ? listSenderContentFormSubmissions(
+        getDb(),
+        linked.identity,
+        sender.email,
+        SENT_RECEIPTS_LIMIT,
+      )
+    : [];
+}
+
+async function readClosedContentForm(
+  linked: LinkedContentForm,
+  sender: ContentFormSender,
+): Promise<ContentFormRead> {
+  const canvas = linked.settings.canvasDocumentId
+    ? await readContentFormCanvas(linked.database, linked.settings)
+    : null;
+  const sent = await sentBy(linked, sender);
+  return {
+    title: contentFormTitle(linked, canvas),
+    canvas: null,
+    media: null,
+    questions: [],
+    answerSchema: contentFormAnswerSchema([]),
+    answering: {
+      as: linked.audience === "anonymous" ? "anonymous" : "signed_in",
+      canSubmit: false,
+      refusal: FORM_CLOSED,
+    },
+    sent: sent.map((submission) => contentFormReceipt(submission)),
+  };
+}
+
 export async function readContentFormByLink(
   link: string,
   ctx?: ActionRunContext,
@@ -567,39 +622,33 @@ export async function readContentFormByLink(
   const linked = await resolveLinkedContentForm(link);
   const { sender, refusal } = await contentFormSender(linked, ctx);
   if (refusal) refuseContentForm(refusal);
+  if (linked.settings.acceptingAnswers !== 1) {
+    return readClosedContentForm(linked, sender);
+  }
   const { questions, canvas } = await linkFormQuestions(linked);
-  const sent =
-    sender.kind === "signed_in"
-      ? await listSenderContentFormSubmissions(
-          getDb(),
-          linked.identity,
-          sender.email,
-          SENT_RECEIPTS_LIMIT,
-        )
-      : [];
+  const sent = await sentBy(linked, sender);
   const latest = firstRow(sent);
   const answeringRefusal =
-    linked.settings.acceptingAnswers !== 1
-      ? FORM_CLOSED
-      : linked.settings.oneAnswerPerPerson === 1 && latest
-        ? alreadyAnswered(latest)
-        : null;
-  const shownCanvas = canvas
-    ? contentFormLinkCanvas(
-        canvas.content,
-        questions.map((question) => question.key),
-      )
-    : null;
+    linked.settings.oneAnswerPerPerson === 1 && latest
+      ? alreadyAnswered(latest)
+      : null;
+  const shown = canvas ? await linkCanvasForReader(canvas, questions) : null;
   const media =
-    canvas && shownCanvas
-      ? await privateMediaAgentLinks({
+    canvas && shown !== null
+      ? await boundPrivateMediaAgentLinks({
           documentId: canvas.documentId,
-          content: shownCanvas,
+          mediaIds: contentFormCanvasMediaIds(shown),
         })
       : undefined;
   return {
     title: contentFormTitle(linked, canvas),
-    canvas: shownCanvas,
+    canvas:
+      shown === null
+        ? null
+        : withoutUngrantedContentFormMedia(
+            shown,
+            (media?.links ?? []).map((granted) => granted.src),
+          ),
     media: media ? { expiresAt: media.expiresAt, links: media.links } : null,
     questions: questions.map(publicContentFormQuestion),
     answerSchema: contentFormAnswerSchema(questions),
@@ -620,13 +669,11 @@ export async function readContentFormClipPage(
   const linked = await resolveLinkedContentForm(link);
   const { refusal } = await contentFormSender(linked, ctx);
   if (refusal) refuseContentForm(refusal);
+  assertContentFormAcceptingAnswers(linked);
   const { questions, canvas } = await linkFormQuestions(linked);
   if (!canvas) return null;
-  const shown = contentFormLinkCanvas(
-    canvas.content,
-    questions.map((question) => question.key),
-  );
-  return contentFormCanvasClips(shown).has(recordingId)
+  const shown = await linkCanvasForReader(canvas, questions);
+  return (await contentFormCanvasClips(shown)).has(recordingId)
     ? { documentId: canvas.documentId, orgId: linked.database.orgId }
     : null;
 }
@@ -870,7 +917,7 @@ async function submitNewContentFormAnswers(
   const { sender, idempotencyKey } = attempt;
   const db = getDb();
   await assertNoContentFormSubmission(db, linked.identity, idempotencyKey);
-  if (linked.settings.acceptingAnswers !== 1) refuseContentForm(FORM_CLOSED);
+  assertContentFormAcceptingAnswers(linked);
   await assertFloodAllows(linked, ctx, idempotencyKey);
   await assertNotAnsweredYet(db, linked, sender, idempotencyKey);
   await assertLinkedCollectionOpen(linked, db);

@@ -12,6 +12,7 @@ import {
 import type { ContentFormIdentity } from "./_content-form-questions.js";
 import { deleteContentFormDraftRow } from "./_content-form-receipts.js";
 import {
+  assertContentFormAcceptingAnswers,
   contentFormSender,
   refuseContentForm,
   resolveLinkedContentForm,
@@ -45,7 +46,7 @@ async function draftOwner(link: string, ctx?: ActionRunContext) {
       message: "Sign in to keep a draft of this form.",
     });
   }
-  return { form: linked.identity, email: sender.email };
+  return { linked, form: linked.identity, email: sender.email };
 }
 
 function draftView(
@@ -87,7 +88,8 @@ export async function saveContentFormDraft(
   input: { link: string; answers: ContentFormAnswerEntry[] },
   ctx?: ActionRunContext,
 ): Promise<ContentFormDraft> {
-  const { form, email } = await draftOwner(input.link, ctx);
+  const { linked, form, email } = await draftOwner(input.link, ctx);
+  assertContentFormAcceptingAnswers(linked);
   const now = new Date().toISOString();
   await deleteExpiredContentFormDrafts(Date.parse(now), form);
   const answersJson = JSON.stringify(input.answers);

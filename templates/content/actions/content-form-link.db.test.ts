@@ -47,6 +47,7 @@ const RECORDING = "rec_0123456789abcdef";
 const OTHER_RECORDING = "rec_fedcba9876543210";
 const FORM_IMAGE = "11111111-2222-4333-8444-555555555555";
 const ROW_IMAGE = "99999999-2222-4333-8444-555555555555";
+const PROTOCOL_IMAGE = "77777777-2222-4333-8444-555555555555";
 
 type Schema = typeof import("../server/db/schema.js");
 let getDb: typeof import("../server/db/index.js").getDb;
@@ -55,6 +56,9 @@ let configureForm: typeof import("./configure-content-form.js").default;
 let getFormSettings: typeof import("./get-content-form-settings.js").default;
 let getForm: typeof import("./get-content-form.js").default;
 let playFormClip: typeof import("./get-content-form-clip-playback.js").default;
+let submitForm: typeof import("./submit-content-form.js").default;
+let saveDraft: typeof import("./save-content-form-draft.js").default;
+let getDraft: typeof import("./get-content-form-draft.js").default;
 let agentLinks: typeof import("../server/lib/private-media-agent-links.js");
 let flood: typeof import("./_content-form-flood.js");
 let spaceId: string;
@@ -88,6 +92,9 @@ beforeAll(async () => {
   getFormSettings = (await import("./get-content-form-settings.js")).default;
   getForm = (await import("./get-content-form.js")).default;
   playFormClip = (await import("./get-content-form-clip-playback.js")).default;
+  submitForm = (await import("./submit-content-form.js")).default;
+  saveDraft = (await import("./save-content-form-draft.js")).default;
+  getDraft = (await import("./get-content-form-draft.js")).default;
   agentLinks = await import("../server/lib/private-media-agent-links.js");
   flood = await import("./_content-form-flood.js");
   const plugin = (await import("../server/plugins/db.js")).default;
@@ -181,6 +188,9 @@ async function seedStudy(options: { orgId?: string | null } = {}) {
     bedtimeId: `bedtime_${suffix}`,
     sleepId: `sleep_${suffix}`,
     diagnosisId: `diagnosis_${suffix}`,
+    protocolsId: `protocols_db_${suffix}`,
+    protocolsDocumentId: `protocols_doc_${suffix}`,
+    protocolNoteId: `protocol_note_${suffix}`,
   };
   await db.insert(schema.documents).values([
     {
@@ -221,8 +231,11 @@ async function seedStudy(options: { orgId?: string | null } = {}) {
           recordingId: RECORDING,
           origin: "upload",
         }),
+        `<ClipEmbed id="clip-2" recordingId="${OTHER_RECORDING}" origin="borrowed" />`,
         `<database url="https://content.example/page/${ids.databaseDocumentId}">Sleep study participants</database>`,
         `See <mention-page url="https://content.example/page/${ids.rowId}">Participant 7 — insomnia follow-up</mention-page>.`,
+        `Read [the intake notes](/page/${ids.rowId}), the [team page](https://content.example/team) or [our sleep guide](https://sleep.example/guide).`,
+        `<bookmark url="https://content.example/page/${ids.databaseDocumentId}">Recruitment board</bookmark>`,
         formQuestionBlockRaw("q-name", { propertyId: "name", required: true }),
         formQuestionBlockRaw("q-bedtime", {
           propertyId: ids.bedtimeId,
@@ -303,8 +316,61 @@ async function seedStudy(options: { orgId?: string | null } = {}) {
     ),
     definition(ids.diagnosisId, "Clinician diagnosis", "formula", 2),
   ]);
+  await db.insert(schema.documents).values({
+    id: ids.protocolsDocumentId,
+    spaceId,
+    ownerEmail: OWNER,
+    orgId,
+    title: "Lab protocols",
+    content: "",
+    visibility: "private",
+    createdAt: now,
+    updatedAt: now,
+  });
+  await db.insert(schema.contentDatabases).values({
+    id: ids.protocolsId,
+    spaceId,
+    ownerEmail: OWNER,
+    orgId,
+    documentId: ids.protocolsDocumentId,
+    title: "Lab protocols",
+    createdAt: now,
+    updatedAt: now,
+  });
+  await db.insert(schema.contentDatabaseItems).values({
+    id: `protocols_item_${suffix}`,
+    ownerEmail: OWNER,
+    orgId,
+    databaseId: ids.protocolsId,
+    documentId: ids.canvasDocumentId,
+    position: 0,
+    createdAt: now,
+    updatedAt: now,
+  });
+  await db.insert(schema.documentPropertyDefinitions).values({
+    id: ids.protocolNoteId,
+    ownerEmail: OWNER,
+    databaseId: ids.protocolsId,
+    name: "Protocol note",
+    type: "text",
+    position: 0,
+    createdAt: now,
+    updatedAt: now,
+  });
+  await db.insert(schema.documentPropertyValues).values({
+    id: `protocol_value_${suffix}`,
+    ownerEmail: OWNER,
+    documentId: ids.canvasDocumentId,
+    propertyId: ids.protocolNoteId,
+    valueJson: JSON.stringify(
+      `Staff only: ![Consent scan](/api/private-media/${PROTOCOL_IMAGE})`,
+    ),
+    createdAt: now,
+    updatedAt: now,
+  });
   await db.insert(schema.privateMediaReferences).values([
     { documentId: ids.canvasDocumentId, mediaId: FORM_IMAGE },
+    { documentId: ids.canvasDocumentId, mediaId: PROTOCOL_IMAGE },
     { documentId: ids.rowId, mediaId: ROW_IMAGE },
   ]);
   return ids;
@@ -315,6 +381,7 @@ type Study = Awaited<ReturnType<typeof seedStudy>>;
 async function share(
   ids: Study,
   audience: "anonymous" | "signed_in" | "organization",
+  more: { acceptingAnswers?: boolean; rotateLink?: boolean } = {},
 ) {
   const settings = await as(OWNER, () =>
     configureForm.run({
@@ -322,6 +389,7 @@ async function share(
       viewId: ids.viewId,
       canvasDocumentId: ids.canvasDocumentId,
       audience,
+      ...more,
     }),
   );
   if (!settings.link) throw new Error("The form has no link.");
@@ -333,7 +401,11 @@ describe("A form's link page, as a stranger reads it", () => {
     const ids = await seedStudy();
     const link = await share(ids, "anonymous");
 
-    const read = await as(null, () => getForm.run({ link }, caller()));
+    const read = await as(null, () =>
+      runWithRequestContext({ requestOrigin: "https://content.example" }, () =>
+        getForm.run({ link }, caller()),
+      ),
+    );
     const response = JSON.stringify(read);
 
     expect(read.title).toBe("Sleep study intake");
@@ -354,11 +426,22 @@ describe("A form's link page, as a stranger reads it", () => {
       "Participant 7",
       "Clinical notes",
       "Sleep study participants",
+      "Recruitment board",
+      "/team",
+      ROW_IMAGE,
+      PROTOCOL_IMAGE,
+      OTHER_RECORDING,
+      ids.protocolsId,
+      ids.protocolsDocumentId,
+      "Staff only",
       OWNER,
       ORG_ID,
     ]) {
       expect(response).not.toContain(hidden);
     }
+    expect(read.canvas).toContain(
+      "Read the intake notes, the team page or [our sleep guide](https://sleep.example/guide).",
+    );
 
     expect(read.media?.links.map((media) => media.src)).toEqual([
       `/api/private-media/${FORM_IMAGE}`,
@@ -465,5 +548,79 @@ describe("The Share form panel's settings", () => {
         }),
       ),
     ).resolves.toMatchObject({ canLimitToOrganization: false });
+  });
+});
+
+describe("A closed form's link", () => {
+  it("gives its title, the closed notice and the sender's own receipt, and nothing of its page", async () => {
+    const ids = await seedStudy();
+    const link = await share(ids, "signed_in");
+    await as(MEMBER, () =>
+      submitForm.run(
+        {
+          link,
+          idempotencyKey: "closed-form-receipt-0001",
+          answers: [
+            { question: "name", value: "Sam" },
+            { question: ids.bedtimeId, value: "2026-11-29" },
+          ],
+        },
+        caller(),
+      ),
+    );
+    await as(MEMBER, () =>
+      saveDraft.run({
+        link,
+        answers: [{ question: "name", value: "Sam again" }],
+      }),
+    );
+    await share(ids, "signed_in", { acceptingAnswers: false });
+
+    const read = await as(MEMBER, () => getForm.run({ link }, caller()));
+    expect(read).toMatchObject({
+      title: "Sleep study intake",
+      canvas: null,
+      media: null,
+      questions: [],
+      answering: { canSubmit: false, refusal: { code: "form_closed" } },
+    });
+    expect(read.sent.map((receipt) => receipt.sender)).toEqual([
+      { kind: "signed_in", email: MEMBER },
+    ]);
+    const response = JSON.stringify(read);
+    for (const hidden of [
+      "Welcome to the sleep study",
+      FORM_IMAGE,
+      "agent_access",
+    ]) {
+      expect(response).not.toContain(hidden);
+    }
+    const stranger = await as("stranger@elsewhere.example", () =>
+      getForm.run({ link }, caller()),
+    );
+    expect(stranger.sent).toEqual([]);
+    expect(JSON.stringify(stranger)).not.toContain(
+      "When do you usually go to bed?",
+    );
+
+    await expect(
+      as(MEMBER, () =>
+        playFormClip.run({ link, recordingId: RECORDING }, caller()),
+      ),
+    ).rejects.toMatchObject({ errorCode: "form_closed" });
+    expect(mocks.requestClips).not.toHaveBeenCalled();
+    await expect(
+      as(MEMBER, () =>
+        saveDraft.run({
+          link,
+          answers: [{ question: "name", value: "Sam, once more" }],
+        }),
+      ),
+    ).rejects.toMatchObject({ errorCode: "form_closed" });
+    await expect(
+      as(MEMBER, () => getDraft.run({ link })),
+    ).resolves.toMatchObject({
+      answers: [{ question: "name", value: "Sam again" }],
+    });
   });
 });

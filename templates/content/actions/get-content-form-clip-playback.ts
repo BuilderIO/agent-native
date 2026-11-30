@@ -12,7 +12,7 @@ import {
 
 export default defineAction({
   description:
-    "Play a Clip on a form's page for someone answering the form through its link. Checks the link lets the caller in and the form's page shows that Clip, then asks Clips for playback URLs that stop working within minutes.",
+    "Play a Clip on a form's page for someone answering the form through its link. Checks the link lets the caller in, the form is accepting answers and its page shows that Clip, then asks Clips for playback URLs that stop working within minutes.",
   schema: z.object({
     link: contentFormLinkSchema,
     recordingId: z
