@@ -128,7 +128,7 @@ function alreadyAnswered(submission: ContentFormSubmissionRow) {
 }
 
 export function newContentFormLinkToken(): string {
-  return randomBytes(24).toString("base64url");
+  return randomBytes(32).toString("base64url");
 }
 
 export function assertContentFormAcceptingAnswers(

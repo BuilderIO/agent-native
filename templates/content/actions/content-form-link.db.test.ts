@@ -5,6 +5,7 @@ import { join } from "node:path";
 import type { ActionRunContext } from "@agent-native/core/action";
 import { getDbExec } from "@agent-native/core/db";
 import { runWithRequestContext } from "@agent-native/core/server";
+import { and, eq } from "drizzle-orm";
 import {
   afterAll,
   beforeAll,
@@ -15,7 +16,9 @@ import {
   vi,
 } from "vitest";
 
+import { normalizeHttpTelemetryPath } from "../../../packages/core/src/server/http-response-telemetry.js";
 import { clipEmbedBlockRaw } from "../shared/clip-embed-block.js";
+import { parseContentFormLink } from "../shared/content-forms.js";
 import { formQuestionBlockRaw } from "../shared/form-question-block.js";
 import { serializePropertyOptions } from "../shared/properties.js";
 
@@ -622,5 +625,38 @@ describe("A closed form's link", () => {
     ).resolves.toMatchObject({
       answers: [{ question: "name", value: "Sam again" }],
     });
+  });
+});
+
+describe("A form's link token", () => {
+  it("is long enough that request logs record its path as /form/:id, and links made before still open", async () => {
+    const ids = await seedStudy();
+    const link = await share(ids, "anonymous");
+    const rotated = await share(ids, "anonymous", { rotateLink: true });
+
+    for (const made of [link, rotated]) {
+      const { pathname } = new URL(made);
+      expect(parseContentFormLink(made)?.length).toBeGreaterThan(36);
+      expect(normalizeHttpTelemetryPath(pathname)).toBe("/form/:id");
+    }
+
+    const earlier = "AbCdEfGhIjKlMnOpQrStUvWxYz012345";
+    await getDb()
+      .update(schema.contentForms)
+      .set({ linkToken: earlier })
+      .where(
+        and(
+          eq(schema.contentForms.databaseId, ids.databaseId),
+          eq(schema.contentForms.viewId, ids.viewId),
+        ),
+      );
+    await expect(
+      as(null, () =>
+        getForm.run(
+          { link: `https://content.example/form/${earlier}` },
+          caller(),
+        ),
+      ),
+    ).resolves.toMatchObject({ title: "Sleep study intake" });
   });
 });
