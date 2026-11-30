@@ -857,6 +857,16 @@ const messages = {
     contacts: {
       noContactSelected: "連絡先が選択されていません",
     },
+    summary: {
+      summarize: "要約",
+      hide: "要約を非表示",
+      label: "要約",
+      summarizing: "要約中…",
+      failed: "この会話を要約できませんでした。",
+      refreshFailed: "この要約を更新できませんでした。",
+      needsModel:
+        "要約にはAIモデルが必要です。Builder.ioを無料で使うか、APIキーを追加してください。",
+    },
     contactPanel: {
       addToPanel: "このパネルに追加",
       builtIn: "組み込み",
@@ -889,10 +899,29 @@ const messages = {
       attachmentsLoadError: "ファイルを読み込めませんでした。",
       noAttachments: "ファイルはまだありません",
       moreAttachments: "他 {{count}} 件",
+      meetings: "ミーティング",
+      meetingsUpcoming: "今後",
+      meetingsPast: "過去",
+      noMeetings: "ミーティングはありません",
+      meetingsLoadError: "ミーティングを読み込めませんでした。",
+      meetingsCalendarUnreachable: "Calendar に接続できませんでした。",
+      meetingsPartial: "一部のカレンダーを読み込めませんでした。",
+      noCalendar: "カレンダーが接続されていません",
+      setUpCalendar: "Calendar を設定",
+      openInCalendar: "Calendar で開く",
+      untitledMeeting: "（タイトルなし）",
     },
     readingPane: {
       empty: "メールが選択されていません",
       resizeList: "メールリストのサイズを変更",
+      openHint: "J または Enter キーで開きます。",
+      reopenHint:
+        "Enter キーでもう一度開くか、J キーで次のメールに移動します。",
+      noSubject: "（件名なし）",
+    },
+    list: {
+      newMailAbove_one: "新着 {{count}} 件",
+      newMailAbove_other: "新着 {{count}} 件",
     },
   },
   agent: {

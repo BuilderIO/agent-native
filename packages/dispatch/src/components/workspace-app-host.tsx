@@ -470,7 +470,11 @@ export function WorkspaceAppFrame({
           document.documentElement.classList.contains("dark")
         ? "dark"
         : "light";
-  const openInTopWindow = shouldOpenWorkspaceAppInTopWindow();
+  const isExplicitEmbeddedHostRoute =
+    typeof window !== "undefined" &&
+    new URLSearchParams(window.location.search).get("embedded") === "1";
+  const openInTopWindow =
+    !isExplicitEmbeddedHostRoute && shouldOpenWorkspaceAppInTopWindow();
   const requestedPath = embedPath ?? initialPath;
   const [launchPath, setLaunchPath] = useState(requestedPath);
   const [completedNavigation, setCompletedNavigation] = useState({
@@ -609,7 +613,6 @@ export function WorkspaceAppFrame({
   }, [app.homePath, app.id, appHref, appUrl, framePath, isHostPageUrl]);
 
   useEffect(() => {
-    if (hostPageDirectUrl) return;
     if (openInTopWindow && useWorkspaceSso && embedInput) {
       setTopWindowNavigationFailed(false);
       return;
@@ -642,7 +645,7 @@ export function WorkspaceAppFrame({
     setLoadedDocument(null);
     observedPath.current = null;
     childBrowserTabClaim.current = null;
-    if (hostPageDirectUrl) {
+    if (hostPageDirectUrl && (!openInTopWindow || topWindowNavigationFailed)) {
       if (claimBrowserTab) {
         const url = new URL(hostPageDirectUrl, window.location.href);
         const id = crypto.randomUUID();
@@ -656,6 +659,7 @@ export function WorkspaceAppFrame({
       setIsDirectFallback(false);
       return;
     }
+    if (hostPageDirectUrl) return;
     const useTopWindowSso = openInTopWindow && useWorkspaceSso && !!embedInput;
     if (
       !embedInput ||

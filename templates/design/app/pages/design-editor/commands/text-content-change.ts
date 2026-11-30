@@ -46,6 +46,25 @@ import {
   projectAcceptedSource,
 } from "./selection-publication";
 
+const KEPT_WHEN_EMPTIED_TAGS = new Set([
+  "a",
+  "button",
+  "label",
+  "summary",
+  "td",
+  "th",
+]);
+
+export function removeEmptiedTextLayer(
+  content: string,
+  node: CodeLayerNode | null,
+  value: string,
+): string | null {
+  if (!node || value.trim() || KEPT_WHEN_EMPTIED_TAGS.has(node.tag))
+    return null;
+  return removeCodeLayerNodeFromHtml(content, node);
+}
+
 // Clicking empty canvas or another layer ends a text edit, and the commit
 // lands after that selection change. Re-selecting the edited layer then would
 // undo the click, so the commit only refreshes a selection that still holds it.
@@ -245,11 +264,7 @@ export function runTextContentChange(
     setMode("edit");
     return "accepted";
   }
-  const isEmpty = value.trim().length === 0;
-  const removedContent =
-    isEmpty && targetNode
-      ? removeCodeLayerNodeFromHtml(baseContent, targetNode)
-      : null;
+  const removedContent = removeEmptiedTextLayer(baseContent, targetNode, value);
   const patch = !removedContent
     ? applyVisualEdit(
         baseContent,

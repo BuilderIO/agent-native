@@ -674,6 +674,7 @@ const OPEN_DECK_FALLBACK_POLL_MS = 5_000;
 const DECK_LIST_FALLBACK_POLL_MS = 15_000;
 // Collaborator saves inside this window share one read of the open deck.
 const OPEN_DECK_SYNC_COALESCE_MS = 300;
+const DECK_TITLE_UNDO_COALESCE_MS = 5000;
 // More changed slides than this in one window read the whole deck instead.
 const MAX_SLIDE_SYNC_IDS = 4;
 const OPEN_DECK_PREFETCH_MAX_AGE_MS = 10_000;
@@ -6147,7 +6148,11 @@ export function DeckProvider({
     (
       before: Deck,
       redoOp: PatchDeckOp,
-      opts?: { label?: string; coalesceKey?: string },
+      opts?: {
+        label?: string;
+        coalesceKey?: string;
+        coalesceWindowMs?: number;
+      },
     ) => {
       const redo = withSlideFieldBaselines(before, redoOp);
       const inverseOps = deriveInverseOp(before, redo);
@@ -6157,6 +6162,7 @@ export function DeckProvider({
         redo: [{ deckId: before.id, ...redo }],
         label: opts?.label,
         coalesceKey: opts?.coalesceKey,
+        coalesceWindowMs: opts?.coalesceWindowMs,
       };
       undoControllerForDeck(before.id).push(entry);
     },
@@ -8116,6 +8122,11 @@ export function DeckProvider({
         if (before) {
           recordUndo(before, op, {
             label: "Update deck",
+            coalesceWindowMs:
+              "title" in persistableUpdates &&
+              Object.keys(persistableUpdates).length === 1
+                ? DECK_TITLE_UNDO_COALESCE_MS
+                : undefined,
             coalesceKey: `${id}:deck-fields:${Object.keys(persistableUpdates)
               .sort()
               .join(",")}`,

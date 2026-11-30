@@ -3206,6 +3206,45 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsModel.chatgptSelectAccount": "ChatGPT खाता",
   "settingsModel.chatgptUsageLimit":
     "आपकी ChatGPT योजना की उपयोग सीमा पूरी हो गई है।",
+  "settingsModel.t3CodeTitle": "T3 Code",
+  "settingsModel.t3CodeDescription":
+    "कमेंट में Claude Code और Codex को टैग करें। ये T3 Code के ज़रिए आपके कंप्यूटर पर, आपके अपने प्लान से चलते हैं।",
+  "settingsModel.t3CodeConnect": "कनेक्ट करें",
+  "settingsModel.t3CodeReadOnly": "केवल पढ़ने के लिए",
+  "settingsModel.t3CodeCanStart": "थ्रेड शुरू कर सकता है",
+  "settingsModel.t3CodeReadOnlyHint":
+    "केवल पढ़ने की अनुमति से थ्रेड शुरू नहीं होते। फिर से कनेक्ट करें और Supervised या उससे ऊपर चुनें, ताकि आपके एजेंट जवाब दे सकें।",
+  "settingsModel.t3CodeNoAgents":
+    "T3 Code में Claude Code या Codex साइन इन नहीं है।",
+  "settingsModel.t3CodeSignInAgain":
+    "T3 आपसे {{date}} को फिर से साइन इन करने को कहेगा।",
+  "settingsModel.t3CodeReconnectHint":
+    "T3 Code ने यह साइन-इन खत्म कर दिया। अपने एजेंट को फिर से टैग करने के लिए दोबारा कनेक्ट करें।",
+  "settingsModel.t3CodeUnreachable":
+    "T3 Code तक नहीं पहुँच पा रहे। जाँचें कि यह चल रहा है और इस कंप्यूटर के लिए T3 Connect चालू है।",
+  "settingsModel.t3CodeDialogTitle": "T3 Code कनेक्ट करें",
+  "settingsModel.t3CodeDialogDescription":
+    "आपके टैग आपके कंप्यूटर पर T3 Code को जाते हैं। आपके Claude Code और Codex साइन-इन वहीं रहते हैं; यह ऐप उन्हें कभी नहीं देखता।",
+  "settingsModel.t3CodeDialogStep1":
+    "T3 Code में Settings › Environments खोलें, इस कंप्यूटर का मेन्यू खोलें और Copy MCP URL चुनें।",
+  "settingsModel.t3CodeDialogStep2":
+    "इसे यहाँ पेस्ट करें। T3 Connect चालू होना चाहिए, ताकि यह ऐप आपके कंप्यूटर तक पहुँच सके।",
+  "settingsModel.t3CodeAddressLabel": "T3 Code का MCP URL",
+  "settingsModel.t3CodeAccessHint":
+    "इसके बाद T3 Code पूछता है कि यह ऐप क्या कर सकता है। Supervised या उससे ऊपर चुनें, ताकि आपके एजेंट जवाब दे सकें।",
+  "settingsModel.t3CodeContinue": "T3 Code पर जारी रखें",
+  "settingsModel.t3CodeChecking": "जाँच हो रही है…",
+  "settingsModel.t3CodeAddressHttp":
+    "T3 Connect से मिला https पता इस्तेमाल करें। सादे http पते से साइन-इन पूरा नहीं हो सकता।",
+  "settingsModel.t3CodeAddressInvalid":
+    "यह वेब पता नहीं है। इसे T3 Code में Copy MCP URL से कॉपी करें।",
+  "settingsModel.t3CodeAddressNotMcp":
+    "पता /mcp पर खत्म होना चाहिए। इसे T3 Code में Copy MCP URL से कॉपी करें।",
+  "settingsModel.t3CodeAddressUnreachable":
+    "उस पते पर T3 Code तक नहीं पहुँच पा रहे। T3 Code में इस कंप्यूटर के लिए T3 Connect चालू करें और Copy MCP URL से मिला पता इस्तेमाल करें।",
+  "settingsModel.t3CodeDisconnectTitle": "T3 Code डिस्कनेक्ट करें?",
+  "settingsModel.t3CodeDisconnectDescription":
+    "Claude Code और Codex आपके @ मेन्यू से हट जाएँगे, और T3 Code से यह साइन-इन खत्म करने को कहा जाएगा। आप कभी भी फिर से कनेक्ट कर सकते हैं।",
   "settingsModel.checkAgain": "फिर से जाँचें",
   "settingsModel.checkedJustNow": "अभी जाँचा गया।",
   "settingsModel.checkedOn": "{{date}} को जाँचा गया।",
@@ -3938,6 +3977,76 @@ const messages: ToolkitAgentChatTranslation = {
   "filters.views.yours": "आपके व्यू",
   "filters.views.team": "सबके साथ शेयर किए गए",
   "filters.views.menu": "{{name}} के विकल्प",
+  "filters.menu.title": "फ़िल्टर",
+  "filters.menu.where": "जहाँ",
+  "filters.menu.either": "इनमें से कोई",
+  "filters.menu.both": "दोनों",
+  "filters.menu.allOf": "ये सभी",
+  "filters.menu.wholeGroup": "पूरे समूह के लिए",
+  "filters.menu.everyLine": "हर पंक्ति के लिए",
+  "filters.menu.joinLabel": "{{line}} से पहले “{{word}}”। बदलें",
+  "filters.menu.theGroup": "समूह",
+  "filters.menu.nowWord": "अब “{{word}}”",
+  "filters.menu.nowWordWhole": "अब {{scope}} “{{word}}”",
+  "filters.menu.boxEither": "समूह: कोई एक काफ़ी है",
+  "filters.menu.boxAll": "समूह: हर पंक्ति सही होनी चाहिए",
+  "filters.menu.addFilter": "फ़िल्टर जोड़ें",
+  "filters.menu.addGroup": "समूह जोड़ें",
+  "filters.menu.addToGroup": "समूह में जोड़ें",
+  "filters.menu.already": "{{field}} पहले से एक फ़िल्टर है",
+  "filters.menu.closeLine": "यह फ़िल्टर बंद करें",
+  "filters.menu.removeLine": "फ़िल्टर हटाएँ: {{line}}",
+  "filters.menu.removed": "{{line}} हटाया गया",
+  "filters.menu.cleared": "फ़िल्टर साफ़ किए गए",
+  "filters.menu.moreFor": "{{line}} के लिए और",
+  "filters.menu.moreForGroup": "इस समूह के लिए और",
+  "filters.menu.turnIntoGroup": "समूह बनाएँ",
+  "filters.menu.groupWith": "{{line}} को इसके साथ समूह में रखें",
+  "filters.menu.takeOut": "समूह से निकालें",
+  "filters.menu.takenOut": "समूह से निकाला गया",
+  "filters.menu.ungroup": "समूह तोड़ें",
+  "filters.menu.ungrouped": "समूह तोड़ा गया",
+  "filters.menu.removeGroup": "समूह हटाएँ",
+  "filters.menu.duplicated": "डुप्लिकेट किया गया",
+  "filters.menu.dragHandle": "{{line}} खींचें",
+  "filters.menu.dragStart": "{{line}} उठाया गया",
+  "filters.menu.dragOver": "{{line}}: {{place}}",
+  "filters.menu.dragBefore": "{{line}} से पहले",
+  "filters.menu.dragEndOfList": "आख़िर में",
+  "filters.menu.dragEndOfGroup": "समूह के आख़िर में",
+  "filters.menu.dragEnd": "{{line}} छोड़ा गया",
+  "filters.menu.dragCancel": "{{line}} वापस रखा गया",
+  "filters.menu.cantMoveThere":
+    "समूह ज़्यादा से ज़्यादा दो स्तर गहरे हो सकते हैं, इसलिए यह वहाँ नहीं जा सकता",
+  "filters.menu.clear": "फ़िल्टर साफ़ करें",
+  "filters.menu.remove": "हटाएं",
+  "filters.menu.duplicate": "डुप्लिकेट करें",
+  "filters.menu.none": "कोई फ़िल्टर नहीं।",
+  "settingsShell.appGroup.connectToYourAgent": "अपने एजेंट से कनेक्ट करें",
+  "settingsShell.appGroup.connectToYourAgentDescription":
+    "Claude, ChatGPT, Codex, Cursor या CLI एजेंट से इस ऐप को खोलने और चलाने के लिए एक-क्लिक प्रॉम्प्ट दिखाएँ।",
+  "settingsShell.appGroup.googleBrokerRevoke": "ऐक्सेस हटाएँ",
+  "settingsShell.appGroup.googleBrokerAccount": "Google खाता चुनें",
+  "settingsShell.appGroup.googleBrokerAllow": "आईडी की सूची दिखाने की अनुमति दें",
+  "settingsShell.appGroup.googleBroker": "ऐप्लिकेशन के बीच Google की ऐक्सेस",
+  "settingsShell.appGroup.googleBrokerDescription":
+    "मंज़ूरी पाए ऐप्लिकेशन को Dispatch के ज़रिए Google सेवाओं का इस्तेमाल करने दें।",
+  "settingsShell.appGroup.googleSuiteConnect": "Google को एक बार कनेक्ट करें",
+  "settingsShell.appGroup.googleSuiteConnectDescription":
+    "Gmail या कैलेंडर कनेक्ट करने पर दोनों की अनुमति एक साथ मांगी जाती है, इसलिए वही Google खाता बिना दोबारा साइन इन किए Mail और कैलेंडर दोनों में काम करता है।",
+  "googleServices.ready": "तैयार",
+  "googleServices.allow": "अनुमति दें",
+  "googleServices.reconnect": "फिर से कनेक्ट करें",
+  "googleServices.retry": "फिर कोशिश करें",
+  "googleServices.loadFailed": "Google की पहुँच जाँची नहीं जा सकी।",
+  "connectAgent.pillLabel": "अपने एजेंट से कनेक्ट करें",
+  "connectAgent.copiedLabel": "प्रॉम्प्ट कॉपी हो गया",
+  "connectAgent.copyFailed": "प्रॉम्प्ट कॉपी नहीं हो सका",
+  "connectAgent.menuItem": "अपने एजेंट से कनेक्ट करें",
+  "connectAgent.copiedToast":
+    "प्रॉम्प्ट कॉपी हो गया — इसे Claude, ChatGPT, Codex या अपने एजेंट में पेस्ट करें",
+  "connectAgent.pillAriaLabel":
+    "इस ऐप को अपने एजेंट से कनेक्ट करने के लिए प्रॉम्प्ट कॉपी करें",
 };
 
 export default messages;

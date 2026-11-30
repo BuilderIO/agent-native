@@ -891,6 +891,8 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription:
+      "HTML 파일 하나입니다. 외부 리소스에는 연결이 필요할 수 있습니다.",
     livePreview: {
       share: "실시간 미리보기 공유",
       instructions:
@@ -1524,6 +1526,8 @@ export default {
     returnToCurrentScreen: "현재 페이지로 돌아가기",
     openScreenOverview: "페이지 개요 열기",
     currentScreen: "현재 페이지",
+    viewSettingOverviewOnly: "페이지 개요에서 사용할 수 있습니다",
+    viewSettingPageOnly: "페이지가 열려 있을 때 사용할 수 있습니다",
     screenOverview: "페이지 개요",
     devicePreview: "기기 미리보기",
     devices: {
@@ -1917,6 +1921,12 @@ export default {
     toggleCommentsHide: "댓글 숨기기",
     sendTo: "보내기",
     sendToAgents: "에이전트",
+    pasteUnavailable: "붙여넣으려면 레이어나 이미지를 복사하세요",
+    pasteToReplaceUnavailable:
+      "선택 항목을 바꾸려면 레이어나 이미지를 하나만 복사하세요",
+    pastePropsUnavailable: "붙여넣으려면 레이어의 속성을 복사하세요",
+    removeAutoLayoutUnavailable:
+      "선택 항목은 자동 레이아웃을 사용하지 않습니다",
     copyAgentPrompt: "에이전트 프롬프트 복사",
   },
   layersPanel: {
@@ -1952,6 +1962,8 @@ export default {
     bringToFront: "맨 앞으로 가져오기",
     sendBackward: "뒤로 보내기",
     sendToBack: "맨 뒤로 보내기",
+    arrangeUnavailable:
+      "순서를 바꾸려면 편집 가능한 디자인에서 레이어를 선택하세요",
     pasteToReplace: "교체하여 붙여넣기",
     frameSelection: "선택 영역 프레임화",
     flipHorizontal: "수평 뒤집기",

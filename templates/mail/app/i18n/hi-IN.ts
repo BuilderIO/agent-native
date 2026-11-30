@@ -842,6 +842,16 @@ const messages = {
     contacts: {
       noContactSelected: "कोई कॉन्टैक्ट चयनित नहीं",
     },
+    summary: {
+      summarize: "सारांश बनाएँ",
+      hide: "सारांश छिपाएँ",
+      label: "सारांश",
+      summarizing: "सारांश बन रहा है…",
+      failed: "इस बातचीत का सारांश नहीं बन सका।",
+      refreshFailed: "यह सारांश अपडेट नहीं हो सका।",
+      needsModel:
+        "सारांश के लिए AI मॉडल चाहिए। Builder.io मुफ़्त में इस्तेमाल करें, या API कुंजी जोड़ें।",
+    },
     contactPanel: {
       addToPanel: "इस पैनल में जोड़ें",
       builtIn: "बिल्ट-इन",
@@ -872,10 +882,28 @@ const messages = {
       attachmentsLoadError: "फ़ाइलें लोड नहीं हो सकीं।",
       noAttachments: "अभी कोई फ़ाइल नहीं",
       moreAttachments: "{{count}} और",
+      meetings: "मीटिंग",
+      meetingsUpcoming: "आने वाली",
+      meetingsPast: "पिछली",
+      noMeetings: "कोई मीटिंग नहीं",
+      meetingsLoadError: "मीटिंग लोड नहीं हो सकीं।",
+      meetingsCalendarUnreachable: "Calendar तक नहीं पहुँच सके।",
+      meetingsPartial: "कुछ कैलेंडर पढ़े नहीं जा सके।",
+      noCalendar: "कोई कैलेंडर कनेक्ट नहीं है",
+      setUpCalendar: "Calendar सेट अप करें",
+      openInCalendar: "Calendar में खोलें",
+      untitledMeeting: "(कोई शीर्षक नहीं)",
     },
     readingPane: {
       empty: "कोई ईमेल चयनित नहीं",
       resizeList: "ईमेल सूची का आकार बदलें",
+      openHint: "इसे खोलने के लिए J या Enter दबाएँ।",
+      reopenHint: "इसे फिर से खोलने के लिए Enter दबाएँ, या अगले ईमेल के लिए J।",
+      noSubject: "(कोई विषय नहीं)",
+    },
+    list: {
+      newMailAbove_one: "{{count}} नया",
+      newMailAbove_other: "{{count}} नए",
     },
   },
   agent: {
