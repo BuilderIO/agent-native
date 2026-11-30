@@ -50,7 +50,12 @@ export async function benchmarkBrowser(
   async function close() {
     if (proc.exitCode === null && proc.signalCode === null) proc.kill();
     await exit;
-    rmSync(dir, { recursive: true, force: true });
+    rmSync(dir, {
+      recursive: true,
+      force: true,
+      maxRetries: 10,
+      retryDelay: 200,
+    });
   }
   try {
     let port = "";
