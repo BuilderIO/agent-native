@@ -35,8 +35,14 @@ vi.mock("./builder-browser.js", async (importOriginal) => ({
   getBuilderApiHost: () => "https://builder.test",
 }));
 
-import { isBuilderAccountAlreadyExistsError } from "./builder-browser.js";
-import { authorizeBuilderHeadless } from "./builder-headless-auth.js";
+import {
+  BuilderAccountProvisioningError,
+  isBuilderAccountAlreadyExistsError,
+} from "./builder-browser.js";
+import {
+  authorizeBuilderHeadless,
+  isRetryableHeadlessFailure,
+} from "./builder-headless-auth.js";
 import {
   BUILDER_DESIGN_CLIENT_INFORMATION,
   BUILDER_OAUTH_ISSUER,
@@ -175,5 +181,46 @@ describe("authorizeBuilderHeadless", () => {
     expect(isBuilderAccountAlreadyExistsError(failure)).toBe(true);
     expect(finishMock).not.toHaveBeenCalled();
     expect(saveMock).not.toHaveBeenCalled();
+  });
+});
+
+describe("isRetryableHeadlessFailure", () => {
+  const refused = (code: string | undefined, status: number | null) =>
+    new BuilderAccountProvisioningError("refused", code, status);
+
+  it("retries only what Builder may accept later", () => {
+    expect(isRetryableHeadlessFailure(refused(undefined, 429))).toBe(true);
+    expect(isRetryableHeadlessFailure(refused(undefined, 500))).toBe(true);
+    expect(
+      isRetryableHeadlessFailure(refused("account_provisioning", 409)),
+    ).toBe(true);
+    expect(isRetryableHeadlessFailure(refused("request_replayed", 409))).toBe(
+      true,
+    );
+    expect(
+      isRetryableHeadlessFailure(
+        new BuilderAccountProvisioningError(
+          "x",
+          undefined,
+          null,
+          null,
+          null,
+          "timeout",
+        ),
+      ),
+    ).toBe(true);
+  });
+
+  it("settles a user Builder refuses", () => {
+    for (const [code, status] of [
+      ["account_exists", 409],
+      ["account_incomplete", 409],
+      ["account_disabled", 403],
+      [undefined, 403],
+      ["headless_authorization_disabled", 503],
+      ["agent_native_not_configured", 503],
+    ] as const) {
+      expect(isRetryableHeadlessFailure(refused(code, status))).toBe(false);
+    }
   });
 });

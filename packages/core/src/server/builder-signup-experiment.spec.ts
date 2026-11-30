@@ -130,6 +130,7 @@ let session: AuthSession | null;
 let sameOrigin: boolean;
 let activate: ReturnType<typeof vi.fn>;
 let reconcile: ReturnType<typeof vi.fn>;
+let isHeadless: (() => Promise<boolean>) | undefined;
 function request(
   body?: unknown,
   cookie?: string,
@@ -143,6 +144,7 @@ function request(
       sameOrigin: () => sameOrigin,
       activate,
       reconcile,
+      isHeadless,
     }).handler,
   );
   return app.fetch(
@@ -205,6 +207,7 @@ beforeEach(() => {
   sameOrigin = true;
   activate = vi.fn(async () => ({ ok: true }));
   reconcile = vi.fn(async () => false);
+  isHeadless = undefined;
 });
 
 describe("pre-signup Builder experiment", () => {
@@ -1462,6 +1465,56 @@ describe("pre-signup Builder experiment", () => {
       (await (await request({ operation: "activate" }, cookie)).json()).status,
     ).toBe("connected");
     expect(activate).toHaveBeenCalledTimes(2);
+  });
+
+  it("restarts a headless attempt that died midway, but never a legacy one", async () => {
+    session = signedSession();
+    const cookie = encodeBuilderSignupAssignment(accepted());
+    const key = "design_builder_signup_v1:new-user";
+    const started = (headless: boolean, ageMs: number) =>
+      mocks.settings.set(key, {
+        status: "started",
+        attempt: "dead-attempt",
+        startedAt: Date.now() - ageMs,
+        userId: "new-user",
+        ...(headless ? { headless: true } : {}),
+      });
+    isHeadless = async () => true;
+
+    started(false, 120_000);
+    expect(
+      await (await request({ operation: "activate" }, cookie)).json(),
+    ).toEqual({ status: "pending" });
+    started(true, 10_000);
+    expect(
+      await (await request({ operation: "activate" }, cookie)).json(),
+    ).toEqual({ status: "pending" });
+    expect(activate).not.toHaveBeenCalled();
+
+    started(true, 120_000);
+    expect(
+      (await (await request({ operation: "activate" }, cookie)).json()).status,
+    ).toBe("connected");
+    expect(activate).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.anything(),
+      expect.objectContaining({ headless: true }),
+    );
+  });
+
+  it("answers a retryable failure, not an account change, when the routing flag cannot be read", async () => {
+    session = signedSession();
+    isHeadless = async () => {
+      throw new Error("flag store unavailable");
+    };
+    const cookie = encodeBuilderSignupAssignment(accepted());
+    expect(
+      await (await request({ operation: "activate" }, cookie)).json(),
+    ).toEqual({ status: "fallback", code: "headless_failed" });
+    expect(activate).not.toHaveBeenCalled();
+    expect(
+      mocks.settings.get("design_builder_signup_v1:new-user"),
+    ).toBeUndefined();
   });
 
   describe("cross-browser magic-link landing handoff", () => {

@@ -54,6 +54,7 @@ import {
   getBuilderSignupConnectError,
   getBuilderSignupTrackingIdentity,
   HEADLESS_FAILED_CODE,
+  HEADLESS_REFUSED_CODE,
 } from "./builder-signup-experiment.js";
 export {
   normalizeAgentEngineStatusModel,
@@ -106,7 +107,7 @@ import {
   DESIGN_BUILDER_HEADLESS_AUTH_FLAG,
   registerFeatureFlags,
 } from "../feature-flags/registry.js";
-import { isFeatureFlagEnabled } from "../feature-flags/store.js";
+import { evaluateFeatureFlagStrict } from "../feature-flags/store.js";
 import { uploadFile } from "../file-upload/index.js";
 import { ensureS3FileUploadProvider } from "../file-upload/s3.js";
 import { getFileUploadStatusForRequest } from "../file-upload/status.js";
@@ -270,6 +271,7 @@ import { createBuilderDesktopMessagesHandler } from "./builder-desktop-messages-
 import {
   authorizeBuilderHeadless,
   isBuilderHeadlessAuthConfigured,
+  isRetryableHeadlessFailure,
 } from "./builder-headless-auth.js";
 import {
   BUILDER_OAUTH_SCOPE,
@@ -2512,6 +2514,8 @@ export type BuilderAccountActivationResult =
       reason: string;
       /** What the client acts on, when it differs from a plain failure. */
       code?: string;
+      /** Headless only: Builder may accept the same request later. */
+      retryable?: boolean;
     };
 
 interface BuilderAccountActivationInput {
@@ -2567,7 +2571,7 @@ export async function activateBuilderAccount(
     reason: string,
     code?: string,
     diagnostics: Record<string, unknown> = {},
-  ): Promise<BuilderAccountActivationResult> => {
+  ): Promise<Extract<BuilderAccountActivationResult, { ok: false }>> => {
     await trackBuilderLifecycle(event, "builder connect failed", ownerEmail, {
       ...builderConnectTrackingProperties(input.tracking),
       reason,
@@ -2743,7 +2747,7 @@ export async function activateBuilderAccount(
       );
     }
     const failure = classifyBuilderProvisioningFailure(provisioningError);
-    return fail(
+    const failed = await fail(
       BUILDER_UPSTREAM_FAILURE_STATUS,
       failure.message,
       failure.code,
@@ -2757,6 +2761,9 @@ export async function activateBuilderAccount(
         upstream_error_type: error instanceof Error ? error.name : typeof error,
       },
     );
+    return input.headless
+      ? { ...failed, retryable: isRetryableHeadlessFailure(error) }
+      : failed;
   }
 }
 
@@ -3515,12 +3522,8 @@ export function createCoreRoutesPlugin(
         );
         if ("deny" in authorization)
           return { ok: false, code: authorization.deny.reason };
-        const headless = await isFeatureFlagEnabled(
-          DESIGN_BUILDER_HEADLESS_AUTH_FLAG,
-          { userEmail: session.email },
-        );
         const result = await activateBuilderAccount(event, {
-          ...(headless ? { headless } : {}),
+          ...(owner.headless ? { headless: true } : {}),
           ownerEmail: session.email,
           session,
           provisioningToken: signBuilderProvisioningToken(
@@ -3537,13 +3540,21 @@ export function createCoreRoutesPlugin(
         if (result.ok) return result;
         return {
           ok: false,
-          code: headless
-            ? HEADLESS_FAILED_CODE
+          code: owner.headless
+            ? result.retryable
+              ? HEADLESS_FAILED_CODE
+              : HEADLESS_REFUSED_CODE
             : (result.code ?? result.reason),
           message: result.message,
         };
       },
 
+      isHeadless: async (session) =>
+        getBuilderSignupTrackingIdentity().agentNativeApp === "design" &&
+        (await evaluateFeatureFlagStrict(
+          DESIGN_BUILDER_HEADLESS_AUTH_FLAG.key,
+          { userEmail: session.email },
+        )),
       reconcile: reconcileBuilderSignupActivation,
     });
     setBuilderSignupVerifiedStarter(async (event, session) => {
