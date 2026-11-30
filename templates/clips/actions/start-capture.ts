@@ -1,8 +1,11 @@
 import { defineAction } from "@agent-native/core/action";
 import { z } from "zod";
 
-import { startCapture } from "../server/lib/motion-capture.js";
-import { captureSessionSchema } from "./lib/capture-schemas.js";
+import {
+  captureSessionMessage,
+  startCapture,
+} from "../server/lib/motion-capture.js";
+import { captureStartSchema } from "./lib/capture-schemas.js";
 
 export default defineAction({
   mcpTool: true,
@@ -19,6 +22,17 @@ export default defineAction({
     captureMode: z.enum(["normal", "motion"]).default("motion"),
     maxDurationMs: z.number().int().min(1000).max(120000).default(30000),
   }),
-  outputSchema: captureSessionSchema,
-  run: startCapture,
+  outputSchema: captureStartSchema,
+  run: async (args) => {
+    const session = await startCapture(args);
+    return {
+      ...session,
+      message: captureSessionMessage({
+        ...session,
+        mediaStatus: null,
+        mediaReady: false,
+        mediaProblem: null,
+      }),
+    };
+  },
 });

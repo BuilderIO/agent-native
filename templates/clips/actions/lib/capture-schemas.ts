@@ -49,6 +49,11 @@ export const captureSessionStatusSchema = captureSessionSchema.extend({
   mediaProblem: z.string().nullable(),
   markers: z.array(captureMarkerSchema),
   timingNote: z.string(),
+  message: z.string(),
+});
+
+export const captureStartSchema = captureSessionSchema.extend({
+  message: z.string(),
 });
 
 export const captureHostTransportSchema = z.union([
