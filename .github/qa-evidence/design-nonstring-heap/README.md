@@ -232,3 +232,31 @@ Each heap figure is the increase from before projection to after forced GC. Visi
 ## Parser PR browser checkpoint
 
 The runtime gate on PR #10180 head `953b12dab7` completed four rounds in Chromium 153 with no failed step or preview replacement. Editor heap ended at 581.35 MB and aggregate renderer heap at 618.34 MB. The workload passed the configured 600 MB and 700 MB gates. This run verifies the parser PR on the standard four-round workload. The paired eight-round experiments above cover a longer workload and use different builds. [Browser job](https://github.com/BuilderIO/agent-native/actions/runs/46396168757/job/141770605867) · [Raw gate results](https://github.com/BuilderIO/agent-native/actions/runs/46396168757/artifacts/15368237575)
+
+## Shared projection records in the 48-screen browser workload
+
+Both production builds used the preview revision change and identical cache limits. They completed all eight rounds and three focused revisits, with no failed step or visible preview replacement during the workload.
+
+| Measurement | Control | Shared projection records |
+| --- | ---: | ---: |
+| Editor heap after load | 133.76 MB | 133.16 MB |
+| Editor heap after eight rounds | 612.51 MB | 597.85 MB |
+| Aggregate renderer heap after eight rounds | 647.08 MB | 637.09 MB |
+| Editor heap after revisits | 594.38 MB | 580.90 MB |
+| Workload time | 740.04 s | 891.97 s |
+| Revisit time | 27.04 s | 33.71 s |
+| Worst frame in focused revisits | 596.6 ms | 918.7 ms |
+
+The candidate reduced active editor heap by 14.66 MB and passed the 600 MB editor and 700 MB aggregate gates in its run. Each build ran once on a separate hosted Chromium runner. The longer times on the candidate runner require a controlled repeat. Each of two new runners will execute both builds, with the order reversed on the second runner. [Browser comparison](https://github.com/BuilderIO/agent-native/actions/runs/46398022379) · [Control artifact](https://github.com/BuilderIO/agent-native/actions/runs/46398022379/artifacts/15368974809) · [Candidate artifact](https://github.com/BuilderIO/agent-native/actions/runs/46398022379/artifacts/15370775350) · [Matched repeat](https://github.com/BuilderIO/agent-native/actions/runs/46401917053)
+
+## Attributing slow frames on the dense board
+
+A separate two-round Chromium trace with the 8-million cache limit and preview revision change recorded the long-animation-frame phases for visits and duplicate and undo. Both editing rounds and all three revisits finished. The trace did not run enough rounds to compute the standard post-warm-up heap growth gate.
+
+| Step | Slowest long frame | Longest attributed handler | Rendering phase | Style and layout |
+| --- | ---: | ---: | ---: | ---: |
+| Screen visits | 2,492.4 ms | Window keydown, 2,464.3 ms | 3.2 ms | 0.4 ms |
+| Screen duplicate and undo | 1,227.1 ms | Timeout callback, 1,201.3 ms | 7.6 ms | 2.6 ms |
+| Zoom cycle | 630.4 ms | Body keydown, 588.7 ms | 6.1 ms | 0.3 ms |
+
+These are Chromium main-thread frame and script timings in a hosted session. They show where the browser attributed the delay within each frame. The trace does not identify the underlying work inside a handler or measure presentation on a physical display. [Raw frame attribution](https://github.com/BuilderIO/agent-native/actions/runs/46399020121/artifacts/15369129319)
