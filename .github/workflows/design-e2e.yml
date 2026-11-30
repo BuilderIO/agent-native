@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   e2e:
-    name: Design visible preview source cache tracing
+    name: Design hold the mounted preview during a source read
     runs-on: ubuntu-latest
     permissions:
       contents: read
