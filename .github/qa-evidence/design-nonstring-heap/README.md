@@ -352,3 +352,9 @@ A second hosted run added trace markers around the overview fit handler and the 
 | Kanban 3 | 695.90 ms | 0.14 ms | 620.07 ms | 0.25 ms |
 
 The longest wait was between returning from the fit handler and entering the camera effect. The selected-frame calculation and imperative camera application each completed within 0.30 ms for these visits. Source attribution for the intervening main-thread work and physical presentation timing remain open. [Timing run](https://github.com/BuilderIO/agent-native/actions/runs/46420575176) · [Trace artifact](https://github.com/BuilderIO/agent-native/actions/runs/46420575176/artifacts/15380330605)
+
+### Editor render timing during the camera update
+
+The next trace marked individual editor hooks, view construction, and the canvas component. On Absolute 1, the Shift+2 keydown occupied the main renderer for 2,906 ms. The fit handler returned in 0.17 ms and the editor began rendering 0.14 ms later. The live-edits and presence hook interval took 410.49 ms, including a 49.49 ms minor collection. Files and saving took 54.77 ms, and layer models took 64.12 ms. The canvas component's own render took 7.16 ms.
+
+The largest interval was **2,222.03 ms** between the canvas component returning its JSX and the camera effect starting. That interval included a 155.94 ms major collection. The marks bound the interval and leave descendant render and commit work unresolved. The camera effect itself took 0.24 ms. The other two traced visits had corresponding intervals of 15.31 and 12.97 ms. Across three rounds, all workflow steps passed and no previews visibly refreshed. The worst reported visit frame was 3,032.9 ms. [Timing run](https://github.com/BuilderIO/agent-native/actions/runs/46425143550) · [Trace artifact](https://github.com/BuilderIO/agent-native/actions/runs/46425143550/artifacts/15381362940)
