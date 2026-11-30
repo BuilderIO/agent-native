@@ -93,8 +93,6 @@ export function runLayerRename(
   if (!canEditDesign) return;
   const renamedFile = screenFiles.find((file) => file.id === layerId);
   if (renamedFile) {
-    // The row shows a display name ("Home"), so committing it unchanged must
-    // not rename the file after it.
     if (name.trim() === prettyScreenName(renamedFile.filename)) return;
     const nextFilename = renameFilenamePreservingExtension(
       renamedFile.filename,

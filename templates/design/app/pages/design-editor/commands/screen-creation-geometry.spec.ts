@@ -12,8 +12,6 @@ function ref<T>(current: T): RefObject<T> {
   return { current } as RefObject<T>;
 }
 
-// A real subscribed observer, as useMutation holds: its per-call callbacks run
-// only for the latest call.
 function deferredCreateFileMutation() {
   const pending: ((result: { id: string }) => void)[] = [];
   const observer = new MutationObserver(new QueryClient(), {

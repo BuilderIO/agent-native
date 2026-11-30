@@ -2081,9 +2081,6 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
   // surface's left edge moves while its width changes. Without compensating
   // pan.x by that left-edge delta, every board item appears to slide with the
   // chrome. Keep world content fixed in viewport/monitor coordinates.
-  //
-  // A window resize is the opposite case: monitor-fixed content slides off a
-  // narrower canvas, so keep the centre of the view centred instead.
   useLayoutEffect(() => {
     const surface = surfaceRef.current;
     if (!surface) return;
@@ -2105,15 +2102,13 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       const entry = entries[0];
       if (!entry) return;
       const box = entry.contentBoxSize?.[0];
-      // oxlint-disable-next-line typescript/no-unnecessary-condition -- older engines omit contentBoxSize
-      const size = box
-        ? { width: box.inlineSize, height: box.blockSize }
-        : {
-            width: entry.contentRect.width,
-            height: entry.contentRect.height,
-          };
-      updateSize(size.width, size.height);
-      // A hidden surface measures empty; compare against the last real size.
+      if (box) {
+        updateSize(box.inlineSize, box.blockSize);
+      } else {
+        const contentRect = entry.contentRect;
+        updateSize(contentRect.width, contentRect.height);
+      }
+      const size = surfaceSizeRef.current;
       if (size.width <= 0 || size.height <= 0) return;
       const nextWindow = {
         width: window.innerWidth,
@@ -2131,8 +2126,6 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       lastSize = size;
       lastWindow = nextWindow;
       if (nextPan === pan) return;
-      // An untouched auto-fit camera must still read as untouched afterwards,
-      // or the next added screen is not brought into view.
       const autoFit = lineupRecenterCameraRef.current;
       if (windowResized && autoFit.x === pan.x && autoFit.y === pan.y) {
         lineupRecenterCameraRef.current = { ...autoFit, ...nextPan };

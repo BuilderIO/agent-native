@@ -91,8 +91,6 @@ export function runAddScreen({
       }
     : defaultGeometry;
   const framesAtRequest = getCanvasFrameGeometry(designDataJsonRef.current);
-  // mutate() runs its callbacks only for the latest call; the promise settles
-  // for every call.
   void createFileMutation
     .mutateAsync({
       designId: id,
@@ -100,11 +98,10 @@ export function runAddScreen({
       content,
       fileType: "html",
       ifNameTaken: "next-free",
-      // oxlint-disable-next-line typescript/no-explicit-any -- ifNameTaken input is untyped on this hook
-    } as any)
+    } as Parameters<typeof createFileMutation.mutateAsync>[0])
     .then(
-      // oxlint-disable-next-line typescript/no-explicit-any -- create-file result is untyped on this hook
-      (result: any) => {
+      (response: unknown) => {
+        const result = response as Record<string, unknown> | null | undefined;
         const nextId = typeof result?.id === "string" ? result.id : null;
         const savedFilename = savedFilenameFromResult(result, filename);
         if (nextId) {
@@ -116,7 +113,6 @@ export function runAddScreen({
             result,
           });
           const frames = getCanvasFrameGeometry(designDataJsonRef.current);
-          // Screens saved while this one was pending took the same spot.
           const x = Object.entries(frames)
             .filter(([frameId]) => !(frameId in framesAtRequest))
             .reduce(

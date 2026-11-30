@@ -68,8 +68,6 @@ export function runCreateScreenFrame(
     width: Math.max(64, Math.round(geometry.width)),
     height: Math.max(64, Math.round(geometry.height)),
   };
-  // mutate() runs its callbacks only for the latest call; the promise settles
-  // for every call.
   void createFileMutation
     .mutateAsync({
       designId: id,
@@ -77,11 +75,10 @@ export function runCreateScreenFrame(
       content,
       fileType: "html",
       ifNameTaken: "next-free",
-      // oxlint-disable-next-line typescript/no-explicit-any -- ifNameTaken input is untyped on this hook
-    } as any)
+    } as Parameters<typeof createFileMutation.mutateAsync>[0])
     .then(
-      // oxlint-disable-next-line typescript/no-explicit-any -- create-file result is untyped on this hook
-      (result: any) => {
+      (response: unknown) => {
+        const result = response as Record<string, unknown> | null | undefined;
         const nextId = typeof result?.id === "string" ? result.id : null;
         const savedFilename = savedFilenameFromResult(result, filename);
         if (nextId) {
