@@ -193,7 +193,12 @@ function NumberField({
 }) {
   const [draft, setDraft] = useState(String(value));
   useEffect(() => setDraft(String(value)), [value]);
+  const discardOnBlurRef = useRef(false);
   const commit = () => {
+    if (discardOnBlurRef.current) {
+      discardOnBlurRef.current = false;
+      return;
+    }
     const parsed = Number.parseFloat(draft.replace(/%$/, ""));
     if (!Number.isFinite(parsed)) {
       setDraft(String(value));
@@ -211,6 +216,7 @@ function NumberField({
       onKeyDown={(event) => {
         if (event.key === "Enter") event.currentTarget.blur();
         if (event.key === "Escape") {
+          discardOnBlurRef.current = true;
           setDraft(String(value));
           event.currentTarget.blur();
         }
