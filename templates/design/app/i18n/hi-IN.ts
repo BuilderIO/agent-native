@@ -1312,6 +1312,10 @@ export default {
       docs: "डॉक्स",
       joinDiscord: "Discord से जुड़ें",
     },
+    versionHistory: {
+      loadListError: "संस्करण इतिहास लोड नहीं हो सका",
+      loadVersionError: "यह संस्करण लोड नहीं हो सका",
+    },
     fileMenu: {
       pendingEditsBlocked: "डुप्लिकेट करने से पहले लंबित विज़ुअल संपादन लागू करें या छोड़ दें।",
       allDesigns: "सभी डिज़ाइन",

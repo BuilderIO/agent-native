@@ -1347,6 +1347,10 @@ export default {
       docs: "Dokumentation",
       joinDiscord: "Discord beitreten",
     },
+    versionHistory: {
+      loadListError: "Versionsverlauf konnte nicht geladen werden",
+      loadVersionError: "Diese Version konnte nicht geladen werden",
+    },
     fileMenu: {
       pendingEditsBlocked:
         "Wende deine ausstehenden visuellen Änderungen an oder verwirf sie, bevor du dupliziert.",

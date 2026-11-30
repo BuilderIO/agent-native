@@ -1302,6 +1302,10 @@ export default {
       docs: "المستندات",
       joinDiscord: "انضم إلى Discord",
     },
+    versionHistory: {
+      loadListError: "تعذّر تحميل سجل الإصدارات",
+      loadVersionError: "تعذّر تحميل هذا الإصدار",
+    },
     fileMenu: {
       pendingEditsBlocked:
         "طبّق تعديلاتك المرئية المعلّقة أو تجاهلها قبل التكرار.",

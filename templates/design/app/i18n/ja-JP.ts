@@ -1335,6 +1335,10 @@ export default {
       docs: "ドキュメント",
       joinDiscord: "Discord に参加",
     },
+    versionHistory: {
+      loadListError: "バージョン履歴を読み込めませんでした",
+      loadVersionError: "このバージョンを読み込めませんでした",
+    },
     fileMenu: {
       pendingEditsBlocked:
         "複製する前に、保留中のビジュアル編集を適用または破棄してください。",
