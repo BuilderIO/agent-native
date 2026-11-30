@@ -42,8 +42,6 @@ export class InvalidDesignSnapshotDataError extends Error {
   }
 }
 
-// A snapshot built from unreadable data would silently drop applied tweaks
-// and ship code that does not match the tuned design, so this must throw.
 function parseDesignData(
   designId: string,
   data?: string | null,

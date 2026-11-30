@@ -1,4 +1,9 @@
-import { defineAction, embedApp, isOutsideAgentCall } from "@agent-native/core";
+import {
+  defineAction,
+  embedApp,
+  fail,
+  isOutsideAgentCall,
+} from "@agent-native/core";
 import {
   signShortLivedToken,
   buildDeepLink,
@@ -96,11 +101,10 @@ export default defineAction({
       ttlSeconds: HANDOFF_TTL_SECONDS,
     });
     const handoffFormat = normalizeHandoffFormat(format);
-    // A supplied origin that does not parse would otherwise yield a relative
-    // URL, and the caller would hand out a broken bearer-token link.
     if (origin !== undefined && normalizeHandoffOrigin(origin) === null) {
-      throw new Error(
+      fail(
         `Invalid origin "${origin}": expected an absolute http(s) origin such as https://design.example.com.`,
+        { errorCode: "invalid_handoff_origin", statusCode: 422 },
       );
     }
     const resolvedOrigin =

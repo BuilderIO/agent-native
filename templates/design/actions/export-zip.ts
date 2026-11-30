@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, fail } from "@agent-native/core/action";
 import { resolveAccess } from "@agent-native/core/sharing";
 import { z } from "zod";
 
@@ -69,8 +69,6 @@ export default defineAction({
 
     zip.file(`${METADATA_ARCHIVE_DIR}/README.md`, readme);
 
-    // JSZip silently replaces an existing entry, so two design files that
-    // normalize to one path would ship only the last one.
     const archivePaths = new Map<string, string>();
     for (const [index, file] of exportFiles.entries()) {
       const filename = safeArchivePath(
@@ -79,8 +77,9 @@ export default defineAction({
       );
       const previous = archivePaths.get(filename);
       if (previous !== undefined) {
-        throw new Error(
+        fail(
           `Cannot export design: "${previous}" and "${file.filename}" both map to the same archive path "${filename}".`,
+          { errorCode: "export_archive_path_collision", statusCode: 422 },
         );
       }
       archivePaths.set(filename, file.filename);
