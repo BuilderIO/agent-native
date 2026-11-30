@@ -268,4 +268,45 @@ describe("the Share form panel", () => {
       document.querySelector('[role="switch"]')?.getAttribute("aria-checked"),
     ).toBe("true");
   });
+  it("stores and shows the last audience picked, however fast the picks come", async () => {
+    mocks.settings.current = settings({ audience: "signed_in" });
+    const answers: Array<{
+      resolve: (value: unknown) => void;
+      reject: (error: unknown) => void;
+    }> = [];
+    mocks.callAction.mockImplementation(
+      () => new Promise((resolve, reject) => answers.push({ resolve, reject })),
+    );
+    await show();
+
+    await chooseAudience("formShare.audienceAnonymous");
+    await chooseAudience("formShare.audienceOrganization");
+    await chooseAudience("formShare.audienceAnonymous");
+    await chooseAudience("formShare.audienceOrganization");
+    expect(mocks.callAction).toHaveBeenCalledTimes(1);
+    const shown = () =>
+      document.querySelector('button[aria-label="formShare.whoAnswers"]')
+        ?.textContent;
+    expect(shown()).toBe("formShare.audienceOrganization");
+
+    await act(async () =>
+      answers[0]?.reject(new Error("The first one didn't land")),
+    );
+    await settle();
+    expect(shown()).toBe("formShare.audienceOrganization");
+    expect(mocks.callAction.mock.calls).toEqual([
+      [
+        "configure-content-form",
+        { ...FORM, audience: "anonymous", oneAnswerPerPerson: false },
+      ],
+      ["configure-content-form", { ...FORM, audience: "organization" }],
+    ]);
+
+    await act(async () =>
+      answers[1]?.resolve(settings({ audience: "organization" })),
+    );
+    await settle();
+    expect(shown()).toBe("formShare.audienceOrganization");
+    expect(mocks.callAction).toHaveBeenCalledTimes(2);
+  });
 });
