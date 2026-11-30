@@ -475,6 +475,14 @@ export function useEditorSelectionAndStyles({
       } = {},
     ) => {
       const run = () => {
+        const focused = document.activeElement;
+        if (
+          focused instanceof HTMLInputElement &&
+          isUserOriginatedSelectionIntent(intent) &&
+          focused.closest('[data-design-chrome-region="right-panel"]')
+        ) {
+          focused.blur();
+        }
         if (
           isUserOriginatedSelectionIntent(intent) &&
           !(intent?.additive || intent?.shiftKey || shiftKeyHeldRef.current)

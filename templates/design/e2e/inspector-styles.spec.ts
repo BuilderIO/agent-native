@@ -208,6 +208,23 @@ test("selection hide and Appearance visibility stay in sync with opacity", async
   expectOnlyChanged(before, after, ["heading"]);
 });
 
+test("a typed Opacity draft commits when another layer is clicked on the canvas", async ({
+  app,
+}) => {
+  const id = await openInspector(app);
+  const before = await app.savedNodes(id);
+  await select(app, "card");
+  const appearance = inspectorSection(app.page, "Appearance");
+  await appearance.locator('input[aria-label="Opacity" i]').fill("61");
+
+  await select(app, "heading");
+  await expect.poll(() => liveStyle(app, "card", "opacity")).toBe("0.61");
+  await app.settled();
+  const after = await app.savedNodes(id);
+  expect(styleOf(after.get("card")).opacity).toBe("0.61");
+  expectOnlyChanged(before, after, ["card"]);
+});
+
 test("removing place-items restores a flex auto-layout container's alignment", async ({
   app,
 }) => {
