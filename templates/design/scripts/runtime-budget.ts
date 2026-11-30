@@ -127,6 +127,38 @@ const context = await browser.newContext({
   deviceScaleFactor: 2,
 });
 const page = await context.newPage();
+
+const sourceActionPath = "/_agent-native/actions/get-design";
+function sourceRequestId(method: string, url: string): string | null {
+  if (method !== "GET") return null;
+  const targetUrl = new URL(url);
+  return targetUrl.origin === new URL(baseUrl!).origin &&
+    targetUrl.pathname === sourceActionPath &&
+    targetUrl.searchParams.get("id") === designId
+    ? targetUrl.searchParams.get("fileId")
+    : null;
+}
+
+const requestsByFile = new Map<string, number>();
+const sourceResponses = new Map<number, number>();
+let sourceRequestsFailed = 0;
+let sourceRequestsFinished = 0;
+page.on("request", (request) => {
+  const id = sourceRequestId(request.method(), request.url());
+  if (id) requestsByFile.set(id, (requestsByFile.get(id) ?? 0) + 1);
+});
+page.on("response", (response) => {
+  if (!sourceRequestId(response.request().method(), response.url())) return;
+  const status = response.status();
+  sourceResponses.set(status, (sourceResponses.get(status) ?? 0) + 1);
+});
+page.on("requestfailed", (request) => {
+  if (sourceRequestId(request.method(), request.url())) sourceRequestsFailed++;
+});
+page.on("requestfinished", (request) => {
+  if (sourceRequestId(request.method(), request.url()))
+    sourceRequestsFinished++;
+});
 await page.addInitScript("globalThis.__name = (fn) => fn;");
 await page.addInitScript(() => {
   const w = window as unknown as Record<string, unknown> & {
@@ -1346,6 +1378,24 @@ if (values.out && completedRounds === roundsToMeasure && !failedSteps.length) {
       memos,
       ms: (await now()) - revisitStart,
       worstFrameMs: await worstFrameSince(revisitStart),
+    }),
+  );
+}
+if (values.out) {
+  const counts = [...requestsByFile.values()];
+  const started = counts.reduce((sum, count) => sum + count, 0);
+  if (started === 0) throw new Error("No file-scoped source requests observed");
+  writeFileSync(
+    values.out + ".source-http.json",
+    JSON.stringify({
+      started,
+      affectedFiles: counts.length,
+      repeated: started - counts.length,
+      maxPerFile: Math.max(...counts),
+      responseCounts: Object.fromEntries(sourceResponses),
+      finished: sourceRequestsFinished,
+      transportFailures: sourceRequestsFailed,
+      stillPending: started - sourceRequestsFinished - sourceRequestsFailed,
     }),
   );
 }

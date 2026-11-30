@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   e2e:
-    name: Design admit previews through deferred source reads
+    name: Design measure browser source requests
     runs-on: ubuntu-latest
     permissions:
       contents: read
