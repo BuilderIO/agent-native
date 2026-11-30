@@ -2260,6 +2260,25 @@ const sharedStyleTokens = new Map<string, StyleToken>();
 const sharedInlineStyleTokenLists = new Map<string, StyleToken[]>();
 const sharedCapabilityLists = new Map<string, EditCapability[]>();
 
+export function probeStyleCaches(release?: "declarations" | "node-parts") {
+  if (release === "declarations") {
+    styleReadCache.clear();
+    styleReadCacheChars = 0;
+  }
+  if (release === "node-parts") {
+    sharedStyleTokens.clear();
+    sharedInlineStyleTokenLists.clear();
+    sharedCapabilityLists.clear();
+  }
+  return {
+    declarationEntries: styleReadCache.size,
+    declarationKeyCodeUnits: styleReadCacheChars,
+    styleTokenEntries: sharedStyleTokens.size,
+    inlineTokenListEntries: sharedInlineStyleTokenLists.size,
+    capabilityListEntries: sharedCapabilityLists.size,
+  };
+}
+
 function sharedNodePart<T>(
   shared: Map<string, T>,
   key: string,

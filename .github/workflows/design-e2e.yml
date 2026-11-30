@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   e2e:
-    name: 8M versus 4M HTML memo budget - ${{ matrix.profile }}
+    name: Design style cache retention
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -23,7 +23,7 @@ jobs:
       fail-fast: false
       matrix:
         shard: [runtime-budget]
-        profile: [control, candidate]
+        profile: [control]
     services:
       postgres:
         image: ghcr.io/builderio/agent-native-ci-postgres-fallback:17-alpine
@@ -132,12 +132,9 @@ jobs:
           E2E_RUN_ID: design-ai-sidebar-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.shard }}
         run: pnpm exec playwright test e2e/ai-sidebar-reporter-path.spec.ts
 
-      - name: Set the non-preview memo ceiling for this comparison
-        env:
-          PROFILE: ${{ matrix.profile }}
+      - name: Set the 8 million non-preview memo ceiling
         run: |
           max=8_000_000
-          if [[ "$PROFILE" == candidate ]]; then max=4_000_000; fi
           path=templates/design/shared/memoize-by-content.ts
           sed -i "s|maxCachedChars = MAX_CACHED_CONTENT_CHARS|maxCachedChars = $max|" "$path"
           grep -F "maxCachedChars = $max" "$path"

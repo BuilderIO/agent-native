@@ -1116,6 +1116,33 @@ for (const [name, worst] of Object.entries(worstFrameByStep)) {
   metrics[`${name}WorstFrameMs`] = worst;
 }
 if (values.out && completedRounds === roundsToMeasure && !failedSteps.length) {
+  const artifact = values.out;
+  type Release = "declarations" | "node-parts";
+  async function styleCheckpoint(label: string, release?: Release) {
+    const counts = await page.evaluate(
+      (group) =>
+        (
+          window as Window & {
+            __qaStyleCaches: (release?: Release) => unknown;
+          }
+        ).__qaStyleCaches(group),
+      release,
+    );
+    return { label, counts, heap: await readRendererMemory() };
+  }
+  const styleCacheCheckpoints = [await styleCheckpoint("idle 1")];
+  await page.waitForTimeout(2000);
+  styleCacheCheckpoints.push(await styleCheckpoint("idle 2"));
+  styleCacheCheckpoints.push(
+    await styleCheckpoint("release declarations", "declarations"),
+  );
+  styleCacheCheckpoints.push(
+    await styleCheckpoint("release node parts", "node-parts"),
+  );
+  writeFileSync(
+    artifact + ".style-caches.json",
+    JSON.stringify(styleCacheCheckpoints),
+  );
   const revisitStart = await now();
   const success = await step("revisit", () =>
     visitScreenLayers(["Settings 4", "Catalog 2", "Article 3"]),
