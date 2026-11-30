@@ -24,8 +24,15 @@ jobs:
           restore-dist-cache: "true"
       - name: Build Design with hidden source maps
         working-directory: templates/design
-        run: pnpm build
-      - name: Resolve recorded byte positions
+        run: |
+          pnpm codegen:bridge
+          pnpm exec agent-native build
+          private_maps="$RUNNER_TEMP/design-private-source-maps"
+          mkdir -p "$private_maps"
+          find build/client/assets -maxdepth 1 -type f -name '*.js.map' -exec mv -t "$private_maps" -- {} +
+          find .output/public -type f -name '*.map' -delete
+          pnpm exec tsx scripts/check-client-server-boundary.ts
+      - name: Resolve recorded script positions
         working-directory: templates/design
         run: |
           mkdir -p "$RUNNER_TEMP/frame-attribution"
@@ -37,11 +44,12 @@ jobs:
           const mapped = points.map(({ asset, position }) => {
             const file = [".output/public/assets", "build/client/assets", "dist/client/assets"]
               .map((directory) => join(directory, asset))
-              .find((path) => existsSync(path) && existsSync(path + ".map"));
-            if (!file) return { asset, position, issue: "matching source map unavailable" };
+              .find((path) => existsSync(path));
+            const mapFile = join(process.env.RUNNER_TEMP, "design-private-source-maps", asset + ".map");
+            if (!file || !existsSync(mapFile)) return { asset, position, issue: "matching source map unavailable" };
             const script = readFileSync(file, "utf8");
             const before = script.slice(0, position).split("\n");
-            const entry = new SourceMap(JSON.parse(readFileSync(file + ".map", "utf8")))
+            const entry = new SourceMap(JSON.parse(readFileSync(mapFile, "utf8")))
               .findEntry(before.length - 1, before.at(-1).length);
             return "originalSource" in entry
               ? { asset, position, source: entry.originalSource, line: entry.originalLine + 1 }
