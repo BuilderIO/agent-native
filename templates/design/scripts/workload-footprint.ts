@@ -344,7 +344,7 @@ async function measure(stage: string) {
     ctx.pages().map((p) =>
       p.evaluate(() => ({
         state: document.visibilityState,
-        discarded: document.wasDiscarded === true,
+        discarded: "wasDiscarded" in document && document.wasDiscarded === true,
       })),
     ),
   );

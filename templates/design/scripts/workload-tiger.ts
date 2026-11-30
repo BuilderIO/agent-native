@@ -93,7 +93,7 @@ export async function nativeTiger(reference: string, executablePath?: string) {
         let part = node.cloneNode(true) as Element;
         part.removeAttribute("id");
         for (
-          let ancestor = node.parentElement;
+          let ancestor: Element | null = node.parentElement;
           ancestor && ancestor !== root;
           ancestor = ancestor.parentElement
         ) {
