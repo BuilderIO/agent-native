@@ -18,6 +18,7 @@ import { firstRow } from "../server/lib/first-row.js";
 import { boundPrivateMediaAgentLinks } from "../server/lib/private-media-agent-links.js";
 import type { ContentDatabaseView } from "../shared/api.js";
 import {
+  CONTENT_FORM_ANSWERING_ANONYMOUSLY,
   CONTENT_FORM_AUDIENCES,
   contentFormLinkPath,
   parseContentFormLink,
@@ -99,6 +100,7 @@ const REFUSAL_STATUS: Record<ContentFormRefusalCode, number> = {
   idempotency_conflict: 409,
   form_changed: 409,
   drafts_unavailable: 403,
+  sender_changed: 409,
 };
 
 const SENT_RECEIPTS_LIMIT = 20;
@@ -513,7 +515,7 @@ export async function resolveLinkedContentForm(
 export async function contentFormSender(
   linked: LinkedContentForm,
   ctx?: ActionRunContext,
-): Promise<{ sender: ContentFormSender; refusal: ContentFormRefusal | null }> {
+): Promise<ContentFormAnswering> {
   if (linked.audience === "anonymous") {
     return { sender: { kind: "anonymous" }, refusal: null };
   }
@@ -544,6 +546,53 @@ export async function contentFormSender(
     };
   }
   return { sender, refusal: null };
+}
+
+export interface ContentFormAnswering {
+  sender: ContentFormSender;
+  refusal: ContentFormRefusal | null;
+}
+
+function answersAs(answeringAs: string, sender: ContentFormSender) {
+  const named = answeringAs.trim().toLowerCase();
+  return sender.kind === "anonymous"
+    ? named === CONTENT_FORM_ANSWERING_ANONYMOUSLY
+    : named === sender.email.trim().toLowerCase();
+}
+
+function senderChanged(
+  answeringAs: string,
+  sender: ContentFormSender,
+): ContentFormRefusal {
+  const nextStep =
+    "Read the form again to see who you'd answer as, and check with your person before you send.";
+  return {
+    code: "sender_changed",
+    message:
+      answeringAs.trim().toLowerCase() === CONTENT_FORM_ANSWERING_ANONYMOUSLY
+        ? `This form now records who you are, so nothing was read or saved. ${nextStep}`
+        : `You're now answering as someone else, so nothing was read or saved. ${nextStep}`,
+  };
+}
+
+export function assertContentFormAnswering(
+  answering: ContentFormAnswering,
+  answeringAs: string | undefined,
+  compare: "recorded" | "shown" = "recorded",
+): ContentFormSender {
+  const { sender, refusal } = answering;
+  if (refusal?.code === "sign_in_required") refuseContentForm(refusal);
+  if (
+    answeringAs !== undefined &&
+    !(compare === "shown" && sender.kind === "anonymous") &&
+    !answersAs(answeringAs, sender)
+  ) {
+    refuseContentForm(senderChanged(answeringAs, sender), {
+      answeringAs: sender.kind,
+    });
+  }
+  if (refusal) refuseContentForm(refusal);
+  return sender;
 }
 
 async function linkFormQuestions(linked: LinkedContentForm): Promise<{
@@ -616,12 +665,15 @@ async function readClosedContentForm(
 }
 
 export async function readContentFormByLink(
-  link: string,
+  input: { link: string; answeringAs?: string | undefined },
   ctx?: ActionRunContext,
 ): Promise<ContentFormRead> {
-  const linked = await resolveLinkedContentForm(link);
-  const { sender, refusal } = await contentFormSender(linked, ctx);
-  if (refusal) refuseContentForm(refusal);
+  const linked = await resolveLinkedContentForm(input.link);
+  const sender = assertContentFormAnswering(
+    await contentFormSender(linked, ctx),
+    input.answeringAs,
+    "shown",
+  );
   if (linked.settings.acceptingAnswers !== 1) {
     return readClosedContentForm(linked, sender);
   }
@@ -877,12 +929,15 @@ export async function submitContentFormByLink(
     link: string;
     idempotencyKey: string;
     answers: ContentFormAnswerEntry[];
+    answeringAs?: string | undefined;
   },
   ctx?: ActionRunContext,
 ): Promise<ContentFormSubmitResult> {
   const linked = await resolveLinkedContentForm(input.link);
-  const { sender, refusal } = await contentFormSender(linked, ctx);
-  if (refusal) refuseContentForm(refusal);
+  const sender = assertContentFormAnswering(
+    await contentFormSender(linked, ctx),
+    input.answeringAs,
+  );
   const entries = input.answers.map(
     ({ question, value }) => [question, value] as const,
   );

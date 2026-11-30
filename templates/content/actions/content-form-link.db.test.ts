@@ -62,6 +62,7 @@ let playFormClip: typeof import("./get-content-form-clip-playback.js").default;
 let submitForm: typeof import("./submit-content-form.js").default;
 let saveDraft: typeof import("./save-content-form-draft.js").default;
 let getDraft: typeof import("./get-content-form-draft.js").default;
+let clearDraft: typeof import("./clear-content-form-draft.js").default;
 let agentLinks: typeof import("../server/lib/private-media-agent-links.js");
 let flood: typeof import("./_content-form-flood.js");
 let spaceId: string;
@@ -98,6 +99,7 @@ beforeAll(async () => {
   submitForm = (await import("./submit-content-form.js")).default;
   saveDraft = (await import("./save-content-form-draft.js")).default;
   getDraft = (await import("./get-content-form-draft.js")).default;
+  clearDraft = (await import("./clear-content-form-draft.js")).default;
   agentLinks = await import("../server/lib/private-media-agent-links.js");
   flood = await import("./_content-form-flood.js");
   const plugin = (await import("../server/plugins/db.js")).default;
@@ -624,6 +626,181 @@ describe("A closed form's link", () => {
       as(MEMBER, () => getDraft.run({ link })),
     ).resolves.toMatchObject({
       answers: [{ question: "name", value: "Sam again" }],
+    });
+  });
+});
+
+describe("Who a form's link page says is answering", () => {
+  const RILEY = "riley@elsewhere.example";
+
+  function answers(ids: Study, name: string) {
+    return [
+      { question: "name", value: name },
+      { question: ids.bedtimeId, value: "2026-11-29" },
+    ];
+  }
+
+  function submissionsOf(ids: Study) {
+    return getDb()
+      .select()
+      .from(schema.contentFormSubmissions)
+      .where(eq(schema.contentFormSubmissions.databaseId, ids.databaseId));
+  }
+
+  it("records nothing when the form starts recording who's answering after the page said anonymous", async () => {
+    const ids = await seedStudy();
+    const link = await share(ids, "anonymous");
+    const shown = await as(MEMBER, () =>
+      getForm.run({ link, answeringAs: MEMBER }, caller()),
+    );
+    expect(shown.answering.as).toBe("anonymous");
+
+    await share(ids, "signed_in");
+    await expect(
+      as(MEMBER, () =>
+        submitForm.run(
+          {
+            link,
+            idempotencyKey: "anonymous-then-signed-in-1",
+            answers: answers(ids, "Sam"),
+            answeringAs: "anonymous",
+          },
+          caller(),
+        ),
+      ),
+    ).rejects.toMatchObject({
+      errorCode: "sender_changed",
+      statusCode: 409,
+      message: expect.stringContaining("now records who you are"),
+      details: { answeringAs: "signed_in" },
+    });
+    await expect(submissionsOf(ids)).resolves.toEqual([]);
+    await expect(
+      as(MEMBER, () =>
+        getForm.run({ link, answeringAs: "anonymous" }, caller()),
+      ),
+    ).rejects.toMatchObject({ errorCode: "sender_changed" });
+
+    const reread = await as(MEMBER, () =>
+      getForm.run({ link, answeringAs: MEMBER.toUpperCase() }, caller()),
+    );
+    expect(reread.answering.as).toBe("signed_in");
+    await expect(
+      as(MEMBER, () =>
+        submitForm.run(
+          {
+            link,
+            idempotencyKey: "anonymous-then-signed-in-1",
+            answers: answers(ids, "Sam"),
+            answeringAs: MEMBER,
+          },
+          caller(),
+        ),
+      ),
+    ).resolves.toMatchObject({
+      outcome: "submitted",
+      receipt: { sender: { kind: "signed_in", email: MEMBER } },
+    });
+
+    await share(ids, "anonymous");
+    await expect(
+      as(MEMBER, () =>
+        submitForm.run(
+          {
+            link,
+            idempotencyKey: "signed-in-then-anonymous",
+            answers: answers(ids, "Sam"),
+            answeringAs: MEMBER,
+          },
+          caller(),
+        ),
+      ),
+    ).rejects.toMatchObject({
+      errorCode: "sender_changed",
+      details: { answeringAs: "anonymous" },
+    });
+    await expect(submissionsOf(ids)).resolves.toHaveLength(1);
+  });
+
+  it("reads and writes nothing of another account signed in under the page", async () => {
+    const ids = await seedStudy();
+    const link = await share(ids, "signed_in");
+    await as(RILEY, () =>
+      submitForm.run(
+        {
+          link,
+          idempotencyKey: "riley-own-answer-0001",
+          answers: answers(ids, "Riley"),
+        },
+        caller(),
+      ),
+    );
+    const rileysDraft = [{ question: "name", value: "Riley's draft" }];
+    const samsDraft = [{ question: "name", value: "Sam's draft" }];
+    await as(RILEY, () => saveDraft.run({ link, answers: rileysDraft }));
+    await as(MEMBER, () =>
+      saveDraft.run({ link, answers: samsDraft, answeringAs: MEMBER }),
+    );
+
+    for (const call of [
+      () => getForm.run({ link, answeringAs: MEMBER }, caller()),
+      () => getDraft.run({ link, answeringAs: MEMBER }),
+      () =>
+        saveDraft.run({
+          link,
+          answers: [{ question: "name", value: "Sam, typing on" }],
+          answeringAs: MEMBER,
+        }),
+      () => clearDraft.run({ link, answeringAs: MEMBER }),
+      () =>
+        submitForm.run(
+          {
+            link,
+            idempotencyKey: "sams-page-rileys-cookie",
+            answers: answers(ids, "Sam"),
+            answeringAs: MEMBER,
+          },
+          caller(),
+        ),
+    ]) {
+      await expect(as(RILEY, call)).rejects.toMatchObject({
+        errorCode: "sender_changed",
+        message: expect.stringContaining("answering as someone else"),
+      });
+    }
+
+    await expect(
+      as(RILEY, () => getDraft.run({ link, answeringAs: RILEY })),
+    ).resolves.toMatchObject({ answers: rileysDraft });
+    await expect(
+      as(MEMBER, () => getDraft.run({ link, answeringAs: MEMBER })),
+    ).resolves.toMatchObject({ answers: samsDraft });
+    expect(
+      (await submissionsOf(ids)).map((submission) => submission.senderEmail),
+    ).toEqual([RILEY]);
+    await expect(
+      as(null, () => saveDraft.run({ link, answers: [], answeringAs: MEMBER })),
+    ).rejects.toMatchObject({ errorCode: "sign_in_required" });
+    await expect(
+      as(RILEY, () => getForm.run({ link }, caller())),
+    ).resolves.toMatchObject({
+      sent: [
+        expect.objectContaining({
+          sender: { kind: "signed_in", email: RILEY },
+        }),
+      ],
+    });
+  });
+
+  it("lets a signed-in person read an anonymous form, which shows nobody's answers", async () => {
+    const ids = await seedStudy();
+    const link = await share(ids, "anonymous");
+
+    await expect(
+      as(RILEY, () => getForm.run({ link, answeringAs: MEMBER }, caller())),
+    ).resolves.toMatchObject({
+      answering: { as: "anonymous", canSubmit: true },
+      sent: [],
     });
   });
 });

@@ -201,7 +201,11 @@ private images on the form's own page come with links. To answer a form for
 your person, use `get-content-form` and `submit-content-form`; the link page
 uses the same pair. While the form isn't accepting answers,
 `get-content-form` returns only its title, the `form_closed` refusal and what
-your person already sent. Never send someone a collection page or row link in
+your person already sent. Once you've told your person who they're answering
+as, pass it as `answeringAs` (`anonymous`, or their signed-in email) to
+`submit-content-form`; if the form would now record someone else it refuses
+with `sender_changed` and saves nothing, so read the form again and check with
+them before sending. Never send someone a collection page or row link in
 place of the form's link: answering doesn't mean reading.
 
 ### Slack Follow-ups And Corrections

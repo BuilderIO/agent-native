@@ -3,6 +3,7 @@ import { z } from "zod";
 
 import {
   contentFormAnswersSchema,
+  contentFormAnsweringAsSchema,
   contentFormDraftSchema,
   contentFormLinkSchema,
 } from "../shared/content-forms.js";
@@ -14,6 +15,7 @@ export default defineAction({
   schema: z.object({
     link: contentFormLinkSchema,
     answers: contentFormAnswersSchema,
+    answeringAs: contentFormAnsweringAsSchema,
   }),
   outputSchema: contentFormDraftSchema,
   http: { method: "POST" },

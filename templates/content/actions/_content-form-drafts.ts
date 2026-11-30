@@ -13,6 +13,7 @@ import type { ContentFormIdentity } from "./_content-form-questions.js";
 import { deleteContentFormDraftRow } from "./_content-form-receipts.js";
 import {
   assertContentFormAcceptingAnswers,
+  assertContentFormAnswering,
   contentFormSender,
   refuseContentForm,
   resolveLinkedContentForm,
@@ -29,8 +30,17 @@ function draftsWhere(form: ContentFormIdentity, senderEmail: string) {
   );
 }
 
-async function draftOwner(link: string, ctx?: ActionRunContext) {
-  const linked = await resolveLinkedContentForm(link);
+interface DraftInput {
+  link: string;
+  answeringAs?: string | undefined;
+}
+
+async function draftOwner(input: DraftInput, ctx?: ActionRunContext) {
+  const linked = await resolveLinkedContentForm(input.link);
+  const sender = assertContentFormAnswering(
+    await contentFormSender(linked, ctx),
+    input.answeringAs,
+  );
   if (linked.audience === "anonymous") {
     refuseContentForm({
       code: "drafts_unavailable",
@@ -38,8 +48,6 @@ async function draftOwner(link: string, ctx?: ActionRunContext) {
         "Answers to an anonymous form are kept only in your browser until you send them.",
     });
   }
-  const { sender, refusal } = await contentFormSender(linked, ctx);
-  if (refusal) refuseContentForm(refusal);
   if (sender.kind === "anonymous") {
     refuseContentForm({
       code: "sign_in_required",
@@ -85,10 +93,10 @@ export async function deleteExpiredContentFormDrafts(
 }
 
 export async function saveContentFormDraft(
-  input: { link: string; answers: ContentFormAnswerEntry[] },
+  input: DraftInput & { answers: ContentFormAnswerEntry[] },
   ctx?: ActionRunContext,
 ): Promise<ContentFormDraft> {
-  const { linked, form, email } = await draftOwner(input.link, ctx);
+  const { linked, form, email } = await draftOwner(input, ctx);
   assertContentFormAcceptingAnswers(linked);
   const now = new Date().toISOString();
   await deleteExpiredContentFormDrafts(Date.parse(now), form);
@@ -114,10 +122,10 @@ export async function saveContentFormDraft(
 }
 
 export async function getContentFormDraft(
-  input: { link: string },
+  input: DraftInput,
   ctx?: ActionRunContext,
 ): Promise<ContentFormDraft | null> {
-  const { form, email } = await draftOwner(input.link, ctx);
+  const { form, email } = await draftOwner(input, ctx);
   const draft = firstRow(
     await getDb()
       .select()
@@ -140,10 +148,10 @@ export async function getContentFormDraft(
 }
 
 export async function clearContentFormDraft(
-  input: { link: string },
+  input: DraftInput,
   ctx?: ActionRunContext,
 ): Promise<{ cleared: true }> {
-  const { form, email } = await draftOwner(input.link, ctx);
+  const { form, email } = await draftOwner(input, ctx);
   await deleteContentFormDraftRow(getDb(), form, email);
   return { cleared: true };
 }

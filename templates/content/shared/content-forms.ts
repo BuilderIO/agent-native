@@ -66,6 +66,7 @@ export const CONTENT_FORM_REFUSAL_CODES = [
   "idempotency_conflict",
   "form_changed",
   "drafts_unavailable",
+  "sender_changed",
 ] as const;
 export type ContentFormRefusalCode =
   (typeof CONTENT_FORM_REFUSAL_CODES)[number];
@@ -101,6 +102,18 @@ export const contentFormLinkSchema = z
   .max(2_048)
   .describe(
     "The form's link, such as https://<content app>/form/<token>, or the token itself",
+  );
+
+export const CONTENT_FORM_ANSWERING_ANONYMOUSLY = "anonymous";
+
+export const contentFormAnsweringAsSchema = z
+  .string()
+  .trim()
+  .min(1)
+  .max(320)
+  .optional()
+  .describe(
+    'Who your person was shown as answering: "anonymous", or their signed-in email. When given and the form would now record someone else, nothing is read or saved and the call is refused with sender_changed: read the form again and check with your person before you send.',
   );
 
 export const contentFormAnswerEntrySchema = z.object({
