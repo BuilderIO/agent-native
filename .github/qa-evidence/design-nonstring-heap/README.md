@@ -314,3 +314,13 @@ The local parser microbenchmark showed a speedup that did not carry over to the 
 ## Unicode offsets in shader runtime insertion
 
 The native and legacy runtime insertion helpers used a closing-tag offset from a lowercased copy of the document. Unicode text can expand during that conversion. For example, the one-code-unit capital dotted I becomes two code units on lowercasing. The resulting offset went into the closing tag in the original document. Both new regressions reproduced the error. The fix searches the original document case-insensitively and shares the insertion path. It preserves the existing last-body preference, HTML fallback and fragment append behavior. All 41 shader and preview tests passed with regenerated runtime code. [PR #10187](https://github.com/BuilderIO/agent-native/pull/10187)
+
+### Chromium HTML structure
+
+Chromium 156 parsed generated HTML from the original code and each shader fix, with bridge and worker code regenerated for each tested source revision. In the Unicode fixture, the original native and legacy paths left a visible `/BODY>` text node after the generated script. On PR #10187 head `e4a8229dd5`, each output contained exactly one marked script as the last body element, the original text, and no stray closing-tag text.
+
+On PR #10183 head `ac38cc524b`, checking the already generated runtime in a 12,000-level fixture succeeded and returned the input byte for byte. The original verifier threw a stack overflow on that input. Chromium found one runtime marker and the original leaf text, and the fixed removal path preserved the authored markup apart from the insertion newline. These are browser DOM-structure checks. The inert document parser does not execute the shader or verify GPU rendering.
+
+## Scan tag names in the original HTML
+
+The shared markup insertion helper now starts its tag-name match at the current index. This avoids building a suffix string for every tag while scanning for the insertion point. A deterministic local check compared byte-for-byte output for 2,000 head and body insertions, including mixed-case tags, malformed markup, Unicode, comments and raw-text elements. All three existing insertion tests passed. Two isolated samples of 100 body insertions into a dense 972 KB fixture took 0.78–1.02 seconds before and 0.70–1.00 seconds after. These timings cover the insertion helper. [PR #10188](https://github.com/BuilderIO/agent-native/pull/10188)
