@@ -19,6 +19,7 @@ import {
   getBuilderCreditUsage,
   getFusionDeploys,
   isFusionDevServerServing,
+  mergeFusionBranch,
   pushFusionBranch,
   sendFusionBranchMessage,
 } from "./fusion-app.js";
@@ -435,5 +436,50 @@ describe("isFusionDevServerServing", () => {
     await expect(
       isFusionDevServerServing("https://project-1-main.example.test"),
     ).resolves.toBe(false);
+  });
+});
+
+describe("mergeFusionBranch", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    resolveBuilderRequestAuthorizationMock.mockResolvedValue({
+      token: "<OAUTH_TOKEN_EXAMPLE>",
+      authorization: "Bearer <OAUTH_TOKEN_EXAMPLE>",
+      source: "oauth",
+      oauthScope: "user",
+    });
+    vi.stubGlobal("fetch", vi.fn());
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("opens a pull request into main, then merges it with a merge commit", async () => {
+    vi.mocked(fetch)
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ prNumber: 7 }), { status: 200 }),
+      )
+      .mockResolvedValueOnce(new Response("{}", { status: 200 }));
+
+    await expect(
+      mergeFusionBranch({ projectId: "p", branchName: "dev", title: "t" }),
+    ).resolves.toEqual({ prNumber: 7 });
+
+    const [, mergeInit] = vi.mocked(fetch).mock.calls[1];
+    expect(JSON.parse(String(mergeInit?.body))).toEqual({
+      projectId: "p",
+      prNumber: 7,
+      mergeMethod: "merge",
+    });
+  });
+
+  it("does not try to merge when no pull request number comes back", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(new Response("{}", { status: 200 }));
+
+    await expect(
+      mergeFusionBranch({ projectId: "p", branchName: "dev", title: "t" }),
+    ).rejects.toThrow("pull request number");
+    expect(fetch).toHaveBeenCalledTimes(1);
   });
 });

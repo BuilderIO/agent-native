@@ -24,8 +24,9 @@ const TOOL_DISPLAY_NAMES: Record<string, string> = {
     "create-builder-app": "create app",
     "add-builder-screens": "add app screens",
     "sync-builder-app": "sync app",
-    "push-builder-app": "push app",
-    "deploy-builder-app": "deploy app",
+    "merge-draft": "merge draft",
+    "discard-draft": "discard draft",
+    "reject-agent-turn": "undo last turn",
     "get-builder-deploy-status": "check deploy status",
   }),
 };

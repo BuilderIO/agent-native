@@ -42,9 +42,9 @@ branch through `send-builder-message` (or `apply-builder-edits` for queued
 visual edits). Builder's work streams into the chat as a
 delegated agent; wait for it to finish before reporting the change.
 
-Even when the flag is on, the fusion actions require Builder credentials and
-a configured branch project ID. When those aren't set up, actions return a
-`not-configured` CTA instead of throwing — see **Not Configured** below.
+Even when the flag is on, the fusion actions require Builder credentials.
+When those aren't set up, actions return a `not-configured` CTA instead of
+throwing — see **Not Configured** below.
 
 ## When To Use
 
@@ -60,12 +60,11 @@ asks for a full/real app.
 
 1. **Create the design shell** the normal way (`create-design`), or continue
    from an existing design.
-2. **`create-builder-app`** `{designId, prompt, branchName?}` creates the app
-   branch via the Builder cloud agent. Returns
-   `{status: "building", projectId, branchName, editorUrl}` once started, or
-   the not-configured CTA. One branch per design — calling it again on an
-   already-linked design returns the existing linkage instead of creating a
-   second branch.
+2. **`create-builder-app`** `{designId, prompt}` creates the app's own project
+   and its first draft, then hands the prompt to the cloud agent. Returns
+   `{status: "building", projectId, branchName}` once started, or the
+   not-configured CTA. One app per design — calling it again on an
+   already-linked design returns the existing linkage.
 3. **Poll `sync-builder-app`** `{designId, paths?}` while the container boots.
    It attaches to the container and reports `status: building|ready|error`.
    Tell the user the app is building and keep polling — don't block on a
@@ -73,8 +72,8 @@ asks for a full/real app.
    screens (default path `"/"` when `paths` is omitted).
 4. **Screens appear as URL-backed artboards** in the overview canvas, same
    as localhost screens: iframe of `previewUrl` + route, not copied HTML.
-5. **Iterate** using the editing rules below, then push and publish when
-   ready.
+5. **Iterate** using the editing rules below, then `merge-draft` when the
+   user accepts the draft.
 
 ## Editing Rules — the critical distinction
 
@@ -117,21 +116,17 @@ Once `previewUrl` is known (after `sync-builder-app` reports `ready`), use
 additional routes as screens on the overview canvas — the fusion equivalent
 of `add-localhost-screens`.
 
-## Push And Publish Flow
+## Drafts
 
-1. **`push-builder-app`** `{designId}` — pushes the branch's code to its git
-   remote. Do this before or as part of publishing so the code is durably
-   saved, not just running in the container.
-2. **`deploy-builder-app`** `{designId, slug?}` — reserves
-   `<slug>.builder.cloud` (derived from the design title when `slug` is
-   omitted) and triggers a deploy.
-3. **`get-builder-deploy-status`** `{designId}` — poll until the deploy status
-   is `live`, `failed`, or `canceled`. Report the live `deployedUrl` once it
-   resolves; report the failure reason if it doesn't.
+The running app is the draft. `merge-draft` `{designId}` merges it into the
+app's main version and keeps it running. `discard-draft` `{designId}` throws
+the draft away and starts a fresh one from main; poll `sync-builder-app`
+afterwards. `reject-agent-turn` `{designId, turnSummary?}` asks the app agent
+to revert its last turn. Design has no publish or deploy step in this version.
 
 ## Not Configured
 
-When Builder credentials or the branch project ID aren't set up, the fusion
+When Builder credentials aren't set up, the fusion
 actions return a `not-configured` status with a `cta` object instead of
 throwing — mirror the guidance `migrate-inline-design-to-app` already gives:
 surface the CTA's `label`/`description` and point the user at
@@ -152,5 +147,3 @@ Set expectations up front so polling doesn't read as broken:
   making the change. Don't promise the screen updated instantly — remind the
   user the app's agent is working on it and the screen will reflect the
   change once it's done and the dev server picks it up.
-- Deploys also take real time; poll `get-builder-deploy-status` rather than
-  assuming `deploy-builder-app` finished the deploy synchronously.

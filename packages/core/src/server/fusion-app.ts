@@ -500,7 +500,10 @@ export async function sendFusionBranchMessage(
 async function fusionJsonRequest(
   path: string,
   requiredScope: BuilderOAuthPermissionScope,
-  init: { method: "GET" | "POST" | "DELETE"; body?: Record<string, unknown> },
+  init: {
+    method: "GET" | "POST" | "PUT" | "DELETE";
+    body?: Record<string, unknown>;
+  },
   params?: Record<string, string>,
 ): Promise<Record<string, unknown>> {
   const auth = await resolveFusionAuth(requiredScope);
@@ -606,4 +609,143 @@ export async function getFusionDeploys(args: {
     );
   }
   return [];
+}
+
+const AGENT_NATIVE_STARTER_TEMPLATE_ID = "agent-native-starter";
+const FUSION_MAIN_BRANCH = "main";
+
+function requireString(value: unknown, what: string): string {
+  const text = asString(value);
+  if (!text) throw new Error(`Fusion did not return ${what}`);
+  return text;
+}
+
+async function getFusionBranchId(ref: FusionBranchRef): Promise<string> {
+  const result = await fusionJsonRequest(
+    `/projects/${encodeURIComponent(ref.projectId)}/branches/${encodeURIComponent(ref.branchName)}`,
+    "builder:projects:read",
+    { method: "GET" },
+  );
+  const branch = (result.branch ?? result) as Record<string, unknown>;
+  return requireString(branch.id, "the branch id");
+}
+
+/**
+ * A new project from the agent-native starter, without an initial message so
+ * the caller picks the first prompt. The returned branch is the first draft.
+ */
+export async function createFusionProject(args: {
+  name: string;
+}): Promise<FusionBranchRef & { branchId: string }> {
+  const result = await fusionJsonRequest(
+    "/projects/create",
+    "builder:projects:write",
+    {
+      method: "POST",
+      body: {
+        source: {
+          kind: "template",
+          templateId: AGENT_NATIVE_STARTER_TEMPLATE_ID,
+        },
+        name: args.name,
+      },
+    },
+  );
+  const project = (result.project ?? {}) as Record<string, unknown>;
+  const branch = (result.branch ?? {}) as Record<string, unknown>;
+  return {
+    projectId: requireString(project.id, "the project id"),
+    branchName: requireString(branch.name, "the first draft branch"),
+    branchId: requireString(branch.id, "the first draft branch id"),
+  };
+}
+
+/** A new draft branched from the project's `main`. */
+export async function createFusionBranch(args: {
+  projectId: string;
+}): Promise<FusionBranchRef & { branchId: string }> {
+  const auth = await resolveFusionAuth("builder:projects:write");
+  const response = await fetch(
+    fusionUrl("/projects/branch", auth, { skipContainerWait: "true" }),
+    {
+      method: "POST",
+      headers: {
+        Authorization: auth.authorization,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        projectId: args.projectId,
+        checkoutBranch: FUSION_MAIN_BRANCH,
+        actor: "agent-native",
+      }),
+    },
+  );
+  if (!response.ok) {
+    const text = await response.text();
+    throw new Error(
+      text.slice(0, 500) || `branch create failed (${response.status})`,
+    );
+  }
+  let branchName: string | undefined;
+  let failure: string | undefined;
+  await readNdjsonStream(response, (chunk) => {
+    if (chunk.type === "error") {
+      failure = asString(chunk.error) ?? asString(chunk.message) ?? "failed";
+      return true;
+    }
+    branchName = asString(chunk.branchName) ?? branchName;
+    return chunk.type === "branch-created";
+  });
+  if (failure) throw new Error(failure);
+  const name = requireString(branchName, "the draft branch name");
+  const ref = { projectId: args.projectId, branchName: name };
+  return { ...ref, branchId: await getFusionBranchId(ref) };
+}
+
+export async function archiveFusionBranch(branchId: string): Promise<void> {
+  await fusionJsonRequest(
+    `/projects/branches/${encodeURIComponent(branchId)}/archive`,
+    "builder:projects:write",
+    { method: "PUT", body: {} },
+  );
+}
+
+/** A merge commit, so the draft's history is never rewritten. */
+export async function mergeFusionBranch(
+  args: FusionBranchRef & { title: string },
+): Promise<{ prNumber: number }> {
+  const pr = await fusionJsonRequest(
+    "/projects/branches/create-pr",
+    "builder:projects:write",
+    {
+      method: "POST",
+      body: {
+        projectId: args.projectId,
+        branchName: args.branchName,
+        title: args.title,
+        head: args.branchName,
+        base: FUSION_MAIN_BRANCH,
+      },
+    },
+  );
+  const prNumber = pr.prNumber;
+  if (typeof prNumber !== "number") {
+    throw new Error("Fusion did not return the pull request number");
+  }
+  await fusionJsonRequest(
+    "/projects/git/merge-pull-request",
+    "builder:projects:write",
+    {
+      method: "POST",
+      body: { projectId: args.projectId, prNumber, mergeMethod: "merge" },
+    },
+  );
+  return { prNumber };
+}
+
+export async function deleteFusionProject(projectId: string): Promise<void> {
+  await fusionJsonRequest("/projects", "builder:projects:write", {
+    method: "DELETE",
+    body: { projectId },
+  });
 }
