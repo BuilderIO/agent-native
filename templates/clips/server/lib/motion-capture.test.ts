@@ -577,11 +577,15 @@ async function startedTake(label: string, maxDurationMs = 10_000) {
 
 async function insertRecording(
   id: string,
-  { status = "uploading", createdAt = new Date().toISOString() } = {},
+  {
+    status = "uploading",
+    createdAt = new Date().toISOString(),
+    failureReason = null as string | null,
+  } = {},
 ) {
   await client.query(
-    "INSERT INTO recordings (id, owner_email, status, made_by, created_at, updated_at) VALUES ($1, $2, $3, 'person', $4, $4)",
-    [id, owner, status, createdAt],
+    "INSERT INTO recordings (id, owner_email, status, failure_reason, made_by, created_at, updated_at) VALUES ($1, $2, $3, $4, 'person', $5, $5)",
+    [id, owner, status, failureReason, createdAt],
   );
 }
 
@@ -628,6 +632,34 @@ it("accepts the begin gate only from starting with no stop requested", async () 
     "recording",
   );
   expect((await getCaptureSession(session.id)).state).toBe("recording");
+});
+
+it("says why a take's media is stuck, and drops the reason once it is ready", async () => {
+  const { session, auth } = await startedTake("media-problem");
+  await reportCaptureHost({ ...auth, state: "beginning" });
+  await insertRecording("media-problem-recording", {
+    failureReason: "Video storage is not connected yet.",
+  });
+  await reportCaptureHost({
+    ...auth,
+    state: "recording",
+    recordingId: "media-problem-recording",
+    startedAtMs: 100,
+    startUncertaintyMs: 1,
+  });
+  expect(await getCaptureSession(session.id)).toEqual(
+    expect.objectContaining({
+      mediaStatus: "uploading",
+      mediaReady: false,
+      mediaProblem: "Video storage is not connected yet.",
+    }),
+  );
+  await client.query("UPDATE recordings SET status = 'ready' WHERE id = $1", [
+    "media-problem-recording",
+  ]);
+  expect(await getCaptureSession(session.id)).toEqual(
+    expect.objectContaining({ mediaReady: true, mediaProblem: null }),
+  );
 });
 
 it("refuses the begin gate after a stop and never lets a take skip it", async () => {
