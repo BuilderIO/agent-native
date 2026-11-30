@@ -32,6 +32,7 @@ const ALWAYS_HIDDEN_BLOCK_TYPES = new Set([
   "question-form",
   "visual-questions",
   "inline-database",
+  "linked-collection",
   "clip-embed",
   "analytics-chart",
   "link-card",

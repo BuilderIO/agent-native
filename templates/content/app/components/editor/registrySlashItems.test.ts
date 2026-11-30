@@ -37,6 +37,7 @@ const ALWAYS_HIDDEN_TYPES = [
   "question-form",
   "visual-questions",
   "inline-database",
+  "linked-collection",
   "clip-embed",
   "analytics-chart",
   "link-card",

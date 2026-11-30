@@ -4,7 +4,10 @@ import {
   useLabStates,
 } from "@agent-native/core/client/labs";
 import { useSendToAgentChat } from "@agent-native/toolkit/app/chat";
-import type { CreateInlineDatabaseResponse } from "@shared/api";
+import type {
+  ContentDatabaseSummary,
+  CreateInlineDatabaseResponse,
+} from "@shared/api";
 import { INTERACTIVE_HTML_LANGUAGE } from "@shared/interactive-html-language";
 import {
   CONTENT_SLASH_ADVANCED_CODE,
@@ -12,6 +15,10 @@ import {
   CONTENT_SLASH_LAYOUTS,
   CONTENT_SLASH_VISUALS,
 } from "@shared/labs";
+import {
+  LINKED_COLLECTION_BLOCK_TYPE,
+  linkedCollectionBlockRaw,
+} from "@shared/linked-collection-block";
 import { renderMathToHtml } from "@shared/math-rendering";
 import { collapseExactRepeatedNfm, docToNfm, type PMNode } from "@shared/nfm";
 import { serializeRegistryBlockToMdx } from "@shared/nfm-registry";
@@ -65,6 +72,7 @@ import {
 } from "./block-actions";
 import { TOGGLE_TITLE_NODE } from "./extensions/NotionExtensions";
 import { createImagePickerId } from "./image-upload";
+import { LinkedCollectionPicker } from "./LinkedCollectionPicker";
 import { buildLocalComponentSlashItems } from "./localComponentSlashItems";
 import { MathRenderer } from "./MathRenderer";
 import {
@@ -576,6 +584,25 @@ export function inlineDatabaseBlockContent(
   };
 }
 
+export function linkedCollectionBlockContent(
+  collection: Pick<ContentDatabaseSummary, "databaseId" | "documentId">,
+  blockId = `${LINKED_COLLECTION_BLOCK_TYPE}-${crypto.randomUUID()}`,
+) {
+  return {
+    type: "registryBlock",
+    attrs: {
+      blockType: LINKED_COLLECTION_BLOCK_TYPE,
+      blockId,
+      title: null,
+      summary: null,
+      __raw: linkedCollectionBlockRaw(blockId, {
+        databaseId: collection.databaseId,
+        databaseDocumentId: collection.documentId,
+      }),
+    },
+  };
+}
+
 export function insertInlineDatabaseBlock(
   editor: Editor,
   block: CreateInlineDatabaseResponse["block"],
@@ -994,6 +1021,11 @@ export function SlashCommandMenu({
   );
   const [equationLatex, setEquationLatex] = useState("");
   const equationInputRef = useRef<HTMLTextAreaElement>(null);
+  const [linkedViewDraft, setLinkedViewDraft] = useState<{
+    slashRange: { from: number; to: number };
+    position: EditorMenuPosition;
+  } | null>(null);
+  const slashDraftOpen = linkedViewDraft !== null || equationDraft !== null;
   const equationResult = useMemo(
     () => renderMathToHtml(equationLatex, equationDraft?.displayMode ?? false),
     [equationDraft?.displayMode, equationLatex],
@@ -1408,6 +1440,50 @@ export function SlashCommandMenu({
     t,
   ]);
 
+  const linkedViewCommand: CommandItem = {
+    title: t("editor.slash.linkedView"),
+    description: t("editor.slash.linkedViewDescription"),
+    searchText: "linked view collection database embed existing",
+    preserveSlashRange: true,
+    action: (_editor, { slashRange }) => {
+      if (!slashRange) return;
+      setLinkedViewDraft({
+        slashRange,
+        position: position ?? getSelectionMenuPosition(),
+      });
+    },
+  };
+
+  const cancelLinkedView = useCallback(() => {
+    const draft = linkedViewDraft;
+    setLinkedViewDraft(null);
+    if (draft) {
+      editor.chain().focus().deleteRange(draft.slashRange).run();
+    }
+  }, [editor, linkedViewDraft]);
+
+  const insertLinkedView = useCallback(
+    (collection: ContentDatabaseSummary) => {
+      const draft = linkedViewDraft;
+      setLinkedViewDraft(null);
+      if (!draft) return;
+      const inserted = editor
+        .chain()
+        .focus()
+        .insertContentAt(
+          draft.slashRange,
+          linkedCollectionBlockContent(collection),
+        )
+        .run();
+      if (!inserted) {
+        toast.error(t("empty.genericError"));
+        return;
+      }
+      void onDraftCommitted?.();
+    },
+    [editor, linkedViewDraft, onDraftCommitted, t],
+  );
+
   const equationCommands: CommandItem[] = isTurnInto
     ? []
     : [
@@ -1476,7 +1552,12 @@ export function SlashCommandMenu({
   );
   const pageCommands = isTurnInto
     ? []
-    : [pageCommand, inlineCollectionCommand, fullPageCollectionCommand];
+    : [
+        pageCommand,
+        inlineCollectionCommand,
+        fullPageCollectionCommand,
+        linkedViewCommand,
+      ];
   const mediaCommands = isTurnInto
     ? []
     : [imageCommand, videoCommand, audioCommand];
@@ -1604,6 +1685,7 @@ export function SlashCommandMenu({
     if (!editor) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (slashDraftOpen) return;
       if (
         !isOpen &&
         e.key === "Enter" &&
@@ -1694,6 +1776,7 @@ export function SlashCommandMenu({
     document.addEventListener("keydown", handleKeyDown, true);
     return () => document.removeEventListener("keydown", handleKeyDown, true);
   }, [
+    slashDraftOpen,
     isOpen,
     activeIndex,
     filteredCommands,
@@ -1814,7 +1897,7 @@ export function SlashCommandMenu({
   return (
     <>
       {/* Slash command menu */}
-      {isOpen && position && filteredCommands.length > 0 && (
+      {isOpen && position && filteredCommands.length > 0 && !slashDraftOpen && (
         <div
           ref={menuRef}
           className={cn(
@@ -1900,6 +1983,14 @@ export function SlashCommandMenu({
             </React.Suspense>
           </PopoverContent>
         </Popover>
+      )}
+
+      {linkedViewDraft && (
+        <LinkedCollectionPicker
+          position={linkedViewDraft.position}
+          onPick={insertLinkedView}
+          onCancel={cancelLinkedView}
+        />
       )}
 
       {equationDraft && (
