@@ -825,7 +825,7 @@ export function slackAdapter(
         },
         error: !configured
           ? sharedBotTokenRejected
-            ? `Slack rejected the bot token this server provides (${botTokenHealth.error}), so it can't be used here. Connect a Slack workspace with OAuth or save this workspace's own bot token and signing secret.`
+            ? `Slack rejected the bot token this server provides (${botTokenHealth.error}), so it can't be used here. Connect a Slack workspace with OAuth instead.`
             : "Connect a Slack workspace with OAuth or save a bot token and signing secret"
           : botTokenHealth?.health === "revoked" &&
               connectedInstallations.length === 0

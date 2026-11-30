@@ -2628,7 +2628,9 @@ describe("slackAdapter getStatus", () => {
     expect(status.error).toContain(
       "Slack rejected the bot token this server provides (account_inactive)",
     );
+    expect(status.error).toContain("Connect a Slack workspace with OAuth");
     expect(status.error).not.toContain("Reinstall the Slack app");
+    expect(status.error).not.toContain("bot token and signing secret");
     expect(JSON.stringify(status)).not.toContain(
       "xoxb-shared-rejected-status-example",
     );
