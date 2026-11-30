@@ -100,6 +100,7 @@ export function runLayerRename(
     );
     if (nextFilename === renamedFile.filename) return;
     const previousFilename = renamedFile.filename;
+    const metadataKey = designMetadataQueryKey(id);
     const contentOverrides = serverFiles.flatMap((file) => {
       const screen = overviewScreens.find(
         (candidate) => candidate.id === file.id,
@@ -133,7 +134,7 @@ export function runLayerRename(
     // place, avoiding the old rename -> N independent save race and white
     // flashes from srcdoc reloads.
     queryClient.setQueryData(
-      designMetadataQueryKey(id),
+      metadataKey,
       (old: Record<string, unknown> | undefined) => {
         if (!old || typeof old !== "object" || !Array.isArray(old.files)) {
           return old;
@@ -147,17 +148,16 @@ export function runLayerRename(
       },
     );
 
-    renameScreenMutation.mutate(
-      {
+    void renameScreenMutation
+      .mutateAsync({
         id: layerId,
         name,
         requestSource: TAB_ID,
         contentOverrides,
-      } as any,
-      {
-        onSuccess: (rawResult: unknown) => {
+      })
+      .then(
+        (rawResult: unknown) => {
           const result = rawResult as {
-            filename?: string;
             files?: Array<{
               id: string;
               filename: string;
@@ -166,10 +166,24 @@ export function runLayerRename(
               contentChanged: boolean;
             }>;
           };
-          const committedFiles = Array.isArray(result.files)
-            ? result.files
-            : [];
-          committedFiles.forEach((file) => {
+          const current = queryClient.getQueryData<{ files?: DesignFile[] }>(
+            metadataKey,
+          );
+          const currentById = new Map(
+            current?.files?.map((file) => [file.id, file.updatedAt]),
+          );
+          const committedById = new Map(
+            result.files
+              ?.filter((file) => {
+                const currentVersion = currentById.get(file.id);
+                return (
+                  !currentVersion ||
+                  Date.parse(file.updatedAt) >= Date.parse(currentVersion)
+                );
+              })
+              .map((file) => [file.id, file]),
+          );
+          committedById.forEach((file) => {
             if (!file.contentChanged) return;
             applyFileContentUpdate(file.id, file.content, {
               forcePreviewFullDocument: true,
@@ -179,7 +193,7 @@ export function runLayerRename(
             });
           });
           queryClient.setQueryData(
-            designMetadataQueryKey(id),
+            metadataKey,
             (old: Record<string, unknown> | undefined) => {
               if (
                 !old ||
@@ -188,9 +202,6 @@ export function runLayerRename(
               ) {
                 return old;
               }
-              const committedById = new Map(
-                committedFiles.map((file) => [file.id, file]),
-              );
               return {
                 ...old,
                 files: old.files.map((file: DesignFile) => {
@@ -198,7 +209,12 @@ export function runLayerRename(
                   if (!committed) return file;
                   return {
                     ...file,
-                    filename: committed.filename,
+                    filename:
+                      file.id === layerId &&
+                      (file.filename === previousFilename ||
+                        file.filename === nextFilename)
+                        ? committed.filename
+                        : file.filename,
                     updatedAt: committed.updatedAt,
                   };
                 }),
@@ -206,9 +222,9 @@ export function runLayerRename(
             },
           );
         },
-        onError: (error) => {
+        (error: unknown) => {
           queryClient.setQueryData(
-            designMetadataQueryKey(id),
+            metadataKey,
             (old: Record<string, unknown> | undefined) => {
               if (
                 !old ||
@@ -228,14 +244,13 @@ export function runLayerRename(
             },
           );
           void queryClient.invalidateQueries({
-            queryKey: designMetadataQueryKey(id),
+            queryKey: metadataKey,
           });
           toast.error(
             error instanceof Error ? error.message : t("common.genericError"),
           );
         },
-      },
-    );
+      );
     return;
   }
 
