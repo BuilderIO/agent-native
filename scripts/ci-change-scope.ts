@@ -1538,7 +1538,12 @@ function isEligibleDesignCanvasE2eSpecPath(
   );
 }
 
+const DESIGN_CANVAS_E2E_RUNNER_FILES = new Set([
+  "scripts/playwright-balanced-shard.ts",
+]);
+
 function isDesignCanvasE2eSupportPath(path: string): boolean {
+  if (DESIGN_CANVAS_E2E_RUNNER_FILES.has(path)) return true;
   return (
     path.startsWith("templates/design/e2e/") &&
     DESIGN_CANVAS_E2E_SOURCE_EXTENSIONS.some((extension) =>
