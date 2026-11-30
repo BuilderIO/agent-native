@@ -79,7 +79,6 @@ export function rotateTransformBy(
   transform: string | undefined,
   degrees: number,
 ) {
-  // A computed matrix() already holds its angle, so only the turn is appended.
   if (transform && transform !== "none" && !ROTATE_FN_PATTERN.test(transform)) {
     return `${transform} rotate(${degrees}deg)`;
   }

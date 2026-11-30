@@ -2272,7 +2272,7 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
     );
 
     await act(async () => {
-      dispatchMouse(dragSurface!, "mousedown", 450, 450);
+      dispatchMouse(dragSurface as HTMLElement, "mousedown", 450, 450);
       dispatchMouse(window, "mousemove", 490, 480);
       await nextAnimationFrame();
       dispatchMouse(window, "mouseup", 490, 480);
@@ -2287,9 +2287,9 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
   it("keeps a dragged screen under the pointer when the canvas scrolls mid-drag", async () => {
     stubFaithfulWheelEvent();
     const { frame, label, onGeometryCommit } = await renderSelectedFrame();
-    const surface = container.querySelector<HTMLElement>(
+    const surface = container.querySelector(
       "[data-multi-screen-canvas-surface]",
-    )!;
+    ) as HTMLElement;
 
     const originLeft = Number.parseFloat(frame.style.left);
     await act(async () => {
@@ -2314,7 +2314,6 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
       await nextAnimationFrame();
     });
 
-    // Positions land on whole canvas pixels.
     expect(
       Math.abs(
         Number.parseFloat(frame.style.top) - draggedTop - 200 * canvasPerPixel,
@@ -2323,7 +2322,7 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
     await act(async () => {
       dispatchMouse(window, "mouseup", 360, 100);
     });
-    const [, after] = onGeometryCommit.mock.calls[0]!;
+    const [, after] = onGeometryCommit.mock.lastCall ?? [];
     expect(Math.abs(after["screen-a"].y - 200 * canvasPerPixel)).toBeLessThan(
       2,
     );
@@ -2332,9 +2331,9 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
 
   it("ignores a second mouse button while a screen drag is held", async () => {
     const { frame, label, onGeometryCommit } = await renderSelectedFrame();
-    const surface = container.querySelector<HTMLElement>(
+    const surface = container.querySelector(
       "[data-multi-screen-canvas-surface]",
-    )!;
+    ) as HTMLElement;
     const press = (
       target: EventTarget,
       type: "mousedown" | "mouseup",

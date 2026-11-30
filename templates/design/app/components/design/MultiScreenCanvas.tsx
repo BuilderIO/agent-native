@@ -5405,7 +5405,6 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       const extraButtons = new Set<number>();
       const holdExtraPress = (ev: MouseEvent) => {
         const heldBefore = ev.buttons & ~(MOUSE_BUTTONS_BIT[ev.button] ?? 0);
-        // With nothing else held this is a new gesture whose release we missed.
         if (!heldBefore) return;
         extraButtons.add(ev.button);
         ev.preventDefault();
@@ -8725,7 +8724,6 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     (id: string) => {
       if (activeId === id) return;
       const selected = selectedIdsRef.current;
-      // The host's pick replaces the screen selection.
       if (selected.length > 1 && selected.includes(id)) return;
       if (onSelectForGesture) onSelectForGesture(id);
       else onPick(id);
