@@ -281,10 +281,30 @@ function receiptValueText(value: unknown): string {
     return String(value);
   }
   if (value && typeof value === "object" && "start" in value) {
-    const { start, end } = value as { start?: unknown; end?: unknown };
-    return [start, end].filter((part) => typeof part === "string").join(" – ");
+    const { start, end, includeTime } = value as {
+      start?: unknown;
+      end?: unknown;
+      includeTime?: unknown;
+    };
+    return [start, end]
+      .filter((part) => typeof part === "string")
+      .map((part) => receiptDateText(part, includeTime === true))
+      .join(" – ");
   }
   return value === null || value === undefined ? "" : JSON.stringify(value);
+}
+
+function receiptDateText(iso: string, withTime: boolean): string {
+  const date = new Date(
+    /^\d{4}-\d{2}-\d{2}$/.test(iso) ? `${iso}T00:00:00` : iso,
+  );
+  if (Number.isNaN(date.getTime())) return iso;
+  return date.toLocaleString(
+    undefined,
+    withTime
+      ? { dateStyle: "medium", timeStyle: "short" }
+      : { dateStyle: "medium" },
+  );
 }
 
 function SentLine({ receipt }: { receipt: ContentFormReceipt }) {

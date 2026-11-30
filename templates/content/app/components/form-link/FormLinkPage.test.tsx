@@ -165,7 +165,7 @@ function receipt(
       {
         question: "bedtime",
         wording: "When do you usually go to bed?",
-        value: "2026-11-29",
+        value: { start: "2026-11-29", includeTime: false },
       },
     ],
     record: {
@@ -510,7 +510,7 @@ describe("a form's link page", () => {
     });
   });
 
-  it("shows a signed-in person what they sent, and only that when the form takes one answer per person", async () => {
+  it("shows a signed-in person what they sent, with dates as they read them, and only that when the form takes one answer per person", async () => {
     const sent = receipt({
       sender: { kind: "signed_in", email: "sam@sleeplab.test" },
     });
@@ -530,7 +530,12 @@ describe("a form's link page", () => {
     expect(container.textContent).toContain("formShare.alreadyAnswered");
     expect(container.textContent).toContain("formShare.whatYouSent");
     expect(container.textContent).toContain("When do you usually go to bed?");
-    expect(container.textContent).toContain("2026-11-29");
+    expect(container.textContent).toContain(
+      new Date(2026, 10, 29).toLocaleDateString(undefined, {
+        dateStyle: "medium",
+      }),
+    );
+    expect(container.textContent).not.toContain("2026-11-29");
     expect(input("name")).toBeNull();
     expect(button("formShare.submit")).toBeUndefined();
   });
