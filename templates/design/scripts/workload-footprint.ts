@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { appendFileSync, readFileSync, readdirSync, existsSync } from "node:fs";
 
-import type { Page } from "@playwright/test";
+import type { Page, Request } from "@playwright/test";
 
 import { profileRoute } from "./workload-allocation.ts";
 import { benchmarkBrowser } from "./workload-browser.ts";
@@ -318,6 +318,37 @@ const session = await benchmarkBrowser(
 );
 const { browser, context: ctx } = session;
 await ctx.addInitScript("globalThis.__name = (fn) => fn");
+const desktopHome = process.env.DESIGN_FOOTPRINT_HOME_READY === "1";
+const pending = new Set<Request>();
+if (desktopHome) {
+  ctx.on("request", (r) => pending.add(r));
+  ctx.on("requestfinished", (r) => pending.delete(r));
+  ctx.on("requestfailed", (r) => pending.delete(r));
+}
+function pendingRequests() {
+  const counts: Record<string, number> = {};
+  for (const r of pending) {
+    const u = new URL(r.url());
+    const key =
+      r.resourceType() +
+      " " +
+      u.pathname.replace(/\/assets\/[^/]+$/, "/assets/…");
+    counts[key] = (counts[key] ?? 0) + 1;
+  }
+  return counts;
+}
+async function openHome(page: Page) {
+  if (!desktopHome) {
+    await page.goto(base + "/home", { waitUntil: "networkidle" });
+    return;
+  }
+  await page.bringToFront();
+  await page.goto(base + "/home", { waitUntil: "commit", timeout: 45000 });
+  await page
+    .locator('[data-design-home-library-tab="templates"]')
+    .waitFor({ timeout: 45000 });
+  emit("home-ready", { tabs: ctx.pages().length, pending: pendingRequests() });
+}
 const pages: Page[] = [];
 const timeOrigins = new Map<Page, number>();
 async function measure(stage: string) {
@@ -771,14 +802,13 @@ try {
   });
   const home = await session.newPage();
   const allocationProfile = process.env.DESIGN_FOOTPRINT_PROFILE === "1";
-  if (!allocationProfile && workload !== "chrome-blank")
-    await home.goto(base + "/home", { waitUntil: "networkidle" });
+  if (!allocationProfile && workload !== "chrome-blank") await openHome(home);
   await measure("zero");
   if (allocationProfile) {
     const id = workload === "empty" ? await create() : null;
     const profile = await profileRoute(home, async () => {
       if (id) await open(home, id);
-      else await home.goto(base + "/home", { waitUntil: "networkidle" });
+      else await openHome(home);
     });
     emit("cold-retained-allocation", profile);
   } else if (process.env.DESIGN_FOOTPRINT_DRAG === "1") {
@@ -799,13 +829,31 @@ try {
     for (let i = 1; i <= 15; i++) {
       const p = i === 1 ? home : await session.newPage();
       pages.push(p);
-      await p.goto(url, { waitUntil: "networkidle" });
+      if (desktopHome) await openHome(p);
+      else await p.goto(url, { waitUntil: "networkidle" });
       await p.bringToFront();
       if ([5, 10, 15].includes(i)) await measure("open-" + i);
     }
     for (const p of pages.slice(1)) await p.close();
     pages.length = 0;
     await measure("closed");
+    if (desktopHome) {
+      for (const seconds of [15, 45]) {
+        await new Promise((r) => setTimeout(r, seconds * 1000));
+        await measure(seconds === 15 ? "closed-plus-15s" : "closed-plus-60s");
+      }
+      const id = await create();
+      await open(home, id);
+      const origin = await home.evaluate(() => performance.timeOrigin);
+      await openHome(home);
+      await home.goBack({ waitUntil: "commit", timeout: 30000 });
+      await inspect(home);
+      emit("single-editor-history-restore", {
+        sameDocument:
+          origin === (await home.evaluate(() => performance.timeOrigin)),
+        pending: pendingRequests(),
+      });
+    }
   } else if (workload.startsWith("paste-")) {
     const id = await create();
     pages.push(home);
@@ -903,7 +951,7 @@ try {
   ) {
     for (const p of pages.slice(1)) await p.close();
     pages.length = 1;
-    await home.goto(base + "/home", { waitUntil: "networkidle" });
+    await openHome(home);
     pages.length = 0;
     await measure("closed");
     pages.push(home);
@@ -924,7 +972,11 @@ try {
     }
   }
 } catch (error) {
-  emit("failed", { documents: pages.length, error: String(error) });
+  emit("failed", {
+    documents: pages.length,
+    error: String(error),
+    ...(desktopHome ? { pending: pendingRequests() } : {}),
+  });
   throw error;
 } finally {
   await session.close();
