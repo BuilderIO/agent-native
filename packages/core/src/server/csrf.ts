@@ -109,6 +109,44 @@ const CSRF_ALLOWLIST_PREFIXES = [
 
 const STATE_CHANGING_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 
+const CSRF_EXEMPT_API_PATHS = new Set<string>();
+
+const EXACT_API_PATH = /^\/api(?:\/[A-Za-z0-9._~-]+)+$/;
+
+/**
+ * Exempts one exact app `/api/*` path from the CSRF check. No patterns,
+ * parameters, prefixes, or trailing slash.
+ *
+ * An exempt route receives cross-site, cookie-carrying POSTs with no
+ * first-party marker, so it must never read cookies, the session, or the auth
+ * user: it authenticates on something in the request itself, such as a public
+ * ingestion key or a signature. A handler that calls `getSession`,
+ * `requireSessionContext`, or anything resolving the current user turns its
+ * exemption into a CSRF hole. Every exempt path needs a test that its handler
+ * never reads the session.
+ */
+export function registerCsrfExemptPath(path: string): void {
+  if (
+    !EXACT_API_PATH.test(path) ||
+    path.split("/").some((segment) => segment === "." || segment === "..")
+  ) {
+    throw new Error(
+      `registerCsrfExemptPath: "${path}" must be one exact /api/* path, with no patterns, parameters, or trailing slash.`,
+    );
+  }
+  CSRF_EXEMPT_API_PATHS.add(path);
+}
+
+function isCsrfExemptApiPath(pathname: string): boolean {
+  if (CSRF_EXEMPT_API_PATHS.has(pathname)) return true;
+  const basePath = getConfiguredAppBasePath();
+  return (
+    Boolean(basePath) &&
+    pathname.startsWith(`${basePath}/`) &&
+    CSRF_EXEMPT_API_PATHS.has(pathname.slice(basePath.length))
+  );
+}
+
 function looksFirstParty(event: any): boolean {
   const sfs = getRequestHeader(event, "sec-fetch-site");
   if (sfs === "same-origin" || sfs === "none") {
@@ -203,7 +241,7 @@ export function createCsrfMiddleware(
     const matchingPrefix = matchingFrameworkPrefix(pathname, frameworkPrefix);
     if (matchingPrefix) {
       if (isOnAllowlist(pathname, matchingPrefix)) return undefined;
-    } else if (!isTemplateApiPath(pathname)) {
+    } else if (!isTemplateApiPath(pathname) || isCsrfExemptApiPath(pathname)) {
       return undefined;
     }
 

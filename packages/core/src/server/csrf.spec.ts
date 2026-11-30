@@ -1,7 +1,7 @@
 import { createApp, createRouter, defineEventHandler } from "h3";
 import { describe, expect, it } from "vitest";
 
-import { createCsrfMiddleware } from "./csrf.js";
+import { createCsrfMiddleware, registerCsrfExemptPath } from "./csrf.js";
 
 const PATH = "/_agent-native/actions/do-thing";
 
@@ -337,5 +337,60 @@ describe("CSRF middleware", () => {
         ),
       ).not.toBe(403);
     });
+  });
+});
+
+describe("CSRF exempt API paths", () => {
+  const EXEMPT = "/api/ingest/events";
+  const beacon = {
+    cookie: COOKIE,
+    "content-type": "text/plain;charset=UTF-8",
+    "sec-fetch-site": "cross-site",
+  };
+  registerCsrfExemptPath(EXEMPT);
+
+  it("lets a cookie-carrying cross-site beacon reach the exact path", async () => {
+    expect(await status(beacon, "POST", EXEMPT)).not.toBe(403);
+  });
+
+  it.each([
+    `${EXEMPT}/`,
+    `${EXEMPT}/nested`,
+    `${EXEMPT}-v2`,
+    "/api/ingest",
+    "/api/ingest/replay",
+  ])("still rejects %s", async (path) => {
+    expect(await status(beacon, "POST", path)).toBe(403);
+  });
+
+  it("matches the exact path under APP_BASE_PATH only", async () => {
+    const originalBasePath = process.env.APP_BASE_PATH;
+    process.env.APP_BASE_PATH = "/foo";
+    try {
+      expect(await status(beacon, "POST", `/foo${EXEMPT}`)).not.toBe(403);
+      expect(await status(beacon, "POST", `/foo${EXEMPT}/`)).toBe(403);
+    } finally {
+      if (originalBasePath === undefined) {
+        delete process.env.APP_BASE_PATH;
+      } else {
+        process.env.APP_BASE_PATH = originalBasePath;
+      }
+    }
+  });
+
+  it.each([
+    "/api/",
+    "/api",
+    "/api/ingest/",
+    "/api/ingest/*",
+    "/api/ingest/:id",
+    "/api/ingest/../actions",
+    "/api//ingest",
+    "/api/ingest?x=1",
+    "/_agent-native/actions/do-thing",
+    "api/ingest",
+    "/track",
+  ])("refuses to register %s", (path) => {
+    expect(() => registerCsrfExemptPath(path)).toThrow(/exact \/api/);
   });
 });
