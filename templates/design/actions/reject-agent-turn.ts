@@ -11,7 +11,7 @@ import { failureMessage } from "../server/lib/fusion-errors.js";
 import { readFusionApp } from "../shared/full-app.js";
 
 export default defineAction({
-  mcpTool: false, // acts on the draft open in Design's in-app chat
+  mcpTool: false,
   mcpAnnotations: {
     readOnlyHint: false,
     destructiveHint: true,
@@ -50,6 +50,7 @@ export default defineAction({
       });
     }
 
+    const userEmail = getRequestUserEmail();
     const result = await sendFusionBranchMessage({
       projectId: fusionApp.projectId,
       branchName: fusionApp.branchName,
@@ -57,7 +58,7 @@ export default defineAction({
         "The user rejected your last turn. Revert the commits that turn made " +
         "on this branch and leave everything before it untouched." +
         (turnSummary ? `\n\nThat turn: ${turnSummary}` : ""),
-      userEmail: getRequestUserEmail() ?? undefined,
+      ...(userEmail ? { userEmail } : {}),
       fireAndForget: false,
       timeoutMs: 5 * 60_000,
     });

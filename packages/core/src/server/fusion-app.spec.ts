@@ -443,6 +443,12 @@ describe("isFusionDevServerServing", () => {
   });
 });
 
+function fetchCall(index: number): Parameters<typeof fetch> {
+  const call = vi.mocked(fetch).mock.calls.at(index);
+  if (!call) throw new Error(`fetch call ${index} was not made`);
+  return call;
+}
+
 describe("mergeFusionBranch", () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -536,7 +542,7 @@ describe("Fusion project and draft lifecycle", () => {
       branchId: "b1",
     });
 
-    const [input, init] = vi.mocked(fetch).mock.calls[0]!;
+    const [input, init] = fetchCall(0);
     expect(new URL(String(input)).pathname).toBe("/projects/create");
     expect(JSON.parse(String(init?.body))).toEqual({
       source: { kind: "template", templateId: "agent-native-starter" },
@@ -568,12 +574,12 @@ describe("Fusion project and draft lifecycle", () => {
       branchId: "b2",
     });
 
-    const [, init] = vi.mocked(fetch).mock.calls[0]!;
+    const [, init] = fetchCall(0);
     expect(JSON.parse(String(init?.body))).toMatchObject({
       projectId: "p1",
       checkoutBranch: "main",
     });
-    expect(new URL(String(vi.mocked(fetch).mock.calls[1]![0])).pathname).toBe(
+    expect(new URL(String(fetchCall(1)[0])).pathname).toBe(
       "/projects/p1/branches/draft-2",
     );
   });
@@ -600,12 +606,12 @@ describe("Fusion project and draft lifecycle", () => {
     await archiveFusionBranch("b1");
     await deleteFusionProject("p1");
 
-    const [archiveUrl, archiveInit] = vi.mocked(fetch).mock.calls[0]!;
+    const [archiveUrl, archiveInit] = fetchCall(0);
     expect(new URL(String(archiveUrl)).pathname).toBe(
       "/projects/branches/b1/archive",
     );
     expect(archiveInit?.method).toBe("PUT");
-    const [deleteUrl, deleteInit] = vi.mocked(fetch).mock.calls[1]!;
+    const [deleteUrl, deleteInit] = fetchCall(1);
     expect(new URL(String(deleteUrl)).pathname).toBe("/projects");
     expect(deleteInit?.method).toBe("DELETE");
     expect(JSON.parse(String(deleteInit?.body))).toEqual({ projectId: "p1" });

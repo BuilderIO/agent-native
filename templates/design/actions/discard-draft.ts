@@ -14,7 +14,7 @@ import { failureMessage } from "../server/lib/fusion-errors.js";
 import { readFusionApp, writeFusionApp } from "../shared/full-app.js";
 
 export default defineAction({
-  mcpTool: false, // acts on the draft open in Design's in-app chat
+  mcpTool: false,
   mcpAnnotations: {
     readOnlyHint: false,
     destructiveHint: true,
@@ -63,16 +63,18 @@ export default defineAction({
     const now = new Date().toISOString();
     await mutateDesignData({
       designId,
-      mutate: (current) =>
-        writeFusionApp(current, {
-          ...(readFusionApp(current) ?? fusionApp),
+      mutate: (current) => {
+        const { previewUrl: _previewUrl, ...app } =
+          readFusionApp(current) ?? fusionApp;
+        return writeFusionApp(current, {
+          ...app,
           branchName: next.branchName,
           draftBranchId: next.branchId,
-          previewUrl: undefined,
           status: "building",
           statusMessage: "Starting the app",
           updatedAt: now,
-        }),
+        });
+      },
       isApplied: (current) =>
         readFusionApp(current)?.draftBranchId === next.branchId,
     });
