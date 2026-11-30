@@ -39,6 +39,7 @@ export interface AddScreenArgs {
     result?: Record<string, unknown> | null;
   }) => void;
   overviewScreens: OverviewScreen[];
+  pendingBlankScreenFilenamesRef: RefObject<Set<string>>;
   queryClient: QueryClient;
   recordFileCreationHistoryEntry: (entry: FileCreationHistoryEntry) => void;
   t: (key: string, options?: Record<string, unknown>) => string;
@@ -59,13 +60,16 @@ export function runAddScreen({
   id,
   optimisticallyInsertCreatedFile,
   overviewScreens,
+  pendingBlankScreenFilenamesRef,
   queryClient,
   recordFileCreationHistoryEntry,
   t,
   writeFrameGeometrySnapshot,
 }: AddScreenArgs) {
   if (!id || !canEditDesign) return;
-  const filename = nextBlankScreenFilename(files);
+  const pendingFilenames = pendingBlankScreenFilenamesRef.current;
+  const filename = nextBlankScreenFilename(files, pendingFilenames);
+  pendingFilenames.add(filename);
   const content = blankScreenHtml(prettyScreenName(filename));
   const defaultGeometry = getInitialFrameGeometry(overviewScreens.length, {
     width: 1280,
@@ -145,5 +149,8 @@ export function runAddScreen({
             : t("designEditor.toasts.screenDuplicateError"),
         );
       },
-    );
+    )
+    .finally(() => {
+      pendingFilenames.delete(filename);
+    });
 }
