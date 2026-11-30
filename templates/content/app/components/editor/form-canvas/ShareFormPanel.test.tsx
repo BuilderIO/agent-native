@@ -1,0 +1,270 @@
+// @vitest-environment happy-dom
+
+import type { ContentFormSettings } from "@shared/content-forms";
+import {
+  QueryClient,
+  QueryClientProvider,
+  useQuery,
+} from "@tanstack/react-query";
+import { act } from "react";
+import { createRoot, type Root } from "react-dom/client";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+const mocks = vi.hoisted(() => ({
+  settings: { current: undefined as unknown },
+  callAction: vi.fn(),
+  copy: vi.fn(async () => true),
+  toastError: vi.fn(),
+}));
+
+vi.mock("@agent-native/core/client/i18n", () => ({
+  useT: () => (key: string) => key,
+}));
+vi.mock("@agent-native/core/client/api-path", () => ({
+  appPath: (path: string) => path,
+}));
+vi.mock("@agent-native/core/client/hooks", () => ({
+  useActionQuery: (
+    name: string,
+    params: unknown,
+    options?: { enabled?: boolean },
+  ) =>
+    useQuery({
+      queryKey: ["action", name, params],
+      queryFn: async () => mocks.settings.current,
+      enabled: options?.enabled !== false,
+    }),
+  callAction: mocks.callAction,
+}));
+vi.mock("@agent-native/toolkit/clipboard", () => ({
+  writeClipboardText: mocks.copy,
+}));
+vi.mock("sonner", () => ({ toast: { error: mocks.toastError } }));
+
+import { ShareFormPanel } from "./ShareFormPanel";
+
+const FORM = { databaseId: "study", viewId: "intake" };
+
+function settings(overrides: Partial<ContentFormSettings> = {}) {
+  return {
+    ...FORM,
+    canLimitToOrganization: true,
+    configured: true,
+    audience: "anonymous",
+    oneAnswerPerPerson: false,
+    acceptingAnswers: true,
+    thankYouMessage: "",
+    canvasDocumentId: "page-1",
+    link: { token: "token-1", path: "/form/token-1" },
+    ...overrides,
+  } satisfies ContentFormSettings;
+}
+
+(
+  globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
+).IS_REACT_ACT_ENVIRONMENT = true;
+
+let container: HTMLDivElement;
+let root: Root;
+let client: QueryClient;
+
+beforeEach(() => {
+  mocks.callAction.mockReset();
+  mocks.copy.mockClear();
+  mocks.toastError.mockClear();
+  client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  container = document.createElement("div");
+  document.body.append(container);
+  root = createRoot(container);
+});
+
+afterEach(() => {
+  act(() => root.unmount());
+  container.remove();
+});
+
+async function settle() {
+  for (let index = 0; index < 5; index += 1) {
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+  }
+}
+
+async function show() {
+  await act(async () => {
+    root.render(
+      <QueryClientProvider client={client}>
+        <ShareFormPanel form={FORM} />
+      </QueryClientProvider>,
+    );
+  });
+  await settle();
+}
+
+function byText(selector: string, text: string) {
+  return [...document.querySelectorAll<HTMLElement>(selector)].find(
+    (element) => element.textContent?.trim() === text,
+  );
+}
+
+async function openAudiences() {
+  const trigger = document.querySelector<HTMLButtonElement>(
+    'button[aria-label="formShare.whoAnswers"]',
+  );
+  await act(async () => {
+    trigger?.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+    );
+  });
+  await settle();
+}
+
+async function chooseAudience(label: string) {
+  await openAudiences();
+  const item = byText('[role="menuitemradio"]', label);
+  await act(async () => item?.click());
+  await settle();
+}
+
+function audiences() {
+  return [...document.querySelectorAll('[role="menuitemradio"]')].map((item) =>
+    item.textContent?.trim(),
+  );
+}
+
+describe("the Share form panel", () => {
+  it("makes the form's link the first time it opens", async () => {
+    mocks.settings.current = settings({ configured: false, link: null });
+    mocks.callAction.mockImplementation(async () =>
+      settings({ audience: "signed_in" }),
+    );
+    await show();
+
+    expect(mocks.callAction.mock.calls).toEqual([
+      ["configure-content-form", FORM],
+    ]);
+    const link = document.querySelector<HTMLInputElement>("input[readonly]");
+    expect(link?.value).toBe(`${window.location.origin}/form/token-1`);
+    expect(document.body.textContent).toContain("formShare.audienceSignedIn");
+  });
+
+  it("offers one answer per person only while the form asks people to sign in", async () => {
+    mocks.settings.current = settings({ audience: "anonymous" });
+    mocks.callAction.mockResolvedValueOnce(settings({ audience: "signed_in" }));
+    await show();
+    expect(document.body.textContent).not.toContain(
+      "formShare.oneAnswerPerPerson",
+    );
+
+    await chooseAudience("formShare.audienceSignedIn");
+
+    expect(mocks.callAction).toHaveBeenCalledWith("configure-content-form", {
+      ...FORM,
+      audience: "signed_in",
+    });
+    expect(document.body.textContent).toContain("formShare.oneAnswerPerPerson");
+  });
+
+  it("offers Signed in plus the organization only for a collection in one", async () => {
+    mocks.settings.current = settings({ canLimitToOrganization: false });
+    await show();
+    await openAudiences();
+    expect(audiences()).toEqual([
+      "formShare.audienceAnonymous",
+      "formShare.audienceSignedIn",
+    ]);
+  });
+
+  it("turns one answer per person off when the form goes anonymous", async () => {
+    mocks.settings.current = settings({
+      audience: "signed_in",
+      oneAnswerPerPerson: true,
+    });
+    mocks.callAction.mockResolvedValueOnce(settings({ audience: "anonymous" }));
+    await show();
+    await chooseAudience("formShare.audienceAnonymous");
+
+    expect(mocks.callAction).toHaveBeenCalledWith("configure-content-form", {
+      ...FORM,
+      audience: "anonymous",
+      oneAnswerPerPerson: false,
+    });
+  });
+
+  it("saves the thank-you message when you leave it, and copies the link", async () => {
+    mocks.settings.current = settings();
+    mocks.callAction.mockResolvedValueOnce(
+      settings({ thankYouMessage: "See you at the lab." }),
+    );
+    await show();
+    const message = document.querySelector<HTMLTextAreaElement>("textarea");
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(
+        HTMLTextAreaElement.prototype,
+        "value",
+      )?.set?.call(message, "See you at the lab.");
+      message?.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    await act(async () => {
+      message?.dispatchEvent(new FocusEvent("focusout", { bubbles: true }));
+    });
+    await settle();
+    expect(mocks.callAction).toHaveBeenCalledWith("configure-content-form", {
+      ...FORM,
+      thankYouMessage: "See you at the lab.",
+    });
+
+    await act(async () => byText("button", "formShare.copyLink")?.click());
+    await settle();
+    expect(mocks.copy).toHaveBeenCalledWith(
+      `${window.location.origin}/form/token-1`,
+    );
+    expect(byText("button", "formShare.copied")).toBeDefined();
+  });
+
+  it("makes a new link only after you confirm", async () => {
+    mocks.settings.current = settings();
+    mocks.callAction.mockResolvedValueOnce(
+      settings({ link: { token: "token-2", path: "/form/token-2" } }),
+    );
+    await show();
+    await act(async () => byText("button", "formShare.newLink")?.click());
+    await settle();
+    expect(mocks.callAction).not.toHaveBeenCalled();
+
+    await act(async () =>
+      byText(
+        '[role="alertdialog"] button',
+        "formShare.newLinkConfirm",
+      )?.click(),
+    );
+    await settle();
+    expect(mocks.callAction).toHaveBeenCalledWith("configure-content-form", {
+      ...FORM,
+      rotateLink: true,
+    });
+    expect(
+      document.querySelector<HTMLInputElement>("input[readonly]")?.value,
+    ).toBe(`${window.location.origin}/form/token-2`);
+  });
+
+  it("puts a setting back and says so when it can't be saved", async () => {
+    mocks.settings.current = settings();
+    mocks.callAction.mockRejectedValueOnce(new Error("offline"));
+    await show();
+    const accepting =
+      document.querySelectorAll<HTMLButtonElement>('[role="switch"]');
+    expect(accepting).toHaveLength(1);
+    await act(async () => accepting[0]?.click());
+    await settle();
+
+    expect(mocks.toastError).toHaveBeenCalledWith(
+      "formShare.saveFailed",
+      expect.anything(),
+    );
+    expect(
+      document.querySelector('[role="switch"]')?.getAttribute("aria-checked"),
+    ).toBe("true");
+  });
+});

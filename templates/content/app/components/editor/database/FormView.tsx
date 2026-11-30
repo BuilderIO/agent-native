@@ -58,13 +58,19 @@ export function QuestionLabel({
   label,
   required,
   htmlFor,
+  id,
 }: {
   label: string;
   required: boolean;
   htmlFor: string;
+  id?: string;
 }) {
   return (
-    <label htmlFor={htmlFor} className="text-sm font-medium text-foreground">
+    <label
+      id={id}
+      htmlFor={htmlFor}
+      className="text-sm font-medium text-foreground"
+    >
       {label}
       {required ? (
         <span className="ms-1 text-destructive" aria-hidden>
@@ -180,6 +186,8 @@ export function PropertyQuestion({
   onChange,
   id = `database-form-${property.definition.id}`,
   placeholder,
+  required,
+  describedBy,
 }: {
   property: DocumentProperty;
   value: unknown;
@@ -188,7 +196,12 @@ export function PropertyQuestion({
   onChange: (value: DocumentPropertyValue) => void;
   id?: string;
   placeholder?: string | undefined;
+  required?: boolean;
+  describedBy?: string;
 }) {
+  const described =
+    [describedBy, invalid ? errorId : undefined].filter(Boolean).join(" ") ||
+    undefined;
   const t = useT();
   const type = property.definition.type;
   if (type === "select" || type === "status" || type === "multi_select") {
@@ -212,7 +225,8 @@ export function PropertyQuestion({
         role="checkbox"
         aria-checked={checked}
         aria-invalid={invalid}
-        aria-describedby={invalid ? errorId : undefined}
+        aria-describedby={described}
+        aria-required={required || undefined}
         className="flex h-9 w-full items-center gap-2 rounded-md border border-input px-3 text-sm hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         onClick={() => onChange(!checked)}
       >
@@ -240,7 +254,8 @@ export function PropertyQuestion({
               : ""
         }
         aria-invalid={invalid}
-        aria-describedby={invalid ? errorId : undefined}
+        aria-describedby={described}
+        aria-required={required || undefined}
         placeholder={
           placeholder ??
           (type === "blocks"
@@ -281,7 +296,8 @@ export function PropertyQuestion({
       }
       placeholder={placeholder}
       aria-invalid={invalid}
-      aria-describedby={invalid ? errorId : undefined}
+      aria-describedby={described}
+      aria-required={required || undefined}
       onChange={(event) =>
         onChange(
           type === "number"

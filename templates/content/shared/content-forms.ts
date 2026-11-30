@@ -126,6 +126,11 @@ export const contentFormAnswersSchema = z
 export const contentFormSettingsSchema = z.object({
   databaseId: z.string(),
   viewId: z.string(),
+  canLimitToOrganization: z
+    .boolean()
+    .describe(
+      "Whether the collection belongs to an organization, so audience can be organization",
+    ),
   configured: z.boolean(),
   audience: z.enum(CONTENT_FORM_AUDIENCES),
   oneAnswerPerPerson: z.boolean(),
@@ -194,9 +199,20 @@ export const contentFormRefusalSchema = z.object({
 });
 export type ContentFormRefusal = z.infer<typeof contentFormRefusalSchema>;
 
+export const contentFormMediaSchema = z.object({
+  expiresAt: z.string(),
+  links: z.array(z.object({ src: z.string(), url: z.string() })),
+});
+export type ContentFormMedia = z.infer<typeof contentFormMediaSchema>;
+
 export const contentFormReadSchema = z.object({
   title: z.string(),
   canvas: z.string().nullable(),
+  media: contentFormMediaSchema
+    .nullable()
+    .describe(
+      "Links that open the private images on the form's page until expiresAt, one per image src in canvas; null when the page has none",
+    ),
   questions: z.array(contentFormQuestionSchema),
   answerSchema: z.record(z.string(), z.unknown()),
   answering: z.object({

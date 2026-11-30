@@ -355,7 +355,8 @@ export default function Root() {
     target.focus();
   }, []);
 
-  const isPublicPath = location.pathname.startsWith("/p/");
+  const isFormLinkPath = location.pathname.startsWith("/form/");
+  const isPublicPath = location.pathname.startsWith("/p/") || isFormLinkPath;
 
   const contentToaster = <Sonner closeButton position="bottom-left" />;
 
@@ -376,12 +377,12 @@ export default function Root() {
           }}
         >
           <Toaster />
-          {isPublicPath ? (
+          {isFormLinkPath ? (
+            <Outlet />
+          ) : (
             <PublicAgentShell>
               <Outlet />
             </PublicAgentShell>
-          ) : (
-            <Outlet />
           )}
         </AppProviders>
       </AppToolkitProvider>

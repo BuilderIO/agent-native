@@ -14,6 +14,7 @@ import { and, eq, isNull } from "drizzle-orm";
 import { getDb, schema } from "../server/db/index.js";
 import { documentAttributionActor } from "../server/lib/document-attribution.js";
 import { firstRow } from "../server/lib/first-row.js";
+import { privateMediaAgentLinks } from "../server/lib/private-media-agent-links.js";
 import type { ContentDatabaseView } from "../shared/api.js";
 import {
   CONTENT_FORM_AUDIENCES,
@@ -30,6 +31,10 @@ import {
   type ContentFormSettings,
   type ContentFormSubmitResult,
 } from "../shared/content-forms.js";
+import {
+  contentFormCanvasClips,
+  contentFormLinkCanvas,
+} from "../shared/form-link-canvas.js";
 import { FORM_TITLE_QUESTION_KEY } from "../shared/form-question-block.js";
 import { lockContentDatabaseMutation } from "./_content-database-mutation-lock.js";
 import {
@@ -136,10 +141,13 @@ function parseContentFormAudience(value: string): ContentFormAudience {
 export function contentFormSettings(
   form: ContentFormIdentity,
   row: ContentFormRow | undefined,
+  database: Pick<ContentDatabaseRow, "orgId">,
 ): ContentFormSettings {
+  const canLimitToOrganization = !!database.orgId;
   if (!row) {
     return {
       ...form,
+      canLimitToOrganization,
       configured: false,
       audience: "signed_in",
       oneAnswerPerPerson: false,
@@ -151,6 +159,7 @@ export function contentFormSettings(
   }
   return {
     ...form,
+    canLimitToOrganization,
     configured: true,
     audience: parseContentFormAudience(row.audience),
     oneAnswerPerPerson: row.oneAnswerPerPerson === 1,
@@ -314,6 +323,7 @@ export async function configureContentForm(
     const current = contentFormSettings(
       form,
       await readContentFormRow(lockedDb, form),
+      database,
     );
     const keepsLivePage =
       input.keepLivePage === true &&
@@ -377,7 +387,11 @@ export async function configureContentForm(
         ),
       );
   });
-  return contentFormSettings(form, await readContentFormRow(getDb(), form));
+  return contentFormSettings(
+    form,
+    await readContentFormRow(getDb(), form),
+    database,
+  );
 }
 
 export async function getContentFormSettings(
@@ -388,6 +402,7 @@ export async function getContentFormSettings(
   return contentFormSettings(
     identity,
     await readContentFormRow(getDb(), identity),
+    database,
   );
 }
 
@@ -569,9 +584,23 @@ export async function readContentFormByLink(
       : linked.settings.oneAnswerPerPerson === 1 && latest
         ? alreadyAnswered(latest)
         : null;
+  const shownCanvas = canvas
+    ? contentFormLinkCanvas(
+        canvas.content,
+        questions.map((question) => question.key),
+      )
+    : null;
+  const media =
+    canvas && shownCanvas
+      ? await privateMediaAgentLinks({
+          documentId: canvas.documentId,
+          content: shownCanvas,
+        })
+      : undefined;
   return {
     title: contentFormTitle(linked, canvas),
-    canvas: canvas?.content ?? null,
+    canvas: shownCanvas,
+    media: media ? { expiresAt: media.expiresAt, links: media.links } : null,
     questions: questions.map(publicContentFormQuestion),
     answerSchema: contentFormAnswerSchema(questions),
     answering: {
@@ -581,6 +610,25 @@ export async function readContentFormByLink(
     },
     sent: sent.map((submission) => contentFormReceipt(submission)),
   };
+}
+
+export async function readContentFormClipPage(
+  link: string,
+  recordingId: string,
+  ctx?: ActionRunContext,
+): Promise<{ documentId: string; orgId: string | null } | null> {
+  const linked = await resolveLinkedContentForm(link);
+  const { refusal } = await contentFormSender(linked, ctx);
+  if (refusal) refuseContentForm(refusal);
+  const { questions, canvas } = await linkFormQuestions(linked);
+  if (!canvas) return null;
+  const shown = contentFormLinkCanvas(
+    canvas.content,
+    questions.map((question) => question.key),
+  );
+  return contentFormCanvasClips(shown).has(recordingId)
+    ? { documentId: canvas.documentId, orgId: linked.database.orgId }
+    : null;
 }
 
 function submittedMessage(receipt: ContentFormReceipt) {

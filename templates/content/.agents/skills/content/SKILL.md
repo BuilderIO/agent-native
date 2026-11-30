@@ -184,6 +184,23 @@ is its column's name.
   Someone only the page is shared with gets the page and the columns its
   questions ask, and nothing else of the collection.
 
+### Sharing A Form
+
+A form's sharing lives in its Share form panel, beside Share on the form's
+page and on the collection's Form view; `configure-content-form` and
+`get-content-form-settings` are the same settings for agents. The panel sets
+who's answering (`anonymous`, `signed_in`, or `organization`, offered only when
+`canLimitToOrganization` is true), one answer per person (signed-in forms
+only), whether it's accepting answers, and the thank-you message, and copies
+or replaces the link (`rotateLink`; the old link stops working at once).
+
+The link opens `/form/<token>`, which shows only the form's page and its
+questions to whoever the link lets in, with nothing else of the collection.
+To answer a form for your person, use `get-content-form` and
+`submit-content-form`; the link page uses the same pair. Never send someone a
+collection page or row link in place of the form's link: answering doesn't
+mean reading.
+
 ### Slack Follow-ups And Corrections
 
 A follow-up in an existing Slack thread is not automatically a new intake. Read

@@ -568,6 +568,7 @@ describe("Content forms: reading a form by its link", () => {
       "answerSchema",
       "answering",
       "canvas",
+      "media",
       "questions",
       "sent",
       "title",
