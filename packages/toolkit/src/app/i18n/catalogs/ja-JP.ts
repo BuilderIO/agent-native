@@ -3264,6 +3264,45 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsModel.chatgptReconnect": "再接続",
   "settingsModel.chatgptSelectAccount": "ChatGPTアカウント",
   "settingsModel.chatgptUsageLimit": "ChatGPTプランの使用上限に達しました。",
+  "settingsModel.t3CodeTitle": "T3 Code",
+  "settingsModel.t3CodeDescription":
+    "コメントで Claude Code と Codex をメンションできます。T3 Code を通じて、あなたのコンピューター上で、あなた自身のプランで動作します。",
+  "settingsModel.t3CodeConnect": "接続",
+  "settingsModel.t3CodeReadOnly": "読み取り専用",
+  "settingsModel.t3CodeCanStart": "スレッドを開始可能",
+  "settingsModel.t3CodeReadOnlyHint":
+    "読み取り専用ではスレッドを開始できません。再接続して Supervised 以上を選ぶと、エージェントが返信できます。",
+  "settingsModel.t3CodeNoAgents":
+    "T3 Code に Claude Code も Codex もサインインしていません。",
+  "settingsModel.t3CodeSignInAgain":
+    "{{date}} に T3 から再サインインを求められます。",
+  "settingsModel.t3CodeReconnectHint":
+    "T3 Code がこのサインインを終了しました。再接続すると、もう一度エージェントをメンションできます。",
+  "settingsModel.t3CodeUnreachable":
+    "T3 Code に接続できません。起動していること、このコンピューターで T3 Connect がオンになっていることを確認してください。",
+  "settingsModel.t3CodeDialogTitle": "T3 Code を接続",
+  "settingsModel.t3CodeDialogDescription":
+    "メンションはあなたのコンピューター上の T3 Code に送られます。Claude Code と Codex のサインイン情報はそこに残り、このアプリからは見えません。",
+  "settingsModel.t3CodeDialogStep1":
+    "T3 Code で Settings › Environments を開き、このコンピューターのメニューから Copy MCP URL を選びます。",
+  "settingsModel.t3CodeDialogStep2":
+    "ここに貼り付けます。このアプリがコンピューターに届くよう、T3 Connect をオンにしておく必要があります。",
+  "settingsModel.t3CodeAddressLabel": "T3 Code の MCP URL",
+  "settingsModel.t3CodeAccessHint":
+    "次に、このアプリに何を許可するかを T3 Code が尋ねます。エージェントが返信できるよう Supervised 以上を選んでください。",
+  "settingsModel.t3CodeContinue": "T3 Code へ進む",
+  "settingsModel.t3CodeChecking": "確認中…",
+  "settingsModel.t3CodeAddressHttp":
+    "T3 Connect の https アドレスを使ってください。http のアドレスではサインインを完了できません。",
+  "settingsModel.t3CodeAddressInvalid":
+    "Web アドレスではありません。T3 Code の Copy MCP URL でコピーしてください。",
+  "settingsModel.t3CodeAddressNotMcp":
+    "アドレスは /mcp で終わる必要があります。T3 Code の Copy MCP URL でコピーしてください。",
+  "settingsModel.t3CodeAddressUnreachable":
+    "そのアドレスで T3 Code に接続できません。T3 Code でこのコンピューターの T3 Connect をオンにし、Copy MCP URL のアドレスを使ってください。",
+  "settingsModel.t3CodeDisconnectTitle": "T3 Code の接続を解除しますか？",
+  "settingsModel.t3CodeDisconnectDescription":
+    "Claude Code と Codex が @ メニューから消え、T3 Code にこのサインインの終了を依頼します。いつでも再接続できます。",
   "settingsModel.checkAgain": "もう一度確認",
   "settingsModel.checkedJustNow": "たった今確認しました。",
   "settingsModel.checkedOn": "{{date}} に確認しました。",
@@ -4016,6 +4055,76 @@ const messages: ToolkitAgentChatTranslation = {
   "filters.views.yours": "自分のビュー",
   "filters.views.team": "全員と共有中",
   "filters.views.menu": "{{name}} のオプション",
+  "filters.menu.title": "フィルター",
+  "filters.menu.where": "条件",
+  "filters.menu.either": "いずれか",
+  "filters.menu.both": "両方",
+  "filters.menu.allOf": "すべて",
+  "filters.menu.wholeGroup": "グループ全体",
+  "filters.menu.everyLine": "すべての行",
+  "filters.menu.joinLabel": "{{line}} の前の「{{word}}」。変更",
+  "filters.menu.theGroup": "グループ",
+  "filters.menu.nowWord": "「{{word}}」になりました",
+  "filters.menu.nowWordWhole": "{{scope}}で「{{word}}」になりました",
+  "filters.menu.boxEither": "グループ: いずれか 1 つに合えばよい",
+  "filters.menu.boxAll": "グループ: すべての行に合う必要がある",
+  "filters.menu.addFilter": "フィルターを追加",
+  "filters.menu.addGroup": "グループを追加",
+  "filters.menu.addToGroup": "グループに追加",
+  "filters.menu.already": "{{field}} はすでにフィルターです",
+  "filters.menu.closeLine": "このフィルターを閉じる",
+  "filters.menu.removeLine": "フィルターを削除: {{line}}",
+  "filters.menu.removed": "{{line}} を削除しました",
+  "filters.menu.cleared": "フィルターをクリアしました",
+  "filters.menu.moreFor": "{{line}} のその他の操作",
+  "filters.menu.moreForGroup": "このグループのその他の操作",
+  "filters.menu.turnIntoGroup": "グループにする",
+  "filters.menu.groupWith": "{{line}} とグループにする",
+  "filters.menu.takeOut": "グループから出す",
+  "filters.menu.takenOut": "グループから出しました",
+  "filters.menu.ungroup": "グループを解除",
+  "filters.menu.ungrouped": "グループを解除しました",
+  "filters.menu.removeGroup": "グループを削除",
+  "filters.menu.duplicated": "複製しました",
+  "filters.menu.dragHandle": "{{line}} をドラッグ",
+  "filters.menu.dragStart": "{{line}} を持ち上げました",
+  "filters.menu.dragOver": "{{line}}: {{place}}",
+  "filters.menu.dragBefore": "{{line}} の前",
+  "filters.menu.dragEndOfList": "末尾",
+  "filters.menu.dragEndOfGroup": "グループの末尾",
+  "filters.menu.dragEnd": "{{line}} をドロップしました",
+  "filters.menu.dragCancel": "{{line}} を元の場所に戻しました",
+  "filters.menu.cantMoveThere":
+    "グループは 2 階層までのため、そこには移動できません",
+  "filters.menu.clear": "フィルターをクリア",
+  "filters.menu.remove": "削除",
+  "filters.menu.duplicate": "複製",
+  "filters.menu.none": "フィルターはありません。",
+  "settingsShell.appGroup.connectToYourAgent": "エージェントに接続",
+  "settingsShell.appGroup.connectToYourAgentDescription":
+    "Claude、ChatGPT、Codex、Cursor、CLI エージェントからこのアプリを開いて操作するためのワンクリックプロンプトを表示します。",
+  "settingsShell.appGroup.googleBrokerRevoke": "取り消す",
+  "settingsShell.appGroup.googleBrokerAccount": "Google アカウントを選択",
+  "settingsShell.appGroup.googleBrokerAllow": "ID の一覧表示を許可",
+  "settingsShell.appGroup.googleBroker": "アプリ間の Google アクセス",
+  "settingsShell.appGroup.googleBrokerDescription":
+    "承認済みアプリが Dispatch 経由で Google サービスを使用できるようにします。",
+  "settingsShell.appGroup.googleSuiteConnect": "Googleを一度だけ接続",
+  "settingsShell.appGroup.googleSuiteConnectDescription":
+    "GmailまたはカレンダーをつなぐとMailとカレンダーの両方の権限をまとめて確認するため、同じGoogleアカウントで再ログインなしに両方を使えます。",
+  "googleServices.ready": "利用可能",
+  "googleServices.allow": "許可",
+  "googleServices.reconnect": "再接続",
+  "googleServices.retry": "再試行",
+  "googleServices.loadFailed": "Googleのアクセス状況を確認できませんでした。",
+  "connectAgent.pillLabel": "エージェントに接続",
+  "connectAgent.copiedLabel": "プロンプトをコピーしました",
+  "connectAgent.copyFailed": "プロンプトをコピーできませんでした",
+  "connectAgent.menuItem": "エージェントに接続",
+  "connectAgent.copiedToast":
+    "プロンプトをコピーしました — Claude、ChatGPT、Codex、またはエージェントに貼り付けてください",
+  "connectAgent.pillAriaLabel":
+    "このアプリをエージェントに接続するプロンプトをコピー",
 };
 
 export default messages;

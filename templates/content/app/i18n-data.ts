@@ -3,6 +3,7 @@ import { creativeContextMessagesByLocale } from "@agent-native/creative-context/
 
 import { commentAttributionMessagesByLocale } from "../shared/comment-attribution-messages";
 import { analyticsChartMessagesByLocale } from "./analytics-chart-messages";
+import { backlinkMessagesByLocale } from "./backlink-messages";
 import { builderAutosaveMessagesByLocale } from "./builder-autosave-messages";
 import { clipEmbedMessagesByLocale } from "./clip-embed-messages";
 import { designScreenMessagesByLocale } from "./design-screen-messages";
@@ -12,7 +13,9 @@ import {
 } from "./discussion-messages";
 import { importMessagesByLocale } from "./import-messages";
 import { linkCardMessagesByLocale } from "./link-card-messages";
+import { pageCheckMessagesByLocale } from "./page-check-messages";
 import { trashMessagesByLocale } from "./trash-messages";
+import { trashRetentionMessagesByLocale } from "./trash-retention-messages";
 
 const databaseMessages = {
   githubLinkTitle: "Link a GitHub folder",
@@ -399,6 +402,7 @@ const databaseMessages = {
   newProperty: "New property",
   newViewName: "New view name",
   nextDatabasePage: "Next collection page",
+  previewPosition: "{{index}} of {{total}}",
   nextMonth: "Next month",
   nextTimelineRange: "Next timeline range",
   noRowsMatchThisView: "No rows match this view",
@@ -419,6 +423,25 @@ const databaseMessages = {
   rowOptions: "Row options",
   search: "Search",
   saveForEveryone: "Save for everyone",
+  notSaved: "Not saved",
+  notSavedNote: "Only you see these changes.",
+  resetToSavedView: "Reset to saved view",
+  savedForEveryone: "Saved for everyone",
+  undo: "Undo",
+  undoSaveSavedSince:
+    "Someone saved this view since, so it stays as they left it.",
+  sortedBy: "Sorted by",
+  sortDragHandle: "Drag {{sort}}",
+  removeSortLine: "Remove sort: {{sort}}",
+  filterShowingWhere: "Showing rows where",
+  filterRowShown: "{{count}} row shown",
+  filterRowsShown: "{{count}} rows shown",
+  filterNone: "No filters. Every row shows.",
+  filterAnd: "and",
+  filterNoRowsMatchSearch: "No rows in this view match “{{search}}”",
+  filterRowHiddenBy: "“{{row}}” does, but a filter hides it:",
+  filterAGroup: "a group of filters",
+  filterAndMore: "and {{count}} more",
   filterRows: "rows",
   searchBuilderModels: "Search Builder models",
   searchGroupProperties: "Search group properties",
@@ -470,7 +493,6 @@ const databaseMessages = {
   checkingBuilderConnection: "Checking Builder connection",
   clear: "Clear",
   clearAll: "Clear all",
-  clearFilters: "Clear filters",
   clearSearchAndFilters: "Clear search and filters",
   clearSort: "Clear sort",
   clearSorts: "Clear sorts",
@@ -1002,6 +1024,10 @@ const editorPropertiesMessages = {
   remove: "Remove",
   removeFileOrMedia: "Remove {{name}}",
   removeOption: "Remove option {{name}}",
+  optionInUse:
+    "{{name}} is still in use. Move its rows to another option and take it out of view filters, then remove it.",
+  optionKeptByRule:
+    "A rule depends on {{name}}, so it can't be removed until the rule changes.",
   removePerson: "Remove {{name}}",
   renameOption: "Rename option {{name}}",
   reorderOption: "Reorder option {{name}}",
@@ -1335,6 +1361,7 @@ const editorToolbarMessages = {
 };
 
 const editorSlashMessages = {
+  ai: "AI",
   audio: "Audio",
   audioDescription: "Upload or embed audio",
   basicBlocks: "Basic blocks",
@@ -2001,6 +2028,25 @@ const enUS = {
     historyGroupGitHub: "Synced from GitHub",
     historyGroupOperation: "Operation",
     historyGroupRestore: "Restore",
+    historyGroupUndo: "Undo",
+    historyGroupAgentUndo: "Agent undo",
+    historyViewChanges: "View changes",
+    historyChangesLoadError: "Could not load these changes.",
+    historyChangesNone: "No changes to show here.",
+    historyChangesInParts:
+      "Someone else edited the page in between, so these changes show in parts.",
+    historyChangesMore: "Showing the first 100 changes.",
+    historyUndoChanges: "Undo these changes",
+    historyUndoingChanges: "Undoing…",
+    historyUndoTooMany:
+      "Too many changes to undo in one step. Restore a checkpoint instead.",
+    historyUndoFailed: "Could not undo these changes.",
+    historyChangesUndone: "Changes undone.",
+    historyUndoAlreadyDone: "These changes are already undone.",
+    historyUndoPartly:
+      "Undone, except blocks someone edited since, which stay as they are. Here’s what these changes did to them.",
+    historyUndoNothing:
+      "Nothing undone: someone edited every changed block since, so they stay as they are. Here’s what these changes did to them.",
     historyLoadError: "Could not load version history.",
     historyLoadMore: "Load more",
     historyLinkedLocalRestoreUnavailable:
@@ -2134,6 +2180,25 @@ const enUS = {
     mentionPeople: "People",
     mentionPeopleLoadFailed: "Couldn't load people.",
     mentionAgents: "Agents",
+    mentionYourAgents: "Your agents",
+    t3AgentDescription: "Your plan, through T3 Code",
+    t3AgentAuthor: "{{agent}}, for {{name}}",
+    t3PickThread: "Choose the thread {{agent}} answers in",
+    t3SearchThreads: "Search {{agent}} threads",
+    t3NewThread: "New thread",
+    t3PickedThread: "Picked thread",
+    t3LastAnsweredHere: "Last answered on this page",
+    t3OtherThreads: "Recent threads",
+    t3NoThreads: "No threads match.",
+    t3ThreadsLoadFailed: "Couldn't reach T3 Code to list threads.",
+    t3Sending: "Sending to {{agent}}…",
+    t3Working: "{{agent}} is working in {{thread}}…",
+    t3NeedsYou: "{{agent}} is waiting on you in T3 Code.",
+    t3OpenInT3: "Open in T3 Code",
+    t3Failed: "{{agent}} couldn't answer: {{reason}}",
+    t3FailedUnknown: "something went wrong.",
+    t3Unreachable:
+      "Can't reach T3 Code right now. Content keeps trying while this page is open.",
     identityPerson: "Person",
     identityEffort: "Effort",
     identityRan: "Ran",
@@ -2192,11 +2257,28 @@ const enUS = {
     aiCancelled: "AI request stopped",
     aiStop: "Stop",
     aiStopping: "Stopping…",
+    aiSuggestionReady: "Suggested an edit",
+    aiBusyInThread:
+      "AI is still working in this thread. Wait for its answer or stop it, then send again.",
+    aiFailedNoReason: "The AI stopped without saying why.",
+    aiStoppedEarly: "The AI stopped before finishing.",
+    aiStoppedRateLimited:
+      "The AI provider is limiting requests right now. Wait a minute, then retry.",
+    aiStoppedTimeLimit: "The AI reached its time limit before finishing.",
+    aiSignInToUse: "Sign in to use",
     aiReplyToAi: "Reply to AI",
     aiReplyingToAi: "Replying to AI",
     aiOpenConversation: "Open AI conversation",
     aiConversationPrefill: "Continue this comment conversation…",
     aiConversationUnavailable: "This AI conversation is unavailable.",
+    aiRetryRefusedNewer:
+      "AI is already answering a newer message in this thread.",
+    aiRetryRefusedStarted: "This AI request has already started again.",
+    aiRetryRefusedResolved: "Reopen the thread to retry.",
+    aiRetryRefusedEditApplied:
+      "AI already edited the page for this message. Check the edit instead of retrying.",
+    aiRetryRefusedViewOnly:
+      "Agents can only view this page, so AI can't answer comments on it.",
     aiFollowUpYou: "You",
     aiFollowUpIncomplete: "This response ended before it finished.",
     aiRequestCouldNotBeConfirmed: "The AI request could not be confirmed",
@@ -2521,10 +2603,13 @@ const enUS = {
     workspaces: "Workspaces",
   },
   trash: trashMessagesByLocale["en-US"],
+  trashRetention: trashRetentionMessagesByLocale["en-US"],
   contentImport: importMessagesByLocale["en-US"],
   clipEmbed: clipEmbedMessagesByLocale["en-US"],
   analyticsChart: analyticsChartMessagesByLocale["en-US"],
   linkCard: linkCardMessagesByLocale["en-US"],
+  pageChecks: pageCheckMessagesByLocale["en-US"],
+  backlinks: backlinkMessagesByLocale["en-US"],
   designScreen: designScreenMessagesByLocale["en-US"],
   builderAutosave: builderAutosaveMessagesByLocale["en-US"],
 };
@@ -2589,10 +2674,13 @@ function mergeMessages(overrides: PartialMessages): Messages {
     localFiles: { ...enUS.localFiles, ...overrides.localFiles },
     sidebar: { ...enUS.sidebar, ...overrides.sidebar },
     trash: enUS.trash,
+    trashRetention: enUS.trashRetention,
     contentImport: enUS.contentImport,
     clipEmbed: enUS.clipEmbed,
     analyticsChart: enUS.analyticsChart,
     linkCard: enUS.linkCard,
+    pageChecks: enUS.pageChecks,
+    backlinks: enUS.backlinks,
     designScreen: enUS.designScreen,
     builderAutosave: enUS.builderAutosave,
     creativeContext: {
@@ -3115,10 +3203,13 @@ function mergeMessagesForLocale(
     },
     sidebar: { ...base.sidebar, ...rawLiteralOverrides.sidebar },
     trash: trashMessagesByLocale[locale],
+    trashRetention: trashRetentionMessagesByLocale[locale],
     contentImport: importMessagesByLocale[locale],
     clipEmbed: clipEmbedMessagesByLocale[locale],
     analyticsChart: analyticsChartMessagesByLocale[locale],
     linkCard: linkCardMessagesByLocale[locale],
+    pageChecks: pageCheckMessagesByLocale[locale],
+    backlinks: backlinkMessagesByLocale[locale],
     designScreen: designScreenMessagesByLocale[locale],
     builderAutosave: builderAutosaveMessagesByLocale[locale],
   };

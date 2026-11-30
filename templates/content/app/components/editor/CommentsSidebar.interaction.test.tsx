@@ -73,6 +73,17 @@ vi.mock("@/hooks/use-comments", async () => {
 vi.mock("@/hooks/use-mention-members", () => ({
   useMentionMembers: () => ({ data: [] }),
 }));
+const notify = vi.hoisted(() => vi.fn());
+vi.mock("sonner", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("sonner")>();
+  return {
+    ...actual,
+    toast: Object.assign((...args: Parameters<typeof actual.toast>) => {
+      notify(...args);
+      return actual.toast(...args);
+    }, actual.toast),
+  };
+});
 vi.mock("@agent-native/core/client/hooks", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@agent-native/core/client/hooks")>()),
   useAvatarUrl: () => null,
@@ -594,6 +605,120 @@ describe("comment review interactions", () => {
         [members[0], members[1]],
         true,
       );
+    });
+
+    it("hands focus on to the card past a proposal decided from the keyboard", () => {
+      const onDecideSuggestionProposal = vi.fn();
+      const members = [
+        piece("one", "k:0", "Teh"),
+        piece("two", "k:1", "recieve"),
+      ];
+      const lone = {
+        ...piece("three", "k:2", "files"),
+        proposalId: null,
+      } as ResourceSuggestion;
+      const options = { onDecideSuggestionProposal };
+      render(null, [], "history", {
+        ...options,
+        suggestions: [...members, lone],
+      });
+      const acceptAll = container.querySelector<HTMLButtonElement>(
+        "[data-suggestion-proposal-decision='accepted']",
+      );
+      if (!acceptAll) throw new Error("The proposal has no Accept all");
+      acceptAll.focus();
+      act(() => {
+        acceptAll.dispatchEvent(
+          new MouseEvent("click", { bubbles: true, cancelable: true }),
+        );
+      });
+      expect(onDecideSuggestionProposal).toHaveBeenCalledWith(
+        "proposal",
+        "accepted",
+        members,
+      );
+
+      render(null, [], "history", { ...options, suggestions: [lone] });
+      expect(container.querySelector("[data-suggestion-proposal]")).toBeNull();
+      const next = container.querySelector(
+        "[data-suggestion-id='three'] [data-thread-card]",
+      );
+      expect(next).not.toBeNull();
+      expect(document.activeElement).toBe(next);
+    });
+
+    it("finds the decided card again when deciding a proposal's first rebuilds the group", () => {
+      const onDecideSuggestionProposal = vi.fn();
+      const one = piece("one", "k:0", "Teh");
+      const two = piece("two", "k:1", "recieve");
+      const lone = {
+        ...piece("three", "k:2", "files"),
+        proposalId: null,
+      } as ResourceSuggestion;
+      const options = { onDecideSuggestionProposal, activeSuggestionId: "one" };
+      render(null, [], "inline", {
+        ...options,
+        suggestions: [one, two, lone],
+      });
+      const cardOf = (id: string) =>
+        container.querySelector(
+          `[data-suggestion-id='${id}'] [data-thread-card]`,
+        );
+      const before = cardOf("one");
+      expect(before).not.toBeNull();
+      const accept = acceptIn("one");
+      accept.focus();
+      act(() => {
+        accept.dispatchEvent(
+          new MouseEvent("click", { bubbles: true, cancelable: true }),
+        );
+      });
+
+      render(null, [], "inline", {
+        ...options,
+        suggestions: [{ ...one, status: "accepted" }, two, lone],
+      });
+      const rebuilt = cardOf("one");
+      expect(rebuilt).not.toBeNull();
+      expect(rebuilt).not.toBe(before);
+      expect(document.activeElement).toBe(rebuilt);
+    });
+
+    it("keeps focus on a proposal that stays listed after Accept all", () => {
+      const onDecideSuggestionProposal = vi.fn();
+      const members = [
+        piece("one", "k:0", "Teh"),
+        piece("two", "k:1", "recieve"),
+      ];
+      const options = { onDecideSuggestionProposal };
+      render(null, [], "history", { ...options, suggestions: members });
+      act(() => replyState.setHistoryFilters({ status: "all" }));
+      const acceptAll = container.querySelector<HTMLButtonElement>(
+        "[data-suggestion-proposal-decision='accepted']",
+      );
+      if (!acceptAll) throw new Error("The proposal has no Accept all");
+      acceptAll.focus();
+      act(() => {
+        acceptAll.dispatchEvent(
+          new MouseEvent("click", { bubbles: true, cancelable: true }),
+        );
+      });
+
+      render(null, [], "history", {
+        ...options,
+        suggestions: members.map((member) => ({
+          ...member,
+          status: "accepted" as const,
+        })),
+      });
+      expect(
+        container.querySelector("[data-suggestion-proposal-decision]"),
+      ).toBeNull();
+      const header = container.querySelector(
+        "[data-suggestion-proposal='proposal'] > button[aria-expanded]",
+      );
+      expect(header).not.toBeNull();
+      expect(document.activeElement).toBe(header);
     });
 
     it("shows what a one-piece unit replaces, where cards would read alike", () => {
@@ -1700,6 +1825,32 @@ describe("comment review interactions", () => {
       documentId: "fixture",
     });
     expect(replyDraft.draft.text).toBe(sent);
+    expect(notify).toHaveBeenCalledWith("comments.aiBusyInThread");
+  });
+
+  it("says AI is still working when Send to AI comes during its run", async () => {
+    const start = vi.fn();
+    actions.modelsReady = true;
+    render("one", undefined, "inline", {
+      commentAi: {
+        ...commentAiWith(start),
+        startingThreadIds: new Set(["one"]),
+      },
+    });
+    await type("one more thing");
+    act(() =>
+      replyDraft.setAiDraft({
+        mode: "suggest",
+        selection: { model: "model", engine: "engine", provider: "provider" },
+      }),
+    );
+    await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
+    await clickAiSend();
+
+    expect(notify).toHaveBeenCalledWith("comments.aiBusyInThread");
+    expect(actions.create).not.toHaveBeenCalled();
+    expect(start).not.toHaveBeenCalled();
+    expect(replyDraft.draft.text).toContain("one more thing");
   });
 
   it("restores the draft of a busy AI reply even when taking the reply back fails", async () => {

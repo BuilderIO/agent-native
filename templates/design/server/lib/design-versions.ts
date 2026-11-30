@@ -1898,18 +1898,59 @@ export async function restoreDesignVersion(args: {
           );
           const claimedIds = new Set<string>();
           const restoreFiles: RestoreFile[] = [];
-
-          for (const targetFile of target.files) {
-            const byId = targetFile.id
+          const matches = target.files.map((targetFile) => ({
+            targetFile,
+            existing: targetFile.id
               ? currentById.get(targetFile.id)
-              : undefined;
-            const byFilename = currentByFilename.get(targetFile.filename);
-            if (byId && byFilename && byId.id !== byFilename.id) {
+              : currentByFilename.get(targetFile.filename),
+          }));
+          const matchedIds = new Set(
+            matches.flatMap(({ existing }) => (existing ? [existing.id] : [])),
+          );
+
+          for (const currentFile of lockedFiles) {
+            if (matchedIds.has(currentFile.id)) continue;
+            const deleteResult = await tx
+              .delete(schema.designFiles)
+              .where(designFileRevisionWhere(currentFile));
+            const affected = affectedRowCount(deleteResult);
+            if (affected === 0) {
               throw new DesignVersionRestoreConflictError(
-                `Design version has conflicting identity for "${targetFile.filename}".`,
+                "A design file changed while history was being restored. Refresh and try again.",
               );
             }
-            const existing = byId ?? byFilename;
+            if (affected === undefined) {
+              const confirmed = firstRow(
+                await tx
+                  .select({ id: schema.designFiles.id })
+                  .from(schema.designFiles)
+                  .where(eq(schema.designFiles.id, currentFile.id))
+                  .limit(1),
+              );
+              if (confirmed) {
+                throw new DesignVersionRestoreConflictError(
+                  "A design file changed while history was being restored. Refresh and try again.",
+                );
+              }
+            }
+          }
+
+          for (const { targetFile, existing } of matches) {
+            if (!existing || existing.filename === targetFile.filename) {
+              continue;
+            }
+            const parkResult = await tx
+              .update(schema.designFiles)
+              .set({ filename: `.restoring-${existing.id}` })
+              .where(designFileRevisionWhere(existing));
+            if (affectedRowCount(parkResult) === 0) {
+              throw new DesignVersionRestoreConflictError(
+                "A design file changed while history was being restored. Refresh and try again.",
+              );
+            }
+          }
+
+          for (const { targetFile, existing } of matches) {
             let id = existing?.id ?? targetFile.id ?? nanoid();
             if (claimedIds.has(id)) {
               throw new DesignVersionRestoreConflictError(
@@ -1994,33 +2035,6 @@ export async function restoreDesignVersion(args: {
                 createdAt: targetFile.createdAt ?? updatedAt,
                 updatedAt,
               });
-            }
-          }
-
-          for (const currentFile of lockedFiles) {
-            if (claimedIds.has(currentFile.id)) continue;
-            const deleteResult = await tx
-              .delete(schema.designFiles)
-              .where(designFileRevisionWhere(currentFile));
-            const affected = affectedRowCount(deleteResult);
-            if (affected === 0) {
-              throw new DesignVersionRestoreConflictError(
-                "A design file changed while history was being restored. Refresh and try again.",
-              );
-            }
-            if (affected === undefined) {
-              const confirmed = firstRow(
-                await tx
-                  .select({ id: schema.designFiles.id })
-                  .from(schema.designFiles)
-                  .where(eq(schema.designFiles.id, currentFile.id))
-                  .limit(1),
-              );
-              if (confirmed) {
-                throw new DesignVersionRestoreConflictError(
-                  "A design file changed while history was being restored. Refresh and try again.",
-                );
-              }
             }
           }
 

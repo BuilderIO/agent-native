@@ -59,6 +59,7 @@ import {
   dismissFigmaPasteImageNotice,
   figmaPasteImageNoticeDismissed,
 } from "@/lib/figma-paste-image-notice";
+import { isSvgFile } from "@/lib/svg-paste";
 
 import { measurePreparedCloneVisualOffset } from "../clone-and-pen-edit";
 import {
@@ -886,6 +887,10 @@ export function useEditorClipboard({
 
   const getScreenContentRef = useRef(getScreenContent);
   getScreenContentRef.current = getScreenContent;
+  const applyLocalContentUpdateRef = useRef(applyLocalContentUpdate);
+  applyLocalContentUpdateRef.current = applyLocalContentUpdate;
+  const getFreshActiveContentRef = useRef(getFreshActiveContent);
+  getFreshActiveContentRef.current = getFreshActiveContent;
   const uploadImageFileForHtmlRef = useRef<(file: File) => Promise<string>>(
     async () => "",
   );
@@ -1150,31 +1155,39 @@ export function useEditorClipboard({
     [uploadImageFileForHtml],
   );
 
+  const filesInsertableWithStorage = useCallback(
+    (files: File[]) => {
+      const insertable = canUploadDesignMedia
+        ? files
+        : files.filter((file) => isSvgFile(file));
+      if (insertable.length < files.length) requestFileStorageSetup();
+      return insertable;
+    },
+    [canUploadDesignMedia, requestFileStorageSetup],
+  );
+
   const handlePastedImageFiles = useCallback(
     (
       files: File[],
       target?: PastedImageFilesTarget | PastedImageFilesClientAnchor,
     ) => {
-      if (files.length === 0) return false;
-      if (!canUploadDesignMedia) {
-        requestFileStorageSetup();
-        return false;
-      }
+      const insertable = filesInsertableWithStorage(files);
+      if (insertable.length === 0) return false;
       return runPastedImageFiles(
         {
           activeFile,
           activeFileIdRef,
           applyFileContentUpdate,
           applyFileContentUpdateRef,
-          applyLocalContentUpdate,
+          applyLocalContentUpdate: (content, options) =>
+            applyLocalContentUpdateRef.current(content, options),
           boardFileId,
           canEditDesign,
           canvasContainerRef,
           getVisibleCanvasRect: () => visibleCanvasRectRef.current?.() ?? null,
           canvasFrameGeometryById,
-          getFreshActiveContent,
-          getFreshActivePreviewContent,
-          getScreenContent,
+          getFreshActiveContent: () => getFreshActiveContentRef.current(),
+          getScreenContent: (screenId) => getScreenContentRef.current(screenId),
           overviewScreens,
           overviewSelectedScreenIds,
           pasteCascadeRef,
@@ -1189,7 +1202,7 @@ export function useEditorClipboard({
           viewModeRef,
           zoom,
         },
-        files,
+        insertable,
         target,
       );
     },
@@ -1197,14 +1210,10 @@ export function useEditorClipboard({
       activeFile?.id,
       activeFileIdRef,
       applyFileContentUpdate,
-      applyLocalContentUpdate,
       boardFileId,
       canEditDesign,
-      canUploadDesignMedia,
+      filesInsertableWithStorage,
       canvasFrameGeometryById,
-      getFreshActiveContent,
-      getFreshActivePreviewContent,
-      getScreenContent,
       overviewScreens,
       overviewSelectedScreenIds,
       replacePreviewContent,
@@ -1214,7 +1223,6 @@ export function useEditorClipboard({
       selectionRevisionRef,
       selectInsertedLayers,
       t,
-      requestFileStorageSetup,
       uploadMediaFileForHtml,
       zoom,
     ],
@@ -1248,6 +1256,7 @@ export function useEditorClipboard({
                 x: (frame?.width ?? screen?.width ?? 0) / 2,
                 y: (frame?.height ?? screen?.height ?? 0) / 2,
               },
+              cascade: true,
             }
           : undefined,
       );
@@ -1266,72 +1275,12 @@ export function useEditorClipboard({
       files: File[],
       targetFileId: string,
       localPoint: { x: number; y: number },
-    ) => {
-      if (files.length === 0) return;
-      if (!canUploadDesignMedia) {
-        requestFileStorageSetup();
-        return;
-      }
-      return runPastedImageFiles(
-        {
-          activeFile,
-          activeFileIdRef,
-          applyFileContentUpdate,
-          applyFileContentUpdateRef,
-          applyLocalContentUpdate,
-          boardFileId,
-          canEditDesign,
-          canvasContainerRef,
-          getVisibleCanvasRect: () => visibleCanvasRectRef.current?.() ?? null,
-          canvasFrameGeometryById,
-          getFreshActiveContent,
-          getFreshActivePreviewContent,
-          getScreenContent,
-          overviewScreens,
-          overviewSelectedScreenIds,
-          pasteCascadeRef,
-          registerPendingPastedMedia,
-          isPendingPastedMediaCancelled,
-          clearPendingPastedMedia,
-          replacePreviewContent,
-          selectionRevisionRef,
-          selectInsertedLayers,
-          t,
-          uploadMediaFileForHtml,
-          viewModeRef,
-          zoom,
-        },
-        files,
-        { fileId: targetFileId, point: localPoint },
-      );
-    },
-    [
-      activeFile?.id,
-      activeFileIdRef,
-      applyFileContentUpdate,
-      applyLocalContentUpdate,
-      boardFileId,
-      canEditDesign,
-      canUploadDesignMedia,
-      canvasContainerRef,
-      canvasFrameGeometryById,
-      getFreshActiveContent,
-      getFreshActivePreviewContent,
-      getScreenContent,
-      overviewScreens,
-      overviewSelectedScreenIds,
-      replacePreviewContent,
-      registerPendingPastedMedia,
-      isPendingPastedMediaCancelled,
-      clearPendingPastedMedia,
-      selectionRevisionRef,
-      selectInsertedLayers,
-      t,
-      requestFileStorageSetup,
-      uploadMediaFileForHtml,
-      viewModeRef,
-      zoom,
-    ],
+    ) =>
+      handlePastedImageFiles(files, {
+        fileId: targetFileId,
+        point: localPoint,
+      }),
+    [handlePastedImageFiles],
   );
 
   const handleDesignMediaFiles = useCallback(

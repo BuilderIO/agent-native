@@ -887,6 +887,16 @@ const messages = {
     contacts: {
       noContactSelected: "Kein Kontakt ausgewählt",
     },
+    summary: {
+      summarize: "Zusammenfassen",
+      hide: "Zusammenfassung ausblenden",
+      label: "Zusammenfassung",
+      summarizing: "Wird zusammengefasst…",
+      failed: "Diese Unterhaltung konnte nicht zusammengefasst werden.",
+      refreshFailed: "Diese Zusammenfassung konnte nicht aktualisiert werden.",
+      needsModel:
+        "Zusammenfassungen brauchen ein KI-Modell. Nutze Builder.io kostenlos oder füge einen API-Schlüssel hinzu.",
+    },
     contactPanel: {
       addToPanel: "Zu diesem Bereich hinzufügen",
       builtIn: "Integriert",
@@ -919,10 +929,29 @@ const messages = {
       attachmentsLoadError: "Dateien konnten nicht geladen werden.",
       noAttachments: "Noch keine Dateien",
       moreAttachments: "{{count}} weitere",
+      meetings: "Termine",
+      meetingsUpcoming: "Anstehend",
+      meetingsPast: "Vergangen",
+      noMeetings: "Keine Termine",
+      meetingsLoadError: "Termine konnten nicht geladen werden.",
+      meetingsCalendarUnreachable: "Calendar ist nicht erreichbar.",
+      meetingsPartial: "Einige Kalender konnten nicht gelesen werden.",
+      noCalendar: "Kein Kalender verbunden",
+      setUpCalendar: "Calendar einrichten",
+      openInCalendar: "In Calendar öffnen",
+      untitledMeeting: "(Ohne Titel)",
     },
     readingPane: {
       empty: "Keine E-Mail ausgewählt",
       resizeList: "Größe der E-Mail-Liste ändern",
+      openHint: "Drücke J oder Enter, um sie zu öffnen.",
+      reopenHint:
+        "Drücke Enter, um sie erneut zu öffnen, oder J für die nächste E-Mail.",
+      noSubject: "(kein Betreff)",
+    },
+    list: {
+      newMailAbove_one: "{{count}} neu",
+      newMailAbove_other: "{{count}} neu",
     },
   },
   agent: {

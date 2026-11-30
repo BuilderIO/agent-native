@@ -35,7 +35,16 @@ function deferred<T>() {
 }
 
 describe("runSaveFileContent source version", () => {
-  it("waits for the queued outbox entry and keeps it replayable after a failed save", async () => {
+  it.each([
+    ["network failure", new TypeError("Failed to fetch")],
+    [
+      "account switch",
+      Object.assign(new Error("Account changed"), {
+        status: 412,
+        errorCode: "save_actor_changed",
+      }),
+    ],
+  ] as const)("replays the journaled save after %s", async (_reason, error) => {
     const pending: FileContentSaveRequest = {
       id: "screen-outbox-stall",
       content: "<main>saved</main>",
@@ -96,7 +105,7 @@ describe("runSaveFileContent source version", () => {
       current: {},
     };
     const mutateAsync = vi.fn(async () => {
-      throw new TypeError("Failed to fetch");
+      throw error;
     });
     const acknowledgeOutboxEntry = vi.fn(
       async (acknowledgedEntry: DesignSaveOutboxEntry) => {
@@ -1141,7 +1150,13 @@ describe("runSaveFileContent source version", () => {
       operationRevision: 1,
       expectedVersionHash: "hash-of-original-source",
     };
-    const setQueryData = vi.fn();
+    const callOrder: string[] = [];
+    const setQueryData = vi.fn((_queryKey: unknown, _updater: unknown) => {
+      callOrder.push("setQueryData");
+    });
+    const onPersistedFileVersion = vi.fn(() => {
+      callOrder.push("onPersistedFileVersion");
+    });
     const fileSaveChainsRef: SaveFileContentArgs["fileSaveChainsRef"] = {
       current: {},
     };
@@ -1155,6 +1170,7 @@ describe("runSaveFileContent source version", () => {
       latestFileSaveForUnloadRef: { current: {} },
       rollbackPendingLocalFileContent: vi.fn(),
       markPendingLocalFileContent: vi.fn(),
+      onPersistedFileVersion,
       queryClient: {
         setQueryData,
         invalidateQueries: vi.fn(),
@@ -1174,6 +1190,11 @@ describe("runSaveFileContent source version", () => {
     runSaveFileContent(args, pending);
     await fileSaveChainsRef.current[pending.id];
 
+    expect(onPersistedFileVersion).toHaveBeenCalledWith(pending.id, {
+      content: pending.content,
+      updatedAt: "saved-version",
+    });
+    expect(callOrder).toEqual(["onPersistedFileVersion", "setQueryData"]);
     expect(setQueryData).toHaveBeenCalledWith(
       ["action", "get-design", { id: designId, includeFileContent: false }],
       expect.any(Function),

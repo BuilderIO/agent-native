@@ -1050,6 +1050,7 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription: "一個 HTML 檔案；外部資源可能需要網路連線。",
     livePreview: {
       share: "分享即時預覽",
       instructions:
@@ -1552,6 +1553,8 @@ export default {
     returnToCurrentScreen: "返回目前頁面",
     openScreenOverview: "開啟頁面總覽",
     currentScreen: "目前頁面",
+    viewSettingOverviewOnly: "在頁面概覽中可用",
+    viewSettingPageOnly: "開啟頁面時可用",
     screenOverview: "頁面總覽",
     devicePreview: "設備預覽",
     devices: {
@@ -2019,6 +2022,10 @@ export default {
     toggleCommentsHide: "隱藏留言",
     sendTo: "傳送到",
     sendToAgents: "智慧代理",
+    pasteUnavailable: "複製一個圖層或圖片後即可貼上",
+    pasteToReplaceUnavailable: "僅複製一個圖層或圖片即可取代所選內容",
+    pastePropsUnavailable: "複製圖層的屬性後即可貼上",
+    removeAutoLayoutUnavailable: "所選內容未使用自動版面",
     copyAgentPrompt: "複製智慧代理提示詞",
   },
   layersPanel: {
@@ -2054,6 +2061,7 @@ export default {
     bringToFront: "移到最上層",
     sendBackward: "下移一層",
     sendToBack: "移到最下層",
+    arrangeUnavailable: "請在可編輯的設計中選取圖層以調整順序",
     pasteToReplace: "貼上以取代",
     frameSelection: "將選取範圍建立畫框",
     flipHorizontal: "水平翻轉",
