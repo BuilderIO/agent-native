@@ -17,6 +17,8 @@ import {
   vi,
 } from "vitest";
 
+const SLEEP_CHART = vi.hoisted(() => "/api/uploads/sleep-chart.png");
+
 const mocks = vi.hoisted(() => ({
   read: {
     current: undefined as unknown,
@@ -76,6 +78,11 @@ vi.mock("@/components/editor/VisualEditor", async () => {
     await import("@/components/editor/form-canvas/form-canvas-context");
   const { FormQuestionRead } =
     await import("@/components/editor/form-canvas/FormQuestionBlock");
+  const { useFormMediaSrc } =
+    await import("@/components/editor/form-canvas/form-media-links");
+  const PageImage = () => (
+    <img data-testid="page-image" alt="" src={useFormMediaSrc(SLEEP_CHART)} />
+  );
   return {
     VisualEditor: ({ content }: { content: string }) => {
       const fill = useContext(FormCanvasContext);
@@ -83,6 +90,7 @@ vi.mock("@/components/editor/VisualEditor", async () => {
       return (
         <>
           <p data-testid="page-body">{content.split("\n")[0]}</p>
+          <PageImage />
           {[...fill.questions].map(([blockId, question]) => (
             <FormQuestionRead
               key={blockId}
@@ -166,7 +174,12 @@ function loaded(read: ContentFormRead) {
     isFetching: false,
     data: read,
     error: null,
-    refetch: vi.fn(),
+    refetch: vi.fn(
+      async (): Promise<{ isError: boolean; error: unknown }> => ({
+        isError: false,
+        error: null,
+      }),
+    ),
   };
 }
 
@@ -177,7 +190,12 @@ function refused(errorCode: string) {
     isFetching: false,
     data: undefined,
     error: Object.assign(new Error(errorCode), { errorCode, status: 403 }),
-    refetch: vi.fn(),
+    refetch: vi.fn(
+      async (): Promise<{ isError: boolean; error: unknown }> => ({
+        isError: false,
+        error: null,
+      }),
+    ),
   };
 }
 
@@ -1218,6 +1236,145 @@ describe("a form shown inline on another page", () => {
       vi.advanceTimersByTime(60_000);
     });
     expect(read.refetch).toHaveBeenCalledOnce();
+  });
+
+  it("keeps the form and what's typed when reading it again fails, lets a Submit on its way finish once, and tries again later", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    const read = loaded(
+      studyForm({
+        media: {
+          expiresAt: new Date(Date.now() + 60 * 60_000).toISOString(),
+          links: [],
+        },
+      }),
+    );
+    const unavailable = Object.assign(new Error("Service unavailable"), {
+      status: 503,
+    });
+    read.refetch.mockImplementation(async () => {
+      mocks.read.current = {
+        ...read,
+        isError: true,
+        error: unavailable,
+      };
+      return { isError: true, error: unavailable };
+    });
+    mocks.read.current = read;
+    const submitted = deferred<unknown>();
+    mocks.callAction.mockReturnValueOnce(submitted.promise);
+    await showInline();
+    type(input("name"), "Ada");
+    type(input("bedtime"), "2026-11-29");
+    await act(async () => {
+      button("formShare.submit")?.click();
+    });
+
+    await act(async () => {
+      vi.advanceTimersByTime(55 * 60_000);
+    });
+    await showInline();
+
+    expect(read.refetch).toHaveBeenCalledOnce();
+    expect(input("name")?.value).toBe("Ada");
+    await act(async () =>
+      submitted.resolve({
+        outcome: "submitted",
+        replayed: false,
+        message: "",
+        receipt: receipt(),
+      }),
+    );
+    expect(submitCalls()).toHaveLength(1);
+    expect(container.textContent).toContain(
+      "Thanks! We'll email you about your first night.",
+    );
+    const readsBeforeRetry = read.refetch.mock.calls.length;
+    await act(async () => {
+      vi.advanceTimersByTime(14_000);
+    });
+    expect(read.refetch).toHaveBeenCalledTimes(readsBeforeRetry);
+    await act(async () => {
+      vi.advanceTimersByTime(1_000);
+    });
+    expect(read.refetch).toHaveBeenCalledTimes(readsBeforeRetry + 1);
+  });
+
+  it("shows the page's notice once reading the form again says its link was replaced, and stops reading it", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    const read = loaded(
+      studyForm({
+        media: {
+          expiresAt: new Date(Date.now() + 60 * 60_000).toISOString(),
+          links: [],
+        },
+      }),
+    );
+    const replaced = refused("form_not_found");
+    read.refetch.mockImplementation(async () => {
+      mocks.read.current = { ...replaced, refetch: read.refetch };
+      return { isError: true, error: replaced.error };
+    });
+    mocks.read.current = read;
+    const unreadable = (code: string) => <p data-testid="explained">{code}</p>;
+    await showInline({ unreadable });
+
+    await act(async () => {
+      vi.advanceTimersByTime(55 * 60_000);
+    });
+    await showInline({ unreadable });
+    await act(async () => {
+      vi.advanceTimersByTime(10 * 60_000);
+    });
+
+    expect(
+      container.querySelector('[data-testid="explained"]')?.textContent,
+    ).toBe("form_not_found");
+    expect(input("name")).toBeNull();
+    expect(read.refetch).toHaveBeenCalledOnce();
+  });
+
+  it("swaps in new image links without redrawing the page, so focus and the caret stay in the field", async () => {
+    const canvas = [
+      `![Sleep chart](${SLEEP_CHART})`,
+      studyForm().canvas ?? "",
+    ].join("\n");
+    mocks.read.current = loaded(
+      studyForm({
+        canvas,
+        media: {
+          expiresAt: new Date(Date.now() + 60 * 60_000).toISOString(),
+          links: [{ src: SLEEP_CHART, url: "https://media.example/first" }],
+        },
+      }),
+    );
+    await showInline();
+    const name = input("name");
+    type(name, "Ada");
+    act(() => {
+      name?.focus();
+      name?.setSelectionRange(1, 1);
+    });
+
+    mocks.read.current = loaded(
+      studyForm({
+        canvas,
+        media: {
+          expiresAt: new Date(Date.now() + 120 * 60_000).toISOString(),
+          links: [{ src: SLEEP_CHART, url: "https://media.example/second" }],
+        },
+      }),
+    );
+    await showInline();
+
+    expect(
+      container
+        .querySelector('[data-testid="page-image"]')
+        ?.getAttribute("src"),
+    ).toBe("https://media.example/second");
+    expect(input("name")).toBe(name);
+    expect(document.activeElement).toBe(name);
+    expect(name?.selectionStart).toBe(1);
+    expect(name?.value).toBe("Ada");
   });
 
   it("moves focus to the thank-you message once it's on screen, however late the page draws it", async () => {

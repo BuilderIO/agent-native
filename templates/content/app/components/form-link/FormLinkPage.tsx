@@ -17,7 +17,6 @@ import {
   type ContentFormReceipt,
 } from "@shared/content-forms";
 import { formPageFillBlocks } from "@shared/form-canvas";
-import { withContentFormMediaLinks } from "@shared/form-link-canvas";
 import {
   IconCheck,
   IconLink,
@@ -43,6 +42,10 @@ import {
   FormCanvasContext,
   type FormCanvasFillValue,
 } from "@/components/editor/form-canvas/form-canvas-context";
+import {
+  formMediaLinks,
+  FormMediaLinksContext,
+} from "@/components/editor/form-canvas/form-media-links";
 import {
   createLatestWinsQueue,
   type LatestWinsQueue,
@@ -80,8 +83,10 @@ const SERVER_DRAFT_DELAY_MS = 800;
 
 const MEDIA_LINK_REFRESH_LEAD_MS = 5 * 60_000;
 const MEDIA_LINK_REFRESH_MIN_MS = 60_000;
+const MEDIA_LINK_RETRY_FIRST_MS = 15_000;
+const MEDIA_LINK_RETRY_MAX_MS = 5 * 60_000;
 
-const UNSETTLED_REFUSALS: ReadonlySet<string> = new Set([
+const FORM_REFUSALS: ReadonlySet<string> = new Set([
   "form_not_found",
   "form_unavailable",
   "sign_in_required",
@@ -328,14 +333,28 @@ function FormLinkRead({
     if (!mediaExpiresAt) return;
     const expiresAt = Date.parse(mediaExpiresAt);
     if (!Number.isFinite(expiresAt)) return;
-    const timer = setTimeout(
-      () => void refetchRead(),
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const refresh = async (retryMs: number) => {
+      const result = await refetchRead();
+      if (cancelled || !result.isError) return;
+      if (FORM_REFUSALS.has(errorCodeOf(result.error) ?? "")) return;
+      timer = setTimeout(
+        () => void refresh(Math.min(retryMs * 2, MEDIA_LINK_RETRY_MAX_MS)),
+        retryMs,
+      );
+    };
+    timer = setTimeout(
+      () => void refresh(MEDIA_LINK_RETRY_FIRST_MS),
       Math.max(
         expiresAt - Date.now() - MEDIA_LINK_REFRESH_LEAD_MS,
         MEDIA_LINK_REFRESH_MIN_MS,
       ),
     );
-    return () => clearTimeout(timer);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
   }, [mediaExpiresAt, refetchRead]);
 
   const [senderChange, setSenderChange] = useState<SenderChange | null>(null);
@@ -361,6 +380,10 @@ function FormLinkRead({
   }, [read, senderRefreshes]);
   const readMoved =
     read.isError && errorCodeOf(read.error) === "sender_changed";
+  const shown =
+    read.isError && FORM_REFUSALS.has(errorCodeOf(read.error) ?? "")
+      ? undefined
+      : read.data;
   const hadForm = read.data !== undefined;
   const [movedFor, setMovedFor] = useState<string | null>(null);
   useEffect(() => {
@@ -383,7 +406,7 @@ function FormLinkRead({
   ) {
     return <FormLinkSkeleton />;
   }
-  if (read.isError) {
+  if (read.isError && shown === undefined) {
     const code = errorCodeOf(read.error);
     if (
       unreadable &&
@@ -438,14 +461,15 @@ function FormLinkRead({
       </QueryErrorFrame>
     );
   }
-  if (host && read.data.hostIsFormPage) return host.formPage;
+  if (shown === undefined) return <FormLinkSkeleton />;
+  if (host && shown.hostIsFormPage) return host.formPage;
   return (
     <FormLinkAnswering
       key={owner}
       controls={controls}
       token={token}
       owner={owner}
-      read={read.data}
+      read={shown}
       signedInEmail={signedInEmail}
       reload={() => void read.refetch()}
       senderChange={senderChange}
@@ -724,16 +748,13 @@ function FormLinkAnswering({
         : null),
     [read.canvas, read.questions],
   );
-  const canvas = useMemo(
-    () =>
-      page === null
-        ? null
-        : withContentFormMediaLinks(page, read.media?.links ?? []),
-    [page, read.media],
+  const mediaLinks = useMemo(
+    () => formMediaLinks(read.media?.links ?? []),
+    [read.media],
   );
   const placed = useMemo(
-    () => (canvas === null ? null : formPageFillBlocks(canvas)),
-    [canvas],
+    () => (page === null ? null : formPageFillBlocks(page)),
+    [page],
   );
   const questions = useMemo(
     () =>
@@ -938,7 +959,7 @@ function FormLinkAnswering({
       const outcomeUnknown =
         typeof failed.status !== "number" ||
         failed.status >= 500 ||
-        (carried && UNSETTLED_REFUSALS.has(code ?? ""));
+        (carried && FORM_REFUSALS.has(code ?? ""));
       if (!outcomeUnknown) settle(key);
       if (code === "sender_changed") {
         onSenderChanged(
@@ -1113,26 +1134,28 @@ function FormLinkAnswering({
         {title}
         <ClipFormLinkContext.Provider value={token}>
           <FormCanvasContext.Provider value={fill}>
-            <BlockRegistryProvider
-              registry={formLinkBlockRegistry}
-              ctx={blockContext}
-            >
-              <div
-                className="form-canvas--fill min-w-0"
-                inert={pending || attempt !== null}
+            <FormMediaLinksContext.Provider value={mediaLinks}>
+              <BlockRegistryProvider
+                registry={formLinkBlockRegistry}
+                ctx={blockContext}
               >
-                {canvas !== null ? (
-                  <Suspense fallback={<Skeleton className="h-24 w-full" />}>
-                    <VisualEditor
-                      key={`${generation}:${canvas}`}
-                      content={placed?.content ?? canvas}
-                      onChange={() => {}}
-                      editable={false}
-                    />
-                  </Suspense>
-                ) : null}
-              </div>
-            </BlockRegistryProvider>
+                <div
+                  className="form-canvas--fill min-w-0"
+                  inert={pending || attempt !== null}
+                >
+                  {page !== null ? (
+                    <Suspense fallback={<Skeleton className="h-24 w-full" />}>
+                      <VisualEditor
+                        key={`${generation}:${page}`}
+                        content={placed?.content ?? page}
+                        onChange={() => {}}
+                        editable={false}
+                      />
+                    </Suspense>
+                  ) : null}
+                </div>
+              </BlockRegistryProvider>
+            </FormMediaLinksContext.Provider>
           </FormCanvasContext.Provider>
         </ClipFormLinkContext.Provider>
         <form

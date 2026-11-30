@@ -5,7 +5,6 @@ import {
   contentFormCanvasClips,
   contentFormCanvasMediaIds,
   contentFormLinkCanvas,
-  withContentFormMediaLinks,
   withoutUngrantedContentFormMedia,
 } from "./form-link-canvas";
 import { formQuestionBlockRaw } from "./form-question-block";
@@ -149,37 +148,5 @@ describe("the private images a form's link shows", () => {
     expect(shown).toContain("(https://cdn.example/moon.png)");
     expect(shown).not.toContain("Borrowed scan");
     expect(shown).not.toContain("Lookalike");
-  });
-});
-
-describe("withContentFormMediaLinks", () => {
-  it("points each private image at its own link and leaves the rest", () => {
-    const content = canvas(
-      `![Diary](/api/private-media/${IMAGE})`,
-      `![Other](/api/private-media/${OTHER_IMAGE})`,
-    );
-    const shown = withContentFormMediaLinks(content, [
-      {
-        src: `/api/private-media/${IMAGE}`,
-        url: `https://content.example/api/private-media/${IMAGE}?agent_access=one`,
-      },
-    ]);
-    expect(shown).toContain(`${IMAGE}?agent_access=one`);
-    expect(shown).toContain(`(/api/private-media/${OTHER_IMAGE})`);
-    expect(withContentFormMediaLinks(content, [])).toBe(content);
-  });
-
-  it("replaces only an image whose whole source is the granted one", () => {
-    const content = canvas(
-      `![Outside](https://cdn.example/proxy?u=/api/private-media/${IMAGE})`,
-      `See [the original](https://cdn.example/api/private-media/${IMAGE}).`,
-    );
-    const shown = withContentFormMediaLinks(content, [
-      {
-        src: `/api/private-media/${IMAGE}`,
-        url: `https://content.example/api/private-media/${IMAGE}?agent_access=one`,
-      },
-    ]);
-    expect(shown).not.toContain("agent_access");
   });
 });
