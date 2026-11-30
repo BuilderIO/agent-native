@@ -23,6 +23,36 @@ export function shouldBlockPresentPageNavigation(
   return state.commentsOpen || state.commentMode;
 }
 
+/** Space belongs to a focused control, which it activates. */
+export function isPresentControlKey(
+  key: string,
+  target: EventTarget | null,
+): boolean {
+  return (
+    key === " " &&
+    target instanceof Element &&
+    target.closest("a[href], button, input, select, textarea") !== null
+  );
+}
+
+/** The screen a links-bridge message from the preview points at, if any. */
+export function resolvePresentLinkTarget(
+  filenames: readonly string[],
+  data: unknown,
+): number | null {
+  if (!data || typeof data !== "object") return null;
+  const { type, screen } = data as { type?: unknown; screen?: unknown };
+  if (type !== "prototype-navigate" || typeof screen !== "string") return null;
+  const normalize = (path: string) =>
+    path
+      .replace(/^\.?\//, "")
+      .replace(/\.html?$/i, "")
+      .toLowerCase();
+  const target = normalize(screen);
+  const index = filenames.findIndex((name) => normalize(name) === target);
+  return index < 0 ? null : index;
+}
+
 export const PRESENT_FORWARDED_KEY_MESSAGE = "agent-native:present-key";
 
 export const PRESENT_KEY_FORWARDER_SCRIPT = `<script data-agent-native-present-keys>(function(){var keys={Escape:1,ArrowLeft:1,ArrowRight:1};document.addEventListener("keydown",function(e){if(e.defaultPrevented||!keys[e.key]||e.metaKey||e.ctrlKey||e.altKey)return;var t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;parent.postMessage({type:"${PRESENT_FORWARDED_KEY_MESSAGE}",key:e.key},"*");});})();</script>`;

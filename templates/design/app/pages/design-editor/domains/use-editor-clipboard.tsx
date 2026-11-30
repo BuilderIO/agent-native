@@ -203,6 +203,7 @@ export function useEditorClipboard({
     clearRedoStacks,
     captureCurrentSelection,
     syncUndoRedoState,
+    recordFileCreationHistoryEntry,
   } = editorHistory;
   const {
     canEditDesign,
@@ -704,6 +705,7 @@ export function useEditorClipboard({
           canEditDesign,
           canvasFrameGeometryById,
           createFileMutation,
+          designDataJsonRef,
           files,
           getVisibleCanvasRect: () => visibleCanvasRectRef.current?.() ?? null,
           id,
@@ -711,6 +713,7 @@ export function useEditorClipboard({
           pasteCascadeRef,
           queryClient,
           queueFrameGeometrySave,
+          recordFileCreationHistoryEntry,
           setActiveFileId,
           setActiveTool,
           setOverviewSelectedScreenIds,
@@ -732,6 +735,7 @@ export function useEditorClipboard({
       overviewScreens,
       queryClient,
       queueFrameGeometrySave,
+      recordFileCreationHistoryEntry,
       t,
     ],
   );
