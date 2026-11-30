@@ -6,6 +6,7 @@ import type {
   ContentFormQuestion,
 } from "@shared/content-forms";
 import type { FormPageFillBlock } from "@shared/form-canvas";
+import { formQuestionBlockRaw } from "@shared/form-question-block";
 
 import type {
   FormCanvasColumn,
@@ -50,6 +51,21 @@ export function formLinkColumns(
       },
     ]),
   );
+}
+
+export function formLinkQuestionsPage(
+  questions: readonly ContentFormQuestion[],
+): string {
+  return questions
+    .map((question, index) =>
+      formQuestionBlockRaw(`form-link-question-${index}`, {
+        propertyId: question.key,
+        required: question.required,
+        ...(question.help ? { help: question.help } : {}),
+        ...(question.placeholder ? { placeholder: question.placeholder } : {}),
+      }),
+    )
+    .join("\n\n");
 }
 
 export function formLinkQuestionsByBlock(

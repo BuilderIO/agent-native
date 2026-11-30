@@ -38,6 +38,10 @@ import {
   FormCanvasContext,
   type FormCanvasFillValue,
 } from "@/components/editor/form-canvas/form-canvas-context";
+import {
+  createLatestWinsQueue,
+  type LatestWinsQueue,
+} from "@/components/editor/form-canvas/latest-wins-queue";
 import { QueryErrorState } from "@/components/QueryErrorState";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -48,13 +52,17 @@ import {
   formLinkColumns,
   formLinkProblemsByQuestion,
   formLinkQuestionsByBlock,
+  formLinkQuestionsPage,
   type FormLinkAnswers,
 } from "./form-link-answers";
 import {
   clearFormLinkBrowserDraft,
   formLinkBrowserStorage,
+  formLinkDraftOwner,
+  formLinkTabStorage,
+  markFormLinkSignIn,
   newFormLinkIdempotencyKey,
-  readFormLinkBrowserDraft,
+  restoreFormLinkBrowserDraft,
   writeFormLinkBrowserDraft,
 } from "./form-link-drafts";
 
@@ -147,12 +155,15 @@ function FormLinkNotice({
   );
 }
 
-function SignInButton() {
+function SignInButton({ token }: { token: string }) {
   const t = useT();
   return (
     <Button
       type="button"
-      onClick={() => window.location.assign(formLinkSignInHref())}
+      onClick={() => {
+        markFormLinkSignIn(formLinkTabStorage(), token);
+        window.location.assign(formLinkSignInHref());
+      }}
     >
       {t("formShare.signIn")}
     </Button>
@@ -161,11 +172,17 @@ function SignInButton() {
 
 export function FormLinkPage({ token }: { token: string }) {
   const t = useT();
-  const { session } = useSession();
+  const { session, status, retry } = useSession();
+  const known = status === "authenticated" || status === "unauthenticated";
+  const signedInEmail =
+    status === "authenticated" ? (session?.email ?? null) : null;
+  const owner = formLinkDraftOwner(signedInEmail);
   const read = useActionQuery<ContentFormRead>(
     "get-content-form",
     { link: token },
     {
+      enabled: known,
+      queryKeyScope: [owner],
       retry: false,
       refetchOnWindowFocus: false,
       staleTime: 5 * 60_000,
@@ -176,7 +193,14 @@ export function FormLinkPage({ token }: { token: string }) {
     if (title) document.title = title;
   }, [title]);
 
-  if (read.isPending) return <FormLinkSkeleton />;
+  if (status === "unavailable") {
+    return (
+      <main className="flex min-h-screen bg-background">
+        <QueryErrorState onRetry={retry} retrying={false} />
+      </main>
+    );
+  }
+  if (!known || read.isPending) return <FormLinkSkeleton />;
   if (read.isError) {
     const code = errorCodeOf(read.error);
     if (code === "form_not_found") {
@@ -200,7 +224,7 @@ export function FormLinkPage({ token }: { token: string }) {
         <FormLinkNotice
           icon={<IconLock size={22} />}
           message={t("formShare.signInRequired")}
-          action={<SignInButton />}
+          action={<SignInButton token={token} />}
         />
       );
     }
@@ -210,8 +234,8 @@ export function FormLinkPage({ token }: { token: string }) {
           icon={<IconUsersGroup size={22} />}
           message={t("formShare.organizationOnly")}
           detail={
-            session?.email
-              ? t("formShare.signedInAs", { email: session.email })
+            signedInEmail
+              ? t("formShare.signedInAs", { email: signedInEmail })
               : undefined
           }
         />
@@ -228,10 +252,11 @@ export function FormLinkPage({ token }: { token: string }) {
   }
   return (
     <FormLinkAnswering
-      key={token}
+      key={owner}
       token={token}
+      owner={owner}
       read={read.data}
-      signedInEmail={session?.email ?? null}
+      signedInEmail={signedInEmail}
       reload={() => void read.refetch()}
     />
   );
@@ -319,22 +344,28 @@ function SentLine({ receipt }: { receipt: ContentFormReceipt }) {
   );
 }
 
+interface DraftSaveRequest {
+  entries: ReturnType<typeof formLinkAnswerEntries>;
+  sequence: number;
+}
+
 function FormLinkAnswering({
   token,
+  owner,
   read,
   signedInEmail,
   reload,
 }: {
   token: string;
+  owner: string;
   read: ContentFormRead;
   signedInEmail: string | null;
   reload: () => void;
 }) {
   const t = useT();
   const storage = useMemo(() => formLinkBrowserStorage(), []);
-  const initial = useMemo(
-    () => readFormLinkBrowserDraft(storage, token),
-    [storage, token],
+  const [initial] = useState(() =>
+    restoreFormLinkBrowserDraft(storage, formLinkTabStorage(), token, owner),
   );
   const [answers, setAnswers] = useState<FormLinkAnswers>(() =>
     initial.status === "draft"
@@ -365,8 +396,31 @@ function FormLinkAnswering({
   const [pending, setPending] = useState(false);
   const sending = useRef(false);
   const [draftSave, setDraftSave] = useState<DraftSave>("idle");
-  const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const saving = useRef<Promise<unknown> | null>(null);
+  const saveTimer = useRef<{
+    timer: ReturnType<typeof setTimeout>;
+    request: DraftSaveRequest;
+  } | null>(null);
+  const saveSequence = useRef(0);
+  const unmounted = useRef(false);
+  const saveQueue = useRef<LatestWinsQueue<string, DraftSaveRequest> | null>(
+    null,
+  );
+  const draftSaves = useCallback(() => {
+    saveQueue.current ??= createLatestWinsQueue<string, DraftSaveRequest>(
+      async (link, request) => {
+        if (unmounted.current) return;
+        await callAction("save-content-form-draft", {
+          link,
+          answers: request.entries,
+        });
+        if (request.sequence === saveSequence.current) setDraftSave("saved");
+      },
+      (_link, request) => {
+        if (request.sequence === saveSequence.current) setDraftSave("failed");
+      },
+    );
+    return saveQueue.current;
+  }, []);
   const rootRef = useRef<HTMLDivElement>(null);
   const thanksRef = useRef<HTMLHeadingElement>(null);
   const alertRef = useRef<HTMLDivElement>(null);
@@ -382,6 +436,7 @@ function FormLinkAnswering({
     { link: token },
     {
       enabled: serverDrafts,
+      queryKeyScope: [owner],
       retry: false,
       refetchOnWindowFocus: false,
       staleTime: Number.POSITIVE_INFINITY,
@@ -401,12 +456,26 @@ function FormLinkAnswering({
     setAnswers(formLinkAnswersFromEntries(read.questions, draft.answers));
   }, [read.questions, serverDraft.data]);
 
+  useEffect(() => {
+    if (refusal?.code === "already_answered") {
+      clearFormLinkBrowserDraft(storage, token, owner);
+    }
+  }, [owner, refusal?.code, storage, token]);
+
+  const page = useMemo(
+    () =>
+      read.canvas ??
+      (read.questions.length > 0
+        ? formLinkQuestionsPage(read.questions)
+        : null),
+    [read.canvas, read.questions],
+  );
   const canvas = useMemo(
     () =>
-      read.canvas === null
+      page === null
         ? null
-        : withContentFormMediaLinks(read.canvas, read.media?.links ?? []),
-    [read.canvas, read.media],
+        : withContentFormMediaLinks(page, read.media?.links ?? []),
+    [page, read.media],
   );
   const placed = useMemo(
     () => (canvas === null ? null : formPageFillBlocks(canvas)),
@@ -426,49 +495,54 @@ function FormLinkAnswering({
     [read.questions],
   );
 
+  const flushDraftSave = useCallback(() => {
+    const waiting = saveTimer.current;
+    if (!waiting) return;
+    clearTimeout(waiting.timer);
+    saveTimer.current = null;
+    draftSaves().push(token, waiting.request);
+  }, [draftSaves, token]);
+
   const saveToAccount = useCallback(
     (next: FormLinkAnswers) => {
       if (!serverDrafts) return;
-      if (saveTimer.current) clearTimeout(saveTimer.current);
+      if (saveTimer.current) clearTimeout(saveTimer.current.timer);
+      saveSequence.current += 1;
       setDraftSave("saving");
-      saveTimer.current = setTimeout(() => {
-        saveTimer.current = null;
-        const saved = callAction("save-content-form-draft", {
-          link: token,
-          answers: formLinkAnswerEntries(read.questions, next),
-        }).then(
-          () => setDraftSave("saved"),
-          () => setDraftSave("failed"),
-        );
-        saving.current = saved;
-        void saved.finally(() => {
-          if (saving.current === saved) saving.current = null;
-        });
-      }, SERVER_DRAFT_DELAY_MS);
+      const request = {
+        entries: formLinkAnswerEntries(read.questions, next),
+        sequence: saveSequence.current,
+      };
+      saveTimer.current = {
+        request,
+        timer: setTimeout(flushDraftSave, SERVER_DRAFT_DELAY_MS),
+      };
     },
-    [read.questions, serverDrafts, token],
+    [flushDraftSave, read.questions, serverDrafts],
   );
 
-  useEffect(
-    () => () => {
-      if (saveTimer.current) clearTimeout(saveTimer.current);
-    },
-    [],
-  );
+  useEffect(() => {
+    unmounted.current = false;
+    return () => {
+      unmounted.current = true;
+      if (saveTimer.current) clearTimeout(saveTimer.current.timer);
+      saveTimer.current = null;
+    };
+  }, []);
 
   const keep = useCallback(
     (next: FormLinkAnswers, key: string) => {
       const updatedAt = new Date().toISOString();
       draftAt.current = updatedAt;
       setBrowserKeeps(
-        writeFormLinkBrowserDraft(storage, token, {
+        writeFormLinkBrowserDraft(storage, token, owner, {
           answers: next,
           idempotencyKey: key,
           updatedAt,
         }),
       );
     },
-    [storage, token],
+    [owner, storage, token],
   );
 
   const answersRef = useRef(answers);
@@ -477,6 +551,7 @@ function FormLinkAnswering({
   keyRef.current = idempotencyKey;
   const setAnswer = useCallback(
     (key: string, value: FormLinkAnswers[string]) => {
+      if (sending.current) return;
       touched.current = true;
       const next = { ...answersRef.current, [key]: value };
       answersRef.current = next;
@@ -540,22 +615,22 @@ function FormLinkAnswering({
     sending.current = true;
     setPending(true);
     setFailure(null);
-    if (saveTimer.current) {
-      clearTimeout(saveTimer.current);
-      saveTimer.current = null;
-    }
-    await saving.current;
+    const sent = answersRef.current;
+    keep(sent, key);
+    flushDraftSave();
     try {
+      await draftSaves().settled(token);
       const result = await callAction("submit-content-form", {
         link: token,
         idempotencyKey: key,
-        answers: formLinkAnswerEntries(read.questions, answers),
+        answers: formLinkAnswerEntries(read.questions, sent),
       });
       if (result.outcome === "submitted") {
-        clearFormLinkBrowserDraft(storage, token);
+        clearFormLinkBrowserDraft(storage, token, owner);
         setErrors({});
         setReceipt(result.receipt);
         reload();
+        if (serverDrafts) void serverDraft.refetch();
         requestAnimationFrame(() => thanksRef.current?.focus());
         return;
       }
@@ -572,7 +647,7 @@ function FormLinkAnswering({
       const failed = failureOf(error);
       const code = errorCodeOf(error);
       if (code === "already_answered") {
-        clearFormLinkBrowserDraft(storage, token);
+        clearFormLinkBrowserDraft(storage, token, owner);
         reload();
         return;
       }
@@ -610,7 +685,6 @@ function FormLinkAnswering({
   function sendAsNew() {
     const key = newFormLinkIdempotencyKey();
     setIdempotencyKey(key);
-    keep(answers, key);
     void send(key);
   }
 
@@ -727,7 +801,7 @@ function FormLinkAnswering({
               registry={formLinkBlockRegistry}
               ctx={blockContext}
             >
-              <div className="form-canvas--fill min-w-0">
+              <div className="form-canvas--fill min-w-0" inert={pending}>
                 {canvas !== null ? (
                   <Suspense fallback={<Skeleton className="h-24 w-full" />}>
                     <VisualEditor
@@ -756,6 +830,7 @@ function FormLinkAnswering({
             alertRef={alertRef}
             onRetry={() => void send()}
             onSendAsNew={sendAsNew}
+            token={token}
           />
           {noQuestions ? (
             <p className="text-sm text-muted-foreground">
@@ -789,12 +864,14 @@ function FailureNotice({
   alertRef,
   onRetry,
   onSendAsNew,
+  token,
 }: {
   failure: Failure | null;
   hasErrors: boolean;
   alertRef: React.RefObject<HTMLDivElement | null>;
   onRetry: () => void;
   onSendAsNew: () => void;
+  token: string;
 }) {
   const t = useT();
   if (!failure && !hasErrors) return null;
@@ -854,7 +931,7 @@ function FailureNotice({
         </div>
       ) : failure?.kind === "sign_in" ? (
         <div>
-          <SignInButton />
+          <SignInButton token={token} />
         </div>
       ) : null}
     </div>

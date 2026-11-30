@@ -16,6 +16,8 @@ const mocks = vi.hoisted(() => ({
   draft: { current: undefined as unknown },
   callAction: vi.fn(),
   session: { current: null as { email: string } | null },
+  sessionStatus: { current: null as string | null },
+  queries: [] as Array<{ name: string; options: unknown }>,
   help: new Map<string, string>(),
 }));
 
@@ -29,16 +31,26 @@ vi.mock("@agent-native/core/client/hooks", () => ({
     _params: unknown,
     options?: { enabled?: boolean },
   ) => {
+    mocks.queries.push({ name, options });
+    const waiting = { data: undefined, isPending: true, refetch: vi.fn() };
+    if (options?.enabled === false) return waiting;
     if (name === "get-content-form") return mocks.read.current;
     if (name === "get-content-form-draft") {
-      return options?.enabled === false
-        ? { data: undefined, isPending: true }
-        : (mocks.draft.current ?? { data: null, isPending: false });
+      return {
+        refetch: vi.fn(),
+        ...(mocks.draft.current ?? { data: null, isPending: false }),
+      };
     }
-    return { data: undefined, isPending: true };
+    return waiting;
   },
   callAction: mocks.callAction,
-  useSession: () => ({ session: mocks.session.current }),
+  useSession: () => ({
+    session: mocks.session.current,
+    status:
+      mocks.sessionStatus.current ??
+      (mocks.session.current ? "authenticated" : "unauthenticated"),
+    retry: vi.fn(),
+  }),
 }));
 vi.mock("@agent-native/toolkit/app/blocks", () => ({
   BlockRegistryProvider: ({ children }: { children: React.ReactNode }) =>
@@ -79,7 +91,10 @@ vi.mock("@/components/editor/VisualEditor", async () => {
   };
 });
 
-import { FORM_LINK_DRAFT_PREFIX } from "./form-link-drafts";
+import {
+  FORM_LINK_DRAFT_PREFIX,
+  FORM_LINK_SIGN_IN_PREFIX,
+} from "./form-link-drafts";
 import { FormLinkPage, formLinkSignInHref } from "./FormLinkPage";
 
 const TOKEN = "AbCdEfGhIjKlMnOpQrStUvWx";
@@ -194,6 +209,9 @@ beforeEach(() => {
   mocks.read.current = loaded(studyForm());
   mocks.draft.current = undefined;
   mocks.session.current = null;
+  mocks.sessionStatus.current = null;
+  mocks.queries.length = 0;
+  window.sessionStorage.clear();
   mocks.help.clear();
   mocks.help.set("bedtime", "Your usual time on a weeknight");
   mocks.callAction.mockReset();
@@ -349,7 +367,9 @@ describe("a form's link page", () => {
       "Thanks! We'll email you about your first night.",
     );
     expect(
-      window.localStorage.getItem(`${FORM_LINK_DRAFT_PREFIX}${TOKEN}`),
+      window.localStorage.getItem(
+        `${FORM_LINK_DRAFT_PREFIX}${TOKEN}:signed-out`,
+      ),
     ).toBeNull();
   });
 
@@ -538,5 +558,300 @@ describe("a form's link page", () => {
     expect(container.textContent).not.toContain("2026-11-29");
     expect(input("name")).toBeNull();
     expect(button("formShare.submit")).toBeUndefined();
+  });
+});
+
+function deferred<T>() {
+  let resolve!: (value: T) => void;
+  let reject!: (error: unknown) => void;
+  const promise = new Promise<T>((done, fail) => {
+    resolve = done;
+    reject = fail;
+  });
+  return { promise, resolve, reject };
+}
+
+function signedInForm(overrides: Partial<ContentFormRead> = {}) {
+  return loaded(
+    studyForm({
+      answering: { as: "signed_in", canSubmit: true, refusal: null },
+      ...overrides,
+    }),
+  );
+}
+
+function callNames() {
+  return mocks.callAction.mock.calls.map(([name]) => name as string);
+}
+
+describe("who a form's link page answers as", () => {
+  it("restores nothing and reads nothing until it knows who is signed in", async () => {
+    window.localStorage.setItem(
+      `${FORM_LINK_DRAFT_PREFIX}${TOKEN}:signed-out`,
+      JSON.stringify({
+        answers: { name: "Ada" },
+        idempotencyKey: "form-link-0000000000000000",
+        updatedAt: new Date().toISOString(),
+      }),
+    );
+    mocks.sessionStatus.current = "loading";
+    await show();
+
+    expect(input("name")).toBeNull();
+    expect(container.querySelector('[aria-busy="true"]')).not.toBeNull();
+    expect(mocks.queries).toContainEqual({
+      name: "get-content-form",
+      options: expect.objectContaining({
+        enabled: false,
+        queryKeyScope: ["signed-out"],
+      }),
+    });
+  });
+
+  it("never shows or sends one account's answers to the next account signed in to the same tab", async () => {
+    mocks.session.current = { email: "sam@sleeplab.test" };
+    mocks.read.current = signedInForm();
+    mocks.callAction.mockResolvedValue({});
+    await show();
+    type(input("name"), "Sam Reyes");
+
+    mocks.session.current = { email: "riley@sleeplab.test" };
+    await show();
+
+    expect(mocks.queries).toContainEqual({
+      name: "get-content-form",
+      options: expect.objectContaining({
+        queryKeyScope: ["account:riley@sleeplab.test"],
+      }),
+    });
+    expect(input("name")?.value).toBe("");
+    expect(container.textContent).toContain(
+      'formShare.answeringAs {"email":"riley@sleeplab.test"}',
+    );
+    mocks.callAction.mockResolvedValueOnce({
+      outcome: "submitted",
+      replayed: false,
+      message: "",
+      receipt: receipt(),
+    });
+    await press("formShare.submit");
+    expect(JSON.stringify(submitCalls())).not.toContain("Sam Reyes");
+  });
+
+  it("brings back what someone typed signed out when they sign in from the link page, and then forgets the signed-out copy", async () => {
+    const assign = vi
+      .spyOn(window.location, "assign")
+      .mockImplementation(() => {});
+    mocks.callAction.mockRejectedValueOnce(
+      Object.assign(new Error("Sign in"), {
+        status: 401,
+        errorCode: "sign_in_required",
+      }),
+    );
+    await show();
+    type(input("name"), "Typed before signing in");
+    await press("formShare.submit");
+    await press("formShare.signIn");
+    expect(assign).toHaveBeenCalled();
+    expect(
+      window.sessionStorage.getItem(`${FORM_LINK_SIGN_IN_PREFIX}${TOKEN}`),
+    ).not.toBeNull();
+
+    mocks.session.current = { email: "sam@sleeplab.test" };
+    mocks.read.current = signedInForm();
+    await reopen();
+
+    expect(input("name")?.value).toBe("Typed before signing in");
+    expect(
+      window.localStorage.getItem(
+        `${FORM_LINK_DRAFT_PREFIX}${TOKEN}:signed-out`,
+      ),
+    ).toBeNull();
+    assign.mockRestore();
+  });
+});
+
+describe("sending a form's answers", () => {
+  it("resends an untouched restored draft with the same key after a reload, so a dropped response makes one record", async () => {
+    mocks.session.current = { email: "sam@sleeplab.test" };
+    mocks.read.current = signedInForm();
+    mocks.draft.current = {
+      isPending: false,
+      data: {
+        answers: [
+          { question: "name", value: "Sam, from my laptop" },
+          { question: "bedtime", value: "2026-11-28" },
+        ],
+        updatedAt: new Date(Date.now() - 60_000).toISOString(),
+        expiresAt: new Date(Date.now() + 86_400_000).toISOString(),
+      },
+    };
+    mocks.callAction.mockRejectedValueOnce(new TypeError("Failed to fetch"));
+    await show();
+    await press("formShare.submit");
+    expect(container.textContent).toContain("formShare.connectionDropped");
+
+    mocks.draft.current = { isPending: false, data: null };
+    mocks.callAction.mockResolvedValueOnce({
+      outcome: "submitted",
+      replayed: true,
+      message: "",
+      receipt: receipt(),
+    });
+    await reopen();
+    await press("formShare.submit");
+
+    const sent = submitCalls().map(([, params]) => params);
+    expect(sent).toHaveLength(2);
+    expect(sent[1]).toEqual(sent[0]);
+    expect(sent[0]).toMatchObject({
+      answers: [
+        { question: "name", value: "Sam, from my laptop" },
+        { question: "bedtime", value: "2026-11-28" },
+      ],
+    });
+  });
+
+  it("saves a draft one request at a time and sends Submit only after the last save lands", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    mocks.session.current = { email: "sam@sleeplab.test" };
+    mocks.read.current = signedInForm();
+    const saves: Array<ReturnType<typeof deferred<unknown>>> = [];
+    mocks.callAction.mockImplementation((name: string) => {
+      if (name !== "save-content-form-draft") {
+        return Promise.resolve({
+          outcome: "submitted",
+          replayed: false,
+          message: "",
+          receipt: receipt(),
+        });
+      }
+      const save = deferred<unknown>();
+      saves.push(save);
+      return save.promise;
+    });
+    await show();
+
+    type(input("name"), "S");
+    await act(async () => {
+      vi.advanceTimersByTime(1_000);
+    });
+    type(input("name"), "Sam");
+    await act(async () => {
+      vi.advanceTimersByTime(1_000);
+    });
+    expect(callNames()).toEqual(["save-content-form-draft"]);
+
+    type(input("name"), "Sam Reyes");
+    await act(async () => {
+      button("formShare.submit")?.click();
+    });
+    expect(callNames()).toEqual(["save-content-form-draft"]);
+
+    await act(async () => saves[0]?.resolve({}));
+    expect(callNames()).toEqual([
+      "save-content-form-draft",
+      "save-content-form-draft",
+    ]);
+    expect(mocks.callAction.mock.calls[1]?.[1]).toMatchObject({
+      answers: [{ question: "name", value: "Sam Reyes" }],
+    });
+
+    await act(async () => saves[1]?.resolve({}));
+    await act(async () => {
+      vi.advanceTimersByTime(5_000);
+    });
+    expect(callNames()).toEqual([
+      "save-content-form-draft",
+      "save-content-form-draft",
+      "submit-content-form",
+    ]);
+  });
+
+  it("holds the answers still while a submission is on its way", async () => {
+    const submitted = deferred<unknown>();
+    mocks.callAction.mockReturnValueOnce(submitted.promise);
+    await show();
+    type(input("name"), "Ada");
+    await act(async () => {
+      button("formShare.submit")?.click();
+    });
+
+    expect(
+      container.querySelector(".form-canvas--fill")?.hasAttribute("inert"),
+    ).toBe(true);
+    type(input("name"), "Ada Lovelace");
+    expect(submitCalls()).toHaveLength(1);
+    expect(
+      JSON.parse(
+        window.localStorage.getItem(
+          `${FORM_LINK_DRAFT_PREFIX}${TOKEN}:signed-out`,
+        ) ?? "{}",
+      ),
+    ).toMatchObject({ answers: { name: "Ada" } });
+
+    await act(async () =>
+      submitted.resolve({
+        outcome: "needs_changes",
+        message: "",
+        problems: [],
+      }),
+    );
+    expect(input("name")?.value).toBe("Ada");
+  });
+
+  it("asks a form with no page its questions in order, and sends them", async () => {
+    mocks.read.current = loaded(studyForm({ canvas: null }));
+    mocks.callAction.mockResolvedValueOnce({
+      outcome: "submitted",
+      replayed: false,
+      message: "",
+      receipt: receipt(),
+    });
+    await show();
+
+    expect(
+      [...container.querySelectorAll("[data-form-question]")].map(
+        (question) => (question as HTMLElement).dataset.formQuestion,
+      ),
+    ).toEqual(["name", "bedtime", "sleep"]);
+    expect(container.textContent).not.toContain("formShare.cantAnswer");
+    type(input("name"), "Ada");
+    type(input("bedtime"), "2026-11-29");
+    await press("formShare.submit");
+
+    expect(submitCalls()[0]?.[1]).toMatchObject({
+      answers: [
+        { question: "name", value: "Ada" },
+        { question: "bedtime", value: "2026-11-29" },
+      ],
+    });
+  });
+
+  it("forgets this browser's answers when the form says they already answered", async () => {
+    const key = `${FORM_LINK_DRAFT_PREFIX}${TOKEN}:account:sam@sleeplab.test`;
+    window.localStorage.setItem(
+      key,
+      JSON.stringify({
+        answers: { name: "Sam" },
+        idempotencyKey: "form-link-0000000000000000",
+        updatedAt: new Date().toISOString(),
+      }),
+    );
+    mocks.session.current = { email: "sam@sleeplab.test" };
+    mocks.read.current = signedInForm({
+      answering: {
+        as: "signed_in",
+        canSubmit: false,
+        refusal: { code: "already_answered", message: "already" },
+      },
+      sent: [
+        receipt({ sender: { kind: "signed_in", email: "sam@sleeplab.test" } }),
+      ],
+    });
+    await show();
+
+    expect(container.textContent).toContain("formShare.alreadyAnswered");
+    expect(window.localStorage.getItem(key)).toBeNull();
   });
 });
