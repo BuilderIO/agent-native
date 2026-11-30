@@ -15,6 +15,7 @@ import { getDb, schema } from "../server/db/index.js";
 import {
   announceContentRecordsCreated,
   contentRecordOrigin,
+  type ContentRecordOriginContext,
 } from "../server/lib/content-record-events.js";
 import {
   documentCreationAttribution,
@@ -1666,7 +1667,7 @@ async function updateInsideTransaction(
 async function announceCreatedRow(
   context: MutationContext,
   result: ContentDatabaseRowMutationResult,
-  ctx: Pick<ActionRunContext, "caller"> | undefined,
+  ctx: ContentRecordOriginContext | undefined,
 ) {
   const { receipt } = result;
   if (
@@ -1689,7 +1690,7 @@ async function announceCreatedRow(
 
 export async function createDatabaseRow(
   input: CreateDatabaseRowMutationInput,
-  ctx?: Pick<ActionRunContext, "caller">,
+  ctx?: ContentRecordOriginContext,
 ): Promise<ContentDatabaseRowMutationResult> {
   const initial = await loadContext(input.target, "editor");
   const inputDigest = databaseMutationPayloadDigest("create", input);

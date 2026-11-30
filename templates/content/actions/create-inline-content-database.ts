@@ -6,6 +6,7 @@ import { z } from "zod";
 import { getDb, schema } from "../server/db/index.js";
 import {
   announceContentRecordsCreated,
+  contentRecordOrigin,
   type CreatedContentRecord,
 } from "../server/lib/content-record-events.js";
 import type { CreateInlineDatabaseResponse } from "../shared/api.js";
@@ -38,14 +39,17 @@ export default defineAction({
         "A page table to fill the collection with, when one is turned into it: each row's first cell titles its row, and each later column becomes a text property",
       ),
   }),
-  run: async ({
-    hostDocumentId,
-    title,
-    description,
-    newDocumentId,
-    ownerBlockId: requestedOwnerBlockId,
-    table,
-  }): Promise<CreateInlineDatabaseResponse> => {
+  run: async (
+    {
+      hostDocumentId,
+      title,
+      description,
+      newDocumentId,
+      ownerBlockId: requestedOwnerBlockId,
+      table,
+    },
+    ctx,
+  ): Promise<CreateInlineDatabaseResponse> => {
     const db = getDb();
     const ownerBlockId = requestedOwnerBlockId ?? createInlineDatabaseBlockId();
     let databaseId: string | null = null;
@@ -85,7 +89,10 @@ export default defineAction({
       databaseDocumentId = updated.documentId;
       if (table) seeded = await seedCollectionFromTable(tx, databaseId, table);
     });
-    await announceContentRecordsCreated(seeded, "import");
+    await announceContentRecordsCreated(
+      seeded,
+      contentRecordOrigin(ctx, "import"),
+    );
 
     if (!databaseId || !databaseDocumentId) {
       throw new Error("Inline database was not created.");

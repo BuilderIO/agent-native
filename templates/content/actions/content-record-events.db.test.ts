@@ -56,6 +56,13 @@ let subscription = "";
 
 const app: ActionRunContext = { caller: "http" };
 const agent: ActionRunContext = { caller: "tool" };
+const automationRun: ActionRunContext = {
+  caller: "tool",
+  automation: {
+    triggerId: "automation_enrich",
+    triggerName: "Enrich new participants",
+  },
+};
 
 function as<T>(userEmail: string | null, run: () => Promise<T>): Promise<T> {
   return Promise.resolve(
@@ -298,6 +305,28 @@ describe("content.record.created", () => {
         itemId: first.receipt.row.itemId,
         origin: "agent",
         form: null,
+      }),
+    ]);
+  });
+
+  it("names a record an automation run adds or copies as the automation's", async () => {
+    const ids = await collection();
+    const call = await envelope(ids, "automation-row-1");
+    const added = await as(OWNER, () =>
+      addRow.run({ ...call, title: "Follow up with Ada" }, automationRun),
+    );
+    const copied = await as(OWNER, () =>
+      duplicateRow.run({ itemId: added.receipt.row.itemId }, automationRun),
+    );
+
+    expect(heardFor(ids).map((event) => event.payload)).toEqual([
+      expect.objectContaining({
+        itemId: added.receipt.row.itemId,
+        origin: "automation",
+      }),
+      expect.objectContaining({
+        itemId: copied.duplicatedItemId,
+        origin: "automation",
       }),
     ]);
   });

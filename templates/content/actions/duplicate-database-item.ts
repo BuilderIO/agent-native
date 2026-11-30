@@ -5,7 +5,10 @@ import { and, eq, gte, isNull, sql } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
-import { announceContentRecordsCreated } from "../server/lib/content-record-events.js";
+import {
+  announceContentRecordsCreated,
+  contentRecordOrigin,
+} from "../server/lib/content-record-events.js";
 import {
   documentCreationAttribution,
   requireDocumentRequestActor,
@@ -319,7 +322,7 @@ export default defineAction({
           documentId: nextDocumentId,
         },
       ],
-      "duplicate",
+      contentRecordOrigin(ctx, "duplicate"),
     );
 
     await writeAppState("refresh-signal", { ts: Date.now() });

@@ -234,10 +234,11 @@ adds the column if needed and reuses or makes that view.
 
 Content sends `content.record.created` on the framework's event bus once for
 each new record in an ordinary collection, after it's saved, however it was
-made: `origin` is `app`, `agent`, `slack`, `form`, `import`, `duplicate` or
-`sync`, and `form` names the Form view and whether its sender signed in. It
-never carries answers or who sent an anonymous form; read the record by its
-`documentId` for anything else.
+made: `origin` is `app`, `agent`, `slack`, `form`, `import`, `duplicate`,
+`sync` or `automation` (made during an automation run, so no event automation
+runs for it), and `form` names the Form view and whether its sender signed
+in. It never carries answers or who sent an anonymous form; read the record by
+its `documentId` for anything else.
 
 ### Slack Follow-ups And Corrections
 

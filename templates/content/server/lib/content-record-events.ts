@@ -21,10 +21,11 @@ export const CONTENT_RECORD_ORIGINS = [
   "import",
   "duplicate",
   "sync",
+  "automation",
 ] as const;
 export type ContentRecordOrigin = (typeof CONTENT_RECORD_ORIGINS)[number];
 
-const contentRecordCreatedSchema = z.object({
+export const contentRecordCreatedSchema = z.object({
   databaseId: z.string(),
   databaseDocumentId: z.string(),
   itemId: z.string(),
@@ -44,7 +45,7 @@ export type ContentRecordCreatedPayload = z.infer<
 registerEvent({
   name: CONTENT_RECORD_CREATED_EVENT,
   description:
-    'A new record was added to a Content collection, once per record, after it was saved. origin says how: "app" (a person in Content), "agent", "slack", "form" (answered through one of the collection\'s forms), "import", "duplicate" or "sync" (a connected source). form names the Form view it came through and whether its sender signed in, or is null. It never carries answers or an anonymous sender\'s identity: read the record with its databaseId and documentId.',
+    'A new record was added to a Content collection, once per record, after it was saved. origin says how: "app" (a person in Content), "agent", "slack", "form" (answered through one of the collection\'s forms), "import", "duplicate", "sync" (a connected source) or "automation" (made during an automation run, so no automation runs for it). form names the Form view it came through and whether its sender signed in, or is null. It never carries answers or an anonymous sender\'s identity: read the record with its databaseId and documentId.',
   payloadSchema: contentRecordCreatedSchema,
   example: {
     databaseId: "collection_123",
@@ -63,10 +64,19 @@ const AGENT_CALLERS: ReadonlySet<string> = new Set([
   "a2a",
 ]);
 
+export type ContentRecordOriginContext = Pick<
+  ActionRunContext,
+  "caller" | "automation"
+>;
+
 export function contentRecordOrigin(
-  ctx: Pick<ActionRunContext, "caller"> | undefined,
-  door: "direct" | "form",
+  ctx: ContentRecordOriginContext | undefined,
+  door: "direct" | "form" | "duplicate" | "import",
 ): ContentRecordOrigin {
+  if (ctx?.caller === "automation" || ctx?.automation !== undefined) {
+    return "automation";
+  }
+  if (door === "duplicate" || door === "import") return door;
   if (getIntegrationRequestContext()?.incoming.platform === "slack") {
     return "slack";
   }

@@ -4,7 +4,10 @@ import { assertAccess } from "@agent-native/core/sharing";
 import { and, asc, eq, gte, inArray, isNull, sql } from "drizzle-orm";
 
 import { getDb, schema } from "../server/db/index.js";
-import { announceContentRecordsCreated } from "../server/lib/content-record-events.js";
+import {
+  announceContentRecordsCreated,
+  contentRecordOrigin,
+} from "../server/lib/content-record-events.js";
 import {
   documentCreationAttribution,
   requireDocumentRequestActor,
@@ -317,7 +320,7 @@ export default defineAction({
         itemId: duplicate.duplicatedItemId,
         documentId: duplicate.duplicatedDocumentId,
       })),
-      "duplicate",
+      contentRecordOrigin(ctx, "duplicate"),
     );
 
     await writeAppState("refresh-signal", { ts: Date.now() });
