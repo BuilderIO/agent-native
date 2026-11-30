@@ -14,6 +14,10 @@ import {
   trySaveExportFile,
 } from "../server/lib/design-export.js";
 import { readDesignFilesInEditorOrder } from "../server/lib/design-file-order.js";
+import {
+  injectSavedTweakStyle,
+  savedTweakCssVars,
+} from "../server/lib/export-tweaks.js";
 import { isBoardFile } from "../shared/board-file.js";
 import "../server/db/index.js";
 
@@ -54,6 +58,14 @@ export default defineAction({
     const JSZip = (await import("jszip")).default;
     const zip = new JSZip();
 
+    let tweakCssVars: Record<string, string> = {};
+    let tweakWarning: string | undefined;
+    try {
+      tweakCssVars = savedTweakCssVars(row.data);
+    } catch (error) {
+      tweakWarning = error instanceof Error ? error.message : String(error);
+    }
+
     const readme = [
       `# ${row.title}`,
       "",
@@ -61,6 +73,7 @@ export default defineAction({
       "",
       `Project Type: ${row.projectType}`,
       `Exported: ${new Date().toISOString()}`,
+      ...(tweakWarning ? ["", `Warning: ${tweakWarning}`] : []),
       "",
       "## Files",
       "",
@@ -76,7 +89,10 @@ export default defineAction({
       );
       const content =
         file.fileType === "html"
-          ? injectHiddenLayerExportStyle(file.content ?? "")
+          ? injectSavedTweakStyle(
+              injectHiddenLayerExportStyle(file.content),
+              tweakCssVars,
+            )
           : (file.content ?? "");
       zip.file(filename, content);
     }
@@ -106,6 +122,7 @@ export default defineAction({
       zipBase64,
       filename,
       ...saveResult,
+      ...(tweakWarning ? { tweakWarning } : {}),
       fileCount: exportFiles.length,
     };
   }),

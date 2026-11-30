@@ -11,6 +11,7 @@ import {
   isStaticXmlAttributeName,
   VOID_NON_STATIC_EXPORT_ELEMENT_RE,
 } from "../../shared/xml-export-attributes.js";
+import { injectSavedTweakStyle } from "./export-tweaks.js";
 
 export interface DesignExportFile {
   filename: string;
@@ -140,8 +141,9 @@ function buildStackedScreenHtml(args: {
   screens: DesignExportFile[];
   jsxFiles: DesignExportFile[];
   combinedCss: string;
+  tweakCssVars: Record<string, string>;
 }): string {
-  const { title, screens, jsxFiles, combinedCss } = args;
+  const { title, screens, jsxFiles, combinedCss, tweakCssVars } = args;
   const jsxBody = jsxFiles
     .map((file) => extractRenderableHtml(file.content ?? ""))
     .filter(Boolean)
@@ -151,11 +153,14 @@ function buildStackedScreenHtml(args: {
       const content = screen.content ?? "";
       const screenContent =
         index === 0 && jsxBody ? appendToBody(content, jsxBody) : content;
-      const document = standaloneScreenDocument({
-        title: screen.filename,
-        content: screenContent,
-        combinedCss,
-      });
+      const document = injectSavedTweakStyle(
+        standaloneScreenDocument({
+          title: screen.filename,
+          content: screenContent,
+          combinedCss,
+        }),
+        tweakCssVars,
+      );
       return `<iframe
   data-agent-native-export-screen
   title="${escapeHtml(screen.filename)}"
@@ -201,8 +206,9 @@ export function buildStandaloneHtml(args: {
   title: string;
   files: DesignExportFile[];
   screenLayout?: "merged" | "stacked";
+  tweakCssVars?: Record<string, string>;
 }): string {
-  const { title, files, screenLayout = "merged" } = args;
+  const { title, files, screenLayout = "merged", tweakCssVars = {} } = args;
   const cssFiles = files.filter((f) => f.fileType === "css");
   const htmlFiles = files.filter((f) => f.fileType === "html");
   const jsxFiles = files.filter((f) => f.fileType === "jsx");
@@ -222,6 +228,7 @@ export function buildStandaloneHtml(args: {
       screens,
       jsxFiles,
       combinedCss,
+      tweakCssVars,
     });
   }
 
@@ -246,7 +253,9 @@ export function buildStandaloneHtml(args: {
     html = injectExportCss(html, combinedCss);
 
     return ensureNativeExportRuntime(
-      ensureGroupRuntime(injectHiddenLayerExportStyle(html)),
+      ensureGroupRuntime(
+        injectSavedTweakStyle(injectHiddenLayerExportStyle(html), tweakCssVars),
+      ),
     );
   }
 
@@ -255,7 +264,9 @@ export function buildStandaloneHtml(args: {
     .join("\n\n");
 
   return ensureNativeExportRuntime(
-    ensureGroupRuntime(`<!DOCTYPE html>
+    ensureGroupRuntime(
+      injectSavedTweakStyle(
+        `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -271,7 +282,10 @@ export function buildStandaloneHtml(args: {
 <body>
   ${combinedBody}
 </body>
-</html>`),
+</html>`,
+        tweakCssVars,
+      ),
+    ),
   );
 }
 
