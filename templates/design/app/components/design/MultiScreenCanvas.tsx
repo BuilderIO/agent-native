@@ -666,6 +666,7 @@ import {
   clampZoomFactor,
   normalizeWheelDeltaPx,
   panAfterSurfaceLeftShift,
+  panAfterWindowResize,
   resolveExternalZoomAnchor,
   resolveZoomGestureDevice,
   type ZoomGestureDevice,
@@ -2094,6 +2095,8 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     const rect = surface.getBoundingClientRect();
     updateSize(rect.width, rect.height);
     let lastLeft = rect.left;
+    let lastSize = { width: rect.width, height: rect.height };
+    let lastWindow = { width: window.innerWidth, height: window.innerHeight };
     if (typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver((entries) => {
       const entry = entries[0];
@@ -2105,11 +2108,29 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
         const contentRect = entry.contentRect;
         updateSize(contentRect.width, contentRect.height);
       }
+      const size = surfaceSizeRef.current;
+      if (size.width <= 0 || size.height <= 0) return;
+      const nextWindow = {
+        width: window.innerWidth,
+        height: window.innerHeight,
+      };
+      const windowResized =
+        nextWindow.width !== lastWindow.width ||
+        nextWindow.height !== lastWindow.height;
       const nextLeft = surface.getBoundingClientRect().left;
-      const deltaLeft = nextLeft - lastLeft;
+      const pan = panRef.current;
+      const nextPan = windowResized
+        ? panAfterWindowResize(pan, lastSize, size)
+        : panAfterSurfaceLeftShift(pan, nextLeft - lastLeft);
       lastLeft = nextLeft;
-      if (deltaLeft === 0) return;
-      panRef.current = panAfterSurfaceLeftShift(panRef.current, deltaLeft);
+      lastSize = size;
+      lastWindow = nextWindow;
+      if (nextPan === pan) return;
+      const autoFit = lineupRecenterCameraRef.current;
+      if (windowResized && autoFit.x === pan.x && autoFit.y === pan.y) {
+        lineupRecenterCameraRef.current = { ...autoFit, ...nextPan };
+      }
+      panRef.current = nextPan;
       applyViewToDomRef.current();
       setPan(panRef.current);
     });

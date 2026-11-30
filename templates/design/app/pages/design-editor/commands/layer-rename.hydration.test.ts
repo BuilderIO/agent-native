@@ -123,6 +123,29 @@ it("renames a screen whose source has not loaded", () => {
   );
 });
 
+it("does not rename the file when the shown screen name is committed unchanged", () => {
+  const files = [
+    { id: "one", filename: "index.html", fileType: "html", content: "saved" },
+  ];
+  const mutate = vi.fn();
+  runLayerRename(
+    {
+      canEditDesign: true,
+      files,
+      screenFiles: files,
+      serverFiles: files,
+      overviewScreens: [{ id: "one", sourceState: "ready" }],
+      designSourceType: "inline",
+      getScreenContent: () => "saved",
+      queryClient: new QueryClient(),
+      renameScreenMutation: { mutate },
+    } as unknown as Parameters<typeof runLayerRename>[0],
+    "one",
+    "Home",
+  );
+  expect(mutate).not.toHaveBeenCalled();
+});
+
 it("preserves the selected layers through a rename that stamps source identities", () => {
   const content = `<!doctype html><html><body>
     <div data-agent-native-layer-name="Alpha">Alpha</div>
