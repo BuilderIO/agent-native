@@ -403,6 +403,43 @@ describe("visual style controls", () => {
     );
   });
 
+  it("adds up Alt-drag steps that are finer than a pixel field's rounding", () => {
+    const onChange = vi.fn();
+    act(() => {
+      root.render(
+        <VisualScrubInput
+          label="Width"
+          value={10}
+          unit="px"
+          onChange={onChange}
+        />,
+      );
+    });
+    const label = container.querySelector("label") as HTMLLabelElement;
+    const dragContainer = container.firstElementChild as HTMLDivElement;
+    dragContainer.setPointerCapture = vi.fn();
+    dragContainer.releasePointerCapture = vi.fn();
+    const pointer = (type: string, clientX: number): PointerEvent =>
+      Object.assign(new Event(type, { bubbles: true }), {
+        pointerId: 3,
+        clientX,
+        button: 0,
+        altKey: true,
+        shiftKey: false,
+      }) as unknown as PointerEvent;
+
+    void act(() => label.dispatchEvent(pointer("pointerdown", 0)));
+    for (let x = 1; x <= 40; x += 1) {
+      void act(() => dragContainer.dispatchEvent(pointer("pointermove", x)));
+    }
+    void act(() => dragContainer.dispatchEvent(pointer("pointerup", 40)));
+
+    expect(onChange).toHaveBeenLastCalledWith(
+      14,
+      expect.objectContaining({ source: "scrub", phase: "commit" }),
+    );
+  });
+
   it("restores the source text for a canceled scrub of a keyword-backed field", () => {
     const onChange = vi.fn();
     const onTextCommit = vi.fn(() => ({ accepted: false as const }));

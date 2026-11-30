@@ -40,6 +40,7 @@ import {
 import { reviewThreadIdFromHash } from "@/components/design/review-link";
 import { ReviewCommentsPanel } from "@/components/design/ReviewCommentsPanel";
 import { useNativeShaderApprovals } from "@/components/design/use-native-shader-approvals";
+import { DesignAccessState } from "@/components/DesignAccessState";
 import { QueryErrorState } from "@/components/QueryErrorState";
 import { Button } from "@/components/ui/button";
 import {
@@ -97,6 +98,7 @@ export default function Present() {
 
   const {
     data: design,
+    error,
     isLoading,
     isError,
     isFetching,
@@ -316,6 +318,16 @@ export default function Present() {
       <div className="h-screen w-screen bg-black flex items-center justify-center p-10">
         <Skeleton className="h-full w-full max-w-5xl rounded-xl bg-white/5" />
       </div>
+    );
+  }
+
+  if (isError && (error as { status?: unknown } | null)?.status === 404) {
+    return (
+      <DesignAccessState
+        signInHref={signInHref}
+        onRequestAccess={() => {}}
+        onRetryAccessCheck={() => void refetch()}
+      />
     );
   }
 

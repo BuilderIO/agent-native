@@ -1449,7 +1449,8 @@ export default function Index() {
           </div>
         }
       >
-        {accessibleDesignsSummary.isError ? (
+        {accessibleDesignsSummary.isError &&
+        !(homeSection === "recent" && isError) ? (
           <QueryErrorState
             onRetry={() => void accessibleDesignsSummary.refetch()}
             retrying={accessibleDesignsSummary.isFetching}
@@ -1511,7 +1512,12 @@ export default function Index() {
                   <DesignRecentSkeleton />
                 ) : isError ? (
                   <QueryErrorState
-                    onRetry={() => void refetch()}
+                    onRetry={() => {
+                      void refetch();
+                      if (accessibleDesignsSummary.isError) {
+                        void accessibleDesignsSummary.refetch();
+                      }
+                    }}
                     retrying={isFetching}
                   />
                 ) : designs.length === 0 ? (

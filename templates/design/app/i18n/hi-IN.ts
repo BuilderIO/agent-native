@@ -889,6 +889,8 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription:
+      "एक HTML फ़ाइल; बाहरी संसाधनों के लिए कनेक्शन की आवश्यकता हो सकती है।",
     livePreview: {
       share: "लाइव प्रीव्यू साझा करें",
       instructions:
@@ -1280,6 +1282,7 @@ export default {
     signInToRequestAccessTitle: "ऐक्सेस माँगने के लिए साइन इन करें",
     signInToRequestAccessDescription:
       "मालिक से ऐक्सेस माँगने के लिए साइन इन करें या खाता बनाएँ।",
+    designLoadFailed: "यह डिज़ाइन लोड नहीं हो सका।",
     accessCheckFailed: "इस डिज़ाइन का ऐक्सेस जाँचा नहीं जा सका।",
     retryAccessCheck: "फिर कोशिश करें",
     saveAsTemplate: "टेम्पलेट के रूप में सहेजें…",
@@ -1308,6 +1311,10 @@ export default {
       help: "सहायता",
       docs: "डॉक्स",
       joinDiscord: "Discord से जुड़ें",
+    },
+    versionHistory: {
+      loadListError: "संस्करण इतिहास लोड नहीं हो सका",
+      loadVersionError: "यह संस्करण लोड नहीं हो सका",
     },
     fileMenu: {
       pendingEditsBlocked: "डुप्लिकेट करने से पहले लंबित विज़ुअल संपादन लागू करें या छोड़ दें।",

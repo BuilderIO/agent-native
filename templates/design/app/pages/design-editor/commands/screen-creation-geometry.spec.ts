@@ -99,6 +99,7 @@ describe("screen creation geometry snapshots", () => {
           focusCreatedScreen: vi.fn(),
           id: "design-1",
           optimisticallyInsertCreatedFile: vi.fn(),
+          pendingBlankScreenFilenamesRef: ref(new Set<string>()),
           queryClient: { invalidateQueries: vi.fn() } as never,
           recordFileCreationHistoryEntry: vi.fn(),
           t: (key: string) => key,
@@ -136,6 +137,7 @@ describe("screen creation geometry snapshots", () => {
       id: "design-1",
       optimisticallyInsertCreatedFile: vi.fn(),
       overviewScreens: [],
+      pendingBlankScreenFilenamesRef: ref(new Set<string>()),
       queryClient: { invalidateQueries: vi.fn() } as never,
       recordFileCreationHistoryEntry,
       t: (key: string) => key,
@@ -157,6 +159,37 @@ describe("screen creation geometry snapshots", () => {
     );
   });
 
+  it("requests a distinct filename when Add Screen runs again before the first saves", () => {
+    const deferred = deferredCreateFileMutation();
+    const mutateAsync = vi.fn(deferred.createFileMutation.mutateAsync);
+    const args = {
+      canEditDesign: true,
+      createFileMutation: {
+        mutateAsync,
+      } as unknown as AddScreenArgs["createFileMutation"],
+      designDataJsonRef: ref<Record<string, unknown>>({}),
+      files: [],
+      focusCreatedScreen: vi.fn(),
+      id: "design-1",
+      optimisticallyInsertCreatedFile: vi.fn(),
+      overviewScreens: [],
+      pendingBlankScreenFilenamesRef: ref(new Set<string>()),
+      queryClient: { invalidateQueries: vi.fn() } as never,
+      recordFileCreationHistoryEntry: vi.fn(),
+      t: (key: string) => key,
+      writeFrameGeometrySnapshot: vi.fn(),
+    } as AddScreenArgs;
+
+    runAddScreen(args);
+    runAddScreen(args);
+
+    expect(
+      mutateAsync.mock.calls.map(
+        ([input]) => (input as { filename: string }).filename,
+      ),
+    ).toEqual(["screen-1.html", "screen-2.html"]);
+  });
+
   it("places toolbar Add Screen after visible breakpoint previews", async () => {
     const deferred = deferredCreateFileMutation();
     const writeFrameGeometrySnapshot = vi.fn();
@@ -175,6 +208,7 @@ describe("screen creation geometry snapshots", () => {
       focusCreatedScreen: vi.fn(),
       id: "design-1",
       optimisticallyInsertCreatedFile: vi.fn(),
+      pendingBlankScreenFilenamesRef: ref(new Set<string>()),
       overviewScreens: [
         {
           id: "screen-1",
