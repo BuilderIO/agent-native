@@ -337,8 +337,9 @@ the take as `cancelled` with no Clip, and a stop after READY keeps it.
   region request that carries an agent duration bound.
 - Motion (60 fps) takes record without the Rich recordings tracks. The lab
   setting stays on for the next Normal take, the desktop shows a note while
-  Motion is selected, and the native recorder refuses a request that asks for
-  both.
+  Motion is selected, the native recorder refuses a request that asks for
+  both, and the Chrome extension records a Motion take without its page
+  track.
 - Inspect the result with `get-recording-frames` and `timeline: "source"`;
   see the video-sharing skill.
 
