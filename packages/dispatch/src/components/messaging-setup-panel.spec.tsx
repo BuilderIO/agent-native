@@ -1,5 +1,8 @@
 // @vitest-environment happy-dom
-import { saveIntegrationEnvVars } from "@agent-native/core/client/integrations";
+import {
+  listIntegrationStatuses,
+  saveIntegrationEnvVars,
+} from "@agent-native/core/client/integrations";
 import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -450,7 +453,6 @@ describe("MessagingSetupPanel", () => {
     expect(container.textContent).toContain("Not configured");
     expect(container.textContent).not.toContain("Token rejected");
     expect(container.textContent).not.toContain("Connected");
-    expect(container.textContent).toContain("1 saved");
     for (const label of ["Slack", "Credentials", "Slack Bot Token (legacy)"]) {
       const trigger = [...container.querySelectorAll("button")].find((button) =>
         button.textContent.includes(label),
@@ -461,6 +463,7 @@ describe("MessagingSetupPanel", () => {
       });
     }
     expect(container.textContent).toContain("Finish setup to connect");
+    expect(container.textContent).toContain("1 saved");
     expect(container.textContent).not.toContain("Messages are flowing");
     expect(container.textContent).not.toContain("Slack rejected the bot token");
     expect(container.textContent).not.toContain("Reinstall the Slack app");
@@ -538,9 +541,14 @@ describe("MessagingSetupPanel", () => {
     const disconnect = [...container.querySelectorAll("button")].find(
       (button) => button.textContent === "Disconnect",
     );
+    const statusReads = vi.mocked(listIntegrationStatuses).mock.calls.length;
     await act(async () => {
       disconnect?.click();
-      await new Promise((resolve) => setTimeout(resolve, 0));
+      await vi.waitFor(() =>
+        expect(
+          vi.mocked(listIntegrationStatuses).mock.calls.length,
+        ).toBeGreaterThan(statusReads),
+      );
     });
 
     expect(container.textContent).toContain("Not configured");
