@@ -195,6 +195,29 @@ function invalidSettings(message: string): never {
   return fail(message, { errorCode: "invalid_form_settings", statusCode: 400 });
 }
 
+export function contentFormCollectionNotFound(databaseId: string): never {
+  fail(`Collection "${databaseId}" not found.`, {
+    errorCode: "collection_not_found",
+    statusCode: 404,
+  });
+}
+
+export function contentFormViewOf(
+  database: Pick<ContentDatabaseRow, "viewConfigJson">,
+  viewId: string,
+) {
+  const view = parseDatabaseViewConfig(database.viewConfigJson).views.find(
+    (candidate) => candidate.id === viewId,
+  );
+  if (view?.type !== "form") {
+    fail(`View "${viewId}" is not a form view of this collection.`, {
+      errorCode: "not_a_form_view",
+      statusCode: 400,
+    });
+  }
+  return view;
+}
+
 export async function loadEditableContentForm(form: ContentFormIdentity) {
   const database = firstRow(
     await getDb()
@@ -208,23 +231,9 @@ export async function loadEditableContentForm(form: ContentFormIdentity) {
       )
       .limit(1),
   );
-  if (!database) {
-    fail(`Collection "${form.databaseId}" not found.`, {
-      errorCode: "collection_not_found",
-      statusCode: 404,
-    });
-  }
+  if (!database) contentFormCollectionNotFound(form.databaseId);
   await assertAccess("document", database.documentId, "editor");
-  const view = parseDatabaseViewConfig(database.viewConfigJson).views.find(
-    (candidate) => candidate.id === form.viewId,
-  );
-  if (view?.type !== "form") {
-    fail(`View "${form.viewId}" is not a form view of this collection.`, {
-      errorCode: "not_a_form_view",
-      statusCode: 400,
-    });
-  }
-  return { database, view };
+  return { database, view: contentFormViewOf(database, form.viewId) };
 }
 
 async function assertContentFormCanvas(

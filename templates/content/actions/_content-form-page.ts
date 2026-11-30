@@ -615,7 +615,7 @@ export async function createContentFormPage(
 ): Promise<{ documentId: string; created: boolean; form: ContentFormPage }> {
   const { database, view } = await loadEditableContentForm(input);
   const form = { databaseId: database.id, viewId: view.id };
-  return withPositionLock(
+  const attached = await withPositionLock(
     `contentFormPage:${database.id}:${view.id}`,
     async () => {
       const actor = editContext(ctx).userEmail ?? null;
@@ -623,9 +623,9 @@ export async function createContentFormPage(
         ? formPageDocumentId(form, actor, input.idempotencyKey)
         : null;
       const definitions = await collectionDefinitions(getDb(), database);
-      const attached = await attachedFormPage(database, form);
-      if (attached) {
-        if (keyedPageId && keyedPageId !== attached.id) {
+      const existing = await attachedFormPage(database, form);
+      if (existing) {
+        if (keyedPageId && keyedPageId !== existing.id) {
           await discardUnusedSeedPage(
             database,
             keyedPageId,
@@ -637,9 +637,9 @@ export async function createContentFormPage(
           );
         }
         return {
-          documentId: attached.id,
+          documentId: existing.id,
           created: false,
-          form: await readBackFormPage(form, attached.id),
+          form: await readBackFormPage(form, existing.id),
         };
       }
       const pageDocumentId =
@@ -684,7 +684,6 @@ export async function createContentFormPage(
           form: await readBackFormPage(form, settings.canvasDocumentId),
         };
       }
-      await ensureContentFormResponseColumn(database);
       return {
         documentId: created.id,
         created: true,
@@ -692,55 +691,72 @@ export async function createContentFormPage(
       };
     },
   );
+  await ensureContentFormResponseColumn(database);
+  return attached;
 }
 
 export const CONTENT_FORM_RESPONSE_COLUMN_NAME = "Form";
 
+function uniquePropertyName(wanted: string, taken: readonly string[]) {
+  const names = new Set(taken.map((name) => name.trim().toLowerCase()));
+  let name = wanted;
+  for (let copy = 2; names.has(name.toLowerCase()); copy += 1) {
+    name = `${wanted} ${copy}`;
+  }
+  return name;
+}
+
+export async function ensureContentFormResponseColumnLocked(
+  tx: ContentDb,
+  database: Pick<ContentDatabaseRow, "id" | "ownerEmail" | "orgId">,
+): Promise<{ id: string; name: string; added: boolean }> {
+  const definitions = await tx
+    .select({
+      id: schema.documentPropertyDefinitions.id,
+      name: schema.documentPropertyDefinitions.name,
+      type: schema.documentPropertyDefinitions.type,
+      position: schema.documentPropertyDefinitions.position,
+    })
+    .from(schema.documentPropertyDefinitions)
+    .where(eq(schema.documentPropertyDefinitions.databaseId, database.id));
+  const existing = definitions.find(
+    (definition) => definition.type === "form_response",
+  );
+  if (existing) return { id: existing.id, name: existing.name, added: false };
+  const name = uniquePropertyName(
+    CONTENT_FORM_RESPONSE_COLUMN_NAME,
+    definitions.map((definition) => definition.name),
+  );
+  const now = new Date().toISOString();
+  const id = nanoid();
+  await tx.insert(schema.documentPropertyDefinitions).values({
+    id,
+    ownerEmail: database.ownerEmail,
+    orgId: database.orgId,
+    databaseId: database.id,
+    name,
+    description: "",
+    type: "form_response",
+    visibility: "hide_when_empty",
+    optionsJson: serializePropertyOptions({}),
+    position:
+      Math.max(-1, ...definitions.map((definition) => definition.position)) + 1,
+    createdAt: now,
+    updatedAt: now,
+  });
+  return { id, name, added: true };
+}
+
 export async function ensureContentFormResponseColumn(
   database: ContentDatabaseRow,
-): Promise<string> {
+): Promise<{ id: string; name: string }> {
   const ensured = await getDb().transaction(async (transaction) => {
     const tx = transaction as unknown as ContentDb;
     await lockContentDatabaseMutation(tx, database.id);
-    const existing = firstRow(
-      await tx
-        .select({ id: schema.documentPropertyDefinitions.id })
-        .from(schema.documentPropertyDefinitions)
-        .where(
-          and(
-            eq(schema.documentPropertyDefinitions.databaseId, database.id),
-            eq(schema.documentPropertyDefinitions.type, "form_response"),
-          ),
-        )
-        .limit(1),
-    );
-    if (existing) return { id: existing.id, added: false };
-    const maxPosition = firstRow(
-      await tx
-        .select({ max: sql<unknown>`COALESCE(MAX(position), -1)` })
-        .from(schema.documentPropertyDefinitions)
-        .where(eq(schema.documentPropertyDefinitions.databaseId, database.id)),
-    );
-    const now = new Date().toISOString();
-    const id = nanoid();
-    await tx.insert(schema.documentPropertyDefinitions).values({
-      id,
-      ownerEmail: database.ownerEmail,
-      orgId: database.orgId,
-      databaseId: database.id,
-      name: CONTENT_FORM_RESPONSE_COLUMN_NAME,
-      description: "",
-      type: "form_response",
-      visibility: "hide_when_empty",
-      optionsJson: serializePropertyOptions({}),
-      position: Number(maxPosition?.max ?? -1) + 1,
-      createdAt: now,
-      updatedAt: now,
-    });
-    return { id, added: true };
+    return ensureContentFormResponseColumnLocked(tx, database);
   });
   if (ensured.added) await writeAppState("refresh-signal", { ts: Date.now() });
-  return ensured.id;
+  return { id: ensured.id, name: ensured.name };
 }
 
 function questionError(

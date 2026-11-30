@@ -5,7 +5,15 @@ import { join } from "node:path";
 import type { ActionRunContext } from "@agent-native/core/action";
 import { runWithRequestContext } from "@agent-native/core/server";
 import { and, eq } from "drizzle-orm";
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import {
+  afterAll,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 
 import { firstRow } from "../server/lib/first-row.js";
 import type { ContentDatabaseItem } from "../shared/api.js";
@@ -14,6 +22,24 @@ import { databasePropertyValueText } from "../shared/database-csv-export.js";
 import { formQuestionBlockRaw } from "../shared/form-question-block.js";
 
 // guard:allow-unscoped — isolated PGlite fixtures inspect rows directly.
+
+const afterFormRead = vi.hoisted(() => ({
+  current: null as (() => Promise<void>) | null,
+}));
+
+vi.mock("./_content-forms.js", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("./_content-forms.js")>();
+  return {
+    ...actual,
+    loadEditableContentForm: async (
+      form: Parameters<typeof actual.loadEditableContentForm>[0],
+    ) => {
+      const loaded = await actual.loadEditableContentForm(form);
+      await afterFormRead.current?.();
+      return loaded;
+    },
+  };
+});
 
 const TEST_DB_PATH = join(
   tmpdir(),
@@ -78,6 +104,7 @@ afterAll(() => {
 
 beforeEach(() => {
   flood.resetContentFormFloodForTests();
+  afterFormRead.current = null;
 });
 
 async function study() {
@@ -173,6 +200,19 @@ function formValue(item: ContentDatabaseItem | undefined, columnId: string) {
   return item?.properties.find(
     (property) => property.definition.id === columnId,
   )?.value;
+}
+
+async function viewIds(ids: Study) {
+  const database = firstRow(
+    await getDb()
+      .select({ viewConfigJson: schema.contentDatabases.viewConfigJson })
+      .from(schema.contentDatabases)
+      .where(eq(schema.contentDatabases.id, ids.databaseId)),
+  );
+  const config = JSON.parse(database?.viewConfigJson ?? "{}") as {
+    views?: Array<{ id: string }>;
+  };
+  return (config.views ?? []).map((view) => view.id);
 }
 
 describe("a form on a page, read by someone who can't see its collection", () => {
@@ -283,6 +323,143 @@ describe("the collection's Form column", () => {
       createFormPage.run({ databaseId: ids.databaseId, viewId: "intake" }),
     );
     expect(await formColumnId(ids)).toHaveLength(1);
+  });
+
+  it("is put back when a form made before it opens its existing page", async () => {
+    const ids = await study();
+    await getDb()
+      .delete(schema.documentPropertyDefinitions)
+      .where(
+        and(
+          eq(schema.documentPropertyDefinitions.databaseId, ids.databaseId),
+          eq(schema.documentPropertyDefinitions.type, "form_response"),
+        ),
+      );
+    expect(await formColumnId(ids)).toHaveLength(0);
+
+    const opened = await as(DANA, () =>
+      createFormPage.run({ databaseId: ids.databaseId, viewId: "intake" }),
+    );
+
+    expect(opened).toMatchObject({
+      documentId: ids.canvasDocumentId,
+      created: false,
+    });
+    expect(await formColumnId(ids)).toHaveLength(1);
+  });
+
+  it("takes the next free name when the collection has its own Form property, which formulas keep reading", async () => {
+    const created = await as(DANA, () =>
+      createDatabase.run({ title: "Clinic referrals" }),
+    );
+    const databaseId = created.database.id;
+    const databaseDocumentId = created.database.documentId;
+    const own = await as(DANA, () =>
+      configureProperty.run({
+        documentId: databaseDocumentId,
+        databaseId,
+        name: "Form",
+        type: "text",
+      }),
+    );
+    const ownFormId = own.properties.find(
+      (property) => property.definition.name === "Form",
+    )?.definition.id;
+    const echoId = `referral-echo-${databaseId}`;
+    const now = new Date().toISOString();
+    await getDb()
+      .insert(schema.documentPropertyDefinitions)
+      .values({
+        id: echoId,
+        ownerEmail: DANA,
+        databaseId,
+        name: "Referral form",
+        type: "formula",
+        optionsJson: JSON.stringify({ formula: "{Form}" }),
+        position: 50,
+        createdAt: now,
+        updatedAt: now,
+      });
+    if (!ownFormId) throw new Error("The Form property wasn't made.");
+    await getDb()
+      .insert(schema.documents)
+      .values({
+        id: `referral-${databaseId}`,
+        ownerEmail: DANA,
+        parentId: databaseDocumentId,
+        title: "Ada",
+        content: "",
+        createdAt: now,
+        updatedAt: now,
+      });
+    await getDb()
+      .insert(schema.contentDatabaseItems)
+      .values({
+        id: `referral-item-${databaseId}`,
+        ownerEmail: DANA,
+        databaseId,
+        documentId: `referral-${databaseId}`,
+        position: 0,
+      });
+    await getDb()
+      .insert(schema.documentPropertyValues)
+      .values({
+        id: `referral-form-${databaseId}`,
+        ownerEmail: DANA,
+        documentId: `referral-${databaseId}`,
+        propertyId: ownFormId,
+        valueJson: JSON.stringify("GP-12"),
+        createdAt: now,
+        updatedAt: now,
+      });
+    await as(DANA, () =>
+      updateView.run({
+        databaseId,
+        viewConfig: {
+          activeViewId: "default",
+          views: [
+            { id: "default", name: "Referrals", type: "table" },
+            { id: "intake", name: "Referral intake", type: "form" },
+          ],
+        },
+      }),
+    );
+
+    await as(DANA, () => createFormPage.run({ databaseId, viewId: "intake" }));
+    const shown = await as(DANA, () =>
+      showAnswers.run({ databaseId, viewId: "intake" }),
+    );
+    const response = await as(DANA, () =>
+      databaseUtils.getContentDatabaseResponse(databaseId),
+    );
+    const byName = new Map(
+      response.properties.map((property) => [
+        property.definition.name,
+        property.definition,
+      ]),
+    );
+    const views = response.database.viewConfig.views;
+
+    expect(byName.get("Form")).toMatchObject({ id: ownFormId, type: "text" });
+    expect(byName.get("Form 2")).toMatchObject({
+      id: shown.formColumnId,
+      type: "form_response",
+    });
+    expect(
+      response.items[0]?.properties.find(
+        (property) => property.definition.id === echoId,
+      )?.value,
+    ).toBe("GP-12");
+    expect(
+      views.find((view) => view.id === shown.answersViewId)?.filters,
+    ).toEqual([
+      {
+        key: shown.formColumnId,
+        label: "Form 2",
+        operator: "contains",
+        value: "intake",
+      },
+    ]);
   });
 
   it("says which form a record came through and how its sender was known, and anonymous says only that", async () => {
@@ -427,6 +604,41 @@ describe("See answers", () => {
           },
         ],
       }),
+    );
+  });
+
+  it("makes no view for a form removed while it was opening, and refuses as for any removed form", async () => {
+    const ids = await study();
+    const before = await viewIds(ids);
+    afterFormRead.current = async () => {
+      afterFormRead.current = null;
+      const database = firstRow(
+        await getDb()
+          .select({ viewConfigJson: schema.contentDatabases.viewConfigJson })
+          .from(schema.contentDatabases)
+          .where(eq(schema.contentDatabases.id, ids.databaseId)),
+      );
+      const config = JSON.parse(database?.viewConfigJson ?? "{}") as {
+        views?: Array<{ id: string }>;
+      };
+      await getDb()
+        .update(schema.contentDatabases)
+        .set({
+          viewConfigJson: JSON.stringify({
+            ...config,
+            views: (config.views ?? []).filter((view) => view.id !== "intake"),
+          }),
+        })
+        .where(eq(schema.contentDatabases.id, ids.databaseId));
+    };
+
+    await expect(
+      as(DANA, () =>
+        showAnswers.run({ databaseId: ids.databaseId, viewId: "intake" }),
+      ),
+    ).rejects.toMatchObject({ errorCode: "not_a_form_view" });
+    expect(await viewIds(ids)).toEqual(
+      before.filter((viewId) => viewId !== "intake"),
     );
   });
 

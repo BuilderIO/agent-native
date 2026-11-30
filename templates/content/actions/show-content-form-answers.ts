@@ -8,11 +8,12 @@ import { firstRow } from "../server/lib/first-row.js";
 import type { ContentDatabaseFilter } from "../shared/api.js";
 import { selectedFilterValues } from "../shared/database-query.js";
 import { lockContentDatabaseMutation } from "./_content-database-mutation-lock.js";
+import { ensureContentFormResponseColumnLocked } from "./_content-form-page.js";
 import {
-  CONTENT_FORM_RESPONSE_COLUMN_NAME,
-  ensureContentFormResponseColumn,
-} from "./_content-form-page.js";
-import { loadEditableContentForm } from "./_content-forms.js";
+  contentFormCollectionNotFound,
+  contentFormViewOf,
+  loadEditableContentForm,
+} from "./_content-forms.js";
 import { defaultTableView } from "./_database-view-setup.js";
 import { nanoid, parseDatabaseViewConfig } from "./_property-utils.js";
 
@@ -64,28 +65,42 @@ export default defineAction({
     openWorldHint: false,
   },
   run: async ({ databaseId, viewId, name }) => {
-    const { database, view } = await loadEditableContentForm({
+    const { database } = await loadEditableContentForm({
       databaseId,
       viewId,
     });
-    const formColumnId = await ensureContentFormResponseColumn(database);
     const shown = await getDb().transaction(async (transaction) => {
       const tx = transaction as unknown as ContentDb;
       await lockContentDatabaseMutation(tx, database.id);
       const locked = firstRow(
         await tx
-          .select({ viewConfigJson: schema.contentDatabases.viewConfigJson })
+          .select({
+            viewConfigJson: schema.contentDatabases.viewConfigJson,
+            deletedAt: schema.contentDatabases.deletedAt,
+          })
           .from(schema.contentDatabases)
           .where(eq(schema.contentDatabases.id, database.id))
           .limit(1),
       );
-      const config = parseDatabaseViewConfig(locked?.viewConfigJson);
+      if (!locked || locked.deletedAt !== null) {
+        contentFormCollectionNotFound(database.id);
+      }
+      const view = contentFormViewOf(locked, viewId);
+      const column = await ensureContentFormResponseColumnLocked(tx, database);
+      const config = parseDatabaseViewConfig(locked.viewConfigJson);
       const existing = config.views.find(
         (candidate) =>
           candidate.type === "table" &&
-          onlyThisForm(candidate.filters, formColumnId, view.id),
+          onlyThisForm(candidate.filters, column.id, view.id),
       );
-      if (existing) return { answersViewId: existing.id, created: false };
+      if (existing) {
+        return {
+          formColumnId: column.id,
+          columnAdded: column.added,
+          answersViewId: existing.id,
+          created: false,
+        };
+      }
       const answersViewId = nanoid();
       const answers = defaultTableView(
         answersViewId,
@@ -93,15 +108,15 @@ export default defineAction({
         {
           filters: [
             {
-              key: formColumnId,
-              label: CONTENT_FORM_RESPONSE_COLUMN_NAME,
+              key: column.id,
+              label: column.name,
               operator: "contains",
               value: view.id,
             },
           ],
         },
       );
-      const raw: unknown = JSON.parse(locked?.viewConfigJson || "{}");
+      const raw: unknown = JSON.parse(locked.viewConfigJson || "{}");
       const rawConfig =
         raw && typeof raw === "object" && !Array.isArray(raw)
           ? (raw as Record<string, unknown>)
@@ -119,16 +134,22 @@ export default defineAction({
           updatedAt: new Date().toISOString(),
         })
         .where(eq(schema.contentDatabases.id, database.id));
-      return { answersViewId, created: true };
+      return {
+        formColumnId: column.id,
+        columnAdded: column.added,
+        answersViewId,
+        created: true,
+      };
     });
-    if (shown.created) {
+    if (shown.created || shown.columnAdded) {
       await writeAppState("refresh-signal", { ts: Date.now() });
     }
     return {
       databaseId: database.id,
       databaseDocumentId: database.documentId,
-      formColumnId,
-      ...shown,
+      formColumnId: shown.formColumnId,
+      answersViewId: shown.answersViewId,
+      created: shown.created,
     };
   },
 });
