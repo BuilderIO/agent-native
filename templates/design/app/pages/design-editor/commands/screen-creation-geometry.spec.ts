@@ -151,9 +151,9 @@ describe("screen creation geometry snapshots", () => {
 
     expect(recordFileCreationHistoryEntry).toHaveBeenCalledTimes(2);
     const frames = designDataJsonRef.current
-      .canvasFrames as CanvasFrameGeometryById;
-    expect(frames.second.x).toBeGreaterThanOrEqual(
-      Number(frames.first.x) + Number(frames.first.width),
+      .canvasFrames as Partial<CanvasFrameGeometryById>;
+    expect(Number(frames.second?.x)).toBeGreaterThanOrEqual(
+      Number(frames.first?.x) + Number(frames.first?.width),
     );
   });
 
