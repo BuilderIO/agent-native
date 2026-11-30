@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   e2e:
-    name: Design screen-visit browser trace
+    name: Design zoom handler and canvas camera timing
     runs-on: ubuntu-latest
     permissions:
       contents: read

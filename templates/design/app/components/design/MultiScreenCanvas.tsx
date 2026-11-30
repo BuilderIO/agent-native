@@ -10678,7 +10678,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     let resizeObserver: ResizeObserver | null = null;
     const maxMeasureRetries = 30;
 
-    const applyPendingCameraCommand = () => {
+    const commitPendingCameraCommand = () => {
       if (
         cancelled ||
         lastCameraCommandNonceRef.current === cameraCommand.nonce
@@ -10755,6 +10755,15 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       pendingCameraCommandZoomRevisionRef.current = null;
       resizeObserver?.disconnect();
       return true;
+    };
+
+    const applyPendingCameraCommand = () => {
+      performance.mark("design-qa:camera-effect-start");
+      try {
+        return commitPendingCameraCommand();
+      } finally {
+        performance.mark("design-qa:camera-effect-end");
+      }
     };
 
     const scheduleMeasureRetry = () => {

@@ -528,7 +528,12 @@ export function useEditorSourceAndSync({
 
   const handleZoomToSelection = useCallback(() => {
     if (viewMode === "overview") {
-      handleZoomToSelectionFit();
+      performance.mark("design-qa:fit-handler-start");
+      try {
+        handleZoomToSelectionFit();
+      } finally {
+        performance.mark("design-qa:fit-handler-end");
+      }
       return;
     }
     if (selectedElement) setZoom(150);
