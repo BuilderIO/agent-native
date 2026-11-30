@@ -30274,8 +30274,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     function onPaste(ev) {
       ev.preventDefault();
       var text = ev.clipboardData?.getData("text/plain") || "";
-      // Chromium's insertText processes a multiline paste line by line.
-      // The second terminal break gives the caret an empty final line.
       var inlineText =
         text.length >= 32_768 &&
         !hasTextCharacters(target) &&
