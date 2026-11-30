@@ -324,6 +324,7 @@ const session = await benchmarkBrowser(
 const { browser, context: ctx } = session;
 await ctx.addInitScript("globalThis.__name = (fn) => fn");
 const desktopHome = process.env.DESIGN_FOOTPRINT_HOME_READY === "1";
+const desktopEditorExit = process.env.DESIGN_FOOTPRINT_EDITOR_EXIT === "1";
 const pending = new Set<Request>();
 if (desktopHome) {
   ctx.on("request", (r) => pending.add(r));
@@ -343,7 +344,7 @@ function pendingRequests() {
   return counts;
 }
 async function openHome(page: Page) {
-  if (!desktopHome) {
+  if (!desktopHome && !desktopEditorExit) {
     await page.goto(base + "/home", { waitUntil: "networkidle" });
     return;
   }
@@ -959,6 +960,18 @@ try {
     await openHome(home);
     pages.length = 0;
     await measure("closed");
+    if (desktopEditorExit) {
+      const closedAt = performance.now();
+      for (const seconds of [15, 60]) {
+        await new Promise((r) =>
+          setTimeout(
+            r,
+            Math.max(0, seconds * 1000 - (performance.now() - closedAt)),
+          ),
+        );
+        await measure("closed-plus-" + seconds + "s");
+      }
+    }
     pages.push(home);
     await open(home, ids[0]);
     await measure("reopened");

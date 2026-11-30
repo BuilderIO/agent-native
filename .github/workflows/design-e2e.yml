@@ -139,6 +139,7 @@ jobs:
             allocation) cases=(dashboard empty); export DESIGN_FOOTPRINT_PROFILE=1 ;;
             image-viewport) cases=(images); export DESIGN_FOOTPRINT_VISIBLE_FIRST=1 ;;
             drag) cases=(editable-path); export DESIGN_FOOTPRINT_DRAG=1 ;;
+            desktop-editor-exit) cases=(empty); export DESIGN_FOOTPRINT_HEADED=1 DESIGN_FOOTPRINT_DESKTOP=1 DESIGN_FOOTPRINT_EDITOR_EXIT=1 ;;
             desktop-home) cases=(dashboard); export DESIGN_FOOTPRINT_HEADED=1 DESIGN_FOOTPRINT_DESKTOP=1 DESIGN_FOOTPRINT_HOME_READY=1 ;;
             desktop-tabs) cases=(chrome-blank dashboard empty); export DESIGN_FOOTPRINT_HEADED=1 DESIGN_FOOTPRINT_DESKTOP=1 ;;
             scheduler) cases=(chrome-blank dashboard empty); export DESIGN_FOOTPRINT_HEADED=1 ;;
