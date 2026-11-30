@@ -113,6 +113,8 @@ export function normalizeAttendees(
 ): NormalizedAttendee[] | undefined {
   if (input === undefined) return undefined;
   if (typeof input === "string") {
+    const fromJson = parseAttendeesJson(input);
+    if (fromJson) return normalizeAttendees(fromJson);
     const emails = input
       .split(/[\s,;]+/)
       .map((s) => s.trim())
@@ -134,6 +136,28 @@ export function normalizeAttendees(
       ...(a.organizer === true ? { organizer: true } : {}),
       ...(a.self === true ? { self: true } : {}),
     }));
+}
+
+function parseAttendeesJson(
+  input: string,
+): z.infer<typeof attendeeObjectInput>[] | undefined {
+  const trimmed = input.trim();
+  if (!trimmed.startsWith("[") && !trimmed.startsWith("{")) return undefined;
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(trimmed);
+  } catch {
+    return undefined;
+  }
+  const items: unknown[] = Array.isArray(parsed) ? parsed : [parsed];
+  const attendees: z.infer<typeof attendeeObjectInput>[] = [];
+  for (const item of items) {
+    const result = attendeeObjectInput.safeParse(
+      typeof item === "string" ? { email: item } : item,
+    );
+    if (result.success) attendees.push(result.data);
+  }
+  return attendees;
 }
 
 export function ensureOrganizerInAttendees(

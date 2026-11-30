@@ -16,6 +16,7 @@ import {
   buildStatusEventFields,
   googleEventResultId,
   ensureOrganizerInAttendees,
+  normalizeAttendees,
   normalizeGoogleEventId,
   normalizeCreateEventInput,
   resolveBulkGoogleEventAccountEmail,
@@ -90,6 +91,42 @@ describe("resolveOwnedAccountEmail", () => {
     await expect(
       resolveOwnedAccountEmail("missing@example.com", "owner@example.com"),
     ).rejects.toThrow("Account not owned by current user");
+  });
+});
+
+describe("normalizeAttendees", () => {
+  it("reads comma, space and semicolon separated emails", () => {
+    expect(
+      normalizeAttendees("a@example.com, b@example.com;c@example.com d"),
+    ).toEqual([
+      { email: "a@example.com" },
+      { email: "b@example.com" },
+      { email: "c@example.com" },
+    ]);
+  });
+
+  it("reads a JSON array of attendee objects sent as a string", () => {
+    expect(
+      normalizeAttendees(
+        '[{"email":"guest@example.com","displayName":"Agent Two"}]',
+      ),
+    ).toEqual([{ email: "guest@example.com", displayName: "Agent Two" }]);
+  });
+
+  it("reads a JSON array of emails and a single JSON object", () => {
+    expect(normalizeAttendees(' ["a@example.com", "b@example.com"] ')).toEqual([
+      { email: "a@example.com" },
+      { email: "b@example.com" },
+    ]);
+    expect(
+      normalizeAttendees('{"email":"a@example.com","optional":true}'),
+    ).toEqual([{ email: "a@example.com", optional: true }]);
+  });
+
+  it("drops JSON entries without an email", () => {
+    expect(
+      normalizeAttendees('[{"displayName":"No email"},"a@example.com",3]'),
+    ).toEqual([{ email: "a@example.com" }]);
   });
 });
 
