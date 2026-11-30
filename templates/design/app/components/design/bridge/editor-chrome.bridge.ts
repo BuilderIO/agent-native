@@ -30267,9 +30267,24 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
 
     function onPaste(ev) {
       ev.preventDefault();
-      insertPlainTextAtSelection(
-        (ev.clipboardData && ev.clipboardData.getData("text/plain")) || "",
-      );
+      var text = ev.clipboardData?.getData("text/plain") || "";
+      // Chromium's insertText processes a multiline paste line by line.
+      // Pre-wrapped text can retain its newlines in one undoable insertion.
+      var inlineText =
+        /[\r\n]/.test(text) &&
+        window.getComputedStyle(target).whiteSpace === "pre-wrap"
+          ? text
+              .replace(/&/g, "&amp;")
+              .replace(/</g, "&lt;")
+              .replace(/>/g, "&gt;")
+              .replace(/\r\n?/g, "\n")
+          : "";
+      if (
+        !inlineText ||
+        !document.execCommand("insertHTML", false, inlineText)
+      ) {
+        insertPlainTextAtSelection(text);
+      }
       scheduleTextEditingChromeUpdate();
     }
 

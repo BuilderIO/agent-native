@@ -37,11 +37,9 @@ export async function pasteWorkout(
 ) {
   const card = await page.locator("[data-screen-card]").first().boundingBox();
   assert.ok(card);
-  await page
-    .context()
-    .grantPermissions(["clipboard-read", "clipboard-write"], {
-      origin: new URL(page.url()).origin,
-    });
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"], {
+    origin: new URL(page.url()).origin,
+  });
   await page.keyboard.press("t");
   await page.mouse.click(
     card.x + card.width * 0.35,
@@ -59,7 +57,9 @@ export async function pasteWorkout(
   });
   const start = performance.now();
   await page.keyboard.press("ControlOrMeta+v");
+  emit("native-paste-key-returned", { ms: performance.now() - start });
   await page.keyboard.press("ControlOrMeta+Enter");
+  emit("native-commit-key-returned", { ms: performance.now() - start });
   const expectedHash = digest(text);
   async function verify(count: number, hash = expectedHash) {
     const deadline = performance.now() + 25000;
