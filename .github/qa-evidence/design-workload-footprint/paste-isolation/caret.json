@@ -1,0 +1,219 @@
+{
+  "wbr": [
+    {
+      "phase": "start",
+      "browser": "156.0.8078.79",
+      "bytes": 2,
+      "sha256": "06f961b802bc46ee168555f066d28f4f0e9afdf3f88174c1ee6f9de004fc30a0",
+      "mode": "bridge-escaped"
+    },
+    {
+      "phase": "paste-key-returned",
+      "ms": 19.668533000000025,
+      "mode": "bridge-escaped"
+    },
+    {
+      "phase": "result",
+      "mode": "bridge-escaped",
+      "rows": {
+        "paste": 467.6000000089407,
+        "input": 470.1000000089407,
+        "commit": 508.79999999701977
+      },
+      "children": 1,
+      "matching": true,
+      "actualBytes": 2,
+      "commitMatching": true,
+      "height": 36,
+      "html": "A\n<wbr>"
+    },
+    {
+      "phase": "start",
+      "browser": "156.0.8078.79",
+      "bytes": 2,
+      "sha256": "06f961b802bc46ee168555f066d28f4f0e9afdf3f88174c1ee6f9de004fc30a0",
+      "mode": "bridge-escaped-undo"
+    },
+    {
+      "phase": "paste-key-returned",
+      "ms": 24.202238999999963,
+      "mode": "bridge-escaped-undo"
+    },
+    {
+      "phase": "result",
+      "mode": "bridge-escaped-undo",
+      "rows": {
+        "paste": 276.6000000089407,
+        "input": 305,
+        "commit": 324.30000001192093
+      },
+      "children": 1,
+      "matching": true,
+      "actualBytes": 2,
+      "commitMatching": true,
+      "height": 36,
+      "html": "A\n<wbr>"
+    },
+    {
+      "phase": "start",
+      "browser": "156.0.8078.79",
+      "bytes": 1253868,
+      "sha256": "82ed08f583cfb72591bcc6b49502e7778f6b3f7e4e2dc97cadcc13ecfc5aa579",
+      "mode": "bridge-escaped"
+    },
+    {
+      "phase": "paste-key-returned",
+      "ms": 616.0784189999999,
+      "mode": "bridge-escaped"
+    },
+    {
+      "phase": "result",
+      "mode": "bridge-escaped",
+      "rows": {
+        "paste": 545.7000000029802,
+        "input": 954.2999999970198,
+        "commit": 1457
+      },
+      "children": 1,
+      "matching": true,
+      "actualBytes": 1253868,
+      "commitMatching": true,
+      "height": 686376
+    }
+  ],
+  "wbr-typing": [
+    {
+      "phase": "start",
+      "browser": "156.0.8078.79",
+      "bytes": 2,
+      "sha256": "06f961b802bc46ee168555f066d28f4f0e9afdf3f88174c1ee6f9de004fc30a0",
+      "mode": "bridge-escaped"
+    },
+    {
+      "phase": "paste-key-returned",
+      "ms": 18.714312999999947,
+      "mode": "bridge-escaped"
+    },
+    {
+      "phase": "before-type",
+      "node": "#text",
+      "value": "A\n",
+      "offset": 1,
+      "html": "A\n<wbr>"
+    },
+    {
+      "phase": "result",
+      "mode": "bridge-escaped",
+      "rows": {
+        "paste": 356.79999999701977,
+        "input": 377.09999999403954,
+        "commit": 397.59999999403954
+      },
+      "children": 1,
+      "matching": false,
+      "actualBytes": 3,
+      "commitMatching": false,
+      "height": 36,
+      "html": "AB\n<wbr>"
+    },
+    {
+      "phase": "start",
+      "browser": "156.0.8078.79",
+      "bytes": 2,
+      "sha256": "06f961b802bc46ee168555f066d28f4f0e9afdf3f88174c1ee6f9de004fc30a0",
+      "mode": "bridge-escaped"
+    },
+    {
+      "phase": "paste-key-returned",
+      "ms": 34.771003000000064,
+      "mode": "bridge-escaped"
+    },
+    {
+      "phase": "before-type",
+      "node": "#text",
+      "value": "A\n",
+      "offset": 1,
+      "html": "A\n<wbr>"
+    },
+    {
+      "phase": "result",
+      "mode": "bridge-escaped",
+      "rows": {
+        "paste": 298.6000000089407,
+        "input": 332.79999999701977,
+        "commit": 358.90000000596046
+      },
+      "children": 1,
+      "matching": true,
+      "actualBytes": 3,
+      "commitMatching": false,
+      "height": 36,
+      "html": "A\n<wbr>"
+    }
+  ],
+  "wbr-after": [
+    {
+      "phase": "start",
+      "browser": "156.0.8078.79",
+      "bytes": 2,
+      "sha256": "06f961b802bc46ee168555f066d28f4f0e9afdf3f88174c1ee6f9de004fc30a0",
+      "mode": "bridge-escaped"
+    },
+    {
+      "phase": "paste-key-returned",
+      "ms": 16.991575999999895,
+      "mode": "bridge-escaped"
+    },
+    {
+      "phase": "before-type",
+      "node": "#text",
+      "value": "A\n",
+      "offset": 1,
+      "html": "A\n<wbr>"
+    },
+    {
+      "phase": "result",
+      "mode": "bridge-escaped",
+      "rows": {
+        "paste": 406.3999999910593,
+        "input": 428.59999999403954,
+        "commit": 452.3999999910593
+      },
+      "children": 1,
+      "matching": false,
+      "actualBytes": 3,
+      "commitMatching": false,
+      "height": 36,
+      "html": "AB\n<wbr>"
+    }
+  ],
+  "literal-type": [
+    {
+      "phase": "start",
+      "browser": "156.0.8078.79",
+      "bytes": 2,
+      "sha256": "06f961b802bc46ee168555f066d28f4f0e9afdf3f88174c1ee6f9de004fc30a0",
+      "mode": "bridge-escaped"
+    },
+    {
+      "phase": "paste-key-returned",
+      "ms": 17.773891999999705,
+      "mode": "bridge-escaped"
+    },
+    {
+      "phase": "result",
+      "mode": "bridge-escaped",
+      "rows": {
+        "paste": 496.5,
+        "input": 514.6000000089407,
+        "commit": 538.5
+      },
+      "children": 0,
+      "matching": false,
+      "actualBytes": 3,
+      "commitMatching": false,
+      "height": 18,
+      "html": "AB\n"
+    }
+  ]
+}
