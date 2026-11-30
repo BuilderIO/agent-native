@@ -407,6 +407,15 @@ export class SourceHydration {
             .then(() => this.read(id))
             .then(
               (file) => {
+                performance.mark("qa-source-read-response", {
+                  detail: {
+                    id,
+                    version: file.updatedAt,
+                    priority: entry.low ? "preview" : "required",
+                    accepted:
+                      !this.disposed && this.versions.get(id) === version,
+                  },
+                });
                 if (!this.disposed && this.versions.get(id) === version) {
                   // A read returns the current source; one newer than the
                   // metadata is the latest save, not a failed load.

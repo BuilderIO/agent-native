@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   e2e:
-    name: Design measure browser source requests
+    name: Design measure same-version source reads
     runs-on: ubuntu-latest
     permissions:
       contents: read

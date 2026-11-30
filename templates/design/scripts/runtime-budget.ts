@@ -1385,10 +1385,54 @@ if (values.out) {
   const counts = [...requestsByFile.values()];
   const started = counts.reduce((sum, count) => sum + count, 0);
   if (started === 0) throw new Error("No file-scoped source requests observed");
+  const deliveredVersions = await page.evaluate(() => {
+    const seenFiles = new Set<string>();
+    const seenVersions = new Map<string, Set<string>>();
+    const counts = {
+      firstReads: 0,
+      newVersions: 0,
+      repeatPreview: 0,
+      repeatRequired: 0,
+      discarded: 0,
+    };
+    for (const entry of performance.getEntriesByName(
+      "qa-source-read-response",
+    )) {
+      const read = (entry as PerformanceMark).detail as {
+        id: string;
+        version: string;
+        priority: "preview" | "required";
+        accepted: boolean;
+      };
+      if (!read.accepted) {
+        counts.discarded++;
+        continue;
+      }
+      if (typeof read.version !== "string" || !read.version)
+        throw new Error("Source response did not include a version");
+      const versions = seenVersions.get(read.id) ?? new Set<string>();
+      if (versions.has(read.version)) {
+        counts[
+          read.priority === "preview" ? "repeatPreview" : "repeatRequired"
+        ]++;
+      } else if (seenFiles.has(read.id)) {
+        counts.newVersions++;
+      } else {
+        counts.firstReads++;
+      }
+      seenFiles.add(read.id);
+      versions.add(read.version);
+      seenVersions.set(read.id, versions);
+    }
+    return counts;
+  });
+  if (deliveredVersions.firstReads === 0)
+    throw new Error("No delivered source versions observed");
   writeFileSync(
     values.out + ".source-http.json",
     JSON.stringify({
       started,
+      deliveredVersions,
       affectedFiles: counts.length,
       repeated: started - counts.length,
       maxPerFile: Math.max(...counts),
