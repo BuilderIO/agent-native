@@ -505,6 +505,37 @@ function worstFrameSince(since: number) {
   );
 }
 
+const zoomCoverage: { target: number; eligible: number; loaded: number }[] = [];
+
+async function sampleZoomCoverage(target: number) {
+  const counts = await page.evaluate(() => {
+    const bounds = document
+      .querySelector("[data-multi-screen-canvas-surface]")
+      ?.getBoundingClientRect();
+    if (!bounds)
+      throw new Error("Canvas surface unavailable for coverage sampling");
+    let eligible = 0;
+    let loaded = 0;
+    for (const content of document.querySelectorAll(
+      "[data-screen-shell][data-frame-id]:not([data-screen-paint-suppressed]) [data-screen-content]",
+    )) {
+      const rect = content.getBoundingClientRect();
+      if (
+        rect.width <= 24 ||
+        rect.right <= bounds.left ||
+        rect.bottom <= bounds.top ||
+        rect.left >= bounds.right ||
+        rect.top >= bounds.bottom
+      )
+        continue;
+      eligible++;
+      if (content.querySelector("iframe[data-budget-loaded]")) loaded++;
+    }
+    return { eligible, loaded };
+  });
+  zoomCoverage.push({ target, ...counts });
+}
+
 async function zoomTo(target: number): Promise<boolean> {
   const startedAt = Date.now();
   const deadline = startedAt + 10_000;
@@ -572,6 +603,7 @@ async function zoomTo(target: number): Promise<boolean> {
     },
   );
   const arrived = actual !== null;
+  if (arrived) await sampleZoomCoverage(target);
   if (!arrived) {
     console.log(
       `  zoom ${target}% did not settle after ${Date.now() - startedAt}ms: start=${JSON.stringify(startingSnapshot)} final=${JSON.stringify(lastEndingSnapshot)}`,
@@ -1433,6 +1465,7 @@ if (values.out) {
     JSON.stringify({
       started,
       deliveredVersions,
+      zoomCoverage,
       affectedFiles: counts.length,
       repeated: started - counts.length,
       maxPerFile: Math.max(...counts),
