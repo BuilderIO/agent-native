@@ -141,3 +141,11 @@ Rendered geometry adds a fidelity constraint. A short `A\n` with the original na
 Appending a word-break element restored the 36 px trailing-line height and left the full novel's SHA-256 intact (0.62 seconds to paste key return). It did not restore caret behavior. Typing immediately after `A\n` saved `AB\n` with either the literal-newline experiment or the word-break variant. Explicitly repositioning the caret in the word-break variant did not produce a reliable saved `A\nB`. The experiments remain on QA branches. [Caret observations](./paste-isolation/caret.json)
 
 [Size ladder](./paste-isolation/size-ladder.ndjson) · [Rendered height observations](./paste-isolation/layout.ndjson) · [Native pass-through samples](./paste-isolation/native.ndjson) · [Escaped insertion samples](./paste-isolation/escaped.ndjson) · [Original application run](https://github.com/BuilderIO/agent-native/actions/runs/46324528182)
+
+## Native clipboard through the full editor
+
+The QA production build on hosted Linux Chromium 153 completed the native clipboard ladder with the escaped insertion experiment. The 1,253,868-byte paste returned from the key in 0.453 s, returned from the commit key by 0.863 s, and passed the saved-source SHA-256 check in 3.656 s. Fourteen keyboard duplicates each passed an independent count and saved-text hash check. All 15 full texts passed that check after reload. Duplication plus persistence verification grew from 3.576 s at two boxes to 14.993 s at ten and 24.369 s at fifteen.
+
+Median browser process-tree PSS was 0.816 GB for the empty editor, 1.006 GB after one box, 2.180 GB at five, 2.701 GB at ten, 3.177 GB at fifteen and 3.501 GB after reload. This is one complete QA session. Closing and reopening included a 0.966 GB dashboard sample and the text workload was verified after reopen. The optimization candidate remains on the QA branch because the trailing-newline layout and caret checks above need a production-safe fix. The measurements identify duplicate latency and the reopened browser working set as further optimization targets.
+
+[Full-editor records](./paste-isolation/full-editor.ndjson) · [Production-build QA run](https://github.com/BuilderIO/agent-native/actions/runs/46360735907)
