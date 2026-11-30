@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   e2e:
-    name: Layer tree allocation - ${{ matrix.profile }}
+    name: Shader runtime memo - ${{ matrix.profile }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -59,9 +59,9 @@ jobs:
       - name: Apply preview revision optimization
         run: git apply .github/qa-evidence/design-preview-revision/candidate.patch
 
-      - name: Materialize the compacted layer tree directly
+      - name: Use the four-entry shader runtime memo
         if: matrix.profile == 'candidate'
-        run: git apply .github/qa-evidence/design-layer-tree/candidate.patch
+        run: git apply .github/qa-evidence/design-shader-memo/candidate.patch
 
       - name: Free disk for the design build and browser
         run: |
@@ -192,7 +192,7 @@ jobs:
         if: ${{ !cancelled() && matrix.shard == 'runtime-budget' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: design-layer-tree-${{ matrix.profile }}
+          name: design-shader-memo-${{ matrix.profile }}
           path: |
             ${{ runner.temp }}/runtime-budget
             ${{ runner.temp }}/design-server.log

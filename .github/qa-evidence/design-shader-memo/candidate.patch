@@ -1,0 +1,13 @@
+diff --git a/templates/design/shared/shader-fills.ts b/templates/design/shared/shader-fills.ts
+index 41b71da1fc..0f04c34b33 100644
+--- a/templates/design/shared/shader-fills.ts
++++ b/templates/design/shared/shader-fills.ts
+@@ -213,7 +213,7 @@ function isGeneratedShaderRuntime(source: string, native: boolean): boolean {
+ // Every live editor re-checks its runtime when it mounts, and selecting a
+ // screen mounts one; without the memo that is a full parse of the screen on
+ // the click path. Sized to the board's live-editor pool.
+-const runtimeScriptsByContent = memoizeByContent(32, parseRuntimeScripts);
++const runtimeScriptsByContent = memoizeByContent(4, parseRuntimeScripts);
+
+ function inspectRuntimeScripts(html: string): readonly RuntimeScript[] {
+   if (
