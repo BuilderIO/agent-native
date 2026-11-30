@@ -168,6 +168,7 @@ interface DesignListResult {
 }
 
 const DESIGN_PAGE_SIZE = 50;
+const DESIGN_SEARCH_MAX_LENGTH = 200;
 const HOME_TEMPLATE_LIMIT = 8;
 
 export default function Index() {
@@ -284,7 +285,7 @@ export default function Index() {
     new Map<string, { key: string; id: string }>(),
   );
 
-  const normalizedSearch = search.trim();
+  const normalizedSearch = search.trim().slice(0, DESIGN_SEARCH_MAX_LENGTH);
   const listDesignsParams = useMemo(
     () => ({
       page,
@@ -1286,6 +1287,7 @@ export default function Index() {
         placeholder={t("home.searchPlaceholder")}
         aria-label={t("home.searchPlaceholder")}
         data-home-search="true"
+        maxLength={DESIGN_SEARCH_MAX_LENGTH}
         className="h-9 w-full pe-3 ps-8"
       />
     </div>
