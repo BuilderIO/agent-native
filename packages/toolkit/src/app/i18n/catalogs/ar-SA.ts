@@ -4277,6 +4277,30 @@ const messages: ToolkitAgentChatTranslation = {
   "filters.menu.remove": "إزالة",
   "filters.menu.duplicate": "تكرار",
   "filters.menu.none": "لا توجد عوامل تصفية.",
+  "settingsShell.appGroup.connectToYourAgent": "الاتصال بوكيلك",
+  "settingsShell.appGroup.connectToYourAgentDescription":
+    "عرض مطالبة بنقرة واحدة لفتح هذا التطبيق والتحكم به من Claude أو ChatGPT أو Codex أو Cursor أو وكلاء سطر الأوامر.",
+  "settingsShell.appGroup.googleBrokerRevoke": "إلغاء الإذن",
+  "settingsShell.appGroup.googleBrokerAccount": "اختيار حساب Google",
+  "settingsShell.appGroup.googleBrokerAllow": "السماح بعرض المعرّفات",
+  "settingsShell.appGroup.googleBroker": "الوصول إلى Google عبر التطبيقات",
+  "settingsShell.appGroup.googleBrokerDescription":
+    "اسمح للتطبيقات المعتمدة باستخدام خدمات Google عبر Dispatch.",
+  "settingsShell.appGroup.googleSuiteConnect": "اربط Google مرة واحدة",
+  "settingsShell.appGroup.googleSuiteConnectDescription":
+    "عند ربط Gmail أو التقويم يتم طلب الإذنين معًا، فيعمل حساب Google نفسه في البريد والتقويم دون تسجيل دخول ثانٍ.",
+  "googleServices.ready": "جاهز",
+  "googleServices.allow": "السماح",
+  "googleServices.reconnect": "إعادة الربط",
+  "googleServices.retry": "إعادة المحاولة",
+  "googleServices.loadFailed": "تعذّر التحقق من وصول Google.",
+  "connectAgent.pillLabel": "الاتصال بوكيلك",
+  "connectAgent.copiedLabel": "تم نسخ المطالبة",
+  "connectAgent.copyFailed": "تعذّر نسخ المطالبة",
+  "connectAgent.menuItem": "الاتصال بوكيلك",
+  "connectAgent.copiedToast":
+    "تم نسخ المطالبة — الصقها في Claude أو ChatGPT أو Codex أو وكيلك",
+  "connectAgent.pillAriaLabel": "نسخ المطالبة لربط هذا التطبيق بوكيلك",
 };
 
 export default messages;

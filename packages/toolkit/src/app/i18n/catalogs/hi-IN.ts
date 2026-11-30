@@ -4022,6 +4022,31 @@ const messages: ToolkitAgentChatTranslation = {
   "filters.menu.remove": "हटाएं",
   "filters.menu.duplicate": "डुप्लिकेट करें",
   "filters.menu.none": "कोई फ़िल्टर नहीं।",
+  "settingsShell.appGroup.connectToYourAgent": "अपने एजेंट से कनेक्ट करें",
+  "settingsShell.appGroup.connectToYourAgentDescription":
+    "Claude, ChatGPT, Codex, Cursor या CLI एजेंट से इस ऐप को खोलने और चलाने के लिए एक-क्लिक प्रॉम्प्ट दिखाएँ।",
+  "settingsShell.appGroup.googleBrokerRevoke": "ऐक्सेस हटाएँ",
+  "settingsShell.appGroup.googleBrokerAccount": "Google खाता चुनें",
+  "settingsShell.appGroup.googleBrokerAllow": "आईडी की सूची दिखाने की अनुमति दें",
+  "settingsShell.appGroup.googleBroker": "ऐप्लिकेशन के बीच Google की ऐक्सेस",
+  "settingsShell.appGroup.googleBrokerDescription":
+    "मंज़ूरी पाए ऐप्लिकेशन को Dispatch के ज़रिए Google सेवाओं का इस्तेमाल करने दें।",
+  "settingsShell.appGroup.googleSuiteConnect": "Google को एक बार कनेक्ट करें",
+  "settingsShell.appGroup.googleSuiteConnectDescription":
+    "Gmail या कैलेंडर कनेक्ट करने पर दोनों की अनुमति एक साथ मांगी जाती है, इसलिए वही Google खाता बिना दोबारा साइन इन किए Mail और कैलेंडर दोनों में काम करता है।",
+  "googleServices.ready": "तैयार",
+  "googleServices.allow": "अनुमति दें",
+  "googleServices.reconnect": "फिर से कनेक्ट करें",
+  "googleServices.retry": "फिर कोशिश करें",
+  "googleServices.loadFailed": "Google की पहुँच जाँची नहीं जा सकी।",
+  "connectAgent.pillLabel": "अपने एजेंट से कनेक्ट करें",
+  "connectAgent.copiedLabel": "प्रॉम्प्ट कॉपी हो गया",
+  "connectAgent.copyFailed": "प्रॉम्प्ट कॉपी नहीं हो सका",
+  "connectAgent.menuItem": "अपने एजेंट से कनेक्ट करें",
+  "connectAgent.copiedToast":
+    "प्रॉम्प्ट कॉपी हो गया — इसे Claude, ChatGPT, Codex या अपने एजेंट में पेस्ट करें",
+  "connectAgent.pillAriaLabel":
+    "इस ऐप को अपने एजेंट से कनेक्ट करने के लिए प्रॉम्प्ट कॉपी करें",
 };
 
 export default messages;

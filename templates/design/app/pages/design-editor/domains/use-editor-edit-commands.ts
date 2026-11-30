@@ -244,6 +244,9 @@ export function useEditorEditCommands({
     setRuntimeStructureRollbackRequest,
     runtimeStructureRollbackRevisionRef,
     boardFrameGeometry,
+    getActiveFileSelectedNodeIds,
+    measureAlignSelection,
+    commitNodePositions,
   } = editorLayoutAndStructure;
 
   const [runtimeStructureMoveRequest, setRuntimeStructureMoveRequest] =
@@ -909,6 +912,9 @@ export function useEditorEditCommands({
           editorPreferences,
           files,
           getFreshActiveContent,
+          getActiveFileSelectedNodeIds,
+          measureAlignSelection,
+          commitNodePositions,
           handleGeometryCommit,
           hideSelectionChromeForNudge,
           refuseMove: (refusal) => toastLayoutMoveRefusal(t, refusal),
@@ -939,6 +945,9 @@ export function useEditorEditCommands({
       editorPreferences.nudge,
       files,
       getFreshActiveContent,
+      getActiveFileSelectedNodeIds,
+      measureAlignSelection,
+      commitNodePositions,
       handleGeometryCommit,
       hideSelectionChromeForNudge,
       liveScreenSnapshotsById,

@@ -1,9 +1,8 @@
 import { defineAction } from "@agent-native/core/action";
 import { resolveAccess } from "@agent-native/core/sharing";
-import { eq } from "drizzle-orm";
 import { z } from "zod";
 
-import { getDb, schema } from "../server/db/index.js";
+import { getDb } from "../server/db/index.js";
 import { designDataForAccessRole } from "../server/lib/design-data-access.js";
 import {
   trackDesignExported,
@@ -14,6 +13,7 @@ import {
   injectHiddenLayerExportStyle,
   trySaveExportFile,
 } from "../server/lib/design-export.js";
+import { readDesignFilesInEditorOrder } from "../server/lib/design-file-order.js";
 import { isBoardFile } from "../shared/board-file.js";
 import "../server/db/index.js";
 
@@ -48,10 +48,7 @@ export default defineAction({
     const row = access.resource;
     const db = getDb();
 
-    const files = await db
-      .select()
-      .from(schema.designFiles)
-      .where(eq(schema.designFiles.designId, id));
+    const files = await readDesignFilesInEditorOrder(db, id);
     const exportFiles = files.filter((file) => !isBoardFile(file.filename));
     facts.fileCount = exportFiles.length;
 

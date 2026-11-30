@@ -4315,6 +4315,31 @@ const messages: ToolkitAgentChatTranslation = {
   "filters.menu.remove": "Remover",
   "filters.menu.duplicate": "Duplicar",
   "filters.menu.none": "Sem filtros.",
+  "settingsShell.appGroup.connectToYourAgent": "Conectar ao seu agente",
+  "settingsShell.appGroup.connectToYourAgentDescription":
+    "Mostra um prompt de um clique para abrir e controlar este app pelo Claude, ChatGPT, Codex, Cursor ou agentes CLI.",
+  "settingsShell.appGroup.googleBrokerRevoke": "Revogar",
+  "settingsShell.appGroup.googleBrokerAccount": "Escolher conta do Google",
+  "settingsShell.appGroup.googleBrokerAllow": "Permitir listar IDs",
+  "settingsShell.appGroup.googleBroker": "Acesso ao Google entre aplicativos",
+  "settingsShell.appGroup.googleBrokerDescription":
+    "Permita que aplicativos aprovados usem serviços do Google por meio do Dispatch.",
+  "settingsShell.appGroup.googleSuiteConnect": "Conectar o Google uma vez",
+  "settingsShell.appGroup.googleSuiteConnectDescription":
+    "Ao conectar o Gmail ou a Agenda, os dois acessos são pedidos juntos, então a mesma conta Google funciona no Mail e na Agenda sem entrar de novo.",
+  "googleServices.ready": "Pronto",
+  "googleServices.allow": "Permitir",
+  "googleServices.reconnect": "Reconectar",
+  "googleServices.retry": "Tentar novamente",
+  "googleServices.loadFailed": "Não foi possível verificar o acesso ao Google.",
+  "connectAgent.pillLabel": "Conectar ao seu agente",
+  "connectAgent.copiedLabel": "Prompt copiado",
+  "connectAgent.copyFailed": "Não foi possível copiar o prompt",
+  "connectAgent.menuItem": "Conectar ao seu agente",
+  "connectAgent.copiedToast":
+    "Prompt copiado — cole no Claude, ChatGPT, Codex ou no seu agente",
+  "connectAgent.pillAriaLabel":
+    "Copiar prompt para conectar este app ao seu agente",
 };
 
 export default messages;

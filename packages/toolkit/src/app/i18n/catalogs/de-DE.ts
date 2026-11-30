@@ -4294,6 +4294,31 @@ const messages: ToolkitAgentChatTranslation = {
   "filters.menu.remove": "Entfernen",
   "filters.menu.duplicate": "Duplizieren",
   "filters.menu.none": "Keine Filter.",
+  "settingsShell.appGroup.connectToYourAgent": "Mit deinem Agenten verbinden",
+  "settingsShell.appGroup.connectToYourAgentDescription":
+    "Zeigt einen Ein-Klick-Prompt an, um diese App in Claude, ChatGPT, Codex, Cursor oder CLI-Agenten zu öffnen und zu steuern.",
+  "settingsShell.appGroup.googleBrokerRevoke": "Widerrufen",
+  "settingsShell.appGroup.googleBrokerAccount": "Google-Konto auswählen",
+  "settingsShell.appGroup.googleBrokerAllow": "Auflisten von IDs erlauben",
+  "settingsShell.appGroup.googleBroker": "Appübergreifender Google-Zugriff",
+  "settingsShell.appGroup.googleBrokerDescription":
+    "Erlaube genehmigten Apps, Google-Dienste über Dispatch zu nutzen.",
+  "settingsShell.appGroup.googleSuiteConnect": "Google einmal verbinden",
+  "settingsShell.appGroup.googleSuiteConnectDescription":
+    "Beim Verbinden von Gmail oder Kalender werden beide Berechtigungen zusammen angefragt, sodass dasselbe Google-Konto in Mail und Kalender ohne zweite Anmeldung funktioniert.",
+  "googleServices.ready": "Bereit",
+  "googleServices.allow": "Zulassen",
+  "googleServices.reconnect": "Erneut verbinden",
+  "googleServices.retry": "Erneut versuchen",
+  "googleServices.loadFailed": "Google-Zugriff konnte nicht geprüft werden.",
+  "connectAgent.pillLabel": "Mit deinem Agenten verbinden",
+  "connectAgent.copiedLabel": "Prompt kopiert",
+  "connectAgent.copyFailed": "Prompt konnte nicht kopiert werden",
+  "connectAgent.menuItem": "Mit deinem Agenten verbinden",
+  "connectAgent.copiedToast":
+    "Prompt kopiert — in Claude, ChatGPT, Codex oder deinen Agenten einfügen",
+  "connectAgent.pillAriaLabel":
+    "Prompt kopieren, um diese App mit deinem Agenten zu verbinden",
 };
 
 export default messages;

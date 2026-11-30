@@ -1,4 +1,5 @@
 import type { CanvasFrameGeometryById } from "@shared/canvas-frames";
+import { keepsPixelGrid } from "@shared/canvas-math";
 import type { MoveNodeEditIntent } from "@shared/code-layer";
 import { applyVisualEdit, buildCodeLayerProjection } from "@shared/code-layer";
 import {
@@ -17,13 +18,22 @@ import {
   elementInfoFromCodeLayerNode,
   resolveCodeLayerNodeFromElementInfo,
 } from "@/pages/design-editor/code-layer-state";
-import type { LayoutMoveRefusal } from "@/pages/design-editor/commands/align-selection";
+import type {
+  CommitNodeStylePatches,
+  LayoutMoveRefusal,
+  MeasureAlignSelection,
+} from "@/pages/design-editor/commands/align-selection";
 import type { OverviewScreen } from "@/pages/design-editor/derive/overview-screens";
 import {
   cloneCanvasFrameGeometry,
   getCanvasFrameGeometry,
 } from "@/pages/design-editor/design-data-geometry-utils";
 import type { DesignEditorPreferences } from "@/pages/design-editor/editor-preferences";
+import {
+  invertLinear,
+  planSharedMoves,
+  type MeasuredAlignNode,
+} from "@/pages/design-editor/layout-operations";
 import {
   resolveElementNudgeIntent,
   resolveNudgeIntent,
@@ -71,6 +81,9 @@ export interface NudgeSelectionArgs {
   editorPreferences: DesignEditorPreferences;
   files: DesignFile[];
   getFreshActiveContent: () => string;
+  getActiveFileSelectedNodeIds: (content: string) => string[];
+  measureAlignSelection: MeasureAlignSelection;
+  commitNodePositions: CommitNodeStylePatches;
   handleGeometryCommit: (
     before: CanvasFrameGeometryById,
     after: CanvasFrameGeometryById,
@@ -134,6 +147,9 @@ export function runNudgeSelection(
     editorPreferences,
     files,
     getFreshActiveContent,
+    getActiveFileSelectedNodeIds,
+    measureAlignSelection,
+    commitNodePositions,
     handleGeometryCommit,
     hideSelectionChromeForNudge,
     refuseMove,
@@ -204,6 +220,148 @@ export function runNudgeSelection(
     return;
   }
 
+  const fileIds = new Set(files.map((file) => file.id));
+  const selectedIds = selectedLayerIdsState.filter(
+    (id) => !id.startsWith("__") && !fileIds.has(id),
+  );
+  if (selectedIds.length > 1) {
+    if (!canEditDesign || isRunningAppSource) {
+      refuseMove("unsupported-position");
+      return;
+    }
+    const content = getFreshActiveContent();
+    const source = { kind: "design-file" as const, fileId: activeFile.id };
+    const projection = buildCodeLayerProjection(content, { source });
+    const ids = getActiveFileSelectedNodeIds(content);
+    const nodes = ids.map((id) =>
+      projection.nodes.find((node) => node.id === id),
+    );
+    if (ids.length !== selectedIds.length || nodes.some((node) => !node)) {
+      refuseMove("unmeasurable");
+      return;
+    }
+    const measurement = measureAlignSelection(
+      nodes.filter((node) => node !== undefined),
+      { checkNestedLayers: true },
+    );
+    if (measurement.status !== "measured") {
+      refuseMove("unmeasurable");
+      return;
+    }
+    for (const node of measurement.nodes) {
+      if (
+        node.selectedAncestorId ||
+        node.layout.kind !== "offset" ||
+        node.layout.position !== "static"
+      )
+        continue;
+      const target = selectedLayerTargetsRef.current.find(
+        (item) => item.node.id === node.id && item.fileId === activeFile.id,
+      );
+      const info =
+        target &&
+        (renderedElementInfoByLayerKeyRef.current.get(
+          `${target.fileId}:${target.layerId}`,
+        ) ??
+          target.elementInfo);
+      if (
+        !info ||
+        resolveElementNudgeIntent({
+          content,
+          source,
+          selectedElement: info,
+          direction,
+          largeStep,
+          amounts: nudgeAmounts,
+        }).kind !== "translate"
+      ) {
+        refuseMove("auto-layout-children");
+        return;
+      }
+    }
+    const selectionKey = `${activeFile.id}:${[...ids].sort().join("\n")}`;
+    if (multiNudgeSelectionKey !== selectionKey) {
+      multiNudgeChains.clear();
+      multiNudgeSelectionKey = selectionKey;
+    }
+    const continued = new Map<string, MultiNudgeChain>();
+    const measured = measurement.nodes.map((node) => {
+      const chain = multiNudgeChains.get(node.id);
+      const sourceNode = projection.nodes.find(
+        (candidate) => candidate.id === node.id,
+      );
+      const position = measuredNudgePosition(node);
+      if (
+        !chain ||
+        !sourceNode ||
+        !position ||
+        !Object.entries(chain.styles).every(
+          ([key, value]) => sourceNode.style[key] === value,
+        ) ||
+        !chain.positions.some((previous) => samePosition(previous, position))
+      )
+        return node;
+      const last = chain.positions.slice(-1).pop();
+      if (!last) return node;
+      continued.set(node.id, chain);
+      if (node.layout.kind === "offset")
+        return {
+          ...node,
+          layout: { ...node.layout, left: last.left, top: last.top },
+        };
+      if (node.layout.kind === "svg-shape")
+        return {
+          ...node,
+          layout: { ...node.layout, offset: { x: last.left, y: last.top } },
+        };
+      return node;
+    });
+    const plan = planSharedMoves(
+      measured,
+      new Map(ids.map((id) => [id, { dx, dy }])),
+    );
+    if (plan.status !== "planned") {
+      refuseMove(plan.blocker);
+      return;
+    }
+    hideSelectionChromeForNudge();
+    if (!commitNodePositions(content, plan.patches, source).applied) {
+      refuseMove("commit-failed");
+      return;
+    }
+    for (const node of measured) {
+      const patch = plan.patches.get(node.id);
+      const position = measuredNudgePosition(node);
+      if (!patch || !position) continue;
+      const previous = continued.get(node.id);
+      const styles = Object.fromEntries(patch);
+      const translate = styles.translate
+        ? parseSvgShapeTranslate(styles.translate)
+        : null;
+      const next = translate
+        ? { left: translate.x, top: translate.y }
+        : {
+            left: styles.left ? parseFloat(styles.left) : position.left,
+            top: styles.top ? parseFloat(styles.top) : position.top,
+          };
+      const renderedNode = measurement.nodes.find(
+        (item) => item.id === node.id,
+      );
+      const rendered = renderedNode
+        ? measuredNudgePosition(renderedNode)
+        : null;
+      const caughtUp = rendered && samePosition(rendered, position);
+      multiNudgeChains.set(node.id, {
+        styles: { ...previous?.styles, ...styles },
+        positions:
+          previous && !caughtUp
+            ? [...previous.positions, next]
+            : [position, next],
+      });
+    }
+    return;
+  }
+
   const nudgeTarget = resolveNudgeTarget(
     selectedElement,
     selectedLayerTargetsRef.current,
@@ -253,6 +411,15 @@ export function runNudgeSelection(
   }
 
   if (isRunningAppSource && canEditLiveScreen) {
+    const transform = nudgeTarget.positionContainingBlockTransform;
+    const local = invertLinear(transform ?? { a: 1, b: 0, c: 0, d: 1 }, {
+      dx,
+      dy,
+    });
+    if (!local) {
+      refuseMove("unsupported-position");
+      return;
+    }
     hideSelectionChromeForNudge();
     const left = parseFloat(nudgeTarget.computedStyles.left || "0") || 0;
     const top = parseFloat(nudgeTarget.computedStyles.top || "0") || 0;
@@ -263,8 +430,8 @@ export function runNudgeSelection(
           nudgeTarget.computedStyles.position === "static"
             ? "relative"
             : nudgeTarget.computedStyles.position || "relative",
-        left: `${Math.round(left + dx)}px`,
-        top: `${Math.round(top + dy)}px`,
+        left: `${keepsPixelGrid(transform) ? Math.round(left + local.dx) : Number((left + local.dx).toFixed(6))}px`,
+        top: `${keepsPixelGrid(transform) ? Math.round(top + local.dy) : Number((top + local.dy).toFixed(6))}px`,
       },
       { elementInfo: nudgeTarget },
     );
@@ -331,6 +498,12 @@ export function runNudgeSelection(
     return;
   }
 
+  const transform = nudgeTarget.positionContainingBlockTransform;
+  const local = invertLinear(transform ?? { a: 1, b: 0, c: 0, d: 1 }, intent);
+  if (!local) {
+    refuseMove("unsupported-position");
+    return;
+  }
   hideSelectionChromeForNudge();
   const rendered = {
     left: parseFloat(nudgeTarget.computedStyles.left || "0") || 0,
@@ -343,17 +516,25 @@ export function runNudgeSelection(
   );
   const base = chain?.positions[chain.positions.length - 1] ?? rendered;
   const next = {
-    left: Math.round(base.left + intent.dx),
-    top: Math.round(base.top + intent.dy),
+    left: keepsPixelGrid(transform)
+      ? Math.round(base.left + local.dx)
+      : Number((base.left + local.dx).toFixed(6)),
+    top: keepsPixelGrid(transform)
+      ? Math.round(base.top + local.dy)
+      : Number((base.top + local.dy).toFixed(6)),
   };
-  commitVisualStyles(nudgeTarget.selector, {
-    position:
-      nudgeTarget.computedStyles.position === "static"
-        ? "relative"
-        : nudgeTarget.computedStyles.position || "relative",
-    left: `${next.left}px`,
-    top: `${next.top}px`,
-  });
+  commitVisualStyles(
+    nudgeTarget.selector,
+    {
+      position:
+        nudgeTarget.computedStyles.position === "static"
+          ? "relative"
+          : nudgeTarget.computedStyles.position || "relative",
+      left: `${next.left}px`,
+      top: `${next.top}px`,
+    },
+    { elementInfo: nudgeTarget },
+  );
   translateNudgeChain = {
     selector: nudgeTarget.selector,
     positions:
@@ -362,6 +543,21 @@ export function runNudgeSelection(
         : [rendered, next],
   };
 }
+
+function measuredNudgePosition(node: MeasuredAlignNode): NudgePosition | null {
+  if (node.layout.kind === "offset")
+    return { left: node.layout.left, top: node.layout.top };
+  if (node.layout.kind === "svg-shape")
+    return { left: node.layout.offset.x, top: node.layout.offset.y };
+  return null;
+}
+
+interface MultiNudgeChain {
+  styles: Record<string, string>;
+  positions: NudgePosition[];
+}
+let multiNudgeSelectionKey = "";
+const multiNudgeChains = new Map<string, MultiNudgeChain>();
 
 interface NudgePosition {
   left: number;

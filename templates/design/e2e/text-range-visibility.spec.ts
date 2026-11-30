@@ -189,6 +189,28 @@ async function dragSelectFirstThreeLetters(page: Page, editor: Locator) {
   await page.mouse.up();
 }
 
+test("Auto width resizes the text box while a word is selected", async ({
+  app,
+  page,
+}) => {
+  const designId = await openDesign(app, FIXTURE_HTML);
+  const before = await app.savedNodes(designId);
+  const title = nodeWithText(before, HEADING);
+  await selectHeadingRange(page);
+  const heading = app.node(title.id);
+  await typographySection(page)
+    .getByRole("button", { name: "Typography details" })
+    .click();
+  await page.getByRole("button", { name: "Auto width", exact: true }).click();
+  await expect(heading).toHaveJSProperty("innerHTML", HEADING);
+  await expect(heading).toHaveAttribute("style", /width:\s*max-content/);
+  await app.settled();
+  const after = await app.savedNodes(designId);
+  expect(after.get(title.id)?.text).toBe(HEADING);
+  expect(after.get(title.id)?.attrs.style).toMatch(/width:\s*max-content/);
+  expectOnlyChanged(before, after, [title.id]);
+});
+
 test("Typography applies to a selected range after focus moves to its controls", async ({
   app,
   page,

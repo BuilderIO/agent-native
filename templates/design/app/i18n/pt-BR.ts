@@ -1537,6 +1537,8 @@ export default {
     returnToCurrentScreen: "Voltar à página atual",
     openScreenOverview: "Abrir visão geral das páginas",
     currentScreen: "Página atual",
+    viewSettingOverviewOnly: "Disponível na visão geral das páginas",
+    viewSettingPageOnly: "Disponível quando uma página está aberta",
     screenOverview: "Visão geral das páginas",
     devicePreview: "Prévia do dispositivo",
     devices: {
@@ -1946,6 +1948,11 @@ export default {
     toggleCommentsHide: "Ocultar comentários",
     sendTo: "Enviar para",
     sendToAgents: "Agents",
+    pasteUnavailable: "Copie uma camada ou imagem para colá-la",
+    pasteToReplaceUnavailable:
+      "Copie uma única camada ou imagem para substituir a seleção",
+    pastePropsUnavailable: "Copie as propriedades de uma camada para colá-las",
+    removeAutoLayoutUnavailable: "A seleção não usa layout automático",
     copyAgentPrompt: "Copiar prompt do agente",
   },
   layersPanel: {

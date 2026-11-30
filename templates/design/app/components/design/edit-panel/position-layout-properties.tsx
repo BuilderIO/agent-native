@@ -331,7 +331,9 @@ export function inFlowPositionPatch(
     axis === "x" ? { dx: distance, dy: 0 } : { dx: 0, dy: distance },
   );
   if (!local) return {};
-  return Object.fromEntries(offsetStylePatch(layout, local));
+  return Object.fromEntries(
+    offsetStylePatch(layout, local, element.positionContainingBlockTransform),
+  );
 }
 
 export function measuredPositionValue(

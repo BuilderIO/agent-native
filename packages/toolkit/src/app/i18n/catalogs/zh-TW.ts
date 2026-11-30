@@ -3773,6 +3773,30 @@ const messages: ToolkitAgentChatTranslation = {
   "filters.menu.remove": "移除",
   "filters.menu.duplicate": "建立副本",
   "filters.menu.none": "沒有篩選條件。",
+  "settingsShell.appGroup.connectToYourAgent": "連線到你的代理程式",
+  "settingsShell.appGroup.connectToYourAgentDescription":
+    "顯示一鍵提示詞，以便從 Claude、ChatGPT、Codex、Cursor 或 CLI 代理程式開啟並操作此應用程式。",
+  "settingsShell.appGroup.googleBrokerRevoke": "撤銷",
+  "settingsShell.appGroup.googleBrokerAccount": "選擇 Google 帳戶",
+  "settingsShell.appGroup.googleBrokerAllow": "允許列出 ID",
+  "settingsShell.appGroup.googleBroker": "跨應用程式存取 Google",
+  "settingsShell.appGroup.googleBrokerDescription":
+    "允許已獲核准的應用程式透過 Dispatch 使用 Google 服務。",
+  "settingsShell.appGroup.googleSuiteConnect": "只需連結一次 Google",
+  "settingsShell.appGroup.googleSuiteConnectDescription":
+    "連結 Gmail 或日曆時會同時要求兩項權限，同一個 Google 帳號即可在郵件與日曆中使用，無需再次登入。",
+  "googleServices.ready": "已就緒",
+  "googleServices.allow": "允許",
+  "googleServices.reconnect": "重新連線",
+  "googleServices.retry": "重試",
+  "googleServices.loadFailed": "無法檢查 Google 存取權。",
+  "connectAgent.pillLabel": "連線到你的代理程式",
+  "connectAgent.copiedLabel": "已複製提示詞",
+  "connectAgent.copyFailed": "無法複製提示詞",
+  "connectAgent.menuItem": "連線到你的代理程式",
+  "connectAgent.copiedToast":
+    "已複製提示詞 — 貼到 Claude、ChatGPT、Codex 或你的代理程式中",
+  "connectAgent.pillAriaLabel": "複製提示詞以將此應用程式連線到你的代理程式",
 };
 
 export default messages;

@@ -147,7 +147,7 @@ export function renderProjectMenu({
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem
-              onClick={handleDownloadZip}
+              onClick={() => void handleDownloadZip()}
               disabled={!activeFile || exportZipMutation.isPending}
             >
               {t("designEditor.appMenu.saveLocalCopy")}
