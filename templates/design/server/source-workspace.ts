@@ -349,7 +349,7 @@ export async function resolveSourceWorkspace(
 export async function loadSelectedSourceWorkspaceFile(
   file: SourceWorkspaceFile,
 ): Promise<SourceWorkspaceFile | null> {
-  const [selected] = await getDb()
+  const rows = await getDb()
     .select({
       content: schema.designFiles.content,
       filename: schema.designFiles.filename,
@@ -364,6 +364,7 @@ export async function loadSelectedSourceWorkspaceFile(
       ),
     )
     .limit(1);
+  const selected = rows.at(0);
   return selected ? { ...file, ...selected } : null;
 }
 
