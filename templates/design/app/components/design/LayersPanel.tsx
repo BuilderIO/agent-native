@@ -150,7 +150,6 @@ export interface LayersPanelSelectionIntent {
   id: string;
   selectedIds: string[];
   additive: boolean;
-  currentSelectedIds?: string[];
   range: boolean;
   source: "keyboard" | "pointer";
 }
@@ -823,7 +822,10 @@ export function computeLayerMultiSelectIds(args: {
         : rangeIds;
       nextIds = dropDescendantsOfSelectedAncestors(merged, visibleRows);
     } else {
-      nextIds = [id];
+      nextIds = additive
+        ? Array.from(new Set([...currentSelectedIds, id]))
+        : [id];
+      nextAnchor = id;
     }
   } else if (additive) {
     nextIds = currentSelectedIdSet.has(id)
@@ -1091,18 +1093,18 @@ function LayersPanelImpl(
       id: string,
       options: {
         additive: boolean;
-        currentSelectedIds?: string[];
         range: boolean;
         source: "keyboard" | "pointer";
       },
     ) => {
-      const currentSelectedIds =
-        options.currentSelectedIds ?? selectedIdsRef.current;
       const { nextIds, nextAnchor } = computeLayerMultiSelectIds({
         id,
         additive: options.additive,
         range: options.range,
-        currentSelectedIds,
+        currentSelectedIds: getTreeOrderedLayerIds(
+          selectedIdsRef.current,
+          visibleRowsRef.current,
+        ),
         anchor: lastSelectionAnchorRef.current,
         selectableVisibleIds: selectableVisibleIdsRef.current,
         visibleRows: visibleRowsRef.current,
@@ -1179,6 +1181,13 @@ function LayersPanelImpl(
       if (!found || found.node.renamable === false) return false;
       const { node, ancestorIds } = found;
 
+      setLayersExpanded(true);
+      if (
+        searchQuery.trim() &&
+        !visibleRowsRef.current.some((row) => row.node.id === layerId)
+      ) {
+        onSearchQueryChange("");
+      }
       renameOriginalNameRef.current = node.name;
       setRenamingId(node.id);
       setRenameDraft(node.name);
@@ -1192,7 +1201,7 @@ function LayersPanelImpl(
       pendingRenameFocusIdRef.current = node.id;
       return true;
     },
-    [onExpandedIdsChange, onRename],
+    [onExpandedIdsChange, onRename, onSearchQueryChange, searchQuery],
   );
 
   useImperativeHandle(ref, () => ({ beginRename, focusSearch }), [
@@ -1202,7 +1211,7 @@ function LayersPanelImpl(
 
   useEffect(() => {
     const pendingId = pendingRenameFocusIdRef.current;
-    if (!pendingId || renamingId !== pendingId) return;
+    if (!layersExpanded || !pendingId || renamingId !== pendingId) return;
     const rowKey = visibleRows.find((row) => row.node.id === pendingId)?.rowKey;
     if (!rowKey) return;
     const frame = window.requestAnimationFrame(() => {
@@ -1213,10 +1222,10 @@ function LayersPanelImpl(
       rowElement
         ?.querySelector<HTMLInputElement>("input")
         ?.focus({ preventScroll: true });
+      pendingRenameFocusIdRef.current = null;
     });
-    pendingRenameFocusIdRef.current = null;
     return () => window.cancelAnimationFrame(frame);
-  }, [renamingId, visibleRows]);
+  }, [layersExpanded, renamingId, visibleRows]);
 
   const handleToggleExpanded = useCallback(
     (id: string, expanded: boolean, node?: LayersPanelNode) => {
@@ -1718,7 +1727,6 @@ function LayersPanelImpl(
                     activeDropPlacement={activeDropPlacement}
                     onDropIndicatorChange={setDropIndicator}
                     selectedIdsRef={selectedIdsRef}
-                    visibleRowsRef={visibleRowsRef}
                     rootsRef={rootsRef}
                     searchQuery={searchQuery}
                     onOpenContextMenu={onOpenContextMenu}
@@ -1763,7 +1771,6 @@ interface LayerRowProps {
     id: string,
     options: {
       additive: boolean;
-      currentSelectedIds?: string[];
       range: boolean;
       source: "keyboard" | "pointer";
     },
@@ -1782,7 +1789,6 @@ interface LayerRowProps {
   activeDropPlacement: LayersPanelMoveIntent["placement"] | null;
   onDropIndicatorChange: (intent: LayersPanelMoveIntent | null) => void;
   selectedIdsRef: RefObject<readonly string[]>;
-  visibleRowsRef: RefObject<FlatLayerRow[]>;
   rootsRef: RefObject<LayersPanelNode[]>;
   searchQuery: string;
   onOpenContextMenu?: (point: { clientX: number; clientY: number }) => void;
@@ -1837,7 +1843,6 @@ const LayerRow = memo(function LayerRow({
   activeDropPlacement,
   onDropIndicatorChange,
   selectedIdsRef,
-  visibleRowsRef,
   rootsRef,
   searchQuery,
   onOpenContextMenu,
@@ -1878,19 +1883,6 @@ const LayerRow = memo(function LayerRow({
   };
   useEffect(() => clearSpringLoadTimer, []);
 
-  const readSelectedIdsFromTree = (target: HTMLElement): string[] => {
-    const tree = target.closest('[role="tree"]');
-    if (!tree)
-      return selectedIdsRef.current.filter((id) => !id.startsWith("__"));
-    return Array.from(
-      tree.querySelectorAll<HTMLElement>(
-        '[role="treeitem"][aria-selected="true"] [data-layer-row-button][data-layer-node-id]',
-      ),
-    )
-      .map((button) => button.dataset.layerNodeId)
-      .filter((id): id is string => Boolean(id && !id.startsWith("__")));
-  };
-
   const handlePointerSelect = (event: MouseEvent<HTMLElement>) => {
     if (!selectable) return;
     if (event.detail === 0) return;
@@ -1902,7 +1894,6 @@ const LayerRow = memo(function LayerRow({
       nativeEvent.ctrlKey;
     onSelect(node.id, {
       additive,
-      currentSelectedIds: readSelectedIdsFromTree(event.currentTarget),
       range: event.shiftKey,
       source: "pointer",
     });
@@ -1945,7 +1936,6 @@ const LayerRow = memo(function LayerRow({
       if (!selectable) return;
       onSelect(node.id, {
         additive: event.metaKey || event.ctrlKey,
-        currentSelectedIds: readSelectedIdsFromTree(event.currentTarget),
         range: event.shiftKey,
         source: "keyboard",
       });
@@ -2029,13 +2019,11 @@ const LayerRow = memo(function LayerRow({
       return;
     }
     const { sourceId, draggedIds } = activeDragState;
-    if (sourceId === node.id) {
+    if (sourceId === node.id || draggedIds.includes(node.id)) {
       clearStaleIndicatorForThisRow();
       return;
     }
-    const cleanedIds = draggedIds.filter(
-      (id) => id && id !== node.id && !id.startsWith("__"),
-    );
+    const cleanedIds = draggedIds.filter((id) => id && !id.startsWith("__"));
     if (cleanedIds.length === 0) {
       clearStaleIndicatorForThisRow();
       return;
@@ -2105,10 +2093,8 @@ const LayerRow = memo(function LayerRow({
     ) {
       draggedIds = activeDragState!.draggedIds;
     }
-    const cleanedIds = draggedIds.filter(
-      (id) => id && id !== node.id && !id.startsWith("__"),
-    );
-    if (cleanedIds.length > 0) {
+    const cleanedIds = draggedIds.filter((id) => id && !id.startsWith("__"));
+    if (cleanedIds.length > 0 && !cleanedIds.includes(node.id)) {
       const storedIntent =
         activeDropIntent?.targetId === node.id
           ? {

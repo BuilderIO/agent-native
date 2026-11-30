@@ -212,6 +212,44 @@ describe("LayersPanel rename with Tab", () => {
 });
 
 describe("LayersPanel search", () => {
+  it.each(["click", "keyboard", "range"] as const)(
+    "preserves layers outside the filter when adding a row by %s",
+    async (input) => {
+      const onSelectionChange = vi.fn();
+      const { host } = await renderPanel({
+        layers: [
+          { id: "alpha", name: "Alpha", type: "element" },
+          { id: "beta", name: "Beta", type: "element" },
+          { id: "gamma", name: "Gamma", type: "element" },
+        ],
+        selectedIds: ["alpha", "beta"],
+        searchQuery: "Gamma",
+        onSelectionChange,
+      });
+      const gamma = rowButton(host, "gamma");
+
+      if (input === "keyboard") {
+        await pressKey(gamma, " ", { metaKey: true });
+      } else {
+        await act(async () => {
+          gamma.dispatchEvent(
+            new MouseEvent("click", {
+              bubbles: true,
+              detail: 1,
+              metaKey: true,
+              shiftKey: input === "range",
+            }),
+          );
+        });
+      }
+
+      expect(onSelectionChange).toHaveBeenCalledExactlyOnceWith(
+        ["alpha", "beta", "gamma"],
+        expect.objectContaining({ id: "gamma", additive: true }),
+      );
+    },
+  );
+
   function searchInput(host: HTMLElement) {
     return host.querySelector<HTMLInputElement>(
       'input[placeholder="layersPanel.searchPlaceholder"]',
