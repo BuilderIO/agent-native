@@ -1,0 +1,12 @@
+{"phase":"start","browser":"156.0.8078.79","bytes":23,"sha256":"c10f750ad299faddbfcb2b210b2a3cd40bf45156bca9ccabd1c39ae2636a6eaa","mode":"bridge"}
+{"phase":"paste-key-returned","ms":20.226378000000068,"mode":"bridge"}
+{"phase":"result","mode":"bridge","rows":{"paste":397,"input":401.59999999403954,"commit":443.59999999403954},"children":5,"matching":false,"actualBytes":24,"commitMatching":false,"html":"<br>&lt;em&gt;A&amp;B&lt;/em&gt;<br><br>  café<br><br>"}
+{"phase":"start","browser":"156.0.8078.79","bytes":23,"sha256":"c10f750ad299faddbfcb2b210b2a3cd40bf45156bca9ccabd1c39ae2636a6eaa","mode":"bridge-native"}
+{"phase":"paste-key-returned","ms":18.049923000000035,"mode":"bridge-native"}
+{"phase":"result","mode":"bridge-native","rows":{"paste":324.5,"input":328.1000000089407,"commit":364.6000000089407},"children":2,"matching":false,"actualBytes":25,"commitMatching":false,"html":"\n&lt;em&gt;A&amp;B&lt;/em&gt;\n\n  café\n<br><br>"}
+{"phase":"start","browser":"156.0.8078.79","bytes":23,"sha256":"c10f750ad299faddbfcb2b210b2a3cd40bf45156bca9ccabd1c39ae2636a6eaa","mode":"bridge-escaped"}
+{"phase":"paste-key-returned","ms":19.701606999999967,"mode":"bridge-escaped"}
+{"phase":"result","mode":"bridge-escaped","rows":{"paste":456.5,"input":458.79999999701977,"commit":493.20000000298023},"children":0,"matching":true,"actualBytes":23,"commitMatching":true,"html":"\n&lt;em&gt;A&amp;B&lt;/em&gt;\n\n  café\n"}
+{"phase":"start","browser":"156.0.8078.79","bytes":1253868,"sha256":"82ed08f583cfb72591bcc6b49502e7778f6b3f7e4e2dc97cadcc13ecfc5aa579","mode":"bridge-escaped"}
+{"phase":"paste-key-returned","ms":591.3263809999999,"mode":"bridge-escaped"}
+{"phase":"result","mode":"bridge-escaped","rows":{"paste":585.5,"input":969.6999999880791,"commit":1469.2999999970198},"children":0,"matching":true,"actualBytes":1253868,"commitMatching":true}
