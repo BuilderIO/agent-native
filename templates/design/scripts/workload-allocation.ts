@@ -23,6 +23,7 @@ export async function profileRoute(page: Page, navigate: () => Promise<void>) {
       .sort((a, b) => b.bytes - a.bytes),
   );
   await cdp.send("HeapProfiler.collectGarbage");
+  const postGC = await cdp.send("Runtime.getHeapUsage");
   const { profile } = await cdp.send("HeapProfiler.stopSampling");
   await cdp.detach();
   const maps = new Map<string, SourceMap | null>();
@@ -82,6 +83,7 @@ export async function profileRoute(page: Page, navigate: () => Promise<void>) {
     [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, count);
   return {
     heapBeforeForcedCollection: heap,
+    heapAfterForcedCollection: postGC,
     dom,
     scriptCount: scripts.length,
     decodedScriptBytes: scripts.reduce((s, r) => s + r.bytes, 0),

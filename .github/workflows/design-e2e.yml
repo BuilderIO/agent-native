@@ -101,7 +101,7 @@ jobs:
         working-directory: templates/design
         timeout-minutes: 20
         env:
-          DESIGN_FOOTPRINT_PROFILE_MAP: ${{ inputs.workload == 'bridge-pair' && 'allocation' || inputs.workload }}
+          DESIGN_FOOTPRINT_PROFILE_MAP: ${{ (inputs.workload == 'bridge-pair' || inputs.workload == 'expanded-pair') && 'allocation' || inputs.workload }}
         run: pnpm build
 
       - name: Measure the runtime budget
@@ -121,6 +121,10 @@ jobs:
           APP_URL: http://127.0.0.1:9444
         run: |
           mkdir -p "$RUNNER_TEMP/runtime-budget"
+          if [[ "$WORKLOAD" == expanded-pair ]]; then
+            bash scripts/workload-expanded-pair.sh
+            exit $?
+          fi
           if [[ "$WORKLOAD" == bridge-pair ]]; then
             bash scripts/workload-bridge-pair.sh
             exit $?
