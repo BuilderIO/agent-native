@@ -158,8 +158,6 @@ export function restoreCanvasImageUrls(html: string, origin?: string): string {
   );
 }
 
-// The server does not know which origin rendered the frame; the signed
-// `exp` and `t` params keep this from touching a third party's own route.
 export function restoreSignedCanvasImageUrls(html: string): string {
   if (!html.includes(CANVAS_IMAGE_ROUTE)) return html;
   return html.replace(
