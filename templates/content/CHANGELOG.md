@@ -3,6 +3,20 @@
 All notable user-facing changes to Agent-Native Content are documented here. Open it any
 time from the command menu (Cmd+K → "What's new").
 
+## 2026-11-27
+
+### Added
+
+- See the pages that link to or mention a page in its Info panel, under Linked from. The count by the page's title opens the list.
+
+### Improved
+
+- A collection row's preview now keeps its controls in one small group at its top right and shows the title once, and the table tints the row that's open.
+
+### Fixed
+
+- An HTML block's hidden source no longer opens on its own when you leave full screen or click beside the block.
+
 ## 2026-11-26
 
 ### Added
@@ -32,6 +46,8 @@ time from the command menu (Cmd+K → "What's new").
 
 ### Fixed
 
+- AI answers follow-up questions in a comment thread again, and Retry works after someone replies while it was working.
+- Overlapping comments each keep their own highlight. Clicking words two comments share opens the smaller one, and the paragraph's stack lists every comment there.
 - Ticking a check mark on a phone or tablet no longer scrolls the page to the top.
 
 ### Changed
@@ -144,6 +160,8 @@ time from the command menu (Cmd+K → "What's new").
 
 ### Improved
 
+- Agents connected to Content over MCP can now see what one History entry changed on a page and undo just that entry, such as another agent's edits, while every change made since stays. Blocks a later edit touched are left as they are and listed in the reply, and the undo shows in History as an entry of its own, so it can be undone too.
+- History can now show what an entry changed: expand it and choose View changes to see the page before and after, with the differences marked. An agent's changes can be undone from there while everything written since stays. Blocks someone edited after the agent are left as they are, and History shows what the agent had changed in them.
 - Code blocks now have a bar at the top, which shows when you hover over one or put the cursor in it. Pick the block's language from a searchable list, or leave it on Auto to have the colors guessed; turn on line wrapping so long lines stay in view; or copy the whole block. Readers of a page get the Copy button too. The language and the wrapping are saved with the block. Markdown export keeps both; Notion keeps the language only.
 - Move to and your first pin now show in the sidebar the moment you click, instead of a second or two later, and a move that fails puts the page back where it was.
 - Every block's menu now has Insert block above and Ask agent, which opens the agent with the block attached and sends nothing until you write. Columns, synced blocks, components and Notion embeds now say what they are in the menu's title, and on a phone the menu opens as a sheet from the bottom of the screen with rows big enough to tap, where Turn into and Color open in place with a Back button.
@@ -1313,25 +1331,5 @@ time from the command menu (Cmd+K → "What's new").
 
 - Local folder selection avoids unsafe embedded pickers, remembers picker attempts that never returned so they cannot cause a crash loop, and continues to support Agent-Native Desktop and native folder access in Chrome, Edge, and other Chromium browsers.
 - Workspace database views now control sidebar workspace navigation, and local folders attach to the correct Files database.
-
-## 2026-07-17
-
-### Added
-
-- Resources can be added to Creative Context from their action menus.
-- You can add exact, approved artifact versions to governed Creative Contexts for safe reuse.
-
-### Improved
-
-- Library now flags published documents with newer versions and lets you submit the update in place.
-- Workspaces now stay independently expanded as compact sidebar headers above their pages, with instant new pages, clear active titles, contextual page actions, and the Page or Database choice in the editor body.
-
-### Fixed
-
-- Creating a database now completes reliably in hosted workspaces
-- Slack-created database entries now record Slack as their submission source when the intake form supports it.
-- The agent chat sidebar stays closed until you open it or start a chat handoff.
-- Workspace files now stay in a loading state until automatic setup finishes, with a retry when setup fails
-- Workspace switching now opens the selected Files database, preserves the choice across reloads, provisions organization Files for every member, and creates new pages in the selected workspace.
 
 For the full list of updates, see the [changelog folder](./changelog/).
