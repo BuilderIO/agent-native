@@ -1,0 +1,14 @@
+{"phase":"start","browser":"156.0.8078.79","bytes":7608,"sha256":"59e106d34c9927df884353b27da46b3b35bcbecbdfd17fb9b00a01cf4aa556a0","mode":"bridge"}
+{"phase":"paste-key-returned","ms":443.6644930000002,"mode":"bridge"}
+{"phase":"result","mode":"bridge","rows":{"paste":452.90000000596046,"input":852.8000000119209,"commit":1144.1000000089407},"children":392,"matching":true,"actualBytes":7608,"commitMatching":true}
+{"phase":"start","browser":"156.0.8078.79","bytes":15432,"sha256":"8cb3641b2cffe0370c6b6953dae33617649418c9089d08835a767aa54c152190","mode":"bridge"}
+{"phase":"paste-key-returned","ms":550.2023089999998,"mode":"bridge"}
+{"phase":"result","mode":"bridge","rows":{"paste":655.7999999970198,"input":1166.9000000059605,"commit":1616.9000000059605},"children":568,"matching":true,"actualBytes":15432,"commitMatching":true}
+{"phase":"start","browser":"156.0.8078.79","bytes":31111,"sha256":"776909f242e8902e0e777cff67f63878eed11386b8d34fbce2457022a7c079bb","mode":"bridge"}
+{"phase":"paste-key-returned","ms":1700.382075,"mode":"bridge"}
+{"phase":"result","mode":"bridge","rows":{"paste":397.5,"input":2025.3999999910593,"commit":2603.7999999970198},"children":889,"matching":true,"actualBytes":31111,"commitMatching":true}
+{"phase":"start","browser":"156.0.8078.79","bytes":62583,"sha256":"5608a454753acc0d937923555ef8f8405ff5de65b3ef114d76c91baf07c774d3","mode":"bridge"}
+{"phase":"paste-key-returned","ms":2932.2297579999995,"mode":"bridge"}
+{"phase":"result","mode":"bridge","rows":{"paste":292.20000000298023,"input":3170.800000011921,"commit":4093},"children":1417,"matching":true,"actualBytes":62583,"commitMatching":true}
+{"phase":"start","browser":"156.0.8078.79","bytes":97975,"sha256":"97185ca901d008a10bb263144213482200041c1efad416cd484a216459c3180e","mode":"bridge"}
+{"phase":"timeout","bytes":97975,"seconds":9,"exit":124}
