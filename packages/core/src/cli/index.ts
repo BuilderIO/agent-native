@@ -1106,6 +1106,16 @@ switch (command) {
     break;
   }
 
+  case "builder-import": {
+    import("./builder-import.js")
+      .then((m) => m.runBuilderImport(args))
+      .catch((err) => {
+        console.error("Builder import failed:", err?.message ?? err);
+        process.exit(1);
+      });
+    break;
+  }
+
   case "amplify-stream": {
     import("./amplify-stream.js")
       .then((m) => m.runAmplifyStream(args))
@@ -1304,6 +1314,13 @@ Usage:
   agent-native netlify-deploy   Zip workspace functions deterministically and
                                 run 'netlify deploy', so unchanged functions
                                 are not re-uploaded
+  agent-native builder-import [dir]
+                                ZIP an app (git-ignored files and .env left
+                                out) and create a Builder project from it.
+                                Needs BUILDER_PERSONAL_ACCESS_TOKEN and
+                                --space <id>. --as-is skips the port to the
+                                agent-native starter (no Publish); --dry-run
+                                lists what would be sent.
   agent-native amplify-stream   Build a Nitro streaming Lambda and connect it
                                 to an AWS Amplify branch
   agent-native setup-agents     Create symlinks for all agent tools
