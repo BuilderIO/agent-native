@@ -1593,8 +1593,6 @@ export function useEditorLayerActions({
     handleCanvasLayerMarqueeSelectionChange,
     handleScreenElementMarqueeSelect,
     handleElementMarqueeSelect,
-    handleToggleLayerLocked,
-    handleToggleLayerHidden,
     layerPanelCallbacks,
     handleToggleHiddenForSelection,
     handleToggleLockedForSelection,
