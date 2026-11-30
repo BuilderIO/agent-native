@@ -276,6 +276,7 @@ vi.mock("@agent-native/toolkit/app-shell", async (importOriginal) => ({
 }));
 
 vi.mock("@tanstack/react-query", () => ({
+  useMutationState: () => [],
   useQueryClient: () => mocks.queryClient,
 }));
 
@@ -475,12 +476,16 @@ describe("Index skip to editor", () => {
 
     await act(async () => root.render(<Index />));
 
-    expect(mocks.listParams).toMatchObject({ search: "checkout" });
+    expect(mocks.listParams).toMatchObject({
+      createdBy: "all",
+      search: "checkout",
+    });
   });
 
   it("writes typed home search into the URL so the view can be shared and restored", async () => {
     await act(async () => root.unmount());
     mocks.ownCount = 1;
+    mocks.ownedCount = 1;
     root = createRoot(container);
     await act(async () => root.render(<Index />));
     const input = container.querySelector<HTMLInputElement>(
@@ -503,6 +508,20 @@ describe("Index skip to editor", () => {
         (value): value is URLSearchParams => value instanceof URLSearchParams,
       );
     expect(written.map((params) => params.get("search"))).toContain("checkout");
+    expect(mocks.listParams).toMatchObject({
+      createdBy: "me",
+      search: "checkout",
+    });
+
+    await act(async () => root.unmount());
+    mocks.queryString = written[written.length - 1]?.toString() ?? "";
+    root = createRoot(container);
+    await act(async () => root.render(<Index />));
+
+    expect(mocks.listParams).toMatchObject({
+      createdBy: "me",
+      search: "checkout",
+    });
   });
 
   it("keeps home suggestions enabled before and after connection", async () => {
