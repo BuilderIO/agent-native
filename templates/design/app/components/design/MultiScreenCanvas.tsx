@@ -12620,12 +12620,6 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
         wheelGestureActiveRef.current ||
         performance.now() - lastCameraMoveAtRef.current <
           LIVE_EDITOR_ADMIT_IDLE_MS);
-    const nearby = getOverscannedViewportCanvasBounds(
-      surfaceSize,
-      pan,
-      canvasZoom,
-      OVERVIEW_STATIC_PREVIEW_OVERSCAN_FACTOR,
-    );
     const demand = selectSourceDemand({
       frames: canvasFrames.map(({ screen, geometry }) => ({
         id: screen.id,
@@ -12662,7 +12656,6 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       viewport: cameraMoving
         ? null
         : getOverscannedViewportCanvasBounds(surfaceSize, pan, canvasZoom, 0),
-      overscannedViewport: nearby,
       previewOrder: cameraMoving
         ? "suspended"
         : needsLiveEditorAdmission
