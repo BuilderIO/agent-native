@@ -208,6 +208,37 @@ with `sender_changed` and saves nothing, so read the form again and check with
 them before sending. Never send someone a collection page or row link in
 place of the form's link: answering doesn't mean reading.
 
+### A Form On Another Page
+
+To put a form on a page, write its block with `edit-document` on its own
+line: `<ContentForm link="<the form's link or token>" />`, with the link from
+`get-content-form-settings` (`link.path`). The page's readers answer it in
+place under the form's own rules, and the page holds only the token, never the
+collection. Never put a form on a form's own page. Replacing the form's link
+(`rotateLink`) stops every page that shows it until its block gets the new
+link; `get-content-form-location` tells a collection editor which collection,
+Form view and page a link belongs to, and returns null for anyone else.
+
+### A Form's Answers
+
+Every record made through a form says where it came from in the collection's
+built-in Form column (type `form_response`, added when the form's page is made;
+add one with `configure-document-property` if a collection has none). Its
+value is `[formViewId, formName, sender]`, where sender is the signed-in email
+or `anonymous`. To show only one form's answers, filter a table view on that
+column with `{ operator: "contains", value: "<Form view ID>" }` through
+`update-content-database-view`, or call `show-content-form-answers`, which
+adds the column if needed and reuses or makes that view.
+
+### New Records
+
+Content sends `content.record.created` on the framework's event bus once for
+each new record in an ordinary collection, after it's saved, however it was
+made: `origin` is `app`, `agent`, `slack`, `form`, `import`, `duplicate` or
+`sync`, and `form` names the Form view and whether its sender signed in. It
+never carries answers or who sent an anonymous form; read the record by its
+`documentId` for anything else.
+
 ### Slack Follow-ups And Corrections
 
 A follow-up in an existing Slack thread is not automatically a new intake. Read
