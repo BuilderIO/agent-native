@@ -7563,6 +7563,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var selectionGenerationAtPost = ++selectionGeneration;
     rememberLiveVisualEditOriginalStyles(el);
     var intent = e ? selectionIntentFromEvent(e) : undefined;
+    var pointerGeneration =
+      e?.isTrusted && intent?.source === "pointer"
+        ? ++pointerSelectionGeneration
+        : undefined;
     var payload = getElementInfo(el) as Record<string, unknown>;
     var effects = effectCandidatesForElement(el);
     payload.effectCandidates = effects.candidates;
@@ -7570,14 +7574,14 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var message: {
       type: string;
       payload: unknown;
-      selectionGeneration: number;
+      selectionGeneration?: number;
       intent?: ReturnType<typeof selectionIntentFromEvent>;
       trustedPointer?: boolean;
       focusSafe?: boolean;
     } = {
       type: "element-select",
       payload: payload,
-      selectionGeneration: selectionGenerationAtPost,
+      selectionGeneration: pointerGeneration,
     };
     if (intent) message.intent = intent;
     if (e?.isTrusted && intent?.source === "pointer") {
@@ -7610,7 +7614,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           {
             type: "element-select",
             payload: remapped,
-            selectionGeneration: selectionGenerationAtPost,
+            selectionGeneration: pointerGeneration,
           },
           "*",
         );
@@ -8281,6 +8285,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   var enteredContainerElement: Element | null = null;
   var hostSelectedEl: Element | null = null;
   var selectionGeneration = 0;
+  var pointerSelectionGeneration = 0;
   var selectionChromeHidden = false;
   var hoveredEl: Element | null = null;
   var measurementModifierActive = false;
@@ -31645,12 +31650,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       return;
     }
     if (e.data.type === "select-element") {
-      if (
-        typeof e.data.afterSelectionGeneration === "number" &&
-        e.data.afterSelectionGeneration < selectionGeneration
-      ) {
-        return;
-      }
       var candidates: string[] = [];
       if (Array.isArray(e.data.selectorCandidates)) {
         e.data.selectorCandidates.forEach(function (selector) {
@@ -31688,6 +31687,13 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       }
       if (!target) return;
       var selectionChangedByHost = target !== selectedEl;
+      if (
+        selectionChangedByHost &&
+        typeof e.data.afterSelectionGeneration === "number" &&
+        e.data.afterSelectionGeneration < pointerSelectionGeneration
+      ) {
+        return;
+      }
       if (
         suspendedTextEditRange &&
         !matchesExactSelectorList(suspendedTextEditRange.target, candidates)

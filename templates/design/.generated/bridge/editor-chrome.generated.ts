@@ -6948,6 +6948,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       var selectionGenerationAtPost = ++selectionGeneration;
       rememberLiveVisualEditOriginalStyles(el);
       var intent = e ? selectionIntentFromEvent(e) : void 0;
+      var pointerGeneration = e?.isTrusted && intent?.source === "pointer" ? ++pointerSelectionGeneration : void 0;
       var payload = getElementInfo(el);
       var effects = effectCandidatesForElement(el);
       payload.effectCandidates = effects.candidates;
@@ -6955,7 +6956,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       var message = {
         type: "element-select",
         payload,
-        selectionGeneration: selectionGenerationAtPost
+        selectionGeneration: pointerGeneration
       };
       if (intent) message.intent = intent;
       if (e?.isTrusted && intent?.source === "pointer") {
@@ -6978,7 +6979,7 @@ export const editorChromeBridgeScript: string = `"use strict";
             {
               type: "element-select",
               payload: remapped,
-              selectionGeneration: selectionGenerationAtPost
+              selectionGeneration: pointerGeneration
             },
             "*"
           );
@@ -7475,6 +7476,7 @@ export const editorChromeBridgeScript: string = `"use strict";
     var enteredContainerElement = null;
     var hostSelectedEl = null;
     var selectionGeneration = 0;
+    var pointerSelectionGeneration = 0;
     var selectionChromeHidden = false;
     var hoveredEl = null;
     var measurementModifierActive = false;
@@ -25060,9 +25062,6 @@ export const editorChromeBridgeScript: string = `"use strict";
         return;
       }
       if (e.data.type === "select-element") {
-        if (typeof e.data.afterSelectionGeneration === "number" && e.data.afterSelectionGeneration < selectionGeneration) {
-          return;
-        }
         var candidates = [];
         if (Array.isArray(e.data.selectorCandidates)) {
           e.data.selectorCandidates.forEach(function(selector) {
@@ -25089,6 +25088,9 @@ export const editorChromeBridgeScript: string = `"use strict";
         }
         if (!target) return;
         var selectionChangedByHost = target !== selectedEl;
+        if (selectionChangedByHost && typeof e.data.afterSelectionGeneration === "number" && e.data.afterSelectionGeneration < pointerSelectionGeneration) {
+          return;
+        }
         if (suspendedTextEditRange && !matchesExactSelectorList(suspendedTextEditRange.target, candidates)) {
           clearSuspendedTextEditRange();
         }
