@@ -222,39 +222,39 @@ export function joinCommentStacks<
     for (const member of stack.threads) stackOf.set(member.threadId, stack);
   const order = (thread: T | undefined) =>
     (thread && placements.get(thread.threadId)?.order) ?? 0;
-  type Run = {
-    leader: T | undefined;
-    members: T[];
-    held: Set<CommentStack<T>>;
+  const joinedTo = new Map<T, T>();
+  const root = (thread: T): T => {
+    const parent = joinedTo.get(thread) ?? thread;
+    return parent === thread ? thread : root(parent);
   };
-  const joined: Run[] = [];
-  const runOf = new Map<string, Run>();
   for (const threadIds of runs) {
-    const members: T[] = [];
-    const held = new Set<CommentStack<T>>();
-    let into: Run | undefined;
+    let first: T | undefined;
     for (const threadId of threadIds) {
       const stack = stackOf.get(threadId);
-      if (stack) held.add(stack);
       for (const member of stack ? stack.threads : [open.get(threadId)]) {
-        if (!member || members.includes(member)) continue;
-        const claimed = runOf.get(member.threadId);
-        if (claimed) into ??= claimed;
-        else members.push(member);
+        if (!member) continue;
+        first ??= member;
+        joinedTo.set(root(member), root(first));
       }
     }
-    const run = into ?? { leader: undefined, members: [], held: new Set() };
-    if (!into) joined.push(run);
-    for (const member of members) {
-      run.leader ??= member;
-      run.members.push(member);
-      runOf.set(member.threadId, run);
+  }
+  const groups = new Map<T, { first: T; members: T[] }>();
+  for (const thread of joinedTo.keys()) {
+    const group = groups.get(root(thread));
+    if (!group) groups.set(root(thread), { first: thread, members: [thread] });
+    else {
+      group.members.push(thread);
+      if (order(thread) < order(group.first)) group.first = thread;
     }
-    for (const stack of held) run.held.add(stack);
   }
   const result: CommentStack<T>[] = [];
   const taken = new Set<CommentStack<T>>();
-  for (const { leader, members, held } of joined) {
+  for (const { first, members } of groups.values()) {
+    if (members.length < 2) continue;
+    members.sort((left, right) => order(left) - order(right));
+    const held = new Set(
+      members.flatMap((member) => stackOf.get(member.threadId) ?? []),
+    );
     const block = [...held].find(
       (stack) => stack.threads.length === members.length,
     );
@@ -263,12 +263,8 @@ export function joinCommentStacks<
       taken.add(block);
       continue;
     }
-    if (!leader || members.length < 2) continue;
     for (const stack of held) taken.add(stack);
-    result.push({
-      key: leader.threadId,
-      threads: [...members].sort((left, right) => order(left) - order(right)),
-    });
+    result.push({ key: first.threadId, threads: members });
   }
   for (const stack of stacks) if (!taken.has(stack)) result.push(stack);
   return result.sort(

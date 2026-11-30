@@ -5,7 +5,15 @@ import type { CommentAiRequest } from "@shared/comment-ai";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, useState } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  onTestFinished,
+  vi,
+} from "vitest";
 
 import { TooltipProvider } from "@/components/ui/tooltip";
 import type { CommentThread } from "@/hooks/use-comments";
@@ -417,6 +425,22 @@ describe("comment stacks in the margin", () => {
       .classList.add("comment-highlight", "comment-highlight--pending");
   }
 
+  function spreadBlocks() {
+    const tops: Record<string, number> = {
+      solo: 1000,
+      l1: 2000,
+      l2: 2000,
+      l3: 3000,
+    };
+    const layout = vi
+      .spyOn(Element.prototype, "getBoundingClientRect")
+      .mockImplementation(function (this: Element) {
+        const top = tops[this.getAttribute("data-comment-thread") ?? ""] ?? 0;
+        return DOMRect.fromRect({ x: 0, y: top, width: 0, height: 0 });
+      });
+    onTestFinished(() => layout.mockRestore());
+  }
+
   it("folds every block with two or more open threads into one card", () => {
     render();
     expect(margin()).toEqual(["stack:d", "solo", "stack:l2", "l3"]);
@@ -810,6 +834,7 @@ describe("comment stacks in the margin", () => {
   });
 
   it("opens a selected thread's stack once its highlight is measured", async () => {
+    spreadBlocks();
     const highlight = scroll.querySelector('[data-comment-thread="b"]')!;
     highlight.removeAttribute("data-comment-thread");
     render();
@@ -822,6 +847,7 @@ describe("comment stacks in the margin", () => {
   });
 
   it("keeps a stack open when its selected thread is resolved", async () => {
+    spreadBlocks();
     const three = THREADS.filter((item) => item.threadId !== "d");
     render(three);
     act(() => harness.select("b"));
@@ -1198,6 +1224,7 @@ describe("comment stacks in the margin", () => {
   });
 
   it("opens the stack a posted comment joins, with it in front once folded", async () => {
+    spreadBlocks();
     render();
     markPending("intro");
     act(() => harness.comment({ quotedText: "and more", offsetTop: 0 }));
@@ -1687,6 +1714,24 @@ describe("comment stacks in the margin", () => {
         await afterDelete();
         return { ok: true };
       });
+      await confirmDelete(threadId);
+    }
+
+    function holdDelete() {
+      let settle: (error?: Error) => void = () => {};
+      actions.remove.mockImplementationOnce(
+        () =>
+          new Promise((resolve, reject) => {
+            settle = (error) => (error ? reject(error) : resolve({ ok: true }));
+          }),
+      );
+      return async (error?: Error) => {
+        await act(async () => settle(error));
+        await wait(20);
+      };
+    }
+
+    async function confirmDelete(threadId: string) {
       const menu = found(
         container.querySelector<HTMLElement>(
           `[data-thread-card="${threadId}"] [aria-label="comments.commentActions"]`,
@@ -1810,15 +1855,17 @@ describe("comment stacks in the margin", () => {
       }
     });
 
-    it("control: scrolls to a thread opened from elsewhere whose text is out of view", async () => {
+    it("control: scrolls to a card opened from its folded stack in the margin when its text is out of view", async () => {
       const scrollIntoView = vi.spyOn(Element.prototype, "scrollIntoView");
       try {
         page(PARAGRAPHS);
         layOut({ p1: 760, p2: 780, p3: 1500, p4: 1510 });
         render(paragraphThreads());
         await wait(20);
-        act(() => harness.select("p4"));
+        expect(margin()).toEqual(["stack:p2", "stack:p4"]);
+        act(() => openButton("p4").click());
         await wait(360);
+        expect(harness.selected).toBe("p4");
         expect(collapseButton()).not.toBeNull();
         expect(scrollIntoView).toHaveBeenCalledTimes(1);
       } finally {
@@ -1826,24 +1873,109 @@ describe("comment stacks in the margin", () => {
       }
     });
 
-    it("leaves the page still for a thread opened from elsewhere while any of its text shows, checked again before scrolling", async () => {
+    it("leaves the page still for a card opened from the margin while any of its text shows, checked again before scrolling", async () => {
       const scrollIntoView = vi.spyOn(Element.prototype, "scrollIntoView");
       try {
         page(PARAGRAPHS);
         layOut({ p1: 760, p2: 780, p3: 1500, p4: 1510 });
         render(paragraphThreads());
         await wait(20);
-        act(() => harness.select("p2"));
+        act(() => openButton("p2").click());
         await wait(360);
         expect(collapseButton()).not.toBeNull();
         expect(scrollIntoView).not.toHaveBeenCalled();
 
-        act(() => harness.select(null));
-        act(() => harness.select("p4"));
+        act(() => found(collapseButton()).click());
+        act(() => openButton("p4").click());
         await wait(100);
         tops = { ...tops, p4: 500 };
         await wait(300);
         expect(scrollIntoView).not.toHaveBeenCalled();
+      } finally {
+        scrollIntoView.mockRestore();
+      }
+    });
+
+    it("leaves the page still for a stacked thread selected without asking to see it, its text out of view", async () => {
+      const scrollIntoView = vi.spyOn(Element.prototype, "scrollIntoView");
+      try {
+        page(PARAGRAPHS);
+        layOut({ p1: 760, p2: 780, p3: 1500, p4: 1510 });
+        render(paragraphThreads());
+        await wait(20);
+        act(() => harness.select("p4"));
+        await wait(360);
+        expect(collapseButton()).not.toBeNull();
+        expect(scrollIntoView).not.toHaveBeenCalled();
+      } finally {
+        scrollIntoView.mockRestore();
+      }
+    });
+
+    it("never scrolls the page for a comment posted in a stack whose text left the window while it saved", async () => {
+      const scrollIntoView = vi.spyOn(Element.prototype, "scrollIntoView");
+      const scrollTo = vi.fn();
+      scroll.scrollTo = scrollTo;
+      try {
+        scroll.innerHTML = `
+          <div data-document-scroll-content>
+            <div class="ProseMirror">
+              <p><span data-comment-thread="a">a</span> <span data-comment-thread="b">b</span> <span data-slot="ab">and more</span></p>
+              <p><span data-comment-thread="c">c</span></p>
+            </div>
+          </div>`;
+        Object.defineProperty(scroll, "clientHeight", {
+          configurable: true,
+          value: 830,
+        });
+        layOut({ a: 300, b: 300, c: 1500 });
+        render(paragraphThreads(["a", "b", "c"]));
+        await wait(20);
+        expect(margin()).toEqual(["stack:b", "c"]);
+
+        markPending("ab");
+        act(() => harness.comment({ quotedText: "and more", offsetTop: 300 }));
+        await wait(60);
+        let save: (created: {
+          id: string;
+          threadId: string;
+        }) => void = () => {};
+        actions.create.mockImplementation(
+          () =>
+            new Promise((resolve) => {
+              save = resolve;
+            }),
+        );
+        await setRichEditorValue(
+          found(
+            richEditor(
+              found(container.querySelector("[data-comment-pending]")),
+            ),
+          ),
+          "Which settings page?",
+        );
+        await act(async () =>
+          found(
+            container.querySelector<HTMLButtonElement>(
+              '[aria-label="comments.submit"]',
+            ),
+          ).click(),
+        );
+
+        const slot = found(scroll.querySelector('[data-slot="ab"]'));
+        slot.className = "";
+        slot.setAttribute("data-comment-thread", "new");
+        moveTo({ a: -900, b: -900, new: -900, c: 300 });
+        render([
+          ...paragraphThreads(["a", "b", "c"]),
+          thread("new", ["2026-10-20T09:00:00Z"]),
+        ]);
+        await act(async () => save({ id: "new-0", threadId: "new" }));
+        await wait(400);
+        expect(harness.selected).toBe("new");
+        expect(collapseButton()).not.toBeNull();
+        expect(scrollIntoView).not.toHaveBeenCalled();
+        expect(scrollTo).not.toHaveBeenCalled();
       } finally {
         scrollIntoView.mockRestore();
       }
@@ -1907,6 +2039,23 @@ describe("comment stacks in the margin", () => {
       expect(harness.selected).toBe("p4");
       expect(margin()).toEqual(["stack:p2", "p3", "p4"]);
       expect(collapseButton()).not.toBeNull();
+      expect(replyBox("p4")).not.toBeNull();
+    });
+
+    it("leaves no stack open beside a selected thread its run no longer folds", async () => {
+      page(PARAGRAPHS);
+      layOut({ p1: 100, p2: 101, p3: 102, p4: 103 });
+      render(paragraphThreads());
+      await wait(20);
+      act(() => harness.select("p4"));
+      await wait(20);
+      expect(collapseButton()).not.toBeNull();
+
+      moveTo({ p1: 100, p2: 101, p3: 600, p4: 1200 });
+      await wait(60);
+      expect(harness.selected).toBe("p4");
+      expect(margin()).toEqual(["stack:p2", "p3", "p4"]);
+      expect(collapseButton()).toBeNull();
       expect(replyBox("p4")).not.toBeNull();
     });
 
@@ -1978,6 +2127,49 @@ describe("comment stacks in the margin", () => {
       expect(replyBox("p4")).not.toBeNull();
     });
 
+    it("opens the next thread when a delete's thread is gone, though its request then fails", async () => {
+      page(["p1", "p2", "p3"]);
+      layOut({ p1: 100, p2: 101, p3: 102 });
+      render(paragraphThreads(["p1", "p2", "p3"]));
+      await wait(20);
+      act(() => harness.select("p1"));
+      await wait(20);
+      const settle = holdDelete();
+      await confirmDelete("p1");
+
+      page(["p2", "p3"]);
+      render(paragraphThreads(["p1", "p2", "p3"]).slice(1));
+      await wait(60);
+      expect(harness.selected).toBe("p2");
+      await settle(new Error("offline"));
+      expect(harness.selected).toBe("p2");
+    });
+
+    it("keeps the next thread to open while a second delete of the same thread outlives a failed first", async () => {
+      page(["p1", "p2", "p3"]);
+      layOut({ p1: 100, p2: 101, p3: 102 });
+      render(paragraphThreads(["p1", "p2", "p3"]));
+      await wait(20);
+      act(() => harness.select("p2"));
+      await wait(20);
+      const settleFirst = holdDelete();
+      await confirmDelete("p2");
+
+      act(() => found(collapseButton()).click());
+      act(() => harness.select("p2"));
+      await wait(20);
+      const settleSecond = holdDelete();
+      await confirmDelete("p2");
+      await settleFirst(new Error("offline"));
+      expect(harness.selected).toBe("p2");
+
+      page(["p1", "p3"]);
+      render(paragraphThreads(["p1", "p3"]));
+      await settleSecond();
+      await wait(40);
+      expect(harness.selected).toBe("p3");
+    });
+
     it("drops the selection when the open thread leaves the margin without being deleted", async () => {
       page(["p1", "p2", "p3"]);
       layOut({ p1: 100, p2: 101, p3: 102 });
@@ -2022,9 +2214,13 @@ describe("comment stacks in the margin", () => {
         ),
       );
       expect(showAll.textContent).toContain("comments.stackMore:3");
+      showAll.focus();
       act(() => showAll.click());
       expect(margin()).toEqual(["x", "a", "b", "c"]);
       expect(collapseButton()).not.toBeNull();
+      expect(document.activeElement).toBe(
+        richEditor(found(container.querySelector("[data-comment-pending]"))),
+      );
     });
 
     it("never folds a thread placed only by its quote, and folds the cards after it from its full height", async () => {
@@ -2074,6 +2270,72 @@ describe("comment stacks in the margin", () => {
       render([{ ...long, comments: long.comments.slice(0, 1) }, b]);
       await wait(60);
       expect(margin()).toEqual(["a", "b"]);
+    });
+
+    it("measures a block's stack again once a comment in it changes, though it folded into a run", async () => {
+      let stackHeight = 280;
+      foldedHeight = () => stackHeight;
+      page([["a", "b"], "c"]);
+      layOut({ a: 100, b: 100, c: 170 });
+      const threads = paragraphThreads(["a", "b", "c"]);
+      render(threads);
+      await wait(60);
+      expect(margin()).toEqual(["stack:c"]);
+
+      stackHeight = 120;
+      render(
+        threads.map((item) =>
+          item.threadId === "a"
+            ? {
+                ...item,
+                comments: item.comments.map((comment) => ({
+                  ...comment,
+                  content: "Short",
+                  updated_at: "2026-10-21T00:00:00Z",
+                })),
+              }
+            : item,
+        ),
+      );
+      await wait(60);
+      expect(margin()).toEqual(["stack:b", "c"]);
+    });
+
+    it("keeps the margin's folds while a card that can't fold opens taller", async () => {
+      const reflow = reflows();
+      scroll.innerHTML = `
+        <div data-document-scroll-content>
+          <div class="ProseMirror">
+            <p>quote q</p>
+            <p><span data-comment-thread="m1">m1</span></p>
+            <p><span data-comment-thread="m2">m2</span></p>
+          </div>
+        </div>`;
+      const range = vi
+        .spyOn(Range.prototype, "getBoundingClientRect")
+        .mockImplementation(function (this: Range) {
+          const top = this.startContainer.textContent === "quote q" ? 100 : 0;
+          return DOMRect.fromRect({ x: 0, y: top, width: 100, height: 0 });
+        });
+      try {
+        let open = 200;
+        cardHeight = (card) =>
+          card.getAttribute("data-thread-card") === "q" ? open : CARD;
+        layOut({ m1: 400, m2: 650 });
+        render(paragraphThreads(["q", "m1", "m2"]));
+        await wait(20);
+        await reflow();
+        expect(margin()).toEqual(["q", "m1", "m2"]);
+
+        act(() => harness.select("q"));
+        open = 520;
+        await reflow();
+        await reflow();
+        expect(harness.selected).toBe("q");
+        expect(margin()).toEqual(["q", "m1", "m2"]);
+      } finally {
+        range.mockRestore();
+      }
     });
 
     it("opens the stack a selected thread's card folds into after it was selected", async () => {

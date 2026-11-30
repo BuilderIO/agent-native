@@ -3279,6 +3279,9 @@ button.discussion-subject-quote:hover {
   overflow-y: auto;
   overscroll-behavior: contain;
 }
+.comment-margin {
+  overflow-anchor: none;
+}
 .database-cell-comment-card [data-comments-sidebar] {
   padding-bottom: 0;
 }

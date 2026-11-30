@@ -329,7 +329,11 @@ describe("folding margin cards that would rest far below their text", () => {
     };
   }
 
-  function restingDrift(cards: MarginCard[], runs: string[][]) {
+  function restingDrift(
+    cards: MarginCard[],
+    runs: string[][],
+    drawnHeight = FOLD.foldedHeight,
+  ) {
     const runOf = marginRunKeys(runs);
     const tops = new Map<string, number>();
     let bottom = -Infinity;
@@ -341,7 +345,7 @@ describe("folding margin cards that would rest far below their text", () => {
       const top = runTop ?? Math.max(item.anchorTop, bottom + 12);
       for (const threadId of item.threadIds) tops.set(threadId, top);
       if (runTop === undefined)
-        bottom = top + (key === undefined ? item.height : FOLD.foldedHeight);
+        bottom = top + (key === undefined ? item.height : drawnHeight);
     }
     return cards.flatMap((item) =>
       item.threadIds.flatMap((threadId) => {
@@ -383,6 +387,17 @@ describe("folding margin cards that would rest far below their text", () => {
     expect(Math.max(...drift)).toBeLessThanOrEqual(FOLD.foldedHeight);
     expect(runs.length).toBeGreaterThan(8);
     for (const run of runs) expect(run.length).toBeLessThanOrEqual(4);
+  });
+
+  it("keeps every card near its text when folded cards draw at their measured height", () => {
+    const cards = Array.from({ length: 30 }, (_, index) =>
+      card(`p${index}`, index * 90),
+    );
+    const runs = foldMarginCards(cards, new Map(), FOLD);
+    const drift = restingDrift(cards, runs, FOLD.foldedHeight - 1);
+    expect(drift).toHaveLength(30);
+    expect(Math.max(...drift)).toBeLessThanOrEqual(FOLD.foldedHeight);
+    expect(runs.length).toBeGreaterThan(8);
   });
 
   it("folds a block's stack as one card, and never into or across a card that can't fold", () => {
@@ -499,14 +514,40 @@ describe("joining blocks' stacks into the runs that fold them", () => {
     ).toEqual([["a", "b1", "b2", "b3"]]);
   });
 
-  it("keys a run by the thread it starts with, though another's highlight comes first in the page", () => {
+  it("keys a run by its first thread in the page, which its folded card is drawn under", () => {
     const stacks = joinCommentStacks([], threads, [["d", "c"]], blocks);
     expect(
       stacks.map((stack) => [
         stack.key,
         stack.threads.map((member) => member.threadId),
       ]),
-    ).toEqual([["d", ["c", "d"]]]);
+    ).toEqual([["c", ["c", "d"]]]);
+  });
+
+  it("joins runs that share a block's stack, however they were split before it formed", () => {
+    const six = ["x", "a", "b", "y", "c", "d"].map((id) => thread(id));
+    const blocksNow = placed(["x", "a", "b", "y", "c", "d"], {
+      a: "1",
+      b: "1",
+      c: "2",
+      d: "2",
+    });
+    const stacks = joinCommentStacks(
+      groupCommentStacks(six, blocksNow),
+      six,
+      [
+        ["x", "a"],
+        ["y", "c"],
+        ["b", "d"],
+      ],
+      blocksNow,
+    );
+    expect(
+      stacks.map((stack) => [
+        stack.key,
+        stack.threads.map((member) => member.threadId),
+      ]),
+    ).toEqual([["x", ["x", "a", "b", "y", "c", "d"]]]);
   });
 
   it("keeps a block's stack whole when runs from before it formed split it, so no thread is left out", () => {

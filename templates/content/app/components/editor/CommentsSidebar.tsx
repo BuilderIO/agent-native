@@ -1823,9 +1823,16 @@ function CommentsSidebarBody({
   const selectedStack = selectedThreadId
     ? stackOfThread.get(selectedThreadId)
     : undefined;
+  const selectedStandsAlone =
+    !!selectedThreadId &&
+    !selectedStack &&
+    threadBlocks.has(selectedThreadId) &&
+    openThreads.some(
+      (thread) => thread.threadId === selectedThreadId && !thread.resolved,
+    );
   const openedStack =
     selectedStack ??
-    (openStack
+    (openStack && !selectedStandsAlone
       ? (commentStacks.find((stack) =>
           stack.threads.some((member) => openStack.has(member.threadId)),
         ) ?? null)
@@ -1914,7 +1921,7 @@ function CommentsSidebarBody({
     threadBlocks,
     touchThread,
   ]);
-  const clickedPassageRef = useRef<string | null>(null);
+  const revealCardRef = useRef<string | null>(null);
   // A highlight click opens its stack and touches its thread, even one already
   // selected, whose selection doesn't change.
   useEffect(() => {
@@ -1922,7 +1929,6 @@ function CommentsSidebarBody({
     if (!stacksEnabled || !container) return;
     const openFromHighlight = (event: MouseEvent) => {
       const threadId = commentThreadAt(event.target, openThreadIdRef.current);
-      clickedPassageRef.current = threadId;
       if (!threadId || !stackOfThreadRef.current.has(threadId)) return;
       touchThread(threadId);
       openStackOn(threadId);
@@ -1954,9 +1960,8 @@ function CommentsSidebarBody({
       (member) => member.threadId === selectedThreadId,
     );
   useLayoutEffect(() => {
-    const clicked =
-      !!selectedThreadId && clickedPassageRef.current === selectedThreadId;
-    if (!clicked) clickedPassageRef.current = null;
+    if (revealCardRef.current !== selectedThreadId)
+      revealCardRef.current = null;
     if (!selectedInExpandedStack || !selectedThreadId) return;
     const card = sidebarRef.current?.querySelector<HTMLElement>(
       `[data-thread-card="${cssEscape(selectedThreadId)}"]`,
@@ -1966,17 +1971,21 @@ function CommentsSidebarBody({
     const active = document.activeElement;
     if (!active || active === document.body)
       card.focus({ preventScroll: true });
+    if (revealCardRef.current !== selectedThreadId) return;
     const container = scrollContainerRef?.current;
     const shows = () =>
-      clickedPassageRef.current === selectedThreadId ||
-      (!!container &&
-        commentPassageShows(
-          container,
-          selectedThreadId,
-          threadPositionsRef.current.get(selectedThreadId)?.documentTop,
-        ));
-    if (clicked || shows()) return;
+      !!container &&
+      commentPassageShows(
+        container,
+        selectedThreadId,
+        threadPositionsRef.current.get(selectedThreadId)?.documentTop,
+      );
+    if (shows()) {
+      revealCardRef.current = null;
+      return;
+    }
     const timer = setTimeout(() => {
+      revealCardRef.current = null;
       if (!shows())
         card.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }, 300);
@@ -2003,7 +2012,7 @@ function CommentsSidebarBody({
       ?.focus({ preventScroll: true });
   }, [selectedThreadId]);
   const pendingInExpandedStack =
-    !!expandedStack && pendingStackKey === expandedStack.key;
+    !!expandedStack && pendingStack === expandedStack;
   useLayoutEffect(() => {
     if (!pendingInExpandedStack) return;
     // Show all, under a new comment, removes the button that had focus.
@@ -2805,7 +2814,7 @@ function CommentsSidebarBody({
       const stack = blockStackOf.get(thread.threadId);
       if (!stack) keys.set(thread.threadId, restingCardKey(thread));
       else if (stack.threads[0] === thread)
-        keys.set(thread.threadId, thread.threadId);
+        keys.set(thread.threadId, stack.threads.map(restingCardKey).join("|"));
     }
     return keys;
   }, [blockStackOf, marginThreads]);
@@ -3105,8 +3114,9 @@ function CommentsSidebarBody({
         documentTop: position.documentTop,
         height: stack
           ? (resting ?? FOLDED_STACK_HEIGHT)
-          : ((foldable(thread)
-              ? resting
+          : (resting ??
+            (foldable(thread)
+              ? undefined
               : threadCardHeights.get(thread.threadId)) ??
             estimateThreadCardHeight(thread)),
         foldable: stack ? stack.threads.every(foldable) : foldable(thread),
@@ -3134,30 +3144,36 @@ function CommentsSidebarBody({
   // The panel lists resolved threads too, so a link to one keeps it selected
   // there; it lets go once the thread is gone.
   const selectableThreads = presentation === "history" ? threads : openThreads;
-  const deletingThreadsRef = useRef(new Map<string, readonly string[]>());
+  const deletingThreadsRef = useRef(
+    new Map<string, Set<{ order: readonly string[] }>>(),
+  );
   useEffect(() => {
-    if (
-      !selectedThreadId ||
-      selectableThreads.some((thread) => thread.threadId === selectedThreadId)
-    )
-      return;
-    const order = deletingThreadsRef.current.get(selectedThreadId);
-    deletingThreadsRef.current.delete(selectedThreadId);
-    onSelectedThreadChange?.(
-      order
-        ? threadAfter(order, selectedThreadId, (threadId) =>
-            openThreads.some(
-              (thread) => thread.threadId === threadId && !thread.resolved,
-            ),
-          )
-        : null,
-    );
-    setReplyingThreadId(null);
+    const deleting = deletingThreadsRef.current;
+    const listed = new Set(selectableThreads.map((thread) => thread.threadId));
+    if (selectedThreadId && !listed.has(selectedThreadId)) {
+      let order: readonly string[] | undefined;
+      for (const request of deleting.get(selectedThreadId) ?? [])
+        order = request.order;
+      onSelectedThreadChange?.(
+        order
+          ? threadAfter(order, selectedThreadId, (threadId) =>
+              openThreads.some(
+                (thread) => thread.threadId === threadId && !thread.resolved,
+              ),
+            )
+          : null,
+      );
+      setReplyingThreadId(null);
+    }
+    for (const [threadId, requests] of deleting)
+      if (requests.size === 0 || !listed.has(threadId))
+        deleting.delete(threadId);
   }, [
     onSelectedThreadChange,
     openThreads,
     selectedThreadId,
     selectableThreads,
+    setReplyingThreadId,
   ]);
 
   // Accepting moves the source thread's quote, which a revision still in
@@ -3513,6 +3529,7 @@ function CommentsSidebarBody({
           (member) => member.threadId === activeThreadId,
         )}
         onOpen={() => {
+          revealCardRef.current = front.threadId;
           openStackOn(front.threadId);
           onActivateThread?.(front.threadId);
           seekToThread(front);
@@ -3893,10 +3910,15 @@ function CommentsSidebarBody({
                     currentUserEmail.toLowerCase(),
               )
             }
-            onDeletingThread={(deleting) => {
-              if (deleting)
-                deletingThreadsRef.current.set(thread.threadId, expandedOrder);
-              else deletingThreadsRef.current.delete(thread.threadId);
+            onDeletingThread={() => {
+              const request = { order: expandedOrder };
+              const requests =
+                deletingThreadsRef.current.get(thread.threadId) ?? new Set();
+              deletingThreadsRef.current.set(
+                thread.threadId,
+                requests.add(request),
+              );
+              return () => requests.delete(request);
             }}
             keepsAppliedAiChange={threadHasAppliedAiChange(
               commentAi?.requests,
@@ -4536,7 +4558,7 @@ function CommentsSidebarBody({
     <div
       ref={sidebarRef}
       className={cn(
-        "relative flow-root w-full min-w-0 shrink-0",
+        "comment-margin relative flow-root w-full min-w-0 shrink-0",
         underSubject ? "divide-y divide-border" : "pb-16",
       )}
       data-comments-sidebar
