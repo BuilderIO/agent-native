@@ -36,6 +36,7 @@ export const captureSessionStatusSchema = captureSessionSchema.extend({
   recorderConnected: z.boolean(),
   mediaStatus: z.string().nullable(),
   mediaReady: z.boolean(),
+  mediaProblem: z.string().nullable(),
 });
 
 export const captureHostTransportSchema = z.union([

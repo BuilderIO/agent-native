@@ -413,10 +413,14 @@ export async function getCaptureSession(id: string) {
     session = await requireCaptureSession(id);
   }
   let mediaStatus: string | null = null;
+  let mediaProblem: string | null = null;
   if (session.recordingId) {
     const recording = firstRow(
       await getDb()
-        .select({ status: schema.recordings.status })
+        .select({
+          status: schema.recordings.status,
+          failureReason: schema.recordings.failureReason,
+        })
         .from(schema.recordings)
         .where(
           and(
@@ -427,6 +431,9 @@ export async function getCaptureSession(id: string) {
         .limit(1),
     );
     mediaStatus = recording?.status ?? null;
+    if (mediaStatus !== "ready") {
+      mediaProblem = recording?.failureReason ?? null;
+    }
   }
   return {
     ...session,
@@ -434,6 +441,7 @@ export async function getCaptureSession(id: string) {
       host.state === "armed" && Date.parse(host.expiresAt) > Date.now(),
     mediaStatus,
     mediaReady: mediaStatus === "ready",
+    mediaProblem,
   };
 }
 
