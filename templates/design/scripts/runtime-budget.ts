@@ -132,7 +132,14 @@ await page.addInitScript(() => {
   const w = window as unknown as Record<string, unknown> & {
     __budget: {
       longFrames: { at: number; duration: number }[];
-      refreshes: { at: number; screen: string; from: string; to: string }[];
+      refreshes: {
+        at: number;
+        screen: string;
+        from: string;
+        to: string;
+        previous: object;
+        next: object;
+      }[];
       liveInserts: number[];
       previewRemounts: number[];
       selectionEvents: {
@@ -242,9 +249,12 @@ await page.addInitScript(() => {
 
   // A refresh is a visible screen that was showing a loaded document and no
   // longer is: the blank a user sees while one view of it replaces another.
-  const showing = new Map<string, string>();
+  const showing = new Map<string, { kind: string; state: object }>();
   const kindOf = (frame: Element) => (isLive(frame) ? "editor" : "preview");
   setInterval(() => {
+    const surface = document
+      .querySelector("[data-multi-screen-canvas-surface]")
+      ?.getBoundingClientRect();
     for (const shell of document.querySelectorAll(
       "[data-screen-shell][data-frame-id]",
     )) {
@@ -268,9 +278,32 @@ await page.addInitScript(() => {
       const loaded = frames.filter((frame) =>
         frame.hasAttribute("data-budget-loaded"),
       );
+      const state = {
+        at: performance.now(),
+        filename: content!.getAttribute("data-qa-preview-filename"),
+        sourceState: content!.getAttribute("data-qa-source-state"),
+        cullTier: content!.getAttribute("data-cull-tier"),
+        iframeAdmitted: content!.getAttribute("data-qa-iframe-admitted"),
+        editorNode: content!.getAttribute("data-qa-editor-node"),
+        previewSelected: content!.getAttribute("data-qa-preview-selected"),
+        handoff: content!.getAttribute("data-qa-preview-handoff"),
+        parseAwaited: content!.getAttribute("data-qa-preview-parse-awaited"),
+        loadingSource: Boolean(content!.querySelector("[data-source-loading]")),
+        paintSuppressed: shell.hasAttribute("data-screen-paint-suppressed"),
+        inCanvas: Boolean(
+          surface &&
+          rect &&
+          rect.right > surface.left &&
+          rect.bottom > surface.top &&
+          rect.left < surface.right &&
+          rect.top < surface.bottom,
+        ),
+        frames: frames.map(kindOf),
+        allIframes: content!.querySelectorAll("iframe").length,
+      };
       const was = showing.get(id);
       if (loaded.length) {
-        showing.set(id, loaded.map(kindOf).join("+"));
+        showing.set(id, { kind: loaded.map(kindOf).join("+"), state });
       } else if (was !== undefined) {
         showing.delete(id);
         w.__budget.refreshes.push({
@@ -278,7 +311,9 @@ await page.addInitScript(() => {
           screen:
             shell.querySelector("[data-frame-title]")?.getAttribute("title") ??
             id,
-          from: was,
+          from: was.kind,
+          previous: was.state,
+          next: state,
           to: frames.length
             ? `${frames.map(kindOf).join("+")} loading`
             : content!.querySelector("[data-screen-placeholder]")
@@ -1198,6 +1233,8 @@ const refreshes = (
               screen: string;
               from: string;
               to: string;
+              previous: object;
+              next: object;
             }[];
           };
         }
@@ -1208,6 +1245,8 @@ const refreshes = (
   .map((refresh) => ({
     screen: refresh.screen,
     change: `${refresh.from} → ${refresh.to}`,
+    previous: refresh.previous,
+    next: refresh.next,
     step:
       stepWindows.find(
         (window) => refresh.at >= window.start && refresh.at <= window.end,

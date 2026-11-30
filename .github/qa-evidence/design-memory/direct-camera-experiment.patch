@@ -1,0 +1,298 @@
+diff --git a/templates/design/app/components/design/MultiScreenCanvas.tsx b/templates/design/app/components/design/MultiScreenCanvas.tsx
+index f5c8a080b5..6cba59e885 100644
+--- a/templates/design/app/components/design/MultiScreenCanvas.tsx
++++ b/templates/design/app/components/design/MultiScreenCanvas.tsx
+@@ -859,6 +859,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
+   camera: {
+     onZoomChange,
+     cameraCommand,
++    applyCameraCommandRef,
+     suppressLineupRecenter,
+     preserveCameraOnScreenCountChange = false,
+     deferLineupZoomChange = false,
+@@ -10657,43 +10658,13 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
+     [canvasZoom, chromeInsetLeft, chromeInsetRight, releaseWidgetFit],
+   );
+ 
+-  useEffect(() => {
+-    if (!cameraCommand) {
+-      pendingCameraCommandZoomRevisionRef.current = null;
+-      return;
+-    }
+-    if (lastCameraCommandNonceRef.current === cameraCommand.nonce) return;
+-
+-    const pendingCommandRevision =
+-      pendingCameraCommandZoomRevisionRef.current?.nonce === cameraCommand.nonce
+-        ? pendingCameraCommandZoomRevisionRef.current.revision
+-        : controlledZoomRevisionRef.current;
+-    pendingCameraCommandZoomRevisionRef.current = {
+-      nonce: cameraCommand.nonce,
+-      revision: pendingCommandRevision,
+-    };
+-
+-    let cancelled = false;
+-    let retryFrame: number | null = null;
+-    let retryCount = 0;
+-    let resizeObserver: ResizeObserver | null = null;
+-    const maxMeasureRetries = 30;
+-
+-    const commitPendingCameraCommand = () => {
+-      if (
+-        cancelled ||
+-        lastCameraCommandNonceRef.current === cameraCommand.nonce
+-      ) {
++  const applyCameraCommand = useCallback(
++    (cameraCommand: NonNullable<MultiScreenCanvasProps["cameraCommand"]>) => {
++      const lastHandled = lastCameraCommandNonceRef.current;
++      if (lastHandled !== null && lastHandled >= cameraCommand.nonce)
+         return true;
+-      }
+       const rect = surfaceRef.current?.getBoundingClientRect();
+       if (!rect || rect.width <= 0 || rect.height <= 0) return false;
+-      if (controlledZoomRevisionRef.current !== pendingCommandRevision) {
+-        lastCameraCommandNonceRef.current = cameraCommand.nonce;
+-        pendingCameraCommandZoomRevisionRef.current = null;
+-        resizeObserver?.disconnect();
+-        return true;
+-      }
+       const availableWidth = Math.max(
+         1,
+         rect.width - chromeInsetLeft - chromeInsetRight,
+@@ -10723,7 +10694,6 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
+         ) {
+           lastCameraCommandNonceRef.current = cameraCommand.nonce;
+           pendingCameraCommandZoomRevisionRef.current = null;
+-          resizeObserver?.disconnect();
+           return true;
+         }
+         revealZoom = zoomRef.current;
+@@ -10754,8 +10724,74 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
+       scheduleViewCommit();
+       lastCameraCommandNonceRef.current = cameraCommand.nonce;
+       pendingCameraCommandZoomRevisionRef.current = null;
+-      resizeObserver?.disconnect();
+       return true;
++    },
++    [
++      applyViewToDom,
++      scheduleViewCommit,
++      fitFocusedViewport,
++      releaseWidgetFit,
++      chromeInsetLeft,
++      chromeInsetRight,
++      zoom,
++    ],
++  );
++
++  useLayoutEffect(() => {
++    if (!applyCameraCommandRef) return;
++    applyCameraCommandRef.current = (command) => {
++      performance.mark("design-qa:direct-camera-start");
++      try {
++        return applyCameraCommand(command);
++      } finally {
++        performance.mark("design-qa:direct-camera-end");
++      }
++    };
++    return () => {
++      applyCameraCommandRef.current = null;
++    };
++  }, [applyCameraCommand, applyCameraCommandRef]);
++
++  useEffect(() => {
++    if (!cameraCommand) {
++      pendingCameraCommandZoomRevisionRef.current = null;
++      return;
++    }
++    if (
++      lastCameraCommandNonceRef.current !== null &&
++      lastCameraCommandNonceRef.current >= cameraCommand.nonce
++    )
++      return;
++
++    const pendingCommandRevision =
++      pendingCameraCommandZoomRevisionRef.current?.nonce === cameraCommand.nonce
++        ? pendingCameraCommandZoomRevisionRef.current.revision
++        : controlledZoomRevisionRef.current;
++    pendingCameraCommandZoomRevisionRef.current = {
++      nonce: cameraCommand.nonce,
++      revision: pendingCommandRevision,
++    };
++
++    let cancelled = false;
++    let retryFrame: number | null = null;
++    let retryCount = 0;
++    let resizeObserver: ResizeObserver | null = null;
++    const maxMeasureRetries = 30;
++
++    const commitPendingCameraCommand = () => {
++      if (cancelled) return true;
++      const lastHandled = lastCameraCommandNonceRef.current;
++      if (lastHandled !== null && lastHandled >= cameraCommand.nonce)
++        return true;
++      if (controlledZoomRevisionRef.current !== pendingCommandRevision) {
++        lastCameraCommandNonceRef.current = cameraCommand.nonce;
++        pendingCameraCommandZoomRevisionRef.current = null;
++        resizeObserver?.disconnect();
++        return true;
++      }
++      const applied = applyCameraCommand(cameraCommand);
++      if (applied) resizeObserver?.disconnect();
++      return applied;
+     };
+ 
+     const applyPendingCameraCommand = () => {
+@@ -10794,13 +10830,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
+       if (retryFrame !== null) window.cancelAnimationFrame(retryFrame);
+       resizeObserver?.disconnect();
+     };
+-  }, [
+-    cameraCommand,
+-    applyViewToDom,
+-    scheduleViewCommit,
+-    fitFocusedViewport,
+-    releaseWidgetFit,
+-  ]);
++  }, [cameraCommand, applyCameraCommand]);
+ 
+   const markWheelGestureActive = useCallback(
+     (zoomChangesChrome: boolean) => {
+diff --git a/templates/design/app/components/design/multi-screen/types.ts b/templates/design/app/components/design/multi-screen/types.ts
+index 346d624692..550b4a85bf 100644
+--- a/templates/design/app/components/design/multi-screen/types.ts
++++ b/templates/design/app/components/design/multi-screen/types.ts
+@@ -544,6 +544,12 @@ export interface MultiScreenCanvasProps {
+     revealOnly?: boolean;
+     nonce: number;
+   } | null;
++  applyCameraCommandRef?: RefObject<
++    | ((
++        command: NonNullable<MultiScreenCanvasProps["cameraCommand"]>,
++      ) => boolean)
++    | null
++  >;
+   suppressLineupRecenter?: {
+     fromCount: number;
+     addedCount: number;
+@@ -647,6 +653,7 @@ export type MultiScreenCanvasBreakpointsProps = Pick<
+ export type MultiScreenCanvasCameraProps = Pick<
+   MultiScreenCanvasProps,
+   | "cameraCommand"
++  | "applyCameraCommandRef"
+   | "suppressLineupRecenter"
+   | "preserveCameraOnScreenCountChange"
+   | "deferLineupZoomChange"
+diff --git a/templates/design/app/pages/design-editor/domains/use-editor-active-screen-and-geometry.ts b/templates/design/app/pages/design-editor/domains/use-editor-active-screen-and-geometry.ts
+index c5edc3577d..8ed9f8eb44 100644
+--- a/templates/design/app/pages/design-editor/domains/use-editor-active-screen-and-geometry.ts
++++ b/templates/design/app/pages/design-editor/domains/use-editor-active-screen-and-geometry.ts
+@@ -35,7 +35,10 @@ import type { DesignMigrationResult } from "@/components/design/editor/MakeRealD
+ import { useLocalhostWriteConsent } from "@/components/design/LocalhostWriteConsentDialog";
+ import { deviceViewportFloorForWidth } from "@/components/design/multi-screen/frame-geometry";
+ import { resolveScreenHeightMode } from "@/components/design/multi-screen/screen-height";
+-import type { KScaleStyleChangesByFrameId } from "@/components/design/multi-screen/types";
++import type {
++  KScaleStyleChangesByFrameId,
++  MultiScreenCanvasProps,
++} from "@/components/design/multi-screen/types";
+ import type { DeviceFrameType } from "@/components/design/types";
+ import { type DesignEditorCommand } from "@/hooks/use-navigation-state";
+ import {
+@@ -388,6 +391,10 @@ export function useEditorActiveScreenAndGeometry({
+     revealOnly?: boolean;
+   } | null>(null);
+   const cameraCommandNonceRef = useRef(0);
++  const applyCameraCommandRef =
++    useRef<
++      NonNullable<MultiScreenCanvasProps["applyCameraCommandRef"]>["current"]
++    >(null);
+   const screenZoomByIdRef = useRef<Map<string, number>>(new Map());
+   const [explicitOverviewCanvasZoom, setExplicitOverviewCanvasZoom] = useState<
+     number | null
+@@ -1910,6 +1917,7 @@ export function useEditorActiveScreenAndGeometry({
+     setScreenZoom,
+     cameraCommand,
+     setCameraCommand,
++    applyCameraCommandRef,
+     cameraCommandNonceRef,
+     screenZoomByIdRef,
+     explicitOverviewCanvasZoom,
+diff --git a/templates/design/app/pages/design-editor/domains/use-editor-clipboard.tsx b/templates/design/app/pages/design-editor/domains/use-editor-clipboard.tsx
+index fe9dab8a84..b35924550c 100644
+--- a/templates/design/app/pages/design-editor/domains/use-editor-clipboard.tsx
++++ b/templates/design/app/pages/design-editor/domains/use-editor-clipboard.tsx
+@@ -225,6 +225,7 @@ export function useEditorClipboard({
+   } = editorFilesAndSaving;
+   const {
+     setCameraCommand,
++    applyCameraCommandRef,
+     cameraCommandNonceRef,
+     responsiveEditScopeRef,
+     exportCanvasFrameGeometryById,
+@@ -1790,6 +1791,14 @@ export function useEditorClipboard({
+   ]);
+ 
+   const handleZoomToSelectionFit = useCallback(() => {
++    const fitCamera = (
++      fitBounds: NonNullable<
++        MultiScreenCanvasProps["cameraCommand"]
++      >["fitBounds"],
++    ) => {
++      const command = { fitBounds, nonce: ++cameraCommandNonceRef.current };
++      if (!applyCameraCommandRef.current?.(command)) setCameraCommand(command);
++    };
+     const allFrames = withMeasuredFrameHeights(
+       getAllScreenFrameEntries({
+         overviewScreens,
+@@ -1880,11 +1889,7 @@ export function useEditorClipboard({
+         ...selectedLayerFrames,
+       ]);
+       if (!bounds) return;
+-      cameraCommandNonceRef.current += 1;
+-      setCameraCommand({
+-        fitBounds: bounds,
+-        nonce: cameraCommandNonceRef.current,
+-      });
++      fitCamera(bounds);
+       return;
+     }
+     const hasSelection = selectedIds.size > 0 || layerTargets.length > 0;
+@@ -1899,14 +1904,13 @@ export function useEditorClipboard({
+       setZoom(150);
+       return;
+     }
+-    cameraCommandNonceRef.current += 1;
+-    setCameraCommand({
+-      fitBounds: bounds,
+-      nonce: cameraCommandNonceRef.current,
+-    });
++    fitCamera(bounds);
+   }, [
++    applyCameraCommandRef,
+     boardFileId,
+     boardContentBounds,
++    cameraCommandNonceRef,
++    setCameraCommand,
+     exportCanvasFrameGeometryById,
+     overviewScreens,
+     overviewSelectedScreenIds,
+diff --git a/templates/design/app/pages/design-editor/view/overview-canvas.tsx b/templates/design/app/pages/design-editor/view/overview-canvas.tsx
+index 371fbd8e5e..0cf3fd8d47 100644
+--- a/templates/design/app/pages/design-editor/view/overview-canvas.tsx
++++ b/templates/design/app/pages/design-editor/view/overview-canvas.tsx
+@@ -148,6 +148,7 @@ export function renderOverviewCanvas({
+     overviewCanvasZoom,
+     setExplicitOverviewCanvasZoom,
+     cameraCommand,
++    applyCameraCommandRef,
+     explicitOverviewCanvasZoom,
+     interactDeviceName,
+     interactDeviceSize,
+@@ -284,6 +285,7 @@ export function renderOverviewCanvas({
+               ? undefined
+               : setExplicitOverviewCanvasZoom,
+           cameraCommand,
++          applyCameraCommandRef,
+           suppressLineupRecenter,
+           preserveCameraOnScreenCountChange:
+             explicitOverviewCanvasZoom !== null,
