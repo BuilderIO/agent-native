@@ -7,7 +7,15 @@ import type {
 import { formQuestionBlockRaw } from "@shared/form-question-block";
 import { act, useContext } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  onTestFinished,
+  vi,
+} from "vitest";
 
 const mocks = vi.hoisted(() => ({
   read: {
@@ -99,7 +107,7 @@ import {
   FORM_LINK_DRAFT_PREFIX,
   FORM_LINK_SIGN_IN_PREFIX,
 } from "./form-link-drafts";
-import { FormLinkPage, formLinkSignInHref } from "./FormLinkPage";
+import { FormLinkPage, formLinkSignInHref, FormLinkView } from "./FormLinkPage";
 
 const TOKEN = "AbCdEfGhIjKlMnOpQrStUvWx";
 
@@ -1092,5 +1100,77 @@ describe("a second device's first visit", () => {
     expect(button("formShare.submit")?.disabled).toBe(false);
     await press("formShare.submit");
     expect(submitCalls()).toHaveLength(1);
+  });
+});
+
+describe("a form shown inline on another page", () => {
+  async function showInline(
+    options: {
+      unreadable?: (code: string) => React.ReactNode;
+    } = {},
+  ) {
+    await act(async () => {
+      root.render(
+        <FormLinkView
+          token={TOKEN}
+          layout="inline"
+          unreadable={options.unreadable}
+          controls={<button type="button">Share form</button>}
+        />,
+      );
+    });
+    await act(async () => {
+      await vi.dynamicImportSettled();
+    });
+  }
+
+  it("sits in the page as a section named by the form, under its own heading, and leaves the page's title alone", async () => {
+    document.title = "Sleep study: project page";
+    await showInline();
+    const section = container.querySelector(
+      "section[data-content-form-inline]",
+    );
+    expect(section?.getAttribute("aria-label")).toBe("Sleep study intake");
+    expect(container.querySelector("h1")).toBeNull();
+    expect(container.querySelector("h2")?.textContent).toBe(
+      "Sleep study intake",
+    );
+    expect(button("Share form")).toBeDefined();
+    expect(document.title).toBe("Sleep study: project page");
+  });
+
+  it("lets the page explain a link that no longer opens a form", async () => {
+    mocks.read.current = refused("form_not_found");
+    await showInline({
+      unreadable: (code) => <p data-testid="explained">{code}</p>,
+    });
+    expect(
+      container.querySelector('[data-testid="explained"]')?.textContent,
+    ).toBe("form_not_found");
+  });
+
+  it("moves focus to the thank-you message once it's on screen, however late the page draws it", async () => {
+    const frames = vi
+      .spyOn(window, "requestAnimationFrame")
+      .mockImplementation((frame) => {
+        frame(0);
+        return 0;
+      });
+    onTestFinished(() => frames.mockRestore());
+    mocks.callAction.mockResolvedValueOnce({
+      outcome: "submitted",
+      replayed: false,
+      message: "",
+      receipt: receipt(),
+    });
+    await showInline();
+    type(input("name"), "Ada");
+    type(input("bedtime"), "2026-11-29");
+    await press("formShare.submit");
+
+    expect(document.activeElement?.textContent).toBe(
+      "Thanks! We'll email you about your first night.",
+    );
+    expect(document.activeElement?.tagName).toBe("H2");
   });
 });

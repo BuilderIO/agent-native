@@ -33,6 +33,7 @@ import {
 import { analyticsChartBlockConfig } from "./analytics-chart-block";
 import { builderDocsBlockConfigs } from "./builder-docs-blocks";
 import { clipEmbedBlockConfig } from "./clip-embed-block";
+import { contentFormBlockConfig } from "./content-form-block";
 import { designScreenBlockConfig } from "./design-screen-block";
 import { formQuestionBlockConfig } from "./form-question-block";
 import { inlineDatabaseBlockConfig } from "./inline-database-block";
@@ -53,6 +54,7 @@ export function registerContentBlocks(registry: BlockRegistry): void {
   registry.register(linkCardBlockConfig);
   registry.register(designScreenBlockConfig);
   registry.register(formQuestionBlockConfig);
+  registry.register(contentFormBlockConfig);
 }
 
 let cachedRegistry: BlockRegistry | null = null;

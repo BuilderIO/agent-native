@@ -9,7 +9,11 @@ import { writeAppState } from "@agent-native/core/application-state";
 import { isOrgMember } from "@agent-native/core/org";
 import { runWithRequestContext } from "@agent-native/core/server";
 import { getRequestContext } from "@agent-native/core/server/request-context";
-import { assertAccess } from "@agent-native/core/sharing";
+import {
+  assertAccess,
+  resolveAccess,
+  roleSatisfies,
+} from "@agent-native/core/sharing";
 import { and, eq, isNull } from "drizzle-orm";
 
 import { getDb, schema } from "../server/db/index.js";
@@ -20,6 +24,7 @@ import {
 import { documentAttributionActor } from "../server/lib/document-attribution.js";
 import { firstRow } from "../server/lib/first-row.js";
 import { boundPrivateMediaAgentLinks } from "../server/lib/private-media-agent-links.js";
+import { isPublicViewerOwner } from "../server/lib/public-documents.js";
 import type { ContentDatabaseView } from "../shared/api.js";
 import {
   CONTENT_FORM_ANSWERING_ANONYMOUSLY,
@@ -516,6 +521,11 @@ export async function resolveLinkedContentForm(
   };
 }
 
+function signedInSenderEmail(ctx?: ActionRunContext): string | null {
+  const email = documentAttributionActor(ctx);
+  return email && !isPublicViewerOwner(email) ? email : null;
+}
+
 export async function contentFormSender(
   linked: LinkedContentForm,
   ctx?: ActionRunContext,
@@ -523,7 +533,7 @@ export async function contentFormSender(
   if (linked.audience === "anonymous") {
     return { sender: { kind: "anonymous" }, refusal: null };
   }
-  const email = documentAttributionActor(ctx);
+  const email = signedInSenderEmail(ctx);
   if (!email) {
     return {
       sender: { kind: "anonymous" },
@@ -717,6 +727,25 @@ export async function readContentFormByLink(
   };
 }
 
+export async function readContentFormLocation(link: string): Promise<{
+  databaseId: string;
+  databaseDocumentId: string;
+  viewId: string;
+  viewName: string;
+  canvasDocumentId: string | null;
+} | null> {
+  const linked = await resolveLinkedContentForm(link);
+  const access = await resolveAccess("document", linked.database.documentId);
+  if (!access || !roleSatisfies(access.role, "editor")) return null;
+  return {
+    databaseId: linked.database.id,
+    databaseDocumentId: linked.database.documentId,
+    viewId: linked.identity.viewId,
+    viewName: linked.view.name,
+    canvasDocumentId: linked.settings.canvasDocumentId,
+  };
+}
+
 export async function readContentFormClipPage(
   link: string,
   recordingId: string,
@@ -779,7 +808,7 @@ async function assertFloodAllows(
   idempotencyKey: string,
 ) {
   const sourceKey = contentFormSourceKey({
-    email: documentAttributionActor(ctx),
+    email: signedInSenderEmail(ctx),
     headers: ctx?.requestHeaders,
   });
   const slot = takeContentFormFloodSlot([
