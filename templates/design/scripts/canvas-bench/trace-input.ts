@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { createReadStream } from "node:fs";
 import { createInterface } from "node:readline";
 
@@ -7,6 +8,8 @@ export type ReplayStep =
   | { tMs: number; kind: "pinch"; x: number; y: number; sign: 1 | -1 };
 
 export type TraceInput = {
+  sha256: string;
+  first: ReplayStep;
   steps: ReplayStep[];
   spanMs: number;
   counts: Record<ReplayStep["kind"], number>;
@@ -36,12 +39,6 @@ export function parseTraceWindow(
   return { fromS, toS };
 }
 
-/**
- * A DevTools trace records when each input event arrived and, for events that
- * reach the renderer main thread, the hit-tested position in device pixels. It
- * does not record wheel deltas, wheel direction or pinch scale, so direction
- * alternates per burst and the caller supplies the magnitude.
- */
 export async function readTraceInput(
   path: string,
   window: TraceWindow | null,
@@ -49,10 +46,9 @@ export async function readTraceInput(
   const inputs: RawInput[] = [];
   const hits: RawHit[] = [];
   let dpr = 1;
-  const lines = createInterface({
-    input: createReadStream(path),
-    crlfDelay: Infinity,
-  });
+  const hash = createHash("sha256");
+  const file = createReadStream(path).on("data", (chunk) => hash.update(chunk));
+  const lines = createInterface({ input: file, crlfDelay: Infinity });
   for await (const raw of lines) {
     if (raw.includes('"hostDPR"')) {
       dpr = Number(/"hostDPR":\s*([\d.]+)/.exec(raw)?.[1] ?? dpr);
@@ -80,6 +76,9 @@ export async function readTraceInput(
       });
     }
   }
+  const sha256 = hash.digest("hex");
+  inputs.sort((a, b) => a.ts - b.ts);
+  hits.sort((a, b) => a.ts - b.ts);
   if (!inputs.length) {
     throw new Error(`${path} has no InputLatency events; record with input`);
   }
@@ -88,28 +87,29 @@ export async function readTraceInput(
       `${path} has no HitTest events, so pointer positions are unknown`,
     );
   }
-  inputs.sort((a, b) => a.ts - b.ts);
-  hits.sort((a, b) => a.ts - b.ts);
 
-  const origin = inputs[0].ts;
+  const origin = inputs.reduce(
+    (min, input) => Math.min(min, input.ts),
+    Infinity,
+  );
   const fromUs = origin + (window?.fromS ?? 0) * 1e6;
   const toUs = window ? origin + window.toS * 1e6 : Infinity;
   const steps: ReplayStep[] = [];
-  let hitIndex = 0;
-  let position: { x: number; y: number } | null = null;
+  const upcomingHits = hits[Symbol.iterator]();
+  let nextHit = upcomingHits.next();
+  let position: RawHit | null = null;
   let burstSign: 1 | -1 = -1;
   let lastWheelTs = -Infinity;
   let pinchSign: 1 | -1 = -1;
   let lastX = NaN;
   let lastY = NaN;
   let firstTs: number | null = null;
+  let first: ReplayStep | undefined;
+  let last: ReplayStep | undefined;
   for (const input of inputs) {
-    while (
-      hitIndex < hits.length &&
-      hits[hitIndex].ts - HIT_LAG_US <= input.ts
-    ) {
-      position = hits[hitIndex];
-      hitIndex += 1;
+    while (!nextHit.done && nextHit.value.ts - HIT_LAG_US <= input.ts) {
+      position = nextHit.value;
+      nextHit = upcomingHits.next();
     }
     if (input.name === "GesturePinchBegin") pinchSign = -pinchSign as 1 | -1;
     if (input.name === "MouseWheel" && input.ts - lastWheelTs > BURST_GAP_US) {
@@ -123,26 +123,31 @@ export async function readTraceInput(
       x: position.x,
       y: position.y,
     };
+    let step: ReplayStep | null = null;
     if (input.name === "MouseMove") {
       if (position.x === lastX && position.y === lastY) continue;
       lastX = position.x;
       lastY = position.y;
-      steps.push({ ...base, kind: "move" });
-    } else if (input.name === "MouseDown")
-      steps.push({ ...base, kind: "down" });
-    else if (input.name === "MouseUp") steps.push({ ...base, kind: "up" });
+      step = { ...base, kind: "move" };
+    } else if (input.name === "MouseDown") step = { ...base, kind: "down" };
+    else if (input.name === "MouseUp") step = { ...base, kind: "up" };
     else if (input.name === "MouseWheel") {
-      steps.push({ ...base, kind: "wheel", sign: burstSign });
+      step = { ...base, kind: "wheel", sign: burstSign };
     } else if (input.name === "GesturePinchUpdate") {
-      steps.push({ ...base, kind: "pinch", sign: pinchSign });
+      step = { ...base, kind: "pinch", sign: pinchSign };
+    }
+    if (step) {
+      steps.push(step);
+      first ??= step;
+      last = step;
     }
   }
-  if (!steps.length) {
+  if (!first || !last) {
     throw new Error(
       `no replayable input in ${path}${window ? ` between ${window.fromS}s and ${window.toS}s` : ""}`,
     );
   }
   const counts = { move: 0, down: 0, up: 0, wheel: 0, pinch: 0 };
   for (const step of steps) counts[step.kind] += 1;
-  return { steps, spanMs: steps[steps.length - 1].tMs, counts };
+  return { sha256, first, steps, spanMs: last.tMs, counts };
 }

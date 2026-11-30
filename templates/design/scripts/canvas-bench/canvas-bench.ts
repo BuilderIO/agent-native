@@ -910,6 +910,7 @@ async function measureAction(
   });
   const page = await context.newPage();
   let videoPath: string | null = null;
+  const osFocus = osFocusMonitor(osFocusSetup);
   try {
     await page.addInitScript("globalThis.__name = (fn) => fn;");
     await page.addInitScript(initScript);
@@ -941,7 +942,6 @@ async function measureAction(
     }
     let pageFocus: PageFocus = { lostFocus: false, hidden: false };
     const focusRead = { done: false };
-    const osFocus = osFocusMonitor(osFocusSetup);
     const ctx: ActionContext = {
       page,
       designId,
@@ -1139,6 +1139,7 @@ async function measureAction(
     }
     throw error;
   } finally {
+    await osFocus.stop();
     const recording = page.video();
     const closeStartedAt = Date.now();
     await context.close();

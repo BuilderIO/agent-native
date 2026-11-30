@@ -1,7 +1,7 @@
 import {
+  GESTURE_END_TAIL_MS,
   SETTLE_AFTER_LEG_MS,
   VIEWPORT,
-  WHEEL_DELTA_Y,
   readCamera,
   round,
   type ActionContext,
@@ -13,20 +13,23 @@ import {
   type TraceInput,
 } from "../trace-input.ts";
 
+const PINCH_DELTA = 10;
+
 const traceCache = new Map<string, Promise<TraceInput>>();
 
 const action: CanvasBenchAction = {
   name: "replay-trace",
+  mutatesDesign: true,
   async run(ctx: ActionContext) {
     const { page, run } = ctx;
     const { trace, traceWindow, traceWheelDelta } = ctx.options;
     if (!trace)
       ctx.fail("replay-trace needs --trace <Chrome DevTools trace.json>");
-    const window = parseTraceWindow(traceWindow);
+    const range = parseTraceWindow(traceWindow);
     const cacheKey = `${trace}|${traceWindow ?? ""}`;
     let loading = traceCache.get(cacheKey);
     if (!loading) {
-      loading = readTraceInput(trace, window);
+      loading = readTraceInput(trace, range);
       traceCache.set(cacheKey, loading);
     }
     const input = await loading;
@@ -38,8 +41,18 @@ const action: CanvasBenchAction = {
     const start = await ctx.checkpoint("start");
     if (!start.visible) ctx.fail(`run ${run}: start shows no screens`);
     const cameraBefore = await readCamera(page);
-    const first = clamp(input.steps[0].x, input.steps[0].y);
+    const first = clamp(input.first.x, input.first.y);
     await page.mouse.move(first.x, first.y);
+    await page.evaluate(() => {
+      const seen = { wheel: 0, pointerdown: 0, pointermove: 0 };
+      window.__replayInput = seen;
+      for (const type of Object.keys(seen) as (keyof typeof seen)[]) {
+        document.addEventListener(type, () => (seen[type] += 1), {
+          capture: true,
+          passive: true,
+        });
+      }
+    });
     await page.waitForTimeout(300);
 
     let ctrlHeld = false;
@@ -71,17 +84,21 @@ const action: CanvasBenchAction = {
           await page.mouse.move(x, y);
           await page.mouse.wheel(
             0,
-            step.sign *
-              (step.kind === "pinch" ? WHEEL_DELTA_Y : traceWheelDelta),
+            step.sign * (step.kind === "pinch" ? PINCH_DELTA : traceWheelDelta),
           );
         }
       }
       elapsedMs = performance.now() - startedAt;
+      await page.waitForTimeout(GESTURE_END_TAIL_MS);
     } finally {
       await setCtrl(false);
       await page.mouse.up().catch(() => {});
     }
     const sampled = await ctx.sampler.stop();
+    const seen = await page.evaluate(() => window.__replayInput);
+    if (!seen || seen.wheel + seen.pointerdown + seen.pointermove === 0) {
+      ctx.fail(`run ${run}: none of the replayed input reached the page`);
+    }
     await page.waitForTimeout(SETTLE_AFTER_LEG_MS);
     const cameraAfter = await readCamera(page);
     const end = await ctx.checkpoint("end");
@@ -90,7 +107,15 @@ const action: CanvasBenchAction = {
       frames: sampled.frames,
       longFrames: sampled.longFrames,
       extra: {
-        trace: { file: trace, window, ...input.counts },
+        trace: {
+          sha256: input.sha256,
+          window: range,
+          wheelDelta: traceWheelDelta,
+          pinchDelta: PINCH_DELTA,
+        },
+        traceFile: trace,
+        replayedSteps: input.counts,
+        eventsReachedPage: seen,
         traceSpanMs: round(input.spanMs),
         replayElapsedMs: round(elapsedMs),
         maxBehindScheduleMs: round(maxBehindMs),
@@ -99,7 +124,7 @@ const action: CanvasBenchAction = {
         endVisibleScreens: end.visible,
         approximations: [
           "wheel and pinch direction alternates per burst; the trace does not record it, so the camera can end away from where it started",
-          `wheel delta is ${traceWheelDelta}, pinch delta ${WHEEL_DELTA_Y}; the trace does not record magnitude`,
+          `wheel delta is ${traceWheelDelta}, pinch delta ${PINCH_DELTA} (under the canvas's 40 px pinch threshold); the trace does not record magnitude`,
           "positions come from renderer hit tests and hold between them; moves handled off the main thread have no position",
           `positions are clamped to the ${VIEWPORT.width}x${VIEWPORT.height} replay viewport`,
         ],
