@@ -170,8 +170,16 @@ export function reassignDuplicatedNodeIds(content: string): string {
   });
 }
 
+const MAX_AUTO_TEXT_LAYER_NAME_LENGTH = 120;
+
 export function defaultTextLayerName(text: string | undefined): string {
-  return text?.trim() || "Text";
+  const name = text?.trim() || "Text";
+  if (name.length <= MAX_AUTO_TEXT_LAYER_NAME_LENGTH) return name;
+  const prefix = name
+    .slice(0, MAX_AUTO_TEXT_LAYER_NAME_LENGTH - 1)
+    .replace(/[\uD800-\uDBFF]$/u, "")
+    .trimEnd();
+  return `${prefix}…`;
 }
 
 export function primitiveLayerName(primitive: CanvasPrimitiveInsert): string {
