@@ -17,6 +17,7 @@ import {
   filterOperatorsAcceptedFor,
   filterOperatorsFor,
   filterOperatorValueCount,
+  filterStateAfterClose,
   filterToday,
   findFilterGroup,
   findFilterRule,
@@ -432,9 +433,13 @@ describe("state helpers", () => {
   it("knows the default state", () => {
     const state = createFilterState(fields);
     expect(isDefaultFilterState(state, fields)).toBe(true);
-    expect(isDefaultFilterState(setFilterMode(state, "or"), fields)).toBe(
-      false,
-    );
+    expect(isDefaultFilterState(setFilterMode(state, "or"), fields)).toBe(true);
+    expect(
+      isDefaultFilterState(
+        setFilterMode(withRules(createFilterRule(ownerField, ["alice"])), "or"),
+        fields,
+      ),
+    ).toBe(false);
     expect(
       isDefaultFilterState(
         setPinnedFilter(state, "source", ["content"]),
@@ -459,6 +464,22 @@ describe("state helpers", () => {
     const pruned = pruneFilterState(state, fields);
     expect(pruned.items).toEqual([finished]);
     expect(hasIncompleteFilterRules(pruned, fields)).toBe(false);
+  });
+
+  it("drops what a closing filter leaves unfinished, except what it opened with", () => {
+    const finished = createFilterRule(ownerField, ["alice"]);
+    const kept = createFilterRule(tagsField);
+    const dropped = createFilterRule(titleField);
+    const state = withRules(finished, kept, dropped);
+    expect(
+      filterStateAfterClose(state, fields, new Set([kept.id]))?.items,
+    ).toEqual([finished, kept]);
+    expect(
+      filterStateAfterClose(state, fields, new Set([kept.id, dropped.id])),
+    ).toBeUndefined();
+    expect(
+      filterStateAfterClose(withRules(finished), fields, new Set()),
+    ).toBeUndefined();
   });
 
   it("removes a rule and drops a group it leaves empty", () => {
@@ -900,6 +921,25 @@ describe("date ranges and times", () => {
     );
   });
 
+  it("keeps a range's first date when it changes to a single date", () => {
+    const range = createFilterRule(
+      createdField,
+      ["2026-10-01", "2026-10-31"],
+      "between",
+    );
+    expect(
+      patchFilterRule(range, { operator: "before" }, fields).value,
+    ).toEqual(["2026-10-01"]);
+    const endOnly = createFilterRule(
+      createdField,
+      ["", "2026-10-31"],
+      "between",
+    );
+    expect(
+      patchFilterRule(endOnly, { operator: "after" }, fields).value,
+    ).toEqual(["2026-10-31"]);
+  });
+
   it("resets the value when the operator needs another shape", () => {
     const rule = createFilterRule(createdField, ["2026-10-01"], "before");
     expect(
@@ -1002,6 +1042,15 @@ describe("groups inside groups", () => {
 
   it("matches a group inside a group with its own mode", () => {
     expect(matchingIds(nestedState().state)).toEqual(["1", "4"]);
+  });
+
+  it("makes a new group's ID one a reload can't hand out again", async () => {
+    vi.resetModules();
+    const before = await import("./model.js");
+    const saved = before.createFilterGroup([]).id;
+    vi.resetModules();
+    const after = await import("./model.js");
+    expect(after.createFilterGroup([]).id).not.toBe(saved);
   });
 
   it("adds a group only at the top or one level down", () => {

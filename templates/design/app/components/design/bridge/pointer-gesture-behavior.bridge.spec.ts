@@ -18,6 +18,192 @@ function hydratedBridge(): string {
 }
 
 describe("pointer gesture behavior", () => {
+  it.each([
+    { additive: false, focus: "preview" },
+    { additive: true, focus: "parent" },
+  ])(
+    "Escape cancels a marquee with $focus focus (additive=$additive)",
+    async ({ additive, focus }) => {
+      const browser = await chromium.launch({ headless: true });
+      try {
+        const page = await browser.newPage({
+          viewport: { width: 800, height: 600 },
+        });
+        await page.setContent(
+          '<button>Tool</button><iframe style="display:block;width:640px;height:400px;border:0"></iframe>',
+        );
+        const iframe = page.locator("iframe");
+        const frame = await (await iframe.elementHandle()).contentFrame();
+        if (!frame) throw new Error("Missing preview iframe");
+        await frame.setContent(`<!doctype html><html><body tabindex="-1" style="margin:0">
+        <div data-agent-native-node-id="before" style="position:absolute;left:50px;top:60px;width:80px;height:80px;background:#334155"></div>
+        <div data-agent-native-node-id="hit" style="position:absolute;left:240px;top:60px;width:80px;height:80px;background:#475569"></div>
+      </body></html>`);
+        const packets: Array<{
+          payload?: Array<{ sourceId: string }>;
+          intent?: {
+            final?: boolean;
+            cancelled?: boolean;
+            restoreHostSelection?: boolean;
+          };
+        }> = [];
+        await page.exposeFunction(
+          "captureMarqueePacket",
+          (packet: (typeof packets)[number]) => {
+            packets.push(packet);
+          },
+        );
+        await page.evaluate(() => {
+          const capture = (
+            window as Window & {
+              captureMarqueePacket?: (packet: unknown) => Promise<void>;
+            }
+          ).captureMarqueePacket;
+          if (!capture) throw new Error("Missing marquee packet listener");
+          window.addEventListener("message", (event) => {
+            if (event.data?.type === "agent-native:layer-marquee-selection") {
+              void capture(event.data);
+            }
+          });
+        });
+        await frame.addScriptTag({ content: hydratedBridge() });
+        await frame.waitForSelector(
+          '[data-agent-native-edit-overlay="shield"]',
+        );
+        const box = await iframe.boundingBox();
+        if (!box) throw new Error("Preview iframe has no bounds");
+        await page.mouse.click(box.x + 90, box.y + 100);
+        const selection = frame.locator(
+          '[data-agent-native-edit-overlay="selection"]',
+        );
+        await selection.waitFor({ state: "visible" });
+        const before = await selection.boundingBox();
+
+        if (additive) await page.keyboard.down("Shift");
+        await page.mouse.move(box.x + 220, box.y + 230);
+        await page.mouse.down();
+        await page.mouse.move(box.x + 300, box.y + 100, { steps: 8 });
+        await expect
+          .poll(() =>
+            packets.some((packet) =>
+              packet.payload?.some(({ sourceId }) => sourceId === "hit"),
+            ),
+          )
+          .toBe(true);
+
+        if (focus === "parent") {
+          await page.getByRole("button", { name: "Tool" }).focus();
+        } else {
+          await frame.locator("body").focus();
+        }
+        await page.keyboard.press("Escape");
+        await page.mouse.up();
+        if (additive) await page.keyboard.up("Shift");
+
+        await expect
+          .poll(
+            () => packets.find((packet) => packet.intent?.cancelled)?.intent,
+          )
+          .toMatchObject({
+            cancelled: true,
+            restoreHostSelection: true,
+          });
+        expect(packets.some((packet) => packet.intent?.final)).toBe(false);
+        expect(await selection.boundingBox()).toEqual(before);
+      } finally {
+        await browser.close();
+      }
+    },
+  );
+
+  it("keeps both axes centered when Alt+Shift resizes a layer from its east edge", async () => {
+    const browser = await chromium.launch({ headless: true });
+    try {
+      const page = await browser.newPage({
+        viewport: { width: 800, height: 600 },
+      });
+      await page.setContent(`<!doctype html><html><body style="margin:0">
+        <div id="target" data-agent-native-node-id="target" style="position:absolute;left:100px;top:100px;width:120px;height:80px;background:#334155"></div>
+      </body></html>`);
+      await page.addScriptTag({ content: hydratedBridge() });
+      await page.waitForSelector('[data-agent-native-edit-overlay="shield"]');
+      await page.mouse.click(160, 140);
+      await page.waitForSelector('[data-agent-native-edge-handle="e"]');
+
+      await page.keyboard.down("Alt");
+      await page.keyboard.down("Shift");
+      await page.mouse.move(220, 140);
+      await page.mouse.down();
+      await page.mouse.move(250, 140, { steps: 8 });
+      await page.mouse.up();
+      await page.keyboard.up("Shift");
+      await page.keyboard.up("Alt");
+
+      const result = await page.locator("#target").evaluate((element) => {
+        const { x, y, width, height } = element.getBoundingClientRect();
+        return { x, y, width, height };
+      });
+      expect(result).toEqual({ x: 70, y: 80, width: 180, height: 120 });
+    } finally {
+      await browser.close();
+    }
+  });
+
+  it("preserves the existing translation and scale when dragging a stylesheet-transformed layer's rotation handle", async () => {
+    const browser = await chromium.launch({ headless: true });
+    try {
+      const page = await browser.newPage({
+        viewport: { width: 800, height: 600 },
+      });
+      await page.setContent(`<!doctype html><html>
+        <head><style>.transformed { transform: translate(40px, 25px) rotate(15deg) scale(2); }</style></head>
+        <body style="margin:0">
+          <div id="target" data-agent-native-node-id="target" class="transformed" style="position:absolute;left:200px;top:200px;width:120px;height:80px;background:#334155"></div>
+        </body>
+      </html>`);
+      await page.addScriptTag({ content: hydratedBridge() });
+      await page.waitForSelector('[data-agent-native-edit-overlay="shield"]');
+      const target = page.locator("#target");
+      const box = await target.boundingBox();
+      if (!box) throw new Error("Target layer is not visible");
+      const center = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+      await page.mouse.click(center.x, center.y);
+      const handle = page.locator('[data-agent-native-rotate-handle="ne"]');
+      await handle.waitFor();
+      const handleBox = await handle.boundingBox();
+      if (!handleBox) throw new Error("Rotation handle is not visible");
+      const x = handleBox.x + handleBox.width / 2;
+      const y = handleBox.y + handleBox.height / 2;
+
+      await page.keyboard.down("Shift");
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(
+        center.x - (y - center.y),
+        center.y + (x - center.x),
+        {
+          steps: 8,
+        },
+      );
+      await page.mouse.up();
+      await page.keyboard.up("Shift");
+
+      const result = await target.evaluate((element) => {
+        const matrix = new DOMMatrixReadOnly(
+          getComputedStyle(element).transform,
+        );
+        return {
+          angle: Math.round((Math.atan2(matrix.b, matrix.a) * 180) / Math.PI),
+          scale: Math.round(Math.hypot(matrix.a, matrix.b) * 1000) / 1000,
+          translation: [matrix.e, matrix.f],
+        };
+      });
+      expect(result).toEqual({ angle: 105, scale: 2, translation: [40, 25] });
+    } finally {
+      await browser.close();
+    }
+  });
+
   it("omits portable snapshots during resize previews and cancel, and keeps them on commit", async () => {
     const browser = await chromium.launch({ headless: true });
     try {
@@ -101,6 +287,92 @@ describe("pointer gesture behavior", () => {
       expect(
         commit.payload?.portableStyleSnapshot?.nodes?.length,
       ).toBeGreaterThan(0);
+    } finally {
+      await browser.close();
+    }
+  }, 60_000);
+
+  it("keeps the opposite edge of a rotated layer fixed during resize", async () => {
+    const browser = await chromium.launch({ headless: true });
+    try {
+      const page = await browser.newPage({
+        viewport: { width: 700, height: 500 },
+      });
+      await page.setContent(`<!doctype html><html><body style="margin:0">
+        <div id="target" data-agent-native-node-id="target" style="position:absolute;left:190px;top:170px;width:120px;height:80px;transform:rotate(90deg);transform-origin:25% 75%;background:#334155"></div>
+      </body></html>`);
+      await page.addScriptTag({ content: hydratedBridge() });
+      await page.waitForSelector('[data-agent-native-edit-overlay="shield"]');
+
+      const layer = page.locator("#target");
+      const before = await layer.boundingBox();
+      if (!before) throw new Error("Missing rotated layer bounds");
+      await page.mouse.click(
+        before.x + before.width / 2,
+        before.y + before.height / 2,
+      );
+      const edge = page.locator('[data-agent-native-edge-handle="e"]');
+      await edge.waitFor({ state: "visible" });
+      const handle = await edge.boundingBox();
+      if (!handle) throw new Error("Missing east resize handle bounds");
+      const x = handle.x + handle.width / 2;
+      const y = handle.y + handle.height / 2;
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x, y + 40, { steps: 4 });
+      await page.mouse.up();
+
+      expect(await layer.boundingBox()).toEqual({
+        x: before.x,
+        y: before.y,
+        width: before.width,
+        height: before.height + 40,
+      });
+    } finally {
+      await browser.close();
+    }
+  }, 60_000);
+
+  it("leaves normal-flow layers and their children unchanged when a group handle is clicked", async () => {
+    const browser = await chromium.launch({ headless: true });
+    try {
+      const page = await browser.newPage({
+        viewport: { width: 700, height: 450 },
+      });
+      await page.setContent(`<!doctype html><html><body style="margin:0;position:relative">
+        <div style="padding:80px 0 0 90px">
+          <div id="first" data-agent-native-node-id="first" style="width:100px;height:70px;background:#334155">
+            <span id="child" style="position:absolute;top:80px;right:100px;width:24px;height:24px;background:#0369a1"></span>
+          </div>
+          <div id="second" data-agent-native-node-id="second" style="width:100px;height:70px;background:#475569"></div>
+        </div>
+      </body></html>`);
+      await page.addScriptTag({ content: hydratedBridge() });
+      await page.waitForSelector('[data-agent-native-edit-overlay="shield"]');
+      await page.mouse.click(140, 115);
+      await page.waitForSelector(
+        '[data-agent-native-edit-overlay="selection"]',
+      );
+      await page.evaluate(() => {
+        window.postMessage(
+          { type: "select-elements", selectorGroups: [["#second"]] },
+          "*",
+        );
+      });
+      const corner = page.locator(
+        '[data-agent-native-multi-selection-bounds] [data-corner="se"]',
+      );
+      await corner.waitFor({ state: "visible" });
+      const child = page.locator("#child");
+      const before = await child.boundingBox();
+      await corner.click();
+
+      expect(await child.boundingBox()).toEqual(before);
+      expect(
+        await page.locator("#first").evaluate((element) => {
+          return getComputedStyle(element).position;
+        }),
+      ).toBe("static");
     } finally {
       await browser.close();
     }

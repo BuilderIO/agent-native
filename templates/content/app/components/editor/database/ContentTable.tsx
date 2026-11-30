@@ -196,7 +196,7 @@ export function ContentTableSurface<Row>({
 }: DataGridProps<Row> & {
   columnOrder: readonly string[];
   frozenThroughColumnId?: string | null;
-  viewportWidth?: number;
+  viewportWidth?: number | undefined;
   gutterWidth?: number;
   onViewportWidthChange?: (width: number) => void;
 }) {
@@ -277,7 +277,7 @@ export const ContentTableToolbarButton = forwardRef<
   Omit<ComponentProps<typeof Button>, "children"> & {
     label: string;
     active?: boolean;
-    count?: number;
+    count?: number | undefined;
     children: ReactNode;
   }
 >(function ContentTableToolbarButton(
@@ -288,13 +288,13 @@ export const ContentTableToolbarButton = forwardRef<
     props["aria-label"] ?? (count ? `${count} ${label}` : label);
   return (
     <Button
+      title={label}
       {...props}
       ref={ref}
       type="button"
       variant="ghost"
       size="sm"
       aria-label={ariaLabel}
-      title={label}
       className={cn(
         "relative h-7 w-7 p-0 text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-45",
         active && "bg-muted text-foreground",

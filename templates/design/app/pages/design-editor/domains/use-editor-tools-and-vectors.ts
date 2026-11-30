@@ -1,3 +1,4 @@
+import { registerBeforeAgentTurnFlush } from "@agent-native/core/client/navigation";
 import { reportWriteFailure } from "@agent-native/core/client/write-failure";
 import type { ReviewComment } from "@agent-native/core/review";
 import { type PromptComposerSubmitOptions } from "@agent-native/toolkit/app/chat/composer/index";
@@ -79,13 +80,18 @@ import {
   getCreatedScreenNavigationPlan,
 } from "../created-screen-navigation";
 import { resolveUrlScreen } from "../derive/url-screen";
+import { pageHasWebMcpHost } from "../design-editor-shared";
 import {
   EMPTY_TEXT_CLEANUP_MAX_ATTEMPTS,
   EMPTY_TEXT_CLEANUP_RETRY_MS,
 } from "../editor-constants";
 import { buildSignInHrefForComment } from "../editor-helpers";
-import { runMirrorSelectionToAgentChat } from "../effects/mirror-selection-to-agent-chat";
 import {
+  flushPendingMirroredSelectionToAgentChat,
+  runMirrorSelectionToAgentChat,
+} from "../effects/mirror-selection-to-agent-chat";
+import {
+  flushPendingAgentSelectionContext,
   runPublishAgentSelectionContext,
   summarizeAgentSelectionScreens,
   type ScreenFrameTypeCache,
@@ -98,6 +104,8 @@ import {
   type ContentUndoStackTop,
 } from "../history";
 import { resolveScreenTitle } from "../interact-routes";
+import { agentPanelAvailable, visibleLeftPanel } from "../left-panel-tabs";
+import { isCommentsPanelShown } from "../minimal-inspector";
 import { getScreenFrameOriginCanvas } from "../overview-camera";
 import { blurActiveDesignEditableTarget } from "../png-export-render";
 import {
@@ -192,10 +200,17 @@ export function useEditorToolsAndVectors({
     setHoveredElement,
     activeFileId,
     setActiveFileId,
+    hostOwnsChrome,
+    hostEmbeddedEditor,
+    isVisualEditSurface,
   } = editorCore;
   const {
     activeLeftPanel,
     setActiveLeftPanel,
+    commentsPanelOpen,
+    designLeftPanel,
+    minimalUi,
+    isMobileViewport,
     selectedLayerIdsState,
     setSelectedLayerIdsState,
     codeLayerOwnerByNodeIdRef,
@@ -272,11 +287,13 @@ export function useEditorToolsAndVectors({
     zoom,
     activeProjectionContent,
     selectedCodeLayerNode,
+    initialGenerationChromeLimited,
   } = editorLiveEditsAndPresence;
   const {
     applyLocalContentUpdate,
     applyFileContentUpdate,
     contentHistorySelectionAfterRef,
+    uiHidden,
   } = editorContentAndComponents;
 
   const [shapeTool, setShapeTool] = useState<ShapeTool>("rect");
@@ -1643,6 +1660,26 @@ export function useEditorToolsAndVectors({
     ],
   );
 
+  const canChatWithAgent =
+    canEditDesign && (isSignedIn || hostEmbeddedEditor || pageHasWebMcpHost());
+  const shownLeftPanel = visibleLeftPanel(
+    mode,
+    designLeftPanel,
+    agentPanelAvailable({
+      hostEmbeddedEditor,
+      isVisualEditSurface,
+      canChatWithAgent,
+    }),
+  );
+  const commentsPanelShown = isCommentsPanelShown({
+    commentsPanelOpen,
+    commentsAvailable: reviewCommentsPanelProps !== undefined,
+    hostOwnsChrome,
+    isMobileViewport,
+    uiHidden,
+    initialGenerationChromeLimited,
+    minimalUi,
+  });
   const selectionPublishFailedLabel = t("designEditor.selectionPublishFailed");
   const screenFrameTypeCacheRef = useRef<ScreenFrameTypeCache>(new Map());
   const agentSelectionScreens = useMemo(
@@ -1659,7 +1696,8 @@ export function useEditorToolsAndVectors({
       runPublishAgentSelectionContext({
         activeBreakpointWidthState,
         activeFile,
-        activeLeftPanel,
+        activeLeftPanel: shownLeftPanel,
+        commentsPanelShown,
         activeTool,
         design,
         designDataJson,
@@ -1699,7 +1737,8 @@ export function useEditorToolsAndVectors({
       hoveredElement,
       mode,
       activeTool,
-      activeLeftPanel,
+      shownLeftPanel,
+      commentsPanelShown,
       overviewSelectedScreenIds,
       viewMode,
       zoom,
@@ -1722,6 +1761,41 @@ export function useEditorToolsAndVectors({
   const mirroredExcerptRef = useRef<string | null>(null);
   const sentSelectionIdRef = useRef<string | null>(null);
   const composerContextHasOurKeyRef = useRef(true);
+  const mirrorDebounceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(
+    null,
+  );
+  const pendingMirroredItemRef = useRef<{
+    key: string;
+    title: string;
+    context: string;
+    openSidebar: boolean;
+    focus: boolean;
+  } | null>(null);
+
+  useEffect(() => {
+    const unregister = registerBeforeAgentTurnFlush(() => {
+      flushPendingMirroredSelectionToAgentChat({
+        debounceTimerRef: mirrorDebounceTimerRef,
+        pendingItemRef: pendingMirroredItemRef,
+        composerContextHasOurKeyRef,
+      });
+      return flushPendingAgentSelectionContext({
+        pendingPersistedSelectionWriteRef,
+        persistedSelectionStateRef,
+        persistedSelectionContextRef,
+        persistedSelectionWriteTimerRef,
+        selectionPublishFailedLabel,
+      });
+    });
+    return () => {
+      unregister();
+      if (mirrorDebounceTimerRef.current !== null) {
+        globalThis.clearTimeout(mirrorDebounceTimerRef.current);
+        mirrorDebounceTimerRef.current = null;
+      }
+      pendingMirroredItemRef.current = null;
+    };
+  }, [selectionPublishFailedLabel]);
 
   useEffect(
     () =>
@@ -1737,6 +1811,9 @@ export function useEditorToolsAndVectors({
         selectedCodeLayerNode,
         selectedElement,
         sentSelectionIdRef,
+        excerptDebounceMs: 300,
+        debounceTimerRef: mirrorDebounceTimerRef,
+        pendingItemRef: pendingMirroredItemRef,
       }),
     [
       activeFile,
@@ -1872,6 +1949,9 @@ export function useEditorToolsAndVectors({
     handleDispatchCommentToAgent,
     handleSendReviewThreadToAgent,
     reviewCommentsPanelProps,
+    canChatWithAgent,
+    shownLeftPanel,
+    commentsPanelShown,
     handleCreatePrimitive,
     handlePrimitiveCreated,
     handleOverviewCreatePrimitive,

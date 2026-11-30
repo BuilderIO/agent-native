@@ -2,7 +2,6 @@ import type { FrameBounds } from "@shared/canvas-math";
 import {
   buildCodeLayerProjection,
   buildCodeLayerTree,
-  removeCodeLayerNodeFromHtml,
   type CodeLayerNode,
   type CodeLayerTreeNode,
 } from "@shared/code-layer";
@@ -645,14 +644,24 @@ export function runDeleteSelection({
           content = patch.content;
           continue;
         }
+        const span = node.source;
+        if (
+          !span ||
+          node.tag === "html" ||
+          node.tag === "body" ||
+          span.start < 0 ||
+          span.end <= span.start ||
+          span.end > content.length
+        ) {
+          continue;
+        }
         if (node.parentId) {
           const parentNode = nodesById.get(node.parentId);
           const parentAttrId =
             parentNode?.dataAttributes["data-agent-native-node-id"];
           if (parentAttrId) formerParentAttrIds.add(parentAttrId);
         }
-        const next = removeCodeLayerNodeFromHtml(content, node);
-        if (!next) continue;
+        content = content.slice(0, span.start) + content.slice(span.end);
         const removedSourceIds = new Set([
           node.dataAttributes["data-agent-native-node-id"] ?? node.id,
           ...collectCodeLayerSubtreeDataNodeIds(tree, node.id, nodesById),
@@ -662,7 +671,6 @@ export function runDeleteSelection({
         }
         const selector = preferredCodeLayerSelector(node);
         if (selector) removedSelectors.push(selector);
-        content = next;
       }
       if (content === originalContent) continue;
       if (!useBreakpointScopedDelete) {

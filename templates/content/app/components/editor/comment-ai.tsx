@@ -1,12 +1,14 @@
 import {
   cancelBackgroundAgentSession,
   getBackgroundAgentSessionStatus,
+  localizeKnownChatErrorText,
   requestAgentChatThreadOpen,
   startBackgroundAgentSession,
   type BackgroundAgentSessionStartOptions,
   type BackgroundAgentSessionSnapshot,
   type BackgroundAgentSessionStatus,
 } from "@agent-native/core/client/agent-chat";
+import { normalizeChatError } from "@agent-native/core/client/chat-errors";
 import { callAction, useActionQuery } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import type {
@@ -124,6 +126,14 @@ export interface CommentAiContinuationState {
   options?: BackgroundAgentSessionStartOptions;
   error?: string;
 }
+
+const RETRY_REFUSALS: Record<string, string> = {
+  comment_ai_already_active: "comments.aiRetryRefusedNewer",
+  comment_ai_operation_conflict: "comments.aiRetryRefusedStarted",
+  comment_ai_thread_resolved: "comments.aiRetryRefusedResolved",
+  comment_ai_edit_applied: "comments.aiRetryRefusedEditApplied",
+  AGENT_VIEW_ONLY: "comments.aiRetryRefusedViewOnly",
+};
 
 class CommentAiConversationUnavailableError extends Error {
   readonly cause: unknown;
@@ -690,6 +700,9 @@ export function useCommentAiRequests(
       options: BackgroundAgentSessionStartOptions,
       phase?: "classification" | "execution",
     ) => {
+      const owns = (current: Record<string, CommentAiDispatchRecovery>) =>
+        (current[requestId] as CommentAiDispatchRecovery | undefined)?.options
+          .threadId === options.threadId;
       setDispatchRecoveryRecord((current) => ({
         ...current,
         [requestId]: { options, phase },
@@ -698,7 +711,7 @@ export function useCommentAiRequests(
       try {
         await handle.accepted;
         setDispatchRecoveryRecord((current) => {
-          if (!current[requestId]) return current;
+          if (!owns(current)) return current;
           const next = { ...current };
           delete next[requestId];
           return next;
@@ -714,7 +727,7 @@ export function useCommentAiRequests(
         }
         if (snapshot && shouldReconcileCommentAiSnapshot(snapshot)) {
           setDispatchRecoveryRecord((current) => {
-            if (!current[requestId]) return current;
+            if (!owns(current)) return current;
             const next = { ...current };
             delete next[requestId];
             return next;
@@ -722,21 +735,27 @@ export function useCommentAiRequests(
           await refetchRef.current();
           return;
         }
-        setDispatchRecoveryRecord((current) => ({
-          ...current,
-          [requestId]: {
-            options,
-            phase,
-            error: [
-              error instanceof Error
-                ? error.message
-                : t("comments.aiRequestCouldNotBeConfirmed"),
-              statusError instanceof Error ? statusError.message : undefined,
-            ]
-              .filter(Boolean)
-              .join(" · "),
-          },
-        }));
+        setDispatchRecoveryRecord((current) =>
+          owns(current)
+            ? {
+                ...current,
+                [requestId]: {
+                  options,
+                  ...(phase ? { phase } : {}),
+                  error: [
+                    error instanceof Error
+                      ? error.message
+                      : t("comments.aiRequestCouldNotBeConfirmed"),
+                    statusError instanceof Error
+                      ? statusError.message
+                      : undefined,
+                  ]
+                    .filter(Boolean)
+                    .join(" · "),
+                },
+              }
+            : current,
+        );
       }
     },
     [setDispatchRecoveryRecord],
@@ -774,24 +793,22 @@ export function useCommentAiRequests(
   useEffect(() => {
     for (const request of serverRequests) {
       const receipt = sessionReceipt(request);
-      if (
-        !ACTIVE_STATUSES.has(request.status) ||
-        !receipt ||
-        monitoredRequestsRef.current.has(request.operationId)
-      )
-        continue;
-      monitoredRequestsRef.current.add(request.operationId);
+      if (!ACTIVE_STATUSES.has(request.status) || !receipt) continue;
+      const monitorKey = `${request.operationId}:${receipt.turnId}`;
+      if (monitoredRequestsRef.current.has(monitorKey)) continue;
+      monitoredRequestsRef.current.add(monitorKey);
+      const watching = () =>
+        mountedRef.current &&
+        serverRequestsRef.current.some(
+          (current) =>
+            current.operationId === request.operationId &&
+            ACTIVE_STATUSES.has(current.status) &&
+            sessionReceipt(current)?.turnId === receipt.turnId,
+        );
       void (async () => {
         let retryDelay = ACTIVE_REQUEST_REFETCH_INTERVAL_MS;
         try {
-          while (
-            mountedRef.current &&
-            serverRequestsRef.current.some(
-              (current) =>
-                current.operationId === request.operationId &&
-                ACTIVE_STATUSES.has(current.status),
-            )
-          ) {
+          while (watching()) {
             let snapshot;
             try {
               snapshot = await getBackgroundAgentSessionStatus(receipt);
@@ -802,6 +819,7 @@ export function useCommentAiRequests(
               continue;
             }
             if (shouldReconcileCommentAiSnapshot(snapshot)) {
+              if (!watching()) return;
               await reconcile(
                 request,
                 receipt.threadId,
@@ -817,7 +835,7 @@ export function useCommentAiRequests(
             );
           }
         } finally {
-          monitoredRequestsRef.current.delete(request.operationId);
+          monitoredRequestsRef.current.delete(monitorKey);
         }
       })();
     }
@@ -836,9 +854,18 @@ export function useCommentAiRequests(
       continuationOfRequestId,
       requestId: retryRequestId,
     }) => {
-      const recovery = retryRequestId
-        ? dispatchRecoveryRecord[retryRequestId]
+      const savedRecovery = retryRequestId
+        ? (dispatchRecoveryRecord[retryRequestId] as
+            | CommentAiDispatchRecovery
+            | undefined)
         : undefined;
+      const recovery =
+        savedRecovery?.phase === "classification" &&
+        serverRequestsRef.current.find(
+          (request) => request.operationId === retryRequestId,
+        )?.status !== "classifying"
+          ? undefined
+          : savedRecovery;
       const continuationRecovery = retryRequestId
         ? continuationRecordRef.current[retryRequestId]
         : undefined;
@@ -982,9 +1009,14 @@ export function useCommentAiRequests(
           ? { continuationOfRequestId: request.continuationOfRequestId }
           : {}),
         requestId: request.requestId,
-      }).catch(() => resumedPendingRequestsRef.current.delete(resumeKey));
+      })
+        .then((outcome) => {
+          if (outcome === "busy")
+            resumedPendingRequestsRef.current.delete(resumeKey);
+        })
+        .catch(() => resumedPendingRequestsRef.current.delete(resumeKey));
     }
-  }, [serverRequests, start, t]);
+  }, [serverRequests, start, startingThreadIds, t]);
 
   const monitorContinuation = useCallback(
     async (request: CommentAiRequest, receipt: CommentAiContinuationState) => {
@@ -992,9 +1024,15 @@ export function useCommentAiRequests(
       monitoredContinuationsRef.current.add(receipt.turnId);
       let retryDelay = ACTIVE_REQUEST_REFETCH_INTERVAL_MS;
       try {
+        const replaced = () =>
+          (
+            continuationRecordRef.current[request.operationId] as
+              | CommentAiContinuationState
+              | undefined
+          )?.turnId !== receipt.turnId;
         for (;;) {
           await new Promise((resolve) => setTimeout(resolve, retryDelay));
-          if (!mountedRef.current) return;
+          if (!mountedRef.current || replaced()) return;
           let snapshot;
           try {
             snapshot = await getBackgroundAgentSessionStatus({
@@ -1007,6 +1045,7 @@ export function useCommentAiRequests(
             retryDelay = Math.min(retryDelay * 2, 10_000);
             continue;
           }
+          if (replaced()) return;
           if (snapshot.status !== "unavailable") {
             updateContinuation(request.operationId, {
               ...receipt,
@@ -1094,7 +1133,7 @@ export function useCommentAiRequests(
             (priorConversation
               ? `\n\nProtected conversation context:\n\n${priorConversation}`
               : ""),
-          ...(request.model ? { model: request.model } : {}),
+          ...continuationModel(request),
           usageLabel:
             mode === "resume"
               ? "content:comment-ai-resume"
@@ -1162,10 +1201,18 @@ export function useCommentAiRequests(
 
   const retryConversation = useCallback<CommentAiController["retry"]>(
     async (request) => {
-      const continuation = continuationRecordRef.current[request.operationId];
+      const continuation = continuationRecordRef.current[
+        request.operationId
+      ] as CommentAiContinuationState | undefined;
+      const stored = serverRequestsRef.current.find(
+        (current) => current.operationId === request.operationId,
+      );
       if (
-        (continuation?.status === "unavailable" && continuation.options) ||
-        dispatchRecoveryRecord[request.operationId]
+        continuation?.status === "unavailable" &&
+        continuation.options &&
+        (stored?.status === "replied" ||
+          stored?.status === "suggested" ||
+          stored?.status === "resolved")
       ) {
         await start({
           threadId: request.threadId,
@@ -1186,9 +1233,43 @@ export function useCommentAiRequests(
         });
         return;
       }
-      await resumeConversation(request);
+      const restarted = await callAction<StartCommentAiResult>(
+        "retry-comment-ai-request",
+        { requestId: request.requestId, expectedUpdatedAt: request.updatedAt },
+      );
+      const forget = <T,>(current: Record<string, T>) => {
+        if (!current[request.operationId]) return current;
+        const next = { ...current };
+        delete next[request.operationId];
+        return next;
+      };
+      setDispatchRecoveryRecord(forget);
+      continuationRecordRef.current = forget(continuationRecordRef.current);
+      setContinuationRecord(forget);
+      for (const status of ["classifying", "classified"]) {
+        resumedPendingRequestsRef.current.delete(
+          `${request.operationId}:${status}`,
+        );
+      }
+      resumedPendingRequestsRef.current.add(
+        `${restarted.operationId}:${restarted.status}`,
+      );
+      const { pendingSession } = restarted;
+      void dispatch(
+        restarted.operationId,
+        {
+          message: pendingSession.prompt,
+          ...(pendingSession.context === undefined
+            ? {}
+            : { instructions: pendingSession.context }),
+          ...pendingSession.backgroundSession,
+          usageLabel: "content:comment-ai",
+        },
+        pendingSession.phase,
+      );
+      await refetchRef.current();
     },
-    [dispatchRecoveryRecord, resumeConversation, start, t],
+    [dispatch, setContinuationRecord, setDispatchRecoveryRecord, start, t],
   );
 
   const stop = useCallback<CommentAiController["stop"]>(
@@ -1327,6 +1408,14 @@ function workingLabel(
   });
 }
 
+function continuationModel(request: CommentAiRequest) {
+  const model = request.model ?? request.submittedModel;
+  return {
+    ...(model ? { model } : {}),
+    ...(request.submittedEngine ? { engine: request.submittedEngine } : {}),
+  };
+}
+
 function requestStatusLabel(
   request: CommentAiRequest,
   t: ReturnType<typeof useT>,
@@ -1346,6 +1435,59 @@ function requestStatusLabel(
       ? t("comments.aiChangeUndone")
       : t("comments.aiChangesApplied");
   return t("comments.aiReplied");
+}
+
+const BARE_FAILURE_REASON = /^(?:(?:error|aborted):)?([a-z0-9_.-]+)$/i;
+
+const STOP_REASON_KEYS: ReadonlyMap<string, string> = new Map([
+  ["run_timeout", "comments.aiStoppedTimeLimit"],
+  ["gateway_timeout", "comments.aiStoppedEarly"],
+  ["run_budget_exhausted", "comments.aiStoppedEarly"],
+  ["rate_limited", "comments.aiStoppedRateLimited"],
+  ["loop_limit", "comments.aiStoppedEarly"],
+  ["no_progress", "comments.aiStoppedEarly"],
+  ["max_tokens", "comments.aiStoppedEarly"],
+  ["stream_ended", "comments.aiStoppedEarly"],
+  ["agent_run_stream_ended", "comments.aiStoppedEarly"],
+  ["network_interrupted", "comments.aiStoppedEarly"],
+]);
+
+export function commentAiFailureReason(
+  error: string | null | undefined,
+  t: ReturnType<typeof useT>,
+) {
+  const text = error?.trim();
+  if (!text) return null;
+  const code = BARE_FAILURE_REASON.exec(text)?.[1];
+  if (!code) return text;
+  const stopKey = STOP_REASON_KEYS.get(code.toLowerCase());
+  if (stopKey) return t(stopKey);
+  const { message } = normalizeChatError(text, code);
+  return message === text || BARE_FAILURE_REASON.test(message)
+    ? t("comments.aiFailedNoReason")
+    : localizeKnownChatErrorText(message, t);
+}
+
+export function CommentAiSuggestionReady({
+  request,
+}: {
+  request: CommentAiRequest;
+}) {
+  const t = useT();
+  return (
+    <div
+      className="flex min-h-7 min-w-0 items-center gap-2.5"
+      data-comment-ai-status="suggested"
+    >
+      <AgentAvatar model={request.model} className="size-7" />
+      <span
+        role="status"
+        className="min-w-0 flex-1 text-sm text-muted-foreground"
+      >
+        {t("comments.aiSuggestionReady")}
+      </span>
+    </div>
+  );
 }
 
 export function CommentAiRequestStatus({
@@ -1391,17 +1533,20 @@ export function CommentAiRequestStatus({
     continuation?.status === "unavailable";
   const continuationLabel = continuation
     ? continuation.status === "queued" || continuation.status === "running"
-      ? // A follow-up runs on request.model alone (see dispatchContinuation).
-        workingLabel(request.model, t)
+      ? workingLabel(continuationModel(request).model, t)
       : continuation.status === "aborted"
         ? t("comments.aiCancelled")
         : continuation.status === "completed"
-          ? t("comments.aiReplied")
+          ? request.status === "failed" || request.status === "needs-review"
+            ? requestStatusLabel(request, t)
+            : t("comments.aiReplied")
           : t("comments.aiFailed")
     : null;
   const label = stopping
     ? t("comments.aiStopping")
     : (continuationLabel ?? requestStatusLabel(request, t));
+  const error = continuation?.error ?? request.error;
+  const reason = failed ? commentAiFailureReason(error, t) : null;
   // A finished reply already reads as the agent's own row; only show status
   // while work is in flight, when it needs attention, or for non-reply results.
   if (!active && !failed && request.status === "replied" && !continuation)
@@ -1418,12 +1563,21 @@ export function CommentAiRequestStatus({
           "flex min-w-0 flex-1 items-center gap-1.5 text-sm",
           failed ? "text-destructive" : "text-muted-foreground",
         )}
-        title={continuation?.error ?? request.error ?? undefined}
       >
         {active ? <Spinner aria-hidden className="size-3.5 shrink-0" /> : null}
         {/* Wraps rather than truncates: in a narrow card, "Claude Haiku 5.5
             is working…" would otherwise lose the words that say what it's doing. */}
-        <span className="min-w-0 flex-1 break-words">{label}</span>
+        <span className="min-w-0 flex-1 break-words">
+          {label}
+          {reason ? (
+            <span
+              className="mt-0.5 block text-xs text-muted-foreground"
+              data-comment-ai-reason
+            >
+              {reason}
+            </span>
+          ) : null}
+        </span>
       </div>
       {active ? (
         <Button
@@ -1445,10 +1599,16 @@ export function CommentAiRequestStatus({
               try {
                 await onRetry();
               } catch (error) {
+                const refusal =
+                  RETRY_REFUSALS[
+                    String((error as { errorCode?: unknown } | null)?.errorCode)
+                  ];
                 toast.error(
-                  error instanceof CommentAiConversationUnavailableError
-                    ? error.message
-                    : t("empty.genericError"),
+                  refusal
+                    ? t(refusal)
+                    : error instanceof CommentAiConversationUnavailableError
+                      ? error.message
+                      : t("empty.genericError"),
                 );
               }
             })();

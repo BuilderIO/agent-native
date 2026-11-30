@@ -136,6 +136,20 @@ function buildToolVariantGroup<Tool extends string>({
   };
 }
 
+function containToolbarWheel(toolbar: HTMLDivElement | null) {
+  if (!toolbar) return;
+  const onWheel = (event: WheelEvent) => {
+    if (
+      !event.ctrlKey &&
+      Math.abs(event.deltaX) > Math.abs(event.deltaY) &&
+      toolbar.scrollWidth <= toolbar.clientWidth
+    )
+      event.preventDefault();
+  };
+  toolbar.addEventListener("wheel", onWheel, { passive: false });
+  return () => toolbar.removeEventListener("wheel", onWheel);
+}
+
 export function DesignBottomToolbar({
   mode,
   activeTool,
@@ -155,6 +169,7 @@ export function DesignBottomToolbar({
   canComment,
   onModeChange,
   showModeTabs,
+  zoomControl,
 }: {
   mode: EditorMode;
   activeTool: DesignTool;
@@ -175,14 +190,8 @@ export function DesignBottomToolbar({
   /** Comments need a signed-in commenter; a widget's write ticket does not cover them. */
   canComment: boolean;
   onModeChange: (mode: EditorMode) => void;
-  /**
-   * The Interact / Design switch lives in the editor top bar, and in
-   * Interact's own floating bar where that bar is absent. Shells with neither
-   * (minimal UI, embedded chrome, the visual-edit route, hidden UI) still render
-   * this toolbar, so it carries the switch there. In Interact no tool applies,
-   * so the switch is all it shows.
-   */
   showModeTabs: boolean;
+  zoomControl?: ReactNode;
 }) {
   const t = useT();
   const fileUploadStatus = useFileUploadStatus();
@@ -440,13 +449,14 @@ export function DesignBottomToolbar({
       onClick: () => onModeChange("interact"),
     },
   ];
-  if (groups.length === 0 && !showModeTabs) return null;
+  if (groups.length === 0 && !showModeTabs && !zoomControl) return null;
   return (
     <div
+      ref={containToolbarWheel}
       data-design-bottom-toolbar
       data-design-toolbar-mode={mode === "interact" ? "interact" : "design"}
       /* guard:allow-raw-color — fixed dark editor chrome, intentionally theme-independent */
-      className="fixed bottom-4 left-1/2 z-[70] flex max-w-[calc(100%-1rem)] -translate-x-1/2 items-center gap-0.5 overflow-x-auto rounded-xl overscroll-x-contain bg-[var(--design-editor-dock-bg)] p-2 text-white shadow-[0_4px_8px_rgba(0,0,0,0.18)] md:max-w-[calc(100%-2rem)] md:overflow-visible"
+      className="pointer-events-auto flex max-w-full flex-wrap items-center justify-center gap-0.5 overflow-x-auto overscroll-x-contain rounded-xl bg-[var(--design-editor-dock-bg)] p-2 text-white shadow-[0_4px_8px_rgba(0,0,0,0.18)]"
     >
       <input
         ref={mediaInputRef}
@@ -508,6 +518,15 @@ export function DesignBottomToolbar({
             ))}
           </div>
         </>
+      ) : null}
+
+      {zoomControl ? (
+        <div
+          data-design-toolbar-zoom
+          className="dark ms-1 flex shrink-0 items-center text-foreground"
+        >
+          {zoomControl}
+        </div>
       ) : null}
     </div>
   );
