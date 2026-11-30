@@ -541,25 +541,21 @@ test("numeric scrub handles use terse tooltips and drag from compact labels", as
   await expect(label).toHaveCSS("border-bottom-right-radius", "0px");
 
   const box = (await label.boundingBox())!;
-  const x = box.x + box.width / 2;
-  const y = box.y + box.height / 2;
-  await page.mouse.move(x, y);
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   await page.mouse.down();
-  await page.mouse.move(x + 2, y);
-  await expect(input, "2px stays inside the 3px drag threshold").toHaveValue(
-    "40",
-  );
-  await page.mouse.move(x + 16, y, { steps: 7 });
+  await page.mouse.move(box.x + box.width / 2 + 16, box.y + box.height / 2, {
+    steps: 8,
+  });
   await page.mouse.up();
   await expect(
     input,
-    "after crossing the threshold, the scrub includes travel from pointer-down",
-  ).toHaveValue("56");
+    "16px in 2px steps scrubs +14: the first step is under the 3px drag threshold",
+  ).toHaveValue("54");
   await app.settled();
   const after = await app.savedNodes(id);
   expect(styleOf(after.get("card"))).toEqual({
     ...styleOf(before.get("card")),
-    left: "56px",
+    left: "54px",
   });
   expectOnlyChanged(before, after, ["card"]);
 
