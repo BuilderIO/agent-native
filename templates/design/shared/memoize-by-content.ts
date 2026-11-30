@@ -1,17 +1,29 @@
 const DERIVE_CANDIDATES = 4;
 
 const contentMemos = new Set<
-  (release: boolean) => { entries: number; keyCodeUnits: number }
+  (release: boolean) => {
+    entries: number;
+    keyCodeUnits: number;
+    maxCachedChars: number;
+  }
 >();
 export function probeContentMemos(release: boolean) {
   let entries = 0;
   let keyCodeUnits = 0;
+  const byCeiling: Record<number, { entries: number; keyCodeUnits: number }> =
+    {};
   for (const probe of contentMemos) {
     const memo = probe(release);
     entries += memo.entries;
     keyCodeUnits += memo.keyCodeUnits;
+    const ceiling = (byCeiling[memo.maxCachedChars] ??= {
+      entries: 0,
+      keyCodeUnits: 0,
+    });
+    ceiling.entries += memo.entries;
+    ceiling.keyCodeUnits += memo.keyCodeUnits;
   }
-  return { memos: contentMemos.size, entries, keyCodeUnits };
+  return { memos: contentMemos.size, entries, keyCodeUnits, byCeiling };
 }
 // Each edit makes a new document, so a count limit alone keeps hundreds of
 // stale copies of a large screen alive.
@@ -32,11 +44,16 @@ export function memoizeByContent<T>(
   limit: number,
   compute: (content: string) => T,
   derive?: (previousContent: string, previous: T, content: string) => T | null,
+  maxCachedChars = MAX_CACHED_CONTENT_CHARS,
 ): ContentMemo<T> {
   const cache = new Map<string, T>();
   let cachedChars = 0;
   contentMemos.add((release) => {
-    const stats = { entries: cache.size, keyCodeUnits: cachedChars };
+    const stats = {
+      entries: cache.size,
+      keyCodeUnits: cachedChars,
+      maxCachedChars,
+    };
     if (release) {
       cache.clear();
       cachedChars = 0;
@@ -48,7 +65,7 @@ export function memoizeByContent<T>(
     cachedChars += content.length;
     while (
       cache.size > 1 &&
-      (cache.size > limit || cachedChars > MAX_CACHED_CONTENT_CHARS)
+      (cache.size > limit || cachedChars > maxCachedChars)
     ) {
       const oldest = cache.keys().next().value as string;
       cache.delete(oldest);
