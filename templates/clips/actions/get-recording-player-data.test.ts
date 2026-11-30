@@ -225,6 +225,12 @@ vi.mock("../shared/transcript-status.js", () => ({
 import { normalizeTranscriptSegments } from "../shared/transcript-segments.js";
 import action from "./get-recording-player-data";
 
+it("reads without opening an app view in chat", () => {
+  expect((action as { mcpApp?: unknown }).mcpApp).toEqual({
+    compactCatalog: true,
+  });
+});
+
 describe("get-recording-player-data direct public access", () => {
   beforeEach(() => {
     vi.clearAllMocks();
