@@ -18,6 +18,11 @@ import {
 } from "./model-config.js";
 
 describe("agent model config catalog", () => {
+  it("assigns the current GPT-6 context window to newly supported IDs", () => {
+    expect(getContextWindowForModel("gpt-6-sol")).toBe(1_050_000);
+    expect(getContextWindowForModel("gpt-6-1-terra")).toBe(1_050_000);
+  });
+
   it("uses the current public Builder gateway default", () => {
     expect(BUILDER_MODEL_CONFIG.defaultModel).toBe("gpt-6-luna");
     expect(BUILDER_MODEL_CONFIG.supportedModels).toContain("gpt-6-luna");
@@ -187,6 +192,8 @@ describe("agent model config catalog", () => {
       "gpt-5-4-mini",
       "gpt-5-1-codex-mini",
       "gpt-6-1-sol",
+      "gpt-6-sol",
+      "gpt-6-1-terra",
       "gpt-5-6-terra",
       "gpt-6-luna",
       "gemini-3-1-pro",
@@ -232,12 +239,16 @@ describe("agent model config catalog", () => {
       "gpt-5-4-mini",
       "gpt-5-1-codex-mini",
       "gpt-6-1-sol",
+      "gpt-6-sol",
+      "gpt-6-1-terra",
       "gpt-5-6-terra",
       "gpt-6-luna",
     ]);
     expect(AI_SDK_MODEL_CONFIG.openai.supportedModels).toEqual([
       "gpt-6-luna",
       "gpt-6.1-sol",
+      "gpt-6-sol",
+      "gpt-6.1-terra",
       "gpt-5.6-terra",
       "gpt-5.5",
       "gpt-5.4",
@@ -252,6 +263,8 @@ describe("agent model config catalog", () => {
       "openai/gpt-6-luna",
       "openai/gpt-5.6-terra",
       "openai/gpt-6.1-sol",
+      "openai/gpt-6-sol",
+      "openai/gpt-6.1-terra",
       "openai/gpt-6-astra",
       "openai/gpt-6-astra-pro",
       "openai/gpt-5.5",
