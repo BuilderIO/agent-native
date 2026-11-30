@@ -2954,7 +2954,10 @@ export function ReviewCanvasPins({
       if (surface) resizeObserver.observe(surface);
     };
     let rescanChrome = false;
-    let lastRect: DOMRect | null = null;
+    const innerWorld = canvas.querySelector<HTMLElement>(
+      "[data-multi-screen-canvas-world]",
+    );
+    let lastPlacement: string | null = null;
     const bump = (cameraOnly = false) => {
       if (!cameraOnly) rescanChrome = true;
       if (animationFrame) return;
@@ -2964,19 +2967,9 @@ export function ReviewCanvasPins({
         observeChrome(rescan);
         rescanChrome = false;
         const rect = canvas.getBoundingClientRect();
-        // A pure camera move that left the canvas where it was needs no
-        // re-render.
-        if (
-          cameraOnly &&
-          !rescan &&
-          lastRect &&
-          rect.left === lastRect.left &&
-          rect.top === lastRect.top &&
-          rect.width === lastRect.width &&
-          rect.height === lastRect.height
-        )
-          return;
-        lastRect = rect;
+        const placement = `${rect.left},${rect.top},${rect.width},${rect.height},${innerWorld?.style.transform ?? ""}`;
+        if (cameraOnly && !rescan && placement === lastPlacement) return;
+        lastPlacement = placement;
         setLayoutTick((current) => current + 1);
       });
     };

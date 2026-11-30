@@ -380,6 +380,31 @@ describe("SourceHydration", () => {
       expect(loaded).toEqual(ids.slice(0, SOURCE_HYDRATION_MAX_IN_VIEW));
     });
 
+    it("bring the sources they depend on past the budget too", async () => {
+      const ids = ["a", "a.css", "b"];
+      const { loader } = bigLoader(5, ids);
+      loader.setDemand(new Set(), ids, ["a"], new Map([["a", ["a.css"]]]));
+      for (const id of ids) await loader.request(id, "low");
+      expect(status(loader, ids)).toEqual(["ready", "ready", "unloaded"]);
+    });
+
+    it("count screens, not their dependencies, against the cap", async () => {
+      const screens = Array.from(
+        { length: SOURCE_HYDRATION_MAX_IN_VIEW },
+        (_, i) => `s${i}`,
+      );
+      const ids = [...screens, "shared.css"];
+      const { loader } = bigLoader(5, ids);
+      loader.setDemand(
+        new Set(),
+        ids,
+        screens,
+        new Map(screens.map((id) => [id, ["shared.css"]])),
+      );
+      for (const id of ids) await loader.request(id, "low");
+      expect(ids.every((id) => loader.get(id).status === "ready")).toBe(true);
+    });
+
     it("let a deferred screen load once the in-view set changes", async () => {
       const ids = Array.from(
         { length: SOURCE_HYDRATION_MAX_IN_VIEW + 1 },

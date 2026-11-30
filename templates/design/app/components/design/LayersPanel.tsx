@@ -257,6 +257,34 @@ const SECTION_ELEMENT_ID = "__design_layers_elements__";
 const ROW_WINDOW_OVERSCAN = 12;
 const ROW_WINDOW_BUCKET = 6;
 
+export function mountedLayerRowSegments(
+  rowCount: number,
+  viewport: { firstRow: number; visibleCount: number; rowHeight: number },
+  pinnedIndices: readonly number[],
+): { start: number; end: number }[] {
+  if (viewport.rowHeight <= 0 || viewport.visibleCount <= 0)
+    return rowCount > 0 ? [{ start: 0, end: rowCount }] : [];
+  const segments = [
+    {
+      start: Math.max(0, viewport.firstRow - ROW_WINDOW_OVERSCAN),
+      end: Math.min(
+        rowCount,
+        viewport.firstRow + viewport.visibleCount + ROW_WINDOW_OVERSCAN,
+      ),
+    },
+    ...pinnedIndices.map((index) => ({ start: index, end: index + 1 })),
+  ].sort((a, b) => a.start - b.start);
+  const merged: { start: number; end: number }[] = [];
+  for (const segment of segments) {
+    if (segment.end <= segment.start) continue;
+    const last = merged.length > 0 ? merged[merged.length - 1] : undefined;
+    if (last !== undefined && segment.start <= last.end)
+      last.end = Math.max(last.end, segment.end);
+    else merged.push({ ...segment });
+  }
+  return merged;
+}
+
 let activeDragState: { sourceId: string; draggedIds: string[] } | null = null;
 let activeDropIntent: LayersPanelMoveIntent | null = null;
 
@@ -1342,28 +1370,17 @@ function LayersPanelImpl(
     [commitRename, startRename],
   );
 
-  const mountedRowRange = (() => {
-    if (rowViewport.rowHeight <= 0 || rowViewport.visibleCount <= 0)
-      return { start: 0, end: visibleRows.length };
-    let start = Math.max(0, rowViewport.firstRow - ROW_WINDOW_OVERSCAN);
-    let end = Math.min(
-      visibleRows.length,
-      rowViewport.firstRow + rowViewport.visibleCount + ROW_WINDOW_OVERSCAN,
-    );
-    for (const pinnedId of [renamingId, activeDragState?.sourceId]) {
-      if (!pinnedId) continue;
+  const mountedRowSegments = mountedLayerRowSegments(
+    visibleRows.length,
+    rowViewport,
+    [renamingId, activeDragState?.sourceId].flatMap((pinnedId) => {
+      if (!pinnedId) return [];
       const index = visibleRows.findIndex((row) => row.node.id === pinnedId);
-      if (index < 0) continue;
-      start = Math.min(start, index);
-      end = Math.max(end, index + 1);
-    }
-    return { start, end };
-  })();
-
-  const mountedRows = visibleRows.slice(
-    mountedRowRange.start,
-    mountedRowRange.end,
+      return index < 0 ? [] : [index];
+    }),
   );
+  const mountedRowsEnd =
+    mountedRowSegments[mountedRowSegments.length - 1]?.end ?? 0;
 
   const hasAnyRows = roots.length > 0;
   const screenRows = screens ?? files ?? [];
@@ -1778,74 +1795,81 @@ function LayersPanelImpl(
               role="tree"
               aria-label={labels.title}
             >
-              {mountedRowRange.start > 0 ? (
-                <div
-                  aria-hidden="true"
-                  style={{
-                    height: mountedRowRange.start * rowViewport.rowHeight,
-                  }}
-                />
-              ) : null}
-              {mountedRows.map((row) => {
-                const isSelected = selectedIdSet.has(row.node.id);
-                const isInSelectedSubtree = row.ancestorIds.some((id) =>
-                  selectedIdSet.has(id),
-                );
-                const isHovered =
-                  hoveredLayerId != null && row.node.id === hoveredLayerId;
-                const isActiveScreen =
-                  row.node.id === activeScreenId &&
-                  (row.node.type === "file" ||
-                    row.node.type === "screen" ||
-                    row.node.type === "frame");
-                const isRenaming = renamingId === row.node.id;
-                const activeDropPlacement =
-                  dropIndicator?.targetId === row.node.id
-                    ? dropIndicator.placement
-                    : null;
-                return (
-                  <LayerRow
-                    key={row.rowKey}
-                    row={row}
-                    labels={labels}
-                    isExpanded={expandedIdSet.has(row.node.id)}
-                    isSelected={isSelected}
-                    isInSelectedSubtree={isInSelectedSubtree}
-                    isActiveScreen={isActiveScreen}
-                    isHovered={isHovered}
-                    isRenaming={isRenaming}
-                    renameDraft={isRenaming ? renameDraft : ""}
-                    registerRowElement={registerRowElement}
-                    onRenameDraftChange={setRenameDraft}
-                    onCommitRename={commitRename}
-                    onRenameAdjacent={renameAdjacentRow}
-                    onCancelRename={handleCancelRename}
-                    onStartRename={startRename}
-                    onRename={onRename}
-                    onSelect={selectNode}
-                    onToggleExpanded={handleToggleExpanded}
-                    onToggleLocked={onToggleLocked}
-                    onToggleHidden={onToggleHidden}
-                    onHoverLayer={onHoverLayer}
-                    onLeaveLayer={onLeaveLayer}
-                    onMoveLayer={onMoveLayer}
-                    canMoveLayer={canMoveLayer}
-                    activeDropPlacement={activeDropPlacement}
-                    onDropIndicatorChange={setDropIndicator}
-                    selectedIdsRef={selectedIdsRef}
-                    visibleRowsRef={visibleRowsRef}
-                    rootsRef={rootsRef}
-                    searchQuery={searchQuery}
-                    onOpenContextMenu={onOpenContextMenu}
+              {mountedRowSegments.flatMap((segment, segmentIndex) => [
+                segment.start >
+                (mountedRowSegments[segmentIndex - 1]?.end ?? 0) ? (
+                  <div
+                    key={`gap-${segment.start}`}
+                    aria-hidden="true"
+                    style={{
+                      height:
+                        (segment.start -
+                          (mountedRowSegments[segmentIndex - 1]?.end ?? 0)) *
+                        rowViewport.rowHeight,
+                    }}
                   />
-                );
-              })}
-              {mountedRowRange.end < visibleRows.length ? (
+                ) : null,
+                ...visibleRows.slice(segment.start, segment.end).map((row) => {
+                  const isSelected = selectedIdSet.has(row.node.id);
+                  const isInSelectedSubtree = row.ancestorIds.some((id) =>
+                    selectedIdSet.has(id),
+                  );
+                  const isHovered =
+                    hoveredLayerId != null && row.node.id === hoveredLayerId;
+                  const isActiveScreen =
+                    row.node.id === activeScreenId &&
+                    (row.node.type === "file" ||
+                      row.node.type === "screen" ||
+                      row.node.type === "frame");
+                  const isRenaming = renamingId === row.node.id;
+                  const activeDropPlacement =
+                    dropIndicator?.targetId === row.node.id
+                      ? dropIndicator.placement
+                      : null;
+                  return (
+                    <LayerRow
+                      key={row.rowKey}
+                      row={row}
+                      labels={labels}
+                      isExpanded={expandedIdSet.has(row.node.id)}
+                      isSelected={isSelected}
+                      isInSelectedSubtree={isInSelectedSubtree}
+                      isActiveScreen={isActiveScreen}
+                      isHovered={isHovered}
+                      isRenaming={isRenaming}
+                      renameDraft={isRenaming ? renameDraft : ""}
+                      registerRowElement={registerRowElement}
+                      onRenameDraftChange={setRenameDraft}
+                      onCommitRename={commitRename}
+                      onRenameAdjacent={renameAdjacentRow}
+                      onCancelRename={handleCancelRename}
+                      onStartRename={startRename}
+                      onRename={onRename}
+                      onSelect={selectNode}
+                      onToggleExpanded={handleToggleExpanded}
+                      onToggleLocked={onToggleLocked}
+                      onToggleHidden={onToggleHidden}
+                      onHoverLayer={onHoverLayer}
+                      onLeaveLayer={onLeaveLayer}
+                      onMoveLayer={onMoveLayer}
+                      canMoveLayer={canMoveLayer}
+                      activeDropPlacement={activeDropPlacement}
+                      onDropIndicatorChange={setDropIndicator}
+                      selectedIdsRef={selectedIdsRef}
+                      visibleRowsRef={visibleRowsRef}
+                      rootsRef={rootsRef}
+                      searchQuery={searchQuery}
+                      onOpenContextMenu={onOpenContextMenu}
+                    />
+                  );
+                }),
+              ])}
+              {mountedRowsEnd < visibleRows.length ? (
                 <div
                   aria-hidden="true"
                   style={{
                     height:
-                      (visibleRows.length - mountedRowRange.end) *
+                      (visibleRows.length - mountedRowsEnd) *
                       rowViewport.rowHeight,
                   }}
                 />
@@ -1883,7 +1907,7 @@ interface LayerRowProps {
   onRenameAdjacent: (id: string, step: 1 | -1) => void;
   onCancelRename: (id: string) => void;
   onStartRename: (node: LayersPanelNode) => void;
-  onRename?: (id: string, name: string) => void;
+  onRename?: ((id: string, name: string) => void) | undefined;
   onSelect: (
     id: string,
     options: {
@@ -1898,12 +1922,12 @@ interface LayerRowProps {
     expanded: boolean,
     node?: LayersPanelNode,
   ) => void;
-  onToggleLocked?: (id: string, locked: boolean) => void;
-  onToggleHidden?: (id: string, hidden: boolean) => void;
-  onHoverLayer?: (id: string) => void;
-  onLeaveLayer?: (id: string) => void;
-  onMoveLayer?: (intent: LayersPanelMoveIntent) => void;
-  canMoveLayer?: (intent: LayersPanelMoveIntent) => boolean;
+  onToggleLocked?: ((id: string, locked: boolean) => void) | undefined;
+  onToggleHidden?: ((id: string, hidden: boolean) => void) | undefined;
+  onHoverLayer?: ((id: string) => void) | undefined;
+  onLeaveLayer?: ((id: string) => void) | undefined;
+  onMoveLayer?: ((intent: LayersPanelMoveIntent) => void) | undefined;
+  canMoveLayer?: ((intent: LayersPanelMoveIntent) => boolean) | undefined;
   activeDropPlacement: LayersPanelMoveIntent["placement"] | null;
   onDropIndicatorChange: (intent: LayersPanelMoveIntent | null) => void;
   selectedIdsRef: RefObject<readonly string[]>;

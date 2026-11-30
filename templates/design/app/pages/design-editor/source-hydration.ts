@@ -2,9 +2,10 @@ export const SOURCE_HYDRATION_MAX_BYTES = 16 * 1024 * 1024;
 export const EAGER_SOURCE_MAX_BYTES = 1 * 1024 * 1024;
 export const EAGER_SOURCE_MAX_FILE_BYTES = 200 * 1024;
 /**
- * Wanted sources in view load whatever the byte budget says, up to this many:
- * a handful of multi-megabyte screens can fill the budget, and a screen the
- * user is looking at must not stay a gray placeholder because of it.
+ * Wanted screens in view load whatever the byte budget says, up to this many,
+ * along with the sources they depend on: a handful of multi-megabyte screens
+ * can fill the budget, and a screen the user is looking at must not stay a
+ * gray placeholder because of it.
  */
 export const SOURCE_HYDRATION_MAX_IN_VIEW = 16;
 const EAGER_SOURCE_MAX_FILES = 64;
@@ -61,15 +62,26 @@ interface QueuedRead {
   cancel: () => void;
 }
 
-/** The in-view sources the budget does not govern: nearest first, capped. */
+/**
+ * The in-view sources the budget does not govern: the nearest screens, capped,
+ * and whatever each one depends on. A screen whose stylesheet the budget turns
+ * away is still deferred, so its dependencies count with it, not against the
+ * cap.
+ */
 export function admitInView(
   inView: readonly string[],
   wantedRank: ReadonlyMap<string, number>,
+  dependenciesOf: ReadonlyMap<string, readonly string[]> = new Map(),
 ): ReadonlySet<string> {
   const admitted = new Set<string>();
+  let screens = 0;
   for (const id of inView) {
-    if (admitted.size >= SOURCE_HYDRATION_MAX_IN_VIEW) break;
-    if (wantedRank.has(id)) admitted.add(id);
+    if (screens >= SOURCE_HYDRATION_MAX_IN_VIEW) break;
+    if (!wantedRank.has(id)) continue;
+    screens += 1;
+    admitted.add(id);
+    for (const dependency of dependenciesOf.get(id) ?? [])
+      if (wantedRank.has(dependency)) admitted.add(dependency);
   }
   return admitted;
 }
@@ -94,6 +106,8 @@ export class SourceHydration {
   private readonly lowQueue = new Map<string, QueuedRead>();
   private wantedRank = new Map<string, number>();
   private inViewIds: readonly string[] = [];
+  private inViewDependencies: ReadonlyMap<string, readonly string[]> =
+    new Map();
   private inView: ReadonlySet<string> = new Set();
   private budgeted = 0;
   private active = 0;
@@ -186,7 +200,12 @@ export class SourceHydration {
   }
 
   setPinned(ids: ReadonlySet<string>): void {
-    this.setDemand(ids, [...this.wantedRank.keys()], this.inViewIds);
+    this.setDemand(
+      ids,
+      [...this.wantedRank.keys()],
+      this.inViewIds,
+      this.inViewDependencies,
+    );
   }
 
   lease(id: string): () => void {
@@ -220,7 +239,7 @@ export class SourceHydration {
    * They load after every held request and are evicted farthest first.
    */
   setWanted(ids: readonly string[]): void {
-    this.setDemand(this.pinned, ids, this.inViewIds);
+    this.setDemand(this.pinned, ids, this.inViewIds, this.inViewDependencies);
   }
 
   /**
@@ -232,6 +251,7 @@ export class SourceHydration {
     pinned: ReadonlySet<string>,
     wanted: readonly string[],
     inView: readonly string[],
+    inViewDependencies: ReadonlyMap<string, readonly string[]> = new Map(),
   ): void {
     this.pinned = new Set(pinned);
     let changed = false;
@@ -247,7 +267,8 @@ export class SourceHydration {
       }
     }
     this.inViewIds = inView;
-    this.inView = admitInView(inView, this.wantedRank);
+    this.inViewDependencies = inViewDependencies;
+    this.inView = admitInView(inView, this.wantedRank, inViewDependencies);
     this.budgeted = 0;
     for (const [id, size] of this.lru)
       if (!this.inView.has(id)) this.budgeted += size;

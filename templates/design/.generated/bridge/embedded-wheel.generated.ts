@@ -518,47 +518,9 @@ export const embeddedWheelBridgeScript: string = `"use strict";
         postToParent({ type: "design-hotkey-up", key: e.key, code: e.code });
       }
     }
-    var animationsPaused = false;
-    var pausedAnimations = [];
-    function setAnimationsPaused(paused) {
-      if (paused === animationsPaused) return;
-      animationsPaused = paused;
-      var style = document.querySelector(
-        "style[data-agent-native-animations-paused]"
-      );
-      if (paused) {
-        if (!style) {
-          style = document.createElement("style");
-          style.setAttribute("data-agent-native-animations-paused", "");
-          style.textContent = "*,*::before,*::after{animation-play-state:paused!important}";
-          (document.head || document.documentElement).appendChild(style);
-        }
-        pausedAnimations = document.getAnimations().filter(function(animation) {
-          return animation.playState === "running";
-        });
-        pausedAnimations.forEach(function(animation) {
-          animation.pause();
-        });
-      } else {
-        if (style && style.parentNode) style.parentNode.removeChild(style);
-        pausedAnimations.forEach(function(animation) {
-          if (animation.playState === "paused") animation.play();
-        });
-        pausedAnimations = [];
-      }
-      var svgs = document.querySelectorAll("svg");
-      for (var i = 0; i < svgs.length; i++) {
-        if (paused) svgs[i].pauseAnimations();
-        else svgs[i].unpauseAnimations();
-      }
-    }
     function onHostMessage(e) {
       if (e.source !== window.parent) return;
       if (!e.data) return;
-      if (e.data.type === "set-animations-paused") {
-        setAnimationsPaused(e.data.paused === true);
-        return;
-      }
       if (e.data.type === "embedded-canvas-pan-cancel") {
         cancelActivePan();
         return;

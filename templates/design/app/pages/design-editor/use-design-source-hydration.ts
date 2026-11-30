@@ -191,7 +191,7 @@ export function useDesignSourceHydration(
     const upcoming = {
       pinned: demandPinned,
       wantedRank,
-      inView: admitInView(inViewIds, wantedRank),
+      inView: admitInView(inViewIds, wantedRank, scheduled.idsByRoot),
       files: new Map(files.map((file) => [file.id, file])),
     };
     // A preview the budget cannot reach, or one whose dependencies it cannot,
@@ -224,8 +224,13 @@ export function useDesignSourceHydration(
     [dependencies, previews],
   );
   useEffect(() => {
-    loader?.setDemand(demandPinned, previews.ids, inViewIds);
-  }, [demandPinned, inViewIds, loader, previews.ids]);
+    loader?.setDemand(
+      demandPinned,
+      previews.ids,
+      inViewIds,
+      previews.idsByRoot,
+    );
+  }, [demandPinned, inViewIds, loader, previews.ids, previews.idsByRoot]);
   useEffect(() => {
     if (!loader) return;
     const requestable = (id: string) => {

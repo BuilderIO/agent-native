@@ -782,6 +782,7 @@ vi.mock("@agent-native/core/client/agent-chat", async (importOriginal) => {
     }),
     publishAgentChatContextItems: vi.fn((items: unknown[]) => {
       chatMocks.contextItems = items;
+      return { items, updatedAt: 0 };
     }),
     setAgentChatContextItemAndPersist: async (item: unknown) => {
       const staged = await actual.setAgentChatContextItemAndPersist(

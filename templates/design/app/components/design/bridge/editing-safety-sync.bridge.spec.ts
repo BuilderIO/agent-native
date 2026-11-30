@@ -1,6 +1,7 @@
 import { chromium, type Page } from "@playwright/test";
 import { describe, expect, it } from "vitest";
 
+import { animationPauseBridgeScript } from "../../../../.generated/bridge/animation-pause.generated";
 import { embeddedWheelBridgeScript } from "../../../../.generated/bridge/embedded-wheel.generated";
 
 const bridge = embeddedWheelBridgeScript
@@ -40,6 +41,8 @@ async function withPage(run: (page: Page) => Promise<void>) {
         return original.call(this);
       };
     });
+    // An Edit document carries both bridges, as DesignCanvas injects them.
+    await page.addScriptTag({ content: animationPauseBridgeScript });
     await page.addScriptTag({ content: bridge });
     await run(page);
   } finally {

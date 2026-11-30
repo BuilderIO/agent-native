@@ -4,7 +4,11 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { LayersPanel, type LayersPanelNode } from "./LayersPanel";
+import {
+  LayersPanel,
+  mountedLayerRowSegments,
+  type LayersPanelNode,
+} from "./LayersPanel";
 
 (
   globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }
@@ -81,5 +85,32 @@ describe("Layers panel selection with windowed rows", () => {
     const [[selectedIds]] = onSelectionChange.mock.calls as [[string[]]];
     expect([...selectedIds].sort()).toEqual(["row-0", "row-38", "row-39"]);
     await act(async () => root.unmount());
+  });
+});
+
+describe("mountedLayerRowSegments", () => {
+  const viewport = { firstRow: 900, visibleCount: 10, rowHeight: 20 };
+
+  it("mounts a far pinned row on its own instead of every row up to it", () => {
+    expect(mountedLayerRowSegments(1000, viewport, [3])).toEqual([
+      { start: 3, end: 4 },
+      { start: 888, end: 922 },
+    ]);
+  });
+
+  it("merges a pinned row that touches the viewport range", () => {
+    expect(mountedLayerRowSegments(1000, viewport, [922, 887])).toEqual([
+      { start: 887, end: 923 },
+    ]);
+  });
+
+  it("mounts every row before the viewport is measured", () => {
+    expect(
+      mountedLayerRowSegments(
+        5,
+        { firstRow: 0, visibleCount: 0, rowHeight: 0 },
+        [],
+      ),
+    ).toEqual([{ start: 0, end: 5 }]);
   });
 });

@@ -1259,6 +1259,51 @@ describe("ReviewCanvasPins persisted thread popover", () => {
     }
   });
 
+  it("repositions an overview pin when the world pans inside a fixed canvas", async () => {
+    const world = document.createElement("div");
+    world.setAttribute("data-multi-screen-canvas-world", "");
+    world.style.transform = "translate(0px, 0px) scale(1)";
+    canvas.appendChild(world);
+    reviewComments = [
+      {
+        ...comment,
+        targetId: null,
+        anchor: {
+          point: { xPct: 25, yPct: 50 },
+          canvasPoint: { x: 100, y: 100 },
+        },
+      },
+    ];
+    await act(async () => {
+      root.render(
+        <ReviewCanvasPins
+          active={false}
+          onClose={vi.fn()}
+          canvasSelector=".review-test-canvas"
+          resourceType="design"
+          resourceId="design-1"
+          targetId={null}
+          canPost
+          canResolve
+        />,
+      );
+    });
+    const pinOwner =
+      document.querySelector<HTMLElement>("[data-review-pin]")?.parentElement;
+    const left = () => Number.parseFloat(pinOwner?.style.left ?? "");
+    const before = left();
+    expect(Number.isFinite(before)).toBe(true);
+
+    for (const x of [100, 300]) {
+      await act(async () => {
+        world.style.transform = `translate(${x}px, 0px) scale(1)`;
+        // fixed-sleep-ok: the subject is a frame-timed bump racing the settle timer
+        await new Promise((resolve) => window.setTimeout(resolve, 40));
+      });
+      expect(left()).toBe(before + x);
+    }
+  });
+
   it("supports a board-scoped region comment from a drag gesture", async () => {
     await act(async () => {
       root.render(

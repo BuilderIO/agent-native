@@ -2316,6 +2316,9 @@ const AgentKitAssistantChatBody = forwardRef<
   const [setupBouncePulse, setSetupBouncePulse] = useState(0);
   const previousPrefillRevisionRef = useRef(prefillRevision);
   const [contextItems, setContextItems] = useState<AgentChatContextItem[]>([]);
+  const selfStagedContextItemsRef = useRef<
+    readonly AgentChatContextItem[] | null
+  >(null);
   // Items the composer provider owns; the composer surface keeps this current so
   // the staging check counts what a submit would also send.
   const providerContextItems = useRef<readonly AgentChatContextItem[]>([]);
@@ -3087,12 +3090,10 @@ const AgentKitAssistantChatBody = forwardRef<
     const apply = () => {
       if (!props.isActiveComposer && props.isActiveComposer !== undefined)
         return;
+      const { items } = getAgentChatContextState();
+      if (items === selfStagedContextItemsRef.current) return;
       setContextItems(
-        filterAgentChatContextItems(
-          getAgentChatContextState().items,
-          props.contextNamespace,
-          threadId,
-        ),
+        filterAgentChatContextItems(items, props.contextNamespace, threadId),
       );
     };
     apply();
@@ -4836,10 +4837,15 @@ const AgentKitAssistantChatBody = forwardRef<
       const next = current
         .filter((candidate) => candidate.key !== item.key)
         .concat(item);
-      publishAgentChatContextItems(next);
+      const { items: published } = publishAgentChatContextItems(next);
+      selfStagedContextItemsRef.current = published;
       const stage = () =>
         setContextItems(
-          filterAgentChatContextItems(next, props.contextNamespace, threadId),
+          filterAgentChatContextItems(
+            published,
+            props.contextNamespace,
+            threadId,
+          ),
         );
       if (focus) stage();
       else React.startTransition(stage);
@@ -4866,10 +4872,15 @@ const AgentKitAssistantChatBody = forwardRef<
       const next = getAgentChatContextState().items.filter(
         (item) => item.key !== targetKey,
       );
-      publishAgentChatContextItems(next);
+      const { items: published } = publishAgentChatContextItems(next);
+      selfStagedContextItemsRef.current = published;
       React.startTransition(() =>
         setContextItems(
-          filterAgentChatContextItems(next, props.contextNamespace, threadId),
+          filterAgentChatContextItems(
+            published,
+            props.contextNamespace,
+            threadId,
+          ),
         ),
       );
     },

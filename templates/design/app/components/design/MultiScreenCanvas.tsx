@@ -139,6 +139,7 @@ import {
   canvasVectorPaint,
 } from "./canvas-primitive-style";
 import { CanvasRulers, type CanvasRulersHandle } from "./CanvasRulers";
+import { ANIMATION_PAUSE_BRIDGE_SCRIPT } from "./design-canvas/animation-pause";
 import {
   CONTENT_SIZE_REPORT_MESSAGE_TYPE,
   contentSizeReportBridge,
@@ -6360,10 +6361,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       e.stopPropagation();
       drillInRequestRef.current += 1;
       const cachedSurfaceRect = surfaceRef.current?.getBoundingClientRect();
-      const getCanvasPointFromCachedRect = (
-        clientX: number,
-        clientY: number,
-      ) =>
+      const getCanvasPointFromCachedRect = (clientX: number, clientY: number) =>
         cachedSurfaceRect
           ? screenToCanvasPoint(
               { x: clientX, y: clientY },
@@ -8811,10 +8809,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       // write-then-read thrash), scoped to primitive/layer drags specifically
       // (the only path that reaches that branch).
       const cachedSurfaceRect = surfaceRef.current?.getBoundingClientRect();
-      const getCanvasPointFromCachedRect = (
-        clientX: number,
-        clientY: number,
-      ) =>
+      const getCanvasPointFromCachedRect = (clientX: number, clientY: number) =>
         cachedSurfaceRect
           ? screenToCanvasPoint(
               { x: clientX, y: clientY },
@@ -15172,7 +15167,7 @@ const Screen = memo(function Screen({
   const fitBodyToFrame = metadata.heightMode !== "hug";
   const srcdocWithHitTest = useMemo(() => {
     if (!staticSrcdocNeeded) return "";
-    // One injection for all three bridges: each separate one rescans the whole
+    // One injection for every bridge: each separate one rescans the whole
     // screen for its closing body tag.
     return injectSessionReplayIframeBootstrap(
       injectDocumentMarkup(
@@ -15181,6 +15176,7 @@ const Screen = memo(function Screen({
           fitBodyToFrame,
         }),
         STATIC_PREVIEW_TWEAK_BRIDGE +
+          ANIMATION_PAUSE_BRIDGE_SCRIPT +
           hitTestResponderMarkup(screen.content) +
           contentSizeReportBridge(metadata.heightMode),
       ),

@@ -761,54 +761,9 @@ declare var __INTERACTION_MODE__: boolean;
     }
   }
 
-  var animationsPaused = false;
-  var pausedAnimations: Animation[] = [];
-  function setAnimationsPaused(paused: boolean): void {
-    if (paused === animationsPaused) return;
-    animationsPaused = paused;
-    var style = document.querySelector(
-      "style[data-agent-native-animations-paused]",
-    );
-    if (paused) {
-      if (!style) {
-        style = document.createElement("style");
-        style.setAttribute("data-agent-native-animations-paused", "");
-        style.textContent =
-          "*,*::before,*::after{animation-play-state:paused!important}";
-        (document.head || document.documentElement).appendChild(style);
-      }
-      // The style covers CSS animations; script-driven ones need an explicit
-      // pause. getAnimations() flushes style, so with the style already in
-      // place CSS animations read as paused and stay out of this list. Keep
-      // that order: a CSS animation paused by script ignores the page's own
-      // animation-play-state rules (a :hover pause) from then on.
-      pausedAnimations = document.getAnimations().filter(function (animation) {
-        return animation.playState === "running";
-      });
-      pausedAnimations.forEach(function (animation) {
-        animation.pause();
-      });
-    } else {
-      if (style && style.parentNode) style.parentNode.removeChild(style);
-      pausedAnimations.forEach(function (animation) {
-        if (animation.playState === "paused") animation.play();
-      });
-      pausedAnimations = [];
-    }
-    var svgs = document.querySelectorAll("svg");
-    for (var i = 0; i < svgs.length; i++) {
-      if (paused) svgs[i].pauseAnimations();
-      else svgs[i].unpauseAnimations();
-    }
-  }
-
   function onHostMessage(e: MessageEvent): void {
     if (e.source !== window.parent) return;
     if (!e.data) return;
-    if (e.data.type === "set-animations-paused") {
-      setAnimationsPaused(e.data.paused === true);
-      return;
-    }
     if (e.data.type === "embedded-canvas-pan-cancel") {
       cancelActivePan();
       return;
