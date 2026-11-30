@@ -481,7 +481,7 @@ export function MessagingSetupPanel() {
           const enabled = !!status?.enabled;
           const botTokenRevoked = status?.details?.botTokenHealth === "revoked";
           const sharedBotTokenRejected =
-            botTokenRevoked && status?.details?.botTokenShared === true;
+            botTokenRevoked && status.details.botTokenShared === true;
           const legacyBotTokenRejected =
             botTokenRevoked && !sharedBotTokenRejected;
           const botTokenRejected =
