@@ -1937,6 +1937,7 @@ function parseHtmlElements(html: string): ParsedElement[] {
 
 function parseHtmlElementsUncached(html: string): ParsedElement[] {
   const elements: ParsedElement[] = [];
+  const elementsByIndex: ReadonlyArray<ParsedElement | undefined> = elements;
   const stack: number[] = [];
   const sameTypeCounts = new Map<string, number>();
   const tagRe =
@@ -2030,7 +2031,7 @@ function parseHtmlElementsUncached(html: string): ParsedElement[] {
     };
     elements.push(element);
     if (parentIndex !== undefined) {
-      const parent = elements.at(parentIndex);
+      const parent = elementsByIndex[parentIndex];
       if (parent) {
         if (parent.childIndexes === EMPTY_LAYER_VALUES)
           parent.childIndexes = [];
