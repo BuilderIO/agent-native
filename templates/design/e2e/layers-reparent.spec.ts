@@ -330,4 +330,42 @@ test.describe("layers menu structure operations", () => {
     await clickCanvas(app, BETA);
     await expect.poll(() => app.selectedLayers()).toEqual(["Beta Button"]);
   });
+
+  test("the Layers menu only offers Show and Unlock for layers with their own state", async ({
+    app,
+  }) => {
+    const page = app.page;
+    const id = await openSeeded(app);
+    const before = await app.savedHtml(id);
+
+    await clickLayerAction(page, "Row", "Lock layer");
+    await clickLayerAction(page, "Row", "Hide layer");
+    await app.settled();
+    const lockedAndHidden = await app.savedNodes(id);
+    expect(lockedAndHidden.get("row")?.attrs).toMatchObject({
+      "data-agent-native-hidden": "true",
+      "data-agent-native-locked": "true",
+    });
+    await expect(app.node("beta")).toBeHidden();
+
+    const show = page.getByRole("menuitem", { name: /^Show/ });
+    const unlock = page.getByRole("menuitem", { name: /^Unlock/ });
+    await layerRowButton(page, "Beta Button").click();
+    await expect.poll(() => app.selectedLayers()).toEqual(["Beta Button"]);
+    await layerRowButton(page, "Beta Button").click({ button: "right" });
+    await expect(show).toBeDisabled();
+    await expect(unlock).toBeDisabled();
+    await page.keyboard.press("Escape");
+
+    await layerRowButton(page, "Row").click();
+    await expect.poll(() => app.selectedLayers()).toEqual(["Row"]);
+    await layerRowButton(page, "Row").click({ button: "right" });
+    await expect(unlock).toBeEnabled();
+    await show.click();
+    await expect(app.node("beta")).toBeVisible();
+    await layerRowButton(page, "Row").click({ button: "right" });
+    await unlock.click();
+    await app.settled();
+    expect(await app.savedHtml(id)).toBe(before);
+  });
 });
