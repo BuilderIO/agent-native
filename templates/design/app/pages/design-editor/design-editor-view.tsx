@@ -477,13 +477,11 @@ export function renderDesignEditorView({
       value: "html",
       title: "Standalone HTML" /* i18n-ignore share export format */,
       extension: ".html",
-      description:
-        // i18n-ignore share export description
-        "One self-contained file that works offline.",
+      description: t("designEditor.standaloneHtmlDescription"),
       Icon: IconCode,
       disabled:
         !activeFile || exportsUnavailable || exportHtmlMutation.isPending,
-      onDownload: handleDownloadHtml,
+      onDownload: () => void handleDownloadHtml(),
     },
     {
       value: "png",
@@ -517,7 +515,7 @@ export function renderDesignEditorView({
       Icon: IconArchive,
       disabled:
         !activeFile || exportsUnavailable || exportZipMutation.isPending,
-      onDownload: handleDownloadZip,
+      onDownload: () => void handleDownloadZip(),
     },
   ];
   const selectedShareExportOption =
@@ -536,6 +534,7 @@ export function renderDesignEditorView({
             <button
               key={option.value}
               type="button"
+              aria-pressed={selected}
               onClick={() => setShareExportFormat(option.value)}
               className={cn(
                 "relative flex items-start gap-2.5 rounded-md border border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] p-2.5 text-left transition-colors hover:bg-[var(--design-editor-panel-raised-bg)]",
@@ -573,15 +572,7 @@ export function renderDesignEditorView({
           );
         })}
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--design-editor-panel-divider-color)] pt-3">
-        <div className="min-w-0">
-          <div className="text-[12px] font-medium text-foreground">
-            {selectedShareExportOption.title}
-          </div>
-          <div className="!text-[11px] text-muted-foreground">
-            {selectedShareExportOption.description}
-          </div>
-        </div>
+      <div className="flex justify-end border-t border-[var(--design-editor-panel-divider-color)] pt-3">
         <Button
           type="button"
           onClick={selectedShareExportOption.onDownload}
@@ -713,6 +704,9 @@ export function renderDesignEditorView({
           designAccessStatusError ||
           !designAccessStatus ||
           designAccessStatus.hasAccess
+        }
+        readFailed={
+          !designAccessStatusError && Boolean(designAccessStatus?.hasAccess)
         }
         accessRequestPending={requestDesignAccessMutation.isPending}
         accessRequestSent={designAccessRequestSent}
@@ -1008,6 +1002,7 @@ export function renderDesignEditorView({
           resourceTitle={design.title}
           actionEvent={actionEvent}
           hideTriggerIcon
+          autoFocusInvite
           defaultOpen={shouldOpenShare}
           shareUrl={editorShareUrl}
           shareUrlLabel={t(
@@ -1420,6 +1415,7 @@ export function renderDesignEditorView({
               variant="ghost"
               size="icon-sm"
               className="cursor-pointer"
+              aria-label={t("designEditor.close")}
               onClick={() => {
                 getDesignHostChannel().send({ type: "design:close" });
               }}

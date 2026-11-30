@@ -889,6 +889,8 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription:
+      "एक HTML फ़ाइल; बाहरी संसाधनों के लिए कनेक्शन की आवश्यकता हो सकती है।",
     livePreview: {
       share: "लाइव प्रीव्यू साझा करें",
       instructions:
@@ -1280,6 +1282,7 @@ export default {
     signInToRequestAccessTitle: "ऐक्सेस माँगने के लिए साइन इन करें",
     signInToRequestAccessDescription:
       "मालिक से ऐक्सेस माँगने के लिए साइन इन करें या खाता बनाएँ।",
+    designLoadFailed: "यह डिज़ाइन लोड नहीं हो सका।",
     accessCheckFailed: "इस डिज़ाइन का ऐक्सेस जाँचा नहीं जा सका।",
     retryAccessCheck: "फिर कोशिश करें",
     saveAsTemplate: "टेम्पलेट के रूप में सहेजें…",
@@ -1520,6 +1523,8 @@ export default {
     returnToCurrentScreen: "मौजूदा पेज पर लौटें",
     openScreenOverview: "पेज ओवरव्यू खोलें",
     currentScreen: "मौजूदा पेज",
+    viewSettingOverviewOnly: "पेज ओवरव्यू में उपलब्ध",
+    viewSettingPageOnly: "पेज खुला होने पर उपलब्ध",
     screenOverview: "पेज ओवरव्यू",
     devicePreview: "डिवाइस पूर्वावलोकन",
     devices: {
@@ -1905,6 +1910,10 @@ export default {
     toggleCommentsHide: "टिप्पणियाँ छिपाएँ",
     sendTo: "इसे भेजें",
     sendToAgents: "एजेंट",
+    pasteUnavailable: "पेस्ट करने के लिए कोई लेयर या इमेज कॉपी करें",
+    pasteToReplaceUnavailable: "चयन को बदलने के लिए केवल एक लेयर या इमेज कॉपी करें",
+    pastePropsUnavailable: "पेस्ट करने के लिए किसी लेयर की प्रॉपर्टी कॉपी करें",
+    removeAutoLayoutUnavailable: "चयन ऑटो लेआउट का उपयोग नहीं करता",
     copyAgentPrompt: "एजेंट प्रॉम्प्ट कॉपी करें",
   },
   layersPanel: {

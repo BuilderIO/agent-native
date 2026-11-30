@@ -891,6 +891,8 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription:
+      "HTML 파일 하나입니다. 외부 리소스에는 연결이 필요할 수 있습니다.",
     livePreview: {
       share: "실시간 미리보기 공유",
       instructions:
@@ -1287,6 +1289,7 @@ export default {
     signInToRequestAccessTitle: "로그인하여 액세스 요청",
     signInToRequestAccessDescription:
       "로그인하거나 계정을 만들어 소유자에게 액세스를 요청하세요.",
+    designLoadFailed: "이 디자인을 불러올 수 없습니다.",
     accessCheckFailed: "이 디자인에 대한 액세스를 확인할 수 없습니다.",
     retryAccessCheck: "다시 시도",
     saveAsTemplate: "템플릿으로 저장…",
@@ -1528,6 +1531,8 @@ export default {
     returnToCurrentScreen: "현재 페이지로 돌아가기",
     openScreenOverview: "페이지 개요 열기",
     currentScreen: "현재 페이지",
+    viewSettingOverviewOnly: "페이지 개요에서 사용할 수 있습니다",
+    viewSettingPageOnly: "페이지가 열려 있을 때 사용할 수 있습니다",
     screenOverview: "페이지 개요",
     devicePreview: "기기 미리보기",
     devices: {
@@ -1921,6 +1926,12 @@ export default {
     toggleCommentsHide: "댓글 숨기기",
     sendTo: "보내기",
     sendToAgents: "에이전트",
+    pasteUnavailable: "붙여넣으려면 레이어나 이미지를 복사하세요",
+    pasteToReplaceUnavailable:
+      "선택 항목을 바꾸려면 레이어나 이미지를 하나만 복사하세요",
+    pastePropsUnavailable: "붙여넣으려면 레이어의 속성을 복사하세요",
+    removeAutoLayoutUnavailable:
+      "선택 항목은 자동 레이아웃을 사용하지 않습니다",
     copyAgentPrompt: "에이전트 프롬프트 복사",
   },
   layersPanel: {

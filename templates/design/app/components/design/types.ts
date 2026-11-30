@@ -277,6 +277,7 @@ export interface TextEditingState {
   selector?: string;
   sourceId?: string;
   hasRange?: boolean;
+  dirty?: boolean;
   computedStyles?: Record<string, string>;
   inlineStyles?: Record<string, string>;
   rect?: { width: number; height: number };

@@ -1050,6 +1050,7 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription: "一個 HTML 檔案；外部資源可能需要網路連線。",
     livePreview: {
       share: "分享即時預覽",
       instructions:
@@ -1148,6 +1149,7 @@ export default {
       "已記錄你的請求。存取權限核准後即可開啟此設計。",
     signInToRequestAccessTitle: "登入以請求存取權限",
     signInToRequestAccessDescription: "登入或建立帳戶，向擁有者請求存取權限。",
+    designLoadFailed: "無法載入此設計。",
     accessCheckFailed: "無法檢查此設計的存取權限。",
     retryAccessCheck: "重試",
     commenterRoleLabel: "評論者",
@@ -1556,6 +1558,8 @@ export default {
     returnToCurrentScreen: "返回目前頁面",
     openScreenOverview: "開啟頁面總覽",
     currentScreen: "目前頁面",
+    viewSettingOverviewOnly: "在頁面概覽中可用",
+    viewSettingPageOnly: "開啟頁面時可用",
     screenOverview: "頁面總覽",
     devicePreview: "設備預覽",
     devices: {
@@ -2023,6 +2027,10 @@ export default {
     toggleCommentsHide: "隱藏留言",
     sendTo: "傳送到",
     sendToAgents: "智慧代理",
+    pasteUnavailable: "複製一個圖層或圖片後即可貼上",
+    pasteToReplaceUnavailable: "僅複製一個圖層或圖片即可取代所選內容",
+    pastePropsUnavailable: "複製圖層的屬性後即可貼上",
+    removeAutoLayoutUnavailable: "所選內容未使用自動版面",
     copyAgentPrompt: "複製智慧代理提示詞",
   },
   layersPanel: {
