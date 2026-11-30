@@ -896,14 +896,15 @@ async function ensureDesignIntact() {
 async function reseedAfterDirtyDesign(actionName: string) {
   const dirtyId = designId;
   try {
+    await postAction("delete-design", { id: dirtyId });
+    seededDesignId = undefined;
     designId = await seedAndMaybeKeep();
     screenCount = await readScreenCount(designId);
     designReused = false;
     designReseeds.push(`${dirtyId} left edited by ${actionName}`);
-    await postAction("delete-design", { id: dirtyId });
   } catch (error) {
     throw new DesignUnavailable(
-      `${actionName} edited the design and reseeding failed, so no clean design is left to measure: ${error instanceof Error ? error.message : String(error)}`,
+      `${actionName} edited design ${dirtyId} and replacing it failed, so no clean design is left to measure (${dirtyId} may still exist): ${error instanceof Error ? error.message : String(error)}`,
     );
   }
 }
