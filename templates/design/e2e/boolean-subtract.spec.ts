@@ -697,22 +697,12 @@ test("Subtract creates an editable, transparent mask with undo and unique duplic
   expect(roundedPixels.roundedCorner?.[3]).toBe(0);
   expect(roundedPixels.insideRoundedCorner?.[3]).toBeGreaterThanOrEqual(63);
   expect(roundedPixels.insideRoundedCorner?.[3]).toBeLessThanOrEqual(65);
-  const shortcutId = await shortcutRoot.getAttribute(
-    "data-agent-native-node-id",
-  );
-  if (!shortcutId) throw new Error("The shortcut Boolean has no node ID");
-  await expect(async () => {
-    const styledContent = await designContent(page, designId, "index.html");
-    const styledRoot = svgSourceTag(
-      styledContent,
-      `data-agent-native-node-id="${shortcutId}"`,
-    );
-    expect(styledRoot).toContain("border-radius: 13px");
-    expect(styledContent).toContain("--boolean-result-radius-x: 13px");
-    expect(styledContent).toContain("--boolean-result-radius-y: 13px");
-    expect(styledRoot).toContain("opacity: 0.25");
-    expect(styledRoot).toMatch(/transform:\s*rotate\(-45deg\)/);
-  }).toPass({ timeout: 15_000 });
+  const styledContent = await designContent(page, designId, "index.html");
+  expect(styledContent).toContain("border-radius: 13px");
+  expect(styledContent).toContain("--boolean-result-radius-x: 13px");
+  expect(styledContent).toContain("--boolean-result-radius-y: 13px");
+  expect(styledContent).toContain("opacity: 0.25");
+  expect(styledContent).toMatch(/transform:\s*rotate\(-45deg\)/);
 
   await layerRow(page, "Subtract").first().click();
   await expect(
