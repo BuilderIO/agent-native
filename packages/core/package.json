@@ -594,6 +594,7 @@
     "./client/agent-loop-settings": "./dist/client/agent-loop-settings.js",
     "./client/agent-native-version": "./dist/client/agent-native-version.js",
     "./client/agent-provider-catalog": "./dist/client/agent-provider-catalog.js",
+    "./client/analytics-beacon": "./dist/client/analytics-beacon.js",
     "./client/api-surface": "./dist/client/api-surface.js",
     "./client/app-config": "./dist/client/app-config.js",
     "./client/app-model-default": "./dist/client/app-model-default.js",
