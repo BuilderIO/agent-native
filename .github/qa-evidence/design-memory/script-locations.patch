@@ -1,0 +1,36 @@
+--- a/templates/design/shared/shader-fills.ts
++++ b/templates/design/shared/shader-fills.ts
+@@ -1,4 +1,4 @@
+-import { parse, type DefaultTreeAdapterTypes } from "parse5";
++import { defaultTreeAdapter, parse, type DefaultTreeAdapterTypes } from "parse5";
+ 
+ import { nativeShaderRuntimeBridgeScript } from "../.generated/bridge/native-shader-runtime.generated";
+ import { shaderRuntimeBridgeScript } from "../.generated/bridge/shader-runtime.generated";
+@@ -223,6 +223,18 @@
+     return [];
+   return runtimeScriptsByContent(html);
+ }
++
++const runtimeScriptTreeAdapter: typeof defaultTreeAdapter = {
++  ...defaultTreeAdapter,
++  setNodeSourceCodeLocation(node, location) {
++    if (
++      "tagName" in node &&
++      (node.tagName === "script" || node.tagName === "html" || node.tagName === "body")
++    ) {
++      defaultTreeAdapter.setNodeSourceCodeLocation(node, location);
++    }
++  },
++};
+ 
+ function parseRuntimeScripts(html: string): readonly RuntimeScript[] {
+   const scripts: RuntimeScript[] = [];
+@@ -256,7 +268,7 @@
+     }
+     if ("childNodes" in node) node.childNodes.forEach(visit);
+   };
+-  visit(parse(html, { sourceCodeLocationInfo: true }));
++  visit(parse(html, { sourceCodeLocationInfo: true, treeAdapter: runtimeScriptTreeAdapter }));
+   return scripts;
+ }
+ 
