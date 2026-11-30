@@ -113,8 +113,6 @@ export function runUngroupSelection({
     return;
 
   let content = initialContent;
-  let anySucceeded = false;
-  let lastFailureMessage: string | null = null;
   const releasedChildAttrIds = new Set<string>();
   for (const targetId of targetIds) {
     const runningProjection = buildCodeLayerProjection(content, { source });
@@ -142,34 +140,18 @@ export function runUngroupSelection({
       { source },
     );
     if (patch.result.status !== "applied") {
-      lastFailureMessage = patch.result.message ?? lastFailureMessage;
-      continue;
+      toast.error(
+        codeLayerPatchMessage(
+          patch.result.message,
+          t("designEditor.toasts.layerMoveFailed"),
+          t,
+        ),
+        { duration: 4000 },
+      );
+      return;
     }
     content = patch.content;
-    anySucceeded = true;
     childAttrIds.forEach((attrId) => releasedChildAttrIds.add(attrId));
-  }
-
-  if (!anySucceeded) {
-    toast.error(
-      codeLayerPatchMessage(
-        lastFailureMessage,
-        t("designEditor.toasts.layerMoveFailed"),
-        t,
-      ),
-      { duration: 4000 },
-    );
-    return;
-  }
-  if (lastFailureMessage) {
-    toast.error(
-      codeLayerPatchMessage(
-        lastFailureMessage,
-        t("designEditor.toasts.layerMoveFailed"),
-        t,
-      ),
-      { duration: 4000 },
-    );
   }
 
   const submittedProjection = buildCodeLayerProjection(content, { source });

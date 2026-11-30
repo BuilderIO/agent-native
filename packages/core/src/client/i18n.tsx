@@ -9,6 +9,7 @@ import React, {
   useState,
 } from "react";
 import {
+  getI18n,
   I18nextProvider,
   initReactI18next,
   useTranslation,
@@ -856,9 +857,26 @@ function preserveTranslatedUserValues(
     : translated;
 }
 
+const readGlobalI18n: () => I18nInstance | undefined = getI18n;
+let standaloneTranslationOptions: { i18n: I18nInstance } | undefined;
+
+function standaloneSourceTranslation() {
+  return (standaloneTranslationOptions ??= {
+    i18n: createI18nInstance({
+      namespace: "translation",
+      sourceLocale: DEFAULT_LOCALE,
+      messages: {},
+      initialLocale: DEFAULT_LOCALE,
+    }),
+  });
+}
+
 export function useT() {
-  const { i18n, t } = useTranslation();
   const context = useContext(LocaleContext);
+  const { i18n, t } = useTranslation(
+    undefined,
+    readGlobalI18n() ? undefined : standaloneSourceTranslation(),
+  );
   const sourceLocale = context?.sourceLocale ?? DEFAULT_LOCALE;
   return useCallback(
     (key: string, options?: Record<string, unknown>) => {

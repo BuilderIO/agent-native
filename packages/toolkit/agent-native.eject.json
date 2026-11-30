@@ -557,6 +557,7 @@
         "@agent-native/core/client/frame",
         "@agent-native/core/client/hooks",
         "@agent-native/core/client/i18n",
+        "@agent-native/core/client/integrations",
         "@agent-native/core/client/integrations/channel-setup",
         "@agent-native/core/client/labs/use-lab",
         "@agent-native/core/client/mcp-app-host",
@@ -1117,7 +1118,14 @@
       "strategy": "source-copy",
       "sourceEntries": ["src/app/filters"],
       "targetRoot": "app/components/agent-native/toolkit",
-      "dependencies": ["@agent-native/core", "@tabler/icons-react", "react"],
+      "dependencies": [
+        "@agent-native/core",
+        "@dnd-kit/core",
+        "@dnd-kit/sortable",
+        "@dnd-kit/utilities",
+        "@tabler/icons-react",
+        "react"
+      ],
       "verification": ["pnpm typecheck"],
       "protectedImports": ["@agent-native/core/client/i18n"]
     },

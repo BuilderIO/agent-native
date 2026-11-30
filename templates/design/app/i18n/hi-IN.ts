@@ -889,6 +889,8 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription:
+      "एक HTML फ़ाइल; बाहरी संसाधनों के लिए कनेक्शन की आवश्यकता हो सकती है।",
     livePreview: {
       share: "लाइव प्रीव्यू साझा करें",
       instructions:
@@ -1516,6 +1518,8 @@ export default {
     returnToCurrentScreen: "मौजूदा पेज पर लौटें",
     openScreenOverview: "पेज ओवरव्यू खोलें",
     currentScreen: "मौजूदा पेज",
+    viewSettingOverviewOnly: "पेज ओवरव्यू में उपलब्ध",
+    viewSettingPageOnly: "पेज खुला होने पर उपलब्ध",
     screenOverview: "पेज ओवरव्यू",
     devicePreview: "डिवाइस पूर्वावलोकन",
     devices: {
@@ -1901,6 +1905,10 @@ export default {
     toggleCommentsHide: "टिप्पणियाँ छिपाएँ",
     sendTo: "इसे भेजें",
     sendToAgents: "एजेंट",
+    pasteUnavailable: "पेस्ट करने के लिए कोई लेयर या इमेज कॉपी करें",
+    pasteToReplaceUnavailable: "चयन को बदलने के लिए केवल एक लेयर या इमेज कॉपी करें",
+    pastePropsUnavailable: "पेस्ट करने के लिए किसी लेयर की प्रॉपर्टी कॉपी करें",
+    removeAutoLayoutUnavailable: "चयन ऑटो लेआउट का उपयोग नहीं करता",
     copyAgentPrompt: "एजेंट प्रॉम्प्ट कॉपी करें",
   },
   layersPanel: {
@@ -1936,6 +1944,7 @@ export default {
     bringToFront: "सबसे आगे लाएं",
     sendBackward: "पीछे भेजें",
     sendToBack: "सबसे पीछे भेजें",
+    arrangeUnavailable: "पुनः क्रमित करने के लिए संपादन योग्य डिज़ाइन में कोई लेयर चुनें",
     pasteToReplace: "बदलने के लिए पेस्ट करें",
     frameSelection: "चयन को फ़्रेम करें",
     flipHorizontal: "क्षैतिज रूप से फ़्लिप करें",

@@ -161,6 +161,7 @@ import { useDeckAccessReload } from "@/hooks/use-deck-access-reload";
 import { useDeckDesignSystem } from "@/hooks/use-deck-design-system";
 import { useDeckPresence } from "@/hooks/use-deck-presence";
 import { useDeckRole } from "@/hooks/use-deck-role";
+import { useMissingDeckRecheck } from "@/hooks/use-missing-deck-recheck";
 import {
   clearNewDeckGenerationRun,
   NEW_DECK_GENERATION_SUBMIT_TARGET_EVENT,
@@ -191,6 +192,7 @@ import {
   presenterWindowName,
 } from "@/lib/deck-present-url";
 import { preloadAddSlidePopover } from "@/lib/deferred-editor-surfaces";
+import { showDeletedSlidesToast } from "@/lib/deleted-slides-toast";
 import { getPreset } from "@/lib/design-systems";
 import {
   isGoogleSlidesCommentShortcut,
@@ -3343,6 +3345,12 @@ export default function DeckEditor() {
     }
   }, [refetchDeckAccessStatus, refetchOrg, reloadDecks]);
 
+  useMissingDeckRecheck({
+    active: Boolean(id) && !deck,
+    autoRetry: deckAccessCheck !== "denied",
+    retry: retryOpenDeck,
+  });
+
   const openSignIn = useCallback(() => {
     window.location.href = buildSignInReturnHref({
       returnTo: appPath(id ? `/deck/${encodeURIComponent(id)}` : "/home"),
@@ -4230,23 +4238,14 @@ export default function DeckEditor() {
         toast.dismiss(toastId),
       );
       if (!historyToken) return;
-      const toastId = toast(t("editorSidebar.slideDeleted"), {
-        className: "!bg-background !text-foreground !border-border",
-        duration: 6000,
-        closeButton: true,
-        classNames: {
-          closeButton:
-            "!static !order-1 !size-6 !transform-none !rounded-md !border-0 !bg-transparent !p-0 !text-muted-foreground hover:!bg-muted",
-        },
-        action: {
-          label: t("editorToolbar.undo"),
-          // A later edit owns the newest history step; undoing it from this
-          // toast would revert the wrong change.
-          onClick: () => undoIfLatest(deckId, historyToken),
-        },
+      const toastId = showDeletedSlidesToast({
+        message: t("editorSidebar.slideDeleted"),
+        undoLabel: t("editorToolbar.undo"),
+        subscribeUndoReveal,
+        onUndo: () => undoIfLatest(deckId, historyToken),
       });
     },
-    [deleteSlides, t, undoIfLatest],
+    [deleteSlides, subscribeUndoReveal, t, undoIfLatest],
   );
 
   const deleteSlideIds = useCallback(

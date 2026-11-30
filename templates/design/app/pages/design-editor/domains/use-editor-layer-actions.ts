@@ -1160,19 +1160,19 @@ export function useEditorLayerActions({
       } = {},
     ) => {
       if (!intent.cancelled) selectionRevisionRef.current += 1;
-      applyMarqueeSelectionChange(() => {
+      applyMarqueeSelectionChange((before) => {
         if (
           !intent.cancelled &&
           (intent.source !== "marquee" || options.clearExplicitScreenSelection)
         ) {
           explicitOverviewScreenSelectionRef.current = [];
         }
-        if (!intent.cancelled && options.clearExplicitScreenIds?.length) {
+        if (!intent.cancelled && options.clearExplicitScreenIds) {
           const clearedScreenIds = new Set(options.clearExplicitScreenIds);
-          explicitOverviewScreenSelectionRef.current =
-            explicitOverviewScreenSelectionRef.current.filter(
-              (screenId) => !clearedScreenIds.has(screenId),
-            );
+          explicitOverviewScreenSelectionRef.current = (
+            before?.explicitOverviewScreenIds ??
+            explicitOverviewScreenSelectionRef.current
+          ).filter((screenId) => !clearedScreenIds.has(screenId));
         }
         if (
           !intent.cancelled &&
@@ -1215,6 +1215,7 @@ export function useEditorLayerActions({
           },
           selection,
           intent,
+          before ?? undefined,
         );
       }, intent);
     },
@@ -1278,6 +1279,8 @@ export function useEditorLayerActions({
           range: Boolean(intent?.range || intent?.shiftKey),
           source: "marquee",
           final: intent?.final === true,
+          cancelled: intent?.cancelled === true,
+          restoreHostSelection: intent?.restoreHostSelection === true,
           shiftKey: Boolean(intent?.shiftKey),
           metaKey: Boolean(intent?.metaKey),
           ctrlKey: Boolean(intent?.ctrlKey),
@@ -1291,7 +1294,9 @@ export function useEditorLayerActions({
             intent?.shiftKey &&
             intent.metaKey !== true &&
             intent.ctrlKey !== true
-              ? [screenId]
+              ? infos.length
+                ? [screenId]
+                : []
               : undefined,
         },
       );
@@ -1593,8 +1598,6 @@ export function useEditorLayerActions({
     handleCanvasLayerMarqueeSelectionChange,
     handleScreenElementMarqueeSelect,
     handleElementMarqueeSelect,
-    handleToggleLayerLocked,
-    handleToggleLayerHidden,
     layerPanelCallbacks,
     handleToggleHiddenForSelection,
     handleToggleLockedForSelection,
