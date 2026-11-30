@@ -1387,6 +1387,8 @@ const messages = {
     connectStorage:
       "録画を結合する前に Builder.io ストレージ（無料プランのストレージと AI）または S3 互換ストレージを使用してください。",
     created: "結合録画を作成しました",
+    timeout:
+      "録画の結合がタイムアウトしました。録画を短くするか、もう一度お試しください。",
     failed: "録画の結合に失敗しました",
     noOtherRecordings: "他に利用できる録画はありません。",
     combineOrder: "結合順序",

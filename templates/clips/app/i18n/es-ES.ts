@@ -1416,6 +1416,8 @@ const messages = {
     connectStorage:
       "Usa el almacenamiento de Builder.io (almacenamiento e IA en el plan gratuito) o almacenamiento compatible con S3 antes de unir grabaciones.",
     created: "Grabación unida creada",
+    timeout:
+      "Se agotó el tiempo al unir las grabaciones. Prueba con grabaciones más cortas o inténtalo de nuevo.",
     failed: "No se pudieron unir las grabaciones",
     noOtherRecordings: "No hay otras grabaciones disponibles.",
     combineOrder: "Orden de combinación",
