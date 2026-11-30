@@ -3652,8 +3652,17 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
       '[data-frame-id="hidden-screen"]',
     );
     expect(restored).not.toBeNull();
-    expect(restored!.style.left).toContain("720px");
-    expect(restored!.style.top).toContain("302px");
+    const visible = container.querySelector<HTMLElement>(
+      '[data-frame-id="visible-screen"]',
+    );
+    expect(visible).not.toBeNull();
+    if (!visible || !restored) throw new Error("screens not rendered");
+    expect(
+      parseFloat(restored.style.left) - parseFloat(visible.style.left),
+    ).toBeCloseTo(480, 6);
+    expect(
+      parseFloat(restored.style.top) - parseFloat(visible.style.top),
+    ).toBeCloseTo(90, 6);
     expect(restored!.style.width).toBe("360px");
   });
 
@@ -3682,7 +3691,7 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
     expect(onScreenSelectionChange).toHaveBeenLastCalledWith(["visible"]);
   });
 
-  it("forwards Enter when a selected board object is double-clicked", async () => {
+  it("leaves a selected board object's double-click to the iframe's own drill-in, without a second keyboard Enter", async () => {
     const onBoardIframeHotkey = vi.fn();
     const boardSelectedSourceId = "board-vector-source";
     await act(async () => {
@@ -3743,15 +3752,11 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
       );
     });
 
-    expect(onBoardIframeHotkey).toHaveBeenCalledExactlyOnceWith({
-      key: "Enter",
-      code: "Enter",
-      metaKey: false,
-      ctrlKey: false,
-      shiftKey: false,
-      altKey: false,
-      repeat: false,
-    });
+    // The drag surface already replays a coordinate-correct dblclick into the
+    // board iframe. A host Enter on top of it raced that drill-in and could
+    // land on the collection's last child instead of the child under the
+    // pointer (interaction-selection.spec.ts "double-click drills one level").
+    expect(onBoardIframeHotkey).not.toHaveBeenCalled();
   });
 });
 

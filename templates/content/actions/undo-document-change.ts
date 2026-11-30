@@ -18,7 +18,7 @@ import { firstRow } from "../server/lib/first-row.js";
 import {
   revertBodyEdit,
   type KeptBackBlocks,
-} from "../server/live-copy/rebase.js";
+} from "../shared/body-rebase.js";
 import type { DocumentHistoryChange } from "../shared/document-history.js";
 import { assertEditableDocument } from "./_document-edit-mutation.js";
 import {

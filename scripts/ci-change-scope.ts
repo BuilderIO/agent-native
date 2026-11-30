@@ -1,4 +1,4 @@
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { appendFileSync, existsSync, readFileSync, readdirSync } from "node:fs";
 import { basename, dirname, extname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,6 +10,9 @@ import { DEPLOY_GUIDE_PATHS } from "./qa-deploy-paths-lib.ts";
 const EXECUTION_LEASE_MODEL_PREFIX = "verification/execution-lease/";
 const EXECUTION_LEASE_MANIFEST = `${EXECUTION_LEASE_MODEL_PREFIX}manifest.json`;
 const EXECUTION_LEASE_CHECK_SCRIPT = "scripts/verify-execution-lease.ts";
+// execFileSync throws ENOBUFS past 1 MB of output; a branch that adds or removes a
+// few tens of thousands of paths names more than that.
+export const GIT_DIFF_MAX_BUFFER = 64 * 1024 * 1024;
 
 const DOCS_PATH_PREFIXES = [
   "docs/",
@@ -55,10 +58,37 @@ const INSTRUCTION_WORKSPACE_FILTERS = [
 // exercised by the guards job; no workspace build or test imports them.
 const SCRIPT_TEST_RE = /^scripts\/.+\.(?:test|spec)\.(?:ts|mts|mjs|js)$/u;
 const GUARD_SCRIPT_RE = /^scripts\/(?:lib\/)?guard-[^/]+\.(?:ts|mts|mjs|js)$/u;
+const HOSTED_BUILDER_SIGNUP_TEST =
+  "scripts/hosted-builder-signup-config.test.ts";
+
 const RELATED_SCRIPT_TESTS = new Map<string, string | readonly string[]>([
+  ["scripts/netlify-production-sites.json", HOSTED_BUILDER_SIGNUP_TEST],
+  ["scripts/netlify-site-hosts.json", HOSTED_BUILDER_SIGNUP_TEST],
+  ...[
+    "analytics",
+    "assets",
+    "brain",
+    "calendar",
+    "clips",
+    "content",
+    "crm",
+    "design",
+    "dispatch",
+    "factory",
+    "forms",
+    "mail",
+    "plan",
+    "slides",
+  ].flatMap((app) =>
+    [
+      `templates/${app}/server/plugins/config.ts`,
+      `templates/${app}/shared/builder-signup.ts`,
+    ].map((path) => [path, HOSTED_BUILDER_SIGNUP_TEST] as const),
+  ),
   [".github/workflows/ci.yml", "scripts/feedback-fix-proof.test.ts"],
   ["scripts/fix-proof.ts", "scripts/fix-proof.test.ts"],
   ["scripts/feedback-fix-proof.ts", "scripts/feedback-fix-proof.test.ts"],
+  ["scripts/ci-run-script-tests.ts", "scripts/ci-run-script-tests.test.ts"],
   ["scripts/ci-wait.ts", "scripts/ci-wait.test.ts"],
   [
     "scripts/chat-health.mjs",
@@ -81,14 +111,21 @@ const RELATED_SCRIPT_TESTS = new Map<string, string | readonly string[]>([
     ".github/workflows/auto-publish.yml",
     "scripts/package-release-workflow.test.ts",
   ],
-  [
-    ".github/workflows/feedback-fix-proof.yml",
-    "scripts/feedback-fix-proof.test.ts",
-  ],
 ]);
 const GUARD_SCOPE_FILES = new Set([
   "scripts/serverless-function-baseline.json",
 ]);
+
+const STANDALONE_TOOL_SCRIPTS = new Set([
+  "scripts/repo-map.ts",
+  "scripts/audit-template-actions.mjs",
+]);
+
+const DISALLOWED_STANDALONE_SCRIPT_NAME_RE =
+  /^(?:pre|post)?(?:install|prepare|build|dev|start|test|lint|format|typecheck|check|guard|guards|ci|deploy|release|publish|pack|clean|setup|db|migrate)(?:$|[:.-])|[:.-](?:build|test|lint|typecheck|guard|ci|deploy|release)(?:$|[:.-])/iu;
+
+const STANDALONE_SCRIPT_COMMAND_RE =
+  /^(?:node(?:\s+--experimental-strip-types)?|tsx)\s+(scripts\/[A-Za-z0-9_./-]+)(?:\s+[A-Za-z0-9_./=-]+)*$/u;
 
 const CHANGESET_CHECK_FILES = new Set([
   "scripts/check-changeset.mjs",
@@ -160,10 +197,6 @@ const DESIGN_BROAD_WORKFLOW_SHARDS = new Map([
     "music-app-workflow",
   ],
   [
-    "templates/design/e2e/home-system-selection.spec.ts",
-    "home-system-selection",
-  ],
-  [
     "templates/design/e2e/interaction-landing-page-build.spec.ts",
     "landing-page-build",
   ],
@@ -229,6 +262,11 @@ const CONTENT_DB_CORE_FILES = new Set([
   "packages/core/src/server/release-migrations.ts",
   "packages/core/src/server/release-schema.ts",
   "packages/core/src/server/request-context.ts",
+  "packages/core/src/settings/store.ts",
+  "packages/core/src/settings/index.ts",
+  "packages/core/src/org/federation.ts",
+  "packages/core/src/org/membership.ts",
+  "packages/core/src/org/index.ts",
   "packages/core/src/sharing/indexes.ts",
 ]);
 
@@ -494,6 +532,11 @@ const CONTENT_DB_ACTION_RUNTIME_FILES = new Set([
   "templates/content/actions/_comment-write-pool.test-fixture.ts",
   "templates/content/actions/_blocks-field-identity.ts",
   "templates/content/actions/_content-database-mutation-lock.ts",
+  "templates/content/actions/_content-database-personal-view.ts",
+  "templates/content/actions/_content-space-access.ts",
+  "templates/content/actions/_database-navigation.ts",
+  "templates/content/actions/_database-utils.ts",
+  "templates/content/actions/query-content-database-items.ts",
   "templates/content/actions/_content-favorites.ts",
   "templates/content/actions/_content-files.ts",
   "templates/content/actions/_database-membership-lock.ts",
@@ -597,6 +640,7 @@ const CHECK_NAMES = [
   "slides_text_surface_e2e",
   "slides_authoring_e2e",
   "slides_oracle",
+  "storybook_tests",
   "changeset",
   "verify_execution_lease",
   "core_mutation",
@@ -626,6 +670,7 @@ const SLOW_APP_CHECKS = [
   "slides_text_surface_e2e",
   "slides_authoring_e2e",
   "slides_oracle",
+  "storybook_tests",
 ] as const;
 
 const QUERY_BUDGET_UNRELATED_SCRIPTS = new Set([
@@ -701,10 +746,18 @@ const BRAIN_EVAL_RUNTIME_PATHS = [
   "templates/brain/package.json",
   "templates/brain/server/db/index.ts",
   "templates/brain/server/db/schema.ts",
+  "templates/brain/server/lib/audiences.ts",
   "templates/brain/server/lib/brain-health.ts",
   "templates/brain/server/lib/brain.ts",
   "templates/brain/server/lib/demo.ts",
+  "templates/brain/server/lib/intelligence.ts",
+  "templates/brain/server/lib/knowledge-access.integration.test.ts",
+  "templates/brain/server/lib/knowledge-access.ts",
+  "templates/brain/server/lib/knowledge-provenance.integration.test.ts",
+  "templates/brain/server/lib/knowledge-provenance.ts",
+  "templates/brain/server/lib/knowledge-write.postgres.integration.test.ts",
   "templates/brain/server/lib/search.ts",
+  "templates/brain/server/plugins/db.ts",
   "templates/brain/shared/types.ts",
   "templates/brain/vitest.config.ts",
 ] as const;
@@ -745,21 +798,29 @@ const CORE_AGENTKIT_ACCEPTANCE_PATHS = [
 ] as const;
 
 const CORE_INTEGRATION_PATH_PREFIXES = [
+  "packages/core/src/provider-api/",
   "packages/core/src/agent/",
   "packages/core/src/db/",
   "packages/core/src/scripts/db/",
 ] as const;
 
 const CORE_INTEGRATION_RUNTIME_FILES = new Set([
+  "packages/core/src/application-state/store.ts",
+  "packages/core/src/client/route-chunk-recovery.ts",
   "packages/core/src/client/session-replay-iframe.e2e-host.tsx",
   "packages/core/src/extensions/session-replay-iframe.ts",
+  "packages/core/src/mcp/script-ledger.ts",
+  "packages/core/src/mcp/script-writes.ts",
   "packages/core/src/secrets/crypto.ts",
   "packages/core/src/server/action-routes.ts",
   "packages/core/src/server/core-routes-plugin.ts",
   "packages/core/src/server/embedded.ts",
   "packages/core/src/server/framework-request-handler.ts",
   "packages/core/src/server/request-context.ts",
+  "packages/core/src/server/ssr-handler.ts",
   "packages/core/src/session-replay-iframe-protocol.ts",
+  "packages/core/src/shared/cache-control.ts",
+  "packages/core/src/shared/route-chunk-recovery-bootstrap.ts",
   "templates/analytics/scripts/journey-capture-iframe-audit.ts",
   "templates/design/app/components/templates/TemplatePreview.tsx",
   "templates/design/shared/design-template-presets/social-story.ts",
@@ -767,10 +828,14 @@ const CORE_INTEGRATION_RUNTIME_FILES = new Set([
 ]);
 
 const CORE_INTEGRATION_TEST_FILES = new Set([
+  "packages/core/src/provider-api/write-queue.postgres.integration.test.ts",
   "packages/core/src/agent/engine/translate-ai-sdk.integration.spec.ts",
   "packages/core/src/agent/run-loop-with-resume.integration.spec.ts",
   "packages/core/src/agent/run-store.fencing.postgres.integration.spec.ts",
+  "packages/core/src/client/route-chunk-recovery.e2e.spec.ts",
   "packages/core/src/client/session-replay-iframe.e2e.spec.ts",
+  "packages/core/src/db/leases.postgres.integration.spec.ts",
+  "packages/core/src/mcp/script-receipt-fence.postgres.integration.spec.ts",
   "packages/core/src/scripts/db/migrate-encrypt-credentials.e2e.spec.ts",
   "packages/core/src/scripts/db/scope-isolation.e2e.spec.ts",
   "packages/core/src/server/csrf-plugin-ordering.integration.spec.ts",
@@ -934,12 +999,55 @@ export type ChangeScope = {
   scaffoldWorkspaceApps: string[];
   ssrBootApps: string[];
   trustedAcceptanceApps: string[];
+  qaStaticApps: string[];
 };
 
 export type QueryBudgetShard = { shard: string; apps: string[] };
 
 export function normalizeChangedPath(path: string): string {
   return path.replaceAll("\\", "/").replace(/^\.\/+/, "");
+}
+
+export function isStandaloneE2eRunner(
+  path: string,
+  repositoryRoot = process.cwd(),
+): boolean {
+  const normalized = normalizeChangedPath(path);
+  if (
+    !/^(?:templates|packages|community-templates)\/[^/]+\/e2e\//u.test(
+      normalized,
+    ) ||
+    !/\.[cm]?[jt]sx?$/u.test(normalized) ||
+    /\.(?:test|spec)\.[cm]?[jt]sx?$/u.test(normalized)
+  )
+    return false;
+  try {
+    const source = readFileSync(join(repositoryRoot, normalized), "utf8");
+    if (/\bexport\b/u.test(source)) return false;
+    const { tokens } = tokenizeE2eSource(source);
+    for (let index = 0; index < tokens.length; index += 1) {
+      const token = tokens[index];
+      if (
+        (token.kind === "string" && token.uncertain) ||
+        (token.kind === "punctuation" && token.value === "/")
+      )
+        return false;
+      if (
+        token.kind === "identifier" &&
+        token.value === "process" &&
+        tokens[index + 1]?.value === "." &&
+        tokens[index + 2]?.kind === "identifier" &&
+        tokens[index + 2]?.value === "argv"
+      )
+        return true;
+    }
+    return false;
+  } catch {
+    console.error(
+      `Cannot read E2E entry ${normalized}; keeping production tests selected.`,
+    );
+    return false;
+  }
 }
 
 export function runtimeSourceChangesInTestTitledPr(
@@ -1021,12 +1129,111 @@ export function isInstructionPath(path: string): boolean {
   return !isDocsPath(normalized) && INSTRUCTION_MARKDOWN_RE.test(normalized);
 }
 
+export function isStandaloneToolScriptPath(path: string): boolean {
+  return STANDALONE_TOOL_SCRIPTS.has(normalizeChangedPath(path));
+}
+
+function isPlainJsonObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function jsonDeepEqual(left: unknown, right: unknown): boolean {
+  if (Object.is(left, right)) return true;
+  if (typeof left !== typeof right || left === null || right === null) {
+    return false;
+  }
+  if (Array.isArray(left) || Array.isArray(right)) {
+    if (!Array.isArray(left) || !Array.isArray(right)) return false;
+    if (left.length !== right.length) return false;
+    return left.every((item, index) => jsonDeepEqual(item, right[index]));
+  }
+  if (isPlainJsonObject(left) && isPlainJsonObject(right)) {
+    const leftKeys = Object.keys(left);
+    const rightKeys = Object.keys(right);
+    if (leftKeys.length !== rightKeys.length) return false;
+    return leftKeys.every(
+      (key) =>
+        Object.prototype.hasOwnProperty.call(right, key) &&
+        jsonDeepEqual(left[key], right[key]),
+    );
+  }
+  return false;
+}
+
+function isStandaloneToolPackageScriptEntry(
+  name: string,
+  command: unknown,
+): boolean {
+  if (DISALLOWED_STANDALONE_SCRIPT_NAME_RE.test(name)) return false;
+  if (typeof command !== "string") return false;
+  if (/[;&|`$<>()\n\r]/u.test(command)) return false;
+  const match = STANDALONE_SCRIPT_COMMAND_RE.exec(command.trim());
+  if (!match) return false;
+  return STANDALONE_TOOL_SCRIPTS.has(normalizeChangedPath(match[1]));
+}
+
+export function isRootPackageJsonStandaloneScriptsOnly(
+  baseRaw: string,
+  headRaw: string,
+): boolean {
+  let baseManifest: unknown;
+  let headManifest: unknown;
+  try {
+    baseManifest = JSON.parse(baseRaw);
+    headManifest = JSON.parse(headRaw);
+  } catch {
+    // coercion-ok: malformed root package.json fails closed to full CI scope
+    return false;
+  }
+  if (!isPlainJsonObject(baseManifest) || !isPlainJsonObject(headManifest)) {
+    return false;
+  }
+  const topKeys = new Set([
+    ...Object.keys(baseManifest),
+    ...Object.keys(headManifest),
+  ]);
+  for (const key of topKeys) {
+    if (key === "scripts") continue;
+    if (!jsonDeepEqual(baseManifest[key], headManifest[key])) return false;
+  }
+  const baseScripts = baseManifest.scripts;
+  const headScripts = headManifest.scripts;
+  if (!isPlainJsonObject(baseScripts) || !isPlainJsonObject(headScripts)) {
+    return false;
+  }
+  const scriptKeys = new Set([
+    ...Object.keys(baseScripts),
+    ...Object.keys(headScripts),
+  ]);
+  let changedScripts = 0;
+  for (const key of scriptKeys) {
+    const before = baseScripts[key];
+    const after = headScripts[key];
+    if (before === after) continue;
+    changedScripts += 1;
+    if (
+      after !== undefined &&
+      !isStandaloneToolPackageScriptEntry(key, after)
+    ) {
+      return false;
+    }
+    if (
+      after === undefined &&
+      !isStandaloneToolPackageScriptEntry(key, before)
+    ) {
+      return false;
+    }
+  }
+  return changedScripts > 0;
+}
+
 export function isGuardScopedScriptPath(path: string): boolean {
   const normalized = normalizeChangedPath(path);
   if (normalized.startsWith("scripts/ci-")) return false;
   if (CHANGESET_CHECK_FILES.has(normalized)) return false;
   return (
     GUARD_SCOPE_FILES.has(normalized) ||
+    STANDALONE_TOOL_SCRIPTS.has(normalized) ||
     SCRIPT_TEST_RE.test(normalized) ||
     GUARD_SCRIPT_RE.test(normalized)
   );
@@ -1071,6 +1278,33 @@ export function scriptTestsForPaths(
     }
   }
   return [...tests].sort();
+}
+
+const STORYBOOK_TEST_PREFIXES = [
+  "packages/design-system/",
+  "packages/toolkit/src/",
+  "packages/toolkit/dev/",
+  "packages/toolkit/.storybook/",
+] as const;
+
+const STORYBOOK_TEST_FILES = new Set([
+  "packages/toolkit/vitest.storybook.config.ts",
+  "packages/toolkit/package.json",
+  ".github/workflows/storybook-tests.yml",
+]);
+
+export function isStorybookTestPath(path: string): boolean {
+  const normalized = normalizeChangedPath(path);
+  if (
+    STORYBOOK_TEST_FILES.has(normalized) ||
+    GLOBAL_RUNTIME_INPUTS.has(normalized)
+  ) {
+    return true;
+  }
+  return (
+    STORYBOOK_TEST_PREFIXES.some((prefix) => normalized.startsWith(prefix)) &&
+    !/\.(?:test|spec)\.[cm]?[jt]sx?$/u.test(normalized)
+  );
 }
 
 // The paths that can change which tests Vitest collects and how it modes them.
@@ -1206,9 +1440,27 @@ export function testWorkspaceFiltersForPaths(
   return workspaceFiltersForChangedPaths(paths, false);
 }
 
-function isFullPath(path: string): boolean {
+export interface ClassifyChangedPathsOptions {
+  rootPackageJsonStandaloneScriptsOnly?: boolean;
+}
+
+function isEffectiveRootPackageJsonFull(
+  normalized: string,
+  options?: ClassifyChangedPathsOptions,
+): boolean {
+  return (
+    normalized === "package.json" &&
+    options?.rootPackageJsonStandaloneScriptsOnly === true
+  );
+}
+
+function isFullPath(
+  path: string,
+  options?: ClassifyChangedPathsOptions,
+): boolean {
   const normalized = normalizeChangedPath(path);
 
+  if (isEffectiveRootPackageJsonFull(normalized, options)) return false;
   if (FULL_CHECK_FILES.has(normalized)) return true;
   if (normalized.startsWith(".github/")) return true;
   if (isInstructionPath(normalized) || isGuardScopedScriptPath(normalized)) {
@@ -1253,10 +1505,15 @@ function hasUnknownFullPath(paths: readonly string[]): boolean {
   );
 }
 
-function hasGlobalRuntimeInput(paths: readonly string[]): boolean {
-  return paths.some((path) =>
-    GLOBAL_RUNTIME_INPUTS.has(normalizeChangedPath(path)),
-  );
+function hasGlobalRuntimeInput(
+  paths: readonly string[],
+  options?: ClassifyChangedPathsOptions,
+): boolean {
+  return paths.some((path) => {
+    const normalized = normalizeChangedPath(path);
+    if (isEffectiveRootPackageJsonFull(normalized, options)) return false;
+    return GLOBAL_RUNTIME_INPUTS.has(normalized);
+  });
 }
 
 function isDesignCanvasE2eSpecPath(path: string): boolean {
@@ -1285,6 +1542,13 @@ function isDesignCanvasE2eSupportPath(path: string): boolean {
     ) &&
     !/\.(?:spec|test)\.[cm]?[jt]sx?$/u.test(path) &&
     !DESIGN_CANVAS_PIN_ATTESTATION_FILES.has(path)
+  );
+}
+
+function isDesignServerLibPath(path: string): boolean {
+  return (
+    path.startsWith("templates/design/server/lib/") &&
+    !isDesignDndRuntimePath(path)
   );
 }
 
@@ -1626,7 +1890,7 @@ export function designCanvasE2eSpecsForPaths(
   }
 
   const selectedSpecs = new Set(directSpecs);
-  if (uncertainDependency) {
+  if (uncertainDependency && !changedHelpers.every(isDesignServerLibPath)) {
     return allEligibleSpecs();
   }
 
@@ -2351,6 +2615,7 @@ function buildChecks(
   changedPaths: readonly string[],
   full: boolean,
   repositoryRoot = process.cwd(),
+  options?: ClassifyChangedPathsOptions,
 ): CheckSelection {
   if (full) {
     const checks = Object.fromEntries(
@@ -2365,9 +2630,14 @@ function buildChecks(
     }
     if (
       !hasUnknownFullPath(changedPaths) &&
-      !hasGlobalRuntimeInput(changedPaths)
+      !hasGlobalRuntimeInput(changedPaths, options)
     ) {
-      const scopedChecks = buildChecks(changedPaths, false, repositoryRoot);
+      const scopedChecks = buildChecks(
+        changedPaths,
+        false,
+        repositoryRoot,
+        options,
+      );
       for (const name of SLOW_APP_CHECKS) {
         checks[name] = scopedChecks[name];
       }
@@ -2376,8 +2646,16 @@ function buildChecks(
   }
 
   const workspaceChanged = changedPaths.some(isWorkspacePath);
+  const fastTestsChanged = changedPaths.some(
+    (path) =>
+      isWorkspacePath(path) && !isStandaloneE2eRunner(path, repositoryRoot),
+  );
   const instructionsChanged = changedPaths.some(isInstructionPath);
-  const guardScriptsChanged = changedPaths.some(isGuardScopedScriptPath);
+  const guardScriptsChanged = changedPaths.some(
+    (path) =>
+      isGuardScopedScriptPath(path) ||
+      isEffectiveRootPackageJsonFull(normalizeChangedPath(path), options),
+  );
   const readmeChanged = changedPaths.some(isReadmePath);
   const chatRuntimeChanged = changedPaths.some((path) =>
     isTemplateRuntimePath(path, "chat"),
@@ -2400,9 +2678,6 @@ function buildChecks(
     isTemplateRuntimePath(path, "dispatch"),
   );
   const templateChanged = hasPath(changedPaths, "templates/");
-  const planChanged = hasPath(changedPaths, "templates/plan/");
-  const clipsChanged = hasPath(changedPaths, "templates/clips/");
-  const assetsChanged = hasPath(changedPaths, "templates/assets/");
   const neonQueryBudgetChanged =
     measuresEveryQueryBudgetApp(changedPaths) ||
     changedPaths.some(isCreativeContextQueryBudgetRuntimePath) ||
@@ -2439,7 +2714,7 @@ function buildChecks(
   return {
     lint: workspaceChanged || instructionsChanged || guardScriptsChanged,
     typecheck: workspaceChanged,
-    fast_tests: workspaceChanged || instructionsChanged,
+    fast_tests: fastTestsChanged || instructionsChanged,
     content:
       contentChanged ||
       schedulingChanged ||
@@ -2513,6 +2788,7 @@ function buildChecks(
     slides_text_surface_e2e: slidesTextSurfaceE2eChanged,
     slides_authoring_e2e: changedPaths.some(isSlidesAuthoringPath),
     slides_oracle: changedPaths.some(isSlidesOraclePath),
+    storybook_tests: changedPaths.some(isStorybookTestPath),
     changeset: changedPaths.some(isChangesetPath),
     verify_execution_lease: changedPaths.some((path) =>
       isExecutionLeasePath(path, executionLeaseCovered),
@@ -2563,6 +2839,7 @@ export function classifyChangedPaths(
   repositoryRoot = process.cwd(),
   deletedPaths: readonly string[] = [],
   addedPaths: readonly string[] = [],
+  options?: ClassifyChangedPathsOptions,
 ): ChangeScope {
   const changedPaths = paths.map(normalizeChangedPath);
   const deletedPathSet = new Set(deletedPaths.map(normalizeChangedPath));
@@ -2598,7 +2875,7 @@ export function classifyChangedPaths(
   const full =
     !markdownOnly &&
     (changedPaths.length === 0 ||
-      changedPaths.some(isFullPath) ||
+      changedPaths.some((path) => isFullPath(path, options)) ||
       (changedPaths.some(isWorkspacePath) && workspaceFilters.length === 0));
 
   const checks = markdownOnly
@@ -2614,7 +2891,7 @@ export function classifyChangedPaths(
             (name === "changeset" && changedPaths.some(isChangesetPath)),
         ]),
       ) as CheckSelection)
-    : buildChecks(changedPaths, full, repositoryRoot);
+    : buildChecks(changedPaths, full, repositoryRoot, options);
   if (preAuthSessionReplayE2eChanged) {
     checks.pre_auth_session_replay_e2e = true;
   }
@@ -2661,6 +2938,18 @@ export function classifyChangedPaths(
     scaffoldWorkspaceApps: scaffoldWorkspaceAppsFor(changedPaths, full, checks),
     ssrBootApps: ssrBootAppsFor(changedPaths, full, checks),
     trustedAcceptanceApps: trustedAcceptanceAppsFor(changedPaths, full, checks),
+    qaStaticApps:
+      !checks.qa_static ||
+      full ||
+      changedPaths.some((p) => !p.startsWith("templates/"))
+        ? []
+        : [
+            ...new Set(
+              changedPaths
+                .map((p) => /^templates\/([^/]+)\//u.exec(p)?.[1])
+                .filter((slug): slug is string => Boolean(slug)),
+            ),
+          ].sort(),
   };
 }
 
@@ -2671,10 +2960,17 @@ export function readChangedPaths(
 ): string[] {
   const output = execFileSync(
     "git",
-    ["diff", "--name-only", "-z", `${baseSha}...${headSha}`],
+    [
+      "diff",
+      "--name-only",
+      "--find-renames=100%",
+      "-z",
+      `${baseSha}...${headSha}`,
+    ],
     {
       encoding: "utf8",
       cwd,
+      maxBuffer: GIT_DIFF_MAX_BUFFER,
     },
   );
   return output.split("\0").filter(Boolean);
@@ -2687,10 +2983,18 @@ export function readDeletedPaths(
 ): string[] {
   const output = execFileSync(
     "git",
-    ["diff", "--name-only", "--diff-filter=D", "-z", `${baseSha}...${headSha}`],
+    [
+      "diff",
+      "--name-only",
+      "--find-renames=100%",
+      "--diff-filter=D",
+      "-z",
+      `${baseSha}...${headSha}`,
+    ],
     {
       encoding: "utf8",
       cwd,
+      maxBuffer: GIT_DIFF_MAX_BUFFER,
     },
   );
   return output.split("\0").filter(Boolean);
@@ -2707,7 +3011,7 @@ export function readAddedPaths(
     [
       "diff",
       "--name-only",
-      "--find-renames",
+      "--find-renames=100%",
       "--diff-filter=ACR",
       "-z",
       `${baseSha}...${headSha}`,
@@ -2715,6 +3019,7 @@ export function readAddedPaths(
     {
       encoding: "utf8",
       cwd,
+      maxBuffer: GIT_DIFF_MAX_BUFFER,
     },
   );
   return output.split("\0").filter(Boolean);
@@ -2738,6 +3043,7 @@ export function readSameDirectoryPureDesignSpecRenames(
     {
       encoding: "utf8",
       cwd,
+      maxBuffer: GIT_DIFF_MAX_BUFFER,
     },
   );
   const fields = output.split("\0");
@@ -2789,11 +3095,76 @@ export function readSameDirectoryPureDesignSpecRenames(
   return renamedSpecs.sort();
 }
 
-function writeOutputs(scope: ChangeScope): void {
+const CHANGELOG_ENTRY =
+  /^templates\/[a-z0-9][a-z0-9-]*\/changelog\/\d{4}-\d{2}-\d{2}-[a-z0-9][a-z0-9-]*\.md$/u;
+const COMMIT_OID = /^[a-f0-9]{40}$/u;
+const MISSING_BLOB = "0".repeat(40);
+const CHANGELOG_DIFF_MODES = {
+  A: "000000 100644",
+  D: "100644 000000",
+  M: "100644 100644",
+} as const;
+
+function readChangelogOnly(baseSha: string, headSha: string): boolean {
+  if (!COMMIT_OID.test(baseSha) || !COMMIT_OID.test(headSha)) return false;
+  const mergeBase = execFileSync(
+    "git",
+    ["merge-base", "--all", baseSha, headSha],
+    {
+      encoding: "utf8",
+    },
+  ).trimEnd();
+  if (!COMMIT_OID.test(mergeBase)) return false;
+
+  const fields = execFileSync(
+    "git",
+    [
+      "diff",
+      "--raw",
+      "--no-abbrev",
+      "--no-renames",
+      "--no-ext-diff",
+      "--no-textconv",
+      "--no-relative",
+      "--ignore-submodules=none",
+      "-z",
+      mergeBase,
+      headSha,
+      "--",
+    ],
+    { encoding: "utf8", maxBuffer: GIT_DIFF_MAX_BUFFER },
+  ).split("\0");
+  if (fields.pop() !== "" || fields.length === 0 || fields.length % 2 !== 0)
+    return false;
+
+  const paths = new Set<string>();
+  for (let i = 0; i < fields.length; i += 2) {
+    const path = fields[i + 1];
+    const entry =
+      /^:([0-9]{6} [0-9]{6}) ([a-f0-9]{40}) ([a-f0-9]{40}) ([AMD])$/u.exec(
+        fields[i],
+      );
+    if (!entry || !CHANGELOG_ENTRY.test(path) || paths.has(path)) return false;
+    const [, modes, before, after, status] = entry;
+    if (
+      modes !==
+        CHANGELOG_DIFF_MODES[status as keyof typeof CHANGELOG_DIFF_MODES] ||
+      (before === MISSING_BLOB) !== (status === "A") ||
+      (after === MISSING_BLOB) !== (status === "D") ||
+      before === after
+    )
+      return false;
+    paths.add(path);
+  }
+  return true;
+}
+
+function writeOutputs(scope: ChangeScope, changelogOnly: boolean): void {
   const outputPath = process.env.GITHUB_OUTPUT;
   if (outputPath) {
     const lines = [
       `docs_only=${scope.docsOnly ? "true" : "false"}`,
+      `changelog_only=${changelogOnly ? "true" : "false"}`,
       `full=${scope.full ? "true" : "false"}`,
       `changed_count=${scope.changedPaths.length}`,
       `design_canvas_e2e_specs=${JSON.stringify(scope.designCanvasE2eSpecs)}`,
@@ -2809,6 +3180,7 @@ function writeOutputs(scope: ChangeScope): void {
       `ssr_boot_apps=${JSON.stringify(scope.ssrBootApps)}`,
       `slides_authoring_matrix=${JSON.stringify(slidesAuthoringMatrix())}`,
       `trusted_acceptance_apps=${JSON.stringify(scope.trustedAcceptanceApps)}`,
+      `qa_static_apps=${JSON.stringify(scope.qaStaticApps)}`,
       `test_workspace_filters=${JSON.stringify(scope.testWorkspaceFilters)}`,
       ...Object.entries(scope.checks).map(
         ([name, enabled]) => `${name}=${enabled ? "true" : "false"}`,
@@ -2850,6 +3222,38 @@ function writeOutputs(scope: ChangeScope): void {
   }
 }
 
+function readRootPackageJsonStandaloneScriptsOnly(
+  baseSha: string,
+  headSha: string,
+  cwd = process.cwd(),
+): boolean {
+  if (!COMMIT_OID.test(baseSha) || !COMMIT_OID.test(headSha)) return false;
+  const mergeBaseResult = spawnSync(
+    "git",
+    ["merge-base", "--all", baseSha, headSha],
+    { encoding: "utf8", cwd },
+  );
+  if (mergeBaseResult.status !== 0) return false;
+  const mergeBase = mergeBaseResult.stdout.trimEnd();
+  if (!COMMIT_OID.test(mergeBase)) return false;
+
+  const baseBlob = spawnSync("git", ["show", `${mergeBase}:package.json`], {
+    encoding: "utf8",
+    cwd,
+    maxBuffer: GIT_DIFF_MAX_BUFFER,
+  });
+  const headBlob = spawnSync("git", ["show", `${headSha}:package.json`], {
+    encoding: "utf8",
+    cwd,
+    maxBuffer: GIT_DIFF_MAX_BUFFER,
+  });
+  if (baseBlob.status !== 0 || headBlob.status !== 0) return false;
+  return isRootPackageJsonStandaloneScriptsOnly(
+    baseBlob.stdout,
+    headBlob.stdout,
+  );
+}
+
 function main(): void {
   const baseSha = process.env.CI_BASE_SHA;
   const headSha = process.env.CI_HEAD_SHA;
@@ -2875,15 +3279,27 @@ function main(): void {
     );
   }
 
+  const rootPackageJsonStandaloneScriptsOnly = changedPaths
+    .map(normalizeChangedPath)
+    .includes("package.json")
+    ? readRootPackageJsonStandaloneScriptsOnly(baseSha, headSha)
+    : false;
+
   const scope = classifyChangedPaths(
     changedPaths,
     sameDirectoryPureDesignSpecRenames,
     process.cwd(),
     deletedPaths,
     addedPaths,
+    { rootPackageJsonStandaloneScriptsOnly },
   );
   console.log(JSON.stringify(scope, null, 2));
-  writeOutputs(scope);
+  const changelogOnly =
+    scope.checks.typecheck === false &&
+    changedPaths.length > 0 &&
+    changedPaths.every((path) => CHANGELOG_ENTRY.test(path)) &&
+    readChangelogOnly(baseSha, headSha);
+  writeOutputs(scope, changelogOnly);
 }
 
 if (

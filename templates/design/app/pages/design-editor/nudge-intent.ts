@@ -379,7 +379,7 @@ function hasRenderedGridPlacement(
 
 const PX_VALUE = /^(-?(?:\d+\.?\d*|\.\d+))px$/;
 
-function inlinePxPosition(
+export function inlinePxPosition(
   style: Partial<Record<string, string>>,
 ): { left: number; top: number } | undefined {
   const left = PX_VALUE.exec(style.left?.trim() ?? "")?.[1];

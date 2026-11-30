@@ -1,7 +1,6 @@
 import { createHmac, randomUUID } from "node:crypto";
 
 import { canonicalA2AAudience } from "../a2a/audience.js";
-import { isLoopbackAddress } from "../a2a/auth-policy.js";
 import {
   signA2AOrgMemberDelegationToken,
   signA2AToken,
@@ -13,6 +12,7 @@ import {
   isHostedWorkspaceRuntime,
   resolveVercelDeploymentProtectionHeaders,
 } from "../server/deployment-protection.js";
+import { isLoopbackHostname } from "../server/loopback.js";
 import { effectiveOrgMemberRole } from "../server/personal-provider-key-policy.js";
 import { getRequestContext } from "../server/request-context.js";
 import { workspaceUserGroupsIncludeUser } from "../workspace-connections/groups.js";
@@ -168,7 +168,7 @@ function configuredWorkspaceDirectory(): string | null {
 
   try {
     const url = new URL(gatewayUrl);
-    if (!isLoopbackAddress(url.hostname.replace(/^\[|\]$/g, ""))) {
+    if (!isLoopbackHostname(url.hostname.replace(/^\[|\]$/g, ""))) {
       return gatewayUrl;
     }
     const basePath = url.pathname.replace(/\/+$/, "");
@@ -434,7 +434,7 @@ async function resolveHostedWorkspaceAppAuth(
       requestContext?.a2aIdentityAssurance === "org-member";
     const orgDomain = orgId ? await cachedOrgDomain(orgId) : null;
     const normalizedOrgDomain = orgDomain?.trim() || undefined;
-    if (orgId && !normalizedOrgDomain) {
+    if (orgId && !normalizedOrgDomain && delegatedMember) {
       return workspaceAppAccessUnavailable("org-domain-missing", { audience });
     }
     stage = "token-signing-failed";
@@ -496,6 +496,7 @@ async function resolveHostedWorkspaceAppAuth(
         audience,
         extraClaims: {
           jti: randomUUID(),
+          ...(orgId && !normalizedOrgDomain ? { org_id: orgId } : {}),
         },
       });
     }
@@ -861,15 +862,10 @@ async function isActiveWorkspaceOrgMember(
   return membership.active;
 }
 
-async function claimWorkspaceAppOrganization(
+async function registerConfiguredWorkspaceApp(
   db: DbExec,
   appId: string,
-  orgId: string,
-  member: WorkspaceOrgMember,
 ): Promise<boolean> {
-  if (member.role !== "owner" && member.role !== "admin") {
-    return false;
-  }
   const configuredApp = configuredWorkspaceApp(appId);
   if (configuredApp) {
     const now = Date.now();
@@ -887,7 +883,22 @@ async function claimWorkspaceAppOrganization(
         now,
       ],
     });
+    invalidateMemberOrgCaches();
+    return true;
   }
+  return false;
+}
+
+async function claimWorkspaceAppOrganization(
+  db: DbExec,
+  appId: string,
+  orgId: string,
+  member: WorkspaceOrgMember,
+): Promise<boolean> {
+  if (member.role !== "owner" && member.role !== "admin") {
+    return false;
+  }
+  await registerConfiguredWorkspaceApp(db, appId);
   const claim = await db.execute({
     sql: `UPDATE workspace_apps SET org_id = ?
           WHERE id = ? AND org_id IS NULL
@@ -1018,7 +1029,7 @@ export async function checkWorkspaceAppAccess(
 
   try {
     const db = getDbExec();
-    const app = await cachedWorkspaceAppRow(db, normalizedAppId);
+    let app = await cachedWorkspaceAppRow(db, normalizedAppId);
     if (!app) {
       const orgId = context.orgId?.trim() || null;
       if (!orgId) return deny("no-row-no-org", { row: false, org: false });
@@ -1030,12 +1041,22 @@ export async function checkWorkspaceAppAccess(
         return deny("no-row-not-a-member", { row: false, org: true });
       }
       const role = effectiveOrgMemberRole(member.role, orgId, email);
-      return role
-        ? claimWorkspaceAppOrganization(db, normalizedAppId, orgId, {
-            ...member,
-            role,
-          })
-        : false;
+      if (
+        role === "member" &&
+        (await registerConfiguredWorkspaceApp(db, normalizedAppId))
+      ) {
+        // A concurrent insert may have won with a private or owned row.
+        app = await cachedWorkspaceAppRow(db, normalizedAppId);
+        if (!app)
+          return deny("no-row-after-registration", { row: false, org: true });
+      } else {
+        return role
+          ? claimWorkspaceAppOrganization(db, normalizedAppId, orgId, {
+              ...member,
+              role,
+            })
+          : false;
+      }
     }
 
     const ownerEmail = normalizedEmail(
@@ -1090,6 +1111,12 @@ export async function checkWorkspaceAppAccess(
     const memberRole = effectiveOrgMemberRole(member.role, orgId, email);
     if (!memberRole) return false;
     if (canClaimCallerOrg) {
+      if (
+        memberRole === "member" &&
+        configuredWorkspaceApp(normalizedAppId) !== null
+      ) {
+        return true;
+      }
       if (
         !(await claimWorkspaceAppOrganization(db, normalizedAppId, orgId, {
           ...member,

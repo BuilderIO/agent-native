@@ -97,6 +97,15 @@ function exportedDistOutputs(packageDir: string): string[] {
 
 const targets: PackageTarget[] = [
   {
+    id: "actions",
+    name: "@agent-native/actions",
+    dir: "packages/actions",
+    expectedOutputs: [
+      ...exportedDistOutputs("packages/actions"),
+      "dist/cli.js",
+    ],
+  },
+  {
     id: "agentkit",
     name: "@agent-native/agentkit",
     dir: "packages/agentkit",
@@ -120,6 +129,15 @@ const targets: PackageTarget[] = [
     expectedOutputs: exportedDistOutputs("packages/shared-app-config"),
     tsBuildInfoFiles: [
       "node_modules/.cache/tsbuildinfo/shared-app-config.tsbuildinfo",
+    ],
+  },
+  {
+    id: "design-system",
+    name: "@agent-native/design-system",
+    dir: "packages/design-system",
+    expectedOutputs: exportedDistOutputs("packages/design-system"),
+    tsBuildInfoFiles: [
+      "node_modules/.cache/tsbuildinfo/design-system.tsbuildinfo",
     ],
   },
   {
@@ -206,11 +224,13 @@ const targets: PackageTarget[] = [
 ];
 
 const modeTargets: Record<PrebuildMode, string[]> = {
-  "agentkit-acceptance": ["agentkit", "toolkit", "core"],
+  "agentkit-acceptance": ["agentkit", "design-system", "toolkit", "core"],
   dev: [
+    "actions",
     "agentkit",
     "recap-cli",
     "shared-app-config",
+    "design-system",
     "toolkit",
     "core",
     "creative-context",
@@ -221,9 +241,11 @@ const modeTargets: Record<PrebuildMode, string[]> = {
     "otel",
   ],
   postinstall: [
+    "actions",
     "agentkit",
     "recap-cli",
     "shared-app-config",
+    "design-system",
     "toolkit",
     "core",
     "creative-context",

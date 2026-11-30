@@ -3,11 +3,16 @@ import { emailToColor } from "@agent-native/core/client/collab";
 import { useAvatarUrl } from "@agent-native/core/client/hooks";
 import { useFormatters, useT } from "@agent-native/core/client/i18n";
 import { resolveAgentProviderLogo } from "@agent-native/core/client/resources";
+import { mcpConnectHostLabel } from "@agent-native/core/shared/mcp-connect-content";
 import {
   MentionChip,
   type MentionItemMedia as MentionMedia,
 } from "@agent-native/toolkit/composer";
-import type { CommentMention } from "@shared/comment-mentions";
+import {
+  T3_CODE_MENTION_ENGINE,
+  t3AgentName,
+  type CommentMention,
+} from "@shared/comment-mentions";
 import { IconExternalLink } from "@tabler/icons-react";
 import {
   useEffect,
@@ -44,7 +49,14 @@ export type CommentIdentity =
       engine?: string | null;
       provider?: string | null;
       run?: CommentAgentRun;
+      onBehalfOf?: CommentAgentAttribution;
     };
+
+export interface CommentAgentAttribution {
+  name: string;
+  source: "mcp" | "agent" | "t3-code";
+  client?: string | null | undefined;
+}
 
 export interface CommentAgentRun {
   effort: string | null;
@@ -74,6 +86,11 @@ export function personMentionMedia(
       };
 }
 
+const T3_AGENT_LOGO_ENGINES: Record<string, string> = {
+  "claude-code": "anthropic",
+  codex: "ai-sdk:openai",
+};
+
 /** The provider logo an agent shows in the composer's mention menu and chips. */
 export function agentMentionMedia(
   model: string,
@@ -81,7 +98,9 @@ export function agentMentionMedia(
   provider: string | null | undefined,
 ): MentionMedia {
   const identity = resolveAgentProviderLogo(
-    agentLogoEngine(model, engine),
+    engine === T3_CODE_MENTION_ENGINE
+      ? (T3_AGENT_LOGO_ENGINES[model] ?? "")
+      : agentLogoEngine(model, engine),
     provider ?? undefined,
   );
   return identity.logoUrl
@@ -187,10 +206,17 @@ function AgentIdentityCard({
 }) {
   const t = useT();
   const formatters = useFormatters();
-  const { run } = identity;
+  const { run, onBehalfOf } = identity;
   const name = modelDisplayName(identity.model);
   const ranAt = run?.ranAt ? new Date(run.ranAt) : null;
   const effortKey = run?.effort ? REASONING_EFFORT_KEYS[run.effort] : undefined;
+  const clientLabel =
+    onBehalfOf?.source === "t3-code"
+      ? (t3AgentName(onBehalfOf.client) ??
+        mcpConnectHostLabel(onBehalfOf.client))
+      : onBehalfOf?.source === "mcp"
+        ? mcpConnectHostLabel(onBehalfOf.client)
+        : null;
   return (
     <div className="grid gap-2.5">
       <div className="flex min-w-0 items-center gap-2.5">
@@ -207,6 +233,28 @@ function AgentIdentityCard({
           </span>
         </div>
       </div>
+      {onBehalfOf ? (
+        <p
+          className="grid gap-0.5 text-xs"
+          data-comment-identity-on-behalf={onBehalfOf.source}
+        >
+          <span>{t("comments.aiAttribution", { name: onBehalfOf.name })}</span>
+          <span className="text-muted-foreground">
+            {[
+              clientLabel,
+              t(
+                onBehalfOf.source === "mcp"
+                  ? "comments.aiSourceMcp"
+                  : onBehalfOf.source === "t3-code"
+                    ? "comments.aiSourceT3Code"
+                    : "comments.aiSourceAgent",
+              ),
+            ]
+              .filter(Boolean)
+              .join(" · ")}
+          </span>
+        </p>
+      ) : null}
       {run ? (
         <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 text-xs">
           <IdentityDetail

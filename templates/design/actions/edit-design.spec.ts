@@ -45,14 +45,14 @@ describe("pre-checkpoint Design edit failures", () => {
 
   it("preserves an existing contract error code when adding no-write status", () => {
     const contractError = new ActionContractError("invalid context", {
-      errorCode: "creative_context_pack_mismatch",
+      errorCode: "custom_contract_error",
       statusCode: 409,
     });
 
     expect(preCheckpointNoWriteError(contractError)).toMatchObject({
       name: "NoWriteError",
       noWrite: true,
-      errorCode: "creative_context_pack_mismatch",
+      errorCode: "custom_contract_error",
       statusCode: 409,
       message: "invalid context",
     });
@@ -148,6 +148,26 @@ describe("edit-design action schema", () => {
     expect(content).toBe(`<main><button>Start</button></main>`);
   });
 
+  it("rejects whitespace-variant duplicates after stripping stable ids", () => {
+    const content =
+      '<p  data-agent-native-node-id="one" >One</p><p data-agent-native-node-id="two" >One</p>';
+    const search = '<p data-agent-native-node-id="old" >One</p>';
+    expect(() =>
+      applySearchReplaceEdits(content, [{ search, replace: "X" }]),
+    ).toThrow(/matched multiple places/);
+  });
+
+  it("tells the agent a rejected batch was not saved and how to recover", () => {
+    expect(() =>
+      applySearchReplaceEdits("<p>Hi</p>", [
+        { search: "<p>Hi</p>", replace: "<p>Yo</p>" },
+        { search: "Missing", replace: "X" },
+      ]),
+    ).toThrow(
+      /None of the edits in this batch were saved.*get-design-snapshot.*smaller sequential batches/s,
+    );
+  });
+
   it("matches a unique whitespace-insensitive edit", () => {
     const { content, applied } = applySearchReplaceEdits(
       `<div>\n  <span>label</span>\n</div>`,
@@ -194,5 +214,54 @@ describe("edit-design action schema", () => {
       statusCode: 409,
     });
     expect(error).toHaveProperty("message", expect.stringContaining("matched"));
+  });
+
+  it("names the earlier edit in the batch that changed a later edit's search text", () => {
+    const css = `:root{--color-ink:#20382e;--color-muted:#65746a;}`;
+    let error: unknown;
+    try {
+      applySearchReplaceEdits(css, [
+        { search: "--color-muted:#65746a;", replace: "--color-muted:#58685d;" },
+        {
+          search: ":root{--color-ink:#20382e;--color-muted:#65746a;",
+          replace: ":root{--color-ink:#111;--color-muted:#65746a;",
+        },
+      ]);
+    } catch (caught) {
+      error = caught;
+    }
+
+    expect(error).toMatchObject({
+      name: "NoWriteError",
+      errorCode: "design_edit_conflict",
+      message: expect.stringContaining(
+        "Edit 2: its search text is in the file you read, but edit 1 earlier in this batch already changed that text.",
+      ),
+    });
+  });
+
+  it("points at the line when the search has \\n where the file has a real line break", () => {
+    let error: unknown;
+    try {
+      applySearchReplaceEdits(
+        `<main></main>\n<script type="module">\nimport * as THREE from 'three';\n</script>`,
+        [
+          {
+            search: `<script type="module">\\nimport * as THREE from 'three';`,
+            replace: `<script>\\nwindow.fallback=true;`,
+          },
+        ],
+      );
+    } catch (caught) {
+      error = caught;
+    }
+
+    expect(error).toMatchObject({
+      name: "NoWriteError",
+      errorCode: "design_edit_conflict",
+      message: expect.stringContaining(
+        "backslash escapes such as \\n where the file has real line breaks, tabs, or quotes (line 2)",
+      ),
+    });
   });
 });

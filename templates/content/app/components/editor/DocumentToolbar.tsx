@@ -1,6 +1,7 @@
 import { trackEvent } from "@agent-native/core/client/analytics";
 import { appPath } from "@agent-native/core/client/api-path";
 import { type CollabUser } from "@agent-native/core/client/collab";
+import { useActionQuery } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import {
   openMcpAppHostLink,
@@ -8,6 +9,10 @@ import {
   useIsMcpDirectoryWidgetWriteEmbed,
 } from "@agent-native/core/client/mcp-app-host";
 import { buildSettingsRoute } from "@agent-native/core/client/navigation";
+import {
+  isWiderVisibility,
+  type EmbedVisibility,
+} from "@agent-native/core/shared";
 import { CreativeContextShareTab } from "@agent-native/creative-context/client";
 import type { ShareButtonActionHandle } from "@agent-native/toolkit/app/sharing";
 import { writeClipboardText } from "@agent-native/toolkit/clipboard";
@@ -18,6 +23,11 @@ import {
   ShareTrigger,
   type AgentShareDestination,
 } from "@agent-native/toolkit/sharing";
+import {
+  ANALYTICS_CHART_TAG,
+  type AnalyticsChartData,
+} from "@shared/analytics-chart-block";
+import { analyticsChartsInBody } from "@shared/analytics-charts-in-body";
 import type {
   ContentDatabaseNavigationPageResponse,
   Document,
@@ -48,16 +58,36 @@ import {
   Suspense,
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type MouseEvent,
   type Ref,
   type ReactNode,
 } from "react";
+import { createPortal } from "react-dom";
 import { useLocation, useNavigate } from "react-router";
 import { toast } from "sonner";
 
 import { ContentIcon } from "../icons/ContentIcon";
+import {
+  analyticsShareAsks,
+  analyticsShareCheck,
+  subPageChartsNeedReading,
+  subPageChartsRead,
+  type ChartsGoingWider,
+  type ChartsRead,
+} from "./analytics-chart/analytics-chart-share";
+import {
+  designShareAsks,
+  designShareDetail,
+} from "./design-screen/design-screen-share";
+import { useDesignScreenShareCheck } from "./design-screen/use-design-screen-share";
+
+const NO_CHARTS: AnalyticsChartData[] = [];
+// A widget can't make a page public when that would carry sub-pages: core
+// refuses the change and sends the person to the app.
+const WIDGET_SUB_PAGES: ChartsRead = { charts: NO_CHARTS, unread: false };
 
 const AgentsShareTab = lazy(() =>
   import("./AgentsShareTab").then((m) => ({ default: m.AgentsShareTab })),
@@ -136,7 +166,8 @@ import {
 } from "@/lib/local-content-source-files";
 import { cn } from "@/lib/utils";
 
-import { AgentLevelNote, useAgentLevel } from "./AgentLevel";
+import { type AgentLevel, AgentLevelNote, useAgentLevel } from "./AgentLevel";
+import { AutoSyncToggle } from "./AutoSyncToggle";
 import {
   DatabaseExportDialog,
   type DatabaseExportContext,
@@ -146,6 +177,7 @@ import {
   leaveEscapeToPagePanel,
 } from "./document-page-panel-state";
 import { DocumentPanelTabs } from "./DocumentPanelTabs";
+import { usePreviewControls } from "./preview-controls";
 import {
   VersionHistoryPanel,
   type HistoryRestoreApplyResult,
@@ -838,6 +870,8 @@ function ToolbarBreadcrumbSiblingPage({
 
 interface DocumentToolbarProps {
   compact?: boolean;
+  inert?: boolean;
+  pageEditorOwner?: string;
   documentId: string;
   documentTitle?: string;
   documentContent?: string;
@@ -858,7 +892,7 @@ interface DocumentToolbarProps {
   canShare?: boolean;
   readOnly?: boolean;
   hideFromSearch?: boolean;
-  agentTextLocked?: boolean;
+  agentLevel?: AgentLevel;
   canManageAgentTextLock?: boolean;
   source?: DocumentSourceInfo;
   canDelete?: boolean;
@@ -867,9 +901,14 @@ interface DocumentToolbarProps {
   isFavorite?: boolean;
   onToggleFavorite?: (isFavorite: boolean) => void;
   utilityPanel: DocumentPagePanelTab | null;
+  pageChecksCount?: ReactNode;
+  checksToLookAt?: number;
   /** Open comment threads on the Page, the count its Collection row shows. */
   openCommentCount?: number;
-  onUtilityPanelChange: (panel: DocumentPagePanelTab | null) => void;
+  onUtilityPanelChange: (
+    panel: DocumentPagePanelTab | null,
+    focusInside?: boolean,
+  ) => void;
   showAgentTab?: boolean;
   panelId?: string | undefined;
   showCommentsControl?: boolean;
@@ -944,8 +983,74 @@ function widgetBreadcrumbItems(
   ];
 }
 
+function DocumentToolbarBar({
+  floating,
+  toolbarRef,
+  className,
+  children,
+}: {
+  floating: boolean;
+  toolbarRef: Ref<HTMLDivElement>;
+  className: string;
+  children: ReactNode;
+}) {
+  if (floating) return children;
+  return (
+    <div
+      ref={toolbarRef}
+      className={className}
+      data-editor-selection-continuation=""
+    >
+      {children}
+    </div>
+  );
+}
+
+function DocumentToolbarControls({
+  floating,
+  slot,
+  inert,
+  owner,
+  children,
+}: {
+  floating: boolean;
+  slot: HTMLElement | null;
+  inert: boolean;
+  owner: string | undefined;
+  children: ReactNode;
+}) {
+  if (!floating) {
+    return (
+      <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-1">
+        {children}
+      </div>
+    );
+  }
+  const controls = (
+    <span
+      className="contents"
+      inert={inert || undefined}
+      data-page-editor-owner={owner}
+    >
+      {children}
+    </span>
+  );
+  return slot ? (
+    createPortal(controls, slot)
+  ) : (
+    <div
+      className="flex items-center gap-0.5"
+      data-editor-selection-continuation=""
+    >
+      {controls}
+    </div>
+  );
+}
+
 export function DocumentToolbar({
   compact = false,
+  inert = false,
+  pageEditorOwner,
   documentId,
   documentTitle,
   documentContent,
@@ -963,7 +1068,7 @@ export function DocumentToolbar({
   canShare = true,
   readOnly = false,
   hideFromSearch = false,
-  agentTextLocked = false,
+  agentLevel: savedAgentLevel = "edit",
   canManageAgentTextLock = false,
   source,
   canDelete = false,
@@ -972,6 +1077,8 @@ export function DocumentToolbar({
   isFavorite = false,
   onToggleFavorite,
   utilityPanel,
+  pageChecksCount,
+  checksToLookAt = 0,
   openCommentCount = 0,
   onUtilityPanelChange,
   showAgentTab = false,
@@ -1016,12 +1123,17 @@ export function DocumentToolbar({
     true,
     reservedWidth,
   );
+  const previewControls = usePreviewControls();
+  const floating = compact && !inWidget;
+  const touch = floating && previewControls?.touch === true;
+  const discussionInMenu =
+    floating && previewControls?.discussionInMenu === true;
   // A widget has no page-actions menu to fold into: its session cannot run
   // what the menu holds, so Share and Open stay in the bar.
-  const suggestingInMenu = !inWidget && foldLevel >= 2;
-  const presenceHidden = inWidget || foldLevel >= 3;
-  const shareInMenu = !inWidget && foldLevel >= TOOLBAR_SHARE_FOLD;
-  const phoneBar = !inWidget && foldLevel >= TOOLBAR_PHONE_FOLD;
+  const suggestingInMenu = !inWidget && (floating || foldLevel >= 2);
+  const presenceHidden = inWidget || floating || foldLevel >= 3;
+  const shareInMenu = !inWidget && !floating && foldLevel >= TOOLBAR_SHARE_FOLD;
+  const phoneBar = !inWidget && !floating && foldLevel >= TOOLBAR_PHONE_FOLD;
   const panelTabs: DocumentPagePanelTab[] = inWidget
     ? []
     : [
@@ -1029,10 +1141,15 @@ export function DocumentToolbar({
         ...(showCommentsControl ? (["comments"] as const) : []),
         "info",
       ];
+  const barPanelTabs = floating
+    ? panelTabs.filter((tab) => tab === "comments" && !discussionInMenu)
+    : panelTabs;
   // A widget shares only through a write grant, and not a document its
   // viewer cannot edit; the app shares everything it does not hold read-only.
   const shareAvailable = canShare && (inWidget ? writeWidget : !readOnly);
   const pageActionsButtonRef = useRef<HTMLButtonElement | null>(null);
+  const floatShareTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const shareClosedByTriggerRef = useRef(false);
   const pageActionsRef = useCallback(
     (node: HTMLButtonElement | null) => {
       pageActionsButtonRef.current = node;
@@ -1066,9 +1183,165 @@ export function DocumentToolbar({
     !isLocalFileDocument &&
     new URLSearchParams(location.search).get("share") === "1";
   const [shareRequested, setShareRequested] = useState(false);
+  const shareMounted = shareRequested || openShareOnLoad;
+  const [chartScan, setChartScan] = useState<{
+    content: string | undefined;
+    charts: AnalyticsChartData[];
+    unreadable: number;
+  } | null>(null);
+  // Read only while Share is open: the body is parsed to find the charts.
+  useEffect(() => {
+    if (!shareMounted) return;
+    let cancelled = false;
+    analyticsChartsInBody(documentContent).then(
+      ({ charts, unreadable }) => {
+        if (!cancelled) {
+          setChartScan({ content: documentContent, charts, unreadable });
+        }
+      },
+      () => {
+        if (!cancelled) {
+          setChartScan({ content: documentContent, charts: [], unreadable: 1 });
+        }
+      },
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [documentContent, shareMounted]);
+  const scanned =
+    chartScan !== null && chartScan.content === documentContent
+      ? chartScan
+      : null;
+  const analyticsCharts = scanned ? scanned.charts : NO_CHARTS;
+  // Until the body has been read, or while a chart in it can't be, any
+  // wider share asks first.
+  const chartsUnread =
+    Boolean(documentContent?.includes(`<${ANALYTICS_CHART_TAG}`)) &&
+    (!scanned || scanned.unreadable > 0);
+  // Making the page public carries its sub-pages that aren't public yet, so
+  // their charts are read from the server too. A widget may call only the
+  // share actions and can't carry sub-pages, so it doesn't read them.
+  const subPageCharts = useActionQuery(
+    "list-sub-page-analytics-charts",
+    { documentId },
+    {
+      enabled: shareMounted && !inWidget && Boolean(documentId),
+      retry: false,
+      // Read when Share opens, when a page changes, and on the click that
+      // makes the page public (below); not on a timer.
+      refetchOnWindowFocus: false,
+    },
+  );
+  const subPageRead = useMemo(
+    () =>
+      inWidget
+        ? WIDGET_SUB_PAGES
+        : subPageChartsRead({
+            data: subPageCharts.data,
+            isError: subPageCharts.isError,
+            isFetching: subPageCharts.isFetching,
+          }),
+    [
+      inWidget,
+      subPageCharts.data,
+      subPageCharts.isError,
+      subPageCharts.isFetching,
+    ],
+  );
+  // Sharing a page wider than a chart's dashboard asks first; a table that
+  // would go wider is refused by the server when the change is saved, a
+  // sub-page's as well as the page's. Narrowing who can open the page never
+  // asks.
+  const shareCheck = useCallback(
+    (to: EmbedVisibility) =>
+      analyticsShareCheck(
+        to,
+        { charts: analyticsCharts, unread: chartsUnread },
+        subPageRead,
+      ),
+    [analyticsCharts, chartsUnread, subPageRead],
+  );
+  const { dataUpdatedAt: subPagesReadAt, refetch: readSubPagesAgain } =
+    subPageCharts;
+  const designScreenShare = useDesignScreenShareCheck({
+    documentId,
+    documentContent,
+    shareMounted,
+    inWidget,
+  });
+  const confirmChartAudience = useCallback(
+    (from: EmbedVisibility, to: EmbedVisibility) => {
+      if (!isWiderVisibility(to, from)) return false;
+      // Going public on an older answer reads the sub-pages again and asks
+      // while that read is out; the question's text follows the read. Tables
+      // are refused when the change is saved, whatever this read says.
+      const now = Date.now();
+      const chartsStale = subPageChartsNeedReading(subPagesReadAt, now);
+      const screensStale = subPageChartsNeedReading(
+        designScreenShare.subPagesReadAt,
+        now,
+      );
+      if (to === "public" && !inWidget && (chartsStale || screensStale)) {
+        if (chartsStale) void readSubPagesAgain();
+        if (screensStale) void designScreenShare.readSubPagesAgain();
+        return true;
+      }
+      return (
+        analyticsShareAsks(shareCheck(to)) ||
+        designShareAsks(designScreenShare.check(to))
+      );
+    },
+    [
+      designScreenShare,
+      inWidget,
+      readSubPagesAgain,
+      shareCheck,
+      subPagesReadAt,
+    ],
+  );
+  const chartShareDetail = useCallback(
+    (to: EmbedVisibility) => {
+      const check = shareCheck(to);
+      const describe = (
+        part: ChartsGoingWider,
+        keys: { unread: string; one: string; many: string },
+      ) => {
+        if (part.unread) return t(keys.unread);
+        const wider = [...part.warn, ...part.block];
+        if (wider.length === 0) return null;
+        const dashboards = [
+          ...new Set(wider.map((chart) => chart.dashboard.title)),
+        ].join(", ");
+        return wider.length === 1
+          ? t(keys.one, { dashboards })
+          : t(keys.many, { count: wider.length, dashboards });
+      };
+      const parts = [
+        describe(check.page, {
+          unread: "analyticsChart.shareDetailUnread",
+          one: "analyticsChart.shareDetailOne",
+          many: "analyticsChart.shareDetail",
+        }),
+        check.subPages &&
+          describe(check.subPages, {
+            unread: "analyticsChart.shareDetailSubPagesUnread",
+            one: "analyticsChart.shareDetailSubPagesOne",
+            many: "analyticsChart.shareDetailSubPages",
+          }),
+      ].filter((part): part is string => Boolean(part));
+      const blocked =
+        check.page.block.length > 0 || (check.subPages?.block.length ?? 0) > 0;
+      if (blocked) parts.push(t("analyticsChart.blockedTable"));
+      const screens = designShareDetail(designScreenShare.check(to), t);
+      if (screens) parts.push(screens);
+      return parts.length > 0 ? parts.join(" ") : null;
+    },
+    [designScreenShare, shareCheck, t],
+  );
   const [shareInitialTab, setShareInitialTab] = useState("share");
   const shareActionRef = useRef<ShareButtonActionHandle>(null);
-  const agentLevel = useAgentLevel(documentId, agentTextLocked);
+  const agentLevel = useAgentLevel(documentId, savedAgentLevel);
   const [autoSync, setAutoSync] = useLocalStorage(
     `notion-auto-sync:${documentId}`,
     false,
@@ -1429,13 +1702,16 @@ export function DocumentToolbar({
       if (nextOpen) return;
       setShareRequested(false);
       setShareInitialTab("share");
-      if (shareInMenu && shareRequested) {
+      if ((shareInMenu || floating) && shareRequested) {
         if (shareFocusFrameRef.current != null) {
           cancelAnimationFrame(shareFocusFrameRef.current);
         }
         shareFocusFrameRef.current = requestAnimationFrame(() => {
           shareFocusFrameRef.current = null;
-          pageActionsButtonRef.current?.focus();
+          (floating
+            ? floatShareTriggerRef
+            : pageActionsButtonRef
+          ).current?.focus();
         });
       }
       if (!openShareOnLoad) return;
@@ -1450,6 +1726,7 @@ export function DocumentToolbar({
       );
     },
     [
+      floating,
       location.pathname,
       location.search,
       navigate,
@@ -1624,6 +1901,34 @@ export function DocumentToolbar({
   );
 
   const shareLabel = t("editor.toolbar.share");
+  const floatShareClassName = cn(
+    "rounded-[8px] px-2.5",
+    touch ? "h-11" : "h-8",
+  );
+  const floatShareTrigger = (
+    <span
+      className="flex shrink-0"
+      onPointerDownCapture={() => {
+        shareClosedByTriggerRef.current = shareMounted;
+      }}
+    >
+      <ShareTrigger
+        ref={floatShareTriggerRef}
+        className={floatShareClassName}
+        emphasis="ghost"
+        aria-expanded={shareMounted}
+        aria-label={shareLabel}
+        label={shareLabel}
+        onPress={() => {
+          if (shareClosedByTriggerRef.current) {
+            shareClosedByTriggerRef.current = false;
+            return;
+          }
+          setShareRequested(true);
+        }}
+      />
+    </span>
+  );
   const unopenedShareControl = (
     <JoinedShareControl
       appearance={inWidget ? "joined" : "plain"}
@@ -1655,13 +1960,13 @@ export function DocumentToolbar({
       {/* As the toolbar narrows, the Edited label goes first, then the Suggesting label, then controls fold by `toolbarFoldLevel`;
           the breadcrumb folds its ancestors before the page title drops below
           a readable width. */}
-      <div
-        ref={toolbarRef}
+      <DocumentToolbarBar
+        floating={floating}
+        toolbarRef={toolbarRef}
         className={cn(
           "relative z-10 flex h-12 shrink-0 items-center bg-background @container/toolbar",
           shareInMenu ? "gap-1 px-2" : "gap-3 px-4",
         )}
-        data-editor-selection-continuation=""
       >
         {sidebarTrigger}
         {!compact ? (
@@ -1679,7 +1984,12 @@ export function DocumentToolbar({
             }}
           />
         ) : null}
-        <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-1">
+        <DocumentToolbarControls
+          floating={floating}
+          slot={previewControls?.slot ?? null}
+          inert={inert}
+          owner={pageEditorOwner}
+        >
           {editedLabel && !compact ? (
             historyAvailable ? (
               <button
@@ -1732,28 +2042,34 @@ export function DocumentToolbar({
             </div>
           ) : null}
 
-          {panelTabs.length ? (
+          {phoneBar || floating ? null : pageChecksCount}
+          {barPanelTabs.length ? (
             <>
               <DocumentPanelTabs
-                tabs={panelTabs}
+                tabs={barPanelTabs}
                 activeTab={utilityPanel}
                 openCommentCount={openCommentCount}
-                plain={phoneBar}
+                checksToLookAt={phoneBar ? checksToLookAt : 0}
+                plain={phoneBar || floating}
+                compact={floating && !touch}
                 panelId={panelId}
                 commentsTriggerRef={commentsTriggerRef}
                 onTabChange={onUtilityPanelChange}
               />
-              <div
-                aria-hidden="true"
-                className="mx-1.5 h-4 w-px shrink-0 bg-border"
-                data-document-toolbar-divider
-              />
+              {floating ? null : (
+                <div
+                  aria-hidden="true"
+                  className="mx-1.5 h-4 w-px shrink-0 bg-border"
+                  data-document-toolbar-divider
+                />
+              )}
             </>
           ) : null}
 
           {shareAvailable &&
           !isLocalFileDocument &&
           !shareInMenu &&
+          !floating &&
           !inWidget ? (
             <AgentLevelNote
               level={agentLevel.level}
@@ -1766,7 +2082,9 @@ export function DocumentToolbar({
                 <DropdownMenu modal={false}>
                   <DropdownMenuTrigger asChild>
                     <ShareTrigger
-                      className="h-9 rounded-lg px-3"
+                      className={
+                        floating ? floatShareClassName : "h-8 rounded-md px-3"
+                      }
                       emphasis="ghost"
                       pending={shareLocalFile.isPending}
                       disabled={shareLocalFile.isPending}
@@ -1792,14 +2110,33 @@ export function DocumentToolbar({
                 </DropdownMenu>
               )
             ) : (
-              <Suspense fallback={shareInMenu ? null : unopenedShareControl}>
+              <Suspense
+                fallback={
+                  floating
+                    ? floatShareTrigger
+                    : shareInMenu
+                      ? null
+                      : unopenedShareControl
+                }
+              >
+                {floating ? floatShareTrigger : null}
                 {shareRequested || openShareOnLoad ? (
                   <ShareButton
                     resourceType="document"
                     resourceId={documentId}
                     resourceTitle={documentTitle}
                     actionRef={shareActionRef}
-                    hideTrigger={shareInMenu}
+                    hideTrigger={shareInMenu || floating}
+                    {...(floating
+                      ? {
+                          anchor: (
+                            <span
+                              aria-hidden="true"
+                              className="-ms-0.5 w-0 shrink-0 self-stretch"
+                            />
+                          ),
+                        }
+                      : {})}
                     shareUrl={shareUrl}
                     mobileSheet
                     triggerContent={shareLabel}
@@ -1815,6 +2152,8 @@ export function DocumentToolbar({
                     hideSendTo
                     defaultOpen={shareRequested || openShareOnLoad}
                     onOpenChange={handleDbShareOpenChange}
+                    confirmVisibility={confirmChartAudience}
+                    visibilityConfirmDetail={chartShareDetail}
                     visibilityCopy={{
                       private: {
                         description: t("editor.toolbar.privateLinkCanView"),
@@ -1828,6 +2167,13 @@ export function DocumentToolbar({
                         description: t("editor.toolbar.publicLinkCanView"),
                       },
                     }}
+                    publicFollowersLabel={(count, more) =>
+                      more
+                        ? t("editor.toolbar.publicSubPagesMore", { count })
+                        : count === 1
+                          ? t("editor.toolbar.publicSubPagesOne")
+                          : t("editor.toolbar.publicSubPages", { count })
+                    }
                     hideInSearchControl={
                       inWidget
                         ? undefined
@@ -1900,7 +2246,7 @@ export function DocumentToolbar({
                           }
                     }
                   />
-                ) : shareInMenu ? null : (
+                ) : shareInMenu || floating ? null : (
                   unopenedShareControl
                 )}
 
@@ -1983,8 +2329,12 @@ export function DocumentToolbar({
                     <button
                       ref={pageActionsRef}
                       className={cn(
-                        "flex items-center justify-center rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground",
-                        phoneBar ? "size-11" : "size-9",
+                        "flex items-center justify-center text-muted-foreground hover:bg-accent hover:text-foreground",
+                        floating
+                          ? cn("rounded-[8px]", touch ? "size-11" : "size-8")
+                          : phoneBar
+                            ? "size-11 rounded-lg"
+                            : "size-8 rounded-md",
                         // Folded, the menu holds Stop suggesting, so it shows
                         // its state.
                         suggestingInMenu &&
@@ -2032,7 +2382,7 @@ export function DocumentToolbar({
                 event.preventDefault();
                 // Escape goes back to ⋮ unless a text selection took focus back.
                 if (
-                  pageActionsEscapedRef.current &&
+                  (pageActionsEscapedRef.current || floating) &&
                   globalThis.document.activeElement === globalThis.document.body
                 ) {
                   pageActionsButtonRef.current?.focus();
@@ -2040,7 +2390,62 @@ export function DocumentToolbar({
                 pageActionsEscapedRef.current = false;
               }}
             >
-              {shareInMenu ? (
+              {floating ? (
+                <>
+                  {previewControls?.rowMenu ? (
+                    <>
+                      <DropdownMenuGroup>
+                        {previewControls.rowMenu}
+                      </DropdownMenuGroup>
+                      <DropdownMenuSeparator />
+                    </>
+                  ) : null}
+                  <DropdownMenuGroup>
+                    {panelTabs
+                      .filter(
+                        (tab) =>
+                          tab === "info" ||
+                          (tab === "comments" && discussionInMenu),
+                      )
+                      .map((tab) => (
+                        <DropdownMenuItem
+                          key={tab}
+                          onSelect={() =>
+                            onUtilityPanelChange(
+                              utilityPanel === tab ? null : tab,
+                              true,
+                            )
+                          }
+                        >
+                          <span className="min-w-0 flex-1 truncate">
+                            {tab === "info"
+                              ? t("editor.toolbar.info")
+                              : t("comments.discussion")}
+                          </span>
+                          {tab === "comments" && openCommentCount > 0 ? (
+                            <span className="text-xs font-semibold tabular-nums text-muted-foreground">
+                              {openCommentCount > 99 ? "99+" : openCommentCount}
+                            </span>
+                          ) : null}
+                          {utilityPanel === tab ? (
+                            <IconCheck
+                              aria-hidden="true"
+                              className="text-muted-foreground"
+                            />
+                          ) : null}
+                        </DropdownMenuItem>
+                      ))}
+                    {shareAvailable ? (
+                      <DropdownMenuItem
+                        onSelect={() => void handleCopyPageLink()}
+                      >
+                        {t("editor.toolbar.copyPageLink")}
+                      </DropdownMenuItem>
+                    ) : null}
+                  </DropdownMenuGroup>
+                  <DropdownMenuSeparator />
+                </>
+              ) : shareInMenu ? (
                 <>
                   <DropdownMenuGroup>
                     {!isLocalFileDocument ? (
@@ -2305,43 +2710,11 @@ export function DocumentToolbar({
                           {/* Conflict is shown via NotionConflictBanner above the title */}
 
                           <div className="p-1.5">
-                            <button
-                              onClick={() => setAutoSync(!autoSync)}
-                              className="w-full flex items-center gap-2 px-3 py-1.5 text-xs hover:bg-accent rounded-md"
-                            >
-                              <IconRefresh
-                                size={12}
-                                className={
-                                  autoSync
-                                    ? "text-emerald-500"
-                                    : "text-muted-foreground"
-                                }
-                              />
-                              <span
-                                className={
-                                  autoSync
-                                    ? "text-foreground font-medium"
-                                    : "text-muted-foreground"
-                                }
-                              >
-                                {t("editor.toolbar.autoSync")}
-                              </span>
-                              <span
-                                className={cn(
-                                  "ml-auto h-4 w-7 rounded-full relative",
-                                  autoSync
-                                    ? "bg-emerald-500"
-                                    : "bg-muted-foreground/30",
-                                )}
-                              >
-                                <span
-                                  className={cn(
-                                    "absolute top-0.5 h-3 w-3 rounded-full bg-white",
-                                    autoSync ? "right-0.5" : "left-0.5",
-                                  )}
-                                />
-                              </span>
-                            </button>
+                            <AutoSyncToggle
+                              label={t("editor.toolbar.autoSync")}
+                              checked={autoSync}
+                              onCheckedChange={setAutoSync}
+                            />
                             <button
                               onClick={handlePull}
                               disabled={isWorking}
@@ -2573,8 +2946,8 @@ export function DocumentToolbar({
               ) : null}
             </DropdownMenuContent>
           </DropdownMenu>
-        </div>
-      </div>
+        </DocumentToolbarControls>
+      </DocumentToolbarBar>
       {inWidget ? null : (
         <>
           <AlertDialog

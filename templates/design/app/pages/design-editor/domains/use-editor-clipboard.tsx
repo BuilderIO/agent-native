@@ -52,9 +52,14 @@ import {
 } from "@/lib/design-import";
 import { uploadDesignVideoFile } from "@/lib/design-media-upload";
 import {
+  findDesignToolPasteHtml,
+  type DesignToolPaste,
+} from "@/lib/design-tool-paste";
+import {
   dismissFigmaPasteImageNotice,
   figmaPasteImageNoticeDismissed,
 } from "@/lib/figma-paste-image-notice";
+import { isSvgFile } from "@/lib/svg-paste";
 
 import { measurePreparedCloneVisualOffset } from "../clone-and-pen-edit";
 import {
@@ -69,15 +74,16 @@ import { runDuplicateSelection } from "../commands/duplicate-selection";
 import {
   adoptDesignClipboardPayloadIntoRefs,
   runCanvasClipboardRelayPaste,
+  runDesignToolPaste,
   runEditorPaste,
 } from "../commands/editor-paste";
 import { runGetSelectedLayerSnapshots } from "../commands/get-selected-layer-snapshots";
 import { runGroupSelection } from "../commands/group-selection";
+import { runImportDesignToolPasteIntoDesign } from "../commands/import-design-tool-paste-into-design";
 import {
-  runImportFigmaClipboardIntoDesign,
+  runInsertFigmaPasteLayers,
   type FigmaPasteLayerInsert,
-} from "../commands/import-figma-clipboard-into-design";
-import { runInsertFigmaPasteLayers } from "../commands/insert-figma-paste-layers";
+} from "../commands/insert-figma-paste-layers";
 import { runPasteCopiedScreens } from "../commands/paste-copied-screens";
 import { runPasteOverSelection } from "../commands/paste-over-selection";
 import {
@@ -237,7 +243,6 @@ export function useEditorClipboard({
     getScreenContent,
   } = editorCanvasAndScreens;
   const {
-    previousMotionFileIdRef,
     zoom,
     canvasContainerRef,
     selectedElementLayerId,
@@ -246,11 +251,9 @@ export function useEditorClipboard({
     replacePreviewContent,
     syncLiveScreenSnapshotPreview,
     deleteRuntimeElement,
-    remapMotionTracksForClone,
   } = editorLiveEditsAndPresence;
   const {
     contentHistorySelectionAfterRef,
-    pruneMotionTracksByNodeId,
     applyLocalContentUpdate,
     applyFileContentUpdate,
   } = editorContentAndComponents;
@@ -453,7 +456,6 @@ export function useEditorClipboard({
   const pastedClipboardLayerSourcesRef = useRef(
     new Map<string, PastedClipboardLayerSource>(),
   );
-  const figmaPasteImportingRef = useRef(false);
   const [figmaHydrationOpen, setFigmaHydrationOpen] = useState(false);
   const [figmaHydrationFileIds, setFigmaHydrationFileIds] = useState<string[]>(
     [],
@@ -771,7 +773,6 @@ export function useEditorClipboard({
           pendingLocalFileContentsRef,
           publishAuthoritativeClipboardMutation,
           refreshClipboardFromSystemClipboard,
-          remapMotionTracksForClone,
           runtimeStructureInsertRevisionRef,
           selectInsertedLayers,
           selectedCanvasSelector,
@@ -808,7 +809,6 @@ export function useEditorClipboard({
       pasteCopiedScreens,
       publishAuthoritativeClipboardMutation,
       refreshClipboardFromSystemClipboard,
-      remapMotionTracksForClone,
       selectInsertedLayers,
       selectedCanvasSelector,
       selectedElement,
@@ -919,31 +919,65 @@ export function useEditorClipboard({
     [id, queryClient],
   );
 
-  const importFigmaClipboardIntoDesign = useCallback(
-    async (content: string) =>
-      runImportFigmaClipboardIntoDesign(
+  const designToolPasteBusyRef = useRef(false);
+
+  const mirrorPastedImage = useCallback(
+    async (url: string, key: string): Promise<string> => {
+      if (!canUploadDesignMedia) throw new Error("file storage is not set up");
+      const result = (await callAction("upload-image", {
+        url,
+        idempotencyKey: key,
+      })) as { url?: string; error?: string };
+      if (!result.url) throw new Error(result.error ?? "the upload failed");
+      return result.url;
+    },
+    [canUploadDesignMedia],
+  );
+
+  const settlePastedImage = useCallback(
+    async (key: string, mode: "release" | "delete"): Promise<void> => {
+      const result = (await callAction("upload-image", {
+        idempotencyKey: key,
+        cleanup: mode,
+      })) as { error?: string; released?: boolean };
+      if (result.error) throw new Error(result.error);
+      // `released: false` means the receipt is still staged and would expire.
+      if (mode === "release" && result.released !== true) {
+        throw new Error("the upload was not confirmed as kept");
+      }
+    },
+    [],
+  );
+
+  const importDesignToolPaste = useCallback(
+    async (paste: DesignToolPaste) =>
+      runImportDesignToolPasteIntoDesign(
         {
           boardFileId,
           canEditDesign,
-          figmaPasteImportingRef,
           id,
           insertPasteLayers: insertFigmaPasteLayers,
+          mirrorImage: mirrorPastedImage,
+          settleImage: settlePastedImage,
           navigate,
           queryClient,
           resolvePasteScene: resolveFigmaPasteSceneForEditor,
           showPastedImagesNotice,
           t,
         },
-        content,
+        paste,
       ),
     [
       boardFileId,
       canEditDesign,
       id,
       insertFigmaPasteLayers,
+      mirrorPastedImage,
+      settlePastedImage,
       navigate,
       queryClient,
       resolveFigmaPasteSceneForEditor,
+      showPastedImagesNotice,
       t,
     ],
   );
@@ -1020,8 +1054,14 @@ export function useEditorClipboard({
         if (canEditDesign) toast.error(t("common.genericError"));
         return;
       }
-      if (content) {
-        void importFigmaClipboardIntoDesign(content);
+      const designTool = findDesignToolPasteHtml(content || html);
+      if (designTool) {
+        void runDesignToolPaste(designTool, {
+          canEditDesign,
+          designToolPasteBusyRef,
+          importDesignToolPaste,
+          t,
+        });
         return;
       }
       if (
@@ -1059,8 +1099,8 @@ export function useEditorClipboard({
       adoptDesignClipboardPayload,
       canEditDesign,
       handlePastedSvg,
+      importDesignToolPaste,
       handlePasteSelection,
-      importFigmaClipboardIntoDesign,
       t,
     ],
   );
@@ -1111,16 +1151,24 @@ export function useEditorClipboard({
     [uploadImageFileForHtml],
   );
 
+  const filesInsertableWithStorage = useCallback(
+    (files: File[]) => {
+      const insertable = canUploadDesignMedia
+        ? files
+        : files.filter((file) => isSvgFile(file));
+      if (insertable.length < files.length) requestFileStorageSetup();
+      return insertable;
+    },
+    [canUploadDesignMedia, requestFileStorageSetup],
+  );
+
   const handlePastedImageFiles = useCallback(
     (
       files: File[],
       target?: PastedImageFilesTarget | PastedImageFilesClientAnchor,
     ) => {
-      if (files.length === 0) return false;
-      if (!canUploadDesignMedia) {
-        requestFileStorageSetup();
-        return false;
-      }
+      const insertable = filesInsertableWithStorage(files);
+      if (insertable.length === 0) return false;
       return runPastedImageFiles(
         {
           activeFile,
@@ -1150,7 +1198,7 @@ export function useEditorClipboard({
           viewModeRef,
           zoom,
         },
-        files,
+        insertable,
         target,
       );
     },
@@ -1161,7 +1209,7 @@ export function useEditorClipboard({
       applyLocalContentUpdate,
       boardFileId,
       canEditDesign,
-      canUploadDesignMedia,
+      filesInsertableWithStorage,
       canvasFrameGeometryById,
       getFreshActiveContent,
       getFreshActivePreviewContent,
@@ -1175,7 +1223,6 @@ export function useEditorClipboard({
       selectionRevisionRef,
       selectInsertedLayers,
       t,
-      requestFileStorageSetup,
       uploadMediaFileForHtml,
       zoom,
     ],
@@ -1209,6 +1256,7 @@ export function useEditorClipboard({
                 x: (frame?.width ?? screen?.width ?? 0) / 2,
                 y: (frame?.height ?? screen?.height ?? 0) / 2,
               },
+              cascade: true,
             }
           : undefined,
       );
@@ -1228,11 +1276,8 @@ export function useEditorClipboard({
       targetFileId: string,
       localPoint: { x: number; y: number },
     ) => {
-      if (files.length === 0) return;
-      if (!canUploadDesignMedia) {
-        requestFileStorageSetup();
-        return;
-      }
+      const insertable = filesInsertableWithStorage(files);
+      if (insertable.length === 0) return;
       return runPastedImageFiles(
         {
           activeFile,
@@ -1262,7 +1307,7 @@ export function useEditorClipboard({
           viewModeRef,
           zoom,
         },
-        files,
+        insertable,
         { fileId: targetFileId, point: localPoint },
       );
     },
@@ -1273,7 +1318,7 @@ export function useEditorClipboard({
       applyLocalContentUpdate,
       boardFileId,
       canEditDesign,
-      canUploadDesignMedia,
+      filesInsertableWithStorage,
       canvasContainerRef,
       canvasFrameGeometryById,
       getFreshActiveContent,
@@ -1288,7 +1333,6 @@ export function useEditorClipboard({
       selectionRevisionRef,
       selectInsertedLayers,
       t,
-      requestFileStorageSetup,
       uploadMediaFileForHtml,
       viewModeRef,
       zoom,
@@ -1375,7 +1419,8 @@ export function useEditorClipboard({
           handlePastedFiles: handleDesignMediaFiles,
           handlePastedSvg,
           hasCanvasClipboard,
-          importFigmaClipboardIntoDesign,
+          designToolPasteBusyRef,
+          importDesignToolPaste,
           lastWrittenClipboardMarkerRef,
           lastWrittenClipboardPlainTextRef,
           t,
@@ -1389,7 +1434,7 @@ export function useEditorClipboard({
       handleDesignMediaFiles,
       handlePastedSvg,
       hasCanvasClipboard,
-      importFigmaClipboardIntoDesign,
+      importDesignToolPaste,
       t,
     ],
   );
@@ -1543,7 +1588,6 @@ export function useEditorClipboard({
       contentUndoStackRef,
       localContentUndoStackRef,
       overviewSelectedScreenIds,
-      remapMotionTracksForClone,
       runtimeStructureInsertRevisionRef,
       selectedCanvasSelector,
       selectedElement,
@@ -1596,8 +1640,6 @@ export function useEditorClipboard({
         getScreenContent,
         getSelectedLayerSnapshots,
         liveScreenSnapshotsById,
-        previousMotionFileIdRef,
-        pruneMotionTracksByNodeId,
         recordPendingLiveStructureEdit,
         onPendingPastedMediaDelete: cancelPendingPastedMedia,
         responsiveEditScopeRef,
@@ -1629,7 +1671,6 @@ export function useEditorClipboard({
       getScreenContent,
       getSelectedLayerSnapshots,
       liveScreenSnapshotsById,
-      pruneMotionTracksByNodeId,
       selectedElement,
       selectedLayerIdsState,
       syncLiveScreenSnapshotPreview,

@@ -2,7 +2,11 @@ import { useT } from "@agent-native/core/client/i18n";
 import { mcpConnectHostLabel } from "@agent-native/core/shared/mcp-connect-content";
 import type { TiptapComposerHandle } from "@agent-native/toolkit/composer";
 import { isCommentAnchorBlockType } from "@shared/comment-block-anchor";
-import { commentMentionsForText } from "@shared/comment-mentions";
+import {
+  commentMentionsForText,
+  isT3AgentMention,
+  t3AgentName,
+} from "@shared/comment-mentions";
 import { IconDots } from "@tabler/icons-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { toast } from "sonner";
@@ -25,10 +29,11 @@ import {
 } from "@/hooks/use-comments";
 
 import { AgentAvatar, modelDisplayName } from "./agent-identity";
-import { draftMention, useCommentDraft } from "./comment-drafts";
+import { draftImages, draftMention, useCommentDraft } from "./comment-drafts";
 import { CommentComposer } from "./CommentComposer";
 import { CommentConfirmDialog } from "./CommentConfirmDialog";
 import type { CommentIdentity } from "./CommentIdentity";
+import { CommentImages } from "./CommentImages";
 import { AddReactionButton, CommentReactionChips } from "./CommentReactions";
 import {
   CommentAgentBadge,
@@ -38,6 +43,7 @@ import {
   renderCommentBody,
   useCommentTimestamp,
 } from "./CommentRow";
+import { T3AgentRequestLine } from "./T3AgentRequestLine";
 
 /** Why delete-comment refused, by its error code. */
 const DELETE_REFUSALS: Record<string, string> = {
@@ -75,8 +81,10 @@ function focusAfterDelete(
 
 export function getAiCommentSource(
   submissionSource: string | null | undefined,
-): "mcp" | "agent" | null {
-  return submissionSource === "mcp" || submissionSource === "agent"
+): "mcp" | "agent" | "t3-code" | null {
+  return submissionSource === "mcp" ||
+    submissionSource === "agent" ||
+    submissionSource === "t3-code"
     ? submissionSource
     : null;
 }
@@ -93,7 +101,7 @@ export function AgentAttributionBadge({
   client,
   model,
 }: {
-  source: "mcp" | "agent";
+  source: "mcp" | "agent" | "t3-code";
   authorName: string;
   /** The MCP host id the agent's client reported, such as `claude-code`. */
   client?: string | null | undefined;
@@ -102,10 +110,18 @@ export function AgentAttributionBadge({
   const t = useT();
   const attribution = t("comments.aiAttribution", { name: authorName });
   const sourceLabel = t(
-    source === "mcp" ? "comments.aiSourceMcp" : "comments.aiSourceAgent",
+    source === "mcp"
+      ? "comments.aiSourceMcp"
+      : source === "t3-code"
+        ? "comments.aiSourceT3Code"
+        : "comments.aiSourceAgent",
   );
   const clientLabel =
-    source === "mcp" ? (mcpConnectHostLabel(client) ?? null) : null;
+    source === "t3-code"
+      ? (t3AgentName(client) ?? mcpConnectHostLabel(client) ?? null)
+      : source === "mcp"
+        ? (mcpConnectHostLabel(client) ?? null)
+        : null;
   const modelLabel = model ? modelDisplayName(model) : null;
   const title = modelLabel ?? clientLabel;
 
@@ -145,6 +161,10 @@ export function CommentAttributionBadge({ comment }: { comment: Comment }) {
       model={comment.author_model}
     />
   );
+}
+
+function isT3Tagging(comment: Comment) {
+  return comment.mentions.some(isT3AgentMention);
 }
 
 export function CommentEntry({
@@ -210,12 +230,14 @@ export function CommentEntry({
   );
   const [editing, setEditing] = useState(false);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
+  const savedImages = comment.attachments ?? [];
   const initialDraft = {
     text: comment.content,
     mentions: comment.mentions,
     aiDraft: null,
   };
   const draft = useCommentDraft(`edit:${comment.id}`, initialDraft);
+  const editImages = draft.draft.images ?? savedImages;
   const inputRef = useRef<TiptapComposerHandle>(null);
   const menuRef = useRef<HTMLButtonElement>(null);
   // Set once a delete lands: where focus goes when the row goes.
@@ -234,9 +256,23 @@ export function CommentEntry({
   const showMutationStatus =
     comment.mutation?.kind !== "resolve" || !comment.parent_id;
   const aiAuthored = comment.actorKind === "agent" && !!comment.author_model;
-  const visibleAuthor = aiAuthored
-    ? modelDisplayName(comment.author_model)
-    : (comment.author_name ?? comment.author_email.split("@")[0]);
+  const t3Line = isT3Tagging(comment) ? (
+    <T3AgentRequestLine commentId={comment.id} />
+  ) : null;
+  const aiSource = getAiCommentSource(comment.submission_source);
+  const personName = comment.author_name ?? comment.author_email.split("@")[0];
+  const visibleAuthor =
+    aiAuthored && aiSource === "t3-code"
+      ? t("comments.t3AgentAuthor", {
+          agent:
+            t3AgentName(comment.author_client) ??
+            mcpConnectHostLabel(comment.author_client) ??
+            modelDisplayName(comment.author_model),
+          name: personName,
+        })
+      : aiAuthored
+        ? modelDisplayName(comment.author_model)
+        : personName;
   const identity: CommentIdentity = aiAuthored
     ? {
         kind: "agent",
@@ -244,12 +280,26 @@ export function CommentEntry({
         run: {
           effort: comment.author_effort ?? null,
           ranAt: comment.created_at,
-          threadId: comment.submission_thread_id ?? null,
+          threadId:
+            aiSource === "t3-code"
+              ? null
+              : (comment.submission_thread_id ?? null),
           canOpen:
             !!currentUserEmail &&
             currentUserEmail.toLowerCase() ===
               comment.author_email.toLowerCase(),
         },
+        ...(aiSource
+          ? {
+              onBehalfOf: {
+                name:
+                  comment.author_name ??
+                  comment.author_email.replace(/@.*$/, ""),
+                source: aiSource,
+                client: comment.author_client,
+              },
+            }
+          : {}),
       }
     : {
         kind: "person",
@@ -359,6 +409,7 @@ export function CommentEntry({
         anchorSuffix: comment.anchor_suffix ?? undefined,
         anchorStartOffset: comment.anchor_start_offset ?? undefined,
         mentions: JSON.stringify(comment.mentions),
+        attachments: comment.attachments,
       });
       setCheckedUnresolvedOperationId(null);
       onCreatedCommentConfirmed?.(operationId);
@@ -381,8 +432,12 @@ export function CommentEntry({
   };
   // Compared as a save would store them: the editor reports a mention per
   // pill, the stored comment one per name.
+  const imagesEdited =
+    draft.draft.images !== undefined &&
+    JSON.stringify(draft.draft.images) !== JSON.stringify(savedImages);
   const edited =
     draft.draft.text.trim() !== comment.content.trim() ||
+    imagesEdited ||
     commentMentionsForText(
       draft.draft.text,
       draft.draft.mentions.map(draftMention),
@@ -407,6 +462,7 @@ export function CommentEntry({
                 submitted.text,
                 submitted.mentions.map(draftMention),
               ) ?? "[]",
+            ...(imagesEdited ? { attachments: draftImages(submitted) } : {}),
           },
           {
             onSuccess: close,
@@ -590,7 +646,9 @@ export function CommentEntry({
       }
       name={visibleAuthor}
       identity={identity}
-      badge={<CommentAttributionBadge comment={comment} />}
+      badge={
+        aiAuthored ? undefined : <CommentAttributionBadge comment={comment} />
+      }
       timestamp={{ ...time, dateTime: comment.created_at }}
       actions={
         (!feedLayout && addReaction) || menu || headerActions ? (
@@ -604,9 +662,10 @@ export function CommentEntry({
       }
       revealActions={revealActions}
       footer={
-        hasSaveStatus || footer || reactions.length || feedLayout ? (
+        hasSaveStatus || footer || reactions.length || feedLayout || t3Line ? (
           <div className="grid gap-1.5">
             {saveStatus}
+            {t3Line}
             {feedLayout ? (
               <div
                 className="flex flex-wrap items-center gap-1"
@@ -637,10 +696,14 @@ export function CommentEntry({
           <CommentComposer
             ref={inputRef}
             ariaLabel={t("comments.edit")}
+            t3Agents={false}
             value={draft.draft.text}
             onChange={draft.setText}
             mentions={draft.draft.mentions}
             onMentionsChange={draft.setMentions}
+            images={editImages}
+            onImagesChange={draft.setImages}
+            imageDocumentId={documentId}
             onSubmit={save}
             onEscape={cancel}
             confirmEscape={edited && !edit.isPending ? "edit" : false}
@@ -651,7 +714,10 @@ export function CommentEntry({
           />
         </div>
       ) : (
-        (body ?? renderCommentBody(comment.content, comment.mentions))
+        <>
+          {body ?? renderCommentBody(comment.content, comment.mentions)}
+          <CommentImages images={savedImages} />
+        </>
       )}
     </CommentRow>
   );

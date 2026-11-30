@@ -746,12 +746,39 @@ describe("SuggestionHighlight", () => {
     );
   });
 
+  it("marks the active inserted words over an insertion's resting look", () => {
+    const css = readFileSync(resolve(process.cwd(), "app/global.css"), {
+      encoding: "utf8",
+    });
+    const resting = css.match(
+      /\.content-editor \.suggestion-insert\[data-suggestion-widget\],[\s\S]*?\{([^}]*)\}/,
+    )?.[1];
+    const active = css.match(
+      /\.content-editor\s+\.suggestion-insert\.suggestion-inline-widget\.suggestion-highlight--active\[data-suggestion-widget\],[\s\S]*?\{([^}]*)\}/,
+    )?.[1];
+
+    expect(resting).toContain("background: hsl(var(--suggestion) / 0.12);");
+    expect(active).toContain("background: hsl(var(--suggestion) / 0.16);");
+    expect(active).toContain(
+      "box-shadow: inset 0 -2px hsl(var(--suggestion));",
+    );
+    expect(css).not.toMatch(
+      /\.suggestion-insert\.suggestion-highlight--active/,
+    );
+    expect(css).toMatch(
+      /\.content-editor\s+\.suggestion-block-widget\.suggestion-highlight--active\[data-suggestion-widget\]\s*\{\s*box-shadow: inset 3px 0 hsl\(var\(--suggestion\)\);/,
+    );
+    expect(css).toMatch(
+      /\.content-editor\s+\.suggestion-block-widget\.suggestion-highlight--active\[data-suggestion-widget\]:not\(\s*\.suggestion-delete-widget\s*\)\s*\{\s*text-decoration: none;\s*\}/,
+    );
+  });
+
   it("sets new words apart from the whole words they replace", () => {
     const css = readFileSync(resolve(process.cwd(), "app/global.css"), {
       encoding: "utf8",
     });
     expect(css).toMatch(
-      /\.content-editor\s+\.suggestion-inline-widget\.suggestion-insert--spaced\[data-suggestion-widget\]\s*\{[^}]*margin-inline-start: 0\.3em;/,
+      /\.content-editor\s+\.suggestion-inline-widget\.suggestion-insert--spaced\[data-suggestion-widget\]\s*\{[^}]*margin-inline-start: 0\.55em;/,
     );
 
     const text = "Clips keeps the recording you already made. Colour";
@@ -1621,28 +1648,40 @@ describe("SuggestionHighlight", () => {
     expect(deletion.type.toDOM().textContent).toBe("·⇥");
   });
 
-  it("makes contextual marked newlines visible in widgets", () => {
-    const source = "`Ec<br>ho`";
-    const editorState = setSpecs(state(), [
-      {
-        suggestionId: "context-code-break",
-        kind: "insert",
-        from: 1,
-        to: 1,
-        insertedText: source,
-        insertedPresentation: {
-          source,
-          from: 0,
-          to: source.length,
+  it.each([
+    ["`Ec`<br>`ho`", ["Ec", "ho"], 1],
+    ["`Ec<br>ho`", ["Ec<br>ho"], 0],
+  ])(
+    "shows contextual code %j in widgets as the page reads it",
+    (source, codes, breaks) => {
+      const editorState = setSpecs(state(), [
+        {
+          suggestionId: "context-code-break",
+          kind: "insert",
+          from: 1,
+          to: 1,
+          insertedText: source,
+          insertedPresentation: {
+            source,
+            from: 0,
+            to: source.length,
+          },
         },
-      },
-    ]);
-    const widget = suggestionHighlightKey
-      .getState(editorState)!
-      .decorations.find()[0] as any;
-    const dom = widget.type.toDOM();
-    expect(dom.querySelector("code")?.textContent).toBe("Ec↵ho");
-  });
+      ]);
+      const [widget] =
+        suggestionHighlightKey.getState(editorState)?.decorations.find() ?? [];
+      // A widget draws through its decoration's internal type.
+      const dom = (
+        widget as unknown as { type: { toDOM(): HTMLElement } } | undefined
+      )?.type.toDOM();
+      expect(
+        [...(dom?.querySelectorAll("code") ?? [])].map(
+          (code) => code.textContent,
+        ),
+      ).toEqual(codes);
+      expect(dom?.querySelectorAll("br")).toHaveLength(breaks);
+    },
+  );
 
   it("makes structural indentation visible in a zero-width widget", () => {
     const source = "\tParagraph";
@@ -2289,8 +2328,11 @@ describe("settling suggestions", () => {
         ".suggestion-settling-text .comment-highlight",
       );
       expect(highlight?.getAttribute("data-comment-thread")).toBe("second");
+      expect(highlight?.getAttribute("data-comment-threads")).toBe(
+        "first second",
+      );
       expect(highlight?.className).toBe(
-        "comment-highlight comment-highlight--active",
+        "comment-highlight comment-highlight--overlap comment-highlight--active",
       );
     } finally {
       view.destroy();
