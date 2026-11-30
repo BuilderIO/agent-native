@@ -149,3 +149,9 @@ The QA production build on hosted Linux Chromium 153 completed the native clipbo
 Median browser process-tree PSS was 0.816 GB for the empty editor, 1.006 GB after one box, 2.180 GB at five, 2.701 GB at ten, 3.177 GB at fifteen and 3.501 GB after reload. This is one complete QA session. The first post-close dashboard sample was 2.859 GB. The text workload was verified again after reopen. The optimization candidate remains on the QA branch because the trailing-newline layout and caret checks above need a production-safe fix. The measurements identify duplicate latency and the reopened browser working set as further optimization targets.
 
 [Full-editor records](./paste-isolation/full-editor.ndjson) · [Production-build QA run](https://github.com/BuilderIO/agent-native/actions/runs/46360735907)
+
+## Trailing-line caret follow-up
+
+The next candidate uses literal newlines for the body of a large paste into an empty pre-wrapped text layer. If the pasted text ends in a newline, it emits the final break and one marked browser editing placeholder. Unlike the word-break element, the extra break gives Chromium a caret position on the new line. The browser removes the placeholder when typing resumes.
+
+With the generated bridge from 81c49a637d and this candidate, Chromium 156 returned from the 1,253,868-byte clipboard paste in 0.571 s. Typing one character immediately afterwards and committing returned the exact SHA-256 of the novel with that character appended, including all trailing newlines. A small `A\\n` paste followed by typing `B` matched the original 36 px box and saved `A<br>B` in both builds. The candidate uses the original editing path for short pastes and nonempty text layers. [Full-editor verification](https://github.com/BuilderIO/agent-native/actions/runs/46362101773)
