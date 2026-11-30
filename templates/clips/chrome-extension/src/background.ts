@@ -2045,7 +2045,9 @@ async function armRecording(args: {
     settings.captureSurface === "camera" ? "browser" : settings.captureSurface;
   console.log("[clips-bg] arm: start", { mode, surface, tabId: tab.id });
   const pageTrackLab =
-    mode === "screen" && isWebPageUrl(tab.url)
+    mode === "screen" &&
+    settings.captureQuality !== "motion" &&
+    isWebPageUrl(tab.url)
       ? readRichRecordingsLab(settings)
       : Promise.resolve(false);
 
