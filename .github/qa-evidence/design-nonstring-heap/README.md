@@ -358,3 +358,18 @@ The longest wait was between returning from the fit handler and entering the cam
 The next trace marked individual editor hooks, view construction, and the canvas component. On Absolute 1, the Shift+2 keydown occupied the main renderer for 2,906 ms. The fit handler returned in 0.17 ms and the editor began rendering 0.14 ms later. The live-edits and presence hook interval took 410.49 ms, including a 49.49 ms minor collection. Files and saving took 54.77 ms, and layer models took 64.12 ms. The canvas component's own render took 7.16 ms.
 
 The largest interval was **2,222.03 ms** between the canvas component returning its JSX and the camera effect starting. That interval included a 155.94 ms major collection. The marks bound the interval and leave descendant render and commit work unresolved. The camera effect itself took 0.24 ms. The other two traced visits had corresponding intervals of 15.31 and 12.97 ms. Across three rounds, all workflow steps passed and no previews visibly refreshed. The worst reported visit frame was 3,032.9 ms. [Timing run](https://github.com/BuilderIO/agent-native/actions/runs/46425143550) · [Trace artifact](https://github.com/BuilderIO/agent-native/actions/runs/46425143550/artifacts/15381362940)
+
+### Direct camera command experiment
+
+An isolated QA build delivered zoom-to-selection to the mounted canvas through a typed callback. It reused the existing camera calculation, DOM transform update, and scheduled view commit. The original queued command handled an unmeasurable canvas. The existing camera command test file passed.
+
+On the three traced visits, the direct callback applied the DOM transform in 0.17–0.24 ms. On Absolute 1 it finished 0.44 ms after the fit handler started. In the preceding hosted trace on that screen, the camera effect started about 2.90 s after the handler began. These runs used separate hosted runners and timed DOM application. Physical display timing remains open.
+
+| 48-screen workload | Preceding traced build | Direct callback |
+| --- | ---: | ---: |
+| Completed rounds | 3 | 3 |
+| Failed interaction steps | 0 | 0 |
+| Visible transitions from preview to nothing | 0 | 2 |
+| Worst reported visit frame | 3,032.9 ms | 2,820.1 ms |
+
+The aggregate visit still showed slow interactions. The trace captured an independent 805.5 ms click dispatch. The direct callback run failed the visible preview continuity gate after two blank transitions. The candidate stays on its QA branch. The next candidate needs to preserve preview coverage when applying the transform. [Direct callback run](https://github.com/BuilderIO/agent-native/actions/runs/46428282715) · [Trace and runtime metrics](https://github.com/BuilderIO/agent-native/actions/runs/46428282715/artifacts/15384713010)
