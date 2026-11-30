@@ -694,6 +694,40 @@ describe("runStylesChange mixed relative margin deltas", () => {
     expect(commitVisualStyles).not.toHaveBeenCalled();
   });
 
+  it("keeps the unchanged properties of a relative patch for each target", () => {
+    const commitRelativeStyleDeltaToSelectedLayers = vi.fn(() => true);
+
+    runStylesChange(
+      {
+        commitInteractionStateStyles: () => false,
+        commitRelativeStyleDeltaToSelectedLayers,
+        commitStylesToSelectedLayers: () => false,
+        commitCapturedStyleTargets: () => {},
+        commitVisualStyles: vi.fn(),
+        handleClearBreakpointOverride: () => false,
+        previewInteractionStateStyles: () => {},
+        selectedCanvasSelectorCandidates: [],
+        selectedElement: null,
+        selectedLayerTargetsRef: { current: [] },
+        textEditingState: { active: false },
+      },
+      { width: "1px", flexShrink: "0" },
+      {
+        phase: "commit",
+        relativeDelta: 1,
+        relativeDeltaProperties: ["width"],
+        relativeConstantProperties: ["flexShrink"],
+      },
+    );
+
+    expect(commitRelativeStyleDeltaToSelectedLayers).toHaveBeenCalledWith(
+      "width",
+      1,
+      "commit",
+      { flexShrink: "0" },
+    );
+  });
+
   it("falls back to the absolute patch when no per-target delta is applied", () => {
     const commitVisualStyles = vi.fn();
     const styles = { marginLeft: "1px", marginRight: "1px" };

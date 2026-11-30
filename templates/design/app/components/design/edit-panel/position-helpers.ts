@@ -3,6 +3,8 @@ import {
   withCssColorOpacity,
 } from "@shared/color-utils";
 
+import { isMixedValue } from "./selection-helpers";
+
 export function cssLengthNumber(
   value: string | undefined,
   fallback = 0,
@@ -22,6 +24,7 @@ export function cssColorOrFallback(
   const normalized = value?.trim();
   if (
     !normalized ||
+    isMixedValue(normalized) ||
     normalized === "none" ||
     normalized === "transparent" ||
     normalized === "rgba(0, 0, 0, 0)"

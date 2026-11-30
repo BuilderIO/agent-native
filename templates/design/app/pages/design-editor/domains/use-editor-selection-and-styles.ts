@@ -986,6 +986,7 @@ export function useEditorSelectionAndStyles({
       property: string | string[],
       operation: number | ScrubRelativeExpression,
       pendingUndoGestureId?: string,
+      constantStyles?: Record<string, string>,
     ) => {
       if (!activeFile) return false;
       const canEditSelectedVisualLayers =
@@ -1030,6 +1031,7 @@ export function useEditorSelectionAndStyles({
         property,
         operation,
         pendingUndoGestureId,
+        constantStyles,
       );
     },
     [
@@ -1383,11 +1385,13 @@ export function useEditorSelectionAndStyles({
             property,
             operation,
             phase,
+            constantStyles,
           ) =>
             commitRelativeStyleDeltaToSelectedLayers(
               property,
               operation,
               pendingLiveStyleGestureIdForPhase(phase),
+              constantStyles,
             ),
           commitStylesToSelectedLayers: (styles, phase) =>
             commitStylesToSelectedLayers(

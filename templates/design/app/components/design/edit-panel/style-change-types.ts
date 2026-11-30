@@ -77,6 +77,7 @@ export interface StyleChangeMeta {
   relativeDelta?: number;
   relativeExpression?: ScrubRelativeExpression;
   relativeDeltaProperties?: string[];
+  relativeConstantProperties?: string[];
   interactionState?: InteractionState;
   breakpointReset?: { property: string; maxWidthPx: number };
   capturedStyleTargets?: CapturedStyleTarget[];
