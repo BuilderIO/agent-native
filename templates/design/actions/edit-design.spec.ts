@@ -148,13 +148,23 @@ describe("edit-design action schema", () => {
     expect(content).toBe(`<main><button>Start</button></main>`);
   });
 
-  it("tells the agent a rejected batch was not saved", () => {
+  it("rejects whitespace-variant duplicates after stripping stable ids", () => {
+    const content =
+      '<p  data-agent-native-node-id="one" >One</p><p data-agent-native-node-id="two" >One</p>';
+    const search = '<p data-agent-native-node-id="old" >One</p>';
     expect(() =>
-      applySearchReplaceEdits("<p>x</p><p>x</p>", [
-        { search: "x", replace: "y" },
+      applySearchReplaceEdits(content, [{ search, replace: "X" }]),
+    ).toThrow(/matched multiple places/);
+  });
+
+  it("tells the agent a rejected batch was not saved and how to recover", () => {
+    expect(() =>
+      applySearchReplaceEdits("<p>Hi</p>", [
+        { search: "<p>Hi</p>", replace: "<p>Yo</p>" },
+        { search: "Missing", replace: "X" },
       ]),
     ).toThrow(
-      /None of the edits in this batch were saved.*get-design-snapshot/,
+      /None of the edits in this batch were saved.*get-design-snapshot.*smaller sequential batches/s,
     );
   });
 

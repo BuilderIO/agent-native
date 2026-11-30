@@ -89,10 +89,21 @@ describe("applyEdits", () => {
     );
   });
 
-  it("rejects self-overlapping matches as ambiguous", () => {
-    expect(() => applyEdits(`aaa`, [{ search: `aa`, replace: `b` }])).toThrow(
+  it.each([
+    ["exact", "aaa", "aa"],
+    ["whitespace-flexible", "a a a", "a  a"],
+  ])("rejects overlapping %s matches", (_kind, content, search) => {
+    expect(() => applyEdits(content, [{ search, replace: "b" }])).toThrow(
       /matched 2 places/,
     );
+  });
+
+  it("treats offsets in one leading whitespace run as one flexible match", () => {
+    expect(
+      applyEdits("start\n    color: red; end", [
+        { search: "\n  color: red;", replace: " UPDATED" },
+      ]).content,
+    ).toBe("start UPDATED end");
   });
 
   it("throws ambiguous when both strategies find multiple matches", () => {
