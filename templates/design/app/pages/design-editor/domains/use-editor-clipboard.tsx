@@ -59,6 +59,7 @@ import {
   dismissFigmaPasteImageNotice,
   figmaPasteImageNoticeDismissed,
 } from "@/lib/figma-paste-image-notice";
+import { isSvgFile } from "@/lib/svg-paste";
 
 import { measurePreparedCloneVisualOffset } from "../clone-and-pen-edit";
 import {
@@ -1150,16 +1151,24 @@ export function useEditorClipboard({
     [uploadImageFileForHtml],
   );
 
+  const filesInsertableWithStorage = useCallback(
+    (files: File[]) => {
+      const insertable = canUploadDesignMedia
+        ? files
+        : files.filter((file) => isSvgFile(file));
+      if (insertable.length < files.length) requestFileStorageSetup();
+      return insertable;
+    },
+    [canUploadDesignMedia, requestFileStorageSetup],
+  );
+
   const handlePastedImageFiles = useCallback(
     (
       files: File[],
       target?: PastedImageFilesTarget | PastedImageFilesClientAnchor,
     ) => {
-      if (files.length === 0) return false;
-      if (!canUploadDesignMedia) {
-        requestFileStorageSetup();
-        return false;
-      }
+      const insertable = filesInsertableWithStorage(files);
+      if (insertable.length === 0) return false;
       return runPastedImageFiles(
         {
           activeFile,
@@ -1189,7 +1198,7 @@ export function useEditorClipboard({
           viewModeRef,
           zoom,
         },
-        files,
+        insertable,
         target,
       );
     },
@@ -1200,7 +1209,7 @@ export function useEditorClipboard({
       applyLocalContentUpdate,
       boardFileId,
       canEditDesign,
-      canUploadDesignMedia,
+      filesInsertableWithStorage,
       canvasFrameGeometryById,
       getFreshActiveContent,
       getFreshActivePreviewContent,
@@ -1214,7 +1223,6 @@ export function useEditorClipboard({
       selectionRevisionRef,
       selectInsertedLayers,
       t,
-      requestFileStorageSetup,
       uploadMediaFileForHtml,
       zoom,
     ],
@@ -1248,6 +1256,7 @@ export function useEditorClipboard({
                 x: (frame?.width ?? screen?.width ?? 0) / 2,
                 y: (frame?.height ?? screen?.height ?? 0) / 2,
               },
+              cascade: true,
             }
           : undefined,
       );
@@ -1267,11 +1276,8 @@ export function useEditorClipboard({
       targetFileId: string,
       localPoint: { x: number; y: number },
     ) => {
-      if (files.length === 0) return;
-      if (!canUploadDesignMedia) {
-        requestFileStorageSetup();
-        return;
-      }
+      const insertable = filesInsertableWithStorage(files);
+      if (insertable.length === 0) return;
       return runPastedImageFiles(
         {
           activeFile,
@@ -1301,7 +1307,7 @@ export function useEditorClipboard({
           viewModeRef,
           zoom,
         },
-        files,
+        insertable,
         { fileId: targetFileId, point: localPoint },
       );
     },
@@ -1312,7 +1318,7 @@ export function useEditorClipboard({
       applyLocalContentUpdate,
       boardFileId,
       canEditDesign,
-      canUploadDesignMedia,
+      filesInsertableWithStorage,
       canvasContainerRef,
       canvasFrameGeometryById,
       getFreshActiveContent,
@@ -1327,7 +1333,6 @@ export function useEditorClipboard({
       selectionRevisionRef,
       selectInsertedLayers,
       t,
-      requestFileStorageSetup,
       uploadMediaFileForHtml,
       viewModeRef,
       zoom,

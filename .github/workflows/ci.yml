@@ -75,8 +75,10 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
-          fetch-depth: 0
+          fetch-depth: 1
           filter: blob:none
+
+      - uses: ./.github/actions/fetch-pr-history
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -127,8 +129,10 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
-          fetch-depth: 0
+          fetch-depth: 1
           filter: blob:none
+
+      - uses: ./.github/actions/fetch-pr-history
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -186,8 +190,10 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
-          fetch-depth: 0
+          fetch-depth: 1
           filter: blob:none
+
+      - uses: ./.github/actions/fetch-pr-history
 
       - id: setup
         uses: ./.github/actions/setup-pnpm
@@ -643,6 +649,15 @@ jobs:
           key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
           restore-keys: playwright-${{ runner.os }}-
 
+      - name: Restore Vite dependency cache
+        timeout-minutes: 3
+        continue-on-error: true
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: templates/design/node_modules/.vite
+          key: vite-design-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'templates/design/package.json', 'templates/design/vite.config.ts') }}
+          restore-keys: vite-design-${{ runner.os }}-
+
       - name: Install Playwright Chromium
         run: pnpm exec playwright install --only-shell chromium
 
@@ -753,6 +768,15 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
           restore-keys: playwright-${{ runner.os }}-
+
+      - name: Restore Vite dependency cache
+        timeout-minutes: 3
+        continue-on-error: true
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: templates/design/node_modules/.vite
+          key: vite-design-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'templates/design/package.json', 'templates/design/vite.config.ts') }}
+          restore-keys: vite-design-${{ runner.os }}-
 
       - name: Install Playwright Chromium
         run: pnpm exec playwright install --only-shell chromium
@@ -928,6 +952,15 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
           restore-keys: playwright-${{ runner.os }}-
+
+      - name: Restore Vite dependency cache
+        timeout-minutes: 3
+        continue-on-error: true
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: templates/design/node_modules/.vite
+          key: vite-design-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'templates/design/package.json', 'templates/design/vite.config.ts') }}
+          restore-keys: vite-design-${{ runner.os }}-
 
       - name: Install Playwright Chromium
         run: pnpm exec playwright install --only-shell chromium
@@ -2463,7 +2496,11 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
-          fetch-depth: 0
+          fetch-depth: 1
+          filter: blob:none
+
+      - uses: ./.github/actions/fetch-pr-history
+
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "24"
@@ -2487,7 +2524,11 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
-          fetch-depth: 0
+          fetch-depth: 1
+          filter: blob:none
+
+      - uses: ./.github/actions/fetch-pr-history
+
       - uses: ./.github/actions/setup-pnpm
         with:
           restore-dist-cache: "true"
@@ -2530,7 +2571,11 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
-          fetch-depth: 0
+          fetch-depth: 1
+          filter: blob:none
+
+      - uses: ./.github/actions/fetch-pr-history
+
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "24"
@@ -2557,7 +2602,10 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
-          fetch-depth: 0
+          fetch-depth: 1
+          filter: blob:none
+
+      - uses: ./.github/actions/fetch-pr-history
 
       - uses: ./.github/actions/setup-pnpm
         with:

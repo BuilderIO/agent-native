@@ -8361,6 +8361,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     nodeId: string;
     repeat: BeginTextEditRepeat | null;
     force: boolean;
+    isTextCreation: boolean;
     commitImmediately: boolean;
     deadline: number;
     raf: number;
@@ -9424,7 +9425,11 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     function collectLiveSourceElements(root: Node): void {
       if (root.nodeType !== 1) return;
       var element = root as Element;
-      if (isTemplateCloneElement(element, templateSiblingsByParent)) return;
+      if (
+        element !== body &&
+        repeatTemplateOwning(element, templateSiblingsByParent)
+      )
+        return;
       var nodeId = element.getAttribute("data-agent-native-node-id");
       if (nodeId) {
         var matches = liveNodes.get(nodeId);
@@ -9457,7 +9462,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       var element = matches[0]!;
       if (
         !isSourceOwned(element) ||
-        isTemplateCloneElement(element, templateSiblingsByParent) ||
         element.tagName.toLowerCase() !== entry.tagName
       ) {
         return;
@@ -18081,7 +18085,70 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     selection.addRange(range);
   }
 
-  function normalizeNestedIdenticalSpans(root: Element | null): void {
+  function unwrapLineBlocksIntoBreaks(
+    root: Element,
+    authoredElements: Element[],
+  ): void {
+    var parents = [root].concat(
+      Array.prototype.slice.call(root.querySelectorAll("*")),
+    ) as Element[];
+    for (var p = parents.length - 1; p >= 0; p -= 1) {
+      var parent = parents[p];
+      var children = Array.prototype.slice.call(parent.childNodes) as Node[];
+      var previousWasBlock = false;
+      for (var i = 0; i < children.length; i += 1) {
+        var child = children[i];
+        if (
+          i === 0 &&
+          parent === root &&
+          child.nodeName === "BR" &&
+          authoredElements.indexOf(child as Element) === -1 &&
+          children[1] &&
+          children[1].nodeName === "DIV" &&
+          authoredElements.indexOf(children[1] as Element) === -1
+        ) {
+          parent.removeChild(child);
+          continue;
+        }
+        var block =
+          child.nodeType === 1 &&
+          (child as Element).tagName === "DIV" &&
+          authoredElements.indexOf(child as Element) === -1;
+        if (i > 0 && (block || previousWasBlock)) {
+          parent.insertBefore(document.createElement("br"), child);
+        }
+        if (block) {
+          var el = child as Element;
+          var leaf: Node = el;
+          var authored = false;
+          while (leaf.childNodes.length === 1 && leaf.firstChild) {
+            leaf = leaf.firstChild;
+            if (
+              leaf.nodeType === 1 &&
+              authoredElements.indexOf(leaf as Element) !== -1
+            )
+              authored = true;
+          }
+          if (
+            i < children.length - 1 &&
+            leaf.nodeName === "BR" &&
+            !authored &&
+            el.firstChild
+          ) {
+            el.removeChild(el.firstChild);
+          }
+          while (el.firstChild) parent.insertBefore(el.firstChild, el);
+          parent.removeChild(el);
+        }
+        previousWasBlock = block;
+      }
+    }
+  }
+
+  function normalizeNestedIdenticalSpans(
+    root: Element | null,
+    authoredElements: Element[],
+  ): void {
     if (!root) return;
     var spans = Array.prototype.slice.call(root.querySelectorAll("span"));
     for (var i = 0; i < spans.length; i += 1) {
@@ -18092,6 +18159,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         parent &&
         parent.nodeType === 1 &&
         (parent as Element).tagName === "SPAN" &&
+        authoredElements.indexOf(parent as Element) === -1 &&
         (parent as Element).childNodes.length === 1 &&
         (parent as Element).getAttribute("style") ===
           span.getAttribute("style") &&
@@ -19347,7 +19415,13 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     return el as HTMLSpanElement;
   }
 
-  function applyTextRangeStyle(property: unknown, value: unknown): boolean {
+  var TEXT_BOX_STYLE_PROPERTIES = new Set(["width", "height", "white-space"]);
+
+  function applyTextRangeStyle(
+    property: unknown,
+    value: unknown,
+    layerTarget?: HTMLElement,
+  ): "box" | "text" | false {
     var target = activeTextEditEl || suspendedTextEditRange?.target || null;
     if (!target || !property) return false;
     var selection: Selection | null = window.getSelection
@@ -19367,10 +19441,15 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     if (!range || range.collapsed || !rangeBelongsToElement(range, target)) {
       return false;
     }
-    // A style for all of the text is the layer's own style, never a
-    // span around every character.
+    var cssProperty = normalizeCssPropertyName(property);
+    if (TEXT_BOX_STYLE_PROPERTIES.has(cssProperty)) {
+      return (
+        applyTextLayerStyle(layerTarget || target, cssProperty, value, false) &&
+        "box"
+      );
+    }
     if (rangeCoversWholeText(range, target)) {
-      return applyWholeTextStyle(target, property, value);
+      return applyTextLayerStyle(target, cssProperty, value, true) && "text";
     }
     if (
       selection.rangeCount === 0 ||
@@ -19384,6 +19463,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var reused = exactCoverSpanForRange(range);
     if (reused) {
       if (!applyInlineStyleProperty(reused, property, value)) return false;
+      unwrapTagsResettingStyle(reused, property, value);
       selection.removeAllRanges();
       var reusedRange = document.createRange();
       reusedRange.selectNodeContents(reused);
@@ -19393,7 +19473,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       } else if (suspendedTextEditRange?.target === target) {
         suspendedTextEditRange.range = reusedRange.cloneRange();
       }
-      return true;
+      return "text";
     }
     var span = document.createElement("span");
     applyInlineStyleProperty(span, property, value);
@@ -19405,6 +19485,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       span.appendChild(contents);
       range.insertNode(span);
     }
+    unwrapTagsResettingStyle(span, property, value);
     selection.removeAllRanges();
     var nextRange = document.createRange();
     nextRange.selectNodeContents(span);
@@ -19414,7 +19495,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     } else if (suspendedTextEditRange?.target === target) {
       suspendedTextEditRange.range = nextRange.cloneRange();
     }
-    return true;
+    return "text";
   }
 
   var TEXT_EDIT_FORMATS: Record<
@@ -19485,26 +19566,49 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     return !!text.trim() && range.toString() === text;
   }
 
-  // Styles the text layer itself and commits it as a layer style; the same
-  // property on spans inside it would only override the new value, so it goes.
-  function applyWholeTextStyle(
-    target: HTMLElement,
+  function unwrapTagsResettingStyle(
+    root: Element,
     property: unknown,
     value: unknown,
-  ): boolean {
+  ): void {
     var cssProperty = normalizeCssPropertyName(property);
+    var valueText = String(value ?? "");
+    var tags = "";
+    if (cssProperty === "font-weight" && valueText !== "") {
+      if (valueText === "normal" || Number(valueText) < 600) tags = "b, strong";
+    } else if (cssProperty === "font-style" && valueText === "normal") {
+      tags = "i, em";
+    }
+    if (!tags) return;
+    Array.prototype.forEach.call(
+      root.querySelectorAll(tags),
+      function (child: Element) {
+        child.replaceWith(...Array.from(child.childNodes));
+      },
+    );
+  }
+
+  function applyTextLayerStyle(
+    target: HTMLElement,
+    cssProperty: string,
+    value: unknown,
+    replaceTextRunOverrides: boolean,
+  ): boolean {
     if (!cssProperty) return false;
     var styles: Record<string, string> = {};
     styles[cssProperty] = String(value ?? "");
     var originalStyles = originalInlineStylesForPatch(target, styles);
     if (!applyInlineStyleProperty(target, cssProperty, value)) return false;
-    Array.prototype.forEach.call(
-      target.querySelectorAll("[style]"),
-      function (child: HTMLElement) {
-        child.style.removeProperty(cssProperty);
-        if (!child.getAttribute("style")) child.removeAttribute("style");
-      },
-    );
+    if (replaceTextRunOverrides) {
+      Array.prototype.forEach.call(
+        target.querySelectorAll("[style]"),
+        function (child: HTMLElement) {
+          child.style.removeProperty(cssProperty);
+          if (!child.getAttribute("style")) child.removeAttribute("style");
+        },
+      );
+      unwrapTagsResettingStyle(target, cssProperty, value);
+    }
     (window.parent as Window).postMessage(
       {
         type: "visual-style-change",
@@ -19525,7 +19629,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     if (!selection || selection.rangeCount === 0) return false;
     var range = selection.getRangeAt(0);
     var next = rangeFormatIsOn(range, spec) ? spec.off : spec.on;
-    return applyTextRangeStyle(spec.property, next);
+    return Boolean(applyTextRangeStyle(spec.property, next));
   }
 
   function showTransformBadge(
@@ -29214,6 +29318,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     true,
   );
   function openContextMenuUnlessCtrlDrag(e) {
+    if (e.target instanceof Node && activeTextEditEl?.contains(e.target))
+      return;
     var press = macCtrlPrimaryPress;
     if (!press) {
       openContextMenuAtEvent(e);
@@ -29441,6 +29547,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       modifierListenerWindows;
     modifierListenerWindows.get(window)?.cleanup();
     var onParentModifierKeyDown = function (e) {
+      if (e.key === "Escape" && cancelActiveBridgeDrag()) {
+        stopNativeInteraction(e);
+        return;
+      }
       if (!isApplePlatformBridge() && normalizedHotkeyChar(e) === "s") {
         if (!bridgeIgnoreAutoLayoutKeyPressed) {
           bridgeIgnoreAutoLayoutChangedAt = eventEpochMilliseconds(
@@ -29481,7 +29591,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     modifierListenerWindows.set(window, {
       cleanup: cleanupParentModifierListeners,
     });
-    window.addEventListener("unload", cleanupParentModifierListeners, {
+    window.addEventListener("pagehide", cleanupParentModifierListeners, {
       once: true,
     });
   } catch (_err) {
@@ -29776,10 +29886,15 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     return tag === "img" || tag === "svg" || tag === "canvas";
   }
 
+  type TextEditActivation = {
+    resumeBookmark?: { start: number; end: number; text: string };
+    isTextCreation?: boolean;
+  };
+
   function beginTextEditingFromEvent(
     e,
     forceTextEditing,
-    resumeBookmark?: { start: number; end: number; text: string },
+    { resumeBookmark, isTextCreation }: TextEditActivation = {},
   ) {
     if (activeTextEditEl && e.target && activeTextEditEl.contains(e.target))
       return;
@@ -29901,20 +30016,22 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var programmaticTextEdit = programmaticFlag;
     var originalText = target.textContent || "";
     var originalHtml = target.innerHTML || "";
+    var authoredElements = Array.prototype.slice.call(
+      target.querySelectorAll("*"),
+    ) as Element[];
     var originalMinWidth = target.style.minWidth;
     var originalMinHeight = target.style.minHeight;
-    var originalLineClamp = target.style.getPropertyValue("-webkit-line-clamp");
-    var originalLineClampPriority =
-      target.style.getPropertyPriority("-webkit-line-clamp");
-    var originalOverflow = target.style.getPropertyValue("overflow");
-    var originalOverflowPriority = target.style.getPropertyPriority("overflow");
-    var originalHeight = target.style.getPropertyValue("height");
-    var originalHeightPriority = target.style.getPropertyPriority("height");
     var computedTextStyle = window.getComputedStyle(target);
     var hasLineClamp = /^\d+$/.test(
       computedTextStyle.getPropertyValue("-webkit-line-clamp").trim(),
     );
-    var clampedTextEditHeight = "";
+    var textEditStyleOverrides: Array<[string, string]> = [];
+    if (hasLineClamp || computedTextStyle.textOverflow === "ellipsis") {
+      textEditStyleOverrides.push(
+        ["overflow-x", "visible"],
+        ["overflow-y", "visible"],
+      );
+    }
     if (hasLineClamp) {
       var verticalInset =
         computedTextStyle.boxSizing === "border-box"
@@ -29923,9 +30040,20 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
             parseFloat(computedTextStyle.paddingBottom || "0") +
             parseFloat(computedTextStyle.borderTopWidth || "0") +
             parseFloat(computedTextStyle.borderBottomWidth || "0");
-      clampedTextEditHeight =
-        Math.max(0, target.offsetHeight - verticalInset) + "px";
+      textEditStyleOverrides.push(
+        ["-webkit-line-clamp", "none"],
+        ["height", Math.max(0, target.offsetHeight - verticalInset) + "px"],
+      );
     }
+    var originalTextEditStyles = textEditStyleOverrides.map(function ([
+      property,
+    ]) {
+      return [
+        property,
+        target.style.getPropertyValue(property),
+        target.style.getPropertyPriority(property),
+      ] as const;
+    });
     var originalBorderColor = target.style.borderColor;
     var originalOutline = target.style.outline;
     var originalOutlineOffset = target.style.outlineOffset;
@@ -29965,11 +30093,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         "*",
       );
     }
-    if (hasLineClamp) {
-      target.style.setProperty("-webkit-line-clamp", "none", "important");
-      target.style.setProperty("overflow", "visible", "important");
-      target.style.setProperty("height", clampedTextEditHeight, "important");
-    }
+    textEditStyleOverrides.forEach(function ([property, value]) {
+      target.style.setProperty(property, value, "important");
+    });
     postTextEditingState(target, true);
 
     function finish(commit, preserveRangeForInspector) {
@@ -30006,35 +30132,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       target.style.outlineOffset = originalOutlineOffset;
       target.style.minWidth = originalMinWidth;
       target.style.minHeight = originalMinHeight;
-      if (hasLineClamp) {
-        if (originalLineClamp) {
-          target.style.setProperty(
-            "-webkit-line-clamp",
-            originalLineClamp,
-            originalLineClampPriority,
-          );
-        } else {
-          target.style.removeProperty("-webkit-line-clamp");
-        }
-        if (originalOverflow) {
-          target.style.setProperty(
-            "overflow",
-            originalOverflow,
-            originalOverflowPriority,
-          );
-        } else {
-          target.style.removeProperty("overflow");
-        }
-        if (originalHeight) {
-          target.style.setProperty(
-            "height",
-            originalHeight,
-            originalHeightPriority,
-          );
-        } else {
-          target.style.removeProperty("height");
-        }
-      }
+      originalTextEditStyles.forEach(function ([property, value, priority]) {
+        if (value) target.style.setProperty(property, value, priority);
+        else target.style.removeProperty(property);
+      });
       target.style.borderColor = originalBorderColor;
       setTextEditingPointerPassthrough(false);
       setSelectionOverlayResizeChromeVisible(true);
@@ -30063,7 +30164,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         refreshOverlays();
         return;
       }
-      normalizeNestedIdenticalSpans(target);
+      normalizeNestedIdenticalSpans(target, authoredElements);
+      unwrapLineBlocksIntoBreaks(target, authoredElements);
       var next = target.textContent || "";
       var nextHtml = target.innerHTML || "";
       refreshOverlays();
@@ -30071,7 +30173,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         target.isConnected &&
         (next !== originalText ||
           nextHtml !== originalHtml ||
-          (programmaticTextEdit && !hasTextCharacters(target)))
+          (isTextCreation && !hasTextCharacters(target)))
       ) {
         postTextContentChange(
           target,
@@ -30100,7 +30202,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     function refocusEmptyProgrammaticEdit() {
       if (
         emptyProgrammaticRefocusScheduled ||
-        !programmaticTextEdit ||
+        !isTextCreation ||
         (target.textContent || "").trim()
       ) {
         return false;
@@ -30149,7 +30251,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         return;
       }
       if (
-        programmaticTextEdit &&
+        isTextCreation &&
         metaOrCtrl &&
         !ev.altKey &&
         normalizedHotkeyChar(ev) === "z"
@@ -30322,8 +30424,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   function activateProgrammaticTextEdit(
     textTarget: HTMLElement,
     force: boolean,
-    resumeBookmark?: { start: number; end: number; text: string },
+    options: TextEditActivation = {},
   ): void {
+    var resumeBookmark = options.resumeBookmark;
     if (activeTextEditEl && activeTextEditEl === textTarget) {
       if (resumeBookmark) {
         var activeResumeRange = restoreTextRangeBookmark(
@@ -30362,7 +30465,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         stopImmediatePropagation: function () {},
       } as unknown as MouseEvent,
       force,
-      resumeBookmark,
+      options,
     );
   }
   var PENDING_BEGIN_TEXT_EDIT_MS = 5000;
@@ -30376,7 +30479,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         if (entry.buffer) postTextEditInsertResult(entry.nodeId, false);
       }
       if (!activeTextEditEl) {
-        activateProgrammaticTextEdit(node, entry.force);
+        activateProgrammaticTextEdit(node, entry.force, {
+          isTextCreation: entry.isTextCreation,
+        });
         var replayLanded = false;
         if (entry.buffer) {
           replayLanded =
@@ -30411,6 +30516,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     nodeId: string,
     repeat: BeginTextEditRepeat | null,
     force: boolean,
+    isTextCreation: boolean,
     insertText?: string,
     commitImmediately?: boolean,
   ): void {
@@ -30420,6 +30526,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       sameBeginTextEditRepeat(pendingBeginTextEdit.repeat, repeat)
     ) {
       pendingBeginTextEdit.force = pendingBeginTextEdit.force || force;
+      pendingBeginTextEdit.isTextCreation ||= isTextCreation;
       pendingBeginTextEdit.deadline = Date.now() + PENDING_BEGIN_TEXT_EDIT_MS;
       if (insertText) pendingBeginTextEdit.buffer += insertText;
       if (commitImmediately) pendingBeginTextEdit.commitImmediately = true;
@@ -30430,6 +30537,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       nodeId: nodeId,
       repeat: repeat,
       force: force,
+      isTextCreation,
       commitImmediately: commitImmediately === true,
       deadline: Date.now() + PENDING_BEGIN_TEXT_EDIT_MS,
       raf: window.requestAnimationFrame(pumpPendingBeginTextEdit),
@@ -30812,7 +30920,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       var resumeTarget = suspendedForResume.target;
       suspendedTextEditRange = null;
       textEditInspectorFocused = false;
-      activateProgrammaticTextEdit(resumeTarget, false, resumeBookmark);
+      activateProgrammaticTextEdit(resumeTarget, false, { resumeBookmark });
       return;
     }
     if (e.data.type === "design-hotkey") {
@@ -31014,6 +31122,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     }
     if (e.data.type === "begin-text-edit") {
       var forceBeginTextEdit = e.data.force === true;
+      var isTextCreation = e.data.isTextCreation === true;
       if ((readOnly || !textEditingEnabled) && !forceBeginTextEdit) return;
       var nodeId: string =
         typeof e.data.nodeId === "string" ? e.data.nodeId : "";
@@ -31029,6 +31138,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           nodeId,
           beginTextEditRepeat,
           forceBeginTextEdit,
+          isTextCreation,
           beginInsertText,
           beginCommitImmediately,
         );
@@ -31036,7 +31146,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         return;
       }
       cancelPendingBeginTextEdit();
-      activateProgrammaticTextEdit(textTarget, forceBeginTextEdit);
+      activateProgrammaticTextEdit(textTarget, forceBeginTextEdit, {
+        isTextCreation,
+      });
       var tookTarget = activeTextEditEl === textTarget;
       var beginInsertLanded = false;
       if (beginInsertText) {
@@ -32455,21 +32567,23 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       (!!activeTextEditEl ||
         !textEditStyleSelector ||
         candidatesForStyle.indexOf(textEditStyleSelector) !== -1);
-    if (
+    var appliedTextRangeStyle =
       prop &&
       styleChangeTargetsActiveTextEdit &&
-      applyTextRangeStyle(prop, val)
-    ) {
-      postTextContentChange(
-        textEditStyleTarget,
-        textEditStyleTarget!.textContent || "",
-        textEditStyleTarget!.innerHTML || "",
-        undefined,
-        undefined,
-        prop && e.data.relativeOperation
-          ? { [prop]: e.data.relativeOperation }
-          : undefined,
-      );
+      applyTextRangeStyle(prop, val, el as HTMLElement);
+    if (appliedTextRangeStyle && textEditStyleTarget) {
+      if (appliedTextRangeStyle === "text") {
+        postTextContentChange(
+          textEditStyleTarget,
+          textEditStyleTarget.textContent || "",
+          textEditStyleTarget.innerHTML || "",
+          undefined,
+          undefined,
+          e.data.relativeOperation
+            ? { [prop]: e.data.relativeOperation }
+            : undefined,
+        );
+      }
       postTextEditingState(
         textEditStyleTarget,
         !!activeTextEditEl,

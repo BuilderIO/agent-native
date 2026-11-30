@@ -125,8 +125,11 @@ export function readVisualScrubInputs(): ScrubInputDisplay[] {
   return [...mountedScrubInputs].map((read) => read());
 }
 
-export function cancelActiveScrubInputs() {
-  for (const cancel of [...activeScrubCancelCallbacks]) cancel();
+/** Cancels every scrub drag in progress. Returns whether any was active. */
+export function cancelActiveScrubInputs(): boolean {
+  const active = [...activeScrubCancelCallbacks];
+  for (const cancel of active) cancel();
+  return active.length > 0;
 }
 
 export function registerActiveScrubInput(cancel: () => void) {
