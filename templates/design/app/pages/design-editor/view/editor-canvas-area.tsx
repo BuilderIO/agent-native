@@ -231,8 +231,8 @@ export function renderEditorCanvasArea({
     activeLayerLocked,
     activeLayerHidden,
     activeLayerId,
-    handleToggleLayerLocked,
-    handleToggleLayerHidden,
+    handleToggleLockedForSelection,
+    handleToggleHiddenForSelection,
     handleCopyLayerLink,
   } = editorLayerActions;
   const { handleBooleanSubtractSelection } = editorSourceAndSync;
@@ -549,16 +549,8 @@ export function renderEditorCanvasArea({
         const layerId = getSingleSelectedRenamableLayerId();
         if (layerId) layersPanelRef.current?.beginRename(layerId);
       }}
-      onToggleLocked={() => {
-        if (activeLayerId) {
-          handleToggleLayerLocked(activeLayerId, !activeLayerLocked);
-        }
-      }}
-      onToggleHidden={() => {
-        if (activeLayerId) {
-          handleToggleLayerHidden(activeLayerId, !activeLayerHidden);
-        }
-      }}
+      onToggleLocked={handleToggleLockedForSelection}
+      onToggleHidden={handleToggleHiddenForSelection}
       onCopyProps={handleCopyProps}
       onPasteProps={handlePasteProps}
       onCopyAsPng={() => void handleCopyAsPng()}
