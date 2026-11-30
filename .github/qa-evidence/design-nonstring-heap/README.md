@@ -110,3 +110,16 @@ Payload counts sum the lengths of strings reachable through enumerable values in
 A one-off release after eight rounds dropped the post-GC editor reading from 651.54 MB to 625.10 MB after releasing inactive projections, then to 593.81 MB after releasing inactive parses. It shows that the caches held reclaimable data at that checkpoint. [One-off release run](https://github.com/BuilderIO/agent-native/actions/runs/46303043354)
 
 A paired experiment pruned old projection revisions and parse entries after every round. Both arms finished all eight rounds and revisited three screens, with zero failed steps and zero visible preview refreshes. Repeated pruning ended with 14 cached builds and 51,956 parsed elements, compared with 21 builds and 84,725 elements in the control. Despite the smaller caches, final editor heap moved from 624.93 MB to 621.34 MB, still above the 600 MB budget. After the revisit, it was 599.05 MB versus 597.37 MB. The immediate release and repeated-pruning results came from separate hosted sessions. Together they show that dropping these cache entries can reclaim memory at a checkpoint, with little sustained reduction in this tested workload. [Repeated-pruning run](https://github.com/BuilderIO/agent-native/actions/runs/46317238923)
+
+## Releasing HTML-keyed caches after editing
+
+The instrumented production build completed all eight rounds of the 48-screen duplicate-and-undo workload. No step failed and no visible preview refreshed during the workload. It ended above both renderer budgets. The diagnostic then sampled after forced GC during idle and after clearing ten HTML-keyed memo caches in the editor page.
+
+| Checkpoint | Editor JS heap, MB | All renderer JS heap, MB |
+| --- | ---: | ---: |
+| Initial idle | 668.03 | 702.83 |
+| Second idle | 668.12 | 702.91 |
+| After cache clear | 595.18 | 629.97 |
+| After settling | 595.24 | 630.03 |
+
+At the second idle checkpoint the caches held 158 entries with 131.72 million UTF-16 code units across keys. That sum counts each cache separately, including any shared source keys. The settled checkpoint recorded zero entries. Editor heap fell by 72.94 MB after the clear. The rendered workload finished before the clear and no subsequent editing was performed. This is a one-session intervention that identifies reclaimable memory. It leaves performance and correctness after practical cache eviction to verify. [Browser run and raw checkpoints](https://github.com/BuilderIO/agent-native/actions/runs/46376453325) · [Diagnostic implementation](https://github.com/BuilderIO/agent-native/commit/52ad80a54a98d94ad207107dc8d39ac9f6ee050a)
