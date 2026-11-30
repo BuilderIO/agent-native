@@ -136,23 +136,37 @@ export function imageAdjustmentFilter(
   filter: string | undefined,
   adjustments: ImageAdjustments,
 ): string {
-  const kept = withoutExposureFilter(filter && filter !== "none" ? filter : "")
-    .replace(/\b(?:contrast|saturate|opacity)\([^)]*\)/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-  const curves = (
+  const current = imageAdjustmentsFromFilter(filter);
+  const changed = (key: keyof ImageAdjustments) =>
+    adjustments[key] !== current[key];
+  const curveKeys = (
     Object.keys(ADJUSTMENT_STOPS) as Array<keyof typeof ADJUSTMENT_STOPS>
-  )
+  ).filter(changed);
+  const rewritten: string[] = curveKeys.map((key) => ADJUSTMENT_STOPS[key].fn);
+  if (changed("opacity")) rewritten.push("opacity");
+  let kept = filter && filter !== "none" ? filter : "";
+  if (changed("exposure")) kept = withoutExposureFilter(kept);
+  if (rewritten.length) {
+    kept = kept.replace(
+      new RegExp(`\\b(?:${rewritten.join("|")})\\([^)]*\\)`, "g"),
+      " ",
+    );
+  }
+  kept = kept.replace(/\s+/g, " ").trim();
+  const curves = curveKeys
     .filter((key) => adjustments[key] !== 0)
     .map((key) => {
       const { fn, stops } = ADJUSTMENT_STOPS[key];
       return `${fn}(${round(interpolate(stops, adjustments[key], 0), 3)})`;
     });
-  const exposure = adjustments.exposure
-    ? exposureFilterUrl(adjustments.exposure)
-    : "";
+  const exposure =
+    changed("exposure") && adjustments.exposure
+      ? exposureFilterUrl(adjustments.exposure)
+      : "";
   const opacity =
-    adjustments.opacity < 100 ? `opacity(${adjustments.opacity / 100})` : "";
+    changed("opacity") && adjustments.opacity < 100
+      ? `opacity(${adjustments.opacity / 100})`
+      : "";
   return (
     [kept, exposure, ...curves, opacity].filter(Boolean).join(" ") || "none"
   );
@@ -376,6 +390,11 @@ export function ImageElementFill({
     onStyleChange("filter", imageAdjustmentFilter(filter, next), { phase });
   };
   const hidden = adjustments.opacity === 0;
+  const opacityBeforeHideRef = useRef(100);
+  const toggleHidden = () => {
+    if (!hidden) opacityBeforeHideRef.current = adjustments.opacity;
+    adjust("opacity", hidden ? opacityBeforeHideRef.current : 0, "commit");
+  };
   const thumbnail = element.imageSource ? (
     <img
       src={element.imageSource}
@@ -490,7 +509,7 @@ export function ImageElementFill({
               ? t("editPanel.labels.showLayer")
               : t("editPanel.labels.hideLayer")
           }
-          onClick={() => adjust("opacity", hidden ? 100 : 0, "commit")}
+          onClick={toggleHidden}
           activateOnPointerDown
         >
           {hidden ? (
