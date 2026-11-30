@@ -6,12 +6,20 @@ Clips supplies recording control and visual evidence. Drive the application unde
 
 A person first selects a surface and arms one capture in Clips Desktop or the Chrome extension. The host stays bound to that surface and signed-in owner. Screen permissions remain visible OS/browser decisions. Arming does not start recording. A disconnected, consumed, or released surface needs rearming.
 
+One arm covers one capture: after a take ends, however it ends, ask the person to arm again before the next one. A host's `expiresAt` is a short lease the recorder renews while it stays armed, not a deadline for the take. The Chrome extension records at the quality the person chose before arming; a `captureMode` that doesn't match fails the take with a message asking the person to choose that quality and arm again. Clips Desktop records at the requested `captureMode`.
+
+Every reply from `start-capture`, `get-capture-session`, `stop-capture` and `mark-capture` has a `message` that names the state in plain words and the next step.
+
 1. Call `get-capture-capabilities` and choose the explicit connected, armed host.
 2. Call `start-capture` with its `hostId`, a new `requestId`, `captureMode` of `normal` or `motion`, and `maxDurationMs` (1–120 seconds). Retrying the same operation uses the same request ID and arguments.
 3. Poll `get-capture-session`. Only `state: recording` with a recording ID and recorder-origin timestamp is READY. Queued, starting or beginning is not permission to begin the test interaction. Fail the attempt if readiness never arrives.
 4. Call `mark-capture` with an `action-intent` marker, drive the target, then mark an `observed-endpoint` when the actual expected endpoint appears. Markers are queued until the recorder acknowledges them. Poll for the media-time result.
 5. Call `stop-capture` after settlement or the story's timeout. Retries are safe. A stop before READY discards the take: it ends `cancelled` and no Clip is kept. After READY the take moves through `finalizing` and is kept. Wait for finalization separately from media readiness. `mediaReady` describes the retained Clip; a stop acknowledgement alone does not prove playable media. `mediaProblem` says why the media isn't ready when Clips knows, such as video storage that isn't connected. Waiting won't clear it, so report it instead of polling.
 6. Inspect the bounded interval with `get-recording-frames` and `timeline: "source"`, passing the marker as `markerId` or an explicit `startMs` and `endMs`. Preserve the recording ID, marker uncertainty, frame identifiers, and presentation times in the result. Existing Clip sharing and retention controls still apply.
+
+During an agent take the Chrome extension keeps its recording toolbar off the page it records. The camera bubble still shows when the camera is on, and so does the countdown, which runs before recording begins. Saving the take opens no tab and copies no link. The person can stop the take from the extension's popup.
+
+When a take ends `failed` or `cancelled`, its `message` gives the reason and the next step. A recorder that stopped responding may still be recording: ask the person to stop it if their browser or desktop app still shows a recording. A Clip that recorder saves later stays in the person's library, but the failed session can't name it, so tell the person to look for it. Then ask them to arm again before another take.
 
 The recorder begins only after the begin gate: the server moves the take from `starting` to `beginning` in one compare-and-set, and refuses it once a stop or cancel was asked for, so a stop acknowledged during the countdown never yields a recording. A recorder that began but whose READY the server never accepted discards its take when stopped, disarmed or out of startup time. Disarm settles a queued or starting take. A terminal report is never dropped: the recorder retries it with backoff, and `pendingOutcome` on the session names the outcome it is still delivering.
 

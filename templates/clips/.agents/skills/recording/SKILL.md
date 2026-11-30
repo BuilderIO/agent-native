@@ -340,6 +340,11 @@ the take as `cancelled` with no Clip, and a stop after READY keeps it.
   Motion is selected, the native recorder refuses a request that asks for
   both, and the Chrome extension records a Motion take without its page
   track.
+- Every agent-capture reply has a plain `message` with the state and the next
+  step. One arm covers one take; after any take ends, the person arms again.
+- During an agent take the Chrome extension keeps its recording toolbar off
+  the recorded page (`overlayParts`), and saving the take opens no tab and
+  copies no link. The person stops it from the popup.
 - Inspect the result with `get-recording-frames` and `timeline: "source"`;
   see the video-sharing skill.
 
