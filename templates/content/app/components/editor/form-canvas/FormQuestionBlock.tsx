@@ -206,7 +206,7 @@ function AnswerField({
   errorId: string;
   describedBy?: string | undefined;
   required?: boolean;
-  choices?: "menu" | "rows";
+  choices?: "menu" | "rows" | undefined;
   placeholder?: string | undefined;
   onChange: (value: DocumentPropertyValue) => void;
 }) {
