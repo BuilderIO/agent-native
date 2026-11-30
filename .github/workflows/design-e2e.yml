@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   e2e:
-    name: 8M HTML memo budget and preview revision - ${{ matrix.profile }}
+    name: Shared Code Layer projection records - ${{ matrix.profile }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -57,11 +57,16 @@ jobs:
           wait
           df -h /
 
-      - name: Apply the preview revision candidate
-        if: matrix.profile == 'candidate'
+      - name: Apply the preview revision change in both builds
         run: |
           git apply --check .github/qa-evidence/design-memory/preview-revision.patch
           git apply .github/qa-evidence/design-memory/preview-revision.patch
+
+      - name: Share projection records in the candidate build
+        if: matrix.profile == 'candidate'
+        run: |
+          git apply --check .github/qa-evidence/design-memory/projection-records.patch
+          git apply .github/qa-evidence/design-memory/projection-records.patch
 
       - uses: ./.github/actions/setup-pnpm
         with:
