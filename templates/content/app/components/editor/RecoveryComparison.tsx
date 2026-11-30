@@ -31,7 +31,6 @@ function contextualize(segments: Diff[]): Diff[] {
   });
 }
 
-/** `value` with the text it doesn't share with `other` marked. */
 export function DiffValue({ value, other }: { value: string; other: string }) {
   const segments = useMemo(() => {
     const differ = new DiffMatchPatch();

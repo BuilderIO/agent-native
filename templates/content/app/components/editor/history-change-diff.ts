@@ -3,17 +3,11 @@ import type {
   DocumentHistoryPageState,
 } from "@shared/document-history";
 
-/** A stretch of an entry's changes that followed one another with nothing between. */
 export interface HistoryChangeSpan {
   before: DocumentHistoryPageState;
   after: DocumentHistoryPageState;
 }
 
-/**
- * Joins an entry's changes into spans: a change that starts from the page the
- * one before it left extends that span, and one that starts elsewhere, since
- * someone else edited in between, begins a new one.
- */
 export function historyChangeSpans(
   changes: readonly DocumentHistoryChange[],
 ): HistoryChangeSpan[] {

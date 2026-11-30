@@ -86,13 +86,11 @@ interface PendingRestore {
   expectedUpdatedAt: string;
 }
 
-/** An undo that left blocks someone edited since as they were. */
 interface UndoKeptBack {
   outcome: DocumentUndoResult["outcome"];
   keptBack: NonNullable<DocumentUndoResult["keptBack"]>;
 }
 
-// An agent's changes can be undone, and so can an undo.
 function isUndoable(group: DocumentHistoryGroup) {
   return group.kind === "agent_run" || group.operation === UNDO_OPERATION;
 }
@@ -151,11 +149,8 @@ export function VersionHistoryPanel({
     useState<DocumentHistoryCheckpoint | null>(null);
   const [selectedChangeGroup, setSelectedChangeGroup] =
     useState<DocumentHistoryGroup | null>(null);
-  // One key per look at an entry's changes, so a retried Undo finds the
-  // undo it already made instead of undoing again.
   const [undoKey, setUndoKey] = useState("");
   const [undoKeptBack, setUndoKeptBack] = useState<UndoKeptBack | null>(null);
-  // The entry's changes were undone before, so its Undo has nothing to do.
   const [undoSettled, setUndoSettled] = useState(false);
   const [pendingRestore, setPendingRestore] = useState<PendingRestore | null>(
     null,
@@ -203,9 +198,6 @@ export function VersionHistoryPanel({
     setRestoreError(null);
   }, [selectedCheckpoint?.id, selectedChangeGroup?.id, open]);
 
-  // Opening a checkpoint or an entry's changes hides the list, and an undo
-  // that leaves the panel open takes away the Undo button, so focus moves to
-  // the way back.
   const viewId = selectedCheckpoint?.id ?? selectedChangeGroup?.id ?? null;
   useEffect(() => {
     if (viewId) backButtonRef.current?.focus();
@@ -371,7 +363,6 @@ export function VersionHistoryPanel({
     setIsPreparingRestore(true);
     setRestoreError(null);
     try {
-      // The undo merges into the saved page, so the editor saves first.
       await prepareRestore();
     } catch (error) {
       if (stale()) return;
@@ -425,8 +416,6 @@ export function VersionHistoryPanel({
       );
       return;
     }
-    // A replay returns the page after the first undo with this key, without
-    // what that undo kept back, so it can't be called a full undo.
     if (result.outcome === "already-undone" || result.outcome === "replayed") {
       setUndoSettled(true);
       toast.info(t("editor.historyUndoAlreadyDone"));
@@ -851,7 +840,6 @@ function HistoryGroupRow({
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onSelectCheckpoint: (checkpoint: DocumentHistoryCheckpoint) => void;
-  /** Absent for entries from before History recorded each change. */
   onViewChanges?: () => void;
   formatDate: ReturnType<typeof useFormatters>["formatDate"];
 }) {
@@ -1037,7 +1025,6 @@ function HistoryError({
   );
 }
 
-/** A change as before and after, each with what the other lacks marked. */
 function HistoryChangeComparison({
   before,
   after,

@@ -92,7 +92,6 @@ export function useDocumentHistoryChanges(
   );
 }
 
-/** What undoing a History entry did; see `undo-document-change`. */
 export type DocumentUndoOutcome =
   | "undone"
   | "partly-undone"
@@ -100,16 +99,12 @@ export type DocumentUndoOutcome =
   | "already-undone"
   | "replayed";
 
-/** The page after an undo, and what the undo did. */
 export type DocumentUndoResult = Document & {
   outcome: DocumentUndoOutcome;
-  /** Set when the undo changed the page. */
   undoGroupId?: string;
   keptBack?: Array<{ changedTo: string; changedFrom: string }>;
 };
 
-// A restore or undo rewrites the page's body, so it can bring back or drop
-// inline collections (child pages) and rewrites blocks-field values.
 function historyWriteInvalidates(
   documentId: string,
 ): readonly ContentQueryTarget[] {
