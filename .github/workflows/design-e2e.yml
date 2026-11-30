@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   e2e:
-    name: Equal-length edit comparison - ${{ matrix.profile }}
+    name: Preview revision memory - ${{ matrix.profile }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -53,9 +53,12 @@ jobs:
       - name: Apply repeated class data reuse
         run: git apply .github/qa-evidence/design-class-records/candidate.patch
 
-      - name: Reuse unshifted layers in candidate
-        if: matrix.profile == 'candidate'
+      - name: Reuse unshifted layers
         run: git apply .github/qa-evidence/design-equal-length-reuse/candidate.patch
+
+      - name: Apply preview revision optimization
+        if: matrix.profile == 'candidate'
+        run: git apply .github/qa-evidence/design-preview-revision/candidate.patch
 
       - name: Free disk for the design build and browser
         run: |
@@ -173,7 +176,7 @@ jobs:
             tail -50 "$RUNNER_TEMP/design-server.log"
             exit 1
           fi
-          QA_RELEASE_ARM=${{ matrix.profile }} pnpm perf:runtime-budget --profile full --base-url "$APP_URL" \
+          pnpm perf:runtime-budget --profile full --base-url "$APP_URL" \
             --out "$RUNNER_TEMP/runtime-budget/result.json" \
             --summary "$GITHUB_STEP_SUMMARY"
 
@@ -186,7 +189,7 @@ jobs:
         if: ${{ !cancelled() && matrix.shard == 'runtime-budget' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: design-retention-${{ matrix.profile }}
+          name: design-preview-revision-${{ matrix.profile }}
           path: |
             ${{ runner.temp }}/runtime-budget
             ${{ runner.temp }}/design-server.log
