@@ -40,7 +40,7 @@ Several checks can fail on one pull request. Build and Fast tests can summarize 
 
 | Pull request | Verified head | Required checks |
 | --- | --- | --- |
-| [#10068](https://github.com/BuilderIO/agent-native/pull/10068) | `daeb032765c40b1fb795bfbb9a2461ae87463bc4` | [Build and lint passed, Fast tests running](https://github.com/BuilderIO/agent-native/actions/runs/46451553655) |
+| [#10068](https://github.com/BuilderIO/agent-native/pull/10068) | `daeb032765c40b1fb795bfbb9a2461ae87463bc4` | [3 passed, 7 skipped](https://github.com/BuilderIO/agent-native/actions/runs/46451553655) |
 | [#10069](https://github.com/BuilderIO/agent-native/pull/10069) | `ca1c95ba017ffab076b67833d191e5cca40db96f` | [3 passed, 7 skipped](https://github.com/BuilderIO/agent-native/actions/runs/46448859985) |
 | [#10079](https://github.com/BuilderIO/agent-native/pull/10079) | `88c07a5df8d371f8fc8efae54f33ed758c36926c` | [10 passed, 0 skipped](https://github.com/BuilderIO/agent-native/actions/runs/46223488044) |
 | [#10096](https://github.com/BuilderIO/agent-native/pull/10096) | `f5a5d662c01b13853b4e174247ba3f048e1fc049` | [3 passed, 7 skipped](https://github.com/BuilderIO/agent-native/actions/runs/46447406789) |
@@ -48,7 +48,7 @@ Several checks can fail on one pull request. Build and Fast tests can summarize 
 | [#10138](https://github.com/BuilderIO/agent-native/pull/10138) | `5eb004205bf6bc11d44f381a1aa568c320a00040` | [3 passed, 7 skipped](https://github.com/BuilderIO/agent-native/actions/runs/46448775853) |
 | [#10143](https://github.com/BuilderIO/agent-native/pull/10143) | `0d02f4cd690d9f371b0c3f0c7d29c10233ff97e5` | [Fast tests failed after a selection-notification burst](https://github.com/BuilderIO/agent-native/actions/runs/46448789223) |
 | [#10168](https://github.com/BuilderIO/agent-native/pull/10168) | `40c35a6199668ac70a762693558d08724fcf82e7` | [3 passed, 7 skipped](https://github.com/BuilderIO/agent-native/actions/runs/46448756173) |
-| [#10169](https://github.com/BuilderIO/agent-native/pull/10169) | `032b531fc77c1eb1f1b3facfa0a3791e4cfeb5ca` | [Same-head Fast lane retry running](https://github.com/BuilderIO/agent-native/actions/runs/46448763170/attempts/2) |
+| [#10169](https://github.com/BuilderIO/agent-native/pull/10169) | `032b531fc77c1eb1f1b3facfa0a3791e4cfeb5ca` | [3 passed, 7 skipped on retry](https://github.com/BuilderIO/agent-native/actions/runs/46448763170/attempts/2) |
 | [#10172](https://github.com/BuilderIO/agent-native/pull/10172) | `76a5838ff4d289a0913fc57cd6b6da8f9529f3ee` | [3 passed, 7 skipped](https://github.com/BuilderIO/agent-native/actions/runs/46448736618) |
 | [#10177](https://github.com/BuilderIO/agent-native/pull/10177) | `d1d4b12b1c8e18a861ea82eb8ba1569a597471c4` | [3 passed, 7 skipped](https://github.com/BuilderIO/agent-native/actions/runs/46448712691) |
 
@@ -62,6 +62,6 @@ The canvas owner resolved the #10133 conflict and verified 478 focused tests for
 - The #10066 editor bridge conflict remains. Two earlier test-only conflicts on #10170 and #10097 overlap validations that already landed on main. [#10066](https://github.com/BuilderIO/agent-native/pull/10066) · [#10170](https://github.com/BuilderIO/agent-native/pull/10170) · [#10097](https://github.com/BuilderIO/agent-native/pull/10097)
 
 - Fresh CI on #10143 produced 157 element-selection notifications where the bridge suite expected two. The affected test echoes host selections and is unchanged in that PR. The exact CI bridge fixture emitted two notifications in a normal local Chromium control. Holding both host replies and then delivering them together emitted 34 alternating notifications in 150 ms. [Failed lane](https://github.com/BuilderIO/agent-native/actions/runs/46448789223/job/141957187564)
-- Fresh CI on #10169 timed out in a project-title browser setup hook after 60 seconds. The PR changes the file deletion action and the same lane passed on #10172. [Failed lane](https://github.com/BuilderIO/agent-native/actions/runs/46448763170/job/141955894795) · [Passing comparison](https://github.com/BuilderIO/agent-native/actions/runs/46448736618/job/141955544366)
+- Fresh CI on #10169 timed out in a project-title browser setup hook after 60 seconds. The PR changes the file deletion action and the same lane passed on #10172. A single scoped retry passed on the unchanged #10169 head. [Failed lane](https://github.com/BuilderIO/agent-native/actions/runs/46448763170/job/141955894795) · [Passing comparison](https://github.com/BuilderIO/agent-native/actions/runs/46448736618/job/141955544366)
 
-The follow-up heads listed above still require review. Required check status reflects the latest recorded observation. Auxiliary checks can continue after the required checks have settled.
+Nine Fixer follow-up heads now satisfy every required check. The follow-up heads listed above still require review. Required check status reflects the latest recorded observation. Auxiliary checks can continue after the required checks have settled.
