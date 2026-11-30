@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   e2e:
-    name: Design admit previews through deferred source reads
+    name: Design shared layer records and stable previews
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -22,8 +22,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [runtime-budget]
-        profile: [candidate]
+        include:
+          - shard: runtime-budget
+            profile: candidate
+            ref: eadc8514a7d1c777756a0bd419411a03fbf7c08a
+          - shard: runtime-budget
+            profile: control
+            ref: 5290807b242db1583834aff4846245d35edf9bc6
     services:
       postgres:
         image: ghcr.io/builderio/agent-native-ci-postgres-fallback:17-alpine
@@ -42,6 +47,8 @@ jobs:
           --health-retries 5
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ matrix.ref }}
 
       # Deleted in parallel because these are independent inode-heavy trees and
       # doing them serially cost ~110s per shard. `docker system prune` is not
@@ -62,8 +69,7 @@ jobs:
           git apply --check .github/qa-evidence/design-memory/preview-revision.patch
           git apply .github/qa-evidence/design-memory/preview-revision.patch
 
-      - name: Apply direct zoom to the candidate
-        if: matrix.profile == 'candidate'
+      - name: Apply the direct zoom experiment
         run: git apply .github/qa-evidence/design-memory/direct-camera-experiment.patch
 
       - uses: ./.github/actions/setup-pnpm
@@ -147,6 +153,13 @@ jobs:
           path=templates/design/shared/memoize-by-content.ts
           sed -i "s|maxCachedChars = MAX_CACHED_CONTENT_CHARS|maxCachedChars = $max|" "$path"
           grep -F "maxCachedChars = $max" "$path"
+
+      - name: Set the measurement to eight rounds
+        run: |
+          path=templates/design/scripts/runtime-budget.ts
+          grep -Fx 'const roundsToMeasure = 3;' "$path"
+          sed -i 's/^const roundsToMeasure = 3;$/const roundsToMeasure = 8;/' "$path"
+          grep -Fx 'const roundsToMeasure = 8;' "$path"
 
       - name: Build Design for production
         if: matrix.shard == 'runtime-budget'
