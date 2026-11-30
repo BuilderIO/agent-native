@@ -1198,6 +1198,29 @@ describe("a form shown inline on another page", () => {
     expect(input("name")).toBeNull();
   });
 
+  it("reads the form again before its private images' links expire, so a page left open keeps its images", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    const read = loaded(
+      studyForm({
+        media: {
+          expiresAt: new Date(Date.now() + 60 * 60_000).toISOString(),
+          links: [],
+        },
+      }),
+    );
+    mocks.read.current = read;
+    await showInline();
+
+    await act(async () => {
+      vi.advanceTimersByTime(54 * 60_000);
+    });
+    expect(read.refetch).not.toHaveBeenCalled();
+    await act(async () => {
+      vi.advanceTimersByTime(60_000);
+    });
+    expect(read.refetch).toHaveBeenCalledOnce();
+  });
+
   it("moves focus to the thank-you message once it's on screen, however late the page draws it", async () => {
     const frames = vi
       .spyOn(window, "requestAnimationFrame")

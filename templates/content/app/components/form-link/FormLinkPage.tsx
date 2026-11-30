@@ -78,6 +78,9 @@ const VisualEditor = lazy(async () => {
 
 const SERVER_DRAFT_DELAY_MS = 800;
 
+const MEDIA_LINK_REFRESH_LEAD_MS = 5 * 60_000;
+const MEDIA_LINK_REFRESH_MIN_MS = 60_000;
+
 const UNSETTLED_REFUSALS: ReadonlySet<string> = new Set([
   "form_not_found",
   "form_unavailable",
@@ -319,6 +322,21 @@ function FormLinkRead({
   useEffect(() => {
     if (title && layout === "page") document.title = title;
   }, [layout, title]);
+  const mediaExpiresAt = read.data?.media?.expiresAt;
+  const refetchRead = read.refetch;
+  useEffect(() => {
+    if (!mediaExpiresAt) return;
+    const expiresAt = Date.parse(mediaExpiresAt);
+    if (!Number.isFinite(expiresAt)) return;
+    const timer = setTimeout(
+      () => void refetchRead(),
+      Math.max(
+        expiresAt - Date.now() - MEDIA_LINK_REFRESH_LEAD_MS,
+        MEDIA_LINK_REFRESH_MIN_MS,
+      ),
+    );
+    return () => clearTimeout(timer);
+  }, [mediaExpiresAt, refetchRead]);
 
   const [senderChange, setSenderChange] = useState<SenderChange | null>(null);
   const [refreshingSender, setRefreshingSender] = useState(false);
