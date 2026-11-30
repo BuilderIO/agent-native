@@ -98,8 +98,17 @@ const { values } = parseArgs({
     video: { type: "boolean", default: false },
     "inject-jank": { type: "string" },
     "break-input": { type: "boolean", default: false },
+    trace: { type: "string" },
+    "trace-window": { type: "string" },
+    "trace-wheel-delta": { type: "string", default: "120" },
   },
 });
+const traceWheelDelta = Number(values["trace-wheel-delta"]);
+if (!Number.isFinite(traceWheelDelta) || traceWheelDelta <= 0) {
+  throw new Error(
+    `--trace-wheel-delta must be a positive number, got ${values["trace-wheel-delta"]}`,
+  );
+}
 const rawBaseUrl = values["base-url"]?.replace(/\/$/, "");
 if (!rawBaseUrl) {
   throw new Error(
@@ -946,6 +955,9 @@ async function measureAction(
         headless: values.headless,
         screenshots: screenshotMode,
         video,
+        trace: values.trace ?? null,
+        traceWindow: values["trace-window"],
+        traceWheelDelta,
       },
       constants: CONSTANTS,
       readBoardExtent: () => readBoardExtent(page),

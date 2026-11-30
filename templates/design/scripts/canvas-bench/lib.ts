@@ -132,6 +132,9 @@ export type ActionContext = {
     headless: boolean;
     screenshots: ScreenshotMode;
     video: boolean;
+    trace: string | null;
+    traceWindow: string | undefined;
+    traceWheelDelta: number;
   };
   constants: typeof CONSTANTS;
   readBoardExtent(): Promise<BoardExtent | null>;
