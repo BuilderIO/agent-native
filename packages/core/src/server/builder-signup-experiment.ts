@@ -895,12 +895,20 @@ export function createBuilderSignupExperiment(dependencies: {
     owner: { experimentId: string; attempt: string; headless: boolean },
   ) => Promise<{ ok: boolean; code?: string; message?: string }>;
   isHeadless?: (session: AuthSession) => Promise<boolean>;
+  needsHeadlessRegrant?: (session: AuthSession) => Promise<boolean>;
   reconcile?: (
     event: H3Event,
     session: AuthSession,
     owner: { experimentId: string; attempt: string; startedAt: number },
   ) => Promise<boolean>;
 }) {
+  const needsRegrant = async (
+    record: Record<string, unknown> | null,
+    session: AuthSession,
+  ) =>
+    record?.status === "connected" &&
+    record.headless === true &&
+    (await dependencies.needsHeadlessRegrant?.(session)) === true;
   const reconcile = async (
     event: H3Event,
     session: AuthSession,
@@ -1105,6 +1113,11 @@ export function createBuilderSignupExperiment(dependencies: {
         }
         if (isHeadlessFailure(existing))
           return { status: "fallback" as const, code: HEADLESS_FAILED_CODE };
+        if (
+          body.data.operation === "start" &&
+          (await needsRegrant(existing, session))
+        )
+          return { status: "eligible" as const };
         deleteCookie(event, "an_builder_signup_pending", { path: "/" });
         if (body.data.operation === "start" && justConnected(existing))
           return { status: "connected" as const };
@@ -1233,10 +1246,12 @@ export function createBuilderSignupExperiment(dependencies: {
       return terminal("fallback", "identity_ineligible");
     const key = `${experimentId()}:${session.userId}`;
     const existing = await getSetting(key);
+    const regrant = await needsRegrant(existing, session);
+    if (regrant && body.data.operation === "start")
+      return { status: "eligible" as const };
     let rearm =
       body.data.operation === "activate" &&
-      isHeadlessFailure(existing) &&
-      canRearmHeadless(existing);
+      (regrant || (isHeadlessFailure(existing) && canRearmHeadless(existing)));
     if (existing && !rearm) {
       const status = existingSignupStatusSchema.parse(existing.status);
       if (status === "control") {
@@ -1281,7 +1296,12 @@ export function createBuilderSignupExperiment(dependencies: {
     }
     const attempt = randomBytes(16).toString("hex");
     const record = await mutateSetting(key, (current) =>
-      current && !(rearm && canRearmHeadless(current))
+      current &&
+      !(
+        rearm &&
+        (canRearmHeadless(current) ||
+          (current.status === "connected" && current.headless === true))
+      )
         ? current
         : {
             ...assignment,
