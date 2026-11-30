@@ -2031,11 +2031,8 @@ function parseHtmlElementsUncached(html: string): ParsedElement[] {
     elements.push(element);
     if (parentIndex !== undefined) {
       const parent = elements[parentIndex];
-      if (parent) {
-        if (parent.childIndexes === EMPTY_LAYER_VALUES)
-          parent.childIndexes = [];
-        parent.childIndexes.push(index);
-      }
+      if (parent.childIndexes === EMPTY_LAYER_VALUES) parent.childIndexes = [];
+      parent.childIndexes.push(index);
     }
     if (rawTextClose) {
       element.closeStart = rawTextClose.closeStart;
