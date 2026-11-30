@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   e2e:
-    name: Duplicate retention - ${{ matrix.profile }}
+    name: HTML memo budget - ${{ matrix.profile }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -23,7 +23,7 @@ jobs:
       fail-fast: false
       matrix:
         shard: [runtime-budget]
-        profile: [full]
+        profile: [control, candidate]
     services:
       postgres:
         image: ghcr.io/builderio/agent-native-ci-postgres-fallback:17-alpine
@@ -132,6 +132,13 @@ jobs:
           E2E_RUN_ID: design-ai-sidebar-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.shard }}
         run: pnpm exec playwright test e2e/ai-sidebar-reporter-path.spec.ts
 
+      - name: Limit each content memo to 12 million source characters
+        if: matrix.profile == 'candidate'
+        run: |
+          path=templates/design/shared/memoize-by-content.ts
+          sed -i 's|cachedChars > MAX_CACHED_CONTENT_CHARS|cachedChars > MAX_CACHED_CONTENT_CHARS / 2|' "$path"
+          grep -F 'cachedChars > MAX_CACHED_CONTENT_CHARS / 2' "$path"
+
       - name: Build Design for production
         if: matrix.shard == 'runtime-budget'
         working-directory: templates/design
@@ -163,7 +170,7 @@ jobs:
             tail -50 "$RUNNER_TEMP/design-server.log"
             exit 1
           fi
-          pnpm perf:runtime-budget --profile "${{ matrix.profile }}" --base-url "$APP_URL" \
+          pnpm perf:runtime-budget --profile full --base-url "$APP_URL" \
             --out "$RUNNER_TEMP/runtime-budget/result.json" \
             --summary "$GITHUB_STEP_SUMMARY"
 

@@ -481,6 +481,7 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
       const manager = undoManagerRef.current;
       return {
         ...measureRetainedLayerEntries(),
+        contentMemos: probeContentMemos(false),
         queries: queries.length,
         activeQueries: queries.filter((q) => q.getObserversCount() > 0).length,
         mutations: mutations.length,
