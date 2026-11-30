@@ -576,7 +576,9 @@ it("says why a take's media is stuck, and drops the reason once it is ready", as
       mediaStatus: "uploading",
       mediaReady: false,
       mediaProblem: "Video storage is not connected yet.",
-      message: expect.stringContaining("Waiting won't fix this"),
+      message: expect.stringContaining(
+        "is recording, but Clip media-problem-recording isn't ready: Video storage is not connected yet. Waiting won't fix this",
+      ),
     }),
   );
   await client.query("UPDATE recordings SET status = 'ready' WHERE id = $1", [

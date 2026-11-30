@@ -418,6 +418,8 @@ export function captureSessionMessage(status: {
   mediaProblem: string | null;
 }): string {
   const { id, state, recordingId } = status;
+  if (status.mediaProblem && state !== "failed" && state !== "cancelled")
+    return `Capture ${id} is ${state}, but Clip ${recordingId ?? "(unknown)"} isn't ready: ${asSentence(status.mediaProblem)} Waiting won't fix this, so tell the person.`;
   switch (state) {
     case "queued":
     case "starting":
@@ -432,8 +434,6 @@ export function captureSessionMessage(status: {
     case "complete":
       if (status.mediaReady)
         return `Capture ${id} is complete and Clip ${recordingId ?? "(unknown)"} is ready. ${REARM_NEXT}`;
-      if (status.mediaProblem)
-        return `Capture ${id} is complete, but Clip ${recordingId ?? "(unknown)"} isn't ready: ${asSentence(status.mediaProblem)} Waiting won't fix this, so tell the person.`;
       return `Capture ${id} is complete and Clip ${recordingId ?? "(unknown)"} is still processing (${status.mediaStatus ?? "status unknown"}). Poll get-capture-session until mediaReady is true.`;
     case "failed":
       return `Capture ${id} failed: ${asSentence(status.error ?? "no reason was given")} If the person's browser still shows a recording, ask them to stop it. ${REARM_NEXT}`;
