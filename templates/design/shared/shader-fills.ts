@@ -258,8 +258,10 @@ function parseRuntimeScripts(html: string): readonly RuntimeScript[] {
       }
     }
     if ("childNodes" in node) {
-      for (let i = node.childNodes.length - 1; i >= 0; i--) {
-        const child = node.childNodes.at(i);
+      const childrenByIndex: ReadonlyArray<LocatedHtmlNode | undefined> =
+        node.childNodes;
+      for (let i = childrenByIndex.length - 1; i >= 0; i--) {
+        const child = childrenByIndex[i];
         if (child) stack.push(child);
       }
     }
