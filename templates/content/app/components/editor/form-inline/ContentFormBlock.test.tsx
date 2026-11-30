@@ -118,11 +118,13 @@ function render(node: ReactNode) {
   act(() => root?.render(<MemoryRouter>{node}</MemoryRouter>));
 }
 
-function read(options: { canEdit?: boolean; documentId?: string } = {}) {
+function read(
+  options: { canEdit?: boolean; documentId?: string; link?: string } = {},
+) {
   return (
     <ContentFormRead
       blockId="content-form-1"
-      data={{ link: TOKEN }}
+      data={{ link: options.link ?? TOKEN }}
       ctx={
         {
           dialect: "nfm",
@@ -216,6 +218,48 @@ describe("a form on a page", () => {
     expect(mocks.hosts).toContain("form-page-1");
     expect(host.textContent).toBe("formInline.onFormPage");
     expect(host.querySelector("[data-testid=form]")).toBeNull();
+  });
+
+  it("lets only the first copy of a form on a page be answered, and says so at the others", () => {
+    const other = "Q9rS8tU7vW6xY5zA4bC3dE2fG1hJ0kLmNoPqRsTuVwX";
+    function page(copies: Array<[string, string]>) {
+      return (
+        <>
+          {copies.map(([key, link]) => (
+            <div key={key} data-copy={key}>
+              {read({ link })}
+            </div>
+          ))}
+        </>
+      );
+    }
+    render(
+      page([
+        ["first", TOKEN],
+        ["other", other],
+        ["second", TOKEN],
+      ]),
+    );
+    const shown = () =>
+      [...host.querySelectorAll("[data-copy]")].map((copy) =>
+        copy.querySelector("[data-testid=form]")
+          ? copy.querySelector("[data-testid=form]")?.getAttribute("data-token")
+          : copy.textContent,
+      );
+
+    expect(shown()).toEqual([TOKEN, other, "formInline.alreadyOnPage"]);
+
+    act(() =>
+      root?.render(
+        <MemoryRouter>
+          {page([
+            ["other", other],
+            ["second", TOKEN],
+          ])}
+        </MemoryRouter>,
+      ),
+    );
+    expect(shown()).toEqual([other, TOKEN]);
   });
 });
 

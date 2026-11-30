@@ -32,6 +32,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
+import { formCopyKey, useFirstCopyOfFormOnPage } from "./form-copies-on-page";
+
 type ContentBlockRenderContext = BlockRenderContext & {
   documentId?: string | null;
   canEdit?: boolean;
@@ -150,6 +152,35 @@ export function InlineContentForm({
   );
 }
 
+function FirstCopyOfForm({
+  token,
+  hostDocumentId,
+  children,
+}: {
+  token: string;
+  hostDocumentId: string | null;
+  children: ReactNode;
+}) {
+  const t = useT();
+  const [element, setElement] = useState<HTMLDivElement | null>(null);
+  const first = useFirstCopyOfFormOnPage(
+    formCopyKey(hostDocumentId, token),
+    element,
+  );
+  return (
+    <div ref={setElement} data-content-form-copy="">
+      {first === null ? null : first ? (
+        children
+      ) : (
+        <InlineNotice
+          message={t("formInline.alreadyOnPage")}
+          icon={<IconForms size={16} />}
+        />
+      )}
+    </div>
+  );
+}
+
 export function ContentFormRead({
   data,
   ctx,
@@ -169,12 +200,15 @@ export function ContentFormRead({
   if (!block) {
     return <InlineNotice message={t("formInline.unavailableHere")} />;
   }
+  const hostDocumentId = contentCtx.documentId ?? null;
   return (
-    <InlineContentForm
-      token={block.link}
-      hostDocumentId={contentCtx.documentId ?? null}
-      canEditPage={contentCtx.canEdit === true}
-    />
+    <FirstCopyOfForm token={block.link} hostDocumentId={hostDocumentId}>
+      <InlineContentForm
+        token={block.link}
+        hostDocumentId={hostDocumentId}
+        canEditPage={contentCtx.canEdit === true}
+      />
+    </FirstCopyOfForm>
   );
 }
 

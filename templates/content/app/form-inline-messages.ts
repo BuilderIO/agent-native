@@ -1,6 +1,7 @@
 import type { BuiltinLocaleCode } from "@agent-native/core/client/i18n";
 
 const en = {
+  alreadyOnPage: "This form is already on this page.",
   anonymous: "anonymous",
   answersViewName: "{{form}} answers",
   editForm: "Edit form",
@@ -24,6 +25,7 @@ const translations: Record<
   FormInlineMessages
 > = {
   "es-ES": {
+    alreadyOnPage: "Este formulario ya está en esta página.",
     anonymous: "anónimo",
     answersViewName: "Respuestas de {{form}}",
     editForm: "Editar formulario",
@@ -42,6 +44,7 @@ const translations: Record<
     unavailableHere: "Este formulario no está disponible aquí.",
   },
   "fr-FR": {
+    alreadyOnPage: "Ce formulaire est déjà sur cette page.",
     anonymous: "anonyme",
     answersViewName: "Réponses à {{form}}",
     editForm: "Modifier le formulaire",
@@ -60,6 +63,7 @@ const translations: Record<
     unavailableHere: "Ce formulaire n'est pas disponible ici.",
   },
   "de-DE": {
+    alreadyOnPage: "Dieses Formular ist bereits auf dieser Seite.",
     anonymous: "anonym",
     answersViewName: "Antworten auf {{form}}",
     editForm: "Formular bearbeiten",
@@ -79,6 +83,7 @@ const translations: Record<
     unavailableHere: "Dieses Formular ist hier nicht verfügbar.",
   },
   "pt-BR": {
+    alreadyOnPage: "Este formulário já está nesta página.",
     anonymous: "anônimo",
     answersViewName: "Respostas de {{form}}",
     editForm: "Editar formulário",
@@ -97,6 +102,7 @@ const translations: Record<
     unavailableHere: "Este formulário não está disponível aqui.",
   },
   "zh-CN": {
+    alreadyOnPage: "此表单已在本页面中。",
     anonymous: "匿名",
     answersViewName: "{{form}} 的回答",
     editForm: "编辑表单",
@@ -112,6 +118,7 @@ const translations: Record<
     unavailableHere: "此表单在这里不可用。",
   },
   "zh-TW": {
+    alreadyOnPage: "此表單已在本頁面中。",
     anonymous: "匿名",
     answersViewName: "{{form}} 的回答",
     editForm: "編輯表單",
@@ -127,6 +134,7 @@ const translations: Record<
     unavailableHere: "此表單在這裡無法使用。",
   },
   "ja-JP": {
+    alreadyOnPage: "このフォームはすでにこのページにあります。",
     anonymous: "匿名",
     answersViewName: "{{form}} の回答",
     editForm: "フォームを編集",
@@ -144,6 +152,7 @@ const translations: Record<
     unavailableHere: "このフォームはここでは利用できません。",
   },
   "ko-KR": {
+    alreadyOnPage: "이 양식은 이미 이 페이지에 있습니다.",
     anonymous: "익명",
     answersViewName: "{{form}} 응답",
     editForm: "양식 편집",
@@ -161,6 +170,7 @@ const translations: Record<
     unavailableHere: "이 양식은 여기에서 사용할 수 없습니다.",
   },
   "hi-IN": {
+    alreadyOnPage: "यह फ़ॉर्म इस पेज पर पहले से है।",
     anonymous: "गुमनाम",
     answersViewName: "{{form}} के जवाब",
     editForm: "फ़ॉर्म संपादित करें",
@@ -178,6 +188,7 @@ const translations: Record<
     unavailableHere: "यह फ़ॉर्म यहाँ उपलब्ध नहीं है।",
   },
   "ar-SA": {
+    alreadyOnPage: "هذا النموذج موجود بالفعل في هذه الصفحة.",
     anonymous: "مجهول",
     answersViewName: "إجابات {{form}}",
     editForm: "تعديل النموذج",
