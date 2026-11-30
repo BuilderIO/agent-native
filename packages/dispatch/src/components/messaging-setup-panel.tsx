@@ -170,7 +170,7 @@ function ConnectionStatus({
       />
     );
   }
-  if (enabled) {
+  if (enabled && configured) {
     return <StatusPill tone="success" label="Connected" />;
   }
   if (configured) {
@@ -479,8 +479,12 @@ export function MessagingSetupPanel() {
             );
           const configured = !!status?.configured || managedWorkspaceConnected;
           const enabled = !!status?.enabled;
-          const legacyBotTokenRejected =
+          const botTokenRevoked =
             status?.details?.botTokenHealth === "revoked";
+          const sharedBotTokenRejected =
+            botTokenRevoked && status?.details?.botTokenShared === true;
+          const legacyBotTokenRejected =
+            botTokenRevoked && !sharedBotTokenRejected;
           const botTokenRejected =
             legacyBotTokenRejected && !managedWorkspaceConnected;
           const botTokenError =
@@ -494,6 +498,9 @@ export function MessagingSetupPanel() {
           const legacyEnvKeys = envKeys.filter(
             (envKey) => envKey.key === "SLACK_BOT_TOKEN",
           );
+          const legacyKeySaved = (key: string) =>
+            Boolean(envStatusByKey.get(key)?.configured) &&
+            !sharedBotTokenRejected;
           const missingRequiredCredentials = hasMissingRequiredCredentials(
             envKeys,
             (key) => Boolean(envStatusByKey.get(key)?.configured),
@@ -542,7 +549,7 @@ export function MessagingSetupPanel() {
                       <p className="text-sm font-medium text-foreground">
                         {botTokenRejected
                           ? t("messaging.slackBotToken.rejectedTitle")
-                          : enabled
+                          : enabled && configured
                             ? "Messages are flowing"
                             : configured
                               ? "Ready to connect"
@@ -963,9 +970,19 @@ export function MessagingSetupPanel() {
                             <p className="text-xs text-muted-foreground">
                               {legacyEnvKeys[0]?.helpText}
                             </p>
+                            {sharedBotTokenRejected ? (
+                              <p className="text-xs text-muted-foreground">
+                                {botTokenError
+                                  ? `${t("messaging.slackBotToken.rejectedReason", {
+                                      code: botTokenError,
+                                    })} `
+                                  : null}
+                                {t("messaging.slackBotToken.sharedRejected")}
+                              </p>
+                            ) : null}
                             {legacyEnvKeys.map((envKey) => {
                               const envStatus = envStatusByKey.get(envKey.key);
-                              const isConfigured = !!envStatus?.configured;
+                              const isConfigured = legacyKeySaved(envKey.key);
                               const helpText =
                                 envKey.helpText ?? envStatus?.helpText;
                               const label =
@@ -1018,8 +1035,7 @@ export function MessagingSetupPanel() {
                               );
                             })}
                             {legacyEnvKeys.some(
-                              (envKey) =>
-                                !envStatusByKey.get(envKey.key)?.configured,
+                              (envKey) => !legacyKeySaved(envKey.key),
                             ) ? (
                               <>
                                 {credentialScope.canChoose &&

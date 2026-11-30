@@ -7,6 +7,9 @@ const installationStoreMocks = vi.hoisted(() => ({
 const fileUploadMocks = vi.hoisted(() => ({
   findFileUploadProviderOwningUrl: vi.fn(),
 }));
+const credentialProviderMocks = vi.hoisted(() => ({
+  isTrustedSelfHostedRuntime: vi.fn(),
+}));
 
 vi.mock("../installations-store.js", async (importOriginal) => {
   const original =
@@ -20,6 +23,20 @@ vi.mock("../installations-store.js", async (importOriginal) => {
       installationStoreMocks.getActiveIntegrationInstallationByKey,
     listIntegrationInstallations:
       installationStoreMocks.listIntegrationInstallations,
+  };
+});
+vi.mock("../../server/credential-provider.js", async (importOriginal) => {
+  const original =
+    await importOriginal<
+      typeof import("../../server/credential-provider.js")
+    >();
+  credentialProviderMocks.isTrustedSelfHostedRuntime.mockImplementation(
+    original.isTrustedSelfHostedRuntime,
+  );
+  return {
+    ...original,
+    isTrustedSelfHostedRuntime:
+      credentialProviderMocks.isTrustedSelfHostedRuntime,
   };
 });
 vi.mock("../../file-upload/registry.js", () => ({
@@ -2427,6 +2444,7 @@ describe("slackAdapter getStatus", () => {
       botTokenHealth: "revoked",
       botTokenError: "invalid_auth",
     });
+    expect(status.details).not.toHaveProperty("botTokenShared");
     expect(status.error).toContain(
       "Slack rejected the saved bot token (invalid_auth)",
     );
@@ -2587,6 +2605,48 @@ describe("slackAdapter getStatus", () => {
     expect(status.details).toMatchObject({
       botTokenHealth: "revoked",
       managedInstallationCount: 1,
+    });
+    expect(status.error).toBeUndefined();
+  });
+
+  it("doesn't count a rejected server-wide token as this workspace's", async () => {
+    saveBotToken("xoxb-shared-rejected-status-example");
+    stubAuthTest({ ok: false, error: "account_inactive" });
+    credentialProviderMocks.isTrustedSelfHostedRuntime.mockReturnValueOnce(
+      false,
+    );
+
+    const status = await slackAdapter().getStatus();
+
+    expect(status.configured).toBe(false);
+    expect(status.details).toMatchObject({
+      hasToken: true,
+      botTokenShared: true,
+      botTokenHealth: "revoked",
+      botTokenError: "account_inactive",
+    });
+    expect(status.error).toContain(
+      "Slack rejected the bot token this server provides (account_inactive)",
+    );
+    expect(status.error).not.toContain("Reinstall the Slack app");
+    expect(JSON.stringify(status)).not.toContain(
+      "xoxb-shared-rejected-status-example",
+    );
+  });
+
+  it("keeps a working server-wide token configured", async () => {
+    saveBotToken("xoxb-shared-healthy-status-example");
+    stubAuthTest({ ok: true, team_id: "T123", bot_id: "B123" });
+    credentialProviderMocks.isTrustedSelfHostedRuntime.mockReturnValueOnce(
+      false,
+    );
+
+    const status = await slackAdapter().getStatus();
+
+    expect(status.configured).toBe(true);
+    expect(status.details).toMatchObject({
+      botTokenShared: true,
+      botTokenHealth: "healthy",
     });
     expect(status.error).toBeUndefined();
   });

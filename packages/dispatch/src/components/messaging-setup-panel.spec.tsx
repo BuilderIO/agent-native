@@ -73,6 +73,8 @@ vi.mock("@agent-native/core/client/i18n", () => ({
         "messaging.slackBotToken.rejectedFix":
           "Reinstall the Slack app and save its new bot token, or connect the workspace with Add to Slack.",
         "messaging.slackBotToken.rejected": "Rejected",
+        "messaging.slackBotToken.sharedRejected":
+          "The bot token this server provides doesn't work, so save your own below or connect the workspace with Add to Slack.",
         "messaging.managed.title": "Managed Slack workspaces",
         "messaging.managed.description":
           "Install managed Slack workspaces with channel identities.",
@@ -403,6 +405,66 @@ describe("MessagingSetupPanel", () => {
     expect(container.textContent).toContain("Messages are flowing");
     expect(container.textContent).not.toContain("Slack answered invalid_auth.");
     expect(container.textContent).toContain("Rejected");
+  });
+
+  it("shows a rejected server-wide token as setup this workspace hasn't finished", async () => {
+    clientState.statuses = [
+      {
+        platform: "slack",
+        label: "Slack",
+        configured: false,
+        enabled: true,
+        details: {
+          hasToken: true,
+          botTokenShared: true,
+          botTokenHealth: "revoked",
+          botTokenError: "account_inactive",
+        },
+      },
+    ];
+    clientState.envStatuses = [
+      {
+        key: "SLACK_BOT_TOKEN",
+        label: "Slack Bot Token",
+        required: false,
+        configured: true,
+      },
+    ];
+
+    await act(async () => {
+      root.render(
+        <TooltipProvider>
+          <MessagingSetupPanel />
+        </TooltipProvider>,
+      );
+      await Promise.resolve();
+    });
+
+    expect(container.textContent).toContain("Not configured");
+    expect(container.textContent).not.toContain("Token rejected");
+    expect(container.textContent).not.toContain("Connected");
+    for (const label of ["Slack", "Credentials", "Slack Bot Token (legacy)"]) {
+      const trigger = [...container.querySelectorAll("button")].find((button) =>
+        button.textContent.includes(label),
+      );
+      await act(async () => {
+        trigger?.click();
+        await Promise.resolve();
+      });
+    }
+    expect(container.textContent).toContain("Finish setup to connect");
+    expect(container.textContent).not.toContain("Messages are flowing");
+    expect(container.textContent).not.toContain("Slack rejected the bot token");
+    expect(container.textContent).not.toContain("Reinstall the Slack app");
+    expect(container.textContent).toContain(
+      "Slack answered account_inactive. The bot token this server provides doesn't work",
+    );
+    expect(container.textContent).not.toContain("Rejected");
+    expect(
+      container.querySelector(
+        'input[placeholder="Enter Slack Bot Token (legacy)"]',
+      ),
+    ).not.toBeNull();
   });
 
   async function openSlackCredentials() {
