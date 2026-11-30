@@ -156,3 +156,21 @@ This paired run kept the two preview-worker memo ceilings at 24 million code uni
 | Editor heap after revisit and GC, MB | 644.65 | 591.68 |
 
 The candidate retained 65 entries in the two larger preview memos and 50 entries in the smaller memos. It reduced final editor heap by 56.55 MB and met the aggregate renderer budget. The editor finished 13.44 MB above its 600 MB limit. The timing comparison uses one session per build on separate hosted runners. The smaller global ceiling from the preceding experiment produced one visible refresh. This selective pair recorded zero in either build, with more repetitions needed to estimate refresh frequency. [Paired run and artifacts](https://github.com/BuilderIO/agent-native/actions/runs/46384512680)
+
+### 8 million versus 4 million code units
+
+Both production builds completed eight rounds on the same 48-screen fixture, including edits, screen duplication and undo, and three focused revisits. Each ran once on a separate hosted Chromium runner from base `31584d790d`. The two preview-worker memo limits stayed at 24 million code units in both builds.
+
+| Measurement | 8 million | 4 million |
+| --- | ---: | ---: |
+| Editor heap after eight active rounds | 608.80 MB | 605.85 MB |
+| Total heap after eight active rounds | 642.69 MB | 641.00 MB |
+| Editor heap after revisits | 596.36 MB | 576.43 MB |
+| Visible preview replacements with placeholders during the workload | 0 | 0 |
+| Workload elapsed | 904.32 s | 888.56 s |
+| Revisit elapsed | 33.42 s | 31.57 s |
+| Worst frame in focused revisits | 722.5 ms | 930.6 ms |
+
+Both builds exceeded the 600 MB active editor budget and stayed below the 700 MB aggregate budget. Halving the non-preview cache limit saved 2.95 MB of active editor heap in this run. The separate runners and single sample per build limit timing comparisons. Keep the 8-million limit in PR #10177 while investigating the remaining active heap.
+
+[Workflow](https://github.com/BuilderIO/agent-native/actions/runs/46388772013) · [8-million artifact](https://github.com/BuilderIO/agent-native/actions/runs/46388772013/artifacts/15365546344) · [4-million artifact](https://github.com/BuilderIO/agent-native/actions/runs/46388772013/artifacts/15365146398)
