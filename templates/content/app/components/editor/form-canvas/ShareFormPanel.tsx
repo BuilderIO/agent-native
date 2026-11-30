@@ -1,4 +1,5 @@
 import { useT } from "@agent-native/core/client/i18n";
+import { SESSION_REPLAY_BLOCK_PROPS } from "@agent-native/core/client/session-replay-privacy";
 import { writeClipboardText } from "@agent-native/toolkit/clipboard";
 import { ShareTrigger } from "@agent-native/toolkit/sharing";
 import type {
@@ -382,13 +383,15 @@ function ShareFormSettings({
           {t("formShare.linkLabel")}
         </label>
         <div className="flex items-center gap-2">
-          <Input
-            id={`${id}-link`}
-            readOnly
-            value={url}
-            className="h-8 min-w-0 flex-1 font-mono text-xs"
-            onFocus={(event) => event.currentTarget.select()}
-          />
+          <div {...SESSION_REPLAY_BLOCK_PROPS} className="min-w-0 flex-1">
+            <Input
+              id={`${id}-link`}
+              readOnly
+              value={url}
+              className="h-8 w-full font-mono text-xs"
+              onFocus={(event) => event.currentTarget.select()}
+            />
+          </div>
           <Button
             type="button"
             size="sm"
@@ -398,23 +401,25 @@ function ShareFormSettings({
             {copied ? <IconCheck /> : <IconCopy />}
             {copied ? t("formShare.copied") : t("formShare.copyLink")}
           </Button>
-          <Button
-            asChild
-            type="button"
-            size="icon"
-            variant="outline"
-            className="size-8 shrink-0"
-          >
-            <a
-              href={url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={t("formShare.openLink")}
-              title={t("formShare.openLink")}
+          <span {...SESSION_REPLAY_BLOCK_PROPS} className="flex shrink-0">
+            <Button
+              asChild
+              type="button"
+              size="icon"
+              variant="outline"
+              className="size-8"
             >
-              <IconExternalLink />
-            </a>
-          </Button>
+              <a
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t("formShare.openLink")}
+                title={t("formShare.openLink")}
+              >
+                <IconExternalLink />
+              </a>
+            </Button>
+          </span>
         </div>
         <div>
           <Button

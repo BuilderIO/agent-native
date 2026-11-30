@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 
+import { SESSION_REPLAY_DEFAULT_BLOCK_SELECTOR } from "@agent-native/core/client/session-replay-privacy";
 import type { ContentFormSettings } from "@shared/content-forms";
 import {
   QueryClient,
@@ -222,6 +223,36 @@ describe("the Share form panel", () => {
       `${window.location.origin}/form/token-1`,
     );
     expect(byText("button", "formShare.copied")).toBeDefined();
+  });
+
+  it("keeps the live link out of session replay's recording of the panel", async () => {
+    const token = "Lk7_live_form_link_token_for_replay";
+    mocks.settings.current = settings({
+      link: { token, path: `/form/${token}` },
+    });
+    await show();
+
+    const recorded = [...document.body.querySelectorAll("*")].filter(
+      (element) => !element.closest(SESSION_REPLAY_DEFAULT_BLOCK_SELECTOR),
+    );
+    const seen = recorded.flatMap((element) => [
+      ...element.getAttributeNames().map(
+        (attribute) => element.getAttribute(attribute) ?? "",
+      ),
+      ...[...element.childNodes]
+        .filter((node) => node.nodeType === Node.TEXT_NODE)
+        .map((node) => node.textContent ?? ""),
+    ]);
+    expect(seen.length).toBeGreaterThan(0);
+    expect(seen.filter((value) => value.includes(token))).toEqual([]);
+    const link = document.querySelector<HTMLInputElement>("input[readonly]");
+    expect(link?.value).toContain(token);
+    expect(link?.closest(SESSION_REPLAY_DEFAULT_BLOCK_SELECTOR)).not.toBeNull();
+    expect(
+      document
+        .querySelector('a[aria-label="formShare.openLink"]')
+        ?.closest(SESSION_REPLAY_DEFAULT_BLOCK_SELECTOR),
+    ).not.toBeNull();
   });
 
   it("makes a new link only after you confirm", async () => {
