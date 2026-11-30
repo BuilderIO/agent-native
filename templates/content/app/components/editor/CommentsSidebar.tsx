@@ -167,10 +167,14 @@ import {
   commentBlockKey,
   commentStackFront,
   commentStackKey,
+  foldMarginCards,
   groupCommentStacks,
+  joinCommentStacks,
+  marginRunKeys,
   measureCommentBlocks,
   type CommentBlockPlacement,
   type CommentStack,
+  type MarginCard,
 } from "./comment-stacks";
 import {
   CommentStackCard,
@@ -560,6 +564,14 @@ const STACK_HEADER_HEIGHT = 28;
 const STACK_HOVER_INTENT_MS = 180;
 const NO_BLOCKS: ReadonlyMap<string, CommentBlockPlacement> = new Map();
 const NO_TOUCHES: ReadonlyMap<string, number> = new Map();
+const NO_RUNS: readonly (readonly string[])[] = [];
+const FOLDED_STACK_HEIGHT = 216;
+const STACK_FOLD_HYSTERESIS = 56;
+
+function withHeight(threadId: string, height: number) {
+  return (prev: ReadonlyMap<string, number>) =>
+    prev.get(threadId) === height ? prev : new Map(prev).set(threadId, height);
+}
 
 function sameBlocks(
   left: ReadonlyMap<string, CommentBlockPlacement>,
@@ -717,17 +729,26 @@ export function arrangeOpenStack(
   };
 }
 
+function commentAnchorInView(
+  scrollContainer: HTMLElement,
+  documentTop: number,
+  topPadding = 72,
+) {
+  const { scrollTop, clientHeight } = scrollContainer;
+  return (
+    documentTop >= scrollTop &&
+    documentTop <= scrollTop + clientHeight - topPadding
+  );
+}
+
 export function scrollToCommentAnchor(
   scrollContainer: HTMLElement | null,
   documentTop: number | null | undefined,
   topPadding = 72,
 ) {
   if (!scrollContainer || documentTop == null) return false;
-  const { scrollTop, scrollHeight, clientHeight } = scrollContainer;
-  if (
-    documentTop >= scrollTop &&
-    documentTop <= scrollTop + clientHeight - topPadding
-  )
+  const { scrollHeight, clientHeight } = scrollContainer;
+  if (commentAnchorInView(scrollContainer, documentTop, topPadding))
     return true;
   const maxScrollTop = Math.max(0, scrollHeight - clientHeight);
   scrollContainer.scrollTo({
@@ -1708,6 +1729,7 @@ function CommentsSidebarBody({
     alignToAnchors &&
     !visibleThreadId;
   const [threadBlocks, setThreadBlocks] = useState(NO_BLOCKS);
+  const [marginRuns, setMarginRuns] = useState(NO_RUNS);
   // The open threads the blocks were measured for. A thread the margin hasn't
   // measured yet sits outside its stack, so until then a stack's front is
   // only provisional: a posted comment's saved copy, say, before its highlight.
@@ -1735,9 +1757,16 @@ function CommentsSidebarBody({
     setStackTouches((prev) => new Map(prev).set(threadId, touch));
   }, []);
   const focusStackKeyRef = useRef<string | null>(null);
-  const commentStacks = useMemo(
+  const blockStacks = useMemo(
     () => (stacksEnabled ? groupCommentStacks(openThreads, threadBlocks) : []),
     [openThreads, stacksEnabled, threadBlocks],
+  );
+  const commentStacks = useMemo(
+    () =>
+      stacksEnabled
+        ? joinCommentStacks(blockStacks, openThreads, marginRuns, threadBlocks)
+        : [],
+    [blockStacks, marginRuns, openThreads, stacksEnabled, threadBlocks],
   );
   // A folded Clip stack follows its video: it shows the thread the playhead
   // last passed.
@@ -1759,6 +1788,9 @@ function CommentsSidebarBody({
   }, [commentStacks]);
   const stackOfThreadRef = useRef(stackOfThread);
   stackOfThreadRef.current = stackOfThread;
+  const threadPositionsRef = useRef<ReadonlyMap<string, CommentThreadPosition>>(
+    new Map(),
+  );
   const openThreadIdRef = useRef(hoveredThreadId ?? selectedThreadId);
   openThreadIdRef.current = hoveredThreadId ?? selectedThreadId;
   const pendingStackKey =
@@ -1807,14 +1839,23 @@ function CommentsSidebarBody({
     }
   }, [pendingComment, selectedThreadId]);
   const previousSelectionRef = useRef<string | null>(null);
+  const selectedStackKey = selectedThreadId
+    ? stackOfThread.get(selectedThreadId)?.key
+    : undefined;
   useEffect(() => {
     const previous = previousSelectionRef.current;
     previousSelectionRef.current = selectedThreadId ?? null;
-    if (!stacksEnabled || !selectedThreadId || selectedThreadId === previous)
-      return;
-    touchThread(selectedThreadId);
+    if (!stacksEnabled || !selectedThreadId) return;
+    if (selectedThreadId !== previous) touchThread(selectedThreadId);
+    else if (selectedStackKey === undefined) return;
     openStackOn(selectedThreadId);
-  }, [openStackOn, selectedThreadId, stacksEnabled, touchThread]);
+  }, [
+    openStackOn,
+    selectedStackKey,
+    selectedThreadId,
+    stacksEnabled,
+    touchThread,
+  ]);
   useEffect(() => {
     if (!openStack) return;
     if ((!selectedThreadId && !pendingComment) || pendingFoldsOpenStack) {
@@ -1895,12 +1936,26 @@ function CommentsSidebarBody({
     const active = document.activeElement;
     if (!active || active === document.body)
       card.focus({ preventScroll: true });
+    const container = scrollContainerRef?.current;
+    const documentTop =
+      threadPositionsRef.current.get(selectedThreadId)?.documentTop;
+    if (
+      container &&
+      documentTop !== undefined &&
+      commentAnchorInView(container, documentTop)
+    )
+      return;
     const timer = setTimeout(
       () => card.scrollIntoView?.({ block: "nearest", behavior: "smooth" }),
       300,
     );
     return () => clearTimeout(timer);
-  }, [expandedStackKey, selectedInExpandedStack, selectedThreadId]);
+  }, [
+    expandedStackKey,
+    scrollContainerRef,
+    selectedInExpandedStack,
+    selectedThreadId,
+  ]);
   // Reopening a result from its Resolved by AI mark removes the button that
   // had focus. The card takes it, so a keyboard user's focus holds it open.
   const reopenedResultRef = useRef<string | null>(null);
@@ -2117,6 +2172,7 @@ function CommentsSidebarBody({
   const [threadPositions, setThreadPositions] = useState<
     Map<string, CommentThreadPosition>
   >(new Map());
+  threadPositionsRef.current = threadPositions;
   // The threads the last measurement looked for. One that came after it, such
   // as a comment posted while highlights are hidden, hasn't been looked for.
   const [measuredThreadIds, setMeasuredThreadIds] = useState<
@@ -2663,23 +2719,26 @@ function CommentsSidebarBody({
     }
     return hidden;
   }, [commentStacks, composingStack, expandedStack]);
+  const marginThreads = useMemo(
+    () =>
+      inlineThreads.filter(
+        (thread) =>
+          !("suggestion" in thread) ||
+          !("proposalId" in thread.suggestion) ||
+          !thread.suggestion.proposalId ||
+          (proposalMemberCounts.get(thread.suggestion.proposalId) ?? 0) < 2 ||
+          inlineProposalLeaders.get(thread.suggestion.proposalId) ===
+            thread.threadId,
+      ),
+    [inlineThreads, inlineProposalLeaders, proposalMemberCounts],
+  );
   const layoutThreads = useMemo(
     () =>
-      inlineThreads.filter((thread) =>
-        "suggestion" in thread
-          ? !("proposalId" in thread.suggestion) ||
-            !thread.suggestion.proposalId ||
-            (proposalMemberCounts.get(thread.suggestion.proposalId) ?? 0) < 2 ||
-            inlineProposalLeaders.get(thread.suggestion.proposalId) ===
-              thread.threadId
-          : !stackHiddenIds.has(thread.threadId),
+      marginThreads.filter(
+        (thread) =>
+          "suggestion" in thread || !stackHiddenIds.has(thread.threadId),
       ),
-    [
-      inlineThreads,
-      inlineProposalLeaders,
-      proposalMemberCounts,
-      stackHiddenIds,
-    ],
+    [marginThreads, stackHiddenIds],
   );
   const openThreadKey = measuredThreads
     .map(
@@ -2698,6 +2757,26 @@ function CommentsSidebarBody({
       });
     },
     [],
+  );
+  const [restingCardHeights, setRestingCardHeights] = useState<
+    ReadonlyMap<string, number>
+  >(() => new Map());
+  const handleRestingCardHeightChange = useCallback(
+    (threadId: string, height: number) => {
+      handleThreadCardHeightChange(threadId, height);
+      setRestingCardHeights(withHeight(threadId, height));
+    },
+    [handleThreadCardHeightChange],
+  );
+  const [foldedStackHeights, setFoldedStackHeights] = useState<
+    ReadonlyMap<string, number>
+  >(() => new Map());
+  const handleFoldedStackHeightChange = useCallback(
+    (threadId: string, height: number) => {
+      handleThreadCardHeightChange(threadId, height);
+      setFoldedStackHeights(withHeight(threadId, height));
+    },
+    [handleThreadCardHeightChange],
   );
 
   const hasPendingComment = !!displayedPendingComment;
@@ -2933,7 +3012,7 @@ function CommentsSidebarBody({
 
   useEffect(() => {
     const openIds = new Set(inlineThreads.map((thread) => thread.threadId));
-    setThreadCardHeights((prev) => {
+    const prune = <M extends ReadonlyMap<string, number>>(prev: M) => {
       if ([...prev.keys()].every((threadId) => openIds.has(threadId))) {
         return prev;
       }
@@ -2942,21 +3021,99 @@ function CommentsSidebarBody({
         if (openIds.has(threadId)) next.set(threadId, height);
       }
       return next;
-    });
+    };
+    setThreadCardHeights(prune);
+    setRestingCardHeights(prune);
+    setFoldedStackHeights(prune);
   }, [inlineThreads]);
+
+  useLayoutEffect(() => {
+    const blockStackOf = new Map(
+      blockStacks.flatMap((stack) =>
+        stack.threads.map((member) => [member.threadId, stack] as const),
+      ),
+    );
+    const foldable = (thread: CommentThread) =>
+      !thread.resolved && !thread.property && !thread.clip;
+    const foldedHeight = (threadId: string) =>
+      foldedStackHeights.get(threadId) ?? FOLDED_STACK_HEIGHT;
+    const cards: (MarginCard & { documentTop: number })[] = [];
+    for (const thread of stacksEnabled ? marginThreads : []) {
+      const position = threadPositions.get(thread.threadId);
+      if (position?.layoutTop == null) continue;
+      if ("suggestion" in thread) {
+        cards.push({
+          threadIds: [thread.threadId],
+          anchorTop: position.layoutTop,
+          documentTop: position.documentTop,
+          height:
+            threadCardHeights.get(thread.threadId) ??
+            estimateThreadCardHeight(thread),
+          foldable: false,
+        });
+        continue;
+      }
+      const stack = blockStackOf.get(thread.threadId);
+      if (stack && stack.threads[0] !== thread) continue;
+      cards.push({
+        threadIds: [
+          thread.threadId,
+          ...(stack?.threads ?? [])
+            .filter((member) => member !== thread)
+            .map((member) => member.threadId),
+        ],
+        anchorTop: position.layoutTop,
+        documentTop: position.documentTop,
+        height: stack
+          ? foldedHeight(thread.threadId)
+          : ((foldable(thread)
+              ? restingCardHeights.get(thread.threadId)
+              : threadCardHeights.get(thread.threadId)) ??
+            estimateThreadCardHeight(thread)),
+        foldable: stack ? stack.threads.every(foldable) : foldable(thread),
+      });
+    }
+    cards.sort((left, right) => left.documentTop - right.documentTop);
+    setMarginRuns((prev) => {
+      const runs = foldMarginCards(cards, marginRunKeys(prev), {
+        threshold: FOLDED_STACK_HEIGHT,
+        foldedHeight,
+        hysteresis: STACK_FOLD_HYSTERESIS,
+      });
+      return JSON.stringify(prev) === JSON.stringify(runs) ? prev : runs;
+    });
+  }, [
+    blockStacks,
+    foldedStackHeights,
+    marginThreads,
+    restingCardHeights,
+    stacksEnabled,
+    threadCardHeights,
+    threadPositions,
+  ]);
 
   // The panel lists resolved threads too, so a link to one keeps it selected
   // there; it lets go once the thread is gone.
   const selectableThreads = presentation === "history" ? threads : openThreads;
   useEffect(() => {
     if (
-      selectedThreadId &&
-      !selectableThreads.some((thread) => thread.threadId === selectedThreadId)
-    ) {
-      onSelectedThreadChange?.(null);
-      setReplyingThreadId(null);
-    }
-  }, [onSelectedThreadChange, selectedThreadId, selectableThreads]);
+      !selectedThreadId ||
+      selectableThreads.some((thread) => thread.threadId === selectedThreadId)
+    )
+      return;
+    const index = openStack ? [...openStack].indexOf(selectedThreadId) : -1;
+    const rest = index >= 0 ? (expandedStack?.threads ?? []) : [];
+    const next =
+      rest.length >= 2 ? rest[Math.min(index, rest.length - 1)] : undefined;
+    onSelectedThreadChange?.(next?.threadId ?? null);
+    setReplyingThreadId(null);
+  }, [
+    expandedStack,
+    onSelectedThreadChange,
+    openStack,
+    selectedThreadId,
+    selectableThreads,
+  ]);
 
   // Accepting moves the source thread's quote, which a revision still in
   // flight would read as changed feedback and abandon.
@@ -3322,7 +3479,7 @@ function CommentsSidebarBody({
         onHoverChange={(hovered) =>
           onHoveredThreadChange?.(hovered ? front.threadId : null)
         }
-        onHeightChange={handleThreadCardHeightChange}
+        onHeightChange={handleFoldedStackHeightChange}
         t={t}
       />
     );
@@ -3607,6 +3764,9 @@ function CommentsSidebarBody({
           if (threadCanComment(thread)) setReplyingThreadId(thread.threadId);
         }}
         onCollapse={() => {
+          if (inStack)
+            focusStackKeyRef.current =
+              stackOfThread.get(thread.threadId)?.key ?? null;
           setReplyingThreadId(null);
           onSelectedThreadChange?.(null);
         }}
@@ -3626,7 +3786,14 @@ function CommentsSidebarBody({
         onAiDraftChange={(aiDraft) =>
           replyDrafts.setAiDraft(thread.threadId, aiDraft)
         }
-        onHeightChange={handleThreadCardHeightChange}
+        onHeightChange={
+          inStack ||
+          isActive ||
+          replyingThreadId === thread.threadId ||
+          selectedThreadId === thread.threadId
+            ? handleThreadCardHeightChange
+            : handleRestingCardHeightChange
+        }
         canComment={threadCanComment(thread) && !thread.resolved}
         canResolve={threadCanResolve(thread)}
         onSubmitReply={() => handleReply(thread.threadId)}

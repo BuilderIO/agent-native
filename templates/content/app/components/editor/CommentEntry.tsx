@@ -248,7 +248,7 @@ export function CommentEntry({
       // Focus was in the row or its dialog, so it fell to the page with them.
       const fell =
         !document.activeElement || document.activeElement === document.body;
-      if (target?.isConnected && fell) target.focus();
+      if (target?.isConnected && fell) target.focus({ preventScroll: true });
     },
     [],
   );

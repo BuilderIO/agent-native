@@ -121,6 +121,138 @@ export function groupCommentStacks<
     .sort((left, right) => order(left.threads[0]) - order(right.threads[0]));
 }
 
+export type MarginCard = {
+  threadIds: readonly [string, ...string[]];
+  anchorTop: number;
+  height: number;
+  foldable: boolean;
+};
+
+export function marginRunKeys(
+  runs: readonly (readonly string[])[],
+): Map<string, string> {
+  const keys = new Map<string, string>();
+  for (const run of runs) {
+    let first: string | undefined;
+    for (const threadId of run) {
+      first ??= threadId;
+      keys.set(threadId, first);
+    }
+  }
+  return keys;
+}
+
+export function foldMarginCards(
+  cards: readonly MarginCard[],
+  previous: ReadonlyMap<string, string>,
+  {
+    threshold,
+    foldedHeight,
+    hysteresis,
+    gap = 12,
+  }: {
+    threshold: number;
+    foldedHeight: (firstThreadId: string) => number;
+    hysteresis: number;
+    gap?: number;
+  },
+): string[][] {
+  const runs: string[][] = [];
+  let run: {
+    first: string;
+    threadIds: string[];
+    top: number;
+    cards: number;
+    foldable: boolean;
+  } | null = null;
+  let bottom = -Infinity;
+  for (const card of cards) {
+    const [first] = card.threadIds;
+    const top = Math.max(card.anchorTop, bottom + gap);
+    const last = run?.threadIds[run.threadIds.length - 1];
+    const before = last === undefined ? undefined : previous.get(last);
+    const limit =
+      before !== undefined && previous.get(first) === before
+        ? threshold - hysteresis
+        : threshold;
+    if (run?.foldable && card.foldable && top - card.anchorTop > limit) {
+      run.threadIds.push(...card.threadIds);
+      run.cards += 1;
+      bottom = run.top + foldedHeight(run.first);
+      continue;
+    }
+    if (run && run.cards > 1) runs.push(run.threadIds);
+    run = {
+      first,
+      threadIds: [...card.threadIds],
+      top,
+      cards: 1,
+      foldable: card.foldable,
+    };
+    bottom = top + card.height;
+  }
+  if (run && run.cards > 1) runs.push(run.threadIds);
+  return runs;
+}
+
+export function joinCommentStacks<
+  T extends Pick<CommentThread, "threadId" | "resolved" | "property">,
+>(
+  stacks: readonly CommentStack<T>[],
+  threads: readonly T[],
+  runs: readonly (readonly string[])[],
+  placements: ReadonlyMap<string, CommentBlockPlacement>,
+): CommentStack<T>[] {
+  if (runs.length === 0) return [...stacks];
+  const open = new Map(
+    threads
+      .filter(
+        (thread) =>
+          !thread.resolved &&
+          !thread.property &&
+          placements.has(thread.threadId),
+      )
+      .map((thread) => [thread.threadId, thread]),
+  );
+  const stackOf = new Map<string, CommentStack<T>>();
+  for (const stack of stacks)
+    for (const member of stack.threads) stackOf.set(member.threadId, stack);
+  const order = (thread: T | undefined) =>
+    (thread && placements.get(thread.threadId)?.order) ?? 0;
+  const joined = new Set<CommentStack<T>>();
+  const taken = new Set<string>();
+  const result: CommentStack<T>[] = [];
+  for (const run of runs) {
+    const members: T[] = [];
+    const held = new Set<CommentStack<T>>();
+    let block: CommentStack<T> | undefined;
+    let first: T | undefined;
+    for (const threadId of run) {
+      const stack = stackOf.get(threadId);
+      if (stack) held.add(stack);
+      block = stack ?? block;
+      for (const member of stack ? stack.threads : [open.get(threadId)]) {
+        if (!member || taken.has(member.threadId)) continue;
+        taken.add(member.threadId);
+        members.push(member);
+        if (!first || order(member) < order(first)) first = member;
+      }
+    }
+    for (const stack of held) joined.add(stack);
+    if (held.size === 1 && block?.threads.length === members.length) {
+      result.push(block);
+      continue;
+    }
+    if (!first || members.length < 2) continue;
+    members.sort((left, right) => order(left) - order(right));
+    result.push({ key: first.threadId, threads: members });
+  }
+  for (const stack of stacks) if (!joined.has(stack)) result.push(stack);
+  return result.sort(
+    (left, right) => order(left.threads[0]) - order(right.threads[0]),
+  );
+}
+
 function latestCommentTime(thread: Pick<CommentThread, "comments">) {
   let latest = -Infinity;
   for (const comment of thread.comments) {

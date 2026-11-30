@@ -9,8 +9,13 @@ import {
   commentStackFront,
   commentStackKey,
   commentThreadReplyCount,
+  foldMarginCards,
   groupCommentStacks,
+  joinCommentStacks,
+  marginRunKeys,
   measureCommentBlocks,
+  type CommentBlockPlacement,
+  type MarginCard,
 } from "./comment-stacks";
 
 function thread(
@@ -302,5 +307,209 @@ describe("commentThreadReplyCount", () => {
         },
       }),
     ).toBe(7);
+  });
+});
+
+describe("folding margin cards that would rest far below their text", () => {
+  const FOLD = { threshold: 200, foldedHeight: () => 180, hysteresis: 50 };
+
+  function card(
+    threadIds: string | readonly [string, ...string[]],
+    anchorTop: number,
+    { height = 300, foldable = true } = {},
+  ): MarginCard {
+    return {
+      threadIds: typeof threadIds === "string" ? [threadIds] : threadIds,
+      anchorTop,
+      height,
+      foldable,
+    };
+  }
+
+  function restingDrift(cards: MarginCard[], runs: string[][]) {
+    const runOf = marginRunKeys(runs);
+    const tops = new Map<string, number>();
+    let bottom = -Infinity;
+    for (const item of cards) {
+      const key = item.threadIds
+        .map((threadId) => runOf.get(threadId))
+        .find((found) => found !== undefined);
+      const runTop = key === undefined ? undefined : tops.get(key);
+      const top = runTop ?? Math.max(item.anchorTop, bottom + 12);
+      for (const threadId of item.threadIds) tops.set(threadId, top);
+      if (runTop === undefined)
+        bottom = top + (key === undefined ? item.height : FOLD.foldedHeight());
+    }
+    return cards.flatMap((item) =>
+      item.threadIds.flatMap((threadId) => {
+        const top = tops.get(threadId);
+        return top === undefined ? [] : [top - item.anchorTop];
+      }),
+    );
+  }
+
+  it("leaves cards that fit beside their text, or a little below it, unfolded", () => {
+    expect(
+      foldMarginCards(
+        [card("a", 0), card("b", 250), card("c", 1000)],
+        new Map(),
+        FOLD,
+      ),
+    ).toEqual([]);
+  });
+
+  it("folds a card that would start more than the threshold below its text into the card above", () => {
+    expect(
+      foldMarginCards(
+        [card("a", 0), card("b", 50), card("c", 100), card("d", 2000)],
+        new Map(),
+        FOLD,
+      ),
+    ).toEqual([["a", "b"]]);
+  });
+
+  it("keeps every card and stack near its text down a page of tall cards on short paragraphs", () => {
+    const cards = Array.from({ length: 30 }, (_, index) =>
+      card(`p${index}`, index * 90, { height: 384 }),
+    );
+    expect(Math.max(...restingDrift(cards, []))).toBeGreaterThan(8000);
+
+    const runs = foldMarginCards(cards, new Map(), FOLD);
+    const drift = restingDrift(cards, runs);
+    expect(drift).toHaveLength(30);
+    expect(Math.max(...drift)).toBeLessThanOrEqual(FOLD.threshold);
+    expect(runs.flat()).toHaveLength(30);
+    expect(runs.length).toBeGreaterThan(8);
+    for (const run of runs) expect(run.length).toBeLessThanOrEqual(4);
+  });
+
+  it("folds a block's stack as one card, and never into or across a card that can't fold", () => {
+    expect(
+      foldMarginCards(
+        [card("a", 0), card(["b1", "b2"], 50, { height: 180 })],
+        new Map(),
+        FOLD,
+      ),
+    ).toEqual([["a", "b1", "b2"]]);
+    expect(
+      foldMarginCards(
+        [
+          card("a", 0),
+          card("suggestion", 50, { foldable: false }),
+          card("c", 100),
+          card("d", 150),
+        ],
+        new Map(),
+        FOLD,
+      ),
+    ).toEqual([["c", "d"]]);
+  });
+
+  it("keeps a folded card folded until it would rest well nearer its text, and an unfolded one unfolded until it passes the threshold", () => {
+    const at = (top: number) => [card("a", 0), card("b", top)];
+    const folded = marginRunKeys([["a", "b"]]);
+    expect(foldMarginCards(at(100), new Map(), FOLD)).toEqual([["a", "b"]]);
+    expect(foldMarginCards(at(130), new Map(), FOLD)).toEqual([]);
+    expect(foldMarginCards(at(130), folded, FOLD)).toEqual([["a", "b"]]);
+    expect(foldMarginCards(at(170), folded, FOLD)).toEqual([]);
+  });
+
+  it("lays the margin out the same again from its own folds, so it settles at once", () => {
+    const cards = Array.from({ length: 30 }, (_, index) =>
+      card(`p${index}`, index * 70 + (index % 3) * 11, {
+        height: 120 + (index % 4) * 90,
+      }),
+    );
+    const runs = foldMarginCards(cards, new Map(), FOLD);
+    expect(foldMarginCards(cards, marginRunKeys(runs), FOLD)).toEqual(runs);
+  });
+});
+
+describe("joining blocks' stacks into the runs that fold them", () => {
+  const threads = ["a", "b1", "b2", "c", "d"].map((id) => thread(id));
+  function placed(ids: string[], keys: Record<string, string>) {
+    return new Map<string, CommentBlockPlacement>(
+      ids.map((id, order) => [id, { key: keys[id] ?? id, order }]),
+    );
+  }
+  const blocks = placed(["a", "b1", "b2", "c", "d"], { b1: "1", b2: "1" });
+
+  it("joins a block's stack into its run, keyed by the run's first thread, in document order", () => {
+    const stacks = joinCommentStacks(
+      groupCommentStacks(threads, blocks),
+      threads,
+      [
+        ["c", "d"],
+        ["a", "b1", "b2"],
+      ],
+      blocks,
+    );
+    expect(
+      stacks.map((stack) => [
+        stack.key,
+        stack.threads.map((member) => member.threadId),
+      ]),
+    ).toEqual([
+      ["a", ["a", "b1", "b2"]],
+      ["c", ["c", "d"]],
+    ]);
+  });
+
+  it("keeps a block's stack, key and all, when its run holds only it", () => {
+    const block = groupCommentStacks(threads, blocks);
+    expect(joinCommentStacks(block, threads, [["b1", "b2"]], blocks)[0]).toBe(
+      block[0],
+    );
+  });
+
+  it("leaves resolved and unplaced threads out, and a run left with one thread unfolded", () => {
+    const resolved = threads.map((item) =>
+      item.threadId === "d" ? thread("d", { resolved: true }) : item,
+    );
+    expect(
+      joinCommentStacks(
+        [],
+        resolved,
+        [
+          ["c", "d"],
+          ["a", "gone"],
+        ],
+        blocks,
+      ),
+    ).toEqual([]);
+  });
+
+  it("takes a block's whole stack into its run, with threads added to it since", () => {
+    const grown = [...threads, thread("b3")];
+    const blocksNow = placed(["a", "b1", "b2", "b3", "c", "d"], {
+      b1: "1",
+      b2: "1",
+      b3: "1",
+    });
+    const stacks = joinCommentStacks(
+      groupCommentStacks(grown, blocksNow),
+      grown,
+      [["a", "b1", "b2"]],
+      blocksNow,
+    );
+    expect(
+      stacks.map((stack) => stack.threads.map((member) => member.threadId)),
+    ).toEqual([["a", "b1", "b2", "b3"]]);
+  });
+
+  it("keeps a run's key as blocks above it come and go", () => {
+    const run = [["c", "d"]];
+    const before = joinCommentStacks([], threads, run, blocks);
+    const shifted = new Map(
+      [...blocks].map(([id, placement]) => [
+        id,
+        { key: `9.${placement.key}`, order: placement.order + 5 },
+      ]),
+    );
+    const after = joinCommentStacks([], threads, run, shifted);
+    expect(after.map((stack) => stack.key)).toEqual(
+      before.map((stack) => stack.key),
+    );
+    expect(before.map((stack) => stack.key)).toEqual(["c"]);
   });
 });

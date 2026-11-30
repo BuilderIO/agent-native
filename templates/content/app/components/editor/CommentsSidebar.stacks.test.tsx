@@ -1548,6 +1548,219 @@ describe("comment stacks in the margin", () => {
     });
   });
 
+  describe("folding cards that would rest far below their text", () => {
+    const CARD = 300;
+    const FOLDED = 200;
+    let layout: { mockRestore: () => void } | null = null;
+    let tops: Record<string, number> = {};
+    afterEach(() => {
+      layout?.mockRestore();
+      layout = null;
+    });
+
+    function layOut(next: Record<string, number>) {
+      tops = next;
+      layout ??= vi
+        .spyOn(Element.prototype, "getBoundingClientRect")
+        .mockImplementation(function (this: Element) {
+          const threadId = this.getAttribute("data-comment-thread");
+          const top = threadId !== null ? (tops[threadId] ?? 0) : 0;
+          const height = this.hasAttribute("data-thread-card")
+            ? CARD
+            : this.getAttribute("data-comment-stack-state") === "folded"
+              ? FOLDED
+              : 0;
+          return {
+            top,
+            bottom: top + height,
+            left: 0,
+            right: 100,
+            width: 100,
+            height,
+            x: 0,
+            y: top,
+            toJSON: () => ({}),
+          };
+        });
+    }
+
+    function page(ids: string[]) {
+      scroll.innerHTML = `
+        <div data-document-scroll-content>
+          <div class="ProseMirror">
+            ${ids.map((id) => `<p><span data-comment-thread="${id}">${id}</span></p>`).join("")}
+          </div>
+        </div>`;
+      Object.defineProperty(scroll, "clientHeight", {
+        configurable: true,
+        value: 830,
+      });
+    }
+
+    const PARAGRAPHS = ["p1", "p2", "p3", "p4"];
+    const paragraphThreads = (ids = PARAGRAPHS) =>
+      ids.map((id, index) => thread(id, [`2026-10-20T0${index + 1}:00:00Z`]));
+
+    function cardTop(threadId: string) {
+      const item = found(
+        container.querySelector<HTMLElement>(
+          `[data-comment-layout-thread="${threadId}"]`,
+        ),
+      );
+      let flow = 0;
+      for (const other of container.querySelectorAll<HTMLElement>(
+        "[data-comment-layout-thread]",
+      )) {
+        const top = flow + parseFloat(other.style.marginTop || "0");
+        if (other === item)
+          return (
+            top +
+            Number(
+              /translateY\((-?[\d.]+)px\)/.exec(other.style.transform)?.[1] ??
+                0,
+            )
+          );
+        flow =
+          top +
+          (other.querySelector('[data-comment-stack-state="folded"]')
+            ? FOLDED
+            : CARD);
+      }
+      throw new Error(`No card for ${threadId}`);
+    }
+
+    it("folds a card that would rest far below its text into the card above, and leaves the rest", async () => {
+      page(PARAGRAPHS);
+      layOut({ p1: 100, p2: 160, p3: 220, p4: 1200 });
+      render(paragraphThreads());
+      await wait(20);
+      expect(margin()).toEqual(["stack:p2", "p3", "p4"]);
+      expect(openButton("p2").getAttribute("aria-label")).toBe(
+        "comments.stackShowAll:2",
+      );
+    });
+
+    it("folds nothing on a page whose cards fit beside their text", async () => {
+      page(PARAGRAPHS);
+      layOut({ p1: 100, p2: 600, p3: 1100, p4: 1600 });
+      render(paragraphThreads());
+      await wait(20);
+      expect(margin()).toEqual(["p1", "p2", "p3", "p4"]);
+    });
+
+    it("opens a folded thread clicked in the text beside it, its Reply box focused, without scrolling", async () => {
+      const scrollIntoView = vi.spyOn(Element.prototype, "scrollIntoView");
+      const scrollTo = vi.fn();
+      scroll.scrollTo = scrollTo;
+      try {
+        page(PARAGRAPHS);
+        layOut({ p1: 100, p2: 160, p3: 220, p4: 1200 });
+        render(paragraphThreads());
+        await wait(20);
+        act(() => {
+          found(
+            scroll.querySelector<HTMLElement>('[data-comment-thread="p1"]'),
+          ).click();
+          harness.select("p1");
+        });
+        await wait(360);
+        expect(collapseButton()).not.toBeNull();
+        expect(cardTop("p1")).toBe(100);
+        expect(cardTop("p2")).toBe(100 + CARD + 12);
+        expect(document.activeElement).toBe(
+          container.querySelector(
+            '[data-thread-card="p1"] [data-comment-reply-composer] [contenteditable="true"]',
+          ),
+        );
+        expect(scrollIntoView).not.toHaveBeenCalled();
+        expect(scrollTo).not.toHaveBeenCalled();
+
+        act(() => found(collapseButton()).click());
+        expect(margin()).toEqual(["stack:p1", "p3", "p4"]);
+      } finally {
+        scrollIntoView.mockRestore();
+      }
+    });
+
+    it("hands focus to the folded stack when Escape closes a thread opened in it", async () => {
+      page(PARAGRAPHS);
+      layOut({ p1: 100, p2: 160, p3: 220, p4: 1200 });
+      render(paragraphThreads());
+      await wait(20);
+      act(() => harness.select("p2"));
+      await wait(120);
+      const composer = found(
+        container.querySelector<HTMLElement>(
+          '[data-thread-card="p2"] [data-comment-reply-composer] [contenteditable="true"]',
+        ),
+      );
+      expect(document.activeElement).toBe(composer);
+      await act(async () => {
+        composer.dispatchEvent(
+          new KeyboardEvent("keydown", {
+            key: "Escape",
+            code: "Escape",
+            keyCode: 27,
+            bubbles: true,
+            cancelable: true,
+          }),
+        );
+      });
+      await wait(40);
+      expect(harness.selected).toBeNull();
+      expect(margin()).toEqual(["stack:p2", "p3", "p4"]);
+      expect(document.activeElement).toBe(openButton("p2"));
+    });
+
+    it("opens the next thread in its place when the one opened in a stack is deleted", async () => {
+      const ids = ["p0", "p1", "p2", "p3", "p4"];
+      page(ids);
+      layOut({ p0: 0, p1: 200, p2: 250, p3: 300, p4: 1200 });
+      render(paragraphThreads(ids));
+      await wait(20);
+      expect(margin()).toEqual(["p0", "stack:p3", "p4"]);
+      act(() => harness.select("p2"));
+      await wait(20);
+      expect(collapseButton()).not.toBeNull();
+
+      const left = ids.filter((id) => id !== "p2");
+      render(paragraphThreads(ids).filter((item) => item.threadId !== "p2"));
+      page(left);
+      await wait(60);
+      expect(harness.selected).toBe("p3");
+      expect(collapseButton()).not.toBeNull();
+      expect(
+        container.querySelector(
+          '[data-thread-card="p3"] [data-comment-reply-composer]',
+        ),
+      ).not.toBeNull();
+    });
+
+    it("opens the stack a selected thread's card folds into after it was selected", async () => {
+      page(["p1", "p2", "p3"]);
+      layOut({ p1: 100, p2: 160, p3: 400 });
+      render(paragraphThreads(["p1", "p2", "p3"]));
+      await wait(20);
+      act(() => harness.select("p3"));
+      expect(margin()).toEqual(["stack:p2", "p3"]);
+
+      page(["p1", "p2", "added", "p3"]);
+      layOut({ p1: 100, p2: 160, added: 330, p3: 400 });
+      render([
+        ...paragraphThreads(["p1", "p2", "p3"]),
+        thread("added", ["2026-10-20T05:00:00Z"]),
+      ]);
+      await wait(60);
+      expect(collapseButton()).not.toBeNull();
+      expect(
+        container.querySelector(
+          '[data-thread-card="p3"] [data-comment-reply-composer]',
+        ),
+      ).not.toBeNull();
+      expect(margin()).toEqual(["stack:p2", "added", "p3"]);
+    });
+  });
+
   describe("bringing a new thread to the front of a folded stack", () => {
     afterEach(() => {
       vi.useRealTimers();
