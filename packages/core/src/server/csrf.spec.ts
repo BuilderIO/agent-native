@@ -411,6 +411,33 @@ describe("CSRF exempt API paths", () => {
     },
   );
 
+  it("lets a cookieless request through when the runtime's headers are immutable", async () => {
+    const app = createApp();
+    app.use((event) => {
+      event.req.headers.delete = () => {
+        throw new TypeError("immutable");
+      };
+    });
+    app.use(createCsrfMiddleware());
+    const router = createRouter();
+    router.post(
+      EXEMPT,
+      defineEventHandler(() => "ran"),
+    );
+    app.use(router);
+
+    const res = await app.request(`http://app.example.com${EXEMPT}`, {
+      method: "POST",
+      headers: {
+        "content-type": "text/plain;charset=UTF-8",
+        "sec-fetch-site": "cross-site",
+      },
+    });
+
+    expect(res.status).toBe(200);
+    expect(await res.text()).toBe("ran");
+  });
+
   it("leaves cookies on a first-party request to another path", async () => {
     const path = "/api/emails/send";
     const app = createApp();

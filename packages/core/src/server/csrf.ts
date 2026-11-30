@@ -250,6 +250,7 @@ export function createCsrfMiddleware(
     } else if (!isTemplateApiPath(pathname)) {
       return undefined;
     } else if (isCsrfExemptApiPath(pathname)) {
+      if (!requestHasCookies(event)) return undefined;
       if (deleteCookieHeader(event.req.headers)) return undefined;
       setResponseStatus(event, 403);
       return {
