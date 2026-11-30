@@ -2557,7 +2557,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         node instanceof HTMLStyleElement &&
         (node.hasAttribute("data-agent-native-editor-chrome-style") ||
           node.hasAttribute("data-agent-native-runtime-state-previews") ||
-          node.hasAttribute("data-agent-native-editing-safety-style"))
+          node.hasAttribute("data-agent-native-editing-safety-style") ||
+          node.hasAttribute("data-agent-native-animations-paused"))
       ) {
         return;
       }
@@ -9015,7 +9016,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var seenPassiveEls = new Set<Element>();
     var nextPassiveEls = elements.filter(function (el) {
       if (
-        !el ||
         el === selectedEl ||
         !document.documentElement.contains(el) ||
         seenPassiveEls.has(el)
@@ -12563,9 +12563,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       }
     | { kind: "box"; rect: DOMRect; box: SelectableBounds };
 
-  // Layout reads only. A caller placing many overlays reads every placement
-  // before writing any, so the writes cost one layout instead of one per
-  // overlay.
   function readOverlayPlacement(el: Element | null): OverlayPlacement {
     if (!el || !document.documentElement.contains(el) || !hasLayoutBox(el)) {
       return { kind: "hidden" };

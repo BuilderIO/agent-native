@@ -1424,6 +1424,36 @@ describe("AgentKitAssistantChat host behavior", () => {
     ]);
   });
 
+  it("drops a staged item from another namespace when the composer scope changes", async () => {
+    const ref = createRef<AssistantChatHandle>();
+    await mount(baseProps({ contextNamespace: "ns-a" }), ref);
+    const handle = ref.current;
+    if (!handle) throw new Error("chat handle is not mounted");
+    await act(async () =>
+      handle.setComposerContextItem(
+        {
+          key: "scoped-reference",
+          title: "Reference",
+          context: "Reference: a",
+          contextNamespace: "ns-a",
+        },
+        { focus: false },
+      ),
+    );
+    expect(chatMocks.composerProps.contextItems).toHaveLength(1);
+
+    await act(async () => {
+      root.render(
+        <AgentKitAssistantChat
+          {...baseProps({ contextNamespace: "ns-b" })}
+          ref={ref}
+        />,
+      );
+    });
+
+    expect(chatMocks.composerProps.contextItems).toEqual([]);
+  });
+
   it("restaging a read-back item during an in-flight send keeps the replacement", async () => {
     const ref = createRef<AssistantChatHandle>();
     await mount(baseProps(), ref);

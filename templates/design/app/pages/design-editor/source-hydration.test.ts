@@ -410,13 +410,12 @@ describe("SourceHydration", () => {
         { length: SOURCE_HYDRATION_MAX_IN_VIEW + 1 },
         (_, i) => `s${i}`,
       );
-      const last = ids[ids.length - 1];
+      const last = `s${SOURCE_HYDRATION_MAX_IN_VIEW}`;
       const { loader } = bigLoader(5, ids);
       loader.setDemand(new Set(), ids, ids);
       for (const id of ids) await loader.request(id, "low");
       expect(loader.get(last).status).toBe("unloaded");
       expect(loader.canLoad(last)).toBe(false);
-      // The nearest screen leaves view; the one behind the cap takes its place.
       loader.setDemand(new Set(), ids.slice(1), ids.slice(1));
       expect(loader.canLoad(last)).toBe(true);
       await loader.request(last, "low");

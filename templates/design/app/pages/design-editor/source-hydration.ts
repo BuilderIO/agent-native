@@ -1,12 +1,6 @@
 export const SOURCE_HYDRATION_MAX_BYTES = 16 * 1024 * 1024;
 export const EAGER_SOURCE_MAX_BYTES = 1 * 1024 * 1024;
 export const EAGER_SOURCE_MAX_FILE_BYTES = 200 * 1024;
-/**
- * Wanted screens in view load whatever the byte budget says, up to this many,
- * along with the sources they depend on: a handful of multi-megabyte screens
- * can fill the budget, and a screen the user is looking at must not stay a
- * gray placeholder because of it.
- */
 export const SOURCE_HYDRATION_MAX_IN_VIEW = 16;
 const EAGER_SOURCE_MAX_FILES = 64;
 
@@ -51,7 +45,6 @@ export type SourceHydrationRead = (
 export interface UpcomingSourceDemand {
   pinned: ReadonlySet<string>;
   wantedRank: ReadonlyMap<string, number>;
-  /** The admitted in-view ids, from `admitInView`. */
   inView: ReadonlySet<string>;
   files: ReadonlyMap<string, SourceHydrationFile>;
 }
@@ -62,12 +55,6 @@ interface QueuedRead {
   cancel: () => void;
 }
 
-/**
- * The in-view sources the budget does not govern: the nearest screens, capped,
- * and whatever each one depends on. A screen whose stylesheet the budget turns
- * away is still deferred, so its dependencies count with it, not against the
- * cap.
- */
 export function admitInView(
   inView: readonly string[],
   wantedRank: ReadonlyMap<string, number>,

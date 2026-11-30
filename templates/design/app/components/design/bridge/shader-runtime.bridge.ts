@@ -267,8 +267,6 @@
           }
         }
       }
-      // A paused document only draws on request, so a canvas scrolled into
-      // view must ask for its one frame.
       if (shown) requestRender();
       else startLoop();
     });

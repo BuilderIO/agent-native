@@ -28,8 +28,6 @@ afterEach(() => {
 
 describe("Layers panel selection with windowed rows", () => {
   it("keeps selected rows scrolled out of view and drops ones hidden in collapsed groups", async () => {
-    // happy-dom lays nothing out; give rows and the scroller a size so the
-    // panel mounts only the rows near the top.
     vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(
       ROW_HEIGHT_PX,
     );
@@ -43,7 +41,7 @@ describe("Layers panel selection with windowed rows", () => {
         type: "element",
         children: [{ id: "child", name: "Child", type: "element" }],
       },
-      ...Array.from({ length: 40 }, (_, index) => ({
+      ...Array.from({ length: 400 }, (_, index) => ({
         id: `row-${index}`,
         name: `Row ${index}`,
         type: "element" as const,
@@ -57,7 +55,7 @@ describe("Layers panel selection with windowed rows", () => {
       root.render(
         <LayersPanel
           layers={layers}
-          selectedIds={["child", "row-0", "row-39"]}
+          selectedIds={["child", "row-0", "row-399"]}
           expandedIds={[]}
           searchQuery=""
           onSearchQueryChange={() => {}}
@@ -72,9 +70,9 @@ describe("Layers panel selection with windowed rows", () => {
     expect(tree?.querySelector('[data-layer-node-id="row-0"]')).toBeNull();
 
     const row = tree
-      ?.querySelector('[data-layer-node-id="row-38"]')
+      ?.querySelector('[data-layer-node-id="row-398"]')
       ?.closest('[role="treeitem"]');
-    if (!row) throw new Error("row-38 is not mounted");
+    if (!row) throw new Error("row-398 is not mounted");
     await act(async () => {
       row.dispatchEvent(
         new MouseEvent("click", { bubbles: true, detail: 1, metaKey: true }),
@@ -83,7 +81,7 @@ describe("Layers panel selection with windowed rows", () => {
 
     expect(onSelectionChange).toHaveBeenCalledTimes(1);
     const [[selectedIds]] = onSelectionChange.mock.calls as [[string[]]];
-    expect([...selectedIds].sort()).toEqual(["row-0", "row-38", "row-39"]);
+    expect([...selectedIds].sort()).toEqual(["row-0", "row-398", "row-399"]);
     await act(async () => root.unmount());
   });
 });
@@ -102,6 +100,16 @@ describe("mountedLayerRowSegments", () => {
     expect(mountedLayerRowSegments(1000, viewport, [922, 887])).toEqual([
       { start: 887, end: 923 },
     ]);
+  });
+
+  it("mounts every row of a tree too small to window", () => {
+    expect(
+      mountedLayerRowSegments(
+        300,
+        { firstRow: 200, visibleCount: 10, rowHeight: 20 },
+        [],
+      ),
+    ).toEqual([{ start: 0, end: 300 }]);
   });
 
   it("mounts every row before the viewport is measured", () => {

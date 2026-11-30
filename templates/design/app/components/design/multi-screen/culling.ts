@@ -554,10 +554,6 @@ export function computeScreenCullTier({
   return hasBeenVisible ? "culled" : "placeholder";
 }
 
-/**
- * Below this zoom the board is an overview of thumbnails. Zoom alone decides:
- * a narrow screen (a 375px mobile page) is still being edited at 90%.
- */
 const OVERVIEW_ANIMATION_PAUSE_MAX_ZOOM = 25;
 
 export function resolveAnimationPausedScreenIds(

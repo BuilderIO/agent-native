@@ -40,8 +40,6 @@ describe("injectDocumentMarkup", () => {
   });
 });
 
-// The reference is the previous character-stepping tokenizer, kept verbatim so
-// the sticky-pattern one can be held to its exact answers on hostile markup.
 describe("injectDocumentMarkup against the reference tokenizer", () => {
   const RAW_TEXT_TAG_NAMES = new Set(["script", "style", "textarea", "title"]);
 
@@ -143,7 +141,6 @@ describe("injectDocumentMarkup against the reference tokenizer", () => {
     return html + markup;
   }
 
-  // Deterministic generator so a failure names a reproducible document.
   function makeRandom(seed: number) {
     let state = seed >>> 0;
     return () => {
@@ -208,9 +205,10 @@ describe("injectDocumentMarkup against the reference tokenizer", () => {
         html += FRAGMENTS[Math.floor(random() * FRAGMENTS.length)];
       }
       for (const target of ["head", "body"] as const) {
-        expect(injectDocumentMarkup(html, "[M]", { target }), html).toBe(
-          referenceInject(html, "[M]", target),
-        );
+        expect({
+          html,
+          result: injectDocumentMarkup(html, "[M]", { target }),
+        }).toEqual({ html, result: referenceInject(html, "[M]", target) });
       }
     }
   });

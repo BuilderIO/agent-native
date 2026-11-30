@@ -17,7 +17,6 @@ function hydratedEditorChromeBridgeScript(chromeScale: number): string {
     .replace(/__INITIAL_SOURCE_HEAD__/g, '""');
 }
 
-// Plain, scrolled, scaled, rotated and sub-pixel members in one selection.
 function fixture(contentTransform: string): string {
   return `<!doctype html><html><body style="margin:0">
   <div id="stage" style="position:absolute;left:0;top:0;width:900px;height:700px;transform-origin:0 0;transform:${contentTransform}">
@@ -68,7 +67,9 @@ async function passivePlacement(contentTransform: string, chromeScale: number) {
     await page.evaluate(() => {
       window.addEventListener("message", (e: MessageEvent) => {
         if (e.data?.type === "agent-native:layer-marquee-selection") {
-          (window as any).__marqueeDone(e.data);
+          (
+            window as Window & { __marqueeDone?: (data: unknown) => void }
+          ).__marqueeDone?.(e.data);
         }
       });
     });
@@ -151,7 +152,6 @@ describe("passive selection overlays after a marquee", () => {
         transform,
         chromeScale,
       );
-      // The last hit is the primary selection and has its own overlay.
       expect(selectedCount).toBeGreaterThanOrEqual(5);
       expect(overlays).toHaveLength(selectedCount - 1);
       const remaining = [...expected];

@@ -254,6 +254,7 @@ const CONTAINER_TYPES = new Set<LayersPanelNodeType | undefined>([
 const SECTION_CODE_ID = "__design_layers_code__";
 const SECTION_ELEMENT_ID = "__design_layers_elements__";
 
+const ROW_WINDOW_MIN_ROWS = 300;
 const ROW_WINDOW_OVERSCAN = 12;
 const ROW_WINDOW_BUCKET = 6;
 
@@ -262,7 +263,11 @@ export function mountedLayerRowSegments(
   viewport: { firstRow: number; visibleCount: number; rowHeight: number },
   pinnedIndices: readonly number[],
 ): { start: number; end: number }[] {
-  if (viewport.rowHeight <= 0 || viewport.visibleCount <= 0)
+  if (
+    rowCount <= ROW_WINDOW_MIN_ROWS ||
+    viewport.rowHeight <= 0 ||
+    viewport.visibleCount <= 0
+  )
     return rowCount > 0 ? [{ start: 0, end: rowCount }] : [];
   const segments = [
     {
@@ -2029,8 +2034,6 @@ const LayerRow = memo(function LayerRow({
   };
   useEffect(() => clearSpringLoadTimer, []);
 
-  // Read from the rows, not the DOM: the tree only mounts the rows near the
-  // viewport.
   const readSelectedIdsFromTree = (): string[] => {
     const selected = new Set(selectedIdsRef.current);
     return visibleRowsRef.current

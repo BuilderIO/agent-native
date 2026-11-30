@@ -11,9 +11,6 @@ import {
   type CanvasBenchAction,
 } from "../lib.ts";
 
-// Pinned to one real design: drag a marquee around the narrow breakpoint frame
-// on the right of the Home screen and check it gets selected. Run with
-// `--design HWQT49x1B75KY8b-Hn3EV`.
 const DESIGN_ID = "HWQT49x1B75KY8b-Hn3EV";
 const SCREEN_ID = "Sh0n0AG2CKasqvrOmMss-";
 const OPEN_QUERY = `editorView=overview&screen=${SCREEN_ID}&zoom=3.78`;
@@ -41,7 +38,10 @@ const readRects = (ctx: ActionContext, selector: string) =>
   );
 
 const readScreenRects = async (ctx: ActionContext) => ({
-  clear: await ctx.page.evaluate(() => window.__bench?.clearArea() ?? null),
+  clear: await ctx.page.evaluate(() => {
+    if (!window.__bench) throw new Error("canvas bench hook is not installed");
+    return window.__bench.clearArea();
+  }),
   copies: await readRects(
     ctx,
     `[data-screen-shell][data-frame-id="${SCREEN_ID}"] [data-screen-content]`,
@@ -95,7 +95,8 @@ const collectLatencies = (ctx: ActionContext) =>
   ctx.page.evaluate(() => window.__stopDragProbe?.());
 
 const readOverlay = async (ctx: ActionContext) => {
-  const [rect] = await readRects(ctx, "[data-canvas-marquee]");
+  const rects = await readRects(ctx, "[data-canvas-marquee]");
+  const rect = rects.length > 0 ? rects[0] : undefined;
   return rect
     ? {
         left: rect.left,
@@ -106,8 +107,6 @@ const readOverlay = async (ctx: ActionContext) => {
     : null;
 };
 
-// A selection box that matches the target frame's rectangle means that frame is
-// selected; every box is returned so a failure shows what was selected instead.
 const readSelection = async (ctx: ActionContext, target: Rect) => {
   const boxes = await readRects(ctx, "[data-frame-selection-box]");
   return {
@@ -149,8 +148,6 @@ const action: CanvasBenchAction = {
         `marquee is pinned to design ${DESIGN_ID}; run it with --design ${DESIGN_ID}`,
       );
     }
-    // The design is the user's own, so a press that lands on a screen would
-    // move it. The saved position is checked at the end.
     const positionBefore = await readPersistedPosition(ctx);
     if (!positionBefore) {
       ctx.fail(`run ${run}: could not read the saved position of the screen`);
@@ -175,10 +172,14 @@ const action: CanvasBenchAction = {
     const byWidth = [...copies].sort(
       (a, b) => a.right - a.left - (b.right - b.left),
     );
-    const target = byWidth[0]!;
+    const target = byWidth.length > 0 ? byWidth[0] : undefined;
+    if (!target) ctx.fail(`run ${run}: no screen copies to measure`);
     const neighbour = copies
       .filter((copy) => copy !== target && copy.right <= target.left + 1)
-      .sort((a, b) => b.right - a.right)[0];
+      .reduce<Rect | undefined>(
+        (best, copy) => (!best || copy.right > best.right ? copy : best),
+        undefined,
+      );
     if (!neighbour) {
       ctx.fail(
         `run ${run}: no frame to the left of the narrow frame; copies ${JSON.stringify(copies)}`,
@@ -194,8 +195,6 @@ const action: CanvasBenchAction = {
         `run ${run}: the narrow frame ${JSON.stringify(target)} does not fit inside the canvas area ${JSON.stringify(clear)}`,
       );
     }
-    // Press above and right of the narrow frame, release below and left of it,
-    // with the left edge in the gap so the marquee does not touch the neighbour.
     const gap = target.left - neighbour.right;
     if (gap <= 0.2) {
       ctx.fail(
@@ -215,8 +214,6 @@ const action: CanvasBenchAction = {
         `run ${run}: the point ${round(from.x)},${round(from.y)} to start the marquee from is over a screen`,
       );
     }
-    // Opening the design with `screen=` selects it; clear that so the marquee
-    // has to do the selecting.
     await page.keyboard.press("Escape");
     await page.waitForTimeout(SETTLE_AFTER_LEG_MS);
     let before = await readSelection(ctx, target);

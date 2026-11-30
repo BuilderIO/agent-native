@@ -18,7 +18,6 @@ export interface SourceDemand {
   pinned: string[];
   /** Sources for static previews, nearest the viewport first; evictable. */
   preview: string[];
-  /** The previews on screen now, nearest first; the byte budget never turns these away. */
   inView: string[];
 }
 

@@ -3090,15 +3090,24 @@ const AgentKitAssistantChatBody = forwardRef<
     const apply = () => {
       if (!props.isActiveComposer && props.isActiveComposer !== undefined)
         return;
-      const { items } = getAgentChatContextState();
-      if (items === selfStagedContextItemsRef.current) return;
       setContextItems(
-        filterAgentChatContextItems(items, props.contextNamespace, threadId),
+        filterAgentChatContextItems(
+          getAgentChatContextState().items,
+          props.contextNamespace,
+          threadId,
+        ),
       );
+    };
+    const applyNotification = () => {
+      if (
+        getAgentChatContextState().items === selfStagedContextItemsRef.current
+      )
+        return;
+      apply();
     };
     apply();
     void refreshAgentChatContext().then(apply);
-    return subscribeAgentChatContext(apply);
+    return subscribeAgentChatContext(applyNotification);
   }, [props.contextNamespace, props.isActiveComposer, threadId]);
 
   useEffect(() => {

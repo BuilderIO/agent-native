@@ -200,10 +200,10 @@ describe("requestSelectionMeasurement", () => {
       share: true,
     };
     const first = measureSelection(args);
+    // fixed-sleep-ok: lands between the first attempt's 10ms timeout and its 60ms retry
     await new Promise((resolve) => setTimeout(resolve, 30));
     const second = measureSelection({ ...args, attempts: 1 });
     await Promise.all([first, second]);
-    // first: attempt 1 and its retry; second: its own single attempt.
     expect(post).toHaveBeenCalledTimes(3);
   });
 

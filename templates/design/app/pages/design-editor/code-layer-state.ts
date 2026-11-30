@@ -816,9 +816,6 @@ const sourceIdIndexByNodes = new WeakMap<
   Map<string, CodeLayerNode[]>
 >();
 
-// A marquee resolves every hit layer on every pointer move; a linear scan per
-// layer makes that quadratic in the screen's node count. Keyed by the nodes
-// array, so a rebuilt projection gets a fresh index.
 function codeLayerNodesMatchingSourceId(
   nodes: CodeLayerNode[],
   sourceId: string,
@@ -1640,9 +1637,6 @@ export function removeEmptyGeneratedGroupWrappers(
   return next;
 }
 
-// A marquee over a screen selects hundreds of layers and each one asks for its
-// ancestors, so the ancestor chains are built once per tree. Trees are
-// replaced, never edited, once built.
 interface CodeLayerAncestorLink {
   id: string;
   parent: CodeLayerAncestorLink | null;
@@ -1661,17 +1655,13 @@ function codeLayerAncestorLinks(tree: readonly CodeLayerTreeNode[]) {
     node: CodeLayerTreeNode;
     parent: CodeLayerAncestorLink | null;
   }> = [];
-  for (let i = tree.length - 1; i >= 0; i--) {
-    stack.push({ node: tree[i]!, parent: null });
-  }
-  while (stack.length) {
-    const { node, parent } = stack.pop()!;
-    // Preorder, first wins, and the link is per occurrence: a duplicated id
-    // answers with the chain of the node a depth-first search finds first.
+  for (const node of [...tree].reverse()) stack.push({ node, parent: null });
+  for (let entry = stack.pop(); entry; entry = stack.pop()) {
+    const { node, parent } = entry;
     if (!links.has(node.id)) links.set(node.id, parent);
     const self = { id: node.id, parent };
-    for (let i = node.children.length - 1; i >= 0; i--) {
-      stack.push({ node: node.children[i]!, parent: self });
+    for (const child of [...node.children].reverse()) {
+      stack.push({ node: child, parent: self });
     }
   }
   codeLayerAncestorLinksByTree.set(tree, links);

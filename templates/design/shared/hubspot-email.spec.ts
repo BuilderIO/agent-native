@@ -109,8 +109,6 @@ describe("HubSpot email frame classification", () => {
   });
 });
 
-// The reference is the gate as it was when it lowercased a copy of the whole
-// document, kept verbatim so the copy-free scan is held to its exact answers.
 function referenceMayHaveFrameTypeMarker(content: string): boolean {
   const lower = content.toLowerCase();
   if (lower.includes("agent-native:frame-type")) return true;
@@ -131,7 +129,6 @@ function referenceMayHaveFrameTypeMarker(content: string): boolean {
       } else if (character === "=") {
         expectingValue = true;
       } else if (expectingValue && /\s/.test(character)) {
-        // Still waiting for the value.
       } else {
         if (expectingValue && (character === '"' || character === "'")) {
           quote = character;
@@ -192,9 +189,10 @@ describe("frame type gate", () => {
       for (let part = 0; part < length; part += 1) {
         html += FRAGMENTS[Math.floor(random() * FRAGMENTS.length)];
       }
-      expect(mayHaveFrameTypeMarker(html), html).toBe(
-        referenceMayHaveFrameTypeMarker(html),
-      );
+      expect({ html, result: mayHaveFrameTypeMarker(html) }).toEqual({
+        html,
+        result: referenceMayHaveFrameTypeMarker(html),
+      });
     }
   });
 

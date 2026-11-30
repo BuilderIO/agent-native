@@ -222,15 +222,28 @@ describe("GLSL shader runtime — frame budget", () => {
     async ({ skip }) => {
       if (!webgl) skip();
       const { page, frame } = await openScreen(1);
-      await page.evaluate(() => {
-        (
-          document.querySelector("#screen") as HTMLIFrameElement
-        ).contentWindow!.postMessage(
+      await frame.evaluate(() => {
+        (window as Window & { __flushed?: Promise<void> }).__flushed =
+          new Promise<void>((resolve) => {
+            window.addEventListener("message", function onMarker(event) {
+              if (event.data !== "flush-marker") return;
+              window.removeEventListener("message", onMarker);
+              resolve();
+            });
+          });
+      });
+      await page.locator("#screen").evaluate((iframe) => {
+        const target = (iframe as HTMLIFrameElement).contentWindow;
+        if (!target) throw new Error("screen frame has no window");
+        target.postMessage(
           { type: "set-animations-paused", paused: true },
           "*",
         );
+        target.postMessage("flush-marker", "*");
       });
-      await page.waitForTimeout(100);
+      await frame.evaluate(
+        () => (window as Window & { __flushed?: Promise<void> }).__flushed,
+      );
       await frame.evaluate((attr) => {
         const host = document.createElement("div");
         host.id = "late";
@@ -239,7 +252,6 @@ describe("GLSL shader runtime — frame budget", () => {
         host.style.cssText = "width:200px;height:100px";
         document.body.appendChild(host);
       }, SHADER_FILL_ATTR);
-      // A new canvas starts at 300px; only a draw sizes it to the 200px host.
       await frame.waitForFunction(
         () => {
           const canvas = document.querySelector(

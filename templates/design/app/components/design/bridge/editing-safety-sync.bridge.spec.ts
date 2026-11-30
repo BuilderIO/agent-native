@@ -41,7 +41,6 @@ async function withPage(run: (page: Page) => Promise<void>) {
         return original.call(this);
       };
     });
-    // An Edit document carries both bridges, as DesignCanvas injects them.
     await page.addScriptTag({ content: animationPauseBridgeScript });
     await page.addScriptTag({ content: bridge });
     await run(page);
@@ -51,10 +50,11 @@ async function withPage(run: (page: Page) => Promise<void>) {
 }
 
 const animationName = (page: Page, id: string) =>
-  page.evaluate(
-    (id) => getComputedStyle(document.getElementById(id)!).animationName,
-    id,
-  );
+  page.evaluate((id) => {
+    const element = document.getElementById(id);
+    if (!element) throw new Error(`#${id} is missing`);
+    return getComputedStyle(element).animationName;
+  }, id);
 
 const walks = (page: Page) =>
   page.evaluate(
@@ -120,9 +120,9 @@ describe("editing safety keeps tracking animations without a resync per host mes
   it("freezes a loop that starts after load", async () => {
     await withPage(async (page) => {
       await gestureMode(page, true);
-      await page.evaluate(() =>
-        document.getElementById("late")!.classList.add("spin"),
-      );
+      await page
+        .locator("#late")
+        .evaluate((element) => element.classList.add("spin"));
       await expect
         .poll(() => animationName(page, "late"), { timeout: 3000 })
         .toBe("none");
@@ -136,7 +136,6 @@ describe("editing safety keeps tracking animations without a resync per host mes
       for (let i = 0; i < 10; i++) await gestureMode(page, true);
       expect(settled).toBeGreaterThan(0);
       expect(await walks(page)).toBe(settled);
-      // Turning it off only removes the style; turning it on reads the cascade.
       await gestureMode(page, false);
       const off = await walks(page);
       await gestureMode(page, true);
@@ -175,11 +174,9 @@ describe("editing safety keeps tracking animations without a resync per host mes
   it("puts the freeze style back when page script removes it", async () => {
     await withPage(async (page) => {
       await gestureMode(page, true);
-      await page.evaluate(() =>
-        document
-          .querySelector("style[data-agent-native-editing-safety-style]")!
-          .remove(),
-      );
+      await page
+        .locator("style[data-agent-native-editing-safety-style]")
+        .evaluate((element) => element.remove());
       await expect
         .poll(() => animationName(page, "loop"), { timeout: 3000 })
         .toBe("none");
@@ -189,14 +186,17 @@ describe("editing safety keeps tracking animations without a resync per host mes
 
   it("pauses and resumes animations on request", async () => {
     await withPage(async (page) => {
-      const state = () =>
-        page.evaluate(() => ({
-          style: !!document.querySelector(
-            "style[data-agent-native-animations-paused]",
-          ),
-          playState: getComputedStyle(document.getElementById("entrance")!)
-            .animationPlayState,
-        }));
+      const state = async () => ({
+        style: await page.evaluate(
+          () =>
+            !!document.querySelector(
+              "style[data-agent-native-animations-paused]",
+            ),
+        ),
+        playState: await page
+          .locator("#entrance")
+          .evaluate((element) => getComputedStyle(element).animationPlayState),
+      });
       await hostMessage(page, { type: "set-animations-paused", paused: true });
       expect(await state()).toEqual({ style: true, playState: "paused" });
       await gestureMode(page, true);

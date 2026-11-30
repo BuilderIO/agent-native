@@ -11,8 +11,6 @@ const META_TAG_START = /<meta/gi;
 // marker name. Any meta tag holding a character reference goes to the parse,
 // since references can spell any part of the name. A false positive only
 // costs a parse. The scan is linear and honors quoted attribute values, which
-// may contain ">"; a regex like /<meta[^>]*&/ is neither. It never copies the
-// content: a screen is megabytes, and this runs once per screen.
 export function mayHaveFrameTypeMarker(content: string): boolean {
   if (FRAME_TYPE_MARKER.test(content)) return true;
   META_TAG_START.lastIndex = 0;

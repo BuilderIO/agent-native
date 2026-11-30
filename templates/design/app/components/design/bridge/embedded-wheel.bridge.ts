@@ -135,8 +135,6 @@ declare var __INTERACTION_MODE__: boolean;
     return ":root" + (parts.length ? ">" + parts.join(">") : "");
   }
 
-  // Reset wherever a stylesheet can change, so animationstart never reads
-  // names from a motion style that has since been edited.
   var managedNamesCache: Set<string> | null = null;
   function managedNames(): Set<string> {
     if (managedNamesCache) return managedNamesCache;
@@ -256,8 +254,6 @@ declare var __INTERACTION_MODE__: boolean;
     }
   }
   syncEditingSafetyStyle();
-  // animationSafetyRules walks document.getAnimations(); a burst of mutations
-  // must cost one walk per frame, not one per record batch.
   var editingSafetySyncFrame: number | null = null;
   function scheduleEditingSafetySync(): void {
     if (editingSafetySyncFrame !== null) return;
@@ -308,7 +304,6 @@ declare var __INTERACTION_MODE__: boolean;
       if (target && containsFrozenAnimationTarget(target)) return true;
       // A removed node's animations are already cancelled, so check the
       // frozen set directly; its positional rule would hit the next sibling.
-      // Page script removing the freeze style leaves every loop running.
       if (
         Array.from(record.removedNodes).some(function (node) {
           return (
@@ -331,8 +326,9 @@ declare var __INTERACTION_MODE__: boolean;
           );
         });
     });
-    if (changed) managedNamesCache = null;
-    if (changed && editingSafetyEnabled) scheduleEditingSafetySync();
+    if (!changed) return;
+    managedNamesCache = null;
+    scheduleEditingSafetySync();
   }).observe(document.documentElement, {
     childList: true,
     characterData: true,
@@ -345,8 +341,6 @@ declare var __INTERACTION_MODE__: boolean;
     if (!editingSafetyEnabled) return;
     scheduleEditingSafetySync();
   });
-  // :hover, :focus and attribute selectors can start a loop, or a managed
-  // animation, without a mutation.
   document.addEventListener(
     "animationstart",
     function (event) {
@@ -804,8 +798,6 @@ declare var __INTERACTION_MODE__: boolean;
             });
           }
         }
-        // Every gesture-mode message carries the flag; the mutation observer
-        // keeps the style current, so only a flip needs a getAnimations walk.
         if (nextEditingSafetyEnabled !== editingSafetyEnabled) {
           editingSafetyEnabled = nextEditingSafetyEnabled;
           syncEditingSafetyStyle();

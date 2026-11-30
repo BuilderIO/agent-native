@@ -20,11 +20,6 @@
           "*,*::before,*::after{animation-play-state:paused!important}";
         document.head.appendChild(style);
       }
-      // The style covers CSS animations; script-driven ones need an explicit
-      // pause. getAnimations() flushes style, so with the style already in
-      // place CSS animations read as paused and stay out of this list. Keep
-      // that order: a CSS animation paused by script ignores the page's own
-      // animation-play-state rules (a :hover pause) from then on.
       pausedAnimations = document.getAnimations().filter(function (animation) {
         return animation.playState === "running";
       });

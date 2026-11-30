@@ -40,6 +40,12 @@ import {
   previewCodeLayerTreeMove,
 } from "./code-layer-state";
 
+function at<T>(items: readonly T[], index: number): T {
+  const item = items[index < 0 ? items.length + index : index];
+  if (item === undefined) throw new Error(`no item at ${index}`);
+  return item;
+}
+
 describe("Layers panel screen state", () => {
   it("inherits the screen state and preserves direct child toggles", () => {
     const tree = buildCodeLayerTree(
@@ -1744,7 +1750,9 @@ describe("collectCodeLayerAncestors", () => {
         if (nested) return nested;
       }
     };
-    return find(tree)!;
+    const id = find(tree);
+    if (id === undefined) throw new Error(`no <${tag}> in the tree`);
+    return id;
   };
 
   it("returns the chain from the root down to the parent", () => {
@@ -1765,7 +1773,7 @@ describe("collectCodeLayerAncestors", () => {
   });
 
   it("answers for a subtree passed on its own", () => {
-    const section = tree[0]!.children[0]!;
+    const section = at(at(tree, 0).children, 0);
     expect(collectCodeLayerAncestors(section.children, idOf("p"))).toEqual([
       idOf("div"),
     ]);
@@ -1821,8 +1829,8 @@ describe("collectCodeLayerAncestors against the depth-first search it replaced",
     );
     for (const tree of trees) {
       for (const id of ids(tree)) {
-        // Asking one screen's tree about another screen's layer finds nothing.
-        const other = trees.find((candidate) => candidate !== tree)!;
+        const other = trees.find((candidate) => candidate !== tree);
+        if (!other) throw new Error("expected a second screen tree");
         expect(collectCodeLayerAncestors(other, id)).toEqual(
           reference(other, id),
         );
@@ -1832,7 +1840,7 @@ describe("collectCodeLayerAncestors against the depth-first search it replaced",
 
   it("returns a fresh array each call", () => {
     const tree = buildCodeLayerTree(buildCodeLayerProjection(page(2, 2)));
-    const target = ids(tree).slice(-2)[0]!;
+    const target = at(ids(tree), -2);
     const first = collectCodeLayerAncestors(tree, target);
     first.push("mutated");
     expect(collectCodeLayerAncestors(tree, target)).toEqual(

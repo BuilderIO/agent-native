@@ -1,11 +1,6 @@
 type HtmlInjectionTarget = "head" | "body";
 
-// The tokenizer below runs over whole multi-megabyte screens several times
-// per mount, so it jumps between tags with sticky patterns instead of
-// stepping characters.
-const TAG_START = /<(?:(!--)|(\/?)([A-Za-z][\w:-]*))/g;
-// A quote opens a value wherever it appears and hides ">" until its twin; an
-// unclosed one leaves the tag unterminated.
+const TAG_START = /<(?:(?<comment>!--)|(?<slash>\/?)(?<name>[A-Za-z][\w:-]*))/g;
 const TAG_END = /[^>"']*(?:(?:"[^"]*"|'[^']*')[^>"']*)*>/y;
 const RAW_TEXT_CLOSE = new Map(
   ["script", "style", "textarea", "title"].map((tag) => [
@@ -42,14 +37,17 @@ function closingTagIndex(
     if (!match) break;
     const tagStart = match.index;
 
-    if (match[1]) {
+    if (match.groups?.comment) {
       const commentEnd = html.indexOf("-->", tagStart + 4);
       cursor = commentEnd === -1 ? html.length : commentEnd + 3;
       continue;
     }
 
-    const closing = match[2] === "/";
-    const tagName = match[3].toLowerCase();
+    const closing = match.groups?.slash === "/";
+    const rawTagName = match.groups?.name;
+    if (rawTagName === undefined)
+      throw new Error("Tag pattern matched without a tag name");
+    const tagName = rawTagName.toLowerCase();
     const nameEnd = tagStart + (closing ? 2 : 1) + tagName.length;
 
     const tagEnd = tagEndIndex(html, nameEnd);

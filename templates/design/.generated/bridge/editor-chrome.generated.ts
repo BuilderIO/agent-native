@@ -3246,7 +3246,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       var cloneHtml = document.documentElement.cloneNode(false);
       var cloneHead = document.createElement("head");
       Array.from(document.head?.children ?? []).forEach(function(node) {
-        if (node instanceof HTMLStyleElement && (node.hasAttribute("data-agent-native-editor-chrome-style") || node.hasAttribute("data-agent-native-runtime-state-previews") || node.hasAttribute("data-agent-native-editing-safety-style"))) {
+        if (node instanceof HTMLStyleElement && (node.hasAttribute("data-agent-native-editor-chrome-style") || node.hasAttribute("data-agent-native-runtime-state-previews") || node.hasAttribute("data-agent-native-editing-safety-style") || node.hasAttribute("data-agent-native-animations-paused"))) {
           return;
         }
         if (node instanceof HTMLStyleElement || node instanceof HTMLLinkElement && node.relList.contains("stylesheet")) {
@@ -7880,7 +7880,7 @@ export const editorChromeBridgeScript: string = `"use strict";
     function setPassiveSelectionElements(elements, style = "default") {
       var seenPassiveEls = /* @__PURE__ */ new Set();
       var nextPassiveEls = elements.filter(function(el) {
-        if (!el || el === selectedEl || !document.documentElement.contains(el) || seenPassiveEls.has(el)) {
+        if (el === selectedEl || !document.documentElement.contains(el) || seenPassiveEls.has(el)) {
           return false;
         }
         seenPassiveEls.add(el);

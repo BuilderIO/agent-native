@@ -2757,9 +2757,6 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       return;
     }
     handledClearSelectionRequestRef.current = clearSelectionRequest;
-    // A marquee that drops to no layers asks for this mid-drag. It sets the
-    // selection and the rectangle on every move, so clearing here only blanks
-    // both until the next move.
     if (dragState.current?.type === "marquee") return;
     updateSelectedDraftIds(() => []);
     updateSelectedIds(() => []);
@@ -6587,10 +6584,6 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
 
         if (!state.hasMoved) return;
 
-        // The rectangle moves every frame; a state update would re-render the
-        // whole canvas for it, so it is written to the DOM and render reads
-        // marqueeRef. A clear-selection request nulls the state mid-drag (the
-        // effect then nulls the ref); the next move mounts it again.
         const marqueeOverlay =
           marqueeRef.current !== null ? marqueeOverlayRef.current : null;
         marqueeRef.current = rect;
@@ -10516,7 +10509,6 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     }
   }, []);
 
-  // A screen that boots while paused has no earlier message to replay.
   useEffect(() => {
     const surface = surfaceRef.current;
     if (!surface) return;
@@ -15070,7 +15062,6 @@ const Screen = memo(function Screen({
   const t = useT();
   const browserOrigin = useBrowserOrigin();
   const previewUrl = metadata.previewUrl ?? getPreviewUrl(screen.content);
-  // A render per board-wide prop change must not rescan every hydrated screen.
   const hasEffectsManifest = useMemo(
     () => screen.content.includes("application/x-agent-native-effects"),
     [screen.content],
@@ -15167,7 +15158,6 @@ const Screen = memo(function Screen({
   const fitBodyToFrame = metadata.heightMode !== "hug";
   const srcdocWithHitTest = useMemo(() => {
     if (!staticSrcdocNeeded) return "";
-    // One injection for every bridge: each separate one rescans the whole
     // screen for its closing body tag.
     return injectSessionReplayIframeBootstrap(
       injectDocumentMarkup(
@@ -15825,7 +15815,6 @@ export function areScreenPropsEqual(prev: ScreenProps, next: ScreenProps) {
     prev.onStaticPreviewGone === next.onStaticPreviewGone &&
     prev.onHoverIntent === next.onHoverIntent &&
     prev.snapshotHtml === next.snapshotHtml &&
-    // Only a screen with breakpoint frames renders through it.
     (!next.screen.breakpointWidths?.length ||
       prev.renderBreakpointContent === next.renderBreakpointContent) &&
     prev.getBootReadyCallback === next.getBootReadyCallback &&

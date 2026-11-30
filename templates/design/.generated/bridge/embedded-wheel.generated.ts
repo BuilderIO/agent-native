@@ -179,8 +179,9 @@ export const embeddedWheelBridgeScript: string = `"use strict";
           return node instanceof Element && node !== freezeStyle && !node.hasAttribute("data-agent-native-edit-overlay") && (node.matches("style") || !!node.querySelector("style") || node.getAnimations({ subtree: true }).length > 0);
         });
       });
-      if (changed) managedNamesCache = null;
-      if (changed && editingSafetyEnabled) scheduleEditingSafetySync();
+      if (!changed) return;
+      managedNamesCache = null;
+      scheduleEditingSafetySync();
     }).observe(document.documentElement, {
       childList: true,
       characterData: true,

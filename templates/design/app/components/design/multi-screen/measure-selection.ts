@@ -4,9 +4,6 @@ import {
   getBreakpointIframeId,
 } from "./iframe-targeting";
 
-// "not-found" is a frame that finished loading and does not hold the element;
-// "not-ready" is a frame that answered before its document finished loading;
-// "timeout" is no answer at all (frame not booted, wrong screen).
 export type SelectionMeasurement =
   | { status: "measured"; info: ElementInfo }
   | { status: "not-found" }
@@ -21,16 +18,9 @@ type MeasureArgs = {
   attempts?: number;
   timeoutMs?: number;
   retryDelayMs?: number;
-  /**
-   * Join a first attempt still in flight for the same screen, selector and
-   * windows. Only for reads that tolerate an answer from just before the call:
-   * a re-measure after an edit must not share, or it gets the pre-edit size.
-   */
   share?: boolean;
 };
 
-// Shared only while the first attempt is in flight: once it is retrying, its
-// answer may predate a later caller's edit.
 const inflightMeasurements = new Map<
   string,
   { windows: Set<Window>; request: Promise<SelectionMeasurement> }
@@ -73,9 +63,6 @@ export async function requestSelectionMeasurement(
   return result.status === "measured" ? result.info : null;
 }
 
-// Silence and a frame that answered before its document finished loading are
-// retried. A loaded frame that answered "not found" already has its DOM, so
-// asking again just repeats the answer.
 async function measureWithRetry(
   args: MeasureArgs,
   firstAttemptSettled: () => void,
@@ -134,8 +121,6 @@ function measureOnce(args: MeasureArgs): Promise<SelectionMeasurement> {
         settle({ status: "measured", info: payload as ElementInfo });
         return;
       }
-      // Several frames can serve one screen; it is absent only once all say so.
-      // A frame that has not finished loading may not hold the element yet.
       missing.add(event.source as Window);
       if (event.data.ready !== true) notReady.add(event.source as Window);
       if (missing.size === uniqueTargets.size) {
