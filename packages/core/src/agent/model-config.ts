@@ -122,8 +122,10 @@ export function getKnownContextWindowForModel(
   if (
     id.startsWith("gemini-2") ||
     id.startsWith("gemini-3") ||
+    id.startsWith("gemini-4") ||
     id.includes("/gemini-2") ||
-    id.includes("/gemini-3")
+    id.includes("/gemini-3") ||
+    id.includes("/gemini-4")
   )
     return 1_048_576;
 
@@ -403,6 +405,10 @@ export const AGENT_MODEL_CONFIG = {
     google: {
       defaultModel: "gemini-3.8-flash",
       supportedModels: [
+        "gemini-4-carbon",
+        "gemini-4-neon",
+        "gemini-4-argon",
+        "gemini-4-hydrogen",
         "gemini-3.8-flash",
         "gemini-3.5-flash-lite",
         "gemini-3.1-flash-lite",

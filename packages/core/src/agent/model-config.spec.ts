@@ -82,6 +82,23 @@ describe("agent model config catalog", () => {
     );
   });
 
+  it("offers Gemini 4 through the direct Google provider", () => {
+    expect(AI_SDK_MODEL_CONFIG.google.supportedModels).toEqual(
+      expect.arrayContaining([
+        "gemini-4-carbon",
+        "gemini-4-neon",
+        "gemini-4-argon",
+        "gemini-4-hydrogen",
+      ]),
+    );
+    expect(AI_SDK_MODEL_CONFIG.google.defaultModel).toBe("gemini-3.8-flash");
+  });
+
+  it("recognizes the Gemini 4 context window", () => {
+    expect(getContextWindowForModel("gemini-4-neon")).toBe(1_048_576);
+    expect(getContextWindowForModel("google/gemini-4-carbon")).toBe(1_048_576);
+  });
+
   it("exposes the expected ai-sdk providers each with a non-empty model list", () => {
     expect(Object.keys(AI_SDK_MODEL_CONFIG).sort()).toEqual(
       [
