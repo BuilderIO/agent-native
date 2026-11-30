@@ -15,10 +15,7 @@ import {
 } from "../server/lib/document-history-changes.js";
 import { documentHistoryGrouping } from "../server/lib/document-history.js";
 import { firstRow } from "../server/lib/first-row.js";
-import {
-  revertBodyEdit,
-  type KeptBackBlocks,
-} from "../server/live-copy/rebase.js";
+import { revertBodyEdit, type KeptBackBlocks } from "../shared/body-rebase.js";
 import type { DocumentHistoryChange } from "../shared/document-history.js";
 import { assertEditableDocument } from "./_document-edit-mutation.js";
 import {
@@ -30,20 +27,14 @@ import {
 } from "./_document-state-restore.js";
 
 const UNDO_OPERATION = "undo-document-change";
-// An entry this long is a person's whole session; restore a checkpoint instead.
 const MAX_UNDO_CHANGES = 100;
-// A page someone keeps typing in, or an entry its agent is still adding to,
-// can move on between the undo's read and its write; each attempt reads both
-// again.
 const MAX_UNDO_ATTEMPTS = 3;
 
 type DocumentRow = typeof schema.documents.$inferSelect;
 type ContentDb = ReturnType<typeof getDb>;
 
-// Thrown inside the write when an undo with the same key got there first.
 class UndoAlreadyMade extends Error {}
 
-// Starts the undo over, as a page that moved on does.
 function entryMovedOn(): never {
   throw new ActionContractError(
     "A change joined this History entry while it was being undone. Try again.",
@@ -58,11 +49,6 @@ function undoUnavailable(message: string, statusCode = 409): never {
   });
 }
 
-/**
- * The page with an entry's changes taken back, newest first, each against
- * the page as the later ones left it. A title the entry set goes back unless
- * it was renamed since.
- */
 function undoChanges(
   changes: readonly DocumentHistoryChange[],
   page: Pick<DocumentRow, "title" | "content">,
@@ -91,8 +77,6 @@ function undoChanges(
   };
 }
 
-// The undo's own History entry, named by the caller's key, so a retry finds
-// the undo it already made.
 function undoGroupId(
   ctx: ActionRunContext | undefined,
   args: { documentId: string; groupId: string; idempotencyKey: string },
@@ -257,16 +241,11 @@ export default defineAction({
       groupId: undoEntry,
     };
     for (let attempt = 1; ; attempt += 1) {
-      // The entry before the page, so a change that joins the entry after
-      // this read is on the page and caught by the checks below.
       const changes = await readChanges();
       const page = await readPage();
-      // An agent still at work can add a change to the entry after the undo
-      // read it.
       const entryMoved = async (reader: ContentDb) =>
         (await latestHistoryEntryChange({ db: reader, ...entry })) !==
         changes[changes.length - 1]?.after.checkpointId;
-      // The undo as the restore last prepared it, from the page it read.
       const prepared = { page, undone: undoChanges(changes, page) };
       const unchanged = () =>
         prepared.undone.title === prepared.page.title &&
@@ -280,9 +259,6 @@ export default defineAction({
             operation: UNDO_OPERATION,
             historyGrouping,
             target: async (current, writer) => {
-              // Each write calls this just before writing, the legacy one
-              // under the page's lock, so an undo with the same key that
-              // landed first is found here instead of written twice.
               if (await undoMade(writer)) throw new UndoAlreadyMade();
               if (await entryMoved(writer)) entryMovedOn();
               prepared.page = current;
@@ -291,7 +267,6 @@ export default defineAction({
             },
           });
           const { keptBack } = prepared.undone;
-          // Which open editors confirmed their title is the restore's to report.
           const { titleFlush, ...restoredPage } = restored;
           return {
             ...base,
@@ -317,10 +292,7 @@ export default defineAction({
           throw error;
         }
       }
-      // The page may read as undone because an undo with the same key just
-      // landed.
       if (await undoMade(db)) return replayed();
-      // Or a change the undo didn't read joined the entry.
       if (await entryMoved(db)) {
         if (attempt < MAX_UNDO_ATTEMPTS) continue;
         entryMovedOn();

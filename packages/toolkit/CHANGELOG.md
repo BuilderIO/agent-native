@@ -1,5 +1,249 @@
 # @agent-native/toolkit
 
+## 0.235.1
+
+### Patch Changes
+
+- 409e04a: `@agent-native/toolkit/app/filters` exports line edits for a filter list where "and" binds before "or", such as `joinFilterLine`, `moveFilterLine`, `groupFilterLineWith` and `takeFilterLineOut`, and its `FilterFieldPicker`, `FilterOperatorSelect` and `FilterRuleEditor`, so an app can build its own filter menu.
+- Release all public npm packages with a patch version bump.
+- d70dc40: Switch workspace and `agent-native typecheck` CLI typechecking to native `tsgo` when available, falling back to `tsc`.
+- 1f5e3fe: Settings > Model: when no provider is connected, the Default Model row offers an Add provider button instead of a disabled dropdown.
+- 52757ad: Upgrade Vitest and `@vitest/*` packages to `5.1.2` and align workspace packages onto the pnpm catalog.
+- Updated dependencies
+- Updated dependencies [d70dc40]
+  - @agent-native/agentkit@0.235.1
+  - @agent-native/design-system@0.235.1
+
+## 0.235.0
+
+### Minor Changes
+
+- 415f03e: A created file and an upload with the same name no longer become two files. Uploads used to store `/notes.md` while "Create file" stored `notes.md`, so the Resources panel listed two files named notes.md.
+  - Uploads, "Create file", and renames now store the name without a leading "/". An upload whose path is only slashes is refused with a 400.
+  - `notes.md` and `/notes.md` (with any number of leading slashes) count as one name when a name is claimed: creating a file only if the name is free, finding the next free name for an upload or a new skill, renaming or moving a file, and restoring a deleted file. In an organization, a shared file from before organizations that it can see counts too. If any spelling of the name is already stored, the claim is refused, returns the file already there, or moves on to the next free name. An upload resent with the same content returns the file already holding it under either spelling.
+  - `POST /_agent-native/resources` takes `uniquePath: true`. It always creates a new file, at the next free name if the name is taken, even when the file already there is empty. A `uniquePath` create whose path is only slashes is refused with a 400. The Resources panel and the resource settings "Create file" now send it, so creating a file never replaces one. Without `uniquePath`, a create still replaces the file at that exact path. `useCreateResource` throws the server's message, `errorCode` and `details`.
+  - The MCP `resources` read tool accepts a path with a leading "/" and finds the file under either spelling, trying the one asked for first. Skills are the exception: a skill read matches the exact path, so a skill's manifest and its files always come from one stored folder, and a skill path with a leading "/" is refused, as before.
+
+  Known limits. Nothing changes files already stored as `/notes.md`. Ordinary reads, writes and deletes by path still match the stored path exactly, as before: `notes.md` doesn't reach a file stored as `/notes.md`. A name already stored in both spellings stays two files. When a shared file from before organizations is first saved in an organization that already has the other spelling of its name, the save is refused. Automations, default files seeded for a new user, and the compatibility moves of older files still claim a name by its exact path, as before; none of them writes a path with a leading "/". Two claims of different spellings of one name at the same moment can both succeed, because the database's unique key is on the stored path, not the name.
+
+### Patch Changes
+
+- 8959acb: Add the headless model for part sets. `@agent-native/design-system/model` describes a surface as rows with stable dotted ids, validates them against `MODEL_PARTS` (version 1 of the shared part vocabulary), defines the row attributes every part writes (`data-rid`, `data-part`, `data-rid-*`), captures rendered rows (names and state read from ARIA), and compares two renders structurally; it also maps a source rendering without row ids onto the model by selector and compares painted styles row by row. Toolkit's design system takes a `parts` part set, `ModelSurface` draws a model with it (toolkit's parts when the app names no part set; a part set that leaves out a part throws, as do an unhandled effect and an unfilled slot), and `checkPartSetEquivalence` checks one part set against another. A part set can also draw whole surfaces through `whole` (`settings` first), which `SettingsSections` uses when no renderer is provided.
+- 3cf91b8: Let a design system replace Base UI primitives by name. `defineDesignSystem({ primitives })` takes replacements that receive exactly the replaced primitive's props, ref included; the Button family (`Button`, `ButtonLink`, `IconButton`, `IconButtonLink`) is the first set wrapped with `swappable`.
+- 6409765: Focusing a shared editor's root no longer scrolls the page to it. On iOS and Android, TipTap focuses the editor root with no options, so ticking a check mark while the cursor was outside the editor jumped the page to the top.
+- 3b2114d: `DragHandle` takes a `listItems` option that gives each item of a bulleted, numbered or to-do list its own grip, menu and drag, with drops between items and out of a list, and Mod-D and Mod-Shift-arrow keys for the item at the caret. It's off by default. The helpers it uses, such as `moveBlockTransaction` and `insertBlockAt`, are exported from `@agent-native/toolkit/editor`.
+- Release all public npm packages with a patch version bump.
+- a37f935: Add `revealWhileLoading` to `AppProviders` and `RequireSession` so an app can show its already-mounted tree, instead of the skeleton, while the session read is in flight. It is asked once per load, only applies when a session hint is present, keeps the tree mounted when the session resolves, and a signed-out or unreadable session still takes the app down as before.
+- 4827e48: The comment box takes `submitDisabled`, which holds its send button and Enter back while the box stays editable, for a comment that still needs something before it can be sent, such as a mention.
+- 4827e48: A word typed right after a person's mention chip in the comment box is saved with a space before it, as after an agent chip, so the mention isn't lost.
+- 4827e48: Choosing Delete in a comment's menu now runs once the menu has closed, so a confirmation dialog it opens gets keyboard focus instead of losing it to the menu's button.
+- 0a08ec4: `@agent-native/toolkit/app/extensions` exports `useSlotInstalls`, `useSlotExtensions` and `useSlotInstallActions`, so an app can build its own menu for adding and removing widgets in a slot. `ExtensionSlot` uses the same hooks, and a widget added or removed through either updates both right away.
+- 3e81b56: Add a headless app shell. `@agent-native/toolkit/app-shell/sidebar-shell` describes an app's frame and sidebar as a `ShellModel` (regions, navigation entries, effects, bindings, shortcuts and read states), draws it with toolkit's house frames or a part set's `sidebar` and `app-shell` whole parts, shares the collapse, resize, peek, rename, reorder, history and shortcut behaviour across frames, and compares two renderings with `captureShellSnapshot` and `compareShellSnapshots`.
+- Updated dependencies [8959acb]
+- Updated dependencies
+  - @agent-native/design-system@0.235.0
+  - @agent-native/agentkit@0.235.0
+
+## 0.234.0
+
+### Patch Changes
+
+- 0f7bf06: Chat links to another app in the same workspace now open in a new tab, and links that open a new tab show an external-link icon with a screen-reader hint.
+- Release all public npm packages with a patch version bump.
+- 459726e: Opening a saved thread by URL no longer redirects to a blank new chat when the thread has been idle for more than 12 hours.
+- 0315ffa: Show readable chat errors for HTTP-prefixed service failures and announce the failed state to assistive technology.
+- 124141d: Show a localized uncertain-write warning in live chat and saved history while retaining technical details for diagnosis.
+- 4ad86d5: `VisualScrubInput` takes a trailing slot, a key handler that runs before its own keys, a draft listener, combobox ARIA props and an `apiRef` with `focus`, `blur` and `resetDraft`, so an app can build a token combobox on top of it.
+- f037abc: Fix stacked bar series in combo charts while preserving independent target lines.
+- 971ad70: Anthropic turns with adaptive thinking no longer fail with "Invalid signature in thinking block" when the tool list changes mid-turn: requests ask the API to drop a mismatched thinking block. A pending approval in the agent sidebar is no longer replaced by the "no longer running" banner. `createAgentChatPlugin` gains `onAgentRunNotStarted`, and `onAgentRunComplete` now receives the thread projection outcome.
+- 631ee7c: Fix first-run onboarding hydration when Core is externalized during server rendering.
+- Updated dependencies [e466d90]
+- Updated dependencies
+- Updated dependencies [dd1218f]
+  - @agent-native/agentkit@0.234.0
+  - @agent-native/design-system@0.234.0
+
+## 0.233.0
+
+### Minor Changes
+
+- a57a58f: Add Image Card parts and edge-to-edge Dialog media and body slots. Compose both in the feature announcement recipe. Video playback controls stay reachable when a card has a full-card link. Long dialog titles wrap clear of the close button in either reading direction.
+- a57a58f: Add a composable layer tree with keyboard navigation, selection, renaming, visibility, locking and subtree reordering. Set a viewport height to render large expanded trees with a bounded number of rows while preserving selection, focus, and keyboard navigation. Keep focus inside the tree when a document update removes the focused row, and navigate visible rows by typing their names. Horizontal arrow keys follow the reading direction. Drag previews check the selection and target without rebuilding the document order.
+- a57a58f: Compose editable inspector sections, labeled property rows, transparency-aware paint swatches, and custom slider tracks and thumbs. Edit single or mixed frame dimensions with preview, commit, and cancel events. Compose token-bound solid and gradient fills, override inspector geometry, and keep overlays inside a scoped theme. Mixed flip selections expose their state to assistive technology and share the mixed-state indicator used by the aspect-ratio lock. Controlled number fields retain pointer movement when focus enters the scrub field. Inspector dimensions support one-pixel adjustments. Selection property updates and code previews retain the application’s geometry type. Compose axis constraints inline or in a compact picker, with keyboard-operable physical edge pins and independent mixed values. Set an accessible name on Select to label both its trigger and its portaled listbox. Alignment and grid size pickers support spatial keyboard navigation in right-to-left layouts. Paint fields support canceling numeric previews and interrupted stop drags, and gradient tracks follow the theme’s reading direction. Matching fills can be edited across layers while preserving each layer’s fill and gradient stop IDs.
+- a57a58f: Compose editor workspaces with token-based stack, inline, and grid layouts and resizable panes with pointer and keyboard controls.
+
+  Reuse the Design File panel and property inspector independently or together in the editor workspace.
+
+  Arrange workspace tabs into persistent, resizable groups with pointer, touch, or keyboard docking.
+
+- 87dfdb6: The shared filter kit's date editor builds a relative range, such as "past 14 weeks" or "next 3 months", in the directions the field's `dates` allows. `FilterButton` takes a child button to open the panel with, in place of its own, and an `align` for the panel. `FilterBar` and `FilterButton` take `clearable={false}` to leave out Clear when the app has its own. `FilterNouns.matchCount` and `showCount` are now optional, for apps that pass no counts. The filter bar's chips, its add menu and the filter panel now open as modal popovers: while one is open the rest of the page takes no clicks, so the click that closes it no longer also lands on whatever is underneath. `FilterBar`, `FilterButton` and `FilterPanel` take a `groupMode` for a group the user adds, `"or"` unless set. Rule and group ids now carry a part chosen once per page load, so an app that saves them can't get back an id it saved before a reload. Closing a group's chip drops unfinished rules only in that group, and the range form keeps a saved range's direction even when the field's `dates` doesn't offer it. The filter panel and a group's chip keep rules that were already unfinished when they opened, such as a draft an app saved, and drop only those left unfinished during the visit; `pruneFilterState` takes the ids of rules to keep for this. Changing a range to a single-date operator keeps its first date.
+- a57a58f: Add a scoped ThemeProvider for appearance, app theme, density, radius, corners and registered palettes. Dialogs and other overlays inherit the theme of their nearest provider. Native form controls and scrollbars follow the nearest explicit light or dark appearance. Explicit left-to-right and right-to-left regions align keyboard navigation with their layout. Reduce WebKit style recalculation during continuous resizing when multiple app themes are loaded.
+
+### Patch Changes
+
+- 6f4b56e: The agent chat page header shows the full chat title on hover when a long title is truncated.
+- c71955a: Connect Builder.io from browsers that refuse blank popups: when the host refuses the blank sign-in window, the connect flow opens its waiting page in the same click instead of reporting that popups are blocked. The app's own redirect to Builder no longer cuts off a popup that started on that page, which the app took for a closed window and reported as a failed setup 20 seconds into the sign-in.
+- a57a58f: Keep loading button content mounted, preserve keyboard focus in interactive input slots, and render switch states distinctly in forced colors. App shell drawers and collapsed navigation tooltips inherit their overlay scope.
+- 7c866e8: `AgentKitComposer` accepts `submitRequiresAiSetup={false}` for a host `onSubmit` that never starts an agent run, such as a keyword search box, so its submit is not refused when no AI provider is connected. Host overrides stay gated by default.
+- 6f84c01: Format saved custom credential names as code so technical identifiers remain distinguishable from descriptive settings text.
+- c541b37: Hide chat tool cells for calls to tools that do not exist instead of showing the raw tool name and dispatch error.
+- Release all public npm packages with a patch version bump.
+- a57a58f: Associate menu group labels with their command or radio group in menus, context menus and menubars. Menu transitions follow the popup lifecycle. Directional popups enter from their trigger side in right-to-left layouts.
+- c3bcccd: Show the submitted message and progress while chat submission admission is pending, and clear that feedback if admission fails.
+- bb20dd7: Show a plain translated message for generic failed chat runs, keeping diagnostic details available without resubmitting the request.
+- 2a7cf8c: `AppSidebarNavItem` without `to` or `href` renders a button, and its label now lines up at the start like linked items instead of centering.
+- 4b68858: Settings → Appearance now has a Theme row in every app, with System, Light and Dark, so people can see and change whether an app follows their computer. The early head script and the running app now keep the same saved theme, and a theme sent by a host app (the desktop app, an embedding page) shows without being saved as the person's own choice.
+- b755252: Add `@agent-native/toolkit/craft` primitives (`ResourceStateBoundary`, `useCommandRegistry`, `SafeDestructiveAction`, `useOptimisticAction`), `craft-tokens.css` semantic/elevation/density/motion tokens, and updated `build-an-app` template skill guidance.
+- Updated dependencies [a57a58f]
+- Updated dependencies [a57a58f]
+- Updated dependencies [a57a58f]
+- Updated dependencies [a57a58f]
+- Updated dependencies [a57a58f]
+- Updated dependencies [a57a58f]
+- Updated dependencies
+- Updated dependencies [a57a58f]
+- Updated dependencies [a57a58f]
+  - @agent-native/design-system@0.233.0
+  - @agent-native/agentkit@0.233.0
+
+## 0.232.0
+
+### Minor Changes
+
+- 554a6aa: Turn MCP Apps cards on by default. A chat app signed in as a person through the app's own OAuth sign-in (as Claude and ChatGPT are) or a connect token, with write access, now gets cards without turning anything on, and the "App cards in chat apps" lab is gone from Settings → Labs. A card can open the whole app, so other connections get plain results with links: a read-only connection, a shared `ACCESS_TOKEN` (even with `AGENT_NATIVE_OWNER_EMAIL` set), an A2A token, a standalone stdio server, or a service principal. The ChatGPT app-directory catalog and first-party clients are unchanged. A chat app connected while the lab was off may keep its old tool list until it is reconnected. The retired `AGENT_NATIVE_MCP_APPS_INLINE` and `AGENT_NATIVE_MCP_APPS_INLINE_ALLOW_EMAILS` variables still do nothing; a mounted MCP server logs one warning at startup if either is set.
+- 2308970: Add a user-level no-approvals mode (`no-approvals` setting and `AGENT_NATIVE_NO_APPROVALS_EMAILS` default-on env list) checked at `preparedCallNeedsApproval` in `@agent-native/core`, plus the Agent settings Approvals toggle in `@agent-native/toolkit`.
+- 66de1ad: Add opt-in sharing, members and credential options: `ShareButton` takes `autoFocusInvite` (focus the add-people field on open and return focus to the opener on close), `confirmOrganization` (skips only the organization prompt; `confirmVisibility` still asks, and `useShareButtonController` takes the same opt-out as `confirmOrgVisibility: false`) and `onLinkCopied`; `MembersSection` takes `showDisabledInviteForMembers` and `onInvite`; workspace credential services take `allowDraftEdits` so an app can save a disabled, unvalidated draft and activate it after validation; an update that omits `draft` keeps a draft a draft. Defaults are unchanged.
+- a911ca6: The shared filter kit's date fields get "is between" (a start and an end date, either way round) and read a saved "is not on" rule, which the menu leaves out. In the date editor, each date can be an exact date or today, yesterday or tomorrow. A date field with `times: true` also takes values with a time, such as "2026-10-22T09:00": a time without an offset is read in the caller's zone, and a row with only a day is compared by the day the time falls on. An app can pass `nestedGroups` to `FilterBar`, `FilterButton` or `FilterPanel` to let a group hold groups of its own, one level down; links write such a group as `g=1.1:any` and its rules as `r=1.1/…`, so older links still read. A field can name its `operators` to offer fewer than its type has; the editor, its presets, links and saved rules then take only those. A time zone this runtime doesn't know reads days in its own zone instead of throwing. New helpers: `filterOperatorsAcceptedFor`, `filterOperatorValueCount`, `filterItemRules`, `findFilterGroup`, `resolveFilterDateBound`, `filterDateInstant` and `filterDateValueHasTime`.
+- bb6eb2c: Add a shared filter kit at `@agent-native/toolkit/app/filters`. Apps describe their fields once and get a chip bar (`FilterBar`), a rule panel with all/any matching and groups (`FilterButton`, which opens as a bottom sheet on phones), saved views (`FilterViewsControl`), and URL state with history (`useFilterUrlState`). Value pickers only offer values that exist, person fields offer "Nobody", dates offer relative presets plus an exact date, and pinned fields (such as where an item came from) can hide some rows by default, with `countFilter` reporting how many they hide so the app can say so. The pure model in `@agent-native/toolkit/app/filters/model` matches and counts rows on the server too. Copy is translated into all 11 toolkit languages.
+
+### Patch Changes
+
+- bfea22b: AgentPanel now uses the app-provided `newUiTabLabel` for untitled chats in the page header and thread list.
+- bf07e40: The agent's resource writes can now refuse to write over a newer save. An agent's resource read starts with a `[revision …, scope …]` line, and the `resources` write action, `write-resource` and `pnpm action resource-write --expected-revision` take that revision back: when someone saved the file after the read, nothing is written and the write fails with `save_conflict` and the revision there now. Writes report the new revision, and a write without one still replaces what's there. `POST /_agent-native/resources` returns the `revision` too, and with `ifNotExists` it now creates only where no file is, so of two creates at once the second gets the first one's file instead of writing over it, and a shared create in an organization gets the organization's file from before organizations instead of hiding it behind a new copy. `useCreateResource` accepts `ifNotExists`, and `resourcePutIfSnapshot` takes `visibility`, `threadId`, `runId` and `expiresAt`. Toolkit's personalization settings save their instructions over the version each edit started from, merging onto a newer save and asking which version to keep when both changed the text.
+- 062955d: Agent replies in toolkit chat now open with a line counting the pages, web pages, files and searches the agent read, which opens to list them with links. Reads and searches that still failed show above it in amber with their reason, and stay when the chat is reopened. Core's recover rule now asks the agent to name a needed read or search that still fails and say what the answer may lack.
+- 05d86d4: Fix first-run onboarding hydration when Core is externalized during server rendering.
+- ac21d0b: Let app chat surfaces admit a turn through their own durable action and reconnect to the core conversation with localized work steps. An admitted turn carries the composer's staged context and references.
+- 5be6e23: Fixes automatic Builder.io account setup reliability across signup paths: a cold-start request to the Builder signup route now waits for the route instead of falling through, and signup callbacks during bootstrap no longer skip setup; Google signup from the login view and mobile/desktop Google exchanges are enrolled; cross-browser magic-link signups keep consent through a single-use landing disclosure; first-run onboarding sends users with an existing Builder account straight to sign-in; and provisioning failures keep a stable `provision_failed` code.
+- 830feff: Remove the duplicate Cancel button from the invite form's "Paste many" panel; collapsing the panel now clears the pasted text.
+- b578994: Chat-first Dispatch asks its app route which app a sent message is about while the agent's turn starts, and opens that app's pane as soon as the route answers instead of waiting for the agent to open it. It starts the app's embed session right away. If the agent then opens the same app, that pane moves to the agent's page; if it opens a different app, that app replaces it. Nothing opens for a chat-only, failed, unconfigured or late answer. Nothing opens either when the answer arrives after a newer message, after a send was rejected, after the agent or the person changed the pane, or after the person left that chat. `@agent-native/core/client/agent-chat` exports `reportAgentChatComposerSubmit`, `withdrawAgentChatComposerSubmit`, `subscribeAgentChatComposerSubmit` and `agentChatPreviousTurnText`; the toolkit chat reports each visible send through them.
+- ac21d0b: Open the new thread as soon as an edited message starts its reply. Preserve work duration after reload, display model refusals as replies, and show each failed run with a single recovery card.
+- 6facea0: Keep the Thinking indicator visible after a chat message appears while its run is starting, including when a queued message starts immediately.
+- 234a3ba: Pressing Enter in the agent composer while the model list is still loading now shows the send button as busy, keeps the draft, and sends it once when the model resolves, instead of silently doing nothing.
+- ac21d0b: Show a link to Model settings when sending a chat message requires connecting an AI provider.
+- fbab2ca: Exclude a composer submission's own pending entry when checking whether a thread already has a turn in progress before announcing `agentNative.chatComposerSubmit`. First messages in new chats and follow-up sends after a previous run settles now report `queued: false`, so Dispatch's send-time app route runs while sends queued behind an active run still report `queued: true`.
+- ac21d0b: Use the configured Builder.io model for new chats across provider groups, and preserve explicit model selections.
+- 7e639f5: Allow apps to show localized generic details for unexpected route errors while retaining diagnostics.
+- 6d231e9: Add the Design screen capture contract and link parser, for keeping a picture of a Design screen in another app's page: the request and the capture Design answers with (the screen's picture as a PNG at one width, its fingerprint and its design's sharing), the status read that reports each screen's fingerprint and open comments, and `parseDesignScreenLink`, which reads a screen's copied link (`/design/<designId>?screen=<fileId>`) and tells a whole board's link apart.
+
+  `SourceEmbedFrame`'s header now wraps on a narrow page: its actions move under the title instead of squeezing it, and the source line wraps instead of being cut off.
+
+- d4e0116: Add `@agent-native/design-system`: primitive and semantic tokens in W3C design token files that round-trip through Figma, an app theme per template, the type scale (10, 12 and 13px UI steps on 16px lines) and named text styles (`body`, `label`, `title`) as tokens, CSS, `type-*` utilities and a Figma text-style export, and a part catalog whose prop definitions generate each component's types, Storybook controls and manifest entry. Toolkit gains the components built on it under `@agent-native/toolkit/ui/base-ui/*` (Base UI with Radix Themes' props: `variant`, `color`, `size` sm and md at 20 and 24px, with md the standard, `radius`, `highContrast`), documented in Storybook. Nothing in toolkit or the apps renders them yet.
+- 226913b: Allow embedded webviews inside Agent-Native Desktop (such as Analytics settings) to launch Builder.io OAuth authorization via `openBuilderConnectPopup` when no host `BuilderConnectTransport` is attached, refreshing expired signed connect URLs before opening while keeping desktop host renderers fail-closed when `transport.openConnectUrl` is missing.
+- 1faef32: Dispatch now shows the app beside the chat when the agent works in it. An app opened beside a chat is visible instead of sitting in a hidden panel, the panel keeps its width when the width utility is missing, an open requested before a new chat has an id is kept until it has one, and delegating to an app's agent opens that app. The agent is told to open the screen for show and open requests and to send follow-ups on an open app to that app's own agent.
+- f7bcd0f: Prevent a late thread snapshot save or stale thread URL sync from navigating back to `/chat/<threadId>` after the user or agent has already navigated away from `/chat` (for example to `/apps`).
+- 0eeea8c: Prevent outdated plan and queued submission failures from displaying stale chat notices.
+- e0eaf3f: The font size field now steps 1px with ArrowUp/ArrowDown and 10px with Shift, instead of jumping between preset sizes.
+- 75c90a5: Finish pending chat snapshot saves before disposing their managed client.
+- c8d851d: Automatic Builder setup at signup can now be enabled for exact hosted hostnames with `onboarding.builderSignupHostedHosts`, so an app copied from a template does not switch it on for its own domain. The sign-in page asks for an assignment only when the server has enabled the experiment for the request host, and the framework default stays off.
+- ac21d0b: Hide Remove for inherited app defaults and show the server’s reason when a resource cannot be removed.
+- ac21d0b: Allow loopback authentication URLs in explicitly local production builds and name the configured URL setting when validation fails. Let apps limit automatic cookie consent prompts to public pages while retaining visitor-initiated cookie settings.
+- Release all public npm packages with a patch version bump.
+- 798b8b1: Actions can ask for MCP approval from server state and say why. `mcpNeedsApproval` asks over MCP only, through the same grants, prompt and review page as `needsApproval`, without changing the action's listing, annotations or A2A exposure. `approvalNotice` adds server-computed facts, such as a cost and when an allowance expires, to the prompt, the review link and the review page; it runs with `ctx.askedAt`, the time the grant records as when the person was asked, and a notice over 2,000 characters fails the call. `approvalProof: "review-page"` accepts only the person's approval on the review page: a client's form answer never approves the call, and no-approvals mode does not skip it. `defineAction` refuses it on a reversible-write inline approval, which never links to the review page. An identical call uses the person's approval even after server state stops asking. `currentActionApproval()` from `@agent-native/core/action` tells a running action whether the review page or the client's prompt approved it, and `currentActionApprovalAskedAt()` when the person was asked for a review-page approval, so an allowance that expires at a set time can be recorded for the day they were asked.
+- 75c90a5: Preserve literal entity text when rich editor content is saved and reloaded, while plain-URL autolinks keep their URL unescaped.
+- ca69494: `useCollabReconcile` takes a new `mergedLocalSave` option: the text the host sent in a save whose answer came back merged with another writer's change, plus that answer's body and revision. When the hook plans that answer, and both the answer and the editor's current text still hold every change the host sent, it measures the server's change against the text the host sent rather than the older base. On a slow save the editor keeps typing past what it sent, and until now that made its own earlier text look like an overlap, so another writer's change stayed out until typing paused. With the option set, an agent's edit merged into a save shows up while the user keeps typing.
+- 56ca9e7: Google sign-in from a hosted app in an Electron browser, such as T3 Code's, now returns to the app instead of a local address (127.0.0.1:8080). The automatic desktop gateway fallback only applies when the page itself is served from a loopback address; a configured workspace gateway return still applies as before.
+- 8815d89: Clarify and localize recovery guidance when an AI provider requires email verification, and distinguish the app account verification email action.
+- 786235c: Stop the App Default Model settings from selecting and probing a catalog-only Ollama engine when no app default is saved.
+- caec4be: Keep sharing access controls reachable while invite suggestions are open.
+- b879e94: Avoid duplicating final browser speech results in dictation.
+- 626773e: Show recurring jobs only once on the Automations page and preserve their controls and state during updates.
+- e675278: Add `useReviewMentionPeople` to `@agent-native/toolkit/app/review`, the people an `@` in a comment box can name, so every app's comments share it.
+- bc7c1b3: Show labeled "Testing…" progress and a persistent, honest result when testing a stored or candidate secret in Settings.
+- 4b67d85: Settings navigation page entries accept an optional `status` (`{ icon, label }`) that renders a trailing labelled icon, for example a calendar account that needs reconnecting.
+- 862e5bf: Two-factor, integration settings, and channel enable, disable and setup requests need the same-origin marker, like other cookie-authenticated writes. Setting an organization's auto-join domain needs a verified email.
+- 6938e7c: Pressing Escape while the invite suggestion list is fading out now closes the Share panel instead of being swallowed by the closing list.
+- eb5c241: Pressing Escape in the share panel's invite field now closes the panel when no suggestion list is showing, instead of being swallowed by the hidden list.
+- 99491ba: Surface catalog-backed typed action errors and explicit failed read states with retry. Restore focus to state-driven popover openers while preserving native keyboard and modal focus behavior.
+- e01adee: The sign-in page now shows the cookie banner to visitors in the consent region, under the sign-in card and in the page's language, so a visitor can accept before signing up and have their signup attributed. Accept all, Reject all and Manage settings work as in the app. A visitor sent to the sign-in page from an app page keeps that page's `utm_*` and other source fields: `captureAttribution` takes a `landingSearch`, read when the sign-in URL has no source of its own. The server `signup` event now says why it carries no attribution: `attribution_consent` when `targeting` was not allowed and `analytics_consent` when `performance` was not, each `"withheld"` (the visitor said no, or their country needs a choice they hadn't made) or `"unknown"` (no choice and no usable country). Core now exports the banner copy as `@agent-native/core/localization/privacy-choice-messages`.
+- ac21d0b: Let apps open a chat from a skill description and opt into recoverable skill removal. Open Skills settings without writing default files.
+- 3ed4a65: Show a retryable error and disable the scheduling timezone select when the saved timezone preference fails to load, instead of presenting it as "Follow this browser".
+- 5f3dacf: AgentPanel's page header title and chat list now use `newUiTabLabel` for an unnamed chat instead of always showing "New chat".
+- d7de14c: An app can now handle the chat share menu's "Open in Claude / Claude Code / Codex" choices itself. Pass `onAgentShareHandoff` to `AgentSidebar` or `ShareButton` and it receives the destination, the agent-read prompt, the share link and the resource, instead of the browser launching a native app. A `sendTo.openInAgent` you pass still takes priority, and without either the menu opens the native app as before.
+- Updated dependencies [6facea0]
+- Updated dependencies [d4e0116]
+- Updated dependencies [4163448]
+- Updated dependencies
+- Updated dependencies [88dad0f]
+  - @agent-native/agentkit@0.232.0
+  - @agent-native/design-system@0.232.0
+
+## 0.231.0
+
+### Minor Changes
+
+- 2755d62: Add `billing.commercialSurfaces` to `agent-native.json` (env `AGENT_NATIVE_CONFIG_BILLING_COMMERCIAL_SURFACES`). It defaults to `"show"`, which changes nothing. `"hide"` removes credit units and amounts, plan upgrades, free-credit offers and referral rewards: usage reads as dollars and tokens (a run reports its provider cost and no credits), existing credit alerts can't be listed, changed or delivered and new ones can't be created, stored credit-alert notices drop out of the inbox, the credit notice, credit-limit email and run-details credits row are left out, a credits-limit error offers only Retry in the card and the transcript, the referral action returns nothing, and the Builder connect popover, model picker and first-run setup drop the free-credit pitch. A composer host sets the Builder choice's caption with the `builder.creditsOffered` adapter. `commercialSurfacesHidden()` (from `@agent-native/core/client/app-config`) and `deploymentUsageBilling()` let an app follow the same setting, and `AgentKitRoot` takes `showRunCredits`. With `notifications.usageLimitNotices: false`, usage-limit alerts are no longer evaluated or sent on any channel.
+- 3d92e2e: Settings › Labs has a "Show all Labs features" switch that turns on every Lab the person hasn't chosen for. `set-labs-show-all` lets the agent flip it, the on/off state of each Lab is mirrored into the `labs` application state, and `assertLabEnabled` lets an action used only by a Lab refuse callers who haven't turned it on.
+
+### Patch Changes
+
+- 9f49abc: Apps in a workspace with no domain can now delegate to each other. When both apps share `A2A_SECRET`, the caller sends the person's own signed identity with no workspace claim, and the peer runs the call in that person's personal scope instead of rejecting an unsigned request. When a peer pauses the delegated task for approval, the chat shows a card that opens the peer's approval page, then continues the same task once the person approves it there. The card stays in the chat after a reload and closes once that task finishes.
+- d863c6a: The editor drag handle's app menu request has `insertAbove()`, which adds an empty paragraph above the block with the caret in it. A menu in a dialog, such as a phone's bottom sheet, now stays open when the on-screen keyboard resizes the page, as a menu with `role="menu"` already did.
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+  - @agent-native/agentkit@0.231.0
+
+## 0.230.0
+
+### Minor Changes
+
+- dce0894: Add `documentTitle(parts, workspaceName)` and `useDocumentTitle(parts, workspaceName, enabled)` to name the browser tab "<Page> - <workspace>". Small muted text in the notifications bell, runs tray and diff block now renders at full token strength so it meets 4.5:1 contrast.
+- 675f590: Search can find pages by meaning as well as by words. A search index registered with `semantic: true` and an `audience` keeps page-chunk embeddings fresh (a resource returned with `semantic: false`, such as a trashed or hidden page, isn't embedded) through a second change-feed consumer, `search-embeddings`, which an app adds with `semanticSearchMigration()`; its backfill runs in the next drain, not at boot, and adding another later embeds every page again, as a new model version needs, since an `EmbeddingFamily`'s `version` is part of its embedding set. `searchSemanticIndex()` returns the nearest pages the searcher's audiences may match, or says why it couldn't (`off`, or `unavailable` with `no-provider`, `no-vector-store` or `error`), and never throws. It drops matches below the model's `minSimilarity`, a new optional `EmbeddingFamily` field: 0.30 for Builder's model and voyage-multimodal-3.5, so a question no page answers finds nothing by meaning. Embeddings use the organization's embedding provider and record usage for every call. Meaning search is on by default; an organization admin can turn it off in Settings → Infrastructure or with `manage-service-providers` `{ semanticSearch: false }`, which deletes the organization's vectors and those of its members' pages with no organization, which its provider embeds, and turning it back on queues every page again. Vectors live in pgvector by default; `configureSemanticSearch({ vectorStore })` swaps the store, and `createMemorySearchVectorStore()` from `@agent-native/core/testing` runs the whole path in tests without pgvector. The drain stores pages after each embedding call (one page a call for a provider whose new optional `EmbeddingFamily.inputsPerRequest` is 1, as Gemini's is), and when a provider answers 429, that owner's pages not yet embedded wait out its `Retry-After` (60 seconds to 15 minutes) with no attempt counted and no more calls for them that drain, instead of being retried one page at a time, while other owners' pages carry on; embedding failures from a provider now throw `EmbeddingProviderError` with the HTTP `status` and `retryAfterMs`.
+- 2e1e77e: Saving a resource no longer silently overwrites someone else's newer save. Resource reads and writes now carry a `revision`; a `PUT /_agent-native/resources/:id` that sends it back as `expectedRevision` with new `content` is refused with a typed `save_conflict` carrying what's there now when someone saved other content after that read, and `useUpdateResource` accepts `expectedRevision`. A `PUT` without it still writes over whatever is there. Toolkit's `ResourceEditor` takes a new `saveContent` prop that saves this way, asks which version to keep on a conflict and offers the other back, and the Resources panel uses it.
+
+### Patch Changes
+
+- f6464e1: Add the shared pieces for keeping a copy of another app's resource in a page: the Analytics panel capture contract and link parser, the embed audience check, and the `SourceEmbedFrame` that frames such a copy. A capture carries the columns a panel's chart draws, its data source and time range, and the chart settings and key dates its dashboard draws them with, so the other app draws it with toolkit's `DashboardPanelChart`. `DashboardPanelChart` takes `asOf`, so a copy dashes the day its rows were read as unfinished, and fills a pivot's time range up to that day, instead of today. Share controls take a `confirmVisibility` check so a resource can ask before going public, with detail for the visibility it would save.
+- 816c571: An action can set `approvalLabel` to word its approval card's question for the arguments that will run, and `set-resource-visibility` uses it to ask with the count ("Make 5 recordings public?"). A batch change's result card repeats the count in its detail line, where a long first title can't cut it off, and a live chat draws an action's result card once, as it does after a reload.
+- 3fc2440: Dialogs and alert dialogs opened from state or a menu item return focus to their opener (or the menu's trigger) when they close, and an alert dialog clears a stale body lock like a dialog does. Enter in the composer submits a typed path that matches no slash command, and a design-system button keeps one element ref across re-renders so a popover anchored to it no longer loops.
+- dce0894: Settings: `navFooter` pins content under the settings nav, `defaultPage` picks the page for a bare `/settings`, pages can be `unlisted` or own their `nestedRoutes`, and a page's header badge renders inside its title. `saveApiKeyValue` and `removeApiKeyValue` are exported. `ShareButton` adds `stagedInvites` (email chips shared together), `roleMenu` (a per-person role menu with Remove), and `invitePlaceholder`. `CommandMenu` accepts `settingsShortcutHint`. The editor exports `createListItemWidgets`. The composer adds `enterSubmitMode="plain"`, `ComposerEnterKeyContext` for Enter-inserts-newline hosts, opt-in `richTextEnabled` with `textBlockSeparator`, measures the model menu's room on every open, and shows a readiness-check failure while keeping the typed question for retry. Chat hosts can pass `composerAttachmentsEnabled`, `showContextPicker`, `emptyStateSuggestionsLayout` and `renderEmptyStateSuggestion`.
+- dce0894: `AppProviders` keeps the theme preference under the app's own storage key, which an optional `themeStorageKey` prop can override. The error boundary reads the same key. Credential save, rotate and connect actions use the host theme's primary colors, so their labels stay readable in both light and dark themes.
+- 0794eec: Settings: pages can be described as rows instead of a component (`defineSettingsPage({ sections })`), rendered by the new `SettingsSections` row renderer and its typed row schema, model and hooks from `@agent-native/toolkit/app/settings`. `SettingsSectionsRendererProvider` lets an app replace the row markup while rows, writes and disabled state stay in the model. The shell exports `SkillsSettingsPage`, `SettingsShellProvider` and `SchemaSettingsPageDefinition`, and the settings index exports `ConnectionsSettingsContent`. A deep link to one half of an OAuth client ID/secret pair also shows the other half, and opens the secret when the ID is already saved.
+- 817593c: When Agent-Native Desktop hosts an app's chat and moves the app's sidebar to the right edge, the sidebar's collapse and expand icons now point the way the sidebar moves.
+- 6c6a245: When an open editor picks up a newer saved body, it now takes in changes to other blocks inside the same list, quote or toggle as the one being typed in, and it no longer waits for typing to pause. A change to the very block being typed in is no longer saved over: the editor keeps it pending instead of reporting a merge, so the host's next save goes out against the body its text was written on, and the editor plans the change again on the next edit or snapshot. On a live collaborative doc the whole body waits in that case, since the server marks a revision taken in whole.
+- 01e4cc6: Labs settings show a Lab the host product decides as set and read-only, instead of a switch whose choice the server wouldn't apply. After a save, a row shows what the server says it applies, rather than the choice it sent, and a failed save reads the Labs again so the row shows what was saved. A Lab with a saved choice offers Use default, which clears the choice. Keyboard focus stays on the row after a save, on its switch or its first button, instead of dropping to the page while the switch waits for the server.
+- Release all public npm packages with a patch version bump.
+- 8360101: Add an Add to Claude button to the Claude MCP setup guide that opens Claude's add-connector dialog with the app name and MCP URL filled in, with the manual steps kept under Manual setup. The Claude Code command now adds the server with `--scope user` so it works in every project, and the VS Code fallback points to Chat: Open Customizations → MCP Servers. The setup pages' connection details and test prompt use the same outlined cards as the rest of Settings, their copy buttons are icon-only with a tooltip, and long commands wrap instead of clipping.
+- f53f27f: A shareable resource type can name resources that go public with it and leave public with it, such as a page's sub-pages (`publicFollowers`, which returns the ones that are public or the ones that aren't, as asked). `set-resource-visibility` changes them in the same all-or-nothing call, up to 500 in one call, checks again after its writes for one created meanwhile, and reports `followersChanged`. A widget ticket, pinned to one resource, can take them back from public but not carry them public or give the organization more than view access to them; `list-resource-shares` returns `publicFollowers` to managers, with `publicFollowersMore` past 500, and `ShareButton` shows it through `publicFollowersLabel`.
+- d8c2381: Agent mentions in review comments leave space for the text that follows them.
+- 428b8b9: Route generic review agent comments through host chat with their thread context.
+- 5c2d0ab: Analytics' dashboard chart components now live in the toolkit. `DashboardPanelChart` (`@agent-native/toolkit/app/dashboard-charts/DashboardPanelChart`) draws a dashboard panel from rows already loaded, the way an Analytics dashboard draws it, and `DashboardPanelChartHostProvider` lets an app add its own data notes and session replay links.
+- Updated dependencies [dce0894]
+- Updated dependencies
+  - @agent-native/agentkit@0.230.0
+
+## 0.229.0
+
+### Minor Changes
+
+- f152dfe: Shared workspace UI improvements: the agent composer keeps drafts per session and can show filled, stacked suggestion cards; chat history can group by date and collapse edits; profile settings can remove a photo and say when email delivery is not set up; the rich editor gains a table context menu and isolates a crashing node inline; Mermaid blocks keep their labels; settings return to the right page under a mounted base path; and share, integrations and org switcher menus are clearer.
+- e79c1ae: Comments & Review Kit: the comment box formats. Select text for a bar with bold, italic, strikethrough, code and links, use their shortcuts, or type Markdown as you go, including lists, quotes and code blocks. The box saves Markdown that shows the way it looked, opens a saved comment the way it shows, and reads pasted text as Markdown. `@agent-native/core/review/markdown` converts between a comment's Markdown and the box's document, and `findCommentMentions` in `@agent-native/core/review/plain-text` finds a comment's mentions the way the renderer chips them. Cmd/Ctrl+K in the box opens its link field even in apps whose command menu takes the shortcut from editable text: the command menu now leaves it to any field inside `data-command-menu-shortcut="own"`. The box shows its placeholder again once a comment is sent.
+- a6ccc79: Comments & Review Kit: the comment box keeps drafts and takes images. `useReviewCommentDraft()` keeps a box's unsent text, mentions and images in the browser per thread, reply or edit, so a reload doesn't lose them. Give `ReviewCommentComposer` `images` and `onImagesChange` and it uploads pasted, dropped or picked images, up to five, and sends a comment that's only an image; a paste with text in it still pastes as text. Give the box the draft's `target` as `imageTarget`, so an image still uploading when the box moves to another draft isn't added to it. `create-review-comment` and `reply-review-comment` take an empty body when the comment keeps an image, and refuse one with neither as `empty_comment`. `update-review-comment` takes `attachments` to change an author's images, checked as a new comment's are; sent without `expectedRevision`, an image edit is refused as `revision_conflict` if the comment changes before it saves.
+
+### Patch Changes
+
+- a4a4f9e: Background tasks started with `agent-teams` now finish in Chat's task list once the agent reads their result, keep their name and description after a reload, and no longer repeat as separate status cards. The answers summary after guided questions is given once. An `@`-mentioned agent's reply shows as one message in its step instead of one row per streamed piece.
+- 988cdee: The shared command menu can show an app's chip in its search field (`inputAdornment`), let the app handle keys first (`onInputKeyDown`), run a command without closing (`closeOnSelect: false`), and tell custom content which row is highlighted (`selectedValue` in `renderContent`), for app-owned previews.
+- dfe5aa0: Return a typed 409 instead of a 500 when the organization changes during a Builder credit check, and send explicit personal scope from the shared notice.
+- fceb6b5: Keep app toasters available outside session gates while sharing the app's locale.
+- 425c9ac: Fix first-run hydration when Core is externalized during server rendering.
+- Release all public npm packages with a patch version bump.
+- 9af0433: Add an optional `menuHeader` slot to `OrgSwitcher` for app-owned content above the organization list.
+- 79bc394: Refresh AI readiness after automatic Builder account setup succeeds.
+- cf9ff10: Fix a crash when dictated text finishes after the composer draft was cleared or edited.
+- Updated dependencies [f152dfe]
+- Updated dependencies
+  - @agent-native/agentkit@0.229.0
+
 ## 0.228.2
 
 ### Patch Changes
@@ -1590,70 +1834,5 @@
 ### Patch Changes
 
 - Release all public npm packages with a patch version bump.
-
-## 0.16.14
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.16.13
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.16.12
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.16.11
-
-### Patch Changes
-
-- 6c2e431: Show a terminal raw-source error when a persisted registry block cannot hydrate instead of leaving it indefinitely loading.
-- af1b3bb: Stop silently dropping a collaborator's edits. A client that was not the reconcile lead never marked itself seeded, so its own changes were never written back
-  to SQL — they survived in the shared CRDT while a peer stayed connected and disappeared when that peer left. Read-only viewers were also counted in the lead
-  election, so a viewer could win it and then apply nothing at all, leaving a session where every editor's work was dropped.
-- c595519: Adds a shared `afterBodyPointerUnlock` helper (`@agent-native/toolkit/ui/pointer-lock`) that defers opening a follow-up Dialog/Sheet/AlertDialog until `document.body.style.pointerEvents` is confirmed unlocked, avoiding the Radix dismissable-layer race where a new modal mounts before a closing one (with a nested Select) finishes unregistering and leaves the page permanently unclickable.
-- 9735e4d: Fix the desktop agent picker readiness, tooltip stacking, and terminal mode control.
-- 15b86eb: `VisualScrubInput` keeps focus on Enter instead of blurring and selects the
-  committed value so editing can continue in the field. Blurring handed the next
-  keystroke to whatever global shortcut owned that key, so typing a value and
-  continuing to type could fire a canvas command (a zoom jump, in the report that
-  found this) while the user believed they were still editing the field.
-
-## 0.16.10
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.16.9
-
-### Patch Changes
-
-- 10de7b9: Remove unused imports and unreachable declarations. Dispatch drops unused
-  imports from its layout, transactional email pages, and MCP gateway;
-  creative-context drops unused type imports and an unread `headingStyle`;
-  recap-cli drops the `node:os` import and two unread locals; skills drops the
-  unreferenced `maybeUpdateInstructions` helper; toolkit drops unused imports and
-  an unread `REALTIME_VOICE_REQUEST_SOURCE`. No runtime behavior changes.
-  `eslint/no-unused-vars` is now an oxlint error instead of a warning, so CI
-  blocks new ones.
-
-## 0.16.8
-
-### Patch Changes
-
-- 60b7e74: Pin Tiptap bubble-menu and floating-menu to 3.30.1 so npm no longer warns on optional peer mismatches when installing the CLI.
-
-## 0.16.7
-
-### Patch Changes
-
-- fc85cb2: Allow external prompt handoffs to insert text through the shared composer without publishing a runtime message update.
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

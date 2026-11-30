@@ -17,8 +17,6 @@ import {
   useReviewComments,
   useSendReviewThreadToAgent,
 } from "@agent-native/core/client/review";
-import { reportWriteFailure } from "@agent-native/core/client/write-failure";
-import { useCreativeContextLabState } from "@agent-native/creative-context/client";
 import { type PromptComposerSubmitOptions } from "@agent-native/toolkit/app/chat/composer/index";
 import { getOverviewScreenFileIds } from "@shared/design-files";
 import { designRepromptPendingStateKey } from "@shared/node-rewrite";
@@ -44,7 +42,6 @@ import {
   useAgentGenerating,
   type GenerationFailure,
 } from "@/hooks/use-agent-generating";
-import { useAnnotateLab } from "@/hooks/use-annotate-lab";
 import { designEditorCommandKey } from "@/hooks/use-navigation-state";
 import { useQuestionFlow } from "@/hooks/use-question-flow";
 import { readPreviousRunBaseline } from "@/lib/agent-run-status";
@@ -80,7 +77,7 @@ import {
 } from "../commands/publish-visual-edit-snapshot";
 import { runStartRetryGeneration } from "../commands/start-retry-generation";
 import { isDesignData } from "../design-data-geometry-utils";
-import { designMetadataQueryKey } from "../design-query-key";
+import { isDesignRead, useRetainedDesignRead } from "../design-read-retention";
 import { designSelectionStateKeys } from "../editor-helpers";
 import { TAB_ID } from "../editor-session";
 import {
@@ -221,22 +218,7 @@ export function useEditorGenerationAndAccess({
     lastGeometryCommitAtRef.current = 0;
     lastGeometryCommitSourceRef.current = null;
   }, []);
-  const annotateLab = useAnnotateLab();
-  const [drawMode, setDrawMode] = useState(false);
   const [pinMode, setPinMode] = useState(false);
-  const [focusedAnnotationSending, setFocusedAnnotationSending] =
-    useState(false);
-  const focusedAnnotationSendingCountRef = useRef(0);
-  const handleFocusedAnnotationSendingChange = useCallback(
-    (sending: boolean) => {
-      focusedAnnotationSendingCountRef.current = Math.max(
-        0,
-        focusedAnnotationSendingCountRef.current + (sending ? 1 : -1),
-      );
-      setFocusedAnnotationSending(focusedAnnotationSendingCountRef.current > 0);
-    },
-    [],
-  );
   const promptAnchorRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -333,7 +315,6 @@ export function useEditorGenerationAndAccess({
         effort: pending.effort,
         references: pending.references,
         contextItems: pending.contextItems,
-        designSystemId: pending.designSystemId,
         attempt: pending.attempt ?? 1,
         autoRetry,
         source: pending.source,
@@ -512,6 +493,14 @@ export function useEditorGenerationAndAccess({
       clearGenerationCompleteTimer();
       clearAutoRetryTimer();
       const reportFailure = () => {
+        if (failure?.setupRequired) {
+          clearPendingGeneration(id);
+          setHasPendingGeneration(false);
+          setRetryablePrompt(null);
+          setGenerationIssue(null);
+          staleToastShownRef.current = false;
+          return;
+        }
         // A rejected request fails the same way on resend; keep only the manual retry.
         const preservedForRetry = rememberPendingGenerationForRetry(
           failure?.retryable !== false,
@@ -631,7 +620,6 @@ export function useEditorGenerationAndAccess({
         prompt: pending?.prompt ?? "Continue from answered design questions.",
         files: pending?.files ?? [],
         title: pending?.title,
-        designSystemId: pending?.designSystemId,
         model: pending?.model,
         engine: pending?.engine,
         effort: pending?.effort,
@@ -685,7 +673,6 @@ export function useEditorGenerationAndAccess({
     }
     return {
       prompt: pending.prompt,
-      designSystemId: pending.designSystemId,
       images,
       contextItems: pending.contextItems,
       uploadedFileContext: formatUploadedFileContext(files),
@@ -770,10 +757,10 @@ export function useEditorGenerationAndAccess({
   ] = useState(0);
 
   const {
-    data: metadataResult,
+    data: designReadResult,
     error: designQueryError,
     isError: designQueryFailed,
-    isLoading: designLoading,
+    isLoading: designReadLoading,
     isFetching: designFetching,
     dataUpdatedAt: designDataUpdatedAt,
     refetch: refetchDesign,
@@ -797,6 +784,33 @@ export function useEditorGenerationAndAccess({
           : false,
     },
   );
+  const {
+    data: designAccessStatus,
+    isLoading: designAccessStatusLoading,
+    isFetching: designAccessStatusFetching,
+    isError: designAccessStatusError,
+    dataUpdatedAt: designAccessStatusUpdatedAt,
+    refetch: refetchDesignAccessStatus,
+  } = useActionQuery<DesignAccessStatus>(
+    "get-design-access-status",
+    id ? { designId: id } : undefined,
+    {
+      enabled: !shellMode && Boolean(id) && !isDesignRead(designReadResult),
+    },
+  );
+  const { state: designReadState, metadata: metadataResult } =
+    useRetainedDesignRead({
+      id,
+      read: designReadResult,
+      accessStatus: designAccessStatus,
+      accessCheckedAt: designAccessStatusUpdatedAt,
+      accessCheckPending: designAccessStatusFetching,
+      accessCheckFailed: designAccessStatusError,
+      viewerSignedIn: sessionResolved ? isSignedIn : undefined,
+      retryRead: () => void refetchDesign(),
+      checkAccess: () => void refetchDesignAccessStatus(),
+    });
+  const designLoading = designReadLoading && designReadState !== "retained";
   const sourceMetadata = useMemo(
     () =>
       metadataResult &&
@@ -899,18 +913,6 @@ export function useEditorGenerationAndAccess({
     hydratedDesignRef.current = { metadata: metadataResult, design };
     return design;
   }, [metadataResult, sourceLoader, sourceRevision, dependencyStatusByRoot]);
-  const {
-    data: designAccessStatus,
-    isLoading: designAccessStatusLoading,
-    isError: designAccessStatusError,
-    refetch: refetchDesignAccessStatus,
-  } = useActionQuery<DesignAccessStatus>(
-    "get-design-access-status",
-    { designId: id! },
-    {
-      enabled: !shellMode && Boolean(id) && !isDesignData(designResult),
-    },
-  );
   const requestDesignAccessMutation = useActionMutation<
     RequestDesignAccessResult,
     { designId: string }
@@ -1087,7 +1089,10 @@ export function useEditorGenerationAndAccess({
         canEditLiveScreens: roleCanEditLiveScreens,
         publicVisualEdit: rolePublicVisualEdit,
         canCommentDesign: roleCanCommentDesign,
-        canRenderAuthenticatedShare: isSignedIn || roleCanEditDesign,
+        // A signed-out visual-edit board's capability can edit the board but
+        // never share it, so Share stays the sign-in path there.
+        canRenderAuthenticatedShare:
+          isSignedIn || (roleCanEditDesign && !isVisualEditSurface),
       },
       writableWidget || readOnlyWidget,
       writableWidget && !visualEditAccessLost,
@@ -1177,7 +1182,6 @@ export function useEditorGenerationAndAccess({
   );
   const canEditPublicLiveScreenUrl =
     publicVisualEdit && Boolean(getEmbedAuthToken());
-  const creativeContextLab = useCreativeContextLabState();
   const reviewResult = useReviewComments(
     {
       resourceType: "design",
@@ -1186,7 +1190,7 @@ export function useEditorGenerationAndAccess({
       newestFirst: true,
       limit: 500,
     },
-    { enabled: Boolean(id) && !shellMode },
+    { enabled: Boolean(id) && !shellMode && designDataReady },
   );
   const reviewComments = reviewResult.data?.comments ?? [];
   const reviewUnreadCount = useMemo(
@@ -1494,13 +1498,6 @@ export function useEditorGenerationAndAccess({
   );
   const exportHtmlMutation = useActionMutation("export-html");
   const exportZipMutation = useActionMutation("export-zip");
-  const applyMotionEditMutation = useActionMutation("apply-motion-edit");
-  const applyMotionEdit = applyMotionEditMutation.mutate;
-  const removeMotionTimelineMutation = useActionMutation(
-    "remove-motion-timeline",
-  );
-  const removeMotionTimeline = removeMotionTimelineMutation.mutate;
-  const motionAutosavePending = applyMotionEditMutation.isPending;
   const addBreakpointMutation = useActionMutation("add-breakpoint");
   const removeBreakpointMutation = useActionMutation("remove-breakpoint");
   const updateBreakpointMutation = useActionMutation("update-breakpoint");
@@ -1543,40 +1540,6 @@ export function useEditorGenerationAndAccess({
     "actions" | "waitlist"
   >("actions");
 
-  const persistPromptDesignSystem = useCallback(
-    (designSystemId: string | null | undefined) => {
-      if (
-        designSystemId === undefined ||
-        !id ||
-        !canEditDesign ||
-        design?.designSystemId === designSystemId
-      ) {
-        return;
-      }
-      queryClient.setQueryData(
-        designMetadataQueryKey(id),
-        (old: Record<string, unknown> | undefined) => {
-          if (!old || typeof old !== "object") return old;
-          return { ...old, designSystemId };
-        },
-      );
-      updateDesignMutation.mutate({ id, designSystemId } as any, {
-        onError: (error) => {
-          reportWriteFailure(error);
-          void queryClient.invalidateQueries({
-            queryKey: ["action", "get-design"],
-          });
-        },
-      });
-    },
-    [
-      canEditDesign,
-      design?.designSystemId,
-      id,
-      queryClient,
-      updateDesignMutation,
-    ],
-  );
   const pendingLocalFileContentsSnapshot = useMemo(
     () => new Map(pendingLocalFileContentsRef.current),
     [pendingLocalFileContentsRevision],
@@ -1782,13 +1745,8 @@ export function useEditorGenerationAndAccess({
     lastGeometryCommitAtRef,
     lastGeometryCommitSourceRef,
     resetGeometryCommitCoalescing,
-    annotateLab,
-    drawMode,
-    setDrawMode,
     pinMode,
     setPinMode,
-    focusedAnnotationSending,
-    handleFocusedAnnotationSendingChange,
     promptAnchorRef,
     setHasPendingGeneration,
     setGenerationChatTabId,
@@ -1823,6 +1781,7 @@ export function useEditorGenerationAndAccess({
     currentUserAvatarUrl,
     pendingGenerationActive,
     designLoading,
+    designReadState,
     designDataReady,
     refetchDesign,
     designAccessStatus,
@@ -1858,7 +1817,6 @@ export function useEditorGenerationAndAccess({
     liveCollaborationEnabled,
     handleLiveCollaborationChange,
     canEditPublicLiveScreenUrl,
-    creativeContextLab,
     reviewResult,
     reviewComments,
     reviewUnreadCount,
@@ -1890,10 +1848,6 @@ export function useEditorGenerationAndAccess({
     saveDesignAsTemplateMutation,
     exportHtmlMutation,
     exportZipMutation,
-    applyMotionEdit,
-    removeMotionTimelineMutation,
-    removeMotionTimeline,
-    motionAutosavePending,
     addBreakpointMutation,
     removeBreakpointMutation,
     updateBreakpointMutation,
@@ -1906,7 +1860,6 @@ export function useEditorGenerationAndAccess({
     setPublishWaitlistPopoverOpen,
     publishWaitlistPopoverView,
     setPublishWaitlistPopoverView,
-    persistPromptDesignSystem,
     pendingLocalFileContentsSnapshot,
     reserveVisualEditSnapshot,
     scheduleVisualEditSnapshotPublication,

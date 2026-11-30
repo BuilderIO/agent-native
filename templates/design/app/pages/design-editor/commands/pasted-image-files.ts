@@ -23,6 +23,7 @@ import type { ApplyFileContentUpdateResult } from "@/pages/design-editor/command
 import type { ApplyLocalContentUpdateResult } from "@/pages/design-editor/commands/apply-local-content-update";
 import type { OverviewScreen } from "@/pages/design-editor/derive/overview-screens";
 import { escapeHtmlAttributeValue } from "@/pages/design-editor/dom-utils";
+import { readIframeScrollOffset } from "@/pages/design-editor/iframe-scroll";
 import {
   findScreenFrameAtCanvasPoint,
   getAllScreenFrameEntries,
@@ -37,6 +38,7 @@ export interface PastedImageFilesClientAnchor {
 export interface PastedImageFilesTarget {
   fileId: string;
   point: { x: number; y: number };
+  cascade?: boolean;
 }
 
 export function pngDensityScale(bytes: Uint8Array): number {
@@ -444,11 +446,13 @@ export function runPastedImageFiles(
       }
     };
 
+    const cascades = !target || ("fileId" in target && target.cascade);
+    let batchIndex = 0;
     const topLeftFor = (size: { width: number; height: number }) => {
       const centre =
         typeof localPoint === "function" ? localPoint() : localPoint;
-      const cascadeOffset = target ? 0 : pasteCascadeRef.current * 16;
-      if (!target) pasteCascadeRef.current += 1;
+      const cascadeOffset =
+        (cascades ? pasteCascadeRef.current++ : batchIndex++) * 16;
       return {
         x: Math.round(centre.x - size.width / 2 + cascadeOffset),
         y: Math.round(centre.y - size.height / 2 + cascadeOffset),
@@ -654,18 +658,16 @@ export function runPastedImageFiles(
     const iframe = canvasContainerRef.current?.querySelector<HTMLIFrameElement>(
       "[data-design-preview-iframe]",
     );
+    const iframeScroll = readIframeScrollOffset(iframe);
     insertFilesAtPoint(
       targetFileId,
-      clientAnchor && iframe
+      clientAnchor && iframe && iframeScroll
         ? getScreenContentPointFromClient(
             clientAnchor.clientX,
             clientAnchor.clientY,
             iframe.getBoundingClientRect(),
             { width: iframe.offsetWidth, height: iframe.offsetHeight },
-            {
-              left: iframe.contentWindow?.scrollX ?? 0,
-              top: iframe.contentWindow?.scrollY ?? 0,
-            },
+            iframeScroll,
           )
         : getCenter,
     );

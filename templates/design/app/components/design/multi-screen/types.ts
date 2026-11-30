@@ -36,6 +36,7 @@ export interface ScreenFile {
   id: string;
   filename: string;
   content: string;
+  contentBytes?: number | null;
   sourceState?: "unloaded" | "loading" | "deferred" | "ready" | "error";
   source?: string;
   sourceType?: string;
@@ -100,7 +101,6 @@ export type MultiScreenCanvasTool =
   | "pen"
   | "hand"
   | "comment"
-  | "draw"
   | "scale";
 
 export interface CanvasToolProps {

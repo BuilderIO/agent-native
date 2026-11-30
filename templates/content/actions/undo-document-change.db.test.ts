@@ -23,8 +23,6 @@ vi.mock("@agent-native/creative-context/server", async (importOriginal) => ({
   getGenerationCreativeContext: vi.fn(async () => null),
 }));
 
-// Runs once, just after the undo next reads an entry's changes, to land an
-// edit between the undo's read and its write.
 const afterEntryRead = vi.hoisted(() => ({
   run: undefined as (() => Promise<void>) | undefined,
 }));
@@ -51,8 +49,6 @@ const TEST_DB_PATH = join(
   tmpdir(),
   `undo-document-change-${process.pid}-${Date.now()}.pglite`,
 );
-// Content's live-body flags are on for the live-copy owner only, so each
-// owner's pages take one write path.
 const LEGACY_OWNER = "undo-legacy-owner@example.com";
 const LIVE_OWNER = "undo-live-owner@example.com";
 const previousSyncEventsEnabled =
@@ -155,15 +151,14 @@ for (const path of ["legacy", "live_copy"] as const) {
         createdAt: now,
         updatedAt: now,
       });
-    if (path === "live_copy") {
-      await expect(switchPageToLiveCopy(id)).resolves.toEqual({
-        writePath: "live_copy",
-      });
-    }
+    const writePath =
+      path === "live_copy"
+        ? (await switchPageToLiveCopy(id)).writePath
+        : "legacy";
+    expect(writePath).toBe(path);
     return id;
   }
 
-  /** An outside agent's edit over MCP, and the History entry it names. */
   async function agentEdit(
     id: string,
     edits: Array<{ find: string; replace: string }>,
@@ -199,10 +194,6 @@ for (const path of ["legacy", "live_copy"] as const) {
     );
   }
 
-  /**
-   * Writes a legacy page's body straight to its row, as a save History's
-   * sampling passed over would, and records it in History under `cause`.
-   */
   async function writeLegacy(
     id: string,
     content: string,
@@ -258,7 +249,6 @@ for (const path of ["legacy", "live_copy"] as const) {
 
       const result = await undo(id, entry);
 
-      // The result is the page as the undo left it, for an open editor.
       expect(result).toMatchObject({
         outcome: "undone",
         keptBack: [],
@@ -370,7 +360,6 @@ for (const path of ["legacy", "live_copy"] as const) {
           .where(eq(schema.documentVersions.documentId, id)),
       ).toHaveLength(versions.length);
 
-      // The undo is an entry of its own, and undoing it puts the edit back.
       const undoEntry = (first as { undoGroupId: string }).undoGroupId;
       const undoCheckpoint = firstRow(
         await getDb()
@@ -444,8 +433,6 @@ for (const path of ["legacy", "live_copy"] as const) {
       ).toHaveLength(1);
     });
 
-    // These write the legacy page row directly, as a save History's sampling
-    // passed over would; a live-copy page's body lives in its live copy.
     if (path === "legacy") {
       it("keeps what a person wrote before the agent's chat started", async () => {
         const id = await seedPage();
@@ -453,8 +440,6 @@ for (const path of ["legacy", "live_copy"] as const) {
         const typed = "One by person\nTwo\nThree\nFour\nFive\nTyped since";
         await writeLegacy(id, typed);
         const run = agentRun();
-        // A chat's start records the page as the agent found it, with no
-        // "before" checkpoint.
         await writeLegacy(id, typed, {
           ...run,
           operation: "chat start",
@@ -500,7 +485,6 @@ for (const path of ["legacy", "live_copy"] as const) {
           operation: "edit-document",
         });
         await writeLegacy(id, PAGE);
-        // With only the first change read, the page already reads as undone.
         afterEntryRead.run = () =>
           writeLegacy(id, PAGE.replace("Four", "Four by agent"), {
             ...run,

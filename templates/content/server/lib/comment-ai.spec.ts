@@ -206,7 +206,7 @@ describe("comment AI request persistence", () => {
     ).rejects.toThrow("no longer awaiting classification");
   });
 
-  it("continues only resolved replies on the prior exact agent thread", async () => {
+  it("gives an Auto follow-up that resolves to a reply its own agent thread", async () => {
     const prior = await asUser(OWNER, () =>
       commentAi.startCommentAiRequest(startArgs()),
     );
@@ -233,12 +233,12 @@ describe("comment AI request persistence", () => {
       () => commentAi.submitCommentAiClassification("reply"),
     );
 
-    expect(classified.request.agentThreadId).toBe(prior.agentThreadId);
-    expect(classified.request.agentThreadId).not.toBe(freshExecutionThread);
+    expect(classified.request.agentThreadId).toBe(freshExecutionThread);
+    expect(classified.request.agentThreadId).not.toBe(prior.agentThreadId);
     expect(classified.request.continuationOfRequestId).toBe(FIRST_REQUEST_ID);
   });
 
-  it("continues an explicit reply on the prior exact agent thread", async () => {
+  it("gives an explicit reply follow-up its own agent thread", async () => {
     const prior = await asUser(OWNER, () =>
       commentAi.startCommentAiRequest(startArgs()),
     );
@@ -257,9 +257,35 @@ describe("comment AI request persistence", () => {
     expect(continued).toMatchObject({
       intent: "reply",
       continuationOfRequestId: FIRST_REQUEST_ID,
-      agentThreadId: prior.agentThreadId,
-      pendingSession: { phase: "execution" },
+      pendingSession: {
+        phase: "execution",
+        backgroundSession: {
+          threadId: continued.agentThreadId,
+          scope: { type: "content-comment-ai", id: SECOND_REQUEST_ID },
+        },
+      },
     });
+    expect(continued.agentThreadId).not.toBe(prior.agentThreadId);
+  });
+
+  it("refuses a follow-up that names the prior request's agent thread", async () => {
+    const prior = await asUser(OWNER, () =>
+      commentAi.startCommentAiRequest(startArgs()),
+    );
+    await getDb()
+      .update(schema.commentAiRequests)
+      .set({ status: "replied" })
+      .where(eq(schema.commentAiRequests.id, FIRST_REQUEST_ID));
+
+    await expect(
+      asUser(OWNER, () =>
+        commentAi.startCommentAiRequest({
+          ...startArgs(SECOND_REQUEST_ID),
+          agentThreadId: prior.backgroundSession.threadId,
+          continuationOfRequestId: FIRST_REQUEST_ID,
+        }),
+      ),
+    ).rejects.toMatchObject({ errorCode: "comment_ai_thread_conflict" });
   });
 
   it("keeps a fresh execution thread when a continuation resolves to suggest", async () => {
@@ -461,5 +487,65 @@ describe("comment AI request persistence", () => {
       result: { commentId: "saved-comment" },
       error: null,
     });
+  });
+});
+
+describe("comment AI on a page set to Can view", () => {
+  const setLevel = (agentTextLocked: number) =>
+    getDb()
+      .update(schema.documents)
+      .set({ agentTextLocked })
+      .where(eq(schema.documents.id, DOCUMENT_ID));
+
+  it("refuses a person asking AI, and saves no request", async () => {
+    await setLevel(2);
+    await expect(
+      asUser(OWNER, () => commentAi.startCommentAiRequest(startArgs())),
+    ).rejects.toMatchObject({ errorCode: "AGENT_VIEW_ONLY", statusCode: 403 });
+    expect(await getDb().select().from(schema.commentAiRequests)).toEqual([]);
+  });
+
+  it("still starts at Can comment", async () => {
+    await setLevel(1);
+    await expect(
+      asUser(OWNER, () => commentAi.startCommentAiRequest(startArgs())),
+    ).resolves.toMatchObject({ outcome: "confirmed-start" });
+  });
+
+  it("stops a request started before Can view at its next step, and says why", async () => {
+    await asUser(OWNER, () => commentAi.startCommentAiRequest(startArgs()));
+    const begin = () =>
+      asUser(OWNER, async () =>
+        commentAi.beginCommentAiAttempt(
+          await commentAi.loadCommentAiRequest(FIRST_REQUEST_ID),
+        ),
+      );
+    const begun = await begin();
+    const attemptId = begun.attempt?.id;
+    expect(attemptId).toBeTruthy();
+
+    await setLevel(2);
+    // The step every reply, suggestion and edit takes before writing.
+    await expect(
+      asUser(OWNER, async () =>
+        commentAi.verifyCommentAiAttempt(
+          await commentAi.loadCommentAiRequest(FIRST_REQUEST_ID),
+          attemptId as string,
+        ),
+      ),
+    ).rejects.toMatchObject({ code: "permission_changed" });
+    // And a retry of the same request can't begin again.
+    await expect(begin()).rejects.toMatchObject({
+      code: "permission_changed",
+    });
+    const [saved] = await getDb()
+      .select()
+      .from(schema.commentAiRequests)
+      .where(eq(schema.commentAiRequests.id, FIRST_REQUEST_ID));
+    expect(saved).toMatchObject({
+      status: "needs-review",
+      errorCode: "permission_changed",
+    });
+    expect(saved?.error).toContain("only view");
   });
 });

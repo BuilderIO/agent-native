@@ -123,6 +123,7 @@ vi.mock("../agent/run-store.js", async (importOriginal) => {
     getRunById: vi.fn(async () => null),
     retryRunThreadProjection: vi.fn(async () => ({ state: "projected" })),
     listUnclaimedBackgroundRunRows: vi.fn(async () => []),
+    cleanupOldRuns: vi.fn(async () => {}),
     reapAllStaleRuns: vi.fn(async () => {
       if (sweepHarness.staleReapError) throw sweepHarness.staleReapError;
       return sweepHarness.staleReapResult;
@@ -2070,10 +2071,14 @@ describe("queued submission inbox recurring sweep", () => {
         getQueuedSubmissionReceipt(threadId, messageId),
       ).resolves.toBeNull();
       const fresh = await getDbExec().execute({
-        sql: `SELECT status FROM agent_runs WHERE thread_id = ? AND turn_id = ?`,
+        sql: `SELECT id, status FROM agent_runs WHERE thread_id = ? AND turn_id = ?`,
         args: [threadId, freshTurn],
       });
-      expect(fresh.rows).toEqual([{ status: "completed" }]);
+      expect(fresh.rows.map(({ status }) => ({ status }))).toEqual([
+        { status: "completed" },
+      ]);
+      const { getRun } = await import("../agent/run-manager.js");
+      await getRun(String(fresh.rows[0].id))?.finalized;
     },
   );
 

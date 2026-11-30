@@ -62,14 +62,9 @@ import { assertSourceAllowsPageEdit } from "./_document-source.js";
 type ContentDb = ReturnType<typeof getDb>;
 type DocumentRow = typeof schema.documents.$inferSelect;
 
-/** The page state a restore writes. */
 export interface DocumentStateTarget {
   title: string;
   content: string;
-  /**
-   * The History checkpoint whose body this is, when it is one: an editor
-   * who doesn't own its private callout icons may restore them from there.
-   */
   checkpointId?: string;
 }
 
@@ -141,16 +136,6 @@ function historyCause(cause: RestoreCause) {
   };
 }
 
-/**
- * A restore on a switched page, through its live copy, so open tabs get the
- * restored body instead of writing their own copy back over it. A changed
- * body takes the target's title in its commit and History row, as the page's
- * backing collection leaves it; a title change still has to reach that
- * collection, and when the body reads the same once canonical, it is this
- * restore's only change.
- * Undefined when the page left its live copy before anything committed; the
- * caller takes the legacy path.
- */
 async function restoreThroughLiveCopy(args: {
   cause: RestoreCause;
   documentId: string;
@@ -162,8 +147,6 @@ async function restoreThroughLiveCopy(args: {
 > {
   const { cause, documentId, ownerEmail, current } = args;
   const target = await args.target(current, getDb());
-  // The body commit records its title in History before the title reaches
-  // the backing collection, so it records the title that collection leaves.
   // guard:allow-unscoped — the caller asserted editor access to this page.
   const backing = firstRow(
     await getDb()
@@ -213,8 +196,6 @@ async function restoreThroughLiveCopy(args: {
         });
         const db = drizzleOverExec(tx);
         const committed = persistedContentBodyCommit(tx);
-        // A commit can change the live copy and derive the same body; it
-        // records no History row, so the title records its own.
         const bodyRecorded =
           committed !== undefined && committed.before !== committed.after;
         // guard:allow-unscoped — reads the page row this transaction locked.
@@ -326,7 +307,6 @@ async function publishRestoreRefresh(operation: string) {
   }
 }
 
-/** The page as a History write leaves it, for the editor to show. */
 export const documentStateResultSchema = z.object({
   id: z.string(),
   parentId: z.string().nullable(),
@@ -376,13 +356,6 @@ export type DocumentStateRestoreResult = ReturnType<
   titleFlush?: OpenEditorTitleFlush;
 };
 
-/**
- * Writes a page back to a state from its History, snapshotting the current
- * state first, when the page still reads as it did at `expectedUpdatedAt`.
- * `target` reads the state to write from the page as it stands; the restore
- * asks again under its locks, where the page reads the same. A page that
- * changed in between is a `DOCUMENT_RESTORE_CONFLICT`, and nothing is written.
- */
 export async function restoreDocumentState(args: {
   ctx: ActionRunContext | undefined;
   documentId: string;
@@ -424,9 +397,6 @@ export async function restoreDocumentState(args: {
     return current;
   };
   let titleFlush: OpenEditorTitleFlush | undefined;
-  // The page as the caller prepared the restore, or as the title save the
-  // restore asked for left it. Main's path below must not read that save
-  // as a conflicting edit when the page leaves its live copy first.
   let preparedUpdatedAt = args.expectedUpdatedAt;
   if (await isLiveBodyWriterPage(documentId)) {
     let current = await readCurrent();
@@ -436,10 +406,6 @@ export async function restoreDocumentState(args: {
         currentUpdatedAt: current.updatedAt,
       });
     }
-    // History records the page as it stands before the restore, and an
-    // open editor may not have saved its title yet. Its body is already in
-    // the live copy. The save it asks for moves the page on, which is no
-    // conflict.
     titleFlush = await saveOpenEditorTitles([documentId]);
     if (titleFlush) {
       const prepared = current;
@@ -447,9 +413,6 @@ export async function restoreDocumentState(args: {
         (page) => page.documentId === documentId,
       )?.confirmedTitle;
       current = await readCurrent();
-      // Only the title save may have moved the page on. Anything else that
-      // landed while the editors saved is an edit this restore wasn't
-      // prepared from.
       if (
         current.content !== prepared.content ||
         current.bodyRevision !== prepared.bodyRevision ||
@@ -507,8 +470,6 @@ export async function restoreDocumentState(args: {
     documentId,
     ownerEmail,
   });
-  // The page can go back to its live copy after the check above, and then
-  // this flush has its editors save their titles instead.
   if (flushed.status === "live_copy" && flushed.titleFlush) {
     titleFlush = flushed.titleFlush;
   }
@@ -530,7 +491,6 @@ export async function restoreDocumentState(args: {
       ownerEmail,
       body: true,
     });
-    // Access was checked before the editor flush, which can wait seconds.
     await assertAccess("document", documentId, "editor", {
       ...currentAccess(),
       transaction: getDbExec(),

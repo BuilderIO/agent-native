@@ -958,6 +958,82 @@ describe("useChatThreads", () => {
     );
   });
 
+  it.each(["snapshot", "history list"])(
+    "report app-intent cleanup: does not recreate a thread confirmed by %s after deletion",
+    async (confirmation) => {
+      let exists = true;
+      let creates = 0;
+      vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
+        if (url === "/chat/threads" && !init)
+          return jsonResponse({
+            threads:
+              confirmation === "history list"
+                ? [
+                    {
+                      id: "deleted-thread",
+                      title: "Test",
+                      preview: "Message",
+                      messageCount: 1,
+                      createdAt: 1,
+                      updatedAt: 1,
+                      scope: null,
+                    },
+                  ]
+                : [],
+          });
+        if (url === "/chat/threads" && init?.method === "POST") {
+          creates++;
+          exists = true;
+          return jsonResponse({ id: "deleted-thread" });
+        }
+        if (url === "/chat/threads/deleted-thread" && init?.method === "PUT") {
+          return exists
+            ? jsonResponse({ ok: true })
+            : jsonResponse({ absent: true });
+        }
+        throw new Error(`Unexpected fetch: ${url}`);
+      });
+      let hook: ReturnType<typeof useChatThreads> | null = null;
+      function getHook() {
+        if (!hook) throw new Error("Chat hook did not mount");
+        return hook;
+      }
+      function Harness() {
+        hook = useChatThreads("/chat", "deleted-save", null, {
+          autoCreate: false,
+          restoreActiveThread: false,
+        });
+        return null;
+      }
+      await act(async () => {
+        root.render(<Harness />);
+        for (let i = 0; i < 8; i++) await Promise.resolve();
+      });
+      const data = {
+        threadData: "{}",
+        title: "Test",
+        preview: "Message",
+        messageCount: 1,
+      };
+      if (confirmation === "snapshot") {
+        await act(async () => {
+          expect(await getHook().saveThreadData("deleted-thread", data)).toBe(
+            true,
+          );
+        });
+      }
+      expect(getHook().isThreadPersisted("deleted-thread")).toBe(true);
+      exists = false;
+      await act(async () => {
+        expect(await getHook().saveThreadData("deleted-thread", data)).toBe(
+          false,
+        );
+      });
+      expect(creates).toBe(0);
+      expect(exists).toBe(false);
+    },
+  );
+
   it("reports when a thread save fails", async () => {
     let putStatus = 500;
     const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
@@ -3538,6 +3614,55 @@ describe("useChatThreads", () => {
 
     expect(
       hook!.threads.find((thread) => thread.id === "draft-1")?.scope,
+    ).toBeNull();
+  });
+
+  it("drops a local scope when a refreshed list row reports the thread unscoped", async () => {
+    const row = {
+      id: "moved-thread",
+      title: "Moved chat",
+      preview: "moved",
+      messageCount: 1,
+      createdAt: 1,
+      updatedAt: 2,
+    };
+    let scope: ChatThreadScope | null = { type: "project", id: "7" };
+    const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
+      if (url === "/chat/threads" && !init) {
+        return jsonResponse({ threads: [{ ...row, scope }], hasMore: false });
+      }
+      throw new Error(`Unexpected fetch: ${url}`);
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    let hook: ReturnType<typeof useChatThreads> | null = null;
+    function Harness() {
+      hook = useChatThreads("/chat");
+      return null;
+    }
+
+    await act(async () => {
+      root.render(<Harness />);
+    });
+    await act(async () => {
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+    expect(
+      hook?.threads.find((thread) => thread.id === "moved-thread")?.scope,
+    ).toEqual({ type: "project", id: "7" });
+
+    scope = null;
+    await act(async () => {
+      hook?.refreshThreads();
+    });
+    await act(async () => {
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    expect(
+      hook?.threads.find((thread) => thread.id === "moved-thread")?.scope,
     ).toBeNull();
   });
 

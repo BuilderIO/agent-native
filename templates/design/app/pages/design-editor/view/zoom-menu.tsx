@@ -16,7 +16,6 @@ import {
   TooltipTrigger,
   TooltipContent,
 } from "@/components/ui/tooltip";
-import { cn } from "@/lib/utils";
 
 import type { EditorActiveScreenAndGeometry } from "../domains/use-editor-active-screen-and-geometry";
 import type { EditorCanvasAndScreens } from "../domains/use-editor-canvas-and-screens";
@@ -31,15 +30,17 @@ function ZoomMenuRow({
   checked,
   shortcut,
   disabled,
+  disabledReason,
   onSelect,
 }: {
   label: ReactNode;
   checked?: boolean;
   shortcut?: string;
   disabled?: boolean;
+  disabledReason?: string;
   onSelect: () => void;
 }) {
-  return (
+  const item = (
     <DropdownMenuItem onClick={onSelect} disabled={disabled ?? false}>
       <span className="flex size-4 shrink-0 items-center justify-center">
         {checked ? <IconCheck className="size-3.5" /> : null}
@@ -51,6 +52,15 @@ function ZoomMenuRow({
         </DropdownMenuShortcut>
       ) : null}
     </DropdownMenuItem>
+  );
+  if (!disabled || !disabledReason) return item;
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <span className="block">{item}</span>
+      </TooltipTrigger>
+      <TooltipContent side="left">{disabledReason}</TooltipContent>
+    </Tooltip>
   );
 }
 
@@ -71,7 +81,7 @@ export function renderZoomMenu({
   editorModes: EditorModes;
   editorScreenRendering: EditorScreenRendering;
   editorSourceAndSync: EditorSourceAndSync;
-  controlId: "toolbar" | "inspector" | "topbar";
+  controlId: "toolbar" | "inspector";
 }) {
   const { t, shortcut, viewMode } = editorCore;
   const { handleZoomIn, handleZoomOut, setZoom } =
@@ -119,21 +129,11 @@ export function renderZoomMenu({
           <DropdownMenuTrigger asChild>
             <Button
               variant="ghost"
-              size="sm"
-              className={cn(
-                "h-6 cursor-pointer tabular-nums text-muted-foreground hover:text-foreground",
-                controlId === "topbar"
-                  ? "gap-1 rounded-md border border-border px-2 text-xs font-normal text-foreground"
-                  : "gap-0.5 px-1 text-[10px]",
-              )}
+              size="xs"
+              className="cursor-pointer gap-0.5 tabular-nums text-muted-foreground hover:text-foreground"
             >
               {zoomLabel}
-              <IconChevronDown
-                className={cn(
-                  "opacity-60",
-                  controlId === "topbar" ? "size-3" : "size-2.5",
-                )}
-              />
+              <IconChevronDown className="size-2.5 opacity-60" />
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>
@@ -220,6 +220,7 @@ export function renderZoomMenu({
           label={"Snap to pixel grid" /* i18n-ignore */}
           checked={snapToPixelGrid}
           disabled={viewMode !== "overview"}
+          disabledReason={t("designEditor.viewSettingOverviewOnly")}
           onSelect={() => toggleViewSetting("snapToPixelGrid")}
         />
         <ZoomMenuRow
@@ -227,12 +228,14 @@ export function renderZoomMenu({
           checked={rulers}
           shortcut={shortcut("shift+r")}
           disabled={viewMode !== "overview"}
+          disabledReason={t("designEditor.viewSettingOverviewOnly")}
           onSelect={() => toggleViewSetting("rulers")}
         />
         <ZoomMenuRow
           label={"Multiplayer cursors" /* i18n-ignore */}
           checked={multiplayerCursors}
           disabled={viewMode === "overview"}
+          disabledReason={t("designEditor.viewSettingPageOnly")}
           onSelect={() => toggleViewSetting("multiplayerCursors")}
         />
         <DropdownMenuSeparator />

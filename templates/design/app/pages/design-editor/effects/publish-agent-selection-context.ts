@@ -9,7 +9,6 @@ import {
   isHubSpotEmailHtml,
 } from "@shared/hubspot-email";
 import type { LayoutGridById } from "@shared/layout-grid";
-import type { MotionPlaybackMode } from "@shared/motion-timeline";
 import type { InteractThemeMode } from "@shared/preview-color-scheme";
 import {
   storedScreenFrameType,
@@ -17,8 +16,6 @@ import {
 } from "@shared/screen-frame-type";
 import type { RefObject } from "react";
 
-import type { CodeWorkbenchActiveFile } from "@/components/design/code-workbench/CodeWorkbench";
-import type { MotionDockLiveState } from "@/components/design/MotionDock";
 import type { ElementInfo } from "@/components/design/types";
 import type { ResponsiveEditScope } from "@/pages/design-editor/command-types";
 import { KEEPALIVE_ACTION_MAX_BYTES } from "@/pages/design-editor/data-operations";
@@ -162,11 +159,112 @@ function summarizeSelectedElement(element: ElementInfo) {
   };
 }
 
+interface PendingPersistedSelectionWrite {
+  key: string;
+  contextKey: string;
+  value: Record<string, unknown>;
+}
+
+function writePersistedSelectionSnapshot({
+  pending,
+  attempt = 0,
+  persistedSelectionStateRef,
+  persistedSelectionContextRef,
+  persistedSelectionWriteTimerRef,
+  selectionPublishFailedLabel,
+}: {
+  pending: PendingPersistedSelectionWrite;
+  attempt?: number;
+  persistedSelectionStateRef: RefObject<string | null>;
+  persistedSelectionContextRef: RefObject<string | null>;
+  persistedSelectionWriteTimerRef: RefObject<number | null>;
+  selectionPublishFailedLabel: string;
+}): Promise<void> {
+  persistedSelectionStateRef.current = pending.key;
+  persistedSelectionContextRef.current = pending.contextKey;
+  const keys = designSelectionStateKeys();
+  const requestSource = getBrowserTabId();
+  const keepalive =
+    new TextEncoder().encode(pending.key).length * keys.length <=
+    KEEPALIVE_ACTION_MAX_BYTES;
+  let failure: DesignSelectionPublishError | undefined;
+  return Promise.all(
+    keys.map((key) =>
+      setClientAppState(key, pending.value, {
+        keepalive,
+        requestSource,
+      }).then(
+        () => true,
+        (cause: unknown) => {
+          failure = new DesignSelectionPublishError(key, cause);
+          console.error(failure);
+          return false;
+        },
+      ),
+    ),
+  ).then((written) => {
+    if (
+      written.every(Boolean) ||
+      persistedSelectionStateRef.current !== pending.key
+    ) {
+      return;
+    }
+    persistedSelectionStateRef.current = null;
+    persistedSelectionContextRef.current = null;
+    if (attempt >= SELECTION_PUBLISH_RETRY_DELAYS_MS.length) {
+      reportWriteFailure(failure, { label: selectionPublishFailedLabel });
+      return;
+    }
+    if (persistedSelectionWriteTimerRef.current !== null) return;
+    const delay = SELECTION_PUBLISH_RETRY_DELAYS_MS[attempt];
+    persistedSelectionWriteTimerRef.current = window.setTimeout(() => {
+      persistedSelectionWriteTimerRef.current = null;
+      void writePersistedSelectionSnapshot({
+        pending,
+        attempt: attempt + 1,
+        persistedSelectionStateRef,
+        persistedSelectionContextRef,
+        persistedSelectionWriteTimerRef,
+        selectionPublishFailedLabel,
+      });
+    }, delay);
+  });
+}
+
+export function flushPendingAgentSelectionContext({
+  pendingPersistedSelectionWriteRef,
+  persistedSelectionStateRef,
+  persistedSelectionContextRef,
+  persistedSelectionWriteTimerRef,
+  selectionPublishFailedLabel,
+}: {
+  pendingPersistedSelectionWriteRef: RefObject<PendingPersistedSelectionWrite | null>;
+  persistedSelectionStateRef: RefObject<string | null>;
+  persistedSelectionContextRef: RefObject<string | null>;
+  persistedSelectionWriteTimerRef: RefObject<number | null>;
+  selectionPublishFailedLabel: string;
+}): Promise<void> | undefined {
+  if (persistedSelectionWriteTimerRef.current !== null) {
+    window.clearTimeout(persistedSelectionWriteTimerRef.current);
+    persistedSelectionWriteTimerRef.current = null;
+  }
+  const pending = pendingPersistedSelectionWriteRef.current;
+  pendingPersistedSelectionWriteRef.current = null;
+  if (!pending) return undefined;
+  return writePersistedSelectionSnapshot({
+    pending,
+    persistedSelectionStateRef,
+    persistedSelectionContextRef,
+    persistedSelectionWriteTimerRef,
+    selectionPublishFailedLabel,
+  });
+}
+
 export interface PublishAgentSelectionContextArgs {
   activeBreakpointWidthState: number | undefined;
-  activeCodeFile: CodeWorkbenchActiveFile | null;
   activeFile: DesignFile | undefined;
   activeLeftPanel: DesignLeftPanel | null;
+  commentsPanelShown: boolean;
   activeTool: DesignTool;
   design: DesignData | null;
   designDataJson: Record<string, unknown>;
@@ -180,13 +278,6 @@ export interface PublishAgentSelectionContextArgs {
   /** Already translated: tells the person to select again, since the agent may not see the selection. */
   selectionPublishFailedLabel: string;
   mode: EditorMode;
-  motionAutoKeyframeEnabled: boolean;
-  motionDockOpen: boolean;
-  motionDockLiveState: MotionDockLiveState;
-  motionDurationMs: number;
-  motionPlayhead: number;
-  motionPlaybackMode: MotionPlaybackMode;
-  motionTimelineId: string | null;
   pendingPersistedSelectionWriteRef: RefObject<{
     key: string;
     contextKey: string;
@@ -207,9 +298,9 @@ export interface PublishAgentSelectionContextArgs {
 
 export function runPublishAgentSelectionContext({
   activeBreakpointWidthState,
-  activeCodeFile,
   activeFile,
   activeLeftPanel,
+  commentsPanelShown,
   activeTool,
   design,
   designDataJson,
@@ -222,13 +313,6 @@ export function runPublishAgentSelectionContext({
   isSignedIn,
   selectionPublishFailedLabel,
   mode,
-  motionAutoKeyframeEnabled,
-  motionDockOpen,
-  motionDockLiveState,
-  motionDurationMs,
-  motionPlayhead,
-  motionPlaybackMode,
-  motionTimelineId,
   pendingPersistedSelectionWriteRef,
   persistedSelectionContextRef,
   persistedSelectionStateRef,
@@ -268,44 +352,10 @@ export function runPublishAgentSelectionContext({
         ? { device: interactDevice, theme: interactTheme }
         : null,
     leftPanel: activeLeftPanel,
+    rightPanel: commentsPanelShown ? "comments" : "inspector",
     // The comment thread open on the canvas or highlighted in the Threads
     // panel; null when none is, so the agent never reads a closed thread.
     reviewThreadId,
-    codeWorkspace: {
-      open: activeLeftPanel === "code",
-      backendKind: activeCodeFile?.backendKind ?? "virtual-inline",
-      activePath: activeCodeFile?.path ?? null,
-      activeFileId: activeCodeFile?.fileId ?? null,
-      dirty: activeCodeFile?.dirty ?? false,
-      versionHash: activeCodeFile?.versionHash ?? null,
-    },
-    dock: { kind: "motion" as const, open: motionDockOpen },
-    motion: {
-      previewing: motionDockLiveState.previewing,
-      playheadMs: Math.round(
-        Math.max(0, Math.min(1, motionPlayhead)) * motionDurationMs,
-      ),
-      durationMs: motionDurationMs,
-      timelineId: motionTimelineId,
-      playbackMode: motionPlaybackMode,
-      autoKeyframe: motionAutoKeyframeEnabled,
-      selectedTrackId: motionDockLiveState.selectedTrackId,
-      selectedKeyframeId:
-        motionDockLiveState.selectedKeyframeIds.length === 1
-          ? motionDockLiveState.selectedKeyframeIds[0]
-          : null,
-      selectedKeyframeIds: motionDockLiveState.selectedKeyframeIds,
-      selectedEasingSegment: motionDockLiveState.selectedEasingSegment
-        ? {
-            trackId: motionDockLiveState.selectedEasingSegment.trackId,
-            targetNodeId:
-              motionDockLiveState.selectedEasingSegment.targetNodeId,
-            property: motionDockLiveState.selectedEasingSegment.property,
-            fromT: motionDockLiveState.selectedEasingSegment.fromT,
-            toT: motionDockLiveState.selectedEasingSegment.toT,
-          }
-        : null,
-    },
     breakpoint: (activeBreakpointWidthState != null
       ? activeBreakpointWidthState < 500
         ? "mobile"
@@ -370,9 +420,6 @@ export function runPublishAgentSelectionContext({
     interact: selection.interact,
     leftPanel: selection.leftPanel,
     reviewThreadId: selection.reviewThreadId,
-    codeWorkspace: selection.codeWorkspace,
-    dock: selection.dock,
-    motion: selection.motion,
     breakpoint: selection.breakpoint,
     activeBreakpointId: selection.activeBreakpointId,
     responsiveEditScope: selection.responsiveEditScope,
@@ -382,58 +429,30 @@ export function runPublishAgentSelectionContext({
     ownerId: designSelectionOwnerIdRef.current,
   };
   const persistedKey = JSON.stringify(persistedSelection);
-  const { zoom: _zoom, ...persistedContext } = persistedSelection;
+  const { zoom: _zoom, ...persistedContextBase } = persistedSelection;
+  const persistedContext = {
+    ...persistedContextBase,
+    selectedElement: persistedContextBase.selectedElement
+      ? (() => {
+          const {
+            boundingRect: _boundingRect,
+            computedStyles: _computedStyles,
+            classes: _classes,
+            classCount: _classCount,
+            ...stableSelectedElement
+          } = persistedContextBase.selectedElement;
+          return stableSelectedElement;
+        })()
+      : null,
+  };
   const persistedContextKey = JSON.stringify(persistedContext);
-  const writePersistedSelection = (
-    pending: {
-      key: string;
-      contextKey: string;
-      value: Record<string, unknown>;
-    },
-    attempt = 0,
-  ) => {
-    persistedSelectionStateRef.current = pending.key;
-    persistedSelectionContextRef.current = pending.contextKey;
-    const keys = designSelectionStateKeys();
-    const requestSource = getBrowserTabId();
-    // Every key's write shares the browser's in-flight keepalive budget.
-    const keepalive =
-      new TextEncoder().encode(pending.key).length * keys.length <=
-      KEEPALIVE_ACTION_MAX_BYTES;
-    let failure: DesignSelectionPublishError | undefined;
-    void Promise.all(
-      keys.map((key) =>
-        setClientAppState(key, pending.value, {
-          keepalive,
-          requestSource,
-        }).then(
-          () => true,
-          (cause: unknown) => {
-            failure = new DesignSelectionPublishError(key, cause);
-            console.error(failure);
-            return false;
-          },
-        ),
-      ),
-    ).then((written) => {
-      if (
-        written.every(Boolean) ||
-        persistedSelectionStateRef.current !== pending.key
-      ) {
-        return;
-      }
-      persistedSelectionStateRef.current = null;
-      persistedSelectionContextRef.current = null;
-      if (attempt >= SELECTION_PUBLISH_RETRY_DELAYS_MS.length) {
-        reportWriteFailure(failure, { label: selectionPublishFailedLabel });
-        return;
-      }
-      if (persistedSelectionWriteTimerRef.current !== null) return;
-      const delay = SELECTION_PUBLISH_RETRY_DELAYS_MS[attempt];
-      persistedSelectionWriteTimerRef.current = window.setTimeout(() => {
-        persistedSelectionWriteTimerRef.current = null;
-        writePersistedSelection(pending, attempt + 1);
-      }, delay);
+  const writePersistedSelection = (pending: PendingPersistedSelectionWrite) => {
+    void writePersistedSelectionSnapshot({
+      pending,
+      persistedSelectionStateRef,
+      persistedSelectionContextRef,
+      persistedSelectionWriteTimerRef,
+      selectionPublishFailedLabel,
     });
   };
   if (persistedSelectionStateRef.current === persistedKey) {

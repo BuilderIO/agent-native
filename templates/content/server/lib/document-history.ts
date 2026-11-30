@@ -45,11 +45,6 @@ interface ResolvedDocumentHistoryCause {
   operation: string;
 }
 
-/**
- * The History group a write records, fixed before the write so the writer
- * can name it, as an edit receipt does, or choose its id, as an undo does.
- * Pass it in the write's cause.
- */
 export type DocumentHistoryGrouping = Omit<
   ResolvedDocumentHistoryCause,
   "operation"
