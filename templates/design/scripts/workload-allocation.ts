@@ -3,7 +3,6 @@ import { SourceMap } from "node:module";
 import { basename, join } from "node:path";
 
 import type { Page } from "@playwright/test";
-import type { Protocol } from "playwright-core/types/protocol";
 
 export async function profileRoute(page: Page, navigate: () => Promise<void>) {
   const cdp = await page.context().newCDPSession(page);
@@ -31,10 +30,7 @@ export async function profileRoute(page: Page, navigate: () => Promise<void>) {
     stacks = new Map<string, number>();
   let total = 0,
     unmapped = 0;
-  function visit(
-    node: Protocol.HeapProfiler.SamplingHeapProfileNode,
-    parents: string[],
-  ) {
+  function visit(node: typeof profile.head, parents: string[]) {
     const f = node.callFrame,
       file = basename(f.url || "");
     if (file && !maps.has(file)) {
@@ -55,10 +51,20 @@ export async function profileRoute(page: Page, navigate: () => Promise<void>) {
     let entry;
     if (f.lineNumber >= 0 && f.columnNumber >= 0)
       entry = maps.get(file)?.findEntry(f.lineNumber, f.columnNumber);
-    const source =
-      entry && "originalSource" in entry ? entry.originalSource : null;
-    const label = source
-      ? source + ":" + (entry!.originalLine + 1)
+    const mapped =
+      entry &&
+      "originalSource" in entry &&
+      typeof entry.originalSource === "string" &&
+      "originalLine" in entry &&
+      typeof entry.originalLine === "number"
+        ? {
+            originalSource: entry.originalSource,
+            originalLine: entry.originalLine,
+          }
+        : null;
+    const source = mapped?.originalSource;
+    const label = mapped
+      ? mapped.originalSource + ":" + (mapped.originalLine + 1)
       : (file || "(runtime)") + ":" + (f.functionName || "(anonymous)");
     const stack = [label, ...parents.slice(0, 4)];
     if (node.selfSize) {

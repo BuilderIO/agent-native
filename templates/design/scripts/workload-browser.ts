@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { chromium } from "@playwright/test";
+import { chromium, type Page } from "@playwright/test";
 
 export async function benchmarkBrowser(
   desktopScheduling: boolean,
@@ -71,7 +71,7 @@ export async function benchmarkBrowser(
       noDefaults: true,
     });
     const context = browser.contexts()[0];
-    let first = context.pages()[0];
+    let first: Page | undefined = context.pages()[0];
     const newPage = async () => {
       const page = first ?? (await context.newPage());
       first = undefined;
