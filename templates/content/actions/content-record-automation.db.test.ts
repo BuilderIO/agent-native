@@ -9,11 +9,10 @@ import {
   initTriggerDispatcher,
   setAutomationEventGate,
 } from "@agent-native/core/triggers";
-import { eq } from "drizzle-orm";
+import { and, eq, isNull } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 import {
-  ANONYMOUS_FORM_ANSWERS_PER_HOUR,
   contentRecordAutomationGate,
   resetContentRecordAutomationGateForTests,
 } from "../server/lib/content-record-automation-gate.js";
@@ -21,6 +20,34 @@ import {
   CONTENT_RECORD_CREATED_EVENT,
   type ContentRecordCreatedPayload,
 } from "../server/lib/content-record-events.js";
+import type { GitHubPullRequestRecord } from "../shared/github-pull-requests.js";
+
+const github = vi.hoisted(() => ({
+  found: [] as GitHubPullRequestRecord[],
+}));
+
+vi.mock("../server/lib/github-source-client.js", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("../server/lib/github-source-client.js")
+  >()),
+  searchGitHubPullRequests: async () => ({
+    pullRequests: github.found,
+    total: github.found.length,
+  }),
+  readGitHubPullRequests: async (
+    _target: unknown,
+    refs: Array<{ owner: string; repo: string; number: number }>,
+  ) =>
+    refs.map(
+      (ref) =>
+        github.found.find(
+          (pr) =>
+            pr.owner === ref.owner &&
+            pr.repo === ref.repo &&
+            pr.number === ref.number,
+        ) ?? null,
+    ),
+}));
 
 // guard:allow-unscoped — isolated PGlite fixtures set and inspect rows directly.
 
@@ -36,6 +63,8 @@ let schema: Schema;
 let createDatabase: typeof import("./create-content-database.js").default;
 let getDatabase: typeof import("./get-content-database.js").default;
 let addRow: typeof import("./add-database-item.js").default;
+let createPullRequestCollection: typeof import("./create-github-pull-request-collection.js").default;
+let spaceId: string;
 
 const requests: string[] = [];
 let turns: EngineEvent[][] = [];
@@ -116,8 +145,17 @@ beforeAll(async () => {
   createDatabase = (await import("./create-content-database.js")).default;
   getDatabase = (await import("./get-content-database.js")).default;
   addRow = (await import("./add-database-item.js")).default;
+  createPullRequestCollection = (
+    await import("./create-github-pull-request-collection.js")
+  ).default;
   const plugin = (await import("../server/plugins/db.js")).default;
   await plugin(undefined as never);
+  await runWithRequestContext({ userEmail: OWNER }, async () => {
+    const { provisionContentSpaces } = await import("./_content-spaces.js");
+    await provisionContentSpaces(getDb(), OWNER);
+    const listSpaces = (await import("./list-content-spaces.js")).default;
+    spaceId = (await listSpaces.run({})).spaces[0].id;
+  });
   setAutomationEventGate(async (input) => {
     const allowed = await contentRecordAutomationGate(input);
     if (input.eventName === CONTENT_RECORD_CREATED_EVENT) {
@@ -131,7 +169,11 @@ beforeAll(async () => {
   });
   await initTriggerDispatcher({
     appId: "content",
-    getActions: () => ({ "add-database-item": addRow }) as never,
+    getActions: () =>
+      ({
+        "add-database-item": addRow,
+        "create-github-pull-request-collection": createPullRequestCollection,
+      }) as never,
     getSystemPrompt: async () => "You keep a sleep study's records.",
     engine: scriptedEngine as never,
     model: "test-model",
@@ -178,6 +220,7 @@ function recordIn(
   return {
     databaseId: ids.databaseId,
     databaseDocumentId: ids.databaseDocumentId,
+    orgId: null,
     itemId: "item_gate",
     documentId: "page_gate",
     origin: "app",
@@ -201,32 +244,6 @@ async function inOrganization(ids: Collection, orgId: string | null) {
     .update(schema.contentDatabases)
     .set({ orgId })
     .where(eq(schema.contentDatabases.id, ids.databaseId));
-}
-
-async function anonymousAnswers(
-  ids: Collection,
-  count: number,
-  minutesAgo: number,
-) {
-  const createdAt = new Date(Date.now() - minutesAgo * 60_000).toISOString();
-  await getDb()
-    .insert(schema.contentFormSubmissions)
-    .values(
-      Array.from({ length: count }, (_, index) => ({
-        id: `${ids.databaseId}-${minutesAgo}-${index}`,
-        databaseId: ids.databaseId,
-        viewId: "intake",
-        documentId: `${ids.databaseId}-page-${minutesAgo}-${index}`,
-        itemId: `${ids.databaseId}-item-${minutesAgo}-${index}`,
-        channel: "link",
-        senderKind: "anonymous",
-        senderEmail: null,
-        idempotencyKey: `${ids.databaseId}-key-${minutesAgo}-${index}`,
-        answersDigest: "digest",
-        receiptJson: "{}",
-        createdAt,
-      })),
-    );
 }
 
 describe("an Automation triggered by content.record.created", () => {
@@ -298,16 +315,93 @@ describe("an Automation triggered by content.record.created", () => {
     });
     expect(requests).toHaveLength(2);
   });
+
+  it("doesn't run again for records a connected source brings in during its run", async () => {
+    requests.length = 0;
+    github.found = [
+      {
+        owner: "acme",
+        repo: "sleep-app",
+        number: 7,
+        title: "Log naps alongside nights",
+        url: "https://github.com/acme/sleep-app/pull/7",
+        author: "octocat",
+        state: "open",
+        draft: false,
+        review: "waiting",
+        checks: "passing",
+        createdAt: "2026-11-27T09:00:00.000Z",
+        updatedAt: "2026-11-29T09:00:00.000Z",
+        closedAt: null,
+      },
+    ];
+    const ids = await collection("Sleep study releases");
+    const ran = scripted([
+      callsTool("prs-1", "create-github-pull-request-collection", {
+        spaceId,
+        title: "Sleep app pull requests",
+        search: "repo:acme/sleep-app is:open",
+        idempotencyKey: "made-by-the-automation-prs",
+      }),
+      ENDS,
+    ]);
+    await runWithRequestContext({ userEmail: OWNER }, () =>
+      addRow.run(
+        { ...ids.envelope("automation-row-3"), title: "Ada" },
+        { caller: "http" },
+      ),
+    );
+    await ran;
+    const pullRequests = await getDb()
+      .select({ itemId: schema.contentDatabaseItems.id })
+      .from(schema.contentDatabaseItems)
+      .innerJoin(
+        schema.documents,
+        eq(schema.documents.id, schema.contentDatabaseItems.documentId),
+      )
+      .innerJoin(
+        schema.contentDatabases,
+        eq(schema.contentDatabases.id, schema.contentDatabaseItems.databaseId),
+      )
+      .where(
+        and(
+          eq(schema.documents.title, "Log naps alongside nights"),
+          isNull(schema.contentDatabases.systemRole),
+        ),
+      );
+    expect(pullRequests).toHaveLength(1);
+    const decision = await decisionFor(pullRequests[0]?.itemId ?? "");
+
+    expect(decision).toMatchObject({
+      allowed: false,
+      payload: { origin: "automation" },
+    });
+    expect(requests).toHaveLength(2);
+  });
 });
 
 describe("the gate on content.record.created automations", () => {
   it("runs an organization's automation only on that organization's collections", async () => {
     const ids = await collection("Clinic intake");
     await inOrganization(ids, "org_clinic");
+    const saved = recordIn(ids, { orgId: "org_clinic" });
 
-    expect(await gateFor("org_clinic", recordIn(ids))).toBe(true);
-    expect(await gateFor("org_lab", recordIn(ids))).toBe(false);
-    expect(await gateFor(undefined, recordIn(ids))).toBe(false);
+    expect(await gateFor("org_clinic", saved)).toBe(true);
+    expect(await gateFor("org_lab", saved)).toBe(false);
+    expect(await gateFor(undefined, saved)).toBe(false);
+  });
+
+  it("runs no automation for a record saved before its collection moved to another organization", async () => {
+    const ids = await collection("Clinic referrals");
+    await inOrganization(ids, "org_clinic");
+    const saved = recordIn(ids, { orgId: "org_clinic" });
+    await inOrganization(ids, "org_lab");
+
+    expect(await gateFor("org_clinic", saved)).toBe(false);
+    expect(await gateFor("org_lab", saved)).toBe(false);
+    await inOrganization(ids, null);
+    expect(await gateFor(undefined, saved)).toBe(false);
+    expect(await gateFor(undefined, recordIn(ids))).toBe(true);
   });
 
   it("runs only an automation with no organization on a personal collection", async () => {
@@ -349,44 +443,24 @@ describe("the gate on content.record.created automations", () => {
     ).toBe(true);
   });
 
-  it("runs for anonymous answers up to the hourly cap and stops past it, logging once", async () => {
+  it("runs for a form's answers until one arrives over the form's hourly limit, logging once an hour for each form", async () => {
     resetContentRecordAutomationGateForTests();
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     try {
-      const under = await collection("Open intake under the cap");
-      const over = await collection("Open intake over the cap");
-      await anonymousAnswers(under, ANONYMOUS_FORM_ANSWERS_PER_HOUR, 5);
-      await anonymousAnswers(under, 20, 61);
-      await anonymousAnswers(over, ANONYMOUS_FORM_ANSWERS_PER_HOUR + 1, 5);
-      const anonymous = { viewId: "intake", sender: "anonymous" as const };
-      const signedIn = { viewId: "intake", sender: "signed_in" as const };
+      const ids = await collection("Open intake");
+      const answer = (viewId: string, overHourlyLimit: boolean) =>
+        recordIn(ids, {
+          origin: "form",
+          form: { viewId, sender: "anonymous", overHourlyLimit },
+        });
 
-      expect(
-        await gateFor(
-          undefined,
-          recordIn(under, { origin: "form", form: anonymous }),
-        ),
-      ).toBe(true);
-      expect(
-        await gateFor(
-          undefined,
-          recordIn(over, { origin: "form", form: anonymous }),
-        ),
-      ).toBe(false);
-      expect(
-        await gateFor(
-          undefined,
-          recordIn(over, { origin: "form", form: anonymous }),
-        ),
-      ).toBe(false);
-      expect(
-        await gateFor(
-          undefined,
-          recordIn(over, { origin: "form", form: signedIn }),
-        ),
-      ).toBe(true);
-      expect(warn).toHaveBeenCalledOnce();
-      expect(String(warn.mock.calls[0]?.[0])).toContain(over.databaseId);
+      expect(await gateFor(undefined, answer("intake", false))).toBe(true);
+      expect(await gateFor(undefined, answer("intake", true))).toBe(false);
+      expect(await gateFor(undefined, answer("intake", true))).toBe(false);
+      expect(await gateFor(undefined, answer("screening", true))).toBe(false);
+      expect(warn).toHaveBeenCalledTimes(2);
+      expect(String(warn.mock.calls[0]?.[0])).toContain("intake");
+      expect(String(warn.mock.calls[1]?.[0])).toContain("screening");
     } finally {
       warn.mockRestore();
     }

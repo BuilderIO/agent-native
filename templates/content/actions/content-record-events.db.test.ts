@@ -3,6 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import type { ActionRunContext } from "@agent-native/core/action";
+import { getDbExec } from "@agent-native/core/db";
 import { subscribe, unsubscribe } from "@agent-native/core/event-bus";
 import { runWithRequestContext } from "@agent-native/core/server";
 import { eq } from "drizzle-orm";
@@ -17,7 +18,9 @@ import {
   vi,
 } from "vitest";
 
+import { contentRecordAutomationGate } from "../server/lib/content-record-automation-gate.js";
 import {
+  CONTENT_FORM_ANSWERS_PER_HOUR,
   CONTENT_RECORD_CREATED_EVENT,
   type ContentRecordCreatedPayload,
 } from "../server/lib/content-record-events.js";
@@ -50,6 +53,7 @@ const TEST_DB_PATH = join(
 );
 const OWNER = "dana@sleep-lab.example";
 const TEAMMATE = "sam@sleep-lab.example";
+const LAB_ORG = "org_sleep_lab";
 
 type Schema = typeof import("../server/db/schema.js");
 let getDb: typeof import("../server/db/index.js").getDb;
@@ -135,6 +139,31 @@ beforeAll(async () => {
   flood = await import("./_content-form-flood.js");
   const plugin = (await import("../server/plugins/db.js")).default;
   await plugin(undefined as never);
+  await getDbExec().execute(`CREATE TABLE IF NOT EXISTS organizations (
+    id TEXT PRIMARY KEY, name TEXT NOT NULL, created_by TEXT NOT NULL, created_at BIGINT NOT NULL,
+    identity_authority TEXT, identity_id TEXT
+  )`);
+  await getDbExec().execute(`CREATE TABLE IF NOT EXISTS org_members (
+    id TEXT PRIMARY KEY, org_id TEXT NOT NULL, email TEXT NOT NULL, role TEXT NOT NULL, joined_at BIGINT NOT NULL,
+    federation_removal_pending_at BIGINT
+  )`);
+  await getDbExec().execute({
+    sql: "INSERT INTO organizations (id, name, created_by, created_at) VALUES ($1, $2, $3, $4)",
+    args: [LAB_ORG, "Sleep lab", OWNER, Date.now()],
+  });
+  await getDbExec().execute({
+    sql: "INSERT INTO org_members (id, org_id, email, role, joined_at) VALUES ($1, $2, $3, $4, $5), ($6, $2, $7, $8, $5)",
+    args: [
+      "sleep-lab-owner",
+      LAB_ORG,
+      OWNER,
+      "owner",
+      Date.now(),
+      "sleep-lab-teammate",
+      TEAMMATE,
+      "member",
+    ],
+  });
 }, 60_000);
 
 afterAll(() => {
@@ -208,7 +237,11 @@ async function addProperty(
   return property.definition.id;
 }
 
-async function withForm(ids: Collection, bedtimeId: string) {
+async function withForm(
+  ids: Collection,
+  bedtimeId: string,
+  audience: "anonymous" | "signed_in" | "organization" = "anonymous",
+) {
   const db = getDb();
   const database = firstRow(
     await db
@@ -257,11 +290,60 @@ async function withForm(ids: Collection, bedtimeId: string) {
       databaseId: ids.databaseId,
       viewId: "intake",
       canvasDocumentId,
-      audience: "anonymous",
+      audience,
     }),
   );
   if (!settings.link) throw new Error("The form has no link.");
   return { viewId: "intake", link: settings.link.token };
+}
+
+async function earlierAnswers(
+  ids: Collection,
+  viewId: string,
+  count: number,
+  minutesAgo: number,
+) {
+  const createdAt = new Date(Date.now() - minutesAgo * 60_000).toISOString();
+  await getDb()
+    .insert(schema.contentFormSubmissions)
+    .values(
+      Array.from({ length: count }, (_, index) => {
+        const id = `${ids.databaseId}-${minutesAgo}-${index}`;
+        return {
+          id,
+          databaseId: ids.databaseId,
+          viewId,
+          documentId: `${id}-page`,
+          itemId: `${id}-item`,
+          channel: "link",
+          senderKind: "anonymous",
+          senderEmail: null,
+          idempotencyKey: `${id}-key`,
+          answersDigest: "digest",
+          receiptJson: "{}",
+          createdAt,
+        };
+      }),
+    );
+}
+
+async function answerThroughLink(
+  sender: string | null,
+  link: string,
+  idempotencyKey: string,
+) {
+  const sent = await as(sender, () =>
+    submitForm.run(
+      { link, idempotencyKey, answers: [{ question: "name", value: "Ada" }] },
+      app,
+    ),
+  );
+  if (sent.outcome !== "submitted") throw new Error("The answer wasn't sent.");
+  const event = heard.find(
+    (candidate) => candidate.payload.itemId === sent.receipt.record.itemId,
+  );
+  if (!event) throw new Error("No event was sent for the answer.");
+  return event.payload;
 }
 
 function heardFor(ids: Collection) {
@@ -292,6 +374,7 @@ describe("content.record.created", () => {
         payload: {
           databaseId: ids.databaseId,
           databaseDocumentId: ids.databaseDocumentId,
+          orgId: null,
           itemId: result.receipt.row.itemId,
           documentId: result.receipt.row.documentId,
           origin: "app",
@@ -490,10 +573,15 @@ describe("content.record.created", () => {
         payload: {
           databaseId: ids.databaseId,
           databaseDocumentId: ids.databaseDocumentId,
+          orgId: null,
           itemId: sent.receipt.record.itemId,
           documentId: sent.receipt.record.documentId,
           origin: "form",
-          form: { viewId: form.viewId, sender: "anonymous" },
+          form: {
+            viewId: form.viewId,
+            sender: "anonymous",
+            overHourlyLimit: false,
+          },
         },
       },
     ]);
@@ -529,7 +617,11 @@ describe("content.record.created", () => {
       expect.objectContaining({
         itemId: resent.receipt.record.itemId,
         origin: "form",
-        form: { viewId: form.viewId, sender: "anonymous" },
+        form: {
+          viewId: form.viewId,
+          sender: "anonymous",
+          overHourlyLimit: false,
+        },
       }),
     ]);
   });
@@ -556,7 +648,11 @@ describe("content.record.created", () => {
       expect.objectContaining({
         documentId: sent.createdDocumentId,
         origin: "form",
-        form: { viewId: form.viewId, sender: "signed_in" },
+        form: {
+          viewId: form.viewId,
+          sender: "signed_in",
+          overHourlyLimit: false,
+        },
       }),
     ]);
   });
@@ -583,9 +679,97 @@ describe("content.record.created", () => {
       expect.objectContaining({
         documentId: sent.createdDocumentId,
         origin: "slack",
-        form: { viewId: form.viewId, sender: "signed_in" },
+        form: {
+          viewId: form.viewId,
+          sender: "signed_in",
+          overHourlyLimit: false,
+        },
       }),
     ]);
+  });
+
+  it("says an answer is over its form's hourly limit only past the limit in the hour up to it, and the gate holds to that however late the run is", async () => {
+    const ids = await collection();
+    const bedtimeId = await addProperty(ids, "When do you go to bed?", "date");
+    const form = await withForm(ids, bedtimeId);
+    await earlierAnswers(
+      ids,
+      form.viewId,
+      CONTENT_FORM_ANSWERS_PER_HOUR - 1,
+      10,
+    );
+    await earlierAnswers(ids, form.viewId, 30, 61);
+    heard.length = 0;
+
+    const last = await answerThroughLink(null, form.link, "hourly-limit-0100");
+    const over = await answerThroughLink(null, form.link, "hourly-limit-0101");
+
+    expect(last.form).toMatchObject({ overHourlyLimit: false });
+    expect(over.form).toMatchObject({ overHourlyLimit: true });
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.setSystemTime(Date.now() + 3 * 60 * 60_000);
+    try {
+      const gate = (payload: ContentRecordCreatedPayload) =>
+        contentRecordAutomationGate({
+          automationId: "automation_enrich",
+          orgId: undefined,
+          eventOwner: OWNER,
+          eventName: CONTENT_RECORD_CREATED_EVENT,
+          payload,
+        });
+      expect(await gate(last)).toBe(true);
+      expect(await gate(over)).toBe(false);
+    } finally {
+      vi.useRealTimers();
+      warn.mockRestore();
+    }
+  });
+
+  it("holds a signed-in form's answers to the hourly limit too", async () => {
+    const ids = await collection();
+    const bedtimeId = await addProperty(ids, "When do you go to bed?", "date");
+    const form = await withForm(ids, bedtimeId, "signed_in");
+    await earlierAnswers(ids, form.viewId, CONTENT_FORM_ANSWERS_PER_HOUR, 10);
+    heard.length = 0;
+
+    const over = await answerThroughLink(
+      TEAMMATE,
+      form.link,
+      "signed-in-answer-0101",
+    );
+
+    expect(over.form).toEqual({
+      viewId: form.viewId,
+      sender: "signed_in",
+      overHourlyLimit: true,
+    });
+  });
+
+  it("never holds an organization-only form's answers to the hourly limit, and names the collection's organization", async () => {
+    const ids = await collection();
+    const bedtimeId = await addProperty(ids, "When do you go to bed?", "date");
+    await getDb()
+      .update(schema.contentDatabases)
+      .set({ orgId: LAB_ORG })
+      .where(eq(schema.contentDatabases.id, ids.databaseId));
+    await getDb()
+      .update(schema.documents)
+      .set({ orgId: LAB_ORG })
+      .where(eq(schema.documents.id, ids.databaseDocumentId));
+    const form = await withForm(ids, bedtimeId, "organization");
+    await earlierAnswers(ids, form.viewId, CONTENT_FORM_ANSWERS_PER_HOUR, 10);
+    heard.length = 0;
+
+    const answer = await answerThroughLink(
+      TEAMMATE,
+      form.link,
+      "organization-0101",
+    );
+
+    expect(answer).toMatchObject({
+      orgId: LAB_ORG,
+      form: { sender: "signed_in", overHourlyLimit: false },
+    });
   });
 
   it("isn't sent for a page joining its space's Files", async () => {

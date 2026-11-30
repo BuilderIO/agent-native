@@ -1,4 +1,8 @@
-import type { ActionRunContext } from "@agent-native/core/action";
+import {
+  currentActionAutomation,
+  currentActionOriginCaller,
+  type ActionRunContext,
+} from "@agent-native/core/action";
 import { emitAsync, registerEvent } from "@agent-native/core/event-bus";
 import {
   getIntegrationRequestContext,
@@ -25,9 +29,12 @@ export const CONTENT_RECORD_ORIGINS = [
 ] as const;
 export type ContentRecordOrigin = (typeof CONTENT_RECORD_ORIGINS)[number];
 
+export const CONTENT_FORM_ANSWERS_PER_HOUR = 100;
+
 export const contentRecordCreatedSchema = z.object({
   databaseId: z.string(),
   databaseDocumentId: z.string(),
+  orgId: z.string().nullable(),
   itemId: z.string(),
   documentId: z.string(),
   origin: z.enum(CONTENT_RECORD_ORIGINS),
@@ -35,6 +42,7 @@ export const contentRecordCreatedSchema = z.object({
     .object({
       viewId: z.string(),
       sender: z.enum(CONTENT_FORM_SENDER_KINDS),
+      overHourlyLimit: z.boolean(),
     })
     .nullable(),
 });
@@ -44,16 +52,16 @@ export type ContentRecordCreatedPayload = z.infer<
 
 registerEvent({
   name: CONTENT_RECORD_CREATED_EVENT,
-  description:
-    'A new record was added to a Content collection, once per record, after it was saved. origin says how: "app" (a person in Content), "agent", "slack", "form" (answered through one of the collection\'s forms), "import", "duplicate", "sync" (a connected source) or "automation" (made during an automation run, so no automation runs for it). form names the Form view it came through and whether its sender signed in, or is null. It never carries answers or an anonymous sender\'s identity: read the record with its databaseId and documentId.',
+  description: `A new record was added to a Content collection, once per record, after it was saved. origin says how: "app" (a person in Content), "agent", "slack", "form" (answered through one of the collection's forms), "import", "duplicate", "sync" (a connected source) or "automation" (made during an automation run, so no automation runs for it). orgId is the organization the collection belonged to when the record was saved, or null. form is null unless the record came through a form; then it names the Form view, whether its sender signed in, and overHourlyLimit: whether that form had taken more than ${CONTENT_FORM_ANSWERS_PER_HOUR} answers in the hour up to this one, so no automation runs for it. Forms for the organization only are never over the limit. It never carries answers or an anonymous sender's identity: read the record with its databaseId and documentId.`,
   payloadSchema: contentRecordCreatedSchema,
   example: {
     databaseId: "collection_123",
     databaseDocumentId: "page_456",
+    orgId: "org_678",
     itemId: "item_789",
     documentId: "page_012",
     origin: "form",
-    form: { viewId: "view_345", sender: "anonymous" },
+    form: { viewId: "view_345", sender: "anonymous", overHourlyLimit: false },
   },
 });
 
@@ -64,18 +72,12 @@ const AGENT_CALLERS: ReadonlySet<string> = new Set([
   "a2a",
 ]);
 
-export type ContentRecordOriginContext = Pick<
-  ActionRunContext,
-  "caller" | "automation"
->;
+export type ContentRecordOriginContext = Pick<ActionRunContext, "caller">;
 
 export function contentRecordOrigin(
   ctx: ContentRecordOriginContext | undefined,
   door: "direct" | "form" | "duplicate" | "import",
 ): ContentRecordOrigin {
-  if (ctx?.caller === "automation" || ctx?.automation !== undefined) {
-    return "automation";
-  }
   if (door === "duplicate" || door === "import") return door;
   if (getIntegrationRequestContext()?.incoming.platform === "slack") {
     return "slack";
@@ -92,6 +94,7 @@ export interface CreatedContentRecord {
     id: string;
     documentId: string;
     ownerEmail: string;
+    orgId: string | null;
     systemRole: string | null;
   };
   itemId: string;
@@ -101,6 +104,7 @@ export interface CreatedContentRecord {
 export interface CreatedContentRecordForm {
   viewId: string;
   sender: ContentFormSenderKind;
+  overHourlyLimit: boolean;
 }
 
 export function contentRecordCreatedEventId(itemId: string): string {
@@ -112,14 +116,18 @@ export async function announceContentRecordsCreated(
   origin: ContentRecordOrigin,
   form: CreatedContentRecordForm | null = null,
 ): Promise<void> {
+  const automationRun =
+    currentActionAutomation() !== undefined ||
+    currentActionOriginCaller() === "automation";
   for (const record of records) {
     if (record.database.systemRole !== null) continue;
     const payload: ContentRecordCreatedPayload = {
       databaseId: record.database.id,
       databaseDocumentId: record.database.documentId,
+      orgId: record.database.orgId,
       itemId: record.itemId,
       documentId: record.documentId,
-      origin,
+      origin: automationRun ? "automation" : origin,
       form,
     };
     try {

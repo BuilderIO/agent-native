@@ -1,14 +1,13 @@
 import type { AutomationEventGate } from "@agent-native/core/triggers";
-import { and, eq, gte } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 
 import { getDb, schema } from "../db/index.js";
 import {
+  CONTENT_FORM_ANSWERS_PER_HOUR,
   CONTENT_RECORD_CREATED_EVENT,
   contentRecordCreatedSchema,
 } from "./content-record-events.js";
 import { firstRow } from "./first-row.js";
-
-export const ANONYMOUS_FORM_ANSWERS_PER_HOUR = 100;
 
 const HOUR_MS = 60 * 60_000;
 
@@ -27,34 +26,16 @@ async function collectionOrgId(
   );
 }
 
-async function anonymousFormAnswersOverHourlyCap(
-  databaseId: string,
-): Promise<boolean> {
-  const since = new Date(Date.now() - HOUR_MS).toISOString();
-  // guard:allow-unscoped — the automation dispatcher has no request user; this counts one collection's recent anonymous answers, returning no row data.
-  const recent = await getDb()
-    .select({ id: schema.contentFormSubmissions.id })
-    .from(schema.contentFormSubmissions)
-    .where(
-      and(
-        eq(schema.contentFormSubmissions.databaseId, databaseId),
-        eq(schema.contentFormSubmissions.senderKind, "anonymous"),
-        gte(schema.contentFormSubmissions.createdAt, since),
-      ),
-    )
-    .limit(ANONYMOUS_FORM_ANSWERS_PER_HOUR + 1);
-  return recent.length > ANONYMOUS_FORM_ANSWERS_PER_HOUR;
-}
-
-function logCapRefusalOncePerHour(databaseId: string): void {
+function logLimitRefusalOncePerHour(databaseId: string, viewId: string): void {
+  const form = `${databaseId}:${viewId}`;
   const hour = Math.floor(Date.now() / HOUR_MS);
-  if (refusalLoggedHour.get(databaseId) === hour) return;
-  for (const [loggedId, loggedHour] of refusalLoggedHour) {
-    if (loggedHour !== hour) refusalLoggedHour.delete(loggedId);
+  if (refusalLoggedHour.get(form) === hour) return;
+  for (const [loggedForm, loggedHour] of refusalLoggedHour) {
+    if (loggedHour !== hour) refusalLoggedHour.delete(loggedForm);
   }
-  refusalLoggedHour.set(databaseId, hour);
+  refusalLoggedHour.set(form, hour);
   console.warn(
-    `[content-record-events] Collection ${databaseId} took more than ${ANONYMOUS_FORM_ANSWERS_PER_HOUR} anonymous form answers in the past hour, so ${CONTENT_RECORD_CREATED_EVENT} automations aren't run for its anonymous answers until fewer arrive.`,
+    `[content-record-events] Form view ${viewId} in collection ${databaseId} took more than ${CONTENT_FORM_ANSWERS_PER_HOUR} answers in an hour, so ${CONTENT_RECORD_CREATED_EVENT} automations aren't run for its answers until fewer arrive.`,
   );
 }
 
@@ -76,12 +57,15 @@ export const contentRecordAutomationGate: AutomationEventGate = async ({
   const record = parsed.data;
   if (record.origin === "automation") return false;
   const collection = await collectionOrgId(record.databaseId);
-  if (!collection || (collection.orgId ?? undefined) !== orgId) return false;
   if (
-    record.form?.sender === "anonymous" &&
-    (await anonymousFormAnswersOverHourlyCap(record.databaseId))
+    !collection ||
+    record.orgId !== collection.orgId ||
+    (orgId ?? null) !== collection.orgId
   ) {
-    logCapRefusalOncePerHour(record.databaseId);
+    return false;
+  }
+  if (record.form?.overHourlyLimit) {
+    logLimitRefusalOncePerHour(record.databaseId, record.form.viewId);
     return false;
   }
   return true;

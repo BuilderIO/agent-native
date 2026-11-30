@@ -62,6 +62,7 @@ import {
   assertNoContentFormSubmission,
   assertSameContentFormSubmission,
   contentFormAnswersDigest,
+  contentFormOverHourlyLimit,
   ContentFormSubmissionExists,
   deleteContentFormDraftRow,
   findContentFormSubmission,
@@ -1200,7 +1201,10 @@ export default defineAction({
     }
     const { record } = prepared;
     let created: CollectionFormRecordCreated & {
-      inserted: ContentFormSubmissionRow;
+      inserted: {
+        submission: ContentFormSubmissionRow;
+        overHourlyLimit: boolean;
+      };
     };
     try {
       created = await writeCollectionFormRecord({
@@ -1255,7 +1259,13 @@ export default defineAction({
             },
           });
           if (actor) await deleteContentFormDraftRow(tx, form, actor);
-          return submission;
+          const overHourlyLimit = await contentFormOverHourlyLimit(
+            tx,
+            form,
+            settings?.audience ?? null,
+            inserted.now,
+          );
+          return { submission, overHourlyLimit };
         },
       });
     } catch (error) {
@@ -1267,7 +1277,11 @@ export default defineAction({
     await announceContentRecordsCreated(
       [{ database, itemId: created.itemId, documentId: created.documentId }],
       contentRecordOrigin(ctx, "form"),
-      { viewId: formView.id, sender: sender.kind },
+      {
+        viewId: formView.id,
+        sender: sender.kind,
+        overHourlyLimit: created.inserted.overHourlyLimit,
+      },
     );
 
     await writeAppState("refresh-signal", { ts: Date.now() });

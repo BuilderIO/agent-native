@@ -75,6 +75,7 @@ import {
   assertNoContentFormSubmission,
   assertSameContentFormSubmission,
   contentFormAnswersDigest,
+  contentFormOverHourlyLimit,
   contentFormReceipt,
   ContentFormSubmissionExists,
   countRecentContentFormSubmissions,
@@ -1056,7 +1057,10 @@ async function submitNewContentFormAnswers(
   const { record } = prepared;
   const { database } = linked;
   let created: CollectionFormRecordCreated & {
-    inserted: ContentFormSubmissionRow;
+    inserted: {
+      submission: ContentFormSubmissionRow;
+      overHourlyLimit: boolean;
+    };
   };
   const asCollectionOwner = {
     userEmail: database.ownerEmail,
@@ -1103,7 +1107,13 @@ async function submitNewContentFormAnswers(
           if (sender.kind === "signed_in") {
             await deleteContentFormDraftRow(tx, linked.identity, sender.email);
           }
-          return submission;
+          const overHourlyLimit = await contentFormOverHourlyLimit(
+            tx,
+            linked.identity,
+            linked.audience,
+            inserted.now,
+          );
+          return { submission, overHourlyLimit };
         },
       }),
     );
@@ -1115,12 +1125,16 @@ async function submitNewContentFormAnswers(
   await announceContentRecordsCreated(
     [{ database, itemId: created.itemId, documentId: created.documentId }],
     contentRecordOrigin(ctx, "form"),
-    { viewId: linked.identity.viewId, sender: sender.kind },
+    {
+      viewId: linked.identity.viewId,
+      sender: sender.kind,
+      overHourlyLimit: created.inserted.overHourlyLimit,
+    },
   );
   await runWithRequestContext(asCollectionOwner, () =>
     writeAppState("refresh-signal", { ts: Date.now() }),
   );
-  const receipt = contentFormReceipt(created.inserted);
+  const receipt = contentFormReceipt(created.inserted.submission);
   return {
     outcome: "submitted",
     replayed: false,

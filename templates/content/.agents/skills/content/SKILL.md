@@ -236,9 +236,12 @@ Content sends `content.record.created` on the framework's event bus once for
 each new record in an ordinary collection, after it's saved, however it was
 made: `origin` is `app`, `agent`, `slack`, `form`, `import`, `duplicate`,
 `sync` or `automation` (made during an automation run, so no event automation
-runs for it), and `form` names the Form view and whether its sender signed
-in. It never carries answers or who sent an anonymous form; read the record by
-its `documentId` for anything else.
+runs for it). `orgId` is the collection's organization when the record was
+saved. `form` names the Form view, whether its sender signed in, and
+`overHourlyLimit`: true when the form had taken more than 100 answers in the
+hour up to this one (never for an organization-only form). It never carries
+answers or who sent an anonymous form; read the record by its `documentId` for
+anything else.
 
 ### Slack Follow-ups And Corrections
 
