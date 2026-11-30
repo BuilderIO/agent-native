@@ -227,7 +227,7 @@ async function leaveResponsivePreview(page: Page) {
   );
   if ((await previewControls.count()) > 0) {
     await page
-      .locator('[data-design-bottom-toolbar] button[aria-label="Edit"]')
+      .locator('[data-design-bottom-toolbar] button[aria-label="Design"]')
       .click();
     await expect(previewControls).toHaveCount(0);
   }

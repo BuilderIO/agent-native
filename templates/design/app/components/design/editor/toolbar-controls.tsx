@@ -1,6 +1,7 @@
 import { IconChevronDown } from "@tabler/icons-react";
 import { Fragment, type ReactNode } from "react";
 
+import { ShortcutTooltipContent } from "@/components/design/editor/shortcut-tooltip";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -9,11 +10,7 @@ import {
   DropdownMenuShortcut,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { Tooltip, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
 export type DesignToolbarOption = {
@@ -69,6 +66,7 @@ export function DesignToolbarTool({
   options,
   onPrimary,
   primaryShortcut,
+  description,
 }: {
   groupId: string;
   active: boolean;
@@ -79,7 +77,8 @@ export function DesignToolbarTool({
   options: DesignToolbarOption[];
   onPrimary: () => void;
   /** Shown in the tooltip beside the label. */
-  primaryShortcut?: string;
+  primaryShortcut?: string | undefined;
+  description?: string | undefined;
 }) {
   const hasOptionsMenu = options.length > 1;
   return (
@@ -106,12 +105,12 @@ export function DesignToolbarTool({
             {icon}
           </button>
         </TooltipTrigger>
-        <TooltipContent side="top" className="flex items-center gap-2">
-          <span>{label}</span>
-          {primaryShortcut ? (
-            <span className="text-muted-foreground">{primaryShortcut}</span>
-          ) : null}
-        </TooltipContent>
+        <ShortcutTooltipContent
+          side="top"
+          label={label}
+          shortcut={primaryShortcut}
+          description={description}
+        />
       </Tooltip>
 
       {hasOptionsMenu ? (
@@ -173,12 +172,14 @@ export function DesignModeTab({
   active,
   disabled,
   label,
+  description,
   icon,
   onClick,
 }: {
   active: boolean;
   disabled?: boolean;
   label: string;
+  description?: string | undefined;
   icon: ReactNode;
   onClick: () => void;
 }) {
@@ -202,7 +203,11 @@ export function DesignModeTab({
           {icon}
         </button>
       </TooltipTrigger>
-      <TooltipContent side="top">{label}</TooltipContent>
+      <ShortcutTooltipContent
+        side="top"
+        label={label}
+        description={description}
+      />
     </Tooltip>
   );
 }

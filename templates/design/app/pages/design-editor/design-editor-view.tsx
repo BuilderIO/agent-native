@@ -21,6 +21,7 @@ import { BreakpointDeviceControl } from "@/components/design/BreakpointBar";
 import { DesignEditorSkeleton } from "@/components/design/DesignEditorSkeleton";
 import { DesignBottomToolbar } from "@/components/design/editor/DesignBottomToolbar";
 import { InteractZoomControl } from "@/components/design/editor/InteractZoomControl";
+import { ShortcutTooltipContent } from "@/components/design/editor/shortcut-tooltip";
 import { UrlScreenControls } from "@/components/design/editor/UrlScreenControls";
 import { FusionAppMenu } from "@/components/design/FusionAppMenu";
 import { KeyboardShortcutsDialog } from "@/components/design/KeyboardShortcutsDialog";
@@ -101,6 +102,7 @@ import { renderEditorCanvasArea } from "./view/editor-canvas-area";
 import { renderEditorDialogs } from "./view/editor-dialogs";
 import { DesignFirstOutputNextStep } from "./view/first-output-next-step";
 import { renderLeftSidebar } from "./view/left-sidebar";
+import { renderMinimalPageSwitcher } from "./view/minimal-page-switcher";
 import {
   MobileCommentsSheet,
   renderMobileInspectorSheet,
@@ -819,6 +821,9 @@ export function renderDesignEditorView({
     widgetEmbed,
   });
 
+  const minimalUiToggleLabel = minimalUi
+    ? t("designEditor.columnHead.showFilePanel")
+    : t("designEditor.columnHead.hideFilePanel");
   const minimalUiToggle = minimalUiLocked ? null : (
     <Tooltip>
       <TooltipTrigger asChild>
@@ -827,11 +832,7 @@ export function renderDesignEditorView({
           variant="ghost"
           size="icon-sm"
           className="shrink-0 rounded-md"
-          aria-label={
-            minimalUi
-              ? "Exit minimal UI" /* i18n-ignore minimal UI chrome */
-              : "Minimize UI" /* i18n-ignore minimal UI chrome */
-          }
+          aria-label={minimalUiToggleLabel}
           aria-pressed={minimalUi}
           data-design-minimal-toggle="ui"
           onClick={handleToggleMinimalUi}
@@ -839,13 +840,10 @@ export function renderDesignEditorView({
           <IconLayoutSidebar className="size-4" />
         </Button>
       </TooltipTrigger>
-      <TooltipContent>
-        {
-          minimalUi
-            ? "Exit minimal UI" /* i18n-ignore minimal UI chrome */
-            : "Minimize UI" /* i18n-ignore minimal UI chrome */
-        }
-      </TooltipContent>
+      <ShortcutTooltipContent
+        label={minimalUiToggleLabel}
+        shortcut={"$mod+shift+\\"}
+      />
     </Tooltip>
   );
 
@@ -854,6 +852,8 @@ export function renderDesignEditorView({
       editorCore,
       editorActiveScreenAndGeometry,
       editorCanvasAndScreens,
+      editorFilesAndSaving,
+      editorGenerationAndAccess,
       editorLayoutAndStructure,
       editorModes,
       editorScreenRendering,
@@ -1571,6 +1571,13 @@ export function renderDesignEditorView({
           editorContentAndComponents,
           projectTitleControl,
           minimalUiToggle,
+          minimalPageSwitcher: minimalUi
+            ? renderMinimalPageSwitcher({
+                editorCore,
+                editorModes,
+                editorLayerModels,
+              })
+            : null,
           rightSidebarActions,
           interactFloatingBar,
           rightSidebarVisible,

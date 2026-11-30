@@ -1066,6 +1066,10 @@ export default {
       resizeLeftPanel: "Redimensionner le panneau gauche",
       resizeInspector: "Redimensionner l’inspecteur",
       whatsNew: "Nouveautés",
+      search: "Rechercher",
+      hideFilePanel: "Masquer le panneau des fichiers",
+      showFilePanel: "Afficher le panneau des fichiers",
+      switchPage: "Changer de page",
     },
     breakpointBar: {
       base: "Base",
@@ -1401,7 +1405,31 @@ export default {
       pen: "Pen",
       hand: "Hand",
       scale: "Scale",
+      askAgent: "Demander à l’agent",
       options: "Options de {{tool}}",
+    },
+    toolHelp: {
+      move: "Sélectionner, déplacer et redimensionner des éléments",
+      hand: "Faites glisser pour vous déplacer sur le canevas",
+      scale: "Redimensionner les éléments avec tout ce qu’ils contiennent",
+      frame:
+        "Un cadre qui contient d’autres éléments, comme une section ou une carte",
+      screen:
+        "Une page entière de votre application, dimensionnée pour un appareil",
+      rect: "Faites glisser pour dessiner un rectangle",
+      ellipse: "Faites glisser pour dessiner un cercle ou un ovale",
+      line: "Faites glisser pour dessiner une ligne droite",
+      arrow: "Faites glisser pour dessiner une ligne avec une pointe de flèche",
+      polygon: "Faites glisser pour dessiner une forme à côtés droits",
+      star: "Faites glisser pour dessiner une étoile",
+      text: "Cliquez à l’endroit où le texte doit apparaître",
+      pen: "Dessinez votre propre forme point par point",
+      askAgent:
+        "Posez une question à l’agent ou donnez-lui du contexte depuis le canevas",
+      comment:
+        "Laissez une note sur un élément pour un collègue ou pour l’agent",
+      interact: "Utiliser l’application en cours d’exécution",
+      design: "Modifier sur le canevas",
     },
     keyboardShortcuts: {
       title: "Raccourcis clavier",
@@ -1556,6 +1584,7 @@ export default {
     currentScreen: "Page actuelle",
     viewSettingOverviewOnly: "Disponible dans la vue d’ensemble des pages",
     viewSettingPageOnly: "Disponible lorsqu’une page est ouverte",
+    layoutGrids: "Grilles de mise en page",
     screenOverview: "Vue d’ensemble des pages",
     devicePreview: "Aperçu de l’appareil",
     devices: {

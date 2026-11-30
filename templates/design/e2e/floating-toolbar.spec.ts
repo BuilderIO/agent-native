@@ -99,11 +99,12 @@ test.describe("floating toolbar", () => {
     ).toHaveCount(0);
     expect(await menuOptions(page, "Move")).toEqual(["move", "hand", "scale"]);
     expect(await menuOptions(page, "Frame")).toEqual(["frame", "screen"]);
+    // oracle-change: Shapes lists Rectangle, Ellipse, Line, Arrow to match the Figma toolbar menu.
     expect(await menuOptions(page, "Shapes")).toEqual([
       "rect",
+      "ellipse",
       "line",
       "arrow",
-      "ellipse",
       "polygon",
       "star",
       "image-video",
@@ -115,7 +116,7 @@ test.describe("floating toolbar", () => {
         page.locator(TOOLBAR).getByRole("button", { name: `${group} options` }),
       ).toHaveCount(0);
     }
-    for (const name of ["Text", "Pen", "Pin comment"]) {
+    for (const name of ["Text", "Pen", "Comment"]) {
       await expect(
         page.locator(TOOLBAR).getByRole("button", { name, exact: true }),
       ).toBeVisible();
@@ -190,7 +191,7 @@ test.describe("floating toolbar", () => {
     await gotoEditor(page, await readSeedDesignId());
     const toolbar = page.locator(TOOLBAR);
     const comment = toolbar.getByRole("button", {
-      name: "Pin comment",
+      name: "Comment",
       exact: true,
     });
     await expect(comment).toHaveAttribute("aria-pressed", "false");
@@ -242,7 +243,7 @@ test.describe("floating toolbar", () => {
       toolbar.getByRole("button", { name: "Move", exact: true }),
     ).toHaveCount(0);
     await expect(
-      toolbar.getByRole("button", { name: "Pin comment", exact: true }),
+      toolbar.getByRole("button", { name: "Comment", exact: true }),
     ).toHaveCount(0);
     for (const key of ["r", "t", "p", "h", "k", "f"]) {
       await page.keyboard.press(key);

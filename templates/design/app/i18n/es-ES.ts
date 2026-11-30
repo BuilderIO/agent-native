@@ -1064,6 +1064,10 @@ export default {
       resizeLeftPanel: "Cambiar tamaño del panel izquierdo",
       resizeInspector: "Cambiar tamaño del inspector",
       whatsNew: "Novedades",
+      search: "Buscar",
+      hideFilePanel: "Ocultar panel de archivos",
+      showFilePanel: "Mostrar panel de archivos",
+      switchPage: "Cambiar de página",
     },
     breakpointBar: {
       base: "Base",
@@ -1397,7 +1401,31 @@ export default {
       pen: "Pen",
       hand: "Hand",
       scale: "Scale",
+      askAgent: "Preguntar al agente",
       options: "Opciones de {{tool}}",
+    },
+    toolHelp: {
+      move: "Seleccionar, mover y cambiar el tamaño de los elementos",
+      hand: "Arrastra para desplazarte por el lienzo",
+      scale:
+        "Cambiar el tamaño de los elementos junto con todo lo que contienen",
+      frame:
+        "Un cuadro que contiene otros elementos, como una sección o una tarjeta",
+      screen: "Una página completa de tu app, con el tamaño de un dispositivo",
+      rect: "Arrastra para dibujar un rectángulo",
+      ellipse: "Arrastra para dibujar un círculo o un óvalo",
+      line: "Arrastra para dibujar una línea recta",
+      arrow: "Arrastra para dibujar una línea con punta de flecha",
+      polygon: "Arrastra para dibujar una forma con lados rectos",
+      star: "Arrastra para dibujar una estrella",
+      text: "Haz clic donde deben aparecer las palabras",
+      pen: "Dibuja tu propia forma punto por punto",
+      askAgent:
+        "Pregúntale al agente lo que quieras o dale contexto del lienzo",
+      comment:
+        "Deja una nota en cualquier elemento para un compañero o para el agente",
+      interact: "Usa la app en ejecución",
+      design: "Edita en el lienzo",
     },
     keyboardShortcuts: {
       title: "Atajos de teclado",
@@ -1552,6 +1580,7 @@ export default {
     currentScreen: "Página actual",
     viewSettingOverviewOnly: "Disponible en la vista general de páginas",
     viewSettingPageOnly: "Disponible cuando hay una página abierta",
+    layoutGrids: "Cuadrículas de diseño",
     screenOverview: "Vista general de páginas",
     devicePreview: "Vista previa del dispositivo",
     devices: {

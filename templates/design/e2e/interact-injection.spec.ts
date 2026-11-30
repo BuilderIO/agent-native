@@ -97,7 +97,7 @@ test("an Interact markup preview carries the theme, links and tweaks bridges and
     ]);
 
   await page
-    .locator('[data-design-bottom-toolbar] button[aria-label="Edit"]')
+    .locator('[data-design-bottom-toolbar] button[aria-label="Design"]')
     .click();
   await page.waitForURL(
     (url) =>

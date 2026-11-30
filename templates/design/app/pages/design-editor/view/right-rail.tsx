@@ -26,6 +26,7 @@ export function renderRightRail({
   editorContentAndComponents,
   projectTitleControl,
   minimalUiToggle,
+  minimalPageSwitcher,
   rightSidebarActions,
   interactFloatingBar,
   rightSidebarVisible,
@@ -40,6 +41,7 @@ export function renderRightRail({
   editorContentAndComponents: EditorContentAndComponents;
   projectTitleControl: ReactElement;
   minimalUiToggle: ReactElement | null;
+  minimalPageSwitcher: ReactElement | null;
   rightSidebarActions: ReactElement;
   interactFloatingBar: ReactElement | null;
   rightSidebarVisible: boolean;
@@ -153,10 +155,13 @@ export function renderRightRail({
           <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,auto)] items-start gap-3 px-3 pt-3 md:grid-cols-[minmax(0,auto)_minmax(0,1fr)_minmax(0,auto)]">
             <div
               data-design-minimal-bar="left"
-              className="pointer-events-auto flex h-10 min-w-0 max-w-full items-center overflow-hidden rounded-lg border border-border bg-[var(--design-editor-panel-bg)] px-1 shadow-xl"
+              className="pointer-events-auto flex min-h-10 min-w-0 max-w-full items-center overflow-hidden rounded-lg border border-border bg-[var(--design-editor-panel-bg)] px-1 py-1 shadow-xl"
             >
               <AgentNativeMenuMark className="mx-1 size-5 shrink-0 text-foreground dark:text-white" />
-              <div className="min-w-0 flex-1 px-1">{projectTitleControl}</div>
+              <div className="flex min-w-0 flex-1 flex-col items-start px-1">
+                {projectTitleControl}
+                {minimalPageSwitcher}
+              </div>
               {minimalUiToggle}
             </div>
             <div

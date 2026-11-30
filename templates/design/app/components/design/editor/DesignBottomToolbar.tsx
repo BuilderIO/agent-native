@@ -1,11 +1,11 @@
 import { useT } from "@agent-native/core/client/i18n";
 import { useFileUploadStatus } from "@agent-native/core/client/uploads";
 import { FileStorageSetupPopover } from "@agent-native/toolkit/app/chat/FileStorageSetupPopover";
+import { Pencil2Icon, PlayIcon, RadiobuttonIcon } from "@radix-ui/react-icons";
 import {
   IconArrowRight,
   IconDevices,
   IconFrame,
-  IconHandClick,
   IconHandStop,
   IconHexagon,
   IconLine,
@@ -16,7 +16,6 @@ import {
   IconScale,
   IconSquare,
   IconStar,
-  IconTransformPoint,
 } from "@tabler/icons-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
@@ -28,6 +27,7 @@ import {
 } from "@/components/design/editor/toolbar-controls";
 import { IconText } from "@/components/design/inspector/design-icons";
 import { formatShortcutLabel } from "@/components/design/keyboard-shortcuts";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { useApplePlatform } from "@/hooks/use-shortcut-label";
 import {
   getActiveFrameGroupTool,
@@ -57,6 +57,7 @@ type ToolDescriptor<Tool extends string> = {
   key: Tool;
   label: string;
   shortcut?: string;
+  description?: string;
   disabled?: boolean;
   icon: (className: string) => ReactNode;
   select: () => void;
@@ -69,7 +70,8 @@ type ToolbarGroup = {
   /** The group's name, which names its chevron; the armed variant names the main button. */
   groupLabel: string;
   icon: ReactNode;
-  primaryShortcut?: string;
+  primaryShortcut?: string | undefined;
+  description?: string | undefined;
   onClick: () => void;
   options: DesignToolbarOption[];
 };
@@ -98,6 +100,7 @@ function buildToolVariantGroup<Tool extends string>({
   tools,
   active,
   lastUsed,
+  shortcutLabel,
   extraOptions = [],
 }: {
   id: ToolbarGroupId;
@@ -105,6 +108,7 @@ function buildToolVariantGroup<Tool extends string>({
   tools: ToolDescriptor<Tool>[];
   active: Tool | null;
   lastUsed: Tool;
+  shortcutLabel: (binding: string) => string;
   extraOptions?: DesignToolbarOption[];
 }): ToolbarGroup {
   const { tool, armed } = resolveGroupTool({
@@ -120,13 +124,16 @@ function buildToolVariantGroup<Tool extends string>({
     groupLabel,
     icon: main.icon("size-4"),
     primaryShortcut: main.shortcut,
+    description: main.description,
     onClick: main.select,
     options: [
       ...tools.map((candidate) => ({
         key: candidate.key,
         label: candidate.label,
         icon: candidate.icon("size-4"),
-        shortcut: candidate.shortcut,
+        shortcut: candidate.shortcut
+          ? shortcutLabel(candidate.shortcut)
+          : undefined,
         active: candidate.key === active,
         disabled: candidate.disabled,
         onSelect: candidate.select,
@@ -167,6 +174,8 @@ export function DesignBottomToolbar({
   onPen,
   onCommentPin,
   canComment,
+  onAskAgent,
+  askAgentActive = false,
   onModeChange,
   showModeTabs,
   zoomControl,
@@ -189,6 +198,8 @@ export function DesignBottomToolbar({
   onCommentPin: () => void;
   /** Comments need a signed-in commenter; a widget's write ticket does not cover them. */
   canComment: boolean;
+  onAskAgent?: () => void;
+  askAgentActive?: boolean;
   onModeChange: (mode: EditorMode) => void;
   showModeTabs: boolean;
   zoomControl?: ReactNode;
@@ -237,6 +248,8 @@ export function DesignBottomToolbar({
   const moveGroup = ((): ToolbarGroup => {
     const groupLabel = t("designEditor.tools.move");
     const armed = getMoveGroupToolPresentation(activeTool);
+    const moveShortcut = (tool: keyof typeof MOVE_GROUP_TOOL_PRESENTATIONS) =>
+      shortcut(MOVE_GROUP_TOOL_PRESENTATIONS[tool].shortcut);
     return {
       id: "move",
       active:
@@ -254,6 +267,7 @@ export function DesignBottomToolbar({
           <IconPointer className="size-4" />
         ),
       primaryShortcut: armed.shortcut,
+      description: t(`designEditor.toolHelp.${armed.tool}`),
       onClick:
         armed.tool === "hand"
           ? onHand
@@ -265,7 +279,7 @@ export function DesignBottomToolbar({
           key: "move",
           label: t("designEditor.tools.move"),
           icon: <IconPointer className="size-4" />,
-          shortcut: MOVE_GROUP_TOOL_PRESENTATIONS.move.shortcut,
+          shortcut: moveShortcut("move"),
           active: activeTool === "move" && mode === "edit",
           onSelect: onMove,
         },
@@ -273,7 +287,7 @@ export function DesignBottomToolbar({
           key: "hand",
           label: t("designEditor.tools.hand"),
           icon: <IconHandStop className="size-4" />,
-          shortcut: MOVE_GROUP_TOOL_PRESENTATIONS.hand.shortcut,
+          shortcut: moveShortcut("hand"),
           active: activeTool === "hand",
           onSelect: onHand,
         },
@@ -281,7 +295,7 @@ export function DesignBottomToolbar({
           key: "scale",
           label: t("designEditor.tools.scale"),
           icon: <IconScale className="size-4" />,
-          shortcut: MOVE_GROUP_TOOL_PRESENTATIONS.scale.shortcut,
+          shortcut: moveShortcut("scale"),
           active: activeTool === "scale",
           onSelect: onScale,
         },
@@ -294,11 +308,13 @@ export function DesignBottomToolbar({
     groupLabel: t("designEditor.tools.frame"),
     active: activeFrameTool,
     lastUsed: lastFrameTool,
+    shortcutLabel: shortcut,
     tools: [
       {
         key: "frame",
         label: t("designEditor.tools.frame"),
         shortcut: "F",
+        description: t("designEditor.toolHelp.frame"),
         icon: (className) => <IconFrame className={className} />,
         select: () => {
           onFrameToolDrawsChange("frame");
@@ -308,6 +324,7 @@ export function DesignBottomToolbar({
       {
         key: "screen",
         label: t("designEditor.tools.screen"),
+        description: t("designEditor.toolHelp.screen"),
         icon: (className) => <IconDevices className={className} />,
         select: () => {
           onFrameToolDrawsChange("screen");
@@ -325,7 +342,8 @@ export function DesignBottomToolbar({
     ): ToolDescriptor<ShapeTool> => ({
       key,
       label: t(`designEditor.tools.${key}`),
-      shortcut: binding ? shortcut(binding) : undefined,
+      shortcut: binding,
+      description: t(`designEditor.toolHelp.${key}`),
       icon,
       select: () => onShape(key),
     });
@@ -334,11 +352,17 @@ export function DesignBottomToolbar({
       groupLabel: t("designEditor.tools.shapes"),
       active: activeShapeTool,
       lastUsed: lastShapeTool,
+      shortcutLabel: shortcut,
       tools: [
         shapeTool(
           "rect",
           (className) => <IconSquare className={className} />,
           "r",
+        ),
+        shapeTool(
+          "ellipse",
+          (className) => <IconOval className={className} />,
+          "o",
         ),
         shapeTool(
           "line",
@@ -349,11 +373,6 @@ export function DesignBottomToolbar({
           "arrow",
           (className) => <IconArrowRight className={className} />,
           "shift+l",
-        ),
-        shapeTool(
-          "ellipse",
-          (className) => <IconOval className={className} />,
-          "o",
         ),
         shapeTool("polygon", (className) => (
           <IconHexagon className={className} />
@@ -384,6 +403,7 @@ export function DesignBottomToolbar({
     groupLabel: t("designEditor.tools.text"),
     icon: <IconText className="size-4" />,
     primaryShortcut: "T",
+    description: t("designEditor.toolHelp.text"),
     onClick: onText,
     options: [],
   };
@@ -393,11 +413,13 @@ export function DesignBottomToolbar({
     groupLabel: t("designEditor.tools.pen"),
     active: activePenTool,
     lastUsed: lastPenTool,
+    shortcutLabel: shortcut,
     tools: [
       {
         key: "pen",
         label: t("designEditor.tools.pen"),
         shortcut: "P",
+        description: t("designEditor.toolHelp.pen"),
         icon: (className) => <DesignPenToolIcon className={className} />,
         select: onPen,
       },
@@ -407,10 +429,11 @@ export function DesignBottomToolbar({
   const commentGroup: ToolbarGroup = {
     id: "comment",
     active: activeTool === "comment" && mode === "comment" && pinMode,
-    label: t("designEditor.pinComment"),
-    groupLabel: t("designEditor.pinComment"),
+    label: t("designEditor.modes.comment"),
+    groupLabel: t("designEditor.modes.comment"),
     icon: <IconMessage className="size-4" />,
     primaryShortcut: "C",
+    description: t("designEditor.toolHelp.comment"),
     onClick: onCommentPin,
     options: [],
   };
@@ -426,108 +449,147 @@ export function DesignBottomToolbar({
   const groups = getToolbarGroups(mode, { canComment }).map(
     (id) => groupsById[id],
   );
+  const renderGroup = (group: ToolbarGroup) => (
+    <DesignToolbarTool
+      key={group.id}
+      groupId={group.id}
+      active={group.active}
+      label={group.label}
+      icon={group.icon}
+      optionsLabel={optionsLabel(group.groupLabel)}
+      options={group.options}
+      onPrimary={group.onClick}
+      primaryShortcut={group.primaryShortcut}
+      description={group.description}
+    />
+  );
+  const askAgentButton =
+    onAskAgent && groups.length > 0 ? (
+      <DesignToolbarTool
+        key="ask-agent"
+        groupId="ask-agent"
+        active={askAgentActive}
+        label={t("designEditor.tools.askAgent")}
+        icon={<RadiobuttonIcon className="size-4" />}
+        optionsLabel={optionsLabel(t("designEditor.tools.askAgent"))}
+        options={[]}
+        onPrimary={onAskAgent}
+        primaryShortcut="/"
+        description={t("designEditor.toolHelp.askAgent")}
+      />
+    ) : null;
+  const toolControls = (
+    <>
+      {groups.filter((group) => group.id !== "comment").map(renderGroup)}
+      {askAgentButton}
+      {groups.filter((group) => group.id === "comment").map(renderGroup)}
+    </>
+  );
 
   const modes: Array<{
     key: EditorMode;
     active: boolean;
     label: string;
+    description?: string;
     icon: ReactNode;
     onClick: () => void;
   }> = [
     {
-      key: "edit",
-      active: mode === "edit" || mode === "comment",
-      label: t("designEditor.modes.edit"),
-      icon: <IconTransformPoint className="size-[18px]" />,
-      onClick: () => onModeChange("edit"),
-    },
-    {
       key: "interact",
       active: mode === "interact",
       label: t("designEditor.modes.interact"),
-      icon: <IconHandClick className="size-[18px]" />,
+      description: t("designEditor.toolHelp.interact"),
+      icon: <PlayIcon className="size-4" />,
       onClick: () => onModeChange("interact"),
     },
+    {
+      key: "edit",
+      active: mode === "edit" || mode === "comment",
+      label: t("designEditor.topBar.modeDesign"),
+      description: t("designEditor.toolHelp.design"),
+      icon: <Pencil2Icon className="size-4" />,
+      onClick: () => onModeChange("edit"),
+    },
   ];
-  if (groups.length === 0 && !showModeTabs && !zoomControl) return null;
-  return (
-    <div
-      ref={containToolbarWheel}
-      data-design-bottom-toolbar
-      data-design-toolbar-mode={mode === "interact" ? "interact" : "design"}
-      /* guard:allow-raw-color — fixed dark editor chrome, intentionally theme-independent */
-      className="pointer-events-auto flex max-w-full flex-wrap items-center justify-center gap-0.5 overflow-x-auto overscroll-x-contain rounded-xl bg-[var(--design-editor-dock-bg)] p-2 text-white shadow-[0_4px_8px_rgba(0,0,0,0.18)]"
-    >
-      <input
-        ref={mediaInputRef}
-        type="file"
-        accept="image/*,video/*"
-        multiple
-        className="hidden"
-        disabled={!canUploadMedia}
-        onChange={(event) => {
-          const input = event.currentTarget;
-          const files = Array.from(input.files ?? []);
-          input.value = "";
-          if (files.length > 0) onMediaFiles(files);
-        }}
-      />
-      {groups.map((group) => (
-        <DesignToolbarTool
-          key={group.id}
-          groupId={group.id}
-          active={group.active}
-          label={group.label}
-          icon={group.icon}
-          optionsLabel={optionsLabel(group.groupLabel)}
-          options={group.options}
-          onPrimary={group.onClick}
-          primaryShortcut={group.primaryShortcut}
+  const modeTabs = showModeTabs ? (
+    /* guard:allow-raw-color — fixed dark editor chrome, intentionally theme-independent */
+    <div className="flex shrink-0 items-center gap-0.5 rounded-md bg-white/10 p-0.5">
+      {modes.map((item) => (
+        <DesignModeTab
+          key={item.key}
+          active={item.active}
+          label={item.label}
+          description={item.description}
+          icon={item.icon}
+          onClick={item.onClick}
         />
       ))}
-      <FileStorageSetupPopover
-        open={
-          storageSetupOpen && (fileStorageMissing || fileStorageUnavailable)
-        }
-        onOpenChange={setStorageSetupOpen}
-        {...(fileStorageUnavailable
-          ? {
-              status: "unavailable" as const,
-              onRetry: () => void fileUploadStatus.refetch(),
-            }
-          : { status: "missing" as const })}
-      />
-
-      {showModeTabs ? (
-        <>
-          {groups.length > 0 ? (
-            /* guard:allow-raw-color — fixed dark editor chrome, intentionally theme-independent */
-            <div className="mx-1 h-8 w-px shrink-0 bg-white/15" />
-          ) : null}
-
-          {/* guard:allow-raw-color — fixed dark editor chrome, intentionally theme-independent */}
-          <div className="flex shrink-0 items-center gap-0.5 rounded-md bg-white/10 p-0.5">
-            {modes.map((item) => (
-              <DesignModeTab
-                key={item.key}
-                active={item.active}
-                label={item.label}
-                icon={item.icon}
-                onClick={item.onClick}
-              />
-            ))}
-          </div>
-        </>
-      ) : null}
-
-      {zoomControl ? (
-        <div
-          data-design-toolbar-zoom
-          className="dark ms-1 flex shrink-0 items-center text-foreground"
-        >
-          {zoomControl}
-        </div>
-      ) : null}
     </div>
+  ) : null;
+  const zoom = zoomControl ? (
+    <div
+      data-design-toolbar-zoom
+      className="dark ms-1 flex shrink-0 items-center text-foreground"
+    >
+      {zoomControl}
+    </div>
+  ) : null;
+  if (groups.length === 0 && !showModeTabs && !zoomControl) return null;
+  return (
+    <TooltipProvider delayDuration={250}>
+      <div
+        ref={containToolbarWheel}
+        data-design-bottom-toolbar
+        data-design-toolbar-mode={mode === "interact" ? "interact" : "design"}
+        /* guard:allow-raw-color — fixed dark editor chrome, intentionally theme-independent */
+        className="pointer-events-auto flex max-w-full flex-wrap items-center justify-center gap-0.5 overflow-x-auto overscroll-x-contain rounded-xl bg-[var(--design-editor-dock-bg)] p-2 text-white shadow-[0_4px_8px_rgba(0,0,0,0.18)]"
+      >
+        <input
+          ref={mediaInputRef}
+          type="file"
+          accept="image/*,video/*"
+          multiple
+          className="hidden"
+          disabled={!canUploadMedia}
+          onChange={(event) => {
+            const input = event.currentTarget;
+            const files = Array.from(input.files ?? []);
+            input.value = "";
+            if (files.length > 0) onMediaFiles(files);
+          }}
+        />
+        {toolControls}
+        <FileStorageSetupPopover
+          open={
+            storageSetupOpen && (fileStorageMissing || fileStorageUnavailable)
+          }
+          onOpenChange={setStorageSetupOpen}
+          {...(fileStorageUnavailable
+            ? {
+                status: "unavailable" as const,
+                onRetry: () => void fileUploadStatus.refetch(),
+              }
+            : { status: "missing" as const })}
+        />
+
+        {groups.length > 0 ? (
+          <>
+            {zoom}
+            {modeTabs ? (
+              <>
+                {/* guard:allow-raw-color — fixed dark editor chrome, intentionally theme-independent */}
+                <div className="mx-1 h-8 w-px shrink-0 bg-white/15" />
+                {modeTabs}
+              </>
+            ) : null}
+          </>
+        ) : (
+          <>
+            {modeTabs}
+            {zoom}
+          </>
+        )}
+      </div>
+    </TooltipProvider>
   );
 }

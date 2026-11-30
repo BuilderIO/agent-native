@@ -5,6 +5,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
+  DesignModeTab,
   DesignToolbarTool,
   type DesignToolbarOption,
 } from "./toolbar-controls";
@@ -15,6 +16,9 @@ vi.mock("@/components/ui/tooltip", () => ({
   TooltipContent: ({ children }: { children?: ReactNode }) => (
     <span data-tooltip>{children}</span>
   ),
+}));
+vi.mock("@/hooks/use-shortcut-label", () => ({
+  useApplePlatform: () => true,
 }));
 
 let container: HTMLDivElement;
@@ -144,6 +148,25 @@ describe("DesignToolbarTool", () => {
     );
   });
 
+  it("shows the shortcut as keycaps and a line of help under the name", async () => {
+    await renderTool({
+      label: "Arrow",
+      primaryShortcut: "shift+l",
+      description: "Drag to draw a line with an arrowhead",
+    });
+
+    const tooltip = container.querySelector("[data-tooltip]");
+    if (!tooltip) throw new Error("Tooltip missing");
+    expect(
+      Array.from(tooltip.querySelectorAll('[data-slot="kbd"]')).map(
+        (kbd) => kbd.textContent,
+      ),
+    ).toEqual(["⇧", "L"]);
+    expect(tooltip.textContent).toBe(
+      "Arrow⇧LDrag to draw a line with an arrowhead",
+    );
+  });
+
   it("opens a menu that lists the items, draws a divider where asked, and dims without disabling", async () => {
     const onSelect = vi.fn();
     await renderTool({
@@ -174,5 +197,30 @@ describe("DesignToolbarTool", () => {
     expect(items[0]!.textContent).toContain("F");
     await act(async () => dimmed.click());
     expect(onSelect).toHaveBeenCalledOnce();
+  });
+});
+
+describe("DesignModeTab", () => {
+  it("names the mode in its tooltip with a line of help", async () => {
+    await act(async () =>
+      root.render(
+        <DesignModeTab
+          active
+          label="Interact"
+          description="Use the running app"
+          icon={null}
+          onClick={vi.fn()}
+        />,
+      ),
+    );
+
+    expect(container.querySelector("[data-tooltip]")?.textContent).toBe(
+      "InteractUse the running app",
+    );
+    expect(
+      container
+        .querySelector('button[aria-label="Interact"]')
+        ?.getAttribute("aria-pressed"),
+    ).toBe("true");
   });
 });

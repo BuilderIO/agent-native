@@ -1057,6 +1057,10 @@ export default {
       resizeLeftPanel: "Redimensionar painel esquerdo",
       resizeInspector: "Redimensionar inspetor",
       whatsNew: "Novidades",
+      search: "Pesquisar",
+      hideFilePanel: "Ocultar painel de arquivos",
+      showFilePanel: "Mostrar painel de arquivos",
+      switchPage: "Trocar de página",
     },
     breakpointBar: {
       base: "Base",
@@ -1391,7 +1395,30 @@ export default {
       pen: "Pen",
       hand: "Hand",
       scale: "Scale",
+      askAgent: "Perguntar ao agente",
       options: "Opções de {{tool}}",
+    },
+    toolHelp: {
+      move: "Selecionar, mover e redimensionar elementos",
+      hand: "Arraste para navegar pela tela",
+      scale: "Redimensionar elementos junto com tudo o que há dentro deles",
+      frame:
+        "Uma caixa que contém outros elementos, como uma seção ou um cartão",
+      screen: "Uma página inteira do seu app, no tamanho de um dispositivo",
+      rect: "Arraste para desenhar um retângulo",
+      ellipse: "Arraste para desenhar um círculo ou uma elipse",
+      line: "Arraste para desenhar uma linha reta",
+      arrow: "Arraste para desenhar uma linha com ponta de seta",
+      polygon: "Arraste para desenhar uma forma com lados retos",
+      star: "Arraste para desenhar uma estrela",
+      text: "Clique onde as palavras devem aparecer",
+      pen: "Desenhe a sua própria forma ponto a ponto",
+      askAgent:
+        "Pergunte qualquer coisa ao agente ou dê contexto da tela a ele",
+      comment:
+        "Deixe uma nota em qualquer elemento para um colega ou para o agente",
+      interact: "Use o app em execução",
+      design: "Edite na tela",
     },
     keyboardShortcuts: {
       title: "Atalhos de teclado",
@@ -1546,6 +1573,7 @@ export default {
     currentScreen: "Página atual",
     viewSettingOverviewOnly: "Disponível na visão geral das páginas",
     viewSettingPageOnly: "Disponível quando uma página está aberta",
+    layoutGrids: "Grades de layout",
     screenOverview: "Visão geral das páginas",
     devicePreview: "Prévia do dispositivo",
     devices: {

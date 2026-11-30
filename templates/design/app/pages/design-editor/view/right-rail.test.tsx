@@ -31,6 +31,7 @@ function railArgs(overrides: {
   commentsPanelOpen?: boolean;
   leftDrawerCoversCanvas?: boolean;
   leftInset?: number;
+  minimalPageSwitcher?: ReactElement | null;
 }): RailArgs {
   return {
     editorCore: {
@@ -53,6 +54,7 @@ function railArgs(overrides: {
     } as unknown as EditorContentAndComponents,
     projectTitleControl: <button data-slot="title">Product Launch</button>,
     minimalUiToggle: <button data-slot="minimal-toggle" />,
+    minimalPageSwitcher: overrides.minimalPageSwitcher ?? null,
     rightSidebarActions: <div data-slot="actions">Share</div>,
     interactFloatingBar: overrides.interactFloatingBar ?? null,
     rightSidebarVisible: overrides.rightSidebarVisible,
@@ -94,6 +96,31 @@ describe.each([
       "Product Launch",
     );
     expect(pill?.querySelector('[data-slot="minimal-toggle"]')).not.toBeNull();
+    await unmount();
+  });
+
+  it("puts the page switcher under the file name", async () => {
+    const { host, unmount } = await mount(
+      <>
+        {renderRightRail(
+          railArgs({
+            widgetEmbed,
+            rightSidebarVisible: false,
+            minimalPageSwitcher: (
+              <button data-slot="page-switcher">Home</button>
+            ),
+          }),
+        )}
+      </>,
+    );
+    const title = must(
+      host.querySelector(
+        '[data-design-minimal-bar="left"] [data-slot="title"]',
+      ),
+    );
+    expect(title.nextElementSibling?.getAttribute("data-slot")).toBe(
+      "page-switcher",
+    );
     await unmount();
   });
 
@@ -201,7 +228,8 @@ describe("right column", () => {
     expect(panel.querySelector('[data-slot="edit-panel"]')).not.toBeNull();
     const handle = must(panel.querySelector('[role="separator"]'));
     expect(handle.getAttribute("tabindex")).toBe("0");
-    expect(handle.getAttribute("aria-valuemin")).toBe("280");
+    // oracle-change: the inspector's minimum width is 240 now, to match the Figma app shell.
+    expect(handle.getAttribute("aria-valuemin")).toBe("240");
     expect(handle.getAttribute("aria-valuemax")).toBe("400");
     await unmount();
   });

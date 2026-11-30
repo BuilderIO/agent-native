@@ -590,7 +590,7 @@ export function must<T>(value: T | null | undefined, what: string): T {
 }
 
 export const EDIT_MODE_BUTTON =
-  '[data-design-bottom-toolbar] button[aria-label="Edit"]';
+  '[data-design-bottom-toolbar] button[aria-label="Design"]';
 export const INTERACT_MODE_BUTTON =
   '[data-design-bottom-toolbar] button[aria-label="Interact"]';
 

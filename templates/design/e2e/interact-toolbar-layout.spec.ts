@@ -26,7 +26,7 @@ interface ControlSample {
 }
 
 const CONTROL_SELECTORS = {
-  modeSwitch: '[data-design-bottom-toolbar] button[aria-label="Edit"]',
+  modeSwitch: '[data-design-bottom-toolbar] button[aria-label="Design"]',
   device: "[data-design-interact-floating-bar] [data-design-interact-device]",
   theme: "[data-design-interact-floating-bar] [data-design-interact-theme]",
   back: "[data-design-interact-floating-bar] button[aria-label='Back']",
@@ -652,7 +652,7 @@ test("Escape and the mode switch leave Interact", async ({ app, page }) => {
     '[data-design-bottom-toolbar] button[aria-label="Interact"]',
   );
   const design = page.locator(
-    '[data-design-bottom-toolbar] button[aria-label="Edit"]',
+    '[data-design-bottom-toolbar] button[aria-label="Design"]',
   );
 
   await interact.click();
@@ -744,7 +744,7 @@ test("Comments opens a visible panel in Design, Interact and minimal UI", async 
   await expect(page.locator(CONTROL_SELECTORS.screen)).toBeVisible();
   await toggleCommentsAndExpectPanel(page);
   await page
-    .locator('[data-design-bottom-toolbar] button[aria-label="Edit"]')
+    .locator('[data-design-bottom-toolbar] button[aria-label="Design"]')
     .click();
 
   await page.locator('[data-design-minimal-toggle="ui"]').click();

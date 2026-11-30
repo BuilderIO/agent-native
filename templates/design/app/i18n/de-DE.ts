@@ -1072,6 +1072,10 @@ export default {
       resizeLeftPanel: "Linkes Panel anpassen",
       resizeInspector: "Inspektor anpassen",
       whatsNew: "Neuigkeiten",
+      search: "Suchen",
+      hideFilePanel: "Dateibereich ausblenden",
+      showFilePanel: "Dateibereich einblenden",
+      switchPage: "Seite wechseln",
     },
     breakpointBar: {
       base: "Basis",
@@ -1407,7 +1411,30 @@ export default {
       pen: "Pen",
       hand: "Hand",
       scale: "Scale",
+      askAgent: "Agent fragen",
       options: "Optionen für {{tool}}",
+    },
+    toolHelp: {
+      move: "Dinge auswählen, verschieben und in der Größe ändern",
+      hand: "Ziehen, um auf der Zeichenfläche zu schwenken",
+      scale: "Dinge zusammen mit allem darin in der Größe ändern",
+      frame:
+        "Ein Feld, das andere Dinge enthält, etwa einen Abschnitt oder eine Karte",
+      screen: "Eine ganze Seite deiner App, passend zu einem Gerät",
+      rect: "Ziehen, um ein Rechteck zu zeichnen",
+      ellipse: "Ziehen, um einen Kreis oder eine Ellipse zu zeichnen",
+      line: "Ziehen, um eine gerade Linie zu zeichnen",
+      arrow: "Ziehen, um eine Linie mit Pfeilspitze zu zeichnen",
+      polygon: "Ziehen, um eine Form mit geraden Seiten zu zeichnen",
+      star: "Ziehen, um einen Stern zu zeichnen",
+      text: "Klicken, wo der Text erscheinen soll",
+      pen: "Eigene Form Punkt für Punkt zeichnen",
+      askAgent:
+        "Dem Agenten alles fragen oder ihm Kontext aus der Zeichenfläche geben",
+      comment:
+        "Eine Notiz zu allem hinterlassen, für ein Teammitglied oder den Agenten",
+      interact: "Die laufende App verwenden",
+      design: "Auf der Zeichenfläche bearbeiten",
     },
     keyboardShortcuts: {
       title: "Tastenkürzel",
@@ -1562,6 +1589,7 @@ export default {
     currentScreen: "Aktuelle Seite",
     viewSettingOverviewOnly: "In der Seitenübersicht verfügbar",
     viewSettingPageOnly: "Verfügbar, wenn eine Seite geöffnet ist",
+    layoutGrids: "Layoutraster",
     screenOverview: "Seitenübersicht",
     devicePreview: "Gerätevorschau",
     devices: {

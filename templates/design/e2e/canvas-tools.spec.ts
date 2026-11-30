@@ -125,7 +125,7 @@ function toolButton(page: Page, name: string): Locator {
 }
 
 function modeButton(page: Page, mode: "edit" | "interact"): Locator {
-  const label = mode === "edit" ? "Edit" : "Interact";
+  const label = mode === "edit" ? "Design" : "Interact";
   return page.locator(
     `[data-design-bottom-toolbar] button[aria-label="${label}"]`,
   );

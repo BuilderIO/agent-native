@@ -114,7 +114,7 @@ test("the zoom control scales the preview, keeps its choice across devices and r
   // Leaving Interact forgets the choice: the next visit starts at Fit.
   await choose("150%");
   await page
-    .locator('[data-design-bottom-toolbar] button[aria-label="Edit"]')
+    .locator('[data-design-bottom-toolbar] button[aria-label="Design"]')
     .click();
   await page
     .locator('[data-design-bottom-toolbar] button[aria-label="Interact"]')

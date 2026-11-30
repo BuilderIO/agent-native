@@ -75,7 +75,7 @@ test("editor renders the toolbar and the design iframe content", async ({
     "Rectangle",
     "Text",
     "Pen",
-    "Pin comment",
+    "Comment",
   ]) {
     await expect(
       toolbar.getByRole("button", { name: tool, exact: true }),
@@ -83,7 +83,7 @@ test("editor renders the toolbar and the design iframe content", async ({
   }
   await expect(toolbar.getByRole("button", { name: /agent/i })).toHaveCount(0);
   await expect(
-    toolbar.getByRole("button", { name: "Edit", exact: true }),
+    toolbar.getByRole("button", { name: "Design", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
   await expect(
     toolbar.getByRole("button", { name: "Interact", exact: true }),
@@ -285,7 +285,7 @@ test("visual-edit route has no top bar and keeps Share, zoom and the mode tabs",
       .getByRole("button", { name: /^\d+%$/ }),
   ).toBeVisible();
   const toolbar = page.locator("[data-design-bottom-toolbar]");
-  for (const tab of ["Edit", "Interact"]) {
+  for (const tab of ["Interact", "Design"]) {
     await expect(
       toolbar.getByRole("button", { name: tab, exact: true }),
     ).toBeVisible();
