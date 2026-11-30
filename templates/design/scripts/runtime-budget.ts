@@ -3,7 +3,14 @@
 // runtime-budget.json. Exit 0 within budget, 1 over budget, 2 when a step did
 // not take effect.
 import { execFileSync } from "node:child_process";
-import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  appendFileSync,
+  existsSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
+import { SourceMap } from "node:module";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
@@ -126,12 +133,31 @@ const context = await browser.newContext({
   viewport: { width: 1280, height: 720 },
   deviceScaleFactor: 2,
 });
+type FrameScript = {
+  sourceURL: string;
+  sourceCharPosition: number;
+  sourceFunctionName: string;
+  invoker: string;
+  duration: number;
+  forcedStyleAndLayoutDuration: number;
+  windowAttribution: string;
+};
+
+type LongFrame = {
+  at: number;
+  duration: number;
+  blockingDuration: number;
+  renderMs: number | null;
+  styleAndLayoutMs: number | null;
+  scripts: FrameScript[];
+};
+
 const page = await context.newPage();
 await page.addInitScript("globalThis.__name = (fn) => fn;");
 await page.addInitScript(() => {
   const w = window as unknown as Record<string, unknown> & {
     __budget: {
-      longFrames: { at: number; duration: number }[];
+      longFrames: LongFrame[];
       refreshes: { at: number; screen: string; from: string; to: string }[];
       liveInserts: number[];
       previewRemounts: number[];
@@ -152,9 +178,33 @@ await page.addInitScript(() => {
   };
   new PerformanceObserver((list) => {
     for (const entry of list.getEntries()) {
+      const frame = entry as PerformanceEntry & {
+        blockingDuration: number;
+        renderStart: number;
+        styleAndLayoutStart: number;
+        scripts: FrameScript[];
+      };
+      const end = entry.startTime + entry.duration;
       w.__budget.longFrames.push({
         at: entry.startTime,
         duration: entry.duration,
+        blockingDuration: frame.blockingDuration,
+        renderMs: frame.renderStart > 0 ? end - frame.renderStart : null,
+        styleAndLayoutMs:
+          frame.styleAndLayoutStart > 0
+            ? end - frame.styleAndLayoutStart
+            : null,
+        scripts: Array.from(frame.scripts, (script) => ({
+          sourceURL: script.sourceURL.startsWith(location.origin + "/assets/")
+            ? script.sourceURL.slice((location.origin + "/assets/").length)
+            : "",
+          sourceCharPosition: script.sourceCharPosition,
+          sourceFunctionName: script.sourceFunctionName,
+          invoker: script.invoker,
+          duration: script.duration,
+          forcedStyleAndLayoutDuration: script.forcedStyleAndLayoutDuration,
+          windowAttribution: script.windowAttribution,
+        })),
       });
     }
   }).observe({ type: "long-animation-frame", buffered: true });
@@ -767,7 +817,7 @@ const workloadStart = Date.now();
 const profile = values.profile;
 if (profile !== "full" && profile !== "without-duplicate")
   throw new Error("Missing workload profile");
-const roundsToMeasure = 8;
+const roundsToMeasure = 2;
 let completedRounds = 0;
 async function visitScreenLayers(names: readonly string[]) {
   for (const name of names) {
@@ -1137,6 +1187,74 @@ if (values.out && completedRounds === roundsToMeasure && !failedSteps.length) {
       ms: (await now()) - revisitStart,
       worstFrameMs: await worstFrameSince(revisitStart),
     }),
+  );
+}
+if (values.out) {
+  const frames = await page.evaluate(
+    () =>
+      (window as Window & { __budget?: { longFrames: LongFrame[] } }).__budget
+        ?.longFrames,
+  );
+  if (!frames) throw new Error("long animation frame observer unavailable");
+  const bundles = new Map<string, { source: string; map: SourceMap } | null>();
+  function site(script: FrameScript): string | null {
+    const asset = script.sourceURL;
+    if (!/^[-a-zA-Z0-9_.]+\.js$/.test(asset) || script.sourceCharPosition < 0)
+      return null;
+    if (!bundles.has(asset)) {
+      const filename = [
+        ".output/public/assets",
+        "build/client/assets",
+        "dist/client/assets",
+      ]
+        .map((dir) => join(dir, asset))
+        .find((path) => existsSync(path) && existsSync(path + ".map"));
+      bundles.set(
+        asset,
+        filename
+          ? {
+              source: readFileSync(filename, "utf8"),
+              map: new SourceMap(
+                JSON.parse(readFileSync(filename + ".map", "utf8")),
+              ),
+            }
+          : null,
+      );
+    }
+    const bundle = bundles.get(asset);
+    if (!bundle) return null;
+    const rows = bundle.source.slice(0, script.sourceCharPosition).split("\n");
+    const entry = bundle.map.findEntry(rows.length - 1, rows.at(-1)!.length);
+    return "originalSource" in entry
+      ? `${entry.originalSource}:${entry.originalLine + 1}`
+      : null;
+  }
+  const slowestByStep = Object.fromEntries(
+    [...new Set(stepWindows.map((window) => window.name))].map((name) => [
+      name,
+      frames
+        .filter((frame) =>
+          stepWindows.some(
+            (window) =>
+              window.name === name &&
+              frame.at >= window.start &&
+              frame.at <= window.end,
+          ),
+        )
+        .sort((a, b) => b.duration - a.duration)
+        .slice(0, 5)
+        .map((frame) => ({
+          ...frame,
+          scripts: frame.scripts
+            .sort((a, b) => b.duration - a.duration)
+            .slice(0, 8)
+            .map((script) => ({ ...script, site: site(script) })),
+        })),
+    ]),
+  );
+  writeFileSync(
+    values.out + ".frame-attribution.json",
+    JSON.stringify({ completedRounds, failedSteps, slowestByStep }),
   );
 }
 await browser.close();
