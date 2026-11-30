@@ -11,6 +11,22 @@ const BUILDER_API_HOST = "https://api.builder.io";
 const TOKEN_ENV = "BUILDER_PERSONAL_ACCESS_TOKEN";
 const SPACE_ENV = "BUILDER_SPACE_ID";
 
+const REFUSAL_HINTS: [said: string, hint: string][] = [
+  [
+    "not enabled",
+    "Builder hasn't turned on project import for this account yet.",
+  ],
+  [
+    "Invalid or inactive",
+    "Builder doesn't know this token, or it was revoked or has expired: make a new one under Account settings → Access.",
+  ],
+  ["lacks required scope", "The token needs write scope."],
+  [
+    "not authorized for this space",
+    "Allow this space on the token, or check the --space value.",
+  ],
+];
+
 const FALLBACK_SKIPPED_DIRS = new Set([
   ".agent-native",
   ".deploy-tmp",
@@ -156,9 +172,8 @@ async function refusal(step: string, response: Response): Promise<Error> {
       : text.slice(0, 300);
   let hint = "";
   if (response.status === 401 || response.status === 403) {
-    hint = said.includes("not enabled")
-      ? " Builder hasn't turned on project import for this account yet."
-      : ` Check that ${TOKEN_ENV} is a personal access token with write scope, allowed for this space.`;
+    const known = REFUSAL_HINTS.find(([text]) => said.includes(text));
+    hint = ` ${known?.[1] ?? `Check that ${TOKEN_ENV} is a personal access token with write scope, allowed for this space.`}`;
   }
   return new Error(
     `${step} failed (${response.status})${said ? `: ${said}` : ""}.${hint}`,

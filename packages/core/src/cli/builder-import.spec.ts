@@ -215,6 +215,37 @@ describe("importZipToBuilder", () => {
       "Starting the upload failed (403): Project import is not enabled. Builder hasn't turned on project import for this account yet.",
     );
   });
+
+  it.each([
+    [
+      "Invalid or inactive personal access token",
+      "Builder doesn't know this token, or it was revoked or has expired",
+    ],
+    ["Personal access token lacks required scope", "needs write scope"],
+    [
+      "Personal access token is not authorized for this space",
+      "Allow this space on the token",
+    ],
+  ])("turns Builder's plain-text %j into a fix", async (said, hint) => {
+    const fetchImpl = vi.fn(
+      async () =>
+        new Response(said, {
+          status: 403,
+          headers: { "Content-Type": "text/html; charset=utf-8" },
+        }),
+    ) as unknown as typeof fetch;
+    const refused = importZipToBuilder(
+      { name: "Desk", spaceId: "s", convert: true },
+      "btk-x",
+      new Uint8Array([1]),
+      "Desk.zip",
+      fetchImpl,
+    );
+    await expect(refused).rejects.toThrow(
+      `Starting the upload failed (403): ${said}.`,
+    );
+    await expect(refused).rejects.toThrow(hint);
+  });
 });
 
 describe("runBuilderImport", () => {
