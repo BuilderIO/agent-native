@@ -32,7 +32,9 @@ describe("the form link route", () => {
     expect(html).toContain('aria-busy="true"');
     expect(html).not.toContain("<h1");
     expect(html).not.toContain("<input");
-    expect(reads.calls).toEqual([["get-content-form", { link: TOKEN }]]);
+    expect(reads.calls).toEqual([
+      ["get-content-form", { link: TOKEN, answeringAs: "anonymous" }],
+    ]);
   });
 
   it("keeps the link out of search and out of other sites' referrer logs", () => {

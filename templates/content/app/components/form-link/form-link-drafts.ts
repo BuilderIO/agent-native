@@ -1,4 +1,8 @@
-import { CONTENT_FORM_DRAFT_TTL_DAYS } from "@shared/content-forms";
+import {
+  CONTENT_FORM_DRAFT_TTL_DAYS,
+  contentFormAnswersSchema,
+  type ContentFormAnswerEntry,
+} from "@shared/content-forms";
 import { z } from "zod";
 
 import type { FormLinkAnswers } from "./form-link-answers";
@@ -13,12 +17,14 @@ const browserDraftSchema = z.object({
   answers: z.record(z.string(), z.unknown()),
   idempotencyKey: z.string().min(16).max(200),
   updatedAt: z.string().refine((value) => !Number.isNaN(Date.parse(value))),
+  attempt: contentFormAnswersSchema.optional(),
 });
 
 export interface FormLinkBrowserDraft {
   answers: FormLinkAnswers;
   idempotencyKey: string;
   updatedAt: string;
+  attempt?: ContentFormAnswerEntry[] | undefined;
 }
 
 export type FormLinkBrowserDraftRead =
@@ -90,6 +96,7 @@ export function readFormLinkBrowserDraft(
       answers: parsed.data.answers as FormLinkAnswers,
       idempotencyKey: parsed.data.idempotencyKey,
       updatedAt: parsed.data.updatedAt,
+      ...(parsed.data.attempt ? { attempt: parsed.data.attempt } : {}),
     },
   };
 }

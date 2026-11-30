@@ -8,6 +8,8 @@ const en = {
   answeringAnonymouslySignedIn:
     "Your answers are anonymous, even though you're signed in.",
   answeringAs: "Answering as {{email}}.",
+  answeringChanged:
+    "Who's answering changed, so nothing was sent or saved. Answers already typed are kept in this browser for whoever typed them.",
   audienceAnonymous: "Anyone with the link, anonymously",
   audienceOrganization: "People in your organization who sign in",
   audienceSignedIn: "Anyone with the link who signs in",
@@ -17,10 +19,12 @@ const en = {
   closed: "This form isn't accepting answers right now.",
   connectionDropped:
     "The connection dropped before Content answered. Your answers are kept here; try again and they'll be sent only once.",
+  continueWithShown: "Continue with these answers",
   copied: "Copied",
   copyFailed: "Couldn't copy the link.",
   copyLink: "Copy link",
   defaultThanks: "Thanks, your answers were sent.",
+  draftLoadFailed: "Couldn't load the answers saved to your account.",
   draftSaveFailed: "Couldn't save to your account; kept in this browser.",
   formChanged:
     "This form changed while you were answering. Check your answers, then send them again.",
@@ -30,6 +34,7 @@ const en = {
     "This form link doesn't work. Ask whoever shared it for a new link.",
   linkLabel: "Link",
   loadFailed: "Couldn't load this form's settings.",
+  loadingSaved: "Loading the answers saved to your account…",
   needsChanges: "Some answers need another look.",
   newLink: "Make a new link",
   newLinkConfirm: "Make a new link",
@@ -37,6 +42,8 @@ const en = {
     "The current link stops working. Anyone you sent it to will need the new one.",
   newLinkTitle: "Make a new link?",
   noQuestions: "This form has no questions yet.",
+  nowRecordsYou:
+    "This form now records who you are, so nothing was sent. Check who you're answering as, then submit again.",
   oneAnswerPerPerson: "One answer per person",
   openLink: "Open the form",
   organizationOnly:
@@ -81,6 +88,8 @@ const translations: Record<
     answeringAnonymouslySignedIn:
       "Tus respuestas son anónimas, aunque hayas iniciado sesión.",
     answeringAs: "Respondes como {{email}}.",
+    answeringChanged:
+      "Cambió quién responde, así que no se envió ni se guardó nada. Las respuestas ya escritas se guardan en este navegador para quien las escribió.",
     audienceAnonymous: "Cualquiera con el enlace, de forma anónima",
     audienceOrganization: "Personas de tu organización que inicien sesión",
     audienceSignedIn: "Cualquiera con el enlace que inicie sesión",
@@ -90,10 +99,13 @@ const translations: Record<
     closed: "Este formulario no acepta respuestas ahora.",
     connectionDropped:
       "La conexión se cortó antes de que Content respondiera. Tus respuestas siguen aquí; inténtalo de nuevo y se enviarán solo una vez.",
+    continueWithShown: "Continuar con estas respuestas",
     copied: "Copiado",
     copyFailed: "No se pudo copiar el enlace.",
     copyLink: "Copiar enlace",
     defaultThanks: "Gracias, tus respuestas se enviaron.",
+    draftLoadFailed:
+      "No se pudieron cargar las respuestas guardadas en tu cuenta.",
     draftSaveFailed:
       "No se pudo guardar en tu cuenta; se guardan en este navegador.",
     formChanged:
@@ -104,6 +116,7 @@ const translations: Record<
       "Este enlace del formulario no funciona. Pide a quien lo compartió un enlace nuevo.",
     linkLabel: "Enlace",
     loadFailed: "No se pudo cargar la configuración de este formulario.",
+    loadingSaved: "Cargando las respuestas guardadas en tu cuenta…",
     needsChanges: "Algunas respuestas necesitan otra revisión.",
     newLink: "Crear un enlace nuevo",
     newLinkConfirm: "Crear un enlace nuevo",
@@ -111,6 +124,8 @@ const translations: Record<
       "El enlace actual deja de funcionar. Quien lo haya recibido necesitará el nuevo.",
     newLinkTitle: "¿Crear un enlace nuevo?",
     noQuestions: "Este formulario aún no tiene preguntas.",
+    nowRecordsYou:
+      "Este formulario ahora registra quién eres, así que no se envió nada. Revisa como quién respondes y vuelve a enviar.",
     oneAnswerPerPerson: "Una respuesta por persona",
     openLink: "Abrir el formulario",
     organizationOnly:
@@ -148,6 +163,8 @@ const translations: Record<
     answeringAnonymouslySignedIn:
       "Vos réponses sont anonymes, même si vous êtes connecté.",
     answeringAs: "Vous répondez en tant que {{email}}.",
+    answeringChanged:
+      "La personne qui répond a changé : rien n'a été envoyé ni enregistré. Les réponses déjà saisies restent dans ce navigateur pour la personne qui les a saisies.",
     audienceAnonymous: "Toute personne disposant du lien, anonymement",
     audienceOrganization: "Les membres de votre organisation qui se connectent",
     audienceSignedIn: "Toute personne disposant du lien qui se connecte",
@@ -157,10 +174,13 @@ const translations: Record<
     closed: "Ce formulaire n'accepte pas de réponses pour le moment.",
     connectionDropped:
       "La connexion a été coupée avant la réponse de Content. Vos réponses sont conservées ici ; réessayez et elles ne seront envoyées qu'une fois.",
+    continueWithShown: "Continuer avec ces réponses",
     copied: "Copié",
     copyFailed: "Impossible de copier le lien.",
     copyLink: "Copier le lien",
     defaultThanks: "Merci, vos réponses ont été envoyées.",
+    draftLoadFailed:
+      "Impossible de charger les réponses enregistrées dans votre compte.",
     draftSaveFailed:
       "Impossible d'enregistrer dans votre compte ; conservées dans ce navigateur.",
     formChanged:
@@ -171,6 +191,7 @@ const translations: Record<
       "Ce lien de formulaire ne fonctionne pas. Demandez un nouveau lien à la personne qui l'a partagé.",
     linkLabel: "Lien",
     loadFailed: "Impossible de charger les paramètres de ce formulaire.",
+    loadingSaved: "Chargement des réponses enregistrées dans votre compte…",
     needsChanges: "Certaines réponses doivent être revues.",
     newLink: "Créer un nouveau lien",
     newLinkConfirm: "Créer un nouveau lien",
@@ -178,6 +199,8 @@ const translations: Record<
       "Le lien actuel cessera de fonctionner. Les personnes à qui vous l'avez envoyé auront besoin du nouveau.",
     newLinkTitle: "Créer un nouveau lien ?",
     noQuestions: "Ce formulaire n'a pas encore de questions.",
+    nowRecordsYou:
+      "Ce formulaire enregistre désormais qui vous êtes : rien n'a été envoyé. Vérifiez en tant que qui vous répondez, puis envoyez à nouveau.",
     oneAnswerPerPerson: "Une réponse par personne",
     openLink: "Ouvrir le formulaire",
     organizationOnly:
@@ -215,6 +238,8 @@ const translations: Record<
     answeringAnonymouslySignedIn:
       "Deine Antworten sind anonym, auch wenn du angemeldet bist.",
     answeringAs: "Du antwortest als {{email}}.",
+    answeringChanged:
+      "Wer antwortet, hat sich geändert, daher wurde nichts gesendet oder gespeichert. Bereits eingegebene Antworten bleiben in diesem Browser für die Person, die sie eingegeben hat.",
     audienceAnonymous: "Alle mit dem Link, anonym",
     audienceOrganization: "Personen in deiner Organisation, die sich anmelden",
     audienceSignedIn: "Alle mit dem Link, die sich anmelden",
@@ -224,10 +249,13 @@ const translations: Record<
     closed: "Dieses Formular nimmt gerade keine Antworten an.",
     connectionDropped:
       "Die Verbindung brach ab, bevor Content geantwortet hat. Deine Antworten bleiben hier; versuche es erneut, sie werden nur einmal gesendet.",
+    continueWithShown: "Mit diesen Antworten fortfahren",
     copied: "Kopiert",
     copyFailed: "Der Link konnte nicht kopiert werden.",
     copyLink: "Link kopieren",
     defaultThanks: "Danke, deine Antworten wurden gesendet.",
+    draftLoadFailed:
+      "Die in deinem Konto gespeicherten Antworten konnten nicht geladen werden.",
     draftSaveFailed:
       "Konnte nicht in deinem Konto gespeichert werden; in diesem Browser gespeichert.",
     formChanged:
@@ -239,6 +267,7 @@ const translations: Record<
     linkLabel: "Link",
     loadFailed:
       "Die Einstellungen dieses Formulars konnten nicht geladen werden.",
+    loadingSaved: "Die in deinem Konto gespeicherten Antworten werden geladen…",
     needsChanges: "Einige Antworten müssen noch einmal geprüft werden.",
     newLink: "Neuen Link erstellen",
     newLinkConfirm: "Neuen Link erstellen",
@@ -246,6 +275,8 @@ const translations: Record<
       "Der aktuelle Link funktioniert dann nicht mehr. Alle, denen du ihn geschickt hast, brauchen den neuen.",
     newLinkTitle: "Neuen Link erstellen?",
     noQuestions: "Dieses Formular hat noch keine Fragen.",
+    nowRecordsYou:
+      "Dieses Formular erfasst jetzt, wer du bist, daher wurde nichts gesendet. Prüfe, als wer du antwortest, und sende dann erneut.",
     oneAnswerPerPerson: "Eine Antwort pro Person",
     openLink: "Formular öffnen",
     organizationOnly:
@@ -285,6 +316,8 @@ const translations: Record<
     answeringAnonymouslySignedIn:
       "Suas respostas são anônimas, mesmo com você conectado.",
     answeringAs: "Respondendo como {{email}}.",
+    answeringChanged:
+      "Quem está respondendo mudou, então nada foi enviado nem salvo. As respostas já digitadas ficam neste navegador para quem as digitou.",
     audienceAnonymous: "Qualquer pessoa com o link, anonimamente",
     audienceOrganization: "Pessoas da sua organização que entrarem",
     audienceSignedIn: "Qualquer pessoa com o link que entrar",
@@ -294,10 +327,13 @@ const translations: Record<
     closed: "Este formulário não está aceitando respostas agora.",
     connectionDropped:
       "A conexão caiu antes de o Content responder. Suas respostas continuam aqui; tente de novo e elas serão enviadas só uma vez.",
+    continueWithShown: "Continuar com estas respostas",
     copied: "Copiado",
     copyFailed: "Não foi possível copiar o link.",
     copyLink: "Copiar link",
     defaultThanks: "Obrigado, suas respostas foram enviadas.",
+    draftLoadFailed:
+      "Não foi possível carregar as respostas salvas na sua conta.",
     draftSaveFailed:
       "Não foi possível salvar na sua conta; guardadas neste navegador.",
     formChanged:
@@ -308,6 +344,7 @@ const translations: Record<
       "Este link do formulário não funciona. Peça um novo link a quem o compartilhou.",
     linkLabel: "Link",
     loadFailed: "Não foi possível carregar as configurações deste formulário.",
+    loadingSaved: "Carregando as respostas salvas na sua conta…",
     needsChanges: "Algumas respostas precisam de outra olhada.",
     newLink: "Criar um novo link",
     newLinkConfirm: "Criar um novo link",
@@ -315,6 +352,8 @@ const translations: Record<
       "O link atual deixa de funcionar. Quem o recebeu vai precisar do novo.",
     newLinkTitle: "Criar um novo link?",
     noQuestions: "Este formulário ainda não tem perguntas.",
+    nowRecordsYou:
+      "Este formulário agora registra quem você é, então nada foi enviado. Confira como quem você está respondendo e envie de novo.",
     oneAnswerPerPerson: "Uma resposta por pessoa",
     openLink: "Abrir o formulário",
     organizationOnly:
@@ -350,6 +389,8 @@ const translations: Record<
     answeringAnonymously: "你的回答是匿名的。",
     answeringAnonymouslySignedIn: "即使你已登录，你的回答也是匿名的。",
     answeringAs: "以 {{email}} 的身份回答。",
+    answeringChanged:
+      "回答者已变更，因此没有发送或保存任何内容。已填写的回答会为填写者保留在此浏览器中。",
     audienceAnonymous: "任何拥有链接的人，匿名",
     audienceOrganization: "你所在组织中登录的成员",
     audienceSignedIn: "任何拥有链接并登录的人",
@@ -359,22 +400,27 @@ const translations: Record<
     closed: "此表单目前不接受回答。",
     connectionDropped:
       "在 Content 回应之前连接已中断。你的回答仍保存在这里；请重试，它们只会发送一次。",
+    continueWithShown: "使用这些回答继续",
     copied: "已复制",
     copyFailed: "无法复制链接。",
     copyLink: "复制链接",
     defaultThanks: "谢谢，你的回答已发送。",
+    draftLoadFailed: "无法加载保存在你账户中的回答。",
     draftSaveFailed: "无法保存到你的账户；已保存在此浏览器中。",
     formChanged: "你作答时此表单已更改。请检查你的回答，然后重新发送。",
     idempotencyConflict: "在你修改之前，你之前的回答已经发送。",
     linkBroken: "此表单链接无效。请向分享者索取新链接。",
     linkLabel: "链接",
     loadFailed: "无法加载此表单的设置。",
+    loadingSaved: "正在加载保存在你账户中的回答…",
     needsChanges: "有些回答需要再检查一下。",
     newLink: "生成新链接",
     newLinkConfirm: "生成新链接",
     newLinkDescription: "当前链接将失效。收到旧链接的人需要使用新链接。",
     newLinkTitle: "生成新链接？",
     noQuestions: "此表单还没有问题。",
+    nowRecordsYou:
+      "此表单现在会记录你的身份，因此没有发送任何内容。请确认你以什么身份回答，然后重新提交。",
     oneAnswerPerPerson: "每人回答一次",
     openLink: "打开表单",
     organizationOnly: "只有此表单所属组织的成员才能回答。",
@@ -408,6 +454,8 @@ const translations: Record<
     answeringAnonymously: "你的回答是匿名的。",
     answeringAnonymouslySignedIn: "即使你已登入，你的回答也是匿名的。",
     answeringAs: "以 {{email}} 的身分回答。",
+    answeringChanged:
+      "作答者已變更，因此沒有傳送或儲存任何內容。已填寫的回答會為填寫者保留在此瀏覽器中。",
     audienceAnonymous: "任何擁有連結的人，匿名",
     audienceOrganization: "你所在組織中登入的成員",
     audienceSignedIn: "任何擁有連結並登入的人",
@@ -417,22 +465,27 @@ const translations: Record<
     closed: "此表單目前不接受回答。",
     connectionDropped:
       "在 Content 回應前連線已中斷。你的回答仍保留在這裡；請重試，它們只會送出一次。",
+    continueWithShown: "使用這些回答繼續",
     copied: "已複製",
     copyFailed: "無法複製連結。",
     copyLink: "複製連結",
     defaultThanks: "謝謝，你的回答已送出。",
+    draftLoadFailed: "無法載入儲存在你帳戶中的回答。",
     draftSaveFailed: "無法儲存到你的帳戶；已保留在此瀏覽器中。",
     formChanged: "你作答時此表單已變更。請檢查你的回答，然後重新送出。",
     idempotencyConflict: "在你修改之前，你先前的回答已經送出。",
     linkBroken: "此表單連結無效。請向分享者索取新連結。",
     linkLabel: "連結",
     loadFailed: "無法載入此表單的設定。",
+    loadingSaved: "正在載入儲存在你帳戶中的回答…",
     needsChanges: "有些回答需要再檢查一下。",
     newLink: "產生新連結",
     newLinkConfirm: "產生新連結",
     newLinkDescription: "目前的連結將失效。收到舊連結的人需要使用新連結。",
     newLinkTitle: "產生新連結？",
     noQuestions: "此表單還沒有問題。",
+    nowRecordsYou:
+      "此表單現在會記錄你的身分，因此沒有傳送任何內容。請確認你以什麼身分作答，然後重新提交。",
     oneAnswerPerPerson: "每人回答一次",
     openLink: "開啟表單",
     organizationOnly: "只有此表單所屬組織的成員才能回答。",
@@ -467,6 +520,8 @@ const translations: Record<
     answeringAnonymously: "回答は匿名です。",
     answeringAnonymouslySignedIn: "サインインしていても、回答は匿名です。",
     answeringAs: "{{email}} として回答しています。",
+    answeringChanged:
+      "回答者が変わったため、何も送信・保存されていません。入力済みの回答は、入力した人のためにこのブラウザーに残っています。",
     audienceAnonymous: "リンクを知っている全員（匿名）",
     audienceOrganization: "サインインした組織のメンバー",
     audienceSignedIn: "リンクを知っていてサインインした全員",
@@ -476,10 +531,12 @@ const translations: Record<
     closed: "このフォームは現在回答を受け付けていません。",
     connectionDropped:
       "Content が応答する前に接続が切れました。回答はここに残っています。もう一度試すと、1 回だけ送信されます。",
+    continueWithShown: "この回答で続ける",
     copied: "コピーしました",
     copyFailed: "リンクをコピーできませんでした。",
     copyLink: "リンクをコピー",
     defaultThanks: "ありがとうございます。回答を送信しました。",
+    draftLoadFailed: "アカウントに保存された回答を読み込めませんでした。",
     draftSaveFailed:
       "アカウントに保存できませんでした。このブラウザに保存しています。",
     formChanged:
@@ -489,6 +546,7 @@ const translations: Record<
       "このフォームのリンクは使えません。共有した人に新しいリンクを頼んでください。",
     linkLabel: "リンク",
     loadFailed: "このフォームの設定を読み込めませんでした。",
+    loadingSaved: "アカウントに保存された回答を読み込んでいます…",
     needsChanges: "確認が必要な回答があります。",
     newLink: "新しいリンクを作成",
     newLinkConfirm: "新しいリンクを作成",
@@ -496,6 +554,8 @@ const translations: Record<
       "現在のリンクは使えなくなります。リンクを送った相手には新しいリンクが必要です。",
     newLinkTitle: "新しいリンクを作成しますか？",
     noQuestions: "このフォームにはまだ質問がありません。",
+    nowRecordsYou:
+      "このフォームは回答者を記録するようになったため、何も送信されていません。誰として回答するかを確認してから、もう一度送信してください。",
     oneAnswerPerPerson: "1 人 1 回答",
     openLink: "フォームを開く",
     organizationOnly: "このフォームが属する組織のメンバーだけが回答できます。",
@@ -531,6 +591,8 @@ const translations: Record<
     answeringAnonymously: "응답은 익명으로 전송됩니다.",
     answeringAnonymouslySignedIn: "로그인했더라도 응답은 익명입니다.",
     answeringAs: "{{email}}(으)로 응답합니다.",
+    answeringChanged:
+      "응답하는 사람이 바뀌어 아무것도 보내거나 저장하지 않았습니다. 이미 입력한 응답은 입력한 사람을 위해 이 브라우저에 남아 있습니다.",
     audienceAnonymous: "링크가 있는 누구나, 익명으로",
     audienceOrganization: "로그인한 조직 구성원",
     audienceSignedIn: "링크가 있고 로그인한 누구나",
@@ -540,10 +602,12 @@ const translations: Record<
     closed: "이 양식은 현재 응답을 받지 않습니다.",
     connectionDropped:
       "Content가 응답하기 전에 연결이 끊겼습니다. 응답은 여기에 남아 있으니 다시 시도하세요. 한 번만 전송됩니다.",
+    continueWithShown: "이 응답으로 계속",
     copied: "복사됨",
     copyFailed: "링크를 복사할 수 없습니다.",
     copyLink: "링크 복사",
     defaultThanks: "감사합니다. 응답이 전송되었습니다.",
+    draftLoadFailed: "계정에 저장된 응답을 불러오지 못했습니다.",
     draftSaveFailed: "계정에 저장하지 못했습니다. 이 브라우저에 보관됩니다.",
     formChanged:
       "응답하는 동안 이 양식이 바뀌었습니다. 응답을 확인한 뒤 다시 보내세요.",
@@ -552,6 +616,7 @@ const translations: Record<
       "이 양식 링크는 작동하지 않습니다. 공유한 사람에게 새 링크를 요청하세요.",
     linkLabel: "링크",
     loadFailed: "이 양식의 설정을 불러올 수 없습니다.",
+    loadingSaved: "계정에 저장된 응답을 불러오는 중…",
     needsChanges: "다시 확인해야 할 응답이 있습니다.",
     newLink: "새 링크 만들기",
     newLinkConfirm: "새 링크 만들기",
@@ -559,6 +624,8 @@ const translations: Record<
       "현재 링크는 더 이상 작동하지 않습니다. 링크를 받은 사람에게는 새 링크가 필요합니다.",
     newLinkTitle: "새 링크를 만들까요?",
     noQuestions: "이 양식에는 아직 질문이 없습니다.",
+    nowRecordsYou:
+      "이제 이 양식은 응답자가 누구인지 기록하므로 아무것도 보내지 않았습니다. 누구로 응답하는지 확인한 뒤 다시 제출하세요.",
     oneAnswerPerPerson: "한 사람당 한 번 응답",
     openLink: "양식 열기",
     organizationOnly: "이 양식이 속한 조직의 구성원만 응답할 수 있습니다.",
@@ -594,6 +661,8 @@ const translations: Record<
     answeringAnonymously: "आपके जवाब गुमनाम हैं।",
     answeringAnonymouslySignedIn: "आप साइन इन हैं, फिर भी आपके जवाब गुमनाम हैं।",
     answeringAs: "{{email}} के रूप में जवाब दे रहे हैं।",
+    answeringChanged:
+      "जवाब देने वाला बदल गया, इसलिए कुछ भी भेजा या सहेजा नहीं गया। पहले से लिखे जवाब इस ब्राउज़र में उन्हें लिखने वाले के लिए रखे गए हैं।",
     audienceAnonymous: "लिंक वाला कोई भी व्यक्ति, गुमनाम रूप से",
     audienceOrganization: "आपके संगठन के लोग जो साइन इन करें",
     audienceSignedIn: "लिंक वाला कोई भी व्यक्ति जो साइन इन करे",
@@ -603,10 +672,12 @@ const translations: Record<
     closed: "यह फ़ॉर्म अभी जवाब स्वीकार नहीं कर रहा है।",
     connectionDropped:
       "Content के जवाब देने से पहले कनेक्शन टूट गया। आपके जवाब यहीं हैं; फिर से कोशिश करें, वे सिर्फ़ एक बार भेजे जाएंगे।",
+    continueWithShown: "इन जवाबों के साथ जारी रखें",
     copied: "कॉपी किया गया",
     copyFailed: "लिंक कॉपी नहीं किया जा सका।",
     copyLink: "लिंक कॉपी करें",
     defaultThanks: "धन्यवाद, आपके जवाब भेज दिए गए।",
+    draftLoadFailed: "आपके खाते में सहेजे गए जवाब लोड नहीं हो सके।",
     draftSaveFailed: "आपके खाते में सहेजा नहीं जा सका; इस ब्राउज़र में रखे गए हैं।",
     formChanged:
       "आपके जवाब देते समय यह फ़ॉर्म बदल गया। अपने जवाब जांचें, फिर दोबारा भेजें।",
@@ -615,6 +686,7 @@ const translations: Record<
       "यह फ़ॉर्म लिंक काम नहीं करता। जिसने इसे साझा किया है उससे नया लिंक मांगें।",
     linkLabel: "लिंक",
     loadFailed: "इस फ़ॉर्म की सेटिंग लोड नहीं हो सकीं।",
+    loadingSaved: "आपके खाते में सहेजे गए जवाब लोड हो रहे हैं…",
     needsChanges: "कुछ जवाबों को फिर से देखना होगा।",
     newLink: "नया लिंक बनाएं",
     newLinkConfirm: "नया लिंक बनाएं",
@@ -622,6 +694,8 @@ const translations: Record<
       "मौजूदा लिंक काम करना बंद कर देगा। जिन्हें आपने इसे भेजा है, उन्हें नए लिंक की ज़रूरत होगी।",
     newLinkTitle: "नया लिंक बनाएं?",
     noQuestions: "इस फ़ॉर्म में अभी कोई सवाल नहीं है।",
+    nowRecordsYou:
+      "यह फ़ॉर्म अब दर्ज करता है कि आप कौन हैं, इसलिए कुछ भी नहीं भेजा गया। देखें कि आप किस रूप में जवाब दे रहे हैं, फिर दोबारा सबमिट करें।",
     oneAnswerPerPerson: "हर व्यक्ति का एक जवाब",
     openLink: "फ़ॉर्म खोलें",
     organizationOnly: "सिर्फ़ उसी संगठन के लोग जवाब दे सकते हैं जिसका यह फ़ॉर्म है।",
@@ -657,6 +731,8 @@ const translations: Record<
     answeringAnonymously: "إجاباتك مجهولة الهوية.",
     answeringAnonymouslySignedIn: "إجاباتك مجهولة الهوية، رغم أنك مسجّل الدخول.",
     answeringAs: "تجيب بصفتك {{email}}.",
+    answeringChanged:
+      "تغيّر من يجيب، لذا لم يُرسَل أو يُحفَظ أي شيء. تبقى الإجابات المكتوبة في هذا المتصفح لمن كتبها.",
     audienceAnonymous: "أي شخص لديه الرابط، دون الكشف عن هويته",
     audienceOrganization: "أشخاص في مؤسستك يسجّلون الدخول",
     audienceSignedIn: "أي شخص لديه الرابط ويسجّل الدخول",
@@ -666,10 +742,12 @@ const translations: Record<
     closed: "لا يقبل هذا النموذج إجابات حاليًا.",
     connectionDropped:
       "انقطع الاتصال قبل أن يرد Content. إجاباتك محفوظة هنا؛ أعد المحاولة وستُرسل مرة واحدة فقط.",
+    continueWithShown: "المتابعة بهذه الإجابات",
     copied: "تم النسخ",
     copyFailed: "تعذّر نسخ الرابط.",
     copyLink: "نسخ الرابط",
     defaultThanks: "شكرًا، تم إرسال إجاباتك.",
+    draftLoadFailed: "تعذّر تحميل الإجابات المحفوظة في حسابك.",
     draftSaveFailed: "تعذّر الحفظ في حسابك؛ محفوظة في هذا المتصفح.",
     formChanged:
       "تغيّر هذا النموذج أثناء إجابتك. راجع إجاباتك، ثم أرسلها مرة أخرى.",
@@ -677,6 +755,7 @@ const translations: Record<
     linkBroken: "رابط هذا النموذج لا يعمل. اطلب رابطًا جديدًا ممن شاركه.",
     linkLabel: "الرابط",
     loadFailed: "تعذّر تحميل إعدادات هذا النموذج.",
+    loadingSaved: "جارٍ تحميل الإجابات المحفوظة في حسابك…",
     needsChanges: "تحتاج بعض الإجابات إلى مراجعة.",
     newLink: "إنشاء رابط جديد",
     newLinkConfirm: "إنشاء رابط جديد",
@@ -684,6 +763,8 @@ const translations: Record<
       "سيتوقف الرابط الحالي عن العمل. سيحتاج كل من أرسلته إليه إلى الرابط الجديد.",
     newLinkTitle: "إنشاء رابط جديد؟",
     noQuestions: "لا يحتوي هذا النموذج على أسئلة بعد.",
+    nowRecordsYou:
+      "أصبح هذا النموذج يسجّل هويتك، لذا لم يُرسَل أي شيء. تحقّق من الهوية التي تجيب بها، ثم أرسل مرة أخرى.",
     oneAnswerPerPerson: "إجابة واحدة لكل شخص",
     openLink: "فتح النموذج",
     organizationOnly:

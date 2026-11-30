@@ -18,6 +18,8 @@ const mocks = vi.hoisted(() => ({
   session: { current: null as { email: string } | null },
   sessionStatus: { current: null as string | null },
   queries: [] as Array<{ name: string; options: unknown }>,
+  params: [] as Array<{ name: string; params: unknown }>,
+  invalidate: vi.fn(async () => {}),
   help: new Map<string, string>(),
 }));
 
@@ -28,10 +30,11 @@ vi.mock("@agent-native/core/client/i18n", () => ({
 vi.mock("@agent-native/core/client/hooks", () => ({
   useActionQuery: (
     name: string,
-    _params: unknown,
+    params: unknown,
     options?: { enabled?: boolean },
   ) => {
     mocks.queries.push({ name, options });
+    mocks.params.push({ name, params });
     const waiting = { data: undefined, isPending: true, refetch: vi.fn() };
     if (options?.enabled === false) return waiting;
     if (name === "get-content-form") return mocks.read.current;
@@ -44,6 +47,7 @@ vi.mock("@agent-native/core/client/hooks", () => ({
     return waiting;
   },
   callAction: mocks.callAction,
+  notifySessionInvalidated: () => mocks.invalidate(),
   useSession: () => ({
     session: mocks.session.current,
     status:
@@ -211,6 +215,9 @@ beforeEach(() => {
   mocks.session.current = null;
   mocks.sessionStatus.current = null;
   mocks.queries.length = 0;
+  mocks.params.length = 0;
+  mocks.invalidate.mockReset();
+  mocks.invalidate.mockResolvedValue(undefined);
   window.sessionStorage.clear();
   mocks.help.clear();
   mocks.help.set("bedtime", "Your usual time on a weeknight");
@@ -527,6 +534,7 @@ describe("a form's link page", () => {
         { question: "name", value: "Sam, from my laptop" },
         { question: "bedtime", value: "2026-11-28" },
       ],
+      answeringAs: "sam@sleeplab.test",
     });
   });
 
@@ -853,5 +861,236 @@ describe("sending a form's answers", () => {
 
     expect(container.textContent).toContain("formShare.alreadyAnswered");
     expect(window.localStorage.getItem(key)).toBeNull();
+  });
+});
+
+function senderChanged() {
+  return Object.assign(new Error("sender changed"), {
+    status: 409,
+    errorCode: "sender_changed",
+  });
+}
+
+function alertText() {
+  return [...container.querySelectorAll('[role="alert"]')]
+    .map((alert) => alert.textContent)
+    .join(" ");
+}
+
+describe("when who's answering changes under the page", () => {
+  it("sends nothing as the person when the form starts recording who they are, and keeps their answers", async () => {
+    mocks.session.current = { email: "sam@sleeplab.test" };
+    mocks.callAction.mockRejectedValueOnce(senderChanged());
+    mocks.invalidate.mockImplementation(async () => {
+      mocks.read.current = signedInForm();
+    });
+    await show();
+    expect(container.textContent).toContain(
+      "formShare.answeringAnonymouslySignedIn",
+    );
+    type(input("name"), "Sam");
+    type(input("bedtime"), "2026-11-29");
+    await press("formShare.submit");
+
+    expect(submitCalls()[0]?.[1]).toMatchObject({ answeringAs: "anonymous" });
+    expect(mocks.invalidate).toHaveBeenCalledTimes(1);
+    expect(alertText()).toContain("formShare.nowRecordsYou");
+    expect(input("name")?.value).toBe("Sam");
+    expect(container.textContent).toContain(
+      'formShare.answeringAs {"email":"sam@sleeplab.test"}',
+    );
+    expect(submitCalls()).toHaveLength(1);
+
+    mocks.callAction.mockResolvedValueOnce({
+      outcome: "submitted",
+      replayed: false,
+      message: "",
+      receipt: receipt({
+        sender: { kind: "signed_in", email: "sam@sleeplab.test" },
+      }),
+    });
+    await press("formShare.submit");
+    const [first, second] = submitCalls().map(
+      ([, params]) => params as Record<string, unknown>,
+    );
+    expect(second).toEqual({ ...first, answeringAs: "sam@sleeplab.test" });
+  });
+
+  it("saves and sends nothing for an account signed in under it, and keeps the first account's answers in this browser", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    mocks.session.current = { email: "sam@sleeplab.test" };
+    mocks.read.current = signedInForm();
+    mocks.callAction.mockRejectedValue(senderChanged());
+    mocks.invalidate.mockImplementation(async () => {
+      mocks.session.current = { email: "riley@sleeplab.test" };
+    });
+    await show();
+    type(input("name"), "Sam's answer");
+    await act(async () => {
+      vi.advanceTimersByTime(1_000);
+    });
+    await act(async () => {
+      vi.advanceTimersByTime(1_000);
+    });
+
+    expect(mocks.callAction.mock.calls).toEqual([
+      [
+        "save-content-form-draft",
+        expect.objectContaining({ answeringAs: "sam@sleeplab.test" }),
+      ],
+    ]);
+    expect(mocks.invalidate).toHaveBeenCalledTimes(1);
+    expect(container.textContent).toContain(
+      'formShare.answeringAs {"email":"riley@sleeplab.test"}',
+    );
+    expect(input("name")?.value).toBe("");
+    expect(alertText()).toContain("formShare.answeringChanged");
+    expect(
+      JSON.parse(
+        window.localStorage.getItem(
+          `${FORM_LINK_DRAFT_PREFIX}${TOKEN}:account:sam@sleeplab.test`,
+        ) ?? "{}",
+      ),
+    ).toMatchObject({ answers: { name: "Sam's answer" } });
+    const reads = mocks.params.filter(
+      ({ name }) => name === "get-content-form",
+    );
+    expect(reads[reads.length - 1]).toMatchObject({
+      params: { answeringAs: "riley@sleeplab.test" },
+    });
+  });
+
+  it("reads the form again as whoever is signed in when its read names someone else", async () => {
+    mocks.session.current = { email: "sam@sleeplab.test" };
+    mocks.read.current = refused("sender_changed");
+    mocks.invalidate.mockImplementation(async () => {
+      mocks.session.current = { email: "riley@sleeplab.test" };
+      mocks.read.current = signedInForm();
+    });
+    await show();
+    await act(async () => {});
+
+    expect(mocks.params).toContainEqual({
+      name: "get-content-form",
+      params: { link: TOKEN, answeringAs: "sam@sleeplab.test" },
+    });
+    expect(mocks.invalidate).toHaveBeenCalledTimes(1);
+    expect(container.textContent).toContain(
+      'formShare.answeringAs {"email":"riley@sleeplab.test"}',
+    );
+  });
+});
+
+describe("a send whose outcome isn't known", () => {
+  it("retries the exact answers it sent after the editor removes an answered question, so one record is made", async () => {
+    mocks.callAction.mockRejectedValueOnce(new TypeError("Failed to fetch"));
+    await show();
+    type(input("name"), "Ada");
+    type(input("bedtime"), "2026-11-29");
+    await act(async () => {
+      container
+        .querySelector<HTMLButtonElement>('[role="radio"][value="badly"]')
+        ?.click();
+    });
+    await press("formShare.submit");
+    expect(alertText()).toContain("formShare.connectionDropped");
+
+    const form = studyForm();
+    mocks.read.current = loaded(
+      studyForm({
+        canvas: form.canvas?.split("\n").slice(0, 3).join("\n") ?? null,
+        questions: form.questions.filter(({ key }) => key !== "sleep"),
+      }),
+    );
+    mocks.callAction.mockResolvedValueOnce({
+      outcome: "submitted",
+      replayed: true,
+      message: "",
+      receipt: receipt(),
+    });
+    await reopen();
+
+    expect(input("sleep")).toBeNull();
+    expect(alertText()).toContain("formShare.connectionDropped");
+    expect(
+      container.querySelector(".form-canvas--fill")?.hasAttribute("inert"),
+    ).toBe(true);
+    await press("formShare.retry");
+
+    const [first, retried] = submitCalls().map(([, params]) => params);
+    expect(retried).toEqual(first);
+    expect(retried).toMatchObject({
+      answers: expect.arrayContaining([{ question: "sleep", value: "badly" }]),
+    });
+    expect(container.querySelector("h1")?.textContent).toBe(
+      "Thanks! We'll email you about your first night.",
+    );
+  });
+});
+
+describe("a second device's first visit", () => {
+  it("holds Submit until the answers saved to the account have loaded", async () => {
+    mocks.session.current = { email: "sam@sleeplab.test" };
+    mocks.read.current = signedInForm();
+    mocks.draft.current = { isPending: true, data: undefined };
+    mocks.callAction.mockResolvedValue({
+      outcome: "submitted",
+      replayed: false,
+      message: "",
+      receipt: receipt(),
+    });
+    await show();
+
+    expect(button("formShare.submit")?.disabled).toBe(true);
+    expect(container.textContent).toContain("formShare.loadingSaved");
+    await act(async () => {
+      container.querySelector("form")?.requestSubmit();
+    });
+    expect(submitCalls()).toHaveLength(0);
+
+    mocks.draft.current = {
+      isPending: false,
+      data: {
+        answers: [{ question: "name", value: "Sam, from my laptop" }],
+        updatedAt: new Date().toISOString(),
+        expiresAt: new Date(Date.now() + 86_400_000).toISOString(),
+      },
+    };
+    await show();
+    expect(input("name")?.value).toBe("Sam, from my laptop");
+    await press("formShare.submit");
+    expect(submitCalls()[0]?.[1]).toMatchObject({
+      answers: [{ question: "name", value: "Sam, from my laptop" }],
+    });
+  });
+
+  it("says when the saved answers can't load, and sends only after the person chooses to go on", async () => {
+    mocks.session.current = { email: "sam@sleeplab.test" };
+    mocks.read.current = signedInForm();
+    const refetch = vi.fn();
+    mocks.draft.current = {
+      isPending: false,
+      isError: true,
+      data: undefined,
+      error: Object.assign(new Error("down"), { status: 503 }),
+      refetch,
+    };
+    mocks.callAction.mockResolvedValue({
+      outcome: "submitted",
+      replayed: false,
+      message: "",
+      receipt: receipt(),
+    });
+    await show();
+
+    expect(alertText()).toContain("formShare.draftLoadFailed");
+    expect(button("formShare.submit")?.disabled).toBe(true);
+    await press("formShare.retry");
+    expect(refetch).toHaveBeenCalled();
+
+    await press("formShare.continueWithShown");
+    expect(button("formShare.submit")?.disabled).toBe(false);
+    await press("formShare.submit");
+    expect(submitCalls()).toHaveLength(1);
   });
 });

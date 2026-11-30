@@ -1,17 +1,20 @@
 import { appBasePath } from "@agent-native/core/client/api-path";
 import {
   callAction,
+  notifySessionInvalidated,
   useActionQuery,
   useSession,
 } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import { signInJourney } from "@agent-native/core/shared";
 import { BlockRegistryProvider } from "@agent-native/toolkit/app/blocks";
-import type {
-  ContentFormDraft,
-  ContentFormProblem,
-  ContentFormRead,
-  ContentFormReceipt,
+import {
+  CONTENT_FORM_ANSWERING_ANONYMOUSLY,
+  type ContentFormAnswerEntry,
+  type ContentFormDraft,
+  type ContentFormProblem,
+  type ContentFormRead,
+  type ContentFormReceipt,
 } from "@shared/content-forms";
 import { formPageFillBlocks } from "@shared/form-canvas";
 import { withContentFormMediaLinks } from "@shared/form-link-canvas";
@@ -72,6 +75,16 @@ const VisualEditor = lazy(async () => {
 });
 
 const SERVER_DRAFT_DELAY_MS = 800;
+
+const UNSETTLED_REFUSALS: ReadonlySet<string> = new Set([
+  "form_not_found",
+  "form_unavailable",
+  "sign_in_required",
+  "organization_only",
+  "sender_changed",
+]);
+
+type SenderChange = "now_records_you" | "changed";
 
 interface ActionFailure {
   status?: unknown;
@@ -179,7 +192,10 @@ export function FormLinkPage({ token }: { token: string }) {
   const owner = formLinkDraftOwner(signedInEmail);
   const read = useActionQuery<ContentFormRead>(
     "get-content-form",
-    { link: token },
+    {
+      link: token,
+      answeringAs: signedInEmail ?? CONTENT_FORM_ANSWERING_ANONYMOUSLY,
+    },
     {
       enabled: known,
       queryKeyScope: [owner],
@@ -193,6 +209,37 @@ export function FormLinkPage({ token }: { token: string }) {
     if (title) document.title = title;
   }, [title]);
 
+  const [senderChange, setSenderChange] = useState<SenderChange | null>(null);
+  const [refreshingSender, setRefreshingSender] = useState(false);
+  const [senderRefreshes, setSenderRefreshes] = useState(0);
+  const refreshing = useRef(false);
+  const senderMoved = useCallback((change: SenderChange | null) => {
+    if (change) setSenderChange(change);
+    if (refreshing.current) return;
+    refreshing.current = true;
+    setRefreshingSender(true);
+    void notifySessionInvalidated().finally(() => {
+      refreshing.current = false;
+      setRefreshingSender(false);
+      setSenderRefreshes((count) => count + 1);
+    });
+  }, []);
+  const refetchedFor = useRef(0);
+  useEffect(() => {
+    if (senderRefreshes === refetchedFor.current) return;
+    refetchedFor.current = senderRefreshes;
+    void read.refetch();
+  }, [read, senderRefreshes]);
+  const readMoved =
+    read.isError && errorCodeOf(read.error) === "sender_changed";
+  const hadForm = read.data !== undefined;
+  const [movedFor, setMovedFor] = useState<string | null>(null);
+  useEffect(() => {
+    if (!readMoved || movedFor === owner) return;
+    setMovedFor(owner);
+    senderMoved(hadForm ? "changed" : null);
+  }, [hadForm, movedFor, owner, readMoved, senderMoved]);
+
   if (status === "unavailable") {
     return (
       <main className="flex min-h-screen bg-background">
@@ -200,7 +247,13 @@ export function FormLinkPage({ token }: { token: string }) {
       </main>
     );
   }
-  if (!known || read.isPending) return <FormLinkSkeleton />;
+  if (
+    !known ||
+    read.isPending ||
+    (readMoved && (refreshingSender || movedFor !== owner))
+  ) {
+    return <FormLinkSkeleton />;
+  }
   if (read.isError) {
     const code = errorCodeOf(read.error);
     if (code === "form_not_found") {
@@ -244,8 +297,8 @@ export function FormLinkPage({ token }: { token: string }) {
     return (
       <main className="flex min-h-screen bg-background">
         <QueryErrorState
-          onRetry={() => void read.refetch()}
-          retrying={read.isFetching}
+          onRetry={() => (readMoved ? senderMoved(null) : void read.refetch())}
+          retrying={read.isFetching || refreshingSender}
         />
       </main>
     );
@@ -258,12 +311,16 @@ export function FormLinkPage({ token }: { token: string }) {
       read={read.data}
       signedInEmail={signedInEmail}
       reload={() => void read.refetch()}
+      senderChange={senderChange}
+      onSenderChanged={senderMoved}
+      onSend={() => setSenderChange(null)}
     />
   );
 }
 
 type Failure =
   | { kind: "needs_changes"; problems: ContentFormProblem[] }
+  | { kind: "sender_changed"; change: SenderChange }
   | { kind: "too_many"; seconds: number }
   | { kind: "connection" }
   | { kind: "changed" }
@@ -345,7 +402,8 @@ function SentLine({ receipt }: { receipt: ContentFormReceipt }) {
 }
 
 interface DraftSaveRequest {
-  entries: ReturnType<typeof formLinkAnswerEntries>;
+  entries: ContentFormAnswerEntry[];
+  answeringAs: string;
   sequence: number;
 }
 
@@ -355,12 +413,18 @@ function FormLinkAnswering({
   read,
   signedInEmail,
   reload,
+  senderChange,
+  onSenderChanged,
+  onSend,
 }: {
   token: string;
   owner: string;
   read: ContentFormRead;
   signedInEmail: string | null;
   reload: () => void;
+  senderChange: SenderChange | null;
+  onSenderChanged: (change: SenderChange) => void;
+  onSend: () => void;
 }) {
   const t = useT();
   const storage = useMemo(() => formLinkBrowserStorage(), []);
@@ -383,6 +447,11 @@ function FormLinkAnswering({
       ? initial.draft.idempotencyKey
       : newFormLinkIdempotencyKey(),
   );
+  const [attempt, setAttempt] = useState<ContentFormAnswerEntry[] | null>(() =>
+    initial.status === "draft" ? (initial.draft.attempt ?? null) : null,
+  );
+  const attemptRef = useRef(attempt);
+  attemptRef.current = attempt;
   const [browserKeeps, setBrowserKeeps] = useState(
     initial.status !== "unavailable",
   );
@@ -391,7 +460,11 @@ function FormLinkAnswering({
   );
   const touched = useRef(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [failure, setFailure] = useState<Failure | null>(null);
+  const [failure, setFailure] = useState<Failure | null>(() =>
+    initial.status === "draft" && initial.draft.attempt
+      ? { kind: "connection" }
+      : null,
+  );
   const [receipt, setReceipt] = useState<ContentFormReceipt | null>(null);
   const [pending, setPending] = useState(false);
   const sending = useRef(false);
@@ -402,38 +475,50 @@ function FormLinkAnswering({
   } | null>(null);
   const saveSequence = useRef(0);
   const unmounted = useRef(false);
+  const halted = useRef(false);
   const saveQueue = useRef<LatestWinsQueue<string, DraftSaveRequest> | null>(
     null,
   );
   const draftSaves = useCallback(() => {
     saveQueue.current ??= createLatestWinsQueue<string, DraftSaveRequest>(
       async (link, request) => {
-        if (unmounted.current) return;
+        if (unmounted.current || halted.current) return;
         await callAction("save-content-form-draft", {
           link,
           answers: request.entries,
+          answeringAs: request.answeringAs,
         });
         if (request.sequence === saveSequence.current) setDraftSave("saved");
       },
-      (_link, request) => {
+      (_link, request, error) => {
+        if (errorCodeOf(error) === "sender_changed") {
+          halted.current = true;
+          setDraftSave("idle");
+          onSenderChanged("changed");
+          return;
+        }
         if (request.sequence === saveSequence.current) setDraftSave("failed");
       },
     );
     return saveQueue.current;
-  }, []);
+  }, [onSenderChanged]);
   const rootRef = useRef<HTMLDivElement>(null);
   const thanksRef = useRef<HTMLHeadingElement>(null);
   const alertRef = useRef<HTMLDivElement>(null);
   const [generation, setGeneration] = useState(0);
 
   const refusal = read.answering.refusal;
+  const answeringAs =
+    read.answering.as === "signed_in" && signedInEmail
+      ? signedInEmail
+      : CONTENT_FORM_ANSWERING_ANONYMOUSLY;
   const serverDrafts =
     read.answering.as === "signed_in" &&
     read.answering.canSubmit &&
     !!signedInEmail;
   const serverDraft = useActionQuery<ContentFormDraft | null>(
     "get-content-form-draft",
-    { link: token },
+    { link: token, answeringAs },
     {
       enabled: serverDrafts,
       queryKeyScope: [owner],
@@ -442,19 +527,35 @@ function FormLinkAnswering({
       staleTime: Number.POSITIVE_INFINITY,
     },
   );
+  const [draftApplied, setDraftApplied] = useState(false);
+  const [draftSkipped, setDraftSkipped] = useState(false);
 
   useEffect(() => {
     const draft = serverDraft.data;
-    if (!draft || touched.current) return;
+    if (draft === undefined) return;
     if (
-      draftAt.current &&
-      Date.parse(draftAt.current) >= Date.parse(draft.updatedAt)
+      draft &&
+      !touched.current &&
+      !(
+        draftAt.current &&
+        Date.parse(draftAt.current) >= Date.parse(draft.updatedAt)
+      )
     ) {
-      return;
+      draftAt.current = draft.updatedAt;
+      setAnswers(formLinkAnswersFromEntries(read.questions, draft.answers));
     }
-    draftAt.current = draft.updatedAt;
-    setAnswers(formLinkAnswersFromEntries(read.questions, draft.answers));
+    setDraftApplied(true);
   }, [read.questions, serverDraft.data]);
+
+  const draftError = serverDraft.isError ? serverDraft.error : null;
+  const draftMoved = errorCodeOf(draftError) === "sender_changed";
+  useEffect(() => {
+    if (draftMoved) onSenderChanged("changed");
+  }, [draftMoved, onSenderChanged]);
+  const draftLoading =
+    serverDrafts && !draftApplied && !draftSkipped && !draftError;
+  const draftUnread =
+    serverDrafts && !draftApplied && !draftSkipped && !!draftError;
 
   useEffect(() => {
     if (refusal?.code === "already_answered") {
@@ -511,6 +612,7 @@ function FormLinkAnswering({
       setDraftSave("saving");
       const request = {
         entries: formLinkAnswerEntries(read.questions, next),
+        answeringAs,
         sequence: saveSequence.current,
       };
       saveTimer.current = {
@@ -518,7 +620,7 @@ function FormLinkAnswering({
         timer: setTimeout(flushDraftSave, SERVER_DRAFT_DELAY_MS),
       };
     },
-    [flushDraftSave, read.questions, serverDrafts],
+    [answeringAs, flushDraftSave, read.questions, serverDrafts],
   );
 
   useEffect(() => {
@@ -531,7 +633,11 @@ function FormLinkAnswering({
   }, []);
 
   const keep = useCallback(
-    (next: FormLinkAnswers, key: string) => {
+    (
+      next: FormLinkAnswers,
+      key: string,
+      sent: ContentFormAnswerEntry[] | null,
+    ) => {
       const updatedAt = new Date().toISOString();
       draftAt.current = updatedAt;
       setBrowserKeeps(
@@ -539,6 +645,7 @@ function FormLinkAnswering({
           answers: next,
           idempotencyKey: key,
           updatedAt,
+          ...(sent ? { attempt: sent } : {}),
         }),
       );
     },
@@ -551,12 +658,13 @@ function FormLinkAnswering({
   keyRef.current = idempotencyKey;
   const setAnswer = useCallback(
     (key: string, value: FormLinkAnswers[string]) => {
-      if (sending.current) return;
+      if (sending.current || attemptRef.current) return;
       touched.current = true;
+      halted.current = false;
       const next = { ...answersRef.current, [key]: value };
       answersRef.current = next;
       setAnswers(next);
-      keep(next, keyRef.current);
+      keep(next, keyRef.current, null);
       saveToAccount(next);
       setErrors((current) => {
         if (!(key in current)) return current;
@@ -610,23 +718,40 @@ function FormLinkAnswering({
     });
   };
 
+  function settle(key: string) {
+    attemptRef.current = null;
+    setAttempt(null);
+    keep(answersRef.current, key, null);
+  }
+
   async function send(key = idempotencyKey) {
-    if (sending.current || !questions) return;
+    if (sending.current || !questions || draftLoading || draftUnread) return;
     sending.current = true;
+    halted.current = false;
     setPending(true);
     setFailure(null);
-    const sent = answersRef.current;
-    keep(sent, key);
+    onSend();
+    const carried = attemptRef.current !== null && key === keyRef.current;
+    const entries =
+      carried && attemptRef.current
+        ? attemptRef.current
+        : formLinkAnswerEntries(read.questions, answersRef.current);
+    attemptRef.current = entries;
+    setAttempt(entries);
+    keep(answersRef.current, key, entries);
     flushDraftSave();
     try {
       await draftSaves().settled(token);
       const result = await callAction("submit-content-form", {
         link: token,
         idempotencyKey: key,
-        answers: formLinkAnswerEntries(read.questions, sent),
+        answers: entries,
+        answeringAs,
       });
       if (result.outcome === "submitted") {
         clearFormLinkBrowserDraft(storage, token, owner);
+        attemptRef.current = null;
+        setAttempt(null);
         setErrors({});
         setReceipt(result.receipt);
         reload();
@@ -634,6 +759,7 @@ function FormLinkAnswering({
         requestAnimationFrame(() => thanksRef.current?.focus());
         return;
       }
+      settle(key);
       const found = formLinkProblemsByQuestion(result.problems);
       setErrors(found);
       setFailure({
@@ -648,7 +774,23 @@ function FormLinkAnswering({
       const code = errorCodeOf(error);
       if (code === "already_answered") {
         clearFormLinkBrowserDraft(storage, token, owner);
+        attemptRef.current = null;
+        setAttempt(null);
         reload();
+        return;
+      }
+      const outcomeUnknown =
+        typeof failed.status !== "number" ||
+        failed.status >= 500 ||
+        (carried && UNSETTLED_REFUSALS.has(code ?? ""));
+      if (!outcomeUnknown) settle(key);
+      if (code === "sender_changed") {
+        onSenderChanged(
+          answeringAs === CONTENT_FORM_ANSWERING_ANONYMOUSLY
+            ? "now_records_you"
+            : "changed",
+        );
+        requestAnimationFrame(() => alertRef.current?.focus());
         return;
       }
       const next: Failure =
@@ -691,6 +833,8 @@ function FormLinkAnswering({
   function startOver() {
     const key = newFormLinkIdempotencyKey();
     touched.current = true;
+    attemptRef.current = null;
+    setAttempt(null);
     setReceipt(null);
     setAnswers({});
     setErrors({});
@@ -780,15 +924,17 @@ function FormLinkAnswering({
       : signedInEmail
         ? t("formShare.answeringAnonymouslySignedIn")
         : t("formShare.answeringAnonymously");
-  const kept = !browserKeeps
-    ? t("formShare.browserCantKeep")
-    : draftSave === "saving"
-      ? t("formShare.saving")
-      : draftSave === "failed"
-        ? t("formShare.draftSaveFailed")
-        : serverDrafts
-          ? t("formShare.savedEverywhere")
-          : t("formShare.savedHere");
+  const kept = draftLoading
+    ? t("formShare.loadingSaved")
+    : !browserKeeps
+      ? t("formShare.browserCantKeep")
+      : draftSave === "saving"
+        ? t("formShare.saving")
+        : draftSave === "failed"
+          ? t("formShare.draftSaveFailed")
+          : serverDrafts
+            ? t("formShare.savedEverywhere")
+            : t("formShare.savedHere");
   const noQuestions = read.questions.length === 0;
 
   return (
@@ -801,7 +947,10 @@ function FormLinkAnswering({
               registry={formLinkBlockRegistry}
               ctx={blockContext}
             >
-              <div className="form-canvas--fill min-w-0" inert={pending}>
+              <div
+                className="form-canvas--fill min-w-0"
+                inert={pending || attempt !== null}
+              >
                 {canvas !== null ? (
                   <Suspense fallback={<Skeleton className="h-24 w-full" />}>
                     <VisualEditor
@@ -825,13 +974,43 @@ function FormLinkAnswering({
           }}
         >
           <FailureNotice
-            failure={failure}
+            failure={
+              senderChange
+                ? { kind: "sender_changed", change: senderChange }
+                : failure
+            }
             hasErrors={Object.keys(errors).length > 0}
             alertRef={alertRef}
             onRetry={() => void send()}
             onSendAsNew={sendAsNew}
             token={token}
           />
+          {draftUnread ? (
+            <div
+              role="alert"
+              className="grid gap-2 rounded-md border border-border bg-muted/35 px-3 py-2 text-sm text-foreground"
+            >
+              <p>{t("formShare.draftLoadFailed")}</p>
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => void serverDraft.refetch()}
+                >
+                  {t("formShare.retry")}
+                </Button>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setDraftSkipped(true)}
+                >
+                  {t("formShare.continueWithShown")}
+                </Button>
+              </div>
+            </div>
+          ) : null}
           {noQuestions ? (
             <p className="text-sm text-muted-foreground">
               {t("formShare.noQuestions")}
@@ -842,7 +1021,10 @@ function FormLinkAnswering({
             </p>
           ) : (
             <div>
-              <Button type="submit" disabled={pending}>
+              <Button
+                type="submit"
+                disabled={pending || draftLoading || draftUnread}
+              >
                 {pending ? t("formShare.sending") : t("formShare.submit")}
               </Button>
             </div>
@@ -856,6 +1038,37 @@ function FormLinkAnswering({
       </div>
     </FormLinkFrame>
   );
+}
+
+function failureMessage(
+  failure: Failure | null,
+  t: ReturnType<typeof useT>,
+): string {
+  switch (failure?.kind) {
+    case undefined:
+    case "needs_changes":
+      return t("formShare.needsChanges");
+    case "sender_changed":
+      return failure.change === "now_records_you"
+        ? t("formShare.nowRecordsYou")
+        : t("formShare.answeringChanged");
+    case "too_many":
+      return t("formShare.tooManyAnswers", { seconds: failure.seconds });
+    case "connection":
+      return t("formShare.connectionDropped");
+    case "changed":
+      return t("formShare.formChanged");
+    case "conflict":
+      return t("formShare.idempotencyConflict");
+    case "sign_in":
+      return t("formShare.signInAgain");
+    case "closed":
+      return t("formShare.closed");
+    case "gone":
+      return t("formShare.linkBroken");
+    case "other":
+      return t("formShare.sendFailed");
+  }
 }
 
 function FailureNotice({
@@ -875,24 +1088,7 @@ function FailureNotice({
 }) {
   const t = useT();
   if (!failure && !hasErrors) return null;
-  const message =
-    !failure || failure.kind === "needs_changes"
-      ? t("formShare.needsChanges")
-      : failure.kind === "too_many"
-        ? t("formShare.tooManyAnswers", { seconds: failure.seconds })
-        : failure.kind === "connection"
-          ? t("formShare.connectionDropped")
-          : failure.kind === "changed"
-            ? t("formShare.formChanged")
-            : failure.kind === "conflict"
-              ? t("formShare.idempotencyConflict")
-              : failure.kind === "sign_in"
-                ? t("formShare.signInAgain")
-                : failure.kind === "closed"
-                  ? t("formShare.closed")
-                  : failure.kind === "gone"
-                    ? t("formShare.linkBroken")
-                    : t("formShare.sendFailed");
+  const message = failureMessage(failure, t);
   const extra =
     failure?.kind === "needs_changes" ? failure.problems : ([] as const);
   return (

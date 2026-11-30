@@ -81,6 +81,28 @@ describe("form link browser drafts", () => {
     ).toEqual({ status: "none" });
   });
 
+  it("keeps a send's exact answers apart from the answers on the page until its outcome is known", () => {
+    const storage = memoryStorage();
+    const sent = [
+      { question: "name", value: "Ada" },
+      { question: "sleep", value: "badly" },
+    ];
+    writeFormLinkBrowserDraft(storage, TOKEN, SAM, {
+      ...draft({ name: "Ada" }),
+      attempt: sent,
+    });
+
+    expect(readFormLinkBrowserDraft(storage, TOKEN, SAM)).toMatchObject({
+      status: "draft",
+      draft: { answers: { name: "Ada" }, idempotencyKey: KEY, attempt: sent },
+    });
+    writeFormLinkBrowserDraft(storage, TOKEN, SAM, draft({ name: "Ada" }));
+    const settled = readFormLinkBrowserDraft(storage, TOKEN, SAM);
+    expect(settled.status === "draft" && "attempt" in settled.draft).toBe(
+      false,
+    );
+  });
+
   it("keeps each account's answers apart from another's and from signed-out answers", () => {
     const storage = memoryStorage();
     writeFormLinkBrowserDraft(storage, TOKEN, SAM, draft({ name: "Sam" }));
