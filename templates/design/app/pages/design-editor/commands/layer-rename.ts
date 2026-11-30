@@ -10,6 +10,7 @@ import type { Dispatch, SetStateAction } from "react";
 import { toast } from "sonner";
 
 import type { ClipboardContentMutationPublication } from "@/lib/clipboard-content-lineage";
+import { prettyScreenName } from "@/lib/screen-names";
 import { renameFilenamePreservingExtension } from "@/pages/design-editor/code-layer-state";
 import type { OverviewScreen } from "@/pages/design-editor/derive/overview-screens";
 import { TAB_ID } from "@/pages/design-editor/editor-session";
@@ -92,6 +93,9 @@ export function runLayerRename(
   if (!canEditDesign) return;
   const renamedFile = screenFiles.find((file) => file.id === layerId);
   if (renamedFile) {
+    // The row shows a display name ("Home"), so committing it unchanged must
+    // not rename the file after it.
+    if (name.trim() === prettyScreenName(renamedFile.filename)) return;
     const nextFilename = renameFilenamePreservingExtension(
       renamedFile.filename,
       name,

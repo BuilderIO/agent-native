@@ -68,16 +68,18 @@ export function runCreateScreenFrame(
     width: Math.max(64, Math.round(geometry.width)),
     height: Math.max(64, Math.round(geometry.height)),
   };
-  createFileMutation.mutate(
-    {
+  // mutate() runs its callbacks only for the latest call; the promise settles
+  // for every call.
+  void createFileMutation
+    .mutateAsync({
       designId: id,
       filename,
       content,
       fileType: "html",
       ifNameTaken: "next-free",
-    } as any,
-    {
-      onSuccess: (result: any) => {
+    } as any)
+    .then(
+      (result: any) => {
         const nextId = typeof result?.id === "string" ? result.id : null;
         const savedFilename = savedFilenameFromResult(result, filename);
         if (nextId) {
@@ -118,13 +120,12 @@ export function runCreateScreenFrame(
           });
         }
       },
-      onError: (error) => {
+      (error: unknown) => {
         toast.error(
           error instanceof Error
             ? error.message
             : t("designEditor.toasts.screenDuplicateError"),
         );
       },
-    },
-  );
+    );
 }

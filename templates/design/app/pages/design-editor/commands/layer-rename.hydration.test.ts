@@ -118,3 +118,26 @@ it("renames a screen whose source has not loaded", () => {
     expect.any(Object),
   );
 });
+
+it("does not rename the file when the shown screen name is committed unchanged", () => {
+  const files = [
+    { id: "one", filename: "index.html", fileType: "html", content: "saved" },
+  ];
+  const mutate = vi.fn();
+  runLayerRename(
+    {
+      canEditDesign: true,
+      files,
+      screenFiles: files,
+      serverFiles: files,
+      overviewScreens: [{ id: "one", sourceState: "ready" }],
+      designSourceType: "inline",
+      getScreenContent: () => "saved",
+      queryClient: new QueryClient(),
+      renameScreenMutation: { mutate },
+    } as unknown as Parameters<typeof runLayerRename>[0],
+    "one",
+    "Home",
+  );
+  expect(mutate).not.toHaveBeenCalled();
+});

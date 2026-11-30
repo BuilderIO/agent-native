@@ -666,6 +666,7 @@ import {
   clampZoomFactor,
   normalizeWheelDeltaPx,
   panAfterSurfaceLeftShift,
+  panAfterWindowResize,
   resolveExternalZoomAnchor,
   resolveZoomGestureDevice,
   type ZoomGestureDevice,
@@ -2080,6 +2081,9 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
   // surface's left edge moves while its width changes. Without compensating
   // pan.x by that left-edge delta, every board item appears to slide with the
   // chrome. Keep world content fixed in viewport/monitor coordinates.
+  //
+  // A window resize is the opposite case: monitor-fixed content slides off a
+  // narrower canvas, so keep the centre of the view centred instead.
   useLayoutEffect(() => {
     const surface = surfaceRef.current;
     if (!surface) return;
@@ -2094,22 +2098,45 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     const rect = surface.getBoundingClientRect();
     updateSize(rect.width, rect.height);
     let lastLeft = rect.left;
+    let lastSize = { width: rect.width, height: rect.height };
+    let lastWindow = { width: window.innerWidth, height: window.innerHeight };
     if (typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver((entries) => {
       const entry = entries[0];
       if (!entry) return;
       const box = entry.contentBoxSize?.[0];
-      if (box) {
-        updateSize(box.inlineSize, box.blockSize);
-      } else {
-        const contentRect = entry.contentRect;
-        updateSize(contentRect.width, contentRect.height);
-      }
+      const size = box
+        ? { width: box.inlineSize, height: box.blockSize }
+        : {
+            width: entry.contentRect.width,
+            height: entry.contentRect.height,
+          };
+      updateSize(size.width, size.height);
+      // A hidden surface measures empty; compare against the last real size.
+      if (size.width <= 0 || size.height <= 0) return;
+      const nextWindow = {
+        width: window.innerWidth,
+        height: window.innerHeight,
+      };
+      const windowResized =
+        nextWindow.width !== lastWindow.width ||
+        nextWindow.height !== lastWindow.height;
       const nextLeft = surface.getBoundingClientRect().left;
-      const deltaLeft = nextLeft - lastLeft;
+      const pan = panRef.current;
+      const nextPan = windowResized
+        ? panAfterWindowResize(pan, lastSize, size)
+        : panAfterSurfaceLeftShift(pan, nextLeft - lastLeft);
       lastLeft = nextLeft;
-      if (deltaLeft === 0) return;
-      panRef.current = panAfterSurfaceLeftShift(panRef.current, deltaLeft);
+      lastSize = size;
+      lastWindow = nextWindow;
+      if (nextPan === pan) return;
+      // An untouched auto-fit camera must still read as untouched afterwards,
+      // or the next added screen is not brought into view.
+      const autoFit = lineupRecenterCameraRef.current;
+      if (windowResized && autoFit.x === pan.x && autoFit.y === pan.y) {
+        lineupRecenterCameraRef.current = { ...autoFit, ...nextPan };
+      }
+      panRef.current = nextPan;
       applyViewToDomRef.current();
       setPan(panRef.current);
     });
