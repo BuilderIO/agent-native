@@ -35,7 +35,10 @@ import type { DesignMigrationResult } from "@/components/design/editor/MakeRealD
 import { useLocalhostWriteConsent } from "@/components/design/LocalhostWriteConsentDialog";
 import { deviceViewportFloorForWidth } from "@/components/design/multi-screen/frame-geometry";
 import { resolveScreenHeightMode } from "@/components/design/multi-screen/screen-height";
-import type { KScaleStyleChangesByFrameId } from "@/components/design/multi-screen/types";
+import type {
+  KScaleStyleChangesByFrameId,
+  MultiScreenCanvasProps,
+} from "@/components/design/multi-screen/types";
 import type { DeviceFrameType } from "@/components/design/types";
 import { type DesignEditorCommand } from "@/hooks/use-navigation-state";
 import {
@@ -388,6 +391,10 @@ export function useEditorActiveScreenAndGeometry({
     revealOnly?: boolean;
   } | null>(null);
   const cameraCommandNonceRef = useRef(0);
+  const applyCameraCommandRef =
+    useRef<
+      NonNullable<MultiScreenCanvasProps["applyCameraCommandRef"]>["current"]
+    >(null);
   const screenZoomByIdRef = useRef<Map<string, number>>(new Map());
   const [explicitOverviewCanvasZoom, setExplicitOverviewCanvasZoom] = useState<
     number | null
@@ -1910,6 +1917,7 @@ export function useEditorActiveScreenAndGeometry({
     setScreenZoom,
     cameraCommand,
     setCameraCommand,
+    applyCameraCommandRef,
     cameraCommandNonceRef,
     screenZoomByIdRef,
     explicitOverviewCanvasZoom,

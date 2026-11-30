@@ -225,6 +225,7 @@ export function useEditorClipboard({
   } = editorFilesAndSaving;
   const {
     setCameraCommand,
+    applyCameraCommandRef,
     cameraCommandNonceRef,
     responsiveEditScopeRef,
     exportCanvasFrameGeometryById,
@@ -1790,6 +1791,14 @@ export function useEditorClipboard({
   ]);
 
   const handleZoomToSelectionFit = useCallback(() => {
+    const fitCamera = (
+      fitBounds: NonNullable<
+        MultiScreenCanvasProps["cameraCommand"]
+      >["fitBounds"],
+    ) => {
+      const command = { fitBounds, nonce: ++cameraCommandNonceRef.current };
+      if (!applyCameraCommandRef.current?.(command)) setCameraCommand(command);
+    };
     const allFrames = withMeasuredFrameHeights(
       getAllScreenFrameEntries({
         overviewScreens,
@@ -1880,11 +1889,7 @@ export function useEditorClipboard({
         ...selectedLayerFrames,
       ]);
       if (!bounds) return;
-      cameraCommandNonceRef.current += 1;
-      setCameraCommand({
-        fitBounds: bounds,
-        nonce: cameraCommandNonceRef.current,
-      });
+      fitCamera(bounds);
       return;
     }
     const hasSelection = selectedIds.size > 0 || layerTargets.length > 0;
@@ -1899,14 +1904,13 @@ export function useEditorClipboard({
       setZoom(150);
       return;
     }
-    cameraCommandNonceRef.current += 1;
-    setCameraCommand({
-      fitBounds: bounds,
-      nonce: cameraCommandNonceRef.current,
-    });
+    fitCamera(bounds);
   }, [
+    applyCameraCommandRef,
     boardFileId,
     boardContentBounds,
+    cameraCommandNonceRef,
+    setCameraCommand,
     exportCanvasFrameGeometryById,
     overviewScreens,
     overviewSelectedScreenIds,

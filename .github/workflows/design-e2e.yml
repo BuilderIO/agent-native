@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   e2e:
-    name: Design editor render attribution during zoom
+    name: Design direct zoom fit benchmark
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -149,6 +149,10 @@ jobs:
         working-directory: templates/design
         timeout-minutes: 20
         run: pnpm build
+
+      - name: Verify canvas camera command behavior
+        working-directory: templates/design
+        run: pnpm exec vitest run app/components/design/MultiScreenCanvas.camera-command.test.tsx
 
       - name: Measure the runtime budget
         if: matrix.shard == 'runtime-budget'

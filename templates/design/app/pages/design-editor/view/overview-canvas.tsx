@@ -148,6 +148,7 @@ export function renderOverviewCanvas({
     overviewCanvasZoom,
     setExplicitOverviewCanvasZoom,
     cameraCommand,
+    applyCameraCommandRef,
     explicitOverviewCanvasZoom,
     interactDeviceName,
     interactDeviceSize,
@@ -284,6 +285,7 @@ export function renderOverviewCanvas({
               ? undefined
               : setExplicitOverviewCanvasZoom,
           cameraCommand,
+          applyCameraCommandRef,
           suppressLineupRecenter,
           preserveCameraOnScreenCountChange:
             explicitOverviewCanvasZoom !== null,

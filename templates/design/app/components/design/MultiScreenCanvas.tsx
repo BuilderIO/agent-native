@@ -859,6 +859,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
   camera: {
     onZoomChange,
     cameraCommand,
+    applyCameraCommandRef,
     suppressLineupRecenter,
     preserveCameraOnScreenCountChange = false,
     deferLineupZoomChange = false,
@@ -10657,43 +10658,13 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     [canvasZoom, chromeInsetLeft, chromeInsetRight, releaseWidgetFit],
   );
 
-  useEffect(() => {
-    if (!cameraCommand) {
-      pendingCameraCommandZoomRevisionRef.current = null;
-      return;
-    }
-    if (lastCameraCommandNonceRef.current === cameraCommand.nonce) return;
-
-    const pendingCommandRevision =
-      pendingCameraCommandZoomRevisionRef.current?.nonce === cameraCommand.nonce
-        ? pendingCameraCommandZoomRevisionRef.current.revision
-        : controlledZoomRevisionRef.current;
-    pendingCameraCommandZoomRevisionRef.current = {
-      nonce: cameraCommand.nonce,
-      revision: pendingCommandRevision,
-    };
-
-    let cancelled = false;
-    let retryFrame: number | null = null;
-    let retryCount = 0;
-    let resizeObserver: ResizeObserver | null = null;
-    const maxMeasureRetries = 30;
-
-    const commitPendingCameraCommand = () => {
-      if (
-        cancelled ||
-        lastCameraCommandNonceRef.current === cameraCommand.nonce
-      ) {
+  const applyCameraCommand = useCallback(
+    (cameraCommand: NonNullable<MultiScreenCanvasProps["cameraCommand"]>) => {
+      const lastHandled = lastCameraCommandNonceRef.current;
+      if (lastHandled !== null && lastHandled >= cameraCommand.nonce)
         return true;
-      }
       const rect = surfaceRef.current?.getBoundingClientRect();
       if (!rect || rect.width <= 0 || rect.height <= 0) return false;
-      if (controlledZoomRevisionRef.current !== pendingCommandRevision) {
-        lastCameraCommandNonceRef.current = cameraCommand.nonce;
-        pendingCameraCommandZoomRevisionRef.current = null;
-        resizeObserver?.disconnect();
-        return true;
-      }
       const availableWidth = Math.max(
         1,
         rect.width - chromeInsetLeft - chromeInsetRight,
@@ -10723,7 +10694,6 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
         ) {
           lastCameraCommandNonceRef.current = cameraCommand.nonce;
           pendingCameraCommandZoomRevisionRef.current = null;
-          resizeObserver?.disconnect();
           return true;
         }
         revealZoom = zoomRef.current;
@@ -10754,8 +10724,74 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       scheduleViewCommit();
       lastCameraCommandNonceRef.current = cameraCommand.nonce;
       pendingCameraCommandZoomRevisionRef.current = null;
-      resizeObserver?.disconnect();
       return true;
+    },
+    [
+      applyViewToDom,
+      scheduleViewCommit,
+      fitFocusedViewport,
+      releaseWidgetFit,
+      chromeInsetLeft,
+      chromeInsetRight,
+      zoom,
+    ],
+  );
+
+  useLayoutEffect(() => {
+    if (!applyCameraCommandRef) return;
+    applyCameraCommandRef.current = (command) => {
+      performance.mark("design-qa:direct-camera-start");
+      try {
+        return applyCameraCommand(command);
+      } finally {
+        performance.mark("design-qa:direct-camera-end");
+      }
+    };
+    return () => {
+      applyCameraCommandRef.current = null;
+    };
+  }, [applyCameraCommand, applyCameraCommandRef]);
+
+  useEffect(() => {
+    if (!cameraCommand) {
+      pendingCameraCommandZoomRevisionRef.current = null;
+      return;
+    }
+    if (
+      lastCameraCommandNonceRef.current !== null &&
+      lastCameraCommandNonceRef.current >= cameraCommand.nonce
+    )
+      return;
+
+    const pendingCommandRevision =
+      pendingCameraCommandZoomRevisionRef.current?.nonce === cameraCommand.nonce
+        ? pendingCameraCommandZoomRevisionRef.current.revision
+        : controlledZoomRevisionRef.current;
+    pendingCameraCommandZoomRevisionRef.current = {
+      nonce: cameraCommand.nonce,
+      revision: pendingCommandRevision,
+    };
+
+    let cancelled = false;
+    let retryFrame: number | null = null;
+    let retryCount = 0;
+    let resizeObserver: ResizeObserver | null = null;
+    const maxMeasureRetries = 30;
+
+    const commitPendingCameraCommand = () => {
+      if (cancelled) return true;
+      const lastHandled = lastCameraCommandNonceRef.current;
+      if (lastHandled !== null && lastHandled >= cameraCommand.nonce)
+        return true;
+      if (controlledZoomRevisionRef.current !== pendingCommandRevision) {
+        lastCameraCommandNonceRef.current = cameraCommand.nonce;
+        pendingCameraCommandZoomRevisionRef.current = null;
+        resizeObserver?.disconnect();
+        return true;
+      }
+      const applied = applyCameraCommand(cameraCommand);
+      if (applied) resizeObserver?.disconnect();
+      return applied;
     };
 
     const applyPendingCameraCommand = () => {
@@ -10794,13 +10830,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       if (retryFrame !== null) window.cancelAnimationFrame(retryFrame);
       resizeObserver?.disconnect();
     };
-  }, [
-    cameraCommand,
-    applyViewToDom,
-    scheduleViewCommit,
-    fitFocusedViewport,
-    releaseWidgetFit,
-  ]);
+  }, [cameraCommand, applyCameraCommand]);
 
   const markWheelGestureActive = useCallback(
     (zoomChangesChrome: boolean) => {

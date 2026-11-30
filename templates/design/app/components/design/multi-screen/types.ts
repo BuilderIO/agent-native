@@ -544,6 +544,12 @@ export interface MultiScreenCanvasProps {
     revealOnly?: boolean;
     nonce: number;
   } | null;
+  applyCameraCommandRef?: RefObject<
+    | ((
+        command: NonNullable<MultiScreenCanvasProps["cameraCommand"]>,
+      ) => boolean)
+    | null
+  >;
   suppressLineupRecenter?: {
     fromCount: number;
     addedCount: number;
@@ -647,6 +653,7 @@ export type MultiScreenCanvasBreakpointsProps = Pick<
 export type MultiScreenCanvasCameraProps = Pick<
   MultiScreenCanvasProps,
   | "cameraCommand"
+  | "applyCameraCommandRef"
   | "suppressLineupRecenter"
   | "preserveCameraOnScreenCountChange"
   | "deferLineupZoomChange"
