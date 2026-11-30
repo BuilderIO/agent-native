@@ -2,4 +2,4 @@
 "@agent-native/core": patch
 ---
 
-Add `registerCsrfExemptPath` so an app can exempt one exact `/api/*` path from the CSRF check. Use it only for routes that authenticate on the request itself and never read cookies, the session, or the signed-in user, such as public analytics ingestion.
+Add `registerCsrfExemptPath` so an app can exempt one exact `/api/*` path from the CSRF check, for routes that authenticate on the request itself, such as public analytics ingestion. Requests to an exempt path reach the handler with no cookies, and `getSession` returns no session for them.

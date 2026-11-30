@@ -263,6 +263,7 @@ import {
   markCredentialMembershipUnavailable,
   respondCredentialMembershipUnavailable,
 } from "./credential-membership-unavailable.js";
+import { isCsrfExemptRequest } from "./csrf.js";
 import { resolveDeployEnvironment } from "./deploy-environment.js";
 import { getSignInBlockingSettingKeys } from "./deploy-settings.js";
 import {
@@ -5385,6 +5386,7 @@ async function applyDeploymentSessionPolicy(
 }
 
 export async function getSession(event: H3Event): Promise<AuthSession | null> {
+  if (isCsrfExemptRequest(event)) return null;
   const ctx = event.context as {
     __anSessionCache?: Promise<AuthSession | null>;
   };

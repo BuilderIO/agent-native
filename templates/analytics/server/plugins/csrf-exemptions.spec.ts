@@ -1,6 +1,5 @@
 import { createCsrfMiddleware } from "@agent-native/core/testing";
 import {
-  H3Event,
   createApp,
   createRouter,
   defineEventHandler,
@@ -105,35 +104,4 @@ describe("analytics CSRF exemptions", () => {
       expect(res.status).toBe(403);
     },
   );
-
-  it("never reads the cookie or the session while recording", async () => {
-    const request = new Request(
-      `https://analytics.example.test${ANALYTICS_TRACK_PATH}`,
-      { method: "POST", headers: BEACON_HEADERS, body: BEACON_BODY },
-    );
-    const readHeader = request.headers.get.bind(request.headers);
-    const headerReads = vi
-      .spyOn(request.headers, "get")
-      .mockImplementation((name) => {
-        if (name.toLowerCase() === "cookie") {
-          throw new Error("track handler read the cookie header");
-        }
-        return readHeader(name);
-      });
-    const event = new H3Event(request);
-    Object.defineProperty(event.context, "__anSessionCache", {
-      get() {
-        throw new Error("track handler read the session");
-      },
-      set() {
-        throw new Error("track handler resolved the session");
-      },
-    });
-
-    const reply = await handleAnalyticsTrack(event);
-
-    expect(reply).toMatchObject({ success: true, accepted: 1 });
-    expect(event.res.status).toBe(202);
-    expect(headerReads).toHaveBeenCalled();
-  });
 });

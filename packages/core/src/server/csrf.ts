@@ -48,6 +48,7 @@ import {
   getMethod,
   getRequestHeader,
   setResponseStatus,
+  type H3Event,
 } from "h3";
 
 import { MCP_PUBLIC_ROUTE_PREFIX } from "../mcp/route-paths.js";
@@ -115,15 +116,9 @@ const EXACT_API_PATH = /^\/api(?:\/[A-Za-z0-9._~-]+)+$/;
 
 /**
  * Exempts one exact app `/api/*` path from the CSRF check. No patterns,
- * parameters, prefixes, or trailing slash.
- *
- * An exempt route receives cross-site, cookie-carrying POSTs with no
- * first-party marker, so it must never read cookies, the session, or the auth
- * user: it authenticates on something in the request itself, such as a public
- * ingestion key or a signature. A handler that calls `getSession`,
- * `requireSessionContext`, or anything resolving the current user turns its
- * exemption into a CSRF hole. Every exempt path needs a test that its handler
- * never reads the session.
+ * parameters, prefixes, or trailing slash. Requests to an exempt path reach
+ * the handler without cookies or a session, so it must authenticate on the
+ * request itself, such as a public ingestion key or a signature.
  */
 export function registerCsrfExemptPath(path: string): void {
   if (
@@ -135,6 +130,20 @@ export function registerCsrfExemptPath(path: string): void {
     );
   }
   CSRF_EXEMPT_API_PATHS.add(path);
+}
+
+const csrfExemptRequests = new WeakSet<object>();
+
+export function isCsrfExemptRequest(event: object): boolean {
+  return csrfExemptRequests.has(event);
+}
+
+function dropCredentials(event: H3Event): void {
+  csrfExemptRequests.add(event);
+  try {
+    event.req.headers.delete("cookie");
+    // coercion-ok: getSession still refuses the marked event when an adapter's headers are immutable
+  } catch {}
 }
 
 function isCsrfExemptApiPath(pathname: string): boolean {
@@ -241,7 +250,10 @@ export function createCsrfMiddleware(
     const matchingPrefix = matchingFrameworkPrefix(pathname, frameworkPrefix);
     if (matchingPrefix) {
       if (isOnAllowlist(pathname, matchingPrefix)) return undefined;
-    } else if (!isTemplateApiPath(pathname) || isCsrfExemptApiPath(pathname)) {
+    } else if (!isTemplateApiPath(pathname)) {
+      return undefined;
+    } else if (isCsrfExemptApiPath(pathname)) {
+      dropCredentials(event);
       return undefined;
     }
 

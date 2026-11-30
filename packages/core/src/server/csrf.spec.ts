@@ -1,6 +1,7 @@
 import { createApp, createRouter, defineEventHandler } from "h3";
 import { describe, expect, it } from "vitest";
 
+import { getSession } from "./auth.js";
 import { createCsrfMiddleware, registerCsrfExemptPath } from "./csrf.js";
 
 const PATH = "/_agent-native/actions/do-thing";
@@ -351,6 +352,73 @@ describe("CSRF exempt API paths", () => {
 
   it("lets a cookie-carrying cross-site beacon reach the exact path", async () => {
     expect(await status(beacon, "POST", EXEMPT)).not.toBe(403);
+  });
+
+  it("hands the exempt handler no cookie and no session", async () => {
+    const app = createApp();
+    app.use(createCsrfMiddleware());
+    const router = createRouter();
+    router.post(
+      EXEMPT,
+      defineEventHandler(async (event) => ({
+        cookie: event.req.headers.get("cookie"),
+        session: await getSession(event),
+      })),
+    );
+    app.use(router);
+
+    const res = await app.request(`http://app.example.com${EXEMPT}`, {
+      method: "POST",
+      headers: beacon,
+    });
+
+    expect(await res.json()).toEqual({ cookie: null, session: null });
+  });
+
+  it("refuses the session even when the adapter keeps the cookie header", async () => {
+    const app = createApp();
+    app.use((event) => {
+      event.req.headers.delete = () => {};
+      (event.context as Record<string, unknown>).__anSessionCache =
+        Promise.resolve({ email: "victim@example.com" });
+    });
+    app.use(createCsrfMiddleware());
+    const router = createRouter();
+    router.post(
+      EXEMPT,
+      defineEventHandler(async (event) => ({
+        session: await getSession(event),
+      })),
+    );
+    app.use(router);
+
+    const res = await app.request(`http://app.example.com${EXEMPT}`, {
+      method: "POST",
+      headers: beacon,
+    });
+
+    expect(await res.json()).toEqual({ session: null });
+  });
+
+  it("leaves cookies on a first-party request to another path", async () => {
+    const path = "/api/emails/send";
+    const app = createApp();
+    app.use(createCsrfMiddleware());
+    const router = createRouter();
+    router.post(
+      path,
+      defineEventHandler((event) => ({
+        cookie: event.req.headers.get("cookie"),
+      })),
+    );
+    app.use(router);
+
+    const res = await app.request(`http://app.example.com${path}`, {
+      method: "POST",
+      headers: { cookie: COOKIE, "content-type": "application/json" },
+    });
+
+    expect(await res.json()).toEqual({ cookie: COOKIE });
   });
 
   it.each([
