@@ -40,23 +40,30 @@ export default function DesignEditorRoute() {
 }
 
 function DesignEditor() {
+  performance.mark("design-qa:editor-render-start");
+  performance.mark("design-qa:render:editorCore");
   const editorCore = useEditorCore();
+  performance.mark("design-qa:render:editorHistory");
   const editorHistory = useEditorHistory({ editorCore });
+  performance.mark("design-qa:render:editorGenerationAndAccess");
   const editorGenerationAndAccess = useEditorGenerationAndAccess({
     editorCore,
     editorHistory,
   });
+  performance.mark("design-qa:render:editorFilesAndSaving");
   const editorFilesAndSaving = useEditorFilesAndSaving({
     editorCore,
     editorHistory,
     editorGenerationAndAccess,
   });
+  performance.mark("design-qa:render:editorActiveScreenAndGeometry");
   const editorActiveScreenAndGeometry = useEditorActiveScreenAndGeometry({
     editorCore,
     editorHistory,
     editorGenerationAndAccess,
     editorFilesAndSaving,
   });
+  performance.mark("design-qa:render:editorCanvasAndScreens");
   const editorCanvasAndScreens = useEditorCanvasAndScreens({
     editorCore,
     editorHistory,
@@ -64,6 +71,7 @@ function DesignEditor() {
     editorFilesAndSaving,
     editorActiveScreenAndGeometry,
   });
+  performance.mark("design-qa:render:editorLiveEditsAndPresence");
   const editorLiveEditsAndPresence = useEditorLiveEditsAndPresence({
     editorCore,
     editorHistory,
@@ -72,6 +80,7 @@ function DesignEditor() {
     editorActiveScreenAndGeometry,
     editorCanvasAndScreens,
   });
+  performance.mark("design-qa:render:editorContentAndComponents");
   const editorContentAndComponents = useEditorContentAndComponents({
     editorCore,
     editorHistory,
@@ -91,6 +100,7 @@ function DesignEditor() {
       !editorCore.shellMode,
     surfaceActive: editorGenerationAndAccess.pinMode,
   });
+  performance.mark("design-qa:render:editorToolsAndVectors");
   const editorToolsAndVectors = useEditorToolsAndVectors({
     editorCore,
     editorHistory,
@@ -102,6 +112,7 @@ function DesignEditor() {
     editorContentAndComponents,
     reviewAgent: reviewAgent.enabled ? reviewAgent : null,
   });
+  performance.mark("design-qa:render:editorSelectionAndStyles");
   const editorSelectionAndStyles = useEditorSelectionAndStyles({
     editorCore,
     editorHistory,
@@ -113,6 +124,7 @@ function DesignEditor() {
     editorContentAndComponents,
     editorToolsAndVectors,
   });
+  performance.mark("design-qa:render:editorScreenChangeHandlers");
   const editorScreenChangeHandlers = useEditorScreenChangeHandlers({
     editorCore,
     editorHistory,
@@ -124,6 +136,7 @@ function DesignEditor() {
     editorContentAndComponents,
     editorSelectionAndStyles,
   });
+  performance.mark("design-qa:render:editorClipboard");
   const editorClipboard = useEditorClipboard({
     editorCore,
     editorHistory,
@@ -137,6 +150,7 @@ function DesignEditor() {
     editorSelectionAndStyles,
     editorScreenChangeHandlers,
   });
+  performance.mark("design-qa:render:editorLayoutAndStructure");
   const editorLayoutAndStructure = useEditorLayoutAndStructure({
     editorCore,
     editorHistory,
@@ -151,6 +165,7 @@ function DesignEditor() {
     editorScreenChangeHandlers,
     editorClipboard,
   });
+  performance.mark("design-qa:render:editorEditCommands");
   const editorEditCommands = useEditorEditCommands({
     editorCore,
     editorHistory,
@@ -166,6 +181,7 @@ function DesignEditor() {
     editorClipboard,
     editorLayoutAndStructure,
   });
+  performance.mark("design-qa:render:editorExportAndHandoff");
   const editorExportAndHandoff = useEditorExportAndHandoff({
     editorCore,
     editorHistory,
@@ -178,6 +194,7 @@ function DesignEditor() {
     editorToolsAndVectors,
     editorSelectionAndStyles,
   });
+  performance.mark("design-qa:render:editorModes");
   const editorModes = useEditorModes({
     editorCore,
     editorHistory,
@@ -196,6 +213,7 @@ function DesignEditor() {
       editorCore.setPendingVisualEditPublicationFailed(false);
     },
   });
+  performance.mark("design-qa:render:editorLayerModels");
   const editorLayerModels = useEditorLayerModels({
     editorCore,
     editorHistory,
@@ -206,6 +224,7 @@ function DesignEditor() {
     editorContentAndComponents,
     editorSelectionAndStyles,
   });
+  performance.mark("design-qa:render:editorScreenInspector");
   const editorScreenInspector = useEditorScreenInspector({
     editorCore,
     editorHistory,
@@ -221,6 +240,7 @@ function DesignEditor() {
     editorEditCommands,
     editorLayerModels,
   });
+  performance.mark("design-qa:render:editorLayerActions");
   const editorLayerActions = useEditorLayerActions({
     editorCore,
     editorHistory,
@@ -237,6 +257,7 @@ function DesignEditor() {
     editorEditCommands,
     editorLayerModels,
   });
+  performance.mark("design-qa:render:editorSourceAndSync");
   const editorSourceAndSync = useEditorSourceAndSync({
     editorCore,
     editorHistory,
@@ -257,6 +278,7 @@ function DesignEditor() {
     editorScreenInspector,
     editorLayerActions,
   });
+  performance.mark("design-qa:render:editorScreenRendering");
   const editorScreenRendering = useEditorScreenRendering({
     editorCore,
     editorHistory,
@@ -283,6 +305,7 @@ function DesignEditor() {
     editorGenerationAndAccess.design?.title,
     editorFilesAndSaving.files,
   );
+  performance.mark("design-qa:editor-view-start");
   const view = renderDesignEditorView({
     editorCore,
     editorHistory,
@@ -306,6 +329,7 @@ function DesignEditor() {
     editorSourceAndSync,
     editorScreenRendering,
   });
+  performance.mark("design-qa:editor-view-end");
   return (
     <DesignStylesheetsContext.Provider
       value={designStylesheetsKey(editorFilesAndSaving.files)}

@@ -920,6 +920,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
   activeDesignId = "",
   onDropFiles,
 }: MultiScreenCanvasGroupedProps) {
+  performance.mark("design-qa:canvas-render-start");
   const { resolvedTheme } = useTheme();
   const t = useT();
   const browserOrigin = useBrowserOrigin();
@@ -12869,7 +12870,8 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       : singleSelectedDraft?.id === gradientEditTarget.frameOrDraftId
         ? singleSelectedDraft.geometry
         : null);
-  return (
+  performance.mark("design-qa:canvas-jsx-start");
+  const content = (
     <div
       ref={surfaceRef}
       data-multi-screen-canvas-surface
@@ -13887,6 +13889,8 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       />
     </div>
   );
+  performance.mark("design-qa:canvas-render-end");
+  return content;
 }, areMultiScreenCanvasPropsEqual);
 
 function DraftPrimitiveLayer({

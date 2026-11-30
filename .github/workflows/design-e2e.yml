@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   e2e:
-    name: Design zoom handler and canvas camera timing
+    name: Design editor render attribution during zoom
     runs-on: ubuntu-latest
     permissions:
       contents: read
