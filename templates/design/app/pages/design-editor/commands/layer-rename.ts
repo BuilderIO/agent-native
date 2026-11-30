@@ -14,7 +14,10 @@ import { toast } from "sonner";
 
 import type { ClipboardContentMutationPublication } from "@/lib/clipboard-content-lineage";
 import { prettyScreenName } from "@/lib/screen-names";
-import { renameFilenamePreservingExtension } from "@/pages/design-editor/code-layer-state";
+import {
+  renameFilenamePreservingExtension,
+  resolvedLayerName,
+} from "@/pages/design-editor/code-layer-state";
 import type { OverviewScreen } from "@/pages/design-editor/derive/overview-screens";
 import { TAB_ID } from "@/pages/design-editor/editor-session";
 import { setCodeLayerAttributeInHtml } from "@/pages/design-editor/html-layer-positioning";
@@ -66,6 +69,17 @@ export interface LayerRenameArgs {
   serverFiles: DesignFile[];
   setSelectedLayerIdsState: Dispatch<SetStateAction<string[]>>;
   t: (key: string, options?: Record<string, unknown>) => string;
+}
+
+function findLayerInTree(
+  tree: readonly CodeLayerTreeNode[],
+  id: string,
+): CodeLayerTreeNode | undefined {
+  for (const layer of tree) {
+    if (layer.id === id) return layer;
+    const child = findLayerInTree(layer.children, id);
+    if (child) return child;
+  }
 }
 
 export function runLayerRename(
@@ -242,6 +256,8 @@ export function runLayerRename(
   const owner = codeLayerOwnerByNodeId.get(layerId);
   const node = owner?.node;
   if (!owner || !node) return;
+  const layer = findLayerInTree(owner.tree, layerId);
+  if (layer && name.trim() === resolvedLayerName(layer).trim()) return;
   const sourceFile = files.find((file) => file.id === owner.fileId);
   const sourceContent =
     owner.fileId === activeFile?.id

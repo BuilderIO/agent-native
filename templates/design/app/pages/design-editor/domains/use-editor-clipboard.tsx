@@ -257,6 +257,7 @@ export function useEditorClipboard({
     applyLocalContentUpdate,
     applyFileContentUpdate,
   } = editorContentAndComponents;
+  const { effectiveCodeLayerStateRef } = editorSelectionAndStyles;
   const applyFileContentUpdateRef = useRef(applyFileContentUpdate);
   applyFileContentUpdateRef.current = applyFileContentUpdate;
   const pendingPastedMediaRef = useRef<PendingPastedMediaByScreen>(new Map());
@@ -1648,74 +1649,82 @@ export function useEditorClipboard({
     [overviewScreens, runtimeLayerSnapshotsById, t],
   );
 
-  const handleGroupSelection = useCallback(
+  const selectionHasLockedLayer = useCallback(
     () =>
-      runGroupSelection({
-        activeBreakpointWidthState,
-        activeFile,
-        applyLinkedComponentEdit,
-        applyLocalContentUpdate,
-        boardFileId,
-        canEditDesign,
-        codeLayerOwnerByNodeIdRef,
-        contentHistorySelectionAfterRef,
-        contentUndoStackRef,
-        localContentUndoStackRef,
-        files,
-        getFreshActiveContent,
-        overviewSelectedScreenIds,
-        selectedLayerIdsState,
-        sendRuntimeLayerSemanticHandoff,
-        setSelectedElement,
-        setSelectedLayerIdsState,
-        t,
-        undoManagerRef,
-      }),
-    [
+      selectedLayerIdsState.some((layerId) =>
+        effectiveCodeLayerStateRef.current.lockedIds.has(layerId),
+      ),
+    [effectiveCodeLayerStateRef, selectedLayerIdsState],
+  );
+
+  const handleGroupSelection = useCallback(() => {
+    if (selectionHasLockedLayer()) return;
+    runGroupSelection({
       activeBreakpointWidthState,
       activeFile,
       applyLinkedComponentEdit,
       applyLocalContentUpdate,
       boardFileId,
       canEditDesign,
+      codeLayerOwnerByNodeIdRef,
+      contentHistorySelectionAfterRef,
+      contentUndoStackRef,
+      localContentUndoStackRef,
       files,
       getFreshActiveContent,
-      localContentUndoStackRef,
       overviewSelectedScreenIds,
       selectedLayerIdsState,
       sendRuntimeLayerSemanticHandoff,
+      setSelectedElement,
+      setSelectedLayerIdsState,
       t,
-    ],
-  );
+      undoManagerRef,
+    });
+  }, [
+    activeBreakpointWidthState,
+    activeFile,
+    applyLinkedComponentEdit,
+    applyLocalContentUpdate,
+    boardFileId,
+    canEditDesign,
+    files,
+    getFreshActiveContent,
+    localContentUndoStackRef,
+    overviewSelectedScreenIds,
+    selectedLayerIdsState,
+    selectionHasLockedLayer,
+    sendRuntimeLayerSemanticHandoff,
+    t,
+  ]);
 
-  const handleUngroupSelection = useCallback(
-    () =>
-      runUngroupSelection({
-        activeFile,
-        applyLinkedComponentEdit,
-        applyLocalContentUpdate,
-        canEditDesign,
-        codeLayerOwnerByNodeIdRef,
-        files,
-        getFreshActiveContent,
-        selectedLayerIdsState,
-        sendRuntimeLayerSemanticHandoff,
-        setSelectedElement,
-        setSelectedLayerIdsState,
-        t,
-      }),
-    [
+  const handleUngroupSelection = useCallback(() => {
+    if (selectionHasLockedLayer()) return;
+    runUngroupSelection({
       activeFile,
       applyLinkedComponentEdit,
       applyLocalContentUpdate,
       canEditDesign,
+      codeLayerOwnerByNodeIdRef,
       files,
       getFreshActiveContent,
       selectedLayerIdsState,
       sendRuntimeLayerSemanticHandoff,
+      setSelectedElement,
+      setSelectedLayerIdsState,
       t,
-    ],
-  );
+    });
+  }, [
+    activeFile,
+    applyLinkedComponentEdit,
+    applyLocalContentUpdate,
+    canEditDesign,
+    files,
+    getFreshActiveContent,
+    selectedLayerIdsState,
+    selectionHasLockedLayer,
+    sendRuntimeLayerSemanticHandoff,
+    t,
+  ]);
 
   const handleCutSelection = useCallback(async () => {
     await runCutSelection({
