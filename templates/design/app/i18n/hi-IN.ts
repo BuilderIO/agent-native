@@ -1516,6 +1516,8 @@ export default {
     returnToCurrentScreen: "मौजूदा पेज पर लौटें",
     openScreenOverview: "पेज ओवरव्यू खोलें",
     currentScreen: "मौजूदा पेज",
+    viewSettingOverviewOnly: "पेज ओवरव्यू में उपलब्ध",
+    viewSettingPageOnly: "पेज खुला होने पर उपलब्ध",
     screenOverview: "पेज ओवरव्यू",
     devicePreview: "डिवाइस पूर्वावलोकन",
     devices: {
@@ -1901,6 +1903,10 @@ export default {
     toggleCommentsHide: "टिप्पणियाँ छिपाएँ",
     sendTo: "इसे भेजें",
     sendToAgents: "एजेंट",
+    pasteUnavailable: "पेस्ट करने के लिए कोई लेयर या इमेज कॉपी करें",
+    pasteToReplaceUnavailable: "चयन को बदलने के लिए केवल एक लेयर या इमेज कॉपी करें",
+    pastePropsUnavailable: "पेस्ट करने के लिए किसी लेयर की प्रॉपर्टी कॉपी करें",
+    removeAutoLayoutUnavailable: "चयन ऑटो लेआउट का उपयोग नहीं करता",
     copyAgentPrompt: "एजेंट प्रॉम्प्ट कॉपी करें",
   },
   layersPanel: {

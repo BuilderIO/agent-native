@@ -801,7 +801,7 @@ export function computeLayerMultiSelectIds(args: {
   } = args;
   const currentSelectedIdSet = new Set(currentSelectedIds);
   let nextIds: string[];
-  let nextAnchor = range ? anchor : id;
+  let nextAnchor = range && anchor ? anchor : id;
   if (range && anchor) {
     let effectiveAnchor = anchor;
     if (selectableVisibleIds.indexOf(effectiveAnchor) < 0) {
@@ -1234,7 +1234,10 @@ function LayersPanelImpl(
   );
 
   const handleCancelRename = useCallback(() => {
+    renameDraftRef.current = "";
     setRenamingId(null);
+    setRenameDraft("");
+    renameOriginalNameRef.current = "";
   }, []);
 
   const renameAdjacentRow = useCallback(
@@ -1855,7 +1858,6 @@ const LayerRow = memo(function LayerRow({
   );
   const isExpandedWithChildren = hasChildren && isExpanded;
   const activeDrop = activeDropPlacement;
-  const renameCancelledRef = useRef(false);
   const rowElementRef = useRef<HTMLDivElement | null>(null);
   const setRowElement = useCallback(
     (element: HTMLDivElement | null) => {
@@ -2291,15 +2293,10 @@ const LayerRow = memo(function LayerRow({
               ref={focusRenameInput}
               value={renameDraft}
               onClick={(event) => event.stopPropagation()}
+              onDoubleClick={(event) => event.stopPropagation()}
               onChange={(event) => onRenameDraftChange(event.target.value)}
               onFocus={(event) => event.currentTarget.select()}
-              onBlur={() => {
-                if (renameCancelledRef.current) {
-                  renameCancelledRef.current = false;
-                  return;
-                }
-                onCommitRename(node.id);
-              }}
+              onBlur={() => onCommitRename(node.id)}
               onKeyDown={(event) => {
                 event.stopPropagation();
                 if (event.key === "Enter") {
@@ -2310,7 +2307,6 @@ const LayerRow = memo(function LayerRow({
                   onRenameAdjacent(node.id, event.shiftKey ? -1 : 1);
                 } else if (event.key === "Escape") {
                   event.preventDefault();
-                  renameCancelledRef.current = true;
                   onCancelRename(node.id);
                 }
               }}

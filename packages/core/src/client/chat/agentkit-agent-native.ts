@@ -4019,12 +4019,18 @@ export function createAgentNativeAgentKitTransport(
           );
         })
       : messages;
+    const eventsForReplay =
+      replayFromStart && discoveredRun
+        ? (replayedEvents ?? thread.events)?.filter(
+            (event) => event.runId !== discoveredRun.id,
+          )
+        : replayedEvents;
     return {
       ...thread,
       // Replay starts at sequence zero, so rebuild an active assistant instead
       // of appending the same prefix to its persisted partial projection.
       messages: messagesForReplay,
-      ...(replayedEvents ? { events: replayedEvents } : {}),
+      ...(eventsForReplay ? { events: eventsForReplay } : {}),
       runs: authoritativeRuns,
       activeRunIds,
     };

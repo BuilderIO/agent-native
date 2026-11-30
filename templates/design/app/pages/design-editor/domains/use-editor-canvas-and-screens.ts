@@ -238,6 +238,7 @@ export function useEditorCanvasAndScreens({
     string | null
   >(null);
   const initialSearchCommandAppliedForIdRef = useRef<string | null>(null);
+  const initialSearchPanelAppliedForIdRef = useRef<string | null>(null);
   const [overviewClearSelectionRequest, setOverviewClearSelectionRequest] =
     useState(0);
   const pendingHistoryOrderSequenceRef = useRef(0);
@@ -315,11 +316,16 @@ export function useEditorCanvasAndScreens({
       initialSearchCommandAppliedForIdRef.current = id;
       return;
     }
-    const applied = applyDesignEditorCommand(command);
+    const { leftPanel, ...screenCommand } = command;
+    if (leftPanel && initialSearchPanelAppliedForIdRef.current !== id) {
+      initialSearchPanelAppliedForIdRef.current = id;
+      setActiveLeftPanel(leftPanel);
+    }
+    const applied = applyDesignEditorCommand(screenCommand);
     if (applied) {
       initialSearchCommandAppliedForIdRef.current = id;
     }
-  }, [applyDesignEditorCommand, id, initialSearchParams]);
+  }, [applyDesignEditorCommand, id, initialSearchParams, setActiveLeftPanel]);
 
   const applyDesignEditorCommandRef = useRef(applyDesignEditorCommand);
   applyDesignEditorCommandRef.current = applyDesignEditorCommand;

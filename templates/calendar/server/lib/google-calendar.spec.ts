@@ -35,6 +35,12 @@ const getCredentialContextMock = vi.hoisted(() =>
 );
 const resolveWorkspaceConnectionForAppMock = vi.hoisted(() => vi.fn());
 const resolveOAuthAccessTokenMock = vi.hoisted(() => vi.fn());
+const googleSuiteSignInScopesMock = vi.hoisted(() =>
+  vi.fn(async (): Promise<string[]> => []),
+);
+const reconcileGoogleSuiteAfterAppSignInMock = vi.hoisted(() =>
+  vi.fn(async () => ({ ok: true as const, connected: [] })),
+);
 
 vi.mock("@agent-native/core/server", () => ({
   getOAuthAccounts: getOAuthAccountsMock,
@@ -98,6 +104,8 @@ vi.mock("@agent-native/core/db", () => ({
 
 vi.mock("@agent-native/core/workspace-connections", () => ({
   resolveWorkspaceConnectionForApp: resolveWorkspaceConnectionForAppMock,
+  googleSuiteSignInScopes: googleSuiteSignInScopesMock,
+  reconcileGoogleSuiteAfterAppSignIn: reconcileGoogleSuiteAfterAppSignInMock,
 }));
 
 vi.mock("./provider-api.js", () => ({
@@ -512,6 +520,11 @@ describe("Google sign-in code exchange", () => {
       }),
       "new-user@example.com",
     );
+    expect(reconcileGoogleSuiteAfterAppSignInMock).toHaveBeenCalledWith({
+      accountId: "new-user@example.com",
+      ownerEmail: "new-user@example.com",
+      orgId: undefined,
+    });
   });
 
   it.each([
@@ -530,6 +543,7 @@ describe("Google sign-in code exchange", () => {
     expect(profile.email).toBe("new-user@example.com");
     await expect(profile.connectCalendar()).resolves.toBe(false);
     expect(saveOAuthTokensMock).not.toHaveBeenCalled();
+    expect(reconcileGoogleSuiteAfterAppSignInMock).not.toHaveBeenCalled();
   });
 
   it("still signs in when another login already connected the account", async () => {
@@ -3752,6 +3766,11 @@ describe("calendar Google OAuth exchange", () => {
       }),
       "owner@example.com",
     );
+    expect(reconcileGoogleSuiteAfterAppSignInMock).toHaveBeenCalledWith({
+      accountId: "steve@example.com",
+      ownerEmail: "owner@example.com",
+      orgId: undefined,
+    });
   });
 
   it("resolves Google credentials with the owner org when creating auth URLs", async () => {
@@ -3779,7 +3798,40 @@ describe("calendar Google OAuth exchange", () => {
     );
   });
 
-  it("requests only Calendar and identity scopes", async () => {
+  it("also asks for the suite scopes connect-once adds, without repeating any", async () => {
+    googleSuiteSignInScopesMock.mockResolvedValueOnce([
+      "https://www.googleapis.com/auth/gmail.modify",
+      "https://www.googleapis.com/auth/calendar.events",
+    ]);
+    const generateAuthUrl = vi.fn().mockReturnValue("auth-url");
+    createOAuth2ClientMock.mockReturnValue({ generateAuthUrl });
+
+    await getAuthUrl(
+      undefined,
+      "https://app.example.com/_agent-native/google/callback",
+      "signed-state",
+      "owner@example.com",
+      "org-123",
+    );
+
+    expect(googleSuiteSignInScopesMock).toHaveBeenCalledWith(
+      "owner@example.com",
+      "org-123",
+    );
+    expect(generateAuthUrl).toHaveBeenCalledWith(
+      expect.objectContaining({
+        scope: [
+          "https://www.googleapis.com/auth/calendar.readonly",
+          "https://www.googleapis.com/auth/calendar.events",
+          "https://www.googleapis.com/auth/userinfo.email",
+          "https://www.googleapis.com/auth/userinfo.profile",
+          "https://www.googleapis.com/auth/gmail.modify",
+        ],
+      }),
+    );
+  });
+
+  it("requests only Calendar and identity scopes when connect-once adds none", async () => {
     const generateAuthUrl = vi.fn().mockReturnValue("auth-url");
     createOAuth2ClientMock.mockReturnValue({ generateAuthUrl });
 

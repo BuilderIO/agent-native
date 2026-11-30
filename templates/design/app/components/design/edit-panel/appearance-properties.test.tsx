@@ -5,10 +5,13 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { applyRelativeExpressionToStyleValue } from "@/pages/design-editor/editor-state";
 
 import type { ElementInfo } from "../types";
 import {
   AppearanceProperties,
+  cornerRadiusChangeMeta,
+  opacityChangeMeta,
   resolveBlendMenuSelection,
 } from "./appearance-properties";
 
@@ -27,6 +30,53 @@ function element(computedStyles: Record<string, string>): ElementInfo {
     isFlexContainer: false,
   };
 }
+
+describe("relative edits on a Mixed selection", () => {
+  const apply = (
+    current: string,
+    meta: ReturnType<typeof opacityChangeMeta>,
+  ) => {
+    const expression = meta?.relativeExpression;
+    if (!expression) throw new Error("expected a relative expression");
+    return applyRelativeExpressionToStyleValue(current, expression);
+  };
+
+  it("nudges each layer's opacity by percent points, clamped to 0–1", () => {
+    const nudge = opacityChangeMeta({
+      source: "keyboard",
+      phase: "commit",
+      relativeDelta: 1,
+    });
+    expect(nudge?.relativeDelta).toBeUndefined();
+    expect(apply("0.9", nudge)).toBe("0.91");
+    expect(apply("0.995", nudge)).toBe("1");
+
+    const typed = opacityChangeMeta({
+      source: "commit",
+      phase: "commit",
+      relativeExpression: { expression: "Mixed-10", unit: "%", max: 100 },
+    });
+    expect(apply("0.5", typed)).toBe("0.4");
+    expect(apply("0.05", typed)).toBe("0");
+  });
+
+  it("nudges each corner longhand, never below zero", () => {
+    const nudge = cornerRadiusChangeMeta({
+      source: "keyboard",
+      phase: "commit",
+      relativeDelta: -10,
+    });
+    expect(nudge?.relativeDeltaProperties).toEqual([
+      "borderTopLeftRadius",
+      "borderTopRightRadius",
+      "borderBottomRightRadius",
+      "borderBottomLeftRadius",
+    ]);
+    expect(apply("16px", nudge)).toBe("6px");
+    expect(apply("8px", nudge)).toBe("0px");
+    expect(apply("50%", nudge)).toBe("40%");
+  });
+});
 
 describe("resolveBlendMenuSelection", () => {
   it("separates pass-through, an explicit Normal, a real mode, and mixed", () => {
