@@ -794,6 +794,56 @@ describe("DatabaseView UI regressions", () => {
     expect(updateViewMutation.mutateAsync).not.toHaveBeenCalled();
   });
 
+  it("never offers to save a linked view's tabs to its collection", async () => {
+    vi.useFakeTimers();
+    const editorial = createDatabaseView("Editorial", "editorial");
+    const numbers = createDatabaseView("Numbers", "numbers");
+    const { QueryClientProvider } = await import("@tanstack/react-query");
+    act(() => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <AppToolkitProvider>
+            <MemoryRouter>
+              <RouteProbe />
+              <TooltipProvider>
+                <DatabaseView
+                  databaseId="database-1"
+                  databaseDocumentId="document-1"
+                  renderMode="inline"
+                  canEdit={false}
+                  linkedViews={{
+                    key: "linked-collection-1",
+                    viewConfig: {
+                      activeViewId: editorial.id,
+                      views: [editorial, numbers],
+                    },
+                  }}
+                />
+              </TooltipProvider>
+            </MemoryRouter>
+          </AppToolkitProvider>
+        </QueryClientProvider>,
+      );
+    });
+    await act(async () => {
+      await Promise.resolve();
+      await vi.advanceTimersByTimeAsync(400);
+    });
+    const numbersTab = findButtonByText(container, "Numbers");
+    if (!numbersTab) throw new Error("The linked view has no Numbers tab.");
+
+    await act(async () => {
+      numbersTab.click();
+      await Promise.resolve();
+      await vi.advanceTimersByTimeAsync(400);
+    });
+    expect(
+      container.querySelector('[aria-label="Numbers view menu"]'),
+    ).toBeTruthy();
+    expect(findButtonByText(container, "Not saved")).toBeUndefined();
+    expect(updateViewMutation.mutateAsync).not.toHaveBeenCalled();
+  });
+
   // oracle-change(templates/content/app/components/editor/database/DatabaseView.error-toasts.test.tsx): the Sort button opened a menu of fields; it now opens a panel like Filter's, holding the sorts and their field picker
   it("opens the toolbar's Sort and Filter panels with a click", async () => {
     await renderDatabaseView();

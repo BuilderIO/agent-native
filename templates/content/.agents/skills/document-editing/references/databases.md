@@ -435,9 +435,11 @@ The tab a reader picks stays in the URL
 (`databaseViewId:<databaseId>:<block id>`), so a copied tab link opens that
 tab. The block's full-screen button opens the same tabs in a full-window
 dialog, linkable with `?linkedView=<block id>`. Deleting a linked view block
-never deletes the collection. Editing a linked view's tabs needs edit access to
-both the page and the collection, and form tabs don't take answers in a
-linked view.
+never deletes the collection. The block's tabs are part of the page body, so
+anyone who can edit the page can change them with `edit-document`; they only
+choose which of the collection's rows to show, and a reader still needs access
+to the collection to see any. In the app, changing them also needs edit access
+to the collection. Form tabs don't take answers in a linked view.
 
 ## Actions
 

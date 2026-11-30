@@ -1192,7 +1192,9 @@ function DatabaseTable({
   const newDatabaseRowLabel = isWorkspaceCatalog
     ? t("sidebar.addWorkspace")
     : dbText("newPage");
-  const personalView = useContentDatabasePersonalView(personalViewDatabaseId);
+  const personalView = useContentDatabasePersonalView(personalViewDatabaseId, {
+    enabled: !linkedViewsKey,
+  });
   const updatePersonalView = useUpdateContentDatabasePersonalView(
     personalViewDatabaseId,
   );
@@ -1416,7 +1418,9 @@ function DatabaseTable({
   };
   const [savedViewConfig, setSavedViewConfig] =
     useState<ContentDatabaseViewConfig>(defaultDatabaseViewConfig());
-  const [personalQueryDirty, setPersonalQueryDirty] = useState(false);
+  const [personalQueryDirtyState, setPersonalQueryDirty] = useState(false);
+  const personalQueryDirty = !linkedViewsKey && personalQueryDirtyState;
+  const [resizingColumn, setResizingColumn] = useState(false);
   const [effectiveFrozenColumnIds, setEffectiveFrozenColumnIds] =
     useState<string[]>();
   const viewPersistenceRef = useRef({
@@ -2744,7 +2748,7 @@ function DatabaseTable({
   }
 
   async function savePersonalQueryForEveryone() {
-    if (!databaseId) return;
+    if (!databaseId || linkedViewsKey) return;
     const sharedBefore = savedViewConfig;
     const mine = viewConfig;
     try {
@@ -2825,7 +2829,7 @@ function DatabaseTable({
   }
 
   function resetPersonalQueryChanges() {
-    if (!databaseId) return;
+    if (!databaseId || linkedViewsKey) return;
     if (personalViewSaveTimerRef.current) {
       clearTimeout(personalViewSaveTimerRef.current);
       personalViewSaveTimerRef.current = null;
@@ -3466,16 +3470,13 @@ function DatabaseTable({
       viewConfig: personalViewConfig,
       requestedViewId,
     });
-    if (
-      !reconciled.requestedViewExists &&
-      (!linkedViewsKey || requestedViewId !== null)
-    ) {
+    if (!reconciled.requestedViewExists && !linkedViewsKey) {
       setSearchParams(
         (current) =>
           databaseSearchParamsWithSelectedView(
             current,
             viewSelectionSearchParam,
-            linkedViewsKey ? null : reconciled.selectedViewId,
+            reconciled.selectedViewId,
           ),
         { replace: true },
       );
@@ -3560,12 +3561,18 @@ function DatabaseTable({
     linkedDatabaseViewsSaveKey(viewConfig) !==
       linkedDatabaseViewsSaveKey(savedViewConfig);
   useEffect(() => {
-    if (!linkedViewsUnsaved || !effectiveCanEdit || !saveLinkedViews) return;
+    if (
+      !linkedViewsUnsaved ||
+      !effectiveCanEdit ||
+      !saveLinkedViews ||
+      resizingColumn
+    )
+      return;
     if (saveViewTimerRef.current) clearTimeout(saveViewTimerRef.current);
     saveViewTimerRef.current = setTimeout(() => {
       saveViewTimerRef.current = null;
       writeLinkedViews(viewConfig);
-    }, 350);
+    }, 0);
     return () => {
       if (saveViewTimerRef.current) {
         clearTimeout(saveViewTimerRef.current);
@@ -3575,6 +3582,7 @@ function DatabaseTable({
   }, [
     effectiveCanEdit,
     linkedViewsUnsaved,
+    resizingColumn,
     saveLinkedViews,
     viewConfig,
     writeLinkedViews,
@@ -3699,6 +3707,7 @@ function DatabaseTable({
 
     globalThis.document.body.style.userSelect = "none";
     globalThis.document.body.style.cursor = "col-resize";
+    setResizingColumn(true);
 
     const handlePointerMove = (moveEvent: PointerEvent) => {
       const nextWidth = clampColumnWidth(
@@ -3713,6 +3722,7 @@ function DatabaseTable({
       globalThis.document.body.style.cursor = "";
       globalThis.document.removeEventListener("pointermove", handlePointerMove);
       globalThis.document.removeEventListener("pointerup", handlePointerUp);
+      setResizingColumn(false);
     };
 
     globalThis.document.addEventListener("pointermove", handlePointerMove);

@@ -28,7 +28,7 @@ import {
   IconSquareRoot2,
 } from "@tabler/icons-react";
 import type { NodeType } from "@tiptap/pm/model";
-import { TextSelection } from "@tiptap/pm/state";
+import { TextSelection, type Transaction } from "@tiptap/pm/state";
 import { Editor, type JSONContent } from "@tiptap/react";
 import { yUndoPluginKey } from "@tiptap/y-tiptap";
 import React, {
@@ -1022,9 +1022,24 @@ export function SlashCommandMenu({
   const [equationLatex, setEquationLatex] = useState("");
   const equationInputRef = useRef<HTMLTextAreaElement>(null);
   const [linkedViewDraft, setLinkedViewDraft] = useState<{
-    slashRange: { from: number; to: number };
     position: EditorMenuPosition;
   } | null>(null);
+  const linkedViewRangeRef = useRef<{ from: number; to: number } | null>(null);
+  useEffect(() => {
+    if (!linkedViewDraft) return;
+    const mapRange = ({ transaction }: { transaction: Transaction }) => {
+      const range = linkedViewRangeRef.current;
+      if (!range || !transaction.docChanged) return;
+      linkedViewRangeRef.current = {
+        from: transaction.mapping.map(range.from),
+        to: transaction.mapping.map(range.to, -1),
+      };
+    };
+    editor.on("transaction", mapRange);
+    return () => {
+      editor.off("transaction", mapRange);
+    };
+  }, [editor, linkedViewDraft]);
   const slashDraftOpen = linkedViewDraft !== null || equationDraft !== null;
   const equationResult = useMemo(
     () => renderMathToHtml(equationLatex, equationDraft?.displayMode ?? false),
@@ -1447,33 +1462,41 @@ export function SlashCommandMenu({
     preserveSlashRange: true,
     action: (_editor, { slashRange }) => {
       if (!slashRange) return;
+      linkedViewRangeRef.current = slashRange;
       setLinkedViewDraft({
-        slashRange,
         position: position ?? getSelectionMenuPosition(),
       });
     },
   };
 
-  const cancelLinkedView = useCallback(() => {
-    const draft = linkedViewDraft;
+  const takeLinkedViewRange = useCallback(() => {
+    const range = linkedViewRangeRef.current;
+    linkedViewRangeRef.current = null;
     setLinkedViewDraft(null);
-    if (draft) {
-      editor.chain().focus().deleteRange(draft.slashRange).run();
+    if (!range) return null;
+    const holdsSlashCommand =
+      range.from < range.to &&
+      editor.state.doc.textBetween(range.from, range.to, "\n").startsWith("/");
+    return holdsSlashCommand ? range : { from: range.from, to: range.from };
+  }, [editor]);
+
+  const cancelLinkedView = useCallback(() => {
+    const range = takeLinkedViewRange();
+    if (range && range.from < range.to) {
+      editor.chain().focus().deleteRange(range).run();
+    } else {
+      editor.commands.focus();
     }
-  }, [editor, linkedViewDraft]);
+  }, [editor, takeLinkedViewRange]);
 
   const insertLinkedView = useCallback(
     (collection: ContentDatabaseSummary) => {
-      const draft = linkedViewDraft;
-      setLinkedViewDraft(null);
-      if (!draft) return;
+      const range = takeLinkedViewRange();
+      if (!range) return;
       const inserted = editor
         .chain()
         .focus()
-        .insertContentAt(
-          draft.slashRange,
-          linkedCollectionBlockContent(collection),
-        )
+        .insertContentAt(range, linkedCollectionBlockContent(collection))
         .run();
       if (!inserted) {
         toast.error(t("empty.genericError"));
@@ -1481,7 +1504,7 @@ export function SlashCommandMenu({
       }
       void onDraftCommitted?.();
     },
-    [editor, linkedViewDraft, onDraftCommitted, t],
+    [editor, onDraftCommitted, t, takeLinkedViewRange],
   );
 
   const equationCommands: CommandItem[] = isTurnInto
