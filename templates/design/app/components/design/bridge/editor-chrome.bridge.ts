@@ -8361,6 +8361,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     nodeId: string;
     repeat: BeginTextEditRepeat | null;
     force: boolean;
+    isTextCreation: boolean;
     commitImmediately: boolean;
     deadline: number;
     raf: number;
@@ -29868,10 +29869,15 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     return tag === "img" || tag === "svg" || tag === "canvas";
   }
 
+  type TextEditActivation = {
+    resumeBookmark?: { start: number; end: number; text: string };
+    isTextCreation?: boolean;
+  };
+
   function beginTextEditingFromEvent(
     e,
     forceTextEditing,
-    resumeBookmark?: { start: number; end: number; text: string },
+    { resumeBookmark, isTextCreation }: TextEditActivation = {},
   ) {
     if (activeTextEditEl && e.target && activeTextEditEl.contains(e.target))
       return;
@@ -30167,7 +30173,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         target.isConnected &&
         (next !== originalText ||
           nextHtml !== originalHtml ||
-          (programmaticTextEdit && !hasTextCharacters(target)))
+          (isTextCreation && !hasTextCharacters(target)))
       ) {
         postTextContentChange(
           target,
@@ -30196,7 +30202,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     function refocusEmptyProgrammaticEdit() {
       if (
         emptyProgrammaticRefocusScheduled ||
-        !programmaticTextEdit ||
+        !isTextCreation ||
         (target.textContent || "").trim()
       ) {
         return false;
@@ -30245,7 +30251,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         return;
       }
       if (
-        programmaticTextEdit &&
+        isTextCreation &&
         metaOrCtrl &&
         !ev.altKey &&
         normalizedHotkeyChar(ev) === "z"
@@ -30418,8 +30424,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   function activateProgrammaticTextEdit(
     textTarget: HTMLElement,
     force: boolean,
-    resumeBookmark?: { start: number; end: number; text: string },
+    options: TextEditActivation = {},
   ): void {
+    var resumeBookmark = options.resumeBookmark;
     if (activeTextEditEl && activeTextEditEl === textTarget) {
       if (resumeBookmark) {
         var activeResumeRange = restoreTextRangeBookmark(
@@ -30458,7 +30465,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         stopImmediatePropagation: function () {},
       } as unknown as MouseEvent,
       force,
-      resumeBookmark,
+      options,
     );
   }
   var PENDING_BEGIN_TEXT_EDIT_MS = 5000;
@@ -30472,7 +30479,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         if (entry.buffer) postTextEditInsertResult(entry.nodeId, false);
       }
       if (!activeTextEditEl) {
-        activateProgrammaticTextEdit(node, entry.force);
+        activateProgrammaticTextEdit(node, entry.force, {
+          isTextCreation: entry.isTextCreation,
+        });
         var replayLanded = false;
         if (entry.buffer) {
           replayLanded =
@@ -30507,6 +30516,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     nodeId: string,
     repeat: BeginTextEditRepeat | null,
     force: boolean,
+    isTextCreation: boolean,
     insertText?: string,
     commitImmediately?: boolean,
   ): void {
@@ -30516,6 +30526,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       sameBeginTextEditRepeat(pendingBeginTextEdit.repeat, repeat)
     ) {
       pendingBeginTextEdit.force = pendingBeginTextEdit.force || force;
+      pendingBeginTextEdit.isTextCreation ||= isTextCreation;
       pendingBeginTextEdit.deadline = Date.now() + PENDING_BEGIN_TEXT_EDIT_MS;
       if (insertText) pendingBeginTextEdit.buffer += insertText;
       if (commitImmediately) pendingBeginTextEdit.commitImmediately = true;
@@ -30526,6 +30537,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       nodeId: nodeId,
       repeat: repeat,
       force: force,
+      isTextCreation,
       commitImmediately: commitImmediately === true,
       deadline: Date.now() + PENDING_BEGIN_TEXT_EDIT_MS,
       raf: window.requestAnimationFrame(pumpPendingBeginTextEdit),
@@ -30908,7 +30920,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       var resumeTarget = suspendedForResume.target;
       suspendedTextEditRange = null;
       textEditInspectorFocused = false;
-      activateProgrammaticTextEdit(resumeTarget, false, resumeBookmark);
+      activateProgrammaticTextEdit(resumeTarget, false, { resumeBookmark });
       return;
     }
     if (e.data.type === "design-hotkey") {
@@ -31110,6 +31122,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     }
     if (e.data.type === "begin-text-edit") {
       var forceBeginTextEdit = e.data.force === true;
+      var isTextCreation = e.data.isTextCreation === true;
       if ((readOnly || !textEditingEnabled) && !forceBeginTextEdit) return;
       var nodeId: string =
         typeof e.data.nodeId === "string" ? e.data.nodeId : "";
@@ -31125,6 +31138,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           nodeId,
           beginTextEditRepeat,
           forceBeginTextEdit,
+          isTextCreation,
           beginInsertText,
           beginCommitImmediately,
         );
@@ -31132,7 +31146,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         return;
       }
       cancelPendingBeginTextEdit();
-      activateProgrammaticTextEdit(textTarget, forceBeginTextEdit);
+      activateProgrammaticTextEdit(textTarget, forceBeginTextEdit, {
+        isTextCreation,
+      });
       var tookTarget = activeTextEditEl === textTarget;
       var beginInsertLanded = false;
       if (beginInsertText) {
