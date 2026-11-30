@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   e2e:
-    name: Design visible preview source cache tracing
+    name: Design protect visible previews during cache eviction
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -153,6 +153,10 @@ jobs:
         working-directory: templates/design
         timeout-minutes: 20
         run: pnpm build
+
+      - name: Verify source hydration
+        working-directory: templates/design
+        run: pnpm exec vitest run app/pages/design-editor/source-hydration.test.ts
 
       - name: Measure the runtime budget
         if: matrix.shard == 'runtime-budget'

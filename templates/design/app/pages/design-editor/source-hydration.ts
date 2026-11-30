@@ -81,6 +81,7 @@ export class SourceHydration {
     private readonly changed: () => void,
     private readonly concurrency = 4,
     private readonly maxBytes = SOURCE_HYDRATION_MAX_BYTES,
+    private readonly visiblePreviewSources?: () => ReadonlySet<string>,
   ) {}
 
   sync(files: readonly SourceHydrationFile[]): void {
@@ -244,8 +245,12 @@ export class SourceHydration {
   canLoad(id: string, upcoming?: UpcomingSourceDemand): boolean {
     const pinned = upcoming?.pinned ?? this.pinned;
     const wantedRank = upcoming?.wantedRank ?? this.wantedRank;
+    const visible = this.visiblePreviewSources?.();
     const held = (target: string) =>
-      pinned.has(target) || this.dirty.has(target) || this.leases.has(target);
+      pinned.has(target) ||
+      this.dirty.has(target) ||
+      this.leases.has(target) ||
+      (this.lru.has(target) && visible?.has(target) === true);
     const size = (target: string) =>
       this.sizeOf(target, upcoming?.files.get(target));
     if (held(id)) return true;
@@ -308,10 +313,16 @@ export class SourceHydration {
   }
 
   private evict(): boolean {
+    if (this.readyBytes <= this.maxBytes) return false;
+    const visible = this.visiblePreviewSources?.();
     let evicted = false;
     for (const [id] of this.lru) {
       if (this.readyBytes <= this.maxBytes) break;
       if (this.isHeld(id) || this.wantedRank.has(id)) continue;
+      if (visible?.has(id)) {
+        this.recordQaSourceTransition(id, "visible-preview-eviction-held");
+        continue;
+      }
       this.drop(id);
       evicted = true;
     }
@@ -321,7 +332,7 @@ export class SourceHydration {
     let kept = 0;
     const wanted: string[] = [];
     for (const [id, size] of this.lru) {
-      if (this.isHeld(id)) kept += size;
+      if (this.isHeld(id) || visible?.has(id)) kept += size;
       else if (this.wantedRank.has(id)) wanted.push(id);
     }
     wanted.sort(

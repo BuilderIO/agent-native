@@ -13,13 +13,49 @@ import {
   scheduleSourceDependencies,
   sourceDependencyIds,
 } from "./source-dependencies";
-import { SourceHydration, type SourceHydrationFile } from "./source-hydration";
+import {
+  SourceHydration,
+  SOURCE_HYDRATION_MAX_BYTES,
+  type SourceHydrationFile,
+} from "./source-hydration";
 
 interface SourceReadResult {
   files: Array<{ id: string; content: string; updatedAt: string }>;
 }
 
 const NO_PREVIEWS: readonly string[] = [];
+
+function visibleCanvasPreviewSources(): ReadonlySet<string> {
+  const ids = new Set<string>();
+  for (const surface of document.querySelectorAll(
+    "[data-multi-screen-canvas-surface]",
+  )) {
+    const viewport = surface.getBoundingClientRect();
+    if (viewport.width <= 0 || viewport.height <= 0) continue;
+    for (const frame of surface.querySelectorAll(
+      "iframe[data-screen-static-preview][data-screen-iframe-id]",
+    )) {
+      const shell = frame.closest("[data-screen-shell]");
+      if (!shell || shell.hasAttribute("data-screen-paint-suppressed"))
+        continue;
+      const content = frame.closest("[data-screen-content]");
+      const bounds = content?.getBoundingClientRect();
+      if (
+        bounds &&
+        bounds.width > 0 &&
+        bounds.height > 0 &&
+        bounds.right > viewport.left &&
+        bounds.left < viewport.right &&
+        bounds.bottom > viewport.top &&
+        bounds.top < viewport.bottom
+      ) {
+        const id = frame.getAttribute("data-screen-iframe-id");
+        if (id) ids.add(id);
+      }
+    }
+  }
+  return ids;
+}
 
 /**
  * Fetch only demanded file bodies; metadata alone never becomes empty source.
@@ -41,18 +77,24 @@ export function useDesignSourceHydration(
       setLoader(null);
       return;
     }
-    const next = new SourceHydration(async (fileId) => {
-      const result = await callAction<SourceReadResult>(
-        "get-design",
-        { id: designId, fileId },
-        { method: "GET" },
-      );
-      const file = result.files.find((entry) => entry.id === fileId);
-      if (!file || typeof file.content !== "string") {
-        throw new Error(`Source for screen ${fileId} was not returned`);
-      }
-      return { content: file.content, updatedAt: file.updatedAt };
-    }, changed);
+    const next = new SourceHydration(
+      async (fileId) => {
+        const result = await callAction<SourceReadResult>(
+          "get-design",
+          { id: designId, fileId },
+          { method: "GET" },
+        );
+        const file = result.files.find((entry) => entry.id === fileId);
+        if (!file || typeof file.content !== "string") {
+          throw new Error(`Source for screen ${fileId} was not returned`);
+        }
+        return { content: file.content, updatedAt: file.updatedAt };
+      },
+      changed,
+      4,
+      SOURCE_HYDRATION_MAX_BYTES,
+      visibleCanvasPreviewSources,
+    );
     setLoader(next);
     return () => next.dispose();
   }, [designId]);

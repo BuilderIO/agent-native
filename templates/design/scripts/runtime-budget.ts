@@ -1254,14 +1254,26 @@ const refreshes = (
       )?.name ?? "between steps",
   }));
 const sourceCacheTransitions = await page.evaluate(
-  (targets) =>
-    performance
-      .getEntriesByName("qa-source-cache-transition")
-      .flatMap((mark) => {
-        const { detail } = mark as PerformanceMark;
-        if (!detail || !targets.includes(detail.id)) return [];
-        return [{ at: mark.startTime, ...detail }];
-      }),
+  (targets) => {
+    const marks = performance.getEntriesByName(
+      "qa-source-cache-transition",
+    ) as PerformanceMark[];
+    const protectedIds = new Set(
+      marks
+        .filter(
+          (mark) => mark.detail?.reason === "visible-preview-eviction-held",
+        )
+        .map((mark) => mark.detail.id),
+    );
+    return marks.flatMap(({ detail, startTime }) => {
+      if (
+        !detail ||
+        (!targets.includes(detail.id) && !protectedIds.has(detail.id))
+      )
+        return [];
+      return [{ at: startTime, ...detail }];
+    });
+  },
   refreshes.flatMap(({ next }) =>
     "sourceId" in next && typeof next.sourceId === "string"
       ? [next.sourceId]

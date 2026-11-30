@@ -16,6 +16,29 @@ import {
 import { useDesignSourceHydration } from "./use-design-source-hydration";
 
 describe("SourceHydration", () => {
+  it("protects an already-visible preview from eviction until it leaves the viewport", async () => {
+    const visible = new Set(["preview"]);
+    const loader = new SourceHydration(
+      async () => ({ content: "abc", updatedAt: "1" }),
+      () => {},
+      1,
+      5,
+      () => visible,
+    );
+    loader.sync([
+      { id: "preview", updatedAt: "1" },
+      { id: "required", updatedAt: "1" },
+    ]);
+    await loader.request("preview");
+    loader.setPinned(new Set(["required"]));
+    await loader.request("required");
+    expect(loader.get("preview").status).toBe("ready");
+    expect(loader.get("required").status).toBe("ready");
+    visible.clear();
+    loader.setPinned(new Set(["required"]));
+    expect(loader.get("preview").status).toBe("unloaded");
+  });
+
   it("loads only requested files and distinguishes empty content from an error", async () => {
     const read = vi.fn(async (id: string) => {
       if (id === "bad") throw new Error("unavailable");
