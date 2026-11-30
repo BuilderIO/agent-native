@@ -58,13 +58,6 @@ function ThemeToggleItem() {
   );
 }
 
-function isAgentNativeDesktop(): boolean {
-  return (
-    typeof navigator !== "undefined" &&
-    /AgentNativeDesktop/i.test(navigator.userAgent)
-  );
-}
-
 export function PrivateAppContent() {
   const [cmdkOpen, setCmdkOpen] = useState(false);
   const navigate = useNavigate();
