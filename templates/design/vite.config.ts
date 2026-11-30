@@ -8,6 +8,7 @@ const agentNativePlugins = agentNative as unknown as (
 ) => any[];
 
 export default defineConfig({
+  build: { sourcemap: "hidden" },
   plugins: [
     ...reactRouterPlugins(),
     ...agentNativePlugins({
