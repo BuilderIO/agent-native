@@ -692,14 +692,26 @@ async function selectScreenRow(name: string) {
   );
   await tree.getByRole("button", { name, exact: true }).click();
 }
+let tracingVisits = false;
+async function traceMark(label: string) {
+  if (tracingVisits) {
+    await page.evaluate((name) => performance.mark("design-qa:" + name), label);
+  }
+}
+
 async function focusScreen(name: string) {
+  await traceMark("escape:" + name);
   await page.keyboard.press("Escape");
+  await traceMark("select-screen:" + name);
   await selectScreenRow(name);
   await page.evaluate(() =>
     (document.activeElement as HTMLElement | null)?.blur(),
   );
+  await traceMark("zoom-shortcut:" + name);
   await page.keyboard.press("Shift+2");
+  await traceMark("settle:" + name);
   await page.waitForTimeout(2500);
+  await traceMark("focus-ready:" + name);
 }
 const worstFrameByStep: Record<string, number> = {};
 const stepWindows: { name: string; start: number; end: number }[] = [];
@@ -767,7 +779,7 @@ const workloadStart = Date.now();
 const profile = values.profile;
 if (profile !== "full" && profile !== "without-duplicate")
   throw new Error("Missing workload profile");
-const roundsToMeasure = 8;
+const roundsToMeasure = 3;
 let completedRounds = 0;
 async function visitScreenLayers(names: readonly string[]) {
   for (const name of names) {
@@ -984,9 +996,121 @@ async function runSession() {
       return arrivedEverywhere;
     });
     const start = (iteration * 3) % visits.length;
-    await step("visits", () =>
-      visitScreenLayers(visits.slice(start, start + 3)),
-    );
+    const visit = () => visitScreenLayers(visits.slice(start, start + 3));
+    const traceOutput = values.out;
+    if (iteration < 2 && traceOutput) {
+      const session = await browser.newBrowserCDPSession();
+      const finished = new Promise<string>((resolve, reject) => {
+        session.once("Tracing.tracingComplete", (event) => {
+          if (!event.stream || event.dataLossOccurred) {
+            reject(new Error("Chromium trace incomplete"));
+            return;
+          }
+          resolve(event.stream);
+        });
+      });
+      try {
+        await session.send("Tracing.start", {
+          transferMode: "ReturnAsStream",
+          traceConfig: {
+            includedCategories: [
+              "blink.user_timing",
+              "devtools.timeline",
+              "disabled-by-default-devtools.timeline",
+              "toplevel",
+              "v8",
+              "v8.execute",
+            ],
+          },
+        });
+        tracingVisits = true;
+        try {
+          await traceMark("visits-start");
+          await step("visits", visit);
+          await traceMark("visits-end");
+        } finally {
+          tracingVisits = false;
+          await session.send("Tracing.end");
+        }
+        const handle = await finished;
+        const slices: Buffer[] = [];
+        let bytes = 0;
+        try {
+          for (;;) {
+            const chunk = await session.send("IO.read", {
+              handle,
+              size: 1048576,
+            });
+            const buffer = Buffer.from(
+              chunk.data,
+              chunk.base64Encoded ? "base64" : "utf8",
+            );
+            bytes += buffer.length;
+            if (bytes > 128 * 1024 * 1024)
+              throw new Error("Chrome trace exceeded collection limit");
+            slices.push(buffer);
+            if (chunk.eof) break;
+          }
+        } finally {
+          await session.send("IO.close", { handle });
+        }
+        const trace = JSON.parse(Buffer.concat(slices).toString("utf8")) as {
+          traceEvents: Array<{
+            name: string;
+            cat: string;
+            ts: number;
+            dur?: number;
+            pid: number;
+            tid: number;
+            args?: { data?: { type?: string } };
+          }>;
+        };
+        const marks = trace.traceEvents
+          .filter((event) => event.name.startsWith("design-qa:"))
+          .sort((a, b) => a.ts - b.ts);
+        if (marks.length < 2)
+          throw new Error("No tracing marks found in the browser");
+        const intervals = marks.slice(0, -1).map((mark, i) => {
+          const next = marks[i + 1];
+          if (!next) throw new Error("Missing trailing trace mark");
+          const events = trace.traceEvents
+            .filter(
+              (event) =>
+                event.pid === mark.pid &&
+                event.tid === mark.tid &&
+                event.ts >= mark.ts &&
+                event.ts < next.ts &&
+                (event.dur ?? 0) >= 1000,
+            )
+            .sort((a, b) => (b.dur ?? 0) - (a.dur ?? 0));
+          const slowest = events.slice(0, 30).map((event) => ({
+            name: event.name,
+            category: event.cat,
+            startMs: (event.ts - mark.ts) / 1000,
+            durationMs: (event.dur ?? 0) / 1000,
+            eventType: event.args?.data?.type,
+          }));
+          return {
+            start: mark.name,
+            end: next.name,
+            elapsedMs: (next.ts - mark.ts) / 1000,
+            slowest,
+          };
+        });
+        writeFileSync(
+          traceOutput + ".visit-trace-" + iteration + ".json",
+          JSON.stringify({
+            bytes,
+            entries: trace.traceEvents.length,
+            intervals,
+          }),
+        );
+      } finally {
+        await session.detach();
+      }
+    } else {
+      await step("visits", visit);
+    }
     await page.keyboard.press("Escape");
     await step("finalZoom", () => zoomTo(8));
     const memory = await readRendererMemory();

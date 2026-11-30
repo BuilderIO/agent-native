@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   e2e:
-    name: 8M HTML memo budget and preview revision - ${{ matrix.profile }}
+    name: Design screen-visit browser trace
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -23,7 +23,7 @@ jobs:
       fail-fast: false
       matrix:
         shard: [runtime-budget]
-        profile: [control, candidate]
+        profile: [control]
     services:
       postgres:
         image: ghcr.io/builderio/agent-native-ci-postgres-fallback:17-alpine
@@ -57,8 +57,7 @@ jobs:
           wait
           df -h /
 
-      - name: Apply the preview revision candidate
-        if: matrix.profile == 'candidate'
+      - name: Apply the preview revision change
         run: |
           git apply --check .github/qa-evidence/design-memory/preview-revision.patch
           git apply .github/qa-evidence/design-memory/preview-revision.patch
