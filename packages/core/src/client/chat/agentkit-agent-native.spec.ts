@@ -8901,6 +8901,44 @@ describe("createAgentNativeAgentKitTransport", () => {
     await transport.dispose();
   });
 
+  it("drops only the replayed run's saved events so its replay starts at sequence zero", async () => {
+    const threadId = "thread-running-replay-events";
+    const event = (runId: string, sequence: number) => ({
+      id: `${runId}:${sequence}`,
+      threadId,
+      runId,
+      sequence,
+      occurredAt: "2026-01-01T00:00:00.000Z",
+      type: "run.status",
+      status: "running",
+    });
+    const transport = createAgentNativeAgentKitTransport({
+      fetch: vi.fn(async (input: string | URL | Request) => {
+        if (String(input).includes("/runs/active")) {
+          return json({ active: true, status: "running", runId: "run-live" });
+        }
+        return json({
+          id: threadId,
+          threadData: JSON.stringify({
+            messages: [],
+            agentKit: {
+              messages: [],
+              events: [event("run-prior", 1), event("run-live", 1)],
+            },
+          }),
+        });
+      }) as typeof fetch,
+    });
+
+    const snapshot = await transport.getThreadSnapshot?.({ threadId });
+
+    expect(snapshot?.events?.map((saved) => saved.id)).toEqual(["run-prior:1"]);
+    expect(snapshot?.runs?.find((run) => run.id === "run-live")).toMatchObject({
+      lastSequence: 0,
+    });
+    await transport.dispose();
+  });
+
   it("clears partial projections for paused runs replayed from sequence zero", async () => {
     for (const status of ["awaiting_approval", "awaiting_input"] as const) {
       const threadId = `thread-${status}-replay`;

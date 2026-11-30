@@ -887,6 +887,8 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription:
+      "ملف HTML واحد؛ قد تتطلب الموارد الخارجية اتصالاً بالإنترنت.",
     livePreview: {
       share: "مشاركة المعاينة المباشرة",
       instructions:
@@ -1506,6 +1508,8 @@ export default {
     returnToCurrentScreen: "العودة إلى الصفحة الحالية",
     openScreenOverview: "فتح نظرة عامة على الصفحات",
     currentScreen: "الصفحة الحالية",
+    viewSettingOverviewOnly: "متاح في نظرة عامة على الصفحات",
+    viewSettingPageOnly: "متاح عند فتح صفحة",
     screenOverview: "نظرة عامة على الصفحات",
     devicePreview: "معاينة الجهاز",
     devices: {
@@ -1907,6 +1911,10 @@ export default {
     toggleCommentsHide: "إخفاء التعليقات",
     sendTo: "إرسال إلى",
     sendToAgents: "الوكلاء",
+    pasteUnavailable: "انسخ طبقة أو صورة للصقها",
+    pasteToReplaceUnavailable: "انسخ طبقة أو صورة واحدة فقط لاستبدال التحديد",
+    pastePropsUnavailable: "انسخ خصائص طبقة للصقها",
+    removeAutoLayoutUnavailable: "لا يستخدم التحديد التخطيط التلقائي",
     copyAgentPrompt: "نسخ موجّه الوكيل",
   },
   layersPanel: {
@@ -1942,6 +1950,7 @@ export default {
     bringToFront: "إحضار إلى الأمام",
     sendBackward: "إرسال للخلف",
     sendToBack: "إرسال إلى الخلف",
+    arrangeUnavailable: "حدد طبقة في تصميم قابل للتحرير لإعادة ترتيبها",
     pasteToReplace: "لصق للاستبدال",
     frameSelection: "تأطير التحديد",
     flipHorizontal: "قلب أفقيًا",

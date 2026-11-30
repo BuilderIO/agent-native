@@ -126,6 +126,13 @@ function AppContextMenuContent({
 }) {
   return (
     <ContextMenuContent>
+      {app.href ? (
+        <ContextMenuItem asChild>
+          <a href={app.href} target="_blank" rel="noreferrer">
+            {copy("openInNewTab")}
+          </a>
+        </ContextMenuItem>
+      ) : null}
       <ContextMenuItem onSelect={() => onTogglePinned(app.id)}>
         {onMove
           ? copy(pinned ? "removePinned" : "pinTop")

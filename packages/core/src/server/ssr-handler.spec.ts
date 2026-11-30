@@ -1695,4 +1695,70 @@ describe("createH3SSRHandler", () => {
       }
     });
   });
+
+  describe("public HTML CORS for MCP App single-frame transplant", () => {
+    const asHandler = (handler: ReturnType<typeof createH3SSRHandler>) =>
+      handler as unknown as (
+        event: ReturnType<typeof createEvent>,
+      ) => Promise<Response>;
+
+    it("sets Access-Control-Allow-Origin: * on 2xx/3xx HTML shells without Vary: Origin", async () => {
+      mocks.requestHandler.mockResolvedValueOnce(
+        new Response("<html><body>ok</body></html>", {
+          status: 200,
+          headers: { "content-type": "text/html; charset=utf-8" },
+        }),
+      );
+      const handler = asHandler(createH3SSRHandler(() => ({})));
+
+      const response = await handler(createEvent("/home"));
+
+      expect(response.headers.get("access-control-allow-origin")).toBe("*");
+      expect(response.headers.get("vary")).toBeNull();
+    });
+
+    it("does not overwrite an existing Access-Control-Allow-Origin header", async () => {
+      mocks.requestHandler.mockResolvedValueOnce(
+        new Response("<html><body>ok</body></html>", {
+          status: 200,
+          headers: {
+            "content-type": "text/html; charset=utf-8",
+            "access-control-allow-origin": "https://example.com",
+          },
+        }),
+      );
+      const handler = asHandler(createH3SSRHandler(() => ({})));
+
+      const response = await handler(createEvent("/home"));
+
+      expect(response.headers.get("access-control-allow-origin")).toBe(
+        "https://example.com",
+      );
+    });
+
+    it("does not add Access-Control-Allow-Origin to non-HTML or error responses", async () => {
+      mocks.requestHandler.mockResolvedValueOnce(
+        new Response('{"ok":true}', {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        }),
+      );
+      const handler = asHandler(createH3SSRHandler(() => ({})));
+      const jsonResponse = await handler(createEvent("/data.json"));
+      expect(
+        jsonResponse.headers.get("access-control-allow-origin"),
+      ).toBeNull();
+
+      mocks.requestHandler.mockResolvedValueOnce(
+        new Response("<html><body>not found</body></html>", {
+          status: 404,
+          headers: { "content-type": "text/html; charset=utf-8" },
+        }),
+      );
+      const notFoundResponse = await handler(createEvent("/missing"));
+      expect(
+        notFoundResponse.headers.get("access-control-allow-origin"),
+      ).toBeNull();
+    });
+  });
 });

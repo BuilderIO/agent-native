@@ -701,7 +701,9 @@ test("Subtract creates an editable, transparent mask with undo and unique duplic
   expect(styledContent).toContain("border-radius: 13px");
   expect(styledContent).toContain("--boolean-result-radius-x: 13px");
   expect(styledContent).toContain("--boolean-result-radius-y: 13px");
-  expect(styledContent).toContain("opacity: 0.25");
+  await expect
+    .poll(() => designContent(page, designId, "index.html"))
+    .toContain("opacity: 0.25");
   expect(styledContent).toMatch(/transform:\s*rotate\(-45deg\)/);
 
   await layerRow(page, "Subtract").first().click();

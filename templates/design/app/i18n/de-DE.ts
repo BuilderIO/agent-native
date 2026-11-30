@@ -906,6 +906,8 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription:
+      "Eine HTML-Datei; externe Ressourcen benötigen möglicherweise eine Verbindung.",
     livePreview: {
       share: "Live-Vorschau teilen",
       instructions:
@@ -1553,6 +1555,8 @@ export default {
     returnToCurrentScreen: "Zur aktuellen Seite zurück",
     openScreenOverview: "Seitenübersicht öffnen",
     currentScreen: "Aktuelle Seite",
+    viewSettingOverviewOnly: "In der Seitenübersicht verfügbar",
+    viewSettingPageOnly: "Verfügbar, wenn eine Seite geöffnet ist",
     screenOverview: "Seitenübersicht",
     devicePreview: "Gerätevorschau",
     devices: {
@@ -1970,6 +1974,12 @@ export default {
     toggleCommentsHide: "Kommentare ausblenden",
     sendTo: "Senden an",
     sendToAgents: "Agents",
+    pasteUnavailable: "Kopiere eine Ebene oder ein Bild, um es einzufügen",
+    pasteToReplaceUnavailable:
+      "Kopiere genau eine Ebene oder ein Bild, um die Auswahl zu ersetzen",
+    pastePropsUnavailable:
+      "Kopiere die Eigenschaften einer Ebene, um sie einzufügen",
+    removeAutoLayoutUnavailable: "Die Auswahl verwendet kein Auto-Layout",
     copyAgentPrompt: "Agent-Prompt kopieren",
   },
   layersPanel: {
@@ -2005,6 +2015,8 @@ export default {
     bringToFront: "In den Vordergrund",
     sendBackward: "Nach hinten",
     sendToBack: "In den Hintergrund",
+    arrangeUnavailable:
+      "Wähle eine Ebene in einem bearbeitbaren Design aus, um sie neu anzuordnen",
     pasteToReplace: "Einfügen zum Ersetzen",
     frameSelection: "Auswahl rahmen",
     flipHorizontal: "Horizontal spiegeln",

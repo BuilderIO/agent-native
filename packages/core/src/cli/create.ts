@@ -91,6 +91,7 @@ const MINIMUM_RELEASE_AGE_EXCLUDES = [
   '"@modelcontextprotocol/core"',
   '"@modelcontextprotocol/node"',
   '"@modelcontextprotocol/server"',
+  '"@agent-native/actions"',
   '"@agent-native/agentkit"',
   '"@agent-native/toolkit"',
   '"@agent-native/recap-cli"',
@@ -1810,8 +1811,14 @@ function findLocalPackage(name: string): string | undefined {
 }
 
 function runNpm(args: string[], options: ExecFileSyncOptions): void {
-  const [command, commandArgs, shell] = shimSpawnTarget("npm", args);
-  execFileSync(command, commandArgs, { ...options, shell });
+  const [command, commandArgs, shell, shimEnv] = shimSpawnTarget("npm", args);
+  execFileSync(command, commandArgs, {
+    ...options,
+    shell,
+    ...(shimEnv
+      ? { env: { ...(options.env ?? process.env), ...shimEnv } }
+      : {}),
+  });
 }
 
 function localPackageTarball(packageDir: string): string {
@@ -3963,6 +3970,13 @@ function getLocalFrameworkPackageOverrides(): Record<string, string> {
   if (localAgentKit) {
     overrides['"@agent-native/agentkit"'] = JSON.stringify(
       localPackageTarball(localAgentKit),
+    );
+  }
+
+  const localActions = findLocalPackage("actions");
+  if (localActions) {
+    overrides['"@agent-native/actions"'] = JSON.stringify(
+      localPackageTarball(localActions),
     );
   }
 

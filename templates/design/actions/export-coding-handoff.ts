@@ -20,6 +20,7 @@ import {
   withDesignExportFailureTracking,
 } from "../server/lib/design-export-tracking.js";
 import { buildDesignSnapshot } from "../server/lib/design-snapshot.js";
+import { isBoardFile } from "../shared/board-file.js";
 import "../server/db/index.js";
 
 const HANDOFF_TTL_SECONDS = 7 * 24 * 60 * 60;
@@ -84,9 +85,12 @@ export default defineAction({
     facts.designId = id;
 
     const snapshot = await buildDesignSnapshot(id, design.data);
-    facts.fileCount = snapshot.files.length;
+    const fileCount = snapshot.files.filter(
+      (file) => !isBoardFile(file.filename),
+    ).length;
+    facts.fileCount = fileCount;
 
-    if (snapshot.files.length === 0) {
+    if (fileCount === 0) {
       throw new Error("This design has no files to hand off yet");
     }
 
@@ -112,7 +116,7 @@ export default defineAction({
       rawUrl,
       zipUrl,
       title: design.title,
-      fileCount: snapshot.files.length,
+      fileCount,
     });
 
     trackDesignExported(
@@ -127,7 +131,7 @@ export default defineAction({
       prompt,
       clipboardText: prompt,
       format: handoffFormat,
-      fileCount: snapshot.files.length,
+      fileCount,
       appliedTweaks: snapshot.appliedTweaks,
       resolvedCssVars: snapshot.resolvedCssVars,
       deepLink: designDeepLink(id),

@@ -803,7 +803,10 @@ export function useEditorSourceAndSync({
     startRetryGeneration,
     clearAutoRetryTimer,
   ]);
-  usePendingLiveEditUnloadGuard(hasPendingVisualStyleEdits);
+  usePendingLiveEditUnloadGuard(
+    hasPendingVisualStyleEdits ||
+      Boolean(textEditingState.active && textEditingState.dirty),
+  );
   const skipPendingEditNavigationBlockRef = useRef(false);
   const formatters = useFormatters();
   const fileUploadStatus = useFileUploadStatus();

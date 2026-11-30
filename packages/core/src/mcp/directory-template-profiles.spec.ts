@@ -482,6 +482,8 @@ describe("ChatGPT directory template profiles", () => {
     expect(designProfile.widgetReadPublicActions).toEqual(["get-design"]);
     expect(designProfile.widgetReadActionArguments?.["get-design"]).toEqual({
       id: "designId",
+      fileId: { type: "actionSchema" },
+      includeFileContent: { type: "actionSchema" },
     });
   });
 

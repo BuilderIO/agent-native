@@ -48,7 +48,7 @@ describe("host-computed edits must not suppress the canvas repaint", () => {
       editorSource.indexOf("const handleApplyLayoutFlow = useCallback("),
     );
     expect(commit).toContain(
-      "applyLocalContentUpdate(content, { forcePreviewFullDocument: true })",
+      "applyLocalContentUpdate(content, {\n        forcePreviewFullDocument: true,\n      })",
     );
     expect(commit).not.toContain("skipPreview");
   });
