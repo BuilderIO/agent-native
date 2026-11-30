@@ -93,8 +93,15 @@ function findUniqueStableIdAgnosticSpan(
   editIndex: number,
 ): { start: number; end: number } | null {
   const strippedContent = stripStableNodeIdAttributes(content);
-  const strippedSearch = stripStableNodeIdAttributes(search).content;
-  if (!strippedSearch) return null;
+  const strippedSearchResult = stripStableNodeIdAttributes(search);
+  const strippedSearch = strippedSearchResult.content;
+  if (
+    !strippedSearch ||
+    strippedSearchResult.indexMap[0] !== 0 ||
+    strippedSearchResult.indexMap[strippedSearch.length - 1] !==
+      search.length - 1
+  )
+    return null;
 
   const first = strippedContent.content.indexOf(strippedSearch);
   if (first === -1) return null;
