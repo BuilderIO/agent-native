@@ -118,6 +118,33 @@ describe("edit-design conflict retry", () => {
     mocks.snapshotDesignBeforeAgentEdit.mockReset().mockResolvedValue(null);
   });
 
+  it("does not persist any edit when a later batch edit is ambiguous", async () => {
+    mocks.readLiveSourceFile.mockResolvedValueOnce({
+      content: "<main>first repeated repeated</main>",
+      versionHash: "h0",
+      language: "html",
+    });
+
+    await expect(
+      action.run({
+        designId: "design_1",
+        filename: "index.html",
+        edits: [
+          { search: "first", replace: "changed" },
+          { search: "repeated", replace: "changed" },
+        ],
+      } as never),
+    ).rejects.toMatchObject({
+      noWrite: true,
+      errorCode: "design_edit_conflict",
+      message: expect.stringContaining(
+        "None of the edits in this batch were saved",
+      ),
+    });
+    expect(mocks.writeInlineSourceFile).not.toHaveBeenCalled();
+    expect(mocks.snapshotDesignBeforeAgentEdit).not.toHaveBeenCalled();
+  });
+
   it("re-reads and reapplies search-replace edits after a persist conflict", async () => {
     mocks.readLiveSourceFile
       .mockResolvedValueOnce({

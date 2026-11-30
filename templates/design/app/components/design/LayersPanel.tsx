@@ -2293,6 +2293,7 @@ const LayerRow = memo(function LayerRow({
               ref={focusRenameInput}
               value={renameDraft}
               onClick={(event) => event.stopPropagation()}
+              onDoubleClick={(event) => event.stopPropagation()}
               onChange={(event) => onRenameDraftChange(event.target.value)}
               onFocus={(event) => event.currentTarget.select()}
               onBlur={() => onCommitRename(node.id)}

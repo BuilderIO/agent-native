@@ -4,7 +4,10 @@ import {
   type CodeLayerNode,
   type CodeLayerTreeNode,
 } from "@shared/code-layer";
-import { sourceContentHash } from "@shared/source-workspace";
+import {
+  sourceContentHash,
+  sourceContentPatch,
+} from "@shared/source-workspace";
 import type { QueryClient } from "@tanstack/react-query";
 import type { Dispatch, SetStateAction } from "react";
 import { toast } from "sonner";
@@ -20,11 +23,8 @@ import { shouldIncludeScreenRenameContentOverride } from "@/pages/design-editor/
 import type { DesignFile } from "@/pages/design-editor/types";
 
 import { designMetadataQueryKey } from "../design-query-key";
+import { mapSourceNodeIds } from "../source-publication";
 import type { ApplyFileContentUpdateResult } from "./apply-file-content-update";
-import {
-  mapAcceptedSelectionNode,
-  projectAcceptedSource,
-} from "./selection-publication";
 
 export interface LayerRenameArgs {
   activeFile: DesignFile;
@@ -255,23 +255,29 @@ export function runLayerRename(
     name,
   );
   if (!nextContent || nextContent === sourceContent) return;
-  const submittedProjection = buildCodeLayerProjection(nextContent, {
-    source: { kind: "design-file", fileId: owner.fileId },
-  });
-  const submittedNode = submittedProjection.nodes.find(
-    (candidate) =>
-      candidate.dataAttributes["data-agent-native-node-id"] ===
-        node.dataAttributes["data-agent-native-node-id"] ||
-      candidate.id === node.id,
-  );
+  let renamedIds: ReadonlyMap<string, string> | undefined;
+  if (!node.dataAttributes["data-agent-native-node-id"]) {
+    const source = { kind: "design-file", fileId: owner.fileId } as const;
+    const patch = sourceContentPatch(sourceContent, nextContent);
+    renamedIds = mapSourceNodeIds(
+      buildCodeLayerProjection(sourceContent, { source }).nodes,
+      buildCodeLayerProjection(nextContent, { source }).nodes,
+      [
+        {
+          start: patch.start,
+          end: patch.start + patch.deleteCount,
+          insertedLength: patch.text.length,
+        },
+      ],
+    );
+  }
   const publication = applyFileContentUpdate(owner.fileId, nextContent, {
     refreshPreview: false,
   });
   if (publication.status !== "accepted") return;
-  const acceptedNode = mapAcceptedSelectionNode(
-    publication,
-    projectAcceptedSource(publication, submittedProjection.source),
-    submittedNode,
+  setSelectedLayerIdsState((current) =>
+    current.map(
+      (id) => publication.nodeIdMap.get(renamedIds?.get(id) ?? id) ?? id,
+    ),
   );
-  if (acceptedNode) setSelectedLayerIdsState([acceptedNode.id]);
 }
