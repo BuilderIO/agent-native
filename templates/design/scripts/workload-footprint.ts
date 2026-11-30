@@ -70,7 +70,12 @@ const assets: string[] = [],
   assetHashes = new Set<string>();
 let expected = 0;
 function geometry(count: number) {
-  if (workload === "empty") return "";
+  if (
+    workload === "empty" ||
+    workload === "dashboard" ||
+    workload === "chrome-blank"
+  )
+    return "";
   if (workload === "tiger") return illustration;
   if (rebuiltTiger) return rebuiltTiger.markup;
   if (workload === "images")
