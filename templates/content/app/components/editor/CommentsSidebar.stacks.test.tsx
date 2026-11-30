@@ -1094,6 +1094,26 @@ describe("comment stacks in the margin", () => {
       expect(collapseButton()).not.toBeNull();
     });
 
+    it("says only that AI is working or queued on the folded card, and the model and step in the opened thread", () => {
+      const label = (within: Element | null) =>
+        found(found(within).querySelector('[role="status"]')?.lastElementChild)
+          .textContent;
+      for (const [status, folded, opened] of [
+        ["queued", "comments.aiQueued", "comments.aiQueuedNamed"],
+        ["running", "comments.aiWorking", "comments.aiWorkingNamed"],
+        ["refreshing", "comments.aiWorking", "comments.aiRefreshing"],
+      ] as const) {
+        commentAi = aiWith([aiRequest("b", status)]);
+        render();
+        expect(label(aiStatus())).toBe(folded);
+        act(() => openButton("b").click());
+        expect(label(container.querySelector('[data-thread-card="b"]'))).toBe(
+          opened,
+        );
+        act(() => found(collapseButton()).click());
+      }
+    });
+
     it("says why AI failed on the folded card, with Retry", () => {
       const ai = aiWith([
         aiRequest("c", "failed", { error: "The model timed out" }),
@@ -1109,6 +1129,35 @@ describe("comment stacks in the margin", () => {
       expect(ai.retry).toHaveBeenCalledWith(
         expect.objectContaining({ threadId: "c" }),
       );
+    });
+
+    it("keeps a long failure on one line on the folded card, with Retry, and shows all of it once opened", () => {
+      const error = `The model provider refused the request. ${"Details follow. ".repeat(56)}`;
+      const ai = aiWith([aiRequest("c", "failed", { error })]);
+      commentAi = ai;
+      render();
+      const reason = found(
+        aiStatus().querySelector<HTMLElement>("[data-comment-ai-reason]"),
+      );
+      expect(reason.textContent).toBe(error.trim());
+      expect(reason.className).toContain("truncate");
+      expect(found(reason.parentElement).className).not.toContain(
+        "break-words",
+      );
+      act(() => button(aiStatus(), "comments.retry").click());
+      expect(ai.retry).toHaveBeenCalledWith(
+        expect.objectContaining({ threadId: "c" }),
+      );
+
+      act(() => openButton("c").click());
+      const opened = found(
+        container.querySelector<HTMLElement>(
+          '[data-thread-card="c"] [data-comment-ai-reason]',
+        ),
+      );
+      expect(opened.textContent).toBe(error.trim());
+      expect(opened.className).not.toContain("truncate");
+      expect(found(opened.parentElement).className).toContain("break-words");
     });
 
     it("says a suggestion is ready, and drops it once decided", () => {
@@ -1806,6 +1855,49 @@ describe("comment stacks in the margin", () => {
       render(paragraphThreads());
       await wait(20);
       expect(margin()).toEqual(["p1", "p2", "p3", "p4"]);
+    });
+
+    it("folds the card below a folded card showing AI status by the height that status adds, whichever thread has it", async () => {
+      page(PARAGRAPHS);
+      layOut({ p1: 100, p2: 110, p3: 130, p4: 1200 });
+      render(paragraphThreads());
+      await wait(20);
+      expect(margin()).toEqual(["stack:p2", "p3", "p4"]);
+
+      for (const threadId of ["p1", "p2"]) {
+        act(() => root.unmount());
+        root = createRoot(container);
+        commentAi = aiWith([aiRequest(threadId, "failed")]);
+        render(paragraphThreads());
+        await wait(20);
+        expect(margin()).toEqual([`stack:${threadId}`, "p4"]);
+      }
+    });
+
+    it("regroups once when AI status comes to, changes on, or leaves a folded thread", async () => {
+      const reflow = reflows();
+      page(PARAGRAPHS);
+      layOut({ p1: 100, p2: 110, p3: 130, p4: 1200 });
+      const settled = async () => {
+        render(paragraphThreads());
+        await wait(20);
+        const seen: string[] = [];
+        for (let round = 0; round < 4; round += 1) {
+          await reflow();
+          seen.push(margin().join(" "));
+        }
+        expect(new Set(seen).size).toBe(1);
+        return seen[0];
+      };
+      expect(await settled()).toBe("stack:p2 p3 p4");
+      commentAi = aiWith([aiRequest("p2", "running")]);
+      expect(await settled()).toBe("stack:p2 p4");
+      commentAi = aiWith([
+        aiRequest("p2", "failed", { error: "The model timed out" }),
+      ]);
+      expect(await settled()).toBe("stack:p2 p4");
+      commentAi = aiWith([]);
+      expect(await settled()).toBe("stack:p3 p4");
     });
 
     it("opens a folded thread clicked in the text beside it, its Reply box focused, without scrolling", async () => {

@@ -126,6 +126,7 @@ export type MarginCard = {
   anchorTop: number;
   height: number;
   foldable: boolean;
+  status: boolean;
 };
 
 export function foldsInMargin(
@@ -159,10 +160,12 @@ export function foldMarginCards(
   previous: ReadonlyMap<string, string>,
   {
     foldedHeight,
+    statusHeight,
     hysteresis,
     gap = 12,
   }: {
     foldedHeight: number;
+    statusHeight: number;
     hysteresis: number;
     gap?: number;
   },
@@ -173,6 +176,7 @@ export function foldMarginCards(
     top: number;
     cards: number;
     foldable: boolean;
+    status: boolean;
   } | null = null;
   let bottom = -Infinity;
   for (const card of cards) {
@@ -187,7 +191,8 @@ export function foldMarginCards(
     if (run?.foldable && card.foldable && top - card.anchorTop > limit) {
       run.threadIds.push(...card.threadIds);
       run.cards += 1;
-      bottom = run.top + foldedHeight;
+      run.status ||= card.status;
+      bottom = run.top + foldedHeight + (run.status ? statusHeight : 0);
       continue;
     }
     if (run && run.cards > 1) runs.push(run.threadIds);
@@ -196,6 +201,7 @@ export function foldMarginCards(
       top,
       cards: 1,
       foldable: card.foldable,
+      status: card.status,
     };
     bottom = top + card.height;
   }

@@ -569,6 +569,7 @@ const NO_BLOCKS: ReadonlyMap<string, CommentBlockPlacement> = new Map();
 const NO_TOUCHES: ReadonlyMap<string, number> = new Map();
 const NO_RUNS: readonly (readonly string[])[] = [];
 const FOLDED_STACK_HEIGHT = 216;
+const FOLDED_STACK_STATUS_HEIGHT = 40;
 const STACK_FOLD_HYSTERESIS = 56;
 
 function withHeight(key: string, height: number) {
@@ -581,6 +582,49 @@ function restingCardKey(thread: Pick<CommentThread, "threadId" | "comments">) {
   for (const comment of thread.comments)
     if (comment.updated_at > edited) edited = comment.updated_at;
   return `${thread.threadId} ${thread.comments.length} ${edited}`;
+}
+
+function stackAiState(
+  commentAi: CommentAiController | undefined,
+  threadSuggestions: ReadonlyMap<string, readonly ResourceSuggestion[]>,
+  member: CommentThread,
+) {
+  if (!commentAi) return null;
+  const request = latestCommentAiRequest(commentAi.requests, member.threadId);
+  if (!request) return null;
+  const continuation = commentAi.continuations.get(request.operationId);
+  if (
+    isCommentAiRequestActive(request) ||
+    continuation?.status === "queued" ||
+    continuation?.status === "running"
+  )
+    return { thread: member, request, continuation, rank: 3 };
+  if (commentAi.startingThreadIds.has(member.threadId)) return null;
+  if (
+    request.status === "failed" ||
+    request.status === "needs-review" ||
+    continuation?.status === "errored" ||
+    continuation?.status === "truncated" ||
+    continuation?.status === "unavailable"
+  )
+    return { thread: member, request, continuation, rank: 2 };
+  const waiting = (threadSuggestions.get(member.threadId) ?? []).filter(
+    (suggestion) => suggestion.status === "pending",
+  );
+  const suggested = commentAi.requests
+    .filter((candidate) => candidate.threadId === member.threadId)
+    .sort(
+      (left, right) => Date.parse(right.updatedAt) - Date.parse(left.updatedAt),
+    )
+    .find((candidate) =>
+      waiting.some(
+        (suggestion) =>
+          suggestion.metadata?.commentAiRequestId === candidate.operationId,
+      ),
+    );
+  return suggested
+    ? { thread: member, request: suggested, continuation: undefined, rank: 1 }
+    : null;
 }
 
 function sameBlocks(
@@ -3079,9 +3123,23 @@ function CommentsSidebarBody({
     setRestingCardHeights(keep(new Set(restingCardKeys.values())));
   }, [inlineThreads, restingCardKeys]);
 
+  const aiStatusThreadIds = useMemo(
+    () =>
+      marginThreads
+        .filter(
+          (thread) =>
+            !("suggestion" in thread) &&
+            stackAiState(commentAi, threadSuggestions, thread) !== null,
+        )
+        .map((thread) => thread.threadId)
+        .join(" "),
+    [commentAi, marginThreads, threadSuggestions],
+  );
+
   useLayoutEffect(() => {
     const foldable = (thread: CommentThread) =>
       foldsInMargin(thread, threadBlocks);
+    const statuses = new Set(aiStatusThreadIds.split(" "));
     const cards: (MarginCard & { documentTop: number })[] = [];
     for (const thread of stacksEnabled ? marginThreads : []) {
       const position = threadPositions.get(thread.threadId);
@@ -3095,6 +3153,7 @@ function CommentsSidebarBody({
             threadCardHeights.get(thread.threadId) ??
             estimateThreadCardHeight(thread),
           foldable: false,
+          status: false,
         });
         continue;
       }
@@ -3103,13 +3162,14 @@ function CommentsSidebarBody({
       const resting = restingCardHeights.get(
         restingCardKeys.get(thread.threadId) ?? "",
       );
+      const threadIds: [string, ...string[]] = [
+        thread.threadId,
+        ...(stack?.threads ?? [])
+          .filter((member) => member !== thread)
+          .map((member) => member.threadId),
+      ];
       cards.push({
-        threadIds: [
-          thread.threadId,
-          ...(stack?.threads ?? [])
-            .filter((member) => member !== thread)
-            .map((member) => member.threadId),
-        ],
+        threadIds,
         anchorTop: position.layoutTop,
         documentTop: position.documentTop,
         height: stack
@@ -3120,17 +3180,20 @@ function CommentsSidebarBody({
               : threadCardHeights.get(thread.threadId)) ??
             estimateThreadCardHeight(thread)),
         foldable: stack ? stack.threads.every(foldable) : foldable(thread),
+        status: threadIds.some((threadId) => statuses.has(threadId)),
       });
     }
     cards.sort((left, right) => left.documentTop - right.documentTop);
     setMarginRuns((prev) => {
       const runs = foldMarginCards(cards, marginRunKeys(prev), {
         foldedHeight: FOLDED_STACK_HEIGHT,
+        statusHeight: FOLDED_STACK_STATUS_HEIGHT,
         hysteresis: STACK_FOLD_HYSTERESIS,
       });
       return JSON.stringify(prev) === JSON.stringify(runs) ? prev : runs;
     });
   }, [
+    aiStatusThreadIds,
     blockStackOf,
     marginThreads,
     restingCardHeights,
@@ -3431,46 +3494,6 @@ function CommentsSidebarBody({
   const acceptBlocked = (suggestion: ResourceSuggestion | DraftSuggestion) =>
     !canDecideFieldSuggestions && suggestionBlocksFieldId(suggestion) !== null;
 
-  const stackAiState = (member: CommentThread) => {
-    if (!commentAi) return null;
-    const request = latestCommentAiRequest(commentAi.requests, member.threadId);
-    if (!request) return null;
-    const continuation = commentAi.continuations.get(request.operationId);
-    if (
-      isCommentAiRequestActive(request) ||
-      continuation?.status === "queued" ||
-      continuation?.status === "running"
-    )
-      return { thread: member, request, continuation, rank: 3 };
-    if (commentAi.startingThreadIds.has(member.threadId)) return null;
-    if (
-      request.status === "failed" ||
-      request.status === "needs-review" ||
-      continuation?.status === "errored" ||
-      continuation?.status === "truncated" ||
-      continuation?.status === "unavailable"
-    )
-      return { thread: member, request, continuation, rank: 2 };
-    const waiting = (threadSuggestions.get(member.threadId) ?? []).filter(
-      (suggestion) => suggestion.status === "pending",
-    );
-    const suggested = commentAi.requests
-      .filter((candidate) => candidate.threadId === member.threadId)
-      .sort(
-        (left, right) =>
-          Date.parse(right.updatedAt) - Date.parse(left.updatedAt),
-      )
-      .find((candidate) =>
-        waiting.some(
-          (suggestion) =>
-            suggestion.metadata?.commentAiRequestId === candidate.operationId,
-        ),
-      );
-    return suggested
-      ? { thread: member, request: suggested, continuation: undefined, rank: 1 }
-      : null;
-  };
-
   const renderFoldedStack = (
     stack: CommentStack<CommentThread>,
     layoutId: string,
@@ -3482,7 +3505,7 @@ function CommentsSidebarBody({
       touched,
       ...stack.threads.filter((other) => other !== touched),
     ]) {
-      const state = stackAiState(member);
+      const state = stackAiState(commentAi, threadSuggestions, member);
       if (state && (!ai || state.rank > ai.rank)) ai = state;
     }
     const front =
@@ -3511,6 +3534,7 @@ function CommentsSidebarBody({
               stopping={commentAi.stoppingRequestIds.has(
                 aiShown.request.operationId,
               )}
+              singleLine
               onRetry={() => commentAi.retry(aiShown.request)}
               onStop={async () => {
                 try {

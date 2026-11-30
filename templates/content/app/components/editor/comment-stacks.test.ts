@@ -314,18 +314,19 @@ describe("commentThreadReplyCount", () => {
 });
 
 describe("folding margin cards that would rest far below their text", () => {
-  const FOLD = { foldedHeight: 200, hysteresis: 50 };
+  const FOLD = { foldedHeight: 200, statusHeight: 40, hysteresis: 50 };
 
   function card(
     threadIds: string | readonly [string, ...string[]],
     anchorTop: number,
-    { height = 300, foldable = true } = {},
+    { height = 300, foldable = true, status = false } = {},
   ): MarginCard {
     return {
       threadIds: typeof threadIds === "string" ? [threadIds] : threadIds,
       anchorTop,
       height,
       foldable,
+      status,
     };
   }
 
@@ -335,6 +336,11 @@ describe("folding margin cards that would rest far below their text", () => {
     drawnHeight = FOLD.foldedHeight,
   ) {
     const runOf = marginRunKeys(runs);
+    const withStatus = new Set(
+      cards
+        .filter((item) => item.status)
+        .flatMap((item) => item.threadIds.map((id) => runOf.get(id))),
+    );
     const tops = new Map<string, number>();
     let bottom = -Infinity;
     for (const item of cards) {
@@ -345,7 +351,11 @@ describe("folding margin cards that would rest far below their text", () => {
       const top = runTop ?? Math.max(item.anchorTop, bottom + 12);
       for (const threadId of item.threadIds) tops.set(threadId, top);
       if (runTop === undefined)
-        bottom = top + (key === undefined ? item.height : drawnHeight);
+        bottom =
+          top +
+          (key === undefined
+            ? item.height
+            : drawnHeight + (withStatus.has(key) ? FOLD.statusHeight : 0));
     }
     return cards.flatMap((item) =>
       item.threadIds.flatMap((threadId) => {
@@ -439,6 +449,58 @@ describe("folding margin cards that would rest far below their text", () => {
     );
     const runs = foldMarginCards(cards, new Map(), FOLD);
     expect(foldMarginCards(cards, marginRunKeys(runs), FOLD)).toEqual(runs);
+  });
+
+  it("counts a folded card's AI status row toward the cards below it, whichever thread in it has one", () => {
+    const at = (status: string | null) =>
+      foldMarginCards(
+        [
+          card("a", 0, { status: status === "a" }),
+          card(["b1", "b2"], 20, { status: status === "b2" }),
+          card("c", 40),
+        ],
+        new Map(),
+        FOLD,
+      );
+    expect(at(null)).toEqual([["a", "b1", "b2"]]);
+    expect(at("a")).toEqual([["a", "b1", "b2", "c"]]);
+    expect(at("b2")).toEqual([["a", "b1", "b2", "c"]]);
+  });
+
+  it("keeps every card near its text down a dense page whose folded cards show AI statuses", () => {
+    for (const every of [1, 3]) {
+      const cards = Array.from({ length: 30 }, (_, index) =>
+        card(`p${index}`, index * 90, { status: index % every === 0 }),
+      );
+      const runs = foldMarginCards(cards, new Map(), FOLD);
+      const drift = restingDrift(cards, runs);
+      expect(drift).toHaveLength(30);
+      expect(Math.max(...drift)).toBeLessThanOrEqual(FOLD.foldedHeight);
+      expect(foldMarginCards(cards, marginRunKeys(runs), FOLD)).toEqual(runs);
+    }
+  });
+
+  it("regroups at most once as AI statuses come and go", () => {
+    const page = (statuses: ReadonlySet<number>) =>
+      Array.from({ length: 30 }, (_, index) =>
+        card(`p${index}`, index * 70 + (index % 3) * 11, {
+          height: 120 + (index % 4) * 90,
+          status: statuses.has(index),
+        }),
+      );
+    let runs = foldMarginCards(page(new Set()), new Map(), FOLD);
+    for (const statuses of [
+      new Set([0, 4, 9, 13, 21]),
+      new Set([4, 9, 13, 21, 22, 27]),
+      new Set<number>(),
+    ]) {
+      const cards = page(statuses);
+      runs = foldMarginCards(cards, marginRunKeys(runs), FOLD);
+      expect(foldMarginCards(cards, marginRunKeys(runs), FOLD)).toEqual(runs);
+      expect(Math.max(...restingDrift(cards, runs))).toBeLessThanOrEqual(
+        FOLD.foldedHeight,
+      );
+    }
   });
 });
 
