@@ -217,3 +217,14 @@ Both builds use 8 million code units per non-preview memo and 24 million for eac
 | Worst frame in focused revisits | 613.0 ms | 603.7 ms |
 
 The candidate reduced active editor heap by 5.25 MB in this pair and remained 6.50 MB above the 600 MB editor gate. Both passed the 700 MB aggregate gate. The timing samples have one runner per build. The forced-GC style cache release above ran separately. Its savings cannot be added to this pair to claim a pass. [Workflow](https://github.com/BuilderIO/agent-native/actions/runs/46394095900) · [Control artifact](https://github.com/BuilderIO/agent-native/actions/runs/46394095900/artifacts/15367846834) · [Candidate artifact](https://github.com/BuilderIO/agent-native/actions/runs/46394095900/artifacts/15368650598)
+
+## Sharing records within warm projections
+
+The candidate shares empty child and class arrays and reuses projected inline-style records while their cached declarations are alive. It keeps the same projection and parse cache limits. Two synthetic Node 24.22.3 fixtures each used eight documents with 6,000 stable-ID sibling layers per document. One used the same inline style on each layer. The other used 1,200 different width declarations and a shared class. Each configuration ran in a fresh process in control, candidate, candidate, control order.
+
+| Fixture | Control retained heap | Candidate retained heap | Control cold projection | Candidate cold projection |
+| --- | ---: | ---: | ---: | ---: |
+| Repeated style | 101.38–101.48 MB | 93.98–94.03 MB | 1.28–1.33 s | 0.83–1.16 s |
+| 1,200 style declarations | 124.59–124.72 MB | 118.85–119.15 MB | 1.16–1.24 s | 1.26–1.32 s |
+
+Each heap figure is the increase from before projection to after forced GC. Visiting all eight warm projections took under 1 ms in every process. Each build produced the same SHA-256 of all eight serialized projections for its fixture. The candidate also passed 469 existing Code Layer and selector tests, including mixed-edit and structural fuzz cases. These runs measure isolated projection. The full browser experiment uses the 8-million cache limit and the preview revision change in both builds. [Browser comparison](https://github.com/BuilderIO/agent-native/actions/runs/46398022379) · [Candidate patch](https://github.com/BuilderIO/agent-native/blob/81b8958d750d50640b6ff9a4ec1765fdb2d14fd6/.github/qa-evidence/design-memory/projection-records.patch)
