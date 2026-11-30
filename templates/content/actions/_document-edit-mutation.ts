@@ -204,10 +204,6 @@ export interface DocumentEditMutationResult {
       | "displaced-preserved"
       | "preservation-required";
     displacedCheckpointId?: string;
-    /**
-     * The History entry the edit's change joined, when it changed the body;
-     * undo-document-change takes the entry back.
-     */
     historyGroupId?: string;
     documentId: string;
     revisions: { before: string; after: string };

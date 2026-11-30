@@ -52,7 +52,6 @@ export interface DocumentHistoryCheckpointDetail extends DocumentHistoryCheckpoi
   content: string;
 }
 
-/** A page state one History checkpoint holds. */
 export interface DocumentHistoryPageState {
   checkpointId: string;
   title: string;
@@ -60,7 +59,6 @@ export interface DocumentHistoryPageState {
   createdAt: string;
 }
 
-/** One change a History entry recorded: the page before it, and after. */
 export interface DocumentHistoryChange {
   before: DocumentHistoryPageState;
   after: DocumentHistoryPageState;

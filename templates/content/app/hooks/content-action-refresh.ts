@@ -196,7 +196,6 @@ const SEARCH_PLACEMENT_MUTATIONS = new Set([
   "share-resource",
   "submit-content-database-form",
   "undo-content-import",
-  // So can an undone change.
   "undo-document-change",
   "unshare-resource",
   "upsert-database-item-by-key",

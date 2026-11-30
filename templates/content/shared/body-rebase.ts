@@ -4,12 +4,7 @@ import DiffMatchPatch, {
   DIFF_INSERT,
 } from "diff-match-patch";
 
-import {
-  docToNfm,
-  nfmToDoc,
-  parseNfmWithLosses,
-  type PMNode,
-} from "./nfm.js";
+import { docToNfm, nfmToDoc, parseNfmWithLosses, type PMNode } from "./nfm.js";
 
 /** Base blocks `from`..`to` become `insert`, whose keys are `keys`. */
 type BlockHunk = {
@@ -213,7 +208,6 @@ function coveredBlocks(
 
 type BlockCounts = Map<string, { base: number; current: number }>;
 
-// How many times each base block reads in base and in current.
 function blockCounts(
   baseKeys: readonly string[],
   currentKeys: readonly string[],
@@ -230,14 +224,10 @@ function blockCounts(
   return counts;
 }
 
-// Content opts out of `noUncheckedIndexedAccess`, so `items[index]` reads as
-// never missing there.
 function itemAt<T>(items: readonly T[], index: number): T | undefined {
   return items[index];
 }
 
-// Each base block a hunk removes, and each block beside an insertion, reads
-// unlike every other block in base and current.
 function placedOnce(
   hunk: BlockHunk,
   baseKeys: readonly string[],
@@ -256,8 +246,6 @@ function placedOnce(
   );
 }
 
-// The edit's hunks another writer made too, at a place neither could slide
-// from, with the other writer's hunks they match.
 function sharedHunks(
   edit: readonly BlockHunk[],
   editRanges: readonly SlidRange[],
@@ -275,8 +263,6 @@ function sharedHunks(
   return shared;
 }
 
-// The base blocks hunks remove, and the blocks they add that base or current
-// already holds.
 function hunkBlocks(
   hunks: readonly BlockHunk[],
   baseKeys: readonly string[],
@@ -376,18 +362,11 @@ export function rebaseBodyEdit(
   });
 }
 
-/** Blocks an undo leaves as they are, because a later change overlaps them. */
 export type KeptBackBlocks = {
-  /** The blocks as the undone edit left them, in Markdown. */
   changedTo: string;
-  /** The blocks as they read before that edit, in Markdown. */
   changedFrom: string;
 };
 
-// A change that rewrote several blocks in a row reads block by block: an
-// edit's is taken back one block at a time, so a later change to one of them
-// keeps back only that one, and a later writer's shows which of those blocks
-// it already took back.
 function eachRewrittenBlock(hunk: BlockHunk): BlockHunk[] {
   const removed = hunk.to - hunk.from;
   if (removed < 2 || removed !== hunk.insert.length) return [hunk];
@@ -403,16 +382,6 @@ function blocksMarkdown(blocks: readonly PMNode[]): string {
   return blocks.length ? docToNfm({ type: "doc", content: [...blocks] }) : "";
 }
 
-/**
- * Takes back, in `current`, the blocks an edit changed from `before` to
- * `after`, where other writers may have moved `current` on from `after`.
- * Each of the edit's changes is taken back on its own, under
- * `rebaseBodyEdit`'s rules: a change a later one overlaps or borders, or
- * whose place depends on how the diff aligned the bodies, stays as `current`
- * has it and is listed in `keptBack`. A change `current` already takes back
- * is left alone. Every later change stays. Null when the parser drops part
- * of a body, since the page the merge writes would lose that part.
- */
 export function revertBodyEdit(
   after: string,
   before: string,
