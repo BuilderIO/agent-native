@@ -243,6 +243,11 @@ function SignInButton({ token }: { token: string }) {
 
 export type FormLinkUnreadable = "form_not_found" | "form_unavailable";
 
+export interface FormLinkHost {
+  documentId: string;
+  formPage: ReactNode;
+}
+
 export function FormLinkPage({ token }: { token: string }) {
   return <FormLinkView token={token} />;
 }
@@ -253,12 +258,14 @@ export function FormLinkView({
   unreadable,
   controls,
   reserveEditSpace = false,
+  host,
 }: {
   token: string;
   layout?: FormLinkLayout | undefined;
   unreadable?: ((code: FormLinkUnreadable) => ReactNode) | undefined;
   controls?: ReactNode;
   reserveEditSpace?: boolean | undefined;
+  host?: FormLinkHost | undefined;
 }) {
   return (
     <FormLinkLayoutContext.Provider value={layout}>
@@ -267,6 +274,7 @@ export function FormLinkView({
           token={token}
           unreadable={unreadable}
           controls={controls}
+          host={host}
         />
       </FormLinkEditSpaceContext.Provider>
     </FormLinkLayoutContext.Provider>
@@ -277,10 +285,12 @@ function FormLinkRead({
   token,
   unreadable,
   controls,
+  host,
 }: {
   token: string;
   unreadable: ((code: FormLinkUnreadable) => ReactNode) | undefined;
   controls: ReactNode;
+  host: FormLinkHost | undefined;
 }) {
   const t = useT();
   const layout = useContext(FormLinkLayoutContext);
@@ -294,6 +304,7 @@ function FormLinkRead({
     {
       link: token,
       answeringAs: signedInEmail ?? CONTENT_FORM_ANSWERING_ANONYMOUSLY,
+      ...(host ? { hostDocumentId: host.documentId } : {}),
     },
     {
       enabled: known,
@@ -408,6 +419,7 @@ function FormLinkRead({
       </QueryErrorFrame>
     );
   }
+  if (host && read.data.hostIsFormPage) return host.formPage;
   return (
     <FormLinkAnswering
       key={owner}

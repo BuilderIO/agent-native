@@ -667,6 +667,7 @@ async function sentBy(linked: LinkedContentForm, sender: ContentFormSender) {
 async function readClosedContentForm(
   linked: LinkedContentForm,
   sender: ContentFormSender,
+  hostIsFormPage: boolean,
 ): Promise<ContentFormRead> {
   const canvas = linked.settings.canvasDocumentId
     ? await readContentFormCanvas(linked.database, linked.settings)
@@ -684,11 +685,16 @@ async function readClosedContentForm(
       refusal: FORM_CLOSED,
     },
     sent: sent.map((submission) => contentFormReceipt(submission)),
+    hostIsFormPage,
   };
 }
 
 export async function readContentFormByLink(
-  input: { link: string; answeringAs?: string | undefined },
+  input: {
+    link: string;
+    answeringAs?: string | undefined;
+    hostDocumentId?: string | undefined;
+  },
   ctx?: ActionRunContext,
 ): Promise<ContentFormRead> {
   const linked = await resolveLinkedContentForm(input.link);
@@ -697,8 +703,11 @@ export async function readContentFormByLink(
     input.answeringAs,
     "shown",
   );
+  const hostIsFormPage =
+    input.hostDocumentId !== undefined &&
+    input.hostDocumentId === linked.settings.canvasDocumentId;
   if (linked.settings.acceptingAnswers !== 1) {
-    return readClosedContentForm(linked, sender);
+    return readClosedContentForm(linked, sender, hostIsFormPage);
   }
   const { questions, canvas } = await linkFormQuestions(linked);
   const sent = await sentBy(linked, sender);
@@ -733,6 +742,7 @@ export async function readContentFormByLink(
       refusal: answeringRefusal,
     },
     sent: sent.map((submission) => contentFormReceipt(submission)),
+    hostIsFormPage,
   };
 }
 

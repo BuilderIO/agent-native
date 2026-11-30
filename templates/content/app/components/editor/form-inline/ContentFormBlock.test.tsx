@@ -14,6 +14,8 @@ const mocks = vi.hoisted(() => ({
   sessionStatus: { current: "authenticated" as string },
   location: { current: undefined as unknown },
   unreadable: { current: null as string | null },
+  onFormPage: { current: false },
+  hosts: [] as Array<string | undefined>,
   queries: [] as Array<{ name: string; enabled: boolean | undefined }>,
 }));
 
@@ -62,15 +64,20 @@ vi.mock("@/components/form-link/FormLinkPage", () => ({
     unreadable,
     controls,
     reserveEditSpace,
+    host,
   }: {
     token: string;
     layout: string;
     unreadable: (code: string) => ReactNode;
     controls: ReactNode;
     reserveEditSpace: boolean;
-  }) =>
-    mocks.unreadable.current ? (
+    host?: { documentId: string; formPage: ReactNode };
+  }) => {
+    mocks.hosts.push(host?.documentId);
+    return mocks.unreadable.current ? (
       unreadable(mocks.unreadable.current)
+    ) : host && mocks.onFormPage.current ? (
+      host.formPage
     ) : (
       <div
         data-testid="form"
@@ -80,7 +87,8 @@ vi.mock("@/components/form-link/FormLinkPage", () => ({
       >
         {controls}
       </div>
-    ),
+    );
+  },
 }));
 
 const { ContentFormEdit, ContentFormRead } = await import("./ContentFormBlock");
@@ -92,6 +100,8 @@ beforeEach(() => {
   mocks.sessionStatus.current = "authenticated";
   mocks.location.current = undefined;
   mocks.unreadable.current = null;
+  mocks.onFormPage.current = false;
+  mocks.hosts.length = 0;
   mocks.queries.length = 0;
   host = document.createElement("div");
   document.body.append(host);
@@ -199,10 +209,13 @@ describe("a form on a page", () => {
     expect(host.querySelector("[data-testid=form]")).toBeNull();
   });
 
-  it("won't show a form on its own page when the page isn't open as a form", () => {
-    mocks.location.current = location;
-    render(read({ canEdit: true, documentId: "form-page-1" }));
+  it("won't show a form on its own page to anyone, signed in or not, when the form's read says the page is its own", () => {
+    mocks.sessionStatus.current = "unauthenticated";
+    mocks.onFormPage.current = true;
+    render(read({ canEdit: false, documentId: "form-page-1" }));
+    expect(mocks.hosts).toContain("form-page-1");
     expect(host.textContent).toBe("formInline.onFormPage");
+    expect(host.querySelector("[data-testid=form]")).toBeNull();
   });
 });
 

@@ -154,6 +154,7 @@ function studyForm(overrides: Partial<ContentFormRead> = {}): ContentFormRead {
     answerSchema: {},
     answering: { as: "anonymous", canSubmit: true, refusal: null },
     sent: [],
+    hostIsFormPage: false,
     ...overrides,
   };
 }
@@ -1107,6 +1108,8 @@ describe("a form shown inline on another page", () => {
   async function showInline(
     options: {
       unreadable?: (code: string) => React.ReactNode;
+      token?: string;
+      host?: { documentId: string; formPage: React.ReactNode };
     } = {},
   ) {
     await act(async () => {
@@ -1116,6 +1119,7 @@ describe("a form shown inline on another page", () => {
           layout="inline"
           unreadable={options.unreadable}
           controls={<button type="button">Share form</button>}
+          host={options.host}
         />,
       );
     });
@@ -1147,6 +1151,22 @@ describe("a form shown inline on another page", () => {
     expect(
       container.querySelector('[data-testid="explained"]')?.textContent,
     ).toBe("form_not_found");
+  });
+
+  it("asks the form whether the page it's on is the form's own page, and shows the page's notice there instead of the form", async () => {
+    mocks.read.current = loaded(studyForm({ hostIsFormPage: true }));
+    await showInline({
+      host: {
+        documentId: "form-page-1",
+        formPage: <p data-testid="own-page">on its own page</p>,
+      },
+    });
+
+    expect(
+      mocks.params.find(({ name }) => name === "get-content-form")?.params,
+    ).toMatchObject({ link: TOKEN, hostDocumentId: "form-page-1" });
+    expect(container.textContent).toBe("on its own page");
+    expect(input("name")).toBeNull();
   });
 
   it("moves focus to the thank-you message once it's on screen, however late the page draws it", async () => {

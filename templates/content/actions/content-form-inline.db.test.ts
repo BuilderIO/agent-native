@@ -266,6 +266,39 @@ describe("a form on a page, read by someone who can't see its collection", () =>
     }
   });
 
+  it("says whether the page a block sits on is the form's own page, to any reader, naming no page", async () => {
+    const ids = await study();
+
+    const onItsPage = await as(null, () =>
+      getForm.run(
+        {
+          link: ids.token,
+          answeringAs: "anonymous",
+          hostDocumentId: ids.canvasDocumentId,
+        },
+        http,
+      ),
+    );
+    const onAnotherPage = await as(SAM, () =>
+      getForm.run(
+        {
+          link: ids.token,
+          answeringAs: "anonymous",
+          hostDocumentId: "sleep-study-project-page",
+        },
+        http,
+      ),
+    );
+    const onTheLinkPage = await as(null, () =>
+      getForm.run({ link: ids.token, answeringAs: "anonymous" }, http),
+    );
+
+    expect(onItsPage.hostIsFormPage).toBe(true);
+    expect(onAnotherPage.hostIsFormPage).toBe(false);
+    expect(onTheLinkPage.hostIsFormPage).toBe(false);
+    expect(JSON.stringify(onItsPage)).not.toContain(ids.canvasDocumentId);
+  });
+
   it("tells the collection's editors where the form lives, and nobody else", async () => {
     const ids = await study();
 

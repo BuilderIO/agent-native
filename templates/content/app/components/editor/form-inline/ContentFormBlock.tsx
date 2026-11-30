@@ -106,14 +106,6 @@ export function InlineContentForm({
     },
   );
   const where = location.data ?? null;
-  if (where && hostDocumentId && where.canvasDocumentId === hostDocumentId) {
-    return (
-      <InlineNotice
-        message={t("formInline.onFormPage")}
-        icon={<IconForms size={16} />}
-      />
-    );
-  }
   const unreadable = (code: FormLinkUnreadable) =>
     code === "form_not_found" ? (
       canEditPage ? (
@@ -141,6 +133,19 @@ export function InlineContentForm({
       unreadable={unreadable}
       controls={where ? <FormEditorControls location={where} /> : null}
       reserveEditSpace={canEditPage}
+      host={
+        hostDocumentId
+          ? {
+              documentId: hostDocumentId,
+              formPage: (
+                <FormLinkNotice
+                  icon={<IconForms size={16} />}
+                  message={t("formInline.onFormPage")}
+                />
+              ),
+            }
+          : undefined
+      }
     />
   );
 }
