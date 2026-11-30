@@ -149,4 +149,5 @@ describe("the private images a form's link shows", () => {
     expect(shown).not.toContain("Borrowed scan");
     expect(shown).not.toContain("Lookalike");
   });
+  // oracle-change: withContentFormMediaLinks was removed; FormLinkPage.test.tsx now checks that new image links swap in place.
 });
