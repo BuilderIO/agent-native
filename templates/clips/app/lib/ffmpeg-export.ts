@@ -419,8 +419,7 @@ export async function exportConcat(
       "veryfast",
       "-crf",
       "22",
-      // MediaRecorder WebM carries no frame rate; ffmpeg.wasm can infer 1000 fps and
-      // the default CFR output then duplicates thousands of frames.
+      // Variable frame rate stops ffmpeg duplicating frames to fill MediaRecorder's inferred 1000 fps.
       "-fps_mode",
       "vfr",
       ...(includesAudio
