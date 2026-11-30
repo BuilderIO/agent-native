@@ -23,6 +23,10 @@ let getDatabase: typeof import("./get-content-database.js").default;
 let addRow: typeof import("./add-database-item.js").default;
 
 const requests: string[] = [];
+let finished: () => void = () => {};
+const ran = new Promise<void>((resolve) => {
+  finished = resolve;
+});
 
 const noOpEngine = {
   name: "content-record-test-engine",
@@ -59,6 +63,7 @@ const noOpEngine = {
       parts: [{ type: "text", text: "Nothing to enrich." }],
     };
     yield { type: "stop", reason: "end_turn" };
+    finished();
   },
 };
 
@@ -120,8 +125,9 @@ describe("an Automation triggered by content.record.created", () => {
       ),
     );
 
-    await expect.poll(() => requests.length, { timeout: 20_000 }).toBe(2);
+    await ran;
+    expect(requests).toHaveLength(2);
     expect(requests[0]).toContain(CONTENT_RECORD_CREATED_EVENT);
     expect(requests[0]).toContain(added.receipt.row.itemId);
-  }, 30_000);
+  });
 });
