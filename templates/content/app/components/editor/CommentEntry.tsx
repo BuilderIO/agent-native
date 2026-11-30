@@ -182,6 +182,7 @@ export function CommentEntry({
   keepsAppliedAiChange = false,
   onOpenAiConversation,
   onCreatedCommentConfirmed,
+  onDeletingThread,
 }: {
   comment: Comment;
   documentId: string;
@@ -212,6 +213,7 @@ export function CommentEntry({
   body?: ReactNode;
   onOpenAiConversation?: () => void;
   onCreatedCommentConfirmed?: (operationId: string) => void;
+  onDeletingThread?: (deleting: boolean) => void;
 }) {
   const t = useT();
   const timestamp = useCommentTimestamp();
@@ -323,6 +325,7 @@ export function CommentEntry({
   const confirmDelete = async () => {
     // Found now, while this row is still here to start from.
     const nextFocus = focusAfterDelete(menuRef.current, deletesThread);
+    if (deletesThread) onDeletingThread?.(true);
     try {
       await remove.mutateAsync({ id: comment.id, documentId });
       // The dialog hands focus back to this row's menu, which the delete
@@ -330,6 +333,7 @@ export function CommentEntry({
       focusAfterDeleteRef.current = nextFocus;
       setConfirmingDelete(false);
     } catch (error) {
+      if (deletesThread) onDeletingThread?.(false);
       const reason =
         DELETE_REFUSALS[
           String((error as { errorCode?: unknown } | null)?.errorCode)

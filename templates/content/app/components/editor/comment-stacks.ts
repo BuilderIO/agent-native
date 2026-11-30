@@ -128,6 +128,18 @@ export type MarginCard = {
   foldable: boolean;
 };
 
+export function foldsInMargin(
+  thread: Pick<CommentThread, "threadId" | "resolved" | "property" | "clip">,
+  placements: ReadonlyMap<string, CommentBlockPlacement>,
+) {
+  return (
+    !thread.resolved &&
+    !thread.property &&
+    !thread.clip &&
+    placements.has(thread.threadId)
+  );
+}
+
 export function marginRunKeys(
   runs: readonly (readonly string[])[],
 ): Map<string, string> {
@@ -146,20 +158,17 @@ export function foldMarginCards(
   cards: readonly MarginCard[],
   previous: ReadonlyMap<string, string>,
   {
-    threshold,
     foldedHeight,
     hysteresis,
     gap = 12,
   }: {
-    threshold: number;
-    foldedHeight: (firstThreadId: string) => number;
+    foldedHeight: number;
     hysteresis: number;
     gap?: number;
   },
 ): string[][] {
   const runs: string[][] = [];
   let run: {
-    first: string;
     threadIds: string[];
     top: number;
     cards: number;
@@ -173,17 +182,16 @@ export function foldMarginCards(
     const before = last === undefined ? undefined : previous.get(last);
     const limit =
       before !== undefined && previous.get(first) === before
-        ? threshold - hysteresis
-        : threshold;
+        ? foldedHeight - hysteresis
+        : foldedHeight;
     if (run?.foldable && card.foldable && top - card.anchorTop > limit) {
       run.threadIds.push(...card.threadIds);
       run.cards += 1;
-      bottom = run.top + foldedHeight(run.first);
+      bottom = run.top + foldedHeight;
       continue;
     }
     if (run && run.cards > 1) runs.push(run.threadIds);
     run = {
-      first,
       threadIds: [...card.threadIds],
       top,
       cards: 1,
@@ -196,7 +204,7 @@ export function foldMarginCards(
 }
 
 export function joinCommentStacks<
-  T extends Pick<CommentThread, "threadId" | "resolved" | "property">,
+  T extends Pick<CommentThread, "threadId" | "resolved" | "property" | "clip">,
 >(
   stacks: readonly CommentStack<T>[],
   threads: readonly T[],
@@ -206,12 +214,7 @@ export function joinCommentStacks<
   if (runs.length === 0) return [...stacks];
   const open = new Map(
     threads
-      .filter(
-        (thread) =>
-          !thread.resolved &&
-          !thread.property &&
-          placements.has(thread.threadId),
-      )
+      .filter((thread) => foldsInMargin(thread, placements))
       .map((thread) => [thread.threadId, thread]),
   );
   const stackOf = new Map<string, CommentStack<T>>();
@@ -219,37 +222,83 @@ export function joinCommentStacks<
     for (const member of stack.threads) stackOf.set(member.threadId, stack);
   const order = (thread: T | undefined) =>
     (thread && placements.get(thread.threadId)?.order) ?? 0;
-  const joined = new Set<CommentStack<T>>();
-  const taken = new Set<string>();
-  const result: CommentStack<T>[] = [];
-  for (const run of runs) {
+  type Run = {
+    leader: T | undefined;
+    members: T[];
+    held: Set<CommentStack<T>>;
+  };
+  const joined: Run[] = [];
+  const runOf = new Map<string, Run>();
+  for (const threadIds of runs) {
     const members: T[] = [];
     const held = new Set<CommentStack<T>>();
-    let block: CommentStack<T> | undefined;
-    let first: T | undefined;
-    for (const threadId of run) {
+    let into: Run | undefined;
+    for (const threadId of threadIds) {
       const stack = stackOf.get(threadId);
       if (stack) held.add(stack);
-      block = stack ?? block;
       for (const member of stack ? stack.threads : [open.get(threadId)]) {
-        if (!member || taken.has(member.threadId)) continue;
-        taken.add(member.threadId);
-        members.push(member);
-        if (!first || order(member) < order(first)) first = member;
+        if (!member || members.includes(member)) continue;
+        const claimed = runOf.get(member.threadId);
+        if (claimed) into ??= claimed;
+        else members.push(member);
       }
     }
-    for (const stack of held) joined.add(stack);
-    if (held.size === 1 && block?.threads.length === members.length) {
+    const run = into ?? { leader: undefined, members: [], held: new Set() };
+    if (!into) joined.push(run);
+    for (const member of members) {
+      run.leader ??= member;
+      run.members.push(member);
+      runOf.set(member.threadId, run);
+    }
+    for (const stack of held) run.held.add(stack);
+  }
+  const result: CommentStack<T>[] = [];
+  const taken = new Set<CommentStack<T>>();
+  for (const { leader, members, held } of joined) {
+    const block = [...held].find(
+      (stack) => stack.threads.length === members.length,
+    );
+    if (held.size === 1 && block) {
       result.push(block);
+      taken.add(block);
       continue;
     }
-    if (!first || members.length < 2) continue;
-    members.sort((left, right) => order(left) - order(right));
-    result.push({ key: first.threadId, threads: members });
+    if (!leader || members.length < 2) continue;
+    for (const stack of held) taken.add(stack);
+    result.push({
+      key: leader.threadId,
+      threads: [...members].sort((left, right) => order(left) - order(right)),
+    });
   }
-  for (const stack of stacks) if (!joined.has(stack)) result.push(stack);
+  for (const stack of stacks) if (!taken.has(stack)) result.push(stack);
   return result.sort(
     (left, right) => order(left.threads[0]) - order(right.threads[0]),
+  );
+}
+
+export function commentStackInBlock<T extends Pick<CommentThread, "threadId">>(
+  stacks: readonly CommentStack<T>[],
+  placements: ReadonlyMap<string, CommentBlockPlacement>,
+  blockKey: string,
+): CommentStack<T> | undefined {
+  return stacks.find((stack) =>
+    stack.threads.some(
+      (member) => placements.get(member.threadId)?.key === blockKey,
+    ),
+  );
+}
+
+export function threadAfter(
+  order: readonly string[],
+  leaving: string,
+  remains: (threadId: string) => boolean,
+): string | null {
+  const index = order.indexOf(leaving);
+  if (index < 0) return null;
+  return (
+    order.slice(index + 1).find(remains) ??
+    order.slice(0, index).reverse().find(remains) ??
+    null
   );
 }
 

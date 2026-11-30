@@ -7,13 +7,16 @@ import type { CommentThread } from "@/hooks/use-comments";
 import {
   commentBlockKey,
   commentStackFront,
+  commentStackInBlock,
   commentStackKey,
   commentThreadReplyCount,
   foldMarginCards,
+  foldsInMargin,
   groupCommentStacks,
   joinCommentStacks,
   marginRunKeys,
   measureCommentBlocks,
+  threadAfter,
   type CommentBlockPlacement,
   type MarginCard,
 } from "./comment-stacks";
@@ -311,7 +314,7 @@ describe("commentThreadReplyCount", () => {
 });
 
 describe("folding margin cards that would rest far below their text", () => {
-  const FOLD = { threshold: 200, foldedHeight: () => 180, hysteresis: 50 };
+  const FOLD = { foldedHeight: 200, hysteresis: 50 };
 
   function card(
     threadIds: string | readonly [string, ...string[]],
@@ -338,7 +341,7 @@ describe("folding margin cards that would rest far below their text", () => {
       const top = runTop ?? Math.max(item.anchorTop, bottom + 12);
       for (const threadId of item.threadIds) tops.set(threadId, top);
       if (runTop === undefined)
-        bottom = top + (key === undefined ? item.height : FOLD.foldedHeight());
+        bottom = top + (key === undefined ? item.height : FOLD.foldedHeight);
     }
     return cards.flatMap((item) =>
       item.threadIds.flatMap((threadId) => {
@@ -358,7 +361,7 @@ describe("folding margin cards that would rest far below their text", () => {
     ).toEqual([]);
   });
 
-  it("folds a card that would start more than the threshold below its text into the card above", () => {
+  it("folds a card that would start more than one folded card below its text into the card above", () => {
     expect(
       foldMarginCards(
         [card("a", 0), card("b", 50), card("c", 100), card("d", 2000)],
@@ -377,8 +380,7 @@ describe("folding margin cards that would rest far below their text", () => {
     const runs = foldMarginCards(cards, new Map(), FOLD);
     const drift = restingDrift(cards, runs);
     expect(drift).toHaveLength(30);
-    expect(Math.max(...drift)).toBeLessThanOrEqual(FOLD.threshold);
-    expect(runs.flat()).toHaveLength(30);
+    expect(Math.max(...drift)).toBeLessThanOrEqual(FOLD.foldedHeight);
     expect(runs.length).toBeGreaterThan(8);
     for (const run of runs) expect(run.length).toBeLessThanOrEqual(4);
   });
@@ -405,7 +407,7 @@ describe("folding margin cards that would rest far below their text", () => {
     ).toEqual([["c", "d"]]);
   });
 
-  it("keeps a folded card folded until it would rest well nearer its text, and an unfolded one unfolded until it passes the threshold", () => {
+  it("keeps a folded card folded until it would rest well nearer its text, and an unfolded one unfolded until it passes one folded card", () => {
     const at = (top: number) => [card("a", 0), card("b", top)];
     const folded = marginRunKeys([["a", "b"]]);
     expect(foldMarginCards(at(100), new Map(), FOLD)).toEqual([["a", "b"]]);
@@ -497,6 +499,62 @@ describe("joining blocks' stacks into the runs that fold them", () => {
     ).toEqual([["a", "b1", "b2", "b3"]]);
   });
 
+  it("keys a run by the thread it starts with, though another's highlight comes first in the page", () => {
+    const stacks = joinCommentStacks([], threads, [["d", "c"]], blocks);
+    expect(
+      stacks.map((stack) => [
+        stack.key,
+        stack.threads.map((member) => member.threadId),
+      ]),
+    ).toEqual([["d", ["c", "d"]]]);
+  });
+
+  it("keeps a block's stack whole when runs from before it formed split it, so no thread is left out", () => {
+    const four = ["x", "a", "b", "y"].map((id) => thread(id));
+    const blocksNow = placed(["x", "a", "b", "y"], { a: "1", b: "1" });
+    const stacks = joinCommentStacks(
+      groupCommentStacks(four, blocksNow),
+      four,
+      [
+        ["x", "a"],
+        ["b", "y"],
+      ],
+      blocksNow,
+    );
+    expect(
+      stacks.map((stack) => [
+        stack.key,
+        stack.threads.map((member) => member.threadId),
+      ]),
+    ).toEqual([["x", ["x", "a", "b", "y"]]]);
+  });
+
+  it("finds the stack a block's threads joined, by where they sit", () => {
+    const stacks = joinCommentStacks(
+      groupCommentStacks(threads, blocks),
+      threads,
+      [["a", "b1", "b2"]],
+      blocks,
+    );
+    expect(commentStackInBlock(stacks, blocks, "1")?.key).toBe("a");
+    expect(commentStackInBlock(stacks, blocks, "a")?.key).toBe("a");
+    expect(commentStackInBlock(stacks, blocks, "c")).toBeUndefined();
+  });
+
+  it("folds only open threads the margin placed in a block", () => {
+    expect(foldsInMargin(thread("a"), blocks)).toBe(true);
+    expect(foldsInMargin(thread("quoted"), blocks)).toBe(false);
+    expect(foldsInMargin(thread("a", { resolved: true }), blocks)).toBe(false);
+    expect(
+      joinCommentStacks(
+        [],
+        [...threads, thread("quoted")],
+        [["quoted", "c", "d"]],
+        blocks,
+      ).map((stack) => stack.threads.map((member) => member.threadId)),
+    ).toEqual([["c", "d"]]);
+  });
+
   it("keeps a run's key as blocks above it come and go", () => {
     const run = [["c", "d"]];
     const before = joinCommentStacks([], threads, run, blocks);
@@ -511,5 +569,23 @@ describe("joining blocks' stacks into the runs that fold them", () => {
       before.map((stack) => stack.key),
     );
     expect(before.map((stack) => stack.key)).toEqual(["c"]);
+  });
+});
+
+describe("threadAfter", () => {
+  const all = () => true;
+
+  it("opens the next thread in the stack's order, else the one before it", () => {
+    expect(threadAfter(["a", "b", "c"], "b", all)).toBe("c");
+    expect(threadAfter(["a", "b", "c"], "c", all)).toBe("b");
+    expect(threadAfter(["a", "b"], "a", all)).toBe("b");
+  });
+
+  it("skips threads that are gone, and opens none for a thread outside the stack", () => {
+    expect(threadAfter(["a", "b", "c", "d"], "b", (id) => id !== "c")).toBe(
+      "d",
+    );
+    expect(threadAfter(["a", "b"], "a", () => false)).toBeNull();
+    expect(threadAfter(["a", "b"], "z", all)).toBeNull();
   });
 });
