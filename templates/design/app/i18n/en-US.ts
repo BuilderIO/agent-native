@@ -820,6 +820,8 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription:
+      "One HTML file; external assets may require a connection.",
     livePreview: {
       share: "Share live preview",
       instructions:
