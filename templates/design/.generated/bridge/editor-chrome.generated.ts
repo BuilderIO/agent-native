@@ -21587,6 +21587,9 @@ export const editorChromeBridgeScript: string = `"use strict";
       var startX = e.clientX;
       var startY = e.clientY;
       var resizeTheta = currentRotation(resizeEl) * Math.PI / 180;
+      var resizeCos = Math.cos(resizeTheta);
+      var resizeSin = Math.sin(resizeTheta);
+      var originalPivot = resizeTheta ? cs.transformOrigin.split(" ") : [];
       var resizeGestureViewport = bridgeGestureViewport();
       var RESIZE_DRAG_THRESHOLD = 3;
       var bridgeResizeController = createCanvasGestureController({
@@ -21636,10 +21639,8 @@ export const editorChromeBridgeScript: string = `"use strict";
       function nextRect(ev) {
         var screenDx = ev.clientX - startX;
         var screenDy = ev.clientY - startY;
-        var cosT = Math.cos(resizeTheta);
-        var sinT = Math.sin(resizeTheta);
-        var dx = screenDx * cosT + screenDy * sinT;
-        var dy = -screenDx * sinT + screenDy * cosT;
+        var dx = screenDx * resizeCos + screenDy * resizeSin;
+        var dy = -screenDx * resizeSin + screenDy * resizeCos;
         var left = origin.left;
         var top = origin.top;
         var width = origin.width;
@@ -21719,12 +21720,19 @@ export const editorChromeBridgeScript: string = `"use strict";
         var rect = nextRect(ev);
         if (rect.touchesWidth) widthTouched = true;
         if (rect.touchesHeight) heightTouched = true;
-        resizeEl.style.left = quantizeToLayoutGrid(rect.left) + "px";
-        resizeEl.style.top = quantizeToLayoutGrid(rect.top) + "px";
         if (widthTouched)
           resizeEl.style.width = quantizeToLayoutGrid(rect.width) + "px";
         if (heightTouched)
           resizeEl.style.height = quantizeToLayoutGrid(rect.height) + "px";
+        if (resizeTheta) {
+          var pivot = cs.transformOrigin.split(" ");
+          var pivotDx = rect.left - origin.left + readPx(pivot[0]) - readPx(originalPivot[0]);
+          var pivotDy = rect.top - origin.top + readPx(pivot[1]) - readPx(originalPivot[1]);
+          rect.left += (resizeCos - 1) * pivotDx - resizeSin * pivotDy;
+          rect.top += resizeSin * pivotDx + (resizeCos - 1) * pivotDy;
+        }
+        resizeEl.style.left = quantizeToLayoutGrid(rect.left) + "px";
+        resizeEl.style.top = quantizeToLayoutGrid(rect.top) + "px";
         if (rect.flipX || rect.flipY) {
           if (mirrorUsesScale) {
             scaleTouched = true;
@@ -21933,15 +21941,18 @@ export const editorChromeBridgeScript: string = `"use strict";
       var groupTop = Infinity;
       var groupRight = -Infinity;
       var groupBottom = -Infinity;
+      var geometryProperties = ["position", "left", "top", "width", "height"];
       var memberStates = members.map(function(member) {
         var el = member;
         var snapshot = {
           el,
-          originalInlinePosition: el.style.position,
-          originalInlineLeft: el.style.left,
-          originalInlineTop: el.style.top,
-          originalInlineWidth: el.style.width,
-          originalInlineHeight: el.style.height,
+          originalStyles: geometryProperties.map(function(property) {
+            return {
+              property,
+              value: el.style.getPropertyValue(property),
+              priority: el.style.getPropertyPriority(property)
+            };
+          }),
           originLeft: 0,
           originTop: 0,
           originWidth: 0,
@@ -21953,16 +21964,14 @@ export const editorChromeBridgeScript: string = `"use strict";
           hugsWidth: false,
           hugsHeight: false
         };
-        rememberLiveVisualEditOriginalStyles(el);
-        ensurePositionable(el);
         var cs = window.getComputedStyle(el);
         var rect = el.getBoundingClientRect();
         groupLeft = Math.min(groupLeft, rect.left);
         groupTop = Math.min(groupTop, rect.top);
         groupRight = Math.max(groupRight, rect.right);
         groupBottom = Math.max(groupBottom, rect.bottom);
-        snapshot.originLeft = readPx(el.style.left || cs.left);
-        snapshot.originTop = readPx(el.style.top || cs.top);
+        snapshot.originLeft = cs.position === "static" ? 0 : readPx(el.style.left || cs.left);
+        snapshot.originTop = cs.position === "static" ? 0 : readPx(el.style.top || cs.top);
         snapshot.originWidth = readPx(cs.width);
         snapshot.originHeight = readPx(cs.height);
         var computedSize = el.computedStyleMap();
@@ -22007,7 +22016,8 @@ export const editorChromeBridgeScript: string = `"use strict";
         drag: { threshold: 3, duplicateModifier: "alt" },
         minSize: 8,
         adapter: {
-          preview: function() {
+          preview: function(gesture) {
+            previewGroupResize(gesture.pointer);
             return { handled: true };
           },
           commit: function() {
@@ -22037,14 +22047,14 @@ export const editorChromeBridgeScript: string = `"use strict";
           height: groupHeight
         }
       });
-      function groupFactors(ev) {
-        var dx = ev.clientX - startX;
-        var dy = ev.clientY - startY;
+      function groupFactors(pointer) {
+        var dx = pointer.x - startX;
+        var dy = pointer.y - startY;
         var nextWidth = handle.indexOf("e") !== -1 ? groupWidth + dx : groupWidth - dx;
         var nextHeight = handle.indexOf("s") !== -1 ? groupHeight + dy : groupHeight - dy;
         var factorX = nextWidth / groupWidth;
         var factorY = nextHeight / groupHeight;
-        if (ev.shiftKey || scaleToolEnabled) {
+        if (pointer.shiftKey || scaleToolEnabled) {
           var uniform = Math.max(
             Math.max(minFactorX, minFactorY),
             Math.abs(dx) > Math.abs(dy) ? factorX : factorY
@@ -22057,6 +22067,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         };
       }
       var groupKScaleStyleTargetsCache = null;
+      var groupPreviewApplied = false;
       var lastKScaleFactor = 1;
       function groupKScaleStyleTargets() {
         if (!groupKScaleStyleTargetsCache) {
@@ -22070,15 +22081,15 @@ export const editorChromeBridgeScript: string = `"use strict";
         }
         return groupKScaleStyleTargetsCache;
       }
-      function onMove(ev) {
-        var controllerMove = bridgeGroupResizeController.pointerMove(
-          bridgeGesturePointer(ev)
-        );
-        if (controllerMove.phase !== "active") return;
+      function previewGroupResize(pointer) {
         var kScaleTargetsForMove = scaleToolEnabled ? groupKScaleStyleTargets() : null;
-        var factor = groupFactors(ev);
+        var factor = groupFactors(pointer);
         if (kScaleTargetsForMove) lastKScaleFactor = factor.x;
         memberStates.forEach(function(state) {
+          if (!groupPreviewApplied) {
+            refreshLiveVisualEditOriginalStyles(state.el);
+            ensurePositionable(state.el);
+          }
           var nextCenterX = anchorX + (state.originCenterX - anchorX) * factor.x;
           var nextCenterY = anchorY + (state.originCenterY - anchorY) * factor.y;
           var nextWidth = state.originWidth * factor.x;
@@ -22094,10 +22105,14 @@ export const editorChromeBridgeScript: string = `"use strict";
           if (!scaleToolEnabled || !state.hugsHeight)
             state.el.style.height = (scaleToolEnabled ? nextHeight : Math.round(nextHeight)) + "px";
         });
+        groupPreviewApplied = true;
         if (kScaleTargetsForMove) {
           applyKScaleStyleTargets(kScaleTargetsForMove, factor.x);
         }
         refreshOverlays();
+      }
+      function onMove(ev) {
+        bridgeGroupResizeController.pointerMove(bridgeGesturePointer(ev));
       }
       function cleanupGroupResizeDrag() {
         document.removeEventListener(events.move, onMove, true);
@@ -22110,12 +22125,16 @@ export const editorChromeBridgeScript: string = `"use strict";
         cleanupGroupResizeDrag();
         hideTransformBadge();
         memberStates.forEach(function(state) {
+          if (!groupPreviewApplied) return;
+          releaseLiveVisualEditOriginalStyles(state.el);
           if (!document.documentElement.contains(state.el)) return;
-          state.el.style.position = state.originalInlinePosition;
-          state.el.style.left = state.originalInlineLeft;
-          state.el.style.top = state.originalInlineTop;
-          state.el.style.width = state.originalInlineWidth;
-          state.el.style.height = state.originalInlineHeight;
+          state.originalStyles.forEach(function(style) {
+            state.el.style.setProperty(
+              style.property,
+              style.value,
+              style.priority
+            );
+          });
         });
         restoreKScaleStyleTargets(groupKScaleStyleTargetsCache || []);
         suppressNextShieldClickBriefly();
@@ -22204,6 +22223,9 @@ export const editorChromeBridgeScript: string = `"use strict";
             recordSourceOwnership(state.el);
           });
         }
+        memberStates.forEach(function(state) {
+          releaseLiveVisualEditOriginalStyles(state.el);
+        });
       }
       document.addEventListener(events.move, onMove, true);
       document.addEventListener(events.up, onUp, true);
