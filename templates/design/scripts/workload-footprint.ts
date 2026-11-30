@@ -730,7 +730,8 @@ async function dragPath(page: Page) {
   );
   emit("native-drag", { liveMs, persistedMs, initial, final, reopened });
 }
-async function nativeEdit(page: Page) {
+async function nativeEdit(page: Page, percent = 67) {
+  const expectedOpacity = percent / 100;
   const tree = page.getByRole("tree", { name: "Layers" });
   const target = tree.getByRole("button", {
     name: "Workload sample",
@@ -761,7 +762,7 @@ async function nativeEdit(page: Page) {
   await opacity.waitFor({ timeout: 6000 });
   const selectMs = performance.now() - selectStart,
     editStart = performance.now();
-  await opacity.fill("67");
+  await opacity.fill(String(percent));
   await opacity.press("Enter");
   let verified = false;
   const url = new URL("/_agent-native/actions/read-source-file", base);
@@ -772,7 +773,11 @@ async function nativeEdit(page: Page) {
     if (!response.ok) throw Error("Cannot verify source: " + response.status);
     const saved = await response.json();
     const match = String(saved.content).match(/<[^>]*id="bench-sample"[^>]*>/);
-    if (match && /opacity\s*:\s*(?:0?\.67|67%)/i.test(match[0])) {
+    const opacityMatch = match?.[0].match(
+      /\bopacity\s*:\s*(\d*(?:\.\d+)?)(%)?/i,
+    );
+    const value = opacityMatch ? Number(opacityMatch[1]) : NaN;
+    if ((opacityMatch?.[2] ? value / 100 : value) === expectedOpacity) {
       verified = true;
       break;
     }
@@ -780,6 +785,7 @@ async function nativeEdit(page: Page) {
   }
   assert.ok(verified, "No persisted opacity edit on the requested layer");
   emit("native-object-edit", {
+    percent,
     selectMs,
     persistedMs: performance.now() - editStart,
   });
@@ -789,13 +795,14 @@ async function nativeEdit(page: Page) {
     const sample = frame.locator("#bench-sample").first();
     if (
       (await sample.count()) &&
-      (await sample.evaluate((n) => getComputedStyle(n).opacity)) === "0.67"
+      (await sample.evaluate((n) => getComputedStyle(n).opacity)) ===
+        String(expectedOpacity)
     ) {
       emit("reopened-edit", { verified: true });
       return;
     }
   }
-  throw Error("Edited layer did not reopen with 67% opacity");
+  throw Error(`Edited layer did not reopen with ${percent}% opacity`);
 }
 try {
   emit("environment", {
@@ -818,8 +825,17 @@ try {
   const home = await session.newPage();
   const allocationProfile = process.env.DESIGN_FOOTPRINT_PROFILE === "1";
   if (!allocationProfile && workload !== "chrome-blank") await openHome(home);
-  await measure("zero");
-  if (allocationProfile) {
+  const saveProbe = process.env.DESIGN_CIRCLE_SAVE_REPEATS === "1";
+  if (!saveProbe) await measure("zero");
+  if (saveProbe) {
+    assert.equal(workload, "editable-circles");
+    const id = await create();
+    pages.push(home);
+    await open(home, id);
+    for (const percent of [67, 53, 71, 59, 77, 61, 83, 65]) {
+      await nativeEdit(home, percent);
+    }
+  } else if (allocationProfile) {
     const id = workload === "empty" ? await create() : null;
     const profile = await profileRoute(home, async () => {
       if (id) await open(home, id);
@@ -959,6 +975,7 @@ try {
     }
   }
   if (
+    !saveProbe &&
     !allocationProfile &&
     process.env.DESIGN_FOOTPRINT_DRAG !== "1" &&
     workload !== "chrome-blank" &&

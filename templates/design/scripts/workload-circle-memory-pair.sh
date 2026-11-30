@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 out="$RUNNER_TEMP/runtime-budget"
+export DESIGN_CIRCLE_SAVE_REPEATS=1
 export DESIGN_FOOTPRINT_DESKTOP_TEMP="$RUNNER_TEMP/circle-benchmark-profiles"
 mkdir -p "$DESIGN_FOOTPRINT_DESKTOP_TEMP"
 mv .output "$RUNNER_TEMP/control-output"

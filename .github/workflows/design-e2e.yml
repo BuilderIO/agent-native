@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   e2e:
-    name: Footprint for ${{ inputs.workload }}
+    name: Editable circle save repetitions for ${{ inputs.workload }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
