@@ -1144,7 +1144,8 @@ export function resizeFrameFromDelta(
     } else if (heightAtLimit && !widthAtLimit) {
       width = Math.min(maxWidth, Math.max(minWidth, height * ratio));
     } else if (widthAtLimit && heightAtLimit) {
-      height = width / ratio;
+      height = Math.min(maxHeight, Math.max(minHeight, width / ratio));
+      width = Math.min(maxWidth, Math.max(minWidth, height * ratio));
     }
   }
 

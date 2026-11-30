@@ -882,6 +882,7 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription: "一个 HTML 文件；外部资源可能需要网络连接。",
     livePreview: {
       share: "分享实时预览",
       instructions:

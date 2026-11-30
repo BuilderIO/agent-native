@@ -889,6 +889,8 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription:
+      "एक HTML फ़ाइल; बाहरी संसाधनों के लिए कनेक्शन की आवश्यकता हो सकती है।",
     livePreview: {
       share: "लाइव प्रीव्यू साझा करें",
       instructions:

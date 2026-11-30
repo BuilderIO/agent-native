@@ -26,6 +26,7 @@ export interface CreateScreenFrameArgs {
   focusCreatedScreen: (screenId: string, geometry: FrameGeometry) => void;
   id: string | undefined;
   locallyPinnedHeightIdsRef: RefObject<Set<string>>;
+  pendingBlankScreenFilenamesRef: RefObject<Set<string>>;
   optimisticallyInsertCreatedFile: (args: {
     fileId: string;
     filename: string;
@@ -52,6 +53,7 @@ export function runCreateScreenFrame(
     id,
     locallyPinnedHeightIdsRef,
     optimisticallyInsertCreatedFile,
+    pendingBlankScreenFilenamesRef,
     queryClient,
     recordFileCreationHistoryEntry,
     t,
@@ -60,7 +62,9 @@ export function runCreateScreenFrame(
   geometry: { x: number; y: number; width: number; height: number },
 ) {
   if (!id || !canEditDesign) return;
-  const filename = nextBlankScreenFilename(files);
+  const pendingFilenames = pendingBlankScreenFilenamesRef.current;
+  const filename = nextBlankScreenFilename(files, pendingFilenames);
+  pendingFilenames.add(filename);
   const content = blankScreenHtml(prettyScreenName(filename));
   const nextGeometry = {
     x: Math.round(geometry.x),
@@ -68,16 +72,17 @@ export function runCreateScreenFrame(
     width: Math.max(64, Math.round(geometry.width)),
     height: Math.max(64, Math.round(geometry.height)),
   };
-  createFileMutation.mutate(
-    {
+  void createFileMutation
+    .mutateAsync({
       designId: id,
       filename,
       content,
       fileType: "html",
       ifNameTaken: "next-free",
-    } as any,
-    {
-      onSuccess: (result: any) => {
+    } as Parameters<typeof createFileMutation.mutateAsync>[0])
+    .then(
+      (response: unknown) => {
+        const result = response as Record<string, unknown> | null | undefined;
         const nextId = typeof result?.id === "string" ? result.id : null;
         const savedFilename = savedFilenameFromResult(result, filename);
         if (nextId) {
@@ -118,13 +123,15 @@ export function runCreateScreenFrame(
           });
         }
       },
-      onError: (error) => {
+      (error: unknown) => {
         toast.error(
           error instanceof Error
             ? error.message
             : t("designEditor.toasts.screenDuplicateError"),
         );
       },
-    },
-  );
+    )
+    .finally(() => {
+      pendingFilenames.delete(filename);
+    });
 }

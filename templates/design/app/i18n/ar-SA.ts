@@ -887,6 +887,8 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription:
+      "ملف HTML واحد؛ قد تتطلب الموارد الخارجية اتصالاً بالإنترنت.",
     livePreview: {
       share: "مشاركة المعاينة المباشرة",
       instructions:

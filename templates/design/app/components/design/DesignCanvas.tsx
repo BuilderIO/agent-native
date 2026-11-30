@@ -5519,6 +5519,7 @@ export function DesignCanvas({
           sourceId:
             typeof e.data.sourceId === "string" ? e.data.sourceId : undefined,
           hasRange: Boolean(e.data.hasRange),
+          dirty: e.data.dirty === true,
           computedStyles:
             e.data.computedStyles &&
             typeof e.data.computedStyles === "object" &&
@@ -6264,6 +6265,7 @@ export function DesignCanvas({
       const iframe = iframeRef.current;
       if (!iframe?.contentWindow || !nodeId) return false;
       const owner = capturedOwnerRef.current;
+      const isTextCreation = !!owner && isPendingTextRequestLive(owner, nodeId);
       const adopted = owner ? takePendingTextCapture(owner, nodeId) : null;
       if (pendingTextEditRef.current?.nodeId !== nodeId) {
         pendingTextEditRef.current = {
@@ -6295,6 +6297,7 @@ export function DesignCanvas({
           type: "begin-text-edit",
           nodeId,
           force: true,
+          isTextCreation,
           insertText,
           ...(commitImmediately ? { commitImmediately: true } : {}),
         });
@@ -6319,6 +6322,7 @@ export function DesignCanvas({
             type: "begin-text-edit",
             nodeId,
             force: true,
+            isTextCreation,
           });
         },
         { afterPointerGesture: options?.afterPointerGesture },

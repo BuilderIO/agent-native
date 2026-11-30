@@ -1338,8 +1338,10 @@ export function runUndo({
     );
     return true;
   };
-  const undoGeometry = () => {
+  const undoGeometry = (hasOrderEntry = false): boolean => {
     if (!canUseOverviewHistory) return false;
+    const hasRemainingOrder = historyOrderRef.current.length > 0;
+    if (hasRemainingOrder && !hasOrderEntry) return false;
     const entry = geometryUndoStackRef.current.pop();
     if (!entry) return false;
     const stale = staleGeometryFrameIds(
@@ -1348,12 +1350,13 @@ export function runUndo({
       entry.after,
     );
     if (stale.length > 0) {
+      prunedUndoHistory += 1;
       console.debug(
         "[design] skipping stale geometry undo; frames changed since capture:",
         stale,
       );
       toast.info(t("designEditor.toasts.undoSkippedConcurrentEdit"));
-      return undoGeometry();
+      return !hasRemainingOrder && undoGeometry();
     }
     geometryRedoStackRef.current = [
       ...geometryRedoStackRef.current.slice(-(MAX_DESIGN_UNDO_STACK - 1)),
@@ -1989,8 +1992,7 @@ export function runUndo({
         undoContent,
         undoGeometry,
       );
-    if (preferred === "geometry")
-      return tryUndoActions(undoGeometry, undoContent);
+    if (preferred === "geometry") return undoGeometry(true);
     if (preferred === "file-content") {
       const prunedBefore = prunedUndoHistory;
       if (undoContent("global")) return true;

@@ -902,6 +902,8 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription:
+      "Un fichier HTML ; les ressources externes peuvent nécessiter une connexion.",
     livePreview: {
       share: "Partager l’aperçu en direct",
       instructions:

@@ -11,6 +11,7 @@ import type { DesignFile } from "@/pages/design-editor/types";
 
 import { runFrameSelection } from "./frame-selection";
 import { runGroupSelection } from "./group-selection";
+import { runUngroupSelection } from "./ungroup-selection";
 
 const CONTENT = `<!doctype html><html><body>
   <div data-agent-native-node-id="one" data-agent-native-layer-name="One" style="position:absolute;left:10px;top:10px;width:80px;height:40px;background:#f97316"></div>
@@ -90,5 +91,26 @@ describe("group and frame selection markers", () => {
     expect(wrapper?.dataAttributes["data-agent-native-group"]).toBeUndefined();
     expect(state.selectedElement()?.isGroup).toBe(false);
     expect(buildCodeLayerTree(projection)[0]?.type).toBe("frame");
+  });
+
+  it("keeps the document and selection when any selected layer cannot be ungrouped", () => {
+    const state = makeSelectionArgs();
+    const commands = {
+      ...state.args,
+      codeLayerOwnerByNodeIdRef: { current: new Map() },
+      sendRuntimeLayerSemanticHandoff: () => false,
+    };
+    runGroupSelection({ ...commands, selectedLayerIdsState: ["one"] });
+    const [groupId] = state.selectedLayerIds();
+    expect(state.selectedElement()?.isGroup).toBe(true);
+    if (!groupId) throw new Error("The new group was not selected");
+
+    const beforeUngroup = state.content();
+    const selection = [groupId, "two"];
+    state.args.setSelectedLayerIdsState(selection);
+    runUngroupSelection({ ...commands, selectedLayerIdsState: selection });
+
+    expect(state.content()).toBe(beforeUngroup);
+    expect(state.selectedLayerIds()).toEqual(selection);
   });
 });
