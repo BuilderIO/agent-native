@@ -7829,12 +7829,18 @@ it(
       expect(styleChange).toBeTruthy();
       expect(styleChange!.styles?.transform).toBeTruthy();
 
+      // The class-rule transform is preserved as a computed matrix, so read the
+      // resulting angle from either a rotate() literal or a matrix().
       const transform = styleChange!.styles!.transform!;
-      expect(transform).toMatch(/rotate\(/i);
-
-      const match = transform.match(/rotate\((-?\d+(?:\.\d+)?)deg\)/i);
-      expect(match).toBeTruthy();
-      const deg = parseFloat(match![1]);
+      const matrixMatch = transform.match(/^matrix\(([^)]+)\)$/i);
+      const deg = matrixMatch
+        ? (() => {
+            const [a, b] = matrixMatch[1]!.split(",").map(Number);
+            return (Math.atan2(b!, a!) * 180) / Math.PI;
+          })()
+        : parseFloat(
+            transform.match(/rotate\((-?\d+(?:\.\d+)?)deg\)/i)?.[1] ?? "NaN",
+          );
       expect(deg).toBeGreaterThanOrEqual(40);
       expect(deg).toBeLessThanOrEqual(50);
 
