@@ -303,6 +303,19 @@ await page.addInitScript(() => {
         allIframes: content!.querySelectorAll("iframe").length,
       };
       const was = showing.get(id);
+      if (
+        was &&
+        loaded.length &&
+        state.inCanvas &&
+        state.loadingSource === false &&
+        state.sourceState === "loading" &&
+        content?.hasAttribute("data-qa-retained-source") &&
+        (!("sourceState" in was.state) || was.state.sourceState !== "loading")
+      ) {
+        performance.mark("qa-source-cache-transition", {
+          detail: { id, reason: "visible-retained-preview", ...state },
+        });
+      }
       if (loaded.length) {
         showing.set(id, { kind: loaded.map(kindOf).join("+"), state });
       } else if (was !== undefined) {
@@ -1254,14 +1267,25 @@ const refreshes = (
       )?.name ?? "between steps",
   }));
 const sourceCacheTransitions = await page.evaluate(
-  (targets) =>
-    performance
+  (targets) => {
+    const marks = performance.getEntriesByName(
+      "qa-source-cache-transition",
+    ) as PerformanceMark[];
+    const retained = marks
+      .filter((mark) => mark.detail?.reason === "visible-retained-preview")
+      .map((mark) => mark.detail.id);
+    return performance
       .getEntriesByName("qa-source-cache-transition")
       .flatMap((mark) => {
         const { detail } = mark as PerformanceMark;
-        if (!detail || !targets.includes(detail.id)) return [];
+        if (
+          !detail ||
+          (!targets.includes(detail.id) && !retained.includes(detail.id))
+        )
+          return [];
         return [{ at: mark.startTime, ...detail }];
-      }),
+      });
+  },
   refreshes.flatMap(({ next }) =>
     "sourceId" in next && typeof next.sourceId === "string"
       ? [next.sourceId]

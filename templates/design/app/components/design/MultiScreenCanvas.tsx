@@ -15416,6 +15416,9 @@ const Screen = memo(function Screen({
           data-qa-iframe-admitted={String(iframeAdmitted)}
           data-qa-editor-node={String(Boolean(screenContent))}
           data-qa-preview-selected={String(showStaticPreview)}
+          data-qa-retained-source={
+            heldPreviewSource !== null ? "true" : undefined
+          }
           data-qa-preview-handoff={staticPreviewHandoff ?? ""}
           data-qa-preview-parse-awaited={String(previewParseAwaited)}
           data-file-drag-over={isFileDragOver || undefined}
