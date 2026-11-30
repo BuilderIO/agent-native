@@ -158,6 +158,19 @@ export function restoreCanvasImageUrls(html: string, origin?: string): string {
   );
 }
 
+// The server does not know which origin rendered the frame; the signed
+// `exp` and `t` params keep this from touching a third party's own route.
+export function restoreSignedCanvasImageUrls(html: string): string {
+  if (!html.includes(CANVAS_IMAGE_ROUTE)) return html;
+  return html.replace(
+    RESTORE_RE,
+    (match, _origin: string | undefined, encoded: string, amp?: string) =>
+      /[?&](?:amp;)?t=[\w-]+$/.test(match) || !match.startsWith("http")
+        ? restoreMatch(match, encoded, amp)
+        : match,
+  );
+}
+
 function isOpaqueObject(node: object): boolean {
   if (ArrayBuffer.isView(node) || node instanceof ArrayBuffer) return true;
   return [

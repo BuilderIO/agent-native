@@ -6,6 +6,7 @@ import {
   fromCanvasImageUrl,
   restoreCanvasImageUrls,
   restoreCanvasImageUrlsInMessage,
+  restoreSignedCanvasImageUrls,
   toCanvasImageUrl,
   withCanvasImageSizing,
 } from "./canvas-image-url";
@@ -40,6 +41,22 @@ describe("canvas image token params", () => {
   it("still restores URLs saved before tokens existed", () => {
     const legacy = `${ORIGIN}${CANVAS_IMAGE_ROUTE}?src=${encodeURIComponent(PHOTO)}&w=2048`;
     expect(restoreCanvasImageUrls(legacy, ORIGIN)).toBe(PHOTO);
+  });
+});
+
+describe("restoreSignedCanvasImageUrls", () => {
+  it("restores signed proxy URLs from any origin and leaves foreign ones alone", () => {
+    const other = { ...PROXY, origin: "https://other.example.net" };
+    const signed = toCanvasImageUrl(PHOTO, other) ?? "";
+    const foreign = `https://third.example.org${CANVAS_IMAGE_ROUTE}?src=${encodeURIComponent(PHOTO)}&w=2048`;
+    const html = `<img src="${signed.replace(/&/g, "&amp;")}"><img src="${foreign}">`;
+    expect(restoreSignedCanvasImageUrls(html)).toBe(
+      `<img src="${PHOTO.replace(/&/g, "&amp;")}"><img src="${foreign}">`,
+    );
+    const relative = `/design${CANVAS_IMAGE_ROUTE}?src=${encodeURIComponent(PHOTO)}&w=2048&u=a&exp=1&t=b`;
+    expect(restoreSignedCanvasImageUrls(`url(${relative})`)).toBe(
+      `url(${PHOTO})`,
+    );
   });
 });
 
