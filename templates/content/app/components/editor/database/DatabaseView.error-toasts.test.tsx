@@ -829,6 +829,23 @@ describe("DatabaseView UI regressions", () => {
       await Promise.resolve();
       await vi.advanceTimersByTimeAsync(400);
     });
+    const settingsButton = container.querySelector<HTMLElement>(
+      'button[aria-label="Collection settings"]',
+    );
+    if (!settingsButton) {
+      throw new Error("The linked view has no Collection settings button.");
+    }
+    await press(settingsButton);
+    const layoutRow = findButtonByText(document.body, "Layout");
+    if (!layoutRow) throw new Error("Collection settings has no Layout row.");
+    await press(layoutRow);
+    const wrapSwitch = [
+      ...document.querySelectorAll<HTMLElement>('[role="switch"]'),
+    ].find((option) => option.textContent.trim() === "Wrap all columns");
+    if (!wrapSwitch) throw new Error("Layout has no Wrap all columns switch.");
+    await press(wrapSwitch);
+    expect(wrapSwitch.getAttribute("aria-checked")).toBe("true");
+    await press(settingsButton);
     const numbersTab = findButtonByText(container, "Numbers");
     if (!numbersTab) throw new Error("The linked view has no Numbers tab.");
 
@@ -838,8 +855,10 @@ describe("DatabaseView UI regressions", () => {
       await vi.advanceTimersByTimeAsync(400);
     });
     expect(
-      container.querySelector('[aria-label="Numbers view menu"]'),
-    ).toBeTruthy();
+      new URL(currentRoute, "http://content.test").searchParams.get(
+        "databaseViewId:database-1:linked-collection-1",
+      ),
+    ).toBe(numbers.id);
     expect(findButtonByText(container, "Not saved")).toBeUndefined();
     expect(updateViewMutation.mutateAsync).not.toHaveBeenCalled();
   });
