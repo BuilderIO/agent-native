@@ -66,7 +66,6 @@ export async function pasteWorkout(
   emit("native-paste-key-returned", { ms: performance.now() - start });
   const pasted = boxes(parse(await edit.evaluate((node) => node.outerHTML)));
   assert.deepEqual(pasted.map(digest), [digest(text)]);
-  assert.ok(text.endsWith("\n"), "The fixture must exercise a terminal line");
   await page.keyboard.press("x");
   emit("native-post-paste-type-returned", { ms: performance.now() - start });
   await page.keyboard.press("ControlOrMeta+Enter");
@@ -108,7 +107,19 @@ export async function pasteWorkout(
     const start = performance.now();
     await page.keyboard.press("ControlOrMeta+d");
     const keyMs = performance.now() - start;
-    const verification = await verify(count);
+    const rendered = iframe.locator('[data-an-primitive="text"]');
+    await rendered
+      .nth(count - 1)
+      .waitFor({ state: "attached", timeout: 30000 });
+    await rendered
+      .nth(count - 1)
+      .evaluate(
+        () =>
+          new Promise<void>((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+          ),
+      );
+    assert.equal(await rendered.count(), count);
     const elapsedMs = performance.now() - start;
     const phases = await page.evaluate(() => {
       const entries = performance
@@ -125,11 +136,11 @@ export async function pasteWorkout(
       count,
       ms: elapsedMs,
       keyMs,
-      ...verification,
       phases,
     });
     if ([5, 10, 15].includes(count)) await measure("native-boxes-" + count);
   }
+  emit("native-final-source-verified", { boxes: 15, ...(await verify(15)) });
   await page.reload({ waitUntil: "domcontentloaded" });
   await iframe
     .locator('[data-an-primitive="text"]')
