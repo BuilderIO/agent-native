@@ -24,6 +24,11 @@ export default defineAction({
       .optional()
       .describe("Where playback starts, in milliseconds"),
   }),
+  outputSchema: z.object({
+    recordingId: z.string(),
+    title: z.string().nullable(),
+    path: z.string(),
+  }),
   readOnly: true,
   mcpAnnotations: {
     readOnlyHint: true,

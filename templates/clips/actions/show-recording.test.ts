@@ -24,7 +24,6 @@ vi.mock("@agent-native/core/sharing", () => ({
 import action from "./show-recording";
 
 const showRecording = action as unknown as {
-  mcpApp: { compactCatalog: boolean; resource: unknown };
   run: (args: {
     recordingId: string;
     startMs?: number;
@@ -53,7 +52,7 @@ describe("show-recording", () => {
       title: "Weekly demo",
       path: "/player/rec%201?t=12.5",
     });
-    expect(showRecording.mcpApp.resource).toBeDefined();
+    expect(action).toHaveProperty("mcpApp.resource");
   });
 
   it("links the Open button to the clip's page in Clips", () => {

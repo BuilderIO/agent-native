@@ -46,14 +46,14 @@ export default function PlayerPieceRoute() {
     });
   }, [navigate, recordingId, search]);
 
-  const playerDataQ = useActionQuery<any>(
+  const playerDataQ = useActionQuery(
     "get-recording-player-data",
     { recordingId: recordingId ?? "" },
     {
       enabled: !!recordingId && !sessionLoading,
       retry: false,
       refetchInterval: (q) => {
-        const rec = (q.state.data as any)?.recording;
+        const rec = q.state.data?.recording;
         if (!rec) return false;
         const recHasMedia = isImageRecording(rec)
           ? Boolean(rec.imageUrl || rec.thumbnailUrl)
@@ -69,15 +69,16 @@ export default function PlayerPieceRoute() {
   const role = playerDataQ.data?.role as string | undefined;
   const embedProvider = recordingEmbedProvider(recording);
 
+  const recordingTitle = recording?.title;
   useEffect(() => {
-    if (!recording) return;
-    const nextTitle = clipsSharePageTitle(recording.title);
+    if (recordingTitle === undefined) return;
+    const nextTitle = clipsSharePageTitle(recordingTitle);
     const previousTitle = document.title;
     document.title = nextTitle;
     return () => {
       if (document.title === nextTitle) document.title = previousTitle;
     };
-  }, [recording?.title]);
+  }, [recordingTitle]);
 
   const [trackedVideoEl, setTrackedVideoEl] = useState<HTMLVideoElement | null>(
     null,
@@ -95,7 +96,7 @@ export default function PlayerPieceRoute() {
       // guard:allow-raw-color — the chat player uses the black media backdrop
       <div className="fixed inset-0 h-dvh w-dvw overflow-hidden bg-black">
         <div aria-busy="true" className="h-full w-full">
-          <Skeleton className="h-full w-full rounded-none" />
+          <Skeleton className="h-full w-full" />
         </div>
       </div>
     );
@@ -103,6 +104,7 @@ export default function PlayerPieceRoute() {
 
   if (!recording) {
     return (
+      // guard:allow-raw-color — the chat player uses the black media backdrop
       <div className="fixed inset-0 flex h-dvh w-dvw items-center justify-center overflow-hidden bg-black text-white">
         <p className="text-sm">{t("embedRoute.unavailable")}</p>
       </div>
@@ -130,6 +132,7 @@ export default function PlayerPieceRoute() {
   const ctas = playerDataQ.data?.ctas ?? [];
 
   return (
+    // guard:allow-raw-color — the chat player uses the black media backdrop
     <div className="fixed inset-0 h-dvh w-dvw overflow-hidden bg-black">
       <VideoPlayer
         ref={playerRef}
