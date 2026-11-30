@@ -4,7 +4,6 @@ import {
   IconLoader2,
   IconRestore,
 } from "@tabler/icons-react";
-import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -69,7 +68,6 @@ export function HistoryPanel({
   canRestore = true,
   onRestored,
 }: HistoryPanelProps) {
-  const queryClient = useQueryClient();
   const [selectedVersionId, setSelectedVersionId] = useState<string | null>(
     null,
   );
@@ -102,17 +100,12 @@ export function HistoryPanel({
   };
 
   const handleRestore = async () => {
-    if (!selectedVersionId || versionDetailPending) return;
+    if (!selectedVersionId || versionDetailPending || restoreVersion.isPending)
+      return;
     try {
       await restoreVersion.mutateAsync({
         designId,
         versionId: selectedVersionId,
-      });
-      await queryClient.invalidateQueries({
-        queryKey: ["action", "get-design", { id: designId }],
-      });
-      await queryClient.invalidateQueries({
-        queryKey: ["action", "list-design-versions"],
       });
       toast.success("Version restored" /* i18n-ignore */);
       onRestored?.();

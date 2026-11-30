@@ -133,6 +133,7 @@ export interface CanvasContextMenuLabels {
   bringToFront: string;
   sendBackward: string;
   sendToBack: string;
+  arrangeUnavailable: string;
   frameSelection: string;
   addAutoLayout: string;
   removeAutoLayout: string;
@@ -246,6 +247,7 @@ export interface CanvasContextMenuProps {
   canToggleComments?: boolean;
   hiddenActions?: readonly CanvasContextMenuAction[];
   disabledActions?: readonly CanvasContextMenuAction[];
+  disabledReasons?: Partial<Record<CanvasContextMenuAction, string>>;
   labels?: Partial<CanvasContextMenuLabels>;
   shortcuts?: Partial<CanvasContextMenuShortcuts>;
   getCanvasPoint?: (point: { clientX: number; clientY: number }) => {
@@ -330,6 +332,7 @@ const DEFAULT_LABELS: CanvasContextMenuLabels = {
   bringToFront: "Bring to front",
   sendBackward: "Send backward",
   sendToBack: "Send to back",
+  arrangeUnavailable: "Select a layer in an editable design to reorder it",
   frameSelection: "Frame selection",
   addAutoLayout: "Add auto layout",
   removeAutoLayout: "Remove auto layout",
@@ -500,6 +503,7 @@ export const CanvasContextMenu = forwardRef<
     canToggleComments = true,
     hiddenActions = [],
     disabledActions = [],
+    disabledReasons = {},
     labels: labelsProp,
     shortcuts: shortcutsProp,
     getCanvasPoint,
@@ -855,6 +859,7 @@ export const CanvasContextMenu = forwardRef<
               <CanvasMenuItem
                 hidden={isHiddenAction("paste-to-replace")}
                 disabled={!canRun("paste-to-replace", canPasteToReplace)}
+                disabledReason={disabledReasons["paste-to-replace"]}
                 label={labels.pasteToReplace}
                 shortcut={shortcuts.pasteToReplace}
                 onSelect={(event) => runAction("paste-to-replace", event)}
@@ -893,6 +898,7 @@ export const CanvasContextMenu = forwardRef<
                     <CanvasMenuItem
                       hidden={isHiddenAction("paste-props")}
                       disabled={!canRun("paste-props", canPasteProps)}
+                      disabledReason={disabledReasons["paste-props"]}
                       label={labels.pasteProps}
                       shortcut={shortcuts.pasteProps}
                       onSelect={(event) => runAction("paste-props", event)}
@@ -901,6 +907,7 @@ export const CanvasContextMenu = forwardRef<
                     <CanvasMenuItem
                       hidden={isHiddenAction("paste-over")}
                       disabled={!canRun("paste-over", canPasteOver)}
+                      disabledReason={disabledReasons["paste-over"]}
                       label={labels.pasteOver}
                       shortcut={shortcuts.pasteOver}
                       onSelect={(event) => runAction("paste-over", event)}
@@ -979,6 +986,7 @@ export const CanvasContextMenu = forwardRef<
                 <CanvasMenuItem
                   hidden={isHiddenAction("remove-auto-layout")}
                   disabled={!canRun("remove-auto-layout", canRemoveAutoLayout)}
+                  disabledReason={disabledReasons["remove-auto-layout"]}
                   label={labels.removeAutoLayout}
                   shortcut={shortcuts.removeAutoLayout}
                   onSelect={(event) => runAction("remove-auto-layout", event)}
@@ -1069,6 +1077,7 @@ export const CanvasContextMenu = forwardRef<
                   <CanvasMenuItem
                     hidden={isHiddenAction("bring-to-front")}
                     disabled={!canRun("bring-to-front", canReorder)}
+                    disabledReason={labels.arrangeUnavailable}
                     label={labels.bringToFront}
                     shortcut={shortcuts.bringToFront}
                     onSelect={(event) => runAction("bring-to-front", event)}
@@ -1076,6 +1085,7 @@ export const CanvasContextMenu = forwardRef<
                   <CanvasMenuItem
                     hidden={isHiddenAction("bring-forward")}
                     disabled={!canRun("bring-forward", canReorder)}
+                    disabledReason={labels.arrangeUnavailable}
                     label={labels.bringForward}
                     shortcut={shortcuts.bringForward}
                     onSelect={(event) => runAction("bring-forward", event)}
@@ -1083,6 +1093,7 @@ export const CanvasContextMenu = forwardRef<
                   <CanvasMenuItem
                     hidden={isHiddenAction("send-backward")}
                     disabled={!canRun("send-backward", canReorder)}
+                    disabledReason={labels.arrangeUnavailable}
                     label={labels.sendBackward}
                     shortcut={shortcuts.sendBackward}
                     onSelect={(event) => runAction("send-backward", event)}
@@ -1090,6 +1101,7 @@ export const CanvasContextMenu = forwardRef<
                   <CanvasMenuItem
                     hidden={isHiddenAction("send-to-back")}
                     disabled={!canRun("send-to-back", canReorder)}
+                    disabledReason={labels.arrangeUnavailable}
                     label={labels.sendToBack}
                     shortcut={shortcuts.sendToBack}
                     onSelect={(event) => runAction("send-to-back", event)}
@@ -1162,6 +1174,7 @@ export const CanvasContextMenu = forwardRef<
               <CanvasMenuItem
                 hidden={isHiddenAction("paste-here")}
                 disabled={!canRun("paste-here", canPasteHere)}
+                disabledReason={disabledReasons["paste-here"]}
                 label={labels.pasteHere}
                 shortcut={shortcuts.pasteHere}
                 onSelect={(event) => runAction("paste-here", event)}

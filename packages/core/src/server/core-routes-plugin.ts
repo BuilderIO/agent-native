@@ -8,7 +8,6 @@ import {
   getMethod,
   getHeader,
   getRequestURL,
-  getRequestIP,
   readRawBody,
   getCookie,
   setCookie,
@@ -102,11 +101,14 @@ import {
 import { ssrfSafeFetch } from "../extensions/url-safety.js";
 import {
   BUILDER_CREDIT_USAGE_REPORTING_FLAG,
+  CONNECT_TO_YOUR_AGENT_FLAG,
   registerFeatureFlags,
 } from "../feature-flags/registry.js";
 import { uploadFile } from "../file-upload/index.js";
 import { ensureS3FileUploadProvider } from "../file-upload/s3.js";
 import { getFileUploadStatusForRequest } from "../file-upload/status.js";
+import { CONNECT_TO_YOUR_AGENT_LAB } from "../labs/core-labs.js";
+import { registerLabs } from "../labs/registry.js";
 import { mcpSettingsMessagesForLocale } from "../localization/mcp-settings-messages.js";
 import { resolveLocaleFromRequest } from "../localization/server.js";
 import { handleMcpConnect } from "../mcp/connect-route.js";
@@ -3274,6 +3276,12 @@ export function mountMcpConnectRoutes(
           handleMcpConnect(event, "/identity", mcpConnectOpts),
         ),
       );
+      app.use(
+        `${mcpRoutePrefix}/connect/llms.txt`,
+        defineEventHandler((event: H3Event) =>
+          handleMcpConnect(event, "/llms.txt", mcpConnectOpts),
+        ),
+      );
     }
   }
 }
@@ -3409,7 +3417,11 @@ export function createCoreRoutesPlugin(
     options.googleOAuthManagedConnection ?? "unknown";
   return async (nitroApp: any) => {
     markDefaultPluginProvided(nitroApp, "core-routes");
-    registerFeatureFlags([BUILDER_CREDIT_USAGE_REPORTING_FLAG]);
+    registerFeatureFlags([
+      BUILDER_CREDIT_USAGE_REPORTING_FLAG,
+      CONNECT_TO_YOUR_AGENT_FLAG,
+    ]);
+    registerLabs([CONNECT_TO_YOUR_AGENT_LAB]);
     // No-op when called from inside the bootstrap (auto-mount path).
     // Otherwise wait so other default plugins finish mounting first.
     let resolveInit: () => void = () => {};
@@ -4306,11 +4318,8 @@ export function createCoreRoutesPlugin(
             return { error: "executionId required" };
           }
 
-          const {
-            hasConfiguredA2ASecret,
-            isLoopbackAddress,
-            isTrustedLocalRuntime,
-          } = await import("../a2a/auth-policy.js");
+          const { hasConfiguredA2ASecret, isTrustedLocalRequest } =
+            await import("../a2a/auth-policy.js");
           if (hasConfiguredA2ASecret()) {
             const { verifyInternalToken, extractBearerToken } =
               await import("../integrations/internal-token.js");
@@ -4319,17 +4328,12 @@ export function createCoreRoutesPlugin(
               setResponseStatus(event, 401);
               return { error: "Invalid or expired processor token" };
             }
-          } else {
-            const loopback = isLoopbackAddress(
-              getRequestIP(event, { xForwardedFor: false }),
-            );
-            if (!isTrustedLocalRuntime({ loopback })) {
-              setResponseStatus(event, 503);
-              return {
-                error:
-                  "Sandbox execution processor not configured — set A2A_SECRET on this deployment (or A2A_ALLOW_UNSIGNED_INTERNAL=1 for trusted local dev).",
-              };
-            }
+          } else if (!isTrustedLocalRequest(event)) {
+            setResponseStatus(event, 503);
+            return {
+              error:
+                "Sandbox execution processor not configured — set A2A_SECRET on this deployment (or A2A_ALLOW_UNSIGNED_INTERNAL=1 for trusted local dev).",
+            };
           }
 
           try {

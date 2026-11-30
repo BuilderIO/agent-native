@@ -4,12 +4,16 @@ import {
   type CodeLayerNode,
   type CodeLayerTreeNode,
 } from "@shared/code-layer";
-import { sourceContentHash } from "@shared/source-workspace";
+import {
+  sourceContentHash,
+  sourceContentPatch,
+} from "@shared/source-workspace";
 import type { QueryClient } from "@tanstack/react-query";
 import type { Dispatch, SetStateAction } from "react";
 import { toast } from "sonner";
 
 import type { ClipboardContentMutationPublication } from "@/lib/clipboard-content-lineage";
+import { prettyScreenName } from "@/lib/screen-names";
 import { renameFilenamePreservingExtension } from "@/pages/design-editor/code-layer-state";
 import type { OverviewScreen } from "@/pages/design-editor/derive/overview-screens";
 import { TAB_ID } from "@/pages/design-editor/editor-session";
@@ -19,11 +23,8 @@ import { shouldIncludeScreenRenameContentOverride } from "@/pages/design-editor/
 import type { DesignFile } from "@/pages/design-editor/types";
 
 import { designMetadataQueryKey } from "../design-query-key";
+import { mapSourceNodeIds } from "../source-publication";
 import type { ApplyFileContentUpdateResult } from "./apply-file-content-update";
-import {
-  mapAcceptedSelectionNode,
-  projectAcceptedSource,
-} from "./selection-publication";
 
 export interface LayerRenameArgs {
   activeFile: DesignFile;
@@ -92,12 +93,14 @@ export function runLayerRename(
   if (!canEditDesign) return;
   const renamedFile = screenFiles.find((file) => file.id === layerId);
   if (renamedFile) {
+    if (name.trim() === prettyScreenName(renamedFile.filename)) return;
     const nextFilename = renameFilenamePreservingExtension(
       renamedFile.filename,
       name,
     );
     if (nextFilename === renamedFile.filename) return;
     const previousFilename = renamedFile.filename;
+    const metadataKey = designMetadataQueryKey(id);
     const contentOverrides = serverFiles.flatMap((file) => {
       const screen = overviewScreens.find(
         (candidate) => candidate.id === file.id,
@@ -131,7 +134,7 @@ export function runLayerRename(
     // place, avoiding the old rename -> N independent save race and white
     // flashes from srcdoc reloads.
     queryClient.setQueryData(
-      designMetadataQueryKey(id),
+      metadataKey,
       (old: Record<string, unknown> | undefined) => {
         if (!old || typeof old !== "object" || !Array.isArray(old.files)) {
           return old;
@@ -145,17 +148,16 @@ export function runLayerRename(
       },
     );
 
-    renameScreenMutation.mutate(
-      {
+    void renameScreenMutation
+      .mutateAsync({
         id: layerId,
         name,
         requestSource: TAB_ID,
         contentOverrides,
-      } as any,
-      {
-        onSuccess: (rawResult: unknown) => {
+      })
+      .then(
+        (rawResult: unknown) => {
           const result = rawResult as {
-            filename?: string;
             files?: Array<{
               id: string;
               filename: string;
@@ -164,10 +166,24 @@ export function runLayerRename(
               contentChanged: boolean;
             }>;
           };
-          const committedFiles = Array.isArray(result.files)
-            ? result.files
-            : [];
-          committedFiles.forEach((file) => {
+          const current = queryClient.getQueryData<{ files?: DesignFile[] }>(
+            metadataKey,
+          );
+          const currentById = new Map(
+            current?.files?.map((file) => [file.id, file.updatedAt]),
+          );
+          const committedById = new Map(
+            result.files
+              ?.filter((file) => {
+                const currentVersion = currentById.get(file.id);
+                return (
+                  !currentVersion ||
+                  Date.parse(file.updatedAt) >= Date.parse(currentVersion)
+                );
+              })
+              .map((file) => [file.id, file]),
+          );
+          committedById.forEach((file) => {
             if (!file.contentChanged) return;
             applyFileContentUpdate(file.id, file.content, {
               forcePreviewFullDocument: true,
@@ -177,7 +193,7 @@ export function runLayerRename(
             });
           });
           queryClient.setQueryData(
-            designMetadataQueryKey(id),
+            metadataKey,
             (old: Record<string, unknown> | undefined) => {
               if (
                 !old ||
@@ -186,9 +202,6 @@ export function runLayerRename(
               ) {
                 return old;
               }
-              const committedById = new Map(
-                committedFiles.map((file) => [file.id, file]),
-              );
               return {
                 ...old,
                 files: old.files.map((file: DesignFile) => {
@@ -196,7 +209,12 @@ export function runLayerRename(
                   if (!committed) return file;
                   return {
                     ...file,
-                    filename: committed.filename,
+                    filename:
+                      file.id === layerId &&
+                      (file.filename === previousFilename ||
+                        file.filename === nextFilename)
+                        ? committed.filename
+                        : file.filename,
                     updatedAt: committed.updatedAt,
                   };
                 }),
@@ -204,9 +222,9 @@ export function runLayerRename(
             },
           );
         },
-        onError: (error) => {
+        (error: unknown) => {
           queryClient.setQueryData(
-            designMetadataQueryKey(id),
+            metadataKey,
             (old: Record<string, unknown> | undefined) => {
               if (
                 !old ||
@@ -226,14 +244,13 @@ export function runLayerRename(
             },
           );
           void queryClient.invalidateQueries({
-            queryKey: designMetadataQueryKey(id),
+            queryKey: metadataKey,
           });
           toast.error(
             error instanceof Error ? error.message : t("common.genericError"),
           );
         },
-      },
-    );
+      );
     return;
   }
 
@@ -253,23 +270,29 @@ export function runLayerRename(
     name,
   );
   if (!nextContent || nextContent === sourceContent) return;
-  const submittedProjection = buildCodeLayerProjection(nextContent, {
-    source: { kind: "design-file", fileId: owner.fileId },
-  });
-  const submittedNode = submittedProjection.nodes.find(
-    (candidate) =>
-      candidate.dataAttributes["data-agent-native-node-id"] ===
-        node.dataAttributes["data-agent-native-node-id"] ||
-      candidate.id === node.id,
-  );
+  let renamedIds: ReadonlyMap<string, string> | undefined;
+  if (!node.dataAttributes["data-agent-native-node-id"]) {
+    const source = { kind: "design-file", fileId: owner.fileId } as const;
+    const patch = sourceContentPatch(sourceContent, nextContent);
+    renamedIds = mapSourceNodeIds(
+      buildCodeLayerProjection(sourceContent, { source }).nodes,
+      buildCodeLayerProjection(nextContent, { source }).nodes,
+      [
+        {
+          start: patch.start,
+          end: patch.start + patch.deleteCount,
+          insertedLength: patch.text.length,
+        },
+      ],
+    );
+  }
   const publication = applyFileContentUpdate(owner.fileId, nextContent, {
     refreshPreview: false,
   });
   if (publication.status !== "accepted") return;
-  const acceptedNode = mapAcceptedSelectionNode(
-    publication,
-    projectAcceptedSource(publication, submittedProjection.source),
-    submittedNode,
+  setSelectedLayerIdsState((current) =>
+    current.map(
+      (id) => publication.nodeIdMap.get(renamedIds?.get(id) ?? id) ?? id,
+    ),
   );
-  if (acceptedNode) setSelectedLayerIdsState([acceptedNode.id]);
 }
