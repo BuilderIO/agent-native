@@ -8,6 +8,7 @@ import type { RefObject } from "react";
 
 import { getInitialFrameGeometry } from "@/components/design/multi-screen/frame-geometry";
 import type { FrameGeometry } from "@/components/design/multi-screen/types";
+import type { ElementInfo } from "@/components/design/types";
 import type { OverviewScreen } from "@/pages/design-editor/derive/overview-screens";
 import {
   cloneCanvasFrameGeometry,
@@ -15,6 +16,7 @@ import {
 } from "@/pages/design-editor/design-data-geometry-utils";
 import type { AlignableRect } from "@/pages/design-editor/layout-operations";
 import { computeTidyPositions } from "@/pages/design-editor/layout-operations";
+import { overviewSelectionTargetsElement } from "@/pages/design-editor/selection-state";
 import type { DesignFile } from "@/pages/design-editor/types";
 
 import {
@@ -45,6 +47,9 @@ export interface TidyUpArgs {
   measureSelection: MeasureAlignSelection;
   overviewScreens: OverviewScreen[];
   overviewSelectedScreenIds: string[];
+  files: DesignFile[];
+  selectedElement: ElementInfo | null;
+  selectedLayerIdsState: string[];
   t: (key: string) => string;
   viewModeRef: RefObject<"single" | "overview">;
 }
@@ -63,12 +68,22 @@ export function runTidyUp({
   measureSelection,
   overviewScreens,
   overviewSelectedScreenIds,
+  files,
+  selectedElement,
+  selectedLayerIdsState,
   t,
   viewModeRef,
 }: TidyUpArgs) {
   if (!canEditDesign) return;
 
-  if (viewModeRef.current === "overview") {
+  if (
+    viewModeRef.current === "overview" &&
+    !overviewSelectionTargetsElement({
+      selectedElement,
+      selectedLayerIds: selectedLayerIdsState,
+      fileIds: files.map((file) => file.id),
+    })
+  ) {
     if (overviewSelectedScreenIds.length === 0) return;
     const before = getCanvasFrameGeometry(designDataJsonRef.current);
     const screenRects: AlignableRect[] = [];

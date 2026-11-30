@@ -5,6 +5,7 @@ import type { RefObject } from "react";
 
 import { getInitialFrameGeometry } from "@/components/design/multi-screen/frame-geometry";
 import type { FrameGeometry } from "@/components/design/multi-screen/types";
+import type { ElementInfo } from "@/components/design/types";
 import type { DesignHotkeyDistributeAxis } from "@/hooks/useDesignHotkeys";
 import type { OverviewScreen } from "@/pages/design-editor/derive/overview-screens";
 import {
@@ -13,6 +14,7 @@ import {
 } from "@/pages/design-editor/design-data-geometry-utils";
 import type { AlignableRect } from "@/pages/design-editor/layout-operations";
 import { computeDistributedPositions } from "@/pages/design-editor/layout-operations";
+import { overviewSelectionTargetsElement } from "@/pages/design-editor/selection-state";
 import type { DesignFile } from "@/pages/design-editor/types";
 
 import {
@@ -28,6 +30,7 @@ export interface DistributeSelectionArgs {
   canEditDesign: boolean;
   commitNodePositions: CommitNodeStylePatches;
   designDataJsonRef: RefObject<Record<string, unknown>>;
+  files: DesignFile[];
   getActiveFileSelectedNodeIds: (content: string) => string[];
   getFreshActiveContent: () => string;
   handleGeometryCommit: (
@@ -38,6 +41,8 @@ export interface DistributeSelectionArgs {
   measureSelection: MeasureAlignSelection;
   overviewScreens: OverviewScreen[];
   overviewSelectedScreenIds: string[];
+  selectedElement: ElementInfo | null;
+  selectedLayerIdsState: string[];
   t: (key: string) => string;
   viewModeRef: RefObject<"single" | "overview">;
 }
@@ -50,12 +55,15 @@ export function runDistributeSelection(
     canEditDesign,
     commitNodePositions,
     designDataJsonRef,
+    files,
     getActiveFileSelectedNodeIds,
     getFreshActiveContent,
     handleGeometryCommit,
     measureSelection,
     overviewScreens,
     overviewSelectedScreenIds,
+    selectedElement,
+    selectedLayerIdsState,
     t,
     viewModeRef,
   }: DistributeSelectionArgs,
@@ -63,7 +71,14 @@ export function runDistributeSelection(
 ) {
   if (!canEditDesign) return;
 
-  if (viewModeRef.current === "overview") {
+  if (
+    viewModeRef.current === "overview" &&
+    !overviewSelectionTargetsElement({
+      selectedElement,
+      selectedLayerIds: selectedLayerIdsState,
+      fileIds: files.map((file) => file.id),
+    })
+  ) {
     if (overviewSelectedScreenIds.length < 3) return;
     const before = getCanvasFrameGeometry(designDataJsonRef.current);
     const screenRects: AlignableRect[] = [];
