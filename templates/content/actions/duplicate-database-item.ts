@@ -5,6 +5,7 @@ import { and, eq, gte, isNull, sql } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import { announceContentRecordsCreated } from "../server/lib/content-record-events.js";
 import {
   documentCreationAttribution,
   requireDocumentRequestActor,
@@ -310,6 +311,16 @@ export default defineAction({
 
       await ensureDocumentFilesMembership(tx, nextDocumentId, now);
     });
+    await announceContentRecordsCreated(
+      [
+        {
+          database: row.database,
+          itemId: nextItemId,
+          documentId: nextDocumentId,
+        },
+      ],
+      "duplicate",
+    );
 
     await writeAppState("refresh-signal", { ts: Date.now() });
 

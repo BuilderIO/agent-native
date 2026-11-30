@@ -4,6 +4,7 @@ import { assertAccess } from "@agent-native/core/sharing";
 import { and, asc, eq, gte, inArray, isNull, sql } from "drizzle-orm";
 
 import { getDb, schema } from "../server/db/index.js";
+import { announceContentRecordsCreated } from "../server/lib/content-record-events.js";
 import {
   documentCreationAttribution,
   requireDocumentRequestActor,
@@ -310,6 +311,14 @@ export default defineAction({
         now,
       );
     });
+    await announceContentRecordsCreated(
+      duplicates.map((duplicate) => ({
+        database,
+        itemId: duplicate.duplicatedItemId,
+        documentId: duplicate.duplicatedDocumentId,
+      })),
+      "duplicate",
+    );
 
     await writeAppState("refresh-signal", { ts: Date.now() });
 

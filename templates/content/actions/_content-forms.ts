@@ -13,6 +13,10 @@ import { assertAccess } from "@agent-native/core/sharing";
 import { and, eq, isNull } from "drizzle-orm";
 
 import { getDb, schema } from "../server/db/index.js";
+import {
+  announceContentRecordsCreated,
+  contentRecordOrigin,
+} from "../server/lib/content-record-events.js";
 import { documentAttributionActor } from "../server/lib/document-attribution.js";
 import { firstRow } from "../server/lib/first-row.js";
 import { boundPrivateMediaAgentLinks } from "../server/lib/private-media-agent-links.js";
@@ -1068,6 +1072,11 @@ async function submitNewContentFormAnswers(
     if (!takenKey) throw error;
     return needsChanges(questions, [takenKey]);
   }
+  await announceContentRecordsCreated(
+    [{ database, itemId: created.itemId, documentId: created.documentId }],
+    contentRecordOrigin(ctx, "form"),
+    { viewId: linked.identity.viewId, sender: sender.kind },
+  );
   const receipt = contentFormReceipt(created.inserted);
   return {
     outcome: "submitted",

@@ -4,6 +4,10 @@ import { eq } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import {
+  announceContentRecordsCreated,
+  type CreatedContentRecord,
+} from "../server/lib/content-record-events.js";
 import type { CreateInlineDatabaseResponse } from "../shared/api.js";
 import { tableCollectionSeedSchema } from "../shared/table-collection-seed.js";
 import { getContentDatabaseResponse } from "./_database-utils.js";
@@ -46,6 +50,7 @@ export default defineAction({
     const ownerBlockId = requestedOwnerBlockId ?? createInlineDatabaseBlockId();
     let databaseId: string | null = null;
     let databaseDocumentId: string | null = null;
+    let seeded: CreatedContentRecord[] = [];
     const spaceId = await resolveContentDatabaseSpace(
       { parentId: hostDocumentId },
       db,
@@ -78,8 +83,9 @@ export default defineAction({
         throw new Error("Inline database was not created.");
       }
       databaseDocumentId = updated.documentId;
-      if (table) await seedCollectionFromTable(tx, databaseId, table);
+      if (table) seeded = await seedCollectionFromTable(tx, databaseId, table);
     });
+    await announceContentRecordsCreated(seeded, "import");
 
     if (!databaseId || !databaseDocumentId) {
       throw new Error("Inline database was not created.");

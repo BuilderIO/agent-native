@@ -17,6 +17,10 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { syncAnalyticsChartCitations } from "../server/lib/analytics-chart-citations.js";
+import {
+  announceContentRecordsCreated,
+  contentRecordOrigin,
+} from "../server/lib/content-record-events.js";
 import { documentAttributionActor } from "../server/lib/document-attribution.js";
 import { firstRow } from "../server/lib/first-row.js";
 import { assertInteractiveHtmlBlocks } from "../server/lib/interactive-html-blocks.js";
@@ -1260,6 +1264,11 @@ export default defineAction({
       }
       throw error;
     }
+    await announceContentRecordsCreated(
+      [{ database, itemId: created.itemId, documentId: created.documentId }],
+      contentRecordOrigin(ctx, "form"),
+      { viewId: formView.id, sender: sender.kind },
+    );
 
     await writeAppState("refresh-signal", { ts: Date.now() });
     return submitContentDatabaseFormResponse({

@@ -11,6 +11,7 @@ import { flushOpenDocumentEditorToSql } from "../../actions/_document-flush.js";
 import { QUIET_AGENT_RUN_SCOPE_TYPES } from "../../shared/quiet-agent-runs.js";
 import { getDb, schema } from "../db/index.js";
 import { CHATGPT_DIRECTORY_PROFILE } from "../lib/chatgpt-directory-tools.js";
+import "../lib/content-record-events.js";
 import { resolveCommentAiActionSurface } from "../lib/comment-ai.js";
 import { requireCreatedPageLinks } from "../lib/created-page-links.js";
 import {

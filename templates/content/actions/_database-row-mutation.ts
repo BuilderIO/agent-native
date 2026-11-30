@@ -13,6 +13,10 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import {
+  announceContentRecordsCreated,
+  contentRecordOrigin,
+} from "../server/lib/content-record-events.js";
+import {
   documentCreationAttribution,
   documentEditAttribution,
   requireDocumentRequestActor,
@@ -1659,8 +1663,33 @@ async function updateInsideTransaction(
   };
 }
 
+async function announceCreatedRow(
+  context: MutationContext,
+  result: ContentDatabaseRowMutationResult,
+  ctx: Pick<ActionRunContext, "caller"> | undefined,
+) {
+  const { receipt } = result;
+  if (
+    receipt.outcome !== "created" ||
+    receipt.idempotency.result !== "applied"
+  ) {
+    return;
+  }
+  await announceContentRecordsCreated(
+    [
+      {
+        database: context.database,
+        itemId: receipt.row.itemId,
+        documentId: receipt.row.documentId,
+      },
+    ],
+    contentRecordOrigin(ctx, "direct"),
+  );
+}
+
 export async function createDatabaseRow(
   input: CreateDatabaseRowMutationInput,
+  ctx?: Pick<ActionRunContext, "caller">,
 ): Promise<ContentDatabaseRowMutationResult> {
   const initial = await loadContext(input.target, "editor");
   const inputDigest = databaseMutationPayloadDigest("create", input);
@@ -1735,6 +1764,7 @@ export async function createDatabaseRow(
       return built;
     });
   });
+  await announceCreatedRow(initial, result, ctx);
   return result;
 }
 
@@ -2073,6 +2103,7 @@ export async function upsertDatabaseRow(
       return built;
     });
   });
+  await announceCreatedRow(initial, result, ctx);
   return result;
 }
 

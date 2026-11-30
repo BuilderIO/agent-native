@@ -1,0 +1,127 @@
+import type { ActionRunContext } from "@agent-native/core/action";
+import { emitAsync, registerEvent } from "@agent-native/core/event-bus";
+import {
+  getIntegrationRequestContext,
+  getRequestRunContext,
+} from "@agent-native/core/server/request-context";
+import { z } from "zod";
+
+import {
+  CONTENT_FORM_SENDER_KINDS,
+  type ContentFormSenderKind,
+} from "../../shared/content-forms.js";
+
+export const CONTENT_RECORD_CREATED_EVENT = "content.record.created";
+
+export const CONTENT_RECORD_ORIGINS = [
+  "app",
+  "agent",
+  "slack",
+  "form",
+  "import",
+  "duplicate",
+  "sync",
+] as const;
+export type ContentRecordOrigin = (typeof CONTENT_RECORD_ORIGINS)[number];
+
+const contentRecordCreatedSchema = z.object({
+  databaseId: z.string(),
+  databaseDocumentId: z.string(),
+  itemId: z.string(),
+  documentId: z.string(),
+  origin: z.enum(CONTENT_RECORD_ORIGINS),
+  form: z
+    .object({
+      viewId: z.string(),
+      sender: z.enum(CONTENT_FORM_SENDER_KINDS),
+    })
+    .nullable(),
+});
+export type ContentRecordCreatedPayload = z.infer<
+  typeof contentRecordCreatedSchema
+>;
+
+registerEvent({
+  name: CONTENT_RECORD_CREATED_EVENT,
+  description:
+    'A new record was added to a Content collection, once per record, after it was saved. origin says how: "app" (a person in Content), "agent", "slack", "form" (answered through one of the collection\'s forms), "import", "duplicate" or "sync" (a connected source). form names the Form view it came through and whether its sender signed in, or is null. It never carries answers or an anonymous sender\'s identity: read the record with its databaseId and documentId.',
+  payloadSchema: contentRecordCreatedSchema,
+  example: {
+    databaseId: "collection_123",
+    databaseDocumentId: "page_456",
+    itemId: "item_789",
+    documentId: "page_012",
+    origin: "form",
+    form: { viewId: "view_345", sender: "anonymous" },
+  },
+});
+
+const AGENT_CALLERS: ReadonlySet<string> = new Set([
+  "tool",
+  "mcp",
+  "webmcp",
+  "a2a",
+]);
+
+export function contentRecordOrigin(
+  ctx: Pick<ActionRunContext, "caller"> | undefined,
+  door: "direct" | "form",
+): ContentRecordOrigin {
+  if (getIntegrationRequestContext()?.incoming.platform === "slack") {
+    return "slack";
+  }
+  if (door === "form") return "form";
+  const agent =
+    Boolean(getRequestRunContext()?.runId) ||
+    (ctx?.caller !== undefined && AGENT_CALLERS.has(ctx.caller));
+  return agent ? "agent" : "app";
+}
+
+export interface CreatedContentRecord {
+  database: {
+    id: string;
+    documentId: string;
+    ownerEmail: string;
+    systemRole: string | null;
+  };
+  itemId: string;
+  documentId: string;
+}
+
+export interface CreatedContentRecordForm {
+  viewId: string;
+  sender: ContentFormSenderKind;
+}
+
+export function contentRecordCreatedEventId(itemId: string): string {
+  return `${CONTENT_RECORD_CREATED_EVENT}:${itemId}`;
+}
+
+export async function announceContentRecordsCreated(
+  records: readonly CreatedContentRecord[],
+  origin: ContentRecordOrigin,
+  form: CreatedContentRecordForm | null = null,
+): Promise<void> {
+  for (const record of records) {
+    if (record.database.systemRole !== null) continue;
+    const payload: ContentRecordCreatedPayload = {
+      databaseId: record.database.id,
+      databaseDocumentId: record.database.documentId,
+      itemId: record.itemId,
+      documentId: record.documentId,
+      origin,
+      form,
+    };
+    try {
+      await emitAsync(CONTENT_RECORD_CREATED_EVENT, payload, {
+        owner: record.database.ownerEmail,
+        eventId: contentRecordCreatedEventId(record.itemId),
+      });
+    } catch (error) {
+      console.error(
+        `[content-record-events] ${CONTENT_RECORD_CREATED_EVENT} for record ${record.itemId} in collection ${record.database.id} was saved but not delivered to every subscriber:`,
+        error,
+      );
+    }
+  }
+}
