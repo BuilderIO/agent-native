@@ -37,8 +37,11 @@ interface RuntimeScriptNode {
 export function runtimeSrcSpansFromTree(root: unknown): SrcSpan[] {
   const spans: SrcSpan[] = [];
   const pending = [root as RuntimeScriptNode];
-  while (pending.length > 0) {
-    const element = pending.pop()!;
+  for (
+    let element = pending.pop();
+    element !== undefined;
+    element = pending.pop()
+  ) {
     if (element.tagName === "script") {
       const src = element.attrs?.find((attr) => attr.name === "src")?.value;
       const at = element.sourceCodeLocation?.attrs?.src;
