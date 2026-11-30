@@ -258,7 +258,7 @@ async function reopen() {
 }
 
 function input(id: string) {
-  return container.querySelector<HTMLInputElement>(`#form-answer-${id}`);
+  return container.querySelector<HTMLInputElement>(`[id$="form-answer-${id}"]`);
 }
 
 function type(field: HTMLInputElement | null, text: string) {
@@ -302,16 +302,15 @@ describe("a form's link page", () => {
     const bedtime = input("bedtime");
     expect(bedtime?.type).toBe("date");
     expect(bedtime?.getAttribute("aria-required")).toBe("true");
-    expect(bedtime?.getAttribute("aria-describedby")).toBe(
-      "form-answer-bedtime-help",
-    );
     expect(
-      container.querySelector("#form-answer-bedtime-help")?.textContent,
+      document.getElementById(bedtime?.getAttribute("aria-describedby") ?? "")
+        ?.textContent,
     ).toBe("Your usual time on a weeknight");
     const choices = container.querySelector('[role="radiogroup"]');
-    expect(choices?.getAttribute("aria-labelledby")).toBe(
-      "form-answer-sleep-label",
-    );
+    expect(
+      document.getElementById(choices?.getAttribute("aria-labelledby") ?? "")
+        ?.textContent,
+    ).toContain("How did you sleep last week?");
     expect(
       [...(choices?.querySelectorAll('[role="radio"]') ?? [])].length,
     ).toBe(2);
@@ -410,14 +409,14 @@ describe("a form's link page", () => {
     });
 
     expect(
-      container.querySelector("#form-answer-name-error")?.textContent,
+      container.querySelector('[id$="form-answer-name-error"]')?.textContent,
     ).toBe('"Name" is required.');
     expect(input("name")?.getAttribute("aria-invalid")).toBe("true");
     expect(input("name")?.getAttribute("aria-describedby")).toContain(
-      "form-answer-name-error",
+      `${input("name")?.id}-error`,
     );
     expect(
-      container.querySelector("#form-answer-bedtime-error")?.textContent,
+      container.querySelector('[id$="form-answer-bedtime-error"]')?.textContent,
     ).toContain("use a real ISO calendar date");
     expect(document.activeElement).toBe(input("name"));
     expect(container.querySelector('[role="alert"]')?.textContent).toContain(
