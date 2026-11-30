@@ -27,7 +27,9 @@ import {
   CAPTURE_DISARMED_BEFORE_START_ERROR,
   CAPTURE_OUTCOME_UNCONFIRMED_ERROR,
   CAPTURE_RECOVERY_GRACE_MS,
+  acknowledgeCaptureMarker,
   addCaptureMarker,
+  captureMarkerMessage,
   captureSessionMessage,
   getCaptureSession,
   listCaptureHosts,
@@ -681,7 +683,10 @@ it.each([
   ["queued", 'Poll get-capture-session until state is "recording"'],
   ["starting", 'Poll get-capture-session until state is "recording"'],
   ["beginning", 'Poll get-capture-session until state is "recording"'],
-  ["recording", "Act on the page now, then call stop-capture."],
+  [
+    "recording",
+    "marking moments with mark-capture as you go, then call stop-capture.",
+  ],
   ["stop-requested", "one stopped while recording is saved"],
   ["finalizing", 'until state is "complete" and mediaReady is true'],
 ])("tells an agent what to do next while a take is %s", (state, next) => {
@@ -901,6 +906,43 @@ it("keeps a take stopped after READY and saves it as complete", async () => {
       kind: "observed-endpoint",
     }),
   ).rejects.toThrow("this one is complete");
+});
+
+it("stores a marker's place in whole milliseconds without narrowing its bound", async () => {
+  const { host, session, auth } = await startedTake("marker-rounding");
+  await reportCaptureHost({ ...auth, state: "beginning" });
+  await insertRecording("marker-rounding-recording");
+  await reportCaptureHost({
+    ...auth,
+    state: "recording",
+    recordingId: "marker-rounding-recording",
+    startedAtMs: 100,
+    startUncertaintyMs: 1,
+  });
+  const marker = await addCaptureMarker({
+    sessionId: session.id,
+    requestId: "click",
+    label: "click the button",
+    kind: "action-intent",
+  });
+  expect(captureMarkerMessage(marker)).toContain(
+    "read its mediaTimeMs from get-capture-session's markers",
+  );
+  await acknowledgeCaptureMarker({
+    hostId: host.id,
+    secret: host.secret,
+    sessionId: session.id,
+    markerId: marker.id,
+    mediaTimeMs: 1204.3,
+    uncertaintyMs: 1062.6000000001,
+  });
+  const { markers } = await getCaptureSession(session.id);
+  expect(markers).toEqual([
+    expect.objectContaining({ mediaTimeMs: 1204, uncertaintyMs: 1063 }),
+  ]);
+  expect(markers.map((placed) => captureMarkerMessage(placed))).toEqual([
+    `Marker ${marker.id} ("click the button") is at 1204 ms, give or take 1063 ms.`,
+  ]);
 });
 
 it("shows an outcome the recorder has not delivered and clears it once delivered", async () => {

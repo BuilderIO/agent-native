@@ -28,6 +28,10 @@ export const captureMarkerSchema = z.object({
   uncertaintyMs: z.number().nullable(),
 });
 
+export const captureMarkResultSchema = captureMarkerSchema.extend({
+  message: z.string(),
+});
+
 export const captureHostSchema = z.object({
   id: z.string(),
   kind: z.string(),

@@ -428,7 +428,7 @@ export function captureSessionMessage(status: {
     case "beginning":
       return `Capture ${id} is ${state} and not recording yet. Poll get-capture-session until state is "recording" before you act on the page.`;
     case "recording":
-      return `Capture ${id} is recording. Act on the page now, then call stop-capture.`;
+      return `Capture ${id} is recording. Act on the page now, marking moments with mark-capture as you go, then call stop-capture.`;
     case "stop-requested":
       return `Stop requested for capture ${id}. Poll get-capture-session until it ends: a take stopped before it was recording is discarded, and one stopped while recording is saved.`;
     case "finalizing":
@@ -529,6 +529,17 @@ export async function stopCapture(id: string) {
     .returning({ id: sessions.id });
   if (!changed.length) await requireCaptureSession(id);
   return getCaptureSession(id);
+}
+
+export function captureMarkerMessage(marker: {
+  id: string;
+  label: string;
+  mediaTimeMs: number | null;
+  uncertaintyMs: number | null;
+}): string {
+  if (marker.mediaTimeMs === null)
+    return `Marker ${marker.id} ("${marker.label}") is saved. The recorder places it in the video shortly: read its mediaTimeMs from get-capture-session's markers before you rely on it.`;
+  return `Marker ${marker.id} ("${marker.label}") is at ${marker.mediaTimeMs} ms, give or take ${marker.uncertaintyMs ?? 0} ms.`;
 }
 
 export async function addCaptureMarker(args: {
@@ -860,9 +871,13 @@ export async function acknowledgeCaptureMarker(args: {
   const session = await requireCaptureSession(args.sessionId);
   if (session.hostId !== host.id || host.activeSessionId !== session.id)
     throw new Error("Recorder does not own marker session.");
+  const mediaTimeMs = Math.round(args.mediaTimeMs);
+  const uncertaintyMs = Math.ceil(
+    args.uncertaintyMs + Math.abs(mediaTimeMs - args.mediaTimeMs),
+  );
   const result = await getDb()
     .update(markers)
-    .set({ mediaTimeMs: args.mediaTimeMs, uncertaintyMs: args.uncertaintyMs })
+    .set({ mediaTimeMs, uncertaintyMs })
     .where(
       and(
         eq(markers.id, args.markerId),
