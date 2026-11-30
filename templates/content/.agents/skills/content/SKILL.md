@@ -195,11 +195,14 @@ only), whether it's accepting answers, and the thank-you message, and copies
 or replaces the link (`rotateLink`; the old link stops working at once).
 
 The link opens `/form/<token>`, which shows only the form's page and its
-questions to whoever the link lets in, with nothing else of the collection.
-To answer a form for your person, use `get-content-form` and
-`submit-content-form`; the link page uses the same pair. Never send someone a
-collection page or row link in place of the form's link: answering doesn't
-mean reading.
+questions to whoever the link lets in, with nothing else of the collection:
+links into Content keep their words but lose their targets, and only the
+private images on the form's own page come with links. To answer a form for
+your person, use `get-content-form` and `submit-content-form`; the link page
+uses the same pair. While the form isn't accepting answers,
+`get-content-form` returns only its title, the `form_closed` refusal and what
+your person already sent. Never send someone a collection page or row link in
+place of the form's link: answering doesn't mean reading.
 
 ### Slack Follow-ups And Corrections
 
