@@ -26648,14 +26648,14 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           quantizeToLayoutGrid(gridOriginTop + appliedDy) - gridOriginTop;
       }
       memberStates.forEach(function (state) {
-        var relativeInset =
-          state.el.style.position !== state.originalPosition ? "0px" : "";
-        state.el.style.left = lockedAxes.x
-          ? state.originalLeft || relativeInset
-          : Math.round(state.originLeft + appliedDx) + "px";
-        state.el.style.top = lockedAxes.y
-          ? state.originalTop || relativeInset
-          : Math.round(state.originTop + appliedDy) + "px";
+        state.el.style.left =
+          Math.round(
+            lockedAxes.x ? state.originLeft : state.originLeft + appliedDx,
+          ) + "px";
+        state.el.style.top =
+          Math.round(
+            lockedAxes.y ? state.originTop : state.originTop + appliedDy,
+          ) + "px";
       });
       if (!isGroupDrag && !duplicatedForDrag) {
         postLiveDragPosition(dragEl, true);
