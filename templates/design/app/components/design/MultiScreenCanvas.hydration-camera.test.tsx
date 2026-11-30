@@ -160,8 +160,8 @@ describe("MultiScreenCanvas geometry hydration camera", () => {
     const mounted = preview();
     for (const state of ["unloaded", "loading", "deferred", "ready"] as const) {
       await render(state);
-      expect(preview(), state).toBe(mounted);
-      expect(preview()?.srcdoc, state).toContain("Written screen");
+      expect(preview()).toBe(mounted);
+      expect(preview()?.srcdoc).toContain("Written screen");
     }
     await render("error");
     expect(preview()).toBeNull();
