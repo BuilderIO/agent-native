@@ -236,9 +236,9 @@ describe("the Share form panel", () => {
       (element) => !element.closest(SESSION_REPLAY_DEFAULT_BLOCK_SELECTOR),
     );
     const seen = recorded.flatMap((element) => [
-      ...element.getAttributeNames().map(
-        (attribute) => element.getAttribute(attribute) ?? "",
-      ),
+      ...element
+        .getAttributeNames()
+        .map((attribute) => element.getAttribute(attribute) ?? ""),
       ...[...element.childNodes]
         .filter((node) => node.nodeType === Node.TEXT_NODE)
         .map((node) => node.textContent ?? ""),
