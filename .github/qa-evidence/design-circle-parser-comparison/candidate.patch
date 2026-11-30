@@ -1,0 +1,21 @@
+diff --git a/templates/design/shared/code-layer.ts b/templates/design/shared/code-layer.ts
+index 5204d3d516..5567392aa9 100644
+--- a/templates/design/shared/code-layer.ts
++++ b/templates/design/shared/code-layer.ts
+@@ -1937,6 +1937,7 @@ function parseHtmlElements(html: string): ParsedElement[] {
+ 
+ function parseHtmlElementsUncached(html: string): ParsedElement[] {
+   const elements: ParsedElement[] = [];
++  let rootSiblingCount = 0;
+   const stack: number[] = [];
+   const sameTypeCounts = new Map<string, number>();
+   const tagRe =
+@@ -2024,7 +2025,7 @@ function parseHtmlElementsUncached(html: string): ParsedElement[] {
+       childIndexes: [],
+       siblingIndex:
+         parentIndex === undefined
+-          ? elements.filter((item) => item.parentIndex === undefined).length
++          ? rootSiblingCount++
+           : (elements[parentIndex]?.childIndexes.length ?? 0),
+       nthOfType,
+     };

@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+out="$RUNNER_TEMP/runtime-budget"
+mv .output "$RUNNER_TEMP/control-output"
+(cd ../.. && git apply .github/qa-evidence/design-circle-parser-comparison/candidate.patch)
+pnpm build
+mv .output "$RUNNER_TEMP/candidate-output"
+
+stop_server() {
+  kill -TERM -- "-$server_pid" 2>/dev/null || true
+  wait "$server_pid" || true
+  trap - EXIT
+}
+
+for phase in control-1 candidate-1 candidate-2 control-2; do
+  arm="${phase%-*}"
+  ln -sfn "$RUNNER_TEMP/$arm-output" .output
+  setsid pnpm start > "$RUNNER_TEMP/$phase-server.log" 2>&1 &
+  server_pid=$!
+  trap stop_server EXIT
+  for _ in $(seq 1 120); do
+    curl -sf -o /dev/null "$APP_URL/_agent-native/ping" && break
+    sleep 1
+  done
+  curl -fsS -o /dev/null "$APP_URL/_agent-native/ping"
+  DESIGN_FOOTPRINT_HEADED=1 DESIGN_FOOTPRINT_DESKTOP=1 DESIGN_FOOTPRINT_EDITOR_EXIT=1 \
+    timeout -k 20s 14m xvfb-run -a pnpm exec tsx scripts/workload-footprint.ts \
+      editable-circles "$out/$phase.ndjson"
+  stop_server
+done
