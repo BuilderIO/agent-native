@@ -324,3 +324,7 @@ On PR #10183 head `ac38cc524b`, checking the already generated runtime in a 12,0
 ## Scan tag names in the original HTML
 
 The shared markup insertion helper now starts its tag-name match at the current index. This avoids building a suffix string for every tag while scanning for the insertion point. A deterministic local check compared byte-for-byte output for 2,000 head and body insertions, including mixed-case tags, malformed markup, Unicode, comments and raw-text elements. All three existing insertion tests passed. Two isolated samples of 100 body insertions into a dense 972 KB fixture took 0.78–1.02 seconds before and 0.70–1.00 seconds after. These timings cover the insertion helper. [PR #10188](https://github.com/BuilderIO/agent-native/pull/10188)
+
+## Layer-record PR browser gate
+
+On PR #10185 head `8082db537f`, Chromium 153 completed the standard four-round runtime workload with no failed step or visible preview replacement. It passed at 576.52 MB editor heap and 613.79 MB aggregate renderer heap. The slowest frame recorded during screen visits was 2,134.1 ms. This is a single exact-head check on the short CI workload. The earlier paired eight-round results remain the evidence for a longer session. [Browser job](https://github.com/BuilderIO/agent-native/actions/runs/46412644606/job/141827364464) · [Raw gate results](https://github.com/BuilderIO/agent-native/actions/runs/46412644606/artifacts/15376435433)
