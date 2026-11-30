@@ -285,7 +285,7 @@ The same investigation found a stack overflow in the recursive runtime tree walk
 
 ## Matched memory and timing on two runners
 
-Two hosted Chromium runners each built and ran the control and shared-record candidate. The first ran the control before the candidate. The second ran them in reverse. Builds used the same 48-screen fixture, preview revision change and cache limits. All four sessions completed eight rounds and three focused revisits. Each recorded zero failed steps and visible preview replacements during the workload.
+Two hosted Chromium runners each built and ran the control and shared-record candidate. The first ran the control before the candidate. The second ran them in reverse. Builds used the same 48-screen fixture, preview revision change and cache limits. All four sessions completed eight rounds and three focused revisits. Each recorded zero failed steps and no visible preview replacements during the workload.
 
 | Measurement | Runner 1 control | Runner 1 candidate | Runner 2 control | Runner 2 candidate |
 | --- | ---: | ---: | ---: | ---: |
@@ -296,3 +296,17 @@ Two hosted Chromium runners each built and ran the control and shared-record can
 | Worst long frame during screen visits | 2,195.8 ms | 2,149.1 ms | 2,683.2 ms | 2,613.6 ms |
 
 The candidate reduced active heap by 7.73 and 11.05 MB within the matched pairs. It passed the 600 MB editor gate on one runner. The earlier separate-run result of 597.85 MB supplies a second pass in three candidate sessions. The candidate took 1.4–1.5% longer for the full workload in the two matched pairs. Focused revisits moved by −0.14 s and +0.56 s. Both builds passed the aggregate heap gate in both pairs. These are two runner pairs with one sample per build on each runner. [Workflow](https://github.com/BuilderIO/agent-native/actions/runs/46401917053) · [Control-first artifacts](https://github.com/BuilderIO/agent-native/actions/runs/46401917053/artifacts/15372477115) · [Candidate-first artifacts](https://github.com/BuilderIO/agent-native/actions/runs/46401917053/artifacts/15373197751)
+
+## Runtime script location browser comparison
+
+The source-location candidate and control ran consecutive production builds on one hosted Chromium runner. Each completed three rounds on the 48-screen board, followed by three focused revisits, with no failed steps or reported preview replacements. Eight Zoom to selection windows were CPU-profiled in each build.
+
+| Measurement | Control | Reduced source locations |
+| --- | ---: | ---: |
+| Workload elapsed | 244.87 s | 243.93 s |
+| Editor heap after three rounds | 462.00 MB | 478.88 MB |
+| Aggregate renderer heap | 497.12 MB | 515.77 MB |
+| Median of the longest frames in eight profiled shortcut windows | 772.5 ms | 787.3 ms |
+| Focused revisit elapsed | 22.95 s | 22.42 s |
+
+The local parser microbenchmark below full-editor scope did not predict an end-to-end speedup. The candidate retained 16.88 MB more editor heap in this pair and did not improve the measured shortcut metric. Both passed the three-round gates. One sample per build and fixed order limit causal claims. The source-location change stays on the QA branch. [Workflow](https://github.com/BuilderIO/agent-native/actions/runs/46406629411) · [Raw results and sampled stacks](https://github.com/BuilderIO/agent-native/actions/runs/46406629411/artifacts/15372119010)
