@@ -26,6 +26,7 @@ export interface CreateScreenFrameArgs {
   focusCreatedScreen: (screenId: string, geometry: FrameGeometry) => void;
   id: string | undefined;
   locallyPinnedHeightIdsRef: RefObject<Set<string>>;
+  pendingBlankScreenFilenamesRef: RefObject<Set<string>>;
   optimisticallyInsertCreatedFile: (args: {
     fileId: string;
     filename: string;
@@ -52,6 +53,7 @@ export function runCreateScreenFrame(
     id,
     locallyPinnedHeightIdsRef,
     optimisticallyInsertCreatedFile,
+    pendingBlankScreenFilenamesRef,
     queryClient,
     recordFileCreationHistoryEntry,
     t,
@@ -60,7 +62,9 @@ export function runCreateScreenFrame(
   geometry: { x: number; y: number; width: number; height: number },
 ) {
   if (!id || !canEditDesign) return;
-  const filename = nextBlankScreenFilename(files);
+  const pendingFilenames = pendingBlankScreenFilenamesRef.current;
+  const filename = nextBlankScreenFilename(files, pendingFilenames);
+  pendingFilenames.add(filename);
   const content = blankScreenHtml(prettyScreenName(filename));
   const nextGeometry = {
     x: Math.round(geometry.x),
@@ -126,5 +130,8 @@ export function runCreateScreenFrame(
             : t("designEditor.toasts.screenDuplicateError"),
         );
       },
-    );
+    )
+    .finally(() => {
+      pendingFilenames.delete(filename);
+    });
 }
