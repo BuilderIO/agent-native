@@ -8310,6 +8310,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     additive: boolean;
     deep: boolean;
     scope?: Element | null;
+    selectedBefore: Element | null;
+    passiveBefore: Element[];
     moved: boolean;
     pointerId?: number;
     candidates?: Element[];
@@ -8323,6 +8325,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     up: string;
     onMove: (ev: MouseEvent) => void;
     onUp: (ev: MouseEvent) => void;
+    onCancel: () => boolean;
   } | null = null;
   var activeTextEditEl: HTMLElement | null = null;
   var activeTextEditRange: Range | null = null;
@@ -14994,6 +14997,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
 
   function clearActiveMarqueeSelection(): void {
     if (!activeMarqueeSelection) return;
+    clearActiveDragCancel(activeMarqueeSelection.onCancel);
+    marqueeSelectionOverlay.style.display = "none";
     if (activeMarqueeSelection.moveFrame != null) {
       window.cancelAnimationFrame(activeMarqueeSelection.moveFrame);
       activeMarqueeSelection.moveFrame = null;
@@ -15017,6 +15022,16 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       } catch (_err) {}
     }
     activeMarqueeSelection = null;
+  }
+
+  function paintMarqueeSelection(primary: Element | null, passive: Element[]) {
+    selectedEl = primary?.isConnected ? primary : null;
+    if (selectedEl) {
+      positionOverlay(selectionOverlay, selectedEl);
+    } else {
+      hideSelectionOverlay();
+    }
+    setPassiveSelectionElements(passive);
   }
 
   function marqueeRectFromPoints(
@@ -15143,15 +15158,16 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         hitElements.push(candidates[index]!);
       }
     }
-    var primary = hitElements[hitElements.length - 1] || null;
-    if (primary) {
-      selectedEl = primary;
-      positionOverlay(selectionOverlay, primary);
-    } else if (!activeMarqueeSelection.additive) {
-      selectedEl = null;
-      hideSelectionOverlay();
-    }
-    setPassiveSelectionElements(hitElements);
+    var { additive, selectedBefore, passiveBefore } = activeMarqueeSelection;
+    paintMarqueeSelection(
+      hitElements[hitElements.length - 1] || (additive ? selectedBefore : null),
+      additive
+        ? (selectedBefore ? [selectedBefore] : []).concat(
+            passiveBefore,
+            hitElements,
+          )
+        : hitElements,
+    );
     var lastReported = activeMarqueeSelection.lastReportedElements;
     var sameHitSet =
       !!lastReported &&
@@ -15177,6 +15193,27 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     clearActiveMarqueeSelection();
     var events = dragEventNames(e);
     var additive = Boolean(e && e.shiftKey);
+    var selectedBefore = selectedEl;
+    var passiveBefore = passiveSelectionEls;
+    function onCancel() {
+      suppressNextShieldClickBriefly();
+      clearActiveMarqueeSelection();
+      paintMarqueeSelection(selectedBefore, passiveBefore);
+      (window.parent as Window).postMessage(
+        {
+          type: "agent-native:layer-marquee-selection",
+          phase: "change",
+          payload: [],
+          intent: {
+            source: "marquee",
+            cancelled: true,
+            restoreHostSelection: true,
+          },
+        },
+        "*",
+      );
+      return true;
+    }
     function flushMarqueeMove() {
       var session = activeMarqueeSelection;
       if (!session) return;
@@ -15202,6 +15239,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       }
       if (!activeMarqueeSelection.moved) {
         activeMarqueeSelection.moved = true;
+        setActiveDragCancel(onCancel, eventEpochMilliseconds(e));
         suppressNextShieldClickBriefly();
       }
       stopNativeInteraction(ev);
@@ -15231,7 +15269,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         updateMarqueeSelection(ev, true);
         suppressNextShieldClickBriefly();
       }
-      marqueeSelectionOverlay.style.display = "none";
       clearActiveMarqueeSelection();
     }
     activeMarqueeSelection = {
@@ -15240,6 +15277,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       additive: additive,
       deep: Boolean(e && (e.metaKey || e.ctrlKey)),
       scope: scope || null,
+      selectedBefore,
+      passiveBefore,
       moved: false,
       infoCache: new Map<Element, unknown>(),
       lightInfoCache: new Map<Element, unknown>(),
@@ -15250,6 +15289,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       up: events.up,
       onMove: onMove,
       onUp: onUp,
+      onCancel: onCancel,
     };
     if (e.pointerId !== undefined && shieldOverlay.setPointerCapture) {
       try {
@@ -17589,7 +17629,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     );
   }
 
-  function mergeAbsoluteRotation(transform, degrees) {
+  function mergeAbsoluteRotation(transform, degrees, computedTransform) {
     var rotatePattern = /rotate(?:Z)?\((-?\d+(?:\.\d+)?)deg\)/i;
     if (rotatePattern.test(transform)) {
       return transform
@@ -17597,7 +17637,17 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         .trim();
     }
     if (/^matrix(?:3d)?\(/i.test(transform.trim())) {
-      return "rotate(" + degrees + "deg)";
+      var sourceMatrix = new DOMMatrixReadOnly(
+        computedTransform === "none" ? undefined : computedTransform,
+      );
+      var currentDegrees =
+        (Math.atan2(sourceMatrix.b, sourceMatrix.a) * 180) / Math.PI;
+      var rotatedMatrix = new DOMMatrix()
+        .rotate(degrees - currentDegrees)
+        .multiply(sourceMatrix);
+      rotatedMatrix.m41 = sourceMatrix.m41;
+      rotatedMatrix.m42 = sourceMatrix.m42;
+      return rotatedMatrix.toString();
     }
     return (
       (transform && transform !== "none" ? transform + " " : "") +
@@ -27543,12 +27593,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       width = Math.max(1, Math.abs(movingLeft - anchorLeft));
       top = Math.min(anchorTop, movingTop);
       height = Math.max(1, Math.abs(movingTop - anchorTop));
-      if (ev.altKey) {
-        if (handle.indexOf("w") !== -1 || handle.indexOf("e") !== -1)
-          left = origin.left - (width - origin.width) / 2;
-        if (handle.indexOf("n") !== -1 || handle.indexOf("s") !== -1)
-          top = origin.top - (height - origin.height) / 2;
-      }
       var handlesWidth =
         handle.indexOf("w") !== -1 || handle.indexOf("e") !== -1;
       var handlesHeight =
@@ -27556,6 +27600,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       var aspectLocked = !!(ev.shiftKey || scaleToolEnabled);
       var touchesWidth = handlesWidth || (aspectLocked && handlesHeight);
       var touchesHeight = handlesHeight || (aspectLocked && handlesWidth);
+      if (touchesWidth && (ev.altKey || !handlesWidth))
+        left = origin.left - (width - origin.width) / 2;
+      if (touchesHeight && (ev.altKey || !handlesHeight))
+        top = origin.top - (height - origin.height) / 2;
       return {
         left: left,
         top: top,
@@ -28131,10 +28179,15 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     };
     var originAngle =
       (Math.atan2(e.clientY - center.y, e.clientX - center.x) * 180) / Math.PI;
-    var originRotation = currentRotation(selectedEl);
     var rotateEl = selectedEl;
     var originalInlineTransform = rotateEl.style.transform;
-    var originalComputedTransform = window.getComputedStyle(rotateEl).transform;
+    var originalComputedStyle = window.getComputedStyle(rotateEl);
+    var originalComputedTransform = originalComputedStyle.transform;
+    var independentAngle = independentRotation(
+      originalComputedStyle.rotate || "",
+    );
+    var originRotation =
+      rotationFromTransform(originalComputedTransform) + independentAngle;
     var baseTransform =
       originalInlineTransform && originalInlineTransform !== "none"
         ? originalInlineTransform
@@ -28147,7 +28200,11 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       var next = originRotation + pointerAngle - originAngle;
       if (ev.shiftKey) next = Math.round(next / 15) * 15;
       next = Math.round(next);
-      rotateEl.style.transform = mergeAbsoluteRotation(baseTransform, next);
+      rotateEl.style.transform = mergeAbsoluteRotation(
+        baseTransform,
+        next - independentAngle,
+        originalComputedTransform,
+      );
       showTransformBadge(next + "deg", ev.clientX, ev.clientY);
       refreshOverlays();
     }
