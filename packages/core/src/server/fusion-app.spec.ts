@@ -15,6 +15,10 @@ vi.mock("./builder-browser.js", () => ({
 }));
 
 import {
+  archiveFusionBranch,
+  createFusionBranch,
+  createFusionProject,
+  deleteFusionProject,
   getBuilderReferralInfo,
   getBuilderCreditUsage,
   getFusionDeploys,
@@ -492,5 +496,118 @@ describe("mergeFusionBranch", () => {
     await expect(
       mergeFusionBranch({ projectId: "p", branchName: "dev", title: "t" }),
     ).rejects.toThrow("Conflicts");
+  });
+});
+
+describe("Fusion project and draft lifecycle", () => {
+  const json = (body: unknown) =>
+    new Response(JSON.stringify(body), { status: 200 });
+  const ndjson = (...chunks: unknown[]) =>
+    new Response(chunks.map((c) => JSON.stringify(c)).join("\n") + "\n", {
+      status: 200,
+    });
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    resolveBuilderRequestAuthorizationMock.mockResolvedValue({
+      token: "<OAUTH_TOKEN_EXAMPLE>",
+      authorization: "Bearer <OAUTH_TOKEN_EXAMPLE>",
+      source: "oauth",
+      oauthScope: "user",
+    });
+    vi.stubGlobal("fetch", vi.fn());
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("creates a project from the starter without a first message and returns its first draft", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(
+      json({
+        project: { id: "p1" },
+        branch: { id: "b1", name: "development" },
+      }),
+    );
+
+    await expect(createFusionProject({ name: "App" })).resolves.toEqual({
+      projectId: "p1",
+      branchName: "development",
+      branchId: "b1",
+    });
+
+    const [input, init] = vi.mocked(fetch).mock.calls[0]!;
+    expect(new URL(String(input)).pathname).toBe("/projects/create");
+    expect(JSON.parse(String(init?.body))).toEqual({
+      source: { kind: "template", templateId: "agent-native-starter" },
+      name: "App",
+    });
+  });
+
+  it("rejects a create answer that has no first draft", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(json({ project: { id: "p1" } }));
+
+    await expect(createFusionProject({ name: "App" })).rejects.toThrow(
+      "first draft branch",
+    );
+  });
+
+  it("creates a draft from main and resolves its id by name", async () => {
+    vi.mocked(fetch)
+      .mockResolvedValueOnce(
+        ndjson(
+          { type: "creating-branch", branchName: "x" },
+          { type: "branch-created", branchName: "draft-2" },
+        ),
+      )
+      .mockResolvedValueOnce(json({ branch: { id: "b2" } }));
+
+    await expect(createFusionBranch({ projectId: "p1" })).resolves.toEqual({
+      projectId: "p1",
+      branchName: "draft-2",
+      branchId: "b2",
+    });
+
+    const [, init] = vi.mocked(fetch).mock.calls[0]!;
+    expect(JSON.parse(String(init?.body))).toMatchObject({
+      projectId: "p1",
+      checkoutBranch: "main",
+    });
+    expect(new URL(String(vi.mocked(fetch).mock.calls[1]![0])).pathname).toBe(
+      "/projects/p1/branches/draft-2",
+    );
+  });
+
+  it("fails a draft create that streams an error or never confirms the branch", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(
+      ndjson({ type: "error", error: "no capacity" }),
+    );
+    await expect(createFusionBranch({ projectId: "p1" })).rejects.toThrow(
+      "no capacity",
+    );
+
+    vi.mocked(fetch).mockResolvedValueOnce(
+      ndjson({ type: "creating-branch", branchName: "x" }),
+    );
+    await expect(createFusionBranch({ projectId: "p1" })).rejects.toThrow(
+      "draft branch name",
+    );
+  });
+
+  it("archives a branch by id and deletes a project by id", async () => {
+    vi.mocked(fetch).mockImplementation(async () => json({}));
+
+    await archiveFusionBranch("b1");
+    await deleteFusionProject("p1");
+
+    const [archiveUrl, archiveInit] = vi.mocked(fetch).mock.calls[0]!;
+    expect(new URL(String(archiveUrl)).pathname).toBe(
+      "/projects/branches/b1/archive",
+    );
+    expect(archiveInit?.method).toBe("PUT");
+    const [deleteUrl, deleteInit] = vi.mocked(fetch).mock.calls[1]!;
+    expect(new URL(String(deleteUrl)).pathname).toBe("/projects");
+    expect(deleteInit?.method).toBe("DELETE");
+    expect(JSON.parse(String(deleteInit?.body))).toEqual({ projectId: "p1" });
   });
 });

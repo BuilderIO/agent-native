@@ -11,6 +11,7 @@ import { failureMessage } from "../server/lib/fusion-errors.js";
 import { readFusionApp, writeFusionApp } from "../shared/full-app.js";
 
 export default defineAction({
+  mcpTool: false, // acts on the draft open in Design's in-app chat
   mcpAnnotations: {
     readOnlyHint: false,
     destructiveHint: false,
