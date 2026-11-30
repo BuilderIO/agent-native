@@ -279,6 +279,7 @@ await page.addInitScript(() => {
         frame.hasAttribute("data-budget-loaded"),
       );
       const state = {
+        sourceId: id,
         at: performance.now(),
         filename: content!.getAttribute("data-qa-preview-filename"),
         sourceState: content!.getAttribute("data-qa-source-state"),
@@ -1252,6 +1253,27 @@ const refreshes = (
         (window) => refresh.at >= window.start && refresh.at <= window.end,
       )?.name ?? "between steps",
   }));
+const sourceCacheTransitions = await page.evaluate(
+  (targets) =>
+    performance
+      .getEntriesByName("qa-source-cache-transition")
+      .flatMap((mark) => {
+        const { detail } = mark as PerformanceMark;
+        if (!detail || !targets.includes(detail.id)) return [];
+        return [{ at: mark.startTime, ...detail }];
+      }),
+  refreshes.flatMap(({ next }) =>
+    "sourceId" in next && typeof next.sourceId === "string"
+      ? [next.sourceId]
+      : [],
+  ),
+);
+if (values.out) {
+  writeFileSync(
+    values.out + ".source-transitions.json",
+    JSON.stringify(sourceCacheTransitions),
+  );
+}
 metrics.visibleRefreshes = refreshes.length;
 metrics.editorBootsPerZoomCycle = zoomCycleBoots / completedRounds;
 metrics.previewRemountsPerZoomCycle = zoomCycleRemounts / completedRounds;

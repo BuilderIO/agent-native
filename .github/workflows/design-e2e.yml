@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   e2e:
-    name: Design preview continuity during zoom
+    name: Design visible preview source cache tracing
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -23,7 +23,7 @@ jobs:
       fail-fast: false
       matrix:
         shard: [runtime-budget]
-        profile: [control, candidate]
+        profile: [candidate]
     services:
       postgres:
         image: ghcr.io/builderio/agent-native-ci-postgres-fallback:17-alpine

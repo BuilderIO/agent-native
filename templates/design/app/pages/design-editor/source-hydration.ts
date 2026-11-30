@@ -136,6 +136,7 @@ export class SourceHydration {
   // unmounts the screen's preview and blanks the frame.
   private invalidate(id: string): boolean {
     const state = this.states.get(id);
+    this.recordQaSourceTransition(id, "metadata-invalidate");
     if (state?.status === "ready" && this.isHeld(id)) {
       this.needsRefresh.add(id);
       if (!state.refreshing)
@@ -283,7 +284,24 @@ export class SourceHydration {
     this.lru.delete(id);
   }
 
+  private recordQaSourceTransition(id: string, reason: string): void {
+    performance.mark("qa-source-cache-transition", {
+      detail: {
+        id,
+        reason,
+        status: this.states.get(id)?.status ?? "unloaded",
+        pinned: this.pinned.has(id),
+        held: this.isHeld(id),
+        rank: this.wantedRank.get(id) ?? null,
+        residentBytes: this.readyBytes,
+        limitBytes: this.maxBytes,
+        sourceBytes: this.lru.get(id) ?? null,
+      },
+    });
+  }
+
   private drop(id: string): void {
+    this.recordQaSourceTransition(id, "budget-eviction");
     this.needsRefresh.delete(id);
     this.removeReady(id);
     this.states.delete(id);
@@ -340,6 +358,10 @@ export class SourceHydration {
     if (previous.status === "ready" && !this.needsRefresh.has(id))
       return Promise.resolve();
     const version = this.versions.get(id);
+    this.recordQaSourceTransition(
+      id,
+      priority === "high" ? "required-read" : "preview-read",
+    );
     this.states.set(
       id,
       previous.status === "ready"
