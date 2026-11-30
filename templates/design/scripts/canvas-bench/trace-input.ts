@@ -80,7 +80,9 @@ export async function readTraceInput(
   inputs.sort((a, b) => a.ts - b.ts);
   hits.sort((a, b) => a.ts - b.ts);
   if (!inputs.length) {
-    throw new Error(`${path} has no InputLatency events; record with input`);
+    throw new Error(
+      `${path} has no InputLatency events; record with input, and export from DevTools (one event per line)`,
+    );
   }
   if (!hits.length) {
     throw new Error(
@@ -107,27 +109,29 @@ export async function readTraceInput(
   let first: ReplayStep | undefined;
   let last: ReplayStep | undefined;
   for (const input of inputs) {
-    while (!nextHit.done && nextHit.value.ts - HIT_LAG_US <= input.ts) {
+    while (!nextHit.done && nextHit.value.ts < input.ts) {
       position = nextHit.value;
       nextHit = upcomingHits.next();
     }
+    const located =
+      !nextHit.done && nextHit.value.ts - input.ts <= HIT_LAG_US
+        ? nextHit.value
+        : position;
     if (input.name === "GesturePinchBegin") pinchSign = -pinchSign as 1 | -1;
     if (input.name === "MouseWheel" && input.ts - lastWheelTs > BURST_GAP_US) {
       burstSign = -burstSign as 1 | -1;
     }
     if (input.name === "MouseWheel") lastWheelTs = input.ts;
-    if (input.ts < fromUs || input.ts > toUs || !position) continue;
+    if (input.ts < fromUs || input.ts > toUs || !located) continue;
     firstTs ??= input.ts;
     const base = {
       tMs: (input.ts - firstTs) / 1000,
-      x: position.x,
-      y: position.y,
+      x: located.x,
+      y: located.y,
     };
     let step: ReplayStep | null = null;
     if (input.name === "MouseMove") {
-      if (position.x === lastX && position.y === lastY) continue;
-      lastX = position.x;
-      lastY = position.y;
+      if (located.x === lastX && located.y === lastY) continue;
       step = { ...base, kind: "move" };
     } else if (input.name === "MouseDown") step = { ...base, kind: "down" };
     else if (input.name === "MouseUp") step = { ...base, kind: "up" };
@@ -138,6 +142,8 @@ export async function readTraceInput(
     }
     if (step) {
       steps.push(step);
+      lastX = located.x;
+      lastY = located.y;
       first ??= step;
       last = step;
     }

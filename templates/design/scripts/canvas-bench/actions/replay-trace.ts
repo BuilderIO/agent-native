@@ -20,6 +20,7 @@ const traceCache = new Map<string, Promise<TraceInput>>();
 const action: CanvasBenchAction = {
   name: "replay-trace",
   mutatesDesign: true,
+  leavesDesignDirty: true,
   async run(ctx: ActionContext) {
     const { page, run } = ctx;
     const { trace, traceWindow, traceWheelDelta } = ctx.options;
@@ -42,7 +43,13 @@ const action: CanvasBenchAction = {
     if (!start.visible) ctx.fail(`run ${run}: start shows no screens`);
     const cameraBefore = await readCamera(page);
     const first = clamp(input.first.x, input.first.y);
-    await page.mouse.move(first.x, first.y);
+    let at: { x: number; y: number } | null = null;
+    const moveTo = async (x: number, y: number) => {
+      if (at?.x === x && at.y === y) return;
+      await page.mouse.move(x, y);
+      at = { x, y };
+    };
+    await moveTo(first.x, first.y);
     await page.evaluate(() => {
       const seen = { wheel: 0, pointerdown: 0, pointermove: 0 };
       window.__replayInput = seen;
@@ -77,15 +84,15 @@ const action: CanvasBenchAction = {
         else maxBehindMs = Math.max(maxBehindMs, -wait);
         const { x, y } = clamp(step.x, step.y);
         await setCtrl(step.kind === "pinch");
-        if (step.kind === "move") await page.mouse.move(x, y);
+        if (step.kind === "move") await moveTo(x, y);
         else if (step.kind === "down") {
-          await page.mouse.move(x, y);
+          await moveTo(x, y);
           await page.mouse.down();
         } else if (step.kind === "up") {
-          await page.mouse.move(x, y);
+          await moveTo(x, y);
           await page.mouse.up();
         } else if ("sign" in step) {
-          await page.mouse.move(x, y);
+          await moveTo(x, y);
           await page.mouse.wheel(
             0,
             step.sign * (step.kind === "pinch" ? PINCH_DELTA : traceWheelDelta),
@@ -125,6 +132,7 @@ const action: CanvasBenchAction = {
         maxBehindScheduleMs: round(maxBehindMs),
         cameraBefore,
         cameraAfter,
+        visibleScreenCount: start.visible,
         endVisibleScreens: end.visible,
         approximations: [
           "wheel and pinch direction alternates per burst; the trace does not record it, so the camera can end away from where it started",

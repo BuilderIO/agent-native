@@ -893,6 +893,20 @@ async function ensureDesignIntact() {
   designCheckMs += Date.now() - checkStartedAt;
 }
 
+async function reseedAfterDirtyDesign(actionName: string) {
+  const dirtyId = designId;
+  try {
+    designId = await seedAndMaybeKeep();
+    screenCount = await readScreenCount(designId);
+    designReused = false;
+    designReseeds.push(`${dirtyId} left edited by ${actionName}`);
+    await postAction("delete-design", { id: dirtyId });
+  } catch (error) {
+    throw new DesignUnavailable(
+      `${actionName} edited the design and reseeding failed, so no clean design is left to measure: ${error instanceof Error ? error.message : String(error)}`,
+    );
+  }
+}
 const failureScreenshots = new Map<string, string>();
 
 async function measureAction(
@@ -1206,6 +1220,11 @@ try {
           message,
           screenshot: failureScreenshots.get(`${run}:${action.name}`) ?? null,
         });
+      }
+      const measuredLast =
+        run === runs && action === actions[actions.length - 1];
+      if (action.leavesDesignDirty && !measuredLast) {
+        await reseedAfterDirtyDesign(action.name);
       }
     }
     results.push(result);

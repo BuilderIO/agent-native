@@ -152,6 +152,7 @@ export type CanvasBenchAction = {
   name: string;
   ownsNavigation?: boolean;
   mutatesDesign?: boolean;
+  leavesDesignDirty?: boolean;
   run(ctx: ActionContext): Promise<ActionResult>;
 };
 
