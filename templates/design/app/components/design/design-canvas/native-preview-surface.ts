@@ -1,5 +1,5 @@
 import { injectDocumentMarkup } from "@agent-native/core/shared";
-import { sourceContentHash } from "@shared/source-workspace";
+import { uncachedSourceContentHash } from "@shared/source-workspace";
 
 import { attachNativePreviewViewportPublisher } from "../bridge/native-preview-viewport-transport";
 import { installNativeWorkerBroker } from "../bridge/native-worker-broker";
@@ -53,12 +53,21 @@ export function prepareNativePreviewSurface({
   initialPixelRatio?: number;
   animationEpochMs?: number;
 }): NativePreviewSurfaceDocument {
-  const revision = sourceContentHash(html);
-  let runtimeHtml = injectDocumentMarkup(
-    withNativeShaderRuntime(html, alwaysRuntime),
-    `<meta data-agent-native-preview-revision="${revision}">`,
-    { target: "head" },
-  );
+  const revision = uncachedSourceContentHash(html);
+  const marker = `<meta data-agent-native-preview-revision="${revision}">`;
+  const markedHead = injectDocumentMarkup(html, marker, {
+    target: "head",
+    onlyIfTargetExists: true,
+  });
+  // Fragments place the revision after the generated runtime at the fallback insertion point.
+  let runtimeHtml =
+    markedHead !== html
+      ? withNativeShaderRuntime(markedHead, alwaysRuntime)
+      : injectDocumentMarkup(
+          withNativeShaderRuntime(html, alwaysRuntime),
+          marker,
+          { target: "head" },
+        );
   const runtimeAttributes: string[] = [];
   if (initialPixelRatio !== undefined) {
     if (!Number.isFinite(initialPixelRatio) || initialPixelRatio <= 0)

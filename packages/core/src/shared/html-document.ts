@@ -85,7 +85,7 @@ function closingTagIndex(
 export function injectDocumentMarkup(
   html: string,
   markup: string,
-  options: { target?: HtmlInjectionTarget } = {},
+  options: { target?: HtmlInjectionTarget; onlyIfTargetExists?: boolean } = {},
 ): string {
   if (!markup) return html;
 
@@ -94,6 +94,8 @@ export function injectDocumentMarkup(
   if (targetIndex !== -1) {
     return html.slice(0, targetIndex) + markup + html.slice(targetIndex);
   }
+
+  if (options.onlyIfTargetExists) return html;
 
   const bodyIndex = closingTagIndex(html, "body", true);
   if (bodyIndex !== -1) {
