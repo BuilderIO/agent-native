@@ -12344,6 +12344,8 @@ export const editorChromeBridgeScript: string = `"use strict";
     }
     function clearActiveMarqueeSelection() {
       if (!activeMarqueeSelection) return;
+      clearActiveDragCancel(activeMarqueeSelection.onCancel);
+      marqueeSelectionOverlay.style.display = "none";
       if (activeMarqueeSelection.moveFrame != null) {
         window.cancelAnimationFrame(activeMarqueeSelection.moveFrame);
         activeMarqueeSelection.moveFrame = null;
@@ -12365,6 +12367,15 @@ export const editorChromeBridgeScript: string = `"use strict";
         }
       }
       activeMarqueeSelection = null;
+    }
+    function paintMarqueeSelection(primary, passive) {
+      selectedEl = primary?.isConnected ? primary : null;
+      if (selectedEl) {
+        positionOverlay(selectionOverlay, selectedEl);
+      } else {
+        hideSelectionOverlay();
+      }
+      setPassiveSelectionElements(passive);
     }
     function marqueeRectFromPoints(startX, startY, endX, endY) {
       var left = Math.min(startX, endX);
@@ -12454,15 +12465,14 @@ export const editorChromeBridgeScript: string = `"use strict";
           hitElements.push(candidates[index]);
         }
       }
-      var primary = hitElements[hitElements.length - 1] || null;
-      if (primary) {
-        selectedEl = primary;
-        positionOverlay(selectionOverlay, primary);
-      } else if (!activeMarqueeSelection.additive) {
-        selectedEl = null;
-        hideSelectionOverlay();
-      }
-      setPassiveSelectionElements(hitElements);
+      var { additive, selectedBefore, passiveBefore } = activeMarqueeSelection;
+      paintMarqueeSelection(
+        hitElements[hitElements.length - 1] || (additive ? selectedBefore : null),
+        additive ? (selectedBefore ? [selectedBefore] : []).concat(
+          passiveBefore,
+          hitElements
+        ) : hitElements
+      );
       var lastReported = activeMarqueeSelection.lastReportedElements;
       var sameHitSet = !!lastReported && lastReported.length === hitElements.length && hitElements.every(function(el, index2) {
         return lastReported[index2] === el;
@@ -12484,6 +12494,27 @@ export const editorChromeBridgeScript: string = `"use strict";
       clearActiveMarqueeSelection();
       var events = dragEventNames(e);
       var additive = Boolean(e && e.shiftKey);
+      var selectedBefore = selectedEl;
+      var passiveBefore = passiveSelectionEls;
+      function onCancel() {
+        suppressNextShieldClickBriefly();
+        clearActiveMarqueeSelection();
+        paintMarqueeSelection(selectedBefore, passiveBefore);
+        window.parent.postMessage(
+          {
+            type: "agent-native:layer-marquee-selection",
+            phase: "change",
+            payload: [],
+            intent: {
+              source: "marquee",
+              cancelled: true,
+              restoreHostSelection: true
+            }
+          },
+          "*"
+        );
+        return true;
+      }
       function flushMarqueeMove() {
         var session = activeMarqueeSelection;
         if (!session) return;
@@ -12506,6 +12537,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         }
         if (!activeMarqueeSelection.moved) {
           activeMarqueeSelection.moved = true;
+          setActiveDragCancel(onCancel, eventEpochMilliseconds(e));
           suppressNextShieldClickBriefly();
         }
         stopNativeInteraction(ev);
@@ -12532,7 +12564,6 @@ export const editorChromeBridgeScript: string = `"use strict";
           updateMarqueeSelection(ev, true);
           suppressNextShieldClickBriefly();
         }
-        marqueeSelectionOverlay.style.display = "none";
         clearActiveMarqueeSelection();
       }
       activeMarqueeSelection = {
@@ -12541,6 +12572,8 @@ export const editorChromeBridgeScript: string = `"use strict";
         additive,
         deep: Boolean(e && (e.metaKey || e.ctrlKey)),
         scope: scope || null,
+        selectedBefore,
+        passiveBefore,
         moved: false,
         infoCache: /* @__PURE__ */ new Map(),
         lightInfoCache: /* @__PURE__ */ new Map(),
@@ -12550,7 +12583,8 @@ export const editorChromeBridgeScript: string = `"use strict";
         move: events.move,
         up: events.up,
         onMove,
-        onUp
+        onUp,
+        onCancel
       };
       if (e.pointerId !== void 0 && shieldOverlay.setPointerCapture) {
         try {
@@ -14380,13 +14414,20 @@ export const editorChromeBridgeScript: string = `"use strict";
       var computed = window.getComputedStyle(el);
       return rotationFromTransform(computed.transform || "") + independentRotation(computed.rotate || "");
     }
-    function mergeAbsoluteRotation(transform, degrees) {
+    function mergeAbsoluteRotation(transform, degrees, computedTransform) {
       var rotatePattern = /rotate(?:Z)?\\((-?\\d+(?:\\.\\d+)?)deg\\)/i;
       if (rotatePattern.test(transform)) {
         return transform.replace(rotatePattern, "rotate(" + degrees + "deg)").trim();
       }
       if (/^matrix(?:3d)?\\(/i.test(transform.trim())) {
-        return "rotate(" + degrees + "deg)";
+        var sourceMatrix = new DOMMatrixReadOnly(
+          computedTransform === "none" ? void 0 : computedTransform
+        );
+        var currentDegrees = Math.atan2(sourceMatrix.b, sourceMatrix.a) * 180 / Math.PI;
+        var rotatedMatrix = new DOMMatrix().rotate(degrees - currentDegrees).multiply(sourceMatrix);
+        rotatedMatrix.m41 = sourceMatrix.m41;
+        rotatedMatrix.m42 = sourceMatrix.m42;
+        return rotatedMatrix.toString();
       }
       return ((transform && transform !== "none" ? transform + " " : "") + "rotate(" + degrees + "deg)").trim();
     }
@@ -21687,17 +21728,15 @@ export const editorChromeBridgeScript: string = `"use strict";
         width = Math.max(1, Math.abs(movingLeft - anchorLeft));
         top = Math.min(anchorTop, movingTop);
         height = Math.max(1, Math.abs(movingTop - anchorTop));
-        if (ev.altKey) {
-          if (handle.indexOf("w") !== -1 || handle.indexOf("e") !== -1)
-            left = origin.left - (width - origin.width) / 2;
-          if (handle.indexOf("n") !== -1 || handle.indexOf("s") !== -1)
-            top = origin.top - (height - origin.height) / 2;
-        }
         var handlesWidth = handle.indexOf("w") !== -1 || handle.indexOf("e") !== -1;
         var handlesHeight = handle.indexOf("n") !== -1 || handle.indexOf("s") !== -1;
         var aspectLocked = !!(ev.shiftKey || scaleToolEnabled);
         var touchesWidth = handlesWidth || aspectLocked && handlesHeight;
         var touchesHeight = handlesHeight || aspectLocked && handlesWidth;
+        if (touchesWidth && (ev.altKey || !handlesWidth))
+          left = origin.left - (width - origin.width) / 2;
+        if (touchesHeight && (ev.altKey || !handlesHeight))
+          top = origin.top - (height - origin.height) / 2;
         return {
           left,
           top,
@@ -22223,10 +22262,14 @@ export const editorChromeBridgeScript: string = `"use strict";
         y: rect.top + rect.height / 2
       };
       var originAngle = Math.atan2(e.clientY - center.y, e.clientX - center.x) * 180 / Math.PI;
-      var originRotation = currentRotation(selectedEl);
       var rotateEl = selectedEl;
       var originalInlineTransform = rotateEl.style.transform;
-      var originalComputedTransform = window.getComputedStyle(rotateEl).transform;
+      var originalComputedStyle = window.getComputedStyle(rotateEl);
+      var originalComputedTransform = originalComputedStyle.transform;
+      var independentAngle = independentRotation(
+        originalComputedStyle.rotate || ""
+      );
+      var originRotation = rotationFromTransform(originalComputedTransform) + independentAngle;
       var baseTransform = originalInlineTransform && originalInlineTransform !== "none" ? originalInlineTransform : originalComputedTransform;
       function onMove(ev) {
         if (!rotateEl) return;
@@ -22234,7 +22277,11 @@ export const editorChromeBridgeScript: string = `"use strict";
         var next = originRotation + pointerAngle - originAngle;
         if (ev.shiftKey) next = Math.round(next / 15) * 15;
         next = Math.round(next);
-        rotateEl.style.transform = mergeAbsoluteRotation(baseTransform, next);
+        rotateEl.style.transform = mergeAbsoluteRotation(
+          baseTransform,
+          next - independentAngle,
+          originalComputedTransform
+        );
         showTransformBadge(next + "deg", ev.clientX, ev.clientY);
         refreshOverlays();
       }
