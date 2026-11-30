@@ -1,5 +1,7 @@
 import { agentNativePath } from "../api-path.js";
 
+const HEADLESS_FAILED_CODE = "headless_failed";
+
 export type BuilderSignupAssignment =
   | {
       status: "assigned";
@@ -7,6 +9,7 @@ export type BuilderSignupAssignment =
       variant: "control" | "automatic";
       policy: string;
       experimentId?: string;
+      termsHidden?: boolean;
     }
   | { status: "disabled" }
   | { status: "unavailable" };
@@ -54,6 +57,7 @@ export async function getBuilderSignupAssignment(): Promise<BuilderSignupAssignm
       ...(typeof result.experimentId === "string"
         ? { experimentId: result.experimentId }
         : {}),
+      ...(result.termsHidden === true ? { termsHidden: true } : {}),
       variant: result.variant,
     };
   throw new Error("Invalid Builder signup assignment");
@@ -83,6 +87,7 @@ function activationEligibility(
   if (
     result.status === "pending" ||
     result.status === "eligible" ||
+    (result.status === "fallback" && result.code === HEADLESS_FAILED_CODE) ||
     (result.status === "disabled" && result.code === "activation_in_progress")
   )
     return "eligible";
@@ -113,6 +118,8 @@ export async function activateBuilderSignupAssignment(): Promise<
   const signal = AbortSignal.timeout(30000);
   while (Date.now() < deadline) {
     const result = await request({ operation: "activate" }, signal);
+    if (result.status === "fallback" && result.code === HEADLESS_FAILED_CODE)
+      throw new Error("Builder headless activation failed");
     if (
       result.status === "connected" ||
       result.status === "fallback" ||

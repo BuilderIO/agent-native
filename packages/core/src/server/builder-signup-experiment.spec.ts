@@ -1437,6 +1437,33 @@ describe("pre-signup Builder experiment", () => {
     ).toMatchObject({ status: "fallback", code: "provision_failed" });
   });
 
+  it("lets a failed headless attempt start again only after the cooldown", async () => {
+    session = signedSession();
+    activate.mockResolvedValueOnce({ ok: false, code: "headless_failed" });
+    const cookie = encodeBuilderSignupAssignment(accepted());
+    const failed = { status: "fallback", code: "headless_failed" };
+    expect(
+      await (await request({ operation: "activate" }, cookie)).json(),
+    ).toEqual(failed);
+    expect(
+      await (await request({ operation: "start" }, cookie)).json(),
+    ).toEqual(failed);
+    expect(
+      await (await request({ operation: "activate" }, cookie)).json(),
+    ).toEqual(failed);
+    expect(activate).toHaveBeenCalledTimes(1);
+
+    const key = "design_builder_signup_v1:new-user";
+    mocks.settings.set(key, {
+      ...mocks.settings.get(key),
+      completedAt: Date.now() - 11_000,
+    });
+    expect(
+      (await (await request({ operation: "activate" }, cookie)).json()).status,
+    ).toBe("connected");
+    expect(activate).toHaveBeenCalledTimes(2);
+  });
+
   describe("cross-browser magic-link landing handoff", () => {
     const newUserCallbackURL = `/_agent-native/auth/magic-link/new-user?builder_signup_attempt=${encodeURIComponent(ATTEMPT)}&return=%2F`;
     const magicToken = "magic-link-token-example-123456";
