@@ -1015,16 +1015,36 @@ try {
 } catch (error) {
   console.error("runtime budget session failed", error);
   if (values.out) {
-    await page.screenshot({path: values.out + ".failure.png",timeout:10000});
+    await page.screenshot({
+      path: values.out + ".failure.png",
+      timeout: 10000,
+    });
     const board = await page.evaluate(() => ({
       focus: document.activeElement?.outerHTML.slice(0, 400),
-      dialogs: Array.from(document.querySelectorAll('[role="dialog"]'), el => el.textContent?.slice(0, 200)),
-      selected: Array.from(document.querySelectorAll('[role="treeitem"][aria-selected="true"]'), el => el.getAttribute('aria-label') ?? el.textContent?.slice(0,100)),
-      screens: Array.from(document.querySelectorAll('[data-screen-shell]')).map(shell => {
-        const title = shell.querySelector('[data-frame-title]')?.getAttribute('title');
-        const box = shell.getBoundingClientRect();
-        return {title,rect:[box.x,box.y,box.width,box.height],live:shell.querySelectorAll('iframe[data-design-preview-iframe]').length,preview:shell.querySelectorAll('iframe[data-screen-static-preview]').length};
-      })
+      dialogs: Array.from(document.querySelectorAll('[role="dialog"]'), (el) =>
+        el.textContent?.slice(0, 200),
+      ),
+      selected: Array.from(
+        document.querySelectorAll('[role="treeitem"][aria-selected="true"]'),
+        (el) => el.getAttribute("aria-label") ?? el.textContent?.slice(0, 100),
+      ),
+      screens: Array.from(document.querySelectorAll("[data-screen-shell]")).map(
+        (shell) => {
+          const title = shell
+            .querySelector("[data-frame-title]")
+            ?.getAttribute("title");
+          const box = shell.getBoundingClientRect();
+          return {
+            title,
+            rect: [box.x, box.y, box.width, box.height],
+            live: shell.querySelectorAll("iframe[data-design-preview-iframe]")
+              .length,
+            preview: shell.querySelectorAll(
+              "iframe[data-screen-static-preview]",
+            ).length,
+          };
+        },
+      ),
     }));
     writeFileSync(values.out + ".failure-state.json", JSON.stringify(board));
   }
@@ -1090,6 +1110,22 @@ metrics.totalHeapGrowthPerIterationMB = growthPerIteration(
 );
 for (const [name, worst] of Object.entries(worstFrameByStep)) {
   metrics[`${name}WorstFrameMs`] = worst;
+}
+if (values.out && completedRounds === roundsToMeasure && !failedSteps.length) {
+  for (const checkpoint of ["baseline", "idle", "release", "settled"]) {
+    const memos = await page.evaluate((shouldRelease) => {
+      const target = window as Window & {
+        __qaContentMemos: (release: boolean) => unknown;
+      };
+      return target.__qaContentMemos(shouldRelease);
+    }, checkpoint === "release");
+    await page.waitForTimeout(3000);
+    const heap = await readRendererMemory();
+    appendFileSync(
+      values.out + ".content-memo-release.ndjson",
+      JSON.stringify({ checkpoint, memos, heap }) + "\n",
+    );
+  }
 }
 await browser.close();
 await deleteSeededDesign();

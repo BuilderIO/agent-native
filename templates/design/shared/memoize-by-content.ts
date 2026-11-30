@@ -1,4 +1,18 @@
 const DERIVE_CANDIDATES = 4;
+
+const contentMemos = new Set<
+  (release: boolean) => { entries: number; keyCodeUnits: number }
+>();
+export function probeContentMemos(release: boolean) {
+  let entries = 0;
+  let keyCodeUnits = 0;
+  for (const probe of contentMemos) {
+    const memo = probe(release);
+    entries += memo.entries;
+    keyCodeUnits += memo.keyCodeUnits;
+  }
+  return { memos: contentMemos.size, entries, keyCodeUnits };
+}
 // Each edit makes a new document, so a count limit alone keeps hundreds of
 // stale copies of a large screen alive.
 export const MAX_CACHED_CONTENT_CHARS = 24_000_000;
@@ -21,6 +35,14 @@ export function memoizeByContent<T>(
 ): ContentMemo<T> {
   const cache = new Map<string, T>();
   let cachedChars = 0;
+  contentMemos.add((release) => {
+    const stats = { entries: cache.size, keyCodeUnits: cachedChars };
+    if (release) {
+      cache.clear();
+      cachedChars = 0;
+    }
+    return stats;
+  });
   const store = (content: string, value: T) => {
     cache.set(content, value);
     cachedChars += content.length;

@@ -33,6 +33,7 @@ import {
 } from "@/pages/design-editor/history-identity";
 
 import { measureRetainedLayerEntries } from "../../../../shared/code-layer";
+import { probeContentMemos } from "../../../../shared/memoize-by-content";
 import {
   type CodeLayerOwner,
   collectCodeLayerAncestors,
@@ -469,7 +470,11 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
     );
   }
   useEffect(() => {
-    const target = window as Window & { __qaRetainedCounts?: () => unknown };
+    const target = window as Window & {
+      __qaRetainedCounts?: () => unknown;
+      __qaContentMemos?: typeof probeContentMemos;
+    };
+    target.__qaContentMemos = probeContentMemos;
     target.__qaRetainedCounts = () => {
       const queries = editorCore.queryClient.getQueryCache().getAll();
       const mutations = editorCore.queryClient.getMutationCache().getAll();
@@ -533,6 +538,7 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
     };
     return () => {
       delete target.__qaRetainedCounts;
+      delete target.__qaContentMemos;
     };
   }, [editorCore.queryClient]);
 
