@@ -1,0 +1,85 @@
+diff --git a/packages/core/src/shared/html-document.ts b/packages/core/src/shared/html-document.ts
+index 732dc11b7d..b6b7bed872 100644
+--- a/packages/core/src/shared/html-document.ts
++++ b/packages/core/src/shared/html-document.ts
+@@ -85,7 +85,7 @@ function closingTagIndex(
+ export function injectDocumentMarkup(
+   html: string,
+   markup: string,
+-  options: { target?: HtmlInjectionTarget } = {},
++  options: { target?: HtmlInjectionTarget; onlyIfTargetExists?: boolean } = {},
+ ): string {
+   if (!markup) return html;
+ 
+@@ -95,6 +95,8 @@ export function injectDocumentMarkup(
+     return html.slice(0, targetIndex) + markup + html.slice(targetIndex);
+   }
+ 
++  if (options.onlyIfTargetExists) return html;
++
+   const bodyIndex = closingTagIndex(html, "body", true);
+   if (bodyIndex !== -1) {
+     return html.slice(0, bodyIndex) + markup + html.slice(bodyIndex);
+diff --git a/templates/design/app/components/design/design-canvas/native-preview-surface.ts b/templates/design/app/components/design/design-canvas/native-preview-surface.ts
+index e0cc541615..5a63913c6d 100644
+--- a/templates/design/app/components/design/design-canvas/native-preview-surface.ts
++++ b/templates/design/app/components/design/design-canvas/native-preview-surface.ts
+@@ -1,5 +1,5 @@
+ import { injectDocumentMarkup } from "@agent-native/core/shared";
+-import { sourceContentHash } from "@shared/source-workspace";
++import { uncachedSourceContentHash } from "@shared/source-workspace";
+ 
+ import { attachNativePreviewViewportPublisher } from "../bridge/native-preview-viewport-transport";
+ import { installNativeWorkerBroker } from "../bridge/native-worker-broker";
+@@ -53,12 +53,20 @@ export function prepareNativePreviewSurface({
+   initialPixelRatio?: number;
+   animationEpochMs?: number;
+ }): NativePreviewSurfaceDocument {
+-  const revision = sourceContentHash(html);
+-  let runtimeHtml = injectDocumentMarkup(
+-    withNativeShaderRuntime(html, alwaysRuntime),
+-    `<meta data-agent-native-preview-revision="${revision}">`,
+-    { target: "head" },
+-  );
++  const revision = uncachedSourceContentHash(html);
++  const marker = `<meta data-agent-native-preview-revision="${revision}">`;
++  const markedHead = injectDocumentMarkup(html, marker, {
++    target: "head",
++    onlyIfTargetExists: true,
++  });
++  let runtimeHtml =
++    markedHead !== html
++      ? withNativeShaderRuntime(markedHead, alwaysRuntime)
++      : injectDocumentMarkup(
++          withNativeShaderRuntime(html, alwaysRuntime),
++          marker,
++          { target: "head" },
++        );
+   const runtimeAttributes: string[] = [];
+   if (initialPixelRatio !== undefined) {
+     if (!Number.isFinite(initialPixelRatio) || initialPixelRatio <= 0)
+diff --git a/templates/design/shared/source-workspace.ts b/templates/design/shared/source-workspace.ts
+index da1d762093..c1ddc0c16e 100644
+--- a/templates/design/shared/source-workspace.ts
++++ b/templates/design/shared/source-workspace.ts
+@@ -34,7 +34,7 @@ export class SourceInputError extends Error {
+   }
+ }
+ 
+-function hashSourceContent(content: string): string {
++export function uncachedSourceContentHash(content: string): string {
+   let hash = 2166136261;
+   for (let index = 0; index < content.length; index += 1) {
+     hash ^= content.charCodeAt(index);
+@@ -43,7 +43,10 @@ function hashSourceContent(content: string): string {
+   return `${content.length}:${hash.toString(36)}`;
+ }
+ 
+-const memoizedSourceContentHash = memoizeByContent(64, hashSourceContent);
++const memoizedSourceContentHash = memoizeByContent(
++  64,
++  uncachedSourceContentHash,
++);
+ 
+ export function sourceContentHash(content: string): string {
+   return memoizedSourceContentHash(content);
