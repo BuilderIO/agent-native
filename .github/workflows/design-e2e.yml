@@ -162,6 +162,14 @@ jobs:
             for repeat in $(seq 1 "$REPEATS"); do
               if ! timeout -k 20s 20m "${display[@]}" pnpm exec tsx scripts/workload-footprint.ts "$kind" "$RUNNER_TEMP/runtime-budget/$kind-$repeat.ndjson"; then
                 status=1
+                if [[ "$kind" == paste-novel ]]; then
+                  {
+                    curl -sS -o /dev/null --max-time 5 -w 'post-failure server health HTTP %{http_code}\n' \
+                      "$APP_URL/_agent-native/ping" || true
+                    rg -io 'FATAL ERROR|heap out of memory|ECONNRESET|SIGKILL|ELIFECYCLE|Connection terminated unexpectedly' \
+                      "$RUNNER_TEMP/design-server.log" | tail -20 || true
+                  } | tee "$RUNNER_TEMP/runtime-budget/source-read-server-diagnostics.log"
+                fi
                 if [[ "$kind" = novel || "$kind" = paste-novel ]]; then
                   fallback=small-text
                   [[ "$kind" != paste-novel ]] || fallback=paste-small

@@ -872,11 +872,42 @@ try {
       home,
       text,
       async () => {
-        const res = await fetch(url, { signal: AbortSignal.timeout(20000) });
-        if (!res.ok) throw Error("Source read " + res.status);
-        const body = await res.json();
-        assert.equal(typeof body.content, "string");
-        return body.content;
+        for (const freshConnection of [false, true]) {
+          const started = performance.now();
+          let status: number | null = null;
+          try {
+            const res = await fetch(url, {
+              signal: AbortSignal.timeout(20000),
+              ...(freshConnection ? { headers: { connection: "close" } } : {}),
+            });
+            status = res.status;
+            if (!res.ok) throw Error("Source read " + res.status);
+            const body = await res.json();
+            assert.equal(typeof body.content, "string");
+            emit("source-read", {
+              freshConnection,
+              status,
+              bytes: Buffer.byteLength(body.content),
+              ms: performance.now() - started,
+            });
+            return body.content;
+          } catch (error) {
+            const cause = error instanceof Error ? error.cause : undefined;
+            const code =
+              typeof cause === "object" && cause && "code" in cause
+                ? cause.code
+                : undefined;
+            emit("source-read-error", {
+              freshConnection,
+              status,
+              code,
+              name: error instanceof Error ? error.name : typeof error,
+              ms: performance.now() - started,
+            });
+            if (freshConnection || code !== "ECONNRESET") throw error;
+          }
+        }
+        throw Error("Source read did not produce a result");
       },
       measure,
       emit,
