@@ -12614,12 +12614,15 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     // frame; they follow the camera once it rests. Without live-editor
     // admission there is no settle tick, so previews keep board order, which
     // changes only as screens come and go.
+    // A long render can outlast the idle delay before the camera state commits.
     const cameraMoving =
       needsLiveEditorAdmission &&
       (isPanning ||
         wheelGestureActiveRef.current ||
-        performance.now() - lastCameraMoveAtRef.current <
-          LIVE_EDITOR_ADMIT_IDLE_MS);
+        cameraSettleTimerRef.current !== null ||
+        pan.x !== panRef.current.x ||
+        pan.y !== panRef.current.y ||
+        canvasZoom !== zoomRef.current);
     const nearby = getOverscannedViewportCanvasBounds(
       surfaceSize,
       pan,

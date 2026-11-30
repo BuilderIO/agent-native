@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   e2e:
-    name: Design visible preview source cache tracing
+    name: Design preview pins through camera commit
     runs-on: ubuntu-latest
     permissions:
       contents: read
