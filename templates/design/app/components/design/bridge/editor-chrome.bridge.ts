@@ -7570,12 +7570,14 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var message: {
       type: string;
       payload: unknown;
+      selectionGeneration: number;
       intent?: ReturnType<typeof selectionIntentFromEvent>;
       trustedPointer?: boolean;
       focusSafe?: boolean;
     } = {
       type: "element-select",
       payload: payload,
+      selectionGeneration: selectionGenerationAtPost,
     };
     if (intent) message.intent = intent;
     if (e?.isTrusted && intent?.source === "pointer") {
@@ -7605,7 +7607,11 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           remapped.effectCandidatesTruncated = true;
         }
         (window.parent as Window).postMessage(
-          { type: "element-select", payload: remapped },
+          {
+            type: "element-select",
+            payload: remapped,
+            selectionGeneration: selectionGenerationAtPost,
+          },
           "*",
         );
         remapReactDocumentProvenance();
@@ -31639,6 +31645,12 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       return;
     }
     if (e.data.type === "select-element") {
+      if (
+        typeof e.data.afterSelectionGeneration === "number" &&
+        e.data.afterSelectionGeneration < selectionGeneration
+      ) {
+        return;
+      }
       var candidates: string[] = [];
       if (Array.isArray(e.data.selectorCandidates)) {
         e.data.selectorCandidates.forEach(function (selector) {

@@ -140,45 +140,63 @@ const AUTO_LAYOUT_CHILD_FIXTURE = `<!doctype html><html><body style="margin:0">
 </body></html>`;
 
 describe("container-first click selection", () => {
-  it("advances from an auto-layout child to its child after host selection sync", async () => {
+  it("keeps the newer layer when two host selection echoes arrive late", async () => {
     const browser = await chromium.launch({ headless: true });
     try {
       const page = await browser.newPage();
       await page.setContent(AUTO_LAYOUT_CHILD_FIXTURE);
-      const selected: string[] = [];
-      await page.exposeFunction("__pushSelected", (id: string) =>
-        selected.push(id),
-      );
       await page.evaluate(() => {
-        window.addEventListener("message", (event: MessageEvent) => {
-          const data = event.data as {
-            type?: string;
-            payload?: { sourceId?: string };
-          };
-          if (data?.type !== "element-select" || !data.payload?.sourceId) {
+        const state = {
+          ids: [] as string[],
+          echoes: [] as unknown[],
+          released: false,
+        };
+        Object.assign(window, { selectionEchoTest: state });
+        window.addEventListener("message", ({ data }: MessageEvent) => {
+          if (data?.type !== "element-select" || !data.payload?.sourceId)
             return;
-          }
           const id = data.payload.sourceId;
-          (window as any).__pushSelected(id);
+          state.ids.push(id);
           const selector = `[data-agent-native-node-id="${id}"]`;
-          window.postMessage(
-            {
-              type: "select-element",
-              selector,
-              selectorCandidates: [selector],
-            },
-            "*",
-          );
+          const echo = {
+            type: "select-element",
+            selector,
+            selectorCandidates: [selector],
+            afterSelectionGeneration: data.selectionGeneration,
+          };
+          if (!state.released) state.echoes.push(echo);
+          else if (state.ids.length < 8) window.postMessage(echo, "*");
         });
       });
       await page.addScriptTag({ content: hydratedEditorChromeBridgeScript() });
 
       await page.mouse.click(80, 60);
-      await vi.waitFor(() => expect(selected.length).toBe(1));
-      await page.waitForTimeout(25);
+      await page.waitForFunction(
+        () => Reflect.get(window, "selectionEchoTest").ids.length === 1,
+      );
       await page.mouse.click(80, 60);
-      await vi.waitFor(() => expect(selected.length).toBe(2));
+      await page.waitForFunction(
+        () => Reflect.get(window, "selectionEchoTest").ids.length === 2,
+      );
 
+      const selected = await page.evaluate(async () => {
+        const state = Reflect.get(window, "selectionEchoTest");
+        state.released = true;
+        for (const echo of state.echoes) window.postMessage(echo, "*");
+        await new Promise<void>((resolve) => {
+          const drain = (event: MessageEvent) => {
+            if (event.data === "selection-echo-test-finish") {
+              window.removeEventListener("message", drain);
+              resolve();
+            } else if (event.data === "selection-echo-test-barrier") {
+              window.postMessage("selection-echo-test-finish", "*");
+            }
+          };
+          window.addEventListener("message", drain);
+          window.postMessage("selection-echo-test-barrier", "*");
+        });
+        return state.ids as string[];
+      });
       expect(selected).toEqual(["podcast-row", "card-a"]);
     } finally {
       await browser.close();

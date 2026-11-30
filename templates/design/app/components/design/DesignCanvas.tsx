@@ -4637,6 +4637,9 @@ export function DesignCanvas({
           runtimeReloadingFromDocumentIdRef.current = undefined;
           onRuntimeReload?.();
         }
+        if (readyRuntimeLayerDocumentIdRef.current !== documentId) {
+          iframeSelectionGenerationRef.current = undefined;
+        }
         readyRuntimeLayerDocumentIdRef.current = documentId;
         bridgeReadyRef.current = true;
         editorChromeReadyRef.current = true;
@@ -4665,6 +4668,10 @@ export function DesignCanvas({
         return;
       }
       if (e.data.type === "element-select") {
+        const generation = e.data.selectionGeneration;
+        if (typeof generation === "number") {
+          iframeSelectionGenerationRef.current = generation;
+        }
         const activePreviewFrame = iframeRef.current;
         const reported = e.data.payload as
           | { selector?: string; sourceId?: string; runtimeSourceId?: string }
@@ -5825,6 +5832,7 @@ export function DesignCanvas({
   // Mirror the selection down only when it changes, so stale re-posts can't
   // race a fast click and re-highlight the old element.
   const lastSelectionMirrorSignatureRef = useRef<string | null>(null);
+  const iframeSelectionGenerationRef = useRef<number | undefined>(undefined);
   const forceSelectionMirrorResyncRef = useRef(true);
   const suppressMirrorSelectorsRef = useRef<string[] | null>(null);
   const iframeClearedSelectorRef = useRef<string | null>(null);
@@ -5917,6 +5925,7 @@ export function DesignCanvas({
               type: "select-element",
               selector: selectedSelector,
               selectorCandidates: selectedSelectorCandidates,
+              afterSelectionGeneration: iframeSelectionGenerationRef.current,
             }
           : { type: "clear-selection" },
         "*",
