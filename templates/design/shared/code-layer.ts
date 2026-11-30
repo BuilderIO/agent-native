@@ -2021,7 +2021,7 @@ function parseHtmlElementsUncached(html: string): ParsedElement[] {
       selfClosing,
       attributes: parseAttributes(raw, match.index),
       parentIndex,
-      childIndexes: [],
+      childIndexes: EMPTY_LAYER_VALUES,
       siblingIndex:
         parentIndex === undefined
           ? elements.filter((item) => item.parentIndex === undefined).length
@@ -2030,7 +2030,12 @@ function parseHtmlElementsUncached(html: string): ParsedElement[] {
     };
     elements.push(element);
     if (parentIndex !== undefined) {
-      elements[parentIndex]?.childIndexes.push(index);
+      const parent = elements[parentIndex];
+      if (parent) {
+        if (parent.childIndexes === EMPTY_LAYER_VALUES)
+          parent.childIndexes = [];
+        parent.childIndexes.push(index);
+      }
     }
     if (rawTextClose) {
       element.closeStart = rawTextClose.closeStart;
@@ -2949,6 +2954,25 @@ function projectedParentIndexFor(
   return at;
 }
 
+const EMPTY_LAYER_VALUES: never[] = [];
+Object.freeze(EMPTY_LAYER_VALUES);
+const EMPTY_PROJECTED_STYLE = Object.freeze({});
+const projectedStylesByDeclarations = new WeakMap<
+  StyleDeclarationsRead,
+  Record<string, string>
+>();
+
+function projectedStyle(value: string | null): Record<string, string> {
+  if (!value) return EMPTY_PROJECTED_STYLE;
+  const declarations = readStyleDeclarations(value);
+  if ("invalid" in declarations) return EMPTY_PROJECTED_STYLE;
+  const reused = projectedStylesByDeclarations.get(declarations);
+  if (reused) return reused;
+  const style = Object.freeze(parseStyle(value));
+  projectedStylesByDeclarations.set(declarations, style);
+  return style;
+}
+
 function buildNodeForElement(
   html: string,
   element: ParsedElement,
@@ -2968,11 +2992,13 @@ function buildNodeForElement(
       : nodeIdByElementIndex.get(parentIndex);
   const selector = primarySelector(element, elements);
   const path = pathSelector(element, elements);
-  const classes = classList(element);
+  const classes = attributeValue(element, "class")
+    ? classList(element)
+    : EMPTY_LAYER_VALUES;
   const style = withVectorPaintStyle(
     element,
     elements,
-    parseStyle(attributeValue(element, "style")),
+    projectedStyle(attributeValue(element, "style")),
   );
   const dataAttributes = dataAttributeRecord(element);
   const layerName = layerNameFor(html, element, elements);
@@ -3006,7 +3032,7 @@ function buildNodeForElement(
     style,
     styleTokens: styleTokensFor(element),
     parentId,
-    children: [],
+    children: EMPTY_LAYER_VALUES,
     layout: {
       parentId,
       parentSelector: parent
@@ -3117,7 +3143,7 @@ function buildProjection(
     childIdsByParentId.set(node.parentId, childIds);
   }
   for (const node of nodes) {
-    node.children = childIdsByParentId.get(node.id) ?? [];
+    node.children = childIdsByParentId.get(node.id) ?? EMPTY_LAYER_VALUES;
   }
 
   if (nodes.length === 0 && html.trim()) {
