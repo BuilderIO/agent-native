@@ -48,7 +48,6 @@ import {
   getMethod,
   getRequestHeader,
   setResponseStatus,
-  type H3Event,
 } from "h3";
 
 import { MCP_PUBLIC_ROUTE_PREFIX } from "../mcp/route-paths.js";
@@ -118,7 +117,9 @@ const EXACT_API_PATH = /^\/api(?:\/[A-Za-z0-9._~-]+)+$/;
  * Exempts one exact app `/api/*` path from the CSRF check. No patterns,
  * parameters, prefixes, or trailing slash. Requests to an exempt path reach
  * the handler without cookies or a session, so it must authenticate on the
- * request itself, such as a public ingestion key or a signature.
+ * request itself, such as a public ingestion key or a signature. Where the
+ * runtime's request headers are immutable, a cookie-carrying request to an
+ * exempt path is refused with 403 instead.
  */
 export function registerCsrfExemptPath(path: string): void {
   if (
@@ -132,18 +133,14 @@ export function registerCsrfExemptPath(path: string): void {
   CSRF_EXEMPT_API_PATHS.add(path);
 }
 
-const csrfExemptRequests = new WeakSet<object>();
-
-export function isCsrfExemptRequest(event: object): boolean {
-  return csrfExemptRequests.has(event);
-}
-
-function dropCredentials(event: H3Event): void {
-  csrfExemptRequests.add(event);
+function deleteCookieHeader(headers: Headers): boolean {
   try {
-    event.req.headers.delete("cookie");
-    // coercion-ok: getSession still refuses the marked event when an adapter's headers are immutable
-  } catch {}
+    headers.delete("cookie");
+  } catch (error) {
+    if (error instanceof TypeError) return false;
+    throw error;
+  }
+  return !headers.has("cookie");
 }
 
 function isCsrfExemptApiPath(pathname: string): boolean {
@@ -253,8 +250,12 @@ export function createCsrfMiddleware(
     } else if (!isTemplateApiPath(pathname)) {
       return undefined;
     } else if (isCsrfExemptApiPath(pathname)) {
-      dropCredentials(event);
-      return undefined;
+      if (deleteCookieHeader(event.req.headers)) return undefined;
+      setResponseStatus(event, 403);
+      return {
+        error:
+          'CSRF check failed: this route accepts no cookies, and this runtime could not remove them. Send the request with credentials: "omit".',
+      };
     }
 
     if (!requestHasCookies(event)) return undefined;

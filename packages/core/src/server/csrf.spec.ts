@@ -1,7 +1,7 @@
 import { createApp, createRouter, defineEventHandler } from "h3";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
-import { getSession } from "./auth.js";
+import { getBrowserCookieSession, getSession } from "./auth.js";
 import { createCsrfMiddleware, registerCsrfExemptPath } from "./csrf.js";
 
 const PATH = "/_agent-native/actions/do-thing";
@@ -363,6 +363,7 @@ describe("CSRF exempt API paths", () => {
       defineEventHandler(async (event) => ({
         cookie: event.req.headers.get("cookie"),
         session: await getSession(event),
+        browserSession: await getBrowserCookieSession(event),
       })),
     );
     app.use(router);
@@ -372,33 +373,43 @@ describe("CSRF exempt API paths", () => {
       headers: beacon,
     });
 
-    expect(await res.json()).toEqual({ cookie: null, session: null });
+    expect(await res.json()).toEqual({
+      cookie: null,
+      session: null,
+      browserSession: null,
+    });
   });
 
-  it("refuses the session even when the adapter keeps the cookie header", async () => {
-    const app = createApp();
-    app.use((event) => {
-      event.req.headers.delete = () => {};
-      (event.context as Record<string, unknown>).__anSessionCache =
-        Promise.resolve({ email: "victim@example.com" });
-    });
-    app.use(createCsrfMiddleware());
-    const router = createRouter();
-    router.post(
-      EXEMPT,
-      defineEventHandler(async (event) => ({
-        session: await getSession(event),
-      })),
-    );
-    app.use(router);
+  it.each([
+    [
+      "throw",
+      () => {
+        throw new TypeError("immutable");
+      },
+    ],
+    ["ignore", () => {}],
+  ])(
+    "refuses the request when the runtime's headers %s the cookie delete",
+    async (_label, deleteHeader) => {
+      const handler = vi.fn(() => "ran");
+      const app = createApp();
+      app.use((event) => {
+        event.req.headers.delete = deleteHeader;
+      });
+      app.use(createCsrfMiddleware());
+      const router = createRouter();
+      router.post(EXEMPT, defineEventHandler(handler));
+      app.use(router);
 
-    const res = await app.request(`http://app.example.com${EXEMPT}`, {
-      method: "POST",
-      headers: beacon,
-    });
+      const res = await app.request(`http://app.example.com${EXEMPT}`, {
+        method: "POST",
+        headers: beacon,
+      });
 
-    expect(await res.json()).toEqual({ session: null });
-  });
+      expect(res.status).toBe(403);
+      expect(handler).not.toHaveBeenCalled();
+    },
+  );
 
   it("leaves cookies on a first-party request to another path", async () => {
     const path = "/api/emails/send";
