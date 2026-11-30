@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { appendFileSync, readFileSync, readdirSync, existsSync } from "node:fs";
+import { appendFileSync, readFileSync, readdirSync } from "node:fs";
 
 import type { Page, Request } from "@playwright/test";
 
@@ -286,18 +286,27 @@ function footprint(root: number, roles: Map<number, string>) {
     count = 0;
   for (const pid of pids) {
     let text: string;
+    const smaps = "/proc/" + pid + "/smaps_rollup";
     try {
-      text = readFileSync("/proc/" + pid + "/smaps_rollup", "utf8");
+      text = readFileSync(smaps, "utf8");
     } catch (error) {
-      if ((error as NodeJS.ErrnoException).code === "ENOENT") continue;
+      const code = (error as NodeJS.ErrnoException).code;
+      if (pid !== root && (code === "ENOENT" || code === "ESRCH")) continue;
+      if (code !== "EACCES" && code !== "EPERM") throw error;
       try {
-        text = execFileSync(
-          "sudo",
-          ["-n", "cat", "/proc/" + pid + "/smaps_rollup"],
-          { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
-        );
+        text = execFileSync("sudo", ["-n", "cat", smaps], {
+          encoding: "utf8",
+          env: { ...process.env, LC_ALL: "C" },
+          stdio: ["ignore", "pipe", "pipe"],
+        });
       } catch (fallbackError) {
-        if (!existsSync("/proc/" + pid + "/smaps_rollup")) continue;
+        const stderr = (fallbackError as { stderr?: string }).stderr;
+        if (
+          pid !== root &&
+          /: No such (?:process|file or directory)\s*$/.test(stderr ?? "")
+        ) {
+          continue;
+        }
         throw fallbackError;
       }
     }

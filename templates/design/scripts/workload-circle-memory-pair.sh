@@ -14,6 +14,7 @@ stop_server() {
   trap - EXIT
 }
 
+status=0
 for phase in control-1 candidate-1 candidate-2 control-2; do
   arm="${phase%-*}"
   ln -sfn "$RUNNER_TEMP/$arm-output" .output
@@ -27,6 +28,7 @@ for phase in control-1 candidate-1 candidate-2 control-2; do
   curl -fsS -o /dev/null "$APP_URL/_agent-native/ping"
   DESIGN_FOOTPRINT_HEADED=1 DESIGN_FOOTPRINT_DESKTOP=1 DESIGN_FOOTPRINT_EDITOR_EXIT=1 \
     timeout -k 20s 14m xvfb-run -a pnpm exec tsx scripts/workload-footprint.ts \
-      editable-circles "$out/$phase.ndjson"
+      editable-circles "$out/$phase.ndjson" || status=1
   stop_server
 done
+exit "$status"
