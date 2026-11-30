@@ -100,8 +100,10 @@ export function runAddScreen({
       content,
       fileType: "html",
       ifNameTaken: "next-free",
+      // oxlint-disable-next-line typescript/no-explicit-any -- ifNameTaken input is untyped on this hook
     } as any)
     .then(
+      // oxlint-disable-next-line typescript/no-explicit-any -- create-file result is untyped on this hook
       (result: any) => {
         const nextId = typeof result?.id === "string" ? result.id : null;
         const savedFilename = savedFilenameFromResult(result, filename);

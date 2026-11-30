@@ -2105,6 +2105,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       const entry = entries[0];
       if (!entry) return;
       const box = entry.contentBoxSize?.[0];
+      // oxlint-disable-next-line typescript/no-unnecessary-condition -- older engines omit contentBoxSize
       const size = box
         ? { width: box.inlineSize, height: box.blockSize }
         : {

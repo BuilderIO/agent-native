@@ -21,19 +21,26 @@ function deferredCreateFileMutation() {
       new Promise<{ id: string }>((resolve) => pending.push(resolve)),
   });
   observer.subscribe(() => {});
-  const createFileMutation = {
-    mutate: (input: unknown, options: any) =>
-      void observer.mutate(input, options),
-    mutateAsync: (input: unknown) => observer.mutate(input),
+  const calls: Promise<unknown>[] = [];
+  const run = (
+    input: unknown,
+    options?: Parameters<typeof observer.mutate>[1],
+  ) => {
+    const call = observer.mutate(input, options);
+    calls.push(call);
+    return call;
   };
-  const settle = () => new Promise((resolve) => setTimeout(resolve));
+  const createFileMutation = {
+    mutate: (...args: Parameters<typeof run>) => void run(...args),
+    mutateAsync: run,
+  };
   return {
     createFileMutation:
       createFileMutation as unknown as CreateScreenFrameArgs["createFileMutation"],
     complete: async (id = "created-screen") => {
-      await settle();
+      await vi.waitFor(() => expect(pending).not.toHaveLength(0));
       pending.shift()?.({ id });
-      await settle();
+      await calls.shift();
     },
   };
 }
@@ -148,7 +155,7 @@ describe("screen creation geometry snapshots", () => {
     const frames = designDataJsonRef.current
       .canvasFrames as CanvasFrameGeometryById;
     expect(frames.second.x).toBeGreaterThanOrEqual(
-      frames.first.x! + frames.first.width!,
+      Number(frames.first.x) + Number(frames.first.width),
     );
   });
 
