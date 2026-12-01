@@ -6110,6 +6110,20 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
         selectionBox.style.transformOrigin = `${bounds.width / 2}px ${bounds.height / 2}px`;
       };
 
+      const atRenderedSize = (frames: FrameGeometryById): FrameGeometryById => {
+        const rendered = new Map(
+          Object.entries(renderedFrameGeometryRef.current),
+        );
+        return Object.fromEntries(
+          Object.entries(frames).map(([frameId, frame]) => {
+            const size = rendered.get(frameId);
+            if (!size) return [frameId, frame];
+            const { width, height } = size;
+            return [frameId, { ...frame, width, height }];
+          }),
+        );
+      };
+
       if (state) {
         cancelled = true;
         if (state.type === "resize" && state.scaleContents) {
@@ -6123,16 +6137,20 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
           state.type === "group-rotate"
         ) {
           restoreImperativeMoveDom(
-            state.originFrames,
+            state.type === "resize"
+              ? state.originFrames
+              : atRenderedSize(state.originFrames),
             state.targetIds,
             "frame",
           );
+          const stored =
+            state.type === "resize" ? state.startFrames : state.originFrames;
           updateFrameGeometry((current) =>
-            frameGeometryWithOverrides(current, state.originFrames),
+            frameGeometryWithOverrides(current, stored),
           );
         } else if (state.type === "rotate") {
           restoreImperativeMoveDom(
-            { [state.frameId]: state.originFrame },
+            atRenderedSize({ [state.frameId]: state.originFrame }),
             [state.frameId],
             "frame",
           );
@@ -9077,6 +9095,9 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
         originFrames: Object.fromEntries(
           originEntries.map((entry) => [entry.id, entry.geometry]),
         ) as FrameGeometryById,
+        startFrames: Object.fromEntries(
+          savedEntries.map((entry) => [entry.id, entry.geometry]),
+        ) as FrameGeometryById,
         // A Hug screen's height is its content's, so it saves what renders.
         savedFrames: Object.fromEntries(
           savedEntries
@@ -9361,11 +9382,6 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
 
       const handleMouseUp = () => {
         const state = dragState.current;
-        if (state?.type === "resize" && !state.hasMoved) {
-          updateFrameGeometry((current) =>
-            frameGeometryWithOverrides(current, state.originFrames),
-          );
-        }
         if (state?.type === "resize" && state.hasMoved) {
           const after = cloneFrameGeometryById(frameGeometryRef.current);
           // A content-fit screen resizes from its rendered height; a side drag
@@ -9456,7 +9472,6 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       onPick,
       onSelectForGesture,
       showTransformFeedback,
-      updateFrameGeometry,
       updateFrameGeometryPreview,
       updateFrameGeometryRefOnly,
       updateSelectedIds,

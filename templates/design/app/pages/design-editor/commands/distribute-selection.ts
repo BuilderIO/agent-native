@@ -21,6 +21,8 @@ import {
   type CommitNodeStylePatches,
   type MeasureAlignSelection,
   runSharedLayoutMove,
+  selectedElementLayerIds,
+  toastLayoutMoveRefusal,
 } from "./align-selection";
 
 export interface DistributeSelectionArgs {
@@ -122,6 +124,13 @@ export function runDistributeSelection(
   const baseContent = getFreshActiveContent();
   const source = { kind: "design-file" as const, fileId: activeFile.id };
   const nodeIds = getActiveFileSelectedNodeIds(baseContent);
+  const selectedCount = selectedElementLayerIds(
+    selectedLayerIdsState,
+    files.map((file) => file.id),
+  ).length;
+  if (nodeIds.length < selectedCount) {
+    return toastLayoutMoveRefusal(t, "unmeasurable");
+  }
   if (nodeIds.length < 3) return;
   const projection = buildCodeLayerProjection(baseContent, { source });
   const nodesById = new Map(projection.nodes.map((node) => [node.id, node]));

@@ -104,14 +104,22 @@ export function toastLayoutMoveRefusal(
   toast.error(codeLayerPatchMessage(message, t(key), t), { duration: 4000 });
 }
 
+export function selectedElementLayerIds(
+  selectedLayerIds: readonly string[],
+  fileIds: readonly string[],
+): string[] {
+  const fileIdSet = new Set(fileIds);
+  return selectedLayerIds.filter(
+    (layerId) => !layerId.startsWith("__") && !fileIdSet.has(layerId),
+  );
+}
+
 export function selectedLayerNodes(
   selectedLayerIds: readonly string[],
   fileIds: readonly string[],
   nodesById: ReadonlyMap<string, CodeLayerNode>,
 ): CodeLayerNode[] {
-  const fileIdSet = new Set(fileIds);
-  return selectedLayerIds
-    .filter((layerId) => !layerId.startsWith("__") && !fileIdSet.has(layerId))
+  return selectedElementLayerIds(selectedLayerIds, fileIds)
     .map((layerId) => nodesById.get(layerId))
     .filter((node): node is CodeLayerNode => Boolean(node));
 }
@@ -154,6 +162,12 @@ export function alignSelectionAvailability(
     args.resolveNodesById(),
   );
   if (nodes.length === 0) return { canAlign: false, blocker: "no-selection" };
+  if (
+    nodes.length <
+    selectedElementLayerIds(args.selectedLayerIds, args.fileIds).length
+  ) {
+    return { canAlign: false, blocker: "unmeasurable" };
+  }
   const measurement = args.measureSelection(nodes);
   if (measurement.status !== "measured") {
     return { canAlign: false, blocker: "unmeasurable" };
