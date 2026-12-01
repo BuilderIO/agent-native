@@ -17,6 +17,7 @@ import {
   CLIPS_MONTHLY_RECAP_EMAIL_ID,
   CLIPS_TWO_CLIPS_EMAIL_ID,
   CLIPS_UNVIEWED_REMINDER_EMAIL_ID,
+  composeRecapCopy,
   renderClipsTransactionalEmail,
   type ClipsTransactionalEmailInput,
   type ClipsTransactionalEmailRenderOptions,
@@ -174,11 +175,19 @@ function registerClipsEmailDefinitions(): void {
           humanViews: 18,
           agentSessions: 4,
         },
-        copy: {
-          heroLine: "Your clips were watched 42 times. 7 agents read them.",
-          completionNote: "68% average completion · most stopped at 2:31",
-          agentBreakdown: "4 from Claude Code · 3 unidentified",
-        },
+        copy: composeRecapCopy({
+          humanViews: 42,
+          agentSessions: 7,
+          topClip: {
+            humanViews: 18,
+            completedPct: 68,
+            dropOffMs: 151_000,
+            agentBreakdown: [
+              { agentLabel: "Claude Code", sessions: 3 },
+              { agentLabel: null, sessions: 1 },
+            ],
+          },
+        }),
       }),
   });
 
