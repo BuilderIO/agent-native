@@ -1357,7 +1357,6 @@ function LayersPanelImpl(
 
   const renameAdjacentRow = useCallback(
     (id: string, step: 1 | -1) => {
-      commitRename(id);
       const rows = visibleRowsRef.current;
       const index = rows.findIndex((row) => row.node.id === id);
       for (
@@ -1367,10 +1366,12 @@ function LayersPanelImpl(
       ) {
         const { node } = rows[next]!;
         if (node.selectable !== false && node.renamable !== false) {
+          commitRename(id);
           startRename(node);
-          return;
+          return true;
         }
       }
+      return false;
     },
     [commitRename, startRename],
   );
@@ -1790,6 +1791,15 @@ function LayersPanelImpl(
           className="min-h-0 flex-1 overflow-auto overscroll-contain pb-1"
           onScroll={measureRowViewport}
           onDragOver={handleRowsDragOver}
+          onDragLeave={(event) => {
+            const nextTarget = event.relatedTarget;
+            if (
+              !(nextTarget instanceof Node) ||
+              !event.currentTarget.contains(nextTarget)
+            ) {
+              stopAutoScroll();
+            }
+          }}
           onDrop={stopAutoScroll}
           onDragEnd={stopAutoScroll}
         >
@@ -1909,7 +1919,7 @@ interface LayerRowProps {
   renameDraft: string;
   onRenameDraftChange: (value: string) => void;
   onCommitRename: (id: string) => void;
-  onRenameAdjacent: (id: string, step: 1 | -1) => void;
+  onRenameAdjacent: (id: string, step: 1 | -1) => boolean;
   onCancelRename: (id: string) => void;
   onStartRename: (node: LayersPanelNode) => void;
   onRename?: ((id: string, name: string) => void) | undefined;
@@ -2472,9 +2482,11 @@ const LayerRow = memo(function LayerRow({
                       rowButton.focus({ preventScroll: true });
                     }
                   });
-                } else if (event.key === "Tab") {
+                } else if (
+                  event.key === "Tab" &&
+                  onRenameAdjacent(node.id, event.shiftKey ? -1 : 1)
+                ) {
                   event.preventDefault();
-                  onRenameAdjacent(node.id, event.shiftKey ? -1 : 1);
                 }
               }}
               className="h-[var(--design-control-height)] min-w-0 flex-1 rounded-[3px] border border-[var(--design-editor-accent-color)] bg-[var(--design-editor-panel-bg)] px-1 text-xs text-foreground outline-none"

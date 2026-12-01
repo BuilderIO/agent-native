@@ -1,3 +1,5 @@
+// @vitest-environment happy-dom
+
 import {
   buildCodeLayerProjection,
   buildCodeLayerTree,
@@ -148,21 +150,22 @@ function moveFixture(
 function moveOwnScreenFixture(
   renderedContent: string,
   currentContent: string,
-  selectedTexts: string[],
+  selectedLayers: string[],
 ) {
   const screenId = "destination";
   const projection = buildCodeLayerProjection(renderedContent, {
     source: codeLayerSource(screenId),
   });
   const tree = buildCodeLayerTree(projection);
-  const nodes = selectedTexts.map((text) => {
+  const nodes = selectedLayers.map((layer) => {
     const node = projection.nodes.find(
       (candidate) =>
         candidate.tag !== "html" &&
         candidate.tag !== "body" &&
-        candidate.textSnippet === text,
+        (candidate.textSnippet === layer ||
+          candidate.dataAttributes["data-agent-native-node-id"] === layer),
     );
-    if (!node) throw new Error(`Missing fixture node ${text}`);
+    if (!node) throw new Error(`Missing fixture node ${layer}`);
     return node;
   });
   const { applyFileContentUpdate, writes } = writesByFile();
@@ -625,6 +628,35 @@ describe("layer moves use the current content behind the rendered layer tree", (
     const { writes } = moveOwnScreenFixture(content, content, ["A", "C"]);
 
     expect(writes.get("destination")).toMatch(/>B<.*>D<.*>A<.*>C</s);
+  });
+
+  it("keeps the child in place and removes the emptied generated group without a mounted preview", () => {
+    const content = `<html><body data-agent-native-node-id="body">
+      <div data-agent-native-node-id="generated-group" data-agent-native-group-wrapper="true" data-agent-native-group="true" style="position:absolute;left:60px;top:90px">
+        <div data-agent-native-node-id="moving" style="position:absolute;left:0;top:0">Move me</div>
+      </div>
+      <div data-agent-native-node-id="authored-frame"></div>
+      <div data-agent-native-node-id="anchor">Anchor</div>
+    </body></html>`;
+    const { writes } = moveOwnScreenFixture(content, content, ["moving"]);
+    const saved = writes.get("destination");
+    if (!saved) throw new Error("Expected the Screen to be saved after moving");
+    const projection = buildCodeLayerProjection(saved, {
+      source: codeLayerSource("destination"),
+    });
+    const rootIds = new Set(
+      buildCodeLayerTree(projection).map((node) => node.id),
+    );
+    const authoredIds = projection.nodes
+      .filter((node) => rootIds.has(node.id))
+      .map((node) => node.dataAttributes["data-agent-native-node-id"]);
+
+    expect(authoredIds).toEqual(["authored-frame", "anchor", "moving"]);
+    expect(
+      projection.nodes.find(
+        (node) => node.dataAttributes["data-agent-native-node-id"] === "moving",
+      )?.style,
+    ).toMatchObject({ position: "absolute", left: "60px", top: "90px" });
   });
 
   it("refuses a stale idless owner moved onto its own Screen row", () => {

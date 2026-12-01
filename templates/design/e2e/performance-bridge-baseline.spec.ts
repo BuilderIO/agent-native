@@ -354,8 +354,6 @@ async function performProfiledMarquee(
   } finally {
     await page.keyboard.up(modifier);
   }
-  console.log("MARQDBG before", JSON.stringify({ firstBox, secondLastBox, iframeBox }));
-  console.log("MARQDBG after", JSON.stringify({ firstBox: await firstCard.boundingBox(), secondLastBox: await secondLastCard.boundingBox(), iframeBox: await page.locator(`iframe[data-screen-iframe-id="${fileId}"]`).boundingBox(), second: await page.locator(`iframe[data-screen-iframe-id="${secondaryFileId}"]`).boundingBox() }));
   return { firstBox, secondLastBox, iframeBox, startPoint };
 }
 
@@ -483,7 +481,6 @@ test("a Cmd-marquee across a large screen and a small one scans each crossed scr
     )
     .toBe(1);
   const profiler = await readMarqueeProfiler(page);
-  console.log("MARQDBG ids", JSON.stringify(profiler.finalSelectionIds));
 
   // Screen 2's replies are held until mouseup, so the final selection must have waited for them.
   expect(profiler.bridgeReplyCountAtMouseup).toBeLessThan(2);

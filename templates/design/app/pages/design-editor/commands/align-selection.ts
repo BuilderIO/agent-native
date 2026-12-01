@@ -1,5 +1,5 @@
 import type { CanvasFrameGeometryById } from "@shared/canvas-frames";
-import { getFrameGroupBounds } from "@shared/canvas-math";
+import { getFrameGroupBounds, getRotatedFrameAABB } from "@shared/canvas-math";
 import type { CodeLayerNode, CodeLayerSource } from "@shared/code-layer";
 import { buildCodeLayerProjection } from "@shared/code-layer";
 import type { RefObject } from "react";
@@ -13,8 +13,8 @@ import type { DesignHotkeyAlignEdge } from "@/hooks/useDesignHotkeys";
 import { codeLayerPatchMessage } from "@/pages/design-editor/code-layer-state";
 import type { OverviewScreen } from "@/pages/design-editor/derive/overview-screens";
 import {
-  cloneCanvasFrameGeometry,
   getCanvasFrameGeometry,
+  moveFramesToRectPositions,
 } from "@/pages/design-editor/design-data-geometry-utils";
 import type {
   AlignableRect,
@@ -104,14 +104,22 @@ export function toastLayoutMoveRefusal(
   toast.error(codeLayerPatchMessage(message, t(key), t), { duration: 4000 });
 }
 
+export function selectedElementLayerIds(
+  selectedLayerIds: readonly string[],
+  fileIds: readonly string[],
+): string[] {
+  const fileIdSet = new Set(fileIds);
+  return selectedLayerIds.filter(
+    (layerId) => !layerId.startsWith("__") && !fileIdSet.has(layerId),
+  );
+}
+
 export function selectedLayerNodes(
   selectedLayerIds: readonly string[],
   fileIds: readonly string[],
   nodesById: ReadonlyMap<string, CodeLayerNode>,
 ): CodeLayerNode[] {
-  const fileIdSet = new Set(fileIds);
-  return selectedLayerIds
-    .filter((layerId) => !layerId.startsWith("__") && !fileIdSet.has(layerId))
+  return selectedElementLayerIds(selectedLayerIds, fileIds)
     .map((layerId) => nodesById.get(layerId))
     .filter((node): node is CodeLayerNode => Boolean(node));
 }
@@ -154,6 +162,12 @@ export function alignSelectionAvailability(
     args.resolveNodesById(),
   );
   if (nodes.length === 0) return { canAlign: false, blocker: "no-selection" };
+  if (
+    nodes.length <
+    selectedElementLayerIds(args.selectedLayerIds, args.fileIds).length
+  ) {
+    return { canAlign: false, blocker: "unmeasurable" };
+  }
   const measurement = args.measureSelection(nodes);
   if (measurement.status !== "measured") {
     return { canAlign: false, blocker: "unmeasurable" };
@@ -319,7 +333,9 @@ export function runAlignSelection(
     })
   ) {
     const before = getCanvasFrameGeometry(designDataJsonRef.current);
-    const screenRects: AlignableRect[] = [];
+    const screenRects: Array<
+      AlignableRect & { frame: { x: number; y: number } }
+    > = [];
     overviewSelectedScreenIds.forEach((screenId) => {
       const screenIndex = overviewScreens.findIndex(
         (screen) => screen.id === screenId,
@@ -340,12 +356,14 @@ export function runAlignSelection(
         return;
       }
       const geometry = { ...fallbackGeometry, ...before[screenId] };
+      const visible = getRotatedFrameAABB(geometry);
       screenRects.push({
         id: screenId,
-        x: geometry.x,
-        y: geometry.y,
-        width: geometry.width,
-        height: geometry.height,
+        x: visible.left,
+        y: visible.top,
+        width: visible.width,
+        height: visible.height,
+        frame: { x: geometry.x, y: geometry.y },
       });
     });
     if (screenRects.length < 2) {
@@ -368,11 +386,10 @@ export function runAlignSelection(
     if (positions.size === 0) {
       return abandon("already aligned; nothing to move", { edge });
     }
-    const after = cloneCanvasFrameGeometry(before);
-    positions.forEach((position, screenId) => {
-      after[screenId] = { ...after[screenId]!, ...position };
-    });
-    handleGeometryCommit(before, after);
+    handleGeometryCommit(
+      before,
+      moveFramesToRectPositions(before, screenRects, positions),
+    );
     return;
   }
 
