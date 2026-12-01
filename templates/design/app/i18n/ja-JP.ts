@@ -367,6 +367,8 @@ export default {
       blur: "ブラー",
       spread: "スプレッド",
       rotation3d: "3D 回転",
+      constraints: "制約",
+      absolutePosition: "絶対位置",
       rotationX: "X 軸回転",
       rotationY: "Y 軸回転",
       perspective: "パースペクティブ",
@@ -859,6 +861,10 @@ export default {
     exportPreview: {
       rendering: "プレビューを生成中…",
       failed: "プレビューを表示できません",
+      noPreview: "プレビューする画面がありません",
+      externalPreview: "プレビューにはライブアプリが必要です",
+      readOnlyPreview: "読み取り専用モードではプレビューできません",
+      selectionUnresolved: "選択範囲がこの画面に見つかりません",
     },
     framePresets: {
       title: "フレーム",
@@ -892,6 +898,8 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription:
+      "HTML ファイル1つ。外部リソースには接続が必要な場合があります。",
     livePreview: {
       share: "ライブプレビューを共有",
       instructions:
@@ -1157,6 +1165,12 @@ export default {
         opacity: "不透明度",
       },
       editColor: "{{name}} のカラーを編集",
+      field: {
+        open: "トークン",
+        detach: "トークンを切り離す",
+        primitives: "{{group}}のプリミティブ",
+        loading: "トークンを読み込み中…",
+      },
     },
     import: {
       description:
@@ -1291,6 +1305,7 @@ export default {
     signInToRequestAccessTitle: "ログインしてアクセスをリクエスト",
     signInToRequestAccessDescription:
       "ログインするかアカウントを作成して、所有者にアクセスをリクエストしてください。",
+    designLoadFailed: "このデザインを読み込めませんでした。",
     accessCheckFailed: "このデザインへのアクセスを確認できませんでした。",
     retryAccessCheck: "再試行",
     saveAsTemplate: "テンプレートとして保存…",
@@ -1319,6 +1334,10 @@ export default {
       help: "ヘルプ",
       docs: "ドキュメント",
       joinDiscord: "Discord に参加",
+    },
+    versionHistory: {
+      loadListError: "バージョン履歴を読み込めませんでした",
+      loadVersionError: "このバージョンを読み込めませんでした",
     },
     fileMenu: {
       pendingEditsBlocked:
@@ -1528,6 +1547,8 @@ export default {
     returnToCurrentScreen: "現在のページに戻る",
     openScreenOverview: "ページの概要を開く",
     currentScreen: "現在のページ",
+    viewSettingOverviewOnly: "ページ概要で使用できます",
+    viewSettingPageOnly: "ページを開いているときに使用できます",
     screenOverview: "ページの概要",
     devicePreview: "デバイスプレビュー",
     devices: {
@@ -1858,8 +1879,6 @@ export default {
         "やり直し操作をスキップしました — 他のユーザーがそれを移動しました",
       saveConflict:
         "このページは別の場所で変更されました。最後の編集は保存されませんでした。",
-      versionHistoryUnavailable:
-        "このデザインではバージョン履歴を利用できません。編集内容は保存されました。",
       removeAutoLayoutFailed: "オートレイアウトを削除できませんでした",
       autoLayoutScreensUnsupported:
         "オートレイアウトの追加はページには適用されません",
@@ -1932,11 +1951,18 @@ export default {
     toggleCommentsHide: "コメントを非表示",
     sendTo: "送信先",
     sendToAgents: "エージェント",
+    pasteUnavailable: "貼り付けるにはレイヤーまたは画像をコピーしてください",
+    pasteToReplaceUnavailable:
+      "選択範囲を置き換えるには、レイヤーまたは画像を1つだけコピーしてください",
+    pastePropsUnavailable:
+      "貼り付けるにはレイヤーのプロパティをコピーしてください",
+    removeAutoLayoutUnavailable: "選択範囲はオートレイアウトを使用していません",
     copyAgentPrompt: "エージェント用プロンプトをコピー",
   },
   layersPanel: {
     title: "レイヤー",
     screens: "ページ",
+    components: "コンポーネント",
     resizeScreens: "ページセクションのサイズを変更",
     thumbnail: "サムネイル",
     addScreen: "ページを追加",
@@ -1966,6 +1992,8 @@ export default {
     bringToFront: "最前面へ移動",
     sendBackward: "背面へ移動",
     sendToBack: "最背面へ移動",
+    arrangeUnavailable:
+      "並べ替えるには、編集可能なデザインでレイヤーを選択してください",
     pasteToReplace: "置き換えて貼り付け",
     frameSelection: "選択範囲をフレーム化",
     flipHorizontal: "水平方向に反転",

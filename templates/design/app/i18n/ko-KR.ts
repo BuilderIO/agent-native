@@ -363,6 +363,8 @@ export default {
       blur: "흐림",
       spread: "확산",
       rotation3d: "3D 회전",
+      constraints: "제약 조건",
+      absolutePosition: "절대 위치",
       rotationX: "X 회전",
       rotationY: "Y 회전",
       perspective: "원근감",
@@ -852,6 +854,10 @@ export default {
     exportPreview: {
       rendering: "미리 보기 생성 중…",
       failed: "미리 보기를 사용할 수 없음",
+      noPreview: "미리 볼 화면이 없습니다",
+      externalPreview: "미리보기에는 라이브 앱이 필요합니다",
+      readOnlyPreview: "읽기 전용 모드에서는 미리보기를 사용할 수 없습니다",
+      selectionUnresolved: "이 화면에서 선택 항목을 찾을 수 없습니다",
     },
     framePresets: {
       title: "프레임",
@@ -885,6 +891,8 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription:
+      "HTML 파일 하나입니다. 외부 리소스에는 연결이 필요할 수 있습니다.",
     livePreview: {
       share: "실시간 미리보기 공유",
       instructions:
@@ -1143,6 +1151,12 @@ export default {
         opacity: "불투명도",
       },
       editColor: "{{name}} 색상 편집",
+      field: {
+        open: "토큰",
+        detach: "토큰 분리",
+        primitives: "{{group}} 프리미티브",
+        loading: "토큰 불러오는 중…",
+      },
     },
     import: {
       description:
@@ -1275,6 +1289,7 @@ export default {
     signInToRequestAccessTitle: "로그인하여 액세스 요청",
     signInToRequestAccessDescription:
       "로그인하거나 계정을 만들어 소유자에게 액세스를 요청하세요.",
+    designLoadFailed: "이 디자인을 불러올 수 없습니다.",
     accessCheckFailed: "이 디자인에 대한 액세스를 확인할 수 없습니다.",
     retryAccessCheck: "다시 시도",
     saveAsTemplate: "템플릿으로 저장…",
@@ -1303,6 +1318,10 @@ export default {
       help: "도움말",
       docs: "문서",
       joinDiscord: "Discord 참여",
+    },
+    versionHistory: {
+      loadListError: "버전 기록을 불러올 수 없습니다",
+      loadVersionError: "이 버전을 불러올 수 없습니다",
     },
     fileMenu: {
       pendingEditsBlocked:
@@ -1512,6 +1531,8 @@ export default {
     returnToCurrentScreen: "현재 페이지로 돌아가기",
     openScreenOverview: "페이지 개요 열기",
     currentScreen: "현재 페이지",
+    viewSettingOverviewOnly: "페이지 개요에서 사용할 수 있습니다",
+    viewSettingPageOnly: "페이지가 열려 있을 때 사용할 수 있습니다",
     screenOverview: "페이지 개요",
     devicePreview: "기기 미리보기",
     devices: {
@@ -1833,8 +1854,6 @@ export default {
         "다시 실행을 건너뛰었습니다 — 다른 사용자가 이동했습니다",
       saveConflict:
         "이 페이지가 다른 곳에서 변경되었습니다. 마지막 편집은 저장되지 않았습니다.",
-      versionHistoryUnavailable:
-        "이 디자인에는 버전 기록을 사용할 수 없습니다. 편집 내용은 저장되었습니다.",
       removeAutoLayoutFailed: "오토 레이아웃을 제거할 수 없습니다",
       autoLayoutScreensUnsupported:
         "자동 레이아웃 추가는 페이지에 적용되지 않습니다",
@@ -1907,11 +1926,18 @@ export default {
     toggleCommentsHide: "댓글 숨기기",
     sendTo: "보내기",
     sendToAgents: "에이전트",
+    pasteUnavailable: "붙여넣으려면 레이어나 이미지를 복사하세요",
+    pasteToReplaceUnavailable:
+      "선택 항목을 바꾸려면 레이어나 이미지를 하나만 복사하세요",
+    pastePropsUnavailable: "붙여넣으려면 레이어의 속성을 복사하세요",
+    removeAutoLayoutUnavailable:
+      "선택 항목은 자동 레이아웃을 사용하지 않습니다",
     copyAgentPrompt: "에이전트 프롬프트 복사",
   },
   layersPanel: {
     title: "레이어",
     screens: "페이지",
+    components: "컴포넌트",
     resizeScreens: "페이지 섹션 크기 조정",
     thumbnail: "썸네일",
     addScreen: "페이지 추가",
@@ -1941,6 +1967,8 @@ export default {
     bringToFront: "맨 앞으로 가져오기",
     sendBackward: "뒤로 보내기",
     sendToBack: "맨 뒤로 보내기",
+    arrangeUnavailable:
+      "순서를 바꾸려면 편집 가능한 디자인에서 레이어를 선택하세요",
     pasteToReplace: "교체하여 붙여넣기",
     frameSelection: "선택 영역 프레임화",
     flipHorizontal: "수평 뒤집기",

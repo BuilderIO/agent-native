@@ -51,12 +51,14 @@ import { flushSync } from "react-dom";
 import { LeftPanelSearchField } from "@/components/design/editor/LeftPanelSearchField";
 import {
   TREE_GRID_ICON_SLOT_CLASS,
+  TREE_GRID_OFFSCREEN_SKIP_CLASS,
   TREE_GRID_ROW_CLASS,
   TreeGridChevron,
   TreeGridLead,
   TreeGridSectionHead,
 } from "@/components/design/TreeGridRow";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Tooltip,
   TooltipContent,
@@ -88,6 +90,13 @@ export type LayersPanelNodeType =
   | "element"
   | "board-element"
   | "unknown";
+
+export interface LayersPanelComponent {
+  name: string;
+  instanceCount: number;
+  sampleFileId: string;
+  sampleNodeId: string;
+}
 
 export interface LayersPanelNode {
   id: string;
@@ -156,6 +165,7 @@ interface LayersPanelMoveIntent {
 export interface LayersPanelLabels {
   title: string;
   screens: string;
+  components: string;
   resizeScreens: string;
   addScreen: string;
   searchPlaceholder: string;
@@ -191,6 +201,10 @@ export interface LayersPanelProps {
   labels?: Partial<LayersPanelLabels>;
   onSearchQueryChange: (query: string) => void;
   onScreenSelect?: (id: string) => void;
+  components?: readonly LayersPanelComponent[];
+  componentsLoading?: boolean;
+  onComponentsExpandedChange?: (expanded: boolean) => void;
+  onComponentSelect?: (component: LayersPanelComponent) => void;
   onAddScreen?: () => void;
   onExpandedIdsChange: (ids: string[]) => void;
   onSelectionChange: (
@@ -310,6 +324,7 @@ function defaultLabels(t: ReturnType<typeof useT>): LayersPanelLabels {
   return {
     title: t("layersPanel.title"),
     screens: t("layersPanel.screens"),
+    components: t("layersPanel.components"),
     resizeScreens: t("layersPanel.resizeScreens"),
     addScreen: t("layersPanel.addScreen"),
     searchPlaceholder: t("layersPanel.searchPlaceholder"),
@@ -786,7 +801,7 @@ export function computeLayerMultiSelectIds(args: {
   } = args;
   const currentSelectedIdSet = new Set(currentSelectedIds);
   let nextIds: string[];
-  let nextAnchor = range ? anchor : id;
+  let nextAnchor = range && anchor ? anchor : id;
   if (range && anchor) {
     let effectiveAnchor = anchor;
     if (selectableVisibleIds.indexOf(effectiveAnchor) < 0) {
@@ -905,6 +920,10 @@ function LayersPanelImpl(
     labels: labelsProp,
     onSearchQueryChange,
     onScreenSelect,
+    components,
+    componentsLoading,
+    onComponentsExpandedChange,
+    onComponentSelect,
     onAddScreen,
     onExpandedIdsChange,
     onSelectionChange,
@@ -960,6 +979,7 @@ function LayersPanelImpl(
     useState<LayersPanelMoveIntent | null>(null);
   const [searchOpen, setSearchOpen] = useState(Boolean(searchQuery));
   const [screensExpanded, setScreensExpanded] = useState(true);
+  const [componentsExpanded, setComponentsExpanded] = useState(false);
   const [layersExpanded, setLayersExpanded] = useState(true);
 
   const roots = useMemo(
@@ -1214,12 +1234,14 @@ function LayersPanelImpl(
   );
 
   const handleCancelRename = useCallback(() => {
+    renameDraftRef.current = "";
     setRenamingId(null);
+    setRenameDraft("");
+    renameOriginalNameRef.current = "";
   }, []);
 
   const renameAdjacentRow = useCallback(
     (id: string, step: 1 | -1) => {
-      commitRename(id);
       const rows = visibleRowsRef.current;
       const index = rows.findIndex((row) => row.node.id === id);
       for (
@@ -1229,10 +1251,12 @@ function LayersPanelImpl(
       ) {
         const { node } = rows[next]!;
         if (node.selectable !== false && node.renamable !== false) {
+          commitRename(id);
           startRename(node);
-          return;
+          return true;
         }
       }
+      return false;
     },
     [commitRename, startRename],
   );
@@ -1485,6 +1509,7 @@ function LayersPanelImpl(
                       }}
                       className={cn(
                         TREE_GRID_ROW_CLASS,
+                        TREE_GRID_OFFSCREEN_SKIP_CLASS,
                         "w-full cursor-default text-start outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--design-focus-ring-color)]",
                         isActive
                           ? "bg-[var(--design-editor-active-row-color)] text-foreground"
@@ -1514,6 +1539,58 @@ function LayersPanelImpl(
                     </button>
                   );
                 })}
+              </div>
+            ) : null}
+          </div>
+        ) : null}
+
+        {onComponentsExpandedChange || (components && components.length > 0) ? (
+          <div
+            data-components-section
+            className="flex max-h-[25%] min-h-0 shrink-0 flex-col overflow-hidden border-b border-[var(--design-editor-panel-divider-color)] pb-1"
+          >
+            <TreeGridSectionHead
+              headerId="components"
+              label={labels.components}
+              expanded={componentsExpanded}
+              onExpandedChange={(expanded) => {
+                setComponentsExpanded(expanded);
+                onComponentsExpandedChange?.(expanded);
+              }}
+            />
+            {componentsExpanded ? (
+              <div className="min-h-0 flex-1 overflow-auto">
+                {componentsLoading ? (
+                  <Skeleton className="mx-2 my-1 h-5" />
+                ) : null}
+                {(components ?? []).map((component) => (
+                  <button
+                    key={component.name}
+                    type="button"
+                    data-component-row={component.name}
+                    className={cn(
+                      TREE_GRID_ROW_CLASS,
+                      "w-full cursor-default text-start text-foreground/85 outline-none hover:bg-[var(--design-editor-layer-hover-color)] hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--design-focus-ring-color)]",
+                    )}
+                    onClick={() => onComponentSelect?.(component)}
+                  >
+                    <TreeGridLead depth={0} />
+                    <span
+                      className={cn(
+                        TREE_GRID_ICON_SLOT_CLASS,
+                        "me-2 text-[var(--design-editor-component-color)]",
+                      )}
+                    >
+                      <IconComponents className="design-ui-icon" />
+                    </span>
+                    <span className="min-w-0 flex-1 truncate">
+                      {component.name}
+                    </span>
+                    <span className="rounded-sm bg-muted px-1 text-[10px] font-normal text-muted-foreground">
+                      {component.instanceCount}
+                    </span>
+                  </button>
+                ))}
               </div>
             ) : null}
           </div>
@@ -1586,6 +1663,15 @@ function LayersPanelImpl(
           hidden={!layersExpanded}
           className="min-h-0 flex-1 overflow-auto overscroll-contain pb-1"
           onDragOver={handleRowsDragOver}
+          onDragLeave={(event) => {
+            const nextTarget = event.relatedTarget;
+            if (
+              !(nextTarget instanceof Node) ||
+              !event.currentTarget.contains(nextTarget)
+            ) {
+              stopAutoScroll();
+            }
+          }}
           onDrop={stopAutoScroll}
           onDragEnd={stopAutoScroll}
         >
@@ -1679,7 +1765,7 @@ interface LayerRowProps {
   renameDraft: string;
   onRenameDraftChange: (value: string) => void;
   onCommitRename: (id: string) => void;
-  onRenameAdjacent: (id: string, step: 1 | -1) => void;
+  onRenameAdjacent: (id: string, step: 1 | -1) => boolean;
   onCancelRename: (id: string) => void;
   onStartRename: (node: LayersPanelNode) => void;
   onRename?: (id: string, name: string) => void;
@@ -1782,7 +1868,6 @@ const LayerRow = memo(function LayerRow({
   );
   const isExpandedWithChildren = hasChildren && isExpanded;
   const activeDrop = activeDropPlacement;
-  const renameCancelledRef = useRef(false);
   const rowElementRef = useRef<HTMLDivElement | null>(null);
   const setRowElement = useCallback(
     (element: HTMLDivElement | null) => {
@@ -2086,7 +2171,7 @@ const LayerRow = memo(function LayerRow({
       aria-expanded={hasChildren ? isExpanded : undefined}
       aria-level={depth + 1}
       aria-selected={selectable ? isSelected : undefined}
-      className="relative w-full min-w-0"
+      className={cn("relative w-full min-w-0", TREE_GRID_OFFSCREEN_SKIP_CLASS)}
       onClick={(event) => {
         if ((event.target as Element).closest("button, input")) return;
         handlePointerSelect(event);
@@ -2218,27 +2303,35 @@ const LayerRow = memo(function LayerRow({
               ref={focusRenameInput}
               value={renameDraft}
               onClick={(event) => event.stopPropagation()}
+              onDoubleClick={(event) => event.stopPropagation()}
               onChange={(event) => onRenameDraftChange(event.target.value)}
               onFocus={(event) => event.currentTarget.select()}
-              onBlur={() => {
-                if (renameCancelledRef.current) {
-                  renameCancelledRef.current = false;
-                  return;
-                }
-                onCommitRename(node.id);
-              }}
+              onBlur={() => onCommitRename(node.id)}
               onKeyDown={(event) => {
                 event.stopPropagation();
-                if (event.key === "Enter") {
+                if (event.nativeEvent.isComposing || event.keyCode === 229)
+                  return;
+                if (event.key === "Enter" || event.key === "Escape") {
                   event.preventDefault();
-                  onCommitRename(node.id);
-                } else if (event.key === "Tab") {
+                  const rowButton = event.currentTarget.parentElement;
+                  if (event.key === "Enter") {
+                    onCommitRename(node.id);
+                  } else {
+                    onCancelRename(node.id);
+                  }
+                  window.requestAnimationFrame(() => {
+                    if (
+                      rowButton?.isConnected &&
+                      document.activeElement === document.body
+                    ) {
+                      rowButton.focus({ preventScroll: true });
+                    }
+                  });
+                } else if (
+                  event.key === "Tab" &&
+                  onRenameAdjacent(node.id, event.shiftKey ? -1 : 1)
+                ) {
                   event.preventDefault();
-                  onRenameAdjacent(node.id, event.shiftKey ? -1 : 1);
-                } else if (event.key === "Escape") {
-                  event.preventDefault();
-                  renameCancelledRef.current = true;
-                  onCancelRename(node.id);
                 }
               }}
               className="h-[var(--design-control-height)] min-w-0 flex-1 rounded-[3px] border border-[var(--design-editor-accent-color)] bg-[var(--design-editor-panel-bg)] px-1 text-xs text-foreground outline-none"

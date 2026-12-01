@@ -36,16 +36,22 @@ export function renderRightSidebarActions({
   reviewUnreadCount: number;
 }) {
   const { t, hostEmbeddedEditor, sessionResolved, isSignedIn } = editorCore;
-  const { rightSidebarWidth, commentsPanelOpen, setCommentsPanelOpen } =
-    editorHistory;
+  const {
+    rightSidebarWidth,
+    commentsPanelOpen,
+    setCommentsPanelOpen,
+    isMobileViewport,
+  } = editorHistory;
 
-  const rightToolbarCompact = rightSidebarWidth < 320;
+  const rightToolbarCompact = isMobileViewport || rightSidebarWidth < 320;
   const hasUnreadComments = reviewUnreadCount > 0;
   const reviewFeedbackControl = renderReviewFeedbackControl(
-    rightSidebarWidth < 360,
+    isMobileViewport || rightSidebarWidth < 360,
   );
   const commentsLabelVisible =
-    rightSidebarWidth >= 280 && reviewFeedbackControl === null;
+    !isMobileViewport &&
+    rightSidebarWidth >= 280 &&
+    reviewFeedbackControl === null;
   const commentsLabel = t("designEditor.columnHead.comments");
   const unreadCommentsLabel = t("designEditor.columnHead.unreadComments");
   const commentsAccessibleName = hasUnreadComments
@@ -92,7 +98,7 @@ export function renderRightSidebarActions({
     >
       <div
         data-design-chrome-region="right-toolbar-actions"
-        className="flex h-[var(--design-column-head-height)] min-w-0 items-center gap-[var(--design-baseline-half)] ps-[var(--design-inspector-section-padding-inline)] pe-[calc(var(--design-baseline-unit)*2)]"
+        className="flex h-[var(--design-column-head-height)] min-w-0 items-center gap-[var(--design-baseline-half)] ps-[var(--design-baseline-unit)] pe-[calc(var(--design-baseline-unit)*2)]"
       >
         {commentsToggle && !commentsLabelVisible ? (
           <Tooltip>
@@ -115,7 +121,7 @@ export function renderRightSidebarActions({
       </div>
 
       {localPreviewRow ? (
-        <div className="min-w-0 px-[var(--design-inspector-section-padding-inline)] pb-[var(--design-baseline-half)]">
+        <div className="min-w-0 px-[var(--design-baseline-unit)] pb-[var(--design-baseline-half)]">
           {localPreviewRow}
         </div>
       ) : null}

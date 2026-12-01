@@ -34,11 +34,37 @@ const mockTagsQuery = vi.hoisted(() => {
   query.orderBy.mockImplementation(() => mockTagRows());
   return query;
 });
+const mockMarkerLimit = vi.hoisted(() => vi.fn(async () => []));
+const mockMarkerQuery = vi.hoisted(() => {
+  const query = {
+    from: vi.fn(),
+    innerJoin: vi.fn(),
+    where: vi.fn(),
+    orderBy: vi.fn(),
+    limit: mockMarkerLimit,
+  };
+  query.from.mockReturnValue(query);
+  query.innerJoin.mockReturnValue(query);
+  query.where.mockReturnValue(query);
+  query.orderBy.mockReturnValue(query);
+  return query;
+});
 const mockPlayerQuery = vi.hoisted(() => ({
   build: null as null | (() => unknown),
 }));
+const mockComments = vi.hoisted(() =>
+  vi.fn(async (_recordingId: string) => [] as unknown[]),
+);
 const mockDb = vi.hoisted(() => ({
   select: vi.fn((selection?: unknown) => {
+    if (
+      selection &&
+      typeof selection === "object" &&
+      "id" in selection &&
+      selection.id === "captureMarkers.id"
+    ) {
+      return mockMarkerQuery;
+    }
     if (!selection) {
       if (!mockPlayerQuery.build) {
         throw new Error("player data query reached before share verification");
@@ -129,11 +155,6 @@ vi.mock("../server/db/index.js", () => ({
       viewerEmail: "recordingViewers.viewerEmail",
     },
     recordingTranscripts: { recordingId: "recordingTranscripts.recordingId" },
-    recordingComments: {
-      recordingId: "recordingComments.recordingId",
-      videoTimestampMs: "recordingComments.videoTimestampMs",
-      createdAt: "recordingComments.createdAt",
-    },
     recordingReactions: {
       recordingId: "recordingReactions.recordingId",
       createdAt: "recordingReactions.createdAt",
@@ -154,6 +175,20 @@ vi.mock("../server/db/index.js", () => ({
       id: "meetings.id",
       title: "meetings.title",
       recordingId: "meetings.recordingId",
+    },
+    captureSessions: {
+      id: "captureSessions.id",
+      recordingId: "captureSessions.recordingId",
+      ownerEmail: "captureSessions.ownerEmail",
+    },
+    captureMarkers: {
+      id: "captureMarkers.id",
+      sessionId: "captureMarkers.sessionId",
+      label: "captureMarkers.label",
+      kind: "captureMarkers.kind",
+      requestedAt: "captureMarkers.requestedAt",
+      mediaTimeMs: "captureMarkers.mediaTimeMs",
+      uncertaintyMs: "captureMarkers.uncertaintyMs",
     },
   },
 }));
@@ -191,6 +226,10 @@ vi.mock("../server/lib/recordings.js", () => ({
   parseSpaceIds: vi.fn(() => []),
   countRecordingViews: (recordingId: string) =>
     mockCountRecordingViews(recordingId),
+}));
+
+vi.mock("../server/lib/recording-comments.js", () => ({
+  listRecordingComments: (recordingId: string) => mockComments(recordingId),
 }));
 
 vi.mock("../server/lib/user-identities.js", () => ({
@@ -233,6 +272,17 @@ describe("get-recording-player-data direct public access", () => {
     );
     mockIsSeekableRepairPending.mockResolvedValue(false);
     mockShareLimit.mockResolvedValue([]);
+    mockMarkerLimit.mockResolvedValue([]);
+  });
+
+  it("does not query capture markers before recording access resolves", async () => {
+    mockResolveAccess.mockResolvedValue(null);
+
+    await expect(action.run({ recordingId: "rec-1" })).rejects.toThrow(
+      "No access to recording rec-1",
+    );
+
+    expect(mockMarkerQuery.from).not.toHaveBeenCalled();
   });
 
   it.each(["admin", "editor", "viewer"] as const)(
@@ -309,13 +359,16 @@ function emptyPlayerQuery() {
 
 describe("get-recording-player-data view count", () => {
   beforeEach(() => {
+    vi.clearAllMocks();
     mockPlayerQuery.build = emptyPlayerQuery;
+    mockComments.mockResolvedValue([]);
     mockCountRecordingViews.mockClear();
     mockCountRecordingViews.mockResolvedValue(0);
     mockIsSeekableRepairPending.mockClear();
     mockIsSeekableRepairPending.mockResolvedValue(false);
     mockResolvePlayerVideoUrl.mockClear();
     mockShareLimit.mockResolvedValue([]);
+    mockMarkerLimit.mockResolvedValue([]);
     mockResolveAccess.mockResolvedValue({
       role: "owner",
       resource: {
@@ -628,30 +681,15 @@ describe("get-recording-player-data view count", () => {
           chaptersJson: "[]",
         },
       });
-      mockPlayerQuery.build = () => {
-        let isCommentsQuery = false;
-        const query: Record<string, unknown> = {};
-        query.from = (table: unknown) => {
-          isCommentsQuery =
-            (table as { videoTimestampMs?: string } | undefined)
-              ?.videoTimestampMs === "recordingComments.videoTimestampMs";
-          return query;
-        };
-        query.where = () => query;
-        query.limit = async () => [];
-        query.orderBy = async () =>
-          isCommentsQuery
-            ? [
-                {
-                  id: "comment-1",
-                  authorEmail: "author@example.com",
-                  authorName: "Author",
-                  content: "Saved comment",
-                },
-              ]
-            : [];
-        return query;
-      };
+      mockComments.mockResolvedValue([
+        {
+          id: "comment-1",
+          authorEmail: "author@example.com",
+          authorName: "Author",
+          content: "Saved comment",
+          mentions: [],
+        },
+      ]);
       const result = await action.run({ recordingId: "rec-1" });
       expect(result.comments.map((comment) => comment.content)).toEqual(
         role === "owner" ? ["Saved comment"] : [],
@@ -678,6 +716,87 @@ describe("get-recording-player-data view count", () => {
     const result = await action.run({ recordingId: "rec-1" });
 
     expect(result.recording.trashedAt).toBe(trashedAt);
+  });
+
+  it("returns only bounded marker presentation data for the authorized recording", async () => {
+    mockMarkerLimit.mockResolvedValueOnce([
+      {
+        id: "marker-1",
+        label: "Menu opened",
+        kind: "observed-endpoint",
+        requestedAt: "2026-09-07T12:00:00.000Z",
+        mediaTimeMs: 1250,
+        uncertaintyMs: 40,
+        ownerEmail: "owner@example.com",
+        secretHash: "do-not-expose",
+      },
+    ]);
+
+    const result = await action.run({ recordingId: "rec-1" });
+
+    expect(result.captureMarkers).toEqual([
+      {
+        id: "marker-1",
+        label: "Menu opened",
+        kind: "observed-endpoint",
+        requestedAt: "2026-09-07T12:00:00.000Z",
+        mediaTimeMs: 1250,
+        uncertaintyMs: 40,
+      },
+    ]);
+    expect(mockMarkerQuery.from).toHaveBeenCalledWith(
+      expect.objectContaining({ id: "captureMarkers.id" }),
+    );
+    expect(mockMarkerQuery.where).toHaveBeenCalledWith({
+      kind: "and",
+      conditions: [
+        {
+          kind: "eq",
+          column: "captureSessions.recordingId",
+          value: "rec-1",
+        },
+        {
+          kind: "eq",
+          column: "captureSessions.ownerEmail",
+          value: "owner@example.com",
+        },
+      ],
+    });
+    expect(mockMarkerLimit).toHaveBeenCalledWith(200);
+    expect(JSON.stringify(result.captureMarkers)).not.toContain("ownerEmail");
+    expect(JSON.stringify(result.captureMarkers)).not.toContain("secretHash");
+  });
+
+  it("never returns capture markers to a viewer of a shared recording", async () => {
+    mockShareLimit.mockResolvedValue([{ id: "share-1" }]);
+    mockResolveAccess.mockResolvedValue({
+      role: "viewer",
+      resource: {
+        id: "rec-1",
+        ownerEmail: "owner@example.com",
+        visibility: "public",
+        password: null,
+        expiresAt: null,
+        status: "ready",
+        chaptersJson: "[]",
+        videoUrl: "https://cdn.example.com/rec-1.webm",
+      },
+    });
+    mockMarkerLimit.mockResolvedValue([
+      {
+        id: "marker-1",
+        label: "Opened the cut menu",
+        kind: "action-intent",
+        requestedAt: "2026-09-07T12:00:00.000Z",
+        mediaTimeMs: 1250,
+        uncertaintyMs: 40,
+      },
+    ]);
+
+    const result = await action.run({ recordingId: "rec-1" });
+
+    expect(result.captureMarkers).toEqual([]);
+    expect(mockMarkerQuery.from).not.toHaveBeenCalled();
   });
 
   it("exposes pending seekable repair state to the player", async () => {
@@ -776,7 +895,7 @@ describe("get-recording-player-data for agents reading a YouTube clip", () => {
     authorEmail: "viewer@example.com",
     authorName: "Viewer",
     content: "This is where it breaks",
-    mentionsJson: "[]",
+    mentions: [],
     videoTimestampMs: 12_000,
     emojiReactionsJson: "{}",
     resolved: false,
@@ -790,22 +909,8 @@ describe("get-recording-player-data for agents reading a YouTube clip", () => {
     mockIsSeekableRepairPending.mockResolvedValue(false);
     mockCountRecordingViews.mockResolvedValue(0);
     mockShareLimit.mockResolvedValue([]);
-    mockPlayerQuery.build = () => {
-      let table: unknown;
-      const query: Record<string, unknown> = {};
-      query.from = (source: unknown) => {
-        table = source;
-        return query;
-      };
-      query.where = () => query;
-      query.orderBy = async () =>
-        (table as { videoTimestampMs?: string })?.videoTimestampMs ===
-        "recordingComments.videoTimestampMs"
-          ? [comment]
-          : [];
-      query.limit = async () => [];
-      return query;
-    };
+    mockPlayerQuery.build = emptyPlayerQuery;
+    mockComments.mockResolvedValue([comment]);
     mockResolveAccess.mockResolvedValue({
       role: "owner",
       resource: {

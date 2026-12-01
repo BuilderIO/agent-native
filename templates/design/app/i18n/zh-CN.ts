@@ -354,6 +354,8 @@ export default {
       blur: "模糊",
       spread: "扩散",
       rotation3d: "3D 旋转",
+      constraints: "约束",
+      absolutePosition: "绝对定位",
       rotationX: "旋转 X",
       rotationY: "旋转 Y",
       perspective: "透视",
@@ -843,6 +845,10 @@ export default {
     exportPreview: {
       rendering: "正在生成预览…",
       failed: "无法生成预览",
+      noPreview: "没有可预览的屏幕",
+      externalPreview: "预览需要实时应用",
+      readOnlyPreview: "只读模式下无法预览",
+      selectionUnresolved: "在此屏幕上找不到所选内容",
     },
     framePresets: {
       title: "画框",
@@ -876,6 +882,7 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription: "一个 HTML 文件；外部资源可能需要网络连接。",
     livePreview: {
       share: "分享实时预览",
       instructions:
@@ -1125,6 +1132,12 @@ export default {
         opacity: "不透明度",
       },
       editColor: "编辑 {{name}} 的颜色",
+      field: {
+        open: "令牌",
+        detach: "分离令牌",
+        primitives: "{{group}}原始令牌",
+        loading: "正在加载令牌…",
+      },
     },
     import: {
       description: "将 Figma 剪贴板 HTML 或独立 HTML 导入为 Design 页面。",
@@ -1244,6 +1257,7 @@ export default {
       "请求已记录。获得批准后，你就可以打开此设计。",
     signInToRequestAccessTitle: "登录以请求访问",
     signInToRequestAccessDescription: "登录或创建账户，向所有者请求访问权限。",
+    designLoadFailed: "无法加载此设计。",
     accessCheckFailed: "无法检查此设计的访问权限。",
     retryAccessCheck: "重试",
     saveAsTemplate: "保存为模板…",
@@ -1271,6 +1285,10 @@ export default {
       help: "帮助",
       docs: "文档",
       joinDiscord: "加入 Discord",
+    },
+    versionHistory: {
+      loadListError: "无法加载版本历史记录",
+      loadVersionError: "无法加载此版本",
     },
     fileMenu: {
       pendingEditsBlocked: "复制前，请先应用或放弃待处理的可视化编辑。",
@@ -1476,6 +1494,8 @@ export default {
     returnToCurrentScreen: "返回当前页面",
     openScreenOverview: "打开页面概览",
     currentScreen: "当前页面",
+    viewSettingOverviewOnly: "在页面概览中可用",
+    viewSettingPageOnly: "打开页面时可用",
     screenOverview: "页面概览",
     devicePreview: "设备预览",
     devices: {
@@ -1778,7 +1798,6 @@ export default {
       undoSkippedConcurrentEdit: "已跳过撤消 — 其他人移动了该内容",
       redoSkippedConcurrentEdit: "已跳过重做 — 其他人移动了该内容",
       saveConflict: "此页面已在别处更改。你的上一次编辑未保存。",
-      versionHistoryUnavailable: "此设计暂无法使用版本历史。您的编辑已保存。",
       removeAutoLayoutFailed: "无法移除自动布局",
       autoLayoutScreensUnsupported: "添加自动布局不适用于页面",
       booleanSubtractUnsupported:
@@ -1841,11 +1860,16 @@ export default {
     toggleCommentsHide: "隐藏评论",
     sendTo: "发送到",
     sendToAgents: "智能体",
+    pasteUnavailable: "复制一个图层或图片后即可粘贴",
+    pasteToReplaceUnavailable: "仅复制一个图层或图片即可替换所选内容",
+    pastePropsUnavailable: "复制图层的属性后即可粘贴",
+    removeAutoLayoutUnavailable: "所选内容未使用自动布局",
     copyAgentPrompt: "复制智能体提示词",
   },
   layersPanel: {
     title: "图层",
     screens: "页面",
+    components: "组件",
     resizeScreens: "调整页面区域大小",
     thumbnail: "缩略图",
     addScreen: "添加页面",
@@ -1875,6 +1899,7 @@ export default {
     bringToFront: "置于顶层",
     sendBackward: "下移一层",
     sendToBack: "置于底层",
+    arrangeUnavailable: "请在可编辑的设计中选择一个图层以调整顺序",
     pasteToReplace: "粘贴替换",
     frameSelection: "创建画框",
     flipHorizontal: "水平翻转",

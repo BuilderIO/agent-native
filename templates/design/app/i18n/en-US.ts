@@ -291,6 +291,8 @@ export default {
       blur: "Blur",
       spread: "Spread",
       rotation3d: "3D rotation",
+      constraints: "Constraints",
+      absolutePosition: "Absolute position",
       rotationX: "Rotate X",
       rotationY: "Rotate Y",
       perspective: "Perspective",
@@ -781,6 +783,10 @@ export default {
     exportPreview: {
       rendering: "Rendering preview…",
       failed: "Preview unavailable",
+      noPreview: "No screen to preview",
+      externalPreview: "Preview needs the live app",
+      readOnlyPreview: "Preview unavailable in read-only mode",
+      selectionUnresolved: "Selection not found on this screen",
     },
     framePresets: {
       title: "Frame",
@@ -814,6 +820,8 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription:
+      "One HTML file; external assets may require a connection.",
     livePreview: {
       share: "Share live preview",
       instructions:
@@ -1077,6 +1085,12 @@ export default {
         opacity: "Opacity",
       },
       editColor: "Edit color for {{name}}",
+      field: {
+        open: "Tokens",
+        detach: "Detach token",
+        primitives: "{{group}} primitives",
+        loading: "Loading tokens…",
+      },
     },
     import: {
       description:
@@ -1210,6 +1224,7 @@ export default {
     signInToRequestAccessTitle: "Sign in to request access",
     signInToRequestAccessDescription:
       "Sign in or create an account to request access from the owner.",
+    designLoadFailed: "Could not load this design.",
     accessCheckFailed: "Could not check access to this design.",
     retryAccessCheck: "Try again",
     saveAsTemplate: "Save as template…",
@@ -1238,6 +1253,10 @@ export default {
       help: "Help",
       docs: "Docs",
       joinDiscord: "Join Discord",
+    },
+    versionHistory: {
+      loadListError: "Couldn't load version history",
+      loadVersionError: "Couldn't load this version",
     },
     fileMenu: {
       pendingEditsBlocked:
@@ -1446,6 +1465,8 @@ export default {
     returnToCurrentScreen: "Return to current page",
     openScreenOverview: "Open page overview",
     currentScreen: "Current page",
+    viewSettingOverviewOnly: "Available in page overview",
+    viewSettingPageOnly: "Available when a page is open",
     screenOverview: "Page overview",
     devicePreview: "Device preview",
     devices: {
@@ -1763,8 +1784,6 @@ export default {
       redoSkippedConcurrentEdit: "Skipped a redo — someone else moved that",
       saveConflict:
         "This page changed elsewhere. Your last edit was not saved.",
-      versionHistoryUnavailable:
-        "Version history is unavailable for this design. Your edit was still saved.",
       removeAutoLayoutFailed: "Couldn't remove auto layout",
       autoLayoutScreensUnsupported: "Add auto layout doesn't apply to pages",
       booleanSubtractUnsupported:
@@ -1843,11 +1862,17 @@ export default {
     toggleCommentsHide: "Hide comments",
     sendTo: "Send to",
     sendToAgents: "Agents",
+    pasteUnavailable: "Copy a layer or image to paste it",
+    pasteToReplaceUnavailable:
+      "Copy one layer or image to replace the selection",
+    pastePropsUnavailable: "Copy properties from a layer to paste them",
+    removeAutoLayoutUnavailable: "The selection doesn't use auto layout",
     copyAgentPrompt: "Copy agent prompt",
   },
   layersPanel: {
     title: "Layers",
     screens: "Pages",
+    components: "Components",
     resizeScreens: "Resize pages section",
     thumbnail: "Thumbnail",
     addScreen: "Add page",
@@ -1877,6 +1902,7 @@ export default {
     bringToFront: "Bring to front",
     sendBackward: "Send backward",
     sendToBack: "Send to back",
+    arrangeUnavailable: "Select a layer in an editable design to reorder it",
     pasteToReplace: "Paste to replace",
     frameSelection: "Frame selection",
     flipHorizontal: "Flip horizontal",

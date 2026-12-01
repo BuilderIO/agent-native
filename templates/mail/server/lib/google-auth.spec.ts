@@ -10,7 +10,10 @@ import {
   getRequestContext,
   runWithRequestContext,
 } from "@agent-native/core/server";
-import { resolveWorkspaceConnectionForApp } from "@agent-native/core/workspace-connections";
+import {
+  reconcileGoogleSuiteAfterAppSignIn,
+  resolveWorkspaceConnectionForApp,
+} from "@agent-native/core/workspace-connections";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const archiveCacheMocks = vi.hoisted(() => ({
@@ -175,6 +178,10 @@ vi.mock("../db/index.js", async (importOriginal) => {
 
 vi.mock("@agent-native/core/workspace-connections", () => ({
   resolveWorkspaceConnectionForApp: vi.fn(),
+  reconcileGoogleSuiteAfterAppSignIn: vi.fn(async () => ({
+    ok: true as const,
+    connected: [],
+  })),
 }));
 
 vi.mock("./provider-api.js", () => ({
@@ -2780,6 +2787,10 @@ describe("Google OAuth URL construction", () => {
       "owner@example.com",
       "owner@example.com",
     );
+    expect(reconcileGoogleSuiteAfterAppSignIn).toHaveBeenCalledWith({
+      accountId: "owner@example.com",
+      ownerEmail: "owner@example.com",
+    });
   });
 });
 

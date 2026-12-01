@@ -10,6 +10,7 @@ import type {
 } from "./github-source";
 import type { NfmFidelityReport } from "./nfm";
 import type {
+  DocumentPropertyOption,
   DocumentPropertyOptions,
   DocumentPropertyType,
   DocumentPropertyValue,
@@ -411,6 +412,9 @@ export interface ConfigureDocumentPropertyRequest {
   databaseId: string;
   name: string;
   type: DocumentPropertyType;
+  expectedType?: DocumentPropertyType;
+  expectedOptions?: Array<Pick<DocumentPropertyOption, "id" | "name">>;
+  expectedName?: string;
   description?: string;
   icon?: IconValue | null;
   visibility?: DocumentPropertyVisibility;
@@ -1046,6 +1050,7 @@ export interface ContentDatabaseSourceBodyChange {
   sidecarsJson?: string | null;
   warnings?: string[];
   textOnly?: boolean;
+  currentEmpty?: true;
 }
 
 export interface ContentDatabaseSourceReviewEvent {
@@ -1513,6 +1518,7 @@ export interface SubmitContentDatabaseFormRequest {
   content?: string;
   propertyEntries?: Array<{ property: string; value: unknown }>;
   propertyValues?: Record<string, unknown>;
+  idempotencyKey?: string;
 }
 
 export interface SubmitContentDatabaseFormResponse {
@@ -1532,6 +1538,8 @@ export interface DuplicateDatabaseItemRequest {
   documentId?: string;
   title?: string;
 }
+
+export const DATABASE_ROW_BATCH_LIMIT = 100;
 
 export interface DatabaseItemsBatchRequest {
   databaseId?: string;
@@ -1996,6 +2004,8 @@ export type BuilderArticleAutosaveReason =
   | "builder_editor_changes"
   | "checking_last_save"
   | "another_save_running"
+  | "builder_body_unread"
+  | "builder_body_unreadable"
   | "published"
   | "needs_review"
   | "edit_conflict"
@@ -2081,6 +2091,7 @@ export interface PreviewBuilderSourceReviewRequest {
   documentIds?: string[];
   bodyComparison?: "text" | "blocks";
   batchSize?: number;
+  quickStart?: boolean;
 }
 
 export interface PreviewBuilderSourceReviewResponse {

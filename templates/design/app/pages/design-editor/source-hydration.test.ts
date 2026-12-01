@@ -7,7 +7,12 @@ import { describe, expect, it, vi } from "vitest";
 const callAction = vi.hoisted(() => vi.fn());
 vi.mock("@agent-native/core/client/hooks", () => ({ callAction }));
 
-import { eagerSourceIds, SourceHydration } from "./source-hydration";
+import {
+  EAGER_SOURCE_MAX_BYTES,
+  EAGER_SOURCE_MAX_FILE_BYTES,
+  eagerSourceIds,
+  SourceHydration,
+} from "./source-hydration";
 import { useDesignSourceHydration } from "./use-design-source-hydration";
 
 describe("SourceHydration", () => {
@@ -134,6 +139,47 @@ describe("SourceHydration", () => {
     await loader.request("b");
     expect(read).toHaveBeenCalledOnce();
   });
+  it("drops cached bodies and aborts in-flight reads when the loader is disposed", async () => {
+    let signal: AbortSignal | undefined;
+    let finish: (() => void) | undefined;
+    const read = vi.fn(
+      (_id: string, readSignal?: AbortSignal) =>
+        new Promise<{ content: string; updatedAt: string }>(
+          (resolve, reject) => {
+            signal = readSignal;
+            readSignal?.addEventListener(
+              "abort",
+              () => reject(readSignal.reason),
+              {
+                once: true,
+              },
+            );
+            finish = () => resolve({ content: "late", updatedAt: "1" });
+          },
+        ),
+    );
+    const loader = new SourceHydration(read, () => {}, 1);
+    loader.sync([
+      { id: "cached", updatedAt: "1" },
+      { id: "pending", updatedAt: "1" },
+    ]);
+    loader.prime("cached", { content: "cached HTML", updatedAt: "1" });
+    const pending = loader.request("pending");
+    await vi.waitFor(() => expect(read).toHaveBeenCalledOnce());
+    expect(loader.get("cached").status).toBe("ready");
+
+    try {
+      loader.dispose();
+      expect(loader.get("cached")).toEqual({ status: "unloaded" });
+      expect(signal?.aborted).toBe(true);
+      await pending;
+      expect(loader.get("pending")).toEqual({ status: "unloaded" });
+    } finally {
+      finish?.();
+      await pending;
+    }
+  });
+
   it("bounds concurrent reads and releases queued demand", async () => {
     const releases: Array<() => void> = [];
     let active = 0;
@@ -638,6 +684,31 @@ describe("eagerSourceIds", () => {
       ),
     ).toEqual([]);
   });
+
+  it("defers dense boards to on-demand hydration when total or single-screen bytes exceed eager caps", () => {
+    const dense10 = Array.from({ length: 10 }, (_, i) => ({
+      id: `s-${i}`,
+      contentBytes: Math.ceil(EAGER_SOURCE_MAX_BYTES / 10) + 1,
+    }));
+    expect(eagerSourceIds(dense10)).toEqual([]);
+
+    const singleDenseScreen = [
+      { id: "heavy", contentBytes: EAGER_SOURCE_MAX_FILE_BYTES + 1 },
+      { id: "light", contentBytes: 1024 },
+    ];
+    expect(eagerSourceIds(singleDenseScreen)).toEqual([]);
+
+    const withinCaps = Array.from({ length: 4 }, (_, i) => ({
+      id: `ok-${i}`,
+      contentBytes: EAGER_SOURCE_MAX_FILE_BYTES,
+    }));
+    expect(eagerSourceIds(withinCaps)).toEqual([
+      "ok-0",
+      "ok-1",
+      "ok-2",
+      "ok-3",
+    ]);
+  });
 });
 
 it("rejects a queued source lease when its editor unmounts", async () => {
@@ -688,6 +759,9 @@ it("rejects a queued source lease when its editor unmounts", async () => {
   });
   await outcome;
   expect(callAction).toHaveBeenCalledTimes(4);
+  for (const [, , options] of callAction.mock.calls) {
+    expect(options.signal?.aborted).toBe(true);
+  }
   releases.forEach((release) => release());
   await Promise.all(active);
 });

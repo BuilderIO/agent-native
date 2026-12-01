@@ -355,14 +355,44 @@ test.describe("keyboard selection traversal", () => {
   test("Tab selects the next sibling", async ({ app, page }) => {
     const id = await newDesign(app);
     await openEditor(page, id);
-    await selectViaTree(page, "Kid One");
+    const first = layerRow(page, "Kid One").locator("[data-layer-row-button]");
+    const second = layerRow(page, "Kid Two").locator("[data-layer-row-button]");
+    await first.click();
+    await expect(first).toBeFocused();
     await page.keyboard.press("Tab");
-    await page.waitForTimeout(1500);
-    const name = await selectedLayerName(page);
-    expect(
-      name,
-      `Tab should select the next sibling. Selection is "${name}".`,
-    ).toBe("Kid Two");
+    await expect.poll(() => selectedLayerName(page)).toBe("Kid Two");
+    await expect(second).toBeFocused();
+
+    await page.keyboard.press("F2");
+    const rename = page.getByRole("textbox", { name: "Rename layer" });
+    await expect(rename).toHaveValue("Kid Two");
+    await rename.press("Escape");
+  });
+
+  test("Tab and Shift+Tab select siblings after a canvas click", async ({
+    app,
+    page,
+  }) => {
+    await openSeeded(app);
+    const kid = await app.pagePoint(72, 105);
+    await page.keyboard.down(MOD);
+    await page.mouse.click(kid.x, kid.y);
+    await page.keyboard.up(MOD);
+    await expect.poll(() => app.selectedLayers()).toEqual(["Kid One"]);
+
+    await page.keyboard.press("Tab");
+    await expect.poll(() => app.selectedLayers()).toEqual(["Kid Two"]);
+    await page.keyboard.press("Shift+Tab");
+    await expect.poll(() => app.selectedLayers()).toEqual(["Kid One"]);
+
+    const search = page.locator('[data-layers-panel-action="search"]');
+    const collapse = page.locator('[data-layers-panel-action="collapse"]');
+    await search.focus();
+    await page.keyboard.press("Tab");
+    await expect(collapse).toBeFocused();
+    await page.keyboard.press("Shift+Tab");
+    await expect(search).toBeFocused();
+    await expect.poll(() => app.selectedLayers()).toEqual(["Kid One"]);
   });
 
   test("Shift+Tab selects the previous sibling", async ({ app, page }) => {
@@ -1144,6 +1174,7 @@ test.describe("groups", () => {
       name: "Opacity",
       exact: true,
     });
+    await opacity.hover({ trial: true });
     const box = await opacity.boundingBox();
     if (!box) throw new Error("Selection color opacity slider is missing");
     const startX = box.x + box.width * 0.9;
@@ -1433,7 +1464,7 @@ test.describe("groups", () => {
     await openEditor(page, id);
     const heading = (name: string) =>
       page.getByRole("heading", { name, exact: true });
-    const cornerRadius = page.getByRole("textbox", {
+    const cornerRadius = page.getByRole("combobox", {
       name: "Corner radius",
       exact: true,
     });
@@ -1452,7 +1483,7 @@ test.describe("groups", () => {
     await expect(heading("Stroke")).toHaveCount(0);
     await expect(cornerRadius).toHaveCount(0);
     await expect(
-      page.getByRole("textbox", { name: "Opacity", exact: true }),
+      page.getByRole("combobox", { name: "Opacity", exact: true }),
     ).toBeVisible();
   });
 

@@ -59,6 +59,8 @@ import {
 import { assertAgentsMayEditPageText } from "./_document-agent-lock.js";
 import {
   assertCollectionAcceptsNewRows,
+  assertLocalFolderAllowsPageEdit,
+  assertLocalFolderAllowsPagesEdit,
   assertSourceAllowsPageEdit,
 } from "./_document-source.js";
 import {
@@ -664,7 +666,7 @@ function strictDate(
   };
 }
 
-async function strictValue(
+export async function strictValue(
   definition: DefinitionRow,
   value: unknown,
 ): Promise<DocumentPropertyValue> {
@@ -806,9 +808,14 @@ async function normalizePatch(
   return normalized;
 }
 
-async function ensureNaturalKeyClaim(
+export async function ensureNaturalKeyClaim(
   db: Db,
-  context: MutationContext,
+  context: {
+    database: Pick<
+      DatabaseRow,
+      "id" | "naturalKeyPropertyId" | "ownerEmail" | "orgId"
+    >;
+  },
   args: {
     itemId: string;
     documentId: string;
@@ -1468,6 +1475,7 @@ async function writeRowTitle(
   args: { title: string; expectedRowRevision: string },
 ) {
   assertSourceAllowsPageEdit(before.document);
+  await assertLocalFolderAllowsPageEdit(before.document, "edit", tx);
   const [updatedDocument] = await tx
     .update(schema.documents)
     .set({
@@ -2717,7 +2725,10 @@ async function patchRowsInsideTransaction(
     }
     const titleChanged =
       row.title !== undefined && row.title.trim() !== snapshot.document.title;
-    if (titleChanged) assertAgentsMayEditPageText(snapshot.document, ctx);
+    if (titleChanged) {
+      assertSourceAllowsPageEdit(snapshot.document);
+      assertAgentsMayEditPageText(snapshot.document, ctx);
+    }
     return {
       documentId: row.documentId,
       snapshot,
@@ -2732,6 +2743,10 @@ async function patchRowsInsideTransaction(
     plan.titleChanged
       ? [{ index, snapshot: plan.snapshot, title: rows[index].title!.trim() }]
       : [],
+  );
+  await assertLocalFolderAllowsPagesEdit(
+    tx,
+    titleWrites.map((write) => write.snapshot.document.id),
   );
   const staleTitles: RowPatchIssue[] = [];
   for (const chunk of chunked(titleWrites, ROW_PATCH_WRITE_CHUNK)) {

@@ -194,13 +194,87 @@ set `agentNativeSignups.eventsTable` and `maxBytesBilled` with
 `estimate-content-signups-cost` and `step: "agent_native_signups"`, which
 prices the first run's 90-day backfill. Later runs read back three days.
 
+The `daily_dev` step writes `daily_dev_sessions` per article: GA4 sessions
+that landed on it with daily.dev's `via=dailydev` tag or from a daily.dev
+session source, read from the collection's GA4 property, so it needs nothing
+else and reads back three days like pageviews. Like pageviews, it writes a 0
+for each article on each day it reads, so a count GA4 later drops is cleared.
+The `youtube` step stores every video on `youtube.channels` (channel IDs or
+`@handles`, set with `configure-content-collection --youtubeChannels`) as a
+`youtube` item and writes `youtube_views`, `youtube_likes` and
+`youtube_comments`: counts to date, dated the day they were read, with the
+channel's ID in the item's `metadata.channelId`. A count the channel hides has
+no row, so the Videos table shows only counts from a video's newest read.
+Views gained is the difference between two reads, and a video first read
+after its channel's first read (by channel ID) starts from 0, as the YouTube
+tab does. A successful read stamps every video it returns with an
+`updated_at` after the run started, so the tab takes the videos stamped since
+the newest successful `youtube` run started as that read: its chart shows only
+channels that read covered, and its Videos table only videos it covered, so a
+channel taken off `youtube.channels` or a deleted video drops off while its
+rows stay stored. It needs
+`YOUTUBE_API_KEY` under Data Sources → YouTube, stays off until turned on,
+reports `not_configured` without channels or a key, and costs about one
+quota unit per 25 videos of the key's free 10,000 a day. A run whose channels
+have more than 10,000 videos in all fails rather than storing part of them.
+
+The `x` step reads posts through the official X API v2 with the app-only
+Bearer token saved as `TWITTER_BEARER_TOKEN` under Data Sources → X / Twitter.
+Set it with `configure-content-collection --x --xAccounts --xLinks --xTerms`:
+each account is `{ handle, allPosts }`, listed once in any case, and a post
+counts when its account has `allPosts`, when a link's expanded or unwound
+address is under one of `xLinks` (a host, or a host and path such as
+`builder.io/blog`), or when its text names one of `xTerms` as a whole word (a
+term with anything besides letters and spaces in any case, others only in
+their own case, with U+2010 and U+2011 read as hyphens; a term that is a valid
+X handle, such as `@builderio`, also matches a link to exactly that account's
+profile or one of its posts, so quotes of its posts count). Reposts and
+replies are never read. Every post read is stored as an `x` item with
+`relevance` `counted` or `not_counted` and `metadata.countedBy`; each account
+is an `x` item with `relevance` `account` whose metadata holds where its
+timeline reading stands and, in `coveredRunId`, the newest successful run that
+covered it, written only as that run succeeds. The X panels read only the
+accounts the newest successful `x` run covered, so a failed or stopped run
+never changes what they show. Only counted posts get `x_views`, `x_likes`,
+`x_reposts`, `x_replies`, `x_quotes`, `x_bookmarks` and `x_age_hours`
+snapshots, when first seen and once more in the 30 hours after each of 1, 3, 7
+and 30 days old. Each
+page is saved as it is read, so a run that stops keeps what it read and the
+next run reads on. X bills each post ($0.005) and account ($0.010) it returns,
+so before each request a run reserves the request's most in its `cost_usd`,
+then lowers it to the posts X returned, or to nothing when X refused the
+request (401, 402, 429 or a 403 X explains) without data; any other answer
+keeps its reservation, since it doesn't show what X billed. Runs stop as
+`cost_limited` (`x_monthly_cap`) before the `x` runs' spend this UTC calendar
+month would pass $25, skipping 30-day re-reads first when the month-end
+projection would pass it. That cap covers only this collection; the app's
+spending limit in the X console covers everything else using the token. A run
+sends nothing in the last 2 minutes of a UTC month, and each request gives up
+after 60 seconds, so its reads are billed in the month that reserved them;
+the Sources table counts the month in UTC whatever the database's time zone.
+A post without all six `public_metrics` counts fails the run as
+`x_fields_missing`. The first run reads back 30 days. A run reads at most 8
+pages of an account, and X serves only an account's 800 newest posts without
+replies; the run's detail says when either may have left posts unread, or
+when X said an account had older posts left and then returned none. A page
+that comes back with errors or posts withheld is kept but never moves the
+account's newest-read mark, so the next run reads it again. It
+stays off until turned on and reports `not_configured` without accounts, a
+counting rule or a token. A changed rule applies only to posts read after the
+change, and a run whose settings change midway keeps the pages it saved before
+and stops as `content_config_changed`.
+
 The catalog's "Content" dashboard (`content-view`) is the reference for these
 tables: start from its panels before writing new content SQL. Its Missing
 data callout has no `tab`, so it shows on every tab. It joins the expected
 sources to their latest run in the last 30 days, so it names each source whose
 run failed, hit the cost cap or isn't connected, and each one with no run in
 that window; keep that pattern rather than letting a missing row read as
-"nothing missing". The
+"nothing missing". YouTube and X, which are off by default, are named only
+once they have run; a run row can't show X was turned off since, so a failed
+X run stays named for 30 days. Its YouTube and X panels show only the
+channels and accounts whose items were updated since the newest succeeded run
+started. The
 first-party SQL policy rejects functions outside its allow-list (for example
 `concat_ws`) and reads `CASE (` as a function call, so join a status column
 instead of a scalar subquery inside `CASE`. Its parser also rejects `VALUES`
@@ -208,7 +282,9 @@ lists and `IS DISTINCT FROM`: list fixed rows with `SELECT … UNION ALL` and
 compare with `COALESCE(x, '') <> …`. Its daily signups chart uses wide
 rows (`yKeys`), not `pivot`: a pivot fills a missing series with 0, so an
 uncollected day would draw as a zero instead of a gap. Pivot only where a
-missing row is a real zero, like an author's week without signups. Each daily
+missing row is a real zero, like an author's week without signups. A pivoted
+daily line or area is also filled through today; the YouTube chart is stacked
+bars, which aren't filled, because its days end before today. Each daily
 chart's "Since collection began" starts at the first day of its own metric, so
 16 months of search history doesn't stretch the signups charts. Its Search tab
 has clicks per full month since collection began, each article's clicks

@@ -20,8 +20,11 @@ function tagEndIndex(html: string, start: number): number {
   return -1;
 }
 
+const TAG_NAME = /[A-Za-z][\w:-]*/y;
+
 function tagNameAt(html: string, start: number): string | null {
-  const match = /^[A-Za-z][\w:-]*/.exec(html.slice(start));
+  TAG_NAME.lastIndex = start;
+  const match = TAG_NAME.exec(html);
   return match?.[0]?.toLowerCase() ?? null;
 }
 

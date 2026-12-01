@@ -96,11 +96,12 @@ import {
   AgentPanelTabCloseButton,
   closeAgentPanelTabOnKey,
 } from "./AgentPanelThreadTabs.js";
-import type {
-  AssistantChatProps,
-  AssistantChatHandle,
-  AssistantChatSnapshotSaveSource,
-  AssistantChatSendOptions,
+import {
+  AGENT_RESOURCE_CONTEXT_KEY,
+  type AssistantChatProps,
+  type AssistantChatHandle,
+  type AssistantChatSnapshotSaveSource,
+  type AssistantChatSendOptions,
 } from "./chat/surface-types.js";
 import { fallbackChatTitle } from "./fallback-chat-title.js";
 import {
@@ -475,7 +476,7 @@ function buildResourceContextItem(
   const label = scope.label?.trim();
   const marker = `Resource context: ${scope.type}:${scope.id}`;
   return {
-    key: scope.contextKey?.trim() || "agent-current-resource-context",
+    key: scope.contextKey?.trim() || AGENT_RESOURCE_CONTEXT_KEY,
     title: label || type.replace(/^./, (character) => character.toUpperCase()),
     ...(contextNamespace ? { contextNamespace } : {}),
     context: [
@@ -2142,6 +2143,7 @@ export function MultiTabAssistantChat({
     // are removed from the sidebar on load but remain accessible via history.
     const now = Date.now();
     const isStale = (id: string) => {
+      if (id === urlThreadIdRef.current) return false;
       const thread = threadMap.get(id);
       return thread
         ? now - thread.updatedAt > STALE_THREAD_THRESHOLD_MS
@@ -2204,6 +2206,7 @@ export function MultiTabAssistantChat({
     const activeThread = threads.find((thread) => thread.id === activeThreadId);
     if (
       activeThread &&
+      activeThreadId !== urlThreadIdRef.current &&
       Date.now() - activeThread.updatedAt > STALE_THREAD_THRESHOLD_MS
     ) {
       return;

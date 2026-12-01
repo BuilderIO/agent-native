@@ -77,6 +77,7 @@ import {
   IconPlus,
   IconPlugConnected,
   IconSearch,
+  IconSparkles,
   IconSquareCheck,
   IconUpload,
   IconX,
@@ -160,13 +161,23 @@ import {
   useDeleteDocumentProperty,
   useDocumentProperties,
   useDuplicateDocumentProperty,
+  propertyReadPrecondition,
   useSetBuilderEntryStatus,
   useSetDocumentProperty,
 } from "@/hooks/use-document-properties";
+import {
+  isStalePropertyRead,
+  optionRemovalErrorMessage,
+} from "@/lib/content-action-errors";
 import { cn } from "@/lib/utils";
 
 import { ContentIcon } from "../icons/ContentIcon";
 import { BuilderArticleAutosavePanel } from "./database-sources/BuilderArticleAutosave";
+import {
+  ColumnFillCellActions,
+  columnFillCellLabel,
+  useColumnFillCell,
+} from "./database/column-fill";
 import { ColumnPresentationMenuItems } from "./database/DatabaseColumnPresentation";
 import {
   clearDatabaseFiltersForColumn,
@@ -938,7 +949,10 @@ type PropertyMetadataSnapshot = Pick<
 
 export function createPropertyMetadataUpdateQueue(
   initialMetadata: PropertyMetadataSnapshot,
-  persist: (metadata: PropertyMetadataSnapshot) => Promise<unknown>,
+  persist: (
+    metadata: PropertyMetadataSnapshot,
+    base: PropertyMetadataSnapshot,
+  ) => Promise<unknown>,
 ) {
   let current = initialMetadata;
   let tail: Promise<unknown> = Promise.resolve();
@@ -947,12 +961,18 @@ export function createPropertyMetadataUpdateQueue(
     replace(metadata: PropertyMetadataSnapshot) {
       current = metadata;
     },
-    enqueue(
+    amend(
       update: (metadata: PropertyMetadataSnapshot) => PropertyMetadataSnapshot,
     ) {
       current = update(current);
+    },
+    enqueue(
+      update: (metadata: PropertyMetadataSnapshot) => PropertyMetadataSnapshot,
+    ) {
+      const base = current;
+      current = update(current);
       const snapshot = current;
-      tail = tail.catch(() => undefined).then(() => persist(snapshot));
+      tail = tail.catch(() => undefined).then(() => persist(snapshot, base));
       return tail;
     },
   };
@@ -964,6 +984,15 @@ export function removePropertyOption(
 ) {
   const nextOptions = options.filter((option) => option.id !== optionId);
   return nextOptions.length === options.length ? options : nextOptions;
+}
+
+export function restorePropertyOption(
+  options: DocumentPropertyOption[],
+  option: DocumentPropertyOption,
+  index: number,
+) {
+  if (options.some((candidate) => candidate.id === option.id)) return options;
+  return [...options.slice(0, index), option, ...options.slice(index)];
 }
 
 export function formatPropertyDateInputValue(value: DocumentProperty["value"]) {
@@ -1616,6 +1645,7 @@ export function PropertyManagementPopover({
   icon: Icon,
   triggerClassName,
   iconClassName,
+  labelClassName,
   triggerTrailing,
   sourceField,
   sourceAttached = false,
@@ -1628,6 +1658,7 @@ export function PropertyManagementPopover({
   onMoveRight,
   onHide,
   hideDisabled,
+  onFillWithAi,
   popoverContainer,
 }: {
   property: DocumentProperty;
@@ -1637,6 +1668,7 @@ export function PropertyManagementPopover({
   icon: Icon;
   triggerClassName?: string;
   iconClassName?: string;
+  labelClassName?: string;
   triggerTrailing?: ReactNode;
   sourceField?: ContentDatabaseSource["fields"][number] | null;
   sourceAttached?: boolean;
@@ -1649,6 +1681,7 @@ export function PropertyManagementPopover({
   onMoveRight?: () => void | Promise<void>;
   onHide?: () => void | Promise<void>;
   hideDisabled?: boolean;
+  onFillWithAi?: (() => void) | undefined;
   popoverContainer?: HTMLElement | null | undefined;
 }) {
   const t = useT();
@@ -1751,7 +1784,10 @@ export function PropertyManagementPopover({
     property.definition.options.options ?? [],
   );
   const persistMetadataSnapshotRef = useRef<
-    (metadata: PropertyMetadataSnapshot) => Promise<unknown>
+    (
+      metadata: PropertyMetadataSnapshot,
+      base: PropertyMetadataSnapshot,
+    ) => Promise<unknown>
   >(async () => undefined);
   const metadataUpdateQueueRef = useRef(
     createPropertyMetadataUpdateQueue(
@@ -1763,7 +1799,7 @@ export function PropertyManagementPopover({
         options: property.definition.options,
         icon: property.definition.icon ?? null,
       },
-      (metadata) => persistMetadataSnapshotRef.current(metadata),
+      (metadata, base) => persistMetadataSnapshotRef.current(metadata, base),
     ),
   );
   const propertyNameInputRef = useRef<HTMLInputElement>(null);
@@ -1836,11 +1872,12 @@ export function PropertyManagementPopover({
     }));
   }
 
-  persistMetadataSnapshotRef.current = (metadata) =>
+  persistMetadataSnapshotRef.current = (metadata, base) =>
     configure.mutateAsync({
       id: property.definition.id,
       documentId,
       ...metadata,
+      ...propertyReadPrecondition(base),
     });
 
   const optionDragSensors = useSensors(
@@ -1922,9 +1959,32 @@ export function PropertyManagementPopover({
   }
 
   async function removeOption(id: string) {
-    await updateOptions((options) =>
-      options.filter((option) => option.id !== id),
-    );
+    const removed = optionsDraft.find((option) => option.id === id);
+    if (!removed) return;
+    const index = optionsDraft.indexOf(removed);
+    const restore = (options: DocumentPropertyOption[]) =>
+      restorePropertyOption(options, removed, index);
+    try {
+      await updateOptions((options) => removePropertyOption(options, id));
+    } catch (error) {
+      setOptionsDraft(restore);
+      metadataUpdateQueueRef.current.amend((current) => ({
+        ...current,
+        options: {
+          ...current.options,
+          options: restore(current.options.options ?? []),
+        },
+      }));
+      if (isStalePropertyRead(error)) return;
+      reportWriteFailure(error, {
+        label: optionRemovalErrorMessage(error, {
+          inUse: t("editor.properties.optionInUse", { name: removed.name }),
+          keptByRule: t("editor.properties.optionKeptByRule", {
+            name: removed.name,
+          }),
+        }),
+      });
+    }
   }
 
   async function renameOption(id: string, optionName: string) {
@@ -1975,7 +2035,10 @@ export function PropertyManagementPopover({
               property={property}
               className={cn("size-4 shrink-0", iconClassName)}
             />
-            <span className="truncate" data-property-label="">
+            <span
+              className={cn("truncate", labelClassName)}
+              data-property-label=""
+            >
               {property.definition.name}
             </span>
             {triggerTrailing}
@@ -2002,6 +2065,17 @@ export function PropertyManagementPopover({
               >
                 {t("editor.properties.editField")}
               </DropdownMenuItem>
+              {onFillWithAi ? (
+                <DropdownMenuItem
+                  data-column-fill-menu-item
+                  onSelect={() => {
+                    requestAnimationFrame(() => onFillWithAi());
+                  }}
+                >
+                  <IconSparkles className="size-4" aria-hidden="true" />
+                  {t("database.fillWithAi")}
+                </DropdownMenuItem>
+              ) : null}
               <DropdownMenuSeparator />
               <DropdownMenuSub>
                 <DropdownMenuSubTrigger>
@@ -2723,10 +2797,16 @@ export function PropertyValuePopover({
 }) {
   const t = useT();
   const [open, setOpen] = useState(false);
+  const fillStatusId = useId();
+  const fillCell = useColumnFillCell(property.definition.id, documentId);
+  const fillStatus = fillCell
+    ? columnFillCellLabel(t, fillCell.cell.status)
+    : null;
 
   const editLabel = t("editor.properties.editProperty", {
     name: property.definition.name,
   });
+  const describedBy = fillStatus ? fillStatusId : undefined;
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -2749,6 +2829,7 @@ export function PropertyValuePopover({
               <button
                 type="button"
                 aria-label={editLabel}
+                aria-describedby={describedBy}
                 className="shrink-0 rounded p-0.5 text-muted-foreground opacity-0 hover:text-foreground focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring group-focus-within:opacity-100 group-hover:opacity-100 aria-expanded:opacity-100"
               >
                 <IconEdit className="size-3.5" />
@@ -2761,12 +2842,18 @@ export function PropertyValuePopover({
           <button
             type="button"
             aria-label={editLabel}
+            aria-describedby={describedBy}
             className="flex min-h-6 w-full min-w-0 items-center rounded px-1 text-left hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             {children}
           </button>
         </PopoverTrigger>
       )}
+      {fillStatus ? (
+        <span id={fillStatusId} className="sr-only">
+          {fillStatus}
+        </span>
+      ) : null}
       <PopoverContent
         align="start"
         portalled={portalled}
@@ -2777,6 +2864,11 @@ export function PropertyValuePopover({
           property={property}
           documentId={documentId}
           databaseDocumentId={databaseDocumentId}
+          onDone={() => setOpen(false)}
+        />
+        <ColumnFillCellActions
+          propertyId={property.definition.id}
+          documentId={documentId}
           onDone={() => setOpen(false)}
         />
       </PopoverContent>
@@ -4375,6 +4467,7 @@ function OptionValueEditor({
       name: property.definition.name,
       type: property.definition.type,
       options: { options: nextOptions },
+      ...propertyReadPrecondition(property.definition),
     });
     setOptionQuery("");
     if (property.definition.type === "multi_select") {
