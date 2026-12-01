@@ -141,6 +141,12 @@ vi.mock("@agent-native/core/extensions/url-safety", async (importOriginal) => ({
   ...(await importOriginal()),
   ssrfSafeFetch: signedFiles.fetch,
 }));
+vi.mock("@agent-native/creative-context/server", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("@agent-native/creative-context/server")
+  >()),
+  getGenerationCreativeContext: vi.fn(async () => null),
+}));
 
 const TEST_DB_PATH = join(
   tmpdir(),
@@ -1889,7 +1895,6 @@ describe("wiki links", () => {
       find: "See ",
       replace: "Also [[agent-page-file]]. See ",
       wikiLinks: true,
-      contextModeOverride: "off" as const,
     };
     await asOwner(() => editDocument.run(edit, AGENT));
     expect(await bodyOf(page.id)).toContain(

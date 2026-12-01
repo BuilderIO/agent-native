@@ -35,14 +35,15 @@ export function connectedWikiLinkEdits(
 
   const ranges: Array<{ start: number; end: number; replace: string }> = [];
   const written = new RegExp(
-    `\\]\\(<?(${[...swaps.keys()].map(escapeRegExp).join("|")})(?=>?[\\s)])`,
+    `\\]\\(<?(?:${[...swaps.keys()].map(escapeRegExp).join("|")})(?=>?[\\s)])`,
     "g",
   );
   for (const match of body.matchAll(written)) {
-    const href = match[1];
+    const opening = match[0].startsWith("](<") ? 3 : 2;
+    const href = match[0].slice(opening);
     const replace = swaps.get(href);
     if (replace === undefined) continue;
-    const start = match.index + match[0].length - href.length;
+    const start = match.index + opening;
     ranges.push({ start, end: start + href.length, replace });
   }
   if (!ranges.length) return null;
@@ -121,15 +122,16 @@ function uniqueEdits(
     }
   });
   const joined: typeof windows = [];
+  let last: (typeof windows)[number] | undefined;
   for (const window of windows.sort(
     (left, right) => left.start - right.start,
   )) {
-    const last = joined.at(-1);
     if (last && window.start <= last.end) {
       last.end = Math.max(last.end, window.end);
       last.ranges.push(...window.ranges);
     } else {
-      joined.push({ ...window, ranges: [...window.ranges] });
+      last = { ...window, ranges: [...window.ranges] };
+      joined.push(last);
     }
   }
   return joined.map((window) => ({

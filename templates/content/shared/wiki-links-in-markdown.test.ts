@@ -82,8 +82,9 @@ describe("wikiLinksInMarkdown", () => {
       href,
     );
 
-    const table = nfmToDoc(written.markdown).content[0];
-    expect(table.type).toBe("table");
+    expect(nfmToDoc(written.markdown).content.map((node) => node.type)).toEqual(
+      ["table"],
+    );
     expect(links(written.markdown)).toEqual([
       ["one | two", "/page/known"],
       ["x_y*z", "/wiki/x_y%2Az"],

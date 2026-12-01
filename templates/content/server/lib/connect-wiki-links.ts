@@ -120,12 +120,12 @@ async function connect(
     spaceId,
     waitingKeys,
   )) {
-    const href = pages.length === 1 ? pages[0].href : "";
+    const page = pages.length === 1 ? firstRow(pages) : undefined;
     if (
-      href.startsWith(PAGE_HREF_PREFIX) &&
-      arriving.has(href.slice(PAGE_HREF_PREFIX.length))
+      page?.href.startsWith(PAGE_HREF_PREFIX) &&
+      arriving.has(page.href.slice(PAGE_HREF_PREFIX.length))
     ) {
-      hrefs.set(key, href);
+      hrefs.set(key, page.href);
     }
   }
   const sources = new Set<string>();
