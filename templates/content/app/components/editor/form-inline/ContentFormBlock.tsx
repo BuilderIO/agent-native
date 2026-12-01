@@ -119,7 +119,7 @@ function FormEditorControls({ location }: { location: ContentFormLocation }) {
   const t = useT();
   const [shareOpen, setShareOpen] = useState(false);
   return (
-    <div className="flex shrink-0 items-center gap-1">
+    <div className="-ms-2.5 flex shrink-0 items-center gap-1 sm:ms-0">
       {location.canvasDocumentId ? (
         <Button asChild type="button" variant="ghost" size="sm">
           <Link to={`/page/${location.canvasDocumentId}`}>

@@ -1024,7 +1024,7 @@ function FormLinkAnswering({
   const editSpace = useContext(FormLinkEditSpaceContext);
   const title = inline ? (
     <div
-      className={`flex min-w-0 items-center justify-between gap-3${editSpace ? " pe-9" : ""}`}
+      className={`flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 sm:flex-nowrap${editSpace ? " pe-9" : ""}`}
     >
       <h2 className="content-form-inline-title min-w-0 break-words font-semibold tracking-tight text-foreground">
         {read.title}
