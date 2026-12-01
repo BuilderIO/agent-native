@@ -734,6 +734,7 @@ export default {
     },
     fontPicker: {
       catalogUnavailable: "पूरी फ़ॉन्ट लाइब्रेरी लोड नहीं हो सकी।",
+      uploadFont: "फ़ॉन्ट अपलोड करें",
     },
     fontFamilies: {
       inherit: "इनहेरिट",

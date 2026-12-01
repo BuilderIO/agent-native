@@ -746,6 +746,7 @@ export default {
     fontPicker: {
       catalogUnavailable:
         "Impossible de charger la bibliothèque complète de polices.",
+      uploadFont: "Télécharger une police",
     },
     fontFamilies: {
       inherit: "Hériter",

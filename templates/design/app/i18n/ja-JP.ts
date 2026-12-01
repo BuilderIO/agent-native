@@ -743,6 +743,7 @@ export default {
     },
     fontPicker: {
       catalogUnavailable: "フォントライブラリ全体を読み込めませんでした。",
+      uploadFont: "フォントをアップロードする",
     },
     fontFamilies: {
       inherit: "継承する",

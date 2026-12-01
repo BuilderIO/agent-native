@@ -911,6 +911,7 @@ export default {
     },
     fontPicker: {
       catalogUnavailable: "無法載入完整字型庫。",
+      uploadFont: "上傳字型",
     },
     fontFamilies: {
       inherit: "繼承",

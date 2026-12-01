@@ -750,6 +750,7 @@ export default {
     fontPicker: {
       catalogUnavailable:
         "Die vollständige Schriftbibliothek konnte nicht geladen werden.",
+      uploadFont: "Schriftart hochladen",
     },
     fontFamilies: {
       inherit: "Erben",

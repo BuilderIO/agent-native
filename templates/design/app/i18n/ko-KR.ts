@@ -736,6 +736,7 @@ export default {
     },
     fontPicker: {
       catalogUnavailable: "전체 글꼴 라이브러리를 불러오지 못했습니다.",
+      uploadFont: "글꼴 업로드",
     },
     fontFamilies: {
       inherit: "상속",
