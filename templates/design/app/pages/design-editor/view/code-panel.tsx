@@ -1,7 +1,7 @@
 import { useT } from "@agent-native/core/client/i18n";
 import { Cross2Icon, ReloadIcon } from "@radix-ui/react-icons";
 import type { SourceAnchor } from "@shared/app-frames";
-import { findSourceFile } from "@shared/source-files";
+import { findSourceFile, type SourceFile } from "@shared/source-files";
 import { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -38,8 +38,10 @@ export function CodePanel({
     anchorFile && state.status === "ready"
       ? findSourceFile(files, anchorFile)
       : null;
+  const first: SourceFile | undefined = files[0];
+  const truncated = state.status === "ready" && state.truncated;
   const current =
-    files.find((file) => file.path === picked) ?? anchored ?? files[0] ?? null;
+    files.find((file) => file.path === picked) ?? anchored ?? first ?? null;
   const highlightLine =
     current && current === anchored ? (anchor?.line ?? null) : null;
 
@@ -94,7 +96,7 @@ export function CodePanel({
             </div>
           ))}
         </pre>
-        {state.status === "ready" && state.truncated ? (
+        {truncated ? (
           <p className="border-t border-border p-3 text-sm text-muted-foreground">
             {t("designEditor.codePanel.truncated")}
           </p>
@@ -112,7 +114,7 @@ export function CodePanel({
       <header className="flex items-center gap-1 border-b border-border p-2">
         {files.length > 0 && current ? (
           <Select value={current.path} onValueChange={setPicked}>
-            <SelectTrigger className="h-7 min-w-0 flex-1 text-xs">
+            <SelectTrigger size="sm" className="min-w-0 flex-1">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

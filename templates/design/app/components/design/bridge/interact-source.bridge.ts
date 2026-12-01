@@ -1,24 +1,15 @@
-/**
- * Interact source bridge — answers the Code panel's request for the source of
- * the files the running page has loaded. A dev server serves each module with
- * a source map that carries the original text (inline or as a `.map` file), so
- * the files come from the app itself and are never stale.
- *
- * Protocol (parent → iframe):
- *
- *   { type: 'agent-native:list-source-files', requestId: number }
- *
- * Protocol (iframe → parent):
- *
- *   { type: 'agent-native:source-files', requestId, scanned, failed,
- *     maps: [{ mapUrl, sourceRoot, sources, sourcesContent }] }
- *
- * Rules:
- *   • No import/require of any module (DOM globals only).
- *   • No references to outer/module scope (the code runs inside an iframe).
- *   • Wrap everything in a self-executing IIFE.
- */
 (function () {
+  interface SourceMapJson {
+    sourceRoot?: unknown;
+    sources?: unknown;
+    sourcesContent?: unknown;
+  }
+  interface ModuleMap {
+    mapUrl: string;
+    sourceRoot: string;
+    sources: unknown[];
+    sourcesContent: unknown[];
+  }
   var REQUEST = "agent-native:list-source-files";
   var REPLY = "agent-native:source-files";
   var MAX_SCRIPTS = 400;
@@ -38,7 +29,7 @@
     return urls.slice(0, MAX_SCRIPTS);
   }
 
-  function decodeInlineMap(ref: string): any {
+  function decodeInlineMap(ref: string): SourceMapJson {
     var comma = ref.indexOf(",");
     var payload = ref.slice(comma + 1);
     if (/;base64$/.test(ref.slice(0, comma))) {
@@ -50,7 +41,7 @@
     return JSON.parse(decodeURIComponent(payload));
   }
 
-  function readMap(moduleUrl: string): Promise<any> {
+  function readMap(moduleUrl: string): Promise<ModuleMap | null> {
     return fetch(moduleUrl, { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("module " + response.status);
@@ -58,9 +49,10 @@
       })
       .then(function (text) {
         var found = /\/\/[#@] sourceMappingURL=(\S+)\s*$/.exec(text);
-        if (!found) return null;
-        if (found[1].indexOf("data:") === 0) return decodeInlineMap(found[1]);
-        return fetch(new URL(found[1], moduleUrl).href, {
+        var ref = found ? found[1] : undefined;
+        if (!ref) return null;
+        if (ref.indexOf("data:") === 0) return decodeInlineMap(ref);
+        return fetch(new URL(ref, moduleUrl).href, {
           credentials: "same-origin",
         }).then(function (response) {
           if (!response.ok) throw new Error("map " + response.status);
@@ -80,17 +72,17 @@
   }
 
   function collect(): Promise<{
-    maps: any[];
+    maps: ModuleMap[];
     scanned: number;
     failed: number;
   }> {
     var urls = loadedModuleUrls();
-    var maps: any[] = [];
+    var maps: ModuleMap[] = [];
     var failed = 0;
     var next = 0;
     function worker(): Promise<void> {
-      if (next >= urls.length) return Promise.resolve();
       var url = urls[next];
+      if (url === undefined) return Promise.resolve();
       next += 1;
       return readMap(url)
         .then(function (map) {
@@ -116,7 +108,7 @@
       return;
     if (event.origin.indexOf("http") !== 0) return;
     var origin = event.origin;
-    collect().then(function (result) {
+    void collect().then(function (result) {
       window.parent.postMessage(
         {
           type: REPLY,
