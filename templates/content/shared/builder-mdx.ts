@@ -2422,7 +2422,8 @@ function contentTableRows(table: MdxNode): MdxNode[][] {
   return rows;
 }
 
-function contentTableCellMarkdown(body: string, cell: MdxNode) {
+function contentTableCellMarkdown(body: string, cell: MdxNode | undefined) {
+  if (!cell) return "";
   const raw = nodeSlice(body, cell);
   const openEnd = findMdxOpeningTagEnd(raw);
   if (openEnd === -1 || raw[openEnd - 1] === "/") return "";
@@ -2481,9 +2482,7 @@ function freshMaterialTableBlock(
         headColumns: Array.from({ length: columnCount }, (_, index) => ({
           label: htmlToPlainText(
             contentTableCellHtml(
-              index < headerCells.length
-                ? contentTableCellMarkdown(body, headerCells[index])
-                : "",
+              contentTableCellMarkdown(body, headerCells.at(index)),
             ),
           ),
         })),
@@ -2491,11 +2490,9 @@ function freshMaterialTableBlock(
           columns: Array.from({ length: columnCount }, (_, columnIndex) => ({
             content: [
               cellBlock(
-                columnIndex < cells.length
-                  ? contentTableCellHtml(
-                      contentTableCellMarkdown(body, cells[columnIndex]),
-                    )
-                  : "",
+                contentTableCellHtml(
+                  contentTableCellMarkdown(body, cells.at(columnIndex)),
+                ),
                 rowIndex,
                 columnIndex,
               ),
@@ -3392,7 +3389,7 @@ function inlineMarkdownToHtml(value: string) {
     })
     .replace(
       INLINE_PLACEHOLDER,
-      (_match, index: string) => held[Number(index)],
+      (_match, index: string) => held.at(Number(index)) ?? "",
     );
 }
 
