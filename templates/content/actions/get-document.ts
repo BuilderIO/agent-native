@@ -195,6 +195,7 @@ type GetDocumentResult = {
   hideFromSearch: boolean;
   agentTextLocked: boolean;
   agentLevel: ReturnType<typeof agentLevelFromStored>;
+  fullWidth: boolean;
   visibility: Visibility;
   source: ReturnType<typeof serializeDocumentSource>;
   accessRole: ResolvedDocument["role"];
@@ -620,6 +621,7 @@ export default defineAction({
       hideFromSearch: parseDocumentHideFromSearch(doc.hideFromSearch),
       agentTextLocked: Boolean(doc.agentTextLocked),
       agentLevel: agentLevelFromStored(doc.agentTextLocked),
+      fullWidth: Boolean(doc.fullWidth),
       visibility: doc.visibility,
       source,
       accessRole: access.role,

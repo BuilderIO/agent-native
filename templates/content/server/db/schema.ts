@@ -33,6 +33,7 @@ export const documents = table("documents", {
   hideFromSearch: integer("hide_from_search").notNull().default(0),
   // 1 when a person has set agents to Can comment on this page.
   agentTextLocked: integer("agent_text_locked").notNull().default(0),
+  fullWidth: integer("full_width").notNull().default(0),
   sourceMode: text("source_mode"),
   sourceKind: text("source_kind"),
   sourcePath: text("source_path"),

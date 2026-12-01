@@ -11948,6 +11948,8 @@ function PageEditorSessionBody({
   );
   const defaultIconKind = documentEditorDefaultIconKind(document);
   const isDatabasePage = Boolean(document.database);
+  const pageFullWidth =
+    host === "page" && !isDatabasePage && Boolean(document.fullWidth);
   const showNewPageStartingPoints =
     host === "page" &&
     !isDatabasePage &&
@@ -12152,6 +12154,14 @@ function PageEditorSessionBody({
             onDelete={handleDeleteDocument}
             isFavorite={document.isFavorite}
             onToggleFavorite={handleToggleFavorite}
+            fullWidth={
+              host === "page" &&
+              !isDatabasePage &&
+              canEdit &&
+              !mcpDirectoryWidgetReadOnly
+                ? pageFullWidth
+                : undefined
+            }
             utilityPanel={openPanelTab}
             pageChecksCount={<PageChecksPill />}
             checksToLookAt={
@@ -12414,6 +12424,7 @@ function PageEditorSessionBody({
                   className={documentEditorTitleRegionClassName(
                     Boolean(document.database),
                     host,
+                    pageFullWidth,
                   )}
                 >
                   <div
@@ -12597,8 +12608,10 @@ function PageEditorSessionBody({
                 {!isDatabasePage ? (
                   <div
                     {...(host === "page" ? startupAnchor("body") : {})}
+                    data-content-page-body={host === "page" ? "" : undefined}
+                    data-full-width={pageFullWidth ? "" : undefined}
                     className={cn(
-                      documentEditorBodyClassName(host),
+                      documentEditorBodyClassName(host, pageFullWidth),
                       showNewPageStartingPoints && "content-new-page-body",
                     )}
                     onClick={(e) => {
