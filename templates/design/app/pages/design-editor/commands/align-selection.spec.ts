@@ -608,6 +608,43 @@ describe("planAlignSelection", () => {
       });
     });
 
+    it.each([
+      {
+        name: "logical start in a reversed row",
+        parent: { flexDirection: "row-reverse", justifyContent: "start" },
+        edge: "right",
+        patch: [["justify-content", "flex-start"]],
+      },
+      {
+        name: "physical left in a right-to-left row",
+        parent: { direction: "rtl", justifyContent: "left" },
+        edge: "right",
+        patch: [["justify-content", "flex-start"]],
+      },
+      {
+        name: "logical start on a reversed cross axis",
+        parent: { flexWrap: "wrap-reverse", alignItems: "start" },
+        edge: "bottom",
+        patch: [["align-items", "flex-start"]],
+      },
+      {
+        name: "physical right on the vertical axis",
+        parent: { flexDirection: "column", justifyContent: "right" },
+        edge: "bottom",
+        patch: [["justify-content", "flex-end"]],
+      },
+    ] as const)(
+      "aligns to the requested edge with $name",
+      ({ parent, edge, patch }) => {
+        expect(
+          planAlignSelection([autoLayoutNode("item", parent)], edge),
+        ).toEqual({
+          kind: "parent-alignment",
+          patch,
+        });
+      },
+    );
+
     it("is a no-op when the frame already aligns that way", () => {
       expect(planAlignSelection([autoLayoutNode("item")], "left")).toEqual({
         kind: "parent-alignment",
