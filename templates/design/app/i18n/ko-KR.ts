@@ -1151,6 +1151,15 @@ export default {
       noLayer: "페이지의 그 부분은 이 화면의 레이어가 아닙니다.",
       pickPath: "선택한 레이어 경로",
     },
+    codePanel: {
+      title: "코드",
+      close: "코드 닫기",
+      refresh: "파일 새로고침",
+      empty: "이 페이지에서 불러온 소스 파일이 없습니다.",
+      unreadable: "페이지의 소스 파일을 읽을 수 없습니다.",
+      notLoaded: "{{file}}은(는) 이 페이지에 로드되지 않았습니다.",
+      truncated: "처음 일부 파일만 표시합니다.",
+    },
     applyToSource: "소스에 적용",
     applyToSourcePath: "소스에 적용({{path}})",
     applyToSourceUnavailableCompiled:

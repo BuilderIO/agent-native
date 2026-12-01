@@ -16,6 +16,7 @@ import {
   IconLink,
   IconMessageCircle,
 } from "@tabler/icons-react";
+import { useState } from "react";
 
 import { BreakpointDeviceControl } from "@/components/design/BreakpointBar";
 import { DesignEditorSkeleton } from "@/components/design/DesignEditorSkeleton";
@@ -81,6 +82,7 @@ import type { EditorScreenRendering } from "./domains/use-editor-screen-renderin
 import type { EditorSelectionAndStyles } from "./domains/use-editor-selection-and-styles";
 import type { EditorSourceAndSync } from "./domains/use-editor-source-and-sync";
 import type { EditorToolsAndVectors } from "./domains/use-editor-tools-and-vectors";
+import { useInteractSourceFiles } from "./domains/use-interact-source-files";
 import {
   LOCALHOST_COMPILED_SOURCE_EXTENSIONS,
   NO_LOCALHOST_WRITE_CONTENT_MESSAGE,
@@ -102,6 +104,7 @@ import { mergePresenceUsers } from "./presence-users";
 import { shouldDisableExportsUntilCanvasFramesExist } from "./selection-state";
 import { getDesignBottomToolbarMode } from "./tool-state";
 import { type EditorMode } from "./types";
+import { CodePanel } from "./view/code-panel";
 import { renderEditorCanvasArea } from "./view/editor-canvas-area";
 import { renderEditorDialogs } from "./view/editor-dialogs";
 import { DesignFirstOutputNextStep } from "./view/first-output-next-step";
@@ -427,6 +430,14 @@ export function renderDesignEditorView({
     handleToggleHiddenForSelection,
     interactCapture,
   } = editorLayerActions;
+  const [codePanelOpen, setCodePanelOpen] = useState(false);
+  const sourceFiles = useInteractSourceFiles({
+    open:
+      codePanelOpen &&
+      editorModes.interactLocationEnabled &&
+      mode === "interact",
+    screenId: activeFile?.id ?? null,
+  });
   const {
     frameToolDraws,
     setFrameToolDraws,
@@ -1547,6 +1558,12 @@ export function renderDesignEditorView({
                     {...(canEditDesign
                       ? { onCapture: interactCapture.capture }
                       : {})}
+                    {...(editorModes.interactLocationEnabled
+                      ? {
+                          onCodePanel: () => setCodePanelOpen((open) => !open),
+                          codePanelActive: codePanelOpen,
+                        }
+                      : {})}
                     onModeChange={handleToolbarModeChange}
                     showModeTabs
                     zoomControl={toolbarZoomControl}
@@ -1555,6 +1572,19 @@ export function renderDesignEditorView({
               </AskAgentDock>
             </div>
           )}
+
+        {mode === "interact" &&
+        editorModes.interactLocationEnabled &&
+        codePanelOpen ? (
+          <div className="fixed bottom-0 right-0 top-12 z-[60]">
+            <CodePanel
+              state={sourceFiles.state}
+              anchor={null}
+              onClose={() => setCodePanelOpen(false)}
+              onRefresh={sourceFiles.refresh}
+            />
+          </div>
+        ) : null}
 
         {mode === "interact" && interactCapture.pick ? (
           <InteractPickTag
