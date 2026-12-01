@@ -206,6 +206,7 @@
     "./client/labs": "./dist/client/labs/index.js",
     "./client/experiments": "./dist/client/experiments/index.js",
     "./client/hooks": "./dist/client/hooks/index.js",
+    "./client/create-query-client": "./dist/client/create-query-client.js",
     "./surface-visibility": "./dist/shared/surface-visibility.js",
     "./client/host": "./dist/client/host/index.js",
     "./client/webmcp": "./dist/client/webmcp.js",
