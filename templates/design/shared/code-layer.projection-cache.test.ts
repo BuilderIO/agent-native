@@ -48,7 +48,7 @@ describe("code layer projection cache", () => {
   });
 
   it("releases the final editor's projection after teardown", async () => {
-    pinCodeLayerDocuments("last", [SCREEN]);
+    pinCodeLayerDocuments("last", [{ html: SCREEN }]);
     const first = buildCodeLayerProjection(SCREEN);
     releaseCodeLayerEditor("last");
     await Promise.resolve();
@@ -59,18 +59,18 @@ describe("code layer projection cache", () => {
 
   it("keeps projections across pin changes, peer editors and synchronous remounts", async () => {
     const first = buildCodeLayerProjection(SCREEN);
-    pinCodeLayerDocuments("current", [SCREEN]);
-    pinCodeLayerDocuments("current", [SCREEN + " "]);
-    pinCodeLayerDocuments("peer", [SCREEN]);
+    pinCodeLayerDocuments("current", [{ html: SCREEN }]);
+    pinCodeLayerDocuments("current", [{ html: SCREEN + " " }]);
+    pinCodeLayerDocuments("peer", [{ html: SCREEN }]);
     releaseCodeLayerEditor("current");
     await Promise.resolve();
     expect(buildCodeLayerProjection(SCREEN)).toBe(first);
     releaseCodeLayerEditor("peer");
-    pinCodeLayerDocuments("next", [SCREEN]);
+    pinCodeLayerDocuments("next", [{ html: SCREEN }]);
     await Promise.resolve();
     expect(buildCodeLayerProjection(SCREEN)).toBe(first);
     releaseCodeLayerEditor("next");
-    pinCodeLayerDocuments("next", [SCREEN]);
+    pinCodeLayerDocuments("next", [{ html: SCREEN }]);
     await Promise.resolve();
     expect(buildCodeLayerProjection(SCREEN)).toBe(first);
   });
