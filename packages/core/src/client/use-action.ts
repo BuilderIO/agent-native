@@ -801,7 +801,11 @@ async function performActionFetch<T>(
   // keepalive bodies pass its limit, so the default shares the page budget the
   // explicit keepalive writes use and goes without keepalive when it doesn't fit.
   let releaseImplicitKeepalive: (() => void) | undefined;
-  if (implicitKeepalive && typeof init.body === "string") {
+  if (
+    implicitKeepalive &&
+    typeof init.body === "string" &&
+    init.body.length <= KEEPALIVE_BODY_LIMIT_BYTES
+  ) {
     const bodyBytes = new TextEncoder().encode(init.body).length;
     if (bodyBytes <= KEEPALIVE_BODY_LIMIT_BYTES) {
       releaseImplicitKeepalive = reserveKeepaliveBytes("action", bodyBytes);
