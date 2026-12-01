@@ -17,6 +17,7 @@ export default defineAction({
   }),
   http: { method: "GET" },
   readOnly: true,
+  mcpTool: "search",
   run: async ({ operationId, cursor, limit }) => {
     const actorEmail = getRequestUserEmail();
     if (!actorEmail)

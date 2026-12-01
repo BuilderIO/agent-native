@@ -34,6 +34,7 @@ export default defineAction({
         "A page table to fill the collection with, when one is turned into it: each row's first cell titles its row, and each later column becomes a text property",
       ),
   }),
+  mcpTool: "search",
   run: async ({
     hostDocumentId,
     title,

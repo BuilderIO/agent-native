@@ -76,6 +76,7 @@ export default defineAction({
       ),
     content: z.string().describe("Full .tsx/.jsx/.ts/.js source to write"),
   }),
+  mcpTool: "search",
   run: async (
     { workspaceId, path: filePath, componentRoot, content },
     context,

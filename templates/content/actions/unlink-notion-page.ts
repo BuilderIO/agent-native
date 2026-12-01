@@ -14,6 +14,7 @@ export default defineAction({
     id: z.string().optional().describe("Alias for --documentId"),
   }),
   http: { method: "DELETE" },
+  mcpTool: "search",
   run: async (args, ctx) => {
     const documentId = resolveDocumentId(args);
     const owner = await getNotionDocumentOwner(documentId);

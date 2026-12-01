@@ -36,6 +36,7 @@ export default defineAction({
     documentId: z.string().optional().describe("Collection row document ID"),
     title: z.string().optional().describe("Optional title for the duplicate"),
   }),
+  mcpTool: "search",
   run: async ({ itemId, documentId, title }, ctx) => {
     if (!itemId && !documentId) {
       throw new Error("Either itemId or documentId is required.");

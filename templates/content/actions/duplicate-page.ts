@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
 import { ActionContractError } from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
@@ -58,6 +58,9 @@ export default defineAction({
         "Parent page for the copy, or null for the top level. Defaults to the original's parent in the same space, or the top level in another space.",
       ),
   }),
+  needsApproval: ({ spaceId }, ctx) =>
+    spaceId !== undefined && isOutsideAgentCall(ctx),
+  mcpTool: "search",
   run: async (args) => {
     const userEmail = getRequestUserEmail();
     if (!userEmail) throw new Error("no authenticated user");

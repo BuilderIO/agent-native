@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
 import { and, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
 
@@ -13,6 +13,8 @@ export default defineAction({
     documentId: z.string().optional().describe("Document ID (required)"),
   }),
   http: false,
+  needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
+  mcpTool: "search",
   run: async (args, ctx) => {
     const documentId = args.documentId;
     if (!documentId) throw new Error("--documentId is required");

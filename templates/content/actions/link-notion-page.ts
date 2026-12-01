@@ -18,6 +18,7 @@ export default defineAction({
     url: z.string().optional().describe("Alias for --pageId"),
   }),
   http: { method: "POST" },
+  mcpTool: "search",
   run: async (args, ctx) => {
     const documentId = resolveDocumentId(args);
     const pageIdOrUrl = args.pageId || args.pageIdOrUrl || args.url;

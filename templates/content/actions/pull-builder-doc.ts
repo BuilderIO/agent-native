@@ -30,6 +30,7 @@ export default defineAction({
     description:
       "Pull a Builder docs/blog entry into Content and return local MDX files.",
   },
+  mcpTool: "search",
   run: async ({ model, entryId, id, dryRun }, ctx) => {
     const targetEntryId = entryId || id;
     if (!targetEntryId) throw new Error("entryId is required.");

@@ -215,6 +215,7 @@ export default defineAction({
     description:
       "Import local Markdown/MDX source files into editable Content documents.",
   },
+  mcpTool: "search",
   run: async ({ files, dryRun }, ctx) => {
     const builderPaths = Object.keys(files).filter((filePath) =>
       isBuilderMdxSourcePath(filePath),

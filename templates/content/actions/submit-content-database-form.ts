@@ -1074,6 +1074,7 @@ export default defineAction({
       height: 900,
     }),
   },
+  mcpTool: "search",
   run: async (
     {
       databaseId,
