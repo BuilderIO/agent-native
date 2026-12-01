@@ -92,6 +92,9 @@ runs:
     - uses: ./.github/actions/setup-pnpm
       with:
         native-canvas-deps: "false"
+        # The packaged app lists its node_modules and electron-builder does not
+        # rebuild them, so the `canvas` peer is never shipped or loaded.
+        skip-prebuild-install: ${{ inputs.platform == 'mac' }}
 
     - name: Configure Nightly channel
       if: inputs.channel == 'nightly'

@@ -49,6 +49,19 @@ inputs:
     required: false
     default: "false"
 
+  skip-prebuild-install:
+    description: >-
+      `true` makes every `prebuild-install` run in this install exit without
+      downloading a binary or falling back to node-gyp, on any OS. Linux
+      already does this whenever `native-canvas-deps` is not `true`. The
+      override is a single user-wide rc file, so it cannot be limited to one
+      package: opt in only for jobs that ship no module that installs through
+      `prebuild-install`. The desktop app is the one such job on macOS: its
+      install once hit "No prebuilt binaries found" for `canvas`, an optional
+      peer of linkedom and jsdom, and the node-gyp fallback needs pangocairo.
+    required: false
+    default: "false"
+
 runs:
   using: composite
   steps:
@@ -92,10 +105,15 @@ runs:
           libgif-dev \
           librsvg2-dev
 
-    - name: Skip native canvas prebuild when native canvas deps are disabled
-      if: runner.os == 'Linux' && inputs.install == 'full' && inputs.native-canvas-deps != 'true'
+    - name: Skip native prebuild downloads
+      id: skip-prebuild
+      if: inputs.install == 'full'
       shell: bash
-      run: printf '{"version":true}\n' > "$HOME/.prebuild-installrc"
+      run: |
+        if { [ "$RUNNER_OS" = Linux ] && [ "${{ inputs.native-canvas-deps }}" != true ]; } || [ "${{ inputs.skip-prebuild-install }}" = true ]; then
+          printf '{"version":true}\n' > "$HOME/.prebuild-installrc"
+          echo "skipped=true" >> "$GITHUB_OUTPUT"
+        fi
 
     - name: Install dependencies
       shell: bash
@@ -111,6 +129,6 @@ runs:
         fi
 
     - name: Clean up prebuild-install override
-      if: always() && runner.os == 'Linux' && inputs.install == 'full' && inputs.native-canvas-deps != 'true'
+      if: always() && steps.skip-prebuild.outputs.skipped == 'true'
       shell: bash
       run: rm -f "$HOME/.prebuild-installrc"
