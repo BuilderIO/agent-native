@@ -118,6 +118,8 @@ export default {
     labFullAppBuilding: "पूरे ऐप बनाएँ",
     labFullAppBuildingDescription:
       "अपने डिज़ाइन के आधार पर काम करने वाले ऐप बनाने की कोशिश करें।",
+    labFullAppBuildingDescriptionBuilder:
+      "Builder से अपने डिज़ाइन के आधार पर काम करने वाले ऐप बनाने की कोशिश करें।",
     mcpAbout:
       "Design को Claude, ChatGPT, Cursor या MCP का समर्थन करने वाले किसी भी AI ऐप से कनेक्ट करें। फिर वह ऐप आपके लिए Design में काम कर सकता है: डिज़ाइन बनाना और उन्हें संपादित करना। वह केवल वही देखता है जो आप देख सकते हैं।",
   },

@@ -1,3 +1,4 @@
+import { useFeatureFlag } from "@agent-native/core/client/feature-flags";
 import { useT } from "@agent-native/core/client/i18n";
 import { buildSettingsRoute } from "@agent-native/core/client/navigation";
 import { useOrg } from "@agent-native/core/client/org";
@@ -8,6 +9,7 @@ import {
   useAgentSettingsTabs,
   type SettingsTabItem,
 } from "@agent-native/toolkit/app/settings";
+import { DESIGN_APP_PROJECTS } from "@shared/full-app";
 import { FULL_APP_BUILDING_LAB } from "@shared/labs";
 import { IconActivity } from "@tabler/icons-react";
 import { useMemo } from "react";
@@ -57,15 +59,20 @@ export default function SettingsRoute() {
       ]
     : [];
   const settingsTabs = [...agentSettingsTabs, ...observabilityTabs];
+  const appProjectsEnabled = useFeatureFlag(DESIGN_APP_PROJECTS.key);
   const labs = useMemo(
     () => [
       {
         ...FULL_APP_BUILDING_LAB,
         displayName: t("settings.labFullAppBuilding"),
-        description: t("settings.labFullAppBuildingDescription"),
+        description: t(
+          appProjectsEnabled
+            ? "settings.labFullAppBuildingDescription"
+            : "settings.labFullAppBuildingDescriptionBuilder",
+        ),
       },
     ],
-    [t],
+    [t, appProjectsEnabled],
   );
 
   return (

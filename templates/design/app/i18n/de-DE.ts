@@ -122,6 +122,8 @@ export default {
     labFullAppBuilding: "Vollständige Apps erstellen",
     labFullAppBuildingDescription:
       "Probiere aus, funktionsfähige Apps aus deinen Designs zu erstellen.",
+    labFullAppBuildingDescriptionBuilder:
+      "Probiere aus, mit Builder aus deinen Designs funktionsfähige Apps zu erstellen.",
     mcpAbout:
       "Verbinde Design mit Claude, ChatGPT, Cursor oder einer anderen KI-App, die MCP unterstützt. Diese App kann dann in Design für dich arbeiten: Designs erstellen und bearbeiten. Sie sieht nur, was du sehen kannst.",
   },

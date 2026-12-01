@@ -1,7 +1,10 @@
 import { createFeatureFlagsPlugin } from "@agent-native/core/server";
 
-import { FULL_APP_BUILDING } from "../../shared/full-app.js";
+import {
+  DESIGN_APP_PROJECTS,
+  FULL_APP_BUILDING,
+} from "../../shared/full-app.js";
 
 export default createFeatureFlagsPlugin({
-  flags: [FULL_APP_BUILDING],
+  flags: [FULL_APP_BUILDING, DESIGN_APP_PROJECTS],
 });

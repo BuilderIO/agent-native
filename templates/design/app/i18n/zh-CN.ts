@@ -112,6 +112,8 @@ export default {
     labTweaksDescription: "试用 AI 设计微调功能。",
     labFullAppBuilding: "构建完整应用",
     labFullAppBuildingDescription: "试用根据你的设计构建可运行的应用。",
+    labFullAppBuildingDescriptionBuilder:
+      "试用 Builder，根据你的设计构建可运行的应用。",
     mcpAbout:
       "将 Design 连接到 Claude、ChatGPT、Cursor 或任何支持 MCP 的 AI 应用。之后该应用即可代你在 Design 中工作：创建和编辑设计。它只能看到你有权看到的内容。",
   },

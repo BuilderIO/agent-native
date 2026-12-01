@@ -22,6 +22,7 @@ import { DesignEditorSkeleton } from "@/components/design/DesignEditorSkeleton";
 import { DesignBottomToolbar } from "@/components/design/editor/DesignBottomToolbar";
 import { InteractZoomControl } from "@/components/design/editor/InteractZoomControl";
 import { UrlScreenControls } from "@/components/design/editor/UrlScreenControls";
+import { FusionAppEditsMenu } from "@/components/design/FusionAppEditsMenu";
 import { FusionAppMenu } from "@/components/design/FusionAppMenu";
 import { KeyboardShortcutsDialog } from "@/components/design/KeyboardShortcutsDialog";
 import { NudgeAmountDialog } from "@/components/design/NudgeAmountDialog";
@@ -310,6 +311,7 @@ export function renderDesignEditorView({
     componentDetailsReady,
     selectedComponentHasLocalOverrides,
     fullAppBuildingEnabled,
+    appProjectsEnabled,
     fusionApp,
   } = editorLiveEditsAndPresence;
   const {
@@ -879,11 +881,23 @@ export function renderDesignEditorView({
       compact,
     });
 
+  // Preview opens a window outside the host and Publish joins a waitlist the
+  // widget's write ticket cannot write, so a widget has neither. A ready
+  // Builder app gets its own menu: Publish deploys it instead.
   const publishWaitlistControl = widgetEmbed ? null : fullAppBuildingEnabled &&
     id &&
     fusionApp?.status === "ready" &&
     !hostEmbeddedEditor ? (
-    <FusionAppMenu designId={id} />
+    appProjectsEnabled ? (
+      <FusionAppEditsMenu designId={id} />
+    ) : (
+      <FusionAppMenu
+        designId={id}
+        previewUrl={fusionApp.previewUrl}
+        editorUrl={fusionApp.editorUrl}
+        deployedUrl={fusionApp.deployedUrl}
+      />
+    )
   ) : (
     renderPublishWaitlistControl({
       editorCore,
