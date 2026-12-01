@@ -31,6 +31,17 @@ export const CLIPS_HOSTED_FREE_CLIPS_FLAG = defineFeatureFlag({
     "Let targeted users record their first Clips before connecting their own storage.",
 });
 
+/**
+ * Desktop Rewind: use the lower-cost passive capture profile whenever no
+ * explicit human Clip is attached to the shared producer.
+ */
+export const REWIND_PASSIVE_FIVE_FPS_FLAG = defineFeatureFlag({
+  key: "rewindPassiveFiveFps",
+  displayName: "Lower-cost passive Rewind capture",
+  description:
+    "Capture passive Rewind video at about 5 fps while explicit Clips keep their usual frame rate.",
+});
+
 export const CLIPS_LEGACY_FEATURE_FLAGS = [
   USE_CUSTOM_SCK_PIPELINE_FLAG,
   CUSTOM_SCK_LIVE_UPLOAD_FLAG,
@@ -40,4 +51,5 @@ export const CLIPS_LEGACY_FEATURE_FLAGS = [
 export const CLIPS_FEATURE_FLAGS = defineFeatureFlags([
   ...CLIPS_LEGACY_FEATURE_FLAGS,
   CLIPS_HOSTED_FREE_CLIPS_FLAG,
+  REWIND_PASSIVE_FIVE_FPS_FLAG,
 ]);

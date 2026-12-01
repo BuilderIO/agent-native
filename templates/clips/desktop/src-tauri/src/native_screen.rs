@@ -157,6 +157,108 @@ fn validated_capture_frame_rate(value: Option<u32>) -> Result<u32, String> {
     }
 }
 
+/// Passive Rewind's lower-cost cadence. Only `NativeCaptureProfile::REWIND_PASSIVE`
+/// uses it: it is not a capture rate a Clip can ask for.
+const REWIND_PASSIVE_CAPTURE_FPS: u32 = 5;
+
+/// The rate a Clip attached to the shared Rewind producer records at. Its
+/// writer and its demand on the producer both use it, so the producer always
+/// runs at the attached Clip's own rate.
+#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+const REWIND_SHARED_CLIP_FPS: u32 = NATIVE_CAPTURE_FPS;
+
+/// The cadence a Rewind producer starts at when it is the screen's only
+/// consumer. An explicit Clip attached later demands its own rate on top.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub(crate) struct NativeCaptureProfile {
+    name: &'static str,
+    fps: u32,
+}
+
+impl NativeCaptureProfile {
+    const ORDINARY: Self = Self {
+        name: "ordinary",
+        fps: NATIVE_CAPTURE_FPS,
+    };
+    const REWIND_PASSIVE: Self = Self {
+        name: "rewind-passive",
+        fps: REWIND_PASSIVE_CAPTURE_FPS,
+    };
+
+    /// Rewind's sole-passive profile: 5 fps only when the default-off
+    /// `rewindPassiveFiveFps` flag is on, otherwise today's ordinary rate.
+    pub(crate) fn rewind(flag_enabled: bool) -> Self {
+        if flag_enabled {
+            Self::REWIND_PASSIVE
+        } else {
+            Self::ORDINARY
+        }
+    }
+
+    #[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+    pub(crate) fn fps(self) -> u32 {
+        self.fps
+    }
+
+    #[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+    pub(crate) fn name(self) -> &'static str {
+        self.name
+    }
+}
+
+/// A Clip's demand on a shared producer must be a rate a Clip may record at:
+/// the passive 5 fps profile is never admitted here.
+#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+fn validated_clip_demand_frame_rate(frame_rate: u32) -> Result<u32, String> {
+    validated_capture_frame_rate(Some(frame_rate))
+}
+
+#[cfg(test)]
+mod capture_profile_tests {
+    use super::*;
+
+    #[test]
+    fn rewind_profile_is_default_off_and_fixed_at_five_when_enabled() {
+        assert_eq!(
+            NativeCaptureProfile::rewind(false),
+            NativeCaptureProfile::ORDINARY
+        );
+        assert_eq!(
+            NativeCaptureProfile::rewind(false).fps(),
+            NATIVE_CAPTURE_FPS
+        );
+        assert_eq!(NativeCaptureProfile::rewind(false).fps(), 24);
+        assert_eq!(
+            NativeCaptureProfile::rewind(true),
+            NativeCaptureProfile::REWIND_PASSIVE
+        );
+        assert_eq!(NativeCaptureProfile::rewind(true).fps(), 5);
+    }
+
+    #[test]
+    fn five_fps_is_admitted_only_as_the_passive_profile() {
+        assert!(validated_capture_frame_rate(Some(REWIND_PASSIVE_CAPTURE_FPS)).is_err());
+        assert!(validated_clip_demand_frame_rate(REWIND_PASSIVE_CAPTURE_FPS).is_err());
+        assert_eq!(
+            validated_clip_demand_frame_rate(NATIVE_CAPTURE_FPS),
+            Ok(NATIVE_CAPTURE_FPS)
+        );
+        assert_eq!(
+            validated_clip_demand_frame_rate(NATIVE_MOTION_CAPTURE_FPS),
+            Ok(NATIVE_MOTION_CAPTURE_FPS)
+        );
+    }
+
+    #[test]
+    fn a_clip_on_the_shared_rewind_producer_keeps_the_ordinary_clip_rate() {
+        assert_eq!(REWIND_SHARED_CLIP_FPS, NATIVE_CAPTURE_FPS);
+        assert_eq!(
+            validated_clip_demand_frame_rate(REWIND_SHARED_CLIP_FPS),
+            Ok(NATIVE_CAPTURE_FPS)
+        );
+    }
+}
+
 const MOTION_CAPTURE_EXCLUDES_RICH_TRACKS: &str = "Motion takes record without Rich recordings tracks: rich tracks don't carry capture metadata or the motion duration limit. Start the Motion take with rich tracks off, or capture at Normal quality.";
 const AGENT_CAPTURE_REFUSES_WINDOW: &str = "Agent capture records the full screen only, not a single window. Choose Full screen, then arm agent capture again.";
 const AGENT_CAPTURE_REFUSES_REGION: &str = "Agent capture records the full screen only, not a region. Choose Full screen, then arm agent capture again.";
@@ -851,6 +953,8 @@ pub(crate) enum NativeFullscreenBackend {
         watchdog_shutdown: Arc<AtomicBool>,
         resume: CustomCaptureResume,
         clip_sink: Arc<Mutex<Option<custom_capture::ClipSinkSlot>>>,
+        /// Live cadence control: an attached explicit Clip demands its rate here.
+        cadence: custom_capture::CustomCaptureCadence,
     },
 }
 
@@ -900,6 +1004,9 @@ pub(crate) struct SharedClipSink {
     height: u32,
     live_upload: Option<LiveUpload>,
     upload_reset: Option<ClipLiveUploadConfig>,
+    cadence: custom_capture::CustomCaptureCadence,
+    /// Set while this Clip holds its cadence demand on the shared producer.
+    cadence_owner: Option<String>,
 }
 
 #[cfg(target_os = "macos")]
@@ -929,8 +1036,11 @@ impl SharedClipSink {
         self.sink.resume()
     }
 
-    pub(crate) fn deactivate(&self) {
+    /// Close the Clip's interval. Its cadence demand ends here too, so the
+    /// producer returns to its passive rate as soon as the human Clip stops.
+    pub(crate) fn deactivate(&mut self) {
         self.sink.deactivate();
+        self.release_cadence();
     }
 
     pub(crate) fn uploaded_bytes_now(&self) -> Option<u64> {
@@ -940,6 +1050,7 @@ impl SharedClipSink {
     }
 
     pub(crate) fn finalize_writer(&mut self) -> Result<SharedClipSinkResult, String> {
+        self.release_cadence();
         if let Err(error) = self.sink.finalize() {
             if let Some(live) = self.live_upload.as_ref() {
                 cancel_clip_live_upload(live);
@@ -1000,6 +1111,7 @@ impl SharedClipSink {
     }
 
     pub(crate) fn cancel(mut self) {
+        self.release_cadence();
         if let Some(live) = self.live_upload.take() {
             cancel_clip_live_upload(&live);
         }
@@ -1008,6 +1120,7 @@ impl SharedClipSink {
     }
 
     pub(crate) async fn abandon_for_rewind_materialization(mut self) -> Result<(), String> {
+        self.release_cadence();
         if let Some(live) = self.live_upload.take() {
             cancel_clip_live_upload(&live);
         }
@@ -1030,7 +1143,32 @@ impl SharedClipSink {
         }
         Ok(())
     }
+
+    /// Idempotent: only the first call releases the demand. A failed release
+    /// leaves the producer at the Clip's rate and logs why.
+    fn release_cadence(&mut self) {
+        let Some(owner) = self.cadence_owner.take() else {
+            return;
+        };
+        if let Err(error) = self.cadence.release(&owner) {
+            crate::logfile::diagnostic(&format!(
+                "[capture-profile] code=rewind-passive-cadence-restore-failed owner={owner} error={error}"
+            ));
+        }
+    }
 }
+
+#[cfg(target_os = "macos")]
+impl Drop for SharedClipSink {
+    /// A sink dropped on any path (an error return, a panic unwind) still ends
+    /// its cadence demand. The writer and upload keep their existing handling.
+    fn drop(&mut self) {
+        self.release_cadence();
+    }
+}
+
+#[cfg(target_os = "macos")]
+static NEXT_SHARED_CLIP_CADENCE_OWNER: AtomicU64 = AtomicU64::new(0);
 
 #[cfg(target_os = "macos")]
 pub(crate) fn prepare_shared_clip_sink(
@@ -1038,9 +1176,13 @@ pub(crate) fn prepare_shared_clip_sink(
     backend: &NativeFullscreenBackend,
     request: SharedClipSinkRequest,
 ) -> Result<SharedClipSink, String> {
-    let NativeFullscreenBackend::CustomScreenCaptureKit { clip_sink, .. } = backend else {
+    let NativeFullscreenBackend::CustomScreenCaptureKit {
+        clip_sink, cadence, ..
+    } = backend
+    else {
         return Err("shared Clip sinks require the active custom ScreenCaptureKit producer".into());
     };
+    let clip_frame_rate = validated_clip_demand_frame_rate(REWIND_SHARED_CLIP_FPS)?;
     let has_audio = request.include_mic || request.include_system_audio;
     let upload_reset = request.upload.clone();
     let live_upload = start_clip_live_uploader(
@@ -1053,6 +1195,20 @@ pub(crate) fn prepare_shared_clip_sink(
         request.has_camera,
         request.upload,
     )?;
+    // Demand the Clip's rate before its countdown can end, so the first human
+    // action is captured at that rate rather than the passive one.
+    let cadence_owner = format!(
+        "rewind-human-clip-{}",
+        NEXT_SHARED_CLIP_CADENCE_OWNER.fetch_add(1, Ordering::Relaxed)
+    );
+    if let Err(error) = cadence.acquire(&cadence_owner, clip_frame_rate) {
+        if let Some(live) = live_upload.as_ref() {
+            cancel_clip_live_upload(live);
+        }
+        return Err(format!(
+            "rewind-not-compatible: could not restore the Clip frame rate: {error}"
+        ));
+    }
     let sink = match prepare_clip_sink(
         Arc::clone(clip_sink),
         &request.path,
@@ -1061,9 +1217,15 @@ pub(crate) fn prepare_shared_clip_sink(
         request.include_mic,
         request.include_system_audio,
         crate::config::feature_config(app).voice_cleanup_enabled,
+        clip_frame_rate,
     ) {
         Ok(sink) => sink,
         Err(error) => {
+            if let Err(release_error) = cadence.release(&cadence_owner) {
+                crate::logfile::diagnostic(&format!(
+                    "[capture-profile] code=rewind-passive-cadence-restore-failed owner={cadence_owner} error={release_error}"
+                ));
+            }
             if let Some(live) = live_upload.as_ref() {
                 cancel_clip_live_upload(live);
             }
@@ -1077,6 +1239,8 @@ pub(crate) fn prepare_shared_clip_sink(
         height: request.height,
         live_upload,
         upload_reset: Some(upload_reset),
+        cadence: cadence.clone(),
+        cadence_owner: Some(cadence_owner),
     })
 }
 
@@ -1130,8 +1294,9 @@ pub(crate) fn start_segmented_custom_screencapturekit_backend_at(
     target_window_dimensions: Option<(u32, u32)>,
     capture_region: Option<NativeCaptureRegion>,
     defer_recording_output: bool,
+    profile: NativeCaptureProfile,
 ) -> Result<(NativeFullscreenBackend, Option<u32>, Option<u32>), String> {
-    start_custom_screencapturekit_backend_at(
+    let started = start_custom_screencapturekit_backend_at(
         app,
         output_path,
         include_audio,
@@ -1150,9 +1315,16 @@ pub(crate) fn start_segmented_custom_screencapturekit_backend_at(
         false,
         false,
         None,
-        NATIVE_CAPTURE_FPS,
+        profile.fps(),
         false,
-    )
+    )?;
+    crate::logfile::diagnostic(&format!(
+        "[capture-profile] applied={} fps={} writer_fps={} segmented=true",
+        profile.name(),
+        profile.fps(),
+        profile.fps()
+    ));
+    Ok(started)
 }
 
 impl Drop for NativeFullscreenBackend {

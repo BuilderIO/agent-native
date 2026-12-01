@@ -367,6 +367,9 @@ struct ActiveScreenMemorySegment {
     width: Option<u32>,
     height: Option<u32>,
     capture_mode: RewindCaptureMode,
+    /// The cadence profile this producer was started with. An attached Clip
+    /// can raise the live rate; this stays the passive profile it returns to.
+    capture_profile: native_screen::NativeCaptureProfile,
     exclusion_state: Arc<AtomicU8>,
     graph_epoch_id: String,
     graph_started_elapsed_ms: u64,
@@ -565,6 +568,65 @@ pub fn sync_from_config(app: &AppHandle, feature_config: &FeatureConfig) {
     if let Err(err) = ensure_running(app, &config) {
         record_error(app, err);
     }
+}
+
+/// Apply a changed `rewindPassiveFiveFps` flag to the running producer. The
+/// change is a stop/start transition, so it waits while Rewind is off, paused,
+/// suspended for another capture, or shared with an explicit Clip; the Clip's
+/// release, the next rotation, or the next start applies it instead.
+pub(crate) fn sync_remote_capture_profile(app: &AppHandle) -> Result<(), String> {
+    let state = app.state::<ScreenMemoryState>();
+    let _transition = state.transition.lock().map_err(|error| error.to_string())?;
+    let config = normalize_screen_memory_config(crate::config::feature_config(app).screen_memory);
+    if !config.enabled || config.paused || crate::rewind_capture_suspension::is_active(app) {
+        return Ok(());
+    }
+    let current = state
+        .inner
+        .lock()
+        .map_err(|error| error.to_string())?
+        .active
+        .as_ref()
+        .map(|active| active.capture_profile);
+    let Some(current) = current else {
+        return Ok(());
+    };
+    if !capture_profile_transition_due(app, current) {
+        return Ok(());
+    }
+    crate::logfile::diagnostic(&format!(
+        "[capture-profile] remote flag transition current={} desired={}",
+        current.name(),
+        desired_capture_profile().name()
+    ));
+    rotate_segment_inner(app, &config)
+}
+
+/// The profile a newly started passive Rewind producer uses.
+fn desired_capture_profile() -> native_screen::NativeCaptureProfile {
+    native_screen::NativeCaptureProfile::rewind(
+        crate::remote_flags::current().rewind_passive_five_fps,
+    )
+}
+
+/// Whether the running producer should be replaced to reach the flag's
+/// profile now. Never while an explicit Clip shares it: the Clip's own demand
+/// sets the live rate, and replacing the producer would cut its recording.
+fn capture_profile_transition_due(
+    app: &AppHandle,
+    current: native_screen::NativeCaptureProfile,
+) -> bool {
+    capture_profile_transition_decision(current, desired_capture_profile(), || {
+        crate::rewind_clip::is_prepared_or_active(app)
+    })
+}
+
+fn capture_profile_transition_decision(
+    current: native_screen::NativeCaptureProfile,
+    desired: native_screen::NativeCaptureProfile,
+    clip_attached: impl FnOnce() -> bool,
+) -> bool {
+    current != desired && !clip_attached()
 }
 
 #[tauri::command]
@@ -2412,7 +2474,11 @@ fn rotate_segment_inner(app: &AppHandle, config: &ScreenMemoryConfig) -> Result<
             let _ = app.emit(SCREEN_MEMORY_EVENT, ());
             return Ok(());
         }
-        if active.capture_mode == config.capture_mode {
+        // A fence keeps the physical producer, so a pending cadence profile
+        // change takes the same stop/start path as a mode change.
+        if active.capture_mode == config.capture_mode
+            && !capture_profile_transition_due(app, active.capture_profile)
+        {
             match fence_rotate_segment(app, active) {
                 Ok((segment, next)) => {
                     if let Err(error) = write_segment_metadata(app, &segment) {
@@ -2801,6 +2867,7 @@ fn fence_rotate_segment(
             width: active.width,
             height: active.height,
             capture_mode: active.capture_mode,
+            capture_profile: active.capture_profile,
             exclusion_state: Arc::new(AtomicU8::new(0)),
             graph_epoch_id: active.graph_epoch_id,
             graph_started_elapsed_ms: graph_elapsed_ms(app, boundary),
@@ -3083,6 +3150,7 @@ fn start_new_segment(
         let (fallback_width, fallback_height) = native_screen::primary_monitor_size(app);
 
         let visuals_audio = capture_mode == RewindCaptureMode::VisualsAudio;
+        let requested_profile = desired_capture_profile();
         match native_screen::start_segmented_custom_screencapturekit_backend_at(
             app,
             &mp4_path,
@@ -3095,6 +3163,7 @@ fn start_new_segment(
             None,
             None,
             false,
+            requested_profile,
         ) {
             Ok((backend, width, height)) => {
                 let started_at = Instant::now();
@@ -3108,6 +3177,7 @@ fn start_new_segment(
                     width: width.or(fallback_width),
                     height: height.or(fallback_height),
                     capture_mode,
+                    capture_profile: requested_profile,
                     exclusion_state: Arc::new(AtomicU8::new(0)),
                     graph_epoch_id: graph_epoch_id(app),
                     graph_started_elapsed_ms: graph_elapsed_ms(app, started_at),
@@ -3148,6 +3218,9 @@ fn start_new_segment(
             width: width.or(fallback_width),
             height: height.or(fallback_height),
             capture_mode,
+            // The legacy fallback has no cadence control and must never be
+            // represented as the flagged passive profile.
+            capture_profile: native_screen::NativeCaptureProfile::rewind(false),
             exclusion_state: Arc::new(AtomicU8::new(0)),
             graph_epoch_id: graph_epoch_id(app),
             graph_started_elapsed_ms: graph_elapsed_ms(app, started_at),
@@ -4747,6 +4820,45 @@ fn now_iso() -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn passive_profile_transition_waits_for_sole_passive_capture() {
+        use native_screen::NativeCaptureProfile;
+        let ordinary = NativeCaptureProfile::rewind(false);
+        let passive = NativeCaptureProfile::rewind(true);
+        assert!(capture_profile_transition_decision(
+            ordinary,
+            passive,
+            || false
+        ));
+        assert!(capture_profile_transition_decision(
+            passive,
+            ordinary,
+            || false
+        ));
+        assert!(!capture_profile_transition_decision(
+            ordinary,
+            passive,
+            || true
+        ));
+        assert!(!capture_profile_transition_decision(
+            passive,
+            ordinary,
+            || true
+        ));
+        // A producer already at the flag's profile is never replaced, and the
+        // Clip check is skipped entirely.
+        assert!(!capture_profile_transition_decision(
+            passive,
+            passive,
+            || { panic!("no Clip check without a profile change") }
+        ));
+        assert!(!capture_profile_transition_decision(
+            ordinary,
+            ordinary,
+            || { panic!("no Clip check without a profile change") }
+        ));
+    }
 
     #[test]
     fn screen_memory_start_reports_a_failed_capture_start() {

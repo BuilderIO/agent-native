@@ -89,6 +89,36 @@ pub(crate) fn is_active(app: &AppHandle) -> bool {
         .unwrap_or(false)
 }
 
+/// Whether an explicit Clip is being prepared, is prepared, or is recording
+/// on the shared Rewind producer. Screen Memory asks this while holding its
+/// own transition lock, and Clip code can hold these locks while it calls into
+/// Screen Memory, so it never blocks: a lock held elsewhere counts as a Clip,
+/// which only defers a passive cadence transition.
+pub(crate) fn is_prepared_or_active(app: &AppHandle) -> bool {
+    let Some(state) = app.try_state::<RewindClipState>() else {
+        return false;
+    };
+    clip_attached(
+        state.0.try_lock().map(|active| active.is_some()).ok(),
+        state.1.try_lock().map(|pending| pending.is_some()).ok(),
+    )
+}
+
+/// `None` means that state's lock was busy.
+fn clip_attached(active: Option<bool>, pending: Option<bool>) -> bool {
+    active.unwrap_or(true) || pending.unwrap_or(true)
+}
+
+/// After a Clip lets go of the shared producer, apply a passive cadence flag
+/// change that waited for it.
+fn sync_passive_cadence_after_clip(app: &AppHandle) {
+    if let Err(error) = screen_memory::sync_remote_capture_profile(app) {
+        crate::logfile::diagnostic(&format!(
+            "[capture-profile] code=rewind-passive-post-clip-apply-failed error={error}"
+        ));
+    }
+}
+
 struct ActiveRewindClip {
     startup_id: String,
     activated: bool,
@@ -599,7 +629,7 @@ fn close_direct_clip_interval(
     #[cfg(target_os = "macos")]
     active
         .shared_sink
-        .as_ref()
+        .as_mut()
         .ok_or_else(|| "active Rewind Clip sink is missing".to_string())?
         .deactivate();
     if let Some(lease_id) = active.lease_id.take() {
@@ -621,6 +651,7 @@ fn release_active_resources(app: &AppHandle, active: &mut ActiveRewindClip) {
         let _ = screen_memory::unpin_segment(app, &segment_id, &active.pin_id);
     }
     release_temporary_audio(app, active.temporary_audio.take());
+    sync_passive_cadence_after_clip(app);
 }
 
 fn artifact_path(app: &AppHandle, label: &str) -> Result<PathBuf, String> {
@@ -1451,6 +1482,7 @@ fn materialize(
         let _ = screen_memory::unpin_segment(app, segment_id, &active.pin_id);
     }
     release_temporary_audio(app, active.temporary_audio);
+    sync_passive_cadence_after_clip(app);
     outcome
 }
 
@@ -2127,6 +2159,15 @@ mod tests {
             ),
         ];
         assert!(validate_and_plan_wall_clock(&segments, started, ended).is_err());
+    }
+
+    #[test]
+    fn a_busy_or_present_clip_defers_passive_cadence_transitions() {
+        assert!(!clip_attached(Some(false), Some(false)));
+        assert!(clip_attached(Some(true), Some(false)));
+        assert!(clip_attached(Some(false), Some(true)));
+        assert!(clip_attached(None, Some(false)));
+        assert!(clip_attached(Some(false), None));
     }
 
     #[test]
