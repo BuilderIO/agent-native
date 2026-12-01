@@ -20,7 +20,7 @@ const insetPaddingRight = {
     "Distance to the containing surface’s right edge, excluding its border.",
 };
 const inspectorActionWidth = {
-  fallback: "var(--size-4)",
+  fallback: "var(--control-height-3)",
   description: "Width reserved for a trailing property action.",
 };
 const inspectorGap = {
@@ -44,7 +44,7 @@ const layerTreeRowHeight = {
   description: "Height of each layer row, including virtualized rows.",
 };
 const menuMinWidth = {
-  fallback: "10rem",
+  fallback: "15rem",
   description: "Minimum popup width within the available space.",
 };
 const menuRowHeight = {
@@ -175,6 +175,13 @@ export const layoutCssInputs = {
   },
 } as const satisfies CssInputs;
 
+export const gridSizePickerCssInputs = {
+  "--menu-min-width": {
+    fallback: menuMinWidth.fallback,
+    description: "Popover width, shared with menus and selects.",
+  },
+} as const satisfies CssInputs;
+
 export const menuCssInputs = {
   "--menu-min-width": menuMinWidth,
   "--menu-row-height": menuRowHeight,
@@ -208,7 +215,11 @@ export const selectCssInputs = {
     fallback: "var(--size-3)",
     description: "Height of a compact option row.",
   },
-  "--menu-min-width": menuMinWidth,
+  "--menu-min-width": {
+    fallback: "0px",
+    description:
+      "Minimum popup width within the available space; the popup is never narrower than its trigger.",
+  },
   "--menu-row-height": menuRowHeight,
 } as const satisfies CssInputs;
 
