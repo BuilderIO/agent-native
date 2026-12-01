@@ -1,8 +1,10 @@
 import { createHash } from "node:crypto";
 
 import { uploadFile } from "@agent-native/core/file-upload";
-import { and, desc, eq, isNotNull } from "drizzle-orm";
+import { assertAccess } from "@agent-native/core/sharing";
+import { and, desc, eq, inArray, isNotNull } from "drizzle-orm";
 import { nanoid } from "nanoid";
+import { parse, serialize, type DefaultTreeAdapterTypes } from "parse5";
 
 import type {
   AppFrameCapture,
@@ -11,6 +13,7 @@ import type {
   FrameLocation,
 } from "../../shared/app-frames.js";
 import { itemAt } from "../../shared/item-at.js";
+import { parseSrcset } from "../../shared/srcset.js";
 import { getDb, schema } from "../db/index.js";
 
 const MAX_EARLIER_CAPTURES = 50;
@@ -24,6 +27,7 @@ export async function readFrameCapture(
   designId: string,
   frameId: string,
 ): Promise<FrameCaptureRead | null> {
+  await assertAccess("design", designId, "viewer");
   const forFrame = and(
     eq(schema.designFrameCaptures.designId, designId),
     eq(schema.designFrameCaptures.frameId, frameId),
@@ -58,6 +62,25 @@ export async function readFrameCapture(
       earlierCaptureIds: earlier.map((row) => row.id),
     },
   };
+}
+
+export async function newestCapturedFrameIds(
+  designIds: string[],
+): Promise<Map<string, string>> {
+  if (designIds.length === 0) return new Map();
+  const rows = await getDb()
+    .selectDistinctOn([schema.designFrameCaptures.designId], {
+      designId: schema.designFrameCaptures.designId,
+      frameId: schema.designFrameCaptures.frameId,
+    })
+    .from(schema.designFrameCaptures)
+    .where(inArray(schema.designFrameCaptures.designId, designIds))
+    .orderBy(
+      schema.designFrameCaptures.designId,
+      desc(schema.designFrameCaptures.capturedAt),
+    )
+    .limit(designIds.length);
+  return new Map(rows.map((row) => [row.designId, row.frameId]));
 }
 
 async function latestFinishedRunId(designId: string): Promise<string | null> {
@@ -101,24 +124,100 @@ export async function saveFrameCapture(input: {
   return read.capture;
 }
 
-const BASE64_DATA_URL_RE =
-  /data:([\w.+-]+\/[\w.+-]+)?(?:;[\w-]+=[^;,"'()\s]+)*;base64,([A-Za-z0-9+/=]+)/g;
+type Node = DefaultTreeAdapterTypes.Node;
+type Element = DefaultTreeAdapterTypes.Element;
+
 const UPLOAD_CONCURRENCY = 6;
+const CSS_DATA_URL_RE =
+  /url\(\s*(?:"(data:[^"]*)"|'(data:[^']*)'|(data:[^)\s"']*))\s*\)/gi;
+const URL_ATTRIBUTES = new Set(["src", "poster"]);
+const SVG_HREF_ELEMENTS = new Set(["image", "use", "feimage"]);
+const STORABLE_MIME_RE = /^(?:image|font)\/|^application\/(?:x-)?font-/i;
 
 export class CaptureFileStorageUnavailableError extends Error {}
+export class CaptureResourceTypeRefusedError extends Error {}
 
-function decodeDataUrl(match: RegExpExecArray): {
-  mimeType: string;
-  data: Buffer;
-} {
-  const mimeType = itemAt(match, 1);
-  const payload = itemAt(match, 2);
-  if (payload === undefined) {
-    throw new Error("A matched data URL always has a payload group");
+function isElement(node: Node): node is Element {
+  return "tagName" in node;
+}
+
+function eachElement(node: Node, visit: (element: Element) => void): void {
+  if (isElement(node)) visit(node);
+  if ("content" in node) eachElement(node.content, visit);
+  if ("childNodes" in node) {
+    for (const child of node.childNodes) eachElement(child, visit);
   }
+}
+
+function urlAttribute(element: Element, name: string): boolean {
+  const attribute = name.replace(/^xlink:/, "");
+  return (
+    URL_ATTRIBUTES.has(attribute) ||
+    (attribute === "href" && SVG_HREF_ELEMENTS.has(element.tagName))
+  );
+}
+
+function rewriteDataUrls(
+  document: Node,
+  rewrite: (dataUrl: string) => string,
+): void {
+  const inCss = (css: string) =>
+    css.replace(CSS_DATA_URL_RE, (whole: string, ...groups: unknown[]) => {
+      const dataUrl = groups
+        .slice(0, 3)
+        .find((group): group is string => typeof group === "string");
+      return dataUrl ? whole.replace(dataUrl, () => rewrite(dataUrl)) : whole;
+    });
+  eachElement(document, (element) => {
+    for (const attr of element.attrs) {
+      const value = attr.value.trim();
+      if (attr.name === "style") attr.value = inCss(attr.value);
+      else if (attr.name === "srcset" && value.includes("data:")) {
+        attr.value = parseSrcset(attr.value)
+          .map(({ url, descriptor }) =>
+            [url.startsWith("data:") ? rewrite(url) : url, descriptor]
+              .filter(Boolean)
+              .join(" "),
+          )
+          .join(", ");
+      } else if (
+        urlAttribute(element, attr.name) &&
+        value.startsWith("data:")
+      ) {
+        attr.value = rewrite(value);
+      }
+    }
+    if (element.tagName === "style") {
+      for (const child of element.childNodes) {
+        if (child.nodeName === "#text" && "value" in child) {
+          child.value = inCss(child.value);
+        }
+      }
+    }
+  });
+}
+
+function percentDecode(text: string): Buffer {
+  return Buffer.concat(
+    text
+      .split(/(%[0-9A-Fa-f]{2})/)
+      .map((part) =>
+        /^%[0-9A-Fa-f]{2}$/.test(part)
+          ? Buffer.from([parseInt(part.slice(1), 16)])
+          : Buffer.from(part, "utf8"),
+      ),
+  );
+}
+
+function decodeDataUrl(dataUrl: string): { mimeType: string; data: Buffer } {
+  const comma = dataUrl.indexOf(",");
+  const header = dataUrl.slice("data:".length, comma < 0 ? undefined : comma);
+  const payload = comma < 0 ? "" : dataUrl.slice(comma + 1);
+  const [mimeType, ...params] = header.split(";");
+  const base64 = params.some((param) => param.toLowerCase() === "base64");
   return {
-    mimeType: mimeType || "application/octet-stream",
-    data: Buffer.from(payload, "base64"),
+    mimeType: mimeType || "text/plain",
+    data: base64 ? Buffer.from(payload, "base64") : percentDecode(payload),
   };
 }
 
@@ -126,22 +225,36 @@ export async function moveDataUrlsToFiles(
   html: string,
   ownerEmail: string,
 ): Promise<string> {
+  const document = parse(html);
   const found = new Map<string, { mimeType: string; data: Buffer }>();
-  for (const match of html.matchAll(BASE64_DATA_URL_RE)) {
-    if (!found.has(match[0])) found.set(match[0], decodeDataUrl(match));
+  rewriteDataUrls(document, (dataUrl) => {
+    if (!found.has(dataUrl)) found.set(dataUrl, decodeDataUrl(dataUrl));
+    return dataUrl;
+  });
+  if (found.size === 0) return html;
+  for (const { mimeType } of found.values()) {
+    if (!STORABLE_MIME_RE.test(mimeType)) {
+      throw new CaptureResourceTypeRefusedError(
+        `The captured page embeds a ${mimeType} resource; only images and fonts can be saved with a capture.`,
+      );
+    }
   }
   const pending = [...found];
-  const uploaded: Array<[dataUrl: string, url: string]> = [];
+  const uploaded = new Map<string, string>();
   for (let start = 0; start < pending.length; start += UPLOAD_CONCURRENCY) {
     const batch = pending.slice(start, start + UPLOAD_CONCURRENCY);
-    for (const entry of await Promise.all(batch.map(uploadDataUrl(ownerEmail))))
-      uploaded.push(entry);
+    for (const [dataUrl, url] of await Promise.all(
+      batch.map(uploadDataUrl(ownerEmail)),
+    )) {
+      uploaded.set(dataUrl, url);
+    }
   }
-  uploaded.sort(([a], [b]) => b.length - a.length);
-  return uploaded.reduce(
-    (result, [dataUrl, url]) => result.split(dataUrl).join(url),
-    html,
-  );
+  rewriteDataUrls(document, (dataUrl) => {
+    const url = uploaded.get(dataUrl);
+    if (!url) throw new Error("Every collected data URL was uploaded above");
+    return url;
+  });
+  return serialize(document);
 }
 
 function uploadDataUrl(ownerEmail: string) {

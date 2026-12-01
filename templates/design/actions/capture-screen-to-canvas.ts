@@ -17,10 +17,14 @@ import {
 } from "../server/lib/design-data-mutation.js";
 import {
   CaptureFileStorageUnavailableError,
+  CaptureResourceTypeRefusedError,
   moveDataUrlsToFiles,
   saveFrameCapture,
 } from "../server/lib/frame-captures.js";
-import type { FrameCaptureScope } from "../shared/app-frames.js";
+import type {
+  AppFrameCapture,
+  FrameCaptureScope,
+} from "../shared/app-frames.js";
 import {
   parseCanvasFrameGeometryById,
   type CanvasFrameGeometry,
@@ -41,6 +45,7 @@ import {
 } from "../shared/interact-capture.js";
 import { itemAt } from "../shared/item-at.js";
 import createFile from "./create-file.js";
+import deleteFile from "./delete-file.js";
 import { assertDesignWidgetWriteScope } from "./widget-write-scope.js";
 
 type CaptureErrorCode =
@@ -54,7 +59,8 @@ type CaptureErrorCode =
   | "capture_document_invalid"
   | "capture_empty"
   | "capture_app_invalid"
-  | "capture_file_storage_unavailable";
+  | "capture_file_storage_unavailable"
+  | "capture_resource_type_refused";
 
 const errors: ActionErrors<CaptureErrorCode> = defineActionErrors(
   "capture_needs_live_page",
@@ -68,6 +74,7 @@ const errors: ActionErrors<CaptureErrorCode> = defineActionErrors(
   "capture_empty",
   "capture_app_invalid",
   "capture_file_storage_unavailable",
+  "capture_resource_type_refused",
 );
 
 const DEFAULT_CAPTURE_WIDTH = 1440;
@@ -152,6 +159,11 @@ async function prepareAppFrame(
   try {
     html = await moveDataUrlsToFiles(content, capturedBy);
   } catch (error) {
+    if (error instanceof CaptureResourceTypeRefusedError) {
+      errors.fail(error.message, "capture_resource_type_refused", {
+        statusCode: 422,
+      });
+    }
     if (!(error instanceof CaptureFileStorageUnavailableError)) throw error;
     errors.fail(error.message, "capture_file_storage_unavailable", {
       statusCode: 422,
@@ -403,9 +415,19 @@ export default defineAction({
       context,
     );
 
-    const savedCapture = appFrame
-      ? await saveFrameCapture({ ...appFrame, designId, frameId: created.id })
-      : null;
+    let savedCapture: AppFrameCapture | null = null;
+    if (appFrame) {
+      try {
+        savedCapture = await saveFrameCapture({
+          ...appFrame,
+          designId,
+          frameId: created.id,
+        });
+      } catch (error) {
+        await deleteFile.run({ id: created.id, designId }, context);
+        throw error;
+      }
+    }
 
     const frameSize = captureFrameSize(mode, viewport, size);
     const fixedHeight =

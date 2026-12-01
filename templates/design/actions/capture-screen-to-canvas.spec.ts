@@ -61,6 +61,7 @@ vi.mock("../server/lib/design-data-mutation.js", () => ({
 vi.mock("./create-file.js", () => ({
   default: { run: mocks.createFileRun },
 }));
+vi.mock("./delete-file.js", () => ({ default: { run: vi.fn() } }));
 vi.mock("../server/lib/an-studio.js", () => ({
   isAnStudioEnabled: mocks.anStudioEnabled,
 }));
@@ -279,10 +280,14 @@ describe("capture-screen-to-canvas", () => {
         app,
       });
       const content = capturedContent();
-      expect(content).not.toContain(";base64,");
+      expect(content).not.toContain("data:");
       expect(content).toContain('src="https://cdn.example.com/capture.png"');
-      expect(content).toContain(icon);
-      expect(mocks.uploadFile).toHaveBeenCalledTimes(1);
+      expect(content).toContain(
+        'background:url("https://cdn.example.com/capture.png")',
+      );
+      expect(mocks.uploadFile).toHaveBeenCalledWith(
+        expect.objectContaining({ mimeType: "image/svg+xml" }),
+      );
       expect(mocks.saveFrameCapture).toHaveBeenCalledWith(
         expect.objectContaining({
           frameId: "captured-1",

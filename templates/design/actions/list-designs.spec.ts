@@ -60,9 +60,15 @@ vi.mock("@agent-native/core/sharing", () => ({
   accessFilter: mocks.accessFilter,
 }));
 
-const anStudio = vi.hoisted(() => ({ enabled: false }));
+const anStudio = vi.hoisted(() => ({
+  enabled: false,
+  newestCaptures: new Map<string, string>(),
+}));
 vi.mock("../server/lib/an-studio.js", () => ({
   isAnStudioEnabled: async () => anStudio.enabled,
+}));
+vi.mock("../server/lib/frame-captures.js", () => ({
+  newestCapturedFrameIds: async () => anStudio.newestCaptures,
 }));
 
 vi.mock("drizzle-orm", () => ({
@@ -395,22 +401,32 @@ describe("list-designs", () => {
     expect(result.designs[0]?.previewHtml).toBe("<main>Visible screen</main>");
   });
 
-  it("shows an app's captured screen, not its running-app address, with an-studio on", async () => {
+  it("shows an app's newest captured screen, not its running-app address, with an-studio on", async () => {
     mocks.designRows = [design("design-1", "App")];
     mocks.fileRows = [
       {
+        id: "app",
         designId: "design-1",
         filename: "index.html",
         content: "https://app.example.com/",
         fileType: "html",
       },
       {
+        id: "older",
         designId: "design-1",
         filename: "index-capture.html",
-        content: "<main>Captured</main>",
+        content: "<main>Older</main>",
+        fileType: "html",
+      },
+      {
+        id: "newer",
+        designId: "design-1",
+        filename: "settings-capture.html",
+        content: "<main>Newer</main>",
         fileType: "html",
       },
     ];
+    anStudio.newestCaptures = new Map([["design-1", "newer"]]);
 
     anStudio.enabled = false;
     const before = await action.run({ includePreview: "true" });
@@ -419,6 +435,6 @@ describe("list-designs", () => {
     anStudio.enabled = false;
 
     expect(before.designs[0]?.previewHtml).toBe("https://app.example.com/");
-    expect(after.designs[0]?.previewHtml).toBe("<main>Captured</main>");
+    expect(after.designs[0]?.previewHtml).toBe("<main>Newer</main>");
   });
 });
