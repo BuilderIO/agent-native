@@ -30411,9 +30411,25 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
 
     function onPaste(ev) {
       ev.preventDefault();
-      insertPlainTextAtSelection(
-        (ev.clipboardData && ev.clipboardData.getData("text/plain")) || "",
-      );
+      var text = ev.clipboardData?.getData("text/plain") || "";
+      var inlineText =
+        text.length >= 32_768 &&
+        !hasTextCharacters(target) &&
+        /[\r\n]/.test(text) &&
+        window.getComputedStyle(target).whiteSpace === "pre-wrap"
+          ? text
+              .replace(/&/g, "&amp;")
+              .replace(/</g, "&lt;")
+              .replace(/>/g, "&gt;")
+              .replace(/\r\n?/g, "\n")
+              .replace(/\n$/, '<br><br data-an-text-paste-placeholder="true">')
+          : "";
+      if (
+        !inlineText ||
+        !document.execCommand("insertHTML", false, inlineText)
+      ) {
+        insertPlainTextAtSelection(text);
+      }
       scheduleTextEditingChromeUpdate();
     }
 
