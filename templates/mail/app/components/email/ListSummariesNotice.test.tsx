@@ -108,7 +108,7 @@ describe("ListSummariesNotice", () => {
     rerender(<ListSummariesNotice />);
     expect(screen.queryByRole("status")).toBeNull();
 
-    mocks.settings = { listSummaries: "off", listSummariesBlocked: undefined };
+    mocks.settings = { listSummaries: "off" };
     rerender(<ListSummariesNotice />);
     expect(screen.queryByRole("status")).toBeNull();
   });
