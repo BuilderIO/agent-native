@@ -753,6 +753,53 @@ describe("useChatModels", () => {
     );
   });
 
+  it("keeps a saved Builder model across a reload that finds it missing from the catalog", async () => {
+    const storageKey = "deepseek-reload-selection";
+    const saved = {
+      engine: "builder",
+      model: "deepseek-v4-pro",
+      effort: "auto",
+    };
+    window.localStorage.setItem(storageKey, JSON.stringify(saved));
+    const mount = async (supportedModels: string[]) => {
+      invalidateClientStatusRequests();
+      stubCatalog({
+        builderConnected: true,
+        engines: [
+          {
+            name: "builder",
+            label: "Builder.io Gateway",
+            defaultModel: "gpt-6-luna",
+            supportedModels,
+            modelSelection: { state: "selected" },
+            requiredEnvVars: ["BUILDER_PRIVATE_KEY", "BUILDER_PUBLIC_KEY"],
+          },
+        ],
+        current: { engine: "builder", model: "gpt-6-luna" },
+      });
+      await act(async () => {
+        root.render(<ChatModelsProbe enabled storageKey={storageKey} />);
+        await Promise.resolve();
+        await Promise.resolve();
+      });
+    };
+    const selectedModel = () =>
+      container.querySelector('[data-testid="probe-selected-model"]')
+        ?.textContent;
+
+    await mount(["gpt-6-luna"]);
+    expect(selectedModel()).toBe("gpt-6-luna");
+    await act(async () => root.unmount());
+    root = createRoot(container);
+
+    await mount(["gpt-6-luna", "deepseek-v4-pro"]);
+
+    expect(selectedModel()).toBe("deepseek-v4-pro");
+    expect(JSON.parse(window.localStorage.getItem(storageKey) ?? "{}")).toEqual(
+      saved,
+    );
+  });
+
   it("replaces an unroutable default with a model the catalog can serve", async () => {
     stubCatalog({
       engines: [

@@ -605,7 +605,10 @@ export function useChatModels({
             finish();
             return;
           }
-          applyFallback(true);
+          // A catalog that lacks an engine-scoped choice is a state of the
+          // catalog, not a decision by the user: persisting the substitute
+          // would make one such load permanent after the catalog recovers.
+          applyFallback(!selection.selectedEngine);
           finish();
         })
         .catch(() => {
