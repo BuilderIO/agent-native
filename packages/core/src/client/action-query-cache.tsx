@@ -33,6 +33,8 @@ import {
   type ActionCacheFlushDetail,
   readMutationEpoch,
 } from "./action-query-cache-mutation.js";
+import { appBasePath } from "./api-path.js";
+import { injectedAgentNativeAppId } from "./app-config.js";
 import { clientBuildId } from "./build-compatibility.js";
 import {
   getAccessDeniedActionQueryBinding,
@@ -344,20 +346,42 @@ export function setActionQueryCacheStorage(
 }
 
 /**
- * The record a session's results live under: one per user, org, and client
- * build. The session comes only from the verified session, never a hint saved
+ * The record a session's results live under: one per user, org, client build,
+ * and app. The session comes only from the verified session, never a hint saved
  * from an earlier visit. The build keeps a deploy from painting results shaped
- * by the previous build.
+ * by the previous build. Apps mounted on one origin share this database, so the
+ * app keeps one from restoring or replacing another's results.
  */
 export function actionQueryCacheScope(
   session: Pick<AuthSession, "email" | "userId" | "orgId">,
   buildId: string,
+  appId: string = injectedAgentNativeAppId() ?? appBasePath(),
 ): string {
   return JSON.stringify([
     session.userId ?? session.email,
     session.orgId ?? null,
     buildId,
+    appId,
   ]);
+}
+
+function actionQueryCacheScopeParts(scope: string): unknown[] | undefined {
+  try {
+    const parts: unknown = JSON.parse(scope);
+    return Array.isArray(parts) && parts.length === 4 ? parts : undefined;
+  } catch {
+    // coercion-ok: a key that is not a scope belongs to no app, so it is deleted.
+    return undefined;
+  }
+}
+
+/** Whether `key` is another app's record for the same user and org. */
+function isSiblingAppRecord(key: string, scope: string): boolean {
+  const theirs = actionQueryCacheScopeParts(key);
+  const ours = actionQueryCacheScopeParts(scope);
+  if (!theirs || !ours) return false;
+  const [user, org, , app] = theirs;
+  return user === ours[0] && org === ours[1] && app !== ours[3];
 }
 
 // The record's timestamp is re-stamped on every write, so it only bounds the
@@ -923,7 +947,7 @@ export async function bindActionQueryCache(
     const keys = await storage.keys();
     if (!isCurrentBinding()) return;
     for (const key of keys) {
-      if (key === scope) continue;
+      if (key === scope || isSiblingAppRecord(key, scope)) continue;
       if (!isCurrentBinding()) return;
       await trackRevokedScopeDelete(key, storage.del(key));
     }

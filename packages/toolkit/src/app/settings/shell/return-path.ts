@@ -1,3 +1,4 @@
+import { appBasePath } from "@agent-native/core/client/api-path";
 import { STANDARD_APP_ROUTES } from "@agent-native/core/navigation";
 
 import { settingsLocalPathname } from "./routing.js";
@@ -11,6 +12,19 @@ function isSettingsRoute(pathname: string): boolean {
   return (
     pathname === SETTINGS_PREFIX || pathname.startsWith(`${SETTINGS_PREFIX}/`)
   );
+}
+
+// Apps mounted on one origin share a tab's sessionStorage, and a path is only
+// meaningful inside the app that recorded it.
+function returnPathKey(): string {
+  return `${RETURN_PATH_KEY}:${appBasePath()}`;
+}
+
+/** An unscoped value is this app's only when it names this app's mount. */
+function readOwnUnscopedPath(): string | null {
+  const mount = appBasePath();
+  const stored = window.sessionStorage.getItem(RETURN_PATH_KEY);
+  return mount && stored?.startsWith(`${mount}/`) ? stored : null;
 }
 
 /**
@@ -31,7 +45,7 @@ export function rememberSettingsReturnPath(
   const path = `${local}${search}`;
   memoryReturnPath = path;
   try {
-    window.sessionStorage.setItem(RETURN_PATH_KEY, path);
+    window.sessionStorage.setItem(returnPathKey(), path);
   } catch {
     // coercion-ok: the in-memory copy still serves this document; storage only
     // carries the path across a reload.
@@ -42,7 +56,8 @@ export function rememberSettingsReturnPath(
 export function readSettingsReturnPath(): string | null {
   if (memoryReturnPath) return memoryReturnPath;
   try {
-    const stored = window.sessionStorage.getItem(RETURN_PATH_KEY);
+    const stored =
+      window.sessionStorage.getItem(returnPathKey()) ?? readOwnUnscopedPath();
     // A path stored by an earlier build may still carry the mount; strip it so a
     // reader that applies the mount cannot double it.
     const local = stored ? settingsLocalPathname(stored) : null;
