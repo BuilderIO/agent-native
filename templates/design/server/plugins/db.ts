@@ -687,6 +687,23 @@ CREATE INDEX IF NOT EXISTS design_motion_bridge_receipt_challenges_chain_idx
     );
     CREATE INDEX IF NOT EXISTS design_fig_upload_results_expiry ON design_fig_upload_results (expires_at)`,
   },
+  {
+    version: 54,
+    name: "design-app-runs",
+    sql: `CREATE TABLE IF NOT EXISTS design_app_runs (
+      id TEXT PRIMARY KEY,
+      design_id TEXT NOT NULL REFERENCES designs(id) ON DELETE CASCADE,
+      kind TEXT NOT NULL,
+      requested_by TEXT NOT NULL,
+      started_at TEXT NOT NULL,
+      finished_at TEXT,
+      outcome TEXT NOT NULL,
+      summary TEXT,
+      changed_files JSONB,
+      build_batch_id TEXT
+    );
+    CREATE INDEX IF NOT EXISTS design_app_runs_design_idx ON design_app_runs (design_id, started_at)`,
+  },
 ];
 
 export const designVisualEditPendingBigintRevisionMigration =

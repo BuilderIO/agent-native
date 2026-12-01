@@ -1,5 +1,4 @@
 import { defineAction, fail } from "@agent-native/core/action";
-import { sendFusionBranchMessage } from "@agent-native/core/server";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { assertAccess } from "@agent-native/core/sharing";
 import { z } from "zod";
@@ -7,6 +6,7 @@ import { z } from "zod";
 import { schema } from "../server/db/index.js";
 import "../server/db/index.js";
 import { requireAnStudio } from "../server/lib/an-studio.js";
+import { runFusionAgent } from "../server/lib/app-runs.js";
 import { isFullAppBuildingEnabled } from "../server/lib/full-app-lab.js";
 import { failureMessage } from "../server/lib/fusion-errors.js";
 import { readFusionApp } from "../shared/full-app.js";
@@ -53,17 +53,20 @@ export default defineAction({
     }
 
     const userEmail = getRequestUserEmail();
-    const result = await sendFusionBranchMessage({
-      projectId: fusionApp.projectId,
-      branchName: fusionApp.branchName,
-      prompt:
-        "The user rejected your last turn. Revert the commits that turn made " +
-        "on this branch and leave everything before it untouched." +
-        (turnSummary ? `\n\nThat turn: ${turnSummary}` : ""),
-      ...(userEmail ? { userEmail } : {}),
-      fireAndForget: false,
-      timeoutMs: 5 * 60_000,
-    });
+    const result = await runFusionAgent(
+      { designId, kind: "reject" },
+      {
+        projectId: fusionApp.projectId,
+        branchName: fusionApp.branchName,
+        prompt:
+          "The user rejected your last turn. Revert the commits that turn made " +
+          "on this branch and leave everything before it untouched." +
+          (turnSummary ? `\n\nThat turn: ${turnSummary}` : ""),
+        ...(userEmail ? { userEmail } : {}),
+        fireAndForget: false,
+        timeoutMs: 5 * 60_000,
+      },
+    );
     if (!result.sent) {
       fail(failureMessage(result.error ?? "The request was not sent"), {
         errorCode: "fusion_reject_failed",

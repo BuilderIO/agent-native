@@ -1,8 +1,5 @@
 import { fail } from "@agent-native/core/action";
-import {
-  createFusionProject,
-  sendFusionBranchMessage,
-} from "@agent-native/core/server";
+import { createFusionProject } from "@agent-native/core/server";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 
 import { resolveBuilderStatus } from "../../shared/builder-app.js";
@@ -12,6 +9,7 @@ import {
   writeFusionApp,
   type DesignFusionApp,
 } from "../../shared/full-app.js";
+import { runFusionAgent } from "./app-runs.js";
 import { mutateDesignData } from "./design-data-mutation.js";
 import { failureMessage } from "./fusion-errors.js";
 
@@ -95,11 +93,14 @@ export async function createDesignAppProject({
     });
   await writeApp(startingApp);
 
-  const sent = await sendFusionBranchMessage({
-    ...draft,
-    prompt: preamble,
-    ...(ownerEmail ? { userEmail: ownerEmail } : {}),
-  });
+  const sent = await runFusionAgent(
+    { designId, kind: "prompt" },
+    {
+      ...draft,
+      prompt: preamble,
+      ...(ownerEmail ? { userEmail: ownerEmail } : {}),
+    },
+  );
   if (!sent.sent && !sent.timedOut) {
     const error = failureMessage(sent.error ?? "The first prompt was not sent");
     await writeApp({
