@@ -1064,6 +1064,7 @@ export default {
       resizeLeftPanel: "Redimensionar painel esquerdo",
       resizeInspector: "Redimensionar inspetor",
       whatsNew: "Novidades",
+      viewAllUpdates: "Ver todas as atualizações",
       search: "Pesquisar",
       hideFilePanel: "Ocultar painel de arquivos",
       showFilePanel: "Mostrar painel de arquivos",

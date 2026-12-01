@@ -2,10 +2,9 @@ import { AgentChatSurface } from "@agent-native/toolkit/app/chat";
 import { FeedbackButton } from "@agent-native/toolkit/app/feedback";
 import { OrgSwitcher } from "@agent-native/toolkit/app/org";
 import { openCommandMenu } from "@agent-native/toolkit/app/shared";
-import { MagnifyingGlassIcon, ReaderIcon } from "@radix-ui/react-icons";
+import { MagnifyingGlassIcon } from "@radix-ui/react-icons";
 import { IconClipboard } from "@tabler/icons-react";
 import { memo, type ReactElement } from "react";
-import { Link } from "react-router";
 
 import {
   AssetLibraryPanel,
@@ -58,6 +57,7 @@ import {
   LEFT_SIDEBAR_MIN_WIDTH,
   snapLeftSidebarDragWidth,
 } from "../left-sidebar-width";
+import { WhatsNewPopover } from "./whats-new-popover";
 import {
   type DesignLeftPanel,
   SHOW_DESIGN_SECONDARY_LEFT_PANELS,
@@ -215,6 +215,7 @@ export function renderLeftSidebar({
     library: t("designEditor.leftTabs.library"),
   };
   const whatsNewLabel = t("designEditor.columnHead.whatsNew");
+  const whatsNewViewAllLabel = t("designEditor.columnHead.viewAllUpdates");
 
   return (
     <>
@@ -513,24 +514,10 @@ export function renderLeftSidebar({
                   <OrgSwitcher compact hideBuilderCreditNotice />
                 ) : null}
                 <div className="flex-1" />
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Button
-                      asChild
-                      variant="ghost"
-                      size="icon-sm"
-                      className="design-focus-ring text-muted-foreground hover:text-foreground"
-                    >
-                      <Link to="/settings/whats-new" aria-label={whatsNewLabel}>
-                        <ReaderIcon
-                          className="design-ui-icon"
-                          aria-hidden="true"
-                        />
-                      </Link>
-                    </Button>
-                  </TooltipTrigger>
-                  <TooltipContent side="top">{whatsNewLabel}</TooltipContent>
-                </Tooltip>
+                <WhatsNewPopover
+                  label={whatsNewLabel}
+                  viewAllLabel={whatsNewViewAllLabel}
+                />
                 <FeedbackButton variant="icon" side="top" align="end" />
               </div>
             )}

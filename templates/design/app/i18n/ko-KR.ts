@@ -1056,6 +1056,7 @@ export default {
       resizeLeftPanel: "왼쪽 패널 크기 조정",
       resizeInspector: "인스펙터 크기 조정",
       whatsNew: "새로운 기능",
+      viewAllUpdates: "모든 업데이트 보기",
       search: "검색",
       hideFilePanel: "파일 패널 숨기기",
       showFilePanel: "파일 패널 표시",

@@ -1070,6 +1070,7 @@ export default {
       resizeLeftPanel: "左パネルのサイズを変更",
       resizeInspector: "インスペクターのサイズを変更",
       whatsNew: "新機能",
+      viewAllUpdates: "すべての更新を見る",
       search: "検索",
       hideFilePanel: "ファイルパネルを非表示",
       showFilePanel: "ファイルパネルを表示",

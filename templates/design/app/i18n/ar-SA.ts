@@ -1049,6 +1049,7 @@ export default {
       resizeLeftPanel: "تغيير حجم اللوحة اليسرى",
       resizeInspector: "تغيير حجم المفتش",
       whatsNew: "ما الجديد",
+      viewAllUpdates: "عرض جميع التحديثات",
       search: "بحث",
       hideFilePanel: "إخفاء لوحة الملفات",
       showFilePanel: "إظهار لوحة الملفات",
