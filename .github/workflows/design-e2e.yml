@@ -1,6 +1,6 @@
 name: Design E2E (browser)
 
-run-name: Design Duplicate and Undo isolation
+run-name: Design retired duplicate source cache release
 
 on:
   workflow_dispatch: {}
@@ -27,8 +27,6 @@ jobs:
         include:
           - shard: runtime-budget
             profile: duplicate-undo
-          - shard: runtime-budget
-            profile: selection-control
     services:
       postgres:
         image: ghcr.io/builderio/agent-native-ci-postgres-fallback:17-alpine

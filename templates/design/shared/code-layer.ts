@@ -3714,6 +3714,8 @@ export function readQaCodeLayerOwnership() {
     projectedNodes: nodes.size,
     pinnedKeys,
     pinnedKeyChars,
+    retiredDocuments: qaRetiredDocuments,
+    pinnedRetireSkips: qaPinnedRetireSkips,
   };
 }
 
@@ -3899,6 +3901,27 @@ function projectionBuildForSameNodeIds(
     };
   }
   return null;
+}
+
+let qaRetiredDocuments = 0;
+let qaPinnedRetireSkips = 0;
+
+export function releaseRetiredCodeLayerDocument(html: string): void {
+  if (isPinnedDocument(html)) {
+    qaPinnedRetireSkips++;
+    return;
+  }
+  const builds = projectionCache.get(html);
+  if (builds) {
+    for (const key of builds.keys()) {
+      projectionCacheChars -= projectionCacheEntryChars(html, key);
+    }
+    projectionCache.delete(html);
+    forgetRecentHtml(html);
+  }
+  const removedParsedElements = parsedElementsCache.delete(html);
+  if (removedParsedElements) parsedElementsCacheChars -= html.length;
+  if (builds || removedParsedElements) qaRetiredDocuments++;
 }
 
 export function clearCodeLayerProjectionCache(): void {

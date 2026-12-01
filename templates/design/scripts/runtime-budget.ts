@@ -1054,7 +1054,22 @@ if (duplicateMode) {
       break;
     const overviewHeap = await readRendererMemory();
     const dom = await cdp.send("Memory.getDOMCounters");
-    const record = { iteration, startHeap, copyHeap, overviewHeap, dom };
+    const ownership = await page.evaluate(() => {
+      const read = (
+        window as Window & { __qaActiveDesignOwnership?: () => object }
+      ).__qaActiveDesignOwnership;
+      if (!read)
+        throw new Error("Active editor ownership counters unavailable");
+      return read();
+    });
+    const record = {
+      iteration,
+      startHeap,
+      copyHeap,
+      overviewHeap,
+      dom,
+      ownership,
+    };
     measurements.push(record);
     console.log("qa-duplicate-phase", JSON.stringify(record));
   }
