@@ -1,10 +1,16 @@
 import { injectSessionReplayIframeBootstrap } from "@agent-native/core/client/host";
 import { injectDocumentMarkup } from "@agent-native/core/shared";
 
+import { interactCaptureBridgeScript } from "../../../../.generated/bridge/interact-capture.generated";
 import { interactLinksBridgeScript } from "../../../../.generated/bridge/interact-links.generated";
 import { interactTweaksBridgeScript } from "../../../../.generated/bridge/interact-tweaks.generated";
 import { renderResolvedRootBlock } from "../../../../shared/resolve-tweaks";
 import type { ScreenHeightMode } from "../multi-screen/screen-height";
+import {
+  canvasImageBootstrapMarkup,
+  withCanvasImageBootstrap,
+  withCanvasRenderSources,
+} from "./canvas-image-sources";
 import { contentSizeReportBridge } from "./content-size-report";
 import {
   embeddedContentOffsetStyle,
@@ -14,8 +20,9 @@ import {
 import { withLocalRuntimes } from "./local-runtime";
 import { PREVIEW_THEME_BRIDGE_SCRIPT } from "./preview-theme";
 
-const INTERACT_LINKS_BRIDGE_SCRIPT = `<script data-agent-native-interact-links-bridge>${interactLinksBridgeScript}</script>`;
+export const INTERACT_LINKS_BRIDGE_SCRIPT = `<script data-agent-native-interact-links-bridge>${interactLinksBridgeScript}</script>`;
 const INTERACT_TWEAKS_BRIDGE_SCRIPT = `<script data-agent-native-interact-tweaks-bridge>${interactTweaksBridgeScript}</script>`;
+export const INTERACT_CAPTURE_BRIDGE_SCRIPT = `<script data-agent-native-interact-capture-bridge>${interactCaptureBridgeScript}</script>`;
 
 /**
  * What an Interact markup preview adds to the design: the theme bridge, which
@@ -28,7 +35,8 @@ const INTERACT_TWEAKS_BRIDGE_SCRIPT = `<script data-agent-native-interact-tweaks
 const INTERACT_PREVIEW_BRIDGES =
   PREVIEW_THEME_BRIDGE_SCRIPT +
   INTERACT_LINKS_BRIDGE_SCRIPT +
-  INTERACT_TWEAKS_BRIDGE_SCRIPT;
+  INTERACT_TWEAKS_BRIDGE_SCRIPT +
+  INTERACT_CAPTURE_BRIDGE_SCRIPT;
 
 export const INTERACT_TWEAKS_STYLE_ATTRIBUTE =
   "data-agent-native-interact-tweaks";
@@ -69,7 +77,9 @@ export function buildInteractPreviewDocument(args: {
   heightMode?: ScreenHeightMode;
   tweakValues?: Record<string, string>;
 }): string {
-  const localizedContent = withLocalRuntimes(args.content);
+  const localizedContent = withCanvasRenderSources(
+    withLocalRuntimes(args.content),
+  );
   const frameContent = getEmbeddedFrameDocumentContent({
     content: localizedContent,
     embeddedFrameBackground: args.embeddedFrameBackground,
@@ -84,7 +94,7 @@ export function buildInteractPreviewDocument(args: {
     (args.heightMode === "hug" ? contentSizeReportBridge(args.heightMode) : "");
   if (/<\/(?:body|html)\s*>/i.test(frameContent)) {
     return injectSessionReplayIframeBootstrap(
-      injectDocumentMarkup(frameContent, bridges),
+      injectDocumentMarkup(withCanvasImageBootstrap(frameContent), bridges),
     );
   }
   const frameStyle = [
@@ -98,6 +108,6 @@ export function buildInteractPreviewDocument(args: {
     ),
   ].join("");
   return injectSessionReplayIframeBootstrap(
-    `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${frameStyle}</head><body>${localizedContent}${bridges}</body></html>`,
+    `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${canvasImageBootstrapMarkup()}${frameStyle}</head><body>${localizedContent}${bridges}</body></html>`,
   );
 }

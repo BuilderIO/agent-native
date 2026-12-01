@@ -10,6 +10,7 @@ import { describe, expect, it } from "vitest";
 
 import { AI_FILTER_LABEL } from "../../shared/ai-filter.js";
 import {
+  buildLocalInboxItems,
   partitionInboxItems,
   resolveActiveTabId,
   resolveInboxTabs,
@@ -147,24 +148,24 @@ describe("partitionInboxItems", () => {
     expect(byTab.get("other")).toHaveLength(0);
   });
 
-  it("assigns an overlapping conversation to the first matching split", () => {
+  it("assigns an overlapping conversation to every matching split", () => {
     const overlapping = item({
       labelIds: ["automated notifications", "pitch"],
     });
     const byTab = partitionInboxItems([overlapping], tabs);
     expect(byTab.get("automated notifications")).toEqual([overlapping]);
-    expect(byTab.get("f1")).toEqual([]);
+    expect(byTab.get("f1")).toEqual([overlapping]);
     expect(byTab.get("important")).toEqual([]);
   });
 
-  it("puts a thread in the first matching custom tab", () => {
+  it("puts a thread in each matching custom tab", () => {
     const dual = item({
       id: "dual",
       labelIds: ["automated notifications", "pitch"],
     });
     const byTab = partitionInboxItems([dual], tabs);
     expect(byTab.get("automated notifications")).toContain(dual);
-    expect(byTab.get("f1")).not.toContain(dual);
+    expect(byTab.get("f1")).toContain(dual);
     expect(byTab.get("important")).not.toContain(dual);
     expect(byTab.get("other")).not.toContain(dual);
   });
@@ -311,5 +312,27 @@ describe("resolveActiveTabId", () => {
     expect(resolveActiveTabId(undefined, tabsWithPinnedLabels)).toBe(
       ALL_TAB_ID,
     );
+  });
+});
+
+describe("buildLocalInboxItems", () => {
+  it("stars a conversation when any of its messages is starred, not only the latest", () => {
+    const message = (id: string, date: string, isStarred: boolean) => ({
+      ...item({ id, threadId: "t1", date, isStarred, isRead: true }),
+      isDraft: false,
+      isSent: false,
+    });
+
+    const threads = buildLocalInboxItems(
+      [
+        message("older", "2026-11-01T00:00:00.000Z", true),
+        message("latest", "2026-11-02T00:00:00.000Z", false),
+      ],
+      "owner@example.com",
+    );
+
+    expect(threads.map(({ id, isStarred }) => ({ id, isStarred }))).toEqual([
+      { id: "latest", isStarred: true },
+    ]);
   });
 });

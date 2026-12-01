@@ -189,6 +189,28 @@ async function dragSelectFirstThreeLetters(page: Page, editor: Locator) {
   await page.mouse.up();
 }
 
+test("Auto width resizes the text box while a word is selected", async ({
+  app,
+  page,
+}) => {
+  const designId = await openDesign(app, FIXTURE_HTML);
+  const before = await app.savedNodes(designId);
+  const title = nodeWithText(before, HEADING);
+  await selectHeadingRange(page);
+  const heading = app.node(title.id);
+  await typographySection(page)
+    .getByRole("button", { name: "Typography details" })
+    .click();
+  await page.getByRole("button", { name: "Auto width", exact: true }).click();
+  await expect(heading).toHaveJSProperty("innerHTML", HEADING);
+  await expect(heading).toHaveAttribute("style", /width:\s*max-content/);
+  await app.settled();
+  const after = await app.savedNodes(designId);
+  expect(after.get(title.id)?.text).toBe(HEADING);
+  expect(after.get(title.id)?.attrs.style).toMatch(/width:\s*max-content/);
+  expectOnlyChanged(before, after, [title.id]);
+});
+
 test("Typography applies to a selected range after focus moves to its controls", async ({
   app,
   page,
@@ -226,7 +248,7 @@ test("Typography applies to a selected range after focus moves to its controls",
     )
     .toBe("E2E");
 
-  const weightPicker = typography.getByRole("combobox");
+  const weightPicker = typography.getByRole("combobox").first();
   await expect(weightPicker).toHaveCount(1);
   await weightPicker.click();
   const semiBold = page.getByRole("option", {
@@ -722,7 +744,7 @@ test("Auto ArrowUp uses the selected nested range's normal line-height", async (
     });
   const typography = typographySection(page);
   await expect(await sizeInput(page)).toHaveValue("16");
-  await expect(typography.getByRole("combobox")).toContainText("Bold");
+  await expect(typography.getByRole("combobox").first()).toContainText("Bold");
 
   const lineHeight = typography.locator('input[aria-label="Line height" i]');
   await expect(lineHeight).toHaveValue("Auto");
@@ -753,15 +775,17 @@ test("Auto ArrowUp uses the selected nested range's normal line-height", async (
     .poll(() => heading.evaluate(() => window.getSelection()?.isCollapsed))
     .toBe(true);
   await expect(await sizeInput(page)).toHaveValue("16");
-  await expect(typography.getByRole("combobox")).toContainText("Bold");
+  await expect(typography.getByRole("combobox").first()).toContainText("Bold");
   await expect(lineHeight).toHaveValue(nextRangeLineHeightShown);
   await page.keyboard.press("ArrowRight");
   await expect(await sizeInput(page)).toHaveValue("24");
-  await expect(typography.getByRole("combobox")).toContainText("Regular");
+  await expect(typography.getByRole("combobox").first()).toContainText(
+    "Regular",
+  );
   await expect(lineHeight).toHaveValue("Auto");
   await page.keyboard.press("Escape");
   await expect(await sizeInput(page)).toHaveValue("Mixed");
-  await expect(typography.getByRole("combobox")).toContainText("Mixed");
+  await expect(typography.getByRole("combobox").first()).toContainText("Mixed");
   await expect(lineHeight).toHaveValue("Mixed");
 });
 
@@ -785,7 +809,7 @@ test("text range caret follows the active text leaf and exits to whole-layer Mix
     .toBe("Nested E2E");
   const typography = typographySection(page);
   await expect(await sizeInput(page)).toHaveValue("16");
-  await expect(typography.getByRole("combobox")).toContainText("Bold");
+  await expect(typography.getByRole("combobox").first()).toContainText("Bold");
   const lineHeight = typography.locator('input[aria-label="Line height" i]');
   await expect(lineHeight).toHaveValue("150%");
   await typography.getByRole("button", { name: "Typography details" }).click();
@@ -809,15 +833,17 @@ test("text range caret follows the active text leaf and exits to whole-layer Mix
     .poll(() => heading.evaluate(() => window.getSelection()?.isCollapsed))
     .toBe(true);
   await expect(await sizeInput(page)).toHaveValue("16");
-  await expect(typography.getByRole("combobox")).toContainText("Bold");
+  await expect(typography.getByRole("combobox").first()).toContainText("Bold");
   await expect(lineHeight).toHaveValue("150%");
   await page.keyboard.press("ArrowRight");
   await expect(await sizeInput(page)).toHaveValue("24");
-  await expect(typography.getByRole("combobox")).toContainText("Regular");
+  await expect(typography.getByRole("combobox").first()).toContainText(
+    "Regular",
+  );
   await expect(lineHeight).toHaveValue("30");
   await page.keyboard.press("Escape");
   await expect(await sizeInput(page)).toHaveValue("Mixed");
-  await expect(typography.getByRole("combobox")).toContainText("Mixed");
+  await expect(typography.getByRole("combobox").first()).toContainText("Mixed");
   await expect(lineHeight).toHaveValue("Mixed");
   await typography.getByRole("button", { name: "Typography details" }).click();
   await expect(

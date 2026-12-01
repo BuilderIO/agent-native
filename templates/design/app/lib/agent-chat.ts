@@ -35,7 +35,7 @@ export function sendToDesignAgentChat(opts: AgentChatMessage): string {
 
 export function sendToDesignAgentChatAndConfirm(
   opts: AgentChatMessage,
-  options?: { timeoutMs?: number },
+  options?: { timeoutMs?: number; submitMessageId?: string },
 ): Promise<SendToAgentChatAndConfirmResult> {
   return sendToAgentChatAndConfirm(
     {

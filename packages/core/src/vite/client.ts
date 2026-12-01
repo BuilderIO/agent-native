@@ -56,7 +56,9 @@ import {
 import { devActionDiscoveryFilePath } from "../server/dev-action-discovery.js";
 import { validateEmbedRequestOrigin } from "../server/embed-request-origin.js";
 import { resolveEmbedSessionTokenForOrigin } from "../server/embed-session.js";
+import { isPublicDevContainer } from "../server/loopback.js";
 import { getForwardedRequestOriginFromHeaders } from "../server/request-origin.js";
+import { isAuthDisabled } from "../shared/auth-disabled.js";
 import { resolveAgentNativeBuildIdentity } from "../shared/build-id.js";
 import {
   EMBED_SESSION_COOKIE,
@@ -4599,10 +4601,38 @@ async function requestNitroDevDatabaseLifecycleEvent(
     );
   }
 
+  const on = hot.on.bind(hot);
+  const off = hot.off.bind(hot);
+  const sendPayload = hot.send.bind(hot);
+
   await new Promise<void>((resolve, reject) => {
     const cleanup = () => {
       clearTimeout(timeout);
-      hot.off?.(acknowledgementEvent, onClosed);
+      off("agent-native:dev-database-ready", onReady);
+      off(acknowledgementEvent, onClosed);
+    };
+    const send = (event: string, data?: object) => {
+      try {
+        sendPayload({ type: "custom", event, data });
+      } catch (error) {
+        cleanup();
+        reject(error);
+      }
+    };
+    const waitFor = (stage: string) =>
+      setTimeout(() => {
+        cleanup();
+        reject(
+          new NitroDevDatabaseLifecycleTimeout(
+            `Nitro dev environment did not ${stage} before restart.`,
+          ),
+        );
+      }, 5_000);
+    const onReady = () => {
+      off("agent-native:dev-database-ready", onReady);
+      clearTimeout(timeout);
+      timeout = waitFor(`acknowledge database ${operation}`);
+      send(requestEvent, { requestId });
     };
     const onClosed = (payload: any) => {
       if (payload?.requestId !== requestId) return;
@@ -4617,25 +4647,10 @@ async function requestNitroDevDatabaseLifecycleEvent(
         resolve();
       }
     };
-    const timeout = setTimeout(() => {
-      cleanup();
-      reject(
-        new NitroDevDatabaseLifecycleTimeout(
-          `Nitro dev environment did not acknowledge database ${operation} before restart.`,
-        ),
-      );
-    }, 5_000);
-    hot.on?.(acknowledgementEvent, onClosed);
-    try {
-      hot.send?.({
-        type: "custom",
-        event: requestEvent,
-        data: { requestId },
-      });
-    } catch (error) {
-      cleanup();
-      reject(error);
-    }
+    let timeout = waitFor(`report database ${operation} listeners ready`);
+    on(acknowledgementEvent, onClosed);
+    on("agent-native:dev-database-ready", onReady);
+    send("agent-native:dev-database-ready-check");
   });
 }
 
@@ -5291,9 +5306,7 @@ function createAgentNativeConfig(
         process.env.GTM_CONTAINER_ID?.trim() || "",
       ),
       __AGENT_NATIVE_ROUTE_WARMUP_CONFIG__: JSON.stringify(
-        normalizeAgentNativeRouteWarmupConfig(
-          options.routeWarmup ?? (isWorkspaceChild ? "intent" : undefined),
-        ),
+        normalizeAgentNativeRouteWarmupConfig(options.routeWarmup),
       ),
       __AGENT_NATIVE_MCP_INTEGRATIONS_CONFIG__: JSON.stringify(
         normalizeMcpIntegrationsConfig(options.mcpIntegrations),
@@ -5318,7 +5331,11 @@ function createAgentNativeConfig(
     },
     server: {
       ...(userConfig.server ?? {}),
-      host: userConfig.server?.host ?? "::",
+      host:
+        userConfig.server?.host ??
+        (isAuthDisabled(runtimeEnv) && !isPublicDevContainer()
+          ? "127.0.0.1"
+          : "::"),
       port: options.port ?? userConfig.server?.port ?? 8080,
       allowedHosts: options.allowedHosts ??
         userConfig.server?.allowedHosts ?? [
@@ -5482,16 +5499,16 @@ function createAgentNativeConfig(
         ...arrayFrom((userConfig.resolve as { dedupe?: any })?.dedupe),
       ],
       alias: [
+        ...Object.entries(options.aliases ?? {}).map(([find, replacement]) => ({
+          find,
+          replacement,
+        })),
         ...(isBuildCommand(command) ? [] : getReactRouterAliases(cwd)),
         ...getAssistantUiAliases(cwd),
         ...(isBuildCommand(command) ? [] : getCoreSourceAliases(cwd)),
         ...localWorkspacePackageResolveAliases,
         { find: "@", replacement: path.resolve(cwd, "./app") },
         { find: "@shared", replacement: path.resolve(cwd, "./shared") },
-        ...Object.entries(options.aliases ?? {}).map(([find, replacement]) => ({
-          find,
-          replacement,
-        })),
         ...aliasArrayFrom((userConfig.resolve as { alias?: unknown })?.alias),
       ],
     },

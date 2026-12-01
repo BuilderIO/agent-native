@@ -6,11 +6,13 @@ import {
 } from "../../server/credential-provider.js";
 import {
   allowsSamplingParams,
+  ANTHROPIC_THINKING_BINDING_BETA,
   anthropicManualThinkingBudget,
   claudeAdaptiveThinking,
   isGPTReasoningModel,
   isUnsetReasoningEffort,
   normalizeReasoningEffortForModel,
+  supportsAnthropicThinkingBlockBinding,
   supportsClaudeAdaptiveThinking,
 } from "../../shared/reasoning-effort.js";
 import { isNodeRuntime } from "../../shared/runtime.js";
@@ -197,7 +199,7 @@ function googleThinkingBudget(effort: string) {
   return -1;
 }
 
-function gemini3ThinkingLevel(effort: string): string {
+function geminiThinkingLevel(effort: string): string {
   if (effort === "low") return "low";
   if (effort === "medium") return "medium";
   return "high";
@@ -531,14 +533,13 @@ class AISDKEngine implements AgentEngine {
           reasoning: { effort: reasoningEffort },
         };
       } else if (this.provider === "google") {
-        // Gemini 3.x models reject thinkingBudget — they require thinkingLevel.
         // Gemini 2.5.x models use thinkingBudget (integer token count or -1).
-        const isGemini3 = /^gemini-3/.test(opts.model);
+        const usesGeminiThinkingLevel = /^gemini-[34]/.test(opts.model);
         const thinkingBudget = googleThinkingBudget(reasoningEffort);
         providerOpts.google = {
           ...((providerOpts.google as object) ?? {}),
-          thinkingConfig: isGemini3
-            ? { thinkingLevel: gemini3ThinkingLevel(reasoningEffort) }
+          thinkingConfig: usesGeminiThinkingLevel
+            ? { thinkingLevel: geminiThinkingLevel(reasoningEffort) }
             : {
                 thinkingBudget:
                   thinkingBudget > 0
@@ -801,6 +802,9 @@ class AISDKEngine implements AgentEngine {
     if (this.apiKey !== undefined) config.apiKey = this.apiKey;
     if (this.baseUrl) config.baseURL = this.baseUrl;
     if (this.requestFetch) config.fetch = this.requestFetch;
+    if (this.provider === "anthropic") {
+      config.fetch = withAnthropicThinkingBlockBinding(this.requestFetch);
+    }
     if (this.provider === "openrouter") {
       config.fetch = createOpenRouterToolFetch(this.requestFetch);
       if (this.appName) config.appName = this.appName;
@@ -812,6 +816,49 @@ class AISDKEngine implements AgentEngine {
       ? provider.chat(model)
       : provider(model);
   }
+}
+
+interface AnthropicRequestBody {
+  model?: string;
+  thinking?: {
+    type?: string;
+    block_binding?: { prefix_mismatch_behavior: string };
+  };
+}
+
+export function withAnthropicThinkingBlockBinding(
+  baseFetch: typeof fetch = globalThis.fetch,
+): typeof fetch {
+  return (async (input: Parameters<typeof fetch>[0], init?: RequestInit) => {
+    if (typeof init?.body !== "string") return baseFetch(input, init);
+    let body: AnthropicRequestBody | null;
+    try {
+      body = JSON.parse(init.body) as AnthropicRequestBody | null;
+    } catch {
+      return baseFetch(input, init);
+    }
+    const thinking = body?.thinking;
+    if (
+      thinking?.type !== "adaptive" ||
+      thinking.block_binding !== undefined ||
+      !supportsAnthropicThinkingBlockBinding(body?.model)
+    ) {
+      return baseFetch(input, init);
+    }
+    thinking.block_binding = { prefix_mismatch_behavior: "drop_block" };
+    const headers = new Headers(init.headers);
+    const beta = headers.get("anthropic-beta");
+    const betas = beta ? beta.split(",").map((b) => b.trim()) : [];
+    if (!betas.includes(ANTHROPIC_THINKING_BINDING_BETA)) {
+      betas.push(ANTHROPIC_THINKING_BINDING_BETA);
+    }
+    headers.set("anthropic-beta", betas.join(","));
+    return baseFetch(input, {
+      ...init,
+      headers,
+      body: JSON.stringify(body),
+    });
+  }) as typeof fetch;
 }
 
 export function createAISDKEngine(

@@ -13,7 +13,9 @@ import { parseArgs, promisify } from "node:util";
 import { chromium, type Page } from "@playwright/test";
 
 import { pnpmCommand } from "../../../../scripts/lib/pnpm-command.ts";
+import { postUiAction } from "../ui-action.ts";
 import {
+  BenchLockHeld,
   CHECKPOINT_LOAD_WAIT_MS,
   CONSTANTS,
   DEVICE_SCALE_FACTOR,
@@ -23,6 +25,7 @@ import {
   READY_TIMEOUT_MS,
   SanityFailure,
   VIEWPORT,
+  acquireBenchLock,
   findBrowserPid,
   median,
   measurePxPerTick,
@@ -53,10 +56,21 @@ async function deleteSeededDesign() {
   if (!seededDesignId) return;
   const id = seededDesignId;
   seededDesignId = undefined;
-  await postAction("delete-design", { id });
+  await postUiAction(baseUrl, "delete-design", { id });
+}
+async function deleteSeededDesignOrReport(): Promise<string | null> {
+  const id = seededDesignId;
+  try {
+    await deleteSeededDesign();
+    return null;
+  } catch (error) {
+    const message = `seeded design ${id} was NOT deleted, delete it manually: ${error instanceof Error ? error.message : String(error)}`;
+    console.error(message);
+    return message;
+  }
 }
 const exitAfterCleanup = async () => {
-  await deleteSeededDesign().catch(() => {});
+  await deleteSeededDesignOrReport();
   process.exit(2);
 };
 process.on("uncaughtException", (error) => {
@@ -85,8 +99,17 @@ const { values } = parseArgs({
     video: { type: "boolean", default: false },
     "inject-jank": { type: "string" },
     "break-input": { type: "boolean", default: false },
+    trace: { type: "string" },
+    "trace-window": { type: "string" },
+    "trace-wheel-delta": { type: "string", default: "120" },
   },
 });
+const traceWheelDelta = Number(values["trace-wheel-delta"]);
+if (!Number.isFinite(traceWheelDelta) || traceWheelDelta <= 0) {
+  throw new Error(
+    `--trace-wheel-delta must be a positive number, got ${values["trace-wheel-delta"]}`,
+  );
+}
 const rawBaseUrl = values["base-url"]?.replace(/\/$/, "");
 if (!rawBaseUrl) {
   throw new Error(
@@ -197,6 +220,14 @@ if (values.design !== undefined && mutating.length) {
   process.exit(2);
 }
 
+try {
+  acquireBenchLock(process.argv.slice(2).join(" "));
+} catch (error) {
+  if (!(error instanceof BenchLockHeld)) throw error;
+  console.error(error.message);
+  process.exit(2);
+}
+
 function readSourceDesign(): {
   id: string | null;
   title: string;
@@ -262,24 +293,6 @@ async function seedDesign(url: string): Promise<string> {
   if (!id) throw new Error(`seeding printed no design id:\n${output}`);
   seededDesignId = id;
   return id;
-}
-
-async function postAction(name: string, input: unknown): Promise<unknown> {
-  const response = await fetch(`${baseUrl}/_agent-native/actions/${name}`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "X-Agent-Native-CSRF": "1",
-      Connection: "close",
-    },
-    body: JSON.stringify(input),
-  });
-  if (!response.ok) {
-    throw new Error(
-      `${name} failed: ${response.status} ${await response.text()}`,
-    );
-  }
-  return response.json();
 }
 
 let designId: string;
@@ -381,7 +394,7 @@ async function findReusableDesign(): Promise<string | null> {
   if (!problem) return cached.designId;
   console.warn(`cached design ${cached.designId} ${problem}; seeding fresh`);
   if (state) {
-    await postAction("delete-design", { id: cached.designId });
+    await postUiAction(baseUrl, "delete-design", { id: cached.designId });
   }
   writeDesignCache((cache) => {
     delete cache[designCacheKey];
@@ -402,12 +415,21 @@ if (!values.design) {
 } else {
   designId = values.design;
 }
+class DesignNotFound extends Error {}
 const readScreenCount = async (id: string) => {
   const state = await readDesignState(id);
-  if (!state) throw new Error(`design ${id} not found at ${baseUrl}`);
+  if (!state) throw new DesignNotFound(`design ${id} not found at ${baseUrl}`);
   return state.screens;
 };
-let screenCount = await readScreenCount(designId);
+let screenCount: number;
+try {
+  screenCount = await readScreenCount(designId);
+} catch (error) {
+  if (!(error instanceof DesignNotFound)) throw error;
+  console.error(error.message);
+  await deleteSeededDesignOrReport();
+  process.exit(2);
+}
 const seedMs = Date.now() - seedStartedAt;
 
 const testHooksScript = (hooks: {
@@ -582,8 +604,39 @@ async function waitForReady(page: Page) {
     }
     await page.waitForTimeout(100);
   }
+  const diagnostics = await page
+    .evaluate((viewportWidth) => {
+      const shells = [
+        ...document.querySelectorAll("[data-screen-shell][data-frame-id]"),
+      ].map((shell) => {
+        const { left, top, width, height } = shell.getBoundingClientRect();
+        return { left, top, width, height };
+      });
+      return {
+        camera:
+          document.querySelector<HTMLElement>(
+            "[data-multi-screen-canvas-world]",
+          )?.style.transform ?? null,
+        clear: window.__bench?.clearArea() ?? null,
+        shells: shells.length,
+        nearest: shells
+          .filter(
+            (r) =>
+              r.width > 0 &&
+              r.left < 2 * viewportWidth &&
+              r.left + r.width > -viewportWidth,
+          )
+          .slice(0, 6)
+          .map((r) => [r.left, r.top, r.width, r.height].map(Math.round)),
+      };
+    }, VIEWPORT.width)
+    .then(
+      (state) => JSON.stringify(state),
+      (error) =>
+        `diagnostics unavailable: ${error instanceof Error ? error.message : String(error)}`,
+    );
   throw new SanityFailure(
-    `canvas never became ready: ${last.loaded}/${last.visible} visible screens loaded`,
+    `canvas never became ready: ${last.loaded}/${last.visible} visible screens loaded ${diagnostics}`,
   );
 }
 
@@ -823,6 +876,21 @@ async function ensureDesignIntact() {
   designCheckMs += Date.now() - checkStartedAt;
 }
 
+async function reseedAfterDirtyDesign(actionName: string) {
+  const dirtyId = designId;
+  try {
+    await postUiAction(baseUrl, "delete-design", { id: dirtyId });
+    seededDesignId = undefined;
+    designId = await seedAndMaybeKeep();
+    screenCount = await readScreenCount(designId);
+    designReused = false;
+    designReseeds.push(`${dirtyId} left edited by ${actionName}`);
+  } catch (error) {
+    throw new DesignUnavailable(
+      `${actionName} edited design ${dirtyId} and replacing it failed, so no clean design is left to measure (${dirtyId} may still exist): ${error instanceof Error ? error.message : String(error)}`,
+    );
+  }
+}
 const failureScreenshots = new Map<string, string>();
 
 async function measureAction(
@@ -840,6 +908,7 @@ async function measureAction(
   });
   const page = await context.newPage();
   let videoPath: string | null = null;
+  const osFocus = osFocusMonitor(osFocusSetup);
   try {
     await page.addInitScript("globalThis.__name = (fn) => fn;");
     await page.addInitScript(initScript);
@@ -871,7 +940,6 @@ async function measureAction(
     }
     let pageFocus: PageFocus = { lostFocus: false, hidden: false };
     const focusRead = { done: false };
-    const osFocus = osFocusMonitor(osFocusSetup);
     const ctx: ActionContext = {
       page,
       designId,
@@ -885,12 +953,16 @@ async function measureAction(
         headless: values.headless,
         screenshots: screenshotMode,
         video,
+        trace: values.trace ?? null,
+        traceWindow: values["trace-window"],
+        traceWheelDelta,
       },
       constants: CONSTANTS,
       readBoardExtent: () => readBoardExtent(page),
       clearArea: () => readClearArea(page),
       measurePxPerTick: () => measurePxPerTick(page),
       idleFrameMs: null,
+      screenCount,
       sampler: {
         start: async () => {
           sampledStartedAt = Date.now();
@@ -916,6 +988,27 @@ async function measureAction(
         ) {
           await page.waitForTimeout(100);
           state = await readVisibleScreens(page);
+        }
+        if (!state.visible) {
+          console.log(
+            `${label} ${checkpointLabel} diagnostics: ${JSON.stringify(
+              await page.evaluate(() => ({
+                clear: window.__bench?.clearArea() ?? null,
+                shells: [
+                  ...document.querySelectorAll(
+                    "[data-screen-shell][data-frame-id]",
+                  ),
+                ].map((shell) => {
+                  const r = shell
+                    .querySelector("[data-screen-content]")
+                    ?.getBoundingClientRect();
+                  return (
+                    r && [r.left, r.top, r.width, r.height].map(Math.round)
+                  );
+                }),
+              })),
+            )}`,
+          );
         }
         let screenshot: string | null = null;
         const blank = !state.visible || state.loaded < state.visible;
@@ -1044,6 +1137,7 @@ async function measureAction(
     }
     throw error;
   } finally {
+    await osFocus.stop();
     const recording = page.video();
     const closeStartedAt = Date.now();
     await context.close();
@@ -1111,6 +1205,11 @@ try {
           screenshot: failureScreenshots.get(`${run}:${action.name}`) ?? null,
         });
       }
+      const measuredLast =
+        run === runs && action === actions[actions.length - 1];
+      if (action.leavesDesignDirty && !measuredLast) {
+        await reseedAfterDirtyDesign(action.name);
+      }
     }
     results.push(result);
   }
@@ -1120,14 +1219,7 @@ try {
 
 const cleanupStartedAt = Date.now();
 await browser.close();
-let cleanupError: string | null = null;
-const seededIdAtCleanup = seededDesignId;
-try {
-  await deleteSeededDesign();
-} catch (error) {
-  cleanupError = `seeded design ${seededIdAtCleanup} was NOT deleted, delete it manually: ${error instanceof Error ? error.message : String(error)}`;
-  console.error(cleanupError);
-}
+const cleanupError = await deleteSeededDesignOrReport();
 const cleanupMs = Date.now() - cleanupStartedAt;
 const aborted = failure
   ? failure instanceof Error

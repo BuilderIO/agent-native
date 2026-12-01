@@ -363,6 +363,8 @@ export default {
       blur: "흐림",
       spread: "확산",
       rotation3d: "3D 회전",
+      constraints: "제약 조건",
+      absolutePosition: "절대 위치",
       rotationX: "X 회전",
       rotationY: "Y 회전",
       perspective: "원근감",
@@ -852,6 +854,10 @@ export default {
     exportPreview: {
       rendering: "미리 보기 생성 중…",
       failed: "미리 보기를 사용할 수 없음",
+      noPreview: "미리 볼 화면이 없습니다",
+      externalPreview: "미리보기에는 라이브 앱이 필요합니다",
+      readOnlyPreview: "읽기 전용 모드에서는 미리보기를 사용할 수 없습니다",
+      selectionUnresolved: "이 화면에서 선택 항목을 찾을 수 없습니다",
     },
     framePresets: {
       title: "프레임",
@@ -885,6 +891,8 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription:
+      "HTML 파일 하나입니다. 외부 리소스에는 연결이 필요할 수 있습니다.",
     livePreview: {
       share: "실시간 미리보기 공유",
       instructions:
@@ -1038,9 +1046,14 @@ export default {
     columnHead: {
       comments: "댓글",
       unreadComments: "읽지 않은 댓글",
+      shareAndPeople: "공유 및 구성원",
       resizeLeftPanel: "왼쪽 패널 크기 조정",
       resizeInspector: "인스펙터 크기 조정",
       whatsNew: "새로운 기능",
+      search: "검색",
+      hideFilePanel: "파일 패널 숨기기",
+      showFilePanel: "파일 패널 표시",
+      switchPage: "페이지 전환",
     },
     breakpointBar: {
       base: "기본",
@@ -1066,6 +1079,32 @@ export default {
     responsiveInteract: {
       device: "기기",
       deviceCustom: "사용자 지정 · {{width}}×{{height}}",
+      deviceScreen: "화면",
+      deviceSummary: "{{device}} · {{size}}",
+      deviceSize: "{{width}} × {{height}}",
+      devicePreset: "기기 프리셋",
+      deviceDesktop: "데스크톱",
+      deviceTablet: "태블릿",
+      devicePhone: "휴대폰",
+      format: "형식",
+      formatResponsive: "반응형",
+      formatFixed: "고정",
+      size: "크기",
+      width: "너비",
+      widthShort: "W",
+      height: "높이",
+      heightShort: "H",
+      pixels: "px",
+      themeLabel: "테마",
+      goTo: "이동",
+      goToPage: "페이지로 이동",
+      selectToEdit: "선택하여 편집",
+      selectToEditHint: "페이지에서 바꿀 요소를 선택하세요",
+      capture: "캔버스에 캡처",
+      captureHint: "페이지의 일부를 캔버스에 복사해 디자인에 사용하세요",
+      captureWholePage: "전체 페이지",
+      captureVisible: "화면에 보이는 영역",
+      capturePick: "일부 선택",
       theme: "미리보기 테마",
       themeLight: "라이트",
       themeDark: "다크",
@@ -1083,9 +1122,27 @@ export default {
       zoomToPreset: "{{percent}}%로 확대/축소",
       zoomFit: "캔버스에 맞게 조정됨",
       zoomFitOption: "맞춤",
-      exit: "반응형 미리보기 종료",
       noScreens: "이 디자인에는 미리 볼 페이지가 없습니다.",
       unknownScreen: "해당 페이지는 이 디자인에 속하지 않습니다.",
+    },
+    interactCapture: {
+      unsupportedUrlPage:
+        "선택 및 캡처는 HTML 화면에서만 작동합니다. 이 페이지는 다른 사이트에서 로드되며, Design에서는 읽을 수 없습니다.",
+      noScreen: "선택 또는 캡처를 사용하려면 화면을 여세요.",
+      notLoaded: "페이지가 아직 로드되지 않았습니다. 잠시 후 다시 시도하세요.",
+      tooLarge:
+        "이 페이지는 너무 커서 캡처할 수 없습니다. What's on screen 또는 Pick a part를 사용해 보세요.",
+      nothingPicked: "먼저 페이지의 일부를 선택하세요.",
+      unreadable: "캡처하려고 페이지를 읽지 못했습니다.",
+      failed: "캔버스에 캡처하지 못했습니다.",
+      captured: "캔버스에 캡처됨: {{name}}",
+      capturedPageTop:
+        "{{height}}px 페이지의 상단 {{max}}px를 캔버스에 캡처됨: {{name}}",
+      pickPrompt: "캡처할 페이지 부분을 클릭하세요",
+      layersLoading:
+        "이 화면의 레이어를 아직 불러오는 중입니다. 잠시 후 다시 선택하세요.",
+      noLayer: "페이지의 그 부분은 이 화면의 레이어가 아닙니다.",
+      pickPath: "선택한 레이어 경로",
     },
     applyToSource: "소스에 적용",
     applyToSourcePath: "소스에 적용({{path}})",
@@ -1143,6 +1200,12 @@ export default {
         opacity: "불투명도",
       },
       editColor: "{{name}} 색상 편집",
+      field: {
+        open: "토큰",
+        detach: "토큰 분리",
+        primitives: "{{group}} 프리미티브",
+        loading: "토큰 불러오는 중…",
+      },
     },
     import: {
       description:
@@ -1275,6 +1338,7 @@ export default {
     signInToRequestAccessTitle: "로그인하여 액세스 요청",
     signInToRequestAccessDescription:
       "로그인하거나 계정을 만들어 소유자에게 액세스를 요청하세요.",
+    designLoadFailed: "이 디자인을 불러올 수 없습니다.",
     accessCheckFailed: "이 디자인에 대한 액세스를 확인할 수 없습니다.",
     retryAccessCheck: "다시 시도",
     saveAsTemplate: "템플릿으로 저장…",
@@ -1303,6 +1367,10 @@ export default {
       help: "도움말",
       docs: "문서",
       joinDiscord: "Discord 참여",
+    },
+    versionHistory: {
+      loadListError: "버전 기록을 불러올 수 없습니다",
+      loadVersionError: "이 버전을 불러올 수 없습니다",
     },
     fileMenu: {
       pendingEditsBlocked:
@@ -1359,7 +1427,40 @@ export default {
       pen: "Pen",
       hand: "Hand",
       scale: "Scale",
+      askAgent: "에이전트에게 질문",
+      more: "더 많은 도구",
       options: "{{tool}} 옵션",
+    },
+    toolHelp: {
+      move: "선택, 이동, 크기 조정",
+      hand: "드래그하여 캔버스를 이동",
+      scale: "안에 있는 모든 항목과 함께 크기 조정",
+      frame: "섹션이나 카드처럼 다른 항목을 담는 상자",
+      screen: "기기 크기에 맞춘 앱의 전체 페이지",
+      rect: "드래그하여 사각형 그리기",
+      ellipse: "드래그하여 원 또는 타원 그리기",
+      line: "드래그하여 직선 그리기",
+      arrow: "드래그하여 화살표가 달린 선 그리기",
+      polygon: "드래그하여 직선 모서리가 있는 도형 그리기",
+      star: "드래그하여 별 그리기",
+      text: "글자가 들어갈 위치를 클릭",
+      pen: "점을 찍어 나만의 도형 그리기",
+      askAgent: "에이전트에게 무엇이든 묻거나 캔버스의 맥락을 전달",
+      comment: "팀원이나 에이전트에게 전달할 메모를 아무 항목에나 남기기",
+      interact: "실행 중인 앱 사용",
+      design: "캔버스에서 편집",
+    },
+    askAgentBar: {
+      placeholder: "에이전트에게 질문하거나 먼저 레이어를 선택하세요",
+      placeholderSelection_other:
+        "선택한 {{count}}개에 에이전트가 무엇을 해야 할까요?",
+      moreLayers: "+{{count}}",
+      escKey: "esc",
+      onIt: "에이전트가 처리 중입니다",
+      onItWithLayers: "에이전트가 처리 중입니다 · {{layers}}",
+      openChat: "채팅 열기",
+      sendFailed:
+        "에이전트에 보내지 못했습니다. 프롬프트가 입력창에 다시 돌아와 있습니다.",
     },
     keyboardShortcuts: {
       title: "키보드 단축키",
@@ -1512,6 +1613,9 @@ export default {
     returnToCurrentScreen: "현재 페이지로 돌아가기",
     openScreenOverview: "페이지 개요 열기",
     currentScreen: "현재 페이지",
+    viewSettingOverviewOnly: "페이지 개요에서 사용할 수 있습니다",
+    viewSettingPageOnly: "페이지가 열려 있을 때 사용할 수 있습니다",
+    layoutGrids: "레이아웃 그리드",
     screenOverview: "페이지 개요",
     devicePreview: "기기 미리보기",
     devices: {
@@ -1905,11 +2009,18 @@ export default {
     toggleCommentsHide: "댓글 숨기기",
     sendTo: "보내기",
     sendToAgents: "에이전트",
+    pasteUnavailable: "붙여넣으려면 레이어나 이미지를 복사하세요",
+    pasteToReplaceUnavailable:
+      "선택 항목을 바꾸려면 레이어나 이미지를 하나만 복사하세요",
+    pastePropsUnavailable: "붙여넣으려면 레이어의 속성을 복사하세요",
+    removeAutoLayoutUnavailable:
+      "선택 항목은 자동 레이아웃을 사용하지 않습니다",
     copyAgentPrompt: "에이전트 프롬프트 복사",
   },
   layersPanel: {
     title: "레이어",
     screens: "페이지",
+    components: "컴포넌트",
     resizeScreens: "페이지 섹션 크기 조정",
     thumbnail: "썸네일",
     addScreen: "페이지 추가",
@@ -1939,6 +2050,8 @@ export default {
     bringToFront: "맨 앞으로 가져오기",
     sendBackward: "뒤로 보내기",
     sendToBack: "맨 뒤로 보내기",
+    arrangeUnavailable:
+      "순서를 바꾸려면 편집 가능한 디자인에서 레이어를 선택하세요",
     pasteToReplace: "교체하여 붙여넣기",
     frameSelection: "선택 영역 프레임화",
     flipHorizontal: "수평 뒤집기",

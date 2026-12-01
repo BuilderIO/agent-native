@@ -1,6 +1,7 @@
 import { eq, sql } from "drizzle-orm";
 
 import { getDb, schema } from "../server/db/index.js";
+import type { CreatedContentRecord } from "../server/lib/content-record-events.js";
 import {
   documentCreationAttribution,
   requireDocumentRequestActor,
@@ -33,7 +34,7 @@ export async function seedCollectionFromTable(
   db: Db,
   databaseId: string,
   table: TableCollectionSeed,
-) {
+): Promise<CreatedContentRecord[]> {
   const seed = tableCollectionSeedSchema.parse(table);
   const database = firstRow(
     await db
@@ -185,4 +186,9 @@ export async function seedCollectionFromTable(
     rows.map((row) => row.documentId),
     now,
   );
+  return rows.map((row) => ({
+    database,
+    itemId: row.itemId,
+    documentId: row.documentId,
+  }));
 }

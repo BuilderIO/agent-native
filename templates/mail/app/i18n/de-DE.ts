@@ -15,7 +15,6 @@ const messages = {
       starred: "Starred",
       snoozed: "Snoozed",
       sent: "Sent",
-      draftQueue: "Entwurfswarteschlange",
       scheduled: "Scheduled",
       drafts: "Drafts",
       archive: "Archiv",
@@ -211,6 +210,7 @@ const messages = {
       moveToTrash: "In Papierkorb verschieben",
       star: "Markieren",
       unstar: "Markierung entfernen",
+      copyLink: "Link kopieren",
     },
     labels: {
       labelAsPlaceholder: "Label zuweisen…",
@@ -334,14 +334,10 @@ const messages = {
       close: "Schließen",
     },
     integrations: {
-      addIntegration: "Integration hinzufügen",
       checking: "Prüfe...",
       connect: "Verbinden",
       disconnect: "Trennen",
       getApiKey: "So erhältst du deinen API-Schlüssel:",
-      newIntegration: "Neue Integration",
-      newIntegrationPlaceholder:
-        "z. B. Salesforce CRM — Dealphase und letzte Aktivität des Kontakts anzeigen",
       openProviderSettings: "Open {{provider}} Settings",
       apolloDescription: "Kontaktanreicherung und Unternehmensdaten",
       hubspotDescription: "CRM-Kontakte, Deals und Tickets",
@@ -357,8 +353,6 @@ const messages = {
       experience: "Erfahrung",
       tickets: "Tickets",
       save: "Speichern",
-      submit: "Submit",
-      submitShortcut: "Submit ({{shortcut}})",
       updateKey: "Schlüssel aktualisieren",
     },
     recipients: {
@@ -479,6 +473,8 @@ const messages = {
     },
     toasts: {
       noEmailSelected: "Keine E-Mail ausgewählt.",
+      linkCopied: "Link kopiert.",
+      linkCopyFailed: "Der Link konnte nicht kopiert werden.",
       reportedSpam: "Als Spam gemeldet.",
       reportedSpamBlocked: "Reported as spam & blocked {{email}}.",
       noThreadSelected: "Kein Thread ausgewählt.",
@@ -578,6 +574,10 @@ const messages = {
         "E-Mails konnten nicht aktualisiert werden. Gespeicherte Unterhaltungen werden angezeigt.",
       rateLimitDescription:
         "Zu viele aktuelle Anfragen an Google. Vor dem erneuten Versuch wird kurz gewartet.",
+      limitedListFrom:
+        "Zuletzt aktualisiert: {{time}}. Möglicherweise fehlen E-Mails. Google begrenzt die Anfragen von Mail.",
+      limitedList:
+        "Möglicherweise fehlen E-Mails. Google begrenzt die Anfragen von Mail.",
       failedToConnect: "No se pudo conectar. Inténtalo de nuevo.",
       failedToParseJson: "No se pudo analizar JSON",
       missingGoogleCredentials:
@@ -822,7 +822,7 @@ const messages = {
       addOpenAiApiKey: "OpenAI-API-Schlüssel hinzufügen",
     },
     draftQueue: {
-      title: "Cola de borradores",
+      title: "Angefragte Entwürfe",
       queueDraft: "Poner borrador en cola",
       reviewer: "Revisor",
       chooseMember: "Elegir miembro",
@@ -847,15 +847,19 @@ const messages = {
       send: "Enviar",
       awaitingApproval: "Pendiente de aprobación",
       newDraftRequest: "Nueva solicitud de borrador",
-      needsOrg: "La cola de borradores necesita una organización activa.",
+      needsOrg: "Entwurfsanfragen benötigen eine aktive Organisation.",
       openSettings: "Abrir ajustes",
       statusInReview: "en revisión",
       awaitingApprovalCount: "{{count}} Entwürfe warten auf Genehmigung",
       requestedCount: "{{count}} Entwurfsanfragen erstellt",
+      requested: "Angefragt",
+      askedBy: "Anfrage von {{name}}:",
+      toReview: "Zu prüfen",
+      moreOptions: "Weitere Entwurfsoptionen",
     },
     routeTitles: {
       notFound: "No encontrado - Mail",
-      draftQueue: "Cola de borradores - Mail",
+      draftQueue: "Angefragte Entwürfe - Mail",
       settings: "Ajustes - Mail",
       team: "Equipo - Mail",
       emailThread: "Conversación de email",
@@ -883,9 +887,71 @@ const messages = {
     contacts: {
       noContactSelected: "Kein Kontakt ausgewählt",
     },
+    summary: {
+      summarize: "Zusammenfassen",
+      hide: "Zusammenfassung ausblenden",
+      label: "Zusammenfassung",
+      summarizing: "Wird zusammengefasst…",
+      failed: "Diese Unterhaltung konnte nicht zusammengefasst werden.",
+      refreshFailed: "Diese Zusammenfassung konnte nicht aktualisiert werden.",
+      needsModel:
+        "Zusammenfassungen brauchen ein KI-Modell. Nutze Builder.io kostenlos oder füge einen API-Schlüssel hinzu.",
+    },
+    contactPanel: {
+      addToPanel: "Zu diesem Bereich hinzufügen",
+      builtIn: "Integriert",
+      connections: "Verbindungen",
+      yourWidgets: "Deine Widgets",
+      notes: "Notizen",
+      attachments: "Anhänge",
+      recent: "Neueste",
+      connected: "An",
+      buildYourOwn: "Eigenes erstellen…",
+      buildYourOwnTitle: "Eigenes erstellen",
+      back: "Zurück",
+      widgetSees:
+        "Ein Widget sieht Name und E-Mail-Adresse dieser Person und die geöffnete Unterhaltung.",
+      widgetDoes:
+        "Es kann deine Mail-Daten anzeigen, andere Dienste mit gespeicherten Schlüsseln aufrufen und eigene Notizen führen.",
+      examplePrompt:
+        'Erstelle ein Widget für den Bereich neben einer geöffneten E-Mail (Slot "{{slotId}}") und füge es meinem Bereich hinzu: {{idea}}',
+      exampleDeals: "Offene Deals dieser Person aus Salesforce anzeigen",
+      exampleLinks:
+        "Auf die Firmenwebsite und LinkedIn-Seite dieser Person verlinken",
+      addNote: "Notiz hinzufügen",
+      notesLoadError: "Notizen konnten nicht geladen werden.",
+      notesContentUnreachable: "Content ist nicht erreichbar.",
+      olderNotesInContent: "Ältere Notizen stehen auf der Seite in Content.",
+      noteSaveError: "Die Notiz konnte nicht gespeichert werden.",
+      savedToMailNotes: "In Mail-Notizen gespeichert",
+      open: "Öffnen",
+      openInContent: "In Content öffnen",
+      attachmentsLoadError: "Dateien konnten nicht geladen werden.",
+      noAttachments: "Noch keine Dateien",
+      moreAttachments: "{{count}} weitere",
+      meetings: "Termine",
+      meetingsUpcoming: "Anstehend",
+      meetingsPast: "Vergangen",
+      noMeetings: "Keine Termine",
+      meetingsLoadError: "Termine konnten nicht geladen werden.",
+      meetingsCalendarUnreachable: "Calendar ist nicht erreichbar.",
+      meetingsPartial: "Einige Kalender konnten nicht gelesen werden.",
+      noCalendar: "Kein Kalender verbunden",
+      setUpCalendar: "Calendar einrichten",
+      openInCalendar: "In Calendar öffnen",
+      untitledMeeting: "(Ohne Titel)",
+    },
     readingPane: {
       empty: "Keine E-Mail ausgewählt",
       resizeList: "Größe der E-Mail-Liste ändern",
+      openHint: "Drücke J oder Enter, um sie zu öffnen.",
+      reopenHint:
+        "Drücke Enter, um sie erneut zu öffnen, oder J für die nächste E-Mail.",
+      noSubject: "(kein Betreff)",
+    },
+    list: {
+      newMailAbove_one: "{{count}} neu",
+      newMailAbove_other: "{{count}} neu",
     },
   },
   agent: {
@@ -989,8 +1055,8 @@ const messages = {
     slackDraftRequests: "Entwurfsanfragen",
     slackDraftQueue: "Entwürfe aus Slack einreihen",
     slackDraftQueueDescription:
-      "Teammitglieder erwähnen den Agenten in Slack, um einen E-Mail-Entwurf anzufordern. Entwürfe warten in deiner Entwurfswarteschlange auf Prüfung.",
-    openDraftQueue: "Entwurfswarteschlange öffnen",
+      "Teammitglieder erwähnen den Agenten in Slack, um einen E-Mail-Entwurf anzufordern. Du prüfst jeden Entwurf, bevor er gesendet wird.",
+    openDraftQueue: "Angefragte Entwürfe öffnen",
     aiFilter: "KI-Triage",
     gmailFilters: "Gmail-Filter",
     aliases: "Aliasse",

@@ -1,7 +1,7 @@
 import { useT } from "@agent-native/core/client/i18n";
 import * as SliderPrimitive from "@radix-ui/react-slider";
 import { IconEye, IconEyeOff } from "@tabler/icons-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import {
   Popover,
@@ -136,23 +136,37 @@ export function imageAdjustmentFilter(
   filter: string | undefined,
   adjustments: ImageAdjustments,
 ): string {
-  const kept = withoutExposureFilter(filter && filter !== "none" ? filter : "")
-    .replace(/\b(?:contrast|saturate|opacity)\([^)]*\)/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-  const curves = (
+  const current = imageAdjustmentsFromFilter(filter);
+  const changed = (key: keyof ImageAdjustments) =>
+    adjustments[key] !== current[key];
+  const curveKeys = (
     Object.keys(ADJUSTMENT_STOPS) as Array<keyof typeof ADJUSTMENT_STOPS>
-  )
+  ).filter(changed);
+  const rewritten: string[] = curveKeys.map((key) => ADJUSTMENT_STOPS[key].fn);
+  if (changed("opacity")) rewritten.push("opacity");
+  let kept = filter && filter !== "none" ? filter : "";
+  if (changed("exposure")) kept = withoutExposureFilter(kept);
+  if (rewritten.length) {
+    kept = kept.replace(
+      new RegExp(`\\b(?:${rewritten.join("|")})\\([^)]*\\)`, "g"),
+      " ",
+    );
+  }
+  kept = kept.replace(/\s+/g, " ").trim();
+  const curves = curveKeys
     .filter((key) => adjustments[key] !== 0)
     .map((key) => {
       const { fn, stops } = ADJUSTMENT_STOPS[key];
       return `${fn}(${round(interpolate(stops, adjustments[key], 0), 3)})`;
     });
-  const exposure = adjustments.exposure
-    ? exposureFilterUrl(adjustments.exposure)
-    : "";
+  const exposure =
+    changed("exposure") && adjustments.exposure
+      ? exposureFilterUrl(adjustments.exposure)
+      : "";
   const opacity =
-    adjustments.opacity < 100 ? `opacity(${adjustments.opacity / 100})` : "";
+    changed("opacity") && adjustments.opacity < 100
+      ? `opacity(${adjustments.opacity / 100})`
+      : "";
   return (
     [kept, exposure, ...curves, opacity].filter(Boolean).join(" ") || "none"
   );
@@ -179,7 +193,12 @@ function NumberField({
 }) {
   const [draft, setDraft] = useState(String(value));
   useEffect(() => setDraft(String(value)), [value]);
+  const discardOnBlurRef = useRef(false);
   const commit = () => {
+    if (discardOnBlurRef.current) {
+      discardOnBlurRef.current = false;
+      return;
+    }
     const parsed = Number.parseFloat(draft.replace(/%$/, ""));
     if (!Number.isFinite(parsed)) {
       setDraft(String(value));
@@ -197,6 +216,7 @@ function NumberField({
       onKeyDown={(event) => {
         if (event.key === "Enter") event.currentTarget.blur();
         if (event.key === "Escape") {
+          discardOnBlurRef.current = true;
           setDraft(String(value));
           event.currentTarget.blur();
         }
@@ -221,6 +241,21 @@ function AdjustmentSlider({
   onCommit: (value: number) => void;
 }) {
   const position = (value + 100) / 2;
+  const activeDragRef = useRef<{
+    pointerId: number;
+    latestValue: number;
+    changed: boolean;
+    committed: boolean;
+    canceled: boolean;
+  } | null>(null);
+  const commitLostDrag = (pointerId: number) => {
+    const drag = activeDragRef.current;
+    if (!drag || drag.pointerId !== pointerId) return;
+    if (drag.changed && !drag.committed && !drag.canceled) {
+      drag.committed = true;
+      onCommit(drag.latestValue);
+    }
+  };
   return (
     <InspectorGrid className="items-center">
       <InspectorGridCell span={10}>
@@ -236,21 +271,79 @@ function AdjustmentSlider({
           min={-100}
           max={100}
           step={1}
-          onValueChange={([next]) => onChange(next ?? 0)}
-          onValueCommit={([next]) => onCommit(next ?? 0)}
+          onPointerDown={(event) => {
+            if (event.button !== 0) {
+              event.preventDefault();
+              return;
+            }
+            activeDragRef.current = {
+              pointerId: event.pointerId,
+              latestValue: value,
+              changed: false,
+              committed: false,
+              canceled: false,
+            };
+          }}
+          onValueChange={(values) => {
+            for (const resolved of values) {
+              if (activeDragRef.current) {
+                activeDragRef.current.latestValue = resolved;
+                activeDragRef.current.changed = true;
+              }
+              onChange(resolved);
+              break;
+            }
+          }}
+          onValueCommit={(values) => {
+            for (const resolved of values) {
+              if (activeDragRef.current) {
+                if (
+                  activeDragRef.current.committed ||
+                  activeDragRef.current.canceled
+                ) {
+                  return;
+                }
+                activeDragRef.current.committed = true;
+              }
+              onCommit(resolved);
+              break;
+            }
+          }}
+          onPointerUp={(event) => {
+            const target = event.target as Element | null;
+            const hasCapture =
+              typeof target?.hasPointerCapture === "function" &&
+              target.hasPointerCapture(event.pointerId);
+            if (!hasCapture) commitLostDrag(event.pointerId);
+          }}
+          onPointerCancel={(event) => {
+            if (activeDragRef.current?.pointerId === event.pointerId) {
+              activeDragRef.current.canceled = true;
+            }
+          }}
+          onLostPointerCapture={(event) => commitLostDrag(event.pointerId)}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              if (activeDragRef.current) {
+                activeDragRef.current.canceled = true;
+              }
+            } else {
+              activeDragRef.current = null;
+            }
+          }}
           className="relative flex h-4 w-full touch-none select-none items-center"
         >
           <SliderPrimitive.Track className="relative h-4 w-full grow overflow-hidden rounded-full border border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)]">
             {value !== 0 ? (
               <>
                 <span
-                  className="absolute inset-y-0 rounded-full bg-[var(--design-editor-accent-color)]"
+                  className="pointer-events-none absolute inset-y-0 rounded-full bg-[var(--design-editor-accent-color)]"
                   style={{
                     left: `${Math.min(50, position)}%`,
                     width: `${Math.abs(position - 50)}%`,
                   }}
                 />
-                <span className="absolute top-1/2 left-1/2 size-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-background" />
+                <span className="pointer-events-none absolute top-1/2 left-1/2 size-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-background" />
               </>
             ) : null}
           </SliderPrimitive.Track>
@@ -262,7 +355,7 @@ function AdjustmentSlider({
             }
           >
             {value !== 0 ? (
-              <span className="size-1.5 rounded-full bg-[var(--design-editor-accent-color)]" />
+              <span className="pointer-events-none size-1.5 rounded-full bg-[var(--design-editor-accent-color)]" />
             ) : null}
           </SliderPrimitive.Thumb>
         </SliderPrimitive.Root>
@@ -303,6 +396,11 @@ export function ImageElementFill({
     onStyleChange("filter", imageAdjustmentFilter(filter, next), { phase });
   };
   const hidden = adjustments.opacity === 0;
+  const opacityBeforeHideRef = useRef(100);
+  const toggleHidden = () => {
+    if (!hidden) opacityBeforeHideRef.current = adjustments.opacity;
+    adjust("opacity", hidden ? opacityBeforeHideRef.current : 0, "commit");
+  };
   const thumbnail = element.imageSource ? (
     <img
       src={element.imageSource}
@@ -417,7 +515,7 @@ export function ImageElementFill({
               ? t("editPanel.labels.showLayer")
               : t("editPanel.labels.hideLayer")
           }
-          onClick={() => adjust("opacity", hidden ? 100 : 0, "commit")}
+          onClick={toggleHidden}
           activateOnPointerDown
         >
           {hidden ? (

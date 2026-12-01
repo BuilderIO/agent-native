@@ -37,6 +37,9 @@ Link a local document to a Notion page for syncing.
 pnpm action link-notion-page --documentId abc123 --pageId <notion-page-id-or-url>
 ```
 
+A page a local folder owns refuses linking and pulling with `SOURCE_READ_ONLY`;
+its file on that device is where its text changes.
+
 `--pageIdOrUrl` and `--url` are accepted aliases for `--pageId`. There is no
 `--notionPageId` flag — passing it is silently dropped by the action's schema
 and the action fails with "documentId and pageId are required".
@@ -209,6 +212,14 @@ Code block wrapping (`{wrap="true"}` after a fence's language) has no Notion
 equivalent: `canonicalizeNotionNfm` leaves it out of pushes and sync hashes,
 and `keepCodeBlockWrap` puts it back on the blocks whose code Notion returns
 unchanged, so toggling it is not a change to sync.
+
+Interactive HTML (`html interactive` code blocks) can't run in Notion. A push
+writes each as an `html` code block whose first line is
+`<!-- Runs in Content: <url> -->`, followed by a paragraph that is only a link
+to that URL (`interactiveHtmlForNotion`). A pull reads a code block that starts
+with that comment as the block, with any edits made to its code, and drops the
+link right below it (`notionMarkdownToNfm`). A code block whose comment is gone
+comes back as plain code, and its link stays a link.
 
 ## Sync State
 

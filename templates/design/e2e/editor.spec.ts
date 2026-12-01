@@ -69,21 +69,22 @@ test("editor renders the toolbar and the design iframe content", async ({
   await openFixture(app);
   const page = app.page;
   const toolbar = page.locator("[data-design-bottom-toolbar]");
+  // oracle-change: Ask agent is a toolbar button between Pen and Comment (ENG-14611), so it is listed instead of asserted absent.
   for (const tool of [
     "Move",
     "Frame",
     "Rectangle",
     "Text",
     "Pen",
-    "Pin comment",
+    "Ask agent",
+    "Comment",
   ]) {
     await expect(
       toolbar.getByRole("button", { name: tool, exact: true }),
     ).toBeVisible();
   }
-  await expect(toolbar.getByRole("button", { name: /agent/i })).toHaveCount(0);
   await expect(
-    toolbar.getByRole("button", { name: "Edit", exact: true }),
+    toolbar.getByRole("button", { name: "Design", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
   await expect(
     toolbar.getByRole("button", { name: "Interact", exact: true }),
@@ -285,7 +286,7 @@ test("visual-edit route has no top bar and keeps Share, zoom and the mode tabs",
       .getByRole("button", { name: /^\d+%$/ }),
   ).toBeVisible();
   const toolbar = page.locator("[data-design-bottom-toolbar]");
-  for (const tab of ["Edit", "Interact"]) {
+  for (const tab of ["Interact", "Design"]) {
     await expect(
       toolbar.getByRole("button", { name: tab, exact: true }),
     ).toBeVisible();
@@ -343,6 +344,7 @@ test("column heads are 48px and keep Share in the right head and zoom in the bot
   );
   await page.reload();
   await expect(rightHead).toBeVisible();
+  // oracle-change: the inspector's minimum width dropped from 280 to 240 (ENG-14611), so a stored 240 is kept instead of clamped up.
   expect(must(await rightHead.boundingBox(), "right head").width).toBeCloseTo(
     240,
     0,

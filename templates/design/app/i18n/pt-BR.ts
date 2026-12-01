@@ -366,6 +366,8 @@ export default {
       blur: "Desfoque",
       spread: "Espalhamento",
       rotation3d: "Rotação 3D",
+      constraints: "Restrições",
+      absolutePosition: "Posição absoluta",
       rotationX: "Girar X",
       rotationY: "Girar Y",
       perspective: "Perspectiva",
@@ -859,6 +861,10 @@ export default {
     exportPreview: {
       rendering: "Gerando pré-visualização…",
       failed: "Pré-visualização indisponível",
+      noPreview: "Nenhuma tela para visualizar",
+      externalPreview: "A visualização precisa do app ao vivo",
+      readOnlyPreview: "Visualização indisponível no modo somente leitura",
+      selectionUnresolved: "Seleção não encontrada nesta tela",
     },
     framePresets: {
       title: "Quadro",
@@ -892,6 +898,8 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription:
+      "Um arquivo HTML; recursos externos podem exigir conexão.",
     livePreview: {
       share: "Compartilhar prévia ao vivo",
       instructions:
@@ -1046,9 +1054,14 @@ export default {
     columnHead: {
       comments: "Comentários",
       unreadComments: "Comentários não lidos",
+      shareAndPeople: "Compartilhar e pessoas",
       resizeLeftPanel: "Redimensionar painel esquerdo",
       resizeInspector: "Redimensionar inspetor",
       whatsNew: "Novidades",
+      search: "Pesquisar",
+      hideFilePanel: "Ocultar painel de arquivos",
+      showFilePanel: "Mostrar painel de arquivos",
+      switchPage: "Trocar de página",
     },
     breakpointBar: {
       base: "Base",
@@ -1074,6 +1087,32 @@ export default {
     responsiveInteract: {
       device: "Dispositivo",
       deviceCustom: "Personalizado · {{width}}×{{height}}",
+      deviceScreen: "Tela",
+      deviceSummary: "{{device}} · {{size}}",
+      deviceSize: "{{width}} × {{height}}",
+      devicePreset: "Predefinição do dispositivo",
+      deviceDesktop: "Desktop",
+      deviceTablet: "Tablet",
+      devicePhone: "Celular",
+      format: "Formato",
+      formatResponsive: "Responsivo",
+      formatFixed: "Fixo",
+      size: "Tamanho",
+      width: "Largura",
+      widthShort: "W",
+      height: "Altura",
+      heightShort: "H",
+      pixels: "px",
+      themeLabel: "Tema",
+      goTo: "Ir para",
+      goToPage: "Ir para uma página",
+      selectToEdit: "Selecione para editar",
+      selectToEditHint: "Escolha algo na página para alterá-lo",
+      capture: "Capturar para a tela",
+      captureHint: "Copie parte da página para a tela para criar o design",
+      captureWholePage: "Página inteira",
+      captureVisible: "O que está na tela",
+      capturePick: "Escolher uma parte",
       theme: "Tema da visualização",
       themeLight: "Claro",
       themeDark: "Escuro",
@@ -1092,9 +1131,28 @@ export default {
       zoomToPreset: "Zoom para {{percent}}%",
       zoomFit: "Ajustado à tela",
       zoomFitOption: "Ajustar",
-      exit: "Sair da visualização responsiva",
       noScreens: "Este design não tem páginas para visualizar.",
       unknownScreen: "Essa página não faz parte deste design.",
+    },
+    interactCapture: {
+      unsupportedUrlPage:
+        "Selecionar e Capturar funcionam em telas HTML. Esta página é carregada de outro site, que o Design não consegue ler.",
+      noScreen: "Abra uma tela para usar Selecionar ou Capturar.",
+      notLoaded:
+        "A página ainda não terminou de carregar. Tente novamente em instantes.",
+      tooLarge:
+        "Esta página é grande demais para capturar. Tente What's on screen ou Pick a part.",
+      nothingPicked: "Selecione primeiro uma parte da página.",
+      unreadable: "Não foi possível ler a página para capturá-la.",
+      failed: "Não foi possível capturar no canvas.",
+      captured: "Capturado no canvas como {{name}}",
+      capturedPageTop:
+        "Os {{max}} px do topo de uma página de {{height}} px foram capturados no canvas como {{name}}",
+      pickPrompt: "Clique na parte da página que você quer capturar",
+      layersLoading:
+        "As camadas desta tela ainda estão carregando. Selecione novamente em instantes.",
+      noLayer: "Essa parte da página não é uma camada desta tela.",
+      pickPath: "Caminho da camada selecionada",
     },
     applyToSource: "Aplicar à origem",
     applyToSourcePath: "Aplicar à origem ({{path}})",
@@ -1152,6 +1210,12 @@ export default {
         opacity: "Opacidade",
       },
       editColor: "Editar a cor de {{name}}",
+      field: {
+        open: "Tokens",
+        detach: "Desvincular token",
+        primitives: "Primitivos de {{group}}",
+        loading: "Carregando tokens…",
+      },
     },
     import: {
       description:
@@ -1288,6 +1352,7 @@ export default {
     signInToRequestAccessTitle: "Entre para solicitar acesso",
     signInToRequestAccessDescription:
       "Entre ou crie uma conta para solicitar acesso ao proprietário.",
+    designLoadFailed: "Não foi possível carregar este design.",
     accessCheckFailed: "Não foi possível verificar o acesso a este design.",
     retryAccessCheck: "Tentar novamente",
     saveAsTemplate: "Salvar como modelo…",
@@ -1316,6 +1381,10 @@ export default {
       help: "Ajuda",
       docs: "Documentação",
       joinDiscord: "Entrar no Discord",
+    },
+    versionHistory: {
+      loadListError: "Não foi possível carregar o histórico de versões",
+      loadVersionError: "Não foi possível carregar esta versão",
     },
     fileMenu: {
       pendingEditsBlocked:
@@ -1372,7 +1441,46 @@ export default {
       pen: "Pen",
       hand: "Hand",
       scale: "Scale",
+      askAgent: "Perguntar ao agente",
+      more: "Mais ferramentas",
       options: "Opções de {{tool}}",
+    },
+    toolHelp: {
+      move: "Selecionar, mover e redimensionar elementos",
+      hand: "Arraste para navegar pela tela",
+      scale: "Redimensionar elementos junto com tudo o que há dentro deles",
+      frame:
+        "Uma caixa que contém outros elementos, como uma seção ou um cartão",
+      screen: "Uma página inteira do seu app, no tamanho de um dispositivo",
+      rect: "Arraste para desenhar um retângulo",
+      ellipse: "Arraste para desenhar um círculo ou uma elipse",
+      line: "Arraste para desenhar uma linha reta",
+      arrow: "Arraste para desenhar uma linha com ponta de seta",
+      polygon: "Arraste para desenhar uma forma com lados retos",
+      star: "Arraste para desenhar uma estrela",
+      text: "Clique onde as palavras devem aparecer",
+      pen: "Desenhe a sua própria forma ponto a ponto",
+      askAgent:
+        "Pergunte qualquer coisa ao agente ou dê contexto da tela a ele",
+      comment:
+        "Deixe uma nota em qualquer elemento para um colega ou para o agente",
+      interact: "Use o app em execução",
+      design: "Edite na tela",
+    },
+    askAgentBar: {
+      placeholder: "Pergunte ao agente ou selecione camadas primeiro",
+      placeholderSelection_one: "O que o agente deve fazer com {{count}} item?",
+      placeholderSelection_many:
+        "O que o agente deve fazer com estes {{count}}?",
+      placeholderSelection_other:
+        "O que o agente deve fazer com estes {{count}}?",
+      moreLayers: "+{{count}}",
+      escKey: "esc",
+      onIt: "O agente está cuidando disso",
+      onItWithLayers: "O agente está cuidando disso · {{layers}}",
+      openChat: "Abrir chat",
+      sendFailed:
+        "Não foi possível enviar isso ao agente. Seu prompt voltou para a barra.",
     },
     keyboardShortcuts: {
       title: "Atalhos de teclado",
@@ -1525,6 +1633,9 @@ export default {
     returnToCurrentScreen: "Voltar à página atual",
     openScreenOverview: "Abrir visão geral das páginas",
     currentScreen: "Página atual",
+    viewSettingOverviewOnly: "Disponível na visão geral das páginas",
+    viewSettingPageOnly: "Disponível quando uma página está aberta",
+    layoutGrids: "Grades de layout",
     screenOverview: "Visão geral das páginas",
     devicePreview: "Prévia do dispositivo",
     devices: {
@@ -1934,11 +2045,17 @@ export default {
     toggleCommentsHide: "Ocultar comentários",
     sendTo: "Enviar para",
     sendToAgents: "Agents",
+    pasteUnavailable: "Copie uma camada ou imagem para colá-la",
+    pasteToReplaceUnavailable:
+      "Copie uma única camada ou imagem para substituir a seleção",
+    pastePropsUnavailable: "Copie as propriedades de uma camada para colá-las",
+    removeAutoLayoutUnavailable: "A seleção não usa layout automático",
     copyAgentPrompt: "Copiar prompt do agente",
   },
   layersPanel: {
     title: "Camadas",
     screens: "Páginas",
+    components: "Componentes",
     resizeScreens: "Redimensionar a seção de páginas",
     thumbnail: "Miniatura",
     addScreen: "Adicionar página",
@@ -1968,6 +2085,8 @@ export default {
     bringToFront: "Trazer para o topo",
     sendBackward: "Enviar para trás",
     sendToBack: "Enviar para o fundo",
+    arrangeUnavailable:
+      "Selecione uma camada em um design editável para reordená-la",
     pasteToReplace: "Colar para substituir",
     frameSelection: "Enquadrar seleção",
     flipHorizontal: "Inverter horizontalmente",

@@ -29,6 +29,7 @@ import {
   isClipRecordingId,
 } from "../shared/clip-embed-block.js";
 import { normalizeContentDatabaseItemLayout } from "../shared/database-item-layout.js";
+import { databaseColumnWrapsByDefault } from "../shared/database-table-column-sizing.js";
 import {
   databaseColumnWraps,
   databaseFrozenColumnIds,
@@ -43,6 +44,7 @@ import {
   formulaValueText,
   isEmptyPropertyValue,
 } from "../shared/properties.js";
+import { documentContentPreview } from "../shared/screen-document-preview.js";
 import {
   filterDatabaseContainedDocuments,
   getContentDatabaseResponse,
@@ -225,29 +227,12 @@ function propertyValueTextForScreen(
 }
 
 export const DATABASE_CURRENT_VIEW_VISIBLE_ITEM_LIMIT = 50;
-export const SCREEN_DOCUMENT_PREVIEW_CHARS = 1_200;
-
-export function documentContentPreview(content: string) {
-  const normalized = content.trim();
-  if (normalized.length <= SCREEN_DOCUMENT_PREVIEW_CHARS) {
-    return {
-      contentPreview: normalized,
-      contentLength: content.length,
-      contentTruncated: false,
-    };
-  }
-
-  return {
-    contentPreview: `${normalized.slice(0, SCREEN_DOCUMENT_PREVIEW_CHARS).trimEnd()}... [document body truncated; call get-document for the full content]`,
-    contentLength: content.length,
-    contentTruncated: true,
-  };
-}
 
 interface ContentSelectionAppState {
   documentId?: unknown;
   collapsed?: unknown;
   selectedBlock?: unknown;
+  interactiveBlock?: unknown;
   selectedText?: unknown;
   textTruncated?: unknown;
   blockText?: unknown;
@@ -272,6 +257,21 @@ function readSelectedBlock(value: unknown) {
     ...(blockType === CLIP_EMBED_BLOCK_TYPE && isClipRecordingId(recordingId)
       ? { recordingId }
       : {}),
+  };
+}
+
+function readInteractiveBlock(value: unknown) {
+  if (!value || typeof value !== "object") return null;
+  const { title, blockId, number, whole } = value as Record<string, unknown>;
+  if (typeof number !== "number" || !Number.isSafeInteger(number)) return null;
+  return {
+    number,
+    title: typeof title === "string" ? title : null,
+    blockId:
+      typeof blockId === "string" && /^[\w-]{1,200}$/.test(blockId)
+        ? blockId
+        : null,
+    whole: whole === true,
   };
 }
 
@@ -307,10 +307,27 @@ export function buildSelectionScreenSection(
     };
   }
 
+  const interactive = readInteractiveBlock(state.interactiveBlock);
+  const interactiveBlock = interactive && {
+    number: interactive.number,
+    title: interactive.title,
+    blockId: interactive.blockId,
+  };
+  if (interactive?.whole) {
+    return {
+      documentId: state.documentId,
+      collapsed: false,
+      interactiveBlock,
+      heading,
+      hint: `The user selected a whole interactive HTML block: "html interactive" fence number ${interactive.number} in get-document's body. Change its HTML with small edit-document edits; the page runs the new version as soon as they save.`,
+    };
+  }
+
   if (state.collapsed === true || typeof state.selectedText !== "string") {
     return {
       documentId: state.documentId,
       collapsed: true,
+      ...(interactiveBlock ? { interactiveBlock } : {}),
       blockText,
       heading,
       hint: "Cursor position only; no text is selected. Call get-document for full body access before editing.",
@@ -322,6 +339,7 @@ export function buildSelectionScreenSection(
     collapsed: false,
     selectedText: state.selectedText,
     textTruncated: state.textTruncated === true,
+    ...(interactiveBlock ? { interactiveBlock } : {}),
     blockText,
     heading,
     hint:
@@ -765,10 +783,22 @@ export function databaseCurrentViewSnapshot(
         tableColumnOrderIds,
         columnWrapOverrides,
         effectiveColumnWrapById: Object.fromEntries(
-          tableColumnOrderIds.map((columnId) => [
-            columnId,
-            databaseColumnWraps({ wrapCells, columnWrapOverrides }, columnId),
-          ]),
+          tableColumnOrderIds.map((columnId) => {
+            const kind =
+              columnId === "name"
+                ? "name"
+                : visibleProperties.find(
+                    (property) => property.definition.id === columnId,
+                  )?.definition.type;
+            return [
+              columnId,
+              databaseColumnWraps(
+                { wrapCells, columnWrapOverrides },
+                columnId,
+                kind !== undefined && databaseColumnWrapsByDefault(kind),
+              ),
+            ];
+          }),
         ),
         frozenThroughColumnId,
         intendedFrozenColumnIds,

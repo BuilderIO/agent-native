@@ -99,6 +99,8 @@ declare var __INTERACTION_MODE__: boolean;
   var wheelSeq = 0;
   var hostAnswersWheels = false;
 
+  var pendingAnimationCheck: ResizeObserver | null = null;
+  var refreshFrozenAnimations = false;
   var frozenAnimationTargets = new Set<Element>();
   // Keyed by selector plus pseudo-element: a host's frozen loop says nothing about its ::after.
   var frozenAnimationSlots = new Set<string>();
@@ -203,7 +205,7 @@ declare var __INTERACTION_MODE__: boolean;
     return output;
   }
 
-  function syncEditingSafetyStyle(): void {
+  function syncEditingSafetyStyle(discover = true): void {
     var currentStyle =
       freezeStyle ||
       (document.querySelector(
@@ -228,16 +230,53 @@ declare var __INTERACTION_MODE__: boolean;
       "body *:not([data-agent-native-edit-overlay]):not([data-agent-native-edit-overlay] *)::after{" +
       "transition:none!important}";
     // Read the authored cascade, including split declarations and conditional rules.
-    if (freezeStyle.sheet) freezeStyle.sheet.disabled = true;
+    var hasFrozenAnimationRules =
+      frozenAnimationTargets.size > 0 ||
+      (freezeStyle.textContent || "").indexOf("animation-name:") !== -1;
+    var sheet = freezeStyle.sheet;
+    var disableForRead = !!(sheet && hasFrozenAnimationRules);
+    if (disableForRead && sheet) sheet.disabled = true;
     try {
-      css += animationSafetyRules();
+      if (discover) css += animationSafetyRules();
       if (freezeStyle.textContent !== css) freezeStyle.textContent = css;
       if (!freezeStyle.isConnected) document.head.appendChild(freezeStyle);
     } finally {
-      if (freezeStyle.sheet) freezeStyle.sheet.disabled = false;
+      if (disableForRead && sheet) {
+        sheet.disabled = false;
+      }
     }
   }
-  syncEditingSafetyStyle();
+  function checkAnimationsAfterLayout(refreshFrozen: boolean): void {
+    if (!editingSafetyEnabled) return;
+    refreshFrozenAnimations ||= refreshFrozen;
+    if (pendingAnimationCheck) return;
+    if (typeof ResizeObserver === "undefined") {
+      refreshFrozenAnimations = false;
+      syncEditingSafetyStyle();
+      return;
+    }
+    pendingAnimationCheck = new ResizeObserver(function () {
+      pendingAnimationCheck?.disconnect();
+      pendingAnimationCheck = null;
+      var refresh = refreshFrozenAnimations;
+      refreshFrozenAnimations = false;
+      if (
+        editingSafetyEnabled &&
+        (refresh ||
+          document.getAnimations().some(function (animation) {
+            return animation instanceof CSSAnimation;
+          }))
+      )
+        syncEditingSafetyStyle();
+    });
+    pendingAnimationCheck.observe(document.documentElement);
+  }
+  if (document.readyState === "loading") {
+    syncEditingSafetyStyle(false);
+    checkAnimationsAfterLayout(true);
+  } else {
+    syncEditingSafetyStyle();
+  }
   function inlineAnimationDeclarations(value: string | null): string {
     return (value || "")
       .split(";")
@@ -255,48 +294,50 @@ declare var __INTERACTION_MODE__: boolean;
     });
   }
   new MutationObserver(function (records) {
-    var changed = records.some(function (record) {
+    if (!editingSafetyEnabled) return;
+    for (var record of records) {
       var target =
         record.target instanceof Element
           ? record.target
           : record.target.parentElement;
       var style = target && target.closest("style");
-      if (style) return style !== freezeStyle;
+      if (style) {
+        if (style !== freezeStyle) checkAnimationsAfterLayout(true);
+        continue;
+      }
+      if (!target || target.closest("[data-agent-native-edit-overlay]"))
+        continue;
       if (record.type === "attributes") {
-        if (!target || target.closest("[data-agent-native-edit-overlay]"))
-          return false;
-        if (record.attributeName === "style")
-          return (
+        if (record.attributeName === "style") {
+          if (
             inlineAnimationDeclarations(record.oldValue) !==
             inlineAnimationDeclarations(target.getAttribute("style"))
-          );
-        return (
-          target.getAnimations({ subtree: true }).length > 0 ||
-          containsFrozenAnimationTarget(target)
+          ) {
+            checkAnimationsAfterLayout(true);
+          }
+        } else {
+          checkAnimationsAfterLayout(containsFrozenAnimationTarget(target));
+        }
+        continue;
+      }
+      if (containsFrozenAnimationTarget(target)) {
+        checkAnimationsAfterLayout(true);
+        continue;
+      }
+      for (var node of [...record.addedNodes, ...record.removedNodes]) {
+        if (
+          !(node instanceof Element) ||
+          node === freezeStyle ||
+          node.hasAttribute("data-agent-native-edit-overlay")
+        )
+          continue;
+        checkAnimationsAfterLayout(
+          node.matches("style") ||
+            !!node.querySelector("style") ||
+            containsFrozenAnimationTarget(node),
         );
       }
-      if (target && containsFrozenAnimationTarget(target)) return true;
-      // A removed node's animations are already cancelled, so check the
-      // frozen set directly; its positional rule would hit the next sibling.
-      if (
-        Array.from(record.removedNodes).some(function (node) {
-          return node instanceof Element && containsFrozenAnimationTarget(node);
-        })
-      )
-        return true;
-      return Array.from(record.addedNodes)
-        .concat(Array.from(record.removedNodes))
-        .some(function (node) {
-          return (
-            node instanceof Element &&
-            node !== freezeStyle &&
-            (node.matches("style") ||
-              !!node.querySelector("style") ||
-              node.getAnimations({ subtree: true }).length > 0)
-          );
-        });
-    });
-    if (changed) syncEditingSafetyStyle();
+    }
   }).observe(document.documentElement, {
     childList: true,
     characterData: true,
@@ -305,7 +346,9 @@ declare var __INTERACTION_MODE__: boolean;
     attributeFilter: ["class", "style"],
     attributeOldValue: true,
   });
-  window.addEventListener("resize", syncEditingSafetyStyle);
+  window.addEventListener("resize", function () {
+    checkAnimationsAfterLayout(true);
+  });
   // :hover, :focus and attribute selectors can start a loop without a mutation.
   document.addEventListener(
     "animationstart",
@@ -331,7 +374,9 @@ declare var __INTERACTION_MODE__: boolean;
   document.addEventListener(
     "load",
     function (event) {
-      if (event.target instanceof HTMLLinkElement) syncEditingSafetyStyle();
+      if (editingSafetyEnabled && event.target instanceof HTMLLinkElement) {
+        checkAnimationsAfterLayout(true);
+      }
     },
     true,
   );
@@ -361,10 +406,38 @@ declare var __INTERACTION_MODE__: boolean;
     if (target.closest("a[href], area[href]")) stopNativeInteraction(e);
   }
 
-  function postToParent(message: Record<string, unknown>): void {
+  var reportedBridgeFailures: Record<string, boolean> = {};
+
+  function reportBridgeFailure(operation: string, error: unknown): void {
+    if (reportedBridgeFailures[operation]) return;
+    reportedBridgeFailures[operation] = true;
+    if (typeof console !== "undefined" && typeof console.warn === "function") {
+      console.warn(
+        "[design-embedded-wheel-bridge] " + operation + " failed:",
+        error,
+      );
+    }
+  }
+
+  function isExpectedPointerCaptureError(error: unknown): boolean {
+    if (!error || typeof error !== "object") return false;
+    var name = (error as { name?: unknown }).name;
+    return name === "NotFoundError" || name === "InvalidStateError";
+  }
+
+  function postToParent(message: Record<string, unknown>): boolean {
+    var parentWindow = window.parent as Window | null | undefined;
+    if (!parentWindow || typeof parentWindow.postMessage !== "function") {
+      reportBridgeFailure("postMessage", "window.parent is unavailable");
+      return false;
+    }
     try {
-      (window.parent as Window).postMessage(message, "*");
-    } catch {}
+      parentWindow.postMessage(message, "*");
+      return true;
+    } catch (error) {
+      reportBridgeFailure("postMessage", error);
+      return false;
+    }
   }
 
   function sendWheel(wheel: ForwardedWheel): void {
@@ -379,21 +452,27 @@ declare var __INTERACTION_MODE__: boolean;
       sendNextWheel,
       hostAnswersWheels ? 1000 : 100,
     );
-    postToParent({
-      type: "embedded-canvas-wheel",
-      deltaX: wheel.deltaX,
-      deltaY: wheel.deltaY,
-      deltaZ: wheel.deltaZ,
-      deltaMode: wheel.deltaMode,
-      clientX: wheel.clientX,
-      clientY: wheel.clientY,
-      ctrlKey: wheel.ctrlKey,
-      metaKey: wheel.metaKey,
-      shiftKey: wheel.shiftKey,
-      altKey: wheel.altKey,
-      steps: wheel.steps,
-      seq: wheelSeq,
-    });
+    if (
+      !postToParent({
+        type: "embedded-canvas-wheel",
+        deltaX: wheel.deltaX,
+        deltaY: wheel.deltaY,
+        deltaZ: wheel.deltaZ,
+        deltaMode: wheel.deltaMode,
+        clientX: wheel.clientX,
+        clientY: wheel.clientY,
+        ctrlKey: wheel.ctrlKey,
+        metaKey: wheel.metaKey,
+        shiftKey: wheel.shiftKey,
+        altKey: wheel.altKey,
+        steps: wheel.steps,
+        seq: wheelSeq,
+      })
+    ) {
+      window.clearTimeout(wheelReadTimer);
+      wheelReadTimer = null;
+      wheelAwaitingHost = false;
+    }
   }
 
   function sendNextWheel(): void {
@@ -490,15 +569,15 @@ declare var __INTERACTION_MODE__: boolean;
   function postPan(
     phase: "start" | "move" | "end" | "cancel",
     e: PointerEvent,
-  ): void {
-    if (activeButton === null) return;
+  ): boolean {
+    if (activeButton === null) return false;
     lastClientX = clamp(e.clientX, 100000);
     lastClientY = clamp(e.clientY, 100000);
     lastCtrlKey = !!e.ctrlKey;
     lastMetaKey = !!e.metaKey;
     lastShiftKey = !!e.shiftKey;
     lastAltKey = !!e.altKey;
-    postToParent({
+    return postToParent({
       type: "embedded-canvas-pan",
       phase: phase,
       pointerId: Math.max(0, Math.min(0x7fffffff, Math.trunc(e.pointerId))),
@@ -516,13 +595,24 @@ declare var __INTERACTION_MODE__: boolean;
   }
 
   function releasePointerCapture(pointerId: number): void {
-    if (!captureTarget) return;
-    try {
-      if (captureTarget.hasPointerCapture(pointerId)) {
-        captureTarget.releasePointerCapture(pointerId);
-      }
-    } catch {}
+    var target = captureTarget;
     captureTarget = null;
+    if (!target) return;
+    if (
+      typeof target.hasPointerCapture !== "function" ||
+      typeof target.releasePointerCapture !== "function"
+    ) {
+      return;
+    }
+    try {
+      if (target.hasPointerCapture(pointerId)) {
+        target.releasePointerCapture(pointerId);
+      }
+    } catch (error) {
+      if (!isExpectedPointerCaptureError(error)) {
+        reportBridgeFailure("releasePointerCapture", error);
+      }
+    }
   }
 
   function scheduleClickSuppressionReset(): void {
@@ -542,13 +632,28 @@ declare var __INTERACTION_MODE__: boolean;
     activePointerId = e.pointerId;
     activeButton = e.button === 1 ? 1 : 0;
     suppressClick = true;
-    captureTarget =
+    var target =
       e.target instanceof Element ? e.target : document.documentElement;
-    try {
-      captureTarget.setPointerCapture(e.pointerId);
-    } catch {}
+    if (typeof target.setPointerCapture === "function") {
+      try {
+        target.setPointerCapture(e.pointerId);
+        captureTarget = target;
+      } catch (error) {
+        captureTarget = null;
+        if (!isExpectedPointerCaptureError(error)) {
+          reportBridgeFailure("setPointerCapture", error);
+        }
+      }
+    } else {
+      captureTarget = null;
+    }
     stopNativeInteraction(e);
-    postPan("start", e);
+    if (!postPan("start", e)) {
+      releasePointerCapture(e.pointerId);
+      activePointerId = null;
+      activeButton = null;
+      suppressClick = false;
+    }
   }
 
   function onPointerMove(e: PointerEvent): void {
@@ -611,7 +716,8 @@ declare var __INTERACTION_MODE__: boolean;
       e.ctrlKey ||
       e.altKey ||
       e.shiftKey ||
-      isTypingTarget(e.target)
+      isTypingTarget(e.target) ||
+      document.querySelector("[data-agent-native-text-editing]")
     ) {
       return;
     }

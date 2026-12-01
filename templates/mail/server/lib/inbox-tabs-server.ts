@@ -70,6 +70,7 @@ export function buildLocalInboxItems(
       return {
         ...latest,
         labelIds,
+        isStarred: messages.some((m) => m.isStarred),
         messageCount: messages.length,
         unreadCount: messages.filter((m) => !m.isRead).length,
         messageIds: messages.map((m) => m.id),
@@ -136,7 +137,7 @@ export function inboxTabsForItem(
   if (tabs.length === 1 && tabs[0].kind === "inbox") return [tabs[0].id];
 
   const allTab = tabs.find((tab) => tab.kind === "all");
-  const matched = tabs.find(
+  const matched = tabs.filter(
     (tab) =>
       (tab.kind === "label" || tab.kind === "filter") &&
       tab.query !== undefined &&
@@ -145,8 +146,9 @@ export function inboxTabsForItem(
 
   return [
     ...(allTab ? [allTab.id] : []),
-    matched?.id ??
-      (item.isAutomated === false ? IMPORTANT_TAB_ID : OTHER_TAB_ID),
+    ...(matched.length
+      ? matched.map((tab) => tab.id)
+      : [item.isAutomated === false ? IMPORTANT_TAB_ID : OTHER_TAB_ID]),
   ];
 }
 
@@ -170,4 +172,22 @@ export function resolveActiveTabId(
   const first = tabs[0]?.id ?? OTHER_TAB_ID;
   if (!requested) return first;
   return tabs.some((t) => t.id === requested) ? requested : first;
+}
+
+export function resolvePageTabs(
+  tabs: ResolvedInboxTab[],
+  requested: string | undefined,
+  filtered: boolean,
+): { pageTabs: ResolvedInboxTab[]; activeTabId: string } {
+  const scopesWholeInbox =
+    filtered &&
+    (!requested || requested === ALL_TAB_ID) &&
+    !tabs.some((tab) => tab.kind === "all" || tab.kind === "inbox");
+  if (!scopesWholeInbox) {
+    return { pageTabs: tabs, activeTabId: resolveActiveTabId(requested, tabs) };
+  }
+  return {
+    pageTabs: [{ id: ALL_TAB_ID, kind: "all", name: "All" }, ...tabs],
+    activeTabId: ALL_TAB_ID,
+  };
 }

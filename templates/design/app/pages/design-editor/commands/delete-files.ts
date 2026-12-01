@@ -1,5 +1,6 @@
 import { useActionMutation } from "@agent-native/core/client/hooks";
 import type { CanvasFrameGeometryById } from "@shared/canvas-frames";
+import { pruneDesignVariantSets } from "@shared/deleted-file-metadata";
 import type { QueryClient } from "@tanstack/react-query";
 import type { Dispatch, RefObject, SetStateAction } from "react";
 import { toast } from "sonner";
@@ -433,20 +434,48 @@ export async function runDeleteFiles(
     if (recordDeletionHistory) clearPendingHistory?.();
   }
 
-  if (recordDeletionHistory) {
-    fileHistoryMutationPendingRef.current = false;
-    for (const fileId of deletedIds)
-      latestClipboardMutationContentRef.current.delete(fileId);
+  try {
+    if (
+      serverDeletedFileSnapshots.some((file) => file.variantMemberships?.length)
+    ) {
+      await queryClient.cancelQueries({
+        queryKey: designQueryKey,
+        exact: true,
+      });
+      const pruneMemberships = (data: Record<string, unknown>) => {
+        let sets = data.designVariantSets;
+        for (const fileId of deletedIds)
+          sets = pruneDesignVariantSets(sets, fileId);
+        return { ...data, designVariantSets: sets };
+      };
+      designDataJsonRef.current = pruneMemberships(designDataJsonRef.current);
+      queryClient.setQueryData(
+        designQueryKey,
+        (current: { data?: string | null } | undefined) =>
+          current?.data
+            ? {
+                ...current,
+                data: JSON.stringify(
+                  pruneMemberships(JSON.parse(current.data)),
+                ),
+              }
+            : current,
+      );
+    }
+  } finally {
+    if (recordDeletionHistory) {
+      fileHistoryMutationPendingRef.current = false;
+      for (const fileId of deletedIds)
+        latestClipboardMutationContentRef.current.delete(fileId);
+    }
+    options?.onMutationSettled?.(
+      deletedFiles,
+      failedFiles,
+      serverDeletedFileSnapshots,
+    );
+    if (!fileHistoryMutationPendingRef.current) {
+      onFileHistoryMutationSettled?.();
+    }
+    syncUndoRedoState();
   }
-  options?.onMutationSettled?.(
-    deletedFiles,
-    failedFiles,
-    serverDeletedFileSnapshots,
-  );
-  if (!fileHistoryMutationPendingRef.current) {
-    onFileHistoryMutationSettled?.();
-  }
-  syncUndoRedoState();
-
-  syncUndoRedoState();
 }

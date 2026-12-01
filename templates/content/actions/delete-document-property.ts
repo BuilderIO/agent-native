@@ -7,6 +7,7 @@ import { z } from "zod";
 import { getDb, schema } from "../server/db/index.js";
 import { clearAnalyticsChartCitations } from "../server/lib/analytics-chart-citations.js";
 import { lockLegacyBodyWrites } from "../server/lib/document-body-revision.js";
+import { clearPageLinks } from "../server/lib/page-links.js";
 import { withoutDeletedDatabaseProperty } from "../shared/database-table-columns.js";
 import {
   isBlocksPropertyType,
@@ -25,6 +26,7 @@ import {
 import { lockContentDatabaseMutation } from "./_content-database-mutation-lock.js";
 import { lockDatabaseMemberships } from "./_database-membership-lock.js";
 import { lockPagesAndAssertAgentsMayEditText } from "./_document-agent-lock.js";
+import { assertLocalFolderAllowsPagesEdit } from "./_document-source.js";
 import {
   listPropertiesForDocument,
   parseDatabaseViewConfig,
@@ -225,6 +227,10 @@ export default defineAction({
             )
             .map((item) => item.documentId);
           if (documentsWithoutSurvivingPrimary.length > 0) {
+            await assertLocalFolderAllowsPagesEdit(
+              tx as unknown as ReturnType<typeof getDb>,
+              documentsWithoutSurvivingPrimary,
+            );
             const legacy = await lockLegacyBodyWrites(
               tx,
               documentsWithoutSurvivingPrimary,
@@ -246,6 +252,10 @@ export default defineAction({
                 inArray(schema.documents.id, documentsWithoutSurvivingPrimary),
               );
             await clearAnalyticsChartCitations(
+              tx as unknown as ReturnType<typeof getDb>,
+              documentsWithoutSurvivingPrimary,
+            );
+            await clearPageLinks(
               tx as unknown as ReturnType<typeof getDb>,
               documentsWithoutSurvivingPrimary,
             );

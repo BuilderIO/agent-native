@@ -729,6 +729,8 @@ const messages = {
     "This app can't safely retry your saved prompt yet. Update the app, then try again.",
   "errorMessages.runInterrupted": "The agent stopped before finishing.",
   "errorMessages.runFailed": "The agent run failed.",
+  "errorMessages.writeOutcomeUnknown":
+    "I stopped before running a write action again because an earlier attempt may have already saved changes and I could not confirm the result. Check what was saved before retrying.",
   "errorMessages.runUnverified":
     "This chat lost track of the agent, which may still be running. Reload to see its progress.",
   "errorMessages.runSignedOut":
@@ -3276,6 +3278,45 @@ const messages = {
   "settingsModel.chatgptSelectAccount": "ChatGPT account",
   "settingsModel.chatgptUsageLimit":
     "Your ChatGPT plan usage limit has been reached.",
+  "settingsModel.t3CodeTitle": "T3 Code",
+  "settingsModel.t3CodeDescription":
+    "Tag Claude Code and Codex in comments. They run on your own plans, on your computer, through T3 Code.",
+  "settingsModel.t3CodeConnect": "Connect",
+  "settingsModel.t3CodeReadOnly": "Read only",
+  "settingsModel.t3CodeCanStart": "Can start threads",
+  "settingsModel.t3CodeReadOnlyHint":
+    "Read only can't start threads. Reconnect and choose Supervised or higher so your agents can reply.",
+  "settingsModel.t3CodeNoAgents":
+    "T3 Code has no Claude Code or Codex signed in.",
+  "settingsModel.t3CodeSignInAgain":
+    "T3 asks you to sign in again on {{date}}.",
+  "settingsModel.t3CodeReconnectHint":
+    "T3 Code ended this sign-in. Reconnect to tag your agents again.",
+  "settingsModel.t3CodeUnreachable":
+    "Can't reach T3 Code. Check that it's running and T3 Connect is on for this computer.",
+  "settingsModel.t3CodeDialogTitle": "Connect T3 Code",
+  "settingsModel.t3CodeDialogDescription":
+    "Your tags go to T3 Code on your computer. Your Claude Code and Codex sign-ins stay there; this app never sees them.",
+  "settingsModel.t3CodeDialogStep1":
+    "On the computer your agents will run on, open T3 Code's Settings › Sharing & access, choose Use in another app (MCP), then Something else…, and copy the URL.",
+  "settingsModel.t3CodeDialogStep2":
+    "Paste it here. T3 Connect has to be on, so this app can reach your computer.",
+  "settingsModel.t3CodeAddressLabel": "T3 Code MCP URL",
+  "settingsModel.t3CodeAccessHint":
+    "Next, T3 Code asks what this app may do. Choose Supervised or higher so your agents can reply.",
+  "settingsModel.t3CodeContinue": "Continue to T3 Code",
+  "settingsModel.t3CodeChecking": "Checking…",
+  "settingsModel.t3CodeAddressHttp":
+    "Use the https address T3 Connect gives you. A plain http address can't finish signing in.",
+  "settingsModel.t3CodeAddressInvalid":
+    "That isn't a web address. Copy it with Copy MCP URL in T3 Code.",
+  "settingsModel.t3CodeAddressNotMcp":
+    "The address should end in /mcp. Copy it with Copy MCP URL in T3 Code.",
+  "settingsModel.t3CodeAddressUnreachable":
+    "Can't reach T3 Code at that address. Turn on T3 Connect for this computer in T3 Code, and use the address Copy MCP URL gives you.",
+  "settingsModel.t3CodeDisconnectTitle": "Disconnect T3 Code?",
+  "settingsModel.t3CodeDisconnectDescription":
+    "Claude Code and Codex leave your @ menu, and T3 Code is asked to end this sign-in. You can connect again anytime.",
   "settingsModel.checkAgain": "Check again",
   "settingsModel.checkedJustNow": "Checked just now.",
   "settingsModel.checkedOn": "Checked {{date}}.",
@@ -3552,6 +3593,7 @@ const messages = {
   "mcpApps.openInNewTab": "Open in new tab",
   "mcpApps.initFailed": "Failed to initialize MCP App.",
   "mcpApps.readOnly": "This saved MCP App is read-only.",
+  "markdown.opensInNewTab": "(opens in a new tab)",
   "iframeEmbed.blocked": "Embed blocked",
   "iframeEmbed.missingSrc": "Missing source",
   "iframeEmbed.crossOrigin": "Cross-origin URL not allowed",
@@ -4019,6 +4061,75 @@ const messages = {
   "filters.views.yours": "Your views",
   "filters.views.team": "Shared with everyone",
   "filters.views.menu": "Options for {{name}}",
+  "filters.menu.title": "Filter",
+  "filters.menu.where": "Where",
+  "filters.menu.either": "either",
+  "filters.menu.both": "both",
+  "filters.menu.allOf": "all of",
+  "filters.menu.wholeGroup": "for the whole group",
+  "filters.menu.everyLine": "for every line",
+  "filters.menu.joinLabel": "“{{word}}” before {{line}}. Change",
+  "filters.menu.theGroup": "the group",
+  "filters.menu.nowWord": "Now “{{word}}”",
+  "filters.menu.nowWordWhole": "Now “{{word}}” {{scope}}",
+  "filters.menu.boxEither": "Group: either is enough",
+  "filters.menu.boxAll": "Group: every line must be true",
+  "filters.menu.addFilter": "Add filter",
+  "filters.menu.addGroup": "Add group",
+  "filters.menu.addToGroup": "Add to group",
+  "filters.menu.already": "{{field}} is already a filter",
+  "filters.menu.closeLine": "Close this filter",
+  "filters.menu.removeLine": "Remove filter: {{line}}",
+  "filters.menu.removed": "Removed {{line}}",
+  "filters.menu.cleared": "Filters cleared",
+  "filters.menu.moreFor": "More for {{line}}",
+  "filters.menu.moreForGroup": "More for this group",
+  "filters.menu.turnIntoGroup": "Turn into group",
+  "filters.menu.groupWith": "Group {{line}} with",
+  "filters.menu.takeOut": "Take out of group",
+  "filters.menu.takenOut": "Taken out of the group",
+  "filters.menu.ungroup": "Ungroup",
+  "filters.menu.ungrouped": "Ungrouped",
+  "filters.menu.removeGroup": "Remove group",
+  "filters.menu.duplicated": "Duplicated",
+  "filters.menu.dragHandle": "Drag {{line}}",
+  "filters.menu.dragStart": "Picked up {{line}}",
+  "filters.menu.dragOver": "{{line}}: {{place}}",
+  "filters.menu.dragBefore": "before {{line}}",
+  "filters.menu.dragEndOfList": "at the end",
+  "filters.menu.dragEndOfGroup": "at the end of the group",
+  "filters.menu.dragEnd": "Dropped {{line}}",
+  "filters.menu.dragCancel": "Put {{line}} back",
+  "filters.menu.cantMoveThere":
+    "Groups go two deep at most, so it can't go there",
+  "filters.menu.clear": "Clear filters",
+  "filters.menu.remove": "Remove",
+  "filters.menu.duplicate": "Duplicate",
+  "filters.menu.none": "No filters.",
+  "settingsShell.appGroup.connectToYourAgent": "Connect to your agent",
+  "settingsShell.appGroup.connectToYourAgentDescription":
+    "Show a one-click prompt to open and drive this app from Claude, ChatGPT, Codex, Cursor, or CLI agents.",
+  "settingsShell.appGroup.googleBrokerRevoke": "Revoke",
+  "settingsShell.appGroup.googleBrokerAccount": "Choose Google account",
+  "settingsShell.appGroup.googleBrokerAllow": "Allow listing IDs",
+  "settingsShell.appGroup.googleBroker": "Cross-app Google access",
+  "settingsShell.appGroup.googleBrokerDescription":
+    "Allow approved apps to use Google services through Dispatch.",
+  "settingsShell.appGroup.googleSuiteConnect": "Connect Google once",
+  "settingsShell.appGroup.googleSuiteConnectDescription":
+    "Connecting Gmail or Calendar asks for both together, so the same Google account works in Mail and Calendar without a second sign-in.",
+  "googleServices.ready": "Ready",
+  "googleServices.allow": "Allow",
+  "googleServices.reconnect": "Reconnect",
+  "googleServices.retry": "Retry",
+  "googleServices.loadFailed": "Couldn't check Google access.",
+  "connectAgent.pillLabel": "Connect to your agent",
+  "connectAgent.copiedLabel": "Copied prompt",
+  "connectAgent.copyFailed": "Could not copy prompt",
+  "connectAgent.menuItem": "Connect to your agent",
+  "connectAgent.copiedToast":
+    "Prompt copied — paste into Claude, ChatGPT, Codex, or your agent",
+  "connectAgent.pillAriaLabel": "Copy prompt to connect this app to your agent",
 } as const;
 
 export default messages;
