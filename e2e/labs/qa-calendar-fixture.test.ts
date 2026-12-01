@@ -28,7 +28,14 @@ let prepareCalendarQaFixture:
   | undefined;
 try {
   ({ prepareCalendarQaFixture } = await import("./qa-calendar-fixture.ts"));
-} catch {}
+} catch (error) {
+  if (
+    !(error instanceof Error) ||
+    !("code" in error) ||
+    error.code !== "ERR_MODULE_NOT_FOUND"
+  )
+    throw error;
+}
 
 function fixtureHelper() {
   assert.equal(typeof prepareCalendarQaFixture, "function");
@@ -87,16 +94,20 @@ test("uses the browser time zone when no display zone is configured", async () =
 });
 
 test("fails clearly when fixture seeding leaves no calendar", async () => {
+  const operations: string[] = [];
   await assert.rejects(
     fixtureHelper()({
       now,
       displayTimeZone: "UTC",
       browserTimeZone: "UTC",
-      reload: async () => {},
+      reload: async () => {
+        operations.push("reload");
+      },
       seed: async () => ({ created: false, calendarCount: 0, eventCount: 0 }),
     }),
     /Calendar QA fixture has no available calendar/,
   );
+  assert.deepEqual(operations, []);
 });
 
 test("accepts a connected account without adding sample data", async () => {

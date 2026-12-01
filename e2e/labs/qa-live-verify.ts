@@ -711,8 +711,8 @@ async function main() {
               timeout: 60_000,
             });
             await page
-              .waitForLoadState("networkidle", { timeout: 20_000 })
-              .catch(() => undefined);
+              .locator('button[aria-label="Calendar view"]')
+              .waitFor({ state: "visible", timeout: 30_000 });
           },
           seed: (input) =>
             callAction<CalendarQaFixtureSeedResult>(
