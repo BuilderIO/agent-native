@@ -14,7 +14,7 @@ async function callOverRoute(
   const h3 = new H3();
   mountActionRoutes(
     { h3, hooks: { hook: () => {} } },
-    { [name]: action as any },
+    { [name]: action as never },
     {
       appId: "content",
       getOwnerFromEvent: async () => "owner@example.com",
