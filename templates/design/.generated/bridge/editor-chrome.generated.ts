@@ -21625,6 +21625,38 @@ export const editorChromeBridgeScript: string = `"use strict";
       releaseLiveVisualEditOriginalStyles(el);
       refreshOverlays();
     }
+    function resizeScale(cs) {
+      var scale = readScalePair(cs.scale) || { x: 1, y: 1 };
+      var matrix = new DOMMatrixReadOnly(
+        cs.transform === "none" ? void 0 : cs.transform
+      );
+      var magnitude = function(value) {
+        return Math.round(Math.abs(value) * 1e4) / 1e4 || 1;
+      };
+      return {
+        x: magnitude(scale.x * Math.hypot(matrix.a, matrix.b)),
+        y: magnitude(scale.y * Math.hypot(matrix.c, matrix.d))
+      };
+    }
+    function resizeTranslation(el, cs) {
+      var matrix = new DOMMatrixReadOnly(
+        cs.transform === "none" ? void 0 : cs.transform
+      );
+      var scale = readScalePair(cs.scale) || { x: 1, y: 1 };
+      var theta = independentRotation(cs.rotate || "") * Math.PI / 180;
+      var x = matrix.e * scale.x;
+      var y = matrix.f * scale.y;
+      var parts = cs.translate && cs.translate !== "none" ? cs.translate.match(/calc\\([^)]*\\)|\\S+/g) || [] : [];
+      var relative = function(part, size) {
+        return ((part || "").match(/-?[\\d.]+(?=%)/g) || []).reduce(function(total, percent) {
+          return total + Number(percent) / 100 * size;
+        }, 0);
+      };
+      return {
+        x: Math.cos(theta) * x - Math.sin(theta) * y + relative(parts[0], el.offsetWidth || readPx(cs.width)),
+        y: Math.sin(theta) * x + Math.cos(theta) * y + relative(parts[1], el.offsetHeight || readPx(cs.height))
+      };
+    }
     function startResize(handle, e) {
       if (readOnly) return;
       if (!selectedEl) return;
@@ -21665,7 +21697,9 @@ export const editorChromeBridgeScript: string = `"use strict";
       var resizeTheta = currentRotation(resizeEl) * Math.PI / 180;
       var resizeCos = Math.cos(resizeTheta);
       var resizeSin = Math.sin(resizeTheta);
-      var originalPivot = resizeTheta ? cs.transformOrigin.split(" ") : [];
+      var ownScale = resizeScale(cs);
+      var originalPivot = cs.transformOrigin.split(" ");
+      var originTranslation = resizeTranslation(resizeEl, cs);
       var resizeGestureViewport = bridgeGestureViewport();
       var RESIZE_DRAG_THRESHOLD = 3;
       var bridgeResizeController = createCanvasGestureController({
@@ -21715,8 +21749,8 @@ export const editorChromeBridgeScript: string = `"use strict";
       function nextRect(ev) {
         var screenDx = ev.clientX - startX;
         var screenDy = ev.clientY - startY;
-        var dx = screenDx * resizeCos + screenDy * resizeSin;
-        var dy = -screenDx * resizeSin + screenDy * resizeCos;
+        var dx = (screenDx * resizeCos + screenDy * resizeSin) / ownScale.x;
+        var dy = (-screenDx * resizeSin + screenDy * resizeCos) / ownScale.y;
         var left = origin.left;
         var top = origin.top;
         var width = origin.width;
@@ -21798,13 +21832,16 @@ export const editorChromeBridgeScript: string = `"use strict";
           resizeEl.style.width = quantizeToLayoutGrid(rect.width) + "px";
         if (heightTouched)
           resizeEl.style.height = quantizeToLayoutGrid(rect.height) + "px";
-        if (resizeTheta) {
+        if (resizeTheta || ownScale.x !== 1 || ownScale.y !== 1) {
           var pivot = cs.transformOrigin.split(" ");
           var pivotDx = rect.left - origin.left + readPx(pivot[0]) - readPx(originalPivot[0]);
           var pivotDy = rect.top - origin.top + readPx(pivot[1]) - readPx(originalPivot[1]);
-          rect.left += (resizeCos - 1) * pivotDx - resizeSin * pivotDy;
-          rect.top += resizeSin * pivotDx + (resizeCos - 1) * pivotDy;
+          rect.left += (resizeCos * ownScale.x - 1) * pivotDx - resizeSin * ownScale.y * pivotDy;
+          rect.top += resizeSin * ownScale.x * pivotDx + (resizeCos * ownScale.y - 1) * pivotDy;
         }
+        var translation = resizeTranslation(resizeEl, cs);
+        rect.left -= translation.x - originTranslation.x;
+        rect.top -= translation.y - originTranslation.y;
         resizeEl.style.left = quantizeToLayoutGrid(rect.left) + "px";
         resizeEl.style.top = quantizeToLayoutGrid(rect.top) + "px";
         if (rect.flipX || rect.flipY) {
@@ -22036,9 +22073,11 @@ export const editorChromeBridgeScript: string = `"use strict";
           originBoxWidth: 0,
           originBoxHeight: 0,
           hugsWidth: false,
-          hugsHeight: false
+          hugsHeight: false,
+          originTranslation: { x: 0, y: 0 }
         };
         var cs = window.getComputedStyle(el);
+        snapshot.originTranslation = resizeTranslation(el, cs);
         var rect = el.getBoundingClientRect();
         groupLeft = Math.min(groupLeft, rect.left);
         groupTop = Math.min(groupTop, rect.top);
@@ -22172,12 +22211,18 @@ export const editorChromeBridgeScript: string = `"use strict";
           var growY = scaleToolEnabled ? state.originBoxHeight * (factor.y - 1) : nextHeight - state.originHeight;
           var nextLeft = state.originLeft + (nextCenterX - state.originCenterX) - growX / 2;
           var nextTop = state.originTop + (nextCenterY - state.originCenterY) - growY / 2;
-          state.el.style.left = (scaleToolEnabled ? nextLeft : Math.round(nextLeft)) + "px";
-          state.el.style.top = (scaleToolEnabled ? nextTop : Math.round(nextTop)) + "px";
           if (!scaleToolEnabled || !state.hugsWidth)
             state.el.style.width = (scaleToolEnabled ? nextWidth : Math.round(nextWidth)) + "px";
           if (!scaleToolEnabled || !state.hugsHeight)
             state.el.style.height = (scaleToolEnabled ? nextHeight : Math.round(nextHeight)) + "px";
+          var translation = resizeTranslation(
+            state.el,
+            window.getComputedStyle(state.el)
+          );
+          nextLeft -= translation.x - state.originTranslation.x;
+          nextTop -= translation.y - state.originTranslation.y;
+          state.el.style.left = (scaleToolEnabled ? nextLeft : Math.round(nextLeft)) + "px";
+          state.el.style.top = (scaleToolEnabled ? nextTop : Math.round(nextTop)) + "px";
         });
         groupPreviewApplied = true;
         if (kScaleTargetsForMove) {
