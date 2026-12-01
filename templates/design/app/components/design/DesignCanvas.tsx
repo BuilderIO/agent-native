@@ -5931,6 +5931,7 @@ export function DesignCanvas({
               type: "select-element",
               selector: selectedSelector,
               selectorCandidates: selectedSelectorCandidates,
+              mirror: true,
             }
           : { type: "clear-selection" },
         "*",

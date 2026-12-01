@@ -25295,7 +25295,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         positionMultiSelectionBounds();
         if (hoveredEl === selectedEl) highlightOverlay.style.display = "none";
         if (selectionChangedByHost) {
-          postElementSelect(target, void 0, true);
+          postElementSelect(target, void 0, e.data.mirror === true);
         }
         return;
       }

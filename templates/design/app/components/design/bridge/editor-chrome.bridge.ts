@@ -31902,7 +31902,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       positionMultiSelectionBounds();
       if (hoveredEl === selectedEl) highlightOverlay.style.display = "none";
       if (selectionChangedByHost) {
-        postElementSelect(target, undefined, true);
+        postElementSelect(target, undefined, e.data.mirror === true);
       }
       return;
     }
