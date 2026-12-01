@@ -1445,10 +1445,10 @@ type AgentKitSuggestionSubmitOptions = PromptComposerSubmitOptions & {
    * Staged items as they were when the composer captured `contextItems`. Preparing
    * the send is async, so the live registry can hold items that were not sent.
    */
-  stagedContextIdentities?: readonly Pick<
-    AgentChatContextItem,
-    "key" | "stagingId"
-  >[];
+  stagedContextIdentities?: readonly {
+    key: string;
+    stagingId?: string | undefined;
+  }[];
 };
 
 function preserveQueuedIntent(
@@ -6083,12 +6083,10 @@ function AgentKitComposerSurface({
         ({ key, stagingId }) => ({ key, stagingId }),
       ),
     };
-    // The composer's snapshot is its last render, which can trail the registry while a
-    // removal or restage is still pending. Registry items come from the same read as
-    // the cleanup identities above; only provider items keep the composer's version.
     const submittedProviderItems =
-      options.contextItems?.filter((item) => providerContextKeys.has(item.key)) ??
-      visibleProviderContextItems;
+      options.contextItems?.filter((item) =>
+        providerContextKeys.has(item.key),
+      ) ?? visibleProviderContextItems;
     const captured = snapshotComposerContextItems(
       mergeHiddenComposerContextItems(
         [...registryContextItems, ...submittedProviderItems],

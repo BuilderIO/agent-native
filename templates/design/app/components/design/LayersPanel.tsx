@@ -233,7 +233,6 @@ export interface FlatLayerRow {
   node: LayersPanelNode;
   rowKey: string;
   depth: number;
-  /** 1-based among its siblings; windowing leaves the DOM too sparse to infer it. */
   positionInSet: number;
   setSize: number;
   ancestorIds: string[];
