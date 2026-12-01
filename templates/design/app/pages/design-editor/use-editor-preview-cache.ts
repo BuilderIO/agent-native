@@ -13,7 +13,6 @@ export function useEditorPreviewCache(): void {
       editorCount--;
       if (editorCount !== 0) return;
 
-      // A keyed editor or Strict Mode can replace the owner in the same commit.
       queueMicrotask(() => {
         if (editorCount !== 0) return;
         clearShaderRuntimeScriptCache();
