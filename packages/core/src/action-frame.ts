@@ -10,6 +10,7 @@
  * the audit helpers import it without a cycle.
  */
 import type {
+  ActionAutomationContext,
   ActionCallRecord,
   ActionCaller,
   ActionExecutionOutcome,
@@ -187,6 +188,23 @@ export function currentActionOriginCaller(): ActionCaller | undefined {
     caller = frame.context?.caller ?? caller;
   }
   return caller;
+}
+
+/**
+ * The automation run the action calls running now belong to: the outermost
+ * call's `automation`, which the automation runner set, whatever caller label
+ * it ran under. Undefined outside an automation run.
+ */
+export function currentActionAutomation(): ActionAutomationContext | undefined {
+  let automation: ActionAutomationContext | undefined;
+  for (
+    let frame = actionExecutionStorage?.getStore()?.frame;
+    frame;
+    frame = frame.parent
+  ) {
+    automation = frame.context?.automation ?? automation;
+  }
+  return automation;
 }
 
 /**

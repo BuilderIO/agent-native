@@ -43,6 +43,7 @@ const ALWAYS_HIDDEN_TYPES = [
   "link-card",
   "design-screen",
   "form-question",
+  "content-form",
   "callout",
   "source-component",
   ...BUILDER_TYPES,

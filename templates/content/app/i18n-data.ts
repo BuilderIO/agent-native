@@ -13,6 +13,7 @@ import {
   discussionMessagesByLocale,
 } from "./discussion-messages";
 import { formCanvasMessagesByLocale } from "./form-canvas-messages";
+import { formInlineMessagesByLocale } from "./form-inline-messages";
 import { formShareMessagesByLocale } from "./form-share-messages";
 import { importMessagesByLocale } from "./import-messages";
 import { linkCardMessagesByLocale } from "./link-card-messages";
@@ -2628,6 +2629,7 @@ const enUS = {
   linkCard: linkCardMessagesByLocale["en-US"],
   formCanvas: formCanvasMessagesByLocale["en-US"],
   formShare: formShareMessagesByLocale["en-US"],
+  formInline: formInlineMessagesByLocale["en-US"],
   pageChecks: pageCheckMessagesByLocale["en-US"],
   backlinks: backlinkMessagesByLocale["en-US"],
   designScreen: designScreenMessagesByLocale["en-US"],
@@ -2702,6 +2704,7 @@ function mergeMessages(overrides: PartialMessages): Messages {
     linkCard: enUS.linkCard,
     formCanvas: enUS.formCanvas,
     formShare: enUS.formShare,
+    formInline: enUS.formInline,
     pageChecks: enUS.pageChecks,
     backlinks: enUS.backlinks,
     designScreen: enUS.designScreen,
@@ -3234,6 +3237,7 @@ function mergeMessagesForLocale(
     linkCard: linkCardMessagesByLocale[locale],
     formCanvas: formCanvasMessagesByLocale[locale],
     formShare: formShareMessagesByLocale[locale],
+    formInline: formInlineMessagesByLocale[locale],
     pageChecks: pageCheckMessagesByLocale[locale],
     backlinks: backlinkMessagesByLocale[locale],
     designScreen: designScreenMessagesByLocale[locale],

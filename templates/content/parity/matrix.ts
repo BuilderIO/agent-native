@@ -1198,6 +1198,74 @@ export const parityMatrix: ParityRow[] = [
     ],
   },
   {
+    id: "database.form-inline",
+    surface: "database",
+    label:
+      "Put a collection's form on any page, where the page's readers answer it in place",
+    uiEntrypoints: [
+      "app/components/editor/form-inline/ContentFormBlock.tsx",
+      "app/components/editor/form-inline/content-form-paste.ts",
+      "app/components/form-link/FormLinkPage.tsx",
+    ],
+    durableEffect:
+      "The page's body holds a ContentForm block with only the form link's token; answers go through the form's own submission action and rules, and the page shows the form and nothing else of its collection.",
+    uiImplementation:
+      "Pasting a form's link from this app on its own line in a page turns it into the form; pasting it on a form's page leaves it a link. The block reads and answers the form with get-content-form and submit-content-form, the pair the form's link page uses, so it has the same answer fields, drafts, Submit, thank-you, What you sent and refusals, and stays answerable while the page is edited. For someone who can edit the collection, get-content-form-location names the collection, Form view and page behind the link, and the block offers Edit form and Share form. A replaced link shows page editors why and takes the new link in the block's settings; a removed form shows a plain notice. Agents put a form on a page by writing <ContentForm link=\"<form link>\" /> with edit-document.",
+    status: "action-backed",
+    actions: [
+      "get-content-form",
+      "submit-content-form",
+      "get-content-form-location",
+      "edit-document",
+    ],
+    exception: null,
+    reliabilityRisk: "none",
+    spinePriority: "P1",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/content-form-inline.db.test.ts",
+      "app/components/editor/form-inline/ContentFormBlock.test.tsx",
+      "app/components/editor/form-inline/content-form-paste.test.ts",
+      "shared/content-form-block.spec.ts",
+      "app/components/form-link/FormLinkPage.test.tsx",
+    ],
+  },
+  {
+    id: "database.form-provenance",
+    surface: "database",
+    label:
+      "See which form a record came through and how its sender was known, and filter a view to one form",
+    uiEntrypoints: [
+      "app/components/editor/DocumentProperties.tsx",
+      "app/components/editor/database/DatabaseView.tsx",
+      "app/components/editor/database/filter-kit.ts",
+      "app/components/editor/form-canvas/ShareFormPanel.tsx",
+    ],
+    durableEffect:
+      "A built-in Form column (type form_response) reads each record's content_form_submissions row: the Form view it came through, that view's name, and its sender, the signed-in email or anonymous. A saved view filter on that column keeps one form's answers.",
+    uiImplementation:
+      "Making a form's page adds the Form column once. The table and the record's properties show the form's name and sender, anonymous for an anonymous answer; the filter menu offers the collection's forms. See answers in the Share form panel calls show-content-form-answers, which reuses or adds a table view filtered to that form, and opens it. Agents add the column with configure-document-property (type form_response) and filter a view with update-content-database-view, or call show-content-form-answers.",
+    status: "action-backed",
+    actions: [
+      "show-content-form-answers",
+      "configure-document-property",
+      "update-content-database-view",
+    ],
+    exception: null,
+    reliabilityRisk: "none",
+    spinePriority: "P1",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/content-form-inline.db.test.ts",
+      "app/components/editor/DocumentProperties.scalar.ui.test.tsx",
+      "app/components/editor/database/filter-kit.test.ts",
+      "shared/database-query.test.ts",
+      "app/components/editor/form-canvas/ShareFormPanel.test.tsx",
+    ],
+  },
+  {
     id: "database.form-link-media",
     surface: "database",
     label:

@@ -68,6 +68,7 @@ import {
   deleteNodeFromMenu,
   EDITOR_NON_EDIT_META,
 } from "../editor-transaction-meta";
+import { useFormMediaSrc } from "../form-canvas/form-media-links";
 import { uploadVideoFile, videoUploadErrorMessage } from "../image-upload";
 import { useEditorEditable } from "../useEditorEditable";
 import { VideoLinkForm } from "./VideoLinkForm";
@@ -195,7 +196,7 @@ export function VideoBlock({
   const deleteNode = () => deleteNodeFromMenu({ editor, getPos, node });
   const isEditable =
     useEditorEditable(editor) && (options.canMutateMedia?.() ?? true);
-  const src = node.attrs.src as string;
+  const src = useFormMediaSrc(node.attrs.src as string);
   const sourcePanelOpen = node.attrs.sourcePanelOpen === true;
   const sourceTab: VideoSourceTab =
     node.attrs.sourceTab === "link" ? "link" : "upload";
