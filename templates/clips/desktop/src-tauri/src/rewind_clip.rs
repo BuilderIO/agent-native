@@ -98,10 +98,19 @@ pub(crate) fn is_prepared_or_active(app: &AppHandle) -> bool {
     let Some(state) = app.try_state::<RewindClipState>() else {
         return false;
     };
-    clip_attached(
-        state.0.try_lock().map(|active| active.is_some()).ok(),
-        state.1.try_lock().map(|pending| pending.is_some()).ok(),
-    )
+    clip_slots_attached(&state.0, &state.1)
+}
+
+/// Read both Clip slots as one snapshot. The `active` guard stays held while
+/// `pending` is read: promotion locks `active` before `pending` and clears
+/// `pending` only after filling `active`, so a Clip being promoted can never
+/// fall between the two reads.
+fn clip_slots_attached<A, P>(active: &Mutex<Option<A>>, pending: &Mutex<Option<P>>) -> bool {
+    let Ok(active) = active.try_lock() else {
+        return clip_attached(None, None);
+    };
+    let pending = pending.try_lock().map(|pending| pending.is_some()).ok();
+    clip_attached(Some(active.is_some()), pending)
 }
 
 /// `None` means that state's lock was busy.
@@ -2168,6 +2177,30 @@ mod tests {
         assert!(clip_attached(Some(false), Some(true)));
         assert!(clip_attached(None, Some(false)));
         assert!(clip_attached(Some(false), None));
+    }
+
+    #[test]
+    fn clip_slots_read_as_one_snapshot_and_count_a_busy_slot_as_attached() {
+        let active: Mutex<Option<u8>> = Mutex::new(None);
+        let pending: Mutex<Option<u8>> = Mutex::new(None);
+        assert!(!clip_slots_attached(&active, &pending));
+
+        *pending.lock().unwrap() = Some(1);
+        assert!(clip_slots_attached(&active, &pending));
+
+        {
+            let mut active_guard = active.lock().unwrap();
+            assert!(clip_slots_attached(&active, &pending));
+            *active_guard = Some(1);
+        }
+        *pending.lock().unwrap() = None;
+        assert!(clip_slots_attached(&active, &pending));
+
+        *active.lock().unwrap() = None;
+        let pending_guard = pending.lock().unwrap();
+        assert!(clip_slots_attached(&active, &pending));
+        drop(pending_guard);
+        assert!(!clip_slots_attached(&active, &pending));
     }
 
     #[test]

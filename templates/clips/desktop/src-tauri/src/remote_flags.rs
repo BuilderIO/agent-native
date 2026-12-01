@@ -12,10 +12,13 @@
 //! the same rejection budget. A transport failure (offline, timeout) just
 //! leaves the last-known-good values in place — the cache never resets to
 //! defaults once a real value has been fetched. The passive Rewind cadence
-//! flag is stricter: a refresh that has no session, is rejected (401/403 or
-//! any other HTTP error) or returns a malformed body turns it off, so Rewind
-//! falls back to its ordinary frame rate. The older capture flags keep their
-//! last-known-good behavior.
+//! flag is stricter: a refresh that is rejected (401/403 or any other HTTP
+//! error) or returns a malformed body turns it off, so Rewind falls back to
+//! its ordinary frame rate. The older capture flags keep their last-known-good
+//! behavior. Signing out sends no refresh at all (both callers skip the poll
+//! when there are no credentials), so the cached passive flag keeps its last
+//! value, as it does after a transport failure. A `rewindPassiveFiveFps` value
+//! that isn't a boolean reads as off without failing the rest of the payload.
 //!
 //! `refresh` skips the request entirely when neither a cookie nor a bearer
 //! token is available (a request would just 401), and `spawn_watcher` backs
@@ -40,6 +43,16 @@ fn default_false() -> bool {
     false
 }
 
+fn true_or_off<'de, D>(deserializer: D) -> Result<bool, D::Error>
+where
+    D: serde::Deserializer<'de>,
+{
+    Ok(matches!(
+        serde_json::Value::deserialize(deserializer)?,
+        serde_json::Value::Bool(true)
+    ))
+}
+
 #[derive(Debug, Clone, Copy, Deserialize, Eq, PartialEq)]
 pub(crate) struct RemoteFeatureFlags {
     #[serde(rename = "useCustomSCKPipeline", default = "default_false")]
@@ -50,8 +63,13 @@ pub(crate) struct RemoteFeatureFlags {
     )]
     pub(crate) custom_sck_pipeline_live_upload_enabled: bool,
     /// Default-off: capture passive Rewind at about 5 fps while no explicit
-    /// Clip is attached to its producer.
-    #[serde(rename = "rewindPassiveFiveFps", default = "default_false")]
+    /// Clip is attached to its producer. Any value but `true` reads as off,
+    /// so a malformed value can't block the older flags from updating.
+    #[serde(
+        rename = "rewindPassiveFiveFps",
+        default = "default_false",
+        deserialize_with = "true_or_off"
+    )]
     pub(crate) rewind_passive_five_fps: bool,
 }
 
@@ -118,8 +136,10 @@ pub(crate) enum RefreshError {
 
 impl RefreshError {
     /// Every outcome that is not a transport failure turns the passive
-    /// cadence flag off: missing, unauthenticated, rejected or malformed
-    /// state never keeps Rewind at 5 fps.
+    /// cadence flag off: an unauthenticated, rejected or malformed answer
+    /// never keeps Rewind at 5 fps. `NoCredentials` is included for a direct
+    /// caller; the pollers skip a refresh without credentials, so signing out
+    /// leaves the cached value as it was.
     fn fails_passive_cadence_closed(&self) -> bool {
         !matches!(self, RefreshError::Other(_))
     }
@@ -351,11 +371,29 @@ mod tests {
     }
 
     #[test]
-    fn malformed_passive_cadence_value_does_not_parse() {
-        let parsed = serde_json::from_value::<RemoteFeatureFlags>(serde_json::json!({
+    fn malformed_passive_cadence_value_reads_off_without_blocking_older_flags() {
+        let flags: RemoteFeatureFlags = serde_json::from_value(serde_json::json!({
+            "useCustomSCKPipeline": true,
             "rewindPassiveFiveFps": "yes"
-        }));
-        assert!(parsed.is_err());
+        }))
+        .unwrap();
+        assert!(flags.use_custom_sck_pipeline);
+        assert!(!flags.rewind_passive_five_fps);
+
+        for value in [
+            serde_json::json!(null),
+            serde_json::json!(1),
+            serde_json::json!("true"),
+            serde_json::json!(false),
+        ] {
+            let flags: RemoteFeatureFlags = serde_json::from_value(serde_json::json!({
+                "customSCKPipelineLiveUploadEnabled": true,
+                "rewindPassiveFiveFps": value
+            }))
+            .unwrap();
+            assert!(flags.custom_sck_pipeline_live_upload_enabled);
+            assert!(!flags.rewind_passive_five_fps);
+        }
     }
 
     #[test]

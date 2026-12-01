@@ -200,7 +200,6 @@ impl NativeCaptureProfile {
         self.fps
     }
 
-    #[cfg_attr(not(target_os = "macos"), allow(dead_code))]
     pub(crate) fn name(self) -> &'static str {
         self.name
     }
@@ -1004,9 +1003,8 @@ pub(crate) struct SharedClipSink {
     height: u32,
     live_upload: Option<LiveUpload>,
     upload_reset: Option<ClipLiveUploadConfig>,
-    cadence: custom_capture::CustomCaptureCadence,
     /// Set while this Clip holds its cadence demand on the shared producer.
-    cadence_owner: Option<String>,
+    cadence_demand: Option<ClipCadenceDemand>,
 }
 
 #[cfg(target_os = "macos")]
@@ -1144,31 +1142,55 @@ impl SharedClipSink {
         Ok(())
     }
 
-    /// Idempotent: only the first call releases the demand. A failed release
-    /// leaves the producer at the Clip's rate and logs why.
+    /// Idempotent: only the first call releases the demand. A sink dropped on
+    /// any other path releases it with the field.
     fn release_cadence(&mut self) {
-        let Some(owner) = self.cadence_owner.take() else {
-            return;
-        };
-        if let Err(error) = self.cadence.release(&owner) {
-            crate::logfile::diagnostic(&format!(
-                "[capture-profile] code=rewind-passive-cadence-restore-failed owner={owner} error={error}"
-            ));
-        }
-    }
-}
-
-#[cfg(target_os = "macos")]
-impl Drop for SharedClipSink {
-    /// A sink dropped on any path (an error return, a panic unwind) still ends
-    /// its cadence demand. The writer and upload keep their existing handling.
-    fn drop(&mut self) {
-        self.release_cadence();
+        self.cadence_demand.take();
     }
 }
 
 #[cfg(target_os = "macos")]
 static NEXT_SHARED_CLIP_CADENCE_OWNER: AtomicU64 = AtomicU64::new(0);
+
+/// One Clip's demand on the shared producer's cadence, owned from the moment
+/// it is acquired. Dropping it releases the demand, so an early return or a
+/// panic unwind during prepare can't strand the producer at the Clip's rate.
+/// A failed release leaves the producer at the Clip's rate and logs why.
+#[cfg(target_os = "macos")]
+struct ClipCadenceDemand {
+    cadence: custom_capture::CustomCaptureCadence,
+    owner: String,
+}
+
+#[cfg(target_os = "macos")]
+impl ClipCadenceDemand {
+    fn acquire(
+        cadence: &custom_capture::CustomCaptureCadence,
+        frame_rate: u32,
+    ) -> Result<Self, String> {
+        let owner = format!(
+            "rewind-human-clip-{}",
+            NEXT_SHARED_CLIP_CADENCE_OWNER.fetch_add(1, Ordering::Relaxed)
+        );
+        cadence.acquire(&owner, frame_rate)?;
+        Ok(Self {
+            cadence: cadence.clone(),
+            owner,
+        })
+    }
+}
+
+#[cfg(target_os = "macos")]
+impl Drop for ClipCadenceDemand {
+    fn drop(&mut self) {
+        if let Err(error) = self.cadence.release(&self.owner) {
+            crate::logfile::diagnostic(&format!(
+                "[capture-profile] code=rewind-passive-cadence-restore-failed owner={} error={error}",
+                self.owner
+            ));
+        }
+    }
+}
 
 #[cfg(target_os = "macos")]
 pub(crate) fn prepare_shared_clip_sink(
@@ -1183,6 +1205,13 @@ pub(crate) fn prepare_shared_clip_sink(
         return Err("shared Clip sinks require the active custom ScreenCaptureKit producer".into());
     };
     let clip_frame_rate = validated_clip_demand_frame_rate(REWIND_SHARED_CLIP_FPS)?;
+    // Demand the Clip's rate first, before the uploader and writer are set
+    // up, so ScreenCaptureKit has as long as possible to change rate before
+    // the countdown ends and the first human action is captured. Every later
+    // failure drops the demand, which releases it.
+    let cadence_demand = ClipCadenceDemand::acquire(cadence, clip_frame_rate).map_err(|error| {
+        format!("rewind-not-compatible: could not restore the Clip frame rate: {error}")
+    })?;
     let has_audio = request.include_mic || request.include_system_audio;
     let upload_reset = request.upload.clone();
     let live_upload = start_clip_live_uploader(
@@ -1195,20 +1224,6 @@ pub(crate) fn prepare_shared_clip_sink(
         request.has_camera,
         request.upload,
     )?;
-    // Demand the Clip's rate before its countdown can end, so the first human
-    // action is captured at that rate rather than the passive one.
-    let cadence_owner = format!(
-        "rewind-human-clip-{}",
-        NEXT_SHARED_CLIP_CADENCE_OWNER.fetch_add(1, Ordering::Relaxed)
-    );
-    if let Err(error) = cadence.acquire(&cadence_owner, clip_frame_rate) {
-        if let Some(live) = live_upload.as_ref() {
-            cancel_clip_live_upload(live);
-        }
-        return Err(format!(
-            "rewind-not-compatible: could not restore the Clip frame rate: {error}"
-        ));
-    }
     let sink = match prepare_clip_sink(
         Arc::clone(clip_sink),
         &request.path,
@@ -1221,11 +1236,7 @@ pub(crate) fn prepare_shared_clip_sink(
     ) {
         Ok(sink) => sink,
         Err(error) => {
-            if let Err(release_error) = cadence.release(&cadence_owner) {
-                crate::logfile::diagnostic(&format!(
-                    "[capture-profile] code=rewind-passive-cadence-restore-failed owner={cadence_owner} error={release_error}"
-                ));
-            }
+            drop(cadence_demand);
             if let Some(live) = live_upload.as_ref() {
                 cancel_clip_live_upload(live);
             }
@@ -1239,9 +1250,19 @@ pub(crate) fn prepare_shared_clip_sink(
         height: request.height,
         live_upload,
         upload_reset: Some(upload_reset),
-        cadence: cadence.clone(),
-        cadence_owner: Some(cadence_owner),
+        cadence_demand: Some(cadence_demand),
     })
+}
+
+impl NativeFullscreenBackend {
+    /// Whether an explicit Clip holds a cadence demand on this producer.
+    pub(crate) fn has_cadence_demand(&self) -> bool {
+        match self {
+            #[cfg(target_os = "macos")]
+            Self::CustomScreenCaptureKit { cadence, .. } => cadence.has_demand(),
+            _ => false,
+        }
+    }
 }
 
 #[cfg(target_os = "macos")]

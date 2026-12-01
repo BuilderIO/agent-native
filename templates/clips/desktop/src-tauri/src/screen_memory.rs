@@ -581,19 +581,16 @@ pub(crate) fn sync_remote_capture_profile(app: &AppHandle) -> Result<(), String>
     if !config.enabled || config.paused || crate::rewind_capture_suspension::is_active(app) {
         return Ok(());
     }
-    let current = state
-        .inner
-        .lock()
-        .map_err(|error| error.to_string())?
-        .active
-        .as_ref()
-        .map(|active| active.capture_profile);
-    let Some(current) = current else {
-        return Ok(());
+    let current = {
+        let runtime = state.inner.lock().map_err(|error| error.to_string())?;
+        let Some(active) = runtime.active.as_ref() else {
+            return Ok(());
+        };
+        if !capture_profile_transition_due(app, active) {
+            return Ok(());
+        }
+        active.capture_profile
     };
-    if !capture_profile_transition_due(app, current) {
-        return Ok(());
-    }
     crate::logfile::diagnostic(&format!(
         "[capture-profile] remote flag transition current={} desired={}",
         current.name(),
@@ -609,24 +606,53 @@ fn desired_capture_profile() -> native_screen::NativeCaptureProfile {
     )
 }
 
+/// The profile a Rewind producer starts at now. While an explicit Clip is
+/// prepared or recording, a new producer (an audio upgrade, a mode change)
+/// starts at the ordinary rate, never the passive one: the Clip, or a Clip
+/// built from pinned Rewind segments, may depend on it. The post-Clip sync or
+/// the next rotation moves it to the passive profile afterwards.
+#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+fn starting_capture_profile(app: &AppHandle) -> native_screen::NativeCaptureProfile {
+    starting_capture_profile_decision(desired_capture_profile(), || {
+        crate::rewind_clip::is_prepared_or_active(app)
+    })
+}
+
+#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+fn starting_capture_profile_decision(
+    desired: native_screen::NativeCaptureProfile,
+    clip_attached: impl FnOnce() -> bool,
+) -> native_screen::NativeCaptureProfile {
+    let ordinary = native_screen::NativeCaptureProfile::rewind(false);
+    if desired != ordinary && clip_attached() {
+        ordinary
+    } else {
+        desired
+    }
+}
+
 /// Whether the running producer should be replaced to reach the flag's
 /// profile now. Never while an explicit Clip shares it: the Clip's own demand
 /// sets the live rate, and replacing the producer would cut its recording.
-fn capture_profile_transition_due(
-    app: &AppHandle,
-    current: native_screen::NativeCaptureProfile,
-) -> bool {
-    capture_profile_transition_decision(current, desired_capture_profile(), || {
-        crate::rewind_clip::is_prepared_or_active(app)
-    })
+/// The producer's own cadence demand is checked as well as the Clip slots:
+/// demand is acquired under Screen Memory's transition lock, which every
+/// caller holds, so it cannot change during this check.
+fn capture_profile_transition_due(app: &AppHandle, active: &ActiveScreenMemorySegment) -> bool {
+    capture_profile_transition_decision(
+        active.capture_profile,
+        desired_capture_profile(),
+        || active.backend.has_cadence_demand(),
+        || crate::rewind_clip::is_prepared_or_active(app),
+    )
 }
 
 fn capture_profile_transition_decision(
     current: native_screen::NativeCaptureProfile,
     desired: native_screen::NativeCaptureProfile,
+    cadence_demand_held: impl FnOnce() -> bool,
     clip_attached: impl FnOnce() -> bool,
 ) -> bool {
-    current != desired && !clip_attached()
+    current != desired && !cadence_demand_held() && !clip_attached()
 }
 
 #[tauri::command]
@@ -2477,7 +2503,7 @@ fn rotate_segment_inner(app: &AppHandle, config: &ScreenMemoryConfig) -> Result<
         // A fence keeps the physical producer, so a pending cadence profile
         // change takes the same stop/start path as a mode change.
         if active.capture_mode == config.capture_mode
-            && !capture_profile_transition_due(app, active.capture_profile)
+            && !capture_profile_transition_due(app, &active)
         {
             match fence_rotate_segment(app, active) {
                 Ok((segment, next)) => {
@@ -3150,7 +3176,7 @@ fn start_new_segment(
         let (fallback_width, fallback_height) = native_screen::primary_monitor_size(app);
 
         let visuals_audio = capture_mode == RewindCaptureMode::VisualsAudio;
-        let requested_profile = desired_capture_profile();
+        let requested_profile = starting_capture_profile(app);
         match native_screen::start_segmented_custom_screencapturekit_backend_at(
             app,
             &mp4_path,
@@ -4826,38 +4852,70 @@ mod tests {
         use native_screen::NativeCaptureProfile;
         let ordinary = NativeCaptureProfile::rewind(false);
         let passive = NativeCaptureProfile::rewind(true);
-        assert!(capture_profile_transition_decision(
-            ordinary,
-            passive,
-            || false
-        ));
-        assert!(capture_profile_transition_decision(
-            passive,
-            ordinary,
-            || false
-        ));
-        assert!(!capture_profile_transition_decision(
-            ordinary,
-            passive,
-            || true
-        ));
-        assert!(!capture_profile_transition_decision(
-            passive,
-            ordinary,
-            || true
-        ));
-        // A producer already at the flag's profile is never replaced, and the
-        // Clip check is skipped entirely.
-        assert!(!capture_profile_transition_decision(
-            passive,
-            passive,
-            || { panic!("no Clip check without a profile change") }
-        ));
-        assert!(!capture_profile_transition_decision(
-            ordinary,
-            ordinary,
-            || { panic!("no Clip check without a profile change") }
-        ));
+        for (current, desired) in [(ordinary, passive), (passive, ordinary)] {
+            assert!(capture_profile_transition_decision(
+                current,
+                desired,
+                || false,
+                || false
+            ));
+            assert!(!capture_profile_transition_decision(
+                current,
+                desired,
+                || false,
+                || true
+            ));
+        }
+        // A producer already at the flag's profile is never replaced, and
+        // neither check runs.
+        for profile in [passive, ordinary] {
+            assert!(!capture_profile_transition_decision(
+                profile,
+                profile,
+                || panic!("no demand check without a profile change"),
+                || panic!("no Clip check without a profile change")
+            ));
+        }
+    }
+
+    #[test]
+    fn held_cadence_demand_defers_the_transition_even_when_no_clip_slot_shows() {
+        use native_screen::NativeCaptureProfile;
+        let ordinary = NativeCaptureProfile::rewind(false);
+        let passive = NativeCaptureProfile::rewind(true);
+        for (current, desired) in [(ordinary, passive), (passive, ordinary)] {
+            assert!(!capture_profile_transition_decision(
+                current,
+                desired,
+                || true,
+                || false
+            ));
+            assert!(!capture_profile_transition_decision(
+                current,
+                desired,
+                || true,
+                || true
+            ));
+        }
+    }
+
+    #[test]
+    fn a_producer_started_while_a_clip_is_attached_uses_the_ordinary_profile() {
+        use native_screen::NativeCaptureProfile;
+        let ordinary = NativeCaptureProfile::rewind(false);
+        let passive = NativeCaptureProfile::rewind(true);
+        assert_eq!(
+            starting_capture_profile_decision(passive, || true),
+            ordinary
+        );
+        assert_eq!(
+            starting_capture_profile_decision(passive, || false),
+            passive
+        );
+        assert_eq!(
+            starting_capture_profile_decision(ordinary, || panic!("flag off needs no Clip check")),
+            ordinary
+        );
     }
 
     #[test]
