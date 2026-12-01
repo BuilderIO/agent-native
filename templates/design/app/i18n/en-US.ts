@@ -1,6 +1,11 @@
 import { enUSJourneyCanvasMessages } from "../../shared/journey-canvas-messages.js";
 
 export default {
+  renderedLayerStyle: {
+    title: "Read computed layer styles",
+    description:
+      "Read CSS properties for a layer by its persistent ID. Omit breakpointWidth for the primary screen or specify a mounted breakpoint. Returns viewport size, focus and hover state.",
+  },
   journeyCanvas: enUSJourneyCanvasMessages,
   responseGuard: {
     noDesignChangesSaved: "No design changes were saved in this turn.",
@@ -665,6 +670,7 @@ export default {
     },
     fontPicker: {
       catalogUnavailable: "Couldn't load the full font library.",
+      uploadFont: "Upload font",
     },
     fontFamilies: {
       inherit: "Inherit",

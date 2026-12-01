@@ -1,4 +1,9 @@
 export default {
+  renderedLayerStyle: {
+    title: "Lire les styles calculés du calque",
+    description:
+      "Lit les propriétés CSS d’un calque à partir de son identifiant persistant. Omettez breakpointWidth pour utiliser l’écran principal ou indiquez un point de rupture chargé. Renvoie la taille de la zone visible et les états de focus et de survol.",
+  },
   responseGuard: {
     noDesignChangesSaved:
       "Aucune modification de design n'a été enregistrée lors de ce tour.",
@@ -746,6 +751,7 @@ export default {
     fontPicker: {
       catalogUnavailable:
         "Impossible de charger la bibliothèque complète de polices.",
+      uploadFont: "Télécharger une police",
     },
     fontFamilies: {
       inherit: "Hériter",

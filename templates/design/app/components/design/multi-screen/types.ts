@@ -534,7 +534,7 @@ export interface MultiScreenCanvasProps {
   gradientEditTarget?: GradientEditOverlayTarget | null;
   onDropFiles?: (
     files: File[],
-    target: { canvasPoint: Point; frameId?: string },
+    target: { point: Point; screenId?: string },
   ) => void;
   cameraCommand?: {
     fitBounds: FrameBounds;

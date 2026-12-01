@@ -1,4 +1,9 @@
 export default {
+  renderedLayerStyle: {
+    title: "लेयर की परिकलित शैलियाँ पढ़ें",
+    description:
+      "स्थायी आईडी से लेयर के CSS गुण पढ़ता है। मुख्य स्क्रीन के लिए breakpointWidth छोड़ दें या लोड किए गए ब्रेकपॉइंट की चौड़ाई दें। व्यूपोर्ट का आकार और फ़ोकस व होवर की स्थिति लौटाता है।",
+  },
   responseGuard: {
     noDesignChangesSaved: "इस बार डिज़ाइन में कोई बदलाव सहेजा नहीं गया।",
   },
@@ -734,6 +739,7 @@ export default {
     },
     fontPicker: {
       catalogUnavailable: "पूरी फ़ॉन्ट लाइब्रेरी लोड नहीं हो सकी।",
+      uploadFont: "फ़ॉन्ट अपलोड करें",
     },
     fontFamilies: {
       inherit: "इनहेरिट",

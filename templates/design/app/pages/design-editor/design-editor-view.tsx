@@ -1408,7 +1408,15 @@ export function renderDesignEditorView({
       data-design-editor
       className="relative flex h-full flex-col overflow-hidden bg-[var(--design-editor-canvas-bg)]"
     >
-      {id ? <VisualEditWebMcp getPrompt={visualEditPromptResult} /> : null}
+      {id ? (
+        <VisualEditWebMcp
+          getPrompt={visualEditPromptResult}
+          isCurrentScreen={(designId, fileId) =>
+            designId === id &&
+            overviewScreens.some((screen) => screen.id === fileId)
+          }
+        />
+      ) : null}
       {isBuilderDesignEmbed && builderPreviewUrl && (
         <div className="absolute inset-0 z-50 flex flex-col bg-[var(--design-editor-canvas-bg)]">
           <div className="flex h-10 shrink-0 items-center gap-2 border-b border-border bg-background px-2">

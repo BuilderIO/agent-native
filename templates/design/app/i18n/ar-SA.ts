@@ -1,4 +1,9 @@
 export default {
+  renderedLayerStyle: {
+    title: "قراءة الأنماط المحسوبة للطبقة",
+    description:
+      "يقرأ خصائص CSS للطبقة باستخدام معرّفها الدائم. اترك breakpointWidth دون تحديد للشاشة الرئيسية أو حدّد عرض نقطة توقف محمّلة. يعرض حجم إطار العرض وحالتي التركيز ومرور المؤشر.",
+  },
   responseGuard: {
     noDesignChangesSaved: "لم يتم حفظ أي تغييرات في التصميم في هذه الجولة.",
   },
@@ -732,6 +737,7 @@ export default {
     },
     fontPicker: {
       catalogUnavailable: "تعذّر تحميل مكتبة الخطوط الكاملة.",
+      uploadFont: "تحميل الخط",
     },
     fontFamilies: {
       inherit: "يرث",

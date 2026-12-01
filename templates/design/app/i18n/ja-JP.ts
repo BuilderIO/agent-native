@@ -1,4 +1,9 @@
 export default {
+  renderedLayerStyle: {
+    title: "レイヤーの計算済みスタイルを読み取る",
+    description:
+      "永続 ID を指定してレイヤーの CSS プロパティを読み取ります。メイン画面では breakpointWidth を省略し、読み込み済みのブレークポイントを使う場合は幅を指定します。ビューポートのサイズ、フォーカス状態、ホバー状態を返します。",
+  },
   responseGuard: {
     noDesignChangesSaved:
       "このターンではデザインの変更は保存されませんでした。",
@@ -743,6 +748,7 @@ export default {
     },
     fontPicker: {
       catalogUnavailable: "フォントライブラリ全体を読み込めませんでした。",
+      uploadFont: "フォントをアップロードする",
     },
     fontFamilies: {
       inherit: "継承する",
