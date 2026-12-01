@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  parseWorkspaceLinkApps,
   resolveWorkspaceLink,
+  workspaceAppAddressProblem,
   type WorkspaceLinkApp,
   type WorkspaceLinkContext,
 } from "./workspace-links.js";
@@ -247,5 +249,70 @@ describe("resolveWorkspaceLink failures", () => {
         { kind: "app-home", appId: "calendar" },
       ),
     ).toEqual({ ok: true, url: "https://c.example.com" });
+  });
+});
+
+describe("workspaceAppAddressProblem", () => {
+  it("accepts an absent url and a bare app address", () => {
+    expect(workspaceAppAddressProblem({ id: "calendar" })).toBeNull();
+    expect(
+      workspaceAppAddressProblem({
+        id: "calendar",
+        url: "https://agent-workspace.builder.io/calendar",
+      }),
+    ).toBeNull();
+    expect(
+      workspaceAppAddressProblem({
+        id: "dispatch",
+        url: "https://agent-workspace.builder.io/dispatch",
+      }),
+    ).toBeNull();
+  });
+
+  it.each([
+    [
+      "a Dispatch app page",
+      "https://agent-workspace.builder.io/dispatch/apps/calendar",
+    ],
+    ["a relative path", "/calendar"],
+    ["a non-http scheme", "javascript:alert(1)"],
+    ["a query", "https://agent-workspace.builder.io/calendar?x=1"],
+    ["a trailing slash", "https://agent-workspace.builder.io/calendar/"],
+  ])("rejects %s", (_label, url) => {
+    expect(workspaceAppAddressProblem({ id: "calendar", url })).not.toBeNull();
+  });
+});
+
+describe("parseWorkspaceLinkApps", () => {
+  it("reads a { apps } payload and a bare array, skipping malformed rows", () => {
+    const rows = [
+      {
+        id: "calendar",
+        path: "/calendar",
+        url: "https://w.example/calendar",
+        homePath: "/home",
+      },
+      { id: "" },
+      null,
+      { id: "dispatch", path: "/dispatch", isDispatch: true },
+    ];
+    const expected = [
+      {
+        id: "calendar",
+        path: "/calendar",
+        url: "https://w.example/calendar",
+        homePath: "/home",
+      },
+      {
+        id: "dispatch",
+        path: "/dispatch",
+        url: null,
+        homePath: null,
+        isDispatch: true,
+      },
+    ];
+    expect(parseWorkspaceLinkApps({ apps: rows })).toEqual(expected);
+    expect(parseWorkspaceLinkApps(rows)).toEqual(expected);
+    expect(parseWorkspaceLinkApps({ nope: true })).toEqual([]);
   });
 });

@@ -138,6 +138,51 @@ function findApp(
   return apps.find((app) => app.id.trim().toLowerCase() === target);
 }
 
+/** Why a registry entry's `url` breaks the address contract, or null when it holds (absent is allowed). */
+export function workspaceAppAddressProblem(
+  app: Pick<WorkspaceLinkApp, "id" | "url">,
+): string | null {
+  const raw = app.url;
+  if (raw === null || raw === undefined) return null;
+  const url = parseHttpUrl(raw);
+  if (!url) return "url is not an absolute http(s) address";
+  if (url.search || url.hash || raw.includes("?") || raw.includes("#")) {
+    return "url carries a query or fragment";
+  }
+  if (raw.endsWith("/")) return "url has a trailing slash";
+  const route = `/apps/${encodeURIComponent(app.id.trim())}`.toLowerCase();
+  if (url.pathname.toLowerCase().endsWith(route)) {
+    return "url is a Dispatch app page, not the app's address";
+  }
+  return null;
+}
+
+/** Reads registry entries from a `{ apps }` payload or a bare array, skipping malformed rows. */
+export function parseWorkspaceLinkApps(payload: unknown): WorkspaceLinkApp[] {
+  const rows = Array.isArray((payload as { apps?: unknown })?.apps)
+    ? (payload as { apps: unknown[] }).apps
+    : Array.isArray(payload)
+      ? payload
+      : [];
+  return rows.flatMap((row): WorkspaceLinkApp[] => {
+    if (!row || typeof row !== "object") return [];
+    const record = row as Record<string, unknown>;
+    const id = typeof record.id === "string" ? record.id.trim() : "";
+    if (!id) return [];
+    return [
+      {
+        id,
+        path: typeof record.path === "string" ? record.path : null,
+        url: typeof record.url === "string" ? record.url : null,
+        homePath: typeof record.homePath === "string" ? record.homePath : null,
+        ...(typeof record.isDispatch === "boolean"
+          ? { isDispatch: record.isDispatch }
+          : {}),
+      },
+    ];
+  });
+}
+
 export function findDispatchApp(
   apps: readonly WorkspaceLinkApp[],
 ): WorkspaceLinkApp | undefined {

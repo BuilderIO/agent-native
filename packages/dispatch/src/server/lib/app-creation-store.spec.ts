@@ -8,6 +8,7 @@ import {
   CredentialStoreUnavailableError,
   runWithRequestContext,
 } from "@agent-native/core/server";
+import { workspaceAppAddressProblem } from "@agent-native/core/shared/workspace-links";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
@@ -667,6 +668,52 @@ describe("listWorkspaceApps", () => {
       );
     },
   );
+
+  it("writes only app addresses into the registry for every manifest shape", async () => {
+    stubManifest([
+      { id: "dispatch", name: "Dispatch", path: "/dispatch" },
+      { id: "notes", name: "Notes", path: "/notes", url: "/notes" },
+      {
+        id: "atlas",
+        name: "Atlas",
+        path: "/atlas",
+        url: "https://beta.agent-workspace.builder.io/atlas/",
+      },
+      {
+        id: "mail",
+        name: "Mail",
+        path: "/mail",
+        url: "https://mail.example.test",
+      },
+    ]);
+    mocks.settings.set(settingsKey, { pendingApps: [pendingApp("drafts")] });
+    vi.stubEnv(
+      "WORKSPACE_GATEWAY_URL",
+      "https://beta.agent-workspace.builder.io/dispatch",
+    );
+    vi.stubEnv("APP_BASE_PATH", "");
+    vi.stubEnv("VITE_APP_BASE_PATH", "");
+
+    const apps = await runWithRequestContext(
+      {
+        userEmail: "dev@example.test",
+        requestOrigin: "https://beta.agent-workspace.builder.io",
+      },
+      () => listWorkspaceApps({ includeAgentCards: false }),
+    );
+
+    const urls = Object.fromEntries(apps.map((app) => [app.id, app.url]));
+    expect(urls).toEqual({
+      dispatch: "https://beta.agent-workspace.builder.io/dispatch",
+      notes: "https://beta.agent-workspace.builder.io/notes",
+      atlas: "https://beta.agent-workspace.builder.io/atlas",
+      mail: "https://mail.example.test",
+      drafts: null,
+    });
+    for (const app of apps) {
+      expect(workspaceAppAddressProblem(app)).toBeNull();
+    }
+  });
 
   it("keeps Dispatch's APP_BASE_PATH out of locally resolved workspace app URLs", async () => {
     stubNoPendingContext();
