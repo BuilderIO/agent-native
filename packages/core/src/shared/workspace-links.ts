@@ -159,8 +159,12 @@ export function workspaceAppAddressProblem(
 
 /** Reads registry entries from a `{ apps }` payload or a bare array, skipping malformed rows. */
 export function parseWorkspaceLinkApps(payload: unknown): WorkspaceLinkApp[] {
-  const rows = Array.isArray((payload as { apps?: unknown })?.apps)
-    ? (payload as { apps: unknown[] }).apps
+  const wrapped =
+    payload && typeof payload === "object" && "apps" in payload
+      ? payload.apps
+      : undefined;
+  const rows: unknown[] = Array.isArray(wrapped)
+    ? wrapped
     : Array.isArray(payload)
       ? payload
       : [];

@@ -5574,23 +5574,20 @@ describe("A2A tab/viewport propagation, double-prefix prevention, and manifest v
     );
   });
 
-  it("prevents /<app>/<app> double base-path prefixing in appHomeBaseUrl, joinAppBaseUrlAndPath, and open_app", async () => {
+  it("strips the app mount once from in-app paths in appHomeBaseUrl, joinAppBaseUrlAndPath, and open_app", async () => {
+    // oracle-change: doubled registry addresses can no longer be produced, so the collapse case is gone.
+    const decks = {
+      id: "decks-2",
+      url: "https://workspace.example.test/decks-2",
+    };
+    expect(appHomeBaseUrl(decks)).toBe(
+      "https://workspace.example.test/decks-2",
+    );
+    expect(joinAppBaseUrlAndPath(decks.url, "/decks-2")).toBe(
+      "https://workspace.example.test/decks-2/",
+    );
     expect(
-      appHomeBaseUrl({
-        url: "https://workspace.example.test/decks-2/decks-2",
-      }),
-    ).toBe("https://workspace.example.test/decks-2");
-    expect(
-      joinAppBaseUrlAndPath(
-        "https://workspace.example.test/decks-2",
-        "/decks-2",
-      ),
-    ).toBe("https://workspace.example.test/decks-2/");
-    expect(
-      joinAppBaseUrlAndPath(
-        "https://workspace.example.test/decks-2",
-        "/decks-2/docs/deck-1?slide=2",
-      ),
+      joinAppBaseUrlAndPath(decks.url, "/decks-2/docs/deck-1?slide=2"),
     ).toBe("https://workspace.example.test/decks-2/docs/deck-1?slide=2");
 
     mocks.discoverAgents.mockResolvedValue([
