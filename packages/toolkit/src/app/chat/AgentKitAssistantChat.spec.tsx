@@ -1596,6 +1596,42 @@ describe("AgentKitAssistantChat host behavior", () => {
     ).toEqual(expect.arrayContaining(["Late reference", "Restaged: b"]));
   });
 
+  it("sends the registry's items when the composer snapshot trails it", async () => {
+    const ref = createRef<AssistantChatHandle>();
+    await mount(baseProps(), ref);
+    const handle = ref.current;
+    if (!handle) throw new Error("chat handle is not mounted");
+    await act(async () => {
+      await handle.setComposerContextItem(
+        { key: "restaged", title: "Restaged", context: "Restaged: a" },
+        { focus: false },
+      );
+      await handle.setComposerContextItem(
+        { key: "removed", title: "Removed", context: "Removed reference" },
+        { focus: false },
+      );
+    });
+    const renderedSnapshot = chatMocks.composerProps.contextItems;
+
+    await act(async () => {
+      chatMocks.composerProps.onRemoveContextItem("removed");
+      await handle.setComposerContextItem(
+        { key: "restaged", title: "Restaged", context: "Restaged: b" },
+        { focus: false },
+      );
+      await chatMocks.composerProps.onSubmit("Use the reference", [], [], {
+        intent: "immediate",
+        contextItems: renderedSnapshot,
+      });
+    });
+
+    const sent = chatMocks.control.sendMessage.mock.calls[0]?.[0];
+    expect(sent.text).toContain("Restaged: b");
+    expect(sent.text).not.toContain("Restaged: a");
+    expect(sent.text).not.toContain("Removed reference");
+    expect(chatMocks.composerProps.contextItems).toEqual([]);
+  });
+
   it("renders a menu-only provider without optional context items", async () => {
     const Provider = ({
       children,

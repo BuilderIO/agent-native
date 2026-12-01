@@ -6083,15 +6083,17 @@ function AgentKitComposerSurface({
         ({ key, stagingId }) => ({ key, stagingId }),
       ),
     };
-    const stagedContextItems = [
-      ...registryContextItems,
-      ...visibleProviderContextItems,
-    ];
+    // The composer's snapshot is its last render, which can trail the registry while a
+    // removal or restage is still pending. Registry items come from the same read as
+    // the cleanup identities above; only provider items keep the composer's version.
+    const submittedProviderItems =
+      options.contextItems?.filter((item) => providerContextKeys.has(item.key)) ??
+      visibleProviderContextItems;
     const captured = snapshotComposerContextItems(
       mergeHiddenComposerContextItems(
-        options.contextItems ?? stagedContextItems,
+        [...registryContextItems, ...submittedProviderItems],
         partitionComposerContextItemsForComposer(
-          stagedContextItems,
+          visibleProviderContextItems,
           props.hiddenComposerContextItemKeys,
           props.contextNamespace,
           threadId,

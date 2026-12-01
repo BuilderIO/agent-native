@@ -233,6 +233,9 @@ export interface FlatLayerRow {
   node: LayersPanelNode;
   rowKey: string;
   depth: number;
+  /** 1-based among its siblings; windowing leaves the DOM too sparse to infer it. */
+  positionInSet: number;
+  setSize: number;
   ancestorIds: string[];
   hasChildren: boolean;
   canAcceptChildren: boolean;
@@ -528,7 +531,7 @@ export function flattenRows(
     siblingCounts.set(node.id, (siblingCounts.get(node.id) ?? 0) + 1);
   }
   const duplicateSiblingIndexes = new Map<string, number>();
-  displayOrder.forEach((node) => {
+  displayOrder.forEach((node, siblingIndex) => {
     const children = node.children ?? [];
     const hasChildren = children.length > 0 || node.childrenPending === true;
     const canAcceptChildren = CONTAINER_TYPES.has(node.type);
@@ -544,6 +547,8 @@ export function flattenRows(
       node,
       rowKey,
       depth,
+      positionInSet: siblingIndex + 1,
+      setSize: displayOrder.length,
       ancestorIds,
       hasChildren,
       canAcceptChildren,
@@ -575,6 +580,8 @@ export function reuseUnchangedRows(
     const prior = previous.get(row.rowKey);
     return prior &&
       prior.node === row.node &&
+      prior.positionInSet === row.positionInSet &&
+      prior.setSize === row.setSize &&
       prior.hasChildren === row.hasChildren &&
       prior.canAcceptChildren === row.canAcceptChildren &&
       prior.siblingsInLayoutOrder === row.siblingsInLayoutOrder
@@ -2325,6 +2332,8 @@ const LayerRow = memo(function LayerRow({
       data-layer-row-draggable={draggable ? "true" : "false"}
       aria-expanded={hasChildren ? isExpanded : undefined}
       aria-level={depth + 1}
+      aria-posinset={row.positionInSet}
+      aria-setsize={row.setSize}
       aria-selected={selectable ? isSelected : undefined}
       className={cn("relative w-full min-w-0", TREE_GRID_OFFSCREEN_SKIP_CLASS)}
       onClick={(event) => {
