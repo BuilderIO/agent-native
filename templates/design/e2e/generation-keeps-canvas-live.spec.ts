@@ -191,6 +191,17 @@ test("generating preview grows to the streamed document instead of clipping at t
       message: "the iframe grew to the full streamed document",
     })
     .toBeGreaterThanOrEqual(fullHeight.min);
+  await expect(status).toHaveAttribute("data-status", "streaming");
+
+  // Let the streamed-in entrance of the lower section finish, so the height
+  // sampled below is the settled one rather than one mid-animation. With no
+  // animation running (reduced motion, drafting) this resolves at once.
+  const lowerSection = page
+    .frameLocator("[data-generating-screen-ghost] iframe")
+    .locator("#lower");
+  await lowerSection.evaluate((element) =>
+    Promise.all(element.getAnimations().map((animation) => animation.finished)),
+  );
   const grown = await sizes();
   expect(grown.frameHeight).toBeLessThanOrEqual(fullHeight.max);
   expect(grown.surfaceHeight).toBeGreaterThanOrEqual(fullHeight.min);
@@ -225,10 +236,7 @@ test("generating preview grows to the streamed document instead of clipping at t
   expect(settled.surfaceHeight).toBeLessThanOrEqual(fullHeight.max);
 
   await expect(status).toHaveAttribute("data-status", "streaming");
-  const lower = await page
-    .frameLocator("[data-generating-screen-ghost] iframe")
-    .locator("#lower")
-    .boundingBox();
+  const lower = await lowerSection.boundingBox();
   expect(lower, "the lower section rendered").not.toBeNull();
   expect(
     lower!.y + lower!.height,
