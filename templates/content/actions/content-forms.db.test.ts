@@ -456,7 +456,7 @@ describe("Content forms: settings", () => {
       thankYouMessage: "",
       canvasDocumentId: null,
     });
-    expect(created.link?.token).toMatch(/^[A-Za-z0-9_-]{32}$/);
+    expect(created.link?.token).toMatch(/^[A-Za-z0-9_-]{43}$/);
     expect(created.link?.path).toBe(`/form/${created.link?.token}`);
 
     const changed = await as(OWNER, () =>
@@ -568,6 +568,7 @@ describe("Content forms: reading a form by its link", () => {
       "answerSchema",
       "answering",
       "canvas",
+      "media",
       "questions",
       "sent",
       "title",

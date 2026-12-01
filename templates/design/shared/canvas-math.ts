@@ -401,11 +401,17 @@ export function getFrameGroupBounds(
 ): FrameBounds | null {
   if (frames.length === 0) return null;
 
-  const bounds = frames.map((frame) => getFrameBounds(getFrameGeometry(frame)));
-  const left = Math.min(...bounds.map((bound) => bound.left));
-  const top = Math.min(...bounds.map((bound) => bound.top));
-  const right = Math.max(...bounds.map((bound) => bound.right));
-  const bottom = Math.max(...bounds.map((bound) => bound.bottom));
+  let left = Infinity;
+  let top = Infinity;
+  let right = -Infinity;
+  let bottom = -Infinity;
+  for (const frame of frames) {
+    const { x, y, width, height } = getFrameGeometry(frame);
+    left = Math.min(left, x);
+    top = Math.min(top, y);
+    right = Math.max(right, x + width);
+    bottom = Math.max(bottom, y + height);
+  }
   return getFrameBounds({
     x: left,
     y: top,

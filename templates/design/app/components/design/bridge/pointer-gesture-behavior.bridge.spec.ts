@@ -204,6 +204,77 @@ describe("pointer gesture behavior", () => {
     }
   });
 
+  it.each([
+    {
+      behavior: "the axis lock",
+      modifier: "Shift",
+      dx: 73,
+      left: "176px",
+      top: "481px",
+    },
+    {
+      behavior: "the alignment guide",
+      modifier: null,
+      dx: 47,
+      left: "149px",
+      top: "480px",
+    },
+    {
+      behavior: "the grid bypass modifier",
+      modifier: "ControlOrMeta",
+      dx: 47,
+      left: "147px",
+      top: "483px",
+    },
+  ])(
+    "honors $behavior when dragging on a 16px grid",
+    async ({ modifier, dx, left, top }) => {
+      const browser = await chromium.launch({ headless: true });
+      try {
+        const page = await browser.newPage({
+          viewport: { width: 800, height: 650 },
+        });
+        await page.setContent(`<!doctype html><html><body style="margin:0">
+        <div id="target" data-agent-native-node-id="target" style="position:absolute;left:100px;top:481px;width:120px;height:80px;background:#334155"></div>
+        <div data-agent-native-node-id="guide" style="position:absolute;left:149px;top:380px;width:120px;height:80px;background:#475569"></div>
+      </body></html>`);
+        await page.addScriptTag({ content: hydratedBridge() });
+        await page.evaluate(
+          () =>
+            new Promise<void>((resolve) => {
+              const handled = (event: MessageEvent) => {
+                if (event.data?.type !== "set-layout-grid-step") return;
+                window.removeEventListener("message", handled);
+                resolve();
+              };
+              window.addEventListener("message", handled);
+              window.postMessage(
+                { type: "set-layout-grid-step", step: 16 },
+                "*",
+              );
+            }),
+        );
+        await page.mouse.click(160, 521);
+        await page.waitForSelector(
+          '[data-agent-native-edit-overlay="selection"]',
+        );
+        await page.mouse.down();
+        if (modifier) await page.keyboard.down(modifier);
+        await page.mouse.move(160 + dx, 523, { steps: 16 });
+        await page.mouse.up();
+        if (modifier) await page.keyboard.up(modifier);
+
+        const position = await page.locator("#target").evaluate((element) => ({
+          left: element.style.left,
+          top: element.style.top,
+        }));
+        expect(position).toEqual({ left, top });
+      } finally {
+        await browser.close();
+      }
+    },
+  );
+
   it("omits portable snapshots during resize previews and cancel, and keeps them on commit", async () => {
     const browser = await chromium.launch({ headless: true });
     try {

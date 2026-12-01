@@ -2401,6 +2401,74 @@ describe("DatabaseView UI regressions", () => {
     expect(menuItem("editor.comment")).toBeDefined();
   });
 
+  it("adds a board group from the column it last read, so an older read is refused", async () => {
+    const shift: DocumentProperty = {
+      definition: {
+        id: "shift",
+        databaseId: "database-1",
+        name: "Shift",
+        type: "select",
+        visibility: "always_show",
+        options: {
+          options: [
+            { id: "day", name: "Day", color: "blue" },
+            { id: "night", name: "Night", color: "purple" },
+          ],
+        },
+        position: 0,
+        createdAt: "2026-01-01T00:00:00.000Z",
+        updatedAt: "2026-01-01T00:00:00.000Z",
+      },
+      value: null,
+      editable: true,
+    };
+    const view = createDatabaseView(
+      "Board",
+      "board",
+      { groupByPropertyId: "shift" },
+      "board",
+    );
+    databaseResponse.database.viewConfig = {
+      activeViewId: view.id,
+      views: [view],
+      sorts: view.sorts,
+      filters: view.filters,
+      columnWidths: view.columnWidths,
+    };
+    databaseResponse.properties = [shift];
+    await renderDatabaseView();
+    const input = container.querySelector<HTMLInputElement>(
+      '[aria-label="New board group name"]',
+    );
+    if (!input) throw new Error("The board has no new group field.");
+
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set?.call(input, "Swing");
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    await act(async () => {
+      input.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+      );
+    });
+
+    expect(benignMutation.mutateAsync).toHaveBeenCalledWith(
+      expect.objectContaining({
+        id: "shift",
+        name: "Shift",
+        expectedName: "Shift",
+        expectedType: "select",
+        expectedOptions: [
+          { id: "day", name: "Day" },
+          { id: "night", name: "Night" },
+        ],
+      }),
+    );
+  });
+
   it("offers no page link or comment on a workspace's row, which opens the workspace", async () => {
     contentSpacesData.catalogDocumentId = "document-1";
     databaseResponse.items = [commentableRow("a", "Alpha", true)];

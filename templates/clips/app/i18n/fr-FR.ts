@@ -388,6 +388,10 @@ const messages = {
     noAccess: "Vous n’aurez peut-être pas accès à ce clip.",
     backToLibrary: "Retour à la bibliothèque",
     sharedWithYou: "Partagé avec vous",
+    motionCaptureRequested: "Capture de mouvement demandée",
+    captureTrackReported: "La piste indique {{fps}} i/s",
+    captureRateMeasured: "Mesurée : {{fps}} i/s",
+    captureRateUnverified: "Fréquence d’images non vérifiée",
     storageStillDisconnected: "Le stockage n'est toujours pas connecté",
     finishBuilderOrS3:
       "Utilisez le stockage Builder.io ou configurez un stockage compatible S3, puis réessayez.",
@@ -1418,6 +1422,8 @@ const messages = {
     connectStorage:
       "Utilisez le stockage Builder.io (stockage et IA dans l’offre gratuite) ou un stockage compatible S3 avant d’assembler les enregistrements.",
     created: "Enregistrement assemblé créé",
+    timeout:
+      "L’assemblage des enregistrements a expiré. Essayez des enregistrements plus courts ou réessayez.",
     failed: "Échec de l’assemblage des enregistrements",
     noOtherRecordings: "Aucun autre enregistrement disponible.",
     combineOrder: "Ordre de combinaison",
@@ -1981,6 +1987,7 @@ const messages = {
       "Fix camera access or switch to Screen mode before recording. (Localisé)",
     captureSource: "Capture source (Localisé)",
     selectedSurface: "{{surface}} selected (Localisé)",
+    captureFrameRate: "Fréquence d’images de capture",
     change: "Change (Localisé)",
     audioAndCamera: "Audio & camera (Localisé)",
     audio: "Audio (Localisé)",

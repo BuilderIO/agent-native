@@ -10,15 +10,23 @@ export const KEEPALIVE_PAGE_LIMIT_BYTES = 64 * 1024;
 /** The most body bytes keepalive action calls may have in flight at once. */
 export const ACTION_KEEPALIVE_BODY_BUDGET_BYTES = 48_000;
 
-export type KeepaliveSender = "action" | "app-state";
+/** Senders other than `action` share what is left after the action reserve. */
+export type KeepaliveSender = "action" | "app-state" | "analytics";
 
-let actionBytes = 0;
-let appStateBytes = 0;
+const bytesInFlight: Record<KeepaliveSender, number> = {
+  action: 0,
+  "app-state": 0,
+  analytics: 0,
+};
 
 /** The body bytes a keepalive request from this sender can take right now. */
 export function availableKeepaliveBytes(sender: KeepaliveSender): number {
-  const free = KEEPALIVE_PAGE_LIMIT_BYTES - actionBytes - appStateBytes;
-  const actionRoom = ACTION_KEEPALIVE_BODY_BUDGET_BYTES - actionBytes;
+  const free =
+    KEEPALIVE_PAGE_LIMIT_BYTES -
+    bytesInFlight.action -
+    bytesInFlight["app-state"] -
+    bytesInFlight.analytics;
+  const actionRoom = ACTION_KEEPALIVE_BODY_BUDGET_BYTES - bytesInFlight.action;
   return sender === "action"
     ? Math.min(free, actionRoom)
     : free - Math.max(0, actionRoom);
@@ -33,13 +41,11 @@ export function reserveKeepaliveBytes(
   bytes: number,
 ): (() => void) | undefined {
   if (bytes > availableKeepaliveBytes(sender)) return undefined;
-  if (sender === "action") actionBytes += bytes;
-  else appStateBytes += bytes;
+  bytesInFlight[sender] += bytes;
   let released = false;
   return () => {
     if (released) return;
     released = true;
-    if (sender === "action") actionBytes -= bytes;
-    else appStateBytes -= bytes;
+    bytesInFlight[sender] -= bytes;
   };
 }

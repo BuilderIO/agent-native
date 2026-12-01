@@ -386,6 +386,10 @@ const messages = {
     noAccess: "Você pode não ter acesso a este clipe.",
     backToLibrary: "Voltar à biblioteca",
     sharedWithYou: "Compartilhado com você",
+    motionCaptureRequested: "Captura de movimento solicitada",
+    captureTrackReported: "A faixa informa {{fps}} fps",
+    captureRateMeasured: "Medida: {{fps}} fps",
+    captureRateUnverified: "Taxa de quadros não verificada",
     storageStillDisconnected: "O armazenamento ainda não está conectado",
     finishBuilderOrS3:
       "Use o armazenamento do Builder.io ou configure um armazenamento compatível com S3 e tente novamente.",
@@ -1408,6 +1412,8 @@ const messages = {
     connectStorage:
       "Use o armazenamento do Builder.io (armazenamento e IA no plano gratuito) ou armazenamento compatível com S3 antes de unir gravações.",
     created: "Gravação unida criada",
+    timeout:
+      "A combinação das gravações excedeu o tempo limite. Tente gravações mais curtas ou tente novamente.",
     failed: "Falha ao unir gravações",
     noOtherRecordings: "Nenhuma outra gravação disponível.",
     combineOrder: "Ordem de combinação",
@@ -1963,6 +1969,7 @@ const messages = {
       "Fix camera access or switch to Screen mode before recording.",
     captureSource: "Capture source",
     selectedSurface: "{{surface}} selected",
+    captureFrameRate: "Taxa de quadros da captura",
     change: "Change",
     audioAndCamera: "Audio & camera",
     audio: "Audio",

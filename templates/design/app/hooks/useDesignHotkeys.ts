@@ -71,7 +71,9 @@ export type DesignHotkeyToolHandler = (
 export type DesignHotkeyNudgeHandler = (
   details: DesignHotkeyNudgeDetails,
 ) => void;
-export type DesignHotkeyTabHandler = (details: DesignHotkeyTabDetails) => void;
+export type DesignHotkeyTabHandler = (
+  details: DesignHotkeyTabDetails,
+) => boolean | void;
 export type DesignHotkeyOpacityHandler = (
   details: DesignHotkeyOpacityDetails,
 ) => void;
@@ -318,6 +320,7 @@ function isFocusableChromeTarget(target: EventTarget | null) {
   if (target === document.body || target === document.documentElement) {
     return false;
   }
+  if (target.matches('[data-hotkeys-scope="canvas"]')) return false;
   if (target.closest("[data-layer-row-button]")) return false;
   return Boolean(
     target.closest(
@@ -660,8 +663,9 @@ export function handleDesignHotkey(
     !isFocusableChromeTarget(event.target) &&
     !isDesignHotkeyEditableTarget(document.activeElement)
   ) {
+    if (props.onTab({ ...details, backwards: event.shiftKey }) === false)
+      return false;
     prevent();
-    props.onTab({ ...details, backwards: event.shiftKey });
     return true;
   }
   if ((event.key === "Delete" || event.key === "Backspace") && !primary) {

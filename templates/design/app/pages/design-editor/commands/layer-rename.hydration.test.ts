@@ -1,6 +1,9 @@
 import { ok } from "node:assert/strict";
 
-import { buildCodeLayerProjection } from "@shared/code-layer";
+import {
+  buildCodeLayerProjection,
+  buildCodeLayerTree,
+} from "@shared/code-layer";
 import { sourceContentHash } from "@shared/source-workspace";
 import { MutationObserver, QueryClient } from "@tanstack/react-query";
 import { expect, it, vi } from "vitest";
@@ -239,7 +242,12 @@ it("preserves the selected layers through a rename that stamps source identities
       canEditDesign: true,
       files: [{ id: fileId, content }],
       screenFiles: [],
-      codeLayerOwnerByNodeId: new Map([[alpha.id, { fileId, node: alpha }]]),
+      codeLayerOwnerByNodeId: new Map([
+        [
+          alpha.id,
+          { fileId, node: alpha, tree: buildCodeLayerTree(projection) },
+        ],
+      ]),
       getFreshActiveContent: () => content,
       applyFileContentUpdate: (_fileId: string, nextContent: string) => {
         const publication = prepareAcceptedSourceContent(nextContent, {

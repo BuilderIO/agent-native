@@ -23,6 +23,7 @@ export type DesignAccessStatus = {
 type DesignAccessStateProps = {
   accessStatus?: DesignAccessStatus;
   accessStatusError?: boolean;
+  readFailed?: boolean;
   accessRequestPending?: boolean;
   accessRequestSent?: boolean;
   signInHref: string;
@@ -33,6 +34,7 @@ type DesignAccessStateProps = {
 export function DesignAccessState({
   accessStatus,
   accessStatusError = false,
+  readFailed = false,
   accessRequestPending = false,
   accessRequestSent = false,
   signInHref,
@@ -62,7 +64,9 @@ export function DesignAccessState({
               {t("common.genericError")}
             </h1>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              {t("designEditor.accessCheckFailed")}
+              {readFailed
+                ? t("designEditor.designLoadFailed")
+                : t("designEditor.accessCheckFailed")}
             </p>
             <Button
               type="button"

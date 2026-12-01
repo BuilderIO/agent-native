@@ -1,4 +1,8 @@
-import { defineAction, fail } from "@agent-native/core/action";
+import {
+  defineAction,
+  fail,
+  isOutsideAgentCall,
+} from "@agent-native/core/action";
 import { deleteFusionProject } from "@agent-native/core/server";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { assertAccess } from "@agent-native/core/sharing";
@@ -39,6 +43,9 @@ export default defineAction({
         "When supplied, delete only if this personal private design shell is unchanged and has no user content, versions, shares, or state. Used to safely clean up a newly created shell after a failed handoff.",
       ),
   }),
+  needsApproval: ({ expectedCreatedShell }, ctx) =>
+    expectedCreatedShell === undefined && isOutsideAgentCall(ctx),
+  mcpTool: "search",
   run: async ({ id, expectedCreatedShell }) => {
     const access = await assertAccess("design", id, "admin");
 

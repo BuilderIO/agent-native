@@ -704,8 +704,13 @@ it("moves focus to what is left once a delete takes the row away", async () => {
   await renderCards(comment, true);
   await click("comments.deleteThread");
   await confirm();
+  const focus = vi.spyOn(HTMLElement.prototype, "focus");
   await renderCards(comment, false);
   expect(document.activeElement).toBe(card("comment-2"));
+  expect(
+    focus.mock.calls[focus.mock.contexts.indexOf(card("comment-2"))]?.[0],
+  ).toEqual({ preventScroll: true });
+  focus.mockRestore();
 });
 
 it("says the AI's change stays in the page when its thread goes", async () => {

@@ -417,10 +417,21 @@ export function resolveElementNudgeIntent(
     (escapesFlow(undefined, node.classes) ? "absolute" : undefined) ??
     args.selectedElement.computedStyles?.position;
 
-  const parsedContainer = describeFlowContainer(parent);
   const rendered =
     args.selectedElement.parentDisplay ??
     args.selectedElement.parentLayout?.display;
+  const renderedFlexDirection =
+    args.selectedElement.parentLayout?.flexDirection;
+  const parsedContainer = describeFlowContainer(
+    parent &&
+      (rendered === "flex" || rendered === "inline-flex") &&
+      renderedFlexDirection
+      ? {
+          classes: parent.classes,
+          style: { ...parent.style, "flex-direction": renderedFlexDirection },
+        }
+      : parent,
+  );
   const renderedGrid =
     parsedContainer.kind === "none" &&
     !escapesFlow(position) &&
@@ -457,8 +468,6 @@ export function resolveElementNudgeIntent(
   ) {
     return { kind: "none" };
   }
-  const renderedFlexDirection =
-    args.selectedElement.parentLayout?.flexDirection;
   if (
     parsedContainer.kind === "none" &&
     !escapesFlow(position) &&
