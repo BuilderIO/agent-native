@@ -1223,7 +1223,7 @@ function FormLinkAnswering({
             </div>
           )}
           {noQuestions || !questions ? null : (
-            <p className="text-xs text-muted-foreground" aria-live="polite">
+            <p role="status" className="text-xs text-muted-foreground">
               {identity} {kept}
             </p>
           )}

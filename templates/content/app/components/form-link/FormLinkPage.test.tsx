@@ -112,6 +112,13 @@ vi.mock("@/components/editor/VisualEditor", async () => {
 });
 
 import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+
+import {
   FORM_LINK_DRAFT_PREFIX,
   FORM_LINK_SIGN_IN_PREFIX,
 } from "./form-link-drafts";
@@ -1158,6 +1165,46 @@ describe("a form shown inline on another page", () => {
     );
     expect(button("Share form")).toBeDefined();
     expect(document.title).toBe("Sleep study: project page");
+  });
+
+  it("leaves the page's own text alone when a dialog opens over it", async () => {
+    await act(async () => {
+      root.render(
+        <>
+          <div data-testid="page">
+            <p>Recruits answer the intake form below.</p>
+            <FormLinkView
+              token={TOKEN}
+              layout="inline"
+              controls={<button type="button">Share form</button>}
+            />
+            <p>Week 1: participants keep a sleep diary.</p>
+          </div>
+          <AlertDialog open>
+            <AlertDialogContent>
+              <AlertDialogTitle>Make a new link?</AlertDialogTitle>
+              <AlertDialogDescription>
+                The old link stops working.
+              </AlertDialogDescription>
+            </AlertDialogContent>
+          </AlertDialog>
+        </>,
+      );
+    });
+    await act(async () => {
+      await vi.dynamicImportSettled();
+    });
+
+    expect(input("name")).not.toBeNull();
+    expect(document.querySelector('[role="alertdialog"]')).not.toBeNull();
+    expect(
+      container.querySelectorAll('[data-testid="page"] [data-aria-hidden]'),
+    ).toHaveLength(0);
+    expect(
+      [...container.querySelectorAll('[data-testid="page"] > p')].map(
+        (paragraph) => paragraph.getAttribute("aria-hidden"),
+      ),
+    ).toEqual([null, null]);
   });
 
   it("lets the page explain a link that no longer opens a form", async () => {
