@@ -1,7 +1,7 @@
 import { useT } from "@agent-native/core/client/i18n";
 import { Cross2Icon, ReloadIcon } from "@radix-ui/react-icons";
 import type { SourceAnchor } from "@shared/app-frames";
-import { findSourceFile, type SourceFile } from "@shared/source-files";
+import { findSourceFile } from "@shared/source-files";
 import { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -38,7 +38,7 @@ export function CodePanel({
     anchorFile && state.status === "ready"
       ? findSourceFile(files, anchorFile)
       : null;
-  const first: SourceFile | undefined = files[0];
+  const first = files.find((_file, index) => index === 0);
   const truncated = state.status === "ready" && state.truncated;
   const current =
     files.find((file) => file.path === picked) ?? anchored ?? first ?? null;
