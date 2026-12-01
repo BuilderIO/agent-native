@@ -94,14 +94,19 @@ export default defineAction({
       listSummaries,
       ...patch
     } = args;
+    const listBefore =
+      listSummaries === "on"
+        ? null
+        : listSummaries === "off"
+          ? await writeListSummaries(ownerEmail, false)
+          : await readListSummaries(ownerEmail);
+    const listAfter = async () =>
+      listSummariesSettings(
+        listBefore ?? (await writeListSummaries(ownerEmail, true)),
+      );
     if (listSummaries !== undefined && Object.keys(patch).length === 0) {
       const settings = await readSettings(ownerEmail);
-      return {
-        ...settings,
-        ...listSummariesSettings(
-          await writeListSummaries(ownerEmail, listSummaries === "on"),
-        ),
-      };
+      return { ...settings, ...(await listAfter()) };
     }
     const updated = await mutateUserSetting(
       ownerEmail,
@@ -127,13 +132,9 @@ export default defineAction({
       },
       { requestSource },
     );
-    const listState =
-      listSummaries === undefined
-        ? await readListSummaries(ownerEmail)
-        : await writeListSummaries(ownerEmail, listSummaries === "on");
     return {
       ...normalizeMailSettings(updated, ownerEmail),
-      ...listSummariesSettings(listState),
+      ...(await listAfter()),
     };
   },
 });

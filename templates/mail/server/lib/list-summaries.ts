@@ -420,19 +420,28 @@ async function summarizeCandidate(
       await settleClaim(candidate, attempts, "clear");
       return "skipped";
     }
-    if (
-      Date.now() + SUMMARY_TIME_MS > context.deadlineAt ||
-      (await readState(owner)).status !== "on"
-    ) {
-      await settleClaim(candidate, attempts, "release");
-      return "skipped";
-    }
+    let withdrawn = false;
     const outcome = await summarizeThread({
       ownerEmail: owner,
       accountEmail: candidate.accountEmail,
       threadId: candidate.threadId,
       messages,
+      ...(context.signal ? { signal: context.signal } : {}),
+      beforeModelDispatch: async (dispatch) => {
+        if (
+          Date.now() + SUMMARY_TIME_MS > context.deadlineAt ||
+          (await readState(owner)).status !== "on"
+        ) {
+          withdrawn = true;
+          return { started: false };
+        }
+        return { started: true, value: dispatch() };
+      },
     });
+    if (withdrawn) {
+      await settleClaim(candidate, attempts, "release");
+      return "skipped";
+    }
     if (outcome.ok) {
       await settleClaim(candidate, attempts, "clear");
       return "summarized";

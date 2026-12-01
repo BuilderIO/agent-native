@@ -1,3 +1,4 @@
+import type { CompleteTextOptions } from "@agent-native/core/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { InboxThreadItem } from "../../shared/inbox-threads.js";
@@ -76,13 +77,31 @@ beforeEach(async () => {
   mocks.gmailGetThread.mockImplementation(async (_token, threadId) => ({
     messages: [message(threadId, `${threadId}-m1`)],
   }));
-  mocks.completeText.mockResolvedValue({
-    text: JSON.stringify({ line: "Ana wants the launch moved", points: [] }),
-    content: [],
-    engine: "builder",
-    model: "gpt-6-luna",
-    usage: { inputTokens: 900, outputTokens: 60 },
-  });
+  mocks.completeText.mockImplementation(
+    async (options: CompleteTextOptions) => {
+      const dispatch = options.beforeModelDispatch
+        ? await options.beforeModelDispatch(() => true)
+        : { started: true };
+      if (!dispatch.started) {
+        return {
+          text: "",
+          content: [],
+          engine: "builder",
+          model: "gpt-6-luna",
+        };
+      }
+      return {
+        text: JSON.stringify({
+          line: "Ana wants the launch moved",
+          points: [],
+        }),
+        content: [],
+        engine: "builder",
+        model: "gpt-6-luna",
+        usage: { inputTokens: 900, outputTokens: 60 },
+      };
+    },
+  );
 });
 
 afterEach(async () => {
@@ -286,6 +305,24 @@ describe("list summary pass", () => {
 
     await lists.writeListSummaries(OWNER, true);
     await expect(pass()).resolves.toMatchObject({ summarized: 1 });
+  });
+
+  it("sends nothing once they are turned off while the model is being chosen", async () => {
+    await lists.writeListSummaries(OWNER, true);
+    await inboxThread("t1", "t1-m1");
+    let lookups = 0;
+    mocks.resolveModel.mockImplementation(async () => {
+      lookups += 1;
+      if (lookups === 2) await lists.writeListSummaries(OWNER, false);
+      return { engine: "builder", model: "gpt-6-luna" };
+    });
+
+    await expect(pass()).resolves.toMatchObject({ summarized: 0, failed: 0 });
+    expect(mocks.recordUsage).not.toHaveBeenCalled();
+
+    await lists.writeListSummaries(OWNER, true);
+    await expect(pass()).resolves.toMatchObject({ summarized: 1 });
+    expect(mocks.recordUsage).toHaveBeenCalledTimes(1);
   });
 
   it("summarizes the message Gmail received last, whatever its Date header says", async () => {

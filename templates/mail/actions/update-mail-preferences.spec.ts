@@ -193,6 +193,27 @@ describe("update-mail-preferences action", () => {
     expect(mocks.writeListSummaries).not.toHaveBeenCalled();
   });
 
+  it("stores Off even when the preferences read fails", async () => {
+    mocks.getUserSetting.mockRejectedValue(new Error("database is down"));
+
+    await expect(action.run({ listSummaries: "off" })).rejects.toThrow(
+      "database is down",
+    );
+    expect(mocks.writeListSummaries).toHaveBeenCalledWith(
+      "owner@example.com",
+      false,
+    );
+  });
+
+  it("saves nothing when the list summaries state cannot be read", async () => {
+    mocks.readListSummaries.mockRejectedValue(new Error("database is down"));
+
+    await expect(action.run({ theme: "light" })).rejects.toThrow(
+      "database is down",
+    );
+    expect(mocks.mutateUserSetting).not.toHaveBeenCalled();
+  });
+
   it("reports list summaries with every other preference write", async () => {
     const result = await action.run({ theme: "light" });
 

@@ -1,4 +1,7 @@
-import { completeText } from "@agent-native/core/server";
+import {
+  completeText,
+  type CompleteTextOptions,
+} from "@agent-native/core/server";
 import { and, eq } from "drizzle-orm";
 import { z } from "zod";
 
@@ -260,6 +263,8 @@ export async function summarizeThread(input: {
   accountEmail: string;
   threadId: string;
   messages: EmailMessage[];
+  beforeModelDispatch?: CompleteTextOptions["beforeModelDispatch"];
+  signal?: AbortSignal;
 }): Promise<SummarizeOutcome> {
   const { ownerEmail, accountEmail, threadId } = input;
   const messages = summaryMessages(input.messages);
@@ -296,6 +301,10 @@ export async function summarizeThread(input: {
       maxOutputTokens: 400,
       temperature: 0.2,
       timeoutMs: SUMMARY_TIMEOUT_MS,
+      ...(input.beforeModelDispatch
+        ? { beforeModelDispatch: input.beforeModelDispatch }
+        : {}),
+      ...(input.signal ? { signal: input.signal } : {}),
     });
   } catch (error) {
     if (isUnavailableEngineError(error)) {
