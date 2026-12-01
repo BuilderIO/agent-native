@@ -1,10 +1,8 @@
 import {
   isAgentChatHomeHandoffActive,
-  isAssistantChatHistoryVersion,
   navigateWithAgentChatViewTransition,
   useAgentChatHomeHandoff,
   useAgentChatHomeHandoffLinks,
-  type AssistantChatHistoryVersion,
 } from "@agent-native/core/client/agent-chat";
 import { getBrowserTabId, useSession } from "@agent-native/core/client/hooks";
 import { isEmbedAuthActive } from "@agent-native/core/client/host";
@@ -13,7 +11,6 @@ import { useIsMcpAppWidgetEmbed } from "@agent-native/core/client/mcp-app-host";
 import { HeaderActionsProvider } from "@agent-native/toolkit/app-shell";
 import { AgentSidebar, focusAgentChat } from "@agent-native/toolkit/app/chat";
 import { useGuidedQuestionFlow } from "@agent-native/toolkit/app/chat/agentkit-chat";
-import { type AssistantChatHistoryConfig } from "@agent-native/toolkit/app/chat/chat/history-types";
 import { isSettingsPathname } from "@agent-native/toolkit/app/settings";
 import { IconMenu2 } from "@tabler/icons-react";
 import {
@@ -29,6 +26,7 @@ import { useLocation, useNavigate } from "react-router";
 import { useNavigationState } from "@/hooks/use-navigation-state";
 import { DESIGN_CHAT_STORAGE_KEY } from "@/lib/agent-chat";
 import { isBuilderHostEmbed } from "@/lib/builder-host-origin";
+import { createDesignChatHistory } from "@/lib/design-chat-history";
 import {
   designEditorRoute,
   isDesignEditorRoute,
@@ -126,49 +124,10 @@ export function Layout({ children }: LayoutProps) {
     if (!designId) return null;
     return { type: "design" as const, id: designId };
   }, [location.pathname]);
-  const flushDesignEditorSaves = useCallback(async () => {
-    const flushes: Promise<void>[] = [];
-    window.dispatchEvent(
-      new CustomEvent("agent-native:design-flush-pending-saves", {
-        detail: flushes,
-      }),
-    );
-    await Promise.all(flushes);
-  }, []);
-  const designChatHistory = useMemo<
-    AssistantChatHistoryConfig | undefined
-  >(() => {
-    if (!designScope) return undefined;
-    const designId = designScope.id;
-    return {
-      beforeStart: flushDesignEditorSaves,
-      list: {
-        action: "list-design-versions",
-        args: (threadId) => ({
-          designId,
-          limit: 100,
-          ...(threadId ? { threadId } : {}),
-        }),
-        getVersions: (result: unknown) => {
-          const versions =
-            result && typeof result === "object"
-              ? (result as { versions?: unknown }).versions
-              : undefined;
-          return Array.isArray(versions)
-            ? versions.filter(isAssistantChatHistoryVersion)
-            : null;
-        },
-      },
-      restore: {
-        action: "restore-design-version",
-        args: (version: AssistantChatHistoryVersion) => ({
-          designId,
-          versionId: version.id,
-        }),
-        beforeRestore: flushDesignEditorSaves,
-      },
-    };
-  }, [designScope, flushDesignEditorSaves]);
+  const designChatHistory = useMemo(
+    () => (designScope ? createDesignChatHistory(designScope.id) : undefined),
+    [designScope],
+  );
   const chatHomeHandoffActive = useAgentChatHomeHandoff({
     storageKey: DESIGN_CHAT_STORAGE_KEY,
     activePath: location.pathname,

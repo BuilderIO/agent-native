@@ -87,6 +87,22 @@ describe("runTextContentChange default text-layer naming", () => {
     );
   });
 
+  it("bounds the generated layer name and saves the complete text", () => {
+    const content = `<body><div data-agent-native-node-id="t1" data-agent-native-layer-name="Text"></div></body>`;
+    const { args, getContent } = buildArgs(content, true);
+    const start = "a".repeat(118);
+    const text = start + "😀" + "\nSecond paragraph & more.".repeat(80);
+
+    runTextContentChange(args, `[data-agent-native-node-id="t1"]`, text);
+
+    const saved = new DOMParser().parseFromString(getContent(), "text/html");
+    const layer = saved.querySelector(`[data-agent-native-node-id="t1"]`);
+    expect(layer?.getAttribute("data-agent-native-layer-name")).toBe(
+      start + "…",
+    );
+    expect(layer?.textContent).toBe(text);
+  });
+
   it("does not rename an already-named text layer on a later edit", () => {
     const content = `<body><div data-agent-native-node-id="t1" data-agent-native-layer-name="Label">Button</div></body>`;
     const { args, nodeId, getContent } = buildArgs(content, false);

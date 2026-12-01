@@ -1149,6 +1149,7 @@ export default {
       "已記錄你的請求。存取權限核准後即可開啟此設計。",
     signInToRequestAccessTitle: "登入以請求存取權限",
     signInToRequestAccessDescription: "登入或建立帳戶，向擁有者請求存取權限。",
+    designLoadFailed: "無法載入此設計。",
     accessCheckFailed: "無法檢查此設計的存取權限。",
     retryAccessCheck: "重試",
     commenterRoleLabel: "評論者",
@@ -1489,6 +1490,10 @@ export default {
       help: "說明",
       docs: "文件",
       joinDiscord: "加入 Discord",
+    },
+    versionHistory: {
+      loadListError: "無法載入版本記錄",
+      loadVersionError: "無法載入此版本",
     },
     fileMenu: {
       pendingEditsBlocked: "複製前，請先套用或捨棄待處理的視覺編輯。",

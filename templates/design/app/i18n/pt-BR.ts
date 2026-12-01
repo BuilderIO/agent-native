@@ -1302,6 +1302,7 @@ export default {
     signInToRequestAccessTitle: "Entre para solicitar acesso",
     signInToRequestAccessDescription:
       "Entre ou crie uma conta para solicitar acesso ao proprietário.",
+    designLoadFailed: "Não foi possível carregar este design.",
     accessCheckFailed: "Não foi possível verificar o acesso a este design.",
     retryAccessCheck: "Tentar novamente",
     saveAsTemplate: "Salvar como modelo…",
@@ -1330,6 +1331,10 @@ export default {
       help: "Ajuda",
       docs: "Documentação",
       joinDiscord: "Entrar no Discord",
+    },
+    versionHistory: {
+      loadListError: "Não foi possível carregar o histórico de versões",
+      loadVersionError: "Não foi possível carregar esta versão",
     },
     fileMenu: {
       pendingEditsBlocked:
