@@ -55,6 +55,9 @@ interface SheetContentProps
   showClose?: boolean;
   showOverlay?: boolean;
   overlayClassName?: string;
+  container?: React.ComponentPropsWithoutRef<
+    typeof SheetPrimitive.Portal
+  >["container"];
 }
 
 const SheetContent = React.forwardRef<
@@ -69,6 +72,7 @@ const SheetContent = React.forwardRef<
       showClose = true,
       showOverlay = true,
       overlayClassName,
+      container,
       ...props
     },
     ref,
@@ -76,7 +80,7 @@ const SheetContent = React.forwardRef<
     // A sheet opened from a dialog rises above it, and stays under the popovers at z-[290].
     const nested = useInModalLayer();
     return (
-      <SheetPortal>
+      <SheetPortal container={container}>
         {showOverlay ? (
           <SheetOverlay className={cn(nested && "z-[284]", overlayClassName)} />
         ) : null}
