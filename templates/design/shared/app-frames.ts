@@ -31,35 +31,10 @@ export interface AppFrameCapture {
 }
 
 export type HelperScriptRequest =
-  | {
-      type: "request-runtime-layer-snapshot";
-      readinessRequestId?: number;
-      capture?: { scope: "page" | "viewport" | "pick" };
-    }
-  | {
-      type: "grant-runtime-layer-snapshot-reservation";
-      requestId: number;
-      documentId?: string;
-      reservationToken?: string;
-    }
   | { type: "agent-native:navigate"; location: Omit<FrameLocation, "width"> }
   | { type: "agent-native:review-anchor-at-point"; x: number; y: number };
 
-export type HelperScriptReply =
-  | {
-      type: "agent-native:runtime-layer-snapshot-reservation-request";
-      requestId: number;
-      documentId?: string;
-    }
-  | {
-      type: "agent-native:runtime-layer-snapshot";
-      requestId: number;
-      capture?: {
-        html: string;
-        route: string;
-        width: number;
-        elements: AppFrameCapture["elements"];
-      };
-    }
-  | { type: "agent-native:runtime-layer-snapshot-error"; requestId: number }
-  | { type: "agent-native:live-route-path"; routePath: string };
+export type HelperScriptReply = {
+  type: "agent-native:live-route-path";
+  routePath: string;
+};
