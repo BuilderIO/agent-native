@@ -248,7 +248,7 @@ export function TrashRow({
   item: ContentTrashItem;
   selected: boolean;
   expanded: boolean;
-  onSelect: (selected: boolean) => void;
+  onSelect: (selected: boolean, extend: boolean) => void;
   onToggle: () => void;
   onOpen: () => void;
   onRestore: () => void;
@@ -298,7 +298,7 @@ export function TrashRow({
         selectionCell={
           <ContentTableSelectionControl
             checked={selected}
-            onToggle={() => onSelect(!selected)}
+            onToggle={({ shiftKey }) => onSelect(!selected, shiftKey)}
             label={t("trash.selectPage", { title })}
           />
         }

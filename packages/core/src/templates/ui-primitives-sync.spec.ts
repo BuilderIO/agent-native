@@ -11,12 +11,6 @@ const ALLOW_LIST: Array<[string, string, string]> = [
     "Slides menus disable animation and transition for instant opening",
   ],
   [
-    "toolkit-provider.tsx",
-    "chat",
-    "AgentKit bootstrap uses the narrow Toolkit provider entrypoint",
-  ],
-
-  [
     "popover.tsx",
     "forms",
     "viewport-safe collision padding for form-editor controls",

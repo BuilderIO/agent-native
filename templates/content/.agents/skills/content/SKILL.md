@@ -163,6 +163,58 @@ inferences for confirmation, then submit once. When required information is
 missing, keep the clarification in the originating thread and retain earlier
 answers as context.
 
+### Building A Form's Page
+
+A form asks its questions on one plain Content page inside its collection:
+question blocks sit among ordinary headings, text, images and clips, and the
+collection's Form view asks exactly what that page asks. A question's wording
+is its column's name.
+
+- Make the page with `create-content-form-page`. It starts with the questions
+  the Form view asked; a Form view without a page asks its own list.
+- Add a question with `add-content-form-question`: `wording` with `kind` gives
+  the collection a new column named after the wording, and `propertyId` alone
+  asks about a column it already has (`name` is the record's title). `after`
+  puts it after a question already on the page.
+- Change one with `update-content-form-question`, for a column the page asks:
+  `wording` renames its column and nothing else; `required`, `help` and
+  `placeholder` change the question; `addChoices` and `removeChoices` edit its
+  choices (one a record or a saved view's filter uses stays); `kind` changes
+  the column's type only while no record holds an answer in it and no saved
+  view filters, sorts or groups by it. Pass one `idempotencyKey` per change to
+  retry it safely.
+- Write the rest of the page with `edit-document`. Removing a question's block
+  keeps its column and every answer; never delete a column to drop a question.
+- `get-content-form-page` names the form behind a page and the columns a
+  question can ask about, and returns the page's title and body to anyone who
+  can view the collection; the page itself still follows its own sharing.
+  Someone only the page is shared with gets the page and the columns its
+  questions ask, and nothing else of the collection.
+
+### Sharing A Form
+
+A form's sharing lives in its Share form panel, beside Share on the form's
+page and on the collection's Form view; `configure-content-form` and
+`get-content-form-settings` are the same settings for agents. The panel sets
+who's answering (`anonymous`, `signed_in`, or `organization`, offered only when
+`canLimitToOrganization` is true), one answer per person (signed-in forms
+only), whether it's accepting answers, and the thank-you message, and copies
+or replaces the link (`rotateLink`; the old link stops working at once).
+
+The link opens `/form/<token>`, which shows only the form's page and its
+questions to whoever the link lets in, with nothing else of the collection:
+links into Content keep their words but lose their targets, and only the
+private images on the form's own page come with links. To answer a form for
+your person, use `get-content-form` and `submit-content-form`; the link page
+uses the same pair. While the form isn't accepting answers,
+`get-content-form` returns only its title, the `form_closed` refusal and what
+your person already sent. Once you've told your person who they're answering
+as, pass it as `answeringAs` (`anonymous`, or their signed-in email) to
+`submit-content-form`; if the form would now record someone else it refuses
+with `sender_changed` and saves nothing, so read the form again and check with
+them before sending. Never send someone a collection page or row link in
+place of the form's link: answering doesn't mean reading.
+
 ### Slack Follow-ups And Corrections
 
 A follow-up in an existing Slack thread is not automatically a new intake. Read

@@ -114,20 +114,36 @@ export function prepareNativePreviewSurface({
   return { html: publicAsset.html, profile, publicAsset, publicWorker };
 }
 
+type NativePreviewSurfaceConnection =
+  | NativePreviewSurfaceDocument
+  | NativePreviewSurfaceProfile
+  | null;
+
+export function nativePreviewSurfaceConnection(
+  prepared: NativePreviewSurfaceDocument | null,
+): NativePreviewSurfaceConnection {
+  if (prepared?.publicWorker || prepared?.publicAsset?.urls.length)
+    return prepared;
+  return prepared?.profile ?? null;
+}
+
 export function connectNativePreviewSurface(
   frame: HTMLIFrameElement,
-  prepared: NativePreviewSurfaceDocument | null,
+  connection: NativePreviewSurfaceConnection,
 ): () => void {
+  const prepared = typeof connection === "string" ? null : connection;
+  const profile =
+    typeof connection === "string" ? connection : prepared?.profile;
   const host = frame.ownerDocument.defaultView;
   if (host) installNativeWorkerBroker(host);
   const cleanups = [attachNativePreviewViewportPublisher(frame)];
   const sendProfile = () => {
-    if (!prepared) return;
+    if (!profile) return;
     frame.contentWindow?.postMessage(
       {
         type: "native-shader-overview-preview-mode",
         schemaVersion: 1,
-        compact: prepared.profile === "thumbnail",
+        compact: profile === "thumbnail",
       },
       "*",
     );

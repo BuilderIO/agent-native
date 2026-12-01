@@ -900,6 +900,7 @@ export function useEditorEditCommands({
       return runNudgeSelection(
         {
           activeFile,
+          activeBreakpointUpperBoundPx,
           applyLinkedComponentEdit,
           applyLocalContentUpdate,
           boardFileId,
@@ -933,6 +934,7 @@ export function useEditorEditCommands({
       );
     },
     [
+      activeBreakpointUpperBoundPx,
       activeCanvasSourceType,
       activeFile,
       applyLinkedComponentEdit,
