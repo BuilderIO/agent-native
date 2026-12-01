@@ -1,6 +1,9 @@
 import { parse } from "parse5";
 
-import { memoizeByContent } from "../../../../shared/memoize-by-content";
+import {
+  MAX_CACHED_CONTENT_CHARS,
+  memoizeByContent,
+} from "../../../../shared/memoize-by-content";
 
 function substitutable(src: string, pinned: RegExp, vendored: RegExp): boolean {
   const version = pinned.exec(src);
@@ -24,19 +27,24 @@ export interface SrcSpan {
   runtime: "tailwind" | "alpine";
 }
 
+interface RuntimeScriptNode {
+  tagName?: string;
+  attrs?: Array<{ name: string; value: string }>;
+  childNodes?: RuntimeScriptNode[];
+  content?: { childNodes?: RuntimeScriptNode[] };
+  sourceCodeLocation?: {
+    attrs?: Record<string, { startOffset: number; endOffset: number }>;
+  } | null;
+}
+
 export function runtimeSrcSpansFromTree(root: unknown): SrcSpan[] {
   const spans: SrcSpan[] = [];
-
-  const visit = (node: unknown) => {
-    const element = node as {
-      tagName?: string;
-      attrs?: Array<{ name: string; value: string }>;
-      childNodes?: unknown[];
-      content?: { childNodes?: unknown[] };
-      sourceCodeLocation?: {
-        attrs?: Record<string, { startOffset: number; endOffset: number }>;
-      } | null;
-    };
+  const pending = [root as RuntimeScriptNode];
+  for (
+    let element = pending.pop();
+    element !== undefined;
+    element = pending.pop()
+  ) {
     if (element.tagName === "script") {
       const src = element.attrs?.find((attr) => attr.name === "src")?.value;
       const at = element.sourceCodeLocation?.attrs?.src;
@@ -51,18 +59,17 @@ export function runtimeSrcSpansFromTree(root: unknown): SrcSpan[] {
         }
       }
     }
-    for (const child of [
-      ...(element.childNodes ?? []),
-      ...(element.content?.childNodes ?? []),
-    ]) {
-      visit(child);
-    }
-  };
-  visit(root);
+    for (const child of element.childNodes ?? []) pending.push(child);
+    for (const child of element.content?.childNodes ?? []) pending.push(child);
+  }
 
   return spans.sort((left, right) => left.start - right.start);
 }
 
-export const runtimeSrcSpans = memoizeByContent(256, (html: string) =>
-  runtimeSrcSpansFromTree(parse(html, { sourceCodeLocationInfo: true })),
+export const runtimeSrcSpans = memoizeByContent(
+  256,
+  (html: string) =>
+    runtimeSrcSpansFromTree(parse(html, { sourceCodeLocationInfo: true })),
+  undefined,
+  MAX_CACHED_CONTENT_CHARS,
 );

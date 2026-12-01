@@ -253,7 +253,7 @@ const button = (scope: ParentNode, text: string) =>
 const sentBody = (action: string) =>
   JSON.parse(String(required(calls(action)[0], action)[1]?.body));
 const announcement = () =>
-  container.ownerDocument.querySelector('[role="status"][aria-live="polite"]')
+  container.ownerDocument.querySelector('span.sr-only[role="status"]')
     ?.textContent;
 
 async function typeInstruction(value: string) {
@@ -465,6 +465,15 @@ describe("Fill with AI", () => {
     );
     expect(labels).toContain("database.fillOpenChat");
     expect(labels).not.toContain("database.fillTryAgain");
+  });
+
+  it("announces without an aria-live attribute, so menus opened from a database on a page stay open", async () => {
+    await render();
+    const status = required(
+      container.ownerDocument.querySelector('span.sr-only[role="status"]'),
+      "status line",
+    );
+    expect(status.hasAttribute("aria-live")).toBe(false);
   });
 
   it("announces when a fill finishes", async () => {

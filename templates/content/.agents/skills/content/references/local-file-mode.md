@@ -16,9 +16,40 @@ Files collection. Saving or pushing a page into a file that already exists
 keeps that file's own frontmatter and Markdown and changes only the lines the
 page's edits touched. Preserve frontmatter `id` across renames; missing files
 and concurrent changes become reviewable incoming change sets instead of
-silently deleting or overwriting a page. SQL stores only opaque connection
-identity, relative paths, and hashes. Disconnecting a folder keeps both the
-Content pages and disk files.
+silently deleting or overwriting a page. A folder linked with
+`truthPolicy: "source_primary"` owns its pages' title, body, description and
+place: only the folder sync, and the editor on the device that wrote the file,
+change them, and ordinary writers refuse with `SOURCE_READ_ONLY` (409). A
+device or browser without that folder shows the last synced copy read-only,
+even when another folder there has a file at the same path. SQL stores only
+opaque connection identity, relative paths, and hashes. Disconnecting a folder
+keeps both the Content pages and disk files.
+
+An open page backed by a linked file takes a change made outside Content in
+place, keeping focus, the cursor and Undo. A Desktop folder reports the change
+as it happens; a folder picked in the browser is read again when the window
+regains focus or the page becomes visible. The page waits while the person is
+composing a word or typing a slash command. When the person has unsaved
+typing, when both sides renamed the page differently, or when the editor can't
+hold the new text, the page keeps its own text and shows a banner offering the
+file's version instead. A title renamed in Content while the change waits is
+kept and saved over the new body.
+
+When the file behind a `truthPolicy: "source_primary"` folder's page is
+deleted or moved out of the folder, the sync moves the page to Trash with
+`trashOrigin: "local-folder"`, which takes it out of Files and search. Only
+that page moves: when pages that stay sit under it (sub-pages made in Content,
+or pages whose files are still there), it becomes an ordinary page outside the
+folder instead. A file the read lists but can't import, such as one with
+invalid frontmatter or one over 2 MiB that the reader reports in
+`skippedPaths`, keeps its page as it was, and a read that lists no files
+changes no page. The page comes back from Trash when a file with its
+frontmatter `id`, or one at its old path, returns to the folder whose sync
+moved it there; a file naming it in another folder is reported as skipped and
+leaves it in Trash. An editor that saves by deleting and recreating a file can
+catch a sync in between, which moves the page to Trash until the next sync
+brings it back. Restoring it from Trash makes it an ordinary page outside the
+folder and never recreates the file.
 
 ## Manifest/CLI bridge
 

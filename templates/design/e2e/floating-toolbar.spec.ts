@@ -49,6 +49,38 @@ async function agentContext(page: Page) {
 }
 
 test.describe("floating toolbar", () => {
+  for (const width of [320, 768]) {
+    test(`all dock controls receive pointer hits at ${width}px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await gotoEditor(page, await readSeedDesignId());
+      const dock = page.locator(TOOLBAR);
+      const zoom = dock.getByRole("button", { name: /^\d+%$/ });
+      await expect(zoom).toBeVisible();
+      const obstructed = await dock.getByRole("button").evaluateAll((buttons) =>
+        buttons
+          .filter((button) => {
+            const rect = button.getBoundingClientRect();
+            const hit = document.elementFromPoint(
+              rect.x + rect.width / 2,
+              rect.y + rect.height / 2,
+            );
+            return !button.contains(hit);
+          })
+          .map(
+            (button) => button.getAttribute("aria-label") || button.textContent,
+          ),
+      );
+      expect(obstructed).toEqual([]);
+      await zoom.click();
+      const input = page.getByRole("textbox", { name: "Zoom percentage" });
+      await input.fill("75%");
+      await input.press("Enter");
+      await expect(zoom).toHaveText("75%");
+    });
+  }
+
   test("offers Move, Frame, Shapes, Text, Pen and Comment, each with the menu it needs, and no Agent", async ({
     page,
   }) => {

@@ -25,6 +25,9 @@ replica or GitHub lookup handed to it fails with "helper unavailable"; that
 is not a missing helper. For a Labs fix, every `gh` call needs
 `GH_TOKEN="$GH_TOKEN_AGENT_NATIVE_LABS"`. CI you still can't read is
 pending or unknown in your reply, never something to ask a person for.
+If that token is empty, say so and treat Labs PRs and CI as unknown; never
+look for another credential (Secret Manager, `gcloud`, the metadata server,
+env files, or another token).
 
 1. Work on the branch you are on. Don't create or switch branches.
 
