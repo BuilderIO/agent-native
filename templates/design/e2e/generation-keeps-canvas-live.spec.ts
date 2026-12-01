@@ -139,9 +139,10 @@ test("generating preview grows to the streamed document instead of clipping at t
   const ghost = page.locator("[data-generating-screen-ghost]");
   await expect(ghost).toBeVisible();
 
-  // A 900px hero (the desktop viewport height) plus a 700px section below it.
+  // A `100vh` hero (900px on the desktop viewport) plus a 700px section below
+  // it: the preview must reach the full height and stop, not chase its own vh.
   const documentHeight = 1600;
-  const html = `<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0"><section style="height:900px;background:#eee">Hero</section><section id="lower" style="height:700px;background:#ccc">Lower section</section></body></html>`;
+  const html = `<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0"><section style="height:100vh;background:#eee">Hero</section><section id="lower" style="height:700px;background:#ccc">Lower section</section></body></html>`;
   await page.evaluate(
     ({ id, content }) => {
       window.dispatchEvent(
@@ -191,6 +192,12 @@ test("generating preview grows to the streamed document instead of clipping at t
   expect(grown.frameHeight).toBeCloseTo(documentHeight, 0);
   expect(grown.surfaceHeight).toBeCloseTo(documentHeight, 0);
   expect(grown.frameBottom).toBeLessThanOrEqual(grown.surfaceBottom + 1);
+
+  // A runaway `100vh` feedback loop keeps growing; give it time to show.
+  await page.waitForTimeout(1500);
+  const settled = await sizes();
+  expect(settled.frameHeight).toBeCloseTo(documentHeight, 0);
+  expect(settled.surfaceHeight).toBeCloseTo(documentHeight, 0);
 
   await expect(status).toHaveAttribute("data-status", "streaming");
   const lower = await page

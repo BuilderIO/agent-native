@@ -9,9 +9,7 @@ import { afterEach, describe, expect, it } from "vitest";
 
 import {
   buildStreamingFrameDocument,
-  readStreamingFrameHeight,
   STREAMING_FRAME_CONNECT_MESSAGE,
-  STREAMING_FRAME_HEIGHT_MESSAGE,
   STREAMING_FRAME_MESSAGE,
 } from "./streaming-frame";
 
@@ -51,19 +49,10 @@ describe("streaming frame script", () => {
     };
   }
 
-  /** What the frame posted back on its port. */
-  const sent: unknown[] = [];
-
   /** Hands the frame a port, as the parent does once it is ready. */
   function connect() {
-    const port: {
-      onmessage: ((event: { data: unknown }) => void) | null;
-      postMessage: (data: unknown) => void;
-    } = {
+    const port: { onmessage: ((event: { data: unknown }) => void) | null } = {
       onmessage: null,
-      postMessage: (data) => {
-        sent.push(data);
-      },
     };
     window.dispatchEvent(
       new MessageEvent("message", {
@@ -95,44 +84,6 @@ describe("streaming frame script", () => {
       '<html><head><link rel="alternate" href="b.css"></head><body><p>Two</p></body></html>',
     );
     expect(hrefs()).toEqual(["b.css"]);
-  });
-
-  it("reports the document height on its private port after each patch", () => {
-    sent.length = 0;
-    const post = startFrame();
-    let height = 1800;
-    Object.defineProperty(document.documentElement, "scrollHeight", {
-      configurable: true,
-      get: () => height,
-    });
-    disposers.push(() => {
-      delete (document.documentElement as { scrollHeight?: number })
-        .scrollHeight;
-    });
-
-    post("<html><head></head><body><p>One</p></body></html>");
-    height = 2400;
-    post("<html><head></head><body><p>One</p><p>Two</p></body></html>");
-
-    expect(sent.map(readStreamingFrameHeight)).toEqual([1800, 2400]);
-    expect(sent[0]).toMatchObject({ type: STREAMING_FRAME_HEIGHT_MESSAGE });
-  });
-
-  it("reads only finite non-negative heights of the height message", () => {
-    const message = (
-      height: unknown,
-      type = STREAMING_FRAME_HEIGHT_MESSAGE,
-    ) => ({
-      type,
-      height,
-    });
-    expect(readStreamingFrameHeight(message(900))).toBe(900);
-    expect(readStreamingFrameHeight(message(Number.NaN))).toBeNull();
-    expect(readStreamingFrameHeight(message(Infinity))).toBeNull();
-    expect(readStreamingFrameHeight(message(-1))).toBeNull();
-    expect(readStreamingFrameHeight(message("900"))).toBeNull();
-    expect(readStreamingFrameHeight(message(900, "other"))).toBeNull();
-    expect(readStreamingFrameHeight(null)).toBeNull();
   });
 
   it("takes documents only from the port it was handed first", () => {

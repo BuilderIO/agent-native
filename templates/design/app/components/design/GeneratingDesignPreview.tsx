@@ -3,12 +3,18 @@ import {
   GeneratingFrame,
   StreamingHtmlFrame,
 } from "@agent-native/toolkit/app/generation";
+import { MAX_SANE_FRAME_DIMENSION_PX } from "@shared/responsive-frame-layout";
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import { contentSizeReportBridge } from "@/components/design/design-canvas/content-size-report";
 import { withLocalRuntimes } from "@/components/design/design-canvas/local-runtime";
 import type { GeneratingDesignPreview as Preview } from "@/hooks/use-generating-design-preview";
 
 export const GENERATING_PREVIEW_DEFAULT_SIZE = { width: 1440, height: 900 };
+
+// The bridge pins `vh` units to the device viewport, so a full-height hero
+// cannot grow with the frame it is measured in.
+const CONTENT_SIZE_BRIDGE = contentSizeReportBridge();
 
 /**
  * The screen the agent is writing, at its final size, filling in as the HTML
@@ -34,8 +40,12 @@ export function GeneratingDesignPreview({
   const width = preview?.width ?? GENERATING_PREVIEW_DEFAULT_SIZE.width;
   const viewportHeight =
     preview?.height ?? GENERATING_PREVIEW_DEFAULT_SIZE.height;
-  const [contentHeight, setContentHeight] = useState(0);
+  // Remembered per tool call, and kept while the finished call settles.
+  const [measured, setMeasured] = useState({ key: "", height: 0 });
+  const contentHeight =
+    preview && measured.key === preview.key ? measured.height : 0;
   const height = Math.max(viewportHeight, contentHeight);
+  const callKey = preview?.key;
   // A streaming call shows what it has written; between calls the saved
   // screen shows, so each edit of a skeleton-first build drafts in place.
   const source =
@@ -56,6 +66,32 @@ export function GeneratingDesignPreview({
     observer.observe(surface);
     return () => observer.disconnect();
   }, [canvasScale, width]);
+
+  useEffect(() => {
+    if (callKey === undefined) return;
+    const onMessage = (event: MessageEvent) => {
+      const frame = surfaceRef.current?.querySelector("iframe");
+      if (!frame || event.source !== frame.contentWindow) return;
+      const data = event.data as { type?: unknown; height?: unknown } | null;
+      if (data?.type !== "agent-native:content-size") return;
+      const reported = data.height;
+      if (
+        typeof reported !== "number" ||
+        !Number.isFinite(reported) ||
+        reported <= 0 ||
+        reported > MAX_SANE_FRAME_DIMENSION_PX
+      ) {
+        return;
+      }
+      setMeasured((current) =>
+        current.key === callKey && current.height === reported
+          ? current
+          : { key: callKey, height: reported },
+      );
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [callKey]);
 
   return (
     <div
@@ -90,7 +126,7 @@ export function GeneratingDesignPreview({
             html={html}
             title={t("designEditor.generating")}
             baseHref={window.location.href}
-            onContentHeightChange={setContentHeight}
+            headMarkup={CONTENT_SIZE_BRIDGE}
             style={{
               width,
               height,

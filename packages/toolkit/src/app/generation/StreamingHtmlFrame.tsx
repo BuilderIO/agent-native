@@ -3,7 +3,6 @@ import {
   connectStreamingFrame,
   isStreamingFrameReadyMessage,
   postStreamingFrameHtml,
-  readStreamingFrameHeight,
   renderableHtmlPrefix,
 } from "@agent-native/core/client/generation-stream";
 import {
@@ -26,10 +25,12 @@ export interface StreamingHtmlFrameProps {
    */
   accent?: string | undefined;
   /**
-   * Called with the streamed document's scroll height in CSS pixels, after
-   * each patch and when the document later resizes.
+   * App-owned markup for the frame shell's head, ahead of the streaming
+   * script (for example a size-reporting bridge). Keep it stable: a
+   * change rebuilds the frame document. Inserted verbatim, so never pass
+   * streamed or user-authored content.
    */
-  onContentHeightChange?: ((height: number) => void) | undefined;
+  headMarkup?: string | undefined;
   className?: string | undefined;
   style?: CSSProperties | undefined;
 }
@@ -44,12 +45,10 @@ export function StreamingHtmlFrame({
   title,
   baseHref,
   accent,
-  onContentHeightChange,
+  headMarkup,
   className,
   style,
 }: StreamingHtmlFrameProps) {
-  const onHeightRef = useRef(onContentHeightChange);
-  onHeightRef.current = onContentHeightChange;
   const frameRef = useRef<HTMLIFrameElement>(null);
   // The private channel to the document this component wrote; null until it
   // is ready, and again once the frame navigates away.
@@ -62,8 +61,8 @@ export function StreamingHtmlFrame({
   // claim to be ready, not one the frame was navigated to.
   const token = useMemo(() => frameToken(), [baseHref]);
   const shell = useMemo(
-    () => buildStreamingFrameDocument({ baseHref, token }),
-    [baseHref, token],
+    () => buildStreamingFrameDocument({ baseHref, token, headMarkup }),
+    [baseHref, token, headMarkup],
   );
   // How many times the frame has loaded this document. The first load is the
   // document itself; any later one means a script navigated the frame away.
@@ -93,10 +92,6 @@ export function StreamingHtmlFrame({
     const port = connectStreamingFrame(frame);
     if (!port) return;
     portRef.current = port;
-    port.onmessage = (message) => {
-      const height = readStreamingFrameHeight(message.data);
-      if (height !== null) onHeightRef.current?.(height);
-    };
     send(frame, port, latestRef.current);
   };
 
