@@ -106,12 +106,27 @@ const pausedTurn: AgentChatStructuredMessage[] = [
   },
 ];
 
-function testEngine() {
+function testEngine(repeatInput?: unknown) {
   const messages: EngineStreamOptions["messages"][] = [];
   const stream = vi.fn(async function* (
     options: EngineStreamOptions,
   ): AsyncIterable<EngineEvent> {
     messages.push(options.messages);
+    if (repeatInput !== undefined && messages.length === 1) {
+      yield {
+        type: "assistant-content",
+        parts: [
+          {
+            type: "tool-call",
+            id: "email-2",
+            name: "send-email",
+            input: repeatInput,
+          },
+        ],
+      };
+      yield { type: "stop", reason: "tool_use" };
+      return;
+    }
     yield {
       type: "assistant-content",
       parts: [{ type: "text", text: "I'll draft it another way." }],
@@ -139,9 +154,10 @@ async function approve(
   threadId: string,
   actions: Record<string, ActionEntry>,
   structuredHistory: AgentChatStructuredMessage[] = pausedTurn,
+  repeatInput?: unknown,
 ) {
   await createThread("alice@example.com", { id: threadId, orgId: "acme" });
-  const { engine, stream, messages } = testEngine();
+  const { engine, stream, messages } = testEngine(repeatInput);
   const handler = createProductionAgentHandler({
     systemPrompt: "Test",
     engine,
@@ -235,6 +251,75 @@ describe("an approved call", () => {
     expect(continuedResult).not.toHaveProperty("approvalAskId");
     expect(events).not.toContainEqual(
       expect.objectContaining({ errorCode: "tool_unavailable" }),
+    );
+  });
+
+  it("answers an identical repeat in the same turn with the stored result", async () => {
+    consumeApproval.mockClear();
+    const sendEmail = vi.fn(async () => "Sent email receipt-1");
+
+    const { events, messages } = await approve(
+      "thread-repeat",
+      {
+        "send-email": {
+          tool: {
+            description: "Send an email",
+            parameters: { type: "object", properties: {} },
+          },
+          readOnly: false,
+          needsApproval: true,
+          run: sendEmail,
+        },
+      },
+      pausedTurn,
+      { ...EMAIL },
+    );
+
+    expect(sendEmail).toHaveBeenCalledOnce();
+    expect(consumeApproval).toHaveBeenCalledOnce();
+    expect(events.map((event) => event.type)).not.toContain(
+      "approval_required",
+    );
+    const repeatResult = messages
+      .flatMap((messagesForCall) => messagesForCall)
+      .flatMap((message) => message.content)
+      .find(
+        (part) => part.type === "tool-result" && part.toolCallId === "email-2",
+      );
+    expect(repeatResult).toMatchObject({
+      type: "tool-result",
+      content: "Sent email receipt-1",
+    });
+    expect(repeatResult).not.toHaveProperty("isError");
+  });
+
+  it("asks again when the repeat changes the arguments", async () => {
+    const sendEmail = vi.fn(async () => "Sent email receipt-1");
+
+    const { events } = await approve(
+      "thread-repeat-changed",
+      {
+        "send-email": {
+          tool: {
+            description: "Send an email",
+            parameters: { type: "object", properties: {} },
+          },
+          readOnly: false,
+          needsApproval: true,
+          run: sendEmail,
+        },
+      },
+      pausedTurn,
+      { ...EMAIL, body: "Your refund is on its way." },
+    );
+
+    expect(sendEmail).toHaveBeenCalledOnce();
+    expect(events).toContainEqual(
+      expect.objectContaining({
+        type: "approval_required",
+        tool: "send-email",
+        toolCallId: "email-2",
+      }),
     );
   });
 

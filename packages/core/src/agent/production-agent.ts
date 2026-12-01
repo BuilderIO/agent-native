@@ -7828,6 +7828,7 @@ async function runAgentLoopInternal(opts: {
   toolLimits?: ToolLimits;
   approvedToolCalls?: string[];
   approvedToolCallAskId?: string;
+  completedApprovedToolCall?: { approvalKey: string; output: string };
   /** Recorded by an approved call's own audit rows, and read by nothing else. */
   auditOverride?: AuditOverride;
   /**
@@ -10631,6 +10632,35 @@ async function runAgentLoopInternal(opts: {
       // key without them approves only where `consumeApproval` checks the
       // arguments its record bound.
       argumentsHash = intent.argumentsHash;
+      if (
+        opts.completedApprovedToolCall?.approvalKey === approvalKey &&
+        !isPrivateCall()
+      ) {
+        const result = opts.completedApprovedToolCall.output;
+        await send({
+          type: "tool_start",
+          id: toolCall.id,
+          tool: toolCall.name,
+          input: liveToolInput as Record<string, string>,
+        });
+        await emitToolDone({
+          type: "tool_done",
+          id: toolCall.id,
+          tool: toolCall.name,
+          input: liveToolInput as Record<string, unknown>,
+          result,
+          completedSideEffect: false,
+          replayed: true,
+        });
+        recordToolResult(result, false);
+        return {
+          type: "tool-result" as const,
+          toolCallId: toolCall.id,
+          toolName: toolCall.name,
+          toolInput: wireToolInput,
+          content: result,
+        };
+      }
       const requestedApproval =
         approvedToolCallKeys.delete(
           approvalKeyWithArguments(approvalKey, argumentsHash),
@@ -19136,7 +19166,9 @@ export function createProductionAgentHandler(
             (privateRequestHistory && approvedActionEntry == null))
             ? { private: true, recorded: false }
             : undefined;
-        const agentLoopOpts = {
+        const agentLoopOpts: Parameters<
+          typeof runAgentLoopWithMainChatInternalContinuations
+        >[0] = {
           ...(privateApprovalState
             ? { historyPrivacyState: privateApprovalState }
             : {}),
@@ -19420,6 +19452,15 @@ export function createProductionAgentHandler(
             }
             delete agentLoopOpts.approvedToolCalls;
             delete agentLoopOpts.approvedToolCallAskId;
+            if (approvedExecution.status === "completed") {
+              agentLoopOpts.completedApprovedToolCall = {
+                approvalKey: toolCallCacheKey(
+                  exactApprovedToolCall.name,
+                  exactApprovedToolCall.input,
+                ),
+                output: approvedExecution.output,
+              };
+            }
           }
           try {
             const { getObservabilityConfig, instrumentAgentLoop } =
