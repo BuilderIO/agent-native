@@ -28,6 +28,10 @@ const annotatedScreenHtml = memoizeByContent(
   (content) => normalizeScreenHtml(content).content,
 );
 
+export function clearQaScreenAnnotationCache(): void {
+  annotatedScreenHtml.clear();
+}
+
 export function annotateScreenHtmlForPersist(
   content: string,
   fileType: string | null | undefined,

@@ -1073,9 +1073,42 @@ if (duplicateMode) {
     measurements.push(record);
     console.log("qa-duplicate-phase", JSON.stringify(record));
   }
+  const releaseMeasurements = [];
+  if (measurements.length === budgets.iterations) {
+    await page.waitForTimeout(800);
+    let before = await readSessionMemory(cdp);
+    for (const group of [
+      "preview",
+      "layers",
+      "inactive-queries",
+      "mutations",
+    ]) {
+      const details = await page.evaluate((cacheGroup) => {
+        const release = (
+          window as Window & {
+            __qaReleaseOwnedCache?: (group: string) => object;
+          }
+        ).__qaReleaseOwnedCache;
+        if (!release) throw new Error("Cache release probe unavailable");
+        return release(cacheGroup);
+      }, group);
+      const after = await readSessionMemory(cdp);
+      const record = {
+        group,
+        before,
+        after,
+        releasedMB: before.heapMB - after.heapMB,
+        details,
+      };
+      releaseMeasurements.push(record);
+      console.log("qa-duplicate-release", JSON.stringify(record));
+      before = after;
+    }
+  }
   const result = {
     mode: duplicateMode,
     measuredIn,
+    releaseMeasurements,
     expectedRounds: budgets.iterations,
     baseline: heapSeries[0],
     measurements,

@@ -2,8 +2,15 @@ import {
   builderPreviewOrigin,
   isBuilderPreviewUrl,
 } from "@shared/builder-preview-url";
-import { readQaCodeLayerOwnership } from "@shared/code-layer";
+import {
+  clearCodeLayerProjectionCache,
+  readQaCodeLayerOwnership,
+} from "@shared/code-layer";
 import type { InteractionState } from "@shared/interaction-states";
+import { createSourceDocumentProvenance } from "@shared/preview-source-provenance";
+import { clearQaScreenAnnotationCache } from "@shared/screen-annotation";
+import { clearShaderRuntimeScriptCache } from "@shared/shader-fills";
+import { clearSourceContentHashCache } from "@shared/source-workspace";
 import {
   useState,
   useEffect,
@@ -15,6 +22,7 @@ import {
 } from "react";
 import * as Y from "yjs";
 
+import { runtimeSrcSpans } from "@/components/design/design-canvas/runtime-src-spans";
 import {
   recordDesignPerformance,
   trace,
@@ -33,6 +41,7 @@ import {
   captureHistorySelectionSources,
   captureHistorySelectionFromOwners,
 } from "@/pages/design-editor/history-identity";
+import { clearScreenContentSignatureCache } from "@/pages/design-editor/selection-state";
 
 import {
   type CodeLayerOwner,
@@ -113,6 +122,7 @@ import type { EditorCore } from "./use-editor-core";
 export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
   const {
     id,
+    queryClient,
     embedChromeRequested,
     hostOwnsChrome,
     hostEmbeddedEditor,
@@ -483,6 +493,7 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
   useEffect(() => {
     const target = window as Window & {
       __qaActiveDesignOwnership?: () => object;
+      __qaReleaseOwnedCache?: (group: string) => object;
     };
     const read = () => {
       const savedSources = new Set<string>();
@@ -582,12 +593,47 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
         codeLayers: readQaCodeLayerOwnership(),
       };
     };
+    const release = (group: string) => {
+      if (group === "preview") {
+        clearQaScreenAnnotationCache();
+        clearSourceContentHashCache();
+        clearScreenContentSignatureCache();
+        clearShaderRuntimeScriptCache();
+        runtimeSrcSpans.clear();
+        createSourceDocumentProvenance.clear();
+        return { released: group };
+      }
+      if (group === "layers") {
+        const before = readQaCodeLayerOwnership();
+        clearCodeLayerProjectionCache();
+        return { released: group, before, after: readQaCodeLayerOwnership() };
+      }
+      if (group === "inactive-queries") {
+        const count = queryClient
+          .getQueryCache()
+          .findAll({ type: "inactive" }).length;
+        queryClient.removeQueries({ type: "inactive" });
+        return { released: group, count };
+      }
+      if (group === "mutations") {
+        const cache = queryClient.getMutationCache();
+        const entries = cache.getAll();
+        if (entries.some((entry) => entry.state.status === "pending"))
+          throw new Error("Cannot measure release while a mutation is pending");
+        cache.clear();
+        return { released: group, count: entries.length };
+      }
+      throw new Error(`Unknown cache group: ${group}`);
+    };
     target.__qaActiveDesignOwnership = read;
+    target.__qaReleaseOwnedCache = release;
     return () => {
       if (target.__qaActiveDesignOwnership === read)
         delete target.__qaActiveDesignOwnership;
+      if (target.__qaReleaseOwnedCache === release)
+        delete target.__qaReleaseOwnedCache;
     };
-  }, []);
+  }, [queryClient]);
   // Screen creation and deletion history recreate or remove SQL rows asynchronously.
   // Disable history replay while one is in flight so a rapid second Cmd+Z
   // cannot race a create against the pending delete.
