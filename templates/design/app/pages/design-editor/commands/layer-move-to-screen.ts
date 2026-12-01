@@ -28,6 +28,8 @@ import {
   collectCodeLayerAncestors,
   elementInfoFromCodeLayerNode,
   findMovedCodeLayerNodeInProjection,
+  isGeneratedGroupWrapperNode,
+  removeEmptyGeneratedGroupWrappers,
 } from "@/pages/design-editor/code-layer-state";
 import { adaptAutoTextColorsForCrossScreenNodes } from "@/pages/design-editor/cross-screen-text-color";
 import type { OverviewScreen } from "@/pages/design-editor/derive/overview-screens";
@@ -45,7 +47,11 @@ import {
   getContentHistoryChanges,
   stampContentHistorySelectionAfter,
 } from "@/pages/design-editor/history";
-import { getAbsolutePositioningForNodeInHtml } from "@/pages/design-editor/html-layer-positioning";
+import {
+  authoredReparentedChildPosition,
+  getAbsolutePositioningForNodeInHtml,
+  setAbsolutePositioningForNodeInHtml,
+} from "@/pages/design-editor/html-layer-positioning";
 import {
   getLivePreviewDocument,
   isFlowDisplay,
@@ -114,6 +120,16 @@ export interface LayerMoveToScreenArgs {
   setSelectedLayerIdsState: Dispatch<SetStateAction<string[]>>;
   t: (key: string, options?: Record<string, unknown>) => string;
   viewModeRef: RefObject<"single" | "overview">;
+}
+
+function pruneEmptySourceGroup(
+  content: string,
+  parent: CodeLayerNode | undefined,
+): string {
+  const parentId = parent?.dataAttributes["data-agent-native-node-id"];
+  return parent && parentId && isGeneratedGroupWrapperNode(parent)
+    ? removeEmptyGeneratedGroupWrappers(content, new Set([parentId]))
+    : content;
 }
 
 export function runLayerMoveToScreen(
@@ -400,11 +416,61 @@ export function runLayerMoveToScreen(
       const projection = buildCodeLayerProjection(nextDestContent, { source });
       const tree = buildCodeLayerTree(projection);
       const lastRootId = tree[tree.length - 1]?.id;
-      const currentDraggedId = projection.nodes.find(
+      const currentDragged = projection.nodes.find(
         (node) =>
           node.dataAttributes["data-agent-native-node-id"] === draggedNodeId,
-      )?.id;
-      if (!lastRootId || lastRootId === currentDraggedId) continue;
+      );
+      if (!lastRootId || !currentDragged || lastRootId === currentDragged.id) {
+        continue;
+      }
+      const isReparenting = !tree.some((node) => node.id === currentDragged.id);
+      const liveLayout = isReparenting
+        ? readLiveLayerMoveLayout({
+            activeBreakpointWidthState,
+            activeFileId: activeFile.id,
+            boardFileId,
+            destination: { fileId: targetFileId, projection, root: "body" },
+            overviewScreens,
+            placement: "inside",
+            source: {
+              fileId: targetFileId,
+              node: draggedOwner.node,
+              projection: draggedOwner.sourceProjection,
+            },
+          })
+        : undefined;
+      if (liveLayout?.status === "stale") {
+        toast.error(t("designEditor.toasts.layerMoveFailed"), {
+          duration: 4000,
+        });
+        continue;
+      }
+      const formerParent = projection.nodes.find(
+        (node) => node.id === currentDragged.parentId,
+      );
+      const root = projection.nodes.find((node) => node.tag === "body");
+      const rootId = root?.dataAttributes["data-agent-native-node-id"];
+      const measuredLayout =
+        liveLayout?.status === "resolved" ? liveLayout : undefined;
+      const keepAbsolutePosition =
+        isReparenting &&
+        (measuredLayout?.sourcePosition ?? currentDragged.style.position) ===
+          "absolute" &&
+        !isFlowDisplay(
+          measuredLayout?.destinationDisplay ?? root?.layout.display,
+        );
+      const position = !keepAbsolutePosition
+        ? undefined
+        : (measuredLayout?.sourceAbsoluteOffsetInDestination ??
+          (rootId &&
+          formerParent?.style.position === "absolute" &&
+          isGeneratedGroupWrapperNode(formerParent)
+            ? authoredReparentedChildPosition(
+                nextDestContent,
+                draggedNodeId,
+                rootId,
+              )
+            : undefined));
       const patch = applyVisualEdit(
         nextDestContent,
         {
@@ -426,7 +492,16 @@ export function runLayerMoveToScreen(
         );
         continue;
       }
-      nextDestContent = patch.content;
+      nextDestContent = position
+        ? setAbsolutePositioningForNodeInHtml(
+            patch.content,
+            draggedNodeId,
+            position,
+          )
+        : patch.content;
+      if (isReparenting) {
+        nextDestContent = pruneEmptySourceGroup(nextDestContent, formerParent);
+      }
       movedNodeIdByDraggedId.set(draggedId, draggedNodeId);
       moved = true;
       continue;
@@ -554,7 +629,13 @@ export function runLayerMoveToScreen(
       });
       continue;
     }
-    sourceContentMap.set(sourceFileId, result.sourceHtml);
+    sourceContentMap.set(
+      sourceFileId,
+      pruneEmptySourceGroup(
+        result.sourceHtml,
+        sourceProjection.nodes.find((node) => node.id === sourceNode.parentId),
+      ),
+    );
     nextDestContent = destHtml;
     movedNodeIdByDraggedId.set(draggedId, movedNodeId);
     moved = true;

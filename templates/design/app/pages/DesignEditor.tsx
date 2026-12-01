@@ -1,5 +1,6 @@
 import { useParams } from "react-router";
 
+import { useCanvasImagesReady } from "@/components/design/design-canvas/canvas-image-sources";
 import {
   DesignStylesheetsContext,
   designStylesheetsKey,
@@ -32,6 +33,7 @@ import { useEditorScreenRendering } from "./design-editor/domains/use-editor-scr
 import { useEditorSelectionAndStyles } from "./design-editor/domains/use-editor-selection-and-styles";
 import { useEditorSourceAndSync } from "./design-editor/domains/use-editor-source-and-sync";
 import { useEditorToolsAndVectors } from "./design-editor/domains/use-editor-tools-and-vectors";
+import { useEditorPreviewCache } from "./design-editor/use-editor-preview-cache";
 
 export default function DesignEditorRoute() {
   const { id } = useParams<{ id: string }>();
@@ -40,6 +42,7 @@ export default function DesignEditorRoute() {
 }
 
 function DesignEditor() {
+  useEditorPreviewCache();
   const editorCore = useEditorCore();
   const editorHistory = useEditorHistory({ editorCore });
   const editorGenerationAndAccess = useEditorGenerationAndAccess({
@@ -283,7 +286,9 @@ function DesignEditor() {
     editorGenerationAndAccess.design?.title,
     editorFilesAndSaving.files,
   );
+  const canvasImagesReady = useCanvasImagesReady();
   const view = renderDesignEditorView({
+    canvasImagesReady,
     editorCore,
     editorHistory,
     editorGenerationAndAccess,

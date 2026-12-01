@@ -1130,28 +1130,47 @@ export function useEditorModes({
   }, []);
 
   const handleCycleSibling = useCallback(
-    (backwards: boolean) => {
+    (backwards: boolean, target: EventTarget | null) => {
       const selectedId =
         selectedLayerIdsState[selectedLayerIdsState.length - 1];
-      if (!selectedId) return;
+      if (!selectedId) return false;
+      const focusedRow =
+        target instanceof HTMLElement
+          ? target.closest<HTMLButtonElement>("[data-layer-row-button]")
+          : null;
+      if (focusedRow && focusedRow.dataset.layerNodeId !== selectedId) {
+        return false;
+      }
       const owner = codeLayerOwnerByNodeIdRef.current.get(selectedId);
-      if (!owner) return;
+      if (!owner) return false;
       const siblingOrder = findCodeLayerSiblingOrder(owner.tree, selectedId);
-      if (!siblingOrder || siblingOrder.siblingIds.length < 2) return;
-      const nextIndex =
-        (siblingOrder.index +
-          (backwards ? -1 : 1) +
-          siblingOrder.siblingIds.length) %
-        siblingOrder.siblingIds.length;
-      const nextId = siblingOrder.siblingIds[nextIndex];
-      if (!nextId) return;
-      const nextOwner = codeLayerOwnerByNodeIdRef.current.get(nextId);
-      if (!nextOwner || nextOwner.fileId !== owner.fileId) return;
-      selectCodeLayerNodesForHotkey(
-        nextOwner.fileId,
-        [nextOwner.node],
-        collectCodeLayerAncestors(nextOwner.tree, nextId),
-      );
+      if (!siblingOrder) return false;
+      const { index, siblingIds } = siblingOrder;
+      const direction = backwards ? -1 : 1;
+      const tree = focusedRow?.closest('[role="tree"]');
+      for (let offset = 1; offset < siblingIds.length; offset += 1) {
+        const nextIndex = index + direction * offset;
+        if (focusedRow && (nextIndex < 0 || nextIndex >= siblingIds.length)) {
+          return false;
+        }
+        const nextId =
+          siblingIds[(nextIndex + siblingIds.length) % siblingIds.length];
+        if (!nextId) continue;
+        const nextRow = tree?.querySelector<HTMLButtonElement>(
+          `[data-layer-row-button][data-layer-node-id="${CSS.escape(nextId)}"]:not(:disabled)`,
+        );
+        if (focusedRow && !nextRow?.getClientRects().length) continue;
+        const nextOwner = codeLayerOwnerByNodeIdRef.current.get(nextId);
+        if (!nextOwner || nextOwner.fileId !== owner.fileId) continue;
+        const selected = selectCodeLayerNodesForHotkey(
+          nextOwner.fileId,
+          [nextOwner.node],
+          collectCodeLayerAncestors(nextOwner.tree, nextId),
+        );
+        if (selected) nextRow?.focus({ preventScroll: true });
+        return selected;
+      }
+      return false;
     },
     [selectCodeLayerNodesForHotkey, selectedLayerIdsState],
   );

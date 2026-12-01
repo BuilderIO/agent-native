@@ -549,7 +549,7 @@ export const CommentComposer = forwardRef<
     Boolean(aiDraft);
 
   useImperativeHandle(forwardedRef, () => ({
-    focus: () => composerRef.current?.focus(),
+    focus: (options) => composerRef.current?.focus(options),
     insertText: (text) => composerRef.current?.insertText(text),
     insertTextAtCursor: (text) =>
       composerRef.current?.insertTextAtCursor?.(text),
@@ -559,8 +559,8 @@ export const CommentComposer = forwardRef<
     replaceReference: (refType, reference) =>
       composerRef.current?.replaceReference(refType, reference),
     getSelection: () => composerRef.current?.getSelection() ?? null,
-    setSelection: (start, end, direction) =>
-      composerRef.current?.setSelection(start, end, direction),
+    setSelection: (start, end, direction, options) =>
+      composerRef.current?.setSelection(start, end, direction, options),
     dismissPopover: () => composerRef.current?.dismissPopover() ?? false,
     submitWithText: (text) =>
       composerRef.current?.submitWithText(text) ?? Promise.resolve(false),
@@ -767,6 +767,7 @@ export const CommentComposer = forwardRef<
     composerRef.current?.setText(
       value,
       textReferences(value, mentionsRef.current, currentAiDraft),
+      { preventScroll: true },
     );
     if (currentAiDraft) {
       composerRef.current?.replaceReference(

@@ -1648,3 +1648,90 @@ describe("permanent delete", () => {
     );
   });
 });
+
+describe("wiki links", () => {
+  it("links to pages already in the space by title, imported file name or alias", async () => {
+    const first = await asOwner(() =>
+      importContent.run({
+        files: [
+          {
+            name: "Roadmap file.md",
+            text: "---\ntitle: The Roadmap\naliases: [Plan B]\n---\n\nThe plan.\n",
+          },
+        ],
+        parentId: PARENT_ID,
+        dryRun: false,
+      }),
+    );
+    const [roadmap] = first.pages;
+    assert(roadmap);
+    const roadmapId = roadmap.id;
+    assert(roadmapId);
+    expect(
+      (
+        await getDb()
+          .select({ name: schema.pageNames.name, kind: schema.pageNames.kind })
+          .from(schema.pageNames)
+          .where(eq(schema.pageNames.documentId, roadmapId))
+      ).sort((a, b) => a.name.localeCompare(b.name)),
+    ).toEqual([
+      { name: "Plan B", kind: "alias" },
+      { name: "Roadmap file", kind: "file" },
+    ]);
+    const inboxId = `${PARENT_ID}-inbox`;
+    await asOwner(() =>
+      createDocument.run({ id: inboxId, title: "Inbox", parentId: PARENT_ID }),
+    );
+
+    const today = [
+      "[[roadmap file]], [[plan b]] and [[The Roadmap#Goals]].",
+      "",
+      "Then [[Inbox]], and later [[Someday]].",
+    ].join("\n");
+    const preview = await asOwner(() =>
+      importContent.run({
+        files: [{ name: "Today.md", text: today }],
+        parentId: PARENT_ID,
+        dryRun: true,
+      }),
+    );
+    expect(preview.pages[0].notes).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          kind: "wiki-link-not-in-content",
+          count: 1,
+          samples: ["Someday"],
+        }),
+      ]),
+    );
+
+    const applied = await asOwner(() =>
+      importContent.run({
+        files: [{ name: "Today.md", text: today }],
+        parentId: PARENT_ID,
+        dryRun: false,
+      }),
+    );
+    const [appliedPage] = applied.pages;
+    assert(appliedPage);
+    const appliedId = appliedPage.id;
+    assert(appliedId);
+    const [page] = await getDb()
+      .select({ content: schema.documents.content })
+      .from(schema.documents)
+      .where(eq(schema.documents.id, appliedId));
+    expect(page.content).toContain(`[roadmap file](/page/${roadmapId})`);
+    expect(page.content).toContain(`[plan b](/page/${roadmapId})`);
+    expect(page.content).toContain(`(/page/${roadmapId}#Goals)`);
+    expect(page.content).toContain(`[Inbox](/page/${inboxId})`);
+    expect(page.content).toContain("[Someday](/wiki/Someday)");
+
+    await deleteDocumentRecursive(getDb(), roadmapId, OWNER);
+    expect(
+      await getDb()
+        .select()
+        .from(schema.pageNames)
+        .where(eq(schema.pageNames.documentId, roadmapId)),
+    ).toEqual([]);
+  });
+});

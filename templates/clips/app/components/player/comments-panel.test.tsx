@@ -24,6 +24,18 @@ import {
   useCommentAccessToken,
 } from "../../hooks/use-comment-access-refresh";
 import {
+  boxSendButton,
+  boxText,
+  type CommentBoxElement,
+  findCommentBox,
+  mentionInBox,
+  pressInBox,
+  replaceBoxText,
+  sendButton,
+  setBoxText,
+  typeInBox,
+} from "./comment-box-test-helpers";
+import {
   type Comment,
   commentIdsDeletedWith,
   CommentsPanel,
@@ -84,6 +96,10 @@ vi.mock("@agent-native/core/client/hooks", async (importOriginal) => {
   };
 });
 
+vi.mock("@agent-native/core/client/use-avatar", () => ({
+  useAvatarUrl: () => null,
+}));
+
 vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
   useFormatters: () => ({
@@ -120,13 +136,7 @@ const rootComment: Comment = {
   updatedAt: "2026-07-10T12:00:00.000Z",
 };
 
-let notifyResize: (() => void) | undefined;
-
 class MockResizeObserver implements ResizeObserver {
-  constructor(callback: ResizeObserverCallback) {
-    notifyResize = () => callback([], this as unknown as ResizeObserver);
-  }
-
   observe() {}
   unobserve() {}
   disconnect() {}
@@ -135,33 +145,11 @@ class MockResizeObserver implements ResizeObserver {
   }
 }
 
-function setTextareaValue(element: HTMLTextAreaElement, value: string) {
-  const valueSetter = Object.getOwnPropertyDescriptor(
-    HTMLTextAreaElement.prototype,
-    "value",
-  )?.set;
-  valueSetter?.call(element, value);
-  element.dispatchEvent(
-    new InputEvent("input", { bubbles: true, data: value }),
-  );
-}
-
-async function mentionMember(composer: HTMLTextAreaElement, text: string) {
-  const value = `${text} @`;
-  act(() => {
-    setTextareaValue(composer, value);
-    composer.setSelectionRange(value.length, value.length);
-    composer.dispatchEvent(
-      new KeyboardEvent("keyup", { bubbles: true, key: "@" }),
-    );
-  });
-  await act(async () => {
-    document.body
-      .querySelector<HTMLButtonElement>('button[role="option"]')
-      ?.click();
-    await Promise.resolve();
-  });
-  expect(composer.value).toBe(`${text} @Member `);
+// oracle-change: the textarea auto-resize to 40vh, its resize observer and its classes are gone; the kit comment box sizes itself
+async function mentionMember(composer: CommentBoxElement, text: string) {
+  replaceBoxText(composer, `${text} `);
+  await mentionInBox(composer, "", "Member");
+  expect(boxText(composer)).toBe(`${text} @Member`);
 }
 
 describe("comment timestamps", () => {
@@ -402,7 +390,6 @@ describe("CommentsPanel reply composer", () => {
     act(() => root.unmount());
     container.remove();
     vi.unstubAllGlobals();
-    notifyResize = undefined;
     actionMocks.mutationOptions.clear();
     vi.clearAllMocks();
   });
@@ -454,9 +441,8 @@ describe("CommentsPanel reply composer", () => {
       );
     setFullscreen(true);
     const bar = () => {
-      const composer = document.body.querySelector("textarea");
-      const send =
-        document.body.querySelector<HTMLButtonElement>("button[aria-label]");
+      const composer = findCommentBox("commentsPanel.composerPlaceholder");
+      const send = composer ? boxSendButton(composer) : null;
       if (!composer || !send) throw new Error("Expected the comment bar");
       return {
         composer,
@@ -464,7 +450,8 @@ describe("CommentsPanel reply composer", () => {
         alert: document.body.querySelector('[role="alert"]'),
       };
     };
-    const isOpen = () => document.body.querySelector("textarea") !== null;
+    const isOpen = () =>
+      findCommentBox("commentsPanel.composerPlaceholder") !== null;
     const close = (how: "Cancel" | "Escape") =>
       act(() => {
         if (how === "Escape") {
@@ -651,8 +638,7 @@ describe("CommentsPanel reply composer", () => {
         </QueryClientProvider>,
       ),
     );
-    const send =
-      container.querySelector<HTMLButtonElement>("button[aria-label]");
+    const send = sendButton("commentsPanel.commentAt 0:12", container);
     expect(send).not.toBeNull();
     await act(async () => {
       send?.click();
@@ -836,11 +822,9 @@ describe("CommentsPanel reply composer", () => {
         );
       });
       await act(async () => new Promise((resolve) => setTimeout(resolve, 0)));
-      const composer = container.querySelector<HTMLTextAreaElement>(
-        'textarea[placeholder="commentsPanel.leaveComment"]',
-      );
+      const composer = findCommentBox("commentsPanel.leaveComment", container);
       assert.isNotNull(composer);
-      act(() => setTextareaValue(composer, "Fake stale-proof comment"));
+      replaceBoxText(composer, "Fake stale-proof comment");
       await act(async () => {
         composer.dispatchEvent(
           new KeyboardEvent("keydown", {
@@ -905,13 +889,11 @@ describe("CommentsPanel reply composer", () => {
       };
     };
     const composer = () =>
-      container.querySelector<HTMLTextAreaElement>(
-        'textarea[placeholder="commentsPanel.leaveComment"]',
-      );
+      findCommentBox("commentsPanel.leaveComment", container);
     const submitComment = async (content: string) => {
       const field = composer();
       assert.isNotNull(field);
-      act(() => setTextareaValue(field, content));
+      replaceBoxText(field, content);
       await act(async () => {
         composer()?.dispatchEvent(
           new KeyboardEvent("keydown", {
@@ -955,11 +937,9 @@ describe("CommentsPanel reply composer", () => {
     });
 
     await chooseMenuItem("commentsPanel.editComment");
-    const editField = container.querySelector<HTMLTextAreaElement>(
-      'textarea[aria-label="commentsPanel.editComment"]',
-    );
+    const editField = findCommentBox("commentsPanel.editComment", container);
     assert.isNotNull(editField);
-    act(() => setTextareaValue(editField, "Fake fresh-proof edit"));
+    replaceBoxText(editField, "Fake fresh-proof edit");
     await act(async () => {
       Array.from(container.querySelectorAll("button"))
         .find((button) => button.textContent.trim() === "common.save")
@@ -1028,17 +1008,11 @@ describe("CommentsPanel reply composer", () => {
     });
     expect(shareFetch).toHaveBeenCalledTimes(2);
 
-    const composer = container.querySelector<HTMLTextAreaElement>(
-      'textarea[placeholder="commentsPanel.leaveComment"]',
-    );
+    const composer = findCommentBox("commentsPanel.leaveComment", container);
     assert.isNotNull(composer);
-    act(() => setTextareaValue(composer, "Fake comment during renewal"));
+    replaceBoxText(composer, "Fake comment during renewal");
     await act(async () => {
-      container
-        .querySelector<HTMLButtonElement>(
-          'button[aria-label="commentsPanel.commentButton"]',
-        )
-        ?.click();
+      sendButton("commentsPanel.commentButton", container)?.click();
     });
     expect(container.querySelectorAll("li")).toHaveLength(2);
     expect(fetch).not.toHaveBeenCalled();
@@ -1099,21 +1073,15 @@ describe("CommentsPanel reply composer", () => {
         kind === "reply"
           ? "commentsPanel.writeReply"
           : "commentsPanel.leaveComment";
-      const composer = () =>
-        container.querySelector<HTMLTextAreaElement>(
-          `textarea[placeholder="${label}"]`,
-        );
+      const composer = () => findCommentBox(label, container);
       const send = async () => {
         await act(async () => {
-          container
-            .querySelector<HTMLButtonElement>(
-              `button[aria-label="${
-                kind === "reply"
-                  ? "commentsPanel.writeReply"
-                  : "commentsPanel.commentButton"
-              }"]`,
-            )
-            ?.click();
+          sendButton(
+            kind === "reply"
+              ? "commentsPanel.reply"
+              : "commentsPanel.commentButton",
+            container,
+          )?.click();
         });
       };
       const field = composer();
@@ -1124,7 +1092,7 @@ describe("CommentsPanel reply composer", () => {
 
       await send();
       expect(container.querySelectorAll("li")).toHaveLength(2);
-      expect(composer()?.value ?? "").toBe("");
+      expect(boxText(composer())).toBe("");
       expect(shareFetch).toHaveBeenCalledTimes(2);
       await act(async () => {
         settleRenewal(false);
@@ -1132,7 +1100,7 @@ describe("CommentsPanel reply composer", () => {
       });
       expect(container.querySelectorAll("li")).toHaveLength(1);
       expect(fetch).not.toHaveBeenCalled();
-      expect(composer()?.value).toBe("Hi @Member ");
+      expect(boxText(composer())).toBe("Hi @Member");
       expect(container.querySelector('[role="alert"]')?.textContent).toBe(
         "notificationsRoute.sendFailed",
       );
@@ -1192,17 +1160,11 @@ describe("CommentsPanel reply composer", () => {
     );
     vi.stubGlobal("fetch", fetch);
     await renderProofShare(shareFetch, () => playheadMs);
-    const composer = container.querySelector<HTMLTextAreaElement>(
-      'textarea[placeholder="commentsPanel.leaveComment"]',
-    );
+    const composer = findCommentBox("commentsPanel.leaveComment", container);
     assert.isNotNull(composer);
     const send = () =>
       act(async () => {
-        container
-          .querySelector<HTMLButtonElement>(
-            'button[aria-label="commentsPanel.commentButton"]',
-          )
-          ?.click();
+        sendButton("commentsPanel.commentButton", container)?.click();
       });
     const settleRenewal = (renewed: boolean) =>
       act(async () => {
@@ -1223,11 +1185,11 @@ describe("CommentsPanel reply composer", () => {
     vi.setSystemTime(Date.now() + 300_000);
     await send();
     expect(commentCard("Hi @Member")).toBeDefined();
-    act(() => setTextareaValue(composer, "Fake newer draft"));
+    replaceBoxText(composer, "Fake newer draft");
     await settleRenewal(false);
 
     expect(fetch).not.toHaveBeenCalled();
-    expect(composer.value).toBe("Fake newer draft");
+    expect(boxText(composer)).toBe("Fake newer draft");
     expect(alerts()).toHaveLength(1);
     expect(
       commentCard("Hi @Member")?.querySelector('[role="alert"]')?.textContent,
@@ -1261,7 +1223,7 @@ describe("CommentsPanel reply composer", () => {
     expect(alerts()).toHaveLength(0);
     expect(container.querySelectorAll("li")).toHaveLength(3);
     expect(commentCard("Fake newer draft")).toBeDefined();
-    expect(composer.value).toBe("");
+    expect(boxText(composer)).toBe("");
   });
 
   it.each([
@@ -1287,18 +1249,12 @@ describe("CommentsPanel reply composer", () => {
       );
       vi.stubGlobal("fetch", fetch);
       await renderProofShare(shareFetch);
-      const composer = container.querySelector<HTMLTextAreaElement>(
-        'textarea[placeholder="commentsPanel.leaveComment"]',
-      );
+      const composer = findCommentBox("commentsPanel.leaveComment", container);
       assert.isNotNull(composer);
       const submit = async (content: string) => {
-        act(() => setTextareaValue(composer, content));
+        replaceBoxText(composer, content);
         await act(async () => {
-          container
-            .querySelector<HTMLButtonElement>(
-              'button[aria-label="commentsPanel.commentButton"]',
-            )
-            ?.click();
+          sendButton("commentsPanel.commentButton", container)?.click();
         });
       };
       const respond = (status: number) =>
@@ -1325,12 +1281,12 @@ describe("CommentsPanel reply composer", () => {
       await submit("Fake first comment");
       await submit("Fake second comment");
       if (newer === "typed") {
-        act(() => setTextareaValue(composer, "Fake newest draft"));
+        replaceBoxText(composer, "Fake newest draft");
       }
       expect(fetch).toHaveBeenCalledTimes(2);
       await respond(403);
 
-      expect(composer.value).toBe(draft);
+      expect(boxText(composer)).toBe(draft);
       expect(failedComments()).toEqual(failed);
       expect(container.querySelectorAll("li")).toHaveLength(1 + failed.length);
 
@@ -1355,7 +1311,7 @@ describe("CommentsPanel reply composer", () => {
         await pressCommentButton("Fake first comment", "commentsPanel.delete");
         expect(commentCard("Fake first comment")).toBeUndefined();
       }
-      expect(composer.value).toBe(draft);
+      expect(boxText(composer)).toBe(draft);
       expect(fetch).toHaveBeenCalledTimes(3);
     },
   );
@@ -1406,9 +1362,7 @@ describe("CommentsPanel reply composer", () => {
           await new Promise((resolve) => setTimeout(resolve, 0));
         });
       const replyComposer = () =>
-        container.querySelector<HTMLTextAreaElement>(
-          'textarea[placeholder="commentsPanel.writeReply"]',
-        );
+        findCommentBox("commentsPanel.writeReply", container);
       const replyingTo = () =>
         replyComposer()?.closest("li")?.firstElementChild?.textContent;
       const alerts = () => container.querySelectorAll('[role="alert"]');
@@ -1419,11 +1373,7 @@ describe("CommentsPanel reply composer", () => {
       await mentionMember(failedReply, "Fake failed reply");
       vi.setSystemTime(Date.now() + 300_000);
       await act(async () => {
-        container
-          .querySelector<HTMLButtonElement>(
-            'button[aria-label="commentsPanel.writeReply"]',
-          )
-          ?.click();
+        sendButton("commentsPanel.reply", container)?.click();
       });
       expect(container.textContent).toContain("Fake failed reply");
       expect(replyComposer()).toBeNull();
@@ -1444,8 +1394,8 @@ describe("CommentsPanel reply composer", () => {
       expect(replyingTo()).toContain(
         restored ? "Please take a look" : "Fake second thread",
       );
-      expect(replyComposer()?.value).toBe(
-        restored ? "Fake failed reply @Member " : "",
+      expect(boxText(replyComposer())).toBe(
+        restored ? "Fake failed reply @Member" : "",
       );
       expect(alerts()).toHaveLength(1);
       expect(alerts()[0]?.textContent).toBe("notificationsRoute.sendFailed");
@@ -1454,7 +1404,7 @@ describe("CommentsPanel reply composer", () => {
 
       const newerReply = replyComposer();
       assert.isNotNull(newerReply);
-      act(() => setTextareaValue(newerReply, "Fake newer reply"));
+      replaceBoxText(newerReply, "Fake newer reply");
       expect(
         commentCard("Fake failed reply")?.querySelector('[role="alert"]'),
       ).not.toBeNull();
@@ -1481,7 +1431,7 @@ describe("CommentsPanel reply composer", () => {
       expect(alerts()).toHaveLength(0);
       expect(commentCard("Fake failed reply")).toBeDefined();
       expect(replyingTo()).toContain("Fake second thread");
-      expect(replyComposer()?.value).toBe("Fake newer reply");
+      expect(boxText(replyComposer())).toBe("Fake newer reply");
     },
   );
 
@@ -1520,13 +1470,13 @@ describe("CommentsPanel reply composer", () => {
     expect(fetch).not.toHaveBeenCalled();
     expect(onAdded).not.toHaveBeenCalled();
     expect(onClose).not.toHaveBeenCalled();
-    expect(bar().composer.value).toBe("Fake fullscreen comment");
+    expect(boxText(bar().composer)).toBe("Fake fullscreen comment");
     expect(bar().send.disabled).toBe(false);
     close("Escape");
     expect(isOpen()).toBe(false);
     reopen();
     expect(bar().alert?.textContent).toBe("notificationsRoute.sendFailed");
-    expect(bar().composer.value).toBe("Fake fullscreen comment");
+    expect(boxText(bar().composer)).toBe("Fake fullscreen comment");
     expect(bar().send.disabled).toBe(false);
 
     await act(async () => {
@@ -1543,7 +1493,7 @@ describe("CommentsPanel reply composer", () => {
     expect(isOpen()).toBe(false);
     reopen();
     expect(bar().alert).toBeNull();
-    expect(bar().composer.value).toBe("");
+    expect(boxText(bar().composer)).toBe("");
   });
 
   it("sends a fullscreen comment once however often send repeats, the composer closes and reopens, or the player leaves fullscreen before it settles", async () => {
@@ -1583,7 +1533,7 @@ describe("CommentsPanel reply composer", () => {
           cancelable: true,
         }),
       );
-    act(() => setTextareaValue(bar().composer, "Fake fullscreen comment"));
+    replaceBoxText(bar().composer, "Fake fullscreen comment");
 
     // Same tick, before React Query publishes the pending state.
     await act(async () => {
@@ -1597,7 +1547,7 @@ describe("CommentsPanel reply composer", () => {
       pressSend("ctrlKey");
     });
     const resend = async () => {
-      expect(bar().composer.value).toBe("Fake fullscreen comment");
+      expect(boxText(bar().composer)).toBe("Fake fullscreen comment");
       expect(bar().send.disabled).toBe(true);
       await act(async () => {
         pressSend("ctrlKey");
@@ -1643,10 +1593,10 @@ describe("CommentsPanel reply composer", () => {
     expect(onAdded).toHaveBeenCalledTimes(1);
     expect(isOpen()).toBe(false);
     reopen();
-    expect(bar().composer.value).toBe("");
+    expect(boxText(bar().composer)).toBe("");
     expect(bar().alert).toBeNull();
 
-    act(() => setTextareaValue(bar().composer, "Fake follow-up comment"));
+    replaceBoxText(bar().composer, "Fake follow-up comment");
     await act(async () => {
       pressSend("ctrlKey");
     });
@@ -1703,7 +1653,7 @@ describe("CommentsPanel reply composer", () => {
       expect(isOpen()).toBe(false);
 
       reopen();
-      expect(bar().composer.value).toBe("");
+      expect(boxText(bar().composer)).toBe("");
       expect(bar().alert).toBeNull();
       await act(async () => {
         bar().send.click();
@@ -1748,7 +1698,7 @@ describe("CommentsPanel reply composer", () => {
       await act(async () => {
         bar().send.click();
       });
-      act(() => setTextareaValue(bar().composer, "Fake follow-up comment"));
+      replaceBoxText(bar().composer, "Fake follow-up comment");
       if (meanwhile === "leaves fullscreen") {
         setFullscreen(false);
         expect(player.contains(bar().composer)).toBe(false);
@@ -1773,7 +1723,7 @@ describe("CommentsPanel reply composer", () => {
         reopen();
       }
       expect(isOpen()).toBe(true);
-      expect(bar().composer.value).toBe("Fake follow-up comment");
+      expect(boxText(bar().composer)).toBe("Fake follow-up comment");
       expect(bar().alert).toBeNull();
       expect(bar().send.disabled).toBe(false);
 
@@ -1786,7 +1736,7 @@ describe("CommentsPanel reply composer", () => {
       expect(onAdded).toHaveBeenCalledTimes(2);
       expect(isOpen()).toBe(false);
       reopen();
-      expect(bar().composer.value).toBe("");
+      expect(boxText(bar().composer)).toBe("");
     },
   );
 
@@ -1811,7 +1761,7 @@ describe("CommentsPanel reply composer", () => {
       await act(async () => {
         bar().send.click();
       });
-      act(() => setTextareaValue(bar().composer, "Fake newer draft"));
+      replaceBoxText(bar().composer, "Fake newer draft");
       if (failing === "renewal") {
         await transport.renew(new Error("fake password changed"));
       } else {
@@ -1822,7 +1772,7 @@ describe("CommentsPanel reply composer", () => {
       const posts = failing === "renewal" ? 0 : 1;
       const expectBoth = (fullscreen: boolean) => {
         expect(player.contains(bar().composer)).toBe(fullscreen);
-        expect(bar().composer.value).toBe("Fake newer draft");
+        expect(boxText(bar().composer)).toBe("Fake newer draft");
         expect(bar().send.disabled).toBe(false);
         expectFailedBarComment("Fake first comment", "0:12");
         expect(pageAlerts()).toHaveLength(1);
@@ -1838,7 +1788,7 @@ describe("CommentsPanel reply composer", () => {
       expect(isOpen()).toBe(false);
       playheadMs = 50_000;
       reopen();
-      expect(bar().send.getAttribute("aria-label")).toBe(
+      expect(bar().send.textContent.trim()).toBe(
         "commentsPanel.commentAt 0:50",
       );
       expectBoth(false);
@@ -1881,7 +1831,7 @@ describe("CommentsPanel reply composer", () => {
       expect(onAdded).toHaveBeenCalledTimes(1);
       expect(onClose).toHaveBeenCalledTimes(2);
       expect(isOpen()).toBe(true);
-      expect(bar().composer.value).toBe("Fake newer draft");
+      expect(boxText(bar().composer)).toBe("Fake newer draft");
       expect(failedBarComment("Fake first comment")).toBeUndefined();
       expect(pageAlerts()).toHaveLength(0);
 
@@ -1901,7 +1851,7 @@ describe("CommentsPanel reply composer", () => {
       expect(onAdded).toHaveBeenCalledTimes(2);
       expect(isOpen()).toBe(false);
       reopen();
-      expect(bar().composer.value).toBe("");
+      expect(boxText(bar().composer)).toBe("");
     },
   );
 
@@ -1923,10 +1873,10 @@ describe("CommentsPanel reply composer", () => {
       await act(async () => {
         bar().send.click();
       });
-      act(() => setTextareaValue(bar().composer, draft));
+      replaceBoxText(bar().composer, draft);
       await transport.renew(new Error("fake password changed"));
 
-      expect(bar().composer.value).toBe(draft);
+      expect(boxText(bar().composer)).toBe(draft);
       expect(pageAlerts()).toHaveLength(1);
       expect(Boolean(failedBarComment("Fake first comment"))).toBe(row);
       expect(
@@ -1959,7 +1909,7 @@ describe("CommentsPanel reply composer", () => {
     await act(async () => {
       bar().send.click();
     });
-    act(() => setTextareaValue(bar().composer, "Fake newer draft"));
+    replaceBoxText(bar().composer, "Fake newer draft");
     await transport.renew(new Error("fake password changed"));
     expectFailedBarComment("Fake first comment", "0:12");
     const playbackComments = () =>
@@ -2000,7 +1950,7 @@ describe("CommentsPanel reply composer", () => {
       await act(async () => {
         bar().send.click();
       });
-      act(() => setTextareaValue(bar().composer, newer));
+      replaceBoxText(bar().composer, newer);
     };
     const rows = () => document.body.querySelectorAll("li");
 
@@ -2013,7 +1963,7 @@ describe("CommentsPanel reply composer", () => {
     await transport.renew("fake-fresh-proof");
     await transport.respond(403);
 
-    expect(bar().composer.value).toBe("Fake third draft");
+    expect(boxText(bar().composer)).toBe("Fake third draft");
     expect(rows()).toHaveLength(2);
     expectFailedBarComment("Fake first comment", "0:12");
     expectFailedBarComment("Fake second comment", "0:20");
@@ -2026,7 +1976,7 @@ describe("CommentsPanel reply composer", () => {
       )?.click();
     });
     await transport.renew(new Error("fake password changed again"));
-    expect(bar().composer.value).toBe("Fake third draft");
+    expect(boxText(bar().composer)).toBe("Fake third draft");
     expect(rows()).toHaveLength(2);
     expectFailedBarComment("Fake first comment", "0:12");
     expectFailedBarComment("Fake second comment", "0:20");
@@ -2061,7 +2011,7 @@ describe("CommentsPanel reply composer", () => {
     expect(onAdded).toHaveBeenCalledTimes(1);
     expect(rows()).toHaveLength(0);
     expect(pageAlerts()).toHaveLength(0);
-    expect(bar().composer.value).toBe("Fake third draft");
+    expect(boxText(bar().composer)).toBe("Fake third draft");
   });
 
   it.each(["active", "resumed"])(
@@ -2309,61 +2259,42 @@ describe("CommentsPanel reply composer", () => {
     });
   });
 
-  it("keeps the compact comment composer inside a quiet filled surface", () => {
-    const composer = container.querySelector<HTMLTextAreaElement>(
-      'textarea[placeholder="commentsPanel.leaveComment"]',
-    );
+  it("puts the conversation's comment box beside the viewer's avatar", () => {
+    const composer = findCommentBox("commentsPanel.leaveComment", container);
+    assert.isNotNull(composer);
+    const form = composer.closest("form");
+    assert.isNotNull(form);
 
-    expect(composer?.className).toContain("px-0 py-1");
-    const composerShell = composer?.closest(".rounded-xl");
-    expect(composerShell?.className).toContain("bg-muted/60");
-    expect(composerShell?.querySelectorAll("button")).toHaveLength(1);
+    expect(composer.closest("[data-review-composer-field]")).not.toBeNull();
+    expect(form.previousElementSibling?.textContent).toBe("V");
     expect(
-      composerShell?.querySelector('button[aria-label="commentsPanel.react"]'),
+      form.querySelector('button[aria-label="commentsPanel.react"]'),
     ).toBeNull();
     expect(
-      composerShell?.querySelector('button[aria-label="commentsPanel.reply"]'),
+      form.querySelector('button[aria-label="commentsPanel.reply"]'),
     ).toBeNull();
-    expect(
-      composerShell?.querySelector(
-        'button[aria-label="commentsPanel.commentButton"]',
-      ),
-    ).not.toBeNull();
+    expect(sendButton("commentsPanel.commentButton", form)).not.toBeNull();
   });
 
   it("docks the inline composer below the feed with a compact arrow action", () => {
     renderPanel("viewer@example.com", [rootComment], "inline");
 
-    const composer = container.querySelector<HTMLTextAreaElement>(
-      'textarea[placeholder="commentsPanel.leaveComment"]',
-    );
-    const composerShell = composer?.closest(".rounded-xl");
+    const composer = findCommentBox("commentsPanel.leaveComment", container);
+    assert.isNotNull(composer);
+    const field = composer.closest("[data-review-composer-field]");
     const comment = Array.from(container.querySelectorAll("p")).find(
       (element) => element.textContent?.includes("Please take a look"),
     );
 
-    expect(composerShell).not.toBeNull();
-    expect(composerShell?.className).toContain("rounded-xl");
-    expect(composerShell?.className).toContain(
-      "border-[hsl(var(--comment-input-border))]",
-    );
-    expect(composerShell?.className).toContain(
-      "shadow-[var(--comment-input-shadow)]",
-    );
-    expect(composerShell?.querySelectorAll("button")).toHaveLength(1);
+    expect(field).not.toBeNull();
     expect(
-      composerShell?.querySelector('button[aria-label="commentsPanel.react"]'),
+      field?.querySelector('button[aria-label="commentsPanel.react"]'),
     ).toBeNull();
     expect(
-      composerShell?.querySelector('button[aria-label="commentsPanel.reply"]'),
+      field?.querySelector('button[aria-label="commentsPanel.reply"]'),
     ).toBeNull();
-    expect(composerShell?.parentElement?.className).toContain(
-      "comment-widget-shadow",
-    );
-    expect(composerShell?.className).toContain("focus-within:border-ring");
-    expect(composer?.className).toContain("min-h-[54px]");
-    expect(composer?.className).toContain("max-h-[40vh]");
-    const composerDock = composerShell?.closest(".shrink-0");
+    expect(composer.closest(".comment-widget-shadow")).not.toBeNull();
+    const composerDock = composer.closest(".shrink-0");
     expect(composerDock?.className).toContain("relative");
     expect(composerDock?.className).toContain("z-10");
     expect(composerDock?.className).toContain("bg-transparent");
@@ -2386,22 +2317,17 @@ describe("CommentsPanel reply composer", () => {
       "bg-background",
     );
     expect(composerDock?.className).not.toContain("border-t");
-    const submit = container.querySelector<HTMLButtonElement>(
-      "button[data-comment-submit]",
-    );
+    const submit = sendButton("commentsPanel.commentButton", container);
     expect(submit?.className).toContain("size-[22px]");
     expect(submit?.querySelector(".tabler-icon-arrow-up")).not.toBeNull();
     expect(submit?.disabled).toBe(true);
     expect(comment).toBeDefined();
     expect(
-      (comment as Node).compareDocumentPosition(composer!) &
+      (comment as Node).compareDocumentPosition(composer) &
         Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
 
-    act(() => {
-      if (!composer) return;
-      setTextareaValue(composer, "A new comment");
-    });
+    replaceBoxText(composer, "A new comment");
 
     expect(submit?.disabled).toBe(false);
     expect(container.querySelector("kbd")).toBeNull();
@@ -2469,11 +2395,7 @@ describe("CommentsPanel reply composer", () => {
     expect(signInButton?.className).toContain("justify-start");
     expect(signInButton?.querySelector("span.rounded-xl")).toBeNull();
     expect(signInButton?.querySelector("svg")).toBeNull();
-    expect(
-      container.querySelector(
-        'textarea[placeholder="commentsPanel.leaveComment"]',
-      ),
-    ).toBeNull();
+    expect(findCommentBox("commentsPanel.leaveComment", container)).toBeNull();
     expect(container.textContent).not.toContain("commentsPanel.beFirst");
     act(() => signInButton?.click());
     expect(onUnauthenticated).toHaveBeenCalledWith("comment");
@@ -2513,120 +2435,6 @@ describe("CommentsPanel reply composer", () => {
     expect(onUnauthenticated).toHaveBeenCalledWith("comment");
   });
 
-  it("grows comment composers to 40vh and scrolls only past that limit", () => {
-    const composer = container.querySelector<HTMLTextAreaElement>(
-      'textarea[placeholder="commentsPanel.leaveComment"]',
-    );
-    expect(composer).not.toBeNull();
-    const maxHeight = Math.round(window.innerHeight * 0.4);
-    Object.defineProperty(composer, "scrollHeight", {
-      configurable: true,
-      value: maxHeight + 64,
-    });
-
-    act(() => {
-      if (!composer) return;
-      setTextareaValue(composer, "A comment long enough to wrap");
-    });
-
-    expect(composer?.style.height).toBe(`${maxHeight}px`);
-    expect(composer?.style.overflowY).toBe("auto");
-
-    Object.defineProperty(composer, "scrollHeight", {
-      configurable: true,
-      value: 72,
-    });
-    act(() => {
-      if (!composer) return;
-      setTextareaValue(composer, "Short comment");
-    });
-
-    expect(composer?.style.height).toBe("72px");
-    expect(composer?.style.overflowY).toBe("hidden");
-  });
-
-  it("recalculates the comment textarea cap after a viewport resize", () => {
-    const composer = container.querySelector<HTMLTextAreaElement>(
-      'textarea[placeholder="commentsPanel.leaveComment"]',
-    );
-    expect(composer).not.toBeNull();
-    const heightDescriptor = Object.getOwnPropertyDescriptor(
-      window,
-      "innerHeight",
-    );
-    const originalHeight = window.innerHeight;
-
-    try {
-      Object.defineProperty(composer, "scrollHeight", {
-        configurable: true,
-        value: Math.round(originalHeight * 0.4) + 64,
-      });
-      act(() => {
-        if (composer) setTextareaValue(composer, "A long comment");
-      });
-      expect(composer?.style.height).toBe(
-        `${Math.round(originalHeight * 0.4)}px`,
-      );
-
-      Object.defineProperty(window, "innerHeight", {
-        configurable: true,
-        value: 400,
-      });
-      act(() => window.dispatchEvent(new Event("resize")));
-      expect(composer?.style.height).toBe("160px");
-      expect(composer?.style.overflowY).toBe("auto");
-    } finally {
-      if (heightDescriptor) {
-        Object.defineProperty(window, "innerHeight", heightDescriptor);
-      } else {
-        Reflect.deleteProperty(window, "innerHeight");
-      }
-    }
-  });
-
-  it("regrows comment textareas when their width changes wrapping", () => {
-    const composer = container.querySelector<HTMLTextAreaElement>(
-      'textarea[placeholder="commentsPanel.leaveComment"]',
-    );
-    expect(composer).not.toBeNull();
-    const naturalHeight = Math.floor(window.innerHeight * 0.2);
-    Object.defineProperty(composer, "scrollHeight", {
-      configurable: true,
-      value: naturalHeight,
-    });
-
-    act(() => notifyResize?.());
-
-    expect(composer?.style.height).toBe(`${naturalHeight}px`);
-    expect(composer?.style.overflowY).toBe("hidden");
-  });
-
-  it("lets the comment feed widget expand with its composer", () => {
-    renderPanel("viewer@example.com", [rootComment], "inline");
-    const composer = container.querySelector<HTMLTextAreaElement>(
-      'textarea[placeholder="commentsPanel.leaveComment"]',
-    );
-    expect(composer).not.toBeNull();
-    const naturalHeight = Math.floor(window.innerHeight * 0.2);
-    Object.defineProperty(composer, "scrollHeight", {
-      configurable: true,
-      value: naturalHeight,
-    });
-
-    act(() => {
-      if (!composer) return;
-      setTextareaValue(composer, "A longer comment in the feed");
-    });
-
-    expect(composer?.style.height).toBe(`${naturalHeight}px`);
-    expect(composer?.closest(".comment-widget-shadow")?.className).toContain(
-      "min-h-[96px]",
-    );
-    expect(
-      composer?.closest(".comment-widget-shadow")?.className.split(" "),
-    ).not.toContain("h-[96px]");
-  });
-
   it("renders inline Markdown while flattening headings", () => {
     renderPanel("viewer@example.com", [
       {
@@ -2642,38 +2450,39 @@ describe("CommentsPanel reply composer", () => {
     expect(container.textContent).toContain("Not a heading");
   });
 
-  it("applies Markdown formatting shortcuts to selected text", () => {
-    const composer = container.querySelector<HTMLTextAreaElement>(
-      'textarea[placeholder="commentsPanel.leaveComment"]',
-    );
-    expect(composer).not.toBeNull();
+  it("formats typed Markdown in the new-comment box and sends it as Markdown", () => {
+    const composer = findCommentBox("commentsPanel.leaveComment", container);
+    assert.isNotNull(composer);
 
+    typeInBox(composer, "format this");
     act(() => {
-      if (!composer) return;
-      setTextareaValue(composer, "format this");
-      composer.setSelectionRange(0, 11);
-      composer.dispatchEvent(
-        new KeyboardEvent("keydown", {
-          bubbles: true,
-          cancelable: true,
-          key: "b",
-          metaKey: true,
-        }),
-      );
+      composer.editor.commands.selectAll();
     });
+    pressInBox(composer, "b", { ctrlKey: true });
+    act(() => {
+      composer.editor.commands.focus("end");
+    });
+    pressInBox(composer, "b", { ctrlKey: true });
+    typeInBox(composer, " and _this_");
 
-    expect(composer?.value).toBe("**format this**");
+    expect(composer.querySelector("strong")?.textContent).toBe("format this");
+    expect(composer.querySelector("em")?.textContent).toBe("this");
+    pressInBox(composer, "Enter");
+
+    expect(actionMocks.addComment).toHaveBeenCalledWith(
+      expect.objectContaining({
+        content: "**format this** and *this*",
+      }),
+    );
   });
 
   it("opens and focuses a reply field inline without replacing the new-comment draft", async () => {
-    const newComment = container.querySelector<HTMLTextAreaElement>(
-      'textarea[placeholder="commentsPanel.leaveComment"]',
-    );
+    const newComment = findCommentBox("commentsPanel.leaveComment", container);
     expect(newComment).not.toBeNull();
 
     act(() => {
       if (!newComment) return;
-      setTextareaValue(newComment, "Keep this draft");
+      setBoxText(newComment, "Keep this draft");
     });
 
     const replyButton = Array.from(container.querySelectorAll("button")).find(
@@ -2686,20 +2495,19 @@ describe("CommentsPanel reply composer", () => {
       await new Promise((resolve) => setTimeout(resolve, 0));
     });
 
-    const inlineReply = container.querySelector<HTMLTextAreaElement>(
-      'textarea[placeholder="commentsPanel.writeReply"]',
-    );
+    const inlineReply = findCommentBox("commentsPanel.writeReply", container);
     expect(inlineReply).not.toBeNull();
     expect(document.activeElement).toBe(inlineReply);
-    expect(newComment?.value).toBe("Keep this draft");
-    const inlineReplyShell = inlineReply?.parentElement?.parentElement;
-    expect(inlineReplyShell?.className).toContain("rounded-[16px]");
-    expect(inlineReplyShell?.className).toContain("border-transparent");
-    expect(inlineReplyShell?.className).toContain("focus-within:border-ring");
-    expect(inlineReplyShell?.className).not.toContain("focus-within:ring-ring");
-    expect(inlineReplyShell?.className).toContain("p-[3px]");
-    expect(inlineReply?.className).toContain("min-h-6");
-    const inlineReplySubmit = inlineReplyShell?.querySelector("button");
+    expect(boxText(newComment)).toBe("Keep this draft");
+    expect(
+      inlineReply
+        ?.closest("[data-review-composer-field]")
+        ?.hasAttribute("data-expanded"),
+    ).toBe(true);
+    const inlineReplySubmit = sendButton(
+      "commentsPanel.reply",
+      inlineReply?.closest("form") ?? container,
+    );
     expect(inlineReplySubmit?.className).toContain("size-[22px]");
     expect(
       inlineReply!.compareDocumentPosition(newComment as Node) &
@@ -2709,41 +2517,16 @@ describe("CommentsPanel reply composer", () => {
   });
 
   it("inserts organization member mentions from autocomplete", async () => {
-    const composer = container.querySelector<HTMLTextAreaElement>(
-      'textarea[placeholder="commentsPanel.leaveComment"]',
-    );
+    const composer = findCommentBox("commentsPanel.leaveComment", container);
     expect(composer).not.toBeNull();
 
-    act(() => {
-      if (!composer) return;
-      setTextareaValue(composer, "Hi @");
-      composer.setSelectionRange(4, 4);
-      composer.dispatchEvent(
-        new KeyboardEvent("keyup", { bubbles: true, key: "@" }),
-      );
-    });
+    assert.isNotNull(composer);
+    replaceBoxText(composer, "Hi ");
+    await mentionInBox(composer, "", "Member");
 
-    const option = document.body.querySelector<HTMLButtonElement>(
-      'button[role="option"]',
-    );
-    expect(option?.textContent).toContain("Member");
-
-    await act(async () => {
-      option?.click();
-      await Promise.resolve();
-    });
-
-    expect(composer?.value).toBe("Hi @Member ");
-    act(() =>
-      composer?.dispatchEvent(new MouseEvent("click", { bubbles: true })),
-    );
-    act(() =>
-      container
-        .querySelector<HTMLButtonElement>(
-          'button[aria-label="commentsPanel.commentButton"]',
-        )
-        ?.click(),
-    );
+    expect(boxText(composer)).toBe("Hi @Member");
+    expect(composer.querySelector("[data-review-mention-chip]")).not.toBeNull();
+    act(() => sendButton("commentsPanel.commentButton", container)?.click());
 
     expect(actionMocks.addComment).toHaveBeenCalledWith({
       recordingId: "recording-1",
@@ -2763,17 +2546,13 @@ describe("CommentsPanel reply composer", () => {
       await new Promise((resolve) => setTimeout(resolve, 0));
     });
 
-    const inlineReply = container.querySelector<HTMLTextAreaElement>(
-      'textarea[placeholder="commentsPanel.writeReply"]',
-    );
+    const inlineReply = findCommentBox("commentsPanel.writeReply", container);
     act(() => {
       if (!inlineReply) return;
-      setTextareaValue(inlineReply, "Inline response");
+      setBoxText(inlineReply, "Inline response");
     });
 
-    const sendReply = container.querySelector<HTMLButtonElement>(
-      'button[aria-label="commentsPanel.writeReply"]',
-    );
+    const sendReply = sendButton("commentsPanel.reply", container);
     expect(sendReply?.querySelector(".tabler-icon-arrow-up")).not.toBeNull();
     await act(async () => {
       sendReply?.click();
@@ -2839,20 +2618,18 @@ describe("CommentsPanel reply composer", () => {
       await new Promise((resolve) => setTimeout(resolve, 0));
     });
 
-    const nestedComposer = firstReplyItem?.querySelector<HTMLTextAreaElement>(
-      'textarea[placeholder="commentsPanel.writeReply"]',
-    );
+    const nestedComposer = firstReplyItem
+      ? findCommentBox("commentsPanel.writeReply", firstReplyItem)
+      : null;
     expect(nestedComposer).not.toBeNull();
     act(() => {
       if (!nestedComposer) return;
-      setTextareaValue(nestedComposer, "A nested response.");
+      setBoxText(nestedComposer, "A nested response.");
     });
     act(() =>
       firstReplyItem
-        ?.querySelector<HTMLButtonElement>(
-          'button[aria-label="commentsPanel.writeReply"]',
-        )
-        ?.click(),
+        ? sendButton("commentsPanel.reply", firstReplyItem)?.click()
+        : undefined,
     );
 
     expect(actionMocks.addComment).toHaveBeenCalledWith(
@@ -3033,7 +2810,7 @@ describe("CommentsPanel reply composer", () => {
   });
 
   it("only offers comment editing to the comment author", () => {
-    expect(container.querySelector('[aria-haspopup="menu"]')).toBeNull();
+    expect(container.querySelector('li [aria-haspopup="menu"]')).toBeNull();
 
     renderPanel("AUTHOR@example.com");
 
@@ -3049,11 +2826,6 @@ describe("CommentsPanel reply composer", () => {
   });
 
   it("prefills and saves an author's comment inline", async () => {
-    const setSelectionRange = vi.spyOn(
-      HTMLTextAreaElement.prototype,
-      "setSelectionRange",
-    );
-    onTestFinished(() => setSelectionRange.mockRestore());
     renderPanel("author@example.com");
 
     const menuTrigger = container.querySelector<HTMLButtonElement>(
@@ -3071,24 +2843,20 @@ describe("CommentsPanel reply composer", () => {
       await Promise.resolve();
     });
 
-    const editor = container.querySelector<HTMLTextAreaElement>(
-      'textarea[aria-label="commentsPanel.editComment"]',
-    );
-    expect(editor?.value).toBe(rootComment.content);
+    const editor = findCommentBox("commentsPanel.editComment", container);
+    expect(boxText(editor)).toBe(rootComment.content);
     // The closing menu hands focus back to its button a tick later; Edit
     // swaps that button out, so focus stays in the edit box.
     await act(async () => new Promise((resolve) => setTimeout(resolve, 50)));
     expect(document.activeElement).toBe(editor);
-    // happy-dom moves the caret to the end whenever the value is set, so check
-    // the call a browser needs.
-    expect(setSelectionRange).toHaveBeenCalledWith(
-      rootComment.content.length,
-      rootComment.content.length,
-    );
+    assert.isNotNull(editor);
+    const { selection, doc } = editor.editor.state;
+    expect(selection.empty).toBe(true);
+    expect(selection.from).toBe(doc.content.size - 1);
 
     act(() => {
       if (!editor) return;
-      setTextareaValue(editor, "Updated comment");
+      setBoxText(editor, "Updated comment");
     });
 
     const save = Array.from(container.querySelectorAll("button")).find(
@@ -3099,6 +2867,49 @@ describe("CommentsPanel reply composer", () => {
     expect(actionMocks.updateComment).toHaveBeenCalledWith({
       id: "comment-1",
       content: "Updated comment",
+    });
+  });
+
+  it("opens an edit formatted, and saves a mention picked while editing", async () => {
+    renderPanel("author@example.com", [
+      {
+        ...rootComment,
+        content: "**Bold** note for @Member",
+        mentions: [{ name: "Member" }],
+      },
+    ]);
+    await openMenu(
+      container.querySelector<HTMLButtonElement>('li [aria-haspopup="menu"]'),
+    );
+    const editItem = Array.from(
+      document.body.querySelectorAll<HTMLElement>('[role="menuitem"]'),
+    ).find((item) => item.textContent.trim() === "commentsPanel.editComment");
+    await act(async () => {
+      editItem?.click();
+      await Promise.resolve();
+    });
+
+    const editor = findCommentBox("commentsPanel.editComment", container);
+    assert.isNotNull(editor);
+    expect(editor.querySelector("strong")?.textContent).toBe("Bold");
+    expect(
+      editor.querySelector("[data-review-mention-chip]")?.textContent,
+    ).toBe("@Member");
+    const save = sendButton("common.save", container);
+    expect(save?.disabled).toBe(true);
+
+    act(() => {
+      editor.editor.commands.focus("end");
+    });
+    typeInBox(editor, " and ");
+    await mentionInBox(editor, "", "Member");
+    expect(save?.disabled).toBe(false);
+    act(() => save?.click());
+
+    expect(actionMocks.updateComment).toHaveBeenCalledWith({
+      id: "comment-1",
+      content: "**Bold** note for @Member and @Member",
+      mentions: [{ email: "member@example.com", name: "Member" }],
     });
   });
 
@@ -3122,23 +2933,17 @@ describe("CommentsPanel reply composer", () => {
     );
     act(() => cancel?.click());
 
-    expect(
-      container.querySelector(
-        'textarea[aria-label="commentsPanel.editComment"]',
-      ),
-    ).toBeNull();
+    expect(findCommentBox("commentsPanel.editComment", container)).toBeNull();
     expect(actionMocks.updateComment).not.toHaveBeenCalled();
   });
 
   it("submits a new comment for a signed-in viewer", () => {
-    const newComment = container.querySelector<HTMLTextAreaElement>(
-      'textarea[placeholder="commentsPanel.leaveComment"]',
-    );
+    const newComment = findCommentBox("commentsPanel.leaveComment", container);
     expect(newComment).not.toBeNull();
 
     act(() => {
       if (!newComment) return;
-      setTextareaValue(newComment, "Viewer note");
+      setBoxText(newComment, "Viewer note");
     });
 
     act(() => {
@@ -3180,14 +2985,16 @@ describe("CommentsPanel reply composer", () => {
       );
     });
 
-    const newComment = container.querySelector<HTMLTextAreaElement>(
-      'textarea[placeholder="commentsPanel.leaveComment"]',
-    );
+    const newComment = findCommentBox("commentsPanel.leaveComment", container);
     expect(newComment).not.toBeNull();
 
     act(() => {
       if (!newComment) return;
-      setTextareaValue(newComment, "Live timestamp note");
+      setBoxText(newComment, "Live timestamp note");
+    });
+
+    act(() => {
+      if (!newComment) return;
       newComment.dispatchEvent(
         new KeyboardEvent("keydown", {
           bubbles: true,
@@ -3206,14 +3013,16 @@ describe("CommentsPanel reply composer", () => {
   });
 
   it("submits a new comment with Enter while keeping Shift+Enter for newlines", () => {
-    const newComment = container.querySelector<HTMLTextAreaElement>(
-      'textarea[placeholder="commentsPanel.leaveComment"]',
-    );
+    const newComment = findCommentBox("commentsPanel.leaveComment", container);
     expect(newComment).not.toBeNull();
 
     act(() => {
       if (!newComment) return;
-      setTextareaValue(newComment, "Viewer note");
+      setBoxText(newComment, "Viewer note");
+    });
+
+    act(() => {
+      if (!newComment) return;
       newComment.dispatchEvent(
         new KeyboardEvent("keydown", {
           bubbles: true,
@@ -3231,14 +3040,19 @@ describe("CommentsPanel reply composer", () => {
 
     actionMocks.addComment.mockClear();
     renderPanel();
-    const multilineComment = container.querySelector<HTMLTextAreaElement>(
-      'textarea[placeholder="commentsPanel.leaveComment"]',
+    const multilineComment = findCommentBox(
+      "commentsPanel.leaveComment",
+      container,
     );
     expect(multilineComment).not.toBeNull();
 
     act(() => {
       if (!multilineComment) return;
-      setTextareaValue(multilineComment, "Viewer note");
+      setBoxText(multilineComment, "Viewer note");
+    });
+
+    act(() => {
+      if (!multilineComment) return;
       multilineComment.dispatchEvent(
         new KeyboardEvent("keydown", {
           bubbles: true,
@@ -3252,7 +3066,7 @@ describe("CommentsPanel reply composer", () => {
     expect(actionMocks.addComment).not.toHaveBeenCalled();
   });
 
-  it("grows the timestamped composer to 40vh with a compact send action", () => {
+  it("gives the timestamped bar the comment box, with its time beside the send action", () => {
     act(() => {
       root.render(
         <TimestampedCommentBar
@@ -3263,33 +3077,27 @@ describe("CommentsPanel reply composer", () => {
       );
     });
 
-    const composer = container.querySelector<HTMLTextAreaElement>(
-      'textarea[placeholder="commentsPanel.composerPlaceholder"]',
+    const composer = findCommentBox(
+      "commentsPanel.composerPlaceholder",
+      container,
     );
-    const send = container.querySelector<HTMLButtonElement>(
-      'button[aria-label="commentsPanel.commentAt 0:34"]',
-    );
-    const maxHeight = Math.round(window.innerHeight * 0.4);
-    Object.defineProperty(composer, "scrollHeight", {
-      configurable: true,
-      value: maxHeight + 64,
-    });
+    assert.isNotNull(composer);
+    const form = composer.closest("form");
+    const send = sendButton("commentsPanel.commentAt 0:34", container);
 
-    act(() => {
-      if (!composer) return;
-      setTextareaValue(
-        composer,
-        "A timestamped comment that spans several lines",
-      );
-    });
-
-    expect(composer?.getAttribute("rows")).toBe("1");
-    expect(composer?.className).toContain("max-h-[40vh]");
-    expect(composer?.style.height).toBe(`${maxHeight}px`);
-    expect(composer?.style.overflowY).toBe("auto");
-    expect(composer?.closest(".max-w-lg")).not.toBeNull();
-    expect(send?.className).toContain("size-7");
+    expect(composer.closest(".max-w-lg")).not.toBeNull();
+    expect(
+      form?.querySelector("[data-review-comment-tools-end]")?.textContent,
+    ).toBe("commentsPanel.commentAt 0:34");
+    expect(
+      form?.querySelector('button[aria-label="commentsPanel.addEmoji"]'),
+    ).toBeNull();
     expect(send?.querySelector(".tabler-icon-arrow-up")).not.toBeNull();
+    expect(send?.disabled).toBe(true);
+
+    replaceBoxText(composer, "A timestamped comment");
+
+    expect(send?.disabled).toBe(false);
   });
 
   it("renders a shadcn empty state with an icon when there are no comments", () => {
@@ -3330,9 +3138,9 @@ describe("CommentsPanel reply composer", () => {
           await Promise.resolve();
         });
       }
-      expect(container.querySelector("textarea")).not.toBeNull();
+      expect(container.querySelector('[role="textbox"]')).not.toBeNull();
       renderPanel("author@example.com", [rootComment], "share", false);
-      expect(container.querySelector("textarea")).toBeNull();
+      expect(container.querySelector('[role="textbox"]')).toBeNull();
       expect(container.textContent).toContain(
         rootComment.content.split(" https:")[0],
       );
@@ -3439,7 +3247,7 @@ describe("CommentsPanel reply composer", () => {
     expect(buttons()).not.toContain("👍 1");
     expect(container.textContent).toContain("👍 1");
     expect(container.textContent).not.toContain("commentsPanel.resolve");
-    expect(container.querySelector("textarea")).toBeNull();
+    expect(container.querySelector('[role="textbox"]')).toBeNull();
 
     await openMenu(
       container.querySelector<HTMLButtonElement>('[aria-haspopup="menu"]'),

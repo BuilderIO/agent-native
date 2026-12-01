@@ -409,6 +409,8 @@ const database = {
   checksOnly: "검사만",
   pushed: "푸시됨",
   ready: "준비됨",
+  openFullScreen: "전체 화면으로 열기",
+  closeFullScreen: "전체 화면 닫기",
   openAsFullPage: "전체 페이지로 열기",
   pick: "및 선택",
   addAStatusSelectMultiSelectOrCheckboxPropertyToGroup:
@@ -792,6 +794,8 @@ const editor = {
     "이 페이지의 일부 세부 정보는 Notion의 {{name}} 데이터베이스에서 가져오며 여기서는 보기 전용입니다.",
   syncedPageSourceUnreadable: "이 페이지의 출처를 확인하지 못했습니다.",
   syncedPageCheckAgain: "다시 시도",
+  localFileMissing:
+    "파일을 더 이상 사용할 수 없습니다. 디스크에서 이동되거나 삭제되어 이 페이지를 편집할 수 없습니다.",
   textColor: "텍스트 색상",
   resizeColumns: "열 너비 조절",
   backgroundColor: "배경색",
@@ -1138,6 +1142,8 @@ const editor = {
     noMatchingPropertyTypes: "일치하는 속성 유형이 없습니다.",
     typeChangeUnavailable:
       "기존 값을 보호하기 위해 속성 유형을 변경할 수 없습니다.",
+    propertyChangedElsewhere:
+      "이 속성이 다른 곳에서 변경되어 변경 내용이 저장되지 않았습니다. 지금은 최신 설정이 표시됩니다.",
     notMappedToBuilder: "빌더에 매핑되지 않았습니다.",
     onlyBlocksPropertyWarning:
       "이는 이 객체 유형에 존재하는 유일한 블록 특성입니다. 이 유형의 모든 개체에 대한 기본 콘텐츠(본문)가 삭제됩니다.",
@@ -1244,6 +1250,12 @@ const editor = {
     collapsibleBlockDescription: "접이식 블록",
     database: "컬렉션",
     databaseDescription: "이 페이지 안의 인라인 컬렉션",
+    linkedView: "컬렉션의 연결된 보기",
+    linkedViewDescription: "기존 컬렉션을 자체 탭과 함께 여기에 표시",
+    linkedViewSearch: "컬렉션 검색…",
+    linkedViewLoading: "컬렉션 불러오는 중…",
+    linkedViewLoadFailed: "컬렉션을 불러올 수 없습니다",
+    linkedViewEmpty: "컬렉션을 찾을 수 없습니다",
     collectionInline: "컬렉션 — 인라인",
     collectionInlineDescription: "이 페이지 안에 컬렉션 추가",
     collectionFullPage: "컬렉션 — 전체 페이지",
@@ -2030,6 +2042,9 @@ const overrides = {
     pageMissing: "이 페이지는 존재하지 않습니다",
     pageInTrash: "이 페이지는 휴지통에 있습니다",
     pageInTrashAskOwner: "소유자에게 복원을 요청하세요.",
+    pageInTrashFileDeleted:
+      "파일이 삭제되었거나 폴더 밖으로 이동되어 이 페이지가 휴지통으로 이동했습니다. 복원해도 파일은 다시 만들어지지 않습니다.",
+    localFileGone: "파일을 더 이상 사용할 수 없습니다",
     openTrash: "휴지통 열기",
     goToMyPages: "내 페이지로 이동",
     noPageDescription: "사이드바에서 페이지를 선택하거나 새로 만드세요.",
