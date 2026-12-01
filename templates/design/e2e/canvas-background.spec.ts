@@ -222,3 +222,77 @@ for (const { theme, canvasHex, expectedCanvasRgb, boardTextColor } of [
     ).toEqual([rectId]);
   });
 }
+
+test("undo and redo each distinct Canvas color while retaining earlier board history", async ({
+  app,
+  page,
+}) => {
+  const designId = await createEmptyDesign(app);
+  await page.goto(appPath(`/design/${designId}`));
+  await expect(page.locator("[data-design-bottom-toolbar]")).toBeVisible();
+
+  const { x, y } = await sampleXY(page);
+  await selectTool(page, "Rectangle");
+  await page.mouse.move(x - 100, y - 240);
+  await page.mouse.down();
+  await page.mouse.move(x + 100, y - 100, { steps: 12 });
+  await page.mouse.up();
+
+  await expect(page.locator("[data-board-surface-layer]")).toBeVisible();
+  const rectangleIds = async () =>
+    byPrimitive(
+      await app.savedNodes(designId, "__board__.html"),
+      "rectangle",
+    ).map((node) => node.id);
+  await expect.poll(rectangleIds).toHaveLength(1);
+  const originalRectangles = await rectangleIds();
+  await app.settled();
+  await selectTool(page, "Move");
+  await page.mouse.click(x, y);
+
+  const canvasSection = page.locator("section.design-sidebar-section").filter({
+    has: page.getByRole("heading", { name: "Canvas", exact: true }),
+  });
+  const color = canvasSection.getByRole("textbox", {
+    name: "Color",
+    exact: true,
+  });
+  const savedBackground = async () =>
+    (await app.savedRecord(designId)).data?.canvasBackground;
+  expect(await savedBackground()).toBeUndefined();
+
+  await color.fill("284F72");
+  await color.press("Enter");
+  await expect.poll(savedBackground).toBe("#284f72");
+  await color.fill("4F2872");
+  await color.press("Enter");
+  await expect.poll(savedBackground).toBe("#4f2872");
+  await color.fill("4F2872");
+  await color.press("Enter");
+  await color.blur();
+
+  await page.keyboard.press("ControlOrMeta+z");
+  await expect.poll(savedBackground).toBe("#284f72");
+  await page.keyboard.press("ControlOrMeta+z");
+  await expect.poll(savedBackground).toBeUndefined();
+  expect(await rectangleIds()).toEqual(originalRectangles);
+  await page.keyboard.press("ControlOrMeta+z");
+  await expect.poll(rectangleIds).toEqual([]);
+
+  await page.keyboard.press("ControlOrMeta+Shift+z");
+  await expect.poll(rectangleIds).toEqual(originalRectangles);
+  await page.keyboard.press("ControlOrMeta+Shift+z");
+  await expect.poll(savedBackground).toBe("#284f72");
+  await page.keyboard.press("ControlOrMeta+Shift+z");
+  await expect.poll(savedBackground).toBe("#4f2872");
+
+  await app.settled();
+  await page.reload();
+  await expect(page.locator("[data-design-canvas-container]")).toHaveCSS(
+    "background-color",
+    "rgb(79, 40, 114)",
+  );
+  expect(await savedBackground()).toBe("#4f2872");
+  expect(await rectangleIds()).toEqual(originalRectangles);
+  await app.settled();
+});

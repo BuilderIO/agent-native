@@ -92,7 +92,12 @@ describe("the frame reports whether handed-over text landed", () => {
       await mountTextNode(page, "text-blur");
       await page.evaluate(() =>
         window.postMessage(
-          { type: "begin-text-edit", nodeId: "text-blur", force: true },
+          {
+            type: "begin-text-edit",
+            nodeId: "text-blur",
+            force: true,
+            isTextCreation: true,
+          },
           "*",
         ),
       );

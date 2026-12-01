@@ -4,6 +4,7 @@ import {
 } from "@shared/canvas-math";
 import {
   buildCodeLayerProjection,
+  type CodeLayerProjection,
   type CodeLayerSource,
 } from "@shared/code-layer";
 
@@ -335,13 +336,7 @@ export function reorderAnchorFor(intent: {
 }
 
 export type ElementNudgeIntent =
-  | {
-      kind: "translate";
-      dx: number;
-      dy: number;
-      /** The layer's inline px left/top in the source, when it has both. */
-      sourcePosition?: { left: number; top: number };
-    }
+  | { kind: "translate"; dx: number; dy: number }
   | {
       kind: "reorder";
       content: string;
@@ -377,21 +372,10 @@ function hasRenderedGridPlacement(
   });
 }
 
-const PX_VALUE = /^(-?(?:\d+\.?\d*|\.\d+))px$/;
-
-function inlinePxPosition(
-  style: Partial<Record<string, string>>,
-): { left: number; top: number } | undefined {
-  const left = PX_VALUE.exec(style.left?.trim() ?? "")?.[1];
-  const top = PX_VALUE.exec(style.top?.trim() ?? "")?.[1];
-  return left !== undefined && top !== undefined
-    ? { left: Number(left), top: Number(top) }
-    : undefined;
-}
-
 export interface ResolveElementNudgeIntentArgs {
   content: string;
   source?: CodeLayerSource;
+  projection?: CodeLayerProjection;
   selectedElement: ElementInfo;
   direction: NudgeDirection;
   largeStep: boolean;
@@ -408,9 +392,12 @@ export function resolveElementNudgeIntent(
   }) as { kind: "translate"; dx: number; dy: number };
 
   if (!args.content) return translate;
-  const projection = buildCodeLayerProjection(args.content, {
-    ...(args.source ? { source: args.source } : {}),
-  });
+  const projection =
+    args.projection ??
+    buildCodeLayerProjection(
+      args.content,
+      args.source ? { source: args.source } : {},
+    );
   const node = resolveCodeLayerNodeFromElementInfo(
     projection,
     args.selectedElement,
@@ -430,10 +417,21 @@ export function resolveElementNudgeIntent(
     (escapesFlow(undefined, node.classes) ? "absolute" : undefined) ??
     args.selectedElement.computedStyles?.position;
 
-  const parsedContainer = describeFlowContainer(parent);
   const rendered =
     args.selectedElement.parentDisplay ??
     args.selectedElement.parentLayout?.display;
+  const renderedFlexDirection =
+    args.selectedElement.parentLayout?.flexDirection;
+  const parsedContainer = describeFlowContainer(
+    parent &&
+      (rendered === "flex" || rendered === "inline-flex") &&
+      renderedFlexDirection
+      ? {
+          classes: parent.classes,
+          style: { ...parent.style, "flex-direction": renderedFlexDirection },
+        }
+      : parent,
+  );
   const renderedGrid =
     parsedContainer.kind === "none" &&
     !escapesFlow(position) &&
@@ -470,8 +468,6 @@ export function resolveElementNudgeIntent(
   ) {
     return { kind: "none" };
   }
-  const renderedFlexDirection =
-    args.selectedElement.parentLayout?.flexDirection;
   if (
     parsedContainer.kind === "none" &&
     !escapesFlow(position) &&
@@ -537,10 +533,6 @@ export function resolveElementNudgeIntent(
     siblingCount: siblingIds.length,
   });
 
-  if (intent.kind === "translate") {
-    const sourcePosition = inlinePxPosition(node.style);
-    return sourcePosition ? { ...intent, sourcePosition } : intent;
-  }
   if (intent.kind !== "reorder") return intent;
   const anchor = reorderAnchorFor(intent);
   const anchorNodeId = siblingIds[anchor.anchorIndex];

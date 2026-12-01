@@ -1,5 +1,9 @@
 import { useActionMutation } from "@agent-native/core/client/hooks";
 import {
+  SAVE_ACTOR_CHANGED_ERROR_CODE,
+  saveErrorCode,
+} from "@shared/save-conflict";
+import {
   sourceContentHash,
   sourceContentPatch,
 } from "@shared/source-workspace";
@@ -103,8 +107,9 @@ export interface SaveFileContentArgs {
   queryClient: QueryClient;
   setPatchProof: Dispatch<SetStateAction<PatchProofState | null>>;
   t: (key: string, options?: Record<string, unknown>) => string;
-  updateFileMutation: ReturnType<
-    typeof useActionMutation<undefined, undefined, "update-file">
+  updateFileMutation: Pick<
+    ReturnType<typeof useActionMutation<undefined, undefined, "update-file">>,
+    "mutateAsync"
   >;
   warnChangesWillRetry: () => void;
 }
@@ -129,6 +134,7 @@ export interface QueueFileContentSaveArgs {
     deferCollabReconcile?: boolean,
   ) => void;
   operationSource: string;
+  saveScope?: FileContentSaveRequest["saveScope"];
   pendingFileSavesRef: RefObject<Record<string, FileContentSaveRequest>>;
   saveFileContent: (
     pending: FileContentSaveRequest,
@@ -174,6 +180,7 @@ export function runQueueFileContentSave(
     latestFileSaveForUnloadRef,
     markPendingLocalFileContent,
     operationSource,
+    saveScope,
     pendingFileSavesRef,
     saveFileContent,
     setTimer,
@@ -201,6 +208,7 @@ export function runQueueFileContentSave(
       operationSource,
       operationRevision,
       expectedVersionHash,
+      saveScope,
       identityMigrationSourceContent: options.identityMigrationSourceContent,
       deferCollabReconcile: options.deferCollabReconcile,
     },
@@ -480,6 +488,7 @@ export function runSaveFileContent(
       rememberSaveContent(pending.id, pending.content);
       const request = {
         id: pending.id,
+        expectedActorEmail: pending.saveScope?.actorEmail,
         syncCollab: pending.syncCollab,
         operationSource: pending.operationSource,
         operationRevision: pending.operationRevision,
@@ -681,6 +690,10 @@ export function runSaveFileContent(
       else op.fail("stale_mirror");
       return persistedContentMatches ? "persisted" : "conflict";
     } catch (error) {
+      if (saveErrorCode(error) === SAVE_ACTOR_CHANGED_ERROR_CODE) {
+        op.skip("aborted");
+        return outboxEntryJournaled ? "retryable" : "failed";
+      }
       if (
         pending.identityMigrationSourceContent !== undefined &&
         latestFileSaveForUnloadRef.current[pending.id] !== pending

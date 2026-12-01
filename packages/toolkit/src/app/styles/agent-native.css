@@ -1413,6 +1413,13 @@
   background: var(--agent-kit-raised-surface);
 }
 
+/* Notices render above the composer box, where the setup card's tucked lower
+   edge would otherwise cover them. */
+.agent-composer-area--attached-above .agent-composer-notices {
+  position: relative;
+  z-index: 3;
+}
+
 /* A host may offset the stack with `translate`, which creates a stacking
    context and traps the composer root's z-index behind the setup card. Raise
    the stack itself so the box's top edge still hides the card's tucked lower

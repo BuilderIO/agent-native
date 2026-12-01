@@ -103,6 +103,45 @@ describe("runTextContentChange default text-layer naming", () => {
   });
 });
 
+it.each(["td", "th"])(
+  "clears a %s's text without shifting the other cells in its row",
+  (tag) => {
+    const content = `<body><table><tbody><tr><${tag} data-agent-native-node-id="t1">One</${tag}><${tag} data-agent-native-node-id="t2">Two</${tag}></tr></tbody></table></body>`;
+    const { args, getContent } = buildArgs(content, false);
+
+    expect(
+      runTextContentChange(
+        args,
+        '[data-agent-native-node-id="t1"]',
+        "",
+        undefined,
+        { html: "<br>" },
+      ),
+    ).toBe("accepted");
+
+    const doc = new DOMParser().parseFromString(getContent(), "text/html");
+    expect(
+      Array.from(doc.querySelectorAll("tr > *"), (cell) => cell.textContent),
+    ).toEqual(["", "Two"]);
+  },
+);
+
+it("clears a button's text without removing its control or accessible name", () => {
+  const content = `<body><button data-agent-native-node-id="t1" type="submit" aria-label="Save settings">Save label</button></body>`;
+  const { args, getContent } = buildArgs(content, false);
+  const selector = '[data-agent-native-node-id="t1"]';
+
+  expect(
+    runTextContentChange(args, selector, "", undefined, { html: "" }),
+  ).toBe("accepted");
+
+  const doc = new DOMParser().parseFromString(getContent(), "text/html");
+  const button = doc.querySelector(selector);
+  expect(button).toMatchObject({ tagName: "BUTTON", textContent: "" });
+  expect(button?.getAttribute("type")).toBe("submit");
+  expect(button?.getAttribute("aria-label")).toBe("Save settings");
+});
+
 describe("runTextContentChange selected live element", () => {
   it("uses the source-layer identity when the bridge selector no longer resolves", () => {
     const content = `<body><div data-agent-native-node-id="t1">Before</div><div data-agent-native-node-id="t2">Other</div></body>`;
