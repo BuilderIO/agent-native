@@ -57,7 +57,10 @@ import {
   type OpenEditorTitleFlush,
 } from "./_document-flush.js";
 import { lockDocumentForSave } from "./_document-save-locks.js";
-import { assertSourceAllowsPageEdit } from "./_document-source.js";
+import {
+  assertLocalFolderAllowsPageEdit,
+  assertSourceAllowsPageEdit,
+} from "./_document-source.js";
 
 type ContentDb = ReturnType<typeof getDb>;
 type DocumentRow = typeof schema.documents.$inferSelect;
@@ -378,6 +381,7 @@ export async function restoreDocumentState(args: {
     sourceKind?: string | null;
     sourcePath?: string | null;
   };
+  await assertLocalFolderAllowsPageEdit(access.resource);
   if (isLinkedLocalSource(documentId, source)) linkedLocalRestoreUnsupported();
   assertSourceAllowsPageEdit(access.resource);
   assertAgentsMayEditPageText(access.resource, ctx);
