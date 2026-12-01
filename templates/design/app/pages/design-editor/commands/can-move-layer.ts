@@ -37,6 +37,7 @@ export function runCanMoveLayer(
   const targetFile = !targetOwner
     ? files.find((file) => file.id === intent.targetId)
     : undefined;
+  if (intent.duplicate && targetFile) return false;
   const draggedScreenIds = intent.draggedIds.filter((draggedId) =>
     visualScreenFileIds.has(draggedId),
   );

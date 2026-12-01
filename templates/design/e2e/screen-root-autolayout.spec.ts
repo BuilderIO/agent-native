@@ -191,7 +191,7 @@ test("a drawn Screen keeps W/H geometry and exposes its auto-layout controls", a
   await expect(height).toHaveValue("315");
   await expect(layoutHeading).toBeVisible();
   await expect(designFrameForScreen(page, screenId).locator("body")).toHaveCSS(
-    "gap",
+    "row-gap",
     "24px",
   );
   const final = await readDesign(page, designId);

@@ -430,9 +430,13 @@ export function gridChangePatch(
   return {
     ...(isGrid ? {} : { display: "grid" }),
     ...gridTemplatePatchForChange(previous, next),
-    ...(isGrid ? {} : { gridAutoFlow: "row" }),
-    columnGap: `${next.columnGap}px`,
-    rowGap: `${next.rowGap}px`,
+    ...(isGrid
+      ? {}
+      : {
+          gridAutoFlow: "row",
+          columnGap: `${next.columnGap}px`,
+          rowGap: `${next.rowGap}px`,
+        }),
   };
 }
 
@@ -480,6 +484,12 @@ function FlexContainerControls({
   }, [styles.justifyContent]);
   const mainGapAxis =
     flexDirection === "horizontal" ? "horizontal" : "vertical";
+  const mainGapProperty = isMixedValue(styles.flexDirection)
+    ? "gap"
+    : mainGapAxis === "horizontal"
+      ? "columnGap"
+      : "rowGap";
+  const mainGap = styles[mainGapProperty] || styles.gap || "0";
   const ensureFlex = () => {
     if (!isFlex) onStyleChange("display", "flex");
   };
@@ -527,8 +537,8 @@ function FlexContainerControls({
       styles.alignContent,
       ...(isGrid ? [styles.justifyItems] : []),
     ].some(isMixedValue),
-    gap: parseNumericValue(styles.gap || "0"),
-    gapMixed: isMixedValue(styles.gap),
+    gap: parseNumericValue(mainGap),
+    gapMixed: isMixedValue(mainGap),
     gapModeMixed: isMixedValue(styles.justifyContent),
     padding,
     paddingMixed,
@@ -643,7 +653,9 @@ function FlexContainerControls({
           );
           onStyleChange("alignItems", verticalToAlign(alignment.vertical));
         }}
-        onGapChange={(gap, meta) => onStyleChange("gap", `${gap}px`, meta)}
+        onGapChange={(gap, meta, gridGapProperty) =>
+          onStyleChange(gridGapProperty ?? mainGapProperty, `${gap}px`, meta)
+        }
         onPaddingChange={(nextPadding, meta, changedSides) => {
           const patch = spacingStylesForSides(
             "padding",

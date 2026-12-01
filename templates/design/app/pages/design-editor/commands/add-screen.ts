@@ -131,6 +131,7 @@ export function runAddScreen({
           focusCreatedScreen(nextId, geometry);
           recordFileCreationHistoryEntry({
             filename: savedFilename,
+            createdFileId: nextId,
             content,
             fileType: "html",
             geometry,

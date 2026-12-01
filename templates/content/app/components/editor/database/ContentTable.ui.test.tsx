@@ -146,4 +146,38 @@ describe("shared Content table composition", () => {
     expect(toggle).toHaveBeenCalledOnce();
     expect(remove).toHaveBeenCalledOnce();
   });
+
+  it("tells the row whether Shift was held, without selecting page text", async () => {
+    const toggle = vi.fn();
+    await act(async () =>
+      root.render(
+        <ContentTableSelectionControl
+          checked={false}
+          label="Select Elm"
+          onToggle={toggle}
+        />,
+      ),
+    );
+    const selection = host.querySelector<HTMLElement>(
+      '[aria-label="Select Elm"]',
+    );
+    const mouseDown = new MouseEvent("mousedown", {
+      bubbles: true,
+      cancelable: true,
+      shiftKey: true,
+    });
+    await act(async () => {
+      selection?.dispatchEvent(mouseDown);
+      selection?.dispatchEvent(
+        new MouseEvent("click", { bubbles: true, shiftKey: true }),
+      );
+      selection?.click();
+    });
+
+    expect(mouseDown.defaultPrevented).toBe(true);
+    expect(toggle.mock.calls).toEqual([
+      [{ shiftKey: true }],
+      [{ shiftKey: false }],
+    ]);
+  });
 });

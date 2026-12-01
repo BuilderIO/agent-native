@@ -14,6 +14,7 @@ import {
   trySaveExportFile,
 } from "../server/lib/design-export.js";
 import { readDesignFilesInEditorOrder } from "../server/lib/design-file-order.js";
+import { savedTweakCssVars } from "../server/lib/export-tweaks.js";
 import { isBoardFile } from "../shared/board-file.js";
 import "../server/db/index.js";
 
@@ -61,6 +62,7 @@ export default defineAction({
       title: row.title,
       files: exportFiles,
       screenLayout: "merged",
+      tweakCssVars: savedTweakCssVars(row.data),
     });
     const svg = buildSvgForeignObject({
       html,

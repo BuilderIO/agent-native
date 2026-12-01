@@ -477,9 +477,7 @@ export function renderDesignEditorView({
       value: "html",
       title: "Standalone HTML" /* i18n-ignore share export format */,
       extension: ".html",
-      description:
-        // i18n-ignore share export description
-        "One self-contained file that works offline.",
+      description: t("designEditor.standaloneHtmlDescription"),
       Icon: IconCode,
       disabled:
         !activeFile || exportsUnavailable || exportHtmlMutation.isPending,
@@ -536,6 +534,7 @@ export function renderDesignEditorView({
             <button
               key={option.value}
               type="button"
+              aria-pressed={selected}
               onClick={() => setShareExportFormat(option.value)}
               className={cn(
                 "relative flex items-start gap-2.5 rounded-md border border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] p-2.5 text-left transition-colors hover:bg-[var(--design-editor-panel-raised-bg)]",
@@ -573,15 +572,7 @@ export function renderDesignEditorView({
           );
         })}
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--design-editor-panel-divider-color)] pt-3">
-        <div className="min-w-0">
-          <div className="text-[12px] font-medium text-foreground">
-            {selectedShareExportOption.title}
-          </div>
-          <div className="!text-[11px] text-muted-foreground">
-            {selectedShareExportOption.description}
-          </div>
-        </div>
+      <div className="flex justify-end border-t border-[var(--design-editor-panel-divider-color)] pt-3">
         <Button
           type="button"
           onClick={selectedShareExportOption.onDownload}
@@ -713,6 +704,9 @@ export function renderDesignEditorView({
           designAccessStatusError ||
           !designAccessStatus ||
           designAccessStatus.hasAccess
+        }
+        readFailed={
+          !designAccessStatusError && Boolean(designAccessStatus?.hasAccess)
         }
         accessRequestPending={requestDesignAccessMutation.isPending}
         accessRequestSent={designAccessRequestSent}
@@ -1215,7 +1209,7 @@ export function renderDesignEditorView({
     minimalInspectorHasSelection,
     commentsPanelShown: editorToolsAndVectors.commentsPanelShown,
   });
-  const questionFlowInsetRight = rightInspectorCanvasInset({
+  const dockedInspectorInset = rightInspectorCanvasInset({
     visible: rightSidebarVisible,
     width: rightSidebarWidth,
     minimalUi,
@@ -1473,27 +1467,32 @@ export function renderDesignEditorView({
           design &&
           !questionFlowActive &&
           !leftDrawerCoversCanvas && (
-            <DesignBottomToolbar
-              mode={mode}
-              pinMode={pinMode}
-              activeTool={activeTool}
-              hasActiveFile={Boolean(activeFile)}
-              frameToolDraws={frameToolDraws}
-              onFrameToolDrawsChange={setFrameToolDraws}
-              onMove={handleMoveTool}
-              onHand={handleHandTool}
-              onScale={handleScaleTool}
-              onFrame={handleFrameTool}
-              onText={handleTextTool}
-              onShape={handleShapeTool}
-              onMediaFiles={handleDesignMediaFiles}
-              onPen={handlePenTool}
-              onCommentPin={handlePinToolToggle}
-              canComment={canCommentDesign}
-              onModeChange={handleToolbarModeChange}
-              showModeTabs
-              zoomControl={toolbarZoomControl}
-            />
+            <div
+              className="pointer-events-none fixed bottom-4 z-[70] flex justify-center px-2 md:px-4"
+              style={{ left: chromeInsetLeft, right: dockedInspectorInset }}
+            >
+              <DesignBottomToolbar
+                mode={mode}
+                pinMode={pinMode}
+                activeTool={activeTool}
+                hasActiveFile={Boolean(activeFile)}
+                frameToolDraws={frameToolDraws}
+                onFrameToolDrawsChange={setFrameToolDraws}
+                onMove={handleMoveTool}
+                onHand={handleHandTool}
+                onScale={handleScaleTool}
+                onFrame={handleFrameTool}
+                onText={handleTextTool}
+                onShape={handleShapeTool}
+                onMediaFiles={(files) => void handleDesignMediaFiles(files)}
+                onPen={handlePenTool}
+                onCommentPin={handlePinToolToggle}
+                canComment={canCommentDesign}
+                onModeChange={handleToolbarModeChange}
+                showModeTabs
+                zoomControl={toolbarZoomControl}
+              />
+            </div>
           )}
 
         {!hostOwnsChrome ? (
@@ -1519,7 +1518,7 @@ export function renderDesignEditorView({
             className="relative mx-1 h-full min-w-0 flex-1 overflow-hidden rounded-xl bg-[var(--design-editor-panel-bg)]"
             style={{
               paddingLeft: leftChromeOverlayInset,
-              paddingRight: questionFlowInsetRight,
+              paddingRight: dockedInspectorInset,
             }}
           >
             <QuestionFlow

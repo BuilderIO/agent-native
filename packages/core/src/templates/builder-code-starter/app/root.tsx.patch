@@ -1,14 +1,10 @@
 ===================================================================
 --- a/app/root.tsx
 +++ b/app/root.tsx
-@@ -1,76 +1,50 @@
- import { configureTracking } from "@agent-native/core/client/analytics";
- import { appPath } from "@agent-native/core/client/api-path";
- import { useDbSync } from "@agent-native/core/client/hooks";
- import { createAgentNativeQueryClient } from "@agent-native/core/client/hooks";
--import { getLocaleInitScript, useT } from "@agent-native/core/client/i18n";
--import { getThemeInitScript } from "@agent-native/core/client/theme";
-+import { getThemeInitScript } from "@agent-native/core/client/ui";
+@@ -4,73 +4,48 @@
+ import { getLocaleInitScript, useT } from "@agent-native/core/client/i18n";
+ import { getThemeInitScript } from "@agent-native/core/client/theme";
+ import { useDbSync } from "@agent-native/core/client/use-db-sync";
  import { AppProviders } from "@agent-native/toolkit/app/providers";
 -import { useCommandMenuShortcut } from "@agent-native/toolkit/app/shared";
 -import { CommandMenu } from "@agent-native/toolkit/app/shared";
@@ -85,7 +81,7 @@
          <meta name="mobile-web-app-capable" content="yes" />
          <meta
            name="apple-mobile-web-app-status-bar-style"
-@@ -100,97 +74,19 @@
+@@ -100,97 +75,19 @@
    });
    return null;
  }
