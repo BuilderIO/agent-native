@@ -307,18 +307,45 @@ describe("a form on a page", () => {
     expect(first.querySelector("[data-testid=form]")).toBeNull();
   });
 
-  it("takes a later copy's reader to the first copy and its first question", () => {
+  it("takes a later copy's reader to the first copy and its first question, scrolling only the page", () => {
     render(
-      copiesOnPage([
-        ["first", TOKEN],
-        ["second", TOKEN],
-      ]),
+      <div data-testid="app-layout">
+        <div data-testid="page-scroller">
+          {copiesOnPage([
+            ["first", TOKEN],
+            ["second", TOKEN],
+          ])}
+        </div>
+      </div>,
+    );
+    const layout = host.querySelector<HTMLElement>("[data-testid=app-layout]");
+    const scroller = host.querySelector<HTMLElement>(
+      "[data-testid=page-scroller]",
     );
     const firstCopy = host.querySelector<HTMLElement>(
       "[data-copy=first] [data-content-form-copy]",
     );
-    const scrolled = vi.fn();
-    if (firstCopy) firstCopy.scrollIntoView = scrolled;
+    if (!layout || !scroller || !firstCopy) {
+      throw new Error("The page didn't draw.");
+    }
+    layout.style.overflow = "hidden";
+    scroller.style.overflowY = "auto";
+    Object.defineProperties(scroller, {
+      scrollHeight: { value: 6000 },
+      clientHeight: { value: 800 },
+      scrollTop: { value: 2000 },
+    });
+    scroller.getBoundingClientRect = () =>
+      ({ top: 50, height: 800 }) as DOMRect;
+    firstCopy.getBoundingClientRect = () =>
+      ({ top: -900, height: 300 }) as DOMRect;
+    const pageScrolled = vi.fn();
+    scroller.scrollTo = pageScrolled as never;
+    const everyBoxScrolled = vi.fn();
+    firstCopy.scrollIntoView = everyBoxScrolled;
+    const windowScrolled = vi
+      .spyOn(window, "scrollTo")
+      .mockImplementation(() => {});
 
     act(() => {
       [...host.querySelectorAll("[data-copy=second] button")]
@@ -326,9 +353,12 @@ describe("a form on a page", () => {
         ?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     });
 
-    expect(scrolled).toHaveBeenCalledWith({ block: "center" });
+    expect(pageScrolled).toHaveBeenCalledWith({ top: 800 });
+    expect(everyBoxScrolled).not.toHaveBeenCalled();
+    expect(windowScrolled).not.toHaveBeenCalled();
+    windowScrolled.mockRestore();
     expect(document.activeElement).toBe(
-      firstCopy?.querySelector("[data-testid=field]"),
+      firstCopy.querySelector("[data-testid=field]"),
     );
   });
 });

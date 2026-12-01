@@ -77,10 +77,41 @@ function InlineNotice({
 const FORM_FIELDS =
   "[data-form-question] input, [data-form-question] textarea, [data-form-question] button";
 
+function pageScrollerOf(element: HTMLElement): HTMLElement | null {
+  for (let node = element.parentElement; node; node = node.parentElement) {
+    const { overflowY } = getComputedStyle(node);
+    if (
+      (overflowY === "auto" || overflowY === "scroll") &&
+      node.scrollHeight > node.clientHeight
+    ) {
+      return node;
+    }
+  }
+  return null;
+}
+
 function goToFirstCopy(key: string) {
   const first = firstCopyOfFormOnPage(key);
   if (!first) return;
-  first.scrollIntoView({ block: "center" });
+  const box = first.getBoundingClientRect();
+  const scroller = pageScrollerOf(first);
+  if (scroller) {
+    const frame = scroller.getBoundingClientRect();
+    scroller.scrollTo({
+      top:
+        scroller.scrollTop +
+        box.top -
+        frame.top -
+        Math.max(0, (frame.height - box.height) / 2),
+    });
+  } else {
+    window.scrollTo({
+      top:
+        window.scrollY +
+        box.top -
+        Math.max(0, (window.innerHeight - box.height) / 2),
+    });
+  }
   first.querySelector<HTMLElement>(FORM_FIELDS)?.focus({ preventScroll: true });
 }
 
