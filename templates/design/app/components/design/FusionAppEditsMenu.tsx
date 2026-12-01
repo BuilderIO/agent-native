@@ -81,11 +81,7 @@ export function FusionAppEditsMenu({ designId }: FusionAppEditsMenuProps) {
           disabled={applying}
           onSelect={() => applyEditsMutation.mutate({ designId })}
         >
-          {applying ? (
-            <Spinner className="size-4" />
-          ) : (
-            <IconWand className="size-4" />
-          )}
+          {applying ? <Spinner /> : <IconWand className="size-4" />}
           {
             `Apply ${pendingCount} queued edit${pendingCount === 1 ? "" : "s"}` /* i18n-copy-ignore: flag-gated full-app copy stays English; i18n-ignore */
           }
