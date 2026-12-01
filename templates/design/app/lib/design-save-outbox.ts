@@ -814,6 +814,7 @@ export function stuckDesignSaveOutboxEntries(
 }
 
 export async function drainDesignSaveOutbox(options: {
+  expectedActorEmail?: string | null;
   designId: string;
   actorScope: string;
   invokeAction?: (
@@ -852,7 +853,13 @@ export async function drainDesignSaveOutbox(options: {
     drainEntries(
       options.designId,
       options.actorScope,
-      invokeAction,
+      (name, payload) =>
+        invokeAction(
+          name,
+          name === "update-file" && payload.expectedActorEmail === undefined
+            ? { ...payload, expectedActorEmail: options.expectedActorEmail }
+            : payload,
+        ),
       storage,
       options.merge,
       isReplayable,

@@ -153,3 +153,72 @@ describe("ImageElementFill adjustment sliders", () => {
     expect(commitCalls).toHaveLength(1);
   });
 });
+
+describe("ImageElementFill opacity field", () => {
+  function typeIntoOpacity(input: HTMLInputElement, value: string) {
+    const setValue = Object.getOwnPropertyDescriptor(
+      HTMLInputElement.prototype,
+      "value",
+    )?.set;
+    if (!setValue) throw new Error("Missing HTMLInputElement value setter");
+    act(() => {
+      input.focus();
+      setValue.call(input, value);
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+  }
+
+  function pressKey(input: HTMLInputElement, key: string) {
+    act(() => {
+      input.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true }));
+    });
+  }
+
+  it("Escape reverts a typed opacity without committing it", () => {
+    const onStyleChange = vi.fn();
+    act(() => {
+      root.render(
+        <ImageElementFill
+          element={imageElement}
+          onStyleChange={onStyleChange}
+        />,
+      );
+    });
+    const input = container.querySelector<HTMLInputElement>(
+      'input[aria-label="editPanel.labels.opacity"]',
+    );
+    expect(input).not.toBeNull();
+    if (!input) throw new Error("Missing opacity field");
+
+    typeIntoOpacity(input, "50");
+    pressKey(input, "Escape");
+
+    expect(onStyleChange).not.toHaveBeenCalled();
+    expect(input.value).toBe("100");
+  });
+
+  it("Enter commits a typed opacity", () => {
+    const onStyleChange = vi.fn();
+    act(() => {
+      root.render(
+        <ImageElementFill
+          element={imageElement}
+          onStyleChange={onStyleChange}
+        />,
+      );
+    });
+    const input = container.querySelector<HTMLInputElement>(
+      'input[aria-label="editPanel.labels.opacity"]',
+    );
+    if (!input) throw new Error("Missing opacity field");
+
+    typeIntoOpacity(input, "50");
+    pressKey(input, "Enter");
+
+    expect(onStyleChange).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.anything(),
+      expect.objectContaining({ phase: "commit" }),
+    );
+  });
+});

@@ -39,6 +39,7 @@ import {
   dismissDocumentCommentFocus,
   documentEditorLoadState,
   collabDocHasText,
+  commentCardBoundaryRect,
   documentTitleWidthChanged,
   documentEditorTitleRegionClassName,
   enqueueDocumentSave,
@@ -1426,6 +1427,50 @@ describe("document editor layout", () => {
       maxHeight: 468,
       placement: "above",
     });
+  });
+
+  it("keeps a comment card below a row preview's floating controls", () => {
+    const boundaryRect = commentCardBoundaryRect(
+      { top: 120, bottom: 820 },
+      { bottom: 164 },
+    );
+    expect(boundaryRect).toEqual({ top: 164, bottom: 820 });
+    expect(
+      positionAnchoredCommentCard({
+        anchorRect: { top: 560, bottom: 610, left: 100, right: 500 },
+        containerRect: {
+          top: -200,
+          bottom: 1600,
+          left: 0,
+          right: 600,
+          width: 600,
+        },
+        boundaryRect,
+        cardHeight: 480,
+      }),
+    ).toEqual({
+      left: 140,
+      top: 380,
+      width: 320,
+      maxHeight: 624,
+      placement: "above",
+    });
+    expect(
+      positionUnanchoredCommentCard({
+        containerRect: { top: -200, width: 600 },
+        boundaryRect,
+      }),
+    ).toMatchObject({ top: 380, maxHeight: 624 });
+  });
+
+  it("uses the scroller alone as the comment card boundary without floating controls", () => {
+    expect(commentCardBoundaryRect({ top: 120, bottom: 820 })).toEqual({
+      top: 120,
+      bottom: 820,
+    });
+    expect(
+      commentCardBoundaryRect({ top: 120, bottom: 820 }, { bottom: 40 }),
+    ).toEqual({ top: 120, bottom: 820 });
   });
   it("keeps a local-file editor mounted when its saved timestamp advances", () => {
     const key = (documentUpdatedAt: string) =>

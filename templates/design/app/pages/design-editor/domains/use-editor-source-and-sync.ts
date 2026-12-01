@@ -236,6 +236,7 @@ export function useEditorSourceAndSync({
   } = editorGenerationAndAccess;
   const {
     navigate,
+    codeLayerSourceForScreen,
     files,
     handleToggleLayoutGrids,
     overviewFiles,
@@ -349,10 +350,10 @@ export function useEditorSourceAndSync({
   const {
     pendingVisualEditPublicationQueueRef,
     pendingVisualEditClearFenceRef,
-    layersPanelRef,
     handleSelectAllFrames,
     handleShowLayersPanel,
     handleFindLayers,
+    handleBeginLayerRename,
     pendingApplyPrompt,
     pendingApplyEditCount,
     pendingApplyRecords,
@@ -649,7 +650,7 @@ export function useEditorSourceAndSync({
       if (!canEditDesign && !canEditSingleSelectedLiveLayer) return;
       const layerId =
         getSingleSelectedRenamableLayerId() ?? selectedLayerIds[0];
-      if (layerId) layersPanelRef.current?.beginRename(layerId);
+      if (layerId) handleBeginLayerRename(layerId);
     },
     onFind: initialGenerationChromeLimited ? undefined : handleFindLayers,
     onShowLayersPanel: initialGenerationChromeLimited
@@ -695,7 +696,9 @@ export function useEditorSourceAndSync({
     onEscape: responsiveInteractActive ? undefined : handleEscapeHotkey,
     onEnter: handleEnterHotkey,
     onSelectParent: handleSelectParentLayer,
-    onTab: ({ backwards }) => handleCycleSibling(backwards),
+    onTab: selectedLayerIdsState.length
+      ? ({ backwards, event }) => handleCycleSibling(backwards, event.target)
+      : undefined,
     onNextFrame: () => handleCycleFile(false),
     onPreviousFrame: () => handleCycleFile(true),
     onNudge: ({ direction, largeStep }) =>
@@ -806,7 +809,10 @@ export function useEditorSourceAndSync({
     startRetryGeneration,
     clearAutoRetryTimer,
   ]);
-  usePendingLiveEditUnloadGuard(hasPendingVisualStyleEdits);
+  usePendingLiveEditUnloadGuard(
+    hasPendingVisualStyleEdits ||
+      Boolean(textEditingState.active && textEditingState.dirty),
+  );
   const skipPendingEditNavigationBlockRef = useRef(false);
   const formatters = useFormatters();
   const fileUploadStatus = useFileUploadStatus();
@@ -1296,12 +1302,20 @@ export function useEditorSourceAndSync({
   useEffect(() => {
     // Only the screens in use: a layer search builds every model, and pinning
     // all of them would hold each screen's parse outside the cache budget.
+    const documentForScreen = (fileId: string) => ({
+      html: getProjectionContentForScreen(fileId),
+      source: codeLayerSourceForScreen(fileId),
+    });
     pinCodeLayerDocuments(projectionPinOwner, [
-      activeContent,
-      ...recentLayerModelFileIdsRef.current.map(getProjectionContentForScreen),
+      activeFile?.id
+        ? documentForScreen(activeFile.id)
+        : { html: activeContent },
+      ...recentLayerModelFileIdsRef.current.map(documentForScreen),
     ]);
   }, [
     activeContent,
+    activeFile?.id,
+    codeLayerSourceForScreen,
     codeLayerModelsByFile,
     getProjectionContentForScreen,
     projectionPinOwner,
@@ -1391,10 +1405,6 @@ export function useEditorSourceAndSync({
     }
     const owner = codeLayerOwnerByNodeId.get(resolvedInitialRouteSelectionId);
     if (!owner) return;
-    if (viewModeRef.current === "single") {
-      initialUrlSelectionHydratedForIdRef.current = id;
-      return;
-    }
     const selectionBlocked =
       effectiveCodeLayerState.lockedIds.has(owner.fileId) ||
       effectiveCodeLayerState.hiddenIds.has(owner.fileId) ||
@@ -1419,14 +1429,14 @@ export function useEditorSourceAndSync({
     setSelectedLayerIdsState([resolvedInitialRouteSelectionId]);
     if (viewModeRef.current === "overview") {
       setOverviewSelectedScreenIds([]);
+      setActiveTool("move");
+      setMode("edit");
     }
     setSelectedElement(
       selectionBlocked ? null : elementInfoFromCodeLayerNode(owner.node),
     );
     setHoveredElement(null);
     setHoveredElementScreenId(null);
-    setActiveTool("move");
-    setMode("edit");
     initialUrlSelectionHydratedForIdRef.current = id;
   }, [
     activeFileId,

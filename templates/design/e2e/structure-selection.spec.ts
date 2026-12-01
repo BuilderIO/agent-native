@@ -355,14 +355,44 @@ test.describe("keyboard selection traversal", () => {
   test("Tab selects the next sibling", async ({ app, page }) => {
     const id = await newDesign(app);
     await openEditor(page, id);
-    await selectViaTree(page, "Kid One");
+    const first = layerRow(page, "Kid One").locator("[data-layer-row-button]");
+    const second = layerRow(page, "Kid Two").locator("[data-layer-row-button]");
+    await first.click();
+    await expect(first).toBeFocused();
     await page.keyboard.press("Tab");
-    await page.waitForTimeout(1500);
-    const name = await selectedLayerName(page);
-    expect(
-      name,
-      `Tab should select the next sibling. Selection is "${name}".`,
-    ).toBe("Kid Two");
+    await expect.poll(() => selectedLayerName(page)).toBe("Kid Two");
+    await expect(second).toBeFocused();
+
+    await page.keyboard.press("F2");
+    const rename = page.getByRole("textbox", { name: "Rename layer" });
+    await expect(rename).toHaveValue("Kid Two");
+    await rename.press("Escape");
+  });
+
+  test("Tab and Shift+Tab select siblings after a canvas click", async ({
+    app,
+    page,
+  }) => {
+    await openSeeded(app);
+    const kid = await app.pagePoint(72, 105);
+    await page.keyboard.down(MOD);
+    await page.mouse.click(kid.x, kid.y);
+    await page.keyboard.up(MOD);
+    await expect.poll(() => app.selectedLayers()).toEqual(["Kid One"]);
+
+    await page.keyboard.press("Tab");
+    await expect.poll(() => app.selectedLayers()).toEqual(["Kid Two"]);
+    await page.keyboard.press("Shift+Tab");
+    await expect.poll(() => app.selectedLayers()).toEqual(["Kid One"]);
+
+    const search = page.locator('[data-layers-panel-action="search"]');
+    const collapse = page.locator('[data-layers-panel-action="collapse"]');
+    await search.focus();
+    await page.keyboard.press("Tab");
+    await expect(collapse).toBeFocused();
+    await page.keyboard.press("Shift+Tab");
+    await expect(search).toBeFocused();
+    await expect.poll(() => app.selectedLayers()).toEqual(["Kid One"]);
   });
 
   test("Shift+Tab selects the previous sibling", async ({ app, page }) => {
@@ -1144,6 +1174,7 @@ test.describe("groups", () => {
       name: "Opacity",
       exact: true,
     });
+    await opacity.hover({ trial: true });
     const box = await opacity.boundingBox();
     if (!box) throw new Error("Selection color opacity slider is missing");
     const startX = box.x + box.width * 0.9;
@@ -1704,4 +1735,24 @@ test.describe("frames versus groups", () => {
         `${styleNum(after, "width")}x${styleNum(after, "height")}.`,
     ).toEqual([wBefore, hBefore]);
   });
+});
+
+test("horizontal distribution persists equal gaps and undo restores the original spacing", async ({
+  app,
+  page,
+}) => {
+  const id = await newDesign(app, FIXTURE.replace("left:106px", "left:75px"));
+  await openEditor(page, id);
+  await multiSelect(page, ["Kid One", "Kid Two", "Kid Three"]);
+  const positions = async () => {
+    const nodes = await app.savedNodes(id);
+    return ["kid-1", "kid-2", "kid-3"].map(
+      (key) => savedStyleOf(nodes.get(key)).left,
+    );
+  };
+  await expect.poll(positions).toEqual(["16px", "75px", "196px"]);
+  await page.keyboard.press("Control+Alt+h");
+  await expect.poll(positions).toEqual(["16px", "106px", "196px"]);
+  await page.keyboard.press(MOD + "+z");
+  await expect.poll(positions).toEqual(["16px", "75px", "196px"]);
 });

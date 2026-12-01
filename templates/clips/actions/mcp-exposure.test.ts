@@ -19,9 +19,6 @@ vi.mock("../server/lib/transcript-versions.js", async (importOriginal) => ({
   hasImportedTranscript: vi.fn(
     async () => stored.recording?.transcript === "imported",
   ),
-  hasFinishedNativeTranscript: vi.fn(
-    async () => stored.recording?.transcript === "finished",
-  ),
 }));
 
 const SERVED = [
@@ -128,6 +125,7 @@ const IN_APP_ONLY = [
   "remove-recording-context",
   "request-recording-context",
   "retry-recording-media-cleanup",
+  "save-browser-transcript",
   "set-embed-duration",
   "set-recording-context-window",
   "start-meeting-recording",
@@ -150,7 +148,6 @@ const REDACTION = {
 };
 const REDACTED = { editsJson: JSON.stringify({ overlays: [REDACTION] }) };
 const IMPORTED = { transcript: "imported" };
-const FINISHED = { transcript: "finished" };
 const EXPIRES = "2026-12-01T00:00:00.000Z";
 const LATER = "2026-12-31T00:00:00.000Z";
 const SOONER = "2026-11-25T00:00:00.000Z";
@@ -219,11 +216,6 @@ const WIDENS_ACCESS = [
     REDACTED,
   ],
   ["request-transcript", { recordingId: "rec-1", regenerate: true }, IMPORTED],
-  [
-    "save-browser-transcript",
-    { recordingId: "rec-1", fullText: "Hello", overwriteReady: true },
-    FINISHED,
-  ],
 ] as const;
 
 const KEEPS_ACCESS = [
@@ -289,12 +281,12 @@ const KEEPS_ACCESS = [
   ["request-transcript", { recordingId: "rec-1" }, IMPORTED],
   ["request-transcript", { recordingId: "rec-1", regenerate: true }, {}],
   ["request-transcript", { recordingId: "rec-1", regenerate: true }, null],
-  ["save-browser-transcript", { recordingId: "rec-1", fullText: "Hello" }, {}],
-  [
-    "save-browser-transcript",
-    { recordingId: "rec-1", fullText: "Hello", overwriteReady: true },
-    IMPORTED,
-  ],
+] as const;
+
+const CALLED_BY_DESKTOP_OVER_HTTP = [
+  "save-browser-transcript",
+  "start-meeting-recording",
+  "stop-meeting-recording",
 ] as const;
 
 type Exposure = {
@@ -384,4 +376,11 @@ describe("Clips actions over MCP", () => {
   it.each(IN_APP_ONLY)("keeps %s in the app, off MCP", async (name) => {
     expect((await load(name)).mcpTool).toBe(false);
   });
+
+  it.each(CALLED_BY_DESKTOP_OVER_HTTP)(
+    "never asks before %s, which Clips' desktop app calls over HTTP and can't approve",
+    async (name) => {
+      expect((await load(name)).needsApproval).toBeUndefined();
+    },
+  );
 });

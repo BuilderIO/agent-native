@@ -2990,7 +2990,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsModel.t3CodeDialogDescription":
     "你的提及会发送到你电脑上的 T3 Code。你的 Claude Code 和 Codex 登录信息留在那里，此应用永远看不到。",
   "settingsModel.t3CodeDialogStep1":
-    "在 T3 Code 中打开 Settings › Environments，打开这台电脑的菜单，选择 Copy MCP URL。",
+    "在运行智能体的电脑上，打开 T3 Code 的 Settings › Sharing & access，选择 Use in another app (MCP)，再选 Something else…，然后复制 URL。",
   "settingsModel.t3CodeDialogStep2":
     "粘贴到这里。必须开启 T3 Connect，此应用才能连到你的电脑。",
   "settingsModel.t3CodeAddressLabel": "T3 Code 的 MCP 地址",
@@ -3757,6 +3757,20 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.appGroup.connectToYourAgent": "连接到你的代理",
   "settingsShell.appGroup.connectToYourAgentDescription":
     "显示一键提示词，以便从 Claude、ChatGPT、Codex、Cursor 或 CLI 代理打开并操作此应用。",
+  "settingsShell.appGroup.googleBrokerRevoke": "撤销",
+  "settingsShell.appGroup.googleBrokerAccount": "选择 Google 账号",
+  "settingsShell.appGroup.googleBrokerAllow": "允许列出 ID",
+  "settingsShell.appGroup.googleBroker": "跨应用访问 Google",
+  "settingsShell.appGroup.googleBrokerDescription":
+    "允许已获批准的应用通过 Dispatch 使用 Google 服务。",
+  "settingsShell.appGroup.googleSuiteConnect": "只需连接一次 Google",
+  "settingsShell.appGroup.googleSuiteConnectDescription":
+    "连接 Gmail 或日历时会同时请求两项权限，同一个 Google 账号即可在邮件和日历中使用，无需再次登录。",
+  "googleServices.ready": "已就绪",
+  "googleServices.allow": "允许",
+  "googleServices.reconnect": "重新连接",
+  "googleServices.retry": "重试",
+  "googleServices.loadFailed": "无法检查 Google 访问权限。",
   "connectAgent.pillLabel": "连接到你的代理",
   "connectAgent.copiedLabel": "已复制提示词",
   "connectAgent.copyFailed": "无法复制提示词",

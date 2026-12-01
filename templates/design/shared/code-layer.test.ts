@@ -119,7 +119,7 @@ describe("code-layer projection cache", () => {
     clearCodeLayerProjectionCache();
     const pinned = "<main><p>pinned</p></main>";
     const kept = buildCodeLayerProjection(pinned);
-    pinCodeLayerDocuments("editor", [pinned]);
+    pinCodeLayerDocuments("editor", [{ html: pinned }]);
     const large = `<main><p>${"x".repeat(16_000_000)}</p></main>`;
     buildCodeLayerProjection(large);
     expect(buildCodeLayerProjection(pinned)).toBe(kept);
@@ -127,6 +127,33 @@ describe("code-layer projection cache", () => {
     pinCodeLayerDocuments("editor", []);
     buildCodeLayerProjection(`${large} `);
     expect(buildCodeLayerProjection(pinned)).not.toBe(kept);
+  });
+
+  it("evicts obsolete sources that share the markup of open screens", () => {
+    clearCodeLayerProjectionCache();
+    const html = "<main><p>same</p><!--" + "x".repeat(1_000_000) + "--></main>";
+    const source = (fileId: string) => ({
+      kind: "design-file" as const,
+      fileId,
+    });
+    const project = (fileId: string) =>
+      buildCodeLayerProjection(html, { source: source(fileId) });
+    const open = project("open");
+    const otherOpen = project("other-open");
+    const closed = project("closed");
+    pinCodeLayerDocuments("first editor", [{ html, source: source("open") }]);
+    pinCodeLayerDocuments("second editor", [
+      { html, source: source("other-open") },
+    ]);
+    for (let i = 0; i < 24; i++) project("copy-" + i);
+    expect(project("open")).toBe(open);
+    expect(project("other-open")).toBe(otherOpen);
+    expect(project("closed")).not.toBe(closed);
+
+    pinCodeLayerDocuments("first editor", []);
+    for (let i = 24; i < 48; i++) project("copy-" + i);
+    expect(project("open")).not.toBe(open);
+    expect(project("other-open")).toBe(otherOpen);
   });
 
   it("evicts entries of one document by source", () => {

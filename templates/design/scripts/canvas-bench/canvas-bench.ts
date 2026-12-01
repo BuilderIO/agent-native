@@ -13,6 +13,7 @@ import { parseArgs, promisify } from "node:util";
 import { chromium, type Page } from "@playwright/test";
 
 import { pnpmCommand } from "../../../../scripts/lib/pnpm-command.ts";
+import { postUiAction } from "../ui-action.ts";
 import {
   BenchLockHeld,
   CHECKPOINT_LOAD_WAIT_MS,
@@ -55,7 +56,7 @@ async function deleteSeededDesign() {
   if (!seededDesignId) return;
   const id = seededDesignId;
   seededDesignId = undefined;
-  await postAction("delete-design", { id });
+  await postUiAction(baseUrl, "delete-design", { id });
 }
 async function deleteSeededDesignOrReport(): Promise<string | null> {
   const id = seededDesignId;
@@ -98,8 +99,17 @@ const { values } = parseArgs({
     video: { type: "boolean", default: false },
     "inject-jank": { type: "string" },
     "break-input": { type: "boolean", default: false },
+    trace: { type: "string" },
+    "trace-window": { type: "string" },
+    "trace-wheel-delta": { type: "string", default: "120" },
   },
 });
+const traceWheelDelta = Number(values["trace-wheel-delta"]);
+if (!Number.isFinite(traceWheelDelta) || traceWheelDelta <= 0) {
+  throw new Error(
+    `--trace-wheel-delta must be a positive number, got ${values["trace-wheel-delta"]}`,
+  );
+}
 const rawBaseUrl = values["base-url"]?.replace(/\/$/, "");
 if (!rawBaseUrl) {
   throw new Error(
@@ -285,24 +295,6 @@ async function seedDesign(url: string): Promise<string> {
   return id;
 }
 
-async function postAction(name: string, input: unknown): Promise<unknown> {
-  const response = await fetch(`${baseUrl}/_agent-native/actions/${name}`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "X-Agent-Native-CSRF": "1",
-      Connection: "close",
-    },
-    body: JSON.stringify(input),
-  });
-  if (!response.ok) {
-    throw new Error(
-      `${name} failed: ${response.status} ${await response.text()}`,
-    );
-  }
-  return response.json();
-}
-
 let designId: string;
 const invocationStartedAt = Date.now();
 const seedStartedAt = Date.now();
@@ -402,7 +394,7 @@ async function findReusableDesign(): Promise<string | null> {
   if (!problem) return cached.designId;
   console.warn(`cached design ${cached.designId} ${problem}; seeding fresh`);
   if (state) {
-    await postAction("delete-design", { id: cached.designId });
+    await postUiAction(baseUrl, "delete-design", { id: cached.designId });
   }
   writeDesignCache((cache) => {
     delete cache[designCacheKey];
@@ -884,6 +876,21 @@ async function ensureDesignIntact() {
   designCheckMs += Date.now() - checkStartedAt;
 }
 
+async function reseedAfterDirtyDesign(actionName: string) {
+  const dirtyId = designId;
+  try {
+    await postUiAction(baseUrl, "delete-design", { id: dirtyId });
+    seededDesignId = undefined;
+    designId = await seedAndMaybeKeep();
+    screenCount = await readScreenCount(designId);
+    designReused = false;
+    designReseeds.push(`${dirtyId} left edited by ${actionName}`);
+  } catch (error) {
+    throw new DesignUnavailable(
+      `${actionName} edited design ${dirtyId} and replacing it failed, so no clean design is left to measure (${dirtyId} may still exist): ${error instanceof Error ? error.message : String(error)}`,
+    );
+  }
+}
 const failureScreenshots = new Map<string, string>();
 
 async function measureAction(
@@ -901,6 +908,7 @@ async function measureAction(
   });
   const page = await context.newPage();
   let videoPath: string | null = null;
+  const osFocus = osFocusMonitor(osFocusSetup);
   try {
     await page.addInitScript("globalThis.__name = (fn) => fn;");
     await page.addInitScript(initScript);
@@ -932,7 +940,6 @@ async function measureAction(
     }
     let pageFocus: PageFocus = { lostFocus: false, hidden: false };
     const focusRead = { done: false };
-    const osFocus = osFocusMonitor(osFocusSetup);
     const ctx: ActionContext = {
       page,
       designId,
@@ -946,6 +953,9 @@ async function measureAction(
         headless: values.headless,
         screenshots: screenshotMode,
         video,
+        trace: values.trace ?? null,
+        traceWindow: values["trace-window"],
+        traceWheelDelta,
       },
       constants: CONSTANTS,
       readBoardExtent: () => readBoardExtent(page),
@@ -1127,6 +1137,7 @@ async function measureAction(
     }
     throw error;
   } finally {
+    await osFocus.stop();
     const recording = page.video();
     const closeStartedAt = Date.now();
     await context.close();
@@ -1193,6 +1204,11 @@ try {
           message,
           screenshot: failureScreenshots.get(`${run}:${action.name}`) ?? null,
         });
+      }
+      const measuredLast =
+        run === runs && action === actions[actions.length - 1];
+      if (action.leavesDesignDirty && !measuredLast) {
+        await reseedAfterDirtyDesign(action.name);
       }
     }
     results.push(result);
