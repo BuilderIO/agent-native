@@ -161,10 +161,14 @@ import {
   useDeleteDocumentProperty,
   useDocumentProperties,
   useDuplicateDocumentProperty,
+  propertyReadPrecondition,
   useSetBuilderEntryStatus,
   useSetDocumentProperty,
 } from "@/hooks/use-document-properties";
-import { optionRemovalErrorMessage } from "@/lib/content-action-errors";
+import {
+  isStalePropertyRead,
+  optionRemovalErrorMessage,
+} from "@/lib/content-action-errors";
 import { cn } from "@/lib/utils";
 
 import { ContentIcon } from "../icons/ContentIcon";
@@ -945,7 +949,10 @@ type PropertyMetadataSnapshot = Pick<
 
 export function createPropertyMetadataUpdateQueue(
   initialMetadata: PropertyMetadataSnapshot,
-  persist: (metadata: PropertyMetadataSnapshot) => Promise<unknown>,
+  persist: (
+    metadata: PropertyMetadataSnapshot,
+    base: PropertyMetadataSnapshot,
+  ) => Promise<unknown>,
 ) {
   let current = initialMetadata;
   let tail: Promise<unknown> = Promise.resolve();
@@ -962,9 +969,10 @@ export function createPropertyMetadataUpdateQueue(
     enqueue(
       update: (metadata: PropertyMetadataSnapshot) => PropertyMetadataSnapshot,
     ) {
+      const base = current;
       current = update(current);
       const snapshot = current;
-      tail = tail.catch(() => undefined).then(() => persist(snapshot));
+      tail = tail.catch(() => undefined).then(() => persist(snapshot, base));
       return tail;
     },
   };
@@ -1637,6 +1645,7 @@ export function PropertyManagementPopover({
   icon: Icon,
   triggerClassName,
   iconClassName,
+  labelClassName,
   triggerTrailing,
   sourceField,
   sourceAttached = false,
@@ -1659,6 +1668,7 @@ export function PropertyManagementPopover({
   icon: Icon;
   triggerClassName?: string;
   iconClassName?: string;
+  labelClassName?: string;
   triggerTrailing?: ReactNode;
   sourceField?: ContentDatabaseSource["fields"][number] | null;
   sourceAttached?: boolean;
@@ -1774,7 +1784,10 @@ export function PropertyManagementPopover({
     property.definition.options.options ?? [],
   );
   const persistMetadataSnapshotRef = useRef<
-    (metadata: PropertyMetadataSnapshot) => Promise<unknown>
+    (
+      metadata: PropertyMetadataSnapshot,
+      base: PropertyMetadataSnapshot,
+    ) => Promise<unknown>
   >(async () => undefined);
   const metadataUpdateQueueRef = useRef(
     createPropertyMetadataUpdateQueue(
@@ -1786,7 +1799,7 @@ export function PropertyManagementPopover({
         options: property.definition.options,
         icon: property.definition.icon ?? null,
       },
-      (metadata) => persistMetadataSnapshotRef.current(metadata),
+      (metadata, base) => persistMetadataSnapshotRef.current(metadata, base),
     ),
   );
   const propertyNameInputRef = useRef<HTMLInputElement>(null);
@@ -1859,11 +1872,12 @@ export function PropertyManagementPopover({
     }));
   }
 
-  persistMetadataSnapshotRef.current = (metadata) =>
+  persistMetadataSnapshotRef.current = (metadata, base) =>
     configure.mutateAsync({
       id: property.definition.id,
       documentId,
       ...metadata,
+      ...propertyReadPrecondition(base),
     });
 
   const optionDragSensors = useSensors(
@@ -1961,6 +1975,7 @@ export function PropertyManagementPopover({
           options: restore(current.options.options ?? []),
         },
       }));
+      if (isStalePropertyRead(error)) return;
       reportWriteFailure(error, {
         label: optionRemovalErrorMessage(error, {
           inUse: t("editor.properties.optionInUse", { name: removed.name }),
@@ -2020,7 +2035,10 @@ export function PropertyManagementPopover({
               property={property}
               className={cn("size-4 shrink-0", iconClassName)}
             />
-            <span className="truncate" data-property-label="">
+            <span
+              className={cn("truncate", labelClassName)}
+              data-property-label=""
+            >
               {property.definition.name}
             </span>
             {triggerTrailing}
@@ -4449,6 +4467,7 @@ function OptionValueEditor({
       name: property.definition.name,
       type: property.definition.type,
       options: { options: nextOptions },
+      ...propertyReadPrecondition(property.definition),
     });
     setOptionQuery("");
     if (property.definition.type === "multi_select") {

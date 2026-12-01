@@ -414,6 +414,8 @@ const database = {
   checksOnly: "チェックのみ",
   pushed: "プッシュ済み",
   ready: "準備完了",
+  openFullScreen: "全画面で開く",
+  closeFullScreen: "全画面を閉じる",
   openAsFullPage: "フルページで開く",
   pick: "して選択",
   addAStatusSelectMultiSelectOrCheckboxPropertyToGroup:
@@ -800,6 +802,8 @@ const editor = {
     "このページの一部の詳細は Notion の {{name}} データベースから来ており、ここでは表示のみです。",
   syncedPageSourceUnreadable: "このページの取得元を確認できませんでした。",
   syncedPageCheckAgain: "再試行",
+  localFileMissing:
+    "ファイルは利用できなくなりました。ディスク上で移動または削除されたため、このページは編集できません。",
   textColor: "テキストの色",
   resizeColumns: "列の幅を変更",
   backgroundColor: "背景色",
@@ -1148,6 +1152,8 @@ const editor = {
     noMatchingPropertyTypes: "一致するプロパティ タイプがありません",
     typeChangeUnavailable:
       "既存の値を保護するため、プロパティの種類は変更できません。",
+    propertyChangedElsewhere:
+      "このプロパティは別の場所で変更されたため、変更は保存されませんでした。最新の設定を表示しています。",
     notMappedToBuilder: "ビルダーにマッピングされていません。",
     onlyBlocksPropertyWarning:
       "これは、このオブジェクト タイプに存在する唯一のブロック プロパティです。これにより、このタイプのすべてのオブジェクトのメイン コンテンツ (本文) が削除されます。",
@@ -1254,6 +1260,12 @@ const editor = {
     collapsibleBlockDescription: "折りたたみ可能なブロック",
     database: "コレクション",
     databaseDescription: "このページ内のインラインコレクション",
+    linkedView: "コレクションのリンクビュー",
+    linkedViewDescription: "既存のコレクションを独自のタブ付きでここに表示",
+    linkedViewSearch: "コレクションを検索…",
+    linkedViewLoading: "コレクションを読み込み中…",
+    linkedViewLoadFailed: "コレクションを読み込めませんでした",
+    linkedViewEmpty: "コレクションが見つかりません",
     collectionInline: "コレクション — インライン",
     collectionInlineDescription: "このページ内にコレクションを追加",
     collectionFullPage: "コレクション — フルページ",
@@ -2050,6 +2062,9 @@ const overrides = {
     pageMissing: "このページは存在しません",
     pageInTrash: "このページはゴミ箱にあります",
     pageInTrashAskOwner: "所有者に復元を依頼してください。",
+    pageInTrashFileDeleted:
+      "ファイルが削除されたか、フォルダーの外に移動されたため、このページはゴミ箱に移動しました。復元してもファイルは再作成されません。",
+    localFileGone: "ファイルは利用できなくなりました",
     openTrash: "ゴミ箱を開く",
     goToMyPages: "自分のページへ",
     noPageDescription:

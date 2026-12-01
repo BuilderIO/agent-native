@@ -20,8 +20,11 @@ function tagEndIndex(html: string, start: number): number {
   return -1;
 }
 
+const TAG_NAME = /[A-Za-z][\w:-]*/y;
+
 function tagNameAt(html: string, start: number): string | null {
-  const match = /^[A-Za-z][\w:-]*/.exec(html.slice(start));
+  TAG_NAME.lastIndex = start;
+  const match = TAG_NAME.exec(html);
   return match?.[0]?.toLowerCase() ?? null;
 }
 
@@ -85,7 +88,7 @@ function closingTagIndex(
 export function injectDocumentMarkup(
   html: string,
   markup: string,
-  options: { target?: HtmlInjectionTarget } = {},
+  options: { target?: HtmlInjectionTarget; onlyIfTargetExists?: boolean } = {},
 ): string {
   if (!markup) return html;
 
@@ -94,6 +97,8 @@ export function injectDocumentMarkup(
   if (targetIndex !== -1) {
     return html.slice(0, targetIndex) + markup + html.slice(targetIndex);
   }
+
+  if (options.onlyIfTargetExists) return html;
 
   const bodyIndex = closingTagIndex(html, "body", true);
   if (bodyIndex !== -1) {

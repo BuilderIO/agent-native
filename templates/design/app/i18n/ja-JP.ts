@@ -1305,6 +1305,7 @@ export default {
     signInToRequestAccessTitle: "ログインしてアクセスをリクエスト",
     signInToRequestAccessDescription:
       "ログインするかアカウントを作成して、所有者にアクセスをリクエストしてください。",
+    designLoadFailed: "このデザインを読み込めませんでした。",
     accessCheckFailed: "このデザインへのアクセスを確認できませんでした。",
     retryAccessCheck: "再試行",
     saveAsTemplate: "テンプレートとして保存…",
@@ -1333,6 +1334,10 @@ export default {
       help: "ヘルプ",
       docs: "ドキュメント",
       joinDiscord: "Discord に参加",
+    },
+    versionHistory: {
+      loadListError: "バージョン履歴を読み込めませんでした",
+      loadVersionError: "このバージョンを読み込めませんでした",
     },
     fileMenu: {
       pendingEditsBlocked:

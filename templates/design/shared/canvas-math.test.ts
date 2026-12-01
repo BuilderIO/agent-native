@@ -1829,6 +1829,68 @@ describe("whole-pixel canvas geometry", () => {
     });
   });
 
+  it("snaps a centered edge resize to a guide without moving the center", () => {
+    const snap = computeResizeSnap(
+      { x: -55, y: 0, width: 430, height: 200 },
+      [
+        {
+          id: "neighbour",
+          geometry: { x: 380, y: 0, width: 240, height: 200 },
+        },
+      ],
+      "e",
+      {
+        zoom: 100,
+        thresholdScreenPx: 6,
+        resizeFromCenter: true,
+        snapStep: WHOLE_PIXEL_SNAP_STEP,
+      },
+    );
+    expect(snap.frame).toEqual({ x: -60, y: 0, width: 440, height: 200 });
+    expect(snap.guides).toEqual([
+      { orientation: "vertical", position: 380, start: 0, end: 200 },
+    ]);
+  });
+
+  it("keeps both axes centered when an aspect-locked corner snaps", () => {
+    const snap = computeResizeSnap(
+      { x: 50, y: 100, width: 400, height: 200 },
+      [{ id: "neighbour", geometry: { x: 46, y: 97, width: 60, height: 60 } }],
+      "nw",
+      {
+        zoom: 100,
+        thresholdScreenPx: 6,
+        resizeFromCenter: true,
+        preserveAspectRatio: true,
+        snapStep: WHOLE_PIXEL_SNAP_STEP,
+      },
+    );
+    expect(snap.frame).toEqual({ x: 44, y: 97, width: 412, height: 206 });
+    expect(snap.guides).toEqual([
+      { orientation: "horizontal", position: 97, start: 46, end: 450 },
+    ]);
+  });
+
+  it("keeps the center and the untouched axis when a resize rounds to the grid", () => {
+    const snap = computeResizeSnap(
+      { x: 40.75, y: 80.25, width: 200.5, height: 100.25 },
+      [],
+      "w",
+      {
+        zoom: 100,
+        thresholdScreenPx: 6,
+        resizeFromCenter: true,
+        snapStep: WHOLE_PIXEL_SNAP_STEP,
+      },
+    );
+    expect(snap.frame).toEqual({
+      x: 40.5,
+      y: 80.25,
+      width: 201,
+      height: 100.25,
+    });
+  });
+
   it("does not quantize until a caller asks for a step", () => {
     const snap = computeResizeSnap(
       { x: 40.6, y: 80.2, width: 320.4, height: 240.7 },
@@ -1936,6 +1998,26 @@ describe("canvas group bounds and camera math", () => {
       height: 120,
       centerX: 35,
       centerY: 80,
+    });
+  });
+
+  it("computes bounds for a very large selection", () => {
+    const frames = Array.from({ length: 150_000 }, (_, i) => ({
+      x: i - 80_000,
+      y: 70_000 - i,
+      width: 100,
+      height: 200,
+    }));
+
+    expect(getFrameGroupBounds(frames)).toEqual({
+      left: -80_000,
+      top: -79_999,
+      right: 70_099,
+      bottom: 70_200,
+      width: 150_099,
+      height: 150_199,
+      centerX: -4_950.5,
+      centerY: -4_899.5,
     });
   });
 

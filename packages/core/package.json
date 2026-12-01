@@ -1,6 +1,6 @@
 {
   "name": "@agent-native/core",
-  "version": "0.235.1",
+  "version": "0.236.0",
   "description": "The agentic application framework for building autonomous agents with intuitive UIs",
   "homepage": "https://github.com/BuilderIO/agent-native#readme",
   "bugs": {
@@ -206,6 +206,7 @@
     "./client/labs": "./dist/client/labs/index.js",
     "./client/experiments": "./dist/client/experiments/index.js",
     "./client/hooks": "./dist/client/hooks/index.js",
+    "./client/create-query-client": "./dist/client/create-query-client.js",
     "./surface-visibility": "./dist/shared/surface-visibility.js",
     "./client/host": "./dist/client/host/index.js",
     "./client/webmcp": "./dist/client/webmcp.js",
@@ -594,6 +595,7 @@
     "./client/agent-loop-settings": "./dist/client/agent-loop-settings.js",
     "./client/agent-native-version": "./dist/client/agent-native-version.js",
     "./client/agent-provider-catalog": "./dist/client/agent-provider-catalog.js",
+    "./client/analytics-beacon": "./dist/client/analytics-beacon.js",
     "./client/api-surface": "./dist/client/api-surface.js",
     "./client/app-config": "./dist/client/app-config.js",
     "./client/app-model-default": "./dist/client/app-model-default.js",
@@ -848,7 +850,7 @@
   },
   "devDependencies": {
     "@ai-sdk/anthropic": "^3.0.71",
-    "@ai-sdk/google": "^3.0.64",
+    "@ai-sdk/google": "^3.0.152",
     "@ai-sdk/groq": "^3.0.35",
     "@ai-sdk/openai": "^3.0.53",
     "@amplitude/analytics-browser": "2.45.8",
@@ -921,7 +923,7 @@
     "@agent-native/core-corpus": "workspace:>=0.196.0",
     "@ai-sdk/anthropic": ">=3",
     "@ai-sdk/cohere": ">=3",
-    "@ai-sdk/google": ">=3",
+    "@ai-sdk/google": ">=3.0.152",
     "@ai-sdk/groq": ">=3",
     "@ai-sdk/mistral": ">=3",
     "@ai-sdk/openai": ">=3",

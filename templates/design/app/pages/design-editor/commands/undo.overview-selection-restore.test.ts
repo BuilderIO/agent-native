@@ -333,3 +333,72 @@ describe("overview history order after a concurrent geometry edit", () => {
     },
   );
 });
+
+describe("runUndo — screen history entries", () => {
+  const olderEdit = {
+    fileId: "file-1",
+    before: CONTENT_WITH_BOX_A,
+    after: CONTENT_WITHOUT_BOX_A,
+  };
+
+  it("drops a screen deletion a version restore already reversed and undoes the edit before it", () => {
+    const createFileMutation = { mutateAsync: vi.fn() };
+    const args = overviewArgs({
+      createFileMutation,
+      files: [
+        { id: "file-1" },
+        { id: "restored", updatedAt: "2026-11-30T00:00:02.000Z" },
+      ],
+      historyOrderRef: { current: ["file-content", "file-deleted"] },
+      contentUndoStackRef: { current: [olderEdit] },
+      contentUndoSelectionStackRef: { current: [undefined] },
+      fileDeletionUndoStackRef: {
+        current: [
+          {
+            files: [{ id: "restored", updatedAt: "2026-11-30T00:00:01.000Z" }],
+          },
+        ],
+      },
+    });
+
+    runUndo(args);
+
+    expect(createFileMutation.mutateAsync).not.toHaveBeenCalled();
+    expect(args.fileDeletionUndoStackRef.current).toEqual([]);
+    expect(args.contentUndoStackRef.current).toEqual([]);
+  });
+
+  it("removes a renamed new screen and keeps the edits waiting to be redone", () => {
+    const performDeleteFiles = vi.fn();
+    const renamed = { id: "file-2", filename: "pricing.html" };
+    const args = overviewArgs({
+      performDeleteFiles,
+      files: [{ id: "file-1", filename: "index.html" }, renamed],
+      historyOrderRef: { current: ["file-content", "file-created"] },
+      contentUndoStackRef: { current: [olderEdit] },
+      contentUndoSelectionStackRef: { current: [undefined] },
+      fileCreationUndoStackRef: {
+        current: [
+          {
+            filename: "screen-2.html",
+            content: "<main></main>",
+            fileType: "html",
+            createdFileId: "file-2",
+          },
+        ],
+      },
+      fileCreationRedoStackRef: { current: [] },
+    });
+
+    runUndo(args);
+
+    expect(performDeleteFiles).toHaveBeenCalledWith(
+      [renamed],
+      expect.objectContaining({ preserveHistory: true }),
+    );
+    expect(args.fileCreationRedoStackRef.current).toEqual([
+      expect.objectContaining({ filename: "pricing.html" }),
+    ]);
+    expect(args.contentUndoStackRef.current).toEqual([olderEdit]);
+  });
+});

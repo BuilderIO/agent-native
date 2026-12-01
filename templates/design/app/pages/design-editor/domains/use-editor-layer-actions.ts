@@ -55,6 +55,7 @@ import {
 } from "../editor-helpers";
 import { getLocalhostRouteSourceFile } from "../editor-state";
 import { getBodyInlineStyles } from "../html-layer-positioning";
+import { hasScopedLayerState } from "../layer-state-scope";
 import { deriveStatePreviewTarget } from "../pending-edits";
 import {
   measurePositionCoordinateContext,
@@ -149,6 +150,7 @@ function readRenderedLayerInfo(
               parentLayout: {
                 ...base.parentLayout,
                 display: parentComputed.display,
+                direction: parentComputed.direction,
               },
             }
           : {}),
@@ -585,6 +587,14 @@ export function useEditorLayerActions({
   const activeLayerHidden = Boolean(
     activeLayerId && effectiveCodeLayerState.hiddenIds.has(activeLayerId),
   );
+  const selectionHasDirectLayerState = (
+    stateIds: ReadonlySet<string>,
+    enabled: boolean,
+  ) =>
+    selectedLayerIds.some((layerId) => {
+      const screenId = codeLayerOwnerByNodeId.get(layerId)?.fileId ?? layerId;
+      return hasScopedLayerState(stateIds, screenId, layerId) === enabled;
+    });
 
   const activeScreenIsLocalSource =
     Boolean(activeFile) && activeOverviewScreen?.sourceType === "localhost";
@@ -1572,7 +1582,6 @@ export function useEditorLayerActions({
     pageStyles,
     editableLiveScreenIds,
     handleJoinPublishWaitlist,
-    activeLayerId,
     handleCopyLayerLink,
     gradientEditTarget,
     inScreenGradientEditTarget,
@@ -1581,6 +1590,14 @@ export function useEditorLayerActions({
     statePreviewTarget,
     activeLayerLocked,
     activeLayerHidden,
+    canToggleLockedForSelection: selectionHasDirectLayerState(
+      lockedLayerIds,
+      activeLayerLocked,
+    ),
+    canToggleHiddenForSelection: selectionHasDirectLayerState(
+      hiddenLayerIds,
+      activeLayerHidden,
+    ),
     activeScreenIsLocalSource,
     activeScreenRouteSourceFile,
     addLocalhostScreenOpen,
