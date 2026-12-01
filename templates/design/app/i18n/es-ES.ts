@@ -751,6 +751,7 @@ export default {
     fontPicker: {
       catalogUnavailable:
         "No se pudo cargar la biblioteca completa de fuentes.",
+      uploadFont: "Subir fuente",
     },
     fontFamilies: {
       inherit: "Heredar",

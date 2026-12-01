@@ -737,6 +737,7 @@ export default {
     },
     fontPicker: {
       catalogUnavailable: "تعذّر تحميل مكتبة الخطوط الكاملة.",
+      uploadFont: "تحميل الخط",
     },
     fontFamilies: {
       inherit: "يرث",

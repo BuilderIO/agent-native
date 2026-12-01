@@ -732,6 +732,7 @@ export default {
     },
     fontPicker: {
       catalogUnavailable: "无法加载完整字体库。",
+      uploadFont: "上传字体",
     },
     fontFamilies: {
       inherit: "继承",
