@@ -7,6 +7,7 @@ import { slideCommentAnchorSchema } from "../../shared/slide-comment-anchor.js";
 import { withUniqueSlideIds } from "../../shared/slide-ids.js";
 import { SLIDES_USER_PREFS_KEY } from "../../shared/slides-user-prefs.js";
 import { getDb, schema } from "../db/index.js";
+import { clearOldSlideComments } from "../lib/slide-comments-old-table.js";
 import {
   assertCommentSlideInDeck,
   DECK_REVIEW_RESOURCE,
@@ -72,6 +73,9 @@ export default defineNitroPlugin(() => {
     onCommentWrite: async (event, tx) => {
       if (event.type === "created") {
         await assertCommentSlideInDeck(tx, event.comment);
+      }
+      if (event.type === "deleted") {
+        await clearOldSlideComments(tx, event.resourceId, event.commentIds);
       }
     },
   });

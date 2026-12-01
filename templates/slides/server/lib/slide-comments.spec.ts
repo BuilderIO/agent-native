@@ -4,6 +4,7 @@ import { join } from "node:path";
 
 import { getDbExec } from "@agent-native/core/db";
 import {
+  deleteMirroredReviewComments,
   getReviewCommentById,
   mirrorReviewComments,
 } from "@agent-native/core/review";
@@ -13,6 +14,7 @@ import { runWithRequestContext } from "@agent-native/core/server";
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
+import { clearOldSlideCommentsDeletedInKit } from "./slide-comments-old-table.js";
 import type { SlideCommentRow } from "./slide-comments.js";
 
 // oracle-change(templates/slides/actions/add-slide-comment.test.ts): Slides' comments moved onto the review kit; the database-backed tests here replace the mocked ones
@@ -129,6 +131,86 @@ const as = <T>(userEmail: string, run: () => Promise<T>) =>
 
 const stored = (id: string) =>
   getReviewCommentById(id, {}, { bypassScope: true });
+
+async function oldComments(deckId: string) {
+  const { getDb, schema } = dbModule;
+  const at = "2026-10-01T09:00:00.000Z";
+  const rows = [
+    { id: `${deckId}-gone`, threadId: `${deckId}-gone`, parentId: null },
+    {
+      id: `${deckId}-reply`,
+      threadId: `${deckId}-gone`,
+      parentId: `${deckId}-gone`,
+    },
+    { id: `${deckId}-kept`, threadId: `${deckId}-kept`, parentId: null },
+  ];
+  await getDb()
+    .insert(schema.slideComments)
+    .values(
+      rows.map((row) => ({
+        ...row,
+        deckId,
+        slideId: "slide-1",
+        content: `Written as ${row.id}`,
+        quotedText: "One",
+        anchor: '{"x":0.5,"y":0.5}',
+        emojiReactionsJson: `{"👍":["${OWNER.userEmail}"]}`,
+        authorEmail: OWNER.userEmail,
+        createdAt: at,
+        updatedAt: at,
+      })),
+    );
+  await mirrorReviewComments(
+    { resourceType: "deck", resourceId: deckId, ...OWNER },
+    rows.map((row) => ({
+      id: row.id,
+      threadId: row.threadId,
+      parentCommentId: row.parentId,
+      surfaceId: "slide-1",
+      body: `Written as ${row.id}`,
+      authorEmail: OWNER.userEmail,
+      authorName: null,
+      createdBy: "human" as const,
+      resolved: false,
+      createdAt: at,
+      updatedAt: at,
+    })),
+  );
+}
+
+async function oldRows(deckId: string) {
+  const { getDb, schema } = dbModule;
+  const rows = await getDb()
+    .select({
+      id: schema.slideComments.id,
+      content: schema.slideComments.content,
+      quotedText: schema.slideComments.quotedText,
+      anchor: schema.slideComments.anchor,
+      emojiReactionsJson: schema.slideComments.emojiReactionsJson,
+    })
+    .from(schema.slideComments)
+    .where(eq(schema.slideComments.deckId, deckId));
+  return Object.fromEntries(rows.map(({ id, ...row }) => [id, row]));
+}
+
+function emptiedExceptKept(deckId: string) {
+  const emptied = {
+    content: "",
+    quotedText: null,
+    anchor: null,
+    emojiReactionsJson: "{}",
+  };
+  return {
+    [`${deckId}-gone`]: emptied,
+    [`${deckId}-reply`]: emptied,
+    [`${deckId}-kept`]: {
+      content: `Written as ${deckId}-kept`,
+      quotedText: "One",
+      anchor: '{"x":0.5,"y":0.5}',
+      emojiReactionsJson: `{"👍":["${OWNER.userEmail}"]}`,
+    },
+  };
+}
 
 async function listed(deckId: string, args: Record<string, unknown> = {}) {
   return asOwner(() => listComments.run({ deckId, ...args }));
@@ -612,5 +694,32 @@ describe("Slides comments on the review kit", () => {
     ).rejects.toMatchObject({ statusCode: 409, errorCode: "reply_not_linked" });
     expect((await stored("old-root"))?.status).toBe("open");
     expect((await stored("old-reply"))?.status).toBe("open");
+  });
+
+  it("empties a comment's row from before the switch when the comment is deleted", async () => {
+    const deckId = "deck-old-rows";
+    await createDeck(deckId);
+    await oldComments(deckId);
+
+    await asOwner(() => deleteComment.run({ deckId, id: `${deckId}-gone` }));
+
+    expect(await oldRows(deckId)).toEqual(emptiedExceptKept(deckId));
+  });
+
+  it("empties at startup the old rows of comments the kit deleted earlier", async () => {
+    const deckId = "deck-old-deleted";
+    await createDeck(deckId);
+    await oldComments(deckId);
+    await deleteMirroredReviewComments(
+      { resourceType: "deck", resourceId: deckId },
+      [`${deckId}-gone`, `${deckId}-reply`],
+    );
+    expect((await oldRows(deckId))[`${deckId}-gone`]?.content).toBe(
+      `Written as ${deckId}-gone`,
+    );
+
+    await clearOldSlideCommentsDeletedInKit(getDbExec());
+
+    expect(await oldRows(deckId)).toEqual(emptiedExceptKept(deckId));
   });
 });

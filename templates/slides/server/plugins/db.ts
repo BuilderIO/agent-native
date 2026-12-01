@@ -8,6 +8,7 @@ import { setResponseHeader, setResponseStatus } from "h3";
 
 import "../db/index.js";
 import * as schema from "../db/schema.js";
+import { clearOldSlideCommentsDeletedInKit } from "../lib/slide-comments-old-table.js";
 
 function isDrizzleTable(value: unknown): value is object {
   return (
@@ -367,6 +368,12 @@ ALTER TABLE deck_versions ADD COLUMN IF NOT EXISTS content_hash TEXT`,
       name: "slides-comments-add-missing-to-review-kit",
       sql: {},
       run: async () => {},
+    },
+    {
+      version: 40,
+      name: "slides-comments-clear-deleted-old-rows",
+      sql: {},
+      run: clearOldSlideCommentsDeletedInKit,
     },
   ],
   { table: "slides_migrations" },
