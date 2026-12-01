@@ -19,6 +19,8 @@ import {
 import { z } from "zod";
 
 import { getAppConfig } from "../app-config/index.js";
+import { DESIGN_BUILDER_HEADLESS_AUTH_FLAG } from "../feature-flags/registry.js";
+import { isFeatureFlagEnabled } from "../feature-flags/store.js";
 import { trackingIdentityProperties } from "../observability/tracking-identity.js";
 import {
   deleteSetting,
@@ -43,10 +45,37 @@ export const BUILDER_SIGNUP_EXPERIMENT = "design_builder_signup_v1";
 export const BUILDER_SIGNUP_POLICY = "builder-signup-2026-11-06";
 export const BUILDER_SIGNUP_COOKIE = "an_builder_signup";
 export const BUILDER_SIGNUP_LANDING_COOKIE = "an_builder_signup_landing";
+export const HEADLESS_FAILED_CODE = "headless_failed";
+export const HEADLESS_REFUSED_CODE = "headless_refused";
+const HEADLESS_RETRY_COOLDOWN_MS = 1_000;
+const HEADLESS_STALE_ATTEMPT_MS = 70_000;
 const MAGIC_LINK_CHALLENGE_TTL_MS = 10 * 60 * 1000;
 const DEFERRED_GOOGLE_RECEIPT_TTL_MS = 5 * 60 * 1000;
 // The first page can probe readiness while the auth callback is provisioning.
 const SIGNUP_READINESS_REFRESH_WINDOW_MS = 60_000;
+
+async function builderTermsHidden(): Promise<boolean> {
+  return (
+    Boolean(getAppConfig().onboarding.builderHeadlessAuthSecret) &&
+    (await isFeatureFlagEnabled(DESIGN_BUILDER_HEADLESS_AUTH_FLAG))
+  );
+}
+
+function isHeadlessFailure(record: Record<string, unknown> | null): boolean {
+  return record?.status === "fallback" && record.code === HEADLESS_FAILED_CODE;
+}
+
+function canRearmHeadless(record: Record<string, unknown> | null): boolean {
+  if (record?.status === "started")
+    return (
+      record.headless === true &&
+      Date.now() - Number(record.startedAt) >= HEADLESS_STALE_ATTEMPT_MS
+    );
+  return (
+    isHeadlessFailure(record) &&
+    Date.now() - Number(record?.completedAt) >= HEADLESS_RETRY_COOLDOWN_MS
+  );
+}
 
 function justConnected(record: Record<string, unknown>): boolean {
   if (record.status !== "connected" || typeof record.completedAt !== "number")
@@ -635,7 +664,7 @@ export async function prepareMagicLinkLandingBuilderSignup(
       maxAge: Math.ceil(MAGIC_LINK_CHALLENGE_TTL_MS / 1000),
     },
   );
-  return true;
+  return !(await builderTermsHidden());
 }
 
 export async function confirmMagicLinkLandingBuilderSignup(
@@ -863,14 +892,23 @@ export function createBuilderSignupExperiment(dependencies: {
   activate: (
     event: H3Event,
     session: AuthSession,
-    owner: { experimentId: string; attempt: string },
+    owner: { experimentId: string; attempt: string; headless: boolean },
   ) => Promise<{ ok: boolean; code?: string; message?: string }>;
+  isHeadless?: (session: AuthSession) => Promise<boolean>;
+  needsHeadlessRegrant?: (session: AuthSession) => Promise<boolean>;
   reconcile?: (
     event: H3Event,
     session: AuthSession,
     owner: { experimentId: string; attempt: string; startedAt: number },
   ) => Promise<boolean>;
 }) {
+  const needsRegrant = async (
+    record: Record<string, unknown> | null,
+    session: AuthSession,
+  ) =>
+    record?.status === "connected" &&
+    record.headless === true &&
+    (await dependencies.needsHeadlessRegrant?.(session)) === true;
   const reconcile = async (
     event: H3Event,
     session: AuthSession,
@@ -973,6 +1011,7 @@ export function createBuilderSignupExperiment(dependencies: {
         status: "assigned" as const,
         ...assignment,
         experimentId: experimentId(),
+        ...((await builderTermsHidden()) ? { termsHidden: true } : {}),
       };
     }
     if (
@@ -1072,6 +1111,13 @@ export function createBuilderSignupExperiment(dependencies: {
             )) ?? { status: "pending" as const }
           );
         }
+        if (isHeadlessFailure(existing))
+          return { status: "fallback" as const, code: HEADLESS_FAILED_CODE };
+        if (
+          body.data.operation === "start" &&
+          (await needsRegrant(existing, session))
+        )
+          return { status: "eligible" as const };
         deleteCookie(event, "an_builder_signup_pending", { path: "/" });
         if (body.data.operation === "start" && justConnected(existing))
           return { status: "connected" as const };
@@ -1200,7 +1246,13 @@ export function createBuilderSignupExperiment(dependencies: {
       return terminal("fallback", "identity_ineligible");
     const key = `${experimentId()}:${session.userId}`;
     const existing = await getSetting(key);
-    if (existing) {
+    const regrant = await needsRegrant(existing, session);
+    if (regrant && body.data.operation === "start")
+      return { status: "eligible" as const };
+    let rearm =
+      body.data.operation === "activate" &&
+      (regrant || (isHeadlessFailure(existing) && canRearmHeadless(existing)));
+    if (existing && !rearm) {
       const status = existingSignupStatusSchema.parse(existing.status);
       if (status === "control") {
         deleteCookie(event, "an_builder_signup_pending", { path: "/" });
@@ -1209,7 +1261,8 @@ export function createBuilderSignupExperiment(dependencies: {
       if (
         status !== "started" &&
         body.data.operation === "start" &&
-        !justConnected(existing)
+        !justConnected(existing) &&
+        !isHeadlessFailure(existing)
       ) {
         deleteCookie(event, "an_builder_signup_pending", { path: "/" });
         return { status: "disabled" as const, code: "already_completed" };
@@ -1223,25 +1276,41 @@ export function createBuilderSignupExperiment(dependencies: {
           assignment,
         );
         if (recovered) return recovered;
+        rearm =
+          body.data.operation === "activate" && canRearmHeadless(existing);
       }
-      if (status !== "started") {
-        deleteCookie(event, "an_builder_signup_pending", { path: "/" });
-        const code = z.string().nullable().optional().parse(existing.code);
-        return { status, ...(code ? { code } : {}) };
+      if (!rearm) {
+        if (status !== "started") {
+          deleteCookie(event, "an_builder_signup_pending", { path: "/" });
+          const code = z.string().nullable().optional().parse(existing.code);
+          return { status, ...(code ? { code } : {}) };
+        }
+        return { status: "pending" as const };
       }
-      return { status: "pending" as const };
+    }
+    let headless = false;
+    try {
+      headless = (await dependencies.isHeadless?.(session)) ?? false;
+    } catch {
+      return { status: "fallback" as const, code: HEADLESS_FAILED_CODE };
     }
     const attempt = randomBytes(16).toString("hex");
-    const record = await mutateSetting(
-      key,
-      (current) =>
-        current ?? {
-          ...assignment,
-          status: "started",
-          startedAt: Date.now(),
-          attempt,
-          userId: session.userId,
-        },
+    const record = await mutateSetting(key, (current) =>
+      current &&
+      !(
+        rearm &&
+        (canRearmHeadless(current) ||
+          (current.status === "connected" && current.headless === true))
+      )
+        ? current
+        : {
+            ...assignment,
+            status: "started",
+            startedAt: Date.now(),
+            attempt,
+            userId: session.userId,
+            ...(headless ? { headless: true } : {}),
+          },
     );
     if (record.attempt !== attempt) return { status: "pending" as const };
     track(
@@ -1260,9 +1329,13 @@ export function createBuilderSignupExperiment(dependencies: {
         result = await dependencies.activate(event, session, {
           experimentId: experimentId(),
           attempt,
+          headless,
         });
       } catch {
-        result = { ok: false, code: "activation_interrupted" };
+        result = {
+          ok: false,
+          code: headless ? HEADLESS_FAILED_CODE : "activation_interrupted",
+        };
       }
       try {
         const committed = await finishSignupActivation(key, attempt, {

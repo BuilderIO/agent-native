@@ -59,6 +59,13 @@ export const BUILDER_CREDIT_USAGE_REPORTING_FLAG = defineFeatureFlag({
   description: "Show connected Builder workspace referral details in Usage.",
 });
 
+export const DESIGN_BUILDER_HEADLESS_AUTH_FLAG = defineFeatureFlag({
+  key: "design-builder-headless-auth",
+  displayName: "Design headless Builder sign-in",
+  description:
+    "Connect new Design users to Builder with a server-to-server grant instead of Builder's screens.",
+});
+
 export const CONNECT_TO_YOUR_AGENT_FLAG = defineFeatureFlag({
   key: "connect-to-your-agent",
   displayName: "Connect to your agent",

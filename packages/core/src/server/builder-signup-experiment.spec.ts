@@ -130,6 +130,8 @@ let session: AuthSession | null;
 let sameOrigin: boolean;
 let activate: ReturnType<typeof vi.fn>;
 let reconcile: ReturnType<typeof vi.fn>;
+let isHeadless: (() => Promise<boolean>) | undefined;
+let needsHeadlessRegrant: (() => Promise<boolean>) | undefined;
 function request(
   body?: unknown,
   cookie?: string,
@@ -143,6 +145,8 @@ function request(
       sameOrigin: () => sameOrigin,
       activate,
       reconcile,
+      isHeadless,
+      needsHeadlessRegrant,
     }).handler,
   );
   return app.fetch(
@@ -205,6 +209,8 @@ beforeEach(() => {
   sameOrigin = true;
   activate = vi.fn(async () => ({ ok: true }));
   reconcile = vi.fn(async () => false);
+  isHeadless = undefined;
+  needsHeadlessRegrant = undefined;
 });
 
 describe("pre-signup Builder experiment", () => {
@@ -1435,6 +1441,101 @@ describe("pre-signup Builder experiment", () => {
     expect(
       mocks.settings.get("design_builder_signup_v1:new-user"),
     ).toMatchObject({ status: "fallback", code: "provision_failed" });
+  });
+
+  it("lets a failed headless attempt start again only after the cooldown", async () => {
+    session = signedSession();
+    activate.mockResolvedValueOnce({ ok: false, code: "headless_failed" });
+    const cookie = encodeBuilderSignupAssignment(accepted());
+    const failed = { status: "fallback", code: "headless_failed" };
+    expect(
+      await (await request({ operation: "activate" }, cookie)).json(),
+    ).toEqual(failed);
+    expect(
+      await (await request({ operation: "start" }, cookie)).json(),
+    ).toEqual(failed);
+    expect(
+      await (await request({ operation: "activate" }, cookie)).json(),
+    ).toEqual(failed);
+    expect(activate).toHaveBeenCalledTimes(1);
+
+    const key = "design_builder_signup_v1:new-user";
+    mocks.settings.set(key, {
+      ...mocks.settings.get(key),
+      completedAt: Date.now() - 11_000,
+    });
+    expect(
+      (await (await request({ operation: "activate" }, cookie)).json()).status,
+    ).toBe("connected");
+    expect(activate).toHaveBeenCalledTimes(2);
+  });
+
+  it("restarts a headless attempt that died midway, but never a legacy one", async () => {
+    session = signedSession();
+    const cookie = encodeBuilderSignupAssignment(accepted());
+    const key = "design_builder_signup_v1:new-user";
+    const started = (headless: boolean, ageMs: number) =>
+      mocks.settings.set(key, {
+        status: "started",
+        attempt: "dead-attempt",
+        startedAt: Date.now() - ageMs,
+        userId: "new-user",
+        ...(headless ? { headless: true } : {}),
+      });
+    isHeadless = async () => true;
+
+    started(false, 120_000);
+    expect(
+      await (await request({ operation: "activate" }, cookie)).json(),
+    ).toEqual({ status: "pending" });
+    started(true, 10_000);
+    expect(
+      await (await request({ operation: "activate" }, cookie)).json(),
+    ).toEqual({ status: "pending" });
+    expect(activate).not.toHaveBeenCalled();
+
+    started(true, 120_000);
+    expect(
+      (await (await request({ operation: "activate" }, cookie)).json()).status,
+    ).toBe("connected");
+    expect(activate).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.anything(),
+      expect.objectContaining({ headless: true }),
+    );
+  });
+
+  it("grants a headless-connected user again only when they have no usable grant", async () => {
+    session = signedSession();
+    const cookie = encodeBuilderSignupAssignment(accepted());
+    const key = "design_builder_signup_v1:new-user";
+    mocks.settings.set(key, {
+      status: "connected",
+      attempt: "first",
+      startedAt: 1,
+      completedAt: 2,
+      userId: "new-user",
+      headless: true,
+    });
+    isHeadless = async () => true;
+
+    needsHeadlessRegrant = async () => false;
+    expect(
+      await (await request({ operation: "start" }, cookie)).json(),
+    ).toEqual({ status: "disabled", code: "already_completed" });
+    expect(
+      await (await request({ operation: "activate" }, cookie)).json(),
+    ).toEqual({ status: "connected" });
+    expect(activate).not.toHaveBeenCalled();
+
+    needsHeadlessRegrant = async () => true;
+    expect(
+      await (await request({ operation: "start" }, cookie)).json(),
+    ).toEqual({ status: "eligible" });
+    expect(
+      (await (await request({ operation: "activate" }, cookie)).json()).status,
+    ).toBe("connected");
+    expect(activate).toHaveBeenCalledTimes(1);
   });
 
   describe("cross-browser magic-link landing handoff", () => {
