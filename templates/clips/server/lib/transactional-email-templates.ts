@@ -290,7 +290,7 @@ export function renderRecapSubject(
 ): string {
   const monthLabel = recapMonthLabel(month);
   const views = countLabel(humanViews, "human view", "human views");
-  const reads = countLabel(agentSessions, "agent read", "agent reads");
+  const reads = countLabel(agentSessions, "agent session", "agent sessions");
   if (humanViews > 0 && agentSessions > 0) {
     return `${views} and ${reads} on your clips in ${monthLabel}`;
   }
@@ -311,17 +311,17 @@ export interface RecapCopySource {
 
 export function composeRecapCopy(recap: RecapCopySource): RecapCopy {
   const views = countLabel(recap.humanViews, "time", "times");
-  const reads = countLabel(recap.agentSessions, "agent", "agents");
+  const sessions = countLabel(recap.agentSessions, "session", "sessions");
   const heroLine =
     recap.humanViews > 0 && recap.agentSessions > 0
-      ? `Your clips were watched ${views}. ${reads} read them.`
+      ? `Across all your clips, people watched ${views} and agents read them in ${sessions}.`
       : recap.humanViews > 0
-        ? `Your clips were watched ${views}.`
-        : `${reads} read your clips.`;
+        ? `Across all your clips, people watched ${views}.`
+        : `Across all your clips, agents read them in ${sessions}.`;
 
   const completionNote =
     recap.topClip.humanViews === 0
-      ? "No human views on this one yet"
+      ? "No human views on this clip this month"
       : `${recap.topClip.completedPct}% average completion${
           recap.topClip.dropOffMs === null
             ? ""
@@ -330,12 +330,12 @@ export function composeRecapCopy(recap: RecapCopySource): RecapCopy {
 
   const agentBreakdown =
     recap.topClip.agentBreakdown.length === 0
-      ? "No agent reads yet"
+      ? "No agent sessions this month"
       : recap.topClip.agentBreakdown
           .map((entry) =>
             entry.agentLabel
               ? `${entry.sessions} from ${entry.agentLabel}`
-              : `${entry.sessions} unidentified`,
+              : `${entry.sessions} unnamed (no agent name or recognized app)`,
           )
           .join(" · ");
 
@@ -401,8 +401,8 @@ function recapHeroHtml(
         <tr><td style="padding:0 0 16px; font-size:13px; color:${CARD_MUTED};">${escapeHtml(meta)}</td></tr>
         <tr><td style="border-top:1px solid ${CARD_DIVIDER}; padding-top:16px;">
           <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr>
-            ${numberCell("Watched", clip.humanViews, copy.completionNote)}
-            ${numberCell("Read", clip.agentSessions, copy.agentBreakdown)}
+            ${numberCell("Human views", clip.humanViews, copy.completionNote)}
+            ${numberCell("Agent sessions", clip.agentSessions, copy.agentBreakdown)}
           </tr></table>
         </td></tr>
       </table>
@@ -555,7 +555,7 @@ export function renderClipsTransactionalEmail(
       const rendered = renderEmail({
         brandName: CLIPS_BRAND_NAME,
         preheader: subject,
-        heading: `${input.copy.heroLine} Here’s your top Clip of the month:`,
+        heading: `${input.copy.heroLine} Here’s your top Clip of ${recapMonthLabel(input.month)} (UTC):`,
         paragraphs: [],
         heroHtml: recapHeroHtml(input.topClip, input.copy, url),
         cta: { label: "View more Clips Analytics", url },
