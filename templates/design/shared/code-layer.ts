@@ -2309,13 +2309,37 @@ function inlineStyleTokensFor(style: string): StyleToken[] {
   return tokens;
 }
 
-function styleTokensFor(element: ParsedElement): StyleToken[] {
-  const inlineTokens = inlineStyleTokensFor(
-    attributeValue(element, "style") ?? "",
-  );
-  const tokens: StyleToken[] = [];
+interface ProjectedClassData {
+  classes: string[];
+  tokens: StyleToken[];
+}
 
-  const classValue = attributeValue(element, "class") ?? "";
+function projectedClassData(
+  element: ParsedElement,
+  byClass?: Map<string, ProjectedClassData>,
+): ProjectedClassData {
+  const value = attributeValue(element, "class") ?? "";
+  const cached = byClass?.get(value);
+  if (cached) return cached;
+  const data = {
+    classes: value ? classList(element) : EMPTY_LAYER_VALUES,
+    tokens: value ? classStyleTokensFor(value) : EMPTY_LAYER_VALUES,
+  };
+  byClass?.set(value, data);
+  return data;
+}
+
+function styleTokensFor(
+  element: ParsedElement,
+  classTokens: StyleToken[],
+): StyleToken[] {
+  const inline = inlineStyleTokensFor(attributeValue(element, "style") ?? "");
+  if (!classTokens.length) return inline;
+  return inline.length ? [...inline, ...classTokens] : classTokens;
+}
+
+function classStyleTokensFor(classValue: string): StyleToken[] {
+  const tokens: StyleToken[] = [];
   const groups = parseClassGroups(classValue);
 
   const propertyMap = new Map<
@@ -2394,7 +2418,7 @@ function styleTokensFor(element: ParsedElement): StyleToken[] {
     );
   }
 
-  return tokens.length === 0 ? inlineTokens : [...inlineTokens, ...tokens];
+  return tokens;
 }
 
 function utilityToStyleProperty(
@@ -3024,6 +3048,8 @@ function buildNodeForElement(
   elements: ParsedElement[],
   nodeId: string,
   nodeIdByElementIndex: ReadonlyMap<number, string>,
+  projectedSelectors?: readonly string[],
+  classesByValue?: Map<string, ProjectedClassData>,
 ): CodeLayerNode {
   const parentIndex = projectedParentIndexFor(
     element,
@@ -3037,9 +3063,7 @@ function buildNodeForElement(
       : nodeIdByElementIndex.get(parentIndex);
   const selector = primarySelector(element, elements);
   const path = pathSelector(element, elements);
-  const classes = attributeValue(element, "class")
-    ? classList(element)
-    : EMPTY_LAYER_VALUES;
+  const { classes, tokens } = projectedClassData(element, classesByValue);
   const style = withVectorPaintStyle(
     element,
     elements,
@@ -3075,13 +3099,14 @@ function buildNodeForElement(
     wholeTextStyleRoot: wholeTextStyleRootFor(html, element, elements),
     repeatXFor: repeatXForFor(element, elements),
     style,
-    styleTokens: styleTokensFor(element),
+    styleTokens: styleTokensFor(element, tokens),
     parentId,
     children: EMPTY_LAYER_VALUES,
     layout: {
       parentId,
       parentSelector: parent
-        ? primarySelector(parent, elements).selector
+        ? (projectedSelectors?.[parent.index] ??
+          primarySelector(parent, elements).selector)
         : undefined,
       ...layoutFor(element, parent),
     },
@@ -3176,19 +3201,23 @@ function buildProjection(
   }
 
   const elementByNodeId = new Map<string, ParsedElement>();
+  const projectedSelectors: string[] = [];
+  const classesByValue = new Map<string, ProjectedClassData>();
 
   for (const element of elements) {
     const nodeId = nodeIdByElementIndex.get(element.index);
     if (!nodeId) continue;
-    nodes.push(
-      buildNodeForElement(
-        html,
-        element,
-        elements,
-        nodeId,
-        nodeIdByElementIndex,
-      ),
+    const node = buildNodeForElement(
+      html,
+      element,
+      elements,
+      nodeId,
+      nodeIdByElementIndex,
+      projectedSelectors,
+      classesByValue,
     );
+    nodes.push(node);
+    projectedSelectors[element.index] = node.selector;
     elementByNodeId.set(nodeId, element);
   }
 
