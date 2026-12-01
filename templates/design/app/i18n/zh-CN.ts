@@ -1108,6 +1108,24 @@ export default {
       noScreens: "此设计没有可预览的页面。",
       unknownScreen: "该页面不属于此设计。",
     },
+    interactCapture: {
+      unsupportedRunningApp:
+        "选择和捕获适用于 HTML 屏幕。正在运行的应用会在 Interact 中以其自身地址打开，Design 无法访问。若要选择其图层，请切换到编辑。",
+      unsupportedUrlPage:
+        "选择和捕获适用于 HTML 屏幕。此页面从其他网站加载，Design 无法读取。",
+      noScreen: "打开一个屏幕，即可使用选择或捕获。",
+      notLoaded: "页面尚未加载完成，请稍后再试。",
+      tooLarge:
+        "此页面过大，无法捕获。请尝试 What's on screen 或 Pick a part。",
+      nothingPicked: "请先选择页面的一部分。",
+      unreadable: "无法读取页面以进行捕获。",
+      failed: "无法捕获到画布。",
+      captured: "已捕获到画布，名称为 {{name}}",
+      pickPrompt: "点击要捕获的页面部分",
+      layersLoading: "此屏幕的图层仍在加载，请稍后再选择。",
+      noLayer: "页面的该部分不是此屏幕的图层。",
+      pickPath: "已选择图层路径",
+    },
     applyToSource: "应用到源文件",
     applyToSourcePath: "应用到源文件（{{path}}）",
     applyToSourceUnavailableCompiled:
@@ -1374,6 +1392,7 @@ export default {
       hand: "Hand",
       scale: "Scale",
       askAgent: "询问代理",
+      more: "更多工具",
       options: "{{tool}}选项",
     },
     toolHelp: {

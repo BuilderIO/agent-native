@@ -81,6 +81,62 @@ test.describe("floating toolbar", () => {
     });
   }
 
+  for (const width of [1024, 768]) {
+    test(`at ${width}px the toolbar stays one row and folds what does not fit into More tools`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await gotoEditor(page, await readSeedDesignId());
+      const toolbar = page.locator(TOOLBAR);
+      await expect(
+        toolbar.getByRole("button", { name: "Move", exact: true }),
+      ).toBeVisible();
+      await expect(
+        toolbar.getByRole("button", { name: /^\d+%$/ }),
+      ).toBeVisible();
+      await expect(
+        toolbar.getByRole("button", { name: "Design", exact: true }),
+      ).toBeVisible();
+      const box = await toolbar.boundingBox();
+      expect(box?.height).toBeLessThan(64);
+      expect(
+        await toolbar.evaluate(
+          (element) => element.scrollWidth <= element.clientWidth,
+        ),
+      ).toBe(true);
+
+      const shown = await toolbarGroups(page);
+      const more = toolbar.getByRole("button", {
+        name: "More tools",
+        exact: true,
+      });
+      let folded: (string | null)[] = [];
+      if (
+        (await toolbar.getAttribute("data-design-toolbar-layout")) === "folded"
+      ) {
+        await expect(more).toHaveAttribute("aria-haspopup", "menu");
+        await more.click();
+        folded = await page
+          .locator("[data-overflow-entry]")
+          .evaluateAll((rows) =>
+            rows.map((row) => row.getAttribute("data-overflow-entry")),
+          );
+        await page.keyboard.press("Escape");
+        expect(folded.length).toBeGreaterThan(0);
+      } else {
+        await expect(more).toHaveCount(0);
+      }
+      expect([...shown, ...folded]).toEqual([
+        "move",
+        "frame",
+        "shapes",
+        "text",
+        "pen",
+        "comment",
+      ]);
+    });
+  }
+
   test("offers Move, Frame, Shapes, Text, Pen and Comment, each with the menu it needs, and no Agent", async ({
     page,
   }) => {

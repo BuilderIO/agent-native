@@ -23,19 +23,39 @@ import {
   IconSquare,
   IconStar,
 } from "@tabler/icons-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 
-import type { DesignToolbarOption } from "@/components/design/editor/toolbar-controls";
+import type {
+  DesignToolbarOption,
+  DesignToolbarOverflowEntry,
+} from "@/components/design/editor/toolbar-controls";
 import {
   DesignModeTab,
   DesignPenToolIcon,
+  DesignToolbarCompactProvider,
   DesignToolbarMenuTool,
+  DesignToolbarOverflowMenu,
   DesignToolbarTool,
 } from "@/components/design/editor/toolbar-controls";
+import {
+  FULL_TOOLBAR,
+  pickToolbarFold,
+  sameToolbarFold,
+  type ToolbarFold,
+  type ToolbarFoldInput,
+} from "@/components/design/editor/toolbar-fold";
 import { IconText } from "@/components/design/inspector/design-icons";
 import { formatShortcutLabel } from "@/components/design/keyboard-shortcuts";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useApplePlatform } from "@/hooks/use-shortcut-label";
+import { cn } from "@/lib/utils";
 import {
   getActiveFrameGroupTool,
   getActivePenGroupTool,
@@ -152,18 +172,169 @@ function buildToolVariantGroup<Tool extends string>({
   };
 }
 
-function containToolbarWheel(toolbar: HTMLDivElement | null) {
-  if (!toolbar) return;
-  const onWheel = (event: WheelEvent) => {
-    if (
-      !event.ctrlKey &&
-      Math.abs(event.deltaX) > Math.abs(event.deltaY) &&
-      toolbar.scrollWidth <= toolbar.clientWidth
-    )
-      event.preventDefault();
+type FoldableItem = {
+  id: string;
+  node: ReactNode;
+  entry: DesignToolbarOverflowEntry;
+};
+
+const DESIGN_BOTTOM_TOOLBAR_DOCK_ATTRIBUTE = "data-design-bottom-toolbar-dock";
+
+const OVERFLOW_BUTTON_ESTIMATE = 34;
+
+function contentWidth(element: HTMLElement) {
+  const style = getComputedStyle(element);
+  return (
+    element.clientWidth -
+    (parseFloat(style.paddingLeft) || 0) -
+    (parseFloat(style.paddingRight) || 0)
+  );
+}
+
+function naturalWidth(toolbar: HTMLElement) {
+  return toolbar.scrollWidth + (toolbar.offsetWidth - toolbar.clientWidth);
+}
+
+function itemWidth(toolbar: HTMLElement, selector: string, gap: number) {
+  const element = toolbar.querySelector<HTMLElement>(`:scope > ${selector}`);
+  return element ? element.getBoundingClientRect().width + gap : null;
+}
+
+function useToolbarFold({
+  contentKey,
+  itemIds,
+  steps,
+  canCompact,
+}: {
+  contentKey: string;
+  itemIds: string[];
+  steps: ToolbarFoldInput["steps"];
+  canCompact: boolean;
+}) {
+  const [fold, setFold] = useState<ToolbarFold | null>(null);
+  const [measuredKey, setMeasuredKey] = useState(contentKey);
+  if (measuredKey !== contentKey) {
+    setMeasuredKey(contentKey);
+    setFold(null);
+  }
+  const toolbarRef = useRef<HTMLDivElement | null>(null);
+  const metrics = useRef({
+    available: Number.POSITIVE_INFINITY,
+    fixed: 0,
+    overflow: OVERFLOW_BUTTON_ESTIMATE,
+    items: new Map<string, number>(),
+  });
+  const latest = useRef({ fold, itemIds, steps, canCompact });
+  useLayoutEffect(() => {
+    latest.current = { fold, itemIds, steps, canCompact };
+  });
+
+  const pick = useCallback((current: ToolbarFold | null) => {
+    const {
+      itemIds: ids,
+      steps: foldSteps,
+      canCompact: compact,
+    } = latest.current;
+    const { available, fixed, overflow, items } = metrics.current;
+    return pickToolbarFold({
+      available,
+      fixed,
+      overflow,
+      items: ids.map((id) => items.get(id) ?? 0),
+      steps: foldSteps,
+      canCompact: compact,
+      current,
+    });
+  }, []);
+
+  const remeasure = useCallback(
+    (toolbar: HTMLElement, current: ToolbarFold) => {
+      if (current.compact) return;
+      const gap = parseFloat(getComputedStyle(toolbar).columnGap) || 0;
+      const { itemIds: ids } = latest.current;
+      let foldable = 0;
+      for (const id of ids.slice(0, ids.length - current.folded)) {
+        const width = itemWidth(
+          toolbar,
+          `[data-design-toolbar-group="${id}"]`,
+          gap,
+        );
+        if (width !== null) metrics.current.items.set(id, width);
+        foldable += metrics.current.items.get(id) ?? 0;
+      }
+      if (current.folded > 0) {
+        const overflow = itemWidth(
+          toolbar,
+          "[data-design-toolbar-overflow]",
+          gap,
+        );
+        if (overflow !== null) metrics.current.overflow = overflow;
+        foldable += metrics.current.overflow;
+      }
+      metrics.current.fixed = naturalWidth(toolbar) - foldable;
+    },
+    [],
+  );
+
+  useLayoutEffect(() => {
+    if (fold !== null) return;
+    const toolbar = toolbarRef.current;
+    if (!toolbar) return;
+    remeasure(toolbar, FULL_TOOLBAR);
+    const dock =
+      toolbar.closest<HTMLElement>(
+        `[${DESIGN_BOTTOM_TOOLBAR_DOCK_ATTRIBUTE}]`,
+      ) ?? toolbar.parentElement;
+    if (dock) metrics.current.available = contentWidth(dock);
+    setFold(pick(null));
+  }, [fold, pick, remeasure]);
+
+  const attachToolbar = useCallback(
+    (toolbar: HTMLDivElement | null) => {
+      toolbarRef.current = toolbar;
+      if (!toolbar) return;
+      const onWheel = (event: WheelEvent) => {
+        if (
+          !event.ctrlKey &&
+          Math.abs(event.deltaX) > Math.abs(event.deltaY) &&
+          toolbar.scrollWidth <= toolbar.clientWidth
+        )
+          event.preventDefault();
+      };
+      toolbar.addEventListener("wheel", onWheel, { passive: false });
+      const dock =
+        toolbar.closest<HTMLElement>(
+          `[${DESIGN_BOTTOM_TOOLBAR_DOCK_ATTRIBUTE}]`,
+        ) ?? toolbar.parentElement;
+      const observer =
+        typeof ResizeObserver === "undefined"
+          ? null
+          : new ResizeObserver((entries) => {
+              const current = latest.current.fold;
+              if (current === null) return;
+              for (const entry of entries) {
+                if (entry.target === dock)
+                  metrics.current.available = entry.contentRect.width;
+                else remeasure(toolbar, current);
+              }
+              const next = pick(current);
+              if (!sameToolbarFold(current, next)) setFold(next);
+            });
+      if (dock) observer?.observe(dock);
+      observer?.observe(toolbar);
+      return () => {
+        toolbar.removeEventListener("wheel", onWheel);
+        observer?.disconnect();
+      };
+    },
+    [pick, remeasure],
+  );
+
+  return {
+    fold: fold ?? FULL_TOOLBAR,
+    measuring: fold === null,
+    attachToolbar,
   };
-  toolbar.addEventListener("wheel", onWheel, { passive: false });
-  return () => toolbar.removeEventListener("wheel", onWheel);
 }
 
 export function DesignBottomToolbar({
@@ -191,6 +362,7 @@ export function DesignBottomToolbar({
   onInteractComment,
   interactCommentActive = false,
   onCapture,
+  selectCaptureDisabledReason,
   onModeChange,
   showModeTabs,
   zoomControl,
@@ -221,6 +393,7 @@ export function DesignBottomToolbar({
   onInteractComment?: () => void;
   interactCommentActive?: boolean;
   onCapture?: (target: InteractCaptureTarget) => void;
+  selectCaptureDisabledReason?: string | null | undefined;
   onModeChange: (mode: EditorMode) => void;
   showModeTabs: boolean;
   zoomControl?: ReactNode;
@@ -484,96 +657,201 @@ export function DesignBottomToolbar({
       description={group.description}
     />
   );
-  const interact = mode === "interact";
-  const askAgentButton =
-    onAskAgent && (interact || groups.length > 0) ? (
+  const groupItem = (group: ToolbarGroup): FoldableItem => ({
+    id: group.id,
+    node: renderGroup(group),
+    entry: {
+      key: group.id,
+      label: group.options.length > 1 ? group.groupLabel : group.label,
+      icon: group.icon,
+      shortcut: group.primaryShortcut
+        ? shortcut(group.primaryShortcut)
+        : undefined,
+      active: group.active,
+      onSelect: group.onClick,
+      options: group.options,
+    },
+  });
+  const toggleItem = ({
+    id,
+    label,
+    icon,
+    binding,
+    description,
+    disabledReason,
+    active,
+    onSelect,
+  }: {
+    id: string;
+    label: string;
+    icon: ReactNode;
+    binding: string;
+    description?: string;
+    disabledReason?: string | undefined;
+    active: boolean;
+    onSelect: () => void;
+  }): FoldableItem => ({
+    id,
+    node: (
       <DesignToolbarTool
-        key="ask-agent"
-        groupId="ask-agent"
-        active={askAgentActive}
-        label={t("designEditor.tools.askAgent")}
-        icon={<RadiobuttonIcon className="size-4" />}
-        optionsLabel={optionsLabel(t("designEditor.tools.askAgent"))}
+        key={id}
+        groupId={id}
+        active={active}
+        label={label}
+        icon={icon}
+        optionsLabel={optionsLabel(label)}
         options={[]}
-        onPrimary={onAskAgent}
-        primaryShortcut="/"
-        description={t("designEditor.toolHelp.askAgent")}
+        onPrimary={onSelect}
+        primaryShortcut={binding}
+        description={description}
+        disabled={Boolean(disabledReason)}
+        disabledReason={disabledReason}
       />
-    ) : null;
+    ),
+    entry: {
+      key: id,
+      label,
+      icon,
+      shortcut: shortcut(binding),
+      active,
+      disabled: Boolean(disabledReason),
+      disabledReason,
+      onSelect,
+    },
+  });
+  const interact = mode === "interact";
+  const askAgentItem =
+    onAskAgent && (interact || groups.length > 0)
+      ? toggleItem({
+          id: "ask-agent",
+          label: t("designEditor.tools.askAgent"),
+          icon: <RadiobuttonIcon className="size-4" />,
+          binding: "/",
+          description: t("designEditor.toolHelp.askAgent"),
+          active: askAgentActive,
+          onSelect: onAskAgent,
+        })
+      : null;
   const separator = <div className="mx-1 h-6 w-px shrink-0 bg-border" />;
-  const interactTools = interact
-    ? [
-        onSelectToEdit ? (
-          <DesignToolbarTool
-            key="select"
-            groupId="select"
-            active={selectToEditActive}
-            label={t("designEditor.responsiveInteract.selectToEdit")}
-            icon={<CursorArrowIcon className="size-4" />}
-            optionsLabel={optionsLabel(
-              t("designEditor.responsiveInteract.selectToEdit"),
-            )}
-            options={[]}
-            onPrimary={onSelectToEdit}
-            primaryShortcut="V"
-            description={t("designEditor.responsiveInteract.selectToEditHint")}
-          />
-        ) : null,
-        askAgentButton,
-        onInteractComment ? (
-          <DesignToolbarTool
-            key="comment"
-            groupId="comment"
-            active={interactCommentActive}
-            label={t("designEditor.modes.comment")}
-            icon={<IconMessage className="size-4" />}
-            optionsLabel={optionsLabel(t("designEditor.modes.comment"))}
-            options={[]}
-            onPrimary={onInteractComment}
-            primaryShortcut="C"
-            description={t("designEditor.toolHelp.comment")}
-          />
-        ) : null,
-        onCapture ? (
-          <DesignToolbarMenuTool
-            key="capture"
-            groupId="capture"
-            label={t("designEditor.responsiveInteract.capture")}
-            description={t("designEditor.responsiveInteract.captureHint")}
-            icon={<CornersIcon className="size-4" />}
-            heading={t("designEditor.responsiveInteract.capture")}
-            options={(
-              [
-                ["page", "captureWholePage"],
-                ["visible", "captureVisible"],
-                ["pick", "capturePick"],
-              ] as const
-            ).map(([target, key]) => ({
-              key: target,
-              label: t(`designEditor.responsiveInteract.${key}`),
-              icon: null,
-              onSelect: () => onCapture(target),
-            }))}
-          />
-        ) : null,
-      ].filter(Boolean)
-    : [];
-  const toolControls = interact ? (
+  const selectCaptureReason = selectCaptureDisabledReason || undefined;
+  const captureItem = ((): FoldableItem | null => {
+    if (!onCapture) return null;
+    const label = t("designEditor.responsiveInteract.capture");
+    const icon = <CornersIcon className="size-4" />;
+    const options = (
+      [
+        ["page", "captureWholePage"],
+        ["visible", "captureVisible"],
+        ["pick", "capturePick"],
+      ] as const
+    ).map(([target, key]) => ({
+      key: target,
+      label: t(`designEditor.responsiveInteract.${key}`),
+      icon: null,
+      disabled: Boolean(selectCaptureReason),
+      onSelect: () => onCapture(target),
+    }));
+    return {
+      id: "capture",
+      node: (
+        <DesignToolbarMenuTool
+          key="capture"
+          groupId="capture"
+          label={label}
+          description={t("designEditor.responsiveInteract.captureHint")}
+          disabled={Boolean(selectCaptureReason)}
+          disabledReason={selectCaptureReason}
+          icon={icon}
+          heading={label}
+          options={options}
+        />
+      ),
+      entry: {
+        key: "capture",
+        label,
+        icon,
+        options,
+        disabled: Boolean(selectCaptureReason),
+        disabledReason: selectCaptureReason,
+      },
+    };
+  })();
+  const leadingGroups = groups.filter((group) => group.id === "move");
+  const foldableItems: FoldableItem[] = (
+    interact
+      ? [
+          onSelectToEdit
+            ? toggleItem({
+                id: "select",
+                label: t("designEditor.responsiveInteract.selectToEdit"),
+                icon: <CursorArrowIcon className="size-4" />,
+                binding: "V",
+                description: t(
+                  "designEditor.responsiveInteract.selectToEditHint",
+                ),
+                disabledReason: selectCaptureReason,
+                active: selectToEditActive,
+                onSelect: onSelectToEdit,
+              })
+            : null,
+          askAgentItem,
+          onInteractComment
+            ? toggleItem({
+                id: "comment",
+                label: t("designEditor.modes.comment"),
+                icon: <IconMessage className="size-4" />,
+                binding: "C",
+                description: t("designEditor.toolHelp.comment"),
+                active: interactCommentActive,
+                onSelect: onInteractComment,
+              })
+            : null,
+          captureItem,
+        ]
+      : [
+          ...groups
+            .filter((group) => group.id !== "move" && group.id !== "comment")
+            .map(groupItem),
+          askAgentItem,
+          ...groups.filter((group) => group.id === "comment").map(groupItem),
+        ]
+  ).filter((item): item is FoldableItem => item !== null);
+  const canCompact = interact && Boolean(interactControls);
+  const hasToolControls = interact
+    ? Boolean(interactControls) || foldableItems.length > 0
+    : groups.length > 0;
+  const { fold, measuring, attachToolbar } = useToolbarFold({
+    contentKey: [
+      mode,
+      interactControls ? "controls" : "",
+      zoomControl ? "zoom" : "",
+      showModeTabs ? "tabs" : "",
+      ...leadingGroups.map((group) => group.id),
+      ...foldableItems.map((item) => item.id),
+    ].join(" "),
+    itemIds: foldableItems.map((item) => item.id),
+    steps: interact ? "all" : "progressive",
+    canCompact,
+  });
+  const shownCount = foldableItems.length - fold.folded;
+  const foldedEntries = foldableItems
+    .slice(shownCount)
+    .map((item) => item.entry);
+  const toolControls = (
     <>
-      {interactControls}
-      {interactControls && interactTools.length > 0 ? separator : null}
-      {interactTools}
-    </>
-  ) : (
-    <>
-      {groups.filter((group) => group.id !== "comment").map(renderGroup)}
-      {askAgentButton}
-      {groups.filter((group) => group.id === "comment").map(renderGroup)}
+      {interact ? interactControls : leadingGroups.map(renderGroup)}
+      {interact && interactControls && foldableItems.length > 0
+        ? separator
+        : null}
+      {foldableItems.slice(0, shownCount).map((item) => item.node)}
+      {foldedEntries.length > 0 ? (
+        <DesignToolbarOverflowMenu
+          label={t("designEditor.tools.more")}
+          entries={foldedEntries}
+        />
+      ) : null}
     </>
   );
-  const hasToolControls = interact
-    ? Boolean(interactControls) || interactTools.length > 0
-    : groups.length > 0;
 
   const modes: Array<{
     key: EditorMode;
@@ -625,48 +903,56 @@ export function DesignBottomToolbar({
   if (!hasToolControls && !showModeTabs && !zoomControl) return null;
   return (
     <TooltipProvider delayDuration={250}>
-      <div
-        ref={containToolbarWheel}
-        data-design-bottom-toolbar
-        data-design-toolbar-mode={mode === "interact" ? "interact" : "design"}
-        className="pointer-events-auto flex max-w-full flex-wrap items-center justify-center gap-0.5 overflow-x-auto overscroll-x-contain rounded-xl border border-border bg-[var(--design-editor-panel-bg)] p-2 text-foreground shadow-xl"
-      >
-        <input
-          ref={mediaInputRef}
-          type="file"
-          accept="image/*,video/*"
-          multiple
-          className="hidden"
-          disabled={!canUploadMedia}
-          onChange={(event) => {
-            const input = event.currentTarget;
-            const files = Array.from(input.files ?? []);
-            input.value = "";
-            if (files.length > 0) onMediaFiles(files);
-          }}
-        />
-        {toolControls}
-        <FileStorageSetupPopover
-          open={
-            storageSetupOpen && (fileStorageMissing || fileStorageUnavailable)
+      <DesignToolbarCompactProvider value={fold.compact}>
+        <div
+          ref={attachToolbar}
+          data-design-bottom-toolbar
+          data-design-toolbar-mode={mode === "interact" ? "interact" : "design"}
+          data-design-toolbar-layout={
+            fold.compact ? "smallest" : fold.folded > 0 ? "folded" : "full"
           }
-          onOpenChange={setStorageSetupOpen}
-          {...(fileStorageUnavailable
-            ? {
-                status: "unavailable" as const,
-                onRetry: () => void fileUploadStatus.refetch(),
-              }
-            : { status: "missing" as const })}
-        />
+          className={cn(
+            "pointer-events-auto flex items-center gap-0.5 overscroll-x-contain rounded-xl border border-border bg-[var(--design-editor-panel-bg)] p-2 text-foreground shadow-xl",
+            measuring ? "w-max max-w-none" : "max-w-full overflow-x-auto",
+          )}
+        >
+          <input
+            ref={mediaInputRef}
+            type="file"
+            accept="image/*,video/*"
+            multiple
+            className="hidden"
+            disabled={!canUploadMedia}
+            onChange={(event) => {
+              const input = event.currentTarget;
+              const files = Array.from(input.files ?? []);
+              input.value = "";
+              if (files.length > 0) onMediaFiles(files);
+            }}
+          />
+          {toolControls}
+          <FileStorageSetupPopover
+            open={
+              storageSetupOpen && (fileStorageMissing || fileStorageUnavailable)
+            }
+            onOpenChange={setStorageSetupOpen}
+            {...(fileStorageUnavailable
+              ? {
+                  status: "unavailable" as const,
+                  onRetry: () => void fileUploadStatus.refetch(),
+                }
+              : { status: "missing" as const })}
+          />
 
-        {zoom}
-        {modeTabs ? (
-          <>
-            {hasToolControls || zoom ? separator : null}
-            {modeTabs}
-          </>
-        ) : null}
-      </div>
+          {zoom}
+          {modeTabs ? (
+            <>
+              {hasToolControls || zoom ? separator : null}
+              {modeTabs}
+            </>
+          ) : null}
+        </div>
+      </DesignToolbarCompactProvider>
     </TooltipProvider>
   );
 }

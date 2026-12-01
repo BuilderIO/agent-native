@@ -1143,6 +1143,26 @@ export default {
       noScreens: "Ce design n’a aucune page à prévisualiser.",
       unknownScreen: "Cette page ne fait pas partie de ce design.",
     },
+    interactCapture: {
+      unsupportedRunningApp:
+        "Sélectionner et Capturer fonctionnent sur les écrans HTML. Une application en cours d’exécution s’ouvre à sa propre adresse dans Interact, que Design ne peut pas atteindre. Passez en Modifier pour sélectionner ses calques.",
+      unsupportedUrlPage:
+        "Sélectionner et Capturer fonctionnent sur les écrans HTML. Cette page se charge depuis un autre site, que Design ne peut pas lire.",
+      noScreen: "Ouvrez un écran pour utiliser Sélectionner ou Capturer.",
+      notLoaded:
+        "La page n’a pas fini de se charger. Réessayez dans un instant.",
+      tooLarge:
+        "Cette page est trop volumineuse pour être capturée. Essayez What's on screen ou Pick a part.",
+      nothingPicked: "Sélectionnez d’abord une partie de la page.",
+      unreadable: "Impossible de lire la page pour la capturer.",
+      failed: "Impossible de capturer sur le canevas.",
+      captured: "Capturé sur le canevas sous le nom {{name}}",
+      pickPrompt: "Cliquez sur la partie de la page à capturer",
+      layersLoading:
+        "Les calques de cet écran sont encore en cours de chargement. Réessayez dans un instant.",
+      noLayer: "Cette partie de la page n’est pas un calque de cet écran.",
+      pickPath: "Chemin du calque sélectionné",
+    },
     applyToSource: "Appliquer à la source",
     applyToSourcePath: "Appliquer à la source ({{path}})",
     applyToSourceUnavailableCompiled:
@@ -1432,6 +1452,7 @@ export default {
       hand: "Hand",
       scale: "Scale",
       askAgent: "Demander à l’agent",
+      more: "Plus d’outils",
       options: "Options de {{tool}}",
     },
     toolHelp: {

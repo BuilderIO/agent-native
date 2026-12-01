@@ -33,7 +33,6 @@ import { originalPositionFor, TraceMap } from "@jridgewell/trace-mapping";
 import { restoreCanvasImageUrls } from "../../../../shared/canvas-image-url";
 import { designToolClipboardContent } from "../../../../shared/design-tool-markers";
 import {
-  copyExportImageSource,
   isResponsiveExportImage,
   prepareExportImageSource,
   resolveExportImageSource,
@@ -66,6 +65,7 @@ import {
   visualLayersOverlapping,
 } from "../../../../shared/visual-layers";
 import { NATIVE_EDITOR_VIEWPORT_CLIP_RULE } from "./native-region-export";
+import { serializeRuntimeLayerSnapshot as serializeSharedRuntimeLayerSnapshot } from "./runtime-layer-snapshot";
 
 declare var __READ_ONLY__: boolean;
 declare var __TEXT_EDITING_ENABLED__: boolean;
@@ -2286,322 +2286,106 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   ):
     | { ok: true; html: string; nodeCount: number; documentId: string }
     | { ok: false; reason: "snapshot-unavailable" | "snapshot-too-large" } {
-    if (!document.body) return { ok: false, reason: "snapshot-unavailable" };
-    var snapshotFailures: string[] = [];
-
-    function cloneRuntimeStylesheet(
-      sourceNode: HTMLStyleElement | HTMLLinkElement,
-      cloneNode: Element,
-    ): Element {
-      try {
-        if (!sourceNode.sheet) throw new Error("stylesheet unavailable");
-        var cssText = Array.from(sourceNode.sheet.cssRules, function (rule) {
-          return rule.cssText;
-        }).join("\n");
-        if (sourceNode instanceof HTMLStyleElement) {
-          (cloneNode as HTMLStyleElement).textContent = cssText;
-          return cloneNode;
-        }
-        var style = document.createElement("style");
-        Array.from(cloneNode.attributes).forEach(function (attribute) {
-          if (
-            !/^(?:href|rel|crossorigin|integrity|referrerpolicy|fetchpriority|as)$/i.test(
-              attribute.name,
-            )
-          ) {
-            style.setAttribute(attribute.name, attribute.value);
-          }
-        });
-        style.setAttribute(
-          "data-agent-native-stylesheet-base",
-          sourceNode.href,
-        );
-        style.textContent = cssText;
-        return style;
-      } catch (error) {
-        // An opaque linked sheet is still recoverable through the required
-        // resource fetch; inline styles have no equivalent source URL.
-        if (
-          sourceNode instanceof HTMLLinkElement &&
-          sourceNode.href &&
-          error instanceof DOMException &&
-          error.name === "SecurityError"
-        ) {
-          return cloneNode;
-        }
-        if (!snapshotFailures.includes("stylesheet-cssom-unavailable")) {
-          snapshotFailures.push("stylesheet-cssom-unavailable");
-        }
-        return cloneNode;
-      }
-    }
-
-    var sourceNodes = Array.prototype.slice.call(
-      document.body.querySelectorAll("*"),
-    ) as Element[];
-    var cloneBody = document.body.cloneNode(true) as HTMLElement;
-    var cloneNodes = Array.prototype.slice.call(
-      cloneBody.querySelectorAll("*"),
-    ) as Element[];
-    var nodeCount = 0;
-    for (
-      var index = 0;
-      index < sourceNodes.length && index < cloneNodes.length;
-      index += 1
-    ) {
-      var sourceNode = sourceNodes[index];
-      var cloneNode = cloneNodes[index];
-      var sourceIsStylesheet =
-        sourceNode instanceof HTMLStyleElement ||
-        (sourceNode instanceof HTMLLinkElement &&
-          sourceNode.relList.contains("stylesheet"));
-      if (
-        excludedRoot?.contains(sourceNode) ||
-        (!isRuntimeLayerVisualNode(sourceNode) && !sourceIsStylesheet)
-      ) {
-        cloneNode.setAttribute("data-an-runtime-layer-remove", "true");
-        continue;
-      }
-      if (!isRuntimeLayerVisualNode(sourceNode)) {
-        if (
-          sourceNode instanceof HTMLStyleElement ||
-          sourceNode instanceof HTMLLinkElement
-        ) {
-          var clonedStylesheet = cloneRuntimeStylesheet(sourceNode, cloneNode);
-          if (clonedStylesheet !== cloneNode)
-            cloneNode.replaceWith(clonedStylesheet);
-        }
-        continue;
-      }
-      var runtimeNodeId = ensureRuntimeLayerNodeId(sourceNode);
-      cloneNode.setAttribute("data-agent-native-node-id", runtimeNodeId);
-      cloneNode.removeAttribute("data-agent-native-runtime-locked");
-      if (
-        sourceNode instanceof HTMLInputElement &&
-        cloneNode instanceof HTMLInputElement
-      ) {
-        if (sourceNode.type === "file") {
-          if (sourceNode.files?.length) {
-            snapshotFailures.push("form-state-unavailable");
-          }
-        } else if (sourceNode.type !== "hidden") {
-          var inputValue =
-            sourceNode.type === "password"
-              ? "x".repeat(sourceNode.value.length)
-              : sourceNode.value;
-          cloneNode.setAttribute("value", inputValue);
-          if (sourceNode.checked) cloneNode.setAttribute("checked", "");
-          else cloneNode.removeAttribute("checked");
-          if (sourceNode.indeterminate) {
-            snapshotFailures.push("form-state-unavailable");
-          }
-        }
-      } else if (
-        sourceNode instanceof HTMLTextAreaElement &&
-        cloneNode instanceof HTMLTextAreaElement
-      ) {
-        cloneNode.textContent = sourceNode.value;
-      } else if (
-        sourceNode instanceof HTMLOptionElement &&
-        cloneNode instanceof HTMLOptionElement
-      ) {
-        if (sourceNode.selected) cloneNode.setAttribute("selected", "");
-        else cloneNode.removeAttribute("selected");
-      }
-      if (
-        sourceNode instanceof HTMLVideoElement ||
-        (sourceNode instanceof HTMLAudioElement && sourceNode.controls)
-      ) {
-        snapshotFailures.push("visual-media");
-      }
-      if (sourceNode instanceof HTMLCanvasElement) {
-        snapshotFailures.push("canvas-unavailable");
-      }
-      if (sourceNode instanceof HTMLIFrameElement) {
-        snapshotFailures.push("embedded-document-unavailable");
-      }
-      if (sourceNode.localName === "foreignobject") {
-        snapshotFailures.push("foreign-object-unavailable");
-      }
-      if (
-        sourceNode instanceof HTMLImageElement &&
-        cloneNode instanceof HTMLImageElement
-      ) {
-        var preparedImage = preparedImageSources?.get(sourceNode);
-        copyExportImageSource(preparedImage || sourceNode, cloneNode);
-        if (unavailableImageSources?.has(sourceNode)) {
-          snapshotFailures.push("image-unavailable");
-        }
-      }
-      var provenance = elementDebugProvenance(sourceNode);
-      if (provenance.sourceFile) {
-        if (provenance.framework) {
-          cloneNode.setAttribute("data-source-framework", provenance.framework);
-        }
-        cloneNode.setAttribute("data-source-file", provenance.sourceFile);
-        cloneNode.setAttribute("data-source-line", String(provenance.line));
-        if (provenance.method) {
-          cloneNode.setAttribute("data-source-method", provenance.method);
-        }
-        if (provenance.column) {
-          cloneNode.setAttribute(
-            "data-source-column",
-            String(provenance.column),
+    var snapshot = serializeSharedRuntimeLayerSnapshot(
+      {
+        isVisualNode: isRuntimeLayerVisualNode,
+        nodeIdFor: ensureRuntimeLayerNodeId,
+        isBridgeHeadStyle: function (style) {
+          return (
+            style.hasAttribute("data-agent-native-editor-chrome-style") ||
+            style.hasAttribute("data-agent-native-runtime-state-previews") ||
+            style.hasAttribute("data-agent-native-editing-safety-style")
           );
-        }
-        if (provenance.component) {
-          cloneNode.setAttribute("data-component-name", provenance.component);
-        }
-        var runtimeComponent = runtimeComponentIdentityForElement(
-          sourceNode,
-          provenance,
-          runtimeNodeId,
-        );
-        if (runtimeComponent) {
-          cloneNode.setAttribute(
-            "data-agent-native-runtime-component-id",
-            runtimeComponent.componentId,
-          );
-          cloneNode.setAttribute(
-            "data-agent-native-runtime-instance-id",
-            runtimeComponent.instanceId,
-          );
-          cloneNode.setAttribute(
-            "data-agent-native-runtime-component-capability",
-            runtimeComponent.writeCapability,
-          );
-        }
-        if (provenance.ownerSourceFile) {
-          cloneNode.setAttribute(
-            "data-source-owner-file",
-            provenance.ownerSourceFile,
-          );
-          cloneNode.setAttribute(
-            "data-source-owner-line",
-            String(provenance.ownerLine),
-          );
-          if (provenance.ownerColumn) {
-            cloneNode.setAttribute(
-              "data-source-owner-column",
-              String(provenance.ownerColumn),
+        },
+        decorateClone: function (source, clone, nodeId) {
+          var provenance = elementDebugProvenance(source);
+          if (provenance.sourceFile) {
+            if (provenance.framework) {
+              clone.setAttribute("data-source-framework", provenance.framework);
+            }
+            clone.setAttribute("data-source-file", provenance.sourceFile);
+            clone.setAttribute("data-source-line", String(provenance.line));
+            if (provenance.method) {
+              clone.setAttribute("data-source-method", provenance.method);
+            }
+            if (provenance.column) {
+              clone.setAttribute(
+                "data-source-column",
+                String(provenance.column),
+              );
+            }
+            if (provenance.component) {
+              clone.setAttribute("data-component-name", provenance.component);
+            }
+            var runtimeComponent = runtimeComponentIdentityForElement(
+              source,
+              provenance,
+              nodeId,
+            );
+            if (runtimeComponent) {
+              clone.setAttribute(
+                "data-agent-native-runtime-component-id",
+                runtimeComponent.componentId,
+              );
+              clone.setAttribute(
+                "data-agent-native-runtime-instance-id",
+                runtimeComponent.instanceId,
+              );
+              clone.setAttribute(
+                "data-agent-native-runtime-component-capability",
+                runtimeComponent.writeCapability,
+              );
+            }
+            if (provenance.ownerSourceFile) {
+              clone.setAttribute(
+                "data-source-owner-file",
+                provenance.ownerSourceFile,
+              );
+              clone.setAttribute(
+                "data-source-owner-line",
+                String(provenance.ownerLine),
+              );
+              if (provenance.ownerColumn) {
+                clone.setAttribute(
+                  "data-source-owner-column",
+                  String(provenance.ownerColumn),
+                );
+              }
+              if (provenance.ownerComponentName) {
+                clone.setAttribute(
+                  "data-source-owner-component",
+                  provenance.ownerComponentName,
+                );
+              }
+              if (provenance.ownerMethod) {
+                clone.setAttribute(
+                  "data-source-owner-method",
+                  provenance.ownerMethod,
+                );
+              }
+            }
+            if (provenance.ownerKey) {
+              clone.setAttribute("data-source-owner-key", provenance.ownerKey);
+            }
+          } else if (provenance.unavailableReason) {
+            clone.setAttribute(
+              "data-source-unavailable",
+              provenance.unavailableReason,
             );
           }
-          if (provenance.ownerComponentName) {
-            cloneNode.setAttribute(
-              "data-source-owner-component",
-              provenance.ownerComponentName,
-            );
-          }
-          if (provenance.ownerMethod) {
-            cloneNode.setAttribute(
-              "data-source-owner-method",
-              provenance.ownerMethod,
-            );
-          }
-        }
-        if (provenance.ownerKey) {
-          cloneNode.setAttribute("data-source-owner-key", provenance.ownerKey);
-        }
-      } else if (provenance.unavailableReason) {
-        cloneNode.setAttribute(
-          "data-source-unavailable",
-          provenance.unavailableReason,
-        );
-      }
-      nodeCount += 1;
-    }
-    cloneBody
-      .querySelectorAll("[data-an-runtime-layer-remove]")
-      .forEach(function (node) {
-        node.remove();
-      });
-    cloneBody
-      .querySelectorAll(
-        "script,template,noscript,meta,title,iframe,object,embed,base,foreignObject,video,audio,source,track,animate,set,link:not([rel~='stylesheet'])",
-      )
-      .forEach(function (node) {
-        node.remove();
-      });
-    [cloneBody]
-      .concat(
-        Array.prototype.slice.call(
-          cloneBody.querySelectorAll("*"),
-        ) as Element[],
-      )
-      .forEach(function (node: Element) {
-        Array.prototype.slice.call(node.attributes).forEach(function (
-          attribute: Attr,
-        ) {
-          var name = String(attribute.name || "").toLowerCase();
-          var value = String(attribute.value || "");
-          if (
-            name.indexOf("on") === 0 ||
-            name === "srcdoc" ||
-            name === "autofocus" ||
-            name === "action" ||
-            name === "formaction" ||
-            /javascript\s*:/i.test(value)
-          ) {
-            node.removeAttribute(attribute.name);
-          }
-        });
-      });
-    cloneBody.setAttribute(
-      "data-agent-native-node-id",
-      ensureRuntimeLayerNodeId(document.body),
+        },
+      },
+      {
+        excludedRoot: excludedRoot,
+        preparedImageSources: preparedImageSources,
+        unavailableImageSources: unavailableImageSources,
+      },
     );
-    cloneBody.setAttribute("data-an-runtime-layer-snapshot", "true");
-    var cloneHtml = document.documentElement.cloneNode(false) as HTMLElement;
-    var cloneHead = document.createElement("head");
-    Array.from(document.head?.children ?? []).forEach(function (node) {
-      if (
-        node instanceof HTMLStyleElement &&
-        (node.hasAttribute("data-agent-native-editor-chrome-style") ||
-          node.hasAttribute("data-agent-native-runtime-state-previews") ||
-          node.hasAttribute("data-agent-native-editing-safety-style"))
-      ) {
-        return;
-      }
-      if (
-        node instanceof HTMLStyleElement ||
-        (node instanceof HTMLLinkElement && node.relList.contains("stylesheet"))
-      ) {
-        if (
-          (node instanceof HTMLStyleElement && node.sheet?.disabled) ||
-          (node instanceof HTMLLinkElement && node.disabled)
-        ) {
-          return;
-        }
-        var cloneNode = node.cloneNode(true) as Element;
-        cloneHead.appendChild(cloneRuntimeStylesheet(node, cloneNode));
-      }
-    });
-    Array.from(document.adoptedStyleSheets ?? []).forEach(function (sheet) {
-      try {
-        var adoptedStyle = document.createElement("style");
-        adoptedStyle.textContent = Array.from(sheet.cssRules, function (rule) {
-          return rule.cssText;
-        }).join("\n");
-        cloneHead.appendChild(adoptedStyle);
-      } catch {
-        snapshotFailures.push("adopted-stylesheet-unavailable");
-      }
-    });
-    if (snapshotFailures.length > 0) {
-      cloneHtml.setAttribute(
-        "data-agent-native-export-resource-failures",
-        snapshotFailures.join(","),
-      );
-    }
-    cloneHtml.appendChild(cloneHead);
-    cloneHtml.appendChild(cloneBody);
-    var html = "<!doctype html>" + cloneHtml.outerHTML; // i18n-ignore serialized runtime-layer HTML payload, not visible UI copy
-    if (html.length > 2_000_000)
-      return { ok: false, reason: "snapshot-too-large" };
+    if (!snapshot.ok) return snapshot;
     return {
       ok: true,
-      html: html,
-      nodeCount: nodeCount,
+      html: snapshot.html,
+      nodeCount: snapshot.nodeCount,
       documentId: runtimeDocumentId,
     };
   }

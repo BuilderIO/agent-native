@@ -1150,6 +1150,26 @@ export default {
       noScreens: "Dieses Design hat keine Seiten für die Vorschau.",
       unknownScreen: "Diese Seite gehört nicht zu diesem Design.",
     },
+    interactCapture: {
+      unsupportedRunningApp:
+        "Auswählen und Erfassen funktionieren bei HTML-Screens. Eine laufende App öffnet sich unter ihrer eigenen Adresse in Interact, und dorthin kann Design nicht zugreifen. Wechsle zu Bearbeiten, um ihre Ebenen auszuwählen.",
+      unsupportedUrlPage:
+        "Auswählen und Erfassen funktionieren bei HTML-Screens. Diese Seite wird von einer anderen Website geladen, und Design kann sie nicht lesen.",
+      noScreen: "Öffne einen Screen, um Auswählen oder Erfassen zu verwenden.",
+      notLoaded:
+        "Die Seite ist noch nicht vollständig geladen. Versuch es gleich noch einmal.",
+      tooLarge:
+        "Diese Seite ist zu groß zum Erfassen. Probiere What's on screen oder Pick a part.",
+      nothingPicked: "Wähle zuerst einen Teil der Seite aus.",
+      unreadable: "Die Seite konnte zum Erfassen nicht gelesen werden.",
+      failed: "Konnte nicht auf die Zeichenfläche erfassen.",
+      captured: "Auf die Zeichenfläche erfasst als {{name}}",
+      pickPrompt: "Klicke auf den Teil der Seite, den du erfassen möchtest",
+      layersLoading:
+        "Die Ebenen dieses Screens werden noch geladen. Wähle in einem Moment erneut aus.",
+      noLayer: "Dieser Teil der Seite ist keine Ebene dieses Screens.",
+      pickPath: "Pfad der ausgewählten Ebene",
+    },
     applyToSource: "Auf Quelle anwenden",
     applyToSourcePath: "Auf Quelle anwenden ({{path}})",
     applyToSourceUnavailableCompiled:
@@ -1439,6 +1459,7 @@ export default {
       hand: "Hand",
       scale: "Scale",
       askAgent: "Agent fragen",
+      more: "Weitere Werkzeuge",
       options: "Optionen für {{tool}}",
     },
     toolHelp: {

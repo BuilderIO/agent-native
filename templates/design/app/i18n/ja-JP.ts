@@ -1139,6 +1139,26 @@ export default {
       noScreens: "このデザインにはプレビューできるページがありません。",
       unknownScreen: "そのページはこのデザインに含まれていません。",
     },
+    interactCapture: {
+      unsupportedRunningApp:
+        "選択とキャプチャは HTML 画面で使えます。実行中のアプリは Interact 内の独自のアドレスで開くため、Design からアクセスできません。レイヤーを選択するには編集に切り替えてください。",
+      unsupportedUrlPage:
+        "選択とキャプチャは HTML 画面で使えます。このページは別のサイトから読み込まれているため、Design では読み取れません。",
+      noScreen: "選択またはキャプチャを使うには、画面を開いてください。",
+      notLoaded:
+        "ページの読み込みがまだ完了していません。少し待ってから再試行してください。",
+      tooLarge:
+        "このページは大きすぎてキャプチャできません。What's on screen または Pick a part を試してください。",
+      nothingPicked: "先にページの一部を選択してください。",
+      unreadable: "キャプチャするためのページを読み取れませんでした。",
+      failed: "キャンバスへのキャプチャに失敗しました。",
+      captured: "{{name}} としてキャンバスにキャプチャしました",
+      pickPrompt: "キャプチャするページの部分をクリックしてください",
+      layersLoading:
+        "この画面のレイヤーはまだ読み込み中です。少し待ってから選び直してください。",
+      noLayer: "ページのその部分は、この画面のレイヤーではありません。",
+      pickPath: "選択したレイヤーのパス",
+    },
     applyToSource: "ソースに適用",
     applyToSourcePath: "ソースに適用（{{path}}）",
     applyToSourceUnavailableCompiled:
@@ -1425,6 +1445,7 @@ export default {
       hand: "Hand",
       scale: "Scale",
       askAgent: "エージェントに質問",
+      more: "その他のツール",
       options: "{{tool}}のオプション",
     },
     toolHelp: {

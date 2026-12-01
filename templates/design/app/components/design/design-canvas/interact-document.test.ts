@@ -32,6 +32,13 @@ const PAGE = `<!doctype html><html><head><meta charset="utf-8"><title>Home</titl
 
 const FRAGMENT = `<main><h1>Fragment</h1></main>`;
 
+function withoutCaptureBridge(html: string): string {
+  return html.replace(
+    /<script data-agent-native-interact-capture-bridge>[\s\S]*?<\/script>/,
+    "",
+  );
+}
+
 function scriptTags(html: string): string[] {
   return html.match(/<script\b[^>]*>/gi) ?? [];
 }
@@ -51,29 +58,33 @@ describe("buildInteractPreviewDocument", () => {
     expect(doc).toContain('<a href="/pricing">Pricing</a>');
   });
 
-  it("carries the theme, links and tweaks bridges", () => {
+  it("carries the theme, links, tweaks and capture bridges", () => {
     const doc = build(PAGE);
     expect(doc).toContain("data-agent-native-preview-theme-bridge");
     expect(doc).toContain("data-agent-native-interact-links-bridge");
     expect(doc).toContain("data-agent-native-interact-tweaks-bridge");
+    expect(doc).toContain("data-agent-native-interact-capture-bridge");
   });
 
   it("carries no editor-only bridge", () => {
-    for (const html of [build(PAGE), build(FRAGMENT)]) {
+    for (const html of [build(PAGE), build(FRAGMENT)].map(
+      withoutCaptureBridge,
+    )) {
       for (const marker of EDITOR_ONLY_MARKERS) {
         expect(html, marker).not.toContain(marker);
       }
     }
   });
 
-  it("adds exactly the three bridges and the session replay probe to the design's own scripts", () => {
+  it("adds exactly the four bridges and the session replay probe to the design's own scripts", () => {
     const all = scriptTags(build(PAGE));
     expect(scriptTags(PAGE)).toHaveLength(2);
-    expect(all).toHaveLength(2 + 4);
+    expect(all).toHaveLength(2 + 5);
     expect(all.filter((tag) => tag.includes("-bridge"))).toEqual([
       "<script data-agent-native-preview-theme-bridge>",
       "<script data-agent-native-interact-links-bridge>",
       "<script data-agent-native-interact-tweaks-bridge>",
+      "<script data-agent-native-interact-capture-bridge>",
     ]);
     expect(all.filter((tag) => tag === "<script>")).toHaveLength(1);
   });

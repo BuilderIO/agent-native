@@ -1118,6 +1118,25 @@ export default {
       noScreens: "لا يحتوي هذا التصميم على صفحات للمعاينة.",
       unknownScreen: "هذه الصفحة ليست جزءًا من هذا التصميم.",
     },
+    interactCapture: {
+      unsupportedRunningApp:
+        "يعمل التحديد والالتقاط على شاشات HTML. يفتح التطبيق الجاري تشغيله عنوانه الخاص داخل Interact، وهو عنوان لا يصل إليه Design. انتقل إلى وضع التحرير لتحديد طبقاته.",
+      unsupportedUrlPage:
+        "يعمل التحديد والالتقاط على شاشات HTML. تُحمَّل هذه الصفحة من موقع آخر، ولا يستطيع Design قراءتها.",
+      noScreen: "افتح شاشة لاستخدام التحديد أو الالتقاط.",
+      notLoaded: "لم تنتهِ الصفحة من التحميل. حاول مرة أخرى بعد لحظة.",
+      tooLarge:
+        "هذه الصفحة كبيرة جدًا على الالتقاط. جرّب What's on screen أو Pick a part.",
+      nothingPicked: "اختر جزءًا من الصفحة أولًا.",
+      unreadable: "تعذّرت قراءة الصفحة لالتقاطها.",
+      failed: "تعذّر الالتقاط إلى اللوحة.",
+      captured: "تم الالتقاط إلى اللوحة باسم {{name}}",
+      pickPrompt: "انقر على الجزء الذي تريد التقاطه من الصفحة",
+      layersLoading:
+        "طبقات هذه الشاشة ما زالت قيد التحميل. اختر مرة أخرى بعد لحظة.",
+      noLayer: "ذلك الجزء من الصفحة ليس طبقة في هذه الشاشة.",
+      pickPath: "مسار الطبقة المختارة",
+    },
     applyToSource: "تطبيق على المصدر",
     applyToSourcePath: "تطبيق على المصدر ({{path}})",
     applyToSourceUnavailableCompiled:
@@ -1391,6 +1410,7 @@ export default {
       hand: "Hand",
       scale: "Scale",
       askAgent: "اسأل الوكيل",
+      more: "أدوات أخرى",
       options: "خيارات {{tool}}",
     },
     toolHelp: {

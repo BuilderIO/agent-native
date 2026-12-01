@@ -1134,6 +1134,26 @@ export default {
       noScreens: "Este design não tem páginas para visualizar.",
       unknownScreen: "Essa página não faz parte deste design.",
     },
+    interactCapture: {
+      unsupportedRunningApp:
+        "Selecionar e Capturar funcionam em telas HTML. Um app em execução abre no próprio endereço dentro do Interact, que o Design não consegue acessar. Mude para Editar para selecionar as camadas dele.",
+      unsupportedUrlPage:
+        "Selecionar e Capturar funcionam em telas HTML. Esta página é carregada de outro site, que o Design não consegue ler.",
+      noScreen: "Abra uma tela para usar Selecionar ou Capturar.",
+      notLoaded:
+        "A página ainda não terminou de carregar. Tente novamente em instantes.",
+      tooLarge:
+        "Esta página é grande demais para capturar. Tente What's on screen ou Pick a part.",
+      nothingPicked: "Selecione primeiro uma parte da página.",
+      unreadable: "Não foi possível ler a página para capturá-la.",
+      failed: "Não foi possível capturar no canvas.",
+      captured: "Capturado no canvas como {{name}}",
+      pickPrompt: "Clique na parte da página que você quer capturar",
+      layersLoading:
+        "As camadas desta tela ainda estão carregando. Selecione novamente em instantes.",
+      noLayer: "Essa parte da página não é uma camada desta tela.",
+      pickPath: "Caminho da camada selecionada",
+    },
     applyToSource: "Aplicar à origem",
     applyToSourcePath: "Aplicar à origem ({{path}})",
     applyToSourceUnavailableCompiled:
@@ -1422,6 +1442,7 @@ export default {
       hand: "Hand",
       scale: "Scale",
       askAgent: "Perguntar ao agente",
+      more: "Mais ferramentas",
       options: "Opções de {{tool}}",
     },
     toolHelp: {

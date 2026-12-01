@@ -131,20 +131,27 @@ function stripSourceRanges(html: string, ranges: SourceRange[]): string {
     );
 }
 
-export function sanitizeMarkup(html: string): string {
+const STRIPPED_ELEMENTS = "script|style|iframe|object|embed|link|meta|base";
+const STRIPPED_ELEMENTS_KEEPING_STYLES =
+  "script|iframe|object|embed|link|meta|base";
+
+export function sanitizeMarkup(
+  html: string,
+  options: { keepStyleElements?: boolean } = {},
+): string {
+  const stripped = options.keepStyleElements
+    ? STRIPPED_ELEMENTS_KEEPING_STYLES
+    : STRIPPED_ELEMENTS;
   const withoutUnsafeUrlAttributes = stripSourceRanges(
     html,
     unsafeUrlAttributeRanges(html),
   );
   return withoutUnsafeUrlAttributes
     .replace(
-      /<\s*(script|style|iframe|object|embed|link|meta|base)\b[\s\S]*?<\s*\/\s*\1\s*>/gi,
+      new RegExp(`<\\s*(${stripped})\\b[\\s\\S]*?<\\s*\\/\\s*\\1\\s*>`, "gi"),
       "",
     )
-    .replace(
-      /<\s*(script|style|iframe|object|embed|link|meta|base)\b[^>]*\/?\s*>/gi,
-      "",
-    )
+    .replace(new RegExp(`<\\s*(${stripped})\\b[^>]*\\/?\\s*>`, "gi"), "")
     .replace(/\s+on[A-Za-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/g, "")
     .replace(
       /\s+(href|src|xlink:href)\s*=\s*(?:(["'])\s*(?:javascript|vbscript|data):[\s\S]*?\2|(?:javascript|vbscript|data):[^\s>]*)/gi,

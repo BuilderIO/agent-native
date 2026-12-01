@@ -1305,6 +1305,24 @@ export default {
           "響應式編輯預設會影響此中斷點及更小尺寸。可在中斷點控制旁變更範圍。",
       },
     },
+    interactCapture: {
+      unsupportedRunningApp:
+        "選取和擷取適用於 HTML 畫面。正在執行的應用程式會在 Interact 中以自己的位址開啟，Design 無法存取。若要選取其圖層，請切換到編輯。",
+      unsupportedUrlPage:
+        "選取和擷取適用於 HTML 畫面。此頁面從其他網站載入，Design 無法讀取。",
+      noScreen: "開啟畫面後即可使用選取或擷取。",
+      notLoaded: "頁面尚未載入完成，請稍後再試。",
+      tooLarge:
+        "此頁面過大，無法擷取。請嘗試 What's on screen 或 Pick a part。",
+      nothingPicked: "請先選取頁面的一部分。",
+      unreadable: "無法讀取頁面以進行擷取。",
+      failed: "無法擷取到畫布。",
+      captured: "已擷取到畫布，名稱為 {{name}}",
+      pickPrompt: "點選要擷取的頁面部分",
+      layersLoading: "此畫面的圖層仍在載入，請稍後再選取。",
+      noLayer: "頁面的該部分不是此畫面的圖層。",
+      pickPath: "已選取圖層路徑",
+    },
     applyToSource: "套用至來源",
     applyToSourcePath: "套用至來源（{{path}}）",
     applyToSourceUnavailableCompiled:
@@ -1577,6 +1595,7 @@ export default {
       hand: "手形",
       scale: "縮放",
       askAgent: "詢問代理",
+      more: "更多工具",
       options: "{{tool}}選項",
     },
     toolHelp: {

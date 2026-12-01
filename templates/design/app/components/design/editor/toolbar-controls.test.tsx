@@ -8,6 +8,7 @@ import {
   DesignModeTab,
   DesignToolbarButton,
   DesignToolbarMenuTool,
+  DesignToolbarOverflowMenu,
   DesignToolbarTool,
   type DesignToolbarOption,
 } from "./toolbar-controls";
@@ -83,6 +84,30 @@ async function openMenu() {
 }
 
 describe("DesignToolbarTool", () => {
+  it("is disabled with the reason as its help line, and does not run", async () => {
+    const onPrimary = vi.fn();
+    await renderTool({
+      label: "Select to edit",
+      onPrimary,
+      description: "Click an element to edit it",
+      disabled: true,
+      disabledReason: "Open a design screen to use this",
+    });
+
+    const tool = must(
+      container.querySelector<HTMLButtonElement>(
+        'button[aria-label="Select to edit"]',
+      ),
+    );
+    expect(tool.disabled).toBe(true);
+    await act(async () => tool.click());
+    expect(onPrimary).not.toHaveBeenCalled();
+    const tooltip = must(container.querySelector("[data-tooltip]"));
+    expect(tooltip.textContent).toBe(
+      "Select to editOpen a design screen to use this",
+    );
+  });
+
   it("is a 32px tool and a 16px chevron on a 1px seam", async () => {
     await renderTool();
 
@@ -301,5 +326,123 @@ describe("DesignToolbarMenuTool", () => {
     ]);
     await act(async () => must(items[0]).click());
     expect(onSelect).toHaveBeenCalledOnce();
+  });
+});
+
+describe("DesignToolbarOverflowMenu", () => {
+  it("lists a disabled row with its reason on hover, and does not run it", async () => {
+    const onSelect = vi.fn();
+    await act(async () =>
+      root.render(
+        <DesignToolbarOverflowMenu
+          label="More tools"
+          entries={[
+            {
+              key: "select",
+              label: "Select to edit",
+              icon: null,
+              shortcut: "V",
+              disabled: true,
+              disabledReason: "Open a design screen to use this",
+              onSelect,
+            },
+          ]}
+        />,
+      ),
+    );
+    const trigger = must(
+      container.querySelector<HTMLButtonElement>(
+        'button[aria-label="More tools"]',
+      ),
+    );
+    await act(async () => {
+      trigger.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+      );
+    });
+
+    const row = must(
+      document.body.querySelector<HTMLElement>(
+        '[data-overflow-entry="select"]',
+      ),
+    );
+    expect(row.getAttribute("data-disabled")).not.toBeNull();
+    expect(
+      Array.from(document.body.querySelectorAll("[data-tooltip]")).map(
+        (tooltip) => tooltip.textContent,
+      ),
+    ).toContain("Open a design screen to use this");
+    await act(async () => row.click());
+    expect(onSelect).not.toHaveBeenCalled();
+  });
+
+  it("is a More tools menu button whose rows carry the shortcut and a check while on", async () => {
+    const onComment = vi.fn();
+    await act(async () =>
+      root.render(
+        <DesignToolbarOverflowMenu
+          label="More tools"
+          entries={[
+            {
+              key: "select",
+              label: "Select to edit",
+              icon: null,
+              shortcut: "V",
+              active: true,
+              onSelect: vi.fn(),
+            },
+            {
+              key: "comment",
+              label: "Comment",
+              icon: null,
+              shortcut: "C",
+              onSelect: onComment,
+            },
+            {
+              key: "capture",
+              label: "Capture to the canvas",
+              icon: null,
+              options: [option("page"), option("visible"), option("pick")],
+            },
+          ]}
+        />,
+      ),
+    );
+    const trigger = must(
+      container.querySelector<HTMLButtonElement>(
+        'button[aria-label="More tools"]',
+      ),
+    );
+    expect(container.querySelector("[data-tooltip]")?.textContent).toBe(
+      "More tools",
+    );
+    expect(trigger.getAttribute("aria-haspopup")).toBe("menu");
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+
+    await act(async () => {
+      trigger.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+      );
+    });
+
+    expect(trigger.getAttribute("aria-expanded")).toBe("true");
+    const rows = Array.from(
+      document.body.querySelectorAll<HTMLElement>("[data-overflow-entry]"),
+    );
+    expect(rows.map((row) => row.dataset.overflowEntry)).toEqual([
+      "select",
+      "comment",
+      "capture",
+    ]);
+    const [select, comment, capture] = rows;
+    expect(must(select).getAttribute("aria-current")).toBe("true");
+    expect(must(select).querySelector("svg")).not.toBeNull();
+    expect(must(select).textContent).toBe("Select to editV");
+    expect(must(comment).getAttribute("aria-current")).toBeNull();
+    expect(must(comment).querySelector("svg")).toBeNull();
+    expect(must(capture).getAttribute("aria-haspopup")).toBe("menu");
+
+    await act(async () => must(comment).click());
+    expect(onComment).toHaveBeenCalledOnce();
   });
 });

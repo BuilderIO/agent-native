@@ -82,6 +82,7 @@ import type { EditorLayoutAndStructure } from "./use-editor-layout-and-structure
 import type { EditorLiveEditsAndPresence } from "./use-editor-live-edits-and-presence";
 import type { EditorSelectionAndStyles } from "./use-editor-selection-and-styles";
 import type { EditorToolsAndVectors } from "./use-editor-tools-and-vectors";
+import { useInteractCapture } from "./use-interact-capture";
 
 function readRenderedLayerInfo(
   owner: {
@@ -202,6 +203,7 @@ export function useEditorLayerActions({
     id,
     isSignedIn,
     queryClient,
+    mode,
     setMode,
     setActiveTool,
     viewMode,
@@ -314,6 +316,7 @@ export function useEditorLayerActions({
     setRuntimeLayerRenameRequest,
   } = editorEditCommands;
   const {
+    codeLayerModelsByFile,
     codeLayerOwnerByNodeId,
     effectiveCodeLayerState,
     visualScreenFileIds,
@@ -1112,6 +1115,7 @@ export function useEditorLayerActions({
         currentSelectedIds?: string[];
         id: string;
         range: boolean;
+        preserveMode?: boolean;
       },
     ) => {
       if (!sameStringIds(selectedLayerIdsStateRef.current, ids)) {
@@ -1582,8 +1586,27 @@ export function useEditorLayerActions({
     },
     [boardFileId, handleScreenElementMarqueeSelect],
   );
+  const interactCapture = useInteractCapture({
+    t,
+    designId: id,
+    interactActive: mode === "interact",
+    singleScreenView: viewMode === "single",
+    activeScreen: activeOverviewScreen,
+    canEditDesign,
+    getFileModel: (fileId) =>
+      codeLayerModelsByFile.find((model) => model.fileId === fileId) ?? null,
+    selectLayer: (layerId) =>
+      handleLayerSelectionChange([layerId], {
+        additive: false,
+        id: layerId,
+        range: false,
+        preserveMode: true,
+      }),
+    setActiveFileId,
+  });
 
   return {
+    interactCapture,
     publishWaitlistJoined,
     joiningPublishWaitlist,
     publishWaitlistError,

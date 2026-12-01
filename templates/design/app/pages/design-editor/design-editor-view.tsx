@@ -104,6 +104,7 @@ import { type EditorMode } from "./types";
 import { renderEditorCanvasArea } from "./view/editor-canvas-area";
 import { renderEditorDialogs } from "./view/editor-dialogs";
 import { DesignFirstOutputNextStep } from "./view/first-output-next-step";
+import { InteractPickTag } from "./view/interact-pick-tag";
 import { renderLeftSidebar } from "./view/left-sidebar";
 import { renderMinimalPageSwitcher } from "./view/minimal-page-switcher";
 import {
@@ -422,6 +423,7 @@ export function renderDesignEditorView({
     activeLocalhostWriteExtension,
     activeLocalhostSourceSnapshotHtml,
     handleToggleHiddenForSelection,
+    interactCapture,
   } = editorLayerActions;
   const {
     frameToolDraws,
@@ -1470,6 +1472,7 @@ export function renderDesignEditorView({
           !questionFlowActive &&
           !leftDrawerCoversCanvas && (
             <div
+              data-design-bottom-toolbar-dock
               className="pointer-events-none fixed bottom-4 z-[70] flex justify-center px-2 md:px-4"
               style={{ left: chromeInsetLeft, right: dockedInspectorInset }}
             >
@@ -1516,6 +1519,14 @@ export function renderDesignEditorView({
                     onAskAgent={askAgent.onAskAgent}
                     askAgentActive={askAgent.askAgentActive}
                     interactControls={interactBrowserControls}
+                    onSelectToEdit={interactCapture.toggleSelect}
+                    selectCaptureDisabledReason={
+                      interactCapture.selectCaptureDisabledReason
+                    }
+                    selectToEditActive={interactCapture.selectActive}
+                    {...(canEditDesign
+                      ? { onCapture: interactCapture.capture }
+                      : {})}
                     onModeChange={handleToolbarModeChange}
                     showModeTabs
                     zoomControl={toolbarZoomControl}
@@ -1524,6 +1535,13 @@ export function renderDesignEditorView({
               </AskAgentDock>
             </div>
           )}
+
+        {mode === "interact" && interactCapture.pick ? (
+          <InteractPickTag
+            pick={interactCapture.pick}
+            onSelectStep={interactCapture.selectPickStep}
+          />
+        ) : null}
 
         {!hostOwnsChrome ? (
           <KeyboardShortcutsDialog

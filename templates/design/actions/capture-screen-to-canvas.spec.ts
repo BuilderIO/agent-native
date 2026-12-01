@@ -1,0 +1,352 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const mocks = vi.hoisted(() => {
+  let sourceRows: Array<Record<string, unknown>> = [];
+  let designData: Record<string, unknown> = {};
+  const selectChain = {
+    from: vi.fn(),
+    where: vi.fn(),
+    limit: vi.fn(),
+  };
+  selectChain.from.mockImplementation(() => selectChain);
+  selectChain.where.mockImplementation(() => selectChain);
+  selectChain.limit.mockImplementation(() => Promise.resolve(sourceRows));
+  return {
+    db: { select: vi.fn(() => selectChain) },
+    schema: {
+      designFiles: {
+        id: "designFiles.id",
+        designId: "designFiles.designId",
+        filename: "designFiles.filename",
+        fileType: "designFiles.fileType",
+      },
+    },
+    assertAccess: vi.fn(),
+    createFileRun: vi.fn(),
+    mutateDesignData: vi.fn(
+      async (options: {
+        mutate: (current: Record<string, unknown>) => Record<string, unknown>;
+        isApplied: (persisted: Record<string, unknown>) => boolean;
+      }) => {
+        designData = options.mutate(designData);
+        if (!options.isApplied(designData)) {
+          throw new Error("mutation did not apply");
+        }
+        return { data: designData, updatedAt: "now", updatedFiles: [] };
+      },
+    ),
+    setSourceRows: (rows: Array<Record<string, unknown>>) => {
+      sourceRows = rows;
+    },
+    setDesignData: (data: Record<string, unknown>) => {
+      designData = data;
+    },
+    getDesignData: () => designData,
+  };
+});
+
+vi.mock("@agent-native/core/sharing", () => ({
+  assertAccess: mocks.assertAccess,
+}));
+vi.mock("../server/db/index.js", () => ({
+  getDb: () => mocks.db,
+  schema: mocks.schema,
+}));
+vi.mock("../server/lib/design-data-mutation.js", () => ({
+  mutateDesignData: mocks.mutateDesignData,
+}));
+vi.mock("./create-file.js", () => ({
+  default: { run: mocks.createFileRun },
+}));
+
+import { CAPTURE_MAX_CHARS } from "../shared/interact-capture.js";
+import action from "./capture-screen-to-canvas.js";
+
+const PAGE = `<!doctype html><html><head><style>.card{color:red}</style><script>window.x=1</script></head><body class="page"><nav data-agent-native-node-id="nav"><a href="javascript:alert(1)" onclick="steal()">Home</a></nav><main data-agent-native-node-id="main"><div class="card" data-agent-native-node-id="card" data-agent-native-capture-root="">Card</div></main><iframe src="https://example.com"></iframe></body></html>`;
+
+function capturedContent(): string {
+  const call = mocks.createFileRun.mock.calls.at(-1);
+  if (!call) throw new Error("create-file was not called");
+  return (call[0] as { content: string }).content;
+}
+
+describe("capture-screen-to-canvas", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mocks.assertAccess.mockResolvedValue(undefined);
+    mocks.setSourceRows([
+      { id: "home", filename: "home.html", fileType: "html" },
+    ]);
+    mocks.setDesignData({
+      canvasFrames: {
+        home: { x: 0, y: 0, width: 1440, height: 1024 },
+        about: { x: 1496, y: 0, width: 800, height: 600 },
+      },
+    });
+    mocks.createFileRun.mockImplementation(
+      async (args: { filename: string }) => {
+        const id = "captured-1";
+        const current = mocks.getDesignData();
+        mocks.setDesignData({
+          ...current,
+          canvasFrames: {
+            ...(current.canvasFrames as Record<string, unknown>),
+            [id]: { x: 0, y: 2000, width: 1440, height: 1024 },
+          },
+        });
+        return {
+          id,
+          filename: args.filename,
+          urlPath: `/design/design-1?screen=${id}`,
+        };
+      },
+    );
+  });
+
+  it("fails with a typed error when there is no live page", async () => {
+    await expect(
+      action.run({ designId: "design-1", sourceFileId: "home", mode: "page" }),
+    ).rejects.toMatchObject({ errorCode: "capture_needs_live_page" });
+    await expect(
+      action.run({
+        designId: "design-1",
+        sourceFileId: "home",
+        mode: "page",
+        html: "   ",
+      }),
+    ).rejects.toMatchObject({ errorCode: "capture_needs_live_page" });
+    expect(mocks.createFileRun).not.toHaveBeenCalled();
+  });
+
+  it("checks edit access before reading or writing anything", async () => {
+    mocks.assertAccess.mockRejectedValue(
+      Object.assign(new Error("Forbidden"), { statusCode: 403 }),
+    );
+    await expect(
+      action.run({
+        designId: "design-1",
+        sourceFileId: "home",
+        mode: "page",
+        html: PAGE,
+      }),
+    ).rejects.toThrow("Forbidden");
+    expect(mocks.assertAccess).toHaveBeenCalledWith(
+      "design",
+      "design-1",
+      "editor",
+    );
+    expect(mocks.db.select).not.toHaveBeenCalled();
+    expect(mocks.createFileRun).not.toHaveBeenCalled();
+  });
+
+  it("refuses a capture over the size cap with its limit", async () => {
+    const html = `<html><body>${"x".repeat(CAPTURE_MAX_CHARS)}</body></html>`;
+    await expect(
+      action.run({
+        designId: "design-1",
+        sourceFileId: "home",
+        mode: "page",
+        html,
+      }),
+    ).rejects.toMatchObject({
+      errorCode: "capture_too_large",
+      details: { maxChars: CAPTURE_MAX_CHARS, chars: html.length },
+    });
+    expect(mocks.createFileRun).not.toHaveBeenCalled();
+  });
+
+  it("refuses a capture whose source screen is gone", async () => {
+    mocks.setSourceRows([]);
+    await expect(
+      action.run({
+        designId: "design-1",
+        sourceFileId: "home",
+        mode: "page",
+        html: PAGE,
+      }),
+    ).rejects.toMatchObject({ errorCode: "capture_source_not_found" });
+    expect(mocks.createFileRun).not.toHaveBeenCalled();
+  });
+
+  it("saves the whole page sanitized, keeping its styles", async () => {
+    const result = await action.run({
+      designId: "design-1",
+      sourceFileId: "home",
+      mode: "page",
+      html: PAGE,
+      viewport: { width: 1280, height: 800, scrollX: 0, scrollY: 0 },
+      size: { width: 1280, height: 2400 },
+    });
+    const content = capturedContent();
+    expect(content).toContain(".card{color:red}");
+    expect(content).toContain(">Card</div>");
+    expect(content).not.toContain("<script");
+    expect(content).not.toContain("window.x");
+    expect(content).not.toContain("onclick");
+    expect(content).not.toContain("javascript:");
+    expect(content).not.toContain("<iframe");
+    expect(content).not.toContain("data-agent-native-capture-root");
+    expect(mocks.createFileRun).toHaveBeenCalledWith(
+      expect.objectContaining({
+        designId: "design-1",
+        filename: "home-capture.html",
+        fileType: "html",
+        ifNameTaken: "next-free",
+      }),
+      undefined,
+    );
+    expect(result).toMatchObject({
+      id: "captured-1",
+      filename: "home-capture.html",
+      mode: "page",
+      placement: "beside-source",
+    });
+  });
+
+  it("places the capture to the right of its source, past screens in the way", async () => {
+    await action.run({
+      designId: "design-1",
+      sourceFileId: "home",
+      mode: "page",
+      html: PAGE,
+      viewport: { width: 1280, height: 800, scrollX: 0, scrollY: 0 },
+    });
+    const data = mocks.getDesignData();
+    const frames = data.canvasFrames as Record<
+      string,
+      { x: number; y: number; width: number; height: number }
+    >;
+    expect(frames["captured-1"]).toMatchObject({
+      x: 2296 + 56,
+      y: 0,
+      width: 1280,
+      height: 800,
+    });
+    expect(
+      (data.screenMetadata as Record<string, unknown>)["captured-1"],
+    ).toMatchObject({
+      width: 1280,
+      height: 800,
+      heightMode: "hug",
+      heightPinned: false,
+    });
+  });
+
+  it("says so when the source has no canvas position", async () => {
+    mocks.setDesignData({ canvasFrames: {} });
+    const result = await action.run({
+      designId: "design-1",
+      sourceFileId: "home",
+      mode: "page",
+      html: PAGE,
+    });
+    expect(result.placement).toBe("next-row");
+    const frames = mocks.getDesignData().canvasFrames as Record<
+      string,
+      { y: number }
+    >;
+    expect(frames["captured-1"]?.y).toBe(2000);
+  });
+
+  it("frames what was on screen at a fixed viewport size", async () => {
+    await expect(
+      action.run({
+        designId: "design-1",
+        sourceFileId: "home",
+        mode: "visible",
+        html: PAGE,
+      }),
+    ).rejects.toMatchObject({ errorCode: "capture_viewport_required" });
+
+    await action.run({
+      designId: "design-1",
+      sourceFileId: "home",
+      mode: "visible",
+      html: PAGE,
+      viewport: { width: 390, height: 844, scrollX: 0, scrollY: 600 },
+    });
+    const content = capturedContent();
+    expect(content).toContain("html{width:390px;height:844px;overflow:hidden}");
+    expect(content).toContain("body{position:relative;top:-600px;left:0px}");
+    expect(
+      (mocks.getDesignData().screenMetadata as Record<string, unknown>)[
+        "captured-1"
+      ],
+    ).toMatchObject({
+      width: 390,
+      height: 844,
+      heightMode: "fixed",
+      heightPinned: true,
+    });
+  });
+
+  it("keeps only the picked part and the page styles", async () => {
+    await action.run({
+      designId: "design-1",
+      sourceFileId: "home",
+      mode: "part",
+      html: PAGE,
+      size: { width: 320, height: 120 },
+    });
+    const content = capturedContent();
+    expect(content).toContain(".card{color:red}");
+    expect(content).toContain(">Card</div>");
+    expect(content).toContain('<body class="page">');
+    expect(content).not.toContain("Home");
+    expect(content).not.toContain("<main");
+    expect(
+      (mocks.getDesignData().canvasFrames as Record<string, unknown>)[
+        "captured-1"
+      ],
+    ).toMatchObject({ width: 320, height: 120 });
+  });
+
+  it("finds a part by node id when the page carries no marker", async () => {
+    const unmarked = PAGE.replace(' data-agent-native-capture-root=""', "");
+    await action.run({
+      designId: "design-1",
+      sourceFileId: "home",
+      mode: "part",
+      html: unmarked,
+      nodeId: "nav",
+    });
+    expect(capturedContent()).toContain("Home");
+    expect(capturedContent()).not.toContain("Card");
+
+    await expect(
+      action.run({
+        designId: "design-1",
+        sourceFileId: "home",
+        mode: "part",
+        html: unmarked,
+        nodeId: "missing",
+      }),
+    ).rejects.toMatchObject({ errorCode: "capture_part_not_found" });
+
+    const repeated = unmarked.replace(
+      "</main>",
+      '<div data-agent-native-node-id="card">Again</div></main>',
+    );
+    await expect(
+      action.run({
+        designId: "design-1",
+        sourceFileId: "home",
+        mode: "part",
+        html: repeated,
+        nodeId: "card",
+      }),
+    ).rejects.toMatchObject({ errorCode: "capture_part_ambiguous" });
+  });
+
+  it("refuses a capture that sanitizes to nothing", async () => {
+    await expect(
+      action.run({
+        designId: "design-1",
+        sourceFileId: "home",
+        mode: "page",
+        html: "<html><head></head><body><script>1</script><iframe></iframe></body></html>",
+      }),
+    ).rejects.toMatchObject({ errorCode: "capture_empty" });
+    expect(mocks.createFileRun).not.toHaveBeenCalled();
+  });
+});

@@ -1059,6 +1059,25 @@ export default {
       noScreens: "This design has no pages to preview.",
       unknownScreen: "That page is not part of this design.",
     },
+    interactCapture: {
+      unsupportedRunningApp:
+        "Select and Capture work on HTML screens. A running app opens at its own address in Interact, where Design can't reach it. Switch to Edit to select its layers.",
+      unsupportedUrlPage:
+        "Select and Capture work on HTML screens. This page loads from another site, which Design can't read.",
+      noScreen: "Open a screen to use Select or Capture.",
+      notLoaded: "The page hasn't finished loading. Try again in a moment.",
+      tooLarge:
+        "This page is too large to capture. Try What's on screen or Pick a part.",
+      nothingPicked: "Pick a part of the page first.",
+      unreadable: "Couldn't read the page to capture it.",
+      failed: "Couldn't capture to the canvas.",
+      captured: "Captured to the canvas as {{name}}",
+      pickPrompt: "Click the part of the page to capture",
+      layersLoading:
+        "This screen's layers are still loading. Pick again in a moment.",
+      noLayer: "That part of the page isn't a layer of this screen.",
+      pickPath: "Picked layer path",
+    },
     applyToSource: "Apply to source",
     applyToSourcePath: "Apply to source ({{path}})",
     applyToSourceUnavailableCompiled:
@@ -1343,6 +1362,7 @@ export default {
       hand: "Hand",
       scale: "Scale",
       askAgent: "Ask agent",
+      more: "More tools",
       options: "{{tool}} options",
     },
     toolHelp: {

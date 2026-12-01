@@ -16,7 +16,10 @@ import {
 import { useId, useState, type ReactNode } from "react";
 
 import { ShortcutTooltipContent } from "@/components/design/editor/shortcut-tooltip";
-import { DesignToolbarButton } from "@/components/design/editor/toolbar-controls";
+import {
+  DesignToolbarButton,
+  useDesignToolbarCompact,
+} from "@/components/design/editor/toolbar-controls";
 import { Input } from "@/components/ui/input";
 import {
   Popover,
@@ -359,6 +362,7 @@ export function InteractDevicePanel({
   theme: InteractThemeControl | null;
 }) {
   const t = useT();
+  const compact = useDesignToolbarCompact();
   const deviceLabelId = useId();
   const sizeLabelId = useId();
   const preset = findInteractDevicePreset(deviceName);
@@ -396,9 +400,11 @@ export function InteractDevicePanel({
             >
               <span className="flex flex-col items-center leading-none">
                 <DeviceCategoryIcon category={category} className="size-3.5" />
-                <span className="mt-0.5 text-[10px] tabular-nums text-muted-foreground">
-                  {sizeLabel}
-                </span>
+                {compact ? null : (
+                  <span className="mt-0.5 text-[10px] tabular-nums text-muted-foreground">
+                    {sizeLabel}
+                  </span>
+                )}
               </span>
               <IconChevronDown className="size-3 text-muted-foreground" />
             </button>
@@ -573,6 +579,7 @@ export function InteractScreenControls({
   onReload,
 }: InteractScreenControlsProps) {
   const t = useT();
+  const compact = useDesignToolbarCompact();
   const active = resolveActiveInteractScreen(screens, activeScreenId);
   return (
     <div
@@ -609,8 +616,11 @@ export function InteractScreenControls({
               size="sm"
               data-design-interact-route
               aria-label={t("designEditor.responsiveInteract.screen")}
-              // guard:allow-part-geometry the page dropdown sits among 32px toolbar tools
-              className="ms-1 h-8 w-44 min-w-24 max-w-full shrink justify-between gap-1 rounded-lg border-border bg-transparent px-2 text-xs font-normal text-foreground shadow-none"
+              className={cn(
+                // guard:allow-part-geometry the page dropdown sits among 32px toolbar tools
+                "ms-1 h-8 min-w-24 max-w-full shrink justify-between gap-1 rounded-lg border-border bg-transparent px-2 text-xs font-normal text-foreground shadow-none",
+                compact ? "w-24" : "w-44",
+              )}
             >
               <SelectValue>
                 {active ? <TopBarScreenLabel title={active.title} /> : null}

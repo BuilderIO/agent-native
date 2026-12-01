@@ -124,6 +124,10 @@ vi.mock("@/components/design/editor/toolbar-controls", () => ({
     />
   ),
   DesignPenToolIcon: () => <svg data-icon="pen" />,
+  DesignToolbarCompactProvider: ({ children }: { children: ReactNode }) => (
+    <>{children}</>
+  ),
+  DesignToolbarOverflowMenu: () => <div data-design-toolbar-overflow />,
   DesignToolbarMenuTool: ({
     groupId,
     label,

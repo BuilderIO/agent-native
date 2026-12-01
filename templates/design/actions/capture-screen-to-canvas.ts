@@ -1,0 +1,377 @@
+import {
+  defineAction,
+  defineActionErrors,
+  type ActionErrors,
+} from "@agent-native/core/action";
+import { assertAccess } from "@agent-native/core/sharing";
+import { and, eq } from "drizzle-orm";
+import { z } from "zod";
+
+import { getDb, schema } from "../server/db/index.js";
+import { designChangeResource } from "../server/lib/design-change-resource.js";
+import {
+  mutateDesignData,
+  type DesignDataRecord,
+} from "../server/lib/design-data-mutation.js";
+import {
+  parseCanvasFrameGeometryById,
+  type CanvasFrameGeometry,
+} from "../shared/canvas-frames.js";
+import { sanitizeMarkup } from "../shared/capture-sanitize.js";
+import {
+  getDuplicateScreenGeometry,
+  type DuplicateScreenGeometry,
+} from "../shared/duplicate-screen-geometry.js";
+import { designOutputWriteReceipt } from "../shared/generation-output-receipt.js";
+import {
+  CAPTURE_MAX_CHARS,
+  CAPTURE_MAX_DIMENSION_PX,
+  captureFilename,
+  shapeCapturedHtml,
+  type InteractCaptureMode,
+} from "../shared/interact-capture.js";
+import { itemAt } from "../shared/item-at.js";
+import createFile from "./create-file.js";
+import { assertDesignWidgetWriteScope } from "./widget-write-scope.js";
+
+type CaptureErrorCode =
+  | "capture_needs_live_page"
+  | "capture_too_large"
+  | "capture_source_not_found"
+  | "capture_viewport_required"
+  | "capture_part_not_found"
+  | "capture_part_ambiguous"
+  | "capture_document_invalid"
+  | "capture_empty";
+
+const errors: ActionErrors<CaptureErrorCode> = defineActionErrors(
+  "capture_needs_live_page",
+  "capture_too_large",
+  "capture_source_not_found",
+  "capture_viewport_required",
+  "capture_part_not_found",
+  "capture_part_ambiguous",
+  "capture_document_invalid",
+  "capture_empty",
+);
+
+const DEFAULT_CAPTURE_WIDTH = 1440;
+const DEFAULT_CAPTURE_HEIGHT = 1024;
+
+const dimension = z
+  .number()
+  .positive()
+  .max(CAPTURE_MAX_DIMENSION_PX)
+  .describe("CSS pixels");
+const scrollOffset = z
+  .number()
+  .min(0)
+  .max(1_000_000)
+  .describe("CSS pixels scrolled");
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return Boolean(value && typeof value === "object" && !Array.isArray(value));
+}
+
+function frameFor(
+  frames: Record<string, CanvasFrameGeometry>,
+  fileId: string,
+): CanvasFrameGeometry | undefined {
+  return Object.prototype.hasOwnProperty.call(frames, fileId)
+    ? frames[fileId]
+    : undefined;
+}
+
+function isCompleteGeometry(
+  geometry: CanvasFrameGeometry | undefined,
+): geometry is DuplicateScreenGeometry {
+  return (
+    typeof geometry?.x === "number" &&
+    typeof geometry.y === "number" &&
+    typeof geometry.width === "number" &&
+    typeof geometry.height === "number"
+  );
+}
+
+function captureFrameSize(
+  mode: InteractCaptureMode,
+  viewport: { width: number; height: number } | undefined,
+  size: { width: number; height: number } | undefined,
+): { width: number; height: number } {
+  const chosen = mode === "part" ? (size ?? viewport) : (viewport ?? size);
+  return {
+    width: Math.max(1, Math.round(chosen?.width ?? DEFAULT_CAPTURE_WIDTH)),
+    height: Math.max(1, Math.round(chosen?.height ?? DEFAULT_CAPTURE_HEIGHT)),
+  };
+}
+
+export default defineAction({
+  description:
+    "Copy a running Interact page onto the canvas as a new editable HTML screen placed to the right of its source screen. " +
+    'mode "page" keeps the whole page, "visible" keeps a viewport-sized frame of what was on screen (needs viewport), and "part" keeps one element and the page styles (needs nodeId or a marked element). ' +
+    "html is the live page's DOM snapshot, which only the open Interact preview can produce; without it the action fails with capture_needs_live_page. Returns the new screen's id.",
+  errors,
+  capabilityScopes: ["visual-edit"],
+  schema: z.object({
+    designId: z.string().min(1).describe("Design project ID."),
+    sourceFileId: z
+      .string()
+      .min(1)
+      .describe("Screen the page was captured from; the copy goes beside it."),
+    html: z
+      .string()
+      .optional()
+      .describe(
+        "Serialized DOM of the live page from the Interact preview. Required: the server cannot render a page itself.",
+      ),
+    mode: z
+      .enum(["page", "visible", "part"])
+      .describe(
+        'What to keep: "page" (whole page), "visible" (what was on screen), or "part" (one element).',
+      ),
+    nodeId: z
+      .string()
+      .min(1)
+      .max(256)
+      .optional()
+      .describe(
+        'For mode "part": the data-agent-native-node-id of the element to keep, when html has no capture marker.',
+      ),
+    viewport: z
+      .object({
+        width: dimension,
+        height: dimension,
+        scrollX: scrollOffset,
+        scrollY: scrollOffset,
+      })
+      .optional()
+      .describe(
+        'The page viewport and scroll position at capture time. Required for mode "visible".',
+      ),
+    size: z
+      .object({ width: dimension, height: dimension })
+      .optional()
+      .describe(
+        'Frame size for the new screen. For mode "part", the picked element\'s size; otherwise the viewport is used.',
+      ),
+  }),
+  outputSchema: z.object({
+    id: z.string(),
+    designId: z.string(),
+    filename: z.string(),
+    mode: z.enum(["page", "visible", "part"]),
+    placement: z.enum(["beside-source", "next-row"]),
+    width: z.number(),
+    height: z.number(),
+    urlPath: z.string().nullable(),
+    message: z.string(),
+    _receipt: z.object({
+      changed: z.boolean(),
+      verified: z.boolean(),
+      summary: z.string(),
+      subject: z.string(),
+    }),
+  }),
+  run: async (
+    { designId, sourceFileId, html, mode, nodeId, viewport, size },
+    context,
+  ) => {
+    assertDesignWidgetWriteScope(designId, context, {
+      actionName: "capture-screen-to-canvas",
+    });
+    await assertAccess("design", designId, "editor");
+
+    if (!html?.trim()) {
+      errors.fail(
+        "A capture needs the live page. Use Capture to the canvas from the Interact toolbar, which reads the open preview.",
+        "capture_needs_live_page",
+        { statusCode: 422 },
+      );
+    }
+    if (html.length > CAPTURE_MAX_CHARS) {
+      errors.fail(
+        "This page is too large to capture. Try What's on screen or Pick a part.",
+        "capture_too_large",
+        {
+          statusCode: 413,
+          details: { maxChars: CAPTURE_MAX_CHARS, chars: html.length },
+        },
+      );
+    }
+    if (mode === "visible" && !viewport) {
+      errors.fail(
+        'mode "visible" needs the viewport and scroll position.',
+        "capture_viewport_required",
+        { statusCode: 400 },
+      );
+    }
+
+    const source = itemAt(
+      await getDb()
+        .select({
+          id: schema.designFiles.id,
+          filename: schema.designFiles.filename,
+          fileType: schema.designFiles.fileType,
+        })
+        .from(schema.designFiles)
+        .where(
+          and(
+            eq(schema.designFiles.designId, designId),
+            eq(schema.designFiles.id, sourceFileId),
+          ),
+        )
+        .limit(1),
+      0,
+    );
+    if (!source || source.fileType !== "html") {
+      errors.fail(
+        "The screen this capture came from is no longer in the design.",
+        "capture_source_not_found",
+        { statusCode: 404 },
+      );
+    }
+
+    const shaped = shapeCapturedHtml(html, {
+      mode,
+      ...(nodeId !== undefined ? { nodeId } : {}),
+      ...(viewport !== undefined ? { viewport } : {}),
+    });
+    if (!shaped.ok) {
+      if (shaped.reason === "part-not-found") {
+        errors.fail(
+          "The picked part is not in the captured page.",
+          "capture_part_not_found",
+          { statusCode: 422 },
+        );
+      }
+      if (shaped.reason === "part-ambiguous") {
+        errors.fail(
+          "More than one element in the captured page has that id; pick the part again.",
+          "capture_part_ambiguous",
+          { statusCode: 422 },
+        );
+      }
+      if (shaped.reason === "viewport-required") {
+        errors.fail(
+          'mode "visible" needs the viewport and scroll position.',
+          "capture_viewport_required",
+          { statusCode: 400 },
+        );
+      }
+      errors.fail(
+        "The captured page is not an HTML document.",
+        "capture_document_invalid",
+        { statusCode: 422 },
+      );
+    }
+    const content = sanitizeMarkup(shaped.html, {
+      keepStyleElements: true,
+    }).trim();
+    if (!/<body\b[^>]*>[\s\S]*<[a-z]/i.test(content)) {
+      errors.fail(
+        "Nothing was left to place after removing scripts and embeds from the capture.",
+        "capture_empty",
+        { statusCode: 422 },
+      );
+    }
+    if (content.length > CAPTURE_MAX_CHARS) {
+      errors.fail(
+        "This page is too large to capture. Try What's on screen or Pick a part.",
+        "capture_too_large",
+        {
+          statusCode: 413,
+          details: { maxChars: CAPTURE_MAX_CHARS, chars: content.length },
+        },
+      );
+    }
+
+    const created = await createFile.run(
+      {
+        designId,
+        filename: captureFilename(source.filename),
+        content,
+        fileType: "html",
+        ifNameTaken: "next-free",
+      },
+      context,
+    );
+
+    const frameSize = captureFrameSize(mode, viewport, size);
+    const fixedHeight = mode === "visible";
+    const placed: { placement: "beside-source" | "next-row" } = {
+      placement: "next-row",
+    };
+    await mutateDesignData({
+      designId,
+      mutate: (current: DesignDataRecord) => {
+        const frames = parseCanvasFrameGeometryById(current.canvasFrames);
+        const sourceGeometry = frameFor(frames, sourceFileId);
+        const createdGeometry = frameFor(frames, created.id) ?? {};
+        let nextGeometry: CanvasFrameGeometry = {
+          ...createdGeometry,
+          ...frameSize,
+        };
+        if (isCompleteGeometry(sourceGeometry)) {
+          const occupied = Object.entries(frames)
+            .filter(([frameId]) => frameId !== created.id)
+            .map(([, geometry]) => geometry)
+            .filter(isCompleteGeometry);
+          const { rotation: _rotation, ...unrotated } = sourceGeometry;
+          nextGeometry = getDuplicateScreenGeometry(
+            { ...unrotated, ...frameSize },
+            occupied,
+          );
+          placed.placement = "beside-source";
+        }
+        const screenMetadata = isRecord(current.screenMetadata)
+          ? current.screenMetadata
+          : {};
+        const createdMetadata = isRecord(screenMetadata[created.id])
+          ? screenMetadata[created.id]
+          : {};
+        return {
+          ...current,
+          canvasFrames: {
+            ...(isRecord(current.canvasFrames) ? current.canvasFrames : {}),
+            [created.id]: nextGeometry,
+          },
+          screenMetadata: {
+            ...screenMetadata,
+            [created.id]: {
+              ...(createdMetadata as Record<string, unknown>),
+              width: frameSize.width,
+              height: frameSize.height,
+              heightMode: fixedHeight ? "fixed" : "hug",
+              heightPinned: fixedHeight,
+            },
+          },
+        };
+      },
+      isApplied: (persisted) => {
+        const frame = frameFor(
+          parseCanvasFrameGeometryById(persisted.canvasFrames),
+          created.id,
+        );
+        return frame?.width === frameSize.width;
+      },
+    });
+
+    const { placement } = placed;
+    return {
+      id: created.id,
+      designId,
+      filename: created.filename,
+      mode,
+      placement,
+      width: frameSize.width,
+      height: frameSize.height,
+      urlPath: created.urlPath,
+      message:
+        placement === "beside-source"
+          ? `Captured ${source.filename} as ${created.filename}, placed to its right.`
+          : `Captured ${source.filename} as ${created.filename}; the source screen has no canvas position, so the copy went on the next row.`,
+      _receipt: designOutputWriteReceipt(designId, 1),
+    };
+  },
+  changeResource: (p, result) => designChangeResource(p.designId, result),
+});

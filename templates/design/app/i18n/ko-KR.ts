@@ -1125,6 +1125,25 @@ export default {
       noScreens: "이 디자인에는 미리 볼 페이지가 없습니다.",
       unknownScreen: "해당 페이지는 이 디자인에 속하지 않습니다.",
     },
+    interactCapture: {
+      unsupportedRunningApp:
+        "선택 및 캡처는 HTML 화면에서만 작동합니다. 실행 중인 앱은 Interact에서 고유 주소로 열리며, Design에서는 접근할 수 없습니다. 레이어를 선택하려면 편집으로 전환하세요.",
+      unsupportedUrlPage:
+        "선택 및 캡처는 HTML 화면에서만 작동합니다. 이 페이지는 다른 사이트에서 로드되며, Design에서는 읽을 수 없습니다.",
+      noScreen: "선택 또는 캡처를 사용하려면 화면을 여세요.",
+      notLoaded: "페이지가 아직 로드되지 않았습니다. 잠시 후 다시 시도하세요.",
+      tooLarge:
+        "이 페이지는 너무 커서 캡처할 수 없습니다. What's on screen 또는 Pick a part를 사용해 보세요.",
+      nothingPicked: "먼저 페이지의 일부를 선택하세요.",
+      unreadable: "캡처하려고 페이지를 읽지 못했습니다.",
+      failed: "캔버스에 캡처하지 못했습니다.",
+      captured: "캔버스에 캡처됨: {{name}}",
+      pickPrompt: "캡처할 페이지 부분을 클릭하세요",
+      layersLoading:
+        "이 화면의 레이어를 아직 불러오는 중입니다. 잠시 후 다시 선택하세요.",
+      noLayer: "페이지의 그 부분은 이 화면의 레이어가 아닙니다.",
+      pickPath: "선택한 레이어 경로",
+    },
     applyToSource: "소스에 적용",
     applyToSourcePath: "소스에 적용({{path}})",
     applyToSourceUnavailableCompiled:
@@ -1409,6 +1428,7 @@ export default {
       hand: "Hand",
       scale: "Scale",
       askAgent: "에이전트에게 질문",
+      more: "더 많은 도구",
       options: "{{tool}} 옵션",
     },
     toolHelp: {
