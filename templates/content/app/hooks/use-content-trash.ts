@@ -840,17 +840,20 @@ export function extendTrashSelection(
   selectedIds: string[],
   anchorId: string,
   targetId: string,
+  select = true,
 ) {
   const anchor = visibleIds.indexOf(anchorId);
   const target = visibleIds.indexOf(targetId);
   if (anchor < 0 || target < 0) return selectedIds;
-  const selected = new Set(selectedIds);
-  for (const id of visibleIds.slice(
+  const range = visibleIds.slice(
     Math.min(anchor, target),
     Math.max(anchor, target) + 1,
-  ))
-    selected.add(id);
-  return [...selected];
+  );
+  if (!select) {
+    const removed = new Set(range);
+    return selectedIds.filter((id) => !removed.has(id));
+  }
+  return [...new Set([...selectedIds, ...range])];
 }
 
 export function nearestVisibleTrashRow(

@@ -103,6 +103,7 @@ import { createPortal } from "react-dom";
 
 import {
   connectNativePreviewSurface,
+  nativePreviewSurfaceConnection,
   nativePreviewSurfaceDocumentKey,
   prepareNativePreviewSurface,
   type NativePreviewSurfaceDocument,
@@ -116,6 +117,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { ReviewCanvasPins } from "@/components/visual-editor/ReviewCanvasPins";
+import { isDesignHotkeyBlockedByOpenLayer } from "@/hooks/useDesignHotkeys";
 import { prettyScreenName } from "@/lib/screen-names";
 import { cn } from "@/lib/utils";
 import { updateCanvasPolygonSvgGeometry } from "@/pages/design-editor/canvas-primitive-insert";
@@ -666,6 +668,7 @@ import {
   clampZoomFactor,
   normalizeWheelDeltaPx,
   panAfterSurfaceLeftShift,
+  panAfterWindowResize,
   resolveExternalZoomAnchor,
   resolveZoomGestureDevice,
   type ZoomGestureDevice,
@@ -2094,6 +2097,8 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     const rect = surface.getBoundingClientRect();
     updateSize(rect.width, rect.height);
     let lastLeft = rect.left;
+    let lastSize = { width: rect.width, height: rect.height };
+    let lastWindow = { width: window.innerWidth, height: window.innerHeight };
     if (typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver((entries) => {
       const entry = entries[0];
@@ -2105,11 +2110,29 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
         const contentRect = entry.contentRect;
         updateSize(contentRect.width, contentRect.height);
       }
+      const size = surfaceSizeRef.current;
+      if (size.width <= 0 || size.height <= 0) return;
+      const nextWindow = {
+        width: window.innerWidth,
+        height: window.innerHeight,
+      };
+      const windowResized =
+        nextWindow.width !== lastWindow.width ||
+        nextWindow.height !== lastWindow.height;
       const nextLeft = surface.getBoundingClientRect().left;
-      const deltaLeft = nextLeft - lastLeft;
+      const pan = panRef.current;
+      const nextPan = windowResized
+        ? panAfterWindowResize(pan, lastSize, size)
+        : panAfterSurfaceLeftShift(pan, nextLeft - lastLeft);
       lastLeft = nextLeft;
-      if (deltaLeft === 0) return;
-      panRef.current = panAfterSurfaceLeftShift(panRef.current, deltaLeft);
+      lastSize = size;
+      lastWindow = nextWindow;
+      if (nextPan === pan) return;
+      const autoFit = lineupRecenterCameraRef.current;
+      if (windowResized && autoFit.x === pan.x && autoFit.y === pan.y) {
+        lineupRecenterCameraRef.current = { ...autoFit, ...nextPan };
+      }
+      panRef.current = nextPan;
       applyViewToDomRef.current();
       setPan(panRef.current);
     });
@@ -6547,6 +6570,8 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
             marqueeFullyEnclosesBounds(
               rect,
               getSelectableBounds(entry.geometry, chromeScale),
+              getFrameCenter(entry.geometry),
+              entry.geometry.rotation ?? 0,
             ),
           )
           .map((entry) => entry.id);
@@ -11140,7 +11165,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     const handleKeyDown = (event: KeyboardEvent) => {
       if (activePenPathRef.current || focusedInteractRef.current) return;
       if (readOnly) return;
-      if (!isArrowNudgeKey(event.key) || isEditableHotkeyTarget(event.target)) {
+      if (!isArrowNudgeKey(event.key) || isCanvasHotkeyBlocked(event.target)) {
         return;
       }
 
@@ -11257,7 +11282,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
         (event.key !== "Delete" && event.key !== "Backspace") ||
         event.metaKey ||
         event.ctrlKey ||
-        isEditableHotkeyTarget(event.target)
+        isCanvasHotkeyBlocked(event.target)
       ) {
         return;
       }
@@ -11276,7 +11301,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       const path = activePenPathRef.current;
-      if (!path || isEditableHotkeyTarget(event.target)) {
+      if (!path || isCanvasHotkeyBlocked(event.target)) {
         return;
       }
 
@@ -11352,7 +11377,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       if (
         !(event.metaKey || event.ctrlKey) ||
         event.key.toLowerCase() !== "d" ||
-        isEditableHotkeyTarget(event.target)
+        isCanvasHotkeyBlocked(event.target)
       ) {
         return;
       }
@@ -14709,12 +14734,22 @@ function ScreenTitleRenameInput({
   );
 }
 
+// guard:allow-raw-color — the computed value of a body with no background, compared against, never painted
+const UNSET_BODY_BACKGROUND_COLOR = "rgba(0, 0, 0, 0)";
+
 function screenRootRequiresTransparentHost(
-  styles?: Record<string, string>,
+  styles?: Partial<Record<string, string>>,
 ): boolean {
   if (!styles) return false;
-  const background = parseCssColorExtended(styles.backgroundColor ?? "");
-  if (background && background.a < 1) return true;
+  const { backgroundColor } = styles;
+  const background =
+    backgroundColor === undefined ||
+    backgroundColor === UNSET_BODY_BACKGROUND_COLOR
+      ? null
+      : parseCssColorExtended(backgroundColor);
+  if (background && background.a < 1) {
+    return true;
+  }
   const opacity = Number.parseFloat(styles.opacity ?? "1");
   if (Number.isFinite(opacity) && opacity < 1) return true;
   return [
@@ -14830,6 +14865,7 @@ interface ScreenProps {
 function useNativePreviewSurfaceRef(
   prepared: NativePreviewSurfaceDocument | null,
 ) {
+  const connection = nativePreviewSurfaceConnection(prepared);
   const frameRef = useRef<HTMLIFrameElement | null>(null);
   const cleanupRef = useRef<(() => void) | null>(null);
   return useCallback(
@@ -14837,11 +14873,11 @@ function useNativePreviewSurfaceRef(
       if (frameRef.current === next) return;
       cleanupRef.current?.();
       cleanupRef.current = next
-        ? connectNativePreviewSurface(next, prepared)
+        ? connectNativePreviewSurface(next, connection)
         : null;
       frameRef.current = next;
     },
-    [prepared],
+    [connection],
   );
 }
 
@@ -14910,14 +14946,31 @@ const Screen = memo(function Screen({
 }: ScreenProps) {
   const t = useT();
   const browserOrigin = useBrowserOrigin();
-  const previewUrl = metadata.previewUrl ?? getPreviewUrl(screen.content);
+  const lastStaticPreviewSourceRef = useRef<{
+    designId: typeof designId;
+    screenId: string;
+    content: string;
+  } | null>(null);
+  const lastSource = lastStaticPreviewSourceRef.current;
+  const heldPreviewSource =
+    (screen.sourceState === "loading" ||
+      screen.sourceState === "unloaded" ||
+      screen.sourceState === "deferred") &&
+    iframeAdmitted &&
+    !screenContent &&
+    lastSource?.designId === designId &&
+    lastSource?.screenId === screen.id
+      ? lastSource
+      : null;
+  const previewSource = heldPreviewSource?.content ?? screen.content;
+  const previewUrl = metadata.previewUrl ?? getPreviewUrl(previewSource);
   const { syncFrame: syncNativeShaderApprovals, approvedDefinitionHashes } =
     useNativeShaderApprovals({
       designId,
       fileId: screen.id,
       enabled:
         !previewUrl &&
-        screen.content.includes("application/x-agent-native-effects"),
+        previewSource.includes("application/x-agent-native-effects"),
     });
   const display = screenDisplayName(screen, metadata);
   const externalPreviewPendingOrigin = Boolean(previewUrl && !browserOrigin);
@@ -14963,12 +15016,12 @@ const Screen = memo(function Screen({
   const previewParseAwaited = useSyncExternalStore(
     subscribePreviewParses,
     () =>
-      parsedContentRef.current !== screen.content &&
-      isPreviewParseAwaited(screen.content),
+      parsedContentRef.current !== previewSource &&
+      isPreviewParseAwaited(previewSource),
   );
   useEffect(() => {
-    if (!previewParseAwaited) parsedContentRef.current = screen.content;
-  }, [previewParseAwaited, screen.content]);
+    if (!previewParseAwaited) parsedContentRef.current = previewSource;
+  }, [previewParseAwaited, previewSource]);
   const showStaticPreview =
     (Boolean(staticPreviewHandoff) && !previewUrl) ||
     (!screenContent &&
@@ -14982,26 +15035,51 @@ const Screen = memo(function Screen({
       !previewUrl &&
       !screenContent
     ) {
-      requestPreviewParses([screen.content]);
-      return () => cancelPreviewParses([screen.content]);
+      requestPreviewParses([previewSource]);
+      return () => cancelPreviewParses([previewSource]);
     }
   }, [
     iframeAdmitted,
     previewParseAwaited,
     previewUrl,
-    screen.content,
+    previewSource,
     screenContent,
   ]);
   const sourcePending = Boolean(
     screen.sourceState && screen.sourceState !== "ready",
   );
   const staticSrcdocNeeded =
-    !sourcePending &&
+    (!sourcePending || heldPreviewSource !== null) &&
     !previewUrl &&
     (showStaticPreview ||
       (shouldMountContent &&
         !bootDeferred &&
         (screen.breakpointWidths?.length ?? 0) > 0));
+  useLayoutEffect(() => {
+    if (
+      !showStaticPreview ||
+      previewUrl ||
+      (sourcePending && !heldPreviewSource)
+    ) {
+      lastStaticPreviewSourceRef.current = null;
+      return;
+    }
+    if (!sourcePending) {
+      lastStaticPreviewSourceRef.current = {
+        designId,
+        screenId: screen.id,
+        content: previewSource,
+      };
+    }
+  }, [
+    designId,
+    heldPreviewSource,
+    previewSource,
+    previewUrl,
+    screen.id,
+    showStaticPreview,
+    sourcePending,
+  ]);
   const fitBodyToFrame = metadata.heightMode !== "hug";
   const srcdocWithHitTest = useMemo(() => {
     if (!staticSrcdocNeeded) return "";
@@ -15010,16 +15088,16 @@ const Screen = memo(function Screen({
     return injectSessionReplayIframeBootstrap(
       injectDocumentMarkup(
         getEmbeddedFrameDocumentContent({
-          content: withLocalRuntimes(screen.content),
+          content: withLocalRuntimes(previewSource),
           fitBodyToFrame,
         }),
         STATIC_PREVIEW_TWEAK_BRIDGE +
-          hitTestResponderMarkup(screen.content) +
+          hitTestResponderMarkup(previewSource) +
           contentSizeReportBridge(metadata.heightMode),
       ),
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fitBodyToFrame, metadata.heightMode, screen.content, staticSrcdocNeeded]);
+  }, [fitBodyToFrame, metadata.heightMode, previewSource, staticSrcdocNeeded]);
   const privateScreenshotPreview = useMemo(
     () =>
       preparePrivateReplayScreenshotPreviewDocument(srcdocWithHitTest, {
@@ -15377,7 +15455,7 @@ const Screen = memo(function Screen({
                 }),
           }}
         >
-          {sourcePending ? (
+          {sourcePending && !heldPreviewSource ? (
             screen.sourceState === "error" ? (
               <div
                 role="alert"
@@ -15545,7 +15623,7 @@ const Screen = memo(function Screen({
               handlesEnabled
             }
             showOnHover={false}
-            showRotate
+            showRotate={isSelected}
             chromeScale={chromeScale}
             chromeSettling={chromeSettling}
             rotationDeg={geometry.rotation ?? 0}
@@ -16843,7 +16921,28 @@ function enclosesMarqueeRect(
 function marqueeFullyEnclosesBounds(
   rect: MarqueeRect,
   bounds: { left: number; top: number; right: number; bottom: number },
+  center: Point,
+  rotation: number,
 ): boolean {
+  if (rotation) {
+    const marqueeBounds = {
+      left: rect.x,
+      top: rect.y,
+      right: rect.x + rect.width,
+      bottom: rect.y + rect.height,
+    };
+    return [
+      { x: bounds.left, y: bounds.top },
+      { x: bounds.right, y: bounds.top },
+      { x: bounds.right, y: bounds.bottom },
+      { x: bounds.left, y: bounds.bottom },
+    ].every((corner) =>
+      rectContainsPoint(
+        marqueeBounds,
+        rotatePointAroundCenter(corner, center, -rotation),
+      ),
+    );
+  }
   return (
     rect.x <= bounds.left &&
     rect.y <= bounds.top &&
@@ -16869,6 +16968,12 @@ function isArrowNudgeKey(key: string): key is ArrowNudgeKey {
     key === "ArrowRight" ||
     key === "ArrowDown" ||
     key === "ArrowLeft"
+  );
+}
+
+function isCanvasHotkeyBlocked(target: EventTarget | null) {
+  return (
+    isEditableHotkeyTarget(target) || isDesignHotkeyBlockedByOpenLayer(target)
   );
 }
 

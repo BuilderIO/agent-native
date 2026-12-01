@@ -465,6 +465,31 @@ describe("ShareButton", () => {
     ).toBeTruthy();
   });
 
+  it("does not send typed text the server refuses as a person", async () => {
+    await act(async () => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <ShareButton resourceType="document" resourceId="doc-1" />
+        </QueryClientProvider>,
+      );
+    });
+
+    const input = container.querySelector(
+      'input[placeholder="Add people by email"]',
+    ) as HTMLInputElement;
+    setInputValue(input, "not-an-email");
+    expect(inviteButton(container).disabled).toBe(true);
+    act(() => {
+      input.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+      );
+    });
+    expect(shareMutate).not.toHaveBeenCalled();
+
+    setInputValue(input, "person@example.com");
+    expect(inviteButton(container).disabled).toBe(false);
+  });
+
   it("with staged invites, Enter makes a chip and Share invites every chip", async () => {
     await act(async () => {
       root.render(
