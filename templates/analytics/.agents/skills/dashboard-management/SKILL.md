@@ -973,7 +973,10 @@ Native tool call:
 ```
 
 Use `update-dashboard` only for new full-config saves, UI full-config saves, or
-when the user specifically requests low-level JSON-pointer edits.
+when the user specifically requests low-level JSON-pointer edits. An agent `ops`
+call must send `expectedUpdatedAt` (the `updatedAt` from `get-sql-dashboard`):
+array-index pointers go stale when the dashboard changes, so without it the call
+is refused and nothing is saved.
 
 `get-sql-dashboard` is compact by default: per-panel summaries (ids, titles,
 chart types, sources, `bindings` — the config keys that name result columns —

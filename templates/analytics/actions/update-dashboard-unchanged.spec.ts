@@ -143,6 +143,7 @@ const dashboard = (...panels: Record<string, unknown>[]) => ({
   panels,
 });
 const setSql = (sql: string) => ({
+  expectedUpdatedAt: "v1",
   ops: [{ op: "set" as const, path: "/panels/0/sql", value: sql }],
 });
 
@@ -301,22 +302,18 @@ describe("update-dashboard saves that change nothing", () => {
     });
   });
 
-  it("reports an ops edit a peer already landed during the retry as unchanged", async () => {
+  it("reports a UI ops edit a peer already landed during the retry as unchanged", async () => {
     // The first read is overtaken by a peer who saves the same edit.
     mocks.assertDashboardEditable.mockImplementationOnce(async () => {
       save(dashboard(panel("a", EDITED_SQL), panel("b")));
     });
 
     const result: any = await updateDashboard.run(
-      { dashboardId: "growth", ...setSql(EDITED_SQL) },
-      agent,
+      { dashboardId: "growth", ops: setSql(EDITED_SQL).ops },
+      frontend,
     );
 
-    expect(result).toMatchObject({
-      saved: false,
-      changed: false,
-      _receipt: { changed: false },
-    });
+    expect(result).toMatchObject({ saved: false, changed: false });
     expect(writes).toBe(1);
     expect(mocks.queueDashboardCollabSync).not.toHaveBeenCalled();
   });

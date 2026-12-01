@@ -119,6 +119,7 @@ function dashboard(panels: Record<string, unknown>[]) {
 
 const setSql = (sql: string) => ({
   dashboardId: "growth",
+  expectedUpdatedAt: "v1",
   ops: [{ op: "set" as const, path: "/panels/0/sql", value: sql }],
 });
 
@@ -270,6 +271,7 @@ describe("update-dashboard verified writes", () => {
       const saved: any = await updateDashboard.run(
         {
           dashboardId: "growth",
+          expectedUpdatedAt: "v1",
           ops: [{ op: "set", path: "/panels/0/title", value: "Renamed" }],
         },
         agent,
@@ -289,6 +291,7 @@ describe("update-dashboard verified writes", () => {
       const saved: any = await updateDashboard.run(
         {
           dashboardId: "growth",
+          expectedUpdatedAt: "v1",
           ops: [
             {
               op: "insert",
@@ -329,6 +332,7 @@ describe("update-dashboard verified writes", () => {
       const saved: any = await updateDashboard.run(
         {
           dashboardId: "growth",
+          expectedUpdatedAt: "v1",
           ops: [{ op: "set", path: "/filters/0/default", value: "7d" }],
         },
         agent,
@@ -355,7 +359,11 @@ describe("update-dashboard verified writes", () => {
       });
 
       const saved: any = await updateDashboard.run(
-        { dashboardId: "growth", ops: [{ op: "remove", path: "/filters/0" }] },
+        {
+          dashboardId: "growth",
+          expectedUpdatedAt: "v1",
+          ops: [{ op: "remove", path: "/filters/0" }],
+        },
         agent,
       );
 
@@ -502,6 +510,7 @@ describe("update-dashboard verified writes", () => {
       await updateDashboard.run(
         {
           dashboardId: "growth",
+          expectedUpdatedAt: "v1",
           ops: [{ op: "set", path: "/panels/0/title", value: "Renamed" }],
         },
         caller,
@@ -515,6 +524,7 @@ describe("update-dashboard verified writes", () => {
         updateDashboard.run(
           {
             dashboardId: "growth",
+            expectedUpdatedAt: "v1",
             ops: [{ op: "set", path: "/panels/1/title", value: "Legacy v2" }],
           },
           frontend,
