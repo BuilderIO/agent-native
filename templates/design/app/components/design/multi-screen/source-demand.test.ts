@@ -232,6 +232,33 @@ describe("source demand", () => {
     expect(pinned.slice(2)).toEqual(["off-0", "off-1"]);
   });
 
+  it("keeps the mounted sources until the camera commits its viewport", () => {
+    const options = {
+      frames: board(3),
+      liveIds: new Set<string>(),
+      protectedIds: new Set(["screen-0"]),
+      paintedIds: new Set(["screen-1"]),
+      zoom: 0.04,
+    };
+    expect(
+      selectSourceDemand({
+        ...options,
+        viewport: null,
+        previewOrder: "suspended",
+      }),
+    ).toEqual({
+      pinned: ["screen-0", "screen-1"],
+      preview: [],
+      inView: [],
+    });
+    const settled = selectSourceDemand({
+      ...options,
+      viewport: { left: 0, top: 0, right: 1000, bottom: 600 },
+    });
+    expect(settled.pinned).toEqual(["screen-0"]);
+    expect(settled.preview).toEqual([]);
+  });
+
   it("previews nothing without a viewport", () => {
     expect(
       selectSourceDemand({
