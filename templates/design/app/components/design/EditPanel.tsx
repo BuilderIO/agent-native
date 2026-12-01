@@ -1205,6 +1205,7 @@ function ScreenGeometryProperties({
               }}
               className="w-full"
             >
+              {/* guard:allow-part-geometry unchanged 24px inspector classes, re-indented only to hide Source */}
               <TabsList className="h-7 w-full justify-start gap-0.5 rounded-md bg-[var(--design-editor-control-bg)] p-0.5">
                 <TabsTrigger
                   value="static"
@@ -1241,12 +1242,14 @@ function ScreenGeometryProperties({
                     placeholder={t("editPanel.screenSource.urlPlaceholder")}
                     aria-label={t("editPanel.screenSource.urlLabel")}
                     disabled={!urlEditable || screenSourcePending}
+                    // guard:allow-part-geometry unchanged 24px inspector classes, re-indented only to hide Source
                     className="h-6 min-w-0 flex-1 text-[11px]"
                   />
                   <Button
                     type="button"
                     size="sm"
                     variant="secondary"
+                    // guard:allow-part-geometry unchanged 24px inspector classes, re-indented only to hide Source
                     className="h-6 shrink-0 border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] px-2 text-[11px] shadow-none hover:bg-[var(--design-editor-panel-raised-bg)]"
                     disabled={
                       !urlEditable ||
@@ -1271,6 +1274,7 @@ function ScreenGeometryProperties({
                     }}
                     disabled={!sourceEditable || screenSourcePending}
                   >
+                    {/* guard:allow-part-geometry unchanged 24px inspector classes, re-indented only to hide Source */}
                     <SelectTrigger className="h-6 w-full min-w-0 text-[11px]">
                       <SelectValue
                         placeholder={t("editPanel.screenSource.chooseLocalApp")}
@@ -1281,6 +1285,7 @@ function ScreenGeometryProperties({
                         <SelectItem
                           key={connection.id}
                           value={connection.id}
+                          // guard:allow-part-geometry unchanged 24px inspector classes, re-indented only to hide Source
                           className="text-[11px]"
                         >
                           {connection.name ||
