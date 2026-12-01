@@ -45,6 +45,10 @@ function hashSourceContent(content: string): string {
 
 const memoizedSourceContentHash = memoizeByContent(64, hashSourceContent);
 
+export function clearSourceContentHashCache(): void {
+  memoizedSourceContentHash.clear();
+}
+
 export function sourceContentHash(content: string): string {
   return memoizedSourceContentHash(content);
 }

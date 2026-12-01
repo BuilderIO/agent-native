@@ -903,6 +903,65 @@ export const editorChromeBridgeScript: string = `"use strict";
     return index;
   }
 
+  // shared/canvas-image-url.ts
+  var CANVAS_IMAGE_ROUTE = "/api/canvas-image";
+  function isCanvasImagePath(pathname) {
+    return pathname.endsWith(CANVAS_IMAGE_ROUTE);
+  }
+  var RELATIVE_BASE = "http://canvas-image.invalid";
+  function fromCanvasImageUrl(url, origin) {
+    if (typeof url !== "string" || !url.includes(CANVAS_IMAGE_ROUTE)) return null;
+    if (!URL.canParse(url, RELATIVE_BASE)) return null;
+    const parsed = new URL(url, RELATIVE_BASE);
+    if (parsed.origin !== RELATIVE_BASE && parsed.origin !== origin) return null;
+    if (!isCanvasImagePath(parsed.pathname)) return null;
+    return parsed.searchParams.get("src");
+  }
+  var ATTRS = \`(?:"[^"]*"|'[^']*'|[^>"'])*\`;
+  var MARKUP_RE = new RegExp(
+    \`<!--[\\\\s\\\\S]*?-->|<script\\\\b[\\\\s\\\\S]*?<\\\\/script\\\\s*>|(<style\\\\b\${ATTRS}>)([\\\\s\\\\S]*?)(<\\\\/style\\\\s*>)|<([a-zA-Z][^\\\\s/>]*)(\${ATTRS})>\`,
+    "gi"
+  );
+  var RESTORE_RE = new RegExp(
+    \`(https?:\\\\/\\\\/[^\\\\s"'()<>\\\\/]+)?(?:\\\\/[^\\\\s"'()<>?\\\\/]+)*\${CANVAS_IMAGE_ROUTE.replace(/[.*+?^\${}()|[\\]\\\\\\/]/g, "\\\\$&")}\\\\?src=([^&\\\\s"'()<>]*)&(amp;)?w=\\\\d+(?:&(?:amp;)?u=[\\\\w-]+&(?:amp;)?exp=\\\\d+&(?:amp;)?t=[\\\\w-]+)?\`,
+    "g"
+  );
+  function restoreCanvasImageUrls(html, origin) {
+    if (!html.includes(CANVAS_IMAGE_ROUTE)) return html;
+    return html.replace(
+      RESTORE_RE,
+      (match, matchedOrigin, encoded, amp) => {
+        if (matchedOrigin !== void 0 && matchedOrigin !== origin) return match;
+        return restoreMatch(match, encoded, amp);
+      }
+    );
+  }
+  function restoreMatch(match, encoded, amp) {
+    let original;
+    try {
+      original = decodeURIComponent(encoded);
+    } catch {
+      return match;
+    }
+    return amp ? escapeAttrUrl(original) : original;
+  }
+  var ATTR_URL_ESCAPES = {
+    "&": "&amp;",
+    '"': "&quot;",
+    "'": "&#39;",
+    "<": "&lt;",
+    ">": "&gt;",
+    " ": "&#32;",
+    "	": "&#9;",
+    "\\n": "&#10;",
+    "\\f": "&#12;",
+    "\\r": "&#13;"
+  };
+  function escapeAttrUrl(value) {
+    return value.replace(/[&"'<> \\t\\n\\f\\r]/g, (c) => ATTR_URL_ESCAPES[c] ?? c);
+  }
+  var SCRIPT_CLOSE = ["</", "script>"].join("");
+
   // shared/design-tool-markers.ts
   var FIGMA_OPEN = /\\((?:figmeta|figma)\\)/i;
   var FIGMA_CLOSE = /\\(\\/(?:figmeta|figma)\\)/gi;
@@ -980,22 +1039,48 @@ export const editorChromeBridgeScript: string = `"use strict";
       signal.removeEventListener("abort", onAbort);
     }
   }
+  function canvasImageOrigin(document2) {
+    return document2.querySelector("script[data-agent-native-canvas-image-bootstrap]")?.getAttribute("data-origin") ?? void 0;
+  }
+  function restoreCanvasImageSources(root, origin) {
+    const elements = Array.from(
+      root.querySelectorAll("img,source,style,[style]")
+    );
+    if (root.nodeType === Node.ELEMENT_NODE) elements.unshift(root);
+    for (const element of elements) {
+      for (const name of ["src", "srcset", "style"]) {
+        const value = element.getAttribute(name);
+        if (!value) continue;
+        const restored = restoreCanvasImageUrls(value, origin);
+        if (restored !== value) element.setAttribute(name, restored);
+      }
+      if (element.localName === "style" && element.textContent) {
+        const restored = restoreCanvasImageUrls(element.textContent, origin);
+        if (restored !== element.textContent) element.textContent = restored;
+      }
+    }
+  }
   async function prepareExportImageSource(source, signal) {
     let image = source;
-    if (source.loading === "lazy" && !source.complete) {
+    const origin = canvasImageOrigin(source.ownerDocument);
+    const proxied = origin !== void 0 && fromCanvasImageUrl(source.currentSrc, origin) !== null;
+    if (proxied || source.loading === "lazy" && !source.complete) {
       const picture = source.closest("picture");
+      let clonedRoot;
       if (picture) {
         const sourceImages = Array.from(picture.querySelectorAll("img"));
         const imageIndex = sourceImages.indexOf(source);
-        const clonedImages = picture.cloneNode(true).querySelectorAll("img");
-        const clonedImage = clonedImages[imageIndex];
+        clonedRoot = picture.cloneNode(true);
+        const clonedImage = clonedRoot.querySelectorAll("img")[imageIndex];
         if (!clonedImage) {
           throw new Error("Export image source is unavailable.");
         }
         image = clonedImage;
       } else {
         image = source.cloneNode(true);
+        clonedRoot = image;
       }
+      if (origin !== void 0) restoreCanvasImageSources(clonedRoot, origin);
       image.loading = "eager";
     }
     await decodeExportImage(image, signal);
@@ -1334,8 +1419,8 @@ export const editorChromeBridgeScript: string = `"use strict";
   var VISUAL_LAYER_SCAN_MAX_ELEMENTS = 6e3;
   var MIN_LAYER_EXTENT_PX = 2;
   var CANVAS_CONTEXT_KINDS_KEY = "__agentNativeCanvasContextKinds";
-  var SCRIPT_CLOSE = ["</", "script>"].join("");
-  var CANVAS_CONTEXT_RECORDER_SCRIPT = \`<script data-agent-native-canvas-context-recorder>(function(){try{var p=window.HTMLCanvasElement&&HTMLCanvasElement.prototype;if(!p||p.__agentNativeContextRecorder)return;var kinds=new WeakMap();window.\${CANVAS_CONTEXT_KINDS_KEY}=kinds;var original=p.getContext;p.getContext=function(type){var ctx=original.apply(this,arguments);if(ctx&&!kinds.has(this))kinds.set(this,String(type));return ctx;};p.__agentNativeContextRecorder=true;}catch(e){console.error("[agent-native] canvas context recorder failed",e);}})();\${SCRIPT_CLOSE}\`;
+  var SCRIPT_CLOSE2 = ["</", "script>"].join("");
+  var CANVAS_CONTEXT_RECORDER_SCRIPT = \`<script data-agent-native-canvas-context-recorder>(function(){try{var p=window.HTMLCanvasElement&&HTMLCanvasElement.prototype;if(!p||p.__agentNativeContextRecorder)return;var kinds=new WeakMap();window.\${CANVAS_CONTEXT_KINDS_KEY}=kinds;var original=p.getContext;p.getContext=function(type){var ctx=original.apply(this,arguments);if(ctx&&!kinds.has(this))kinds.set(this,String(type));return ctx;};p.__agentNativeContextRecorder=true;}catch(e){console.error("[agent-native] canvas context recorder failed",e);}})();\${SCRIPT_CLOSE2}\`;
   function recordedCanvasContextKind(canvas) {
     const view = canvas.ownerDocument.defaultView;
     const kinds = view ? view[CANVAS_CONTEXT_KINDS_KEY] : void 0;
@@ -3300,7 +3385,13 @@ export const editorChromeBridgeScript: string = `"use strict";
         },
         { once: true }
       );
-      var parsed = new DOMParser().parseFromString(html, "text/html");
+      var parsed = new DOMParser().parseFromString(
+        restoreCanvasImageUrls(
+          html,
+          document.querySelector("script[data-agent-native-canvas-image-bootstrap]")?.getAttribute("data-origin") ?? void 0
+        ),
+        "text/html"
+      );
       var resourceData = /* @__PURE__ */ new Map();
       var resourceRequests = /* @__PURE__ */ new Map();
       var totalBytes = 0;
@@ -6948,13 +7039,15 @@ export const editorChromeBridgeScript: string = `"use strict";
       var selectionGenerationAtPost = ++selectionGeneration;
       rememberLiveVisualEditOriginalStyles(el);
       var intent = e ? selectionIntentFromEvent(e) : void 0;
+      var pointerGeneration = e?.isTrusted && intent?.source === "pointer" ? ++pointerSelectionGeneration : void 0;
       var payload = getElementInfo(el);
       var effects = effectCandidatesForElement(el);
       payload.effectCandidates = effects.candidates;
       if (effects.truncated) payload.effectCandidatesTruncated = true;
       var message = {
         type: "element-select",
-        payload
+        payload,
+        selectionGeneration: pointerGeneration
       };
       if (intent) message.intent = intent;
       if (e?.isTrusted && intent?.source === "pointer") {
@@ -6974,7 +7067,11 @@ export const editorChromeBridgeScript: string = `"use strict";
             remapped.effectCandidatesTruncated = true;
           }
           window.parent.postMessage(
-            { type: "element-select", payload: remapped },
+            {
+              type: "element-select",
+              payload: remapped,
+              selectionGeneration: pointerGeneration
+            },
             "*"
           );
           remapReactDocumentProvenance();
@@ -7473,6 +7570,7 @@ export const editorChromeBridgeScript: string = `"use strict";
     var enteredContainerElement = null;
     var hostSelectedEl = null;
     var selectionGeneration = 0;
+    var pointerSelectionGeneration = 0;
     var selectionChromeHidden = false;
     var hoveredEl = null;
     var measurementModifierActive = false;
@@ -23479,8 +23577,9 @@ export const editorChromeBridgeScript: string = `"use strict";
       true
     );
     try {
-      var parentDocument = window.parent.document;
-      var modifierListenerWindows = parentDocument.__agentNativeDesignModifierListeners || /* @__PURE__ */ new WeakMap();
+      var parentWindow = window.parent;
+      var parentDocument = parentWindow.document;
+      var modifierListenerWindows = parentDocument.__agentNativeDesignModifierListeners || new parentWindow.WeakMap();
       parentDocument.__agentNativeDesignModifierListeners = modifierListenerWindows;
       modifierListenerWindows.get(window)?.cleanup();
       var onParentModifierKeyDown = function(e) {
@@ -25145,6 +25244,9 @@ export const editorChromeBridgeScript: string = `"use strict";
         }
         if (!target) return;
         var selectionChangedByHost = target !== selectedEl;
+        if (selectionChangedByHost && typeof e.data.afterSelectionGeneration === "number" && e.data.afterSelectionGeneration < pointerSelectionGeneration) {
+          return;
+        }
         if (suspendedTextEditRange && !matchesExactSelectorList(suspendedTextEditRange.target, candidates)) {
           clearSuspendedTextEditRange();
         }
