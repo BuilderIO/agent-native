@@ -380,6 +380,7 @@ import {
 import { databaseCanCreateItems, databaseCreateTarget } from "./create-target";
 import {
   DatabaseCellComments,
+  DatabaseCellCommentsContainerContext,
   databaseItemCommentAccess,
 } from "./database-cell-comments";
 import {
@@ -443,6 +444,7 @@ import {
   DATABASE_ROW_NESTED_CONTROL_SELECTOR,
   databaseRowOpenTarget,
   databaseRowOpenTargetAt,
+  isDatabasePreviewPortalInteraction,
 } from "./row-open-target";
 import type { DatabaseRowView } from "./row-view-layout";
 import { scopedDatabaseRowTitleUpdateRequest } from "./scoped-row-write";
@@ -484,7 +486,7 @@ export interface DatabaseViewProps {
   foreground?: boolean;
   onExportContextChange?: (context: DatabaseExportContext | null) => void;
   linkedViews?: LinkedDatabaseViews | null;
-  panelContainer?: HTMLElement | null;
+  layerContainer?: HTMLElement | null;
 }
 
 const CONTENT_DATABASE_PAGE_SIZE = 100;
@@ -1014,7 +1016,7 @@ export function DatabaseView({
   foreground = false,
   onExportContextChange,
   linkedViews = null,
-  panelContainer,
+  layerContainer,
 }: DatabaseViewProps) {
   const { data: document } = useDocument(databaseDocumentId);
 
@@ -1043,7 +1045,7 @@ export function DatabaseView({
       foreground={foreground}
       onExportContextChange={onExportContextChange}
       linkedViews={linkedViews}
-      panelContainer={panelContainer}
+      layerContainer={layerContainer}
     />
   );
 }
@@ -1051,15 +1053,19 @@ export function DatabaseView({
 function DatabaseViewContexts({
   openComments,
   columnFill,
+  layerContainer,
   children,
 }: {
   openComments: OpenDatabaseItemComments | null;
   columnFill: Omit<ComponentProps<typeof ColumnFillProvider>, "children">;
+  layerContainer: HTMLElement | null;
   children: ReactNode;
 }) {
   return (
     <DatabaseItemCommentsContext.Provider value={openComments}>
-      <ColumnFillProvider {...columnFill}>{children}</ColumnFillProvider>
+      <DatabaseCellCommentsContainerContext.Provider value={layerContainer}>
+        <ColumnFillProvider {...columnFill}>{children}</ColumnFillProvider>
+      </DatabaseCellCommentsContainerContext.Provider>
     </DatabaseItemCommentsContext.Provider>
   );
 }
@@ -1077,7 +1083,7 @@ function DatabaseTable({
   foreground,
   onExportContextChange,
   linkedViews,
-  panelContainer,
+  layerContainer,
 }: {
   document: Document;
   databaseId: string;
@@ -1091,7 +1097,7 @@ function DatabaseTable({
   foreground: boolean;
   onExportContextChange?: (context: DatabaseExportContext | null) => void;
   linkedViews: LinkedDatabaseViews | null;
-  panelContainer?: HTMLElement | null;
+  layerContainer?: HTMLElement | null;
 }) {
   const t = useT();
   const navigate = useNavigate();
@@ -4199,6 +4205,7 @@ function DatabaseTable({
           openComments={
             document.mcpDirectoryWidgetReadOnly ? null : previewItemComments
           }
+          layerContainer={layerContainer ?? null}
           columnFill={{
             databaseId,
             databaseDocumentId: document.id,
@@ -4557,7 +4564,7 @@ function DatabaseTable({
 
       <DatabaseItemPreviewSheet
         item={previewItem}
-        container={panelContainer}
+        container={layerContainer}
         rowView={activeView}
         collectionEditable={document.canEdit === true}
         transitionPending={previewTransitionPending}
@@ -4593,7 +4600,7 @@ function DatabaseTable({
       />
 
       <DatabaseSettingsPanelSheet
-        container={panelContainer}
+        container={layerContainer}
         triggerRef={settingsTriggerRef}
         open={settingsOpen}
         panel={settingsPanel}
@@ -6022,7 +6029,7 @@ function DatabaseItemPreviewSheet({
         onInteractOutside={(event) => {
           if (
             transitionPending ||
-            isDatabasePreviewPortalInteraction(event.target)
+            isDatabasePreviewPortalInteraction(event.target, container)
           ) {
             event.preventDefault();
             return;
@@ -6068,13 +6075,6 @@ function DatabaseItemPreviewSheet({
 }
 
 const DATABASE_ROW_REST_BEFORE_READ_MS = 80;
-
-function isDatabasePreviewPortalInteraction(target: EventTarget | null) {
-  if (!(target instanceof Element)) return false;
-  return !!target.closest(
-    '[data-database-preview-portal], [data-radix-popper-content-wrapper], [role="dialog"], [role="alertdialog"]',
-  );
-}
 
 function DatabaseItemPreview({
   item,
@@ -8010,7 +8010,7 @@ function DatabaseSettingsPanelSheet({
         showOverlay={false}
         showClose={false}
         aria-describedby={undefined}
-        className="bottom-0 top-12 z-40 flex h-auto w-[320px] max-w-[calc(100vw-1rem)] flex-col gap-0 p-0 sm:max-w-[calc(100vw-1rem)]"
+        className="bottom-0 top-12 z-40 flex h-auto w-[320px] max-w-[calc(100%-1rem)] flex-col gap-0 p-0 sm:max-w-[calc(100%-1rem)]"
         onInteractOutside={(event) => event.preventDefault()}
         onCloseAutoFocus={(event) => {
           event.preventDefault();

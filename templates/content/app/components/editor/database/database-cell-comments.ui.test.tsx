@@ -7,11 +7,13 @@ import { createRoot } from "react-dom/client";
 import { toast } from "sonner";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { ModalLayerProvider } from "@/components/ui/modal-layer";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
 import { richEditor, setRichEditorValue } from "../comment-composer-test-utils";
-import { DatabaseCellComments } from "./database-cell-comments";
+import {
+  DatabaseCellComments,
+  DatabaseCellCommentsContainerContext,
+} from "./database-cell-comments";
 import { DatabaseItemCommentsContext } from "./database-item-comments";
 
 vi.mock("@agent-native/core/client/agent-chat", async (importOriginal) => ({
@@ -525,25 +527,40 @@ describe("Comments on a Collection table cell", () => {
     expect(client.getQueryState(rows)?.isInvalidated).toBe(true);
   });
 
-  it("joins the scroll lock of a dialog it opens in, so the wheel scrolls the card", async () => {
-    await render(cell(row({ canComment: true, canEdit: true })));
-    await act(async () => startButton().click());
-    await settle();
-    expect(card()).not.toBeNull();
-    expect(document.body.hasAttribute("data-scroll-locked")).toBe(false);
-    await act(async () => startButton().click());
-    await settle();
-    expect(card()).toBeNull();
-
+  it("opens inside the dialog showing the table, and the cell's buttons still switch it", async () => {
+    stored = [comment("t-status", "status")];
+    const dialog = document.createElement("div");
+    document.body.append(dialog);
     await render(
-      <ModalLayerProvider value>
-        {cell(row({ canComment: true, canEdit: true }))}
-      </ModalLayerProvider>,
+      <DatabaseCellCommentsContainerContext.Provider value={dialog}>
+        {cell(
+          row(
+            { canComment: true, canEdit: true },
+            {
+              open: 1,
+              properties: { status: { open: 1, latestThreadId: "t-status" } },
+            },
+          ),
+        )}
+      </DatabaseCellCommentsContainerContext.Provider>,
     );
+    const marker = container.querySelector<HTMLButtonElement>(
+      "[data-database-cell-comments]",
+    );
+    expect(marker).not.toBeNull();
+    await act(async () => marker?.click());
+    await settle();
+    expect(dialog.contains(card())).toBe(true);
+    expect(document.body.style.pointerEvents).not.toBe("none");
     await act(async () => startButton().click());
     await settle();
-    expect(card()).not.toBeNull();
-    expect(document.body.hasAttribute("data-scroll-locked")).toBe(true);
+    expect(card()?.getAttribute("data-database-cell-comment-card")).toBe(
+      "start",
+    );
+    expect(dialog.contains(card())).toBe(true);
+    await act(async () => root.unmount());
+    root = createRoot(container);
+    dialog.remove();
   });
 
   it("offers no way to start a comment to someone who can only view", async () => {

@@ -666,8 +666,8 @@ describe("DatabaseView UI regressions", () => {
   }
 
   async function renderWorkspaceFilesView({
-    panelContainer,
-  }: { panelContainer?: HTMLElement } = {}) {
+    layerContainer,
+  }: { layerContainer?: HTMLElement } = {}) {
     const { QueryClientProvider } = await import("@tanstack/react-query");
     act(() => {
       root.render(
@@ -679,7 +679,7 @@ describe("DatabaseView UI regressions", () => {
                 <DatabaseView
                   databaseId="database-3"
                   databaseDocumentId="document-3"
-                  panelContainer={panelContainer}
+                  layerContainer={layerContainer}
                 />
               </TooltipProvider>
             </MemoryRouter>
@@ -1110,7 +1110,7 @@ describe("DatabaseView UI regressions", () => {
     });
     const dialog = window.document.createElement("div");
     window.document.body.append(dialog);
-    await renderWorkspaceFilesView({ panelContainer: dialog });
+    await renderWorkspaceFilesView({ layerContainer: dialog });
 
     const newButton = findButtonByText(container, "New");
     await act(async () => {

@@ -142,7 +142,7 @@ function LinkedCollectionView({
                   canEdit={canEdit}
                   isActive={false}
                   linkedViews={linkedViews(true)}
-                  panelContainer={fullScreenElement}
+                  layerContainer={fullScreenElement}
                 />
               </Suspense>
             </div>
