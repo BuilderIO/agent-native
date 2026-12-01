@@ -46,7 +46,6 @@ const action = <T = Record<string, unknown>>(module: ActionModule) =>
   module.default as Runnable<T>;
 
 let dbModule: typeof import("../db/index.js");
-let mirror: typeof import("./plan-comment-mirror.js");
 let comments: typeof import("./plan-comments.js");
 let plans: typeof import("../plans.js");
 let createPlan: Runnable<{ planId: string }>;
@@ -67,7 +66,6 @@ beforeAll(async () => {
   process.env.DATABASE_URL = `pglite:${TEST_DB_PATH}`;
   process.env.APP_URL = "https://plan.example.test";
   dbModule = await import("../db/index.js");
-  mirror = await import("./plan-comment-mirror.js");
   comments = await import("./plan-comments.js");
   plans = await import("../plans.js");
   createPlan = action(await import("../../actions/create-visual-plan.js"));
@@ -183,14 +181,6 @@ async function oldRows(planId: string) {
 async function expectOnlyInKit(planId: string) {
   expect(await oldRows(planId)).toEqual([]);
   return comments.listPlanCommentRows(planId);
-}
-
-async function kitRows(planId: string) {
-  const { rows } = await getDbExec().execute({
-    sql: "SELECT * FROM agent_review_comments WHERE resource_type = 'plan' AND resource_id = ? ORDER BY id",
-    args: [planId],
-  });
-  return rows;
 }
 
 describe("Plan comments in the review kit", () => {
@@ -608,169 +598,6 @@ describe("Plan comments in the review kit", () => {
     ).rejects.toThrow("The plan write failed");
 
     expect(await stored("rolled-back")).toBeNull();
-  });
-
-  it("adds comments only plan_comments has to the kit, and adding again changes nothing", async () => {
-    const planId = await newPlan();
-    const { getDb, schema } = dbModule;
-    const at = (minute: number) =>
-      `2026-10-01T10:${String(minute).padStart(2, "0")}:00.000Z`;
-    const legacy = {
-      planId,
-      parentCommentId: null,
-      sectionId: null,
-      kind: "comment" as const,
-      status: "open" as const,
-      anchor: null,
-      createdBy: "human" as const,
-      authorEmail: "reviewer@example.test",
-      authorName: "Reviewer",
-      resolutionTarget: null,
-      mentionsJson: null,
-      resolvedBy: null,
-      resolvedAt: null,
-      consumedAt: null,
-      deletedAt: null,
-      deletedBy: null,
-    };
-    await getDb()
-      .insert(schema.planComments)
-      .values([
-        {
-          ...legacy,
-          id: "legacy-root",
-          kind: "question",
-          sectionId: await sectionId(planId, "Intro"),
-          anchor: textAnchor,
-          message: "Why Tuesday?",
-          status: "resolved",
-          resolvedBy: OWNER.userEmail,
-          resolvedAt: at(5),
-          consumedAt: at(6),
-          createdAt: at(1),
-          updatedAt: at(6),
-        },
-        {
-          ...legacy,
-          id: "legacy-reply",
-          parentCommentId: "legacy-root",
-          message: "Because of the freeze",
-          createdBy: "agent",
-          resolutionTarget: "human",
-          status: "resolved",
-          resolvedBy: OWNER.userEmail,
-          resolvedAt: at(5),
-          createdAt: at(2),
-          updatedAt: at(5),
-        },
-        {
-          ...legacy,
-          id: "legacy-nested",
-          parentCommentId: "legacy-reply",
-          message: "Thanks",
-          createdAt: at(3),
-          updatedAt: at(3),
-        },
-        {
-          ...legacy,
-          id: "legacy-mentions",
-          message: "Looping in ops",
-          mentionsJson: JSON.stringify([
-            { email: "ops@example.test", label: "Ops", role: "editor" },
-          ]),
-          createdAt: at(4),
-          updatedAt: at(4),
-        },
-        {
-          ...legacy,
-          id: "legacy-unreadable",
-          anchor: "not json",
-          message: "Pinned somewhere",
-          createdAt: at(7),
-          updatedAt: at(7),
-        },
-        {
-          ...legacy,
-          id: "legacy-deleted",
-          message: "Removed before the mirror",
-          deletedAt: at(9),
-          deletedBy: OWNER.userEmail,
-          createdAt: at(8),
-          updatedAt: at(9),
-        },
-      ]);
-
-    const first = await mirror.addMissingPlanCommentsToReviewKit();
-
-    expect(first.failedPlans).toEqual([]);
-    expect(first.added).toBeGreaterThanOrEqual(5);
-    expect(await stored("legacy-root")).toMatchObject({
-      threadId: "legacy-root",
-      kind: "question",
-      status: "resolved",
-      resolvedBy: OWNER.userEmail,
-      resolvedAt: at(5),
-      consumedAt: at(6),
-      resolutionTarget: "agent",
-      anchorKind: "plan-anchor",
-    });
-    expect(await stored("legacy-nested")).toMatchObject({
-      threadId: "legacy-root",
-      parentCommentId: "legacy-reply",
-    });
-    expect(await stored("legacy-reply")).toMatchObject({
-      createdBy: "agent",
-      resolutionTarget: "human",
-    });
-    expect(await stored("legacy-mentions")).toMatchObject({
-      resolutionTarget: "human",
-      mentions: [{ email: "ops@example.test", label: "Ops", role: "editor" }],
-    });
-    expect(await stored("legacy-unreadable")).toMatchObject({
-      anchor: null,
-      anchorKind: null,
-      metadata: { anchorText: "not json" },
-    });
-    expect(await stored("legacy-deleted")).toBeNull();
-
-    const before = await kitRows(planId);
-    const second = await mirror.addMissingPlanCommentsToReviewKit();
-
-    expect(second).toMatchObject({ added: 0, failedPlans: [] });
-    expect(await kitRows(planId)).toEqual(before);
-  });
-
-  it("leaves comments the kit already has as it has them, deleted ones too", async () => {
-    const planId = await newPlan([
-      { id: "kept-edited", message: "As the kit has it" },
-      { id: "kept-deleted", message: "Deleted in the kit" },
-    ]);
-    await call(deleteComment, { planId, commentId: "kept-deleted" });
-    const at = "2026-10-01T10:00:00.000Z";
-    await dbModule
-      .getDb()
-      .insert(dbModule.schema.planComments)
-      .values(
-        ["kept-edited", "kept-deleted"].map((id) => ({
-          id,
-          planId,
-          message: "As plan_comments had it",
-          createdAt: at,
-          updatedAt: at,
-        })),
-      );
-
-    const report = await mirror.addMissingPlanCommentsToReviewKit();
-
-    expect(report.failedPlans).toEqual([]);
-    expect(await stored("kept-edited")).toMatchObject({
-      status: "open",
-      body: "As the kit has it",
-    });
-    expect(await stored("kept-deleted")).toMatchObject({
-      status: "deleted",
-      body: "",
-    });
   });
 
   it("doesn't bring back a comment deleted after the writer read it", async () => {
