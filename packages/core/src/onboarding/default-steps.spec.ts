@@ -146,6 +146,26 @@ describe("default onboarding steps", () => {
     await expect(step.isAvailable?.()).resolves.toBe(true);
   });
 
+  it("directs social sign-in setup to host environment variables", async () => {
+    const step = await loadDefaultStep("auth");
+
+    expect(step.methods).toEqual([
+      expect.objectContaining({
+        id: "host-variables",
+        kind: "link",
+        payload: {
+          url: "https://agent-native.com/docs/authentication#social-providers",
+          external: true,
+        },
+      }),
+    ]);
+    expect(step.methods.some((method) => method.kind === "form")).toBe(false);
+    expect(step.methods[0]?.description).toContain(
+      "GOOGLE_SIGN_IN_CLIENT_ID",
+    );
+    expect(step.methods[0]?.description).toContain("GITHUB_CLIENT_ID");
+  });
+
   it("drops the email step when the deployment provides email", async () => {
     vi.stubEnv("RESEND_API_KEY", "re_test_example");
 
