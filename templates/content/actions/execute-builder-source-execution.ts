@@ -21,6 +21,7 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import {
+  BUILDER_CMS_SAFE_WRITE_MODEL,
   BUILDER_CMS_WRITABLE_MODELS_LABEL,
   isBuilderCmsWritableModel,
   type ContentDatabaseResponse,
@@ -2053,7 +2054,10 @@ export async function executeBuilderSourceExecutionWithDeps(
       : null;
     const planIntent = createDraftIntent(plan.payload.request);
     const legacyPreMarkerCreate = Boolean(
-      planIntent?.marker && storedIntent && !storedIntent.marker,
+      source.sourceTable === BUILDER_CMS_SAFE_WRITE_MODEL &&
+      planIntent?.marker &&
+      storedIntent &&
+      !storedIntent.marker,
     );
     const validationStoredPayload = legacyPreMarkerCreate
       ? {

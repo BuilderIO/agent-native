@@ -2282,6 +2282,61 @@ describe("execute Builder source execution", () => {
     expect(deps.executeWrite).not.toHaveBeenCalled();
   });
 
+  it("blocks a real blog create prepared without a marker instead of matching it by title", async () => {
+    const draftCreate = changeSet({ pushMode: "draft" });
+    const builderSource = source({
+      sourceTable: "blog-article",
+      rows: [],
+      changeSets: [draftCreate],
+      metadata: {
+        pushMode: "draft",
+        allowDraftWrites: true,
+        allowedWriteModes: ["draft", "autosave"],
+      },
+    });
+    const plan = buildBuilderCmsExecutionPlan({
+      source: builderSource,
+      changeSet: draftCreate,
+      pushModeConfirmation: "draft",
+    });
+    const legacyPayload = structuredClone(plan.payload);
+    delete (legacyPayload.request.body.data as Record<string, unknown>)
+      .agentNativeTestNote;
+    const execution = executionFor({
+      source: builderSource,
+      changeSet: draftCreate,
+      state: "running",
+      updatedAt: "2026-06-15T11:00:00.000Z",
+      payloadJson: JSON.stringify(legacyPayload),
+    });
+    const deps = depsFor({
+      source: builderSource,
+      execution,
+      lookupMatches: [
+        {
+          id: "unrelated-remote",
+          title: "New title",
+          lastUpdated: NOW,
+          published: "draft",
+        },
+      ],
+    });
+
+    await expect(
+      executeBuilderSourceExecutionWithDeps(
+        {
+          databaseId: "database-1",
+          changeSetId: draftCreate.id,
+          pushModeConfirmation: "draft",
+        },
+        deps,
+      ),
+    ).rejects.toThrow();
+    expect(deps.lookupSafeModelIntent).not.toHaveBeenCalled();
+    expect(deps.executeWrite).not.toHaveBeenCalled();
+    expect(deps.reconcileWrite).not.toHaveBeenCalled();
+  });
+
   it("blocks instead of POSTing when a unique remote marker has field drift", async () => {
     const draftCreate = changeSet({ pushMode: "draft" });
     const builderSource = source({

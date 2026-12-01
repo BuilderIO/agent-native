@@ -4,6 +4,7 @@ import { and, eq, inArray, isNull, sql } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import { firstRow } from "../server/lib/first-row.js";
 import {
   BUILDER_CMS_WRITABLE_MODELS,
   BUILDER_CMS_WRITABLE_MODELS_LABEL,
@@ -267,7 +268,7 @@ export function referenceItemValues(args: {
 
 export default defineAction({
   description:
-    "Materialize every required Builder field as an editable Content property for the safe Builder test model in one atomic local mutation.",
+    "Materialize every required Builder field as an editable Content property, in one atomic local mutation, for a Builder model Content can write to: the test model or blog-article.",
   agentTool: false,
   schema: z.object({
     databaseId: z.string().optional(),
@@ -291,10 +292,18 @@ export default defineAction({
     if (args.sourceId) {
       sourceFilters.push(eq(schema.contentDatabaseSources.id, args.sourceId));
     }
-    const [source] = await db
+    const sources = await db
       .select()
       .from(schema.contentDatabaseSources)
-      .where(and(...sourceFilters));
+      .where(and(...sourceFilters))
+      .limit(2);
+    if (sources.length > 1) {
+      fail(
+        "This collection has more than one Builder source Content can write to. Choose one with sourceId.",
+        { errorCode: "builder_source_ambiguous", statusCode: 400 },
+      );
+    }
+    const source = firstRow(sources);
     if (!source) {
       fail(
         `Required-field setup is available only for ${BUILDER_CMS_WRITABLE_MODELS_LABEL}.`,

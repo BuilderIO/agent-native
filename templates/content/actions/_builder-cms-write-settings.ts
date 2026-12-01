@@ -1,3 +1,5 @@
+import { fail } from "@agent-native/core/action";
+
 import {
   BUILDER_CMS_BLOG_ARTICLE_MODEL,
   type ContentDatabaseSourceCapabilities,
@@ -91,23 +93,7 @@ function writeModeFromPatch(
       ? "publish_updates"
       : "stage_only";
   }
-  const metadata = parseRecord(args.metadataJson);
-  const capabilities = parseRecord(args.capabilitiesJson);
-  const allowedWriteModes = Array.isArray(metadata.allowedWriteModes)
-    ? uniqueModes(
-        metadata.allowedWriteModes
-          .map(normalizeMode)
-          .filter((mode): mode is BuilderCmsLiveWriteMode => !!mode),
-      )
-    : [];
-  return (
-    normalizeWriteMode(metadata.writeMode) ??
-    legacyWriteModeFromStored({
-      liveWritesEnabled: capabilities.liveWritesEnabled === true,
-      allowedWriteModes,
-      pushMode: metadata.pushMode,
-    })
-  );
+  return builderCmsWriteSettingsFromJson(args).writeMode;
 }
 
 function allowedWriteModesForTier(
@@ -131,9 +117,9 @@ function writeModeCopy(writeMode: ContentDatabaseSourceWriteMode) {
     return {
       pushModeLabel: "Publish updates",
       pushModeDescription:
-        "Review, update, and publish existing Builder entries. New entries are never created by this mode.",
+        "Review local changes, save them to Builder, and publish existing entries. A new page is saved to Builder as a draft.",
       notes:
-        "Builder CMS source with reviewed update-in-place publication enabled for existing entries.",
+        "Builder CMS source that saves reviewed changes, publishes existing entries, and creates new entries as drafts.",
     };
   }
   if (writeMode === "stage_only") {
@@ -162,10 +148,36 @@ export function builderCmsWriteModeConfirmed(
   );
 }
 
+export function assertBuilderCmsWriteModeModel(args: {
+  sourceTable: string;
+  expectedSourceTable: string | undefined;
+  liveWritesEnabled: boolean;
+}) {
+  if (
+    args.expectedSourceTable !== undefined &&
+    args.expectedSourceTable !== args.sourceTable
+  ) {
+    fail(
+      `This source now reads the Builder model ${args.sourceTable}. Reload its settings and choose a write mode again.`,
+      { errorCode: "builder_source_model_changed", statusCode: 409 },
+    );
+  }
+  if (
+    args.liveWritesEnabled &&
+    args.sourceTable === BUILDER_CMS_BLOG_ARTICLE_MODEL &&
+    args.expectedSourceTable !== BUILDER_CMS_BLOG_ARTICLE_MODEL
+  ) {
+    fail(
+      `Writes to ${BUILDER_CMS_BLOG_ARTICLE_MODEL} need expectedSourceTable set to ${BUILDER_CMS_BLOG_ARTICLE_MODEL}.`,
+      { errorCode: "builder_expected_model_required", statusCode: 400 },
+    );
+  }
+}
+
 export function builderCmsWriteSettingsFromJson(args: {
   capabilitiesJson: string | null | undefined;
   metadataJson: string | null | undefined;
-  sourceTable?: string | null;
+  sourceTable: string | null | undefined;
 }) {
   const capabilities = parseRecord(args.capabilitiesJson);
   const metadata = parseRecord(args.metadataJson);
@@ -216,6 +228,17 @@ export function buildBuilderCmsWriteModeJson(
         "Live writes can only be enabled for Builder CMS sources.",
       );
     }
+  }
+
+  if (
+    enabled &&
+    args.writeMode === undefined &&
+    !builderCmsWriteModeConfirmed(args.sourceTable, metadata)
+  ) {
+    fail(
+      `Choose a write mode for ${BUILDER_CMS_BLOG_ARTICLE_MODEL} before it takes writes.`,
+      { errorCode: "builder_write_mode_required", statusCode: 400 },
+    );
   }
 
   if (

@@ -633,6 +633,7 @@ export type PersonalDatabaseViewOverrides =
 
 type BuilderSourceWriteSettingsInput = {
   sourceId: string;
+  expectedSourceTable: string;
   writeMode: ContentDatabaseSourceWriteMode;
   allowPublicationTransitions?: boolean;
 };
@@ -4682,6 +4683,7 @@ function DatabaseTable({
           const request = {
             documentId: document.id,
             sourceId: settings.sourceId,
+            expectedSourceTable: settings.expectedSourceTable,
             writeMode: settings.writeMode,
             allowPublicationTransitions:
               settings.writeMode === "publish_updates" &&

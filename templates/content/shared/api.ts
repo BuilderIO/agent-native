@@ -1917,6 +1917,7 @@ export interface SetContentDatabaseSourceWriteModeRequest {
   databaseId?: string;
   documentId?: string;
   sourceId?: string;
+  expectedSourceTable?: string;
   liveWritesEnabled?: boolean;
   writeMode?: ContentDatabaseSourceWriteMode;
   allowPublicationTransitions?: boolean;
