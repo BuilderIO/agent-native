@@ -278,6 +278,19 @@ export function stripGeneratedShaderRuntimes(html: string): string {
   return compact;
 }
 
+function insertShaderRuntime(html: string, tag: string): string {
+  let bodyClose = -1;
+  let htmlClose = -1;
+  for (const match of html.matchAll(/<\/(body)>|<\/html>/gi)) {
+    if (match[1]) bodyClose = match.index;
+    else htmlClose = match.index;
+  }
+  const insertion = bodyClose === -1 ? htmlClose : bodyClose;
+  return insertion === -1
+    ? html + "\n" + tag + "\n"
+    : html.slice(0, insertion) + tag + "\n" + html.slice(insertion);
+}
+
 export function ensureNativeShaderRuntime(html: string): string {
   const tag = `<script ${NATIVE_RUNTIME_ATTR} data-runtime-version="2">\n${NATIVE_SHADER_RUNTIME_SOURCE}\n</script>`;
   const scripts = inspectRuntimeScripts(html).filter((script) => script.native);
@@ -288,13 +301,7 @@ export function ensureNativeShaderRuntime(html: string): string {
     if (html.slice(existing.start, existing.end) === tag) return html;
     return html.slice(0, existing.start) + tag + html.slice(existing.end);
   }
-  const bodyClose = html.toLowerCase().lastIndexOf("</body>");
-  if (bodyClose !== -1)
-    return html.slice(0, bodyClose) + tag + "\n" + html.slice(bodyClose);
-  const htmlClose = html.toLowerCase().lastIndexOf("</html>");
-  if (htmlClose !== -1)
-    return html.slice(0, htmlClose) + tag + "\n" + html.slice(htmlClose);
-  return html + "\n" + tag + "\n";
+  return insertShaderRuntime(html, tag);
 }
 
 export function buildShaderRuntimeScriptTag(): string {
@@ -323,15 +330,7 @@ export function ensureShaderRuntime(html: string): string {
       html.slice(existing.index + existing[0].length)
     );
   }
-  const bodyClose = html.toLowerCase().lastIndexOf("</body>");
-  if (bodyClose !== -1) {
-    return html.slice(0, bodyClose) + tag + "\n" + html.slice(bodyClose);
-  }
-  const htmlClose = html.toLowerCase().lastIndexOf("</html>");
-  if (htmlClose !== -1) {
-    return html.slice(0, htmlClose) + tag + "\n" + html.slice(htmlClose);
-  }
-  return html + "\n" + tag + "\n";
+  return insertShaderRuntime(html, tag);
 }
 
 export function replaceForeignShaderRuntime(html: string): string {

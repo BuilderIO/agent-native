@@ -130,6 +130,9 @@ const { schema } = vi.hoisted(() => ({
       sourceDocumentId: "pageLinks.sourceDocumentId",
       targetDocumentId: "pageLinks.targetDocumentId",
     },
+    pageNames: {
+      documentId: "pageNames.documentId",
+    },
     documentSyncLinks: {
       documentId: "documentSyncLinks.documentId",
       ownerEmail: "documentSyncLinks.ownerEmail",
@@ -450,6 +453,15 @@ describe("deleteDocumentRecursive", () => {
     const linkDeletes = deleteCalls.filter((c) => c.table === "pageLinks");
     expect(linkDeletes.map((c) => c.cond)).toEqual([
       { __inArray: [schema.pageLinks.sourceDocumentId, ["doc-1"]] },
+    ]);
+  });
+
+  it("deletes the names the deleted page answers to", async () => {
+    await deleteDocumentRecursive(db, "doc-1", "owner-a@example.com");
+
+    const nameDeletes = deleteCalls.filter((c) => c.table === "pageNames");
+    expect(nameDeletes.map((c) => c.cond)).toEqual([
+      { __inArray: [schema.pageNames.documentId, ["doc-1"]] },
     ]);
   });
 

@@ -449,6 +449,30 @@ test("typography edits update size and spacing inputs", async ({ app }) => {
   expectOnlyChanged(before, after, ["heading"]);
 });
 
+test("one undo restores the text box after choosing Auto width", async ({
+  app,
+  page,
+}) => {
+  const id = await openInspector(app);
+  const original = await savedStyle(app, id, "heading");
+  await select(app, "heading");
+  await inspectorSection(page, "Typography")
+    .getByRole("button", { name: "Typography details" })
+    .click();
+  await page.getByRole("button", { name: "Auto width", exact: true }).click();
+  await app.settled();
+  expect(await savedStyle(app, id, "heading")).toMatchObject({
+    width: "max-content",
+    height: "auto",
+    "white-space": "pre-wrap",
+  });
+
+  await page.keyboard.press("Escape");
+  await page.keyboard.press(`${MOD}+z`);
+  await app.settled();
+  expect(await savedStyle(app, id, "heading")).toEqual(original);
+});
+
 test("search selects Lato Medium and keeps custom font names offline", async ({
   app,
 }) => {

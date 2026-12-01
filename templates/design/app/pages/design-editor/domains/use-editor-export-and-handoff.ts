@@ -312,6 +312,16 @@ export function useEditorExportAndHandoff({
     window.requestAnimationFrame(() => layersPanelRef.current?.focusSearch());
   }, [handleShowLayersPanel]);
 
+  const handleBeginLayerRename = useCallback(
+    (layerId: string) => {
+      handleShowLayersPanel();
+      window.requestAnimationFrame(() => {
+        layersPanelRef.current?.beginRename(layerId);
+      });
+    },
+    [handleShowLayersPanel],
+  );
+
   const flushEditsForServerExport = useCallback(async () => {
     flushCommitsAfterPaint();
     await flushPendingFileContentSavesForBackground();
@@ -1616,6 +1626,7 @@ export function useEditorExportAndHandoff({
     handleSelectAllFrames,
     handleShowLayersPanel,
     handleFindLayers,
+    handleBeginLayerRename,
     getCodingHandoffClipboardText,
     handleCopyCodingHandoff,
     handleSendCodingHandoff,

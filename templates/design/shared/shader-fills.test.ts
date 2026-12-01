@@ -135,6 +135,26 @@ describe("saved GLSL runtime", () => {
     );
   });
 
+  it.each([
+    ["native", ensureNativeShaderRuntime],
+    ["legacy", ensureShaderRuntime],
+  ])(
+    "keeps Unicode offsets when inserting the %s runtime",
+    (_kind, ensureRuntime) => {
+      for (const ending of ["</BODY></HTML>", "</HTML>", ""]) {
+        const prefix = "<HTML><BODY><p>İstanbul</p>";
+        const content = prefix + ending;
+        const withRuntime = ensureRuntime(content);
+
+        expect(withRuntime).toContain(
+          prefix + (ending ? "<script " : "\n<script "),
+        );
+        expect(withRuntime.endsWith("</script>\n" + ending)).toBe(true);
+        expect(ensureRuntime(withRuntime)).toBe(withRuntime);
+      }
+    },
+  );
+
   it("injects and strips only the verified native runtime", () => {
     const once = ensureNativeShaderRuntime(DOC);
     expect(once).toContain(NATIVE_SHADER_RUNTIME_SOURCE);

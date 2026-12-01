@@ -299,17 +299,20 @@ function ExportRow({
   onPatchRow: (id: number, patch: Partial<ExportRow>) => void;
   onRemoveRow: (id: number) => void;
 }) {
+  const [scaleDraft, setScaleDraft] = useState<string | null>(null);
+
   return (
     <div className="flex items-center gap-1">
       {row.customScale ? (
         <Input
           type="number"
-          value={row.scale}
+          value={scaleDraft ?? row.scale}
           disabled={isDisabled}
           min={MIN_EXPORT_SCALE}
           max={MAX_EXPORT_SCALE}
           step={0.5}
           onChange={(e) => {
+            setScaleDraft(e.target.value);
             const parsed = parseFloat(e.target.value);
             if (!Number.isNaN(parsed) && parsed > 0) {
               const clamped = Math.min(
@@ -320,6 +323,7 @@ function ExportRow({
             }
           }}
           onBlur={() => {
+            setScaleDraft(null);
             if (scaleToPreset(row.scale) !== "custom") {
               onPatchRow(row.id, { customScale: false });
             }

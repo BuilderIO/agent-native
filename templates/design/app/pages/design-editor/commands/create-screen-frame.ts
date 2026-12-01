@@ -112,6 +112,7 @@ export function runCreateScreenFrame(
           focusCreatedScreen(nextId, nextGeometry);
           recordFileCreationHistoryEntry({
             filename: savedFilename,
+            createdFileId: nextId,
             content,
             fileType: "html",
             geometry: nextGeometry,
