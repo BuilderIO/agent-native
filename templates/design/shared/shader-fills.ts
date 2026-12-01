@@ -215,6 +215,10 @@ function isGeneratedShaderRuntime(source: string, native: boolean): boolean {
 // the click path. Sized to the board's live-editor pool.
 const runtimeScriptsByContent = memoizeByContent(32, parseRuntimeScripts);
 
+export function clearShaderRuntimeScriptCache(): void {
+  runtimeScriptsByContent.clear();
+}
+
 function inspectRuntimeScripts(html: string): readonly RuntimeScript[] {
   if (
     !html.includes(NATIVE_RUNTIME_ATTR) &&

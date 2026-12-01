@@ -794,6 +794,134 @@ describe("DatabaseView UI regressions", () => {
     expect(updateViewMutation.mutateAsync).not.toHaveBeenCalled();
   });
 
+  it("never offers to save a linked view's tabs to its collection", async () => {
+    vi.useFakeTimers();
+    const editorial = createDatabaseView("Editorial", "editorial");
+    const numbers = createDatabaseView("Numbers", "numbers");
+    const { QueryClientProvider } = await import("@tanstack/react-query");
+    act(() => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <AppToolkitProvider>
+            <MemoryRouter>
+              <RouteProbe />
+              <TooltipProvider>
+                <DatabaseView
+                  databaseId="database-1"
+                  databaseDocumentId="document-1"
+                  renderMode="inline"
+                  canEdit={false}
+                  linkedViews={{
+                    key: "linked-collection-1",
+                    viewConfig: {
+                      activeViewId: editorial.id,
+                      views: [editorial, numbers],
+                    },
+                  }}
+                />
+              </TooltipProvider>
+            </MemoryRouter>
+          </AppToolkitProvider>
+        </QueryClientProvider>,
+      );
+    });
+    await act(async () => {
+      await Promise.resolve();
+      await vi.advanceTimersByTimeAsync(400);
+    });
+    const settingsButton = container.querySelector<HTMLElement>(
+      'button[aria-label="Collection settings"]',
+    );
+    if (!settingsButton) {
+      throw new Error("The linked view has no Collection settings button.");
+    }
+    await press(settingsButton);
+    const layoutRow = findButtonByText(document.body, "Layout");
+    if (!layoutRow) throw new Error("Collection settings has no Layout row.");
+    await press(layoutRow);
+    const wrapSwitch = [
+      ...document.querySelectorAll<HTMLElement>('[role="switch"]'),
+    ].find((option) => option.textContent.trim() === "Wrap all columns");
+    if (!wrapSwitch) throw new Error("Layout has no Wrap all columns switch.");
+    await press(wrapSwitch);
+    expect(wrapSwitch.getAttribute("aria-checked")).toBe("true");
+    await press(settingsButton);
+    const numbersTab = findButtonByText(container, "Numbers");
+    if (!numbersTab) throw new Error("The linked view has no Numbers tab.");
+
+    await act(async () => {
+      numbersTab.click();
+      await Promise.resolve();
+      await vi.advanceTimersByTimeAsync(400);
+    });
+    expect(
+      new URL(currentRoute, "http://content.test").searchParams.get(
+        "databaseViewId:database-1:linked-collection-1",
+      ),
+    ).toBe(numbers.id);
+    expect(findButtonByText(container, "Not saved")).toBeUndefined();
+    expect(updateViewMutation.mutateAsync).not.toHaveBeenCalled();
+  });
+
+  it("adds a linked view's Form tab to the block, never to its collection", async () => {
+    vi.useFakeTimers();
+    const editorial = createDatabaseView("Editorial", "editorial");
+    const onViewConfigChange = vi.fn();
+    const { QueryClientProvider } = await import("@tanstack/react-query");
+    act(() => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <AppToolkitProvider>
+            <MemoryRouter>
+              <RouteProbe />
+              <TooltipProvider>
+                <DatabaseView
+                  databaseId="database-1"
+                  databaseDocumentId="document-1"
+                  renderMode="inline"
+                  linkedViews={{
+                    key: "linked-collection-1",
+                    viewConfig: {
+                      activeViewId: editorial.id,
+                      views: [editorial],
+                    },
+                    onViewConfigChange,
+                  }}
+                />
+              </TooltipProvider>
+            </MemoryRouter>
+          </AppToolkitProvider>
+        </QueryClientProvider>,
+      );
+    });
+    await act(async () => {
+      await Promise.resolve();
+      await vi.advanceTimersByTimeAsync(400);
+    });
+    const addView = container.querySelector<HTMLElement>(
+      'button[aria-label="Add collection view"]',
+    );
+    if (!addView) throw new Error("The linked view has no Add view button.");
+    await mousePointerDown(addView);
+    const formType = findButtonByText(document.body, "Form");
+    if (!formType) throw new Error("New view offers no Form type.");
+
+    await act(async () => {
+      formType.click();
+      await Promise.resolve();
+      await vi.advanceTimersByTimeAsync(400);
+    });
+    expect(onViewConfigChange).toHaveBeenCalledWith(
+      expect.objectContaining({
+        views: [
+          expect.objectContaining({ id: editorial.id }),
+          expect.objectContaining({ type: "form" }),
+        ],
+      }),
+    );
+    expect(updateViewMutation.mutateAsync).not.toHaveBeenCalled();
+  });
+
   // oracle-change(templates/content/app/components/editor/database/DatabaseView.error-toasts.test.tsx): the Sort button opened a menu of fields; it now opens a panel like Filter's, holding the sorts and their field picker
   it("opens the toolbar's Sort and Filter panels with a click", async () => {
     await renderDatabaseView();

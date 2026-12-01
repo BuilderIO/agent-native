@@ -64,6 +64,7 @@ function argsFor({
     hoveredElement: null,
     id: "design-1",
     interactDevice: { name: 'MacBook Air 13"', width: 1440, height: 900 },
+    interactFormat: "fixed",
     interactTheme: "light",
     isSignedIn: true,
     selectionPublishFailedLabel:
@@ -98,16 +99,19 @@ describe("runPublishAgentSelectionContext Interact state", () => {
       .__designSelection;
   });
 
-  it("publishes the device and theme the user chose while previewing", () => {
+  // oracle-change: Interact gained a Responsive | Fixed format, published beside the device so the agent knows whether the preview is the device's exact size
+  it("publishes the device, format and theme the user chose while previewing", () => {
     runPublishAgentSelectionContext(
       argsFor({
         mode: "interact" as Args["mode"],
         interactDevice: { name: "iPhone 17", width: 402, height: 874 },
+        interactFormat: "responsive",
         interactTheme: "dark",
       }),
     );
     expect(publishedSelection().interact).toEqual({
       device: { name: "iPhone 17", width: 402, height: 874 },
+      format: "responsive",
       theme: "dark",
     });
   });

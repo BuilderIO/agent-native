@@ -270,6 +270,7 @@ export function useEditorToolsAndVectors({
     handleBreakpointBarSelect,
     interactDeviceName,
     interactDeviceSize,
+    interactFormat,
     interactTheme,
     setCameraCommand,
     cameraCommandNonceRef,
@@ -1710,6 +1711,7 @@ export function useEditorToolsAndVectors({
           width: interactDeviceSize.width,
           height: interactDeviceSize.height,
         },
+        interactFormat,
         interactTheme,
         isSignedIn,
         selectionPublishFailedLabel,
@@ -1753,6 +1755,7 @@ export function useEditorToolsAndVectors({
       interactDeviceName,
       interactDeviceSize.width,
       interactDeviceSize.height,
+      interactFormat,
       interactTheme,
     ],
   );

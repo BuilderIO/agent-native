@@ -5,6 +5,10 @@ import { and, asc, eq, gte, inArray, isNull, sql } from "drizzle-orm";
 
 import { getDb, schema } from "../server/db/index.js";
 import {
+  announceContentRecordsCreated,
+  contentRecordOrigin,
+} from "../server/lib/content-record-events.js";
+import {
   documentCreationAttribution,
   requireDocumentRequestActor,
 } from "../server/lib/document-attribution.js";
@@ -311,6 +315,14 @@ export default defineAction({
         now,
       );
     });
+    await announceContentRecordsCreated(
+      duplicates.map((duplicate) => ({
+        database,
+        itemId: duplicate.duplicatedItemId,
+        documentId: duplicate.duplicatedDocumentId,
+      })),
+      contentRecordOrigin(ctx, "duplicate"),
+    );
 
     await writeAppState("refresh-signal", { ts: Date.now() });
 

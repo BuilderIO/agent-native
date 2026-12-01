@@ -1766,11 +1766,33 @@ export function useEditorFilesAndSaving({
           existing?.url === snapshot.url &&
           existing.html === snapshot.html &&
           existing.status === snapshot.status &&
-          existing.contentType === snapshot.contentType
+          existing.contentType === snapshot.contentType &&
+          existing.sourceRevision === snapshot.sourceRevision &&
+          existing.sourceReadError === snapshot.sourceReadError
         ) {
           return current;
         }
         return { ...current, [screenId]: snapshot };
+      });
+    },
+    [],
+  );
+  const advanceLocalhostSourceRevision = useCallback(
+    (
+      screenId: string,
+      previous: NonNullable<LiveScreenSnapshot["sourceRevision"]>,
+      versionHash: string,
+    ) => {
+      setLiveScreenSnapshotsById((current) => {
+        const snapshot = screenId in current ? current[screenId] : undefined;
+        if (snapshot?.sourceRevision !== previous) return current;
+        return {
+          ...current,
+          [screenId]: {
+            ...snapshot,
+            sourceRevision: { ...previous, versionHash },
+          },
+        };
       });
     },
     [],
@@ -2025,6 +2047,7 @@ export function useEditorFilesAndSaving({
     remoteVisualEditPending,
     remoteVisualEditSuggestion,
     handleScreenExternalContentSnapshot,
+    advanceLocalhostSourceRevision,
     handleScreenRuntimeLayerSnapshot,
     getScreenRootComputedStylesCallback,
     updateLiveScreenSnapshotContent,

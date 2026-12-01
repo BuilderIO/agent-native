@@ -434,3 +434,54 @@ describe("contentFilterQueryKey", () => {
     );
   });
 });
+
+describe("a collection's Form column in the filter menu", () => {
+  const form = property("form", "form_response");
+  const forms = [
+    { id: "intake", name: "Sleep study intake" },
+    { id: "follow-up", name: "Follow-up" },
+  ];
+
+  it("picks one of the collection's forms", () => {
+    const [, field] = contentFilterFields([form], {
+      nameLabel: "Name",
+      choices: () => forms,
+    });
+    expect(field).toEqual({
+      id: "form",
+      label: "form label",
+      type: "choice",
+      options: [
+        { id: "intake", label: "Sleep study intake" },
+        { id: "follow-up", label: "Follow-up" },
+      ],
+    });
+  });
+
+  it("saves the picked form as the filter Content's server applies", () => {
+    const saved: DatabaseFilter[] = [
+      { key: "form", label: "Form", operator: "contains", value: "intake" },
+    ];
+    const state = contentFiltersToKitState(saved, "and", [form]);
+    expect(state.items).toEqual([
+      expect.objectContaining({
+        field: "form",
+        operator: "equals",
+        value: ["intake"],
+      }),
+    ]);
+    expect(
+      kitStateToContentFilters(state, [form], {
+        nameLabel: "Name",
+        previous: saved,
+      }),
+    ).toEqual([
+      {
+        key: "form",
+        label: "form label",
+        operator: "contains",
+        value: "intake",
+      },
+    ]);
+  });
+});

@@ -5,6 +5,7 @@ import {
 import { useT } from "@agent-native/core/client/i18n";
 import { injectDocumentMarkup } from "@agent-native/core/shared";
 import { constrainCanvasDragDelta } from "@agent-native/toolkit/canvas-interactions";
+import { restoreCanvasImageUrlsInMessage } from "@shared/canvas-image-url";
 import {
   CANVAS_FIT_PADDING_PX,
   DEFAULT_CANVAS_MAX_ZOOM,
@@ -84,6 +85,7 @@ import {
 import { IconCopy, IconDots, IconLoader2, IconPlus } from "@tabler/icons-react";
 import { useTheme } from "next-themes";
 import {
+  Fragment,
   memo,
   useRef,
   useState,
@@ -141,6 +143,10 @@ import {
 } from "./canvas-primitive-style";
 import { CanvasRulers, type CanvasRulersHandle } from "./CanvasRulers";
 import {
+  withCanvasImageBootstrap,
+  withCanvasRenderSources,
+} from "./design-canvas/canvas-image-sources";
+import {
   CONTENT_SIZE_REPORT_MESSAGE_TYPE,
   contentSizeReportBridge,
   resolveStableContentSizeSample,
@@ -160,6 +166,7 @@ import {
 import { roundGeo, trace, type TraceArea } from "./design-trace";
 import { DesignCanvas } from "./DesignCanvas";
 import { dndHostLog } from "./dnd-debug";
+import { normalizeRotationDegrees } from "./edit-panel/transform-helpers";
 import {
   gradientToCss,
   parseGradientCss,
@@ -453,6 +460,11 @@ import {
 import {
   EDGE_HANDLE_HIT_OUTWARD_PX,
   getCornerHandleGeometry,
+  getCornerHitGeometry,
+  ROTATE_HIT_REACH_PX,
+  ROTATE_HANDLE_RADIUS,
+  watchOuterHandlePriority,
+  EDGE_HANDLE_HIT_INWARD_PX,
   getEdgeHandleHitGeometry,
   getEdgeOutwardReachClearOf,
   type EdgeHandle,
@@ -2534,6 +2546,9 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       lastCameraCommandZoomRef.current = null;
       lastCameraCommandControlledZoomRef.current = null;
     }
+    if (wheelGestureActiveRef.current && zoom === lastReportedZoomRef.current) {
+      return;
+    }
     const fitZooms = widgetFitZoomsRef.current;
     if (zoom === previousZoom) {
       // The editor caught up with the latest fit; older reports can no longer
@@ -3026,38 +3041,37 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
   }
 
   const getCurrentFrameEntries = useCallback(
-    () =>
-      renderedScreens.map((screen) => {
+    (geometryOverrides?: Partial<FrameGeometryById>) => {
+      const authoredGeometry: Partial<FrameGeometryById> =
+        frameGeometryRef.current;
+      return renderedScreens.map((screen) => {
         const metadata = getResolvedMetadata(screen);
         return {
           id: screen.id,
           geometry:
-            frameGeometryRef.current[screen.id] ??
+            geometryOverrides?.[screen.id] ??
+            authoredGeometry[screen.id] ??
             getInitialFrameGeometry(
               screenIndexById.get(screen.id) ?? 0,
               metadata,
             ),
         };
-      }),
+      });
+    },
     [getResolvedMetadata, renderedScreens, screenIndexById],
+  );
+
+  const getRenderedFrameEntries = useCallback(
+    () => getCurrentFrameEntries(renderedFrameGeometryRef.current),
+    [getCurrentFrameEntries],
   );
 
   const getSelectableFrameEntries = useCallback(
     () =>
-      getCurrentFrameEntries()
-        .filter((entry) => !lockedScreenIdSet.has(entry.id))
-        // Hit-testing (drop targets, marquee) must agree with what's on
-        // screen, not the persisted geometry: content-fit auto-height (see
-        // canvasFrames) renders a screen's card taller than its saved
-        // geometry until the user resizes it, so a pointer visually over the
-        // card would otherwise miss every frame here. Mirrors the same
-        // rendered-geometry override beginResize applies to its origin rects.
-        .map((entry) => ({
-          ...entry,
-          geometry:
-            renderedFrameGeometryRef.current[entry.id] ?? entry.geometry,
-        })),
-    [getCurrentFrameEntries, lockedScreenIdSet],
+      getRenderedFrameEntries().filter(
+        (entry) => !lockedScreenIdSet.has(entry.id),
+      ),
+    [getRenderedFrameEntries, lockedScreenIdSet],
   );
 
   const getCurrentDraftEntries = useCallback(
@@ -3070,8 +3084,8 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
   );
 
   const getCurrentCanvasEntries = useCallback(
-    () => [...getCurrentFrameEntries(), ...getCurrentDraftEntries()],
-    [getCurrentDraftEntries, getCurrentFrameEntries],
+    () => [...getRenderedFrameEntries(), ...getCurrentDraftEntries()],
+    [getCurrentDraftEntries, getRenderedFrameEntries],
   );
 
   const snapViewportRef = useRef<OverscannedViewportBounds | null>(null);
@@ -4407,6 +4421,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
           ).find((iframe) => iframe.contentWindow === event.source)
         : undefined;
       if (!sourcePreviewIframe) return;
+      restoreCanvasImageUrlsInMessage(event.data, window.location.origin);
       if (event.data.type === "agent-native:cross-screen-modifier-snapshot") {
         const requestId = event.data.requestId;
         const pending =
@@ -4872,9 +4887,24 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
             "*",
           );
         };
-        const handleParentWindowBlur = () => {
-          if (document.hasFocus()) return;
+        const cancelParentDrag = (timeStamp: number) => {
           cancelPendingParentDrag();
+          crossScreenCommittedDropSeqsRef.current.delete(
+            crossScreenDropSeqRef.current,
+          );
+          crossScreenDropSeqRef.current += 1;
+          crossScreenEndSeenRef.current = true;
+          sourcePreviewIframe.contentWindow?.postMessage(
+            {
+              type: "agent-native:cancel-active-drag",
+              pressedAt: eventEpochMilliseconds(timeStamp),
+            },
+            "*",
+          );
+          clearCrossScreenDrag();
+        };
+        const handleParentWindowBlur = (ev: FocusEvent) => {
+          if (document.hasFocus()) return;
           settleAllCrossScreenModifierProbes();
           if (
             shouldClearCrossScreenSKeyTimesOnWindowBlur(document.hasFocus())
@@ -4883,7 +4913,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
             crossScreenControlPressedRef.current = false;
             crossScreenSKeyTimesRef.current = { downAt: null, upAt: null };
           }
-          clearCrossScreenDrag();
+          cancelParentDrag(ev.timeStamp);
         };
         const hostUsesSForIgnoreAutoLayout = () => !isApplePlatform();
         const syncHostIgnoreAutoLayout = (
@@ -4908,20 +4938,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
           ev.preventDefault();
           ev.stopPropagation();
           ev.stopImmediatePropagation();
-          cancelPendingParentDrag();
-          crossScreenCommittedDropSeqsRef.current.delete(
-            crossScreenDropSeqRef.current,
-          );
-          crossScreenDropSeqRef.current += 1;
-          crossScreenEndSeenRef.current = true;
-          sourcePreviewIframe.contentWindow?.postMessage(
-            {
-              type: "agent-native:cancel-active-drag",
-              pressedAt: eventEpochMilliseconds(ev.timeStamp),
-            },
-            "*",
-          );
-          clearCrossScreenDrag();
+          cancelParentDrag(ev.timeStamp);
         };
         const handleParentKeyUp = (ev: KeyboardEvent) => {
           if (isApplePlatform() && ev.key === "Control") {
@@ -5603,22 +5620,48 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
             unanswered.push({ screenId: entry.id, reason: reply.reason });
             return [] as CanvasLayerMarqueeCandidate[];
           }
-          const infos = reply.infos;
-          return infos.map((info) => ({
-            screenId: entry.id,
-            info,
-            geometry: screenLocalRectToBoardGeometry(
+          const scroll = atBoardPoint ? null : readIframeScrollOffset(iframe);
+          const visibleHeight = Math.min(
+            viewportHeight,
+            entry.geometry.height / contentScale,
+          );
+          return reply.infos.flatMap((info) => {
+            const { x, y, width, height } = info.boundingRect;
+            let rect = { left: x, top: y, width, height };
+            if (scroll) {
+              const left = x - scroll.left;
+              const top = y - scroll.top;
+              const right = Math.min(left + width, viewportWidth);
+              const bottom = Math.min(top + height, visibleHeight);
+              if (
+                right <= 0 ||
+                bottom <= 0 ||
+                left >= viewportWidth ||
+                top >= visibleHeight
+              ) {
+                return [];
+              }
+              const clippedLeft = Math.max(0, left);
+              const clippedTop = Math.max(0, top);
+              rect = {
+                left: clippedLeft,
+                top: clippedTop,
+                width: right - clippedLeft,
+                height: bottom - clippedTop,
+              };
+            }
+            return [
               {
-                left: info.boundingRect.x,
-                top: info.boundingRect.y,
-                width: info.boundingRect.width,
-                height: info.boundingRect.height,
+                screenId: entry.id,
+                info,
+                geometry: screenLocalRectToBoardGeometry(rect, renderedFrame, {
+                  width: viewportWidth,
+                  height: viewportHeight,
+                }),
+                frameGeometry: entry.geometry,
               },
-              renderedFrame,
-              { width: viewportWidth, height: viewportHeight },
-            ),
-            frameGeometry: entry.geometry,
-          }));
+            ];
+          });
         }),
       );
       const boardCandidatesPromise =
@@ -6110,6 +6153,20 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
         selectionBox.style.transformOrigin = `${bounds.width / 2}px ${bounds.height / 2}px`;
       };
 
+      const atRenderedSize = (frames: FrameGeometryById): FrameGeometryById => {
+        const rendered = new Map(
+          Object.entries(renderedFrameGeometryRef.current),
+        );
+        return Object.fromEntries(
+          Object.entries(frames).map(([frameId, frame]) => {
+            const size = rendered.get(frameId);
+            if (!size) return [frameId, frame];
+            const { width, height } = size;
+            return [frameId, { ...frame, width, height }];
+          }),
+        );
+      };
+
       if (state) {
         cancelled = true;
         if (state.type === "resize" && state.scaleContents) {
@@ -6123,16 +6180,20 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
           state.type === "group-rotate"
         ) {
           restoreImperativeMoveDom(
-            state.originFrames,
+            state.type === "resize"
+              ? state.originFrames
+              : atRenderedSize(state.originFrames),
             state.targetIds,
             "frame",
           );
+          const stored =
+            state.type === "resize" ? state.startFrames : state.originFrames;
           updateFrameGeometry((current) =>
-            frameGeometryWithOverrides(current, state.originFrames),
+            frameGeometryWithOverrides(current, stored),
           );
         } else if (state.type === "rotate") {
           restoreImperativeMoveDom(
-            { [state.frameId]: state.originFrame },
+            atRenderedSize({ [state.frameId]: state.originFrame }),
             [state.frameId],
             "frame",
           );
@@ -8758,6 +8819,13 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       ) as FrameGeometryById;
       if (!originFrames[id]) return;
 
+      const renderedOrigins: Partial<FrameGeometryById> =
+        renderedFrameGeometryRef.current;
+      const authoredOrigins: Partial<FrameGeometryById> = originFrames;
+      const movingFrameOrigins = targetIds.flatMap((id) => {
+        const geometry = renderedOrigins[id] ?? authoredOrigins[id];
+        return geometry ? [{ id, geometry }] : [];
+      });
       beginSnapGesture();
       dragState.current = {
         type: "move",
@@ -8836,17 +8904,13 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
           ev.shiftKey,
         ));
 
-        const movingEntries = state.targetIds.map((targetId) => ({
-          id: targetId,
-          geometry: {
-            ...state.originFrames[targetId],
-            x: state.originFrames[targetId].x + dx,
-            y: state.originFrames[targetId].y + dy,
-          },
+        const movingEntries = movingFrameOrigins.map(({ id, geometry }) => ({
+          id,
+          geometry: { ...geometry, x: geometry.x + dx, y: geometry.y + dy },
         }));
         const stationaryEntries = getSnapCandidateEntries(
           state.targetIds,
-          getCurrentFrameEntries(),
+          getRenderedFrameEntries(),
         );
         const snap = computeDragSnap(movingEntries, stationaryEntries, {
           thresholdScreenPx: DEFAULT_SNAP_THRESHOLD_SCREEN_PX,
@@ -9009,6 +9073,8 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       finishDrag,
       getCanvasPoint,
       getCurrentFrameEntries,
+      getRenderedFrameEntries,
+      getSnapCandidateEntries,
       handleFrameClick,
       installDragListeners,
       lockedScreenIdSet,
@@ -9076,6 +9142,9 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
         originClient: { x: e.clientX, y: e.clientY },
         originFrames: Object.fromEntries(
           originEntries.map((entry) => [entry.id, entry.geometry]),
+        ) as FrameGeometryById,
+        startFrames: Object.fromEntries(
+          savedEntries.map((entry) => [entry.id, entry.geometry]),
         ) as FrameGeometryById,
         // A Hug screen's height is its content's, so it saves what renders.
         savedFrames: Object.fromEntries(
@@ -9185,7 +9254,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
               state.handle,
               dx,
               dy,
-              getCurrentFrameEntries().filter(
+              getRenderedFrameEntries().filter(
                 (entry) => !state.targetIds.includes(entry.id),
               ),
               {
@@ -9271,11 +9340,12 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
         );
         const snap = computeResizeSnap(
           resized.bounds,
-          getCurrentFrameEntries().filter(
+          getRenderedFrameEntries().filter(
             (entry) => !state.targetIds.includes(entry.id),
           ),
           state.handle,
           {
+            origin: state.originBounds,
             thresholdScreenPx: DEFAULT_SNAP_THRESHOLD_SCREEN_PX,
             zoom: zoomRef.current,
             bypass: ev.metaKey || ev.ctrlKey,
@@ -9361,11 +9431,6 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
 
       const handleMouseUp = () => {
         const state = dragState.current;
-        if (state?.type === "resize" && !state.hasMoved) {
-          updateFrameGeometry((current) =>
-            frameGeometryWithOverrides(current, state.originFrames),
-          );
-        }
         if (state?.type === "resize" && state.hasMoved) {
           const after = cloneFrameGeometryById(frameGeometryRef.current);
           // A content-fit screen resizes from its rendered height; a side drag
@@ -9451,12 +9516,12 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       activeId,
       finishDrag,
       getCurrentFrameEntries,
+      getRenderedFrameEntries,
       installDragListeners,
       lockedScreenIdSet,
       onPick,
       onSelectForGesture,
       showTransformFeedback,
-      updateFrameGeometry,
       updateFrameGeometryPreview,
       updateFrameGeometryRefOnly,
       updateSelectedIds,
@@ -9833,7 +9898,9 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
         const pointerAngle = angleBetween(center, pointer);
         const raw =
           state.originRotation + pointerAngle - state.originPointerAngle;
-        const rotation = ev.shiftKey ? Math.round(raw / 15) * 15 : raw;
+        const rotation = normalizeRotationDegrees(
+          ev.shiftKey ? Math.round(raw / 15) * 15 : raw,
+        );
         const roundedRotation = Math.round(rotation * 10) / 10;
         updateFrameGeometryRefOnly((current) => ({
           ...current,
@@ -9964,7 +10031,9 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
 
         const pointer = getCanvasPoint(ev.clientX, ev.clientY);
         const currentAngle = angleBetween(state.groupCenter, pointer);
-        const rawDelta = currentAngle - state.originPointerAngle;
+        const rawDelta = normalizeRotationDegrees(
+          currentAngle - state.originPointerAngle,
+        );
         const delta = ev.shiftKey ? Math.round(rawDelta / 15) * 15 : rawDelta;
         setDragCursor(
           rotateCursorDataUri(quantizeAngleTo8Buckets(currentAngle)),
@@ -9986,6 +10055,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
             next[entry.id] = {
               ...state.originFrames[entry.id],
               ...entry.geometry,
+              rotation: normalizeRotationDegrees(entry.geometry.rotation ?? 0),
             };
           });
           nextGeometryById = next;
@@ -11188,6 +11258,12 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       if (activePenPathRef.current || focusedInteractRef.current) return;
       if (readOnly) return;
       if (!isArrowNudgeKey(event.key) || isCanvasHotkeyBlocked(event.target)) {
+        return;
+      }
+      if (isArrowKeyOwnedByTarget(event)) return;
+      if (dragState.current) {
+        event.preventDefault();
+        event.stopPropagation();
         return;
       }
 
@@ -12582,8 +12658,11 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     undrawnEditorPreviewReady,
   ]);
   const screenContentById = useMemo(() => {
-    if (!renderScreenContent) return new Map<string, ReactNode>();
     const cache = screenContentCacheRef.current;
+    if (!renderScreenContent) {
+      cache.clear();
+      return new Map<string, ReactNode>();
+    }
     const next = new Map<string, ReactNode>();
     canvasFrames.forEach(({ screen, metadata, geometry }) => {
       if (screen.sourceState && screen.sourceState !== "ready") return;
@@ -12613,6 +12692,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     pruneScreenContentCache(
       cache,
       new Set(canvasFrames.map(({ screen }) => screen.id)),
+      renderScreenContent,
     );
     contentScreenIdsRef.current = new Set(next.keys());
     return next;
@@ -12670,22 +12750,26 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       // Painted counts from the mount: a preview reports paint frames after
       // its document shows, and a demoted editor stays up until its preview
       // paints. Either needs its source the whole time.
-      paintedIds: new Set([
-        ...paintedStaticPreviewIds,
-        ...screenContentById.keys(),
-        ...canvasFrames
+      paintedIds: new Set(
+        canvasFrames
           .filter(
             ({ screen }) =>
-              admittedIframeIds.has(screen.id) &&
-              (screen.sourceState ?? "ready") === "ready",
+              (screen.sourceState ?? "ready") === "ready" &&
+              (paintedStaticPreviewIds.has(screen.id) ||
+                screenContentById.has(screen.id) ||
+                admittedIframeIds.has(screen.id)),
           )
           .map(({ screen }) => screen.id),
-      ]),
+      ),
       viewport: cameraMoving
         ? null
         : getOverscannedViewportCanvasBounds(surfaceSize, pan, canvasZoom, 0),
       overscannedViewport: nearby,
-      previewOrder: needsLiveEditorAdmission ? "distance" : "board",
+      previewOrder: cameraMoving
+        ? "suspended"
+        : needsLiveEditorAdmission
+          ? "distance"
+          : "board",
     });
     const previous = sourceDemandRef.current;
     // Mid-gesture the new view is unknown, so every source the last settled
@@ -13470,6 +13554,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
 
         {singleSelectedFrame && !suppressBaseSelectionBox ? (
           <SelectionBox
+            screenId={singleSelectedFrame.id}
             geometry={singleSelectedFrame.geometry}
             chromeScale={chromeScale}
             chromeSettling={chromeSettling}
@@ -15105,10 +15190,12 @@ const Screen = memo(function Screen({
     // screen for its closing body tag.
     return injectSessionReplayIframeBootstrap(
       injectDocumentMarkup(
-        getEmbeddedFrameDocumentContent({
-          content: withLocalRuntimes(previewSource),
-          fitBodyToFrame,
-        }),
+        withCanvasImageBootstrap(
+          getEmbeddedFrameDocumentContent({
+            content: withCanvasRenderSources(withLocalRuntimes(previewSource)),
+            fitBodyToFrame,
+          }),
+        ),
         STATIC_PREVIEW_TWEAK_BRIDGE +
           hitTestResponderMarkup(previewSource) +
           contentSizeReportBridge(metadata.heightMode),
@@ -16563,6 +16650,7 @@ function PassiveSelectionBox({
 
 function SelectionBox({
   geometry,
+  screenId,
   chromeScale,
   chromeSettling,
   showRotate = true,
@@ -16575,6 +16663,7 @@ function SelectionBox({
   edgeOutwardReach,
 }: {
   geometry: FrameGeometry;
+  screenId?: string;
   chromeScale: number;
   chromeSettling: boolean;
   showRotate?: boolean;
@@ -16586,18 +16675,44 @@ function SelectionBox({
   boardObject?: boolean;
   edgeOutwardReach?: Record<EdgeHandle, number>;
 }) {
+  const boxRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const box = boxRef.current;
+    if (!screenId || !box) return;
+    return watchOuterHandlePriority(
+      box,
+      "[data-resize-handle],[data-rotate-handle]",
+      (stack) => {
+        if (
+          stack.some(
+            (el) =>
+              (box.contains(el) &&
+                el.hasAttribute("data-frame-drag-surface")) ||
+              (el.hasAttribute("data-screen-card") &&
+                el.closest("[data-frame-id]")?.getAttribute("data-frame-id") ===
+                  screenId),
+          )
+        )
+          return false;
+        const shell = stack.find((el) => el.hasAttribute("data-screen-shell"));
+        return !!shell && shell.getAttribute("data-frame-id") !== screenId;
+      },
+    );
+  }, [screenId]);
   return (
     <div
+      ref={boxRef}
       data-frame-selection-box
       data-frame-shell
       data-board-object-selection-box={boardObject || undefined}
-      className="pointer-events-none absolute border border-[var(--design-editor-accent-color)]"
+      className="pointer-events-none absolute outline-solid outline-[var(--design-editor-accent-color)]"
       style={{
         left: SURFACE_PADDING + geometry.x,
         top: SURFACE_PADDING + geometry.y,
         width: geometry.width,
         height: geometry.height,
-        borderWidth: 1.5 * chromeScale,
+        outlineWidth: 1.5 * chromeScale,
+        outlineOffset: -1.5 * chromeScale,
         transition: getSelectionBoxTransition(chromeSettling),
         transform: geometry.rotation
           ? `rotate(${geometry.rotation}deg)`
@@ -16662,7 +16777,8 @@ function ResizeHandles({
   const easeGeometry = chromeSettling && (active || showOnHover);
 
   const visibleHandleClass = cn(
-    "pointer-events-auto absolute z-20 rounded-none border border-[var(--design-editor-accent-color)] bg-[var(--design-editor-accent-contrast-color)] shadow transition-opacity",
+    "absolute z-20 rounded-none border border-[var(--design-editor-accent-color)] bg-[var(--design-editor-accent-contrast-color)] shadow transition-opacity",
+    active ? "pointer-events-none" : "pointer-events-auto",
     active
       ? "opacity-100"
       : cn(
@@ -16689,33 +16805,72 @@ function ResizeHandles({
             frameWidth,
             frameHeight,
             edgeOutwardReach?.[config.handle],
+            active ? undefined : EDGE_HANDLE_HIT_INWARD_PX,
           )}
           onMouseDown={(e) => onStartResize(config.handle, e)}
         />
       ))}
-      {CORNER_RESIZE_HANDLE_CONFIGS.map((config) => (
-        <span
-          key={config.handle}
-          data-resize-handle={config.handle}
-          className={visibleHandleClass}
-          style={cornerHandleStyle(
-            config.handle,
-            getResizeCursorForHandle(config.handle, rotationDeg),
-            chromeScale,
-            easeGeometry,
-            frameWidth,
-            frameHeight,
-          )}
-          onMouseDown={(e) => onStartResize(config.handle, e)}
-        />
-      ))}
+      {CORNER_RESIZE_HANDLE_CONFIGS.map(({ handle }) => {
+        const cursor = getResizeCursorForHandle(handle, rotationDeg);
+        const markStyle = cornerHandleStyle(
+          handle,
+          cursor,
+          chromeScale,
+          easeGeometry,
+          frameWidth,
+          frameHeight,
+        );
+        const startResize = (event: React.MouseEvent) =>
+          onStartResize(handle, event);
+        if (!active) {
+          return (
+            <span
+              key={handle}
+              data-resize-handle={handle}
+              className={visibleHandleClass}
+              style={markStyle}
+              onMouseDown={startResize}
+            />
+          );
+        }
+        const hit = getCornerHitGeometry(
+          chromeScale,
+          chromeScale,
+          frameWidth,
+          frameHeight,
+        );
+        const vertical = handle.includes("n") ? "top" : "bottom";
+        const horizontal = handle.includes("w") ? "left" : "right";
+        return (
+          <Fragment key={handle}>
+            <span
+              data-resize-handle={handle}
+              className="pointer-events-auto absolute z-20"
+              style={{
+                cursor,
+                transition: markStyle.transition,
+                width: hit.width,
+                height: hit.height,
+                [horizontal]: -hit.outwardX,
+                [vertical]: -hit.outwardY,
+              }}
+              onMouseDown={startResize}
+            />
+            <span
+              aria-hidden="true"
+              className={visibleHandleClass}
+              style={markStyle}
+            />
+          </Fragment>
+        );
+      })}
       {showRotate
         ? ROTATE_HANDLE_CONFIGS.map((config) => (
             <span
               key={config.corner}
               data-rotate-handle
               className={cn(
-                "pointer-events-auto absolute z-10 size-5 rounded-full transition-opacity",
+                "pointer-events-auto absolute z-[9] transition-opacity",
                 active
                   ? "opacity-100"
                   : cn(
@@ -16764,7 +16919,7 @@ const ALL_RESIZE_HANDLE_CONFIGS = [
 ];
 
 const ROTATE_HANDLE_CONFIGS: Array<{
-  corner: string;
+  corner: keyof typeof ROTATE_HANDLE_RADIUS;
 }> = [{ corner: "nw" }, { corner: "ne" }, { corner: "se" }, { corner: "sw" }];
 
 function edgeHandleStyle(
@@ -16775,12 +16930,14 @@ function edgeHandleStyle(
   frameWidth: number,
   frameHeight: number,
   maxOutward?: number,
+  maxInward?: number,
 ): CSSProperties {
   if (handle === "n" || handle === "s") {
     const geometry = getEdgeHandleHitGeometry(
       chromeScale,
       frameHeight,
       maxOutward,
+      maxInward,
     );
     return {
       cursor,
@@ -16795,6 +16952,7 @@ function edgeHandleStyle(
     chromeScale,
     frameWidth,
     maxOutward,
+    maxInward,
   );
   return {
     cursor,
@@ -16867,20 +17025,21 @@ const COMMENT_CURSOR = (() => {
 })();
 
 function rotateHandleStyle(
-  corner: string,
+  corner: keyof typeof ROTATE_HANDLE_RADIUS,
   chromeScale: number,
   chromeSettling: boolean,
   rotationDeg = 0,
 ): CSSProperties {
-  const size = 28 * chromeScale;
-  const offset = -34 * chromeScale;
+  const size = ROTATE_HIT_REACH_PX * chromeScale;
+  const offset = -size;
   const baseAngle = ROTATE_HANDLE_BASE_ANGLE[corner] ?? 0;
   const quantized = quantizeAngleTo8Buckets(baseAngle + rotationDeg);
   return {
     cursor: rotateCursorDataUri(quantized),
+    borderRadius: ROTATE_HANDLE_RADIUS[corner],
     transition: getChromeHandleTransition(chromeSettling),
-    width: size,
-    height: size,
+    width: size + 2 * chromeScale,
+    height: size + 2 * chromeScale,
     ...(corner.includes("n") ? { top: offset } : { bottom: offset }),
     ...(corner.includes("w") ? { left: offset } : { right: offset }),
   };
@@ -16992,6 +17151,27 @@ function isArrowNudgeKey(key: string): key is ArrowNudgeKey {
 function isCanvasHotkeyBlocked(target: EventTarget | null) {
   return (
     isEditableHotkeyTarget(target) || isDesignHotkeyBlockedByOpenLayer(target)
+  );
+}
+
+function isArrowKeyOwnedByTarget(event: KeyboardEvent) {
+  if (!(event.target instanceof Element)) return false;
+  if (
+    event.target.closest(
+      '[role="separator"],[role="slider"],[role="tablist"],[role="radiogroup"]',
+    )
+  ) {
+    return true;
+  }
+  if (event.shiftKey || event.altKey || event.ctrlKey || event.metaKey) {
+    return false;
+  }
+  const expanded = event.target
+    .closest('[role="treeitem"]')
+    ?.getAttribute("aria-expanded");
+  return (
+    (event.key === "ArrowRight" && expanded === "false") ||
+    (event.key === "ArrowLeft" && expanded === "true")
   );
 }
 
