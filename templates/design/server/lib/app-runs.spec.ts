@@ -14,6 +14,13 @@ vi.mock("@agent-native/core/server/request-context", () => ({
   getRequestUserEmail: () => "pat@example.com",
 }));
 vi.mock("./an-studio.js", () => ({ isAnStudioEnabled: mocks.enabled }));
+vi.mock("./owner-access.js", () => ({
+  assertOwnerCredits: vi.fn(),
+  withOwnerBuilderAccess: (
+    _designId: string,
+    fn: (caller: string) => Promise<unknown>,
+  ) => fn("pat@example.com"),
+}));
 vi.mock("../db/index.js", () => ({
   schema: { designAppRuns: { id: "id" } },
   getDb: () => ({

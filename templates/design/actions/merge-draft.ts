@@ -5,10 +5,11 @@ import { z } from "zod";
 
 import { schema } from "../server/db/index.js";
 import { requireAnStudio } from "../server/lib/an-studio.js";
-import "../server/db/index.js";
 import { mutateDesignData } from "../server/lib/design-data-mutation.js";
+import "../server/db/index.js";
 import { isFullAppBuildingEnabled } from "../server/lib/full-app-lab.js";
 import { failureMessage } from "../server/lib/fusion-errors.js";
+import { withOwnerBuilderAccess } from "../server/lib/owner-access.js";
 import { readFusionApp, writeFusionApp } from "../shared/full-app.js";
 
 export default defineAction({
@@ -50,11 +51,13 @@ export default defineAction({
     }
 
     try {
-      await mergeFusionBranch({
-        projectId: fusionApp.projectId,
-        branchName: fusionApp.branchName,
-        title: `Merge ${design.title}`,
-      });
+      await withOwnerBuilderAccess(designId, () =>
+        mergeFusionBranch({
+          projectId: fusionApp.projectId,
+          branchName: fusionApp.branchName,
+          title: `Merge ${design.title}`,
+        }),
+      );
     } catch (error) {
       fail(failureMessage(error), {
         errorCode: "fusion_merge_failed",
