@@ -10,6 +10,7 @@ import { eq, sql } from "drizzle-orm";
 import { z } from "zod";
 
 import { schema } from "../server/db/index.js";
+import { isDesignAppProjectsEnabled } from "../server/lib/design-app-projects.js";
 import { failureMessage } from "../server/lib/fusion-errors.js";
 import {
   deleteVisualEditSnapshotBlobs,
@@ -49,11 +50,12 @@ export default defineAction({
   run: async ({ id, expectedCreatedShell }) => {
     const access = await assertAccess("design", id, "admin");
 
-    const fusionApp = expectedCreatedShell
-      ? null
-      : readFusionApp(
-          (access.resource as typeof schema.designs.$inferSelect).data,
-        );
+    const fusionApp =
+      expectedCreatedShell || !(await isDesignAppProjectsEnabled())
+        ? null
+        : readFusionApp(
+            (access.resource as typeof schema.designs.$inferSelect).data,
+          );
     if (fusionApp?.draftBranchId) {
       try {
         await deleteFusionProject(fusionApp.projectId);

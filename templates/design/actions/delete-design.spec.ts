@@ -136,6 +136,7 @@ const mocks = vi.hoisted(() => {
     screenshotRows,
     assertAccess: vi.fn(),
     deleteFusionProject: vi.fn(),
+    designAppProjects: vi.fn(),
     getRequestUserEmail: vi.fn(() => "owner@example.test"),
     withDesignSourceMutationTransaction,
     deleteVisualEditSnapshotBlobs: vi.fn(async () => {
@@ -151,6 +152,9 @@ const mocks = vi.hoisted(() => {
 
 vi.mock("@agent-native/core/action", () => ({
   defineAction: (config: unknown) => config,
+}));
+vi.mock("../server/lib/design-app-projects.js", () => ({
+  isDesignAppProjectsEnabled: mocks.designAppProjects,
 }));
 vi.mock("@agent-native/core/server", () => ({
   deleteFusionProject: mocks.deleteFusionProject,
@@ -209,6 +213,8 @@ describe("delete-design snapshot cleanup", () => {
     mocks.assertAccess.mockReset();
     mocks.assertAccess.mockResolvedValue({ resource: { data: "{}" } });
     mocks.deleteFusionProject.mockReset();
+    mocks.designAppProjects.mockReset();
+    mocks.designAppProjects.mockResolvedValue(true);
     mocks.getRequestUserEmail.mockReturnValue("owner@example.test");
     mocks.state.table = undefined;
     mocks.state.conditionalCleanup = false;
@@ -300,6 +306,24 @@ describe("delete-design snapshot cleanup", () => {
       deleted: true,
     });
     expect(mocks.deleteFusionProject).toHaveBeenLastCalledWith("proj-1");
+  });
+
+  it("leaves the Fusion project alone while design-app-projects is off", async () => {
+    mocks.designAppProjects.mockResolvedValue(false);
+    mocks.assertAccess.mockResolvedValue({
+      resource: {
+        data: JSON.stringify({
+          fusionApp: {
+            projectId: "proj-1",
+            branchName: "dev",
+            draftBranchId: "branch-1",
+          },
+        }),
+      },
+    });
+
+    await action.run({ id: "design-one" });
+    expect(mocks.deleteFusionProject).not.toHaveBeenCalled();
   });
 
   it("does not delete a Fusion project the design did not create", async () => {

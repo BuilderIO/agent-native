@@ -4,25 +4,31 @@ import {
   isOutsideAgentCall,
 } from "@agent-native/core/action";
 import {
-  createFusionProject,
-  sendFusionBranchMessage,
+  runBuilderAgent,
+  resolveBuilderBranchProjectId,
 } from "@agent-native/core/server";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { assertAccess } from "@agent-native/core/sharing";
 import { z } from "zod";
 
 import { schema } from "../server/db/index.js";
-import { mutateDesignData } from "../server/lib/design-data-mutation.js";
+import { createDesignAppProject } from "../server/lib/create-design-app-project.js";
 import "../server/db/index.js";
+import { isDesignAppProjectsEnabled } from "../server/lib/design-app-projects.js";
+import { mutateDesignData } from "../server/lib/design-data-mutation.js";
 import { isFullAppBuildingEnabled } from "../server/lib/full-app-lab.js";
-import { failureMessage } from "../server/lib/fusion-errors.js";
 import { resolveBuilderStatus } from "../shared/builder-app.js";
-import {
-  APP_STARTING_MESSAGE,
-  readFusionApp,
-  writeFusionApp,
-  type DesignFusionApp,
-} from "../shared/full-app.js";
+import { readFusionApp, writeFusionApp } from "../shared/full-app.js";
+
+const DEFAULT_BUILDER_APP_HOST = "https://builder.io";
+
+function resolveBuilderAppHost(): string {
+  return (
+    process.env.BUILDER_APP_HOST ||
+    process.env.BUILDER_PUBLIC_APP_HOST ||
+    DEFAULT_BUILDER_APP_HOST
+  );
+}
 
 function buildConnectUrl(origin: string): string {
   const base = origin.replace(/\/+$/, "");
@@ -36,15 +42,18 @@ export default defineAction({
     openWorldHint: true,
   },
   description:
-    "Create a brand-new full-app (fusion) design: creates the app's own " +
-    "project and first draft branch and hands the prompt to its cloud agent " +
-    "to scaffold a real running app. Use this when the user wants a real app " +
-    "(not an HTML prototype) built from scratch for a design. When not " +
-    "connected it returns a connect CTA, and when full-app building is " +
-    "disabled it fails with `full_app_building_disabled`. If the design " +
-    "already has a fusion app, returns the existing linkage instead of " +
-    "creating a second one. The container may still be booting after this " +
-    "call: call sync-builder-app to poll for the preview URL.",
+    "Create a brand-new full-app (fusion) design: provisions a Builder Fusion " +
+    "branch and hands the prompt to the Builder cloud agent to scaffold a real " +
+    "running app. Use this when the user wants a real app (not an HTML " +
+    "prototype) built from scratch for a design. Requires Builder.io (free tier available) to be " +
+    "connected with a branch project ID configured; when Builder isn't " +
+    "configured returns a connect CTA, and when full-app building is " +
+    "disabled it fails with `full_app_building_disabled`; a connected " +
+    "workspace with no branch project ID fails with " +
+    "`builder_project_not_configured`. If the design already has a " +
+    "fusion app, returns the existing linkage instead of creating a second " +
+    "branch. The branch container may still be booting after this call — " +
+    "call sync-builder-app to poll for the preview URL.",
   schema: z.object({
     designId: z.string().describe("Design project ID to back with a full app."),
     prompt: z
@@ -53,10 +62,16 @@ export default defineAction({
       .describe(
         "What app to build, in the user's own words (features, pages, data model, etc.).",
       ),
+    branchName: z
+      .string()
+      .optional()
+      .describe(
+        "Optional branch name for the Builder agent to use. If omitted, Builder generates one.",
+      ),
   }),
   needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
   mcpTool: "search",
-  run: async ({ designId, prompt }, ctx) => {
+  run: async ({ designId, prompt, branchName }, ctx) => {
     if (!(await isFullAppBuildingEnabled(ctx))) {
       fail("Full app building is not enabled", {
         errorCode: "full_app_building_disabled",
@@ -74,6 +89,7 @@ export default defineAction({
         designId,
         projectId: existingApp.projectId,
         branchName: existingApp.branchName,
+        editorUrl: existingApp.editorUrl,
         message:
           `This design is already backed by fusion branch ` +
           `"${existingApp.branchName}". Call sync-builder-app to check its ` +
@@ -81,27 +97,69 @@ export default defineAction({
       };
     }
 
+    if (await isDesignAppProjectsEnabled()) {
+      return createDesignAppProject({
+        designId,
+        title: design.title,
+        prompt,
+      });
+    }
+
     const builderStatus = await resolveBuilderStatus();
-    if (!builderStatus.connected) {
+    if (!builderStatus.connected || !builderStatus.builderEnabled) {
+      const connectUrl = buildConnectUrl(
+        process.env.APP_URL ??
+          process.env.VITE_APP_URL ??
+          process.env.BETTER_AUTH_URL ??
+          "",
+      );
+      const appHost = resolveBuilderAppHost();
+
+      if (!builderStatus.connected) {
+        return {
+          status: "not-configured" as const,
+          designId,
+          cta: {
+            kind: "connect-builder" as const,
+            label: "Build a real app",
+            description:
+              "Use Builder.io (free tier available) to build this design as a real running app " +
+              "with a live container, branches, and deploys.",
+            primaryAction: "Use Builder.io",
+            connectUrl,
+          },
+          message:
+            "Builder is not connected. Direct the user to the in-app Use Builder.io choice to create and activate in one click or sign in to an existing account, then retry create-builder-app.",
+        };
+      }
+
       return {
         status: "not-configured" as const,
         designId,
         cta: {
-          kind: "connect-builder" as const,
-          label: "Build a real app",
+          kind: "configure-project" as const,
+          label: "Configure Builder project",
           description:
-            "Connect to build this design as a real running app with a live container.",
-          primaryAction: "Connect",
-          connectUrl: buildConnectUrl(
-            process.env.APP_URL ??
-              process.env.VITE_APP_URL ??
-              process.env.BETTER_AUTH_URL ??
-              "",
-          ),
+            "Builder credentials are present but no branch project ID is set. " +
+            "Set DISPATCH_BUILDER_PROJECT_ID, BUILDER_BRANCH_PROJECT_ID, or " +
+            "BUILDER_PROJECT_ID to enable full app building.",
+          primaryAction: "Open Builder settings",
+          connectUrl: `${appHost}/account-settings`,
         },
         message:
-          "Builder is not connected. Direct the user to connect, then retry create-builder-app.",
+          "Builder credentials are configured but no branch project ID is set. " +
+          "Set DISPATCH_BUILDER_PROJECT_ID to enable full app building.",
       };
+    }
+
+    const projectId = await resolveBuilderBranchProjectId();
+    if (!projectId) {
+      fail(
+        "Builder branch project ID is not configured. " +
+          "Set DISPATCH_BUILDER_PROJECT_ID, BUILDER_BRANCH_PROJECT_ID, or " +
+          "BUILDER_PROJECT_ID and try again.",
+        { errorCode: "builder_project_not_configured", statusCode: 412 },
+      );
     }
 
     const ownerEmail = getRequestUserEmail();
@@ -111,71 +169,45 @@ export default defineAction({
       `preserve beyond what you generate. Build exactly what the user asks for ` +
       `below.\n\n## User request\n\n${prompt}`;
 
-    let draft: Awaited<ReturnType<typeof createFusionProject>>;
-    try {
-      draft = await createFusionProject({ name: design.title });
-    } catch (error) {
-      fail(failureMessage(error), {
-        errorCode: "fusion_project_create_failed",
-        statusCode: 502,
-      });
-    }
+    const result = await runBuilderAgent({
+      prompt: preamble,
+      projectId,
+      branchName: branchName?.trim() || undefined,
+      userEmail: ownerEmail ?? undefined,
+    });
 
     const now = new Date().toISOString();
-    const startingApp = {
-      projectId: draft.projectId,
-      branchName: draft.branchName,
-      draftBranchId: draft.branchId,
+    const nextFusionApp = {
+      projectId: result.projectId,
+      branchName: result.branchName,
+      editorUrl: result.url,
       status: "building" as const,
-      statusMessage: APP_STARTING_MESSAGE,
+      statusMessage:
+        "App is being generated. Call sync-builder-app to check progress.",
       createdAt: now,
       updatedAt: now,
     };
-    const writeApp = (app: DesignFusionApp) =>
-      mutateDesignData({
-        designId,
-        mutate: (current) => writeFusionApp(current, app),
-        isApplied: (current) => {
-          const persisted = readFusionApp(current);
-          return (
-            persisted?.projectId === app.projectId &&
-            persisted.branchName === app.branchName &&
-            persisted.status === app.status &&
-            persisted.statusMessage === app.statusMessage
-          );
-        },
-      });
-    await writeApp(startingApp);
-
-    const sent = await sendFusionBranchMessage({
-      ...draft,
-      prompt: preamble,
-      userEmail: ownerEmail ?? undefined,
+    await mutateDesignData({
+      designId,
+      mutate: (current) => writeFusionApp(current, nextFusionApp),
+      isApplied: (current) => {
+        const persisted = readFusionApp(current);
+        return (
+          persisted?.projectId === result.projectId &&
+          persisted.branchName === result.branchName
+        );
+      },
     });
-    if (!sent.sent && !sent.timedOut) {
-      const error = failureMessage(
-        sent.error ?? "The first prompt was not sent",
-      );
-      await writeApp({
-        ...startingApp,
-        status: "error",
-        statusMessage: error,
-        updatedAt: new Date().toISOString(),
-      });
-      fail(error, {
-        errorCode: "fusion_first_prompt_failed",
-        statusCode: 502,
-      });
-    }
 
     return {
       status: "building" as const,
       designId,
-      projectId: draft.projectId,
-      branchName: draft.branchName,
+      projectId: result.projectId,
+      branchName: result.branchName,
+      editorUrl: result.url,
       message:
         `Started building "${design.title}" as a full app on branch ` +
-        `"${draft.branchName}". Call sync-builder-app to poll for the ` +
+        `"${result.branchName}". Call sync-builder-app to poll for the ` +
         `preview URL once the container finishes booting.`,
     };
   },

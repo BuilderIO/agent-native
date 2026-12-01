@@ -82,7 +82,9 @@ const APPROVED_WHEN_OUTSIDE = [
   "create-design-branch",
   "delete-design-state",
   "delete-design-template",
+  "deploy-builder-app",
   "deploy-design-preview",
+  "push-builder-app",
   "send-builder-message",
   "update-visual-edit-preview",
 ] as const;

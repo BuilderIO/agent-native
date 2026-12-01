@@ -888,6 +888,7 @@ export function renderDesignEditorView({
     <FusionAppMenu
       designId={id}
       previewUrl={fusionApp.previewUrl}
+      editorUrl={fusionApp.editorUrl}
       deployedUrl={fusionApp.deployedUrl}
     />
   ) : (
