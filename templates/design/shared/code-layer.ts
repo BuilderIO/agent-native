@@ -2264,7 +2264,10 @@ function stableSourceIdForElement(element: ParsedElement): string | null {
 // be mutated once built.
 const SHARED_NODE_PART_MAX = 50_000;
 const sharedStyleTokens = new Map<string, StyleToken>();
-const sharedInlineStyleTokenLists = new Map<string, StyleToken[]>();
+const sharedInlineStyleTokenLists = new WeakMap<
+  StyleDeclarationsRead,
+  StyleToken[]
+>();
 const sharedCapabilityLists = new Map<string, EditCapability[]>();
 
 function sharedNodePart<T>(
@@ -2282,28 +2285,29 @@ function sharedNodePart<T>(
 }
 
 function inlineStyleTokensFor(style: string): StyleToken[] {
-  return sharedNodePart(sharedInlineStyleTokenLists, style, () => {
-    const tokens: StyleToken[] = [];
-    const parsedInlineStyle = readStyleDeclarations(style);
-    for (const declaration of "invalid" in parsedInlineStyle
-      ? []
-      : effectiveStyleDeclarations(parsedInlineStyle)) {
-      const property = normalizeStyleProperty(declaration.prop);
-      if (!property) continue;
-      const value = styleDeclarationValue(declaration);
-      const token = `${declaration.prop}: ${value}`;
-      tokens.push(
-        sharedNodePart(sharedStyleTokens, `inline\n${token}`, () => ({
-          property,
-          value,
-          token,
-          source: "inline-style",
-          confidence: 0.95,
-        })),
-      );
-    }
-    return tokens;
-  });
+  const parsedInlineStyle = readStyleDeclarations(style);
+  const cached = sharedInlineStyleTokenLists.get(parsedInlineStyle);
+  if (cached) return cached;
+  const tokens: StyleToken[] = [];
+  for (const declaration of "invalid" in parsedInlineStyle
+    ? []
+    : effectiveStyleDeclarations(parsedInlineStyle)) {
+    const property = normalizeStyleProperty(declaration.prop);
+    if (!property) continue;
+    const value = styleDeclarationValue(declaration);
+    const token = `${declaration.prop}: ${value}`;
+    tokens.push(
+      sharedNodePart(sharedStyleTokens, `inline\n${token}`, () => ({
+        property,
+        value,
+        token,
+        source: "inline-style",
+        confidence: 0.95,
+      })),
+    );
+  }
+  sharedInlineStyleTokenLists.set(parsedInlineStyle, tokens);
+  return tokens;
 }
 
 function styleTokensFor(element: ParsedElement): StyleToken[] {
