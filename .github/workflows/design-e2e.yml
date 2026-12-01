@@ -1,6 +1,6 @@
 name: Design E2E (browser)
 
-run-name: Design repeated versus varied screen visits
+run-name: Design Duplicate and Undo isolation
 
 on:
   workflow_dispatch: {}
@@ -26,9 +26,9 @@ jobs:
       matrix:
         include:
           - shard: runtime-budget
-            profile: rotating-visits
+            profile: duplicate-undo
           - shard: runtime-budget
-            profile: repeated-visits
+            profile: selection-control
     services:
       postgres:
         image: ghcr.io/builderio/agent-native-ci-postgres-fallback:17-alpine
@@ -116,7 +116,7 @@ jobs:
         env:
           DATABASE_URL: postgres://postgres@127.0.0.1:5432/design_e2e
           AUTH_DISABLED: "1"
-          DESIGN_QA_VISITS: ${{ matrix.profile }}
+          DESIGN_QA_DUPLICATE_MODE: ${{ matrix.profile }}
           # Undoing a duplicate checkpoints the screen, which needs blob storage.
           AGENT_NATIVE_DESIGN_QA_LOCAL_UPLOADS: "1"
           # guard:allow-secret-literal — local ephemeral CI server only.

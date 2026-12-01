@@ -991,6 +991,98 @@ async function runSession() {
   }
 }
 
+const duplicateMode = process.env.DESIGN_QA_DUPLICATE_MODE;
+if (duplicateMode) {
+  if (
+    duplicateMode !== "duplicate-undo" &&
+    duplicateMode !== "selection-control"
+  ) {
+    throw new Error(`Unknown duplicate QA mode: ${duplicateMode}`);
+  }
+  const duplicate = duplicateMode === "duplicate-undo";
+  const cards = page.locator("[data-screen-card]");
+  const initialCardCount = await cards.count();
+  if (initialCardCount !== 48)
+    throw new Error(`Expected 48 screens, found ${initialCardCount}`);
+  const measurements = [];
+  for (let iteration = 1; iteration <= budgets.iterations; iteration++) {
+    if (
+      !(await step("focusSource", async () => {
+        await focusScreen("Dashboard 3");
+        await settledBox(
+          editorFrame("dashboard-3.html").locator("main header h1").first(),
+        );
+        return (await cards.count()) === initialCardCount;
+      }))
+    )
+      break;
+    const startHeap = await readRendererMemory();
+    if (
+      !(await step("duplicate", async () => {
+        if (duplicate) {
+          await page.keyboard.press("ControlOrMeta+d");
+          if (
+            !(await until(
+              async () => (await cards.count()) === initialCardCount + 1,
+            ))
+          )
+            return false;
+        }
+        await page.waitForTimeout(1500);
+        return (await cards.count()) === initialCardCount + (duplicate ? 1 : 0);
+      }))
+    )
+      break;
+    const copyHeap = await readRendererMemory();
+    if (
+      !(await step("undoAndOverview", async () => {
+        if (duplicate) {
+          await page.keyboard.press("ControlOrMeta+z");
+          if (
+            !(await until(
+              async () => (await cards.count()) === initialCardCount,
+            ))
+          )
+            return false;
+        }
+        await page.waitForTimeout(1500);
+        await page.keyboard.press("Escape");
+        if (!(await zoomTo(8))) return false;
+        return (await cards.count()) === initialCardCount;
+      }))
+    )
+      break;
+    const overviewHeap = await readRendererMemory();
+    const dom = await cdp.send("Memory.getDOMCounters");
+    const record = { iteration, startHeap, copyHeap, overviewHeap, dom };
+    measurements.push(record);
+    console.log("qa-duplicate-phase", JSON.stringify(record));
+  }
+  const result = {
+    mode: duplicateMode,
+    measuredIn,
+    expectedRounds: budgets.iterations,
+    baseline: heapSeries[0],
+    measurements,
+    failedSteps,
+  };
+  await browser.close();
+  await deleteSeededDesign();
+  if (values.out)
+    writeFileSync(values.out, JSON.stringify(result, null, 2) + "\n");
+  await new Promise<void>((resolve) => {
+    process.stdout.write(
+      `${duplicateMode}: ${measurements.length}/${budgets.iterations} completed; ${failedSteps.join(", ") || "no failed steps"}\n`,
+      () => resolve(),
+    );
+  });
+  process.exit(
+    measurements.length === budgets.iterations && failedSteps.length === 0
+      ? 0
+      : 2,
+  );
+}
+
 try {
   await runSession();
 } catch (error) {
