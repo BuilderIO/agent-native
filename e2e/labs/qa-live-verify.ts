@@ -8,6 +8,10 @@ import {
   readQaBuildEvidence,
   type QaBuildWitness,
 } from "./qa-build-evidence.ts";
+import {
+  prepareCalendarQaFixture,
+  type CalendarQaFixtureSeedResult,
+} from "./qa-calendar-fixture.ts";
 import { readCalendarSettingsFocus } from "./qa-calendar-focus.ts";
 import { LABS_QA_ORIGIN, labsQaEmailLink } from "./qa-email-link.ts";
 import { runQaHistoryNavigation } from "./qa-history-navigation.ts";
@@ -688,6 +692,37 @@ async function main() {
       if (buildEvidence.before) receipt.servedSha = buildEvidence.before.sha;
     }
     await shot(page, "before");
+    if (emailLinkMode && !readOnlyMode && target.app === "calendar-2") {
+      let calendarFixture:
+        | Awaited<ReturnType<typeof prepareCalendarQaFixture>>
+        | undefined;
+      await timed("prepare Calendar-2 QA calendar", async () => {
+        const settings = await callAction<{
+          displayTimeZones?: { id: string; role: string }[];
+        }>(page, "get-calendar-view-settings", {}, "GET");
+        calendarFixture = await prepareCalendarQaFixture({
+          now: new Date(),
+          displayTimeZone:
+            settings.displayTimeZones?.find(({ role }) => role === "primary")
+              ?.id ?? null,
+          browserTimeZone: await page.evaluate(
+            () => Intl.DateTimeFormat().resolvedOptions().timeZone,
+          ),
+          seed: (input) =>
+            callAction<CalendarQaFixtureSeedResult>(
+              page,
+              "seed-demo-calendar",
+              input,
+            ),
+        });
+      });
+      receipt.calendarFixture = {
+        created: calendarFixture?.created,
+        calendarCount: calendarFixture?.calendarCount,
+        eventCount: calendarFixture?.eventCount,
+        refused: calendarFixture?.refused,
+      };
+    }
     for (const [i, step] of (target.steps ?? []).entries()) {
       await timed(`step ${i + 1} ${JSON.stringify(step).slice(0, 120)}`, () =>
         runStep(page, step),
