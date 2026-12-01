@@ -399,3 +399,50 @@ it.each(["padding", "margin"] as const)(
     });
   },
 );
+
+it("stops a padding or gap nudge at zero on the layers that reach it", () => {
+  const main = `<section data-agent-native-node-id="main-root" data-agent-native-component="Card" ${COMPONENT_ID_ATTR}="card"><div data-agent-native-node-id="linked-child" style="padding-left: 0px; row-gap: 2px; margin-left: 0px">Linked</div></section><div data-agent-native-node-id="plain-child" style="padding-left: 18px; row-gap: 24px; margin-left: 20px">Plain</div>`;
+  const applyLinkedComponentEdit = vi.fn();
+
+  runCommitRelativeStyleDeltaToSelectedLayers(
+    {
+      activeBreakpointUpperBoundPx: null,
+      activeBreakpointWidthStateRef: { current: undefined },
+      activeCanvasSourceType: "inline",
+      activeContent: main,
+      activeFile: {
+        id: "main-file",
+        filename: "main.html",
+        fileType: "html",
+        content: main,
+        createdAt: "2026-01-01T00:00:00.000Z",
+        updatedAt: "2026-01-01T00:00:00.000Z",
+      },
+      applyFileContentUpdate: vi.fn(),
+      applyLinkedComponentEdit,
+      canEditDesign: true,
+      effectiveCodeLayerStateRef: {
+        current: { lockedIds: new Set(), hiddenIds: new Set() },
+      },
+      getScreenContent: () => main,
+      lastLocalContentRef: { current: null },
+      latestActiveContentRef: { current: null },
+      responsiveEditScopeRef: { current: "cascade-smaller" },
+      selectedLayerTargetsRef: {
+        current: targetsFor(main, "main-file", ["linked-child", "plain-child"]),
+      },
+      setSelectedElement: vi.fn(),
+    },
+    ["paddingLeft", "rowGap", "marginLeft"],
+    -10,
+  );
+
+  expect(applyLinkedComponentEdit.mock.calls[0]?.[2].targets).toMatchObject([
+    {
+      styles: { paddingLeft: "0px", rowGap: "0px", marginLeft: "-10px" },
+    },
+    {
+      styles: { paddingLeft: "8px", rowGap: "14px", marginLeft: "10px" },
+    },
+  ]);
+});

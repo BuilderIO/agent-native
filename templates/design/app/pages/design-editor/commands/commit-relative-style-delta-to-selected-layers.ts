@@ -31,6 +31,7 @@ import {
   applyRelativeDeltaToStyleValue,
   applyRelativeExpressionToStyleValue,
   getFreshActiveFileContent,
+  relativeDeltaFloor,
 } from "@/pages/design-editor/editor-state";
 import { applyScopedVisualStyleEdit } from "@/pages/design-editor/pending-edits";
 import type { DesignFile } from "@/pages/design-editor/types";
@@ -197,7 +198,11 @@ export function runCommitRelativeStyleDeltaToSelectedLayers(
         property === "rotation"
           ? applyRelativeRotationToTransform(currentValue, operation)
           : typeof operation === "number"
-            ? applyRelativeDeltaToStyleValue(currentValue, operation)
+            ? applyRelativeDeltaToStyleValue(
+                currentValue,
+                operation,
+                relativeDeltaFloor(property),
+              )
             : applyRelativeExpressionToStyleValue(currentValue, operation);
       if (nextValue === null) return null;
       styles[writeProperty] = nextValue;
