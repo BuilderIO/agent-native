@@ -123,6 +123,8 @@ export default {
     labTweaksDescription: "AI 기반 디자인 트윅을 사용해 보세요.",
     labFullAppBuilding: "전체 앱 만들기",
     labFullAppBuildingDescription:
+      "디자인을 바탕으로 작동하는 앱을 만들어 보세요.",
+    labFullAppBuildingDescriptionBuilder:
       "Builder로 디자인을 바탕으로 작동하는 앱을 만들어 보세요.",
     mcpAbout:
       "Design을 Claude, ChatGPT, Cursor 또는 MCP를 지원하는 AI 앱에 연결하세요. 연결된 앱은 사용자를 대신해 Design에서 디자인을 만들고 편집할 수 있습니다. 앱은 사용자가 볼 수 있는 것만 볼 수 있습니다.",

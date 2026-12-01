@@ -121,7 +121,8 @@ export default {
     labTweaks: "تعديلات التصميم",
     labTweaksDescription: "جرّب تعديلات التصميم المدعومة بالذكاء الاصطناعي.",
     labFullAppBuilding: "إنشاء تطبيقات كاملة",
-    labFullAppBuildingDescription:
+    labFullAppBuildingDescription: "جرّب إنشاء تطبيقات تعمل انطلاقًا من تصاميمك.",
+    labFullAppBuildingDescriptionBuilder:
       "جرّب إنشاء تطبيقات تعمل انطلاقًا من تصاميمك باستخدام Builder.",
     mcpAbout:
       "اربط Design بـ Claude أو ChatGPT أو Cursor أو أي تطبيق ذكاء اصطناعي يدعم MCP. يمكن لهذا التطبيق بعد ذلك العمل في Design نيابةً عنك: إنشاء التصاميم وتعديلها. ولا يرى إلا ما يمكنك رؤيته.",

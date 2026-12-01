@@ -272,7 +272,7 @@ export async function requireAgentChatAiSetup(): Promise<void> {
 
   throw createError({
     statusCode: 403,
-    statusMessage: "Use Builder.io or a provider API key before chatting.",
+    statusMessage: "Set up an AI model or API key before chatting.",
     data: { code: AGENT_CHAT_AI_SETUP_REQUIRED_CODE },
   });
 }

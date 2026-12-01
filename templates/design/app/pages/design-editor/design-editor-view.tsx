@@ -24,6 +24,7 @@ import { DesignBottomToolbar } from "@/components/design/editor/DesignBottomTool
 import { InteractZoomControl } from "@/components/design/editor/InteractZoomControl";
 import { ShortcutTooltipContent } from "@/components/design/editor/shortcut-tooltip";
 import { UrlScreenControls } from "@/components/design/editor/UrlScreenControls";
+import { FusionAppEditsMenu } from "@/components/design/FusionAppEditsMenu";
 import { FusionAppMenu } from "@/components/design/FusionAppMenu";
 import { KeyboardShortcutsDialog } from "@/components/design/KeyboardShortcutsDialog";
 import { NudgeAmountDialog } from "@/components/design/NudgeAmountDialog";
@@ -317,6 +318,7 @@ export function renderDesignEditorView({
     componentDetailsReady,
     selectedComponentHasLocalOverrides,
     fullAppBuildingEnabled,
+    appProjectsEnabled,
     fusionApp,
   } = editorLiveEditsAndPresence;
   const {
@@ -886,12 +888,16 @@ export function renderDesignEditorView({
     id &&
     fusionApp?.status === "ready" &&
     !hostEmbeddedEditor ? (
-    <FusionAppMenu
-      designId={id}
-      previewUrl={fusionApp.previewUrl}
-      editorUrl={fusionApp.editorUrl}
-      deployedUrl={fusionApp.deployedUrl}
-    />
+    appProjectsEnabled ? (
+      <FusionAppEditsMenu designId={id} />
+    ) : (
+      <FusionAppMenu
+        designId={id}
+        previewUrl={fusionApp.previewUrl}
+        editorUrl={fusionApp.editorUrl}
+        deployedUrl={fusionApp.deployedUrl}
+      />
+    )
   ) : (
     renderPublishWaitlistControl({
       editorCore,

@@ -34,9 +34,9 @@ const DEPLOY_POLL_INTERVAL_MS = 6000;
 
 export interface FusionAppMenuProps {
   designId: string;
-  previewUrl?: string;
-  editorUrl?: string;
-  deployedUrl?: string;
+  previewUrl?: string | undefined;
+  editorUrl?: string | undefined;
+  deployedUrl?: string | undefined;
 }
 
 interface FusionEditsResult {

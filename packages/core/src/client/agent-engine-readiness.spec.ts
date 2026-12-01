@@ -84,7 +84,7 @@ describe("the chat readiness gate", () => {
     expect(failure).toBeInstanceOf(AgentChatAiSetupRequiredError);
     expect((failure as AgentChatAiSetupRequiredError).state).toBe("missing");
     expect((failure as Error).message).toBe(
-      "Use Builder.io or a provider API key before chatting.",
+      "Set up an AI model or API key before chatting.",
     );
   });
 });
