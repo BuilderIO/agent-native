@@ -7,6 +7,8 @@ import { SettingsGroup, SettingsRow } from "../settings/SettingsRow.js";
 
 const NO_APPROVALS_KEY = "no-approvals";
 const ASK_BEFORE_ROW_CHANGES_KEY = "ask-before-reversible-writes";
+const ASK_BEFORE_ROW_CHANGES_CAPABILITY =
+  "x-agent-native-ask-before-row-changes";
 
 function settingPath(key: string): string {
   return agentNativePath(`/_agent-native/settings/${key}`);
@@ -36,6 +38,32 @@ export async function saveEnabledSetting(
     body: JSON.stringify({ enabled }),
   });
   if (!response.ok) throw new Error(`Could not save the ${key} setting.`);
+}
+
+export async function fetchAskBeforeRowChangesAvailable(): Promise<boolean> {
+  const response = await fetch(
+    agentNativePath("/_agent-native/agent-chat/capabilities"),
+    { credentials: "include" },
+  );
+  if (!response.ok) return false;
+  const body = (await response.json()) as Record<string, unknown>;
+  return body[ASK_BEFORE_ROW_CHANGES_CAPABILITY] === true;
+}
+
+function useAskBeforeRowChangesAvailable(): boolean {
+  const [available, setAvailable] = useState(false);
+
+  useEffect(() => {
+    let live = true;
+    fetchAskBeforeRowChangesAvailable()
+      .then((value) => live && setAvailable(value))
+      .catch(() => live && setAvailable(false));
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  return available;
 }
 
 interface EnabledSetting {
@@ -110,7 +138,12 @@ export function ApprovalsTab() {
   const t = useT();
   const noApprovals = useEnabledSetting(NO_APPROVALS_KEY);
   const askBeforeRowChanges = useEnabledSetting(ASK_BEFORE_ROW_CHANGES_KEY);
+  const rowChangesAvailable = useAskBeforeRowChangesAvailable();
   const overridden = noApprovals.enabled === true;
+  const showRowChanges =
+    rowChangesAvailable ||
+    askBeforeRowChanges.enabled === true ||
+    askBeforeRowChanges.failed;
 
   return (
     <SettingsGroup className="mx-auto w-full max-w-5xl">
@@ -119,24 +152,26 @@ export function ApprovalsTab() {
         label={t("agentChat.approvalsTab.noApprovals")}
         setting={noApprovals}
       />
-      <ApprovalSwitchRow
-        id="ask-before-row-changes"
-        label={t("agentChat.approvalsTab.askBeforeRowChanges")}
-        description={
-          <>
-            <span className="block">
-              {t("agentChat.approvalsTab.askBeforeRowChangesDescription")}
-            </span>
-            {overridden ? (
+      {showRowChanges ? (
+        <ApprovalSwitchRow
+          id="ask-before-row-changes"
+          label={t("agentChat.approvalsTab.askBeforeRowChanges")}
+          description={
+            <>
               <span className="block">
-                {t("agentChat.approvalsTab.askBeforeRowChangesOverridden")}
+                {t("agentChat.approvalsTab.askBeforeRowChangesDescription")}
               </span>
-            ) : null}
-          </>
-        }
-        setting={askBeforeRowChanges}
-        overridden={overridden}
-      />
+              {overridden ? (
+                <span className="block">
+                  {t("agentChat.approvalsTab.askBeforeRowChangesOverridden")}
+                </span>
+              ) : null}
+            </>
+          }
+          setting={askBeforeRowChanges}
+          overridden={overridden}
+        />
+      ) : null}
     </SettingsGroup>
   );
 }

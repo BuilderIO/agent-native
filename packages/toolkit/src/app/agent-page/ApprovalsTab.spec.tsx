@@ -22,6 +22,7 @@ let root: Root;
 let stored: Record<string, Stored>;
 let failPut: boolean;
 let puts: Array<{ key: string; body: unknown }>;
+let capabilities: Record<string, unknown> | null;
 
 function settingKey(url: string): string {
   return url.split("/_agent-native/settings/")[1] ?? "";
@@ -35,9 +36,18 @@ beforeEach(() => {
   };
   failPut = false;
   puts = [];
+  capabilities = {
+    "x-agent-native-submission-deadlines": true,
+    "x-agent-native-ask-before-row-changes": true,
+  };
   vi.stubGlobal(
     "fetch",
     vi.fn(async (input: string | URL | Request, init?: RequestInit) => {
+      if (String(input).endsWith("/_agent-native/agent-chat/capabilities")) {
+        return capabilities == null
+          ? new Response("{}", { status: 500 })
+          : new Response(JSON.stringify(capabilities), { status: 200 });
+      }
       const key = settingKey(String(input));
       if (init?.method === "PUT") {
         if (failPut) return new Response("{}", { status: 500 });
@@ -84,6 +94,12 @@ function switchNamed(name: string): HTMLButtonElement {
   );
   if (!found) throw new Error(`No switch named ${name}`);
   return found;
+}
+
+function hasSwitchNamed(name: string): boolean {
+  return (
+    container.querySelector(`[role="switch"][aria-label="${name}"]`) !== null
+  );
 }
 
 async function click(element: HTMLElement) {
@@ -176,5 +192,35 @@ describe("ApprovalsTab", () => {
     expect(switchNamed(NO_APPROVALS).getAttribute("aria-invalid")).toBe(
       "false",
     );
+  });
+  it("hides the row-changes switch in an app whose actions don't use it", async () => {
+    capabilities = { "x-agent-native-submission-deadlines": true };
+    await render();
+
+    expect(hasSwitchNamed(NO_APPROVALS)).toBe(true);
+    expect(hasSwitchNamed(ASK_BEFORE)).toBe(false);
+    expect(container.textContent).not.toContain(DESCRIPTION);
+  });
+
+  it("hides the row-changes switch when the app's capabilities can't be read", async () => {
+    capabilities = null;
+    await render();
+
+    expect(hasSwitchNamed(NO_APPROVALS)).toBe(true);
+    expect(hasSwitchNamed(ASK_BEFORE)).toBe(false);
+  });
+
+  it("still shows the row-changes switch while it is on, so it can be turned off", async () => {
+    capabilities = { "x-agent-native-submission-deadlines": true };
+    stored["ask-before-reversible-writes"] = { enabled: true };
+    await render();
+
+    expect(switchNamed(ASK_BEFORE).getAttribute("aria-checked")).toBe("true");
+
+    await click(switchNamed(ASK_BEFORE));
+
+    expect(puts).toEqual([
+      { key: "ask-before-reversible-writes", body: { enabled: false } },
+    ]);
   });
 });

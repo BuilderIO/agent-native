@@ -176,6 +176,7 @@ import type {
 } from "../agent/types.js";
 import { getAppConfig } from "../app-config/index.js";
 import { readAppStateForCurrentTab } from "../application-state/script-helpers.js";
+import { isReversibleWriteInlineApprovalAction } from "../approval/reversible-write-policy.js";
 import { runChatThreadDataMigrations } from "../chat-threads/migrations.js";
 import {
   ChatThreadSourceAppRequiredError,
@@ -10969,7 +10970,7 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
             return { error: "Method not allowed" };
           }
           setResponseHeader(event, "Cache-Control", "no-store");
-          return { [AGENT_NATIVE_SUBMISSION_DEADLINES_CAPABILITY_ID]: true };
+          return agentChatCapabilities(httpActions);
         }),
       );
 
@@ -11862,6 +11863,26 @@ export function capabilitiesRouteMatches(
     capabilitiesRouteRequestPath(event),
     capabilitiesPath,
   );
+}
+
+export const ASK_BEFORE_ROW_CHANGES_CAPABILITY_ID =
+  "x-agent-native-ask-before-row-changes" as const;
+
+export function agentChatCapabilities(
+  actions: Record<
+    string,
+    Pick<ActionEntry, "needsApproval" | "userTurn" | "requiresUserTurn">
+  >,
+): Record<string, true> {
+  const usesRowChangeApproval = Object.values(actions).some((entry) =>
+    isReversibleWriteInlineApprovalAction(entry),
+  );
+  return {
+    [AGENT_NATIVE_SUBMISSION_DEADLINES_CAPABILITY_ID]: true,
+    ...(usesRowChangeApproval
+      ? { [ASK_BEFORE_ROW_CHANGES_CAPABILITY_ID]: true }
+      : {}),
+  };
 }
 
 export function matchesCapabilitiesRoutePath(
