@@ -5,6 +5,10 @@
 
 @source "./**/*.{ts,tsx}";
 
+[data-yield-outer-handles] :is([data-resize-handle], [data-rotate-handle]) {
+  pointer-events: none;
+}
+
 [data-radix-popper-content-wrapper]:has(> [data-agent-native-tooltip="true"]) {
   pointer-events: none;
 }

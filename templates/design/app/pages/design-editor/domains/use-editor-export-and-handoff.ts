@@ -212,7 +212,8 @@ export function useEditorExportAndHandoff({
     editorLiveEditsAndPresence;
   const { setUiHidden } = editorContentAndComponents;
   const { selectionRevisionRef, selectedScreenIds } = editorToolsAndVectors;
-  const { getFreshActiveContent } = editorSelectionAndStyles;
+  const { effectiveCodeLayerStateRef, getFreshActiveContent } =
+    editorSelectionAndStyles;
 
   const [pendingAgentHandoffBusy, setPendingAgentHandoffBusy] = useState(false);
   const pendingAgentHandoffBusyRef = useRef(false);
@@ -251,6 +252,8 @@ export function useEditorExportAndHandoff({
 
   const handleSelectAllFrames = useCallback(() => {
     applySelectionChange(() => {
+      const { lockedIds, hiddenIds } = effectiveCodeLayerStateRef.current;
+      const excludedIds = new Set([...lockedIds, ...hiddenIds]);
       const projection = activeFile
         ? buildCodeLayerProjection(getFreshActiveContent(), {
             source: codeLayerSourceForScreen(activeFile.id),
@@ -263,6 +266,7 @@ export function useEditorExportAndHandoff({
             nonLayerIds: new Set(files.map((file) => file.id)),
             fallback:
               viewModeRef.current === "single" ? "top-level-layers" : "screens",
+            excludedIds,
           })
         : ({ kind: "screens" } as const);
       if (projection && decision.kind === "layers") {
@@ -286,7 +290,9 @@ export function useEditorExportAndHandoff({
       setActiveTool("move");
       viewModeRef.current = "overview";
       setViewMode("overview");
-      const selectedScreenIds = overviewScreens.map((screen) => screen.id);
+      const selectedScreenIds = overviewScreens
+        .map((screen) => screen.id)
+        .filter((screenId) => !excludedIds.has(screenId));
       explicitOverviewScreenSelectionRef.current = selectedScreenIds;
       setOverviewSelectedScreenIds(selectedScreenIds);
       setOverviewSelectAllRequest((request) => request + 1);
@@ -299,6 +305,7 @@ export function useEditorExportAndHandoff({
     overviewScreens,
     applySelectionChange,
     selectedLayerIdsState,
+    effectiveCodeLayerStateRef,
   ]);
 
   const handleShowLayersPanel = useCallback(() => {

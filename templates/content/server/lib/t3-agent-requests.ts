@@ -42,6 +42,9 @@ const MAX_PAGE_TEXT = 60_000;
 
 const MAX_REPLY_TEXT = 40_000;
 const REPLY_PAGE_CHARS = 20_000;
+const FOLLOW_RUN_LIMIT = 50;
+const HISTORY_PAGE_SIZE = 100;
+const MAX_HISTORY_PAGES = 10;
 
 function nowIso() {
   return new Date().toISOString();
@@ -253,6 +256,12 @@ interface T3ThreadRead {
   };
   recentRuns?: T3Run[];
   items?: T3Item[];
+  hasMore?: boolean;
+  earlierPosition?: number;
+}
+
+interface T3ThreadSend {
+  runId?: string;
 }
 
 const RUNNING = new Set(["running", "queued", "starting", "preparing"]);
@@ -274,15 +283,61 @@ function ourRun(read: T3ThreadRead, base: number): T3Run | null {
   return runs[0] ?? null;
 }
 
+function lastMessage(page: T3ThreadRead, runId: string): T3Item | undefined {
+  return [...(page.items ?? [])]
+    .reverse()
+    .find((item) => item.runId === runId && item.type === "assistant_message");
+}
+
+async function findReplyMessage(
+  call: T3CodeCall,
+  t3ThreadId: string,
+  read: T3ThreadRead,
+  run: T3Run,
+): Promise<T3Item | undefined> {
+  const ordinals = new Map(
+    (read.recentRuns ?? []).map((entry) => [entry.runId, entry.ordinal]),
+  );
+  const beforeRun = (item: T3Item) => {
+    const ordinal = ordinals.get(item.runId);
+    return (
+      typeof ordinal === "number" &&
+      typeof run.ordinal === "number" &&
+      ordinal < run.ordinal
+    );
+  };
+  let page = read;
+  for (let pages = 0; ; pages++) {
+    const message = lastMessage(page, run.runId ?? "");
+    if (message) return message;
+    if (
+      pages >= MAX_HISTORY_PAGES ||
+      !page.hasMore ||
+      typeof page.earlierPosition !== "number" ||
+      (page.items ?? []).some(beforeRun)
+    )
+      return undefined;
+    try {
+      page = await call<T3ThreadRead>("t3_thread_read", {
+        threadId: t3ThreadId,
+        beforePosition: page.earlierPosition,
+        limit: HISTORY_PAGE_SIZE,
+        runLimit: 1,
+      });
+    } catch (error) {
+      if (error instanceof T3CodeToolError) return undefined;
+      throw error;
+    }
+  }
+}
+
 async function readReply(
   call: T3CodeCall,
   t3ThreadId: string,
   read: T3ThreadRead,
-  runId: string,
+  run: T3Run,
 ): Promise<string | null> {
-  const message = [...(read.items ?? [])]
-    .reverse()
-    .find((item) => item.runId === runId && item.type === "assistant_message");
+  const message = await findReplyMessage(call, t3ThreadId, read, run);
   if (!message) return null;
   let text = message.text ?? "";
   let next = message.textTruncated ? message.nextTextOffset : undefined;
@@ -337,15 +392,21 @@ async function startRequest(
       runLimit: 5,
       limit: 1,
     });
-    await call("t3_thread_send", {
+    const sent = await call<T3ThreadSend>("t3_thread_send", {
       threadId: row.t3ThreadId,
       message,
       mode: "auto",
       clientRequestId: row.id,
     });
+    const joined = sent.runId
+      ? before.recentRuns?.find((run) => run.runId === sent.runId)
+      : undefined;
     await updateRequest(row.id, {
       status: "working",
-      baseRunOrdinal: latestOrdinal(before),
+      baseRunOrdinal:
+        typeof joined?.ordinal === "number"
+          ? joined.ordinal - 1
+          : latestOrdinal(before),
       t3ThreadTitle: before.thread?.title ?? row.t3ThreadTitle,
       t3ThreadLink: before.thread?.link ?? row.t3ThreadLink,
       model:
@@ -397,7 +458,7 @@ async function followRequest(
   if (!t3ThreadId) throw new Error("This request has no T3 thread to follow.");
   const read = await call<T3ThreadRead>("t3_thread_read", {
     threadId: t3ThreadId,
-    runLimit: 10,
+    runLimit: FOLLOW_RUN_LIMIT,
     limit: 20,
   });
   const run = ourRun(read, row.baseRunOrdinal ?? 0);
@@ -428,9 +489,7 @@ async function followRequest(
     });
     return;
   }
-  const reply = run.runId
-    ? await readReply(call, t3ThreadId, read, run.runId)
-    : null;
+  const reply = run.runId ? await readReply(call, t3ThreadId, read, run) : null;
   if (!reply) {
     await updateRequest(row.id, {
       status: "failed",

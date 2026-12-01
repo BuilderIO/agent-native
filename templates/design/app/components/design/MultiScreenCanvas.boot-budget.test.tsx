@@ -3,8 +3,17 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, type ReactNode, useEffect } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  assert,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 
+import { SourceHydration } from "../../pages/design-editor/source-hydration";
 import {
   OVERVIEW_IFRAME_ADMISSIONS_PER_FRAME,
   OVERVIEW_LIVE_SCREEN_BUDGET,
@@ -898,6 +907,86 @@ describe("MultiScreenCanvas live boot budget", () => {
         editors.length - (frame + 1) * OVERVIEW_IFRAME_ADMISSIONS_PER_FRAME,
       ),
     );
+  });
+
+  it("pins a newly drawn preview while the camera is still moving", async () => {
+    const screens = inlineScreens(LARGE_BOARD_SCREEN_COUNT);
+    const targetScreen = screens.find((screen) => screen.id === "inline-1");
+    assert.isDefined(targetScreen);
+    const target = targetScreen.id;
+    const incoming = screens.map((screen) =>
+      screen.id === target
+        ? { ...screen, content: "", sourceState: "unloaded" as const }
+        : screen,
+    );
+    const source = { content: targetScreen.content, updatedAt: "1" };
+    const loader = new SourceHydration(
+      async () => source,
+      vi.fn(),
+      1,
+      source.content.length,
+    );
+    const demand = vi.fn(
+      (next: { pinned: readonly string[]; preview: readonly string[] }) =>
+        loader.setDemand(new Set(next.pinned), next.preview),
+    );
+    const geometry = {
+      geometryById: Object.fromEntries(
+        screens.map((screen, index) => [
+          screen.id,
+          {
+            x: (index % 6) * 320,
+            y: Math.floor(index / 6) * 220,
+            width: 300,
+            height: 200,
+          },
+        ]),
+      ),
+    };
+    const render = (ready: boolean) =>
+      renderWithQueryClient(
+        <MultiScreenCanvas
+          screens={ready ? screens : incoming}
+          zoom={10}
+          activeId="inline-0"
+          creation={{ activeTool: "move" }}
+          geometry={geometry}
+          renderScreenContent={(screen) => <div data-live-screen={screen.id} />}
+          onSourceDemandChange={demand}
+          onPick={() => {}}
+        />,
+      );
+    await act(async () => render(false));
+    await vi.waitFor(() => expect(demand).toHaveBeenCalled());
+    expect(demand.mock.lastCall?.[0].pinned).not.toContain(target);
+    const surface = container.querySelector(
+      "[data-multi-screen-canvas-surface]",
+    );
+    if (!surface) throw new Error("Canvas did not mount");
+    await act(async () => {
+      surface.dispatchEvent(trustedPanWheel(2));
+    });
+    loader.prime("inline-0", source);
+    const release = loader.lease(target);
+    loader.prime(target, source);
+    await act(async () => render(true));
+    for (let frame = 0; frame < 4; frame++) {
+      await act(async () => {
+        surface.dispatchEvent(trustedPanWheel(2));
+        await new Promise(requestAnimationFrame);
+      });
+    }
+    expect(
+      container.querySelector(
+        '[data-frame-id="inline-1"] iframe[data-screen-static-preview]',
+      ),
+    ).not.toBeNull();
+    release();
+    expect(loader.get(target)).toMatchObject({
+      status: "ready",
+      content: source.content,
+    });
+    expect(demand.mock.lastCall?.[0].pinned).toContain(target);
   });
 
   it("holds a hover-promoted editor until the moving camera rests", async () => {
