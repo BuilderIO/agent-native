@@ -216,7 +216,7 @@ function shown(value: string): string {
 export function scriptApprovalFieldText(
   preview: readonly McpScriptApprovalChange[],
 ): { title: string; description: string } {
-  const [first] = preview;
+  const first = preview.at(0);
   if (first === undefined) return { title: "", description: "" };
   const targets = preview.map((change) => shown(change.target)).join(", ");
   const oneField = preview.every((change) => change.field === first.field);
