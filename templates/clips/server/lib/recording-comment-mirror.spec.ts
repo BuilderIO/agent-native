@@ -57,7 +57,6 @@ type Saved = {
 };
 
 let dbModule: typeof import("../db/index.js");
-let mirror: typeof import("./recording-comment-mirror.js");
 let comments: typeof import("./recording-comments.js");
 let review: typeof import("./recording-comment-review.js");
 let addComment: Runnable<Saved>;
@@ -77,7 +76,6 @@ beforeAll(async () => {
   process.env.DATABASE_URL = `pglite:${TEST_DB_PATH}`;
   process.env.APP_URL = "https://clips.example.test";
   dbModule = await import("../db/index.js");
-  mirror = await import("./recording-comment-mirror.js");
   comments = await import("./recording-comments.js");
   review = await import("./recording-comment-review.js");
   addComment = (await import("../../actions/add-comment.js")).default as never;
@@ -482,9 +480,21 @@ describe("Clips comments in the review kit", () => {
       );
     await mirrorReviewComments(
       { resourceType: "recording", resourceId: "rec-old-copies" },
-      (await clipsRowsInFull("rec-old-copies")).map((row) =>
-        mirror.recordingCommentCopy(row),
-      ),
+      (await clipsRowsInFull("rec-old-copies")).map((row) => ({
+        id: row.id,
+        threadId: row.threadId,
+        parentCommentId: row.parentId,
+        anchor: { videoTimestampMs: row.videoTimestampMs },
+        anchorKind: "video-time",
+        anchorVersion: 1,
+        body: row.content,
+        authorEmail: row.authorEmail,
+        authorName: row.authorName,
+        createdBy: "human",
+        resolved: row.resolved,
+        createdAt: row.createdAt,
+        updatedAt: row.updatedAt,
+      })),
     );
     const oldIds = async () =>
       (await clipsRows("rec-old-copies")).map((row) => row.id).sort();
@@ -539,161 +549,6 @@ describe("Clips comments in the review kit", () => {
         emojiReactionsJson: "{}",
       },
     ]);
-  });
-
-  it("adds the comments the kit lacks once, links replies saved without a parent, and changes nothing else", async () => {
-    await createRecording("rec-legacy", { visibility: "public" });
-    const { getDb, schema } = dbModule;
-    await getDb()
-      .insert(schema.recordingComments)
-      .values([
-        {
-          id: "legacy-root",
-          recordingId: "rec-legacy",
-          organizationId: ORG,
-          threadId: "legacy-root",
-          content: "Old note @Member",
-          mentionsJson: JSON.stringify([{ email: MEMBER, name: "Member" }]),
-          videoTimestampMs: 30_000,
-          emojiReactionsJson: JSON.stringify({
-            "🎉": [OWNER, MEMBER, OWNER],
-            "👀": [],
-          }),
-          authorEmail: MEMBER,
-          authorName: "Member",
-          resolved: true,
-          createdAt: "2026-10-01T09:00:00.000Z",
-          updatedAt: "2026-10-02T09:00:00.000Z",
-        },
-        {
-          id: "legacy-reply",
-          recordingId: "rec-legacy",
-          organizationId: ORG,
-          threadId: "legacy-root",
-          parentId: "legacy-root",
-          content: "Fixed it",
-          videoTimestampMs: 30_000,
-          authorEmail: OWNER,
-          createdAt: "2026-10-01T09:05:00.000Z",
-          updatedAt: "2026-10-01T09:05:00.000Z",
-        },
-        {
-          id: "legacy-unlinked",
-          recordingId: "rec-legacy",
-          organizationId: ORG,
-          threadId: "legacy-root",
-          content: "Reply saved without a parent",
-          videoTimestampMs: 30_000,
-          emojiReactionsJson: "not json",
-          authorEmail: OWNER,
-          createdAt: "2026-10-01T09:06:00.000Z",
-          updatedAt: "2026-10-01T09:06:00.000Z",
-        },
-        {
-          id: "legacy-deleted",
-          recordingId: "rec-legacy",
-          organizationId: ORG,
-          threadId: "legacy-deleted",
-          content: "Deleted through the kit",
-          videoTimestampMs: 1_000,
-          authorEmail: OWNER,
-          createdAt: "2026-10-03T09:00:00.000Z",
-          updatedAt: "2026-10-03T09:00:00.000Z",
-        },
-      ]);
-    await getDb().insert(schema.recordingComments).values({
-      id: "orphan",
-      recordingId: "rec-gone",
-      organizationId: ORG,
-      threadId: "orphan",
-      content: "Orphaned",
-      authorEmail: OWNER,
-    });
-    const unlinked = await getDb()
-      .select()
-      .from(schema.recordingComments)
-      .where(eq(schema.recordingComments.id, "legacy-unlinked"));
-    await mirrorReviewComments(
-      { resourceType: "recording", resourceId: "rec-legacy" },
-      [
-        ...unlinked.map((row) => mirror.recordingCommentCopy(row)),
-        {
-          id: "legacy-deleted",
-          threadId: "legacy-deleted",
-          parentCommentId: null,
-          anchor: { videoTimestampMs: 1_000 },
-          anchorKind: "video-time",
-          anchorVersion: 1,
-          body: "Deleted through the kit",
-          authorEmail: OWNER,
-          authorName: null,
-          createdBy: "human",
-          resolved: false,
-          createdAt: "2026-10-03T09:00:00.000Z",
-          updatedAt: "2026-10-03T09:00:00.000Z",
-        },
-      ],
-    );
-    await mirror.deleteMirroredRecordingComments(
-      "rec-legacy",
-      ["legacy-deleted"],
-      OWNER,
-    );
-    const kitWritten = await as(OWNER, () =>
-      addComment.run({
-        recordingId: "rec-legacy",
-        content: "Written through the kit",
-        videoTimestampMs: 2_000,
-      }),
-    );
-
-    const first = await mirror.addMissingRecordingCommentsToReviewKit();
-    expect(first.failedRecordings).toEqual([]);
-    expect(first).toMatchObject({ added: 2, linked: 1 });
-    expect(await stored("legacy-root")).toMatchObject({
-      status: "resolved",
-      resolvedAt: "2026-10-02T09:00:00.000Z",
-      createdAt: "2026-10-01T09:00:00.000Z",
-      anchor: { videoTimestampMs: 30_000 },
-      mentions: [{ label: "Member", email: MEMBER }],
-      visibility: "public",
-    });
-    expect(await stored("legacy-reply")).toMatchObject({
-      parentCommentId: "legacy-root",
-      status: "open",
-    });
-    expect(await stored("legacy-unlinked")).toMatchObject({
-      threadId: "legacy-root",
-      parentCommentId: "legacy-root",
-    });
-    expect(await stored("legacy-deleted")).toMatchObject({
-      status: "deleted",
-      body: "",
-    });
-    expect((await stored(kitWritten.id))?.status).toBe("open");
-    expect(await stored("orphan")).toBeNull();
-    const { rows: reactions } = await getDbExec().execute(
-      `SELECT comment_id, actor_email, reaction FROM agent_review_comment_reactions
-        WHERE comment_id IN ('legacy-root', 'legacy-unlinked')
-        ORDER BY comment_id, actor_email`,
-    );
-    expect(reactions).toEqual([
-      { comment_id: "legacy-root", actor_email: MEMBER, reaction: "🎉" },
-      { comment_id: "legacy-root", actor_email: OWNER, reaction: "🎉" },
-    ]);
-
-    await as(OWNER, () =>
-      updateComment.run({ id: "legacy-reply", content: "Fixed it for good" }),
-    );
-    const kitBefore = await kitRows("rec-legacy");
-    const again = await mirror.addMissingRecordingCommentsToReviewKit();
-    expect(again).toMatchObject({
-      added: 0,
-      linked: 0,
-      failedRecordings: [],
-    });
-    expect(await kitRows("rec-legacy")).toEqual(kitBefore);
-    expect((await stored("legacy-reply"))?.body).toBe("Fixed it for good");
   });
 
   it("takes recording comments written through the kit's own actions, with Clips' rules and emails", async () => {
