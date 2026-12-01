@@ -1088,6 +1088,185 @@ describe("Builder MDX conversion", () => {
     });
   });
 
+  it("writes Content's italics, escapes and code spans as Builder HTML", async () => {
+    const blocks = await builderMdxBodyToBuilderBlocks(
+      "Some *italic*, ***both***, `a*b*_c_` and \\$5 \\*not italic\\*.",
+      {},
+    );
+
+    expect(blocks).toMatchObject([
+      {
+        component: {
+          name: "Text",
+          options: {
+            text: "<p>Some <em>italic</em>, <em><strong>both</strong></em>, <code>a*b*_c_</code> and $5 *not italic*.</p>",
+          },
+        },
+      },
+    ]);
+  });
+
+  it("converts fenced code into Builder's Code Block component", async () => {
+    const blocks = await builderMdxBodyToBuilderBlocks(
+      [
+        "```ts",
+        'const greeting: string = "hello";',
+        "console.log(greeting);",
+        "```",
+        "",
+        "```",
+        "plain text",
+        "```",
+        "",
+        "```json",
+        '{ "a": 1 }',
+        "```",
+      ].join("\n"),
+      {},
+    );
+
+    expect(blocks).toMatchObject([
+      {
+        component: {
+          name: "Code Block",
+          options: {
+            code: 'const greeting: string = "hello";\nconsole.log(greeting);',
+            language: "typescript",
+            dark: true,
+          },
+        },
+      },
+      {
+        component: {
+          name: "Code Block",
+          options: { code: "plain text", language: "plain", dark: true },
+        },
+      },
+      {
+        component: {
+          name: "Code Block",
+          options: { code: '{ "a": 1 }', language: "json", dark: true },
+        },
+      },
+    ]);
+  });
+
+  it("converts a Content table with a header row into Builder's Material Table", async () => {
+    const body = [
+      '<table header-row="true" fit-page-width="true">',
+      "<tr>",
+      "<td>Field</td>",
+      '<td align="center">**Type**</td>',
+      "</tr>",
+      "<tr>",
+      "<td>*id*</td>",
+      "<td>`string`</td>",
+      "</tr>",
+      "<tr>",
+      "<td>port</td>",
+      "<td></td>",
+      "</tr>",
+      "</table>",
+    ].join("\n");
+
+    const first = await builderMdxBodyToBuilderBlocks(body, {});
+    const second = await builderMdxBodyToBuilderBlocks(body, {});
+    const cellText = (block: unknown, row: number, column: number) =>
+      (
+        block as {
+          component: {
+            options: {
+              bodyRows: Array<{
+                columns: Array<{
+                  content: Array<{ component: { options: { text: string } } }>;
+                }>;
+              }>;
+            };
+          };
+        }
+      ).component.options.bodyRows[row].columns[column].content[0].component
+        .options.text;
+
+    expect(first).toEqual(second);
+    expect(first).toMatchObject([
+      {
+        component: {
+          name: "Material Table",
+          options: {
+            headColumns: [{ label: "Field" }, { label: "Type" }],
+            density: "comfortable",
+          },
+        },
+      },
+    ]);
+    expect(cellText(first[0], 0, 0)).toBe("<p><em>id</em></p>");
+    expect(cellText(first[0], 0, 1)).toBe("<p><code>string</code></p>");
+    expect(cellText(first[0], 1, 0)).toBe("<p>port</p>");
+    expect(cellText(first[0], 1, 1)).toBe("<p></p>");
+  });
+
+  it("asks for a header row before saving a Content table without one", async () => {
+    await expect(
+      builderMdxBodyToBuilderBlocks(
+        [
+          '<table fit-page-width="true">',
+          "<tr>",
+          "<td>a</td>",
+          "</tr>",
+          "</table>",
+        ].join("\n"),
+        {},
+      ),
+    ).rejects.toThrow("Builder tables need a header row");
+  });
+
+  it("keeps a new article's code blocks and tables when Builder's copy is read back", async () => {
+    const blocks = await builderMdxBodyToBuilderBlocks(
+      [
+        "Intro with *italic* text.",
+        "",
+        "```bash",
+        "pnpm install",
+        "```",
+        "",
+        '<table header-row="true">',
+        "<tr>",
+        "<td>Name</td>",
+        "<td>Value</td>",
+        "</tr>",
+        "<tr>",
+        "<td>a</td>",
+        "<td>1</td>",
+        "</tr>",
+        "</table>",
+      ].join("\n"),
+      {},
+    );
+    const article: BuilderContentEntry = {
+      id: "article-new-formatting",
+      model: "blog-article",
+      name: "Article New Formatting",
+      data: { title: "Article New Formatting", blocks },
+    };
+    const [readable, lossless] = await Promise.all([
+      builderEntryToReadableMdxBundle(article),
+      builderEntryToMdxBundle(article),
+    ]);
+    const sidecars = Object.fromEntries(
+      Object.entries(lossless.files).filter(
+        ([path]) => path !== lossless.mdx.path,
+      ),
+    );
+
+    await expect(
+      builderReadableBodyToBuilderBlocks({
+        localContent: readable.mdx.body,
+        losslessContent: lossless.mdx.body,
+        sidecars,
+      }),
+    ).resolves.toEqual({ blocks, warnings: [] });
+  });
+
   it("keeps inline prose images inside a Builder Text block", async () => {
     const blocks = await builderMdxBodyToBuilderBlocks(
       "Before ![inline](https://example.com/inline.png) after.",

@@ -565,8 +565,11 @@ function builderBodyPatch(changeSet: ContentDatabaseSourceChangeSet) {
     return { patch: {}, checks, blockers, hasBodyOperation: false };
   }
   if (!bodyChange.proposedBlocksJson) {
+    const reasons = (bodyChange.warnings ?? []).filter(Boolean);
     blockers.push(
-      "Builder body diff could not be converted to Builder blocks.",
+      reasons.length
+        ? `Builder body diff could not be converted to Builder blocks: ${reasons.join(" ")}`
+        : "Builder body diff could not be converted to Builder blocks.",
     );
     return { patch: {}, checks, blockers, hasBodyOperation: false };
   }

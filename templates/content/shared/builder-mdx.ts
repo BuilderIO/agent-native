@@ -92,6 +92,7 @@ type MdxNode = {
   type: string;
   name?: string;
   value?: string;
+  lang?: string | null;
   depth?: number;
   ordered?: boolean | null;
   children?: MdxNode[];
@@ -2320,6 +2321,246 @@ function freshTableBlock(node: MdxNode, raw: string): unknown {
   };
 }
 
+const CONTENT_TABLE_ATTRIBUTES: Partial<Record<string, ReadonlySet<string>>> = {
+  table: new Set(["header-row", "header-column", "fit-page-width"]),
+  colgroup: new Set<string>(),
+  col: new Set(["color", "width"]),
+  tr: new Set(["color"]),
+  td: new Set(["color", "align"]),
+  th: new Set(["color", "align"]),
+};
+
+function jsxAttributeValue(node: MdxNode, name: string) {
+  const attribute = node.attributes?.find(
+    (candidate) =>
+      candidate.type === "mdxJsxAttribute" && candidate.name === name,
+  );
+  return typeof attribute?.value === "string" ? attribute.value : null;
+}
+
+function hasContentTableHeaderRow(node: MdxNode) {
+  return jsxAttributeValue(node, "header-row") === "true";
+}
+
+function hasContentTableAttributes(node: MdxNode): boolean {
+  if (
+    (node.type === "mdxJsxFlowElement" || node.type === "mdxJsxTextElement") &&
+    (node.attributes ?? []).some(
+      (attribute) =>
+        attribute.type === "mdxJsxAttribute" &&
+        !!attribute.name &&
+        CONTENT_TABLE_ATTRIBUTES[node.name?.toLowerCase() ?? ""]?.has(
+          attribute.name,
+        ),
+    )
+  ) {
+    return true;
+  }
+  return (node.children ?? []).some(hasContentTableAttributes);
+}
+
+function assertSafeContentTableNode(node: MdxNode) {
+  if (
+    node.type === "mdxFlowExpression" ||
+    node.type === "mdxTextExpression" ||
+    node.type === "mdxjsEsm"
+  ) {
+    throw new Error("Unsupported dynamic syntax inside Builder table.");
+  }
+  if (node.type === "mdxJsxFlowElement" || node.type === "mdxJsxTextElement") {
+    const tag = node.name?.toLowerCase() ?? "";
+    const allowed = CONTENT_TABLE_ATTRIBUTES[tag];
+    if (!allowed) {
+      if (tag !== "br") {
+        throw new Error(
+          `Unsupported Builder table component: <${node.name || "unknown"}>.`,
+        );
+      }
+    }
+    for (const attribute of node.attributes ?? []) {
+      if (
+        attribute.type !== "mdxJsxAttribute" ||
+        !attribute.name ||
+        (attribute.value !== null && typeof attribute.value !== "string")
+      ) {
+        throw new Error("Builder table attributes must be literal values.");
+      }
+      if (!allowed?.has(attribute.name)) {
+        throw new Error(
+          `Unsupported Builder table attribute: ${tag}.${attribute.name}.`,
+        );
+      }
+    }
+    if (tag === "td" || tag === "th") return;
+  }
+  for (const child of node.children ?? []) {
+    assertSafeContentTableNode(child);
+  }
+}
+
+function contentTableRows(table: MdxNode): MdxNode[][] {
+  const rows: MdxNode[][] = [];
+  const collectCells = (node: MdxNode, cells: MdxNode[]) => {
+    for (const child of node.children ?? []) {
+      const tag = child.name?.toLowerCase();
+      if (tag === "td" || tag === "th") cells.push(child);
+      else collectCells(child, cells);
+    }
+  };
+  const visit = (node: MdxNode) => {
+    for (const child of node.children ?? []) {
+      if (child.name?.toLowerCase() === "tr") {
+        const cells: MdxNode[] = [];
+        collectCells(child, cells);
+        rows.push(cells);
+      } else if (child.name?.toLowerCase() !== "colgroup") {
+        visit(child);
+      }
+    }
+  };
+  visit(table);
+  return rows;
+}
+
+function contentTableCellMarkdown(body: string, cell: MdxNode) {
+  const raw = nodeSlice(body, cell);
+  const openEnd = findMdxOpeningTagEnd(raw);
+  if (openEnd === -1 || raw[openEnd - 1] === "/") return "";
+  return raw
+    .slice(openEnd + 1)
+    .replace(/<\/t[dh]>$/i, "")
+    .trim();
+}
+
+function contentTableCellHtml(markdown: string) {
+  return markdown
+    .split(/<br\s*\/?>/i)
+    .map((line) => inlineMarkdownToHtml(line.trim()))
+    .join("<br>");
+}
+
+function htmlToPlainText(html: string) {
+  return decodeHtmlEntities(
+    html.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, ""),
+  )
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function freshMaterialTableBlock(
+  body: string,
+  node: MdxNode,
+  raw: string,
+): unknown {
+  assertSafeContentTableNode(node);
+  const [headerCells = [], ...bodyRows] = contentTableRows(node);
+  if (!headerCells.length) {
+    throw new Error("Builder table needs at least one header cell.");
+  }
+  const tableId = stableHash(raw).slice(0, 16);
+  const columnCount = Math.max(
+    headerCells.length,
+    ...bodyRows.map((cells) => cells.length),
+  );
+  const cellBlock = (html: string, rowIndex: number, columnIndex: number) => ({
+    "@type": "@builder.io/sdk:Element",
+    "@version": 2,
+    id: `builder-mdx-cell-${stableHash(`${tableId}:${rowIndex}:${columnIndex}`).slice(0, 16)}`,
+    component: {
+      name: "Text",
+      options: { text: `<p>${html}</p>` },
+    },
+  });
+  return {
+    "@type": "@builder.io/sdk:Element",
+    "@version": 2,
+    id: `builder-mdx-table-${tableId}`,
+    component: {
+      name: "Material Table",
+      options: {
+        headColumns: Array.from({ length: columnCount }, (_, index) => ({
+          label: htmlToPlainText(
+            contentTableCellHtml(
+              index < headerCells.length
+                ? contentTableCellMarkdown(body, headerCells[index])
+                : "",
+            ),
+          ),
+        })),
+        bodyRows: bodyRows.map((cells, rowIndex) => ({
+          columns: Array.from({ length: columnCount }, (_, columnIndex) => ({
+            content: [
+              cellBlock(
+                columnIndex < cells.length
+                  ? contentTableCellHtml(
+                      contentTableCellMarkdown(body, cells[columnIndex]),
+                    )
+                  : "",
+                rowIndex,
+                columnIndex,
+              ),
+            ],
+          })),
+        })),
+        density: "comfortable",
+      },
+    },
+    responsiveStyles: {
+      large: {
+        marginTop: "20px",
+      },
+    },
+  };
+}
+
+const BUILDER_CODE_BLOCK_LANGUAGE_ALIASES: Record<string, string> = {
+  "": "plain",
+  text: "plain",
+  txt: "plain",
+  plaintext: "plain",
+  js: "javascript",
+  ts: "typescript",
+  sh: "bash",
+  shell: "bash",
+  zsh: "bash",
+  console: "bash",
+  yml: "yaml",
+  md: "markdown",
+  ps1: "powershell",
+  pwsh: "powershell",
+};
+
+function builderCodeBlockLanguage(lang: string | null | undefined) {
+  const language = (lang ?? "").trim().toLowerCase();
+  return BUILDER_CODE_BLOCK_LANGUAGE_ALIASES[language] ?? language;
+}
+
+function freshCodeBlock(node: MdxNode, raw: string): unknown {
+  return {
+    "@type": "@builder.io/sdk:Element",
+    "@version": 2,
+    id: `builder-mdx-code-${stableHash(`${raw}\n@source:${node.position?.start?.offset ?? 0}`).slice(0, 16)}`,
+    component: {
+      name: "Code Block",
+      options: {
+        code: node.value ?? "",
+        language: builderCodeBlockLanguage(node.lang),
+        dark: true,
+      },
+    },
+    responsiveStyles: {
+      large: {
+        marginTop: "20px",
+        paddingLeft: "20px",
+        borderRadius: "4px",
+        paddingRight: "20px",
+        backgroundColor: "rgba(40,44,52,1)",
+        boxShadow: "0 2px 6px 0 rgba(0,0,0,0.27)",
+      },
+    },
+  };
+}
+
 function freshImageBlock(markdown: string): Record<string, unknown> | null {
   const image = parseMarkdownImage(markdown);
   if (!image?.src) {
@@ -2839,6 +3080,15 @@ export async function builderMdxBodyToBuilderBlocks(
         continue;
       }
       if (child.name === "table") {
+        if (hasContentTableHeaderRow(child)) {
+          blocks.push(freshMaterialTableBlock(body, child, raw));
+          continue;
+        }
+        if (hasContentTableAttributes(child)) {
+          throw new Error(
+            "Builder tables need a header row. Turn on the table's header row in Content before saving.",
+          );
+        }
         blocks.push(freshTableBlock(child, raw));
         continue;
       }
@@ -2864,6 +3114,10 @@ export async function builderMdxBodyToBuilderBlocks(
       throw new Error(
         "Unsupported Builder MDX component: <empty-block>. Only an attribute-free, self-closing Content editor sentinel can be omitted.",
       );
+    }
+    if (child.type === "code") {
+      blocks.push(freshCodeBlock(child, raw));
+      continue;
     }
     const splitBlocks = nodeBlocksWithStandaloneImages(body, child);
     if (splitBlocks) {
@@ -3089,17 +3343,31 @@ function escapeHtml(value: string) {
 }
 
 const INLINE_LINK = /\[([^\]]+)\]\(([^)]+)\)/g;
+const INLINE_PLACEHOLDER = /\uE000(\d+)\uE001/g;
+const ESCAPED_MARKDOWN_CHARACTER =
+  /\\(&(?:amp|lt|gt|quot);|[!#$%'()*+,\-./:;=?@[\\\]^_`{|}~])/g;
 
 function inlineMarkdownToHtml(value: string) {
+  const held: string[] = [];
+  const hold = (html: string) => {
+    held.push(html);
+    return `\uE000${held.length - 1}\uE001`;
+  };
   return escapeHtml(value)
     .replace(
       INLINE_LINK,
       (_match, label: string, destination: string) =>
         `[${label}](${destination.replace(/[*_`]/g, (mark) => `&#${mark.charCodeAt(0)};`)})`,
     )
+    .replace(/`([^`]+)`/g, (_match, code: string) =>
+      hold(`<code>${code}</code>`),
+    )
+    .replace(ESCAPED_MARKDOWN_CHARACTER, (_match, character: string) =>
+      hold(character),
+    )
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*([^*\s](?:[^*]*[^*\s])?)\*/g, "<em>$1</em>")
     .replace(/_([^_]+)_/g, "<em>$1</em>")
-    .replace(/`([^`]+)`/g, "<code>$1</code>")
     .replace(INLINE_LINK, (_match, label, destination) => {
       const href = destination
         .trim()
@@ -3119,7 +3387,11 @@ function inlineMarkdownToHtml(value: string) {
         return label;
       }
       return `<a href="${href}">${label}</a>`;
-    });
+    })
+    .replace(
+      INLINE_PLACEHOLDER,
+      (_match, index: string) => held[Number(index)],
+    );
 }
 
 type MarkdownListNode = {
