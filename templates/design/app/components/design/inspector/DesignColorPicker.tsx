@@ -521,6 +521,7 @@ export function DesignColorPicker({
   const [pickedTab, setPickedTab] = useState<ColorPickerTab | null>(null);
   const [hexDraft, setHexDraft] = useState(() => toDisplayHex(color));
   const hexDraftRef = useRef(hexDraft);
+  const hexTypedRef = useRef(false);
   const anchorRef = useMemo(
     () => (anchorElement ? { current: anchorElement } : undefined),
     [anchorElement],
@@ -618,6 +619,7 @@ export function DesignColorPicker({
 
   useEffect(() => {
     const nextHex = toDisplayHex(color);
+    hexTypedRef.current = false;
     hexDraftRef.current = nextHex;
     setHexDraft(nextHex);
   }, [color]);
@@ -680,11 +682,14 @@ export function DesignColorPicker({
 
   const revertHexDraft = () => {
     const reverted = toDisplayHex(color);
+    hexTypedRef.current = false;
     hexDraftRef.current = reverted;
     setHexDraft(reverted);
   };
 
   const commitHex = () => {
+    if (!hexTypedRef.current) return;
+    hexTypedRef.current = false;
     const currentDraft = expandHexShorthand(hexDraftRef.current);
     const parsed = parseCssColor(`#${currentDraft.replace(/^#/, "")}`);
     if (!parsed) {
@@ -1092,6 +1097,7 @@ export function DesignColorPicker({
             spellCheck={false}
             className="h-6 min-w-0 rounded-md border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] ps-5 pe-2 !text-[11px] tabular-nums uppercase md:!text-[11px]"
             onChange={(e) => {
+              hexTypedRef.current = true;
               hexDraftRef.current = e.target.value;
               setHexDraft(e.target.value);
             }}

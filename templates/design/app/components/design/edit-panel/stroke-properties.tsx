@@ -1,6 +1,10 @@
 import { useT } from "@agent-native/core/client/i18n";
 import { withCssColorOpacity } from "@shared/color-utils";
 import {
+  gradientStopWithFillOpacity,
+  readGradientFillOpacity,
+} from "@shared/gradient-opacity";
+import {
   isVectorEndpointStyle,
   isVectorEndpointPrimitiveKind,
   vectorEndpointPairForPrimitive,
@@ -86,6 +90,11 @@ const DEFAULT_STROKE_COLOR = "#000000";
 type StrokeLayerKind = "border" | "outline";
 type StrokePosition = "inside" | "outside" | "center";
 
+function readHiddenStrokeColor(authored: string): string | null {
+  const { stops, opacity } = readGradientFillOpacity([{ color: authored }]);
+  return opacity === 0 ? (stops[0]?.color ?? null) : null;
+}
+
 function StrokeLayerControl({
   kind,
   visible,
@@ -125,6 +134,11 @@ function StrokeLayerControl({
     kind === "border"
       ? "inside"
       : readStrokeOutlinePosition(width, outlineOffset);
+  const inlineColor =
+    kind === "border" ? element?.inlineStyles?.borderColor : undefined;
+  const authoredColor =
+    inlineColor && !isMixedValue(inlineColor) ? inlineColor : "";
+  const hiddenColor = visible ? null : readHiddenStrokeColor(authoredColor);
 
   const movePosition = (next: string) => {
     if (next === position) return;
@@ -138,7 +152,7 @@ function StrokeLayerControl({
     }
     const nextPrefix = nextPosition === "inside" ? "border" : "outline";
     const patch: Record<string, string> = {
-      [`${nextPrefix}Color`]: color,
+      [`${nextPrefix}Color`]: hiddenColor ? authoredColor : color,
       [`${nextPrefix}Width`]: width || "1px",
       [`${nextPrefix}Style`]: styleValue || "solid",
     };
@@ -176,7 +190,10 @@ function StrokeLayerControl({
         <InspectorGridCell span={20}>
           <ColorInput
             label=""
-            value={gradient || cssColorOrFallback(color, DEFAULT_STROKE_COLOR)}
+            value={
+              gradient ||
+              cssColorOrFallback(hiddenColor ?? color, DEFAULT_STROKE_COLOR)
+            }
             onChange={(value, meta) => {
               commitStylePatch(
                 { [`${prefix}Color`]: value },
@@ -218,12 +235,17 @@ function StrokeLayerControl({
               if (visible) {
                 onStyleChange(
                   `${prefix}Color`,
-                  withCssColorOpacity(color, 0) ?? "transparent",
+                  kind === "border" && withCssColorOpacity(color, 0) !== null
+                    ? gradientStopWithFillOpacity(authoredColor || color, 0)
+                    : (withCssColorOpacity(color, 0) ?? "transparent"),
                 );
                 return;
               }
+              const shown = strokeShowPatch(prefix, color, width, styleValue);
               commitStylePatch(
-                strokeShowPatch(prefix, color, width, styleValue),
+                hiddenColor
+                  ? { ...shown, [`${prefix}Color`]: hiddenColor }
+                  : shown,
                 onStyleChange,
                 onStylesChange,
               );

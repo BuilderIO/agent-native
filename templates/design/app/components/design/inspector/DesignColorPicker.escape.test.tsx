@@ -674,3 +674,45 @@ describe("Escape ordering for a color outside sRGB", () => {
     expect(onCommit).toHaveBeenLastCalledWith("color(display-p3 0.1 0.2 0.3)");
   });
 });
+
+describe("hex field without an edit", () => {
+  it("leaves a token color alone on focus, blur and Enter", async () => {
+    const onChange = vi.fn();
+    const onCommit = vi.fn();
+    await act(() =>
+      root.render(
+        <TooltipProvider>
+          <DesignColorPicker
+            value="#3366cc"
+            onChange={onChange}
+            onChangeComplete={onCommit}
+          />
+        </TooltipProvider>,
+      ),
+    );
+    await act(() =>
+      container.querySelector<HTMLButtonElement>("button")?.click(),
+    );
+    const input = document.querySelector<HTMLInputElement>(
+      'input[aria-label="Hex"]',
+    );
+    if (!input) throw new Error("no Hex field");
+    expect(input.value.toUpperCase()).toBe("3366CC");
+
+    await act(() => input.focus());
+    await act(() => input.blur());
+    await act(() => input.focus());
+    await act(() =>
+      input.dispatchEvent(
+        new KeyboardEvent("keydown", {
+          key: "Enter",
+          bubbles: true,
+          cancelable: true,
+        }),
+      ),
+    );
+
+    expect(onChange).not.toHaveBeenCalled();
+    expect(onCommit).not.toHaveBeenCalled();
+  });
+});

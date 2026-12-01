@@ -487,3 +487,55 @@ describe("vector stroke gradient inspector", () => {
     expect(markup).toContain('data-supports-layered-fills="false"');
   });
 });
+
+describe("border visibility", () => {
+  it("restores a translucent border exactly after hiding and showing it", () => {
+    const authored = "rgba(255, 0, 0, 0.25)";
+    const host = document.createElement("div");
+    const root = createRoot(host);
+    const onStyleChange = vi.fn();
+    const render = (computed: string, inline: string) =>
+      act(() => {
+        root.render(
+          createElement(StrokeProperties, {
+            element: {
+              tagName: "div",
+              classes: [],
+              computedStyles: {
+                borderWidth: "4px",
+                borderStyle: "solid",
+                borderColor: computed,
+              },
+              inlineStyles: { borderColor: inline },
+              boundingRect: { x: 0, y: 0, width: 80, height: 60 },
+              isFlexChild: false,
+              isFlexContainer: false,
+            } as unknown as ElementInfo,
+            onStyleChange,
+          }),
+        );
+      });
+    const click = (label: string) =>
+      act(() => {
+        host
+          .querySelector<HTMLButtonElement>(`[aria-label="${label}"]`)
+          ?.click();
+      });
+
+    render(authored, authored);
+    click("editPanel.labels.hideLayer");
+    const hidden = String(onStyleChange.mock.lastCall?.[1]);
+    expect(hidden).toBe(`color-mix(in srgb, ${authored} 0%, transparent)`);
+
+    render("rgba(0, 0, 0, 0)", hidden);
+    onStyleChange.mockClear();
+    click("editPanel.labels.showLayer");
+    expect(onStyleChange).toHaveBeenCalledWith(
+      "borderColor",
+      authored,
+      undefined,
+    );
+
+    act(() => root.unmount());
+  });
+});

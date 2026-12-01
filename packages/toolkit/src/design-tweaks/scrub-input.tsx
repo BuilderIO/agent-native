@@ -265,7 +265,7 @@ export function VisualScrubInput({
         return;
       }
     }
-    if (!focused) {
+    if (!focused || (!mixed && !rawDraftChangedRef.current)) {
       const formatted = mixed
         ? resolvedMixedLabel
         : (textValue ??

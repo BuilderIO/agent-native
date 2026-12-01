@@ -58,6 +58,25 @@ describe("visual style controls", () => {
     expect(parseScrubExpression("1(2)", 0)).toBeNull();
   });
 
+  it("follows an outside value change while focused, so blur cannot undo an undo", () => {
+    const onChange = vi.fn();
+    const render = (value: number) =>
+      act(() => {
+        root.render(
+          <VisualScrubInput label="Width" value={value} onChange={onChange} />,
+        );
+      });
+
+    render(201);
+    const input = container.querySelector("input") as HTMLInputElement;
+    act(() => input.focus());
+    render(200);
+    expect(input.value).toBe("200");
+    act(() => input.blur());
+
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
   it.each([false, true])(
     "only emits mixed-token math for consumers that support it (enabled=%s)",
     (allowRelativeExpressions) => {

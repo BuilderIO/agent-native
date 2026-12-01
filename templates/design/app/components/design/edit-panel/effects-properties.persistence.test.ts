@@ -60,6 +60,25 @@ describe("effect CSS persistence", () => {
     });
   });
 
+  it("lists only real shadows from a Tailwind box-shadow stack", () => {
+    const placeholder = "rgba(0, 0, 0, 0) 0px 0px 0px 0px";
+    const parsed = parseShadowLayers(
+      [
+        placeholder,
+        "0 0 #0000",
+        "rgba(0, 0, 0, 0) 0px 4px 12px 0px",
+        "rgb(0, 0, 0) 0px 0px 0px 0px",
+        "rgba(0, 0, 0, 0.1) 0px 10px 15px -3px",
+      ].join(", "),
+    );
+
+    expect(parsed.map(({ id, y, blur }) => ({ id, y, blur }))).toEqual([
+      { id: "shadow-0", y: 4, blur: 12 },
+      { id: "shadow-1", y: 0, blur: 0 },
+      { id: "shadow-2", y: 10, blur: 15 },
+    ]);
+  });
+
   it("clamps only shadow blur while keeping negative spread valid", () => {
     expect(
       serializeShadowLayers([

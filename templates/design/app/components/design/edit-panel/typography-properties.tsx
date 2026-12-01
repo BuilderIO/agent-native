@@ -558,18 +558,31 @@ export function TypographyProperties({
   const isFlexText = display.includes("flex");
   const isColumnFlexText =
     isFlexText && styles.flexDirection?.includes("column");
-  const verticalAlignSourceProp = isColumnFlexText
-    ? styles.justifyContent
-    : styles.alignItems;
-  const verticalAlign = !isFlexText
-    ? "top"
-    : verticalAlignSourceProp === "center"
+  const verticalAlignSourceProp = !isFlexText
+    ? styles.alignContent
+    : isColumnFlexText
+      ? styles.justifyContent
+      : styles.alignItems;
+  const verticalAlign =
+    verticalAlignSourceProp === "center"
       ? "middle"
-      : verticalAlignSourceProp === "flex-end"
+      : verticalAlignSourceProp === "flex-end" ||
+          verticalAlignSourceProp === "end"
         ? "bottom"
         : "top";
   const setVerticalAlign = (mode: "top" | "middle" | "bottom") => {
-    if (!isFlexText) onStyleChange("display", "flex");
+    if (!isFlexText) {
+      commitStylePatch(
+        {
+          ...(display === "inline" ? { display: "inline-block" } : {}),
+          alignContent:
+            mode === "middle" ? "center" : mode === "bottom" ? "end" : "start",
+        },
+        onStyleChange,
+        onStylesChange,
+      );
+      return;
+    }
     const cssValue =
       mode === "middle"
         ? "center"

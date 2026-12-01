@@ -105,8 +105,20 @@ export function defaultDropShadowLayer(index: number): ShadowLayer {
 
 export function parseShadowLayers(value: string | undefined): ShadowLayer[] {
   return splitCssLayers(value || "")
-    .filter((layer) => layer && layer !== "none")
+    .filter(
+      (layer) => layer && layer !== "none" && !isPlaceholderShadowLayer(layer),
+    )
     .map((layer, index) => parseShadowLayer(layer, index));
+}
+
+function isPlaceholderShadowLayer(layer: string): boolean {
+  const tokens = splitCssTokens(layer);
+  const lengths = tokens.filter((token) => /^[-+]?\.?\d/.test(token));
+  return (
+    lengths.length >= 2 &&
+    lengths.every((token) => parseFloat(token) === 0) &&
+    tokens.some((token) => parseCssColor(token)?.a === 0)
+  );
 }
 
 function parseShadowLayer(layer: string, index: number): ShadowLayer {
