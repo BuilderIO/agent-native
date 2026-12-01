@@ -417,7 +417,7 @@ describe("renderClipsTransactionalEmail", () => {
       },
       copy: {
         heroLine:
-          "Across all your clips, people watched 9 times and agents read them in 4 sessions.",
+          "Across your clips, people watched 9 times and agents read them in 4 sessions.",
         agentBreakdown: "3 from Claude · 1 from ChatGPT",
         completionNote: "71% average completion · most stopped at 4:12",
       },
@@ -427,7 +427,7 @@ describe("renderClipsTransactionalEmail", () => {
       "9 human views and 4 agent sessions on your clips in July",
     );
     expect(result.html).toContain(
-      "Across all your clips, people watched 9 times and agents read them in 4 sessions.",
+      "Across your clips, people watched 9 times and agents read them in 4 sessions.",
     );
     expect(result.html).toContain('src="https://cdn.example/thumb.jpg"');
     expect(result.html).toContain("Deploy walkthrough");
@@ -438,7 +438,12 @@ describe("renderClipsTransactionalEmail", () => {
       "71% average completion · most stopped at 4:12",
     );
     expect(result.html).toContain("3 from Claude · 1 from ChatGPT");
-    expect(result.html).toContain("Here’s your top Clip of July (UTC):");
+    expect(result.html).toContain(
+      "Here’s your top Clip of July (UTC) by human views plus agent sessions:",
+    );
+    expect(result.html).toContain(
+      "because your Clips were viewed or read in July",
+    );
     expect(result.html).not.toContain("Record the next one");
     expect(result.html).toContain('href="https://clips.example/r/rec-top"');
     expect(result.html).toContain('href="https://clips.example/record"');
@@ -463,7 +468,7 @@ describe("renderClipsTransactionalEmail", () => {
       }),
     ).toEqual({
       heroLine:
-        "Across all your clips, people watched 9 times and agents read them in 4 sessions.",
+        "Across your clips, people watched 9 times and agents read them in 4 sessions.",
       completionNote: "71% average completion \u00b7 most stopped at 4:12",
       agentBreakdown: "3 from Claude \u00b7 1 from ChatGPT",
     });
@@ -485,7 +490,7 @@ describe("renderClipsTransactionalEmail", () => {
         },
       }),
     ).toEqual({
-      heroLine: "Across all your clips, agents read them in 8 sessions.",
+      heroLine: "Across your clips, agents read them in 8 sessions.",
       completionNote: "No human views on this clip this month",
       agentBreakdown:
         "6 unnamed (no agent name or recognized app) \u00b7 2 from Claude",
@@ -502,7 +507,7 @@ describe("renderClipsTransactionalEmail", () => {
           agentBreakdown: [{ agentLabel: null, sessions: 1 }],
         },
       }).heroLine,
-    ).toBe("Across all your clips, agents read them in 1 session.");
+    ).toBe("Across your clips, agents read them in 1 session.");
 
     expect(
       composeRecapCopy({
@@ -516,7 +521,7 @@ describe("renderClipsTransactionalEmail", () => {
         },
       }),
     ).toEqual({
-      heroLine: "Across all your clips, people watched 1 time.",
+      heroLine: "Across your clips, people watched 1 time.",
       completionNote: "40% average completion",
       agentBreakdown: "No agent sessions this month",
     });
@@ -539,15 +544,21 @@ describe("renderClipsTransactionalEmail", () => {
         agentSessions: 2,
       },
       copy: {
-        heroLine: "2 agents read your clip.",
-        agentBreakdown: "Claude 2",
-        completionNote: "No human viewers yet",
+        heroLine: "Across your clips, agents read them in 2 sessions.",
+        agentBreakdown: "2 from Claude",
+        completionNote: "No human views on this clip this month",
       },
     });
 
     expect(result.subject).toBe("2 agent sessions on your clips in July");
     expect(result.html).not.toContain('alt="Deploy walkthrough"');
     expect(result.html).toContain("Deploy walkthrough");
+    expect(result.html).toContain("No human views on this clip this month");
+    expect(result.html).toContain(
+      "because your Clips were viewed or read in July",
+    );
+    expect(result.html).not.toContain("were watched in July");
+    expect(result.text).toContain("viewed or read in July");
   });
 
   it("escapes hostile AI recap copy instead of trusting it as HTML", () => {

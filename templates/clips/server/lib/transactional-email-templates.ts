@@ -314,10 +314,10 @@ export function composeRecapCopy(recap: RecapCopySource): RecapCopy {
   const sessions = countLabel(recap.agentSessions, "session", "sessions");
   const heroLine =
     recap.humanViews > 0 && recap.agentSessions > 0
-      ? `Across all your clips, people watched ${views} and agents read them in ${sessions}.`
+      ? `Across your clips, people watched ${views} and agents read them in ${sessions}.`
       : recap.humanViews > 0
-        ? `Across all your clips, people watched ${views}.`
-        : `Across all your clips, agents read them in ${sessions}.`;
+        ? `Across your clips, people watched ${views}.`
+        : `Across your clips, agents read them in ${sessions}.`;
 
   const completionNote =
     recap.topClip.humanViews === 0
@@ -555,12 +555,12 @@ export function renderClipsTransactionalEmail(
       const rendered = renderEmail({
         brandName: CLIPS_BRAND_NAME,
         preheader: subject,
-        heading: `${input.copy.heroLine} Here’s your top Clip of ${recapMonthLabel(input.month)} (UTC):`,
+        heading: `${input.copy.heroLine} Here’s your top Clip of ${recapMonthLabel(input.month)} (UTC) by human views plus agent sessions:`,
         paragraphs: [],
         heroHtml: recapHeroHtml(input.topClip, input.copy, url),
         cta: { label: "View more Clips Analytics", url },
         secondaryCta: { label: "Record a new Clip", url: recordUrl(options) },
-        footer: `You received this because your Clips were watched in ${recapMonthLabel(input.month)}. Recaps arrive once a month; ask your agent for a Clips recap any time.`,
+        footer: `You received this because your Clips were viewed or read in ${recapMonthLabel(input.month)}. Recaps arrive once a month; ask your agent for a Clips recap any time.`,
       });
       return { subject, ...rendered };
     }
