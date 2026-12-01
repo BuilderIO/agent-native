@@ -6,22 +6,24 @@ I checked the discussion timeline and review threads for every listed PR. All 47
 
 ## Verified branch repairs
 
-All seven current heads are mergeable. The CI column captures the observation after the push.
+All seven repaired heads satisfied every required check at 01:40 UTC. Build, Fast tests and Lint & format passed on all seven. The remaining seven required jobs skipped under their workflow conditions. GitHub later recorded #10097 and #10183 as merged. The other five heads remained open and mergeable at the final check. Some auxiliary Design diagnostics were still running.
 
-| PR | Exact head | GitHub review | Focused verification | CI |
+| PR | Exact head | GitHub review | Focused verification | Required checks |
 | --- | --- | --- | --- | --- |
-| [#10064](https://github.com/BuilderIO/agent-native/pull/10064) | `5234b7de523096d7a6baaa3e3640993d7585fde5` | REVIEW_REQUIRED | 24 checkpoint database tests | [Running](https://github.com/BuilderIO/agent-native/actions/runs/46553485617) |
-| [#10066](https://github.com/BuilderIO/agent-native/pull/10066) | `027549c9c305243470e050e2bd4a8c13c67743e9` | REVIEW_REQUIRED | 6 Chromium bridge tests | [Running](https://github.com/BuilderIO/agent-native/actions/runs/46553497179) |
-| [#10097](https://github.com/BuilderIO/agent-native/pull/10097) | `414097d30da04c5d7b861e4319dedef7953e5303` | APPROVED | Format and Playwright collection | [Running](https://github.com/BuilderIO/agent-native/actions/runs/46552814772) |
-| [#10170](https://github.com/BuilderIO/agent-native/pull/10170) | `e99565da117503ad27577b68e56a65de96cef0bf` | APPROVED | Format and Playwright collection | [Running](https://github.com/BuilderIO/agent-native/actions/runs/46552808086) |
-| [#10183](https://github.com/BuilderIO/agent-native/pull/10183) | `6cfa22a5ca859d0dc6262d0c946d8ebf76874ab3` | APPROVED | 15 shader-fill tests, including deep nesting and Unicode offsets | [Running](https://github.com/BuilderIO/agent-native/actions/runs/46553376944) |
-| [#10185](https://github.com/BuilderIO/agent-native/pull/10185) | `3810e2aa28b4aba18b2e971aa902aa107440f5f6` | REVIEW_REQUIRED | 315 code-layer tests, including projection caching and retention | [Running](https://github.com/BuilderIO/agent-native/actions/runs/46553376228) |
-| [#10202](https://github.com/BuilderIO/agent-native/pull/10202) | `a75a7d87ee5614ab2ba40d37c5db4b5ba1fe8a46` | REVIEW_REQUIRED | Two identical bridge generations and five path-only replacements | [Running](https://github.com/BuilderIO/agent-native/actions/runs/46552955095) |
+| [#10064](https://github.com/BuilderIO/agent-native/pull/10064) | `5234b7de523096d7a6baaa3e3640993d7585fde5` | REVIEW_REQUIRED | 24 checkpoint database tests | [3 passed, 7 skipped](https://github.com/BuilderIO/agent-native/actions/runs/46553485617) |
+| [#10066](https://github.com/BuilderIO/agent-native/pull/10066) | `027549c9c305243470e050e2bd4a8c13c67743e9` | REVIEW_REQUIRED | 6 Chromium bridge tests | [3 passed, 7 skipped](https://github.com/BuilderIO/agent-native/actions/runs/46553497179) |
+| [#10097](https://github.com/BuilderIO/agent-native/pull/10097) | `414097d30da04c5d7b861e4319dedef7953e5303` | APPROVED | Format and Playwright collection | [3 passed, 7 skipped](https://github.com/BuilderIO/agent-native/actions/runs/46552814772) |
+| [#10170](https://github.com/BuilderIO/agent-native/pull/10170) | `e99565da117503ad27577b68e56a65de96cef0bf` | APPROVED | Format and Playwright collection | [3 passed, 7 skipped](https://github.com/BuilderIO/agent-native/actions/runs/46552808086) |
+| [#10183](https://github.com/BuilderIO/agent-native/pull/10183) | `6cfa22a5ca859d0dc6262d0c946d8ebf76874ab3` | APPROVED | 15 shader-fill tests, including deep nesting and Unicode offsets | [3 passed, 7 skipped](https://github.com/BuilderIO/agent-native/actions/runs/46553376944) |
+| [#10185](https://github.com/BuilderIO/agent-native/pull/10185) | `3810e2aa28b4aba18b2e971aa902aa107440f5f6` | REVIEW_REQUIRED | 315 code-layer tests, including projection caching and retention | [3 passed, 7 skipped](https://github.com/BuilderIO/agent-native/actions/runs/46553376228) |
+| [#10202](https://github.com/BuilderIO/agent-native/pull/10202) | `a75a7d87ee5614ab2ba40d37c5db4b5ba1fe8a46` | REVIEW_REQUIRED | Two identical bridge generations and five path-only replacements | [3 passed, 7 skipped](https://github.com/BuilderIO/agent-native/actions/runs/46552955095) |
 
 
 Steve flagged the workspace paths in #10202's generated editor bridge. The repository generator replaced all five with portable relative paths and reproduced the same file on a second run. The correction touched one generated file. [Original feedback](https://github.com/BuilderIO/agent-native/pull/10202#issuecomment-7295764359) · [Disposition](https://github.com/BuilderIO/agent-native/pull/10202#issuecomment-7297460498)
 
 Steve's conflict reports led to four branch repairs. [#10064](https://github.com/BuilderIO/agent-native/pull/10064#issuecomment-7295858796) · [#10066](https://github.com/BuilderIO/agent-native/pull/10066#issuecomment-7295858206) · [#10097](https://github.com/BuilderIO/agent-native/pull/10097#issuecomment-7295855198) · [#10170](https://github.com/BuilderIO/agent-native/pull/10170#issuecomment-7295815053)
+
+GitHub recorded merge commits for [#10097](https://github.com/BuilderIO/agent-native/commit/c0671966fd8f070888680b615ee15175c4de064d) and [#10183](https://github.com/BuilderIO/agent-native/commit/8d5db7680d414eb528638712a2cccc58e248e60d). The Fixer recorded the merges from GitHub.
 
 ## Steve's reported failures
 
@@ -33,7 +35,7 @@ The table reflects failures on the heads carrying the original reports. Several 
 | Runtime refresh budget | [#10081 job](https://github.com/BuilderIO/agent-native/actions/runs/46219568110/job/141211051649) | The runtime job reports `visibleRefreshes` over budget. |
 | URL-backed drag and style delivery | 403–427 ms against 400 ms on both attempts. [#10125 job](https://github.com/BuilderIO/agent-native/actions/runs/46321795660/job/141531768121) · [#10159 job](https://github.com/BuilderIO/agent-native/actions/runs/46360008732/job/141653349099) | Shared diagnostic on both heads. |
 | Delayed image upload fixture | Route fulfilled after teardown. [#10087 job](https://github.com/BuilderIO/agent-native/actions/runs/46223510618/job/141223587927) · [#10143 job](https://github.com/BuilderIO/agent-native/actions/runs/46448789223/job/141954249356) | [#10084](https://github.com/BuilderIO/agent-native/pull/10084) waits for pending handlers and passed five fresh signed-in runs. [Proof](https://github.com/BuilderIO/agent-native/actions/runs/46221699774/job/141217626323) |
-| Early text interaction | [#10062 job](https://github.com/BuilderIO/agent-native/actions/runs/46206993740/job/141172214096) for Escape; [#10091 job](https://github.com/BuilderIO/agent-native/actions/runs/46226093921/job/141231796497) for click-out. | [#10066](https://github.com/BuilderIO/agent-native/pull/10066) verifies buffered text activation and Escape on its updated head. The two full-editor paths still need fresh diagnostics. |
+| Early text interaction | [#10062 job](https://github.com/BuilderIO/agent-native/actions/runs/46206993740/job/141172214096) for Escape and [#10091 job](https://github.com/BuilderIO/agent-native/actions/runs/46226093921/job/141231796497) for click-out. | [#10066](https://github.com/BuilderIO/agent-native/pull/10066) verifies buffered text activation and Escape on its updated head. The two full-editor paths still need fresh diagnostics. |
 | Selection echo loop | Fast tests on #10143 received 157 notifications when it expected two. [#10143 job](https://github.com/BuilderIO/agent-native/actions/runs/46448789223/job/141957187564) | [#10202](https://github.com/BuilderIO/agent-native/pull/10202) guards stale replies. #10143 changes deletion only. Its exact bridge, its delayed-upload fixture and current main lack the corresponding fixes, which are tracked on #10202 and #10084. |
 
 
