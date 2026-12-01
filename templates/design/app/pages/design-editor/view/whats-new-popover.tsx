@@ -1,5 +1,7 @@
 import { parseChangelog } from "@agent-native/toolkit/app/changelog";
 import { ReaderIcon } from "@radix-ui/react-icons";
+import { Link } from "react-router";
+
 import { Button } from "@/components/ui/button";
 import {
   Popover,
@@ -11,8 +13,8 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+
 import changelog from "../../../../CHANGELOG.md?raw";
-import { Link } from "react-router";
 
 const latestRelease = parseChangelog(changelog)[0];
 const latestUpdates = latestRelease?.body

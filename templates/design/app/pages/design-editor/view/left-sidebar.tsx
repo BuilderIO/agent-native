@@ -57,11 +57,11 @@ import {
   LEFT_SIDEBAR_MIN_WIDTH,
   snapLeftSidebarDragWidth,
 } from "../left-sidebar-width";
-import { WhatsNewPopover } from "./whats-new-popover";
 import {
   type DesignLeftPanel,
   SHOW_DESIGN_SECONDARY_LEFT_PANELS,
 } from "../types";
+import { WhatsNewPopover } from "./whats-new-popover";
 
 export const INITIAL_GENERATION_DISABLED_LEFT_PANELS = new Set<DesignLeftPanel>(
   ["file", "library"],

@@ -126,9 +126,11 @@ describe("left column footer What's New", () => {
     expect(
       document.querySelector("[data-design-whats-new-popover]"),
     ).not.toBeNull();
-    expect(document.body.textContent).toContain(
-      "Clearing the text of a table cell keeps the cell",
+    const updates = document.querySelectorAll(
+      "[data-design-whats-new-preview] li",
     );
+    expect(updates.length).toBeGreaterThan(0);
+    expect(updates.length).toBeLessThanOrEqual(3);
 
     const viewAll = document.querySelector<HTMLAnchorElement>(
       "[data-design-whats-new-view-all]",
