@@ -24,7 +24,7 @@ vi.mock("../db/index.js", () => ({
   }),
 }));
 
-import { runFusionAgent } from "./app-runs.js";
+import { outcomeForResult, runFusionAgent } from "./app-runs.js";
 
 const args = {
   projectId: "p1",
@@ -92,5 +92,15 @@ describe("runFusionAgent", () => {
 
     expect(mocks.send).toHaveBeenCalledOnce();
     expect(mocks.insert).not.toHaveBeenCalled();
+  });
+
+  it("logs a fire-and-forget run that reported an error as failed", () => {
+    expect(outcomeForResult({ sent: true, error: "boom" }, true)).toBe(
+      "failed",
+    );
+    expect(outcomeForResult({ sent: true }, true)).toBe("unconfirmed");
+    expect(outcomeForResult({ sent: true, timedOut: true }, false)).toBe(
+      "unconfirmed",
+    );
   });
 });

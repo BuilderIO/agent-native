@@ -53,17 +53,20 @@ export default defineAction({
     }
 
     const userEmail = getRequestUserEmail();
-    const result = await runFusionAgent({ designId, kind: "reject" }, {
-      projectId: fusionApp.projectId,
-      branchName: fusionApp.branchName,
-      prompt:
-        "The user rejected your last turn. Revert the commits that turn made " +
-        "on this branch and leave everything before it untouched." +
-        (turnSummary ? `\n\nThat turn: ${turnSummary}` : ""),
-      ...(userEmail ? { userEmail } : {}),
-      fireAndForget: false,
-      timeoutMs: 5 * 60_000,
-    });
+    const result = await runFusionAgent(
+      { designId, kind: "reject" },
+      {
+        projectId: fusionApp.projectId,
+        branchName: fusionApp.branchName,
+        prompt:
+          "The user rejected your last turn. Revert the commits that turn made " +
+          "on this branch and leave everything before it untouched." +
+          (turnSummary ? `\n\nThat turn: ${turnSummary}` : ""),
+        ...(userEmail ? { userEmail } : {}),
+        fireAndForget: false,
+        timeoutMs: 5 * 60_000,
+      },
+    );
     if (!result.sent) {
       fail(failureMessage(result.error ?? "The request was not sent"), {
         errorCode: "fusion_reject_failed",

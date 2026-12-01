@@ -173,15 +173,18 @@ export default defineAction({
       agent: "Builder",
       agentCallId: `fusion-${nanoid(10)}`,
     });
-    const result = await runFusionAgent({ designId, kind: "build", buildBatchId: batchId }, {
-      projectId: fusionApp.projectId,
-      branchName: fusionApp.branchName,
-      prompt,
-      userEmail: ownerEmail ?? undefined,
-      fireAndForget: false,
-      timeoutMs: 15 * 60_000,
-      onEvent: feed.onEvent,
-    });
+    const result = await runFusionAgent(
+      { designId, kind: "build", buildBatchId: batchId },
+      {
+        projectId: fusionApp.projectId,
+        branchName: fusionApp.branchName,
+        prompt,
+        userEmail: ownerEmail ?? undefined,
+        fireAndForget: false,
+        timeoutMs: 15 * 60_000,
+        onEvent: feed.onEvent,
+      },
+    );
     const summary = feed.finish(result);
 
     const now = new Date().toISOString();

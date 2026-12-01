@@ -1,4 +1,4 @@
-import type { SourceAnchor } from "./app-frames.js";
+import type { AppFrameCapture, SourceAnchor } from "./app-frames.js";
 
 export interface PendingChange {
   frameId: string;
@@ -11,8 +11,8 @@ export interface PendingChange {
 }
 
 export function diffFrameAgainstCapture(
-  _frameHtml: string,
-  _captureHtml: string,
+  _frame: { id: string; html: string },
+  _capture: { html: string; elements: AppFrameCapture["elements"] },
 ): PendingChange[] {
   throw new Error("diffFrameAgainstCapture is not built yet");
 }

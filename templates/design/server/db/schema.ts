@@ -342,7 +342,9 @@ export const designAppRuns = table(
     changedFiles: jsonb("changed_files").$type<string[]>(),
     buildBatchId: text("build_batch_id"),
   },
-  (row) => [index("design_app_runs_design_idx").on(row.designId, row.startedAt)],
+  (row) => [
+    index("design_app_runs_design_idx").on(row.designId, row.startedAt),
+  ],
 );
 
 export const designReviewSnapshot = table("design_review_snapshot", {

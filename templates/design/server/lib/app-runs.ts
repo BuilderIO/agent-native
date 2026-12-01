@@ -30,7 +30,30 @@ export interface AppRun {
   buildBatchId: string | null;
 }
 
-const TOOLS_WITH_KNOWN_WRITES = new Set([
+export const APP_RUN_MAX_WAIT_MS = 15 * 60_000;
+
+export function readAppRunOutcome(
+  run: Pick<AppRun, "outcome" | "startedAt">,
+  now = Date.now(),
+): AppRunOutcome {
+  const waitedTooLong = now - Date.parse(run.startedAt) > APP_RUN_MAX_WAIT_MS;
+  return run.outcome === "running" && waitedTooLong
+    ? "unconfirmed"
+    : run.outcome;
+}
+
+export function outcomeForResult(
+  result: SendFusionMessageResult,
+  fireAndForget: boolean,
+): AppRunOutcome {
+  if (result.completed) return "completed";
+  if (result.unconfirmed || result.timedOut) return "unconfirmed";
+  if (result.error) return "failed";
+  if (result.sent && fireAndForget) return "unconfirmed";
+  return "failed";
+}
+
+const TOOLS_THAT_NAME_EVERY_FILE_THEY_WRITE = new Set([
   "Read",
   "Write",
   "Edit",
@@ -100,8 +123,8 @@ export async function runFusionAgent(
       const filePath = str(step.filePath);
       if (filePath) changed.add(filePath);
     } else if (step.type === "tool") {
-      const tool = str(step.name) ?? str(step.toolName);
-      if (!tool || !TOOLS_WITH_KNOWN_WRITES.has(tool))
+      const tool = str(step.name);
+      if (!tool || !TOOLS_THAT_NAME_EVERY_FILE_THEY_WRITE.has(tool))
         unlistedTools.add(tool ?? "unnamed");
     }
     args.onEvent?.(step);
@@ -120,11 +143,7 @@ export async function runFusionAgent(
     throw error;
   }
 
-  const outcome: AppRunOutcome = result.completed
-    ? "completed"
-    : result.unconfirmed || result.timedOut || (result.sent && fireAndForget)
-      ? "unconfirmed"
-      : "failed";
+  const outcome = outcomeForResult(result, fireAndForget);
   const streamSeen = !fireAndForget && !result.unconfirmed && !result.timedOut;
   await finishRun(id, {
     outcome,

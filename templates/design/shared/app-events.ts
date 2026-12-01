@@ -1,3 +1,5 @@
+import type { DesignRole } from "../server/lib/design-roles.js";
+
 export interface AppEventProperties {
   app_running: { msSincePrompt: number };
   app_frame_captured: {
@@ -9,7 +11,7 @@ export interface AppEventProperties {
   app_element_selected: { reselectedWithin2s: boolean };
   app_build_finished: { changes: number; landed: number; ms: number };
   app_preview_shared: { ms: number };
-  app_review_commented: { role: string; surface: "design" | "interact" };
+  app_review_commented: { role: DesignRole; surface: "design" | "interact" };
 }
 
 export type AppEventName = keyof AppEventProperties;

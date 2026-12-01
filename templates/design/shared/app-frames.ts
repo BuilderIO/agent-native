@@ -32,9 +32,20 @@ export interface AppFrameCapture {
 
 export type HelperScriptRequest =
   | { type: "agent-native:navigate"; location: Omit<FrameLocation, "width"> }
-  | { type: "agent-native:review-anchor-at-point"; x: number; y: number };
+  | {
+      type: "agent-native:review-anchor-at-point";
+      correlationId: string;
+      x: number;
+      y: number;
+    };
 
-export type HelperScriptReply = {
-  type: "agent-native:live-route-path";
-  routePath: string;
-};
+export type HelperScriptReply =
+  | { type: "agent-native:live-route-path"; routePath: string }
+  | {
+      type: "agent-native:review-anchor-at-point-result";
+      correlationId: string;
+      nodeId?: string;
+      hitSelector?: string;
+      tagName?: string;
+      rect?: { left: number; top: number; width: number; height: number };
+    };

@@ -73,15 +73,18 @@ export default defineAction({
       agent: "Builder",
       agentCallId: `fusion-${nanoid(10)}`,
     });
-    const result = await runFusionAgent({ designId, kind: "interact-chat" }, {
-      projectId: fusionApp.projectId,
-      branchName: fusionApp.branchName,
-      prompt,
-      userEmail: ownerEmail ?? undefined,
-      fireAndForget: false,
-      timeoutMs: 15 * 60_000,
-      onEvent: feed.onEvent,
-    });
+    const result = await runFusionAgent(
+      { designId, kind: "interact-chat" },
+      {
+        projectId: fusionApp.projectId,
+        branchName: fusionApp.branchName,
+        prompt,
+        userEmail: ownerEmail ?? undefined,
+        fireAndForget: false,
+        timeoutMs: 15 * 60_000,
+        onEvent: feed.onEvent,
+      },
+    );
     const summary = feed.finish(result);
 
     // A full-app design's visual edits are applied here, by Builder, so
