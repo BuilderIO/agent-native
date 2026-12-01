@@ -2,6 +2,7 @@ import { type BuiltinLocaleCode as LocaleCode } from "@agent-native/core/client/
 import { creativeContextMessagesByLocale } from "@agent-native/creative-context/messages";
 
 import { commentAttributionMessagesByLocale } from "../shared/comment-attribution-messages";
+import { agentContextMessagesByLocale } from "./agent-context-messages";
 import { analyticsChartMessagesByLocale } from "./analytics-chart-messages";
 import { backlinkMessagesByLocale } from "./backlink-messages";
 import { builderAutosaveMessagesByLocale } from "./builder-autosave-messages";
@@ -1702,6 +1703,9 @@ const enUS = {
     pageMissing: "This page doesn't exist",
     pageInTrash: "This page is in the trash",
     pageInTrashAskOwner: "Ask the owner to restore it.",
+    pageInTrashFileDeleted:
+      "Its file was deleted or moved out of the folder, so this page moved to Trash. Restoring it won't recreate the file.",
+    localFileGone: "File no longer available",
     openTrash: "Open Trash",
     goToMyPages: "Go to my pages",
     documentNotFound: "Document not found",
@@ -1855,6 +1859,8 @@ const enUS = {
       "The file changed on disk while this page had unsaved edits.",
     localFileReadOnlySnapshot:
       "Read-only snapshot · Last synced from {{device}} at {{date}}",
+    localFileMissing:
+      "File no longer available. It was moved or deleted on disk, so this page can't be edited.",
     githubSourceReadOnly:
       "View only. This page follows a file in GitHub and updates after each push.",
     githubSourceOpenFile: "Open in GitHub",
@@ -2618,6 +2624,7 @@ const enUS = {
   backlinks: backlinkMessagesByLocale["en-US"],
   designScreen: designScreenMessagesByLocale["en-US"],
   builderAutosave: builderAutosaveMessagesByLocale["en-US"],
+  agentContext: agentContextMessagesByLocale["en-US"],
 };
 
 type Messages = typeof enUS;
@@ -2691,6 +2698,7 @@ function mergeMessages(overrides: PartialMessages): Messages {
     backlinks: enUS.backlinks,
     designScreen: enUS.designScreen,
     builderAutosave: enUS.builderAutosave,
+    agentContext: enUS.agentContext,
     creativeContext: {
       ...enUS.creativeContext,
       ...overrides.creativeContext,
@@ -3222,6 +3230,7 @@ function mergeMessagesForLocale(
     backlinks: backlinkMessagesByLocale[locale],
     designScreen: designScreenMessagesByLocale[locale],
     builderAutosave: builderAutosaveMessagesByLocale[locale],
+    agentContext: agentContextMessagesByLocale[locale],
   };
 }
 
