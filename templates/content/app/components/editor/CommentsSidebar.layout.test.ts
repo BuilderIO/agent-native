@@ -314,6 +314,30 @@ describe("comments sidebar layout", () => {
     expect(scrollTo).toHaveBeenCalledWith({ top: 600, behavior: "smooth" });
   });
 
+  it("leaves the page where it is when the anchor is already on screen", () => {
+    const scroll = document.createElement("div");
+    Object.defineProperty(scroll, "scrollHeight", { value: 4000 });
+    Object.defineProperty(scroll, "clientHeight", { value: 800 });
+    scroll.scrollTop = 1000;
+    const scrollTo = vi.fn();
+    scroll.scrollTo = scrollTo;
+
+    expect(scrollToCommentAnchor(scroll, 1000)).toBe(true);
+    expect(scrollToCommentAnchor(scroll, 1500)).toBe(true);
+    expect(scrollTo).not.toHaveBeenCalled();
+
+    expect(scrollToCommentAnchor(scroll, 900)).toBe(true);
+    expect(scrollTo).toHaveBeenLastCalledWith({
+      top: 828,
+      behavior: "smooth",
+    });
+    expect(scrollToCommentAnchor(scroll, 1790)).toBe(true);
+    expect(scrollTo).toHaveBeenLastCalledWith({
+      top: 1718,
+      behavior: "smooth",
+    });
+  });
+
   it("keeps multiline comment highlights padded as one forgiving target", () => {
     const styles = readFileSync("app/global.css", { encoding: "utf8" });
     const highlightStyles = styles.slice(

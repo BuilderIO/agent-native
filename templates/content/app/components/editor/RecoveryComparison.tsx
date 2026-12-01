@@ -31,7 +31,7 @@ function contextualize(segments: Diff[]): Diff[] {
   });
 }
 
-function DiffValue({ value, other }: { value: string; other: string }) {
+export function DiffValue({ value, other }: { value: string; other: string }) {
   const segments = useMemo(() => {
     const differ = new DiffMatchPatch();
     const result = differ.diff_main(value, other);

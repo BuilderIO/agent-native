@@ -179,7 +179,8 @@ function ProjectTitleControl({
   const navigate = useNavigate();
   const deleteDesignMutation = useActionMutation("delete-design");
   const [trashDialogOpen, setTrashDialogOpen] = useState(false);
-  const suppressFileMenuReturnFocusRef = useRef(false);
+  const titleButtonRef = useRef<HTMLButtonElement>(null);
+  const afterFileMenuCloseRef = useRef<(() => void) | null>(null);
 
   const handleDuplicateDesign = useCallback(() => {
     if (!id) return;
@@ -309,6 +310,7 @@ function ProjectTitleControl({
             <DropdownMenuTrigger asChild>
               <button
                 type="button"
+                ref={titleButtonRef}
                 className="-mx-1 flex min-w-0 max-w-full cursor-pointer items-center gap-1 self-start rounded px-1 text-left text-xs leading-4 text-foreground hover:bg-accent/50"
               >
                 <span className="truncate">{design.title}</span>
@@ -324,18 +326,21 @@ function ProjectTitleControl({
           align="start"
           className="design-editor-app-menu-content w-[220px]"
           onCloseAutoFocus={(event) => {
-            if (!suppressFileMenuReturnFocusRef.current) return;
+            const openNext = afterFileMenuCloseRef.current;
+            if (!openNext) return;
             event.preventDefault();
-            suppressFileMenuReturnFocusRef.current = false;
+            afterFileMenuCloseRef.current = null;
+            openNext();
           }}
         >
           <BuiltFromItems briefs={briefs} />
           {briefs.length > 0 ? <DropdownMenuSeparator /> : null}
           <DropdownMenuItem
-            onClick={() => {
-              suppressFileMenuReturnFocusRef.current = true;
-              setTitleDraft(design.title);
-              setTitleEditing(true);
+            onSelect={() => {
+              afterFileMenuCloseRef.current = () => {
+                setTitleDraft(design.title);
+                setTitleEditing(true);
+              };
             }}
           >
             {t("designEditor.fileMenu.rename")}
@@ -381,7 +386,10 @@ function ProjectTitleControl({
               <DropdownMenuSeparator />
               <DropdownMenuItem
                 variant="destructive"
-                onClick={() => setTrashDialogOpen(true)}
+                onSelect={() => {
+                  afterFileMenuCloseRef.current = () =>
+                    setTrashDialogOpen(true);
+                }}
                 disabled={!canShareDesign}
               >
                 {t("designEditor.fileMenu.delete")}
@@ -391,7 +399,13 @@ function ProjectTitleControl({
         </DropdownMenuContent>
       </DropdownMenu>
       <AlertDialog open={trashDialogOpen} onOpenChange={setTrashDialogOpen}>
-        <AlertDialogContent>
+        <AlertDialogContent
+          onCloseAutoFocus={(event) => {
+            if (!titleButtonRef.current) return;
+            event.preventDefault();
+            titleButtonRef.current.focus({ preventScroll: true });
+          }}
+        >
           <AlertDialogHeader>
             <AlertDialogTitle>{t("home.deleteDesignTitle")}</AlertDialogTitle>
             <AlertDialogDescription>

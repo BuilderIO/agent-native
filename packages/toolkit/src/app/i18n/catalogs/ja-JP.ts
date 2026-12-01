@@ -3284,7 +3284,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsModel.t3CodeDialogDescription":
     "メンションはあなたのコンピューター上の T3 Code に送られます。Claude Code と Codex のサインイン情報はそこに残り、このアプリからは見えません。",
   "settingsModel.t3CodeDialogStep1":
-    "T3 Code で Settings › Environments を開き、このコンピューターのメニューから Copy MCP URL を選びます。",
+    "エージェントを動かすコンピューターの T3 Code で Settings › Sharing & access を開き、Use in another app (MCP)、Something else… の順に選んで URL をコピーします。",
   "settingsModel.t3CodeDialogStep2":
     "ここに貼り付けます。このアプリがコンピューターに届くよう、T3 Connect をオンにしておく必要があります。",
   "settingsModel.t3CodeAddressLabel": "T3 Code の MCP URL",
@@ -4103,6 +4103,12 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.appGroup.connectToYourAgent": "エージェントに接続",
   "settingsShell.appGroup.connectToYourAgentDescription":
     "Claude、ChatGPT、Codex、Cursor、CLI エージェントからこのアプリを開いて操作するためのワンクリックプロンプトを表示します。",
+  "settingsShell.appGroup.googleBrokerRevoke": "取り消す",
+  "settingsShell.appGroup.googleBrokerAccount": "Google アカウントを選択",
+  "settingsShell.appGroup.googleBrokerAllow": "ID の一覧表示を許可",
+  "settingsShell.appGroup.googleBroker": "アプリ間の Google アクセス",
+  "settingsShell.appGroup.googleBrokerDescription":
+    "承認済みアプリが Dispatch 経由で Google サービスを使用できるようにします。",
   "settingsShell.appGroup.googleSuiteConnect": "Googleを一度だけ接続",
   "settingsShell.appGroup.googleSuiteConnectDescription":
     "GmailまたはカレンダーをつなぐとMailとカレンダーの両方の権限をまとめて確認するため、同じGoogleアカウントで再ログインなしに両方を使えます。",

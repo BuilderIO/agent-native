@@ -23,6 +23,96 @@ import {
 } from "./layout-properties";
 
 describe("LayoutContextProperties interactions", () => {
+  it.each([
+    {
+      layout: "grid",
+      display: "grid",
+      direction: "row",
+      rowGap: "Mixed",
+      gap: "Mixed",
+      label: "Column gap",
+      shown: "26",
+      property: "columnGap",
+      updated: "27px",
+    },
+    {
+      layout: "horizontal flex",
+      display: "flex",
+      direction: "row",
+      rowGap: "14px",
+      gap: "14px 26px",
+      label: "Gap",
+      shown: "26",
+      property: "columnGap",
+      updated: "27px",
+    },
+    {
+      layout: "vertical flex",
+      display: "flex",
+      direction: "column",
+      rowGap: "14px",
+      gap: "14px 26px",
+      label: "Gap",
+      shown: "14",
+      property: "rowGap",
+      updated: "15px",
+    },
+  ])("only updates the edited gap in $layout", async (scenario) => {
+    const container = document.createElement("div");
+    document.body.append(container);
+    const root = createRoot(container);
+    const onStyleChange = vi.fn();
+    const element = {
+      tagName: "div",
+      classes: [],
+      computedStyles: {
+        display: scenario.display,
+        flexDirection: scenario.direction,
+        gap: scenario.gap,
+        rowGap: scenario.rowGap,
+        columnGap: "26px",
+        width: "100px",
+        height: "80px",
+      },
+      boundingRect: { x: 0, y: 0, width: 100, height: 80 },
+      isFlexChild: false,
+      isFlexContainer: scenario.display === "flex",
+      isGridContainer: scenario.display === "grid",
+      childElementCount: 2,
+      sourceId: "gap-frame",
+    } as ElementInfo;
+
+    try {
+      await act(async () => {
+        root.render(
+          <LayoutContextProperties
+            element={element}
+            onStyleChange={onStyleChange}
+          />,
+        );
+      });
+      const input = container.querySelector<HTMLInputElement>(
+        `input[aria-label="${scenario.label}"]`,
+      );
+      if (!input) throw new Error(`Missing ${scenario.label} field`);
+      expect(input.value).toBe(scenario.shown);
+      await act(async () => {
+        input.focus();
+        input.dispatchEvent(
+          new KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true }),
+        );
+      });
+      expect(onStyleChange).toHaveBeenCalledExactlyOnceWith(
+        scenario.property,
+        scenario.updated,
+        expect.objectContaining({ phase: "commit" }),
+      );
+    } finally {
+      await act(async () => root.unmount());
+      container.remove();
+    }
+  });
+
   it("Resize to fit lands the frame and the children it freezes as one layout edit", async () => {
     const container = document.createElement("div");
     document.body.append(container);

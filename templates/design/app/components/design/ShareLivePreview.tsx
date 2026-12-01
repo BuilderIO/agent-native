@@ -11,6 +11,11 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 export function ShareLivePreview({
   designId,
@@ -24,13 +29,19 @@ export function ShareLivePreview({
   liveCollaborationEnabled: boolean;
 }) {
   const t = useT();
-  const [url, setUrl] = useState(tunnelUrl ?? "");
+  const [url, setUrl] = useState("");
   const [open, setOpen] = useState(false);
   const [error, setError] = useState<string>();
-  const [enableCollaboration, setEnableCollaboration] = useState(
-    liveCollaborationEnabled,
-  );
+  const [enableCollaboration, setEnableCollaboration] = useState(false);
   const mutation = useActionMutation("update-visual-edit-preview");
+  function handleOpenChange(next: boolean) {
+    if (next) {
+      setUrl(tunnelUrl ?? "");
+      setEnableCollaboration(liveCollaborationEnabled);
+      setError(undefined);
+    }
+    setOpen(next);
+  }
   async function save() {
     setError(undefined);
     try {
@@ -46,13 +57,22 @@ export function ShareLivePreview({
     }
   }
   return (
-    <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger asChild>
-        <Button variant="ghost" size="sm">
-          <IconBroadcast className="size-3.5" />
-          {t("designEditor.livePreview.share")}
-        </Button>
-      </PopoverTrigger>
+    <Popover open={open} onOpenChange={handleOpenChange}>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <PopoverTrigger asChild>
+            <Button
+              variant="ghost"
+              size="icon-xs"
+              aria-label={t("designEditor.livePreview.share")}
+              className="design-focus-ring shrink-0 [&_svg]:size-[var(--design-icon-size)]"
+            >
+              <IconBroadcast className="design-ui-icon" aria-hidden="true" />
+            </Button>
+          </PopoverTrigger>
+        </TooltipTrigger>
+        <TooltipContent>{t("designEditor.livePreview.share")}</TooltipContent>
+      </Tooltip>
       <PopoverContent
         className="z-[100010] w-80 space-y-3 data-[state=open]:!animate-none data-[state=closed]:!animate-none"
         align="end"
@@ -68,7 +88,7 @@ export function ShareLivePreview({
         />
         <label className="flex items-start gap-2 text-xs">
           <Checkbox
-            checked={enableCollaboration}
+            checked={liveCollaborationEnabled || enableCollaboration}
             disabled={liveCollaborationEnabled}
             onCheckedChange={(checked) =>
               setEnableCollaboration(checked === true)

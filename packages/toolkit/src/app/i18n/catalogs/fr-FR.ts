@@ -3522,7 +3522,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsModel.t3CodeDialogDescription":
     "Vos mentions vont à T3 Code sur votre ordinateur. Vos connexions à Claude Code et Codex y restent ; cette app ne les voit jamais.",
   "settingsModel.t3CodeDialogStep1":
-    "Dans T3 Code, ouvrez Settings › Environments, ouvrez le menu de cet ordinateur et choisissez Copy MCP URL.",
+    "Sur l'ordinateur où tourneront vos agents, ouvrez Settings › Sharing & access dans T3 Code, choisissez Use in another app (MCP), puis Something else…, et copiez l'URL.",
   "settingsModel.t3CodeDialogStep2":
     "Collez-la ici. T3 Connect doit être activé pour que cette app puisse joindre votre ordinateur.",
   "settingsModel.t3CodeAddressLabel": "URL MCP de T3 Code",
@@ -4370,6 +4370,13 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.appGroup.connectToYourAgent": "Connecter à votre agent",
   "settingsShell.appGroup.connectToYourAgentDescription":
     "Affiche une invite en un clic pour ouvrir et piloter cette application depuis Claude, ChatGPT, Codex, Cursor ou un agent CLI.",
+  "settingsShell.appGroup.googleBrokerRevoke": "Révoquer",
+  "settingsShell.appGroup.googleBrokerAccount": "Choisir un compte Google",
+  "settingsShell.appGroup.googleBrokerAllow":
+    "Autoriser la liste des identifiants",
+  "settingsShell.appGroup.googleBroker": "Accès à Google entre applications",
+  "settingsShell.appGroup.googleBrokerDescription":
+    "Autoriser les applications approuvées à utiliser les services Google via Dispatch.",
   "settingsShell.appGroup.googleSuiteConnect":
     "Connecter Google une seule fois",
   "settingsShell.appGroup.googleSuiteConnectDescription":

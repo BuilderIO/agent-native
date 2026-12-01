@@ -3488,7 +3488,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsModel.t3CodeDialogDescription":
     "Tus menciones van a T3 Code en tu ordenador. Tus sesiones de Claude Code y Codex se quedan allí; esta app nunca las ve.",
   "settingsModel.t3CodeDialogStep1":
-    "En T3 Code, abre Settings › Environments, abre el menú de este ordenador y elige Copy MCP URL.",
+    "En el ordenador donde se ejecutarán tus agentes, abre Settings › Sharing & access en T3 Code, elige Use in another app (MCP), luego Something else… y copia la URL.",
   "settingsModel.t3CodeDialogStep2":
     "Pégala aquí. T3 Connect tiene que estar activado para que esta app llegue a tu ordenador.",
   "settingsModel.t3CodeAddressLabel": "URL de MCP de T3 Code",
@@ -4329,6 +4329,12 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.appGroup.connectToYourAgent": "Conectar con tu agente",
   "settingsShell.appGroup.connectToYourAgentDescription":
     "Muestra un prompt de un clic para abrir y controlar esta aplicación desde Claude, ChatGPT, Codex, Cursor o agentes CLI.",
+  "settingsShell.appGroup.googleBrokerRevoke": "Revocar",
+  "settingsShell.appGroup.googleBrokerAccount": "Elegir cuenta de Google",
+  "settingsShell.appGroup.googleBrokerAllow": "Permitir listar identificadores",
+  "settingsShell.appGroup.googleBroker": "Acceso a Google entre aplicaciones",
+  "settingsShell.appGroup.googleBrokerDescription":
+    "Permite que las aplicaciones autorizadas usen los servicios de Google a través de Dispatch.",
   "settingsShell.appGroup.googleSuiteConnect": "Conectar Google una vez",
   "settingsShell.appGroup.googleSuiteConnectDescription":
     "Al conectar Gmail o Calendar se piden ambos permisos a la vez, así la misma cuenta de Google funciona en Mail y Calendar sin iniciar sesión de nuevo.",

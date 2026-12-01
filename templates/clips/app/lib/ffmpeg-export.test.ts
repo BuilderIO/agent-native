@@ -50,6 +50,7 @@ import {
   exportConcat,
   exportMp4,
   resetFfmpegInstance,
+  withTimeout,
   type ExportProgress,
 } from "./ffmpeg-export";
 
@@ -81,6 +82,28 @@ afterEach(() => {
 });
 
 describe("exportConcat", () => {
+  it("rejects stalled media work and runs timeout cleanup", async () => {
+    vi.useFakeTimers();
+    const onTimeout = vi.fn();
+    const result = withTimeout(
+      new Promise<never>(() => {}),
+      25,
+      "Loading recording timed out",
+      onTimeout,
+    );
+    const outcome = result.then(
+      () => null,
+      (error: Error) => error,
+    );
+
+    await vi.advanceTimersByTimeAsync(25);
+    expect(await outcome).toMatchObject({
+      message: "Loading recording timed out",
+    });
+    expect(onTimeout).toHaveBeenCalledOnce();
+    vi.useRealTimers();
+  });
+
   it("normalizes differently sized recordings before concatenating", async () => {
     Object.defineProperty(globalThis, "window", {
       configurable: true,
