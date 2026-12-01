@@ -1,11 +1,12 @@
 import { createHash } from "node:crypto";
-import { mkdir, readFile } from "node:fs/promises";
+import { mkdir } from "node:fs/promises";
 import http, { type Server } from "node:http";
 import path from "node:path";
 
 import { decodeContinuation } from "@agent-native/core/shared";
 import {
   prepareDesignConnectManifest,
+  readDevActionDiscoveryFile,
   startDesignConnectBridge,
   type DesignConnectBridge,
 } from "@agent-native/core/testing";
@@ -24,6 +25,8 @@ import {
   designFrame,
   enterDirectMode,
   installBridge,
+  openPageOverview,
+  postUiAction,
   readSeedDesignId,
   selectByText,
   waitForBridge,
@@ -815,7 +818,7 @@ test.describe("public visual edit", () => {
       await expect(preparing).toBeHidden();
       await expect(frame).toHaveAttribute("src", settledSource!);
       await expect(
-        page.getByRole("dialog", { name: "Connect your local screens" }),
+        page.getByRole("dialog", { name: "Connect your local pages" }),
         "a rejected preview token is not a local-network permission problem",
       ).toHaveCount(0);
     } finally {
@@ -1561,11 +1564,8 @@ test.describe("public visual edit", () => {
     await expect(
       ownerFrame.getByRole("heading", { name: "Local visual edit" }),
     ).toBeVisible({ timeout: 30_000 });
-    const allScreensButton = page.getByRole("button", {
-      name: "All screens",
-    });
-    await allScreensButton.click();
-    await expect(allScreensButton).toHaveAttribute("aria-current", "page");
+    // oracle-change: the All screens row is gone; the overview is entered from the View menu, which asserts the switch itself.
+    await openPageOverview(page);
 
     await page.getByRole("button", { name: /^share$/i }).click();
     const copyLiveCanvasLink = page
@@ -1983,19 +1983,12 @@ async function setLiveCollaboration(
 ): Promise<void> {
   const context = await browser.newContext({ storageState: AUTH_STATE_PATH });
   try {
-    const response = await context.request.post(
-      appUrl("/_agent-native/actions/update-visual-edit-collaboration"),
-      { data: { designId, enabled } },
+    const body = await postUiAction(
+      context.request,
+      BASE_URL,
+      "update-visual-edit-collaboration",
+      { designId, enabled },
     );
-    if (!response.ok()) {
-      throw new Error(
-        `update-visual-edit-collaboration(${enabled}) failed: ${response.status()} ${await response.text()}`,
-      );
-    }
-    const body = (await response.json()) as {
-      designId?: string;
-      enabled?: boolean;
-    };
     expect(body).toMatchObject({ designId, enabled });
   } finally {
     await context.close();
@@ -2051,12 +2044,11 @@ async function createLinkedScreen(browser: Browser, designId: string) {
 async function registerSignedOutBridgeThroughCli(
   bridge: DesignConnectBridge,
 ): Promise<void> {
-  const discovery = JSON.parse(
-    await readFile(
-      path.join(import.meta.dirname, "..", ".agent-native", "dev-server.json"),
-      "utf8",
-    ),
-  ) as { token: string };
+  const discovery = readDevActionDiscoveryFile(
+    path.join(import.meta.dirname, ".."),
+  );
+  if (!discovery)
+    throw new Error("The local dev action bridge is unavailable.");
   const rootPath = bridge.manifest.rootPath;
   const workspaceId = createHash("sha256")
     .update(path.resolve(rootPath))
@@ -2157,15 +2149,13 @@ async function createOwnedVisualEditDesign(
     return { designId: openedDesignId, screenIds, urlPath: result.urlPath };
   } catch (error) {
     if (createdDesignId) {
-      const cleanup = await context.request.post(
-        appUrl("/_agent-native/actions/delete-design"),
-        { data: { id: createdDesignId } },
-      );
-      if (!cleanup.ok()) {
+      await postUiAction(context.request, BASE_URL, "delete-design", {
+        id: createdDesignId,
+      }).catch((cleanupError: unknown) => {
         throw new Error(
-          `Visual-edit setup failed (${String(error)}) and delete-design cleanup failed: ${cleanup.status()}`,
+          `Visual-edit setup failed (${String(error)}) and delete-design cleanup failed: ${String(cleanupError)}`,
         );
-      }
+      });
     }
     throw error;
   } finally {
@@ -2176,15 +2166,7 @@ async function createOwnedVisualEditDesign(
 async function deleteDesign(browser: Browser, id: string): Promise<void> {
   const context = await browser.newContext({ storageState: AUTH_STATE_PATH });
   try {
-    const response = await context.request.post(
-      appUrl("/_agent-native/actions/delete-design"),
-      { data: { id } },
-    );
-    if (!response.ok()) {
-      throw new Error(
-        `delete-design failed: ${response.status()} ${await response.text()}`,
-      );
-    }
+    await postUiAction(context.request, BASE_URL, "delete-design", { id });
   } finally {
     await context.close();
   }

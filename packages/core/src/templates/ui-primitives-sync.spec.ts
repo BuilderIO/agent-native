@@ -11,12 +11,6 @@ const ALLOW_LIST: Array<[string, string, string]> = [
     "Slides menus disable animation and transition for instant opening",
   ],
   [
-    "toolkit-provider.tsx",
-    "chat",
-    "AgentKit bootstrap uses the narrow Toolkit provider entrypoint",
-  ],
-
-  [
     "popover.tsx",
     "forms",
     "viewport-safe collision padding for form-editor controls",
@@ -67,11 +61,26 @@ const ALLOW_LIST: Array<[string, string, string]> = [
     "line-variant tabs with underline active state for Slides home filters",
   ],
 
+  [
+    "context-menu.tsx",
+    "design",
+    "24px-row menu spec and destructive item variant for the Design editor",
+  ],
+  [
+    "dropdown-menu.tsx",
+    "design",
+    "24px-row menu spec and destructive item variant for the Design editor",
+  ],
   ["textarea.tsx", "assets", "autoGrow behavior for asset forms"],
   [
     "textarea.tsx",
     "factory",
     "app-specific textarea behavior for factory forms",
+  ],
+  [
+    "slider.tsx",
+    "design",
+    "hardened pointer-drag capture and commit semantics for Design inspector sliders",
   ],
 ];
 
@@ -84,6 +93,16 @@ const LOCAL_IMPLEMENTATION_ALLOW_LIST: Array<
     "disables animation and transition so custom menus open instantly",
   ],
   ["assets", "textarea.tsx", "adds auto-grow behavior for asset forms"],
+  [
+    "design",
+    "context-menu.tsx",
+    "wraps the Toolkit menu with Design's 24px rows and destructive item variant",
+  ],
+  [
+    "design",
+    "dropdown-menu.tsx",
+    "wraps the Toolkit menu with Design's 24px rows and destructive item variant",
+  ],
   [
     "brain",
     "dropdown-menu.tsx",
@@ -124,6 +143,11 @@ const LOCAL_IMPLEMENTATION_ALLOW_LIST: Array<
   ],
   ["design", "tabs.tsx", "uses line-variant tabs in the Design home library"],
   ["slides", "tabs.tsx", "uses line-variant tabs in the Slides home library"],
+  [
+    "design",
+    "slider.tsx",
+    "hardened pointer-drag capture and commit semantics for Design inspector sliders",
+  ],
 ];
 
 function workspaceRoot(): string {
@@ -204,7 +228,14 @@ function isToolkitPrimitiveReExport(content: string): boolean {
 
 function getPrimitives(template: string): string[] {
   const dir = path.join(ROOT, "templates", template, "app", "components", "ui");
-  return fs.readdirSync(dir).filter((f) => f.endsWith(".tsx"));
+  return fs
+    .readdirSync(dir)
+    .filter(
+      (f) =>
+        f.endsWith(".tsx") &&
+        !f.endsWith(".test.tsx") &&
+        !f.endsWith(".spec.tsx"),
+    );
 }
 
 describe("ui-primitives sync guard", () => {
@@ -335,7 +366,11 @@ describe("ui-primitives sync guard", () => {
       for (const primitive of fs
         .readdirSync(uiRoot)
         .filter(
-          (file) => file.endsWith(".tsx") && file !== "toolkit-provider.tsx",
+          (file) =>
+            file.endsWith(".tsx") &&
+            !file.endsWith(".test.tsx") &&
+            !file.endsWith(".spec.tsx") &&
+            file !== "toolkit-provider.tsx",
         )) {
         const content = fs.readFileSync(path.join(uiRoot, primitive), "utf-8");
         if (isToolkitPrimitiveReExport(content)) continue;

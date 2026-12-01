@@ -1,5 +1,6 @@
 export const SOURCE_HYDRATION_MAX_BYTES = 16 * 1024 * 1024;
-const EAGER_SOURCE_MAX_BYTES = 4 * 1024 * 1024;
+export const EAGER_SOURCE_MAX_BYTES = 1 * 1024 * 1024;
+export const EAGER_SOURCE_MAX_FILE_BYTES = 200 * 1024;
 const EAGER_SOURCE_MAX_FILES = 64;
 
 /** Every source of a design small enough to load whole; none otherwise. */
@@ -10,9 +11,11 @@ export function eagerSourceIds(
   let bytes = 0;
   for (const file of files) {
     if (typeof file.contentBytes !== "number") return [];
+    if (file.contentBytes > EAGER_SOURCE_MAX_FILE_BYTES) return [];
     bytes += file.contentBytes;
+    if (bytes > EAGER_SOURCE_MAX_BYTES) return [];
   }
-  return bytes <= EAGER_SOURCE_MAX_BYTES ? files.map((file) => file.id) : [];
+  return files.map((file) => file.id);
 }
 
 export type SourceHydrationState =
@@ -35,6 +38,7 @@ export interface SourceHydrationFile {
 
 export type SourceHydrationRead = (
   id: string,
+  signal: AbortSignal,
 ) => Promise<{ content: string; updatedAt: string }>;
 
 /** The demand and file metadata a render is about to hand the loader. */
@@ -52,6 +56,7 @@ interface QueuedRead {
 
 /** Keeps unrequested, failed, and genuinely empty source distinct. */
 export class SourceHydration {
+  private readonly controller = new AbortController();
   private readonly states = new Map<string, SourceHydrationState>();
   private readonly versions = new Map<string, string>();
   private readonly lru = new Map<string, number>();
@@ -320,6 +325,7 @@ export class SourceHydration {
 
   /** `low` loads a wanted source after held ones, and only within the budget. */
   request(id: string, priority: "high" | "low" = "high"): Promise<void> {
+    if (this.disposed) return Promise.resolve();
     const existing = this.pending.get(id);
     if (existing) {
       const queued = this.lowQueue.get(id);
@@ -331,7 +337,7 @@ export class SourceHydration {
       }
       return existing;
     }
-    if (!this.versions.has(id) || this.disposed) return Promise.resolve();
+    if (!this.versions.has(id)) return Promise.resolve();
     if (priority === "low" && !this.canLoad(id)) return Promise.resolve();
     const previous = this.get(id);
     if (previous.status === "ready" && !this.needsRefresh.has(id))
@@ -379,7 +385,11 @@ export class SourceHydration {
           this.active++;
           this.reading.add(id);
           void Promise.resolve()
-            .then(() => this.read(id))
+            .then(() => {
+              const { signal } = this.controller;
+              signal.throwIfAborted();
+              return this.read(id, signal);
+            })
             .then(
               (file) => {
                 if (!this.disposed && this.versions.get(id) === version) {
@@ -433,6 +443,10 @@ export class SourceHydration {
     this.disposed = true;
     for (const entry of this.queue.splice(0)) entry.cancel();
     for (const entry of [...this.lowQueue.values()]) entry.cancel();
+    this.states.clear();
+    this.lru.clear();
+    this.readyBytes = 0;
+    this.controller.abort();
   }
 
   private nextLow(): QueuedRead | undefined {

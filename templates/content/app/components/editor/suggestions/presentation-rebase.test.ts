@@ -1,6 +1,7 @@
 import { canonicalizeNfm } from "@shared/nfm";
 import { applyMarkdownSuggestionWithSiblings } from "@shared/suggestion-apply";
 import {
+  markdownSuggestionOperationsForEditorRevision,
   markdownSuggestionOperationsForFindReplace,
   type MarkdownSuggestionOperation,
 } from "@shared/suggestion-diff";
@@ -9,6 +10,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   createCommittedSuggestionPresentationTransition,
+  createDraftSuggestionPresentationTransition,
   createObservedSuggestionPresentationTransition,
   drawnSuggestionPresentationOperations,
   hydrateSuggestionPresentationTransitions,
@@ -16,9 +18,14 @@ import {
   pruneSuggestionPresentationTransitions,
   retainCommittedSuggestionPresentationTransitions,
   resolveSuggestionPresentationRange,
+  resolveSuggestionPresentationRangeInDraft,
   suggestionPresentationTransitionKey,
   type SuggestionPresentationTransition,
 } from "./presentation-rebase";
+
+function itemAt<T>(items: readonly T[], index: number): T | undefined {
+  return items[index];
+}
 
 function edit(
   before: string,
@@ -1222,5 +1229,104 @@ describe("a pending piece reloaded beside other accepted edits", () => {
         "C foo D",
       ).size,
     ).toBe(1);
+  });
+});
+
+describe("a member that joined its proposal after some of it was accepted", () => {
+  const original =
+    "The coastal town wakes early as gulls circle overhead and boats leave at dawn.";
+  const later = original.replace("coastal", "seaside");
+  const page = later.replace("early", "slowly").replace("dawn", "sunrise");
+
+  function member(
+    id: string,
+    before: string,
+    find: string,
+    replace: string,
+    status: "accepted" | "pending",
+    proposalId = "town",
+  ) {
+    const from = before.indexOf(find);
+    const operation = edit(before, from, from + find.length, replace);
+    return {
+      id,
+      proposalId,
+      status,
+      revision: 1,
+      operation,
+      operations: [operation],
+    };
+  }
+  const seaside = member("seaside", original, "coastal", "seaside", "accepted");
+  const slowly = member("slowly", original, "early", "slowly", "accepted");
+  const sunrise = member("sunrise", original, "dawn", "sunrise", "accepted");
+  const wheel = member("wheel", later, "circle", "wheel", "pending");
+
+  function shownAt(body: string, accepted: Array<typeof seaside>) {
+    const hydrated = hydrateSuggestionPresentationTransitions(
+      new Map(),
+      [wheel],
+      accepted,
+      body,
+    );
+    return resolveSuggestionPresentationRange(
+      body,
+      wheel.operation,
+      hydrated.get(suggestionPresentationTransitionKey(wheel)),
+    );
+  }
+
+  it("shows it once the rest of its proposal is accepted", () => {
+    expect(resolveMarkdownSuggestionRange(page, wheel.operation)).toBeNull();
+    expect(shownAt(page, [seaside, slowly, sunrise])).toEqual({
+      from: page.indexOf("circle"),
+      to: page.indexOf("circle") + "circle".length,
+    });
+  });
+
+  it("doesn't explain its Page with another proposal's edits", () => {
+    expect(
+      shownAt(page, [
+        seaside,
+        { ...slowly, proposalId: "other" },
+        { ...sunrise, proposalId: "other" },
+      ]),
+    ).toBeNull();
+  });
+
+  it("still hides it when its words changed", () => {
+    expect(
+      shownAt(page.replace("circle", "glide"), [seaside, slowly, sunrise]),
+    ).toBeNull();
+  });
+});
+
+describe("a draft that adds a list item under an edited one", () => {
+  it("keeps showing a saved edit further down the list", () => {
+    const page = "1. A\n2. B\n3. C\n4. D";
+    const draft = "1. Q\n2. X\n3. B\n4. C\n5. D";
+    const operations = markdownSuggestionOperationsForEditorRevision({
+      before: page,
+      after: draft,
+      replacements: [],
+    });
+    const transition = createDraftSuggestionPresentationTransition(
+      [{ operations }],
+      draft,
+    );
+    const saved = itemAt(
+      markdownSuggestionOperationsForFindReplace({
+        before: page,
+        find: "C",
+        replace: "Cats",
+        start: page.indexOf("C"),
+      }),
+      0,
+    );
+    const range =
+      transition &&
+      saved &&
+      resolveSuggestionPresentationRangeInDraft(transition, saved);
+    expect(range && draft.slice(range.from, range.to)).toBe("C");
   });
 });

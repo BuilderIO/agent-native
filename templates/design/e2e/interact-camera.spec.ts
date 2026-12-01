@@ -63,11 +63,11 @@ test("the wheel, a pinch, a middle or Space drag and the zoom keys leave the Int
   await frameIsUnmoved("zoom keys");
   // Still in Interact: the gestures did not leave it either.
   await expect(
-    page.locator('[data-design-top-bar] [data-design-mode="interact"]'),
+    page.locator('[data-design-bottom-toolbar] button[aria-label="Interact"]'),
   ).toHaveAttribute("aria-pressed", "true");
 });
 
-const ZOOM = "[data-design-top-bar] [data-design-interact-zoom]";
+const ZOOM = "[data-design-toolbar-zoom] [data-design-interact-zoom]";
 
 test("the zoom control scales the preview, keeps its choice across devices and resets on exit", async ({
   page,
@@ -98,10 +98,23 @@ test("the zoom control scales the preview, keeps its choice across devices and r
 
   // The device picks the viewport and the zoom scales it: 402 CSS px at 100%.
   await choose("100%");
+  // oracle-change: the device is a toolbar button that opens a panel; presets are a dropdown in it.
   await page
-    .locator("[data-design-top-bar] [data-design-interact-device]")
+    .locator("[data-design-bottom-toolbar] [data-design-interact-device]")
+    .click();
+  // oracle-change: the preset dropdown lists only the current device kind's presets, so a phone preset is reached through the Mobile kind first.
+  await page
+    .locator(
+      '[data-design-interact-device-panel] [data-design-interact-device-kind] [aria-label="Mobile"]',
+    )
+    .click();
+  await page
+    .locator(
+      "[data-design-interact-device-panel] [data-design-interact-device-preset]",
+    )
     .click();
   await page.getByRole("option", { name: /iPhone 17\b(?! P)/ }).click();
+  await page.keyboard.press("Escape");
   await expect(zoom).toHaveText("100%");
   await expect.poll(widthNow).toBeCloseTo(402, 0);
 
@@ -111,9 +124,11 @@ test("the zoom control scales the preview, keeps its choice across devices and r
 
   // Leaving Interact forgets the choice: the next visit starts at Fit.
   await choose("150%");
-  await page.locator('[data-design-top-bar] [data-design-mode="edit"]').click();
   await page
-    .locator('[data-design-top-bar] [data-design-mode="interact"]')
+    .locator('[data-design-bottom-toolbar] button[aria-label="Design"]')
+    .click();
+  await page
+    .locator('[data-design-bottom-toolbar] button[aria-label="Interact"]')
     .click();
   await expect(frame).toBeVisible();
   await expect(zoom).not.toHaveText("150%");

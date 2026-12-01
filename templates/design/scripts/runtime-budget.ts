@@ -13,6 +13,7 @@ import {
   readStableZoomUntilAvailable,
   type ZoomSnapshot,
 } from "./runtime-budget-zoom.ts";
+import { postUiAction } from "./ui-action.ts";
 
 type BudgetFile = {
   copies: number;
@@ -23,10 +24,10 @@ type BudgetFile = {
 
 let seededDesignId: string | undefined;
 async function deleteSeededDesign() {
-  if (!seededDesignId) return;
+  if (!seededDesignId || !baseUrl) return;
   const id = seededDesignId;
   seededDesignId = undefined;
-  await postAction("delete-design", { id });
+  await postUiAction(baseUrl, "delete-design", { id });
 }
 // A throw outside a measured step means the session never ran, not that it was over budget.
 process.on("uncaughtException", async (error) => {
@@ -93,23 +94,6 @@ function seedDesign(url: string): string {
   const id = /^design (\S+) /m.exec(output)?.[1];
   if (!id) throw new Error(`seeding printed no design id:\n${output}`);
   return id;
-}
-
-async function postAction(name: string, input: unknown): Promise<unknown> {
-  const response = await fetch(`${baseUrl}/_agent-native/actions/${name}`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "X-Agent-Native-CSRF": "1",
-    },
-    body: JSON.stringify(input),
-  });
-  if (!response.ok) {
-    throw new Error(
-      `${name} failed: ${response.status} ${await response.text()}`,
-    );
-  }
-  return response.json();
 }
 
 if (!values.design) seededDesignId = seedDesign(baseUrl);
@@ -320,6 +304,25 @@ type RendererMemory = {
 };
 // The editor's renderer holds the page and its same-origin live editors;
 // out-of-process frames (the static previews) add renderers of their own.
+function isDetachedTargetError(error: unknown): boolean {
+  const text = String(error);
+  return (
+    text.includes("Target page, context or browser has been closed") ||
+    text.includes("Target closed") ||
+    text.includes("Session closed") ||
+    text.includes("does not have a separate CDP session")
+  );
+}
+
+async function readSessionMemory(
+  session: CDPSession,
+): Promise<{ heapMB: number; documents: number }> {
+  await session.send("HeapProfiler.collectGarbage");
+  const { usedSize } = await session.send("Runtime.getHeapUsage");
+  const { documents } = await session.send("Memory.getDOMCounters");
+  return { heapMB: usedSize / 1e6, documents };
+}
+
 async function readRendererMemory(): Promise<RendererMemory> {
   const frameSessions: CDPSession[] = [];
   for (const frame of page.frames()) {
@@ -327,33 +330,51 @@ async function readRendererMemory(): Promise<RendererMemory> {
     try {
       frameSessions.push(await context.newCDPSession(frame));
     } catch (error) {
-      if (!String(error).includes("does not have a separate CDP session")) {
+      if (!isDetachedTargetError(error)) {
         throw error;
       }
     }
   }
   // Chrome puts every sandboxed preview of a site in one renderer, so many
   // frame sessions report the same isolate; count each isolate once.
-  const sessionByIsolate = new Map<string, CDPSession>();
-  for (const session of [cdp, ...frameSessions]) {
-    const { id } = await session.send("Runtime.getIsolateId");
-    if (!sessionByIsolate.has(id)) sessionByIsolate.set(id, session);
+  try {
+    const sessionByIsolate = new Map<string, CDPSession>();
+    const mainIsolate = await cdp.send("Runtime.getIsolateId");
+    sessionByIsolate.set(mainIsolate.id, cdp);
+    for (const session of frameSessions) {
+      try {
+        const { id } = await session.send("Runtime.getIsolateId");
+        if (!sessionByIsolate.has(id)) sessionByIsolate.set(id, session);
+      } catch (error) {
+        if (!isDetachedTargetError(error)) throw error;
+      }
+    }
+    const editorProcess = await readSessionMemory(cdp);
+    const perProcess = [editorProcess];
+    for (const session of sessionByIsolate.values()) {
+      if (session === cdp) continue;
+      try {
+        perProcess.push(await readSessionMemory(session));
+      } catch (error) {
+        if (!isDetachedTargetError(error)) throw error;
+      }
+    }
+    return {
+      editorHeapMB: editorProcess.heapMB,
+      totalHeapMB: perProcess.reduce((sum, p) => sum + p.heapMB, 0),
+      editorDocuments: editorProcess.documents,
+      totalDocuments: perProcess.reduce((sum, p) => sum + p.documents, 0),
+      processes: perProcess.length,
+    };
+  } finally {
+    await Promise.all(
+      frameSessions.map((session) =>
+        session.detach().catch((error) => {
+          if (!isDetachedTargetError(error)) throw error;
+        }),
+      ),
+    );
   }
-  const perProcess = [];
-  for (const session of sessionByIsolate.values()) {
-    await session.send("HeapProfiler.collectGarbage");
-    const { usedSize } = await session.send("Runtime.getHeapUsage");
-    const { documents } = await session.send("Memory.getDOMCounters");
-    perProcess.push({ heapMB: usedSize / 1e6, documents });
-  }
-  await Promise.all(frameSessions.map((session) => session.detach()));
-  return {
-    editorHeapMB: perProcess[0]!.heapMB,
-    totalHeapMB: perProcess.reduce((sum, p) => sum + p.heapMB, 0),
-    editorDocuments: perProcess[0]!.documents,
-    totalDocuments: perProcess.reduce((sum, p) => sum + p.documents, 0),
-    processes: perProcess.length,
-  };
 }
 const now = () => page.evaluate(() => performance.now());
 function countSince(field: "liveInserts" | "previewRemounts", since: number) {
@@ -861,21 +882,25 @@ async function runSession() {
         await modeSelect.click();
         await page.getByRole("option", { name: "Hex", exact: true }).click();
       }
-      await hex.fill(iteration % 2 ? "2563EB" : "DC2626");
+      const hexValue = iteration % 2 ? "2563EB" : "DC2626";
+      await hex.fill(hexValue);
       await hex.press("Enter");
-      const applied = (await hex.inputValue())
-        .toUpperCase()
-        .includes(iteration % 2 ? "2563EB" : "DC2626");
       await page.keyboard.press("Escape");
       await page.waitForTimeout(1500);
+      const applied = await heading.evaluate((el, hex) => {
+        const expected = el.ownerDocument.createElement("span").style;
+        expected.color = `#${hex}`;
+        return getComputedStyle(el).color === expected.color;
+      }, hexValue);
       // Choosing Hex rewrites an OKLCH color as a history step of its own, so
       // undo until the heading is back to the color it started with.
       for (let undo = 0; undo < 3; undo += 1) {
         await page.keyboard.press("ControlOrMeta+z");
         await page.waitForTimeout(1500);
-        if ((await heading.evaluate(computedColor)) === originalColor) break;
+        if ((await heading.evaluate(computedColor)) === originalColor)
+          return applied;
       }
-      return applied;
+      return false;
     });
     await page.keyboard.press("Escape");
     await page.keyboard.press("Escape");
@@ -950,7 +975,7 @@ try {
 }
 
 await page.waitForTimeout(4000);
-metrics.liveEditorsAfterSettle = await page
+const liveEditorsAfterSettle = await page
   .locator("iframe[data-design-preview-iframe]")
   .count();
 // Each refresh is named by the step it happened in, so a failing count points at the change.
@@ -980,27 +1005,32 @@ const refreshes = (
         (window) => refresh.at >= window.start && refresh.at <= window.end,
       )?.name ?? "between steps",
   }));
-metrics.visibleRefreshes = refreshes.length;
-metrics.editorBootsPerZoomCycle = zoomCycleBoots / budgets.iterations;
-metrics.previewRemountsPerZoomCycle = zoomCycleRemounts / budgets.iterations;
-const end = heapSeries[heapSeries.length - 1]!;
-metrics.editorHeapEndMB = end.editorHeapMB;
-metrics.totalHeapEndMB = end.totalHeapMB;
-metrics.editorDocumentsEnd = end.editorDocuments;
-metrics.totalDocumentsEnd = end.totalDocuments;
-// The first iteration fills caches; growth after it is what a long session keeps paying.
-const afterWarmUp = heapSeries.slice(2);
-const growthPerIteration = (heapMB: (read: RendererMemory) => number) =>
-  afterWarmUp.length > 1
-    ? (heapMB(afterWarmUp[afterWarmUp.length - 1]!) - heapMB(afterWarmUp[0]!)) /
-      (afterWarmUp.length - 1)
-    : Number.NaN;
-metrics.editorHeapGrowthPerIterationMB = growthPerIteration(
-  (read) => read.editorHeapMB,
+metrics.completedIterations = heapSeries.length - 1;
+const end = heapSeries.find(
+  (_, round) => round > 0 && round === budgets.iterations,
 );
-metrics.totalHeapGrowthPerIterationMB = growthPerIteration(
-  (read) => read.totalHeapMB,
-);
+if (end) {
+  metrics.liveEditorsAfterSettle = liveEditorsAfterSettle;
+  metrics.visibleRefreshes = refreshes.length;
+  metrics.editorBootsPerZoomCycle = zoomCycleBoots / budgets.iterations;
+  metrics.previewRemountsPerZoomCycle = zoomCycleRemounts / budgets.iterations;
+  metrics.editorHeapEndMB = end.editorHeapMB;
+  metrics.totalHeapEndMB = end.totalHeapMB;
+  metrics.editorDocumentsEnd = end.editorDocuments;
+  metrics.totalDocumentsEnd = end.totalDocuments;
+  const warmIntervals = metrics.completedIterations - 2;
+  const firstWarmSample = heapSeries.find((_, round) => round === 2);
+  if (firstWarmSample && warmIntervals > 0) {
+    metrics.editorHeapGrowthPerIterationMB =
+      (end.editorHeapMB - firstWarmSample.editorHeapMB) / warmIntervals;
+    metrics.totalHeapGrowthPerIterationMB =
+      (end.totalHeapMB - firstWarmSample.totalHeapMB) / warmIntervals;
+  }
+} else {
+  failedSteps.push(
+    `session completed ${metrics.completedIterations}/${budgets.iterations} iterations`,
+  );
+}
 for (const [name, worst] of Object.entries(worstFrameByStep)) {
   metrics[`${name}WorstFrameMs`] = worst;
 }

@@ -1,6 +1,16 @@
+import type { AgentNativeWebMcpPageHelper } from "@agent-native/core/client/webmcp";
+
 import enUS from "../app/i18n/en-US";
 import { FIXTURE_HTML, SEED_TITLE } from "./global-setup";
-import { appPath, expandAllLayers, resetPersistedCanvasState } from "./helpers";
+import {
+  appPath,
+  EDIT_MODE_BUTTON,
+  expandAllLayers,
+  INTERACT_MODE_BUTTON,
+  must,
+  openPageOverview,
+  resetPersistedCanvasState,
+} from "./helpers";
 import { expect, expectOnlyChanged, styleOf, test, type App } from "./rails";
 
 type Box = { x: number; y: number; width: number; height: number };
@@ -55,37 +65,75 @@ async function expectBoxNear(actual: Box | null, expected: Box | null) {
   }
 }
 
+test("the signed-in editor exposes computed layer styles through WebMCP", async ({
+  app,
+}) => {
+  const designId = await openFixture(app, HEADINGS);
+  const title = app.node("title");
+  await expect(title).toHaveCSS("font-size", "40px");
+  const fileId = await title.evaluate((node) =>
+    node.ownerDocument.defaultView?.frameElement?.getAttribute(
+      "data-screen-iframe-id",
+    ),
+  );
+  if (!fileId) throw new Error("The rendered title has no screen ID");
+
+  await expect
+    .poll(() =>
+      app.page.evaluate(
+        async ({ designId, fileId }) => {
+          const helper = (
+            window as Window & {
+              __agentNativeWebMcp?: AgentNativeWebMcpPageHelper;
+            }
+          ).__agentNativeWebMcp;
+          return helper?.call("read-rendered-layer-style", {
+            designId,
+            fileId,
+            nodeId: "title",
+            properties: ["font-size"],
+          });
+        },
+        { designId, fileId },
+      ),
+    )
+    .toMatchObject({
+      ok: true,
+      result: {
+        designId,
+        fileId,
+        nodeId: "title",
+        values: { "font-size": "40px" },
+      },
+    });
+});
+
 test("editor renders the toolbar and the design iframe content", async ({
   app,
 }) => {
   await openFixture(app);
   const page = app.page;
   const toolbar = page.locator("[data-design-bottom-toolbar]");
+  // oracle-change: Ask agent is a toolbar button between Pen and Comment (ENG-14611), so it is listed instead of asserted absent.
   for (const tool of [
     "Move",
     "Frame",
     "Rectangle",
     "Text",
     "Pen",
-    "Pin comment",
+    "Ask agent",
+    "Comment",
   ]) {
     await expect(
       toolbar.getByRole("button", { name: tool, exact: true }),
     ).toBeVisible();
   }
-  await expect(toolbar.getByRole("button", { name: /agent/i })).toHaveCount(0);
-  const modeSwitch = page.locator(
-    "[data-design-top-bar] [data-design-mode-switch]",
-  );
-  await expect(modeSwitch.locator("[data-design-mode]")).toHaveText([
-    "Interact",
-    "Design",
-  ]);
-  await expect(modeSwitch.locator('[data-design-mode="edit"]')).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
-  await expect(toolbar.locator("[data-design-mode]")).toHaveCount(0);
+  await expect(
+    toolbar.getByRole("button", { name: "Design", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(
+    toolbar.getByRole("button", { name: "Interact", exact: true }),
+  ).toHaveAttribute("aria-pressed", "false");
   await expect(app.node("e2e-alpha-button")).toHaveText("Alpha Button");
   await expect(
     app.page
@@ -101,11 +149,7 @@ test("agent rail keeps the shared chat header and chat switcher", async ({
   await openFixture(app);
   const page = app.page;
   await page
-    .locator('[data-design-chrome-region="workspace-rail"]')
-    .getByRole("button", {
-      name: enUS.designEditor.leftRail.agent,
-      exact: true,
-    })
+    .getByRole("tab", { name: enUS.designEditor.leftTabs.agent, exact: true })
     .click();
 
   const agentPanel = page.locator("[data-design-agent-panel]");
@@ -153,12 +197,9 @@ test("agent rail stays inside a narrow viewport without the canvas toolbar cover
   await openFixture(app);
   const page = app.page;
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator('[data-design-minimal-toggle="ui"]').click();
   await page
-    .locator('[data-design-chrome-region="workspace-rail"]')
-    .getByRole("button", {
-      name: enUS.designEditor.leftRail.agent,
-      exact: true,
-    })
+    .getByRole("tab", { name: enUS.designEditor.leftTabs.agent, exact: true })
     .click();
 
   const agentPanel = page.locator("[data-design-agent-panel]");
@@ -285,10 +326,12 @@ test("visual-edit route has no top bar and keeps Share, zoom and the mode tabs",
     rightPanel.getByRole("button", { name: /^share/i }).first(),
   ).toBeVisible();
   await expect(
-    rightPanel.getByRole("button", { name: /^\d+%$/ }),
+    page
+      .locator("[data-design-toolbar-zoom]")
+      .getByRole("button", { name: /^\d+%$/ }),
   ).toBeVisible();
   const toolbar = page.locator("[data-design-bottom-toolbar]");
-  for (const tab of ["Edit", "Interact"]) {
+  for (const tab of ["Interact", "Design"]) {
     await expect(
       toolbar.getByRole("button", { name: tab, exact: true }),
     ).toBeVisible();
@@ -298,40 +341,63 @@ test("visual-edit route has no top bar and keeps Share, zoom and the mode tabs",
   ).toHaveCount(0);
 });
 
-test("top bar is 48px and keeps Share, presence and zoom inside the bar", async ({
+// oracle-change: the editor top bar is gone; its Share, presence and zoom moved into the 48px column heads and the bottom toolbar, so this now pins those heads.
+test("column heads are 48px and keep Share in the right head and zoom in the bottom toolbar", async ({
   app,
 }) => {
   await openFixture(app);
   const page = app.page;
-  const topBar = page.locator("[data-design-top-bar]");
-  const barBox = (await topBar.boundingBox())!;
-  expect([barBox.y, barBox.height]).toStrictEqual([0, 48]);
-  const leftShellBox = (await page
-    .locator('[data-design-chrome-region="left-shell"]')
-    .boundingBox())!;
-  expect(leftShellBox.y).toBe(0);
-  expect(barBox.x).toBe(leftShellBox.x + leftShellBox.width);
+  const leftHead = page.locator(
+    '[data-design-left-column] > [data-design-chrome-region="left-header"]',
+  );
+  const rightHead = page.locator(
+    '[data-design-chrome-region="right-toolbar-actions"]',
+  );
+  const leftHeadBox = must(await leftHead.boundingBox(), "left head");
+  const rightHeadBox = must(await rightHead.boundingBox(), "right head");
+  expect([leftHeadBox.y, leftHeadBox.height]).toStrictEqual([0, 48]);
+  expect([rightHeadBox.y, rightHeadBox.height]).toStrictEqual([0, 48]);
+  expect(rightHeadBox.x + rightHeadBox.width).toBeLessThanOrEqual(
+    (await page.evaluate(() => innerWidth)) + 1,
+  );
   await expect(
     page.getByRole("button", { name: "Add to Context" }),
   ).toHaveCount(0);
 
-  const shareBox = (await topBar
-    .getByRole("button", { name: /^share(?: \(.+\))?$/i })
-    .first()
-    .boundingBox())!;
-  expect(shareBox.x).toBeGreaterThanOrEqual(barBox.x - 1);
+  const shareBox = must(
+    await rightHead
+      .getByRole("button", { name: /^share(?: \(.+\))?$/i })
+      .first()
+      .boundingBox(),
+    "Share",
+  );
+  expect(shareBox.x).toBeGreaterThanOrEqual(rightHeadBox.x - 1);
   expect(shareBox.x + shareBox.width).toBeLessThanOrEqual(
-    barBox.x + barBox.width + 1,
+    rightHeadBox.x + rightHeadBox.width + 1,
   );
   expect(
-    await topBar.evaluate((node) => node.scrollWidth - node.clientWidth),
+    await rightHead.evaluate((node) => node.scrollWidth - node.clientWidth),
   ).toBeLessThanOrEqual(1);
-  await expect(topBar.getByRole("button", { name: /^\d+%$/ })).toBeVisible();
   await expect(
     page
-      .locator('[data-design-chrome-region="right-panel"]')
-      .getByRole("button", { name: /^share/i }),
-  ).toHaveCount(0);
+      .locator("[data-design-toolbar-zoom]")
+      .getByRole("button", { name: /^\d+%$/ }),
+  ).toBeVisible();
+
+  await page.evaluate(() =>
+    localStorage.setItem("design.editor.inspectorWidth", "240"),
+  );
+  await page.reload();
+  await expect(rightHead).toBeVisible();
+  // oracle-change: the inspector's minimum width dropped from 280 to 240 (ENG-14611), so a stored 240 is kept instead of clamped up.
+  expect(must(await rightHead.boundingBox(), "right head").width).toBeCloseTo(
+    240,
+    0,
+  );
+  await expect(page.locator("[data-design-comments-toggle]")).toBeVisible();
+  expect(
+    await rightHead.evaluate((node) => node.scrollWidth - node.clientWidth),
+  ).toBeLessThanOrEqual(1);
 });
 
 test("screen overview adds, targets and removes breakpoints from the unified control and saves each set", async ({
@@ -371,11 +437,9 @@ test("screen overview adds, targets and removes breakpoints from the unified con
     waitUntil: "domcontentloaded",
   });
   await expect(page.locator("[data-screen-card]")).toBeVisible();
-  await page
-    .locator("aside")
-    .first()
-    .getByRole("button", { name: "All screens", exact: true })
-    .click();
+  await openPageOverview(page);
+  // oracle-change: the All screens row is gone; selecting a page row in the Pages list shows the same breakpoint control.
+  await page.locator("[data-screen-row]").first().click();
   const control = page.locator("[data-breakpoint-device-control]");
   const base = control.getByRole("button", { name: "Base" });
   await expect(base).toHaveAttribute("aria-pressed", "true");
@@ -470,14 +534,14 @@ test("the frame + offers the next built-in breakpoint and skips one equal to the
   await expect(page.locator("[data-breakpoint-frame]")).toHaveCount(4);
 
   await expect(
-    page.locator('button[title$="breakpoint (1280px) to all screens"]'),
+    page.locator('button[title$="breakpoint (1280px) to all pages"]'),
   ).toHaveCount(1);
   await expect(
-    page.locator('button[title^="Add "][title$=" to all screens"]'),
+    page.locator('button[title^="Add "][title$=" to all pages"]'),
   ).toHaveCount(1);
   await expect(
-    page.locator('button[title$="breakpoint (1280px) to all screens"]'),
-  ).toHaveAttribute("title", "Add Desktop breakpoint (1280px) to all screens");
+    page.locator('button[title$="breakpoint (1280px) to all pages"]'),
+  ).toHaveAttribute("title", "Add Desktop breakpoint (1280px) to all pages");
 });
 
 test("screen overview keeps frame labels contained when header space is tight", async ({
@@ -579,25 +643,20 @@ test("left sidebar switches between all screens and focused screens", async ({
   await openFixture(app);
   const page = app.page;
   const sidebar = page.locator("aside").first();
-  const allScreens = sidebar.getByRole("button", { name: "All screens" });
+  const pageRows = sidebar.locator("[data-screen-row]");
+  const currentPageRow = pageRows.locator('[aria-current="page"]');
   const homeScreen = sidebar
     .getByRole("button", { name: "Home", exact: true })
     .first();
-  await expect(allScreens).toHaveAttribute("aria-current", "page");
+  await expect(currentPageRow).toHaveCount(0);
   await expect(homeScreen).not.toHaveAttribute("aria-current", "page");
 
-  // A row focuses its Screen on the overview canvas: the Screen is selected and
-  // "All screens" stays current. Interact is what leaves the overview.
   await homeScreen.click();
   await expect.poll(() => app.selectedLayers()).toStrictEqual(["Home"]);
-  await expect(allScreens).toHaveAttribute("aria-current", "page");
-  await expect(homeScreen).not.toHaveAttribute("aria-current", "page");
+  await expect(currentPageRow).toHaveCount(0);
 
-  await page
-    .locator('[data-design-top-bar] [data-design-mode="interact"]')
-    .click();
-  await expect(homeScreen).toHaveAttribute("aria-current", "page");
-  await expect(allScreens).not.toHaveAttribute("aria-current", "page");
+  // oracle-change: Interact has no Pages list, so the current-row check moves to the preview's screen shell.
+  await page.locator(INTERACT_MODE_BUTTON).click();
   await expect(
     page.locator('[data-screen-shell][data-screen-interact-mode="true"]'),
   ).toHaveCount(1);
@@ -608,9 +667,9 @@ test("left sidebar switches between all screens and focused screens", async ({
       .getByText("E2E Hero Heading"),
   ).toBeVisible();
 
-  await allScreens.click();
-  await expect(allScreens).toHaveAttribute("aria-current", "page");
-  await expect(homeScreen).not.toHaveAttribute("aria-current", "page");
+  await page.locator(EDIT_MODE_BUTTON).click();
+  await openPageOverview(page);
+  await expect(currentPageRow).toHaveCount(0);
 });
 
 if (process.env.E2E_SHOW_DESIGN_SECONDARY_LEFT_PANELS === "0") {
@@ -618,18 +677,19 @@ if (process.env.E2E_SHOW_DESIGN_SECONDARY_LEFT_PANELS === "0") {
     app,
   }) => {
     const id = await app.seed(FIXTURE_HTML, { title: SEED_TITLE });
-    const layersRailButton = app.page
-      .getByRole("navigation", { name: "Design workspace" })
-      .getByRole("button", { name: "Layers", exact: true });
+    const fileTab = app.page.getByRole("tab", {
+      name: enUS.designEditor.leftTabs.file,
+      exact: true,
+    });
     for (const panel of ["tools", "assets", "code"]) {
       await resetPersistedCanvasState(app.page);
       await app.page.goto(appPath(`/design/${id}?panel=${panel}`), {
         waitUntil: "domcontentloaded",
       });
       await expect(
-        layersRailButton,
-        `?panel=${panel} must fall back to Layers`,
-      ).toHaveAttribute("aria-current", "page");
+        fileTab,
+        `?panel=${panel} must fall back to the File tab`,
+      ).toHaveAttribute("aria-selected", "true");
       await expect(
         app.page.getByRole("tree", { name: "Layers" }),
       ).toBeVisible();

@@ -874,6 +874,77 @@ function describeScopedDelete(
   };
 }
 
+function rebindBatchIntent(
+  intent: EditIntent,
+  original: string,
+  current: string,
+  source: CodeLayerSource,
+  onlyPropertyEdits: boolean,
+): EditIntent {
+  const rebind = (id: string): string => {
+    if (!id.startsWith("html:path:")) return id;
+    const target = { nodeId: id };
+    if (resolveCodeLayerTarget(current, target, { source }).resolution.node)
+      return id;
+    const base = resolveCodeLayerTarget(original, target, { source });
+    const node = base.resolution.node;
+    if (node && onlyPropertyEdits) {
+      const index = base.projection.nodes.indexOf(node);
+      const candidate = buildCodeLayerProjection(current, {
+        source,
+      }).nodes.find((item, i) => i === index && item.tag === node.tag);
+      if (candidate) return candidate.id;
+    }
+    const previous = node?.source;
+    if (!previous) return id;
+    const fragment = original.slice(previous.start, previous.end);
+    const start = current.indexOf(fragment);
+    if (
+      !fragment ||
+      start < 0 ||
+      original.indexOf(fragment) !== previous.start ||
+      original.indexOf(fragment, previous.start + 1) !== -1 ||
+      current.indexOf(fragment, start + 1) !== -1
+    )
+      return id;
+    return (
+      buildCodeLayerProjection(current, { source }).nodes.find(
+        (node) =>
+          node.source?.start === start &&
+          node.source.end === start + fragment.length,
+      )?.id ?? id
+    );
+  };
+  const keys = <T>(entries: Record<string, T>) =>
+    Object.fromEntries(
+      Object.entries(entries).map(([id, value]) => [rebind(id), value]),
+    );
+  const target = (value: { nodeId?: string; selector?: string }) =>
+    value.nodeId ? { ...value, nodeId: rebind(value.nodeId) } : value;
+  if (intent.kind === "moveNode")
+    return {
+      ...intent,
+      target: target(intent.target),
+      anchor: target(intent.anchor),
+    };
+  if ("target" in intent) return { ...intent, target: target(intent.target) };
+  if (intent.kind === "wrapNodes")
+    return {
+      ...intent,
+      targetIds: intent.targetIds.map(rebind),
+      ...(intent.sizeHints && { sizeHints: keys(intent.sizeHints) }),
+    };
+  if (intent.kind === "booleanSubtract")
+    return { ...intent, targetIds: intent.targetIds.map(rebind) };
+  if (intent.kind === "autoLayout")
+    return {
+      ...intent,
+      targetId: rebind(intent.targetId),
+      ...(intent.childRects && { childRects: keys(intent.childRects) }),
+    };
+  return { ...intent, targetId: rebind(intent.targetId) };
+}
+
 function applyIntentBatch(
   html: string,
   intents: EditIntent[],
@@ -886,12 +957,17 @@ function applyIntentBatch(
   scopedIntents: EditIntent[];
 } {
   let content = html;
+  let onlyPropertyEdits = true;
   let projection: VisualEditPatchResult["projection"] | undefined;
   const results: VisualEditPatchResult["result"][] = [];
   const scopedIntents: EditIntent[] = [];
 
   for (const intent of intents) {
-    const scoped = scope(intent);
+    const scoped = scope(
+      content === html
+        ? intent
+        : rebindBatchIntent(intent, html, content, source, onlyPropertyEdits),
+    );
     const patch = applyVisualEdit(content, scoped, { source });
     scopedIntents.push(scoped);
     results.push(describeScopedDelete(intent, scoped, patch.result));
@@ -905,6 +981,9 @@ function applyIntentBatch(
       };
     }
     content = patch.content;
+    onlyPropertyEdits &&=
+      ["style", "class", "attribute", "textContent"].includes(scoped.kind) &&
+      !(scoped.kind === "textContent" && scoped.html !== undefined);
   }
 
   return {
@@ -1098,6 +1177,7 @@ export default defineAction({
       ),
   }),
   retrySafe: visualEditIsRetrySafe,
+  mcpTool: "search",
   run: async (
     {
       source,

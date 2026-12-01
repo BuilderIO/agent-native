@@ -150,7 +150,6 @@ export function renderOverviewCanvas({
     cameraCommand,
     explicitOverviewCanvasZoom,
     interactDeviceName,
-    interactDeviceSize,
     deviceFrame,
     queueFrameGeometrySave,
     handleGeometryCommit,
@@ -225,6 +224,7 @@ export function renderOverviewCanvas({
   const {
     responsiveInteractActive,
     interactZoom,
+    interactPreviewSize,
     handleReviewPendingScreen,
     handleExitReviewCommentMode,
     handleOverviewCommentPin,
@@ -351,7 +351,7 @@ export function renderOverviewCanvas({
         }
         focusedInteractViewport={
           responsiveInteractActive && overviewInteractScreenId
-            ? interactDeviceSize
+            ? interactPreviewSize
             : null
         }
         focusedInteractCornerClass={
@@ -359,7 +359,7 @@ export function renderOverviewCanvas({
             ? getInteractFrameCornerClass({
                 category:
                   findInteractDevicePreset(interactDeviceName)?.category,
-                width: interactDeviceSize.width,
+                width: interactPreviewSize.width,
               })
             : null
         }

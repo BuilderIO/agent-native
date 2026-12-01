@@ -21,7 +21,10 @@ never copy a value into app code or client-visible state.
    connected, request the app grant and resolve its vault-backed credential
    reference through the workspace-connection API.
 2. For OAuth, use the shared authorization and token flow. Do not store access
-   or refresh tokens as ordinary settings or API-key values.
+   or refresh tokens as ordinary settings or API-key values. One Google account
+   serves Gmail, Calendar, and Drive: ask for the suite in one consent (`suite`
+   on the provider OAuth start) and check `list-google-accounts` before asking
+   the user to connect Google again.
 3. If the app truly needs its own API key, register it with the shared secrets
    surface. Do not build a parallel key form or storage table.
 4. Use deployment configuration only for a secret owned by the deployed app,

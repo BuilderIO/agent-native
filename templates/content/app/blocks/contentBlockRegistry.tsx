@@ -17,7 +17,11 @@ import { useEffect, useRef, useState } from "react";
 
 import { analyticsChartBlock } from "@/components/editor/analytics-chart/AnalyticsChartBlock";
 import { clipEmbedBlock } from "@/components/editor/clip-embed/ClipEmbedBlock";
+import { designScreenBlock } from "@/components/editor/design-screen/DesignScreenBlock";
+import { formQuestionBlock } from "@/components/editor/form-canvas/FormQuestionBlock";
+import { contentFormBlock } from "@/components/editor/form-inline/ContentFormBlock";
 import { uploadImageFile } from "@/components/editor/image-upload";
+import { linkCardBlock } from "@/components/editor/link-card/LinkCardBlock";
 import {
   Popover,
   PopoverContent,
@@ -31,6 +35,7 @@ import {
   ContentBlockMarkdownEditor,
 } from "./ContentBlockMarkdown";
 import { inlineDatabaseBlock } from "./InlineDatabaseBlock";
+import { linkedCollectionBlock } from "./LinkedCollectionBlock";
 import { sourceComponentBlock } from "./SourceComponentBlock";
 
 export const contentBlockRegistry = new BlockRegistry();
@@ -51,8 +56,13 @@ for (const block of builderDocsBlocks) {
 }
 contentBlockRegistry.register(sourceComponentBlock);
 contentBlockRegistry.register(inlineDatabaseBlock);
+contentBlockRegistry.register(linkedCollectionBlock);
 contentBlockRegistry.register(clipEmbedBlock);
 contentBlockRegistry.register(analyticsChartBlock);
+contentBlockRegistry.register(linkCardBlock);
+contentBlockRegistry.register(designScreenBlock);
+contentBlockRegistry.register(formQuestionBlock);
+contentBlockRegistry.register(contentFormBlock);
 
 type ContentBlockRenderContext = BlockRenderContext & {
   documentId?: string | null;

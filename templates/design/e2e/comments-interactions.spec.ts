@@ -44,17 +44,10 @@ function threadPopover(page: Page) {
     .last();
 }
 
-/**
- * Opens the left rail's Threads panel. A reload can restore it already open, and
- * the rail item toggles, so it is clicked only while the panel is closed.
- */
 async function openThreadsPanel(page: Page): Promise<void> {
-  const threadsItem = page.getByRole("button", {
-    name: "Threads",
-    exact: true,
-  });
-  if ((await threadsItem.getAttribute("aria-current")) !== "page") {
-    await threadsItem.click();
+  const commentsToggle = page.locator("[data-design-comments-toggle]");
+  if ((await commentsToggle.getAttribute("aria-pressed")) !== "true") {
+    await commentsToggle.click();
   }
   await expect(page.locator("[data-review-comments-panel]")).toBeVisible();
 }
@@ -65,7 +58,7 @@ test("the Pin comment tool opens the Threads panel", async ({ app }) => {
   await expect(page.locator("[data-review-comments-panel]")).toHaveCount(0);
 
   await page
-    .locator('[data-design-bottom-toolbar] button[aria-label="Pin comment"]')
+    .locator('[data-design-bottom-toolbar] button[aria-label="Comment"]')
     .click();
 
   await expect(page.locator("[data-review-comments-panel]")).toBeVisible();
@@ -94,7 +87,7 @@ test("comments toolbar opens an anchored composer", async ({ app }) => {
   await openThreadsPanel(page);
   await expect(page.getByRole("button", { name: "Filter" })).toBeVisible();
   await page
-    .locator('[data-design-bottom-toolbar] button[aria-label="Pin comment"]')
+    .locator('[data-design-bottom-toolbar] button[aria-label="Comment"]')
     .click();
   const target = await app.designRect("deep-button");
   const click = await app.pagePoint(

@@ -1908,7 +1908,7 @@ describe("createBuilderEngine", () => {
       expect(stop?.retryAfterMs).toBe(5_000);
     });
 
-    it("shows one visitor line for an in-stream invalid_request", async () => {
+    it("masks detail and retains the request ID at the invalid_request stream boundary for visitors", async () => {
       vi.stubGlobal(
         "fetch",
         vi.fn().mockResolvedValue(
@@ -1916,8 +1916,8 @@ describe("createBuilderEngine", () => {
             {
               type: "stop",
               reason: "invalid_request",
-              error:
-                "messages.3: tool_use block must have a corresponding tool_result",
+              requestId: "req_visitor_example",
+              detail: "Invalid tool result",
             },
           ]),
         ),
@@ -1929,6 +1929,8 @@ describe("createBuilderEngine", () => {
       const stop = events.find((e) => e.type === "stop");
       expect(stop?.error).toBe(GATEWAY_UNAVAILABLE_VISITOR_MESSAGE);
       expect(stop?.errorCode).toBe("invalid_request");
+      expect(stop?.providerRetryable).toBe(false);
+      expect(stop?.requestId).toBe("req_visitor_example");
     });
 
     it("shows one visitor line for an unknown in-stream stop reason", async () => {
@@ -2723,6 +2725,162 @@ describe("createBuilderEngine", () => {
     expect(stop?.providerRetryable).toBeUndefined();
   });
 
+  it.each([
+    {
+      name: "object detail",
+      event: { detail: { message: "invalid" } },
+      error: "Builder gateway returned an invalid error detail.",
+    },
+    {
+      name: "array detail",
+      event: { detail: ["invalid"] },
+      error: "Builder gateway returned an invalid error detail.",
+    },
+    {
+      name: "numeric detail",
+      event: { detail: 42 },
+      error: "Builder gateway returned an invalid error detail.",
+    },
+    {
+      name: "invalid error with valid detail",
+      event: { error: { toString: null }, detail: "Invalid request detail" },
+      error: "Invalid request detail",
+    },
+  ])(
+    "handles non-string invalid_request stream fields ($name)",
+    async ({ event, error }) => {
+      vi.stubGlobal(
+        "fetch",
+        vi.fn().mockResolvedValue(
+          jsonlResponse([
+            {
+              type: "stop",
+              reason: "invalid_request",
+              requestId: "req_untrusted_example",
+              ...event,
+            },
+          ]),
+        ),
+      );
+
+      const events = await collectEvents(
+        createBuilderEngine().stream(BASE_OPTS),
+      );
+      expect(events.find((item) => item.type === "stop")).toMatchObject({
+        reason: "error",
+        error,
+        errorCode: "invalid_request",
+        providerRetryable: false,
+        requestId: "req_untrusted_example",
+      });
+    },
+  );
+
+  it("retains the request ID at the invalid_request stream boundary", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        jsonlResponse([
+          {
+            type: "stop",
+            reason: "invalid_request",
+            requestId: "req_example",
+            error: "Invalid request",
+          },
+        ]),
+      ),
+    );
+
+    const events = await collectEvents(createBuilderEngine().stream(BASE_OPTS));
+    expect(events.find((event) => event.type === "stop")).toMatchObject({
+      reason: "error",
+      error: "Invalid request",
+      errorCode: "invalid_request",
+      providerRetryable: false,
+      requestId: "req_example",
+    });
+  });
+
+  it.each([
+    {
+      name: "detail only",
+      event: { detail: "Invalid tool result; temporarily unavailable" },
+      error: "Invalid tool result; temporarily unavailable",
+      errorCode: "invalid_request",
+      providerRetryable: false,
+    },
+    {
+      name: "message takes precedence over detail",
+      event: { message: "Invalid message", detail: "Ignored detail" },
+      error: "Invalid message",
+      errorCode: "invalid_request",
+      providerRetryable: false,
+    },
+    {
+      name: "error takes precedence over message and detail",
+      event: {
+        error: "Invalid error",
+        message: "Ignored message",
+        detail: "Ignored detail",
+      },
+      error: "Invalid error",
+      errorCode: "invalid_request",
+      providerRetryable: false,
+    },
+    {
+      name: "no detail",
+      event: {},
+      error: "Builder gateway rejected the request as malformed.",
+      errorCode: "invalid_request",
+      providerRetryable: false,
+    },
+    {
+      name: "uncoded internal error detail",
+      event: {
+        detail:
+          "Sorry, this was caused by an internal error. ERROR ID: 12345678",
+      },
+      error: "Sorry, this was caused by an internal error. ERROR ID: 12345678",
+      errorCode: "builder_gateway_internal_error",
+      providerRetryable: false,
+    },
+    {
+      name: "coded internal error detail",
+      event: {
+        errorCode: "provider_internal_error",
+        detail:
+          "Sorry, this was caused by an internal error. ERROR ID: 12345678",
+      },
+      error: "Sorry, this was caused by an internal error. ERROR ID: 12345678",
+      errorCode: "builder_gateway_internal_error",
+      providerRetryable: true,
+    },
+  ])(
+    "uses message fallback and preserves classification at the invalid_request stream boundary ($name)",
+    async ({ event, error, errorCode, providerRetryable }) => {
+      vi.stubGlobal(
+        "fetch",
+        vi
+          .fn()
+          .mockResolvedValue(
+            jsonlResponse([
+              { type: "stop", reason: "invalid_request", ...event },
+            ]),
+          ),
+      );
+
+      const events = await collectEvents(
+        createBuilderEngine().stream(BASE_OPTS),
+      );
+      expect(events.find((item) => item.type === "stop")).toMatchObject({
+        reason: "error",
+        error,
+        errorCode,
+        providerRetryable,
+      });
+    },
+  );
+
   it("keeps invalid_request stop reasons terminal when the message looks transient", async () => {
     const privateProviderMessage =
       "The request timed out while the upstream provider was temporarily unavailable.";
@@ -2758,6 +2916,42 @@ describe("createBuilderEngine", () => {
     );
   });
 
+  it.each([
+    ["invalid_request", "errorCode"],
+    ["error", "errorCode"],
+    ["error", "code"],
+  ] as const)(
+    "keeps a request_not_read stop (reason %s, %s) terminal when the message looks transient",
+    async (reason, codeField) => {
+      vi.spyOn(console, "warn").mockImplementation(() => {});
+      vi.spyOn(console, "error").mockImplementation(() => {});
+      vi.stubGlobal(
+        "fetch",
+        vi.fn().mockResolvedValue(
+          jsonlResponse([
+            {
+              type: "stop",
+              reason,
+              requestId: "req_unread",
+              error:
+                'Model "gpt-6-luna" did not read the request; the upstream provider timed out.',
+              [codeField]: "request_not_read",
+            },
+          ]),
+        ),
+      );
+
+      const events = await collectEvents(
+        createBuilderEngine().stream(BASE_OPTS),
+      );
+
+      const stop = events.find((e) => e.type === "stop");
+      expect(stop?.reason).toBe("error");
+      expect(stop?.errorCode).toBe("request_not_read");
+      expect(stop?.providerRetryable).toBe(false);
+    },
+  );
+
   it("treats an uncoded masked envelope on invalid_request as a non-retryable internal error", async () => {
     const warning = vi.spyOn(console, "warn").mockImplementation(() => {});
     vi.stubGlobal(
@@ -2784,9 +2978,18 @@ describe("createBuilderEngine", () => {
     expect(logged).toContain("requestId=req_masked_envelope");
     expect(logged).toContain("providerMessagePresent=true");
     expect(logged).toContain("code=builder_gateway_internal_error");
-    expect(logged).toMatch(
-      /requestShape=\{"model":"[^"]+","payloadBytes":\d+,"toolCount":\d+,"messageCount":\d+\}/,
+    expect(logged).toContain(
+      `requestShape=${JSON.stringify(stop?.requestShape)}`,
     );
+    expect(stop?.requestShape).toMatchObject({
+      payloadBytes: expect.any(Number),
+      toolCount: 0,
+      messageCount: 1,
+      toolBytes: 0,
+      systemBytes: expect.any(Number),
+      maxOutputTokens: DEFAULT_BUILDER_MAX_OUTPUT_TOKENS,
+      reasoningEffort: null,
+    });
     expect(logged).not.toContain("Sorry, this was caused by an internal error");
   });
 
@@ -2858,7 +3061,7 @@ describe("createBuilderEngine", () => {
     expect(stop?.providerRetryable).toBe(true);
   });
 
-  it("keeps an uncoded non-envelope invalid_request terminal as invalid_request", async () => {
+  it("keeps an uncoded invalid_request terminal and carries its request ID", async () => {
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue(
@@ -2879,9 +3082,24 @@ describe("createBuilderEngine", () => {
     const stop = events.find((e) => e.type === "stop");
     expect(stop?.errorCode).toBe("invalid_request");
     expect(stop?.providerRetryable).toBe(false);
+    expect(stop?.requestId).toBe("req_plain_invalid");
   });
 
-  it("marks unclassified no-detail gateway stop errors as retryable", async () => {
+  it.each([
+    { reason: "refusal" },
+    { reason: "content-filter" },
+    { reason: "error", errorCode: "content_filter" },
+  ])("preserves a typed gateway refusal ($reason)", async (stop) => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(jsonlResponse([{ type: "stop", ...stop }])),
+    );
+
+    const events = await collectEvents(createBuilderEngine().stream(BASE_OPTS));
+    expect(events.at(-1)).toEqual({ type: "stop", reason: "refusal" });
+  });
+
+  it("keeps unclassified no-detail gateway stop errors as failures", async () => {
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue(
@@ -3221,6 +3439,44 @@ describe("createBuilderEngine", () => {
     expect(stop?.requestShape?.payloadBytes).toBe(
       new TextEncoder().encode(sentBody).length,
     );
+    const body = JSON.parse(sentBody);
+    expect(stop?.requestShape?.toolBytes).toBe(
+      new TextEncoder().encode(JSON.stringify(body.tools)).length,
+    );
+    expect(stop?.requestShape?.systemBytes).toBe(
+      new TextEncoder().encode(JSON.stringify(body.system)).length,
+    );
+  });
+
+  it("diagnoses a reasoning-only stop without logging its content", async () => {
+    const warning = vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        jsonlResponse([
+          { type: "thinking-delta", text: "Private reasoning content" },
+          { type: "usage", inputTokens: 900, outputTokens: 64_000 },
+          { type: "stop", reason: "max_tokens" },
+        ]),
+      ),
+    );
+
+    const events = await collectEvents(
+      createBuilderEngine().stream({
+        ...BASE_OPTS,
+        model: "gpt-6-luna",
+        maxOutputTokens: 64_000,
+        reasoningEffort: "low",
+      }),
+    );
+
+    expect(events.at(-1)).toEqual({ type: "stop", reason: "max_tokens" });
+    const logged = warning.mock.calls.flat().join(" ");
+    expect(logged).toContain("empty stop reason=max_tokens");
+    expect(logged).toContain('"maxOutputTokens":64000');
+    expect(logged).toContain('"reasoningEffort":"low"');
+    expect(logged).toContain("outputTokens=64000");
+    expect(logged).not.toContain("Private reasoning content");
   });
 
   it("caps Builder provider tools at 128 and keeps tool-search", async () => {
@@ -3457,36 +3713,41 @@ describe("createBuilderEngine", () => {
     expect(body).not.toHaveProperty("reasoning_effort");
   });
 
-  it("sends the real reasoning_effort for a GPT model when tools are present", async () => {
-    const fetchSpy = vi
-      .fn()
-      .mockResolvedValue(
-        jsonlResponse([
-          { type: "stop", reason: "end_turn", requestId: "req_1" },
-        ]),
+  it.each(["high", "low"] as const)(
+    "sends %s GPT reasoning effort and includes the configured budget with tools",
+    async (reasoningEffort) => {
+      const fetchSpy = vi
+        .fn()
+        .mockResolvedValue(
+          jsonlResponse([
+            { type: "stop", reason: "end_turn", requestId: "req_1" },
+          ]),
+        );
+      vi.stubGlobal("fetch", fetchSpy);
+
+      const engine = createBuilderEngine();
+      await collectEvents(
+        engine.stream({
+          ...BASE_OPTS,
+          model: "gpt-6-luna",
+          maxOutputTokens: 128_000,
+          reasoningEffort,
+          tools: [
+            {
+              name: "list_items",
+              description: "List items",
+              inputSchema: { type: "object", properties: {} },
+            },
+          ],
+        }),
       );
-    vi.stubGlobal("fetch", fetchSpy);
 
-    const engine = createBuilderEngine();
-    await collectEvents(
-      engine.stream({
-        ...BASE_OPTS,
-        model: "gpt-5-6-luna",
-        reasoningEffort: "high",
-        tools: [
-          {
-            name: "list_items",
-            description: "List items",
-            inputSchema: { type: "object", properties: {} },
-          },
-        ],
-      }),
-    );
-
-    const body = JSON.parse(fetchSpy.mock.calls[0][1].body);
-    expect(body.reasoning_effort).toBe("high");
-    expect(body.tools).toHaveLength(1);
-  });
+      const body = JSON.parse(fetchSpy.mock.calls[0][1].body);
+      expect(body.max_tokens).toBe(128_000);
+      expect(body.reasoning_effort).toBe(reasoningEffort);
+      expect(body.tools).toHaveLength(1);
+    },
+  );
 
   it("omits reasoning_effort for a GPT model when explicit effort is none", async () => {
     const fetchSpy = vi

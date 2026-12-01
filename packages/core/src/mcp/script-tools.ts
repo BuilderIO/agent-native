@@ -719,6 +719,24 @@ export function mcpScriptInstructions(
 }
 
 /**
+ * The regular catalog's instructions, with a pointer to the script catalog
+ * for bulk work. `catalog` is what a script connection would offer this
+ * caller, or undefined when it would offer none. The pointer appears only
+ * when a script could call one of its actions, and says scripts can change
+ * data only when one of them is a write.
+ */
+export function withMcpScriptCatalogPointer(
+  instructions: string,
+  catalog: McpScriptCatalog | undefined,
+): string {
+  if (!catalog || catalog.byFunction.size === 0) return instructions;
+  const work = Object.values(catalog.actions).some(isMcpScriptWrite)
+    ? "reading or changing many items"
+    : "reading many items";
+  return `${instructions}\n\nFor bulk work, such as ${work}, this app can also be used through scripts that call its actions as functions: connect again with \`?catalog=script\` on this server's URL, or the \`x-agent-native-mcp-catalog: script\` header, then use ${MCP_SCRIPT_SEARCH_TOOL} and ${MCP_SCRIPT_RUN_TOOL}.`;
+}
+
+/**
  * Whether an action a script can call says it reaches outside the app, read
  * as the direct catalog reads it: its own annotations, else its defaults.
  */
@@ -799,8 +817,9 @@ export function mcpScriptToolDescriptors(catalog: McpScriptCatalog): Array<{
         "The code is the body of an async function: use `await`, then `return` a value. `console.log`, `info`, `warn`, `error` and `debug` output comes back as `logs`.",
         "Each `api` call resolves to the action's full result, with the same identity, access checks and redaction as calling it directly. A refused or failed call throws an Error with `code` and `message`; catch it to carry on. The result lists every call the script made.",
         writes
-          ? `Limits: ${limits.calls} calls, ${limits.inFlightCalls} at once, ${limits.readBytes / (1024 * 1024)} MB of results, ${limits.timeoutMs / 1000} s, ${limits.sourceBytes / 1024} KB of code. No network, files, timers or imports. A function that changes data is recorded before it runs, and the rows it can change count against the script's write budget; a write past the budget is refused before it runs. Await every write. If a script stops before a write's result comes back, ${MCP_SCRIPT_STATUS_TOOL} says what the write did. BigInt values come back as strings ending in "n".`
-          : `Limits: ${limits.calls} calls, ${limits.inFlightCalls} at once, ${limits.readBytes / (1024 * 1024)} MB of results, ${limits.timeoutMs / 1000} s, ${limits.sourceBytes / 1024} KB of code. No network, files, timers or imports. Scripts can only read; call other tools directly. BigInt values come back as strings ending in "n".`,
+          ? `Limits: ${limits.calls} calls, ${limits.inFlightCalls} at once, ${limits.readBytes / (1024 * 1024)} MB of results read, ${limits.timeoutMs / 1000} s, ${limits.sourceBytes / 1024} KB of code. No network, files, timers or imports. A function that changes data is recorded before it runs, and the rows it can change count against the script's write budget; a write past the budget is refused before it runs. Await every write. If a script stops before a write's result comes back, ${MCP_SCRIPT_STATUS_TOOL} says what the write did. BigInt values come back as strings ending in "n".`
+          : `Limits: ${limits.calls} calls, ${limits.inFlightCalls} at once, ${limits.readBytes / (1024 * 1024)} MB of results read, ${limits.timeoutMs / 1000} s, ${limits.sourceBytes / 1024} KB of code. No network, files, timers or imports. Scripts can only read; call other tools directly. BigInt values come back as strings ending in "n".`,
+        `The returned value comes back in a reply of at most ${limits.resultChars.toLocaleString("en-US")} characters, together with the list of calls; past that it is cut and you have to run the script again. Return the fields you will use, not whole results: \`return items.map((item) => ({ id: item.id, title: item.title }));\``,
         `Call ${MCP_SCRIPT_SEARCH_TOOL} for exact argument and result types.`,
         catalog.byFunction.size > 0
           ? `Functions:\n${index}`

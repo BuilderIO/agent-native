@@ -122,6 +122,8 @@ export const MODEL_CATALOG: readonly ModelCatalogEntry[] = [
     ratings: FLAGSHIP,
     recommended: true,
   },
+  { id: "gpt-6-sol", name: "GPT-6 Sol", provider: "openai" },
+  { id: "gpt-6-1-terra", name: "GPT-6.1 Terra", provider: "openai" },
   {
     id: "gemini-3-1-pro",
     name: "Gemini 3.1 Pro",
@@ -131,6 +133,10 @@ export const MODEL_CATALOG: readonly ModelCatalogEntry[] = [
     ratings: FLAGSHIP,
     recommended: true,
   },
+  { id: "gemini-4-carbon", name: "Gemini 4 Carbon", provider: "google" },
+  { id: "gemini-4-neon", name: "Gemini 4 Neon", provider: "google" },
+  { id: "gemini-4-argon", name: "Gemini 4 Argon", provider: "google" },
+  { id: "gemini-4-hydrogen", name: "Gemini 4 Hydrogen", provider: "google" },
   {
     id: "claude-sonnet-5-5",
     providerDefaultEffort: "high",

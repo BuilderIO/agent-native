@@ -126,6 +126,13 @@ const { schema } = vi.hoisted(() => ({
       documentId: "documentImports.documentId",
       originalBlob: "documentImports.originalBlob",
     },
+    pageLinks: {
+      sourceDocumentId: "pageLinks.sourceDocumentId",
+      targetDocumentId: "pageLinks.targetDocumentId",
+    },
+    pageNames: {
+      documentId: "pageNames.documentId",
+    },
     documentSyncLinks: {
       documentId: "documentSyncLinks.documentId",
       ownerEmail: "documentSyncLinks.ownerEmail",
@@ -149,6 +156,9 @@ const { schema } = vi.hoisted(() => ({
     documentShares: { resourceId: "documentShares.resourceId" },
     contentWebhookDeliveries: {
       documentId: "contentWebhookDeliveries.documentId",
+    },
+    contentFormSubmissions: {
+      documentId: "contentFormSubmissions.documentId",
     },
     contentDatabaseMigrationReceipts: {
       databaseId: "contentDatabaseMigrationReceipts.databaseId",
@@ -434,6 +444,36 @@ describe("deleteDocumentRecursive", () => {
     );
     expect(eventDeletes.map((c) => c.cond)).toEqual([
       { __inArray: [schema.contentWebhookDeliveries.documentId, ["doc-1"]] },
+    ]);
+  });
+
+  it("deletes the links the deleted page records", async () => {
+    await deleteDocumentRecursive(db, "doc-1", "owner-a@example.com");
+
+    const linkDeletes = deleteCalls.filter((c) => c.table === "pageLinks");
+    expect(linkDeletes.map((c) => c.cond)).toEqual([
+      { __inArray: [schema.pageLinks.sourceDocumentId, ["doc-1"]] },
+    ]);
+  });
+
+  it("deletes the names the deleted page answers to", async () => {
+    await deleteDocumentRecursive(db, "doc-1", "owner-a@example.com");
+
+    const nameDeletes = deleteCalls.filter((c) => c.table === "pageNames");
+    expect(nameDeletes.map((c) => c.cond)).toEqual([
+      { __inArray: [schema.pageNames.documentId, ["doc-1"]] },
+    ]);
+  });
+
+  it("deletes the form receipts that point at the deleted record", async () => {
+    await deleteDocumentRecursive(db, "doc-1", "owner-a@example.com");
+
+    expect(
+      deleteCalls
+        .filter((c) => c.table === "contentFormSubmissions")
+        .map((c) => c.cond),
+    ).toEqual([
+      { __inArray: [schema.contentFormSubmissions.documentId, ["doc-1"]] },
     ]);
   });
 

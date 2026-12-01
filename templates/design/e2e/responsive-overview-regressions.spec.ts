@@ -1,14 +1,16 @@
 import { type APIRequestContext, type Page } from "@playwright/test";
 
+import { getBreakpointMediaDeclarations } from "../shared/breakpoint-media";
 import { e2eBaseURL } from "./base-url";
 import {
   appPath,
   frameToolButton,
   gotoEditor,
+  must,
   panTargetIntoUnobscuredCanvas,
   pickFrameMode,
 } from "./helpers";
-import { expect, test, type App } from "./rails";
+import { expect, styleOf, test, type App } from "./rails";
 
 const BASE_URL = process.env.E2E_BASE_URL ?? e2eBaseURL();
 const RESPONSIVE_HTML = `<!doctype html>
@@ -142,10 +144,12 @@ async function activeBreakpointState(
     `${BASE_URL}/_agent-native/application-state/design-active-breakpoint:${designId}`,
   );
   if (!response.ok()) throw new Error(await response.text());
-  return response.json() as Promise<{
+  const body = await response.text();
+  if (body === "") return null;
+  return JSON.parse(body) as {
     activeBreakpointId?: string;
     responsiveEditScope?: string;
-  } | null>;
+  } | null;
 }
 
 async function designFileIds(
@@ -303,6 +307,91 @@ test("responsive frame previews preserve content fit and scope selection", async
     .toEqual({ desktop: 40, tablet: 40, mobile: 137 });
 });
 
+test("alignment and rapid nudges stay in the selected breakpoint", async ({
+  app,
+  page,
+  request,
+}) => {
+  const designId = await app.seed(
+    RESPONSIVE_HTML.replace(
+      "</main>",
+      `<div data-agent-native-node-id="chip" style="position:absolute;left:140px;top:148px;width:100px;height:35px">Chip</div></main>`,
+    ),
+  );
+  const fileIds = await designFileIds(request, designId);
+  const fileId = must(fileIds[0], "seed screen file id");
+  await page.setViewportSize({ width: 2200, height: 1000 });
+  await configureResponsiveDesign(request, designId, fileIds);
+  await gotoEditor(page, designId);
+
+  const mobileIframe = page.locator(
+    `iframe[data-screen-iframe-id="${fileId}::bp-390"]`,
+  );
+  await page
+    .locator("[data-breakpoint-frame]")
+    .filter({ has: mobileIframe })
+    .locator("[data-frame-title]")
+    .click();
+  await expect(
+    page.getByRole("combobox", { name: "Responsive edit scope" }),
+  ).toHaveText("This breakpoint and smaller");
+  const mobileHero = mobileIframe
+    .contentFrame()
+    .locator('[data-agent-native-node-id="hero"]');
+  await expect(mobileHero).toBeVisible();
+  const box = must(await mobileHero.boundingBox(), "mobile Hero bounds");
+  await page.keyboard.down("ControlOrMeta");
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await page.keyboard.up("ControlOrMeta");
+  const mobileHeroX = () =>
+    mobileHero.evaluate((hero) => Math.round(hero.getBoundingClientRect().x));
+  expect(await mobileHeroX()).toBe(40);
+
+  await page
+    .getByRole("button", { name: "Align left", exact: true })
+    .first()
+    .click();
+  await app.settled();
+  expect(styleOf((await app.savedNodes(designId)).get("hero")).left).toBe(
+    "40px",
+  );
+  expect(
+    breakpointRules(await designFileContent(request, designId, fileId)),
+  ).toEqual([["(max-width: 767px)", "hero", "left: 0px !important;"]]);
+  await expect.poll(mobileHeroX).toBe(0);
+
+  const mobileChip = mobileIframe
+    .contentFrame()
+    .locator('[data-agent-native-node-id="chip"]');
+  await expect(mobileChip).toBeVisible();
+  const chip = must(await mobileChip.boundingBox(), "mobile Chip bounds");
+  await page.keyboard.down("ControlOrMeta");
+  await page.keyboard.down("Shift");
+  await page.mouse.click(chip.x + chip.width / 2, chip.y + chip.height / 2);
+  await page.keyboard.up("Shift");
+  await page.keyboard.up("ControlOrMeta");
+  await expect(page.getByText("2 selected", { exact: true })).toBeVisible();
+  for (let nudge = 0; nudge < 5; nudge++) {
+    await page.keyboard.press("ArrowRight");
+  }
+  await app.settled();
+  expect(await mobileHeroX()).toBe(5);
+  expect(
+    await mobileChip.evaluate((element) => element.getBoundingClientRect().x),
+  ).toBe(145);
+  const savedNodes = await app.savedNodes(designId);
+  expect(styleOf(savedNodes.get("hero")).left).toBe("40px");
+  expect(styleOf(savedNodes.get("chip")).left).toBe("140px");
+  expect(
+    getBreakpointMediaDeclarations(
+      await designFileContent(request, designId, fileId),
+    ),
+  ).toEqual([
+    { maxWidthPx: 767, nodeId: "chip", property: "left", value: "145px" },
+    { maxWidthPx: 767, nodeId: "hero", property: "left", value: "5px" },
+  ]);
+});
+
 test("after a Mobile edit, a 'This breakpoint only' X edit at Tablet adds exactly one tablet-range rule and moves only the Tablet frame", async ({
   app,
   page,
@@ -312,6 +401,7 @@ test("after a Mobile edit, a 'This breakpoint only' X edit at Tablet adds exactl
   const [fileId] = fileIds;
   await page.setViewportSize({ width: 2200, height: 1000 });
   await configureResponsiveDesign(request, designId, fileIds);
+  expect(await activeBreakpointState(request, designId)).toBeNull();
   await gotoEditor(page, designId);
   await expect(page.locator("[data-breakpoint-frame]")).toHaveCount(2);
 
@@ -825,7 +915,7 @@ test("overview screen creation and duplicate undo/redo keep screens selected and
   await page.addInitScript(installCameraObserver);
   await page.evaluate(installCameraObserver);
 
-  await page.getByRole("button", { name: "Add screen" }).click();
+  await page.getByRole("button", { name: "Add page" }).click();
   await expect(page.locator("[data-screen-shell]")).toHaveCount(2);
   await expect(page.locator("[data-frame-selection-box]")).toBeVisible();
   const selectedShell = page.locator("[data-screen-shell]").last();
@@ -1024,7 +1114,7 @@ test("overview screen creation and duplicate undo/redo keep screens selected and
 
   beforeIds = await designFileIds(request, designId);
   resetCameraProbe();
-  await pickFrameMode(page, "Screen");
+  await pickFrameMode(page, "Page");
   const empty = await findEmptyCanvasPoint();
   await page.mouse.move(empty.x, empty.y);
   await page.mouse.down();

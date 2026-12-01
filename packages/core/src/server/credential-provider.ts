@@ -285,6 +285,8 @@ const APP_PROVIDED_DEPLOY_CREDENTIAL_KEYS = new Set([
   // signed-in member's connect flow has to read it from the environment.
   "ZOOM_CLIENT_ID",
   "ZOOM_CLIENT_SECRET",
+  "GITHUB_INTEGRATION_CLIENT_ID",
+  "GITHUB_INTEGRATION_CLIENT_SECRET",
   "SLACK_BOT_TOKEN",
   // Signs events from the deployed Slack app, not the integration owner's identity.
   "SLACK_SIGNING_SECRET",
@@ -2685,7 +2687,10 @@ export async function resolveSecretDetailed(
 
       let personalReadError: AppSecretDecryptionError | undefined;
       let userSecret: ReadSecretResult | null = null;
-      if (!options.skipUserScope && !personalRestricted) {
+      const skipUserScope =
+        options.skipUserScope ||
+        getRequestContext()?.skipUserScopeSecrets === true;
+      if (!skipUserScope && !personalRestricted) {
         try {
           userSecret = await readAppSecret({
             key,
@@ -2758,13 +2763,14 @@ export async function resolveSecretDetailed(
       // here, and must not become unreachable once that org exists. It stays
       // inside this try so a failed org-scoped read still surfaces as
       // retryable instead of being answered by a stale pre-org row.
-      const soloWorkspaceSecret = personalRestricted
-        ? null
-        : await readAppSecret({
-            key,
-            scope: "workspace",
-            scopeId: `solo:${email}`,
-          });
+      const soloWorkspaceSecret =
+        personalRestricted || skipUserScope
+          ? null
+          : await readAppSecret({
+              key,
+              scope: "workspace",
+              scopeId: `solo:${email}`,
+            });
       if (soloWorkspaceSecret?.value) {
         if (traceLookup) {
           console.log(

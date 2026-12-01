@@ -215,6 +215,10 @@ beforeEach(() => {
   delete process.env.SLACK_SIGNING_SECRET;
   delete process.env.SLACK_BOT_TOKEN;
   delete process.env.GITHUB_TOKEN;
+  delete process.env.GITHUB_INTEGRATION_CLIENT_ID;
+  delete process.env.GITHUB_INTEGRATION_CLIENT_SECRET;
+  delete process.env.GITHUB_CLIENT_ID;
+  delete process.env.GITHUB_CLIENT_SECRET;
   mockReadAppSecret.mockResolvedValue(null);
   mockReadAppSecretMeta.mockResolvedValue(null);
   mockReadAppSecrets.mockImplementation(
@@ -2360,6 +2364,26 @@ describe("resolveSecret (generic)", () => {
     ).toBe(true);
   });
 
+  it("uses app-provided GitHub integration OAuth client env in a signed-in production shared-database request", async () => {
+    process.env.NODE_ENV = "production";
+    process.env.GITHUB_INTEGRATION_CLIENT_ID = "github-deploy-client-id";
+    process.env.GITHUB_INTEGRATION_CLIENT_SECRET = "github-deploy-secret";
+    process.env.GITHUB_CLIENT_ID = "github-sign-in-client-id";
+    process.env.GITHUB_CLIENT_SECRET = "github-sign-in-secret";
+    mockIsLocalDatabase.mockReturnValue(false);
+    mockGetRequestUserEmail.mockReturnValue("a@b.com");
+    mockReadAppSecret.mockResolvedValue(null);
+
+    expect(await resolveSecret("GITHUB_INTEGRATION_CLIENT_ID")).toBe(
+      "github-deploy-client-id",
+    );
+    expect(await resolveSecret("GITHUB_INTEGRATION_CLIENT_SECRET")).toBe(
+      "github-deploy-secret",
+    );
+    expect(await resolveSecret("GITHUB_CLIENT_ID")).toBeNull();
+    expect(await resolveSecret("GITHUB_CLIENT_SECRET")).toBeNull();
+  });
+
   it("blocks deploy-level provider keys for signed-in hosted workspace users on a shared database", async () => {
     process.env.NODE_ENV = "production";
     process.env.AGENT_NATIVE_WORKSPACE = "1";
@@ -3629,6 +3653,47 @@ describe("resolveSecretDetailed source/scopeId reporting", () => {
     });
     expect(
       mockReadAppSecret.mock.calls.some((call) => call[0].scope === "user"),
+    ).toBe(false);
+  });
+});
+
+describe("a request that must not read user-scope secrets", () => {
+  it("answers from the workspace even when the caller saved their own copy", async () => {
+    mockGetRequestContext.mockReturnValue({ skipUserScopeSecrets: true });
+    mockGetRequestUserEmail.mockReturnValue("owner@b.com");
+    mockGetRequestOrgId.mockReturnValue("org-owner");
+    mockReadAppSecret.mockImplementation(async ({ scope, scopeId }) =>
+      scope === "user"
+        ? { value: "planted-secret", last4: "cret", updatedAt: 1 }
+        : scope === "org" && scopeId === "org-owner"
+          ? { value: "workspace-secret", last4: "cret", updatedAt: 1 }
+          : null,
+    );
+
+    await expect(
+      resolveSecretDetailed("SLACK_SIGNING_SECRET"),
+    ).resolves.toMatchObject({ value: "workspace-secret", source: "org" });
+    expect(
+      mockReadAppSecret.mock.calls.some((call) => call[0].scope === "user"),
+    ).toBe(false);
+  });
+  it("does not fall back to the caller's pre-org workspace copy", async () => {
+    mockGetRequestContext.mockReturnValue({ skipUserScopeSecrets: true });
+    mockGetRequestUserEmail.mockReturnValue("owner@b.com");
+    mockGetRequestOrgId.mockReturnValue("org-owner");
+    mockReadAppSecret.mockImplementation(async ({ scope, scopeId }) =>
+      scope === "workspace" && scopeId === "solo:owner@b.com"
+        ? { value: "solo-secret", last4: "cret", updatedAt: 1 }
+        : null,
+    );
+
+    const resolved = await resolveSecretDetailed("SLACK_SIGNING_SECRET");
+
+    expect(resolved.value).not.toBe("solo-secret");
+    expect(
+      mockReadAppSecret.mock.calls.some(
+        (call) => call[0].scopeId === "solo:owner@b.com",
+      ),
     ).toBe(false);
   });
 });

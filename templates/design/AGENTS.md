@@ -41,7 +41,7 @@ Use `pnpm action docs-search --query "<topic>"` or `pnpm action docs-search --sl
 | `open-visual-edit` | Open localhost screens |
 | `get-visual-edit-collaboration` / `update-visual-edit-collaboration` | Share links and previews |
 | `update-visual-edit-preview` | Set/remove public preview URL per screen |
-| `add-localhost-screens` / `update-screen-source` | Add screens; change source mode |
+| `add-localhost-screens` / `update-screen-source` / `capture-screen-to-canvas` | Add screens; change source mode; Interact capture |
 | `add-session-replay-screenshots-to-board` | Place private replay captures |
 | `stage-journey-canvas-frames` | Stage storyboard PNGs |
 | `discard-journey-canvas-frame-import` | Discard staged storyboard import |
@@ -89,3 +89,9 @@ Use `pnpm action docs-search --query "<topic>"` or `pnpm action docs-search --sl
 Before building common workspace or agent UI, read `agent-native-toolkit`; read `customizing-agent-native` before adapting shared UI. Editor behavior lives in `app/pages/design-editor/commands/*.ts`; read `design-editor-architecture` before changing it.
 
 Search with `rg --hidden --follow`.
+
+## Actions for outside agents
+
+| Action | Purpose |
+| --- | --- |
+| `read-link-summary` | A design link's title for another app's link card, only if the caller can open it |

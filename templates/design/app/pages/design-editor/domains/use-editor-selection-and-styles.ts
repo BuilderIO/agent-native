@@ -414,6 +414,15 @@ export function useEditorSelectionAndStyles({
     [],
   );
 
+  const extensionScreens = useMemo(
+    () =>
+      files.map((file) => ({
+        id: file.id,
+        filename: file.filename,
+        fileType: file.fileType,
+      })),
+    [files],
+  );
   const designExtensionContext = useMemo<DesignExtensionSlotContext>(
     () => ({
       designId: id ?? "",
@@ -424,11 +433,7 @@ export function useEditorSelectionAndStyles({
       activeContent,
       viewMode,
       zoom,
-      screens: files.map((file) => ({
-        id: file.id,
-        filename: file.filename,
-        fileType: file.fileType,
-      })),
+      screens: extensionScreens,
       selectedScreenIds,
       selectedElement,
       mode,
@@ -445,7 +450,7 @@ export function useEditorSelectionAndStyles({
       activeTool,
       applyFileContentUpdate,
       design?.title,
-      files,
+      extensionScreens,
       handleAssetInserted,
       id,
       mode,
@@ -470,6 +475,14 @@ export function useEditorSelectionAndStyles({
       } = {},
     ) => {
       const run = () => {
+        const focused = document.activeElement;
+        if (
+          focused instanceof HTMLInputElement &&
+          isUserOriginatedSelectionIntent(intent) &&
+          focused.closest('[data-design-chrome-region="right-panel"]')
+        ) {
+          focused.blur();
+        }
         if (
           isUserOriginatedSelectionIntent(intent) &&
           !(intent?.additive || intent?.shiftKey || shiftKeyHeldRef.current)
@@ -622,7 +635,9 @@ export function useEditorSelectionAndStyles({
   const handleScreenElementHover = useCallback(
     (screenId: string, info: ElementInfo | null) => {
       if (isWheelCameraGestureActive()) return;
-      const projection = getCodeLayerProjectionForScreen(screenId);
+      const projection = info
+        ? getCodeLayerProjectionForScreen(screenId)
+        : null;
       const nextHovered = info
         ? projection
           ? canonicalizeElementInfoFromProjection(projection, info)

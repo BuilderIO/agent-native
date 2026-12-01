@@ -41,45 +41,151 @@ async function agentContext(page: Page) {
     appPath("/_agent-native/application-state/design-selection"),
   );
   expect(response.ok()).toBe(true);
-  return (await response.json()) as { mode?: string; activeTool?: string };
+  return (await response.json()) as {
+    mode?: string;
+    activeTool?: string;
+    leftPanel?: string;
+  };
 }
 
 test.describe("floating toolbar", () => {
-  test("offers Move, Frame, Shapes, Text, Pen and Comment, each with the menu it needs, and no Agent", async ({
+  for (const width of [320, 768]) {
+    test(`all dock controls receive pointer hits at ${width}px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await gotoEditor(page, await readSeedDesignId());
+      const dock = page.locator(TOOLBAR);
+      const zoom = dock.getByRole("button", { name: /^\d+%$/ });
+      await expect(zoom).toBeVisible();
+      const obstructed = await dock.getByRole("button").evaluateAll((buttons) =>
+        buttons
+          .filter((button) => {
+            const rect = button.getBoundingClientRect();
+            const hit = document.elementFromPoint(
+              rect.x + rect.width / 2,
+              rect.y + rect.height / 2,
+            );
+            return !button.contains(hit);
+          })
+          .map(
+            (button) => button.getAttribute("aria-label") || button.textContent,
+          ),
+      );
+      expect(obstructed).toEqual([]);
+      await zoom.click();
+      const input = page.getByRole("textbox", { name: "Zoom percentage" });
+      await input.fill("75%");
+      await input.press("Enter");
+      await expect(zoom).toHaveText("75%");
+    });
+  }
+
+  async function foldedEntries(page: Page) {
+    const more = page
+      .locator(TOOLBAR)
+      .getByRole("button", { name: "More tools", exact: true });
+    await expect(more).toHaveAttribute("aria-haspopup", "menu");
+    await more.click();
+    const entries = await page
+      .locator("[data-overflow-entry]")
+      .evaluateAll((rows) =>
+        rows.map((row) => row.getAttribute("data-overflow-entry")),
+      );
+    await page.keyboard.press("Escape");
+    return entries;
+  }
+
+  const DESIGN_TOOLS = [
+    "move",
+    "frame",
+    "shapes",
+    "text",
+    "pen",
+    "ask-agent",
+    "comment",
+  ];
+
+  test("at 1024px the toolbar stays one row and folds what does not fit into More tools", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1024, height: 900 });
+    await gotoEditor(page, await readSeedDesignId());
+    const toolbar = page.locator(TOOLBAR);
+    await expect(toolbar).toHaveAttribute(
+      "data-design-toolbar-layout",
+      "folded",
+    );
+    for (const name of ["Move", "Design", "Interact"]) {
+      await expect(
+        toolbar.getByRole("button", { name, exact: true }),
+      ).toBeVisible();
+    }
+    await expect(toolbar.getByRole("button", { name: /^\d+%$/ })).toBeVisible();
+    expect((await toolbar.boundingBox())?.height).toBeLessThan(64);
+    expect(
+      await toolbar.evaluate(
+        (element) => element.scrollWidth <= element.clientWidth,
+      ),
+    ).toBe(true);
+
+    const shown = await toolbarGroups(page);
+    const folded = await foldedEntries(page);
+    expect(folded.length).toBeGreaterThan(0);
+    expect([...shown, ...folded]).toEqual(DESIGN_TOOLS);
+  });
+
+  // oracle-change: at 768px the canvas gap between the open panels is narrower than Move, More tools, zoom and the mode switch, so after folding every tool the toolbar wraps instead of scrolling controls out of reach.
+  test("at 768px every tool folds into More tools and the toolbar wraps rather than scrolls", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 768, height: 900 });
+    await gotoEditor(page, await readSeedDesignId());
+    const toolbar = page.locator(TOOLBAR);
+    await expect(toolbar).toHaveAttribute(
+      "data-design-toolbar-layout",
+      "wrapped",
+    );
+    for (const name of ["Move", "Design", "Interact"]) {
+      await expect(
+        toolbar.getByRole("button", { name, exact: true }),
+      ).toBeVisible();
+    }
+    expect(
+      await toolbar.evaluate(
+        (element) => element.scrollWidth <= element.clientWidth,
+      ),
+    ).toBe(true);
+
+    expect(await toolbarGroups(page)).toEqual(["move"]);
+    expect(["move", ...(await foldedEntries(page))]).toEqual(DESIGN_TOOLS);
+  });
+
+  // oracle-change: Ask agent is a toolbar button between Pen and Comment (ENG-14611), so the toolbar no longer has zero agent controls.
+  test("offers Move, Frame, Shapes, Text, Pen, Ask agent and Comment, each with the menu it needs", async ({
     page,
   }) => {
     await gotoEditor(page, await readSeedDesignId());
 
-    expect(await toolbarGroups(page)).toEqual([
-      "move",
-      "frame",
-      "shapes",
-      "text",
-      "pen",
-      "comment",
-    ]);
-    await expect(
-      page.locator(TOOLBAR).getByRole("button", { name: /agent/i }),
-    ).toHaveCount(0);
+    expect(await toolbarGroups(page)).toEqual(DESIGN_TOOLS);
     expect(await menuOptions(page, "Move")).toEqual(["move", "hand", "scale"]);
     expect(await menuOptions(page, "Frame")).toEqual(["frame", "screen"]);
+    // oracle-change: Shapes lists Rectangle, Ellipse, Line, Arrow to match the Figma toolbar menu.
     expect(await menuOptions(page, "Shapes")).toEqual([
       "rect",
+      "ellipse",
       "line",
       "arrow",
-      "ellipse",
       "polygon",
       "star",
       "image-video",
     ]);
-    // Text, Pen and Comment are one item each, so
-    // they are plain buttons with no menu to open.
-    for (const group of ["Text", "Pen", "Comment"]) {
+    for (const group of ["Text", "Pen", "Ask agent", "Comment"]) {
       await expect(
         page.locator(TOOLBAR).getByRole("button", { name: `${group} options` }),
       ).toHaveCount(0);
     }
-    for (const name of ["Text", "Pen", "Pin comment"]) {
+    for (const name of ["Text", "Pen", "Ask agent", "Comment"]) {
       await expect(
         page.locator(TOOLBAR).getByRole("button", { name, exact: true }),
       ).toBeVisible();
@@ -139,11 +245,11 @@ test.describe("floating toolbar", () => {
     await expect(move).toHaveAttribute("aria-pressed", "false");
 
     // Frame is its own group: arming it leaves Shapes unarmed.
-    await selectTool(page, "Screen");
+    await selectTool(page, "Page");
     const frameButton = toolbar
       .locator('[data-design-toolbar-group="frame"] button')
       .first();
-    await expect(frameButton).toHaveAttribute("aria-label", "Screen");
+    await expect(frameButton).toHaveAttribute("aria-label", "Page");
     await expect(frameButton).toHaveAttribute("aria-pressed", "true");
     await expect(shapesButton).toHaveAttribute("aria-pressed", "false");
   });
@@ -154,7 +260,7 @@ test.describe("floating toolbar", () => {
     await gotoEditor(page, await readSeedDesignId());
     const toolbar = page.locator(TOOLBAR);
     const comment = toolbar.getByRole("button", {
-      name: "Pin comment",
+      name: "Comment",
       exact: true,
     });
     await expect(comment).toHaveAttribute("aria-pressed", "false");
@@ -164,9 +270,10 @@ test.describe("floating toolbar", () => {
 
     await expect(comment).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator("[data-review-comments-panel]")).toBeVisible();
+    // oracle-change: Comments opens in the right column and leaves the left tab alone, so the published left panel stays File.
     await expect
       .poll(() => agentContext(page))
-      .toMatchObject({ activeTool: "comment", leftPanel: "threads" });
+      .toMatchObject({ activeTool: "comment", leftPanel: "file" });
 
     await page.keyboard.press("c");
     await expect(comment).toHaveAttribute("aria-pressed", "false");
@@ -187,24 +294,34 @@ test.describe("floating toolbar", () => {
     );
   });
 
-  test("Interact has no bottom toolbar, and tool shortcuts arm nothing there", async ({
+  // oracle-change: Interact's bottom toolbar carries its own Select, Ask agent, Comment and Capture controls (ENG-14611); the Design tool groups still leave.
+  test("Interact swaps the Design tools for its own controls in the bottom toolbar, and tool shortcuts arm nothing there", async ({
     page,
   }) => {
     await gotoEditor(page, await readSeedDesignId());
     const interact = page.locator(
-      '[data-design-top-bar] [data-design-mode="interact"]',
+      '[data-design-bottom-toolbar] button[aria-label="Interact"]',
     );
-    await expect(page.locator(TOOLBAR)).toBeVisible();
+    const toolbar = page.locator(TOOLBAR);
+    await expect(toolbar).toBeVisible();
 
     await interact.click();
 
     await expect(interact).toHaveAttribute("aria-pressed", "true");
-    await expect(page.locator(TOOLBAR)).toHaveCount(0);
+    // oracle-change: the bottom toolbar stays in Interact for the mode switch and zoom; only the tool buttons leave.
+    await expect(
+      toolbar.getByRole("button", { name: "Move", exact: true }),
+    ).toHaveCount(0);
+    await expect
+      .poll(() => toolbarGroups(page))
+      .toEqual(["select", "ask-agent", "comment", "capture"]);
     for (const key of ["r", "t", "p", "h", "k", "f"]) {
       await page.keyboard.press(key);
     }
     await expect(interact).toHaveAttribute("aria-pressed", "true");
-    await expect(page.locator(TOOLBAR)).toHaveCount(0);
+    await expect(
+      toolbar.getByRole("button", { name: "Move", exact: true }),
+    ).toHaveCount(0);
     await expect
       .poll(() => agentContext(page))
       .toMatchObject({ mode: "interact", activeTool: "move" });
@@ -223,9 +340,10 @@ test.describe("floating toolbar", () => {
     await expect(move).toBeVisible({ timeout: 30_000 });
 
     await expect(move).toHaveAttribute("aria-pressed", "true");
-    await expect(toolbar.getByRole("button", { name: /agent/i })).toHaveCount(
-      0,
-    );
+    // oracle-change: Ask agent is now a toolbar button (ENG-14611); a stale agent tool link must leave it unpressed rather than absent.
+    await expect(
+      toolbar.getByRole("button", { name: "Ask agent", exact: true }),
+    ).toHaveAttribute("aria-pressed", "false");
     await expect
       .poll(() => agentContext(page))
       .toMatchObject({ activeTool: "move" });

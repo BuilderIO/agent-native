@@ -219,6 +219,7 @@ export function useEditorScreenRendering({
     localhostPreviewTokenQuery,
     remoteVisualEditPending,
     handleScreenExternalContentSnapshot,
+    advanceLocalhostSourceRevision,
     getScreenRootComputedStylesCallback,
   } = editorFilesAndSaving;
   const {
@@ -329,8 +330,13 @@ export function useEditorScreenRendering({
     handleInScreenGradientEditChange,
     statePreviewTarget,
     activeLocalhostRelPath,
-    activeLocalhostSourceSnapshotHtml,
+    activeLocalhostWriteSnapshot,
     handleScreenElementMarqueeSelect,
+    interactCapture: {
+      commentActive: interactCommentActive,
+      commentPinsShown: interactCommentPinsShown,
+      stopComment: stopInteractComment,
+    },
   } = editorLayerActions;
   const { activeLocalhostConnectionId, requestLocalhostWrite } =
     editorSourceAndSync;
@@ -600,7 +606,15 @@ export function useEditorScreenRendering({
       runApplyToSource({
         activeLocalhostConnectionId,
         activeLocalhostRelPath,
-        activeLocalhostSourceSnapshotHtml,
+        snapshot: activeLocalhostWriteSnapshot,
+        onWritten: (previous, versionHash) => {
+          if (activeFile)
+            advanceLocalhostSourceRevision(
+              activeFile.id,
+              previous,
+              versionHash,
+            );
+        },
         canEditDesign,
         id,
         latestActiveContentRef,
@@ -615,7 +629,8 @@ export function useEditorScreenRendering({
       activeFile?.id,
       activeLocalhostConnectionId,
       activeLocalhostRelPath,
-      activeLocalhostSourceSnapshotHtml,
+      activeLocalhostWriteSnapshot,
+      advanceLocalhostSourceRevision,
       requestLocalhostWrite,
       t,
     ],
@@ -623,7 +638,7 @@ export function useEditorScreenRendering({
 
   const zoomLabel = `${Math.round(zoom)}%`;
   const [openZoomControl, setOpenZoomControl] = useState<
-    "toolbar" | "inspector" | "topbar" | null
+    "toolbar" | "inspector" | null
   >(null);
   const zoomInputDigits = String(Math.round(zoom));
   const [zoomInputValue, setZoomInputValue] = useState(zoomInputDigits);
@@ -1147,9 +1162,20 @@ export function useEditorScreenRendering({
             handleScreenElementDblClickText(screen.id, info)
           }
           tweakValues={cssVarValues}
-          pinMode={screenIsActive && pinMode}
-          commentPinsHidden={commentPinsHidden || !screenIsActive}
-          onExitPinMode={handleExitReviewCommentMode}
+          pinMode={
+            screenIsActive &&
+            (mode === "interact" ? interactCommentActive : pinMode)
+          }
+          commentPinsHidden={
+            mode === "interact"
+              ? !(screenIsActive && interactCommentPinsShown)
+              : commentPinsHidden || !screenIsActive
+          }
+          onExitPinMode={
+            mode === "interact"
+              ? stopInteractComment
+              : handleExitReviewCommentMode
+          }
           designId={id}
           reviewCanPost={canCommentDesign}
           reviewCanResolve={canEditDesign}
@@ -1277,6 +1303,9 @@ export function useEditorScreenRendering({
       repromptDraftRequest,
       handleRepromptDraftConsumed,
       handleExitReviewCommentMode,
+      interactCommentActive,
+      interactCommentPinsShown,
+      stopInteractComment,
       layoutGrids,
       t,
     ],

@@ -52,6 +52,44 @@ describe("isKeyboardShortcutTarget", () => {
     expect(isKeyboardShortcutTarget(text)).toBe(true);
   });
 
+  it("lets letters and Escape through a focused button, but not its own keys", () => {
+    const button = document.createElement("button");
+    const link = document.createElement("a");
+    link.href = "/inbox";
+    document.body.append(button, link);
+
+    expect(isKeyboardShortcutTarget(button, "j")).toBe(false);
+    expect(isKeyboardShortcutTarget(link, "k")).toBe(false);
+    expect(isKeyboardShortcutTarget(button, "Escape")).toBe(false);
+    expect(isKeyboardShortcutTarget(button, "Enter")).toBe(true);
+    expect(isKeyboardShortcutTarget(button, " ")).toBe(true);
+    expect(isKeyboardShortcutTarget(button, "ArrowDown")).toBe(true);
+  });
+
+  it("keeps letters and Escape for text entry, menus and dialogs", () => {
+    const input = document.createElement("input");
+    const editor = document.createElement("div");
+    editor.setAttribute("contenteditable", "true");
+    const menu = document.createElement("div");
+    menu.setAttribute("role", "menu");
+    const menuItem = document.createElement("div");
+    menuItem.setAttribute("role", "menuitem");
+    menu.append(menuItem);
+    const dialog = document.createElement("div");
+    dialog.setAttribute("role", "dialog");
+    const dialogButton = document.createElement("button");
+    dialog.append(dialogButton);
+    document.body.append(input, editor, menu, dialog);
+
+    expect(isKeyboardShortcutTarget(input, "j")).toBe(true);
+    expect(isKeyboardShortcutTarget(editor, "j")).toBe(true);
+    expect(isKeyboardShortcutTarget(menuItem, "j")).toBe(true);
+    expect(isKeyboardShortcutTarget(dialogButton, "j")).toBe(true);
+    expect(isKeyboardShortcutTarget(input, "Escape")).toBe(true);
+    expect(isKeyboardShortcutTarget(menuItem, "Escape")).toBe(true);
+    expect(isKeyboardShortcutTarget(dialogButton, "Escape")).toBe(true);
+  });
+
   it("leaves a non-interactive list surface available to shortcuts", () => {
     const row = document.createElement("div");
     row.setAttribute("role", "row");
@@ -184,6 +222,29 @@ describe("useKeyboardShortcuts", () => {
     unmount();
   });
 
+  it("runs a letter shortcut while a clicked toolbar button keeps focus", () => {
+    const handler = vi.fn();
+    const button = document.createElement("button");
+    document.body.append(button);
+    button.focus();
+    const { unmount } = renderHook(() =>
+      useKeyboardShortcuts([{ key: "j", handler }]),
+    );
+    const j = new KeyboardEvent("keydown", {
+      key: "j",
+      bubbles: true,
+      cancelable: true,
+    });
+
+    act(() => {
+      button.dispatchEvent(j);
+    });
+
+    expect(handler).toHaveBeenCalledOnce();
+    expect(j.defaultPrevented).toBe(true);
+    unmount();
+  });
+
   it("keeps Shift strict for shortcuts without a layout-dependent alias", () => {
     const handler = vi.fn();
     const { unmount } = renderHook(() =>
@@ -227,6 +288,45 @@ describe("useSequenceShortcuts", () => {
     expect(handler).toHaveBeenCalledTimes(1);
     expect(terminalKey.defaultPrevented).toBe(true);
     unmount();
+  });
+
+  it("finishes a sequence ahead of a single-key shortcut that registered first", () => {
+    const summarize = vi.fn();
+    const next = vi.fn();
+    const goToInbox = vi.fn();
+    const thread = renderHook(() =>
+      useKeyboardShortcuts([
+        { key: "i", handler: summarize },
+        { key: "j", handler: next },
+      ]),
+    );
+    const layout = renderHook(() =>
+      useSequenceShortcuts([{ keys: ["g", "i"], handler: goToInbox }]),
+    );
+    const press = (key: string) =>
+      window.dispatchEvent(
+        new KeyboardEvent("keydown", { key, cancelable: true }),
+      );
+
+    act(() => {
+      press("g");
+      press("i");
+    });
+    expect(goToInbox).toHaveBeenCalledOnce();
+    expect(summarize).not.toHaveBeenCalled();
+
+    act(() => {
+      press("i");
+    });
+    expect(summarize).toHaveBeenCalledOnce();
+
+    act(() => {
+      press("g");
+      press("j");
+    });
+    expect(next).toHaveBeenCalledOnce();
+    thread.unmount();
+    layout.unmount();
   });
 
   it("does not capture sequence keys from an input", () => {

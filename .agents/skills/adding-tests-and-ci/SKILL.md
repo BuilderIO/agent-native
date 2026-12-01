@@ -42,8 +42,8 @@ its junk patterns. This section covers where it lives and what runs it.
   function, then a component or `.db.test.ts`, then browser E2E last.
   Some E2E suites, such as Design's, run only after merge and cannot fail
   a PR. Do not restate one assertion at several tiers.
-  `design-editor-architecture` covers failing-first proof and mutation
-  audits.
+  `templates/design/.agents/skills/design-editor-architecture/SKILL.md` covers
+  failing-first proof and mutation audits.
 - **A new test joins an existing lane or job.** It never gets a job of its
   own. A changed root `scripts/*.test.ts`, or the test beside a changed
   guard script, runs in `Security guards` through the `script_tests`
@@ -130,7 +130,8 @@ another. With 500 slots CI plans twelve lanes (`LANES` in `ci.yml`): each costs
 - **Leave headroom for work inside a test body.** Booting PGlite or
   importing a server bundle takes several times longer when every core is
   busy, and a different test crosses the limit each run. The shared config
-  allows 30 s; do not add a stricter per-block timeout.
+  allows 30 s, and `guard:no-wall-clock-assertions` rejects a test or hook
+  timeout below the config's.
 - **Give parallel workers separate databases.** A file that opens the
   database without `DATABASE_URL` gets the default directory, whose lock
   admits one process at a time. Core's Vitest setup gives each worker slot
