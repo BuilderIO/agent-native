@@ -45,6 +45,7 @@ const REPLY_PAGE_CHARS = 20_000;
 const FOLLOW_RUN_LIMIT = 50;
 const HISTORY_PAGE_SIZE = 100;
 const MAX_HISTORY_PAGES = 10;
+const RESTART_RESUME_GRACE_MS = 5 * 60_000;
 
 function nowIso() {
   return new Date().toISOString();
@@ -234,6 +235,7 @@ interface T3Run {
   runId?: string;
   ordinal?: number;
   status?: string;
+  completedAt?: string | null;
 }
 
 interface T3Item {
@@ -329,6 +331,56 @@ async function findReplyMessage(
       throw error;
     }
   }
+}
+
+async function readItem(
+  call: T3CodeCall,
+  t3ThreadId: string,
+  itemId: string,
+): Promise<T3Item | undefined> {
+  try {
+    const page = await call<T3ThreadRead>("t3_thread_read", {
+      threadId: t3ThreadId,
+      itemId,
+      runLimit: 1,
+      maxCharsPerItem: 1,
+    });
+    return page.items?.find((item) => item.itemId === itemId);
+  } catch (error) {
+    if (error instanceof T3CodeToolError) return undefined;
+    throw error;
+  }
+}
+
+async function resumedRun(
+  call: T3CodeCall,
+  t3ThreadId: string,
+  read: T3ThreadRead,
+  run: T3Run,
+): Promise<(T3Run & { ordinal: number }) | "pending" | undefined> {
+  if (!run.runId) return undefined;
+  const continuation = await readItem(
+    call,
+    t3ThreadId,
+    `turn-item:message:${encodeURIComponent(`message:restart-continuation:${run.runId}`)}`,
+  );
+  if (continuation?.runId) {
+    const resumed = read.recentRuns?.find(
+      (entry) => entry.runId === continuation.runId,
+    );
+    return typeof resumed?.ordinal === "number" &&
+      resumed.ordinal > (run.ordinal ?? Infinity)
+      ? { ...resumed, ordinal: resumed.ordinal }
+      : undefined;
+  }
+  const stoppedAt = Date.parse(run.completedAt ?? "");
+  if (!(Date.now() - stoppedAt < RESTART_RESUME_GRACE_MS)) return undefined;
+  const restarted = await readItem(
+    call,
+    t3ThreadId,
+    `turn-item:run:${encodeURIComponent(run.runId)}:signal:server-recovery`,
+  );
+  return restarted ? "pending" : undefined;
 }
 
 async function readReply(
@@ -461,13 +513,20 @@ async function followRequest(
     runLimit: FOLLOW_RUN_LIMIT,
     limit: 20,
   });
-  const run = ourRun(read, row.baseRunOrdinal ?? 0);
+  let run = ourRun(read, row.baseRunOrdinal ?? 0);
+  let resumed: Awaited<ReturnType<typeof resumedRun>> = undefined;
+  while (run && FAILED.has(run.status ?? "")) {
+    resumed = await resumedRun(call, t3ThreadId, read, run);
+    if (!resumed || resumed === "pending") break;
+    run = resumed;
+    await updateRequest(row.id, { baseRunOrdinal: resumed.ordinal - 1 });
+  }
   const title = read.thread?.title ?? row.t3ThreadTitle;
   const link = threadLinkFrom(read) ?? row.t3ThreadLink;
   const waiting =
     read.thread?.status === "waiting" ||
     (read.thread?.pendingRequestCount ?? 0) > 0;
-  if (!run || RUNNING.has(run.status ?? "")) {
+  if (!run || RUNNING.has(run.status ?? "") || resumed === "pending") {
     const status = waiting ? "needs-you" : "working";
     if (
       status !== row.status ||
