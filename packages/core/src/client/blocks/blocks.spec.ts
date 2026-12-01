@@ -13,6 +13,7 @@ import {
   attributeValue,
   childCodeFenceFields,
   serializeChildCodeFenceFields,
+  restoreMdxExpressionSource,
   type MdxAttrNode,
   type MdxJsxNode,
 } from "./mdx.js";
@@ -320,5 +321,93 @@ describe("agent schema export", () => {
     expect(ref).toContain("block");
     expect(ref).toContain("`body`");
     expect(ref).toContain("An emphasized note.");
+  });
+});
+
+function templateCodeAttribute(
+  source: string,
+  parsedCode: string,
+): MdxAttrNode {
+  const start = source.indexOf("`") + 1;
+  const end = source.lastIndexOf("`");
+  return {
+    type: "mdxJsxAttribute",
+    name: "code",
+    value: {
+      type: "mdxJsxAttributeValueExpression",
+      value: `\`${parsedCode}\``,
+      data: {
+        estree: {
+          type: "Program",
+          start: start - 1,
+          end: end + 1,
+          body: [
+            {
+              type: "ExpressionStatement",
+              expression: {
+                type: "TemplateLiteral",
+                expressions: [],
+                quasis: [
+                  {
+                    type: "TemplateElement",
+                    start,
+                    end,
+                    value: { raw: parsedCode, cooked: parsedCode },
+                  },
+                ],
+              },
+            },
+          ],
+        },
+      },
+    },
+  };
+}
+
+describe("restoreMdxExpressionSource", () => {
+  it("puts back the indentation remark-mdx strips from template literal lines", () => {
+    const code = [
+      "run({",
+      "  step: 1,",
+      "    nested: true,",
+      "\tdone: true,",
+      "});",
+    ].join("\n");
+    const source = `<CodeTabs code={\`${code}\`} />`;
+    const attr = templateCodeAttribute(
+      source,
+      code.replace(/^(?: {1,2}|\t)/gm, ""),
+    );
+    const node: MdxJsxNode = {
+      type: "mdxJsxFlowElement",
+      name: "CodeTabs",
+      attributes: [attr],
+      children: [],
+    };
+
+    restoreMdxExpressionSource({ type: "root", children: [node] }, source);
+
+    expect(attributeValue(attr)).toBe(code);
+    expect(attr.value).toMatchObject({ value: `\`${code}\`` });
+  });
+
+  it("leaves expressions alone when the source differs by more than indentation", () => {
+    const source = "> <CodeTabs code={`in\n>     quote`} />";
+    const attr = templateCodeAttribute(source, "in\n  quote");
+
+    restoreMdxExpressionSource(
+      {
+        type: "root",
+        children: [
+          {
+            type: "blockquote",
+            children: [{ type: "mdxJsxFlowElement", attributes: [attr] }],
+          },
+        ],
+      },
+      source,
+    );
+
+    expect(attributeValue(attr)).toBe("in\n  quote");
   });
 });

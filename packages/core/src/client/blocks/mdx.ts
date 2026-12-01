@@ -176,6 +176,100 @@ export function createAttrReader(node: MdxJsxNode): BlockAttrReader {
   };
 }
 
+const TEMPLATE_ESCAPES = new Map([
+  ["b", "\b"],
+  ["f", "\f"],
+  ["n", "\n"],
+  ["r", "\r"],
+  ["t", "\t"],
+  ["v", "\v"],
+  ["0", "\0"],
+  ["\n", ""],
+]);
+
+function isTreeObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}
+
+function sourceSpan(
+  node: Record<string, unknown>,
+  source: string,
+): string | undefined {
+  return typeof node.start === "number" && typeof node.end === "number"
+    ? source.slice(node.start, node.end)
+    : undefined;
+}
+
+function withoutIndentation(text: string): string {
+  return text.replace(/^[ \t]+/gm, "");
+}
+
+function differsOnlyInIndentation(original: string, parsed: string): boolean {
+  return withoutIndentation(original) === withoutIndentation(parsed);
+}
+
+function cookTemplateText(raw: string): string {
+  return raw.replace(
+    /\\(u\{[\da-fA-F]+\}|u[\da-fA-F]{4}|x[\da-fA-F]{2}|[\s\S])/g,
+    (_match, escape: string) =>
+      escape.length > 1
+        ? String.fromCodePoint(
+            Number.parseInt(escape.replace(/[ux{}]/g, ""), 16),
+          )
+        : (TEMPLATE_ESCAPES.get(escape) ?? escape),
+  );
+}
+
+function restoreTemplateElements(node: unknown, source: string): void {
+  if (Array.isArray(node)) {
+    for (const item of node) restoreTemplateElements(item, source);
+    return;
+  }
+  if (!isTreeObject(node)) return;
+  if (node.type === "TemplateElement") {
+    const parsed = node.value as EstreeTemplateElement["value"];
+    const original = sourceSpan(node, source)?.replace(/\r\n?/g, "\n");
+    if (
+      original !== undefined &&
+      typeof parsed?.raw === "string" &&
+      cookTemplateText(parsed.raw) === parsed.cooked &&
+      differsOnlyInIndentation(original, parsed.raw)
+    ) {
+      node.value = { raw: original, cooked: cookTemplateText(original) };
+    }
+    return;
+  }
+  for (const [key, child] of Object.entries(node)) {
+    if (key !== "loc" && key !== "range")
+      restoreTemplateElements(child, source);
+  }
+}
+
+export function restoreMdxExpressionSource(
+  node: unknown,
+  source: string,
+): void {
+  if (Array.isArray(node)) {
+    for (const item of node) restoreMdxExpressionSource(item, source);
+    return;
+  }
+  if (!isTreeObject(node)) return;
+  const estree = isTreeObject(node.data) ? node.data.estree : undefined;
+  if (isTreeObject(estree) && typeof node.value === "string") {
+    const original = sourceSpan(estree, source);
+    if (
+      original !== undefined &&
+      differsOnlyInIndentation(original, node.value)
+    ) {
+      node.value = original;
+    }
+    restoreTemplateElements(estree, source);
+  }
+  restoreMdxExpressionSource(node.attributes, source);
+  restoreMdxExpressionSource(node.children, source);
+  if (isTreeObject(node.value)) restoreMdxExpressionSource(node.value, source);
+}
+
 type MdxCodeNode = {
   type?: unknown;
   lang?: unknown;
