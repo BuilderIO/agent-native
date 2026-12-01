@@ -879,7 +879,7 @@ async function ensureDesignIntact() {
 async function reseedAfterDirtyDesign(actionName: string) {
   const dirtyId = designId;
   try {
-    await postAction("delete-design", { id: dirtyId });
+    await postUiAction(baseUrl, "delete-design", { id: dirtyId });
     seededDesignId = undefined;
     designId = await seedAndMaybeKeep();
     screenCount = await readScreenCount(designId);
