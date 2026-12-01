@@ -327,6 +327,7 @@ describe("agent schema export", () => {
 function templateCodeAttribute(
   source: string,
   parsedCode: string,
+  parsedCooked = parsedCode,
 ): MdxAttrNode {
   const start = source.indexOf("`") + 1;
   const end = source.lastIndexOf("`");
@@ -352,7 +353,7 @@ function templateCodeAttribute(
                     type: "TemplateElement",
                     start,
                     end,
-                    value: { raw: parsedCode, cooked: parsedCode },
+                    value: { raw: parsedCode, cooked: parsedCooked },
                   },
                 ],
               },
@@ -360,6 +361,16 @@ function templateCodeAttribute(
           ],
         },
       },
+    },
+  };
+}
+
+function templateExpression(quasis: unknown[], value = "") {
+  return {
+    type: "mdxFlowExpression",
+    value,
+    data: {
+      estree: { type: "Program", body: [{ type: "TemplateLiteral", quasis }] },
     },
   };
 }
@@ -378,10 +389,20 @@ describe("restoreMdxExpressionSource", () => {
       source,
       code.replace(/^(?: {1,2}|\t)/gm, ""),
     );
+    const id: MdxAttrNode = {
+      type: "mdxJsxAttribute",
+      name: "id",
+      value: "tabs",
+    };
+    const wrap: MdxAttrNode = {
+      type: "mdxJsxAttribute",
+      name: "wrap",
+      value: null,
+    };
     const node: MdxJsxNode = {
       type: "mdxJsxFlowElement",
       name: "CodeTabs",
-      attributes: [attr],
+      attributes: [id, attr, wrap],
       children: [],
     };
 
@@ -389,6 +410,88 @@ describe("restoreMdxExpressionSource", () => {
 
     expect(attributeValue(attr)).toBe(code);
     expect(attr.value).toMatchObject({ value: `\`${code}\`` });
+    expect(id.value).toBe("tabs");
+    expect(wrap.value).toBeNull();
+  });
+
+  it("reads escapes in template literals the way JavaScript does", () => {
+    const code = [
+      "a\\b\\f\\n\\r\\t\\v\\0",
+      "  \\u0041\\u{1F600}\\x41",
+      "    \\`\\$\\\\ \\",
+      "  end",
+    ].join("\n");
+    const source = `<CodeTabs code={\`${code}\`} />`;
+    const attr = templateCodeAttribute(
+      source,
+      code.replace(/^ {1,2}/gm, ""),
+      "a\b\f\n\r\t\v\0\nA\u{1F600}A\n  `$\\ end",
+    );
+
+    restoreMdxExpressionSource(attr, source);
+
+    expect(attributeValue(attr)).toBe(
+      "a\b\f\n\r\t\v\0\n  A\u{1F600}A\n    `$\\   end",
+    );
+  });
+
+  it("reads CRLF and CR line endings as the parser reports them", () => {
+    const source =
+      "<CodeTabs code={`run({\r\n  step: 1,\r    done: true,\n});`} />";
+    const attr = templateCodeAttribute(
+      source,
+      "run({\nstep: 1,\n  done: true,\n});",
+    );
+
+    restoreMdxExpressionSource(attr, source);
+
+    expect(attributeValue(attr)).toBe(
+      "run({\n  step: 1,\n    done: true,\n});",
+    );
+  });
+
+  it("only reads the source for nodes with both offsets", () => {
+    const source = "a\n  b";
+    const quasis = [{}, { start: 0 }, { end: source.length }].map(
+      (offsets) => ({
+        type: "TemplateElement",
+        ...offsets,
+        value: { raw: "a\nb", cooked: "a\nb" },
+      }),
+    );
+    const expression = templateExpression(quasis, "`a\nb`");
+
+    restoreMdxExpressionSource(expression, source);
+
+    expect(expression.value).toBe("`a\nb`");
+    expect(quasis.map((quasi) => quasi.value.raw)).toEqual([
+      "a\nb",
+      "a\nb",
+      "a\nb",
+    ]);
+  });
+
+  it("keeps template text it cannot read back exactly", () => {
+    const uncooked = "\\8\n  b";
+    const source = `${uncooked}a  b`;
+    const quasis = [
+      {
+        type: "TemplateElement",
+        start: 0,
+        end: uncooked.length,
+        value: { raw: "\\8\nb", cooked: null },
+      },
+      {
+        type: "TemplateElement",
+        start: uncooked.length,
+        end: source.length,
+        value: { raw: "a b", cooked: "a b" },
+      },
+    ];
+
+    restoreMdxExpressionSource(templateExpression(quasis), source);
+
+    expect(quasis.map((quasi) => quasi.value.raw)).toEqual(["\\8\nb", "a b"]);
   });
 
   it("leaves expressions alone when the source differs by more than indentation", () => {
@@ -409,5 +512,6 @@ describe("restoreMdxExpressionSource", () => {
     );
 
     expect(attributeValue(attr)).toBe("in\n  quote");
+    expect(attr.value).toMatchObject({ value: "`in\n  quote`" });
   });
 });

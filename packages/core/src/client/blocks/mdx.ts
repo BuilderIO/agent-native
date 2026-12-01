@@ -221,17 +221,12 @@ function cookTemplateText(raw: string): string {
 }
 
 function restoreTemplateElements(node: unknown, source: string): void {
-  if (Array.isArray(node)) {
-    for (const item of node) restoreTemplateElements(item, source);
-    return;
-  }
   if (!isTreeObject(node)) return;
   if (node.type === "TemplateElement") {
-    const parsed = node.value as EstreeTemplateElement["value"];
+    const parsed = node.value as { raw: string; cooked?: string | null };
     const original = sourceSpan(node, source)?.replace(/\r\n?/g, "\n");
     if (
       original !== undefined &&
-      typeof parsed?.raw === "string" &&
       cookTemplateText(parsed.raw) === parsed.cooked &&
       differsOnlyInIndentation(original, parsed.raw)
     ) {
@@ -239,9 +234,8 @@ function restoreTemplateElements(node: unknown, source: string): void {
     }
     return;
   }
-  for (const [key, child] of Object.entries(node)) {
-    if (key !== "loc" && key !== "range")
-      restoreTemplateElements(child, source);
+  for (const child of Object.values(node)) {
+    restoreTemplateElements(child, source);
   }
 }
 
@@ -267,7 +261,7 @@ export function restoreMdxExpressionSource(
   }
   restoreMdxExpressionSource(node.attributes, source);
   restoreMdxExpressionSource(node.children, source);
-  if (isTreeObject(node.value)) restoreMdxExpressionSource(node.value, source);
+  restoreMdxExpressionSource(node.value, source);
 }
 
 type MdxCodeNode = {
