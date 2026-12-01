@@ -697,6 +697,10 @@ function ProvidersInner({
       ) : null}
       <WriteFailureToaster />
       {toaster}
+      <RuntimeConfigNotice />
+      {showEnvironmentBadge ? (
+        <EnvironmentBadge showProduction={showProductionEnvironmentBadge} />
+      ) : null}
     </>
   );
   const localizedChildren =
@@ -726,11 +730,7 @@ function ProvidersInner({
       {ownsDocument ? (
         <DocumentTitleGuard fallbackTitle={documentTitleFallback} />
       ) : null}
-      <RuntimeConfigNotice />
       <RoutedAppEnhancements settingsShortcut={settingsShortcut} />
-      {showEnvironmentBadge ? (
-        <EnvironmentBadge showProduction={showProductionEnvironmentBadge} />
-      ) : null}
     </TooltipProvider>
   );
 

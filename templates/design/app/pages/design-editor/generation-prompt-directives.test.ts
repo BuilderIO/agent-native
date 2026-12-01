@@ -101,6 +101,8 @@ describe("designTemplateRefinementDirectives", () => {
     expect(text).toContain("import-from-url");
     expect(text).toContain("do not call `generate-design`");
     expect(text).not.toContain("When calling `generate-design`");
+    expect(text).toContain("smaller sequential batches");
+    expect(text).not.toContain("exactly once before editing");
     expect(text).not.toContain("Use the `generate-design");
   });
 });

@@ -342,8 +342,11 @@ function TokenCombobox({
       return false;
     }
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      if (!rows.length) {
+        closeList();
+        return false;
+      }
       event.preventDefault();
-      if (!rows.length) return true;
       const step = event.key === "ArrowDown" ? 1 : rows.length - 1;
       setActive((activeIndex + step) % rows.length);
       return true;

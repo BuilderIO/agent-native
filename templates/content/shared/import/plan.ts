@@ -12,12 +12,28 @@ import {
   planNotionExport,
   prepareNotionMarkdown,
 } from "./notion-export";
-import { isMarkdownFilePath } from "./paths";
+import {
+  importFileFormat,
+  importImageMediaType,
+  isImportImageMediaType,
+  isMarkdownFilePath,
+} from "./paths";
 import type {
   ImportAssetRequest,
   ImportAssetResolution,
   ImportedPage,
+  WikiLinkResolution,
 } from "./types";
+import {
+  type ExistingWikiPage,
+  frontmatterAliases,
+  matchWikiLink,
+  type WikiLink,
+  type WikiLinkIndex,
+  wikiLinkIndex,
+} from "./wiki-links";
+
+export { importFileFormat, importImageMediaType, isImportImageMediaType };
 
 export const MAX_IMPORT_FILES = 500;
 export const MAX_IMPORT_MARKDOWN_BYTES = 1024 * 1024;
@@ -26,16 +42,6 @@ export const MAX_IMPORT_IMAGE_BYTES = 10 * 1024 * 1024;
 export const MAX_IMPORT_ATTACHMENT_BYTES = 25 * 1024 * 1024;
 /** The editor's full-body snapshot limit; a larger page could not be saved. */
 export const MAX_IMPORT_PAGE_CHARACTERS = 500_000;
-
-const IMAGE_MEDIA_TYPES = new Map([
-  ["png", "image/png"],
-  ["jpg", "image/jpeg"],
-  ["jpeg", "image/jpeg"],
-  ["gif", "image/gif"],
-  ["webp", "image/webp"],
-  ["avif", "image/avif"],
-  ["svg", "image/svg+xml"],
-]);
 
 const ATTACHMENT_MEDIA_TYPES = new Map([
   ["pdf", "application/pdf"],
@@ -79,10 +85,6 @@ export function normalizeImportPath(name: string): string | null {
   return segments.length ? segments.join("/") : null;
 }
 
-export function importFileFormat(path: string): string | null {
-  return /\.([a-z0-9]+)$/i.exec(path)?.[1]?.toLowerCase() ?? null;
-}
-
 export function importFileKind(path: string): ImportFileKind {
   if (isMarkdownFilePath(path)) return "markdown";
   if (importImageMediaType(path)) return "image";
@@ -92,16 +94,6 @@ export function importFileKind(path: string): ImportFileKind {
 export function importAttachmentMediaType(path: string): string | null {
   const format = importFileFormat(path);
   return format ? (ATTACHMENT_MEDIA_TYPES.get(format) ?? null) : null;
-}
-
-/** Image types a page can show, as stored by the editor upload path. */
-export function isImportImageMediaType(mediaType: string): boolean {
-  return [...IMAGE_MEDIA_TYPES.values()].includes(mediaType.toLowerCase());
-}
-
-export function importImageMediaType(path: string): string | null {
-  const format = importFileFormat(path);
-  return format ? (IMAGE_MEDIA_TYPES.get(format) ?? null) : null;
 }
 
 /** A `data:` URL's payload, or null when it has no comma to start one. */
@@ -199,6 +191,7 @@ export interface PlannedImportPage {
   /** Every asset the page needs uploaded, once each, by picked file path. */
   uploads: ImportAssetRequest[];
   fileMatches: ReadonlyMap<string, string>;
+  wiki: (link: WikiLink) => WikiLinkResolution;
 }
 
 interface ImportFilePaths {
@@ -231,6 +224,7 @@ export function planMarkdownPages(input: {
   markdown: Array<{ path: string; text: string }>;
   imagePaths: ReadonlySet<string>;
   attachmentPaths?: ReadonlySet<string>;
+  existingPages?: ReadonlyMap<string, readonly ExistingWikiPage[]>;
 }): {
   pages: PlannedImportPage[];
   tooLarge: string[];
@@ -289,6 +283,17 @@ export function planMarkdownPages(input: {
     if (draft) drafts.set(path, draft);
   }
   const importing = new Set(drafts.keys());
+  const aliases = new Map<string, string[]>();
+  for (const [path, draft] of drafts) {
+    const names = frontmatterAliases(draft.frontmatter.unmapped);
+    if (names.length) aliases.set(path, names);
+  }
+  const wikiIndex = wikiLinkIndex({
+    notes: drafts.keys(),
+    files: [...files.images, ...files.attachments],
+    aliases,
+    pages: input.existingPages,
+  });
   const parents = new Map<string, string>();
   for (const [path, candidates] of notion?.parentCandidates ?? []) {
     const parent = chooseParent(path, candidates, drafts);
@@ -300,7 +305,9 @@ export function planMarkdownPages(input: {
   while (stale.length > 0) {
     for (const path of stale) {
       const draft = drafts.get(path);
-      if (draft) planned.set(path, planPage(path, draft, importing, files));
+      if (draft) {
+        planned.set(path, planPage(path, draft, importing, files, wikiIndex));
+      }
     }
     const dropped = stale.filter(
       (path) =>
@@ -362,7 +369,9 @@ function chooseParent(
       .get(candidate)
       ?.slots.some(
         (slot) =>
-          slot.reference.kind === "relative" && slot.reference.path === path,
+          slot.role !== "wiki" &&
+          slot.reference.kind === "relative" &&
+          slot.reference.path === path,
       ),
   );
   if (linking) return linking;
@@ -386,10 +395,12 @@ function planPage(
   draft: MarkdownImportDraft,
   importing: ReadonlySet<string>,
   files: ImportFilePaths,
+  wikiIndex: WikiLinkIndex,
 ): { page: PlannedImportPage; linked: Set<string> } {
   const uploads = new Map<string, ImportAssetRequest>();
   const fileMatches = new Map<string, string>();
   const linked = new Set<string>();
+  const wiki = (link: WikiLink) => matchWikiLink(wikiIndex, link, path);
   const preview = finalizeMarkdownImport(
     draft,
     {
@@ -419,6 +430,7 @@ function planPage(
         linked.add(target);
         return target;
       },
+      wiki,
     },
     "preview",
   );
@@ -430,6 +442,7 @@ function planPage(
       preview,
       uploads: [...uploads.values()],
       fileMatches,
+      wiki,
     },
     linked,
   };
@@ -461,6 +474,7 @@ export function finalizePlannedPage(
         return url ? { status: "resolved", url } : { status: "missing" };
       },
       link: resolved.pageHref,
+      wiki: page.wiki,
       unhostedUrl: withoutQuery,
     },
     "apply",

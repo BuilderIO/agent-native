@@ -19,6 +19,18 @@ vi.mock("@agent-native/core/client/hooks", () => ({
           fileType: "html",
           content: "<main>Preview</main>",
         },
+        {
+          id: "screen-2",
+          filename: "pricing.html",
+          fileType: "html",
+          content: "<main>Pricing</main>",
+        },
+        {
+          id: "board",
+          filename: "__board__.html",
+          fileType: "html",
+          content: "<body></body>",
+        },
       ],
     },
     isLoading: false,
@@ -122,9 +134,14 @@ vi.mock("../components/design/design-canvas/local-runtime", () => ({
   withNativeShaderRuntime: (html: string) => html,
 }));
 
+import { prettyScreenName } from "@/lib/screen-names";
+
 import Present from "./Present";
 import {
+  PRESENT_FORWARDED_KEY_MESSAGE,
+  readPresentForwardedKey,
   resolvePresentEscapeAction,
+  resolvePresentLinkTarget,
   shouldBlockPresentPageNavigation,
 } from "./present-review-state";
 
@@ -178,6 +195,24 @@ describe("present review keyboard state", () => {
   });
 });
 
+describe("links between screens in presentation mode", () => {
+  const screens = ["index.html", "pricing.html"];
+  const link = (screen: string) => ({ type: "prototype-navigate", screen });
+
+  it("targets the screen a link names, with or without its extension", () => {
+    expect(resolvePresentLinkTarget(screens, link("pricing.html"))).toBe(1);
+    expect(resolvePresentLinkTarget(screens, link("./Pricing"))).toBe(1);
+  });
+
+  it("stays put for a path no screen has and for other messages", () => {
+    expect(resolvePresentLinkTarget(screens, link("missing.html"))).toBeNull();
+    expect(resolvePresentLinkTarget(screens, link(""))).toBeNull();
+    expect(
+      resolvePresentLinkTarget(screens, { screen: "pricing.html" }),
+    ).toBeNull();
+  });
+});
+
 describe("Present review embed mode", () => {
   beforeEach(() => {
     mocks.reviewEmbedSearch = "";
@@ -216,5 +251,44 @@ describe("Present review embed mode", () => {
     expect(markup).toContain("review.presentComments");
     expect(markup).toContain("review-comments-panel");
     expect(markup).toContain("review-canvas-pins");
+  });
+});
+
+describe("Present pages", () => {
+  beforeEach(() => {
+    mocks.reviewEmbedSearch = "";
+    mocks.reviewQuery.mockReset().mockReturnValue({ data: { comments: [] } });
+  });
+
+  it("pages through screens only, never the board file", () => {
+    const markup = renderToStaticMarkup(createElement(Present));
+    const pageButtons = markup.match(/<button[^>]*aria-label="[^"]*"/g) ?? [];
+
+    expect(pageButtons).toHaveLength(2);
+    expect(markup).toContain(
+      `aria-label="${prettyScreenName("pricing.html")}"`,
+    );
+    expect(markup).not.toContain("__board__");
+  });
+
+  it("forwards navigation keys out of the sandboxed prototype frame", () => {
+    const markup = renderToStaticMarkup(createElement(Present));
+
+    expect(markup).toContain("data-agent-native-present-keys");
+    expect(
+      readPresentForwardedKey({
+        type: PRESENT_FORWARDED_KEY_MESSAGE,
+        key: "ArrowRight",
+      }),
+    ).toBe("ArrowRight");
+    expect(
+      readPresentForwardedKey({
+        type: PRESENT_FORWARDED_KEY_MESSAGE,
+        key: "ArrowDown",
+      }),
+    ).toBeNull();
+    expect(
+      readPresentForwardedKey({ type: "other", key: "Escape" }),
+    ).toBeNull();
   });
 });
