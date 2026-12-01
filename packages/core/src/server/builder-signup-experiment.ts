@@ -19,7 +19,7 @@ import {
 import { z } from "zod";
 
 import { getAppConfig } from "../app-config/index.js";
-import { DESIGN_BUILDER_HEADLESS_AUTH_FLAG } from "../feature-flags/registry.js";
+import { AN_STUDIO_FLAG } from "../feature-flags/registry.js";
 import { isFeatureFlagEnabled } from "../feature-flags/store.js";
 import { trackingIdentityProperties } from "../observability/tracking-identity.js";
 import {
@@ -57,7 +57,7 @@ const SIGNUP_READINESS_REFRESH_WINDOW_MS = 60_000;
 async function builderTermsHidden(): Promise<boolean> {
   return (
     Boolean(getAppConfig().onboarding.builderHeadlessAuthSecret) &&
-    (await isFeatureFlagEnabled(DESIGN_BUILDER_HEADLESS_AUTH_FLAG))
+    (await isFeatureFlagEnabled(AN_STUDIO_FLAG))
   );
 }
 

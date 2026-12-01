@@ -22,11 +22,11 @@ vi.mock("../server/db/index.js", () => ({ schema: {} }));
 vi.mock("../server/lib/design-data-mutation.js", () => ({
   mutateDesignData: vi.fn(async () => undefined),
 }));
-vi.mock("../server/lib/design-app-projects.js", () => ({
-  requireDesignAppProjects: async () => {
+vi.mock("../server/lib/an-studio.js", () => ({
+  requireAnStudio: async () => {
     if (!(await mocks.enabled())) {
       throw Object.assign(new Error("off"), {
-        errorCode: "design_app_projects_disabled",
+        errorCode: "an_studio_disabled",
       });
     }
   },
@@ -55,11 +55,11 @@ describe("merge-draft", () => {
     mocks.assertAccess.mockResolvedValue({ resource: design });
   });
 
-  it("refuses when design-app-projects is off", async () => {
+  it("refuses when an-studio is off", async () => {
     mocks.enabled.mockResolvedValue(false);
 
     await expect(action.run({ designId: "d1" }, {})).rejects.toMatchObject({
-      errorCode: "design_app_projects_disabled",
+      errorCode: "an_studio_disabled",
     });
     expect(mocks.merge).not.toHaveBeenCalled();
   });

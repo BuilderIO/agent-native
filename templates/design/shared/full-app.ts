@@ -6,13 +6,6 @@ export const FULL_APP_BUILDING = defineFeatureFlag({
   description: "Create and edit Builder Fusion-backed applications.",
 });
 
-export const DESIGN_APP_PROJECTS = defineFeatureFlag({
-  key: "design-app-projects",
-  displayName: "Design app projects",
-  description:
-    "Run each full app as its own Fusion project with a draft that can be merged, discarded and deleted.",
-});
-
 export type DesignFusionAppStatus = "building" | "ready" | "error";
 
 /** The status message while an existing app's container wakes up. */

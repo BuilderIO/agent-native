@@ -8,6 +8,7 @@ import {
 } from "@agent-native/core/client/collab";
 import { useFeatureFlag } from "@agent-native/core/client/feature-flags";
 import { useLab } from "@agent-native/core/client/labs";
+import { AN_STUDIO_FLAG } from "@agent-native/core/feature-flags/registry";
 import { resolveSourceCapabilities } from "@shared/capability-resolver";
 import {
   buildCodeLayerProjection,
@@ -21,7 +22,7 @@ import {
   DESIGN_CAPABILITY_NAMES,
   hasCapability,
 } from "@shared/design-source-capabilities";
-import { DESIGN_APP_PROJECTS, readFusionApp } from "@shared/full-app";
+import { readFusionApp } from "@shared/full-app";
 import { FULL_APP_BUILDING_LAB } from "@shared/labs";
 import { countLockedLayersAcrossFiles } from "@shared/locked-layers";
 import { isRunningAppSourceType } from "@shared/source-mode";
@@ -915,7 +916,7 @@ export function useEditorLiveEditsAndPresence({
   }, [fusionApp?.source]);
 
   const fullAppBuildingEnabled = useLab(FULL_APP_BUILDING_LAB);
-  const appProjectsEnabled = useFeatureFlag(DESIGN_APP_PROJECTS.key);
+  const anStudioEnabled = useFeatureFlag(AN_STUDIO_FLAG.key);
 
   const designFusionUrl = useMemo(() => {
     const raw = (designDataJson as { fusionUrl?: unknown }).fusionUrl;
@@ -1182,7 +1183,7 @@ export function useEditorLiveEditsAndPresence({
     sourceCapabilities,
     fusionApp,
     fullAppBuildingEnabled,
-    appProjectsEnabled,
+    anStudioEnabled,
     designFusionUrl,
     fusionAppStarting,
     handleActiveRuntimeLayerSnapshot,

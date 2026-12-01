@@ -104,7 +104,7 @@ import { ssrfSafeFetch } from "../extensions/url-safety.js";
 import {
   BUILDER_CREDIT_USAGE_REPORTING_FLAG,
   CONNECT_TO_YOUR_AGENT_FLAG,
-  DESIGN_BUILDER_HEADLESS_AUTH_FLAG,
+  AN_STUDIO_FLAG,
   registerFeatureFlags,
 } from "../feature-flags/registry.js";
 import { evaluateFeatureFlagStrict } from "../feature-flags/store.js";
@@ -3467,7 +3467,7 @@ export function createCoreRoutesPlugin(
     registerFeatureFlags([
       BUILDER_CREDIT_USAGE_REPORTING_FLAG,
       CONNECT_TO_YOUR_AGENT_FLAG,
-      DESIGN_BUILDER_HEADLESS_AUTH_FLAG,
+      AN_STUDIO_FLAG,
     ]);
     registerLabs([CONNECT_TO_YOUR_AGENT_LAB]);
     // No-op when called from inside the bootstrap (auto-mount path).
@@ -3553,7 +3553,7 @@ export function createCoreRoutesPlugin(
       isHeadless: async (session) =>
         getBuilderSignupTrackingIdentity().agentNativeApp === "design" &&
         (await evaluateFeatureFlagStrict(
-          DESIGN_BUILDER_HEADLESS_AUTH_FLAG.key,
+          AN_STUDIO_FLAG.key,
           { userEmail: session.email },
         )),
       needsHeadlessRegrant: async (session) => {

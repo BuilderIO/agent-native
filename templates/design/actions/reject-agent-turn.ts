@@ -6,7 +6,7 @@ import { z } from "zod";
 
 import { schema } from "../server/db/index.js";
 import "../server/db/index.js";
-import { requireDesignAppProjects } from "../server/lib/design-app-projects.js";
+import { requireAnStudio } from "../server/lib/an-studio.js";
 import { isFullAppBuildingEnabled } from "../server/lib/full-app-lab.js";
 import { failureMessage } from "../server/lib/fusion-errors.js";
 import { readFusionApp } from "../shared/full-app.js";
@@ -41,7 +41,7 @@ export default defineAction({
         statusCode: 412,
       });
     }
-    await requireDesignAppProjects();
+    await requireAnStudio();
     const access = await assertAccess("design", designId, "editor");
     const design = access.resource as typeof schema.designs.$inferSelect;
     const fusionApp = readFusionApp(design.data);

@@ -219,7 +219,7 @@ describe("Design settings", () => {
       expect(mocks.props?.mcpAbout).toBe("settings.mcpAbout");
     });
 
-    it("uses the neutral lab copy only when design-app-projects is on", () => {
+    it("uses the neutral lab copy only when an-studio is on", () => {
       mocks.appProjects = true;
       renderSettings();
       expect(

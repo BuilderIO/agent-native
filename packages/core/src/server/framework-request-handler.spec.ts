@@ -347,7 +347,7 @@ describe("framework request handler", () => {
     getH3App(nitroApp).use("/_agent-native/agent-chat", () => {
       throw createError({
         statusCode: 403,
-        statusMessage: "Set up an AI model or API key before chatting.",
+        statusMessage: "Use Builder.io or a provider API key before chatting.",
         data: { code: "AGENT_CHAT_AI_SETUP_REQUIRED" },
       });
     });
@@ -362,7 +362,7 @@ describe("framework request handler", () => {
     );
 
     expect(result).toEqual({
-      error: "Set up an AI model or API key before chatting.",
+      error: "Use Builder.io or a provider API key before chatting.",
       code: "AGENT_CHAT_AI_SETUP_REQUIRED",
     });
     expect(event.res.status).toBe(403);

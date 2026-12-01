@@ -86,7 +86,7 @@ export class AgentChatAiSetupRequiredError extends Error {
   constructor(readonly state: "missing" | "unavailable") {
     super(
       state === "missing"
-        ? "Set up an AI model or API key before chatting."
+        ? "Use Builder.io or a provider API key before chatting."
         : "Could not verify saved AI connections. Try again shortly.",
     );
     this.name = "AgentChatAiSetupRequiredError";

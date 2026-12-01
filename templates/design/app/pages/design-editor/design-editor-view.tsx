@@ -318,7 +318,7 @@ export function renderDesignEditorView({
     componentDetailsReady,
     selectedComponentHasLocalOverrides,
     fullAppBuildingEnabled,
-    appProjectsEnabled,
+    anStudioEnabled,
     fusionApp,
   } = editorLiveEditsAndPresence;
   const {
@@ -888,7 +888,7 @@ export function renderDesignEditorView({
     id &&
     fusionApp?.status === "ready" &&
     !hostEmbeddedEditor ? (
-    appProjectsEnabled ? (
+    anStudioEnabled ? (
       <FusionAppEditsMenu designId={id} />
     ) : (
       <FusionAppMenu

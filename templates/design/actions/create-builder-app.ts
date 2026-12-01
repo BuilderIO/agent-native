@@ -12,9 +12,9 @@ import { assertAccess } from "@agent-native/core/sharing";
 import { z } from "zod";
 
 import { schema } from "../server/db/index.js";
-import { createDesignAppProject } from "../server/lib/create-design-app-project.js";
+import { isAnStudioEnabled } from "../server/lib/an-studio.js";
 import "../server/db/index.js";
-import { isDesignAppProjectsEnabled } from "../server/lib/design-app-projects.js";
+import { createDesignAppProject } from "../server/lib/create-design-app-project.js";
 import { mutateDesignData } from "../server/lib/design-data-mutation.js";
 import { isFullAppBuildingEnabled } from "../server/lib/full-app-lab.js";
 import { resolveBuilderStatus } from "../shared/builder-app.js";
@@ -97,7 +97,7 @@ export default defineAction({
       };
     }
 
-    if (await isDesignAppProjectsEnabled()) {
+    if (await isAnStudioEnabled()) {
       return createDesignAppProject({
         designId,
         title: design.title,

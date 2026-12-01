@@ -4777,7 +4777,7 @@ describe("createAgentNativeAgentKitTransport", () => {
     let respond: () => Response | Promise<Response> = () =>
       json(
         {
-          error: "Set up an AI model or API key before chatting.",
+          error: "Use Builder.io or a provider API key before chatting.",
           code: "AGENT_CHAT_AI_SETUP_REQUIRED",
         },
         403,

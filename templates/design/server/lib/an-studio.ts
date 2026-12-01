@@ -1,24 +1,23 @@
 import { fail } from "@agent-native/core/action";
 import { evaluateFeatureFlag } from "@agent-native/core/feature-flags";
+import { AN_STUDIO_FLAG } from "@agent-native/core/feature-flags/registry";
 import {
   getRequestOrgId,
   getRequestUserEmail,
 } from "@agent-native/core/server/request-context";
 
-import { DESIGN_APP_PROJECTS } from "../../shared/full-app.js";
-
-export function isDesignAppProjectsEnabled(): Promise<boolean> {
+export function isAnStudioEnabled(): Promise<boolean> {
   const userEmail = getRequestUserEmail();
-  return evaluateFeatureFlag(DESIGN_APP_PROJECTS.key, {
+  return evaluateFeatureFlag(AN_STUDIO_FLAG.key, {
     ...(userEmail ? { userEmail } : {}),
     orgId: getRequestOrgId() ?? null,
   });
 }
 
-export async function requireDesignAppProjects(): Promise<void> {
-  if (await isDesignAppProjectsEnabled()) return;
+export async function requireAnStudio(): Promise<void> {
+  if (await isAnStudioEnabled()) return;
   fail("Design app projects are not enabled", {
-    errorCode: "design_app_projects_disabled",
+    errorCode: "an_studio_disabled",
     statusCode: 412,
   });
 }

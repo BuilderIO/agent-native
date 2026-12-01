@@ -4,7 +4,7 @@ import { assertAccess } from "@agent-native/core/sharing";
 import { z } from "zod";
 
 import { schema } from "../server/db/index.js";
-import { requireDesignAppProjects } from "../server/lib/design-app-projects.js";
+import { requireAnStudio } from "../server/lib/an-studio.js";
 import "../server/db/index.js";
 import { mutateDesignData } from "../server/lib/design-data-mutation.js";
 import { isFullAppBuildingEnabled } from "../server/lib/full-app-lab.js";
@@ -38,7 +38,7 @@ export default defineAction({
         statusCode: 412,
       });
     }
-    await requireDesignAppProjects();
+    await requireAnStudio();
     const access = await assertAccess("design", designId, "editor");
     const design = access.resource as typeof schema.designs.$inferSelect;
     const fusionApp = readFusionApp(design.data);
