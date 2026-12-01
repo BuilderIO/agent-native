@@ -11217,6 +11217,12 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       if (!isArrowNudgeKey(event.key) || isCanvasHotkeyBlocked(event.target)) {
         return;
       }
+      if (isArrowKeyOwnedByTarget(event)) return;
+      if (dragState.current) {
+        event.preventDefault();
+        event.stopPropagation();
+        return;
+      }
 
       const targetIds = selectedIdsRef.current.filter(
         (id) => frameGeometryRef.current[id],
@@ -17021,6 +17027,27 @@ function isArrowNudgeKey(key: string): key is ArrowNudgeKey {
 function isCanvasHotkeyBlocked(target: EventTarget | null) {
   return (
     isEditableHotkeyTarget(target) || isDesignHotkeyBlockedByOpenLayer(target)
+  );
+}
+
+function isArrowKeyOwnedByTarget(event: KeyboardEvent) {
+  if (!(event.target instanceof Element)) return false;
+  if (
+    event.target.closest(
+      '[role="separator"],[role="slider"],[role="tablist"],[role="radiogroup"]',
+    )
+  ) {
+    return true;
+  }
+  if (event.shiftKey || event.altKey || event.ctrlKey || event.metaKey) {
+    return false;
+  }
+  const expanded = event.target
+    .closest('[role="treeitem"]')
+    ?.getAttribute("aria-expanded");
+  return (
+    (event.key === "ArrowRight" && expanded === "false") ||
+    (event.key === "ArrowLeft" && expanded === "true")
   );
 }
 

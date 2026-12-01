@@ -1,5 +1,3 @@
-// Declaring a catalog makes Clips' MCP policy explicit, so the recording tools
-// marked `mcpTool` add to this list instead of replacing the compact default.
 export const CLIPS_CONNECTOR_CATALOG = [
   "add-recording-to-space",
   "archive-recording",
@@ -21,6 +19,7 @@ export const CLIPS_CONNECTOR_CATALOG = [
   "search-meetings",
   "search-recordings",
   "set-chapters",
+  "set-resource-visibility",
   "tag-recording",
   "trash-recording",
 ] as const;

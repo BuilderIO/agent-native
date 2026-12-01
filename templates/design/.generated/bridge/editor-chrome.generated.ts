@@ -22192,26 +22192,24 @@ export const editorChromeBridgeScript: string = `"use strict";
       var groupHeight = Math.max(1, groupBottom - groupTop);
       var anchorX = handle.indexOf("w") !== -1 ? groupRight : groupLeft;
       var anchorY = handle.indexOf("n") !== -1 ? groupBottom : groupTop;
-      var minMemberWidth = Math.max(
-        1,
-        Math.min.apply(
-          null,
-          memberStates.map(function(state) {
-            return Math.max(1, state.originWidth);
-          })
-        )
+      function shrinkFloor(sizes) {
+        var floors = sizes.filter(function(size) {
+          return size >= 8;
+        }).map(function(size) {
+          return 8 / size;
+        });
+        return floors.length ? Math.max.apply(null, floors) : 1;
+      }
+      var minFactorX = shrinkFloor(
+        memberStates.map(function(state) {
+          return state.originWidth;
+        })
       );
-      var minMemberHeight = Math.max(
-        1,
-        Math.min.apply(
-          null,
-          memberStates.map(function(state) {
-            return Math.max(1, state.originHeight);
-          })
-        )
+      var minFactorY = shrinkFloor(
+        memberStates.map(function(state) {
+          return state.originHeight;
+        })
       );
-      var minFactorX = 8 / minMemberWidth;
-      var minFactorY = 8 / minMemberHeight;
       var startX = e.clientX;
       var startY = e.clientY;
       var groupGestureViewport = bridgeGestureViewport();
@@ -22303,9 +22301,15 @@ export const editorChromeBridgeScript: string = `"use strict";
           var nextLeft = state.originLeft + (nextCenterX - state.originCenterX) - growX / 2;
           var nextTop = state.originTop + (nextCenterY - state.originCenterY) - growY / 2;
           if (!scaleToolEnabled || !state.hugsWidth)
-            state.el.style.width = (scaleToolEnabled ? nextWidth : Math.round(nextWidth)) + "px";
+            state.el.style.width = (scaleToolEnabled ? nextWidth : Math.max(
+              Math.min(1, state.originWidth),
+              Math.round(nextWidth)
+            )) + "px";
           if (!scaleToolEnabled || !state.hugsHeight)
-            state.el.style.height = (scaleToolEnabled ? nextHeight : Math.round(nextHeight)) + "px";
+            state.el.style.height = (scaleToolEnabled ? nextHeight : Math.max(
+              Math.min(1, state.originHeight),
+              Math.round(nextHeight)
+            )) + "px";
           var translation = resizeTranslation(
             state.el,
             window.getComputedStyle(state.el)
@@ -22363,7 +22367,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         cleanupGroupResizeDrag();
         hideTransformBadge();
         if (!controllerEnd.committed) return;
-        var rootStylesForMember = function(state, omitEmpty) {
+        var rootStylesForMember = function(state) {
           var styles = {
             position: state.el.style.position,
             left: state.el.style.left,
@@ -22371,68 +22375,49 @@ export const editorChromeBridgeScript: string = `"use strict";
             width: state.el.style.width,
             height: state.el.style.height
           };
-          if (omitEmpty) {
-            Object.keys(styles).forEach(function(property) {
-              if (styles[property] === "") delete styles[property];
-            });
-          }
+          Object.keys(styles).forEach(function(property) {
+            if (styles[property] === "") delete styles[property];
+          });
           return styles;
         };
-        if (groupKScaleStyleTargetsCache) {
-          var changes = kScaleStyleChanges(
-            groupKScaleStyleTargetsCache,
-            lastKScaleFactor
-          );
-          memberStates.forEach(function(state) {
-            var selector = getSelector(state.el);
-            var styles = rootStylesForMember(state, true);
-            var originalStyles = originalInlineStylesForPatch(state.el, styles);
-            var rootChange = changes.find(function(change) {
-              return change.selector === selector;
-            });
-            if (rootChange) {
-              rootChange.styles = Object.assign({}, rootChange.styles, styles);
-              rootChange.originalStyles = Object.assign(
-                {},
-                rootChange.originalStyles || {},
-                originalStyles
-              );
-            } else {
-              changes.unshift({
-                selector,
-                sourceId: getSourceId(state.el) || void 0,
-                styles,
-                originalStyles,
-                preserveSelection: true
-              });
-            }
+        var changes = kScaleStyleChanges(
+          groupKScaleStyleTargetsCache || [],
+          lastKScaleFactor
+        );
+        memberStates.forEach(function(state) {
+          var selector = getSelector(state.el);
+          var styles = rootStylesForMember(state);
+          var originalStyles = originalInlineStylesForPatch(state.el, styles);
+          var rootChange = changes.find(function(change) {
+            return change.selector === selector;
           });
-          window.parent.postMessage(
-            { type: "visual-style-batch-change", changes },
-            "*"
-          );
-          memberStates.forEach(function(state) {
-            recordSourceOwnership(state.el);
-          });
-          groupKScaleStyleTargetsCache.forEach(function(target) {
-            recordSourceOwnership(target.el);
-          });
-        } else {
-          memberStates.forEach(function(state) {
-            var styles = rootStylesForMember(state, false);
-            window.parent.postMessage(
-              {
-                type: "visual-style-change",
-                selector: getSelector(state.el),
-                styles,
-                originalStyles: originalInlineStylesForPatch(state.el, styles),
-                payload: getElementInfo(state.el)
-              },
-              "*"
+          if (rootChange) {
+            rootChange.styles = Object.assign({}, rootChange.styles, styles);
+            rootChange.originalStyles = Object.assign(
+              {},
+              rootChange.originalStyles || {},
+              originalStyles
             );
-            recordSourceOwnership(state.el);
-          });
-        }
+          } else {
+            changes.unshift({
+              selector,
+              sourceId: getSourceId(state.el) || void 0,
+              styles,
+              originalStyles,
+              preserveSelection: true
+            });
+          }
+        });
+        window.parent.postMessage(
+          { type: "visual-style-batch-change", changes },
+          "*"
+        );
+        memberStates.forEach(function(state) {
+          recordSourceOwnership(state.el);
+        });
+        (groupKScaleStyleTargetsCache || []).forEach(function(target) {
+          recordSourceOwnership(target.el);
+        });
         memberStates.forEach(function(state) {
           releaseLiveVisualEditOriginalStyles(state.el);
         });
