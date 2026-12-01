@@ -1,15 +1,23 @@
-import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
+import {
+  defineAction,
+  fail,
+  isOutsideAgentCall,
+} from "@agent-native/core/action";
+import { deleteFusionProject } from "@agent-native/core/server";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { assertAccess } from "@agent-native/core/sharing";
 import { eq, sql } from "drizzle-orm";
 import { z } from "zod";
 
 import { schema } from "../server/db/index.js";
+import { isDesignAppProjectsEnabled } from "../server/lib/design-app-projects.js";
+import { failureMessage } from "../server/lib/fusion-errors.js";
 import {
   deleteVisualEditSnapshotBlobs,
   queueVisualEditSnapshotBlobCleanupInTransaction,
 } from "../server/lib/visual-edit-snapshot-blobs.js";
 import { withDesignSourceMutationTransaction } from "../server/source-workspace.js";
+import { readFusionApp } from "../shared/full-app.js";
 
 const expectedCreatedShellSchema = z.object({
   title: z.string(),
@@ -40,7 +48,24 @@ export default defineAction({
     expectedCreatedShell === undefined && isOutsideAgentCall(ctx),
   mcpTool: "search",
   run: async ({ id, expectedCreatedShell }) => {
-    await assertAccess("design", id, "admin");
+    const access = await assertAccess("design", id, "admin");
+
+    const fusionApp =
+      expectedCreatedShell || !(await isDesignAppProjectsEnabled())
+        ? null
+        : readFusionApp(
+            (access.resource as typeof schema.designs.$inferSelect).data,
+          );
+    if (fusionApp?.draftBranchId) {
+      try {
+        await deleteFusionProject(fusionApp.projectId);
+      } catch (error) {
+        fail(failureMessage(error), {
+          errorCode: "fusion_project_delete_failed",
+          statusCode: 502,
+        });
+      }
+    }
 
     const callerEmail = getRequestUserEmail();
     const deletion = await withDesignSourceMutationTransaction(

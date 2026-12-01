@@ -27,6 +27,8 @@ export interface DesignFusionApp {
   builderOrgId?: string;
   contentId?: string;
   editorUrl?: string;
+  draftBranchId?: string;
+  lastMergedAt?: string;
   previewUrl?: string;
   status: DesignFusionAppStatus;
   statusMessage?: string;
@@ -83,6 +85,8 @@ export function readFusionApp(data: unknown): DesignFusionApp | null {
     builderOrgId: str(app.builderOrgId),
     contentId: str(app.contentId),
     editorUrl: str(app.editorUrl),
+    draftBranchId: str(app.draftBranchId),
+    lastMergedAt: str(app.lastMergedAt),
     previewUrl: str(app.previewUrl),
     statusMessage: str(app.statusMessage),
     hostingSlug: str(app.hostingSlug),
