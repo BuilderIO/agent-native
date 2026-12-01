@@ -35,6 +35,17 @@ describe("staleSaveCode", () => {
     ).toBe("save_conflict");
   });
 
+  it("keeps the shared code when the reason is not a code", () => {
+    expect(
+      staleSaveCode(
+        Object.assign(new Error("changed"), {
+          errorCode: "save_conflict",
+          details: { reason: 409, currentRevision: "r2" },
+        }),
+      ),
+    ).toBe("save_conflict");
+  });
+
   it("finds no code on anything else", () => {
     expect(staleSaveCode(new Error("offline"))).toBeUndefined();
     expect(staleSaveCode(null)).toBeUndefined();

@@ -2056,91 +2056,100 @@ describe("DeckContext deck creation persistence", () => {
     expect(getAccessibleDeck()?.slides[0]?.content).toBe("Newest");
   });
 
-  it("keeps an intervening remote revision visible after a keepalive conflict", async () => {
-    window.history.pushState({}, "", "/deck/flush-replay-agent-conflict");
-    const {
-      fetchMock,
-      resolveDeferredPatch,
-      resolveDeferredKeepalivePatch,
-      setAccessibleDeck,
-      getAccessibleDeck,
-    } = setupFetch({
-      deferredPatch: true,
-      deferredKeepalivePatch: true,
-      serverFaithfulClientWrites: true,
-    });
-    const { result } = renderHook(() => useDecks(), { wrapper });
-    await waitFor(() => expect(result.current.loading).toBe(false));
-
-    const initial: Deck = {
-      id: "flush-replay-agent-conflict",
-      title: "Flush replay agent conflict",
-      createdAt: "2026-05-12T00:00:00.000Z",
-      updatedAt: "2026-05-12T00:00:00.000Z",
-      slides: [
-        { id: "slide-1", content: "Before", notes: "", layout: "title" },
-      ],
-    };
-    setAccessibleDeck(initial);
-    await act(async () => {
-      await result.current.reloadDecks();
-    });
-
-    act(() => {
-      result.current.updateSlide(
-        initial.id,
-        "slide-1",
-        { content: "First" },
-        { persistence: "immediate" },
-      );
-    });
-    await act(async () => {
-      await Promise.resolve();
-      await Promise.resolve();
-    });
-    act(() => {
-      result.current.updateSlide(initial.id, "slide-1", {
-        content: "Newest local draft",
+  it.each([false, true])(
+    "keeps an intervening remote revision visible after a keepalive conflict (shared form: %s)",
+    async (sharedConflicts) => {
+      const deckId = sharedConflicts
+        ? "flush-replay-agent-conflict-shared"
+        : "flush-replay-agent-conflict";
+      window.history.pushState({}, "", `/deck/${deckId}`);
+      const {
+        fetchMock,
+        resolveDeferredPatch,
+        resolveDeferredKeepalivePatch,
+        setAccessibleDeck,
+        getAccessibleDeck,
+      } = setupFetch({
+        deferredPatch: true,
+        deferredKeepalivePatch: true,
+        serverFaithfulClientWrites: true,
+        sharedConflicts,
       });
-      flushPendingSaves();
-    });
+      const { result } = renderHook(() => useDecks(), { wrapper });
+      await waitFor(() => expect(result.current.loading).toBe(false));
 
-    const keepaliveCall = fetchMock.mock.calls.find(
-      ([url, init]) =>
-        requestString(url).includes("/_agent-native/actions/patch-deck") &&
-        init?.keepalive === true,
-    );
-    expect(keepaliveCall).toBeDefined();
-    const keepaliveBody = actionCallBody(keepaliveCall?.[1]) as {
-      operations: Record<string, unknown>[];
-    };
-    expect(keepaliveBody.operations[0]).toMatchObject({
-      baseContentHash: hashSlideContent("Before"),
-    });
+      const initial: Deck = {
+        id: deckId,
+        title: "Flush replay agent conflict",
+        createdAt: "2026-05-12T00:00:00.000Z",
+        updatedAt: "2026-05-12T00:00:00.000Z",
+        slides: [
+          { id: "slide-1", content: "Before", notes: "", layout: "title" },
+        ],
+      };
+      setAccessibleDeck(initial);
+      await act(async () => {
+        await result.current.reloadDecks();
+      });
 
-    setAccessibleDeck({
-      ...initial,
-      updatedAt: "2026-05-12T00:01:00.000Z",
-      slides: [{ ...initial.slides[0]!, content: "Agent edit" }],
-    });
-    resolveDeferredKeepalivePatch();
-    resolveDeferredPatch();
+      act(() => {
+        result.current.updateSlide(
+          initial.id,
+          "slide-1",
+          { content: "First" },
+          { persistence: "immediate" },
+        );
+      });
+      await act(async () => {
+        await Promise.resolve();
+        await Promise.resolve();
+      });
+      act(() => {
+        result.current.updateSlide(initial.id, "slide-1", {
+          content: "Newest local draft",
+        });
+        flushPendingSaves();
+      });
 
-    await waitFor(() => expect(hasFailedDeckSave(initial.id)).toBe(true), {
-      timeout: 4_000,
-    });
+      const keepaliveCall = fetchMock.mock.calls.find(
+        ([url, init]) =>
+          requestString(url).includes("/_agent-native/actions/patch-deck") &&
+          init?.keepalive === true,
+      );
+      expect(keepaliveCall).toBeDefined();
+      const keepaliveBody = actionCallBody(keepaliveCall?.[1]) as {
+        operations: Record<string, unknown>[];
+      };
+      expect(keepaliveBody.operations[0]).toMatchObject({
+        baseContentHash: hashSlideContent("Before"),
+      });
 
-    expect(getAccessibleDeck()?.slides[0]?.content).toBe("Agent edit");
-    expect(result.current.getDeck(initial.id)?.slides[0]?.content).toBe(
-      "Newest local draft",
-    );
-    expect(hasUnsavedDeckChanges(initial.id)).toBe(true);
-    expect(
-      fetchMock.mock.calls.some(([url]) =>
-        requestString(url).includes("/_agent-native/actions/save-deck"),
-      ),
-    ).toBe(false);
-  });
+      setAccessibleDeck({
+        ...initial,
+        updatedAt: "2026-05-12T00:01:00.000Z",
+        slides: [
+          { id: "slide-1", content: "Agent edit", notes: "", layout: "title" },
+        ],
+      });
+      resolveDeferredKeepalivePatch();
+      resolveDeferredPatch();
+
+      await waitFor(() => expect(hasFailedDeckSave(initial.id)).toBe(true), {
+        timeout: 4_000,
+      });
+
+      expect(getAccessibleDeck()?.slides[0]?.content).toBe("Agent edit");
+      expect(result.current.getDeck(initial.id)?.slides[0]?.content).toBe(
+        "Newest local draft",
+      );
+      expect(hasUnsavedDeckChanges(initial.id)).toBe(true);
+      expect(
+        fetchMock.mock.calls.some(([url]) =>
+          requestString(url).includes("/_agent-native/actions/save-deck"),
+        ),
+      ).toBe(false);
+    },
+  );
 
   it("persists the newest of chained same-slide drafts in one keepalive replay", async () => {
     window.history.pushState({}, "", "/deck/flush-chained-replay-deck");
@@ -3949,90 +3958,17 @@ describe("DeckContext deck creation persistence", () => {
     });
   });
 
-  it.each([false, true])(
-    "hashes successive inline drafts from the last persisted draft (shared form: %s)",
-    async (sharedConflicts) => {
-      const deckId = sharedConflicts
-        ? "inline-draft-hash-shared-deck"
-        : "inline-draft-hash-deck";
-      window.history.pushState({}, "", `/deck/${deckId}`);
-      const { fetchMock, setAccessibleDeck, getPatchAttempts } = setupFetch({
-        staleContentConflicts: true,
-        sharedConflicts,
-      });
-      const { result } = renderHook(() => useDecks(), { wrapper });
-      await waitFor(() => expect(result.current.loading).toBe(false));
-
-      const initial: Deck = {
-        id: deckId,
-        title: "Inline draft hash deck",
-        createdAt: "2026-05-12T00:00:00.000Z",
-        updatedAt: "2026-05-12T00:00:00.000Z",
-        slides: [
-          { id: "slide-1", content: "Before", notes: "", layout: "title" },
-        ],
-      };
-      setAccessibleDeck(initial);
-      await act(async () => {
-        await result.current.reloadDecks();
-      });
-
-      await act(async () => {
-        result.current.updateSlide(
-          initial.id,
-          "slide-1",
-          { content: "Draft one" },
-          { preserveLocalState: true, persistence: "immediate" },
-        );
-        await result.current.flushDeckSave(initial.id);
-      });
-      expect(getPatchAttempts(initial.id)).toBe(1);
-
-      setAccessibleDeck({
-        ...initial,
-        slides: [
-          { id: "slide-1", content: "Draft one", notes: "", layout: "title" },
-        ],
-      });
-      await act(async () => {
-        result.current.updateSlide(
-          initial.id,
-          "slide-1",
-          { content: "Draft two" },
-          { preserveLocalState: true, persistence: "immediate" },
-        );
-        await result.current.flushDeckSave(initial.id);
-      });
-
-      const patchCalls = fetchMock.mock.calls.filter(([url]) =>
-        requestString(url).includes("/_agent-native/actions/patch-deck"),
-      );
-      expect(getPatchAttempts(initial.id)).toBe(2);
-      expect(actionCallBody(patchCalls[1]?.[1]).operations).toMatchObject([
-        {
-          op: "patch-slide",
-          slideId: "slide-1",
-          baseContentHash: hashSlideContent("Draft one"),
-        },
-      ]);
-      expect(hasFailedDeckSave(initial.id)).toBe(false);
-    },
-  );
-
-  it("rebases the newest inline draft when stale content still matches its checkpoint", async () => {
-    window.history.pushState({}, "", "/deck/inline-stale-rebase-deck");
+  it("hashes successive inline drafts from the last persisted draft", async () => {
+    window.history.pushState({}, "", "/deck/inline-draft-hash-deck");
     const { fetchMock, setAccessibleDeck, getPatchAttempts } = setupFetch({
-      staleContentFailures: {
-        deckId: "inline-stale-rebase-deck",
-        count: 1,
-      },
+      staleContentConflicts: true,
     });
     const { result } = renderHook(() => useDecks(), { wrapper });
     await waitFor(() => expect(result.current.loading).toBe(false));
 
     const initial: Deck = {
-      id: "inline-stale-rebase-deck",
-      title: "Inline stale rebase deck",
+      id: "inline-draft-hash-deck",
+      title: "Inline draft hash deck",
       createdAt: "2026-05-12T00:00:00.000Z",
       updatedAt: "2026-05-12T00:00:00.000Z",
       slides: [
@@ -4044,21 +3980,28 @@ describe("DeckContext deck creation persistence", () => {
       await result.current.reloadDecks();
     });
 
-    act(() => {
+    await act(async () => {
       result.current.updateSlide(
         initial.id,
         "slide-1",
-        { content: "First draft" },
+        { content: "Draft one" },
         { preserveLocalState: true, persistence: "immediate" },
       );
-      result.current.updateSlide(
-        initial.id,
-        "slide-1",
-        { content: "Newest draft" },
-        { preserveLocalState: true, persistence: "immediate" },
-      );
+      await result.current.flushDeckSave(initial.id);
+    });
+    expect(getPatchAttempts(initial.id)).toBe(1);
+
+    setAccessibleDeck({
+      ...initial,
+      slides: [{ ...initial.slides[0]!, content: "Draft one" }],
     });
     await act(async () => {
+      result.current.updateSlide(
+        initial.id,
+        "slide-1",
+        { content: "Draft two" },
+        { preserveLocalState: true, persistence: "immediate" },
+      );
       await result.current.flushDeckSave(initial.id);
     });
 
@@ -4070,13 +4013,77 @@ describe("DeckContext deck creation persistence", () => {
       {
         op: "patch-slide",
         slideId: "slide-1",
-        fields: { content: "Newest draft" },
-        baseContentHash: hashSlideContent("Before"),
+        baseContentHash: hashSlideContent("Draft one"),
       },
     ]);
-    expect(hasUnsavedDeckChanges(initial.id)).toBe(false);
     expect(hasFailedDeckSave(initial.id)).toBe(false);
   });
+
+  it.each([false, true])(
+    "rebases the newest inline draft when stale content still matches its checkpoint (shared form: %s)",
+    async (sharedConflicts) => {
+      const deckId = sharedConflicts
+        ? "inline-stale-rebase-shared-deck"
+        : "inline-stale-rebase-deck";
+      window.history.pushState({}, "", `/deck/${deckId}`);
+      const { fetchMock, setAccessibleDeck, getPatchAttempts } = setupFetch({
+        staleContentFailures: {
+          deckId,
+          count: 1,
+        },
+        sharedConflicts,
+      });
+      const { result } = renderHook(() => useDecks(), { wrapper });
+      await waitFor(() => expect(result.current.loading).toBe(false));
+
+      const initial: Deck = {
+        id: deckId,
+        title: "Inline stale rebase deck",
+        createdAt: "2026-05-12T00:00:00.000Z",
+        updatedAt: "2026-05-12T00:00:00.000Z",
+        slides: [
+          { id: "slide-1", content: "Before", notes: "", layout: "title" },
+        ],
+      };
+      setAccessibleDeck(initial);
+      await act(async () => {
+        await result.current.reloadDecks();
+      });
+
+      act(() => {
+        result.current.updateSlide(
+          initial.id,
+          "slide-1",
+          { content: "First draft" },
+          { preserveLocalState: true, persistence: "immediate" },
+        );
+        result.current.updateSlide(
+          initial.id,
+          "slide-1",
+          { content: "Newest draft" },
+          { preserveLocalState: true, persistence: "immediate" },
+        );
+      });
+      await act(async () => {
+        await result.current.flushDeckSave(initial.id);
+      });
+
+      const patchCalls = fetchMock.mock.calls.filter(([url]) =>
+        requestString(url).includes("/_agent-native/actions/patch-deck"),
+      );
+      expect(getPatchAttempts(initial.id)).toBe(2);
+      expect(actionCallBody(patchCalls[1]?.[1]).operations).toMatchObject([
+        {
+          op: "patch-slide",
+          slideId: "slide-1",
+          fields: { content: "Newest draft" },
+          baseContentHash: hashSlideContent("Before"),
+        },
+      ]);
+      expect(hasUnsavedDeckChanges(initial.id)).toBe(false);
+      expect(hasFailedDeckSave(initial.id)).toBe(false);
+    },
+  );
 
   it("saves write three behind acknowledged write two", async () => {
     window.history.pushState({}, "", "/deck/inline-write-three-success-deck");

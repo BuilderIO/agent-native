@@ -9,7 +9,8 @@ export function staleSaveCode(error: unknown): unknown {
     "details" in error &&
     error.details &&
     typeof error.details === "object" &&
-    "reason" in error.details
+    "reason" in error.details &&
+    typeof error.details.reason === "string"
   ) {
     return error.details.reason;
   }
