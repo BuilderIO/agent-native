@@ -3865,7 +3865,6 @@ function projectionBuildForSameNodeIds(
   return null;
 }
 
-// Deleting a screen drops its cached work while history retains the source for Redo.
 export function releaseRetiredCodeLayerDocument(html: string): void {
   if (!html || isPinnedDocument(html)) return;
   const builds = projectionCache.get(html);
