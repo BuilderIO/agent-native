@@ -58,6 +58,7 @@ import { ScrubInput } from "../inspector";
 import { IconLayoutSettings } from "../inspector/design-icons";
 import { TokenScrubInput } from "../inspector/TokenScrubInput";
 import type { ElementInfo } from "../types";
+import { commitStylePatch } from "./field-primitives";
 import { DESIGN_FONT_SIZE_MIN } from "./font-size-scale";
 import { InspectorIconButton, InspectorSegment } from "./inspector-controls";
 import {
@@ -542,19 +543,15 @@ export function TypographyProperties({
     element.boundingRect.height,
   );
   const setResizeMode = (mode: TextResizeMode) => {
-    if (mode === "auto-width") {
-      onStyleChange("width", "max-content");
-      onStyleChange("height", "auto");
-      onStyleChange("whiteSpace", "pre-wrap");
-    } else if (mode === "auto-height") {
-      onStyleChange("width", currentWidth);
-      onStyleChange("height", "auto");
-      onStyleChange("whiteSpace", "normal");
-    } else {
-      onStyleChange("width", currentWidth);
-      onStyleChange("height", currentHeight);
-      onStyleChange("whiteSpace", "normal");
-    }
+    commitStylePatch(
+      {
+        width: mode === "auto-width" ? "max-content" : currentWidth,
+        height: mode === "fixed" ? currentHeight : "auto",
+        whiteSpace: mode === "auto-width" ? "pre-wrap" : "normal",
+      },
+      onStyleChange,
+      onStylesChange,
+    );
   };
 
   const display = (styles.display || "").toLowerCase();

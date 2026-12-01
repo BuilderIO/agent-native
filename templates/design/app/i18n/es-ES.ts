@@ -901,6 +901,8 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription:
+      "Un archivo HTML; los recursos externos pueden requerir conexión.",
     livePreview: {
       share: "Compartir vista previa en vivo",
       instructions:
@@ -1306,6 +1308,7 @@ export default {
     signInToRequestAccessTitle: "Inicia sesión para solicitar acceso",
     signInToRequestAccessDescription:
       "Inicia sesión o crea una cuenta para solicitar acceso al propietario.",
+    designLoadFailed: "No se pudo cargar este diseño.",
     accessCheckFailed: "No se pudo comprobar el acceso a este diseño.",
     retryAccessCheck: "Reintentar",
     saveAsTemplate: "Guardar como plantilla…",
@@ -1334,6 +1337,10 @@ export default {
       help: "Ayuda",
       docs: "Documentación",
       joinDiscord: "Unirse a Discord",
+    },
+    versionHistory: {
+      loadListError: "No se pudo cargar el historial de versiones",
+      loadVersionError: "No se pudo cargar esta versión",
     },
     fileMenu: {
       pendingEditsBlocked:

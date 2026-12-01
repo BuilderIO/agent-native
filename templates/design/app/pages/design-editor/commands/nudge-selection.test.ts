@@ -1,8 +1,9 @@
-import { buildCodeLayerProjection } from "@shared/code-layer";
+import { applyVisualEdit, buildCodeLayerProjection } from "@shared/code-layer";
 import { describe, expect, it, vi } from "vitest";
 
 import type { ElementInfo } from "@/components/design/types";
 
+import { elementInfoFromCodeLayerNode } from "../code-layer-state";
 import {
   resolveNudgeTarget,
   runNudgeSelection,
@@ -62,10 +63,17 @@ describe("resolveNudgeTarget", () => {
   });
 });
 
-describe("runNudgeSelection — rapid translate nudges", () => {
-  const setup = () => {
-    let content =
-      '<div data-agent-native-node-id="box" style="position: absolute;left: 100px;top: 50px"></div>';
+describe("runNudgeSelection — consecutive nudges", () => {
+  const setup = ({ top = "50px", stretched = false } = {}) => {
+    let content = `<div data-agent-native-node-id="box" style="position:absolute;left:100px;top:${top};${stretched ? "right:200px" : "width:80px"}"></div>`;
+    const source = { kind: "design-file" as const, fileId: "screen-a" };
+    const authoredStyle = () => {
+      const box = buildCodeLayerProjection(content, { source }).nodes.find(
+        (node) => node.dataAttributes["data-agent-native-node-id"] === "box",
+      );
+      if (!box) throw new Error("Missing nudge fixture layer");
+      return box.style;
+    };
     const commits: Array<Record<string, string>> = [];
     const stale = {
       selector: "[data-agent-native-node-id=box]",
@@ -86,15 +94,40 @@ describe("runNudgeSelection — rapid translate nudges", () => {
         styles: Record<string, string>,
       ) => {
         commits.push(styles);
-        content = content.replace(
-          /left: \d+px;top: \d+px/,
-          `left: ${styles.left};top: ${styles.top}`,
-        );
+        for (const [property, value] of Object.entries(styles)) {
+          const edit = applyVisualEdit(
+            content,
+            { kind: "style", target: { nodeId: "box" }, property, value },
+            { source },
+          );
+          expect(edit.result.status).toBe("applied");
+          content = edit.content;
+        }
       },
       designDataJsonRef: { current: {} },
       editorPreferences: { nudge: { small: 1, big: 10 } },
       files: [],
       getFreshActiveContent: () => content,
+      measureAlignSelection: (nodes: Array<{ id: string }>) => ({
+        status: "measured",
+        nodes: nodes.map(({ id }) => ({
+          id,
+          offsetToShared: { a: 1, b: 0, c: 0, d: 1 },
+          layout: {
+            kind: "offset",
+            position: "absolute",
+            left: 100,
+            top: 50,
+            x: {
+              start: "set",
+              end: stretched ? "set" : "auto",
+              size: stretched ? "auto" : "set",
+              sizePx: stretched ? 900 : 80,
+            },
+            y: { start: "set", end: "auto", size: "set", sizePx: 80 },
+          },
+        })),
+      }),
       handleGeometryCommit: () => {},
       hideSelectionChromeForNudge: () => {},
       overviewScreens: [],
@@ -109,6 +142,7 @@ describe("runNudgeSelection — rapid translate nudges", () => {
     } as unknown as NudgeSelectionArgs;
     return {
       args,
+      authoredStyle,
       commits,
       setContent: (next: string) => {
         content = next;
@@ -117,7 +151,7 @@ describe("runNudgeSelection — rapid translate nudges", () => {
   };
 
   it("adds every tap while the rendered position still shows the first one", () => {
-    const { args, commits } = setup();
+    const { args, authoredStyle, commits } = setup();
     runNudgeSelection(args, "right", true);
     runNudgeSelection(args, "right", true);
     runNudgeSelection(args, "right", true);
@@ -126,7 +160,33 @@ describe("runNudgeSelection — rapid translate nudges", () => {
       "120px",
       "130px",
     ]);
-    expect(commits.every((styles) => styles.top === "50px")).toBe(true);
+    expect(authoredStyle().top).toBe("50px");
+  });
+
+  it("preserves the untouched inset across rapid moves and direction changes", () => {
+    const { args, authoredStyle } = setup({ top: "25%" });
+    runNudgeSelection(args, "right", false);
+    runNudgeSelection(args, "right", false);
+
+    expect(authoredStyle()).toMatchObject({ left: "102px", top: "25%" });
+
+    runNudgeSelection(args, "left", false);
+    expect(authoredStyle()).toMatchObject({ left: "101px", top: "25%" });
+
+    runNudgeSelection(args, "down", false);
+    runNudgeSelection(args, "left", false);
+    expect(authoredStyle()).toMatchObject({ left: "100px", top: "51px" });
+  });
+
+  it("keeps the width when a horizontal inset defines the layer size", () => {
+    const { args, authoredStyle } = setup({ stretched: true });
+    runNudgeSelection(args, "right", false);
+
+    expect(authoredStyle()).toMatchObject({
+      left: "101px",
+      right: "auto",
+      width: "900px",
+    });
   });
 
   it("starts from the rendered position again after another edit changes the source", () => {
@@ -142,6 +202,59 @@ describe("runNudgeSelection — rapid translate nudges", () => {
       "120px",
       "110px",
     ]);
+  });
+
+  it("keeps using the rendered flex axis after reordering a layer", () => {
+    const { args, setContent } = setup();
+    setContent(`
+      <style>.stack { flex-direction: column; }</style>
+      <main class="stack" style="display:flex">
+        <div data-agent-native-node-id="alpha">Alpha</div>
+        <div data-agent-native-node-id="beta">Beta</div>
+        <div data-agent-native-node-id="gamma">Gamma</div>
+      </main>`);
+    args.selectedElement = {
+      ...element(""),
+      selector: '[data-agent-native-node-id="alpha"]',
+      sourceId: "alpha",
+      parentDisplay: "flex",
+      parentLayout: { display: "flex", flexDirection: "column" },
+    };
+    args.applyLocalContentUpdate = setContent;
+    args.setSelectedElement = (next) => {
+      args.selectedElement =
+        typeof next === "function" ? next(args.selectedElement) : next;
+    };
+    const order = () =>
+      buildCodeLayerProjection(args.getFreshActiveContent()).nodes.flatMap(
+        (node) => node.dataAttributes["data-agent-native-node-id"] ?? [],
+      );
+
+    runNudgeSelection(args, "down", false);
+    expect(order()).toEqual(["beta", "alpha", "gamma"]);
+    const activeLayer = buildCodeLayerProjection(
+      args.getFreshActiveContent(),
+    ).nodes.find(
+      (node) => node.dataAttributes["data-agent-native-node-id"] === "alpha",
+    );
+    if (!activeLayer) throw new Error("Active layer is missing from fixture");
+    args.selectedLayerTargetsRef.current = [
+      {
+        fileId: args.activeFile.id,
+        layerId: activeLayer.id,
+        node: activeLayer,
+        tree: [],
+        elementInfo: args.selectedElement,
+      },
+    ];
+    args.renderedElementInfoByLayerKeyRef.current.set(
+      `${args.activeFile.id}:${activeLayer.id}`,
+      elementInfoFromCodeLayerNode(activeLayer),
+    );
+    runNudgeSelection(args, "right", false);
+    expect(order()).toEqual(["beta", "alpha", "gamma"]);
+    runNudgeSelection(args, "down", false);
+    expect(order()).toEqual(["beta", "gamma", "alpha"]);
   });
 });
 

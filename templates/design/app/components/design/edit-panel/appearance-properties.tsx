@@ -722,7 +722,11 @@ export function AppearanceProperties({
                 : parseNumericValue(styles.opacity || "1") * 100
             }
             onChange={(v, meta) =>
-              onStyleChange("opacity", String(v / 100), opacityChangeMeta(meta))
+              onStyleChange(
+                "opacity",
+                String(Number((v / 100).toFixed(3))),
+                opacityChangeMeta(meta),
+              )
             }
             mixed={isMixedValue(styles.opacity)}
             min={0}

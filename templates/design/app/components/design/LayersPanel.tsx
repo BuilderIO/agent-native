@@ -2293,20 +2293,33 @@ const LayerRow = memo(function LayerRow({
               ref={focusRenameInput}
               value={renameDraft}
               onClick={(event) => event.stopPropagation()}
+              onDoubleClick={(event) => event.stopPropagation()}
               onChange={(event) => onRenameDraftChange(event.target.value)}
               onFocus={(event) => event.currentTarget.select()}
               onBlur={() => onCommitRename(node.id)}
               onKeyDown={(event) => {
                 event.stopPropagation();
-                if (event.key === "Enter") {
+                if (event.nativeEvent.isComposing || event.keyCode === 229)
+                  return;
+                if (event.key === "Enter" || event.key === "Escape") {
                   event.preventDefault();
-                  onCommitRename(node.id);
+                  const rowButton = event.currentTarget.parentElement;
+                  if (event.key === "Enter") {
+                    onCommitRename(node.id);
+                  } else {
+                    onCancelRename(node.id);
+                  }
+                  window.requestAnimationFrame(() => {
+                    if (
+                      rowButton?.isConnected &&
+                      document.activeElement === document.body
+                    ) {
+                      rowButton.focus({ preventScroll: true });
+                    }
+                  });
                 } else if (event.key === "Tab") {
                   event.preventDefault();
                   onRenameAdjacent(node.id, event.shiftKey ? -1 : 1);
-                } else if (event.key === "Escape") {
-                  event.preventDefault();
-                  onCancelRename(node.id);
                 }
               }}
               className="h-[var(--design-control-height)] min-w-0 flex-1 rounded-[3px] border border-[var(--design-editor-accent-color)] bg-[var(--design-editor-panel-bg)] px-1 text-xs text-foreground outline-none"

@@ -171,6 +171,7 @@ interface DesignListResult {
 const DESIGN_PAGE_SIZE = 50;
 const DELETE_DESIGN_MUTATION_KEY = ["design-home", "delete-design"];
 const RENAME_DESIGN_MUTATION_KEY = ["design-home", "rename-design"];
+const DESIGN_SEARCH_MAX_LENGTH = 200;
 const HOME_TEMPLATE_LIMIT = 8;
 const HOME_TEMPLATE_PREVIEW_PARAM = "previewTemplateId";
 
@@ -299,7 +300,7 @@ export default function Index() {
     new Map<string, { key: string; id: string }>(),
   );
 
-  const normalizedSearch = search.trim();
+  const normalizedSearch = search.trim().slice(0, DESIGN_SEARCH_MAX_LENGTH);
   const listDesignsParams = useMemo(
     () => ({
       page,
@@ -1267,6 +1268,7 @@ export default function Index() {
         placeholder={t("home.searchPlaceholder")}
         aria-label={t("home.searchPlaceholder")}
         data-home-search="true"
+        maxLength={DESIGN_SEARCH_MAX_LENGTH}
         className="h-9 w-full pe-3 ps-8"
       />
     </div>
@@ -1430,7 +1432,8 @@ export default function Index() {
           </div>
         }
       >
-        {accessibleDesignsSummary.isError ? (
+        {accessibleDesignsSummary.isError &&
+        !(homeSection === "recent" && isError) ? (
           <QueryErrorState
             onRetry={() => void accessibleDesignsSummary.refetch()}
             retrying={accessibleDesignsSummary.isFetching}
@@ -1494,7 +1497,12 @@ export default function Index() {
                   <DesignRecentSkeleton />
                 ) : isError ? (
                   <QueryErrorState
-                    onRetry={() => void refetch()}
+                    onRetry={() => {
+                      void refetch();
+                      if (accessibleDesignsSummary.isError) {
+                        void accessibleDesignsSummary.refetch();
+                      }
+                    }}
                     retrying={isFetching}
                   />
                 ) : designs.length === 0 ? (

@@ -1177,6 +1177,8 @@ const editor = {
     noMatchingPropertyTypes: "Aucun type de propriété correspondant",
     typeChangeUnavailable:
       "Le type de propriété ne peut pas être modifié afin de protéger les valeurs existantes.",
+    propertyChangedElsewhere:
+      "Cette propriété a été modifiée ailleurs, votre modification n'a donc pas été enregistrée. Ses derniers réglages sont maintenant affichés.",
     notMappedToBuilder: "Non mappé à Builder.",
     onlyBlocksPropertyWarning:
       "C'est la seule propriété de blocs présente dans ce type d'objet. Cela supprimera le contenu principal (corps) de tous les objets de ce type.",
@@ -1859,6 +1861,25 @@ const history = {
   historyGroupGitHub: "Synchronisé depuis GitHub",
   historyGroupOperation: "Opération",
   historyGroupRestore: "Restauration",
+  historyGroupUndo: "Annulation",
+  historyGroupAgentUndo: "Annulation par l’agent",
+  historyViewChanges: "Voir les modifications",
+  historyChangesLoadError: "Impossible de charger ces modifications.",
+  historyChangesNone: "Aucune modification à afficher.",
+  historyChangesInParts:
+    "Quelqu’un d’autre a modifié la page entre-temps, ces modifications s’affichent donc en plusieurs parties.",
+  historyChangesMore: "Affichage des 100 premières modifications.",
+  historyUndoChanges: "Annuler ces modifications",
+  historyUndoingChanges: "Annulation…",
+  historyUndoTooMany:
+    "Trop de modifications pour les annuler en une fois. Restaurez plutôt un point de contrôle.",
+  historyUndoFailed: "Impossible d’annuler ces modifications.",
+  historyChangesUndone: "Modifications annulées.",
+  historyUndoAlreadyDone: "Ces modifications sont déjà annulées.",
+  historyUndoPartly:
+    "Annulé, sauf les blocs que quelqu’un a modifiés depuis, qui restent tels quels. Voici ce que ces modifications leur avaient fait.",
+  historyUndoNothing:
+    "Rien n’a été annulé : chaque bloc modifié l’a été de nouveau depuis, il reste donc tel quel. Voici ce que ces modifications leur avaient fait.",
   historyLoadError: "Impossible de charger l’historique des versions.",
   historyLoadMore: "Charger plus",
   historyLinkedLocalRestoreUnavailable:
