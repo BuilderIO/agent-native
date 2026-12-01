@@ -94,3 +94,112 @@ test("canvas stays drawable while the first screen is generating", async ({
   await page.getByRole("tab", { name: "File", exact: true }).click();
   await expect(rectangleLayer).toBeVisible();
 });
+
+test("generating preview grows to the streamed document instead of clipping at the viewport", async ({
+  app,
+  page,
+}) => {
+  const created = await page.request.post(
+    appPath("/_agent-native/actions/create-design"),
+    {
+      data: {
+        title: "generation-preview-grows",
+        projectType: "prototype",
+      },
+    },
+  );
+  expect(created.ok()).toBe(true);
+  const { id: designId } = (await created.json()) as { id: string };
+  app.adopt(designId);
+  app.allowFailure(
+    new RegExp(`unexpected page load: .*/design/${designId}`),
+    "the generation marker is seeded before the first load",
+  );
+
+  await page.addInitScript((id) => {
+    if (window !== window.top) return;
+    const key = `design.pending-generation.${id}`;
+    if (sessionStorage.getItem(key)) return;
+    const now = Date.now();
+    sessionStorage.setItem(
+      key,
+      JSON.stringify({
+        prompt: "a coffee shop landing page",
+        createdAt: now,
+        startedAt: now,
+        runTabId: "e2e-run-tab",
+        attempt: 1,
+      }),
+    );
+  }, designId);
+  await page.goto(appPath(`/design/${designId}`), {
+    waitUntil: "domcontentloaded",
+  });
+
+  const ghost = page.locator("[data-generating-screen-ghost]");
+  await expect(ghost).toBeVisible();
+
+  // A 900px hero (the desktop viewport height) plus a 700px section below it.
+  const documentHeight = 1600;
+  const html = `<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0"><section style="height:900px;background:#eee">Hero</section><section id="lower" style="height:700px;background:#ccc">Lower section</section></body></html>`;
+  await page.evaluate(
+    ({ id, content }) => {
+      window.dispatchEvent(
+        new CustomEvent("agent-native:tool-input", {
+          detail: {
+            phase: "start",
+            tool: "generate-design",
+            id: "e2e-generate-call",
+            argsText: JSON.stringify({
+              designId: id,
+              files: [{ filename: "index.html", content }],
+            }),
+          },
+        }),
+      );
+    },
+    { id: designId, content: html },
+  );
+
+  const status = ghost.locator(".an-generating");
+  await expect(status).toHaveAttribute("data-status", "streaming");
+
+  const sizes = () =>
+    page.evaluate(() => {
+      const world = document.querySelector("[data-multi-screen-canvas-world]")!;
+      const scale = new DOMMatrix(getComputedStyle(world).transform).a;
+      const surface = document
+        .querySelector("[data-generating-screen-ghost] .an-generating-surface")!
+        .getBoundingClientRect();
+      const frame = document
+        .querySelector("[data-generating-screen-ghost] iframe")!
+        .getBoundingClientRect();
+      return {
+        scale,
+        surfaceHeight: surface.height / scale,
+        frameHeight: frame.height / scale,
+        surfaceBottom: surface.bottom,
+        frameBottom: frame.bottom,
+      };
+    });
+  await expect
+    .poll(async () => (await sizes()).frameHeight, {
+      message: "the iframe grew to the full streamed document",
+    })
+    .toBeGreaterThan(900);
+  const grown = await sizes();
+  expect(grown.frameHeight).toBeCloseTo(documentHeight, 0);
+  expect(grown.surfaceHeight).toBeCloseTo(documentHeight, 0);
+  expect(grown.frameBottom).toBeLessThanOrEqual(grown.surfaceBottom + 1);
+
+  await expect(status).toHaveAttribute("data-status", "streaming");
+  const lower = await page
+    .frameLocator("[data-generating-screen-ghost] iframe")
+    .locator("#lower")
+    .boundingBox();
+  expect(lower, "the lower section rendered").not.toBeNull();
+  expect(
+    lower!.y + lower!.height,
+    "the lower section sits inside the preview surface, not clipped below it",
+  ).toBeLessThanOrEqual(grown.surfaceBottom + 1);
+});
