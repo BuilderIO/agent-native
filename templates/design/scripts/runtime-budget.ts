@@ -960,6 +960,13 @@ async function runSession() {
     await page.keyboard.press("Escape");
     await step("finalZoom", () => zoomTo(8));
     heapSeries.push(await readRendererMemory());
+    if (iteration === 3) {
+      await cdp.send("HeapProfiler.startSampling", {
+        samplingInterval: 256 * 1024,
+        includeObjectsCollectedByMajorGC: false,
+        includeObjectsCollectedByMinorGC: false,
+      });
+    }
   }
 }
 
@@ -1025,6 +1032,43 @@ metrics.totalHeapGrowthPerIterationMB = growthPerIteration(
 for (const [name, worst] of Object.entries(worstFrameByStep)) {
   metrics[`${name}WorstFrameMs`] = worst;
 }
+const retention: Record<string, RendererMemory> = {};
+if (heapSeries.length === 9 && failedSteps.length === 0) {
+  try {
+    const { profile } = await cdp.send("HeapProfiler.stopSampling");
+    if (values.out) {
+      writeFileSync(
+        `${values.out}.rounds-5-8.heapprofile`,
+        JSON.stringify(profile),
+      );
+    }
+    await page.waitForTimeout(60_000);
+    retention.editorAfterIdle = await readRendererMemory();
+
+    const documentTimeOrigin = await page.evaluate(
+      () => performance.timeOrigin,
+    );
+    await page.locator("[data-design-app-menu-trigger]").click();
+    await page
+      .getByRole("menuitem", { name: "Back to dashboard", exact: true })
+      .click();
+    await page.waitForURL(new URL("/home", baseUrl).href);
+    await page.locator("[data-design-editor]").waitFor({ state: "detached" });
+    const sameDocument =
+      documentTimeOrigin ===
+      (await page.evaluate(() => performance.timeOrigin));
+    if (!sameDocument)
+      throw new Error("The dashboard navigation replaced the document");
+
+    retention.afterEditorExit = await readRendererMemory();
+    await page.waitForTimeout(30_000);
+    retention.dashboardAfterIdle = await readRendererMemory();
+    console.log("Post-workload retention", JSON.stringify(retention));
+  } catch (error) {
+    console.error("Post-workload retention measurement failed", error);
+    failedSteps.push("post-workload-retention");
+  }
+}
 await browser.close();
 await deleteSeededDesign();
 console.log(
@@ -1080,6 +1124,7 @@ if (values.out) {
         },
         metrics,
         heapSeries,
+        retention,
         failedSteps,
         refreshes,
       },
