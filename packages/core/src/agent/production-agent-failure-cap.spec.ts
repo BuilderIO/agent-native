@@ -717,4 +717,151 @@ describe("failed tool attempts", () => {
       ),
     ).toBe(true);
   });
+
+  describe("continuing after earlier attempts", () => {
+    type Attempt = "interrupted" | "rejected" | "timed_out";
+
+    const persistAttempt = async (
+      kind: Attempt,
+      attempt: number,
+    ): Promise<AgentChatEvent[]> => {
+      const controller = new AbortController();
+      const action = defineAction({
+        description: "Update a dashboard",
+        readOnly: false,
+        schema: z.object({ attempt: z.number() }),
+        ...(kind === "timed_out" ? { timeoutMs: 20 } : {}),
+        run: async () => {
+          if (kind === "rejected") throw new Error("panel SQL invalid");
+          if (kind === "interrupted") controller.abort("run_timeout");
+          return new Promise<string>(() => {});
+        },
+      });
+      const events: AgentChatEvent[] = [];
+      await runAgentLoop({
+        engine: singleCallEngine(attempt),
+        model: "test",
+        systemPrompt: "Test",
+        tools: [],
+        messages: [
+          { role: "user", content: [{ type: "text", text: "Update it" }] },
+        ],
+        actions: { "update-dashboard": action as unknown as ActionEntry },
+        send: (event) => events.push(event),
+        signal: controller.signal,
+      }).catch(() => {});
+      return events.filter(
+        (event) => event.type === "tool_start" || event.type === "tool_done",
+      );
+    };
+
+    const singleCallEngine = (attempt: number): AgentEngine => {
+      let step = 0;
+      return {
+        name: "test",
+        label: "Test",
+        defaultModel: "test",
+        supportedModels: ["test"],
+        capabilities: {
+          thinking: false,
+          promptCaching: false,
+          vision: false,
+          computerUse: false,
+          parallelToolCalls: false,
+        },
+        async *stream(): AsyncIterable<EngineEvent> {
+          if (step++ === 0) {
+            yield {
+              type: "tool-call",
+              id: `call-${attempt}`,
+              name: "update-dashboard",
+              input: { attempt },
+            };
+            yield { type: "stop", reason: "tool_use" };
+          } else {
+            yield {
+              type: "assistant-content",
+              parts: [{ type: "text", text: "Dashboard updated." }],
+            };
+            yield { type: "stop", reason: "end_turn" };
+          }
+        },
+      };
+    };
+
+    it.each<{ name: string; prior: Attempt[]; invoked: boolean }>([
+      {
+        name: "three interrupted calls are not failures",
+        prior: ["interrupted", "interrupted", "interrupted"],
+        invoked: true,
+      },
+      {
+        name: "two failures among interrupted calls stay under the cap",
+        prior: [
+          "rejected",
+          "interrupted",
+          "interrupted",
+          "interrupted",
+          "rejected",
+        ],
+        invoked: true,
+      },
+      {
+        name: "interrupted calls do not hide or reset genuine failures",
+        prior: [
+          "rejected",
+          "interrupted",
+          "rejected",
+          "interrupted",
+          "rejected",
+        ],
+        invoked: false,
+      },
+      {
+        name: "tool timeouts still count as failures",
+        prior: ["timed_out", "timed_out", "timed_out"],
+        invoked: false,
+      },
+    ])("$name", async ({ prior, invoked }) => {
+      const priorEvents: AgentChatEvent[] = [];
+      for (const [index, kind] of prior.entries()) {
+        priorEvents.push(...(await persistAttempt(kind, index)));
+      }
+      const run = vi.fn(async () => "saved");
+      const action = defineAction({
+        description: "Update a dashboard",
+        readOnly: false,
+        schema: z.object({ attempt: z.number() }),
+        run,
+      });
+      const read = vi
+        .spyOn(runStore, "getCurrentTurnEventsForThread")
+        .mockResolvedValue(priorEvents);
+      const events: AgentChatEvent[] = [];
+      try {
+        await runAgentLoop({
+          engine: singleCallEngine(99),
+          model: "test",
+          systemPrompt: "Test",
+          tools: [],
+          messages: [
+            { role: "user", content: [{ type: "text", text: "Update it" }] },
+          ],
+          threadId: "fixture-thread",
+          turnId: "fixture-turn",
+          actions: { "update-dashboard": action as unknown as ActionEntry },
+          send: (event) => events.push(event),
+          signal: new AbortController().signal,
+        });
+      } finally {
+        read.mockRestore();
+      }
+      expect(run).toHaveBeenCalledTimes(invoked ? 1 : 0);
+      expect(
+        events.flatMap((event) =>
+          event.type === "error" ? [event.errorCode] : [],
+        ),
+      ).toEqual(invoked ? [] : ["repeated_tool_failure"]);
+    });
+  });
 });
