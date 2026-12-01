@@ -1,6 +1,7 @@
 import {
   addCodeAgentCommandToAllowlist,
   appendCodeAgentTranscriptEvent,
+  createCodeAgentRunRecord,
   updateCodeAgentRunRecord,
 } from "./code-agent-runs.js";
 import { appendMultiFrontierParticipantEvent } from "./multi-frontier-runs.js";
@@ -31,6 +32,26 @@ if (operation === "code-update") {
   });
 } else if (operation === "allowlist") {
   addCodeAgentCommandToAllowlist(value);
+} else if (operation === "create-run-report-error") {
+  try {
+    createCodeAgentRunRecord({ goalId: "task", title: value, cwd: "/repo" });
+    console.log(JSON.stringify({ created: true }));
+  } catch (error) {
+    const failure = error as NodeJS.ErrnoException & {
+      directory?: string;
+      cause?: NodeJS.ErrnoException;
+    };
+    console.log(
+      JSON.stringify({
+        created: false,
+        name: failure.name,
+        code: failure.code,
+        message: failure.message,
+        directory: failure.directory,
+        causeCode: failure.cause?.code,
+      }),
+    );
+  }
 } else {
   throw new Error(`Unknown concurrency worker operation: ${operation}`);
 }

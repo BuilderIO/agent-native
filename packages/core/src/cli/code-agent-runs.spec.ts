@@ -1,4 +1,4 @@
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -491,6 +491,153 @@ describe("Code Agent run store durability", () => {
     );
   });
 });
+
+describe("unwritable run store", () => {
+  it("names the runs directory and env var when the OS denies the write", () => {
+    const root = useTempCodeAgentsHome();
+    fs.chmodSync(root, 0o555);
+    try {
+      const failure = createRunAsUnprivilegedUser(root);
+
+      expect(failure).toMatchObject({
+        created: false,
+        name: "CodeAgentStoreUnwritableError",
+        code: "EACCES",
+        causeCode: "EACCES",
+        directory: path.join(root, "runs"),
+      });
+      expect(failure.message).toContain(path.join(root, "runs"));
+      expect(failure.message).toContain("AGENT_NATIVE_CODE_AGENTS_HOME");
+      expect(fs.readdirSync(root)).toEqual([]);
+    } finally {
+      fs.chmodSync(root, 0o755);
+    }
+  });
+
+  it.each(["EACCES", "EPERM", "EROFS"])(
+    "wraps a %s failure from a run record write and keeps the cause",
+    (code) => {
+      const root = useTempCodeAgentsHome();
+      const cause = fsError(code, "mkdir", path.join(root, "runs"));
+      const mkdir = vi.spyOn(fs, "mkdirSync").mockImplementationOnce(() => {
+        throw cause;
+      });
+
+      const failure = catchError(() =>
+        createCodeAgentRunRecord({ goalId: "task", title: "x", cwd: "/repo" }),
+      );
+      mkdir.mockRestore();
+
+      expect(failure).toMatchObject({
+        name: "CodeAgentStoreUnwritableError",
+        code,
+        directory: path.join(root, "runs"),
+        envVar: "AGENT_NATIVE_CODE_AGENTS_HOME",
+      });
+      expect((failure as Error).cause).toBe(cause);
+      expect((failure as Error).message).toContain(
+        "AGENT_NATIVE_CODE_AGENTS_HOME",
+      );
+    },
+  );
+
+  it("wraps permission failures from run record updates too", () => {
+    const root = useTempCodeAgentsHome();
+    const run = createCodeAgentRunRecord({
+      goalId: "task",
+      title: "Update denied",
+      cwd: "/repo",
+    });
+    const cause = fsError("EACCES", "open", path.join(root, "runs", "x.lock"));
+    const mkdir = vi.spyOn(fs, "mkdirSync").mockImplementationOnce(() => {
+      throw cause;
+    });
+
+    const failure = catchError(() =>
+      updateCodeAgentRunRecord(run.id, { title: "Replacement" }),
+    );
+    mkdir.mockRestore();
+
+    expect(failure).toMatchObject({
+      name: "CodeAgentStoreUnwritableError",
+      code: "EACCES",
+      directory: path.join(root, "runs"),
+    });
+    expect((failure as Error).cause).toBe(cause);
+  });
+
+  it.each(["ENOENT", "ENOSPC"])(
+    "does not wrap an unrelated %s failure",
+    (code) => {
+      const root = useTempCodeAgentsHome();
+      const original = fsError(code, "mkdir", path.join(root, "runs"));
+      const mkdir = vi.spyOn(fs, "mkdirSync").mockImplementationOnce(() => {
+        throw original;
+      });
+
+      const failure = catchError(() =>
+        createCodeAgentRunRecord({ goalId: "task", title: "x", cwd: "/repo" }),
+      );
+      mkdir.mockRestore();
+
+      expect(failure).toBe(original);
+    },
+  );
+});
+
+function fsError(code: string, syscall: string, filePath: string): Error {
+  return Object.assign(new Error(`${code}: ${syscall} '${filePath}'`), {
+    code,
+    syscall,
+    path: filePath,
+  });
+}
+
+function catchError(action: () => unknown): unknown {
+  try {
+    action();
+  } catch (error) {
+    return error;
+  }
+  throw new Error("Expected the action to throw.");
+}
+
+function createRunAsUnprivilegedUser(root: string): {
+  created: boolean;
+  name?: string;
+  code?: string;
+  message: string;
+  directory?: string;
+  causeCode?: string;
+} {
+  const unprivileged =
+    process.getuid?.() === 0 ? { uid: 65534, gid: 65534 } : {};
+  const result = spawnSync(
+    process.execPath,
+    [
+      "--import",
+      "tsx",
+      concurrencyWorker,
+      "create-run-report-error",
+      "-",
+      "Denied",
+    ],
+    {
+      cwd: repoRoot,
+      env: { ...process.env, AGENT_NATIVE_CODE_AGENTS_HOME: root },
+      encoding: "utf-8",
+      ...unprivileged,
+    },
+  );
+  if (result.status !== 0) {
+    throw new Error(
+      `Worker failed (${result.status}): ${result.stderr || result.error}`,
+    );
+  }
+  return JSON.parse(result.stdout.trim().split("\n").pop() ?? "") as ReturnType<
+    typeof createRunAsUnprivilegedUser
+  >;
+}
 
 function useTempCodeAgentsHome(): string {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "code-agent-runs-"));

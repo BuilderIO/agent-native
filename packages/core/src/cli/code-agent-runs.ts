@@ -136,6 +136,40 @@ export interface QueueCodeAgentFollowUpInput {
 
 const STORE_ENV = "AGENT_NATIVE_CODE_AGENTS_HOME";
 
+const STORE_PERMISSION_CODES = new Set(["EACCES", "EPERM", "EROFS"]);
+
+export class CodeAgentStoreUnwritableError extends Error {
+  override readonly name = "CodeAgentStoreUnwritableError";
+  readonly envVar = STORE_ENV;
+
+  constructor(
+    readonly directory: string,
+    readonly code: string,
+    cause: unknown,
+  ) {
+    super(
+      `Cannot write Code agent run records in ${directory} (${code}). Make it writable, or point ${STORE_ENV} at a writable directory.`,
+      { cause },
+    );
+  }
+}
+
+function withRunStoreDiagnostics<T>(directory: string, action: () => T): T {
+  try {
+    return action();
+  } catch (error) {
+    const { code, syscall } = error as NodeJS.ErrnoException;
+    if (
+      typeof syscall === "string" &&
+      code !== undefined &&
+      STORE_PERMISSION_CODES.has(code)
+    ) {
+      throw new CodeAgentStoreUnwritableError(directory, code, error);
+    }
+    throw error;
+  }
+}
+
 export function codeAgentStoreRoot(): string {
   return path.resolve(
     process.env[STORE_ENV] ??
@@ -231,7 +265,9 @@ export function normalizeCodeAgentPermissionMode(
 
 export function writeCodeAgentRunRecord(record: CodeAgentRunRecord): void {
   const filePath = codeAgentRunRecordPath(record.id);
-  withFileLockSync(filePath, () => writeJsonFileAtomically(filePath, record));
+  withRunStoreDiagnostics(path.dirname(filePath), () =>
+    withFileLockSync(filePath, () => writeJsonFileAtomically(filePath, record)),
+  );
 }
 
 export function getCodeAgentRunRecord(
@@ -246,10 +282,9 @@ export function updateCodeAgentRunRecord(
     | Partial<CodeAgentRunRecord>
     | ((record: CodeAgentRunRecord) => Partial<CodeAgentRunRecord>),
 ): CodeAgentRunRecord | null {
-  return updateJsonFileAtomically(
-    codeAgentRunRecordPath(runId),
-    readRunValue,
-    (record) => {
+  const filePath = codeAgentRunRecordPath(runId);
+  return withRunStoreDiagnostics(path.dirname(filePath), () =>
+    updateJsonFileAtomically(filePath, readRunValue, (record) => {
       if (!record) return null;
       const patch = typeof updates === "function" ? updates(record) : updates;
       return {
@@ -261,7 +296,7 @@ export function updateCodeAgentRunRecord(
         },
         updatedAt: patch.updatedAt ?? new Date().toISOString(),
       };
-    },
+    }),
   );
 }
 
@@ -414,10 +449,11 @@ function readPendingFollowUps(value: unknown): CodeAgentPendingFollowUp[] {
 }
 
 function touchCodeAgentRunRecord(runId: string, updatedAt: string): void {
-  updateJsonFileAtomically(
-    codeAgentRunRecordPath(runId),
-    readRunValue,
-    (record) => (record ? { ...record, updatedAt } : null),
+  const filePath = codeAgentRunRecordPath(runId);
+  withRunStoreDiagnostics(path.dirname(filePath), () =>
+    updateJsonFileAtomically(filePath, readRunValue, (record) =>
+      record ? { ...record, updatedAt } : null,
+    ),
   );
 }
 
