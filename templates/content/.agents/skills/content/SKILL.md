@@ -243,6 +243,20 @@ hour up to this one (never for an organization-only form). It never carries
 answers or who sent an anonymous form; read the record by its `documentId` for
 anything else.
 
+Until Content has Rules, an Automation is how something runs on each new
+record. When your person asks for one ("when someone answers the intake form,
+summarize their answers into Notes"), call `manage-automations` with
+`action=list-events` to confirm the event, then `action=define` with
+`trigger_type: event`, `event: content.record.created`, a `condition` naming
+the collection by its `databaseId` (and the form's Form view ID, or an
+`origin`, if they want only some records), and a body that reads the record by
+its `documentId` and says what to do with it. Confirm the summary with them
+before defining it. It runs only for an automation that the collection's owner
+made, in the collection's organization (none for a personal collection), so if
+your person doesn't own the collection, say that the owner has to set it up.
+It never runs for a record made during an automation run, or for a form's
+record past the hourly limit.
+
 ### Slack Follow-ups And Corrections
 
 A follow-up in an existing Slack thread is not automatically a new intake. Read
