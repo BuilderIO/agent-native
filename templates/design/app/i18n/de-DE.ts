@@ -2550,7 +2550,10 @@ export default {
     starterPricingPrompt:
       "Eine Preisseite mit drei Tarifen, einer monatlichen/jährlichen Umschaltung, Funktionslisten und einem hervorgehobenen empfohlenen Tarif.",
     designPromptTitle: "Lass uns dein erstes Design erstellen",
-    designPromptTitleReturning: "Was möchtest du als Nächstes gestalten?",
+    designPromptTitleReturningNext: "Was möchtest du als Nächstes gestalten?",
+    designPromptTitleReturningNew: "Lass uns etwas Neues gestalten",
+    designPromptTitleReturningToday: "Was gestalten wir heute?",
+    designPromptTitleReturningApp: "Erwecken wir deine nächste App zum Leben",
     designPromptTitleNeutral: "Was möchtest du gestalten?",
     recent: "Zuletzt verwendet",
     browseAllTemplates: "Alle ansehen",

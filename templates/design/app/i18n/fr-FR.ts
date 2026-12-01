@@ -2539,7 +2539,10 @@ export default {
     starterPricingPrompt:
       "Une page de tarifs à trois offres avec un sélecteur mensuel/annuel, des listes de fonctionnalités et une offre recommandée mise en avant.",
     designPromptTitle: "Créons votre premier design",
-    designPromptTitleReturning: "Que voulez-vous concevoir ensuite ?",
+    designPromptTitleReturningNext: "Que voulez-vous concevoir ensuite ?",
+    designPromptTitleReturningNew: "Créons quelque chose de nouveau",
+    designPromptTitleReturningToday: "Que créons-nous aujourd’hui ?",
+    designPromptTitleReturningApp: "Donnons vie à votre prochaine application",
     designPromptTitleNeutral: "Que voulez-vous concevoir ?",
     recent: "Récents",
     browseAllTemplates: "Tout parcourir",

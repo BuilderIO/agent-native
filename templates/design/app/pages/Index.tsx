@@ -170,6 +170,19 @@ interface DesignListResult {
 const DESIGN_PAGE_SIZE = 50;
 const DESIGN_SEARCH_MAX_LENGTH = 200;
 const HOME_TEMPLATE_LIMIT = 8;
+const RETURNING_DESIGN_PROMPT_TITLE_KEYS = [
+  "home.designPromptTitleReturningNext",
+  "home.designPromptTitleReturningNew",
+  "home.designPromptTitleReturningToday",
+  "home.designPromptTitleReturningApp",
+] as const;
+
+function getDailyReturningDesignPromptTitleIndex(): number {
+  return (
+    Math.floor(Date.now() / 86_400_000) %
+    RETURNING_DESIGN_PROMPT_TITLE_KEYS.length
+  );
+}
 
 export default function Index() {
   const t = useT();
@@ -188,6 +201,9 @@ export default function Index() {
     return urlSearch.trim() && stored === "mine" ? "all" : stored;
   });
   const [page, setPage] = useState(1);
+  const [dailyReturningDesignPromptTitleIndex] = useState(
+    getDailyReturningDesignPromptTitleIndex,
+  );
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
   const [selectedDesignIds, setSelectedDesignIds] = useState<Set<string>>(
@@ -327,7 +343,9 @@ export default function Index() {
     accessibleDesignsSummary.isSuccess && accessibleDesignCount !== undefined
       ? accessibleDesignCount === 0
         ? "home.designPromptTitle"
-        : "home.designPromptTitleReturning"
+        : RETURNING_DESIGN_PROMPT_TITLE_KEYS[
+            dailyReturningDesignPromptTitleIndex
+          ]
       : "home.designPromptTitleNeutral";
   const ownedDesignsSummary = useActionQuery<
     Pick<DesignListResult, "totalCount">

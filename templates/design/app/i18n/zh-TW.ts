@@ -2578,7 +2578,10 @@ export default {
     starterPricingPrompt:
       "一個三層級定價頁面，包含月繳/年繳切換、功能清單，並醒目標示推薦方案。",
     designPromptTitle: "讓我們建立你的第一個設計",
-    designPromptTitleReturning: "接下來你想設計什麼？",
+    designPromptTitleReturningNext: "接下來你想設計什麼？",
+    designPromptTitleReturningNew: "讓我們創作點新東西",
+    designPromptTitleReturningToday: "今天我們要創作什麼？",
+    designPromptTitleReturningApp: "讓你的下一個應用程式煥發新生",
     designPromptTitleNeutral: "你想設計什麼？",
     recent: "最近",
     browseAllTemplates: "瀏覽全部",

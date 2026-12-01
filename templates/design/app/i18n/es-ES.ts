@@ -2527,7 +2527,10 @@ export default {
     starterPricingPrompt:
       "Una página de precios con tres planes, un selector mensual/anual, listas de funciones y el plan recomendado destacado.",
     designPromptTitle: "Vamos a crear tu primer diseño",
-    designPromptTitleReturning: "¿Qué quieres diseñar a continuación?",
+    designPromptTitleReturningNext: "¿Qué quieres diseñar a continuación?",
+    designPromptTitleReturningNew: "Vamos a crear algo nuevo",
+    designPromptTitleReturningToday: "¿Qué vamos a crear hoy?",
+    designPromptTitleReturningApp: "Demos vida a tu próxima aplicación",
     designPromptTitleNeutral: "¿Qué quieres diseñar?",
     recent: "Recientes",
     browseAllTemplates: "Ver todo",

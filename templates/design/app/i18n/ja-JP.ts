@@ -2510,7 +2510,10 @@ export default {
     starterPricingPrompt:
       "月払い・年払いの切り替え、機能チェックリスト、おすすめプランの強調表示を備えた3段階の料金ページ。",
     designPromptTitle: "最初のデザインを作りましょう",
-    designPromptTitleReturning: "次は何をデザインしますか？",
+    designPromptTitleReturningNext: "次は何をデザインしますか？",
+    designPromptTitleReturningNew: "新しいものを作りましょう",
+    designPromptTitleReturningToday: "今日は何を作りましょう？",
+    designPromptTitleReturningApp: "次のアプリを形にしましょう",
     designPromptTitleNeutral: "何をデザインしますか？",
     recent: "最近",
     browseAllTemplates: "すべて見る",

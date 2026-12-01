@@ -254,8 +254,14 @@ vi.mock("@agent-native/core/client/i18n", async (importOriginal) => ({
     if (key === "home.untitledDesign") return "Untitled Design";
     if (key === "home.designPromptTitle")
       return "Let's create your first design";
-    if (key === "home.designPromptTitleReturning")
+    if (key === "home.designPromptTitleReturningNext")
       return "What do you want to design next?";
+    if (key === "home.designPromptTitleReturningNew")
+      return "Let’s create something new";
+    if (key === "home.designPromptTitleReturningToday")
+      return "What are we creating today?";
+    if (key === "home.designPromptTitleReturningApp")
+      return "Let’s bring your next app to life";
     if (key === "home.designPromptTitleNeutral")
       return "What do you want to design?";
     if (key === "home.starterDashboardPrompt") return mocks.starterPrompt;
@@ -1169,9 +1175,20 @@ describe("home library", () => {
     ).toBe("home.recent");
   });
 
-  it("words the home prompt from the accessible-design summary", async () => {
+  it("keeps the first-design title for empty users and rotates returning titles daily", async () => {
     const title = () =>
       container.querySelector(".agent-prompt-home-hero h2")?.textContent;
+    const returningTitles = [
+      "What do you want to design next?",
+      "Let’s create something new",
+      "What are we creating today?",
+      "Let’s bring your next app to life",
+    ];
+
+    await act(async () => root.unmount());
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-01T12:00:00.000Z"));
+    root = createRoot(container);
     mocks.ownCount = 4;
     mocks.ownStatus = "pending";
     await act(async () => root.render(<Index />));
@@ -1183,7 +1200,24 @@ describe("home library", () => {
 
     mocks.ownStatus = "success";
     await act(async () => root.render(<Index />));
-    expect(title()).toBe("What do you want to design next?");
+    const dailyTitles = [title()];
+    expect(returningTitles).toContain(dailyTitles[0]);
+
+    await act(async () => root.unmount());
+    root = createRoot(container);
+    await act(async () => root.render(<Index />));
+    expect(title()).toBe(dailyTitles[0]);
+
+    for (let day = 2; day <= 4; day += 1) {
+      await act(async () => root.unmount());
+      root = createRoot(container);
+      vi.setSystemTime(new Date(`2026-12-0${day}T12:00:00.000Z`));
+      await act(async () => root.render(<Index />));
+      dailyTitles.push(title());
+      expect(returningTitles).toContain(dailyTitles.at(-1));
+      expect(dailyTitles.at(-1)).not.toBe(dailyTitles.at(-2));
+    }
+    expect(new Set(dailyTitles)).toEqual(new Set(returningTitles));
 
     mocks.ownCount = 0;
     await act(async () => root.render(<Index />));
