@@ -1263,6 +1263,18 @@ impl NativeFullscreenBackend {
             _ => false,
         }
     }
+
+    /// Retry a cadence change whose live update failed. A no-op unless the
+    /// stream's applied rate differs from what its demand asks for.
+    pub(crate) fn retry_unapplied_cadence(&self) -> Result<(), String> {
+        match self {
+            #[cfg(target_os = "macos")]
+            Self::CustomScreenCaptureKit { cadence, .. } => {
+                cadence.retry_unapplied_target().map(|_| ())
+            }
+            _ => Ok(()),
+        }
+    }
 }
 
 #[cfg(target_os = "macos")]

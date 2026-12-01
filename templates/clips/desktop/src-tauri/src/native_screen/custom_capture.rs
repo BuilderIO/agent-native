@@ -3405,6 +3405,55 @@ fn apply_cadence_target(
     }
 }
 
+#[derive(Debug, Eq, PartialEq)]
+pub(crate) enum CadenceRetry {
+    /// The live stream is confirmed at the target. Always the case with the
+    /// passive flag off, where every demand matches the producer's base rate.
+    NotNeeded,
+    /// A cadence change, pause, resume or watchdog rebuild holds the cadence
+    /// lock. That owner settles the rate; otherwise the next rotation retries.
+    Busy,
+    /// Resume rebuilds the stream at the target.
+    Paused,
+    Updated,
+}
+
+/// Make one attempt to bring a producer whose last live update failed to the
+/// rate its current demand asks for. Callers make at most one attempt per
+/// segment rotation, so repeated failures can't turn into a retry storm.
+/// Returns before taking any lock while the applied rate matches the target,
+/// and never waits for the cadence lock.
+fn retry_cadence_target(
+    rate: &CaptureFrameRate,
+    transition: &Mutex<()>,
+    demand: &Mutex<CadenceDemandState>,
+    base_frame_rate: u32,
+    paused: impl FnOnce() -> bool,
+    apply: impl FnOnce(u32) -> Result<(), String>,
+) -> Result<CadenceRetry, String> {
+    if rate.applied() == Some(rate.target()) {
+        return Ok(CadenceRetry::NotNeeded);
+    }
+    let _transition = match transition.try_lock() {
+        Ok(guard) => guard,
+        Err(std::sync::TryLockError::Poisoned(guard)) => guard.into_inner(),
+        Err(std::sync::TryLockError::WouldBlock) => return Ok(CadenceRetry::Busy),
+    };
+    let target = demand
+        .lock()
+        .map_err(|error| error.to_string())?
+        .target_frame_rate(base_frame_rate);
+    if rate.applied() == Some(target) {
+        rate.set_target(target);
+        return Ok(CadenceRetry::NotNeeded);
+    }
+    if paused() {
+        return Ok(CadenceRetry::Paused);
+    }
+    apply(target)?;
+    Ok(CadenceRetry::Updated)
+}
+
 /// Which explicit consumers need the shared producer faster than its base
 /// rate, and how fast. Owners are idempotent: a duplicate acquire or a stale
 /// release changes nothing.
@@ -3505,6 +3554,20 @@ impl CustomCaptureCadence {
             return Ok(());
         }
         self.apply_locked(demand.target_frame_rate(self.base_frame_rate))
+    }
+
+    /// Retry a live update that failed, such as the downshift to the passive
+    /// rate when the last Clip released. Screen Memory calls this once per
+    /// segment rotation, while holding its own transition lock.
+    pub(crate) fn retry_unapplied_target(&self) -> Result<CadenceRetry, String> {
+        retry_cadence_target(
+            &self.frame_rate,
+            &self.transition,
+            &self.demand,
+            self.base_frame_rate,
+            || self.watch.is_paused(),
+            |target| self.apply_locked(target),
+        )
     }
 
     /// Move the live stream to `target`. A failed update leaves the applied
@@ -5138,6 +5201,158 @@ mod capture_cadence_tests {
             Ok(CadenceApply::Unchanged)
         );
         assert_eq!(params.frame_rate(), PASSIVE);
+    }
+
+    fn apply_demand(
+        rate: &CaptureFrameRate,
+        demand: &Mutex<CadenceDemandState>,
+        base: u32,
+        update: impl FnOnce() -> Result<(), String>,
+    ) -> Result<CadenceApply, String> {
+        let target = demand.lock().unwrap().target_frame_rate(base);
+        apply_cadence_target(rate, target, false, update)
+    }
+
+    #[test]
+    fn flag_off_rotations_never_retry_the_cadence() {
+        let base = NativeCaptureProfile::rewind(false).fps();
+        let rate = CaptureFrameRate::new(base);
+        let transition = Mutex::new(());
+        let demand = Mutex::new(CadenceDemandState::default());
+        let rotation_retry = || {
+            retry_cadence_target(
+                &rate,
+                &transition,
+                &demand,
+                base,
+                || false,
+                |_| -> Result<(), String> { panic!("flag off never retries") },
+            )
+        };
+        assert_eq!(rotation_retry(), Ok(CadenceRetry::NotNeeded));
+
+        assert!(demand
+            .lock()
+            .unwrap()
+            .acquire("clip", REWIND_SHARED_CLIP_FPS));
+        assert_eq!(
+            apply_demand(&rate, &demand, base, || panic!(
+                "a Clip demands the base rate"
+            )),
+            Ok(CadenceApply::Unchanged)
+        );
+        assert_eq!(rotation_retry(), Ok(CadenceRetry::NotNeeded));
+
+        assert!(demand.lock().unwrap().release("clip"));
+        assert_eq!(
+            apply_demand(&rate, &demand, base, || panic!(
+                "the release keeps the base rate"
+            )),
+            Ok(CadenceApply::Unchanged)
+        );
+        // The check runs before the cadence lock is even tried.
+        let _held = transition.lock().unwrap();
+        assert_eq!(rotation_retry(), Ok(CadenceRetry::NotNeeded));
+        assert_eq!(rate.applied(), Some(base));
+    }
+
+    #[test]
+    fn a_failed_downshift_is_retried_once_per_rotation_until_it_applies() {
+        let rate = CaptureFrameRate::new(PASSIVE);
+        let transition = Mutex::new(());
+        let demand = Mutex::new(CadenceDemandState::default());
+        assert!(demand.lock().unwrap().acquire("clip", NATIVE_CAPTURE_FPS));
+        assert_eq!(
+            apply_demand(&rate, &demand, PASSIVE, || Ok(())),
+            Ok(CadenceApply::Updated)
+        );
+        assert!(demand.lock().unwrap().release("clip"));
+        assert!(apply_demand(&rate, &demand, PASSIVE, || Err("update failed".into())).is_err());
+        assert_eq!(rate.applied(), None);
+
+        let mut attempts = 0;
+        for _ in 0..3 {
+            let outcome = retry_cadence_target(
+                &rate,
+                &transition,
+                &demand,
+                PASSIVE,
+                || false,
+                |target| {
+                    assert_eq!(target, PASSIVE);
+                    attempts += 1;
+                    apply_cadence_target(&rate, target, false, || Err("update failed again".into()))
+                        .map(|_| ())
+                },
+            );
+            assert_eq!(outcome, Err("update failed again".to_string()));
+        }
+        assert_eq!(attempts, 3, "one attempt per rotation, never a loop");
+        assert_eq!(rate.applied(), None);
+
+        assert_eq!(
+            retry_cadence_target(
+                &rate,
+                &transition,
+                &demand,
+                PASSIVE,
+                || false,
+                |target| apply_cadence_target(&rate, target, false, || Ok(())).map(|_| ()),
+            ),
+            Ok(CadenceRetry::Updated)
+        );
+        assert_eq!(rate.applied(), Some(PASSIVE));
+        assert_eq!(
+            retry_cadence_target(
+                &rate,
+                &transition,
+                &demand,
+                PASSIVE,
+                || false,
+                |_| -> Result<(), String> { panic!("an applied rate needs no retry") },
+            ),
+            Ok(CadenceRetry::NotNeeded)
+        );
+    }
+
+    #[test]
+    fn a_cadence_retry_never_waits_and_follows_current_demand() {
+        let rate = CaptureFrameRate::new(PASSIVE);
+        let transition = Mutex::new(());
+        let demand = Mutex::new(CadenceDemandState::default());
+        rate.mark_unknown();
+        let no_update = |_| -> Result<(), String> { panic!("no update expected") };
+
+        let held = transition.lock().unwrap();
+        assert_eq!(
+            retry_cadence_target(&rate, &transition, &demand, PASSIVE, || false, no_update),
+            Ok(CadenceRetry::Busy)
+        );
+        drop(held);
+
+        assert_eq!(
+            retry_cadence_target(&rate, &transition, &demand, PASSIVE, || true, no_update),
+            Ok(CadenceRetry::Paused)
+        );
+
+        // A Clip that acquired since the failure sets the retry's target.
+        assert!(demand.lock().unwrap().acquire("clip", NATIVE_CAPTURE_FPS));
+        let mut retried_at = None;
+        assert_eq!(
+            retry_cadence_target(
+                &rate,
+                &transition,
+                &demand,
+                PASSIVE,
+                || false,
+                |target| {
+                    retried_at = Some(target);
+                    Ok(())
+                },
+            ),
+            Ok(CadenceRetry::Updated)
+        );
+        assert_eq!(retried_at, Some(NATIVE_CAPTURE_FPS));
     }
 
     #[test]

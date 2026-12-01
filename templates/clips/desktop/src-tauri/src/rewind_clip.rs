@@ -119,13 +119,24 @@ fn clip_attached(active: Option<bool>, pending: Option<bool>) -> bool {
 }
 
 /// After a Clip lets go of the shared producer, apply a passive cadence flag
-/// change that waited for it.
+/// change that waited for it. The sync takes Screen Memory's transition lock,
+/// which a rotation can hold for seconds while it waits for a fragment fence,
+/// so it runs off the caller's thread and a Clip's stop or cancel never waits
+/// for it. It re-checks the Clip slots and cadence demand under that lock, so a
+/// Clip prepared in the meantime still defers it.
 fn sync_passive_cadence_after_clip(app: &AppHandle) {
-    if let Err(error) = screen_memory::sync_remote_capture_profile(app) {
-        crate::logfile::diagnostic(&format!(
-            "[capture-profile] code=rewind-passive-post-clip-apply-failed error={error}"
-        ));
-    }
+    let app = app.clone();
+    run_off_caller_thread(move || {
+        if let Err(error) = screen_memory::sync_remote_capture_profile(&app) {
+            crate::logfile::diagnostic(&format!(
+                "[capture-profile] code=rewind-passive-post-clip-apply-failed error={error}"
+            ));
+        }
+    });
+}
+
+fn run_off_caller_thread(work: impl FnOnce() + Send + 'static) {
+    drop(tauri::async_runtime::spawn_blocking(work));
 }
 
 struct ActiveRewindClip {
@@ -2201,6 +2212,25 @@ mod tests {
         assert!(clip_slots_attached(&active, &pending));
         drop(pending_guard);
         assert!(!clip_slots_attached(&active, &pending));
+    }
+
+    #[test]
+    fn post_clip_cadence_sync_never_holds_up_clip_cleanup() {
+        let transition = std::sync::Arc::new(Mutex::new(()));
+        let rotation = transition.lock().unwrap();
+        let (ran, finished) = std::sync::mpsc::channel();
+        let worker_transition = std::sync::Arc::clone(&transition);
+        run_off_caller_thread(move || {
+            let _transition = worker_transition.lock().unwrap();
+            ran.send(()).unwrap();
+        });
+        assert!(finished
+            .recv_timeout(std::time::Duration::from_millis(50))
+            .is_err());
+        drop(rotation);
+        finished
+            .recv_timeout(std::time::Duration::from_secs(5))
+            .expect("the deferred sync runs once the transition lock is free");
     }
 
     #[test]

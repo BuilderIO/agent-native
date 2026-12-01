@@ -2505,6 +2505,7 @@ fn rotate_segment_inner(app: &AppHandle, config: &ScreenMemoryConfig) -> Result<
         if active.capture_mode == config.capture_mode
             && !capture_profile_transition_due(app, &active)
         {
+            retry_unapplied_cadence(&active);
             match fence_rotate_segment(app, active) {
                 Ok((segment, next)) => {
                     if let Err(error) = write_segment_metadata(app, &segment) {
@@ -2548,6 +2549,18 @@ fn rotate_segment_inner(app: &AppHandle, config: &ScreenMemoryConfig) -> Result<
         }
     };
     install_rotated_segment(app, next)
+}
+
+/// A fenced rotation keeps the producer, so it is where a live cadence update
+/// that failed gets another try: one attempt per rotation, made under Screen
+/// Memory's transition lock so it stays ordered with a Clip acquiring demand.
+fn retry_unapplied_cadence(active: &ActiveScreenMemorySegment) {
+    if let Err(error) = active.backend.retry_unapplied_cadence() {
+        crate::logfile::diagnostic(&format!(
+            "[capture-profile] code=rewind-passive-cadence-retry-failed segment={} error={error}",
+            active.id
+        ));
+    }
 }
 
 fn rotate_segment_with_capture_mode_change(
