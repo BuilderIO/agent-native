@@ -798,6 +798,41 @@ describe("Plan comments in the review kit", () => {
     });
   });
 
+  it("keeps an anchor it can't read as the comment's anchor text", async () => {
+    const planId = await newPlan();
+
+    await dbModule.getDb().transaction(async (tx) => {
+      await comments.writePlanCommentRows(
+        tx,
+        planId,
+        [
+          { id: "unparsed-anchor", anchor: "not json" },
+          { id: "listed-anchor", anchor: "[1,2]" },
+        ].map(({ id, anchor }) =>
+          comments.completePlanCommentRow({
+            id,
+            planId,
+            anchor,
+            message: "Its anchor can't be read",
+            createdAt: "2026-11-22T10:00:00.000Z",
+            updatedAt: "2026-11-22T10:00:00.000Z",
+          }),
+        ),
+      );
+    });
+
+    expect(await stored("unparsed-anchor")).toMatchObject({
+      anchor: null,
+      anchorKind: null,
+      metadata: { anchorText: "not json" },
+    });
+    expect(await stored("listed-anchor")).toMatchObject({
+      anchor: null,
+      anchorKind: null,
+      metadata: { anchorText: "[1,2]" },
+    });
+  });
+
   it("keeps the ID of a new comment this plan already has, and saves it once", async () => {
     const planId = await newPlan([{ id: "sent-twice", message: "First send" }]);
     const resent = {
