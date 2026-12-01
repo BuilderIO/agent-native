@@ -23537,7 +23537,10 @@ export const editorChromeBridgeScript: string = `"use strict";
               }
               try {
                 activeTextEditEl.focus();
-                collapseSelectionIntoContents(activeTextEditEl);
+                if (collapseSelectionIntoContents(activeTextEditEl) && e.key.length === 1 && !e.ctrlKey && !e.metaKey && insertPlainTextAtSelection(e.key)) {
+                  stopNativeInteraction(e);
+                  return;
+                }
               } catch (_err) {
               }
               e.stopPropagation();
@@ -24097,9 +24100,10 @@ export const editorChromeBridgeScript: string = `"use strict";
       finishActiveTextEdit = finish;
       var emptyProgrammaticRefocusScheduled = false;
       function refocusEmptyProgrammaticEdit() {
-        if (emptyProgrammaticRefocusScheduled || !isTextCreation || (target.textContent || "").trim()) {
+        if (!isTextCreation || (target.textContent || "").trim()) {
           return false;
         }
+        if (emptyProgrammaticRefocusScheduled) return true;
         emptyProgrammaticRefocusScheduled = true;
         window.setTimeout(function() {
           emptyProgrammaticRefocusScheduled = false;
@@ -24344,7 +24348,8 @@ export const editorChromeBridgeScript: string = `"use strict";
         pendingBeginTextEdit.force = pendingBeginTextEdit.force || force;
         pendingBeginTextEdit.isTextCreation || (pendingBeginTextEdit.isTextCreation = isTextCreation);
         pendingBeginTextEdit.deadline = Date.now() + PENDING_BEGIN_TEXT_EDIT_MS;
-        if (insertText) pendingBeginTextEdit.buffer += insertText;
+        if (insertText)
+          pendingBeginTextEdit.buffer = insertText + pendingBeginTextEdit.buffer;
         if (commitImmediately) pendingBeginTextEdit.commitImmediately = true;
         return;
       }
@@ -24879,6 +24884,15 @@ export const editorChromeBridgeScript: string = `"use strict";
           );
           postTextEditPending(nodeId, true);
           return;
+        }
+        if (pendingBeginTextEdit?.nodeId === nodeId && sameBeginTextEditRepeat(
+          pendingBeginTextEdit.repeat,
+          beginTextEditRepeat
+        )) {
+          beginInsertText += pendingBeginTextEdit.buffer;
+          beginCommitImmediately || (beginCommitImmediately = pendingBeginTextEdit.commitImmediately);
+          forceBeginTextEdit || (forceBeginTextEdit = pendingBeginTextEdit.force);
+          isTextCreation || (isTextCreation = pendingBeginTextEdit.isTextCreation);
         }
         cancelPendingBeginTextEdit();
         activateProgrammaticTextEdit(textTarget, forceBeginTextEdit, {
