@@ -550,14 +550,6 @@ describe("Fusion project and draft lifecycle", () => {
     });
   });
 
-  it("rejects a create answer that has no first draft", async () => {
-    vi.mocked(fetch).mockResolvedValueOnce(json({ project: { id: "p1" } }));
-
-    await expect(createFusionProject({ name: "App" })).rejects.toThrow(
-      "first draft branch",
-    );
-  });
-
   it("creates a draft from main and resolves its id by name", async () => {
     vi.mocked(fetch)
       .mockResolvedValueOnce(

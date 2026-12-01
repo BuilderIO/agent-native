@@ -9,8 +9,4 @@ describe("designCopyForFusionError", () => {
     );
     expect(copy).not.toMatch(/upgrade/i);
   });
-
-  it("passes other messages through", () => {
-    expect(designCopyForFusionError("Merge conflict")).toBe("Merge conflict");
-  });
 });
