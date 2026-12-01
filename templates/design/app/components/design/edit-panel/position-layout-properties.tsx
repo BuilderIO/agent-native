@@ -91,7 +91,7 @@ import {
   mergeTranslateFunction,
   normalizeRotationDegrees,
   parseRotationValue,
-  parseScaleValue,
+  flipScale,
 } from "./transform-helpers";
 
 export function definiteAuthoredOffset(
@@ -331,7 +331,9 @@ export function inFlowPositionPatch(
     axis === "x" ? { dx: distance, dy: 0 } : { dx: 0, dy: distance },
   );
   if (!local) return {};
-  return Object.fromEntries(offsetStylePatch(layout, local));
+  return Object.fromEntries(
+    offsetStylePatch(layout, local, element.positionContainingBlockTransform),
+  );
 }
 
 export function measuredPositionValue(
@@ -944,19 +946,17 @@ export function PositionLayoutProperties({
                 </InspectorIconButton>
                 <InspectorIconButton
                   label={t("editPanel.labels.flipHorizontal")}
-                  onClick={() => {
-                    const [sx, sy] = parseScaleValue(styles.scale);
-                    onStyleChange("scale", `${sx === -1 ? 1 : -1} ${sy}`);
-                  }}
+                  onClick={() =>
+                    onStyleChange("flipX", flipScale(styles.scale, "flipX"))
+                  }
                 >
                   <IconFlipHorizontal className="size-4" />
                 </InspectorIconButton>
                 <InspectorIconButton
                   label={t("editPanel.labels.flipVertical")}
-                  onClick={() => {
-                    const [sx, sy] = parseScaleValue(styles.scale);
-                    onStyleChange("scale", `${sx} ${sy === -1 ? 1 : -1}`);
-                  }}
+                  onClick={() =>
+                    onStyleChange("flipY", flipScale(styles.scale, "flipY"))
+                  }
                 >
                   <IconFlipVertical className="size-4" />
                 </InspectorIconButton>

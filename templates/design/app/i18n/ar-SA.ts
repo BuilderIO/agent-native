@@ -887,6 +887,8 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription:
+      "ملف HTML واحد؛ قد تتطلب الموارد الخارجية اتصالاً بالإنترنت.",
     livePreview: {
       share: "مشاركة المعاينة المباشرة",
       instructions:
@@ -1270,6 +1272,7 @@ export default {
     signInToRequestAccessTitle: "سجّل الدخول لطلب الوصول",
     signInToRequestAccessDescription:
       "سجّل الدخول أو أنشئ حسابًا لطلب الوصول من المالك.",
+    designLoadFailed: "تعذر تحميل هذا التصميم.",
     accessCheckFailed: "تعذر التحقق من الوصول إلى هذا التصميم.",
     retryAccessCheck: "إعادة المحاولة",
     saveAsTemplate: "حفظ كقالب…",
@@ -1298,6 +1301,10 @@ export default {
       help: "مساعدة",
       docs: "المستندات",
       joinDiscord: "انضم إلى Discord",
+    },
+    versionHistory: {
+      loadListError: "تعذّر تحميل سجل الإصدارات",
+      loadVersionError: "تعذّر تحميل هذا الإصدار",
     },
     fileMenu: {
       pendingEditsBlocked:
@@ -1506,6 +1513,8 @@ export default {
     returnToCurrentScreen: "العودة إلى الصفحة الحالية",
     openScreenOverview: "فتح نظرة عامة على الصفحات",
     currentScreen: "الصفحة الحالية",
+    viewSettingOverviewOnly: "متاح في نظرة عامة على الصفحات",
+    viewSettingPageOnly: "متاح عند فتح صفحة",
     screenOverview: "نظرة عامة على الصفحات",
     devicePreview: "معاينة الجهاز",
     devices: {
@@ -1907,6 +1916,10 @@ export default {
     toggleCommentsHide: "إخفاء التعليقات",
     sendTo: "إرسال إلى",
     sendToAgents: "الوكلاء",
+    pasteUnavailable: "انسخ طبقة أو صورة للصقها",
+    pasteToReplaceUnavailable: "انسخ طبقة أو صورة واحدة فقط لاستبدال التحديد",
+    pastePropsUnavailable: "انسخ خصائص طبقة للصقها",
+    removeAutoLayoutUnavailable: "لا يستخدم التحديد التخطيط التلقائي",
     copyAgentPrompt: "نسخ موجّه الوكيل",
   },
   layersPanel: {

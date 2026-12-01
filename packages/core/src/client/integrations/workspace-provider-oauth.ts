@@ -18,6 +18,11 @@ export interface WorkspaceProviderOAuthOptions {
   scope?: WorkspaceProviderOAuthScope;
   requestedScopes?: readonly string[];
   optionalScopes?: readonly string[];
+  /**
+   * Other Google services (`gmail`, `google_calendar`, `google_drive`) to
+   * cover in the same consent, so connecting one makes the rest ready.
+   */
+  suite?: readonly string[];
   targetAccountEmail?: string;
   /** Let the invoking surface explain how to retry when popups are blocked. */
   onPopupBlocked?: () => void;
@@ -43,6 +48,7 @@ export function workspaceProviderOAuthUrl(
   if (options.optionalScopes?.length) {
     params.set("optionalScopes", options.optionalScopes.join(" "));
   }
+  if (options.suite?.length) params.set("suite", options.suite.join(","));
   if (options.targetAccountEmail) {
     params.set("targetAccountEmail", options.targetAccountEmail);
   }

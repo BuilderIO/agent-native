@@ -272,7 +272,11 @@ export interface AutoLayoutMatrixProps {
   onDirectionChange: (direction: AutoLayoutDirection) => void;
   onWrapChange: (wrap: AutoLayoutWrap) => void;
   onAlignmentChange: (alignment: AlignmentMatrixValue) => void;
-  onGapChange: (gap: number, meta?: ScrubInputChangeMeta) => void;
+  onGapChange: (
+    gap: number,
+    meta?: ScrubInputChangeMeta,
+    gridGapProperty?: "columnGap" | "rowGap",
+  ) => void;
   onGridChange?: (
     grid: AutoLayoutGridValue,
     meta?: ScrubInputChangeMeta,
@@ -627,6 +631,7 @@ export function AutoLayoutMatrix({
           <GridControls
             value={value.grid}
             onChange={onGridChange}
+            onGapChange={onGapChange}
             alignment={value.alignment}
             alignmentMixed={value.alignmentMixed}
             onAlignmentChange={onAlignmentChange}
@@ -813,6 +818,7 @@ const ALIGNMENT_CELLS: Array<{
 function GridControls({
   value,
   onChange,
+  onGapChange,
   alignment,
   alignmentMixed,
   onAlignmentChange,
@@ -821,6 +827,7 @@ function GridControls({
 }: {
   value: AutoLayoutGridValue;
   onChange?: (value: AutoLayoutGridValue, meta?: ScrubInputChangeMeta) => void;
+  onGapChange: AutoLayoutMatrixProps["onGapChange"];
   alignment: AlignmentMatrixValue;
   alignmentMixed?: boolean;
   onAlignmentChange: (alignment: AlignmentMatrixValue) => void;
@@ -880,16 +887,16 @@ function GridControls({
               label={"Column gap" /* i18n-ignore design inspector label */}
               value={value.columnGap}
               mixed={value.columnGapMixed}
-              disabled={locked}
-              onChange={(columnGap, meta) => update({ columnGap }, meta)}
+              disabled={disabled}
+              onChange={(gap, meta) => onGapChange(gap, meta, "columnGap")}
             />
             <GridGapField
               icon={IconGapVertical}
               label={"Row gap" /* i18n-ignore design inspector label */}
               value={value.rowGap}
               mixed={value.rowGapMixed}
-              disabled={locked}
-              onChange={(rowGap, meta) => update({ rowGap }, meta)}
+              disabled={disabled}
+              onChange={(gap, meta) => onGapChange(gap, meta, "rowGap")}
             />
           </div>
         </InspectorGridCell>
