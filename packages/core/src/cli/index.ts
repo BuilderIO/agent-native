@@ -42,6 +42,7 @@ import {
   setCliSentryVersion,
 } from "./sentry-telemetry.js";
 import {
+  classifyCliImportError,
   shouldTrackCliRun,
   telemetryCommandName,
 } from "./telemetry-routing.js";
@@ -191,7 +192,7 @@ process.on("unhandledRejection", (reason: any) => {
 
 function handleScaffoldImportError(err: any): void {
   const msg = err?.message ?? String(err);
-  const isRunStoreError = err?.name === "CodeAgentStoreUnwritableError";
+  const classification = classifyCliImportError(err);
   const looksLikeCorruptCache =
     err?.code === "ERR_MODULE_NOT_FOUND" ||
     err?.code === "MODULE_NOT_FOUND" ||
@@ -199,8 +200,7 @@ function handleScaffoldImportError(err: any): void {
     /Cannot find module|tarball|integrity|EINTEGRITY|corrupt|truncated/i.test(
       msg,
     );
-  if (isRunStoreError) {
-    // Raised by `code` after the module loaded; not a scaffolder load failure.
+  if (classification.kind === "run-store") {
     console.error(`\n  ${msg}\n`);
   } else if (looksLikeCorruptCache) {
     console.error(
@@ -209,10 +209,10 @@ function handleScaffoldImportError(err: any): void {
   } else {
     console.error(`\n  Failed to load the scaffolder: ${msg}\n`);
   }
-  trackCli("cli.scaffold.import_error", { error: err });
+  trackCli(classification.event, { error: err });
   captureCliException(err, {
     handled: false,
-    tags: { source: "scaffold-import" },
+    tags: { source: classification.source },
   });
   reportToSentryAndExit(1, err);
 }

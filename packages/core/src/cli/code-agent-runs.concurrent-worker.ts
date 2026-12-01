@@ -8,6 +8,9 @@ import {
 } from "./code-agent-runs.js";
 import { appendMultiFrontierParticipantEvent } from "./multi-frontier-runs.js";
 
+const UNPRIVILEGED_ID = 65534;
+const DROP_PRIVILEGES = "drop-privileges";
+
 const [operation, runId, value] = process.argv.slice(2);
 if (runId === undefined || value === undefined) {
   throw new Error("Usage: <operation> <run id> <value>");
@@ -35,17 +38,25 @@ if (operation === "code-update") {
 } else if (operation === "allowlist") {
   addCodeAgentCommandToAllowlist(value);
 } else if (operation === "create-run-report-error") {
-  // The store root is read before dropping privileges only to report denial.
   const root = process.env.AGENT_NATIVE_CODE_AGENTS_HOME ?? "";
-  if (
-    process.env.CODE_AGENT_WORKER_DROP_PRIVILEGES &&
-    process.getuid?.() === 0
-  ) {
+  if (runId === DROP_PRIVILEGES && process.getuid?.() === 0) {
     try {
-      process.setgid?.(65534);
-      process.setuid?.(65534);
-    } catch {
-      console.log(JSON.stringify({ privilegeDropFailed: true }));
+      if (!process.setgroups || !process.setgid || !process.setuid) {
+        throw new Error("Privilege dropping is unsupported on this platform.");
+      }
+      process.setgroups([]);
+      process.setgid(UNPRIVILEGED_ID);
+      process.setuid(UNPRIVILEGED_ID);
+      if (process.getuid() !== UNPRIVILEGED_ID || process.geteuid?.() === 0) {
+        throw new Error("Process is still privileged after setuid.");
+      }
+    } catch (error) {
+      console.log(
+        JSON.stringify({
+          privilegeDropFailed: true,
+          reason: error instanceof Error ? error.message : String(error),
+        }),
+      );
       process.exit(0);
     }
   }

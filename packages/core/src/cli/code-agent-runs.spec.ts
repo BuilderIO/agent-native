@@ -493,16 +493,19 @@ describe("Code Agent run store durability", () => {
 });
 
 describe("unwritable run store", () => {
-  it("names the runs directory and env var when the OS denies the write", () => {
-    // Windows chmod does not deny writes; the fake-error cases cover it there.
-    if (process.platform === "win32") return;
+  it("names the runs directory and env var when the OS denies the write", (context) => {
+    if (process.platform === "win32") {
+      context.skip("chmod does not deny writes on Windows");
+    }
     const root = useTempCodeAgentsHome();
     fs.chmodSync(root, 0o555);
     try {
       const failure = createRunWithDeniedStore(root);
-      // Root cannot be dropped to an unprivileged user in every sandbox.
-      if (failure.privilegeDropFailed) return;
+      if (failure.privilegeDropFailed) {
+        context.skip(`cannot drop root privileges: ${failure.reason}`);
+      }
 
+      const runsDir = path.join(root, "runs");
       expect(failure.writeDenied).toBe(true);
       expect(failure).toMatchObject({
         created: false,
@@ -510,12 +513,11 @@ describe("unwritable run store", () => {
         code: "EACCES",
         causeCode: "EACCES",
         causeSyscall: "mkdir",
-        directory: path.join(root, "runs"),
+        causePath: runsDir,
+        directory: runsDir,
       });
-      expect(failure.causePath).toContain(root);
-      expect(failure.message).toContain(path.join(root, "runs"));
+      expect(failure.message).toContain(runsDir);
       expect(failure.message).toContain("AGENT_NATIVE_CODE_AGENTS_HOME");
-      expect(failure.message).toContain(failure.causePath);
       expect(failure.message).toContain("EACCES");
       expect(fs.readdirSync(root)).toEqual([]);
     } finally {
@@ -555,7 +557,7 @@ describe("unwritable run store", () => {
     useTempCodeAgentsHome();
     for (const thrown of [null, undefined, "denied", 42]) {
       const mkdir = vi.spyOn(fs, "mkdirSync").mockImplementationOnce(() => {
-        throw thrown;
+        raise(thrown);
       });
       const failure = catchError(() =>
         createCodeAgentRunRecord({ goalId: "task", title: "x", cwd: "/repo" }),
@@ -617,6 +619,10 @@ function fsError(code: string, syscall: string, filePath: string): Error {
   });
 }
 
+function raise(value: unknown): never {
+  throw value;
+}
+
 function catchError(action: () => unknown): unknown {
   try {
     action();
@@ -629,6 +635,7 @@ function catchError(action: () => unknown): unknown {
 function createRunWithDeniedStore(root: string): {
   created?: boolean;
   privilegeDropFailed?: boolean;
+  reason?: string;
   writeDenied?: boolean;
   name?: string;
   code?: string;
@@ -645,7 +652,7 @@ function createRunWithDeniedStore(root: string): {
       "tsx",
       concurrencyWorker,
       "create-run-report-error",
-      "-",
+      "drop-privileges",
       "Denied",
     ],
     {
@@ -653,7 +660,6 @@ function createRunWithDeniedStore(root: string): {
       env: {
         ...process.env,
         AGENT_NATIVE_CODE_AGENTS_HOME: root,
-        CODE_AGENT_WORKER_DROP_PRIVILEGES: "1",
       },
       encoding: "utf-8",
     },

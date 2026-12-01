@@ -156,7 +156,7 @@ export class CodeAgentStoreUnwritableError extends Error {
 
 function isStorePermissionError(
   error: unknown,
-): error is NodeJS.ErrnoException {
+): error is NodeJS.ErrnoException & { code: string } {
   if (!(error instanceof Error)) return false;
   const { code, syscall } = error as NodeJS.ErrnoException;
   return (
@@ -171,7 +171,7 @@ function withRunStoreDiagnostics<T>(directory: string, action: () => T): T {
     return action();
   } catch (error) {
     if (isStorePermissionError(error)) {
-      throw new CodeAgentStoreUnwritableError(directory, error.code!, error);
+      throw new CodeAgentStoreUnwritableError(directory, error.code, error);
     }
     throw error;
   }
