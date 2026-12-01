@@ -60,7 +60,6 @@ export interface StatesPanelProps {
   canCapture?: boolean;
   onStateSelect: (stateId: string | null, row?: DesignStateRow) => void;
   onBreakpointSelect: (breakpointId: string) => void;
-  onAddBreakpoint?: () => void;
   onCapture?: () => void;
 }
 
@@ -187,7 +186,6 @@ export function StatesPanel({
   canCapture = false,
   onStateSelect,
   onBreakpointSelect,
-  onAddBreakpoint,
   onCapture,
 }: StatesPanelProps) {
   const [isAdding, setIsAdding] = useState(false);
@@ -249,23 +247,6 @@ export function StatesPanel({
           <span className="!text-[11px] font-medium text-muted-foreground">
             Responsive
           </span>
-          {onAddBreakpoint && (
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  className="size-6 cursor-pointer rounded-md text-muted-foreground hover:text-foreground"
-                  onClick={onAddBreakpoint}
-                  aria-label="Add breakpoint"
-                >
-                  <IconPlus className="size-3.5" />
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>Add breakpoint</TooltipContent>
-            </Tooltip>
-          )}
         </div>
 
         <div className="flex h-7 min-w-0 overflow-hidden rounded-md bg-[var(--design-editor-control-bg)] p-0.5">

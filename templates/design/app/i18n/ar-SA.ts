@@ -274,7 +274,6 @@ export default {
       fill: "يملأ",
       stroke: "الحد",
       effects: "التأثيرات",
-      responsive: "متجاوب",
       codeConfidence: "الكود",
       export: "Export",
     },
@@ -337,6 +336,8 @@ export default {
       removeGrid: "إزالة الشبكة",
       showGrid: "إظهار الشبكة",
       hideGrid: "إخفاء الشبكة",
+      gridColumnsAuto: "تلقائي",
+      gridColumnMinWidth: "الحد الأدنى للعرض",
       reorderLayer: "إعادة ترتيب الطبقة",
       linkSides: "ربط الجوانب",
       unlinkSides: "إلغاء ربط الجوانب",
@@ -1054,27 +1055,6 @@ export default {
       showFilePanel: "إظهار لوحة الملفات",
       switchPage: "تبديل الصفحة",
     },
-    breakpointBar: {
-      base: "الأساس",
-      editBaseWidth: "تحرير عرض الأساس",
-      addBreakpoint: "إضافة نقطة توقف",
-      remove: "إزالة نقطة التوقف",
-      options: "خيارات نقطة التوقف",
-      changeWidth: "تغيير العرض",
-      customWidth: "عرض مخصص",
-      add: "إضافة",
-      showAllBreakpoints: "عرض جميع نقاط التوقف",
-      desktop: "سطح المكتب",
-      tablet: "الجهاز اللوحي",
-      phone: "الهاتف",
-      scope: {
-        label: "نطاق التحرير المتجاوب",
-        cascadeSmaller: "نقطة التوقف هذه والأحجام الأصغر",
-        only: "نقطة التوقف هذه فقط",
-        firstEditGuidance:
-          "تؤثر التعديلات المتجاوبة افتراضيًا في نقطة التوقف هذه والأحجام الأصغر. غيّر النطاق بجوار عنصر التحكم.",
-      },
-    },
     responsiveInteract: {
       device: "الجهاز",
       deviceCustom: "مخصص · {{width}}×{{height}}",
@@ -1668,7 +1648,7 @@ export default {
     addTweakControls: "إضافة الضوابط القرص",
     closeTweaks: "إغلاق القرص",
     tweaksHelp:
-      "التعديلات هي تجاوزات مرئية خاصة بنقطة التوقف والحالة فوق التصميم الأساسي. أعد ضبط عنصر التحكم للعودة إلى القيمة الموروثة.",
+      "التعديلات هي تجاوزات مرئية خاصة بالحالة فوق التصميم الأساسي. أعد ضبط عنصر التحكم للعودة إلى القيمة الموروثة.",
     tweaksDocs: "معرفة المزيد.",
     noTweakControls: "لا توجد ضوابط قرص حتى الآن.",
     extensions: "الإضافات",
@@ -2092,8 +2072,6 @@ export default {
     },
   },
   multiScreenCanvas: {
-    addBreakpointToAllScreens:
-      "إضافة نقطة التوقف {{label}} ({{width}}px) إلى كل الصفحات",
     preparingLiveEditor: "جارٍ تحضير المحرر المباشر…",
     duplicate: "تكرار",
     fork: "تفريع",

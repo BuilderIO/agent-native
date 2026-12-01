@@ -7,7 +7,6 @@ import {
   getBrowserTabId,
   readClientAppState,
   setClientAppState,
-  useChangeVersion,
   useChangeVersions,
   useAvatarUrl,
 } from "@agent-native/core/client/hooks";
@@ -66,7 +65,7 @@ import {
 } from "@/lib/pending-generation";
 import { buildShellDesign } from "@/lib/shell-design";
 
-import type { ResponsiveEditScope, RetryablePrompt } from "../command-types";
+import type { RetryablePrompt } from "../command-types";
 import { runMarqueeSelectionCancellation } from "../commands/layer-marquee-selection-change";
 import {
   createVisualEditSnapshotPublicationState,
@@ -89,7 +88,6 @@ import {
   imageAttachmentsFromUploadedFiles,
 } from "../generation-prompt-directives";
 import { type GeometryHistorySelection } from "../history";
-import { createLatestWriteQueue } from "../latest-write-queue";
 import { reconcileLiveCollaborationOverride } from "../live-collaboration-override";
 import {
   applyMcpDirectoryWidgetReadOnlyPolicy,
@@ -122,12 +120,6 @@ type RequestDesignAccessResult = {
 const EMPTY_READY_VIEW_FILES: readonly DesignFile[] = [];
 // Each refetch re-renders the live canvas; the ghost refetches on its own when its call lands.
 const GENERATION_REFETCH_INTERVAL_MS = 3000;
-
-type ActiveBreakpointWrite = {
-  designId: string;
-  breakpointId: string;
-  editScope: ResponsiveEditScope;
-};
 
 type MarqueeSelectionSnapshot = GeometryHistorySelection & {
   selectedElement: ElementInfo | null;
@@ -1015,9 +1007,6 @@ export function useEditorGenerationAndAccess({
     sessionResolved,
     trackAgentGeneration,
   ]);
-  const activeBreakpointStateVersion = useChangeVersion(
-    id ? `app-state:design-active-breakpoint:${id}` : "",
-  );
   const designEditorCommandKeys = useMemo(
     () =>
       browserTabId
@@ -1503,28 +1492,6 @@ export function useEditorGenerationAndAccess({
   );
   const exportHtmlMutation = useActionMutation("export-html");
   const exportZipMutation = useActionMutation("export-zip");
-  const addBreakpointMutation = useActionMutation("add-breakpoint");
-  const removeBreakpointMutation = useActionMutation("remove-breakpoint");
-  const updateBreakpointMutation = useActionMutation("update-breakpoint");
-  const setActiveBreakpointMutation = useActionMutation(
-    "set-active-breakpoint",
-    { errorNotification: "shared" },
-  );
-  const setActiveBreakpointMutateAsyncRef = useRef(
-    setActiveBreakpointMutation.mutateAsync,
-  );
-  setActiveBreakpointMutateAsyncRef.current =
-    setActiveBreakpointMutation.mutateAsync;
-  const activeBreakpointWriteQueueRef =
-    useRef<ReturnType<typeof createLatestWriteQueue<ActiveBreakpointWrite>>>(
-      null,
-    );
-  if (!activeBreakpointWriteQueueRef.current) {
-    activeBreakpointWriteQueueRef.current = createLatestWriteQueue((input) =>
-      setActiveBreakpointMutateAsyncRef.current(input),
-    );
-  }
-
   const openComponentSourceMutation = useActionMutation(
     "open-component-source",
   );
@@ -1807,7 +1774,6 @@ export function useEditorGenerationAndAccess({
     awaitCommittedSources,
     onSourceDemandChange,
     overviewDataReady,
-    activeBreakpointStateVersion,
     designEditorCommandVersion,
     pendingNodeRewriteStateVersion,
     designAccessRole,
@@ -1853,10 +1819,6 @@ export function useEditorGenerationAndAccess({
     saveDesignAsTemplateMutation,
     exportHtmlMutation,
     exportZipMutation,
-    addBreakpointMutation,
-    removeBreakpointMutation,
-    updateBreakpointMutation,
-    activeBreakpointWriteQueueRef,
     goToMainComponentMutation,
     detachComponentInstanceMutation,
     migrateBoardObjectsMutation,

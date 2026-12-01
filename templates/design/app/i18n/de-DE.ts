@@ -286,7 +286,6 @@ export default {
       fill: "Füllen",
       stroke: "Kontur",
       effects: "Effekte",
-      responsive: "Responsive",
       codeConfidence: "Code",
       export: "Export",
     },
@@ -349,6 +348,8 @@ export default {
       removeGrid: "Raster entfernen",
       showGrid: "Raster anzeigen",
       hideGrid: "Raster ausblenden",
+      gridColumnsAuto: "Automatisch",
+      gridColumnMinWidth: "Mindestbreite",
       reorderLayer: "Ebene neu anordnen",
       linkSides: "Seiten verknüpfen",
       unlinkSides: "Seiten lösen",
@@ -1084,27 +1085,6 @@ export default {
       showFilePanel: "Dateibereich einblenden",
       switchPage: "Seite wechseln",
     },
-    breakpointBar: {
-      base: "Basis",
-      editBaseWidth: "Basisbreite bearbeiten",
-      addBreakpoint: "Haltepunkt hinzufügen",
-      remove: "Haltepunkt entfernen",
-      options: "Haltepunkt-Optionen",
-      changeWidth: "Breite ändern",
-      customWidth: "Benutzerdefinierte Breite",
-      add: "Hinzufügen",
-      showAllBreakpoints: "Alle Haltepunkte anzeigen",
-      desktop: "Desktop",
-      tablet: "Tablet",
-      phone: "Telefon",
-      scope: {
-        label: "Responsiver Bearbeitungsbereich",
-        cascadeSmaller: "Dieser Haltepunkt und kleiner",
-        only: "Nur dieser Haltepunkt",
-        firstEditGuidance:
-          "Responsive Änderungen gelten standardmäßig für diesen Haltepunkt und kleinere Größen. Der Bereich kann daneben geändert werden.",
-      },
-    },
     responsiveInteract: {
       device: "Gerät",
       deviceCustom: "Benutzerdefiniert · {{width}}×{{height}}",
@@ -1714,7 +1694,7 @@ export default {
     addTweakControls: "Fügen Sie Optimierungssteuerelemente hinzu",
     closeTweaks: "Enge Optimierungen",
     tweaksHelp:
-      "Anpassungen sind breakpoint- und zustandsspezifische visuelle Überschreibungen über dem Basisdesign. Setzen Sie ein Steuerelement zurück, um den geerbten Wert wiederherzustellen.",
+      "Anpassungen sind zustandsspezifische visuelle Überschreibungen über dem Basisdesign. Setzen Sie ein Steuerelement zurück, um den geerbten Wert wiederherzustellen.",
     tweaksDocs: "Mehr erfahren.",
     noTweakControls: "Noch keine Optimierungssteuerung.",
     extensions: "Erweiterungen",
@@ -2156,8 +2136,6 @@ export default {
     },
   },
   multiScreenCanvas: {
-    addBreakpointToAllScreens:
-      "Breakpoint {{label}} ({{width}}px) zu allen Seiten hinzufügen",
     preparingLiveEditor: "Live-Editor wird vorbereitet…",
     duplicate: "Duplizieren",
     fork: "Abzweigen",

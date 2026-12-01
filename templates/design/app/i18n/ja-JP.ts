@@ -282,7 +282,6 @@ export default {
       fill: "埋める",
       stroke: "線",
       effects: "効果",
-      responsive: "レスポンシブ",
       codeConfidence: "コード",
       export: "Export",
     },
@@ -345,6 +344,8 @@ export default {
       removeGrid: "グリッドを削除",
       showGrid: "グリッドを表示",
       hideGrid: "グリッドを非表示",
+      gridColumnsAuto: "自動",
+      gridColumnMinWidth: "最小幅",
       reorderLayer: "レイヤーを並べ替え",
       linkSides: "辺をリンク",
       unlinkSides: "辺のリンクを解除",
@@ -1075,27 +1076,6 @@ export default {
       showFilePanel: "ファイルパネルを表示",
       switchPage: "ページを切り替え",
     },
-    breakpointBar: {
-      base: "ベース",
-      editBaseWidth: "ベース幅を編集",
-      addBreakpoint: "ブレークポイントを追加",
-      remove: "ブレークポイントを削除",
-      options: "ブレークポイント オプション",
-      changeWidth: "幅を変更",
-      customWidth: "カスタム幅",
-      add: "追加",
-      showAllBreakpoints: "すべてのブレークポイントを表示",
-      desktop: "デスクトップ",
-      tablet: "タブレット",
-      phone: "モバイル",
-      scope: {
-        label: "レスポンシブ編集範囲",
-        cascadeSmaller: "このブレークポイント以下",
-        only: "このブレークポイントのみ",
-        firstEditGuidance:
-          "レスポンシブ編集は既定でこのブレークポイント以下に適用されます。横のコントロールで範囲を変更できます。",
-      },
-    },
     responsiveInteract: {
       device: "デバイス",
       deviceCustom: "カスタム · {{width}}×{{height}}",
@@ -1696,7 +1676,7 @@ export default {
     addTweakControls: "微調整コントロールを追加する",
     closeTweaks: "微調整を閉じる",
     tweaksHelp:
-      "調整はベースデザインに重ねる、ブレークポイントおよび状態固有の視覚的オーバーライドです。コントロールをリセットすると継承値に戻ります。",
+      "調整はベースデザインに重ねる、状態固有の視覚的オーバーライドです。コントロールをリセットすると継承値に戻ります。",
     tweaksDocs: "詳細を見る。",
     noTweakControls: "まだ調整コントロールはありません。",
     extensions: "拡張機能",
@@ -2123,8 +2103,6 @@ export default {
     },
   },
   multiScreenCanvas: {
-    addBreakpointToAllScreens:
-      "すべてのページに {{label}} ブレークポイント（{{width}}px）を追加",
     preparingLiveEditor: "ライブエディターを準備しています…",
     duplicate: "複製",
     fork: "分岐",
