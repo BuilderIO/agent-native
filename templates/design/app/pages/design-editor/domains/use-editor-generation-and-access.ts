@@ -129,6 +129,10 @@ type ActiveBreakpointWrite = {
   editScope: ResponsiveEditScope;
 };
 
+type MarqueeSelectionSnapshot = GeometryHistorySelection & {
+  selectedElement: ElementInfo | null;
+};
+
 /** Whether the tracked run saved design output, from its persisted turn. */
 function readGenerationOutput(
   designId: string,
@@ -189,7 +193,9 @@ export function useEditorGenerationAndAccess({
     schedulePendingOverviewLayerSelectionClear,
     latestClipboardMutationContentRef,
     explicitOverviewScreenSelectionRef,
-    captureCurrentSelection,
+    activeFileIdForUndoRef,
+    overviewSelectedScreenIdsRef,
+    selectedLayerIdsStateRef,
   } = editorHistory;
 
   const browserTabId = getBrowserTabId();
@@ -197,10 +203,9 @@ export function useEditorGenerationAndAccess({
     useState<number | null>(null);
   const lastOverviewSelectedScreenIdsRef = useRef<string[]>([]);
   const lastMarqueeSelectionSignatureRef = useRef<string | null>(null);
-  const marqueeSelectionBeforeRef = useRef<GeometryHistorySelection | null>(
+  const marqueeSelectionBeforeRef = useRef<MarqueeSelectionSnapshot | null>(
     null,
   );
-  const marqueeSelectedElementBeforeRef = useRef<ElementInfo | null>(null);
   const persistedSelectionStateRef = useRef<string | null>(null);
   const persistedSelectionContextRef = useRef<string | null>(null);
   const pendingPersistedSelectionWriteRef = useRef<{
@@ -1292,13 +1297,12 @@ export function useEditorGenerationAndAccess({
   );
   const applySelectionChange = useCallback((run: () => void) => {
     marqueeSelectionBeforeRef.current = null;
-    marqueeSelectedElementBeforeRef.current = null;
     lastMarqueeSelectionSignatureRef.current = null;
     run();
   }, []);
   const applyMarqueeSelectionChange = useCallback(
     (
-      run: () => void,
+      run: (before: MarqueeSelectionSnapshot | null) => void,
       intent: {
         source?: string;
         final?: boolean;
@@ -1309,44 +1313,45 @@ export function useEditorGenerationAndAccess({
     ) => {
       if (intent.source === "marquee" && intent.cancelled) {
         const before = marqueeSelectionBeforeRef.current;
-        const selectedElementBefore = marqueeSelectedElementBeforeRef.current;
         marqueeSelectionBeforeRef.current = null;
-        marqueeSelectedElementBeforeRef.current = null;
         lastMarqueeSelectionSignatureRef.current = null;
         runMarqueeSelectionCancellation({
           before,
           flushSync,
           restoreHostSelection: intent.restoreHostSelection === true,
           restoreSelectionSnapshot,
-          run,
-          selectedElementBefore,
+          run: () => run(null),
+          selectedElementBefore: before?.selectedElement ?? null,
           setSelectedElement,
         });
         return;
       }
       if (intent.source === "marquee" && intent.resetHistory) {
         marqueeSelectionBeforeRef.current = null;
-        marqueeSelectedElementBeforeRef.current = null;
         lastMarqueeSelectionSignatureRef.current = null;
       }
-      if (intent.source !== "marquee" || viewModeRef.current !== "overview") {
-        applySelectionChange(run);
+      if (intent.source !== "marquee") {
+        applySelectionChange(() => run(null));
         return;
       }
-      recordDesignPerformance("marqueeSelectionChange");
-      if (intent.final !== true) {
-        if (marqueeSelectionBeforeRef.current === null) {
-          lastMarqueeSelectionSignatureRef.current = null;
-          marqueeSelectionBeforeRef.current = captureCurrentSelection();
-          marqueeSelectedElementBeforeRef.current = selectedElementRef.current;
-        }
-        run();
-        return;
+      const overview = viewModeRef.current === "overview";
+      if (overview) recordDesignPerformance("marqueeSelectionChange");
+      if (intent.final !== true && marqueeSelectionBeforeRef.current === null) {
+        lastMarqueeSelectionSignatureRef.current = null;
+        marqueeSelectionBeforeRef.current = {
+          activeFileId: activeFileIdForUndoRef.current,
+          overviewSelectedScreenIds: [...overviewSelectedScreenIdsRef.current],
+          explicitOverviewScreenIds: [
+            ...explicitOverviewScreenSelectionRef.current,
+          ],
+          selectedLayerIds: [...selectedLayerIdsStateRef.current],
+          selectedElement: selectedElementRef.current,
+        };
       }
-      run();
-      recordDesignPerformance("marqueeFinalSelectionChange");
+      run(marqueeSelectionBeforeRef.current);
+      if (intent.final !== true) return;
+      if (overview) recordDesignPerformance("marqueeFinalSelectionChange");
       marqueeSelectionBeforeRef.current = null;
-      marqueeSelectedElementBeforeRef.current = null;
       lastMarqueeSelectionSignatureRef.current = null;
     },
     [applySelectionChange, restoreSelectionSnapshot],

@@ -182,6 +182,7 @@ export function CommentEntry({
   keepsAppliedAiChange = false,
   onOpenAiConversation,
   onCreatedCommentConfirmed,
+  onDeletingThread,
 }: {
   comment: Comment;
   documentId: string;
@@ -212,6 +213,7 @@ export function CommentEntry({
   body?: ReactNode;
   onOpenAiConversation?: () => void;
   onCreatedCommentConfirmed?: (operationId: string) => void;
+  onDeletingThread?: () => () => void;
 }) {
   const t = useT();
   const timestamp = useCommentTimestamp();
@@ -248,7 +250,7 @@ export function CommentEntry({
       // Focus was in the row or its dialog, so it fell to the page with them.
       const fell =
         !document.activeElement || document.activeElement === document.body;
-      if (target?.isConnected && fell) target.focus();
+      if (target?.isConnected && fell) target.focus({ preventScroll: true });
     },
     [],
   );
@@ -323,6 +325,7 @@ export function CommentEntry({
   const confirmDelete = async () => {
     // Found now, while this row is still here to start from.
     const nextFocus = focusAfterDelete(menuRef.current, deletesThread);
+    const deleteFailed = deletesThread ? onDeletingThread?.() : undefined;
     try {
       await remove.mutateAsync({ id: comment.id, documentId });
       // The dialog hands focus back to this row's menu, which the delete
@@ -330,6 +333,7 @@ export function CommentEntry({
       focusAfterDeleteRef.current = nextFocus;
       setConfirmingDelete(false);
     } catch (error) {
+      deleteFailed?.();
       const reason =
         DELETE_REFUSALS[
           String((error as { errorCode?: unknown } | null)?.errorCode)

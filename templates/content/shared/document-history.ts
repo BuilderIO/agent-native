@@ -52,6 +52,24 @@ export interface DocumentHistoryCheckpointDetail extends DocumentHistoryCheckpoi
   content: string;
 }
 
+export interface DocumentHistoryPageState {
+  checkpointId: string;
+  title: string;
+  content: string;
+  createdAt: string;
+}
+
+export interface DocumentHistoryChange {
+  before: DocumentHistoryPageState;
+  after: DocumentHistoryPageState;
+}
+
+export interface DocumentHistoryChanges {
+  groupId: string;
+  changes: DocumentHistoryChange[];
+  hasMore: boolean;
+}
+
 export interface DocumentHistoryCheckpointPage {
   checkpoints: DocumentHistoryCheckpoint[];
   nextCursor: string | null;

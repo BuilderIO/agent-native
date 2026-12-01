@@ -1,4 +1,5 @@
 import type { PMDoc } from "../nfm";
+import type { WikiLink } from "./wiki-links";
 
 /**
  * How a piece of the source arrived on the page. `converted` content is all
@@ -21,6 +22,8 @@ export const IMPORT_NOTE_SEVERITY = {
   "title-formatting-removed": "converted",
   "callout-icon-replaced": "converted",
   "expiring-link-rehosted": "converted",
+  "wiki-link-not-in-content": "converted",
+  "wiki-link-ambiguous": "converted",
   "frontmatter-not-shown": "kept",
   "frontmatter-unreadable": "kept",
   "asset-missing": "lost",
@@ -93,10 +96,18 @@ export type ImportAssetResolution =
   | { status: "available" }
   | { status: "missing" };
 
+export type WikiLinkResolution =
+  | { kind: "note"; path: string }
+  | { kind: "file"; path: string }
+  | { kind: "page"; href: string }
+  | { kind: "ambiguous"; names: string[] }
+  | { kind: "missing" };
+
 export interface ImportResolvers {
   asset?: (request: ImportAssetRequest) => ImportAssetResolution;
   /** Maps a relative link to another imported file onto its new page URL. */
   link?: (path: string) => string | null;
+  wiki?: (link: WikiLink) => WikiLinkResolution;
   unhostedUrl?: (url: string) => string;
 }
 

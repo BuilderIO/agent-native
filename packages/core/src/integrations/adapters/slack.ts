@@ -5,7 +5,12 @@ import { createError, getHeader, readRawBody } from "h3";
 
 import { approvalKeyWithArguments } from "../../agent/approval-key.js";
 import type { EnvKeyConfig } from "../../server/create-server.js";
-import { resolveSecret } from "../../server/credential-provider.js";
+import {
+  assertCredentialStoreReadable,
+  isTrustedSelfHostedRuntime,
+  resolveSecret,
+  resolveSecretDetailed,
+} from "../../server/credential-provider.js";
 import { getRequestContext } from "../../server/request-context.js";
 import { getIntegrationRequestContext } from "../../server/request-context.js";
 import { createIntegrationControl } from "../controls-store.js";
@@ -762,11 +767,17 @@ export function slackAdapter(
     },
 
     async getStatus(_baseUrl?: string): Promise<IntegrationStatus> {
-      const botToken = await resolveSecret("SLACK_BOT_TOKEN");
+      const botTokenSecret = await resolveSecretDetailed("SLACK_BOT_TOKEN");
+      if (!botTokenSecret.value) assertCredentialStoreReadable(botTokenSecret);
+      const botToken = botTokenSecret.value;
       const hasToken = !!botToken;
       const botTokenHealth = botToken
         ? await checkSlackBotToken(botToken)
         : null;
+      const botTokenShared =
+        botTokenSecret.source === "env" && !isTrustedSelfHostedRuntime();
+      const sharedBotTokenRejected =
+        botTokenShared && botTokenHealth?.health === "revoked";
       const hasSecret = !!(await resolveSecret("SLACK_SIGNING_SECRET"));
       const ctx = getRequestContext();
       const managedInstallations = ctx?.userEmail
@@ -782,7 +793,9 @@ export function slackAdapter(
         (installation) => installation.status === "connected",
       );
       const configured =
-        hasSecret && (hasToken || connectedInstallations.length > 0);
+        hasSecret &&
+        ((hasToken && !sharedBotTokenRejected) ||
+          connectedInstallations.length > 0);
 
       return {
         platform: "slack",
@@ -794,6 +807,7 @@ export function slackAdapter(
           hasSecret,
           ...(botTokenHealth
             ? {
+                ...(botTokenShared ? { botTokenShared: true } : {}),
                 botTokenHealth: botTokenHealth.health,
                 botTokenError: botTokenHealth.error,
                 botTokenCheckedAt: botTokenHealth.checkedAt,
@@ -810,7 +824,9 @@ export function slackAdapter(
           })),
         },
         error: !configured
-          ? "Connect a Slack workspace with OAuth or save a bot token and signing secret"
+          ? sharedBotTokenRejected
+            ? `Slack rejected the bot token this server provides (${botTokenHealth.error}), so it can't be used here. Connect a Slack workspace with OAuth instead.`
+            : "Connect a Slack workspace with OAuth or save a bot token and signing secret"
           : botTokenHealth?.health === "revoked" &&
               connectedInstallations.length === 0
             ? `Slack rejected the saved bot token (${botTokenHealth.error}). Reinstall the Slack app and save its new bot token as SLACK_BOT_TOKEN, or connect the workspace with Add to Slack.`

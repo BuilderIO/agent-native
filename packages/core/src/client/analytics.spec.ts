@@ -453,6 +453,8 @@ describe("browser analytics pageviews", () => {
     expect(analyticsCalls).toHaveLength(2);
     const [url, init] = analyticsCalls[0];
     expect(url).toBe("https://analytics.example.test/track");
+    expect(init).toMatchObject({ credentials: "omit", keepalive: true });
+    expect(navigator.sendBeacon).not.toHaveBeenCalled();
     const body = JSON.parse(String(init.body));
     expect(body).toMatchObject({
       publicKey: "anpk_test",

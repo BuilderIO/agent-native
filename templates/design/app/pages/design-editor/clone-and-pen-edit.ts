@@ -2087,12 +2087,16 @@ function linkedMainInsertionTarget(
   return { nodeId, span: linkedRoot.source };
 }
 
+const COMPONENT_ID_PATTERN = new RegExp(COMPONENT_ID_ATTR, "i");
+
 export function planLinkedComponentStructureClone(
   content: string,
   layerHtmls: string[],
   options: Parameters<typeof insertClonedHtmlLayers>[2] = {},
 ): LinkedComponentStructureClonePlan | null {
-  if (layerHtmls.length === 0) return null;
+  if (layerHtmls.length === 0 || !COMPONENT_ID_PATTERN.test(content)) {
+    return null;
+  }
   const target = linkedMainInsertionTarget(content, options);
   if (!target) return null;
   const result = insertClonedHtmlLayers(content, layerHtmls, {
