@@ -1448,9 +1448,7 @@ export function SharePeopleInvite({
                         key={email}
                         className="inline-flex min-w-0 max-w-full items-center gap-1 rounded bg-muted px-1.5 py-0.5 text-xs text-foreground"
                       >
-                        <span className="min-w-0 truncate" title={email}>
-                          {email}
-                        </span>
+                        <span className="min-w-0 break-all">{email}</span>
                         <button
                           type="button"
                           aria-label={t("agentChat.share.removeInvitee", {
