@@ -492,4 +492,23 @@ describe("EmailListItem touch swipe interactions", () => {
 
     expect(onSwipeArchive).not.toHaveBeenCalled();
   });
+
+  it.each(["rich", "row"] as const)(
+    "shows a stored summary in place of the preview in the %s layout",
+    (layout) => {
+      renderRow({
+        layout,
+        email: { ...email, summaryLine: "Synthetic summary line" },
+      });
+
+      expect(screen.getByText("Synthetic summary line")).toBeTruthy();
+      expect(screen.queryByText("Synthetic snippet")).toBeNull();
+    },
+  );
+
+  it("keeps the preview when there is no summary", () => {
+    renderRow({ layout: "rich" });
+
+    expect(screen.getByText("Synthetic snippet")).toBeTruthy();
+  });
 });

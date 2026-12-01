@@ -21,10 +21,16 @@ function errorCodeOf(error: unknown) {
     : undefined;
 }
 
-function SummaryModelPrompt({ onConnected }: { onConnected: () => void }) {
+export function SummaryModelPrompt({
+  onConnected,
+  trackingSource = "mail_thread_summary",
+}: {
+  onConnected: () => void;
+  trackingSource?: string;
+}) {
   const t = useT();
   const flow = useBuilderConnectFlow({
-    trackingSource: "mail_thread_summary",
+    trackingSource,
     trackingFlow: "connect_summary_model",
     onConnected,
   });

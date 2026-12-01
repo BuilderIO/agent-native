@@ -48,7 +48,7 @@ function summaryKey(
   threadId: string,
 ) {
   return {
-    ownerEmail,
+    ownerEmail: ownerEmail.toLowerCase(),
     accountEmail: accountEmail.toLowerCase(),
     threadId,
   };

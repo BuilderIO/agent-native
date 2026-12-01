@@ -17,7 +17,7 @@ vi.mock("@agent-native/core/client/hooks", () => ({
 
 import { TAB_ID } from "@/lib/tab-id";
 
-import { useUpdateSettings } from "./use-emails";
+import { useUpdateSettings, type SettingsPatch } from "./use-emails";
 
 afterEach(() => {
   cleanup();
@@ -27,7 +27,7 @@ afterEach(() => {
   });
 });
 
-const inboxSettingPatches: Array<[string, Partial<UserSettings>]> = [
+const inboxSettingPatches: Array<[string, SettingsPatch]> = [
   ["pinnedLabels", { pinnedLabels: ["important"] }],
   ["combineInbox", { combineInbox: true }],
   ["showAllTab", { showAllTab: false }],
@@ -36,6 +36,7 @@ const inboxSettingPatches: Array<[string, Partial<UserSettings>]> = [
     { savedFilters: [{ id: "urgent", name: "Urgent", query: "is:unread" }] },
   ],
   ["labelAliases", { labelAliases: { important: "Priority" } }],
+  ["listSummaries", { listSummaries: "on" }],
 ];
 
 describe("useUpdateSettings request source", () => {

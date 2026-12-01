@@ -824,6 +824,11 @@ const messages = {
       refreshFailed: "无法更新此摘要。",
       needsModel: "摘要需要 AI 模型。免费使用 Builder.io，或添加 API 密钥。",
     },
+    listSummaries: {
+      ask: "要在列表中总结新邮件吗？Mail 会把每封新邮件的正文发送给你的 AI 模型。",
+      turnOn: "开启",
+      notNow: "暂不",
+    },
     contactPanel: {
       addToPanel: "添加到此面板",
       builtIn: "内置",
@@ -980,6 +985,10 @@ const messages = {
     readingPane: "阅读窗格",
     readingPaneSaveFailed: "无法保存阅读窗格设置。",
     readingPaneLoadFailed: "无法加载阅读窗格设置。",
+    listSummaries: "列表摘要",
+    listSummariesDescription:
+      "为每封新邮件显示一行 AI 摘要，代替预览。新邮件的正文会发送给你的 AI 模型。",
+    listSummariesSaveFailed: "无法保存列表摘要设置。",
     deleteAlias: "删除别名",
     editAlias: "编辑别名",
   },

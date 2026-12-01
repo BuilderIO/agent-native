@@ -74,6 +74,10 @@ vi.mock("@agent-native/core/workspace-connections", () => ({
   resolveWorkspaceConnectionForApp: mocks.resolveWorkspaceConnectionForApp,
 }));
 
+vi.mock("./list-summaries.js", () => ({
+  addListSummaryLines: async (_owner: string, result: unknown) => result,
+}));
+
 vi.mock("./mail-settings.js", () => ({
   readSettings: mocks.readSettings,
 }));

@@ -26,6 +26,7 @@ import {
   resolvePageTabs,
   type ResolvedInboxTab,
 } from "../server/lib/inbox-tabs-server.js";
+import { addListSummaryLines } from "../server/lib/list-summaries.js";
 import { readLocalEmails } from "../server/lib/local-email-store.js";
 import { readSettings } from "../server/lib/mail-settings.js";
 import { gmailReadState } from "../shared/gmail-freshness.js";
@@ -496,7 +497,7 @@ export default defineAction({
         (status as InboxSyncAccountStatus & { pushPending?: boolean })
           .pushPending,
     );
-    const result =
+    const listed =
       rowSource.kind === "windows"
         ? buildWindowedResult(rowSource.windows, {
             tabs,
@@ -521,6 +522,7 @@ export default defineAction({
             backfillIncomplete,
             syncCapped,
           );
+    const result = await addListSummaryLines(ownerEmail, listed);
     return {
       ...result,
       read: gmailReadState(

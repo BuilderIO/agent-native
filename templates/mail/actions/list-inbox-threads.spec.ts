@@ -46,6 +46,10 @@ vi.mock("../server/lib/local-email-store.js", () => ({
   readLocalEmails: mocks.readLocalEmails,
 }));
 
+vi.mock("../server/lib/list-summaries.js", () => ({
+  addListSummaryLines: async (_owner: string, result: unknown) => result,
+}));
+
 vi.mock("../server/lib/mail-settings.js", () => ({
   readSettings: mocks.readSettings,
 }));

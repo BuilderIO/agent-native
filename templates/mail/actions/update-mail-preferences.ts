@@ -4,10 +4,16 @@ import { mutateUserSetting } from "@agent-native/core/settings";
 import { z } from "zod";
 
 import {
+  listSummariesSettings,
+  readListSummaries,
+  writeListSummaries,
+} from "../server/lib/list-summaries.js";
+import {
   mergePinnedLabels,
   mergeSavedFilters,
   mergeSettings,
   normalizeMailSettings,
+  readSettings,
   type MailSettingsPatch,
 } from "../server/lib/mail-settings.js";
 
@@ -62,6 +68,7 @@ const patchSchema = z.object({
       recent: z.boolean().optional(),
     })
     .optional(),
+  listSummaries: z.enum(["on", "off"]).optional(),
   requestSource: z
     .string()
     .min(1)
@@ -80,8 +87,23 @@ export default defineAction({
     const ownerEmail = getRequestUserEmail();
     if (!ownerEmail) throw new Error("Unauthorized");
 
-    const { requestSource, pinnedLabelsBase, savedFiltersBase, ...patch } =
-      args;
+    const {
+      requestSource,
+      pinnedLabelsBase,
+      savedFiltersBase,
+      listSummaries,
+      ...patch
+    } = args;
+    const listState =
+      listSummaries === undefined
+        ? await readListSummaries(ownerEmail)
+        : await writeListSummaries(ownerEmail, listSummaries === "on");
+    if (listSummaries !== undefined && Object.keys(patch).length === 0) {
+      return {
+        ...(await readSettings(ownerEmail)),
+        ...listSummariesSettings(listState),
+      };
+    }
     const updated = await mutateUserSetting(
       ownerEmail,
       "mail-settings",
@@ -106,6 +128,9 @@ export default defineAction({
       },
       { requestSource },
     );
-    return normalizeMailSettings(updated, ownerEmail);
+    return {
+      ...normalizeMailSettings(updated, ownerEmail),
+      ...listSummariesSettings(listState),
+    };
   },
 });

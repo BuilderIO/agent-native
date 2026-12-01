@@ -46,10 +46,12 @@ import {
   shouldResurfaceSnoozedThread,
   type SendLaterPayload,
 } from "../lib/jobs.js";
+import { runListSummaryPass } from "../lib/list-summaries.js";
 import { resolveConnectedAccountsForRetention } from "../lib/retention-connections.js";
 
 const INTERVAL_MS = 60_000;
 const AI_FILTER_BACKFILL_INTERVAL_MS = 10_000;
+const LIST_SUMMARY_TIMEOUT_MS = 55_000;
 const WATCH_RENEW_INTERVAL_MS = 6 * 60 * 60_000;
 const WATCH_RENEW_CLAIM_MS = 10 * 60_000;
 // Archived rows expire on the grace window in inbox-store.ts, so an hourly
@@ -564,6 +566,18 @@ export default () => {
     );
   });
 
+  registerRecurringSweepHandler("mail-list-summaries", async (context) => {
+    if (isDeadlineReached(context)) {
+      throw incompleteSweepError(
+        "List summaries did not start before the deadline.",
+      );
+    }
+    const result = await runListSummaryPass(context);
+    if (result.summarized > 0 || result.failed > 0) {
+      console.log("[mail-jobs] list summaries", result);
+    }
+  });
+
   registerRecurringSweepHandler("mail-inbox-retention", async (context) => {
     if (isDeadlineReached(context)) {
       throw incompleteSweepError(
@@ -676,6 +690,21 @@ export default () => {
       leading: false,
       onError: (err) =>
         console.error("[mail-jobs] tick exceeded time budget:", err),
+    },
+  );
+
+  startIntervalJob(
+    async () => {
+      await runListSummaryPass({
+        deadlineAt: Date.now() + LIST_SUMMARY_TIMEOUT_MS,
+      });
+    },
+    {
+      intervalMs: INTERVAL_MS,
+      timeoutMs: LIST_SUMMARY_TIMEOUT_MS,
+      leading: false,
+      onError: (err) =>
+        console.error("[mail-jobs] list summaries tick failed:", err),
     },
   );
 

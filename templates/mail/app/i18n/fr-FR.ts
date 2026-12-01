@@ -896,6 +896,11 @@ const messages = {
       needsModel:
         "Les résumés nécessitent un modèle d'IA. Utilisez Builder.io gratuitement, ou ajoutez une clé API.",
     },
+    listSummaries: {
+      ask: "Résumer les nouveaux e-mails dans la liste ? Mail envoie le texte de chaque nouvel e-mail à votre modèle d'IA.",
+      turnOn: "Activer",
+      notNow: "Pas maintenant",
+    },
     contactPanel: {
       addToPanel: "Ajouter à ce panneau",
       builtIn: "Intégrés",
@@ -1069,6 +1074,11 @@ const messages = {
       "Impossible d’enregistrer le paramètre du volet de lecture.",
     readingPaneLoadFailed:
       "Impossible de charger le paramètre du volet de lecture.",
+    listSummaries: "Résumés dans la liste",
+    listSummariesDescription:
+      "Affiche un résumé IA d'une ligne pour chaque nouvel e-mail à la place de son aperçu. Le texte des nouveaux e-mails est envoyé à votre modèle d'IA.",
+    listSummariesSaveFailed:
+      "Impossible d'enregistrer le réglage des résumés dans la liste.",
     deleteAlias: "Supprimer l’alias",
     editAlias: "Modifier l’alias",
   },

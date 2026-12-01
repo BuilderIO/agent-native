@@ -226,6 +226,8 @@ vi.mock("@/hooks/use-emails", () => {
     releaseSuppressionClaims: vi.fn(),
     useEmails: () => ({ data: [] }),
     useLabels: () => ({ data: [] }),
+    useSettings: () => ({ data: undefined }),
+    useUpdateSettings: mutation,
     useMarkRead: mutation,
     useMarkThreadRead: mutation,
     useToggleStar: mutation,

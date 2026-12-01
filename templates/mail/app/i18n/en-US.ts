@@ -857,6 +857,11 @@ const messages = {
       needsModel:
         "Summaries need an AI model. Use Builder.io for free, or add an API key.",
     },
+    listSummaries: {
+      ask: "Summarize new email in the list? Mail sends each new email's text to your AI model.",
+      turnOn: "Turn on",
+      notNow: "Not now",
+    },
     contactPanel: {
       addToPanel: "Add to this panel",
       builtIn: "Built in",
@@ -1017,6 +1022,10 @@ const messages = {
     readingPane: "Reading pane",
     readingPaneSaveFailed: "Could not save the reading pane setting.",
     readingPaneLoadFailed: "Couldn't load the reading pane setting.",
+    listSummaries: "List summaries",
+    listSummariesDescription:
+      "Show a one-line AI summary of each new email in place of its preview. Sends new email text to your AI model.",
+    listSummariesSaveFailed: "Could not save the list summaries setting.",
     deleteAlias: "Delete Alias",
     editAlias: "Edit Alias",
   },

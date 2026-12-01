@@ -32,6 +32,7 @@ const mocks = vi.hoisted(() => ({
   getSnoozeThreadId: vi.fn(),
   getDb: vi.fn(),
   runInboxRetention: vi.fn(),
+  runListSummaryPass: vi.fn(),
   readSetting: vi.fn(),
   writeSetting: vi.fn(),
   removeSetting: vi.fn(),
@@ -76,6 +77,9 @@ vi.mock("../lib/ai-filter-rule-undo.js", () => ({
 }));
 vi.mock("../lib/automation-engine.js", () => ({
   processAutomationsForAccount: mocks.processAutomationsForAccount,
+}));
+vi.mock("../lib/list-summaries.js", () => ({
+  runListSummaryPass: mocks.runListSummaryPass,
 }));
 vi.mock("../lib/inbox-retention.js", () => ({
   runInboxRetention: mocks.runInboxRetention,
@@ -174,7 +178,37 @@ describe("Mail background job scheduling", () => {
 
     expect(sweepHandlers.has("mail-ai-filter-backfills")).toBe(true);
     expect(sweepHandlers.has("mail-background-jobs")).toBe(true);
+    expect(sweepHandlers.has("mail-list-summaries")).toBe(true);
     expect(mocks.startIntervalJob).not.toHaveBeenCalled();
+  });
+
+  it("runs the list summary pass within the sweep's deadline", async () => {
+    mocks.runListSummaryPass.mockResolvedValue({
+      owners: 1,
+      blockedOwners: 0,
+      summarized: 2,
+      failed: 0,
+      stoppedEarly: false,
+    });
+    const plugin = await loadMailJobsPlugin();
+    plugin();
+    const context = { deadlineAt: Date.now() + 50_000 };
+
+    await sweepHandlers.get("mail-list-summaries")?.(context);
+
+    expect(mocks.runListSummaryPass).toHaveBeenCalledWith(context);
+  });
+
+  it("refuses to start the list summary pass after the deadline", async () => {
+    const plugin = await loadMailJobsPlugin();
+    plugin();
+
+    await expect(
+      sweepHandlers.get("mail-list-summaries")?.({
+        deadlineAt: Date.now() - 1,
+      }),
+    ).rejects.toThrow("List summaries did not start before the deadline.");
+    expect(mocks.runListSummaryPass).not.toHaveBeenCalled();
   });
 
   it("tells an idle deploy when the next snooze or send-later is due", async () => {
@@ -784,6 +818,6 @@ describe("Mail background job scheduling", () => {
     const plugin = await loadMailJobsPlugin();
     plugin();
 
-    expect(mocks.startIntervalJob).toHaveBeenCalledTimes(2);
+    expect(mocks.startIntervalJob).toHaveBeenCalledTimes(3);
   });
 });

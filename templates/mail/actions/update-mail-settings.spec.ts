@@ -4,6 +4,8 @@ const mocks = vi.hoisted(() => ({
   getRequestUserEmail: vi.fn(),
   getUserSetting: vi.fn(),
   putUserSetting: vi.fn(),
+  readListSummaries: vi.fn(),
+  writeListSummaries: vi.fn(),
 }));
 
 vi.mock("@agent-native/core/server", () => ({
@@ -15,12 +17,25 @@ vi.mock("@agent-native/core/settings", () => ({
   putUserSetting: mocks.putUserSetting,
 }));
 
+vi.mock("../server/lib/list-summaries.js", () => ({
+  readListSummaries: mocks.readListSummaries,
+  writeListSummaries: mocks.writeListSummaries,
+  listSummariesSettings: (state: { status: string; blocked?: string }) =>
+    state.blocked
+      ? { listSummaries: state.status, listSummariesBlocked: state.blocked }
+      : { listSummaries: state.status },
+}));
+
 import action from "./update-mail-settings";
 
 describe("update-mail-settings action", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.getRequestUserEmail.mockReturnValue("owner@example.com");
+    mocks.readListSummaries.mockResolvedValue({ status: "unasked" });
+    mocks.writeListSummaries.mockImplementation(async (_owner, enabled) => ({
+      status: enabled ? "on" : "off",
+    }));
     mocks.getUserSetting.mockResolvedValue({
       writingStyle: "Keep it concise.",
       signature: "Best,",
@@ -158,5 +173,28 @@ describe("update-mail-settings action", () => {
       attachments: true,
       recent: true,
     });
+  });
+
+  it("turns list summaries on and off only when asked", async () => {
+    await expect(action.run({ autocompleteEnabled: true })).resolves.toEqual(
+      expect.objectContaining({ listSummaries: "unasked" }),
+    );
+    expect(mocks.writeListSummaries).not.toHaveBeenCalled();
+
+    await expect(action.run({ listSummaries: true })).resolves.toEqual(
+      expect.objectContaining({ listSummaries: "on" }),
+    );
+    expect(mocks.writeListSummaries).toHaveBeenLastCalledWith(
+      "owner@example.com",
+      true,
+    );
+
+    await expect(action.run({ listSummaries: false })).resolves.toEqual(
+      expect.objectContaining({ listSummaries: "off" }),
+    );
+    expect(mocks.writeListSummaries).toHaveBeenLastCalledWith(
+      "owner@example.com",
+      false,
+    );
   });
 });

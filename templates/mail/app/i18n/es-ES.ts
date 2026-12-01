@@ -888,6 +888,11 @@ const messages = {
       needsModel:
         "Los resúmenes necesitan un modelo de IA. Usa Builder.io gratis o añade una clave de API.",
     },
+    listSummaries: {
+      ask: "¿Resumir los correos nuevos en la lista? Mail envía el texto de cada correo nuevo a tu modelo de IA.",
+      turnOn: "Activar",
+      notNow: "Ahora no",
+    },
     contactPanel: {
       addToPanel: "Añadir a este panel",
       builtIn: "Integrados",
@@ -1057,6 +1062,11 @@ const messages = {
     readingPane: "Panel de lectura",
     readingPaneSaveFailed: "No se pudo guardar el ajuste del panel de lectura.",
     readingPaneLoadFailed: "No se pudo cargar el ajuste del panel de lectura.",
+    listSummaries: "Resúmenes en la lista",
+    listSummariesDescription:
+      "Muestra un resumen de una línea hecho con IA de cada correo nuevo en lugar de su vista previa. Envía el texto de los correos nuevos a tu modelo de IA.",
+    listSummariesSaveFailed:
+      "No se pudo guardar el ajuste de resúmenes en la lista.",
     deleteAlias: "Eliminar alias",
     editAlias: "Editar alias",
   },

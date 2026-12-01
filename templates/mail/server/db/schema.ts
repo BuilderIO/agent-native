@@ -317,6 +317,9 @@ export const mailInboxThreads = table(
     localMutationAt: bigint("local_mutation_at", { mode: "number" }),
     localMutationHistoryId: text("local_mutation_history_id"),
     localMutationFields: integer("local_mutation_fields"),
+    summaryAttemptMessageId: text("summary_attempt_message_id"),
+    summaryAttempts: integer("summary_attempts"),
+    summaryRetryAt: bigint("summary_retry_at", { mode: "number" }),
   },
   (t) => [
     index("mail_inbox_threads_owner_inbox_date_idx").on(
@@ -351,6 +354,24 @@ export const mailThreadSummaries = table(
       t.ownerEmail,
       t.accountEmail,
       t.threadId,
+    ),
+  ],
+);
+
+export const mailListSummarySettings = table(
+  "mail_list_summary_settings",
+  {
+    ownerEmail: text("owner_email").primaryKey(),
+    enabled: integer("enabled").notNull(),
+    enabledAt: bigint("enabled_at", { mode: "number" }),
+    blockedReason: text("blocked_reason", { enum: ["no_ai_model"] }),
+    lastPassAt: bigint("last_pass_at", { mode: "number" }),
+    updatedAt: bigint("updated_at", { mode: "number" }).notNull(),
+  },
+  (t) => [
+    index("mail_list_summary_settings_enabled_pass_idx").on(
+      t.enabled,
+      sql`COALESCE(${t.lastPassAt}, 0)`,
     ),
   ],
 );

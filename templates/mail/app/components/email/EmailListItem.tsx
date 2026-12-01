@@ -16,6 +16,7 @@ import {
   IconSend,
   IconX,
   IconAlertCircle,
+  IconSparkles,
   IconThumbDown,
   IconThumbUp,
 } from "@tabler/icons-react";
@@ -990,7 +991,17 @@ export const EmailListItem = memo(function EmailListItem({
               data-an-mask
               className="mt-0.5 line-clamp-2 text-[12.5px] leading-[17px] text-muted-foreground/80"
             >
-              {renderWithHighlight(email.snippet, highlight)}
+              {email.summaryLine ? (
+                <>
+                  <IconSparkles
+                    aria-hidden
+                    className="me-1 inline size-3 -translate-y-px align-middle text-muted-foreground"
+                  />
+                  {email.summaryLine}
+                </>
+              ) : (
+                renderWithHighlight(email.snippet, highlight)
+              )}
             </p>
             {(isUncertainScheduled || isProcessingScheduled) && (
               <div className="mt-1.5 flex flex-col items-start gap-1">
@@ -1035,9 +1046,19 @@ export const EmailListItem = memo(function EmailListItem({
                 >
                   {renderWithHighlight(email.subject, highlight)}
                 </span>
-                <span className="text-sm sm:text-[13px] text-muted-foreground/80 truncate">
-                  {renderWithHighlight(email.snippet, highlight)}
-                </span>
+                {email.summaryLine ? (
+                  <span className="flex min-w-0 items-center gap-1 text-sm sm:text-[13px] text-muted-foreground/80">
+                    <IconSparkles
+                      aria-hidden
+                      className="size-3 shrink-0 text-muted-foreground"
+                    />
+                    <span className="truncate">{email.summaryLine}</span>
+                  </span>
+                ) : (
+                  <span className="text-sm sm:text-[13px] text-muted-foreground/80 truncate">
+                    {renderWithHighlight(email.snippet, highlight)}
+                  </span>
+                )}
               </div>
               {scheduledStatus}
             </div>

@@ -3,6 +3,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   getRequestUserEmail: vi.fn(),
   getUserSetting: vi.fn(),
+  readListSummaries: vi.fn(),
+  writeListSummaries: vi.fn(),
 }));
 
 vi.mock("@agent-native/core/server", () => ({
@@ -13,12 +15,25 @@ vi.mock("@agent-native/core/settings", () => ({
   getUserSetting: mocks.getUserSetting,
 }));
 
+vi.mock("../server/lib/list-summaries.js", () => ({
+  readListSummaries: mocks.readListSummaries,
+  writeListSummaries: mocks.writeListSummaries,
+  listSummariesSettings: (state: { status: string; blocked?: string }) =>
+    state.blocked
+      ? { listSummaries: state.status, listSummariesBlocked: state.blocked }
+      : { listSummaries: state.status },
+}));
+
 import action from "./get-mail-settings";
 
 describe("get-mail-settings action", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.getRequestUserEmail.mockReturnValue("owner@example.com");
+    mocks.readListSummaries.mockResolvedValue({ status: "unasked" });
+    mocks.writeListSummaries.mockImplementation(async (_owner, enabled) => ({
+      status: enabled ? "on" : "off",
+    }));
     mocks.getUserSetting.mockResolvedValue({
       writingStyle: "Keep it concise.",
     });
@@ -86,6 +101,23 @@ describe("get-mail-settings action", () => {
           attachments: true,
           recent: true,
         },
+      }),
+    );
+  });
+
+  it("reports whether list summaries are on and whether a model is missing", async () => {
+    await expect(action.run({})).resolves.toEqual(
+      expect.objectContaining({ listSummaries: "unasked" }),
+    );
+
+    mocks.readListSummaries.mockResolvedValue({
+      status: "on",
+      blocked: "no_ai_model",
+    });
+    await expect(action.run({})).resolves.toEqual(
+      expect.objectContaining({
+        listSummaries: "on",
+        listSummariesBlocked: "no_ai_model",
       }),
     );
   });

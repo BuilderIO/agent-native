@@ -851,6 +851,11 @@ const messages = {
       needsModel:
         "تحتاج الملخصات إلى نموذج ذكاء اصطناعي. استخدم Builder.io مجانًا، أو أضف مفتاح API.",
     },
+    listSummaries: {
+      ask: "هل تريد تلخيص الرسائل الجديدة في القائمة؟ يرسل البريد نص كل رسالة جديدة إلى نموذج الذكاء الاصطناعي لديك.",
+      turnOn: "تشغيل",
+      notNow: "ليس الآن",
+    },
     contactPanel: {
       addToPanel: "إضافة إلى هذه اللوحة",
       builtIn: "مدمجة",
@@ -1015,6 +1020,10 @@ const messages = {
     readingPane: "جزء القراءة",
     readingPaneSaveFailed: "تعذر حفظ إعداد جزء القراءة.",
     readingPaneLoadFailed: "تعذر تحميل إعداد جزء القراءة.",
+    listSummaries: "ملخصات القائمة",
+    listSummariesDescription:
+      "اعرض ملخصًا من سطر واحد بالذكاء الاصطناعي لكل رسالة جديدة بدلًا من معاينتها. يُرسل نص الرسائل الجديدة إلى نموذج الذكاء الاصطناعي لديك.",
+    listSummariesSaveFailed: "تعذر حفظ إعداد ملخصات القائمة.",
     deleteAlias: "حذف الاسم المستعار",
     editAlias: "تحرير الاسم المستعار",
   },

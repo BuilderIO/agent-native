@@ -856,6 +856,11 @@ const messages = {
       needsModel:
         "요약하려면 AI 모델이 필요합니다. Builder.io를 무료로 사용하거나 API 키를 추가하세요.",
     },
+    listSummaries: {
+      ask: "목록에서 새 이메일을 요약할까요? Mail이 새 이메일의 본문을 AI 모델로 보냅니다.",
+      turnOn: "켜기",
+      notNow: "나중에",
+    },
     contactPanel: {
       addToPanel: "이 패널에 추가",
       builtIn: "기본 제공",
@@ -1018,6 +1023,10 @@ const messages = {
     readingPane: "읽기 창",
     readingPaneSaveFailed: "읽기 창 설정을 저장하지 못했습니다.",
     readingPaneLoadFailed: "읽기 창 설정을 불러오지 못했습니다.",
+    listSummaries: "목록 요약",
+    listSummariesDescription:
+      "새 이메일마다 미리보기 대신 AI가 만든 한 줄 요약을 표시합니다. 새 이메일의 본문이 AI 모델로 전송됩니다.",
+    listSummariesSaveFailed: "목록 요약 설정을 저장하지 못했습니다.",
     deleteAlias: "별칭 삭제",
     editAlias: "별칭 편집",
   },

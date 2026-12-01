@@ -120,6 +120,16 @@ yourself; call `summarize-thread` only when the user wants the card filled or
 refreshed. `no_ai_model` means no AI provider is connected: say so instead of
 retrying.
 
+List summaries put the same stored line in the inbox list in place of the
+preview: `list-inbox-threads` items carry `summaryLine` while a stored summary
+covers the thread's newest message. A background pass writes them for new
+inbox mail once the user turns them on, either from the inbox's one-time ask or
+from Settings › Reading. `get-mail-settings` reports `listSummaries` (`on`,
+`off`, or `unasked`) and `listSummariesBlocked: "no_ai_model"` when they are on
+without a connected model. Set them with `update-mail-settings`
+`listSummaries` only when the user asks: on sends each new inbox email's text
+to their AI model, billed as Mail usage.
+
 ## Moving the UI
 
 `navigate` accepts `view` (`inbox`, `all`, `sent`, `drafts`, `archive`,

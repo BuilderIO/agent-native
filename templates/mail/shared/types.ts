@@ -22,6 +22,7 @@ export type EmailMessage = {
   bcc?: EmailAddress[];
   subject: string;
   snippet: string;
+  summaryLine?: string;
   body: string;
   bodyHtml?: string;
   date: string;
@@ -193,6 +194,8 @@ export type SavedMailFilter = {
   query: string;
 };
 
+export type ListSummariesStatus = "on" | "off" | "unasked";
+
 export type UserSettings = {
   name: string;
   email: string;
@@ -217,6 +220,8 @@ export type UserSettings = {
   mobileActions?: MobileActionId[];
   tracking?: { opens: boolean; clicks: boolean };
   contactPanelWidgets?: ContactPanelWidgets;
+  listSummaries?: ListSummariesStatus;
+  listSummariesBlocked?: "no_ai_model";
 };
 
 export type EmailTrackingStats = {

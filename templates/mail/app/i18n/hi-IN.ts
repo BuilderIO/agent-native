@@ -852,6 +852,11 @@ const messages = {
       needsModel:
         "सारांश के लिए AI मॉडल चाहिए। Builder.io मुफ़्त में इस्तेमाल करें, या API कुंजी जोड़ें।",
     },
+    listSummaries: {
+      ask: "सूची में नए ईमेल का सारांश दिखाएँ? Mail हर नए ईमेल का टेक्स्ट आपके AI मॉडल को भेजता है।",
+      turnOn: "चालू करें",
+      notNow: "अभी नहीं",
+    },
     contactPanel: {
       addToPanel: "इस पैनल में जोड़ें",
       builtIn: "बिल्ट-इन",
@@ -1011,6 +1016,10 @@ const messages = {
     readingPane: "रीडिंग पेन",
     readingPaneSaveFailed: "रीडिंग पेन सेटिंग सहेजी नहीं जा सकी।",
     readingPaneLoadFailed: "रीडिंग पेन सेटिंग लोड नहीं की जा सकी।",
+    listSummaries: "सूची में सारांश",
+    listSummariesDescription:
+      "हर नए ईमेल के पूर्वावलोकन की जगह AI से बना एक पंक्ति का सारांश दिखाएँ। नए ईमेल का टेक्स्ट आपके AI मॉडल को भेजा जाता है।",
+    listSummariesSaveFailed: "सूची में सारांश की सेटिंग सहेजी नहीं जा सकी।",
     deleteAlias: "उपनाम हटाएँ",
     editAlias: "उपनाम संपादित करें",
   },

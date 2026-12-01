@@ -3605,6 +3605,11 @@ function serializeSavedFiltersUpdate<T>(task: () => Promise<T>): Promise<T> {
 /** A preferences write dropped on purpose, not a failure to announce. */
 class PreferencesWriteSkippedError extends Error {}
 
+export type SettingsPatch = Omit<
+  Partial<UserSettings>,
+  "listSummaries" | "listSummariesBlocked"
+> & { listSummaries?: "on" | "off" };
+
 export function useSettings() {
   return useQuery<UserSettings>({
     queryKey: ["settings"],
@@ -3623,7 +3628,7 @@ export function useUpdateSettings() {
   }, [ownerEmail]);
 
   const mutation = useMutation({
-    mutationFn: (data: Partial<UserSettings>) => {
+    mutationFn: (data: SettingsPatch) => {
       if ("savedFilters" in data) {
         const base = savedFiltersBaseByPatch.get(data) ?? [];
         return serializeSavedFiltersUpdate(() =>
@@ -3737,7 +3742,7 @@ export function useUpdateSettings() {
 
       const rollback: Partial<UserSettings> = {};
       let changed = false;
-      for (const key of Object.keys(ctx.data) as (keyof UserSettings)[]) {
+      for (const key of Object.keys(ctx.data) as (keyof SettingsPatch)[]) {
         if (current[key] === ctx.data[key]) {
           Object.assign(rollback, { [key]: ctx.prev[key] });
           changed = true;
@@ -3765,7 +3770,8 @@ export function useUpdateSettings() {
         "combineInbox" in variables ||
         "showAllTab" in variables ||
         "savedFilters" in variables ||
-        "labelAliases" in variables
+        "labelAliases" in variables ||
+        "listSummaries" in variables
       ) {
         invalidations.push(
           qc.invalidateQueries({ queryKey: INBOX_THREADS_QUERY_KEY }),

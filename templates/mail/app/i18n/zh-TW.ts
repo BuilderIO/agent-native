@@ -821,6 +821,11 @@ const messages = {
       refreshFailed: "無法更新此摘要。",
       needsModel: "摘要需要 AI 模型。免費使用 Builder.io，或新增 API 金鑰。",
     },
+    listSummaries: {
+      ask: "要在清單中摘要新郵件嗎？Mail 會將每封新郵件的內文傳送給你的 AI 模型。",
+      turnOn: "開啟",
+      notNow: "暫時不要",
+    },
     contactPanel: {
       addToPanel: "新增到此面板",
       builtIn: "內建",
@@ -977,6 +982,10 @@ const messages = {
     readingPane: "閱讀窗格",
     readingPaneSaveFailed: "無法儲存閱讀窗格設定。",
     readingPaneLoadFailed: "無法載入閱讀窗格設定。",
+    listSummaries: "清單摘要",
+    listSummariesDescription:
+      "為每封新郵件顯示一行 AI 摘要，取代預覽。新郵件的內文會傳送給你的 AI 模型。",
+    listSummariesSaveFailed: "無法儲存清單摘要設定。",
     deleteAlias: "刪除別名",
     editAlias: "編輯別名",
   },

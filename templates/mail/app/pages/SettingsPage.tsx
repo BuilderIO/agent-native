@@ -44,6 +44,7 @@ import { useState, useEffect, useRef, useMemo } from "react";
 import { Navigate, useLocation, useSearchParams } from "react-router";
 import { toast } from "sonner";
 
+import { SummaryModelPrompt } from "@/components/email/ThreadSummaryCard";
 import { AiFilterSection } from "@/components/settings/AiFilterSection";
 import { GmailFiltersSection } from "@/components/settings/GmailFiltersSection";
 import "@/components/settings/slack-channel-extension";
@@ -1312,6 +1313,40 @@ function ReadingSection() {
           )
         }
       />
+      {settings !== undefined && (
+        <SettingsRow
+          id="list-summaries"
+          label={t("settings.listSummaries")}
+          description={t("settings.listSummariesDescription")}
+          control={
+            <Switch
+              id="mail-list-summaries-setting"
+              aria-label={t("settings.listSummaries")}
+              checked={settings.listSummaries === "on"}
+              onCheckedChange={(checked) =>
+                updateSettings.mutate(
+                  { listSummaries: checked ? "on" : "off" },
+                  {
+                    onError: (error) =>
+                      reportWriteFailure(error, {
+                        label: t("settings.listSummariesSaveFailed"),
+                      }),
+                  },
+                )
+              }
+              disabled={updateSettings.isPending}
+            />
+          }
+        >
+          {settings.listSummaries === "on" &&
+          settings.listSummariesBlocked === "no_ai_model" ? (
+            <SummaryModelPrompt
+              trackingSource="mail_list_summaries"
+              onConnected={() => updateSettings.mutate({ listSummaries: "on" })}
+            />
+          ) : null}
+        </SettingsRow>
+      )}
     </SettingsGroup>
   );
 }
@@ -1371,13 +1406,19 @@ function useMailSettingsAreas(): MailSettingsAppArea[] {
         id: "reading",
         label: t("settings.reading"),
         icon: IconLayoutColumns,
-        keywords: "reading pane preview split layout columns",
+        keywords: "reading pane preview split layout columns summaries",
         searchEntries: [
           {
             id: "mail-reading-pane",
             label: t("settings.readingPane"),
             keywords: "reading pane preview split side by side",
             hash: "reading-pane",
+          },
+          {
+            id: "mail-list-summaries",
+            label: t("settings.listSummaries"),
+            keywords: "summary summaries ai preview inbox list",
+            hash: "list-summaries",
           },
         ],
         content: <ReadingSection />,

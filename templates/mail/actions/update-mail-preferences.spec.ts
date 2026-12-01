@@ -3,6 +3,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   getRequestUserEmail: vi.fn(),
   mutateUserSetting: vi.fn(),
+  getUserSetting: vi.fn(),
+  readListSummaries: vi.fn(),
+  writeListSummaries: vi.fn(),
 }));
 
 vi.mock("@agent-native/core/server", () => ({
@@ -11,6 +14,16 @@ vi.mock("@agent-native/core/server", () => ({
 
 vi.mock("@agent-native/core/settings", () => ({
   mutateUserSetting: mocks.mutateUserSetting,
+  getUserSetting: mocks.getUserSetting,
+}));
+
+vi.mock("../server/lib/list-summaries.js", () => ({
+  readListSummaries: mocks.readListSummaries,
+  writeListSummaries: mocks.writeListSummaries,
+  listSummariesSettings: (state: { status: string; blocked?: string }) =>
+    state.blocked
+      ? { listSummaries: state.status, listSummariesBlocked: state.blocked }
+      : { listSummaries: state.status },
 }));
 
 import action from "./update-mail-preferences";
@@ -19,6 +32,10 @@ describe("update-mail-preferences action", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.getRequestUserEmail.mockReturnValue("owner@example.com");
+    mocks.readListSummaries.mockResolvedValue({ status: "unasked" });
+    mocks.writeListSummaries.mockImplementation(async (_owner, enabled) => ({
+      status: enabled ? "on" : "off",
+    }));
     mocks.mutateUserSetting.mockImplementation(async (_email, _key, updater) =>
       updater({
         email: "owner@example.com",
@@ -147,5 +164,32 @@ describe("update-mail-preferences action", () => {
       recent: false,
     });
     expect(result.theme).toBe("dark");
+  });
+
+  it("stores the list summaries answer outside the preferences row", async () => {
+    mocks.getUserSetting.mockResolvedValue({ email: "owner@example.com" });
+
+    const result = await action.run({ listSummaries: "on" });
+
+    expect(mocks.writeListSummaries).toHaveBeenCalledWith(
+      "owner@example.com",
+      true,
+    );
+    expect(mocks.mutateUserSetting).not.toHaveBeenCalled();
+    expect(result).toEqual(
+      expect.objectContaining({
+        email: "owner@example.com",
+        listSummaries: "on",
+      }),
+    );
+  });
+
+  it("reports list summaries with every other preference write", async () => {
+    const result = await action.run({ theme: "light" });
+
+    expect(mocks.writeListSummaries).not.toHaveBeenCalled();
+    expect(result).toEqual(
+      expect.objectContaining({ theme: "light", listSummaries: "unasked" }),
+    );
   });
 });

@@ -867,6 +867,11 @@ const messages = {
       needsModel:
         "要約にはAIモデルが必要です。Builder.ioを無料で使うか、APIキーを追加してください。",
     },
+    listSummaries: {
+      ask: "新着メールをリストで要約しますか？Mailは新着メールの本文をAIモデルに送信します。",
+      turnOn: "オンにする",
+      notNow: "今はしない",
+    },
     contactPanel: {
       addToPanel: "このパネルに追加",
       builtIn: "組み込み",
@@ -1031,6 +1036,10 @@ const messages = {
     readingPane: "閲覧ウィンドウ",
     readingPaneSaveFailed: "閲覧ウィンドウの設定を保存できませんでした。",
     readingPaneLoadFailed: "閲覧ウィンドウの設定を読み込めませんでした。",
+    listSummaries: "リストの要約",
+    listSummariesDescription:
+      "新着メールごとに、プレビューの代わりにAIによる1行の要約を表示します。新着メールの本文がAIモデルに送信されます。",
+    listSummariesSaveFailed: "リストの要約の設定を保存できませんでした。",
     deleteAlias: "エイリアスを削除",
     editAlias: "エイリアスを編集",
   },

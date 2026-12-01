@@ -144,6 +144,7 @@ import {
   type LabelPickerAction,
   type LabelPickerRequest,
 } from "./LabelPicker";
+import { ListSummariesNotice } from "./ListSummariesNotice";
 
 type EmailsPage = { emails: EmailMessage[]; nextPageToken?: string };
 type InfiniteEmails = InfiniteData<EmailsPage, string | undefined>;
@@ -3255,6 +3256,9 @@ export function EmailList({
   return (
     <div className="flex h-full flex-col" ref={containerRef}>
       {cooldownNotice}
+      {view === "inbox" && !searchQuery && !labelParam && read ? (
+        <ListSummariesNotice />
+      ) : null}
       {topSection}
       <div className="flex-1 overflow-y-auto" ref={scrollParentRef}>
         {newMailAbove.arrived.size > 0 && (

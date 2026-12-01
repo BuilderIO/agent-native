@@ -897,6 +897,11 @@ const messages = {
       needsModel:
         "Zusammenfassungen brauchen ein KI-Modell. Nutze Builder.io kostenlos oder füge einen API-Schlüssel hinzu.",
     },
+    listSummaries: {
+      ask: "Neue E-Mails in der Liste zusammenfassen? Mail sendet den Text jeder neuen E-Mail an dein KI-Modell.",
+      turnOn: "Einschalten",
+      notNow: "Nicht jetzt",
+    },
     contactPanel: {
       addToPanel: "Zu diesem Bereich hinzufügen",
       builtIn: "Integriert",
@@ -1067,6 +1072,11 @@ const messages = {
       "Die Einstellung für den Lesebereich konnte nicht gespeichert werden.",
     readingPaneLoadFailed:
       "Die Einstellung für den Lesebereich konnte nicht geladen werden.",
+    listSummaries: "Zusammenfassungen in der Liste",
+    listSummariesDescription:
+      "Zeigt für jede neue E-Mail eine einzeilige KI-Zusammenfassung statt der Vorschau. Der Text neuer E-Mails wird an dein KI-Modell gesendet.",
+    listSummariesSaveFailed:
+      "Die Einstellung für Zusammenfassungen in der Liste konnte nicht gespeichert werden.",
     deleteAlias: "Alias löschen",
     editAlias: "Alias bearbeiten",
   },

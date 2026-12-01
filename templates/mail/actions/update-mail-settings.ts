@@ -3,6 +3,11 @@ import { getRequestUserEmail } from "@agent-native/core/server";
 import { getUserSetting, putUserSetting } from "@agent-native/core/settings";
 import { z } from "zod";
 
+import {
+  listSummariesSettings,
+  readListSummaries,
+  writeListSummaries,
+} from "../server/lib/list-summaries.js";
 import { normalizeContactPanelWidgets } from "../shared/contact-panel-widgets.js";
 import { normalizeSignature } from "../shared/signature.js";
 import type { UserSettings } from "../shared/types.js";
@@ -56,11 +61,17 @@ const settingsSchema = z.object({
     .describe(
       "Turn built-in widgets in the person panel beside an open email on or off, for every email: meetings (upcoming and past meetings with that person), notes (the user's private note about that person), attachments (files from that person, newest first), recent (recent emails with that person). Only the widgets supplied change.",
     ),
+  listSummaries: z
+    .boolean()
+    .optional()
+    .describe(
+      "Whether the inbox list shows a one-line AI summary of each new email in place of its preview. On sends the full text of each new inbox email to the connected AI model, billed as Mail usage; set it only when the user asks. Off stops sending email text.",
+    ),
 });
 
 export default defineAction({
   description:
-    "Update the user's persistent mail settings: signature, writing style, autocomplete, Send + Mark Done, the reading pane, split inbox tabs, and which built-in widgets the person panel shows. Use this for durable preferences, not email draft content. Read the current settings first and preserve fields the user did not ask to change.",
+    "Update the user's persistent mail settings: signature, writing style, autocomplete, Send + Mark Done, the reading pane, split inbox tabs, which built-in widgets the person panel shows, and list summaries. Use this for durable preferences, not email draft content. Read the current settings first and preserve fields the user did not ask to change.",
   schema: settingsSchema,
   mcpTool: false,
   run: async (args) => {
@@ -104,6 +115,10 @@ export default defineAction({
       ...updates,
     };
     await putUserSetting(ownerEmail, "mail-settings", next);
+    const listSummaries =
+      args.listSummaries === undefined
+        ? await readListSummaries(ownerEmail)
+        : await writeListSummaries(ownerEmail, args.listSummaries);
     return {
       name: next.name ?? "",
       email: next.email || ownerEmail,
@@ -116,6 +131,7 @@ export default defineAction({
       contactPanelWidgets: normalizeContactPanelWidgets(
         next.contactPanelWidgets,
       ),
+      ...listSummariesSettings(listSummaries),
     };
   },
 });

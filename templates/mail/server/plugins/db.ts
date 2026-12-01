@@ -560,6 +560,26 @@ ALTER TABLE automation_rules
 CREATE UNIQUE INDEX IF NOT EXISTS mail_thread_summaries_owner_account_thread_idx
       ON mail_thread_summaries(owner_email, account_email, thread_id);`,
     },
+    {
+      version: 50,
+      name: "mail-list-summaries",
+      sql: `CREATE TABLE IF NOT EXISTS mail_list_summary_settings (
+    owner_email TEXT PRIMARY KEY,
+    enabled INTEGER NOT NULL,
+    enabled_at BIGINT,
+    blocked_reason TEXT,
+    last_pass_at BIGINT,
+    updated_at BIGINT NOT NULL
+  );
+CREATE INDEX IF NOT EXISTS mail_list_summary_settings_enabled_pass_idx
+      ON mail_list_summary_settings(enabled, COALESCE(last_pass_at, 0));
+ALTER TABLE mail_inbox_threads
+  ADD COLUMN IF NOT EXISTS summary_attempt_message_id TEXT;
+ALTER TABLE mail_inbox_threads
+  ADD COLUMN IF NOT EXISTS summary_attempts INTEGER;
+ALTER TABLE mail_inbox_threads
+  ADD COLUMN IF NOT EXISTS summary_retry_at BIGINT;`,
+    },
   ],
   { table: "mail_migrations" },
 );
