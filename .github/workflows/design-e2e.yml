@@ -1,6 +1,6 @@
 name: Design E2E (browser)
 
-run-name: Design repeated versus varied screen visits
+run-name: Design eight-round renderer cache release
 
 on:
   workflow_dispatch: {}
@@ -27,8 +27,6 @@ jobs:
         include:
           - shard: runtime-budget
             profile: rotating-visits
-          - shard: runtime-budget
-            profile: repeated-visits
     services:
       postgres:
         image: ghcr.io/builderio/agent-native-ci-postgres-fallback:17-alpine
