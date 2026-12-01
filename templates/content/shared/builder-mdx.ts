@@ -1339,10 +1339,7 @@ async function builderBlockToReadableMdx(
   }
 
   if (name === "Code Block" || name === "Blog Code Block") {
-    const language =
-      typeof options.language === "string" ? options.language.trim() : "";
-    const code = textValue(options.code).trimEnd();
-    return code ? `\`\`\`${language}\n${code}\n\`\`\`` : "";
+    return readableCodeBlockMarkdown(options);
   }
 
   if (name === "Image") {
@@ -1451,9 +1448,18 @@ function readableSemanticNodeKind(node: MdxNode) {
 
 function fencedCodeFromMarkdown(markdown: string) {
   const trimmed = markdown.trim();
-  const match = trimmed.match(/^```[^\n]*\n([\s\S]*?)\n```$/);
-  if (match) return match[1];
-  return trimmed;
+  const code = trimmed.match(
+    /^(?<fence>`{3,}|~{3,})[^\n]*\n(?<code>[\s\S]*?)\n\k<fence>$/,
+  )?.groups?.code;
+  return code ?? trimmed;
+}
+
+function codeFence(code: string) {
+  const longestRun = Math.max(
+    0,
+    ...(code.match(/`+/g) ?? []).map((run) => run.length),
+  );
+  return "`".repeat(Math.max(3, longestRun + 1));
 }
 
 interface ReadableEditableSegment {
@@ -1466,7 +1472,8 @@ function readableCodeBlockMarkdown(options: Record<string, unknown>) {
   const language =
     typeof options.language === "string" ? options.language.trim() : "";
   const code = textValue(options.code).trimEnd();
-  return code ? `\`\`\`${language}\n${code}\n\`\`\`` : "";
+  const fence = codeFence(code);
+  return code ? `${fence}${language}\n${code}\n${fence}` : "";
 }
 
 function collectReadableEditableSegments(
@@ -1689,7 +1696,8 @@ async function mergeReadableBodyToBuilderBlocks(args: {
 
   let offset = 0;
   for (let index = 0; index < segments.length; index += 1) {
-    const segment = segments[index];
+    const segment = itemAt(segments, index);
+    if (!segment) continue;
     const count = baselineUnitCounts[index];
     const nextMarkdown = currentUnits
       .slice(offset, offset + count)
@@ -1708,8 +1716,15 @@ async function mergeReadableBodyToBuilderBlocks(args: {
       }
       segment.block.label = match[1].trim();
     } else if (segment.kind === "text") {
-      const options = ensureComponentOptions(segment.block, "Text");
-      options.text = markdownToBuilderTextHtml(nextMarkdown);
+      const nextHtml = markdownToBuilderTextHtml(nextMarkdown);
+      if (
+        normalizeMarkdownForCompare(nextMarkdown) !==
+          normalizeMarkdownForCompare(segment.baseline) &&
+        nextHtml !== markdownToBuilderTextHtml(segment.baseline)
+      ) {
+        const options = ensureComponentOptions(segment.block, "Text");
+        options.text = nextHtml;
+      }
     } else if (segment.kind === "table") {
       const table = await validatedNativeTableHtml(nextMarkdown);
       if (!table) {
@@ -2438,10 +2453,7 @@ function contentTableCellMarkdown(body: string, cell: MdxNode | undefined) {
 }
 
 function contentTableCellHtml(markdown: string) {
-  return markdown
-    .split(/<br\s*\/?>/i)
-    .map((line) => inlineMarkdownToHtml(line.trim()))
-    .join("<br>");
+  return inlineMarkdownToHtml(markdown.trim(), { breaks: true });
 }
 
 function htmlToPlainText(html: string) {
@@ -2462,7 +2474,9 @@ function freshMaterialTableBlock(
   if (!headerCells.length) {
     throw new Error("Builder table needs at least one header cell.");
   }
-  const tableId = stableHash(raw).slice(0, 16);
+  const tableId = stableHash(
+    `${raw}\n@source:${node.position?.start?.offset ?? 0}`,
+  ).slice(0, 16);
   const columnCount = Math.max(
     headerCells.length,
     ...bodyRows.map((cells) => cells.length),
@@ -2532,7 +2546,8 @@ const BUILDER_CODE_BLOCK_LANGUAGE_ALIASES: Record<string, string> = {
 };
 
 function builderCodeBlockLanguage(lang: string | null | undefined) {
-  const language = (lang ?? "").trim().toLowerCase();
+  const info = (lang ?? "").trim().toLowerCase();
+  const language = info.startsWith("{") ? "" : info;
   return BUILDER_CODE_BLOCK_LANGUAGE_ALIASES[language] ?? language;
 }
 
@@ -3346,55 +3361,145 @@ function escapeHtml(value: string) {
 }
 
 const INLINE_LINK = /\[([^\]]+)\]\(([^)]+)\)/g;
-const INLINE_PLACEHOLDER = /\uE000(\d+)\uE001/g;
-const ESCAPED_MARKDOWN_CHARACTER =
-  /\\(&(?:amp|lt|gt|quot);|[!#$%'()*+,\-./:;=?@[\\\]^_`{|}~])/g;
+const INLINE_CODE_PLACEHOLDER = /\uE000(\d+)\uE001/g;
+const INLINE_ESCAPE_PLACEHOLDER = /\uE002(\d+)\uE003/g;
+const ESCAPABLE_MARKDOWN_CHARACTER =
+  /^(?:&(?:amp|lt|gt|quot);|[!#$%'()*+,\-./:;=?@[\\\]^_`{|}~])/;
+const CONTENT_INLINE_SPAN =
+  /&lt;span((?:\s+(?:color|bg_color|underline)=&quot;[^&]*&quot;)*)\s*&gt;([\s\S]*?)&lt;\/span&gt;/g;
 
-function inlineMarkdownToHtml(value: string) {
-  const held: string[] = [];
-  const hold = (html: string) => {
-    held.push(html);
-    return `\uE000${held.length - 1}\uE001`;
-  };
-  return escapeHtml(value)
-    .replace(
-      INLINE_LINK,
-      (_match, label: string, destination: string) =>
-        `[${label}](${destination.replace(/[*_`]/g, (mark) => `&#${mark.charCodeAt(0)};`)})`,
-    )
-    .replace(/`([^`]+)`/g, (_match, code: string) =>
-      hold(`<code>${code}</code>`),
-    )
-    .replace(ESCAPED_MARKDOWN_CHARACTER, (_match, character: string) =>
-      hold(character),
+interface HeldInlineCode {
+  html: string;
+  source: string;
+}
+
+function backtickRunLength(value: string, start: number) {
+  let end = start;
+  while (value.charAt(end) === "`") end += 1;
+  return end - start;
+}
+
+function closingBacktickRun(value: string, from: number, length: number) {
+  for (let index = from; index < value.length; ) {
+    const run = backtickRunLength(value, index);
+    if (run === length) return index;
+    index += Math.max(run, 1);
+  }
+  return -1;
+}
+
+function codeSpanText(value: string) {
+  return value.length > 2 &&
+    value.startsWith(" ") &&
+    value.endsWith(" ") &&
+    value.trim()
+    ? value.slice(1, -1)
+    : value;
+}
+
+function holdInlineCodeAndEscapes(value: string) {
+  const code: HeldInlineCode[] = [];
+  const escapes: string[] = [];
+  let text = "";
+  for (let index = 0; index < value.length; ) {
+    const escaped =
+      value.charAt(index) === "\\"
+        ? ESCAPABLE_MARKDOWN_CHARACTER.exec(value.slice(index + 1))?.[0]
+        : undefined;
+    if (escaped) {
+      escapes.push(escaped);
+      text += `\uE002${escapes.length - 1}\uE003`;
+      index += escaped.length + 1;
+      continue;
+    }
+    const run = backtickRunLength(value, index);
+    if (run) {
+      const close = closingBacktickRun(value, index + run, run);
+      if (close === -1) {
+        text += value.slice(index, index + run);
+        index += run;
+      } else {
+        code.push({
+          html: `<code>${codeSpanText(value.slice(index + run, close))}</code>`,
+          source: value.slice(index, close + run),
+        });
+        text += `\uE000${code.length - 1}\uE001`;
+        index = close + run;
+      }
+      continue;
+    }
+    text += value.charAt(index);
+    index += 1;
+  }
+  return { text, code, escapes };
+}
+
+function restoreInlineCode(
+  value: string,
+  code: readonly HeldInlineCode[],
+  part: keyof HeldInlineCode,
+) {
+  return value.replace(
+    INLINE_CODE_PLACEHOLDER,
+    (_match, index: string) => itemAt(code, Number(index))?.[part] ?? "",
+  );
+}
+
+function restoreInlineEscapes(value: string, escapes: readonly string[]) {
+  return value.replace(
+    INLINE_ESCAPE_PLACEHOLDER,
+    (_match, index: string) => itemAt(escapes, Number(index)) ?? "",
+  );
+}
+
+function inlineMarkdownToHtml(
+  value: string,
+  options: { breaks?: boolean } = {},
+) {
+  const held = holdInlineCodeAndEscapes(escapeHtml(value));
+  const linked = held.text.replace(
+    INLINE_LINK,
+    (_match, label: string, destination: string) =>
+      `[${label}](${destination.replace(/[*_]/g, (mark) => `&#${mark.charCodeAt(0)};`)})`,
+  );
+  const html = (
+    options.breaks ? linked.replace(/\s*&lt;br\s*\/?&gt;\s*/gi, "<br>") : linked
+  )
+    .replace(CONTENT_INLINE_SPAN, (_match, attributes: string, inner: string) =>
+      /\bunderline=&quot;true&quot;/.test(attributes)
+        ? `<u>${inner}</u>`
+        : inner,
     )
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
     .replace(/\*([^*\s](?:[^*]*[^*\s])?)\*/g, "<em>$1</em>")
     .replace(/_([^_]+)_/g, "<em>$1</em>")
-    .replace(INLINE_LINK, (_match, label, destination) => {
-      const href = destination
-        .trim()
-        .replace(/&#(42|95|96);/g, (_entity: string, code: string) =>
-          String.fromCharCode(Number(code)),
-        );
+    .replace(INLINE_LINK, (_match, label: string, destination: string) => {
+      const href = restoreInlineEscapes(
+        restoreInlineCode(destination.trim(), held.code, "source"),
+        held.escapes,
+      ).replace(/&#(42|95);/g, (_entity: string, code: string) =>
+        String.fromCharCode(Number(code)),
+      );
       const hasScheme = /^[a-z][a-z\d+.-]*:/i.test(href);
       const hasSafeScheme = /^(?:https?:\/\/|mailto:|tel:)/i.test(href);
       const isNetworkPath = /^(?:\/\/|\\\\)/.test(href);
       const hasControlCharacter = /[\u0000-\u001f\u007f]/.test(href);
+      const hasPlaceholder = /[\uE000-\uE003]/.test(href);
       if (
         !href ||
         isNetworkPath ||
         hasControlCharacter ||
+        hasPlaceholder ||
         (hasScheme && !hasSafeScheme)
       ) {
         return label;
       }
       return `<a href="${href}">${label}</a>`;
-    })
-    .replace(
-      INLINE_PLACEHOLDER,
-      (_match, index: string) => itemAt(held, Number(index)) ?? "",
-    );
+    });
+  return restoreInlineEscapes(
+    restoreInlineCode(html, held.code, "html"),
+    held.escapes,
+  );
 }
 
 type MarkdownListNode = {
