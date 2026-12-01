@@ -200,14 +200,16 @@ const authStep: OnboardingStep = {
   required: false,
   title: "Authentication",
   description:
-    "Built-in email/password accounts work by default. Social sign-in credentials must be configured in the host environment.",
+    "Built-in email/password accounts work by default. Add OAuth or access tokens only if you want another sign-in path.",
   methods: [
     {
       id: "host-variables",
       kind: "link",
       label: "Configure social sign-in on the host",
+      labelKey: "onboarding.authSocialSignInLabel",
       description:
         "Set GOOGLE_SIGN_IN_CLIENT_ID and GOOGLE_SIGN_IN_CLIENT_SECRET, or GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET, for Google sign-in. Set GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET for GitHub sign-in.",
+      descriptionKey: "onboarding.authSocialSignInDescription",
       primary: true,
       payload: {
         url: "https://agent-native.com/docs/authentication#social-providers",

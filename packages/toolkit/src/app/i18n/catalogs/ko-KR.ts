@@ -135,6 +135,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.summaryExpired":
     "아직 요약이 표시되지 않았습니다. 다시 시도할 수 있지만 에이전트가 계속 작업 중일 수 있습니다.",
   "onboarding.back": "뒤로",
+  "onboarding.authSocialSignInLabel": "호스트에서 소셜 로그인 구성",
+  "onboarding.authSocialSignInDescription":
+    "Google 로그인을 사용하려면 GOOGLE_SIGN_IN_CLIENT_ID와 GOOGLE_SIGN_IN_CLIENT_SECRET 또는 GOOGLE_CLIENT_ID와 GOOGLE_CLIENT_SECRET을 설정하세요. GitHub 로그인을 사용하려면 GITHUB_CLIENT_ID와 GITHUB_CLIENT_SECRET을 설정하세요.",
   "onboarding.chooseRole": "역할 선택",
   "onboarding.customizeRole": "맞춤 설정을 시작해 보세요.",
   "onboarding.roleQuestion": "현재 역할을 가장 잘 설명하는 것은 무엇인가요?",

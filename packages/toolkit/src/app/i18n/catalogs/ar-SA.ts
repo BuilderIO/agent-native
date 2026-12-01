@@ -139,6 +139,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.summaryExpired":
     "لم يظهر ملخص بعد. يمكنك إعادة المحاولة، لكن قد يكون الوكيل لا يزال يعمل.",
   "onboarding.back": "رجوع",
+  "onboarding.authSocialSignInLabel": "إعداد تسجيل الدخول الاجتماعي على المضيف",
+  "onboarding.authSocialSignInDescription":
+    "عيّن GOOGLE_SIGN_IN_CLIENT_ID وGOOGLE_SIGN_IN_CLIENT_SECRET، أو GOOGLE_CLIENT_ID و GOOGLE_CLIENT_SECRET، لتسجيل الدخول عبر Google. عيّن GITHUB_CLIENT_ID و GITHUB_CLIENT_SECRET لتسجيل الدخول عبر GitHub.",
   "onboarding.chooseRole": "اختر دورك",
   "onboarding.customizeRole": "لنخصص هذه التجربة لك.",
   "onboarding.roleQuestion": "ما الوصف الأفضل لدورك؟",

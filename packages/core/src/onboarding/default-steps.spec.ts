@@ -153,6 +153,8 @@ describe("default onboarding steps", () => {
       expect.objectContaining({
         id: "host-variables",
         kind: "link",
+        labelKey: "onboarding.authSocialSignInLabel",
+        descriptionKey: "onboarding.authSocialSignInDescription",
         payload: {
           url: "https://agent-native.com/docs/authentication#social-providers",
           external: true,
@@ -163,6 +165,8 @@ describe("default onboarding steps", () => {
     expect(step.methods[0]?.description).toContain(
       "GOOGLE_SIGN_IN_CLIENT_ID",
     );
+    expect(step.methods[0]?.description).toContain("GOOGLE_CLIENT_ID");
+    expect(step.methods[0]?.description).toContain("GITHUB_CLIENT_ID");
     expect(step.methods[0]?.description).toContain("GITHUB_CLIENT_ID");
   });
 

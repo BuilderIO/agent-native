@@ -133,6 +133,9 @@ const messages = {
   "observability.summaryExpired":
     "No summary has appeared yet. You can retry, but the agent may still be working.",
   "onboarding.back": "Back",
+  "onboarding.authSocialSignInLabel": "Configure social sign-in on the host",
+  "onboarding.authSocialSignInDescription":
+    "Set GOOGLE_SIGN_IN_CLIENT_ID and GOOGLE_SIGN_IN_CLIENT_SECRET, or GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET, for Google sign-in. Set GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET for GitHub sign-in.",
   "onboarding.chooseRole": "Choose your role",
   "onboarding.customizeRole": "Let’s customize this for you.",
   "onboarding.roleQuestion": "What best describes your role?",
