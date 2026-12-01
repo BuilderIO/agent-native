@@ -29671,7 +29671,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     true,
   );
   try {
-    var parentDocument = window.parent.document as Document & {
+    var parentWindow = window.parent as Window & typeof globalThis;
+    var parentDocument = parentWindow.document as Document & {
       __agentNativeDesignModifierListeners?: WeakMap<
         Window,
         { cleanup: () => void }
@@ -29679,7 +29680,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     };
     var modifierListenerWindows =
       parentDocument.__agentNativeDesignModifierListeners ||
-      new WeakMap<Window, { cleanup: () => void }>();
+      // A host-owned registry must not keep the first preview window alive.
+      new parentWindow.WeakMap<Window, { cleanup: () => void }>();
     parentDocument.__agentNativeDesignModifierListeners =
       modifierListenerWindows;
     modifierListenerWindows.get(window)?.cleanup();
