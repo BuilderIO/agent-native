@@ -40,7 +40,7 @@ function withoutCaptureBridge(html: string): string {
 }
 
 function scriptTags(html: string): string[] {
-  return html.match(/<script\b[^>]*>/gi) ?? [];
+  return html.match(/<script(?=[\s>])[^>]*>/gi) ?? [];
 }
 
 function build(content: string, extra: object = {}) {

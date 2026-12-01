@@ -137,7 +137,7 @@ function previewIframe(): HTMLIFrameElement | null {
 }
 
 function scriptMarkers(html: string): string[] {
-  return html.match(/<script\b[^>]*>/gi) ?? [];
+  return html.match(/<script(?=[\s>])[^>]*>/gi) ?? [];
 }
 
 describe("DesignCanvas in Interact: a markup screen", () => {
