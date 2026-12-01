@@ -1,7 +1,9 @@
+import { useFeatureFlag } from "@agent-native/core/client/feature-flags";
 import {
   actionErrorMessage,
   useActionMutation,
 } from "@agent-native/core/client/hooks";
+import { AN_STUDIO_FLAG } from "@agent-native/core/feature-flags/registry";
 import type {
   CodeLayerProjection,
   CodeLayerTreeNode,
@@ -233,6 +235,7 @@ export function useInteractCapture({
     onRuntimeLayerSnapshot,
     t,
   };
+  const anStudioEnabled = useFeatureFlag(AN_STUDIO_FLAG.key);
   const captureMutation = useActionMutation("capture-screen-to-canvas");
   const captureMutationRef = useRef(captureMutation.mutateAsync);
   captureMutationRef.current = captureMutation.mutateAsync;
@@ -331,8 +334,10 @@ export function useInteractCapture({
       if (!designId) return;
       setCapturing(true);
       try {
+        const runningApp = isRunningAppFrame(frame);
         const result = await requestInteractCapture(frame, mode, {
-          inlineResources: isRunningAppFrame(frame),
+          inlineResources: runningApp,
+          codeLocations: runningApp && anStudioEnabled,
         });
         if (!result.ok) {
           toast.error(captureFailureMessage(result.reason, t));
@@ -353,6 +358,7 @@ export function useInteractCapture({
           sourceFileId,
           html: result.html,
           mode,
+          ...(result.app ? { app: result.app } : {}),
           viewport: {
             width: capDimension(result.viewport.width),
             height: capDimension(result.viewport.height),
@@ -396,7 +402,7 @@ export function useInteractCapture({
         setCapturing(false);
       }
     },
-    [designId],
+    [anStudioEnabled, designId],
   );
 
   const capture = useCallback(

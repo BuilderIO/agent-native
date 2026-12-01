@@ -1,7 +1,18 @@
+import type {
+  CapturedElement,
+  FrameLocation,
+  SourceAnchor,
+} from "../../../../shared/app-frames";
+import { itemAt } from "../../../../shared/item-at";
 import {
   buildSourceEquivalentSelector,
   resolveSourceEquivalentSelectorResult,
 } from "../../../../shared/source-equivalent-selector";
+import {
+  elementDebugProvenance,
+  remapReactElementProvenance,
+  type FrameworkDebugProvenance,
+} from "./debug-provenance";
 import {
   serializeRuntimeLayerSnapshot,
   type RuntimeLayerSnapshot,
@@ -27,6 +38,8 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   var OVERLAY = "data-agent-native-interact-capture-overlay";
   var MAX_CHAIN = 64;
   var INLINE_RESOURCE_BUDGET_BYTES = 5_000_000;
+  var SOURCE_MAP_WAIT_MS = 3_000;
+  var STATE_PARAM = "an-state";
 
   var selecting = false;
   var capturing = false;
@@ -366,13 +379,23 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     if (data.type === "agent-native:review-anchor-at-point") {
       var anchor = reviewAnchorAt(Number(data.x), Number(data.y));
       var selector = anchor ? buildSourceEquivalentSelector(anchor) : "";
-      postReviewReply({
+      var reply = {
         type: "agent-native:review-anchor-at-point-result",
         correlationId: correlationId,
         nodeId: anchor ? nodeIdFor(anchor) : undefined,
         hitSelector: selector || undefined,
         tagName: anchor ? anchor.tagName.toLowerCase() : undefined,
         rect: boxOf(anchor),
+      };
+      if (!anchor || data.withSourceAnchor !== true) {
+        postReviewReply(reply);
+        return;
+      }
+      void codeLocations(new Map([["pin", anchor]])).then(function (found) {
+        var located = itemAt(Object.values(found), 0);
+        postReviewReply(
+          located ? { ...reply, sourceAnchor: located.anchor } : reply,
+        );
       });
       return;
     }
@@ -435,10 +458,62 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     post({ type: CAPTURE_RESULT, requestId, ok: false, reason: reason });
   }
 
+  function anchorOf(provenance: FrameworkDebugProvenance): SourceAnchor | null {
+    return provenance.sourceFile && provenance.line
+      ? {
+          file: provenance.sourceFile,
+          line: provenance.line,
+          column: provenance.column ?? 0,
+        }
+      : null;
+  }
+
+  async function codeLocations(
+    sources: Map<string, Element>,
+  ): Promise<Record<string, CapturedElement>> {
+    var found: Record<string, CapturedElement> = {};
+    var remaps: Promise<void>[] = [];
+    sources.forEach(function (el, nodeId) {
+      var provenance = elementDebugProvenance(el);
+      var anchor = anchorOf(provenance);
+      if (anchor) found[nodeId] = { anchor: anchor };
+      if (
+        provenance.method === "debug-stack" ||
+        provenance.ownerMethod === "debug-stack"
+      ) {
+        remaps.push(
+          remapReactElementProvenance(el, provenance).then(function (mapped) {
+            var remapped = mapped ? anchorOf(mapped) : null;
+            if (remapped) found[nodeId] = { anchor: remapped };
+          }),
+        );
+      }
+    });
+    await Promise.race([
+      Promise.all(remaps),
+      new Promise(function (resolve) {
+        setTimeout(resolve, SOURCE_MAP_WAIT_MS);
+      }),
+    ]);
+    return found;
+  }
+
+  function frameLocation(): FrameLocation {
+    var url = new URL(window.location.href);
+    var state = url.searchParams.get(STATE_PARAM);
+    url.searchParams.delete(STATE_PARAM);
+    return {
+      route: url.pathname + url.search,
+      ...(state ? { state: state } : {}),
+      width: window.innerWidth,
+    };
+  }
+
   async function capture(
     requestId: number,
     mode: unknown,
     inlineResources: boolean,
+    withCodeLocations: boolean,
   ): Promise<void> {
     if (capturing) {
       captureFailure(requestId, "busy");
@@ -454,6 +529,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
       var snapshot: RuntimeLayerSnapshot;
       var partRect: DOMRect | null = null;
       var partNodeId = "";
+      var sources = new Map<string, Element>();
       try {
         part?.setAttribute(CAPTURE_ROOT, "");
         snapshot = serializeRuntimeLayerSnapshot({
@@ -465,6 +541,11 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
             );
           },
           nodeIdFor: nodeIdFor,
+          decorateClone: withCodeLocations
+            ? function (source, _clone, nodeId) {
+                sources.set(nodeId, source);
+              }
+            : undefined,
           isBridgeHeadStyle: function () {
             return false;
           },
@@ -488,6 +569,9 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
       };
       var documentHeight = documentScrollHeight();
       var html = snapshot.html;
+      var app = withCodeLocations
+        ? { location: frameLocation(), elements: await codeLocations(sources) }
+        : null;
       if (inlineResources) {
         var inlined = await inlineRuntimeSnapshotResources(
           html,
@@ -506,6 +590,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
         html: html,
         viewport: viewport,
         documentHeight: documentHeight,
+        ...(app ? { app: app } : {}),
         ...(partRect
           ? {
               part: {
@@ -532,6 +617,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
       requestId?: unknown;
       mode?: unknown;
       inlineResources?: unknown;
+      codeLocations?: unknown;
     } | null;
     if (!data || typeof data.type !== "string") return;
     if (data.type.indexOf("agent-native:review-") === 0) {
@@ -557,7 +643,12 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     }
     if (data.type === CAPTURE) {
       if (typeof data.requestId !== "number") return;
-      void capture(data.requestId, data.mode, data.inlineResources === true);
+      void capture(
+        data.requestId,
+        data.mode,
+        data.inlineResources === true,
+        data.codeLocations === true,
+      );
     }
   });
 

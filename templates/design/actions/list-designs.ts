@@ -7,6 +7,8 @@ import { and, desc, eq, inArray, sql } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import { isAnStudioEnabled } from "../server/lib/an-studio.js";
+import { isAppScreenFile } from "../server/lib/fusion-screens.js";
 import { isOverviewScreenFile } from "../shared/design-files.js";
 
 const DESIGN_LIST_DEFAULT_PAGE_SIZE = 12;
@@ -162,9 +164,11 @@ export default defineAction({
           ),
         );
 
+      const skipAppScreens = await isAnStudioEnabled();
       const byDesign = new Map<string, typeof fileRows>();
       for (const f of fileRows) {
         if (!isOverviewScreenFile(f)) continue;
+        if (skipAppScreens && isAppScreenFile(f)) continue;
         const list = byDesign.get(f.designId);
         if (list) list.push(f);
         else byDesign.set(f.designId, [f]);

@@ -3,16 +3,24 @@ import {
   defineActionErrors,
   type ActionErrors,
 } from "@agent-native/core/action";
+import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { assertAccess } from "@agent-native/core/sharing";
 import { and, eq } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import { isAnStudioEnabled } from "../server/lib/an-studio.js";
 import { designChangeResource } from "../server/lib/design-change-resource.js";
 import {
   mutateDesignData,
   type DesignDataRecord,
 } from "../server/lib/design-data-mutation.js";
+import {
+  CaptureFileStorageUnavailableError,
+  moveDataUrlsToFiles,
+  saveFrameCapture,
+} from "../server/lib/frame-captures.js";
+import type { FrameCaptureScope } from "../shared/app-frames.js";
 import {
   parseCanvasFrameGeometryById,
   type CanvasFrameGeometry,
@@ -27,6 +35,7 @@ import {
   CAPTURE_MAX_CHARS,
   CAPTURE_MAX_DIMENSION_PX,
   captureFilename,
+  parseInteractCaptureApp,
   shapeCapturedHtml,
   type InteractCaptureMode,
 } from "../shared/interact-capture.js";
@@ -43,7 +52,9 @@ type CaptureErrorCode =
   | "capture_part_not_found"
   | "capture_part_ambiguous"
   | "capture_document_invalid"
-  | "capture_empty";
+  | "capture_empty"
+  | "capture_app_invalid"
+  | "capture_file_storage_unavailable";
 
 const errors: ActionErrors<CaptureErrorCode> = defineActionErrors(
   "capture_needs_live_page",
@@ -55,6 +66,8 @@ const errors: ActionErrors<CaptureErrorCode> = defineActionErrors(
   "capture_part_ambiguous",
   "capture_document_invalid",
   "capture_empty",
+  "capture_app_invalid",
+  "capture_file_storage_unavailable",
 );
 
 const DEFAULT_CAPTURE_WIDTH = 1440;
@@ -103,6 +116,61 @@ function captureFrameSize(
   return {
     width: Math.max(1, Math.round(chosen?.width ?? DEFAULT_CAPTURE_WIDTH)),
     height: Math.max(1, Math.round(chosen?.height ?? DEFAULT_CAPTURE_HEIGHT)),
+  };
+}
+
+async function prepareAppFrame(
+  app: unknown,
+  content: string,
+  mode: InteractCaptureMode,
+  nodeId: string | undefined,
+): Promise<
+  Omit<Parameters<typeof saveFrameCapture>[0], "designId" | "frameId">
+> {
+  const parsed = parseInteractCaptureApp(app);
+  const scope: FrameCaptureScope | null =
+    mode === "page"
+      ? "page"
+      : mode === "visible"
+        ? "viewport"
+        : nodeId
+          ? { nodeId }
+          : null;
+  if (!parsed || !scope) {
+    errors.fail(
+      "The running app's capture details are not valid.",
+      "capture_app_invalid",
+      { statusCode: 400 },
+    );
+  }
+  const capturedBy = getRequestUserEmail();
+  if (!capturedBy) {
+    // guard:allow-bare-error — invariant: the editor access check above already required a signed-in user
+    throw new Error("A running-app capture needs a signed-in user");
+  }
+  let html: string;
+  try {
+    html = await moveDataUrlsToFiles(content, capturedBy);
+  } catch (error) {
+    if (!(error instanceof CaptureFileStorageUnavailableError)) throw error;
+    errors.fail(error.message, "capture_file_storage_unavailable", {
+      statusCode: 422,
+    });
+  }
+  const kept = new Set(
+    Array.from(
+      html.matchAll(/data-agent-native-node-id="([^"]+)"/g),
+      (match) => match[1],
+    ),
+  );
+  return {
+    html,
+    elements: Object.fromEntries(
+      Object.entries(parsed.elements).filter(([id]) => kept.has(id)),
+    ),
+    location: parsed.location,
+    scope,
+    capturedBy,
   };
 }
 
@@ -155,6 +223,12 @@ export default defineAction({
       .describe(
         'The page viewport and scroll position at capture time. Required for mode "visible".',
       ),
+    app: z
+      .unknown()
+      .optional()
+      .describe(
+        "Running-app capture details from the Interact preview: the page's route, state and width, and each element's code location keyed by data-agent-native-node-id.",
+      ),
     size: z
       .object({ width: dimension, height: dimension })
       .optional()
@@ -180,7 +254,7 @@ export default defineAction({
     }),
   }),
   run: async (
-    { designId, sourceFileId, html, mode, nodeId, viewport, size },
+    { designId, sourceFileId, html, mode, nodeId, viewport, size, app },
     context,
   ) => {
     assertDesignWidgetWriteScope(designId, context, {
@@ -313,16 +387,25 @@ export default defineAction({
       );
     }
 
+    const appFrame =
+      app !== undefined && (await isAnStudioEnabled())
+        ? await prepareAppFrame(app, content, mode, nodeId)
+        : null;
+
     const created = await createFile.run(
       {
         designId,
         filename: captureFilename(source.filename),
-        content,
+        content: appFrame?.html ?? content,
         fileType: "html",
         ifNameTaken: "next-free",
       },
       context,
     );
+
+    const savedCapture = appFrame
+      ? await saveFrameCapture({ ...appFrame, designId, frameId: created.id })
+      : null;
 
     const frameSize = captureFrameSize(mode, viewport, size);
     const fixedHeight =
@@ -372,6 +455,17 @@ export default defineAction({
               height: frameSize.height,
               heightMode: fixedHeight ? "fixed" : "hug",
               heightPinned: fixedHeight,
+              ...(savedCapture
+                ? {
+                    appCapture: {
+                      location: savedCapture.location,
+                      scope: savedCapture.scope,
+                      capturedAt: savedCapture.capturedAt,
+                      capturedAfterRunId: savedCapture.capturedAfterRunId,
+                      currentCaptureId: savedCapture.currentCaptureId,
+                    },
+                  }
+                : {}),
             },
           },
         };

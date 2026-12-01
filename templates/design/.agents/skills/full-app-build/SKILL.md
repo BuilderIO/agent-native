@@ -116,6 +116,16 @@ Once `previewUrl` is known (after `sync-builder-app` reports `ready`), use
 additional routes as screens on the overview canvas — the fusion equivalent
 of `add-localhost-screens`.
 
+## Screen States
+
+A captured screen records its route and, optionally, a state. When the user
+wants a state the app doesn't reach on its own (an empty list, an error, a
+loading or signed-out view), ask the app's agent with `send-builder-message`
+to add a development fixture that the app reads from the `an-state` query
+parameter, such as `/orders?an-state=empty`, and that changes nothing when the
+parameter is absent. Then add that URL with `add-builder-screens`; a capture
+taken there keeps the state name.
+
 ## Drafts
 
 The running app is the draft. `merge-draft` `{designId}` merges it into the

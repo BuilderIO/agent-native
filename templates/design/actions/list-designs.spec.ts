@@ -60,6 +60,11 @@ vi.mock("@agent-native/core/sharing", () => ({
   accessFilter: mocks.accessFilter,
 }));
 
+const anStudio = vi.hoisted(() => ({ enabled: false }));
+vi.mock("../server/lib/an-studio.js", () => ({
+  isAnStudioEnabled: async () => anStudio.enabled,
+}));
+
 vi.mock("drizzle-orm", () => ({
   and: (...conditions: unknown[]) => ({ kind: "and", conditions }),
   desc: (column: unknown) => ({ kind: "desc", column }),
@@ -388,5 +393,32 @@ describe("list-designs", () => {
     const result = await action.run({ includePreview: "true" });
 
     expect(result.designs[0]?.previewHtml).toBe("<main>Visible screen</main>");
+  });
+
+  it("shows an app's captured screen, not its running-app address, with an-studio on", async () => {
+    mocks.designRows = [design("design-1", "App")];
+    mocks.fileRows = [
+      {
+        designId: "design-1",
+        filename: "index.html",
+        content: "https://app.example.com/",
+        fileType: "html",
+      },
+      {
+        designId: "design-1",
+        filename: "index-capture.html",
+        content: "<main>Captured</main>",
+        fileType: "html",
+      },
+    ];
+
+    anStudio.enabled = false;
+    const before = await action.run({ includePreview: "true" });
+    anStudio.enabled = true;
+    const after = await action.run({ includePreview: "true" });
+    anStudio.enabled = false;
+
+    expect(before.designs[0]?.previewHtml).toBe("https://app.example.com/");
+    expect(after.designs[0]?.previewHtml).toBe("<main>Captured</main>");
   });
 });
