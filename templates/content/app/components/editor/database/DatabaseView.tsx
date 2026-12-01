@@ -417,6 +417,7 @@ import {
 } from "./DetailsSourcePanel";
 import { databaseFilterSelectedValues } from "./filter-chips";
 import { contentFilterFields, useContentFilterKitState } from "./filter-kit";
+import { DatabaseFormView } from "./FormView";
 import { DatabaseGalleryView } from "./GalleryView";
 import type { GitHubCollectionPlace } from "./github-availability";
 import { GitHubSourcePanel, useGitHubSourcesRow } from "./GitHubSourcePanel";
@@ -462,6 +463,15 @@ import {
   normalizeClientFrozenThroughColumnId,
 } from "./view-config";
 
+export interface LinkedDatabaseViews {
+  key: string;
+  viewConfig: Partial<ContentDatabaseViewConfig> | null;
+  onViewConfigChange?:
+    | ((viewConfig: ContentDatabaseViewConfig) => void)
+    | undefined;
+  onOpenFullScreen?: (() => void) | undefined;
+}
+
 export interface DatabaseViewProps {
   databaseId: string;
   databaseDocumentId: string;
@@ -473,6 +483,7 @@ export interface DatabaseViewProps {
   viewId?: string | null;
   foreground?: boolean;
   onExportContextChange?: (context: DatabaseExportContext | null) => void;
+  linkedViews?: LinkedDatabaseViews | null;
 }
 
 const CONTENT_DATABASE_PAGE_SIZE = 100;
@@ -1001,6 +1012,7 @@ export function DatabaseView({
   viewId,
   foreground = false,
   onExportContextChange,
+  linkedViews = null,
 }: DatabaseViewProps) {
   const { data: document } = useDocument(databaseDocumentId);
 
@@ -1028,6 +1040,7 @@ export function DatabaseView({
       viewId={viewId}
       foreground={foreground}
       onExportContextChange={onExportContextChange}
+      linkedViews={linkedViews}
     />
   );
 }
@@ -1060,6 +1073,7 @@ function DatabaseTable({
   viewId: exactRequestedViewId,
   foreground,
   onExportContextChange,
+  linkedViews,
 }: {
   document: Document;
   databaseId: string;
@@ -1072,6 +1086,7 @@ function DatabaseTable({
   viewId?: string | null;
   foreground: boolean;
   onExportContextChange?: (context: DatabaseExportContext | null) => void;
+  linkedViews: LinkedDatabaseViews | null;
 }) {
   const t = useT();
   const navigate = useNavigate();
@@ -1169,9 +1184,24 @@ function DatabaseTable({
   const isLoadingMoreItems =
     database.isFetching && data?.pagination?.limit !== databaseRequestItemLimit;
   const databaseId = data?.database.id ?? expectedDatabaseId;
+  const linkedViewsKey = linkedViews?.key ?? null;
+  const linkedViewConfigJson = linkedViews?.viewConfig
+    ? JSON.stringify(linkedViews.viewConfig)
+    : null;
+  const linkedViewConfig = useMemo(
+    () =>
+      linkedViewConfigJson
+        ? (JSON.parse(
+            linkedViewConfigJson,
+          ) as Partial<ContentDatabaseViewConfig>)
+        : null,
+    [linkedViewConfigJson],
+  );
+  const saveLinkedViews = linkedViews?.onViewConfigChange;
   const viewSelectionSearchParam = databaseViewSelectionSearchParam(
     databaseId,
     renderMode,
+    linkedViewsKey,
   );
   const serializedSearchParams = searchParams.toString();
   const requestedViewId = requestedDatabaseViewId(
@@ -1182,7 +1212,9 @@ function DatabaseTable({
   const newDatabaseRowLabel = isWorkspaceCatalog
     ? t("sidebar.addWorkspace")
     : dbText("newPage");
-  const personalView = useContentDatabasePersonalView(personalViewDatabaseId);
+  const personalView = useContentDatabasePersonalView(personalViewDatabaseId, {
+    enabled: !linkedViewsKey,
+  });
   const updatePersonalView = useUpdateContentDatabasePersonalView(
     personalViewDatabaseId,
   );
@@ -1406,7 +1438,9 @@ function DatabaseTable({
   };
   const [savedViewConfig, setSavedViewConfig] =
     useState<ContentDatabaseViewConfig>(defaultDatabaseViewConfig());
-  const [personalQueryDirty, setPersonalQueryDirty] = useState(false);
+  const [personalQueryDirtyState, setPersonalQueryDirty] = useState(false);
+  const personalQueryDirty = !linkedViewsKey && personalQueryDirtyState;
+  const [resizingColumn, setResizingColumn] = useState(false);
   const [makingFormViewId, setMakingFormViewId] = useState<string | null>(null);
   const { make: makeFormPage } = useMakeFormPage(databaseId, document.id);
   const [effectiveFrozenColumnIds, setEffectiveFrozenColumnIds] =
@@ -2616,6 +2650,10 @@ function DatabaseTable({
   function updatePersonalQueryView(
     update: (view: ContentDatabaseView) => ContentDatabaseView,
   ) {
+    if (linkedViewsKey) {
+      updateActiveView(update);
+      return;
+    }
     setViewConfig((current) => {
       const next = updateActiveDatabaseView(current, update);
       if (databaseId) {
@@ -2740,6 +2778,10 @@ function DatabaseTable({
     if (!databaseId)
       return Promise.reject(new Error("Database is unavailable"));
     const next = updateDatabaseViewIcon(viewConfig, viewId, icon);
+    if (linkedViewsKey) {
+      handleViewConfigChange(next);
+      return Promise.resolve();
+    }
     const shared = personalQueryDirty
       ? databaseViewConfigWithSavedQueryState(next, savedViewConfig)
       : next;
@@ -2750,7 +2792,7 @@ function DatabaseTable({
   }
 
   async function savePersonalQueryForEveryone() {
-    if (!databaseId) return;
+    if (!databaseId || linkedViewsKey) return;
     const sharedBefore = savedViewConfig;
     const mine = viewConfig;
     try {
@@ -2831,7 +2873,7 @@ function DatabaseTable({
   }
 
   function resetPersonalQueryChanges() {
-    if (!databaseId) return;
+    if (!databaseId || linkedViewsKey) return;
     if (personalViewSaveTimerRef.current) {
       clearTimeout(personalViewSaveTimerRef.current);
       personalViewSaveTimerRef.current = null;
@@ -3436,24 +3478,32 @@ function DatabaseTable({
       : undefined);
   useEffect(() => {
     if (!viewSourceDatabase) return;
-    if (personalView.isLoading) return;
+    if (!linkedViewsKey && personalView.isLoading) return;
     const localSharedConfig = personalQueryDirty
       ? databaseViewConfigWithSavedQueryState(viewConfig, savedViewConfig)
       : viewConfig;
+    const unsavedLocalChanges = linkedViewsKey
+      ? linkedDatabaseViewsSaveKey(localSharedConfig) !==
+        linkedDatabaseViewsSaveKey(savedViewConfig)
+      : databaseViewStateKey(viewSourceDatabase.id, localSharedConfig) !==
+        databaseViewStateKey(viewSourceDatabase.id, savedViewConfig);
     if (
       hydratedDatabaseIdRef.current === viewSourceDatabase.id &&
-      databaseViewStateKey(viewSourceDatabase.id, localSharedConfig) !==
-        databaseViewStateKey(viewSourceDatabase.id, savedViewConfig)
+      unsavedLocalChanges
     )
       return;
     hydratedDatabaseIdRef.current = viewSourceDatabase.id;
     const nextSavedViewConfig = normalizeClientDatabaseViewConfig(
-      viewSourceDatabase.viewConfig,
+      linkedViewsKey
+        ? (linkedViewConfig ?? viewSourceDatabase.viewConfig)
+        : viewSourceDatabase.viewConfig,
     );
-    const personalViewConfig = applyPersonalDatabaseViewOverrides(
-      nextSavedViewConfig,
-      normalizePersonalDatabaseViewOverrides(personalView.data?.overrides),
-    );
+    const personalViewConfig = linkedViewsKey
+      ? nextSavedViewConfig
+      : applyPersonalDatabaseViewOverrides(
+          nextSavedViewConfig,
+          normalizePersonalDatabaseViewOverrides(personalView.data?.overrides),
+        );
     if (
       exactRequestedViewId &&
       !resolveRequestedDatabaseView(personalViewConfig, exactRequestedViewId)
@@ -3464,7 +3514,7 @@ function DatabaseTable({
       viewConfig: personalViewConfig,
       requestedViewId,
     });
-    if (!reconciled.requestedViewExists) {
+    if (!reconciled.requestedViewExists && !linkedViewsKey) {
       setSearchParams(
         (current) =>
           databaseSearchParamsWithSelectedView(
@@ -3521,6 +3571,8 @@ function DatabaseTable({
     serializedSearchParams,
     setSearchParams,
     viewSelectionSearchParam,
+    linkedViewsKey,
+    linkedViewConfig,
   ]);
 
   useEffect(() => {
@@ -3531,8 +3583,66 @@ function DatabaseTable({
     };
   }, []);
 
+  const linkedDefaultViewId =
+    linkedViewConfig?.activeViewId ??
+    viewSourceDatabase?.viewConfig.activeViewId;
+  const writeLinkedViews = useCallback(
+    (nextViewConfig: ContentDatabaseViewConfig) => {
+      if (!saveLinkedViews) return;
+      setSavedViewConfig(nextViewConfig);
+      saveLinkedViews(
+        normalizeClientDatabaseViewConfig({
+          ...nextViewConfig,
+          ...(linkedDefaultViewId ? { activeViewId: linkedDefaultViewId } : {}),
+        }),
+      );
+    },
+    [linkedDefaultViewId, saveLinkedViews],
+  );
+  const linkedViewsUnsaved =
+    !!linkedViewsKey &&
+    hydratedDatabaseId === databaseId &&
+    linkedDatabaseViewsSaveKey(viewConfig) !==
+      linkedDatabaseViewsSaveKey(savedViewConfig);
   useEffect(() => {
-    if (!databaseId) return;
+    if (
+      !linkedViewsUnsaved ||
+      !effectiveCanEdit ||
+      !saveLinkedViews ||
+      resizingColumn
+    )
+      return;
+    if (saveViewTimerRef.current) clearTimeout(saveViewTimerRef.current);
+    saveViewTimerRef.current = setTimeout(() => {
+      saveViewTimerRef.current = null;
+      writeLinkedViews(viewConfig);
+    }, 0);
+    return () => {
+      if (saveViewTimerRef.current) {
+        clearTimeout(saveViewTimerRef.current);
+        saveViewTimerRef.current = null;
+      }
+    };
+  }, [
+    effectiveCanEdit,
+    linkedViewsUnsaved,
+    resizingColumn,
+    saveLinkedViews,
+    viewConfig,
+    writeLinkedViews,
+  ]);
+
+  function openLinkedViewsFullScreen() {
+    if (linkedViewsUnsaved && effectiveCanEdit && saveLinkedViews) {
+      if (saveViewTimerRef.current) clearTimeout(saveViewTimerRef.current);
+      saveViewTimerRef.current = null;
+      writeLinkedViews(viewConfig);
+    }
+    linkedViews?.onOpenFullScreen?.();
+  }
+
+  useEffect(() => {
+    if (!databaseId || linkedViewsKey) return;
     const sharedViewConfig = personalQueryDirty
       ? databaseViewConfigWithSavedQueryState(viewConfig, savedViewConfig)
       : viewConfig;
@@ -3566,6 +3676,7 @@ function DatabaseTable({
   }, [
     effectiveCanEdit,
     databaseId,
+    linkedViewsKey,
     personalQueryDirty,
     personalView.data?.overrides,
     persistSharedDatabaseView,
@@ -3604,10 +3715,12 @@ function DatabaseTable({
       databaseViewHasPersonalQueryChanges(next, savedViewConfig),
     );
     setViewConfig(next);
-    updatePersonalNavigation.mutate(
-      { databaseId, navigation: { activeViewId: viewId } },
-      { onError: () => toast.error(dbText("failedToSaveView")) },
-    );
+    if (!linkedViewsKey) {
+      updatePersonalNavigation.mutate(
+        { databaseId, navigation: { activeViewId: viewId } },
+        { onError: () => toast.error(dbText("failedToSaveView")) },
+      );
+    }
     if (foreground && renderMode === "page" && isActive) {
       navigate(
         contentRecentHref({ documentId: document.id, databaseId, viewId }),
@@ -3638,6 +3751,7 @@ function DatabaseTable({
 
     globalThis.document.body.style.userSelect = "none";
     globalThis.document.body.style.cursor = "col-resize";
+    setResizingColumn(true);
 
     const handlePointerMove = (moveEvent: PointerEvent) => {
       const nextWidth = clampDatabaseColumnWidth(
@@ -3652,6 +3766,7 @@ function DatabaseTable({
       globalThis.document.body.style.cursor = "";
       globalThis.document.removeEventListener("pointermove", handlePointerMove);
       globalThis.document.removeEventListener("pointerup", handlePointerUp);
+      setResizingColumn(false);
     };
 
     globalThis.document.addEventListener("pointermove", handlePointerMove);
@@ -3708,21 +3823,29 @@ function DatabaseTable({
           <DatabaseViewTabs
             assetScopeDocumentId={databaseDocumentId}
             viewConfig={viewConfig}
-            canEdit={effectiveCanEdit}
+            canEdit={effectiveCanEdit && (!linkedViewsKey || !!saveLinkedViews)}
             onViewConfigChange={handleViewConfigChange}
             onCreateFormView={
-              databaseId ? (name) => void createFormView(name) : undefined
+              databaseId && !linkedViewsKey
+                ? (name) => void createFormView(name)
+                : undefined
             }
             onViewIconChange={handleViewIconChange}
             onViewSelect={selectPersonalView}
             viewLink={(viewId) =>
-              `${window.location.origin}${appPath(
-                contentRecentHref({
-                  documentId: document.id,
-                  databaseId,
-                  viewId,
-                }),
-              )}`
+              linkedViews
+                ? `${window.location.origin}${window.location.pathname}?${databaseSearchParamsWithSelectedView(
+                    searchParams,
+                    viewSelectionSearchParam,
+                    viewId,
+                  )}`
+                : `${window.location.origin}${appPath(
+                    contentRecentHref({
+                      documentId: document.id,
+                      databaseId,
+                      viewId,
+                    }),
+                  )}`
             }
           />
         ) : null}
@@ -3798,7 +3921,23 @@ function DatabaseTable({
               </ContentTableToolbarButton>
             </FilterMenu>
           ) : null}
-          {renderMode === "inline" && !canEditWidgetRows ? (
+          {linkedViews?.onOpenFullScreen && !canEditWidgetRows ? (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  aria-label={dbText("openFullScreen")}
+                  className={databaseToolbarIconButtonClass()}
+                  onClick={openLinkedViewsFullScreen}
+                >
+                  <IconArrowsDiagonal className="size-3.5" />
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>{dbText("openFullScreen")}</TooltipContent>
+            </Tooltip>
+          ) : renderMode === "inline" && !linkedViews && !canEditWidgetRows ? (
             <Tooltip>
               <TooltipTrigger asChild>
                 <Button
@@ -4073,6 +4212,15 @@ function DatabaseTable({
               compact
               onRetry={() => void database.retryItems()}
               retrying={database.itemsRetrying}
+            />
+          ) : activeView.type === "form" && linkedViewsKey ? (
+            <DatabaseFormView
+              databaseId={databaseId}
+              databaseDocumentId={document.id}
+              databaseTitle={data?.database.title ?? document.title}
+              view={activeView}
+              properties={orderedProperties}
+              canEdit={effectiveCanEdit}
             />
           ) : activeView.type === "form" ? (
             <FormCanvasView
@@ -12945,10 +13093,20 @@ export function requestedDatabaseViewId(
 export function databaseViewSelectionSearchParam(
   databaseId: string,
   renderMode: "page" | "inline",
+  linkedViewsKey: string | null = null,
 ) {
+  if (linkedViewsKey) {
+    return `${DATABASE_VIEW_SELECTION_SEARCH_PARAM}:${databaseId}:${linkedViewsKey}`;
+  }
   return renderMode === "page"
     ? DATABASE_VIEW_SELECTION_SEARCH_PARAM
     : `${DATABASE_VIEW_SELECTION_SEARCH_PARAM}:${databaseId}`;
+}
+
+export function linkedDatabaseViewsSaveKey(
+  viewConfig: Pick<ContentDatabaseViewConfig, "views">,
+) {
+  return JSON.stringify(viewConfig.views);
 }
 
 export function databaseSearchParamsWithSelectedView(

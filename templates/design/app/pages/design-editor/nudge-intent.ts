@@ -157,7 +157,9 @@ export function describeFlowContainer(
     return {
       kind: "flex",
       axis: direction.startsWith("column") ? "vertical" : "horizontal",
-      reversed: direction.endsWith("-reverse"),
+      reversed:
+        direction.endsWith("-reverse") !==
+        (direction.startsWith("row") && style.direction === "rtl"),
       wraps: wrap === "wrap" || wrap === "wrap-reverse",
       lineLength: null,
     };
@@ -176,7 +178,7 @@ export function describeFlowContainer(
     return {
       kind: "grid",
       axis: columnFlow ? "vertical" : "horizontal",
-      reversed: false,
+      reversed: !columnFlow && style.direction === "rtl",
       wraps: true,
       lineLength: columnFlow
         ? countGridTracks(templateRows)
@@ -428,7 +430,13 @@ export function resolveElementNudgeIntent(
       renderedFlexDirection
       ? {
           classes: parent.classes,
-          style: { ...parent.style, "flex-direction": renderedFlexDirection },
+          style: {
+            ...parent.style,
+            "flex-direction": renderedFlexDirection,
+            ...(args.selectedElement.parentLayout?.direction
+              ? { direction: args.selectedElement.parentLayout.direction }
+              : {}),
+          },
         }
       : parent,
   );
@@ -439,6 +447,9 @@ export function resolveElementNudgeIntent(
       ? describeFlowContainer({
           style: {
             display: rendered,
+            ...(args.selectedElement.parentLayout?.direction
+              ? { direction: args.selectedElement.parentLayout.direction }
+              : {}),
             ...(args.selectedElement.parentLayout?.gridTemplateColumns
               ? {
                   "grid-template-columns":

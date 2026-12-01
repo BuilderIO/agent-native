@@ -34,6 +34,7 @@ import {
   ContentBlockMarkdownEditor,
 } from "./ContentBlockMarkdown";
 import { inlineDatabaseBlock } from "./InlineDatabaseBlock";
+import { linkedCollectionBlock } from "./LinkedCollectionBlock";
 import { sourceComponentBlock } from "./SourceComponentBlock";
 
 export const contentBlockRegistry = new BlockRegistry();
@@ -54,6 +55,7 @@ for (const block of builderDocsBlocks) {
 }
 contentBlockRegistry.register(sourceComponentBlock);
 contentBlockRegistry.register(inlineDatabaseBlock);
+contentBlockRegistry.register(linkedCollectionBlock);
 contentBlockRegistry.register(clipEmbedBlock);
 contentBlockRegistry.register(analyticsChartBlock);
 contentBlockRegistry.register(linkCardBlock);

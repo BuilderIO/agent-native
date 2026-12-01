@@ -30,6 +30,7 @@
 import { createCanvasGestureController } from "@agent-native/toolkit/canvas-interactions";
 import { originalPositionFor, TraceMap } from "@jridgewell/trace-mapping";
 
+import { restoreCanvasImageUrls } from "../../../../shared/canvas-image-url";
 import { designToolClipboardContent } from "../../../../shared/design-tool-markers";
 import {
   copyExportImageSource,
@@ -2626,7 +2627,15 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       },
       { once: true },
     );
-    var parsed = new DOMParser().parseFromString(html, "text/html");
+    var parsed = new DOMParser().parseFromString(
+      restoreCanvasImageUrls(
+        html,
+        document
+          .querySelector("script[data-agent-native-canvas-image-bootstrap]")
+          ?.getAttribute("data-origin") ?? undefined,
+      ),
+      "text/html",
+    );
     var resourceData = new Map<string, string>();
     var resourceRequests = new Map<string, Promise<string | null>>();
     var totalBytes = 0;
@@ -7563,6 +7572,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var selectionGenerationAtPost = ++selectionGeneration;
     rememberLiveVisualEditOriginalStyles(el);
     var intent = e ? selectionIntentFromEvent(e) : undefined;
+    var pointerGeneration =
+      e?.isTrusted && intent?.source === "pointer"
+        ? ++pointerSelectionGeneration
+        : undefined;
     var payload = getElementInfo(el) as Record<string, unknown>;
     var effects = effectCandidatesForElement(el);
     payload.effectCandidates = effects.candidates;
@@ -7570,12 +7583,14 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var message: {
       type: string;
       payload: unknown;
+      selectionGeneration?: number;
       intent?: ReturnType<typeof selectionIntentFromEvent>;
       trustedPointer?: boolean;
       focusSafe?: boolean;
     } = {
       type: "element-select",
       payload: payload,
+      selectionGeneration: pointerGeneration,
     };
     if (intent) message.intent = intent;
     if (e?.isTrusted && intent?.source === "pointer") {
@@ -7605,7 +7620,11 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           remapped.effectCandidatesTruncated = true;
         }
         (window.parent as Window).postMessage(
-          { type: "element-select", payload: remapped },
+          {
+            type: "element-select",
+            payload: remapped,
+            selectionGeneration: pointerGeneration,
+          },
           "*",
         );
         remapReactDocumentProvenance();
@@ -8282,6 +8301,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   var enteredContainerElement: Element | null = null;
   var hostSelectedEl: Element | null = null;
   var selectionGeneration = 0;
+  var pointerSelectionGeneration = 0;
   var selectionChromeHidden = false;
   var hoveredEl: Element | null = null;
   var measurementModifierActive = false;
@@ -8331,6 +8351,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     pendingMoveEvent?: MouseEvent | null;
     move: string;
     up: string;
+    removePointerCancelListeners: () => void;
     onMove: (ev: MouseEvent) => void;
     onUp: (ev: MouseEvent) => void;
     onCancel: () => boolean;
@@ -15013,6 +15034,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       window.cancelAnimationFrame(activeMarqueeSelection.moveFrame);
       activeMarqueeSelection.moveFrame = null;
     }
+    activeMarqueeSelection.removePointerCancelListeners();
     document.removeEventListener(
       activeMarqueeSelection.move,
       activeMarqueeSelection.onMove,
@@ -15202,6 +15224,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     if (e.button !== 0) return;
     if (activeTextEditEl && !exitStaleTextEditSession()) return;
     clearActiveMarqueeSelection();
+    var lastPointerEvent = e;
     var events = dragEventNames(e);
     var selectedBefore = selectedEl;
     var passiveBefore = passiveSelectionEls;
@@ -15238,6 +15261,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     }
     function onMove(ev) {
       if (!activeMarqueeSelection) return;
+      lastPointerEvent = ev;
       if (
         !activeMarqueeSelection.moved &&
         Math.hypot(
@@ -15298,6 +15322,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       pointerId: e.pointerId,
       move: events.move,
       up: events.up,
+      removePointerCancelListeners: listenForPointerDragCancellation(
+        e.pointerId ?? null,
+        () => onUp(lastPointerEvent),
+      ),
       onMove: onMove,
       onUp: onUp,
       onCancel: onCancel,
@@ -27510,6 +27538,52 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     refreshOverlays();
   }
 
+  function resizeScale(cs) {
+    var scale = readScalePair(cs.scale) || { x: 1, y: 1 };
+    var matrix = new DOMMatrixReadOnly(
+      cs.transform === "none" ? undefined : cs.transform,
+    );
+    var magnitude = function (value) {
+      return Math.round(Math.abs(value) * 10000) / 10000 || 1;
+    };
+    return {
+      x: magnitude(scale.x * Math.hypot(matrix.a, matrix.b)),
+      y: magnitude(scale.y * Math.hypot(matrix.c, matrix.d)),
+    };
+  }
+
+  function resizeTranslation(el, cs) {
+    var matrix = new DOMMatrixReadOnly(
+      cs.transform === "none" ? undefined : cs.transform,
+    );
+    var scale = readScalePair(cs.scale) || { x: 1, y: 1 };
+    var theta = (independentRotation(cs.rotate || "") * Math.PI) / 180;
+    var x = matrix.e * scale.x;
+    var y = matrix.f * scale.y;
+    var parts =
+      cs.translate && cs.translate !== "none"
+        ? cs.translate.match(/calc\([^)]*\)|\S+/g) || []
+        : [];
+    var relative = function (part, size) {
+      return ((part || "").match(/-?[\d.]+(?=%)/g) || []).reduce(function (
+        total,
+        percent,
+      ) {
+        return total + (Number(percent) / 100) * size;
+      }, 0);
+    };
+    return {
+      x:
+        Math.cos(theta) * x -
+        Math.sin(theta) * y +
+        relative(parts[0], el.offsetWidth || readPx(cs.width)),
+      y:
+        Math.sin(theta) * x +
+        Math.cos(theta) * y +
+        relative(parts[1], el.offsetHeight || readPx(cs.height)),
+    };
+  }
+
   function startResize(handle, e) {
     if (readOnly) return;
     if (!selectedEl) return;
@@ -27558,7 +27632,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var resizeTheta = (currentRotation(resizeEl) * Math.PI) / 180;
     var resizeCos = Math.cos(resizeTheta);
     var resizeSin = Math.sin(resizeTheta);
-    var originalPivot = resizeTheta ? cs.transformOrigin.split(" ") : [];
+    var ownScale = resizeScale(cs);
+    var originalPivot = cs.transformOrigin.split(" ");
+    var originTranslation = resizeTranslation(resizeEl, cs);
     var resizeGestureViewport = bridgeGestureViewport();
     var RESIZE_DRAG_THRESHOLD = 3;
     var bridgeResizeController = createCanvasGestureController({
@@ -27610,8 +27686,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     function nextRect(ev) {
       var screenDx = ev.clientX - startX;
       var screenDy = ev.clientY - startY;
-      var dx = screenDx * resizeCos + screenDy * resizeSin;
-      var dy = -screenDx * resizeSin + screenDy * resizeCos;
+      var dx = (screenDx * resizeCos + screenDy * resizeSin) / ownScale.x;
+      var dy = (-screenDx * resizeSin + screenDy * resizeCos) / ownScale.y;
       var left = origin.left;
       var top = origin.top;
       var width = origin.width;
@@ -27699,15 +27775,22 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         resizeEl.style.width = quantizeToLayoutGrid(rect.width) + "px";
       if (heightTouched)
         resizeEl.style.height = quantizeToLayoutGrid(rect.height) + "px";
-      if (resizeTheta) {
+      if (resizeTheta || ownScale.x !== 1 || ownScale.y !== 1) {
         var pivot = cs.transformOrigin.split(" ");
         var pivotDx =
           rect.left - origin.left + readPx(pivot[0]) - readPx(originalPivot[0]);
         var pivotDy =
           rect.top - origin.top + readPx(pivot[1]) - readPx(originalPivot[1]);
-        rect.left += (resizeCos - 1) * pivotDx - resizeSin * pivotDy;
-        rect.top += resizeSin * pivotDx + (resizeCos - 1) * pivotDy;
+        rect.left +=
+          (resizeCos * ownScale.x - 1) * pivotDx -
+          resizeSin * ownScale.y * pivotDy;
+        rect.top +=
+          resizeSin * ownScale.x * pivotDx +
+          (resizeCos * ownScale.y - 1) * pivotDy;
       }
+      var translation = resizeTranslation(resizeEl, cs);
+      rect.left -= translation.x - originTranslation.x;
+      rect.top -= translation.y - originTranslation.y;
       resizeEl.style.left = quantizeToLayoutGrid(rect.left) + "px";
       resizeEl.style.top = quantizeToLayoutGrid(rect.top) + "px";
       if (rect.flipX || rect.flipY) {
@@ -27947,8 +28030,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         originBoxHeight: 0,
         hugsWidth: false,
         hugsHeight: false,
+        originTranslation: { x: 0, y: 0 },
       };
       var cs = window.getComputedStyle(el);
+      snapshot.originTranslation = resizeTranslation(el, cs);
       var rect = el.getBoundingClientRect();
       groupLeft = Math.min(groupLeft, rect.left);
       groupTop = Math.min(groupTop, rect.top);
@@ -27988,26 +28073,26 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var groupHeight = Math.max(1, groupBottom - groupTop);
     var anchorX = handle.indexOf("w") !== -1 ? groupRight : groupLeft;
     var anchorY = handle.indexOf("n") !== -1 ? groupBottom : groupTop;
-    var minMemberWidth = Math.max(
-      1,
-      Math.min.apply(
-        null,
-        memberStates.map(function (state) {
-          return Math.max(1, state.originWidth);
-        }),
-      ),
+    function shrinkFloor(sizes: number[]) {
+      var floors = sizes
+        .filter(function (size) {
+          return size >= 8;
+        })
+        .map(function (size) {
+          return 8 / size;
+        });
+      return floors.length ? Math.max.apply(null, floors) : 1;
+    }
+    var minFactorX = shrinkFloor(
+      memberStates.map(function (state) {
+        return state.originWidth;
+      }),
     );
-    var minMemberHeight = Math.max(
-      1,
-      Math.min.apply(
-        null,
-        memberStates.map(function (state) {
-          return Math.max(1, state.originHeight);
-        }),
-      ),
+    var minFactorY = shrinkFloor(
+      memberStates.map(function (state) {
+        return state.originHeight;
+      }),
     );
-    var minFactorX = 8 / minMemberWidth;
-    var minFactorY = 8 / minMemberHeight;
     var startX = e.clientX;
     var startY = e.clientY;
     var groupGestureViewport = bridgeGestureViewport();
@@ -28114,17 +28199,33 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           state.originLeft + (nextCenterX - state.originCenterX) - growX / 2;
         var nextTop =
           state.originTop + (nextCenterY - state.originCenterY) - growY / 2;
+        // A hugging layer's K-scaled font size already resizes it.
+        if (!scaleToolEnabled || !state.hugsWidth)
+          state.el.style.width =
+            (scaleToolEnabled
+              ? nextWidth
+              : Math.max(
+                  Math.min(1, state.originWidth),
+                  Math.round(nextWidth),
+                )) + "px";
+        if (!scaleToolEnabled || !state.hugsHeight)
+          state.el.style.height =
+            (scaleToolEnabled
+              ? nextHeight
+              : Math.max(
+                  Math.min(1, state.originHeight),
+                  Math.round(nextHeight),
+                )) + "px";
+        var translation = resizeTranslation(
+          state.el,
+          window.getComputedStyle(state.el),
+        );
+        nextLeft -= translation.x - state.originTranslation.x;
+        nextTop -= translation.y - state.originTranslation.y;
         state.el.style.left =
           (scaleToolEnabled ? nextLeft : Math.round(nextLeft)) + "px";
         state.el.style.top =
           (scaleToolEnabled ? nextTop : Math.round(nextTop)) + "px";
-        // A hugging layer's K-scaled font size already resizes it.
-        if (!scaleToolEnabled || !state.hugsWidth)
-          state.el.style.width =
-            (scaleToolEnabled ? nextWidth : Math.round(nextWidth)) + "px";
-        if (!scaleToolEnabled || !state.hugsHeight)
-          state.el.style.height =
-            (scaleToolEnabled ? nextHeight : Math.round(nextHeight)) + "px";
       });
       groupPreviewApplied = true;
       if (kScaleTargetsForMove) {
@@ -28180,7 +28281,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       cleanupGroupResizeDrag();
       hideTransformBadge();
       if (!controllerEnd.committed) return;
-      var rootStylesForMember = function (state, omitEmpty) {
+      var rootStylesForMember = function (state) {
         var styles: Record<string, string> = {
           position: state.el.style.position,
           left: state.el.style.left,
@@ -28188,68 +28289,49 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           width: state.el.style.width,
           height: state.el.style.height,
         };
-        if (omitEmpty) {
-          Object.keys(styles).forEach(function (property) {
-            if (styles[property] === "") delete styles[property];
-          });
-        }
+        Object.keys(styles).forEach(function (property) {
+          if (styles[property] === "") delete styles[property];
+        });
         return styles;
       };
-      if (groupKScaleStyleTargetsCache) {
-        var changes = kScaleStyleChanges(
-          groupKScaleStyleTargetsCache,
-          lastKScaleFactor,
-        );
-        memberStates.forEach(function (state) {
-          var selector = getSelector(state.el);
-          var styles = rootStylesForMember(state, true);
-          var originalStyles = originalInlineStylesForPatch(state.el, styles);
-          var rootChange = changes.find(function (change) {
-            return change.selector === selector;
-          });
-          if (rootChange) {
-            rootChange.styles = Object.assign({}, rootChange.styles, styles);
-            rootChange.originalStyles = Object.assign(
-              {},
-              rootChange.originalStyles || {},
-              originalStyles,
-            );
-          } else {
-            changes.unshift({
-              selector: selector,
-              sourceId: getSourceId(state.el) || undefined,
-              styles: styles,
-              originalStyles: originalStyles,
-              preserveSelection: true,
-            });
-          }
+      var changes = kScaleStyleChanges(
+        groupKScaleStyleTargetsCache || [],
+        lastKScaleFactor,
+      );
+      memberStates.forEach(function (state) {
+        var selector = getSelector(state.el);
+        var styles = rootStylesForMember(state);
+        var originalStyles = originalInlineStylesForPatch(state.el, styles);
+        var rootChange = changes.find(function (change) {
+          return change.selector === selector;
         });
-        (window.parent as Window).postMessage(
-          { type: "visual-style-batch-change", changes: changes },
-          "*",
-        );
-        memberStates.forEach(function (state) {
-          recordSourceOwnership(state.el);
-        });
-        groupKScaleStyleTargetsCache.forEach(function (target) {
-          recordSourceOwnership(target.el);
-        });
-      } else {
-        memberStates.forEach(function (state) {
-          var styles = rootStylesForMember(state, false);
-          (window.parent as Window).postMessage(
-            {
-              type: "visual-style-change",
-              selector: getSelector(state.el),
-              styles: styles,
-              originalStyles: originalInlineStylesForPatch(state.el, styles),
-              payload: getElementInfo(state.el),
-            },
-            "*",
+        if (rootChange) {
+          rootChange.styles = Object.assign({}, rootChange.styles, styles);
+          rootChange.originalStyles = Object.assign(
+            {},
+            rootChange.originalStyles || {},
+            originalStyles,
           );
-          recordSourceOwnership(state.el);
-        });
-      }
+        } else {
+          changes.unshift({
+            selector: selector,
+            sourceId: getSourceId(state.el) || undefined,
+            styles: styles,
+            originalStyles: originalStyles,
+            preserveSelection: true,
+          });
+        }
+      });
+      (window.parent as Window).postMessage(
+        { type: "visual-style-batch-change", changes: changes },
+        "*",
+      );
+      memberStates.forEach(function (state) {
+        recordSourceOwnership(state.el);
+      });
+      (groupKScaleStyleTargetsCache || []).forEach(function (target) {
+        recordSourceOwnership(target.el);
+      });
       memberStates.forEach(function (state) {
         releaseLiveVisualEditOriginalStyles(state.el);
       });
@@ -28350,7 +28432,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     setActiveDragCancel(cancelRotateDrag);
   }
 
-  function listenForRadiusDragCancellation(
+  function listenForPointerDragCancellation(
     pointerId: number | null,
     cancel: () => void,
   ) {
@@ -28601,7 +28683,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     document.addEventListener(events.move, onMove, true);
     document.addEventListener(events.up, onUp, true);
     document.addEventListener("keydown", onRadiusKeyDown, true);
-    removePointerCancelListeners = listenForRadiusDragCancellation(
+    removePointerCancelListeners = listenForPointerDragCancellation(
       radiusPointerId,
       cancelRadiusDrag,
     );
@@ -28733,7 +28815,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     document.addEventListener(events.move, onMove, true);
     document.addEventListener(events.up, onUp, true);
     document.addEventListener("keydown", onRadiusKeyDown, true);
-    removePointerCancelListeners = listenForRadiusDragCancellation(
+    removePointerCancelListeners = listenForPointerDragCancellation(
       radiusPointerId,
       cancelVectorRadiusDrag,
     );
@@ -29629,7 +29711,16 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
             }
             try {
               activeTextEditEl.focus();
-              collapseSelectionIntoContents(activeTextEditEl);
+              if (
+                collapseSelectionIntoContents(activeTextEditEl) &&
+                e.key.length === 1 &&
+                !e.ctrlKey &&
+                !e.metaKey &&
+                insertPlainTextAtSelection(e.key)
+              ) {
+                stopNativeInteraction(e);
+                return;
+              }
             } catch (_err) {
               /* focus/selection APIs unavailable — key is still swallowed */
             }
@@ -29671,7 +29762,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     true,
   );
   try {
-    var parentDocument = window.parent.document as Document & {
+    var parentWindow = window.parent as Window & typeof globalThis;
+    var parentDocument = parentWindow.document as Document & {
       __agentNativeDesignModifierListeners?: WeakMap<
         Window,
         { cleanup: () => void }
@@ -29679,7 +29771,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     };
     var modifierListenerWindows =
       parentDocument.__agentNativeDesignModifierListeners ||
-      new WeakMap<Window, { cleanup: () => void }>();
+      new parentWindow.WeakMap<Window, { cleanup: () => void }>();
     parentDocument.__agentNativeDesignModifierListeners =
       modifierListenerWindows;
     modifierListenerWindows.get(window)?.cleanup();
@@ -30338,13 +30430,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
 
     var emptyProgrammaticRefocusScheduled = false;
     function refocusEmptyProgrammaticEdit() {
-      if (
-        emptyProgrammaticRefocusScheduled ||
-        !isTextCreation ||
-        (target.textContent || "").trim()
-      ) {
+      if (!isTextCreation || (target.textContent || "").trim()) {
         return false;
       }
+      if (emptyProgrammaticRefocusScheduled) return true;
       emptyProgrammaticRefocusScheduled = true;
       window.setTimeout(function () {
         emptyProgrammaticRefocusScheduled = false;
@@ -30683,7 +30772,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       pendingBeginTextEdit.force = pendingBeginTextEdit.force || force;
       pendingBeginTextEdit.isTextCreation ||= isTextCreation;
       pendingBeginTextEdit.deadline = Date.now() + PENDING_BEGIN_TEXT_EDIT_MS;
-      if (insertText) pendingBeginTextEdit.buffer += insertText;
+      if (insertText)
+        pendingBeginTextEdit.buffer = insertText + pendingBeginTextEdit.buffer;
       if (commitImmediately) pendingBeginTextEdit.commitImmediately = true;
       return;
     }
@@ -31300,6 +31390,18 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         postTextEditPending(nodeId, true);
         return;
       }
+      if (
+        pendingBeginTextEdit?.nodeId === nodeId &&
+        sameBeginTextEditRepeat(
+          pendingBeginTextEdit.repeat,
+          beginTextEditRepeat,
+        )
+      ) {
+        beginInsertText += pendingBeginTextEdit.buffer;
+        beginCommitImmediately ||= pendingBeginTextEdit.commitImmediately;
+        forceBeginTextEdit ||= pendingBeginTextEdit.force;
+        isTextCreation ||= pendingBeginTextEdit.isTextCreation;
+      }
       cancelPendingBeginTextEdit();
       activateProgrammaticTextEdit(textTarget, forceBeginTextEdit, {
         isTextCreation,
@@ -31742,6 +31844,13 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       }
       if (!target) return;
       var selectionChangedByHost = target !== selectedEl;
+      if (
+        selectionChangedByHost &&
+        typeof e.data.afterSelectionGeneration === "number" &&
+        e.data.afterSelectionGeneration < pointerSelectionGeneration
+      ) {
+        return;
+      }
       if (
         suspendedTextEditRange &&
         !matchesExactSelectorList(suspendedTextEditRange.target, candidates)
