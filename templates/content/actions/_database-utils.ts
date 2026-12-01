@@ -28,7 +28,10 @@ import {
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
-import { pagesAboveLeftOutFor } from "../server/lib/agent-leave-out.js";
+import {
+  pagesAboveLeftOut,
+  pagesAboveLeftOutFor,
+} from "../server/lib/agent-leave-out.js";
 import { getDocumentContextPath } from "../server/lib/document-context.js";
 import {
   documentDiscoveryFilter,
@@ -1498,6 +1501,7 @@ export async function getContentDatabaseResponse(
     accessRole?: ResolvedAccess["role"] | null;
     /** See `getContentDatabasePageResponse`. */
     pageText?: "include" | "omit";
+    onScreen?: boolean;
   } = {},
 ): Promise<ContentDatabaseResponse> {
   const db = getDb();
@@ -1567,7 +1571,9 @@ export async function getContentDatabaseResponse(
           ),
         }))
       : undefined,
-    pagesAboveLeftOutFor(database.documentId),
+    options.onScreen
+      ? pagesAboveLeftOut()
+      : pagesAboveLeftOutFor(database.documentId),
   ]);
   return {
     database: serializeDatabase(database, databaseDocument?.description ?? ""),

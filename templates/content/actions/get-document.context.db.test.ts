@@ -8,6 +8,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 const onScreen = vi.hoisted(() => ({
   navigation: null as Record<string, unknown> | null,
+  movesTo: null as Record<string, unknown> | null,
 }));
 
 vi.mock("@agent-native/core/application-state", async (importOriginal) => {
@@ -20,10 +21,14 @@ vi.mock("@agent-native/core/application-state", async (importOriginal) => {
     readAppStateForCurrentTab: async (
       key: string,
       options?: { fallbackToGlobal?: boolean },
-    ) =>
-      key === "navigation" && onScreen.navigation
-        ? onScreen.navigation
-        : actual.readAppStateForCurrentTab(key, options),
+    ) => {
+      const navigation = onScreen.navigation;
+      if (key !== "navigation" || !navigation) {
+        return actual.readAppStateForCurrentTab(key, options);
+      }
+      if (onScreen.movesTo) onScreen.navigation = onScreen.movesTo;
+      return navigation;
+    },
   };
 });
 
@@ -43,6 +48,7 @@ let getPreviewDraftAction: typeof import("./get-preview-document-draft.js").defa
 let getDocumentContextPath: typeof import("../server/lib/document-context.js").getDocumentContextPath;
 let screenContextPath: typeof import("./view-screen.js").screenContextPath;
 let getContentDatabaseResponse: typeof import("./_database-utils.js").getContentDatabaseResponse;
+let viewScreenAction: typeof import("./view-screen.js").default;
 
 beforeAll(async () => {
   process.env.DATABASE_URL = `pglite:${TEST_DB_PATH}`;
@@ -55,6 +61,7 @@ beforeAll(async () => {
   getDocumentContextPath = (await import("../server/lib/document-context.js"))
     .getDocumentContextPath;
   screenContextPath = (await import("./view-screen.js")).screenContextPath;
+  viewScreenAction = (await import("./view-screen.js")).default;
   getContentDatabaseResponse = (await import("./_database-utils.js"))
     .getContentDatabaseResponse;
   const plugin = (await import("../server/plugins/db.js")).default;
@@ -439,6 +446,36 @@ describe("get-document context and properties", () => {
       expect(onScreenTracker.contextPath).toEqual([]);
     } finally {
       onScreen.navigation = null;
+    }
+  });
+
+  it("keeps the pages above out of the collection on screen when the reader moves on mid-read", async () => {
+    await addDocument({ id: "moving-folder" });
+    await addCollection({
+      id: "moving-tracker",
+      documentId: "moving-tracker-page",
+      parentId: "moving-folder",
+    });
+    await addDocument({ id: "moving-elsewhere" });
+
+    try {
+      onScreen.navigation = { documentId: "moving-tracker-page" };
+      onScreen.movesTo = { documentId: "moving-elsewhere" };
+      const screen = (await runWithRequestContext(
+        {
+          userEmail: OWNER,
+          run: { contextLeaveOut: new Set(["pages-above"]) },
+        },
+        () => viewScreenAction.run({}),
+      )) as {
+        document: { contextPath: unknown[]; pagesAboveLeftOut?: boolean };
+        database: { contextPath: unknown[] };
+      };
+      expect(screen.document.pagesAboveLeftOut).toBe(true);
+      expect(screen.database.contextPath).toEqual([]);
+    } finally {
+      onScreen.navigation = null;
+      onScreen.movesTo = null;
     }
   });
 

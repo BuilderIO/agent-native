@@ -17,6 +17,7 @@ const state = vi.hoisted(() => ({
   },
   listeners: new Set<() => void>(),
   leftOut: [] as string[],
+  listRead: null as Promise<{ items: string[] }> | null,
   page: {} as Record<string, unknown>,
   mutate: vi.fn(),
   mutationOptions: {} as {
@@ -54,7 +55,7 @@ vi.mock("@agent-native/core/client/hooks", async () => {
     useActionQuery: (name: string, params: unknown) => {
       const leaveOutList = useQuery({
         queryKey: ["action", name, params],
-        queryFn: async () => ({ items: state.leftOut }),
+        queryFn: async () => state.listRead ?? { items: state.leftOut },
         initialData: { items: state.leftOut },
         staleTime: Infinity,
         enabled: name === "context-leave-out-list",
@@ -172,13 +173,14 @@ function pressEscape(target: Element) {
 beforeEach(() => {
   state.thread = { runs: { "run-1": {} }, queuedMessages: [], messages: [] };
   state.leftOut = [];
+  state.listRead = null;
   state.page = blogPost;
   state.mutate.mockReset();
   state.mutationOptions = {};
 });
 
 describe("AgentContextLine", () => {
-  it("leaves a line out of this chat once it’s saved, and shows it struck out with Restore", () => {
+  it("leaves a line out of this chat once it’s saved, and shows it struck out with Restore", async () => {
     const line = renderLine();
     line.open();
     expect(line.button("Leave Launch day out of this chat")).toBeUndefined();
@@ -191,12 +193,15 @@ describe("AgentContextLine", () => {
     expect(line.button("Put Your memory back in this chat")).toBeUndefined();
 
     const saved = (items: string[], threadId = "chat-1") =>
-      act(() => {
-        state.mutationOptions.onSuccess?.({ items }, { ...change, threadId });
+      act(async () => {
+        await state.mutationOptions.onSuccess?.(
+          { items },
+          { ...change, threadId },
+        );
       });
-    saved(["personal-instructions"], "chat-2");
+    await saved(["personal-instructions"], "chat-2");
     expect(line.button("Put Your memory back in this chat")).toBeUndefined();
-    saved(["memory"]);
+    await saved(["memory"]);
     act(() => line.toggle().click());
     expect(line.toggle().textContent).toContain("+ 2 more");
     expect(line.toggle().textContent).toContain("· 1 left out");
@@ -212,6 +217,31 @@ describe("AgentContextLine", () => {
       item: "memory",
       leftOut: false,
     });
+  });
+
+  it("keeps a saved Leave out when a list read from before it answers late", async () => {
+    let answerRead = (_list: { items: string[] }) => {};
+    state.listRead = new Promise((resolve) => {
+      answerRead = resolve;
+    });
+    const line = renderLine();
+    line.open();
+    act(() => line.buttonNamed("Leave Your memory out of this chat").click());
+    const change = { threadId: "chat-1", item: "memory", leftOut: true };
+    await act(async () => {
+      await state.mutationOptions.onSuccess?.({ items: ["memory"] }, change);
+      // fixed-sleep-ok: React Query hands each result to React on a zero-delay timer, and nothing else marks that moment
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+    expect(line.button("Put Your memory back in this chat")).toBeDefined();
+    await act(async () => {
+      answerRead({ items: [] });
+      // fixed-sleep-ok: a dropped late read leaves no signal, so this waits as long as a read that lands would take
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+    expect(
+      line.buttonNamed("Put Your memory back in this chat").textContent,
+    ).toBe("Restore");
   });
 
   it("warns before sending when the page it’s in isn’t shared, and locks that line", () => {

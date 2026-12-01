@@ -81,15 +81,15 @@ export function AgentContextLine({ documentId }: { documentId: string }) {
   const leaveOut = useActionMutation("context-leave-out-set", {
     skipActionQueryInvalidation: true,
     errorLabel: t("agentContext.leaveOutFailed"),
-    onSuccess: (saved: unknown, change: unknown) =>
-      queryClient.setQueryData(
-        [
-          "action",
-          "context-leave-out-list",
-          { threadId: (change as LeaveOutChange).threadId },
-        ],
-        saved,
-      ),
+    onSuccess: async (saved: unknown, change: unknown) => {
+      const queryKey = [
+        "action",
+        "context-leave-out-list",
+        { threadId: (change as LeaveOutChange).threadId },
+      ];
+      await queryClient.cancelQueries({ queryKey });
+      queryClient.setQueryData(queryKey, saved);
+    },
   });
   const savedItems = (leaveOutQuery.data as LeaveOutList | undefined)?.items;
   const leftOut = useMemo(() => new Set(savedItems ?? []), [savedItems]);

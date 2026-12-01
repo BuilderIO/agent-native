@@ -994,6 +994,7 @@ export default defineAction({
               limit: DATABASE_CURRENT_VIEW_VISIBLE_ITEM_LIMIT,
               includeSources: false,
               pageText: "omit",
+              onScreen: true,
             },
           );
           screen.database = databaseResponse;
