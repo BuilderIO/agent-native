@@ -473,21 +473,21 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   ): Promise<Record<string, CapturedElement>> {
     var found: Record<string, CapturedElement> = {};
     var remaps: Promise<void>[] = [];
+    var settled = false;
     sources.forEach(function (el, nodeId) {
       var provenance = elementDebugProvenance(el);
-      var anchor = anchorOf(provenance);
-      if (anchor) found[nodeId] = { anchor: anchor };
-      if (
-        provenance.method === "debug-stack" ||
-        provenance.ownerMethod === "debug-stack"
-      ) {
-        remaps.push(
-          remapReactElementProvenance(el, provenance).then(function (mapped) {
-            var remapped = mapped ? anchorOf(mapped) : null;
-            if (remapped) found[nodeId] = { anchor: remapped };
-          }),
-        );
+      if (provenance.method !== "debug-stack") {
+        var anchor = anchorOf(provenance);
+        if (anchor) found[nodeId] = { anchor: anchor };
+        return;
       }
+      remaps.push(
+        remapReactElementProvenance(el, provenance).then(function (mapped) {
+          var remapped =
+            mapped?.method === "debug-stack-remapped" ? anchorOf(mapped) : null;
+          if (remapped && !settled) found[nodeId] = { anchor: remapped };
+        }),
+      );
     });
     await Promise.race([
       Promise.all(remaps),
@@ -495,6 +495,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
         setTimeout(resolve, SOURCE_MAP_WAIT_MS);
       }),
     ]);
+    settled = true;
     return found;
   }
 
@@ -503,7 +504,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     var state = url.searchParams.get(STATE_PARAM);
     url.searchParams.delete(STATE_PARAM);
     return {
-      route: url.pathname + url.search,
+      route: url.pathname + url.search + url.hash,
       ...(state ? { state: state } : {}),
       width: window.innerWidth,
     };
@@ -543,7 +544,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
           nodeIdFor: nodeIdFor,
           decorateClone: withCodeLocations
             ? function (source, _clone, nodeId) {
-                sources.set(nodeId, source);
+                if (!part || part.contains(source)) sources.set(nodeId, source);
               }
             : undefined,
           isBridgeHeadStyle: function () {

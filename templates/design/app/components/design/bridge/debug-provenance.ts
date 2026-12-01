@@ -397,6 +397,18 @@ export function sourceFileFromSourceMap(
   }
 }
 
+var traceMapCache = new WeakMap<object, TraceMap>();
+
+function traceMapFor(
+  map: ConstructorParameters<typeof TraceMap>[0] & object,
+): TraceMap {
+  var cached = traceMapCache.get(map);
+  if (cached) return cached;
+  var traced = new TraceMap(map);
+  traceMapCache.set(map, traced);
+  return traced;
+}
+
 function traceMappedProvenanceLocation(
   location: DebugLocation | null,
   map: unknown,
@@ -405,7 +417,7 @@ function traceMappedProvenanceLocation(
   if (!location || !map || typeof map !== "object") return null;
   try {
     var original = originalPositionFor(
-      new TraceMap(map as ConstructorParameters<typeof TraceMap>[0]),
+      traceMapFor(map as ConstructorParameters<typeof TraceMap>[0] & object),
       {
         line: location.line,
         column: Math.max(0, Number(location.column || 1) - 1),

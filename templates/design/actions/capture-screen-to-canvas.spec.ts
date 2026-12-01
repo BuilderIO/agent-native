@@ -249,7 +249,11 @@ describe("capture-screen-to-canvas", () => {
         gone: { anchor: { file: "src/Gone.tsx", line: 1, column: 1 } },
       },
     };
-    const html = PAGE.replace("Card</div>", `Card<img src="${image}"></div>`);
+    const icon = `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3c/svg%3e")`;
+    const html = PAGE.replace(
+      "Card</div>",
+      `Card<img src="${image}"></div>`,
+    ).replace(".card{color:red}", `.card{color:red;background:${icon}}`);
 
     beforeEach(() => {
       mocks.anStudioEnabled.mockResolvedValue(true);
@@ -275,8 +279,10 @@ describe("capture-screen-to-canvas", () => {
         app,
       });
       const content = capturedContent();
-      expect(content).not.toContain("data:");
+      expect(content).not.toContain(";base64,");
       expect(content).toContain('src="https://cdn.example.com/capture.png"');
+      expect(content).toContain(icon);
+      expect(mocks.uploadFile).toHaveBeenCalledTimes(1);
       expect(mocks.saveFrameCapture).toHaveBeenCalledWith(
         expect.objectContaining({
           frameId: "captured-1",

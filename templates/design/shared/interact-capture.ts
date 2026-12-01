@@ -237,6 +237,12 @@ export function parseInteractCaptureResult(
     }
     part = { nodeId: raw.nodeId, width: raw.width, height: raw.height };
   }
+  const elementCount = Object.keys(
+    (result.app as { elements?: object } | undefined)?.elements ?? {},
+  ).length;
+  if (elementCount > CAPTURE_MAX_ELEMENTS) {
+    return { ok: false, reason: "snapshot-too-large" };
+  }
   const app =
     result.app === undefined ? undefined : parseInteractCaptureApp(result.app);
   if (app === null) return unavailable;

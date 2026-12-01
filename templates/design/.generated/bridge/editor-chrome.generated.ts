@@ -1867,11 +1867,19 @@ export const editorChromeBridgeScript: string = `"use strict";
       return unavailableProvenanceValue();
     }
   }
+  var traceMapCache = /* @__PURE__ */ new WeakMap();
+  function traceMapFor(map) {
+    var cached = traceMapCache.get(map);
+    if (cached) return cached;
+    var traced = new TraceMap(map);
+    traceMapCache.set(map, traced);
+    return traced;
+  }
   function traceMappedProvenanceLocation(location, map, mapUrl) {
     if (!location || !map || typeof map !== "object") return null;
     try {
       var original = originalPositionFor(
-        new TraceMap(map),
+        traceMapFor(map),
         {
           line: location.line,
           column: Math.max(0, Number(location.column || 1) - 1)

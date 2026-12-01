@@ -855,11 +855,19 @@ export const interactCaptureBridgeScript: string = `"use strict";
       return unavailableProvenanceValue();
     }
   }
+  var traceMapCache = /* @__PURE__ */ new WeakMap();
+  function traceMapFor(map) {
+    var cached = traceMapCache.get(map);
+    if (cached) return cached;
+    var traced = new TraceMap(map);
+    traceMapCache.set(map, traced);
+    return traced;
+  }
   function traceMappedProvenanceLocation(location, map, mapUrl) {
     if (!location || !map || typeof map !== "object") return null;
     try {
       var original = originalPositionFor(
-        new TraceMap(map),
+        traceMapFor(map),
         {
           line: location.line,
           column: Math.max(0, Number(location.column || 1) - 1)
@@ -2236,18 +2244,20 @@ export const interactCaptureBridgeScript: string = `"use strict";
     async function codeLocations(sources) {
       var found2 = {};
       var remaps = [];
+      var settled = false;
       sources.forEach(function(el, nodeId) {
         var provenance = elementDebugProvenance(el);
-        var anchor = anchorOf(provenance);
-        if (anchor) found2[nodeId] = { anchor };
-        if (provenance.method === "debug-stack" || provenance.ownerMethod === "debug-stack") {
-          remaps.push(
-            remapReactElementProvenance(el, provenance).then(function(mapped) {
-              var remapped = mapped ? anchorOf(mapped) : null;
-              if (remapped) found2[nodeId] = { anchor: remapped };
-            })
-          );
+        if (provenance.method !== "debug-stack") {
+          var anchor = anchorOf(provenance);
+          if (anchor) found2[nodeId] = { anchor };
+          return;
         }
+        remaps.push(
+          remapReactElementProvenance(el, provenance).then(function(mapped) {
+            var remapped = mapped?.method === "debug-stack-remapped" ? anchorOf(mapped) : null;
+            if (remapped && !settled) found2[nodeId] = { anchor: remapped };
+          })
+        );
       });
       await Promise.race([
         Promise.all(remaps),
@@ -2255,6 +2265,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
           setTimeout(resolve, SOURCE_MAP_WAIT_MS);
         })
       ]);
+      settled = true;
       return found2;
     }
     function frameLocation() {
@@ -2262,7 +2273,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
       var state = url.searchParams.get(STATE_PARAM);
       url.searchParams.delete(STATE_PARAM);
       return {
-        route: url.pathname + url.search,
+        route: url.pathname + url.search + url.hash,
         ...state ? { state } : {},
         width: window.innerWidth
       };
@@ -2293,7 +2304,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
             },
             nodeIdFor,
             decorateClone: withCodeLocations ? function(source, _clone, nodeId) {
-              sources.set(nodeId, source);
+              if (!part || part.contains(source)) sources.set(nodeId, source);
             } : void 0,
             isBridgeHeadStyle: function() {
               return false;

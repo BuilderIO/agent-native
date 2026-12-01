@@ -101,8 +101,8 @@ export async function saveFrameCapture(input: {
   return read.capture;
 }
 
-const DATA_URL_RE =
-  /data:([\w.+-]+\/[\w.+-]+)?(?:;[\w-]+=[^;,"'()\s]+)*(;base64)?,([^"'()\s&]*)/g;
+const BASE64_DATA_URL_RE =
+  /data:([\w.+-]+\/[\w.+-]+)?(?:;[\w-]+=[^;,"'()\s]+)*;base64,([A-Za-z0-9+/=]+)/g;
 const UPLOAD_CONCURRENCY = 6;
 
 export class CaptureFileStorageUnavailableError extends Error {}
@@ -112,16 +112,13 @@ function decodeDataUrl(match: RegExpExecArray): {
   data: Buffer;
 } {
   const mimeType = itemAt(match, 1);
-  const base64 = itemAt(match, 2);
-  const payload = itemAt(match, 3);
+  const payload = itemAt(match, 2);
   if (payload === undefined) {
     throw new Error("A matched data URL always has a payload group");
   }
   return {
     mimeType: mimeType || "application/octet-stream",
-    data: base64
-      ? Buffer.from(payload, "base64")
-      : Buffer.from(decodeURIComponent(payload), "utf8"),
+    data: Buffer.from(payload, "base64"),
   };
 }
 
@@ -130,7 +127,7 @@ export async function moveDataUrlsToFiles(
   ownerEmail: string,
 ): Promise<string> {
   const found = new Map<string, { mimeType: string; data: Buffer }>();
-  for (const match of html.matchAll(DATA_URL_RE)) {
+  for (const match of html.matchAll(BASE64_DATA_URL_RE)) {
     if (!found.has(match[0])) found.set(match[0], decodeDataUrl(match));
   }
   const pending = [...found];
