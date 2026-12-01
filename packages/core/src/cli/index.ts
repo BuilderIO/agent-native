@@ -1317,8 +1317,9 @@ Usage:
   agent-native builder-import [dir]
                                 ZIP an app (git-ignored files and .env left
                                 out) and create a Builder project from it.
-                                Needs BUILDER_PERSONAL_ACCESS_TOKEN and
-                                --space <id>. --as-is skips the port to the
+                                Signs in to Builder in the browser, or uses
+                                BUILDER_PERSONAL_ACCESS_TOKEN with --space
+                                <id>. --as-is skips the port to the
                                 agent-native starter (no Publish); --dry-run
                                 lists what would be sent.
   agent-native amplify-stream   Build a Nitro streaming Lambda and connect it

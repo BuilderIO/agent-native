@@ -111,8 +111,14 @@ describe("parseBuilderImportArgs", () => {
     ).toMatchObject({ name: "Desk", spaceId: "space2", convert: false });
   });
 
-  it("refuses a missing space, an unknown option and a folder without package.json", () => {
-    expect(() => parseBuilderImportArgs([], {}, dir)).toThrow(/--space/);
+  it("leaves the space to Builder's sign-in page unless a token is set", () => {
+    expect(parseBuilderImportArgs([], {}, dir).spaceId).toBe("");
+    expect(() =>
+      parseBuilderImportArgs([], { BUILDER_PERSONAL_ACCESS_TOKEN: "t" }, dir),
+    ).toThrow(/--space/);
+  });
+
+  it("refuses an unknown option and a folder without package.json", () => {
     expect(() =>
       parseBuilderImportArgs(["--space", "s", "--force"], {}, dir),
     ).toThrow(/Unknown option/);
@@ -161,7 +167,7 @@ describe("importZipToBuilder", () => {
     const zip = new Uint8Array([1, 2, 3]);
     const result = await importZipToBuilder(
       { name: "Desk", spaceId: "space1", convert: true },
-      "btk-secret",
+      { token: "btk-secret", via: "token" },
       zip,
       "Desk.zip",
       fetchImpl,
@@ -206,7 +212,7 @@ describe("importZipToBuilder", () => {
     await expect(
       importZipToBuilder(
         { name: "Desk", spaceId: "s", convert: true },
-        "btk-x",
+        { token: "btk-x", via: "token" },
         new Uint8Array([1]),
         "Desk.zip",
         fetchImpl,
@@ -226,6 +232,10 @@ describe("importZipToBuilder", () => {
       "Personal access token is not authorized for this space",
       "Allow this space on the token",
     ],
+    [
+      "Builder OAuth token does not match spaceId",
+      "pick that space, or leave out --space",
+    ],
   ])("turns Builder's plain-text %j into a fix", async (said, hint) => {
     const fetchImpl = vi.fn(
       async () =>
@@ -236,7 +246,7 @@ describe("importZipToBuilder", () => {
     ) as unknown as typeof fetch;
     const refused = importZipToBuilder(
       { name: "Desk", spaceId: "s", convert: true },
-      "btk-x",
+      { token: "btk-x", via: "token" },
       new Uint8Array([1]),
       "Desk.zip",
       fetchImpl,
@@ -245,6 +255,60 @@ describe("importZipToBuilder", () => {
       `Starting the upload failed (403): ${said}.`,
     );
     await expect(refused).rejects.toThrow(hint);
+  });
+
+  it("sends a sign-in without a space, so Builder uses the one picked when signing in", async () => {
+    const urls: string[] = [];
+    const inits: RequestInit[] = [];
+    const fetchImpl = vi.fn(
+      async (url: string | URL | Request, init?: RequestInit) => {
+        urls.push(String(url));
+        inits.push(init ?? {});
+        switch (urls.length) {
+          case 1:
+            return response(200, {
+              uploadUrl: "https://proxy/u",
+              uploadToken: "t",
+            });
+          case 2:
+            return response(201, {}, { Location: "https://storage/s" });
+          case 3:
+            return response(200);
+          default:
+            return response(200, { project: { id: "p2" } });
+        }
+      },
+    ) as unknown as typeof fetch;
+    await importZipToBuilder(
+      { name: "Desk", spaceId: "", convert: false },
+      { token: "oauth-token", via: "sign-in" },
+      new Uint8Array([1]),
+      "Desk.zip",
+      fetchImpl,
+    );
+    expect(urls[0]).toBe(
+      "https://api.builder.io/projects/imports/upload/start",
+    );
+    expect(urls[3]).toBe("https://api.builder.io/projects/create");
+    expect(JSON.stringify(inits[0])).toContain("Bearer oauth-token");
+    expect(JSON.stringify(inits.slice(1, 3))).not.toContain("oauth-token");
+  });
+
+  it("suggests signing in again or a token when Builder refuses a sign-in", async () => {
+    const fetchImpl = vi.fn(async () =>
+      response(401, { message: "Unauthorized" }),
+    ) as unknown as typeof fetch;
+    await expect(
+      importZipToBuilder(
+        { name: "Desk", spaceId: "", convert: true },
+        { token: "oauth-token", via: "sign-in" },
+        new Uint8Array([1]),
+        "Desk.zip",
+        fetchImpl,
+      ),
+    ).rejects.toThrow(
+      "Run the command again to sign in afresh, or send it with a personal access token",
+    );
   });
 });
 
@@ -260,13 +324,99 @@ describe("runBuilderImport", () => {
     expect(log.mock.calls.flat().join("\n")).toContain("3 files");
   });
 
-  it("asks for the token before uploading anything", async () => {
+  it("asks for the space before uploading anything when a token is set", async () => {
     vi.spyOn(console, "log").mockImplementation(() => {});
     const fetchImpl = vi.fn() as unknown as typeof fetch;
+    const signIn = vi.fn();
     vi.spyOn(process, "cwd").mockReturnValue(dir);
     await expect(
-      runBuilderImport(["--space", "s"], {}, fetchImpl),
-    ).rejects.toThrow(/BUILDER_PERSONAL_ACCESS_TOKEN/);
+      runBuilderImport(
+        [],
+        { BUILDER_PERSONAL_ACCESS_TOKEN: "btk-x" },
+        fetchImpl,
+        signIn,
+      ),
+    ).rejects.toThrow(/--space/);
     expect(fetchImpl).not.toHaveBeenCalled();
+    expect(signIn).not.toHaveBeenCalled();
+  });
+
+  it("uses the token without signing in when one is set", async () => {
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    vi.spyOn(process, "cwd").mockReturnValue(dir);
+    const headers: unknown[] = [];
+    const fetchImpl = vi.fn(
+      async (_url: string | URL | Request, init?: RequestInit) => {
+        headers.push(init?.headers);
+        return response(403, { message: "Project import is not enabled" });
+      },
+    ) as unknown as typeof fetch;
+    const signIn = vi.fn();
+    await expect(
+      runBuilderImport(
+        ["--space", "s"],
+        { BUILDER_PERSONAL_ACCESS_TOKEN: "btk-x" },
+        fetchImpl,
+        signIn,
+      ),
+    ).rejects.toThrow(/not enabled/);
+    expect(signIn).not.toHaveBeenCalled();
+    expect(headers[0]).toMatchObject({ Authorization: "Bearer btk-x" });
+  });
+
+  it("signs in when no token is set, sends with the sign-in, then revokes it", async () => {
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    vi.spyOn(process, "cwd").mockReturnValue(dir);
+    const calls: { url: string; init: RequestInit }[] = [];
+    const fetchImpl = vi.fn(
+      async (url: string | URL | Request, init?: RequestInit) => {
+        calls.push({ url: String(url), init: init ?? {} });
+        switch (calls.length) {
+          case 1:
+            return response(200, {
+              uploadUrl: "https://proxy/u",
+              uploadToken: "t",
+            });
+          case 2:
+            return response(201, {}, { Location: "https://storage/s" });
+          case 3:
+            return response(200);
+          default:
+            return response(200, { project: { id: "p3" } });
+        }
+      },
+    ) as unknown as typeof fetch;
+    const revoke = vi.fn(async () => {});
+    const signIn = vi.fn(async () => ({ token: "oauth-token", revoke }));
+    await expect(
+      runBuilderImport(["--as-is"], {}, fetchImpl, signIn),
+    ).resolves.toEqual({
+      projectId: "p3",
+      url: "https://builder.io/app/projects/p3/main",
+    });
+    expect(signIn).toHaveBeenCalledOnce();
+    expect(calls[0]?.url).toBe(
+      "https://api.builder.io/projects/imports/upload/start",
+    );
+    expect(calls[0]?.init.headers).toMatchObject({
+      Authorization: "Bearer oauth-token",
+    });
+    expect(revoke).toHaveBeenCalledOnce();
+  });
+
+  it("revokes the sign-in even when Builder refuses the import", async () => {
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    vi.spyOn(process, "cwd").mockReturnValue(dir);
+    const fetchImpl = vi.fn(async () =>
+      response(403, { message: "Project import is not enabled" }),
+    ) as unknown as typeof fetch;
+    const revoke = vi.fn(async () => {});
+    await expect(
+      runBuilderImport([], {}, fetchImpl, async () => ({
+        token: "oauth-token",
+        revoke,
+      })),
+    ).rejects.toThrow(/not enabled/);
+    expect(revoke).toHaveBeenCalledOnce();
   });
 });
