@@ -78,7 +78,6 @@ import type { EditorSourceAndSync } from "./domains/use-editor-source-and-sync";
 import type { EditorToolsAndVectors } from "./domains/use-editor-tools-and-vectors";
 import {
   LOCALHOST_COMPILED_SOURCE_EXTENSIONS,
-  LOCALHOST_WRITE_EXTENSIONS,
   NO_LOCALHOST_WRITE_CONTENT_MESSAGE,
 } from "./editor-constants";
 import {
@@ -414,6 +413,8 @@ export function renderDesignEditorView({
     activeScreenIsLocalSource,
     handleOpenAddLocalhostScreen,
     activeLocalhostRelPath,
+    activeLocalhostWritablePath,
+    activeLocalhostWriteExtension,
     activeLocalhostSourceSnapshotHtml,
     handleToggleHiddenForSelection,
   } = editorLayerActions;
@@ -664,12 +665,7 @@ export function renderDesignEditorView({
         localhostScreenConnections[0]?.connectionId
       : undefined;
 
-  const activeLocalhostWriteExtension =
-    (activeLocalhostRelPath?.match(/\.[^.]+$/) ?? [])[0]?.toLowerCase() ?? "";
-  const activeLocalhostRouteIsWritable =
-    activeScreenIsLocalSource &&
-    Boolean(activeLocalhostRelPath) &&
-    LOCALHOST_WRITE_EXTENSIONS.has(activeLocalhostWriteExtension);
+  const activeLocalhostRouteIsWritable = Boolean(activeLocalhostWritablePath);
   const activeLocalhostSourceWriteContent = resolveLocalhostSourceWriteContent({
     extension: activeLocalhostWriteExtension,
     persistedContent: activeContent,

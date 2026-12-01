@@ -100,7 +100,10 @@ import {
 } from "@/lib/route-path";
 import { cn } from "@/lib/utils";
 import { penPathScreenContentOffset } from "@/pages/design-editor/clone-and-pen-edit";
-import type { TextCommitStatus } from "@/pages/design-editor/command-types";
+import type {
+  LiveScreenSnapshot,
+  TextCommitStatus,
+} from "@/pages/design-editor/command-types";
 import {
   commitAfterPaint,
   flushCommitsAfterPaint,
@@ -654,12 +657,8 @@ interface DesignCanvasProps {
   externalSnapshotHtml?: string;
   snapshotOnly?: boolean;
   blockPreviewInteraction?: boolean;
-  onExternalContentSnapshot?: (snapshot: {
-    url: string;
-    html: string;
-    status?: number;
-    contentType?: string;
-  }) => void;
+  writableSourcePath?: string;
+  onExternalContentSnapshot?: (snapshot: LiveScreenSnapshot) => void;
   onRuntimeLayerSnapshot?: (snapshot: {
     html: string;
     nodeCount: number;
@@ -1506,6 +1505,7 @@ export function DesignCanvas({
   snapshotOnly = false,
   blockPreviewInteraction = false,
   onExternalContentSnapshot,
+  writableSourcePath,
   onRuntimeLayerSnapshot,
   onRuntimeLayerSnapshotReadinessChange,
   onReserveVisualEditSnapshot,
@@ -3470,6 +3470,27 @@ export function DesignCanvas({
     setExternalSnapshotState({ url: previewUrl, status: "loading" });
     void (async () => {
       try {
+        let sourceRevision: LiveScreenSnapshot["sourceRevision"];
+        let sourceReadError: string | undefined;
+        if (designId && connectionId && writableSourcePath) {
+          try {
+            const source = await callAction<{ versionHash: string }>(
+              "read-local-file",
+              { designId, connectionId, path: writableSourcePath },
+              { method: "GET", signal: controller.signal },
+            );
+            sourceRevision = {
+              designId,
+              connectionId,
+              path: writableSourcePath,
+              versionHash: source.versionHash,
+            };
+          } catch (error) {
+            sourceReadError =
+              error instanceof Error ? error.message : String(error);
+          }
+          if (controller.signal.aborted) return;
+        }
         const response = await fetch(endpoint, {
           method: "GET",
           headers: {
@@ -3536,6 +3557,8 @@ export function DesignCanvas({
         onExternalContentSnapshotRef.current?.({
           url: previewUrl,
           html: stamped,
+          sourceRevision,
+          sourceReadError,
           status: payload.status,
           contentType: payload.contentType,
         });
@@ -3558,6 +3581,10 @@ export function DesignCanvas({
     };
   }, [
     bridgeUrl,
+    designId,
+    connectionId,
+    writableSourcePath,
+    previewReloadNonce,
     externalSnapshotRetryNonce,
     rawExternalPreviewUrl,
     requiresExternalSourceSnapshot,

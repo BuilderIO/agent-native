@@ -219,6 +219,7 @@ export function useEditorScreenRendering({
     localhostPreviewTokenQuery,
     remoteVisualEditPending,
     handleScreenExternalContentSnapshot,
+    advanceLocalhostSourceRevision,
     getScreenRootComputedStylesCallback,
   } = editorFilesAndSaving;
   const {
@@ -329,7 +330,7 @@ export function useEditorScreenRendering({
     handleInScreenGradientEditChange,
     statePreviewTarget,
     activeLocalhostRelPath,
-    activeLocalhostSourceSnapshotHtml,
+    activeLocalhostWriteSnapshot,
     handleScreenElementMarqueeSelect,
   } = editorLayerActions;
   const { activeLocalhostConnectionId, requestLocalhostWrite } =
@@ -600,7 +601,15 @@ export function useEditorScreenRendering({
       runApplyToSource({
         activeLocalhostConnectionId,
         activeLocalhostRelPath,
-        activeLocalhostSourceSnapshotHtml,
+        snapshot: activeLocalhostWriteSnapshot,
+        onWritten: (previous, versionHash) => {
+          if (activeFile)
+            advanceLocalhostSourceRevision(
+              activeFile.id,
+              previous,
+              versionHash,
+            );
+        },
         canEditDesign,
         id,
         latestActiveContentRef,
@@ -615,7 +624,8 @@ export function useEditorScreenRendering({
       activeFile?.id,
       activeLocalhostConnectionId,
       activeLocalhostRelPath,
-      activeLocalhostSourceSnapshotHtml,
+      activeLocalhostWriteSnapshot,
+      advanceLocalhostSourceRevision,
       requestLocalhostWrite,
       t,
     ],
