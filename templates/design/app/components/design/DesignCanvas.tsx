@@ -503,6 +503,20 @@ const LIVE_ROUTE_BRIDGE_SCRIPT = `
   };
   window.addEventListener("popstate", report);
   window.addEventListener("hashchange", report);
+  // A full load rather than pushState: the app reads its an-state fixture from
+  // the URL at load, so a client-side route change would keep the old state.
+  window.addEventListener("message", function (event) {
+    var data = event.data;
+    if (event.source !== window.parent || !data || data.type !== "agent-native:navigate") return;
+    var location = data.location;
+    if (!location || typeof location.route !== "string") return;
+    var target = new URL(location.route, window.location.origin);
+    if (target.origin !== window.location.origin) return;
+    if (location.state) target.searchParams.set("an-state", String(location.state));
+    else target.searchParams.delete("an-state");
+    if (target.href === window.location.href) return;
+    window.location.assign(target.href);
+  });
   report();
 })();
 </script>
@@ -653,6 +667,7 @@ interface DesignCanvasProps {
   sharedTunnelUrl?: string;
   allowLocalNetworkAccessPrompt?: boolean;
   previewUrlOverride?: string;
+  reportRouteInInteract?: boolean;
   previewUrlSourceKey?: string;
   connectionId?: string;
   nativePreviewActive?: boolean;
@@ -1500,6 +1515,7 @@ export function DesignCanvas({
   sharedTunnelUrl,
   allowLocalNetworkAccessPrompt = true,
   previewUrlOverride,
+  reportRouteInInteract = false,
   previewUrlSourceKey,
   connectionId,
   nativePreviewActive = true,
@@ -2492,7 +2508,11 @@ export function DesignCanvas({
   const includeLiveEditEditorChrome = !readOnly;
   const liveEditBridgeScript = useMemo(() => {
     if (!urlBackedFrame) return "";
-    if (interactMode) return INTERACT_CAPTURE_BRIDGE_SCRIPT;
+    if (interactMode) {
+      return reportRouteInInteract
+        ? LIVE_ROUTE_BRIDGE_SCRIPT + INTERACT_CAPTURE_BRIDGE_SCRIPT
+        : INTERACT_CAPTURE_BRIDGE_SCRIPT;
+    }
     return (
       LIVE_ROUTE_BRIDGE_SCRIPT +
       (includeLiveEditEditorChrome
@@ -2512,6 +2532,7 @@ export function DesignCanvas({
     embeddedGestureBridgeForCurrentState,
     includeLiveEditEditorChrome,
     interactMode,
+    reportRouteInInteract,
     urlBackedFrame,
   ]);
   const liveEditBridgeKey = useMemo(
