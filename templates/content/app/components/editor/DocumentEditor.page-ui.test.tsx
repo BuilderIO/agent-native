@@ -1568,6 +1568,19 @@ describe("the comment margin", () => {
     );
     expect(observed.filter((element) => element === lane)).toHaveLength(1);
   });
+
+  it("keeps collection tables beside the text while it holds comments", async () => {
+    await render(surface("page", "page"));
+
+    present(
+      container.querySelector<HTMLElement>("aside[data-comments-flow-lane]"),
+    );
+    expect(
+      present(
+        container.querySelector<HTMLElement>("[data-content-page-body]"),
+      ).hasAttribute("data-review-margin"),
+    ).toBe(true);
+  });
 });
 
 describe("a local file whose page history can't be updated", () => {

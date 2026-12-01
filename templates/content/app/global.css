@@ -538,7 +538,7 @@
 }
 
 @container page (min-width: 48rem) {
-  [data-content-page-body]:not([data-full-width]) {
+  [data-content-page-body]:not([data-full-width]):not([data-review-margin]) {
     --content-table-reach: calc((100cqw - 48rem) / 2 + 3rem);
   }
 }

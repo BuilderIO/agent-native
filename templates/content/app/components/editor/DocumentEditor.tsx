@@ -12610,6 +12610,11 @@ function PageEditorSessionBody({
                     {...(host === "page" ? startupAnchor("body") : {})}
                     data-content-page-body={host === "page" ? "" : undefined}
                     data-full-width={pageFullWidth ? "" : undefined}
+                    data-review-margin={
+                      host === "page" && reserveInlineReviewSpace
+                        ? ""
+                        : undefined
+                    }
                     className={cn(
                       documentEditorBodyClassName(host, pageFullWidth),
                       showNewPageStartingPoints && "content-new-page-body",
