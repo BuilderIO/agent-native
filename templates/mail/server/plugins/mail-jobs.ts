@@ -694,9 +694,10 @@ export default () => {
   );
 
   startIntervalJob(
-    async () => {
+    async (signal) => {
       await runListSummaryPass({
         deadlineAt: Date.now() + LIST_SUMMARY_TIMEOUT_MS,
+        signal,
       });
     },
     {

@@ -8,7 +8,7 @@ import { useSettings, useUpdateSettings } from "@/hooks/use-emails";
 
 export function ListSummariesNotice() {
   const t = useT();
-  const { data: settings } = useSettings();
+  const { data: settings, refetch } = useSettings();
   const updateSettings = useUpdateSettings();
   const answer = (listSummaries: "on" | "off") =>
     updateSettings.mutate(
@@ -58,7 +58,7 @@ export function ListSummariesNotice() {
       >
         <SummaryModelPrompt
           trackingSource="mail_list_summaries"
-          onConnected={() => answer("on")}
+          onConnected={() => void refetch()}
         />
       </div>
     );

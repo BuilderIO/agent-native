@@ -204,6 +204,14 @@ describe("list summaries setting", () => {
       status: "on",
       blocked: "no_ai_model",
     });
+
+    mocks.resolveModel.mockResolvedValue({
+      engine: "builder",
+      model: "gpt-6-luna",
+    });
+    await expect(lists.readListSummaries(OWNER)).resolves.toEqual({
+      status: "on",
+    });
   });
 });
 
@@ -263,6 +271,75 @@ describe("list summary pass", () => {
     await pass();
 
     expect(mocks.completeText).toHaveBeenCalledTimes(3);
+  });
+
+  it("sends nothing once they are turned off while Gmail is still answering", async () => {
+    await lists.writeListSummaries(OWNER, true);
+    await inboxThread("t1", "t1-m1");
+    mocks.gmailGetThread.mockImplementationOnce(async (_token, threadId) => {
+      await lists.writeListSummaries(OWNER, false);
+      return { messages: [message(threadId, `${threadId}-m1`)] };
+    });
+
+    await pass();
+    expect(mocks.completeText).not.toHaveBeenCalled();
+
+    await lists.writeListSummaries(OWNER, true);
+    await expect(pass()).resolves.toMatchObject({ summarized: 1 });
+  });
+
+  it("summarizes the message Gmail received last, whatever its Date header says", async () => {
+    await lists.writeListSummaries(OWNER, true);
+    await inboxThread("t1", "t1-late");
+    const now = Date.now();
+    mocks.gmailGetThread.mockResolvedValueOnce({
+      messages: [
+        {
+          ...message("t1", "t1-late"),
+          date: new Date(now - 2 * HOUR).toISOString(),
+          internalDate: String(now),
+        },
+        {
+          ...message("t1", "t1-early"),
+          date: new Date(now).toISOString(),
+          internalDate: String(now - HOUR),
+        },
+      ],
+    });
+
+    await pass();
+
+    await expect(lineFor("t1", "t1-late")).resolves.toBe(
+      "Ana wants the launch moved",
+    );
+  });
+
+  it("does not summarize a thread that left the inbox before Gmail answered", async () => {
+    await lists.writeListSummaries(OWNER, true);
+    await inboxThread("t1", "t1-m1");
+    mocks.gmailGetThread.mockResolvedValueOnce({
+      messages: [{ ...message("t1", "t1-m1"), labelIds: [] }],
+    });
+
+    await pass();
+
+    expect(mocks.completeText).not.toHaveBeenCalled();
+  });
+
+  it("summarizes again when an older run replaces the newest summary", async () => {
+    await lists.writeListSummaries(OWNER, true);
+    await inboxThread("t1", "t1-m1");
+    await pass();
+    await exec.execute({
+      sql: `UPDATE mail_thread_summaries SET last_message_id = 't1-m0' WHERE thread_id = 't1'`,
+    });
+
+    await pass();
+
+    expect(mocks.completeText).toHaveBeenCalledTimes(2);
+    await expect(lineFor("t1", "t1-m1")).resolves.toBe(
+      "Ana wants the launch moved",
+    );
   });
 
   it("summarizes a thread once when two passes overlap", async () => {

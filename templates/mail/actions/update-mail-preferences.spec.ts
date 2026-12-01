@@ -184,6 +184,15 @@ describe("update-mail-preferences action", () => {
     );
   });
 
+  it("leaves list summaries unanswered when the preferences read fails", async () => {
+    mocks.getUserSetting.mockRejectedValue(new Error("database is down"));
+
+    await expect(action.run({ listSummaries: "on" })).rejects.toThrow(
+      "database is down",
+    );
+    expect(mocks.writeListSummaries).not.toHaveBeenCalled();
+  });
+
   it("reports list summaries with every other preference write", async () => {
     const result = await action.run({ theme: "light" });
 

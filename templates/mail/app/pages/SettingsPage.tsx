@@ -1278,7 +1278,7 @@ function SettingsRowsSkeleton({ groups }: { groups: readonly number[] }) {
 
 function ReadingSection() {
   const t = useT();
-  const { data: settings, isLoading } = useSettings();
+  const { data: settings, isLoading, refetch } = useSettings();
   const updateSettings = useUpdateSettings();
 
   if (isLoading) return <SettingsRowsSkeleton groups={[1]} />;
@@ -1342,7 +1342,7 @@ function ReadingSection() {
           settings.listSummariesBlocked === "no_ai_model" ? (
             <SummaryModelPrompt
               trackingSource="mail_list_summaries"
-              onConnected={() => updateSettings.mutate({ listSummaries: "on" })}
+              onConnected={() => void refetch()}
             />
           ) : null}
         </SettingsRow>

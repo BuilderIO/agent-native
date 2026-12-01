@@ -3,6 +3,7 @@ import {
   and,
   desc,
   eq,
+  exists,
   gte,
   inArray,
   isNotNull,
@@ -10,12 +11,17 @@ import {
   lt,
   lte,
   ne,
+  notExists,
   or,
   sql,
 } from "drizzle-orm";
 
 import type { InboxThreadItem } from "../../shared/inbox-threads.js";
-import type { ListSummariesStatus, UserSettings } from "../../shared/types.js";
+import type {
+  EmailMessage,
+  ListSummariesStatus,
+  UserSettings,
+} from "../../shared/types.js";
 import { getDb, schema } from "../db/index.js";
 import { resolveTextAutomationModelSettings } from "./automation-model.js";
 import { gmailGetThread } from "./google-api.js";
@@ -29,7 +35,8 @@ const MAX_ATTEMPTS = 3;
 const OWNERS_PER_PASS = 10;
 const THREADS_PER_OWNER = 4;
 const THREADS_PER_PASS = 12;
-const MIN_TIME_FOR_BATCH_MS = 25_000;
+const MIN_TIME_FOR_BATCH_MS = 35_000;
+const SUMMARY_TIME_MS = 25_000;
 const LINE_LOOKUP_CHUNK = 200;
 
 export type ListSummariesState = {
@@ -67,9 +74,7 @@ async function hasTextModel(ownerEmail: string): Promise<boolean> {
   return Boolean(model.engine || model.model);
 }
 
-export async function readListSummaries(
-  ownerEmail: string,
-): Promise<ListSummariesState> {
+async function readState(ownerEmail: string): Promise<ListSummariesState> {
   const [row = null] = await getDb()
     .select({
       enabled: settingsTable.enabled,
@@ -83,6 +88,15 @@ export async function readListSummaries(
   return row.blockedReason
     ? { status: "on", blocked: row.blockedReason }
     : { status: "on" };
+}
+
+export async function readListSummaries(
+  ownerEmail: string,
+): Promise<ListSummariesState> {
+  const state = await readState(ownerEmail);
+  if (!state.blocked || !(await hasTextModel(ownerEmail))) return state;
+  await setBlocked(normalizeOwner(ownerEmail), null);
+  return { status: state.status };
 }
 
 export function listSummariesSettings(
@@ -126,8 +140,12 @@ export async function writeListSummaries(
     : { status: "on" };
 }
 
-function lineKey(accountEmail: string, threadId: string): string {
-  return `${accountEmail.toLowerCase()}\n${threadId}`;
+function lineKey(
+  accountEmail: string,
+  threadId: string,
+  messageId: string,
+): string {
+  return `${accountEmail.toLowerCase()}\n${threadId}\n${messageId}`;
 }
 
 async function readListSummaryLines(
@@ -135,7 +153,7 @@ async function readListSummaryLines(
   items: readonly InboxThreadItem[],
 ): Promise<Map<string, string>> {
   const owner = normalizeOwner(ownerEmail);
-  const lines = new Map<string, { line: string; lastMessageId: string }>();
+  const lines = new Map<string, string>();
   for (let start = 0; start < items.length; start += LINE_LOOKUP_CHUNK) {
     const chunk = items.slice(start, start + LINE_LOOKUP_CHUNK);
     const rows = await getDb()
@@ -159,18 +177,13 @@ async function readListSummaryLines(
       )
       .limit(chunk.length * 4);
     for (const row of rows) {
-      lines.set(lineKey(row.accountEmail, row.threadId), row);
+      lines.set(
+        lineKey(row.accountEmail, row.threadId, row.lastMessageId),
+        row.line,
+      );
     }
   }
-  const byItem = new Map<string, string>();
-  for (const item of items) {
-    if (!item.accountEmail) continue;
-    const key = lineKey(item.accountEmail, item.threadId);
-    const stored = lines.get(key);
-    if (stored && stored.lastMessageId === item.id)
-      byItem.set(key, stored.line);
-  }
-  return byItem;
+  return lines;
 }
 
 export async function addListSummaryLines<
@@ -179,7 +192,7 @@ export async function addListSummaryLines<
     tabPreviews?: Record<string, InboxThreadItem[]>;
   },
 >(ownerEmail: string, result: T): Promise<T> {
-  const state = await readListSummaries(ownerEmail);
+  const state = await readState(ownerEmail);
   if (state.status !== "on") return result;
   const previews = result.tabPreviews ?? {};
   const lines = await readListSummaryLines(ownerEmail, [
@@ -189,7 +202,7 @@ export async function addListSummaryLines<
   if (lines.size === 0) return result;
   const withLine = (item: InboxThreadItem): InboxThreadItem => {
     const line = item.accountEmail
-      ? lines.get(lineKey(item.accountEmail, item.threadId))
+      ? lines.get(lineKey(item.accountEmail, item.threadId, item.id))
       : undefined;
     return line ? { ...item, summaryLine: line } : item;
   };
@@ -278,30 +291,60 @@ async function claim(candidate: Candidate): Promise<number | null> {
         eq(threads.id, candidate.id),
         eq(threads.latestMessageId, candidate.latestMessageId),
         claimable(now),
+        exists(
+          getDb()
+            .select({ one: sql`1` })
+            .from(settingsTable)
+            .where(
+              and(
+                eq(settingsTable.ownerEmail, threads.ownerEmail),
+                eq(settingsTable.enabled, 1),
+              ),
+            ),
+        ),
+        notExists(
+          getDb()
+            .select({ one: sql`1` })
+            .from(summaries)
+            .where(
+              and(
+                eq(summaries.ownerEmail, threads.ownerEmail),
+                eq(summaries.accountEmail, threads.accountEmail),
+                eq(summaries.threadId, threads.threadId),
+                eq(summaries.lastMessageId, candidate.latestMessageId),
+              ),
+            ),
+        ),
       ),
     )
     .returning({ attempts: threads.summaryAttempts });
   return row?.attempts ?? null;
 }
 
+type Settlement = "clear" | "release" | "skip" | "retry";
+
 async function settleClaim(
   candidate: Candidate,
-  outcome: { done: true } | { done: false; attempts: number },
+  attempts: number,
+  settlement: Settlement,
 ): Promise<void> {
-  const retryDelay = outcome.done
-    ? null
-    : (RETRY_DELAYS_MS[outcome.attempts - 1] ?? null);
+  const retryDelay = RETRY_DELAYS_MS[attempts - 1] ?? null;
+  const set =
+    settlement === "clear"
+      ? { summaryRetryAt: null }
+      : settlement === "release"
+        ? { summaryAttempts: attempts - 1, summaryRetryAt: null }
+        : settlement === "skip" || retryDelay === null
+          ? { summaryAttempts: MAX_ATTEMPTS, summaryRetryAt: null }
+          : { summaryRetryAt: Date.now() + retryDelay };
   await getDb()
     .update(threads)
-    .set(
-      outcome.done || retryDelay === null
-        ? { summaryAttempts: MAX_ATTEMPTS, summaryRetryAt: null }
-        : { summaryRetryAt: Date.now() + retryDelay },
-    )
+    .set(set)
     .where(
       and(
         eq(threads.id, candidate.id),
         eq(threads.summaryAttemptMessageId, candidate.latestMessageId),
+        eq(threads.summaryAttempts, attempts),
       ),
     );
 }
@@ -324,20 +367,27 @@ async function setBlocked(
     );
 }
 
-type ThreadOutcome = "summarized" | "failed" | "no_ai_model";
+type ThreadOutcome = "summarized" | "failed" | "no_ai_model" | "skipped";
+
+function receivedAt(message: Record<string, unknown>): string | null {
+  const internalDate = Number(message.internalDate);
+  return Number.isFinite(internalDate) && internalDate > 0
+    ? new Date(internalDate).toISOString()
+    : null;
+}
 
 async function summarizeCandidate(
   owner: string,
   candidate: Candidate,
   attempts: number,
   accessToken: string | undefined,
-  signal: AbortSignal | undefined,
+  context: PassContext,
 ): Promise<ThreadOutcome> {
   if (!accessToken) {
     console.warn(
       `[list-summaries] ${candidate.accountEmail} has no usable Google token.`,
     );
-    await settleClaim(candidate, { done: false, attempts });
+    await settleClaim(candidate, attempts, "retry");
     return "failed";
   }
   try {
@@ -347,45 +397,60 @@ async function summarizeCandidate(
       "full",
       undefined,
       "backfill",
-      signal,
+      context.signal,
     );
     if (!Array.isArray(thread.messages)) {
       throw new Error("Gmail returned the thread without its messages.");
     }
-    const messages = thread.messages
-      .map((message: Record<string, unknown>) =>
-        gmailToEmailMessage(
+    const messages: EmailMessage[] = thread.messages.map(
+      (message: Record<string, unknown>) => {
+        const email = gmailToEmailMessage(
           { ...message, _accountEmail: candidate.accountEmail },
           candidate.accountEmail,
-        ),
-      )
-      .sort(
-        (a: { date: string }, b: { date: string }) =>
-          new Date(a.date).getTime() - new Date(b.date).getTime(),
-      );
+        );
+        const date = receivedAt(message);
+        return date ? { ...email, date } : email;
+      },
+    );
+    if (messages.length === 0) {
+      await settleClaim(candidate, attempts, "skip");
+      return "skipped";
+    }
+    if (!messages.some((message) => message.labelIds?.includes("INBOX"))) {
+      await settleClaim(candidate, attempts, "clear");
+      return "skipped";
+    }
+    if (
+      Date.now() + SUMMARY_TIME_MS > context.deadlineAt ||
+      (await readState(owner)).status !== "on"
+    ) {
+      await settleClaim(candidate, attempts, "release");
+      return "skipped";
+    }
     const outcome = await summarizeThread({
       ownerEmail: owner,
       accountEmail: candidate.accountEmail,
       threadId: candidate.threadId,
       messages,
     });
-    if (outcome.ok || outcome.code === "nothing_to_summarize") {
-      await settleClaim(candidate, { done: true });
+    if (outcome.ok) {
+      await settleClaim(candidate, attempts, "clear");
       return "summarized";
     }
-    if (outcome.code === "no_ai_model") {
-      await settleClaim(candidate, { done: false, attempts });
-      return "no_ai_model";
+    if (outcome.code === "nothing_to_summarize") {
+      await settleClaim(candidate, attempts, "skip");
+      return "skipped";
     }
+    await settleClaim(candidate, attempts, "retry");
+    if (outcome.code === "no_ai_model") return "no_ai_model";
     console.warn(
       `[list-summaries] ${candidate.threadId} failed (${outcome.code}): ${outcome.message}`,
     );
-    await settleClaim(candidate, { done: false, attempts });
     return "failed";
   } catch (error) {
-    if (signal?.aborted) throw error;
+    if (context.signal?.aborted) throw error;
     console.warn(`[list-summaries] ${candidate.threadId} failed:`, error);
-    await settleClaim(candidate, { done: false, attempts });
+    await settleClaim(candidate, attempts, "retry");
     return "failed";
   }
 }
@@ -394,11 +459,11 @@ async function summarizeOwner(
   owner: string,
   enabledAt: number,
   limit: number,
-  signal: AbortSignal | undefined,
-): Promise<{ summarized: number; failed: number; blocked: boolean }> {
+  context: PassContext,
+): Promise<{ outcomes: ThreadOutcome[]; blocked: boolean }> {
   if (!(await hasTextModel(owner))) {
     await setBlocked(owner, "no_ai_model");
-    return { summarized: 0, failed: 0, blocked: true };
+    return { outcomes: [], blocked: true };
   }
   await setBlocked(owner, null);
   const candidates = await readCandidates(owner, enabledAt, limit);
@@ -407,7 +472,7 @@ async function summarizeOwner(
     const attempts = await claim(candidate);
     if (attempts !== null) claimed.push({ candidate, attempts });
   }
-  if (claimed.length === 0) return { summarized: 0, failed: 0, blocked: false };
+  if (claimed.length === 0) return { outcomes: [], blocked: false };
   const accounts = [
     ...new Set(claimed.map(({ candidate }) => candidate.accountEmail)),
   ];
@@ -427,18 +492,13 @@ async function summarizeOwner(
         candidate,
         attempts,
         tokenFor(candidate.accountEmail),
-        signal,
+        context,
       ),
     ),
   );
-  const summarized = outcomes.filter((o) => o === "summarized").length;
   const blocked = outcomes.includes("no_ai_model");
   if (blocked) await setBlocked(owner, "no_ai_model");
-  return {
-    summarized,
-    failed: outcomes.filter((o) => o === "failed").length,
-    blocked,
-  };
+  return { outcomes, blocked };
 }
 
 export async function runListSummaryPass(
@@ -482,14 +542,16 @@ export async function runListSummaryPass(
         ownerEmail,
         enabledAt,
         Math.min(THREADS_PER_OWNER, budget),
-        context.signal,
+        context,
       ),
     );
     result.owners += 1;
     if (owned.blocked) result.blockedOwners += 1;
-    result.summarized += owned.summarized;
-    result.failed += owned.failed;
-    budget -= owned.summarized + owned.failed;
+    result.summarized += owned.outcomes.filter(
+      (o) => o === "summarized",
+    ).length;
+    result.failed += owned.outcomes.filter((o) => o === "failed").length;
+    budget -= owned.outcomes.length;
   }
   return result;
 }
