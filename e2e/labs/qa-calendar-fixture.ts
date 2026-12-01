@@ -14,6 +14,7 @@ export async function prepareCalendarQaFixture(input: {
   now: Date;
   displayTimeZone: string | null;
   browserTimeZone: string;
+  reload: () => Promise<void>;
   seed: (
     seedInput: CalendarQaFixtureSeedInput,
   ) => Promise<CalendarQaFixtureSeedResult>;
@@ -29,6 +30,7 @@ export async function prepareCalendarQaFixture(input: {
   if (result.calendarCount === 0 && result.refused !== "connected-account") {
     throw new Error("Calendar QA fixture has no available calendar");
   }
+  await input.reload();
   return {
     prepared: true as const,
     anchorDate,

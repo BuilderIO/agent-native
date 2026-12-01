@@ -693,14 +693,11 @@ async function main() {
     }
     await shot(page, "before");
     if (emailLinkMode && !readOnlyMode && target.app === "calendar-2") {
-      let calendarFixture:
-        | Awaited<ReturnType<typeof prepareCalendarQaFixture>>
-        | undefined;
       await timed("prepare Calendar-2 QA calendar", async () => {
         const settings = await callAction<{
           displayTimeZones?: { id: string; role: string }[];
         }>(page, "get-calendar-view-settings", {}, "GET");
-        calendarFixture = await prepareCalendarQaFixture({
+        const calendarFixture = await prepareCalendarQaFixture({
           now: new Date(),
           displayTimeZone:
             settings.displayTimeZones?.find(({ role }) => role === "primary")
@@ -708,6 +705,15 @@ async function main() {
           browserTimeZone: await page.evaluate(
             () => Intl.DateTimeFormat().resolvedOptions().timeZone,
           ),
+          reload: async () => {
+            await page.reload({
+              waitUntil: "domcontentloaded",
+              timeout: 60_000,
+            });
+            await page
+              .waitForLoadState("networkidle", { timeout: 20_000 })
+              .catch(() => undefined);
+          },
           seed: (input) =>
             callAction<CalendarQaFixtureSeedResult>(
               page,
@@ -715,13 +721,13 @@ async function main() {
               input,
             ),
         });
+        receipt.calendarFixture = {
+          created: calendarFixture.created,
+          calendarCount: calendarFixture.calendarCount,
+          eventCount: calendarFixture.eventCount,
+          refused: calendarFixture.refused,
+        };
       });
-      receipt.calendarFixture = {
-        created: calendarFixture?.created,
-        calendarCount: calendarFixture?.calendarCount,
-        eventCount: calendarFixture?.eventCount,
-        refused: calendarFixture?.refused,
-      };
     }
     for (const [i, step] of (target.steps ?? []).entries()) {
       await timed(`step ${i + 1} ${JSON.stringify(step).slice(0, 120)}`, () =>

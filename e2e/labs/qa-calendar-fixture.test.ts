@@ -1,19 +1,54 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { prepareCalendarQaFixture } from "./qa-calendar-fixture.ts";
+import type {
+  CalendarQaFixtureSeedInput,
+  CalendarQaFixtureSeedResult,
+} from "./qa-calendar-fixture.ts";
 
 const now = new Date("2026-12-01T12:00:00.000Z");
+let prepareCalendarQaFixture:
+  | ((input: {
+      now: Date;
+      displayTimeZone: string | null;
+      browserTimeZone: string;
+      reload: () => Promise<void>;
+      seed: (
+        seedInput: CalendarQaFixtureSeedInput,
+      ) => Promise<CalendarQaFixtureSeedResult>;
+    }) => Promise<{
+      prepared: true;
+      anchorDate: string;
+      timeZone: string;
+      created: boolean;
+      calendarCount: number;
+      eventCount: number;
+      refused?: "connected-account";
+    }>)
+  | undefined;
+try {
+  ({ prepareCalendarQaFixture } = await import("./qa-calendar-fixture.ts"));
+} catch {}
 
-test("seeds an empty QA account using its display time zone", async () => {
+function fixtureHelper() {
+  assert.equal(typeof prepareCalendarQaFixture, "function");
+  return prepareCalendarQaFixture!;
+}
+
+test("seeds an empty QA account using its display time zone and reloads", async () => {
   let seedInput: unknown;
-  const result = await prepareCalendarQaFixture({
+  const operations: string[] = [];
+  const result = await fixtureHelper()({
     now,
     displayTimeZone: "America/Los_Angeles",
     browserTimeZone: "UTC",
     seed: async (input) => {
       seedInput = input;
+      operations.push("seed");
       return { created: true, calendarCount: 3, eventCount: 6 };
+    },
+    reload: async () => {
+      operations.push("reload");
     },
   });
 
@@ -21,6 +56,7 @@ test("seeds an empty QA account using its display time zone", async () => {
     anchorDate: "2026-12-01",
     timeZone: "America/Los_Angeles",
   });
+  assert.deepEqual(operations, ["seed", "reload"]);
   assert.deepEqual(result, {
     prepared: true,
     anchorDate: "2026-12-01",
@@ -33,10 +69,11 @@ test("seeds an empty QA account using its display time zone", async () => {
 
 test("uses the browser time zone when no display zone is configured", async () => {
   let seedInput: unknown;
-  await prepareCalendarQaFixture({
+  await fixtureHelper()({
     now,
     displayTimeZone: null,
     browserTimeZone: "America/Los_Angeles",
+    reload: async () => {},
     seed: async (input) => {
       seedInput = input;
       return { created: true, calendarCount: 3, eventCount: 6 };
@@ -51,10 +88,11 @@ test("uses the browser time zone when no display zone is configured", async () =
 
 test("fails clearly when fixture seeding leaves no calendar", async () => {
   await assert.rejects(
-    prepareCalendarQaFixture({
+    fixtureHelper()({
       now,
       displayTimeZone: "UTC",
       browserTimeZone: "UTC",
+      reload: async () => {},
       seed: async () => ({ created: false, calendarCount: 0, eventCount: 0 }),
     }),
     /Calendar QA fixture has no available calendar/,
@@ -62,10 +100,11 @@ test("fails clearly when fixture seeding leaves no calendar", async () => {
 });
 
 test("accepts a connected account without adding sample data", async () => {
-  const result = await prepareCalendarQaFixture({
+  const result = await fixtureHelper()({
     now,
     displayTimeZone: "UTC",
     browserTimeZone: "UTC",
+    reload: async () => {},
     seed: async () => ({
       created: false,
       calendarCount: 0,
