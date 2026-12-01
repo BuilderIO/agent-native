@@ -3778,6 +3778,17 @@ const messages: ToolkitAgentChatTranslation = {
   "connectAgent.copiedToast":
     "已复制提示词 — 粘贴到 Claude、ChatGPT、Codex 或你的代理中",
   "connectAgent.pillAriaLabel": "复制提示词以将此应用连接到你的代理",
+  "notifications.title": "通知",
+  "notifications.markAllRead": "全部标为已读",
+  "notifications.empty": "暂无通知。",
+  "notifications.browserPrompt": "有新通知时弹出系统提醒。",
+  "notifications.enableBrowser": "启用",
+  "notifications.dismiss": "关闭通知",
+  "notifications.unread_one": "{{count}} 条未读",
+  "notifications.unread_other": "{{count}} 条未读",
+  "notifications.severity.info": "信息",
+  "notifications.severity.warning": "警告",
+  "notifications.severity.critical": "严重",
 };
 
 export default messages;

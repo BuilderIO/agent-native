@@ -4301,6 +4301,22 @@ const messages: ToolkitAgentChatTranslation = {
   "connectAgent.copiedToast":
     "تم نسخ المطالبة — الصقها في Claude أو ChatGPT أو Codex أو وكيلك",
   "connectAgent.pillAriaLabel": "نسخ المطالبة لربط هذا التطبيق بوكيلك",
+  "notifications.title": "الإشعارات",
+  "notifications.markAllRead": "تعليم الكل كمقروء",
+  "notifications.empty": "لا توجد إشعارات بعد.",
+  "notifications.browserPrompt":
+    "احصل على تنبيه من النظام عند وصول إشعارات جديدة.",
+  "notifications.enableBrowser": "تفعيل",
+  "notifications.dismiss": "تجاهل الإشعار",
+  "notifications.unread_zero": "{{count}} غير مقروءة",
+  "notifications.unread_one": "{{count}} إشعار غير مقروء",
+  "notifications.unread_two": "{{count}} إشعاران غير مقروءين",
+  "notifications.unread_few": "{{count}} إشعارات غير مقروءة",
+  "notifications.unread_many": "{{count}} إشعارًا غير مقروء",
+  "notifications.unread_other": "{{count}} إشعار غير مقروء",
+  "notifications.severity.info": "معلومات",
+  "notifications.severity.warning": "تحذير",
+  "notifications.severity.critical": "حرج",
 };
 
 export default messages;
