@@ -146,6 +146,40 @@ describe("generateActionRegistryForProject", () => {
     }
   });
 
+  it("registers the Leave out actions in every app's registry and types", () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "an-action-registry-"));
+    try {
+      const actionsDir = path.join(root, "actions");
+      fs.mkdirSync(actionsDir);
+      fs.writeFileSync(path.join(root, ".gitignore"), "");
+      fs.writeFileSync(
+        path.join(actionsDir, "real-action.ts"),
+        `import { defineAction } from "@agent-native/core/action";\nexport default defineAction({ tool: { description: "ok", parameters: {} }, run: async () => ({ ok: true }) });\n`,
+      );
+
+      generateActionRegistryForProject(root);
+
+      const registry = fs.readFileSync(
+        path.join(root, ".generated", "actions-registry.ts"),
+        "utf-8",
+      );
+      const types = fs.readFileSync(
+        path.join(root, ".generated", "action-types.d.ts"),
+        "utf-8",
+      );
+      for (const name of ["context-leave-out-list", "context-leave-out-set"]) {
+        const specifier = `@agent-native/core/agent/context-xray/actions/${name}`;
+        expect(registry).toContain(`from "${specifier}";`);
+        expect(registry).toContain(`"${name}": `);
+        expect(types).toContain(
+          `"${name}": ActionEntry<typeof import("${specifier}")>;`,
+        );
+      }
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+
   it("refreshes the server registry when an action file changes it", async () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), "an-action-watch-"));
     const watcher = new EventEmitter() as EventEmitter & {

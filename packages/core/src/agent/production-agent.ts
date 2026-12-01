@@ -285,11 +285,11 @@ import {
   resolvePriorConnectionNote,
   type PriorConnectionNote,
 } from "./connection-required-note.js";
-import { loadContextLeaveOut } from "./context-xray/directives-store.js";
 import {
   buildSystemManifestSections,
   readContextXraySystemSections,
 } from "./context-xray/manifest.js";
+import { loadLeaveOutForRun } from "./context-xray/run-leave-out.js";
 import { AGENT_INTERNAL_CONTINUE_PROMPT } from "./continuation-prompt.js";
 import {
   AGENT_CHAT_BROWSER_SESSION_ID_FIELD,
@@ -16900,19 +16900,10 @@ export function createProductionAgentHandler(
       if (ownerEmail && !promptRunContext.owner) {
         promptRunContext.owner = ownerEmail;
       }
-      if (ownerEmail && typeof threadId === "string" && threadId.trim()) {
-        try {
-          promptRunContext.contextLeaveOut = await loadContextLeaveOut(
-            threadId.trim(),
-            ownerEmail,
-          );
-        } catch (error) {
-          console.warn(
-            "[context-xray] leave-out read skipped:",
-            error instanceof Error ? error.message : String(error),
-          );
-        }
-      }
+      promptRunContext.contextLeaveOut = await loadLeaveOutForRun(
+        ownerEmail,
+        threadId,
+      );
     }
 
     const isChainedBackgroundContinuation =
