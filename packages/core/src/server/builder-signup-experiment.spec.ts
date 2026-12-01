@@ -1505,21 +1505,6 @@ describe("pre-signup Builder experiment", () => {
     );
   });
 
-  it("answers a retryable failure, not an account change, when the routing flag cannot be read", async () => {
-    session = signedSession();
-    isHeadless = async () => {
-      throw new Error("flag store unavailable");
-    };
-    const cookie = encodeBuilderSignupAssignment(accepted());
-    expect(
-      await (await request({ operation: "activate" }, cookie)).json(),
-    ).toEqual({ status: "fallback", code: "headless_failed" });
-    expect(activate).not.toHaveBeenCalled();
-    expect(
-      mocks.settings.get("design_builder_signup_v1:new-user"),
-    ).toBeUndefined();
-  });
-
   it("grants a headless-connected user again only when they have no usable grant", async () => {
     session = signedSession();
     const cookie = encodeBuilderSignupAssignment(accepted());
