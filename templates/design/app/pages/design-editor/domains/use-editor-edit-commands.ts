@@ -44,6 +44,7 @@ import {
 import {
   overviewNudgeTargetsElement,
   overviewSelectionTargetsElement,
+  selectionIncludesLockedLayer,
 } from "../selection-state";
 import { type DesignFile } from "../types";
 import type { EditorActiveScreenAndGeometry } from "./use-editor-active-screen-and-geometry";
@@ -223,6 +224,7 @@ export function useEditorEditCommands({
   const { runtimeStructureInsertRevisionRef, selectionRevisionRef } =
     editorToolsAndVectors;
   const {
+    effectiveCodeLayerStateRef,
     selectedLayerTargetsRef,
     canEditActiveVisualScreen,
     applyLinkedComponentEdit,
@@ -744,6 +746,13 @@ export function useEditorEditCommands({
 
   const changeSelectedZIndex = useCallback(
     (mode: "forward" | "front" | "backward" | "back") => {
+      if (
+        selectionIncludesLockedLayer(
+          selectedLayerIdsState,
+          effectiveCodeLayerStateRef.current.lockedIds,
+        )
+      )
+        return;
       if (!canEditDesign && selectedLayerIdsState.length === 1) {
         const selectedId = selectedLayerIdsState[0]!;
         const owner = codeLayerOwnerByNodeIdRef.current.get(selectedId);
@@ -897,6 +906,13 @@ export function useEditorEditCommands({
   const handleNudgeSelection = useCallback(
     (direction: "up" | "right" | "down" | "left", largeStep: boolean) => {
       if (!activeFile) return;
+      if (
+        selectionIncludesLockedLayer(
+          selectedLayerIdsState,
+          effectiveCodeLayerStateRef.current.lockedIds,
+        )
+      )
+        return;
       return runNudgeSelection(
         {
           activeFile,
