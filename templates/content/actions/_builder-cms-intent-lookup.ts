@@ -1,6 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
 
-import { isBuilderCmsWritableModel } from "../shared/api.js";
 import { readBuilderCmsContentEntries } from "./_builder-cms-read-client.js";
 import type { BuilderCmsSourceEntry } from "./_builder-cms-source-adapter.js";
 import { BUILDER_CMS_EXECUTION_MARKER_FIELD } from "./_builder-cms-write-adapter.js";
@@ -73,9 +72,6 @@ export async function lookupBuilderCmsSafeModelIntent(args: {
 }) {
   if (!args.marker && !args.exactTitle) {
     throw new Error("Provide an exact execution marker or exact title.");
-  }
-  if (!isBuilderCmsWritableModel(args.model)) {
-    throw new Error(`Builder model ${args.model} doesn't take writes.`);
   }
   const result = await readBuilderCmsContentEntries({
     model: args.model,

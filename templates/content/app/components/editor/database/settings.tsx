@@ -480,7 +480,7 @@ export function builderSourceLiveWriteControlState(
 ) {
   const isBuilderSource = source?.sourceType === "builder-cms";
   const safeTarget =
-    isBuilderSource && isBuilderCmsWritableModel(source?.sourceTable);
+    isBuilderSource && isBuilderCmsWritableModel(source.sourceTable);
   const enabled = source?.capabilities.liveWritesEnabled === true;
   return {
     safeTarget,

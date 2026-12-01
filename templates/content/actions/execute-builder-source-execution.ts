@@ -1930,8 +1930,9 @@ export async function executeBuilderSourceExecutionWithDeps(
       throw new Error("Attach a Builder CMS source before executing a write.");
     }
     if (!isBuilderCmsWritableModel(source.sourceTable)) {
-      throw new Error(
+      fail(
         `Live Builder writes are only allowed for ${BUILDER_CMS_WRITABLE_MODELS_LABEL}.`,
+        { errorCode: "builder_model_not_writable", statusCode: 403 },
       );
     }
 

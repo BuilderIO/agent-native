@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, fail } from "@agent-native/core/action";
 import { assertAccess } from "@agent-native/core/sharing";
 import { and, eq, inArray, isNull, sql } from "drizzle-orm";
 import { z } from "zod";
@@ -296,8 +296,9 @@ export default defineAction({
       .from(schema.contentDatabaseSources)
       .where(and(...sourceFilters));
     if (!source) {
-      throw new Error(
+      fail(
         `Required-field setup is available only for ${BUILDER_CMS_WRITABLE_MODELS_LABEL}.`,
+        { errorCode: "builder_model_not_writable", statusCode: 403 },
       );
     }
 
