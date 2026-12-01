@@ -1448,18 +1448,22 @@ function readableSemanticNodeKind(node: MdxNode) {
 
 function fencedCodeFromMarkdown(markdown: string) {
   const trimmed = markdown.trim();
-  const code = trimmed.match(
-    /^(?<fence>`{3,}|~{3,})[^\n]*\n(?<code>[\s\S]*?)\n\k<fence>$/,
-  )?.groups?.code;
-  return code ?? trimmed;
+  const match = trimmed.match(
+    /^(?<fence>(?<mark>[`~])\k<mark>{2,})[^\n]*\n(?:(?<code>[\s\S]*?)\n)?[ \t]*\k<fence>\k<mark>*$/,
+  );
+  if (!match) return trimmed;
+  return match.groups?.code ?? "";
 }
 
-function codeFence(code: string) {
+function codeFence(code: string, language: string) {
+  const mark = language.includes("`") ? "~" : "`";
   const longestRun = Math.max(
     0,
-    ...(code.match(/`+/g) ?? []).map((run) => run.length),
+    ...(code.match(mark === "`" ? /`+/g : /~+/g) ?? []).map(
+      (run) => run.length,
+    ),
   );
-  return "`".repeat(Math.max(3, longestRun + 1));
+  return mark.repeat(Math.max(3, longestRun + 1));
 }
 
 interface ReadableEditableSegment {
@@ -1472,7 +1476,7 @@ function readableCodeBlockMarkdown(options: Record<string, unknown>) {
   const language =
     typeof options.language === "string" ? options.language.trim() : "";
   const code = textValue(options.code).trimEnd();
-  const fence = codeFence(code);
+  const fence = codeFence(code, language);
   return code ? `${fence}${language}\n${code}\n${fence}` : "";
 }
 
@@ -1766,7 +1770,10 @@ async function mergeReadableBodyToBuilderBlocks(args: {
       const options = ensureComponentOptions(segment.block, "Video");
       Object.keys(options).forEach((key) => delete options[key]);
       Object.assign(options, componentOptions(converted));
-    } else {
+    } else if (
+      fencedCodeFromMarkdown(nextMarkdown) !==
+      fencedCodeFromMarkdown(segment.baseline)
+    ) {
       const options = ensureComponentOptions(
         segment.block,
         componentName(segment.block) ?? "Code Block",
@@ -3175,14 +3182,20 @@ export async function builderMdxToBuilderBlocks(args: {
   };
 }
 
+const HTML_ENTITY_TEXT: Record<string, string> = {
+  nbsp: " ",
+  amp: "&",
+  lt: "<",
+  gt: ">",
+  quot: '"',
+  "#39": "'",
+};
+
 function decodeHtmlEntities(value: string) {
-  return value
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'");
+  return value.replace(
+    /&(nbsp|amp|lt|gt|quot|#39);/g,
+    (entity, name: string) => HTML_ENTITY_TEXT[name] ?? entity,
+  );
 }
 
 function stripHtml(value: string) {
@@ -3361,8 +3374,8 @@ function escapeHtml(value: string) {
 }
 
 const INLINE_LINK = /\[([^\]]+)\]\(([^)]+)\)/g;
-const INLINE_CODE_PLACEHOLDER = /\uE000(\d+)\uE001/g;
-const INLINE_ESCAPE_PLACEHOLDER = /\uE002(\d+)\uE003/g;
+const INLINE_HELD_PLACEHOLDER = /\uE000(\d+)\uE001|\uE002(\d+)\uE003/g;
+const INLINE_HELD_MARKER = /[\uE000-\uE003]/;
 const ESCAPABLE_MARKDOWN_CHARACTER =
   /^(?:&(?:amp|lt|gt|quot);|[!#$%'()*+,\-./:;=?@[\\\]^_`{|}~])/;
 const CONTENT_INLINE_SPAN =
@@ -3406,6 +3419,13 @@ function holdInlineCodeAndEscapes(value: string) {
       value.charAt(index) === "\\"
         ? ESCAPABLE_MARKDOWN_CHARACTER.exec(value.slice(index + 1))?.[0]
         : undefined;
+    const character = value.charAt(index);
+    if (INLINE_HELD_MARKER.test(character)) {
+      escapes.push(character);
+      text += `\uE002${escapes.length - 1}\uE003`;
+      index += 1;
+      continue;
+    }
     if (escaped) {
       escapes.push(escaped);
       text += `\uE002${escapes.length - 1}\uE003`;
@@ -3434,21 +3454,17 @@ function holdInlineCodeAndEscapes(value: string) {
   return { text, code, escapes };
 }
 
-function restoreInlineCode(
+function restoreHeldInline(
   value: string,
-  code: readonly HeldInlineCode[],
-  part: keyof HeldInlineCode,
+  held: { code: readonly HeldInlineCode[]; escapes: readonly string[] },
+  codePart: keyof HeldInlineCode,
 ) {
   return value.replace(
-    INLINE_CODE_PLACEHOLDER,
-    (_match, index: string) => itemAt(code, Number(index))?.[part] ?? "",
-  );
-}
-
-function restoreInlineEscapes(value: string, escapes: readonly string[]) {
-  return value.replace(
-    INLINE_ESCAPE_PLACEHOLDER,
-    (_match, index: string) => itemAt(escapes, Number(index)) ?? "",
+    INLINE_HELD_PLACEHOLDER,
+    (_match, codeIndex: string | undefined, escapeIndex: string | undefined) =>
+      codeIndex === undefined
+        ? (itemAt(held.escapes, Number(escapeIndex)) ?? "")
+        : (itemAt(held.code, Number(codeIndex))?.[codePart] ?? ""),
   );
 }
 
@@ -3472,17 +3488,22 @@ function inlineMarkdownToHtml(
     )
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
     .replace(/\*([^*\s](?:[^*]*[^*\s])?)\*/g, "<em>$1</em>")
-    .replace(/_([^_]+)_/g, "<em>$1</em>")
+    .replace(
+      /(^|[^\p{L}\p{N}_])_([^_\s](?:[^_]*[^_\s])?)_(?![\p{L}\p{N}_])/gu,
+      "$1<em>$2</em>",
+    )
+    .replace(/~~([^~\s](?:[^~]*[^~\s])?)~~/g, "<s>$1</s>")
     .replace(INLINE_LINK, (_match, label: string, destination: string) => {
-      const href = restoreInlineEscapes(
-        restoreInlineCode(destination.trim(), held.code, "source"),
-        held.escapes,
+      const href = restoreHeldInline(
+        destination.trim(),
+        held,
+        "source",
       ).replace(/&#(42|95);/g, (_entity: string, code: string) =>
         String.fromCharCode(Number(code)),
       );
       const hasScheme = /^[a-z][a-z\d+.-]*:/i.test(href);
       const hasSafeScheme = /^(?:https?:\/\/|mailto:|tel:)/i.test(href);
-      const isNetworkPath = /^(?:\/\/|\\\\)/.test(href);
+      const isNetworkPath = /^[\\/][\\/]/.test(href);
       const hasControlCharacter = /[\u0000-\u001f\u007f]/.test(href);
       const hasPlaceholder = /[\uE000-\uE003]/.test(href);
       if (
@@ -3496,10 +3517,7 @@ function inlineMarkdownToHtml(
       }
       return `<a href="${href}">${label}</a>`;
     });
-  return restoreInlineEscapes(
-    restoreInlineCode(html, held.code, "html"),
-    held.escapes,
-  );
+  return restoreHeldInline(html, held, "html");
 }
 
 type MarkdownListNode = {

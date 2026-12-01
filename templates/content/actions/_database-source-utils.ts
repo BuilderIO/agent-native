@@ -4581,13 +4581,49 @@ function htmlMediaAttribute(tag: string, name: string) {
   return match?.[1] ?? match?.[2] ?? null;
 }
 
+function normalizeUnsourcedBuilderCreateProseImages(prose: string) {
+  return prose.replace(
+    /(`+)(?:(?!\n[ \t]*\n)[\s\S])*?\1|<img\b[^>]*\/?\s*>/gi,
+    (tag) => {
+      if (tag.startsWith("`")) return tag;
+      const src = htmlMediaAttribute(tag, "src");
+      if (!src) return tag;
+      const alt = htmlMediaAttribute(tag, "alt") ?? "";
+      return `![${alt.replace(/]/g, "\\]")}](${src.replace(/\)/g, "%29")})`;
+    },
+  );
+}
+
 function normalizeUnsourcedBuilderCreateMdx(content: string) {
-  return content.replace(/<img\b[^>]*\/?\s*>/gi, (tag) => {
-    const src = htmlMediaAttribute(tag, "src");
-    if (!src) return tag;
-    const alt = htmlMediaAttribute(tag, "alt") ?? "";
-    return `![${alt.replace(/]/g, "\\]")}](${src.replace(/\)/g, "%29")})`;
-  });
+  const output: string[] = [];
+  let prose: string[] = [];
+  let fence: { mark: string; length: number } | null = null;
+  const flushProse = () => {
+    if (!prose.length) return;
+    output.push(normalizeUnsourcedBuilderCreateProseImages(prose.join("\n")));
+    prose = [];
+  };
+  for (const line of content.split("\n")) {
+    const marker = /^\s*(`{3,}|~{3,})/.exec(line)?.[1];
+    if (fence) {
+      output.push(line);
+      if (
+        marker?.charAt(0) === fence.mark &&
+        marker.length >= fence.length &&
+        line.trim() === marker
+      ) {
+        fence = null;
+      }
+    } else if (marker) {
+      flushProse();
+      output.push(line);
+      fence = { mark: marker.charAt(0), length: marker.length };
+    } else {
+      prose.push(line);
+    }
+  }
+  flushProse();
+  return output.join("\n");
 }
 
 export async function builderBodyChangeForUnsourcedLocalCreate(args: {
