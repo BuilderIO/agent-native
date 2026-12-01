@@ -92,6 +92,31 @@ describe("resolveWorkspaceLink deploy-shape matrix", () => {
         );
       });
 
+      it("app path joins an in-app path onto the app address", () => {
+        const mount = new URL(shape.calendar).pathname.replace(/\/$/, "");
+        expect(
+          expectUrl(context, {
+            kind: "app-path",
+            appId: "calendar",
+            path: "/events/42?view=week",
+          }),
+        ).toBe(`${shape.calendar}/events/42?view=week`);
+        expect(
+          expectUrl(context, {
+            kind: "app-path",
+            appId: "calendar",
+            path: `${mount}/events/42`,
+          }),
+        ).toBe(`${shape.calendar}/events/42`);
+        expect(
+          expectUrl(context, {
+            kind: "app-path",
+            appId: "calendar",
+            path: "/",
+          }),
+        ).toBe(shape.calendar);
+      });
+
       it("Dispatch pages hang off the Dispatch address", () => {
         expect(
           expectUrl(context, { kind: "dispatch-page", page: "apps" }),

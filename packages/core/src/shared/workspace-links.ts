@@ -45,6 +45,7 @@ export type WorkspaceLink =
   | { kind: "app-base"; appId: string }
   | { kind: "app-home"; appId: string }
   | { kind: "app-mcp"; appId: string }
+  | { kind: "app-path"; appId: string; path: string }
   | { kind: "dispatch-page"; page: DispatchPage }
   | { kind: "dispatch-app-page"; appId: string; childPath?: string };
 
@@ -204,6 +205,14 @@ export function resolveWorkspaceLink(
     }
     case "app-mcp":
       return { ok: true, url: join(address, "mcp") };
+    case "app-path": {
+      const child = childRoute(address, link.path);
+      if (!child.ok) return fail("invalid-child-path", app.id);
+      return {
+        ok: true,
+        url: child.route === "/" ? join(address) : join(address, child.route),
+      };
+    }
     case "dispatch-app-page": {
       const dispatch = findDispatchApp(context.apps);
       if (!dispatch) return fail("no-dispatch");

@@ -731,38 +731,31 @@ function applyWorkspaceAppMetadataOverride(
 // user's session cookie (`path: "/"`). Only trusted, workspace-owner-authored
 // code belongs here; changes to authorship, content trust, or sharing require
 // an explicit auth, origin, or sandbox boundary before this invariant changes.
-//
 function workspaceAppUrl(mountPath: string): string | null {
-  const root = workspaceRootUrl();
-  if (!root) return null;
-  const mount = mountPath.replace(/\/+$/, "");
-  root.pathname = `${root.pathname.replace(/\/+$/, "")}${mount.startsWith("/") ? mount : `/${mount}`}`;
-  root.search = "";
-  root.hash = "";
-  return root.toString().replace(/\/+$/, "");
+  return workspaceAppAddress(workspaceOrigin(), mountPath);
 }
 
-function workspaceRootUrl(): URL | null {
+function workspaceAppAddress(
+  origin: string | null,
+  mountPath: string,
+): string | null {
+  if (!origin) return null;
+  const mount = mountPath.replace(/\/+$/, "");
+  return `${origin}${mount.startsWith("/") ? mount : `/${mount}`}`;
+}
+
+function workspaceOrigin(): string | null {
   const gateway = workspaceGatewayOriginUrl();
-  if (gateway) return withoutDispatchBasePath(gateway);
+  if (gateway) return gateway.origin;
 
   const base = resolveAppRuntimeUrl();
   if (!base) return null;
   try {
-    return withoutDispatchBasePath(new URL(projectEnvironmentUrl(base)));
+    return new URL(projectEnvironmentUrl(base)).origin;
   } catch {
     // coercion-ok: an unparseable runtime URL leaves the address absent.
     return null;
   }
-}
-
-function withoutDispatchBasePath(url: URL): URL {
-  const basePath = getConfiguredAppBasePath();
-  const pathname = url.pathname.replace(/\/+$/, "");
-  if (basePath && (pathname === basePath || pathname.endsWith(basePath))) {
-    url.pathname = pathname.slice(0, pathname.length - basePath.length) || "/";
-  }
-  return url;
 }
 
 function workspaceGatewayBaseUrl(): URL | null {
@@ -823,10 +816,10 @@ function workspaceAppLink(
   mountPath: string,
   explicitUrl?: unknown,
 ): string | null {
-  workspaceRootUrl();
+  const origin = workspaceOrigin();
   const urlValue = typeof explicitUrl === "string" ? explicitUrl.trim() : "";
   if (!urlValue || urlValue.startsWith("/")) {
-    return workspaceAppUrl(urlValue || mountPath);
+    return workspaceAppAddress(origin, urlValue || mountPath);
   }
   const resolved = new URL(projectEnvironmentUrl(new URL(urlValue).toString()));
   if (resolved.protocol !== "http:" && resolved.protocol !== "https:") {
