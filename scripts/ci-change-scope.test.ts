@@ -4613,6 +4613,21 @@ test("selects the feedback proof contract test when CI changes", () => {
   assert.deepEqual(scope.scriptTests, ["scripts/feedback-fix-proof.test.ts"]);
 });
 
+test("selects the prebuild skip test when what the desktop install depends on changes", () => {
+  for (const path of [
+    ".github/actions/setup-pnpm/action.yml",
+    ".github/actions/build-agent-native-desktop/action.yml",
+    "packages/desktop-app/electron-builder.yml",
+    "pnpm-lock.yaml",
+  ]) {
+    assert.deepEqual(
+      classifyChangedPaths([path]).scriptTests,
+      ["scripts/setup-pnpm-prebuild-skip.test.ts"],
+      path,
+    );
+  }
+});
+
 test("runs the change-scope test when the selector or its test changes", () => {
   for (const path of [
     "scripts/ci-change-scope.ts",
@@ -4939,6 +4954,7 @@ test(
         "scripts/deploy-alerts-workflow.test.ts",
         "scripts/package-release-workflow.test.ts",
         "scripts/feedback-fix-proof.test.ts",
+        "scripts/setup-pnpm-prebuild-skip.test.ts",
         "scripts/qa-deploy-paths-lib.ts",
         "scripts/design-e2e-regression-pins.ts",
         "scripts/design-e2e-spec-selection.ts",

@@ -65,6 +65,12 @@ const RELATED_SCRIPT_TESTS = new Map<string, string | readonly string[]>([
   ["scripts/netlify-production-sites.json", HOSTED_BUILDER_SIGNUP_TEST],
   ["scripts/netlify-site-hosts.json", HOSTED_BUILDER_SIGNUP_TEST],
   ...[
+    ".github/actions/setup-pnpm/action.yml",
+    ".github/actions/build-agent-native-desktop/action.yml",
+    "packages/desktop-app/electron-builder.yml",
+    "pnpm-lock.yaml",
+  ].map((path) => [path, "scripts/setup-pnpm-prebuild-skip.test.ts"] as const),
+  ...[
     "analytics",
     "assets",
     "brain",
