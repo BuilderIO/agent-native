@@ -11,6 +11,10 @@ const sessionState = vi.hoisted(() => ({
   current: null as { email: string } | null,
 }));
 const embedState = vi.hoisted(() => ({ token: false, mcpAppWidget: false }));
+const roleState = vi.hoisted(() => ({
+  studio: false,
+  role: undefined as string | null | undefined,
+}));
 const useGuidedQuestionFlowMock = vi.hoisted(() =>
   vi.fn(() => ({ questions: [] })),
 );
@@ -18,6 +22,12 @@ const useGuidedQuestionFlowMock = vi.hoisted(() =>
 vi.mock("@agent-native/core/client/hooks", async (importOriginal) => ({
   ...(await importOriginal<object>()),
   useSession: () => ({ session: sessionState.current, isLoading: false }),
+  useActionQuery: () => ({
+    data: roleState.role === undefined ? undefined : { role: roleState.role },
+  }),
+}));
+vi.mock("@agent-native/core/client/feature-flags", () => ({
+  useFeatureFlag: () => roleState.studio,
 }));
 vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
@@ -37,8 +47,16 @@ vi.mock("@agent-native/core/client/agent-chat", async (importOriginal) => ({
 }));
 vi.mock("@agent-native/toolkit/app/chat", async (importOriginal) => ({
   ...(await importOriginal<object>()),
-  AgentSidebar: ({ children }: { children?: React.ReactNode }) => (
-    <div data-testid="agent-sidebar">{children}</div>
+  AgentSidebar: ({
+    children,
+    enabled = true,
+  }: {
+    children?: React.ReactNode;
+    enabled?: boolean;
+  }) => (
+    <div data-testid="agent-sidebar" data-enabled={String(enabled)}>
+      {children}
+    </div>
   ),
 }));
 vi.mock(
@@ -86,6 +104,8 @@ afterEach(async () => {
   sessionState.current = null;
   embedState.token = false;
   embedState.mcpAppWidget = false;
+  roleState.studio = false;
+  roleState.role = undefined;
   useGuidedQuestionFlowMock.mockClear();
 });
 
@@ -271,3 +291,26 @@ describe.each([620, 1100])("in a %ipx-wide MCP App widget pane", (width) => {
     expect(main.parentElement?.parentElement).toBe(shell);
   });
 });
+
+it.each([
+  ["commenter", "false"],
+  [null, "false"],
+  ["editor", "true"],
+  ["owner", "true"],
+])(
+  "with an-studio on, a %s role gets the agent sidebar enabled=%s",
+  async (role, enabled) => {
+    sessionState.current = { email: "person@example.com" };
+    embedState.token = true;
+    roleState.studio = true;
+    roleState.role = role;
+
+    await renderEditorRoute();
+
+    expect(
+      container
+        .querySelector('[data-testid="agent-sidebar"]')
+        ?.getAttribute("data-enabled"),
+    ).toBe(enabled);
+  },
+);
