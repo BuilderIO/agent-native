@@ -85,3 +85,53 @@ describe("ExportSettingsPanel remove-row affordance", () => {
     expect(container.querySelector(REMOVE)).toBeNull();
   });
 });
+
+describe("ExportSettingsPanel custom scale", () => {
+  it("lets the field be cleared and retyped from zero", async () => {
+    const container = document.createElement("div");
+    document.body.append(container);
+    const root = createRoot(container);
+    const onExport = vi.fn();
+    await act(async () => {
+      root.render(
+        <TooltipProvider>
+          <ExportSettingsPanel
+            value={{ scale: 1.5, format: "png", suffix: "" }}
+            onChange={vi.fn()}
+            onExport={onExport}
+          />
+        </TooltipProvider>,
+      );
+    });
+    const input = container.querySelector<HTMLInputElement>(
+      'input[type="number"]',
+    );
+    const valueProperty = Object.getOwnPropertyDescriptor(
+      HTMLInputElement.prototype,
+      "value",
+    );
+    if (!input || !valueProperty?.set) throw new Error("no custom scale input");
+    const setValue = valueProperty.set;
+    const type = (text: string) =>
+      act(async () => {
+        setValue.call(input, text);
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+      });
+
+    await type("");
+    expect(input.value).toBe("");
+    await type("0");
+    expect(input.value).toBe("0");
+    await type("0.5");
+    const exportButton = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent === "Export",
+    );
+    await act(async () => exportButton?.click());
+    expect(onExport).toHaveBeenCalledWith([
+      { scale: 0.5, format: "png", suffix: "" },
+    ]);
+
+    await act(async () => root.unmount());
+    container.remove();
+  });
+});

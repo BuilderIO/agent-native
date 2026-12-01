@@ -23,6 +23,7 @@ async function listVersions(page: Page, designId: string) {
       id: string;
       source: string;
       fileCount: number;
+      screenCount: number;
     }>;
   };
 }
@@ -156,7 +157,10 @@ test("an editor checkpoint survives reopening the editor, and restoring it bring
   await expect
     .poll(async () =>
       (await listVersions(page, designId)).versions.some(
-        (version) => version.source === "editor" && version.fileCount === 3,
+        (version) =>
+          version.source === "editor" &&
+          version.fileCount === 3 &&
+          version.screenCount === 2,
       ),
     )
     .toBe(true);
@@ -170,7 +174,7 @@ test("an editor checkpoint survives reopening the editor, and restoring it bring
   await openHistory(page);
   await page
     .getByRole("button")
-    .filter({ hasText: /3 screens/ })
+    .filter({ hasText: /2 screens/ })
     .first()
     .click();
   const restoreButton = page.getByRole("button", {

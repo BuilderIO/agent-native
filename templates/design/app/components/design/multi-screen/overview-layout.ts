@@ -65,6 +65,65 @@ export function getFocusedLineupScale(args: {
   return Math.max(args.minScale, Math.min(args.maxScale, fit));
 }
 
+const LINEUP_FIT_GUTTER = { x: 180, y: 96 };
+
+export interface LineupFitViewport {
+  width: number;
+  height: number;
+  insetLeft: number;
+  insetRight: number;
+}
+
+export function getLineupFitScale(args: {
+  bounds: { width: number; height: number };
+  viewport: LineupFitViewport;
+  scale: number;
+  minScale: number;
+}): number {
+  const { bounds, viewport, scale, minScale } = args;
+  const availableWidth = Math.max(
+    0,
+    viewport.width - viewport.insetLeft - viewport.insetRight,
+  );
+  const widthFit =
+    bounds.width > 0
+      ? Math.max(
+          minScale,
+          (availableWidth - LINEUP_FIT_GUTTER.x) / bounds.width,
+        )
+      : scale;
+  const heightFit =
+    bounds.height > 0
+      ? Math.max(
+          minScale,
+          (viewport.height - LINEUP_FIT_GUTTER.y) / bounds.height,
+        )
+      : scale;
+  return Math.min(scale, widthFit, heightFit);
+}
+
+export function getLineupFitOrigin(args: {
+  bounds: { width: number; height: number };
+  viewport: LineupFitViewport;
+  scale: number;
+  anchorOverflowTopLeft: boolean;
+}): Point {
+  const { bounds, viewport, scale } = args;
+  const availableWidth = Math.max(
+    0,
+    viewport.width - viewport.insetLeft - viewport.insetRight,
+  );
+  const centred = {
+    x: viewport.insetLeft + (availableWidth - bounds.width * scale) / 2,
+    y: (viewport.height - bounds.height * scale) / 2,
+  };
+  if (!args.anchorOverflowTopLeft) return centred;
+  return {
+    x: Math.max(centred.x, viewport.insetLeft),
+    y: Math.max(centred.y, 0),
+  };
+}
+
 /**
  * Margin a widget leaves around the artboard it fits: roomy in a wide pane,
  * thin in a narrow one, where a fixed margin would leave only a sliver.

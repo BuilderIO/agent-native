@@ -7654,7 +7654,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       if (NON_SELECTABLE_TAGS.indexOf(node.tagName.toLowerCase()) !== -1) {
         return;
       }
-      var target = selectionTargetForHit(node);
+      var target = selectionTargetForHit(node, deep);
       if (target && scope) {
         if (scope.contains(target)) {
           target = containerScopeAncestor(target, scope);
@@ -7669,28 +7669,35 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         isBoardRootMarqueeSurface(target) ||
         isOverlayElement(target) ||
         isLayerInteractionBlocked(target) ||
-        seen.has(target) ||
-        isTemplateCloneElement(target, templateSiblingsByParent) ||
-        isPaddedAwayFromView(target)
+        seen.has(target)
       ) {
         return;
       }
       seen.add(target);
+      if (
+        isTemplateCloneElement(target, templateSiblingsByParent) ||
+        !isMarqueeCandidateVisible(target)
+      ) {
+        return;
+      }
       elements.push(target);
     });
     return elements;
   }
 
-  function isPaddedAwayFromView(el: Element): boolean {
-    var rect = el.getBoundingClientRect();
+  function isMarqueeCandidateVisible(el: Element): boolean {
+    var hasVisibilityCheck = typeof el.checkVisibility === "function";
     if (
-      rect.width >= MIN_SELECTABLE_EXTENT_PX &&
-      rect.height >= MIN_SELECTABLE_EXTENT_PX
+      hasVisibilityCheck &&
+      el.checkVisibility({ visibilityProperty: true, checkVisibilityCSS: true })
     ) {
-      return false;
+      return true;
     }
     var cs = window.getComputedStyle(el);
-    return cs.display === "none" || cs.visibility === "hidden";
+    return (
+      cs.visibility === "visible" &&
+      (cs.display === "contents" || (!hasVisibilityCheck && hasLayoutBox(el)))
+    );
   }
 
   function readSelectablePoint(raw: unknown): SelectablePoint | null {
@@ -8316,8 +8323,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   var activeMarqueeSelection: {
     startX: number;
     startY: number;
-    additive: boolean;
-    deep: boolean;
+    shiftKey: boolean;
+    metaKey: boolean;
+    ctrlKey: boolean;
     scope?: Element | null;
     selectedBefore: Element | null;
     passiveBefore: Element[];
@@ -8347,6 +8355,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   var textEditInspectorFocused = false;
   var activeTextEditOriginalMinWidth = "";
   var activeTextEditOriginalMinHeight = "";
+  var activeTextEditDirty = false;
   var finishActiveTextEdit: ((commit: boolean) => void) | null = null;
   var pendingRuntimeDocumentUpdate: {
     html: string;
@@ -15086,7 +15095,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   function postElementMarqueeSelect(
     elements: Element[],
     additive: boolean,
-    e,
+    modifiers: Pick<MouseEvent, "shiftKey" | "metaKey" | "ctrlKey"> | undefined,
     final?: boolean,
     infoCache?: Map<Element, unknown> | null,
     lightInfoCache?: Map<Element, unknown> | null,
@@ -15116,11 +15125,11 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         }),
         intent: {
           additive: additive,
-          range: Boolean(e && e.shiftKey),
+          range: Boolean(modifiers?.shiftKey),
           source: "marquee",
-          shiftKey: Boolean(e && e.shiftKey),
-          metaKey: Boolean(e && e.metaKey),
-          ctrlKey: Boolean(e && e.ctrlKey),
+          shiftKey: Boolean(modifiers?.shiftKey),
+          metaKey: Boolean(modifiers?.metaKey),
+          ctrlKey: Boolean(modifiers?.ctrlKey),
           final: final === true,
         },
       },
@@ -15130,6 +15139,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
 
   function updateMarqueeSelection(e, final?: boolean): void {
     if (!activeMarqueeSelection) return;
+    var { shiftKey, metaKey, ctrlKey, selectedBefore, passiveBefore } =
+      activeMarqueeSelection;
     var rect = marqueeRectFromPoints(
       activeMarqueeSelection.startX,
       activeMarqueeSelection.startY,
@@ -15144,7 +15155,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
 
     if (!activeMarqueeSelection.candidates) {
       var collected = collectSelectableElements(
-        activeMarqueeSelection.deep,
+        metaKey || ctrlKey,
         activeMarqueeSelection.scope,
       );
       activeMarqueeSelection.candidates = collected;
@@ -15168,10 +15179,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         hitElements.push(candidates[index]!);
       }
     }
-    var { additive, selectedBefore, passiveBefore } = activeMarqueeSelection;
     paintMarqueeSelection(
-      hitElements[hitElements.length - 1] || (additive ? selectedBefore : null),
-      additive
+      hitElements[hitElements.length - 1] || (shiftKey ? selectedBefore : null),
+      shiftKey
         ? (selectedBefore ? [selectedBefore] : []).concat(
             passiveBefore,
             hitElements,
@@ -15189,8 +15199,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     activeMarqueeSelection.lastReportedElements = hitElements;
     postElementMarqueeSelect(
       hitElements,
-      activeMarqueeSelection.additive,
-      e,
+      shiftKey,
+      activeMarqueeSelection,
       final,
       activeMarqueeSelection.infoCache,
       activeMarqueeSelection.lightInfoCache,
@@ -15202,7 +15212,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     if (activeTextEditEl && !exitStaleTextEditSession()) return;
     clearActiveMarqueeSelection();
     var events = dragEventNames(e);
-    var additive = Boolean(e && e.shiftKey);
     var selectedBefore = selectedEl;
     var passiveBefore = passiveSelectionEls;
     function onCancel() {
@@ -15284,8 +15293,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     activeMarqueeSelection = {
       startX: e.clientX,
       startY: e.clientY,
-      additive: additive,
-      deep: Boolean(e && (e.metaKey || e.ctrlKey)),
+      shiftKey: Boolean(e.shiftKey),
+      metaKey: Boolean(e.metaKey),
+      ctrlKey: Boolean(e.ctrlKey),
       scope: scope || null,
       selectedBefore,
       passiveBefore,
@@ -18076,6 +18086,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       {
         type: "text-editing-state",
         active: !!active,
+        dirty: !!active && activeTextEditDirty,
         selector,
         sourceId: el ? getSourceId(el) || undefined : undefined,
         hasRange,
@@ -18095,6 +18106,15 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
 
   function insertPlainTextAtSelection(text: string): boolean {
     if (!text) return false;
+    var lines = text.split(/\r\n|\r|\n/);
+    for (var i = 0; i < lines.length; i += 1) {
+      if (i > 0 && !insertLineBreak()) return false;
+      if (lines[i] && !insertTextRunAtSelection(lines[i])) return false;
+    }
+    return true;
+  }
+
+  function insertTextRunAtSelection(text: string): boolean {
     if (
       document.queryCommandSupported &&
       document.queryCommandSupported("insertText")
@@ -18122,18 +18142,34 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     return textNode.isConnected === true;
   }
 
-  function insertLineBreak(): void {
+  function selectionPreservesNewlines(): boolean {
+    var node = window.getSelection()?.anchorNode;
+    var el =
+      node && node.nodeType === 1 ? (node as Element) : node?.parentElement;
+    if (!el) return false;
+    return /^(pre|pre-wrap|pre-line|break-spaces)$/.test(
+      window.getComputedStyle(el).whiteSpace,
+    );
+  }
+
+  function insertLineBreak(): boolean {
+    if (selectionPreservesNewlines()) return insertTextRunAtSelection("\n");
     if (
       document.queryCommandSupported &&
-      document.queryCommandSupported("insertText")
+      document.queryCommandSupported("insertLineBreak")
     ) {
-      document.execCommand("insertText", false, "\n");
-      return;
+      var executed = false;
+      try {
+        executed = document.execCommand("insertLineBreak") === true;
+      } catch (_err) {
+        executed = false;
+      }
+      if (executed) return true;
     }
     var selection: Selection | null = window.getSelection
       ? window.getSelection()
       : null;
-    if (!selection || selection.rangeCount === 0) return;
+    if (!selection || selection.rangeCount === 0) return false;
     var range = selection.getRangeAt(0);
     range.deleteContents();
     var br = document.createElement("br");
@@ -19507,6 +19543,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         "box"
       );
     }
+    activeTextEditDirty = true;
     if (rangeCoversWholeText(range, target)) {
       return applyTextLayerStyle(target, cssProperty, value, true) && "text";
     }
@@ -26562,6 +26599,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       lastPointerClientY = ev.clientY;
       var rawDx = controllerMove.gesture.canvasDelta.x;
       var rawDy = controllerMove.gesture.canvasDelta.y;
+      var lockedAxes = {
+        x: ev.shiftKey && rawDx === 0,
+        y: ev.shiftKey && rawDy === 0,
+      };
       var nextLeft = originLeft + rawDx;
       var nextTop = originTop + rawDy;
       var snapBypass = ignoreAutoLayoutHeld(ev) || isPlatformPrimaryChord(ev);
@@ -26581,7 +26622,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
               snapCandidateRects,
               SNAP_THRESHOLD_PX * chromeLineScale(),
               isGroupDrag,
-              ev.shiftKey ? { x: rawDx === 0, y: rawDy === 0 } : null,
+              lockedAxes,
             )
           : { dx: 0, dy: 0, guides: [], spacingGuides: [], measurements: [] };
       if ((window as any).__DND_DEBUG)
@@ -26604,39 +26645,51 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       nextTop += snapResult.dy / dragElOffsetScaleY;
       var appliedDx = nextLeft - originLeft;
       var appliedDy = nextTop - originTop;
-      var groupAppliedDx = appliedDx;
-      var groupAppliedDy = appliedDy;
+      var gridOriginLeft = originLeft;
+      var gridOriginTop = originTop;
       if (isGroupDrag) {
-        var groupOriginLeft = Infinity;
-        var groupOriginTop = Infinity;
         memberStates.forEach(function (state) {
-          groupOriginLeft = Math.min(groupOriginLeft, state.originLeft);
-          groupOriginTop = Math.min(groupOriginTop, state.originTop);
+          gridOriginLeft = Math.min(gridOriginLeft, state.originLeft);
+          gridOriginTop = Math.min(gridOriginTop, state.originTop);
         });
-        var guideClaimsX = snapResult.guides.some(function (guide) {
-          return guide.orientation === "vertical";
-        });
-        var guideClaimsY = snapResult.guides.some(function (guide) {
-          return guide.orientation === "horizontal";
-        });
-        if (!guideClaimsX) {
-          groupAppliedDx =
-            quantizeToLayoutGrid(groupOriginLeft + appliedDx) - groupOriginLeft;
-        }
-        if (!guideClaimsY) {
-          groupAppliedDy =
-            quantizeToLayoutGrid(groupOriginTop + appliedDy) - groupOriginTop;
-        }
+      }
+      function hasSnapGuide(orientation: string) {
+        return (
+          snapResult.guides.some(
+            (guide) => guide.orientation === orientation,
+          ) ||
+          snapResult.spacingGuides.some(
+            (guide) => guide.orientation === orientation,
+          )
+        );
+      }
+      if (
+        !snapBypass &&
+        !lockedAxes.x &&
+        !snapResult.dx &&
+        !hasSnapGuide("vertical")
+      ) {
+        appliedDx =
+          quantizeToLayoutGrid(gridOriginLeft + appliedDx) - gridOriginLeft;
+      }
+      if (
+        !snapBypass &&
+        !lockedAxes.y &&
+        !snapResult.dy &&
+        !hasSnapGuide("horizontal")
+      ) {
+        appliedDy =
+          quantizeToLayoutGrid(gridOriginTop + appliedDy) - gridOriginTop;
       }
       memberStates.forEach(function (state) {
         state.el.style.left =
-          (isGroupDrag
-            ? Math.round(state.originLeft + groupAppliedDx)
-            : quantizeToLayoutGrid(state.originLeft + appliedDx)) + "px";
+          Math.round(
+            lockedAxes.x ? state.originLeft : state.originLeft + appliedDx,
+          ) + "px";
         state.el.style.top =
-          (isGroupDrag
-            ? Math.round(state.originTop + groupAppliedDy)
-            : quantizeToLayoutGrid(state.originTop + appliedDy)) + "px";
+          Math.round(
+            lockedAxes.y ? state.originTop : state.originTop + appliedDy,
+          ) + "px";
       });
       if (!isGroupDrag && !duplicatedForDrag) {
         postLiveDragPosition(dragEl, true);
@@ -27466,6 +27519,52 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     refreshOverlays();
   }
 
+  function resizeScale(cs) {
+    var scale = readScalePair(cs.scale) || { x: 1, y: 1 };
+    var matrix = new DOMMatrixReadOnly(
+      cs.transform === "none" ? undefined : cs.transform,
+    );
+    var magnitude = function (value) {
+      return Math.round(Math.abs(value) * 10000) / 10000 || 1;
+    };
+    return {
+      x: magnitude(scale.x * Math.hypot(matrix.a, matrix.b)),
+      y: magnitude(scale.y * Math.hypot(matrix.c, matrix.d)),
+    };
+  }
+
+  function resizeTranslation(el, cs) {
+    var matrix = new DOMMatrixReadOnly(
+      cs.transform === "none" ? undefined : cs.transform,
+    );
+    var scale = readScalePair(cs.scale) || { x: 1, y: 1 };
+    var theta = (independentRotation(cs.rotate || "") * Math.PI) / 180;
+    var x = matrix.e * scale.x;
+    var y = matrix.f * scale.y;
+    var parts =
+      cs.translate && cs.translate !== "none"
+        ? cs.translate.match(/calc\([^)]*\)|\S+/g) || []
+        : [];
+    var relative = function (part, size) {
+      return ((part || "").match(/-?[\d.]+(?=%)/g) || []).reduce(function (
+        total,
+        percent,
+      ) {
+        return total + (Number(percent) / 100) * size;
+      }, 0);
+    };
+    return {
+      x:
+        Math.cos(theta) * x -
+        Math.sin(theta) * y +
+        relative(parts[0], el.offsetWidth || readPx(cs.width)),
+      y:
+        Math.sin(theta) * x +
+        Math.cos(theta) * y +
+        relative(parts[1], el.offsetHeight || readPx(cs.height)),
+    };
+  }
+
   function startResize(handle, e) {
     if (readOnly) return;
     if (!selectedEl) return;
@@ -27512,6 +27611,11 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var startX = e.clientX;
     var startY = e.clientY;
     var resizeTheta = (currentRotation(resizeEl) * Math.PI) / 180;
+    var resizeCos = Math.cos(resizeTheta);
+    var resizeSin = Math.sin(resizeTheta);
+    var ownScale = resizeScale(cs);
+    var originalPivot = cs.transformOrigin.split(" ");
+    var originTranslation = resizeTranslation(resizeEl, cs);
     var resizeGestureViewport = bridgeGestureViewport();
     var RESIZE_DRAG_THRESHOLD = 3;
     var bridgeResizeController = createCanvasGestureController({
@@ -27563,10 +27667,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     function nextRect(ev) {
       var screenDx = ev.clientX - startX;
       var screenDy = ev.clientY - startY;
-      var cosT = Math.cos(resizeTheta);
-      var sinT = Math.sin(resizeTheta);
-      var dx = screenDx * cosT + screenDy * sinT;
-      var dy = -screenDx * sinT + screenDy * cosT;
+      var dx = (screenDx * resizeCos + screenDy * resizeSin) / ownScale.x;
+      var dy = (-screenDx * resizeSin + screenDy * resizeCos) / ownScale.y;
       var left = origin.left;
       var top = origin.top;
       var width = origin.width;
@@ -27650,12 +27752,28 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       var rect = nextRect(ev);
       if (rect.touchesWidth) widthTouched = true;
       if (rect.touchesHeight) heightTouched = true;
-      resizeEl.style.left = quantizeToLayoutGrid(rect.left) + "px";
-      resizeEl.style.top = quantizeToLayoutGrid(rect.top) + "px";
       if (widthTouched)
         resizeEl.style.width = quantizeToLayoutGrid(rect.width) + "px";
       if (heightTouched)
         resizeEl.style.height = quantizeToLayoutGrid(rect.height) + "px";
+      if (resizeTheta || ownScale.x !== 1 || ownScale.y !== 1) {
+        var pivot = cs.transformOrigin.split(" ");
+        var pivotDx =
+          rect.left - origin.left + readPx(pivot[0]) - readPx(originalPivot[0]);
+        var pivotDy =
+          rect.top - origin.top + readPx(pivot[1]) - readPx(originalPivot[1]);
+        rect.left +=
+          (resizeCos * ownScale.x - 1) * pivotDx -
+          resizeSin * ownScale.y * pivotDy;
+        rect.top +=
+          resizeSin * ownScale.x * pivotDx +
+          (resizeCos * ownScale.y - 1) * pivotDy;
+      }
+      var translation = resizeTranslation(resizeEl, cs);
+      rect.left -= translation.x - originTranslation.x;
+      rect.top -= translation.y - originTranslation.y;
+      resizeEl.style.left = quantizeToLayoutGrid(rect.left) + "px";
+      resizeEl.style.top = quantizeToLayoutGrid(rect.top) + "px";
       if (rect.flipX || rect.flipY) {
         if (mirrorUsesScale) {
           scaleTouched = true;
@@ -27871,15 +27989,18 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var groupTop = Infinity;
     var groupRight = -Infinity;
     var groupBottom = -Infinity;
+    var geometryProperties = ["position", "left", "top", "width", "height"];
     var memberStates = members.map(function (member) {
       var el = member as HTMLElement;
       var snapshot = {
         el: el,
-        originalInlinePosition: el.style.position,
-        originalInlineLeft: el.style.left,
-        originalInlineTop: el.style.top,
-        originalInlineWidth: el.style.width,
-        originalInlineHeight: el.style.height,
+        originalStyles: geometryProperties.map(function (property) {
+          return {
+            property: property,
+            value: el.style.getPropertyValue(property),
+            priority: el.style.getPropertyPriority(property),
+          };
+        }),
         originLeft: 0,
         originTop: 0,
         originWidth: 0,
@@ -27890,17 +28011,19 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         originBoxHeight: 0,
         hugsWidth: false,
         hugsHeight: false,
+        originTranslation: { x: 0, y: 0 },
       };
-      rememberLiveVisualEditOriginalStyles(el);
-      ensurePositionable(el);
       var cs = window.getComputedStyle(el);
+      snapshot.originTranslation = resizeTranslation(el, cs);
       var rect = el.getBoundingClientRect();
       groupLeft = Math.min(groupLeft, rect.left);
       groupTop = Math.min(groupTop, rect.top);
       groupRight = Math.max(groupRight, rect.right);
       groupBottom = Math.max(groupBottom, rect.bottom);
-      snapshot.originLeft = readPx(el.style.left || cs.left);
-      snapshot.originTop = readPx(el.style.top || cs.top);
+      snapshot.originLeft =
+        cs.position === "static" ? 0 : readPx(el.style.left || cs.left);
+      snapshot.originTop =
+        cs.position === "static" ? 0 : readPx(el.style.top || cs.top);
       snapshot.originWidth = readPx(cs.width);
       snapshot.originHeight = readPx(cs.height);
       var computedSize = el.computedStyleMap();
@@ -27959,7 +28082,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       drag: { threshold: 3, duplicateModifier: "alt" },
       minSize: 8,
       adapter: {
-        preview: function () {
+        preview: function (gesture) {
+          previewGroupResize(gesture.pointer);
           return { handled: true };
         },
         commit: function () {
@@ -27990,16 +28114,16 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       },
     });
 
-    function groupFactors(ev) {
-      var dx = ev.clientX - startX;
-      var dy = ev.clientY - startY;
+    function groupFactors(pointer) {
+      var dx = pointer.x - startX;
+      var dy = pointer.y - startY;
       var nextWidth =
         handle.indexOf("e") !== -1 ? groupWidth + dx : groupWidth - dx;
       var nextHeight =
         handle.indexOf("s") !== -1 ? groupHeight + dy : groupHeight - dy;
       var factorX = nextWidth / groupWidth;
       var factorY = nextHeight / groupHeight;
-      if (ev.shiftKey || scaleToolEnabled) {
+      if (pointer.shiftKey || scaleToolEnabled) {
         var uniform = Math.max(
           Math.max(minFactorX, minFactorY),
           Math.abs(dx) > Math.abs(dy) ? factorX : factorY,
@@ -28015,6 +28139,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var groupKScaleStyleTargetsCache: ReturnType<
       typeof collectKScaleStyleTargets
     > | null = null;
+    var groupPreviewApplied = false;
     var lastKScaleFactor = 1;
     function groupKScaleStyleTargets() {
       if (!groupKScaleStyleTargetsCache) {
@@ -28029,17 +28154,17 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       return groupKScaleStyleTargetsCache;
     }
 
-    function onMove(ev) {
-      var controllerMove = bridgeGroupResizeController.pointerMove(
-        bridgeGesturePointer(ev),
-      );
-      if (controllerMove.phase !== "active") return;
+    function previewGroupResize(pointer) {
       var kScaleTargetsForMove = scaleToolEnabled
         ? groupKScaleStyleTargets()
         : null;
-      var factor = groupFactors(ev);
+      var factor = groupFactors(pointer);
       if (kScaleTargetsForMove) lastKScaleFactor = factor.x;
       memberStates.forEach(function (state) {
+        if (!groupPreviewApplied) {
+          refreshLiveVisualEditOriginalStyles(state.el);
+          ensurePositionable(state.el);
+        }
         var nextCenterX = anchorX + (state.originCenterX - anchorX) * factor.x;
         var nextCenterY = anchorY + (state.originCenterY - anchorY) * factor.y;
         var nextWidth = state.originWidth * factor.x;
@@ -28055,10 +28180,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           state.originLeft + (nextCenterX - state.originCenterX) - growX / 2;
         var nextTop =
           state.originTop + (nextCenterY - state.originCenterY) - growY / 2;
-        state.el.style.left =
-          (scaleToolEnabled ? nextLeft : Math.round(nextLeft)) + "px";
-        state.el.style.top =
-          (scaleToolEnabled ? nextTop : Math.round(nextTop)) + "px";
         // A hugging layer's K-scaled font size already resizes it.
         if (!scaleToolEnabled || !state.hugsWidth)
           state.el.style.width =
@@ -28066,12 +28187,27 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         if (!scaleToolEnabled || !state.hugsHeight)
           state.el.style.height =
             (scaleToolEnabled ? nextHeight : Math.round(nextHeight)) + "px";
+        var translation = resizeTranslation(
+          state.el,
+          window.getComputedStyle(state.el),
+        );
+        nextLeft -= translation.x - state.originTranslation.x;
+        nextTop -= translation.y - state.originTranslation.y;
+        state.el.style.left =
+          (scaleToolEnabled ? nextLeft : Math.round(nextLeft)) + "px";
+        state.el.style.top =
+          (scaleToolEnabled ? nextTop : Math.round(nextTop)) + "px";
       });
+      groupPreviewApplied = true;
       if (kScaleTargetsForMove) {
         applyKScaleStyleTargets(kScaleTargetsForMove, factor.x);
       }
       // The size badge under the selection is the one size readout.
       refreshOverlays();
+    }
+
+    function onMove(ev) {
+      bridgeGroupResizeController.pointerMove(bridgeGesturePointer(ev));
     }
 
     function cleanupGroupResizeDrag() {
@@ -28086,12 +28222,16 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       cleanupGroupResizeDrag();
       hideTransformBadge();
       memberStates.forEach(function (state) {
+        if (!groupPreviewApplied) return;
+        releaseLiveVisualEditOriginalStyles(state.el);
         if (!document.documentElement.contains(state.el)) return;
-        state.el.style.position = state.originalInlinePosition;
-        state.el.style.left = state.originalInlineLeft;
-        state.el.style.top = state.originalInlineTop;
-        state.el.style.width = state.originalInlineWidth;
-        state.el.style.height = state.originalInlineHeight;
+        state.originalStyles.forEach(function (style) {
+          state.el.style.setProperty(
+            style.property,
+            style.value,
+            style.priority,
+          );
+        });
       });
       restoreKScaleStyleTargets(groupKScaleStyleTargetsCache || []);
       suppressNextShieldClickBriefly();
@@ -28182,6 +28322,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           recordSourceOwnership(state.el);
         });
       }
+      memberStates.forEach(function (state) {
+        releaseLiveVisualEditOriginalStyles(state.el);
+      });
     }
 
     document.addEventListener(events.move, onMove, true);
@@ -30125,6 +30268,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var originalOutlineOffset = target.style.outlineOffset;
     var committed = false;
     activeTextEditEl = target;
+    activeTextEditDirty = false;
     activeTextEditRange = null;
     activeTextEditStyleSelector = getSelector(selectedEl);
     activeTextEditOriginalMinWidth = originalMinWidth;
@@ -30339,13 +30483,30 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
 
     function onPaste(ev) {
       ev.preventDefault();
-      insertPlainTextAtSelection(
-        (ev.clipboardData && ev.clipboardData.getData("text/plain")) || "",
-      );
+      var text = ev.clipboardData?.getData("text/plain") || "";
+      var inlineText =
+        text.length >= 32_768 &&
+        !hasTextCharacters(target) &&
+        /[\r\n]/.test(text) &&
+        window.getComputedStyle(target).whiteSpace === "pre-wrap"
+          ? text
+              .replace(/&/g, "&amp;")
+              .replace(/</g, "&lt;")
+              .replace(/>/g, "&gt;")
+              .replace(/\r\n?/g, "\n")
+              .replace(/\n$/, '<br><br data-an-text-paste-placeholder="true">')
+          : "";
+      if (
+        !inlineText ||
+        !document.execCommand("insertHTML", false, inlineText)
+      ) {
+        insertPlainTextAtSelection(text);
+      }
       scheduleTextEditingChromeUpdate();
     }
 
     function onInput() {
+      activeTextEditDirty = true;
       captureActiveTextEditRange(target);
       clearActiveTextEditRangeIfCollapsed(target);
       scheduleTextEditingChromeUpdate();
