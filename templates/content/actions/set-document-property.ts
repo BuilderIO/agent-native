@@ -17,6 +17,7 @@ import {
 import { firstRow } from "../server/lib/first-row.js";
 import { assertInteractiveHtmlBlocks } from "../server/lib/interactive-html-blocks.js";
 import { isLiveBodyWriterPage } from "../server/lib/live-body-writer.js";
+import { syncPageLinks } from "../server/lib/page-links.js";
 import { syncPrivateMediaReferences } from "../server/lib/private-media-references.js";
 import { assertNoNewlySharedVideoIds } from "../server/lib/video-block-ids.js";
 import { CONTENT_LIVE_COPY_EDITS } from "../server/live-copy/binding.js";
@@ -62,6 +63,7 @@ import {
 import { lockDatabaseMemberships } from "./_database-membership-lock.js";
 import { assertAgentsMayEditPageText } from "./_document-agent-lock.js";
 import { assertEditableDocument } from "./_document-edit-mutation.js";
+import { assertLocalFolderAllowsPageEdit } from "./_document-source.js";
 import {
   NFM_CONTAINER_SYNTAX,
   NFM_INTERACTIVE_HTML_SYNTAX,
@@ -453,6 +455,9 @@ export default defineAction({
           },
         );
       }
+      if (target === "document_body") {
+        await assertLocalFolderAllowsPageEdit(document);
+      }
       const fieldRevision =
         baseRevision === undefined ? expectedBlocksFieldRevision : undefined;
       await assertAccess("document", documentId, "editor");
@@ -508,6 +513,8 @@ export default defineAction({
           .select({
             trashedAt: schema.documents.trashedAt,
             agentTextLocked: schema.documents.agentTextLocked,
+            sourceMode: schema.documents.sourceMode,
+            sourceKind: schema.documents.sourceKind,
           })
           .from(schema.documents)
           .where(eq(schema.documents.id, documentId));
@@ -576,6 +583,11 @@ export default defineAction({
           );
           return;
         }
+        await assertLocalFolderAllowsPageEdit(
+          { id: documentId, ...lockedPage },
+          "edit",
+          tx as unknown as ReturnType<typeof getDb>,
+        );
         const legacy = await lockLegacyBodyWrites(tx, [documentId], {
           operation: "set-document-property",
           content,
@@ -621,6 +633,11 @@ export default defineAction({
           tx as unknown as ReturnType<typeof getDb>,
           { documentId, before: previousContent, after: content },
         );
+        await syncPageLinks(tx as unknown as ReturnType<typeof getDb>, {
+          documentId,
+          before: previousContent,
+          after: content,
+        });
         if (
           !primaryBlocksFields.some((field) => field.propertyId === propertyId)
         ) {

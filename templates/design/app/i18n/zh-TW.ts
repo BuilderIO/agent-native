@@ -1,4 +1,9 @@
 export default {
+  renderedLayerStyle: {
+    title: "讀取圖層的計算樣式",
+    description:
+      "透過持久 ID 讀取圖層的 CSS 屬性。省略 breakpointWidth 可使用主畫面，也可以指定已載入斷點的寬度。傳回檢視區大小、焦點與游標停留狀態。",
+  },
   responseGuard: { noDesignChangesSaved: "本輪未儲存任何設計變更。" },
   journeyCanvas: {
     observedSessionReference: "已觀察工作階段參考",
@@ -912,6 +917,7 @@ export default {
     },
     fontPicker: {
       catalogUnavailable: "無法載入完整字型庫。",
+      uploadFont: "上傳字型",
     },
     fontFamilies: {
       inherit: "繼承",
@@ -1051,6 +1057,7 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription: "一個 HTML 檔案；外部資源可能需要網路連線。",
     livePreview: {
       share: "分享即時預覽",
       instructions:
@@ -1119,6 +1126,32 @@ export default {
     responsiveInteract: {
       device: "裝置",
       deviceCustom: "自訂 · {{width}}×{{height}}",
+      deviceScreen: "螢幕",
+      deviceSummary: "{{device}} · {{size}}",
+      deviceSize: "{{width}} × {{height}}",
+      devicePreset: "裝置預設",
+      deviceDesktop: "桌面",
+      deviceTablet: "平板",
+      devicePhone: "手機",
+      format: "格式",
+      formatResponsive: "響應式",
+      formatFixed: "固定",
+      size: "尺寸",
+      width: "寬度",
+      widthShort: "W",
+      height: "高度",
+      heightShort: "H",
+      pixels: "px",
+      themeLabel: "主題",
+      goTo: "前往",
+      goToPage: "前往頁面",
+      selectToEdit: "選取以編輯",
+      selectToEditHint: "在頁面上選取要變更的內容",
+      capture: "擷取到畫布",
+      captureHint: "將頁面的一部分複製到畫布上，用來設計",
+      captureWholePage: "整個頁面",
+      captureVisible: "螢幕上的內容",
+      capturePick: "選取一部分",
       theme: "預覽主題",
       themeLight: "淺色",
       themeDark: "深色",
@@ -1135,7 +1168,6 @@ export default {
       zoomToPreset: "縮放至 {{percent}}%",
       zoomFit: "已縮放以符合畫布",
       zoomFitOption: "符合",
-      exit: "結束響應式預覽",
       noScreens: "此設計沒有可預覽的頁面。",
       unknownScreen: "該頁面不屬於此設計。",
     },
@@ -1149,6 +1181,7 @@ export default {
       "已記錄你的請求。存取權限核准後即可開啟此設計。",
     signInToRequestAccessTitle: "登入以請求存取權限",
     signInToRequestAccessDescription: "登入或建立帳戶，向擁有者請求存取權限。",
+    designLoadFailed: "無法載入此設計。",
     accessCheckFailed: "無法檢查此設計的存取權限。",
     retryAccessCheck: "重試",
     commenterRoleLabel: "評論者",
@@ -1258,6 +1291,24 @@ export default {
       editSource: "編輯元件原始碼",
       needsConnectedApp: "跳轉原始碼需要連接應用程式",
     },
+    interactCapture: {
+      unsupportedUrlPage:
+        "選取和擷取適用於 HTML 畫面。此頁面從其他網站載入，Design 無法讀取。",
+      noScreen: "開啟畫面後即可使用選取或擷取。",
+      notLoaded: "頁面尚未載入完成，請稍後再試。",
+      tooLarge:
+        "此頁面過大，無法擷取。請嘗試 What's on screen 或 Pick a part。",
+      nothingPicked: "請先選取頁面的一部分。",
+      unreadable: "無法讀取頁面以進行擷取。",
+      failed: "無法擷取到畫布。",
+      captured: "已擷取到畫布，名稱為 {{name}}",
+      capturedPageTop:
+        "已將 {{height}}px 頁面頂部的 {{max}}px 擷取到畫布，名稱為 {{name}}",
+      pickPrompt: "點選要擷取的頁面部分",
+      layersLoading: "此畫面的圖層仍在載入，請稍後再選取。",
+      noLayer: "頁面的該部分不是此畫面的圖層。",
+      pickPath: "已選取圖層路徑",
+    },
     applyToSource: "套用至來源",
     applyToSourcePath: "套用至來源（{{path}}）",
     applyToSourceUnavailableCompiled:
@@ -1288,9 +1339,14 @@ export default {
     columnHead: {
       comments: "留言",
       unreadComments: "未讀留言",
+      shareAndPeople: "分享與成員",
       resizeLeftPanel: "調整左側面板大小",
       resizeInspector: "調整檢查器大小",
       whatsNew: "新功能",
+      search: "搜尋",
+      hideFilePanel: "隱藏檔案面板",
+      showFilePanel: "顯示檔案面板",
+      switchPage: "切換頁面",
     },
     tokens: {
       newToken: "新增權杖",
@@ -1469,6 +1525,10 @@ export default {
       docs: "文件",
       joinDiscord: "加入 Discord",
     },
+    versionHistory: {
+      loadListError: "無法載入版本記錄",
+      loadVersionError: "無法載入此版本",
+    },
     fileMenu: {
       pendingEditsBlocked: "複製前，請先套用或捨棄待處理的視覺編輯。",
       allDesigns: "所有設計",
@@ -1520,7 +1580,28 @@ export default {
       pen: "鋼筆",
       hand: "手形",
       scale: "縮放",
+      askAgent: "詢問代理",
+      more: "更多工具",
       options: "{{tool}}選項",
+    },
+    toolHelp: {
+      move: "選取、移動及調整物件大小",
+      hand: "拖曳以平移畫布",
+      scale: "連同內部所有內容一起調整大小",
+      frame: "用來容納其他物件的框，例如區段或卡片",
+      screen: "應用程式的完整頁面，依裝置尺寸呈現",
+      rect: "拖曳以繪製矩形",
+      ellipse: "拖曳以繪製圓形或橢圓形",
+      line: "拖曳以繪製直線",
+      arrow: "拖曳以繪製帶箭頭的線條",
+      polygon: "拖曳以繪製直邊形狀",
+      star: "拖曳以繪製星形",
+      text: "點擊文字應出現的位置",
+      pen: "逐點繪製自訂形狀",
+      askAgent: "向代理提問，或提供畫布上的脈絡",
+      comment: "在任何物件上留下評論，供團隊成員或代理查看",
+      interact: "使用正在執行的應用程式",
+      design: "在畫布上編輯",
     },
     undo: "復原",
     undoShortcut: "復原 (⌘Z)",
@@ -1532,6 +1613,9 @@ export default {
     returnToCurrentScreen: "返回目前頁面",
     openScreenOverview: "開啟頁面總覽",
     currentScreen: "目前頁面",
+    viewSettingOverviewOnly: "在頁面概覽中可用",
+    viewSettingPageOnly: "開啟頁面時可用",
+    layoutGrids: "版面格線",
     screenOverview: "頁面總覽",
     devicePreview: "設備預覽",
     devices: {
@@ -1828,6 +1912,16 @@ export default {
       designStateLiveScreen:
         "無法在即時頁面上預覽設計狀態：它的內容是正在執行的應用程式，而不是文件。",
     },
+    askAgentBar: {
+      placeholder: "詢問代理，或先選取圖層",
+      placeholderSelection_other: "要讓代理對這 {{count}} 項做什麼？",
+      moreLayers: "+{{count}}",
+      escKey: "esc",
+      onIt: "代理正在處理",
+      onItWithLayers: "代理正在處理 · {{layers}}",
+      openChat: "開啟聊天",
+      sendFailed: "無法將其傳送給代理。你的提示已放回輸入列。",
+    },
     keyboardShortcuts: {
       title: "鍵盤快速鍵",
       close: "關閉: 鍵盤快速鍵",
@@ -1999,6 +2093,10 @@ export default {
     toggleCommentsHide: "隱藏留言",
     sendTo: "傳送到",
     sendToAgents: "智慧代理",
+    pasteUnavailable: "複製一個圖層或圖片後即可貼上",
+    pasteToReplaceUnavailable: "僅複製一個圖層或圖片即可取代所選內容",
+    pastePropsUnavailable: "複製圖層的屬性後即可貼上",
+    removeAutoLayoutUnavailable: "所選內容未使用自動版面",
     copyAgentPrompt: "複製智慧代理提示詞",
   },
   layersPanel: {

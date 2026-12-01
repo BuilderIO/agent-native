@@ -794,6 +794,134 @@ describe("DatabaseView UI regressions", () => {
     expect(updateViewMutation.mutateAsync).not.toHaveBeenCalled();
   });
 
+  it("never offers to save a linked view's tabs to its collection", async () => {
+    vi.useFakeTimers();
+    const editorial = createDatabaseView("Editorial", "editorial");
+    const numbers = createDatabaseView("Numbers", "numbers");
+    const { QueryClientProvider } = await import("@tanstack/react-query");
+    act(() => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <AppToolkitProvider>
+            <MemoryRouter>
+              <RouteProbe />
+              <TooltipProvider>
+                <DatabaseView
+                  databaseId="database-1"
+                  databaseDocumentId="document-1"
+                  renderMode="inline"
+                  canEdit={false}
+                  linkedViews={{
+                    key: "linked-collection-1",
+                    viewConfig: {
+                      activeViewId: editorial.id,
+                      views: [editorial, numbers],
+                    },
+                  }}
+                />
+              </TooltipProvider>
+            </MemoryRouter>
+          </AppToolkitProvider>
+        </QueryClientProvider>,
+      );
+    });
+    await act(async () => {
+      await Promise.resolve();
+      await vi.advanceTimersByTimeAsync(400);
+    });
+    const settingsButton = container.querySelector<HTMLElement>(
+      'button[aria-label="Collection settings"]',
+    );
+    if (!settingsButton) {
+      throw new Error("The linked view has no Collection settings button.");
+    }
+    await press(settingsButton);
+    const layoutRow = findButtonByText(document.body, "Layout");
+    if (!layoutRow) throw new Error("Collection settings has no Layout row.");
+    await press(layoutRow);
+    const wrapSwitch = [
+      ...document.querySelectorAll<HTMLElement>('[role="switch"]'),
+    ].find((option) => option.textContent.trim() === "Wrap all columns");
+    if (!wrapSwitch) throw new Error("Layout has no Wrap all columns switch.");
+    await press(wrapSwitch);
+    expect(wrapSwitch.getAttribute("aria-checked")).toBe("true");
+    await press(settingsButton);
+    const numbersTab = findButtonByText(container, "Numbers");
+    if (!numbersTab) throw new Error("The linked view has no Numbers tab.");
+
+    await act(async () => {
+      numbersTab.click();
+      await Promise.resolve();
+      await vi.advanceTimersByTimeAsync(400);
+    });
+    expect(
+      new URL(currentRoute, "http://content.test").searchParams.get(
+        "databaseViewId:database-1:linked-collection-1",
+      ),
+    ).toBe(numbers.id);
+    expect(findButtonByText(container, "Not saved")).toBeUndefined();
+    expect(updateViewMutation.mutateAsync).not.toHaveBeenCalled();
+  });
+
+  it("adds a linked view's Form tab to the block, never to its collection", async () => {
+    vi.useFakeTimers();
+    const editorial = createDatabaseView("Editorial", "editorial");
+    const onViewConfigChange = vi.fn();
+    const { QueryClientProvider } = await import("@tanstack/react-query");
+    act(() => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <AppToolkitProvider>
+            <MemoryRouter>
+              <RouteProbe />
+              <TooltipProvider>
+                <DatabaseView
+                  databaseId="database-1"
+                  databaseDocumentId="document-1"
+                  renderMode="inline"
+                  linkedViews={{
+                    key: "linked-collection-1",
+                    viewConfig: {
+                      activeViewId: editorial.id,
+                      views: [editorial],
+                    },
+                    onViewConfigChange,
+                  }}
+                />
+              </TooltipProvider>
+            </MemoryRouter>
+          </AppToolkitProvider>
+        </QueryClientProvider>,
+      );
+    });
+    await act(async () => {
+      await Promise.resolve();
+      await vi.advanceTimersByTimeAsync(400);
+    });
+    const addView = container.querySelector<HTMLElement>(
+      'button[aria-label="Add collection view"]',
+    );
+    if (!addView) throw new Error("The linked view has no Add view button.");
+    await mousePointerDown(addView);
+    const formType = findButtonByText(document.body, "Form");
+    if (!formType) throw new Error("New view offers no Form type.");
+
+    await act(async () => {
+      formType.click();
+      await Promise.resolve();
+      await vi.advanceTimersByTimeAsync(400);
+    });
+    expect(onViewConfigChange).toHaveBeenCalledWith(
+      expect.objectContaining({
+        views: [
+          expect.objectContaining({ id: editorial.id }),
+          expect.objectContaining({ type: "form" }),
+        ],
+      }),
+    );
+    expect(updateViewMutation.mutateAsync).not.toHaveBeenCalled();
+  });
+
   // oracle-change(templates/content/app/components/editor/database/DatabaseView.error-toasts.test.tsx): the Sort button opened a menu of fields; it now opens a panel like Filter's, holding the sorts and their field picker
   it("opens the toolbar's Sort and Filter panels with a click", async () => {
     await renderDatabaseView();
@@ -961,7 +1089,9 @@ describe("DatabaseView UI regressions", () => {
 
     expect(toastErrorMock).not.toHaveBeenCalled();
     expect(
-      window.document.body.querySelector('[aria-label^="Preview actions for"]'),
+      window.document.body.querySelector(
+        '[role="dialog"] [data-database-preview-controls]',
+      ),
     ).toBeTruthy();
   });
 
@@ -2309,7 +2439,9 @@ describe("DatabaseView UI regressions", () => {
     // back to its button.
     expect(document.activeElement).not.toBe(trigger);
     expect(
-      document.body.querySelector('[aria-label^="Preview actions for"]'),
+      document.body.querySelector(
+        '[role="dialog"] [data-database-preview-controls]',
+      ),
     ).toBeTruthy();
     expect(pageSurfaces.props[pageSurfaces.props.length - 1]).toMatchObject({
       documentId: "document-a",
@@ -2317,6 +2449,41 @@ describe("DatabaseView UI regressions", () => {
       databaseDocumentId: "document-1",
       host: "preview",
     });
+  });
+
+  it("marks the row the preview shows, and moves the mark as it steps", async () => {
+    databaseResponse.items = [
+      commentableRow("a", "Alpha", true),
+      commentableRow("b", "Beta", true),
+    ];
+    await renderDatabaseView();
+    const markedRow = () =>
+      container
+        .querySelector("[data-database-row-preview-open]")
+        ?.getAttribute("data-database-row-id") ?? null;
+    const control = (label: string) => {
+      const button = document.body.querySelector<HTMLElement>(
+        `[data-database-preview-controls] [aria-label="${label}"]`,
+      );
+      if (!button) throw new Error(`The preview has no ${label}.`);
+      return button;
+    };
+    expect(markedRow()).toBeNull();
+
+    const opener = container.querySelector<HTMLElement>(
+      '[aria-label="Open Alpha preview"]',
+    );
+    if (!opener) throw new Error("Alpha has no title button.");
+    await act(async () => opener.click());
+    await vi.waitFor(() => expect(markedRow()).toBe("item-a"));
+
+    const next = control("Next collection page");
+    await act(async () => next.click());
+    await vi.waitFor(() => expect(markedRow()).toBe("item-b"));
+
+    const close = control("Close");
+    await act(async () => close.click());
+    await vi.waitFor(() => expect(markedRow()).toBeNull());
   });
 
   it("offers a comment from a board card's menu", async () => {
@@ -2360,6 +2527,74 @@ describe("DatabaseView UI regressions", () => {
 
     await mousePointerDown(trigger);
     expect(menuItem("editor.comment")).toBeDefined();
+  });
+
+  it("adds a board group from the column it last read, so an older read is refused", async () => {
+    const shift: DocumentProperty = {
+      definition: {
+        id: "shift",
+        databaseId: "database-1",
+        name: "Shift",
+        type: "select",
+        visibility: "always_show",
+        options: {
+          options: [
+            { id: "day", name: "Day", color: "blue" },
+            { id: "night", name: "Night", color: "purple" },
+          ],
+        },
+        position: 0,
+        createdAt: "2026-01-01T00:00:00.000Z",
+        updatedAt: "2026-01-01T00:00:00.000Z",
+      },
+      value: null,
+      editable: true,
+    };
+    const view = createDatabaseView(
+      "Board",
+      "board",
+      { groupByPropertyId: "shift" },
+      "board",
+    );
+    databaseResponse.database.viewConfig = {
+      activeViewId: view.id,
+      views: [view],
+      sorts: view.sorts,
+      filters: view.filters,
+      columnWidths: view.columnWidths,
+    };
+    databaseResponse.properties = [shift];
+    await renderDatabaseView();
+    const input = container.querySelector<HTMLInputElement>(
+      '[aria-label="New board group name"]',
+    );
+    if (!input) throw new Error("The board has no new group field.");
+
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set?.call(input, "Swing");
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    await act(async () => {
+      input.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+      );
+    });
+
+    expect(benignMutation.mutateAsync).toHaveBeenCalledWith(
+      expect.objectContaining({
+        id: "shift",
+        name: "Shift",
+        expectedName: "Shift",
+        expectedType: "select",
+        expectedOptions: [
+          { id: "day", name: "Day" },
+          { id: "night", name: "Night" },
+        ],
+      }),
+    );
   });
 
   it("offers no page link or comment on a workspace's row, which opens the workspace", async () => {

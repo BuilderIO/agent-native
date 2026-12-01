@@ -119,7 +119,7 @@ export const CONTENT_DATABASE_MAX_READ_LIMIT = 5_000;
 export const CONTENT_DATABASE_PAGE_TEXT_READ_LIMIT = 25;
 
 const QUERY_PROJECTION_UNSUPPORTED_PROPERTY_TYPES =
-  new Set<DocumentPropertyType>(["rollup"]);
+  new Set<DocumentPropertyType>(["rollup", "form_response"]);
 
 function boundedTableQueryProjectionPropertyIds(
   query: ContentDatabaseTableQuery,

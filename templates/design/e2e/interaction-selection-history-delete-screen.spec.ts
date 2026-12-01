@@ -827,7 +827,7 @@ test("Shift-picking a Screen extends the Delete selection in All screens", async
   await expect.poll(() => selectedScreenIds(page)).toContain(homeId);
 
   await expect(
-    page.getByRole("button", { name: "Edit", exact: true }),
+    page.getByRole("button", { name: "Design", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
   const secondTitle = page.locator(
     `[data-frame-id="${secondId}"] [data-frame-title]`,
@@ -838,7 +838,7 @@ test("Shift-picking a Screen extends the Delete selection in All screens", async
     .poll(() => selectedScreenIds(page))
     .toEqual(expect.arrayContaining([homeId, secondId]));
   await expect(
-    page.getByRole("button", { name: "Edit", exact: true }),
+    page.getByRole("button", { name: "Design", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
 
   await page.keyboard.press("Delete");

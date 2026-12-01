@@ -5,6 +5,12 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+const beacon = vi.hoisted(() => ({ post: vi.fn() }));
+
+vi.mock("@agent-native/core/client/analytics-beacon", () => ({
+  postAnalyticsBeacon: beacon.post,
+}));
+
 import { AuthPage, type AuthPageProps } from "./AuthPage.js";
 
 function propsFromHtml(html: string): AuthPageProps {
@@ -848,11 +854,7 @@ describe("AuthPage interactions", () => {
 
   it("stores no visitor id on the sign-in page before analytics consent", async () => {
     const originalHref = window.location.href;
-    const sendBeacon = vi.fn(() => true);
-    Object.defineProperty(navigator, "sendBeacon", {
-      value: sendBeacon,
-      configurable: true,
-    });
+    beacon.post.mockClear();
     window.happyDOM.setURL("https://clips.agent-native.com/signup");
     // Earlier renders in this file already settled the region.
     Reflect.deleteProperty(
@@ -894,8 +896,8 @@ describe("AuthPage interactions", () => {
         email!.dispatchEvent(new Event("input", { bubbles: true }));
       });
 
-      expect(sendBeacon).toHaveBeenCalled();
-      for (const [, body] of sendBeacon.mock.calls as unknown as [
+      expect(beacon.post).toHaveBeenCalled();
+      for (const [, body] of beacon.post.mock.calls as unknown as [
         string,
         string,
       ][]) {
@@ -915,18 +917,13 @@ describe("AuthPage interactions", () => {
         globalThis,
         Symbol.for("agent-native.client.consent"),
       );
-      Reflect.deleteProperty(navigator, "sendBeacon");
       window.happyDOM.setURL(originalHref);
     }
   });
 
   it("sends a beta app's sign-up events to beta Analytics", async () => {
     const originalHref = window.location.href;
-    const sendBeacon = vi.fn(() => true);
-    Object.defineProperty(navigator, "sendBeacon", {
-      value: sendBeacon,
-      configurable: true,
-    });
+    beacon.post.mockClear();
     window.happyDOM.setURL("https://beta.clips.agent-native.com/signup");
     window.localStorage.setItem("agent-native.anonymous_id", "anon_1");
     (
@@ -962,10 +959,10 @@ describe("AuthPage interactions", () => {
         email!.dispatchEvent(new Event("input", { bubbles: true }));
       });
 
-      expect(sendBeacon).toHaveBeenCalled();
+      expect(beacon.post).toHaveBeenCalled();
       const sessionId = window.localStorage.getItem("agent-native.session_id");
       expect(sessionId).toBeTruthy();
-      for (const [url, body] of sendBeacon.mock.calls as unknown as [
+      for (const [url, body] of beacon.post.mock.calls as unknown as [
         string,
         string,
       ][]) {
@@ -979,7 +976,6 @@ describe("AuthPage interactions", () => {
       delete (window as Window & { __AGENT_NATIVE_CONFIG__?: unknown })
         .__AGENT_NATIVE_CONFIG__;
       window.localStorage.removeItem("agent-native.anonymous_id");
-      Reflect.deleteProperty(navigator, "sendBeacon");
       window.happyDOM.setURL(originalHref);
     }
   });

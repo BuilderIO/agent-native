@@ -11,11 +11,13 @@ import {
 } from "@shared/ai-priority";
 import { type GmailReadState } from "@shared/gmail-freshness";
 import { mailLabelsInclude } from "@shared/gmail-labels";
+import { inboxFilterParam, withInboxFilter } from "@shared/inbox-filters";
 import { mailSettingsRoute } from "@shared/settings-navigation";
 import type { EmailMessage, Label } from "@shared/types";
 import {
   IconAlertCircle,
   IconArchive,
+  IconArrowUp,
   IconCheck,
   IconChevronDown,
   IconDots,
@@ -65,6 +67,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -89,6 +92,7 @@ import {
   useMarkRead,
   useMarkThreadRead,
   useToggleStar,
+  useUnstarThread,
   useArchiveEmail,
   useUnarchiveEmail,
   useTrashEmail,
@@ -107,6 +111,7 @@ import {
   isKeyboardShortcutTarget,
   useKeyboardShortcuts,
 } from "@/hooks/use-keyboard-shortcuts";
+import { useNewMailAbove } from "@/hooks/use-new-mail-above";
 import {
   useConfirmUncertainScheduledEmail,
   useDeleteScheduledJob,
@@ -238,6 +243,7 @@ interface EmailListProps {
   headerActions?: ReactNode;
   isLoading?: boolean;
   isFetching?: boolean;
+  isPlaceholderData?: boolean | undefined;
   emailsError?: Error | null;
   accountErrors?: AccountError[] | undefined;
   /** Set when the rows are not live from Gmail (cooldown); shown as a notice. */
@@ -270,6 +276,8 @@ interface EmailListProps {
   onJevRetry?: () => void;
   sortMode?: MailSortMode;
   onSortModeChange?: (mode: MailSortMode) => void;
+  filterControl?: ReactNode;
+  emptyHintKey?: string | undefined;
   readingPane?: boolean;
   keyboardEnabled?: boolean;
   onThreadOrderChange?: (threadIds: string[]) => void;
@@ -313,8 +321,6 @@ function emptyStateHintKeyForView(view: string): string {
       return "mail.empty.snoozed";
     case "drafts":
       return "mail.empty.drafts";
-    case "starred":
-      return "mail.empty.starred";
     case "sent":
       return "mail.empty.sent";
     case "scheduled":
@@ -327,8 +333,6 @@ function emptyStateHintKeyForView(view: string): string {
       return "mail.empty.spam";
     case "all":
       return "mail.empty.all";
-    case "unread":
-      return "mail.empty.unread";
     default:
       return "mail.empty.default";
   }
@@ -474,6 +478,8 @@ const RATE_LIMIT_RETRY_MS = 60_000;
 
 const RICH_ROW_HEIGHT_ESTIMATE = 96;
 
+const ROWS_KEPT_IN_VIEW_PAST_FOCUS = 1.5;
+
 function getRateLimitRetryMs(error: {
   message?: string;
   retryAfterMs?: number | undefined;
@@ -617,6 +623,7 @@ const LIST_NAVIGATION_KEYS = new Set([
   "K",
   "ArrowDown",
   "ArrowUp",
+  "Home",
 ]);
 
 export function EmailList({
@@ -626,6 +633,7 @@ export function EmailList({
   headerActions: viewHeaderActions,
   isLoading: isLoadingProp,
   isFetching: isFetchingProp,
+  isPlaceholderData: isPlaceholderDataProp,
   emailsError: emailsErrorProp,
   accountErrors: accountErrorsProp,
   read: readProp,
@@ -653,6 +661,8 @@ export function EmailList({
   onJevRetry,
   sortMode = "newest",
   onSortModeChange,
+  filterControl,
+  emptyHintKey,
   readingPane = false,
   keyboardEnabled = true,
   onThreadOrderChange,
@@ -687,6 +697,7 @@ export function EmailList({
     data: fetchedEmails = [],
     isLoading: fetchedEmailsLoading,
     isFetching: fetchedEmailsFetching,
+    isPlaceholderData: fetchedEmailsPlaceholder,
     error: fetchedEmailsError,
     refetch: refetchFetchedEmails,
     hasNextPage: fetchedEmailsHasNextPage,
@@ -702,6 +713,10 @@ export function EmailList({
   const emails = emailsProp ?? fetchedEmails;
   const isLoading = isLoadingProp ?? fetchedEmailsLoading;
   const isFetching = isFetchingProp ?? fetchedEmailsFetching;
+  const listIsPlaceholder =
+    isPlaceholderDataProp ??
+    (emailsProp === undefined && fetchedEmailsPlaceholder);
+  const rowShortcutsEnabled = keyboardEnabled && !listIsPlaceholder;
   const emailsError = emailsErrorProp ?? fetchedEmailsError;
   const accountErrors = accountErrorsProp ?? fetchedAccountErrors;
   const read = readProp ?? fetchedRead;
@@ -720,6 +735,7 @@ export function EmailList({
   const markRead = useMarkRead();
   const markThreadRead = useMarkThreadRead();
   const toggleStar = useToggleStar();
+  const unstarThread = useUnstarThread();
   const archiveEmail = useArchiveEmail();
   const unarchiveEmail = useUnarchiveEmail();
   const trashEmail = useTrashEmail();
@@ -1313,6 +1329,10 @@ export function EmailList({
     priorityWindowIds,
     rankedPriorityThreads,
   ]);
+  const priorityLoading =
+    currentSortMode === "priority" &&
+    !activePriorityOrder &&
+    priorityWindowEmails.length > cachedPriorityScores.size;
   const reportedThreadOrderRef = useRef<string[] | null>(null);
   useEffect(() => {
     if (!onThreadOrderChange) return;
@@ -2043,31 +2063,22 @@ export function EmailList({
     ],
   );
 
-  const getThreadMessagesForKey = useCallback(
-    (key: string) => emails.filter((e) => (e.threadId || e.id) === key),
-    [emails],
-  );
-
   const setThreadStarred = useCallback(
     (thread: ThreadSummary, isStarred: boolean) => {
-      const key = thread.latestMessage.threadId || thread.latestMessage.id;
-      const messages = getThreadMessagesForKey(key);
-      const targets = isStarred
-        ? [thread.latestMessage]
-        : messages.filter((message) => message.isStarred);
-      const fallbackTargets =
-        targets.length > 0 ? targets : [thread.latestMessage];
-
-      for (const target of fallbackTargets) {
+      const latest = thread.latestMessage;
+      const key = latest.threadId || latest.id;
+      if (isStarred) {
         toggleStar.mutate({
-          id: target.id,
+          id: latest.id,
           isStarred,
-          accountEmail: target.accountEmail,
+          accountEmail: latest.accountEmail,
           threadId: key,
         });
+        return;
       }
+      unstarThread.mutate({ threadId: key, accountEmail: latest.accountEmail });
     },
-    [getThreadMessagesForKey, toggleStar],
+    [toggleStar, unstarThread],
   );
 
   const starFocused = useCallback(() => {
@@ -2169,15 +2180,28 @@ export function EmailList({
       { key: "a", handler: replyAllFocused },
       { key: "Escape", handler: clearSelection },
     ],
-    keyboardEnabled,
+    rowShortcutsEnabled,
   );
 
+  const focusedThreadKeyRef = useRef<string | null>(null);
   useEffect(() => {
-    if (threads.length === 0) return;
-    if (!focusedId || !threads.some((t) => t.latestMessage.id === focusedId)) {
-      setFocusedId(threads[0].latestMessage.id);
+    if (threads.length === 0 || priorityLoading) return;
+    const focused = focusedId
+      ? threads.find((t) => t.latestMessage.id === focusedId)
+      : undefined;
+    if (focused) {
+      focusedThreadKeyRef.current =
+        focused.latestMessage.threadId || focused.latestMessage.id;
+      return;
     }
-  }, [threads, focusedId, setFocusedId]);
+    const next =
+      threads.find(
+        (t) =>
+          (t.latestMessage.threadId || t.latestMessage.id) ===
+          focusedThreadKeyRef.current,
+      ) ?? (threads[0] as ThreadSummary | undefined);
+    if (next) setFocusedId(next.latestMessage.id);
+  }, [threads, focusedId, setFocusedId, priorityLoading]);
 
   useEffect(() => {
     if (!threadId) {
@@ -2245,19 +2269,109 @@ export function EmailList({
   const estimatedRowHeight = readingPane
     ? RICH_ROW_HEIGHT_ESTIMATE
     : rowHeightEstimate;
+  const focusScrollPadding = estimatedRowHeight * ROWS_KEPT_IN_VIEW_PAST_FOCUS;
 
+  const rowVirtualizerRef = useRef<{ scrollOffset: number | null } | null>(
+    null,
+  );
   const rowVirtualizer = useVirtualizer({
     count: threads.length,
     getScrollElement: () => scrollParentRef.current,
     estimateSize: () => estimatedRowHeight,
     overscan: 10,
+    scrollPaddingStart: focusScrollPadding,
+    scrollPaddingEnd: focusScrollPadding,
     getItemKey: (index) => threads[index]?.latestMessage.id ?? index,
+    anchorTo:
+      (rowVirtualizerRef.current?.scrollOffset ?? 0) > 0 ? "end" : "start",
   });
+  rowVirtualizerRef.current = rowVirtualizer;
 
+  const listKey = listIsPlaceholder
+    ? null
+    : JSON.stringify([
+        view,
+        searchQuery ?? "",
+        labelParam ?? "",
+        searchParams.get("tab") ?? "",
+        searchParams.get("filter") ?? "",
+        [...activeAccounts].sort(),
+      ]);
+  const focusedThread = threads[focusedIndex] as ThreadSummary | undefined;
+  const focusedThreadKey = focusedThread
+    ? focusedThread.latestMessage.threadId || focusedThread.latestMessage.id
+    : null;
+  const scrolledToFocusRef = useRef<{
+    listKey: string | null;
+    threadKey: string;
+  } | null>(null);
   useEffect(() => {
-    if (focusedIndex < 0) return;
+    if (
+      !focusedThreadKey ||
+      listKey === null ||
+      priorityLoading ||
+      !scrollParentRef.current
+    ) {
+      return;
+    }
+    const last = scrolledToFocusRef.current;
+    if (last?.listKey === listKey && last.threadKey === focusedThreadKey) {
+      return;
+    }
+    scrolledToFocusRef.current = { listKey, threadKey: focusedThreadKey };
     rowVirtualizer.scrollToIndex(focusedIndex, { align: "auto" });
-  }, [focusedIndex, rowVirtualizer]);
+  }, [
+    focusedIndex,
+    focusedThreadKey,
+    listKey,
+    priorityLoading,
+    rowVirtualizer,
+  ]);
+
+  const listOffset = Math.min(
+    rowVirtualizer.scrollOffset ?? 0,
+    rowVirtualizer.getTotalSize() - (rowVirtualizer.scrollRect?.height ?? 0),
+  );
+  const newMailAbove = useNewMailAbove(
+    listKey,
+    threads,
+    rowVirtualizer.getVirtualItemForOffset(Math.max(0, listOffset))?.index ?? 0,
+  );
+  const clearNewMailAbove = newMailAbove.clear;
+  const goToRow = useCallback(
+    (index: number) => {
+      clearNewMailAbove();
+      const target = threads[index] as ThreadSummary | undefined;
+      if (!target) return;
+      setSelectedIds(new Set());
+      setFocusedId(target.latestMessage.id);
+      focusedIndexRef.current = index;
+      scrolledToFocusRef.current = {
+        listKey,
+        threadKey: target.latestMessage.threadId || target.latestMessage.id,
+      };
+      rowVirtualizer.scrollToIndex(index, { align: "start" });
+      if (readingPane && threadId) previewThread(target);
+    },
+    [
+      clearNewMailAbove,
+      threads,
+      setSelectedIds,
+      setFocusedId,
+      listKey,
+      rowVirtualizer,
+      readingPane,
+      threadId,
+      previewThread,
+    ],
+  );
+  const goToNewMail = () => {
+    const index = threads.findIndex((t) =>
+      newMailAbove.arrived.has(t.latestMessage.id),
+    );
+    if (index < 0) clearNewMailAbove();
+    else goToRow(index);
+  };
 
   const pageFocus = useCallback(
     (direction: 1 | -1) => {
@@ -2273,8 +2387,9 @@ export function EmailList({
     [
       { key: " ", handler: () => pageFocus(1) },
       { key: " ", shift: true, handler: () => pageFocus(-1) },
+      { key: "Home", handler: () => goToRow(0) },
     ],
-    keyboardEnabled,
+    rowShortcutsEnabled,
   );
 
   const sentinelRef = useRef<HTMLDivElement>(null);
@@ -2915,11 +3030,13 @@ export function EmailList({
 
   const headerActions = useMemo(
     () =>
+      filterControl ||
       sortHeaderAction ||
       bulkHeaderActions ||
       jevConnectionDialog ||
       viewHeaderActions ? (
         <>
+          {filterControl}
           {sortHeaderAction}
           {bulkHeaderActions ?? viewHeaderActions}
           {jevConnectionDialog}
@@ -2927,6 +3044,7 @@ export function EmailList({
       ) : null,
     [
       bulkHeaderActions,
+      filterControl,
       jevConnectionDialog,
       sortHeaderAction,
       viewHeaderActions,
@@ -2990,11 +3108,7 @@ export function EmailList({
     return <MailLoadingState containerRef={containerRef} rich={readingPane} />;
   }
 
-  if (
-    currentSortMode === "priority" &&
-    !activePriorityOrder &&
-    priorityWindowEmails.length > cachedPriorityScores.size
-  ) {
+  if (priorityLoading) {
     return <MailLoadingState containerRef={containerRef} rich={readingPane} />;
   }
 
@@ -3037,6 +3151,23 @@ export function EmailList({
     );
   }
 
+  const olderMailLink =
+    reachedCap && !hasNextPage ? (
+      <div className="flex items-center justify-center py-3 text-xs text-muted-foreground">
+        <button
+          type="button"
+          onClick={() =>
+            void navigate(
+              withInboxFilter("/all", inboxFilterParam(searchParams)),
+            )
+          }
+          className="underline underline-offset-2 hover:text-foreground"
+        >
+          {t("mail.empty.openAllMailForOlder")}
+        </button>
+      </div>
+    ) : null;
+
   // Empty state
   if (threads.length === 0) {
     if (searchQuery) {
@@ -3075,6 +3206,8 @@ export function EmailList({
       );
     }
     if (
+      !emptyHintKey &&
+      !olderMailLink &&
       (view === "inbox" || view === "important" || labelParam) &&
       !accountErrors?.length &&
       !cooldownNotice
@@ -3094,8 +3227,9 @@ export function EmailList({
               {t("mail.empty.nothingHere")}
             </p>
             <p className="text-xs text-muted-foreground mt-1">
-              {t(emptyStateHintKeyForView(view))}
+              {t(emptyHintKey ?? emptyStateHintKeyForView(view))}
             </p>
+            {olderMailLink}
           </div>
         </div>
       </div>
@@ -3123,6 +3257,22 @@ export function EmailList({
       {cooldownNotice}
       {topSection}
       <div className="flex-1 overflow-y-auto" ref={scrollParentRef}>
+        {newMailAbove.arrived.size > 0 && (
+          <div className="pointer-events-none sticky top-2 z-10 flex h-0 justify-center overflow-visible">
+            <Button
+              type="button"
+              variant="outline"
+              size="xs"
+              onClick={goToNewMail}
+              className="pointer-events-auto rounded-full shadow-sm"
+            >
+              <IconArrowUp aria-hidden="true" />
+              {t("mail.list.newMailAbove", {
+                count: newMailAbove.arrived.size,
+              })}
+            </Button>
+          </div>
+        )}
         <AiFilterDialog
           open={!!aiFilterDialog}
           onOpenChange={(open) => !open && setAiFilterDialog(null)}
@@ -3137,6 +3287,8 @@ export function EmailList({
           onPick={(choice, action) => labelFocused(action, choice)}
         />
         <div
+          inert={listIsPlaceholder}
+          aria-busy={listIsPlaceholder || undefined}
           style={{
             height: rowVirtualizer.getTotalSize(),
             position: "relative",
@@ -3273,17 +3425,7 @@ export function EmailList({
             )}
           </div>
         )}
-        {reachedCap && !hasNextPage && (
-          <div className="flex items-center justify-center py-3 text-xs text-muted-foreground">
-            <button
-              type="button"
-              onClick={() => void navigate("/all")}
-              className="underline underline-offset-2 hover:text-foreground"
-            >
-              {t("mail.empty.openAllMailForOlder")}
-            </button>
-          </div>
-        )}
+        {olderMailLink}
       </div>
     </div>
   );

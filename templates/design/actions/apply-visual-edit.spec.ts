@@ -4,6 +4,7 @@ import {
 } from "@agent-native/core/action";
 import { describe, expect, it } from "vitest";
 
+import { buildCodeLayerProjection } from "../shared/code-layer.js";
 import action from "./apply-visual-edit.js";
 
 const styleIntent = {
@@ -177,6 +178,42 @@ describe("apply-visual-edit width-scoped overrides", () => {
 });
 
 describe("apply-visual-edit batched intent failure", () => {
+  it("rebinds the surviving paragraph and rolls back a batch targeting the deleted one", async () => {
+    const original = "<main><p>First</p><p>Second</p></main>";
+    const source = {
+      kind: "inline-html" as const,
+      filename: "index.html",
+      html: original,
+    };
+    const paragraphs = buildCodeLayerProjection(original, {
+      source,
+    }).nodes.filter((node) => node.tag === "p");
+    const first = paragraphs.find((node) => node.textSnippet === "First");
+    const second = paragraphs.find((node) => node.textSnippet === "Second");
+    if (!first || !second)
+      throw new Error("Missing paragraph in batch fixture");
+    for (const [target, expected] of [
+      [first, original],
+      [second, "<main><p>Edited</p></main>"],
+    ] as const) {
+      const result = await action.run({
+        source,
+        intent: [
+          { kind: "deleteNode", target: { nodeId: first.id } },
+          {
+            kind: "textContent",
+            target: { nodeId: target.id, selector: target.selector },
+            value: "Edited",
+          },
+        ],
+        includeContent: true,
+      });
+      expect(result.result.status).toBe(
+        target === first ? "conflict" : "applied",
+      );
+      expect(result.patchedContent).toBe(expected);
+    }
+  });
   it("returns a projection consistent with the rolled-back content when a later intent fails", async () => {
     const result = await action.run({
       source: { kind: "inline-html", html },

@@ -24,6 +24,7 @@ export const LONG_FRAME_MS = 50;
 export const MIN_CAMERA_TRAVEL_PX = 100;
 export const IDLE_SAMPLE_MS = 1000;
 export const CHECKPOINT_LOAD_WAIT_MS = 3000;
+export const GESTURE_END_TAIL_MS = 300;
 
 export const CONSTANTS = {
   MAX_WHEEL_TICKS_PER_LEG,
@@ -65,11 +66,6 @@ export type Milestones = {
   frames: number[];
   longFrames: number[];
 };
-export type LatencyProbe = {
-  pending: number[];
-  latencies: number[];
-  on: boolean;
-};
 export type ZoomSample = { tMs: number; live: number; static: number };
 export type ZoomTracker = { samples: ZoomSample[]; timer: number };
 export type IdleBusy = { longTaskMs: number; longTasks: number };
@@ -83,11 +79,12 @@ declare global {
   interface Window {
     __bench?: BenchHook;
     __loadBench?: Milestones & { done: boolean };
-    __dragProbe?: LatencyProbe;
+    __stopDragProbe?: () => number[];
     __zoomTracker?: ZoomTracker;
     __idleBusy?: IdleBusy;
     __idleBusyObserver?: PerformanceObserver;
     __livePeak?: LivePeak;
+    __replayInput?: { wheel: number; pointerdown: number; pointermove: number };
   }
 }
 
@@ -137,6 +134,9 @@ export type ActionContext = {
     headless: boolean;
     screenshots: ScreenshotMode;
     video: boolean;
+    trace: string | null;
+    traceWindow: string | undefined;
+    traceWheelDelta: number;
   };
   constants: typeof CONSTANTS;
   readBoardExtent(): Promise<BoardExtent | null>;
@@ -152,6 +152,7 @@ export type CanvasBenchAction = {
   name: string;
   ownsNavigation?: boolean;
   mutatesDesign?: boolean;
+  leavesDesignDirty?: boolean;
   run(ctx: ActionContext): Promise<ActionResult>;
 };
 
@@ -454,6 +455,12 @@ function readLock(): { raw: string; owner: LockOwner } | null {
     );
   }
   return { raw, owner };
+}
+
+export function liveBenchLockHolder(): string | null {
+  const held = readLock();
+  if (!held || classifyLockHolder(held.owner) !== "alive") return null;
+  return `pid ${held.owner.pid}: ${held.owner.command}`;
 }
 
 export function acquireBenchLock(command: string): () => void {

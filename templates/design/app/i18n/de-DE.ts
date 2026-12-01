@@ -1,4 +1,9 @@
 export default {
+  renderedLayerStyle: {
+    title: "Berechnete Ebenenstile lesen",
+    description:
+      "Liest CSS-Eigenschaften einer Ebene über ihre dauerhafte ID. Ohne breakpointWidth wird der Hauptbildschirm verwendet. Alternativ kann ein geladener Breakpoint angegeben werden. Gibt Größe des Ansichtsbereichs, Fokus und Hover-Zustand zurück.",
+  },
   responseGuard: {
     noDesignChangesSaved:
       "In diesem Durchgang wurden keine Designänderungen gespeichert.",
@@ -751,6 +756,7 @@ export default {
     fontPicker: {
       catalogUnavailable:
         "Die vollständige Schriftbibliothek konnte nicht geladen werden.",
+      uploadFont: "Schriftart hochladen",
     },
     fontFamilies: {
       inherit: "Erben",
@@ -907,6 +913,8 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription:
+      "Eine HTML-Datei; externe Ressourcen benötigen möglicherweise eine Verbindung.",
     livePreview: {
       share: "Live-Vorschau teilen",
       instructions:
@@ -1068,13 +1076,45 @@ export default {
     columnHead: {
       comments: "Kommentare",
       unreadComments: "Ungelesene Kommentare",
+      shareAndPeople: "Teilen und Personen",
       resizeLeftPanel: "Linkes Panel anpassen",
       resizeInspector: "Inspektor anpassen",
       whatsNew: "Neuigkeiten",
+      search: "Suchen",
+      hideFilePanel: "Dateibereich ausblenden",
+      showFilePanel: "Dateibereich einblenden",
+      switchPage: "Seite wechseln",
     },
     responsiveInteract: {
       device: "Gerät",
       deviceCustom: "Benutzerdefiniert · {{width}}×{{height}}",
+      deviceScreen: "Bildschirm",
+      deviceSummary: "{{device}} · {{size}}",
+      deviceSize: "{{width}} × {{height}}",
+      devicePreset: "Gerätevorlage",
+      deviceDesktop: "Desktop",
+      deviceTablet: "Tablet",
+      devicePhone: "Telefon",
+      format: "Format",
+      formatResponsive: "Responsiv",
+      formatFixed: "Fest",
+      size: "Größe",
+      width: "Breite",
+      widthShort: "W",
+      height: "Höhe",
+      heightShort: "H",
+      pixels: "px",
+      themeLabel: "Farbschema",
+      goTo: "Gehe zu",
+      goToPage: "Zu einer Seite wechseln",
+      selectToEdit: "Zum Bearbeiten auswählen",
+      selectToEditHint: "Wähle etwas auf der Seite aus, um es zu ändern",
+      capture: "Auf die Zeichenfläche übernehmen",
+      captureHint:
+        "Kopiere einen Teil der Seite auf die Zeichenfläche, um damit zu gestalten",
+      captureWholePage: "Ganze Seite",
+      captureVisible: "Was auf dem Bildschirm zu sehen ist",
+      capturePick: "Einen Bereich auswählen",
       theme: "Farbschema der Vorschau",
       themeLight: "Hell",
       themeDark: "Dunkel",
@@ -1093,9 +1133,28 @@ export default {
       zoomToPreset: "Auf {{percent}}% zoomen",
       zoomFit: "An die Zeichenfläche angepasst",
       zoomFitOption: "Anpassen",
-      exit: "Responsive-Vorschau verlassen",
       noScreens: "Dieses Design hat keine Seiten für die Vorschau.",
       unknownScreen: "Diese Seite gehört nicht zu diesem Design.",
+    },
+    interactCapture: {
+      unsupportedUrlPage:
+        "Auswählen und Erfassen funktionieren bei HTML-Screens. Diese Seite wird von einer anderen Website geladen, und Design kann sie nicht lesen.",
+      noScreen: "Öffne einen Screen, um Auswählen oder Erfassen zu verwenden.",
+      notLoaded:
+        "Die Seite ist noch nicht vollständig geladen. Versuch es gleich noch einmal.",
+      tooLarge:
+        "Diese Seite ist zu groß zum Erfassen. Probiere What's on screen oder Pick a part.",
+      nothingPicked: "Wähle zuerst einen Teil der Seite aus.",
+      unreadable: "Die Seite konnte zum Erfassen nicht gelesen werden.",
+      failed: "Konnte nicht auf die Zeichenfläche erfassen.",
+      captured: "Auf die Zeichenfläche erfasst als {{name}}",
+      capturedPageTop:
+        "Die oberen {{max}} px einer {{height}} px hohen Seite auf die Zeichenfläche erfasst als {{name}}",
+      pickPrompt: "Klicke auf den Teil der Seite, den du erfassen möchtest",
+      layersLoading:
+        "Die Ebenen dieses Screens werden noch geladen. Wähle in einem Moment erneut aus.",
+      noLayer: "Dieser Teil der Seite ist keine Ebene dieses Screens.",
+      pickPath: "Pfad der ausgewählten Ebene",
     },
     applyToSource: "Auf Quelle anwenden",
     applyToSourcePath: "Auf Quelle anwenden ({{path}})",
@@ -1294,6 +1353,7 @@ export default {
     signInToRequestAccessTitle: "Anmelden, um Zugriff anzufordern",
     signInToRequestAccessDescription:
       "Melden Sie sich an oder erstellen Sie ein Konto, um Zugriff beim Eigentümer anzufordern.",
+    designLoadFailed: "Dieses Design konnte nicht geladen werden.",
     accessCheckFailed:
       "Der Zugriff auf dieses Design konnte nicht geprüft werden.",
     retryAccessCheck: "Erneut versuchen",
@@ -1323,6 +1383,10 @@ export default {
       help: "Hilfe",
       docs: "Dokumentation",
       joinDiscord: "Discord beitreten",
+    },
+    versionHistory: {
+      loadListError: "Versionsverlauf konnte nicht geladen werden",
+      loadVersionError: "Diese Version konnte nicht geladen werden",
     },
     fileMenu: {
       pendingEditsBlocked:
@@ -1380,7 +1444,44 @@ export default {
       pen: "Pen",
       hand: "Hand",
       scale: "Scale",
+      askAgent: "Agent fragen",
+      more: "Weitere Werkzeuge",
       options: "Optionen für {{tool}}",
+    },
+    toolHelp: {
+      move: "Dinge auswählen, verschieben und in der Größe ändern",
+      hand: "Ziehen, um auf der Zeichenfläche zu schwenken",
+      scale: "Dinge zusammen mit allem darin in der Größe ändern",
+      frame:
+        "Ein Feld, das andere Dinge enthält, etwa einen Abschnitt oder eine Karte",
+      screen: "Eine ganze Seite deiner App, passend zu einem Gerät",
+      rect: "Ziehen, um ein Rechteck zu zeichnen",
+      ellipse: "Ziehen, um einen Kreis oder eine Ellipse zu zeichnen",
+      line: "Ziehen, um eine gerade Linie zu zeichnen",
+      arrow: "Ziehen, um eine Linie mit Pfeilspitze zu zeichnen",
+      polygon: "Ziehen, um eine Form mit geraden Seiten zu zeichnen",
+      star: "Ziehen, um einen Stern zu zeichnen",
+      text: "Klicken, wo der Text erscheinen soll",
+      pen: "Eigene Form Punkt für Punkt zeichnen",
+      askAgent:
+        "Dem Agenten alles fragen oder ihm Kontext aus der Zeichenfläche geben",
+      comment:
+        "Eine Notiz zu allem hinterlassen, für ein Teammitglied oder den Agenten",
+      interact: "Die laufende App verwenden",
+      design: "Auf der Zeichenfläche bearbeiten",
+    },
+    askAgentBar: {
+      placeholder: "Agent fragen oder zuerst Ebenen auswählen",
+      placeholderSelection_one: "Was soll der Agent mit {{count}} Element tun?",
+      placeholderSelection_other:
+        "Was soll der Agent mit diesen {{count}} tun?",
+      moreLayers: "+{{count}}",
+      escKey: "esc",
+      onIt: "Agent kümmert sich darum",
+      onItWithLayers: "Agent kümmert sich darum · {{layers}}",
+      openChat: "Chat öffnen",
+      sendFailed:
+        "Das konnte nicht an den Agenten gesendet werden. Dein Prompt ist zurück in der Leiste.",
     },
     keyboardShortcuts: {
       title: "Tastenkürzel",
@@ -1533,6 +1634,9 @@ export default {
     returnToCurrentScreen: "Zur aktuellen Seite zurück",
     openScreenOverview: "Seitenübersicht öffnen",
     currentScreen: "Aktuelle Seite",
+    viewSettingOverviewOnly: "In der Seitenübersicht verfügbar",
+    viewSettingPageOnly: "Verfügbar, wenn eine Seite geöffnet ist",
+    layoutGrids: "Layoutraster",
     screenOverview: "Seitenübersicht",
     devicePreview: "Gerätevorschau",
     devices: {
@@ -1950,6 +2054,12 @@ export default {
     toggleCommentsHide: "Kommentare ausblenden",
     sendTo: "Senden an",
     sendToAgents: "Agents",
+    pasteUnavailable: "Kopiere eine Ebene oder ein Bild, um es einzufügen",
+    pasteToReplaceUnavailable:
+      "Kopiere genau eine Ebene oder ein Bild, um die Auswahl zu ersetzen",
+    pastePropsUnavailable:
+      "Kopiere die Eigenschaften einer Ebene, um sie einzufügen",
+    removeAutoLayoutUnavailable: "Die Auswahl verwendet kein Auto-Layout",
     copyAgentPrompt: "Agent-Prompt kopieren",
   },
   layersPanel: {

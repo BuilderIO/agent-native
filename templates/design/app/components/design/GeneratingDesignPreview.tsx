@@ -8,7 +8,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { withLocalRuntimes } from "@/components/design/design-canvas/local-runtime";
 import type { GeneratingDesignPreview as Preview } from "@/hooks/use-generating-design-preview";
 
-const DEFAULT_SIZE = { width: 1440, height: 900 };
+export const GENERATING_PREVIEW_DEFAULT_SIZE = { width: 1440, height: 900 };
 
 /**
  * The screen the agent is writing, at its final size, filling in as the HTML
@@ -31,8 +31,8 @@ export function GeneratingDesignPreview({
   const surfaceRef = useRef<HTMLDivElement>(null);
   const [fitScale, setFitScale] = useState(0);
   const scale = canvasScale ?? fitScale;
-  const width = preview?.width ?? DEFAULT_SIZE.width;
-  const height = preview?.height ?? DEFAULT_SIZE.height;
+  const width = preview?.width ?? GENERATING_PREVIEW_DEFAULT_SIZE.width;
+  const height = preview?.height ?? GENERATING_PREVIEW_DEFAULT_SIZE.height;
   // A streaming call shows what it has written; between calls the saved
   // screen shows, so each edit of a skeleton-first build drafts in place.
   const source =

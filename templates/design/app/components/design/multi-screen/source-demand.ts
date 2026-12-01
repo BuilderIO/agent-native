@@ -46,7 +46,6 @@ export function selectSourceDemand({
   requiredIds?: ScreenIds;
   /** Screens showing a loaded preview or editor. */
   paintedIds?: ScreenIds;
-  /** What is on screen; none skips previews and painted screens. */
   viewport?: OverscannedViewportBounds | null;
   /** Screens near the viewport, previewed after every on-screen one. */
   overscannedViewport?: OverscannedViewportBounds | null;
@@ -55,21 +54,38 @@ export function selectSourceDemand({
    * `board` keeps board order within each band, so the list changes only as
    * screens cross the viewport, not as the camera moves.
    */
-  previewOrder?: "distance" | "board";
+  previewOrder?: "distance" | "board" | "suspended";
 }): SourceDemand {
   const protectedCandidates = [...protectedIds]
     .filter((id) => !requiredIds.has(id))
     .slice(0, OVERVIEW_LIVE_SCREEN_BUDGET);
   const protectedSet = new Set([...requiredIds, ...protectedCandidates]);
-  const live = frames
-    .filter(
-      (frame) =>
-        !protectedSet.has(frame.id) &&
-        liveIds.has(frame.id) &&
-        frame.geometry.width * zoom >= OVERVIEW_LEGIBLE_SCREEN_PX,
-    )
+  const liveCandidates = frames.filter(
+    (frame) =>
+      !protectedSet.has(frame.id) &&
+      liveIds.has(frame.id) &&
+      frame.geometry.width * zoom >= OVERVIEW_LEGIBLE_SCREEN_PX,
+  );
+  const orderedLiveCandidates = viewport
+    ? [
+        ...liveCandidates.filter((frame) =>
+          isFrameWithinOverscannedViewport(frame.geometry, viewport),
+        ),
+        ...liveCandidates.filter(
+          (frame) =>
+            !isFrameWithinOverscannedViewport(frame.geometry, viewport),
+        ),
+      ]
+    : liveCandidates;
+  const live = orderedLiveCandidates
     .slice(0, OVERVIEW_LIVE_SCREEN_BUDGET)
     .map((frame) => frame.id);
+  if (previewOrder === "suspended") {
+    return {
+      pinned: [...new Set([...protectedSet, ...live, ...paintedIds])],
+      preview: [],
+    };
+  }
   if (!viewport) return { pinned: [...protectedSet, ...live], preview: [] };
   const liveSet = new Set(live);
   const painted = frames

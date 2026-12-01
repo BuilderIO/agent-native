@@ -1,7 +1,10 @@
 import { useActionMutation } from "@agent-native/core/client/hooks";
 import { recorder } from "@agent-native/core/client/recorder";
 import type { CanvasFrameGeometryById } from "@shared/canvas-frames";
-import { type CodeLayerNode } from "@shared/code-layer";
+import {
+  releaseRetiredCodeLayerDocument,
+  type CodeLayerNode,
+} from "@shared/code-layer";
 import { sourceContentHash } from "@shared/source-workspace";
 import type { QueryClient } from "@tanstack/react-query";
 import type { Dispatch, RefObject, SetStateAction } from "react";
@@ -1338,8 +1341,10 @@ export function runUndo({
     );
     return true;
   };
-  const undoGeometry = () => {
+  const undoGeometry = (hasOrderEntry = false): boolean => {
     if (!canUseOverviewHistory) return false;
+    const hasRemainingOrder = historyOrderRef.current.length > 0;
+    if (hasRemainingOrder && !hasOrderEntry) return false;
     const entry = geometryUndoStackRef.current.pop();
     if (!entry) return false;
     const stale = staleGeometryFrameIds(
@@ -1348,12 +1353,13 @@ export function runUndo({
       entry.after,
     );
     if (stale.length > 0) {
+      prunedUndoHistory += 1;
       console.debug(
         "[design] skipping stale geometry undo; frames changed since capture:",
         stale,
       );
       toast.info(t("designEditor.toasts.undoSkippedConcurrentEdit"));
-      return undoGeometry();
+      return !hasRemainingOrder && undoGeometry();
     }
     geometryRedoStackRef.current = [
       ...geometryRedoStackRef.current.slice(-(MAX_DESIGN_UNDO_STACK - 1)),
@@ -1404,12 +1410,23 @@ export function runUndo({
     ) {
       batchStart -= 1;
     }
-    const entries = stack.slice(batchStart);
     const historyOrderIndex = historyOrderRef.current.length;
-    const createdFiles = entries.map((item) =>
-      files.find((file) => file.filename === item.filename),
-    );
-    if (createdFiles.some((file) => !file)) return false;
+    const entries: FileCreationHistoryEntry[] = [];
+    const createdFiles: DesignFile[] = [];
+    for (const item of stack.slice(batchStart)) {
+      const created = files.find((file) =>
+        item.createdFileId
+          ? file.id === item.createdFileId
+          : file.filename === item.filename,
+      );
+      if (!created) return false;
+      createdFiles.push(created);
+      entries.push(
+        item.filename === created.filename
+          ? item
+          : { ...item, filename: created.filename },
+      );
+    }
     fileHistoryMutationPendingRef.current = true;
     syncUndoRedoState();
     stack.splice(batchStart, entries.length);
@@ -1515,98 +1532,119 @@ export function runUndo({
             : item,
       );
     };
-    performDeleteFiles(
-      createdFiles.filter((file): file is DesignFile => Boolean(file)),
-      {
-        skipFileCreationRedoPrune: true,
-        onMutationSettled: (deletedFiles, failedFiles) => {
-          if (
-            failedFiles.length > 0 ||
-            deletedFiles.length !== createdFiles.length
-          ) {
-            const redoStackBeforeFailure = fileCreationRedoStackRef.current;
-            const failedBatchStart = redoStackBeforeFailure.findIndex((item) =>
-              entries.includes(item),
-            );
-            const precedingBatchKeys = new Set<
-              string | FileCreationHistoryEntry
-            >();
-            if (failedBatchStart >= 0) {
-              for (const item of redoStackBeforeFailure.slice(
-                0,
-                failedBatchStart,
-              )) {
-                precedingBatchKeys.add(item.historyBatchId ?? item);
-              }
+    performDeleteFiles(createdFiles, {
+      skipFileCreationRedoPrune: true,
+      preserveHistory: true,
+      onMutationSettled: (deletedFiles, failedFiles, snapshots = []) => {
+        const deletedFilenames = new Set(
+          deletedFiles.map((file) => file.filename),
+        );
+        const retiredSources = new Set(
+          [...deletedFiles, ...snapshots, ...entries]
+            .filter(
+              (file) =>
+                deletedFilenames.has(file.filename) && file.fileType === "html",
+            )
+            .map((file) => file.content),
+        );
+        for (const content of retiredSources)
+          releaseRetiredCodeLayerDocument(content);
+        if (
+          failedFiles.length > 0 ||
+          deletedFiles.length !== createdFiles.length
+        ) {
+          const redoStackBeforeFailure = fileCreationRedoStackRef.current;
+          const failedBatchStart = redoStackBeforeFailure.findIndex((item) =>
+            entries.includes(item),
+          );
+          const precedingBatchKeys = new Set<
+            string | FileCreationHistoryEntry
+          >();
+          if (failedBatchStart >= 0) {
+            for (const item of redoStackBeforeFailure.slice(
+              0,
+              failedBatchStart,
+            )) {
+              precedingBatchKeys.add(item.historyBatchId ?? item);
             }
-            const deletedFilenames = new Set(
-              deletedFiles.map((file) => file.filename),
-            );
-            const failedEntries = entries.filter(
-              (item) => !deletedFilenames.has(item.filename),
-            );
-            const failedEntrySet = new Set(failedEntries);
-            fileCreationRedoStackRef.current =
-              fileCreationRedoStackRef.current.filter(
-                (item) => !failedEntrySet.has(item),
-              );
-            const currentUndoStack = fileCreationUndoStackRef.current;
-            const insertionIndex = Math.min(
-              batchStart,
-              currentUndoStack.length,
-            );
-            const retryEntries =
-              deletedFiles.length > 0
-                ? failedEntries.map((item) => {
-                    const { historyBatchId: _batchId, ...separateEntry } = item;
-                    return separateEntry;
-                  })
-                : failedEntries;
-            const restoredUndoStack = [
-              ...currentUndoStack.slice(0, insertionIndex),
-              ...retryEntries,
-              ...currentUndoStack.slice(insertionIndex),
-            ].slice(-MAX_DESIGN_UNDO_STACK);
-            fileCreationUndoStackRef.current = restoredUndoStack;
-            if (retryEntries.some((item) => restoredUndoStack.includes(item))) {
-              historyOrderRef.current.splice(
-                Math.min(historyOrderIndex, historyOrderRef.current.length),
-                0,
-                "file-created",
-              );
-            }
-            if (deletedFiles.length === 0 && failedBatchStart >= 0) {
-              let fileCreationGroupIndex = 0;
-              const markerIndex = redoOrderRef.current.findIndex((kind) => {
-                if (kind !== "file-created") return false;
-                return fileCreationGroupIndex++ === precedingBatchKeys.size;
-              });
-              if (markerIndex >= 0) redoOrderRef.current.splice(markerIndex, 1);
-            }
-            if (deletedFiles.length > 0)
-              reconcileDuplicateStackUndo(
-                entries.filter((item) => deletedFilenames.has(item.filename)),
-                deletedFiles,
-                true,
-              );
-            fileHistoryMutationPendingRef.current = false;
-            onFileHistoryMutationSettled?.();
-            syncUndoRedoState();
-            return;
           }
-          reconcileDuplicateStackUndo(entries, deletedFiles);
+          const failedEntries = entries.filter(
+            (item) => !deletedFilenames.has(item.filename),
+          );
+          const failedEntrySet = new Set(failedEntries);
+          fileCreationRedoStackRef.current =
+            fileCreationRedoStackRef.current.filter(
+              (item) => !failedEntrySet.has(item),
+            );
+          const currentUndoStack = fileCreationUndoStackRef.current;
+          const insertionIndex = Math.min(batchStart, currentUndoStack.length);
+          const retryEntries =
+            deletedFiles.length > 0
+              ? failedEntries.map((item) => {
+                  const { historyBatchId: _batchId, ...separateEntry } = item;
+                  return separateEntry;
+                })
+              : failedEntries;
+          const restoredUndoStack = [
+            ...currentUndoStack.slice(0, insertionIndex),
+            ...retryEntries,
+            ...currentUndoStack.slice(insertionIndex),
+          ].slice(-MAX_DESIGN_UNDO_STACK);
+          fileCreationUndoStackRef.current = restoredUndoStack;
+          if (retryEntries.some((item) => restoredUndoStack.includes(item))) {
+            historyOrderRef.current.splice(
+              Math.min(historyOrderIndex, historyOrderRef.current.length),
+              0,
+              "file-created",
+            );
+          }
+          if (deletedFiles.length === 0 && failedBatchStart >= 0) {
+            let fileCreationGroupIndex = 0;
+            const markerIndex = redoOrderRef.current.findIndex((kind) => {
+              if (kind !== "file-created") return false;
+              return fileCreationGroupIndex++ === precedingBatchKeys.size;
+            });
+            if (markerIndex >= 0) redoOrderRef.current.splice(markerIndex, 1);
+          }
+          if (deletedFiles.length > 0)
+            reconcileDuplicateStackUndo(
+              entries.filter((item) => deletedFilenames.has(item.filename)),
+              deletedFiles,
+              true,
+            );
           fileHistoryMutationPendingRef.current = false;
           onFileHistoryMutationSettled?.();
           syncUndoRedoState();
-        },
+          return;
+        }
+        reconcileDuplicateStackUndo(entries, deletedFiles);
+        fileHistoryMutationPendingRef.current = false;
+        onFileHistoryMutationSettled?.();
+        syncUndoRedoState();
       },
-    );
+    });
     return true;
   };
   const undoFileDeletion = () => {
     if (!canUseOverviewHistory || !id) return false;
     const entry = fileDeletionUndoStackRef.current.pop();
     if (!entry) return false;
+    if (
+      Array.isArray(files) &&
+      entry.files.length > 0 &&
+      !entry.restoredFiles?.length &&
+      entry.files.every((file) =>
+        files.some(
+          (live) =>
+            live.id === file.id &&
+            typeof live.updatedAt === "string" &&
+            live.updatedAt > file.updatedAt,
+        ),
+      )
+    ) {
+      prunedUndoHistory += 1;
+      return false;
+    }
 
     const remapRestoredHistory = (
       fileIds: ReadonlyMap<string, string>,
@@ -1975,12 +2013,10 @@ export function runUndo({
   const undoByOrder = (preferred?: UndoRedoOrderKind) => {
     if (preferred === "clipboard-paste") return undoClipboardPaste();
     if (preferred === "file-deleted") {
-      return tryUndoActions(
-        undoFileDeletion,
-        undoFileCreation,
-        undoContent,
-        undoGeometry,
-      );
+      const prunedBefore = prunedUndoHistory;
+      if (undoFileDeletion()) return true;
+      if (prunedUndoHistory > prunedBefore) return false;
+      return tryUndoActions(undoFileCreation, undoContent, undoGeometry);
     }
     if (preferred === "file-created")
       return tryUndoActions(
@@ -1989,8 +2025,7 @@ export function runUndo({
         undoContent,
         undoGeometry,
       );
-    if (preferred === "geometry")
-      return tryUndoActions(undoGeometry, undoContent);
+    if (preferred === "geometry") return undoGeometry(true);
     if (preferred === "file-content") {
       const prunedBefore = prunedUndoHistory;
       if (undoContent("global")) return true;

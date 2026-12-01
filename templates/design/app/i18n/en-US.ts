@@ -1,6 +1,11 @@
 import { enUSJourneyCanvasMessages } from "../../shared/journey-canvas-messages.js";
 
 export default {
+  renderedLayerStyle: {
+    title: "Read computed layer styles",
+    description:
+      "Read CSS properties for a layer by its persistent ID. Omit breakpointWidth for the primary screen or specify a mounted breakpoint. Returns viewport size, focus and hover state.",
+  },
   journeyCanvas: enUSJourneyCanvasMessages,
   responseGuard: {
     noDesignChangesSaved: "No design changes were saved in this turn.",
@@ -666,6 +671,7 @@ export default {
     },
     fontPicker: {
       catalogUnavailable: "Couldn't load the full font library.",
+      uploadFont: "Upload font",
     },
     fontFamilies: {
       inherit: "Inherit",
@@ -821,6 +827,8 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription:
+      "One HTML file; external assets may require a connection.",
     livePreview: {
       share: "Share live preview",
       instructions:
@@ -978,13 +986,44 @@ export default {
     columnHead: {
       comments: "Comments",
       unreadComments: "Unread comments",
+      shareAndPeople: "Share and people",
       resizeLeftPanel: "Resize left panel",
       resizeInspector: "Resize inspector",
       whatsNew: "What’s new",
+      search: "Search",
+      hideFilePanel: "Hide file panel",
+      showFilePanel: "Show file panel",
+      switchPage: "Switch page",
     },
     responsiveInteract: {
       device: "Device",
       deviceCustom: "Custom · {{width}}×{{height}}",
+      deviceScreen: "Screen",
+      deviceSummary: "{{device}} · {{size}}",
+      deviceSize: "{{width}} × {{height}}",
+      devicePreset: "Device preset",
+      deviceDesktop: "Desktop",
+      deviceTablet: "Tablet",
+      devicePhone: "Mobile",
+      format: "Format",
+      formatResponsive: "Responsive",
+      formatFixed: "Fixed",
+      size: "Size",
+      width: "Width",
+      widthShort: "W",
+      height: "Height",
+      heightShort: "H",
+      pixels: "px",
+      themeLabel: "Theme",
+      goTo: "Go to",
+      goToPage: "Go to a page",
+      selectToEdit: "Select to edit",
+      selectToEditHint: "Pick something on the page to change it",
+      capture: "Capture to the canvas",
+      captureHint: "Copy part of the page onto the canvas to design with",
+      captureWholePage: "Whole page",
+      captureVisible: "What's on screen",
+      capturePick: "Pick a part",
       theme: "Preview theme",
       themeLight: "Light",
       themeDark: "Dark",
@@ -1003,9 +1042,27 @@ export default {
       zoomToPreset: "Zoom to {{percent}}%",
       zoomFit: "Scaled to fit the canvas",
       zoomFitOption: "Fit",
-      exit: "Exit responsive preview",
       noScreens: "This design has no pages to preview.",
       unknownScreen: "That page is not part of this design.",
+    },
+    interactCapture: {
+      unsupportedUrlPage:
+        "Select and Capture work on HTML screens. This page loads from another site, which Design can't read.",
+      noScreen: "Open a screen to use Select or Capture.",
+      notLoaded: "The page hasn't finished loading. Try again in a moment.",
+      tooLarge:
+        "This page is too large to capture. Try What's on screen or Pick a part.",
+      nothingPicked: "Pick a part of the page first.",
+      unreadable: "Couldn't read the page to capture it.",
+      failed: "Couldn't capture to the canvas.",
+      captured: "Captured to the canvas as {{name}}",
+      capturedPageTop:
+        "Captured the top {{max}}px of a {{height}}px page as {{name}}",
+      pickPrompt: "Click the part of the page to capture",
+      layersLoading:
+        "This screen's layers are still loading. Pick again in a moment.",
+      noLayer: "That part of the page isn't a layer of this screen.",
+      pickPath: "Picked layer path",
     },
     applyToSource: "Apply to source",
     applyToSourcePath: "Apply to source ({{path}})",
@@ -1202,6 +1259,7 @@ export default {
     signInToRequestAccessTitle: "Sign in to request access",
     signInToRequestAccessDescription:
       "Sign in or create an account to request access from the owner.",
+    designLoadFailed: "Could not load this design.",
     accessCheckFailed: "Could not check access to this design.",
     retryAccessCheck: "Try again",
     saveAsTemplate: "Save as template…",
@@ -1230,6 +1288,10 @@ export default {
       help: "Help",
       docs: "Docs",
       joinDiscord: "Join Discord",
+    },
+    versionHistory: {
+      loadListError: "Couldn't load version history",
+      loadVersionError: "Couldn't load this version",
     },
     fileMenu: {
       pendingEditsBlocked:
@@ -1285,7 +1347,41 @@ export default {
       pen: "Pen",
       hand: "Hand",
       scale: "Scale",
+      askAgent: "Ask agent",
+      more: "More tools",
       options: "{{tool}} options",
+    },
+    toolHelp: {
+      move: "Select, move and resize things",
+      hand: "Drag to pan around the canvas",
+      scale: "Resize things along with everything inside them",
+      frame: "A box that holds other things, like a section or a card",
+      screen: "A whole page of your app, sized for a device",
+      rect: "Drag to draw a box",
+      ellipse: "Drag to draw a circle or an oval",
+      line: "Drag to draw a straight line",
+      arrow: "Drag to draw a line with an arrowhead",
+      polygon: "Drag to draw a shape with straight sides",
+      star: "Drag to draw a star",
+      text: "Click where the words should go",
+      pen: "Draw your own shape point by point",
+      askAgent: "Ask the agent anything, or give it context from the canvas",
+      comment: "Leave a note on anything for a teammate or the agent",
+      interact: "Use the running app",
+      design: "Edit on the canvas",
+    },
+    askAgentBar: {
+      placeholder: "Ask agent, or select layers first",
+      placeholderSelection_one: "What should the agent do with this?",
+      placeholderSelection_other:
+        "What should the agent do with these {{count}}?",
+      moreLayers: "+{{count}}",
+      escKey: "esc",
+      onIt: "Agent is on it",
+      onItWithLayers: "Agent is on it · {{layers}}",
+      openChat: "Open chat",
+      sendFailed:
+        "Couldn't send that to the agent. Your prompt is back in the bar.",
     },
     keyboardShortcuts: {
       title: "Keyboard shortcuts",
@@ -1438,6 +1534,9 @@ export default {
     returnToCurrentScreen: "Return to current page",
     openScreenOverview: "Open page overview",
     currentScreen: "Current page",
+    viewSettingOverviewOnly: "Available in page overview",
+    viewSettingPageOnly: "Available when a page is open",
+    layoutGrids: "Layout grids",
     screenOverview: "Page overview",
     devicePreview: "Device preview",
     devices: {
@@ -1833,6 +1932,11 @@ export default {
     toggleCommentsHide: "Hide comments",
     sendTo: "Send to",
     sendToAgents: "Agents",
+    pasteUnavailable: "Copy a layer or image to paste it",
+    pasteToReplaceUnavailable:
+      "Copy one layer or image to replace the selection",
+    pastePropsUnavailable: "Copy properties from a layer to paste them",
+    removeAutoLayoutUnavailable: "The selection doesn't use auto layout",
     copyAgentPrompt: "Copy agent prompt",
   },
   layersPanel: {

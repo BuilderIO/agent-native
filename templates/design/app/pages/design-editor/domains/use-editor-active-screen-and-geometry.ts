@@ -36,6 +36,7 @@ import { resolveScreenHeightMode } from "@/components/design/multi-screen/screen
 import type { KScaleStyleChangesByFrameId } from "@/components/design/multi-screen/types";
 import type { DeviceFrameType } from "@/components/design/types";
 import { type DesignEditorCommand } from "@/hooks/use-navigation-state";
+import { DESIGN_FLUSH_PENDING_SAVES_EVENT } from "@/lib/design-chat-history";
 import {
   createDesignSaveOutboxEntry,
   isRejectedRestoreClaimError,
@@ -106,7 +107,10 @@ import {
 } from "../pending-edits";
 import {
   DEFAULT_INTERACT_DEVICE_PRESET,
+  DEFAULT_INTERACT_FORMAT,
   findInteractDevicePreset,
+  resolveInteractFixedSize,
+  type InteractFormat,
 } from "../responsive-interact";
 import { classifyDesignSaveFailure } from "../save-failure";
 import {
@@ -388,6 +392,9 @@ export function useEditorActiveScreenAndGeometry({
     width: DEFAULT_INTERACT_DEVICE_PRESET.width,
     height: DEFAULT_INTERACT_DEVICE_PRESET.height,
   });
+  const [interactFormat, setInteractFormat] = useState<InteractFormat>(
+    DEFAULT_INTERACT_FORMAT,
+  );
   const [interactTheme, setInteractTheme] = useState<InteractThemeMode>(
     DEFAULT_INTERACT_THEME_MODE,
   );
@@ -1286,7 +1293,7 @@ export function useEditorActiveScreenAndGeometry({
     window.addEventListener("agent-native:app-background", handleBackground);
     window.addEventListener("agent-native:app-foreground", handleForeground);
     window.addEventListener(
-      "agent-native:design-flush-pending-saves",
+      DESIGN_FLUSH_PENDING_SAVES_EVENT,
       handleChatHistoryFlush,
     );
     window.addEventListener("message", handleLifecycleMessage);
@@ -1301,7 +1308,7 @@ export function useEditorActiveScreenAndGeometry({
         handleForeground,
       );
       window.removeEventListener(
-        "agent-native:design-flush-pending-saves",
+        DESIGN_FLUSH_PENDING_SAVES_EVENT,
         handleChatHistoryFlush,
       );
       window.removeEventListener("message", handleLifecycleMessage);
@@ -1692,6 +1699,14 @@ export function useEditorActiveScreenAndGeometry({
       setInteractDeviceSize({ width: preset.width, height: preset.height });
     }
   }, []);
+  const handleInteractFixedSizeChange = useCallback(
+    (size: { width?: number; height?: number }) => {
+      const next = resolveInteractFixedSize(interactDeviceSize, size);
+      setInteractDeviceName(next.name);
+      setInteractDeviceSize({ width: next.width, height: next.height });
+    },
+    [interactDeviceSize],
+  );
 
   const handleCycleFile = useCallback(
     (backwards: boolean) => {
@@ -1738,6 +1753,8 @@ export function useEditorActiveScreenAndGeometry({
     setInteractDeviceName,
     interactDeviceSize,
     setInteractDeviceSize,
+    interactFormat,
+    setInteractFormat,
     interactTheme,
     setInteractTheme,
     effectivePreviewTokensByScreenId,
@@ -1785,6 +1802,7 @@ export function useEditorActiveScreenAndGeometry({
     handleZoomIn,
     handleZoomOut,
     handleInteractDeviceChange,
+    handleInteractFixedSizeChange,
     handleCycleFile,
   };
 }

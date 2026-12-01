@@ -5,10 +5,12 @@ import { closeDbExec, type DbExec } from "@agent-native/core/db";
 import { runWithRequestContext } from "@agent-native/core/server/request-context";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
+import { BOARD_FILENAME } from "../../shared/board-file.js";
 import {
   COMPONENT_DELETE_CHECKPOINT_LABEL,
   createDesignChatBeginningSnapshot,
   createDesignVersionSnapshot,
+  listDesignVersions,
   readDesignVersionFile,
   readDesignVersionSnapshot,
   restoreDesignVersion,
@@ -431,6 +433,75 @@ describe("restoring", () => {
     expect(design?.title).toBe("Probe design");
   });
 
+  it("brings a deleted screen back under its own id when a newer screen took its name", async () => {
+    await seedDesign(exec, "reused-name", screens(2));
+    const version = await checkpoint("reused-name");
+    await exec.execute({
+      sql: "DELETE FROM design_files WHERE id = ?",
+      args: ["reused-name:screen-01.html"],
+    });
+    await exec.execute({
+      sql: "INSERT INTO design_files (id, design_id, filename, file_type, content) VALUES (?, ?, ?, ?, ?)",
+      args: [
+        "reused-name:newer",
+        "reused-name",
+        "screen-01.html",
+        "html",
+        "<main>newer</main>",
+      ],
+    });
+
+    const files = () =>
+      rows<{ id: string; content: string }>(
+        "SELECT id, content FROM design_files WHERE design_id = ? ORDER BY filename",
+        ["reused-name"],
+      );
+    const restore = (versionId: string) =>
+      asOwner(() =>
+        restoreDesignVersion({ designId: "reused-name", versionId }),
+      );
+    const { beforeRestoreVersionId } = await restore(version.id);
+    const original = screens(2).map(({ filename, content }) => ({
+      id: `reused-name:${filename}`,
+      content,
+    }));
+    expect(await files()).toEqual(original);
+    await restore(beforeRestoreVersionId);
+    expect(await files()).toEqual([
+      original[0],
+      { id: "reused-name:newer", content: "<main>newer</main>" },
+    ]);
+  });
+
+  it("restores screens whose names were swapped since the checkpoint", async () => {
+    await seedDesign(exec, "swapped", screens(2));
+    const version = await checkpoint("swapped");
+    const rename = (from: string, to: string) =>
+      exec.execute({
+        sql: "UPDATE design_files SET filename = ? WHERE id = ?",
+        args: [to, `swapped:${from}`],
+      });
+    await rename("screen-00.html", "parked.html");
+    await rename("screen-01.html", "screen-00.html");
+    await rename("screen-00.html", "screen-01.html");
+
+    await asOwner(() =>
+      restoreDesignVersion({ designId: "swapped", versionId: version.id }),
+    );
+
+    expect(
+      await rows<{ id: string; filename: string; content: string }>(
+        "SELECT id, filename, content FROM design_files WHERE design_id = ? ORDER BY filename",
+        ["swapped"],
+      ),
+    ).toEqual(
+      screens(2).map((screen) => ({
+        id: `swapped:${screen.filename}`,
+        ...screen,
+      })),
+    );
+  });
+
   it("saves the state it replaces as a Before restore checkpoint", async () => {
     await seedDesign(exec, "before-restore", screens(2));
     const version = await checkpoint("before-restore");
@@ -468,13 +539,14 @@ describe("restoring", () => {
           files: [
             {
               id: "restore-conflict:a.html",
-              filename: "b.html",
+              filename: "c.html",
               fileType: "html",
               content: "<main>x</main>",
             },
+            { filename: "a.html", fileType: "html", content: "<main>y</main>" },
           ],
         }),
-        1,
+        2,
       ],
     });
 
@@ -485,7 +557,7 @@ describe("restoring", () => {
           versionId: "conflicting-version",
         }),
       ),
-    ).rejects.toThrow("conflicting identity");
+    ).rejects.toThrow("more than one file to the same row");
     expect(
       await count(
         "SELECT COUNT(*) AS n FROM design_versions WHERE design_id = ? AND label = 'Before restore'",
@@ -600,5 +672,23 @@ describe("retention", () => {
       const snapshot = await snapshotOf("retention", id);
       expect(snapshot.files).toHaveLength(1);
     }
+  });
+});
+
+describe("the version list", () => {
+  it("does not count the board file as a screen", async () => {
+    await seedDesign(exec, "board-count", [
+      ...screens(2),
+      { filename: BOARD_FILENAME, content: "<body></body>" },
+    ]);
+    const { id } = await checkpoint("board-count");
+
+    const { versions } = await asOwner(() =>
+      listDesignVersions("board-count", 10),
+    );
+    expect(versions.find((version) => version.id === id)).toMatchObject({
+      fileCount: 3,
+      screenCount: 2,
+    });
   });
 });

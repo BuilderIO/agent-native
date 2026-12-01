@@ -26,7 +26,16 @@ export type DesignCanvasEmbeddedFrame = {
 
 export type TextCommitStatus = "accepted" | "refused";
 
+export interface LocalhostSourceRevision {
+  designId: string;
+  connectionId: string;
+  path: string;
+  versionHash: string;
+}
+
 export interface LiveScreenSnapshot {
+  sourceRevision?: LocalhostSourceRevision;
+  sourceReadError?: string;
   url: string;
   html: string;
   status?: number;

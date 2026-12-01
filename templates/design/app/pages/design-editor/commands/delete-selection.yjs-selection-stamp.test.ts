@@ -4,6 +4,11 @@ import {
   buildCodeLayerProjection,
   buildCodeLayerTree,
 } from "@shared/code-layer";
+import { catalogShader } from "@shared/native-effect-catalog-kit";
+import {
+  applyNativeEffectToHtml,
+  parseEffectsFromHtml,
+} from "@shared/native-effects";
 import { describe, expect, it, vi } from "vitest";
 
 import type { ElementInfo } from "@/components/design/types";
@@ -59,6 +64,80 @@ function baseDeleteArgs(overrides: {
     } as unknown as Parameters<typeof runDeleteSelection>[0],
   };
 }
+
+it("deletes both selected layers when one has a native fill recorded in the document head", () => {
+  const survivor = '<div data-agent-native-node-id="survivor">Keep me</div>';
+  const original = `<html><head><title>Layers</title></head><body>
+    <div data-agent-native-node-id="first">First layer</div>
+    <div data-agent-native-node-id="with-fill">Layer with fill</div>
+    ${survivor}
+  </body></html>`;
+  const filled = applyNativeEffectToHtml(original, {
+    nodeId: "with-fill",
+    definition: catalogShader({
+      id: "multi-delete-proof",
+      name: "Multi-delete proof",
+      kind: "generator",
+      properties: {},
+      fragment: () => "return vec4f(0.0);",
+    }),
+    placement: "fill",
+  });
+  expect(filled.errors).toEqual([]);
+  const headManifest = filled.html.match(
+    /<script type="application\/x-agent-native-effects">[^<]*<\/script>/,
+  )?.[0];
+  if (!headManifest) throw new Error("The fixture has no native fill manifest");
+  const content = filled.html
+    .replace(headManifest, "")
+    .replace("</head>", `${headManifest}</head>`);
+  const { args } = baseDeleteArgs({
+    undoManagerRef: { current: { stopCapturing: vi.fn(), undoStack: [] } },
+    applyLocalContentUpdate: vi.fn(),
+  });
+  const fileId = args.activeFile?.id;
+  if (!fileId) throw new Error("The fixture has no active file");
+  const projection = buildCodeLayerProjection(content, {
+    source: { kind: "design-file", fileId },
+  });
+  const tree = buildCodeLayerTree(projection);
+  const snapshots = ["first", "with-fill"].map((nodeId) => {
+    const node = projection.nodes.find(
+      (candidate) =>
+        candidate.dataAttributes["data-agent-native-node-id"] === nodeId,
+    );
+    if (!node?.source) throw new Error(`Test layer ${nodeId} has no source`);
+    return {
+      html: content.slice(node.source.start, node.source.end),
+      rootNodeId: nodeId,
+      sourceFileId: fileId,
+      node,
+      sourceIndex: node.source.start,
+      tree,
+    } satisfies SelectedCanvasLayerSnapshot;
+  });
+  args.getScreenContent = () => content;
+  args.getFreshActiveContent = () => content;
+  args.getSelectedLayerSnapshots = () => snapshots;
+  args.selectedLayerIdsState = snapshots.map(({ node }) => node.id);
+  const publish = vi.fn((_fileId: string, _content: string) =>
+    acceptedContentUpdate(),
+  );
+  args.applyFileContentUpdate = publish;
+
+  runDeleteSelection(args);
+
+  expect(publish).toHaveBeenCalledOnce();
+  const call = publish.mock.lastCall;
+  if (!call) throw new Error("publish was not called");
+  const saved = call[1];
+  expect(saved).not.toContain('data-agent-native-node-id="first"');
+  expect(saved).not.toContain('data-agent-native-node-id="with-fill"');
+  expect(saved).toContain(survivor);
+  const effects = parseEffectsFromHtml(saved);
+  expect(effects.errors).toEqual([]);
+  expect(effects.document?.instances).toEqual([]);
+});
 
 describe("runDeleteSelection — stamps the pre-delete selection for undo", () => {
   it("stamps selectedElement + selectedLayerIds onto a NEW undo-stack item before clearing selection", () => {

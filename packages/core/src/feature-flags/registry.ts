@@ -59,6 +59,13 @@ export const BUILDER_CREDIT_USAGE_REPORTING_FLAG = defineFeatureFlag({
   description: "Show connected Builder workspace referral details in Usage.",
 });
 
+export const CONNECT_TO_YOUR_AGENT_FLAG = defineFeatureFlag({
+  key: "connect-to-your-agent",
+  displayName: "Connect to your agent",
+  description:
+    "Show quick prompts to open and drive this app from Claude, ChatGPT, Codex, or other external agents.",
+});
+
 /** @deprecated The redesigned Settings is always on; nothing reads this flag. Kept one release so apps generated from older templates still build. */
 export const SETTINGS_REDESIGN_FLAG = defineFeatureFlag({
   key: "settings-redesign",

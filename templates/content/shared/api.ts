@@ -10,6 +10,7 @@ import type {
 } from "./github-source";
 import type { NfmFidelityReport } from "./nfm";
 import type {
+  DocumentPropertyOption,
   DocumentPropertyOptions,
   DocumentPropertyType,
   DocumentPropertyValue,
@@ -411,6 +412,9 @@ export interface ConfigureDocumentPropertyRequest {
   databaseId: string;
   name: string;
   type: DocumentPropertyType;
+  expectedType?: DocumentPropertyType;
+  expectedOptions?: Array<Pick<DocumentPropertyOption, "id" | "name">>;
+  expectedName?: string;
   description?: string;
   icon?: IconValue | null;
   visibility?: DocumentPropertyVisibility;
@@ -1514,6 +1518,7 @@ export interface SubmitContentDatabaseFormRequest {
   content?: string;
   propertyEntries?: Array<{ property: string; value: unknown }>;
   propertyValues?: Record<string, unknown>;
+  idempotencyKey?: string;
 }
 
 export interface SubmitContentDatabaseFormResponse {
@@ -1533,6 +1538,8 @@ export interface DuplicateDatabaseItemRequest {
   documentId?: string;
   title?: string;
 }
+
+export const DATABASE_ROW_BATCH_LIMIT = 100;
 
 export interface DatabaseItemsBatchRequest {
   databaseId?: string;

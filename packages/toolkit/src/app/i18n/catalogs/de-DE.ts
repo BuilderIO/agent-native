@@ -3430,6 +3430,45 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsModel.chatgptSelectAccount": "ChatGPT-Konto",
   "settingsModel.chatgptUsageLimit":
     "Das Nutzungslimit deines ChatGPT-Plans ist erreicht.",
+  "settingsModel.t3CodeTitle": "T3 Code",
+  "settingsModel.t3CodeDescription":
+    "Markiere Claude Code und Codex in Kommentaren. Sie laufen mit deinen eigenen Plänen auf deinem Computer, über T3 Code.",
+  "settingsModel.t3CodeConnect": "Verbinden",
+  "settingsModel.t3CodeReadOnly": "Nur lesen",
+  "settingsModel.t3CodeCanStart": "Kann Threads starten",
+  "settingsModel.t3CodeReadOnlyHint":
+    "Mit „Nur lesen“ lassen sich keine Threads starten. Verbinde dich neu und wähle Supervised oder höher, damit deine Agenten antworten können.",
+  "settingsModel.t3CodeNoAgents":
+    "In T3 Code ist weder Claude Code noch Codex angemeldet.",
+  "settingsModel.t3CodeSignInAgain":
+    "T3 bittet dich am {{date}}, dich erneut anzumelden.",
+  "settingsModel.t3CodeReconnectHint":
+    "T3 Code hat diese Anmeldung beendet. Verbinde dich neu, um deine Agenten wieder zu markieren.",
+  "settingsModel.t3CodeUnreachable":
+    "T3 Code ist nicht erreichbar. Prüfe, ob es läuft und T3 Connect für diesen Computer an ist.",
+  "settingsModel.t3CodeDialogTitle": "T3 Code verbinden",
+  "settingsModel.t3CodeDialogDescription":
+    "Deine Markierungen gehen an T3 Code auf deinem Computer. Deine Anmeldungen bei Claude Code und Codex bleiben dort; diese App sieht sie nie.",
+  "settingsModel.t3CodeDialogStep1":
+    "Öffne auf dem Computer, auf dem deine Agents laufen sollen, in T3 Code Settings › Sharing & access, wähle Use in another app (MCP), dann Something else…, und kopiere die URL.",
+  "settingsModel.t3CodeDialogStep2":
+    "Füge sie hier ein. T3 Connect muss an sein, damit diese App deinen Computer erreicht.",
+  "settingsModel.t3CodeAddressLabel": "MCP-URL von T3 Code",
+  "settingsModel.t3CodeAccessHint":
+    "Danach fragt T3 Code, was diese App darf. Wähle Supervised oder höher, damit deine Agenten antworten können.",
+  "settingsModel.t3CodeContinue": "Weiter zu T3 Code",
+  "settingsModel.t3CodeChecking": "Wird geprüft…",
+  "settingsModel.t3CodeAddressHttp":
+    "Nutze die https-Adresse von T3 Connect. Mit einer einfachen http-Adresse lässt sich die Anmeldung nicht abschließen.",
+  "settingsModel.t3CodeAddressInvalid":
+    "Das ist keine Webadresse. Kopiere sie in T3 Code mit Copy MCP URL.",
+  "settingsModel.t3CodeAddressNotMcp":
+    "Die Adresse sollte auf /mcp enden. Kopiere sie in T3 Code mit Copy MCP URL.",
+  "settingsModel.t3CodeAddressUnreachable":
+    "T3 Code ist unter dieser Adresse nicht erreichbar. Schalte in T3 Code T3 Connect für diesen Computer ein und nutze die Adresse aus Copy MCP URL.",
+  "settingsModel.t3CodeDisconnectTitle": "T3 Code trennen?",
+  "settingsModel.t3CodeDisconnectDescription":
+    "Claude Code und Codex verschwinden aus deinem @-Menü, und T3 Code wird gebeten, diese Anmeldung zu beenden. Du kannst dich jederzeit wieder verbinden.",
   "settingsModel.checkAgain": "Erneut prüfen",
   "settingsModel.checkedJustNow": "Gerade eben geprüft.",
   "settingsModel.checkedOn": "Geprüft am {{date}}.",
@@ -4210,6 +4249,76 @@ const messages: ToolkitAgentChatTranslation = {
   "filters.views.yours": "Deine Ansichten",
   "filters.views.team": "Mit allen geteilt",
   "filters.views.menu": "Optionen für {{name}}",
+  "filters.menu.title": "Filter",
+  "filters.menu.where": "Wo",
+  "filters.menu.either": "entweder",
+  "filters.menu.both": "beide",
+  "filters.menu.allOf": "alle",
+  "filters.menu.wholeGroup": "für die ganze Gruppe",
+  "filters.menu.everyLine": "für jede Zeile",
+  "filters.menu.joinLabel": "„{{word}}“ vor {{line}}. Ändern",
+  "filters.menu.theGroup": "die Gruppe",
+  "filters.menu.nowWord": "Jetzt „{{word}}“",
+  "filters.menu.nowWordWhole": "Jetzt „{{word}}“ {{scope}}",
+  "filters.menu.boxEither": "Gruppe: eine Zeile genügt",
+  "filters.menu.boxAll": "Gruppe: jede Zeile muss zutreffen",
+  "filters.menu.addFilter": "Filter hinzufügen",
+  "filters.menu.addGroup": "Gruppe hinzufügen",
+  "filters.menu.addToGroup": "Zur Gruppe hinzufügen",
+  "filters.menu.already": "{{field}} ist bereits ein Filter",
+  "filters.menu.closeLine": "Diesen Filter schließen",
+  "filters.menu.removeLine": "Filter entfernen: {{line}}",
+  "filters.menu.removed": "{{line}} entfernt",
+  "filters.menu.cleared": "Filter gelöscht",
+  "filters.menu.moreFor": "Mehr für {{line}}",
+  "filters.menu.moreForGroup": "Mehr für diese Gruppe",
+  "filters.menu.turnIntoGroup": "In Gruppe umwandeln",
+  "filters.menu.groupWith": "{{line}} gruppieren mit",
+  "filters.menu.takeOut": "Aus der Gruppe nehmen",
+  "filters.menu.takenOut": "Aus der Gruppe genommen",
+  "filters.menu.ungroup": "Gruppierung aufheben",
+  "filters.menu.ungrouped": "Gruppierung aufgehoben",
+  "filters.menu.removeGroup": "Gruppe entfernen",
+  "filters.menu.duplicated": "Dupliziert",
+  "filters.menu.dragHandle": "{{line}} ziehen",
+  "filters.menu.dragStart": "{{line}} aufgenommen",
+  "filters.menu.dragOver": "{{line}}: {{place}}",
+  "filters.menu.dragBefore": "vor {{line}}",
+  "filters.menu.dragEndOfList": "am Ende",
+  "filters.menu.dragEndOfGroup": "am Ende der Gruppe",
+  "filters.menu.dragEnd": "{{line}} abgelegt",
+  "filters.menu.dragCancel": "{{line}} zurückgelegt",
+  "filters.menu.cantMoveThere":
+    "Gruppen sind höchstens zwei Ebenen tief, daher kann es nicht dorthin",
+  "filters.menu.clear": "Filter zurücksetzen",
+  "filters.menu.remove": "Entfernen",
+  "filters.menu.duplicate": "Duplizieren",
+  "filters.menu.none": "Keine Filter.",
+  "settingsShell.appGroup.connectToYourAgent": "Mit deinem Agenten verbinden",
+  "settingsShell.appGroup.connectToYourAgentDescription":
+    "Zeigt einen Ein-Klick-Prompt an, um diese App in Claude, ChatGPT, Codex, Cursor oder CLI-Agenten zu öffnen und zu steuern.",
+  "settingsShell.appGroup.googleBrokerRevoke": "Widerrufen",
+  "settingsShell.appGroup.googleBrokerAccount": "Google-Konto auswählen",
+  "settingsShell.appGroup.googleBrokerAllow": "Auflisten von IDs erlauben",
+  "settingsShell.appGroup.googleBroker": "Appübergreifender Google-Zugriff",
+  "settingsShell.appGroup.googleBrokerDescription":
+    "Erlaube genehmigten Apps, Google-Dienste über Dispatch zu nutzen.",
+  "settingsShell.appGroup.googleSuiteConnect": "Google einmal verbinden",
+  "settingsShell.appGroup.googleSuiteConnectDescription":
+    "Beim Verbinden von Gmail oder Kalender werden beide Berechtigungen zusammen angefragt, sodass dasselbe Google-Konto in Mail und Kalender ohne zweite Anmeldung funktioniert.",
+  "googleServices.ready": "Bereit",
+  "googleServices.allow": "Zulassen",
+  "googleServices.reconnect": "Erneut verbinden",
+  "googleServices.retry": "Erneut versuchen",
+  "googleServices.loadFailed": "Google-Zugriff konnte nicht geprüft werden.",
+  "connectAgent.pillLabel": "Mit deinem Agenten verbinden",
+  "connectAgent.copiedLabel": "Prompt kopiert",
+  "connectAgent.copyFailed": "Prompt konnte nicht kopiert werden",
+  "connectAgent.menuItem": "Mit deinem Agenten verbinden",
+  "connectAgent.copiedToast":
+    "Prompt kopiert — in Claude, ChatGPT, Codex oder deinen Agenten einfügen",
+  "connectAgent.pillAriaLabel":
+    "Prompt kopieren, um diese App mit deinem Agenten zu verbinden",
 };
 
 export default messages;

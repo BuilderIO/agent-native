@@ -50,6 +50,127 @@ const AXIS_ALIGNED_TRANSFORM_FIXTURE = `<!doctype html><html><body style="margin
 </body></html>`;
 
 describe("selection handle hit geometry", () => {
+  it("expands both dimensions from either side of a corner while leaving the radius knob operable", async () => {
+    const browser = await chromium.launch();
+    try {
+      const page = await browser.newPage();
+      await page.setContent(
+        '<div id="shape" data-an-primitive="rectangle" data-agent-native-node-id="shape" style="position:absolute;left:150px;top:150px;width:200.375px;height:120.25px;background:tomato"></div>',
+      );
+      await page.addScriptTag({ content: hydratedEditorChromeBridgeScript(1) });
+      const shape = page.locator("#shape");
+      await page.mouse.click(250, 210);
+      for (const offset of [-8, 8]) {
+        const before = await shape.boundingBox();
+        if (!before) throw new Error("Missing shape bounds");
+        const x = before.x + offset;
+        const y = before.y + offset;
+        await page.mouse.move(x, y);
+        expect(
+          await page.evaluate(
+            ({ x, y }) => {
+              const hit = document.elementFromPoint(x, y);
+              return hit && getComputedStyle(hit).cursor;
+            },
+            { x, y },
+          ),
+        ).toBe("nwse-resize");
+        await page.mouse.down();
+        expect(await shape.boundingBox()).toEqual(before);
+        await page.mouse.move(x, y);
+        expect(await shape.boundingBox()).toEqual(before);
+        await page.mouse.move(x - 1, y - 1);
+        expect(await shape.boundingBox()).toEqual(before);
+        await page.mouse.move(x - 5, y - 5);
+        await page.mouse.up();
+        expect(await shape.boundingBox()).toEqual({
+          x: before.x - 5,
+          y: before.y - 5,
+          width: before.width + 5,
+          height: before.height + 5,
+        });
+      }
+      const selectedBounds = await shape.boundingBox();
+      if (!selectedBounds) throw new Error("Missing selected bounds");
+      for (const corner of ["nw", "ne", "se", "sw"]) {
+        const knob = page.locator(
+          `[data-agent-native-radius-handle="${corner}"]`,
+        );
+        const bounds = await knob.boundingBox();
+        if (!bounds) throw new Error(`Missing radius knob at ${corner}`);
+        const x = bounds.x + bounds.width / 2;
+        const y = bounds.y + bounds.height / 2;
+        const insetX = corner.includes("w")
+          ? x - selectedBounds.x
+          : selectedBounds.x + selectedBounds.width - x;
+        const insetY = corner.includes("n")
+          ? y - selectedBounds.y
+          : selectedBounds.y + selectedBounds.height - y;
+        expect(insetX).toBeCloseTo(insetY, 1);
+        await page.mouse.move(x, y);
+        const overlapsResize = await page.evaluate(
+          ({ x, y, radius }) => {
+            return Array.from(
+              { length: 32 },
+              (_, index) => (index * Math.PI) / 16,
+            ).some((angle) => {
+              return document
+                .elementsFromPoint(
+                  x + radius * Math.cos(angle),
+                  y + radius * Math.sin(angle),
+                )
+                .some((el) =>
+                  el.matches(
+                    "[data-agent-native-edit-handle],[data-agent-native-edge-handle]",
+                  ),
+                );
+            });
+          },
+          { x, y, radius: bounds.width / 2 },
+        );
+        expect(overlapsResize).toBe(false);
+      }
+      const knob = page.locator('[data-agent-native-radius-handle="nw"]');
+      const bounds = await knob.boundingBox();
+      if (!bounds) throw new Error("Missing radius knob");
+      const x = bounds.x + bounds.width / 2;
+      const y = bounds.y + bounds.height / 2;
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x + 6, y + 6);
+      await page.mouse.up();
+      expect(
+        await shape.evaluate((el) => getComputedStyle(el).borderTopLeftRadius),
+      ).toBe("6px");
+    } finally {
+      await browser.close();
+    }
+  });
+
+  it("picks a neighbor outside a rotated corner but inside the selection's bounding rectangle", async () => {
+    const browser = await chromium.launch();
+    try {
+      const page = await browser.newPage();
+      await page.setContent(
+        '<div id="shape" data-agent-native-node-id="shape" style="position:absolute;left:200px;top:160px;width:320px;height:200px;background:tomato;transform:rotate(30deg)"></div><div id="neighbor" data-agent-native-node-id="neighbor" style="position:absolute;left:256px;top:93px;width:10px;height:9px;background:navy"></div>',
+      );
+      await page.addScriptTag({ content: hydratedEditorChromeBridgeScript(1) });
+      await page.mouse.click(360, 260);
+      const overlay = page.locator(
+        '[data-agent-native-edit-overlay="selection"]',
+      );
+      const neighbor = await page.locator("#neighbor").boundingBox();
+      if (!neighbor) throw new Error("Missing neighbor bounds");
+      const x = neighbor.x + neighbor.width / 2;
+      const y = neighbor.y + neighbor.height / 2;
+      await page.mouse.move(x, y);
+      await page.mouse.click(x, y);
+      await expect.poll(() => overlay.boundingBox()).toEqual(neighbor);
+    } finally {
+      await browser.close();
+    }
+  });
+
   it("dragging a just-selected short element from its own center never starts a resize", async () => {
     const browser = await chromium.launch({ headless: true });
     try {
@@ -220,19 +341,43 @@ describe("rotated selection resize handles", () => {
       await page.waitForTimeout(200);
 
       const after = (await el.getAttribute("style")) ?? "";
-      const widthOf = (style: string) =>
-        Number(/width:\s*([\d.]+)px/.exec(style)?.[1] ?? NaN);
-      const leftOf = (style: string) =>
-        Number(/left:\s*([\d.]+)px/.exec(style)?.[1] ?? NaN);
+      const geometryOf = (style: string) => {
+        const px = (name: string) =>
+          Number(new RegExp(`${name}:\\s*([\\d.]+)px`).exec(style)?.[1] ?? NaN);
+        return {
+          left: px("left"),
+          top: px("top"),
+          width: px("width"),
+          height: px("height"),
+        };
+      };
+      const ROTATION_RAD = (45 * Math.PI) / 180;
+      const westAnchorOf = (style: string) => {
+        const g = geometryOf(style);
+        const cx = g.left + g.width / 2;
+        const cy = g.top + g.height / 2;
+        return {
+          x: cx - (g.width / 2) * Math.cos(ROTATION_RAD),
+          y: cy - (g.width / 2) * Math.sin(ROTATION_RAD),
+        };
+      };
 
+      const beforeGeometry = geometryOf(before ?? "");
+      const afterGeometry = geometryOf(after);
       expect(
-        widthOf(after),
+        afterGeometry.width,
         `east-handle drag on a rotated element must change its width (before ${before}, after ${after})`,
-      ).not.toBeCloseTo(widthOf(before ?? ""), 1);
+      ).not.toBeCloseTo(beforeGeometry.width, 1);
+      const beforeAnchor = westAnchorOf(before ?? "");
+      const afterAnchor = westAnchorOf(after);
       expect(
-        leftOf(after),
-        `east-handle drag on a rotated element must not translate it (before ${before}, after ${after})`,
-      ).toBeCloseTo(leftOf(before ?? ""), 0);
+        afterAnchor.x,
+        `east-handle drag on a rotated element must keep its west edge anchored (before ${before}, after ${after})`,
+      ).toBeCloseTo(beforeAnchor.x, 0);
+      expect(
+        afterAnchor.y,
+        `east-handle drag on a rotated element must keep its west edge anchored (before ${before}, after ${after})`,
+      ).toBeCloseTo(beforeAnchor.y, 0);
     } finally {
       await browser.close();
     }

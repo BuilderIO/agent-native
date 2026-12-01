@@ -1,4 +1,9 @@
 export default {
+  renderedLayerStyle: {
+    title: "قراءة الأنماط المحسوبة للطبقة",
+    description:
+      "يقرأ خصائص CSS للطبقة باستخدام معرّفها الدائم. اترك breakpointWidth دون تحديد للشاشة الرئيسية أو حدّد عرض نقطة توقف محمّلة. يعرض حجم إطار العرض وحالتي التركيز ومرور المؤشر.",
+  },
   responseGuard: {
     noDesignChangesSaved: "لم يتم حفظ أي تغييرات في التصميم في هذه الجولة.",
   },
@@ -733,6 +738,7 @@ export default {
     },
     fontPicker: {
       catalogUnavailable: "تعذّر تحميل مكتبة الخطوط الكاملة.",
+      uploadFont: "تحميل الخط",
     },
     fontFamilies: {
       inherit: "يرث",
@@ -888,6 +894,8 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription:
+      "ملف HTML واحد؛ قد تتطلب الموارد الخارجية اتصالاً بالإنترنت.",
     livePreview: {
       share: "مشاركة المعاينة المباشرة",
       instructions:
@@ -1038,13 +1046,44 @@ export default {
     columnHead: {
       comments: "التعليقات",
       unreadComments: "تعليقات غير مقروءة",
+      shareAndPeople: "المشاركة والأشخاص",
       resizeLeftPanel: "تغيير حجم اللوحة اليسرى",
       resizeInspector: "تغيير حجم المفتش",
       whatsNew: "ما الجديد",
+      search: "بحث",
+      hideFilePanel: "إخفاء لوحة الملفات",
+      showFilePanel: "إظهار لوحة الملفات",
+      switchPage: "تبديل الصفحة",
     },
     responsiveInteract: {
       device: "الجهاز",
       deviceCustom: "مخصص · {{width}}×{{height}}",
+      deviceScreen: "الشاشة",
+      deviceSummary: "{{device}} · {{size}}",
+      deviceSize: "{{width}} × {{height}}",
+      devicePreset: "إعداد الجهاز المسبق",
+      deviceDesktop: "سطح المكتب",
+      deviceTablet: "الجهاز اللوحي",
+      devicePhone: "الهاتف",
+      format: "التنسيق",
+      formatResponsive: "متجاوب",
+      formatFixed: "ثابت",
+      size: "مقاس",
+      width: "عرض",
+      widthShort: "W",
+      height: "ارتفاع",
+      heightShort: "H",
+      pixels: "بكسل",
+      themeLabel: "السمة",
+      goTo: "الانتقال إلى",
+      goToPage: "الانتقال إلى صفحة",
+      selectToEdit: "حدّد للتعديل",
+      selectToEditHint: "اختر عنصرًا في الصفحة لتغييره",
+      capture: "التقاط إلى اللوحة",
+      captureHint: "انسخ جزءًا من الصفحة إلى اللوحة للتصميم عليه",
+      captureWholePage: "الصفحة كاملة",
+      captureVisible: "ما يظهر على الشاشة",
+      capturePick: "اختر جزءًا",
       theme: "سمة المعاينة",
       themeLight: "فاتح",
       themeDark: "داكن",
@@ -1062,9 +1101,27 @@ export default {
       zoomToPreset: "تكبير إلى {{percent}}%",
       zoomFit: "تم تغيير الحجم ليناسب اللوحة",
       zoomFitOption: "ملاءمة",
-      exit: "الخروج من المعاينة المتجاوبة",
       noScreens: "لا يحتوي هذا التصميم على صفحات للمعاينة.",
       unknownScreen: "هذه الصفحة ليست جزءًا من هذا التصميم.",
+    },
+    interactCapture: {
+      unsupportedUrlPage:
+        "يعمل التحديد والالتقاط على شاشات HTML. تُحمَّل هذه الصفحة من موقع آخر، ولا يستطيع Design قراءتها.",
+      noScreen: "افتح شاشة لاستخدام التحديد أو الالتقاط.",
+      notLoaded: "لم تنتهِ الصفحة من التحميل. حاول مرة أخرى بعد لحظة.",
+      tooLarge:
+        "هذه الصفحة كبيرة جدًا على الالتقاط. جرّب What's on screen أو Pick a part.",
+      nothingPicked: "اختر جزءًا من الصفحة أولًا.",
+      unreadable: "تعذّرت قراءة الصفحة لالتقاطها.",
+      failed: "تعذّر الالتقاط إلى اللوحة.",
+      captured: "تم الالتقاط إلى اللوحة باسم {{name}}",
+      capturedPageTop:
+        "تم التقاط أعلى {{max}} بكسل من صفحة طولها {{height}} بكسل إلى اللوحة باسم {{name}}",
+      pickPrompt: "انقر على الجزء الذي تريد التقاطه من الصفحة",
+      layersLoading:
+        "طبقات هذه الشاشة ما زالت قيد التحميل. اختر مرة أخرى بعد لحظة.",
+      noLayer: "ذلك الجزء من الصفحة ليس طبقة في هذه الشاشة.",
+      pickPath: "مسار الطبقة المختارة",
     },
     applyToSource: "تطبيق على المصدر",
     applyToSourcePath: "تطبيق على المصدر ({{path}})",
@@ -1250,6 +1307,7 @@ export default {
     signInToRequestAccessTitle: "سجّل الدخول لطلب الوصول",
     signInToRequestAccessDescription:
       "سجّل الدخول أو أنشئ حسابًا لطلب الوصول من المالك.",
+    designLoadFailed: "تعذر تحميل هذا التصميم.",
     accessCheckFailed: "تعذر التحقق من الوصول إلى هذا التصميم.",
     retryAccessCheck: "إعادة المحاولة",
     saveAsTemplate: "حفظ كقالب…",
@@ -1278,6 +1336,10 @@ export default {
       help: "مساعدة",
       docs: "المستندات",
       joinDiscord: "انضم إلى Discord",
+    },
+    versionHistory: {
+      loadListError: "تعذّر تحميل سجل الإصدارات",
+      loadVersionError: "تعذّر تحميل هذا الإصدار",
     },
     fileMenu: {
       pendingEditsBlocked:
@@ -1333,7 +1395,48 @@ export default {
       pen: "Pen",
       hand: "Hand",
       scale: "Scale",
+      askAgent: "اسأل الوكيل",
+      more: "أدوات أخرى",
       options: "خيارات {{tool}}",
+    },
+    toolHelp: {
+      move: "تحديد الأشياء ونقلها وتغيير حجمها",
+      hand: "اسحب للتنقل داخل اللوحة",
+      scale: "تغيير حجم الأشياء مع كل ما بداخلها",
+      frame: "صندوق يحتوي على أشياء أخرى، مثل قسم أو بطاقة",
+      screen: "صفحة كاملة من تطبيقك بحجم جهاز محدد",
+      rect: "اسحب لرسم مربع",
+      ellipse: "اسحب لرسم دائرة أو شكل بيضاوي",
+      line: "اسحب لرسم خط مستقيم",
+      arrow: "اسحب لرسم خط بسهم في نهايته",
+      polygon: "اسحب لرسم شكل بأضلاع مستقيمة",
+      star: "اسحب لرسم نجمة",
+      text: "انقر حيث يجب أن تظهر الكلمات",
+      pen: "ارسم شكلك الخاص نقطة بنقطة",
+      askAgent: "اسأل الوكيل أي شيء، أو زوّده بسياق من اللوحة",
+      comment: "اترك ملاحظة على أي شيء لزميل أو للوكيل",
+      interact: "استخدم التطبيق قيد التشغيل",
+      design: "حرر على اللوحة",
+    },
+    askAgentBar: {
+      placeholder: "اسأل الوكيل، أو حدّد الطبقات أولاً",
+      placeholderSelection_one: "ماذا ينبغي للوكيل أن يفعل بـ{{count}} عنصر؟",
+      placeholderSelection_zero:
+        "ماذا ينبغي للوكيل أن يفعل بـ{{count}} من العناصر؟",
+      placeholderSelection_two:
+        "ماذا ينبغي للوكيل أن يفعل بـ{{count}} من العناصر؟",
+      placeholderSelection_few:
+        "ماذا ينبغي للوكيل أن يفعل بـ{{count}} من العناصر؟",
+      placeholderSelection_many:
+        "ماذا ينبغي للوكيل أن يفعل بـ{{count}} من العناصر؟",
+      placeholderSelection_other:
+        "ماذا ينبغي للوكيل أن يفعل بـ{{count}} من العناصر؟",
+      moreLayers: "+{{count}}",
+      escKey: "esc",
+      onIt: "الوكيل يعمل على ذلك",
+      onItWithLayers: "الوكيل يعمل على ذلك · {{layers}}",
+      openChat: "فتح الدردشة",
+      sendFailed: "تعذّر إرسال ذلك إلى الوكيل. ما كتبته ما زال في الشريط.",
     },
     keyboardShortcuts: {
       title: "اختصارات لوحة المفاتيح",
@@ -1486,6 +1589,9 @@ export default {
     returnToCurrentScreen: "العودة إلى الصفحة الحالية",
     openScreenOverview: "فتح نظرة عامة على الصفحات",
     currentScreen: "الصفحة الحالية",
+    viewSettingOverviewOnly: "متاح في نظرة عامة على الصفحات",
+    viewSettingPageOnly: "متاح عند فتح صفحة",
+    layoutGrids: "شبكات التخطيط",
     screenOverview: "نظرة عامة على الصفحات",
     devicePreview: "معاينة الجهاز",
     devices: {
@@ -1887,6 +1993,10 @@ export default {
     toggleCommentsHide: "إخفاء التعليقات",
     sendTo: "إرسال إلى",
     sendToAgents: "الوكلاء",
+    pasteUnavailable: "انسخ طبقة أو صورة للصقها",
+    pasteToReplaceUnavailable: "انسخ طبقة أو صورة واحدة فقط لاستبدال التحديد",
+    pastePropsUnavailable: "انسخ خصائص طبقة للصقها",
+    removeAutoLayoutUnavailable: "لا يستخدم التحديد التخطيط التلقائي",
     copyAgentPrompt: "نسخ موجّه الوكيل",
   },
   layersPanel: {

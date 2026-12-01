@@ -93,6 +93,10 @@ pnpm perf:canvas-bench --base-url http://127.0.0.1:9444 --action drag
   shows nothing until the end.
 - To measure one action, pass only that name (`--action zoom`). Actions are
   independent.
+- To reproduce a user's jank from a Chrome DevTools trace, run
+  `--action replay-trace --trace <file.json>` (optionally `--trace-window
+  <fromS>-<toS>`). It approximates wheel direction and size, so it shows
+  whether a gesture janks, not the exact camera path; read its README section.
 - Use the default `--copies 6` (48 screens) unless the task targets heavier
   boards; then pick a value, and use the same one for the baseline.
 - Before starting, tell the user that Chromium windows will open for a few

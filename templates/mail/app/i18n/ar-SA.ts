@@ -841,6 +841,16 @@ const messages = {
     contacts: {
       noContactSelected: "لم يتم تحديد جهة اتصال",
     },
+    summary: {
+      summarize: "تلخيص",
+      hide: "إخفاء الملخص",
+      label: "الملخص",
+      summarizing: "جارٍ التلخيص…",
+      failed: "تعذّر تلخيص هذه المحادثة.",
+      refreshFailed: "تعذّر تحديث هذا الملخص.",
+      needsModel:
+        "تحتاج الملخصات إلى نموذج ذكاء اصطناعي. استخدم Builder.io مجانًا، أو أضف مفتاح API.",
+    },
     contactPanel: {
       addToPanel: "إضافة إلى هذه اللوحة",
       builtIn: "مدمجة",
@@ -887,6 +897,18 @@ const messages = {
     readingPane: {
       empty: "لم يتم تحديد أي رسالة",
       resizeList: "تغيير حجم قائمة الرسائل",
+      openHint: "اضغط J أو Enter لفتحها.",
+      reopenHint:
+        "اضغط Enter لفتحها مرة أخرى، أو J للانتقال إلى الرسالة التالية.",
+      noSubject: "(بلا موضوع)",
+    },
+    list: {
+      newMailAbove_zero: "{{count}} رسائل جديدة",
+      newMailAbove_one: "{{count}} رسالة جديدة",
+      newMailAbove_two: "{{count}} رسالتان جديدتان",
+      newMailAbove_few: "{{count}} رسائل جديدة",
+      newMailAbove_many: "{{count}} رسالة جديدة",
+      newMailAbove_other: "{{count}} رسالة جديدة",
     },
   },
   agent: {

@@ -17,8 +17,10 @@ import {
 } from "@tabler/icons-react";
 
 import { DesignEditorSkeleton } from "@/components/design/DesignEditorSkeleton";
+import { AskAgentDock } from "@/components/design/editor/AskAgentBar";
 import { DesignBottomToolbar } from "@/components/design/editor/DesignBottomToolbar";
 import { InteractZoomControl } from "@/components/design/editor/InteractZoomControl";
+import { ShortcutTooltipContent } from "@/components/design/editor/shortcut-tooltip";
 import { UrlScreenControls } from "@/components/design/editor/UrlScreenControls";
 import { FusionAppMenu } from "@/components/design/FusionAppMenu";
 import { KeyboardShortcutsDialog } from "@/components/design/KeyboardShortcutsDialog";
@@ -37,6 +39,7 @@ import {
 } from "@/components/ui/tooltip";
 import { SaveStatusIndicator } from "@/components/visual-editor/SaveStatusIndicator";
 import { getDesignHostChannel } from "@/host/design-host-channel";
+import { isDesignHostChatEmbed } from "@/lib/agent-chat";
 import {
   DESIGN_IMPORT_FORMATS,
   importFormatsAccept,
@@ -45,6 +48,7 @@ import { cn } from "@/lib/utils";
 
 import type { ShareExportFormat } from "./command-types";
 import { layoutMoveRefusalMessageKey } from "./commands/align-selection";
+import { runAskAgentSubmit } from "./commands/ask-agent-submit";
 import { resolveUrlScreen } from "./derive/url-screen";
 import type { EditorActiveScreenAndGeometry } from "./domains/use-editor-active-screen-and-geometry";
 import type { EditorCanvasAndScreens } from "./domains/use-editor-canvas-and-screens";
@@ -69,7 +73,6 @@ import type { EditorSourceAndSync } from "./domains/use-editor-source-and-sync";
 import type { EditorToolsAndVectors } from "./domains/use-editor-tools-and-vectors";
 import {
   LOCALHOST_COMPILED_SOURCE_EXTENSIONS,
-  LOCALHOST_WRITE_EXTENSIONS,
   NO_LOCALHOST_WRITE_CONTENT_MESSAGE,
 } from "./editor-constants";
 import {
@@ -92,7 +95,9 @@ import { type EditorMode } from "./types";
 import { renderEditorCanvasArea } from "./view/editor-canvas-area";
 import { renderEditorDialogs } from "./view/editor-dialogs";
 import { DesignFirstOutputNextStep } from "./view/first-output-next-step";
+import { InteractPickTag } from "./view/interact-pick-tag";
 import { renderLeftSidebar } from "./view/left-sidebar";
+import { renderMinimalPageSwitcher } from "./view/minimal-page-switcher";
 import {
   MobileCommentsSheet,
   renderMobileInspectorSheet,
@@ -103,7 +108,7 @@ import { renderProjectMenu } from "./view/project-menu";
 import { renderProjectTitleControl } from "./view/project-title-control";
 import { renderPromptPopovers } from "./view/prompt-popovers";
 import { renderPublishWaitlistControl } from "./view/publish-waitlist-control";
-import { renderInteractFloatingBar } from "./view/responsive-interact-toolbar";
+import { renderInteractBrowserControls } from "./view/responsive-interact-toolbar";
 import { renderRightRail } from "./view/right-rail";
 import { renderRightSidebarActions } from "./view/right-sidebar-actions";
 import { renderSignedOutPersistenceActions } from "./view/signed-out-persistence-actions";
@@ -141,6 +146,7 @@ export function renderDesignEditorView({
   editorLayerActions,
   editorSourceAndSync,
   editorScreenRendering,
+  canvasImagesReady,
 }: {
   editorCore: EditorCore;
   editorHistory: EditorHistory;
@@ -163,6 +169,7 @@ export function renderDesignEditorView({
   editorLayerActions: EditorLayerActions;
   editorSourceAndSync: EditorSourceAndSync;
   editorScreenRendering: EditorScreenRendering;
+  canvasImagesReady: boolean;
 }) {
   const {
     t,
@@ -391,8 +398,11 @@ export function renderDesignEditorView({
     activeScreenIsLocalSource,
     handleOpenAddLocalhostScreen,
     activeLocalhostRelPath,
+    activeLocalhostWritablePath,
+    activeLocalhostWriteExtension,
     activeLocalhostSourceSnapshotHtml,
     handleToggleHiddenForSelection,
+    interactCapture,
   } = editorLayerActions;
   const {
     frameToolDraws,
@@ -451,13 +461,11 @@ export function renderDesignEditorView({
       value: "html",
       title: "Standalone HTML" /* i18n-ignore share export format */,
       extension: ".html",
-      description:
-        // i18n-ignore share export description
-        "One self-contained file that works offline.",
+      description: t("designEditor.standaloneHtmlDescription"),
       Icon: IconCode,
       disabled:
         !activeFile || exportsUnavailable || exportHtmlMutation.isPending,
-      onDownload: handleDownloadHtml,
+      onDownload: () => void handleDownloadHtml(),
     },
     {
       value: "png",
@@ -491,7 +499,7 @@ export function renderDesignEditorView({
       Icon: IconArchive,
       disabled:
         !activeFile || exportsUnavailable || exportZipMutation.isPending,
-      onDownload: handleDownloadZip,
+      onDownload: () => void handleDownloadZip(),
     },
   ];
   const selectedShareExportOption =
@@ -510,6 +518,7 @@ export function renderDesignEditorView({
             <button
               key={option.value}
               type="button"
+              aria-pressed={selected}
               onClick={() => setShareExportFormat(option.value)}
               className={cn(
                 "relative flex items-start gap-2.5 rounded-md border border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] p-2.5 text-left transition-colors hover:bg-[var(--design-editor-panel-raised-bg)]",
@@ -547,15 +556,7 @@ export function renderDesignEditorView({
           );
         })}
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--design-editor-panel-divider-color)] pt-3">
-        <div className="min-w-0">
-          <div className="text-[12px] font-medium text-foreground">
-            {selectedShareExportOption.title}
-          </div>
-          <div className="!text-[11px] text-muted-foreground">
-            {selectedShareExportOption.description}
-          </div>
-        </div>
+      <div className="flex justify-end border-t border-[var(--design-editor-panel-divider-color)] pt-3">
         <Button
           type="button"
           onClick={selectedShareExportOption.onDownload}
@@ -645,12 +646,7 @@ export function renderDesignEditorView({
         localhostScreenConnections[0]?.connectionId
       : undefined;
 
-  const activeLocalhostWriteExtension =
-    (activeLocalhostRelPath?.match(/\.[^.]+$/) ?? [])[0]?.toLowerCase() ?? "";
-  const activeLocalhostRouteIsWritable =
-    activeScreenIsLocalSource &&
-    Boolean(activeLocalhostRelPath) &&
-    LOCALHOST_WRITE_EXTENSIONS.has(activeLocalhostWriteExtension);
+  const activeLocalhostRouteIsWritable = Boolean(activeLocalhostWritablePath);
   const activeLocalhostSourceWriteContent = resolveLocalhostSourceWriteContent({
     extension: activeLocalhostWriteExtension,
     persistedContent: activeContent,
@@ -665,6 +661,7 @@ export function renderDesignEditorView({
 
   if (
     designLoading ||
+    !canvasImagesReady ||
     (!design &&
       (pendingGenerationActive ||
         shellMode ||
@@ -687,6 +684,9 @@ export function renderDesignEditorView({
           designAccessStatusError ||
           !designAccessStatus ||
           designAccessStatus.hasAccess
+        }
+        readFailed={
+          !designAccessStatusError && Boolean(designAccessStatus?.hasAccess)
         }
         accessRequestPending={requestDesignAccessMutation.isPending}
         accessRequestSent={designAccessRequestSent}
@@ -730,6 +730,9 @@ export function renderDesignEditorView({
     widgetEmbed,
   });
 
+  const minimalUiToggleLabel = minimalUi
+    ? t("designEditor.columnHead.showFilePanel")
+    : t("designEditor.columnHead.hideFilePanel");
   const minimalUiToggle = minimalUiLocked ? null : (
     <Tooltip>
       <TooltipTrigger asChild>
@@ -738,11 +741,7 @@ export function renderDesignEditorView({
           variant="ghost"
           size="icon-sm"
           className="shrink-0 rounded-md"
-          aria-label={
-            minimalUi
-              ? "Exit minimal UI" /* i18n-ignore minimal UI chrome */
-              : "Minimize UI" /* i18n-ignore minimal UI chrome */
-          }
+          aria-label={minimalUiToggleLabel}
           aria-pressed={minimalUi}
           data-design-minimal-toggle="ui"
           onClick={handleToggleMinimalUi}
@@ -750,13 +749,10 @@ export function renderDesignEditorView({
           <IconLayoutSidebar className="size-4" />
         </Button>
       </TooltipTrigger>
-      <TooltipContent>
-        {
-          minimalUi
-            ? "Exit minimal UI" /* i18n-ignore minimal UI chrome */
-            : "Minimize UI" /* i18n-ignore minimal UI chrome */
-        }
-      </TooltipContent>
+      <ShortcutTooltipContent
+        label={minimalUiToggleLabel}
+        shortcut={"$mod+shift+\\"}
+      />
     </Tooltip>
   );
 
@@ -765,6 +761,8 @@ export function renderDesignEditorView({
       editorCore,
       editorActiveScreenAndGeometry,
       editorCanvasAndScreens,
+      editorFilesAndSaving,
+      editorGenerationAndAccess,
       editorLayoutAndStructure,
       editorModes,
       editorScreenRendering,
@@ -912,6 +910,7 @@ export function renderDesignEditorView({
           resourceTitle={design.title}
           actionEvent={actionEvent}
           hideTriggerIcon
+          autoFocusInvite
           defaultOpen={shouldOpenShare}
           shareUrl={editorShareUrl}
           shareUrlLabel={t(
@@ -1058,11 +1057,13 @@ export function renderDesignEditorView({
       renderZoomControl("toolbar")
     );
 
-  const interactControlArgs = {
-    editorActiveScreenAndGeometry,
-    editorModes,
-    activeScreenId: activeFile?.id ?? null,
-  };
+  const interactBrowserControls = responsiveInteractActive
+    ? renderInteractBrowserControls({
+        editorActiveScreenAndGeometry,
+        editorModes,
+        activeScreenId: activeFile?.id ?? null,
+      })
+    : null;
   const activeUrlScreen =
     mode === "edit" &&
     !responsiveInteractActive &&
@@ -1080,10 +1081,8 @@ export function renderDesignEditorView({
             : undefined,
         })
       : null;
-  const interactFloatingBar =
-    hostOwnsChrome ? null : responsiveInteractActive ? (
-      renderInteractFloatingBar(interactControlArgs)
-    ) : activeUrlScreen ? (
+  const urlScreenBar =
+    !hostOwnsChrome && activeUrlScreen ? (
       <div
         data-design-url-screen-floating
         className="pointer-events-auto flex h-10 min-w-0 items-center rounded-lg border border-border bg-[var(--design-editor-panel-bg)] px-2 shadow-xl"
@@ -1118,7 +1117,7 @@ export function renderDesignEditorView({
     minimalInspectorHasSelection,
     commentsPanelShown: editorToolsAndVectors.commentsPanelShown,
   });
-  const questionFlowInsetRight = rightInspectorCanvasInset({
+  const dockedInspectorInset = rightInspectorCanvasInset({
     visible: rightSidebarVisible,
     width: rightSidebarWidth,
     minimalUi,
@@ -1312,7 +1311,15 @@ export function renderDesignEditorView({
       data-design-editor
       className="relative flex h-full flex-col overflow-hidden bg-[var(--design-editor-canvas-bg)]"
     >
-      {id ? <VisualEditWebMcp getPrompt={visualEditPromptResult} /> : null}
+      {id ? (
+        <VisualEditWebMcp
+          getPrompt={visualEditPromptResult}
+          isCurrentScreen={(designId, fileId) =>
+            designId === id &&
+            overviewScreens.some((screen) => screen.id === fileId)
+          }
+        />
+      ) : null}
       {isBuilderDesignEmbed && builderPreviewUrl && (
         <div className="absolute inset-0 z-50 flex flex-col bg-[var(--design-editor-canvas-bg)]">
           <div className="flex h-10 shrink-0 items-center gap-2 border-b border-border bg-background px-2">
@@ -1323,6 +1330,7 @@ export function renderDesignEditorView({
               variant="ghost"
               size="icon-sm"
               className="cursor-pointer"
+              aria-label={t("designEditor.close")}
               onClick={() => {
                 getDesignHostChannel().send({ type: "design:close" });
               }}
@@ -1374,28 +1382,83 @@ export function renderDesignEditorView({
           design &&
           !questionFlowActive &&
           !leftDrawerCoversCanvas && (
-            <DesignBottomToolbar
-              mode={mode}
-              pinMode={pinMode}
-              activeTool={activeTool}
-              hasActiveFile={Boolean(activeFile)}
-              frameToolDraws={frameToolDraws}
-              onFrameToolDrawsChange={setFrameToolDraws}
-              onMove={handleMoveTool}
-              onHand={handleHandTool}
-              onScale={handleScaleTool}
-              onFrame={handleFrameTool}
-              onText={handleTextTool}
-              onShape={handleShapeTool}
-              onMediaFiles={handleDesignMediaFiles}
-              onPen={handlePenTool}
-              onCommentPin={handlePinToolToggle}
-              canComment={canCommentDesign}
-              onModeChange={handleToolbarModeChange}
-              showModeTabs
-              zoomControl={toolbarZoomControl}
-            />
+            <div
+              data-design-bottom-toolbar-dock
+              className="pointer-events-none fixed bottom-4 z-[70] flex justify-center px-2 md:px-4"
+              style={{ left: chromeInsetLeft, right: dockedInspectorInset }}
+            >
+              <AskAgentDock
+                available={
+                  chromeControlsVisible &&
+                  canApplyPendingVisualEditsWithAgent &&
+                  isSignedIn &&
+                  !hostEmbeddedEditor &&
+                  !widgetEmbed &&
+                  !isDesignHostChatEmbed()
+                }
+                selectedLayers={editorLayerModels.selectedLayerTargets}
+                onSubmit={(prompt, layers) =>
+                  runAskAgentSubmit(
+                    {
+                      designId: id,
+                      designTitle: design.title,
+                      activeFile,
+                      layers,
+                    },
+                    prompt,
+                  )
+                }
+              >
+                {(askAgent) => (
+                  <DesignBottomToolbar
+                    mode={mode}
+                    pinMode={pinMode}
+                    activeTool={activeTool}
+                    hasActiveFile={Boolean(activeFile)}
+                    frameToolDraws={frameToolDraws}
+                    onFrameToolDrawsChange={setFrameToolDraws}
+                    onMove={handleMoveTool}
+                    onHand={handleHandTool}
+                    onScale={handleScaleTool}
+                    onFrame={handleFrameTool}
+                    onText={handleTextTool}
+                    onShape={handleShapeTool}
+                    onMediaFiles={(files) => void handleDesignMediaFiles(files)}
+                    onPen={handlePenTool}
+                    onCommentPin={handlePinToolToggle}
+                    canComment={canCommentDesign}
+                    onAskAgent={askAgent.onAskAgent}
+                    askAgentActive={askAgent.askAgentActive}
+                    interactControls={interactBrowserControls}
+                    onSelectToEdit={interactCapture.toggleSelect}
+                    selectCaptureDisabledReason={
+                      interactCapture.selectCaptureDisabledReason
+                    }
+                    selectToEditActive={interactCapture.selectActive}
+                    {...(canCommentDesign
+                      ? {
+                          onInteractComment: interactCapture.toggleComment,
+                          interactCommentActive: interactCapture.commentActive,
+                        }
+                      : {})}
+                    {...(canEditDesign
+                      ? { onCapture: interactCapture.capture }
+                      : {})}
+                    onModeChange={handleToolbarModeChange}
+                    showModeTabs
+                    zoomControl={toolbarZoomControl}
+                  />
+                )}
+              </AskAgentDock>
+            </div>
           )}
+
+        {mode === "interact" && interactCapture.pick ? (
+          <InteractPickTag
+            pick={interactCapture.pick}
+            onSelectStep={interactCapture.selectPickStep}
+          />
+        ) : null}
 
         {!hostOwnsChrome ? (
           <KeyboardShortcutsDialog
@@ -1420,7 +1483,7 @@ export function renderDesignEditorView({
             className="relative mx-1 h-full min-w-0 flex-1 overflow-hidden rounded-xl bg-[var(--design-editor-panel-bg)]"
             style={{
               paddingLeft: leftChromeOverlayInset,
-              paddingRight: questionFlowInsetRight,
+              paddingRight: dockedInspectorInset,
             }}
           >
             <QuestionFlow
@@ -1474,13 +1537,21 @@ export function renderDesignEditorView({
           editorContentAndComponents,
           projectTitleControl,
           minimalUiToggle,
+          minimalPageSwitcher: minimalUi
+            ? renderMinimalPageSwitcher({
+                editorCore,
+                editorModes,
+                editorLayerModels,
+              })
+            : null,
           rightSidebarActions,
-          interactFloatingBar,
+          urlScreenBar,
           rightSidebarVisible,
           floatingHeadAllowed: chromeControlsVisible,
           leftDrawerCoversCanvas,
           leftInset: chromeInsetLeft,
           commentsPanel,
+          reviewUnreadCount,
           editPanelProps,
         })}
       </div>

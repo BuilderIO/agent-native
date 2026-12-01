@@ -9,6 +9,8 @@ import {
   patchAuthoredInlineStyles,
 } from "@/components/design/edit-panel/interaction-state-helpers";
 import {
+  flipScale,
+  isFlipProperty,
   mergeRotationValue,
   parseRotationValue,
 } from "@/components/design/edit-panel/transform-helpers";
@@ -177,6 +179,13 @@ export function runCommitRelativeStyleDeltaToSelectedLayers(
           : (target.elementInfo.computedStyles[
               property as keyof typeof target.elementInfo.computedStyles
             ] as string | undefined);
+      if (isFlipProperty(property)) {
+        styles.scale = flipScale(
+          target.elementInfo.computedStyles.scale,
+          property,
+        );
+        continue;
+      }
       const nextValue =
         property === "rotation"
           ? applyRelativeRotationToTransform(currentValue, operation)
@@ -312,7 +321,7 @@ export function runCommitRelativeStyleDeltaToSelectedLayers(
     });
     return true;
   }
-  if (targets.length <= 1) return false;
+  if (targets.length <= 1 && !properties.some(isFlipProperty)) return false;
 
   const targetsByFile = new Map<string, SelectedLayerTarget[]>();
   targets.forEach((target) => {

@@ -75,8 +75,10 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
-          fetch-depth: 0
+          fetch-depth: 1
           filter: blob:none
+
+      - uses: ./.github/actions/fetch-pr-history
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -122,12 +124,15 @@ jobs:
       lanes_matrix: ${{ steps.lanes.outputs.matrix }}
       has_tests: ${{ steps.lanes.outputs.has_tests }}
       core_test_files: ${{ steps.lanes.outputs.core_test_files }}
+      catalog_contract_apps: ${{ steps.lanes.outputs.catalog_contract_apps }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
-          fetch-depth: 0
+          fetch-depth: 1
           filter: blob:none
+
+      - uses: ./.github/actions/fetch-pr-history
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -185,8 +190,10 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
-          fetch-depth: 0
+          fetch-depth: 1
           filter: blob:none
+
+      - uses: ./.github/actions/fetch-pr-history
 
       - id: setup
         uses: ./.github/actions/setup-pnpm
@@ -496,6 +503,7 @@ jobs:
           CORE_SHARD: ${{ matrix.coreShard }}
           CORE_TEST_MODE: ${{ matrix.coreMode }}
           CORE_TEST_FILES: ${{ needs.test-plan.outputs.core_test_files }}
+          CATALOG_CONTRACT_APPS: ${{ needs.test-plan.outputs.catalog_contract_apps }}
         run: |
           set -euo pipefail
           args=(run --dir src --shard="$CORE_SHARD" --passWithNoTests)
@@ -641,6 +649,15 @@ jobs:
           key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
           restore-keys: playwright-${{ runner.os }}-
 
+      - name: Restore Vite dependency cache
+        timeout-minutes: 3
+        continue-on-error: true
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: templates/design/node_modules/.vite
+          key: vite-design-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'templates/design/package.json', 'templates/design/vite.config.ts') }}
+          restore-keys: vite-design-${{ runner.os }}-
+
       - name: Install Playwright Chromium
         run: pnpm exec playwright install --only-shell chromium
 
@@ -751,6 +768,15 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
           restore-keys: playwright-${{ runner.os }}-
+
+      - name: Restore Vite dependency cache
+        timeout-minutes: 3
+        continue-on-error: true
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: templates/design/node_modules/.vite
+          key: vite-design-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'templates/design/package.json', 'templates/design/vite.config.ts') }}
+          restore-keys: vite-design-${{ runner.os }}-
 
       - name: Install Playwright Chromium
         run: pnpm exec playwright install --only-shell chromium
@@ -927,6 +953,15 @@ jobs:
           key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
           restore-keys: playwright-${{ runner.os }}-
 
+      - name: Restore Vite dependency cache
+        timeout-minutes: 3
+        continue-on-error: true
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: templates/design/node_modules/.vite
+          key: vite-design-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'templates/design/package.json', 'templates/design/vite.config.ts') }}
+          restore-keys: vite-design-${{ runner.os }}-
+
       - name: Install Playwright Chromium
         run: pnpm exec playwright install --only-shell chromium
 
@@ -952,7 +987,16 @@ jobs:
           fi
           changed_shard="${{ matrix.shard }}"
           changed_shard="${changed_shard#changed-}"
-          pnpm exec playwright test "${existing_changed_specs[@]}" --workers=1 --fully-parallel --shard="${changed_shard}/${{ strategy.job-total }}" --grep-invert '(a drawn empty Frame refreshes its inspector after auto layout|sizing mode actions survive the selected layer route update)$|vertical center and trailing insertion keep held guides and exact reload geometry$'
+          dedicated_lane_tests='(a drawn empty Frame refreshes its inspector after auto layout|sizing mode actions survive the selected layer route update)$|vertical center and trailing insertion keep held guides and exact reload geometry$'
+          listed_tests_file="$RUNNER_TEMP/design-changed-spec-list.json"
+          shard_tests_file="$RUNNER_TEMP/design-changed-shard-tests.txt"
+          pnpm exec playwright test "${existing_changed_specs[@]}" --list --reporter=json --grep-invert "$dedicated_lane_tests" > "$listed_tests_file"
+          node --experimental-strip-types ../../scripts/playwright-balanced-shard.ts --shard="${changed_shard}/${{ strategy.job-total }}" --durations=../../scripts/design-e2e-test-durations.json < "$listed_tests_file" > "$shard_tests_file"
+          if [[ ! -s "$shard_tests_file" ]]; then
+            echo "Shard ${changed_shard}/${{ strategy.job-total }} has no tests after balancing."
+            exit 0
+          fi
+          pnpm exec playwright test "${existing_changed_specs[@]}" --test-list "$shard_tests_file" --workers=1 --fully-parallel --grep-invert "$dedicated_lane_tests"
 
       - name: Detect retried Design test failures
         id: retry-artifacts
@@ -2367,8 +2411,9 @@ jobs:
         with:
           install: no-scripts
 
-      - name: Build recap CLI, AgentKit, core, OTel, Toolkit, and creative context
+      - name: Build Actions, recap CLI, AgentKit, core, OTel, Toolkit, and creative context
         run: |
+          pnpm --filter @agent-native/actions build
           pnpm --filter @agent-native/recap-cli build
           pnpm --filter @agent-native/agentkit build
           pnpm --filter @agent-native/core build
@@ -2427,16 +2472,22 @@ jobs:
         with:
           install: no-scripts
 
-      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: "21"
+
+      - name: Compute TLA+ tool cache key
+        id: tla-tools
+        run: >-
+          node -e 'const m = JSON.parse(require("node:fs").readFileSync("verification/execution-lease/manifest.json", "utf8"));
+          console.log("key=" + m.tlaTools.version + "-" + m.tlaTools.sha256.slice(0, 16));' >> "$GITHUB_OUTPUT"
 
       - name: Restore TLA+ tools
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .tmp/tla
-          key: tla2tools-${{ hashFiles('verification/execution-lease/manifest.json') }}
+          key: tla2tools-${{ steps.tla-tools.outputs.key }}
 
       - name: Model-check the execution lease
         run: pnpm verify:execution-lease
@@ -2454,7 +2505,11 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
-          fetch-depth: 0
+          fetch-depth: 1
+          filter: blob:none
+
+      - uses: ./.github/actions/fetch-pr-history
+
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "24"
@@ -2478,7 +2533,11 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
-          fetch-depth: 0
+          fetch-depth: 1
+          filter: blob:none
+
+      - uses: ./.github/actions/fetch-pr-history
+
       - uses: ./.github/actions/setup-pnpm
         with:
           restore-dist-cache: "true"
@@ -2521,7 +2580,11 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
-          fetch-depth: 0
+          fetch-depth: 1
+          filter: blob:none
+
+      - uses: ./.github/actions/fetch-pr-history
+
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "24"
@@ -2548,7 +2611,10 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
-          fetch-depth: 0
+          fetch-depth: 1
+          filter: blob:none
+
+      - uses: ./.github/actions/fetch-pr-history
 
       - uses: ./.github/actions/setup-pnpm
         with:
@@ -2620,14 +2686,17 @@ jobs:
         run: pnpm test:neon-transfer-alert
 
       - name: Build packages for source-backed guards
-        run: |
-          pnpm --filter @agent-native/recap-cli build
-          pnpm --filter @agent-native/agentkit build
-          pnpm --filter @agent-native/core build
-          pnpm --filter @agent-native/design-system build
-          pnpm --filter @agent-native/toolkit build
-          pnpm --filter @agent-native/creative-context build
-          pnpm --filter @agent-native/otel build
+        run: >-
+          pnpm
+          --filter @agent-native/actions
+          --filter @agent-native/recap-cli
+          --filter @agent-native/agentkit
+          --filter @agent-native/core
+          --filter @agent-native/design-system
+          --filter @agent-native/toolkit
+          --filter @agent-native/creative-context
+          --filter @agent-native/otel
+          build
 
       - name: Test unbounded read guards
         run: >-
@@ -2635,6 +2704,20 @@ jobs:
           scripts/guard-no-unbounded-table-reads.test.ts
           scripts/guard-no-unscoped-queries.test.ts
           scripts/guard-no-heavy-dashboard-list-reads.test.ts
+
+      - name: Restore fast-guards Rust binary cache
+        id: fast-guards-cache
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: tools/fast-guards/target/release/fast-guards
+          key: fast-guards-${{ runner.os }}-${{ hashFiles('tools/fast-guards/Cargo.toml', 'tools/fast-guards/Cargo.lock', 'tools/fast-guards/src/**') }}
+
+      - name: Build fast-guards Rust binary
+        if: steps.fast-guards-cache.outputs.cache-hit != 'true'
+        run: cargo build --release --manifest-path tools/fast-guards/Cargo.toml
+
+      - name: Test fast-guards parity
+        run: node --import tsx --test scripts/fast-guards.test.ts
 
       - name: Run security guards
         env:

@@ -36,6 +36,7 @@ export interface ScreenFile {
   id: string;
   filename: string;
   content: string;
+  contentBytes?: number | null;
   sourceState?: "unloaded" | "loading" | "deferred" | "ready" | "error";
   source?: string;
   sourceType?: string;
@@ -525,7 +526,7 @@ export interface MultiScreenCanvasProps {
   gradientEditTarget?: GradientEditOverlayTarget | null;
   onDropFiles?: (
     files: File[],
-    target: { canvasPoint: Point; frameId?: string },
+    target: { point: Point; screenId?: string },
   ) => void;
   cameraCommand?: {
     fitBounds: FrameBounds;
@@ -887,6 +888,7 @@ export interface ResizeDragState {
   type: "resize";
   originClient: Point;
   originFrames: FrameGeometryById;
+  startFrames: FrameGeometryById;
   savedFrames: FrameGeometryById;
   originBounds: FrameGeometry;
   targetIds: string[];

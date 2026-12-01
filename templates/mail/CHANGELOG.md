@@ -3,11 +3,35 @@
 All notable user-facing changes to Agent-Native Mail are documented here. Open it any
 time from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-11-29
+
+### Added
+
+- List Gmail message IDs in agent chat using a Google account you shared from Dispatch.
+
+## 2026-11-27
+
+### Added
+
+- Summarize an open email with the sparkle button or the `i` key: Mail's low-cost AI model writes a one-line summary and a few points at the top of the conversation, keeps them with the thread, refreshes them when a new message arrives, and shows the cost in Settings → Usage.
+
+### Improved
+
+- Moving through the list with J and K keeps the next email in view. The list scrolls before the marked email reaches its top or bottom edge, leaving about an email and a half showing past it, so you can see what's next and whether it's read.
+
+### Fixed
+
+- Go-to shortcuts such as `g` then `e` now open their folder when an email you opened from a link is on screen, instead of archiving, trashing or starring that email.
+
 ## 2026-11-26
 
 ### Added
 
 - The panel beside an open email shows your upcoming and past meetings with that person, from Agent-Native Calendar when your Google account is connected there, and otherwise from the Google Calendar of the accounts connected to Mail.
+
+### Improved
+
+- When new mail arrives above the part of the list you're reading, Mail keeps your place and shows a "3 new" button at the top. Click it to go to the new mail, or press Home to go to the top of the list. With the reading pane on and nothing open, the pane names the marked email's sender and subject and says J or Enter opens it.
 
 ## 2026-11-25
 

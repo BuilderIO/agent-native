@@ -1,10 +1,12 @@
+import { useT } from "@agent-native/core/client/i18n";
+import { isBoardFile } from "@shared/board-file";
 import {
+  IconAlertTriangle,
   IconArrowLeft,
   IconHistory,
   IconLoader2,
   IconRestore,
 } from "@tabler/icons-react";
-import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -26,6 +28,7 @@ import {
   useRestoreDesignVersion,
   type DesignVersionListEntry,
 } from "@/hooks/use-design-versions";
+import { flushDesignEditorSaves } from "@/lib/design-chat-history";
 
 interface HistoryPanelProps {
   designId: string;
@@ -50,16 +53,40 @@ function formatRelativeTime(dateStr: string | null): string {
   return new Date(dateStr).toLocaleDateString();
 }
 
-function versionTitle(version: DesignVersionListEntry): string {
+function versionTitle(
+  version: Pick<DesignVersionListEntry, "label" | "source">,
+): string {
   if (version.label?.trim()) return version.label.trim();
   if (version.source === "chat") return "After chat edit"; /* i18n-ignore */
   return "Saved version"; /* i18n-ignore */
 }
 
-function fileCountLabel(count: number): string {
+function screenCountLabel(count: number): string {
   return count === 1
     ? "1 screen" /* i18n-ignore */
     : `${count} screens`; /* i18n-ignore */
+}
+
+function LoadError({
+  message,
+  onRetry,
+}: {
+  message: string;
+  onRetry: () => void;
+}) {
+  const t = useT();
+  return (
+    <div className="col-span-full px-6 py-14 text-center">
+      <IconAlertTriangle
+        size={24}
+        className="mx-auto mb-3 text-muted-foreground/60"
+      />
+      <p className="text-sm font-medium">{message}</p>
+      <Button variant="outline" size="sm" className="mt-3" onClick={onRetry}>
+        {t("designEditor.tryAgain")}
+      </Button>
+    </div>
+  );
 }
 
 export function HistoryPanel({
@@ -69,7 +96,7 @@ export function HistoryPanel({
   canRestore = true,
   onRestored,
 }: HistoryPanelProps) {
-  const queryClient = useQueryClient();
+  const t = useT();
   const [selectedVersionId, setSelectedVersionId] = useState<string | null>(
     null,
   );
@@ -83,17 +110,21 @@ export function HistoryPanel({
   const versions = versionsQuery.data?.versions ?? [];
   const selectedVersion =
     versionQuery.data?.id === selectedVersionId ? versionQuery.data : undefined;
+  const versionDetailFailed =
+    !!selectedVersionId && versionQuery.isError && !versionQuery.isFetching;
   const versionDetailPending =
     !!selectedVersionId &&
+    !versionDetailFailed &&
     (versionQuery.isLoading ||
       versionQuery.isFetching ||
       selectedVersion?.id !== selectedVersionId);
   const previewFiles =
     selectedVersion?.files.filter(
       (file) =>
-        file.fileType === "html" ||
-        file.filename.endsWith(".html") ||
-        file.filename.endsWith(".htm"),
+        !isBoardFile(file.filename) &&
+        (file.fileType === "html" ||
+          file.filename.endsWith(".html") ||
+          file.filename.endsWith(".htm")),
     ) ?? [];
 
   const handleClose = (nextOpen: boolean) => {
@@ -102,17 +133,18 @@ export function HistoryPanel({
   };
 
   const handleRestore = async () => {
-    if (!selectedVersionId || versionDetailPending) return;
+    if (
+      !selectedVersionId ||
+      versionDetailPending ||
+      !selectedVersion ||
+      restoreVersion.isPending
+    )
+      return;
     try {
+      await flushDesignEditorSaves();
       await restoreVersion.mutateAsync({
         designId,
         versionId: selectedVersionId,
-      });
-      await queryClient.invalidateQueries({
-        queryKey: ["action", "get-design", { id: designId }],
-      });
-      await queryClient.invalidateQueries({
-        queryKey: ["action", "list-design-versions"],
       });
       toast.success("Version restored" /* i18n-ignore */);
       onRestored?.();
@@ -159,7 +191,10 @@ export function HistoryPanel({
 
         {selectedVersionId ? (
           <div className="flex h-[calc(100%_-_60px)] flex-col">
-            <div className="border-b border-border px-4 py-3">
+            <div
+              className="border-b border-border px-4 py-3"
+              hidden={versionDetailFailed}
+            >
               {versionDetailPending ? (
                 <div className="space-y-2">
                   <Skeleton className="h-4 w-2/3" />
@@ -177,7 +212,7 @@ export function HistoryPanel({
                   <p className="mt-0.5 text-[11px] text-muted-foreground">
                     {
                       selectedVersion
-                        ? `${new Date(selectedVersion.createdAt ?? "").toLocaleString()} · ${fileCountLabel(selectedVersion.fileCount)}`
+                        ? `${new Date(selectedVersion.createdAt ?? "").toLocaleString()} · ${screenCountLabel(previewFiles.length)}`
                         : "Snapshot unavailable" /* i18n-ignore */
                     }
                   </p>
@@ -194,6 +229,11 @@ export function HistoryPanel({
                       className="aspect-video w-full rounded-lg"
                     />
                   ))
+                ) : versionDetailFailed ? (
+                  <LoadError
+                    message={t("designEditor.versionHistory.loadVersionError")}
+                    onRetry={() => void versionQuery.refetch()}
+                  />
                 ) : previewFiles.length ? (
                   previewFiles.map((file) => (
                     <div key={file.id ?? file.filename} className="min-w-0">
@@ -222,7 +262,11 @@ export function HistoryPanel({
                   size="sm"
                   className="w-full"
                   onClick={() => void handleRestore()}
-                  disabled={restoreVersion.isPending || versionDetailPending}
+                  disabled={
+                    restoreVersion.isPending ||
+                    versionDetailPending ||
+                    !selectedVersion
+                  }
                 >
                   {restoreVersion.isPending ? (
                     <IconLoader2 size={15} className="mr-1.5 animate-spin" />
@@ -242,6 +286,11 @@ export function HistoryPanel({
                   <Skeleton key={index} className="h-16 w-full rounded-md" />
                 ))}
               </div>
+            ) : versionsQuery.isError && !versions.length ? (
+              <LoadError
+                message={t("designEditor.versionHistory.loadListError")}
+                onRetry={() => void versionsQuery.refetch()}
+              />
             ) : versions.length ? (
               <div className="p-2">
                 {versions.map((version) => (
@@ -259,7 +308,7 @@ export function HistoryPanel({
                             {versionTitle(version)}
                           </p>
                           <span className="flex-shrink-0 text-[10px] text-muted-foreground">
-                            {fileCountLabel(version.fileCount)}
+                            {screenCountLabel(version.screenCount)}
                           </span>
                         </div>
                         <p className="mt-0.5 text-[11px] text-muted-foreground">

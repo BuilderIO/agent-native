@@ -1,3 +1,5 @@
+import type { AgentNativeWebMcpPageHelper } from "@agent-native/core/client/webmcp";
+
 import enUS from "../app/i18n/en-US";
 import { FIXTURE_HTML, SEED_TITLE } from "./global-setup";
 import {
@@ -63,27 +65,71 @@ async function expectBoxNear(actual: Box | null, expected: Box | null) {
   }
 }
 
+test("the signed-in editor exposes computed layer styles through WebMCP", async ({
+  app,
+}) => {
+  const designId = await openFixture(app, HEADINGS);
+  const title = app.node("title");
+  await expect(title).toHaveCSS("font-size", "40px");
+  const fileId = await title.evaluate((node) =>
+    node.ownerDocument.defaultView?.frameElement?.getAttribute(
+      "data-screen-iframe-id",
+    ),
+  );
+  if (!fileId) throw new Error("The rendered title has no screen ID");
+
+  await expect
+    .poll(() =>
+      app.page.evaluate(
+        async ({ designId, fileId }) => {
+          const helper = (
+            window as Window & {
+              __agentNativeWebMcp?: AgentNativeWebMcpPageHelper;
+            }
+          ).__agentNativeWebMcp;
+          return helper?.call("read-rendered-layer-style", {
+            designId,
+            fileId,
+            nodeId: "title",
+            properties: ["font-size"],
+          });
+        },
+        { designId, fileId },
+      ),
+    )
+    .toMatchObject({
+      ok: true,
+      result: {
+        designId,
+        fileId,
+        nodeId: "title",
+        values: { "font-size": "40px" },
+      },
+    });
+});
+
 test("editor renders the toolbar and the design iframe content", async ({
   app,
 }) => {
   await openFixture(app);
   const page = app.page;
   const toolbar = page.locator("[data-design-bottom-toolbar]");
+  // oracle-change: Ask agent is a toolbar button between Pen and Comment (ENG-14611), so it is listed instead of asserted absent.
   for (const tool of [
     "Move",
     "Frame",
     "Rectangle",
     "Text",
     "Pen",
-    "Pin comment",
+    "Ask agent",
+    "Comment",
   ]) {
     await expect(
       toolbar.getByRole("button", { name: tool, exact: true }),
     ).toBeVisible();
   }
-  await expect(toolbar.getByRole("button", { name: /agent/i })).toHaveCount(0);
   await expect(
-    toolbar.getByRole("button", { name: "Edit", exact: true }),
+    toolbar.getByRole("button", { name: "Design", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
   await expect(
     toolbar.getByRole("button", { name: "Interact", exact: true }),
@@ -285,7 +331,7 @@ test("visual-edit route has no top bar and keeps Share, zoom and the mode tabs",
       .getByRole("button", { name: /^\d+%$/ }),
   ).toBeVisible();
   const toolbar = page.locator("[data-design-bottom-toolbar]");
-  for (const tab of ["Edit", "Interact"]) {
+  for (const tab of ["Interact", "Design"]) {
     await expect(
       toolbar.getByRole("button", { name: tab, exact: true }),
     ).toBeVisible();
@@ -343,8 +389,9 @@ test("column heads are 48px and keep Share in the right head and zoom in the bot
   );
   await page.reload();
   await expect(rightHead).toBeVisible();
+  // oracle-change: the inspector's minimum width dropped from 280 to 240 (ENG-14611), so a stored 240 is kept instead of clamped up.
   expect(must(await rightHead.boundingBox(), "right head").width).toBeCloseTo(
-    280,
+    240,
     0,
   );
   await expect(page.locator("[data-design-comments-toggle]")).toBeVisible();

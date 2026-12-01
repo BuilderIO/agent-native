@@ -50,6 +50,13 @@ actions, and local folders that sync into the same collection model.
 - Local folders are sources attached to a space's canonical Files collection.
   Imported pages are normal SQL-backed Content documents; the trusted local
   bridge handles pull, export, stable file identity, and conflict review.
+  When a folder is linked with `truthPolicy: "source_primary"`, the folder
+  owns each page's title, body and description, and where the page sits:
+  `update-document`, `append-to-document`, revisioned `edit-document`, row
+  title edits, Notion link and pull, moves and Trash refuse with
+  `SOURCE_READ_ONLY` (409), and `import-content-source` skips them. Comments,
+  favorites, icons, sharing and search still work. Tell the user to edit the
+  file on the device that holds the folder.
   One-off Markdown files are not a source: import them with `import-content`
   (see `document-editing`).
 - If Content tools are not visible and no local Content app or Desktop bridge is
@@ -100,9 +107,12 @@ For a named intake workflow:
    from this skill.
 2. Once Content is selected, find the canonical collection by the instructed ID
    or exact title with `list-documents` or `search-documents`; inspect it with
-   `get-content-database` and, when available,
-   `get-content-database-form`. Preserve its collection and document IDs. Never
-   guess IDs or create a duplicate queue.
+   `describe-content-database`, whose `database.viewConfig.views` include the
+   Form view's `formQuestions` (which properties it asks and which are
+   required), and `get-content-form-settings` for that view: when it has a
+   `canvasDocumentId`, the questions on that page replace the view's.
+   Preserve its collection and document IDs. Never guess IDs or create a
+   duplicate queue.
 3. Read the current property/form schema and required fields before asking the
    user anything. Ask only for required values that are actually missing.
 4. You may infer low-risk values from the request, sender identity, and source
@@ -127,7 +137,10 @@ For a named intake workflow:
    a provided source URL with an invented Slack URL.
 7. Submit exactly once with `submit-content-database-form` when that action is
    available. Prefer it over piecemeal writes because it validates required
-   fields and verifies the saved row. Fall back to `add-database-item` only
+   fields and verifies the saved row. Pass a new random `idempotencyKey`, such
+   as a UUID, and reuse that same key if you resend after an error or a lost
+   response, so a retry returns the first row instead of adding another.
+   Fall back to `add-database-item` only
    when the collection has no form contract and all required values have already
    been confirmed. Pass `propertyEntries` with one explicit `{ property, value }`
    entry for every unambiguous enabled form field the user supplied, even when
@@ -149,6 +162,107 @@ questionnaire: extract the matching fields, show only genuinely uncertain
 inferences for confirmation, then submit once. When required information is
 missing, keep the clarification in the originating thread and retain earlier
 answers as context.
+
+### Building A Form's Page
+
+A form asks its questions on one plain Content page inside its collection:
+question blocks sit among ordinary headings, text, images and clips, and the
+collection's Form view asks exactly what that page asks. A question's wording
+is its column's name.
+
+- Make the page with `create-content-form-page`. It starts with the questions
+  the Form view asked; a Form view without a page asks its own list.
+- Add a question with `add-content-form-question`: `wording` with `kind` gives
+  the collection a new column named after the wording, and `propertyId` alone
+  asks about a column it already has (`name` is the record's title). `after`
+  puts it after a question already on the page.
+- Change one with `update-content-form-question`, for a column the page asks:
+  `wording` renames its column and nothing else; `required`, `help` and
+  `placeholder` change the question; `addChoices` and `removeChoices` edit its
+  choices (one a record or a saved view's filter uses stays); `kind` changes
+  the column's type only while no record holds an answer in it and no saved
+  view filters, sorts or groups by it. Pass one `idempotencyKey` per change to
+  retry it safely.
+- Write the rest of the page with `edit-document`. Removing a question's block
+  keeps its column and every answer; never delete a column to drop a question.
+- `get-content-form-page` names the form behind a page and the columns a
+  question can ask about, and returns the page's title and body to anyone who
+  can view the collection; the page itself still follows its own sharing.
+  Someone only the page is shared with gets the page and the columns its
+  questions ask, and nothing else of the collection.
+
+### Sharing A Form
+
+A form's sharing lives in its Share form panel, beside Share on the form's
+page and on the collection's Form view; `configure-content-form` and
+`get-content-form-settings` are the same settings for agents. The panel sets
+who's answering (`anonymous`, `signed_in`, or `organization`, offered only when
+`canLimitToOrganization` is true), one answer per person (signed-in forms
+only), whether it's accepting answers, and the thank-you message, and copies
+or replaces the link (`rotateLink`; the old link stops working at once).
+
+The link opens `/form/<token>`, which shows only the form's page and its
+questions to whoever the link lets in, with nothing else of the collection:
+links into Content keep their words but lose their targets, and only the
+private images on the form's own page come with links. To answer a form for
+your person, use `get-content-form` and `submit-content-form`; the link page
+uses the same pair. While the form isn't accepting answers,
+`get-content-form` returns only its title, the `form_closed` refusal and what
+your person already sent. Once you've told your person who they're answering
+as, pass it as `answeringAs` (`anonymous`, or their signed-in email) to
+`submit-content-form`; if the form would now record someone else it refuses
+with `sender_changed` and saves nothing, so read the form again and check with
+them before sending. Never send someone a collection page or row link in
+place of the form's link: answering doesn't mean reading.
+
+### A Form On Another Page
+
+To put a form on a page, write its block with `edit-document` on its own
+line: `<ContentForm link="<the form's link or token>" />`, with the link from
+`get-content-form-settings` (`link.path`). The page's readers answer it in
+place under the form's own rules, and the page holds only the token, never the
+collection. Never put a form on a form's own page. Replacing the form's link
+(`rotateLink`) stops every page that shows it until its block gets the new
+link; `get-content-form-location` tells a collection editor which collection,
+Form view and page a link belongs to, and returns null for anyone else.
+
+### A Form's Answers
+
+Every record made through a form says where it came from in the collection's
+built-in Form column (type `form_response`, added when the form's page is made;
+add one with `configure-document-property` if a collection has none). Its
+value is `[formViewId, formName, sender]`, where sender is the signed-in email
+or `anonymous`. To show only one form's answers, filter a table view on that
+column with `{ operator: "contains", value: "<Form view ID>" }` through
+`update-content-database-view`, or call `show-content-form-answers`, which
+adds the column if needed and reuses or makes that view.
+
+### New Records
+
+Content sends `content.record.created` on the framework's event bus once for
+each new record in an ordinary collection, after it's saved, however it was
+made: `origin` is `app`, `agent`, `slack`, `form`, `import`, `duplicate`,
+`sync` or `automation` (made during an automation run, so no event automation
+runs for it). `orgId` is the collection's organization when the record was
+saved. `form` names the Form view, whether its sender signed in, and
+`overHourlyLimit`: true when the form had taken more than 100 answers in the
+hour up to this one (never for an organization-only form). It never carries
+answers or who sent an anonymous form; read the record by its `documentId` for
+anything else.
+
+Until Content has Rules, an Automation is how something runs on each new
+record. When your person asks for one ("when someone answers the intake form,
+summarize their answers into Notes"), call `manage-automations` with
+`action=list-events` to confirm the event, then `action=define` with
+`trigger_type: event`, `event: content.record.created`, a `condition` naming
+the collection by its `databaseId` (and the form's Form view ID, or an
+`origin`, if they want only some records), and a body that reads the record by
+its `documentId` and says what to do with it. Confirm the summary with them
+before defining it. It runs only for an automation that the collection's owner
+made, in the collection's organization (none for a personal collection), so if
+your person doesn't own the collection, say that the owner has to set it up.
+It never runs for a record made during an automation run, or for a form's
+record past the hourly limit.
 
 ### Slack Follow-ups And Corrections
 

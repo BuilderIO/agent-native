@@ -1,7 +1,6 @@
 import { openAgentSidebar } from "@agent-native/toolkit/app/shared";
 import { type CanvasFrameGeometry } from "@shared/canvas-frames";
 import {
-  applyVisualEdit,
   buildCodeLayerProjection,
   type CodeLayerNode,
 } from "@shared/code-layer";
@@ -79,8 +78,14 @@ import {
   measureFrameElement,
   type FrameMeasurement,
 } from "../measure-child-rects";
-import { resolveOverviewScreenSourceType } from "../pending-edits";
-import { buildActiveFileNodeIdSet } from "../selection-state";
+import {
+  applyScopedVisualStyleEdit,
+  resolveOverviewScreenSourceType,
+} from "../pending-edits";
+import {
+  buildActiveFileNodeIdSet,
+  selectionIncludesLockedLayer,
+} from "../selection-state";
 import { areCommentPinsHidden } from "../tool-state";
 import type { EditorActiveScreenAndGeometry } from "./use-editor-active-screen-and-geometry";
 import type { EditorCanvasAndScreens } from "./use-editor-canvas-and-screens";
@@ -385,11 +390,13 @@ export function useEditorLayoutAndStructure({
       // All or nothing: a node left half-patched is worse than one not moved.
       for (const [nodeId, patch] of patches) {
         for (const [property, value] of patch) {
-          const edit = applyVisualEdit(
+          const edit = applyScopedVisualStyleEdit({
             content,
-            { kind: "style", target: { nodeId }, property, value },
-            { source },
-          );
+            target: { nodeId },
+            property,
+            value,
+            source,
+          });
           if (edit.result.status !== "applied") {
             trace("structure", "layout-move-refused", {
               nodeId,
@@ -401,7 +408,10 @@ export function useEditorLayoutAndStructure({
           content = edit.content;
         }
       }
-      applyLocalContentUpdate(content, { forcePreviewFullDocument: true });
+      const updated = applyLocalContentUpdate(content, {
+        forcePreviewFullDocument: true,
+      });
+      if (updated.status !== "accepted") return { applied: false };
       return { applied: true };
     },
     [activeFile?.id, applyLocalContentUpdate, codeLayerSourceForScreen],
@@ -509,6 +519,13 @@ export function useEditorLayoutAndStructure({
   const handleAlignSelection = useCallback(
     (edge: DesignHotkeyAlignEdge) => {
       if (!activeFile) return;
+      if (
+        selectionIncludesLockedLayer(
+          selectedLayerIdsState,
+          effectiveCodeLayerStateRef.current.lockedIds,
+        )
+      )
+        return;
       return runAlignSelection(
         {
           activeFile,
@@ -580,6 +597,13 @@ export function useEditorLayoutAndStructure({
   const handleDistributeSelection = useCallback(
     (axis: DesignHotkeyDistributeAxis) => {
       if (!activeFile) return;
+      if (
+        selectionIncludesLockedLayer(
+          selectedLayerIdsState,
+          effectiveCodeLayerStateRef.current.lockedIds,
+        )
+      )
+        return;
       return runDistributeSelection(
         {
           activeFile,
@@ -588,12 +612,15 @@ export function useEditorLayoutAndStructure({
           canEditDesign,
           commitNodePositions,
           designDataJsonRef,
+          files,
           getActiveFileSelectedNodeIds,
           getFreshActiveContent,
           handleGeometryCommit,
           measureSelection: measureAlignSelection,
           overviewScreens,
           overviewSelectedScreenIds,
+          selectedElement,
+          selectedLayerIdsState,
           t,
           viewModeRef,
         },
@@ -611,7 +638,10 @@ export function useEditorLayoutAndStructure({
       handleGeometryCommit,
       measureAlignSelection,
       overviewScreens,
+      files,
       overviewSelectedScreenIds,
+      selectedElement,
+      selectedLayerIdsState,
       t,
     ],
   );
@@ -650,6 +680,13 @@ export function useEditorLayoutAndStructure({
 
   const handleTidyUp = useCallback(() => {
     if (!activeFile) return;
+    if (
+      selectionIncludesLockedLayer(
+        selectedLayerIdsState,
+        effectiveCodeLayerStateRef.current.lockedIds,
+      )
+    )
+      return;
     return runTidyUp({
       activeFile,
       boardFileId,
@@ -664,6 +701,9 @@ export function useEditorLayoutAndStructure({
       measureSelection: measureAlignSelection,
       overviewScreens,
       overviewSelectedScreenIds,
+      files,
+      selectedElement,
+      selectedLayerIdsState,
       t,
       viewModeRef,
     });
@@ -673,6 +713,9 @@ export function useEditorLayoutAndStructure({
     boardFrameGeometry,
     canEditDesign,
     commitNodePositions,
+    files,
+    selectedElement,
+    selectedLayerIdsState,
     getActiveFileSelectedNodeIds,
     getFreshActiveContent,
     getScreenGroupFootprint,
@@ -1562,6 +1605,8 @@ export function useEditorLayoutAndStructure({
     boardFrameGeometry,
     handleContextMenuAgentPreset,
     getActiveFileSelectedNodeIds,
+    measureAlignSelection,
+    commitNodePositions,
     handleApplyLayoutFlow,
     handleDisableAutoLayout,
     handleAlignSelection,

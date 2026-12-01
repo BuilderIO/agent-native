@@ -12,8 +12,7 @@ import type { DesignFile } from "@/pages/design-editor/types";
 
 import { runCommitRelativeStyleDeltaToSelectedLayers } from "./commit-relative-style-delta-to-selected-layers";
 
-it("lands a relative X/W edit of sub-pixel layers on whole pixels", () => {
-  const content = `<div data-agent-native-node-id="first" style="position: absolute; left: 256.96px; width: 120.4px; letter-spacing: 0.25px">A</div><div data-agent-native-node-id="second" style="position: absolute; left: 40.5px; width: 80px; letter-spacing: 0.25px">B</div>`;
+function twoLayerArgs(content: string) {
   const source = { kind: "design-file" as const, fileId: "screen" };
   const projection = buildCodeLayerProjection(content, { source });
   const tree = buildCodeLayerTree(projection);
@@ -63,6 +62,13 @@ it("lands a relative X/W edit of sub-pixel layers on whole pixels", () => {
     selectedLayerTargetsRef: { current: selectedLayerTargets },
     setSelectedElement: vi.fn(),
   };
+  return { args, applyFileContentUpdate, selectedLayerTargets };
+}
+
+it("lands a relative X/W edit of sub-pixel layers on whole pixels", () => {
+  const { args, applyFileContentUpdate } = twoLayerArgs(
+    `<div data-agent-native-node-id="first" style="position: absolute; left: 256.96px; width: 120.4px; letter-spacing: 0.25px">A</div><div data-agent-native-node-id="second" style="position: absolute; left: 40.5px; width: 80px; letter-spacing: 0.25px">B</div>`,
+  );
 
   expect(
     runCommitRelativeStyleDeltaToSelectedLayers(
@@ -79,4 +85,19 @@ it("lands a relative X/W edit of sub-pixel layers on whole pixels", () => {
   expect(saved).toMatch(/left:\s*51px/);
   expect(saved).toMatch(/width:\s*90px/);
   expect(saved).toMatch(/letter-spacing:\s*10\.25px/);
+});
+
+it("flips each selected layer from its own scale", () => {
+  const { args, applyFileContentUpdate, selectedLayerTargets } = twoLayerArgs(
+    `<div data-agent-native-node-id="first" style="scale: -1 1">A</div><div data-agent-native-node-id="second" style="scale: 1.5">B</div>`,
+  );
+  selectedLayerTargets.forEach((target, index) => {
+    target.elementInfo.computedStyles.scale = index === 0 ? "-1 1" : "1.5";
+  });
+
+  runCommitRelativeStyleDeltaToSelectedLayers(args, "flipX", 0);
+
+  const saved = applyFileContentUpdate.mock.calls[0]?.[1];
+  expect(saved).toMatch(/"first"[^>]*scale:\s*1 1/);
+  expect(saved).toMatch(/"second"[^>]*scale:\s*-1\.5 1\.5/);
 });

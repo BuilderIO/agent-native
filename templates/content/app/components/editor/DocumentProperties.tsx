@@ -30,6 +30,7 @@ import type {
 } from "@shared/api";
 import { privateMediaIdFromSrc } from "@shared/private-media";
 import {
+  CONTENT_FORM_RESPONSE_ANONYMOUS,
   CREATABLE_DOCUMENT_PROPERTY_TYPES,
   DOCUMENT_PROPERTY_TYPE_LABELS,
   DOCUMENT_PROPERTY_VISIBILITIES,
@@ -44,6 +45,8 @@ import {
   isUrlPropertyValue,
   MAX_RELATION_TARGETS,
   normalizeDatePropertyValue,
+  readContentFormResponse,
+  type ContentFormResponse,
   type DocumentPropertyDateValue,
   type DocumentPropertyOption,
   type DocumentPropertyOptionColor,
@@ -64,6 +67,7 @@ import {
   IconDatabase,
   IconEdit,
   IconFileText,
+  IconForms,
   IconGripVertical,
   IconHash,
   IconLink,
@@ -161,9 +165,14 @@ import {
   useDeleteDocumentProperty,
   useDocumentProperties,
   useDuplicateDocumentProperty,
+  propertyReadPrecondition,
   useSetBuilderEntryStatus,
   useSetDocumentProperty,
 } from "@/hooks/use-document-properties";
+import {
+  isStalePropertyRead,
+  optionRemovalErrorMessage,
+} from "@/lib/content-action-errors";
 import { cn } from "@/lib/utils";
 
 import { ContentIcon } from "../icons/ContentIcon";
@@ -261,6 +270,7 @@ export const TYPE_ICONS: Record<DocumentPropertyType, Icon> = {
   created_by: IconUserCircle,
   last_edited_time: IconClockFilled,
   last_edited_by: IconUserCircle,
+  form_response: IconForms,
 };
 
 function PropertyDefinitionIcon({
@@ -475,6 +485,19 @@ export function displayValue(
     return <PersonPill value={propertyText(value)} />;
   }
 
+  if (type === "form_response") {
+    const response = readContentFormResponse(value);
+    return response ? (
+      <FormResponsePill
+        response={response}
+        t={t}
+        wrap={presentation === "wrapped"}
+      />
+    ) : (
+      <span className="text-muted-foreground/70">{empty}</span>
+    );
+  }
+
   if (type === "place") {
     return <PlacePill value={propertyText(value)} />;
   }
@@ -667,6 +690,43 @@ export function PersonPill({ value }: { value: string }) {
 
 export function placeLabel(value: string) {
   return value.trim() || "Empty";
+}
+
+function FormResponsePill({
+  response,
+  t,
+  wrap,
+}: {
+  response: ContentFormResponse;
+  t?: TFunction | undefined;
+  wrap: boolean;
+}) {
+  const form =
+    response.form.trim() ||
+    tWithFallback(t, "formInline.removedForm", "Removed form");
+  const sender =
+    response.sender === CONTENT_FORM_RESPONSE_ANONYMOUS
+      ? tWithFallback(t, "formInline.anonymous", "anonymous")
+      : response.sender;
+  return (
+    <span
+      className={cn(
+        "inline-flex min-w-0 max-w-full items-center gap-x-1.5 gap-y-0.5",
+        wrap && "flex-wrap",
+      )}
+    >
+      <span className="inline-flex min-w-0 max-w-full items-center gap-1.5 rounded bg-muted px-1.5 py-0.5 text-xs font-medium text-foreground">
+        <IconForms
+          aria-hidden
+          className="size-3.5 shrink-0 text-muted-foreground"
+        />
+        <span className="truncate">{form}</span>
+      </span>
+      <span className="min-w-0 max-w-full truncate text-xs text-muted-foreground">
+        {sender}
+      </span>
+    </span>
+  );
 }
 
 function PlacePill({ value }: { value: string }) {
@@ -944,7 +1004,10 @@ type PropertyMetadataSnapshot = Pick<
 
 export function createPropertyMetadataUpdateQueue(
   initialMetadata: PropertyMetadataSnapshot,
-  persist: (metadata: PropertyMetadataSnapshot) => Promise<unknown>,
+  persist: (
+    metadata: PropertyMetadataSnapshot,
+    base: PropertyMetadataSnapshot,
+  ) => Promise<unknown>,
 ) {
   let current = initialMetadata;
   let tail: Promise<unknown> = Promise.resolve();
@@ -953,12 +1016,18 @@ export function createPropertyMetadataUpdateQueue(
     replace(metadata: PropertyMetadataSnapshot) {
       current = metadata;
     },
-    enqueue(
+    amend(
       update: (metadata: PropertyMetadataSnapshot) => PropertyMetadataSnapshot,
     ) {
       current = update(current);
+    },
+    enqueue(
+      update: (metadata: PropertyMetadataSnapshot) => PropertyMetadataSnapshot,
+    ) {
+      const base = current;
+      current = update(current);
       const snapshot = current;
-      tail = tail.catch(() => undefined).then(() => persist(snapshot));
+      tail = tail.catch(() => undefined).then(() => persist(snapshot, base));
       return tail;
     },
   };
@@ -970,6 +1039,15 @@ export function removePropertyOption(
 ) {
   const nextOptions = options.filter((option) => option.id !== optionId);
   return nextOptions.length === options.length ? options : nextOptions;
+}
+
+export function restorePropertyOption(
+  options: DocumentPropertyOption[],
+  option: DocumentPropertyOption,
+  index: number,
+) {
+  if (options.some((candidate) => candidate.id === option.id)) return options;
+  return [...options.slice(0, index), option, ...options.slice(index)];
 }
 
 export function formatPropertyDateInputValue(value: DocumentProperty["value"]) {
@@ -1622,6 +1700,7 @@ export function PropertyManagementPopover({
   icon: Icon,
   triggerClassName,
   iconClassName,
+  labelClassName,
   triggerTrailing,
   sourceField,
   sourceAttached = false,
@@ -1644,6 +1723,7 @@ export function PropertyManagementPopover({
   icon: Icon;
   triggerClassName?: string;
   iconClassName?: string;
+  labelClassName?: string;
   triggerTrailing?: ReactNode;
   sourceField?: ContentDatabaseSource["fields"][number] | null;
   sourceAttached?: boolean;
@@ -1759,7 +1839,10 @@ export function PropertyManagementPopover({
     property.definition.options.options ?? [],
   );
   const persistMetadataSnapshotRef = useRef<
-    (metadata: PropertyMetadataSnapshot) => Promise<unknown>
+    (
+      metadata: PropertyMetadataSnapshot,
+      base: PropertyMetadataSnapshot,
+    ) => Promise<unknown>
   >(async () => undefined);
   const metadataUpdateQueueRef = useRef(
     createPropertyMetadataUpdateQueue(
@@ -1771,7 +1854,7 @@ export function PropertyManagementPopover({
         options: property.definition.options,
         icon: property.definition.icon ?? null,
       },
-      (metadata) => persistMetadataSnapshotRef.current(metadata),
+      (metadata, base) => persistMetadataSnapshotRef.current(metadata, base),
     ),
   );
   const propertyNameInputRef = useRef<HTMLInputElement>(null);
@@ -1844,11 +1927,12 @@ export function PropertyManagementPopover({
     }));
   }
 
-  persistMetadataSnapshotRef.current = (metadata) =>
+  persistMetadataSnapshotRef.current = (metadata, base) =>
     configure.mutateAsync({
       id: property.definition.id,
       documentId,
       ...metadata,
+      ...propertyReadPrecondition(base),
     });
 
   const optionDragSensors = useSensors(
@@ -1930,9 +2014,32 @@ export function PropertyManagementPopover({
   }
 
   async function removeOption(id: string) {
-    await updateOptions((options) =>
-      options.filter((option) => option.id !== id),
-    );
+    const removed = optionsDraft.find((option) => option.id === id);
+    if (!removed) return;
+    const index = optionsDraft.indexOf(removed);
+    const restore = (options: DocumentPropertyOption[]) =>
+      restorePropertyOption(options, removed, index);
+    try {
+      await updateOptions((options) => removePropertyOption(options, id));
+    } catch (error) {
+      setOptionsDraft(restore);
+      metadataUpdateQueueRef.current.amend((current) => ({
+        ...current,
+        options: {
+          ...current.options,
+          options: restore(current.options.options ?? []),
+        },
+      }));
+      if (isStalePropertyRead(error)) return;
+      reportWriteFailure(error, {
+        label: optionRemovalErrorMessage(error, {
+          inUse: t("editor.properties.optionInUse", { name: removed.name }),
+          keptByRule: t("editor.properties.optionKeptByRule", {
+            name: removed.name,
+          }),
+        }),
+      });
+    }
   }
 
   async function renameOption(id: string, optionName: string) {
@@ -1983,7 +2090,10 @@ export function PropertyManagementPopover({
               property={property}
               className={cn("size-4 shrink-0", iconClassName)}
             />
-            <span className="truncate" data-property-label="">
+            <span
+              className={cn("truncate", labelClassName)}
+              data-property-label=""
+            >
               {property.definition.name}
             </span>
             {triggerTrailing}
@@ -4412,6 +4522,7 @@ function OptionValueEditor({
       name: property.definition.name,
       type: property.definition.type,
       options: { options: nextOptions },
+      ...propertyReadPrecondition(property.definition),
     });
     setOptionQuery("");
     if (property.definition.type === "multi_select") {

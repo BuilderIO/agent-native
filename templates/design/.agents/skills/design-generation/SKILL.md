@@ -538,6 +538,8 @@ selecting, moving, resizing, and entering focused single-screen editing via a
 frame's Interact button. Reserve single-screen mode as the default landing
 view only when the user asked to focus one specific screen.
 
+Interact's Capture to the canvas saves the running page of an HTML screen as a new screen beside it through `capture-screen-to-canvas`, which needs the live page's `html` from that preview and fails with `capture_needs_live_page` without it; a running app or URL page cannot be captured.
+
 ## HTML Structure Requirements
 
 ### The save gate rejects malformed markup
@@ -1087,11 +1089,12 @@ tokened SVG/CSS, not photos.
   an asset is chosen) instead of `<img>` placeholder URLs or colored-div
   stand-ins — for raster generation, restyling, or editing existing
   screenshots/photos. Always pass `callerAppId: "design"`. If no Assets MCP
-  tool is available, use the first-party Assets app via `call-agent` with
-  agent `"assets"` when available. If the user attached an image, use its
-  hosted chat-attachment URL or call `upload-image` to create one before
-  delegating. If no image/upload provider is configured, say that specific
-  setup is needed and continue any non-image Design work separately.
+  tool is available, Assets is not connected for this organization: say so
+  (an org owner or admin can run `connect-assets-mcp`) and do not try to reach
+  another app. If the user attached an image, use its hosted chat-attachment
+  URL or call `upload-image` to create one before passing it to Assets. If no
+  image/upload provider is configured, say that specific setup is needed and
+  continue any non-image Design work separately.
 - **Write image prompts as art direction, not a one-line label.** Specify
   subject, composition, lens/framing, lighting, and palette, and tie the
   palette/mood back to the design's own `:root` tokens so the image reads as

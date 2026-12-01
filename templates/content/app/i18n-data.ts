@@ -2,7 +2,9 @@ import { type BuiltinLocaleCode as LocaleCode } from "@agent-native/core/client/
 import { creativeContextMessagesByLocale } from "@agent-native/creative-context/messages";
 
 import { commentAttributionMessagesByLocale } from "../shared/comment-attribution-messages";
+import { agentContextMessagesByLocale } from "./agent-context-messages";
 import { analyticsChartMessagesByLocale } from "./analytics-chart-messages";
+import { backlinkMessagesByLocale } from "./backlink-messages";
 import { builderAutosaveMessagesByLocale } from "./builder-autosave-messages";
 import { clipEmbedMessagesByLocale } from "./clip-embed-messages";
 import { designScreenMessagesByLocale } from "./design-screen-messages";
@@ -10,6 +12,9 @@ import {
   discussionMessages,
   discussionMessagesByLocale,
 } from "./discussion-messages";
+import { formCanvasMessagesByLocale } from "./form-canvas-messages";
+import { formInlineMessagesByLocale } from "./form-inline-messages";
+import { formShareMessagesByLocale } from "./form-share-messages";
 import { importMessagesByLocale } from "./import-messages";
 import { linkCardMessagesByLocale } from "./link-card-messages";
 import { pageCheckMessagesByLocale } from "./page-check-messages";
@@ -401,6 +406,7 @@ const databaseMessages = {
   newProperty: "New property",
   newViewName: "New view name",
   nextDatabasePage: "Next collection page",
+  previewPosition: "{{index}} of {{total}}",
   nextMonth: "Next month",
   nextTimelineRange: "Next timeline range",
   noRowsMatchThisView: "No rows match this view",
@@ -435,47 +441,7 @@ const databaseMessages = {
   filterRowShown: "{{count}} row shown",
   filterRowsShown: "{{count}} rows shown",
   filterNone: "No filters. Every row shows.",
-  filterWhere: "Where",
   filterAnd: "and",
-  filterOr: "or",
-  filterEither: "either",
-  filterBoth: "both",
-  filterAllOf: "all of",
-  filterWholeGroup: "for the whole group",
-  filterEveryLine: "for every line",
-  filterJoinLabel: "“{{word}}” before {{line}}. Change",
-  filterTheGroup: "the group",
-  filterNowWord: "Now “{{word}}”",
-  filterNowWordWhole: "Now “{{word}}” {{scope}}",
-  filterBoxEither: "Group: either is enough",
-  filterBoxAll: "Group: every line must be true",
-  filterAddFilter: "Add filter",
-  filterAddGroup: "Add group",
-  filterAddToGroup: "Add to group",
-  filterAlready: "{{field}} is already a filter",
-  filterCloseLine: "Close this filter",
-  filterRemoveLine: "Remove filter: {{line}}",
-  filterRemoved: "Removed {{line}}",
-  filterCleared: "Filters cleared",
-  filterMoreFor: "More for {{line}}",
-  filterMoreForGroup: "More for this group",
-  filterTurnIntoGroup: "Turn into group",
-  filterGroupWith: "Group {{line}} with",
-  filterTakeOut: "Take out of group",
-  filterTakenOut: "Taken out of the group",
-  filterUngroup: "Ungroup",
-  filterUngrouped: "Ungrouped",
-  filterRemoveGroup: "Remove group",
-  filterDuplicated: "Duplicated",
-  filterDragHandle: "Drag {{line}}",
-  filterDragStart: "Picked up {{line}}",
-  filterDragOver: "{{line}}: {{place}}",
-  filterDragBefore: "before {{line}}",
-  filterDragEndOfList: "at the end",
-  filterDragEndOfGroup: "at the end of the group",
-  filterDragEnd: "Dropped {{line}}",
-  filterDragCancel: "Put {{line}} back",
-  filterCantMoveThere: "Groups go two deep at most, so it can't go there",
   filterNoRowsMatchSearch: "No rows in this view match “{{search}}”",
   filterRowHiddenBy: "“{{row}}” does, but a filter hides it:",
   filterAGroup: "a group of filters",
@@ -531,7 +497,6 @@ const databaseMessages = {
   checkingBuilderConnection: "Checking Builder connection",
   clear: "Clear",
   clearAll: "Clear all",
-  clearFilters: "Clear filters",
   clearSearchAndFilters: "Clear search and filters",
   clearSort: "Clear sort",
   clearSorts: "Clear sorts",
@@ -784,6 +749,8 @@ const databaseMessages = {
   currentBody: "Current body",
   proposedBody: "Proposed body",
   whereItWillGo: "Where it will go",
+  openFullScreen: "Open full screen",
+  closeFullScreen: "Close full screen",
   openAsFullPage: "Open as full page",
   pick: "& Pick",
   addAStatusSelectMultiSelectOrCheckboxPropertyToGroup:
@@ -1011,6 +978,8 @@ const editorPropertiesMessages = {
   noMatchingPropertyTypes: "No matching property types",
   typeChangeUnavailable:
     "Property type changes are unavailable to protect existing values.",
+  propertyChangedElsewhere:
+    "This property changed somewhere else, so your change wasn't saved. Its latest settings are showing now.",
   notMappedToBuilder: "Not mapped to Builder.",
   onlyBlocksPropertyWarning:
     "This is the only blocks property present in this object type. This will delete the main content (body) for all objects of this type.",
@@ -1063,6 +1032,10 @@ const editorPropertiesMessages = {
   remove: "Remove",
   removeFileOrMedia: "Remove {{name}}",
   removeOption: "Remove option {{name}}",
+  optionInUse:
+    "{{name}} is still in use. Move its rows to another option and take it out of view filters, then remove it.",
+  optionKeptByRule:
+    "A rule depends on {{name}}, so it can't be removed until the rule changes.",
   removePerson: "Remove {{name}}",
   renameOption: "Rename option {{name}}",
   reorderOption: "Reorder option {{name}}",
@@ -1418,6 +1391,12 @@ const editorSlashMessages = {
   collapsibleBlockDescription: "Collapsible block",
   database: "Collection",
   databaseDescription: "Inline collection in this page",
+  linkedView: "Linked view of collection",
+  linkedViewDescription: "Show an existing collection here with its own tabs",
+  linkedViewSearch: "Search collections…",
+  linkedViewLoading: "Loading collections…",
+  linkedViewLoadFailed: "Couldn't load collections",
+  linkedViewEmpty: "No collections found",
   collectionInline: "Collection — inline",
   collectionInlineDescription: "Add a collection inside this page",
   collectionFullPage: "Collection — full page",
@@ -1733,6 +1712,9 @@ const enUS = {
     pageMissing: "This page doesn't exist",
     pageInTrash: "This page is in the trash",
     pageInTrashAskOwner: "Ask the owner to restore it.",
+    pageInTrashFileDeleted:
+      "Its file was deleted or moved out of the folder, so this page moved to Trash. Restoring it won't recreate the file.",
+    localFileGone: "File no longer available",
     openTrash: "Open Trash",
     goToMyPages: "Go to my pages",
     documentNotFound: "Document not found",
@@ -1886,6 +1868,8 @@ const enUS = {
       "The file changed on disk while this page had unsaved edits.",
     localFileReadOnlySnapshot:
       "Read-only snapshot · Last synced from {{device}} at {{date}}",
+    localFileMissing:
+      "File no longer available. It was moved or deleted on disk, so this page can't be edited.",
     githubSourceReadOnly:
       "View only. This page follows a file in GitHub and updates after each push.",
     githubSourceOpenFile: "Open in GitHub",
@@ -2063,6 +2047,25 @@ const enUS = {
     historyGroupGitHub: "Synced from GitHub",
     historyGroupOperation: "Operation",
     historyGroupRestore: "Restore",
+    historyGroupUndo: "Undo",
+    historyGroupAgentUndo: "Agent undo",
+    historyViewChanges: "View changes",
+    historyChangesLoadError: "Could not load these changes.",
+    historyChangesNone: "No changes to show here.",
+    historyChangesInParts:
+      "Someone else edited the page in between, so these changes show in parts.",
+    historyChangesMore: "Showing the first 100 changes.",
+    historyUndoChanges: "Undo these changes",
+    historyUndoingChanges: "Undoing…",
+    historyUndoTooMany:
+      "Too many changes to undo in one step. Restore a checkpoint instead.",
+    historyUndoFailed: "Could not undo these changes.",
+    historyChangesUndone: "Changes undone.",
+    historyUndoAlreadyDone: "These changes are already undone.",
+    historyUndoPartly:
+      "Undone, except blocks someone edited since, which stay as they are. Here’s what these changes did to them.",
+    historyUndoNothing:
+      "Nothing undone: someone edited every changed block since, so they stay as they are. Here’s what these changes did to them.",
     historyLoadError: "Could not load version history.",
     historyLoadMore: "Load more",
     historyLinkedLocalRestoreUnavailable:
@@ -2196,6 +2199,25 @@ const enUS = {
     mentionPeople: "People",
     mentionPeopleLoadFailed: "Couldn't load people.",
     mentionAgents: "Agents",
+    mentionYourAgents: "Your agents",
+    t3AgentDescription: "Your plan, through T3 Code",
+    t3AgentAuthor: "{{agent}}, for {{name}}",
+    t3PickThread: "Choose the thread {{agent}} answers in",
+    t3SearchThreads: "Search {{agent}} threads",
+    t3NewThread: "New thread",
+    t3PickedThread: "Picked thread",
+    t3LastAnsweredHere: "Last answered on this page",
+    t3OtherThreads: "Recent threads",
+    t3NoThreads: "No threads match.",
+    t3ThreadsLoadFailed: "Couldn't reach T3 Code to list threads.",
+    t3Sending: "Sending to {{agent}}…",
+    t3Working: "{{agent}} is working in {{thread}}…",
+    t3NeedsYou: "{{agent}} is waiting on you in T3 Code.",
+    t3OpenInT3: "Open in T3 Code",
+    t3Failed: "{{agent}} couldn't answer: {{reason}}",
+    t3FailedUnknown: "something went wrong.",
+    t3Unreachable:
+      "Can't reach T3 Code right now. Content keeps trying while this page is open.",
     identityPerson: "Person",
     identityEffort: "Effort",
     identityRan: "Ran",
@@ -2254,11 +2276,28 @@ const enUS = {
     aiCancelled: "AI request stopped",
     aiStop: "Stop",
     aiStopping: "Stopping…",
+    aiSuggestionReady: "Suggested an edit",
+    aiBusyInThread:
+      "AI is still working in this thread. Wait for its answer or stop it, then send again.",
+    aiFailedNoReason: "The AI stopped without saying why.",
+    aiStoppedEarly: "The AI stopped before finishing.",
+    aiStoppedRateLimited:
+      "The AI provider is limiting requests right now. Wait a minute, then retry.",
+    aiStoppedTimeLimit: "The AI reached its time limit before finishing.",
+    aiSignInToUse: "Sign in to use",
     aiReplyToAi: "Reply to AI",
     aiReplyingToAi: "Replying to AI",
     aiOpenConversation: "Open AI conversation",
     aiConversationPrefill: "Continue this comment conversation…",
     aiConversationUnavailable: "This AI conversation is unavailable.",
+    aiRetryRefusedNewer:
+      "AI is already answering a newer message in this thread.",
+    aiRetryRefusedStarted: "This AI request has already started again.",
+    aiRetryRefusedResolved: "Reopen the thread to retry.",
+    aiRetryRefusedEditApplied:
+      "AI already edited the page for this message. Check the edit instead of retrying.",
+    aiRetryRefusedViewOnly:
+      "Agents can only view this page, so AI can't answer comments on it.",
     aiFollowUpYou: "You",
     aiFollowUpIncomplete: "This response ended before it finished.",
     aiRequestCouldNotBeConfirmed: "The AI request could not be confirmed",
@@ -2588,9 +2627,14 @@ const enUS = {
   clipEmbed: clipEmbedMessagesByLocale["en-US"],
   analyticsChart: analyticsChartMessagesByLocale["en-US"],
   linkCard: linkCardMessagesByLocale["en-US"],
+  formCanvas: formCanvasMessagesByLocale["en-US"],
+  formShare: formShareMessagesByLocale["en-US"],
+  formInline: formInlineMessagesByLocale["en-US"],
   pageChecks: pageCheckMessagesByLocale["en-US"],
+  backlinks: backlinkMessagesByLocale["en-US"],
   designScreen: designScreenMessagesByLocale["en-US"],
   builderAutosave: builderAutosaveMessagesByLocale["en-US"],
+  agentContext: agentContextMessagesByLocale["en-US"],
 };
 
 type Messages = typeof enUS;
@@ -2658,9 +2702,14 @@ function mergeMessages(overrides: PartialMessages): Messages {
     clipEmbed: enUS.clipEmbed,
     analyticsChart: enUS.analyticsChart,
     linkCard: enUS.linkCard,
+    formCanvas: enUS.formCanvas,
+    formShare: enUS.formShare,
+    formInline: enUS.formInline,
     pageChecks: enUS.pageChecks,
+    backlinks: enUS.backlinks,
     designScreen: enUS.designScreen,
     builderAutosave: enUS.builderAutosave,
+    agentContext: enUS.agentContext,
     creativeContext: {
       ...enUS.creativeContext,
       ...overrides.creativeContext,
@@ -3186,9 +3235,14 @@ function mergeMessagesForLocale(
     clipEmbed: clipEmbedMessagesByLocale[locale],
     analyticsChart: analyticsChartMessagesByLocale[locale],
     linkCard: linkCardMessagesByLocale[locale],
+    formCanvas: formCanvasMessagesByLocale[locale],
+    formShare: formShareMessagesByLocale[locale],
+    formInline: formInlineMessagesByLocale[locale],
     pageChecks: pageCheckMessagesByLocale[locale],
+    backlinks: backlinkMessagesByLocale[locale],
     designScreen: designScreenMessagesByLocale[locale],
     builderAutosave: builderAutosaveMessagesByLocale[locale],
+    agentContext: agentContextMessagesByLocale[locale],
   };
 }
 

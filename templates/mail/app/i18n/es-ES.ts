@@ -878,6 +878,16 @@ const messages = {
     contacts: {
       noContactSelected: "No hay contacto seleccionado",
     },
+    summary: {
+      summarize: "Resumir",
+      hide: "Ocultar resumen",
+      label: "Resumen",
+      summarizing: "Resumiendo…",
+      failed: "No se pudo resumir esta conversación.",
+      refreshFailed: "No se pudo actualizar este resumen.",
+      needsModel:
+        "Los resúmenes necesitan un modelo de IA. Usa Builder.io gratis o añade una clave de API.",
+    },
     contactPanel: {
       addToPanel: "Añadir a este panel",
       builtIn: "Integrados",
@@ -927,6 +937,15 @@ const messages = {
     readingPane: {
       empty: "Ningún correo seleccionado",
       resizeList: "Cambiar el tamaño de la lista de correos",
+      openHint: "Pulsa J o Enter para abrirlo.",
+      reopenHint:
+        "Pulsa Enter para volver a abrirlo o J para ir al siguiente correo.",
+      noSubject: "(sin asunto)",
+    },
+    list: {
+      newMailAbove_one: "{{count}} nuevo",
+      newMailAbove_many: "{{count}} nuevos",
+      newMailAbove_other: "{{count}} nuevos",
     },
   },
   agent: {

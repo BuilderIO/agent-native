@@ -2,7 +2,6 @@ import type { FrameBounds } from "@shared/canvas-math";
 import {
   buildCodeLayerProjection,
   buildCodeLayerTree,
-  removeCodeLayerNodeFromHtml,
   type CodeLayerNode,
   type CodeLayerTreeNode,
 } from "@shared/code-layer";
@@ -140,6 +139,7 @@ export interface DeleteSelectionArgs {
   ) => void;
   selectedElement: ElementInfo | null;
   selectedLayerIdsState: string[];
+  selectionHasLockedLayer?: () => boolean;
   setOverviewSelectedScreenIds: Dispatch<SetStateAction<string[]>>;
   setSelectedElement: Dispatch<SetStateAction<ElementInfo | null>>;
   setSelectedLayerIdsState: Dispatch<SetStateAction<string[]>>;
@@ -174,6 +174,7 @@ export function runDeleteSelection({
   recordPendingLiveStructureEdit,
   selectedElement,
   selectedLayerIdsState,
+  selectionHasLockedLayer,
   setOverviewSelectedScreenIds,
   setSelectedElement,
   setSelectedLayerIdsState,
@@ -185,6 +186,7 @@ export function runDeleteSelection({
   trace("structure", "delete", { layers: selectedLayerIdsState.length });
   if (!activeFile) return;
   if (!canEditDesign && !canEditLiveScreen) return;
+  if (selectionHasLockedLayer?.()) return;
   const snapshots = getSelectedLayerSnapshots();
   const candidates =
     snapshots.length > 0
@@ -275,8 +277,11 @@ export function runDeleteSelection({
     const root =
       containedMain ??
       (parent ? linkedComponentRootForNode(parent, projection) : null);
+    if (node.dataAttributes["data-agent-native-locked"] === "true") return [];
     while (parent) {
       if (selectedIds.has(parent.dataAttributes["data-agent-native-node-id"]))
+        return [];
+      if (parent.dataAttributes["data-agent-native-locked"] === "true")
         return [];
       parent = projection.nodes.find(
         (ancestor) => ancestor.id === parent!.parentId,
@@ -583,20 +588,39 @@ export function runDeleteSelection({
               selectedNodeIds.has(ancestorId),
             ),
         )
+        .filter(
+          (node) =>
+            ![node.id, ...collectCodeLayerAncestors(tree, node.id)].some(
+              (id) =>
+                nodesById.get(id)?.dataAttributes[
+                  "data-agent-native-locked"
+                ] === "true",
+            ),
+        )
         .sort((a, b) => (b.source?.start ?? 0) - (a.source?.start ?? 0));
       if (nodes.length === 0) continue;
       const removedSelectors: string[] = [];
       const removedPendingMediaNodeIds = new Set<string>();
       const formerParentAttrIds = new Set<string>();
       for (const node of nodes) {
+        const span = node.source;
+        if (
+          !span ||
+          node.tag === "html" ||
+          node.tag === "body" ||
+          span.start < 0 ||
+          span.end <= span.start ||
+          span.end > content.length
+        ) {
+          continue;
+        }
         if (node.parentId) {
           const parentNode = nodesById.get(node.parentId);
           const parentAttrId =
             parentNode?.dataAttributes["data-agent-native-node-id"];
           if (parentAttrId) formerParentAttrIds.add(parentAttrId);
         }
-        const next = removeCodeLayerNodeFromHtml(content, node);
-        if (!next) continue;
+        content = content.slice(0, span.start) + content.slice(span.end);
         const removedSourceIds = new Set([
           node.dataAttributes["data-agent-native-node-id"] ?? node.id,
           ...collectCodeLayerSubtreeDataNodeIds(tree, node.id, nodesById),
@@ -606,7 +630,6 @@ export function runDeleteSelection({
         }
         const selector = preferredCodeLayerSelector(node);
         if (selector) removedSelectors.push(selector);
-        content = next;
       }
       if (content === originalContent) continue;
       content = pruneDeletedNativeEffects(

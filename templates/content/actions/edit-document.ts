@@ -30,6 +30,7 @@ import { recordDocumentHistoryTransition } from "../server/lib/document-history.
 import { nextDocumentUpdatedAt } from "../server/lib/document-updated-at.js";
 import { assertInteractiveHtmlBlocks } from "../server/lib/interactive-html-blocks.js";
 import { isLiveBodyWriterPage } from "../server/lib/live-body-writer.js";
+import { syncPageLinks } from "../server/lib/page-links.js";
 import { syncPrivateMediaReferences } from "../server/lib/private-media-references.js";
 import { assertNoNewlySharedVideoIds } from "../server/lib/video-block-ids.js";
 import { CONTENT_LIVE_COPY_EDITS } from "../server/live-copy/binding.js";
@@ -59,7 +60,10 @@ import {
   assertEditableDocument,
   mutateDocumentBody,
 } from "./_document-edit-mutation.js";
-import { assertSourceAllowsPageEdit } from "./_document-source.js";
+import {
+  assertLocalFolderAllowsPageEdit,
+  assertSourceAllowsPageEdit,
+} from "./_document-source.js";
 import { editLinkedLocalDocumentThroughBrowser } from "./_linked-local-document-edit.js";
 import {
   NFM_CONTAINER_SYNTAX,
@@ -403,6 +407,7 @@ export default defineAction({
         !id.startsWith("local-file:") &&
         !id.startsWith("local-folder:");
       if (isLinkedLocalSource) {
+        await assertLocalFolderAllowsPageEdit(existing);
         throw new ActionContractError(
           "Revisioned external edits are unavailable for linked-local documents because the source-file write cannot share the SQL receipt transaction.",
           {
@@ -569,6 +574,9 @@ export default defineAction({
         receipt.status !== "source-persisted/readback-pending"
       ) {
         countOutcome("refusal", "none", "local_source_refused");
+        if (receipt.status === "unavailable") {
+          await assertLocalFolderAllowsPageEdit(existing);
+        }
         return {
           applied: 0,
           total: edits.length,
@@ -663,6 +671,11 @@ export default defineAction({
           tx as unknown as ReturnType<typeof getDb>,
           { documentId: id, before: existing.content ?? "", after: content },
         );
+        await syncPageLinks(tx as unknown as ReturnType<typeof getDb>, {
+          documentId: id,
+          before: existing.content ?? "",
+          after: content,
+        });
         for (const field of primaryBlocksFields) {
           await persistBlocksFieldIdentity({
             db: tx as unknown as ReturnType<typeof getDb>,
