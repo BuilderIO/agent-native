@@ -300,8 +300,8 @@ describe("list summary pass", () => {
       return { messages: [message(threadId, `${threadId}-m1`)] };
     });
 
-    await pass();
-    expect(mocks.completeText).not.toHaveBeenCalled();
+    await expect(pass()).resolves.toMatchObject({ summarized: 0, failed: 0 });
+    expect(mocks.recordUsage).not.toHaveBeenCalled();
 
     await lists.writeListSummaries(OWNER, true);
     await expect(pass()).resolves.toMatchObject({ summarized: 1 });

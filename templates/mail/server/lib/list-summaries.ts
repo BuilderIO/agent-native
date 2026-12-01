@@ -328,7 +328,10 @@ async function settleClaim(
   attempts: number,
   settlement: Settlement,
 ): Promise<void> {
-  const retryDelay: number | undefined = RETRY_DELAYS_MS[attempts - 1];
+  const retryDelay =
+    attempts <= RETRY_DELAYS_MS.length
+      ? RETRY_DELAYS_MS[attempts - 1]
+      : undefined;
   const set =
     settlement === "clear"
       ? { summaryRetryAt: null }
@@ -420,25 +423,25 @@ async function summarizeCandidate(
       await settleClaim(candidate, attempts, "clear");
       return "skipped";
     }
-    let withdrawn = false;
+    const dispatch = { withdrawn: false };
     const outcome = await summarizeThread({
       ownerEmail: owner,
       accountEmail: candidate.accountEmail,
       threadId: candidate.threadId,
       messages,
       ...(context.signal ? { signal: context.signal } : {}),
-      beforeModelDispatch: async (dispatch) => {
+      beforeModelDispatch: async (start) => {
         if (
           Date.now() + SUMMARY_TIME_MS > context.deadlineAt ||
           (await readState(owner)).status !== "on"
         ) {
-          withdrawn = true;
+          dispatch.withdrawn = true;
           return { started: false };
         }
-        return { started: true, value: dispatch() };
+        return { started: true, value: start() };
       },
     });
-    if (withdrawn) {
+    if (dispatch.withdrawn) {
       await settleClaim(candidate, attempts, "release");
       return "skipped";
     }
