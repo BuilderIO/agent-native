@@ -723,10 +723,13 @@ export function scrollToCommentAnchor(
   topPadding = 72,
 ) {
   if (!scrollContainer || documentTop == null) return false;
-  const maxScrollTop = Math.max(
-    0,
-    scrollContainer.scrollHeight - scrollContainer.clientHeight,
-  );
+  const { scrollTop, scrollHeight, clientHeight } = scrollContainer;
+  if (
+    documentTop >= scrollTop &&
+    documentTop <= scrollTop + clientHeight - topPadding
+  )
+    return true;
+  const maxScrollTop = Math.max(0, scrollHeight - clientHeight);
   scrollContainer.scrollTo({
     top: Math.min(maxScrollTop, Math.max(0, documentTop - topPadding)),
     behavior: "smooth",
@@ -5485,9 +5488,11 @@ function ThreadView({
           saved.threadId !== thread.threadId
         )
           return;
-        input.focus();
+        input.focus({ preventScroll: true });
         if (saved.start !== undefined && saved.end !== undefined) {
-          input.setSelection(saved.start, saved.end, saved.direction);
+          input.setSelection(saved.start, saved.end, saved.direction, {
+            preventScroll: true,
+          });
         }
       }, 50);
       return () => clearTimeout(timer);
@@ -5923,7 +5928,9 @@ function ThreadView({
               // A reply on its way out keeps its draft until the save lands.
               if (!isReplySubmitting) replyDrafts?.discard(thread.threadId);
               onCollapse();
-              requestAnimationFrame(() => cardRef.current?.focus());
+              requestAnimationFrame(() =>
+                cardRef.current?.focus({ preventScroll: true }),
+              );
             }}
             confirmEscape={
               (replyText.trim() || replyImages?.length) && !isReplySubmitting
