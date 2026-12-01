@@ -19166,9 +19166,11 @@ export function createProductionAgentHandler(
             (privateRequestHistory && approvedActionEntry == null))
             ? { private: true, recorded: false }
             : undefined;
-        const agentLoopOpts: Parameters<
-          typeof runAgentLoopWithMainChatInternalContinuations
-        >[0] = {
+        const completedApprovedToolCallSlot: {
+          completedApprovedToolCall?: { approvalKey: string; output: string };
+        } = {};
+        const agentLoopOpts = {
+          ...completedApprovedToolCallSlot,
           ...(privateApprovalState
             ? { historyPrivacyState: privateApprovalState }
             : {}),
