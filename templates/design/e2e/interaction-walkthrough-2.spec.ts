@@ -464,7 +464,8 @@ test.describe("interaction: responsive card with auto layout and constraints", (
     const end = await app.savedNodes(id);
     expect(styleOf(end.get(wrapperId))).toEqual({
       ...styleOf(wrapped.get(wrapperId)),
-      gap: "4px",
+      gap: "8px",
+      "row-gap": "4px",
     });
     expectOnlyChanged(wrapped, end, [wrapperId]);
     expect(await app.designRect("title")).toEqual(title);
@@ -479,7 +480,8 @@ test.describe("interaction: responsive card with auto layout and constraints", (
     const reloaded = await app.savedNodes(id);
     expectOnlyChanged(end, reloaded, []);
     expect(styleOf(reloaded.get(wrapperId))).toMatchObject({
-      gap: "4px",
+      gap: "8px",
+      "row-gap": "4px",
       "align-items": "flex-start",
     });
     const reloadedTitle = await app.designRect("title");

@@ -1419,14 +1419,16 @@ function continuationModel(request: CommentAiRequest) {
 function requestStatusLabel(
   request: CommentAiRequest,
   t: ReturnType<typeof useT>,
+  brief = false,
 ) {
   // Until a run starts, only the model the comment was sent to is known.
-  const model = request.model ?? request.submittedModel;
+  const model = brief ? null : (request.model ?? request.submittedModel);
   if (request.status === "classifying" || request.status === "classified")
     return workingLabel(model, t);
   if (request.status === "queued") return workingLabel(model, t, true);
   if (request.status === "running") return workingLabel(model, t);
-  if (request.status === "refreshing") return t("comments.aiRefreshing");
+  if (request.status === "refreshing")
+    return t(brief ? "comments.aiWorking" : "comments.aiRefreshing");
   if (request.status === "failed") return t("comments.aiFailed");
   if (request.status === "cancelled") return t("comments.aiCancelled");
   if (request.status === "needs-review") return t("comments.aiNeedsReview");
@@ -1482,7 +1484,7 @@ export function CommentAiSuggestionReady({
       <AgentAvatar model={request.model} className="size-7" />
       <span
         role="status"
-        className="min-w-0 flex-1 text-sm text-muted-foreground"
+        className="min-w-0 flex-1 truncate text-sm text-muted-foreground"
       >
         {t("comments.aiSuggestionReady")}
       </span>
@@ -1498,6 +1500,7 @@ export function CommentAiRequestStatus({
   onStop,
   onUndo,
   onDone,
+  singleLine = false,
 }: {
   request: CommentAiRequest;
   continuation?: CommentAiContinuationState;
@@ -1506,6 +1509,7 @@ export function CommentAiRequestStatus({
   onStop: () => Promise<void>;
   onUndo?: () => Promise<void>;
   onDone?: () => void;
+  singleLine?: boolean;
 }) {
   const t = useT();
   if (
@@ -1533,7 +1537,7 @@ export function CommentAiRequestStatus({
     continuation?.status === "unavailable";
   const continuationLabel = continuation
     ? continuation.status === "queued" || continuation.status === "running"
-      ? workingLabel(continuationModel(request).model, t)
+      ? workingLabel(singleLine ? null : continuationModel(request).model, t)
       : continuation.status === "aborted"
         ? t("comments.aiCancelled")
         : continuation.status === "completed"
@@ -1544,7 +1548,7 @@ export function CommentAiRequestStatus({
     : null;
   const label = stopping
     ? t("comments.aiStopping")
-    : (continuationLabel ?? requestStatusLabel(request, t));
+    : (continuationLabel ?? requestStatusLabel(request, t, singleLine));
   const error = continuation?.error ?? request.error;
   const reason = failed ? commentAiFailureReason(error, t) : null;
   // A finished reply already reads as the agent's own row; only show status
@@ -1565,19 +1569,34 @@ export function CommentAiRequestStatus({
         )}
       >
         {active ? <Spinner aria-hidden className="size-3.5 shrink-0" /> : null}
+        {singleLine ? (
+          <span className="flex min-w-0 flex-1 items-baseline gap-1.5">
+            <span className="truncate">{label}</span>
+            {reason ? (
+              <span
+                className="min-w-0 flex-1 basis-0 truncate text-xs text-muted-foreground"
+                data-comment-ai-reason
+              >
+                {reason}
+              </span>
+            ) : null}
+          </span>
+        ) : null}
         {/* Wraps rather than truncates: in a narrow card, "Claude Haiku 5.5
             is working…" would otherwise lose the words that say what it's doing. */}
-        <span className="min-w-0 flex-1 break-words">
-          {label}
-          {reason ? (
-            <span
-              className="mt-0.5 block text-xs text-muted-foreground"
-              data-comment-ai-reason
-            >
-              {reason}
-            </span>
-          ) : null}
-        </span>
+        {singleLine ? null : (
+          <span className="min-w-0 flex-1 break-words">
+            {label}
+            {reason ? (
+              <span
+                className="mt-0.5 block text-xs text-muted-foreground"
+                data-comment-ai-reason
+              >
+                {reason}
+              </span>
+            ) : null}
+          </span>
+        )}
       </div>
       {active ? (
         <Button

@@ -987,7 +987,16 @@ jobs:
           fi
           changed_shard="${{ matrix.shard }}"
           changed_shard="${changed_shard#changed-}"
-          pnpm exec playwright test "${existing_changed_specs[@]}" --workers=1 --fully-parallel --shard="${changed_shard}/${{ strategy.job-total }}" --grep-invert '(a drawn empty Frame refreshes its inspector after auto layout|sizing mode actions survive the selected layer route update)$|vertical center and trailing insertion keep held guides and exact reload geometry$'
+          dedicated_lane_tests='(a drawn empty Frame refreshes its inspector after auto layout|sizing mode actions survive the selected layer route update)$|vertical center and trailing insertion keep held guides and exact reload geometry$'
+          listed_tests_file="$RUNNER_TEMP/design-changed-spec-list.json"
+          shard_tests_file="$RUNNER_TEMP/design-changed-shard-tests.txt"
+          pnpm exec playwright test "${existing_changed_specs[@]}" --list --reporter=json --grep-invert "$dedicated_lane_tests" > "$listed_tests_file"
+          node --experimental-strip-types ../../scripts/playwright-balanced-shard.ts --shard="${changed_shard}/${{ strategy.job-total }}" --durations=../../scripts/design-e2e-test-durations.json < "$listed_tests_file" > "$shard_tests_file"
+          if [[ ! -s "$shard_tests_file" ]]; then
+            echo "Shard ${changed_shard}/${{ strategy.job-total }} has no tests after balancing."
+            exit 0
+          fi
+          pnpm exec playwright test "${existing_changed_specs[@]}" --test-list "$shard_tests_file" --workers=1 --fully-parallel --grep-invert "$dedicated_lane_tests"
 
       - name: Detect retried Design test failures
         id: retry-artifacts

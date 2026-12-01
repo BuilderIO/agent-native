@@ -7,6 +7,7 @@ import {
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import type { ClipThreadView } from "./clip-comments";
+import { useClipFormLink } from "./clip-form-link";
 import {
   GRANT_REFRESH_RETRY_DELAYS_MS,
   grantRefreshDelay,
@@ -102,9 +103,10 @@ export function useClipPlayback(
     checkWhileMaking?: boolean;
   } = {},
 ): ClipPlaybackState {
-  const query = useActionQuery(
-    "get-clip-playback",
-    { documentId, recordingId },
+  const formLink = useClipFormLink();
+  const query = useActionQuery<ClipPlayback>(
+    formLink ? "get-content-form-clip-playback" : "get-clip-playback",
+    formLink ? { link: formLink, recordingId } : { documentId, recordingId },
     {
       retry: false,
       staleTime: Number.POSITIVE_INFINITY,
@@ -342,11 +344,12 @@ export function useClipComments(
   recordingId: string,
   commentsOn: boolean,
 ): ClipCommentsState {
+  const throughForm = useClipFormLink() !== null;
   const query = useActionQuery<ClipCommentList>(
     "list-clip-comments",
     { documentId, recordingId },
     {
-      enabled: commentsOn,
+      enabled: commentsOn && !throughForm,
       retry: false,
       refetchOnWindowFocus: false,
       resources: [CLIP_PLAYBACK_RESOURCE],
@@ -357,7 +360,7 @@ export function useClipComments(
     recordingId,
     query.data?.threads,
   );
-  if (!commentsOn) return { status: "off" };
+  if (!commentsOn || throughForm) return { status: "off" };
   // A failed refetch keeps the earlier answer's data, so check the error first.
   if (query.isError) {
     // Comments turned off after the grant was issued: same as off.

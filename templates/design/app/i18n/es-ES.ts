@@ -901,6 +901,8 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription:
+      "Un archivo HTML; los recursos externos pueden requerir conexión.",
     livePreview: {
       share: "Compartir vista previa en vivo",
       instructions:
@@ -1306,6 +1308,7 @@ export default {
     signInToRequestAccessTitle: "Inicia sesión para solicitar acceso",
     signInToRequestAccessDescription:
       "Inicia sesión o crea una cuenta para solicitar acceso al propietario.",
+    designLoadFailed: "No se pudo cargar este diseño.",
     accessCheckFailed: "No se pudo comprobar el acceso a este diseño.",
     retryAccessCheck: "Reintentar",
     saveAsTemplate: "Guardar como plantilla…",
@@ -1334,6 +1337,10 @@ export default {
       help: "Ayuda",
       docs: "Documentación",
       joinDiscord: "Unirse a Discord",
+    },
+    versionHistory: {
+      loadListError: "No se pudo cargar el historial de versiones",
+      loadVersionError: "No se pudo cargar esta versión",
     },
     fileMenu: {
       pendingEditsBlocked:
@@ -1543,6 +1550,8 @@ export default {
     returnToCurrentScreen: "Volver a la página actual",
     openScreenOverview: "Abrir vista general de páginas",
     currentScreen: "Página actual",
+    viewSettingOverviewOnly: "Disponible en la vista general de páginas",
+    viewSettingPageOnly: "Disponible cuando hay una página abierta",
     screenOverview: "Vista general de páginas",
     devicePreview: "Vista previa del dispositivo",
     devices: {
@@ -1950,6 +1959,11 @@ export default {
     toggleCommentsHide: "Ocultar comentarios",
     sendTo: "Enviar a",
     sendToAgents: "Agents",
+    pasteUnavailable: "Copia una capa o imagen para pegarla",
+    pasteToReplaceUnavailable:
+      "Copia una sola capa o imagen para reemplazar la selección",
+    pastePropsUnavailable: "Copia las propiedades de una capa para pegarlas",
+    removeAutoLayoutUnavailable: "La selección no usa diseño automático",
     copyAgentPrompt: "Copiar prompt del agente",
   },
   layersPanel: {
