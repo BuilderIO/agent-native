@@ -679,7 +679,7 @@ export function ShareButton(props: ShareButtonProps) {
         {...(props.popoverProps ?? {})}
         data-agent-native-share-overlay=""
         className={cn(
-          "z-[2000] max-h-[var(--radix-popover-content-available-height)] w-[384px] max-w-[calc(100vw-1rem)] overflow-y-auto rounded-lg p-4 shadow-lg",
+          "z-[2000] max-h-[var(--radix-popover-content-available-height)] w-[384px] max-w-[calc(100vw-1rem)] overflow-y-auto rounded-lg p-3 shadow-lg sm:p-4",
           SHARE_POPOVER_SURFACE,
           props.popoverClassName,
         )}
@@ -1415,7 +1415,7 @@ export function SharePeopleInvite({
     <>
       {canManage ? (
         <div className="space-y-2">
-          <div className="flex items-start gap-1.5">
+          <div className="flex flex-wrap items-start gap-1.5">
             <MemberAutocomplete
               value={inviteEmail}
               open={suggestionsOpen && !basicSharingOnly}
@@ -1518,7 +1518,7 @@ export function SharePeopleInvite({
               type="button"
               onClick={() => (stagedInvites ? shareStaged() : handleAdd())}
               disabled={!hasInvitees}
-              className="shrink-0"
+              className="ms-auto shrink-0"
             >
               {stagedInvites
                 ? t("agentChat.share.share", { defaultValue: "Share" })
@@ -2122,7 +2122,7 @@ function MemberAutocomplete({
   };
 
   return (
-    <div className="min-w-0 flex-1">
+    <div className="min-w-0 flex-[1_1_20rem]">
       <div
         className={cn(
           "flex min-w-0 flex-1 items-center overflow-hidden rounded-md border border-input bg-card focus-within:ring-1 focus-within:ring-ring",
@@ -2158,7 +2158,7 @@ function MemberAutocomplete({
           }}
           onKeyDown={handleKeyDown}
           autoComplete="off"
-          className="h-full min-w-0 flex-1 bg-transparent px-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+          className="h-full min-w-0 flex-1 bg-transparent px-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
         />
         {search.isLoading ? (
           <IconLoader2

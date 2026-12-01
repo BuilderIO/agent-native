@@ -8,6 +8,8 @@ import { TooltipProvider } from "../../ui/tooltip.js";
 import { createToolkitI18nCatalog } from "../i18n.js";
 import { ShareButton } from "../sharing/ShareButton.js";
 
+const reported =
+  new URLSearchParams(window.location.search).get("variant") === "reported";
 const root = document.getElementById("root");
 if (!root) throw new Error("Missing test root");
 createRoot(root).render(
@@ -23,6 +25,13 @@ createRoot(root).render(
           defaultOpen
           autoFocusInvite
           hideTrigger
+          {...(reported
+            ? {
+                invitePlaceholder: "Users, groups, or collections...",
+                stagedInvites: true,
+                roleCopy: { viewer: { label: "Explorer" } },
+              }
+            : {})}
         />
       </TooltipProvider>
     </AgentNativeI18nProvider>

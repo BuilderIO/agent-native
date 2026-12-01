@@ -214,4 +214,76 @@ describe("share invite suggestions", () => {
       await page.close();
     }
   });
+
+  it.each([
+    { width: 1440, height: 900 },
+    { width: 360, height: 720 },
+  ])(
+    "shows the full custom placeholder and keeps staged invites working at $width px",
+    async (viewport) => {
+      if (!server || !browser) throw new Error("Share fixture did not start");
+      const page = await browser.newPage({ viewport });
+      try {
+        await setupPage(page);
+        const url = server.resolvedUrls?.local[0];
+        if (!url) throw new Error("Missing test server URL");
+        await page.goto(
+          new URL("/share-test?variant=reported", url).toString(),
+        );
+        const placeholder = "Users, groups, or collections...";
+        const input = page.getByRole("combobox", { name: placeholder });
+        await input.waitFor();
+        await page.getByRole("listbox").waitFor();
+        await input.press("Escape");
+        const role = page.getByRole("combobox", { name: "Role" });
+        expect(await role.innerText()).toBe("Explorer");
+        const needed = await input.evaluate((el: HTMLInputElement) => {
+          const style = getComputedStyle(el);
+          const ctx = document.createElement("canvas").getContext("2d");
+          if (!ctx) throw new Error("No canvas context");
+          ctx.font = style.font;
+          return {
+            text: ctx.measureText(el.placeholder).width,
+            padding:
+              parseFloat(style.paddingLeft) + parseFloat(style.paddingRight),
+            available: el.clientWidth,
+          };
+        });
+        expect(needed.text + needed.padding).toBeLessThanOrEqual(
+          needed.available,
+        );
+        const share = page.getByRole("button", { name: "Share", exact: true });
+        await share.waitFor();
+        expect(await share.isDisabled()).toBe(true);
+        const panel = page
+          .locator("[data-radix-popper-content-wrapper]")
+          .first();
+        const panelBox = await panel.boundingBox();
+        const shareBox = await share.boundingBox();
+        const roleBox = await role.boundingBox();
+        if (!panelBox || !shareBox || !roleBox) throw new Error("Missing box");
+        for (const box of [shareBox, roleBox]) {
+          expect(box.x).toBeGreaterThanOrEqual(panelBox.x);
+          expect(box.x + box.width).toBeLessThanOrEqual(
+            panelBox.x + panelBox.width + 0.5,
+          );
+        }
+        expect(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth <= window.innerWidth,
+          ),
+        ).toBe(true);
+        await input.fill("new.person@example.test");
+        await input.press("Enter");
+        await page
+          .getByRole("button", { name: "Remove new.person@example.test" })
+          .waitFor();
+        expect(await share.isEnabled()).toBe(true);
+        await role.click();
+        await page.getByRole("option", { name: /Explorer/ }).waitFor();
+      } finally {
+        await page.close();
+      }
+    },
+  );
 });
