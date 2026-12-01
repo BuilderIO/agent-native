@@ -226,7 +226,10 @@ function inspectRuntimeScripts(html: string): readonly RuntimeScript[] {
 
 function parseRuntimeScripts(html: string): readonly RuntimeScript[] {
   const scripts: RuntimeScript[] = [];
-  const visit = (node: LocatedHtmlNode): void => {
+  const stack: LocatedHtmlNode[] = [
+    parse(html, { sourceCodeLocationInfo: true }),
+  ];
+  for (let node = stack.pop(); node; node = stack.pop()) {
     if (node.nodeName === "script") {
       const script = node as DefaultTreeAdapterTypes.Element;
       const native = script.attrs.some(
@@ -254,9 +257,15 @@ function parseRuntimeScripts(html: string): readonly RuntimeScript[] {
         });
       }
     }
-    if ("childNodes" in node) node.childNodes.forEach(visit);
-  };
-  visit(parse(html, { sourceCodeLocationInfo: true }));
+    if ("childNodes" in node) {
+      const childrenByIndex: ReadonlyArray<LocatedHtmlNode | undefined> =
+        node.childNodes;
+      for (let i = childrenByIndex.length - 1; i >= 0; i--) {
+        const child = childrenByIndex[i];
+        if (child) stack.push(child);
+      }
+    }
+  }
   return scripts;
 }
 
