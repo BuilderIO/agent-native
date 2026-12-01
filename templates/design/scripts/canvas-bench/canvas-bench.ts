@@ -99,8 +99,17 @@ const { values } = parseArgs({
     video: { type: "boolean", default: false },
     "inject-jank": { type: "string" },
     "break-input": { type: "boolean", default: false },
+    trace: { type: "string" },
+    "trace-window": { type: "string" },
+    "trace-wheel-delta": { type: "string", default: "120" },
   },
 });
+const traceWheelDelta = Number(values["trace-wheel-delta"]);
+if (!Number.isFinite(traceWheelDelta) || traceWheelDelta <= 0) {
+  throw new Error(
+    `--trace-wheel-delta must be a positive number, got ${values["trace-wheel-delta"]}`,
+  );
+}
 const rawBaseUrl = values["base-url"]?.replace(/\/$/, "");
 if (!rawBaseUrl) {
   throw new Error(
@@ -867,6 +876,21 @@ async function ensureDesignIntact() {
   designCheckMs += Date.now() - checkStartedAt;
 }
 
+async function reseedAfterDirtyDesign(actionName: string) {
+  const dirtyId = designId;
+  try {
+    await postAction("delete-design", { id: dirtyId });
+    seededDesignId = undefined;
+    designId = await seedAndMaybeKeep();
+    screenCount = await readScreenCount(designId);
+    designReused = false;
+    designReseeds.push(`${dirtyId} left edited by ${actionName}`);
+  } catch (error) {
+    throw new DesignUnavailable(
+      `${actionName} edited design ${dirtyId} and replacing it failed, so no clean design is left to measure (${dirtyId} may still exist): ${error instanceof Error ? error.message : String(error)}`,
+    );
+  }
+}
 const failureScreenshots = new Map<string, string>();
 
 async function measureAction(
@@ -884,6 +908,7 @@ async function measureAction(
   });
   const page = await context.newPage();
   let videoPath: string | null = null;
+  const osFocus = osFocusMonitor(osFocusSetup);
   try {
     await page.addInitScript("globalThis.__name = (fn) => fn;");
     await page.addInitScript(initScript);
@@ -915,7 +940,6 @@ async function measureAction(
     }
     let pageFocus: PageFocus = { lostFocus: false, hidden: false };
     const focusRead = { done: false };
-    const osFocus = osFocusMonitor(osFocusSetup);
     const ctx: ActionContext = {
       page,
       designId,
@@ -929,6 +953,9 @@ async function measureAction(
         headless: values.headless,
         screenshots: screenshotMode,
         video,
+        trace: values.trace ?? null,
+        traceWindow: values["trace-window"],
+        traceWheelDelta,
       },
       constants: CONSTANTS,
       readBoardExtent: () => readBoardExtent(page),
@@ -1110,6 +1137,7 @@ async function measureAction(
     }
     throw error;
   } finally {
+    await osFocus.stop();
     const recording = page.video();
     const closeStartedAt = Date.now();
     await context.close();
@@ -1176,6 +1204,11 @@ try {
           message,
           screenshot: failureScreenshots.get(`${run}:${action.name}`) ?? null,
         });
+      }
+      const measuredLast =
+        run === runs && action === actions[actions.length - 1];
+      if (action.leavesDesignDirty && !measuredLast) {
+        await reseedAfterDirtyDesign(action.name);
       }
     }
     results.push(result);
