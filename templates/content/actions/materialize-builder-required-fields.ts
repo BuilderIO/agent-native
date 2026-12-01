@@ -1,11 +1,12 @@
 import { defineAction } from "@agent-native/core/action";
 import { assertAccess } from "@agent-native/core/sharing";
-import { and, eq, isNull, sql } from "drizzle-orm";
+import { and, eq, inArray, isNull, sql } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import {
-  BUILDER_CMS_SAFE_WRITE_MODEL,
+  BUILDER_CMS_WRITABLE_MODELS,
+  BUILDER_CMS_WRITABLE_MODELS_LABEL,
   type BuilderCmsModelFieldSummary,
   type DocumentPropertyValue,
 } from "../shared/api.js";
@@ -282,10 +283,9 @@ export default defineAction({
     const db = getDb();
     const sourceFilters = [
       eq(schema.contentDatabaseSources.databaseId, database.id),
-      eq(
-        schema.contentDatabaseSources.sourceTable,
-        BUILDER_CMS_SAFE_WRITE_MODEL,
-      ),
+      inArray(schema.contentDatabaseSources.sourceTable, [
+        ...BUILDER_CMS_WRITABLE_MODELS,
+      ]),
       eq(schema.contentDatabaseSources.sourceType, "builder-cms"),
     ];
     if (args.sourceId) {
@@ -297,7 +297,7 @@ export default defineAction({
       .where(and(...sourceFilters));
     if (!source) {
       throw new Error(
-        `Required-field setup is available only for ${BUILDER_CMS_SAFE_WRITE_MODEL}.`,
+        `Required-field setup is available only for ${BUILDER_CMS_WRITABLE_MODELS_LABEL}.`,
       );
     }
 

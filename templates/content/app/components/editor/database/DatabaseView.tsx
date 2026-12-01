@@ -52,6 +52,7 @@ import {
   type DocumentPropertyType,
   type DocumentPropertyValue,
   DATABASE_ROW_BATCH_LIMIT,
+  isBuilderCmsWritableModel,
 } from "@shared/api";
 import { contentRecentHref } from "@shared/content-personal-navigation";
 import { contentDatabaseFormQuestions } from "@shared/database-form";
@@ -9867,7 +9868,7 @@ export function builderMissingRequiredFields(
 ) {
   if (
     source?.sourceType !== "builder-cms" ||
-    source.sourceTable !== "agent-native-blog-article-test"
+    !isBuilderCmsWritableModel(source.sourceTable)
   ) {
     return [];
   }

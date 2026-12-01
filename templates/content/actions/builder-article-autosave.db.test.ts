@@ -526,12 +526,12 @@ describe("Builder article autosave", () => {
     expect(request.body.data).toMatchObject({ handle: "draft-fields-check" });
   });
 
-  it("keeps Builder fields read-only in Content outside Builder's test model", async () => {
+  it("keeps Builder fields read-only in Content outside Builder's blog article models", async () => {
     const ids = await seedArticle();
     const handle = await addBuilderField(ids, "Handle", "data.handle");
     await getDb()
       .update(schema.contentDatabaseSources)
-      .set({ sourceTable: "blog-article" })
+      .set({ sourceTable: "docs-content" })
       .where(eq(schema.contentDatabaseSources.id, ids.sourceId));
 
     await expect(

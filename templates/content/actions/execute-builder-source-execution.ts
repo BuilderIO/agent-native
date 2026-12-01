@@ -21,7 +21,8 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import {
-  BUILDER_CMS_SAFE_WRITE_MODEL,
+  BUILDER_CMS_WRITABLE_MODELS_LABEL,
+  isBuilderCmsWritableModel,
   type ContentDatabaseResponse,
   type ContentDatabaseResponsePayload,
   type ContentDatabaseSource,
@@ -243,6 +244,7 @@ export interface ExecuteBuilderSourceExecutionDeps {
     changeSet: ContentDatabaseSourceChangeSet,
   ) => Promise<ContentDatabaseResponse>;
   lookupSafeModelIntent?: (args: {
+    model: string;
     marker?: string;
     exactTitle?: string;
     intendedFields?: Record<string, unknown>;
@@ -1927,9 +1929,9 @@ export async function executeBuilderSourceExecutionWithDeps(
     if (!source || source.sourceType !== "builder-cms") {
       throw new Error("Attach a Builder CMS source before executing a write.");
     }
-    if (source.sourceTable !== BUILDER_CMS_SAFE_WRITE_MODEL) {
+    if (!isBuilderCmsWritableModel(source.sourceTable)) {
       throw new Error(
-        `Live Builder writes are only allowed for ${BUILDER_CMS_SAFE_WRITE_MODEL}.`,
+        `Live Builder writes are only allowed for ${BUILDER_CMS_WRITABLE_MODELS_LABEL}.`,
       );
     }
 
@@ -2128,12 +2130,14 @@ export async function executeBuilderSourceExecutionWithDeps(
       const lookup = await deps.lookupSafeModelIntent(
         legacyPreMarkerCreate
           ? {
+              model: source.sourceTable,
               exactTitle: storedIntent?.exactTitle,
               intendedFields: storedIntent?.intendedFields,
               expectedSourceSpace: source.metadata.builderSpacePublicKey,
               expectedSourceConnectionId: source.metadata.connectionId,
             }
           : {
+              model: source.sourceTable,
               marker: planIntent.marker,
               intendedFields: planIntent.intendedFields,
               expectedSourceSpace: source.metadata.builderSpacePublicKey,

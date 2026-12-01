@@ -396,11 +396,64 @@ describe("execute Builder source execution", () => {
     );
   });
 
-  it("fails closed before executing an opted-in production Builder model", async () => {
+  it("creates a draft in the real blog model", async () => {
     const approvedChangeSet = changeSet();
     const builderSource = source({
       liveWritesEnabled: true,
-      sourceTable: "blog_article",
+      sourceTable: "blog-article",
+      rows: [
+        row({
+          documentId: "doc-1",
+          sourceRowId: "builder-doc-1",
+          sourceQualifiedId: "builder-cms://blog-article/builder-doc-1",
+          provenance: "Builder CMS fixture adapter",
+        }),
+      ],
+      changeSets: [approvedChangeSet],
+    });
+    const execution = executionFor({
+      source: builderSource,
+      changeSet: approvedChangeSet,
+    });
+    const deps = depsFor({
+      source: builderSource,
+      execution,
+      writeResult: {
+        ok: true,
+        status: 200,
+        entryId: "new-builder-entry",
+        responseBody: { id: "new-builder-entry" },
+      },
+    });
+
+    await executeBuilderSourceExecutionWithDeps(
+      {
+        databaseId: "database-1",
+        changeSetId: approvedChangeSet.id,
+        pushModeConfirmation: "autosave",
+      },
+      deps,
+    );
+
+    expect(deps.executeWrite).toHaveBeenCalledWith(
+      expect.objectContaining({
+        request: expect.objectContaining({
+          method: "POST",
+          path: "/api/v1/write/blog-article",
+          body: expect.objectContaining({ published: "draft" }),
+        }),
+      }),
+    );
+    expect(deps.markExecutionSucceeded).toHaveBeenCalledWith(
+      expect.objectContaining({ executionId: execution.id }),
+    );
+  });
+
+  it("fails closed before executing a Builder model outside the blog article models", async () => {
+    const approvedChangeSet = changeSet();
+    const builderSource = source({
+      liveWritesEnabled: true,
+      sourceTable: "docs-content",
       rows: [
         row({
           sourceQualifiedId: "builder-cms://blog_article/builder-entry-1",
@@ -2220,6 +2273,7 @@ describe("execute Builder source execution", () => {
       ),
     ).resolves.toMatchObject(RESPONSE);
     expect(deps.lookupSafeModelIntent).toHaveBeenCalledWith({
+      model: BUILDER_CMS_SAFE_WRITE_MODEL,
       exactTitle: "New title",
       intendedFields: { title: "New title" },
       expectedSourceSpace: "selected-space-key",

@@ -7,8 +7,8 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import {
-  BUILDER_CMS_SAFE_WRITE_MODEL,
   builderEntryEditorUrl,
+  isBuilderCmsWritableModel,
   type BuilderArticleAutosaveReason,
   type BuilderArticleAutosaveState,
   type BuilderArticleAutosaveStatus,
@@ -154,7 +154,7 @@ function sourceIsWritable(source: {
   metadataJson: string;
 }) {
   return (
-    source.sourceTable === BUILDER_CMS_SAFE_WRITE_MODEL &&
+    isBuilderCmsWritableModel(source.sourceTable) &&
     parseRecord(source.capabilitiesJson)?.liveWritesEnabled === true &&
     parseRecord(source.metadataJson)?.writeMode !== "read_only"
   );

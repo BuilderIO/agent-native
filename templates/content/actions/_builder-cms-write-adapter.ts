@@ -9,7 +9,10 @@ import type {
   ContentDatabaseSourceWriteMode,
   DocumentPropertyValue,
 } from "../shared/api.js";
-import { BUILDER_CMS_SAFE_WRITE_MODEL as SAFE_WRITE_MODEL } from "../shared/api.js";
+import {
+  BUILDER_CMS_WRITABLE_MODELS_LABEL,
+  isBuilderCmsWritableModel,
+} from "../shared/api.js";
 import { documentPropertyDateTimestamp } from "../shared/properties.js";
 import {
   BUILDER_CMS_BODY_BLOCKS_HASH_KEY,
@@ -185,7 +188,7 @@ function builderNativeFieldValue(args: {
   sourceFieldKey: string;
   value: unknown;
 }): { value?: unknown; blocker?: string } {
-  if (args.source.sourceTable !== SAFE_WRITE_MODEL) {
+  if (!isBuilderCmsWritableModel(args.source.sourceTable)) {
     return { value: args.value };
   }
   const field = builderModelFieldForOperation(args);
@@ -527,7 +530,7 @@ function requiredBuilderReferencePatch(args: {
   effect: BuilderCmsWriteEffect;
 }) {
   if (
-    args.source.sourceTable !== SAFE_WRITE_MODEL ||
+    !isBuilderCmsWritableModel(args.source.sourceTable) ||
     args.effect !== "publish" ||
     !args.targetRow
   ) {
@@ -635,7 +638,7 @@ function builderRequestForEffect(args: {
   // Builder's entry name is its own label, which Content doesn't show or edit.
   // Only a new entry takes one, from its title; every later write leaves it.
   const newEntryName =
-    args.model === SAFE_WRITE_MODEL && args.effect === "create_draft"
+    isBuilderCmsWritableModel(args.model) && args.effect === "create_draft"
       ? patchedTitle || args.currentTitle?.trim() || null
       : null;
   if (isBuilderCmsUnpublishedSaveEffect(args.effect)) {
@@ -710,7 +713,7 @@ function builderRequiredFieldBlockers(args: {
   request: BuilderCmsExecutionPayload["request"];
 }) {
   if (
-    args.source.sourceTable !== SAFE_WRITE_MODEL ||
+    !isBuilderCmsWritableModel(args.source.sourceTable) ||
     args.effect !== "publish"
   ) {
     return [];
@@ -789,9 +792,9 @@ function builderSafetyChecks(args: {
     ...args.requiredFieldBlockers,
   ];
 
-  if (args.source.sourceTable !== SAFE_WRITE_MODEL) {
+  if (!isBuilderCmsWritableModel(args.source.sourceTable)) {
     blockers.push(
-      `Live Builder writes are only allowed for ${SAFE_WRITE_MODEL}.`,
+      `Live Builder writes are only allowed for ${BUILDER_CMS_WRITABLE_MODELS_LABEL}.`,
     );
   }
 
@@ -940,7 +943,7 @@ export function buildBuilderCmsExecutionPlan(args: {
   for (const field of args.changeSet.fieldChanges) {
     let candidateValue: unknown = field.proposedValue;
     if (
-      args.source.sourceTable === SAFE_WRITE_MODEL &&
+      isBuilderCmsWritableModel(args.source.sourceTable) &&
       field.builderValueJson !== undefined
     ) {
       try {
@@ -995,7 +998,8 @@ export function buildBuilderCmsExecutionPlan(args: {
     bodyPatch,
     currentTitle: targetRow?.sourceDisplayKey ?? null,
     intentMarker:
-      effect === "create_draft" && args.source.sourceTable === SAFE_WRITE_MODEL
+      effect === "create_draft" &&
+      isBuilderCmsWritableModel(args.source.sourceTable)
         ? builderCmsExecutionIntentMarker(
             builderCmsExecutionIdempotencyKey({
               sourceId: args.source.id,
@@ -1029,7 +1033,7 @@ export function buildBuilderCmsExecutionPlan(args: {
     entryId: targetEntryId,
     syntheticFixtureTarget:
       args.source.capabilities.liveWritesEnabled === true &&
-      args.source.sourceTable === SAFE_WRITE_MODEL &&
+      isBuilderCmsWritableModel(args.source.sourceTable) &&
       target?.isSyntheticFixture === true,
     operations,
     hasBodyOperation: bodyDiffPatch.hasBodyOperation,
