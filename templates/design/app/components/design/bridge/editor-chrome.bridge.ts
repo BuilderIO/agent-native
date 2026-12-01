@@ -17650,7 +17650,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   }
 
   function mergeAbsoluteRotation(transform, degrees, computedTransform) {
-    var rotatePattern = /rotate(?:Z)?\((-?\d+(?:\.\d+)?)deg\)/i;
+    var rotatePattern =
+      /rotate(?:Z)?\(\s*[+-]?[\d.]+(?:e[+-]?\d+)?(?:deg|rad|turn|grad)?\s*\)/i;
     if (rotatePattern.test(transform)) {
       return transform
         .replace(rotatePattern, "rotate(" + degrees + "deg)")
