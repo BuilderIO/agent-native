@@ -1132,6 +1132,15 @@ export default {
       noLayer: "页面的该部分不是此屏幕的图层。",
       pickPath: "已选择图层路径",
     },
+    codePanel: {
+      title: "代码",
+      close: "关闭代码",
+      refresh: "重新加载文件",
+      empty: "此页面未加载任何源文件。",
+      unreadable: "无法读取页面的源文件。",
+      notLoaded: "此页面未加载 {{file}}。",
+      truncated: "仅显示前面的文件。",
+    },
     applyToSource: "应用到源文件",
     applyToSourcePath: "应用到源文件（{{path}}）",
     applyToSourceUnavailableCompiled:

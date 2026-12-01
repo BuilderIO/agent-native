@@ -1177,6 +1177,15 @@ export default {
       noLayer: "Dieser Teil der Seite ist keine Ebene dieses Screens.",
       pickPath: "Pfad der ausgewählten Ebene",
     },
+    codePanel: {
+      title: "Code",
+      close: "Code schließen",
+      refresh: "Dateien neu laden",
+      empty: "Diese Seite hat keine Quelldateien geladen.",
+      unreadable: "Die Quelldateien der Seite konnten nicht gelesen werden.",
+      notLoaded: "{{file}} ist auf dieser Seite nicht geladen.",
+      truncated: "Es werden nur die ersten Dateien angezeigt.",
+    },
     applyToSource: "Auf Quelle anwenden",
     applyToSourcePath: "Auf Quelle anwenden ({{path}})",
     applyToSourceUnavailableCompiled:

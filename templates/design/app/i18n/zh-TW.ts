@@ -1329,6 +1329,15 @@ export default {
       noLayer: "頁面的該部分不是此畫面的圖層。",
       pickPath: "已選取圖層路徑",
     },
+    codePanel: {
+      title: "程式碼",
+      close: "關閉程式碼",
+      refresh: "重新載入檔案",
+      empty: "此頁面未載入任何原始檔。",
+      unreadable: "無法讀取頁面的原始檔。",
+      notLoaded: "此頁面未載入 {{file}}。",
+      truncated: "僅顯示前面的檔案。",
+    },
     applyToSource: "套用至來源",
     applyToSourcePath: "套用至來源（{{path}}）",
     applyToSourceUnavailableCompiled:
