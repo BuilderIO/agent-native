@@ -6,6 +6,7 @@ export const MAX_CACHED_CONTENT_CHARS = 24_000_000;
 export interface ContentMemo<T> {
   (content: string): T;
   has(content: string): boolean;
+  clear(): void;
   /** Stores a result computed elsewhere, such as in a worker. */
   prime(content: string, value: T): void;
   /** The memo's result, derived from `previousContent`'s when that is cached. */
@@ -55,6 +56,10 @@ export function memoizeByContent<T>(
     return value;
   }) as ContentMemo<T>;
   memo.has = (content) => cache.has(content);
+  memo.clear = () => {
+    cache.clear();
+    cachedChars = 0;
+  };
   memo.prime = (content, value) => {
     if (!cache.has(content)) store(content, value);
   };

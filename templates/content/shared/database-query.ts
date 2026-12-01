@@ -11,6 +11,7 @@ import {
   documentPropertyDateKey,
   documentPropertyDatePart,
   formulaValueText,
+  readContentFormResponse,
   type DocumentPropertyType,
 } from "./properties.js";
 
@@ -57,6 +58,7 @@ const FILTER_OPERATORS_BY_TYPE: Partial<
   id: TEXT_FILTER_OPERATORS,
   created_by: TEXT_FILTER_OPERATORS,
   last_edited_by: TEXT_FILTER_OPERATORS,
+  form_response: OPTION_FILTER_OPERATORS,
   checkbox: ["is_checked", "is_unchecked"],
   select: OPTION_FILTER_OPERATORS,
   status: OPTION_FILTER_OPERATORS,
@@ -743,6 +745,7 @@ const SORT_ORDER_BY_TYPE = {
   created_by: "text",
   last_edited_time: "date",
   last_edited_by: "text",
+  form_response: "text",
 } as const satisfies Record<DocumentPropertyType, ContentDatabaseSortOrder>;
 
 /** How a sort orders a column: the title sorts as text, and a missing type as "other". */
@@ -1091,7 +1094,8 @@ function itemMatchesFilter(
     property?.definition.type === "select" ||
     property?.definition.type === "status" ||
     property?.definition.type === "multi_select" ||
-    property?.definition.type === "person";
+    property?.definition.type === "person" ||
+    property?.definition.type === "form_response";
   if (
     usesDiscreteValues &&
     (filter.operator === "equals" || filter.operator === "contains")
@@ -1296,6 +1300,10 @@ function itemFilterCandidateValues(
 function propertyValueText(property: DocumentProperty | null | undefined) {
   if (!property || property.value === null || property.value === undefined) {
     return "";
+  }
+  if (property.definition.type === "form_response") {
+    const response = readContentFormResponse(property.value);
+    return response ? `${response.form} ${response.sender}` : "";
   }
   if (Array.isArray(property.value)) {
     return property.value

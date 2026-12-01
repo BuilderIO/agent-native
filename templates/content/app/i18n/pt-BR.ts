@@ -419,6 +419,8 @@ const database = {
   checksOnly: "Apenas verificações",
   pushed: "Enviado",
   ready: "Pronto",
+  openFullScreen: "Abrir em tela cheia",
+  closeFullScreen: "Fechar tela cheia",
   openAsFullPage: "Abrir como página completa",
   pick: "e escolher",
   addAStatusSelectMultiSelectOrCheckboxPropertyToGroup:
@@ -816,6 +818,8 @@ const editor = {
   syncedPageSourceUnreadable:
     "Não foi possível verificar de onde vem esta página.",
   syncedPageCheckAgain: "Tentar novamente",
+  localFileMissing:
+    "O arquivo não está mais disponível. Ele foi movido ou excluído no disco, então esta página não pode ser editada.",
   textColor: "Cor do texto",
   resizeColumns: "Redimensionar colunas",
   backgroundColor: "Cor de fundo",
@@ -1275,6 +1279,13 @@ const editor = {
     collapsibleBlockDescription: "Bloco dobrável",
     database: "Coleção",
     databaseDescription: "Coleção embutida nesta página",
+    linkedView: "Visualização vinculada de coleção",
+    linkedViewDescription:
+      "Mostre aqui uma coleção existente com suas próprias abas",
+    linkedViewSearch: "Pesquisar coleções…",
+    linkedViewLoading: "Carregando coleções…",
+    linkedViewLoadFailed: "Não foi possível carregar as coleções",
+    linkedViewEmpty: "Nenhuma coleção encontrada",
     collectionInline: "Coleção — embutida",
     collectionInlineDescription: "Adicione uma coleção nesta página",
     collectionFullPage: "Coleção — página inteira",
@@ -2089,6 +2100,9 @@ const overrides = {
     pageMissing: "Esta página não existe",
     pageInTrash: "Esta página está na lixeira",
     pageInTrashAskOwner: "Peça ao proprietário para restaurá-la.",
+    pageInTrashFileDeleted:
+      "O arquivo dela foi excluído ou movido para fora da pasta, então esta página foi para a lixeira. Restaurá-la não recria o arquivo.",
+    localFileGone: "O arquivo não está mais disponível",
     openTrash: "Abrir a lixeira",
     goToMyPages: "Ir para minhas páginas",
     noPageDescription:

@@ -594,7 +594,7 @@ function parseRawConfig(value: string | null) {
   }
 }
 
-function defaultTableView(
+export function defaultTableView(
   id: string,
   name: string,
   patch: z.infer<typeof boundedTablePatchSchema> = {},

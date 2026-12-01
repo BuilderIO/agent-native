@@ -82,6 +82,19 @@ describe("canvas camera math", () => {
 });
 
 describe("canvas snap and resize math", () => {
+  it("snaps resize movement from the fractional grab origin", () => {
+    const origin = { x: 20.25, y: 30.5, width: 320.375, height: 200.25 };
+    const frame = { ...origin, width: origin.width + 4.1 };
+    expect(
+      computeResizeSnap(frame, [], "e", {
+        zoom: 100,
+        thresholdScreenPx: 6,
+        snapStep: 1,
+        origin,
+      }).frame,
+    ).toEqual({ ...origin, width: 324.375 });
+  });
+
   it("uses a screen-space snap threshold across zoom levels", () => {
     const stationary = [
       { id: "target", geometry: { x: 200, y: 0, width: 100, height: 100 } },
@@ -1812,6 +1825,68 @@ describe("whole-pixel canvas geometry", () => {
       x: 41,
       y: 80,
       width: 200.5,
+      height: 100.25,
+    });
+  });
+
+  it("snaps a centered edge resize to a guide without moving the center", () => {
+    const snap = computeResizeSnap(
+      { x: -55, y: 0, width: 430, height: 200 },
+      [
+        {
+          id: "neighbour",
+          geometry: { x: 380, y: 0, width: 240, height: 200 },
+        },
+      ],
+      "e",
+      {
+        zoom: 100,
+        thresholdScreenPx: 6,
+        resizeFromCenter: true,
+        snapStep: WHOLE_PIXEL_SNAP_STEP,
+      },
+    );
+    expect(snap.frame).toEqual({ x: -60, y: 0, width: 440, height: 200 });
+    expect(snap.guides).toEqual([
+      { orientation: "vertical", position: 380, start: 0, end: 200 },
+    ]);
+  });
+
+  it("keeps both axes centered when an aspect-locked corner snaps", () => {
+    const snap = computeResizeSnap(
+      { x: 50, y: 100, width: 400, height: 200 },
+      [{ id: "neighbour", geometry: { x: 46, y: 97, width: 60, height: 60 } }],
+      "nw",
+      {
+        zoom: 100,
+        thresholdScreenPx: 6,
+        resizeFromCenter: true,
+        preserveAspectRatio: true,
+        snapStep: WHOLE_PIXEL_SNAP_STEP,
+      },
+    );
+    expect(snap.frame).toEqual({ x: 44, y: 97, width: 412, height: 206 });
+    expect(snap.guides).toEqual([
+      { orientation: "horizontal", position: 97, start: 46, end: 450 },
+    ]);
+  });
+
+  it("keeps the center and the untouched axis when a resize rounds to the grid", () => {
+    const snap = computeResizeSnap(
+      { x: 40.75, y: 80.25, width: 200.5, height: 100.25 },
+      [],
+      "w",
+      {
+        zoom: 100,
+        thresholdScreenPx: 6,
+        resizeFromCenter: true,
+        snapStep: WHOLE_PIXEL_SNAP_STEP,
+      },
+    );
+    expect(snap.frame).toEqual({
+      x: 40.5,
+      y: 80.25,
+      width: 201,
       height: 100.25,
     });
   });

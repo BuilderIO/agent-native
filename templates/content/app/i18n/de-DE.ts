@@ -422,6 +422,8 @@ const database = {
   checksOnly: "Nur Prüfungen",
   pushed: "Übertragen",
   ready: "Bereit",
+  openFullScreen: "Im Vollbild öffnen",
+  closeFullScreen: "Vollbild schließen",
   openAsFullPage: "Als vollständige Seite öffnen",
   pick: "und auswählen",
   addAStatusSelectMultiSelectOrCheckboxPropertyToGroup:
@@ -822,6 +824,8 @@ const editor = {
   syncedPageSourceUnreadable:
     "Es konnte nicht geprüft werden, woher diese Seite stammt.",
   syncedPageCheckAgain: "Erneut versuchen",
+  localFileMissing:
+    "Datei nicht mehr verfügbar. Sie wurde auf dem Datenträger verschoben oder gelöscht, daher kann diese Seite nicht bearbeitet werden.",
   textColor: "Textfarbe",
   resizeColumns: "Spaltenbreite ändern",
   backgroundColor: "Hintergrundfarbe",
@@ -1286,6 +1290,13 @@ const editor = {
     collapsibleBlockDescription: "Zusammenklappbarer Block",
     database: "Sammlung",
     databaseDescription: "Inline-Sammlung auf dieser Seite",
+    linkedView: "Verknüpfte Ansicht einer Sammlung",
+    linkedViewDescription:
+      "Eine vorhandene Sammlung hier mit eigenen Tabs zeigen",
+    linkedViewSearch: "Sammlungen suchen…",
+    linkedViewLoading: "Sammlungen werden geladen…",
+    linkedViewLoadFailed: "Sammlungen konnten nicht geladen werden",
+    linkedViewEmpty: "Keine Sammlungen gefunden",
     collectionInline: "Sammlung — eingebettet",
     collectionInlineDescription: "Eine Sammlung in dieser Seite hinzufügen",
     collectionFullPage: "Sammlung — ganze Seite",
@@ -2106,6 +2117,9 @@ const overrides = {
     pageMissing: "Diese Seite gibt es nicht",
     pageInTrash: "Diese Seite liegt im Papierkorb",
     pageInTrashAskOwner: "Bitte den Eigentümer, sie wiederherzustellen.",
+    pageInTrashFileDeleted:
+      "Ihre Datei wurde gelöscht oder aus dem Ordner verschoben, daher liegt diese Seite im Papierkorb. Beim Wiederherstellen wird die Datei nicht neu erstellt.",
+    localFileGone: "Datei nicht mehr verfügbar",
     openTrash: "Papierkorb öffnen",
     goToMyPages: "Zu meinen Seiten",
     noPageDescription:
