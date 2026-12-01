@@ -724,11 +724,12 @@ describe("failed tool attempts", () => {
     const persistAttempt = async (
       kind: Attempt,
       attempt: number,
+      readOnly: boolean,
     ): Promise<AgentChatEvent[]> => {
       const controller = new AbortController();
       const action = defineAction({
         description: "Update a dashboard",
-        readOnly: false,
+        readOnly,
         schema: z.object({ attempt: z.number() }),
         ...(kind === "timed_out" ? { timeoutMs: 20 } : {}),
         run: async () => {
@@ -789,14 +790,25 @@ describe("failed tool attempts", () => {
       };
     };
 
-    it.each<{ name: string; prior: Attempt[]; invoked: boolean }>([
+    it.each<{
+      name: string;
+      readOnly: boolean;
+      prior: Attempt[];
+      attempt?: number;
+      invoked: boolean;
+      held?: true;
+      stop: string | undefined;
+    }>([
       {
-        name: "three interrupted calls are not failures",
+        name: "a read continues after three interrupted calls",
+        readOnly: true,
         prior: ["interrupted", "interrupted", "interrupted"],
         invoked: true,
+        stop: undefined,
       },
       {
-        name: "two failures among interrupted calls stay under the cap",
+        name: "a read continues with two failures among interrupted calls",
+        readOnly: true,
         prior: [
           "rejected",
           "interrupted",
@@ -805,9 +817,11 @@ describe("failed tool attempts", () => {
           "rejected",
         ],
         invoked: true,
+        stop: undefined,
       },
       {
         name: "interrupted calls do not hide or reset genuine failures",
+        readOnly: true,
         prior: [
           "rejected",
           "interrupted",
@@ -816,52 +830,85 @@ describe("failed tool attempts", () => {
           "rejected",
         ],
         invoked: false,
+        stop: "repeated_tool_failure",
       },
       {
         name: "tool timeouts still count as failures",
+        readOnly: true,
         prior: ["timed_out", "timed_out", "timed_out"],
         invoked: false,
+        stop: "repeated_tool_failure",
       },
-    ])("$name", async ({ prior, invoked }) => {
-      const priorEvents: AgentChatEvent[] = [];
-      for (const [index, kind] of prior.entries()) {
-        priorEvents.push(...(await persistAttempt(kind, index)));
-      }
-      const run = vi.fn(async () => "saved");
-      const action = defineAction({
-        description: "Update a dashboard",
+      {
+        name: "a different write is held back after interrupted writes",
         readOnly: false,
-        schema: z.object({ attempt: z.number() }),
-        run,
-      });
-      const read = vi
-        .spyOn(runStore, "getCurrentTurnEventsForThread")
-        .mockResolvedValue(priorEvents);
-      const events: AgentChatEvent[] = [];
-      try {
-        await runAgentLoop({
-          engine: singleCallEngine(99),
-          model: "test",
-          systemPrompt: "Test",
-          tools: [],
-          messages: [
-            { role: "user", content: [{ type: "text", text: "Update it" }] },
-          ],
-          threadId: "fixture-thread",
-          turnId: "fixture-turn",
-          actions: { "update-dashboard": action as unknown as ActionEntry },
-          send: (event) => events.push(event),
-          signal: new AbortController().signal,
+        prior: ["interrupted", "interrupted", "interrupted"],
+        invoked: false,
+        held: true,
+        stop: undefined,
+      },
+      {
+        name: "the same write stops the turn after interrupted writes",
+        readOnly: false,
+        prior: ["interrupted", "interrupted", "interrupted"],
+        attempt: 0,
+        invoked: false,
+        held: true,
+        stop: "write_tool_outcome_unknown",
+      },
+    ])(
+      "$name",
+      async ({ readOnly, prior, attempt = 99, invoked, held, stop }) => {
+        const priorEvents: AgentChatEvent[] = [];
+        for (const [index, kind] of prior.entries()) {
+          priorEvents.push(...(await persistAttempt(kind, index, readOnly)));
+        }
+        const run = vi.fn(async () => "saved");
+        const action = defineAction({
+          description: "Update a dashboard",
+          readOnly,
+          schema: z.object({ attempt: z.number() }),
+          run,
         });
-      } finally {
-        read.mockRestore();
-      }
-      expect(run).toHaveBeenCalledTimes(invoked ? 1 : 0);
-      expect(
-        events.flatMap((event) =>
-          event.type === "error" ? [event.errorCode] : [],
-        ),
-      ).toEqual(invoked ? [] : ["repeated_tool_failure"]);
-    });
+        const read = vi
+          .spyOn(runStore, "getCurrentTurnEventsForThread")
+          .mockResolvedValue(priorEvents);
+        const events: AgentChatEvent[] = [];
+        try {
+          await runAgentLoop({
+            engine: singleCallEngine(attempt),
+            model: "test",
+            systemPrompt: "Test",
+            tools: [],
+            messages: [
+              { role: "user", content: [{ type: "text", text: "Update it" }] },
+            ],
+            threadId: "fixture-thread",
+            turnId: "fixture-turn",
+            internalContinuation: true,
+            actions: { "update-dashboard": action as unknown as ActionEntry },
+            send: (event) => events.push(event),
+            signal: new AbortController().signal,
+          });
+        } finally {
+          read.mockRestore();
+        }
+        expect(run).toHaveBeenCalledTimes(invoked ? 1 : 0);
+        expect(
+          events.some(
+            (event) =>
+              event.type === "tool_done" &&
+              /may have already applied|stopped without running it again/.test(
+                event.result,
+              ),
+          ),
+        ).toBe(held === true);
+        expect(
+          events.flatMap((event) =>
+            event.type === "error" ? [event.errorCode] : [],
+          ),
+        ).toEqual(stop ? [stop] : []);
+      },
+    );
   });
 });
