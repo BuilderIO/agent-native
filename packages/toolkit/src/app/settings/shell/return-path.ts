@@ -14,13 +14,10 @@ function isSettingsRoute(pathname: string): boolean {
   );
 }
 
-// Apps mounted on one origin share a tab's sessionStorage, and a path is only
-// meaningful inside the app that recorded it.
 function returnPathKey(): string {
   return `${RETURN_PATH_KEY}:${appBasePath()}`;
 }
 
-/** An unscoped value is this app's only when it names this app's mount. */
 function readOwnUnscopedPath(): string | null {
   const mount = appBasePath();
   const stored = window.sessionStorage.getItem(RETURN_PATH_KEY);

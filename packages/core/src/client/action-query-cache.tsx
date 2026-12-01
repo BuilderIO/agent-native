@@ -375,7 +375,6 @@ function actionQueryCacheScopeParts(scope: string): unknown[] | undefined {
   }
 }
 
-/** Whether `key` is another app's record for the same user and org. */
 function isSiblingAppRecord(key: string, scope: string): boolean {
   const theirs = actionQueryCacheScopeParts(key);
   const ours = actionQueryCacheScopeParts(scope);
