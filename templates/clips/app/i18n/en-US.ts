@@ -1238,11 +1238,9 @@ const messages = {
     transcript: "Transcript",
     transcriptYes: "Has a transcript",
     transcriptNo: "No transcript",
-    items: "clips",
     matchCount_one: "{{count}} clip matches",
     matchCount_other: "{{count}} clips match",
-    showCount_one: "Show {{count}} clip",
-    showCount_other: "Show {{count}} clips",
+    showingWhere: "Showing clips where",
     emptyTitle: "No clips match these filters",
     emptyBody: "Change or clear the filters to see more clips.",
     showAll: "Show clips from anywhere",
@@ -1301,6 +1299,8 @@ const messages = {
     connectStorage:
       "Use Builder.io storage (free tier storage + AI) or S3-compatible storage before stitching recordings.",
     created: "Stitched recording created",
+    timeout:
+      "Combining recordings timed out. Try shorter recordings or try again.",
     failed: "Failed to stitch recordings",
     noOtherRecordings: "No other recordings available.",
     combineOrder: "Combine order",

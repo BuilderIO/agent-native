@@ -93,6 +93,21 @@ describe("LinkHoverPreview", () => {
     expect(card()?.textContent).toContain("example.com");
   });
 
+  it("opens on an unresolved wiki link and says its page doesn't exist yet", () => {
+    act(() => {
+      editor?.commands.setContent(
+        '<p>See <a href="/wiki/Some%20Note">Some Note</a></p>',
+      );
+    });
+    hover(inEditor('a[href="/wiki/Some%20Note"]'));
+
+    expect(card()?.textContent).toContain("backlinks.noPageYet");
+    act(() => {
+      editor?.commands.insertContentAt(0, "<p>A new line above</p>");
+    });
+    expect(card()?.textContent).toContain("backlinks.noPageYet");
+  });
+
   it("closes on Escape without taking the key from the editor, and stays shut until the pointer leaves its link", () => {
     hover(inEditor("a.content-link"));
     expect(card()).not.toBeNull();

@@ -829,6 +829,7 @@
       "protectedImports": [
         "@agent-native/core/client/mobile-auth",
         "@agent-native/core/client/analytics",
+        "@agent-native/core/client/analytics-beacon",
         "@agent-native/core/client/api-path",
         "@agent-native/core/client/auth/auth-page-helpers",
         "@agent-native/core/client/auth/builder-signup",
@@ -1118,7 +1119,14 @@
       "strategy": "source-copy",
       "sourceEntries": ["src/app/filters"],
       "targetRoot": "app/components/agent-native/toolkit",
-      "dependencies": ["@agent-native/core", "@tabler/icons-react", "react"],
+      "dependencies": [
+        "@agent-native/core",
+        "@dnd-kit/core",
+        "@dnd-kit/sortable",
+        "@dnd-kit/utilities",
+        "@tabler/icons-react",
+        "react"
+      ],
       "verification": ["pnpm typecheck"],
       "protectedImports": ["@agent-native/core/client/i18n"]
     },

@@ -432,6 +432,35 @@ export const parityMatrix: ParityRow[] = [
     ],
   },
   {
+    id: "editor.backlinks",
+    surface: "editor",
+    label:
+      "See the pages that link to or mention a page, in its Info panel or from the count by its title",
+    uiEntrypoints: [
+      "app/components/editor/DocumentBacklinks.tsx",
+      "app/components/editor/DocumentInfoPanel.tsx",
+      "app/components/editor/DocumentEditor.tsx",
+      "app/hooks/use-backlinks.ts",
+    ],
+    durableEffect:
+      "Every save of a page body records which pages its links, page mentions and sub-page blocks point to, one row per linking page and target. A recurring sweep records the links in pages saved before the index existed.",
+    uiImplementation:
+      "Info's Linked from section and the count by the title read list-backlinks as the signed-in person, which keeps only linking pages they can open and leaves out pages in Trash until they are restored. A page write from another tab or an agent refreshes an open list.",
+    status: "action-backed",
+    actions: ["list-backlinks"],
+    exception: null,
+    reliabilityRisk: "none",
+    spinePriority: "P2",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/page-links.db.test.ts",
+      "shared/page-links-in-body.test.ts",
+      "app/components/editor/DocumentBacklinks.test.tsx",
+      "app/hooks/content-action-refresh.backlinks.test.ts",
+    ],
+  },
+  {
     id: "editor.clip-embeds",
     surface: "editor",
     label:
@@ -1063,7 +1092,7 @@ export const parityMatrix: ParityRow[] = [
     durableEffect:
       "content_forms stores one Form view's link token, who may answer (anonymous, signed in, or the collection's organization), whether it accepts answers, one answer per person, the thank-you message and the form's page.",
     uiImplementation:
-      "No UI yet: agents and MCP clients set up a form's link through the actions; the form's sharing panel will call the same actions.",
+      "The form's page is set when a Form view is added or written as a page (database.form-page). Who may answer, the thank-you message and the link have no UI yet: agents and MCP clients set them through the actions, and the form's Share panel will call the same actions.",
     status: "action-backed",
     actions: ["configure-content-form", "get-content-form-settings"],
     exception: null,
@@ -1072,6 +1101,59 @@ export const parityMatrix: ParityRow[] = [
     testCoverage: "covered",
     followUpPR: null,
     coverageRefs: ["actions/content-forms.db.test.ts"],
+  },
+  {
+    id: "database.form-page",
+    surface: "database",
+    label:
+      "Add a form to a collection as one plain page whose question blocks ask for its columns",
+    uiEntrypoints: [
+      "app/components/editor/database/DatabaseView.tsx",
+      "app/components/editor/form-canvas/FormCanvasView.tsx",
+      "app/components/editor/form-canvas/FormPageProvider.tsx",
+    ],
+    durableEffect:
+      "A page inside the collection (not one of its rows, with the collection's owner) holds the form's question blocks among ordinary blocks, and content_forms points the Form view at it; the Form view then asks exactly the page's questions.",
+    uiImplementation:
+      "Adding a Form view makes its page with create-content-form-page and opens it in Content's editor; a Form view without a page offers to write one. The editor finds the form behind a page with get-content-form-page, and the Form view renders the page read-only with live answer fields that submit through submit-content-database-form.",
+    status: "action-backed",
+    actions: ["create-content-form-page", "get-content-form-page"],
+    exception: null,
+    reliabilityRisk: "none",
+    spinePriority: "P1",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/content-form-page.db.test.ts",
+      "app/components/editor/form-canvas/FormCanvasView.test.tsx",
+    ],
+  },
+  {
+    id: "database.form-questions",
+    surface: "database",
+    label:
+      "Ask a new question or an existing column on a form's page, and rename, require, explain or retype it",
+    uiEntrypoints: [
+      "app/components/editor/form-canvas/FormQuestionBlock.tsx",
+      "app/components/editor/SlashCommandMenu.tsx",
+    ],
+    durableEffect:
+      "A new question makes its column at once, named after its wording; renaming a question changes only that column's name; a question's required flag, help and placeholder live in its block on the page; its kind of answer is its column's type, changed only while the column holds no answers. Removing a question's block keeps its column and answers.",
+    uiImplementation:
+      "The slash menu inserts a question block and creates its column with add-content-form-question, or brings in a column the collection has. The block renames its column with update-content-form-question, one rename at a time, and edits required, help and placeholder in place on the page; agents set those with update-content-form-question and edit the rest of the page with edit-document.",
+    status: "action-backed",
+    actions: ["add-content-form-question", "update-content-form-question"],
+    exception: null,
+    reliabilityRisk: "none",
+    spinePriority: "P1",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/content-form-page.db.test.ts",
+      "app/components/editor/form-canvas/FormQuestionBlock.test.tsx",
+      "app/components/editor/form-canvas/form-slash-items.test.ts",
+      "app/components/editor/form-canvas/latest-wins-queue.test.ts",
+    ],
   },
   {
     id: "database.form-drafts",
@@ -1646,6 +1728,7 @@ export const parityMatrix: ParityRow[] = [
       "list-comment-ai-requests",
       "reconcile-comment-ai-session",
       "reply-to-comment-ai-request",
+      "retry-comment-ai-request",
       "start-comment-ai-request",
       "submit-comment-ai-classification",
       "undo-comment-ai-request",
@@ -1795,7 +1878,7 @@ export const parityMatrix: ParityRow[] = [
       "app/hooks/use-document-versions.ts",
     ],
     durableEffect:
-      "Document versions are listed and selected versions can restore the document while snapshotting current state.",
+      "Document versions are listed and selected versions can restore the document while snapshotting current state; one History entry's changes can be read, and undone while later edits stay.",
     uiImplementation:
       "Version panel reads and restores through document version actions.",
     status: "action-backed",
@@ -1804,7 +1887,9 @@ export const parityMatrix: ParityRow[] = [
       "list-document-history",
       "list-document-history-checkpoints",
       "get-document-history-checkpoint",
+      "get-document-history-change",
       "restore-document-version",
+      "undo-document-change",
     ],
     exception: null,
     reliabilityRisk: "none",

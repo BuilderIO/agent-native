@@ -220,6 +220,8 @@ export default function Index() {
   const [newDesignMode] = useState<"design" | "app">("design");
   const [renameId, setRenameId] = useState<string | null>(null);
   const [renameDraft, setRenameDraft] = useState("");
+  const renameOriginalTitleRef = useRef("");
+  const renameInputRef = useRef<HTMLInputElement>(null);
 
   useLayoutEffect(() => {
     const unsubscribe = subscribeToDesignHomeLibraryTab((tab) => {
@@ -382,7 +384,9 @@ export default function Index() {
   const deleteMutation = useActionMutation("delete-design", {
     errorNotification: "shared",
   });
-  const duplicateMutation = useActionMutation("duplicate-design");
+  const duplicateMutation = useActionMutation("duplicate-design", {
+    errorNotification: "shared",
+  });
   const updateMutation = useActionMutation("update-design", {
     errorNotification: "shared",
   });
@@ -586,6 +590,17 @@ export default function Index() {
     designs.length > 0 &&
     designs.every((design) => selectedDesignIds.has(design.id));
   const totalPages = Math.max(1, designsData?.totalPages ?? 1);
+
+  useEffect(() => {
+    setSelectedDesignIds((current) => {
+      if (current.size === 0) return current;
+      const visibleIds = new Set(designs.map((design) => design.id));
+      const next = new Set(
+        Array.from(current).filter((id) => visibleIds.has(id)),
+      );
+      return next.size === current.size ? current : next;
+    });
+  }, [designs]);
 
   useEffect(() => {
     if (!designsData || page <= totalPages) return;
@@ -1181,6 +1196,8 @@ export default function Index() {
 
   const handleDuplicate = useCallback(
     (id: string) => {
+      if (newDesignHandoffPending) return;
+      setNewDesignHandoffPending(true);
       duplicateMutation.mutate({ id } as any, {
         onSuccess: (data: any) => {
           void queryClient.invalidateQueries({
@@ -1188,14 +1205,23 @@ export default function Index() {
           });
           if (data?.id) {
             void navigate(`/design/${data.id}`);
+          } else {
+            setNewDesignHandoffPending(false);
           }
+        },
+        onError: () => {
+          setNewDesignHandoffPending(false);
+          void queryClient.invalidateQueries({
+            queryKey: ["action", "list-designs"],
+          });
         },
       });
     },
-    [duplicateMutation, queryClient, navigate],
+    [duplicateMutation, newDesignHandoffPending, queryClient, navigate],
   );
 
   const startRename = useCallback((design: Design) => {
+    renameOriginalTitleRef.current = design.title;
     setRenameId(design.id);
     setRenameDraft(design.title);
   }, []);
@@ -1204,8 +1230,9 @@ export default function Index() {
     if (!renameId) return;
     const id = renameId;
     const next = renameDraft.trim();
-    setRenameId(null);
     if (!next) return;
+    setRenameId(null);
+    if (next === renameOriginalTitleRef.current) return;
 
     userRenamedDesignIdsRef.current.add(id);
 
@@ -1422,7 +1449,8 @@ export default function Index() {
           </div>
         }
       >
-        {accessibleDesignsSummary.isError ? (
+        {accessibleDesignsSummary.isError &&
+        !(homeSection === "recent" && isError) ? (
           <QueryErrorState
             onRetry={() => void accessibleDesignsSummary.refetch()}
             retrying={accessibleDesignsSummary.isFetching}
@@ -1484,7 +1512,12 @@ export default function Index() {
                   <DesignRecentSkeleton />
                 ) : isError ? (
                   <QueryErrorState
-                    onRetry={() => void refetch()}
+                    onRetry={() => {
+                      void refetch();
+                      if (accessibleDesignsSummary.isError) {
+                        void accessibleDesignsSummary.refetch();
+                      }
+                    }}
                     retrying={isFetching}
                   />
                 ) : designs.length === 0 ? (
@@ -1756,14 +1789,19 @@ export default function Index() {
           if (!open) setRenameId(null);
         }}
       >
-        <AlertDialogContent>
+        <AlertDialogContent
+          onOpenAutoFocus={(event) => {
+            event.preventDefault();
+            renameInputRef.current?.select();
+          }}
+        >
           <AlertDialogHeader>
             <AlertDialogTitle>{t("home.renameDesign")}</AlertDialogTitle>
           </AlertDialogHeader>
           <Input
+            ref={renameInputRef}
             value={renameDraft}
             onChange={(e) => setRenameDraft(e.target.value)}
-            autoFocus
             onKeyDown={(e) => {
               if (e.key === "Enter") {
                 e.preventDefault();
@@ -1840,14 +1878,12 @@ function SearchEmptyState() {
   return (
     <div
       aria-live="polite"
-      className="flex flex-col items-center justify-center min-h-[60vh] text-center"
+      className="rounded-xl bg-card p-6 text-center text-sm text-muted-foreground"
     >
-      <h2 className="text-xl font-semibold text-foreground mb-2">
+      <h2 className="mb-1 font-medium text-foreground">
         {t("home.searchNoResultsTitle")}
       </h2>
-      <p className="text-sm text-muted-foreground max-w-sm mb-6 leading-relaxed">
-        {t("home.searchNoResultsDescription")}
-      </p>
+      <p>{t("home.searchNoResultsDescription")}</p>
     </div>
   );
 }

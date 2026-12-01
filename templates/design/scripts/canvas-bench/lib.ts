@@ -65,11 +65,6 @@ export type Milestones = {
   frames: number[];
   longFrames: number[];
 };
-export type LatencyProbe = {
-  pending: number[];
-  latencies: number[];
-  on: boolean;
-};
 export type ZoomSample = { tMs: number; live: number; static: number };
 export type ZoomTracker = { samples: ZoomSample[]; timer: number };
 export type IdleBusy = { longTaskMs: number; longTasks: number };
@@ -83,7 +78,7 @@ declare global {
   interface Window {
     __bench?: BenchHook;
     __loadBench?: Milestones & { done: boolean };
-    __dragProbe?: LatencyProbe;
+    __stopDragProbe?: () => number[];
     __zoomTracker?: ZoomTracker;
     __idleBusy?: IdleBusy;
     __idleBusyObserver?: PerformanceObserver;

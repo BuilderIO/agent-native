@@ -679,6 +679,7 @@ function persistAgentChatContextState(state: AgentChatContextState): void {
   if (typeof window === "undefined" || typeof fetch !== "function") return;
   writeClientAppState(AGENT_CHAT_CONTEXT_STATE_KEY, state, {
     keepalive: true,
+    requestSource: getBrowserTabId(),
   }).catch(() => {});
 }
 
@@ -1805,6 +1806,7 @@ async function writeAgentChatContextState(
       await writeClientAppState(AGENT_CHAT_CONTEXT_STATE_KEY, state, {
         keepalive: true,
         ownRequest: true,
+        requestSource: getBrowserTabId(),
       }),
     );
     return { persistedState, removedMidWrite: agentChatContextRemovedMidWrite };

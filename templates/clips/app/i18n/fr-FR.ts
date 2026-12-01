@@ -1354,13 +1354,10 @@ const messages = {
     transcript: "Transcription",
     transcriptYes: "Avec transcription",
     transcriptNo: "Sans transcription",
-    items: "clips",
     matchCount_one: "{{count}} clip correspond",
     matchCount_many: "{{count}} de clips correspondent",
     matchCount_other: "{{count}} clips correspondent",
-    showCount_one: "Afficher {{count}} clip",
-    showCount_many: "Afficher {{count}} de clips",
-    showCount_other: "Afficher {{count}} clips",
+    showingWhere: "Clips affichés où",
     emptyTitle: "Aucun clip ne correspond à ces filtres",
     emptyBody: "Modifiez ou effacez les filtres pour voir plus de clips.",
     showAll: "Afficher les clips de toutes provenances",
@@ -1421,6 +1418,8 @@ const messages = {
     connectStorage:
       "Utilisez le stockage Builder.io (stockage et IA dans l’offre gratuite) ou un stockage compatible S3 avant d’assembler les enregistrements.",
     created: "Enregistrement assemblé créé",
+    timeout:
+      "L’assemblage des enregistrements a expiré. Essayez des enregistrements plus courts ou réessayez.",
     failed: "Échec de l’assemblage des enregistrements",
     noOtherRecordings: "Aucun autre enregistrement disponible.",
     combineOrder: "Ordre de combinaison",

@@ -3,6 +3,7 @@ import { creativeContextMessagesByLocale } from "@agent-native/creative-context/
 
 import { commentAttributionMessagesByLocale } from "../shared/comment-attribution-messages";
 import { analyticsChartMessagesByLocale } from "./analytics-chart-messages";
+import { backlinkMessagesByLocale } from "./backlink-messages";
 import { builderAutosaveMessagesByLocale } from "./builder-autosave-messages";
 import { clipEmbedMessagesByLocale } from "./clip-embed-messages";
 import { designScreenMessagesByLocale } from "./design-screen-messages";
@@ -10,6 +11,7 @@ import {
   discussionMessages,
   discussionMessagesByLocale,
 } from "./discussion-messages";
+import { formCanvasMessagesByLocale } from "./form-canvas-messages";
 import { importMessagesByLocale } from "./import-messages";
 import { linkCardMessagesByLocale } from "./link-card-messages";
 import { pageCheckMessagesByLocale } from "./page-check-messages";
@@ -401,6 +403,7 @@ const databaseMessages = {
   newProperty: "New property",
   newViewName: "New view name",
   nextDatabasePage: "Next collection page",
+  previewPosition: "{{index}} of {{total}}",
   nextMonth: "Next month",
   nextTimelineRange: "Next timeline range",
   noRowsMatchThisView: "No rows match this view",
@@ -435,47 +438,7 @@ const databaseMessages = {
   filterRowShown: "{{count}} row shown",
   filterRowsShown: "{{count}} rows shown",
   filterNone: "No filters. Every row shows.",
-  filterWhere: "Where",
   filterAnd: "and",
-  filterOr: "or",
-  filterEither: "either",
-  filterBoth: "both",
-  filterAllOf: "all of",
-  filterWholeGroup: "for the whole group",
-  filterEveryLine: "for every line",
-  filterJoinLabel: "“{{word}}” before {{line}}. Change",
-  filterTheGroup: "the group",
-  filterNowWord: "Now “{{word}}”",
-  filterNowWordWhole: "Now “{{word}}” {{scope}}",
-  filterBoxEither: "Group: either is enough",
-  filterBoxAll: "Group: every line must be true",
-  filterAddFilter: "Add filter",
-  filterAddGroup: "Add group",
-  filterAddToGroup: "Add to group",
-  filterAlready: "{{field}} is already a filter",
-  filterCloseLine: "Close this filter",
-  filterRemoveLine: "Remove filter: {{line}}",
-  filterRemoved: "Removed {{line}}",
-  filterCleared: "Filters cleared",
-  filterMoreFor: "More for {{line}}",
-  filterMoreForGroup: "More for this group",
-  filterTurnIntoGroup: "Turn into group",
-  filterGroupWith: "Group {{line}} with",
-  filterTakeOut: "Take out of group",
-  filterTakenOut: "Taken out of the group",
-  filterUngroup: "Ungroup",
-  filterUngrouped: "Ungrouped",
-  filterRemoveGroup: "Remove group",
-  filterDuplicated: "Duplicated",
-  filterDragHandle: "Drag {{line}}",
-  filterDragStart: "Picked up {{line}}",
-  filterDragOver: "{{line}}: {{place}}",
-  filterDragBefore: "before {{line}}",
-  filterDragEndOfList: "at the end",
-  filterDragEndOfGroup: "at the end of the group",
-  filterDragEnd: "Dropped {{line}}",
-  filterDragCancel: "Put {{line}} back",
-  filterCantMoveThere: "Groups go two deep at most, so it can't go there",
   filterNoRowsMatchSearch: "No rows in this view match “{{search}}”",
   filterRowHiddenBy: "“{{row}}” does, but a filter hides it:",
   filterAGroup: "a group of filters",
@@ -531,7 +494,6 @@ const databaseMessages = {
   checkingBuilderConnection: "Checking Builder connection",
   clear: "Clear",
   clearAll: "Clear all",
-  clearFilters: "Clear filters",
   clearSearchAndFilters: "Clear search and filters",
   clearSort: "Clear sort",
   clearSorts: "Clear sorts",
@@ -1011,6 +973,8 @@ const editorPropertiesMessages = {
   noMatchingPropertyTypes: "No matching property types",
   typeChangeUnavailable:
     "Property type changes are unavailable to protect existing values.",
+  propertyChangedElsewhere:
+    "This property changed somewhere else, so your change wasn't saved. Its latest settings are showing now.",
   notMappedToBuilder: "Not mapped to Builder.",
   onlyBlocksPropertyWarning:
     "This is the only blocks property present in this object type. This will delete the main content (body) for all objects of this type.",
@@ -2067,6 +2031,25 @@ const enUS = {
     historyGroupGitHub: "Synced from GitHub",
     historyGroupOperation: "Operation",
     historyGroupRestore: "Restore",
+    historyGroupUndo: "Undo",
+    historyGroupAgentUndo: "Agent undo",
+    historyViewChanges: "View changes",
+    historyChangesLoadError: "Could not load these changes.",
+    historyChangesNone: "No changes to show here.",
+    historyChangesInParts:
+      "Someone else edited the page in between, so these changes show in parts.",
+    historyChangesMore: "Showing the first 100 changes.",
+    historyUndoChanges: "Undo these changes",
+    historyUndoingChanges: "Undoing…",
+    historyUndoTooMany:
+      "Too many changes to undo in one step. Restore a checkpoint instead.",
+    historyUndoFailed: "Could not undo these changes.",
+    historyChangesUndone: "Changes undone.",
+    historyUndoAlreadyDone: "These changes are already undone.",
+    historyUndoPartly:
+      "Undone, except blocks someone edited since, which stay as they are. Here’s what these changes did to them.",
+    historyUndoNothing:
+      "Nothing undone: someone edited every changed block since, so they stay as they are. Here’s what these changes did to them.",
     historyLoadError: "Could not load version history.",
     historyLoadMore: "Load more",
     historyLinkedLocalRestoreUnavailable:
@@ -2277,11 +2260,28 @@ const enUS = {
     aiCancelled: "AI request stopped",
     aiStop: "Stop",
     aiStopping: "Stopping…",
+    aiSuggestionReady: "Suggested an edit",
+    aiBusyInThread:
+      "AI is still working in this thread. Wait for its answer or stop it, then send again.",
+    aiFailedNoReason: "The AI stopped without saying why.",
+    aiStoppedEarly: "The AI stopped before finishing.",
+    aiStoppedRateLimited:
+      "The AI provider is limiting requests right now. Wait a minute, then retry.",
+    aiStoppedTimeLimit: "The AI reached its time limit before finishing.",
+    aiSignInToUse: "Sign in to use",
     aiReplyToAi: "Reply to AI",
     aiReplyingToAi: "Replying to AI",
     aiOpenConversation: "Open AI conversation",
     aiConversationPrefill: "Continue this comment conversation…",
     aiConversationUnavailable: "This AI conversation is unavailable.",
+    aiRetryRefusedNewer:
+      "AI is already answering a newer message in this thread.",
+    aiRetryRefusedStarted: "This AI request has already started again.",
+    aiRetryRefusedResolved: "Reopen the thread to retry.",
+    aiRetryRefusedEditApplied:
+      "AI already edited the page for this message. Check the edit instead of retrying.",
+    aiRetryRefusedViewOnly:
+      "Agents can only view this page, so AI can't answer comments on it.",
     aiFollowUpYou: "You",
     aiFollowUpIncomplete: "This response ended before it finished.",
     aiRequestCouldNotBeConfirmed: "The AI request could not be confirmed",
@@ -2611,7 +2611,9 @@ const enUS = {
   clipEmbed: clipEmbedMessagesByLocale["en-US"],
   analyticsChart: analyticsChartMessagesByLocale["en-US"],
   linkCard: linkCardMessagesByLocale["en-US"],
+  formCanvas: formCanvasMessagesByLocale["en-US"],
   pageChecks: pageCheckMessagesByLocale["en-US"],
+  backlinks: backlinkMessagesByLocale["en-US"],
   designScreen: designScreenMessagesByLocale["en-US"],
   builderAutosave: builderAutosaveMessagesByLocale["en-US"],
 };
@@ -2681,7 +2683,9 @@ function mergeMessages(overrides: PartialMessages): Messages {
     clipEmbed: enUS.clipEmbed,
     analyticsChart: enUS.analyticsChart,
     linkCard: enUS.linkCard,
+    formCanvas: enUS.formCanvas,
     pageChecks: enUS.pageChecks,
+    backlinks: enUS.backlinks,
     designScreen: enUS.designScreen,
     builderAutosave: enUS.builderAutosave,
     creativeContext: {
@@ -3209,7 +3213,9 @@ function mergeMessagesForLocale(
     clipEmbed: clipEmbedMessagesByLocale[locale],
     analyticsChart: analyticsChartMessagesByLocale[locale],
     linkCard: linkCardMessagesByLocale[locale],
+    formCanvas: formCanvasMessagesByLocale[locale],
     pageChecks: pageCheckMessagesByLocale[locale],
+    backlinks: backlinkMessagesByLocale[locale],
     designScreen: designScreenMessagesByLocale[locale],
     builderAutosave: builderAutosaveMessagesByLocale[locale],
   };

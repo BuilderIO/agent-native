@@ -75,6 +75,7 @@ const DOCUMENT_MUTATIONS = new Set([
   "sync-manifest-local-folder-source",
   "transcribe-media",
   "undo-content-import",
+  "undo-document-change",
   // Row writes edit the row's page, which may be open.
   "update-database-item",
   "update-database-items",
@@ -195,6 +196,7 @@ const SEARCH_PLACEMENT_MUTATIONS = new Set([
   "share-resource",
   "submit-content-database-form",
   "undo-content-import",
+  "undo-document-change",
   "unshare-resource",
   "upsert-database-item-by-key",
 ]);
@@ -282,6 +284,7 @@ const REVIEW_MUTATIONS = new Set([
 
 const PAGE_COMMENT_AI_MUTATIONS = new Set([
   "start-comment-ai-request",
+  "retry-comment-ai-request",
   "submit-comment-ai-classification",
   "get-comment-ai-context",
   "reconcile-comment-ai-session",
@@ -623,6 +626,22 @@ export function contentActionInvalidatePredicate(
       return (
         typeof targetId === "string" &&
         eventsIncludePageMutation(events, PAGE_CHECK_MUTATIONS, targetId)
+      );
+    }
+    if (
+      query.queryKey[0] === "action" &&
+      query.queryKey[1] === "list-backlinks"
+    ) {
+      return (
+        typeof targetId === "string" &&
+        query.isActive?.() === true &&
+        events.some(
+          (event) =>
+            event.source === "action" &&
+            typeof event.key === "string" &&
+            NAVIGATION_CONTEXT_MUTATIONS.has(event.key) &&
+            event.resourceId !== targetId,
+        )
       );
     }
     if (documentId === undefined) {
