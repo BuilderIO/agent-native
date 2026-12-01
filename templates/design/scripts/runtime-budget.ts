@@ -1057,6 +1057,18 @@ if (duplicateMode) {
     const record = { iteration, startHeap, copyHeap, overviewHeap, dom };
     measurements.push(record);
     console.log("qa-duplicate-phase", JSON.stringify(record));
+    if (iteration === 1) {
+      await cdp.send("HeapProfiler.startSampling", {
+        samplingInterval: 32768,
+        includeObjectsCollectedByMajorGC: false,
+        includeObjectsCollectedByMinorGC: false,
+      });
+    }
+  }
+  if (measurements.length > 0) {
+    const { profile } = await cdp.send("HeapProfiler.stopSampling");
+    if (!values.out) throw new Error("Heap sampling requires an output path");
+    writeFileSync(`${values.out}.heapprofile`, JSON.stringify(profile));
   }
   const result = {
     mode: duplicateMode,

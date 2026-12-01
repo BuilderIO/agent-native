@@ -1,6 +1,6 @@
 name: Design E2E (browser)
 
-run-name: Design Duplicate and Undo isolation
+run-name: Design Duplicate and Undo allocation sampling
 
 on:
   workflow_dispatch: {}
@@ -107,7 +107,9 @@ jobs:
         if: matrix.shard == 'runtime-budget'
         working-directory: templates/design
         timeout-minutes: 20
-        run: pnpm build
+        run: |
+          node -e 'const fs = require("node:fs"); const p = "vite.config.ts"; const s = fs.readFileSync(p, "utf8"); const anchor = "export default defineConfig({"; if (s.split(anchor).length !== 2) throw Error("Could not enable hidden source maps"); fs.writeFileSync(p, s.replace(anchor, anchor + "\n  build: { sourcemap: \"hidden\" },"));'
+          pnpm build
 
       - name: Measure the runtime budget
         if: matrix.shard == 'runtime-budget'
@@ -138,6 +140,13 @@ jobs:
           pnpm perf:runtime-budget --base-url "$APP_URL" \
             --out "$RUNNER_TEMP/runtime-budget/result.json" \
             --summary "$GITHUB_STEP_SUMMARY"
+
+      - name: Attribute surviving sampled allocations
+        working-directory: templates/design
+        run: |
+          mapping_pkg=$(find ../../node_modules/.pnpm -path '*/@jridgewell/trace-mapping/package.json' -print -quit)
+          if [[ -z "$mapping_pkg" ]]; then exit 2; fi
+          MAP_MODULE="$(realpath "$mapping_pkg")" node scripts/qa-duplicate-heap-attribution.ts "$RUNNER_TEMP/runtime-budget/result.json.heapprofile"
 
       - name: Upload runtime budget measurements
         if: ${{ !cancelled() && matrix.shard == 'runtime-budget' }}
