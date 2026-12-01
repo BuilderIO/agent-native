@@ -15895,7 +15895,6 @@ function BreakpointPreviewRow({
   onActiveBreakpointChange?: (widthPx: number | undefined) => void;
   onEditBreakpoint?: (widthPx: number) => void;
 }) {
-  const t = useT();
   const browserOrigin = useBrowserOrigin();
   const { syncFrame: syncNativeShaderApprovals, approvedDefinitionHashes } =
     useNativeShaderApprovals({

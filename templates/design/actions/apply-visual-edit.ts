@@ -23,7 +23,6 @@ import {
   resolveCodeLayerTarget,
   type AutoLayoutEditIntent,
   type BooleanSubtractEditIntent,
-  type ClassEditIntent,
   type CodeLayerSource,
   type EditIntent,
   type UnwrapEditIntent,
