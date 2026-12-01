@@ -232,6 +232,29 @@ describe("capture-screen-to-canvas", () => {
     });
   });
 
+  it("frames the whole page at the document size it was measured at, not a hug of overflowing layers", async () => {
+    await action.run({
+      designId: "design-1",
+      sourceFileId: "home",
+      mode: "page",
+      html: PAGE,
+      viewport: { width: 1152, height: 700, scrollX: 0, scrollY: 0 },
+      size: { width: 1152, height: 700 },
+    });
+    const data = mocks.getDesignData();
+    expect(
+      (data.canvasFrames as Record<string, { height: number }>)["captured-1"],
+    ).toMatchObject({ width: 1152, height: 700 });
+    expect(
+      (data.screenMetadata as Record<string, unknown>)["captured-1"],
+    ).toMatchObject({
+      width: 1152,
+      height: 700,
+      heightMode: "fixed",
+      heightPinned: true,
+    });
+  });
+
   it("says so when the source has no canvas position", async () => {
     mocks.setDesignData({ canvasFrames: {} });
     const result = await action.run({

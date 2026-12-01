@@ -11,6 +11,7 @@ import {
   INTERACT_PICK,
   INTERACT_PING,
   INTERACT_READY,
+  INTERACT_REVIEW_WATCH,
   INTERACT_SELECT,
 } from "@shared/interact-capture";
 import { act } from "react";
@@ -146,10 +147,13 @@ async function mount(
     sourceType?: string;
     content?: string;
     getFileModel?: (fileId: string) => typeof model | null;
+    canComment?: boolean;
+    commentsHidden?: boolean;
   } = {},
 ) {
   const selectLayer = vi.fn();
   const onRuntimeLayerSnapshot = vi.fn();
+  const showComments = vi.fn();
   const latest: { current: Controls | null } = { current: null };
   function Harness() {
     latest.current = useInteractCapture({
@@ -165,6 +169,9 @@ async function mount(
         content: options.content ?? HTML,
       },
       canEditDesign: true,
+      canComment: options.canComment ?? true,
+      commentsHidden: options.commentsHidden ?? false,
+      showComments,
       getFileModel:
         options.getFileModel ??
         ((fileId) => (fileId === "home" ? model : null)),
@@ -181,7 +188,7 @@ async function mount(
   unmounts.push(() =>
     act(async () => root.unmount()).then(() => host.remove()),
   );
-  return { latest, selectLayer, onRuntimeLayerSnapshot };
+  return { latest, selectLayer, onRuntimeLayerSnapshot, showComments };
 }
 
 const RECT = { left: 10, top: 40, width: 100, height: 20 };
@@ -246,6 +253,122 @@ describe("useInteractCapture", () => {
     } finally {
       window.removeEventListener("keydown", interactEscape);
     }
+  });
+
+  it("turns Comment on with C, never alongside Select, and Escape leaves it without leaving Interact", async () => {
+    interactFrame();
+    const seenByInteract: boolean[] = [];
+    const interactEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") seenByInteract.push(event.defaultPrevented);
+    };
+    window.addEventListener("keydown", interactEscape);
+    const press = (key: string) =>
+      act(async () => {
+        window.dispatchEvent(
+          new KeyboardEvent("keydown", { key, cancelable: true }),
+        );
+      });
+    try {
+      const { latest } = await mount();
+      await press("c");
+      expect(must(latest.current, "controls").commentActive).toBe(true);
+
+      await press("v");
+      expect(must(latest.current, "controls").selectActive).toBe(true);
+      expect(must(latest.current, "controls").commentActive).toBe(false);
+
+      await press("C");
+      expect(must(latest.current, "controls").commentActive).toBe(true);
+      expect(must(latest.current, "controls").selectActive).toBe(false);
+
+      await press("Escape");
+      expect(must(latest.current, "controls").commentActive).toBe(false);
+      expect(seenByInteract).toEqual([true]);
+    } finally {
+      window.removeEventListener("keydown", interactEscape);
+    }
+  });
+
+  it("lets an open comment card take Escape first, and keeps Interact open meanwhile", async () => {
+    interactFrame();
+    const seenByInteract: boolean[] = [];
+    const interactEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") seenByInteract.push(event.defaultPrevented);
+    };
+    window.addEventListener("keydown", interactEscape);
+    const card = document.createElement("div");
+    card.setAttribute("data-review-popover", "");
+    document.body.appendChild(card);
+    try {
+      const { latest } = await mount();
+      await act(async () => must(latest.current, "controls").toggleComment());
+      await act(async () => {
+        window.dispatchEvent(
+          new KeyboardEvent("keydown", { key: "Escape", cancelable: true }),
+        );
+      });
+      expect(must(latest.current, "controls").commentActive).toBe(true);
+      expect(seenByInteract).toEqual([true]);
+    } finally {
+      card.remove();
+      window.removeEventListener("keydown", interactEscape);
+    }
+  });
+
+  it("keeps Comment off without comment access, and on a page without the bridge says why", async () => {
+    interactFrame();
+    const noAccess = await mount({ canComment: false });
+    await act(async () =>
+      must(noAccess.latest.current, "controls").toggleComment(),
+    );
+    expect(must(noAccess.latest.current, "controls").commentActive).toBe(false);
+
+    await runningAppFrame("localhost", "app");
+    const offline = await mount({ sourceType: "localhost" });
+    await act(async () =>
+      must(offline.latest.current, "controls").toggleComment(),
+    );
+    expect(must(offline.latest.current, "controls").commentActive).toBe(false);
+    expect(must(offline.latest.current, "controls").commentPinsShown).toBe(
+      false,
+    );
+    expect(mocks.toastError).toHaveBeenCalledWith(
+      "designEditor.interactCapture.notLoaded",
+    );
+  });
+
+  it("asks the page to report layout for pins only while they are shown", async () => {
+    const frame = interactFrame();
+    const post = vi.spyOn(
+      must(frame.contentWindow, "frame window"),
+      "postMessage",
+    );
+    const hidden = await mount({ commentsHidden: true });
+    expect(must(hidden.latest.current, "controls").commentPinsShown).toBe(
+      false,
+    );
+    await act(async () =>
+      must(hidden.latest.current, "controls").toggleComment(),
+    );
+    expect(hidden.showComments).toHaveBeenCalledTimes(1);
+    expect(must(hidden.latest.current, "controls").commentActive).toBe(true);
+    expect(post).not.toHaveBeenCalledWith(
+      { type: INTERACT_REVIEW_WATCH, active: true },
+      "*",
+    );
+    for (const unmount of unmounts.splice(0).reverse()) await unmount();
+
+    const shown = await mount();
+    expect(must(shown.latest.current, "controls").commentPinsShown).toBe(true);
+    expect(post).toHaveBeenCalledWith(
+      { type: INTERACT_REVIEW_WATCH, active: true },
+      "*",
+    );
+    for (const unmount of unmounts.splice(0).reverse()) await unmount();
+    expect(post).toHaveBeenLastCalledWith(
+      { type: INTERACT_REVIEW_WATCH, active: false },
+      "*",
+    );
   });
 
   it("ignores a pick from a window that is not an Interact preview", async () => {

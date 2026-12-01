@@ -257,6 +257,7 @@ export function useEditorLayerActions({
     applyMarqueeSelectionChange,
     design,
     canEditDesign,
+    canCommentDesign,
     canEditLiveScreens,
     renameScreenMutation,
   } = editorGenerationAndAccess;
@@ -312,8 +313,12 @@ export function useEditorLayerActions({
     handleStyleChange,
     canvasContextMenuRef,
   } = editorSelectionAndStyles;
-  const { setRuntimeStructureDeleteRequest, getActiveFileSelectedNodeIds } =
-    editorLayoutAndStructure;
+  const {
+    setRuntimeStructureDeleteRequest,
+    getActiveFileSelectedNodeIds,
+    viewSettings,
+    showComments,
+  } = editorLayoutAndStructure;
   const {
     setRuntimeStructureMoveRequest,
     runtimeStructureMoveRevisionRef,
@@ -1605,6 +1610,9 @@ export function useEditorLayerActions({
         }
       : null,
     canEditDesign,
+    canComment: canCommentDesign,
+    commentsHidden: viewSettings.commentsHidden,
+    showComments,
     getFileModel: (fileId) =>
       codeLayerModelsByFile.find((model) => model.fileId === fileId) ?? null,
     selectLayer: (layerId) =>

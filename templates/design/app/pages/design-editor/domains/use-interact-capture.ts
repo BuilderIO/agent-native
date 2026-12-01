@@ -13,6 +13,7 @@ import {
   INTERACT_PICK,
   INTERACT_PING,
   INTERACT_READY,
+  INTERACT_REVIEW_WATCH,
   INTERACT_SELECT,
   parseInteractPickChain,
   parseInteractRect,
@@ -69,6 +70,10 @@ export interface InteractCaptureControls {
   pick: InteractPick | null;
   selectPickStep: (layerId: string) => void;
   selectCaptureDisabledReason: string | null;
+  commentActive: boolean;
+  toggleComment: () => void;
+  stopComment: () => void;
+  commentPinsShown: boolean;
 }
 
 interface FileModel {
@@ -133,6 +138,9 @@ export function frameRectToWindow(
 }
 
 const RUNNING_APP_LAYERS_WAIT_MS = 3_000;
+const REVIEW_CARD_SELECTOR = "[data-review-popover]";
+const OPEN_MENU_LAYER_SELECTOR =
+  '[data-radix-popper-content-wrapper], [role="menu"][data-state="open"], [role="alertdialog"][data-state="open"]';
 
 function supportMessage(
   support: InteractCaptureSupport,
@@ -167,6 +175,9 @@ export function useInteractCapture({
   singleScreenView,
   activeScreen,
   canEditDesign,
+  canComment,
+  commentsHidden,
+  showComments,
   getFileModel,
   selectLayer,
   setActiveFileId,
@@ -181,6 +192,9 @@ export function useInteractCapture({
     | null
     | undefined;
   canEditDesign: boolean;
+  canComment: boolean;
+  commentsHidden: boolean;
+  showComments: () => void;
   getFileModel: (fileId: string) => FileModel | null;
   selectLayer: (layerId: string) => void;
   setActiveFileId: (fileId: string) => void;
@@ -223,6 +237,16 @@ export function useInteractCapture({
     Boolean(activeScreen && readyScreenIds.has(activeScreen.id)),
   );
   const selectCaptureDisabledReason = supportMessage(support, t);
+  const [commentActive, setCommentActive] = useState(false);
+  const commentActiveRef = useRef(commentActive);
+  commentActiveRef.current = commentActive;
+  const commentAvailable =
+    interactActive && singleScreenView && canComment && support === "supported";
+  const commentPinsShown = commentAvailable && !commentsHidden;
+  const commentPinsShownRef = useRef(commentPinsShown);
+  commentPinsShownRef.current = commentPinsShown;
+  const activeScreenIdRef = useRef(activeScreen?.id);
+  activeScreenIdRef.current = activeScreen?.id;
 
   const broadcastSelect = useCallback((active: boolean) => {
     interactFrames().forEach((frame) =>
@@ -258,14 +282,39 @@ export function useInteractCapture({
     return true;
   }, [selectCaptureDisabledReason]);
 
+  const stopComment = useCallback(() => {
+    commentActiveRef.current = false;
+    setCommentActive(false);
+  }, []);
+
   const toggleSelect = useCallback(() => {
     if (selectActiveRef.current && purposeRef.current === "select") {
       stopSelect();
       return;
     }
     if (refuseUnsupported()) return;
+    stopComment();
     startSelect("select");
-  }, [refuseUnsupported, startSelect, stopSelect]);
+  }, [refuseUnsupported, startSelect, stopComment, stopSelect]);
+
+  const toggleComment = useCallback(() => {
+    if (commentActiveRef.current) {
+      stopComment();
+      return;
+    }
+    if (!canComment || refuseUnsupported()) return;
+    stopSelect();
+    if (commentsHidden) showComments();
+    commentActiveRef.current = true;
+    setCommentActive(true);
+  }, [
+    canComment,
+    commentsHidden,
+    refuseUnsupported,
+    showComments,
+    stopComment,
+    stopSelect,
+  ]);
 
   const saveCapture = useCallback(
     async (
@@ -448,6 +497,15 @@ export function useInteractCapture({
         if (selectActiveRef.current) {
           postToInteractFrame(frame, { type: INTERACT_SELECT, active: true });
         }
+        if (
+          commentPinsShownRef.current &&
+          readyId === activeScreenIdRef.current
+        ) {
+          postToInteractFrame(frame, {
+            type: INTERACT_REVIEW_WATCH,
+            active: true,
+          });
+        }
         return;
       }
       if (data.type === INTERACT_CANCEL) {
@@ -528,13 +586,42 @@ export function useInteractCapture({
   }, [interactActive, stopSelect]);
   useEffect(() => {
     stopSelect();
-  }, [activeScreen?.id, stopSelect]);
+    stopComment();
+  }, [activeScreen?.id, stopComment, stopSelect]);
+  useEffect(() => {
+    if (!commentAvailable) stopComment();
+  }, [commentAvailable, stopComment]);
+
+  const activeScreenId = activeScreen?.id;
+  useEffect(() => {
+    if (!commentPinsShown || !activeScreenId) return;
+    const frame = interactFrameForScreen(activeScreenId);
+    if (!frame) return;
+    postToInteractFrame(frame, { type: INTERACT_REVIEW_WATCH, active: true });
+    return () => {
+      postToInteractFrame(frame, {
+        type: INTERACT_REVIEW_WATCH,
+        active: false,
+      });
+    };
+  }, [activeScreenId, commentPinsShown]);
 
   useEffect(() => {
     if (!interactActive) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.isComposing) return;
       if (event.metaKey || event.ctrlKey || event.altKey) return;
+      if (event.key === "Escape" && !selectActiveRef.current) {
+        const reviewCardOpen = Boolean(
+          document.querySelector(REVIEW_CARD_SELECTOR),
+        );
+        if (!commentActiveRef.current && !reviewCardOpen) return;
+        if (!document.querySelector(OPEN_MENU_LAYER_SELECTOR)) {
+          event.preventDefault();
+        }
+        if (!reviewCardOpen) stopComment();
+        return;
+      }
       if (
         isDesignHotkeyEditableTarget(event.target) ||
         isDesignHotkeyBlockedByOpenLayer(event.target)
@@ -542,23 +629,30 @@ export function useInteractCapture({
         return;
       }
       if (event.key === "Escape") {
-        if (!selectActiveRef.current) return;
         event.preventDefault();
         stopSelect();
         return;
       }
-      if (
-        singleScreenView &&
-        !event.shiftKey &&
-        (event.key === "v" || event.key === "V")
-      ) {
+      if (!singleScreenView || event.shiftKey) return;
+      if (event.key === "v" || event.key === "V") {
         event.preventDefault();
         toggleSelect();
+        return;
+      }
+      if (event.key === "c" || event.key === "C") {
+        event.preventDefault();
+        toggleComment();
       }
     };
     window.addEventListener("keydown", onKeyDown, true);
     return () => window.removeEventListener("keydown", onKeyDown, true);
-  }, [interactActive, singleScreenView, stopSelect, toggleSelect]);
+  }, [
+    interactActive,
+    singleScreenView,
+    stopSelect,
+    toggleComment,
+    toggleSelect,
+  ]);
 
   return {
     selectActive,
@@ -569,5 +663,9 @@ export function useInteractCapture({
     pick,
     selectPickStep,
     selectCaptureDisabledReason,
+    commentActive,
+    toggleComment,
+    stopComment,
+    commentPinsShown,
   };
 }

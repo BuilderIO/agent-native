@@ -802,6 +802,7 @@ export function DesignBottomToolbar({
                 icon: <IconMessage className="size-4" />,
                 binding: "C",
                 description: t("designEditor.toolHelp.comment"),
+                disabledReason: selectCaptureReason,
                 active: interactCommentActive,
                 onSelect: onInteractComment,
               })

@@ -1524,6 +1524,12 @@ export function renderDesignEditorView({
                       interactCapture.selectCaptureDisabledReason
                     }
                     selectToEditActive={interactCapture.selectActive}
+                    {...(canCommentDesign
+                      ? {
+                          onInteractComment: interactCapture.toggleComment,
+                          interactCommentActive: interactCapture.commentActive,
+                        }
+                      : {})}
                     {...(canEditDesign
                       ? { onCapture: interactCapture.capture }
                       : {})}

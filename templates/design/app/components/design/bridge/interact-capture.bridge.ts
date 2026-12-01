@@ -1,4 +1,7 @@
-import { buildSourceEquivalentSelector } from "../../../../shared/source-equivalent-selector";
+import {
+  buildSourceEquivalentSelector,
+  resolveSourceEquivalentSelectorResult,
+} from "../../../../shared/source-equivalent-selector";
 import {
   serializeRuntimeLayerSnapshot,
   type RuntimeLayerSnapshot,
@@ -18,6 +21,8 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   var MARK_RECT = "agent-native:interact-mark-rect";
   var CANCEL = "agent-native:interact-select-cancel";
   var CAPTURE_RESULT = "agent-native:interact-capture-result";
+  var REVIEW_WATCH = "agent-native:interact-review-watch";
+  var NODE_ID_ATTRIBUTE = "data-agent-native-node-id";
   var CAPTURE_ROOT = "data-agent-native-capture-root";
   var OVERLAY = "data-agent-native-interact-capture-overlay";
   var MAX_CHAIN = 64;
@@ -29,6 +34,9 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   var markBox: HTMLElement | null = null;
   var chain: Element[] = [];
   var marked: Element | null = null;
+  var reviewWatching = false;
+  var reviewLayoutFrame = 0;
+  var reviewObserver: MutationObserver | null = null;
 
   function post(message: Record<string, unknown>): void {
     window.parent.postMessage(message, "*");
@@ -231,9 +239,196 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
 
   function nodeIdFor(el: Element): string {
     return (
-      el.getAttribute("data-agent-native-node-id")?.trim() ||
+      el.getAttribute(NODE_ID_ATTRIBUTE)?.trim() ||
       "capture-" + hash(structuralPath(el))
     );
+  }
+
+  function clipsOverflow(el: Element | null): boolean {
+    if (!el) return false;
+    var overflowY = window.getComputedStyle(el).overflowY;
+    return overflowY === "hidden" || overflowY === "clip";
+  }
+
+  function documentScrollHeight(): number {
+    var root = document.documentElement;
+    var body = document.body;
+    var rootVisible = window.getComputedStyle(root).overflowY === "visible";
+    if (clipsOverflow(root) || (rootVisible && clipsOverflow(body))) {
+      return window.innerHeight;
+    }
+    return Math.max(
+      window.innerHeight,
+      root.scrollHeight,
+      rootVisible ? body.scrollHeight : 0,
+    );
+  }
+
+  function boxOf(el: Element | null) {
+    return el ? rectOf(el) : undefined;
+  }
+
+  function postReviewReply(message: Record<string, unknown>): void {
+    post({
+      ...message,
+      viewportWidth: window.innerWidth,
+      viewportHeight: window.innerHeight,
+    });
+  }
+
+  function scheduleReviewLayout(): void {
+    if (reviewLayoutFrame) return;
+    reviewLayoutFrame = window.requestAnimationFrame(function () {
+      reviewLayoutFrame = 0;
+      post({ type: "agent-native:review-layout" });
+    });
+  }
+
+  function setReviewWatch(active: boolean): void {
+    if (active === reviewWatching) return;
+    reviewWatching = active;
+    if (active) {
+      window.addEventListener("scroll", scheduleReviewLayout, {
+        capture: true,
+        passive: true,
+      });
+      window.addEventListener("resize", scheduleReviewLayout, {
+        passive: true,
+      });
+      if (typeof MutationObserver === "function") {
+        reviewObserver = new MutationObserver(scheduleReviewLayout);
+        reviewObserver.observe(document.body, {
+          childList: true,
+          subtree: true,
+        });
+      }
+      scheduleReviewLayout();
+      return;
+    }
+    window.removeEventListener("scroll", scheduleReviewLayout, {
+      capture: true,
+    });
+    window.removeEventListener("resize", scheduleReviewLayout);
+    reviewObserver?.disconnect();
+    reviewObserver = null;
+    if (reviewLayoutFrame) window.cancelAnimationFrame(reviewLayoutFrame);
+    reviewLayoutFrame = 0;
+  }
+
+  function reviewAnchorAt(x: number, y: number): Element | null {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+    var hit = document.elementFromPoint(x, y);
+    if (
+      !hit ||
+      isOverlay(hit) ||
+      hit === document.body ||
+      hit === document.documentElement
+    ) {
+      return null;
+    }
+    for (
+      var node: Element | null = hit;
+      node && node !== document.body && node !== document.documentElement;
+      node = node.parentElement
+    ) {
+      if (node.getAttribute(NODE_ID_ATTRIBUTE)?.trim()) return node;
+    }
+    return hit;
+  }
+
+  function reviewElementsById(nodeIds: string[]): Record<string, Element> {
+    var wanted = new Set(nodeIds);
+    var found: Record<string, Element> = {};
+    var repeated = new Set<string>();
+    function visit(el: Element, path: string): void {
+      var explicit = el.getAttribute(NODE_ID_ATTRIBUTE)?.trim();
+      var id = explicit || "capture-" + hash(path);
+      if (wanted.has(id) && !isOverlay(el)) {
+        if (id in found) repeated.add(id);
+        else found[id] = el;
+      }
+      var children = el.children;
+      for (var index = 0; index < children.length; index += 1) {
+        var child = children[index];
+        visit(child, path + ">" + child.tagName.toLowerCase() + ":" + index);
+      }
+    }
+    visit(document.body, structuralPath(document.body));
+    repeated.forEach(function (id) {
+      delete found[id];
+    });
+    return found;
+  }
+
+  function answerReview(data: Record<string, unknown>): void {
+    var correlationId = data.correlationId;
+    if (typeof correlationId !== "string" || !correlationId) return;
+    if (data.type === "agent-native:review-anchor-at-point") {
+      var anchor = reviewAnchorAt(Number(data.x), Number(data.y));
+      var selector = anchor ? buildSourceEquivalentSelector(anchor) : "";
+      postReviewReply({
+        type: "agent-native:review-anchor-at-point-result",
+        correlationId: correlationId,
+        nodeId: anchor ? nodeIdFor(anchor) : undefined,
+        hitSelector: selector || undefined,
+        tagName: anchor ? anchor.tagName.toLowerCase() : undefined,
+        rect: boxOf(anchor),
+      });
+      return;
+    }
+    if (data.type === "agent-native:review-selector-rects") {
+      if (typeof data.selector !== "string") return;
+      var resolution = resolveSourceEquivalentSelectorResult(
+        document,
+        data.selector,
+      );
+      var element =
+        resolution.status === "matched" && resolution.element !== document.body
+          ? resolution.element
+          : null;
+      postReviewReply({
+        type: "agent-native:review-selector-rects-result",
+        correlationId: correlationId,
+        selectorStatus: resolution.status,
+        rect: boxOf(element),
+      });
+      return;
+    }
+    if (data.type === "agent-native:review-node-rects") {
+      if (!Array.isArray(data.nodeIds)) return;
+      var nodeIds = data.nodeIds
+        .filter(function (value): value is string {
+          return typeof value === "string" && value.length > 0;
+        })
+        .slice(0, 500);
+      var elements = reviewElementsById(nodeIds);
+      var rects: Record<string, ReturnType<typeof rectOf>> = {};
+      Object.keys(elements).forEach(function (id) {
+        rects[id] = rectOf(elements[id]);
+      });
+      postReviewReply({
+        type: "agent-native:review-node-rects-result",
+        correlationId: correlationId,
+        rects: rects,
+      });
+      return;
+    }
+    if (data.type === "agent-native:review-focus") {
+      if (typeof data.nodeId !== "string" || !data.nodeId) return;
+      var focusable = reviewElementsById([data.nodeId]);
+      var focused = data.nodeId in focusable;
+      if (focused) {
+        focusable[data.nodeId].scrollIntoView({
+          block: "center",
+          inline: "center",
+        });
+      }
+      post({
+        type: "agent-native:review-focus-result",
+        correlationId: correlationId,
+        focused: focused,
+      });
+    }
   }
 
   function captureFailure(requestId: number, reason: string): void {
@@ -291,7 +486,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
         scrollX: window.scrollX,
         scrollY: window.scrollY,
       };
-      var documentHeight = document.documentElement.scrollHeight;
+      var documentHeight = documentScrollHeight();
       var html = snapshot.html;
       if (inlineResources) {
         var inlined = await inlineRuntimeSnapshotResources(
@@ -339,6 +534,14 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
       inlineResources?: unknown;
     } | null;
     if (!data || typeof data.type !== "string") return;
+    if (data.type.indexOf("agent-native:review-") === 0) {
+      answerReview(data as Record<string, unknown>);
+      return;
+    }
+    if (data.type === REVIEW_WATCH) {
+      setReviewWatch(data.active === true);
+      return;
+    }
     if (data.type === PING) {
       post({ type: READY });
       return;

@@ -402,7 +402,7 @@ describe("DesignBottomToolbar folding in Interact", () => {
     );
   });
 
-  it("disables Select and Capture, and shows the reason in place of their help", async () => {
+  it("disables Select, Comment and Capture, and shows the reason in place of their help", async () => {
     await mount({
       mode: "interact",
       dock: 1000,
@@ -412,7 +412,7 @@ describe("DesignBottomToolbar folding in Interact", () => {
     expect(toolButton(SELECT_LABEL).disabled).toBe(true);
     expect(toolButton(CAPTURE_LABEL).disabled).toBe(true);
     const texts = tooltipTexts();
-    expect(texts.filter((text) => text.includes(UNREACHABLE))).toHaveLength(2);
+    expect(texts.filter((text) => text.includes(UNREACHABLE))).toHaveLength(3);
     expect(
       texts.some((text) =>
         text.includes("designEditor.responsiveInteract.selectToEditHint"),
@@ -425,7 +425,7 @@ describe("DesignBottomToolbar folding in Interact", () => {
     ).toBe(false);
   });
 
-  it("folds disabled Select and Capture rows that carry the reason, and does not run Select", async () => {
+  it("folds disabled Select, Comment and Capture rows that carry the reason, and does not run Select", async () => {
     const calls = await mount({
       mode: "interact",
       dock: 200,
@@ -437,7 +437,8 @@ describe("DesignBottomToolbar folding in Interact", () => {
     expect(entry("capture").disabled).toBe(true);
     expect(entry("capture").dataset.disabledReason).toBe(UNREACHABLE);
     expect(entry("ask-agent").disabled).toBe(false);
-    expect(entry("comment").disabled).toBe(false);
+    expect(entry("comment").disabled).toBe(true);
+    expect(entry("comment").dataset.disabledReason).toBe(UNREACHABLE);
     await act(async () => entry("select").click());
     expect(calls.onSelectToEdit).not.toHaveBeenCalled();
   });

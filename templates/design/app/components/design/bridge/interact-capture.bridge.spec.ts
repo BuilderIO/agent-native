@@ -8,6 +8,7 @@ import {
   INTERACT_PICK,
   INTERACT_PING,
   INTERACT_READY,
+  INTERACT_REVIEW_WATCH,
   INTERACT_SELECT,
 } from "../../../../shared/interact-capture";
 import { itemAt } from "../../../../shared/item-at";
@@ -255,6 +256,150 @@ describe("interact capture bridge", () => {
     expect(html).not.toContain("<script");
     expect(html).not.toContain("data-agent-native-interact-capture-overlay");
     expect(html).not.toContain("data-agent-native-capture-root");
+    await page.close();
+  });
+
+  it.each([
+    {
+      name: "an app shell whose columns scroll inside a 100vh page",
+      body: `<style>body{margin:0}</style><div style="height:100vh;display:flex;overflow:hidden"><section style="overflow:auto;height:100%"><div style="height:7000px">Column</div></section></div>`,
+      documentHeight: 600,
+    },
+    {
+      name: "a page that clips its own overflow",
+      body: `<style>html,body{overflow:hidden;margin:0}</style><div style="height:5000px">Tall</div>`,
+      documentHeight: 600,
+    },
+    {
+      name: "a document that scrolls",
+      body: `<style>body{margin:0}</style><div style="height:2400px">Long</div>`,
+      documentHeight: 2400,
+    },
+  ])(
+    "reports the whole page as the document's scroll height for $name",
+    async ({ body, documentHeight }) => {
+      const page = await browser.newPage();
+      await page.setContent(
+        `<!doctype html><html><body><script>window.__messages = []; window.addEventListener("message", (e) => { if (e.source === document.querySelector("iframe").contentWindow) window.__messages.push(e.data); });</script><iframe sandbox="allow-scripts" style="width:800px;height:600px" srcdoc="${escapeAttribute(
+          `<!doctype html><html><head></head><body>${body}${INTERACT_CAPTURE_BRIDGE_SCRIPT}</body></html>`,
+        )}"></iframe></body></html>`,
+      );
+      await waitForMessage(page, INTERACT_READY);
+      await post(page, { type: INTERACT_CAPTURE, requestId: 9, mode: "page" });
+      expect(await waitForMessage(page, INTERACT_CAPTURE_RESULT)).toMatchObject(
+        {
+          requestId: 9,
+          ok: true,
+          viewport: { height: 600 },
+          documentHeight,
+        },
+      );
+      await page.close();
+    },
+  );
+
+  it("anchors a comment to the element Select would pick, and reports where it moves while pins are shown", async () => {
+    const page = await browser.newPage();
+    await page.setContent(
+      `<!doctype html><html><body><script>window.__messages = []; window.addEventListener("message", (e) => { if (e.source === document.querySelector("iframe").contentWindow) window.__messages.push(e.data); });</script><iframe sandbox="allow-scripts" style="width:800px;height:600px" srcdoc="${escapeAttribute(
+        `<!doctype html><html><head><style>body{margin:0}#column{height:600px;overflow:auto}.card{height:80px;margin:8px}</style></head><body><main id="column"><div class="card">A</div><div class="card">B</div><div class="card" id="target">C</div><div style="height:2000px"></div></main>${INTERACT_CAPTURE_BRIDGE_SCRIPT}</body></html>`,
+      )}"></iframe></body></html>`,
+    );
+    const handle = await page.waitForSelector("iframe");
+    const frame = await handle.contentFrame();
+    if (!frame) throw new Error("no Interact frame");
+    await waitForMessage(page, INTERACT_READY);
+
+    await post(page, { type: INTERACT_SELECT, active: true });
+    await frame.click("#target");
+    const pick = await waitForMessage(page, INTERACT_PICK);
+    const picked = itemAt(pick.chain as Array<{ sourceId: string }>, 0);
+    await post(page, { type: INTERACT_SELECT, active: false });
+
+    await post(page, {
+      type: "agent-native:review-anchor-at-point",
+      correlationId: "hit",
+      x: 100,
+      y: 220,
+    });
+    const hit = await waitForMessage(
+      page,
+      "agent-native:review-anchor-at-point-result",
+    );
+    expect(hit).toMatchObject({
+      correlationId: "hit",
+      nodeId: picked?.sourceId,
+      tagName: "div",
+      rect: { top: 184, height: 80 },
+      viewportWidth: 800,
+      viewportHeight: 600,
+    });
+    expect(String(hit.hitSelector)).toBeTruthy();
+
+    await frame.evaluate(() => {
+      const column = document.getElementById("column");
+      if (column) column.scrollTop = 100;
+    });
+    // fixed-sleep-ok: proves no layout report arrives while pins are not shown
+    await page.waitForTimeout(50);
+    expect(await messages(page, "agent-native:review-layout")).toHaveLength(0);
+
+    await post(page, { type: INTERACT_REVIEW_WATCH, active: true });
+    await waitForMessage(page, "agent-native:review-layout");
+    const before = (await messages(page, "agent-native:review-layout")).length;
+    await frame.evaluate(() => {
+      const column = document.getElementById("column");
+      if (column) column.scrollTop = 150;
+    });
+    await page.waitForFunction(
+      ([type, count]) =>
+        (window as unknown as { __messages: Message[] }).__messages.filter(
+          (message) => message.type === type,
+        ).length > Number(count),
+      ["agent-native:review-layout", before] as const,
+    );
+    await post(page, {
+      type: "agent-native:review-node-rects",
+      correlationId: "rects",
+      nodeIds: [picked?.sourceId, "missing"],
+    });
+    const rects = await waitForMessage(
+      page,
+      "agent-native:review-node-rects-result",
+    );
+    expect(rects).toMatchObject({
+      correlationId: "rects",
+      rects: { [String(picked?.sourceId)]: { top: 34, height: 80 } },
+    });
+    expect(Object.keys(rects.rects as object)).toEqual([picked?.sourceId]);
+
+    await post(page, {
+      type: "agent-native:review-selector-rects",
+      correlationId: "selector",
+      selector: hit.hitSelector,
+    });
+    expect(
+      await waitForMessage(page, "agent-native:review-selector-rects-result"),
+    ).toMatchObject({
+      correlationId: "selector",
+      selectorStatus: "matched",
+      rect: { top: 34 },
+    });
+
+    await post(page, { type: INTERACT_REVIEW_WATCH, active: false });
+    // fixed-sleep-ok: lets the frame take the stop before counting reports
+    await page.waitForTimeout(50);
+    const afterStop = (await messages(page, "agent-native:review-layout"))
+      .length;
+    await frame.evaluate(() => {
+      const column = document.getElementById("column");
+      if (column) column.scrollTop = 0;
+    });
+    // fixed-sleep-ok: proves no layout report arrives once pins are hidden
+    await page.waitForTimeout(100);
+    expect(await messages(page, "agent-native:review-layout")).toHaveLength(
+      afterStop,
+    );
     await page.close();
   });
 

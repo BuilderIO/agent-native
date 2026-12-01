@@ -244,6 +244,7 @@ export function renderSingleScreenCanvas({
     statePreviewTarget,
     handleElementMarqueeSelect,
     activeLocalhostWritablePath,
+    interactCapture,
   } = editorLayerActions;
   const { handleIframeHotkey, handleKScaleStyleBatchChange } =
     editorScreenRendering;
@@ -532,9 +533,17 @@ export function renderSingleScreenCanvas({
         }
         onElementDblClickText={handleElementDblClickText}
         tweakValues={cssVarValues}
-        pinMode={pinMode}
-        commentPinsHidden={commentPinsHidden}
-        onExitPinMode={handleExitReviewCommentMode}
+        pinMode={mode === "interact" ? interactCapture.commentActive : pinMode}
+        commentPinsHidden={
+          mode === "interact"
+            ? !interactCapture.commentPinsShown
+            : commentPinsHidden
+        }
+        onExitPinMode={
+          mode === "interact"
+            ? interactCapture.stopComment
+            : handleExitReviewCommentMode
+        }
         designId={id}
         reviewCanPost={canCommentDesign}
         reviewCanResolve={canEditDesign}

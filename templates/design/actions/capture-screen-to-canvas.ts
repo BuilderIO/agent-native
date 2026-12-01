@@ -98,7 +98,7 @@ function captureFrameSize(
   viewport: { width: number; height: number } | undefined,
   size: { width: number; height: number } | undefined,
 ): { width: number; height: number } {
-  const chosen = mode === "part" ? (size ?? viewport) : (viewport ?? size);
+  const chosen = mode === "visible" ? (viewport ?? size) : (size ?? viewport);
   return {
     width: Math.max(1, Math.round(chosen?.width ?? DEFAULT_CAPTURE_WIDTH)),
     height: Math.max(1, Math.round(chosen?.height ?? DEFAULT_CAPTURE_HEIGHT)),
@@ -108,7 +108,7 @@ function captureFrameSize(
 export default defineAction({
   description:
     "Copy a running Interact page onto the canvas as a new editable HTML screen placed to the right of its source screen. " +
-    'mode "page" keeps the whole page, "visible" keeps a viewport-sized frame of what was on screen (needs viewport), and "part" keeps one element and the page styles (needs nodeId or a marked element). ' +
+    'mode "page" keeps the whole page at its document scroll size (pass size; without it the screen hugs its content), "visible" keeps a viewport-sized frame of what was on screen (needs viewport), and "part" keeps one element and the page styles (needs nodeId or a marked element). ' +
     "html is the live page's DOM snapshot, which only the open Interact preview can produce; without it the action fails with capture_needs_live_page. Returns the new screen's id.",
   errors,
   capabilityScopes: ["visual-edit"],
@@ -152,7 +152,7 @@ export default defineAction({
       .object({ width: dimension, height: dimension })
       .optional()
       .describe(
-        'Frame size for the new screen. For mode "part", the picked element\'s size; otherwise the viewport is used.',
+        'Frame size for the new screen. For mode "page", the document\'s full scroll size (scrollWidth/scrollHeight, or the viewport when the document does not scroll); for mode "part", the picked element\'s size. Mode "visible" uses the viewport.',
       ),
   }),
   outputSchema: z.object({
@@ -297,7 +297,8 @@ export default defineAction({
     );
 
     const frameSize = captureFrameSize(mode, viewport, size);
-    const fixedHeight = mode === "visible";
+    const fixedHeight =
+      mode === "visible" || (mode === "page" && size !== undefined);
     const placed: { placement: "beside-source" | "next-row" } = {
       placement: "next-row",
     };
