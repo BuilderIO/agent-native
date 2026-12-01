@@ -38,7 +38,12 @@ vi.mock("@agent-native/core/client/onboarding/use-preview-mode", () => ({
 vi.mock("@agent-native/core/client/use-dev-mode", () => ({
   useDevMode: () => ({ isDevMode: false }),
 }));
+vi.mock("@agent-native/core/client/i18n", () => ({
+  useT: () => (key: string) =>
+    (englishMessages as Record<string, string>)[key] ?? key,
+}));
 
+import englishMessages from "../i18n/catalogs/en-US.js";
 import { OnboardingBanner } from "./OnboardingBanner.js";
 import { OnboardingPanel } from "./OnboardingPanel.js";
 
@@ -176,7 +181,7 @@ describe("onboarding form save scope", () => {
         title: "Authentication",
         description: "Built-in email/password accounts work by default.",
         order: 1,
-        required: false,
+        required: true,
         complete: false,
         methods: [
           {
@@ -184,7 +189,8 @@ describe("onboarding form save scope", () => {
             kind: "link",
             label: "Configure social sign-in on the host",
             labelKey: "onboarding.authSocialSignInLabel",
-            description: "Set the Google and GitHub OAuth variables on the host.",
+            description:
+              "Set the Google and GitHub OAuth variables on the host.",
             descriptionKey: "onboarding.authSocialSignInDescription",
             payload: {
               url: "https://agent-native.com/docs/authentication#social-providers",
@@ -197,7 +203,9 @@ describe("onboarding form save scope", () => {
 
     await renderOnboarding(<OnboardingPanel />);
 
-    expect(container?.textContent).toContain("Configure social sign-in on the host");
+    expect(container?.textContent).toContain(
+      "Configure social sign-in on the host",
+    );
     expect(container?.textContent).toContain("GOOGLE_SIGN_IN_CLIENT_ID");
     expect(container?.textContent).toContain("GITHUB_CLIENT_SECRET");
   });

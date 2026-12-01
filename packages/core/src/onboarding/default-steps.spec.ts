@@ -165,9 +165,7 @@ describe("default onboarding steps", () => {
       }),
     ]);
     expect(step.methods.some((method) => method.kind === "form")).toBe(false);
-    expect(step.methods[0]?.description).toContain(
-      "GOOGLE_SIGN_IN_CLIENT_ID",
-    );
+    expect(step.methods[0]?.description).toContain("GOOGLE_SIGN_IN_CLIENT_ID");
     expect(step.methods[0]?.description).toContain("GOOGLE_CLIENT_ID");
     expect(step.methods[0]?.description).toContain("GITHUB_CLIENT_ID");
     expect(step.methods[0]?.description).toContain("GITHUB_CLIENT_SECRET");
