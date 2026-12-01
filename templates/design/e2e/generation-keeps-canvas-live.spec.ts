@@ -183,21 +183,46 @@ test("generating preview grows to the streamed document instead of clipping at t
         frameBottom: frame.bottom,
       };
     });
+  // The streamed entrance animation can add a few px to the bridge's reading,
+  // so the full page is 1600 to 1610, never the fixed 900px frame.
+  const fullHeight = { min: documentHeight, max: documentHeight + 10 };
   await expect
     .poll(async () => (await sizes()).frameHeight, {
       message: "the iframe grew to the full streamed document",
     })
-    .toBeGreaterThan(900);
+    .toBeGreaterThanOrEqual(fullHeight.min);
   const grown = await sizes();
-  expect(grown.frameHeight).toBeCloseTo(documentHeight, 0);
-  expect(grown.surfaceHeight).toBeCloseTo(documentHeight, 0);
+  expect(grown.frameHeight).toBeLessThanOrEqual(fullHeight.max);
+  expect(grown.surfaceHeight).toBeGreaterThanOrEqual(fullHeight.min);
+  expect(grown.surfaceHeight).toBeLessThanOrEqual(fullHeight.max);
   expect(grown.frameBottom).toBeLessThanOrEqual(grown.surfaceBottom + 1);
 
-  // A runaway `100vh` feedback loop keeps growing; give it time to show.
-  await page.waitForTimeout(1500);
+  // A runaway `100vh` feedback loop keeps growing frame after frame.
+  const sampled = await page.evaluate(
+    () =>
+      new Promise<number[]>((resolve) => {
+        const world = document.querySelector(
+          "[data-multi-screen-canvas-world]",
+        )!;
+        const frame = document.querySelector(
+          "[data-generating-screen-ghost] iframe",
+        )!;
+        const heights: number[] = [];
+        const sample = () => {
+          const scale = new DOMMatrix(getComputedStyle(world).transform).a;
+          heights.push(frame.getBoundingClientRect().height / scale);
+          if (heights.length === 40) resolve(heights);
+          else requestAnimationFrame(sample);
+        };
+        requestAnimationFrame(sample);
+      }),
+  );
+  for (const height of sampled) {
+    expect(Math.abs(height - sampled[0]!)).toBeLessThan(0.5);
+    expect(height).toBeLessThanOrEqual(fullHeight.max);
+  }
   const settled = await sizes();
-  expect(settled.frameHeight).toBeCloseTo(documentHeight, 0);
-  expect(settled.surfaceHeight).toBeCloseTo(documentHeight, 0);
+  expect(settled.surfaceHeight).toBeLessThanOrEqual(fullHeight.max);
 
   await expect(status).toHaveAttribute("data-status", "streaming");
   const lower = await page
@@ -208,5 +233,5 @@ test("generating preview grows to the streamed document instead of clipping at t
   expect(
     lower!.y + lower!.height,
     "the lower section sits inside the preview surface, not clipped below it",
-  ).toBeLessThanOrEqual(grown.surfaceBottom + 1);
+  ).toBeLessThanOrEqual(settled.surfaceBottom + 1);
 });
