@@ -1207,6 +1207,16 @@
   text-decoration-color: hsl(var(--foreground));
 }
 
+.content-link[href^="/wiki/"] {
+  color: hsl(var(--muted-foreground));
+  text-decoration: underline dashed;
+  text-decoration-color: hsl(var(--muted-foreground));
+  cursor: default;
+}
+.content-link[href^="/wiki/"]:hover {
+  text-decoration-color: hsl(var(--muted-foreground));
+}
+
 .content-link.link-broken {
   text-decoration: underline wavy;
   text-decoration-color: hsl(var(--destructive));

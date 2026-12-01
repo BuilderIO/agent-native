@@ -147,6 +147,15 @@ the same text before and is still out of Trash; applying again makes new
 pages, so ask first. The Import dialog reads the `.zip` itself; an agent
 passes the files inside it.
 
+Wiki links (`[[Note]]`, `[[Note|label]]`, `[[Note#Heading]]`) link to the
+note of that name in the same import, matched as Obsidian does (the closest
+path wins), or else to a page in the destination space whose title, imported
+file name or `aliases:` entry matches. `![[file.png]]` embeds an imported
+image, and `![[Note]]` becomes a link. A link nothing matches stays greyed as
+`/wiki/<name>` and is noted as `wiki-link-not-in-content`; a name that two
+existing pages share is noted as `wiki-link-ambiguous`, naming both. Markdown
+export writes a greyed link back as `[[Name]]`.
+
 Pass an
 `idempotencyKey` on every apply, and reuse it only to retry the same files,
 with the same image `url`s, into the same place. `IMPORT_INCOMPLETE` means

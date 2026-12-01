@@ -1,4 +1,5 @@
 import { useT } from "@agent-native/core/client/i18n";
+import { pendingWikiTarget } from "@shared/wiki-link-href";
 import { IconUnlink, IconExternalLink, IconPencil } from "@tabler/icons-react";
 import type { Editor } from "@tiptap/react";
 import { useEffect, useState, useRef } from "react";
@@ -40,7 +41,8 @@ export function LinkHoverPreview({
       if (link && editor.view.dom.contains(link)) {
         clearTimeout(leaveTimer.current);
         leaveTimer.current = undefined;
-        const url = link.href;
+        const pending = pendingWikiTarget(link.getAttribute("href"));
+        const url = pending ? (link.getAttribute("href") ?? "") : link.href;
         const rect = link.getBoundingClientRect();
 
         if (hoveredLink?.url === url) return;
@@ -136,6 +138,7 @@ export function LinkHoverPreview({
 
   if (!hoveredLink) return null;
 
+  const pending = pendingWikiTarget(hoveredLink.url);
   const domain = (() => {
     try {
       return new URL(hoveredLink.url).hostname;
@@ -195,27 +198,36 @@ export function LinkHoverPreview({
         </div>
       ) : (
         <div className="flex items-center gap-2 p-2">
-          <a
-            href={hoveredLink.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex-1 text-xs text-blue-600 dark:text-blue-400 hover:underline truncate"
-          >
-            {domain}
-          </a>
-          <Tooltip>
-            <TooltipTrigger asChild>
+          {pending ? (
+            <span className="flex-1 text-xs text-muted-foreground truncate">
+              {t("backlinks.noPageYet", { name: pending.name })}
+            </span>
+          ) : (
+            <>
               <a
                 href={hoveredLink.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-foreground p-1 rounded hover:bg-accent cursor-pointer"
+                // guard:allow-raw-color — the link colour this preview already used, only re-indented here; the Apply button above uses the same blue.
+                className="flex-1 text-xs text-blue-600 dark:text-blue-400 hover:underline truncate"
               >
-                <IconExternalLink className="h-3.5 w-3.5" />
+                {domain}
               </a>
-            </TooltipTrigger>
-            <TooltipContent>{t("editor.openLink")}</TooltipContent>
-          </Tooltip>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <a
+                    href={hoveredLink.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-muted-foreground hover:text-foreground p-1 rounded hover:bg-accent cursor-pointer"
+                  >
+                    <IconExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                </TooltipTrigger>
+                <TooltipContent>{t("editor.openLink")}</TooltipContent>
+              </Tooltip>
+            </>
+          )}
           {editable ? (
             <>
               <Tooltip>
