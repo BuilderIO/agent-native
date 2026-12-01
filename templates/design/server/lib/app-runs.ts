@@ -2,7 +2,7 @@ import {
   sendFusionBranchMessage,
   type SendFusionMessageResult,
 } from "@agent-native/core/server";
-import { eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import { nanoid } from "nanoid";
 
 import { getDb, schema } from "../db/index.js";
@@ -181,8 +181,37 @@ async function finishRun(
         changedFiles: update.changedFiles,
         finishedAt: new Date().toISOString(),
       })
-      .where(eq(schema.designAppRuns.id, id));
+      .where(
+        and(
+          eq(schema.designAppRuns.id, id),
+          eq(schema.designAppRuns.outcome, "running"),
+        ),
+      );
   } catch (error) {
     console.error("[design:app-runs] could not record the run's end", error);
   }
+}
+
+export async function listAppRuns(
+  designId: string,
+  limit = 20,
+): Promise<AppRun[]> {
+  const rows = await getDb()
+    .select()
+    .from(schema.designAppRuns)
+    .where(eq(schema.designAppRuns.designId, designId))
+    .orderBy(desc(schema.designAppRuns.startedAt))
+    .limit(limit);
+  return rows.map((row) => ({ ...row, outcome: readAppRunOutcome(row) }));
+}
+
+export function rejectableRunId(runsNewestFirst: AppRun[]): string | null {
+  let claimed = 0;
+  for (const run of runsNewestFirst) {
+    if (run.outcome !== "completed") continue;
+    if (run.kind === "reject") claimed++;
+    else if (claimed > 0) claimed--;
+    else return run.id;
+  }
+  return null;
 }

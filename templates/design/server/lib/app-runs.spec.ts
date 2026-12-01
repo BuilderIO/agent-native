@@ -31,7 +31,11 @@ vi.mock("../db/index.js", () => ({
   }),
 }));
 
-import { outcomeForResult, runFusionAgent } from "./app-runs.js";
+import {
+  outcomeForResult,
+  rejectableRunId,
+  runFusionAgent,
+} from "./app-runs.js";
 
 const args = {
   projectId: "p1",
@@ -113,5 +117,19 @@ describe("runFusionAgent", () => {
     expect(outcomeForResult({ sent: true, timedOut: true }, false)).toBe(
       "unconfirmed",
     );
+  });
+});
+
+describe("rejectableRunId", () => {
+  const turn = (id: string, extra: Record<string, unknown> = {}) =>
+    ({ id, kind: "build", outcome: "completed", ...extra }) as never;
+
+  it("is the newest completed turn no reject has undone", () => {
+    expect(
+      rejectableRunId([turn("c", { outcome: "failed" }), turn("b"), turn("a")]),
+    ).toBe("b");
+    expect(
+      rejectableRunId([turn("r", { kind: "reject" }), turn("b"), turn("a")]),
+    ).toBe("a");
   });
 });

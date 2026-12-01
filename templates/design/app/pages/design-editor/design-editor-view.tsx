@@ -26,6 +26,7 @@ import { ShortcutTooltipContent } from "@/components/design/editor/shortcut-tool
 import { UrlScreenControls } from "@/components/design/editor/UrlScreenControls";
 import { FusionAppEditsMenu } from "@/components/design/FusionAppEditsMenu";
 import { FusionAppMenu } from "@/components/design/FusionAppMenu";
+import { FusionAppRunsMenu } from "@/components/design/FusionAppRunsMenu";
 import { InviteCommenterButton } from "@/components/design/InviteCommenterButton";
 import { KeyboardShortcutsDialog } from "@/components/design/KeyboardShortcutsDialog";
 import { NudgeAmountDialog } from "@/components/design/NudgeAmountDialog";
@@ -890,7 +891,10 @@ export function renderDesignEditorView({
     fusionApp?.status === "ready" &&
     !hostEmbeddedEditor ? (
     anStudioEnabled ? (
-      <FusionAppEditsMenu designId={id} />
+      <>
+        {canEditDesign ? <FusionAppRunsMenu designId={id} /> : null}
+        <FusionAppEditsMenu designId={id} />
+      </>
     ) : (
       <FusionAppMenu
         designId={id}

@@ -717,6 +717,20 @@ export async function createFusionBranch(args: {
   return { ...ref, branchId: (await getFusionBranch(ref)).id };
 }
 
+export async function abortFusionBranchRun(
+  ref: FusionBranchRef,
+): Promise<{ aborted: boolean }> {
+  const result = await fusionJsonRequest(
+    "/projects/branch/abort",
+    "builder:projects:write",
+    {
+      method: "POST",
+      body: { projectId: ref.projectId, branchName: ref.branchName },
+    },
+  );
+  return { aborted: result.aborted === true };
+}
+
 export async function archiveFusionBranch(branchId: string): Promise<void> {
   await fusionJsonRequest(
     `/projects/branches/${encodeURIComponent(branchId)}/archive`,
