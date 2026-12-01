@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   reportedQuery,
   useShareBrowserFixture,
-} from "../__tests__/ShareButton.browser.harness";
+} from "../__tests__/ShareButton.browser.harness.e2e-host";
 
 const fixture = useShareBrowserFixture();
 
@@ -118,7 +118,7 @@ describe("share invite chips", () => {
     { width: 320, height: 720, sheet: false },
     { width: 320, height: 720, sheet: true },
   ])(
-    "shows full long email addresses inside the field at $width px (mobile sheet: $sheet)",
+    "keeps the input usable and shows full long chips inside the field at $width px (mobile sheet: $sheet)",
     async ({ sheet, ...viewport }) => {
       const { page, goto } = await fixture.newPage(viewport);
       try {
@@ -126,25 +126,54 @@ describe("share invite chips", () => {
         const input = page.locator('input[role="combobox"]');
         await input.waitFor();
         await page.getByRole("listbox").waitFor();
+        const role = page.getByRole("combobox", { name: "Role" });
         const field = input.locator("xpath=..");
         const longChip = `${"x".repeat(62)}@example.test`;
         const secondAddress = "second.realistic.long.address@example.test";
-        for (const address of [longChip, secondAddress]) {
-          await input.fill(address);
-          await input.press("Enter");
-          await page
-            .getByRole("button", { name: `Remove ${address}` })
-            .waitFor();
-        }
-        const fieldBox = await field.boundingBox();
-        if (!fieldBox) throw new Error("Missing field box");
-        for (const address of [longChip, secondAddress]) {
-          const text = page.getByText(address, { exact: true });
-          expect(
-            await text.evaluate((el) => el.scrollWidth <= el.clientWidth),
-          ).toBe(true);
-          const box = await text.boundingBox();
-          if (!box) throw new Error("Missing chip text box");
+        const typed = "third.typed@example.test";
+        expect(longChip).toHaveLength(75);
+
+        await input.fill(longChip);
+        await input.press("Enter");
+        const removeLong = page.getByRole("button", {
+          name: `Remove ${longChip}`,
+        });
+        await removeLong.waitFor();
+
+        await input.pressSequentially(secondAddress);
+        expect(await input.inputValue()).toBe(secondAddress);
+        expect((await input.boundingBox())?.width).toBeGreaterThanOrEqual(120);
+        await input.press("Enter");
+        const removeSecond = page.getByRole("button", {
+          name: `Remove ${secondAddress}`,
+        });
+        await removeSecond.waitFor();
+        expect(await input.inputValue()).toBe("");
+        expect(
+          await page.getByRole("button", { name: /^Remove / }).count(),
+        ).toBe(2);
+
+        await input.pressSequentially(typed);
+        expect(await input.inputValue()).toBe(typed);
+
+        const [inputBox, fieldBox, removeLongBox, removeSecondBox, roleBox] =
+          await Promise.all([
+            input.boundingBox(),
+            field.boundingBox(),
+            removeLong.boundingBox(),
+            removeSecond.boundingBox(),
+            role.boundingBox(),
+          ]);
+        if (
+          !inputBox ||
+          !fieldBox ||
+          !removeLongBox ||
+          !removeSecondBox ||
+          !roleBox
+        )
+          throw new Error("Missing box");
+        expect(inputBox.width).toBeGreaterThanOrEqual(120);
+        const within = (box: typeof fieldBox) => {
           expect(box.x).toBeGreaterThanOrEqual(fieldBox.x - 0.5);
           expect(box.x + box.width).toBeLessThanOrEqual(
             fieldBox.x + fieldBox.width + 0.5,
@@ -152,7 +181,30 @@ describe("share invite chips", () => {
           expect(box.y + box.height).toBeLessThanOrEqual(
             fieldBox.y + fieldBox.height + 0.5,
           );
+        };
+        within(inputBox);
+        within(removeLongBox);
+        within(removeSecondBox);
+        within(roleBox);
+        for (const address of [longChip, secondAddress]) {
+          const text = page.getByText(address, { exact: true });
+          expect(
+            await text.evaluate((el) => el.scrollWidth <= el.clientWidth),
+          ).toBe(true);
+          const textBox = await text.boundingBox();
+          if (!textBox) throw new Error("Missing chip text box");
+          within(textBox);
         }
+        expect(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth <= window.innerWidth,
+          ),
+        ).toBe(true);
+
+        await removeLong.click();
+        await removeLong.waitFor({ state: "detached" });
+        expect(await removeSecond.isVisible()).toBe(true);
+        expect(await input.inputValue()).toBe(typed);
       } finally {
         await page.close();
       }

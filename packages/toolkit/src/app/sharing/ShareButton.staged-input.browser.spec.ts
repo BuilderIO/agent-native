@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   reportedQuery,
   useShareBrowserFixture,
-} from "../__tests__/ShareButton.browser.harness";
+} from "../__tests__/ShareButton.browser.harness.e2e-host";
 
 const fixture = useShareBrowserFixture();
 

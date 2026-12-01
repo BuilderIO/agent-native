@@ -115,9 +115,17 @@ export function useShareBrowserFixture() {
     async newPage(viewport?: { width: number; height: number }) {
       if (!server || !browser) throw new Error("Share fixture did not start");
       const page = await browser.newPage(viewport ? { viewport } : undefined);
-      await mockShareApi(page);
+      try {
+        await mockShareApi(page);
+      } catch (error) {
+        await page.close();
+        throw error;
+      }
       const base = server.resolvedUrls?.local[0];
-      if (!base) throw new Error("Missing test server URL");
+      if (!base) {
+        await page.close();
+        throw new Error("Missing test server URL");
+      }
       return {
         page,
         goto: (query = "") =>
