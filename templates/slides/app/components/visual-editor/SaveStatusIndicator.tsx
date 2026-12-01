@@ -68,6 +68,7 @@ export function SaveStatusIndicator({
   // failure with the same next step as a content conflict.
   const plainErrorDetails: Partial<Record<string, string>> = {
     deck_revision_conflict: t("editorToolbar.saveErrorDeckChanged"),
+    save_conflict: t("editorToolbar.saveErrorDeckChanged"),
     slide_content_conflict: t("editorToolbar.saveErrorSlidesChanged"),
     slide_field_conflict: t("editorToolbar.saveErrorSlidesChanged"),
   };

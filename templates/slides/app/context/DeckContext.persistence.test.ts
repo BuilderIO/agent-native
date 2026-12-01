@@ -127,6 +127,13 @@ function wrapper({ children }: { children: ReactNode }) {
   );
 }
 
+const STALE_SAVE_CODES = new Set([
+  "deck_revision_conflict",
+  "deck_write_conflict",
+  "slide_content_stale",
+  "slide_field_stale",
+]);
+
 function setupFetch(options?: {
   hangPut?: boolean;
   deferredPut?: boolean;
@@ -148,6 +155,7 @@ function setupFetch(options?: {
     remoteValue: unknown;
   };
   staleContentConflicts?: boolean;
+  sharedConflicts?: boolean;
   staleContentFailures?: { deckId: string; count: number };
   missingDeckStatus?: number;
   putFailures?: { deckId: string; count: number };
@@ -336,6 +344,34 @@ function setupFetch(options?: {
       }),
       { status: 409 },
     );
+  const sharedConflictResponse = async (response: Response) => {
+    if (!options?.sharedConflicts || response.status !== 409) return response;
+    const body: unknown = await response
+      .clone()
+      .json()
+      .catch(() => null);
+    if (
+      !body ||
+      typeof body !== "object" ||
+      !("errorCode" in body) ||
+      typeof body.errorCode !== "string" ||
+      !STALE_SAVE_CODES.has(body.errorCode)
+    ) {
+      return response;
+    }
+    const details =
+      "details" in body && body.details && typeof body.details === "object"
+        ? body.details
+        : {};
+    return new Response(
+      JSON.stringify({
+        ...body,
+        errorCode: "save_conflict",
+        details: { ...details, reason: body.errorCode, currentRevision: null },
+      }),
+      { status: 409, headers: response.headers },
+    );
+  };
   const handle = (
     url: string | URL | Request,
     init?: RequestInit,
@@ -841,7 +877,7 @@ function setupFetch(options?: {
           headers: { "content-type": "application/json" },
         });
       }
-      return handle(url, init);
+      return handle(url, init).then(sharedConflictResponse);
     },
   );
 
@@ -2499,107 +2535,113 @@ describe("DeckContext deck creation persistence", () => {
     ).toBe(true);
   });
 
-  it("retries refreshed deck revision conflicts until disjoint slide edits persist", async () => {
-    const deckId = "repeated-revision-conflict-deck";
-    window.history.pushState({}, "", `/deck/${deckId}`);
-    const {
-      fetchMock,
-      setAccessibleDeck,
-      getAccessibleDeck,
-      getPatchAttempts,
-      getRevisionConflictRevisions,
-    } = setupFetch({
-      revisionConflicts: { deckId, count: 3 },
-      serverFaithfulClientWrites: true,
-    });
-    const { result } = renderHook(() => useDecks(), { wrapper });
-    await waitFor(() => expect(result.current.loading).toBe(false));
+  it.each([false, true])(
+    "retries refreshed deck revision conflicts until disjoint slide edits persist (shared form: %s)",
+    async (sharedConflicts) => {
+      const deckId = sharedConflicts
+        ? "repeated-revision-conflict-shared-deck"
+        : "repeated-revision-conflict-deck";
+      window.history.pushState({}, "", `/deck/${deckId}`);
+      const {
+        fetchMock,
+        setAccessibleDeck,
+        getAccessibleDeck,
+        getPatchAttempts,
+        getRevisionConflictRevisions,
+      } = setupFetch({
+        revisionConflicts: { deckId, count: 3 },
+        serverFaithfulClientWrites: true,
+        sharedConflicts,
+      });
+      const { result } = renderHook(() => useDecks(), { wrapper });
+      await waitFor(() => expect(result.current.loading).toBe(false));
 
-    const initial: Deck = {
-      id: deckId,
-      title: "Revision conflict deck",
-      createdAt: "2026-05-12T00:00:00.000Z",
-      updatedAt: "2026-05-12T00:00:00.000Z",
-      slides: [
-        { id: "slide-1", content: "One", notes: "", layout: "title" },
-        { id: "slide-2", content: "Two", notes: "", layout: "content" },
-        { id: "slide-3", content: "Three", notes: "", layout: "content" },
-        { id: "slide-4", content: "Remote", notes: "", layout: "content" },
-      ],
-    };
-    setAccessibleDeck(initial);
-    await act(async () => {
-      await result.current.reloadDecks();
-    });
+      const initial: Deck = {
+        id: deckId,
+        title: "Revision conflict deck",
+        createdAt: "2026-05-12T00:00:00.000Z",
+        updatedAt: "2026-05-12T00:00:00.000Z",
+        slides: [
+          { id: "slide-1", content: "One", notes: "", layout: "title" },
+          { id: "slide-2", content: "Two", notes: "", layout: "content" },
+          { id: "slide-3", content: "Three", notes: "", layout: "content" },
+          { id: "slide-4", content: "Remote", notes: "", layout: "content" },
+        ],
+      };
+      setAccessibleDeck(initial);
+      await act(async () => {
+        await result.current.reloadDecks();
+      });
 
-    const getCallsBeforeEdits = deckFetchCalls(fetchMock).length;
-    vi.useFakeTimers();
-    act(() => {
-      result.current.updateSlide(
-        deckId,
-        "slide-1",
-        { content: "Edited one" },
-        { persistence: "immediate" },
+      const getCallsBeforeEdits = deckFetchCalls(fetchMock).length;
+      vi.useFakeTimers();
+      act(() => {
+        result.current.updateSlide(
+          deckId,
+          "slide-1",
+          { content: "Edited one" },
+          { persistence: "immediate" },
+        );
+        result.current.updateSlide(
+          deckId,
+          "slide-2",
+          { content: "Edited two" },
+          { persistence: "immediate" },
+        );
+        result.current.updateSlide(
+          deckId,
+          "slide-3",
+          { content: "Edited three" },
+          { persistence: "immediate" },
+        );
+      });
+
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(2_000);
+        await result.current.flushDeckSave(deckId);
+      });
+
+      const patchCalls = fetchMock.mock.calls.filter(([url]) =>
+        requestString(url).includes("/_agent-native/actions/patch-deck"),
       );
-      result.current.updateSlide(
-        deckId,
-        "slide-2",
-        { content: "Edited two" },
-        { persistence: "immediate" },
-      );
-      result.current.updateSlide(
-        deckId,
-        "slide-3",
-        { content: "Edited three" },
-        { persistence: "immediate" },
-      );
-    });
-
-    await act(async () => {
-      await vi.advanceTimersByTimeAsync(2_000);
-      await result.current.flushDeckSave(deckId);
-    });
-
-    const patchCalls = fetchMock.mock.calls.filter(([url]) =>
-      requestString(url).includes("/_agent-native/actions/patch-deck"),
-    );
-    expect(getPatchAttempts(deckId)).toBe(4);
-    expect(getRevisionConflictRevisions(deckId)).toHaveLength(3);
-    expect(deckFetchCalls(fetchMock)).toHaveLength(getCallsBeforeEdits + 3);
-    expect(
-      patchCalls.map(([, init]) => actionCallBody(init).clientWrite),
-    ).toMatchObject([
-      { expectedUpdatedAt: initial.updatedAt },
-      ...getRevisionConflictRevisions(deckId).map((updatedAt) => ({
-        expectedUpdatedAt: updatedAt,
-      })),
-    ]);
-    expect(actionCallBody(patchCalls[3]?.[1]).operations).toMatchObject([
-      {
-        op: "patch-slide",
-        slideId: "slide-1",
-        fields: { content: "Edited one" },
-      },
-      {
-        op: "patch-slide",
-        slideId: "slide-2",
-        fields: { content: "Edited two" },
-      },
-      {
-        op: "patch-slide",
-        slideId: "slide-3",
-        fields: { content: "Edited three" },
-      },
-    ]);
-    expect(getAccessibleDeck()?.slides).toMatchObject([
-      { id: "slide-1", content: "Edited one" },
-      { id: "slide-2", content: "Edited two" },
-      { id: "slide-3", content: "Edited three" },
-      { id: "slide-4", notes: "Remote revision 3" },
-    ]);
-    expect(hasFailedDeckSave(deckId)).toBe(false);
-    expect(hasUnsavedDeckChanges(deckId)).toBe(false);
-  });
+      expect(getPatchAttempts(deckId)).toBe(4);
+      expect(getRevisionConflictRevisions(deckId)).toHaveLength(3);
+      expect(deckFetchCalls(fetchMock)).toHaveLength(getCallsBeforeEdits + 3);
+      expect(
+        patchCalls.map(([, init]) => actionCallBody(init).clientWrite),
+      ).toMatchObject([
+        { expectedUpdatedAt: initial.updatedAt },
+        ...getRevisionConflictRevisions(deckId).map((updatedAt) => ({
+          expectedUpdatedAt: updatedAt,
+        })),
+      ]);
+      expect(actionCallBody(patchCalls[3]?.[1]).operations).toMatchObject([
+        {
+          op: "patch-slide",
+          slideId: "slide-1",
+          fields: { content: "Edited one" },
+        },
+        {
+          op: "patch-slide",
+          slideId: "slide-2",
+          fields: { content: "Edited two" },
+        },
+        {
+          op: "patch-slide",
+          slideId: "slide-3",
+          fields: { content: "Edited three" },
+        },
+      ]);
+      expect(getAccessibleDeck()?.slides).toMatchObject([
+        { id: "slide-1", content: "Edited one" },
+        { id: "slide-2", content: "Edited two" },
+        { id: "slide-3", content: "Edited three" },
+        { id: "slide-4", notes: "Remote revision 3" },
+      ]);
+      expect(hasFailedDeckSave(deckId)).toBe(false);
+      expect(hasUnsavedDeckChanges(deckId)).toBe(false);
+    },
+  );
 
   it("reports a slide delete that ends in a terminal revision conflict", async () => {
     const deckId = "terminal-delete-revision-conflict-deck";
@@ -2641,93 +2683,104 @@ describe("DeckContext deck creation persistence", () => {
     expect(onSaveFailed).toHaveBeenCalledTimes(1);
   });
 
-  it("does not report a saved slide delete for another slide's field conflict", async () => {
-    const deckId = "delete-beside-field-conflict-deck";
-    window.history.pushState({}, "", `/deck/${deckId}`);
-    const fetchOptions: NonNullable<Parameters<typeof setupFetch>[0]> = {
-      slideFieldConflicts: {
+  it.each([false, true])(
+    "does not report a saved slide delete for another slide's field conflict (shared form: %s)",
+    async (sharedConflicts) => {
+      const deckId = sharedConflicts
+        ? "delete-beside-field-conflict-shared-deck"
+        : "delete-beside-field-conflict-deck";
+      window.history.pushState({}, "", `/deck/${deckId}`);
+      const fetchOptions: NonNullable<Parameters<typeof setupFetch>[0]> = {
+        slideFieldConflicts: {
+          deckId,
+          count: 1,
+          slideId: "slide-1",
+          field: "notes",
+          remoteValue: "Peer notes",
+        },
+        serverFaithfulClientWrites: true,
+        sharedConflicts,
+      };
+      const { setAccessibleDeck, getAccessibleDeck, getPatchAttempts } =
+        setupFetch(fetchOptions);
+      const { result } = renderHook(() => useDecks(), { wrapper });
+      await waitFor(() => expect(result.current.loading).toBe(false));
+      setAccessibleDeck({
+        id: deckId,
+        title: "Delete beside field conflict",
+        createdAt: "2026-05-12T00:00:00.000Z",
+        updatedAt: "2026-05-12T00:00:00.000Z",
+        slides: [
+          {
+            id: "slide-1",
+            content: "One",
+            notes: "Old notes",
+            layout: "title",
+          },
+          { id: "slide-2", content: "Two", notes: "", layout: "content" },
+          { id: "slide-3", content: "Three", notes: "", layout: "content" },
+        ],
+      });
+      await act(async () => {
+        await result.current.reloadDecks();
+      });
+
+      act(() => {
+        result.current.updateSlide(
+          deckId,
+          "slide-1",
+          { notes: "Local notes" },
+          { persistence: "immediate" },
+        );
+      });
+      await waitFor(() =>
+        expect(getDeckSaveError(deckId)).toMatchObject({
+          errorCode: "slide_field_conflict",
+        }),
+      );
+
+      const onSaveFailed = vi.fn();
+      vi.useFakeTimers();
+      act(() => {
+        result.current.deleteSlides(deckId, ["slide-2"], onSaveFailed);
+      });
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(5_000);
+      });
+
+      expect(getAccessibleDeck()?.slides.map((slide) => slide.id)).toEqual([
+        "slide-1",
+        "slide-3",
+      ]);
+      expect(hasFailedDeckSave(deckId)).toBe(true);
+      expect(onSaveFailed).not.toHaveBeenCalled();
+
+      fetchOptions.slideFieldConflicts = {
         deckId,
-        count: 1,
-        slideId: "slide-1",
+        count: getPatchAttempts(deckId) + 1,
+        slideId: "slide-3",
         field: "notes",
         remoteValue: "Peer notes",
-      },
-      serverFaithfulClientWrites: true,
-    };
-    const { setAccessibleDeck, getAccessibleDeck, getPatchAttempts } =
-      setupFetch(fetchOptions);
-    const { result } = renderHook(() => useDecks(), { wrapper });
-    await waitFor(() => expect(result.current.loading).toBe(false));
-    setAccessibleDeck({
-      id: deckId,
-      title: "Delete beside field conflict",
-      createdAt: "2026-05-12T00:00:00.000Z",
-      updatedAt: "2026-05-12T00:00:00.000Z",
-      slides: [
-        { id: "slide-1", content: "One", notes: "Old notes", layout: "title" },
-        { id: "slide-2", content: "Two", notes: "", layout: "content" },
-        { id: "slide-3", content: "Three", notes: "", layout: "content" },
-      ],
-    });
-    await act(async () => {
-      await result.current.reloadDecks();
-    });
+      };
+      act(() => {
+        result.current.updateSlide(
+          deckId,
+          "slide-3",
+          { notes: "Local notes" },
+          { persistence: "immediate" },
+        );
+      });
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(5_000);
+      });
 
-    act(() => {
-      result.current.updateSlide(
-        deckId,
-        "slide-1",
-        { notes: "Local notes" },
-        { persistence: "immediate" },
-      );
-    });
-    await waitFor(() =>
-      expect(getDeckSaveError(deckId)).toMatchObject({
-        errorCode: "slide_field_conflict",
-      }),
-    );
-
-    const onSaveFailed = vi.fn();
-    vi.useFakeTimers();
-    act(() => {
-      result.current.deleteSlides(deckId, ["slide-2"], onSaveFailed);
-    });
-    await act(async () => {
-      await vi.advanceTimersByTimeAsync(5_000);
-    });
-
-    expect(getAccessibleDeck()?.slides.map((slide) => slide.id)).toEqual([
-      "slide-1",
-      "slide-3",
-    ]);
-    expect(hasFailedDeckSave(deckId)).toBe(true);
-    expect(onSaveFailed).not.toHaveBeenCalled();
-
-    fetchOptions.slideFieldConflicts = {
-      deckId,
-      count: getPatchAttempts(deckId) + 1,
-      slideId: "slide-3",
-      field: "notes",
-      remoteValue: "Peer notes",
-    };
-    act(() => {
-      result.current.updateSlide(
-        deckId,
-        "slide-3",
-        { notes: "Local notes" },
-        { persistence: "immediate" },
-      );
-    });
-    await act(async () => {
-      await vi.advanceTimersByTimeAsync(5_000);
-    });
-
-    expect(getAccessibleDeck()?.slides[1]).toMatchObject({
-      id: "slide-3",
-      notes: "Peer notes",
-    });
-    expect(onSaveFailed).not.toHaveBeenCalled();
-  });
+      expect(getAccessibleDeck()?.slides[1]).toMatchObject({
+        id: "slide-3",
+        notes: "Peer notes",
+      });
+      expect(onSaveFailed).not.toHaveBeenCalled();
+    },
+  );
 
   it("retries a mixed content and metadata patch across an unrelated revision conflict", async () => {
     const deckId = "mixed-slide-revision-conflict-deck";
@@ -3259,49 +3312,54 @@ describe("DeckContext deck creation persistence", () => {
     expect(hasFailedDeckSave(deckId)).toBe(true);
   });
 
-  it("does not refetch or retry a non-revision 409", async () => {
-    const {
-      fetchMock,
-      setAccessibleDeck,
-      resolveDeferredPatch,
-      getPatchAttempts,
-    } = setupFetch({ deferredPatch: true });
-    const { result } = renderHook(() => useDecks(), { wrapper });
-    await waitFor(() => expect(result.current.loading).toBe(false));
+  it.each([false, true])(
+    "does not refetch or retry a non-revision 409 (shared form: %s)",
+    async (sharedConflicts) => {
+      const {
+        fetchMock,
+        setAccessibleDeck,
+        resolveDeferredPatch,
+        getPatchAttempts,
+      } = setupFetch({ deferredPatch: true, sharedConflicts });
+      const { result } = renderHook(() => useDecks(), { wrapper });
+      await waitFor(() => expect(result.current.loading).toBe(false));
 
-    const initial: Deck = {
-      id: "non-revision-conflict-deck",
-      title: "Non-revision conflict deck",
-      createdAt: "2026-05-12T00:00:00.000Z",
-      updatedAt: "2026-05-12T00:00:00.000Z",
-      slides: [{ id: "slide-1", content: "One", notes: "", layout: "title" }],
-    };
-    setAccessibleDeck(initial);
-    await act(async () => {
-      await result.current.reloadDecks();
-    });
+      const initial: Deck = {
+        id: sharedConflicts
+          ? "non-revision-conflict-shared-deck"
+          : "non-revision-conflict-deck",
+        title: "Non-revision conflict deck",
+        createdAt: "2026-05-12T00:00:00.000Z",
+        updatedAt: "2026-05-12T00:00:00.000Z",
+        slides: [{ id: "slide-1", content: "One", notes: "", layout: "title" }],
+      };
+      setAccessibleDeck(initial);
+      await act(async () => {
+        await result.current.reloadDecks();
+      });
 
-    act(() => {
-      result.current.updateSlide(
-        initial.id,
-        "slide-1",
-        { notes: "Changed" },
-        { persistence: "immediate" },
-      );
-    });
-    await waitFor(() => expect(getPatchAttempts(initial.id)).toBe(1));
-    const readsBeforeConflict = deckFetchCalls(fetchMock).length;
-    resolveDeferredPatch(409, "deck_write_conflict");
+      act(() => {
+        result.current.updateSlide(
+          initial.id,
+          "slide-1",
+          { notes: "Changed" },
+          { persistence: "immediate" },
+        );
+      });
+      await waitFor(() => expect(getPatchAttempts(initial.id)).toBe(1));
+      const readsBeforeConflict = deckFetchCalls(fetchMock).length;
+      resolveDeferredPatch(409, "deck_write_conflict");
 
-    await act(async () => {
-      await expect(result.current.flushDeckSave(initial.id)).rejects.toThrow(
-        "Failed to save deck",
-      );
-    });
+      await act(async () => {
+        await expect(result.current.flushDeckSave(initial.id)).rejects.toThrow(
+          "Failed to save deck",
+        );
+      });
 
-    expect(getPatchAttempts(initial.id)).toBe(1);
-    expect(deckFetchCalls(fetchMock)).toHaveLength(readsBeforeConflict);
-  });
+      expect(getPatchAttempts(initial.id)).toBe(1);
+      expect(deckFetchCalls(fetchMock)).toHaveLength(readsBeforeConflict);
+    },
+  );
 
   it("reverts a slide the server refuses for a reveal and keeps the refusal visible", async () => {
     const { setAccessibleDeck, getPatchAttempts } = setupFetch({
@@ -3701,16 +3759,18 @@ describe("DeckContext deck creation persistence", () => {
     });
 
     it.each([
-      [400, "slide_content_hash_required", false],
-      [403, "forbidden", true],
-      [404, "not_found", true],
-      [409, "deck_write_conflict", false],
+      [400, "slide_content_hash_required", false, false],
+      [403, "forbidden", true, false],
+      [404, "not_found", true, false],
+      [409, "deck_write_conflict", false, false],
+      [409, "deck_write_conflict", false, true],
     ])(
-      "fails a %i %s save once with a typed error (retryable: %s)",
-      async (status, errorCode, retryable) => {
+      "fails a %i %s save once with a typed error (retryable: %s, shared form: %s)",
+      async (status, errorCode, retryable, sharedConflicts) => {
         const { result, getPatchAttempts } = await renderWithDeck({
           patchStatus: status,
           patchResponse: { error: "Rejected", errorCode },
+          sharedConflicts,
         });
 
         vi.useFakeTimers();
@@ -3889,66 +3949,75 @@ describe("DeckContext deck creation persistence", () => {
     });
   });
 
-  it("hashes successive inline drafts from the last persisted draft", async () => {
-    window.history.pushState({}, "", "/deck/inline-draft-hash-deck");
-    const { fetchMock, setAccessibleDeck, getPatchAttempts } = setupFetch({
-      staleContentConflicts: true,
-    });
-    const { result } = renderHook(() => useDecks(), { wrapper });
-    await waitFor(() => expect(result.current.loading).toBe(false));
+  it.each([false, true])(
+    "hashes successive inline drafts from the last persisted draft (shared form: %s)",
+    async (sharedConflicts) => {
+      const deckId = sharedConflicts
+        ? "inline-draft-hash-shared-deck"
+        : "inline-draft-hash-deck";
+      window.history.pushState({}, "", `/deck/${deckId}`);
+      const { fetchMock, setAccessibleDeck, getPatchAttempts } = setupFetch({
+        staleContentConflicts: true,
+        sharedConflicts,
+      });
+      const { result } = renderHook(() => useDecks(), { wrapper });
+      await waitFor(() => expect(result.current.loading).toBe(false));
 
-    const initial: Deck = {
-      id: "inline-draft-hash-deck",
-      title: "Inline draft hash deck",
-      createdAt: "2026-05-12T00:00:00.000Z",
-      updatedAt: "2026-05-12T00:00:00.000Z",
-      slides: [
-        { id: "slide-1", content: "Before", notes: "", layout: "title" },
-      ],
-    };
-    setAccessibleDeck(initial);
-    await act(async () => {
-      await result.current.reloadDecks();
-    });
+      const initial: Deck = {
+        id: deckId,
+        title: "Inline draft hash deck",
+        createdAt: "2026-05-12T00:00:00.000Z",
+        updatedAt: "2026-05-12T00:00:00.000Z",
+        slides: [
+          { id: "slide-1", content: "Before", notes: "", layout: "title" },
+        ],
+      };
+      setAccessibleDeck(initial);
+      await act(async () => {
+        await result.current.reloadDecks();
+      });
 
-    await act(async () => {
-      result.current.updateSlide(
-        initial.id,
-        "slide-1",
-        { content: "Draft one" },
-        { preserveLocalState: true, persistence: "immediate" },
+      await act(async () => {
+        result.current.updateSlide(
+          initial.id,
+          "slide-1",
+          { content: "Draft one" },
+          { preserveLocalState: true, persistence: "immediate" },
+        );
+        await result.current.flushDeckSave(initial.id);
+      });
+      expect(getPatchAttempts(initial.id)).toBe(1);
+
+      setAccessibleDeck({
+        ...initial,
+        slides: [
+          { id: "slide-1", content: "Draft one", notes: "", layout: "title" },
+        ],
+      });
+      await act(async () => {
+        result.current.updateSlide(
+          initial.id,
+          "slide-1",
+          { content: "Draft two" },
+          { preserveLocalState: true, persistence: "immediate" },
+        );
+        await result.current.flushDeckSave(initial.id);
+      });
+
+      const patchCalls = fetchMock.mock.calls.filter(([url]) =>
+        requestString(url).includes("/_agent-native/actions/patch-deck"),
       );
-      await result.current.flushDeckSave(initial.id);
-    });
-    expect(getPatchAttempts(initial.id)).toBe(1);
-
-    setAccessibleDeck({
-      ...initial,
-      slides: [{ ...initial.slides[0]!, content: "Draft one" }],
-    });
-    await act(async () => {
-      result.current.updateSlide(
-        initial.id,
-        "slide-1",
-        { content: "Draft two" },
-        { preserveLocalState: true, persistence: "immediate" },
-      );
-      await result.current.flushDeckSave(initial.id);
-    });
-
-    const patchCalls = fetchMock.mock.calls.filter(([url]) =>
-      requestString(url).includes("/_agent-native/actions/patch-deck"),
-    );
-    expect(getPatchAttempts(initial.id)).toBe(2);
-    expect(actionCallBody(patchCalls[1]?.[1]).operations).toMatchObject([
-      {
-        op: "patch-slide",
-        slideId: "slide-1",
-        baseContentHash: hashSlideContent("Draft one"),
-      },
-    ]);
-    expect(hasFailedDeckSave(initial.id)).toBe(false);
-  });
+      expect(getPatchAttempts(initial.id)).toBe(2);
+      expect(actionCallBody(patchCalls[1]?.[1]).operations).toMatchObject([
+        {
+          op: "patch-slide",
+          slideId: "slide-1",
+          baseContentHash: hashSlideContent("Draft one"),
+        },
+      ]);
+      expect(hasFailedDeckSave(initial.id)).toBe(false);
+    },
+  );
 
   it("rebases the newest inline draft when stale content still matches its checkpoint", async () => {
     window.history.pushState({}, "", "/deck/inline-stale-rebase-deck");

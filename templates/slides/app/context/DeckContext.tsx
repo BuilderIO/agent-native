@@ -70,6 +70,7 @@ import { revealsAfterEdit } from "../lib/reveal-after-edit";
 import { mergeSlideContent } from "../lib/slide-content-merge";
 import { renderArtifactGrowth } from "../lib/slide-source-map";
 import { undoRevealForOps, type UndoReveal } from "../lib/undo-reveal";
+import { staleSaveCode } from "./stale-save-code";
 
 type GranularOp =
   | {
@@ -918,8 +919,9 @@ export class DeckSaveError extends Error {
       if ("status" in cause && typeof cause.status === "number") {
         this.status = cause.status;
       }
-      if ("errorCode" in cause && typeof cause.errorCode === "string") {
-        this.errorCode = cause.errorCode;
+      const errorCode = staleSaveCode(cause);
+      if (typeof errorCode === "string") {
+        this.errorCode = errorCode;
       } else if ("code" in cause && typeof cause.code === "string") {
         this.errorCode = cause.code;
       }
@@ -1311,12 +1313,7 @@ function nextDeckClientWrite(deckId: string) {
 }
 
 function isDeckRevisionConflict(error: unknown): boolean {
-  return Boolean(
-    error &&
-    typeof error === "object" &&
-    "errorCode" in error &&
-    error.errorCode === "deck_revision_conflict",
-  );
+  return staleSaveCode(error) === "deck_revision_conflict";
 }
 
 function didRefreshDeckRevision(error: unknown): boolean {
@@ -2381,12 +2378,7 @@ function drainPendingDeckOps(
             // rejecting keeps flushes waiting on this request from failing.
             const landedFirst =
               opsBehindActive !== null &&
-              Boolean(
-                err &&
-                typeof err === "object" &&
-                "errorCode" in err &&
-                err.errorCode === "slide_content_stale",
-              );
+              staleSaveCode(err) === "slide_content_stale";
             if (landedFirst) return false;
             if (!controller?.signal.aborted) {
               console.error(`Failed to keepalive save deck ${deckId}:`, err);
@@ -2535,12 +2527,7 @@ function drainPendingDeckOps(
         return;
       }
       const handledConflict =
-        Boolean(
-          err &&
-          typeof err === "object" &&
-          "errorCode" in err &&
-          err.errorCode === "slide_content_stale",
-        ) ||
+        staleSaveCode(err) === "slide_content_stale" ||
         isDeckRevisionConflict(err) ||
         isFullReplaceConflict(err) ||
         slideNotFoundIds(err).size > 0;
@@ -2549,12 +2536,7 @@ function drainPendingDeckOps(
       }
       const pending = pendingOpsQueue.get(deckId) ?? [];
       const pendingHandlers = pendingPersistedResultHandlers.get(deckId) ?? [];
-      if (
-        err &&
-        typeof err === "object" &&
-        "errorCode" in err &&
-        err.errorCode === "slide_content_stale"
-      ) {
+      if (staleSaveCode(err) === "slide_content_stale") {
         let canRetryPendingOps = true;
         if (replayedByKeepalive && pending[0]?.op !== "full-replace") {
           if (pending.length > 0) pendingOpsQueue.set(deckId, pending);
@@ -2570,7 +2552,11 @@ function drainPendingDeckOps(
           canRetryPendingOps = latest !== null;
           if (latest) rememberDeckServerRevision(deckId, latest);
           const details =
-            "details" in err && err.details && typeof err.details === "object"
+            err &&
+            typeof err === "object" &&
+            "details" in err &&
+            err.details &&
+            typeof err.details === "object"
               ? (err.details as Record<string, unknown>)
               : undefined;
           const attemptedContentSlideIds = new Set(
@@ -2935,10 +2921,7 @@ function drainPendingDeckOps(
       }
 
       if (
-        err &&
-        typeof err === "object" &&
-        "errorCode" in err &&
-        err.errorCode === "slide_field_stale" &&
+        staleSaveCode(err) === "slide_field_stale" &&
         ops[0]?.op !== "full-replace"
       ) {
         if (replayedByKeepalive && pending[0]?.op !== "full-replace") {
@@ -2956,7 +2939,11 @@ function drainPendingDeckOps(
         }
 
         const details =
-          "details" in err && err.details && typeof err.details === "object"
+          err &&
+          typeof err === "object" &&
+          "details" in err &&
+          err.details &&
+          typeof err.details === "object"
             ? (err.details as Record<string, unknown>)
             : undefined;
         const slideId =
@@ -5803,8 +5790,7 @@ export function DeckProvider({
           const staleContentConflict =
             error &&
             typeof error === "object" &&
-            (("errorCode" in error &&
-              error.errorCode === "slide_content_stale") ||
+            (staleSaveCode(error) === "slide_content_stale" ||
               ("status" in error && error.status === 409));
           return {
             status: "unresolved",
