@@ -1505,6 +1505,7 @@ interface AgentKitSurfaceContextValue {
   onComposerSubmissionPendingChange: (pending: boolean) => void;
   isThinkingVisibleInTranscript: boolean;
   contextItems: AgentChatContextItem[];
+  readContextItems: () => AgentChatContextItem[];
   providerContextItems: { current: readonly AgentChatContextItem[] };
   suggestions: AgentSuggestionInput[];
   showSuggestions: boolean;
@@ -2319,6 +2320,15 @@ const AgentKitAssistantChatBody = forwardRef<
   const selfStagedContextItemsRef = useRef<
     readonly AgentChatContextItem[] | null
   >(null);
+  const readContextItems = useCallback(
+    () =>
+      filterAgentChatContextItems(
+        getAgentChatContextState().items,
+        props.contextNamespace,
+        threadId,
+      ),
+    [props.contextNamespace, threadId],
+  );
   // Items the composer provider owns; the composer surface keeps this current so
   // the staging check counts what a submit would also send.
   const providerContextItems = useRef<readonly AgentChatContextItem[]>([]);
@@ -3301,6 +3311,7 @@ const AgentKitAssistantChatBody = forwardRef<
         composerOptions.engine ??
         options.recoveryEngine ??
         props.selectedEngine;
+      const stagedContextItems = readContextItems();
       const messageWithContext = (
         pendingSelection: typeof pendingSelectionRef.current,
       ) =>
@@ -3313,7 +3324,7 @@ const AgentKitAssistantChatBody = forwardRef<
                 : [
                     composerOptions.composerModeContext,
                     formatAgentChatContextItemsForPrompt(
-                      composerOptions.contextItems ?? contextItems,
+                      composerOptions.contextItems ?? stagedContextItems,
                     ),
                     pendingSelectionPromptContext(pendingSelection),
                   ]
@@ -3322,7 +3333,7 @@ const AgentKitAssistantChatBody = forwardRef<
             );
       const clearSentContextItems = () => {
         const isSent = (item: AgentChatContextItem) =>
-          contextItems.some(
+          stagedContextItems.some(
             (sent) =>
               sent.key === item.key && sent.stagingId === item.stagingId,
           );
@@ -3704,7 +3715,7 @@ const AgentKitAssistantChatBody = forwardRef<
       }
     },
     [
-      contextItems,
+      readContextItems,
       controller,
       control,
       threadId,
@@ -3832,7 +3843,7 @@ const AgentKitAssistantChatBody = forwardRef<
               : [
                   submittedComposerOptions.composerModeContext,
                   formatAgentChatContextItemsForPrompt(
-                    submittedComposerOptions.contextItems ?? contextItems,
+                    submittedComposerOptions.contextItems ?? readContextItems(),
                   ),
                   pendingSelectionPromptContext(currentPendingSelection),
                 ]
@@ -4007,7 +4018,7 @@ const AgentKitAssistantChatBody = forwardRef<
     [
       acquireSubmission,
       beginSubmittedMessage,
-      contextItems,
+      readContextItems,
       control,
       dispatch,
       fileStorageConfigured,
@@ -4136,8 +4147,9 @@ const AgentKitAssistantChatBody = forwardRef<
       const selectionHydration = pendingSelectionHydrationRef.current;
       const currentPendingSelection = pendingSelectionRef.current;
       const selectionRevision = selectionRevisionRef.current;
+      const sentContextItems = readContextItems();
       const context = [
-        formatAgentChatContextItemsForPrompt(contextItems),
+        formatAgentChatContextItemsForPrompt(sentContextItems),
         pendingSelectionPromptContext(currentPendingSelection),
       ]
         .filter(Boolean)
@@ -4332,7 +4344,7 @@ const AgentKitAssistantChatBody = forwardRef<
         // Matched by staging identity as well as key, so a replacement staged while this
         // send was in flight survives the cleanup.
         const isSent = (item: AgentChatContextItem) =>
-          contextItems.some(
+          sentContextItems.some(
             (sent) =>
               sent.key === item.key && sent.stagingId === item.stagingId,
           );
@@ -4366,7 +4378,7 @@ const AgentKitAssistantChatBody = forwardRef<
     },
     [
       beginNoticeAttempt,
-      contextItems,
+      readContextItems,
       control,
       isRestoring,
       props.composerDisabled,
@@ -4976,7 +4988,7 @@ const AgentKitAssistantChatBody = forwardRef<
       canStageComposerContextItem: (item) => {
         const scopedKey = `${item.key}:${threadId}`;
         return composerContextFits([
-          ...[...contextItems, ...providerContextItems.current].filter(
+          ...[...readContextItems(), ...providerContextItems.current].filter(
             (candidate) => candidate.key !== scopedKey,
           ),
           { ...item, key: scopedKey, targetThreadId: threadId },
@@ -5008,7 +5020,7 @@ const AgentKitAssistantChatBody = forwardRef<
       },
       removeComposerContextItem: removeContextItem,
       clearComposerContextItems: () => {
-        for (const item of contextItems) removeContextItem(item.key);
+        for (const item of readContextItems()) removeContextItem(item.key);
       },
       sendRecoveryMessage: (text, recoveryAction, images) =>
         sendRecoveryMessage(text, recoveryAction, images),
@@ -5034,7 +5046,7 @@ const AgentKitAssistantChatBody = forwardRef<
       },
     }),
     [
-      contextItems,
+      readContextItems,
       implementPlan,
       props.apiUrl,
       props.browserTabId,
@@ -5090,6 +5102,7 @@ const AgentKitAssistantChatBody = forwardRef<
     onComposerSubmissionPendingChange: setComposerSubmissionPending,
     isThinkingVisibleInTranscript,
     contextItems,
+    readContextItems,
     providerContextItems,
     selectionLength,
     suggestions: suggestions ?? [],
@@ -5875,6 +5888,7 @@ function AgentKitComposerSurface({
   bounceSetupCard,
   onComposerSetupRequiredChange,
   contextItems,
+  readContextItems,
   providerContextItems,
   selectionLength,
   prefillRevision,
@@ -5914,6 +5928,7 @@ function AgentKitComposerSurface({
   bounceSetupCard: () => void;
   onComposerSetupRequiredChange: (required: boolean) => void;
   contextItems: AgentChatContextItem[];
+  readContextItems: () => AgentChatContextItem[];
   providerContextItems: { current: readonly AgentChatContextItem[] };
   selectionLength: number | null;
   prefillRevision: number;
@@ -6073,10 +6088,19 @@ function AgentKitComposerSurface({
       validateSubmission: assertCurrentSubmission,
       validateSubmissionScope: assertSubmissionScope,
     };
+    const stagedContextItems = [
+      ...readContextItems(),
+      ...visibleProviderContextItems,
+    ];
     const captured = snapshotComposerContextItems(
       mergeHiddenComposerContextItems(
-        options.contextItems ?? visibleContextItems,
-        composerContextItems.hidden,
+        options.contextItems ?? stagedContextItems,
+        partitionComposerContextItemsForComposer(
+          stagedContextItems,
+          props.hiddenComposerContextItemKeys,
+          props.contextNamespace,
+          threadId,
+        ).hidden,
       ),
     );
     let prepared: AssistantChatComposerContext["contextItems"] | undefined;

@@ -1454,6 +1454,34 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(chatMocks.composerProps.contextItems).toEqual([]);
   });
 
+  it("does not send an item removed before its removal has rendered", async () => {
+    const ref = createRef<AssistantChatHandle>();
+    await mount(baseProps(), ref);
+    const handle = ref.current;
+    if (!handle) throw new Error("chat handle is not mounted");
+    await act(async () => {
+      handle.setComposerContextItem(
+        { key: "kept", title: "Kept", context: "Kept reference" },
+        { focus: false },
+      );
+      handle.setComposerContextItem(
+        { key: "removed", title: "Removed", context: "Removed reference" },
+        { focus: false },
+      );
+    });
+    const { onRemoveContextItem, onSubmit } = chatMocks.composerProps;
+
+    await act(async () => {
+      onRemoveContextItem("removed");
+      await onSubmit("Use the reference", [], [], { intent: "immediate" });
+    });
+
+    const sent = chatMocks.control.sendMessage.mock.calls[0]?.[0];
+    if (!sent) throw new Error("nothing was sent");
+    expect(sent.text).toContain("Kept reference");
+    expect(sent.text).not.toContain("Removed reference");
+  });
+
   it("restaging a read-back item during an in-flight send keeps the replacement", async () => {
     const ref = createRef<AssistantChatHandle>();
     await mount(baseProps(), ref);
