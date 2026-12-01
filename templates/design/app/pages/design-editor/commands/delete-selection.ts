@@ -284,8 +284,11 @@ export function runDeleteSelection({
     const root =
       containedMain ??
       (parent ? linkedComponentRootForNode(parent, projection) : null);
+    if (node.dataAttributes["data-agent-native-locked"] === "true") return [];
     while (parent) {
       if (selectedIds.has(parent.dataAttributes["data-agent-native-node-id"]))
+        return [];
+      if (parent.dataAttributes["data-agent-native-locked"] === "true")
         return [];
       parent = projection.nodes.find(
         (ancestor) => ancestor.id === parent!.parentId,
@@ -601,6 +604,15 @@ export function runDeleteSelection({
           (node) =>
             !collectCodeLayerAncestors(tree, node.id).some((ancestorId) =>
               selectedNodeIds.has(ancestorId),
+            ),
+        )
+        .filter(
+          (node) =>
+            ![node.id, ...collectCodeLayerAncestors(tree, node.id)].some(
+              (id) =>
+                nodesById.get(id)?.dataAttributes[
+                  "data-agent-native-locked"
+                ] === "true",
             ),
         )
         .sort((a, b) => (b.source?.start ?? 0) - (a.source?.start ?? 0));
