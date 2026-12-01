@@ -820,6 +820,8 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription:
+      "One HTML file; external assets may require a connection.",
     livePreview: {
       share: "Share live preview",
       instructions:
@@ -1222,6 +1224,7 @@ export default {
     signInToRequestAccessTitle: "Sign in to request access",
     signInToRequestAccessDescription:
       "Sign in or create an account to request access from the owner.",
+    designLoadFailed: "Could not load this design.",
     accessCheckFailed: "Could not check access to this design.",
     retryAccessCheck: "Try again",
     saveAsTemplate: "Save as template…",
@@ -1250,6 +1253,10 @@ export default {
       help: "Help",
       docs: "Docs",
       joinDiscord: "Join Discord",
+    },
+    versionHistory: {
+      loadListError: "Couldn't load version history",
+      loadVersionError: "Couldn't load this version",
     },
     fileMenu: {
       pendingEditsBlocked:

@@ -269,7 +269,7 @@ export function ColumnFillProvider({
           }}
         />
       ) : null}
-      <span className="sr-only" role="status" aria-live="polite">
+      <span className="sr-only" role="status">
         {announcement}
       </span>
     </ColumnFillContext.Provider>

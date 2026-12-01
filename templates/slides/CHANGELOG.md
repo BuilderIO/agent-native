@@ -3,6 +3,18 @@
 All notable user-facing changes to Agent-Native Slides are documented here. Open it any
 time from the command menu (Cmd+K → "What's new").
 
+## 2026-11-29
+
+### Fixed
+
+- Deleted-slide Undo toast now disappears after you undo from the keyboard, the presenter timer keeps counting through delayed ticks, and a deck title typed with pauses undoes in one step
+
+## 2026-11-27
+
+### Added
+
+- Agents connected to Slides through MCP can now find and use its tools for comments, imports, exports, templates, deck versions, share links, images and design systems, and they ask you first before deleting a design system, revoking a share link or replacing a deck's slides with an imported PowerPoint.
+
 ## 2026-11-24
 
 ### Added
@@ -1470,26 +1482,5 @@ time from the command menu (Cmd+K → "What's new").
 ### Fixed
 
 - Mobile layouts no longer stack a desktop header under the navigation bar.
-
-## 2026-07-03
-
-### Added
-
-- See the AI working with you: when the agent edits a slide it now shows up as a live collaborator with a presence avatar, an editing indicator, and a highlight on what it just changed
-
-### Improved
-
-- Design system setup now indexes Figma, code, and design.md sources through Builder DSI.
-- Slide editing has direct style controls for selected elements.
-- Slide editing now keeps thumbnails, speaker notes, styling, and the canvas in stable resizable panes with cleaner top controls.
-- Undo/redo is now precise and safe with collaborators: it only reverts your own changes, never a teammate's or the AI's, and unsaved edits flush when you close the tab
-
-## 2026-06-30
-
-### Fixed
-
-- Deck thumbnails collapse cleanly to one column when the chat pane narrows the deck list.
-- PowerPoint downloads now keep slide text editable while preserving the rendered layout for Google Slides imports.
-- Unavailable decks open in a cleaner full-height centered state.
 
 For the full list of updates, see the [changelog folder](./changelog/).

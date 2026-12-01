@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, fail } from "@agent-native/core/action";
 import { resolveAccess } from "@agent-native/core/sharing";
 import { z } from "zod";
 
@@ -14,6 +14,10 @@ import {
   trySaveExportFile,
 } from "../server/lib/design-export.js";
 import { readDesignFilesInEditorOrder } from "../server/lib/design-file-order.js";
+import {
+  injectSavedTweakStyle,
+  savedTweakCssVars,
+} from "../server/lib/export-tweaks.js";
 import { isBoardFile } from "../shared/board-file.js";
 import "../server/db/index.js";
 
@@ -39,6 +43,7 @@ export default defineAction({
   schema: z.object({
     id: z.string().describe("Design ID to export"),
   }),
+  mcpTool: "search",
   run: trackZipExportFailures(async ({ id }, ctx, facts) => {
     const access = await resolveAccess("design", id);
     if (!access) throw new Error(`Design not found: ${id}`);
@@ -54,6 +59,14 @@ export default defineAction({
     const JSZip = (await import("jszip")).default;
     const zip = new JSZip();
 
+    let tweakCssVars: Record<string, string> = {};
+    let tweakWarning: string | undefined;
+    try {
+      tweakCssVars = savedTweakCssVars(row.data);
+    } catch (error) {
+      tweakWarning = error instanceof Error ? error.message : String(error);
+    }
+
     const readme = [
       `# ${row.title}`,
       "",
@@ -61,6 +74,7 @@ export default defineAction({
       "",
       `Project Type: ${row.projectType}`,
       `Exported: ${new Date().toISOString()}`,
+      ...(tweakWarning ? ["", `Warning: ${tweakWarning}`] : []),
       "",
       "## Files",
       "",
@@ -69,14 +83,26 @@ export default defineAction({
 
     zip.file(`${METADATA_ARCHIVE_DIR}/README.md`, readme);
 
+    const archivePaths = new Map<string, string>();
     for (const [index, file] of exportFiles.entries()) {
       const filename = safeArchivePath(
         file.filename,
         `design-file-${index + 1}.txt`,
       );
+      const previous = archivePaths.get(filename);
+      if (previous !== undefined) {
+        fail(
+          `Cannot export design: "${previous}" and "${file.filename}" both map to the same archive path "${filename}".`,
+          { errorCode: "export_archive_path_collision", statusCode: 422 },
+        );
+      }
+      archivePaths.set(filename, file.filename);
       const content =
         file.fileType === "html"
-          ? injectHiddenLayerExportStyle(file.content ?? "")
+          ? injectSavedTweakStyle(
+              injectHiddenLayerExportStyle(file.content),
+              tweakCssVars,
+            )
           : (file.content ?? "");
       zip.file(filename, content);
     }
@@ -106,6 +132,7 @@ export default defineAction({
       zipBase64,
       filename,
       ...saveResult,
+      ...(tweakWarning ? { tweakWarning } : {}),
       fileCount: exportFiles.length,
     };
   }),

@@ -1,0 +1,27 @@
+// @vitest-environment happy-dom
+
+import { describe, expect, it } from "vitest";
+
+import {
+  routePathname,
+  scrubUrl,
+} from "../../../../packages/core/src/client/url-scrub.js";
+import { shouldCaptureContentPath } from "./content-tracking";
+
+const TOKEN = "q0F3m9ZkVbT2yLx8Wc5Rn1Hd7Ps4Ju6Ge0Ai3Ko9Mt2";
+
+describe("Content's analytics on a form's link page", () => {
+  it("records no session replay or page content there", () => {
+    expect(shouldCaptureContentPath(`/form/${TOKEN}`)).toBe(false);
+    expect(shouldCaptureContentPath(`/content/form/${TOKEN}/`)).toBe(false);
+    expect(shouldCaptureContentPath("/page/doc-1")).toBe(true);
+    expect(shouldCaptureContentPath("/form")).toBe(true);
+  });
+
+  it("sends the link page's path without its token in page views and error reports", () => {
+    expect(routePathname(`/form/${TOKEN}`)).toBe("/form/:id");
+    expect(
+      scrubUrl(`https://content.example/form/${TOKEN}`, { routePath: true }),
+    ).not.toContain(TOKEN);
+  });
+});

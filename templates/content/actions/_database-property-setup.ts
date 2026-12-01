@@ -338,9 +338,9 @@ function applyOptionEdits(
  * empty") names no option. Each person's own view filters are theirs and
  * aren't checked.
  */
-async function assertRemovedOptionsUnused(
+export async function assertRemovedOptionsUnused(
   tx: Db,
-  context: MutationContext,
+  context: Pick<MutationContext, "database">,
   definition: Definition,
   nextOptions: DocumentPropertyOptions,
 ) {

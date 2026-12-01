@@ -20,7 +20,7 @@ type MarqueeProfilerReceipt = {
   finalSelectionIds: string[];
   firstBridgeMessageAt: number | null;
   finalSelectionAt: number | null;
-  host: Record<string, number>;
+  host: Partial<Record<string, number>>;
   bridge: Record<string, number>;
   collectionRequests: CollectionRequestProbe[];
 };
@@ -512,7 +512,7 @@ test("a Cmd-marquee across a large screen and a small one scans each crossed scr
     ]),
   );
   expect(profiler.bridge.domScans).toBe(4);
-  expect(profiler.host.captureCurrentSelection).toBeLessThanOrEqual(2);
+  expect(profiler.host.captureCurrentSelection ?? 0).toBeLessThanOrEqual(2);
   // The probe only records a counter once it is hit, so absent means none.
   expect(profiler.host.buildCodeLayerProjection ?? 0).toBeLessThanOrEqual(4);
   await app.settled();

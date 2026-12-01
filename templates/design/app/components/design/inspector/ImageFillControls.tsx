@@ -4,6 +4,7 @@ import { useFileUploadStatus } from "@agent-native/core/client/uploads";
 import { FileStorageSetupPopover } from "@agent-native/toolkit/app/chat/FileStorageSetupPopover";
 import { IconX } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
+import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -369,6 +370,16 @@ export function ImageFillControls({
       activeUploadRequestIdRef.current === uploadRequestId &&
       (latestUploadTargetKeyRef.current ??
         fallbackUploadTargetKeyRef.current) === uploadTargetKey;
+    const reportFailure = (message: string) => {
+      if (!isLatestImageUpload(uploadTargetKey, uploadRequestId)) return;
+      if (isCurrentLocalUpload()) {
+        setUploadError(message);
+        return;
+      }
+      toast.error(t("designEditor.import.errors.uploadFailed"), {
+        description: message,
+      });
+    };
     setUploadingImage(true);
     setUploadError(null);
     try {
@@ -396,25 +407,15 @@ export function ImageFillControls({
           );
         }
       } else {
-        if (
-          isCurrentLocalUpload() &&
-          isLatestImageUpload(uploadTargetKey, uploadRequestId)
-        ) {
-          setUploadError(
-            result.error ||
-              "File storage is not configured. Connect an upload provider before using local images.",
-          );
-        }
-      }
-    } catch (error) {
-      if (
-        isCurrentLocalUpload() &&
-        isLatestImageUpload(uploadTargetKey, uploadRequestId)
-      ) {
-        setUploadError(
-          error instanceof Error ? error.message : t("common.genericError"),
+        reportFailure(
+          result.error ||
+            "File storage is not configured. Connect an upload provider before using local images.",
         );
       }
+    } catch (error) {
+      reportFailure(
+        error instanceof Error ? error.message : t("common.genericError"),
+      );
     } finally {
       finishImageUpload(uploadTargetKey, uploadRequestId);
       if (isCurrentLocalUpload()) {

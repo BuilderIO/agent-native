@@ -199,7 +199,7 @@ function googleThinkingBudget(effort: string) {
   return -1;
 }
 
-function gemini3ThinkingLevel(effort: string): string {
+function geminiThinkingLevel(effort: string): string {
   if (effort === "low") return "low";
   if (effort === "medium") return "medium";
   return "high";
@@ -533,14 +533,13 @@ class AISDKEngine implements AgentEngine {
           reasoning: { effort: reasoningEffort },
         };
       } else if (this.provider === "google") {
-        // Gemini 3.x models reject thinkingBudget — they require thinkingLevel.
         // Gemini 2.5.x models use thinkingBudget (integer token count or -1).
-        const isGemini3 = /^gemini-3/.test(opts.model);
+        const usesGeminiThinkingLevel = /^gemini-[34]/.test(opts.model);
         const thinkingBudget = googleThinkingBudget(reasoningEffort);
         providerOpts.google = {
           ...((providerOpts.google as object) ?? {}),
-          thinkingConfig: isGemini3
-            ? { thinkingLevel: gemini3ThinkingLevel(reasoningEffort) }
+          thinkingConfig: usesGeminiThinkingLevel
+            ? { thinkingLevel: geminiThinkingLevel(reasoningEffort) }
             : {
                 thinkingBudget:
                   thinkingBudget > 0

@@ -388,6 +388,8 @@ const database = {
   checksOnly: "عمليات التحقق فقط",
   pushed: "تم الدفع",
   ready: "جاهز",
+  openFullScreen: "فتح بملء الشاشة",
+  closeFullScreen: "إغلاق ملء الشاشة",
   openAsFullPage: "فتح كصفحة كاملة",
   pick: "واختيار",
   addAStatusSelectMultiSelectOrCheckboxPropertyToGroup:
@@ -772,6 +774,8 @@ const editor = {
     "بعض التفاصيل في هذه الصفحة تأتي من قاعدة بيانات {{name}} في Notion وهي للعرض فقط هنا.",
   syncedPageSourceUnreadable: "تعذّر التحقق من مصدر هذه الصفحة.",
   syncedPageCheckAgain: "إعادة المحاولة",
+  localFileMissing:
+    "لم يعد الملف متاحًا. نُقل أو حُذف على القرص، لذلك لا يمكن تعديل هذه الصفحة.",
   textColor: "لون النص",
   resizeColumns: "تغيير حجم الأعمدة",
   backgroundColor: "لون الخلفية",
@@ -1108,6 +1112,8 @@ const editor = {
     noMatchingOptions: "لا توجد خيارات مطابقة",
     noMatchingPropertyTypes: "لا توجد أنواع عقارات مطابقة",
     typeChangeUnavailable: "لا يمكن تغيير نوع الخاصية لحماية القيم الحالية.",
+    propertyChangedElsewhere:
+      "تغيّرت هذه الخاصية في مكان آخر، لذا لم يُحفظ تغييرك. تظهر الآن أحدث إعداداتها.",
     notMappedToBuilder: "لم يتم تعيينه إلى Builder.",
     onlyBlocksPropertyWarning:
       "هذه هي خاصية الكتل الوحيدة الموجودة في هذا النوع من الكائنات. سيؤدي هذا إلى حذف المحتوى الرئيسي (النص) لجميع الكائنات من هذا النوع.",
@@ -1213,6 +1219,12 @@ const editor = {
     collapsibleBlockDescription: "كتلة قابلة للطي",
     database: "المجموعة",
     databaseDescription: "مجموعة مضمنة في هذه الصفحة",
+    linkedView: "عرض مرتبط لمجموعة",
+    linkedViewDescription: "اعرض مجموعة موجودة هنا بعلامات تبويب خاصة بها",
+    linkedViewSearch: "ابحث في المجموعات…",
+    linkedViewLoading: "جارٍ تحميل المجموعات…",
+    linkedViewLoadFailed: "تعذر تحميل المجموعات",
+    linkedViewEmpty: "لم يتم العثور على مجموعات",
     collectionInline: "مجموعة — مضمنة",
     collectionInlineDescription: "إضافة مجموعة داخل هذه الصفحة",
     collectionFullPage: "مجموعة — صفحة كاملة",
@@ -1784,6 +1796,25 @@ const history = {
   historyGroupGitHub: "تمت المزامنة من GitHub",
   historyGroupOperation: "عملية",
   historyGroupRestore: "استعادة",
+  historyGroupUndo: "تراجع",
+  historyGroupAgentUndo: "تراجع الوكيل",
+  historyViewChanges: "عرض التغييرات",
+  historyChangesLoadError: "تعذر تحميل هذه التغييرات.",
+  historyChangesNone: "لا توجد تغييرات لعرضها.",
+  historyChangesInParts:
+    "عدّل شخص آخر الصفحة في الأثناء، لذا تظهر هذه التغييرات على أجزاء.",
+  historyChangesMore: "يتم عرض أول 100 تغيير.",
+  historyUndoChanges: "تراجع عن هذه التغييرات",
+  historyUndoingChanges: "جارٍ التراجع…",
+  historyUndoTooMany:
+    "التغييرات كثيرة جدًا للتراجع عنها دفعة واحدة. استعد نقطة حفظ بدلًا من ذلك.",
+  historyUndoFailed: "تعذر التراجع عن هذه التغييرات.",
+  historyChangesUndone: "تم التراجع عن التغييرات.",
+  historyUndoAlreadyDone: "تم التراجع عن هذه التغييرات بالفعل.",
+  historyUndoPartly:
+    "تم التراجع، باستثناء الكتل التي عدّلها أحدهم بعد ذلك، فهي تبقى كما هي. إليك ما فعلته هذه التغييرات بها.",
+  historyUndoNothing:
+    "لم يتم التراجع عن شيء: عدّل أحدهم كل كتلة متغيرة بعد ذلك، لذا تبقى كما هي. إليك ما فعلته هذه التغييرات بها.",
   historyLoadError: "تعذر تحميل سجل الإصدارات.",
   historyLoadMore: "تحميل المزيد",
   historyLinkedLocalRestoreUnavailable:
@@ -1997,6 +2028,9 @@ const overrides = {
     pageMissing: "هذه الصفحة غير موجودة",
     pageInTrash: "هذه الصفحة في المهملات",
     pageInTrashAskOwner: "اطلب من المالك استعادتها.",
+    pageInTrashFileDeleted:
+      "حُذف ملفها أو نُقل خارج المجلد، لذلك نُقلت هذه الصفحة إلى المهملات. استعادتها لن تعيد إنشاء الملف.",
+    localFileGone: "لم يعد الملف متاحًا",
     openTrash: "فتح المهملات",
     goToMyPages: "الانتقال إلى صفحاتي",
     noPageDescription: "اختر صفحة من الشريط الجانبي أو أنشئ واحدة جديدة.",
