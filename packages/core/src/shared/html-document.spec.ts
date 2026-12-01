@@ -38,4 +38,19 @@ describe("injectDocumentMarkup", () => {
       `<html><head>${sourceScript}${comment}<meta content="</head>"><title>screen</title><script>$&</script></head><body></body></html>`,
     );
   });
+  it("leaves a fragment untouched when the requested closing tag is required", () => {
+    const html = '<body><script>const quoted="</head>"</script></body>';
+    expect(
+      injectDocumentMarkup(html, "<meta>", {
+        target: "head",
+        onlyIfTargetExists: true,
+      }),
+    ).toBe(html);
+    expect(
+      injectDocumentMarkup("<head></head>", "<meta>", {
+        target: "head",
+        onlyIfTargetExists: true,
+      }),
+    ).toBe("<head><meta></head>");
+  });
 });

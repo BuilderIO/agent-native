@@ -1,6 +1,6 @@
 name: Design E2E (browser)
 
-run-name: Design retired duplicate source cache release
+run-name: Design Duplicate and Undo with early preview revision
 
 on:
   workflow_dispatch: {}
