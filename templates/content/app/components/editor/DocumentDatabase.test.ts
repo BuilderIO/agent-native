@@ -101,7 +101,10 @@ import {
   normalizeClientDatabaseRowDensity,
   normalizeClientDatabaseViewConfig,
   orderDatabasePropertiesForView,
+  databaseRowBatches,
+  databaseRowSelectionRange,
   pruneDatabaseRowSelection,
+  setDatabaseRowsSelection,
   reconcileDatabaseViewSelection,
   reorderDatabaseView,
   reorderDatabaseViewProperty,
@@ -2377,6 +2380,63 @@ describe("database item preview", () => {
     );
     const emptySelection: string[] = [];
     expect(pruneDatabaseRowSelection(emptySelection, [])).toBe(emptySelection);
+  });
+
+  it("shift-selects the displayed rows between the last toggled row and the clicked one", () => {
+    const row = (itemId: string, groupId: string | null = null) => ({
+      itemId,
+      groupId,
+    });
+    const order = ["a", "b", "c", "d", "e"].map((id) => row(id));
+
+    expect(databaseRowSelectionRange(order, row("b"), row("d"))).toEqual([
+      "b",
+      "c",
+      "d",
+    ]);
+    expect(databaseRowSelectionRange(order, row("d"), row("b"))).toEqual([
+      "b",
+      "c",
+      "d",
+    ]);
+    expect(databaseRowSelectionRange(order, row("gone"), row("c"))).toEqual([
+      "c",
+    ]);
+
+    const grouped = [
+      row("a", "todo"),
+      row("b", "todo"),
+      row("c", "todo"),
+      row("a", "done"),
+      row("d", "done"),
+      row("e", "done"),
+    ];
+    expect(
+      databaseRowSelectionRange(grouped, row("a", "todo"), row("e", "done")),
+    ).toEqual(["a", "b", "c", "a", "d", "e"]);
+    expect(
+      databaseRowSelectionRange(grouped, row("b", "todo"), row("a", "done")),
+    ).toEqual(["b", "c", "a"]);
+    expect(
+      databaseRowSelectionRange(grouped, row("a", "gone"), row("d", "done")),
+    ).toEqual(["d"]);
+
+    expect(setDatabaseRowsSelection(["e", "b"], ["b", "c", "c"], true)).toEqual(
+      ["e", "b", "c"],
+    );
+    expect(
+      setDatabaseRowsSelection(["a", "b", "c"], ["b", "c"], false),
+    ).toEqual(["a"]);
+  });
+
+  it("splits a bulk edit into batches the server accepts", () => {
+    const rows = Array.from({ length: 250 }, (_, index) => index);
+
+    expect(databaseRowBatches(rows).map((batch) => batch.length)).toEqual([
+      100, 100, 50,
+    ]);
+    expect(databaseRowBatches(rows).flat()).toEqual(rows);
+    expect(databaseRowBatches([])).toEqual([]);
   });
 
   it("keeps bulk-editable selected row properties to editable non-computed fields", () => {

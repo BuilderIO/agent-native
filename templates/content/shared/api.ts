@@ -1539,6 +1539,8 @@ export interface DuplicateDatabaseItemRequest {
   title?: string;
 }
 
+export const DATABASE_ROW_BATCH_LIMIT = 100;
+
 export interface DatabaseItemsBatchRequest {
   databaseId?: string;
   documentId?: string;
