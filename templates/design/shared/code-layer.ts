@@ -3629,23 +3629,26 @@ function cachedProjectionBuild(
   return build;
 }
 
-const pinnedDocumentsByOwner = new Map<string, ReadonlySet<string>>();
+const pinnedDocumentsByOwner = new Map<string, ReadonlyMap<string, string>>();
 
 // An open editor re-projects its screens from dozens of call sites and already
 // holds their projections, so evicting their builds frees little and costs a
 // full parse on the next read. The owner replaces its set as screens change.
 export function pinCodeLayerDocuments(
   owner: string,
-  documents: Iterable<string>,
+  documents: Iterable<{ html: string; source?: CodeLayerSource }>,
 ): void {
-  const pinned = new Set(documents);
+  const pinned = new Map<string, string>();
+  for (const { html, source } of documents) {
+    pinned.set(projectionSourceKey(source ?? { kind: "inline-html" }), html);
+  }
   if (pinned.size > 0) pinnedDocumentsByOwner.set(owner, pinned);
   else pinnedDocumentsByOwner.delete(owner);
 }
 
-function isPinnedDocument(html: string): boolean {
+function isPinnedDocument(html: string, sourceKey: string): boolean {
   for (const pinned of pinnedDocumentsByOwner.values()) {
-    if (pinned.has(html)) return true;
+    if (pinned.get(sourceKey) === html) return true;
   }
   return false;
 }
@@ -3666,7 +3669,6 @@ function storeProjectionBuild(
   );
   projectionCacheChars += projectionCacheEntryChars(html, sourceKey);
   evict: for (const [oldestHtml, oldestBySource] of projectionCache) {
-    if (isPinnedDocument(oldestHtml)) continue;
     for (const oldestSourceKey of oldestBySource.keys()) {
       if (
         projectionCacheChars <= PROJECTION_CACHE_MAX_CHARS ||
@@ -3674,14 +3676,17 @@ function storeProjectionBuild(
       ) {
         break evict;
       }
+      if (isPinnedDocument(oldestHtml, oldestSourceKey)) continue;
       oldestBySource.delete(oldestSourceKey);
       projectionCacheChars -= projectionCacheEntryChars(
         oldestHtml,
         oldestSourceKey,
       );
     }
-    projectionCache.delete(oldestHtml);
-    forgetRecentHtml(oldestHtml);
+    if (oldestBySource.size === 0) {
+      projectionCache.delete(oldestHtml);
+      forgetRecentHtml(oldestHtml);
+    }
   }
 }
 
