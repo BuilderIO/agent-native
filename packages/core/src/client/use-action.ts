@@ -801,7 +801,6 @@ async function performActionFetch<T>(
   // keepalive bodies pass its limit, so the default shares the page budget the
   // explicit keepalive writes use and goes without keepalive when it doesn't fit.
   let releaseImplicitKeepalive: (() => void) | undefined;
-  // UTF-8 cannot use fewer bytes than the string has UTF-16 code units.
   if (
     implicitKeepalive &&
     typeof init.body === "string" &&
