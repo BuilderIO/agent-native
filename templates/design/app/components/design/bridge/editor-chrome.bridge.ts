@@ -30,13 +30,10 @@
 import { createCanvasGestureController } from "@agent-native/toolkit/canvas-interactions";
 import { originalPositionFor, TraceMap } from "@jridgewell/trace-mapping";
 
-import { restoreCanvasImageUrls } from "../../../../shared/canvas-image-url";
 import { designToolClipboardContent } from "../../../../shared/design-tool-markers";
 import {
-  copyExportImageSource,
   isResponsiveExportImage,
   prepareExportImageSource,
-  resolveExportImageSource,
 } from "../../../../shared/export-image-source";
 import { relativePositionContainingBlockDirection } from "../../../../shared/relative-position-containing-block";
 import {
@@ -47,7 +44,6 @@ import {
   isAutoLayoutDisplay,
   marginHandlesApply,
 } from "../../../../shared/spacing-handle-rule";
-import { parseSrcset } from "../../../../shared/srcset";
 import {
   isMovableSvgShapeTag,
   parseSvgShapeTranslate,
@@ -75,6 +71,8 @@ import {
   watchOuterHandlePriority,
 } from "../multi-screen/handle-hit-zones";
 import { NATIVE_EDITOR_VIEWPORT_CLIP_RULE } from "./native-region-export";
+import { serializeRuntimeLayerSnapshot as serializeSharedRuntimeLayerSnapshot } from "./runtime-layer-snapshot";
+import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
 
 declare var __READ_ONLY__: boolean;
 declare var __TEXT_EDITING_ENABLED__: boolean;
@@ -2296,907 +2294,107 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   ):
     | { ok: true; html: string; nodeCount: number; documentId: string }
     | { ok: false; reason: "snapshot-unavailable" | "snapshot-too-large" } {
-    if (!document.body) return { ok: false, reason: "snapshot-unavailable" };
-    var snapshotFailures: string[] = [];
-
-    function cloneRuntimeStylesheet(
-      sourceNode: HTMLStyleElement | HTMLLinkElement,
-      cloneNode: Element,
-    ): Element {
-      try {
-        if (!sourceNode.sheet) throw new Error("stylesheet unavailable");
-        var cssText = Array.from(sourceNode.sheet.cssRules, function (rule) {
-          return rule.cssText;
-        }).join("\n");
-        if (sourceNode instanceof HTMLStyleElement) {
-          (cloneNode as HTMLStyleElement).textContent = cssText;
-          return cloneNode;
-        }
-        var style = document.createElement("style");
-        Array.from(cloneNode.attributes).forEach(function (attribute) {
-          if (
-            !/^(?:href|rel|crossorigin|integrity|referrerpolicy|fetchpriority|as)$/i.test(
-              attribute.name,
-            )
-          ) {
-            style.setAttribute(attribute.name, attribute.value);
-          }
-        });
-        style.setAttribute(
-          "data-agent-native-stylesheet-base",
-          sourceNode.href,
-        );
-        style.textContent = cssText;
-        return style;
-      } catch (error) {
-        // An opaque linked sheet is still recoverable through the required
-        // resource fetch; inline styles have no equivalent source URL.
-        if (
-          sourceNode instanceof HTMLLinkElement &&
-          sourceNode.href &&
-          error instanceof DOMException &&
-          error.name === "SecurityError"
-        ) {
-          return cloneNode;
-        }
-        if (!snapshotFailures.includes("stylesheet-cssom-unavailable")) {
-          snapshotFailures.push("stylesheet-cssom-unavailable");
-        }
-        return cloneNode;
-      }
-    }
-
-    var sourceNodes = Array.prototype.slice.call(
-      document.body.querySelectorAll("*"),
-    ) as Element[];
-    var cloneBody = document.body.cloneNode(true) as HTMLElement;
-    var cloneNodes = Array.prototype.slice.call(
-      cloneBody.querySelectorAll("*"),
-    ) as Element[];
-    var nodeCount = 0;
-    for (
-      var index = 0;
-      index < sourceNodes.length && index < cloneNodes.length;
-      index += 1
-    ) {
-      var sourceNode = sourceNodes[index];
-      var cloneNode = cloneNodes[index];
-      var sourceIsStylesheet =
-        sourceNode instanceof HTMLStyleElement ||
-        (sourceNode instanceof HTMLLinkElement &&
-          sourceNode.relList.contains("stylesheet"));
-      if (
-        excludedRoot?.contains(sourceNode) ||
-        (!isRuntimeLayerVisualNode(sourceNode) && !sourceIsStylesheet)
-      ) {
-        cloneNode.setAttribute("data-an-runtime-layer-remove", "true");
-        continue;
-      }
-      if (!isRuntimeLayerVisualNode(sourceNode)) {
-        if (
-          sourceNode instanceof HTMLStyleElement ||
-          sourceNode instanceof HTMLLinkElement
-        ) {
-          var clonedStylesheet = cloneRuntimeStylesheet(sourceNode, cloneNode);
-          if (clonedStylesheet !== cloneNode)
-            cloneNode.replaceWith(clonedStylesheet);
-        }
-        continue;
-      }
-      var runtimeNodeId = ensureRuntimeLayerNodeId(sourceNode);
-      cloneNode.setAttribute("data-agent-native-node-id", runtimeNodeId);
-      cloneNode.removeAttribute("data-agent-native-runtime-locked");
-      if (
-        sourceNode instanceof HTMLInputElement &&
-        cloneNode instanceof HTMLInputElement
-      ) {
-        if (sourceNode.type === "file") {
-          if (sourceNode.files?.length) {
-            snapshotFailures.push("form-state-unavailable");
-          }
-        } else if (sourceNode.type !== "hidden") {
-          var inputValue =
-            sourceNode.type === "password"
-              ? "x".repeat(sourceNode.value.length)
-              : sourceNode.value;
-          cloneNode.setAttribute("value", inputValue);
-          if (sourceNode.checked) cloneNode.setAttribute("checked", "");
-          else cloneNode.removeAttribute("checked");
-          if (sourceNode.indeterminate) {
-            snapshotFailures.push("form-state-unavailable");
-          }
-        }
-      } else if (
-        sourceNode instanceof HTMLTextAreaElement &&
-        cloneNode instanceof HTMLTextAreaElement
-      ) {
-        cloneNode.textContent = sourceNode.value;
-      } else if (
-        sourceNode instanceof HTMLOptionElement &&
-        cloneNode instanceof HTMLOptionElement
-      ) {
-        if (sourceNode.selected) cloneNode.setAttribute("selected", "");
-        else cloneNode.removeAttribute("selected");
-      }
-      if (
-        sourceNode instanceof HTMLVideoElement ||
-        (sourceNode instanceof HTMLAudioElement && sourceNode.controls)
-      ) {
-        snapshotFailures.push("visual-media");
-      }
-      if (sourceNode instanceof HTMLCanvasElement) {
-        snapshotFailures.push("canvas-unavailable");
-      }
-      if (sourceNode instanceof HTMLIFrameElement) {
-        snapshotFailures.push("embedded-document-unavailable");
-      }
-      if (sourceNode.localName === "foreignobject") {
-        snapshotFailures.push("foreign-object-unavailable");
-      }
-      if (
-        sourceNode instanceof HTMLImageElement &&
-        cloneNode instanceof HTMLImageElement
-      ) {
-        var preparedImage = preparedImageSources?.get(sourceNode);
-        copyExportImageSource(preparedImage || sourceNode, cloneNode);
-        if (unavailableImageSources?.has(sourceNode)) {
-          snapshotFailures.push("image-unavailable");
-        }
-      }
-      var provenance = elementDebugProvenance(sourceNode);
-      if (provenance.sourceFile) {
-        if (provenance.framework) {
-          cloneNode.setAttribute("data-source-framework", provenance.framework);
-        }
-        cloneNode.setAttribute("data-source-file", provenance.sourceFile);
-        cloneNode.setAttribute("data-source-line", String(provenance.line));
-        if (provenance.method) {
-          cloneNode.setAttribute("data-source-method", provenance.method);
-        }
-        if (provenance.column) {
-          cloneNode.setAttribute(
-            "data-source-column",
-            String(provenance.column),
+    var snapshot = serializeSharedRuntimeLayerSnapshot(
+      {
+        isVisualNode: isRuntimeLayerVisualNode,
+        nodeIdFor: ensureRuntimeLayerNodeId,
+        isBridgeHeadStyle: function (style) {
+          return (
+            style.hasAttribute("data-agent-native-editor-chrome-style") ||
+            style.hasAttribute("data-agent-native-runtime-state-previews") ||
+            style.hasAttribute("data-agent-native-editing-safety-style")
           );
-        }
-        if (provenance.component) {
-          cloneNode.setAttribute("data-component-name", provenance.component);
-        }
-        var runtimeComponent = runtimeComponentIdentityForElement(
-          sourceNode,
-          provenance,
-          runtimeNodeId,
-        );
-        if (runtimeComponent) {
-          cloneNode.setAttribute(
-            "data-agent-native-runtime-component-id",
-            runtimeComponent.componentId,
-          );
-          cloneNode.setAttribute(
-            "data-agent-native-runtime-instance-id",
-            runtimeComponent.instanceId,
-          );
-          cloneNode.setAttribute(
-            "data-agent-native-runtime-component-capability",
-            runtimeComponent.writeCapability,
-          );
-        }
-        if (provenance.ownerSourceFile) {
-          cloneNode.setAttribute(
-            "data-source-owner-file",
-            provenance.ownerSourceFile,
-          );
-          cloneNode.setAttribute(
-            "data-source-owner-line",
-            String(provenance.ownerLine),
-          );
-          if (provenance.ownerColumn) {
-            cloneNode.setAttribute(
-              "data-source-owner-column",
-              String(provenance.ownerColumn),
+        },
+        decorateClone: function (source, clone, nodeId) {
+          var provenance = elementDebugProvenance(source);
+          if (provenance.sourceFile) {
+            if (provenance.framework) {
+              clone.setAttribute("data-source-framework", provenance.framework);
+            }
+            clone.setAttribute("data-source-file", provenance.sourceFile);
+            clone.setAttribute("data-source-line", String(provenance.line));
+            if (provenance.method) {
+              clone.setAttribute("data-source-method", provenance.method);
+            }
+            if (provenance.column) {
+              clone.setAttribute(
+                "data-source-column",
+                String(provenance.column),
+              );
+            }
+            if (provenance.component) {
+              clone.setAttribute("data-component-name", provenance.component);
+            }
+            var runtimeComponent = runtimeComponentIdentityForElement(
+              source,
+              provenance,
+              nodeId,
+            );
+            if (runtimeComponent) {
+              clone.setAttribute(
+                "data-agent-native-runtime-component-id",
+                runtimeComponent.componentId,
+              );
+              clone.setAttribute(
+                "data-agent-native-runtime-instance-id",
+                runtimeComponent.instanceId,
+              );
+              clone.setAttribute(
+                "data-agent-native-runtime-component-capability",
+                runtimeComponent.writeCapability,
+              );
+            }
+            if (provenance.ownerSourceFile) {
+              clone.setAttribute(
+                "data-source-owner-file",
+                provenance.ownerSourceFile,
+              );
+              clone.setAttribute(
+                "data-source-owner-line",
+                String(provenance.ownerLine),
+              );
+              if (provenance.ownerColumn) {
+                clone.setAttribute(
+                  "data-source-owner-column",
+                  String(provenance.ownerColumn),
+                );
+              }
+              if (provenance.ownerComponentName) {
+                clone.setAttribute(
+                  "data-source-owner-component",
+                  provenance.ownerComponentName,
+                );
+              }
+              if (provenance.ownerMethod) {
+                clone.setAttribute(
+                  "data-source-owner-method",
+                  provenance.ownerMethod,
+                );
+              }
+            }
+            if (provenance.ownerKey) {
+              clone.setAttribute("data-source-owner-key", provenance.ownerKey);
+            }
+          } else if (provenance.unavailableReason) {
+            clone.setAttribute(
+              "data-source-unavailable",
+              provenance.unavailableReason,
             );
           }
-          if (provenance.ownerComponentName) {
-            cloneNode.setAttribute(
-              "data-source-owner-component",
-              provenance.ownerComponentName,
-            );
-          }
-          if (provenance.ownerMethod) {
-            cloneNode.setAttribute(
-              "data-source-owner-method",
-              provenance.ownerMethod,
-            );
-          }
-        }
-        if (provenance.ownerKey) {
-          cloneNode.setAttribute("data-source-owner-key", provenance.ownerKey);
-        }
-      } else if (provenance.unavailableReason) {
-        cloneNode.setAttribute(
-          "data-source-unavailable",
-          provenance.unavailableReason,
-        );
-      }
-      nodeCount += 1;
-    }
-    cloneBody
-      .querySelectorAll("[data-an-runtime-layer-remove]")
-      .forEach(function (node) {
-        node.remove();
-      });
-    cloneBody
-      .querySelectorAll(
-        "script,template,noscript,meta,title,iframe,object,embed,base,foreignObject,video,audio,source,track,animate,set,link:not([rel~='stylesheet'])",
-      )
-      .forEach(function (node) {
-        node.remove();
-      });
-    [cloneBody]
-      .concat(
-        Array.prototype.slice.call(
-          cloneBody.querySelectorAll("*"),
-        ) as Element[],
-      )
-      .forEach(function (node: Element) {
-        Array.prototype.slice.call(node.attributes).forEach(function (
-          attribute: Attr,
-        ) {
-          var name = String(attribute.name || "").toLowerCase();
-          var value = String(attribute.value || "");
-          if (
-            name.indexOf("on") === 0 ||
-            name === "srcdoc" ||
-            name === "autofocus" ||
-            name === "action" ||
-            name === "formaction" ||
-            /javascript\s*:/i.test(value)
-          ) {
-            node.removeAttribute(attribute.name);
-          }
-        });
-      });
-    cloneBody.setAttribute(
-      "data-agent-native-node-id",
-      ensureRuntimeLayerNodeId(document.body),
+        },
+      },
+      {
+        excludedRoot: excludedRoot,
+        preparedImageSources: preparedImageSources,
+        unavailableImageSources: unavailableImageSources,
+      },
     );
-    cloneBody.setAttribute("data-an-runtime-layer-snapshot", "true");
-    var cloneHtml = document.documentElement.cloneNode(false) as HTMLElement;
-    var cloneHead = document.createElement("head");
-    Array.from(document.head?.children ?? []).forEach(function (node) {
-      if (
-        node instanceof HTMLStyleElement &&
-        (node.hasAttribute("data-agent-native-editor-chrome-style") ||
-          node.hasAttribute("data-agent-native-runtime-state-previews") ||
-          node.hasAttribute("data-agent-native-editing-safety-style"))
-      ) {
-        return;
-      }
-      if (
-        node instanceof HTMLStyleElement ||
-        (node instanceof HTMLLinkElement && node.relList.contains("stylesheet"))
-      ) {
-        if (
-          (node instanceof HTMLStyleElement && node.sheet?.disabled) ||
-          (node instanceof HTMLLinkElement && node.disabled)
-        ) {
-          return;
-        }
-        var cloneNode = node.cloneNode(true) as Element;
-        cloneHead.appendChild(cloneRuntimeStylesheet(node, cloneNode));
-      }
-    });
-    Array.from(document.adoptedStyleSheets ?? []).forEach(function (sheet) {
-      try {
-        var adoptedStyle = document.createElement("style");
-        adoptedStyle.textContent = Array.from(sheet.cssRules, function (rule) {
-          return rule.cssText;
-        }).join("\n");
-        cloneHead.appendChild(adoptedStyle);
-      } catch {
-        snapshotFailures.push("adopted-stylesheet-unavailable");
-      }
-    });
-    if (snapshotFailures.length > 0) {
-      cloneHtml.setAttribute(
-        "data-agent-native-export-resource-failures",
-        snapshotFailures.join(","),
-      );
-    }
-    cloneHtml.appendChild(cloneHead);
-    cloneHtml.appendChild(cloneBody);
-    var html = "<!doctype html>" + cloneHtml.outerHTML; // i18n-ignore serialized runtime-layer HTML payload, not visible UI copy
-    if (html.length > 2_000_000)
-      return { ok: false, reason: "snapshot-too-large" };
+    if (!snapshot.ok) return snapshot;
     return {
       ok: true,
-      html: html,
-      nodeCount: nodeCount,
+      html: snapshot.html,
+      nodeCount: snapshot.nodeCount,
       documentId: runtimeDocumentId,
-    };
-  }
-
-  async function inlineRuntimeSnapshotResources(
-    html: string,
-    maxSerializedRequestBytes?: number,
-  ): Promise<{
-    html: string;
-    complete: boolean;
-    errorCode?: "export_too_large" | "export_resources_unavailable";
-  }> {
-    var resourceAbortController = new AbortController();
-    var resourceSignal = resourceAbortController.signal;
-    var resourceTimedOut = false;
-    var resourceBudgetExceeded = false;
-    var resourceTimeoutSignal = AbortSignal.timeout(15_000);
-    resourceTimeoutSignal.addEventListener(
-      "abort",
-      function () {
-        resourceTimedOut = true;
-        resourceAbortController.abort();
-      },
-      { once: true },
-    );
-    var parsed = new DOMParser().parseFromString(
-      restoreCanvasImageUrls(
-        html,
-        document
-          .querySelector("script[data-agent-native-canvas-image-bootstrap]")
-          ?.getAttribute("data-origin") ?? undefined,
-      ),
-      "text/html",
-    );
-    var resourceData = new Map<string, string>();
-    var resourceRequests = new Map<string, Promise<string | null>>();
-    var totalBytes = 0;
-    var maxResourceBytes = 4_000_000;
-    var maxTotalBytes = 8_000_000;
-    var failures = (
-      parsed.documentElement.getAttribute(
-        "data-agent-native-export-resource-failures",
-      ) || ""
-    )
-      .split(",")
-      .filter(Boolean);
-    var complete = failures.length === 0;
-
-    function markFailure(reason: string): void {
-      complete = false;
-      if (!failures.includes(reason)) failures.push(reason);
-    }
-
-    async function readBoundedBody(response: Response): Promise<Blob | null> {
-      if (!response.body) return new Blob([]);
-      var reader = response.body.getReader();
-      var chunks: BlobPart[] = [];
-      var resourceBytes = 0;
-      try {
-        while (true) {
-          var result = await reader.read();
-          if (result.done) break;
-          var chunk = result.value;
-          if (
-            resourceBytes + chunk.byteLength > maxResourceBytes ||
-            totalBytes + chunk.byteLength > maxTotalBytes
-          ) {
-            resourceBudgetExceeded = true;
-            markFailure("export-resource-size-limit");
-            try {
-              await reader.cancel();
-            } catch {
-              markFailure("resource-cancel");
-            }
-            resourceAbortController.abort();
-            return null;
-          }
-          resourceBytes += chunk.byteLength;
-          totalBytes += chunk.byteLength;
-          chunks.push(
-            chunk.buffer.slice(
-              chunk.byteOffset,
-              chunk.byteOffset + chunk.byteLength,
-            ) as ArrayBuffer,
-          );
-        }
-      } finally {
-        reader.releaseLock();
-      }
-      return new Blob(chunks, {
-        type: response.headers.get("content-type") || "",
-      });
-    }
-
-    function cssCodeMask(css: string): Uint8Array {
-      var mask = new Uint8Array(css.length);
-      for (var index = 0; index < css.length; index += 1) {
-        var character = css[index];
-        if (character === "/" && css[index + 1] === "*") {
-          var commentEnd = css.indexOf("*/", index + 2);
-          index = commentEnd < 0 ? css.length : commentEnd + 1;
-        } else if (character === "'" || character === '"') {
-          var quote = character;
-          for (index += 1; index < css.length; index += 1) {
-            if (css[index] === "\\") index += 1;
-            else if (css[index] === quote) break;
-          }
-        } else if (character === "\\") {
-          index += 1;
-        } else {
-          mask[index] = 1;
-        }
-      }
-      return mask;
-    }
-
-    function cssNameCharacter(character: string | undefined): boolean {
-      return !!character && /[\w-\\]/.test(character);
-    }
-
-    function findCssUrlTokens(
-      css: string,
-    ): Array<{ start: number; end: number; value: string }> {
-      var codeMask = cssCodeMask(css);
-      var tokens: Array<{ start: number; end: number; value: string }> = [];
-      for (var index = 0; index < css.length; index += 1) {
-        if (
-          !codeMask[index] ||
-          css.slice(index, index + 3).toLowerCase() !== "url" ||
-          cssNameCharacter(css[index - 1]) ||
-          css[index + 3] !== "("
-        ) {
-          continue;
-        }
-        var quote = "";
-        var end = -1;
-        for (var cursor = index + 4; cursor < css.length; cursor += 1) {
-          var character = css[cursor];
-          if (character === "/" && css[cursor + 1] === "*") {
-            var commentEnd = css.indexOf("*/", cursor + 2);
-            if (commentEnd < 0) break;
-            cursor = commentEnd + 1;
-          } else if (quote) {
-            if (character === "\\") cursor += 1;
-            else if (character === quote) quote = "";
-          } else if (character === "'" || character === '"') {
-            quote = character;
-          } else if (character === "\\") {
-            cursor += 1;
-          } else if (character === ")") {
-            end = cursor + 1;
-            break;
-          }
-        }
-        if (end < 0) continue;
-        var value = css.slice(index + 4, end - 1).trim();
-        if (value.startsWith("'") || value.startsWith('"')) {
-          var valueQuote = value[0];
-          var valueEnd = -1;
-          for (var valueIndex = 1; valueIndex < value.length; valueIndex += 1) {
-            if (value[valueIndex] === "\\") valueIndex += 1;
-            else if (value[valueIndex] === valueQuote) {
-              valueEnd = valueIndex;
-              break;
-            }
-          }
-          if (valueEnd < 0 || value.slice(valueEnd + 1).trim()) continue;
-          value = value.slice(1, valueEnd);
-        } else {
-          value = value.replace(/\/\*[\s\S]*?\*\//g, "").trim();
-        }
-        if (value) tokens.push({ start: index, end: end, value: value });
-        index = end - 1;
-      }
-      return tokens;
-    }
-
-    async function resourceDataUrl(
-      rawUrl: string,
-      baseUrl: string,
-    ): Promise<string | null> {
-      var url: URL;
-      try {
-        url = new URL(rawUrl, baseUrl);
-      } catch {
-        markFailure("resource-url-invalid");
-        return null;
-      }
-      if (url.protocol === "data:" || rawUrl.startsWith("#")) return rawUrl;
-      if (
-        url.protocol !== "http:" &&
-        url.protocol !== "https:" &&
-        url.protocol !== "blob:"
-      ) {
-        markFailure("resource-protocol-unsupported");
-        return null;
-      }
-      var resourceKind = /\.(?:woff2?|ttf|otf)(?:$|\?)/i.test(url.pathname)
-        ? "font"
-        : /\.(?:png|jpe?g|gif|webp|avif|svg)(?:$|\?)/i.test(url.pathname)
-          ? "image"
-          : /\.css(?:$|\?)/i.test(url.pathname)
-            ? "stylesheet"
-            : "other";
-      var fragment = url.hash;
-      url.hash = "";
-      var key = url.href;
-      var cached = resourceData.get(key);
-      if (cached) return cached + fragment;
-      var pendingRequest = resourceRequests.get(key);
-      if (!pendingRequest) {
-        pendingRequest = (async function () {
-          try {
-            var response = await fetch(key, {
-              credentials: "same-origin",
-              signal: resourceSignal,
-            });
-            if (!response.ok) throw new Error("resource unavailable");
-            var blob = await readBoundedBody(response);
-            if (!blob) return null;
-            var dataUrl: string = await new Promise(function (resolve, reject) {
-              var reader = new FileReader();
-              reader.onload = function () {
-                resolve(typeof reader.result === "string" ? reader.result : "");
-              };
-              reader.onerror = function () {
-                reject(reader.error || new Error("resource encoding failed"));
-              };
-              reader.readAsDataURL(blob);
-            });
-            if (!dataUrl) throw new Error("resource encoding failed");
-            return dataUrl;
-          } catch {
-            markFailure(
-              resourceTimedOut
-                ? "resource-timeout"
-                : resourceBudgetExceeded
-                  ? "export-resource-size-limit"
-                  : "resource-fetch-" + resourceKind,
-            );
-            return null;
-          }
-        })();
-        resourceRequests.set(key, pendingRequest);
-      }
-      try {
-        var dataUrl = await pendingRequest;
-        if (!dataUrl) return null;
-        resourceData.set(key, dataUrl);
-        return dataUrl + fragment;
-      } finally {
-        if (resourceRequests.get(key) === pendingRequest)
-          resourceRequests.delete(key);
-      }
-    }
-
-    async function inlineCssUrls(
-      css: string,
-      baseUrl: string,
-    ): Promise<string> {
-      var matches = findCssUrlTokens(css);
-      var resourceGroups = new Map<string, string>();
-      var resourceKeys: Array<string | null> = [];
-      var resourceFragments: string[] = [];
-      for (var matchIndex = 0; matchIndex < matches.length; matchIndex += 1) {
-        var rawUrl = matches[matchIndex]!.value;
-        if (
-          !rawUrl ||
-          rawUrl.startsWith("#") ||
-          /^(?:data|about):/i.test(rawUrl)
-        ) {
-          resourceKeys.push(null);
-          resourceFragments.push("");
-          continue;
-        }
-        try {
-          var resourceUrl = new URL(rawUrl, baseUrl);
-          var fragment = resourceUrl.hash;
-          resourceUrl.hash = "";
-          var key = resourceUrl.href;
-          resourceGroups.set(key, key);
-          resourceKeys.push(key);
-          resourceFragments.push(fragment);
-        } catch {
-          var invalidKey = "invalid:" + rawUrl;
-          resourceGroups.set(invalidKey, rawUrl);
-          resourceKeys.push(invalidKey);
-          resourceFragments.push("");
-        }
-      }
-      var resourceEntries = Array.from(resourceGroups.entries());
-      var resourceResults = new Map<string, string | null>();
-      var nextResourceIndex = 0;
-      var resourceWorkers = Array.from(
-        { length: Math.min(4, resourceEntries.length) },
-        async function () {
-          while (nextResourceIndex < resourceEntries.length) {
-            var resourceIndex = nextResourceIndex++;
-            var entry = resourceEntries[resourceIndex]!;
-            resourceResults.set(
-              entry[0],
-              await resourceDataUrl(entry[1], baseUrl),
-            );
-          }
-        },
-      );
-      await Promise.all(resourceWorkers);
-      var replacements = matches.map(function (_match, index) {
-        var key = resourceKeys[index];
-        if (!key) return null;
-        var dataUrl = resourceResults.get(key);
-        return dataUrl ? { dataUrl: dataUrl + resourceFragments[index] } : null;
-      });
-      var result = "";
-      var cursor = 0;
-      for (var index = 0; index < matches.length; index += 1) {
-        var match = matches[index]!;
-        var replacement = replacements[index];
-        result += css.slice(cursor, match.start);
-        result += replacement
-          ? 'url("' + replacement.dataUrl + '")'
-          : css.slice(match.start, match.end);
-        cursor = match.end;
-      }
-      return result + css.slice(cursor);
-    }
-
-    async function inlineStylesheet(
-      css: string,
-      baseUrl: string,
-      importedFrom: string[],
-      depth: number,
-    ): Promise<string> {
-      if (depth > 8) {
-        markFailure("stylesheet-import-depth");
-        return css;
-      }
-      var codeMask = cssCodeMask(css);
-      var importExpression =
-        /@import\s+(?:url\(\s*)?(['"]?)([^'")\s]+)\1\s*\)?\s*([^;]*);/gi;
-      var imports = Array.from(css.matchAll(importExpression)).filter(
-        function (match) {
-          var start = match.index ?? 0;
-          return codeMask[start] === 1 && !cssNameCharacter(css[start - 1]);
-        },
-      );
-      if (imports.length === 0) return inlineCssUrls(css, baseUrl);
-
-      var result = "";
-      var cursor = 0;
-      for (
-        var importIndex = 0;
-        importIndex < imports.length;
-        importIndex += 1
-      ) {
-        var importMatch = imports[importIndex]!;
-        var start = importMatch.index ?? cursor;
-        result += css.slice(cursor, start);
-        var rawUrl = String(importMatch[2] || "").trim();
-        if (!rawUrl || /^(?:data|about):/i.test(rawUrl)) {
-          result += importMatch[0];
-          cursor = start + importMatch[0].length;
-          continue;
-        }
-        try {
-          var importedUrl = new URL(rawUrl, baseUrl);
-          importedUrl.hash = "";
-          if (importedFrom.indexOf(importedUrl.href) !== -1) {
-            throw new Error("cyclic stylesheet import");
-          }
-          var importedResponse = await fetch(importedUrl.href, {
-            credentials: "same-origin",
-            signal: resourceSignal,
-          });
-          if (!importedResponse.ok) throw new Error("stylesheet unavailable");
-          var importedBlob = await readBoundedBody(importedResponse);
-          if (!importedBlob) {
-            result += importMatch[0];
-            cursor = start + importMatch[0].length;
-            continue;
-          }
-          var importedCss = await inlineStylesheet(
-            await importedBlob.text(),
-            importedUrl.href,
-            importedFrom.concat(importedUrl.href),
-            depth + 1,
-          );
-          var importedDataUrl: string = await new Promise(
-            function (resolve, reject) {
-              var reader = new FileReader();
-              reader.onload = function () {
-                resolve(typeof reader.result === "string" ? reader.result : "");
-              };
-              reader.onerror = function () {
-                reject(reader.error || new Error("stylesheet encoding failed"));
-              };
-              reader.readAsDataURL(
-                new Blob([importedCss], { type: "text/css;charset=utf-8" }),
-              );
-            },
-          );
-          if (!importedDataUrl) throw new Error("stylesheet encoding failed");
-          var importQualifier = String(importMatch[3] || "").trim();
-          result +=
-            '@import url("' +
-            importedDataUrl +
-            '")' +
-            (importQualifier ? " " + importQualifier : "") +
-            ";";
-        } catch {
-          markFailure(
-            resourceTimedOut
-              ? "resource-timeout"
-              : resourceBudgetExceeded
-                ? "export-resource-size-limit"
-                : "stylesheet-import",
-          );
-          result += importMatch[0];
-        }
-        cursor = start + importMatch[0].length;
-      }
-      result += css.slice(cursor);
-      return inlineCssUrls(result, baseUrl);
-    }
-
-    var externalStylesheets = Array.from(
-      parsed.querySelectorAll<HTMLLinkElement>("link[rel~='stylesheet']"),
-    );
-    for (
-      var sheetIndex = 0;
-      sheetIndex < externalStylesheets.length;
-      sheetIndex += 1
-    ) {
-      var link = externalStylesheets[sheetIndex]!;
-      var replacementStyle = parsed.createElement("style");
-      if (link.media) replacementStyle.media = link.media;
-      if (link.title) replacementStyle.title = link.title;
-      try {
-        var sheetUrl = new URL(
-          link.getAttribute("href") || "",
-          document.baseURI,
-        );
-        var sheetResponse = await fetch(sheetUrl.href, {
-          credentials: "same-origin",
-          signal: resourceSignal,
-        });
-        if (!sheetResponse.ok) throw new Error("stylesheet unavailable");
-        var sheetBlob = await readBoundedBody(sheetResponse);
-        if (!sheetBlob) {
-          link.replaceWith(replacementStyle);
-          continue;
-        }
-        replacementStyle.textContent = await inlineStylesheet(
-          await sheetBlob.text(),
-          sheetUrl.href,
-          [sheetUrl.href],
-          0,
-        );
-      } catch {
-        markFailure(
-          resourceTimedOut
-            ? "resource-timeout"
-            : resourceBudgetExceeded
-              ? "export-resource-size-limit"
-              : "stylesheet-link",
-        );
-      }
-      link.replaceWith(replacementStyle);
-    }
-
-    var styledNodes = Array.from(
-      parsed.querySelectorAll<HTMLElement>("[style], style"),
-    );
-    for (var styleIndex = 0; styleIndex < styledNodes.length; styleIndex += 1) {
-      var styledNode = styledNodes[styleIndex]!;
-      if (styledNode.localName === "style") {
-        var stylesheetBaseUrl =
-          styledNode.getAttribute("data-agent-native-stylesheet-base") ||
-          document.baseURI;
-        styledNode.removeAttribute("data-agent-native-stylesheet-base");
-        styledNode.textContent = await inlineStylesheet(
-          styledNode.textContent || "",
-          stylesheetBaseUrl,
-          [],
-          0,
-        );
-      } else {
-        styledNode.setAttribute(
-          "style",
-          await inlineCssUrls(
-            styledNode.getAttribute("style") || "",
-            document.baseURI,
-          ),
-        );
-      }
-    }
-
-    var imageNodes = Array.from(
-      parsed.querySelectorAll<HTMLElement>(
-        "img[src], img[data-agent-native-export-image-natural-width], image[href], image[xlink\\:href]",
-      ),
-    );
-    for (var imageIndex = 0; imageIndex < imageNodes.length; imageIndex += 1) {
-      var image = imageNodes[imageIndex]!;
-      var markedResponsiveImage =
-        image.localName === "img" &&
-        image.hasAttribute("data-agent-native-export-image-natural-width");
-      var responsiveSrcset =
-        markedResponsiveImage && !image.hasAttribute("src")
-          ? parseSrcset(image.getAttribute("srcset") || "")[0]
-          : null;
-      var attribute = responsiveSrcset
-        ? "srcset"
-        : image.hasAttribute("src")
-          ? "src"
-          : image.hasAttribute("href")
-            ? "href"
-            : "xlink:href";
-      var source = responsiveSrcset
-        ? responsiveSrcset.url
-        : image.getAttribute(attribute);
-      if (!source) {
-        if (markedResponsiveImage) markFailure("image-unavailable");
-        continue;
-      }
-      var dataSource = /^(?:data|about):/i.test(source)
-        ? source
-        : await resourceDataUrl(source, document.baseURI);
-      if (dataSource) {
-        image.setAttribute(
-          attribute,
-          responsiveSrcset
-            ? `${dataSource} ${responsiveSrcset.descriptor}`
-            : dataSource,
-        );
-      } else markFailure("image-fetch");
-      if (image.localName === "img") {
-        try {
-          if (dataSource) {
-            await resolveExportImageSource(image, dataSource, resourceSignal);
-          }
-        } catch {
-          markFailure(
-            resourceTimedOut ? "resource-timeout" : "image-unavailable",
-          );
-        }
-      }
-    }
-
-    var tooLarge = failures.includes("export-resource-size-limit");
-    var outputHtml = "<!doctype html>" + parsed.documentElement.outerHTML;
-    if (maxSerializedRequestBytes !== undefined) {
-      var requestBody = JSON.stringify({
-        html: outputHtml,
-        width: Number.MAX_SAFE_INTEGER,
-        height: Number.MAX_SAFE_INTEGER,
-        scale: 4,
-      });
-      tooLarge =
-        tooLarge ||
-        new TextEncoder().encode(requestBody).byteLength >
-          maxSerializedRequestBytes;
-      if (tooLarge && !failures.includes("export-request-size-limit")) {
-        failures.push("export-request-size-limit");
-        complete = false;
-      }
-    }
-
-    if (!complete) {
-      parsed.documentElement.setAttribute(
-        "data-agent-native-export-resource-failures",
-        failures.join(","),
-      );
-      outputHtml = "<!doctype html>" + parsed.documentElement.outerHTML;
-    }
-    return {
-      html: outputHtml,
-      complete: complete,
-      ...(!complete
-        ? {
-            errorCode: tooLarge
-              ? ("export_too_large" as const)
-              : ("export_resources_unavailable" as const),
-          }
-        : {}),
     };
   }
 

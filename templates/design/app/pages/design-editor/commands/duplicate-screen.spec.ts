@@ -26,6 +26,8 @@ vi.mock("sonner", () => ({
   toast: { error: vi.fn(), info: vi.fn(), success: vi.fn() },
 }));
 
+import { getDuplicateScreenGeometry } from "@shared/duplicate-screen-geometry";
+
 import type { FrameGeometry } from "@/components/design/multi-screen/types";
 
 import {
@@ -39,7 +41,6 @@ import {
   remapFileCreationHistoryEntryIds,
 } from "../history";
 import {
-  getDuplicateScreenGeometry,
   runDuplicateScreen,
   type DuplicateScreenArgs,
 } from "./duplicate-screen";

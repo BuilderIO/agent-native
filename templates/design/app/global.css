@@ -78,6 +78,35 @@
   padding: 0;
 }
 
+/* Ask agent bar over the bottom toolbar: one row, the bar's own surface. */
+[data-design-ask-agent-bar] [data-agent-composer-slot="area"] {
+  padding: 0;
+}
+[data-design-ask-agent-bar] [data-agent-composer-slot="root"] {
+  --agentkit-composer-editor-min-height: 1lh;
+  --agentkit-composer-editor-max-height: 6rem;
+  flex-direction: row;
+  align-items: center;
+  border-color: transparent;
+  background: transparent;
+}
+[data-design-ask-agent-bar] [data-agent-composer-slot="editor-wrap"] {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.25rem;
+}
+[data-design-ask-agent-bar] [data-agent-composer-slot="toolbar"] {
+  padding: 0 0.5rem 0 0;
+}
+[data-design-ask-agent-bar] [data-agent-composer-slot="toolbar-spacer"] {
+  display: none;
+}
+[data-design-ask-agent-bar] .agent-composer-send-button {
+  border-radius: 9999px;
+  background: var(--design-editor-accent-color);
+  color: var(--design-editor-accent-contrast-color);
+}
+
 :root {
   --background: 0 0% 100%;
   --foreground: 0 0% 10%;
@@ -116,7 +145,6 @@
   --review-avatar-foreground: 0 0% 100%;
   --review-composer-focus: var(--design-editor-accent-color);
   --review-pin-ring: 205 100% 42%;
-  --design-editor-dock-bg: hsl(0 0% 24%);
   --design-editor-accent-color: hsl(205 100% 53%);
   --design-editor-accent-hover-color: hsl(205 81% 42%);
   --design-editor-selection-color: color-mix(

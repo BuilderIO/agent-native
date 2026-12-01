@@ -1,6 +1,7 @@
 import { injectSessionReplayIframeBootstrap } from "@agent-native/core/client/host";
 import { injectDocumentMarkup } from "@agent-native/core/shared";
 
+import { interactCaptureBridgeScript } from "../../../../.generated/bridge/interact-capture.generated";
 import { interactLinksBridgeScript } from "../../../../.generated/bridge/interact-links.generated";
 import { interactTweaksBridgeScript } from "../../../../.generated/bridge/interact-tweaks.generated";
 import { renderResolvedRootBlock } from "../../../../shared/resolve-tweaks";
@@ -21,6 +22,7 @@ import { PREVIEW_THEME_BRIDGE_SCRIPT } from "./preview-theme";
 
 export const INTERACT_LINKS_BRIDGE_SCRIPT = `<script data-agent-native-interact-links-bridge>${interactLinksBridgeScript}</script>`;
 const INTERACT_TWEAKS_BRIDGE_SCRIPT = `<script data-agent-native-interact-tweaks-bridge>${interactTweaksBridgeScript}</script>`;
+export const INTERACT_CAPTURE_BRIDGE_SCRIPT = `<script data-agent-native-interact-capture-bridge>${interactCaptureBridgeScript}</script>`;
 
 /**
  * What an Interact markup preview adds to the design: the theme bridge, which
@@ -33,7 +35,8 @@ const INTERACT_TWEAKS_BRIDGE_SCRIPT = `<script data-agent-native-interact-tweaks
 const INTERACT_PREVIEW_BRIDGES =
   PREVIEW_THEME_BRIDGE_SCRIPT +
   INTERACT_LINKS_BRIDGE_SCRIPT +
-  INTERACT_TWEAKS_BRIDGE_SCRIPT;
+  INTERACT_TWEAKS_BRIDGE_SCRIPT +
+  INTERACT_CAPTURE_BRIDGE_SCRIPT;
 
 export const INTERACT_TWEAKS_STYLE_ATTRIBUTE =
   "data-agent-native-interact-tweaks";

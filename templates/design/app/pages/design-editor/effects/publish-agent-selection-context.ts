@@ -21,6 +21,7 @@ import type { ResponsiveEditScope } from "@/pages/design-editor/command-types";
 import { KEEPALIVE_ACTION_MAX_BYTES } from "@/pages/design-editor/data-operations";
 import { DESIGN_SELECTION_ZOOM_SAVE_DELAY_MS } from "@/pages/design-editor/editor-constants";
 import { designSelectionStateKeys } from "@/pages/design-editor/editor-helpers";
+import type { InteractFormat } from "@/pages/design-editor/responsive-interact";
 import type {
   DesignData,
   DesignFile,
@@ -273,6 +274,7 @@ export interface PublishAgentSelectionContextArgs {
   hoveredElement: ElementInfo | null;
   id: string | undefined;
   interactDevice: { name: string; width: number; height: number };
+  interactFormat: InteractFormat;
   interactTheme: InteractThemeMode;
   isSignedIn: boolean;
   /** Already translated: tells the person to select again, since the agent may not see the selection. */
@@ -309,6 +311,7 @@ export function runPublishAgentSelectionContext({
   hoveredElement,
   id,
   interactDevice,
+  interactFormat,
   interactTheme,
   isSignedIn,
   selectionPublishFailedLabel,
@@ -349,7 +352,11 @@ export function runPublishAgentSelectionContext({
     // (light, dark or system); system means no scheme is forced.
     interact:
       mode === "interact"
-        ? { device: interactDevice, theme: interactTheme }
+        ? {
+            device: interactDevice,
+            format: interactFormat,
+            theme: interactTheme,
+          }
         : null,
     leftPanel: activeLeftPanel,
     rightPanel: commentsPanelShown ? "comments" : "inspector",
