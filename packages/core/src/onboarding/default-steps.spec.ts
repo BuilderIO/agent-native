@@ -167,7 +167,7 @@ describe("default onboarding steps", () => {
     );
     expect(step.methods[0]?.description).toContain("GOOGLE_CLIENT_ID");
     expect(step.methods[0]?.description).toContain("GITHUB_CLIENT_ID");
-    expect(step.methods[0]?.description).toContain("GITHUB_CLIENT_ID");
+    expect(step.methods[0]?.description).toContain("GITHUB_CLIENT_SECRET");
   });
 
   it("drops the email step when the deployment provides email", async () => {
