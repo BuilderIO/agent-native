@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
 import { z } from "zod";
 
 import { linkDocumentToNotionPage } from "../server/lib/notion-sync.js";
@@ -18,6 +18,7 @@ export default defineAction({
     url: z.string().optional().describe("Alias for --pageId"),
   }),
   http: { method: "POST" },
+  needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
   mcpTool: "search",
   run: async (args, ctx) => {
     const documentId = resolveDocumentId(args);

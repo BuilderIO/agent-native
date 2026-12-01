@@ -1,4 +1,8 @@
-import { ActionContractError, defineAction } from "@agent-native/core/action";
+import {
+  ActionContractError,
+  defineAction,
+  isOutsideAgentCall,
+} from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
 import {
   getRequestOrgId,
@@ -215,6 +219,7 @@ export default defineAction({
     description:
       "Import local Markdown/MDX source files into editable Content documents.",
   },
+  needsApproval: ({ dryRun }, ctx) => !dryRun && isOutsideAgentCall(ctx),
   mcpTool: "search",
   run: async ({ files, dryRun }, ctx) => {
     const builderPaths = Object.keys(files).filter((filePath) =>

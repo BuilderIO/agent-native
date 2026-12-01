@@ -421,8 +421,9 @@ pnpm action delete-document --id abc123 \
 ```
 
 Before those 30 days pass, restore the receipt's `trashRootId` with its
-`trashedAt` (also listed by `list-content-trash`), or permanently delete it
-sooner, only after it is in Trash:
+`trashedAt` (also listed by `list-content-trash`). Inside Content, you can also
+permanently delete it sooner, only after it is in Trash; permanent deletion and
+purges aren't offered over MCP:
 
 ```bash
 pnpm action restore-document --id abc123 \
@@ -530,7 +531,8 @@ To act once per change, key on the change ID, not the generation. `get-document`
 
 ### refresh-list
 
-Trigger the UI to refresh the document list.
+Trigger the UI to refresh the document list. Only Content's own agent has it;
+it isn't offered over MCP.
 
 ```bash
 pnpm action refresh-list

@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
 import { getLocalArtifactApp } from "@agent-native/core/local-artifacts";
 import { z } from "zod";
 
@@ -76,6 +76,7 @@ export default defineAction({
       ),
     content: z.string().describe("Full .tsx/.jsx/.ts/.js source to write"),
   }),
+  needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
   mcpTool: "search",
   run: async (
     { workspaceId, path: filePath, componentRoot, content },

@@ -4,10 +4,8 @@ import { describe, expect, it } from "vitest";
 const SERVED = [
   "add-clip-comment",
   "add-content-database-source-field-property",
-  "attach-content-database-source",
   "bind-content-database-source-field",
   "cancel-prepared-builder-source-update",
-  "change-content-database-source-role",
   "check-builder-doc",
   "check-github-connection",
   "clone-creative-context-document",
@@ -21,8 +19,6 @@ const SERVED = [
   "get-content-recent",
   "get-document-activity",
   "get-trashed-document",
-  "import-content-source",
-  "link-notion-page",
   "list-builder-cms-models",
   "list-builder-docs",
   "list-clip-comments",
@@ -40,10 +36,8 @@ const SERVED = [
   "prepare-builder-source-review",
   "preview-builder-source-review",
   "preview-content-database-source-attach",
-  "pull-builder-doc",
   "pull-notion-page",
   "refresh-content-database-source",
-  "refresh-notion-sync-status",
   "register-private-callout-icon",
   "reorder-document-property",
   "resolve-clip-comment",
@@ -56,11 +50,8 @@ const SERVED = [
   "stage-builder-source-bulk-update",
   "submit-content-database-form",
   "suggest-source-join-key",
-  "transcribe-media",
   "undo-comment-ai-request",
-  "unlink-notion-page",
   "validate-builder-source-execution",
-  "write-local-component-file",
 ] as const;
 
 const ASKS_EVERYONE = ["manage-content-database-migration"] as const;
@@ -73,12 +64,16 @@ const APPROVED_WHEN_OUTSIDE = [
   "disconnect-content-database-source",
   "execute-builder-source-batch",
   "execute-builder-source-execution",
+  "link-notion-page",
   "push-builder-doc",
   "push-notion-page",
   "remove-database-items",
   "set-content-database-source-write-mode",
   "set-document-discoverability",
   "sync-notion-comments",
+  "transcribe-media",
+  "unlink-notion-page",
+  "write-local-component-file",
 ] as const;
 
 const IN_APP_ONLY = [
@@ -118,12 +113,31 @@ const ASKS_FIRST = [
   ["move-document", { id: "doc-1", spaceId: "space-2" }],
   ["duplicate-page", { documentId: "doc-1", spaceId: "space-2" }],
   ["resolve-notion-sync-conflict", { documentId: "doc-1", direction: "push" }],
+  ["refresh-notion-sync-status", { documentId: "doc-1", autoSync: true }],
+  ["import-content-source", { files: { "a.md": "# A" } }],
+  ["pull-builder-doc", { entryId: "entry-1" }],
+  ["attach-content-database-source", { documentId: "doc-1" }],
+  [
+    "change-content-database-source-role",
+    { documentId: "doc-1", sourceId: "source-1", relationshipMode: "details" },
+  ],
 ] as const;
 
 const RUNS_WITHOUT_ASKING = [
   ["move-document", { id: "doc-1", parentId: "doc-2", position: 0 }],
   ["duplicate-page", { documentId: "doc-1" }],
   ["resolve-notion-sync-conflict", { documentId: "doc-1", direction: "pull" }],
+  ["refresh-notion-sync-status", { documentId: "doc-1" }],
+  ["import-content-source", { files: { "a.md": "# A" }, dryRun: true }],
+  ["pull-builder-doc", { entryId: "entry-1", dryRun: true }],
+  [
+    "attach-content-database-source",
+    { documentId: "doc-1", relationshipMode: "items" },
+  ],
+  [
+    "change-content-database-source-role",
+    { documentId: "doc-1", sourceId: "source-1", relationshipMode: "items" },
+  ],
 ] as const;
 
 type Exposure = {
