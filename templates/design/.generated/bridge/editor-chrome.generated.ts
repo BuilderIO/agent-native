@@ -23494,8 +23494,9 @@ export const editorChromeBridgeScript: string = `"use strict";
       true
     );
     try {
-      var parentDocument = window.parent.document;
-      var modifierListenerWindows = parentDocument.__agentNativeDesignModifierListeners || /* @__PURE__ */ new WeakMap();
+      var parentWindow = window.parent;
+      var parentDocument = parentWindow.document;
+      var modifierListenerWindows = parentDocument.__agentNativeDesignModifierListeners || new parentWindow.WeakMap();
       parentDocument.__agentNativeDesignModifierListeners = modifierListenerWindows;
       modifierListenerWindows.get(window)?.cleanup();
       var onParentModifierKeyDown = function(e) {
