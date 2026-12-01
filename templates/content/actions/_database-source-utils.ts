@@ -150,6 +150,7 @@ import {
   withBuilderCmsEditConflicts,
 } from "./_builder-cms-unpublished-changes.js";
 import {
+  builderCmsWriteModeConfirmed,
   builderCmsWriteSettingsFromJson,
   mergeBuilderCmsWriteSettingsIntoJson,
 } from "./_builder-cms-write-settings.js";
@@ -255,6 +256,7 @@ type SourceMetadataRecord = {
   pushModeLabel?: string | null;
   pushModeDescription?: string | null;
   writeMode?: ContentDatabaseSource["metadata"]["writeMode"];
+  writeModeModel?: string | null;
   allowPublicationTransitions?: boolean;
   notes?: string | null;
   readMode?: string | null;
@@ -6312,14 +6314,17 @@ async function loadSourceSnapshot(
     ),
   ];
   const metadata = parseObject<SourceMetadataRecord>(source.metadataJson) ?? {};
-  const normalizedWriteMode =
-    metadata.writeMode === "read_only" ||
-    metadata.writeMode === "stage_only" ||
-    metadata.writeMode === "publish_updates"
-      ? metadata.writeMode
-      : undefined;
-  const capabilities = normalizeCapabilities(source.capabilitiesJson);
   const sourceType = normalizeSourceType(source.sourceType);
+  const normalizedWriteMode =
+    sourceType === "builder-cms" &&
+    !builderCmsWriteModeConfirmed(source.sourceTable, metadata)
+      ? "read_only"
+      : metadata.writeMode === "read_only" ||
+          metadata.writeMode === "stage_only" ||
+          metadata.writeMode === "publish_updates"
+        ? metadata.writeMode
+        : undefined;
+  const capabilities = normalizeCapabilities(source.capabilitiesJson);
   if (sourceType === LOCAL_FOLDER_SOURCE_TYPE) {
     capabilities.liveWritesEnabled =
       metadata.liveBridgeEnabled === true &&

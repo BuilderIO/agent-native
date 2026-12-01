@@ -1,4 +1,5 @@
 import {
+  BUILDER_CMS_BLOG_ARTICLE_MODEL,
   type ContentDatabaseSourceCapabilities,
   type ContentDatabaseSourcePushMode,
   type ContentDatabaseSourceWriteMode,
@@ -151,9 +152,20 @@ function writeModeCopy(writeMode: ContentDatabaseSourceWriteMode) {
   };
 }
 
+export function builderCmsWriteModeConfirmed(
+  sourceTable: string | null | undefined,
+  metadata: { writeModeModel?: unknown },
+) {
+  return (
+    sourceTable !== BUILDER_CMS_BLOG_ARTICLE_MODEL ||
+    metadata.writeModeModel === BUILDER_CMS_BLOG_ARTICLE_MODEL
+  );
+}
+
 export function builderCmsWriteSettingsFromJson(args: {
   capabilitiesJson: string | null | undefined;
   metadataJson: string | null | undefined;
+  sourceTable?: string | null;
 }) {
   const capabilities = parseRecord(args.capabilitiesJson);
   const metadata = parseRecord(args.metadataJson);
@@ -164,13 +176,14 @@ export function builderCmsWriteSettingsFromJson(args: {
           .filter((mode): mode is BuilderCmsLiveWriteMode => !!mode),
       )
     : [];
-  const writeMode =
-    normalizeWriteMode(metadata.writeMode) ??
-    legacyWriteModeFromStored({
-      liveWritesEnabled: capabilities.liveWritesEnabled === true,
-      allowedWriteModes: legacyAllowedWriteModes,
-      pushMode: metadata.pushMode,
-    });
+  const writeMode = builderCmsWriteModeConfirmed(args.sourceTable, metadata)
+    ? (normalizeWriteMode(metadata.writeMode) ??
+      legacyWriteModeFromStored({
+        liveWritesEnabled: capabilities.liveWritesEnabled === true,
+        allowedWriteModes: legacyAllowedWriteModes,
+        pushMode: metadata.pushMode,
+      }))
+    : "read_only";
   const allowedWriteModes = allowedWriteModesForTier(writeMode);
 
   return {
@@ -226,6 +239,7 @@ export function buildBuilderCmsWriteModeJson(
     allowDraftWrites: false,
     allowPublishWrites: writeMode === "publish_updates",
     pushMode: pushModeForTier(writeMode),
+    writeModeModel: enabled ? args.sourceTable : undefined,
   };
 
   return {
@@ -244,6 +258,7 @@ export function mergeBuilderCmsWriteSettingsIntoJson(args: {
   const currentSettings = builderCmsWriteSettingsFromJson({
     capabilitiesJson: args.currentCapabilitiesJson,
     metadataJson: args.currentMetadataJson,
+    sourceTable: args.sourceTable,
   });
   if (
     currentSettings.liveWritesEnabled !== true ||

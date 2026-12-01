@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import { BUILDER_CMS_SAFE_WRITE_MODEL } from "../shared/api";
+import {
+  BUILDER_CMS_BLOG_ARTICLE_MODEL,
+  BUILDER_CMS_SAFE_WRITE_MODEL,
+} from "../shared/api";
 import {
   builderCmsWriteSettingsFromJson,
   buildBuilderCmsWriteModeJson,
@@ -215,6 +218,61 @@ describe("Builder CMS write settings", () => {
       liveWritesEnabled: true,
       allowedWriteModes: ["autosave"],
     });
+  });
+
+  it("keeps the real blog read-only until its write mode is chosen again", () => {
+    const earlier = {
+      sourceTable: BUILDER_CMS_BLOG_ARTICLE_MODEL,
+      capabilitiesJson: JSON.stringify({ liveWritesEnabled: true }),
+      metadataJson: JSON.stringify({
+        writeMode: "stage_only",
+        allowedWriteModes: ["autosave"],
+      }),
+    };
+    const refreshed = mergeBuilderCmsWriteSettingsIntoJson({
+      sourceTable: BUILDER_CMS_BLOG_ARTICLE_MODEL,
+      currentCapabilitiesJson: earlier.capabilitiesJson,
+      currentMetadataJson: earlier.metadataJson,
+      nextCapabilitiesJson: sourceCapabilitiesForType("builder-cms"),
+      nextMetadataJson: earlier.metadataJson,
+    });
+    const chosen = buildBuilderCmsWriteModeJson({
+      sourceType: "builder-cms",
+      ...earlier,
+      writeMode: "stage_only",
+    });
+    const turnedOff = buildBuilderCmsWriteModeJson({
+      sourceType: "builder-cms",
+      sourceTable: BUILDER_CMS_BLOG_ARTICLE_MODEL,
+      ...chosen,
+      writeMode: "read_only",
+    });
+
+    expect(builderCmsWriteSettingsFromJson(earlier)).toMatchObject({
+      writeMode: "read_only",
+      liveWritesEnabled: false,
+    });
+    expect(
+      builderCmsWriteSettingsFromJson({
+        sourceTable: BUILDER_CMS_BLOG_ARTICLE_MODEL,
+        ...refreshed,
+      }),
+    ).toMatchObject({ writeMode: "read_only", liveWritesEnabled: false });
+    expect(
+      builderCmsWriteSettingsFromJson({
+        sourceTable: BUILDER_CMS_BLOG_ARTICLE_MODEL,
+        ...chosen,
+      }),
+    ).toMatchObject({ writeMode: "stage_only", liveWritesEnabled: true });
+    expect(JSON.parse(turnedOff.metadataJson)).not.toHaveProperty(
+      "writeModeModel",
+    );
+    expect(
+      builderCmsWriteSettingsFromJson({
+        ...earlier,
+        sourceTable: BUILDER_CMS_SAFE_WRITE_MODEL,
+      }),
+    ).toMatchObject({ writeMode: "stage_only", liveWritesEnabled: true });
   });
 
   it("keeps legacy live-write requests working as stage-only", () => {

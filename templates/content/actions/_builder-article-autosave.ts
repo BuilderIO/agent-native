@@ -38,6 +38,7 @@ import {
   resolveBuilderCmsExecutionPushMode,
   resolveBuilderCmsWriteEffect,
 } from "./_builder-cms-write-adapter.js";
+import { builderCmsWriteSettingsFromJson } from "./_builder-cms-write-settings.js";
 import {
   resolveDatabaseForSourceMutation,
   type BuilderUnreadBody,
@@ -155,8 +156,8 @@ function sourceIsWritable(source: {
 }) {
   return (
     isBuilderCmsWritableModel(source.sourceTable) &&
-    parseRecord(source.capabilitiesJson)?.liveWritesEnabled === true &&
-    parseRecord(source.metadataJson)?.writeMode !== "read_only"
+    builderCmsWriteSettingsFromJson(source).liveWritesEnabled &&
+    parseRecord(source.capabilitiesJson)?.liveWritesEnabled === true
   );
 }
 
