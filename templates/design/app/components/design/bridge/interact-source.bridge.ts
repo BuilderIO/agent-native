@@ -77,13 +77,12 @@
     failed: number;
   }> {
     var urls = loadedModuleUrls();
+    var scanned = urls.length;
     var maps: ModuleMap[] = [];
     var failed = 0;
-    var next = 0;
     function worker(): Promise<void> {
-      var url = urls[next];
+      var url = urls.shift();
       if (url === undefined) return Promise.resolve();
-      next += 1;
       return readMap(url)
         .then(function (map) {
           if (map) maps.push(map);
@@ -98,7 +97,7 @@
       workers.push(worker());
     }
     return Promise.all(workers).then(function () {
-      return { maps: maps, scanned: urls.length, failed: failed };
+      return { maps: maps, scanned: scanned, failed: failed };
     });
   }
 
