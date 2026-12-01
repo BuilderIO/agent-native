@@ -13,12 +13,12 @@ import {
   attributeValue,
   childCodeFenceFields,
   serializeChildCodeFenceFields,
-  restoreMdxExpressionSource,
   type MdxAttrNode,
   type MdxJsxNode,
 } from "./mdx.js";
 import { BlockRegistry, registerBlocks } from "./registry.js";
 import { markdown, introspect } from "./schema-form/introspect.js";
+import { restoreMdxExpressionSource } from "./server.js";
 import { defineBlock, type BlockSpec } from "./types.js";
 
 function calloutSpec(): BlockSpec<{ tone?: "info" | "risk"; body: string }> {
