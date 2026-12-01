@@ -6660,6 +6660,24 @@ describe("server/auth", () => {
         expect(event.res.headers.get("access-control-allow-origin")).toBe(
           origin,
         );
+
+        const authPreflight = createMockEvent({
+          path: "/home",
+          headers: {
+            origin,
+            "access-control-request-method": "GET",
+            "access-control-request-headers": "authorization",
+          },
+        });
+        authPreflight.req.method = "OPTIONS";
+        authPreflight.node.req.method = "OPTIONS";
+
+        const authResult = await guard(authPreflight);
+        expect(authResult).toBe("");
+        expect(authPreflight.res.status).toBe(204);
+        expect(
+          authPreflight.res.headers.get("access-control-allow-origin"),
+        ).toBe(origin);
         expect(event.res.headers.get("access-control-allow-headers")).toContain(
           "X-Agent-Native-Embed-Transplant",
         );

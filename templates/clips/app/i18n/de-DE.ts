@@ -1354,11 +1354,9 @@ const messages = {
     transcript: "Transkript",
     transcriptYes: "Mit Transkript",
     transcriptNo: "Ohne Transkript",
-    items: "Clips",
     matchCount_one: "{{count}} Clip passt",
     matchCount_other: "{{count}} Clips passen",
-    showCount_one: "{{count}} Clip anzeigen",
-    showCount_other: "{{count}} Clips anzeigen",
+    showingWhere: "Angezeigt werden Clips, bei denen",
     emptyTitle: "Keine Clips passen zu diesen Filtern",
     emptyBody:
       "Ändere die Filter oder setze sie zurück, um mehr Clips zu sehen.",
@@ -1420,6 +1418,8 @@ const messages = {
     connectStorage:
       "Nutze Builder.io-Speicher (Speicher und KI im kostenlosen Tarif) oder S3-kompatiblen Speicher, bevor du Aufnahmen zusammenfügst.",
     created: "Zusammengefügte Aufzeichnung erstellt",
+    timeout:
+      "Das Zusammenfügen der Aufzeichnungen hat zu lange gedauert. Versuche kürzere Aufzeichnungen oder starte es erneut.",
     failed: "Aufzeichnungen konnten nicht zusammengefügt werden",
     noOtherRecordings: "Keine anderen Aufzeichnungen verfügbar.",
     combineOrder: "Reihenfolge kombinieren",

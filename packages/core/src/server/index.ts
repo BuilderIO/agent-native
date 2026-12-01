@@ -1025,6 +1025,7 @@ export {
   normalizeAppBasePath,
   withConfiguredAppBasePath,
 } from "./app-base-path.js";
+export { registerCsrfExemptPath } from "./csrf.js";
 export {
   signShortLivedToken,
   verifyShortLivedToken,

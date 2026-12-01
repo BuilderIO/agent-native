@@ -7,6 +7,7 @@ import {
 import { useT } from "@agent-native/core/client/i18n";
 import { startWorkspaceProviderOAuth } from "@agent-native/core/client/integrations";
 import { reportWriteFailure } from "@agent-native/core/client/write-failure";
+import { GoogleServicesCard } from "@agent-native/toolkit/app/setup-connections";
 import {
   IconCalendarCheck,
   IconX,
@@ -386,6 +387,7 @@ export function GoogleConnectBanner({
         <p className="mt-2 max-w-xs text-[13px] text-muted-foreground leading-relaxed">
           {t("googleConnect.syncEventsDescription")}
         </p>
+        <GoogleServicesCard appId="calendar" className="mt-6" />
         {googleStatus.isError ? (
           <Button
             size="sm"

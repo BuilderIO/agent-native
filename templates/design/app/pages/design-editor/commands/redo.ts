@@ -84,6 +84,9 @@ import {
   restoreFileContentHistoryOrderToken,
 } from "@/pages/design-editor/history";
 import {
+  remapContentHistory,
+  remapGeometryHistory,
+  remapHistoryChange,
   resolveHistorySelection,
   resolveLocalHistorySelection,
 } from "@/pages/design-editor/history-identity";
@@ -1319,8 +1322,10 @@ export function runRedo({
     );
     return true;
   };
-  const redoGeometry = () => {
+  const redoGeometry = (hasOrderEntry = false): boolean => {
     if (!canUseOverviewHistory) return false;
+    const hasRemainingOrder = redoOrderRef.current.length > 0;
+    if (hasRemainingOrder && !hasOrderEntry) return false;
     const entry = geometryRedoStackRef.current.pop();
     if (!entry) return false;
     const stale = staleGeometryFrameIds(
@@ -1329,12 +1334,13 @@ export function runRedo({
       entry.before,
     );
     if (stale.length > 0) {
+      prunedRedoHistory += 1;
       console.debug(
         "[design] skipping stale geometry redo; frames changed since capture:",
         stale,
       );
       toast.info(t("designEditor.toasts.redoSkippedConcurrentEdit"));
-      return redoGeometry();
+      return !hasRemainingOrder && redoGeometry();
     }
     geometryUndoStackRef.current = [
       ...geometryUndoStackRef.current.slice(-(MAX_DESIGN_UNDO_STACK - 1)),
@@ -1770,6 +1776,24 @@ export function runRedo({
           return committedEntry;
         });
         entries.splice(0, entries.length, ...remappedEntries);
+        const redoHistory = remapContentHistory(
+          contentRedoStackRef.current,
+          contentRedoSelectionStackRef.current,
+          contentHistorySelectionAfterRef.current,
+          recreatedFileIdRemap,
+        );
+        contentRedoStackRef.current = redoHistory.stack;
+        contentRedoSelectionStackRef.current = redoHistory.selections;
+        geometryRedoStackRef.current = geometryRedoStackRef.current.map(
+          (item) => remapGeometryHistory(item, recreatedFileIdRemap),
+        );
+        localContentRedoStackRef.current = localContentRedoStackRef.current.map(
+          (item) => remapHistoryChange(item, recreatedFileIdRemap),
+        );
+        clipboardPasteRedoStackRef.current =
+          clipboardPasteRedoStackRef.current.map((item) =>
+            remapHistoryChange(item, recreatedFileIdRemap),
+          );
         const remapStackEntry = (item: FileCreationHistoryEntry) => {
           const index = indexByEntry.get(item);
           return index === undefined
@@ -1884,8 +1908,7 @@ export function runRedo({
         redoContent,
         redoGeometry,
       );
-    if (preferred === "geometry")
-      return tryRedoActions(redoGeometry, redoContent);
+    if (preferred === "geometry") return redoGeometry(true);
     if (preferred === "file-content") {
       const prunedBefore = prunedRedoHistory;
       if (redoContent("global")) return true;

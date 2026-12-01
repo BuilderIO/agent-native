@@ -1345,13 +1345,10 @@ const messages = {
     transcript: "Transcrição",
     transcriptYes: "Com transcrição",
     transcriptNo: "Sem transcrição",
-    items: "clipes",
     matchCount_one: "{{count}} clipe corresponde",
     matchCount_many: "{{count}} de clipes correspondem",
     matchCount_other: "{{count}} clipes correspondem",
-    showCount_one: "Mostrar {{count}} clipe",
-    showCount_many: "Mostrar {{count}} de clipes",
-    showCount_other: "Mostrar {{count}} clipes",
+    showingWhere: "Mostrando clipes em que",
     emptyTitle: "Nenhum clipe corresponde a estes filtros",
     emptyBody: "Altere ou limpe os filtros para ver mais clipes.",
     showAll: "Mostrar clipes de qualquer origem",
@@ -1411,6 +1408,8 @@ const messages = {
     connectStorage:
       "Use o armazenamento do Builder.io (armazenamento e IA no plano gratuito) ou armazenamento compatível com S3 antes de unir gravações.",
     created: "Gravação unida criada",
+    timeout:
+      "A combinação das gravações excedeu o tempo limite. Tente gravações mais curtas ou tente novamente.",
     failed: "Falha ao unir gravações",
     noOtherRecordings: "Nenhuma outra gravação disponível.",
     combineOrder: "Ordem de combinação",

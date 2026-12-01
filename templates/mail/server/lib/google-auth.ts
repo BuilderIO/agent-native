@@ -15,7 +15,10 @@ import {
   runWithRequestContext,
 } from "@agent-native/core/server";
 import { getUserSetting, putUserSetting } from "@agent-native/core/settings";
-import { resolveWorkspaceConnectionForApp } from "@agent-native/core/workspace-connections";
+import {
+  reconcileGoogleSuiteAfterAppSignIn,
+  resolveWorkspaceConnectionForApp,
+} from "@agent-native/core/workspace-connections";
 import { decodeGmailSnippet } from "@shared/gmail-snippet.js";
 
 import type { BulkMarkReadResult } from "./bulk-mark-read.js";
@@ -446,6 +449,13 @@ export async function exchangeCode(
     tokens.expiry_date,
   );
   await clearSyncAccountReauth(owner ?? email, email);
+  const suite = await reconcileGoogleSuiteAfterAppSignIn({
+    accountId: email,
+    ownerEmail: owner ?? email,
+  });
+  if (!suite.ok) {
+    console.warn("[mail] Google suite connections not recorded:", suite.error);
+  }
 
   try {
     await startWatch(tokens.access_token);

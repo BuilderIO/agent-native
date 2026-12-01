@@ -247,6 +247,7 @@ export interface CanvasContextMenuProps {
   canToggleComments?: boolean;
   hiddenActions?: readonly CanvasContextMenuAction[];
   disabledActions?: readonly CanvasContextMenuAction[];
+  disabledReasons?: Partial<Record<CanvasContextMenuAction, string>>;
   labels?: Partial<CanvasContextMenuLabels>;
   shortcuts?: Partial<CanvasContextMenuShortcuts>;
   getCanvasPoint?: (point: { clientX: number; clientY: number }) => {
@@ -502,6 +503,7 @@ export const CanvasContextMenu = forwardRef<
     canToggleComments = true,
     hiddenActions = [],
     disabledActions = [],
+    disabledReasons = {},
     labels: labelsProp,
     shortcuts: shortcutsProp,
     getCanvasPoint,
@@ -857,6 +859,7 @@ export const CanvasContextMenu = forwardRef<
               <CanvasMenuItem
                 hidden={isHiddenAction("paste-to-replace")}
                 disabled={!canRun("paste-to-replace", canPasteToReplace)}
+                disabledReason={disabledReasons["paste-to-replace"]}
                 label={labels.pasteToReplace}
                 shortcut={shortcuts.pasteToReplace}
                 onSelect={(event) => runAction("paste-to-replace", event)}
@@ -895,6 +898,7 @@ export const CanvasContextMenu = forwardRef<
                     <CanvasMenuItem
                       hidden={isHiddenAction("paste-props")}
                       disabled={!canRun("paste-props", canPasteProps)}
+                      disabledReason={disabledReasons["paste-props"]}
                       label={labels.pasteProps}
                       shortcut={shortcuts.pasteProps}
                       onSelect={(event) => runAction("paste-props", event)}
@@ -903,6 +907,7 @@ export const CanvasContextMenu = forwardRef<
                     <CanvasMenuItem
                       hidden={isHiddenAction("paste-over")}
                       disabled={!canRun("paste-over", canPasteOver)}
+                      disabledReason={disabledReasons["paste-over"]}
                       label={labels.pasteOver}
                       shortcut={shortcuts.pasteOver}
                       onSelect={(event) => runAction("paste-over", event)}
@@ -981,6 +986,7 @@ export const CanvasContextMenu = forwardRef<
                 <CanvasMenuItem
                   hidden={isHiddenAction("remove-auto-layout")}
                   disabled={!canRun("remove-auto-layout", canRemoveAutoLayout)}
+                  disabledReason={disabledReasons["remove-auto-layout"]}
                   label={labels.removeAutoLayout}
                   shortcut={shortcuts.removeAutoLayout}
                   onSelect={(event) => runAction("remove-auto-layout", event)}
@@ -1168,6 +1174,7 @@ export const CanvasContextMenu = forwardRef<
               <CanvasMenuItem
                 hidden={isHiddenAction("paste-here")}
                 disabled={!canRun("paste-here", canPasteHere)}
+                disabledReason={disabledReasons["paste-here"]}
                 label={labels.pasteHere}
                 shortcut={shortcuts.pasteHere}
                 onSelect={(event) => runAction("paste-here", event)}

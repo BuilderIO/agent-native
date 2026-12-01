@@ -64,6 +64,12 @@ import {
   type TurnIntoTarget,
 } from "./block-actions";
 import { TOGGLE_TITLE_NODE } from "./extensions/NotionExtensions";
+import { useFormCanvas } from "./form-canvas/form-canvas-context";
+import { formQuestionKindLabel } from "./form-canvas/form-kind-labels";
+import {
+  buildFormSlashItems,
+  formPageAskedPropertyIds,
+} from "./form-canvas/form-slash-items";
 import { createImagePickerId } from "./image-upload";
 import { buildLocalComponentSlashItems } from "./localComponentSlashItems";
 import { MathRenderer } from "./MathRenderer";
@@ -95,25 +101,40 @@ interface EditorMenuPosition {
   top?: number;
   bottom?: number;
   left: number;
+  maxHeight?: number;
 }
 
 const SLASH_MENU_PREFERRED_HEIGHT = 360;
 const SLASH_MENU_GAP = 4;
+const SLASH_MENU_VIEWPORT_MARGIN = 16;
 
 export function getSlashMenuVerticalPosition(
   anchor: { top: number; bottom: number },
   container: { top: number; bottom: number },
   viewportHeight: number,
-): Pick<EditorMenuPosition, "top" | "bottom"> {
+): Pick<EditorMenuPosition, "top" | "bottom" | "maxHeight"> {
   const spaceBelow = viewportHeight - anchor.bottom;
   const spaceAbove = anchor.top;
-  if (spaceBelow < SLASH_MENU_PREFERRED_HEIGHT && spaceAbove > spaceBelow) {
+  const opensAbove =
+    spaceBelow < SLASH_MENU_PREFERRED_HEIGHT && spaceAbove > spaceBelow;
+  const maxHeight = Math.max(
+    0,
+    Math.min(
+      SLASH_MENU_PREFERRED_HEIGHT,
+      (opensAbove ? spaceAbove : spaceBelow) -
+        SLASH_MENU_GAP -
+        SLASH_MENU_VIEWPORT_MARGIN,
+    ),
+  );
+  if (opensAbove) {
     return {
       bottom: container.bottom - anchor.top + SLASH_MENU_GAP,
+      maxHeight,
     };
   }
   return {
     top: anchor.bottom - container.top + SLASH_MENU_GAP,
+    maxHeight,
   };
 }
 
@@ -1450,6 +1471,48 @@ export function SlashCommandMenu({
           }) as unknown as CommandItem[]),
     [isTurnInto, labs, notionPageId],
   );
+  const formCanvas = useFormCanvas();
+  const formPage =
+    formCanvas?.mode === "edit" &&
+    formCanvas.canEdit &&
+    !!documentId &&
+    formCanvas.form?.pageDocumentId === documentId
+      ? formCanvas
+      : null;
+  const formSlashItems = useMemo(
+    () =>
+      isOpen && formPage && !isTurnInto && !directoryWidgetEditing
+        ? buildFormSlashItems({
+            columns: formPage.columns,
+            asked: formPageAskedPropertyIds(editor.state.doc),
+            kindLabel: (kind) => formQuestionKindLabel(t, kind),
+            questionLabel: t("formCanvas.slashQuestionDescription"),
+            searchWords: t("formCanvas.slashSearch"),
+            prepareQuestion: formPage.prepareQuestion,
+          })
+        : [],
+    [directoryWidgetEditing, editor, formPage, isOpen, isTurnInto, t],
+  );
+  const formQuestionCommands = formSlashItems
+    .filter((item) => item.group === "questions")
+    .map(
+      (item): CommandItem => ({
+        title: item.title,
+        description: item.description,
+        searchText: item.searchText,
+        action: (target) => item.action(target),
+      }),
+    );
+  const formColumnCommands = formSlashItems
+    .filter((item) => item.group === "columns")
+    .map(
+      (item): CommandItem => ({
+        title: item.title,
+        description: item.description,
+        searchText: item.searchText,
+        action: (target) => item.action(target),
+      }),
+    );
   const localComponentCommands = useMemo<CommandItem[]>(
     () =>
       isTurnInto
@@ -1520,6 +1583,18 @@ export function SlashCommandMenu({
   const availableCheckCommands = directoryWidgetEditing
     ? []
     : slashCommandsForMode(checkCommands, suggesting);
+  const availableFormQuestionCommands = slashCommandsForMode(
+    formQuestionCommands,
+    suggesting,
+  );
+  const availableFormColumnCommands = slashCommandsForMode(
+    formColumnCommands,
+    suggesting,
+  );
+  const filteredFormQuestionCommands =
+    availableFormQuestionCommands.filter(commandMatchesQuery);
+  const filteredFormColumnCommands =
+    availableFormColumnCommands.filter(commandMatchesQuery);
   const filteredAiCommands = availableAiCommands.filter(commandMatchesQuery);
   const filteredBlockCommands =
     availableBlockCommands.filter(commandMatchesQuery);
@@ -1534,6 +1609,8 @@ export function SlashCommandMenu({
   const filteredCheckCommands =
     availableCheckCommands.filter(commandMatchesQuery);
   const allCommands = [
+    ...availableFormQuestionCommands,
+    ...availableFormColumnCommands,
     ...availableAiCommands,
     ...availableBlockCommands,
     ...availableRegistryCommands,
@@ -1543,6 +1620,8 @@ export function SlashCommandMenu({
     ...availableCheckCommands,
   ];
   const filteredCommands = [
+    ...filteredFormQuestionCommands,
+    ...filteredFormColumnCommands,
     ...filteredAiCommands,
     ...filteredBlockCommands,
     ...filteredRegistryCommands,
@@ -1826,7 +1905,7 @@ export function SlashCommandMenu({
             top: position.top,
             bottom: position.bottom,
             left: 0,
-            maxHeight: "min(360px, calc(100vh - 2rem))",
+            maxHeight: position.maxHeight ?? "min(360px, calc(100vh - 2rem))",
             maxWidth: "calc(100vw - 2rem)",
             marginLeft: Math.min(position.left, 16),
             zIndex: 50,
@@ -1834,6 +1913,16 @@ export function SlashCommandMenu({
         >
           {(
             [
+              [
+                "formQuestions",
+                t("formCanvas.slashQuestions"),
+                filteredFormQuestionCommands,
+              ],
+              [
+                "formColumns",
+                t("formCanvas.slashColumns"),
+                filteredFormColumnCommands,
+              ],
               ["ai", t("editor.slash.ai"), filteredAiCommands],
               [
                 "basic",

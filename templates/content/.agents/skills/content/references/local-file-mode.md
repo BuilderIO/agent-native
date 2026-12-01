@@ -20,6 +20,16 @@ silently deleting or overwriting a page. SQL stores only opaque connection
 identity, relative paths, and hashes. Disconnecting a folder keeps both the
 Content pages and disk files.
 
+An open page backed by a linked file takes a change made outside Content in
+place, keeping focus, the cursor and Undo. A Desktop folder reports the change
+as it happens; a folder picked in the browser is read again when the window
+regains focus or the page becomes visible. The page waits while the person is
+composing a word or typing a slash command. When the person has unsaved
+typing, when both sides renamed the page differently, or when the editor can't
+hold the new text, the page keeps its own text and shows a banner offering the
+file's version instead. A title renamed in Content while the change waits is
+kept and saved over the new body.
+
 When the file behind a `truthPolicy: "source_primary"` folder's page is
 deleted or moved out of the folder, the sync moves the page to Trash with
 `trashOrigin: "local-folder"`, which takes it out of Files and search. Only

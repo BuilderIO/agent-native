@@ -147,6 +147,15 @@ the same text before and is still out of Trash; applying again makes new
 pages, so ask first. The Import dialog reads the `.zip` itself; an agent
 passes the files inside it.
 
+Wiki links (`[[Note]]`, `[[Note|label]]`, `[[Note#Heading]]`) link to the
+note of that name in the same import, matched as Obsidian does (the closest
+path wins), or else to a page in the destination space whose title, imported
+file name or `aliases:` entry matches. `![[file.png]]` embeds an imported
+image, and `![[Note]]` becomes a link. A link nothing matches stays greyed as
+`/wiki/<name>` and is noted as `wiki-link-not-in-content`; a name that two
+existing pages share is noted as `wiki-link-ambiguous`, naming both. Markdown
+export writes a greyed link back as `[[Name]]`.
+
 Pass an
 `idempotencyKey` on every apply, and reuse it only to retry the same files,
 with the same image `url`s, into the same place. `IMPORT_INCOMPLETE` means
@@ -231,6 +240,36 @@ A page in Trash refuses edits with `DOCUMENT_NOT_FOUND`, the same way
 edit commits. Restore it before editing. A local-folder sync
 (`import-content-source`) leaves a page in Trash unchanged and lists it in
 `skipped`.
+
+### undo-document-change
+
+Undo one History entry on a page, such as one agent's edits, keeping every
+change made since. An external `edit-document` receipt names its entry as
+`receipt.historyGroupId`. Otherwise find it with `list-document-history`.
+`get-document-history-change` reads what it changed: each change's title and
+body before and after, oldest first.
+
+```bash
+pnpm action get-document-history-change --documentId abc123 \
+  --groupId '<historyGroupId>'
+pnpm action undo-document-change --documentId abc123 \
+  --groupId '<historyGroupId>' --idempotencyKey '<uuid>'
+```
+
+Each block the entry changed goes back to how it read before, unless a later
+change touched it or the place it goes back to. Those blocks stay as they are
+and are listed in `keptBack`: `changedTo` is the entry's text, `changedFrom` the
+text before it. `outcome` is `undone`, `partly-undone`, `nothing-undone` (every
+change was kept back), `already-undone` (the page already reads as it did), or
+`replayed`, for a retry with the same key and entry, which returns the page as
+it is now. An undo that changed nothing records no entry, so a retry of it runs
+again. The undo is a History entry of its own, `undoGroupId`, so it can be
+undone too. It refuses as a version restore does:
+`DOCUMENT_RESTORE_SOURCE_UNSUPPORTED` for a page linked to a local file, and
+`DOCUMENT_RESTORE_CONFLICT` when the page, or the entry its agent is still
+adding to, kept changing through three tries; read it again and retry. It refuses with `DOCUMENT_UNDO_UNAVAILABLE` for an
+entry with no change to undo or more than 100, and for a page written in a form
+the merge can't keep in full; restore a checkpoint instead.
 
 ### edit-table
 
@@ -794,6 +833,7 @@ failures stop the run.
 | "Import my Notion export"    | Pass the zip's files with their paths; dry run, report losses and `databases`, then apply     |
 | "Add this Analytics chart"   | `capture-analytics-chart --documentId ... --link ...`, then `edit-document` with the tag       |
 | "Pin this Design screen"     | `capture-design-screen --documentId ... --link ...`, then `edit-document` with the tag         |
+| "What links to this page?"   | `list-backlinks --documentId ...` lists the pages you can open that link to or mention it     |
 | "Show me the document tree"  | `list-documents`                                                                              |
 
 Always run `refresh-list` after any create, update, or delete operation.

@@ -1285,11 +1285,9 @@ const messages = {
     transcript: "ट्रांसक्रिप्ट",
     transcriptYes: "ट्रांसक्रिप्ट है",
     transcriptNo: "कोई ट्रांसक्रिप्ट नहीं",
-    items: "क्लिप",
     matchCount_one: "{{count}} क्लिप मेल खाती है",
     matchCount_other: "{{count}} क्लिप मेल खाती हैं",
-    showCount_one: "{{count}} क्लिप दिखाएँ",
-    showCount_other: "{{count}} क्लिप दिखाएँ",
+    showingWhere: "वे क्लिप दिख रही हैं जहाँ",
     emptyTitle: "इन फ़िल्टर से कोई क्लिप मेल नहीं खाती",
     emptyBody: "और क्लिप देखने के लिए फ़िल्टर बदलें या हटाएँ।",
     showAll: "कहीं से भी आई क्लिप दिखाएँ",
@@ -1348,6 +1346,8 @@ const messages = {
     connectStorage:
       "रिकॉर्डिंग जोड़ने से पहले Builder.io स्टोरेज (मुफ्त स्टोरेज और AI) या S3-संगत स्टोरेज इस्तेमाल करें।",
     created: "सिली हुई रिकॉर्डिंग बनाई गई",
+    timeout:
+      "रिकॉर्डिंग जोड़ने का समय समाप्त हो गया। छोटी रिकॉर्डिंग चुनें या फिर से कोशिश करें।",
     failed: "रिकॉर्डिंग जोड़ने में विफल",
     noOtherRecordings: "कोई अन्य रिकॉर्डिंग उपलब्ध नहीं।",
     combineOrder: "जोड़ने का क्रम",
