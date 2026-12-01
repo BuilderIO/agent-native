@@ -9,6 +9,7 @@ import "../server/db/index.js";
 import { requireAnStudio } from "../server/lib/an-studio.js";
 
 export default defineAction({
+  mcpTool: false,
   mcpAnnotations: {
     readOnlyHint: false,
     destructiveHint: false,
