@@ -14,7 +14,15 @@ export function frameGeometryEquals(
   a: CanvasFrameGeometry | undefined,
   b: CanvasFrameGeometry | undefined,
 ): boolean {
-  return JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+  const left = a ?? null;
+  const right = b ?? null;
+  if (left === null || right === null) return left === right;
+  const keys = new Set([...Object.keys(left), ...Object.keys(right)]);
+  return [...keys].every(
+    (key) =>
+      left[key as keyof CanvasFrameGeometry] ===
+      right[key as keyof CanvasFrameGeometry],
+  );
 }
 
 export function geometrySnapshotsEqual(

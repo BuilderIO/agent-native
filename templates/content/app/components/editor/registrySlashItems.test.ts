@@ -41,6 +41,7 @@ const ALWAYS_HIDDEN_TYPES = [
   "analytics-chart",
   "link-card",
   "design-screen",
+  "form-question",
   "callout",
   "source-component",
   ...BUILDER_TYPES,

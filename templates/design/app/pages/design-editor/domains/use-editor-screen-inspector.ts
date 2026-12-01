@@ -706,15 +706,14 @@ export function useEditorScreenInspector({
       }
       setCanvasBackgroundDraft(null);
       const trimmed = value.trim();
+      const previousData = designDataJsonRef.current;
+      if (getDesignCanvasBackground(previousData) === (trimmed || null)) return;
       const operations: DesignDataOperation[] = [
         trimmed
           ? { op: "set", path: ["canvasBackground"], value: trimmed }
           : { op: "delete", path: ["canvasBackground"] },
       ];
-      const nextData = applyDesignDataOperations(
-        designDataJsonRef.current,
-        operations,
-      );
+      const nextData = applyDesignDataOperations(previousData, operations);
       designDataJsonRef.current = nextData;
       queryClient.setQueryData(
         designMetadataQueryKey(id),
@@ -723,9 +722,30 @@ export function useEditorScreenInspector({
           return { ...old, data: JSON.stringify(nextData) };
         },
       );
-      enqueueFrameGeometryDataSave(operations);
+      const accepted = enqueueFrameGeometryDataSave(operations);
+      const historyFileId = boardFileId ?? activeFile?.id;
+      if (accepted && historyFileId) {
+        const content = getScreenContent(historyFileId);
+        recordContentHistoryEntry({
+          fileId: historyFileId,
+          before: content,
+          after: content,
+          designDataChange: {
+            undo: invertDesignDataOperations(previousData, operations),
+            redo: operations,
+          },
+        });
+      }
     },
-    [enqueueFrameGeometryDataSave, id, queryClient],
+    [
+      activeFile?.id,
+      boardFileId,
+      enqueueFrameGeometryDataSave,
+      getScreenContent,
+      id,
+      queryClient,
+      recordContentHistoryEntry,
+    ],
   );
 
   const handleScreenGeometryChange = useCallback(

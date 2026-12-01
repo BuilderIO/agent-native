@@ -875,6 +875,15 @@ describe("opening a page", () => {
     expectNoSave(opened);
   });
 
+  it("reads a page nobody can edit as plain content, not a text box", async () => {
+    const opened = await open({ content: "Alpha paragraph.", editable: false });
+    expect(opened.editor.view.dom.getAttribute("role")).toBe("none");
+
+    act(() => opened.render({ editable: true }));
+    await settle();
+    expect(opened.editor.view.dom.getAttribute("role")).toBe("textbox");
+  });
+
   it("saves the first real edit after opening", async () => {
     const opened = await open({
       content: "Alpha paragraph.",

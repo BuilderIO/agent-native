@@ -3226,7 +3226,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsModel.t3CodeDialogDescription":
     "आपके टैग आपके कंप्यूटर पर T3 Code को जाते हैं। आपके Claude Code और Codex साइन-इन वहीं रहते हैं; यह ऐप उन्हें कभी नहीं देखता।",
   "settingsModel.t3CodeDialogStep1":
-    "T3 Code में Settings › Environments खोलें, इस कंप्यूटर का मेन्यू खोलें और Copy MCP URL चुनें।",
+    "जिस कंप्यूटर पर आपके एजेंट चलेंगे, वहाँ T3 Code में Settings › Sharing & access खोलें, Use in another app (MCP) चुनें, फिर Something else… चुनें और URL कॉपी करें।",
   "settingsModel.t3CodeDialogStep2":
     "इसे यहाँ पेस्ट करें। T3 Connect चालू होना चाहिए, ताकि यह ऐप आपके कंप्यूटर तक पहुँच सके।",
   "settingsModel.t3CodeAddressLabel": "T3 Code का MCP URL",
@@ -4025,6 +4025,20 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.appGroup.connectToYourAgent": "अपने एजेंट से कनेक्ट करें",
   "settingsShell.appGroup.connectToYourAgentDescription":
     "Claude, ChatGPT, Codex, Cursor या CLI एजेंट से इस ऐप को खोलने और चलाने के लिए एक-क्लिक प्रॉम्प्ट दिखाएँ।",
+  "settingsShell.appGroup.googleBrokerRevoke": "ऐक्सेस हटाएँ",
+  "settingsShell.appGroup.googleBrokerAccount": "Google खाता चुनें",
+  "settingsShell.appGroup.googleBrokerAllow": "आईडी की सूची दिखाने की अनुमति दें",
+  "settingsShell.appGroup.googleBroker": "ऐप्लिकेशन के बीच Google की ऐक्सेस",
+  "settingsShell.appGroup.googleBrokerDescription":
+    "मंज़ूरी पाए ऐप्लिकेशन को Dispatch के ज़रिए Google सेवाओं का इस्तेमाल करने दें।",
+  "settingsShell.appGroup.googleSuiteConnect": "Google को एक बार कनेक्ट करें",
+  "settingsShell.appGroup.googleSuiteConnectDescription":
+    "Gmail या कैलेंडर कनेक्ट करने पर दोनों की अनुमति एक साथ मांगी जाती है, इसलिए वही Google खाता बिना दोबारा साइन इन किए Mail और कैलेंडर दोनों में काम करता है।",
+  "googleServices.ready": "तैयार",
+  "googleServices.allow": "अनुमति दें",
+  "googleServices.reconnect": "फिर से कनेक्ट करें",
+  "googleServices.retry": "फिर कोशिश करें",
+  "googleServices.loadFailed": "Google की पहुँच जाँची नहीं जा सकी।",
   "connectAgent.pillLabel": "अपने एजेंट से कनेक्ट करें",
   "connectAgent.copiedLabel": "प्रॉम्प्ट कॉपी हो गया",
   "connectAgent.copyFailed": "प्रॉम्प्ट कॉपी नहीं हो सका",

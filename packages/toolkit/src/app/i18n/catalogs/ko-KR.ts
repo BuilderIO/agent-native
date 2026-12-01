@@ -3233,7 +3233,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsModel.t3CodeDialogDescription":
     "태그는 내 컴퓨터의 T3 Code로 전달됩니다. Claude Code와 Codex 로그인 정보는 그곳에 남고, 이 앱은 볼 수 없습니다.",
   "settingsModel.t3CodeDialogStep1":
-    "T3 Code에서 Settings › Environments를 열고, 이 컴퓨터의 메뉴에서 Copy MCP URL을 선택하세요.",
+    "에이전트를 실행할 컴퓨터의 T3 Code에서 Settings › Sharing & access를 열고 Use in another app (MCP)를 선택한 다음 Something else…를 골라 URL을 복사하세요.",
   "settingsModel.t3CodeDialogStep2":
     "여기에 붙여 넣으세요. 이 앱이 내 컴퓨터에 닿으려면 T3 Connect가 켜져 있어야 합니다.",
   "settingsModel.t3CodeAddressLabel": "T3 Code의 MCP URL",
@@ -4036,6 +4036,20 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.appGroup.connectToYourAgent": "에이전트에 연결",
   "settingsShell.appGroup.connectToYourAgentDescription":
     "Claude, ChatGPT, Codex, Cursor 또는 CLI 에이전트에서 이 앱을 열고 제어할 수 있는 원클릭 프롬프트를 표시합니다.",
+  "settingsShell.appGroup.googleBrokerRevoke": "취소",
+  "settingsShell.appGroup.googleBrokerAccount": "Google 계정 선택",
+  "settingsShell.appGroup.googleBrokerAllow": "ID 목록 조회 허용",
+  "settingsShell.appGroup.googleBroker": "앱 간 Google 액세스",
+  "settingsShell.appGroup.googleBrokerDescription":
+    "승인된 앱이 Dispatch를 통해 Google 서비스를 사용하도록 허용합니다.",
+  "settingsShell.appGroup.googleSuiteConnect": "Google 한 번만 연결",
+  "settingsShell.appGroup.googleSuiteConnectDescription":
+    "Gmail 또는 캘린더를 연결하면 두 권한을 함께 요청하므로 같은 Google 계정을 다시 로그인하지 않고 Mail과 캘린더에서 사용할 수 있습니다.",
+  "googleServices.ready": "준비됨",
+  "googleServices.allow": "허용",
+  "googleServices.reconnect": "다시 연결",
+  "googleServices.retry": "다시 시도",
+  "googleServices.loadFailed": "Google 액세스를 확인하지 못했습니다.",
   "connectAgent.pillLabel": "에이전트에 연결",
   "connectAgent.copiedLabel": "프롬프트 복사됨",
   "connectAgent.copyFailed": "프롬프트를 복사할 수 없습니다",

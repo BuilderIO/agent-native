@@ -464,6 +464,19 @@ Utilisez `allowedApps: []` uniquement lorsqu'une connexion doit être disponible
 
 Le code d'exécution de l'application résout les valeurs d'informations d'identification du `credentialRefs` accordé via le coffre-fort dans la portée de la demande active. Le `source-credentials.ts` de Brain est l'implémentation de référence actuelle : il répertorie les connexions à l'espace de travail pour le fournisseur, vérifie `getWorkspaceConnectionAppAccess` pour `appId: "brain"`, fusionne les références d'informations d'identification au niveau de la connexion et de l'octroi, et lit le premier secret de coffre-fort correspondant. D'autres applications devraient suivre cette forme au lieu d'atteindre `process.env`.
 
+### Un compte Google pour Mail, Agenda et Drive
+
+Gmail, Google Agenda et Google Drive sont des fournisseurs de catalogue distincts qui partagent une ligne de jeton par compte Google. Une connexion personnelle à l'un d'eux demande aussi les autres dans le même consentement (`suite`), et le callback enregistre une connexion pour chaque service dont le jeton détient les autorisations : une seule connexion rend Mail et Agenda prêts. Le lab **Connect Google once**, activé par défaut, le fait pour Gmail et Agenda sans modifier l'appelant. Un service refusé par l'utilisateur reste `needs_access` ; l'action `list-google-accounts` indique l'état de chaque service par compte et ne renvoie jamais de jetons.
+
+```ts
+workspaceProviderOAuthUrl("gmail", {
+  appId: "mail",
+  suite: ["gmail", "google_calendar", "google_drive"],
+});
+```
+
+La connexion Google propre à Mail et à Agenda fait de même : une fois le jeton enregistré, elle enregistre chaque service que le jeton couvre, et la connexion d'Agenda demande Gmail dans le même consentement. Affichez `GoogleServicesCard` depuis `@agent-native/toolkit/app/setup-connections` là où une app demande Google. Elle montre chaque service comme prêt ou nécessitant un accès, ne demande que celui qui manque sur le même compte, et appelle `sync-google-connections` une fois pour enregistrer les comptes connectés avant cette fonctionnalité.
+
 ## Notes de conception {#design-notes}
 
 <details>
