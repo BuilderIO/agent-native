@@ -40,7 +40,7 @@ import {
   DesignSelectionHeader,
 } from "./design-property-inspector.js";
 import { requireItem } from "./indexed-item.js";
-import { InspectorGrid } from "./inspector.js";
+import { InspectorGrid, InspectorSelectPopup } from "./inspector.js";
 import {
   AutoLayoutControls,
   LayoutDimensions,
@@ -80,13 +80,7 @@ import {
   resolvePropertyToken,
   type PropertyToken,
 } from "./property-token.js";
-import {
-  Select,
-  SelectTrigger,
-  SelectValue,
-  SelectPopup,
-  SelectItem,
-} from "./select.js";
+import { Select, SelectTrigger, SelectValue, SelectItem } from "./select.js";
 import { Text } from "./text.js";
 import { Toggle } from "./toggle.js";
 export interface DesignLayerGeometry extends LayoutDimensionsValue {
@@ -394,13 +388,13 @@ function Choice<T extends string | number>({
           {value === null ? undefined : format(value)}
         </SelectValue>
       </SelectTrigger>
-      <SelectPopup>
+      <InspectorSelectPopup>
         {values.map((v) => (
           <SelectItem key={v} value={v}>
             {format(v)}
           </SelectItem>
         ))}
-      </SelectPopup>
+      </InspectorSelectPopup>
     </Select>
   );
 }
