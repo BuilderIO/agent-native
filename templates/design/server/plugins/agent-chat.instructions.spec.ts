@@ -46,8 +46,6 @@ describe("external design authoring catalog", () => {
       "add-localhost-screens",
       "list-localhost-connections",
       "update-screen-source",
-      "add-breakpoint",
-      "remove-breakpoint",
       "list-designs",
       "get-design-snapshot",
       "create-design",

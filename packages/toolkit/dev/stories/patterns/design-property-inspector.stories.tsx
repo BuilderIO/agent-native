@@ -25,7 +25,6 @@ export const CustomGrid: StoryObj = {
           "--inspector-inset-end": "12px",
           "--inspector-gap": "16px",
           "--inspector-action-width": "40px",
-          "--inspector-rule-width": "160px",
         } as CSSProperties
       }
     >
@@ -75,11 +74,6 @@ export const CustomGrid: StoryObj = {
     const first = measurePart('.input:has(input[aria-label="Width"])');
     const second = measurePart('.input:has(input[aria-label="Height"])');
     const action = measurePart('[aria-label="Auto layout"]');
-    await expect(measurePart('[aria-label="Breakpoint"]')).toEqual([24, 160]);
-    await expect(measurePart('[aria-label="Remove responsive rule"]')).toEqual([
-      24 + 160 + 16 + (40 - action[1]) / 2,
-      action[1],
-    ]);
     await userEvent.click(canvas.getByRole("button", { name: "Auto layout" }));
     await expect(measurePart(".alignment-picker")).toEqual(first);
     await expect(measurePart('[aria-label="Layout direction"]')).toEqual(
@@ -124,34 +118,6 @@ export const MultipleLayers: StoryObj = {
       await portal.findByRole("textbox", { name: "All corners" }),
     ).toHaveValue("0");
     await userEvent.keyboard("{Escape}");
-  },
-};
-
-export const MixedResponsiveRules: StoryObj = {
-  ...MultipleLayers,
-  play: async ({ canvas, userEvent, canvasElement }) => {
-    const breakpoint = canvas.getByRole("combobox", { name: "Breakpoint" });
-    const padding = canvas.getByRole("combobox", {
-      name: "Responsive padding",
-    });
-    const add = canvas.getByRole("button", { name: "Add responsive rule" });
-    await expect(breakpoint).toHaveTextContent("Mixed");
-    await expect(padding).toHaveTextContent("Mixed");
-    await userEvent.click(add);
-    await expect(add).toBeDisabled();
-    await expect(breakpoint).toHaveTextContent("Below sm · 640");
-    await userEvent.click(padding);
-    const portal = within(canvasElement.ownerDocument.body);
-    await userEvent.click(
-      await portal.findByRole("option", { name: "Padding 16px" }),
-    );
-    await expect(padding).toHaveTextContent("Padding 16px");
-    const undo = canvas.getByRole("button", { name: "Undo" });
-    await userEvent.click(undo);
-    await expect(padding).toHaveTextContent("Padding 24px");
-    await userEvent.click(undo);
-    await expect(add).toBeEnabled();
-    await expect(breakpoint).toHaveTextContent("Mixed");
   },
 };
 
@@ -210,18 +176,6 @@ export const EditNav: StoryObj = {
         exact: true,
       }),
     ).toBeNull();
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Remove responsive rule" }),
-    );
-    await expect(
-      canvas.queryByRole("combobox", { name: "Breakpoint" }),
-    ).toBeNull();
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Add responsive rule" }),
-    );
-    await expect(
-      canvas.getByRole("combobox", { name: "Breakpoint" }),
-    ).toBeVisible();
   },
 };
 

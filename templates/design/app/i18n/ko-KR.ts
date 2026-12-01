@@ -278,7 +278,6 @@ export default {
       fill: "채우다",
       stroke: "획",
       effects: "효과",
-      responsive: "반응형",
       codeConfidence: "코드",
       export: "Export",
     },
@@ -341,6 +340,8 @@ export default {
       removeGrid: "그리드 제거",
       showGrid: "그리드 표시",
       hideGrid: "그리드 숨기기",
+      gridColumnsAuto: "자동",
+      gridColumnMinWidth: "최소 너비",
       reorderLayer: "레이어 순서 변경",
       linkSides: "면 연결",
       unlinkSides: "면 연결 해제",
@@ -1061,27 +1062,6 @@ export default {
       showFilePanel: "파일 패널 표시",
       switchPage: "페이지 전환",
     },
-    breakpointBar: {
-      base: "기본",
-      editBaseWidth: "기본 너비 편집",
-      addBreakpoint: "중단점 추가",
-      remove: "중단점 제거",
-      options: "중단점 옵션",
-      changeWidth: "너비 변경",
-      customWidth: "사용자 지정 너비",
-      add: "추가",
-      showAllBreakpoints: "모든 중단점 표시",
-      desktop: "데스크톱",
-      tablet: "태블릿",
-      phone: "휴대폰",
-      scope: {
-        label: "반응형 편집 범위",
-        cascadeSmaller: "이 중단점 및 더 작은 크기",
-        only: "이 중단점만",
-        firstEditGuidance:
-          "반응형 편집은 기본적으로 이 중단점과 더 작은 크기에 적용됩니다. 옆의 컨트롤에서 범위를 변경하세요.",
-      },
-    },
     responsiveInteract: {
       device: "기기",
       deviceCustom: "사용자 지정 · {{width}}×{{height}}",
@@ -1678,7 +1658,7 @@ export default {
     addTweakControls: "조정 컨트롤 추가",
     closeTweaks: "조정 닫기",
     tweaksHelp:
-      "조정은 기본 디자인 위에 적용되는 중단점 및 상태별 시각적 재정의입니다. 컨트롤을 재설정하면 상속된 값으로 돌아갑니다.",
+      "조정은 기본 디자인 위에 적용되는 상태별 시각적 재정의입니다. 컨트롤을 재설정하면 상속된 값으로 돌아갑니다.",
     tweaksDocs: "자세히 알아보기.",
     noTweakControls: "아직 조정 컨트롤이 없습니다.",
     extensions: "확장",
@@ -2097,8 +2077,6 @@ export default {
     },
   },
   multiScreenCanvas: {
-    addBreakpointToAllScreens:
-      "모든 페이지에 {{label}} 중단점({{width}}px) 추가",
     preparingLiveEditor: "실시간 편집기를 준비하는 중…",
     duplicate: "복제",
     fork: "분기",

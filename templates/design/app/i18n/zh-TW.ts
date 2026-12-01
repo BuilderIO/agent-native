@@ -437,7 +437,6 @@ export default {
       fill: "充滿",
       stroke: "描邊",
       effects: "效果",
-      responsive: "響應式",
       codeConfidence: "程式碼",
       export: "匯出",
     },
@@ -524,6 +523,8 @@ export default {
       removeGrid: "移除格線",
       showGrid: "顯示格線",
       hideGrid: "隱藏格線",
+      gridColumnsAuto: "自動",
+      gridColumnMinWidth: "最小寬度",
       reorderLayer: "重新排序圖層",
       linkSides: "連結四邊",
       unlinkSides: "取消連結四邊",
@@ -1290,27 +1291,6 @@ export default {
       editSource: "編輯元件原始碼",
       needsConnectedApp: "跳轉原始碼需要連接應用程式",
     },
-    breakpointBar: {
-      base: "基礎",
-      editBaseWidth: "編輯基礎寬度",
-      addBreakpoint: "新增中斷點",
-      remove: "移除中斷點",
-      options: "中斷點選項",
-      changeWidth: "變更寬度",
-      customWidth: "自訂寬度",
-      add: "新增",
-      showAllBreakpoints: "顯示所有中斷點",
-      desktop: "桌面",
-      tablet: "平板",
-      phone: "手機",
-      scope: {
-        label: "響應式編輯範圍",
-        cascadeSmaller: "此中斷點及更小尺寸",
-        only: "僅此中斷點",
-        firstEditGuidance:
-          "響應式編輯預設會影響此中斷點及更小尺寸。可在中斷點控制旁變更範圍。",
-      },
-    },
     interactCapture: {
       unsupportedUrlPage:
         "選取和擷取適用於 HTML 畫面。此頁面從其他網站載入，Design 無法讀取。",
@@ -1691,7 +1671,7 @@ export default {
     addTweakControls: "新增調整控制項",
     closeTweaks: "關閉調整",
     tweaksHelp:
-      "調整項是疊加在基礎設計上的中斷點與狀態專屬視覺覆寫。重設控制項可回到繼承值。",
+      "調整項是疊加在基礎設計上的狀態專屬視覺覆寫。重設控制項可回到繼承值。",
     tweaksDocs: "深入瞭解。",
     noTweakControls: "還沒有調整控制項。",
     extensions: "擴充功能",
@@ -2191,7 +2171,6 @@ export default {
   },
   multiScreenCanvas: {
     preparingLiveEditor: "正在準備即時編輯器…",
-    addBreakpointToAllScreens: "為所有頁面新增 {{label}} 中斷點（{{width}}px）",
     duplicate: "複製",
     fork: "分支",
     fullView: "互動",

@@ -24,7 +24,6 @@ const first: DesignLayerGeometry = {
   stroke: 0,
   shadow: 0,
   state: "Default",
-  responsive: null,
   blend: "normal",
   auto: null,
   paints: null,
@@ -116,42 +115,7 @@ it("uses only editable layers for flip state and alignment eligibility", () => {
     screen.getByRole("button", { name: "Align left" }).matches(":disabled"),
   ).toBe(true);
 });
-
-it("updates a shared breakpoint without copying another layer's padding", async () => {
-  const layers = ["a", "b"].map((id) => ({ id, name: id, kind: "frame" }));
-  const geometries = [8, 32].map((padding) => ({
-    ...first,
-    responsive: { maxWidth: 640, padding },
-  }));
-  const apply = mountSelection(layers, geometries);
-  const breakpoint = screen.getByRole("combobox", { name: "Breakpoint" });
-  expect(breakpoint.textContent).toContain("Below sm · 640");
-  expect(
-    screen.getByRole("combobox", { name: "Responsive padding" }).textContent,
-  ).toContain("Mixed");
-  fireEvent.keyDown(breakpoint, { key: "ArrowDown" });
-  const option = await screen.findByRole("option", { name: "Below md · 768" });
-  fireEvent.pointerDown(option, { pointerType: "mouse" });
-  fireEvent.click(option);
-  const [update] = apply.mock.calls[0];
-  expect(geometries.map((g) => update(g).responsive)).toEqual([
-    { maxWidth: 768, padding: 8 },
-    { maxWidth: 768, padding: 32 },
-  ]);
-});
-
-it("adds missing rules without overwriting an existing custom rule", () => {
-  const layers = ["a", "b"].map((id) => ({ id, name: id, kind: "frame" }));
-  const custom = { ...first, responsive: { maxWidth: 900, padding: 17 } };
-  const apply = mountSelection(layers, [first, custom]);
-  expect(
-    screen.getByRole("combobox", { name: "Breakpoint" }).textContent,
-  ).toContain("Mixed");
-  fireEvent.click(screen.getByRole("button", { name: "Add responsive rule" }));
-  const [update] = apply.mock.calls[0];
-  expect(update(first).responsive).toEqual({ maxWidth: 640, padding: 24 });
-  expect(update(custom)).toBe(custom);
-});
+// oracle-change: the toolkit Responsive rule section was removed, so its breakpoint and padding tests went with it
 
 it("aligns a large sibling selection using the full range of its coordinates", () => {
   const last = { ...first, x: 60, width: 20 };
@@ -177,11 +141,11 @@ it("renders a replacement section without evaluating the built-in action or hidd
   const renderPositionAction = vi.fn();
   const geometry = {
     ...first,
-    get responsive() {
-      return null;
+    get shadow() {
+      return 0;
     },
   };
-  const responsive = vi.spyOn(geometry, "responsive", "get");
+  const shadow = vi.spyOn(geometry, "shadow", "get");
   mountSelection(
     [{ id: "a", name: "Rectangle", kind: "frame" }],
     [geometry],
@@ -189,17 +153,15 @@ it("renders a replacement section without evaluating the built-in action or hidd
     {
       sections: {
         position: <button>Pin to artboard</button>,
-        responsive: null,
+        effects: null,
       },
       renderPositionAction,
     },
   );
   expect(screen.getByRole("button", { name: "Pin to artboard" })).toBeDefined();
-  expect(
-    screen.queryByRole("button", { name: "Add responsive rule" }),
-  ).toBeNull();
+  expect(screen.queryByText("Effects")).toBeNull();
   expect(renderPositionAction).not.toHaveBeenCalled();
-  expect(responsive).not.toHaveBeenCalled();
+  expect(shadow).not.toHaveBeenCalled();
 });
 
 it("keeps a zero-height layer from introducing an invalid ratio in a mixed selection", () => {
