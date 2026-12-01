@@ -1,6 +1,7 @@
 import { parseFragment } from "parse5";
 
 import type { AppFrameCapture, SourceAnchor } from "./app-frames.js";
+import { applyVisualEdit, type EditIntent } from "./code-layer.js";
 
 export interface PendingChange {
   frameId: string;
@@ -98,4 +99,31 @@ export function diffFrameAgainstCapture(
     }
   }
   return changes;
+}
+
+export function dismissPendingChange(
+  html: string,
+  change: Pick<PendingChange, "nodeId" | "property" | "before">,
+): string | null {
+  const target = {
+    selector: `[${NODE_ID_ATTRIBUTE}="${change.nodeId.replace(/["\\]/g, "\\$&")}"]`,
+  };
+  const intent: EditIntent =
+    change.property === "text"
+      ? { kind: "textContent", target, value: change.before }
+      : change.before
+        ? {
+            kind: "style",
+            target,
+            property: change.property,
+            value: change.before,
+          }
+        : {
+            kind: "style",
+            operation: "remove",
+            target,
+            property: change.property,
+          };
+  const edit = applyVisualEdit(html, intent);
+  return edit.result.status === "applied" ? edit.content : null;
 }
