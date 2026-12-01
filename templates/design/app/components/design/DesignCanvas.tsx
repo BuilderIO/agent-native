@@ -5519,6 +5519,7 @@ export function DesignCanvas({
           sourceId:
             typeof e.data.sourceId === "string" ? e.data.sourceId : undefined,
           hasRange: Boolean(e.data.hasRange),
+          dirty: e.data.dirty === true,
           computedStyles:
             e.data.computedStyles &&
             typeof e.data.computedStyles === "object" &&
@@ -8483,6 +8484,7 @@ export function DesignCanvas({
       return (
         <div
           ref={scrollContainerRef}
+          data-hotkeys-scope="canvas"
           tabIndex={-1}
           onPointerEnter={handleCanvasPointerEnter}
           onMouseEnter={handleCanvasPointerEnter}
@@ -8501,6 +8503,7 @@ export function DesignCanvas({
     return (
       <div
         ref={scrollContainerRef}
+        data-hotkeys-scope="canvas"
         tabIndex={-1}
         onPointerEnter={handleCanvasPointerEnter}
         onMouseEnter={handleCanvasPointerEnter}
@@ -8555,6 +8558,7 @@ export function DesignCanvas({
   return (
     <div
       ref={scrollContainerRef}
+      data-hotkeys-scope="canvas"
       tabIndex={-1}
       onPointerEnter={handleCanvasPointerEnter}
       onMouseEnter={handleCanvasPointerEnter}

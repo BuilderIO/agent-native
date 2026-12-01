@@ -2340,12 +2340,23 @@ test("the Design interaction gate runs the bounded regression acceptance cases",
   );
   assert.match(
     changedSpecRegressions,
-    /--shard="\$\{changed_shard\}\/\$\{\{ strategy\.job-total \}\}"/,
+    /playwright-balanced-shard\.ts --shard="\$\{changed_shard\}\/\$\{\{ strategy\.job-total \}\}"/,
     "changed-spec diagnostics must shard across the whole sized matrix",
+  );
+  assert.equal(
+    changedSpecRegressions.match(/--grep-invert "\$dedicated_lane_tests"/g)
+      ?.length,
+    2,
+    "the shard listing and the shard run must both exclude dedicated-lane tests",
+  );
+  assert.match(
+    changedSpecRegressions,
+    /--test-list "\$shard_tests_file"/,
+    "each diagnostic shard must run exactly its balanced test list",
   );
   assert.ok(
     changedSpecRegressions.includes(
-      "--grep-invert '(a drawn empty Frame refreshes its inspector after auto layout|sizing mode actions survive the selected layer route update)$|vertical center and trailing insertion keep held guides and exact reload geometry$'",
+      "dedicated_lane_tests='(a drawn empty Frame refreshes its inspector after auto layout|sizing mode actions survive the selected layer route update)$|vertical center and trailing insertion keep held guides and exact reload geometry$'",
     ),
     "the long music-app and vertical auto-layout tests must run only in dedicated lanes",
   );
@@ -2807,7 +2818,7 @@ test("keeps every changed Design E2E spec in visible diagnostic shards", () => {
   );
   assert.match(
     diagnosticJob,
-    /--shard="\$\{changed_shard\}\/\$\{\{ strategy\.job-total \}\}"/,
+    /playwright-balanced-shard\.ts --shard="\$\{changed_shard\}\/\$\{\{ strategy\.job-total \}\}"/,
     "changed specs must be covered across every shard in the matrix",
   );
   const fastTestsStart = workflow.indexOf("  fast-tests:\n");
@@ -3869,6 +3880,7 @@ test("selects the Content two-tab convergence lane for its runtime dependencies"
     "templates/content/server/db/schema.ts",
     "templates/content/server/plugins/auth.ts",
     "templates/content/shared/document-intent-merge.ts",
+    "templates/content/shared/body-rebase.ts",
     "templates/content/shared/content-editor-structural-schema.generated.json",
     "templates/content/agent-native.config.ts",
     "templates/content/package.json",
@@ -4011,6 +4023,10 @@ test("scopes Content DB tests to Content and shared database runtime changes", (
     "templates/content/actions/_content-database-personal-view.ts",
     "templates/content/actions/_content-space-access.ts",
     "templates/content/actions/_database-utils.ts",
+    "templates/content/actions/_document-state-restore.ts",
+    "templates/content/actions/get-document-history-change.ts",
+    "templates/content/actions/undo-document-change.ts",
+    "templates/content/shared/body-rebase.ts",
     "packages/core/src/settings/store.ts",
     "packages/core/src/settings/index.ts",
     "packages/core/src/org/federation.ts",
@@ -5030,6 +5046,7 @@ test("Design UI, route, helper, and spec edits still select Design E2E", () => {
     "templates/design/shared/canvas-math.ts",
     "templates/design/actions/edit-design.ts",
     "templates/design/server/handlers/design.ts",
+    "scripts/playwright-balanced-shard.ts",
   ]) {
     const scope = classifyChangedPaths([path]);
     assert.deepEqual(scope.designCanvasE2eSpecs, allSpecs, path);

@@ -123,6 +123,17 @@ describe("startScrubDrag / updateScrubDrag", () => {
     expect(second.state.hasDragged).toBe(true);
   });
 
+  it("sums to the full pointer travel when the pointer moves in small steps across the threshold", () => {
+    let drag = startScrubDrag(100);
+    let total = 0;
+    for (let x = 101; x <= 110; x += 1) {
+      const tick = updateScrubDrag(drag, x);
+      drag = tick.state;
+      total += tick.deltaX ?? 0;
+    }
+    expect(total).toBe(10);
+  });
+
   it("once hasDragged is true, even sub-threshold moves yield a delta", () => {
     let drag = startScrubDrag(0);
     drag = updateScrubDrag(drag, 5).state;

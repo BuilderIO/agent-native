@@ -57,7 +57,9 @@ export type CommitNodeStylePatches = (
   baseContent: string,
   patches: ReadonlyMap<string, StylePatch>,
   source?: CodeLayerSource,
-) => { applied: true } | { applied: false; message?: string };
+) =>
+  | { applied: true; scopedSourceHash?: string }
+  | { applied: false; message?: string };
 
 export interface AlignSelectionAvailabilityArgs {
   canEditDesign: boolean;

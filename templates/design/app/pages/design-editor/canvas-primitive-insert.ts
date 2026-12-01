@@ -59,8 +59,14 @@ export function nextDuplicatedFilename(
   );
 }
 
-export function nextBlankScreenFilename(files: DesignFile[]): string {
-  const existing = new Set(files.map((file) => file.filename));
+export function nextBlankScreenFilename(
+  files: DesignFile[],
+  pendingFilenames: ReadonlySet<string>,
+): string {
+  const existing = new Set([
+    ...files.map((file) => file.filename),
+    ...pendingFilenames,
+  ]);
   const screenCount = files.filter(
     (file) =>
       normalizedDesignFileType(file.fileType) === "html" &&

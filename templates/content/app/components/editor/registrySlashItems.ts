@@ -36,6 +36,7 @@ const ALWAYS_HIDDEN_BLOCK_TYPES = new Set([
   "analytics-chart",
   "link-card",
   "design-screen",
+  "form-question",
   "callout",
   "source-component",
   "builder-text",
