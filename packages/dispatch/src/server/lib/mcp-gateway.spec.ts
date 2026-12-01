@@ -892,7 +892,12 @@ describe("Dispatch MCP gateway app discovery", () => {
       requestOrigin: "https://beta.dispatch.agent-native.com",
     };
     mocks.discoverAgents.mockResolvedValue([
-      { ...analyticsAgent, id, url: `${url}/dispatch/apps/${id}` },
+      {
+        ...analyticsAgent,
+        id,
+        url: `${url}/actual-mount`,
+        source: "workspace",
+      },
     ]);
     mocks.listWorkspaceApps.mockResolvedValue([
       { id, path: "/actual-mount", url: `${url}/actual-mount` },
@@ -998,15 +1003,16 @@ describe("Dispatch MCP gateway app discovery", () => {
     ]);
   });
 
-  it("refuses a Workspace app on its Dispatch page URL while the mounted lookup is unavailable", async () => {
+  it("refuses a Workspace-sourced app while the mounted lookup is unavailable", async () => {
     mocks.listWorkspaceApps.mockRejectedValue({ status: 503 });
     mocks.discoverAgents.mockResolvedValue([
       {
         id: "customer-ticket-triage",
         name: "Customer Ticket Triage",
         description: "Triage customer tickets",
-        url: "https://beta.agent-workspace.builder.io/dispatch/apps/customer-ticket-triage",
+        url: "https://beta.agent-workspace.builder.io/customer-ticket-triage",
         color: "#6366F1",
+        source: "workspace",
       },
     ]);
 
@@ -1023,15 +1029,18 @@ describe("Dispatch MCP gateway app discovery", () => {
     );
   });
 
-  it("keeps Dispatch-page apps out of the granted list while the mounted lookup is unavailable", async () => {
+  // oracle-change: the APP_BASE_PATH-prefixed Dispatch page variant is gone;
+  // registry URLs are app addresses now, so the base path no longer matters.
+  it("keeps Workspace-sourced apps out of the granted list while the mounted lookup is unavailable", async () => {
     mocks.listWorkspaceApps.mockRejectedValue({ status: 503 });
     mocks.discoverAgents.mockResolvedValue([
       {
         id: "customer-ticket-triage",
         name: "Customer Ticket Triage",
         description: "Triage customer tickets",
-        url: "https://beta.agent-workspace.builder.io/dispatch/apps/customer-ticket-triage",
+        url: "https://beta.agent-workspace.builder.io/customer-ticket-triage",
         color: "#6366F1",
+        source: "workspace",
       },
     ]);
 
@@ -1046,14 +1055,15 @@ describe("Dispatch MCP gateway app discovery", () => {
     expect(apps.map((app) => app.id)).toEqual(["dispatch"]);
   });
 
-  it("refuses a Dispatch-page app whose mounted path is invalid", async () => {
+  it("refuses a Workspace app whose registry address is invalid", async () => {
     mocks.discoverAgents.mockResolvedValue([
       {
         id: "customer-ticket-triage",
         name: "Customer Ticket Triage",
         description: "Triage customer tickets",
-        url: "https://beta.agent-workspace.builder.io/dispatch/apps/customer-ticket-triage",
+        url: "https://beta.agent-workspace.builder.io/customer-ticket-triage",
         color: "#6366F1",
+        source: "workspace",
       },
     ]);
     mocks.listWorkspaceApps.mockResolvedValue([
@@ -1061,8 +1071,8 @@ describe("Dispatch MCP gateway app discovery", () => {
         id: "customer-ticket-triage",
         name: "Customer Ticket Triage",
         description: "Triage customer tickets",
-        path: "//evil.example",
-        url: "https://beta.agent-workspace.builder.io/dispatch/apps/customer-ticket-triage",
+        path: "/customer-ticket-triage",
+        url: "javascript:alert(1)",
         isDispatch: false,
       },
     ]);
@@ -1086,8 +1096,9 @@ describe("Dispatch MCP gateway app discovery", () => {
         id: "customer-ticket-triage",
         name: "Customer Ticket Triage",
         description: "Triage customer tickets",
-        url: "https://beta.agent-workspace.builder.io/dispatch/apps/customer-ticket-triage",
+        url: "https://beta.agent-workspace.builder.io/customer-ticket-triage",
         color: "#6366F1",
+        source: "workspace",
       },
     ]);
     mocks.listWorkspaceApps.mockResolvedValue([
@@ -1096,7 +1107,7 @@ describe("Dispatch MCP gateway app discovery", () => {
         name: "Customer Ticket Triage",
         description: "Triage customer tickets",
         path: "/customer-ticket-triage",
-        url: "https://beta.agent-workspace.builder.io/dispatch/apps/customer-ticket-triage",
+        url: "https://beta.agent-workspace.builder.io/customer-ticket-triage",
         isDispatch: false,
       },
     ]);
@@ -1124,8 +1135,9 @@ describe("Dispatch MCP gateway app discovery", () => {
         id: "customer-ticket-triage",
         name: "Customer Ticket Triage",
         description: "Triage customer tickets",
-        url: "https://beta.agent-workspace.builder.io/dispatch/apps/customer-ticket-triage",
+        url: "https://beta.agent-workspace.builder.io/customer-ticket-triage",
         color: "#6366F1",
+        source: "workspace",
       },
     ]);
     mocks.listWorkspaceApps.mockResolvedValue([
@@ -1134,7 +1146,7 @@ describe("Dispatch MCP gateway app discovery", () => {
         name: "Customer Ticket Triage",
         description: "Triage customer tickets",
         path: "/customer-ticket-triage",
-        url: "https://beta.agent-workspace.builder.io/dispatch/apps/customer-ticket-triage",
+        url: "https://beta.agent-workspace.builder.io/customer-ticket-triage",
         isDispatch: false,
       },
     ]);
@@ -1152,14 +1164,15 @@ describe("Dispatch MCP gateway app discovery", () => {
     );
   });
 
-  it("keeps Dispatch-page apps out of the granted list when the registry omits them", async () => {
+  it("keeps Workspace-sourced apps out of the granted list when the registry omits them", async () => {
     mocks.discoverAgents.mockResolvedValue([
       {
         id: "customer-ticket-triage",
         name: "Customer Ticket Triage",
         description: "Triage customer tickets",
-        url: "https://beta.agent-workspace.builder.io/dispatch/apps/customer-ticket-triage",
+        url: "https://beta.agent-workspace.builder.io/customer-ticket-triage",
         color: "#6366F1",
+        source: "workspace",
       },
     ]);
     mocks.listWorkspaceApps.mockResolvedValue([]);
@@ -1175,51 +1188,19 @@ describe("Dispatch MCP gateway app discovery", () => {
     expect(apps.map((app) => app.id)).toEqual(["dispatch"]);
   });
 
-  it("does not route Workspace chat to a Dispatch-page app with an invalid mounted path", async () => {
+  // oracle-change: the Workspace-chat "invalid mounted path" case was removed.
+  // The registry url is now the address and path is no longer read when it is
+  // present; invalid addresses are refused by the tests above and by "skips a
+  // malformed mounted app while resolving a valid embedded chat sibling".
+  it("refuses a Workspace app whose mount is on a different origin", async () => {
     mocks.discoverAgents.mockResolvedValue([
       {
         id: "customer-ticket-triage",
         name: "Customer Ticket Triage",
         description: "Triage customer tickets",
-        url: "https://beta.agent-workspace.builder.io/dispatch/apps/customer-ticket-triage",
+        url: "https://beta.agent-workspace.builder.io/customer-ticket-triage",
         color: "#6366F1",
-      },
-    ]);
-    mocks.listWorkspaceApps.mockResolvedValue([
-      {
-        id: "customer-ticket-triage",
-        name: "Customer Ticket Triage",
-        description: "Triage customer tickets",
-        path: "//evil.example",
-        url: "https://beta.agent-workspace.builder.io/dispatch/apps/customer-ticket-triage",
-        isDispatch: false,
-      },
-    ]);
-
-    await expect(
-      runWithRequestContext(
-        {
-          userEmail: "owner@example.test",
-          identityAuthenticatedAtMs: Date.now() - 1000,
-          requestOrigin: "https://beta.dispatch.agent-native.com",
-        },
-        () =>
-          createWorkspaceSsoEmbedSessionForWorkspaceAppChat(
-            "customer-ticket-triage",
-          ),
-      ),
-    ).rejects.toThrow();
-    expect(mocks.managerCallTool).not.toHaveBeenCalled();
-  });
-
-  it("refuses a Dispatch-page app whose mount is on a different origin", async () => {
-    mocks.discoverAgents.mockResolvedValue([
-      {
-        id: "customer-ticket-triage",
-        name: "Customer Ticket Triage",
-        description: "Triage customer tickets",
-        url: "https://beta.agent-workspace.builder.io/dispatch/apps/customer-ticket-triage",
-        color: "#6366F1",
+        source: "workspace",
       },
     ]);
     mocks.listWorkspaceApps.mockResolvedValue([
@@ -1228,7 +1209,7 @@ describe("Dispatch MCP gateway app discovery", () => {
         name: "Customer Ticket Triage",
         description: "Triage customer tickets",
         path: "/customer-ticket-triage",
-        url: "https://other.example.test/dispatch/apps/customer-ticket-triage",
+        url: "https://other.example.test/customer-ticket-triage",
         isDispatch: false,
       },
     ]);
@@ -1252,7 +1233,7 @@ describe("Dispatch MCP gateway app discovery", () => {
         id: "customer-ticket-triage",
         name: "Customer Ticket Triage",
         description: "Triage customer tickets",
-        url: "https://beta.agent-workspace.builder.io/dispatch/apps/customer-ticket-triage",
+        url: "https://beta.agent-workspace.builder.io/customer-ticket-triage",
         color: "#6366F1",
       },
     ]);
@@ -1262,7 +1243,7 @@ describe("Dispatch MCP gateway app discovery", () => {
         name: "Customer Ticket Triage",
         description: "Triage customer tickets",
         path: "/customer-ticket-triage",
-        url: "https://beta.agent-workspace.builder.io/dispatch/apps/customer-ticket-triage",
+        url: "https://beta.agent-workspace.builder.io/customer-ticket-triage",
         isDispatch: false,
       },
     ]);
@@ -1281,36 +1262,6 @@ describe("Dispatch MCP gateway app discovery", () => {
     );
 
     expect(mocks.listWorkspaceApps).toHaveBeenCalledTimes(1);
-  });
-
-  it("keeps a prefixed Dispatch app page out of the granted list when a base path is configured", async () => {
-    const previous = process.env.APP_BASE_PATH;
-    process.env.APP_BASE_PATH = "/prefix";
-    try {
-      mocks.discoverAgents.mockResolvedValue([
-        {
-          id: "customer-ticket-triage",
-          name: "Customer Ticket Triage",
-          description: "Triage customer tickets",
-          url: "https://beta.agent-workspace.builder.io/prefix/dispatch/apps/customer-ticket-triage",
-          color: "#6366F1",
-        },
-      ]);
-      mocks.listWorkspaceApps.mockRejectedValue({ status: 503 });
-
-      const apps = await runWithRequestContext(
-        {
-          userEmail: "owner@example.test",
-          requestOrigin: "https://beta.dispatch.agent-native.com",
-        },
-        () => listGrantedDispatchMcpApps(),
-      );
-
-      expect(apps.map((app) => app.id)).toEqual(["dispatch"]);
-    } finally {
-      if (previous === undefined) delete process.env.APP_BASE_PATH;
-      else process.env.APP_BASE_PATH = previous;
-    }
   });
 
   it("defaults to exposing every discovered app", async () => {
@@ -3619,7 +3570,7 @@ describe("createGrantedDispatchMcpEmbedSession", () => {
     },
   );
 
-  it("keeps mounted document and explicit chat grants separate when the registry URL is a Dispatch page", async () => {
+  it("keeps mounted document and explicit chat grants separate for a mounted Workspace app", async () => {
     vi.stubEnv("A2A_SECRET", "test-a2a-secret");
     vi.stubEnv(
       "WORKSPACE_GATEWAY_URL",
@@ -3646,7 +3597,7 @@ describe("createGrantedDispatchMcpEmbedSession", () => {
         name: "Customer Ticket Triage",
         description: "Triage customer tickets",
         path: "/customer-ticket-triage",
-        url: "https://beta.agent-workspace.builder.io/dispatch/apps/customer-ticket-triage",
+        url: "https://beta.agent-workspace.builder.io/customer-ticket-triage",
         isDispatch: false,
       },
     ]);
@@ -3798,9 +3749,9 @@ describe("createGrantedDispatchMcpEmbedSession", () => {
       {
         id: "malformed-app",
         name: "Malformed app",
-        description: "Invalid mounted path",
-        path: "//invalid",
-        url: "https://beta.agent-workspace.builder.io/dispatch/apps/malformed-app",
+        description: "Invalid mounted address",
+        path: "/malformed-app",
+        url: "not-a-url",
         isDispatch: false,
       },
       {
@@ -3808,7 +3759,7 @@ describe("createGrantedDispatchMcpEmbedSession", () => {
         name: "Customer Ticket Triage",
         description: "Triage customer tickets",
         path: "/customer-ticket-triage",
-        url: "https://beta.agent-workspace.builder.io/dispatch/apps/customer-ticket-triage",
+        url: "https://beta.agent-workspace.builder.io/customer-ticket-triage",
         isDispatch: false,
       },
     ];
@@ -3921,7 +3872,7 @@ describe("createGrantedDispatchMcpEmbedSession", () => {
         name: "Customer Ticket Triage",
         description: "Triage customer tickets",
         path: "/customer-ticket-triage",
-        url: "https://beta.agent-workspace.builder.io/dispatch/apps/customer-ticket-triage",
+        url: "https://beta.agent-workspace.builder.io/customer-ticket-triage",
         isDispatch: false,
       };
       mocks.listWorkspaceApps.mockResolvedValue([workspaceApp]);
@@ -3996,7 +3947,7 @@ describe("createGrantedDispatchMcpEmbedSession", () => {
       mocks.managerCallTool.mockResolvedValueOnce({
         structuredContent: {
           startUrl:
-            "https://beta.agent-workspace.builder.io/dispatch/apps/customer-ticket-triage/_agent-native/embed/start?ticket=sibling",
+            "https://beta.agent-workspace.builder.io/customer-ticket-triage/_agent-native/embed/start?ticket=sibling",
         },
       });
       await expect(
@@ -4224,7 +4175,7 @@ describe("createGrantedDispatchMcpEmbedSession", () => {
         name: "Customer Ticket Triage",
         description: "Triage customer tickets",
         path: "/customer-ticket-triage",
-        url: "https://beta.agent-workspace.builder.io/dispatch/apps/customer-ticket-triage",
+        url: "https://beta.agent-workspace.builder.io/customer-ticket-triage",
         isDispatch: false,
       },
     ]);
@@ -4259,7 +4210,7 @@ describe("createGrantedDispatchMcpEmbedSession", () => {
       name: "Customer Ticket Triage",
       description: "Triage customer tickets",
       path: "/customer-ticket-triage",
-      url: "https://beta.agent-workspace.builder.io/dispatch/apps/customer-ticket-triage",
+      url: "https://beta.agent-workspace.builder.io/customer-ticket-triage",
       isDispatch: false,
     };
     mocks.listWorkspaceApps.mockResolvedValue([workspaceApp]);

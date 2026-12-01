@@ -56,6 +56,7 @@ import {
   type DiscoveredAgent,
 } from "@agent-native/core/server/agent-discovery";
 import { EMBED_START_PATH } from "@agent-native/core/shared";
+import { resolveWorkspaceLink } from "@agent-native/core/shared/workspace-links";
 
 import { matchDispatchAppCandidates } from "../../lib/dispatch-app-identity.js";
 import { DISPATCH_CHILD_BROWSER_TAB_PARAM } from "../../shared/chat-first-pane.js";
@@ -922,28 +923,16 @@ function safeAppOrigin(
   }
 }
 
-function isDispatchAppPageUrl(url: string): boolean {
-  if (safeAppOrigin({ url }) === null) return false;
-  const { pathname } = new URL(url);
-  const basePath = getConfiguredAppBasePath();
-  return (
-    pathname.startsWith("/dispatch/apps/") ||
-    (basePath !== "" && pathname.startsWith(`${basePath}/dispatch/apps/`))
-  );
-}
-
 function mountedWorkspaceAppHomeUrl(app: {
+  id: string;
   path: string;
   url: string | null;
 }): string | null {
-  const appUrl = app.url;
-  const origin = appUrl ? safeAppOrigin({ url: appUrl }) : null;
-  const path = safeAppPath(app.path);
-  if (!origin || !path) return null;
-  const url = new URL(path, `${origin}/`);
-  url.search = "";
-  url.hash = "";
-  return url.toString().replace(/\/+$/, "");
+  const resolved = resolveWorkspaceLink(
+    { apps: [app] },
+    { kind: "app-base", appId: app.id },
+  );
+  return resolved.ok ? resolved.url : null;
 }
 
 function appBaseUrl(app: DispatchMcpAccessibleApp): string {
@@ -1248,8 +1237,7 @@ export async function listDispatchMcpApps(): Promise<{
               ? mountedWorkspaceAppHomeUrl(mountedApp)
               : null;
           if (homeUrl) return { ...accessible, homeUrl, workspaceMount: true };
-          return agent.source === "workspace" ||
-            isDispatchAppPageUrl(accessible.url)
+          return agent.source === "workspace"
             ? { ...accessible, mountedPathUnavailable: true }
             : accessible;
         }),
@@ -1345,8 +1333,6 @@ async function listWorkspaceSsoApps(): Promise<DispatchMcpAccessibleApp[]> {
       mode: "all-apps",
       selectedAppIds: [],
     });
-    // A Dispatch app-page URL is only routable through a verified mount.
-    if (isDispatchAppPageUrl(accessible.url)) continue;
     candidatesById.set(agent.id, {
       ...accessible,
       homeUrl: defaultWorkspaceSsoHomeUrl(accessible, builtinHomeUrls),
