@@ -5,6 +5,7 @@ import "../server/db/index.js";
 import { undoAgentTurn } from "../server/lib/undo-turn.js";
 
 export default defineAction({
+  mcpTool: false,
   mcpAnnotations: {
     readOnlyHint: false,
     destructiveHint: true,

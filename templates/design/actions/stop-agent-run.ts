@@ -12,6 +12,7 @@ import { withOwnerBuilderAccess } from "../server/lib/owner-access.js";
 import { readFusionApp } from "../shared/full-app.js";
 
 export default defineAction({
+  mcpTool: false,
   mcpAnnotations: {
     readOnlyHint: false,
     destructiveHint: false,

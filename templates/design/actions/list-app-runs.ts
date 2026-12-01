@@ -43,6 +43,7 @@ export default defineAction({
     rejectableRunId: z.string().nullable(),
     appServing: z.boolean().nullable(),
   }),
+  mcpTool: false,
   readOnly: true,
   http: { method: "GET" },
   run: async ({ designId, limit }) => {
