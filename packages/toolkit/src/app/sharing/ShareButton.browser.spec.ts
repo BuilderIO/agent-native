@@ -21,7 +21,7 @@ beforeAll(async () => {
   server = await createServer({
     cacheDir,
     optimizeDeps: {
-      entries: ["src/app/__fixtures__/ShareButton.browser.e2e-host.tsx"],
+      entries: ["src/app/__tests__/ShareButton.browser.e2e-host.tsx"],
     },
     configFile: "./vitest.config.ts",
     plugins: [
@@ -40,7 +40,7 @@ beforeAll(async () => {
           s.middlewares.use("/share-test", (_req, res) => {
             res.setHeader("content-type", "text/html");
             res.end(
-              '<div id="root"></div><script type="module" src="/src/app/__fixtures__/ShareButton.browser.e2e-host.tsx"></script>',
+              '<div id="root"></div><script type="module" src="/src/app/__tests__/ShareButton.browser.e2e-host.tsx"></script>',
             );
           });
         },
