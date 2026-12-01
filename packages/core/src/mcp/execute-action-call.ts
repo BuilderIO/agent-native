@@ -1309,7 +1309,14 @@ async function authorizeApproval(
   const deciding = reviewPageProof ? { noApprovalsMode: false as const } : {};
   const mcpAsks = () =>
     preparedCallNeedsApproval(
-      entry.mcpNeedsApproval ? { needsApproval: entry.mcpNeedsApproval } : {},
+      entry.mcpNeedsApproval
+        ? {
+            needsApproval: entry.mcpNeedsApproval,
+            ...(entry.allowPersistentApproval === false
+              ? { allowPersistentApproval: false }
+              : {}),
+          }
+        : {},
       prepared,
       approvalContext,
       deciding,
