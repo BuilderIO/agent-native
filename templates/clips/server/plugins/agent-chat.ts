@@ -1,6 +1,7 @@
 import { getOrgContext } from "@agent-native/core/org";
 
 import "../register-secrets.js";
+import { CLIPS_CONNECTOR_CATALOG } from "../lib/clips-connector-catalog.js";
 import {
   createAgentChatPlugin,
   loadActionsFromStaticRegistry,
@@ -31,6 +32,7 @@ export default createAgentChatPlugin({
     await validateRecordingReferences(references);
   },
   mcp: {
+    connectorCatalog: [...CLIPS_CONNECTOR_CATALOG],
     appApprovalPage: true,
     instructions:
       "Use open_app to show Clips views (including /library?q=<query> for filtered Library search results), or ask_app to search, filter, and work with recordings.",
