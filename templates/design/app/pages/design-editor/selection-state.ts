@@ -24,6 +24,11 @@ import type { DesignTool, EditorMode } from "./types";
 
 const CONTENT_SIGNATURE_CACHE_MAX = 200;
 const contentSignatureCache = new Map<string, string>();
+
+export function clearScreenContentSignatureCache(): void {
+  contentSignatureCache.clear();
+}
+
 export function getContentSignature(content: string): string {
   const cached = contentSignatureCache.get(content);
   if (cached !== undefined) return cached;
