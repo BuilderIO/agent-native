@@ -23,6 +23,8 @@ import {
   type CommitNodeStylePatches,
   type MeasureAlignSelection,
   runSharedLayoutMove,
+  selectedElementLayerIds,
+  toastLayoutMoveRefusal,
 } from "./align-selection";
 
 export interface TidyUpArgs {
@@ -87,6 +89,7 @@ export function runTidyUp({
     if (overviewSelectedScreenIds.length === 0) return;
     const before = getCanvasFrameGeometry(designDataJsonRef.current);
     const screenRects: AlignableRect[] = [];
+    const geometryById = new Map<string, FrameGeometry>();
     overviewSelectedScreenIds.forEach((screenId) => {
       const screenIndex = overviewScreens.findIndex(
         (screen) => screen.id === screenId,
@@ -105,6 +108,7 @@ export function runTidyUp({
       if (!fallbackGeometry) return;
       const geometry = { ...fallbackGeometry, ...before[screenId] };
       const footprint = getScreenGroupFootprint(screenId, geometry);
+      geometryById.set(screenId, geometry);
       screenRects.push({
         id: screenId,
         x: footprint.x,
@@ -117,8 +121,15 @@ export function runTidyUp({
     const positions = computeTidyPositions(screenRects);
     if (positions.size === 0) return;
     const after = cloneCanvasFrameGeometry(before);
-    positions.forEach((position, screenId) => {
-      after[screenId] = { ...after[screenId]!, ...position };
+    screenRects.forEach((rect) => {
+      const position = positions.get(rect.id);
+      const geometry = geometryById.get(rect.id);
+      if (!position || !geometry) return;
+      after[rect.id] = {
+        ...geometry,
+        x: geometry.x + position.x - rect.x,
+        y: geometry.y + position.y - rect.y,
+      };
     });
     handleGeometryCommit(before, after);
     return;
@@ -128,6 +139,13 @@ export function runTidyUp({
   const baseContent = getFreshActiveContent();
   const source = { kind: "design-file" as const, fileId: activeFile.id };
   const nodeIds = getActiveFileSelectedNodeIds(baseContent);
+  const selectedCount = selectedElementLayerIds(
+    selectedLayerIdsState,
+    files.map((file) => file.id),
+  ).length;
+  if (nodeIds.length < selectedCount) {
+    return toastLayoutMoveRefusal(t, "unmeasurable");
+  }
   if (nodeIds.length === 0) return;
   const projection = buildCodeLayerProjection(baseContent, { source });
   const nodesById = new Map(projection.nodes.map((node) => [node.id, node]));

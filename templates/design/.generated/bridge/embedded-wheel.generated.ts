@@ -30,6 +30,8 @@ export const embeddedWheelBridgeScript: string = `"use strict";
     var wheelReadTimer = null;
     var wheelSeq = 0;
     var hostAnswersWheels = false;
+    var pendingAnimationCheck = null;
+    var refreshFrozenAnimations = false;
     var frozenAnimationTargets = /* @__PURE__ */ new Set();
     var frozenAnimationSlots = /* @__PURE__ */ new Set();
     function managedAnimationNames(rules, names) {
@@ -97,7 +99,7 @@ export const embeddedWheelBridgeScript: string = `"use strict";
       }
       return output;
     }
-    function syncEditingSafetyStyle() {
+    function syncEditingSafetyStyle(discover = true) {
       var currentStyle = freezeStyle || document.querySelector(
         "style[data-agent-native-editing-safety-style]"
       );
@@ -118,7 +120,7 @@ export const embeddedWheelBridgeScript: string = `"use strict";
       var disableForRead = !!(sheet && hasFrozenAnimationRules);
       if (disableForRead && sheet) sheet.disabled = true;
       try {
-        css += animationSafetyRules();
+        if (discover) css += animationSafetyRules();
         if (freezeStyle.textContent !== css) freezeStyle.textContent = css;
         if (!freezeStyle.isConnected) document.head.appendChild(freezeStyle);
       } finally {
@@ -127,7 +129,33 @@ export const embeddedWheelBridgeScript: string = `"use strict";
         }
       }
     }
-    syncEditingSafetyStyle();
+    function checkAnimationsAfterLayout(refreshFrozen) {
+      if (!editingSafetyEnabled) return;
+      refreshFrozenAnimations || (refreshFrozenAnimations = refreshFrozen);
+      if (pendingAnimationCheck) return;
+      if (typeof ResizeObserver === "undefined") {
+        refreshFrozenAnimations = false;
+        syncEditingSafetyStyle();
+        return;
+      }
+      pendingAnimationCheck = new ResizeObserver(function() {
+        pendingAnimationCheck?.disconnect();
+        pendingAnimationCheck = null;
+        var refresh = refreshFrozenAnimations;
+        refreshFrozenAnimations = false;
+        if (editingSafetyEnabled && (refresh || document.getAnimations().some(function(animation) {
+          return animation instanceof CSSAnimation;
+        })))
+          syncEditingSafetyStyle();
+      });
+      pendingAnimationCheck.observe(document.documentElement);
+    }
+    if (document.readyState === "loading") {
+      syncEditingSafetyStyle(false);
+      checkAnimationsAfterLayout(true);
+    } else {
+      syncEditingSafetyStyle();
+    }
     function inlineAnimationDeclarations(value) {
       return (value || "").split(";").filter(function(declaration) {
         return /^\\s*(?:--[\\w-]+|(?:-webkit-)?animation(?:-[\\w-]+)?)\\s*:/.test(
@@ -142,28 +170,37 @@ export const embeddedWheelBridgeScript: string = `"use strict";
     }
     new MutationObserver(function(records) {
       if (!editingSafetyEnabled) return;
-      var changed = records.some(function(record) {
+      for (var record of records) {
         var target = record.target instanceof Element ? record.target : record.target.parentElement;
         var style = target && target.closest("style");
-        if (style) return style !== freezeStyle;
-        if (target && target.closest("[data-agent-native-edit-overlay]"))
-          return false;
-        if (record.type === "attributes") {
-          if (!target) return false;
-          if (record.attributeName === "style")
-            return inlineAnimationDeclarations(record.oldValue) !== inlineAnimationDeclarations(target.getAttribute("style"));
-          return target.getAnimations({ subtree: true }).length > 0 || containsFrozenAnimationTarget(target);
+        if (style) {
+          if (style !== freezeStyle) checkAnimationsAfterLayout(true);
+          continue;
         }
-        if (target && containsFrozenAnimationTarget(target)) return true;
-        if (Array.from(record.removedNodes).some(function(node) {
-          return node instanceof Element && containsFrozenAnimationTarget(node);
-        }))
-          return true;
-        return Array.from(record.addedNodes).concat(Array.from(record.removedNodes)).some(function(node) {
-          return node instanceof Element && node !== freezeStyle && !node.hasAttribute("data-agent-native-edit-overlay") && (node.matches("style") || !!node.querySelector("style") || node.getAnimations({ subtree: true }).length > 0);
-        });
-      });
-      if (changed) syncEditingSafetyStyle();
+        if (!target || target.closest("[data-agent-native-edit-overlay]"))
+          continue;
+        if (record.type === "attributes") {
+          if (record.attributeName === "style") {
+            if (inlineAnimationDeclarations(record.oldValue) !== inlineAnimationDeclarations(target.getAttribute("style"))) {
+              checkAnimationsAfterLayout(true);
+            }
+          } else {
+            checkAnimationsAfterLayout(containsFrozenAnimationTarget(target));
+          }
+          continue;
+        }
+        if (containsFrozenAnimationTarget(target)) {
+          checkAnimationsAfterLayout(true);
+          continue;
+        }
+        for (var node of [...record.addedNodes, ...record.removedNodes]) {
+          if (!(node instanceof Element) || node === freezeStyle || node.hasAttribute("data-agent-native-edit-overlay"))
+            continue;
+          checkAnimationsAfterLayout(
+            node.matches("style") || !!node.querySelector("style") || containsFrozenAnimationTarget(node)
+          );
+        }
+      }
     }).observe(document.documentElement, {
       childList: true,
       characterData: true,
@@ -173,8 +210,7 @@ export const embeddedWheelBridgeScript: string = `"use strict";
       attributeOldValue: true
     });
     window.addEventListener("resize", function() {
-      if (!editingSafetyEnabled) return;
-      syncEditingSafetyStyle();
+      checkAnimationsAfterLayout(true);
     });
     document.addEventListener(
       "animationstart",
@@ -193,7 +229,7 @@ export const embeddedWheelBridgeScript: string = `"use strict";
       "load",
       function(event) {
         if (editingSafetyEnabled && event.target instanceof HTMLLinkElement) {
-          syncEditingSafetyStyle();
+          checkAnimationsAfterLayout(true);
         }
       },
       true
@@ -458,7 +494,7 @@ export const embeddedWheelBridgeScript: string = `"use strict";
       return !spaceKeyForwardingEnabled && editingSafetyEnabled && !!document.querySelector("[data-agent-native-editor-chrome-host]");
     }
     function onKeyDown(e) {
-      if (interactionMode || e.key !== " " || e.code !== "Space" || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || isTypingTarget(e.target)) {
+      if (interactionMode || e.key !== " " || e.code !== "Space" || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || isTypingTarget(e.target) || document.querySelector("[data-agent-native-text-editing]")) {
         return;
       }
       temporarySpacePanEnabled = true;

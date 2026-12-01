@@ -13,6 +13,7 @@ import {
 // why `autoDiscoverActions` on its own produces 404s for action routes in
 // production.
 import actionsRegistry from "../../.generated/actions-registry.js";
+import { CLIPS_CONNECTOR_CATALOG } from "../lib/clips-connector-catalog.js";
 import {
   searchRecordingReferences,
   validateRecordingReferences,
@@ -31,31 +32,7 @@ export default createAgentChatPlugin({
     await validateRecordingReferences(references);
   },
   mcp: {
-    connectorCatalog: [
-      "add-recording-to-space",
-      "archive-recording",
-      "create-recording-download-link",
-      "create-recording-upload",
-      "delete-recording-permanent",
-      "get-meeting",
-      "get-recording-frames",
-      "get-recording-player-data",
-      "get-recording-tracks",
-      "import-loom-recording",
-      "import-transcript",
-      "list-comments",
-      "list-meetings",
-      "list-recordings",
-      "reply-to-comment",
-      "restore-recording",
-      "restore-transcript-version",
-      "search-meetings",
-      "search-recordings",
-      "set-chapters",
-      "set-resource-visibility",
-      "tag-recording",
-      "trash-recording",
-    ],
+    connectorCatalog: [...CLIPS_CONNECTOR_CATALOG],
     appApprovalPage: true,
     instructions:
       "Use open_app to show Clips views (including /library?q=<query> for filtered Library search results), or ask_app to search, filter, and work with recordings.",

@@ -1,3 +1,4 @@
+import { restoreSignedCanvasImageUrls } from "@shared/canvas-image-url";
 import { shouldUseLiveFileContent } from "@shared/html-content";
 import DiffMatchPatch from "diff-match-patch";
 import type * as Y from "yjs";
@@ -83,9 +84,10 @@ export function writeCollabText(
   next: string,
   origin: unknown,
 ): boolean {
+  const clean = restoreSignedCanvasImageUrls(next);
   const current = ytext.toJSON();
-  if (current === next) return false;
-  const diffs = diffMatchPatch.diff_main(current, next);
+  if (current === clean) return false;
+  const diffs = diffMatchPatch.diff_main(current, clean);
   ydoc.transact(() => {
     let cursor = 0;
     for (const [operation, text] of diffs) {

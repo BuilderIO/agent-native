@@ -1174,6 +1174,7 @@ test.describe("groups", () => {
       name: "Opacity",
       exact: true,
     });
+    await opacity.hover({ trial: true });
     const box = await opacity.boundingBox();
     if (!box) throw new Error("Selection color opacity slider is missing");
     const startX = box.x + box.width * 0.9;
@@ -1734,4 +1735,24 @@ test.describe("frames versus groups", () => {
         `${styleNum(after, "width")}x${styleNum(after, "height")}.`,
     ).toEqual([wBefore, hBefore]);
   });
+});
+
+test("horizontal distribution persists equal gaps and undo restores the original spacing", async ({
+  app,
+  page,
+}) => {
+  const id = await newDesign(app, FIXTURE.replace("left:106px", "left:75px"));
+  await openEditor(page, id);
+  await multiSelect(page, ["Kid One", "Kid Two", "Kid Three"]);
+  const positions = async () => {
+    const nodes = await app.savedNodes(id);
+    return ["kid-1", "kid-2", "kid-3"].map(
+      (key) => savedStyleOf(nodes.get(key)).left,
+    );
+  };
+  await expect.poll(positions).toEqual(["16px", "75px", "196px"]);
+  await page.keyboard.press("Control+Alt+h");
+  await expect.poll(positions).toEqual(["16px", "106px", "196px"]);
+  await page.keyboard.press(MOD + "+z");
+  await expect.poll(positions).toEqual(["16px", "75px", "196px"]);
 });

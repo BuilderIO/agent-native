@@ -1503,9 +1503,8 @@ function dataAttributeRecord(element: ParsedElement): Record<string, string> {
 }
 
 function classList(element: ParsedElement): string[] {
-  return collapseWhitespace(attributeValue(element, "class") ?? "")
-    .split(" ")
-    .filter(Boolean);
+  const classes = collapseWhitespace(attributeValue(element, "class") ?? "");
+  return classes ? classes.split(" ") : [];
 }
 
 function parseStyle(value: string | null): Record<string, string> {
@@ -2264,7 +2263,10 @@ function stableSourceIdForElement(element: ParsedElement): string | null {
 // be mutated once built.
 const SHARED_NODE_PART_MAX = 50_000;
 const sharedStyleTokens = new Map<string, StyleToken>();
-const sharedInlineStyleTokenLists = new Map<string, StyleToken[]>();
+const sharedInlineStyleTokenLists = new WeakMap<
+  StyleDeclarationsRead,
+  StyleToken[]
+>();
 const sharedCapabilityLists = new Map<string, EditCapability[]>();
 
 function sharedNodePart<T>(
@@ -2282,37 +2284,62 @@ function sharedNodePart<T>(
 }
 
 function inlineStyleTokensFor(style: string): StyleToken[] {
-  return sharedNodePart(sharedInlineStyleTokenLists, style, () => {
-    const tokens: StyleToken[] = [];
-    const parsedInlineStyle = readStyleDeclarations(style);
-    for (const declaration of "invalid" in parsedInlineStyle
-      ? []
-      : effectiveStyleDeclarations(parsedInlineStyle)) {
-      const property = normalizeStyleProperty(declaration.prop);
-      if (!property) continue;
-      const value = styleDeclarationValue(declaration);
-      const token = `${declaration.prop}: ${value}`;
-      tokens.push(
-        sharedNodePart(sharedStyleTokens, `inline\n${token}`, () => ({
-          property,
-          value,
-          token,
-          source: "inline-style",
-          confidence: 0.95,
-        })),
-      );
-    }
-    return tokens;
-  });
+  const parsedInlineStyle = readStyleDeclarations(style);
+  const cached = sharedInlineStyleTokenLists.get(parsedInlineStyle);
+  if (cached) return cached;
+  const tokens: StyleToken[] = [];
+  for (const declaration of "invalid" in parsedInlineStyle
+    ? []
+    : effectiveStyleDeclarations(parsedInlineStyle)) {
+    const property = normalizeStyleProperty(declaration.prop);
+    if (!property) continue;
+    const value = styleDeclarationValue(declaration);
+    const token = `${declaration.prop}: ${value}`;
+    tokens.push(
+      sharedNodePart(sharedStyleTokens, `inline\n${token}`, () => ({
+        property,
+        value,
+        token,
+        source: "inline-style",
+        confidence: 0.95,
+      })),
+    );
+  }
+  sharedInlineStyleTokenLists.set(parsedInlineStyle, tokens);
+  return tokens;
 }
 
-function styleTokensFor(element: ParsedElement): StyleToken[] {
-  const inlineTokens = inlineStyleTokensFor(
-    attributeValue(element, "style") ?? "",
-  );
-  const tokens: StyleToken[] = [];
+interface ProjectedClassData {
+  classes: string[];
+  tokens: StyleToken[];
+}
 
-  const classValue = attributeValue(element, "class") ?? "";
+function projectedClassData(
+  element: ParsedElement,
+  byClass?: Map<string, ProjectedClassData>,
+): ProjectedClassData {
+  const value = attributeValue(element, "class") ?? "";
+  const cached = byClass?.get(value);
+  if (cached) return cached;
+  const data = {
+    classes: value ? classList(element) : EMPTY_LAYER_VALUES,
+    tokens: value ? classStyleTokensFor(value) : EMPTY_LAYER_VALUES,
+  };
+  byClass?.set(value, data);
+  return data;
+}
+
+function styleTokensFor(
+  element: ParsedElement,
+  classTokens: StyleToken[],
+): StyleToken[] {
+  const inline = inlineStyleTokensFor(attributeValue(element, "style") ?? "");
+  if (!classTokens.length) return inline;
+  return inline.length ? [...inline, ...classTokens] : classTokens;
+}
+
+function classStyleTokensFor(classValue: string): StyleToken[] {
+  const tokens: StyleToken[] = [];
   const groups = parseClassGroups(classValue);
 
   const propertyMap = new Map<
@@ -2391,7 +2418,7 @@ function styleTokensFor(element: ParsedElement): StyleToken[] {
     );
   }
 
-  return tokens.length === 0 ? inlineTokens : [...inlineTokens, ...tokens];
+  return tokens;
 }
 
 function utilityToStyleProperty(
@@ -3021,6 +3048,8 @@ function buildNodeForElement(
   elements: ParsedElement[],
   nodeId: string,
   nodeIdByElementIndex: ReadonlyMap<number, string>,
+  projectedSelectors?: readonly string[],
+  classesByValue?: Map<string, ProjectedClassData>,
 ): CodeLayerNode {
   const parentIndex = projectedParentIndexFor(
     element,
@@ -3034,9 +3063,7 @@ function buildNodeForElement(
       : nodeIdByElementIndex.get(parentIndex);
   const selector = primarySelector(element, elements);
   const path = pathSelector(element, elements);
-  const classes = attributeValue(element, "class")
-    ? classList(element)
-    : EMPTY_LAYER_VALUES;
+  const { classes, tokens } = projectedClassData(element, classesByValue);
   const style = withVectorPaintStyle(
     element,
     elements,
@@ -3072,13 +3099,14 @@ function buildNodeForElement(
     wholeTextStyleRoot: wholeTextStyleRootFor(html, element, elements),
     repeatXFor: repeatXForFor(element, elements),
     style,
-    styleTokens: styleTokensFor(element),
+    styleTokens: styleTokensFor(element, tokens),
     parentId,
     children: EMPTY_LAYER_VALUES,
     layout: {
       parentId,
       parentSelector: parent
-        ? primarySelector(parent, elements).selector
+        ? (projectedSelectors?.[parent.index] ??
+          primarySelector(parent, elements).selector)
         : undefined,
       ...layoutFor(element, parent),
     },
@@ -3173,19 +3201,23 @@ function buildProjection(
   }
 
   const elementByNodeId = new Map<string, ParsedElement>();
+  const projectedSelectors: string[] = [];
+  const classesByValue = new Map<string, ProjectedClassData>();
 
   for (const element of elements) {
     const nodeId = nodeIdByElementIndex.get(element.index);
     if (!nodeId) continue;
-    nodes.push(
-      buildNodeForElement(
-        html,
-        element,
-        elements,
-        nodeId,
-        nodeIdByElementIndex,
-      ),
+    const node = buildNodeForElement(
+      html,
+      element,
+      elements,
+      nodeId,
+      nodeIdByElementIndex,
+      projectedSelectors,
+      classesByValue,
     );
+    nodes.push(node);
+    projectedSelectors[element.index] = node.selector;
     elementByNodeId.set(nodeId, element);
   }
 
@@ -3373,7 +3405,10 @@ function incrementalProjectionBuild(
     offset === undefined ? undefined : shift(offset);
   const nextElements: ParsedElement[] = new Array(elements.length);
   for (const element of elements) {
-    if (element.end <= prefix && !containers.has(element.index)) {
+    if (
+      !containers.has(element.index) &&
+      (element.end <= prefix || (delta === 0 && element.start >= removedEnd))
+    ) {
       nextElements[element.index] = element;
       continue;
     }
@@ -3625,23 +3660,34 @@ function cachedProjectionBuild(
   return build;
 }
 
-const pinnedDocumentsByOwner = new Map<string, ReadonlySet<string>>();
+const pinnedDocumentsByOwner = new Map<string, ReadonlyMap<string, string>>();
 
 // An open editor re-projects its screens from dozens of call sites and already
 // holds their projections, so evicting their builds frees little and costs a
 // full parse on the next read. The owner replaces its set as screens change.
 export function pinCodeLayerDocuments(
   owner: string,
-  documents: Iterable<string>,
+  documents: Iterable<{ html: string; source?: CodeLayerSource }>,
 ): void {
-  const pinned = new Set(documents);
+  const pinned = new Map<string, string>();
+  for (const { html, source } of documents) {
+    pinned.set(projectionSourceKey(source ?? { kind: "inline-html" }), html);
+  }
   if (pinned.size > 0) pinnedDocumentsByOwner.set(owner, pinned);
   else pinnedDocumentsByOwner.delete(owner);
 }
 
-function isPinnedDocument(html: string): boolean {
+export function releaseCodeLayerEditor(owner: string): void {
+  if (!pinnedDocumentsByOwner.delete(owner) || pinnedDocumentsByOwner.size)
+    return;
+  queueMicrotask(() => {
+    if (!pinnedDocumentsByOwner.size) clearCodeLayerProjectionCache();
+  });
+}
+
+function isPinnedDocument(html: string, sourceKey: string): boolean {
   for (const pinned of pinnedDocumentsByOwner.values()) {
-    if (pinned.has(html)) return true;
+    if (pinned.get(sourceKey) === html) return true;
   }
   return false;
 }
@@ -3662,7 +3708,6 @@ function storeProjectionBuild(
   );
   projectionCacheChars += projectionCacheEntryChars(html, sourceKey);
   evict: for (const [oldestHtml, oldestBySource] of projectionCache) {
-    if (isPinnedDocument(oldestHtml)) continue;
     for (const oldestSourceKey of oldestBySource.keys()) {
       if (
         projectionCacheChars <= PROJECTION_CACHE_MAX_CHARS ||
@@ -3670,14 +3715,17 @@ function storeProjectionBuild(
       ) {
         break evict;
       }
+      if (isPinnedDocument(oldestHtml, oldestSourceKey)) continue;
       oldestBySource.delete(oldestSourceKey);
       projectionCacheChars -= projectionCacheEntryChars(
         oldestHtml,
         oldestSourceKey,
       );
     }
-    projectionCache.delete(oldestHtml);
-    forgetRecentHtml(oldestHtml);
+    if (oldestBySource.size === 0) {
+      projectionCache.delete(oldestHtml);
+      forgetRecentHtml(oldestHtml);
+    }
   }
 }
 

@@ -75,9 +75,14 @@ export function pruneResolvedMetadataCache(
 export function pruneScreenContentCache(
   cache: Map<string, ScreenContentCacheEntry>,
   existingScreenIds: ReadonlySet<string>,
+  currentRenderer?: ScreenContentCacheEntry["renderScreenContent"],
 ) {
-  for (const id of cache.keys()) {
-    if (!existingScreenIds.has(id)) cache.delete(id);
+  for (const [id, entry] of cache) {
+    if (
+      !existingScreenIds.has(id) ||
+      (currentRenderer && entry.renderScreenContent !== currentRenderer)
+    )
+      cache.delete(id);
   }
 }
 

@@ -422,8 +422,8 @@ test("asymmetric normalized radius handle follows a normal drag without jumping"
   if (!targetBox) throw new Error("radius target is not laid out");
   const canvasScale = targetBox.width / 200;
   const expectedStart = {
-    x: targetBox.x + 154 * canvasScale,
-    y: targetBox.y + 104 * canvasScale,
+    x: targetBox.x + 134 * canvasScale,
+    y: targetBox.y + 84 * canvasScale,
   };
   await page.mouse.move(expectedStart.x, expectedStart.y);
 
@@ -517,8 +517,8 @@ test("Alt-drag can grow an asymmetric normalized corner past its rendered start"
   if (!targetBox) throw new Error("radius target is not laid out");
   const canvasScale = targetBox.width / 200;
   const expectedStart = {
-    x: targetBox.x + 154 * canvasScale,
-    y: targetBox.y + 104 * canvasScale,
+    x: targetBox.x + 134 * canvasScale,
+    y: targetBox.y + 84 * canvasScale,
   };
   await page.mouse.move(expectedStart.x, expectedStart.y);
 
