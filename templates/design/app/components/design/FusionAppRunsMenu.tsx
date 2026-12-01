@@ -2,6 +2,7 @@ import {
   useActionMutation,
   useActionQuery,
 } from "@agent-native/core/client/hooks";
+import { useT } from "@agent-native/core/client/i18n";
 import { APP_RUN_ACTIONS } from "@shared/app-run-actions";
 import {
   IconArrowBackUp,
@@ -39,31 +40,32 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 
-const COPY = {
-  title: "Agent turns", // i18n-copy-ignore: flag-gated full-app copy stays English; i18n-ignore
-  stop: "Stop",
-  merge: "Merge to main",
-  discard: "Discard draft",
-  discardWarning:
-    "The draft's unmerged changes are lost and a fresh draft starts from main.",
-  cancel: "Cancel",
-  broken: "The app stopped working. Reject the last change",
-  reject: "Reject",
-  undo: "Ask agent to undo this",
-  merged: "Merged to main",
-  discarded: "Draft discarded",
-};
-
 interface AppRunRow {
   id: string;
-  kind: string;
-  outcome: string;
+  kind: keyof typeof KIND_KEYS;
+  outcome: keyof typeof OUTCOME_KEYS;
   summary: string | null;
 }
+
+const OUTCOME_KEYS = {
+  running: "appRuns.running",
+  completed: "appRuns.completed",
+  failed: "appRuns.failed",
+  unconfirmed: "appRuns.unconfirmed",
+  stopped: "appRuns.stopped",
+} as const;
+
+const KIND_KEYS = {
+  prompt: "appRuns.kindPrompt",
+  build: "appRuns.kindBuild",
+  "interact-chat": "appRuns.kindInteractChat",
+  reject: "appRuns.kindReject",
+} as const;
 
 interface AppRunsResult {
   runs: AppRunRow[];
   rejectableRunId: string | null;
+  undoableRunIds: string[];
   appServing: boolean | null;
 }
 
@@ -72,9 +74,10 @@ const RUNNING_POLL_MS = 3000;
 const SHOWN_RUNS = 5;
 
 export function FusionAppRunsMenu({ designId }: { designId: string }) {
+  const t = useT();
   const [confirmDiscard, setConfirmDiscard] = useState(false);
   const { data } = useActionQuery<AppRunsResult>(
-    "list-app-runs",
+    APP_RUN_ACTIONS.list,
     { designId, limit: SHOWN_RUNS },
     {
       refetchInterval: (query) =>
@@ -115,7 +118,7 @@ export function FusionAppRunsMenu({ designId }: { designId: string }) {
                 variant="ghost"
                 size="icon-xs"
                 className="design-focus-ring relative shrink-0 cursor-pointer text-foreground hover:bg-accent hover:text-foreground [&_svg]:size-[var(--design-icon-size)]"
-                aria-label={COPY.title}
+                aria-label={t("appRuns.title")}
               >
                 {running || busy ? (
                   <Spinner className="design-ui-icon" />
@@ -131,7 +134,7 @@ export function FusionAppRunsMenu({ designId }: { designId: string }) {
               </Button>
             </DropdownMenuTrigger>
           </TooltipTrigger>
-          <TooltipContent>{COPY.title}</TooltipContent>
+          <TooltipContent>{t("appRuns.title")}</TooltipContent>
         </Tooltip>
         <DropdownMenuContent
           align="end"
@@ -144,13 +147,13 @@ export function FusionAppRunsMenu({ designId }: { designId: string }) {
               onSelect={() => stop.mutate({ designId }, { onError })}
             >
               <IconPlayerStop className="size-4" />
-              {COPY.stop}
+              {t("appRuns.stop")}
             </DropdownMenuItem>
           ) : null}
           {broken ? (
             <DropdownMenuItem disabled={busy} onSelect={rejectLatest}>
               <IconArrowBackUp className="size-4" />
-              {COPY.broken}
+              {t("appRuns.broken")}
             </DropdownMenuItem>
           ) : null}
           <DropdownMenuItem
@@ -158,28 +161,29 @@ export function FusionAppRunsMenu({ designId }: { designId: string }) {
             onSelect={() =>
               merge.mutate(
                 { designId },
-                { onError, onSuccess: () => toast.success(COPY.merged) },
+                {
+                  onError,
+                  onSuccess: () => toast.success(t("appRuns.merged")),
+                },
               )
             }
           >
             <IconGitMerge className="size-4" />
-            {COPY.merge}
+            {t("appRuns.merge")}
           </DropdownMenuItem>
           <DropdownMenuItem
             disabled={busy || running}
             onSelect={() => setConfirmDiscard(true)}
           >
             <IconTrash className="size-4" />
-            {COPY.discard}
+            {t("appRuns.discard")}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuLabel>{COPY.title}</DropdownMenuLabel>
+          <DropdownMenuLabel>{t("appRuns.title")}</DropdownMenuLabel>
           {data.runs.map((run) => (
             <DropdownMenuItem
               key={run.id}
-              disabled={
-                busy || run.outcome !== "completed" || run.kind === "reject"
-              }
+              disabled={busy || !data.undoableRunIds.includes(run.id)}
               onSelect={() =>
                 run.id === data.rejectableRunId
                   ? rejectLatest()
@@ -187,16 +191,14 @@ export function FusionAppRunsMenu({ designId }: { designId: string }) {
               }
             >
               <span className="min-w-0 flex-1 truncate">
-                {run.summary?.split("\n")[0] || run.kind}
+                {run.summary?.split("\n")[0] || t(KIND_KEYS[run.kind])}
               </span>
               <span className="shrink-0 text-xs text-muted-foreground">
-                {run.outcome !== "completed"
-                  ? run.outcome
-                  : run.kind === "reject"
-                    ? ""
-                    : run.id === data.rejectableRunId
-                      ? COPY.reject
-                      : COPY.undo}
+                {!data.undoableRunIds.includes(run.id)
+                  ? t(OUTCOME_KEYS[run.outcome])
+                  : run.id === data.rejectableRunId
+                    ? t("appRuns.reject")
+                    : t("appRuns.undo")}
               </span>
             </DropdownMenuItem>
           ))}
@@ -205,22 +207,25 @@ export function FusionAppRunsMenu({ designId }: { designId: string }) {
       <AlertDialog open={confirmDiscard} onOpenChange={setConfirmDiscard}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>{COPY.discard}</AlertDialogTitle>
+            <AlertDialogTitle>{t("appRuns.discard")}</AlertDialogTitle>
             <AlertDialogDescription>
-              {COPY.discardWarning}
+              {t("appRuns.discardWarning")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>{COPY.cancel}</AlertDialogCancel>
+            <AlertDialogCancel>{t("appRuns.cancel")}</AlertDialogCancel>
             <AlertDialogAction
               onClick={() =>
                 discard.mutate(
                   { designId },
-                  { onError, onSuccess: () => toast.success(COPY.discarded) },
+                  {
+                    onError,
+                    onSuccess: () => toast.success(t("appRuns.discarded")),
+                  },
                 )
               }
             >
-              {COPY.discard}
+              {t("appRuns.discard")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

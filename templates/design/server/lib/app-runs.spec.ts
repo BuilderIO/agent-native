@@ -35,6 +35,7 @@ import {
   outcomeForResult,
   rejectableRunId,
   runFusionAgent,
+  undoableRunIds,
 } from "./app-runs.js";
 
 const args = {
@@ -122,14 +123,34 @@ describe("runFusionAgent", () => {
 
 describe("rejectableRunId", () => {
   const turn = (id: string, extra: Record<string, unknown> = {}) =>
-    ({ id, kind: "build", outcome: "completed", ...extra }) as never;
+    ({
+      id,
+      kind: "build",
+      outcome: "completed",
+      undoesRunId: null,
+      ...extra,
+    }) as never;
 
-  it("is the newest completed turn no reject has undone", () => {
+  it("is the newest completed turn no completed reject has undone", () => {
     expect(
       rejectableRunId([turn("c", { outcome: "failed" }), turn("b"), turn("a")]),
     ).toBe("b");
     expect(
-      rejectableRunId([turn("r", { kind: "reject" }), turn("b"), turn("a")]),
+      rejectableRunId([
+        turn("r", { kind: "reject", undoesRunId: "b" }),
+        turn("b"),
+        turn("a"),
+      ]),
     ).toBe("a");
+  });
+
+  it("keeps the newest turn rejectable when a reject undid an older one", () => {
+    const runs = [
+      turn("r", { kind: "reject", undoesRunId: "a" }),
+      turn("b"),
+      turn("a"),
+    ];
+    expect(rejectableRunId(runs)).toBe("b");
+    expect(undoableRunIds(runs)).toEqual(["b"]);
   });
 });

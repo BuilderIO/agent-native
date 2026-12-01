@@ -4,6 +4,7 @@ const mocks = vi.hoisted(() => ({
   runs: vi.fn(),
   run: vi.fn(),
   assertAccess: vi.fn(),
+  noRunning: vi.fn(),
 }));
 
 vi.mock("@agent-native/core/action", () => ({
@@ -22,6 +23,9 @@ vi.mock("./full-app-lab.js", () => ({
 vi.mock("./app-runs.js", () => ({
   listAppRuns: mocks.runs,
   runFusionAgent: mocks.run,
+  assertNoRunningAppRun: mocks.noRunning,
+  undoableRunIds: (runs: Array<{ id: string; outcome: string }>) =>
+    runs.filter((run) => run.outcome === "completed").map((run) => run.id),
   rejectableRunId: (runs: Array<{ id: string; outcome: string }>) =>
     runs.find((candidate) => candidate.outcome === "completed")?.id ?? null,
 }));
@@ -48,6 +52,7 @@ describe("undoAgentTurn", () => {
     });
     mocks.runs.mockReset().mockResolvedValue([run("b"), run("a")]);
     mocks.run.mockReset().mockResolvedValue({ sent: true, completed: true });
+    mocks.noRunning.mockReset().mockResolvedValue(undefined);
   });
 
   it("rejects the latest turn as a reject run", async () => {
@@ -56,8 +61,12 @@ describe("undoAgentTurn", () => {
       undefined,
     );
     expect(mocks.run).toHaveBeenCalledWith(
-      { designId: "d1", kind: "reject" },
+      expect.objectContaining({ designId: "d1", kind: "reject" }),
       expect.objectContaining({ prompt: expect.stringContaining("rejected") }),
+    );
+    expect(mocks.run).toHaveBeenCalledWith(
+      expect.objectContaining({ undoesRunId: "b" }),
+      expect.anything(),
     );
   });
 
@@ -88,6 +97,21 @@ describe("undoAgentTurn", () => {
         undefined,
       ),
     ).rejects.toMatchObject({ errorCode: "run_not_undoable" });
+    expect(mocks.run).not.toHaveBeenCalled();
+  });
+
+  it("refuses while the agent is still working", async () => {
+    mocks.noRunning.mockRejectedValue(
+      Object.assign(new Error("still working"), {
+        errorCode: "run_in_progress",
+      }),
+    );
+    await expect(
+      undoAgentTurn(
+        { designId: "d1", runId: "b", latestOnly: false },
+        undefined,
+      ),
+    ).rejects.toMatchObject({ errorCode: "run_in_progress" });
     expect(mocks.run).not.toHaveBeenCalled();
   });
 });

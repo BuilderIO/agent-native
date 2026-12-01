@@ -1,3 +1,4 @@
+import { fail } from "@agent-native/core/action";
 import {
   sendFusionBranchMessage,
   type SendFusionMessageResult,
@@ -28,6 +29,7 @@ export interface AppRun {
   summary: string | null;
   changedFiles: string[] | null;
   buildBatchId: string | null;
+  undoesRunId: string | null;
 }
 
 export const APP_RUN_MAX_WAIT_MS = 15 * 60_000;
@@ -95,7 +97,12 @@ function str(value: unknown): string | undefined {
 }
 
 export async function runFusionAgent(
-  run: { designId: string; kind: AppRunKind; buildBatchId?: string },
+  run: {
+    designId: string;
+    kind: AppRunKind;
+    buildBatchId?: string;
+    undoesRunId?: string;
+  },
   args: SendArgs,
 ): Promise<SendFusionMessageResult> {
   if (!(await isAnStudioEnabled())) return sendFusionBranchMessage(args);
@@ -109,7 +116,12 @@ export async function runFusionAgent(
 }
 
 async function logFusionRun(
-  run: { designId: string; kind: AppRunKind; buildBatchId?: string },
+  run: {
+    designId: string;
+    kind: AppRunKind;
+    buildBatchId?: string;
+    undoesRunId?: string;
+  },
   args: SendArgs,
   requestedBy: string,
 ): Promise<SendFusionMessageResult> {
@@ -123,6 +135,7 @@ async function logFusionRun(
     startedAt: new Date().toISOString(),
     outcome: "running",
     buildBatchId: run.buildBatchId ?? null,
+    undoesRunId: run.undoesRunId ?? null,
   });
 
   const changed = new Set<string>();
@@ -205,13 +218,33 @@ export async function listAppRuns(
   return rows.map((row) => ({ ...row, outcome: readAppRunOutcome(row) }));
 }
 
+export function undoableRunIds(runsNewestFirst: AppRun[]): string[] {
+  const undone = new Set(
+    runsNewestFirst
+      .filter((run) => run.kind === "reject" && run.outcome === "completed")
+      .map((run) => run.undoesRunId),
+  );
+  return runsNewestFirst
+    .filter(
+      (run) =>
+        run.kind !== "reject" &&
+        run.outcome === "completed" &&
+        !undone.has(run.id),
+    )
+    .map((run) => run.id);
+}
+
 export function rejectableRunId(runsNewestFirst: AppRun[]): string | null {
-  let claimed = 0;
-  for (const run of runsNewestFirst) {
-    if (run.outcome !== "completed") continue;
-    if (run.kind === "reject") claimed++;
-    else if (claimed > 0) claimed--;
-    else return run.id;
-  }
+  for (const id of undoableRunIds(runsNewestFirst)) return id;
   return null;
+}
+
+export async function assertNoRunningAppRun(designId: string): Promise<void> {
+  const runs = await listAppRuns(designId, 5);
+  if (runs.some((run) => run.outcome === "running")) {
+    fail("The agent is still working. Stop it or wait for it to finish.", {
+      errorCode: "run_in_progress",
+      statusCode: 409,
+    });
+  }
 }

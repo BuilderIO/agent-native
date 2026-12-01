@@ -4,7 +4,13 @@ import { assertAccess } from "@agent-native/core/sharing";
 import { readFusionApp } from "../../shared/full-app.js";
 import { schema } from "../db/index.js";
 import { requireAnStudio } from "./an-studio.js";
-import { listAppRuns, rejectableRunId, runFusionAgent } from "./app-runs.js";
+import {
+  assertNoRunningAppRun,
+  listAppRuns,
+  rejectableRunId,
+  runFusionAgent,
+  undoableRunIds,
+} from "./app-runs.js";
 import { isFullAppBuildingEnabled } from "./full-app-lab.js";
 import { failureMessage } from "./fusion-errors.js";
 
@@ -31,13 +37,17 @@ export async function undoAgentTurn(
     });
   }
 
+  await assertNoRunningAppRun(input.designId);
   const runs = await listAppRuns(input.designId, 50);
   const run = runs.find((candidate) => candidate.id === input.runId);
-  if (!run || run.outcome !== "completed" || run.kind === "reject") {
-    fail("Only a completed agent turn can be undone.", {
-      errorCode: "run_not_undoable",
-      statusCode: 409,
-    });
+  if (!run || !undoableRunIds(runs).includes(run.id)) {
+    fail(
+      "Only a completed agent turn that is not already undone can be undone.",
+      {
+        errorCode: "run_not_undoable",
+        statusCode: 409,
+      },
+    );
   }
   const latest = rejectableRunId(runs) === run.id;
   if (input.latestOnly && !latest) {
@@ -59,7 +69,7 @@ export async function undoAgentTurn(
       `yourself.${what}${files}`;
 
   const result = await runFusionAgent(
-    { designId: input.designId, kind: "reject" },
+    { designId: input.designId, kind: "reject", undoesRunId: run.id },
     {
       projectId: fusionApp.projectId,
       branchName: fusionApp.branchName,

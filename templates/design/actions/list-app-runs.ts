@@ -6,8 +6,31 @@ import { z } from "zod";
 import { schema } from "../server/db/index.js";
 import { requireAnStudio } from "../server/lib/an-studio.js";
 import "../server/db/index.js";
-import { listAppRuns, rejectableRunId } from "../server/lib/app-runs.js";
+import {
+  listAppRuns,
+  rejectableRunId,
+  undoableRunIds,
+} from "../server/lib/app-runs.js";
 import { readFusionApp } from "../shared/full-app.js";
+
+const RECENT_RUN_MS = 3 * 60_000;
+
+async function probeAfterRun(
+  runsNewestFirst: Awaited<ReturnType<typeof listAppRuns>>,
+  previewUrl: string | undefined,
+): Promise<boolean | null> {
+  if (!previewUrl) return null;
+  for (const run of runsNewestFirst.slice(0, 1)) {
+    const finishedAt = run.finishedAt ? Date.parse(run.finishedAt) : NaN;
+    if (run.outcome !== "completed" || Date.now() - finishedAt > RECENT_RUN_MS)
+      return null;
+    return (
+      (await isFusionDevServerServing(previewUrl)) ||
+      (await isFusionDevServerServing(previewUrl))
+    );
+  }
+  return null;
+}
 
 export default defineAction({
   description:
@@ -25,6 +48,7 @@ export default defineAction({
     runs: z.array(
       z.object({
         id: z.string(),
+        designId: z.string(),
         kind: z.enum(["prompt", "build", "interact-chat", "reject"]),
         requestedBy: z.string(),
         startedAt: z.string(),
@@ -38,9 +62,12 @@ export default defineAction({
         ]),
         summary: z.string().nullable(),
         changedFiles: z.array(z.string()).nullable(),
+        buildBatchId: z.string().nullable(),
+        undoesRunId: z.string().nullable(),
       }),
     ),
     rejectableRunId: z.string().nullable(),
+    undoableRunIds: z.array(z.string()),
     appServing: z.boolean().nullable(),
   }),
   mcpTool: false,
@@ -59,11 +86,12 @@ export default defineAction({
     }
     const runs = await listAppRuns(designId, limit);
 
-    const appServing =
-      runs.slice(0, 1).some((run) => run.outcome === "completed") &&
-      fusionApp.previewUrl
-        ? await isFusionDevServerServing(fusionApp.previewUrl)
-        : null;
-    return { runs, rejectableRunId: rejectableRunId(runs), appServing };
+    const appServing = await probeAfterRun(runs, fusionApp.previewUrl);
+    return {
+      runs,
+      rejectableRunId: rejectableRunId(runs),
+      undoableRunIds: undoableRunIds(runs),
+      appServing,
+    };
   },
 });
