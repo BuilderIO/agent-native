@@ -561,9 +561,14 @@ export async function prepareInlineSourceEdit(args: {
 export async function writeInlineSourceFile(
   input: Parameters<typeof writeInlineSourceFileContent>[0],
 ): ReturnType<typeof writeInlineSourceFileContent> {
+  const { content } = input;
   const args = {
     ...input,
-    content: restoreSignedCanvasImageUrls(input.content),
+    content:
+      typeof content === "function"
+        ? (liveContent: string) =>
+            restoreSignedCanvasImageUrls(content(liveContent))
+        : restoreSignedCanvasImageUrls(content),
   };
   return writeWithLegacyEmailFrameTypes({
     designId: args.designId,
