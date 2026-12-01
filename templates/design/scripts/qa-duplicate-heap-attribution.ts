@@ -31,6 +31,7 @@ const { TraceMap, originalPositionFor } = require(
   ) => Mapped;
 };
 const maps = new Map<string, object | null>();
+const privateMaps = process.env.DESIGN_QA_MAPS;
 
 function original(frame: Frame): Mapped {
   const name = frame.functionName || null;
@@ -38,16 +39,19 @@ function original(frame: Frame): Mapped {
   if (!/^[\w.-]+\.js$/.test(bundle)) return { source: null, line: null, name };
   if (!maps.has(bundle)) {
     const path = [
+      privateMaps,
       ".output/public/assets",
       "build/client/assets",
       "dist/spa/assets",
     ]
+      .filter((directory): directory is string => Boolean(directory))
       .map((directory) => join(directory, bundle + ".map"))
       .find(existsSync);
     maps.set(bundle, path ? new TraceMap(readFileSync(path, "utf8")) : null);
   }
   const map = maps.get(bundle);
-  if (!map || frame.lineNumber < 0) return { source: null, line: null, name };
+  if (!map || frame.lineNumber < 0 || frame.columnNumber < 0)
+    return { source: null, line: null, name };
   const position = originalPositionFor(map, {
     line: frame.lineNumber + 1,
     column: frame.columnNumber,
