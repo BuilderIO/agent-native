@@ -19,6 +19,9 @@ const state = vi.hoisted(() => ({
   leftOut: [] as string[],
   page: {} as Record<string, unknown>,
   mutate: vi.fn(),
+  mutationOptions: {} as {
+    onSuccess?: (saved: unknown, change: unknown) => unknown;
+  },
 }));
 
 function updateThread(patch: Partial<typeof state.thread>) {
@@ -45,35 +48,47 @@ vi.mock("@agent-native/toolkit/app/agentkit/react", async () => {
   };
 });
 
-vi.mock("@agent-native/core/client/hooks", () => ({
-  useActionQuery: (name: string) => ({
-    data:
-      name === "context-leave-out-list"
-        ? { items: state.leftOut }
-        : {
-            sections: [
-              {
-                provenance: "personal",
-                tokenCount: 40,
-                sourceRef: { scope: "personal", path: "AGENTS.md" },
-                preview: "",
-              },
-              {
-                provenance: "memory",
-                tokenCount: 40,
-                sourceRef: { scope: "personal", path: "memory/MEMORY.md" },
-                preview: "Likes short posts.",
-              },
-            ],
-          },
-    refetch: vi.fn(),
-  }),
-  useActionMutation: () => ({
-    mutate: state.mutate,
-    isPending: false,
-    variables: undefined,
-  }),
-}));
+vi.mock("@agent-native/core/client/hooks", async () => {
+  const { useQuery } = await import("@tanstack/react-query");
+  return {
+    useActionQuery: (name: string, params: unknown) => {
+      const leaveOutList = useQuery({
+        queryKey: ["action", name, params],
+        queryFn: async () => ({ items: state.leftOut }),
+        initialData: { items: state.leftOut },
+        staleTime: Infinity,
+        enabled: name === "context-leave-out-list",
+      });
+      if (name === "context-leave-out-list") return leaveOutList;
+      return {
+        data: {
+          sections: [
+            {
+              provenance: "personal",
+              tokenCount: 40,
+              sourceRef: { scope: "personal", path: "AGENTS.md" },
+              preview: "",
+            },
+            {
+              provenance: "memory",
+              tokenCount: 40,
+              sourceRef: { scope: "personal", path: "memory/MEMORY.md" },
+              preview: "Likes short posts.",
+            },
+          ],
+        },
+        refetch: vi.fn(),
+      };
+    },
+    useActionMutation: (
+      _name: string,
+      options: typeof state.mutationOptions,
+    ) => {
+      state.mutationOptions = options;
+      return { mutate: state.mutate, isPending: false };
+    },
+  };
+});
 
 vi.mock("@agent-native/core/client/org", () => ({
   useOrg: () => ({ data: { orgName: "Pinecone Planner" } }),
@@ -159,10 +174,11 @@ beforeEach(() => {
   state.leftOut = [];
   state.page = blogPost;
   state.mutate.mockReset();
+  state.mutationOptions = {};
 });
 
 describe("AgentContextLine", () => {
-  it("leaves a line out of this chat, and shows it struck out with Restore", () => {
+  it("leaves a line out of this chat once it’s saved, and shows it struck out with Restore", () => {
     const line = renderLine();
     line.open();
     expect(line.button("Leave Launch day out of this chat")).toBeUndefined();
@@ -170,13 +186,17 @@ describe("AgentContextLine", () => {
       line.button("Leave Pinecone Planner out of this chat"),
     ).toBeUndefined();
     act(() => line.buttonNamed("Leave Your memory out of this chat").click());
-    expect(state.mutate).toHaveBeenCalledWith({
-      threadId: "chat-1",
-      item: "memory",
-      leftOut: true,
-    });
+    const change = { threadId: "chat-1", item: "memory", leftOut: true };
+    expect(state.mutate).toHaveBeenCalledWith(change);
+    expect(line.button("Put Your memory back in this chat")).toBeUndefined();
 
-    state.leftOut = ["memory"];
+    const saved = (items: string[], threadId = "chat-1") =>
+      act(() => {
+        state.mutationOptions.onSuccess?.({ items }, { ...change, threadId });
+      });
+    saved(["personal-instructions"], "chat-2");
+    expect(line.button("Put Your memory back in this chat")).toBeUndefined();
+    saved(["memory"]);
     act(() => line.toggle().click());
     expect(line.toggle().textContent).toContain("+ 2 more");
     expect(line.toggle().textContent).toContain("· 1 left out");
@@ -212,7 +232,7 @@ describe("AgentContextLine", () => {
     expect(line.container.textContent).not.toContain("Blog");
   });
 
-  it("folds when a send goes through, and stays open when it fails", () => {
+  it("folds when a send starts a run, and stays open when it fails", () => {
     const line = renderLine();
     line.open();
     updateThread({
@@ -225,6 +245,16 @@ describe("AgentContextLine", () => {
 
     line.open();
     updateThread({ queuedMessages: [{ id: "message-3" }] });
+    expect(line.isOpen()).toBe(true);
+    updateThread({ queuedMessages: [] });
+    expect(line.isOpen()).toBe(true);
+    updateThread({
+      queuedMessages: [{ id: "message-4" }],
+    });
+    updateThread({
+      runs: { ...state.thread.runs, "run-4": {} },
+      queuedMessages: [],
+    });
     expect(line.isOpen()).toBe(false);
   });
 

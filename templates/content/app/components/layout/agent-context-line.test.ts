@@ -310,31 +310,21 @@ describe("leaving things out of a chat", () => {
 });
 
 describe("agentContextSendCount", () => {
-  const idle = { runs: { "run-1": {} }, queuedMessages: [] };
+  const idle = { runs: { "run-1": {} } };
 
-  it("grows when a send starts a run or joins the queue", () => {
+  it("grows when a send starts a run", () => {
     expect(agentContextSendCount(undefined)).toBe(0);
     expect(agentContextSendCount(idle)).toBe(1);
-    expect(
-      agentContextSendCount({ ...idle, runs: { ...idle.runs, "run-2": {} } }),
-    ).toBe(2);
-    expect(agentContextSendCount({ ...idle, queuedMessages: [{}] })).toBe(2);
+    expect(agentContextSendCount({ runs: { ...idle.runs, "run-2": {} } })).toBe(
+      2,
+    );
   });
 
-  it("stays put when a send fails before a run starts", () => {
-    const failed = {
-      ...idle,
-      messages: [{ id: "message-2", role: "user", status: "error" }],
-    };
-    expect(agentContextSendCount(failed)).toBe(agentContextSendCount(idle));
-  });
-
-  it("stays put when a queued message starts its run", () => {
-    const queued = { runs: idle.runs, queuedMessages: [{ id: "message-3" }] };
-    const started = {
-      runs: { ...idle.runs, "run-3": {} },
-      queuedMessages: [],
-    };
-    expect(agentContextSendCount(started)).toBe(agentContextSendCount(queued));
+  it("waits for a queued message to start its run", () => {
+    const queued = { ...idle, queuedMessages: [{ id: "message-3" }] };
+    expect(agentContextSendCount(queued)).toBe(agentContextSendCount(idle));
+    expect(agentContextSendCount({ runs: { ...idle.runs, "run-3": {} } })).toBe(
+      2,
+    );
   });
 });

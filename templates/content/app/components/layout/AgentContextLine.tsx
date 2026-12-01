@@ -16,6 +16,7 @@ import {
   IconChevronUp,
   IconLock,
 } from "@tabler/icons-react";
+import { useQueryClient } from "@tanstack/react-query";
 import {
   useCallback,
   useEffect,
@@ -46,6 +47,7 @@ const leaveOutButtonClass =
   "me-1.5 inline-flex h-5 shrink-0 items-center gap-0.5 rounded-[var(--agent-kit-radius-xs,0.25rem)] border border-border bg-background px-1.5 text-[11.5px] leading-4 text-foreground hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60";
 
 type LeaveOutChange = { threadId: string; item: string; leftOut: boolean };
+type LeaveOutList = { items: string[] };
 
 export function AgentContextLine({ documentId }: { documentId: string }) {
   const t = useT();
@@ -70,6 +72,7 @@ export function AgentContextLine({ documentId }: { documentId: string }) {
   const sendCount = useAgentKitSelector((snapshot) =>
     agentContextSendCount(snapshot.threads[threadId]),
   );
+  const queryClient = useQueryClient();
   const leaveOutQuery = useActionQuery(
     "context-leave-out-list",
     { threadId },
@@ -78,21 +81,18 @@ export function AgentContextLine({ documentId }: { documentId: string }) {
   const leaveOut = useActionMutation("context-leave-out-set", {
     skipActionQueryInvalidation: true,
     errorLabel: t("agentContext.leaveOutFailed"),
-    onSuccess: () => leaveOutQuery.refetch(),
+    onSuccess: (saved: unknown, change: unknown) =>
+      queryClient.setQueryData(
+        [
+          "action",
+          "context-leave-out-list",
+          { threadId: (change as LeaveOutChange).threadId },
+        ],
+        saved,
+      ),
   });
-  const pendingChange = leaveOut.isPending
-    ? (leaveOut.variables as LeaveOutChange | undefined)
-    : undefined;
-  const savedItems = (leaveOutQuery.data as { items?: string[] } | undefined)
-    ?.items;
-  const leftOut = useMemo(() => {
-    const items = new Set(savedItems ?? []);
-    if (pendingChange?.threadId === threadId) {
-      if (pendingChange.leftOut) items.add(pendingChange.item);
-      else items.delete(pendingChange.item);
-    }
-    return items;
-  }, [pendingChange, savedItems, threadId]);
+  const savedItems = (leaveOutQuery.data as LeaveOutList | undefined)?.items;
+  const leftOut = useMemo(() => new Set(savedItems ?? []), [savedItems]);
   const [open, setOpen] = useState(false);
   const [detailKey, setDetailKey] = useState<AgentContextRowKey | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);

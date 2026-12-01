@@ -177,11 +177,6 @@ export async function readDocumentContextPath(
   ]);
 
   const path: DocumentContextPathEntry[] = [];
-  let stoppedAtUnreadable = false;
-  const read = () => ({
-    path,
-    parentNotShared: stoppedAtUnreadable && path.length === 0,
-  });
   for (const ancestor of ancestors) {
     if (
       !(await canReadContextDocument(
@@ -189,8 +184,7 @@ export async function readDocumentContextPath(
         ancestor.directlyGranted === true,
       ))
     ) {
-      stoppedAtUnreadable = true;
-      break;
+      return { path, parentNotShared: path.length === 0 };
     }
     path.unshift({
       id: ancestor.databaseId ?? ancestor.id,
@@ -207,15 +201,17 @@ export async function readDocumentContextPath(
   ) {
     // The column is NOT NULL, so null means the database document is gone.
     const description = membership.databaseDocumentDescription;
-    if (description === null) return read();
+    if (description === null) return { path, parentNotShared: false };
     if (
       !(await canReadContextDocument(
         membership.database.documentId,
         membership.databaseDocumentDirectlyGranted === true,
       ))
     ) {
-      stoppedAtUnreadable = true;
-      return read();
+      return {
+        path,
+        parentNotShared: path.length === 0 && !membership.database.systemRole,
+      };
     }
     path.push({
       id: membership.database.id,
@@ -224,5 +220,5 @@ export async function readDocumentContextPath(
       description,
     });
   }
-  return read();
+  return { path, parentNotShared: false };
 }

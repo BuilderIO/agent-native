@@ -492,14 +492,9 @@ export default defineAction({
     const bodyHydration = bodyHydrationMembership
       ? serializeDatabaseMembership(bodyHydrationMembership).bodyHydration
       : null;
-    // A page that only a share opens gets no collection path, so the path is
-    // read only when it will be returned, and its errors surface after the
-    // property checks that preceded it.
     const contextPathLeftOut = await pagesAboveLeftOutFor(doc.id);
     const readContextPath =
-      contextPathLeftOut ||
-      (!doc.parentId && !databaseMembership) ||
-      (databaseMembership && !hasPropertyDatabaseAccess)
+      contextPathLeftOut || (!doc.parentId && !databaseMembership)
         ? null
         : deferFailure(
             readDocumentContextPath(doc, {
@@ -536,10 +531,7 @@ export default defineAction({
     ]);
     const contextRead = readContextPath ? await readContextPath() : null;
     const contextPath = contextRead?.path ?? [];
-    const parentNotShared =
-      !contextPathLeftOut &&
-      (contextRead?.parentNotShared === true ||
-        Boolean(databaseMembership && !hasPropertyDatabaseAccess));
+    const parentNotShared = contextRead?.parentNotShared === true;
     let isExternallyLinked = false;
     let hasBodyTarget = true;
     if (mayBeExternallyLinked && !database) {

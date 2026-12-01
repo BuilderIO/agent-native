@@ -234,13 +234,8 @@ export function summarizeAgentContextRows(
 }
 
 export function agentContextSendCount(
-  thread:
-    | {
-        runs: Readonly<Record<string, unknown>>;
-        queuedMessages: readonly unknown[];
-      }
-    | undefined,
+  thread: { runs: Readonly<Record<string, unknown>> } | undefined,
 ): number {
   if (!thread) return 0;
-  return Object.keys(thread.runs).length + thread.queuedMessages.length;
+  return Object.keys(thread.runs).length;
 }
