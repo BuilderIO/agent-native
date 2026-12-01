@@ -3373,7 +3373,10 @@ button.discussion-subject-quote:hover {
 .database-cell-comment-card {
   z-index: 290;
   width: 20rem;
-  max-width: calc(100vw - 1.5rem);
+  max-width: min(
+    calc(100vw - 1.5rem),
+    var(--radix-popover-content-available-width, 100vw)
+  );
   outline: none;
   --comment-popover-max-height: min(
     32rem,

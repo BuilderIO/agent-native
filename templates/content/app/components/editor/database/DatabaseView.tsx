@@ -6021,6 +6021,16 @@ function DatabaseItemPreviewSheet({
             active instanceof HTMLElement ? active : null;
         }}
         onCloseAutoFocus={(event) => {
+          const active = window.document.activeElement;
+          if (
+            active instanceof HTMLElement &&
+            active !== window.document.body &&
+            active !== container &&
+            event.target instanceof HTMLElement &&
+            !event.target.contains(active)
+          ) {
+            return;
+          }
           if (returnFocusRef.current?.isConnected) {
             event.preventDefault();
             returnFocusRef.current.focus();
@@ -8018,6 +8028,7 @@ function DatabaseSettingsPanelSheet({
           if (
             activeElement instanceof HTMLElement &&
             activeElement !== window.document.body &&
+            activeElement !== container &&
             event.target instanceof HTMLElement &&
             !event.target.contains(activeElement)
           ) {
