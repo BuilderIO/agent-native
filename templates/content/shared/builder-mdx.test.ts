@@ -949,8 +949,8 @@ describe("Builder MDX conversion", () => {
     ).resolves.toMatchObject([
       {
         component: {
-          name: "Text",
-          options: { text: expect.stringContaining("&lt;empty-block/&gt;") },
+          name: "Code Block",
+          options: { code: "<empty-block/>", language: "mdx" },
         },
       },
     ]);

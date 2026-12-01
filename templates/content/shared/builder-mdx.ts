@@ -2554,7 +2554,9 @@ function freshCodeBlock(node: MdxNode, raw: string): unknown {
         paddingLeft: "20px",
         borderRadius: "4px",
         paddingRight: "20px",
+        // guard:allow-raw-color — Builder's blog styles its code blocks with these values
         backgroundColor: "rgba(40,44,52,1)",
+        // guard:allow-raw-color — Builder's blog styles its code blocks with these values
         boxShadow: "0 2px 6px 0 rgba(0,0,0,0.27)",
       },
     },
