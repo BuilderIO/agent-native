@@ -2,6 +2,7 @@ import {
   builderPreviewOrigin,
   isBuilderPreviewUrl,
 } from "@shared/builder-preview-url";
+import { readQaCodeLayerOwnership } from "@shared/code-layer";
 import type { InteractionState } from "@shared/interaction-states";
 import {
   useState,
@@ -478,6 +479,115 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
   >(new Map());
   const fileDeletionUndoStackRef = useRef<FileDeletionHistoryEntry[]>([]);
   const fileDeletionRedoStackRef = useRef<FileDeletionHistoryEntry[]>([]);
+
+  useEffect(() => {
+    const target = window as Window & {
+      __qaActiveDesignOwnership?: () => object;
+    };
+    const read = () => {
+      const savedSources = new Set<string>();
+      let sourceRefs = 0;
+      let charsWithDuplicates = 0;
+      const add = (source: string) => {
+        sourceRefs++;
+        charsWithDuplicates += source.length;
+        savedSources.add(source);
+      };
+      const selection = (entry?: GeometryHistorySelection) => {
+        for (const content of Object.values(entry?.sourceContentByFileId ?? {}))
+          add(content);
+      };
+      const change = (entry: ContentHistoryChange) => {
+        add(entry.before);
+        add(entry.after);
+        selection(entry.selectionBefore);
+        selection(entry.selectionAfter);
+      };
+      const edits = [
+        ...contentUndoStackRef.current,
+        ...contentRedoStackRef.current,
+      ];
+      let changes = 0;
+      for (const edit of edits)
+        for (const entry of getContentHistoryChanges(edit)) {
+          changes++;
+          change(entry);
+        }
+      const local = [
+        ...localContentUndoStackRef.current,
+        ...localContentRedoStackRef.current,
+      ];
+      for (const entry of local) change(entry);
+      for (const entry of [
+        ...clipboardPasteUndoStackRef.current,
+        ...clipboardPasteRedoStackRef.current,
+      ])
+        change(entry);
+
+      for (const entry of [
+        ...contentUndoSelectionStackRef.current,
+        ...contentRedoSelectionStackRef.current,
+      ])
+        selection(entry);
+      for (const entry of [
+        ...geometryUndoStackRef.current,
+        ...geometryRedoStackRef.current,
+      ]) {
+        selection(entry.selectionBefore);
+        selection(entry.selectionAfter);
+        for (const linked of entry.linkedContentChanges ?? []) change(linked);
+      }
+      const created = [
+        ...fileCreationUndoStackRef.current,
+        ...fileCreationRedoStackRef.current,
+      ];
+      for (const entry of created) add(entry.content);
+      const deleted = [
+        ...fileDeletionUndoStackRef.current,
+        ...fileDeletionRedoStackRef.current,
+      ];
+      for (const entry of deleted)
+        for (const file of [...entry.files, ...(entry.restoredFiles ?? [])])
+          add(file.content);
+      const undo = undoManagerRef.current;
+      for (const entry of [
+        ...(undo?.undoStack ?? []),
+        ...(undo?.redoStack ?? []),
+      ]) {
+        for (const snapshot of entry.meta.values()) {
+          if (
+            snapshot &&
+            typeof snapshot === "object" &&
+            "sourceContentByFileId" in snapshot
+          )
+            selection(snapshot as GeometryHistorySelection);
+        }
+      }
+      return {
+        history: {
+          changes,
+          localChanges: local.length,
+          creations: created.length,
+          deletions: deleted.length,
+          sourceRefs,
+          charsWithDuplicates,
+          distinctSources: savedSources.size,
+          distinctSourceChars: [...savedSources].reduce(
+            (sum, source) => sum + source.length,
+            0,
+          ),
+          yjsUndoItems: undo?.undoStack.length ?? 0,
+          yjsRedoItems: undo?.redoStack.length ?? 0,
+        },
+        codeLayers: readQaCodeLayerOwnership(),
+      };
+    };
+    target.__qaActiveDesignOwnership = read;
+    return () => {
+      if (target.__qaActiveDesignOwnership === read)
+        delete target.__qaActiveDesignOwnership;
+    };
+  }, []);
   // Screen creation and deletion history recreate or remove SQL rows asynchronously.
   // Disable history replay while one is in flight so a rapid second Cmd+Z
   // cannot race a create against the pending delete.

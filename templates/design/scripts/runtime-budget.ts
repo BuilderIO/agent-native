@@ -960,6 +960,26 @@ async function runSession() {
     await page.keyboard.press("Escape");
     await step("finalZoom", () => zoomTo(8));
     heapSeries.push(await readRendererMemory());
+    if ([1, 4, 8].includes(iteration + 1)) {
+      const owner = await page.evaluate(() => {
+        const read = (
+          window as Window & {
+            __qaActiveDesignOwnership?: () => object;
+          }
+        ).__qaActiveDesignOwnership;
+        if (!read)
+          throw new Error("Active editor ownership counters unavailable");
+        return read();
+      });
+      console.log(
+        "qa-active-owners",
+        JSON.stringify({
+          iteration: iteration + 1,
+          memory: heapSeries.at(-1),
+          ...owner,
+        }),
+      );
+    }
   }
 }
 

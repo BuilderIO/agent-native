@@ -3681,6 +3681,42 @@ function storeProjectionBuild(
   }
 }
 
+export function readQaCodeLayerOwnership() {
+  const arrays = new Set(parsedElementsCache.values());
+  const nodes = new Set<CodeLayerNode>();
+  let builds = 0;
+  let pinnedKeys = 0;
+  let pinnedKeyChars = 0;
+  let totalKeyChars = 0;
+  for (const [html, bySource] of projectionCache) {
+    totalKeyChars += html.length;
+    if (isPinnedDocument(html)) {
+      pinnedKeys++;
+      pinnedKeyChars += html.length;
+    }
+    for (const build of bySource.values()) {
+      builds++;
+      arrays.add(build.elements);
+      for (const node of build.projection.nodes) nodes.add(node);
+    }
+  }
+  return {
+    parsedElementsKeys: parsedElementsCache.size,
+    parsedElementsKeyChars: parsedElementsCacheChars,
+    uniqueParsedElements: [...arrays].reduce(
+      (sum, array) => sum + array.length,
+      0,
+    ),
+    projectionKeys: projectionCache.size,
+    projectionKeyChars: totalKeyChars,
+    projectionChargedChars: projectionCacheChars,
+    projectionBuilds: builds,
+    projectedNodes: nodes.size,
+    pinnedKeys,
+    pinnedKeyChars,
+  };
+}
+
 function structurePreservingEditOf(
   previous: string,
   next: string,
