@@ -2763,9 +2763,6 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       return;
     }
     handledClearSelectionRequestRef.current = clearSelectionRequest;
-    // The final marquee report runs right before finishDrag(), so its
-    // clear request lands after dragState is gone and would wipe the
-    // screens that same marquee just selected.
     const requestedByMarquee = marqueeClearRequestPendingRef.current;
     marqueeClearRequestPendingRef.current = false;
     if (dragState.current?.type === "marquee" || requestedByMarquee) return;

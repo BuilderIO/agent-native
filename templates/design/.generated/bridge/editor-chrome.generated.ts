@@ -6975,7 +6975,7 @@ export const editorChromeBridgeScript: string = `"use strict";
             remapped.effectCandidatesTruncated = true;
           }
           window.parent.postMessage(
-            { type: "element-select", payload: remapped },
+            hostEcho ? { type: "element-select", payload: remapped, hostEcho: true } : { type: "element-select", payload: remapped },
             "*"
           );
           remapReactDocumentProvenance();

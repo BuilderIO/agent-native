@@ -7612,7 +7612,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           remapped.effectCandidatesTruncated = true;
         }
         (window.parent as Window).postMessage(
-          { type: "element-select", payload: remapped },
+          hostEcho
+            ? { type: "element-select", payload: remapped, hostEcho: true }
+            : { type: "element-select", payload: remapped },
           "*",
         );
         remapReactDocumentProvenance();
