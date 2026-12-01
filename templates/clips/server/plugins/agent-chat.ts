@@ -1,7 +1,6 @@
 import { getOrgContext } from "@agent-native/core/org";
 
 import "../register-secrets.js";
-import { CLIPS_CONNECTOR_CATALOG } from "../lib/clips-connector-catalog.js";
 import {
   createAgentChatPlugin,
   loadActionsFromStaticRegistry,
@@ -14,6 +13,7 @@ import {
 // why `autoDiscoverActions` on its own produces 404s for action routes in
 // production.
 import actionsRegistry from "../../.generated/actions-registry.js";
+import { CLIPS_CONNECTOR_CATALOG } from "../lib/clips-connector-catalog.js";
 import {
   searchRecordingReferences,
   validateRecordingReferences,
