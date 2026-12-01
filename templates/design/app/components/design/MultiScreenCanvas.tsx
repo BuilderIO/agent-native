@@ -1543,6 +1543,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
   const lineupRecenterPrevCountRef = useRef<number | null>(null);
   const handledSelectAllRequestRef = useRef(selectAllRequest);
   const handledClearSelectionRequestRef = useRef(clearSelectionRequest);
+  const marqueeClearRequestPendingRef = useRef(false);
   const [isDragging, setIsDragging] = useState(false);
   const isPanning = panGestureActiveRef.current;
   const wheelGestureActiveRef = useRef(false);
@@ -2762,13 +2763,18 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       return;
     }
     handledClearSelectionRequestRef.current = clearSelectionRequest;
-    if (dragState.current?.type === "marquee") return;
+    const requestedByMarquee = marqueeClearRequestPendingRef.current;
+    marqueeClearRequestPendingRef.current = false;
+    if (dragState.current?.type === "marquee" || requestedByMarquee) return;
     updateSelectedDraftIds(() => []);
     updateSelectedIds(() => []);
     setMarquee(null);
     setAlignmentGuides([]);
     setTransformBadge(null);
   }, [clearSelectionRequest, updateSelectedDraftIds, updateSelectedIds]);
+  useEffect(() => {
+    marqueeClearRequestPendingRef.current = false;
+  });
 
   useEffect(() => {
     if (
@@ -6801,6 +6807,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
                   finishDrag();
                   return;
                 }
+                marqueeClearRequestPendingRef.current = true;
                 reportLayerSelection(finalRect, true);
                 finishDrag();
               },
