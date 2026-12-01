@@ -22,6 +22,12 @@ export default defineAction({
   changeResource: (input) => documentChangeResource(input.id),
   retrySafe: true,
   mcpTool: "search",
+  mcpAnnotations: {
+    readOnlyHint: false,
+    destructiveHint: false,
+    idempotentHint: true,
+    openWorldHint: false,
+  },
   description:
     "Set whether a page uses the window's full width. Off, the default, keeps text in a reading-width column; on, its text and tables use the page's whole width. It's saved on the page, so everyone who opens it sees the same layout. The page's ••• menu has the same Full width switch.",
   schema: z.object({
