@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createTestPglite } from "../a2a/test-pglite.js";
 import { table, text, ownableColumns } from "../db/schema.js";
 import { runWithRequestContext } from "../server/request-context.js";
-import { ForbiddenError } from "./access.js";
+import { ForbiddenError, resolveAccess } from "./access.js";
 import { grantResourceAccess } from "./grant.js";
 import { registerShareableResource } from "./registry.js";
 import { createSharesTable } from "./schema.js";
@@ -27,6 +27,7 @@ let sharedClient: {
 const ownerEmail = "owner@example.com";
 const editorEmail = "editor@example.com";
 const viewerEmail = "viewer@example.com";
+const adminEmail = "admin@example.com";
 const guestEmail = "guest@example.com";
 
 const docs = table("grant_docs", {
@@ -53,7 +54,8 @@ beforeEach(async () => {
     INSERT INTO grant_docs (id, title, owner_email) VALUES ('d1', 'd1', '${ownerEmail}');
     INSERT INTO grant_doc_shares (id, resource_id, principal_type, principal_id, role, created_by, created_at)
       VALUES ('s1', 'd1', 'user', '${editorEmail}', 'editor', '${ownerEmail}', 'now'),
-             ('s2', 'd1', 'user', '${viewerEmail}', 'viewer', '${ownerEmail}', 'now');
+             ('s2', 'd1', 'user', '${viewerEmail}', 'viewer', '${ownerEmail}', 'now'),
+             ('s3', 'd1', 'user', '${adminEmail}', 'admin', '${ownerEmail}', 'now');
   `);
   const db = drizzle(pglite.db);
   sharedClient = {
@@ -122,5 +124,34 @@ describe("actorMinRole", () => {
     await expect(
       grant(viewerEmail, "commenter", guestEmail),
     ).rejects.toBeInstanceOf(ForbiddenError);
+  });
+
+  it("never lowers an admin an editor tries to re-invite", async () => {
+    await expect(
+      grant(editorEmail, "commenter", adminEmail),
+    ).resolves.toMatchObject({ role: "admin", created: false });
+  });
+
+  it("refuses an editor when the caller does not ask for the editor floor", async () => {
+    await expect(
+      runWithRequestContext({ userEmail: editorEmail }, () =>
+        grantResourceAccess({
+          resourceType: "grant-doc",
+          resourceId: "d1",
+          principalType: "user",
+          principalId: guestEmail,
+          role: "commenter",
+        }),
+      ),
+    ).rejects.toBeInstanceOf(ForbiddenError);
+  });
+
+  it("keeps the creator an owner with every share row gone", async () => {
+    await pglite.exec("DELETE FROM grant_doc_shares");
+    await expect(
+      runWithRequestContext({ userEmail: ownerEmail }, () =>
+        resolveAccess("grant-doc", "d1"),
+      ),
+    ).resolves.toMatchObject({ role: "owner" });
   });
 });

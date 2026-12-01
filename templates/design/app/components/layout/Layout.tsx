@@ -4,10 +4,16 @@ import {
   useAgentChatHomeHandoff,
   useAgentChatHomeHandoffLinks,
 } from "@agent-native/core/client/agent-chat";
-import { getBrowserTabId, useSession } from "@agent-native/core/client/hooks";
+import { useFeatureFlag } from "@agent-native/core/client/feature-flags";
+import {
+  getBrowserTabId,
+  useActionQuery,
+  useSession,
+} from "@agent-native/core/client/hooks";
 import { isEmbedAuthActive } from "@agent-native/core/client/host";
 import { useT } from "@agent-native/core/client/i18n";
 import { useIsMcpAppWidgetEmbed } from "@agent-native/core/client/mcp-app-host";
+import { AN_STUDIO_FLAG } from "@agent-native/core/feature-flags/registry";
 import { HeaderActionsProvider } from "@agent-native/toolkit/app-shell";
 import { AgentSidebar, focusAgentChat } from "@agent-native/toolkit/app/chat";
 import { useGuidedQuestionFlow } from "@agent-native/toolkit/app/chat/agentkit-chat";
@@ -124,6 +130,14 @@ export function Layout({ children }: LayoutProps) {
     if (!designId) return null;
     return { type: "design" as const, id: designId };
   }, [location.pathname]);
+  const anStudioEnabled = useFeatureFlag(AN_STUDIO_FLAG.key);
+  const { data: designRole } = useActionQuery<{ role: string | null }>(
+    "get-design-role",
+    { designId: designScope?.id ?? "" },
+    { enabled: anStudioEnabled && !!designScope },
+  );
+  const agentAvailable =
+    !designRole || designRole.role === "owner" || designRole.role === "editor";
   const designChatHistory = useMemo(
     () => (designScope ? createDesignChatHistory(designScope.id) : undefined),
     [designScope],
@@ -291,6 +305,7 @@ export function Layout({ children }: LayoutProps) {
           shell
         ) : (
           <AgentSidebar
+            enabled={agentAvailable}
             composerContextProvider={DesignComposerContextProvider}
             position="right"
             chatViewTransition
