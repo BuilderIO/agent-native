@@ -567,7 +567,7 @@ export default defineAction({
         return withPreparedDesignVersionSourceFiles(file.designId, async () =>
           withDesignSourceMutationTransaction(file.designId, async (tx) => {
             await lockDesignFilesTable(tx);
-            const currentFiles = await tx
+            const currentTargetFiles = await tx
               .select({
                 id: schema.designFiles.id,
                 filename: schema.designFiles.filename,
@@ -577,11 +577,13 @@ export default defineAction({
                 updatedAt: schema.designFiles.updatedAt,
               })
               .from(schema.designFiles)
-              .where(eq(schema.designFiles.designId, file.designId))
+              .where(
+                and(
+                  eq(schema.designFiles.designId, file.designId),
+                  inArray(schema.designFiles.id, requestedIds),
+                ),
+              )
               .for("update");
-            const currentTargetFiles = currentFiles.filter((candidate) =>
-              requestedIds.includes(candidate.id),
-            );
             if (currentTargetFiles.length !== requestedIds.length) {
               if (requestedIds.length === 1) {
                 return {

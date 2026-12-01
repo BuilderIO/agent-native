@@ -136,6 +136,20 @@ function buildToolVariantGroup<Tool extends string>({
   };
 }
 
+function containToolbarWheel(toolbar: HTMLDivElement | null) {
+  if (!toolbar) return;
+  const onWheel = (event: WheelEvent) => {
+    if (
+      !event.ctrlKey &&
+      Math.abs(event.deltaX) > Math.abs(event.deltaY) &&
+      toolbar.scrollWidth <= toolbar.clientWidth
+    )
+      event.preventDefault();
+  };
+  toolbar.addEventListener("wheel", onWheel, { passive: false });
+  return () => toolbar.removeEventListener("wheel", onWheel);
+}
+
 export function DesignBottomToolbar({
   mode,
   activeTool,
@@ -438,10 +452,11 @@ export function DesignBottomToolbar({
   if (groups.length === 0 && !showModeTabs && !zoomControl) return null;
   return (
     <div
+      ref={containToolbarWheel}
       data-design-bottom-toolbar
       data-design-toolbar-mode={mode === "interact" ? "interact" : "design"}
       /* guard:allow-raw-color — fixed dark editor chrome, intentionally theme-independent */
-      className="fixed bottom-4 left-1/2 z-[70] flex max-w-[calc(100%-1rem)] -translate-x-1/2 items-center gap-0.5 overflow-x-auto rounded-xl overscroll-x-contain bg-[var(--design-editor-dock-bg)] p-2 text-white shadow-[0_4px_8px_rgba(0,0,0,0.18)] md:max-w-[calc(100%-2rem)] md:overflow-visible"
+      className="pointer-events-auto flex max-w-full flex-wrap items-center justify-center gap-0.5 overflow-x-auto overscroll-x-contain rounded-xl bg-[var(--design-editor-dock-bg)] p-2 text-white shadow-[0_4px_8px_rgba(0,0,0,0.18)]"
     >
       <input
         ref={mediaInputRef}

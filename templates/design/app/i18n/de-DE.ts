@@ -1316,6 +1316,7 @@ export default {
     signInToRequestAccessTitle: "Anmelden, um Zugriff anzufordern",
     signInToRequestAccessDescription:
       "Melden Sie sich an oder erstellen Sie ein Konto, um Zugriff beim Eigentümer anzufordern.",
+    designLoadFailed: "Dieses Design konnte nicht geladen werden.",
     accessCheckFailed:
       "Der Zugriff auf dieses Design konnte nicht geprüft werden.",
     retryAccessCheck: "Erneut versuchen",
@@ -1345,6 +1346,10 @@ export default {
       help: "Hilfe",
       docs: "Dokumentation",
       joinDiscord: "Discord beitreten",
+    },
+    versionHistory: {
+      loadListError: "Versionsverlauf konnte nicht geladen werden",
+      loadVersionError: "Diese Version konnte nicht geladen werden",
     },
     fileMenu: {
       pendingEditsBlocked:

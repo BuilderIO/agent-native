@@ -141,6 +141,7 @@ import {
   PRESENT_FORWARDED_KEY_MESSAGE,
   readPresentForwardedKey,
   resolvePresentEscapeAction,
+  resolvePresentLinkTarget,
   shouldBlockPresentPageNavigation,
 } from "./present-review-state";
 
@@ -191,6 +192,24 @@ describe("present review keyboard state", () => {
         commentMode: false,
       }),
     ).toBe(false);
+  });
+});
+
+describe("links between screens in presentation mode", () => {
+  const screens = ["index.html", "pricing.html"];
+  const link = (screen: string) => ({ type: "prototype-navigate", screen });
+
+  it("targets the screen a link names, with or without its extension", () => {
+    expect(resolvePresentLinkTarget(screens, link("pricing.html"))).toBe(1);
+    expect(resolvePresentLinkTarget(screens, link("./Pricing"))).toBe(1);
+  });
+
+  it("stays put for a path no screen has and for other messages", () => {
+    expect(resolvePresentLinkTarget(screens, link("missing.html"))).toBeNull();
+    expect(resolvePresentLinkTarget(screens, link(""))).toBeNull();
+    expect(
+      resolvePresentLinkTarget(screens, { screen: "pricing.html" }),
+    ).toBeNull();
   });
 });
 

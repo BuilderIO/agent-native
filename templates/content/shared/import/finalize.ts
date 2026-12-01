@@ -1,4 +1,5 @@
 import { docToNfm, nfmToDoc, type PMDoc, type PMNode } from "../nfm";
+import { pendingWikiHref } from "../wiki-link-href";
 import { expiringFileLabel } from "./expiring-links";
 import type { ImportReferenceSlot, MarkdownImportDraft } from "./markdown";
 import { isMarkdownFilePath, splitReferenceSuffix } from "./paths";
@@ -9,7 +10,11 @@ import type {
   ImportPageStatus,
   ImportResolvers,
   ImportTextCoverage,
+  WikiLinkResolution,
 } from "./types";
+
+type ReferenceSlot = Exclude<ImportReferenceSlot, { role: "wiki" }>;
+type WikiSlot = Extract<ImportReferenceSlot, { role: "wiki" }>;
 
 const MAX_MISSING_SAMPLE = 5;
 
@@ -36,7 +41,7 @@ export function finalizeMarkdownImport(
   const doc = structuredClone(draft.doc);
   const assets: ImportedPage["assets"] = [];
 
-  const resolveAsset = (slot: ImportReferenceSlot): ImportAssetResolution => {
+  const resolveAsset = (slot: ReferenceSlot): ImportAssetResolution => {
     const { reference } = slot;
     if (reference.kind === "relative") {
       return (
@@ -84,7 +89,7 @@ export function finalizeMarkdownImport(
     return slot;
   };
 
-  const assetUrl = (slot: ImportReferenceSlot): string | null => {
+  const assetUrl = (slot: ReferenceSlot): string | null => {
     const resolution = resolveAsset(slot);
     assets.push({ reference: slot.written, status: resolution.status });
     const remote = slot.reference.kind === "remote" ? slot.reference : null;
@@ -114,18 +119,72 @@ export function finalizeMarkdownImport(
   visitNodes(doc.content, (node) => {
     const mediaSlot = placeholderSlot(node.attrs?.src);
     if (mediaSlot) {
-      const url = assetUrl(mediaSlot);
+      const url =
+        mediaSlot.role === "wiki"
+          ? wikiImageUrl(mediaSlot)
+          : assetUrl(mediaSlot);
       if (url === null) notes.add("asset-missing", slotLabel(mediaSlot));
       node.attrs = { ...node.attrs, src: url ?? "" };
     }
     for (const mark of node.marks ?? []) {
       const linkSlot = placeholderSlot(mark.attrs?.href);
       if (!linkSlot) continue;
-      mark.attrs = { ...mark.attrs, href: resolveLink(linkSlot) };
+      const href =
+        linkSlot.role === "wiki"
+          ? resolveWikiLink(linkSlot)
+          : resolveLink(linkSlot);
+      mark.attrs = { ...mark.attrs, href };
     }
   });
 
-  function resolveLink(slot: ImportReferenceSlot): string {
+  function resolveWiki(slot: WikiSlot): WikiLinkResolution {
+    return resolvers.wiki?.(slot.link) ?? { kind: "missing" };
+  }
+
+  function fileSlot(path: string, role: "asset" | "link"): ReferenceSlot {
+    return { role, reference: { kind: "relative", path }, written: path };
+  }
+
+  function wikiImageUrl(slot: WikiSlot): string | null {
+    const resolution = resolveWiki(slot);
+    return resolution.kind === "file"
+      ? assetUrl(fileSlot(resolution.path, "asset"))
+      : null;
+  }
+
+  function resolveWikiLink(slot: WikiSlot): string {
+    const { link } = slot;
+    const pending = pendingWikiHref(link.name, link.heading);
+    const fragment = link.heading ? `#${encodeURIComponent(link.heading)}` : "";
+    const resolution = resolveWiki(slot);
+    switch (resolution.kind) {
+      case "note": {
+        const href = resolvers.link?.(resolution.path) ?? null;
+        if (href) return href + fragment;
+        notes.add("link-target-not-imported", resolution.path);
+        return pending;
+      }
+      case "page":
+        return resolution.href + fragment;
+      case "file": {
+        const url = assetUrl(fileSlot(resolution.path, "link"));
+        if (url !== null) return url;
+        notes.add("link-target-not-imported", resolution.path);
+        return pending;
+      }
+      case "ambiguous":
+        notes.add(
+          "wiki-link-ambiguous",
+          `${link.name} → ${resolution.names.join(", ")}`,
+        );
+        return pending;
+      case "missing":
+        notes.add("wiki-link-not-in-content", link.target);
+        return pending;
+    }
+  }
+
+  function resolveLink(slot: ReferenceSlot): string {
     const { reference } = slot;
     if (reference.kind === "relative" && isMarkdownFilePath(reference.path)) {
       const href = resolvers.link?.(reference.path) ?? null;
@@ -198,6 +257,7 @@ function linkFragment(written: string): string {
 }
 
 function slotLabel(slot: ImportReferenceSlot): string {
+  if (slot.role === "wiki") return slot.link.target || slot.written;
   if (slot.reference.kind === "relative") return slot.reference.path;
   if (slot.reference.kind === "remote") {
     return expiringFileLabel(slot.reference.url);

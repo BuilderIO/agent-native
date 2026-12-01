@@ -1306,6 +1306,7 @@ const messages = {
     connectStorage:
       "拼接录制前，请使用 Builder.io 存储（免费套餐存储和 AI）或 S3 兼容存储。",
     created: "拼接录制已创建",
+    timeout: "合并录制超时。请尝试较短的录制，或重试。",
     failed: "拼接录制失败",
     noOtherRecordings: "没有其他可用录制。",
     combineOrder: "合并顺序",

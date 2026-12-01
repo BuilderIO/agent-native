@@ -1429,6 +1429,8 @@ const messages = {
     connectStorage:
       "Nutze Builder.io-Speicher (Speicher und KI im kostenlosen Tarif) oder S3-kompatiblen Speicher, bevor du Aufnahmen zusammenfügst.",
     created: "Zusammengefügte Aufzeichnung erstellt",
+    timeout:
+      "Das Zusammenfügen der Aufzeichnungen hat zu lange gedauert. Versuche kürzere Aufzeichnungen oder starte es erneut.",
     failed: "Aufzeichnungen konnten nicht zusammengefügt werden",
     noOtherRecordings: "Keine anderen Aufzeichnungen verfügbar.",
     combineOrder: "Reihenfolge kombinieren",
