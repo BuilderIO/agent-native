@@ -145,26 +145,33 @@ export class CodeAgentStoreUnwritableError extends Error {
   constructor(
     readonly directory: string,
     readonly code: string,
-    cause: unknown,
+    cause: Error,
   ) {
     super(
-      `Cannot write Code agent run records in ${directory} (${code}). Make it writable, or point ${STORE_ENV} at a writable directory.`,
+      `Cannot write Code agent run records for ${directory}: ${cause.message}. Check that the process has access to it, or set ${STORE_ENV} to a writable directory.`,
       { cause },
     );
   }
+}
+
+function isStorePermissionError(
+  error: unknown,
+): error is NodeJS.ErrnoException {
+  if (!(error instanceof Error)) return false;
+  const { code, syscall } = error as NodeJS.ErrnoException;
+  return (
+    typeof syscall === "string" &&
+    typeof code === "string" &&
+    STORE_PERMISSION_CODES.has(code)
+  );
 }
 
 function withRunStoreDiagnostics<T>(directory: string, action: () => T): T {
   try {
     return action();
   } catch (error) {
-    const { code, syscall } = error as NodeJS.ErrnoException;
-    if (
-      typeof syscall === "string" &&
-      code !== undefined &&
-      STORE_PERMISSION_CODES.has(code)
-    ) {
-      throw new CodeAgentStoreUnwritableError(directory, code, error);
+    if (isStorePermissionError(error)) {
+      throw new CodeAgentStoreUnwritableError(directory, error.code!, error);
     }
     throw error;
   }

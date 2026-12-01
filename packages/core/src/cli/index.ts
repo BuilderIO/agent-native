@@ -191,6 +191,7 @@ process.on("unhandledRejection", (reason: any) => {
 
 function handleScaffoldImportError(err: any): void {
   const msg = err?.message ?? String(err);
+  const isRunStoreError = err?.name === "CodeAgentStoreUnwritableError";
   const looksLikeCorruptCache =
     err?.code === "ERR_MODULE_NOT_FOUND" ||
     err?.code === "MODULE_NOT_FOUND" ||
@@ -198,7 +199,10 @@ function handleScaffoldImportError(err: any): void {
     /Cannot find module|tarball|integrity|EINTEGRITY|corrupt|truncated/i.test(
       msg,
     );
-  if (looksLikeCorruptCache) {
+  if (isRunStoreError) {
+    // Raised by `code` after the module loaded; not a scaffolder load failure.
+    console.error(`\n  ${msg}\n`);
+  } else if (looksLikeCorruptCache) {
     console.error(
       `\n  Failed to load the scaffolder. This usually means an earlier\n  \`npx\` run was interrupted and left a corrupt cache.\n\n  Clear the npx cache and try again:\n    rm -rf ~/.npm/_npx\n    npx @agent-native/core@latest create\n\n  Original error: ${msg}\n`,
     );
