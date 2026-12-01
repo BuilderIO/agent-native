@@ -66,6 +66,7 @@ export const CONTENT_FORM_REFUSAL_CODES = [
   "idempotency_conflict",
   "form_changed",
   "drafts_unavailable",
+  "sender_changed",
 ] as const;
 export type ContentFormRefusalCode =
   (typeof CONTENT_FORM_REFUSAL_CODES)[number];
@@ -103,6 +104,18 @@ export const contentFormLinkSchema = z
     "The form's link, such as https://<content app>/form/<token>, or the token itself",
   );
 
+export const CONTENT_FORM_ANSWERING_ANONYMOUSLY = "anonymous";
+
+export const contentFormAnsweringAsSchema = z
+  .string()
+  .trim()
+  .min(1)
+  .max(320)
+  .optional()
+  .describe(
+    'Who your person was shown as answering: "anonymous", or their signed-in email. When given and the form would now record someone else, nothing is read or saved and the call is refused with sender_changed: read the form again and check with your person before you send.',
+  );
+
 export const contentFormAnswerEntrySchema = z.object({
   question: z
     .string()
@@ -126,6 +139,11 @@ export const contentFormAnswersSchema = z
 export const contentFormSettingsSchema = z.object({
   databaseId: z.string(),
   viewId: z.string(),
+  canLimitToOrganization: z
+    .boolean()
+    .describe(
+      "Whether the collection belongs to an organization, so audience can be organization",
+    ),
   configured: z.boolean(),
   audience: z.enum(CONTENT_FORM_AUDIENCES),
   oneAnswerPerPerson: z.boolean(),
@@ -194,9 +212,20 @@ export const contentFormRefusalSchema = z.object({
 });
 export type ContentFormRefusal = z.infer<typeof contentFormRefusalSchema>;
 
+export const contentFormMediaSchema = z.object({
+  expiresAt: z.string(),
+  links: z.array(z.object({ src: z.string(), url: z.string() })),
+});
+export type ContentFormMedia = z.infer<typeof contentFormMediaSchema>;
+
 export const contentFormReadSchema = z.object({
   title: z.string(),
   canvas: z.string().nullable(),
+  media: contentFormMediaSchema
+    .nullable()
+    .describe(
+      "Links that open the private images on the form's page until expiresAt, one per image src in canvas; null when the page has none",
+    ),
   questions: z.array(contentFormQuestionSchema),
   answerSchema: z.record(z.string(), z.unknown()),
   answering: z.object({

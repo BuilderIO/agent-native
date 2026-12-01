@@ -49,6 +49,7 @@ import {
   type FormCanvasFillValue,
 } from "./form-canvas-context";
 import { mergeFormCanvasColumns } from "./FormPageProvider";
+import { ShareFormButton } from "./ShareFormPanel";
 
 const VisualEditor = lazy(async () => {
   const module = await import("../VisualEditor");
@@ -293,6 +294,11 @@ function CanvasForm({
 }) {
   const t = useT();
   const submit = useSubmitContentDatabaseForm(form.databaseDocumentId);
+  const [shareOpen, setShareOpen] = useState(false);
+  const shareTarget = useMemo(
+    () => ({ databaseId: form.databaseId, viewId: form.viewId }),
+    [form.databaseId, form.viewId],
+  );
   const [answers, setAnswers] = useState<Record<string, DocumentPropertyValue>>(
     {},
   );
@@ -406,13 +412,22 @@ function CanvasForm({
         <h2 className="min-w-0 break-words text-2xl font-semibold tracking-tight text-foreground">
           {page.title.trim() || databaseTitle}
         </h2>
-        {canEdit && page.canOpen ? (
-          <Button asChild type="button" variant="outline" size="sm">
-            <Link to={`/page/${pageDocumentId}`}>
-              <IconPencil />
-              {t("formCanvas.editForm")}
-            </Link>
-          </Button>
+        {canEdit ? (
+          <div className="flex shrink-0 items-center gap-2">
+            <ShareFormButton
+              form={shareTarget}
+              open={shareOpen}
+              onOpenChange={setShareOpen}
+            />
+            {page.canOpen ? (
+              <Button asChild type="button" variant="outline" size="sm">
+                <Link to={`/page/${pageDocumentId}`}>
+                  <IconPencil />
+                  {t("formCanvas.editForm")}
+                </Link>
+              </Button>
+            ) : null}
+          </div>
         ) : null}
       </div>
       {canEdit && !page.canOpen ? (

@@ -1062,11 +1062,15 @@ export const parityMatrix: ParityRow[] = [
     surface: "database",
     label:
       "Submit a collection's form as a new row, from its Form view or a form link",
-    uiEntrypoints: ["app/components/editor/database/FormView.tsx"],
+    uiEntrypoints: [
+      "app/components/editor/database/FormView.tsx",
+      "app/components/form-link/FormLinkPage.tsx",
+      "app/routes/form.$token.tsx",
+    ],
     durableEffect:
       "One submission engine checks every answer against the collection's rules, then creates the row page, its property values and a receipt together; resending the same key returns the first receipt instead of a second row.",
     uiImplementation:
-      "The Form view calls the same submission action exposed to agents. An agent reads a form link's questions with get-content-form and sends its person's answers with submit-content-form, which go through the same engine.",
+      "The Form view calls the same submission action exposed to agents. The page a form's link opens reads the form with get-content-form and sends its answers with submit-content-form under one idempotency key, written to the browser's draft with the exact answers before each send, the same pair an agent uses for its person. A form without a page is answered from the questions get-content-form returns. While a form isn't accepting answers, get-content-form returns only its title, the form_closed refusal and the signed-in sender's own receipts, for the page and agents alike. The page names who it shows as answering (answeringAs: anonymous or the signed-in email) on its read, its Submit and every draft save and read; when the form would now record or show someone else, the action refuses with sender_changed before reading or writing anything, and the page reads the session and form again, keeps the browser's answers under the account that typed them, says so, and sends nothing more until the person acts. A send whose outcome isn't known keeps its exact answers and key in the browser and is retried unchanged until it settles, even if the form's questions change meanwhile.",
     status: "action-backed",
     actions: [
       "submit-content-database-form",
@@ -1081,6 +1085,8 @@ export const parityMatrix: ParityRow[] = [
     coverageRefs: [
       "actions/submit-content-database-form.db.test.ts",
       "actions/content-forms.db.test.ts",
+      "actions/content-form-link.db.test.ts",
+      "app/components/form-link/FormLinkPage.test.tsx",
     ],
   },
   {
@@ -1088,11 +1094,15 @@ export const parityMatrix: ParityRow[] = [
     surface: "database",
     label:
       "Set who may answer a collection's form through its link, and its thank-you message",
-    uiEntrypoints: [],
+    uiEntrypoints: [
+      "app/components/editor/form-canvas/ShareFormPanel.tsx",
+      "app/components/editor/DocumentToolbar.tsx",
+      "app/components/editor/form-canvas/FormCanvasView.tsx",
+    ],
     durableEffect:
       "content_forms stores one Form view's link token, who may answer (anonymous, signed in, or the collection's organization), whether it accepts answers, one answer per person, the thank-you message and the form's page.",
     uiImplementation:
-      "The form's page is set when a Form view is added or written as a page (database.form-page). Who may answer, the thank-you message and the link have no UI yet: agents and MCP clients set them through the actions, and the form's Share panel will call the same actions.",
+      "The form's page is set when a Form view is added or written as a page (database.form-page). The Share form panel, opened beside Share on the form's page or from the collection's Form view, reads the settings with get-content-form-settings and changes who's answering, one answer per person, accepting answers, the thank-you message and the link with configure-content-form, as agents do. The panel sends one change at a time per form, folding changes made meanwhile into the next, so the last choice made is the one stored and shown.",
     status: "action-backed",
     actions: ["configure-content-form", "get-content-form-settings"],
     exception: null,
@@ -1100,7 +1110,11 @@ export const parityMatrix: ParityRow[] = [
     spinePriority: "P1",
     testCoverage: "covered",
     followUpPR: null,
-    coverageRefs: ["actions/content-forms.db.test.ts"],
+    coverageRefs: [
+      "actions/content-forms.db.test.ts",
+      "actions/content-form-link.db.test.ts",
+      "app/components/editor/form-canvas/ShareFormPanel.test.tsx",
+    ],
   },
   {
     id: "database.form-page",
@@ -1159,11 +1173,11 @@ export const parityMatrix: ParityRow[] = [
     id: "database.form-drafts",
     surface: "database",
     label: "Keep a signed-in sender's unsent answers to a form",
-    uiEntrypoints: [],
+    uiEntrypoints: ["app/components/form-link/FormLinkPage.tsx"],
     durableEffect:
       "content_form_drafts holds one signed-in sender's unsent answers per form until they submit, clear them, or the draft expires.",
     uiImplementation:
-      "No UI yet: the form's answering page will save, read and clear a draft through these actions.",
+      "The page a form's link opens keeps answers in the browser under whoever is answering (a signed-in account, or signed out) and restores nothing until the session is known; signing in from the link page moves the signed-out answers to that account once. For a signed-in sender it reads their draft with get-content-form-draft and saves it with save-content-form-draft as they type, one save at a time, each naming the account it saves for (answeringAs) so a session changed under the page is refused with sender_changed instead of reading or writing another account's draft. Submit waits for the first draft read to land and the last save; if the read fails the page says so and offers to try again or go on with the answers shown. Submitting clears the draft. save-content-form-draft refuses with form_closed while the form isn't accepting answers.",
     status: "action-backed",
     actions: [
       "save-content-form-draft",
@@ -1176,7 +1190,37 @@ export const parityMatrix: ParityRow[] = [
     spinePriority: "P2",
     testCoverage: "covered",
     followUpPR: null,
-    coverageRefs: ["actions/content-forms.db.test.ts"],
+    coverageRefs: [
+      "actions/content-forms.db.test.ts",
+      "actions/content-form-link.db.test.ts",
+      "app/components/form-link/FormLinkPage.test.tsx",
+      "app/components/form-link/form-link-drafts.test.ts",
+    ],
+  },
+  {
+    id: "database.form-link-media",
+    surface: "database",
+    label:
+      "Show the images and Clips on a form's page to whoever its link lets in",
+    uiEntrypoints: [
+      "app/components/form-link/FormLinkPage.tsx",
+      "app/components/editor/clip-embed/use-clip-playback.ts",
+    ],
+    durableEffect: null,
+    uiImplementation:
+      "get-content-form returns hour-long links to the private images the form's page itself shows and that are bound to it, drops any other private image, and drops links, bookmarks and cards that point into Content (a link keeps its words). The Clip block on the link page plays through get-content-form-clip-playback, which checks the link lets the reader in, the form is accepting answers and the form's page shows that Clip as the Clip player reads it.",
+    status: "action-backed",
+    actions: ["get-content-form", "get-content-form-clip-playback"],
+    exception:
+      "get-content-form-clip-playback is hidden with agentTool: false: it returns short-lived video URLs for a browser's player, while agents get the form's own text and image links from get-content-form.",
+    reliabilityRisk: "none",
+    spinePriority: "P2",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/content-form-link.db.test.ts",
+      "shared/form-link-canvas.spec.ts",
+    ],
   },
   {
     id: "database.rows",

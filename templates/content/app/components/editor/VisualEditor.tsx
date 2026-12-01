@@ -4768,6 +4768,7 @@ export function VisualEditor({
   const selectionSyncTimerRef = useRef<
     ReturnType<typeof setTimeout> | undefined
   >(undefined);
+  const editableRef = useRef(editable);
   const editor = useEditor({
     onCreate: ({ editor }) => {
       if (editor.isDestroyed || !editor.view.dom.isConnected) return;
@@ -4784,9 +4785,10 @@ export function VisualEditor({
     extensions,
     content: ydoc ? undefined : nfmToDoc(content),
     editorProps: {
-      attributes: {
+      attributes: () => ({
         class: "content-editor",
-      },
+        ...(editableRef.current ? {} : { role: "none" }),
+      }),
       handleDrop(view, event) {
         const droppedFiles = Array.from(event.dataTransfer?.files ?? []);
         if (
@@ -5983,6 +5985,7 @@ export function VisualEditor({
   }, [editor, editable, documentId, visitKey, suggesting, editorMountMode]);
   useEffect(() => {
     if (!editor || editor.isDestroyed) return;
+    editableRef.current = editable;
     editor.setEditable(editable);
   }, [editor, editable]);
   useEffect(() => {

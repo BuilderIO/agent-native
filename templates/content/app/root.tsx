@@ -65,6 +65,7 @@ import { i18nCatalog } from "./i18n";
 import { CONTENT_COMMAND_MENU_OPEN_EVENT } from "./lib/content-command-menu";
 import { registerContentDatabaseQueryDefaults } from "./lib/content-database-query-cache";
 import { startLoadReads } from "./lib/content-landing";
+import { shouldCaptureContentPath } from "./lib/content-tracking";
 import { CONTENT_STARTUP_PAGE_ICON_ROW_SCRIPT } from "./lib/page-icon-row-hint";
 import { startupPageReadScript } from "./lib/page-open-reads";
 import { CONTENT_STARTUP_PAGE_HINTS_SCRIPT } from "./lib/page-startup-hints";
@@ -76,6 +77,7 @@ configureTracking({
     ...properties,
     app: "agent-native-content",
   }),
+  contentCaptureForPath: shouldCaptureContentPath,
 });
 
 export const links: LinksFunction = () => [
@@ -355,7 +357,8 @@ export default function Root() {
     target.focus();
   }, []);
 
-  const isPublicPath = location.pathname.startsWith("/p/");
+  const isFormLinkPath = location.pathname.startsWith("/form/");
+  const isPublicPath = location.pathname.startsWith("/p/") || isFormLinkPath;
 
   const contentToaster = <Sonner closeButton position="bottom-left" />;
 
@@ -376,12 +379,12 @@ export default function Root() {
           }}
         >
           <Toaster />
-          {isPublicPath ? (
+          {isFormLinkPath ? (
+            <Outlet />
+          ) : (
             <PublicAgentShell>
               <Outlet />
             </PublicAgentShell>
-          ) : (
-            <Outlet />
           )}
         </AppProviders>
       </AppToolkitProvider>

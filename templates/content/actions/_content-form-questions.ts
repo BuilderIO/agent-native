@@ -140,7 +140,7 @@ export async function assertContentFormUnchanged(
   }
 }
 
-async function readContentFormCanvas(
+export async function readContentFormCanvas(
   database: ContentDatabaseRow,
   settings: ContentFormRow,
 ): Promise<ContentFormCanvas> {

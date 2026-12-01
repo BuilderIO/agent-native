@@ -31,6 +31,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -44,6 +45,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
@@ -105,23 +107,112 @@ function QuestionNotice({ children }: { children: React.ReactNode }) {
   );
 }
 
+function chosenIds(value: unknown): string[] {
+  if (Array.isArray(value)) {
+    return value.filter((id): id is string => typeof id === "string");
+  }
+  return typeof value === "string" && value ? [value] : [];
+}
+
+const CHOICE_ROW =
+  "flex min-h-9 cursor-pointer items-center gap-2.5 rounded-md border border-input px-3 py-1.5 text-sm hover:bg-accent/50 has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-primary/5";
+
+function ChoiceRows({
+  column,
+  inputId,
+  labelId,
+  value,
+  invalid,
+  describedBy,
+  required,
+  onChange,
+}: {
+  column: FormCanvasColumn;
+  inputId: string;
+  labelId: string;
+  value: unknown;
+  invalid: boolean;
+  describedBy: string | undefined;
+  required: boolean;
+  onChange: (value: DocumentPropertyValue) => void;
+}) {
+  const chosen = chosenIds(value);
+  if (column.type !== "multi_select") {
+    return (
+      <RadioGroup
+        id={inputId}
+        value={chosen[0] ?? ""}
+        onValueChange={(id) => onChange(id)}
+        aria-labelledby={labelId}
+        aria-describedby={describedBy}
+        aria-invalid={invalid}
+        aria-required={required || undefined}
+      >
+        {column.choices.map((choice) => (
+          <label key={choice.id} className={CHOICE_ROW}>
+            <RadioGroupItem value={choice.id} />
+            <span className="min-w-0 flex-1 break-words">{choice.label}</span>
+          </label>
+        ))}
+      </RadioGroup>
+    );
+  }
+  return (
+    <div
+      id={inputId}
+      role="group"
+      aria-labelledby={labelId}
+      aria-describedby={describedBy}
+      className="grid min-w-0 grid-cols-1 gap-2"
+    >
+      {column.choices.map((choice) => (
+        <label key={choice.id} className={CHOICE_ROW}>
+          <Checkbox
+            checked={chosen.includes(choice.id)}
+            aria-invalid={invalid}
+            onCheckedChange={(checked) =>
+              onChange(
+                checked === true
+                  ? [...chosen, choice.id]
+                  : chosen.filter((id) => id !== choice.id),
+              )
+            }
+          />
+          <span className="min-w-0 flex-1 break-words">{choice.label}</span>
+        </label>
+      ))}
+    </div>
+  );
+}
+
 function AnswerField({
   column,
   inputId,
+  labelId,
   value,
   invalid,
   errorId,
+  describedBy,
+  required = false,
+  choices = "menu",
   placeholder,
   onChange,
 }: {
   column: FormCanvasColumn;
   inputId: string;
+  labelId?: string;
   value: unknown;
   invalid: boolean;
   errorId: string;
+  describedBy?: string | undefined;
+  required?: boolean;
+  choices?: "menu" | "rows" | undefined;
   placeholder?: string | undefined;
   onChange: (value: DocumentPropertyValue) => void;
 }) {
+  const described =
+    [describedBy, invalid ? errorId : undefined].filter(Boolean).join(" ") ||
+    undefined;
   if (column.id === FORM_TITLE_QUESTION_KEY) {
     return (
       <Input
@@ -129,8 +220,23 @@ function AnswerField({
         value={typeof value === "string" ? value : ""}
         placeholder={placeholder}
         aria-invalid={invalid}
-        aria-describedby={invalid ? errorId : undefined}
+        aria-describedby={described}
+        aria-required={required || undefined}
         onChange={(event) => onChange(event.target.value)}
+      />
+    );
+  }
+  if (choices === "rows" && labelId && isChoiceFormQuestionKind(column.type)) {
+    return (
+      <ChoiceRows
+        column={column}
+        inputId={inputId}
+        labelId={labelId}
+        value={value}
+        invalid={invalid}
+        describedBy={described}
+        required={required}
+        onChange={onChange}
       />
     );
   }
@@ -142,6 +248,8 @@ function AnswerField({
       invalid={invalid}
       errorId={errorId}
       placeholder={placeholder}
+      required={required}
+      {...(describedBy ? { describedBy } : {})}
       onChange={onChange}
     />
   );
@@ -170,9 +278,17 @@ function AnswerPreview({
   );
 }
 
-function QuestionHelp({ help }: { help: string | undefined }) {
+function QuestionHelp({
+  help,
+  id,
+}: {
+  help: string | undefined;
+  id?: string | undefined;
+}) {
   return help?.trim() ? (
-    <p className="whitespace-pre-line text-xs text-muted-foreground">{help}</p>
+    <p id={id} className="whitespace-pre-line text-xs text-muted-foreground">
+      {help}
+    </p>
   ) : null;
 }
 
@@ -191,6 +307,8 @@ function FillQuestion({
   if (!fill || !asked || !column) return null;
   const inputId = `form-answer-${asked.key}`;
   const errorId = `${inputId}-error`;
+  const labelId = `${inputId}-label`;
+  const helpId = data.help?.trim() ? `${inputId}-help` : undefined;
   const error = fill.errors[asked.key];
   return (
     <div
@@ -198,20 +316,25 @@ function FillQuestion({
       data-form-question={asked.key}
       className="grid min-w-0 scroll-mt-24 grid-cols-1 gap-2 py-2"
     >
-      <div className="grid gap-0.5">
+      <div className="grid min-w-0 gap-0.5 break-words">
         <QuestionLabel
+          id={labelId}
           htmlFor={inputId}
           label={column.name}
           required={asked.required}
         />
-        <QuestionHelp help={data.help} />
+        <QuestionHelp help={data.help} id={helpId} />
       </div>
       <AnswerField
         column={column}
         inputId={inputId}
+        labelId={labelId}
         value={fill.answers[asked.key]}
         invalid={!!error}
         errorId={errorId}
+        describedBy={helpId}
+        required={asked.required}
+        choices={fill.choices}
         placeholder={data.placeholder}
         onChange={(value) => fill.setAnswer(asked.key, value)}
       />
