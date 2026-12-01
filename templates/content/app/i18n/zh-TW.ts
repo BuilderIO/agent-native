@@ -391,6 +391,9 @@ const overrides = {
     pageMissing: "此頁面不存在",
     pageInTrash: "此頁面在垃圾桶中",
     pageInTrashAskOwner: "請擁有者還原它。",
+    pageInTrashFileDeleted:
+      "它的檔案已被刪除或移出資料夾，因此此頁面已移到垃圾桶。還原它不會重新建立檔案。",
+    localFileGone: "檔案已無法使用",
     openTrash: "開啟垃圾桶",
     goToMyPages: "前往我的頁面",
     noPageDescription: "從側邊欄選取頁面，或建立新頁面開始。",
@@ -557,6 +560,8 @@ const overrides = {
       "此頁面上的部分詳細資料來自 Notion 中的 {{name}} 資料庫，在這裡僅供檢視。",
     syncedPageSourceUnreadable: "無法確認此頁面的來源。",
     syncedPageCheckAgain: "重試",
+    localFileMissing:
+      "檔案已無法使用。它已在磁碟上被移動或刪除，因此無法編輯此頁面。",
     copyUnsavedText: "複製我未儲存的文字",
     unsavedTextCopied: "已複製未儲存的文字",
     useDiskVersion: "使用磁碟版本",
@@ -692,6 +697,23 @@ const overrides = {
     historyGroupGitHub: "從 GitHub 同步",
     historyGroupOperation: "操作",
     historyGroupRestore: "還原",
+    historyGroupUndo: "復原",
+    historyGroupAgentUndo: "代理復原",
+    historyViewChanges: "檢視變更",
+    historyChangesLoadError: "無法載入這些變更。",
+    historyChangesNone: "沒有可顯示的變更。",
+    historyChangesInParts: "期間有其他人編輯了頁面，因此這些變更分段顯示。",
+    historyChangesMore: "顯示前 100 項變更。",
+    historyUndoChanges: "復原這些變更",
+    historyUndoingChanges: "正在復原…",
+    historyUndoTooMany: "變更太多，無法一次復原。請改為還原一個檢查點。",
+    historyUndoFailed: "無法復原這些變更。",
+    historyChangesUndone: "已復原變更。",
+    historyUndoAlreadyDone: "這些變更已復原。",
+    historyUndoPartly:
+      "已復原，但之後有人編輯過的區塊保持不變。以下是這些變更對它們所做的修改。",
+    historyUndoNothing:
+      "未復原任何內容：每個變更過的區塊之後都有人編輯過，因此保持不變。以下是這些變更對它們所做的修改。",
     historyLoadError: "無法載入版本歷史紀錄。",
     historyLoadMore: "載入更多",
     historyLinkedLocalRestoreUnavailable:
@@ -950,6 +972,8 @@ const overrides = {
       noMatchingOptions: "沒有匹配的選項",
       noMatchingPropertyTypes: "沒有匹配的屬性型別",
       typeChangeUnavailable: "為保護現有值，無法變更屬性類型。",
+      propertyChangedElsewhere:
+        "此屬性已在其他地方變更，所以你的變更沒有儲存。現在顯示的是它的最新設定。",
       notMappedToBuilder: "未對應到生成器。",
       onlyBlocksPropertyWarning:
         "這是此物件型別中存在的唯一塊屬性。這將刪除該型別的所有物件的主要內容（主體）。",
@@ -1056,6 +1080,12 @@ const overrides = {
       collapsibleBlockDescription: "可折疊塊",
       database: "集合",
       databaseDescription: "此頁面中的內嵌集合",
+      linkedView: "集合的連結檢視",
+      linkedViewDescription: "在此處顯示現有集合，並帶有自己的分頁",
+      linkedViewSearch: "搜尋集合…",
+      linkedViewLoading: "正在載入集合…",
+      linkedViewLoadFailed: "無法載入集合",
+      linkedViewEmpty: "找不到集合",
       collectionInline: "集合 — 內嵌",
       collectionInlineDescription: "在此頁面內加入集合",
       collectionFullPage: "集合 — 完整頁面",
@@ -2261,6 +2291,8 @@ const overrides = {
     currentBody: "目前正文",
     proposedBody: "建議正文",
     whereItWillGo: "目標位置",
+    openFullScreen: "全螢幕開啟",
+    closeFullScreen: "關閉全螢幕",
     openAsFullPage: "作為完整頁面開啟",
     pick: "並選取",
     addAStatusSelectMultiSelectOrCheckboxPropertyToGroup:

@@ -12,6 +12,7 @@ import { assertAccess, resolveAccess } from "@agent-native/core/sharing";
 import { and, eq, inArray, isNull, sql } from "drizzle-orm";
 
 import { isBoardFile } from "../shared/board-file.js";
+import { restoreSignedCanvasImageUrls } from "../shared/canvas-image-url.js";
 import {
   ensureCodeLayerNodeIdsInHtml,
   reconcileIntroducedIdsInHtml,
@@ -349,8 +350,13 @@ export async function resolveSourceWorkspace(
 export async function loadSelectedSourceWorkspaceFile(
   file: SourceWorkspaceFile,
 ): Promise<SourceWorkspaceFile | null> {
-  const [selected] = await getDb()
-    .select({ content: schema.designFiles.content })
+  const rows = await getDb()
+    .select({
+      content: schema.designFiles.content,
+      filename: schema.designFiles.filename,
+      fileType: schema.designFiles.fileType,
+      updatedAt: schema.designFiles.updatedAt,
+    })
     .from(schema.designFiles)
     .where(
       and(
@@ -359,7 +365,8 @@ export async function loadSelectedSourceWorkspaceFile(
       ),
     )
     .limit(1);
-  return selected ? { ...file, content: selected.content } : null;
+  if (rows.length === 0) return null;
+  return { ...file, ...rows[0] };
 }
 
 export function findSourceWorkspaceFile(
@@ -552,8 +559,12 @@ export async function prepareInlineSourceEdit(args: {
 }
 
 export async function writeInlineSourceFile(
-  args: Parameters<typeof writeInlineSourceFileContent>[0],
+  input: Parameters<typeof writeInlineSourceFileContent>[0],
 ): ReturnType<typeof writeInlineSourceFileContent> {
+  const args = {
+    ...input,
+    content: restoreSignedCanvasImageUrls(input.content),
+  };
   return writeWithLegacyEmailFrameTypes({
     designId: args.designId,
     markedFileIds:
@@ -1018,8 +1029,15 @@ export type InlineSourceBatchCollaborationFileStatus = {
 };
 
 export async function writeInlineSourceFilesBatch(
-  args: Parameters<typeof writeInlineSourceFilesBatchContent>[0],
+  input: Parameters<typeof writeInlineSourceFilesBatchContent>[0],
 ): ReturnType<typeof writeInlineSourceFilesBatchContent> {
+  const args = {
+    ...input,
+    files: input.files.map((entry) => ({
+      ...entry,
+      content: restoreSignedCanvasImageUrls(entry.content),
+    })),
+  };
   return writeWithLegacyEmailFrameTypes({
     designId: args.designId,
     markedFileIds: args.files.flatMap(({ file }) =>

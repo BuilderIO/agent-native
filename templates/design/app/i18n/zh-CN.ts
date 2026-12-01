@@ -882,6 +882,7 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription: "一个 HTML 文件；外部资源可能需要网络连接。",
     livePreview: {
       share: "分享实时预览",
       instructions:
@@ -1256,6 +1257,7 @@ export default {
       "请求已记录。获得批准后，你就可以打开此设计。",
     signInToRequestAccessTitle: "登录以请求访问",
     signInToRequestAccessDescription: "登录或创建账户，向所有者请求访问权限。",
+    designLoadFailed: "无法加载此设计。",
     accessCheckFailed: "无法检查此设计的访问权限。",
     retryAccessCheck: "重试",
     saveAsTemplate: "保存为模板…",
@@ -1283,6 +1285,10 @@ export default {
       help: "帮助",
       docs: "文档",
       joinDiscord: "加入 Discord",
+    },
+    versionHistory: {
+      loadListError: "无法加载版本历史记录",
+      loadVersionError: "无法加载此版本",
     },
     fileMenu: {
       pendingEditsBlocked: "复制前，请先应用或放弃待处理的可视化编辑。",
@@ -1488,6 +1494,8 @@ export default {
     returnToCurrentScreen: "返回当前页面",
     openScreenOverview: "打开页面概览",
     currentScreen: "当前页面",
+    viewSettingOverviewOnly: "在页面概览中可用",
+    viewSettingPageOnly: "打开页面时可用",
     screenOverview: "页面概览",
     devicePreview: "设备预览",
     devices: {
@@ -1852,6 +1860,10 @@ export default {
     toggleCommentsHide: "隐藏评论",
     sendTo: "发送到",
     sendToAgents: "智能体",
+    pasteUnavailable: "复制一个图层或图片后即可粘贴",
+    pasteToReplaceUnavailable: "仅复制一个图层或图片即可替换所选内容",
+    pastePropsUnavailable: "复制图层的属性后即可粘贴",
+    removeAutoLayoutUnavailable: "所选内容未使用自动布局",
     copyAgentPrompt: "复制智能体提示词",
   },
   layersPanel: {

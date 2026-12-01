@@ -485,6 +485,7 @@ export function ShadowNumberControl({
 function ShadowEffectRow({
   layer,
   index,
+  isTextShadow,
   onChange,
   onRemove,
   onToggleVisibility,
@@ -496,6 +497,7 @@ function ShadowEffectRow({
 }: {
   layer: ShadowLayer;
   index: number;
+  isTextShadow: boolean;
   onChange: (patch: Partial<ShadowLayer>, meta?: StyleChangeMeta) => void;
   onRemove: () => void;
   onToggleVisibility: () => void;
@@ -526,31 +528,35 @@ function ShadowEffectRow({
       handleProps={handleProps}
       onRemove={onRemove}
       titleAccessory={
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <button
-              type="button"
-              className="flex size-5 items-center justify-center rounded-md text-muted-foreground hover:bg-[var(--design-editor-control-bg)] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              aria-label={"Change shadow type" /* i18n-ignore */}
-            >
-              <IconChevronDown className="size-3" />
-            </button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="start" className="min-w-36">
-            <DropdownMenuItem
-              className="!text-[11px]"
-              onSelect={() => onChange({ inset: false })}
-            >
-              {t("editPanel.labels.dropShadow")}
-            </DropdownMenuItem>
-            <DropdownMenuItem
-              className="!text-[11px]"
-              onSelect={() => onChange({ inset: true })}
-            >
-              {t("editPanel.labels.innerShadow")}
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+        !isTextShadow && (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button
+                type="button"
+                className="flex size-5 items-center justify-center rounded-md text-muted-foreground hover:bg-[var(--design-editor-control-bg)] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                aria-label={
+                  "Change shadow type" /* i18n-copy-ignore: Existing i18n-ignore label moved unchanged. */
+                }
+              >
+                <IconChevronDown className="size-3" />
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" className="min-w-36">
+              <DropdownMenuItem
+                className="!text-[11px]"
+                onSelect={() => onChange({ inset: false })}
+              >
+                {t("editPanel.labels.dropShadow")}
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                className="!text-[11px]"
+                onSelect={() => onChange({ inset: true })}
+              >
+                {t("editPanel.labels.innerShadow")}
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )
       }
       headerActions={
         <span
@@ -593,14 +599,16 @@ function ShadowEffectRow({
           onChange={(value, meta) => onChange({ blur: value }, meta)}
         />
       </InspectorControlField>
-      <InspectorControlField label={t("editPanel.labels.spread")}>
-        <ShadowNumberControl
-          label={<IconSun className="size-3.5" />}
-          ariaLabel={t("editPanel.labels.spread")}
-          value={layer.spread}
-          onChange={(value, meta) => onChange({ spread: value }, meta)}
-        />
-      </InspectorControlField>
+      {!isTextShadow && (
+        <InspectorControlField label={t("editPanel.labels.spread")}>
+          <ShadowNumberControl
+            label={<IconSun className="size-3.5" />}
+            ariaLabel={t("editPanel.labels.spread")}
+            value={layer.spread}
+            onChange={(value, meta) => onChange({ spread: value }, meta)}
+          />
+        </InspectorControlField>
+      )}
       <InspectorControlField label={t("editPanel.labels.color")}>
         <ColorInput
           label={t("editPanel.labels.color")}
@@ -814,6 +822,7 @@ export function EffectsProperties({
                       key={layer.id}
                       layer={layer}
                       index={index}
+                      isTextShadow={shadowTargetsText}
                       dragHandleLabel={t("editPanel.labels.reorderLayer")}
                       dropIndicator={
                         shadowDrag.dragIndex != null &&

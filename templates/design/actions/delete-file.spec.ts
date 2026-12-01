@@ -368,7 +368,17 @@ describe("delete-file", () => {
       async (_designId: string, work: () => Promise<unknown>) => work(),
     );
     mocks.txSelectChain.from.mockReturnValue(mocks.txSelectChain);
-    mocks.txSelectChain.where.mockReturnValue(mocks.txSelectChain);
+    mocks.txSelectChain.where.mockImplementation((condition) => ({
+      for: async (lock: string) => {
+        const rows = await mocks.txSelectChain.for(lock);
+        const ids = condition.and?.find(
+          (clause: { left?: string }) => clause.left === "designFiles.id",
+        )?.right;
+        return Array.isArray(ids)
+          ? rows.filter((row: { id: string }) => ids.includes(row.id))
+          : rows;
+      },
+    }));
     mocks.txSelectChain.for.mockResolvedValue([
       {
         id: "file-a",

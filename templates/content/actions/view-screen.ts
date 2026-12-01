@@ -29,6 +29,7 @@ import {
   isClipRecordingId,
 } from "../shared/clip-embed-block.js";
 import { normalizeContentDatabaseItemLayout } from "../shared/database-item-layout.js";
+import { databaseColumnWrapsByDefault } from "../shared/database-table-column-sizing.js";
 import {
   databaseColumnWraps,
   databaseFrozenColumnIds,
@@ -43,6 +44,7 @@ import {
   formulaValueText,
   isEmptyPropertyValue,
 } from "../shared/properties.js";
+import { documentContentPreview } from "../shared/screen-document-preview.js";
 import {
   filterDatabaseContainedDocuments,
   getContentDatabaseResponse,
@@ -225,24 +227,6 @@ function propertyValueTextForScreen(
 }
 
 export const DATABASE_CURRENT_VIEW_VISIBLE_ITEM_LIMIT = 50;
-export const SCREEN_DOCUMENT_PREVIEW_CHARS = 1_200;
-
-export function documentContentPreview(content: string) {
-  const normalized = content.trim();
-  if (normalized.length <= SCREEN_DOCUMENT_PREVIEW_CHARS) {
-    return {
-      contentPreview: normalized,
-      contentLength: content.length,
-      contentTruncated: false,
-    };
-  }
-
-  return {
-    contentPreview: `${normalized.slice(0, SCREEN_DOCUMENT_PREVIEW_CHARS).trimEnd()}... [document body truncated; call get-document for the full content]`,
-    contentLength: content.length,
-    contentTruncated: true,
-  };
-}
 
 interface ContentSelectionAppState {
   documentId?: unknown;
@@ -799,10 +783,22 @@ export function databaseCurrentViewSnapshot(
         tableColumnOrderIds,
         columnWrapOverrides,
         effectiveColumnWrapById: Object.fromEntries(
-          tableColumnOrderIds.map((columnId) => [
-            columnId,
-            databaseColumnWraps({ wrapCells, columnWrapOverrides }, columnId),
-          ]),
+          tableColumnOrderIds.map((columnId) => {
+            const kind =
+              columnId === "name"
+                ? "name"
+                : visibleProperties.find(
+                    (property) => property.definition.id === columnId,
+                  )?.definition.type;
+            return [
+              columnId,
+              databaseColumnWraps(
+                { wrapCells, columnWrapOverrides },
+                columnId,
+                kind !== undefined && databaseColumnWrapsByDefault(kind),
+              ),
+            ];
+          }),
         ),
         frozenThroughColumnId,
         intendedFrozenColumnIds,

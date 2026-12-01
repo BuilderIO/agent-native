@@ -4,12 +4,22 @@ import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { ClipCommentBox } from "@/components/player/clip-comment-box";
+import {
+  commentBox,
+  pressInBox,
+  typeInBox,
+} from "@/components/player/comment-box-test-helpers";
 import type {
   PlayerPlaybackState,
   VideoPlayerHandle,
 } from "@/components/player/video-player";
 
 import { usePlayerShortcuts } from "./use-player-shortcuts";
+
+vi.mock("@agent-native/core/client/i18n", () => ({
+  useT: () => (key: string) => key,
+}));
 
 function Harness({
   playerRef,
@@ -25,7 +35,16 @@ describe("usePlayerShortcuts", () => {
   let playback: PlayerPlaybackState | null;
   let player: Pick<
     VideoPlayerHandle,
-    "readPlayback" | "play" | "pause" | "seek" | "stepFrame" | "setSpeed"
+    | "readPlayback"
+    | "play"
+    | "pause"
+    | "seek"
+    | "stepFrame"
+    | "setSpeed"
+    | "setVolume"
+    | "toggleFullscreen"
+    | "toggleMute"
+    | "toggleCaptions"
   >;
 
   beforeEach(() => {
@@ -46,6 +65,10 @@ describe("usePlayerShortcuts", () => {
       seek: vi.fn(),
       stepFrame: vi.fn(),
       setSpeed: vi.fn(),
+      setVolume: vi.fn(),
+      toggleFullscreen: vi.fn(),
+      toggleMute: vi.fn(),
+      toggleCaptions: vi.fn(),
     };
     root = createRoot(document.createElement("div"));
     act(() => {
@@ -92,6 +115,62 @@ describe("usePlayerShortcuts", () => {
 
     expect(player.pause).toHaveBeenCalledTimes(1);
     expect(player.seek).toHaveBeenCalledWith(16_000);
+  });
+
+  it("leaves every shortcut key typed in a comment box to the box", () => {
+    const container = document.createElement("div");
+    document.body.appendChild(container);
+    const boxRoot = createRoot(container);
+    let value = "";
+    act(() =>
+      boxRoot.render(
+        <ClipCommentBox
+          value=""
+          onChange={(next) => {
+            value = next;
+          }}
+          onSubmit={() => {}}
+          placeholder="commentsPanel.leaveComment"
+          commentLabel="commentsPanel.commentButton"
+        />,
+      ),
+    );
+    try {
+      const box = commentBox("commentsPanel.leaveComment", container);
+      const keys = ["k", " ", "j", "l", "f", "m", "c", ",", ".", "<", ">"];
+      for (const key of [
+        ...keys,
+        "ArrowLeft",
+        "ArrowRight",
+        "ArrowUp",
+        "ArrowDown",
+      ]) {
+        pressInBox(box, key);
+        pressInBox(box, key, { shiftKey: true });
+      }
+      typeInBox(box, keys.join(""));
+
+      expect(value).toBe(keys.join(""));
+      for (const control of [
+        player.play,
+        player.pause,
+        player.seek,
+        player.stepFrame,
+        player.setSpeed,
+        player.setVolume,
+        player.toggleFullscreen,
+        player.toggleMute,
+        player.toggleCaptions,
+      ]) {
+        expect(control).not.toHaveBeenCalled();
+      }
+
+      press(" ");
+      expect(player.play).toHaveBeenCalledTimes(1);
+    } finally {
+      act(() => boxRoot.unmount());
+      container.remove();
+    }
   });
 
   it("ignores keys while no media is mounted", () => {
