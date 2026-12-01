@@ -69,16 +69,6 @@ interface WorkspaceAppHrefSource {
   workspaceSso?: boolean;
 }
 
-function stripHostPageUrl<T extends WorkspaceAppHrefSource>(app: T): T {
-  if (!app.id || !app.url?.trim() || !app.path?.trim()) return app;
-  const origin =
-    typeof window === "undefined" ? undefined : window.location.origin;
-  if (!isWorkspaceAppHostPageUrl({ id: app.id, url: app.url }, origin)) {
-    return app;
-  }
-  return { ...app, url: null };
-}
-
 export function isDispatchWorkspaceAppId(appId: string): boolean {
   return appId.trim().toLowerCase() === "dispatch";
 }
@@ -350,25 +340,21 @@ export function workspaceAppIdFromRoute(pathname: string): string | null {
   }
 }
 
-// A mounted app's registry `url` is the Dispatch page that hosts it
-// (`<dispatch>/apps/<id>`). Read from that same Dispatch, it is the page doing
-// the framing, so framing it again nests Dispatch inside itself.
-export function isWorkspaceAppHostPageUrl(
-  app: Pick<WorkspaceAppSummary, "id" | "url">,
+// A mounted app on Dispatch's own origin already shares the signed-in session
+// cookie. Framing it through an ordinary embed session limits it to its
+// document and static assets, so it cannot call its own actions.
+export function isSameOriginWorkspaceApp(
+  app: Pick<WorkspaceAppSummary, "url">,
   dispatchOrigin: string | undefined,
 ): boolean {
   const rawUrl = app.url?.trim();
   if (!rawUrl || !dispatchOrigin) return false;
-  let url: URL;
   try {
-    url = new URL(rawUrl);
+    return new URL(rawUrl).origin === dispatchOrigin;
   } catch {
-    // coercion-ok: a URL that does not parse is not Dispatch's page for the app.
+    // coercion-ok: a URL that does not parse cannot share Dispatch's origin.
     return false;
   }
-  if (url.origin !== dispatchOrigin) return false;
-  const pathname = url.pathname.replace(/\/+$/, "").toLowerCase();
-  return pathname.endsWith(workspaceAppRoute(app.id.trim()).toLowerCase());
 }
 
 export function workspaceAppHref(app: WorkspaceAppSummary): string | null {
@@ -380,10 +366,9 @@ export function workspaceAppHref(app: WorkspaceAppSummary): string | null {
         })
       : null;
   }
-  const normalized = stripHostPageUrl(app);
-  const base = normalized.path || normalized.url || null;
-  if (!base || normalized.isDispatch) return base;
-  return workspaceAppDirectHref(normalized, workspaceAppTargetPath(normalized));
+  const base = app.path || app.url || null;
+  if (!base || app.isDispatch) return base;
+  return workspaceAppDirectHref(app, workspaceAppTargetPath(app));
 }
 
 export function workspaceAppTargetPath(app: {
@@ -392,12 +377,11 @@ export function workspaceAppTargetPath(app: {
   homePath?: string | null;
   url?: string | null;
 }): string {
-  const normalized = stripHostPageUrl(app);
-  if (typeof normalized.homePath === "string") {
-    return normalizeWorkspaceAppHomePath(normalized.homePath);
+  if (typeof app.homePath === "string") {
+    return normalizeWorkspaceAppHomePath(app.homePath);
   }
 
-  const rawUrl = normalized.url?.trim();
+  const rawUrl = app.url?.trim();
   if (rawUrl) {
     try {
       const url = new URL(rawUrl);
@@ -462,7 +446,6 @@ export function workspaceAppDirectHref(
   app: WorkspaceAppHrefSource,
   targetPath: string,
 ): string | null {
-  const normalized = stripHostPageUrl(app);
   const target = targetPath.trim();
   if (!target || !target.startsWith("/") || target.startsWith("//")) {
     return null;
@@ -478,7 +461,7 @@ export function workspaceAppDirectHref(
   const targetPathname = targetUrl.pathname || "/";
 
   let absoluteBase: URL | null = null;
-  const rawUrl = normalized.url?.trim();
+  const rawUrl = app.url?.trim();
   if (rawUrl) {
     try {
       const parsedBase = new URL(rawUrl);
@@ -491,7 +474,7 @@ export function workspaceAppDirectHref(
     }
   }
 
-  const mountedPath = normalized.path?.trim();
+  const mountedPath = app.path?.trim();
   const normalizedMountedPath = mountedPath
     ? `/${mountedPath.replace(/^[/\\]+/, "").split(/[?#]/, 1)[0]}`.replace(
         /\/+$/,

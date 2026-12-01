@@ -64,7 +64,6 @@ import {
 } from "@agent-native/core/workspace-app-paths";
 
 import { getDb } from "../../db/index.js";
-import { workspaceAppRoute } from "../../shared/workspace-app-route.js";
 import { isWorkspaceSsoAppUrl } from "../../shared/workspace-sso.js";
 import { getDispatchDefaultOwnerEmail } from "./admin-config.js";
 import { identityKeyForIncoming } from "./dispatch-integrations.js";
@@ -732,41 +731,51 @@ function applyWorkspaceAppMetadataOverride(
 // user's session cookie (`path: "/"`). Only trusted, workspace-owner-authored
 // code belongs here; changes to authorship, content trust, or sharing require
 // an explicit auth, origin, or sandbox boundary before this invariant changes.
-function workspaceAppUrl(appPath: string): string | null {
-  const gateway = workspaceGatewayBaseUrl();
-  if (gateway) return appendWorkspaceAppPath(gateway, appPath);
+//
+// The registry `url` is the app's own address: workspace root + the app's
+// mount. Dispatch's base path belongs to Dispatch alone; applying it to other
+// apps is what produced `/dispatch/apps/<id>` addresses.
+function workspaceAppUrl(mountPath: string): string | null {
+  const root = workspaceRootUrl();
+  if (!root) return null;
+  const mount = mountPath.replace(/\/+$/, "");
+  root.pathname = `${root.pathname.replace(/\/+$/, "")}${mount.startsWith("/") ? mount : `/${mount}`}`;
+  root.search = "";
+  root.hash = "";
+  return root.toString().replace(/\/+$/, "");
+}
+
+function workspaceRootUrl(): URL | null {
+  const gateway = workspaceGatewayOriginUrl();
+  if (gateway) return withoutDispatchBasePath(gateway);
 
   const base = resolveAppRuntimeUrl();
   if (!base) return null;
   try {
-    const baseUrl = new URL(
-      addBasePath(projectEnvironmentUrl(base), getConfiguredAppBasePath()),
-    );
-    return appendWorkspaceAppPath(baseUrl, appPath);
+    return withoutDispatchBasePath(new URL(projectEnvironmentUrl(base)));
   } catch {
+    // coercion-ok: an unparseable runtime URL leaves the address absent, which
+    // readers treat as "build it from the mount path".
     return null;
   }
 }
 
-function appendWorkspaceAppPath(baseUrl: URL, appPath: string): string {
-  const parsedPath = new URL(appPath, "http://agent-native.invalid");
-  const basePath = baseUrl.pathname.replace(/\/+$/, "");
-  let appPathname = parsedPath.pathname;
-  if (
-    basePath &&
-    (appPathname === basePath || appPathname.startsWith(`${basePath}/`))
-  ) {
-    appPathname = appPathname.slice(basePath.length) || "/";
+function withoutDispatchBasePath(url: URL): URL {
+  const basePath = getConfiguredAppBasePath();
+  const pathname = url.pathname.replace(/\/+$/, "");
+  if (basePath && (pathname === basePath || pathname.endsWith(basePath))) {
+    url.pathname = pathname.slice(0, pathname.length - basePath.length) || "/";
   }
-  baseUrl.pathname =
-    `${basePath}${appPathname.startsWith("/") ? appPathname : `/${appPathname}`}` ||
-    "/";
-  baseUrl.search = parsedPath.search;
-  baseUrl.hash = parsedPath.hash;
-  return baseUrl.toString().replace(/\/$/, "");
+  return url;
 }
 
 function workspaceGatewayBaseUrl(): URL | null {
+  const url = workspaceGatewayOriginUrl();
+  if (!url) return null;
+  return new URL(addBasePath(url.toString(), getConfiguredAppBasePath()));
+}
+
+function workspaceGatewayOriginUrl(): URL | null {
   const configured = getAppConfig().workspace.gatewayUrl?.trim();
   if (!configured) return null;
   let configuredUrl: URL;
@@ -790,17 +799,7 @@ function workspaceGatewayBaseUrl(): URL | null {
   if (url.protocol !== "http:" && url.protocol !== "https:") {
     throw new WorkspaceGatewayConfigurationError();
   }
-  return new URL(addBasePath(url.toString(), getConfiguredAppBasePath()));
-}
-
-function workspaceGatewayAppUrl(appPath: string): string | null {
-  const baseUrl = workspaceGatewayBaseUrl();
-  if (!baseUrl) return null;
-  const requestOrigin = getRequestContext()?.requestOrigin;
-  if (requestOrigin && new URL(requestOrigin).origin === baseUrl.origin) {
-    return null;
-  }
-  return appendWorkspaceAppPath(baseUrl, appPath);
+  return url;
 }
 
 function addBasePath(urlValue: string, basePath: string): string {
@@ -824,50 +823,26 @@ function isLocalWorkspaceGateway(url: URL): boolean {
   );
 }
 
-function workspaceAppPagePath(appId: string, urlValue?: string): string {
-  const route = workspaceAppRoute(appId);
-  if (!urlValue) return route;
-  const parsed = new URL(urlValue, "https://agent-native.invalid");
-  return `${route}${parsed.search}${parsed.hash}`;
-}
-
-function workspaceAppLink(appId: string, explicitUrl?: unknown): string {
+// A manifest address is already the app's address, so it passes through.
+// Only a missing or mount-relative value is built from the workspace root.
+function workspaceAppLink(
+  mountPath: string,
+  explicitUrl?: unknown,
+): string | null {
+  // Resolved for every entry, not just relative ones, so a malformed gateway
+  // config throws here instead of surfacing only once a relative entry appears.
+  workspaceRootUrl();
   const urlValue = typeof explicitUrl === "string" ? explicitUrl.trim() : "";
-  const routePath = workspaceAppPagePath(appId, urlValue || undefined);
-  if (!urlValue) {
-    return (
-      workspaceGatewayAppUrl(routePath) ??
-      workspaceAppUrl(routePath) ??
-      routePath
-    );
+  if (!urlValue || urlValue.startsWith("/")) {
+    return workspaceAppUrl(urlValue || mountPath);
   }
-  if (urlValue.startsWith("/")) {
-    return (
-      workspaceGatewayAppUrl(routePath) ??
-      workspaceAppUrl(routePath) ??
-      routePath
-    );
+  const resolved = new URL(projectEnvironmentUrl(new URL(urlValue).toString()));
+  if (resolved.protocol !== "http:" && resolved.protocol !== "https:") {
+    throw new Error(`Workspace app url must be http(s): ${urlValue}`);
   }
-  const resolved = projectEnvironmentUrl(new URL(urlValue).toString());
-  const gateway = workspaceGatewayBaseUrl();
-  if (gateway && new URL(resolved).origin === gateway.origin) {
-    return (
-      workspaceGatewayAppUrl(routePath) ??
-      workspaceAppUrl(routePath) ??
-      routePath
-    );
-  }
-  const runtimeBase = resolveAppRuntimeUrl();
-  if (runtimeBase && new URL(resolved).origin === new URL(runtimeBase).origin) {
-    const runtimeUrl = new URL(
-      addBasePath(
-        projectEnvironmentUrl(runtimeBase),
-        getConfiguredAppBasePath(),
-      ),
-    );
-    return appendWorkspaceAppPath(runtimeUrl, routePath);
-  }
-  return resolved;
+  resolved.search = "";
+  resolved.hash = "";
+  return resolved.toString().replace(/\/+$/, "");
 }
 
 function normalizeWorkspaceAppAudience(value: unknown): WorkspaceAppAudience {
@@ -1052,7 +1027,7 @@ function parseWorkspaceAppsManifest(
       const metadata = workspaceAppMetadataFromRecord(entry);
       let url: string | null;
       try {
-        url = workspaceAppLink(id, entry.url);
+        url = workspaceAppLink(pathValue, entry.url);
       } catch (error) {
         if (error instanceof WorkspaceGatewayConfigurationError) throw error;
         onInvalidAppUrl?.();
@@ -1533,7 +1508,7 @@ function pendingAppToSummary(app: PendingWorkspaceApp): WorkspaceAppSummary {
     description: app.description,
     path: app.path,
     homePath: "/home",
-    url: app.builderUrl,
+    url: null,
     isDispatch: false,
     audience: app.audience ?? DEFAULT_WORKSPACE_APP_AUDIENCE,
     publicPaths: [],
@@ -2470,7 +2445,7 @@ async function readWorkspaceAppsFromFilesystem(
       homePath: normalizeWorkspaceAppHomePath(
         configuredHomePath ?? inferredHomePath,
       ),
-      url: workspaceAppUrl(workspaceAppRoute(entry.name)),
+      url: workspaceAppUrl(`/${entry.name}`),
       isDispatch: entry.name === "dispatch",
       audience:
         workspaceAppAudienceFromPackageJson(pkg) ??
@@ -2976,7 +2951,7 @@ export async function scaffoldWorkspaceAppFromTemplate(input: {
       description: "",
       path: `/${appId}`,
       homePath: "/home",
-      url: workspaceAppUrl(workspaceAppRoute(appId)),
+      url: workspaceAppUrl(`/${appId}`),
       isDispatch: false,
       audience: DEFAULT_WORKSPACE_APP_AUDIENCE,
       publicPaths: [],
@@ -3924,7 +3899,7 @@ export async function startWorkspaceAppCreation(input: {
     projectId: builderProjectId,
     branchName: result.branchName,
     url: result.url,
-    workspaceUrl: workspaceAppUrl(workspaceAppRoute(built.appId)),
+    workspaceUrl: workspaceAppUrl(`/${built.appId}`),
     status: result.status,
     message:
       `Builder started a branch for /${built.appId}. Use the Builder branch URL to track creation now. ` +

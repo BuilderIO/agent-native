@@ -631,7 +631,7 @@ describe("listWorkspaceApps", () => {
     ],
     ["APP_BASE_PATH", "https://beta.agent-workspace.builder.io", "/dispatch"],
   ] as const)(
-    "keeps mounted Workspace prefixes on gateway app URLs with %s",
+    "passes manifest app addresses through unchanged with %s",
     async (_mountConfig, gatewayUrl, appBasePath) => {
       const fetchMock = vi.fn(async () => {
         return new Response(
@@ -663,12 +663,12 @@ describe("listWorkspaceApps", () => {
       );
 
       expect(apps.find((app) => app.id === "customer-ticket-triage")?.url).toBe(
-        "https://beta.agent-workspace.builder.io/dispatch/apps/customer-ticket-triage",
+        "https://beta.agent-workspace.builder.io/customer-ticket-triage",
       );
     },
   );
 
-  it("applies APP_BASE_PATH to locally resolved workspace app URLs", async () => {
+  it("keeps Dispatch's APP_BASE_PATH out of locally resolved workspace app URLs", async () => {
     stubNoPendingContext();
     stubManifest([
       {
@@ -694,7 +694,7 @@ describe("listWorkspaceApps", () => {
     );
 
     expect(apps.find((app) => app.id === "customer-ticket-triage")?.url).toBe(
-      "https://beta.agent-workspace.builder.io/dispatch/apps/customer-ticket-triage",
+      "https://beta.agent-workspace.builder.io/customer-ticket-triage",
     );
   });
 
@@ -807,7 +807,7 @@ describe("listWorkspaceApps", () => {
     );
 
     expect(apps.find((app) => app.id === "todo")?.url).toBe(
-      "https://workspace-preview.vercel.app/apps/todo",
+      "https://workspace-preview.vercel.app/todo",
     );
   });
 
@@ -859,7 +859,7 @@ describe("listWorkspaceApps", () => {
       }),
     );
     expect(apps.map((app) => app.id)).toEqual(["atlas"]);
-    expect(apps[0]?.url).toBe("https://agent-workspace.builder.io/apps/atlas");
+    expect(apps[0]?.url).toBe("https://agent-workspace.builder.io/atlas");
   });
 
   it("signs the hosted registry request as the member with the deployment secret", async () => {
@@ -1478,7 +1478,7 @@ describe("listWorkspaceApps", () => {
       "https://beta.agent-workspace.builder.io/_agent-native/actions/list-workspace-apps?includeAgentCards=false&audience=all",
     );
     expect(apps[0]?.url).toBe(
-      "https://beta.agent-workspace.builder.io/apps/private-app",
+      "https://beta.agent-workspace.builder.io/private-app",
     );
   });
 
@@ -2738,6 +2738,8 @@ describe("listWorkspaceApps", () => {
     expect(apps.find((app) => app.id === "mail")?.builderUrl).toContain(
       "feature-a",
     );
+    // The registry url is only ever an app address; a pending app has none yet.
+    expect(apps.find((app) => app.id === "mail")?.url).toBeNull();
   });
 
   it("keeps the curated source id on a pending app summary", async () => {
