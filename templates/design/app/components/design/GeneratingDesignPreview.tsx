@@ -123,6 +123,7 @@ export function GeneratingDesignPreview({
       >
         {html && scale > 0 ? (
           <StreamingHtmlFrame
+            key={preview?.key ?? "saved"}
             html={html}
             title={t("designEditor.generating")}
             baseHref={window.location.href}
