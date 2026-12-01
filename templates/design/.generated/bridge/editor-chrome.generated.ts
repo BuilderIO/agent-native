@@ -12458,6 +12458,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         window.cancelAnimationFrame(activeMarqueeSelection.moveFrame);
         activeMarqueeSelection.moveFrame = null;
       }
+      activeMarqueeSelection.removePointerCancelListeners();
       document.removeEventListener(
         activeMarqueeSelection.move,
         activeMarqueeSelection.onMove,
@@ -12600,6 +12601,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       if (e.button !== 0) return;
       if (activeTextEditEl && !exitStaleTextEditSession()) return;
       clearActiveMarqueeSelection();
+      var lastPointerEvent = e;
       var events = dragEventNames(e);
       var selectedBefore = selectedEl;
       var passiveBefore = passiveSelectionEls;
@@ -12636,6 +12638,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       }
       function onMove(ev) {
         if (!activeMarqueeSelection) return;
+        lastPointerEvent = ev;
         if (!activeMarqueeSelection.moved && Math.hypot(
           ev.clientX - activeMarqueeSelection.startX,
           ev.clientY - activeMarqueeSelection.startY
@@ -12690,6 +12693,10 @@ export const editorChromeBridgeScript: string = `"use strict";
         pointerId: e.pointerId,
         move: events.move,
         up: events.up,
+        removePointerCancelListeners: listenForPointerDragCancellation(
+          e.pointerId ?? null,
+          () => onUp(lastPointerEvent)
+        ),
         onMove,
         onUp,
         onCancel
@@ -22521,7 +22528,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       document.addEventListener("keydown", onRotateKeyDown, true);
       setActiveDragCancel(cancelRotateDrag);
     }
-    function listenForRadiusDragCancellation(pointerId, cancel) {
+    function listenForPointerDragCancellation(pointerId, cancel) {
       if (pointerId === null) return function() {
       };
       var pointerEndedNormally = false;
@@ -22753,7 +22760,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       document.addEventListener(events.move, onMove, true);
       document.addEventListener(events.up, onUp, true);
       document.addEventListener("keydown", onRadiusKeyDown, true);
-      removePointerCancelListeners = listenForRadiusDragCancellation(
+      removePointerCancelListeners = listenForPointerDragCancellation(
         radiusPointerId,
         cancelRadiusDrag
       );
@@ -22879,7 +22886,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       document.addEventListener(events.move, onMove, true);
       document.addEventListener(events.up, onUp, true);
       document.addEventListener("keydown", onRadiusKeyDown, true);
-      removePointerCancelListeners = listenForRadiusDragCancellation(
+      removePointerCancelListeners = listenForPointerDragCancellation(
         radiusPointerId,
         cancelVectorRadiusDrag
       );

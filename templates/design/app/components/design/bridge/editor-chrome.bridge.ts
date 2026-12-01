@@ -8351,6 +8351,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     pendingMoveEvent?: MouseEvent | null;
     move: string;
     up: string;
+    removePointerCancelListeners: () => void;
     onMove: (ev: MouseEvent) => void;
     onUp: (ev: MouseEvent) => void;
     onCancel: () => boolean;
@@ -15033,6 +15034,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       window.cancelAnimationFrame(activeMarqueeSelection.moveFrame);
       activeMarqueeSelection.moveFrame = null;
     }
+    activeMarqueeSelection.removePointerCancelListeners();
     document.removeEventListener(
       activeMarqueeSelection.move,
       activeMarqueeSelection.onMove,
@@ -15222,6 +15224,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     if (e.button !== 0) return;
     if (activeTextEditEl && !exitStaleTextEditSession()) return;
     clearActiveMarqueeSelection();
+    var lastPointerEvent = e;
     var events = dragEventNames(e);
     var selectedBefore = selectedEl;
     var passiveBefore = passiveSelectionEls;
@@ -15258,6 +15261,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     }
     function onMove(ev) {
       if (!activeMarqueeSelection) return;
+      lastPointerEvent = ev;
       if (
         !activeMarqueeSelection.moved &&
         Math.hypot(
@@ -15318,6 +15322,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       pointerId: e.pointerId,
       move: events.move,
       up: events.up,
+      removePointerCancelListeners: listenForPointerDragCancellation(
+        e.pointerId ?? null,
+        () => onUp(lastPointerEvent),
+      ),
       onMove: onMove,
       onUp: onUp,
       onCancel: onCancel,
@@ -28424,7 +28432,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     setActiveDragCancel(cancelRotateDrag);
   }
 
-  function listenForRadiusDragCancellation(
+  function listenForPointerDragCancellation(
     pointerId: number | null,
     cancel: () => void,
   ) {
@@ -28675,7 +28683,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     document.addEventListener(events.move, onMove, true);
     document.addEventListener(events.up, onUp, true);
     document.addEventListener("keydown", onRadiusKeyDown, true);
-    removePointerCancelListeners = listenForRadiusDragCancellation(
+    removePointerCancelListeners = listenForPointerDragCancellation(
       radiusPointerId,
       cancelRadiusDrag,
     );
@@ -28807,7 +28815,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     document.addEventListener(events.move, onMove, true);
     document.addEventListener(events.up, onUp, true);
     document.addEventListener("keydown", onRadiusKeyDown, true);
-    removePointerCancelListeners = listenForRadiusDragCancellation(
+    removePointerCancelListeners = listenForPointerDragCancellation(
       radiusPointerId,
       cancelVectorRadiusDrag,
     );
