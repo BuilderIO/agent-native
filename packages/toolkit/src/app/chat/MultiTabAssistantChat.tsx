@@ -2595,6 +2595,19 @@ export function MultiTabAssistantChat({
         // passive context (e.g. a canvas selection) so staging never steals
         // focus from an in-progress inline editor.
         const focus = (event.data.data?.focus as boolean | undefined) !== false;
+        if (!focus && event.source === window && item.stagingId) {
+          const staged = getAgentChatContextState().items.find(
+            (candidate) => candidate.key === item.key,
+          );
+          if (
+            staged?.stagingId === item.stagingId &&
+            staged.context === item.context &&
+            staged.title === item.title &&
+            staged.contextNamespace === item.contextNamespace &&
+            staged.targetThreadId === item.targetThreadId
+          )
+            return;
+        }
         setContextInTab(currentTabId, item, { focus });
         return;
       }

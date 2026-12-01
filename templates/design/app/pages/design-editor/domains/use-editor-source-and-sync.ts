@@ -233,6 +233,7 @@ export function useEditorSourceAndSync({
   } = editorGenerationAndAccess;
   const {
     navigate,
+    codeLayerSourceForScreen,
     files,
     handleToggleLayoutGrids,
     overviewFiles,
@@ -1298,13 +1299,21 @@ export function useEditorSourceAndSync({
   useEffect(() => {
     // Only the screens in use: a layer search builds every model, and pinning
     // all of them would hold each screen's parse outside the cache budget.
+    const documentForScreen = (fileId: string) => ({
+      html: getProjectionContentForScreen(fileId),
+      source: codeLayerSourceForScreen(fileId),
+    });
     pinCodeLayerDocuments(projectionPinOwner, [
-      activeContent,
-      ...recentLayerModelFileIdsRef.current.map(getProjectionContentForScreen),
+      activeFile?.id
+        ? documentForScreen(activeFile.id)
+        : { html: activeContent },
+      ...recentLayerModelFileIdsRef.current.map(documentForScreen),
     ]);
     return () => pinCodeLayerDocuments(projectionPinOwner, []);
   }, [
     activeContent,
+    activeFile?.id,
+    codeLayerSourceForScreen,
     codeLayerModelsByFile,
     getProjectionContentForScreen,
     projectionPinOwner,
