@@ -3387,6 +3387,9 @@ button.discussion-subject-quote:hover {
   overflow-y: auto;
   overscroll-behavior: contain;
 }
+.database-cell-comment-card[data-overflowing] [data-comment-thread-body] {
+  overscroll-behavior-y: auto;
+}
 .comment-margin {
   overflow-anchor: none;
 }

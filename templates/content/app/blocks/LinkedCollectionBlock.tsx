@@ -12,7 +12,7 @@ import {
   type LinkedCollectionData,
 } from "@shared/linked-collection-block";
 import { IconLayoutGrid } from "@tabler/icons-react";
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 
 import type { LinkedDatabaseViews } from "@/components/editor/database/DatabaseView";
@@ -55,6 +55,8 @@ function LinkedCollectionView({
     searchParams.get(LINKED_COLLECTION_FULL_SCREEN_PARAM) === blockId;
   const documentQuery = useDocument(data.databaseDocumentId || null);
   const document = documentQuery.data;
+  const [fullScreenElement, setFullScreenElement] =
+    useState<HTMLDivElement | null>(null);
 
   if (
     !data.databaseId ||
@@ -114,6 +116,7 @@ function LinkedCollectionView({
       <Dialog open={fullScreen} onOpenChange={setFullScreen}>
         {fullScreen ? (
           <DialogContent
+            ref={setFullScreenElement}
             closeLabel={t("database.closeFullScreen")}
             className="flex h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-none flex-col gap-3 overflow-hidden p-4 sm:max-w-none sm:p-6"
           >
@@ -139,6 +142,7 @@ function LinkedCollectionView({
                   canEdit={canEdit}
                   isActive={false}
                   linkedViews={linkedViews(true)}
+                  panelContainer={fullScreenElement}
                 />
               </Suspense>
             </div>

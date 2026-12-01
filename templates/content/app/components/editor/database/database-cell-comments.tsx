@@ -19,6 +19,7 @@ import {
 } from "react";
 import { toast } from "sonner";
 
+import { useInModalLayer } from "@/components/ui/modal-layer";
 import {
   Tooltip,
   TooltipContent,
@@ -132,6 +133,7 @@ export function DatabaseCellComments({
     measure();
     return () => observer.disconnect();
   }, [layer, card?.key]);
+  const inModalLayer = useInModalLayer();
 
   if (!openComments) return null;
   const { canComment, canResolve } = databaseItemCommentAccess(item);
@@ -173,6 +175,7 @@ export function DatabaseCellComments({
   return (
     <PopoverPrimitive.Root
       open={!!card}
+      modal={inModalLayer}
       onOpenChange={(next) => {
         if (!next) close();
       }}

@@ -7,6 +7,7 @@ import { createRoot } from "react-dom/client";
 import { toast } from "sonner";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { ModalLayerProvider } from "@/components/ui/modal-layer";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
 import { richEditor, setRichEditorValue } from "../comment-composer-test-utils";
@@ -522,6 +523,27 @@ describe("Comments on a Collection table cell", () => {
     await settle();
     expect(card()).toBeNull();
     expect(client.getQueryState(rows)?.isInvalidated).toBe(true);
+  });
+
+  it("joins the scroll lock of a dialog it opens in, so the wheel scrolls the card", async () => {
+    await render(cell(row({ canComment: true, canEdit: true })));
+    await act(async () => startButton().click());
+    await settle();
+    expect(card()).not.toBeNull();
+    expect(document.body.hasAttribute("data-scroll-locked")).toBe(false);
+    await act(async () => startButton().click());
+    await settle();
+    expect(card()).toBeNull();
+
+    await render(
+      <ModalLayerProvider value>
+        {cell(row({ canComment: true, canEdit: true }))}
+      </ModalLayerProvider>,
+    );
+    await act(async () => startButton().click());
+    await settle();
+    expect(card()).not.toBeNull();
+    expect(document.body.hasAttribute("data-scroll-locked")).toBe(true);
   });
 
   it("offers no way to start a comment to someone who can only view", async () => {

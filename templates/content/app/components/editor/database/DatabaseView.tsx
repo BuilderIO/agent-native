@@ -484,6 +484,7 @@ export interface DatabaseViewProps {
   foreground?: boolean;
   onExportContextChange?: (context: DatabaseExportContext | null) => void;
   linkedViews?: LinkedDatabaseViews | null;
+  panelContainer?: HTMLElement | null;
 }
 
 const CONTENT_DATABASE_PAGE_SIZE = 100;
@@ -1013,6 +1014,7 @@ export function DatabaseView({
   foreground = false,
   onExportContextChange,
   linkedViews = null,
+  panelContainer,
 }: DatabaseViewProps) {
   const { data: document } = useDocument(databaseDocumentId);
 
@@ -1041,6 +1043,7 @@ export function DatabaseView({
       foreground={foreground}
       onExportContextChange={onExportContextChange}
       linkedViews={linkedViews}
+      panelContainer={panelContainer}
     />
   );
 }
@@ -1074,6 +1077,7 @@ function DatabaseTable({
   foreground,
   onExportContextChange,
   linkedViews,
+  panelContainer,
 }: {
   document: Document;
   databaseId: string;
@@ -1087,6 +1091,7 @@ function DatabaseTable({
   foreground: boolean;
   onExportContextChange?: (context: DatabaseExportContext | null) => void;
   linkedViews: LinkedDatabaseViews | null;
+  panelContainer?: HTMLElement | null;
 }) {
   const t = useT();
   const navigate = useNavigate();
@@ -4552,6 +4557,7 @@ function DatabaseTable({
 
       <DatabaseItemPreviewSheet
         item={previewItem}
+        container={panelContainer}
         rowView={activeView}
         collectionEditable={document.canEdit === true}
         transitionPending={previewTransitionPending}
@@ -4587,6 +4593,7 @@ function DatabaseTable({
       />
 
       <DatabaseSettingsPanelSheet
+        container={panelContainer}
         triggerRef={settingsTriggerRef}
         open={settingsOpen}
         panel={settingsPanel}
@@ -5920,6 +5927,7 @@ export function databaseItemPreviewPosition(
 
 function DatabaseItemPreviewSheet({
   item,
+  container,
   rowView,
   collectionEditable,
   previousItem,
@@ -5938,6 +5946,7 @@ function DatabaseItemPreviewSheet({
   commentIntent,
 }: {
   item: ContentDatabaseItem | null;
+  container?: HTMLElement | null;
   rowView: DatabaseRowView;
   collectionEditable: boolean;
   previousItem: ContentDatabaseItem | null;
@@ -5982,6 +5991,7 @@ function DatabaseItemPreviewSheet({
     <Sheet open={open} onOpenChange={onOpenChange} modal={false}>
       <SheetContent
         side="right"
+        container={container}
         showOverlay={false}
         showClose={false}
         onEscapeKeyDown={(event) => {
@@ -7823,6 +7833,7 @@ function sourceNavTitle(
 }
 
 function DatabaseSettingsPanelSheet({
+  container,
   open,
   triggerRef,
   panel,
@@ -7867,6 +7878,7 @@ function DatabaseSettingsPanelSheet({
   onHideEmptyGroupsChange,
   onGroupsCollapsedChange,
 }: {
+  container?: HTMLElement | null;
   open: boolean;
   triggerRef: { current: HTMLButtonElement | null };
   panel: DatabaseSettingsPanel;
@@ -7994,6 +8006,7 @@ function DatabaseSettingsPanelSheet({
     >
       <SheetContent
         side="right"
+        container={container}
         showOverlay={false}
         showClose={false}
         aria-describedby={undefined}
