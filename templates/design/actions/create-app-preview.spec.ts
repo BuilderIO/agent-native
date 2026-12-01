@@ -64,6 +64,7 @@ describe("create-app-preview", () => {
       branchName: "preview-2",
       branchId: "pb2",
       commit: "a".repeat(40),
+      commitConfirmed: true,
     });
     mocks.older.mockResolvedValue([]);
   });

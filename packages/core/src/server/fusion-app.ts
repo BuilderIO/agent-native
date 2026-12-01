@@ -755,7 +755,13 @@ export async function createFusionBranch(args: {
 export async function createFusionPreviewBranch(
   draft: FusionBranchRef,
   metadata: Record<string, unknown>,
-): Promise<FusionBranchRef & { branchId: string; commit: string }> {
+): Promise<
+  FusionBranchRef & {
+    branchId: string;
+    commit: string;
+    commitConfirmed: boolean;
+  }
+> {
   const pushed = await pushFusionBranch(draft);
   if (pushed.success !== true) {
     throw new Error(
@@ -777,7 +783,7 @@ export async function createFusionPreviewBranch(
   if (pinned !== undefined && pinned !== commit) {
     throw new Error("The preview copy is not at the commit being shared");
   }
-  return { ...preview, commit };
+  return { ...preview, commit, commitConfirmed: pinned === commit };
 }
 
 export async function archiveFusionBranch(branchId: string): Promise<void> {

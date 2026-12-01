@@ -69,6 +69,13 @@ export default defineAction({
       });
     }
 
+    if (!preview.commitConfirmed) {
+      console.warn("[create-app-preview] copy did not report its commit", {
+        previewId,
+        designId,
+      });
+    }
+
     await getDb().insert(schema.designAppPreviews).values({
       id: previewId,
       designId,
