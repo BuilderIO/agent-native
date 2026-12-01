@@ -79,10 +79,11 @@ describe("interact source bridge", () => {
     expect(replies[0]).toMatchObject({ maps: [], scanned: 1, failed: 1 });
   });
 
-  it("ignores a request from an opaque origin", async () => {
-    vi.stubGlobal("fetch", vi.fn());
+  it("ignores a request from an opaque origin", () => {
+    const fetchSpy = vi.fn();
+    vi.stubGlobal("fetch", fetchSpy);
     ask("null");
-    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(fetchSpy).not.toHaveBeenCalled();
     expect(replies).toHaveLength(0);
   });
 });
