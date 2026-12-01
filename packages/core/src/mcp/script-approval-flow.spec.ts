@@ -1128,6 +1128,69 @@ describe("storage failures", () => {
     expect(writesOf()).toEqual([]);
   });
 
+  it("lists an approved change as unknown, not as not applied, when the script stops before it starts and its batch cannot be closed", async () => {
+    const { session, paused, payload } = await start(
+      `return await Promise.all([api.setOwner({ key: "a", owner: "Grace" })]);`,
+    );
+    const call = payload.paused?.calls[0];
+    if (call === undefined) throw new Error("expected a paused call");
+    let late: (() => Promise<{ status: string }>) | undefined;
+    const result = await answer(
+      session,
+      asked(paused).requestState,
+      approveAll(1),
+      {
+        run: async (resume) => {
+          const writes = gate(session.binding);
+          late = () =>
+            writes.begin(
+              {
+                seq: call.payload.seq,
+                functionName: call.payload.functionName,
+                action: call.payload.action,
+                entry: setOwner,
+                args: call.payload.args,
+              },
+              {
+                argumentsHash: call.payload.argumentsHash,
+                claim: (exec) => resume.start(call.interruptionId, exec),
+              },
+            );
+          failing = /UPDATE mcp_script_approval_items/;
+          return {
+            ok: false,
+            runId: session.binding.runId,
+            error: {
+              code: "script_timeout",
+              message: "The script ran past its time limit.",
+            },
+            calls: [
+              {
+                function: "setOwner",
+                status: "unfinished",
+                ms: 0,
+                seq: call.payload.seq,
+              },
+            ],
+          };
+        },
+      },
+    );
+    failing = undefined;
+    expect((await items(session.binding.runId))[0]?.state).toBe("approved");
+    expect(result.calls[0]).toMatchObject({
+      function: "setOwner",
+      status: "unfinished",
+      change: "unknown",
+    });
+    expect(result.changes).toMatchObject({
+      notApplied: [],
+      unknown: [call.payload.seq],
+    });
+    expect(await late?.()).toMatchObject({ status: "go" });
+    expect(await ledger(session.binding.runId)).toHaveLength(1);
+  });
+
   it("closes a resume that stopped after claiming its continuation, with what committed and what is unknown", async () => {
     const { session, paused, payload } = await start(
       `return await Promise.all(["a", "b", "c"].map((key) => api.setOwner({ key, owner: "Grace" })));`,

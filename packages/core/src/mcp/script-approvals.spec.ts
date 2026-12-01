@@ -156,11 +156,10 @@ describe("buildScriptApprovalForm", () => {
     expect(scriptApprovalColumns("a\u200bb")).toBe(2);
     expect(scriptApprovalColumns("1\ufe0f\u20e3")).toBe(2);
     expect(scriptApprovalColumns("❤\ufe0f")).toBe(2);
-    expect(scriptApprovalColumns("👍🏽")).toBeGreaterThanOrEqual(2);
-    expect(scriptApprovalColumns("👨\u200d👩\u200d👧")).toBeGreaterThanOrEqual(
-      2,
-    );
-    expect(scriptApprovalColumns("🇺🇸")).toBeGreaterThanOrEqual(2);
+    expect(scriptApprovalColumns("\u0301")).toBe(1);
+    expect(scriptApprovalColumns("👍🏽")).toBe(4);
+    expect(scriptApprovalColumns("👨\u200d👩\u200d👧")).toBe(6);
+    expect(scriptApprovalColumns("🇺🇸")).toBe(4);
   });
 
   it("fits an ASCII title and description at exactly their limits and refuses one column more", () => {

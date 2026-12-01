@@ -652,24 +652,33 @@ export async function resumeScriptRun(
       ),
   };
   let payload: McpScriptRunPayload;
+  let closed = false;
   try {
     payload = await input.run(resume, runState.writes);
   } finally {
     try {
       await closeScriptApprovalBatch(batch, "resumed", null);
+      closed = true;
     } catch (error) {
       console.error(
         `[mcp] Could not close a resumed script's approval; the sweep closes it: ${describeThrownForLog(error)}`,
       );
     }
   }
-  return closedBatchPayload(payload, batch, items);
+  const approved = new Set(
+    items
+      .filter((item) => decisions.get(item.interruptionId) === "approve")
+      .map((item) => item.seq),
+  );
+  return closedBatchPayload(payload, batch, items, approved, closed);
 }
 
 async function closedBatchPayload(
   payload: McpScriptRunPayload,
   batch: ScriptApprovalBatch,
   items: readonly ScriptApprovalItem[],
+  approved: ReadonlySet<number>,
+  closed: boolean,
 ): Promise<McpScriptRunPayload> {
   const paused = new Set(items.map((item) => item.seq));
   if (
@@ -702,19 +711,33 @@ async function closedBatchPayload(
   const calls = payload.calls.map((call): McpScriptCallRecord => {
     if (call.seq === undefined || !paused.has(call.seq)) return call;
     const state = stored?.get(call.seq);
+    const mayStillStart =
+      approved.has(call.seq) &&
+      (call.status === "waiting" || call.change === undefined) &&
+      (state === undefined || (state === "approved" && !closed));
     const change: McpScriptChangeState =
       call.change === "committed"
         ? "committed"
-        : state !== undefined
-          ? state === "waiting" || state === "approved"
-            ? "not-applied"
-            : scriptApprovalChange(state)
-          : call.status === "waiting"
-            ? "not-applied"
-            : (call.change ?? "unknown");
-    return call.status === "waiting"
-      ? { ...call, status: "refused", code, message, change }
-      : { ...call, change };
+        : mayStillStart
+          ? "unknown"
+          : state !== undefined
+            ? state === "waiting" || state === "approved"
+              ? "not-applied"
+              : scriptApprovalChange(state)
+            : call.status === "waiting"
+              ? "not-applied"
+              : (call.change ?? "unknown");
+    if (call.status !== "waiting") return { ...call, change };
+    return change === "unknown"
+      ? {
+          ...call,
+          status: "unfinished",
+          code,
+          message:
+            "The script stopped before this approved change settled, so whether it ran is not known yet. Run status shows the outcome.",
+          change,
+        }
+      : { ...call, status: "refused", code, message, change };
   });
   return { ...payload, calls, changes: mcpScriptChangeSummary(calls) };
 }

@@ -195,13 +195,6 @@ function singleLine(text: string): boolean {
   return true;
 }
 
-/**
- * The title and description of one call's field. A call whose changes all
- * set one field from one value to one value lists its rows, then that field,
- * and `Now: … After: …`. Any other call keeps each change whole: every row
- * with its field and its own values now and after, in order, so two calls
- * that differ never read the same.
- */
 const PREVIEW_SEPARATORS = [", ", "; ", " · ", " → ", ": ", "Now:", "After:"];
 
 function shown(value: string): string {
@@ -213,11 +206,18 @@ function shown(value: string): string {
   return plain ? value : JSON.stringify(value);
 }
 
+/**
+ * The title and description of one call's field. A call whose changes all
+ * set one field from one value to one value lists its rows, then that field,
+ * and `Now: … After: …`. Any other call keeps each change whole: every row
+ * with its field and its own values now and after, in order, so two calls
+ * that differ never read the same.
+ */
 export function scriptApprovalFieldText(
   preview: readonly McpScriptApprovalChange[],
 ): { title: string; description: string } {
-  if (preview.length === 0) return { title: "", description: "" };
-  const first = preview[0];
+  const [first] = preview;
+  if (first === undefined) return { title: "", description: "" };
   const targets = preview.map((change) => shown(change.target)).join(", ");
   const oneField = preview.every((change) => change.field === first.field);
   if (
