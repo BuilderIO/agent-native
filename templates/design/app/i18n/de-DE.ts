@@ -2767,6 +2767,13 @@ export default {
     teamDesign: "Team - Design-App",
     visualEdit: "Visuelle Bearbeitung - Design",
   },
+  appPreview: {
+    desktopOnly: "Am besten am Desktop zu sehen",
+    starting: "App wird gestartet",
+    inviteRequired: "Für diese Vorschau brauchst du eine Einladung",
+    failed: "Diese Vorschau konnte nicht geöffnet werden",
+    frameTitle: "App-Vorschau",
+  },
   review: {
     comments: "Kommentare",
     commentsTab: "Kommentare · {{count}}",

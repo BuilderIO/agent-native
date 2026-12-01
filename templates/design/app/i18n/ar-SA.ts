@@ -2686,6 +2686,13 @@ export default {
     teamDesign: "الفريق - Design",
     visualEdit: "تحرير مرئي - Design",
   },
+  appPreview: {
+    desktopOnly: "يُفضّل العرض على سطح المكتب",
+    starting: "جارٍ تشغيل التطبيق",
+    inviteRequired: "تحتاج إلى دعوة لفتح هذه المعاينة",
+    failed: "تعذّر فتح هذه المعاينة",
+    frameTitle: "معاينة التطبيق",
+  },
   review: {
     comments: "التعليقات",
     commentsTab: "التعليقات · {{count}}",

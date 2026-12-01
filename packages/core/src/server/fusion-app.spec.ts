@@ -576,6 +576,27 @@ describe("Fusion project and draft lifecycle", () => {
     );
   });
 
+  it("pins a hidden copy to a commit of the given branch", async () => {
+    vi.mocked(fetch)
+      .mockResolvedValueOnce(
+        ndjson({ type: "branch-created", branchName: "preview-1" }),
+      )
+      .mockResolvedValueOnce(json({ branch: { id: "b3" } }));
+
+    await createFusionBranch({
+      projectId: "p1",
+      checkoutBranch: "draft-2",
+      checkoutCommit: "a".repeat(40),
+      hidden: true,
+    });
+
+    expect(JSON.parse(String(fetchCall(0)[1]?.body))).toMatchObject({
+      checkoutBranch: "draft-2",
+      checkoutCommit: "a".repeat(40),
+      hidden: true,
+    });
+  });
+
   it("fails a draft create that streams an error or never confirms the branch", async () => {
     vi.mocked(fetch).mockResolvedValueOnce(
       ndjson({ type: "error", error: "no capacity" }),
