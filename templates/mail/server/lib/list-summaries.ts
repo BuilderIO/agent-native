@@ -328,13 +328,13 @@ async function settleClaim(
   attempts: number,
   settlement: Settlement,
 ): Promise<void> {
-  const retryDelay = RETRY_DELAYS_MS[attempts - 1] ?? null;
+  const retryDelay: number | undefined = RETRY_DELAYS_MS[attempts - 1];
   const set =
     settlement === "clear"
       ? { summaryRetryAt: null }
       : settlement === "release"
         ? { summaryAttempts: attempts - 1, summaryRetryAt: null }
-        : settlement === "skip" || retryDelay === null
+        : settlement === "skip" || retryDelay === undefined
           ? { summaryAttempts: MAX_ATTEMPTS, summaryRetryAt: null }
           : { summaryRetryAt: Date.now() + retryDelay };
   await getDb()
@@ -416,7 +416,7 @@ async function summarizeCandidate(
       await settleClaim(candidate, attempts, "skip");
       return "skipped";
     }
-    if (!messages.some((message) => message.labelIds?.includes("INBOX"))) {
+    if (!messages.some((message) => message.labelIds.includes("INBOX"))) {
       await settleClaim(candidate, attempts, "clear");
       return "skipped";
     }

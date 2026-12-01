@@ -94,40 +94,46 @@ export default defineAction({
       listSummaries,
       ...patch
     } = args;
-    const settings =
-      listSummaries !== undefined && Object.keys(patch).length === 0
-        ? await readSettings(ownerEmail)
-        : normalizeMailSettings(
-            await mutateUserSetting(
-              ownerEmail,
-              "mail-settings",
-              (current) => {
-                const base = normalizeMailSettings(current, ownerEmail);
-                const next = mergeSettings(base, patch as MailSettingsPatch);
-                if ("pinnedLabels" in patch) {
-                  next.pinnedLabels = mergePinnedLabels(
-                    base.pinnedLabels,
-                    patch.pinnedLabels,
-                    pinnedLabelsBase,
-                  );
-                }
-                if ("savedFilters" in patch) {
-                  next.savedFilters = mergeSavedFilters(
-                    base.savedFilters,
-                    patch.savedFilters,
-                    savedFiltersBase,
-                  );
-                }
-                return next as unknown as Record<string, unknown>;
-              },
-              { requestSource },
-            ),
-            ownerEmail,
+    if (listSummaries !== undefined && Object.keys(patch).length === 0) {
+      const settings = await readSettings(ownerEmail);
+      return {
+        ...settings,
+        ...listSummariesSettings(
+          await writeListSummaries(ownerEmail, listSummaries === "on"),
+        ),
+      };
+    }
+    const updated = await mutateUserSetting(
+      ownerEmail,
+      "mail-settings",
+      (current) => {
+        const base = normalizeMailSettings(current, ownerEmail);
+        const next = mergeSettings(base, patch as MailSettingsPatch);
+        if ("pinnedLabels" in patch) {
+          next.pinnedLabels = mergePinnedLabels(
+            base.pinnedLabels,
+            patch.pinnedLabels,
+            pinnedLabelsBase,
           );
+        }
+        if ("savedFilters" in patch) {
+          next.savedFilters = mergeSavedFilters(
+            base.savedFilters,
+            patch.savedFilters,
+            savedFiltersBase,
+          );
+        }
+        return next as unknown as Record<string, unknown>;
+      },
+      { requestSource },
+    );
     const listState =
       listSummaries === undefined
         ? await readListSummaries(ownerEmail)
         : await writeListSummaries(ownerEmail, listSummaries === "on");
-    return { ...settings, ...listSummariesSettings(listState) };
+    return {
+      ...normalizeMailSettings(updated, ownerEmail),
+      ...listSummariesSettings(listState),
+    };
   },
 });
