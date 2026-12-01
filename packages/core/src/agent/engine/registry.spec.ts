@@ -719,6 +719,9 @@ describe("AgentEngine registry", () => {
       expect(normalizeModelForEngine(engine, "gpt-6.1-sol")).toBe(
         "gpt-6-1-sol",
       );
+      expect(normalizeModelForEngine(engine, "deepseek-v4-pro")).toBe(
+        BUILDER_MODEL_CONFIG.defaultModel,
+      );
     });
 
     it("upgrades retired Claude selections even when the old provider still accepts them", async () => {
