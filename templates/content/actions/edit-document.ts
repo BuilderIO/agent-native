@@ -16,6 +16,7 @@ import { and, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import { markdownWithWikiLinks } from "../server/lib/agent-wiki-links.js";
 import { syncAnalyticsChartCitations } from "../server/lib/analytics-chart-citations.js";
 import {
   documentEditAttribution,
@@ -147,6 +148,13 @@ const editDocumentSchema = z.object({
     .describe(
       "Exact NFM containing non-whitespace content, used only to initialize a literally empty document body; mutually exclusive with find, replace, and edits. Each line is a block; use <br> for hard breaks and <empty-block/> for empty paragraphs. " +
         NFM_CONTAINER_SYNTAX,
+    ),
+  wikiLinks: z
+    .boolean()
+    .optional()
+    .default(false)
+    .describe(
+      "Write [[Page name]], [[Page name|label]] and [[Page name#Heading]] in each replace (or initializeContent) as links, as create-document's wikiLinks does: to the page in this workspace with that title, imported file name or alias, or else as a greyed link that connects once that page arrives. find is matched as written.",
     ),
   contextPackId: z
     .string()
@@ -375,6 +383,29 @@ export default defineAction({
     const access = await assertAccess("document", id, "editor");
     const existing = access.resource;
     assertSourceAllowsPageEdit(existing);
+    const requested = initializesBody
+      ? { initializeContent: args.initializeContent }
+      : { edits };
+    let initializeContent = args.initializeContent;
+    if (args.wikiLinks) {
+      const texts =
+        initializeContent !== undefined
+          ? [initializeContent]
+          : edits.map((edit) => edit.replace);
+      const linked = await markdownWithWikiLinks(
+        getDb(),
+        typeof existing.spaceId === "string" ? existing.spaceId : null,
+        texts,
+      );
+      if (initializeContent !== undefined) {
+        initializeContent = linked[0] ?? initializeContent;
+      } else {
+        edits = edits.map((edit, index) => ({
+          ...edit,
+          replace: linked[index] ?? edit.replace,
+        }));
+      }
+    }
     const isExternalCaller =
       ctx?.caller === "tool" ||
       ctx?.caller === "mcp" ||
@@ -413,7 +444,7 @@ export default defineAction({
         );
       }
       const mutation = initializesBody
-        ? { initializeContent: args.initializeContent as string }
+        ? { initializeContent: initializeContent as string }
         : { edits };
       measurement.settled = true;
       const result = await mutateDocumentBody({
@@ -421,6 +452,9 @@ export default defineAction({
         baseRevision: args.baseRevision,
         idempotencyKey: args.idempotencyKey,
         ...mutation,
+        ...(args.wikiLinks
+          ? { requestDigest: { wikiLinks: true, ...requested } }
+          : {}),
         creativeContextDigest: {
           contextPackId: args.contextPackId ?? null,
           contextModeOverride: args.contextModeOverride ?? null,

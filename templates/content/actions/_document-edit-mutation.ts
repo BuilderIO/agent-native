@@ -306,6 +306,7 @@ async function performDocumentBodyMutation(
     ctx: ActionRunContext;
     db?: Db;
     currentBaseOnly?: boolean | undefined;
+    requestDigest?: unknown;
   } & DocumentBodyMutation,
   observation: { staleBase: "true" | "false" | "unknown" },
 ): Promise<DocumentEditMutationResult> {
@@ -346,22 +347,30 @@ async function performDocumentBodyMutation(
     );
   }
   const payloadDigest = digest(
-    normalizedEdits
+    args.requestDigest !== undefined
       ? {
           documentId: args.documentId,
           baseRevision: args.baseRevision,
-          edits: normalizedEdits,
+          request: args.requestDigest,
           creativeContext:
             args.creativeContextDigest ?? args.creativeContext ?? null,
         }
-      : {
-          documentId: args.documentId,
-          baseRevision: args.baseRevision,
-          operation: "initialize",
-          initializeContent: initializationContent,
-          creativeContext:
-            args.creativeContextDigest ?? args.creativeContext ?? null,
-        },
+      : normalizedEdits
+        ? {
+            documentId: args.documentId,
+            baseRevision: args.baseRevision,
+            edits: normalizedEdits,
+            creativeContext:
+              args.creativeContextDigest ?? args.creativeContext ?? null,
+          }
+        : {
+            documentId: args.documentId,
+            baseRevision: args.baseRevision,
+            operation: "initialize",
+            initializeContent: initializationContent,
+            creativeContext:
+              args.creativeContextDigest ?? args.creativeContext ?? null,
+          },
   );
 
   const readReplay = async (client: Db) => {

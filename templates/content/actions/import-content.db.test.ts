@@ -174,11 +174,17 @@ let undoContentImport: typeof import("./undo-content-import.js").default;
 let listDocumentHistory: typeof import("./list-document-history.js").default;
 let deleteDocumentRecursive: typeof import("./delete-document.js").deleteDocumentRecursive;
 let personalContentSpaceId: typeof import("./_content-spaces.js").personalContentSpaceId;
+let updateDocument: typeof import("./update-document.js").default;
+let editDocument: typeof import("./edit-document.js").default;
+let setPageNames: typeof import("./set-page-names.js").default;
 
 beforeAll(async () => {
   process.env.DATABASE_URL = `pglite:${TEST_DB_PATH}`;
   ({ getDb, schema } = await import("../server/db/index.js"));
   createDocument = (await import("./create-document.js")).default;
+  updateDocument = (await import("./update-document.js")).default;
+  editDocument = (await import("./edit-document.js")).default;
+  setPageNames = (await import("./set-page-names.js")).default;
   importContent = (await import("./import-content.js")).default;
   undoContentImport = (await import("./undo-content-import.js")).default;
   listDocumentHistory = (await import("./list-document-history.js")).default;
@@ -1733,5 +1739,171 @@ describe("wiki links", () => {
         .from(schema.pageNames)
         .where(eq(schema.pageNames.documentId, roadmapId)),
     ).toEqual([]);
+  });
+
+  const PERSON = { caller: "frontend" as const, userEmail: OWNER };
+  const AGENT = { caller: "tool" as const, userEmail: OWNER };
+
+  async function bodyOf(id: string) {
+    const [page] = await getDb()
+      .select({ content: schema.documents.content })
+      .from(schema.documents)
+      .where(eq(schema.documents.id, id));
+    return page.content;
+  }
+
+  async function importOne(name: string, text: string) {
+    const applied = await asOwner(() =>
+      importContent.run(
+        { files: [{ name, text }], parentId: PARENT_ID, dryRun: false },
+        PERSON,
+      ),
+    );
+    const id = applied.pages[0]?.id;
+    assert(id);
+    return id;
+  }
+
+  it("WL-6: greyed links connect when their page is created, renamed into the name, imported or named", async () => {
+    const waitingId = await importOne(
+      "Waiting.md",
+      "[[Arrives later]], [[Renamed in]], [[Imported note]] and [[Alias name#Goals]].\n",
+    );
+    expect(await bodyOf(waitingId)).toContain(
+      "[Arrives later](/wiki/Arrives%20later)",
+    );
+
+    const created = await asOwner(() =>
+      createDocument.run(
+        { title: "Arrives later", parentId: PARENT_ID },
+        PERSON,
+      ),
+    );
+    expect(await bodyOf(waitingId)).toContain(
+      `[Arrives later](/page/${created.id})`,
+    );
+
+    const draft = await asOwner(() =>
+      createDocument.run({ title: "Draft", parentId: PARENT_ID }, PERSON),
+    );
+    await asOwner(() =>
+      updateDocument.run({ id: draft.id, title: "Renamed in" }, PERSON),
+    );
+    expect(await bodyOf(waitingId)).toContain(
+      `[Renamed in](/page/${draft.id})`,
+    );
+
+    const importedId = await importOne("Imported note.md", "Arrived.\n");
+    expect(await bodyOf(waitingId)).toContain(
+      `[Imported note](/page/${importedId})`,
+    );
+
+    const named = await asOwner(() =>
+      createDocument.run({ title: "Plans", parentId: PARENT_ID }, PERSON),
+    );
+    expect(
+      await asOwner(() =>
+        setPageNames.run({ id: named.id, names: ["Alias name"] }, PERSON),
+      ),
+    ).toEqual({
+      names: ["Alias name"],
+      connected: { pages: 1, links: 1 },
+    });
+    const connected = await bodyOf(waitingId);
+    expect(connected).toContain(`(/page/${named.id}#Goals)`);
+    expect(connected).not.toContain("/wiki/");
+  });
+
+  it("WL-6: a link stays greyed while two pages answer to its name, or agents can't edit its page", async () => {
+    const waitingId = await importOne(
+      "Still waiting.md",
+      "[[Twin page]] and [[Locked out]]\n",
+    );
+    await asOwner(() =>
+      createDocument.run({ title: "Twin page", parentId: PARENT_ID }),
+    );
+    await asOwner(() =>
+      createDocument.run({ title: "Twin page", parentId: PARENT_ID }, PERSON),
+    );
+    expect(await bodyOf(waitingId)).toContain("[Twin page](/wiki/Twin%20page)");
+
+    await getDb()
+      .update(schema.documents)
+      .set({ agentTextLocked: 1 })
+      .where(eq(schema.documents.id, waitingId));
+    await asOwner(() =>
+      createDocument.run({ title: "Locked out", parentId: PARENT_ID }, AGENT),
+    );
+    expect(await bodyOf(waitingId)).toContain(
+      "[Locked out](/wiki/Locked%20out)",
+    );
+  });
+
+  it("WL-9: an agent's Markdown gets wiki-link handling when it asks, with the names it gives", async () => {
+    const target = await asOwner(() =>
+      createDocument.run({ title: "Known target", parentId: PARENT_ID }, AGENT),
+    );
+    const page = await asOwner(() =>
+      createDocument.run(
+        {
+          title: "Agent page",
+          parentId: PARENT_ID,
+          content:
+            "See [[Known target]], [[Nowhere yet]] and `[[Known target]]`.",
+          wikiLinks: true,
+          names: ["agent-page-file", "Agent alias"],
+        },
+        AGENT,
+      ),
+    );
+    expect(await bodyOf(page.id)).toBe(
+      `See [Known target](/page/${target.id}), [Nowhere yet](/wiki/Nowhere%20yet) and \`[[Known target]]\`.`,
+    );
+    expect(
+      (
+        await getDb()
+          .select({ name: schema.pageNames.name })
+          .from(schema.pageNames)
+          .where(eq(schema.pageNames.documentId, page.id))
+      )
+        .map((row) => row.name)
+        .sort(),
+    ).toEqual(["Agent alias", "agent-page-file"]);
+
+    const plain = await asOwner(() =>
+      createDocument.run(
+        {
+          title: "Plain",
+          parentId: PARENT_ID,
+          content: "Leave [[Known target]] alone.",
+        },
+        AGENT,
+      ),
+    );
+    expect(await bodyOf(plain.id)).toBe("Leave [[Known target]] alone.");
+
+    const edit = {
+      id: page.id,
+      baseRevision: page.revision,
+      idempotencyKey: "wiki-links-edit",
+      find: "See ",
+      replace: "Also [[agent-page-file]]. See ",
+      wikiLinks: true,
+      contextModeOverride: "off" as const,
+    };
+    await asOwner(() => editDocument.run(edit, AGENT));
+    expect(await bodyOf(page.id)).toContain(
+      `Also [agent-page-file](/page/${page.id}). See`,
+    );
+
+    await asOwner(() =>
+      createDocument.run({ title: "Nowhere yet", parentId: PARENT_ID }, AGENT),
+    );
+    expect(await bodyOf(page.id)).not.toContain("/wiki/");
+    await expect(
+      asOwner(() => editDocument.run(edit, AGENT)),
+    ).resolves.toMatchObject({
+      receipt: { idempotency: { result: "replayed" } },
+    });
   });
 });

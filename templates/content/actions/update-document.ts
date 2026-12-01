@@ -31,6 +31,7 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { commitCanonicalDocumentBodyMutation } from "../server/lib/canonical-document-body-mutation.js";
+import { connectWikiLinksTo } from "../server/lib/connect-wiki-links.js";
 import {
   documentEditAttribution,
   requireDocumentRequestActor,
@@ -2117,6 +2118,13 @@ const updateDocumentAction = defineAction({
         const finalAccess = await resolveDocumentAccessForMutation(id, "id");
         resolvingDocumentAccess = false;
         const doc = finalAccess.resource;
+        if (doc.title !== existing.title) {
+          await connectWikiLinksTo({
+            ctx,
+            spaceId: doc.spaceId ?? null,
+            documentIds: [id],
+          });
+        }
         const finalFavorite = requestUserEmail
           ? (await favoriteDocumentIds(db, requestUserEmail, [id])).has(id)
           : parseDocumentFavorite(doc.isFavorite);

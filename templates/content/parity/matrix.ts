@@ -938,11 +938,11 @@ export const parityMatrix: ParityRow[] = [
       "app/components/editor/ContentImportDialog.tsx",
     ],
     durableEffect:
-      "Imported pages with an import History entry, provenance, and the original file; undo moves unedited imports to Trash.",
+      "Imported pages with an import History entry, provenance, and the original file; undo moves unedited imports to Trash. Each page records the file name and aliases it answers to in [[wiki links]], and greyed links elsewhere in the space connect to it when it arrives; set-page-names records those names on a page already in Content.",
     uiImplementation:
       "The page menu and a dropped .md file open one dialog that previews with dryRun, applies, and offers Undo through the import actions.",
     status: "action-backed",
-    actions: ["import-content", "undo-content-import"],
+    actions: ["import-content", "undo-content-import", "set-page-names"],
     exception: null,
     reliabilityRisk: "none",
     spinePriority: "P1",
