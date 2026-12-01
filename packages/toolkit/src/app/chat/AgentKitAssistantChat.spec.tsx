@@ -1460,11 +1460,11 @@ describe("AgentKitAssistantChat host behavior", () => {
     const handle = ref.current;
     if (!handle) throw new Error("chat handle is not mounted");
     await act(async () => {
-      handle.setComposerContextItem(
+      await handle.setComposerContextItem(
         { key: "kept", title: "Kept", context: "Kept reference" },
         { focus: false },
       );
-      handle.setComposerContextItem(
+      await handle.setComposerContextItem(
         { key: "removed", title: "Removed", context: "Removed reference" },
         { focus: false },
       );
@@ -1477,7 +1477,6 @@ describe("AgentKitAssistantChat host behavior", () => {
     });
 
     const sent = chatMocks.control.sendMessage.mock.calls[0]?.[0];
-    if (!sent) throw new Error("nothing was sent");
     expect(sent.text).toContain("Kept reference");
     expect(sent.text).not.toContain("Removed reference");
   });
@@ -1523,6 +1522,78 @@ describe("AgentKitAssistantChat host behavior", () => {
         context: "Reference: b",
       }),
     ]);
+  });
+
+  it("keeps items staged or restaged while provider context is preparing", async () => {
+    const providerItem = {
+      key: "provider-reference",
+      title: "Provider",
+      context: "Provider reference",
+    };
+    let finishPreparing: () => void = () => {};
+    const context: AssistantChatComposerContext = {
+      menuItems: [],
+      contextItems: [providerItem],
+      onRemoveContextItem: vi.fn(),
+      onRetryContextItem: vi.fn(),
+      onInspectContextItem: vi.fn(),
+      dialogs: <div />,
+      prepareSubmission: vi.fn(
+        () =>
+          new Promise<AssistantChatComposerContext["contextItems"]>(
+            (resolve) => {
+              finishPreparing = () => resolve([providerItem]);
+            },
+          ),
+      ),
+      submissionAccepted: vi.fn(),
+    };
+    const Provider = ({
+      children,
+    }: AssistantChatComposerContextProviderProps) => children(context);
+    const ref = createRef<AssistantChatHandle>();
+    await mount(baseProps({ composerContextProvider: Provider }), ref);
+    const handle = ref.current;
+    if (!handle) throw new Error("chat handle is not mounted");
+    await act(async () => {
+      await handle.setComposerContextItem(
+        { key: "restaged", title: "Restaged", context: "Restaged: a" },
+        { focus: false },
+      );
+    });
+
+    let submitted: Promise<void> = Promise.resolve();
+    await act(async () => {
+      submitted = chatMocks.composerProps.onSubmit(
+        "Use the reference",
+        [],
+        [],
+        { intent: "immediate" },
+      );
+    });
+    await act(async () => {
+      await handle.setComposerContextItem(
+        { key: "late", title: "Late", context: "Late reference" },
+        { focus: false },
+      );
+      await handle.setComposerContextItem(
+        { key: "restaged", title: "Restaged", context: "Restaged: b" },
+        { focus: false },
+      );
+    });
+    await act(async () => {
+      finishPreparing();
+      await submitted;
+    });
+
+    const sent = chatMocks.control.sendMessage.mock.calls[0]?.[0];
+    expect(sent.text).toContain("Restaged: a");
+    expect(sent.text).not.toContain("Late reference");
+    expect(
+      chatMocks.composerProps.contextItems.map(
+        (item: { context: string }) => item.context,
+      ),
+    ).toEqual(expect.arrayContaining(["Late reference", "Restaged: b"]));
   });
 
   it("renders a menu-only provider without optional context items", async () => {

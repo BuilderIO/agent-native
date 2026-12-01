@@ -1441,6 +1441,14 @@ type AgentKitSuggestionSubmitOptions = PromptComposerSubmitOptions & {
   validateSubmission?: () => void;
   validateSubmissionScope?: () => void;
   queuedWhileRunActive?: boolean;
+  /**
+   * Staged items as they were when the composer captured `contextItems`. Preparing
+   * the send is async, so the live registry can hold items that were not sent.
+   */
+  stagedContextIdentities?: readonly Pick<
+    AgentChatContextItem,
+    "key" | "stagingId"
+  >[];
 };
 
 function preserveQueuedIntent(
@@ -3312,7 +3320,11 @@ const AgentKitAssistantChatBody = forwardRef<
         composerOptions.engine ??
         options.recoveryEngine ??
         props.selectedEngine;
-      const stagedContextItems = readContextItems();
+      const registryContextItems = readContextItems();
+      const sentContextItems =
+        composerOptions.contextItems ?? registryContextItems;
+      const stagedContextIdentities =
+        composerOptions.stagedContextIdentities ?? registryContextItems;
       const messageWithContext = (
         pendingSelection: typeof pendingSelectionRef.current,
       ) =>
@@ -3324,9 +3336,7 @@ const AgentKitAssistantChatBody = forwardRef<
                 ? ""
                 : [
                     composerOptions.composerModeContext,
-                    formatAgentChatContextItemsForPrompt(
-                      composerOptions.contextItems ?? stagedContextItems,
-                    ),
+                    formatAgentChatContextItemsForPrompt(sentContextItems),
                     pendingSelectionPromptContext(pendingSelection),
                   ]
                     .filter(Boolean)
@@ -3334,9 +3344,10 @@ const AgentKitAssistantChatBody = forwardRef<
             );
       const clearSentContextItems = () => {
         const isSent = (item: AgentChatContextItem) =>
-          stagedContextItems.some(
-            (sent) =>
-              sent.key === item.key && sent.stagingId === item.stagingId,
+          sentContextItems.some((sent) => sent.key === item.key) &&
+          stagedContextIdentities.some(
+            (staged) =>
+              staged.key === item.key && staged.stagingId === item.stagingId,
           );
         publishAgentChatContextItems(
           getAgentChatContextState().items.filter((item) => !isSent(item)),
@@ -5021,7 +5032,7 @@ const AgentKitAssistantChatBody = forwardRef<
       },
       removeComposerContextItem: removeContextItem,
       clearComposerContextItems: () => {
-        for (const item of readContextItems()) removeContextItem(item.key);
+        for (const item of readContextItems()) void removeContextItem(item.key);
       },
       sendRecoveryMessage: (text, recoveryAction, images) =>
         sendRecoveryMessage(text, recoveryAction, images),
@@ -6063,13 +6074,17 @@ function AgentKitComposerSurface({
       assertSubmissionScope();
     };
     assertCurrentSubmission();
+    const registryContextItems = readContextItems();
     options = {
       ...options,
       validateSubmission: assertCurrentSubmission,
       validateSubmissionScope: assertSubmissionScope,
+      stagedContextIdentities: registryContextItems.map(
+        ({ key, stagingId }) => ({ key, stagingId }),
+      ),
     };
     const stagedContextItems = [
-      ...readContextItems(),
+      ...registryContextItems,
       ...visibleProviderContextItems,
     ];
     const captured = snapshotComposerContextItems(
