@@ -10,6 +10,8 @@ import { ShareButton } from "../sharing/ShareButton.js";
 
 const reported =
   new URLSearchParams(window.location.search).get("variant") === "reported";
+const mobileSheet =
+  new URLSearchParams(window.location.search).get("sheet") === "1";
 const root = document.getElementById("root");
 if (!root) throw new Error("Missing test root");
 createRoot(root).render(
@@ -25,6 +27,7 @@ createRoot(root).render(
           defaultOpen
           autoFocusInvite
           hideTrigger
+          mobileSheet={mobileSheet}
           {...(reported
             ? {
                 invitePlaceholder: "Users, groups, or collections...",

@@ -216,11 +216,12 @@ describe("share invite suggestions", () => {
   });
 
   it.each([
-    { width: 1440, height: 900 },
-    { width: 360, height: 720 },
+    { width: 1440, height: 900, sheet: false },
+    { width: 360, height: 720, sheet: false },
+    { width: 360, height: 720, sheet: true },
   ])(
-    "shows the full custom placeholder and keeps staged invites working at $width px",
-    async (viewport) => {
+    "shows the full custom placeholder and keeps staged invites working at $width px (mobile sheet: $sheet)",
+    async ({ sheet, ...viewport }) => {
       if (!server || !browser) throw new Error("Share fixture did not start");
       const page = await browser.newPage({ viewport });
       try {
@@ -228,7 +229,10 @@ describe("share invite suggestions", () => {
         const url = server.resolvedUrls?.local[0];
         if (!url) throw new Error("Missing test server URL");
         await page.goto(
-          new URL("/share-test?variant=reported", url).toString(),
+          new URL(
+            `/share-test?variant=reported${sheet ? "&sheet=1" : ""}`,
+            url,
+          ).toString(),
         );
         const placeholder = "Users, groups, or collections...";
         const input = page.getByRole("combobox", { name: placeholder });
@@ -255,9 +259,9 @@ describe("share invite suggestions", () => {
         const share = page.getByRole("button", { name: "Share", exact: true });
         await share.waitFor();
         expect(await share.isDisabled()).toBe(true);
-        const panel = page
-          .locator("[data-radix-popper-content-wrapper]")
-          .first();
+        const panel = sheet
+          ? page.getByRole("dialog")
+          : page.locator("[data-radix-popper-content-wrapper]").first();
         const panelBox = await panel.boundingBox();
         const shareBox = await share.boundingBox();
         const roleBox = await role.boundingBox();
