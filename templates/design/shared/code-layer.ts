@@ -1937,6 +1937,7 @@ function parseHtmlElements(html: string): ParsedElement[] {
 
 function parseHtmlElementsUncached(html: string): ParsedElement[] {
   const elements: ParsedElement[] = [];
+  let rootSiblingCount = 0;
   const stack: number[] = [];
   const sameTypeCounts = new Map<string, number>();
   const tagRe =
@@ -2024,7 +2025,7 @@ function parseHtmlElementsUncached(html: string): ParsedElement[] {
       childIndexes: [],
       siblingIndex:
         parentIndex === undefined
-          ? elements.filter((item) => item.parentIndex === undefined).length
+          ? rootSiblingCount++
           : (elements[parentIndex]?.childIndexes.length ?? 0),
       nthOfType,
     };
