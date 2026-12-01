@@ -86,6 +86,7 @@ export interface DragSnapResult {
 }
 
 export interface ResizeSnapOptions extends CanvasSnapOptions {
+  origin?: FrameGeometry;
   preserveAspectRatio?: boolean;
   minWidth?: number;
   minHeight?: number;
@@ -1826,6 +1827,13 @@ function applyResizeSnapStep(
   const claimedX = guides.some((guide) => guide.orientation === "vertical");
   const claimedY = guides.some((guide) => guide.orientation === "horizontal");
   const fromCenter = options.resizeFromCenter ?? false;
+  function snap(key: "x" | "y" | "width" | "height") {
+    const start = options.origin?.[key];
+    if (start !== undefined && (step === 1 || frame[key] === start)) {
+      return start + Math.round(frame[key] - start);
+    }
+    return quantizeToStep(frame[key], step);
+  }
   const snapWidth =
     !claimedX &&
     !aspectLocked &&
@@ -1834,14 +1842,14 @@ function applyResizeSnapStep(
     !claimedY &&
     !aspectLocked &&
     (!fromCenter || handleAffectsNorth(handle) || handleAffectsSouth(handle));
-  const width = snapWidth ? quantizeToStep(frame.width, step) : frame.width;
-  const height = snapHeight ? quantizeToStep(frame.height, step) : frame.height;
+  const width = snapWidth ? snap("width") : frame.width;
+  const height = snapHeight ? snap("height") : frame.height;
   if (fromCenter)
     return resizeFrameAtAnchor(frame, handle, width, height, true);
   return {
     ...frame,
-    x: claimedX ? frame.x : quantizeToStep(frame.x, step),
-    y: claimedY ? frame.y : quantizeToStep(frame.y, step),
+    x: claimedX ? frame.x : snap("x"),
+    y: claimedY ? frame.y : snap("y"),
     width,
     height,
   };

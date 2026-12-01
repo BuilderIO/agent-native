@@ -51,7 +51,11 @@ import {
 } from "../overview-camera";
 import { discardPendingLiveEditCollections } from "../pending-edits";
 import { cancelPrototypeNavigationTransition } from "../prototype-navigation-transition";
-import { computeInteractZoomToFit } from "../responsive-interact";
+import {
+  computeInteractZoomToFit,
+  findInteractDevicePreset,
+  resolveInteractPreviewSize,
+} from "../responsive-interact";
 import { hasSelectableCodeLayerParent } from "../selection-state";
 import {
   commentModeReturnOptions,
@@ -187,9 +191,11 @@ export function useEditorModes({
     setCameraCommand,
     cameraCommandNonceRef,
     screenZoomByIdRef,
+    interactDeviceName,
     setInteractDeviceName,
     interactDeviceSize,
     setInteractDeviceSize,
+    interactFormat,
     interactTheme,
     setInteractTheme,
     exportCanvasFrameGeometryById,
@@ -209,7 +215,33 @@ export function useEditorModes({
   const { showComments } = editorLayoutAndStructure;
   const { runCurrentUndo, runCurrentRedo } = editorEditCommands;
 
-  const [interactFitZoom, setInteractFitZoom] = useState(100);
+  const [interactAvailableSize, setInteractAvailableSize] = useState<{
+    width: number;
+    height: number;
+  } | null>(null);
+  const interactPreviewSize = useMemo(
+    () =>
+      resolveInteractPreviewSize({
+        format: interactFormat,
+        category: findInteractDevicePreset(interactDeviceName)?.category,
+        device: interactDeviceSize,
+        available: interactAvailableSize,
+      }),
+    [
+      interactAvailableSize,
+      interactDeviceName,
+      interactDeviceSize,
+      interactFormat,
+    ],
+  );
+  const interactFitZoom = interactAvailableSize
+    ? computeInteractZoomToFit({
+        availableWidth: interactAvailableSize.width,
+        availableHeight: interactAvailableSize.height,
+        deviceWidth: interactPreviewSize.width,
+        deviceHeight: interactPreviewSize.height,
+      })
+    : 100;
   const [interactZoomChoice, setInteractZoomChoice] =
     useState<InteractZoomChoice>(INTERACT_ZOOM_FIT);
   const interactZoom = resolveInteractZoom(interactZoomChoice, interactFitZoom);
@@ -631,32 +663,27 @@ export function useEditorModes({
     if (!responsiveInteractActive) return;
     const container = canvasContainerRef.current;
     if (!container) return;
-    const updateZoomToFit = () => {
-      setInteractFitZoom(
-        computeInteractZoomToFit({
-          availableWidth: Math.max(1, container.clientWidth - 48),
-          availableHeight: Math.max(1, container.clientHeight - 48),
-          deviceWidth: interactDeviceSize.width,
-          deviceHeight: interactDeviceSize.height,
-        }),
+    const measureAvailableSize = () => {
+      const width = Math.max(1, Math.round(container.clientWidth - 48));
+      const height = Math.max(1, Math.round(container.clientHeight - 48));
+      setInteractAvailableSize((current) =>
+        current?.width === width && current.height === height
+          ? current
+          : { width, height },
       );
     };
-    updateZoomToFit();
-    window.addEventListener("resize", updateZoomToFit);
+    measureAvailableSize();
+    window.addEventListener("resize", measureAvailableSize);
     const observer =
       typeof ResizeObserver === "undefined"
         ? null
-        : new ResizeObserver(updateZoomToFit);
+        : new ResizeObserver(measureAvailableSize);
     observer?.observe(container);
     return () => {
       observer?.disconnect();
-      window.removeEventListener("resize", updateZoomToFit);
+      window.removeEventListener("resize", measureAvailableSize);
     };
-  }, [
-    responsiveInteractActive,
-    interactDeviceSize.width,
-    interactDeviceSize.height,
-  ]);
+  }, [responsiveInteractActive]);
 
   const handleViewModeToggle = useCallback(() => {
     if (viewModeRef.current === "overview") {
@@ -1330,6 +1357,7 @@ export function useEditorModes({
   );
 
   return {
+    interactPreviewSize,
     interactZoom,
     interactZoomChoice,
     handleInteractZoomChange: setInteractZoomChoice,
@@ -1343,7 +1371,6 @@ export function useEditorModes({
     responsiveInteractActive,
     suppressOverviewPopForExplicitZoomRef,
     handleModeChange,
-    handleExitResponsiveInteract,
     handleOverviewFrameAction,
     handleViewModeToggle,
     handleSidebarScreenSelect,

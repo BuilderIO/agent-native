@@ -590,7 +590,7 @@ export function must<T>(value: T | null | undefined, what: string): T {
 }
 
 export const EDIT_MODE_BUTTON =
-  '[data-design-bottom-toolbar] button[aria-label="Edit"]';
+  '[data-design-bottom-toolbar] button[aria-label="Design"]';
 export const INTERACT_MODE_BUTTON =
   '[data-design-bottom-toolbar] button[aria-label="Interact"]';
 
@@ -776,9 +776,7 @@ export async function enterInteractView(
     "true",
   );
   await expect(
-    page.locator(
-      "[data-design-interact-floating-bar] [data-design-interact-route]",
-    ),
+    page.locator("[data-design-bottom-toolbar] [data-design-interact-route]"),
   ).toBeVisible();
   // Interact loads the page afresh with only its own bridges, so the preview
   // is a new iframe; the screen still has exactly one.

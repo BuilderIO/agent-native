@@ -236,6 +236,11 @@ import {
 import { TablePresentation } from "./extensions/TablePresentation";
 import { VideoBlockIds } from "./extensions/VideoBlockIds";
 import { VideoNode, type ContentVideoOptions } from "./extensions/VideoNode";
+import { useFormCanvas } from "./form-canvas/form-canvas-context";
+import {
+  ContentFormPaste,
+  type ContentFormPasteOptions,
+} from "./form-inline/content-form-paste";
 import {
   getImageFiles,
   getAudioFiles,
@@ -2461,6 +2466,7 @@ interface VisualEditorExtensionOptions {
   analyticsChartPaste?: AnalyticsChartPasteOptions["getContext"];
   linkCardPaste?: LinkCardPasteOptions["getContext"];
   designScreenPaste?: DesignScreenPasteOptions["getContext"];
+  contentFormPaste?: ContentFormPasteOptions["getContext"];
 }
 
 export function hasAncestorType(
@@ -3530,6 +3536,7 @@ export function createVisualEditorExtensions({
   analyticsChartPaste,
   linkCardPaste,
   designScreenPaste,
+  contentFormPaste,
 }: VisualEditorExtensionOptions = {}): Extensions {
   return createSharedEditorExtensions({
     preset: "content",
@@ -3654,6 +3661,9 @@ export function createVisualEditorExtensions({
         : []),
       ...(designScreenPaste
         ? [DesignScreenPaste.configure({ getContext: designScreenPaste })]
+        : []),
+      ...(contentFormPaste
+        ? [ContentFormPaste.configure({ getContext: contentFormPaste })]
         : []),
       MarkdownPasteDetection,
       SelectAllDocument,
@@ -4460,6 +4470,19 @@ export function VisualEditor({
         : null,
     [documentId, localFileMode],
   );
+  const onFormPageRef = useRef(false);
+  onFormPageRef.current = useFormCanvas() !== null;
+  const getContentFormPasteContext = useCallback(
+    () =>
+      documentId && !localFileMode
+        ? {
+            canEdit: !suggestingRef.current,
+            appOrigin: window.location.origin,
+            onFormPage: onFormPageRef.current,
+          }
+        : null,
+    [documentId, localFileMode],
+  );
   const designLinks = useActionQuery(
     "get-design-links",
     {},
@@ -4554,6 +4577,7 @@ export function VisualEditor({
         analyticsChartPaste: getAnalyticsChartPasteContext,
         linkCardPaste: getLinkCardPasteContext,
         designScreenPaste: getDesignScreenPasteContext,
+        contentFormPaste: getContentFormPasteContext,
       }),
       Extension.create({
         name: "suggestingCaretOnPageSwap",
@@ -4640,6 +4664,7 @@ export function VisualEditor({
       getAnalyticsChartPasteContext,
       getLinkCardPasteContext,
       getDesignScreenPasteContext,
+      getContentFormPasteContext,
     ],
   );
 

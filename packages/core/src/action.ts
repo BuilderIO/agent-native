@@ -27,6 +27,7 @@ import {
   actionExecutionStorage,
   currentActionApproval,
   currentActionApprovalAskedAt,
+  currentActionAutomation,
   currentActionOriginCaller,
   endInvocationEvidence,
   holdInvocationEvidence,
@@ -130,6 +131,7 @@ export {
   ACTION_EXECUTION_KEY,
   currentActionApproval,
   currentActionApprovalAskedAt,
+  currentActionAutomation,
   currentActionOriginCaller,
   withoutWriteObservation,
 };

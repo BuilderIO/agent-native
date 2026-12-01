@@ -2097,6 +2097,11 @@ export function DocumentToolbar({
           {shareFormTarget ? (
             <ShareFormButton
               form={shareFormTarget}
+              formName={
+                formPage && isCollectionFormPage(formPage)
+                  ? formPage.viewName
+                  : undefined
+              }
               open={shareFormOpen}
               onOpenChange={setShareFormOpen}
               hideTrigger={shareInMenu}

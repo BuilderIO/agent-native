@@ -3089,6 +3089,20 @@ audio.media-block__content {
   outline: none;
 }
 
+.content-editor [data-content-form-inline] .content-form-inline-title {
+  margin: 0;
+  font-size: 1.25em;
+  line-height: 1.4;
+}
+
+.content-editor [data-content-form-inline] .content-form-inline-label {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  letter-spacing: normal;
+}
+
 .form-canvas--fill .content-editor p.is-empty,
 .form-canvas--fill
   .content-editor

@@ -320,13 +320,41 @@ leaves — but the discard already closed the toolbar window. Restart therefore
 bumps `recordingChromeEpoch` to rebuild it. The countdown needs no such nudge;
 the recorder recreates it on every start.
 
+## Agent capture
+
+An agent can record only through a host a person armed in Clips Desktop or the
+Chrome extension: `get-capture-capabilities`, `start-capture`, `mark-capture`,
+`get-capture-session` and `stop-capture`. Arming does not start a recording,
+queued, starting or beginning is not READY, and an agent stops only its own
+session. The recorder begins only after the server's begin gate (`starting` to
+`beginning`, refused once a stop is asked for); a stop before READY discards
+the take as `cancelled` with no Clip, and a stop after READY keeps it.
+`docs/agent-motion-capture.md` is the full contract.
+
+- Desktop agent capture is full-screen only. Arming a window or region fails
+  with a typed refusal (`window_capture_unsupported`,
+  `region_capture_unsupported`), and the native recorder refuses a window or
+  region request that carries an agent duration bound.
+- Motion (60 fps) takes record without the Rich recordings tracks. The lab
+  setting stays on for the next Normal take, the desktop shows a note while
+  Motion is selected, the native recorder refuses a request that asks for
+  both, and the Chrome extension records a Motion take without its page
+  track.
+- Every agent-capture reply has a plain `message` with the state and the next
+  step. One arm covers one take; after any take ends, the person arms again.
+- During an agent take the Chrome extension keeps its recording toolbar off
+  the recorded page (`overlayParts`), and saving the take opens no tab and
+  copies no link. The person stops it from the popup.
+- Inspect the result with `get-recording-frames` and `timeline: "source"`;
+  see the video-sharing skill.
+
 ## Error recovery
 
 | Failure                        | Handling                                                                              |
 | ------------------------------ | ------------------------------------------------------------------------------------- |
 | Permission denied              | Mark the recording row `status: "failed"`, `failureReason: "permission"`.             |
 | Transient chunk upload failure | Pause delivery; replay the in-memory source only while the current tab remains open.  |
-| Gateway 502/503/504 at upload start or finalize | The Builder gateway calls retry with bounded backoff (3 attempts at start, 4 at finalize; never after finalize's own timeout), then fail as `BuilderGatewayError`; the `recording_failed` event carries `gateway_step`, `gateway_attempts` and `gateway_trace_id`, which finds the request in the upload function's logs. |
+| Gateway 500/502/503/504 at upload start or finalize | The Builder gateway calls retry with bounded backoff (3 attempts at start, 4 at finalize; never after finalize's own timeout), then fail as `BuilderGatewayError`; the `recording_failed` event carries `gateway_step`, `gateway_attempts` and `gateway_trace_id`, which finds the request in the upload function's logs. |
 | `IndexedDB` write failure      | Continue capture and upload; the local backup is unavailable for that specific chunk. |
 | `MediaRecorder` error event    | Stop, finalize what we have, set `failureReason`; let the user retry.                 |
 | User closes tab mid-recording  | No background resend or closed-tab recovery is promised.                              |

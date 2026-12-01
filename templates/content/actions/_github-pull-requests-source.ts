@@ -9,6 +9,10 @@ import { getRequestOrgId } from "@agent-native/core/server/request-context";
 import { and, eq, inArray, isNull, sql } from "drizzle-orm";
 
 import { getDb, schema } from "../server/db/index.js";
+import {
+  announceContentRecordsCreated,
+  type CreatedContentRecord,
+} from "../server/lib/content-record-events.js";
 import { recordCreatedDocumentsHistory } from "../server/lib/document-history.js";
 import {
   GitHubSourceDeadlineError,
@@ -514,8 +518,12 @@ async function placeNewRows(
  * shares, History's first checkpoint, the column values, and the records
  * that tie each page to its pull request. The caller holds the lock.
  */
-async function insertRows(tx: Db, write: RowWrite, rows: PlannedRow[]) {
-  if (rows.length === 0) return;
+async function insertRows(
+  tx: Db,
+  write: RowWrite,
+  rows: PlannedRow[],
+): Promise<CreatedContentRecord[]> {
+  if (rows.length === 0) return [];
   const placed = await placeNewRows(tx, write.sourceId, rows);
   const documentIds = placed.map((entry) => entry.documentId);
   const maxDocument = rowAt(
@@ -657,6 +665,11 @@ async function insertRows(tx: Db, write: RowWrite, rows: PlannedRow[]) {
     })),
     (values) => tx.insert(schema.contentDatabaseSourceRows).values(values),
   );
+  return placed.map(({ documentId, itemId }) => ({
+    database: write.database,
+    itemId,
+    documentId,
+  }));
 }
 
 /** A linked row whose pull request changed, with its page's title now. */
@@ -1039,7 +1052,7 @@ async function writeRows(args: {
     planned.set(row.key, row);
   }
   const db = getDb();
-  return await withAppendPositions(database, () =>
+  const written = await withAppendPositions(database, () =>
     db.transaction(async (tx: Db) => {
       const current = await lockLink(tx, database, source.id, args.claimId);
       const { columns, removed } = await loadColumns(tx, source.id);
@@ -1096,11 +1109,17 @@ async function writeRows(args: {
           .delete(schema.contentDatabaseSourceRows)
           .where(inArray(schema.contentDatabaseSourceRows.id, chunk));
       }
-      await insertRows(tx, write, fresh);
+      const inserted = await insertRows(tx, write, fresh);
       const rows = await readSourceRows(tx, source.id);
-      return { created: fresh.length, updated, rows };
+      return { created: fresh.length, updated, rows, inserted };
     }),
   );
+  await announceContentRecordsCreated(written.inserted, "sync");
+  return {
+    created: written.created,
+    updated: written.updated,
+    rows: written.rows,
+  };
 }
 
 /**
