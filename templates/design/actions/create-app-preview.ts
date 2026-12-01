@@ -1,7 +1,11 @@
 import { defineAction, fail } from "@agent-native/core/action";
-import { createFusionPreviewBranch } from "@agent-native/core/server";
+import {
+  archiveFusionBranch,
+  createFusionPreviewBranch,
+} from "@agent-native/core/server";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { assertAccess } from "@agent-native/core/sharing";
+import { and, eq, inArray, ne } from "drizzle-orm";
 import { nanoid } from "nanoid";
 import { z } from "zod";
 
@@ -9,6 +13,7 @@ import { getDb, schema } from "../server/db/index.js";
 import { requireAnStudio } from "../server/lib/an-studio.js";
 import { trackDesign } from "../server/lib/design-tracking.js";
 import { failureMessage } from "../server/lib/fusion-errors.js";
+import { PREVIEW_CREATED_VIA } from "../shared/app-preview.js";
 import { readFusionApp } from "../shared/full-app.js";
 
 export default defineAction({
@@ -55,7 +60,7 @@ export default defineAction({
     try {
       preview = await createFusionPreviewBranch(
         { projectId: fusionApp.projectId, branchName: fusionApp.branchName },
-        { source: "design-preview", designId, previewId },
+        { createdVia: PREVIEW_CREATED_VIA, designId, previewId },
       );
     } catch (error) {
       fail(failureMessage(error), {
@@ -74,6 +79,30 @@ export default defineAction({
       createdBy,
       createdAt: new Date().toISOString(),
     });
+
+    const older = await getDb()
+      .select({
+        id: schema.designAppPreviews.id,
+        branchId: schema.designAppPreviews.branchId,
+      })
+      .from(schema.designAppPreviews)
+      .where(
+        and(
+          eq(schema.designAppPreviews.designId, designId),
+          ne(schema.designAppPreviews.id, previewId),
+        ),
+      );
+    const archived = await Promise.allSettled(
+      older.map((row) => archiveFusionBranch(row.branchId)),
+    );
+    const retired = older
+      .filter((_, index) => archived[index]?.status === "fulfilled")
+      .map((row) => row.id);
+    if (retired.length > 0) {
+      await getDb()
+        .delete(schema.designAppPreviews)
+        .where(inArray(schema.designAppPreviews.id, retired));
+    }
     trackDesign("app_preview_shared", { ms: Date.now() - startedAt }, ctx);
     return { previewId, sharePath: `/share/${designId}/${previewId}` };
   },

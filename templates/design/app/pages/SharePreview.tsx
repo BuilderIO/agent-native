@@ -1,9 +1,13 @@
+import { useFeatureFlagState } from "@agent-native/core/client/feature-flags";
 import { useActionMutation } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
+import { AN_STUDIO_FLAG } from "@agent-native/core/feature-flags/registry";
 import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router";
 
 import { Skeleton } from "@/components/ui/skeleton";
+
+import NotFound from "./NotFound";
 
 const PHONE_QUERY = "(max-width: 767px)";
 const POLL_MS = 3000;
@@ -13,13 +17,12 @@ const REFRESH_MARGIN_MS = 60_000;
 
 type Failure = "invite" | "other";
 
-function usePhone(): boolean {
-  const [phone, setPhone] = useState(
-    () => window.matchMedia(PHONE_QUERY).matches,
-  );
+function usePhone(): boolean | null {
+  const [phone, setPhone] = useState<boolean | null>(null);
   useEffect(() => {
     const query = window.matchMedia(PHONE_QUERY);
     const update = () => setPhone(query.matches);
+    update();
     query.addEventListener("change", update);
     return () => query.removeEventListener("change", update);
   }, []);
@@ -53,6 +56,7 @@ export default function SharePreview() {
     previewId: string;
   }>();
   const phone = usePhone();
+  const anStudio = useFeatureFlagState(AN_STUDIO_FLAG.key);
   const { mutateAsync } = useActionMutation("open-app-preview");
   const openPreview = useRef(mutateAsync);
   openPreview.current = mutateAsync;
@@ -60,7 +64,7 @@ export default function SharePreview() {
   const [failure, setFailure] = useState<Failure | null>(null);
 
   useEffect(() => {
-    if (phone || !designId || !previewId) return;
+    if (phone !== false || !anStudio.enabled || !designId || !previewId) return;
     const controller = new AbortController();
     const { signal } = controller;
     let refreshTimer: ReturnType<typeof setTimeout> | undefined;
@@ -101,8 +105,11 @@ export default function SharePreview() {
       controller.abort();
       clearTimeout(refreshTimer);
     };
-  }, [designId, previewId, phone]);
+  }, [designId, previewId, phone, anStudio.enabled]);
 
+  if (anStudio.status !== "loading" && !anStudio.enabled) {
+    return <NotFound />;
+  }
   if (phone) {
     return <Notice>{t("appPreview.desktopOnly")}</Notice>;
   }

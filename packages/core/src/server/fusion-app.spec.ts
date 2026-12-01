@@ -17,6 +17,7 @@ vi.mock("./builder-browser.js", () => ({
 import {
   archiveFusionBranch,
   createFusionBranch,
+  createFusionPreviewBranch,
   createFusionProject,
   deleteFusionProject,
   getBuilderReferralInfo,
@@ -594,6 +595,63 @@ describe("Fusion project and draft lifecycle", () => {
       checkoutBranch: "draft-2",
       checkoutCommit: "a".repeat(40),
       hidden: true,
+    });
+  });
+
+  describe("createFusionPreviewBranch", () => {
+    const draft = { projectId: "p1", branchName: "draft-2" };
+    const sha = "a".repeat(40);
+    const draftBranch = () =>
+      json({
+        branch: { id: "b2", gitAiBranch: "draft-git", lastCommitHash: sha },
+      });
+    const created = () =>
+      ndjson({ type: "branch-created", branchName: "preview-1" });
+
+    it("freezes the draft's pushed commit on a hidden copy", async () => {
+      vi.mocked(fetch)
+        .mockResolvedValueOnce(json({ success: true }))
+        .mockResolvedValueOnce(draftBranch())
+        .mockResolvedValueOnce(created())
+        .mockResolvedValueOnce(
+          json({ branch: { id: "b3", lastCommitHash: sha } }),
+        )
+        .mockResolvedValueOnce(
+          json({ branch: { id: "b3", lastCommitHash: sha } }),
+        );
+
+      await expect(
+        createFusionPreviewBranch(draft, { createdVia: "design-preview" }),
+      ).resolves.toMatchObject({ branchId: "b3", commit: sha });
+      expect(JSON.parse(String(fetchCall(2)[1]?.body))).toMatchObject({
+        checkoutBranch: "draft-git",
+        checkoutCommit: sha,
+        hidden: true,
+        metadata: { createdVia: "design-preview" },
+      });
+    });
+
+    it("refuses when the draft could not be saved", async () => {
+      vi.mocked(fetch).mockResolvedValueOnce(
+        json({ success: false, reason: "container not ready" }),
+      );
+      await expect(createFusionPreviewBranch(draft, {})).rejects.toThrow(
+        "container not ready",
+      );
+    });
+
+    it("refuses a copy that landed on another commit", async () => {
+      vi.mocked(fetch)
+        .mockResolvedValueOnce(json({ success: true }))
+        .mockResolvedValueOnce(draftBranch())
+        .mockResolvedValueOnce(created())
+        .mockResolvedValueOnce(json({ branch: { id: "b3" } }))
+        .mockResolvedValueOnce(
+          json({ branch: { id: "b3", lastCommitHash: "b".repeat(40) } }),
+        );
+      await expect(createFusionPreviewBranch(draft, {})).rejects.toThrow(
+        "not at the commit",
+      );
     });
   });
 

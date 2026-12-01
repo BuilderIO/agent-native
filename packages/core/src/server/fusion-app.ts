@@ -756,7 +756,12 @@ export async function createFusionPreviewBranch(
   draft: FusionBranchRef,
   metadata: Record<string, unknown>,
 ): Promise<FusionBranchRef & { branchId: string; commit: string }> {
-  await pushFusionBranch(draft);
+  const pushed = await pushFusionBranch(draft);
+  if (pushed.success !== true) {
+    throw new Error(
+      asString(pushed.reason) ?? "Fusion could not save the draft to share it",
+    );
+  }
   const { gitBranch, commit } = await getFusionBranch(draft);
   if (!commit || !/^[0-9a-f]{40}$/.test(commit)) {
     throw new Error("Fusion did not return one commit for the draft");
@@ -768,6 +773,10 @@ export async function createFusionPreviewBranch(
     hidden: true,
     metadata,
   });
+  const pinned = (await getFusionBranch(preview)).commit;
+  if (pinned !== undefined && pinned !== commit) {
+    throw new Error("The preview copy is not at the commit being shared");
+  }
   return { ...preview, commit };
 }
 

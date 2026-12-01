@@ -3,13 +3,18 @@ import {
   ensureFusionContainer,
   isFusionDevServerServing,
 } from "@agent-native/core/server";
-import { and, eq } from "drizzle-orm";
+import { desc, eq } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { requireAnStudio } from "../server/lib/an-studio.js";
 import { assertPreviewInvite } from "../server/lib/app-preview-access.js";
 import { APP_STARTING_MESSAGE } from "../shared/full-app.js";
+
+const wakePreviewAsOwner = (preview: {
+  projectId: string;
+  branchName: string;
+}) => ensureFusionContainer(preview);
 
 export default defineAction({
   mcpTool: false,
@@ -31,24 +36,22 @@ export default defineAction({
     await requireAnStudio();
     await assertPreviewInvite(designId);
 
-    const previews = await getDb()
+    const latest = await getDb()
       .select({
+        id: schema.designAppPreviews.id,
         projectId: schema.designAppPreviews.projectId,
         branchName: schema.designAppPreviews.branchName,
       })
       .from(schema.designAppPreviews)
-      .where(
-        and(
-          eq(schema.designAppPreviews.id, previewId),
-          eq(schema.designAppPreviews.designId, designId),
-        ),
-      )
-      .limit(1);
-    if (previews.length === 0) {
+      .where(eq(schema.designAppPreviews.designId, designId))
+      .orderBy(desc(schema.designAppPreviews.createdAt))
+      .limit(1)
+      .then((rows) => (rows.length > 0 ? rows[0] : undefined));
+    if (latest?.id !== previewId) {
       fail("Preview not found", { errorCode: "not_found", statusCode: 404 });
     }
 
-    const result = await ensureFusionContainer(previews[0]);
+    const result = await wakePreviewAsOwner(latest);
     if (result.status === "error") {
       return { status: "error" as const, message: result.message };
     }
