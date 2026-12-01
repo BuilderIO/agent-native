@@ -2,12 +2,12 @@
 
 The experiments used production Chromium on the synthetic 48-screen board. Heap values are editor-renderer JavaScript memory after forced garbage collection. Every completed arm returned to the 48-screen overview after each round.
 
-| Workload | Round 1 | Round 8 | Growth | Result |
-| --- | ---: | ---: | ---: | --- |
-| Repeated selection | 297.3 MB | 302.1 MB | 4.8 MB | 8 of 8 rounds |
-| Duplicate and Undo | 315.2 MB | 434.6 MB | 119.4 MB | 8 of 8 rounds |
-| Duplicate and Undo with retired layer cache release | 307.1 MB | 397.6 MB | 90.4 MB | 8 of 8 rounds |
-| Retired layer cache release and early preview revision | 303.5 MB | 393.8 MB | 90.2 MB | 8 of 8 rounds |
+| Workload                                               |  Round 1 |  Round 8 |   Growth | Result        |
+| ------------------------------------------------------ | -------: | -------: | -------: | ------------- |
+| Repeated selection                                     | 297.3 MB | 302.1 MB |   4.8 MB | 8 of 8 rounds |
+| Duplicate and Undo                                     | 315.2 MB | 434.6 MB | 119.4 MB | 8 of 8 rounds |
+| Duplicate and Undo with retired layer cache release    | 307.1 MB | 397.6 MB |  90.4 MB | 8 of 8 rounds |
+| Retired layer cache release and early preview revision | 303.5 MB | 393.8 MB |  90.2 MB | 8 of 8 rounds |
 
 The isolated Duplicate and Undo arm kept seven editor documents throughout, with the same DOM node count from round two onward. Releasing deleted sources removed one cached layer document per round. The additional early preview revision showed a similar growth rate in this workload. [Selection and Duplicate control](https://github.com/BuilderIO/agent-native/actions/runs/46659793125) · [Retired source candidate](https://github.com/BuilderIO/agent-native/actions/runs/46665271515) · [Preview revision combination](https://github.com/BuilderIO/agent-native/actions/runs/46668922714)
 
