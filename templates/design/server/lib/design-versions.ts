@@ -38,6 +38,7 @@ import {
 } from "drizzle-orm";
 import { nanoid } from "nanoid";
 
+import { BOARD_FILENAME } from "../../shared/board-file.js";
 import {
   componentDeletionGeometrySchema,
   type ComponentDeletionGeometry,
@@ -107,6 +108,7 @@ export interface DesignVersionListEntry {
   createdAt: string | null;
   source: "chat" | "editor" | "legacy";
   fileCount: number;
+  screenCount: number;
   chatContext: DesignVersionChatContext | null;
   editable: boolean;
 }
@@ -1711,6 +1713,25 @@ export async function listDesignVersions(
   const rowsById = new Map(
     [...rows, ...beginningRows].map((row) => [row.id, row]),
   );
+  const versionsWithBoard = new Set(
+    rowsById.size
+      ? (
+          await db
+            .select({ versionId: schema.designVersionFiles.versionId })
+            .from(schema.designVersionFiles)
+            .where(
+              and(
+                eq(schema.designVersionFiles.designId, designId),
+                inArray(schema.designVersionFiles.versionId, [
+                  ...rowsById.keys(),
+                ]),
+                eq(schema.designVersionFiles.entryKind, FILE_ENTRY),
+                eq(schema.designVersionFiles.filename, BOARD_FILENAME),
+              ),
+            )
+        ).map((row) => row.versionId)
+      : [],
+  );
 
   const regular: DesignVersionListEntry[] = [];
   const chat = new Map<string, DesignVersionListEntry>();
@@ -1736,6 +1757,10 @@ export async function listDesignVersions(
             ? "chat"
             : "legacy",
       fileCount: row.fileCount ?? 0,
+      screenCount: Math.max(
+        0,
+        (row.fileCount ?? 0) - (versionsWithBoard.has(row.id) ? 1 : 0),
+      ),
       chatContext: chatContext ?? null,
       editable: Boolean(chatContext),
     };
@@ -1896,13 +1921,20 @@ export async function restoreDesignVersion(args: {
           const currentByFilename = new Map(
             lockedFiles.map((file) => [file.filename, file]),
           );
-          const retainedIds = new Set(
-            target.files.map(
-              (file) => file.id ?? currentByFilename.get(file.filename)?.id,
-            ),
+          const claimedIds = new Set<string>();
+          const restoreFiles: RestoreFile[] = [];
+          const matches = target.files.map((targetFile) => ({
+            targetFile,
+            existing: targetFile.id
+              ? currentById.get(targetFile.id)
+              : currentByFilename.get(targetFile.filename),
+          }));
+          const matchedIds = new Set(
+            matches.flatMap(({ existing }) => (existing ? [existing.id] : [])),
           );
+
           for (const currentFile of lockedFiles) {
-            if (retainedIds.has(currentFile.id)) continue;
+            if (matchedIds.has(currentFile.id)) continue;
             const deleteResult = await tx
               .delete(schema.designFiles)
               .where(designFileRevisionWhere(currentFile));
@@ -1928,20 +1960,22 @@ export async function restoreDesignVersion(args: {
             }
           }
 
-          const claimedIds = new Set<string>();
-          const restoreFiles: RestoreFile[] = [];
-
-          for (const targetFile of target.files) {
-            const byId = targetFile.id
-              ? currentById.get(targetFile.id)
-              : undefined;
-            const byFilename = currentByFilename.get(targetFile.filename);
-            if (byId && byFilename && byId.id !== byFilename.id) {
+          for (const { targetFile, existing } of matches) {
+            if (!existing || existing.filename === targetFile.filename) {
+              continue;
+            }
+            const parkResult = await tx
+              .update(schema.designFiles)
+              .set({ filename: `.restoring-${existing.id}` })
+              .where(designFileRevisionWhere(existing));
+            if (affectedRowCount(parkResult) === 0) {
               throw new DesignVersionRestoreConflictError(
-                `Design version has conflicting identity for "${targetFile.filename}".`,
+                "A design file changed while history was being restored. Refresh and try again.",
               );
             }
-            const existing = targetFile.id ? byId : byFilename;
+          }
+
+          for (const { targetFile, existing } of matches) {
             let id = existing?.id ?? targetFile.id ?? nanoid();
             if (claimedIds.has(id)) {
               throw new DesignVersionRestoreConflictError(

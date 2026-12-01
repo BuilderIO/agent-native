@@ -23,6 +23,7 @@ async function listVersions(page: Page, designId: string) {
       id: string;
       source: string;
       fileCount: number;
+      screenCount: number;
     }>;
   };
 }
@@ -156,7 +157,10 @@ test("an editor checkpoint survives reopening the editor, and restores Home afte
   await expect
     .poll(async () =>
       (await listVersions(page, designId)).versions.some(
-        (version) => version.source === "editor" && version.fileCount === 3,
+        (version) =>
+          version.source === "editor" &&
+          version.fileCount === 3 &&
+          version.screenCount === 2,
       ),
     )
     .toBe(true);
@@ -178,13 +182,56 @@ test("an editor checkpoint survives reopening the editor, and restores Home afte
   await openHistory(page);
   await page
     .getByRole("button")
-    .filter({ hasText: /3 screens/ })
+    .filter({ hasText: /2 screens/ })
     .first()
     .click();
-  await page.getByRole("button", { name: "Restore this version" }).click();
+  const restoreButton = page.getByRole("button", {
+    name: "Restore this version",
+  });
+  await expect(restoreButton).toBeEnabled();
+  let releaseReadback!: () => void;
+  const readbackGate = new Promise<void>((resolve) => {
+    releaseReadback = resolve;
+  });
+  let restoreRequests = 0;
+  let readbackHeld = false;
+  await page.route("**/_agent-native/actions/**", async (route) => {
+    const request = route.request();
+    const { pathname } = new URL(request.url());
+    if (pathname.endsWith("/restore-design-version")) restoreRequests++;
+    const batch = pathname.endsWith("/get-actions-batch")
+      ? request.postData()
+      : null;
+    if (
+      restoreRequests > 0 &&
+      (pathname.endsWith("/list-design-versions") ||
+        (batch?.includes('"list-design-versions"') &&
+          !batch.includes('"get-design-version"')))
+    ) {
+      readbackHeld = true;
+      await readbackGate;
+    }
+    await route.continue();
+  });
+  const postRestore = page.waitForResponse((response) =>
+    new URL(response.url()).pathname.endsWith("/restore-design-version"),
+  );
+  try {
+    await restoreButton.click();
+    expect((await postRestore).ok()).toBe(true);
+    await expect.poll(() => readbackHeld).toBe(true);
+    await expect(
+      page.locator(`[data-layer-row-button][data-layer-node-id="${homeId}"]`),
+    ).toHaveCount(1);
+    await expect(page.getByText("index.html", { exact: true })).toBeVisible();
+    await expect(restoreButton).toBeDisabled();
+  } finally {
+    releaseReadback();
+  }
   await expect(page.getByText("Version restored")).toBeVisible({
     timeout: 15_000,
   });
+  expect(restoreRequests).toBe(1);
   await expect(layerRow(page, "Home")).toHaveCount(1, { timeout: 15_000 });
   await app.settled();
 

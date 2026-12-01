@@ -53,7 +53,7 @@ export function updateScrubDrag(
   }
   return {
     state: { ...state, prevX: clientX, hasDragged: true },
-    deltaX: incr,
+    deltaX: state.hasDragged ? incr : clientX - state.startX,
   };
 }
 

@@ -2269,6 +2269,7 @@ function ModelSelector({
   // The model menu sits above its trigger, but the reply box extends further up than the trigger
   // does, so a 6px offset let the menu cover the box. On open, clear the whole
   // composer root instead of only the button.
+  const [modelMenuSide, setModelMenuSide] = useState<"top" | "bottom">("top");
   const [modelMenuOffset, setModelMenuOffset] = useState(6);
   // The space above the trigger is what the menu may occupy. A menu taller than that overflows back
   // over the reply box (re-measured at 102px of overlap with a hit test landing
@@ -2278,19 +2279,32 @@ function ModelSelector({
     null,
   );
   const modelTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const modelMenuRef = useRef<HTMLDivElement | null>(null);
   // Measured on every open, whichever path opened it: the keyboard and screen-reader path flips the
   // controlled `open` prop with a bare click, so Radix's onOpenChange never fires for it.
   const measureModelMenuRoom = useCallback(() => {
     const trigger = modelTriggerRef.current;
     if (!trigger) return;
     const root = trigger.closest(".agent-composer-root");
+    const triggerRect = trigger.getBoundingClientRect();
     const room = modelMenuRoom({
-      triggerTop: trigger.getBoundingClientRect().top,
+      triggerTop: triggerRect.top,
+      triggerBottom: triggerRect.bottom,
       composerTop: root ? root.getBoundingClientRect().top : null,
+      viewportHeight: window.innerHeight,
+      menuHeight: modelMenuRef.current?.scrollHeight ?? null,
     });
+    setModelMenuSide(room.side);
     setModelMenuOffset(room.offset);
     setModelMenuMaxHeight(room.maxHeight);
   }, []);
+  const measureMountedModelMenu = useCallback(
+    (menu: HTMLDivElement | null) => {
+      modelMenuRef.current = menu;
+      if (menu) measureModelMenuRoom();
+    },
+    [measureModelMenuRoom],
+  );
   const handleModelMenuOpenChange = (next: boolean) => {
     setPickerOpen(next);
     if (next) measureModelMenuRoom();
@@ -3029,7 +3043,8 @@ function ModelSelector({
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent
-        side="top"
+        ref={measureMountedModelMenu}
+        side={modelMenuSide}
         align="end"
         sideOffset={modelMenuOffset}
         collisionPadding={8}

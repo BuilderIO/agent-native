@@ -3757,6 +3757,20 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.appGroup.connectToYourAgent": "连接到你的代理",
   "settingsShell.appGroup.connectToYourAgentDescription":
     "显示一键提示词，以便从 Claude、ChatGPT、Codex、Cursor 或 CLI 代理打开并操作此应用。",
+  "settingsShell.appGroup.googleBrokerRevoke": "撤销",
+  "settingsShell.appGroup.googleBrokerAccount": "选择 Google 账号",
+  "settingsShell.appGroup.googleBrokerAllow": "允许列出 ID",
+  "settingsShell.appGroup.googleBroker": "跨应用访问 Google",
+  "settingsShell.appGroup.googleBrokerDescription":
+    "允许已获批准的应用通过 Dispatch 使用 Google 服务。",
+  "settingsShell.appGroup.googleSuiteConnect": "只需连接一次 Google",
+  "settingsShell.appGroup.googleSuiteConnectDescription":
+    "连接 Gmail 或日历时会同时请求两项权限，同一个 Google 账号即可在邮件和日历中使用，无需再次登录。",
+  "googleServices.ready": "已就绪",
+  "googleServices.allow": "允许",
+  "googleServices.reconnect": "重新连接",
+  "googleServices.retry": "重试",
+  "googleServices.loadFailed": "无法检查 Google 访问权限。",
   "connectAgent.pillLabel": "连接到你的代理",
   "connectAgent.copiedLabel": "已复制提示词",
   "connectAgent.copyFailed": "无法复制提示词",

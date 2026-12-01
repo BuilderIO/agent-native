@@ -18,6 +18,7 @@ import { useEffect, useRef, useState } from "react";
 import { analyticsChartBlock } from "@/components/editor/analytics-chart/AnalyticsChartBlock";
 import { clipEmbedBlock } from "@/components/editor/clip-embed/ClipEmbedBlock";
 import { designScreenBlock } from "@/components/editor/design-screen/DesignScreenBlock";
+import { formQuestionBlock } from "@/components/editor/form-canvas/FormQuestionBlock";
 import { uploadImageFile } from "@/components/editor/image-upload";
 import { linkCardBlock } from "@/components/editor/link-card/LinkCardBlock";
 import {
@@ -57,6 +58,7 @@ contentBlockRegistry.register(clipEmbedBlock);
 contentBlockRegistry.register(analyticsChartBlock);
 contentBlockRegistry.register(linkCardBlock);
 contentBlockRegistry.register(designScreenBlock);
+contentBlockRegistry.register(formQuestionBlock);
 
 type ContentBlockRenderContext = BlockRenderContext & {
   documentId?: string | null;

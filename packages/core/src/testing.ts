@@ -28,6 +28,8 @@ export { startLocalPlanBridge } from "./cli/plan-local.js";
 
 export { readDevActionDiscoveryFile } from "./server/dev-action-discovery.js";
 
+export { createCsrfMiddleware } from "./server/csrf.js";
+
 export {
   prepareDesignConnectManifest,
   startDesignConnectBridge,
