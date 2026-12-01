@@ -107,6 +107,22 @@ describe("select-all with a layer selected", () => {
   });
 });
 
+describe("select-all with locked or hidden layers", () => {
+  it("leaves them out of the selection", () => {
+    const row = idOfClass(TODO_SCREEN, "row");
+
+    expect(
+      runSelectAll({
+        tree: treeOf(TODO_SCREEN),
+        selectedLayerIds: [row],
+        nonLayerIds: new Set(),
+        fallback: "screens",
+        excludedIds: new Set([idOfClass(TODO_SCREEN, "static")]),
+      }),
+    ).toEqual({ kind: "layers", layerIds: [row] });
+  });
+});
+
 describe("select-all with nothing selected", () => {
   it("selects every screen on the overview", () => {
     expect(

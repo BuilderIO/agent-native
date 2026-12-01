@@ -14,6 +14,7 @@ import type { ElementInfo } from "@/components/design/types";
 
 import {
   CodeLayerOwnerIndex,
+  cachedCodeLayerTreeToPanelNodes,
   canonicalElementInfoForCodeLayerNode,
   canonicalizeElementInfoFromProjection,
   codeLayerNodeLooksLikeComponent,
@@ -37,6 +38,54 @@ import {
   runtimeLayerStateHandoffMode,
   previewCodeLayerTreeMove,
 } from "./code-layer-state";
+
+describe("Layers panel screen state", () => {
+  it("inherits the screen state and preserves direct child toggles", () => {
+    const tree = buildCodeLayerTree(
+      buildCodeLayerProjection('<div id="group"><div id="child"></div></div>'),
+    );
+    const screenId = "screen";
+    const child = tree
+      .flatMap(({ children }) => children)
+      .find(({ selector }) => selector === "#child");
+    if (!child) throw new Error("Expected a child layer in the fixture");
+    const childId = child.id;
+    const directStates = new Set([childId]);
+    const inheritedStates = new Set([screenId, childId]);
+
+    const [lockedScreenGroup] = cachedCodeLayerTreeToPanelNodes(
+      tree,
+      inheritedStates,
+      inheritedStates,
+      screenId,
+    );
+    expect(lockedScreenGroup).toMatchObject({
+      locked: true,
+      hidden: true,
+      lockable: false,
+      hideable: false,
+      children: [
+        { locked: true, hidden: true, lockable: true, hideable: true },
+      ],
+    });
+
+    const [unlockedScreenGroup] = cachedCodeLayerTreeToPanelNodes(
+      tree,
+      directStates,
+      directStates,
+      screenId,
+    );
+    expect(unlockedScreenGroup).toMatchObject({
+      locked: false,
+      hidden: false,
+      lockable: true,
+      hideable: true,
+      children: [
+        { locked: true, hidden: true, lockable: true, hideable: true },
+      ],
+    });
+  });
+});
 
 describe("codeLayerPatchMessage", () => {
   it("hides internal target-resolution details behind the caller fallback", () => {

@@ -598,6 +598,7 @@ describe("source vector stroke overlay reconciliation", () => {
 
 const BRIDGE_SAFE_IMPORTS: Readonly<Record<string, readonly string[]>> = {
   "editor-chrome.bridge.ts": [
+    "../../../../shared/canvas-image-url",
     "../../../../shared/design-tool-markers",
     "../../../../shared/export-image-source",
     "../../../../shared/srcset",
@@ -7830,11 +7831,18 @@ it(
       expect(styleChange!.styles?.transform).toBeTruthy();
 
       const transform = styleChange!.styles!.transform!;
-      expect(transform).toMatch(/rotate\(/i);
+      expect(transform).toMatch(/^(rotate\(|matrix\()/i);
 
-      const match = transform.match(/rotate\((-?\d+(?:\.\d+)?)deg\)/i);
-      expect(match).toBeTruthy();
-      const deg = parseFloat(match![1]);
+      const matrixParts = transform
+        .match(/^matrix\(([^)]+)\)$/i)?.[1]
+        ?.split(",")
+        .map(Number);
+      const [a = NaN, b = NaN] = matrixParts ?? [];
+      const rotateDeg = parseFloat(
+        transform.match(/rotate\((-?\d+(?:\.\d+)?)deg\)/i)?.[1] ?? "NaN",
+      );
+      const deg = matrixParts ? (Math.atan2(b, a) * 180) / Math.PI : rotateDeg;
+      expect(Number.isNaN(deg)).toBe(false);
       expect(deg).toBeGreaterThanOrEqual(40);
       expect(deg).toBeLessThanOrEqual(50);
 

@@ -159,6 +159,11 @@ const actionNames = (bench: Bench) =>
 const subject = (bench: Bench): "design" | "source" | "seeded" =>
   bench.source ? "source" : bench.copies === null ? "design" : "seeded";
 
+const replayFingerprint = (bench: Bench, name: string) => {
+  const trace = bench.runs[0]?.actions[name]?.extra?.trace;
+  return trace === undefined ? null : JSON.stringify(trace);
+};
+
 const assertComparable = (base: Bench, change: Bench) => {
   const problems: string[] = [];
   if (subject(base) !== subject(change)) {
@@ -212,6 +217,11 @@ const assertComparable = (base: Bench, change: Bench) => {
     if (baseMethod !== changeMethod) {
       problems.push(
         `[${name}] pan method ${baseMethod ?? "unversioned"} vs ${changeMethod ?? "unversioned"} (re-run the baseline with the same bench)`,
+      );
+    }
+    if (replayFingerprint(base, name) !== replayFingerprint(change, name)) {
+      problems.push(
+        `[${name}] replayed a different trace, window or wheel magnitude`,
       );
     }
     const baseCount = medianOrNull(series(base, name, "visibleScreenCount"));

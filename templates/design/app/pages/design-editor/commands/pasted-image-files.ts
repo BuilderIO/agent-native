@@ -38,6 +38,7 @@ export interface PastedImageFilesClientAnchor {
 export interface PastedImageFilesTarget {
   fileId: string;
   point: { x: number; y: number };
+  cascade?: boolean;
 }
 
 export function pngDensityScale(bytes: Uint8Array): number {
@@ -283,7 +284,6 @@ export interface PastedImageFilesArgs {
   getVisibleCanvasRect: () => VisibleCanvasRect | null;
   canvasFrameGeometryById: CanvasFrameGeometryById;
   getFreshActiveContent: () => string;
-  getFreshActivePreviewContent?: () => string | null;
   getScreenContent: (screenId: string) => string;
   overviewScreens: OverviewScreen[];
   overviewSelectedScreenIds: string[];
@@ -364,7 +364,6 @@ export function runPastedImageFiles(
     getVisibleCanvasRect,
     canvasFrameGeometryById,
     getFreshActiveContent,
-    getFreshActivePreviewContent,
     getScreenContent,
     overviewScreens,
     overviewSelectedScreenIds,
@@ -445,11 +444,13 @@ export function runPastedImageFiles(
       }
     };
 
+    const cascades = !target || ("fileId" in target && target.cascade);
+    let batchIndex = 0;
     const topLeftFor = (size: { width: number; height: number }) => {
       const centre =
         typeof localPoint === "function" ? localPoint() : localPoint;
-      const cascadeOffset = target ? 0 : pasteCascadeRef.current * 16;
-      if (!target) pasteCascadeRef.current += 1;
+      const cascadeOffset =
+        (cascades ? pasteCascadeRef.current++ : batchIndex++) * 16;
       return {
         x: Math.round(centre.x - size.width / 2 + cascadeOffset),
         y: Math.round(centre.y - size.height / 2 + cascadeOffset),
@@ -548,27 +549,21 @@ export function runPastedImageFiles(
           const durableContent = getTargetScreenContent(targetFileId);
           if (isPendingPastedMediaCancelled?.(targetFileId, insertedNodeId)) {
             if (isCapturedActiveTarget(targetFileId)) {
-              replacePreviewContent(
-                getFreshActivePreviewContent?.() ?? durableContent,
-                null,
-                { forceFullDocument: true },
-              );
+              replacePreviewContent(durableContent, null, {
+                forceFullDocument: true,
+              });
             }
             continue;
           }
           const durableMediaUrl =
             imageUrl && !/^(?:blob|data):/i.test(imageUrl) ? imageUrl : null;
-          const activePreviewContent = isCapturedActiveTarget(targetFileId)
-            ? (getFreshActivePreviewContent?.() ?? null)
-            : null;
-          const currentContent = activePreviewContent ?? durableContent;
           const replacedContent = replacePastedMediaSource(
-            currentContent,
+            durableContent,
             insertedNodeId,
             durableMediaUrl,
           );
           const nextContent =
-            replacedContent !== currentContent || !durableMediaUrl
+            replacedContent !== durableContent || !durableMediaUrl
               ? replacedContent
               : (insertClonedHtmlLayers(
                   durableContent,
@@ -600,7 +595,7 @@ export function runPastedImageFiles(
             continue;
           }
           if (!durableMediaUrl && isCapturedActiveTarget(targetFileId)) {
-            replacePreviewContent(currentContent, null, {
+            replacePreviewContent(nextContent, null, {
               forceFullDocument: true,
             });
           }

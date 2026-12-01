@@ -5,11 +5,12 @@ import { CONNECT_TO_YOUR_AGENT_LAB, CORE_LABS } from "./core-labs.js";
 describe("core labs", () => {
   it("keeps the keys people's lab choices are saved under", () => {
     // Renaming a key would drop every saved choice for that lab.
-    // oracle-change: Connect to your agent joins the core labs.
+    // oracle-change: Connect Google once joins the core labs.
     expect(CORE_LABS.map((lab) => lab.key)).toEqual([
       "chatgpt-subscription",
       "t3-code-agents",
       "connect-to-your-agent",
+      "google-suite-connect",
     ]);
   });
 
