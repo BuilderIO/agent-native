@@ -66,6 +66,13 @@ describe("wikiLinksInMarkdown", () => {
     expect(written.links).toHaveLength(1);
   });
 
+  it("leaves a wiki link inside an HTML tag as written", () => {
+    expect(
+      wikiLinksInMarkdown('<a href="/[[Known]]">open</a> [[Known]]', href)
+        .markdown,
+    ).toBe('<a href="/[[Known]]">open</a> [Known](/page/known)');
+  });
+
   it("links a page embed and keeps bold around a link", () => {
     const written = wikiLinksInMarkdown("**see [[Known]]** ![[Known]]", href);
 

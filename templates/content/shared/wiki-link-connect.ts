@@ -26,9 +26,7 @@ export function connectedWikiLinkEdits(
     const page = key ? pageHref(key) : null;
     const target = pendingWikiTarget(href);
     if (!page || !target) return;
-    const fragment = target.heading
-      ? `#${encodeURIComponent(target.heading)}`
-      : "";
+    const fragment = target.heading ? href.slice(href.indexOf("#")) : "";
     swaps.set(href, page + fragment);
   });
   if (!swaps.size) return null;

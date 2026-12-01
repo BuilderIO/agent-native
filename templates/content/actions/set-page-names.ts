@@ -5,6 +5,7 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { connectWikiLinksTo } from "../server/lib/connect-wiki-links.js";
+import { firstRow } from "../server/lib/first-row.js";
 import { givenPageNames } from "../server/lib/wiki-link-targets.js";
 import { assertDocumentMutationAccess } from "./_document-mutation-access.js";
 
@@ -36,18 +37,23 @@ export default defineAction({
   },
   run: async ({ id, names }, ctx) => {
     const access = await assertDocumentMutationAccess(id, "editor");
-    const page = access.resource as {
-      spaceId?: string | null;
-      trashedAt?: string | null;
-    };
-    if (page.trashedAt) {
-      fail("Restore the page from Trash before naming it.", {
-        errorCode: "DOCUMENT_TRASHED",
-        statusCode: 409,
-      });
-    }
+    const page = access.resource as { spaceId?: string | null };
     const rows = givenPageNames(id, names);
     await getDb().transaction(async (tx) => {
+      // guard:allow-unscoped — locks the page the caller can edit, checked above.
+      const locked = firstRow(
+        await tx
+          .select({ trashedAt: schema.documents.trashedAt })
+          .from(schema.documents)
+          .where(eq(schema.documents.id, id))
+          .for("update"),
+      );
+      if (!locked || locked.trashedAt) {
+        fail("Restore the page from Trash before naming it.", {
+          errorCode: "DOCUMENT_TRASHED",
+          statusCode: 409,
+        });
+      }
       await tx
         .delete(schema.pageNames)
         .where(eq(schema.pageNames.documentId, id));

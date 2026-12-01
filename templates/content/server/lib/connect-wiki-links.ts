@@ -147,7 +147,15 @@ async function connect(
             bodyRevision: schema.documents.bodyRevision,
           })
           .from(schema.documents)
-          .where(eq(schema.documents.id, documentId))
+          .where(
+            and(
+              eq(schema.documents.id, documentId),
+              eq(schema.documents.spaceId, spaceId),
+              isNull(schema.documents.trashedAt),
+              eq(schema.documents.agentTextLocked, 0),
+              isNull(schema.documents.sourceMode),
+            ),
+          )
           .limit(1),
       );
       const body = page?.content ?? "";
@@ -155,15 +163,18 @@ async function connect(
         ? connectedWikiLinkEdits(body, (key) => hrefs.get(key) ?? null)
         : null;
       if (!page || !connected) continue;
-      await mutateDocumentBody({
+      const result = await mutateDocumentBody({
         documentId,
         baseRevision: documentRevisionToken(page.bodyRevision, body),
         idempotencyKey: `wiki-connect:${createHash("sha256")
-          .update(`${documentId}\n${body}\n${connected.body}`)
+          .update(
+            `${documentId}\n${page.bodyRevision}\n${body}\n${connected.body}`,
+          )
           .digest("hex")}`,
         edits: connected.edits,
         ctx,
       });
+      if (!result.applied) continue;
       report.pages += 1;
       report.links += connected.links;
     } catch (error) {

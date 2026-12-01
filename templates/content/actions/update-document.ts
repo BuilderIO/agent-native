@@ -2114,17 +2114,17 @@ const updateDocumentAction = defineAction({
             ...creativeContext,
           });
         }
+        if (titleChanged) {
+          await connectWikiLinksTo({
+            ctx,
+            spaceId: existing.spaceId ?? null,
+            documentIds: [id],
+          });
+        }
         resolvingDocumentAccess = true;
         const finalAccess = await resolveDocumentAccessForMutation(id, "id");
         resolvingDocumentAccess = false;
         const doc = finalAccess.resource;
-        if (doc.title !== existing.title) {
-          await connectWikiLinksTo({
-            ctx,
-            spaceId: doc.spaceId ?? null,
-            documentIds: [id],
-          });
-        }
         const finalFavorite = requestUserEmail
           ? (await favoriteDocumentIds(db, requestUserEmail, [id])).has(id)
           : parseDocumentFavorite(doc.isFavorite);

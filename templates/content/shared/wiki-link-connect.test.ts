@@ -39,6 +39,15 @@ describe("connectedWikiLinkEdits", () => {
     }
   });
 
+  it("keeps a heading's encoding, parentheses included", () => {
+    expect(
+      connectedWikiLinkEdits(
+        "[agenda](/wiki/Plan%20B#Agenda%20%28draft%29)",
+        pageHref,
+      )?.body,
+    ).toBe("[agenda](/page/planb#Agenda%20%28draft%29)");
+  });
+
   it("returns null when no greyed link has arrived", () => {
     expect(
       connectedWikiLinkEdits("[Someday](/wiki/Someday) [a](/page/a)", pageHref),

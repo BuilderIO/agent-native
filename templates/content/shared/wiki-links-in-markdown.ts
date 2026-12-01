@@ -16,12 +16,18 @@ export interface MarkdownWikiLinks {
   links: WikiLink[];
 }
 
+const INLINE_TAG_RE = /<\/?[A-Za-z][^<>]*>/g;
+
 export function wikiLinksInMarkdown(
   markdown: string,
   href: (link: WikiLink) => string,
 ): MarkdownWikiLinks {
   const wiki = standInWikiLinks(markdown);
   if (!wiki) return { markdown, links: [] };
+  const inTags = new Set<WrittenWikiLink | string>();
+  for (const tag of wiki.text.matchAll(INLINE_TAG_RE)) {
+    for (const piece of wiki.pieces(tag[0])) inTags.add(piece);
+  }
   const plain = new Map<WrittenWikiLink, { inCell: boolean }>();
   const visit = (node: PMNode, inCode: boolean, inCell: boolean) => {
     const code = inCode || node.type === "codeBlock";
@@ -33,7 +39,11 @@ export function wikiLinksInMarkdown(
       !node.marks?.some((mark) => mark.type === "link" || mark.type === "code")
     ) {
       for (const piece of wiki.pieces(node.text ?? "")) {
-        if (typeof piece === "object" && !piece.link.image) {
+        if (
+          typeof piece === "object" &&
+          !piece.link.image &&
+          !inTags.has(piece)
+        ) {
           plain.set(piece, { inCell: cell });
         }
       }

@@ -1820,10 +1820,10 @@ describe("wiki links", () => {
     expect(connected).not.toContain("/wiki/");
   });
 
-  it("WL-6: a link stays greyed while two pages answer to its name, or agents can't edit its page", async () => {
+  it("WL-6: a link stays greyed while two pages answer to its name, agents can't edit its page, or a file feeds it", async () => {
     const waitingId = await importOne(
       "Still waiting.md",
-      "[[Twin page]] and [[Locked out]]\n",
+      "[[Twin page]], [[Locked out]] and [[Locked anyway]]\n",
     );
     await asOwner(() =>
       createDocument.run({ title: "Twin page", parentId: PARENT_ID }),
@@ -1842,6 +1842,34 @@ describe("wiki links", () => {
     );
     expect(await bodyOf(waitingId)).toContain(
       "[Locked out](/wiki/Locked%20out)",
+    );
+    await asOwner(() =>
+      createDocument.run(
+        { title: "Locked anyway", parentId: PARENT_ID },
+        PERSON,
+      ),
+    );
+    expect(await bodyOf(waitingId)).toContain(
+      "[Locked anyway](/wiki/Locked%20anyway)",
+    );
+
+    const syncedId = await importOne("Synced copy.md", "[[Synced target]]\n");
+    await getDb()
+      .update(schema.documents)
+      .set({
+        sourceMode: "local-files",
+        sourceKind: "file",
+        sourcePath: "Synced copy.md",
+      })
+      .where(eq(schema.documents.id, syncedId));
+    await asOwner(() =>
+      createDocument.run(
+        { title: "Synced target", parentId: PARENT_ID },
+        PERSON,
+      ),
+    );
+    expect(await bodyOf(syncedId)).toContain(
+      "[Synced target](/wiki/Synced%20target)",
     );
   });
 
@@ -1893,12 +1921,12 @@ describe("wiki links", () => {
       baseRevision: page.revision,
       idempotencyKey: "wiki-links-edit",
       find: "See ",
-      replace: "Also [[agent-page-file]]. See ",
+      replace: "Also [[agent-page-file]] and [[Nowhere yet]]. See ",
       wikiLinks: true,
     };
     await asOwner(() => editDocument.run(edit, AGENT));
     expect(await bodyOf(page.id)).toContain(
-      `Also [agent-page-file](/page/${page.id}). See`,
+      `Also [agent-page-file](/page/${page.id}) and [Nowhere yet](/wiki/Nowhere%20yet). See`,
     );
 
     await asOwner(() =>
