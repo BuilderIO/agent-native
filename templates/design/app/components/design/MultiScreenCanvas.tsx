@@ -103,6 +103,7 @@ import { createPortal } from "react-dom";
 
 import {
   connectNativePreviewSurface,
+  nativePreviewSurfaceConnection,
   nativePreviewSurfaceDocumentKey,
   prepareNativePreviewSurface,
   type NativePreviewSurfaceDocument,
@@ -14864,6 +14865,7 @@ interface ScreenProps {
 function useNativePreviewSurfaceRef(
   prepared: NativePreviewSurfaceDocument | null,
 ) {
+  const connection = nativePreviewSurfaceConnection(prepared);
   const frameRef = useRef<HTMLIFrameElement | null>(null);
   const cleanupRef = useRef<(() => void) | null>(null);
   return useCallback(
@@ -14871,11 +14873,11 @@ function useNativePreviewSurfaceRef(
       if (frameRef.current === next) return;
       cleanupRef.current?.();
       cleanupRef.current = next
-        ? connectNativePreviewSurface(next, prepared)
+        ? connectNativePreviewSurface(next, connection)
         : null;
       frameRef.current = next;
     },
-    [prepared],
+    [connection],
   );
 }
 
