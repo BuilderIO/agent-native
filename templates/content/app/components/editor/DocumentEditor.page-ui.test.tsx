@@ -1570,6 +1570,17 @@ describe("the comment margin", () => {
   });
 
   it("keeps collection tables beside the text while it holds comments", async () => {
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+      },
+    );
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(
+      DOMRect.fromRect({ width: 1600, height: 900 }),
+    );
     await render(surface("page", "page"));
 
     present(
