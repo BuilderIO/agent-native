@@ -3,10 +3,7 @@ import type {
   CanvasFrameGeometryById,
 } from "@shared/canvas-frames";
 import type { CodeLayerNode, CodeLayerProjection } from "@shared/code-layer";
-import {
-  MAX_CACHED_CONTENT_CHARS,
-  memoizeByContent,
-} from "@shared/memoize-by-content";
+import { memoizeByContent } from "@shared/memoize-by-content";
 import type { DesignSourceType } from "@shared/source-mode";
 
 import type { ScreenGeometrySelection } from "@/components/design/EditPanel";
@@ -37,7 +34,7 @@ const contentSignatureCache = memoizeByContent(
     return `${content.length}:${hash.toString(36)}`;
   },
   undefined,
-  MAX_CACHED_CONTENT_CHARS,
+  32_000_000,
 );
 
 export function clearScreenContentSignatureCache(): void {
