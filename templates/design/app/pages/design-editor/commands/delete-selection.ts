@@ -144,6 +144,7 @@ export interface DeleteSelectionArgs {
   responsiveEditScopeRef: RefObject<ResponsiveEditScope>;
   selectedElement: ElementInfo | null;
   selectedLayerIdsState: string[];
+  selectionHasLockedLayer?: () => boolean;
   setOverviewSelectedScreenIds: Dispatch<SetStateAction<string[]>>;
   setSelectedElement: Dispatch<SetStateAction<ElementInfo | null>>;
   setSelectedLayerIdsState: Dispatch<SetStateAction<string[]>>;
@@ -182,6 +183,7 @@ export function runDeleteSelection({
   responsiveEditScopeRef,
   selectedElement,
   selectedLayerIdsState,
+  selectionHasLockedLayer,
   setOverviewSelectedScreenIds,
   setSelectedElement,
   setSelectedLayerIdsState,
@@ -194,6 +196,7 @@ export function runDeleteSelection({
   trace("structure", "delete", { layers: selectedLayerIdsState.length });
   if (!activeFile) return;
   if (!canEditDesign && !canEditLiveScreen) return;
+  if (selectionHasLockedLayer?.()) return;
   const snapshots = getSelectedLayerSnapshots();
   const candidates =
     snapshots.length > 0

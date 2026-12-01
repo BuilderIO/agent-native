@@ -1567,6 +1567,14 @@ export function useEditorClipboard({
     [leaseSources, t],
   );
 
+  const selectionHasLockedLayer = useCallback(
+    () =>
+      selectedLayerIdsState.some((layerId) =>
+        effectiveCodeLayerStateRef.current.lockedIds.has(layerId),
+      ),
+    [effectiveCodeLayerStateRef, selectedLayerIdsState],
+  );
+
   const handleDeleteSelection = useCallback(
     () =>
       runDeleteSelection({
@@ -1594,6 +1602,7 @@ export function useEditorClipboard({
         responsiveEditScopeRef,
         selectedElement,
         selectedLayerIdsState,
+        selectionHasLockedLayer,
         setOverviewSelectedScreenIds,
         setSelectedElement,
         setSelectedLayerIdsState,
@@ -1622,6 +1631,7 @@ export function useEditorClipboard({
       liveScreenSnapshotsById,
       selectedElement,
       selectedLayerIdsState,
+      selectionHasLockedLayer,
       syncLiveScreenSnapshotPreview,
       updateLiveScreenSnapshotContent,
     ],
@@ -1651,14 +1661,6 @@ export function useEditorClipboard({
         options,
       ),
     [overviewScreens, runtimeLayerSnapshotsById, t],
-  );
-
-  const selectionHasLockedLayer = useCallback(
-    () =>
-      selectedLayerIdsState.some((layerId) =>
-        effectiveCodeLayerStateRef.current.lockedIds.has(layerId),
-      ),
-    [effectiveCodeLayerStateRef, selectedLayerIdsState],
   );
 
   const handleGroupSelection = useCallback(() => {
@@ -1742,6 +1744,7 @@ export function useEditorClipboard({
   ]);
 
   const handleCutSelection = useCallback(async () => {
+    if (selectionHasLockedLayer()) return;
     await runCutSelection({
       copySelection: handleCopySelection,
       deleteSelection: handleDeleteSelection,
@@ -1760,6 +1763,7 @@ export function useEditorClipboard({
     handleDeleteSelection,
     overviewSelectedScreenIdsRef,
     selectedLayerIdsStateRef,
+    selectionHasLockedLayer,
   ]);
 
   const handleZoomToSelectionFit = useCallback(() => {

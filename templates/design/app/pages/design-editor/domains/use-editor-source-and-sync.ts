@@ -693,7 +693,7 @@ export function useEditorSourceAndSync({
     onEnter: handleEnterHotkey,
     onSelectParent: handleSelectParentLayer,
     onTab: selectedLayerIdsState.length
-      ? ({ backwards }) => handleCycleSibling(backwards)
+      ? ({ backwards, event }) => handleCycleSibling(backwards, event.target)
       : undefined,
     onNextFrame: () => handleCycleFile(false),
     onPreviousFrame: () => handleCycleFile(true),

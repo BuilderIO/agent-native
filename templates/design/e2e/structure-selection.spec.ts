@@ -355,14 +355,18 @@ test.describe("keyboard selection traversal", () => {
   test("Tab selects the next sibling", async ({ app, page }) => {
     const id = await newDesign(app);
     await openEditor(page, id);
-    await selectViaTree(page, "Kid One");
+    const first = layerRow(page, "Kid One").locator("[data-layer-row-button]");
+    const second = layerRow(page, "Kid Two").locator("[data-layer-row-button]");
+    await first.click();
+    await expect(first).toBeFocused();
     await page.keyboard.press("Tab");
-    await page.waitForTimeout(1500);
-    const name = await selectedLayerName(page);
-    expect(
-      name,
-      `Tab should select the next sibling. Selection is "${name}".`,
-    ).toBe("Kid Two");
+    await expect.poll(() => selectedLayerName(page)).toBe("Kid Two");
+    await expect(second).toBeFocused();
+
+    await page.keyboard.press("F2");
+    const rename = page.getByRole("textbox", { name: "Rename layer" });
+    await expect(rename).toHaveValue("Kid Two");
+    await rename.press("Escape");
   });
 
   test("Tab and Shift+Tab select siblings after a canvas click", async ({
