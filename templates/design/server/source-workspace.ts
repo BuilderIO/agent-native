@@ -349,8 +349,13 @@ export async function resolveSourceWorkspace(
 export async function loadSelectedSourceWorkspaceFile(
   file: SourceWorkspaceFile,
 ): Promise<SourceWorkspaceFile | null> {
-  const [selected] = await getDb()
-    .select({ content: schema.designFiles.content })
+  const rows = await getDb()
+    .select({
+      content: schema.designFiles.content,
+      filename: schema.designFiles.filename,
+      fileType: schema.designFiles.fileType,
+      updatedAt: schema.designFiles.updatedAt,
+    })
     .from(schema.designFiles)
     .where(
       and(
@@ -359,7 +364,8 @@ export async function loadSelectedSourceWorkspaceFile(
       ),
     )
     .limit(1);
-  return selected ? { ...file, content: selected.content } : null;
+  if (rows.length === 0) return null;
+  return { ...file, ...rows[0] };
 }
 
 export function findSourceWorkspaceFile(

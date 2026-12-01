@@ -52,8 +52,6 @@ function args(
   replacePreviewContent: PastedImageFilesArgs["replacePreviewContent"],
   uploadMediaFileForHtml: PastedImageFilesArgs["uploadMediaFileForHtml"],
   getFreshActiveContent: () => string = () => "<main></main>",
-  getFreshActivePreviewContent: PastedImageFilesArgs["getFreshActivePreviewContent"] = () =>
-    null,
 ): PastedImageFilesArgs {
   return {
     activeFile: { id: "screen-1" } as DesignFile,
@@ -65,7 +63,6 @@ function args(
     getVisibleCanvasRect: () => null,
     canvasFrameGeometryById: {},
     getFreshActiveContent,
-    getFreshActivePreviewContent,
     getScreenContent: () => "<main></main>",
     overviewScreens: [],
     overviewSelectedScreenIds: [],
@@ -330,10 +327,7 @@ describe("runPastedImageFiles", () => {
           resolveUpload = resolve;
         }),
     );
-    let livePreviewContent: string | null = null;
-    const replacePreviewContent = vi.fn((content: string) => {
-      livePreviewContent = content;
-    });
+    const replacePreviewContent = vi.fn();
     const applyLocalContentUpdate = vi.fn();
 
     runPastedImageFiles(
@@ -342,7 +336,6 @@ describe("runPastedImageFiles", () => {
         replacePreviewContent,
         upload,
         () => "<main></main>",
-        () => livePreviewContent,
       ),
       [file],
       { fileId: "screen-1", point: { x: 0, y: 0 } },
@@ -393,7 +386,6 @@ describe("runPastedImageFiles", () => {
       replacePreviewContent,
       upload,
       () => "<main></main>",
-      () => previewContent,
     );
     pasteArgs.registerPendingPastedMedia = registerPendingPastedMedia;
     pasteArgs.isPendingPastedMediaCancelled = (screenId, nodeId) =>
@@ -489,7 +481,6 @@ describe("runPastedImageFiles", () => {
       replacePreviewContent,
       upload,
       () => "<main></main>",
-      () => previewContent,
     );
     pasteArgs.registerPendingPastedMedia = registerPendingPastedMedia;
     pasteArgs.isPendingPastedMediaCancelled = (screenId, nodeId) =>
@@ -557,7 +548,6 @@ describe("runPastedImageFiles", () => {
       replacePreviewContent,
       upload,
       () => replayedContent,
-      () => previewContent,
     );
     pasteArgs.registerPendingPastedMedia = (screenId, nodeId) => {
       let pending = pendingByScreen.get(screenId);
@@ -674,7 +664,6 @@ describe("runPastedImageFiles", () => {
       replacePreviewContent,
       upload,
       () => "<main></main>",
-      () => previewContent,
     );
     pasteArgs.activeFileIdRef = activeFileIdRef;
 
@@ -781,7 +770,6 @@ describe("runPastedImageFiles durable base", () => {
         },
         async () => "https://cdn.example/photo.png",
         () => durable,
-        () => preview,
       ),
       [file],
       { fileId: "screen-1", point: { x: 0, y: 0 } },
@@ -799,6 +787,52 @@ describe("runPastedImageFiles durable base", () => {
     expect(written.querySelector("img")?.getAttribute("src")).toBe(
       "https://cdn.example/photo.png",
     );
+  });
+
+  it.each([
+    ["succeeds", "https://cdn.example/late.png"],
+    ["returns no URL", ""],
+  ])("keeps edits made while the upload %s", async (_outcome, url) => {
+    vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:late");
+    vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
+    let durable = '<main><div data-agent-native-node-id="box">old</div></main>';
+    let preview: string | null = null;
+    let resolveUpload!: (url: string) => void;
+    const upload = vi.fn(
+      () =>
+        new Promise<string>((resolve) => {
+          resolveUpload = resolve;
+        }),
+    );
+    const applyLocalContentUpdate = vi.fn((content: string) => {
+      durable = content;
+      preview = content;
+    });
+    const pasteArgs = args(
+      applyLocalContentUpdate,
+      (content: string) => {
+        preview = content;
+      },
+      upload,
+      () => durable,
+    );
+    pasteArgs.clearPendingPastedMedia = vi.fn();
+
+    runPastedImageFiles(pasteArgs, [file], {
+      fileId: "screen-1",
+      point: { x: 0, y: 0 },
+    });
+    await vi.waitFor(() => expect(upload).toHaveBeenCalledOnce());
+
+    durable = durable.replace("old", "edited");
+    resolveUpload(url);
+    await vi.waitFor(() =>
+      expect(pasteArgs.clearPendingPastedMedia).toHaveBeenCalled(),
+    );
+
+    expect(durable).toContain("edited");
+    expect(durable.includes("cdn.example/late.png")).toBe(url !== "");
+    expect(preview).toContain("edited");
   });
 
   it("writes to the target screen without previewing it after an active screen switch", async () => {

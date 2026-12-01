@@ -800,6 +800,8 @@ const editor = {
     "このページの一部の詳細は Notion の {{name}} データベースから来ており、ここでは表示のみです。",
   syncedPageSourceUnreadable: "このページの取得元を確認できませんでした。",
   syncedPageCheckAgain: "再試行",
+  localFileMissing:
+    "ファイルは利用できなくなりました。ディスク上で移動または削除されたため、このページは編集できません。",
   textColor: "テキストの色",
   resizeColumns: "列の幅を変更",
   backgroundColor: "背景色",
@@ -1148,6 +1150,8 @@ const editor = {
     noMatchingPropertyTypes: "一致するプロパティ タイプがありません",
     typeChangeUnavailable:
       "既存の値を保護するため、プロパティの種類は変更できません。",
+    propertyChangedElsewhere:
+      "このプロパティは別の場所で変更されたため、変更は保存されませんでした。最新の設定を表示しています。",
     notMappedToBuilder: "ビルダーにマッピングされていません。",
     onlyBlocksPropertyWarning:
       "これは、このオブジェクト タイプに存在する唯一のブロック プロパティです。これにより、このタイプのすべてのオブジェクトのメイン コンテンツ (本文) が削除されます。",
@@ -1811,6 +1815,25 @@ const history = {
   historyGroupGitHub: "GitHub から同期",
   historyGroupOperation: "操作",
   historyGroupRestore: "復元",
+  historyGroupUndo: "元に戻す",
+  historyGroupAgentUndo: "エージェントによる取り消し",
+  historyViewChanges: "変更を表示",
+  historyChangesLoadError: "これらの変更を読み込めませんでした。",
+  historyChangesNone: "表示する変更はありません。",
+  historyChangesInParts:
+    "途中で別の人がページを編集したため、これらの変更は分けて表示されます。",
+  historyChangesMore: "最初の 100 件の変更を表示しています。",
+  historyUndoChanges: "これらの変更を元に戻す",
+  historyUndoingChanges: "元に戻しています…",
+  historyUndoTooMany:
+    "変更が多すぎて一度に元に戻せません。代わりにチェックポイントを復元してください。",
+  historyUndoFailed: "これらの変更を元に戻せませんでした。",
+  historyChangesUndone: "変更を元に戻しました。",
+  historyUndoAlreadyDone: "これらの変更はすでに元に戻されています。",
+  historyUndoPartly:
+    "元に戻しました。ただし、その後に誰かが編集したブロックはそのまま残ります。これらの変更がそのブロックに加えた内容は以下のとおりです。",
+  historyUndoNothing:
+    "何も元に戻していません。変更されたブロックはすべてその後に編集されたため、そのまま残ります。これらの変更が加えた内容は以下のとおりです。",
   historyLoadError: "バージョン履歴を読み込めませんでした。",
   historyLoadMore: "さらに読み込む",
   historyLinkedLocalRestoreUnavailable:
@@ -2031,6 +2054,9 @@ const overrides = {
     pageMissing: "このページは存在しません",
     pageInTrash: "このページはゴミ箱にあります",
     pageInTrashAskOwner: "所有者に復元を依頼してください。",
+    pageInTrashFileDeleted:
+      "ファイルが削除されたか、フォルダーの外に移動されたため、このページはゴミ箱に移動しました。復元してもファイルは再作成されません。",
+    localFileGone: "ファイルは利用できなくなりました",
     openTrash: "ゴミ箱を開く",
     goToMyPages: "自分のページへ",
     noPageDescription:

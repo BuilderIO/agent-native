@@ -882,6 +882,7 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription: "一个 HTML 文件；外部资源可能需要网络连接。",
     livePreview: {
       share: "分享实时预览",
       instructions:
@@ -1256,6 +1257,7 @@ export default {
       "请求已记录。获得批准后，你就可以打开此设计。",
     signInToRequestAccessTitle: "登录以请求访问",
     signInToRequestAccessDescription: "登录或创建账户，向所有者请求访问权限。",
+    designLoadFailed: "无法加载此设计。",
     accessCheckFailed: "无法检查此设计的访问权限。",
     retryAccessCheck: "重试",
     saveAsTemplate: "保存为模板…",
@@ -1283,6 +1285,10 @@ export default {
       help: "帮助",
       docs: "文档",
       joinDiscord: "加入 Discord",
+    },
+    versionHistory: {
+      loadListError: "无法加载版本历史记录",
+      loadVersionError: "无法加载此版本",
     },
     fileMenu: {
       pendingEditsBlocked: "复制前，请先应用或放弃待处理的可视化编辑。",

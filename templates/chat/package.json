@@ -21,7 +21,7 @@
     "@agent-native/toolkit": "workspace:*",
     "@ai-sdk/anthropic": "^3.0.71",
     "@ai-sdk/cohere": "^3.0.39",
-    "@ai-sdk/google": "^3.0.64",
+    "@ai-sdk/google": "^3.0.152",
     "@ai-sdk/groq": "^3.0.35",
     "@ai-sdk/mistral": "^3.0.40",
     "@ai-sdk/openai": "^3.0.53",

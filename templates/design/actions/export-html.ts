@@ -13,6 +13,7 @@ import {
   trySaveExportFile,
 } from "../server/lib/design-export.js";
 import { readDesignFilesInEditorOrder } from "../server/lib/design-file-order.js";
+import { savedTweakCssVars } from "../server/lib/export-tweaks.js";
 import { isBoardFile } from "../shared/board-file.js";
 import "../server/db/index.js";
 
@@ -28,6 +29,7 @@ export default defineAction({
   schema: z.object({
     id: z.string().describe("Design ID to export"),
   }),
+  mcpTool: "search",
   run: trackHtmlExportFailures(async ({ id }, ctx, facts) => {
     const access = await resolveAccess("design", id);
     if (!access) throw new Error(`Design not found: ${id}`);
@@ -44,6 +46,7 @@ export default defineAction({
       title: row.title,
       files: exportFiles,
       screenLayout: "stacked",
+      tweakCssVars: savedTweakCssVars(row.data),
     });
 
     const filename = exportFilename(row.title, "html");

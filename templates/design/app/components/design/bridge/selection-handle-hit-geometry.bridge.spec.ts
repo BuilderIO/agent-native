@@ -220,19 +220,43 @@ describe("rotated selection resize handles", () => {
       await page.waitForTimeout(200);
 
       const after = (await el.getAttribute("style")) ?? "";
-      const widthOf = (style: string) =>
-        Number(/width:\s*([\d.]+)px/.exec(style)?.[1] ?? NaN);
-      const leftOf = (style: string) =>
-        Number(/left:\s*([\d.]+)px/.exec(style)?.[1] ?? NaN);
+      const geometryOf = (style: string) => {
+        const px = (name: string) =>
+          Number(new RegExp(`${name}:\\s*([\\d.]+)px`).exec(style)?.[1] ?? NaN);
+        return {
+          left: px("left"),
+          top: px("top"),
+          width: px("width"),
+          height: px("height"),
+        };
+      };
+      const ROTATION_RAD = (45 * Math.PI) / 180;
+      const westAnchorOf = (style: string) => {
+        const g = geometryOf(style);
+        const cx = g.left + g.width / 2;
+        const cy = g.top + g.height / 2;
+        return {
+          x: cx - (g.width / 2) * Math.cos(ROTATION_RAD),
+          y: cy - (g.width / 2) * Math.sin(ROTATION_RAD),
+        };
+      };
 
+      const beforeGeometry = geometryOf(before ?? "");
+      const afterGeometry = geometryOf(after);
       expect(
-        widthOf(after),
+        afterGeometry.width,
         `east-handle drag on a rotated element must change its width (before ${before}, after ${after})`,
-      ).not.toBeCloseTo(widthOf(before ?? ""), 1);
+      ).not.toBeCloseTo(beforeGeometry.width, 1);
+      const beforeAnchor = westAnchorOf(before ?? "");
+      const afterAnchor = westAnchorOf(after);
       expect(
-        leftOf(after),
-        `east-handle drag on a rotated element must not translate it (before ${before}, after ${after})`,
-      ).toBeCloseTo(leftOf(before ?? ""), 0);
+        afterAnchor.x,
+        `east-handle drag on a rotated element must keep its west edge anchored (before ${before}, after ${after})`,
+      ).toBeCloseTo(beforeAnchor.x, 0);
+      expect(
+        afterAnchor.y,
+        `east-handle drag on a rotated element must keep its west edge anchored (before ${before}, after ${after})`,
+      ).toBeCloseTo(beforeAnchor.y, 0);
     } finally {
       await browser.close();
     }
