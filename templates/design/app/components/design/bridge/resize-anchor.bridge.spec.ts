@@ -120,3 +120,57 @@ it("a multi-selection resize keeps a centred layer in the group", async () => {
     await browser.close();
   }
 });
+
+it("a multi-selection with a thin layer resizes by the drag and saves once", async () => {
+  const browser = await chromium.launch({ headless: true });
+  try {
+    const page = await browser.newPage({
+      viewport: { width: 800, height: 600 },
+    });
+    await page.setContent(
+      `<!doctype html><html><body style="margin:0;width:800px;height:600px">
+        <div id="layer" data-agent-native-node-id="layer" style="position:absolute;left:100px;top:100px;width:200px;height:100px;background:#333"></div>
+        <div id="rule" data-agent-native-node-id="rule" style="position:absolute;left:100px;top:298px;width:200px;height:2px;background:#666"></div>
+      </body></html>`,
+    );
+    await page.evaluate(() => {
+      const seen: string[] = [];
+      Object.assign(window, { seen });
+      window.addEventListener("message", (event) => {
+        if (String(event.data?.type).startsWith("visual-style")) {
+          seen.push(event.data.type);
+        }
+      });
+    });
+    await page.addScriptTag({ content: hydratedBridge() });
+    await page.waitForSelector('[data-agent-native-edit-overlay="shield"]');
+    await page.mouse.click(200, 150);
+    await page.keyboard.down("Shift");
+    await page.mouse.click(200, 299);
+    await page.keyboard.up("Shift");
+    await drag(
+      page,
+      "[data-agent-native-multi-selection-bounds] [data-corner='se']",
+      -20,
+      -20,
+    );
+    expect(await corners(page)).toEqual({
+      left: 100,
+      top: 100,
+      right: 280,
+      bottom: 190,
+    });
+    expect(await corners(page, "rule")).toMatchObject({
+      right: 280,
+      top: 278,
+      bottom: 280,
+    });
+    await expect
+      .poll(() =>
+        page.evaluate(() => (window as unknown as { seen: string[] }).seen),
+      )
+      .toEqual(["visual-style-batch-change"]);
+  } finally {
+    await browser.close();
+  }
+});
