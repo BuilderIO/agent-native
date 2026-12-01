@@ -20,6 +20,7 @@ let schema: Schema;
 let getDocumentAction: typeof import("./get-document.js").default;
 let getPreviewDraftAction: typeof import("./get-preview-document-draft.js").default;
 let getDocumentContextPath: typeof import("../server/lib/document-context.js").getDocumentContextPath;
+let screenContextPath: typeof import("./view-screen.js").screenContextPath;
 
 beforeAll(async () => {
   process.env.DATABASE_URL = `pglite:${TEST_DB_PATH}`;
@@ -31,6 +32,7 @@ beforeAll(async () => {
     .default;
   getDocumentContextPath = (await import("../server/lib/document-context.js"))
     .getDocumentContextPath;
+  screenContextPath = (await import("./view-screen.js")).screenContextPath;
   const plugin = (await import("../server/plugins/db.js")).default;
   await plugin(undefined as any);
   await getDbExec().execute(`CREATE TABLE IF NOT EXISTS organizations (
@@ -217,6 +219,92 @@ describe("get-document context and properties", () => {
     expect(
       (await getDocument("blocked-leaf")).contextPath.map((entry) => entry.id),
     ).toEqual(["blocked-root", "blocked-middle"]);
+  });
+
+  it("says the page it’s in isn’t shared only when it read nothing above", async () => {
+    await addDocument({ id: "unshared-parent", ownerEmail: OTHER });
+    await addDocument({
+      id: "shared-post",
+      parentId: "unshared-parent",
+      ownerEmail: OTHER,
+    });
+    await shareWithOwner("shared-post");
+    const post = await getDocument("shared-post");
+    expect(post.contextPath).toEqual([]);
+    expect(post.parentNotShared).toBe(true);
+
+    await addDocument({ id: "private-root", ownerEmail: OTHER });
+    await addDocument({
+      id: "shared-folder",
+      parentId: "private-root",
+      ownerEmail: OTHER,
+    });
+    await addDocument({
+      id: "folder-post",
+      parentId: "shared-folder",
+      ownerEmail: OTHER,
+    });
+    await shareWithOwner("shared-folder");
+    await shareWithOwner("folder-post");
+    const inFolder = await getDocument("folder-post");
+    expect(inFolder.contextPath.map((entry) => entry.id)).toEqual([
+      "shared-folder",
+    ]);
+    expect(inFolder.parentNotShared).toBeUndefined();
+
+    await addDocument({ id: "own-standalone" });
+    expect((await getDocument("own-standalone")).parentNotShared).toBe(
+      undefined,
+    );
+  });
+
+  it("sends no pages above on screen once this chat left them out", async () => {
+    await addDocument({ id: "screen-parent" });
+    await addDocument({ id: "screen-leaf", parentId: "screen-parent" });
+    const leaf = { id: "screen-leaf", parentId: "screen-parent" };
+    const screenWith = (contextLeaveOut: string[]) =>
+      runWithRequestContext(
+        {
+          userEmail: OWNER,
+          run: { contextLeaveOut: new Set(contextLeaveOut) },
+        },
+        () => screenContextPath(leaf),
+      );
+
+    expect(await screenWith([])).toEqual({
+      contextPath: [
+        {
+          id: "screen-parent",
+          kind: "page",
+          title: "screen-parent",
+          description: "screen-parent description",
+        },
+      ],
+    });
+    expect(await screenWith(["memory"])).toMatchObject({
+      contextPath: [{ id: "screen-parent" }],
+    });
+    expect(await screenWith(["pages-above"])).toEqual({
+      contextPath: [],
+      pagesAboveLeftOut: true,
+    });
+  });
+
+  it("flags an unshared parent on screen without naming it", async () => {
+    await addDocument({ id: "screen-hidden-parent", ownerEmail: OTHER });
+    await addDocument({
+      id: "screen-shared-post",
+      parentId: "screen-hidden-parent",
+      ownerEmail: OTHER,
+    });
+    await shareWithOwner("screen-shared-post");
+    const screen = await readAs(OWNER, () =>
+      screenContextPath({
+        id: "screen-shared-post",
+        parentId: "screen-hidden-parent",
+      }),
+    );
+    expect(screen).toEqual({ contextPath: [], parentNotShared: true });
   });
 
   it("admits public and organization-visible ancestors the way resolveAccess does", async () => {

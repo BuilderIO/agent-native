@@ -285,6 +285,7 @@ import {
   resolvePriorConnectionNote,
   type PriorConnectionNote,
 } from "./connection-required-note.js";
+import { loadContextLeaveOut } from "./context-xray/directives-store.js";
 import {
   buildSystemManifestSections,
   readContextXraySystemSections,
@@ -16898,6 +16899,19 @@ export function createProductionAgentHandler(
       promptRunContext.appDiscoveryQuery = requestMessage;
       if (ownerEmail && !promptRunContext.owner) {
         promptRunContext.owner = ownerEmail;
+      }
+      if (ownerEmail && typeof threadId === "string" && threadId.trim()) {
+        try {
+          promptRunContext.contextLeaveOut = await loadContextLeaveOut(
+            threadId.trim(),
+            ownerEmail,
+          );
+        } catch (error) {
+          console.warn(
+            "[context-xray] leave-out read skipped:",
+            error instanceof Error ? error.message : String(error),
+          );
+        }
       }
     }
 
