@@ -1,11 +1,9 @@
 import { fail } from "@agent-native/core/action";
-import {
-  createFusionProject,
-  sendFusionBranchMessage,
-} from "@agent-native/core/server";
+import { createFusionProject } from "@agent-native/core/server";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 
 import { resolveBuilderStatus } from "../../shared/builder-app.js";
+import { runFusionAgent } from "./app-runs.js";
 import {
   APP_STARTING_MESSAGE,
   readFusionApp,
@@ -95,7 +93,7 @@ export async function createDesignAppProject({
     });
   await writeApp(startingApp);
 
-  const sent = await sendFusionBranchMessage({
+  const sent = await runFusionAgent({ designId, kind: "prompt" }, {
     ...draft,
     prompt: preamble,
     ...(ownerEmail ? { userEmail: ownerEmail } : {}),

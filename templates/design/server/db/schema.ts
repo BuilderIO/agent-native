@@ -322,6 +322,29 @@ export const designFusionEdits = table("design_fusion_edits", {
   ...ownableColumns(),
 });
 
+export const designAppRuns = table(
+  "design_app_runs",
+  {
+    id: text("id").primaryKey(),
+    designId: text("design_id")
+      .notNull()
+      .references(() => designs.id, { onDelete: "cascade" }),
+    kind: text("kind", {
+      enum: ["prompt", "build", "interact-chat", "reject"],
+    }).notNull(),
+    requestedBy: text("requested_by").notNull(),
+    startedAt: text("started_at").notNull(),
+    finishedAt: text("finished_at"),
+    outcome: text("outcome", {
+      enum: ["running", "completed", "failed", "unconfirmed", "stopped"],
+    }).notNull(),
+    summary: text("summary"),
+    changedFiles: jsonb("changed_files").$type<string[]>(),
+    buildBatchId: text("build_batch_id"),
+  },
+  (row) => [index("design_app_runs_design_idx").on(row.designId, row.startedAt)],
+);
+
 export const designReviewSnapshot = table("design_review_snapshot", {
   id: text("id").primaryKey(),
   designId: text("design_id").notNull(),

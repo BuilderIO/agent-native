@@ -1,0 +1,156 @@
+import {
+  sendFusionBranchMessage,
+  type SendFusionMessageResult,
+} from "@agent-native/core/server";
+import { getRequestUserEmail } from "@agent-native/core/server/request-context";
+import { eq } from "drizzle-orm";
+import { nanoid } from "nanoid";
+
+import { getDb, schema } from "../db/index.js";
+import { isAnStudioEnabled } from "./an-studio.js";
+
+export type AppRunKind = "prompt" | "build" | "interact-chat" | "reject";
+export type AppRunOutcome =
+  | "running"
+  | "completed"
+  | "failed"
+  | "unconfirmed"
+  | "stopped";
+
+export interface AppRun {
+  id: string;
+  designId: string;
+  kind: AppRunKind;
+  requestedBy: string;
+  startedAt: string;
+  finishedAt: string | null;
+  outcome: AppRunOutcome;
+  summary: string | null;
+  changedFiles: string[] | null;
+  buildBatchId: string | null;
+}
+
+const TOOLS_WITH_KNOWN_WRITES = new Set([
+  "Read",
+  "Write",
+  "Edit",
+  "MultiEdit",
+  "BuilderEdit",
+  "ReadRule",
+  "Skill",
+  "Grep",
+  "Glob",
+  "WebSearch",
+  "WebFetch",
+  "TodoRead",
+  "TodoWrite",
+  "TaskCreate",
+  "TaskUpdate",
+  "TaskList",
+  "AskUserQuestion",
+  "GetScreenshot",
+  "GetStyleInspiration",
+  "NavigatePreview",
+  "DevServerLogs",
+  "FindMedia",
+  "AddMemory",
+  "SearchMemories",
+  "ScoreMemories",
+  "ReadMcpResource",
+  "IDEDiagnostics",
+  "ExplorationMetadata",
+  "EnterPlanMode",
+  "ExitPlanMode",
+]);
+
+const MAX_SUMMARY_LENGTH = 2000;
+
+type SendArgs = Parameters<typeof sendFusionBranchMessage>[0];
+
+function str(value: unknown): string | undefined {
+  return typeof value === "string" && value ? value : undefined;
+}
+
+export async function runFusionAgent(
+  run: { designId: string; kind: AppRunKind; buildBatchId?: string },
+  args: SendArgs,
+): Promise<SendFusionMessageResult> {
+  if (!(await isAnStudioEnabled())) return sendFusionBranchMessage(args);
+
+  const requestedBy = args.userEmail ?? getRequestUserEmail();
+  if (!requestedBy) {
+    throw new Error("An agent run needs a signed-in user to log it against");
+  }
+  const id = nanoid();
+  const db = getDb();
+  await db.insert(schema.designAppRuns).values({
+    id,
+    designId: run.designId,
+    kind: run.kind,
+    requestedBy,
+    startedAt: new Date().toISOString(),
+    outcome: "running",
+    buildBatchId: run.buildBatchId ?? null,
+  });
+
+  const changed = new Set<string>();
+  const unlistedTools = new Set<string>();
+  const onEvent = (step: Record<string, unknown>) => {
+    if (step.type === "file" || step.type === "diff") {
+      const filePath = str(step.filePath);
+      if (filePath) changed.add(filePath);
+    } else if (step.type === "tool") {
+      const tool = str(step.name) ?? str(step.toolName);
+      if (!tool || !TOOLS_WITH_KNOWN_WRITES.has(tool))
+        unlistedTools.add(tool ?? "unnamed");
+    }
+    args.onEvent?.(step);
+  };
+
+  const fireAndForget = args.fireAndForget ?? true;
+  let result: SendFusionMessageResult;
+  try {
+    result = await sendFusionBranchMessage({ ...args, onEvent });
+  } catch (error) {
+    await finishRun(id, {
+      outcome: "failed",
+      summary: error instanceof Error ? error.message : String(error),
+      changedFiles: null,
+    });
+    throw error;
+  }
+
+  const outcome: AppRunOutcome = result.completed
+    ? "completed"
+    : result.unconfirmed || result.timedOut || (result.sent && fireAndForget)
+      ? "unconfirmed"
+      : "failed";
+  const streamSeen = !fireAndForget && !result.unconfirmed && !result.timedOut;
+  await finishRun(id, {
+    outcome,
+    summary: (result.response ?? result.error)?.slice(0, MAX_SUMMARY_LENGTH),
+    changedFiles: streamSeen && unlistedTools.size === 0 ? [...changed] : null,
+  });
+  return result;
+}
+
+async function finishRun(
+  id: string,
+  update: Pick<AppRun, "outcome" | "changedFiles"> & {
+    summary: string | null | undefined;
+  },
+): Promise<void> {
+  try {
+    await getDb()
+      .update(schema.designAppRuns)
+      .set({
+        outcome: update.outcome,
+        summary: update.summary ?? null,
+        changedFiles: update.changedFiles,
+        finishedAt: new Date().toISOString(),
+      })
+      .where(eq(schema.designAppRuns.id, id));
+  } catch (error) {
+    console.error("[design:app-runs] could not record the run's end", error);
+  }
+}

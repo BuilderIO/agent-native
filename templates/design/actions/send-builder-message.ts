@@ -3,10 +3,7 @@ import {
   fail,
   isOutsideAgentCall,
 } from "@agent-native/core/action";
-import {
-  createFusionAgentFeed,
-  sendFusionBranchMessage,
-} from "@agent-native/core/server";
+import { createFusionAgentFeed } from "@agent-native/core/server";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { assertAccess } from "@agent-native/core/sharing";
 import { and, eq } from "drizzle-orm";
@@ -14,6 +11,7 @@ import { nanoid } from "nanoid";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import { runFusionAgent } from "../server/lib/app-runs.js";
 import { isFullAppBuildingEnabled } from "../server/lib/full-app-lab.js";
 import "../server/db/index.js";
 import { readFusionApp } from "../shared/full-app.js";
@@ -75,7 +73,7 @@ export default defineAction({
       agent: "Builder",
       agentCallId: `fusion-${nanoid(10)}`,
     });
-    const result = await sendFusionBranchMessage({
+    const result = await runFusionAgent({ designId, kind: "interact-chat" }, {
       projectId: fusionApp.projectId,
       branchName: fusionApp.branchName,
       prompt,
