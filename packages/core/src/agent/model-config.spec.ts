@@ -203,13 +203,18 @@ describe("agent model config catalog", () => {
       "grok-code-fast",
       "qwen3-coder",
       "kimi-k2-5",
-      "deepseek-v4-pro",
       "deepseek-v4-1-flash",
       "deepseek-v3-1",
       "z-ai-glm-4-5",
       "z-ai-glm-5-1",
       "z-ai-glm-5-3-flash",
     ]);
+    expect(BUILDER_MODEL_CONFIG.supportedModels).not.toContain(
+      "deepseek-v4-pro",
+    );
+    expect(AI_SDK_MODEL_CONFIG.openrouter.supportedModels).toContain(
+      "deepseek/deepseek-v4-pro",
+    );
     expect(BUILDER_MODEL_CONFIG.supportedModels).not.toContain(
       "claude-opus-4-8",
     );
