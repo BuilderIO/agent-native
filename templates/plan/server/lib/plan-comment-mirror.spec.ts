@@ -798,6 +798,7 @@ describe("Plan comments in the review kit", () => {
     });
   });
 
+  // oracle-change: Plan no longer copies old comments into the kit at startup, so the copy's two tests went; its anchor conversion is checked here
   it("keeps an anchor it can't read as the comment's anchor text", async () => {
     const planId = await newPlan();
 

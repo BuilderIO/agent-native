@@ -478,6 +478,7 @@ describe("Clips comments in the review kit", () => {
           updatedAt: "2026-10-01T09:00:00.000Z",
         })),
       );
+    // oracle-change: Clips no longer copies old comments into the kit at startup, so the copy's test went and this one seeds the kit itself
     await mirrorReviewComments(
       { resourceType: "recording", resourceId: "rec-old-copies" },
       (await clipsRowsInFull("rec-old-copies")).map((row) => ({
