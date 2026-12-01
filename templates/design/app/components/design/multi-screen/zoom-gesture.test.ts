@@ -6,6 +6,7 @@ import {
   MAX_ZOOM_FACTOR_PER_FRAME,
   MOUSE_WHEEL_NOTCH_PX,
   panAfterSurfaceLeftShift,
+  panAfterWindowResize,
   resolveExternalZoomAnchor,
   resolveZoomGestureDevice,
   ZOOM_STEP_PER_NOTCH,
@@ -219,5 +220,26 @@ describe("panAfterSurfaceLeftShift", () => {
     const pan = { x: 12, y: 34 };
     expect(panAfterSurfaceLeftShift(pan, 0)).toBe(pan);
     expect(panAfterSurfaceLeftShift(pan, Number.NaN)).toBe(pan);
+  });
+});
+
+describe("panAfterWindowResize", () => {
+  it("keeps the point at the centre of the view centred", () => {
+    const desktop = { width: 1440, height: 900 };
+    const phone = { width: 390, height: 844 };
+    const narrow = panAfterWindowResize({ x: 500, y: 40 }, desktop, phone);
+    expect(narrow).toEqual({ x: -25, y: 12 });
+    expect(panAfterWindowResize(narrow, phone, desktop)).toEqual({
+      x: 500,
+      y: 40,
+    });
+  });
+
+  it("is a no-op for an unchanged or unmeasured surface", () => {
+    const pan = { x: 12, y: 34 };
+    const size = { width: 800, height: 600 };
+    expect(panAfterWindowResize(pan, size, size)).toBe(pan);
+    expect(panAfterWindowResize(pan, { width: 0, height: 0 }, size)).toBe(pan);
+    expect(panAfterWindowResize(pan, size, { width: 0, height: 0 })).toBe(pan);
   });
 });

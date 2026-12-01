@@ -204,8 +204,12 @@ export function sameComposerDraft(
   );
 }
 
+export interface ComposerFocusOptions {
+  preventScroll?: boolean;
+}
+
 export interface TiptapComposerHandle {
-  focus(): void;
+  focus(options?: ComposerFocusOptions): void;
   /** Add a file through the same attachment pipeline as paste and drop. */
   addAttachment(file: File): Promise<unknown>;
   /** Insert text through the editor's normal input path. */
@@ -220,7 +224,11 @@ export interface TiptapComposerHandle {
    * `text.slice(start, end)`; one that overlaps another or crosses a line
    * break stays text.
    */
-  setText(text: string, references?: readonly ComposerTextReference[]): void;
+  setText(
+    text: string,
+    references?: readonly ComposerTextReference[],
+    options?: ComposerFocusOptions,
+  ): void;
   /** Submit replacement text with the current attachments and context, without editing the draft on failure. */
   submitWithText(text: string): Promise<boolean>;
   /** Submit the current draft as if the person pressed send. */
@@ -234,6 +242,7 @@ export interface TiptapComposerHandle {
     start: number,
     end?: number,
     direction?: ComposerTextSelection["direction"],
+    options?: ComposerFocusOptions,
   ): void;
   dismissPopover(): boolean;
 }
@@ -1611,6 +1620,7 @@ export function isComposerEditorUsable<T extends { isDestroyed?: boolean }>(
 
 export function focusComposerEditorWhenVisible(
   editor: Editor | null | undefined,
+  options?: ComposerFocusOptions,
 ): void {
   if (!isComposerEditorUsable(editor)) return;
   const dom = editor.view.dom;
@@ -1627,13 +1637,18 @@ export function focusComposerEditorWhenVisible(
       }
       if (isInsideHiddenShell(dom)) return;
       disconnect();
-      if (isComposerEditorUsable(editor)) editor.commands.focus("end");
+      if (isComposerEditorUsable(editor))
+        editor.commands.focus("end", focusScroll(options));
     });
     editor.on("destroy", disconnect);
     observer.observe(dom);
     return;
   }
-  editor.commands.focus("end");
+  editor.commands.focus("end", focusScroll(options));
+}
+
+function focusScroll(options: ComposerFocusOptions | undefined) {
+  return { scrollIntoView: !options?.preventScroll };
 }
 
 export function createTiptapComposerExtensions(
@@ -2269,6 +2284,7 @@ function ModelSelector({
   // The model menu sits above its trigger, but the reply box extends further up than the trigger
   // does, so a 6px offset let the menu cover the box. On open, clear the whole
   // composer root instead of only the button.
+  const [modelMenuSide, setModelMenuSide] = useState<"top" | "bottom">("top");
   const [modelMenuOffset, setModelMenuOffset] = useState(6);
   // The space above the trigger is what the menu may occupy. A menu taller than that overflows back
   // over the reply box (re-measured at 102px of overlap with a hit test landing
@@ -2278,19 +2294,32 @@ function ModelSelector({
     null,
   );
   const modelTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const modelMenuRef = useRef<HTMLDivElement | null>(null);
   // Measured on every open, whichever path opened it: the keyboard and screen-reader path flips the
   // controlled `open` prop with a bare click, so Radix's onOpenChange never fires for it.
   const measureModelMenuRoom = useCallback(() => {
     const trigger = modelTriggerRef.current;
     if (!trigger) return;
     const root = trigger.closest(".agent-composer-root");
+    const triggerRect = trigger.getBoundingClientRect();
     const room = modelMenuRoom({
-      triggerTop: trigger.getBoundingClientRect().top,
+      triggerTop: triggerRect.top,
+      triggerBottom: triggerRect.bottom,
       composerTop: root ? root.getBoundingClientRect().top : null,
+      viewportHeight: window.innerHeight,
+      menuHeight: modelMenuRef.current?.scrollHeight ?? null,
     });
+    setModelMenuSide(room.side);
     setModelMenuOffset(room.offset);
     setModelMenuMaxHeight(room.maxHeight);
   }, []);
+  const measureMountedModelMenu = useCallback(
+    (menu: HTMLDivElement | null) => {
+      modelMenuRef.current = menu;
+      if (menu) measureModelMenuRoom();
+    },
+    [measureModelMenuRoom],
+  );
   const handleModelMenuOpenChange = (next: boolean) => {
     setPickerOpen(next);
     if (next) measureModelMenuRoom();
@@ -3029,7 +3058,8 @@ function ModelSelector({
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent
-        side="top"
+        ref={measureMountedModelMenu}
+        side={modelMenuSide}
         align="end"
         sideOffset={modelMenuOffset}
         collisionPadding={8}
@@ -4742,18 +4772,18 @@ function TiptapComposerSurface({
 
   useImperativeHandle(focusRef, () => {
     const handle: TiptapComposerHandle = {
-      focus() {
+      focus(options) {
         if (
           !isComposerEditorUsable(editor) ||
           callsBeforeEditorRef.current.length > 0
         ) {
-          callsBeforeEditorRef.current.push((latest) => latest.focus());
+          callsBeforeEditorRef.current.push((latest) => latest.focus(options));
           return;
         }
         // An editor inside a hidden session shell cannot take focus, and
         // nothing re-runs this when the shell is shown. Focus on the first
         // size change.
-        focusComposerEditorWhenVisible(editor);
+        focusComposerEditorWhenVisible(editor, options);
       },
       addAttachment(file: File) {
         return addAttachmentForCurrentScope(file);
@@ -4819,18 +4849,18 @@ function TiptapComposerSurface({
         popoverStateRef.current = state;
         setPopover(state);
       },
-      setText(text: string, references?: readonly ComposerTextReference[]) {
+      setText(text, references, options) {
         if (
           !isComposerEditorUsable(editor) ||
           callsBeforeEditorRef.current.length > 0
         ) {
           callsBeforeEditorRef.current.push((latest) =>
-            latest.setText(text, references),
+            latest.setText(text, references, options),
           );
           return;
         }
         editor.commands.setContent(plainTextToDoc(text, textChips(references)));
-        editor.commands.focus("end");
+        editor.commands.focus("end", focusScroll(options));
         const trimmed = editor.getText({ blockSeparator: "\n" }).trim();
         setEditorHasText(trimmed.length > 0);
         updateSlotReferences([]);
@@ -4927,13 +4957,13 @@ function TiptapComposerSurface({
             anchor === head ? "none" : anchor > head ? "backward" : "forward",
         };
       },
-      setSelection(start, end = start, direction = "none") {
+      setSelection(start, end = start, direction = "none", options) {
         if (
           !isComposerEditorUsable(editor) ||
           callsBeforeEditorRef.current.length > 0
         ) {
           callsBeforeEditorRef.current.push((latest) =>
-            latest.setSelection(start, end, direction),
+            latest.setSelection(start, end, direction, options),
           );
           return;
         }
@@ -4942,7 +4972,7 @@ function TiptapComposerSurface({
         const boundedEnd = Math.max(1, Math.min(end, maxPosition));
         const anchor = direction === "backward" ? boundedEnd : boundedStart;
         const head = direction === "backward" ? boundedStart : boundedEnd;
-        editor.commands.focus();
+        editor.commands.focus(null, focusScroll(options));
         editor.view.dispatch(
           editor.state.tr.setSelection(
             TextSelection.create(editor.state.doc, anchor, head),
@@ -5373,7 +5403,7 @@ function TiptapComposerSurface({
       const ed = editor;
       if (isComposerEditorUsable(ed)) {
         ed.commands.clearContent();
-        ed.commands.focus("end");
+        ed.commands.focus("end", { scrollIntoView: false });
         setEditorHasText(false);
         resetComposerRuntimeState();
       }
@@ -6212,7 +6242,7 @@ function TiptapComposerSurface({
           cancelActiveVoice();
           cancelScheduledDraftPersist();
           ed.commands.clearContent();
-          ed.commands.focus("end");
+          ed.commands.focus("end", { scrollIntoView: false });
           setEditorHasText(false);
           setSlotReferences((current) =>
             current.filter(

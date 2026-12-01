@@ -1098,9 +1098,17 @@ function AgentPanelInner({
     setActiveCliTab(id);
   }, []);
 
+  const panelRootRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.code !== "KeyW" || e.metaKey || e.shiftKey) return;
+      if (
+        !(e.target instanceof Node) ||
+        !panelRootRef.current?.contains(e.target)
+      ) {
+        return;
+      }
       const isCloseAll = e.ctrlKey && e.altKey;
       const isCloseOne = isMac
         ? e.ctrlKey && !e.altKey
@@ -1253,7 +1261,6 @@ function AgentPanelInner({
   );
 
   const [headerMenuOpen, setHeaderMenuOpen] = useState(false);
-  const panelRootRef = useRef<HTMLDivElement>(null);
   const panelWidth = useElementInlineSize(panelRootRef);
   // Only the docked sidebar trades its tabs for a switcher; full-page chat keeps them.
   const sidebarTabLayout = headerHost

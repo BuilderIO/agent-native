@@ -33,16 +33,30 @@ export interface BuildDesignSnapshotOptions {
 
 type SnapshotDatabase = Pick<ReturnType<typeof getDb>, "select">;
 
-function parseDesignData(data?: string | null): Record<string, unknown> {
-  if (!data) return {};
-  try {
-    const parsed = JSON.parse(data);
-    return parsed && typeof parsed === "object" && !Array.isArray(parsed)
-      ? parsed
-      : {};
-  } catch {
-    return {};
+export class InvalidDesignSnapshotDataError extends Error {
+  constructor(designId: string) {
+    super(
+      `Design "${designId}" has invalid data JSON. Its applied tweaks cannot be read, so the snapshot would silently drop them; repair the design data before exporting.`,
+    );
+    this.name = "InvalidDesignSnapshotDataError";
   }
+}
+
+function parseDesignData(
+  designId: string,
+  data?: string | null,
+): Record<string, unknown> {
+  if (!data) return {};
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(data);
+  } catch {
+    throw new InvalidDesignSnapshotDataError(designId);
+  }
+  if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+    return parsed as Record<string, unknown>;
+  }
+  throw new InvalidDesignSnapshotDataError(designId);
 }
 
 export async function buildDesignSnapshot(
@@ -95,7 +109,7 @@ export async function buildDesignSnapshot(
     return a.filename.localeCompare(b.filename);
   });
 
-  const data = parseDesignData(designData);
+  const data = parseDesignData(designId, designData);
   const tweaks: TweakDefinition[] = Array.isArray(
     (data as { tweaks?: unknown }).tweaks,
   )
