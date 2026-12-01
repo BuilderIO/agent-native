@@ -882,21 +882,25 @@ async function runSession() {
         await modeSelect.click();
         await page.getByRole("option", { name: "Hex", exact: true }).click();
       }
-      await hex.fill(iteration % 2 ? "2563EB" : "DC2626");
+      const hexValue = iteration % 2 ? "2563EB" : "DC2626";
+      await hex.fill(hexValue);
       await hex.press("Enter");
-      const applied = (await hex.inputValue())
-        .toUpperCase()
-        .includes(iteration % 2 ? "2563EB" : "DC2626");
       await page.keyboard.press("Escape");
       await page.waitForTimeout(1500);
+      const applied = await heading.evaluate((el, hex) => {
+        const expected = el.ownerDocument.createElement("span").style;
+        expected.color = `#${hex}`;
+        return getComputedStyle(el).color === expected.color;
+      }, hexValue);
       // Choosing Hex rewrites an OKLCH color as a history step of its own, so
       // undo until the heading is back to the color it started with.
       for (let undo = 0; undo < 3; undo += 1) {
         await page.keyboard.press("ControlOrMeta+z");
         await page.waitForTimeout(1500);
-        if ((await heading.evaluate(computedColor)) === originalColor) break;
+        if ((await heading.evaluate(computedColor)) === originalColor)
+          return applied;
       }
-      return applied;
+      return false;
     });
     await page.keyboard.press("Escape");
     await page.keyboard.press("Escape");
