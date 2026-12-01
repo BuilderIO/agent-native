@@ -150,6 +150,7 @@ function readRenderedLayerInfo(
               parentLayout: {
                 ...base.parentLayout,
                 display: parentComputed.display,
+                direction: parentComputed.direction,
               },
             }
           : {}),
