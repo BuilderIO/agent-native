@@ -4,6 +4,7 @@ import { ReactNodeViewRenderer } from "@tiptap/react";
 import { defaultMarkdownSerializer } from "prosemirror-markdown";
 
 import { AudioBlock } from "./AudioBlock";
+import { blankMediaWithoutReact } from "./media-without-react";
 
 export interface ContentAudioOptions {
   HTMLAttributes: Record<string, unknown>;
@@ -128,6 +129,10 @@ export const AudioNode = Node.create<ContentAudioOptions>({
 
   addNodeView() {
     return ReactNodeViewRenderer(AudioBlock);
+  },
+
+  addProseMirrorPlugins() {
+    return [blankMediaWithoutReact(this.name)];
   },
 
   addStorage() {
