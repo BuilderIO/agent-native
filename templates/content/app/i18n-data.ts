@@ -11,6 +11,8 @@ import {
   discussionMessages,
   discussionMessagesByLocale,
 } from "./discussion-messages";
+import { formCanvasMessagesByLocale } from "./form-canvas-messages";
+import { formShareMessagesByLocale } from "./form-share-messages";
 import { importMessagesByLocale } from "./import-messages";
 import { linkCardMessagesByLocale } from "./link-card-messages";
 import { pageCheckMessagesByLocale } from "./page-check-messages";
@@ -974,6 +976,8 @@ const editorPropertiesMessages = {
   noMatchingPropertyTypes: "No matching property types",
   typeChangeUnavailable:
     "Property type changes are unavailable to protect existing values.",
+  propertyChangedElsewhere:
+    "This property changed somewhere else, so your change wasn't saved. Its latest settings are showing now.",
   notMappedToBuilder: "Not mapped to Builder.",
   onlyBlocksPropertyWarning:
     "This is the only blocks property present in this object type. This will delete the main content (body) for all objects of this type.",
@@ -2616,6 +2620,8 @@ const enUS = {
   clipEmbed: clipEmbedMessagesByLocale["en-US"],
   analyticsChart: analyticsChartMessagesByLocale["en-US"],
   linkCard: linkCardMessagesByLocale["en-US"],
+  formCanvas: formCanvasMessagesByLocale["en-US"],
+  formShare: formShareMessagesByLocale["en-US"],
   pageChecks: pageCheckMessagesByLocale["en-US"],
   backlinks: backlinkMessagesByLocale["en-US"],
   designScreen: designScreenMessagesByLocale["en-US"],
@@ -2687,6 +2693,8 @@ function mergeMessages(overrides: PartialMessages): Messages {
     clipEmbed: enUS.clipEmbed,
     analyticsChart: enUS.analyticsChart,
     linkCard: enUS.linkCard,
+    formCanvas: enUS.formCanvas,
+    formShare: enUS.formShare,
     pageChecks: enUS.pageChecks,
     backlinks: enUS.backlinks,
     designScreen: enUS.designScreen,
@@ -3216,6 +3224,8 @@ function mergeMessagesForLocale(
     clipEmbed: clipEmbedMessagesByLocale[locale],
     analyticsChart: analyticsChartMessagesByLocale[locale],
     linkCard: linkCardMessagesByLocale[locale],
+    formCanvas: formCanvasMessagesByLocale[locale],
+    formShare: formShareMessagesByLocale[locale],
     pageChecks: pageCheckMessagesByLocale[locale],
     backlinks: backlinkMessagesByLocale[locale],
     designScreen: designScreenMessagesByLocale[locale],

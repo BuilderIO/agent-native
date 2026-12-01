@@ -863,6 +863,65 @@ describe("DatabaseView UI regressions", () => {
     expect(updateViewMutation.mutateAsync).not.toHaveBeenCalled();
   });
 
+  it("adds a linked view's Form tab to the block, never to its collection", async () => {
+    vi.useFakeTimers();
+    const editorial = createDatabaseView("Editorial", "editorial");
+    const onViewConfigChange = vi.fn();
+    const { QueryClientProvider } = await import("@tanstack/react-query");
+    act(() => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <AppToolkitProvider>
+            <MemoryRouter>
+              <RouteProbe />
+              <TooltipProvider>
+                <DatabaseView
+                  databaseId="database-1"
+                  databaseDocumentId="document-1"
+                  renderMode="inline"
+                  linkedViews={{
+                    key: "linked-collection-1",
+                    viewConfig: {
+                      activeViewId: editorial.id,
+                      views: [editorial],
+                    },
+                    onViewConfigChange,
+                  }}
+                />
+              </TooltipProvider>
+            </MemoryRouter>
+          </AppToolkitProvider>
+        </QueryClientProvider>,
+      );
+    });
+    await act(async () => {
+      await Promise.resolve();
+      await vi.advanceTimersByTimeAsync(400);
+    });
+    const addView = container.querySelector<HTMLElement>(
+      'button[aria-label="Add collection view"]',
+    );
+    if (!addView) throw new Error("The linked view has no Add view button.");
+    await mousePointerDown(addView);
+    const formType = findButtonByText(document.body, "Form");
+    if (!formType) throw new Error("New view offers no Form type.");
+
+    await act(async () => {
+      formType.click();
+      await Promise.resolve();
+      await vi.advanceTimersByTimeAsync(400);
+    });
+    expect(onViewConfigChange).toHaveBeenCalledWith(
+      expect.objectContaining({
+        views: [
+          expect.objectContaining({ id: editorial.id }),
+          expect.objectContaining({ type: "form" }),
+        ],
+      }),
+    );
+    expect(updateViewMutation.mutateAsync).not.toHaveBeenCalled();
+  });
+
   // oracle-change(templates/content/app/components/editor/database/DatabaseView.error-toasts.test.tsx): the Sort button opened a menu of fields; it now opens a panel like Filter's, holding the sorts and their field picker
   it("opens the toolbar's Sort and Filter panels with a click", async () => {
     await renderDatabaseView();
@@ -2468,6 +2527,74 @@ describe("DatabaseView UI regressions", () => {
 
     await mousePointerDown(trigger);
     expect(menuItem("editor.comment")).toBeDefined();
+  });
+
+  it("adds a board group from the column it last read, so an older read is refused", async () => {
+    const shift: DocumentProperty = {
+      definition: {
+        id: "shift",
+        databaseId: "database-1",
+        name: "Shift",
+        type: "select",
+        visibility: "always_show",
+        options: {
+          options: [
+            { id: "day", name: "Day", color: "blue" },
+            { id: "night", name: "Night", color: "purple" },
+          ],
+        },
+        position: 0,
+        createdAt: "2026-01-01T00:00:00.000Z",
+        updatedAt: "2026-01-01T00:00:00.000Z",
+      },
+      value: null,
+      editable: true,
+    };
+    const view = createDatabaseView(
+      "Board",
+      "board",
+      { groupByPropertyId: "shift" },
+      "board",
+    );
+    databaseResponse.database.viewConfig = {
+      activeViewId: view.id,
+      views: [view],
+      sorts: view.sorts,
+      filters: view.filters,
+      columnWidths: view.columnWidths,
+    };
+    databaseResponse.properties = [shift];
+    await renderDatabaseView();
+    const input = container.querySelector<HTMLInputElement>(
+      '[aria-label="New board group name"]',
+    );
+    if (!input) throw new Error("The board has no new group field.");
+
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )?.set?.call(input, "Swing");
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    await act(async () => {
+      input.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+      );
+    });
+
+    expect(benignMutation.mutateAsync).toHaveBeenCalledWith(
+      expect.objectContaining({
+        id: "shift",
+        name: "Shift",
+        expectedName: "Shift",
+        expectedType: "select",
+        expectedOptions: [
+          { id: "day", name: "Day" },
+          { id: "night", name: "Night" },
+        ],
+      }),
+    );
   });
 
   it("offers no page link or comment on a workspace's row, which opens the workspace", async () => {

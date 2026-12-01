@@ -1180,6 +1180,8 @@ const editor = {
     noMatchingPropertyTypes: "Keine passenden Immobilientypen",
     typeChangeUnavailable:
       "Der Eigenschaftstyp kann zum Schutz bestehender Werte nicht geändert werden.",
+    propertyChangedElsewhere:
+      "Diese Eigenschaft wurde an anderer Stelle geändert, daher wurde deine Änderung nicht gespeichert. Jetzt werden ihre neuesten Einstellungen angezeigt.",
     notMappedToBuilder: "Nicht dem Builder zugeordnet.",
     onlyBlocksPropertyWarning:
       "Dies ist die einzige Blockeigenschaft, die in diesem Objekttyp vorhanden ist. Dadurch wird der Hauptinhalt (Body) für alle Objekte dieses Typs gelöscht.",

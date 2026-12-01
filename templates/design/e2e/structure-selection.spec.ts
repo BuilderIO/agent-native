@@ -365,6 +365,32 @@ test.describe("keyboard selection traversal", () => {
     ).toBe("Kid Two");
   });
 
+  test("Tab and Shift+Tab select siblings after a canvas click", async ({
+    app,
+    page,
+  }) => {
+    await openSeeded(app);
+    const kid = await app.pagePoint(72, 105);
+    await page.keyboard.down(MOD);
+    await page.mouse.click(kid.x, kid.y);
+    await page.keyboard.up(MOD);
+    await expect.poll(() => app.selectedLayers()).toEqual(["Kid One"]);
+
+    await page.keyboard.press("Tab");
+    await expect.poll(() => app.selectedLayers()).toEqual(["Kid Two"]);
+    await page.keyboard.press("Shift+Tab");
+    await expect.poll(() => app.selectedLayers()).toEqual(["Kid One"]);
+
+    const search = page.locator('[data-layers-panel-action="search"]');
+    const collapse = page.locator('[data-layers-panel-action="collapse"]');
+    await search.focus();
+    await page.keyboard.press("Tab");
+    await expect(collapse).toBeFocused();
+    await page.keyboard.press("Shift+Tab");
+    await expect(search).toBeFocused();
+    await expect.poll(() => app.selectedLayers()).toEqual(["Kid One"]);
+  });
+
   test("Shift+Tab selects the previous sibling", async ({ app, page }) => {
     const id = await newDesign(app);
     await openEditor(page, id);
