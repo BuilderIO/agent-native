@@ -7001,7 +7001,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         if (NON_SELECTABLE_TAGS.indexOf(node.tagName.toLowerCase()) !== -1) {
           return;
         }
-        var target = selectionTargetForHit(node);
+        var target = selectionTargetForHit(node, deep);
         if (target && scope) {
           if (scope.contains(target)) {
             target = containerScopeAncestor(target, scope);
@@ -7009,21 +7009,24 @@ export const editorChromeBridgeScript: string = `"use strict";
             return;
           }
         }
-        if (!target || target === scope || isDocumentRootElement(target) || isBoardRootMarqueeSurface(target) || isOverlayElement(target) || isLayerInteractionBlocked(target) || seen.has(target) || isTemplateCloneElement(target, templateSiblingsByParent) || isPaddedAwayFromView(target)) {
+        if (!target || target === scope || isDocumentRootElement(target) || isBoardRootMarqueeSurface(target) || isOverlayElement(target) || isLayerInteractionBlocked(target) || seen.has(target)) {
           return;
         }
         seen.add(target);
+        if (isTemplateCloneElement(target, templateSiblingsByParent) || !isMarqueeCandidateVisible(target)) {
+          return;
+        }
         elements.push(target);
       });
       return elements;
     }
-    function isPaddedAwayFromView(el) {
-      var rect = el.getBoundingClientRect();
-      if (rect.width >= MIN_SELECTABLE_EXTENT_PX && rect.height >= MIN_SELECTABLE_EXTENT_PX) {
-        return false;
+    function isMarqueeCandidateVisible(el) {
+      var hasVisibilityCheck = typeof el.checkVisibility === "function";
+      if (hasVisibilityCheck && el.checkVisibility({ visibilityProperty: true, checkVisibilityCSS: true })) {
+        return true;
       }
       var cs = window.getComputedStyle(el);
-      return cs.display === "none" || cs.visibility === "hidden";
+      return cs.visibility === "visible" && (cs.display === "contents" || !hasVisibilityCheck && hasLayoutBox(el));
     }
     function readSelectablePoint(raw) {
       if (raw === void 0 || raw === null) return null;
@@ -12395,7 +12398,7 @@ export const editorChromeBridgeScript: string = `"use strict";
     function rectsIntersect(a, b) {
       return a.left <= b.right && a.right >= b.left && a.top <= b.bottom && a.bottom >= b.top;
     }
-    function postElementMarqueeSelect(elements, additive, e, final, infoCache, lightInfoCache) {
+    function postElementMarqueeSelect(elements, additive, modifiers, final, infoCache, lightInfoCache) {
       function lightInfo(el) {
         if (!lightInfoCache) return getLightElementInfo(el, true);
         var cached = lightInfoCache.get(el);
@@ -12421,11 +12424,11 @@ export const editorChromeBridgeScript: string = `"use strict";
           }),
           intent: {
             additive,
-            range: Boolean(e && e.shiftKey),
+            range: Boolean(modifiers?.shiftKey),
             source: "marquee",
-            shiftKey: Boolean(e && e.shiftKey),
-            metaKey: Boolean(e && e.metaKey),
-            ctrlKey: Boolean(e && e.ctrlKey),
+            shiftKey: Boolean(modifiers?.shiftKey),
+            metaKey: Boolean(modifiers?.metaKey),
+            ctrlKey: Boolean(modifiers?.ctrlKey),
             final: final === true
           }
         },
@@ -12434,6 +12437,7 @@ export const editorChromeBridgeScript: string = `"use strict";
     }
     function updateMarqueeSelection(e, final) {
       if (!activeMarqueeSelection) return;
+      var { shiftKey, metaKey, ctrlKey, selectedBefore, passiveBefore } = activeMarqueeSelection;
       var rect = marqueeRectFromPoints(
         activeMarqueeSelection.startX,
         activeMarqueeSelection.startY,
@@ -12447,7 +12451,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       marqueeSelectionOverlay.style.height = rect.height + "px";
       if (!activeMarqueeSelection.candidates) {
         var collected = collectSelectableElements(
-          activeMarqueeSelection.deep,
+          metaKey || ctrlKey,
           activeMarqueeSelection.scope
         );
         activeMarqueeSelection.candidates = collected;
@@ -12466,10 +12470,9 @@ export const editorChromeBridgeScript: string = `"use strict";
           hitElements.push(candidates[index]);
         }
       }
-      var { additive, selectedBefore, passiveBefore } = activeMarqueeSelection;
       paintMarqueeSelection(
-        hitElements[hitElements.length - 1] || (additive ? selectedBefore : null),
-        additive ? (selectedBefore ? [selectedBefore] : []).concat(
+        hitElements[hitElements.length - 1] || (shiftKey ? selectedBefore : null),
+        shiftKey ? (selectedBefore ? [selectedBefore] : []).concat(
           passiveBefore,
           hitElements
         ) : hitElements
@@ -12482,8 +12485,8 @@ export const editorChromeBridgeScript: string = `"use strict";
       activeMarqueeSelection.lastReportedElements = hitElements;
       postElementMarqueeSelect(
         hitElements,
-        activeMarqueeSelection.additive,
-        e,
+        shiftKey,
+        activeMarqueeSelection,
         final,
         activeMarqueeSelection.infoCache,
         activeMarqueeSelection.lightInfoCache
@@ -12494,7 +12497,6 @@ export const editorChromeBridgeScript: string = `"use strict";
       if (activeTextEditEl && !exitStaleTextEditSession()) return;
       clearActiveMarqueeSelection();
       var events = dragEventNames(e);
-      var additive = Boolean(e && e.shiftKey);
       var selectedBefore = selectedEl;
       var passiveBefore = passiveSelectionEls;
       function onCancel() {
@@ -12570,8 +12572,9 @@ export const editorChromeBridgeScript: string = `"use strict";
       activeMarqueeSelection = {
         startX: e.clientX,
         startY: e.clientY,
-        additive,
-        deep: Boolean(e && (e.metaKey || e.ctrlKey)),
+        shiftKey: Boolean(e.shiftKey),
+        metaKey: Boolean(e.metaKey),
+        ctrlKey: Boolean(e.ctrlKey),
         scope: scope || null,
         selectedBefore,
         passiveBefore,
@@ -14737,6 +14740,14 @@ export const editorChromeBridgeScript: string = `"use strict";
     }
     function insertPlainTextAtSelection(text) {
       if (!text) return false;
+      var lines = text.split(/\\r\\n|\\r|\\n/);
+      for (var i = 0; i < lines.length; i += 1) {
+        if (i > 0 && !insertLineBreak()) return false;
+        if (lines[i] && !insertTextRunAtSelection(lines[i])) return false;
+      }
+      return true;
+    }
+    function insertTextRunAtSelection(text) {
       if (document.queryCommandSupported && document.queryCommandSupported("insertText")) {
         var executed = false;
         try {
@@ -14758,13 +14769,27 @@ export const editorChromeBridgeScript: string = `"use strict";
       selection.addRange(range);
       return textNode.isConnected === true;
     }
+    function selectionPreservesNewlines() {
+      var node = window.getSelection()?.anchorNode;
+      var el = node && node.nodeType === 1 ? node : node?.parentElement;
+      if (!el) return false;
+      return /^(pre|pre-wrap|pre-line|break-spaces)$/.test(
+        window.getComputedStyle(el).whiteSpace
+      );
+    }
     function insertLineBreak() {
-      if (document.queryCommandSupported && document.queryCommandSupported("insertText")) {
-        document.execCommand("insertText", false, "\\n");
-        return;
+      if (selectionPreservesNewlines()) return insertTextRunAtSelection("\\n");
+      if (document.queryCommandSupported && document.queryCommandSupported("insertLineBreak")) {
+        var executed = false;
+        try {
+          executed = document.execCommand("insertLineBreak") === true;
+        } catch (_err) {
+          executed = false;
+        }
+        if (executed) return true;
       }
       var selection = window.getSelection ? window.getSelection() : null;
-      if (!selection || selection.rangeCount === 0) return;
+      if (!selection || selection.rangeCount === 0) return false;
       var range = selection.getRangeAt(0);
       range.deleteContents();
       var br = document.createElement("br");
@@ -20865,6 +20890,10 @@ export const editorChromeBridgeScript: string = `"use strict";
         lastPointerClientY = ev.clientY;
         var rawDx = controllerMove.gesture.canvasDelta.x;
         var rawDy = controllerMove.gesture.canvasDelta.y;
+        var lockedAxes = {
+          x: ev.shiftKey && rawDx === 0,
+          y: ev.shiftKey && rawDy === 0
+        };
         var nextLeft = originLeft + rawDx;
         var nextTop = originTop + rawDy;
         var snapBypass = ignoreAutoLayoutHeld(ev) || isPlatformPrimaryChord(ev);
@@ -20878,7 +20907,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           snapCandidateRects,
           SNAP_THRESHOLD_PX * chromeLineScale(),
           isGroupDrag,
-          ev.shiftKey ? { x: rawDx === 0, y: rawDy === 0 } : null
+          lockedAxes
         ) : { dx: 0, dy: 0, guides: [], spacingGuides: [], measurements: [] };
         if (window.__DND_DEBUG)
           dndLog("snap:tick", {
@@ -20894,31 +20923,34 @@ export const editorChromeBridgeScript: string = `"use strict";
         nextTop += snapResult.dy / dragElOffsetScaleY;
         var appliedDx = nextLeft - originLeft;
         var appliedDy = nextTop - originTop;
-        var groupAppliedDx = appliedDx;
-        var groupAppliedDy = appliedDy;
+        var gridOriginLeft = originLeft;
+        var gridOriginTop = originTop;
         if (isGroupDrag) {
-          var groupOriginLeft = Infinity;
-          var groupOriginTop = Infinity;
           memberStates.forEach(function(state) {
-            groupOriginLeft = Math.min(groupOriginLeft, state.originLeft);
-            groupOriginTop = Math.min(groupOriginTop, state.originTop);
+            gridOriginLeft = Math.min(gridOriginLeft, state.originLeft);
+            gridOriginTop = Math.min(gridOriginTop, state.originTop);
           });
-          var guideClaimsX = snapResult.guides.some(function(guide) {
-            return guide.orientation === "vertical";
-          });
-          var guideClaimsY = snapResult.guides.some(function(guide) {
-            return guide.orientation === "horizontal";
-          });
-          if (!guideClaimsX) {
-            groupAppliedDx = quantizeToLayoutGrid(groupOriginLeft + appliedDx) - groupOriginLeft;
-          }
-          if (!guideClaimsY) {
-            groupAppliedDy = quantizeToLayoutGrid(groupOriginTop + appliedDy) - groupOriginTop;
-          }
+        }
+        function hasSnapGuide(orientation) {
+          return snapResult.guides.some(
+            (guide) => guide.orientation === orientation
+          ) || snapResult.spacingGuides.some(
+            (guide) => guide.orientation === orientation
+          );
+        }
+        if (!snapBypass && !lockedAxes.x && !snapResult.dx && !hasSnapGuide("vertical")) {
+          appliedDx = quantizeToLayoutGrid(gridOriginLeft + appliedDx) - gridOriginLeft;
+        }
+        if (!snapBypass && !lockedAxes.y && !snapResult.dy && !hasSnapGuide("horizontal")) {
+          appliedDy = quantizeToLayoutGrid(gridOriginTop + appliedDy) - gridOriginTop;
         }
         memberStates.forEach(function(state) {
-          state.el.style.left = (isGroupDrag ? Math.round(state.originLeft + groupAppliedDx) : quantizeToLayoutGrid(state.originLeft + appliedDx)) + "px";
-          state.el.style.top = (isGroupDrag ? Math.round(state.originTop + groupAppliedDy) : quantizeToLayoutGrid(state.originTop + appliedDy)) + "px";
+          state.el.style.left = Math.round(
+            lockedAxes.x ? state.originLeft : state.originLeft + appliedDx
+          ) + "px";
+          state.el.style.top = Math.round(
+            lockedAxes.y ? state.originTop : state.originTop + appliedDy
+          ) + "px";
         });
         if (!isGroupDrag && !duplicatedForDrag) {
           postLiveDragPosition(dragEl, true);
@@ -23990,9 +24022,11 @@ export const editorChromeBridgeScript: string = `"use strict";
       }
       function onPaste(ev) {
         ev.preventDefault();
-        insertPlainTextAtSelection(
-          ev.clipboardData && ev.clipboardData.getData("text/plain") || ""
-        );
+        var text = ev.clipboardData?.getData("text/plain") || "";
+        var inlineText = text.length >= 32768 && !hasTextCharacters(target) && /[\\r\\n]/.test(text) && window.getComputedStyle(target).whiteSpace === "pre-wrap" ? text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\\r\\n?/g, "\\n").replace(/\\n$/, '<br><br data-an-text-paste-placeholder="true">') : "";
+        if (!inlineText || !document.execCommand("insertHTML", false, inlineText)) {
+          insertPlainTextAtSelection(text);
+        }
         scheduleTextEditingChromeUpdate();
       }
       function onInput() {

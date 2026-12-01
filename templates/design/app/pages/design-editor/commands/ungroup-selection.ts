@@ -2,6 +2,7 @@ import type { CodeLayerNode, CodeLayerTreeNode } from "@shared/code-layer";
 import { applyVisualEdit, buildCodeLayerProjection } from "@shared/code-layer";
 import type { Dispatch, RefObject, SetStateAction } from "react";
 import { toast } from "sonner";
+import type * as Y from "yjs";
 
 import { trace } from "@/components/design/design-trace";
 import type { ElementInfo } from "@/components/design/types";
@@ -10,6 +11,18 @@ import {
   codeLayerPatchMessage,
   elementInfoFromCodeLayerNode,
 } from "@/pages/design-editor/code-layer-state";
+import {
+  captureContentUndoStackTop,
+  captureYjsUndoStackTop,
+  stampContentHistorySelectionAfter,
+  stampLocalContentHistorySelectionAfter,
+  stampYjsUndoSelection,
+  stampYjsUndoSelectionAfter,
+  type ContentHistoryChange,
+  type ContentHistoryEntry,
+  type ContentHistorySelectionAfterMap,
+  type YjsUndoSelectionSnapshot,
+} from "@/pages/design-editor/history";
 import { buildActiveFileNodeIdSet } from "@/pages/design-editor/selection-state";
 import type { DesignFile } from "@/pages/design-editor/types";
 
@@ -38,6 +51,7 @@ export interface UngroupSelectionArgs {
       historyBeforeContent?: string;
       updatedAt?: string;
       clipboardMutation?: ClipboardContentMutationPublication;
+      selectionBefore?: YjsUndoSelectionSnapshot;
     },
   ) => ApplyLocalContentUpdateResult;
   canEditDesign: boolean;
@@ -52,8 +66,13 @@ export interface UngroupSelectionArgs {
       }
     >
   >;
+  contentHistorySelectionAfterRef: RefObject<ContentHistorySelectionAfterMap>;
+  contentUndoStackRef: RefObject<ContentHistoryEntry[]>;
+  localContentUndoStackRef: RefObject<ContentHistoryChange[]>;
   files: DesignFile[];
   getFreshActiveContent: () => string;
+  overviewSelectedScreenIds: string[];
+  selectedElement: ElementInfo | null;
   selectedLayerIdsState: string[];
   sendRuntimeLayerSemanticHandoff: (
     operation: "group" | "ungroup" | "auto-layout",
@@ -67,6 +86,7 @@ export interface UngroupSelectionArgs {
   setSelectedElement: Dispatch<SetStateAction<ElementInfo | null>>;
   setSelectedLayerIdsState: Dispatch<SetStateAction<string[]>>;
   t: (key: string, options?: Record<string, unknown>) => string;
+  undoManagerRef: RefObject<Y.UndoManager | null>;
 }
 
 export function runUngroupSelection({
@@ -75,13 +95,19 @@ export function runUngroupSelection({
   applyLocalContentUpdate,
   canEditDesign,
   codeLayerOwnerByNodeIdRef,
+  contentHistorySelectionAfterRef,
+  contentUndoStackRef,
+  localContentUndoStackRef,
   files,
   getFreshActiveContent,
+  overviewSelectedScreenIds,
+  selectedElement,
   selectedLayerIdsState,
   sendRuntimeLayerSemanticHandoff,
   setSelectedElement,
   setSelectedLayerIdsState,
   t,
+  undoManagerRef,
 }: UngroupSelectionArgs) {
   trace("structure", "ungroup", { layers: selectedLayerIdsState.length });
   if (!canEditDesign || !activeFile) return;
@@ -159,8 +185,19 @@ export function runUngroupSelection({
     const attrId = n.dataAttributes["data-agent-native-node-id"];
     return attrId ? releasedChildAttrIds.has(attrId) : false;
   });
+  const selectionBefore = {
+    selectedElement,
+    selectedLayerIds: selectedLayerIdsState,
+  };
+  const undoStackTop = captureYjsUndoStackTop(undoManagerRef.current);
+  const contentUndoStackTop = captureContentUndoStackTop(
+    contentUndoStackRef.current,
+  );
+  const localUndoStack = localContentUndoStackRef.current;
+  const localUndoStackTop = localUndoStack[localUndoStack.length - 1];
   const publication = applyLocalContentUpdate(content, {
     forcePreviewFullDocument: true,
+    selectionBefore,
   });
   if (publication.status !== "accepted") return;
   const acceptedProjection = projectAcceptedSource(publication, source);
@@ -169,14 +206,34 @@ export function runUngroupSelection({
       mapAcceptedSelectionNode(publication, acceptedProjection, node),
     )
     .filter((node): node is NonNullable<typeof node> => node !== null);
-  if (releasedNodes.length > 0) {
-    setSelectedLayerIdsState(releasedNodes.map((n) => n.id));
-    const lastReleasedNode = releasedNodes[releasedNodes.length - 1];
-    if (lastReleasedNode) {
-      setSelectedElement(elementInfoFromCodeLayerNode(lastReleasedNode));
-    }
-  } else {
-    setSelectedElement(null);
-    setSelectedLayerIdsState([]);
-  }
+  const lastReleasedNode = releasedNodes.slice(-1).pop();
+  const selectionAfter = {
+    selectedElement: lastReleasedNode
+      ? elementInfoFromCodeLayerNode(lastReleasedNode)
+      : null,
+    selectedLayerIds: releasedNodes.map((node) => node.id),
+  };
+  setSelectedLayerIdsState(selectionAfter.selectedLayerIds);
+  setSelectedElement(selectionAfter.selectedElement);
+  stampYjsUndoSelection(undoManagerRef.current, undoStackTop, selectionBefore);
+  stampYjsUndoSelectionAfter(
+    undoManagerRef.current,
+    publication.yjsHistoryRecorded === true,
+    selectionAfter,
+  );
+  stampContentHistorySelectionAfter(
+    contentUndoStackRef.current,
+    contentHistorySelectionAfterRef.current,
+    contentUndoStackTop,
+    {
+      activeFileId: activeFile.id,
+      overviewSelectedScreenIds,
+      selectedLayerIds: selectionAfter.selectedLayerIds,
+    },
+  );
+  stampLocalContentHistorySelectionAfter(
+    localContentUndoStackRef.current,
+    localUndoStackTop,
+    selectionAfter,
+  );
 }

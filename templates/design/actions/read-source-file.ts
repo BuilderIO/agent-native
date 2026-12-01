@@ -1,11 +1,13 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, fail } from "@agent-native/core/action";
 import { z } from "zod";
 
 import {
   findSourceWorkspaceFile,
+  loadSelectedSourceWorkspaceFile,
   readLiveSourceFile,
   resolveSourceWorkspace,
 } from "../server/source-workspace.js";
+import { SOURCE_FILE_NOT_FOUND_ERROR_CODE } from "../shared/save-conflict.js";
 
 export default defineAction({
   description:
@@ -28,9 +30,7 @@ export default defineAction({
   requiresAuth: false,
   http: { method: "GET" },
   run: async ({ designId, path, fileId }) => {
-    const workspace = await resolveSourceWorkspace(designId, {
-      includeContent: true,
-    });
+    const workspace = await resolveSourceWorkspace(designId);
     if (fileId && workspace.boardFileId && fileId === workspace.boardFileId) {
       return {
         designId,
@@ -52,7 +52,14 @@ export default defineAction({
         },
       };
     }
-    const file = findSourceWorkspaceFile(workspace.files, { fileId, path });
+    const entry = findSourceWorkspaceFile(workspace.files, { fileId, path });
+    const file = await loadSelectedSourceWorkspaceFile(entry);
+    if (!file) {
+      fail(`Source file id "${entry.id}" not found.`, {
+        statusCode: 404,
+        errorCode: SOURCE_FILE_NOT_FOUND_ERROR_CODE,
+      });
+    }
     const live = await readLiveSourceFile(file);
     return {
       designId,

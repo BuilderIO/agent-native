@@ -5,10 +5,12 @@ import { closeDbExec, type DbExec } from "@agent-native/core/db";
 import { runWithRequestContext } from "@agent-native/core/server/request-context";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
+import { BOARD_FILENAME } from "../../shared/board-file.js";
 import {
   COMPONENT_DELETE_CHECKPOINT_LABEL,
   createDesignChatBeginningSnapshot,
   createDesignVersionSnapshot,
+  listDesignVersions,
   readDesignVersionFile,
   readDesignVersionSnapshot,
   restoreDesignVersion,
@@ -663,5 +665,23 @@ describe("retention", () => {
       const snapshot = await snapshotOf("retention", id);
       expect(snapshot.files).toHaveLength(1);
     }
+  });
+});
+
+describe("the version list", () => {
+  it("does not count the board file as a screen", async () => {
+    await seedDesign(exec, "board-count", [
+      ...screens(2),
+      { filename: BOARD_FILENAME, content: "<body></body>" },
+    ]);
+    const { id } = await checkpoint("board-count");
+
+    const { versions } = await asOwner(() =>
+      listDesignVersions("board-count", 10),
+    );
+    expect(versions.find((version) => version.id === id)).toMatchObject({
+      fileCount: 3,
+      screenCount: 2,
+    });
   });
 });
