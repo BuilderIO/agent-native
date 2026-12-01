@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, fail } from "@agent-native/core/action";
 import { resolveAccess } from "@agent-native/core/sharing";
 import { z } from "zod";
 
@@ -43,6 +43,7 @@ export default defineAction({
   schema: z.object({
     id: z.string().describe("Design ID to export"),
   }),
+  mcpTool: "search",
   run: trackZipExportFailures(async ({ id }, ctx, facts) => {
     const access = await resolveAccess("design", id);
     if (!access) throw new Error(`Design not found: ${id}`);
@@ -82,11 +83,20 @@ export default defineAction({
 
     zip.file(`${METADATA_ARCHIVE_DIR}/README.md`, readme);
 
+    const archivePaths = new Map<string, string>();
     for (const [index, file] of exportFiles.entries()) {
       const filename = safeArchivePath(
         file.filename,
         `design-file-${index + 1}.txt`,
       );
+      const previous = archivePaths.get(filename);
+      if (previous !== undefined) {
+        fail(
+          `Cannot export design: "${previous}" and "${file.filename}" both map to the same archive path "${filename}".`,
+          { errorCode: "export_archive_path_collision", statusCode: 422 },
+        );
+      }
+      archivePaths.set(filename, file.filename);
       const content =
         file.fileType === "html"
           ? injectSavedTweakStyle(

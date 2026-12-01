@@ -1272,6 +1272,7 @@ export default {
     signInToRequestAccessTitle: "سجّل الدخول لطلب الوصول",
     signInToRequestAccessDescription:
       "سجّل الدخول أو أنشئ حسابًا لطلب الوصول من المالك.",
+    designLoadFailed: "تعذر تحميل هذا التصميم.",
     accessCheckFailed: "تعذر التحقق من الوصول إلى هذا التصميم.",
     retryAccessCheck: "إعادة المحاولة",
     saveAsTemplate: "حفظ كقالب…",
@@ -1300,6 +1301,10 @@ export default {
       help: "مساعدة",
       docs: "المستندات",
       joinDiscord: "انضم إلى Discord",
+    },
+    versionHistory: {
+      loadListError: "تعذّر تحميل سجل الإصدارات",
+      loadVersionError: "تعذّر تحميل هذا الإصدار",
     },
     fileMenu: {
       pendingEditsBlocked:

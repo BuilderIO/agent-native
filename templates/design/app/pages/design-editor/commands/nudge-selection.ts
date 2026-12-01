@@ -121,18 +121,22 @@ export function resolveNudgeTarget(
         selectedElement?.sourceId === target.layerId ||
         selectedElement?.sourceId === target.node.id,
     ) ??
-    selectedLayerTargets[0];
-  return (
-    (selectedLayerTarget
-      ? renderedElementInfoByLayerKey.get(
-          `${selectedLayerTarget.fileId}:${selectedLayerTarget.layerId}`,
-        )
-      : undefined) ??
-    (selectedElement?.selector
-      ? selectedElement
-      : selectedLayerTarget?.elementInfo) ??
-    null
-  );
+    (selectedLayerTargets.length > 0 ? selectedLayerTargets[0] : undefined);
+  const selected = selectedElement?.selector ? selectedElement : null;
+  if (!selectedLayerTarget) return selected;
+  const { fileId, layerId, elementInfo } = selectedLayerTarget;
+  const rendered = renderedElementInfoByLayerKey.get(`${fileId}:${layerId}`);
+  if (!rendered) return selected ?? elementInfo;
+  const flexDirection = elementInfo.parentLayout?.flexDirection;
+  if (rendered.parentLayout?.flexDirection || !flexDirection) {
+    return rendered;
+  }
+  const parentDisplay = rendered.parentDisplay ?? elementInfo.parentDisplay;
+  return {
+    ...rendered,
+    ...(parentDisplay !== undefined ? { parentDisplay } : {}),
+    parentLayout: { ...rendered.parentLayout, flexDirection },
+  };
 }
 
 export function runNudgeSelection(
@@ -482,7 +486,16 @@ export function runNudgeSelection(
       ) ??
       resolveCodeLayerNodeFromElementInfo(patch.projection, selectedElement);
     if (movedNode) {
-      setSelectedElement(elementInfoFromCodeLayerNode(movedNode));
+      const movedElement = elementInfoFromCodeLayerNode(movedNode);
+      setSelectedElement({
+        ...movedElement,
+        ...(nudgeTarget.parentDisplay !== undefined
+          ? { parentDisplay: nudgeTarget.parentDisplay }
+          : {}),
+        ...(nudgeTarget.parentLayout !== undefined
+          ? { parentLayout: nudgeTarget.parentLayout }
+          : {}),
+      });
       setSelectedLayerIdsState([movedNode.id]);
     }
     return;

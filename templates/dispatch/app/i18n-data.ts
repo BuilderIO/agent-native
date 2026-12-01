@@ -272,6 +272,8 @@ const enUS = {
       rejectedFix:
         "Reinstall the Slack app and save its new bot token, or connect the workspace with Add to Slack.",
       rejected: "Rejected",
+      sharedRejected:
+        "The bot token this server provides doesn't work, so connect the workspace with Add to Slack.",
     },
     managed: {
       connectionChecked: "Slack connection checked",
@@ -1529,6 +1531,8 @@ export const messagesByLocale = {
           rejectedFix:
             "请重新安装 Slack 应用并保存新的机器人令牌，或通过“添加到 Slack”连接工作区。",
           rejected: "已拒绝",
+          sharedRejected:
+            "此服务器提供的机器人令牌无法使用，请通过“添加到 Slack”连接工作区。",
         },
         managed: {
           connectionChecked: "Slack 连接已检查",
@@ -2011,6 +2015,8 @@ export const messagesByLocale = {
           rejectedFix:
             "Reinstala la app de Slack y guarda su nuevo token de bot, o conecta el espacio de trabajo con «Añadir a Slack».",
           rejected: "Rechazado",
+          sharedRejected:
+            "El token de bot que ofrece este servidor no funciona, así que conecta el espacio de trabajo con «Añadir a Slack».",
         },
         managed: {
           connectionChecked: "Conexión de Slack comprobada",
@@ -2510,6 +2516,8 @@ export const messagesByLocale = {
           rejectedFix:
             "Réinstallez l'app Slack et enregistrez son nouveau jeton de bot, ou connectez l'espace de travail avec « Ajouter à Slack ».",
           rejected: "Refusé",
+          sharedRejected:
+            "Le jeton de bot fourni par ce serveur ne fonctionne pas : connectez l'espace de travail avec « Ajouter à Slack ».",
         },
         managed: {
           connectionChecked: "Connexion Slack vérifiée",
@@ -3002,6 +3010,8 @@ export const messagesByLocale = {
           rejectedFix:
             "Installiere die Slack-App neu und speichere ihr neues Bot-Token oder verbinde den Workspace über „Zu Slack hinzufügen“.",
           rejected: "Abgelehnt",
+          sharedRejected:
+            "Das Bot-Token, das dieser Server bereitstellt, funktioniert nicht. Verbinde den Workspace über „Zu Slack hinzufügen“.",
         },
         managed: {
           connectionChecked: "Slack-Verbindung geprüft",
@@ -3488,6 +3498,8 @@ export const messagesByLocale = {
           rejectedFix:
             "Slack アプリを再インストールして新しいボットトークンを保存するか、「Slack に追加」でワークスペースを接続してください。",
           rejected: "拒否済み",
+          sharedRejected:
+            "このサーバーが提供するボットトークンは使えません。「Slack に追加」でワークスペースを接続してください。",
         },
         managed: {
           connectionChecked: "Slack 接続を確認しました",
@@ -3967,6 +3979,8 @@ export const messagesByLocale = {
           rejectedFix:
             "Slack 앱을 다시 설치하고 새 봇 토큰을 저장하거나, 'Slack에 추가'로 워크스페이스를 연결하세요.",
           rejected: "거부됨",
+          sharedRejected:
+            "이 서버가 제공하는 봇 토큰이 작동하지 않습니다. 'Slack에 추가'로 워크스페이스를 연결하세요.",
         },
         managed: {
           connectionChecked: "Slack 연결을 확인했습니다",
@@ -4451,6 +4465,8 @@ export const messagesByLocale = {
           rejectedFix:
             "Reinstale o app do Slack e salve o novo token do bot, ou conecte o workspace com “Adicionar ao Slack”.",
           rejected: "Rejeitado",
+          sharedRejected:
+            "O token do bot fornecido por este servidor não funciona. Conecte o workspace com “Adicionar ao Slack”.",
         },
         managed: {
           connectionChecked: "Conexão do Slack verificada",
@@ -4932,6 +4948,8 @@ export const messagesByLocale = {
           rejectedFix:
             "Slack ऐप को फिर से इंस्टॉल करें और उसका नया बॉट टोकन सहेजें, या “Slack में जोड़ें” से वर्कस्पेस कनेक्ट करें।",
           rejected: "अस्वीकृत",
+          sharedRejected:
+            "इस सर्वर का दिया गया बॉट टोकन काम नहीं करता, इसलिए “Slack में जोड़ें” से वर्कस्पेस कनेक्ट करें।",
         },
         managed: {
           connectionChecked: "Slack कनेक्शन की जाँच पूरी हुई",
@@ -5436,6 +5454,8 @@ export const messagesByLocale = {
           rejectedFix:
             'أعد تثبيت تطبيق Slack واحفظ رمز البوت الجديد، أو اربط مساحة العمل عبر "إضافة إلى Slack".',
           rejected: "مرفوض",
+          sharedRejected:
+            'رمز البوت الذي يوفّره هذا الخادم لا يعمل، لذا اربط مساحة العمل عبر "إضافة إلى Slack".',
         },
         managed: {
           connectionChecked: "تم التحقق من اتصال Slack",

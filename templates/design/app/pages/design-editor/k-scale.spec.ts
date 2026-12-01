@@ -146,7 +146,7 @@ describe("applyKScaleStyleChanges", () => {
       for (const [property, value] of Object.entries(change.styles)) {
         const patch = applyScopedVisualStyleEdit({
           content: legacyContent,
-          target: { nodeId: resolved.node.id },
+          target: { selector: resolved.node.path },
           property,
           value,
           upperBoundPx: null,

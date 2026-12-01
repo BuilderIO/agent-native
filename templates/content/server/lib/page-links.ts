@@ -130,3 +130,19 @@ export async function clearPageLinks(
       );
   }
 }
+
+export async function clearPageNames(
+  db: Database,
+  documentIds: string[],
+): Promise<void> {
+  for (let at = 0; at < documentIds.length; at += IDS_AT_ONCE) {
+    await db
+      .delete(schema.pageNames)
+      .where(
+        inArray(
+          schema.pageNames.documentId,
+          documentIds.slice(at, at + IDS_AT_ONCE),
+        ),
+      );
+  }
+}

@@ -1310,6 +1310,8 @@ const messages = {
     connectStorage:
       "Use Builder.io storage (free tier storage + AI) or S3-compatible storage before stitching recordings.",
     created: "Stitched recording created",
+    timeout:
+      "Combining recordings timed out. Try shorter recordings or try again.",
     failed: "Failed to stitch recordings",
     noOtherRecordings: "No other recordings available.",
     combineOrder: "Combine order",

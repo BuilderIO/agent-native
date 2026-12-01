@@ -3,6 +3,18 @@
 All notable user-facing changes to Clips are documented here. Open it any time
 from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-11-27
+
+### Improved
+
+- Moving a recording to trash now removes it from the library right away instead of after a few seconds.
+
+## 2026-11-26
+
+### Improved
+
+- Library's filters now live in the Filter menu, where each filter reads as a line joined by "and" or "or", and lines can be grouped and dragged into order. The Filter button counts your filters and lists them when you hover it, in place of the row of chips under the toolbar.
+
 ## 2026-11-24
 
 ### Added
@@ -1320,20 +1332,5 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 - Organization brand logos now upload to configured file storage so they persist and render in share emails
 - Saved Clips now resume from the last uploaded byte after an interruption and promptly show when another retry is needed.
 - Stopped agent runs no longer leave generated workflow cards spinning indefinitely.
-
-## 2026-07-26
-
-### Fixed
-
-- Long agent chat turns now finish instead of stopping partway — they run on the durable background worker rather than being cut off by the hosting request limit.
-- Recordings no longer get stuck on 'Uploading' — uploads now hold a renewable lease, can resume after a dropped connection, and stalled uploads report a clear failure instead of spinning.
-
-## 2026-07-25
-
-### Improved
-
-- App branding now uses the product name without the Agent-Native prefix.
-- Settings navigation now keeps Manage agent as a dedicated linked destination at the bottom.
-- Two-Clip emails now include a concise summary generated securely through your Agent Chat.
 
 For the full list of updates, see the [changelog folder](./changelog/).
