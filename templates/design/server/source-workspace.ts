@@ -12,6 +12,7 @@ import { assertAccess, resolveAccess } from "@agent-native/core/sharing";
 import { and, eq, inArray, isNull, sql } from "drizzle-orm";
 
 import { isBoardFile } from "../shared/board-file.js";
+import { restoreSignedCanvasImageUrls } from "../shared/canvas-image-url.js";
 import {
   ensureCodeLayerNodeIdsInHtml,
   reconcileIntroducedIdsInHtml,
@@ -558,8 +559,12 @@ export async function prepareInlineSourceEdit(args: {
 }
 
 export async function writeInlineSourceFile(
-  args: Parameters<typeof writeInlineSourceFileContent>[0],
+  input: Parameters<typeof writeInlineSourceFileContent>[0],
 ): ReturnType<typeof writeInlineSourceFileContent> {
+  const args = {
+    ...input,
+    content: restoreSignedCanvasImageUrls(input.content),
+  };
   return writeWithLegacyEmailFrameTypes({
     designId: args.designId,
     markedFileIds:
@@ -1032,8 +1037,15 @@ export type InlineSourceBatchCollaborationFileStatus = {
 };
 
 export async function writeInlineSourceFilesBatch(
-  args: Parameters<typeof writeInlineSourceFilesBatchContent>[0],
+  input: Parameters<typeof writeInlineSourceFilesBatchContent>[0],
 ): ReturnType<typeof writeInlineSourceFilesBatchContent> {
+  const args = {
+    ...input,
+    files: input.files.map((entry) => ({
+      ...entry,
+      content: restoreSignedCanvasImageUrls(entry.content),
+    })),
+  };
   return writeWithLegacyEmailFrameTypes({
     designId: args.designId,
     markedFileIds: args.files.flatMap(({ file }) =>
