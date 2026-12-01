@@ -541,7 +541,7 @@ describe("a stopped leased run's completion", () => {
       (error, context) => {
         captures.push({
           phase: context.tags.phase,
-          message: (error as Error)?.message,
+          message: (error as Error).message,
         });
       },
     );
