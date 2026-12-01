@@ -71,6 +71,53 @@ export const interactCaptureBridgeScript: string = `"use strict";
     return \`\${SOURCE_EQUIVALENT_SELECTOR_PREFIX}\${parts.join(" > ")}\`;
   }
 
+  // shared/canvas-image-url.ts
+  var CANVAS_IMAGE_ROUTE = "/api/canvas-image";
+  var ATTRS = \`(?:"[^"]*"|'[^']*'|[^>"'])*\`;
+  var MARKUP_RE = new RegExp(
+    \`<!--[\\\\s\\\\S]*?-->|<script\\\\b[\\\\s\\\\S]*?<\\\\/script\\\\s*>|(<style\\\\b\${ATTRS}>)([\\\\s\\\\S]*?)(<\\\\/style\\\\s*>)|<([a-zA-Z][^\\\\s/>]*)(\${ATTRS})>\`,
+    "gi"
+  );
+  var RESTORE_RE = new RegExp(
+    \`(https?:\\\\/\\\\/[^\\\\s"'()<>\\\\/]+)?(?:\\\\/[^\\\\s"'()<>?\\\\/]+)*\${CANVAS_IMAGE_ROUTE.replace(/[.*+?^\${}()|[\\]\\\\\\/]/g, "\\\\$&")}\\\\?src=([^&\\\\s"'()<>]*)&(amp;)?w=\\\\d+(?:&(?:amp;)?u=[\\\\w-]+&(?:amp;)?exp=\\\\d+&(?:amp;)?t=[\\\\w-]+)?\`,
+    "g"
+  );
+  function restoreCanvasImageUrls(html, origin) {
+    if (!html.includes(CANVAS_IMAGE_ROUTE)) return html;
+    return html.replace(
+      RESTORE_RE,
+      (match, matchedOrigin, encoded, amp) => {
+        if (matchedOrigin !== void 0 && matchedOrigin !== origin) return match;
+        return restoreMatch(match, encoded, amp);
+      }
+    );
+  }
+  function restoreMatch(match, encoded, amp) {
+    let original;
+    try {
+      original = decodeURIComponent(encoded);
+    } catch {
+      return match;
+    }
+    return amp ? escapeAttrUrl(original) : original;
+  }
+  var ATTR_URL_ESCAPES = {
+    "&": "&amp;",
+    '"': "&quot;",
+    "'": "&#39;",
+    "<": "&lt;",
+    ">": "&gt;",
+    " ": "&#32;",
+    "	": "&#9;",
+    "\\n": "&#10;",
+    "\\f": "&#12;",
+    "\\r": "&#13;"
+  };
+  function escapeAttrUrl(value) {
+    return value.replace(/[&"'<> \\t\\n\\f\\r]/g, (c) => ATTR_URL_ESCAPES[c] ?? c);
+  }
+  var SCRIPT_CLOSE = ["</", "script>"].join("");
+
   // shared/export-image-source.ts
   var EXPORT_IMAGE_NATURAL_WIDTH = "data-agent-native-export-image-natural-width";
   function isResponsiveExportImage(image) {
@@ -82,6 +129,48 @@ export const interactCaptureBridgeScript: string = `"use strict";
       clone.setAttribute(EXPORT_IMAGE_NATURAL_WIDTH, String(source.naturalWidth));
     }
     clone.removeAttribute("srcset");
+  }
+  async function decodeExportImage(image, signal) {
+    signal.throwIfAborted();
+    let onAbort;
+    try {
+      await Promise.race([
+        image.decode(),
+        new Promise((_resolve, reject) => {
+          onAbort = () => reject(signal.reason);
+          signal.addEventListener("abort", onAbort, { once: true });
+        })
+      ]);
+    } finally {
+      signal.removeEventListener("abort", onAbort);
+    }
+  }
+  function canvasImageOrigin(document2) {
+    return document2.querySelector("script[data-agent-native-canvas-image-bootstrap]")?.getAttribute("data-origin") ?? void 0;
+  }
+  async function resolveExportImageSource(image, source, signal) {
+    const naturalWidth = image.getAttribute(EXPORT_IMAGE_NATURAL_WIDTH);
+    if (naturalWidth === null) {
+      image.removeAttribute("srcset");
+      return;
+    }
+    const width = Number(naturalWidth);
+    if (!Number.isFinite(width) || width <= 0) {
+      throw new Error("Responsive export image is not ready.");
+    }
+    const intrinsic = new Image();
+    intrinsic.src = source;
+    await decodeExportImage(intrinsic, signal);
+    const density = intrinsic.naturalWidth / width;
+    if (!Number.isFinite(density) || density <= 0) {
+      throw new Error("Responsive export image dimensions are unavailable.");
+    }
+    image.removeAttribute("src");
+    const srcsetSource = source.replace(
+      /[ \\t\\n\\f\\r]/g,
+      (character) => \`%\${character.charCodeAt(0).toString(16).padStart(2, "0")}\`
+    );
+    image.setAttribute("srcset", \`\${srcsetSource} \${density}x\`);
   }
 
   // shared/item-at.ts
@@ -264,6 +353,501 @@ export const interactCaptureBridgeScript: string = `"use strict";
     return { ok: true, html, nodeCount };
   }
 
+  // shared/srcset.ts
+  function parseSrcset(value) {
+    const candidates = [];
+    let position = 0;
+    while (position < value.length) {
+      while (position < value.length && /[\\s,]/.test(value[position]))
+        position += 1;
+      if (position >= value.length) break;
+      const urlStart = position;
+      while (position < value.length && !/\\s/.test(value[position]))
+        position += 1;
+      let url = value.slice(urlStart, position);
+      const hasTrailingSeparator = url.endsWith(",");
+      while (url.endsWith(",")) url = url.slice(0, -1);
+      let descriptor = "";
+      if (!hasTrailingSeparator) {
+        while (position < value.length && /\\s/.test(value[position]))
+          position += 1;
+        const descriptorStart = position;
+        let parentheses = 0;
+        while (position < value.length) {
+          const character = value[position];
+          if (character === "(") parentheses += 1;
+          if (character === ")" && parentheses > 0) parentheses -= 1;
+          if (character === "," && parentheses === 0) break;
+          position += 1;
+        }
+        descriptor = value.slice(descriptorStart, position).trim();
+        if (value[position] === ",") position += 1;
+      }
+      if (url) candidates.push({ url, descriptor });
+    }
+    return candidates;
+  }
+
+  // app/components/design/bridge/runtime-snapshot-resources.ts
+  async function inlineRuntimeSnapshotResources(html, maxSerializedRequestBytes) {
+    var resourceAbortController = new AbortController();
+    var resourceSignal = resourceAbortController.signal;
+    var resourceState = { timedOut: false, budgetExceeded: false };
+    var resourceTimeoutSignal = AbortSignal.timeout(15e3);
+    resourceTimeoutSignal.addEventListener(
+      "abort",
+      function() {
+        resourceState.timedOut = true;
+        resourceAbortController.abort();
+      },
+      { once: true }
+    );
+    var parsed = new DOMParser().parseFromString(
+      restoreCanvasImageUrls(html, canvasImageOrigin(document)),
+      "text/html"
+    );
+    var resourceData = /* @__PURE__ */ new Map();
+    var resourceRequests = /* @__PURE__ */ new Map();
+    var totalBytes = 0;
+    var maxResourceBytes = 4e6;
+    var maxTotalBytes = 8e6;
+    var failures = (parsed.documentElement.getAttribute(
+      "data-agent-native-export-resource-failures"
+    ) || "").split(",").filter(Boolean);
+    var complete = failures.length === 0;
+    function markFailure(reason) {
+      complete = false;
+      if (!failures.includes(reason)) failures.push(reason);
+    }
+    async function readBoundedBody(response) {
+      if (!response.body) return new Blob([]);
+      var reader = response.body.getReader();
+      var chunks = [];
+      var resourceBytes = 0;
+      try {
+        for (; ; ) {
+          var result = await reader.read();
+          if (result.done) break;
+          var chunk = result.value;
+          if (resourceBytes + chunk.byteLength > maxResourceBytes || totalBytes + chunk.byteLength > maxTotalBytes) {
+            resourceState.budgetExceeded = true;
+            markFailure("export-resource-size-limit");
+            try {
+              await reader.cancel();
+            } catch {
+              markFailure("resource-cancel");
+            }
+            resourceAbortController.abort();
+            return null;
+          }
+          resourceBytes += chunk.byteLength;
+          totalBytes += chunk.byteLength;
+          chunks.push(
+            chunk.buffer.slice(
+              chunk.byteOffset,
+              chunk.byteOffset + chunk.byteLength
+            )
+          );
+        }
+      } finally {
+        reader.releaseLock();
+      }
+      return new Blob(chunks, {
+        type: response.headers.get("content-type") || ""
+      });
+    }
+    function cssCodeMask(css) {
+      var mask = new Uint8Array(css.length);
+      for (var index = 0; index < css.length; index += 1) {
+        var character = css[index];
+        if (character === "/" && css[index + 1] === "*") {
+          var commentEnd = css.indexOf("*/", index + 2);
+          index = commentEnd < 0 ? css.length : commentEnd + 1;
+        } else if (character === "'" || character === '"') {
+          var quote = character;
+          for (index += 1; index < css.length; index += 1) {
+            if (css[index] === "\\\\") index += 1;
+            else if (css[index] === quote) break;
+          }
+        } else if (character === "\\\\") {
+          index += 1;
+        } else {
+          mask[index] = 1;
+        }
+      }
+      return mask;
+    }
+    function cssNameCharacter(character) {
+      return !!character && /[\\w-\\\\]/.test(character);
+    }
+    function findCssUrlTokens(css) {
+      var codeMask = cssCodeMask(css);
+      var tokens = [];
+      for (var index = 0; index < css.length; index += 1) {
+        if (!codeMask[index] || css.slice(index, index + 3).toLowerCase() !== "url" || cssNameCharacter(css[index - 1]) || css[index + 3] !== "(") {
+          continue;
+        }
+        var quote = "";
+        var end = -1;
+        for (var cursor = index + 4; cursor < css.length; cursor += 1) {
+          var character = css[cursor];
+          if (character === "/" && css[cursor + 1] === "*") {
+            var commentEnd = css.indexOf("*/", cursor + 2);
+            if (commentEnd < 0) break;
+            cursor = commentEnd + 1;
+          } else if (quote) {
+            if (character === "\\\\") cursor += 1;
+            else if (character === quote) quote = "";
+          } else if (character === "'" || character === '"') {
+            quote = character;
+          } else if (character === "\\\\") {
+            cursor += 1;
+          } else if (character === ")") {
+            end = cursor + 1;
+            break;
+          }
+        }
+        if (end < 0) continue;
+        var value = css.slice(index + 4, end - 1).trim();
+        if (value.startsWith("'") || value.startsWith('"')) {
+          var valueQuote = value[0];
+          var valueEnd = -1;
+          for (var valueIndex = 1; valueIndex < value.length; valueIndex += 1) {
+            if (value[valueIndex] === "\\\\") valueIndex += 1;
+            else if (value[valueIndex] === valueQuote) {
+              valueEnd = valueIndex;
+              break;
+            }
+          }
+          if (valueEnd < 0 || value.slice(valueEnd + 1).trim()) continue;
+          value = value.slice(1, valueEnd);
+        } else {
+          value = value.replace(/\\/\\*[\\s\\S]*?\\*\\//g, "").trim();
+        }
+        if (value) tokens.push({ start: index, end, value });
+        index = end - 1;
+      }
+      return tokens;
+    }
+    async function resourceDataUrl(rawUrl, baseUrl) {
+      var url;
+      try {
+        url = new URL(rawUrl, baseUrl);
+      } catch {
+        markFailure("resource-url-invalid");
+        return null;
+      }
+      if (url.protocol === "data:" || rawUrl.startsWith("#")) return rawUrl;
+      if (url.protocol !== "http:" && url.protocol !== "https:" && url.protocol !== "blob:") {
+        markFailure("resource-protocol-unsupported");
+        return null;
+      }
+      var resourceKind = /\\.(?:woff2?|ttf|otf)(?:$|\\?)/i.test(url.pathname) ? "font" : /\\.(?:png|jpe?g|gif|webp|avif|svg)(?:$|\\?)/i.test(url.pathname) ? "image" : /\\.css(?:$|\\?)/i.test(url.pathname) ? "stylesheet" : "other";
+      var fragment = url.hash;
+      url.hash = "";
+      var key = url.href;
+      var cached = resourceData.get(key);
+      if (cached) return cached + fragment;
+      var pendingRequest = resourceRequests.get(key);
+      if (!pendingRequest) {
+        pendingRequest = (async function() {
+          try {
+            var response = await fetch(key, {
+              credentials: "same-origin",
+              signal: resourceSignal
+            });
+            if (!response.ok) throw new Error("resource unavailable");
+            var body = await readBoundedBody(response);
+            if (!body) return null;
+            var blob = body;
+            var dataUrl2 = await new Promise(function(resolve, reject) {
+              var reader = new FileReader();
+              reader.onload = function() {
+                resolve(typeof reader.result === "string" ? reader.result : "");
+              };
+              reader.onerror = function() {
+                reject(reader.error || new Error("resource encoding failed"));
+              };
+              reader.readAsDataURL(blob);
+            });
+            if (!dataUrl2) throw new Error("resource encoding failed");
+            return dataUrl2;
+          } catch {
+            markFailure(
+              resourceState.timedOut ? "resource-timeout" : resourceState.budgetExceeded ? "export-resource-size-limit" : "resource-fetch-" + resourceKind
+            );
+            return null;
+          }
+        })();
+        resourceRequests.set(key, pendingRequest);
+      }
+      try {
+        var dataUrl = await pendingRequest;
+        if (!dataUrl) return null;
+        resourceData.set(key, dataUrl);
+        return dataUrl + fragment;
+      } finally {
+        if (resourceRequests.get(key) === pendingRequest)
+          resourceRequests.delete(key);
+      }
+    }
+    async function inlineCssUrls(css, baseUrl) {
+      var matches = findCssUrlTokens(css);
+      var resourceGroups = /* @__PURE__ */ new Map();
+      var resourceKeys = [];
+      var resourceFragments = [];
+      for (var urlToken of matches) {
+        var rawUrl = urlToken.value;
+        if (!rawUrl || rawUrl.startsWith("#") || /^(?:data|about):/i.test(rawUrl)) {
+          resourceKeys.push(null);
+          resourceFragments.push("");
+          continue;
+        }
+        try {
+          var resourceUrl = new URL(rawUrl, baseUrl);
+          var fragment = resourceUrl.hash;
+          resourceUrl.hash = "";
+          var key = resourceUrl.href;
+          resourceGroups.set(key, key);
+          resourceKeys.push(key);
+          resourceFragments.push(fragment);
+        } catch {
+          var invalidKey = "invalid:" + rawUrl;
+          resourceGroups.set(invalidKey, rawUrl);
+          resourceKeys.push(invalidKey);
+          resourceFragments.push("");
+        }
+      }
+      var resourceEntries = Array.from(resourceGroups.entries());
+      var resourceResults = /* @__PURE__ */ new Map();
+      var nextResourceIndex = 0;
+      var resourceWorkers = Array.from(
+        { length: Math.min(4, resourceEntries.length) },
+        async function() {
+          while (nextResourceIndex < resourceEntries.length) {
+            var entry = itemAt(resourceEntries, nextResourceIndex++);
+            if (!entry) break;
+            resourceResults.set(
+              entry[0],
+              await resourceDataUrl(entry[1], baseUrl)
+            );
+          }
+        }
+      );
+      await Promise.all(resourceWorkers);
+      var replacements = matches.map(function(_match, index2) {
+        var key2 = resourceKeys[index2];
+        if (!key2) return null;
+        var dataUrl = resourceResults.get(key2);
+        return dataUrl ? { dataUrl: dataUrl + resourceFragments[index2] } : null;
+      });
+      var result = "";
+      var cursor = 0;
+      for (var index = 0; index < matches.length; index += 1) {
+        var match = itemAt(matches, index);
+        if (!match) break;
+        var replacement = replacements[index];
+        result += css.slice(cursor, match.start);
+        result += replacement ? 'url("' + replacement.dataUrl + '")' : css.slice(match.start, match.end);
+        cursor = match.end;
+      }
+      return result + css.slice(cursor);
+    }
+    async function inlineStylesheet(css, baseUrl, importedFrom, depth) {
+      if (depth > 8) {
+        markFailure("stylesheet-import-depth");
+        return css;
+      }
+      var codeMask = cssCodeMask(css);
+      var importExpression = /@import\\s+(?:url\\(\\s*)?(['"]?)([^'")\\s]+)\\1\\s*\\)?\\s*([^;]*);/gi;
+      var imports = Array.from(css.matchAll(importExpression)).filter(
+        function(match) {
+          var start2 = match.index;
+          return codeMask[start2] === 1 && !cssNameCharacter(css[start2 - 1]);
+        }
+      );
+      if (imports.length === 0) return inlineCssUrls(css, baseUrl);
+      var result = "";
+      var cursor = 0;
+      for (var importMatch of imports) {
+        var start = importMatch.index;
+        result += css.slice(cursor, start);
+        var rawUrl = String(importMatch[2] || "").trim();
+        if (!rawUrl || /^(?:data|about):/i.test(rawUrl)) {
+          result += importMatch[0];
+          cursor = start + importMatch[0].length;
+          continue;
+        }
+        try {
+          var importedUrl = new URL(rawUrl, baseUrl);
+          importedUrl.hash = "";
+          if (importedFrom.indexOf(importedUrl.href) !== -1) {
+            throw new Error("cyclic stylesheet import");
+          }
+          var importedResponse = await fetch(importedUrl.href, {
+            credentials: "same-origin",
+            signal: resourceSignal
+          });
+          if (!importedResponse.ok) throw new Error("stylesheet unavailable");
+          var importedBlob = await readBoundedBody(importedResponse);
+          if (!importedBlob) {
+            result += importMatch[0];
+            cursor = start + importMatch[0].length;
+            continue;
+          }
+          var importedCss = await inlineStylesheet(
+            await importedBlob.text(),
+            importedUrl.href,
+            importedFrom.concat(importedUrl.href),
+            depth + 1
+          );
+          var importedDataUrl = await new Promise(
+            function(resolve, reject) {
+              var reader = new FileReader();
+              reader.onload = function() {
+                resolve(typeof reader.result === "string" ? reader.result : "");
+              };
+              reader.onerror = function() {
+                reject(reader.error || new Error("stylesheet encoding failed"));
+              };
+              reader.readAsDataURL(
+                new Blob([importedCss], { type: "text/css;charset=utf-8" })
+              );
+            }
+          );
+          if (!importedDataUrl) throw new Error("stylesheet encoding failed");
+          var importQualifier = String(importMatch[3] || "").trim();
+          result += '@import url("' + importedDataUrl + '")' + (importQualifier ? " " + importQualifier : "") + ";";
+        } catch {
+          markFailure(
+            resourceState.timedOut ? "resource-timeout" : resourceState.budgetExceeded ? "export-resource-size-limit" : "stylesheet-import"
+          );
+          result += importMatch[0];
+        }
+        cursor = start + importMatch[0].length;
+      }
+      result += css.slice(cursor);
+      return inlineCssUrls(result, baseUrl);
+    }
+    var externalStylesheets = Array.from(
+      parsed.querySelectorAll("link[rel~='stylesheet']")
+    );
+    for (var link of externalStylesheets) {
+      var replacementStyle = parsed.createElement("style");
+      if (link.media) replacementStyle.media = link.media;
+      if (link.title) replacementStyle.title = link.title;
+      try {
+        var sheetUrl = new URL(link.getAttribute("href") || "", document.baseURI);
+        var sheetResponse = await fetch(sheetUrl.href, {
+          credentials: "same-origin",
+          signal: resourceSignal
+        });
+        if (!sheetResponse.ok) throw new Error("stylesheet unavailable");
+        var sheetBlob = await readBoundedBody(sheetResponse);
+        if (!sheetBlob) {
+          link.replaceWith(replacementStyle);
+          continue;
+        }
+        replacementStyle.textContent = await inlineStylesheet(
+          await sheetBlob.text(),
+          sheetUrl.href,
+          [sheetUrl.href],
+          0
+        );
+      } catch {
+        markFailure(
+          resourceState.timedOut ? "resource-timeout" : resourceState.budgetExceeded ? "export-resource-size-limit" : "stylesheet-link"
+        );
+      }
+      link.replaceWith(replacementStyle);
+    }
+    var styledNodes = Array.from(
+      parsed.querySelectorAll("[style], style")
+    );
+    for (var styledNode of styledNodes) {
+      if (styledNode.localName === "style") {
+        var stylesheetBaseUrl = styledNode.getAttribute("data-agent-native-stylesheet-base") || document.baseURI;
+        styledNode.removeAttribute("data-agent-native-stylesheet-base");
+        styledNode.textContent = await inlineStylesheet(
+          styledNode.textContent || "",
+          stylesheetBaseUrl,
+          [],
+          0
+        );
+      } else {
+        styledNode.setAttribute(
+          "style",
+          await inlineCssUrls(
+            styledNode.getAttribute("style") || "",
+            document.baseURI
+          )
+        );
+      }
+    }
+    var imageNodes = Array.from(
+      parsed.querySelectorAll(
+        "img[src], img[data-agent-native-export-image-natural-width], image[href], image[xlink\\\\:href]"
+      )
+    );
+    for (var image of imageNodes) {
+      var markedResponsiveImage = image.localName === "img" && image.hasAttribute("data-agent-native-export-image-natural-width");
+      var responsiveSrcset = markedResponsiveImage && !image.hasAttribute("src") ? parseSrcset(image.getAttribute("srcset") || "")[0] : null;
+      var attribute = responsiveSrcset ? "srcset" : image.hasAttribute("src") ? "src" : image.hasAttribute("href") ? "href" : "xlink:href";
+      var source = responsiveSrcset ? responsiveSrcset.url : image.getAttribute(attribute);
+      if (!source) {
+        if (markedResponsiveImage) markFailure("image-unavailable");
+        continue;
+      }
+      var dataSource = /^(?:data|about):/i.test(source) ? source : await resourceDataUrl(source, document.baseURI);
+      if (dataSource) {
+        image.setAttribute(
+          attribute,
+          responsiveSrcset ? \`\${dataSource} \${responsiveSrcset.descriptor}\` : dataSource
+        );
+      } else markFailure("image-fetch");
+      if (image.localName === "img") {
+        try {
+          if (dataSource) {
+            await resolveExportImageSource(image, dataSource, resourceSignal);
+          }
+        } catch {
+          markFailure(
+            resourceState.timedOut ? "resource-timeout" : "image-unavailable"
+          );
+        }
+      }
+    }
+    var tooLarge = failures.includes("export-resource-size-limit");
+    var outputHtml = "<!doctype html>" + parsed.documentElement.outerHTML;
+    if (maxSerializedRequestBytes !== void 0) {
+      var requestBody = JSON.stringify({
+        html: outputHtml,
+        width: Number.MAX_SAFE_INTEGER,
+        height: Number.MAX_SAFE_INTEGER,
+        scale: 4
+      });
+      tooLarge = tooLarge || new TextEncoder().encode(requestBody).byteLength > maxSerializedRequestBytes;
+      if (tooLarge && !failures.includes("export-request-size-limit")) {
+        failures.push("export-request-size-limit");
+        complete = false;
+      }
+    }
+    if (!complete) {
+      parsed.documentElement.setAttribute(
+        "data-agent-native-export-resource-failures",
+        failures.join(",")
+      );
+      outputHtml = "<!doctype html>" + parsed.documentElement.outerHTML;
+    }
+    return {
+      html: outputHtml,
+      complete,
+      ...!complete ? {
+        errorCode: tooLarge ? "export_too_large" : "export_resources_unavailable"
+      } : {}
+    };
+  }
+
   // app/components/design/bridge/interact-capture.bridge.ts
   (function() {
     if (window.__anInteractCapture) return;
@@ -272,6 +856,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
     var MARK = "agent-native:interact-mark";
     var CAPTURE = "agent-native:interact-capture";
     var READY = "agent-native:interact-capture-ready";
+    var PING = "agent-native:interact-capture-ping";
     var PICK = "agent-native:interact-pick";
     var MARK_RECT = "agent-native:interact-mark-rect";
     var CANCEL = "agent-native:interact-select-cancel";
@@ -279,6 +864,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
     var CAPTURE_ROOT = "data-agent-native-capture-root";
     var OVERLAY = "data-agent-native-interact-capture-overlay";
     var MAX_CHAIN = 64;
+    var INLINE_RESOURCE_BUDGET_BYTES = 5e6;
     var selecting = false;
     var capturing = false;
     var hoverBox = null;
@@ -356,7 +942,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
         type: PICK,
         chain: chain.map(function(el) {
           return {
-            sourceId: el.getAttribute("data-agent-native-node-id") || null,
+            sourceId: nodeIdFor(el),
             selector: buildSourceEquivalentSelector(el),
             tag: el.tagName.toLowerCase(),
             rect: rectOf(el)
@@ -455,74 +1041,85 @@ export const interactCaptureBridgeScript: string = `"use strict";
     function nodeIdFor(el) {
       return el.getAttribute("data-agent-native-node-id")?.trim() || "capture-" + hash(structuralPath(el));
     }
-    function capture(requestId, mode) {
+    function captureFailure(requestId, reason) {
+      post({ type: CAPTURE_RESULT, requestId, ok: false, reason });
+    }
+    async function capture(requestId, mode, inlineResources) {
       if (capturing) {
-        post({ type: CAPTURE_RESULT, requestId, ok: false, reason: "busy" });
+        captureFailure(requestId, "busy");
         return;
       }
       var part = mode === "part" ? marked : null;
       if (mode === "part" && !part) {
-        post({
-          type: CAPTURE_RESULT,
-          requestId,
-          ok: false,
-          reason: "nothing-picked"
-        });
+        captureFailure(requestId, "nothing-picked");
         return;
       }
       capturing = true;
       try {
-        part?.setAttribute(CAPTURE_ROOT, "");
-        var snapshot = serializeRuntimeLayerSnapshot({
-          isVisualNode: function(el) {
-            return !/^(script|style|template|noscript|link|meta|title)$/i.test(
-              el.tagName
-            ) && !isOverlay(el);
-          },
-          nodeIdFor,
-          isBridgeHeadStyle: function() {
-            return false;
-          }
-        });
-        if (!snapshot.ok) {
-          post({
-            type: CAPTURE_RESULT,
-            requestId,
-            ok: false,
-            reason: snapshot.reason
+        var snapshot;
+        var partRect = null;
+        var partNodeId = "";
+        try {
+          part?.setAttribute(CAPTURE_ROOT, "");
+          snapshot = serializeRuntimeLayerSnapshot({
+            isVisualNode: function(el) {
+              return !/^(script|style|template|noscript|link|meta|title)$/i.test(
+                el.tagName
+              ) && !isOverlay(el);
+            },
+            nodeIdFor,
+            isBridgeHeadStyle: function() {
+              return false;
+            }
           });
+          if (part) {
+            partRect = part.getBoundingClientRect();
+            partNodeId = nodeIdFor(part);
+          }
+        } finally {
+          part?.removeAttribute(CAPTURE_ROOT);
+        }
+        if (!snapshot.ok) {
+          captureFailure(requestId, snapshot.reason);
           return;
         }
-        var partRect = part ? part.getBoundingClientRect() : null;
+        var viewport = {
+          width: window.innerWidth,
+          height: window.innerHeight,
+          scrollX: window.scrollX,
+          scrollY: window.scrollY
+        };
+        var documentHeight = document.documentElement.scrollHeight;
+        var html = snapshot.html;
+        if (inlineResources) {
+          var inlined = await inlineRuntimeSnapshotResources(
+            html,
+            INLINE_RESOURCE_BUDGET_BYTES
+          );
+          if (inlined.errorCode === "export_too_large") {
+            captureFailure(requestId, "snapshot-too-large");
+            return;
+          }
+          html = inlined.html;
+        }
         post({
           type: CAPTURE_RESULT,
           requestId,
           ok: true,
-          html: snapshot.html,
-          viewport: {
-            width: window.innerWidth,
-            height: window.innerHeight,
-            scrollX: window.scrollX,
-            scrollY: window.scrollY
-          },
-          documentHeight: document.documentElement.scrollHeight,
-          ...part && partRect ? {
+          html,
+          viewport,
+          documentHeight,
+          ...partRect ? {
             part: {
-              nodeId: nodeIdFor(part),
+              nodeId: partNodeId,
               width: partRect.width,
               height: partRect.height
             }
           } : {}
         });
       } catch {
-        post({
-          type: CAPTURE_RESULT,
-          requestId,
-          ok: false,
-          reason: "snapshot-unavailable"
-        });
+        captureFailure(requestId, "snapshot-unavailable");
       } finally {
-        part?.removeAttribute(CAPTURE_ROOT);
         capturing = false;
       }
     }
@@ -530,6 +1127,10 @@ export const interactCaptureBridgeScript: string = `"use strict";
       if (event.source !== window.parent) return;
       var data = event.data;
       if (!data || typeof data.type !== "string") return;
+      if (data.type === PING) {
+        post({ type: READY });
+        return;
+      }
       if (data.type === SELECT) {
         if (data.active === true) startSelecting();
         else stopSelecting();
@@ -541,7 +1142,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
       }
       if (data.type === CAPTURE) {
         if (typeof data.requestId !== "number") return;
-        capture(data.requestId, data.mode);
+        void capture(data.requestId, data.mode, data.inlineResources === true);
       }
     });
     post({ type: READY });

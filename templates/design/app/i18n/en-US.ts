@@ -1060,8 +1060,6 @@ export default {
       unknownScreen: "That page is not part of this design.",
     },
     interactCapture: {
-      unsupportedRunningApp:
-        "Select and Capture work on HTML screens. A running app opens at its own address in Interact, where Design can't reach it. Switch to Edit to select its layers.",
       unsupportedUrlPage:
         "Select and Capture work on HTML screens. This page loads from another site, which Design can't read.",
       noScreen: "Open a screen to use Select or Capture.",

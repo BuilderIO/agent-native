@@ -1144,8 +1144,6 @@ export default {
       unknownScreen: "Cette page ne fait pas partie de ce design.",
     },
     interactCapture: {
-      unsupportedRunningApp:
-        "Sélectionner et Capturer fonctionnent sur les écrans HTML. Une application en cours d’exécution s’ouvre à sa propre adresse dans Interact, que Design ne peut pas atteindre. Passez en Modifier pour sélectionner ses calques.",
       unsupportedUrlPage:
         "Sélectionner et Capturer fonctionnent sur les écrans HTML. Cette page se charge depuis un autre site, que Design ne peut pas lire.",
       noScreen: "Ouvrez un écran pour utiliser Sélectionner ou Capturer.",

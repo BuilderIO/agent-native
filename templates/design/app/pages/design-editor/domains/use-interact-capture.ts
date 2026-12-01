@@ -11,6 +11,7 @@ import {
   INTERACT_MARK,
   INTERACT_MARK_RECT,
   INTERACT_PICK,
+  INTERACT_PING,
   INTERACT_READY,
   INTERACT_SELECT,
   parseInteractPickChain,
@@ -30,11 +31,14 @@ import {
 } from "@/hooks/useDesignHotkeys";
 import { resolveCodeLayerTargetFromBridge } from "@/pages/design-editor/code-layer-state";
 
+import type { RuntimeLayerSnapshot } from "../command-types";
 import {
   interactCaptureSupport,
-  interactFrameForMessageSource,
-  interactMarkupFrameForScreen,
-  interactMarkupFrames,
+  interactFrameForMessage,
+  interactFrameForScreen,
+  interactFrames,
+  isInteractFrame,
+  isRunningAppFrame,
   postToInteractFrame,
   requestInteractCapture,
   screenIdForInteractFrame,
@@ -128,12 +132,14 @@ export function frameRectToWindow(
   };
 }
 
+const RUNNING_APP_LAYERS_WAIT_MS = 3_000;
+
 function supportMessage(
   support: InteractCaptureSupport,
   t: Translate,
 ): string | null {
-  if (support === "running-app") {
-    return t("designEditor.interactCapture.unsupportedRunningApp");
+  if (support === "connecting") {
+    return t("designEditor.interactCapture.notLoaded");
   }
   if (support === "url-page") {
     return t("designEditor.interactCapture.unsupportedUrlPage");
@@ -164,6 +170,7 @@ export function useInteractCapture({
   getFileModel,
   selectLayer,
   setActiveFileId,
+  onRuntimeLayerSnapshot,
 }: {
   t: Translate;
   designId: string | undefined;
@@ -177,6 +184,10 @@ export function useInteractCapture({
   getFileModel: (fileId: string) => FileModel | null;
   selectLayer: (layerId: string) => void;
   setActiveFileId: (fileId: string) => void;
+  onRuntimeLayerSnapshot: (
+    fileId: string,
+    snapshot: RuntimeLayerSnapshot,
+  ) => void;
 }): InteractCaptureControls {
   const [selectActive, setSelectActive] = useState(false);
   const [capturing, setCapturing] = useState(false);
@@ -186,17 +197,35 @@ export function useInteractCapture({
   const pickChainRef = useRef<InteractPickStep[]>([]);
   const selectActiveRef = useRef(selectActive);
   selectActiveRef.current = selectActive;
-  const latestRef = useRef({ getFileModel, selectLayer, setActiveFileId, t });
-  latestRef.current = { getFileModel, selectLayer, setActiveFileId, t };
+  const [readyScreenIds, setReadyScreenIds] = useState<ReadonlySet<string>>(
+    () => new Set(),
+  );
+  const latestRef = useRef({
+    getFileModel,
+    selectLayer,
+    setActiveFileId,
+    onRuntimeLayerSnapshot,
+    t,
+  });
+  latestRef.current = {
+    getFileModel,
+    selectLayer,
+    setActiveFileId,
+    onRuntimeLayerSnapshot,
+    t,
+  };
   const captureMutation = useActionMutation("capture-screen-to-canvas");
   const captureMutationRef = useRef(captureMutation.mutateAsync);
   captureMutationRef.current = captureMutation.mutateAsync;
 
-  const support = interactCaptureSupport(activeScreen);
+  const support = interactCaptureSupport(
+    activeScreen,
+    Boolean(activeScreen && readyScreenIds.has(activeScreen.id)),
+  );
   const selectCaptureDisabledReason = supportMessage(support, t);
 
   const broadcastSelect = useCallback((active: boolean) => {
-    interactMarkupFrames().forEach((frame) =>
+    interactFrames().forEach((frame) =>
       postToInteractFrame(frame, { type: INTERACT_SELECT, active }),
     );
   }, []);
@@ -248,7 +277,9 @@ export function useInteractCapture({
       if (!designId) return;
       setCapturing(true);
       try {
-        const result = await requestInteractCapture(frame, mode);
+        const result = await requestInteractCapture(frame, mode, {
+          inlineResources: isRunningAppFrame(frame),
+        });
         if (!result.ok) {
           toast.error(captureFailureMessage(result.reason, t));
           return;
@@ -316,7 +347,7 @@ export function useInteractCapture({
         return;
       }
       const screenId = activeScreen?.id;
-      const frame = screenId ? interactMarkupFrameForScreen(screenId) : null;
+      const frame = screenId ? interactFrameForScreen(screenId) : null;
       if (!screenId || !frame) {
         toast.error(t("designEditor.interactCapture.notLoaded"));
         return;
@@ -332,6 +363,44 @@ export function useInteractCapture({
       startSelect,
       t,
     ],
+  );
+
+  const resolvePick = useCallback(
+    async (
+      frame: HTMLIFrameElement,
+      fileId: string,
+      chain: InteractPickStep[],
+    ): Promise<InteractPickTagStep[] | null> => {
+      const latest = () => latestRef.current;
+      if (!isRunningAppFrame(frame)) {
+        const model = latest().getFileModel(fileId);
+        if (!model) {
+          latest().setActiveFileId(fileId);
+          toast.error(latest().t("designEditor.interactCapture.layersLoading"));
+          return null;
+        }
+        return resolveInteractPickSteps(chain, model) ?? [];
+      }
+      const page = await requestInteractCapture(frame, "page");
+      if (!page.ok) {
+        toast.error(captureFailureMessage(page.reason, latest().t));
+        return null;
+      }
+      latest().onRuntimeLayerSnapshot(fileId, {
+        html: page.html,
+        nodeCount: page.html.split("data-agent-native-node-id=").length - 1,
+        documentId: "interact",
+      });
+      const deadline = Date.now() + RUNNING_APP_LAYERS_WAIT_MS;
+      for (;;) {
+        const model = latest().getFileModel(fileId);
+        const steps = model ? resolveInteractPickSteps(chain, model) : null;
+        if (steps && steps.length > 0) return steps;
+        if (Date.now() >= deadline) return steps ?? [];
+        await new Promise((resolve) => window.setTimeout(resolve, 50));
+      }
+    },
+    [],
   );
 
   const selectPickStep = useCallback((layerId: string) => {
@@ -369,9 +438,13 @@ export function useInteractCapture({
       ) {
         return;
       }
-      const frame = interactFrameForMessageSource(event.source);
+      const frame = interactFrameForMessage(event);
       if (!frame) return;
       if (data.type === INTERACT_READY) {
+        const readyId = screenIdForInteractFrame(frame);
+        setReadyScreenIds((current) =>
+          current.has(readyId) ? current : new Set(current).add(readyId),
+        );
         if (selectActiveRef.current) {
           postToInteractFrame(frame, { type: INTERACT_SELECT, active: true });
         }
@@ -400,35 +473,55 @@ export function useInteractCapture({
         void saveCapture(frame, fileId, "part").finally(stopSelect);
         return;
       }
-      const { getFileModel, selectLayer, setActiveFileId, t } =
-        latestRef.current;
-      const model = getFileModel(fileId);
-      if (!model) {
-        setActiveFileId(fileId);
-        toast.error(t("designEditor.interactCapture.layersLoading"));
-        return;
-      }
-      const steps = resolveInteractPickSteps(chain, model);
-      if (!steps || steps.length === 0) {
-        toast.error(t("designEditor.interactCapture.noLayer"));
-        return;
-      }
-      const picked = itemAt(steps, -1);
-      const pickedStep = itemAt(chain, 0);
-      if (!picked || !pickedStep) return;
-      pickFrameRef.current = frame;
-      pickChainRef.current = chain;
-      setPick({
-        fileId,
-        steps,
-        activeLayerId: picked.layerId,
-        anchor: frameRectToWindow(frame, pickedStep.rect),
+      void resolvePick(frame, fileId, chain).then((steps) => {
+        if (steps === null || !selectActiveRef.current) return;
+        if (steps.length === 0) {
+          toast.error(
+            latestRef.current.t("designEditor.interactCapture.noLayer"),
+          );
+          return;
+        }
+        const picked = itemAt(steps, -1);
+        const pickedStep = itemAt(chain, 0);
+        if (!picked || !pickedStep) return;
+        pickFrameRef.current = frame;
+        pickChainRef.current = chain;
+        setPick({
+          fileId,
+          steps,
+          activeLayerId: picked.layerId,
+          anchor: frameRectToWindow(frame, pickedStep.rect),
+        });
+        latestRef.current.selectLayer(picked.layerId);
       });
-      selectLayer(picked.layerId);
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, [interactActive, saveCapture, stopSelect]);
+  }, [interactActive, resolvePick, saveCapture, stopSelect]);
+
+  useEffect(() => {
+    if (!interactActive) {
+      setReadyScreenIds((current) => (current.size ? new Set() : current));
+      return;
+    }
+    const ping = (frame: HTMLIFrameElement) =>
+      postToInteractFrame(frame, { type: INTERACT_PING });
+    const onFrameLoad = (event: Event) => {
+      const frame = event.target;
+      if (!isInteractFrame(frame)) return;
+      const loadedId = screenIdForInteractFrame(frame as HTMLIFrameElement);
+      setReadyScreenIds((current) => {
+        if (!current.has(loadedId)) return current;
+        const next = new Set(current);
+        next.delete(loadedId);
+        return next;
+      });
+      ping(frame as HTMLIFrameElement);
+    };
+    document.addEventListener("load", onFrameLoad, true);
+    interactFrames().forEach(ping);
+    return () => document.removeEventListener("load", onFrameLoad, true);
+  }, [interactActive, activeScreen?.id]);
 
   useEffect(() => {
     if (!interactActive) stopSelect();
@@ -448,7 +541,8 @@ export function useInteractCapture({
       ) {
         return;
       }
-      if (event.key === "Escape" && selectActiveRef.current) {
+      if (event.key === "Escape") {
+        if (!selectActiveRef.current) return;
         event.preventDefault();
         stopSelect();
         return;
@@ -462,8 +556,8 @@ export function useInteractCapture({
         toggleSelect();
       }
     };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    window.addEventListener("keydown", onKeyDown, true);
+    return () => window.removeEventListener("keydown", onKeyDown, true);
   }, [interactActive, singleScreenView, stopSelect, toggleSelect]);
 
   return {

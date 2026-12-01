@@ -284,7 +284,7 @@ const tooltipTexts = () =>
   );
 const SELECT_LABEL = "designEditor.responsiveInteract.selectToEdit";
 const CAPTURE_LABEL = "designEditor.responsiveInteract.capture";
-const UNREACHABLE = "designEditor.interactCapture.unsupportedRunningApp";
+const UNREACHABLE = "designEditor.interactCapture.notLoaded";
 
 describe("DesignBottomToolbar folding in Design", () => {
   it("shows every tool on one row when they fit", async () => {

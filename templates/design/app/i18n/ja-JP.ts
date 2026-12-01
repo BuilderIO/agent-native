@@ -1140,8 +1140,6 @@ export default {
       unknownScreen: "そのページはこのデザインに含まれていません。",
     },
     interactCapture: {
-      unsupportedRunningApp:
-        "選択とキャプチャは HTML 画面で使えます。実行中のアプリは Interact 内の独自のアドレスで開くため、Design からアクセスできません。レイヤーを選択するには編集に切り替えてください。",
       unsupportedUrlPage:
         "選択とキャプチャは HTML 画面で使えます。このページは別のサイトから読み込まれているため、Design では読み取れません。",
       noScreen: "選択またはキャプチャを使うには、画面を開いてください。",

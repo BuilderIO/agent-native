@@ -601,9 +601,9 @@ const BRIDGE_SAFE_IMPORTS: Readonly<Record<string, readonly string[]>> = {
     "../../../../shared/canvas-image-url",
     "../../../../shared/design-tool-markers",
     "../../../../shared/export-image-source",
-    "../../../../shared/srcset",
     "./native-region-export",
     "./runtime-layer-snapshot",
+    "./runtime-snapshot-resources",
     "@agent-native/toolkit/canvas-interactions",
     "@jridgewell/trace-mapping",
     "../../../../shared/spacing-handle-rule",
@@ -622,6 +622,7 @@ const BRIDGE_SAFE_IMPORTS: Readonly<Record<string, readonly string[]>> = {
   "interact-capture.bridge.ts": [
     "../../../../shared/source-equivalent-selector",
     "./runtime-layer-snapshot",
+    "./runtime-snapshot-resources",
   ],
   "native-shader-runtime.bridge.ts": [
     "../../../../.generated/bridge/native-builtin-metadata.generated",

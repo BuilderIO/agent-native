@@ -1306,8 +1306,6 @@ export default {
       },
     },
     interactCapture: {
-      unsupportedRunningApp:
-        "選取和擷取適用於 HTML 畫面。正在執行的應用程式會在 Interact 中以自己的位址開啟，Design 無法存取。若要選取其圖層，請切換到編輯。",
       unsupportedUrlPage:
         "選取和擷取適用於 HTML 畫面。此頁面從其他網站載入，Design 無法讀取。",
       noScreen: "開啟畫面後即可使用選取或擷取。",

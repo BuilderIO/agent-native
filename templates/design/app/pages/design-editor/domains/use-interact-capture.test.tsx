@@ -9,6 +9,8 @@ import {
   INTERACT_CAPTURE,
   INTERACT_CAPTURE_RESULT,
   INTERACT_PICK,
+  INTERACT_PING,
+  INTERACT_READY,
   INTERACT_SELECT,
 } from "@shared/interact-capture";
 import { act } from "react";
@@ -68,6 +70,24 @@ afterEach(async () => {
 });
 beforeEach(() => {
   vi.clearAllMocks();
+  (
+    window as unknown as {
+      happyDOM: {
+        settings: {
+          fetch: {
+            interceptor: {
+              beforeAsyncRequest: () => Promise<Response>;
+            } | null;
+          };
+        };
+      };
+    }
+  ).happyDOM.settings.fetch.interceptor = {
+    beforeAsyncRequest: async () =>
+      new Response("<!doctype html><html><body></body></html>", {
+        headers: { "content-type": "text/html" },
+      }),
+  };
 });
 
 function interactFrame(screenId = "home"): HTMLIFrameElement {
@@ -80,17 +100,56 @@ function interactFrame(screenId = "home"): HTMLIFrameElement {
   return frame;
 }
 
-function fromFrame(frame: HTMLIFrameElement | null, data: unknown) {
+const PROXY_ORIGIN = "http://127.0.0.1:7331";
+
+async function runningAppFrame(
+  sourceType: "localhost" | "fusion",
+  screenId = "home",
+): Promise<HTMLIFrameElement> {
+  const frame = document.createElement("iframe");
+  frame.setAttribute("data-an-prototype-preview", "");
+  frame.setAttribute("data-design-source-type", sourceType);
+  frame.setAttribute("data-screen-iframe-id", screenId);
+  frame.setAttribute("src", `${PROXY_ORIGIN}/live-edit?bridgeKey=k`);
+  const loaded = new Promise((resolve) =>
+    frame.addEventListener("load", resolve, { once: true }),
+  );
+  document.body.appendChild(frame);
+  await loaded;
+  return frame;
+}
+
+function fromFrame(
+  frame: HTMLIFrameElement | null,
+  data: unknown,
+  origin?: string,
+) {
   window.dispatchEvent(
     new MessageEvent("message", {
       data,
       source: (frame?.contentWindow ?? null) as MessageEventSource | null,
+      ...(origin !== undefined ? { origin } : {}),
     }),
   );
 }
 
-async function mount(options: { sourceType?: string; content?: string } = {}) {
+function capturePosted(post: { mock: { calls: unknown[][] } }) {
+  return post.mock.calls.find(
+    ([message]) => (message as { type?: string }).type === INTERACT_CAPTURE,
+  ) as
+    | [{ requestId: number; mode: string; inlineResources?: boolean }, string]
+    | undefined;
+}
+
+async function mount(
+  options: {
+    sourceType?: string;
+    content?: string;
+    getFileModel?: (fileId: string) => typeof model | null;
+  } = {},
+) {
   const selectLayer = vi.fn();
+  const onRuntimeLayerSnapshot = vi.fn();
   const latest: { current: Controls | null } = { current: null };
   function Harness() {
     latest.current = useInteractCapture({
@@ -106,9 +165,12 @@ async function mount(options: { sourceType?: string; content?: string } = {}) {
         content: options.content ?? HTML,
       },
       canEditDesign: true,
-      getFileModel: (fileId) => (fileId === "home" ? model : null),
+      getFileModel:
+        options.getFileModel ??
+        ((fileId) => (fileId === "home" ? model : null)),
       selectLayer,
       setActiveFileId: vi.fn(),
+      onRuntimeLayerSnapshot,
     });
     return null;
   }
@@ -119,7 +181,7 @@ async function mount(options: { sourceType?: string; content?: string } = {}) {
   unmounts.push(() =>
     act(async () => root.unmount()).then(() => host.remove()),
   );
-  return { latest, selectLayer };
+  return { latest, selectLayer, onRuntimeLayerSnapshot };
 }
 
 const RECT = { left: 10, top: 40, width: 100, height: 20 };
@@ -164,6 +226,28 @@ describe("useInteractCapture", () => {
     );
   });
 
+  it("ends Select on Escape before Interact's own Escape handler can leave Interact", async () => {
+    interactFrame();
+    const seenByInteract: boolean[] = [];
+    const interactEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") seenByInteract.push(event.defaultPrevented);
+    };
+    window.addEventListener("keydown", interactEscape);
+    try {
+      const { latest } = await mount();
+      await act(async () => must(latest.current, "controls").toggleSelect());
+      await act(async () => {
+        window.dispatchEvent(
+          new KeyboardEvent("keydown", { key: "Escape", cancelable: true }),
+        );
+      });
+      expect(must(latest.current, "controls").selectActive).toBe(false);
+      expect(seenByInteract).toEqual([true]);
+    } finally {
+      window.removeEventListener("keydown", interactEscape);
+    }
+  });
+
   it("ignores a pick from a window that is not an Interact preview", async () => {
     interactFrame();
     const stranger = document.createElement("iframe");
@@ -205,16 +289,16 @@ describe("useInteractCapture", () => {
   it.each([
     { name: "inline", sourceType: "inline", content: HTML, reason: null },
     {
-      name: "localhost",
+      name: "localhost (not connected yet)",
       sourceType: "localhost",
       content: HTML,
-      reason: "designEditor.interactCapture.unsupportedRunningApp",
+      reason: "designEditor.interactCapture.notLoaded",
     },
     {
-      name: "fusion",
+      name: "fusion (not connected yet)",
       sourceType: "fusion",
       content: HTML,
-      reason: "designEditor.interactCapture.unsupportedRunningApp",
+      reason: "designEditor.interactCapture.notLoaded",
     },
     {
       name: "url",
@@ -232,24 +316,179 @@ describe("useInteractCapture", () => {
     },
   );
 
-  it("says why a running app cannot use Select or Capture", async () => {
-    const frame = interactFrame();
+  it("keeps a running app's Select and Capture off until its bridge says it is there", async () => {
+    const frame = await runningAppFrame("localhost");
     const post = vi.spyOn(
       must(frame.contentWindow, "frame window"),
       "postMessage",
     );
     const { latest } = await mount({ sourceType: "localhost" });
+    expect(post).toHaveBeenCalledWith({ type: INTERACT_PING }, PROXY_ORIGIN);
     expect(must(latest.current, "controls").selectCaptureDisabledReason).toBe(
-      "designEditor.interactCapture.unsupportedRunningApp",
+      "designEditor.interactCapture.notLoaded",
     );
     await act(async () => must(latest.current, "controls").toggleSelect());
     await act(async () => must(latest.current, "controls").capture("page"));
     expect(must(latest.current, "controls").selectActive).toBe(false);
-    expect(post).not.toHaveBeenCalled();
+    expect(capturePosted(post)).toBeUndefined();
     expect(mocks.toastError).toHaveBeenCalledWith(
-      "designEditor.interactCapture.unsupportedRunningApp",
+      "designEditor.interactCapture.notLoaded",
+    );
+
+    await act(async () =>
+      fromFrame(frame, { type: INTERACT_READY }, "http://evil.test"),
+    );
+    expect(must(latest.current, "controls").selectCaptureDisabledReason).toBe(
+      "designEditor.interactCapture.notLoaded",
+    );
+
+    await act(async () =>
+      fromFrame(frame, { type: INTERACT_READY }, PROXY_ORIGIN),
+    );
+    expect(
+      must(latest.current, "controls").selectCaptureDisabledReason,
+    ).toBeNull();
+    await act(async () => must(latest.current, "controls").toggleSelect());
+    expect(post).toHaveBeenCalledWith(
+      { type: INTERACT_SELECT, active: true },
+      PROXY_ORIGIN,
+    );
+  });
+
+  it("asks a running app's frame again after it reloads, and waits for a fresh answer", async () => {
+    const frame = await runningAppFrame("fusion");
+    const post = vi.spyOn(
+      must(frame.contentWindow, "frame window"),
+      "postMessage",
+    );
+    const { latest } = await mount({ sourceType: "fusion" });
+    await act(async () =>
+      fromFrame(frame, { type: INTERACT_READY }, PROXY_ORIGIN),
+    );
+    expect(
+      must(latest.current, "controls").selectCaptureDisabledReason,
+    ).toBeNull();
+    post.mockClear();
+
+    await act(async () => {
+      frame.dispatchEvent(new Event("load"));
+    });
+    expect(must(latest.current, "controls").selectCaptureDisabledReason).toBe(
+      "designEditor.interactCapture.notLoaded",
+    );
+    expect(post).toHaveBeenCalledWith({ type: INTERACT_PING }, PROXY_ORIGIN);
+  });
+
+  it("captures a running app with its resources inlined", async () => {
+    const frame = await runningAppFrame("localhost");
+    const post = vi.spyOn(
+      must(frame.contentWindow, "frame window"),
+      "postMessage",
+    );
+    mocks.mutateAsync.mockResolvedValue({ filename: "home-capture.html" });
+    const { latest } = await mount({ sourceType: "localhost" });
+    await act(async () =>
+      fromFrame(frame, { type: INTERACT_READY }, PROXY_ORIGIN),
+    );
+    await act(async () => must(latest.current, "controls").capture("page"));
+    const [request, targetOrigin] = must(capturePosted(post), "capture");
+    expect(request).toMatchObject({ mode: "page", inlineResources: true });
+    expect(targetOrigin).toBe(PROXY_ORIGIN);
+
+    await act(async () =>
+      fromFrame(
+        frame,
+        {
+          type: INTERACT_CAPTURE_RESULT,
+          requestId: request.requestId,
+          ok: false,
+          reason: "snapshot-too-large",
+        },
+        PROXY_ORIGIN,
+      ),
     );
     expect(mocks.mutateAsync).not.toHaveBeenCalled();
+    expect(mocks.toastError).toHaveBeenCalledWith(
+      "designEditor.interactCapture.tooLarge",
+    );
+  });
+
+  it("reads a running app's page as its layers before resolving a pick", async () => {
+    const frame = await runningAppFrame("localhost");
+    const post = vi.spyOn(
+      must(frame.contentWindow, "frame window"),
+      "postMessage",
+    );
+    const runtimeModel: { current: typeof model | null } = { current: null };
+    const { latest, selectLayer, onRuntimeLayerSnapshot } = await mount({
+      sourceType: "localhost",
+      getFileModel: () => runtimeModel.current,
+    });
+    onRuntimeLayerSnapshot.mockImplementation(
+      (_fileId: string, snapshot: { html: string }) => {
+        const runtime = buildCodeLayerProjection(snapshot.html, {
+          source: {
+            kind: "design-file",
+            fileId: "home",
+            filename: "home.html",
+          },
+        });
+        runtimeModel.current = {
+          fileId: "home",
+          projection: runtime,
+          tree: buildCodeLayerTree(runtime),
+        };
+      },
+    );
+    await act(async () =>
+      fromFrame(frame, { type: INTERACT_READY }, PROXY_ORIGIN),
+    );
+    await act(async () => must(latest.current, "controls").toggleSelect());
+    await act(async () =>
+      fromFrame(
+        frame,
+        {
+          type: INTERACT_PICK,
+          chain: [
+            { sourceId: "logo", selector: "a", tag: "a", rect: RECT },
+            { sourceId: "nav", selector: "nav", tag: "nav", rect: RECT },
+          ],
+        },
+        PROXY_ORIGIN,
+      ),
+    );
+    const [request] = must(capturePosted(post), "layers request");
+    expect(request.mode).toBe("page");
+    expect(request.inlineResources).toBeUndefined();
+    await act(async () =>
+      fromFrame(
+        frame,
+        {
+          type: INTERACT_CAPTURE_RESULT,
+          requestId: request.requestId,
+          ok: true,
+          html: HTML,
+          viewport: { width: 800, height: 600, scrollX: 0, scrollY: 0 },
+          documentHeight: 600,
+        },
+        PROXY_ORIGIN,
+      ),
+    );
+    await vi.waitFor(() => expect(selectLayer).toHaveBeenCalled());
+    expect(onRuntimeLayerSnapshot).toHaveBeenCalledWith(
+      "home",
+      expect.objectContaining({ html: HTML, nodeCount: 2 }),
+    );
+    const logo = must(
+      runtimeModel.current?.projection.nodes.find(
+        (node) => node.dataAttributes["data-agent-native-node-id"] === "logo",
+      ),
+      "runtime logo",
+    );
+    expect(selectLayer).toHaveBeenCalledWith(logo.id);
+    expect(
+      must(latest.current, "controls").pick?.steps.map((step) => step.label),
+    ).toHaveLength(2);
   });
 
   it("saves what was on screen through the capture action", async () => {

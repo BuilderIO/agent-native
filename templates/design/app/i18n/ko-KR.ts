@@ -1126,8 +1126,6 @@ export default {
       unknownScreen: "해당 페이지는 이 디자인에 속하지 않습니다.",
     },
     interactCapture: {
-      unsupportedRunningApp:
-        "선택 및 캡처는 HTML 화면에서만 작동합니다. 실행 중인 앱은 Interact에서 고유 주소로 열리며, Design에서는 접근할 수 없습니다. 레이어를 선택하려면 편집으로 전환하세요.",
       unsupportedUrlPage:
         "선택 및 캡처는 HTML 화면에서만 작동합니다. 이 페이지는 다른 사이트에서 로드되며, Design에서는 읽을 수 없습니다.",
       noScreen: "선택 또는 캡처를 사용하려면 화면을 여세요.",

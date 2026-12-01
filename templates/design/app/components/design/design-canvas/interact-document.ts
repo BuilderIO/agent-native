@@ -22,7 +22,7 @@ import { PREVIEW_THEME_BRIDGE_SCRIPT } from "./preview-theme";
 
 export const INTERACT_LINKS_BRIDGE_SCRIPT = `<script data-agent-native-interact-links-bridge>${interactLinksBridgeScript}</script>`;
 const INTERACT_TWEAKS_BRIDGE_SCRIPT = `<script data-agent-native-interact-tweaks-bridge>${interactTweaksBridgeScript}</script>`;
-const INTERACT_CAPTURE_BRIDGE_SCRIPT = `<script data-agent-native-interact-capture-bridge>${interactCaptureBridgeScript}</script>`;
+export const INTERACT_CAPTURE_BRIDGE_SCRIPT = `<script data-agent-native-interact-capture-bridge>${interactCaptureBridgeScript}</script>`;
 
 /**
  * What an Interact markup preview adds to the design: the theme bridge, which

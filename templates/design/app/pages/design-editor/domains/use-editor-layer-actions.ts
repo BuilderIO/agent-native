@@ -57,7 +57,10 @@ import {
 import { getLocalhostRouteSourceFile } from "../editor-state";
 import { getBodyInlineStyles } from "../html-layer-positioning";
 import { hasScopedLayerState } from "../layer-state-scope";
-import { deriveStatePreviewTarget } from "../pending-edits";
+import {
+  deriveStatePreviewTarget,
+  resolveOverviewScreenSourceType,
+} from "../pending-edits";
 import {
   measurePositionCoordinateContext,
   positionCoordinateRenderOffsetForWindow,
@@ -269,6 +272,7 @@ export function useEditorLayerActions({
     boardFileIdRef,
     overviewScreens,
     updateLiveScreenSnapshotContent,
+    handleScreenRuntimeLayerSnapshot,
   } = editorFilesAndSaving;
   const {
     handleGeometryCommit,
@@ -1591,7 +1595,15 @@ export function useEditorLayerActions({
     designId: id,
     interactActive: mode === "interact",
     singleScreenView: viewMode === "single",
-    activeScreen: activeOverviewScreen,
+    activeScreen: activeOverviewScreen
+      ? {
+          ...activeOverviewScreen,
+          sourceType: resolveOverviewScreenSourceType(
+            activeOverviewScreen,
+            designSourceType,
+          ),
+        }
+      : null,
     canEditDesign,
     getFileModel: (fileId) =>
       codeLayerModelsByFile.find((model) => model.fileId === fileId) ?? null,
@@ -1603,6 +1615,7 @@ export function useEditorLayerActions({
         preserveMode: true,
       }),
     setActiveFileId,
+    onRuntimeLayerSnapshot: handleScreenRuntimeLayerSnapshot,
   });
 
   return {

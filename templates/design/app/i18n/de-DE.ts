@@ -1151,8 +1151,6 @@ export default {
       unknownScreen: "Diese Seite gehört nicht zu diesem Design.",
     },
     interactCapture: {
-      unsupportedRunningApp:
-        "Auswählen und Erfassen funktionieren bei HTML-Screens. Eine laufende App öffnet sich unter ihrer eigenen Adresse in Interact, und dorthin kann Design nicht zugreifen. Wechsle zu Bearbeiten, um ihre Ebenen auszuwählen.",
       unsupportedUrlPage:
         "Auswählen und Erfassen funktionieren bei HTML-Screens. Diese Seite wird von einer anderen Website geladen, und Design kann sie nicht lesen.",
       noScreen: "Öffne einen Screen, um Auswählen oder Erfassen zu verwenden.",

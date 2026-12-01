@@ -903,6 +903,56 @@ export const editorChromeBridgeScript: string = `"use strict";
     return index;
   }
 
+  // shared/design-tool-markers.ts
+  var FIGMA_OPEN = /\\((?:figmeta|figma)\\)/i;
+  var FIGMA_CLOSE = /\\(\\/(?:figmeta|figma)\\)/gi;
+  var FIGMA_ATTRIBUTE = /\\sdata-(?:metadata|buffer)=(["'])/gi;
+  function hasFigmaClipboardMarkers(value) {
+    const open = FIGMA_OPEN.exec(value);
+    if (open) {
+      const close = new RegExp(FIGMA_CLOSE.source, "gi");
+      close.lastIndex = open.index + open[0].length;
+      if (close.test(value)) return true;
+    }
+    const attribute = new RegExp(FIGMA_ATTRIBUTE.source, "gi");
+    for (let match = attribute.exec(value); match; match = attribute.exec(value)) {
+      const start = attribute.lastIndex;
+      const end = value.indexOf(match[0].endsWith("'") ? "'" : '"', start);
+      const slice = value.slice(start, end < 0 ? void 0 : end);
+      if (FIGMA_OPEN.test(slice)) return true;
+      if (end < 0) break;
+      attribute.lastIndex = end + 1;
+    }
+    return false;
+  }
+  function hasPaperClipboardMarker(value) {
+    return value.includes("<paper-paste-start");
+  }
+  function hasWonderClipboardMarker(value) {
+    return value.includes("wonder-clipboard:");
+  }
+  var WONDER_COMPLETE = /wonder-clipboard:[A-Za-z0-9+/=_-]{16,}/;
+  function findCompleteDesignToolMarker(value) {
+    if (value.includes("<paper-paste-start") && value.includes("></paper-paste-start>")) {
+      return "paper";
+    }
+    if (WONDER_COMPLETE.test(value)) return "wonder";
+    return hasFigmaClipboardMarkers(value) ? "figma" : null;
+  }
+  function findDesignToolMarker(value) {
+    if (hasPaperClipboardMarker(value)) return "paper";
+    if (hasWonderClipboardMarker(value)) return "wonder";
+    if (hasFigmaClipboardMarkers(value)) return "figma";
+    return null;
+  }
+  function designToolClipboardContent(data) {
+    if (!data) return "";
+    const html = data.getData("text/html") || "";
+    if (html && findDesignToolMarker(html)) return html;
+    const text = data.getData("text/plain") || "";
+    return text && findCompleteDesignToolMarker(text) ? text : "";
+  }
+
   // shared/canvas-image-url.ts
   var CANVAS_IMAGE_ROUTE = "/api/canvas-image";
   function isCanvasImagePath(pathname) {
@@ -961,56 +1011,6 @@ export const editorChromeBridgeScript: string = `"use strict";
     return value.replace(/[&"'<> \\t\\n\\f\\r]/g, (c) => ATTR_URL_ESCAPES[c] ?? c);
   }
   var SCRIPT_CLOSE = ["</", "script>"].join("");
-
-  // shared/design-tool-markers.ts
-  var FIGMA_OPEN = /\\((?:figmeta|figma)\\)/i;
-  var FIGMA_CLOSE = /\\(\\/(?:figmeta|figma)\\)/gi;
-  var FIGMA_ATTRIBUTE = /\\sdata-(?:metadata|buffer)=(["'])/gi;
-  function hasFigmaClipboardMarkers(value) {
-    const open = FIGMA_OPEN.exec(value);
-    if (open) {
-      const close = new RegExp(FIGMA_CLOSE.source, "gi");
-      close.lastIndex = open.index + open[0].length;
-      if (close.test(value)) return true;
-    }
-    const attribute = new RegExp(FIGMA_ATTRIBUTE.source, "gi");
-    for (let match = attribute.exec(value); match; match = attribute.exec(value)) {
-      const start = attribute.lastIndex;
-      const end = value.indexOf(match[0].endsWith("'") ? "'" : '"', start);
-      const slice = value.slice(start, end < 0 ? void 0 : end);
-      if (FIGMA_OPEN.test(slice)) return true;
-      if (end < 0) break;
-      attribute.lastIndex = end + 1;
-    }
-    return false;
-  }
-  function hasPaperClipboardMarker(value) {
-    return value.includes("<paper-paste-start");
-  }
-  function hasWonderClipboardMarker(value) {
-    return value.includes("wonder-clipboard:");
-  }
-  var WONDER_COMPLETE = /wonder-clipboard:[A-Za-z0-9+/=_-]{16,}/;
-  function findCompleteDesignToolMarker(value) {
-    if (value.includes("<paper-paste-start") && value.includes("></paper-paste-start>")) {
-      return "paper";
-    }
-    if (WONDER_COMPLETE.test(value)) return "wonder";
-    return hasFigmaClipboardMarkers(value) ? "figma" : null;
-  }
-  function findDesignToolMarker(value) {
-    if (hasPaperClipboardMarker(value)) return "paper";
-    if (hasWonderClipboardMarker(value)) return "wonder";
-    if (hasFigmaClipboardMarkers(value)) return "figma";
-    return null;
-  }
-  function designToolClipboardContent(data) {
-    if (!data) return "";
-    const html = data.getData("text/html") || "";
-    if (html && findDesignToolMarker(html)) return html;
-    const text = data.getData("text/plain") || "";
-    return text && findCompleteDesignToolMarker(text) ? text : "";
-  }
 
   // shared/export-image-source.ts
   var EXPORT_IMAGE_NATURAL_WIDTH = "data-agent-native-export-image-natural-width";
@@ -1233,41 +1233,6 @@ export const editorChromeBridgeScript: string = `"use strict";
     if (context.margins.some((margin) => margin !== 0)) return true;
     const inFlow = context.position !== "absolute" && context.position !== "fixed";
     return inFlow && isAutoLayoutDisplay(context.parentDisplay);
-  }
-
-  // shared/srcset.ts
-  function parseSrcset(value) {
-    const candidates = [];
-    let position = 0;
-    while (position < value.length) {
-      while (position < value.length && /[\\s,]/.test(value[position]))
-        position += 1;
-      if (position >= value.length) break;
-      const urlStart = position;
-      while (position < value.length && !/\\s/.test(value[position]))
-        position += 1;
-      let url = value.slice(urlStart, position);
-      const hasTrailingSeparator = url.endsWith(",");
-      while (url.endsWith(",")) url = url.slice(0, -1);
-      let descriptor = "";
-      if (!hasTrailingSeparator) {
-        while (position < value.length && /\\s/.test(value[position]))
-          position += 1;
-        const descriptorStart = position;
-        let parentheses = 0;
-        while (position < value.length) {
-          const character = value[position];
-          if (character === "(") parentheses += 1;
-          if (character === ")" && parentheses > 0) parentheses -= 1;
-          if (character === "," && parentheses === 0) break;
-          position += 1;
-        }
-        descriptor = value.slice(descriptorStart, position).trim();
-        if (value[position] === ",") position += 1;
-      }
-      if (url) candidates.push({ url, descriptor });
-    }
-    return candidates;
   }
 
   // shared/svg-shape-offset.ts
@@ -1795,6 +1760,501 @@ export const editorChromeBridgeScript: string = `"use strict";
     if (html.length > RUNTIME_LAYER_SNAPSHOT_MAX_CHARS)
       return { ok: false, reason: "snapshot-too-large" };
     return { ok: true, html, nodeCount };
+  }
+
+  // shared/srcset.ts
+  function parseSrcset(value) {
+    const candidates = [];
+    let position = 0;
+    while (position < value.length) {
+      while (position < value.length && /[\\s,]/.test(value[position]))
+        position += 1;
+      if (position >= value.length) break;
+      const urlStart = position;
+      while (position < value.length && !/\\s/.test(value[position]))
+        position += 1;
+      let url = value.slice(urlStart, position);
+      const hasTrailingSeparator = url.endsWith(",");
+      while (url.endsWith(",")) url = url.slice(0, -1);
+      let descriptor = "";
+      if (!hasTrailingSeparator) {
+        while (position < value.length && /\\s/.test(value[position]))
+          position += 1;
+        const descriptorStart = position;
+        let parentheses = 0;
+        while (position < value.length) {
+          const character = value[position];
+          if (character === "(") parentheses += 1;
+          if (character === ")" && parentheses > 0) parentheses -= 1;
+          if (character === "," && parentheses === 0) break;
+          position += 1;
+        }
+        descriptor = value.slice(descriptorStart, position).trim();
+        if (value[position] === ",") position += 1;
+      }
+      if (url) candidates.push({ url, descriptor });
+    }
+    return candidates;
+  }
+
+  // app/components/design/bridge/runtime-snapshot-resources.ts
+  async function inlineRuntimeSnapshotResources(html, maxSerializedRequestBytes) {
+    var resourceAbortController = new AbortController();
+    var resourceSignal = resourceAbortController.signal;
+    var resourceState = { timedOut: false, budgetExceeded: false };
+    var resourceTimeoutSignal = AbortSignal.timeout(15e3);
+    resourceTimeoutSignal.addEventListener(
+      "abort",
+      function() {
+        resourceState.timedOut = true;
+        resourceAbortController.abort();
+      },
+      { once: true }
+    );
+    var parsed = new DOMParser().parseFromString(
+      restoreCanvasImageUrls(html, canvasImageOrigin(document)),
+      "text/html"
+    );
+    var resourceData = /* @__PURE__ */ new Map();
+    var resourceRequests = /* @__PURE__ */ new Map();
+    var totalBytes = 0;
+    var maxResourceBytes = 4e6;
+    var maxTotalBytes = 8e6;
+    var failures = (parsed.documentElement.getAttribute(
+      "data-agent-native-export-resource-failures"
+    ) || "").split(",").filter(Boolean);
+    var complete = failures.length === 0;
+    function markFailure(reason) {
+      complete = false;
+      if (!failures.includes(reason)) failures.push(reason);
+    }
+    async function readBoundedBody(response) {
+      if (!response.body) return new Blob([]);
+      var reader = response.body.getReader();
+      var chunks = [];
+      var resourceBytes = 0;
+      try {
+        for (; ; ) {
+          var result = await reader.read();
+          if (result.done) break;
+          var chunk = result.value;
+          if (resourceBytes + chunk.byteLength > maxResourceBytes || totalBytes + chunk.byteLength > maxTotalBytes) {
+            resourceState.budgetExceeded = true;
+            markFailure("export-resource-size-limit");
+            try {
+              await reader.cancel();
+            } catch {
+              markFailure("resource-cancel");
+            }
+            resourceAbortController.abort();
+            return null;
+          }
+          resourceBytes += chunk.byteLength;
+          totalBytes += chunk.byteLength;
+          chunks.push(
+            chunk.buffer.slice(
+              chunk.byteOffset,
+              chunk.byteOffset + chunk.byteLength
+            )
+          );
+        }
+      } finally {
+        reader.releaseLock();
+      }
+      return new Blob(chunks, {
+        type: response.headers.get("content-type") || ""
+      });
+    }
+    function cssCodeMask(css) {
+      var mask = new Uint8Array(css.length);
+      for (var index = 0; index < css.length; index += 1) {
+        var character = css[index];
+        if (character === "/" && css[index + 1] === "*") {
+          var commentEnd = css.indexOf("*/", index + 2);
+          index = commentEnd < 0 ? css.length : commentEnd + 1;
+        } else if (character === "'" || character === '"') {
+          var quote = character;
+          for (index += 1; index < css.length; index += 1) {
+            if (css[index] === "\\\\") index += 1;
+            else if (css[index] === quote) break;
+          }
+        } else if (character === "\\\\") {
+          index += 1;
+        } else {
+          mask[index] = 1;
+        }
+      }
+      return mask;
+    }
+    function cssNameCharacter(character) {
+      return !!character && /[\\w-\\\\]/.test(character);
+    }
+    function findCssUrlTokens(css) {
+      var codeMask = cssCodeMask(css);
+      var tokens = [];
+      for (var index = 0; index < css.length; index += 1) {
+        if (!codeMask[index] || css.slice(index, index + 3).toLowerCase() !== "url" || cssNameCharacter(css[index - 1]) || css[index + 3] !== "(") {
+          continue;
+        }
+        var quote = "";
+        var end = -1;
+        for (var cursor = index + 4; cursor < css.length; cursor += 1) {
+          var character = css[cursor];
+          if (character === "/" && css[cursor + 1] === "*") {
+            var commentEnd = css.indexOf("*/", cursor + 2);
+            if (commentEnd < 0) break;
+            cursor = commentEnd + 1;
+          } else if (quote) {
+            if (character === "\\\\") cursor += 1;
+            else if (character === quote) quote = "";
+          } else if (character === "'" || character === '"') {
+            quote = character;
+          } else if (character === "\\\\") {
+            cursor += 1;
+          } else if (character === ")") {
+            end = cursor + 1;
+            break;
+          }
+        }
+        if (end < 0) continue;
+        var value = css.slice(index + 4, end - 1).trim();
+        if (value.startsWith("'") || value.startsWith('"')) {
+          var valueQuote = value[0];
+          var valueEnd = -1;
+          for (var valueIndex = 1; valueIndex < value.length; valueIndex += 1) {
+            if (value[valueIndex] === "\\\\") valueIndex += 1;
+            else if (value[valueIndex] === valueQuote) {
+              valueEnd = valueIndex;
+              break;
+            }
+          }
+          if (valueEnd < 0 || value.slice(valueEnd + 1).trim()) continue;
+          value = value.slice(1, valueEnd);
+        } else {
+          value = value.replace(/\\/\\*[\\s\\S]*?\\*\\//g, "").trim();
+        }
+        if (value) tokens.push({ start: index, end, value });
+        index = end - 1;
+      }
+      return tokens;
+    }
+    async function resourceDataUrl(rawUrl, baseUrl) {
+      var url;
+      try {
+        url = new URL(rawUrl, baseUrl);
+      } catch {
+        markFailure("resource-url-invalid");
+        return null;
+      }
+      if (url.protocol === "data:" || rawUrl.startsWith("#")) return rawUrl;
+      if (url.protocol !== "http:" && url.protocol !== "https:" && url.protocol !== "blob:") {
+        markFailure("resource-protocol-unsupported");
+        return null;
+      }
+      var resourceKind = /\\.(?:woff2?|ttf|otf)(?:$|\\?)/i.test(url.pathname) ? "font" : /\\.(?:png|jpe?g|gif|webp|avif|svg)(?:$|\\?)/i.test(url.pathname) ? "image" : /\\.css(?:$|\\?)/i.test(url.pathname) ? "stylesheet" : "other";
+      var fragment = url.hash;
+      url.hash = "";
+      var key = url.href;
+      var cached = resourceData.get(key);
+      if (cached) return cached + fragment;
+      var pendingRequest = resourceRequests.get(key);
+      if (!pendingRequest) {
+        pendingRequest = (async function() {
+          try {
+            var response = await fetch(key, {
+              credentials: "same-origin",
+              signal: resourceSignal
+            });
+            if (!response.ok) throw new Error("resource unavailable");
+            var body = await readBoundedBody(response);
+            if (!body) return null;
+            var blob = body;
+            var dataUrl2 = await new Promise(function(resolve, reject) {
+              var reader = new FileReader();
+              reader.onload = function() {
+                resolve(typeof reader.result === "string" ? reader.result : "");
+              };
+              reader.onerror = function() {
+                reject(reader.error || new Error("resource encoding failed"));
+              };
+              reader.readAsDataURL(blob);
+            });
+            if (!dataUrl2) throw new Error("resource encoding failed");
+            return dataUrl2;
+          } catch {
+            markFailure(
+              resourceState.timedOut ? "resource-timeout" : resourceState.budgetExceeded ? "export-resource-size-limit" : "resource-fetch-" + resourceKind
+            );
+            return null;
+          }
+        })();
+        resourceRequests.set(key, pendingRequest);
+      }
+      try {
+        var dataUrl = await pendingRequest;
+        if (!dataUrl) return null;
+        resourceData.set(key, dataUrl);
+        return dataUrl + fragment;
+      } finally {
+        if (resourceRequests.get(key) === pendingRequest)
+          resourceRequests.delete(key);
+      }
+    }
+    async function inlineCssUrls(css, baseUrl) {
+      var matches = findCssUrlTokens(css);
+      var resourceGroups = /* @__PURE__ */ new Map();
+      var resourceKeys = [];
+      var resourceFragments = [];
+      for (var urlToken of matches) {
+        var rawUrl = urlToken.value;
+        if (!rawUrl || rawUrl.startsWith("#") || /^(?:data|about):/i.test(rawUrl)) {
+          resourceKeys.push(null);
+          resourceFragments.push("");
+          continue;
+        }
+        try {
+          var resourceUrl = new URL(rawUrl, baseUrl);
+          var fragment = resourceUrl.hash;
+          resourceUrl.hash = "";
+          var key = resourceUrl.href;
+          resourceGroups.set(key, key);
+          resourceKeys.push(key);
+          resourceFragments.push(fragment);
+        } catch {
+          var invalidKey = "invalid:" + rawUrl;
+          resourceGroups.set(invalidKey, rawUrl);
+          resourceKeys.push(invalidKey);
+          resourceFragments.push("");
+        }
+      }
+      var resourceEntries = Array.from(resourceGroups.entries());
+      var resourceResults = /* @__PURE__ */ new Map();
+      var nextResourceIndex = 0;
+      var resourceWorkers = Array.from(
+        { length: Math.min(4, resourceEntries.length) },
+        async function() {
+          while (nextResourceIndex < resourceEntries.length) {
+            var entry = itemAt(resourceEntries, nextResourceIndex++);
+            if (!entry) break;
+            resourceResults.set(
+              entry[0],
+              await resourceDataUrl(entry[1], baseUrl)
+            );
+          }
+        }
+      );
+      await Promise.all(resourceWorkers);
+      var replacements = matches.map(function(_match, index2) {
+        var key2 = resourceKeys[index2];
+        if (!key2) return null;
+        var dataUrl = resourceResults.get(key2);
+        return dataUrl ? { dataUrl: dataUrl + resourceFragments[index2] } : null;
+      });
+      var result = "";
+      var cursor = 0;
+      for (var index = 0; index < matches.length; index += 1) {
+        var match = itemAt(matches, index);
+        if (!match) break;
+        var replacement = replacements[index];
+        result += css.slice(cursor, match.start);
+        result += replacement ? 'url("' + replacement.dataUrl + '")' : css.slice(match.start, match.end);
+        cursor = match.end;
+      }
+      return result + css.slice(cursor);
+    }
+    async function inlineStylesheet(css, baseUrl, importedFrom, depth) {
+      if (depth > 8) {
+        markFailure("stylesheet-import-depth");
+        return css;
+      }
+      var codeMask = cssCodeMask(css);
+      var importExpression = /@import\\s+(?:url\\(\\s*)?(['"]?)([^'")\\s]+)\\1\\s*\\)?\\s*([^;]*);/gi;
+      var imports = Array.from(css.matchAll(importExpression)).filter(
+        function(match) {
+          var start2 = match.index;
+          return codeMask[start2] === 1 && !cssNameCharacter(css[start2 - 1]);
+        }
+      );
+      if (imports.length === 0) return inlineCssUrls(css, baseUrl);
+      var result = "";
+      var cursor = 0;
+      for (var importMatch of imports) {
+        var start = importMatch.index;
+        result += css.slice(cursor, start);
+        var rawUrl = String(importMatch[2] || "").trim();
+        if (!rawUrl || /^(?:data|about):/i.test(rawUrl)) {
+          result += importMatch[0];
+          cursor = start + importMatch[0].length;
+          continue;
+        }
+        try {
+          var importedUrl = new URL(rawUrl, baseUrl);
+          importedUrl.hash = "";
+          if (importedFrom.indexOf(importedUrl.href) !== -1) {
+            throw new Error("cyclic stylesheet import");
+          }
+          var importedResponse = await fetch(importedUrl.href, {
+            credentials: "same-origin",
+            signal: resourceSignal
+          });
+          if (!importedResponse.ok) throw new Error("stylesheet unavailable");
+          var importedBlob = await readBoundedBody(importedResponse);
+          if (!importedBlob) {
+            result += importMatch[0];
+            cursor = start + importMatch[0].length;
+            continue;
+          }
+          var importedCss = await inlineStylesheet(
+            await importedBlob.text(),
+            importedUrl.href,
+            importedFrom.concat(importedUrl.href),
+            depth + 1
+          );
+          var importedDataUrl = await new Promise(
+            function(resolve, reject) {
+              var reader = new FileReader();
+              reader.onload = function() {
+                resolve(typeof reader.result === "string" ? reader.result : "");
+              };
+              reader.onerror = function() {
+                reject(reader.error || new Error("stylesheet encoding failed"));
+              };
+              reader.readAsDataURL(
+                new Blob([importedCss], { type: "text/css;charset=utf-8" })
+              );
+            }
+          );
+          if (!importedDataUrl) throw new Error("stylesheet encoding failed");
+          var importQualifier = String(importMatch[3] || "").trim();
+          result += '@import url("' + importedDataUrl + '")' + (importQualifier ? " " + importQualifier : "") + ";";
+        } catch {
+          markFailure(
+            resourceState.timedOut ? "resource-timeout" : resourceState.budgetExceeded ? "export-resource-size-limit" : "stylesheet-import"
+          );
+          result += importMatch[0];
+        }
+        cursor = start + importMatch[0].length;
+      }
+      result += css.slice(cursor);
+      return inlineCssUrls(result, baseUrl);
+    }
+    var externalStylesheets = Array.from(
+      parsed.querySelectorAll("link[rel~='stylesheet']")
+    );
+    for (var link of externalStylesheets) {
+      var replacementStyle = parsed.createElement("style");
+      if (link.media) replacementStyle.media = link.media;
+      if (link.title) replacementStyle.title = link.title;
+      try {
+        var sheetUrl = new URL(link.getAttribute("href") || "", document.baseURI);
+        var sheetResponse = await fetch(sheetUrl.href, {
+          credentials: "same-origin",
+          signal: resourceSignal
+        });
+        if (!sheetResponse.ok) throw new Error("stylesheet unavailable");
+        var sheetBlob = await readBoundedBody(sheetResponse);
+        if (!sheetBlob) {
+          link.replaceWith(replacementStyle);
+          continue;
+        }
+        replacementStyle.textContent = await inlineStylesheet(
+          await sheetBlob.text(),
+          sheetUrl.href,
+          [sheetUrl.href],
+          0
+        );
+      } catch {
+        markFailure(
+          resourceState.timedOut ? "resource-timeout" : resourceState.budgetExceeded ? "export-resource-size-limit" : "stylesheet-link"
+        );
+      }
+      link.replaceWith(replacementStyle);
+    }
+    var styledNodes = Array.from(
+      parsed.querySelectorAll("[style], style")
+    );
+    for (var styledNode of styledNodes) {
+      if (styledNode.localName === "style") {
+        var stylesheetBaseUrl = styledNode.getAttribute("data-agent-native-stylesheet-base") || document.baseURI;
+        styledNode.removeAttribute("data-agent-native-stylesheet-base");
+        styledNode.textContent = await inlineStylesheet(
+          styledNode.textContent || "",
+          stylesheetBaseUrl,
+          [],
+          0
+        );
+      } else {
+        styledNode.setAttribute(
+          "style",
+          await inlineCssUrls(
+            styledNode.getAttribute("style") || "",
+            document.baseURI
+          )
+        );
+      }
+    }
+    var imageNodes = Array.from(
+      parsed.querySelectorAll(
+        "img[src], img[data-agent-native-export-image-natural-width], image[href], image[xlink\\\\:href]"
+      )
+    );
+    for (var image of imageNodes) {
+      var markedResponsiveImage = image.localName === "img" && image.hasAttribute("data-agent-native-export-image-natural-width");
+      var responsiveSrcset = markedResponsiveImage && !image.hasAttribute("src") ? parseSrcset(image.getAttribute("srcset") || "")[0] : null;
+      var attribute = responsiveSrcset ? "srcset" : image.hasAttribute("src") ? "src" : image.hasAttribute("href") ? "href" : "xlink:href";
+      var source = responsiveSrcset ? responsiveSrcset.url : image.getAttribute(attribute);
+      if (!source) {
+        if (markedResponsiveImage) markFailure("image-unavailable");
+        continue;
+      }
+      var dataSource = /^(?:data|about):/i.test(source) ? source : await resourceDataUrl(source, document.baseURI);
+      if (dataSource) {
+        image.setAttribute(
+          attribute,
+          responsiveSrcset ? \`\${dataSource} \${responsiveSrcset.descriptor}\` : dataSource
+        );
+      } else markFailure("image-fetch");
+      if (image.localName === "img") {
+        try {
+          if (dataSource) {
+            await resolveExportImageSource(image, dataSource, resourceSignal);
+          }
+        } catch {
+          markFailure(
+            resourceState.timedOut ? "resource-timeout" : "image-unavailable"
+          );
+        }
+      }
+    }
+    var tooLarge = failures.includes("export-resource-size-limit");
+    var outputHtml = "<!doctype html>" + parsed.documentElement.outerHTML;
+    if (maxSerializedRequestBytes !== void 0) {
+      var requestBody = JSON.stringify({
+        html: outputHtml,
+        width: Number.MAX_SAFE_INTEGER,
+        height: Number.MAX_SAFE_INTEGER,
+        scale: 4
+      });
+      tooLarge = tooLarge || new TextEncoder().encode(requestBody).byteLength > maxSerializedRequestBytes;
+      if (tooLarge && !failures.includes("export-request-size-limit")) {
+        failures.push("export-request-size-limit");
+        complete = false;
+      }
+    }
+    if (!complete) {
+      parsed.documentElement.setAttribute(
+        "data-agent-native-export-resource-failures",
+        failures.join(",")
+      );
+      outputHtml = "<!doctype html>" + parsed.documentElement.outerHTML;
+    }
+    return {
+      html: outputHtml,
+      complete,
+      ...!complete ? {
+        errorCode: tooLarge ? "export_too_large" : "export_resources_unavailable"
+      } : {}
+    };
   }
 
   // app/components/design/bridge/editor-chrome.bridge.ts
@@ -3406,473 +3866,6 @@ export const editorChromeBridgeScript: string = `"use strict";
         html: snapshot.html,
         nodeCount: snapshot.nodeCount,
         documentId: runtimeDocumentId
-      };
-    }
-    async function inlineRuntimeSnapshotResources(html, maxSerializedRequestBytes) {
-      var resourceAbortController = new AbortController();
-      var resourceSignal = resourceAbortController.signal;
-      var resourceTimedOut = false;
-      var resourceBudgetExceeded = false;
-      var resourceTimeoutSignal = AbortSignal.timeout(15e3);
-      resourceTimeoutSignal.addEventListener(
-        "abort",
-        function() {
-          resourceTimedOut = true;
-          resourceAbortController.abort();
-        },
-        { once: true }
-      );
-      var parsed = new DOMParser().parseFromString(
-        restoreCanvasImageUrls(
-          html,
-          document.querySelector("script[data-agent-native-canvas-image-bootstrap]")?.getAttribute("data-origin") ?? void 0
-        ),
-        "text/html"
-      );
-      var resourceData = /* @__PURE__ */ new Map();
-      var resourceRequests = /* @__PURE__ */ new Map();
-      var totalBytes = 0;
-      var maxResourceBytes = 4e6;
-      var maxTotalBytes = 8e6;
-      var failures = (parsed.documentElement.getAttribute(
-        "data-agent-native-export-resource-failures"
-      ) || "").split(",").filter(Boolean);
-      var complete = failures.length === 0;
-      function markFailure(reason) {
-        complete = false;
-        if (!failures.includes(reason)) failures.push(reason);
-      }
-      async function readBoundedBody(response) {
-        if (!response.body) return new Blob([]);
-        var reader = response.body.getReader();
-        var chunks = [];
-        var resourceBytes = 0;
-        try {
-          while (true) {
-            var result = await reader.read();
-            if (result.done) break;
-            var chunk = result.value;
-            if (resourceBytes + chunk.byteLength > maxResourceBytes || totalBytes + chunk.byteLength > maxTotalBytes) {
-              resourceBudgetExceeded = true;
-              markFailure("export-resource-size-limit");
-              try {
-                await reader.cancel();
-              } catch {
-                markFailure("resource-cancel");
-              }
-              resourceAbortController.abort();
-              return null;
-            }
-            resourceBytes += chunk.byteLength;
-            totalBytes += chunk.byteLength;
-            chunks.push(
-              chunk.buffer.slice(
-                chunk.byteOffset,
-                chunk.byteOffset + chunk.byteLength
-              )
-            );
-          }
-        } finally {
-          reader.releaseLock();
-        }
-        return new Blob(chunks, {
-          type: response.headers.get("content-type") || ""
-        });
-      }
-      function cssCodeMask(css) {
-        var mask = new Uint8Array(css.length);
-        for (var index = 0; index < css.length; index += 1) {
-          var character = css[index];
-          if (character === "/" && css[index + 1] === "*") {
-            var commentEnd = css.indexOf("*/", index + 2);
-            index = commentEnd < 0 ? css.length : commentEnd + 1;
-          } else if (character === "'" || character === '"') {
-            var quote = character;
-            for (index += 1; index < css.length; index += 1) {
-              if (css[index] === "\\\\") index += 1;
-              else if (css[index] === quote) break;
-            }
-          } else if (character === "\\\\") {
-            index += 1;
-          } else {
-            mask[index] = 1;
-          }
-        }
-        return mask;
-      }
-      function cssNameCharacter(character) {
-        return !!character && /[\\w-\\\\]/.test(character);
-      }
-      function findCssUrlTokens(css) {
-        var codeMask = cssCodeMask(css);
-        var tokens = [];
-        for (var index = 0; index < css.length; index += 1) {
-          if (!codeMask[index] || css.slice(index, index + 3).toLowerCase() !== "url" || cssNameCharacter(css[index - 1]) || css[index + 3] !== "(") {
-            continue;
-          }
-          var quote = "";
-          var end = -1;
-          for (var cursor = index + 4; cursor < css.length; cursor += 1) {
-            var character = css[cursor];
-            if (character === "/" && css[cursor + 1] === "*") {
-              var commentEnd = css.indexOf("*/", cursor + 2);
-              if (commentEnd < 0) break;
-              cursor = commentEnd + 1;
-            } else if (quote) {
-              if (character === "\\\\") cursor += 1;
-              else if (character === quote) quote = "";
-            } else if (character === "'" || character === '"') {
-              quote = character;
-            } else if (character === "\\\\") {
-              cursor += 1;
-            } else if (character === ")") {
-              end = cursor + 1;
-              break;
-            }
-          }
-          if (end < 0) continue;
-          var value = css.slice(index + 4, end - 1).trim();
-          if (value.startsWith("'") || value.startsWith('"')) {
-            var valueQuote = value[0];
-            var valueEnd = -1;
-            for (var valueIndex = 1; valueIndex < value.length; valueIndex += 1) {
-              if (value[valueIndex] === "\\\\") valueIndex += 1;
-              else if (value[valueIndex] === valueQuote) {
-                valueEnd = valueIndex;
-                break;
-              }
-            }
-            if (valueEnd < 0 || value.slice(valueEnd + 1).trim()) continue;
-            value = value.slice(1, valueEnd);
-          } else {
-            value = value.replace(/\\/\\*[\\s\\S]*?\\*\\//g, "").trim();
-          }
-          if (value) tokens.push({ start: index, end, value });
-          index = end - 1;
-        }
-        return tokens;
-      }
-      async function resourceDataUrl(rawUrl, baseUrl) {
-        var url;
-        try {
-          url = new URL(rawUrl, baseUrl);
-        } catch {
-          markFailure("resource-url-invalid");
-          return null;
-        }
-        if (url.protocol === "data:" || rawUrl.startsWith("#")) return rawUrl;
-        if (url.protocol !== "http:" && url.protocol !== "https:" && url.protocol !== "blob:") {
-          markFailure("resource-protocol-unsupported");
-          return null;
-        }
-        var resourceKind = /\\.(?:woff2?|ttf|otf)(?:$|\\?)/i.test(url.pathname) ? "font" : /\\.(?:png|jpe?g|gif|webp|avif|svg)(?:$|\\?)/i.test(url.pathname) ? "image" : /\\.css(?:$|\\?)/i.test(url.pathname) ? "stylesheet" : "other";
-        var fragment = url.hash;
-        url.hash = "";
-        var key = url.href;
-        var cached = resourceData.get(key);
-        if (cached) return cached + fragment;
-        var pendingRequest = resourceRequests.get(key);
-        if (!pendingRequest) {
-          pendingRequest = (async function() {
-            try {
-              var response = await fetch(key, {
-                credentials: "same-origin",
-                signal: resourceSignal
-              });
-              if (!response.ok) throw new Error("resource unavailable");
-              var blob = await readBoundedBody(response);
-              if (!blob) return null;
-              var dataUrl2 = await new Promise(function(resolve, reject) {
-                var reader = new FileReader();
-                reader.onload = function() {
-                  resolve(typeof reader.result === "string" ? reader.result : "");
-                };
-                reader.onerror = function() {
-                  reject(reader.error || new Error("resource encoding failed"));
-                };
-                reader.readAsDataURL(blob);
-              });
-              if (!dataUrl2) throw new Error("resource encoding failed");
-              return dataUrl2;
-            } catch {
-              markFailure(
-                resourceTimedOut ? "resource-timeout" : resourceBudgetExceeded ? "export-resource-size-limit" : "resource-fetch-" + resourceKind
-              );
-              return null;
-            }
-          })();
-          resourceRequests.set(key, pendingRequest);
-        }
-        try {
-          var dataUrl = await pendingRequest;
-          if (!dataUrl) return null;
-          resourceData.set(key, dataUrl);
-          return dataUrl + fragment;
-        } finally {
-          if (resourceRequests.get(key) === pendingRequest)
-            resourceRequests.delete(key);
-        }
-      }
-      async function inlineCssUrls(css, baseUrl) {
-        var matches = findCssUrlTokens(css);
-        var resourceGroups = /* @__PURE__ */ new Map();
-        var resourceKeys = [];
-        var resourceFragments = [];
-        for (var matchIndex = 0; matchIndex < matches.length; matchIndex += 1) {
-          var rawUrl = matches[matchIndex].value;
-          if (!rawUrl || rawUrl.startsWith("#") || /^(?:data|about):/i.test(rawUrl)) {
-            resourceKeys.push(null);
-            resourceFragments.push("");
-            continue;
-          }
-          try {
-            var resourceUrl = new URL(rawUrl, baseUrl);
-            var fragment = resourceUrl.hash;
-            resourceUrl.hash = "";
-            var key = resourceUrl.href;
-            resourceGroups.set(key, key);
-            resourceKeys.push(key);
-            resourceFragments.push(fragment);
-          } catch {
-            var invalidKey = "invalid:" + rawUrl;
-            resourceGroups.set(invalidKey, rawUrl);
-            resourceKeys.push(invalidKey);
-            resourceFragments.push("");
-          }
-        }
-        var resourceEntries = Array.from(resourceGroups.entries());
-        var resourceResults = /* @__PURE__ */ new Map();
-        var nextResourceIndex = 0;
-        var resourceWorkers = Array.from(
-          { length: Math.min(4, resourceEntries.length) },
-          async function() {
-            while (nextResourceIndex < resourceEntries.length) {
-              var resourceIndex = nextResourceIndex++;
-              var entry = resourceEntries[resourceIndex];
-              resourceResults.set(
-                entry[0],
-                await resourceDataUrl(entry[1], baseUrl)
-              );
-            }
-          }
-        );
-        await Promise.all(resourceWorkers);
-        var replacements = matches.map(function(_match, index2) {
-          var key2 = resourceKeys[index2];
-          if (!key2) return null;
-          var dataUrl = resourceResults.get(key2);
-          return dataUrl ? { dataUrl: dataUrl + resourceFragments[index2] } : null;
-        });
-        var result = "";
-        var cursor = 0;
-        for (var index = 0; index < matches.length; index += 1) {
-          var match = matches[index];
-          var replacement = replacements[index];
-          result += css.slice(cursor, match.start);
-          result += replacement ? 'url("' + replacement.dataUrl + '")' : css.slice(match.start, match.end);
-          cursor = match.end;
-        }
-        return result + css.slice(cursor);
-      }
-      async function inlineStylesheet(css, baseUrl, importedFrom, depth) {
-        if (depth > 8) {
-          markFailure("stylesheet-import-depth");
-          return css;
-        }
-        var codeMask = cssCodeMask(css);
-        var importExpression = /@import\\s+(?:url\\(\\s*)?(['"]?)([^'")\\s]+)\\1\\s*\\)?\\s*([^;]*);/gi;
-        var imports = Array.from(css.matchAll(importExpression)).filter(
-          function(match) {
-            var start2 = match.index ?? 0;
-            return codeMask[start2] === 1 && !cssNameCharacter(css[start2 - 1]);
-          }
-        );
-        if (imports.length === 0) return inlineCssUrls(css, baseUrl);
-        var result = "";
-        var cursor = 0;
-        for (var importIndex = 0; importIndex < imports.length; importIndex += 1) {
-          var importMatch = imports[importIndex];
-          var start = importMatch.index ?? cursor;
-          result += css.slice(cursor, start);
-          var rawUrl = String(importMatch[2] || "").trim();
-          if (!rawUrl || /^(?:data|about):/i.test(rawUrl)) {
-            result += importMatch[0];
-            cursor = start + importMatch[0].length;
-            continue;
-          }
-          try {
-            var importedUrl = new URL(rawUrl, baseUrl);
-            importedUrl.hash = "";
-            if (importedFrom.indexOf(importedUrl.href) !== -1) {
-              throw new Error("cyclic stylesheet import");
-            }
-            var importedResponse = await fetch(importedUrl.href, {
-              credentials: "same-origin",
-              signal: resourceSignal
-            });
-            if (!importedResponse.ok) throw new Error("stylesheet unavailable");
-            var importedBlob = await readBoundedBody(importedResponse);
-            if (!importedBlob) {
-              result += importMatch[0];
-              cursor = start + importMatch[0].length;
-              continue;
-            }
-            var importedCss = await inlineStylesheet(
-              await importedBlob.text(),
-              importedUrl.href,
-              importedFrom.concat(importedUrl.href),
-              depth + 1
-            );
-            var importedDataUrl = await new Promise(
-              function(resolve, reject) {
-                var reader = new FileReader();
-                reader.onload = function() {
-                  resolve(typeof reader.result === "string" ? reader.result : "");
-                };
-                reader.onerror = function() {
-                  reject(reader.error || new Error("stylesheet encoding failed"));
-                };
-                reader.readAsDataURL(
-                  new Blob([importedCss], { type: "text/css;charset=utf-8" })
-                );
-              }
-            );
-            if (!importedDataUrl) throw new Error("stylesheet encoding failed");
-            var importQualifier = String(importMatch[3] || "").trim();
-            result += '@import url("' + importedDataUrl + '")' + (importQualifier ? " " + importQualifier : "") + ";";
-          } catch {
-            markFailure(
-              resourceTimedOut ? "resource-timeout" : resourceBudgetExceeded ? "export-resource-size-limit" : "stylesheet-import"
-            );
-            result += importMatch[0];
-          }
-          cursor = start + importMatch[0].length;
-        }
-        result += css.slice(cursor);
-        return inlineCssUrls(result, baseUrl);
-      }
-      var externalStylesheets = Array.from(
-        parsed.querySelectorAll("link[rel~='stylesheet']")
-      );
-      for (var sheetIndex = 0; sheetIndex < externalStylesheets.length; sheetIndex += 1) {
-        var link = externalStylesheets[sheetIndex];
-        var replacementStyle = parsed.createElement("style");
-        if (link.media) replacementStyle.media = link.media;
-        if (link.title) replacementStyle.title = link.title;
-        try {
-          var sheetUrl = new URL(
-            link.getAttribute("href") || "",
-            document.baseURI
-          );
-          var sheetResponse = await fetch(sheetUrl.href, {
-            credentials: "same-origin",
-            signal: resourceSignal
-          });
-          if (!sheetResponse.ok) throw new Error("stylesheet unavailable");
-          var sheetBlob = await readBoundedBody(sheetResponse);
-          if (!sheetBlob) {
-            link.replaceWith(replacementStyle);
-            continue;
-          }
-          replacementStyle.textContent = await inlineStylesheet(
-            await sheetBlob.text(),
-            sheetUrl.href,
-            [sheetUrl.href],
-            0
-          );
-        } catch {
-          markFailure(
-            resourceTimedOut ? "resource-timeout" : resourceBudgetExceeded ? "export-resource-size-limit" : "stylesheet-link"
-          );
-        }
-        link.replaceWith(replacementStyle);
-      }
-      var styledNodes = Array.from(
-        parsed.querySelectorAll("[style], style")
-      );
-      for (var styleIndex = 0; styleIndex < styledNodes.length; styleIndex += 1) {
-        var styledNode = styledNodes[styleIndex];
-        if (styledNode.localName === "style") {
-          var stylesheetBaseUrl = styledNode.getAttribute("data-agent-native-stylesheet-base") || document.baseURI;
-          styledNode.removeAttribute("data-agent-native-stylesheet-base");
-          styledNode.textContent = await inlineStylesheet(
-            styledNode.textContent || "",
-            stylesheetBaseUrl,
-            [],
-            0
-          );
-        } else {
-          styledNode.setAttribute(
-            "style",
-            await inlineCssUrls(
-              styledNode.getAttribute("style") || "",
-              document.baseURI
-            )
-          );
-        }
-      }
-      var imageNodes = Array.from(
-        parsed.querySelectorAll(
-          "img[src], img[data-agent-native-export-image-natural-width], image[href], image[xlink\\\\:href]"
-        )
-      );
-      for (var imageIndex = 0; imageIndex < imageNodes.length; imageIndex += 1) {
-        var image = imageNodes[imageIndex];
-        var markedResponsiveImage = image.localName === "img" && image.hasAttribute("data-agent-native-export-image-natural-width");
-        var responsiveSrcset = markedResponsiveImage && !image.hasAttribute("src") ? parseSrcset(image.getAttribute("srcset") || "")[0] : null;
-        var attribute = responsiveSrcset ? "srcset" : image.hasAttribute("src") ? "src" : image.hasAttribute("href") ? "href" : "xlink:href";
-        var source = responsiveSrcset ? responsiveSrcset.url : image.getAttribute(attribute);
-        if (!source) {
-          if (markedResponsiveImage) markFailure("image-unavailable");
-          continue;
-        }
-        var dataSource = /^(?:data|about):/i.test(source) ? source : await resourceDataUrl(source, document.baseURI);
-        if (dataSource) {
-          image.setAttribute(
-            attribute,
-            responsiveSrcset ? \`\${dataSource} \${responsiveSrcset.descriptor}\` : dataSource
-          );
-        } else markFailure("image-fetch");
-        if (image.localName === "img") {
-          try {
-            if (dataSource) {
-              await resolveExportImageSource(image, dataSource, resourceSignal);
-            }
-          } catch {
-            markFailure(
-              resourceTimedOut ? "resource-timeout" : "image-unavailable"
-            );
-          }
-        }
-      }
-      var tooLarge = failures.includes("export-resource-size-limit");
-      var outputHtml = "<!doctype html>" + parsed.documentElement.outerHTML;
-      if (maxSerializedRequestBytes !== void 0) {
-        var requestBody = JSON.stringify({
-          html: outputHtml,
-          width: Number.MAX_SAFE_INTEGER,
-          height: Number.MAX_SAFE_INTEGER,
-          scale: 4
-        });
-        tooLarge = tooLarge || new TextEncoder().encode(requestBody).byteLength > maxSerializedRequestBytes;
-        if (tooLarge && !failures.includes("export-request-size-limit")) {
-          failures.push("export-request-size-limit");
-          complete = false;
-        }
-      }
-      if (!complete) {
-        parsed.documentElement.setAttribute(
-          "data-agent-native-export-resource-failures",
-          failures.join(",")
-        );
-        outputHtml = "<!doctype html>" + parsed.documentElement.outerHTML;
-      }
-      return {
-        html: outputHtml,
-        complete,
-        ...!complete ? {
-          errorCode: tooLarge ? "export_too_large" : "export_resources_unavailable"
-        } : {}
       };
     }
     function postRuntimeLayerSnapshot(reservationToken, requestId, readinessRequestId) {

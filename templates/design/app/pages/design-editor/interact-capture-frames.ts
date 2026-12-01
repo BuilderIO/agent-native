@@ -7,21 +7,31 @@ import {
   type InteractCaptureResult,
 } from "@shared/interact-capture";
 
-const INTERACT_MARKUP_FRAME_SELECTOR =
-  'iframe[data-an-prototype-preview][data-design-source-type="inline"][srcdoc]';
+const INTERACT_FRAME_SELECTOR = [
+  'iframe[data-an-prototype-preview][data-design-source-type="inline"][srcdoc]',
+  'iframe[data-an-prototype-preview][data-design-source-type="localhost"][src]',
+  'iframe[data-an-prototype-preview][data-design-source-type="fusion"][src]',
+].join(",");
 
 export type InteractCaptureSupport =
   | "supported"
-  | "running-app"
+  | "connecting"
   | "url-page"
   | "no-screen";
 
+export function isRunningAppScreen(
+  screen: { sourceType?: string } | null | undefined,
+): boolean {
+  return screen?.sourceType === "localhost" || screen?.sourceType === "fusion";
+}
+
 export function interactCaptureSupport(
   screen: { sourceType?: string; content?: string } | null | undefined,
+  bridgeReady: boolean,
 ): InteractCaptureSupport {
   if (!screen) return "no-screen";
-  if (screen.sourceType === "localhost" || screen.sourceType === "fusion") {
-    return "running-app";
+  if (isRunningAppScreen(screen)) {
+    return bridgeReady ? "supported" : "connecting";
   }
   if (isStandaloneHttpUrl(screen.content ?? "")) {
     return "url-page";
@@ -36,37 +46,59 @@ export function screenIdForInteractFrame(frame: HTMLIFrameElement): string {
   );
 }
 
-export function interactMarkupFrames(
+export function isRunningAppFrame(frame: HTMLIFrameElement): boolean {
+  return !frame.hasAttribute("srcdoc");
+}
+
+function expectedFrameOrigin(frame: HTMLIFrameElement): string | null {
+  if (!isRunningAppFrame(frame)) return null;
+  try {
+    return new URL(frame.getAttribute("src") ?? "", window.location.href)
+      .origin;
+    // coercion-ok: a frame without a parseable address can be trusted by no origin, so callers refuse its messages.
+  } catch {
+    return "";
+  }
+}
+
+export function interactFrames(
   documentRef: Pick<Document, "querySelectorAll"> = document,
 ): HTMLIFrameElement[] {
   return Array.from(
-    documentRef.querySelectorAll<HTMLIFrameElement>(
-      INTERACT_MARKUP_FRAME_SELECTOR,
-    ),
+    documentRef.querySelectorAll<HTMLIFrameElement>(INTERACT_FRAME_SELECTOR),
   );
 }
 
-export function interactMarkupFrameForScreen(
+export function interactFrameForScreen(
   screenId: string,
   documentRef: Pick<Document, "querySelectorAll"> = document,
 ): HTMLIFrameElement | null {
   return (
-    interactMarkupFrames(documentRef).find(
+    interactFrames(documentRef).find(
       (frame) => frame.getAttribute("data-screen-iframe-id") === screenId,
     ) ?? null
   );
 }
 
-export function interactFrameForMessageSource(
-  source: MessageEventSource | null,
+export function isInteractFrame(target: EventTarget | null): boolean {
+  return (
+    target instanceof HTMLIFrameElement &&
+    target.matches(INTERACT_FRAME_SELECTOR)
+  );
+}
+
+export function interactFrameForMessage(
+  event: Pick<MessageEvent, "source" | "origin">,
   documentRef: Pick<Document, "querySelectorAll"> = document,
 ): HTMLIFrameElement | null {
-  if (!source) return null;
-  return (
-    interactMarkupFrames(documentRef).find(
-      (frame) => frame.contentWindow === source,
-    ) ?? null
+  if (!event.source) return null;
+  const frame = interactFrames(documentRef).find(
+    (candidate) => candidate.contentWindow === event.source,
   );
+  if (!frame) return null;
+  const origin = expectedFrameOrigin(frame);
+  if (origin !== null && event.origin !== origin) return null;
+  return frame;
 }
 
 export function postToInteractFrame(
@@ -75,24 +107,29 @@ export function postToInteractFrame(
 ): boolean {
   const target = frame.contentWindow;
   if (!target) return false;
-  target.postMessage(message, "*");
+  const origin = expectedFrameOrigin(frame);
+  if (origin === "") return false;
+  target.postMessage(message, origin ?? "*");
   return true;
 }
 
 let nextCaptureRequestId = 1;
 
 export const INTERACT_CAPTURE_TIMEOUT_MS = 15_000;
+export const INTERACT_INLINE_CAPTURE_TIMEOUT_MS = 30_000;
 
 export function requestInteractCapture(
   frame: HTMLIFrameElement,
   mode: InteractCaptureMode,
   options: {
+    inlineResources?: boolean;
     timeoutMs?: number;
     windowRef?: Pick<Window, "addEventListener" | "removeEventListener">;
   } = {},
 ): Promise<InteractCaptureResult> {
   const windowRef = options.windowRef ?? window;
   const requestId = nextCaptureRequestId++;
+  const inlineResources = options.inlineResources === true;
   return new Promise((resolve) => {
     const source = frame.contentWindow;
     if (!source) {
@@ -106,6 +143,8 @@ export function requestInteractCapture(
     };
     const onMessage = (event: MessageEvent) => {
       if (event.source !== source) return;
+      const origin = expectedFrameOrigin(frame);
+      if (origin !== null && event.origin !== origin) return;
       const data = event.data as Record<string, unknown> | null;
       if (!data || data.type !== INTERACT_CAPTURE_RESULT) return;
       if (data.requestId !== requestId) return;
@@ -113,9 +152,21 @@ export function requestInteractCapture(
     };
     const timer = window.setTimeout(
       () => finish({ ok: false, reason: "snapshot-unavailable" }),
-      options.timeoutMs ?? INTERACT_CAPTURE_TIMEOUT_MS,
+      options.timeoutMs ??
+        (inlineResources
+          ? INTERACT_INLINE_CAPTURE_TIMEOUT_MS
+          : INTERACT_CAPTURE_TIMEOUT_MS),
     );
     windowRef.addEventListener("message", onMessage as EventListener);
-    source.postMessage({ type: INTERACT_CAPTURE, requestId, mode }, "*");
+    if (
+      !postToInteractFrame(frame, {
+        type: INTERACT_CAPTURE,
+        requestId,
+        mode,
+        ...(inlineResources ? { inlineResources: true } : {}),
+      })
+    ) {
+      finish({ ok: false, reason: "snapshot-unavailable" });
+    }
   });
 }

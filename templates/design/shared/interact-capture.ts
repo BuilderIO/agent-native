@@ -6,6 +6,7 @@ export const INTERACT_SELECT = "agent-native:interact-select";
 export const INTERACT_MARK = "agent-native:interact-mark";
 export const INTERACT_CAPTURE = "agent-native:interact-capture";
 export const INTERACT_READY = "agent-native:interact-capture-ready";
+export const INTERACT_PING = "agent-native:interact-capture-ping";
 export const INTERACT_PICK = "agent-native:interact-pick";
 export const INTERACT_MARK_RECT = "agent-native:interact-mark-rect";
 export const INTERACT_CANCEL = "agent-native:interact-select-cancel";
@@ -14,7 +15,7 @@ export const INTERACT_CAPTURE_RESULT = "agent-native:interact-capture-result";
 export const CAPTURE_ROOT_ATTRIBUTE = "data-agent-native-capture-root";
 export const CAPTURE_FRAME_STYLE_ATTRIBUTE = "data-agent-native-capture-frame";
 
-export const CAPTURE_MAX_CHARS = 2_000_000;
+export const CAPTURE_MAX_CHARS = 5_000_000;
 export const CAPTURE_MAX_DIMENSION_PX = 20_000;
 
 export type InteractCaptureMode = "page" | "visible" | "part";

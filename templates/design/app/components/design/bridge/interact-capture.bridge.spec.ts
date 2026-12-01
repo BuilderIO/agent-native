@@ -6,11 +6,15 @@ import {
   INTERACT_CAPTURE,
   INTERACT_CAPTURE_RESULT,
   INTERACT_PICK,
+  INTERACT_PING,
   INTERACT_READY,
   INTERACT_SELECT,
 } from "../../../../shared/interact-capture";
 import { itemAt } from "../../../../shared/item-at";
-import { buildInteractPreviewDocument } from "../design-canvas/interact-document";
+import {
+  buildInteractPreviewDocument,
+  INTERACT_CAPTURE_BRIDGE_SCRIPT,
+} from "../design-canvas/interact-document";
 
 const DESIGN = `<!doctype html><html><head><style>.card{padding:24px;color:rgb(1, 2, 3)}</style></head>
 <body><nav data-agent-native-node-id="nav"><a data-agent-native-node-id="logo" href="#">Logo</a></nav>
@@ -37,6 +41,54 @@ async function openInteractFrame(page: Page): Promise<Frame> {
   const handle = await page.waitForSelector("iframe");
   const frame = await handle.contentFrame();
   if (!frame) throw new Error("no Interact frame");
+  await frame.waitForLoadState("load");
+  return frame;
+}
+
+const RUNNING_APP = "http://app.test";
+const PIXEL_PNG = Buffer.from(
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+  "base64",
+);
+
+async function openRunningApp(
+  page: Page,
+  options: { largeImageBytes?: number } = {},
+): Promise<Frame> {
+  await page.route(`${RUNNING_APP}/**`, (route) => {
+    const path = new URL(route.request().url()).pathname;
+    if (path === "/app.css") {
+      return route.fulfill({
+        contentType: "text/css",
+        body: ".card{padding:24px;background:url(/dot.png)}",
+      });
+    }
+    if (path === "/dot.png") {
+      return route.fulfill({ contentType: "image/png", body: PIXEL_PNG });
+    }
+    if (path === "/large.png") {
+      return route.fulfill({
+        contentType: "image/png",
+        body: Buffer.alloc(options.largeImageBytes ?? 0, 1),
+      });
+    }
+    return route.fulfill({
+      contentType: "text/html",
+      body: `<!doctype html><html><head><link rel="stylesheet" href="/app.css"></head><body><div id="card" class="card">Card</div><img src="/dot.png" alt="">${
+        options.largeImageBytes ? '<img src="/large.png" alt="">' : ""
+      }${INTERACT_CAPTURE_BRIDGE_SCRIPT}</body></html>`,
+    });
+  });
+  await page.route("http://editor.test/", (route) =>
+    route.fulfill({
+      contentType: "text/html",
+      body: `<!doctype html><html><body><script>window.__messages = []; window.addEventListener("message", (e) => { if (e.source === document.querySelector("iframe").contentWindow) window.__messages.push(e.data); });</script><iframe style="width:800px;height:600px" src="${RUNNING_APP}/"></iframe></body></html>`,
+    }),
+  );
+  await page.goto("http://editor.test/");
+  const handle = await page.waitForSelector("iframe");
+  const frame = await handle.contentFrame();
+  if (!frame) throw new Error("no running app frame");
   await frame.waitForLoadState("load");
   return frame;
 }
@@ -113,6 +165,61 @@ describe("interact capture bridge", () => {
     await waitForMessage(page, INTERACT_CANCEL);
     await frame.click("#card");
     expect(await pageClicks(frame)).toBe(2);
+    await page.close();
+  });
+
+  it("answers the editor's ping, so a page that loaded first can still say it is there", async () => {
+    const page = await browser.newPage();
+    await openInteractFrame(page);
+    await waitForMessage(page, INTERACT_READY);
+    await post(page, { type: INTERACT_PING });
+    await page.waitForFunction(
+      (type) =>
+        (window as unknown as { __messages: Message[] }).__messages.filter(
+          (message) => message.type === type,
+        ).length === 2,
+      INTERACT_READY,
+    );
+    await page.close();
+  });
+
+  it("inlines a running app's stylesheets and images when asked, so the copy needs no app", async () => {
+    const page = await browser.newPage();
+    await openRunningApp(page);
+    await waitForMessage(page, INTERACT_READY);
+    await post(page, {
+      type: INTERACT_CAPTURE,
+      requestId: 3,
+      mode: "page",
+      inlineResources: true,
+    });
+    const result = await waitForMessage(page, INTERACT_CAPTURE_RESULT);
+    expect(result).toMatchObject({ requestId: 3, ok: true });
+    const html = String(result.html);
+    expect(html).toContain("padding: 24px");
+    expect(html).toMatch(/url\("data:image\/png;base64,/);
+    expect(html).toMatch(/<img[^>]*src="data:image\/png;base64,/);
+    expect(html).not.toContain("/app.css");
+    expect(html).not.toContain('src="/dot.png"');
+    expect(html).not.toContain("data-agent-native-export-resource-failures");
+    await page.close();
+  });
+
+  it("refuses a running app capture whose resources go past the budget", async () => {
+    const page = await browser.newPage();
+    await openRunningApp(page, { largeImageBytes: 4_500_000 });
+    await waitForMessage(page, INTERACT_READY);
+    await post(page, {
+      type: INTERACT_CAPTURE,
+      requestId: 4,
+      mode: "page",
+      inlineResources: true,
+    });
+    expect(await waitForMessage(page, INTERACT_CAPTURE_RESULT)).toMatchObject({
+      requestId: 4,
+      ok: false,
+      reason: "snapshot-too-large",
+    });
     await page.close();
   });
 

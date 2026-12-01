@@ -1,5 +1,9 @@
 import { buildSourceEquivalentSelector } from "../../../../shared/source-equivalent-selector";
-import { serializeRuntimeLayerSnapshot } from "./runtime-layer-snapshot";
+import {
+  serializeRuntimeLayerSnapshot,
+  type RuntimeLayerSnapshot,
+} from "./runtime-layer-snapshot";
+import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
 
 (function () {
   if ((window as { __anInteractCapture?: unknown }).__anInteractCapture) return;
@@ -9,6 +13,7 @@ import { serializeRuntimeLayerSnapshot } from "./runtime-layer-snapshot";
   var MARK = "agent-native:interact-mark";
   var CAPTURE = "agent-native:interact-capture";
   var READY = "agent-native:interact-capture-ready";
+  var PING = "agent-native:interact-capture-ping";
   var PICK = "agent-native:interact-pick";
   var MARK_RECT = "agent-native:interact-mark-rect";
   var CANCEL = "agent-native:interact-select-cancel";
@@ -16,6 +21,7 @@ import { serializeRuntimeLayerSnapshot } from "./runtime-layer-snapshot";
   var CAPTURE_ROOT = "data-agent-native-capture-root";
   var OVERLAY = "data-agent-native-interact-capture-overlay";
   var MAX_CHAIN = 64;
+  var INLINE_RESOURCE_BUDGET_BYTES = 5_000_000;
 
   var selecting = false;
   var capturing = false;
@@ -111,7 +117,7 @@ import { serializeRuntimeLayerSnapshot } from "./runtime-layer-snapshot";
       type: PICK,
       chain: chain.map(function (el) {
         return {
-          sourceId: el.getAttribute("data-agent-native-node-id") || null,
+          sourceId: nodeIdFor(el),
           selector: buildSourceEquivalentSelector(el),
           tag: el.tagName.toLowerCase(),
           rect: rectOf(el),
@@ -230,63 +236,85 @@ import { serializeRuntimeLayerSnapshot } from "./runtime-layer-snapshot";
     );
   }
 
-  function capture(requestId: number, mode: unknown): void {
+  function captureFailure(requestId: number, reason: string): void {
+    post({ type: CAPTURE_RESULT, requestId, ok: false, reason: reason });
+  }
+
+  async function capture(
+    requestId: number,
+    mode: unknown,
+    inlineResources: boolean,
+  ): Promise<void> {
     if (capturing) {
-      post({ type: CAPTURE_RESULT, requestId, ok: false, reason: "busy" });
+      captureFailure(requestId, "busy");
       return;
     }
     var part = mode === "part" ? marked : null;
     if (mode === "part" && !part) {
-      post({
-        type: CAPTURE_RESULT,
-        requestId,
-        ok: false,
-        reason: "nothing-picked",
-      });
+      captureFailure(requestId, "nothing-picked");
       return;
     }
     capturing = true;
     try {
-      part?.setAttribute(CAPTURE_ROOT, "");
-      var snapshot = serializeRuntimeLayerSnapshot({
-        isVisualNode: function (el) {
-          return (
-            !/^(script|style|template|noscript|link|meta|title)$/i.test(
-              el.tagName,
-            ) && !isOverlay(el)
-          );
-        },
-        nodeIdFor: nodeIdFor,
-        isBridgeHeadStyle: function () {
-          return false;
-        },
-      });
-      if (!snapshot.ok) {
-        post({
-          type: CAPTURE_RESULT,
-          requestId,
-          ok: false,
-          reason: snapshot.reason,
+      var snapshot: RuntimeLayerSnapshot;
+      var partRect: DOMRect | null = null;
+      var partNodeId = "";
+      try {
+        part?.setAttribute(CAPTURE_ROOT, "");
+        snapshot = serializeRuntimeLayerSnapshot({
+          isVisualNode: function (el) {
+            return (
+              !/^(script|style|template|noscript|link|meta|title)$/i.test(
+                el.tagName,
+              ) && !isOverlay(el)
+            );
+          },
+          nodeIdFor: nodeIdFor,
+          isBridgeHeadStyle: function () {
+            return false;
+          },
         });
+        if (part) {
+          partRect = part.getBoundingClientRect();
+          partNodeId = nodeIdFor(part);
+        }
+      } finally {
+        part?.removeAttribute(CAPTURE_ROOT);
+      }
+      if (!snapshot.ok) {
+        captureFailure(requestId, snapshot.reason);
         return;
       }
-      var partRect = part ? part.getBoundingClientRect() : null;
+      var viewport = {
+        width: window.innerWidth,
+        height: window.innerHeight,
+        scrollX: window.scrollX,
+        scrollY: window.scrollY,
+      };
+      var documentHeight = document.documentElement.scrollHeight;
+      var html = snapshot.html;
+      if (inlineResources) {
+        var inlined = await inlineRuntimeSnapshotResources(
+          html,
+          INLINE_RESOURCE_BUDGET_BYTES,
+        );
+        if (inlined.errorCode === "export_too_large") {
+          captureFailure(requestId, "snapshot-too-large");
+          return;
+        }
+        html = inlined.html;
+      }
       post({
         type: CAPTURE_RESULT,
         requestId,
         ok: true,
-        html: snapshot.html,
-        viewport: {
-          width: window.innerWidth,
-          height: window.innerHeight,
-          scrollX: window.scrollX,
-          scrollY: window.scrollY,
-        },
-        documentHeight: document.documentElement.scrollHeight,
-        ...(part && partRect
+        html: html,
+        viewport: viewport,
+        documentHeight: documentHeight,
+        ...(partRect
           ? {
               part: {
-                nodeId: nodeIdFor(part),
+                nodeId: partNodeId,
                 width: partRect.width,
                 height: partRect.height,
               },
@@ -294,14 +322,8 @@ import { serializeRuntimeLayerSnapshot } from "./runtime-layer-snapshot";
           : {}),
       });
     } catch {
-      post({
-        type: CAPTURE_RESULT,
-        requestId,
-        ok: false,
-        reason: "snapshot-unavailable",
-      });
+      captureFailure(requestId, "snapshot-unavailable");
     } finally {
-      part?.removeAttribute(CAPTURE_ROOT);
       capturing = false;
     }
   }
@@ -314,8 +336,13 @@ import { serializeRuntimeLayerSnapshot } from "./runtime-layer-snapshot";
       index?: unknown;
       requestId?: unknown;
       mode?: unknown;
+      inlineResources?: unknown;
     } | null;
     if (!data || typeof data.type !== "string") return;
+    if (data.type === PING) {
+      post({ type: READY });
+      return;
+    }
     if (data.type === SELECT) {
       if (data.active === true) startSelecting();
       else stopSelecting();
@@ -327,7 +354,7 @@ import { serializeRuntimeLayerSnapshot } from "./runtime-layer-snapshot";
     }
     if (data.type === CAPTURE) {
       if (typeof data.requestId !== "number") return;
-      capture(data.requestId, data.mode);
+      void capture(data.requestId, data.mode, data.inlineResources === true);
     }
   });
 

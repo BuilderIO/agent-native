@@ -1109,8 +1109,6 @@ export default {
       unknownScreen: "该页面不属于此设计。",
     },
     interactCapture: {
-      unsupportedRunningApp:
-        "选择和捕获适用于 HTML 屏幕。正在运行的应用会在 Interact 中以其自身地址打开，Design 无法访问。若要选择其图层，请切换到编辑。",
       unsupportedUrlPage:
         "选择和捕获适用于 HTML 屏幕。此页面从其他网站加载，Design 无法读取。",
       noScreen: "打开一个屏幕，即可使用选择或捕获。",
