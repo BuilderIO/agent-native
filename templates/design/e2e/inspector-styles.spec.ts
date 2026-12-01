@@ -449,6 +449,30 @@ test("typography edits update size and spacing inputs", async ({ app }) => {
   expectOnlyChanged(before, after, ["heading"]);
 });
 
+test("one undo restores the text box after choosing Auto width", async ({
+  app,
+  page,
+}) => {
+  const id = await openInspector(app);
+  const original = await savedStyle(app, id, "heading");
+  await select(app, "heading");
+  await inspectorSection(page, "Typography")
+    .getByRole("button", { name: "Typography details" })
+    .click();
+  await page.getByRole("button", { name: "Auto width", exact: true }).click();
+  await app.settled();
+  expect(await savedStyle(app, id, "heading")).toMatchObject({
+    width: "max-content",
+    height: "auto",
+    "white-space": "pre-wrap",
+  });
+
+  await page.keyboard.press("Escape");
+  await page.keyboard.press(`${MOD}+z`);
+  await app.settled();
+  expect(await savedStyle(app, id, "heading")).toEqual(original);
+});
+
 test("search selects Lato Medium and keeps custom font names offline", async ({
   app,
 }) => {
@@ -549,13 +573,13 @@ test("numeric scrub handles use terse tooltips and drag from compact labels", as
   await page.mouse.up();
   await expect(
     input,
-    "16px in 2px steps scrubs +14: the first step is under the 3px drag threshold",
-  ).toHaveValue("54");
+    "16px in 2px steps scrubs +16: the threshold-crossing step carries its full travel",
+  ).toHaveValue("56");
   await app.settled();
   const after = await app.savedNodes(id);
   expect(styleOf(after.get("card"))).toEqual({
     ...styleOf(before.get("card")),
-    left: "54px",
+    left: "56px",
   });
   expectOnlyChanged(before, after, ["card"]);
 

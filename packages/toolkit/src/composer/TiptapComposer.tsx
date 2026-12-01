@@ -155,6 +155,8 @@ function stableJson(value: unknown): string {
   return JSON.stringify(value) ?? "null";
 }
 
+const workspacePickerReference = Symbol("workspacePickerReference");
+
 const attachmentFileInstances = new WeakMap<object, number>();
 let nextAttachmentFileInstance = 0;
 
@@ -2267,6 +2269,7 @@ function ModelSelector({
   // The model menu sits above its trigger, but the reply box extends further up than the trigger
   // does, so a 6px offset let the menu cover the box. On open, clear the whole
   // composer root instead of only the button.
+  const [modelMenuSide, setModelMenuSide] = useState<"top" | "bottom">("top");
   const [modelMenuOffset, setModelMenuOffset] = useState(6);
   // The space above the trigger is what the menu may occupy. A menu taller than that overflows back
   // over the reply box (re-measured at 102px of overlap with a hit test landing
@@ -2276,19 +2279,32 @@ function ModelSelector({
     null,
   );
   const modelTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const modelMenuRef = useRef<HTMLDivElement | null>(null);
   // Measured on every open, whichever path opened it: the keyboard and screen-reader path flips the
   // controlled `open` prop with a bare click, so Radix's onOpenChange never fires for it.
   const measureModelMenuRoom = useCallback(() => {
     const trigger = modelTriggerRef.current;
     if (!trigger) return;
     const root = trigger.closest(".agent-composer-root");
+    const triggerRect = trigger.getBoundingClientRect();
     const room = modelMenuRoom({
-      triggerTop: trigger.getBoundingClientRect().top,
+      triggerTop: triggerRect.top,
+      triggerBottom: triggerRect.bottom,
       composerTop: root ? root.getBoundingClientRect().top : null,
+      viewportHeight: window.innerHeight,
+      menuHeight: modelMenuRef.current?.scrollHeight ?? null,
     });
+    setModelMenuSide(room.side);
     setModelMenuOffset(room.offset);
     setModelMenuMaxHeight(room.maxHeight);
   }, []);
+  const measureMountedModelMenu = useCallback(
+    (menu: HTMLDivElement | null) => {
+      modelMenuRef.current = menu;
+      if (menu) measureModelMenuRoom();
+    },
+    [measureModelMenuRoom],
+  );
   const handleModelMenuOpenChange = (next: boolean) => {
     setPickerOpen(next);
     if (next) measureModelMenuRoom();
@@ -3027,7 +3043,8 @@ function ModelSelector({
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent
-        side="top"
+        ref={measureMountedModelMenu}
+        side={modelMenuSide}
         align="end"
         sideOffset={modelMenuOffset}
         collisionPadding={8}
@@ -6883,9 +6900,13 @@ function TiptapComposerSurface({
     };
     visit(contextMenuItems ?? []);
     const pickerFor = (filter?: { referenceType: string; source: string }) => {
-      const available = new Map<string, MentionItem>();
       return {
         identityScope: "workspace" as const,
+        ...(filter
+          ? {
+              refreshKey: JSON.stringify([filter.source, filter.referenceType]),
+            }
+          : {}),
         presentation: { type: "dialog" as const, mode: "action" as const },
         searchPlaceholder: t("agentChat.composer.menu.searchWorkspace", {
           defaultValue: "Search workspace…",
@@ -6926,10 +6947,10 @@ function TiptapComposerSurface({
           );
           if (signal.aborted)
             throw new DOMException("The operation was aborted.", "AbortError");
-          available.clear();
-          for (const item of entries) available.set(item.id, item);
+          const available = new Map(entries.map((item) => [item.id, item]));
           return {
             items: Array.from(available.values()).map((item) => ({
+              [workspacePickerReference]: item,
               id: item.id,
               title: item.label,
               ...(item.description === undefined
@@ -6957,8 +6978,11 @@ function TiptapComposerSurface({
             })),
           };
         },
-        onSelect: (item: { id: string }) => {
-          const reference = available.get(item.id);
+        onSelect: (item: {
+          id: string;
+          [workspacePickerReference]?: MentionItem;
+        }) => {
+          const reference = item[workspacePickerReference];
           if (!reference)
             throw new Error(
               t("agentChat.composer.contextLoadFailed", {

@@ -371,6 +371,8 @@ export default {
       blur: "Unschärfe",
       spread: "Ausbreitung",
       rotation3d: "3D-Rotation",
+      constraints: "Constraints",
+      absolutePosition: "Absolute Position",
       rotationX: "X-Rotation",
       rotationY: "Y-Rotation",
       perspective: "Perspektive",
@@ -867,6 +869,10 @@ export default {
     exportPreview: {
       rendering: "Vorschau wird erstellt…",
       failed: "Vorschau nicht verfügbar",
+      noPreview: "Kein Screen zur Vorschau",
+      externalPreview: "Die Vorschau benötigt die Live-App",
+      readOnlyPreview: "Vorschau im Nur-Lese-Modus nicht verfügbar",
+      selectionUnresolved: "Auswahl auf diesem Screen nicht gefunden",
     },
     framePresets: {
       title: "Rahmen",
@@ -900,6 +906,8 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription:
+      "Eine HTML-Datei; externe Ressourcen benötigen möglicherweise eine Verbindung.",
     livePreview: {
       share: "Live-Vorschau teilen",
       instructions:
@@ -1167,6 +1175,12 @@ export default {
         opacity: "Deckkraft",
       },
       editColor: "Farbe von {{name}} bearbeiten",
+      field: {
+        open: "Tokens",
+        detach: "Token lösen",
+        primitives: "{{group}}-Primitive",
+        loading: "Tokens werden geladen…",
+      },
     },
     import: {
       description:
@@ -1302,6 +1316,7 @@ export default {
     signInToRequestAccessTitle: "Anmelden, um Zugriff anzufordern",
     signInToRequestAccessDescription:
       "Melden Sie sich an oder erstellen Sie ein Konto, um Zugriff beim Eigentümer anzufordern.",
+    designLoadFailed: "Dieses Design konnte nicht geladen werden.",
     accessCheckFailed:
       "Der Zugriff auf dieses Design konnte nicht geprüft werden.",
     retryAccessCheck: "Erneut versuchen",
@@ -1331,6 +1346,10 @@ export default {
       help: "Hilfe",
       docs: "Dokumentation",
       joinDiscord: "Discord beitreten",
+    },
+    versionHistory: {
+      loadListError: "Versionsverlauf konnte nicht geladen werden",
+      loadVersionError: "Diese Version konnte nicht geladen werden",
     },
     fileMenu: {
       pendingEditsBlocked:
@@ -1541,6 +1560,8 @@ export default {
     returnToCurrentScreen: "Zur aktuellen Seite zurück",
     openScreenOverview: "Seitenübersicht öffnen",
     currentScreen: "Aktuelle Seite",
+    viewSettingOverviewOnly: "In der Seitenübersicht verfügbar",
+    viewSettingPageOnly: "Verfügbar, wenn eine Seite geöffnet ist",
     screenOverview: "Seitenübersicht",
     devicePreview: "Gerätevorschau",
     devices: {
@@ -1883,8 +1904,6 @@ export default {
         "Wiederholen übersprungen – jemand anderes hat das verschoben",
       saveConflict:
         "Diese Seite wurde an anderer Stelle geändert. Deine letzte Änderung wurde nicht gespeichert.",
-      versionHistoryUnavailable:
-        "Der Versionsverlauf ist für dieses Design nicht verfügbar. Deine Änderung wurde trotzdem gespeichert.",
       removeAutoLayoutFailed: "Auto-Layout konnte nicht entfernt werden",
       autoLayoutScreensUnsupported:
         "Auto-Layout hinzufügen gilt nicht für Seiten",
@@ -1960,11 +1979,18 @@ export default {
     toggleCommentsHide: "Kommentare ausblenden",
     sendTo: "Senden an",
     sendToAgents: "Agents",
+    pasteUnavailable: "Kopiere eine Ebene oder ein Bild, um es einzufügen",
+    pasteToReplaceUnavailable:
+      "Kopiere genau eine Ebene oder ein Bild, um die Auswahl zu ersetzen",
+    pastePropsUnavailable:
+      "Kopiere die Eigenschaften einer Ebene, um sie einzufügen",
+    removeAutoLayoutUnavailable: "Die Auswahl verwendet kein Auto-Layout",
     copyAgentPrompt: "Agent-Prompt kopieren",
   },
   layersPanel: {
     title: "Ebenen",
     screens: "Seiten",
+    components: "Komponenten",
     resizeScreens: "Größe des Seitenbereichs ändern",
     thumbnail: "Miniaturansicht",
     addScreen: "Seite hinzufügen",
@@ -1994,6 +2020,8 @@ export default {
     bringToFront: "In den Vordergrund",
     sendBackward: "Nach hinten",
     sendToBack: "In den Hintergrund",
+    arrangeUnavailable:
+      "Wähle eine Ebene in einem bearbeitbaren Design aus, um sie neu anzuordnen",
     pasteToReplace: "Einfügen zum Ersetzen",
     frameSelection: "Auswahl rahmen",
     flipHorizontal: "Horizontal spiegeln",

@@ -1153,6 +1153,7 @@ const messages = {
     visibilityDescription:
       "내가 만드는 녹화에 적용됩니다. 녹화마다 변경할 수 있습니다.",
     useOrgDefault: "{{org}} 기본값 사용 ({{visibility}})",
+    enforceOrgDefault: "멤버가 자체 기본값을 설정할 수 없음",
     useDefault: "기본값 사용 ({{visibility}})",
     transcriptExport: "스크립트 내보내기",
     logoDescription: "공유 이메일과 공개 클립 페이지에 표시됩니다.",
@@ -1302,11 +1303,9 @@ const messages = {
     transcript: "스크립트",
     transcriptYes: "스크립트 있음",
     transcriptNo: "스크립트 없음",
-    items: "클립",
     matchCount_one: "클립 {{count}}개 일치",
     matchCount_other: "클립 {{count}}개 일치",
-    showCount_one: "클립 {{count}}개 보기",
-    showCount_other: "클립 {{count}}개 보기",
+    showingWhere: "다음 조건의 클립 표시",
     emptyTitle: "이 필터와 일치하는 클립이 없습니다",
     emptyBody: "필터를 변경하거나 지우면 더 많은 클립을 볼 수 있습니다.",
     showAll: "모든 출처의 클립 보기",
@@ -1364,6 +1363,8 @@ const messages = {
     connectStorage:
       "녹화를 이어 붙이기 전에 Builder.io 스토리지(무료 티어 스토리지 및 AI) 또는 S3 호환 스토리지를 사용하세요.",
     created: "이어붙인 녹화가 생성됨",
+    timeout:
+      "녹화 결합 시간이 초과되었습니다. 더 짧은 녹화를 사용하거나 다시 시도하세요.",
     failed: "녹화 이어붙이기 실패",
     noOtherRecordings: "사용 가능한 다른 녹화가 없습니다.",
     combineOrder: "결합 순서",

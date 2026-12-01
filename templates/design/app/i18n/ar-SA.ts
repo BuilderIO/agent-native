@@ -359,6 +359,8 @@ export default {
       blur: "ضبابية",
       spread: "انتشار",
       rotation3d: "دوران ثلاثي الأبعاد",
+      constraints: "القيود",
+      absolutePosition: "موضع مطلق",
       rotationX: "دوران X",
       rotationY: "دوران Y",
       perspective: "المنظور",
@@ -848,6 +850,10 @@ export default {
     exportPreview: {
       rendering: "جارٍ إنشاء المعاينة…",
       failed: "المعاينة غير متوفرة",
+      noPreview: "لا توجد شاشة للمعاينة",
+      externalPreview: "تحتاج المعاينة إلى التطبيق المباشر",
+      readOnlyPreview: "المعاينة غير متاحة في وضع القراءة فقط",
+      selectionUnresolved: "العنصر المحدد غير موجود في هذه الشاشة",
     },
     framePresets: {
       title: "الإطار",
@@ -881,6 +887,8 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription:
+      "ملف HTML واحد؛ قد تتطلب الموارد الخارجية اتصالاً بالإنترنت.",
     livePreview: {
       share: "مشاركة المعاينة المباشرة",
       instructions:
@@ -1135,6 +1143,12 @@ export default {
         opacity: "العتامة",
       },
       editColor: "تعديل لون {{name}}",
+      field: {
+        open: "الرموز",
+        detach: "فصل الرمز",
+        primitives: "رموز {{group}} الأساسية",
+        loading: "جارٍ تحميل الرموز…",
+      },
     },
     import: {
       description: "استورد HTML من حافظة Figma أو HTML مستقلًا كصفحات في Design.",
@@ -1258,6 +1272,7 @@ export default {
     signInToRequestAccessTitle: "سجّل الدخول لطلب الوصول",
     signInToRequestAccessDescription:
       "سجّل الدخول أو أنشئ حسابًا لطلب الوصول من المالك.",
+    designLoadFailed: "تعذر تحميل هذا التصميم.",
     accessCheckFailed: "تعذر التحقق من الوصول إلى هذا التصميم.",
     retryAccessCheck: "إعادة المحاولة",
     saveAsTemplate: "حفظ كقالب…",
@@ -1286,6 +1301,10 @@ export default {
       help: "مساعدة",
       docs: "المستندات",
       joinDiscord: "انضم إلى Discord",
+    },
+    versionHistory: {
+      loadListError: "تعذّر تحميل سجل الإصدارات",
+      loadVersionError: "تعذّر تحميل هذا الإصدار",
     },
     fileMenu: {
       pendingEditsBlocked:
@@ -1494,6 +1513,8 @@ export default {
     returnToCurrentScreen: "العودة إلى الصفحة الحالية",
     openScreenOverview: "فتح نظرة عامة على الصفحات",
     currentScreen: "الصفحة الحالية",
+    viewSettingOverviewOnly: "متاح في نظرة عامة على الصفحات",
+    viewSettingPageOnly: "متاح عند فتح صفحة",
     screenOverview: "نظرة عامة على الصفحات",
     devicePreview: "معاينة الجهاز",
     devices: {
@@ -1827,8 +1848,6 @@ export default {
       undoSkippedConcurrentEdit: "تم تخطي التراجع — قام شخص آخر بنقله",
       redoSkippedConcurrentEdit: "تم تخطي الإعادة — قام شخص آخر بنقله",
       saveConflict: "تغيّرت هذه الصفحة في مكان آخر. لم يُحفظ آخر تعديل لك.",
-      versionHistoryUnavailable:
-        "سجل الإصدارات غير متاح لهذا التصميم. تم حفظ تعديلك رغم ذلك.",
       removeAutoLayoutFailed: "تعذّرت إزالة التخطيط التلقائي",
       autoLayoutScreensUnsupported:
         "لا تنطبق إضافة التخطيط التلقائي على الصفحات",
@@ -1897,11 +1916,16 @@ export default {
     toggleCommentsHide: "إخفاء التعليقات",
     sendTo: "إرسال إلى",
     sendToAgents: "الوكلاء",
+    pasteUnavailable: "انسخ طبقة أو صورة للصقها",
+    pasteToReplaceUnavailable: "انسخ طبقة أو صورة واحدة فقط لاستبدال التحديد",
+    pastePropsUnavailable: "انسخ خصائص طبقة للصقها",
+    removeAutoLayoutUnavailable: "لا يستخدم التحديد التخطيط التلقائي",
     copyAgentPrompt: "نسخ موجّه الوكيل",
   },
   layersPanel: {
     title: "الطبقات",
     screens: "الصفحات",
+    components: "المكوّنات",
     resizeScreens: "تغيير حجم قسم الصفحات",
     thumbnail: "الصورة المصغرة",
     addScreen: "إضافة صفحة",
@@ -1931,6 +1955,7 @@ export default {
     bringToFront: "إحضار إلى الأمام",
     sendBackward: "إرسال للخلف",
     sendToBack: "إرسال إلى الخلف",
+    arrangeUnavailable: "حدد طبقة في تصميم قابل للتحرير لإعادة ترتيبها",
     pasteToReplace: "لصق للاستبدال",
     frameSelection: "تأطير التحديد",
     flipHorizontal: "قلب أفقيًا",

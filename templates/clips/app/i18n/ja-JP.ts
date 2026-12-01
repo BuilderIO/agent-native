@@ -1173,6 +1173,7 @@ const messages = {
     visibilityDescription:
       "あなたが作成する録画に適用されます。録画ごとに変更できます。",
     useOrgDefault: "{{org}} のデフォルトを使用 ({{visibility}})",
+    enforceOrgDefault: "メンバーが独自のデフォルトを設定できないようにする",
     useDefault: "デフォルトを使用 ({{visibility}})",
     transcriptExport: "文字起こしのエクスポート",
     logoDescription: "共有メールと公開クリップページに表示されます。",
@@ -1324,11 +1325,9 @@ const messages = {
     transcript: "文字起こし",
     transcriptYes: "文字起こしあり",
     transcriptNo: "文字起こしなし",
-    items: "クリップ",
     matchCount_one: "{{count}} 件のクリップが一致",
     matchCount_other: "{{count}} 件のクリップが一致",
-    showCount_one: "{{count}} 件のクリップを表示",
-    showCount_other: "{{count}} 件のクリップを表示",
+    showingWhere: "次の条件に合うクリップを表示",
     emptyTitle: "これらのフィルターに一致するクリップはありません",
     emptyBody:
       "フィルターを変更またはクリアすると、ほかのクリップが表示されます。",
@@ -1388,6 +1387,8 @@ const messages = {
     connectStorage:
       "録画を結合する前に Builder.io ストレージ（無料プランのストレージと AI）または S3 互換ストレージを使用してください。",
     created: "結合録画を作成しました",
+    timeout:
+      "録画の結合がタイムアウトしました。録画を短くするか、もう一度お試しください。",
     failed: "録画の結合に失敗しました",
     noOtherRecordings: "他に利用できる録画はありません。",
     combineOrder: "結合順序",

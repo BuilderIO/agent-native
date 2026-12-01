@@ -360,6 +360,8 @@ export default {
       blur: "ब्लर",
       spread: "फैलाव",
       rotation3d: "3D रोटेशन",
+      constraints: "बाधाएँ",
+      absolutePosition: "निरपेक्ष स्थिति",
       rotationX: "X घुमाएं",
       rotationY: "Y घुमाएं",
       perspective: "पर्सपेक्टिव",
@@ -850,6 +852,10 @@ export default {
     exportPreview: {
       rendering: "पूर्वावलोकन बन रहा है…",
       failed: "पूर्वावलोकन उपलब्ध नहीं",
+      noPreview: "पूर्वावलोकन के लिए कोई स्क्रीन नहीं",
+      externalPreview: "पूर्वावलोकन के लिए लाइव ऐप ज़रूरी है",
+      readOnlyPreview: "केवल-पढ़ने मोड में पूर्वावलोकन उपलब्ध नहीं",
+      selectionUnresolved: "चयन इस स्क्रीन पर नहीं मिला",
     },
     framePresets: {
       title: "फ़्रेम",
@@ -883,6 +889,8 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription:
+      "एक HTML फ़ाइल; बाहरी संसाधनों के लिए कनेक्शन की आवश्यकता हो सकती है।",
     livePreview: {
       share: "लाइव प्रीव्यू साझा करें",
       instructions:
@@ -1140,6 +1148,12 @@ export default {
         opacity: "अपारदर्शिता",
       },
       editColor: "{{name}} का रंग संपादित करें",
+      field: {
+        open: "टोकन",
+        detach: "टोकन अलग करें",
+        primitives: "{{group}} प्रिमिटिव",
+        loading: "टोकन लोड हो रहे हैं…",
+      },
     },
     import: {
       description:
@@ -1268,6 +1282,7 @@ export default {
     signInToRequestAccessTitle: "ऐक्सेस माँगने के लिए साइन इन करें",
     signInToRequestAccessDescription:
       "मालिक से ऐक्सेस माँगने के लिए साइन इन करें या खाता बनाएँ।",
+    designLoadFailed: "यह डिज़ाइन लोड नहीं हो सका।",
     accessCheckFailed: "इस डिज़ाइन का ऐक्सेस जाँचा नहीं जा सका।",
     retryAccessCheck: "फिर कोशिश करें",
     saveAsTemplate: "टेम्पलेट के रूप में सहेजें…",
@@ -1296,6 +1311,10 @@ export default {
       help: "सहायता",
       docs: "डॉक्स",
       joinDiscord: "Discord से जुड़ें",
+    },
+    versionHistory: {
+      loadListError: "संस्करण इतिहास लोड नहीं हो सका",
+      loadVersionError: "यह संस्करण लोड नहीं हो सका",
     },
     fileMenu: {
       pendingEditsBlocked: "डुप्लिकेट करने से पहले लंबित विज़ुअल संपादन लागू करें या छोड़ दें।",
@@ -1504,6 +1523,8 @@ export default {
     returnToCurrentScreen: "मौजूदा पेज पर लौटें",
     openScreenOverview: "पेज ओवरव्यू खोलें",
     currentScreen: "मौजूदा पेज",
+    viewSettingOverviewOnly: "पेज ओवरव्यू में उपलब्ध",
+    viewSettingPageOnly: "पेज खुला होने पर उपलब्ध",
     screenOverview: "पेज ओवरव्यू",
     devicePreview: "डिवाइस पूर्वावलोकन",
     devices: {
@@ -1823,8 +1844,6 @@ export default {
       redoSkippedConcurrentEdit:
         "फिर से करना छोड़ दिया गया — किसी और ने इसे स्थानांतरित कर दिया",
       saveConflict: "यह पेज कहीं और बदला गया। आपका पिछला बदलाव सहेजा नहीं गया।",
-      versionHistoryUnavailable:
-        "इस डिज़ाइन के लिए वर्शन हिस्ट्री उपलब्ध नहीं है। आपका संपादन फिर भी सहेजा गया।",
       removeAutoLayoutFailed: "ऑटो लेआउट हटाया नहीं जा सका",
       autoLayoutScreensUnsupported: "ऑटो लेआउट जोड़ना पेज पर लागू नहीं होता",
       booleanSubtractUnsupported:
@@ -1891,11 +1910,16 @@ export default {
     toggleCommentsHide: "टिप्पणियाँ छिपाएँ",
     sendTo: "इसे भेजें",
     sendToAgents: "एजेंट",
+    pasteUnavailable: "पेस्ट करने के लिए कोई लेयर या इमेज कॉपी करें",
+    pasteToReplaceUnavailable: "चयन को बदलने के लिए केवल एक लेयर या इमेज कॉपी करें",
+    pastePropsUnavailable: "पेस्ट करने के लिए किसी लेयर की प्रॉपर्टी कॉपी करें",
+    removeAutoLayoutUnavailable: "चयन ऑटो लेआउट का उपयोग नहीं करता",
     copyAgentPrompt: "एजेंट प्रॉम्प्ट कॉपी करें",
   },
   layersPanel: {
     title: "परतें",
     screens: "पेज",
+    components: "कॉम्पोनेंट",
     resizeScreens: "पेज सेक्शन का आकार बदलें",
     thumbnail: "थंबनेल",
     addScreen: "पेज जोड़ें",
@@ -1925,6 +1949,7 @@ export default {
     bringToFront: "सबसे आगे लाएं",
     sendBackward: "पीछे भेजें",
     sendToBack: "सबसे पीछे भेजें",
+    arrangeUnavailable: "पुनः क्रमित करने के लिए संपादन योग्य डिज़ाइन में कोई लेयर चुनें",
     pasteToReplace: "बदलने के लिए पेस्ट करें",
     frameSelection: "चयन को फ़्रेम करें",
     flipHorizontal: "क्षैतिज रूप से फ़्लिप करें",

@@ -241,6 +241,7 @@ import {
   ToolCallDisplay,
 } from "./chat/tool-call-display.js";
 import { resolveAgentKitToolSource } from "./chat/tool-integration.js";
+import { ConnectToYourAgentPill } from "./ConnectToYourAgent.js";
 import { ExternalAgentNudge } from "./external-agent-host.js";
 import { fallbackChatTitle } from "./fallback-chat-title.js";
 import { formatFeedbackReport } from "./feedback-report.js";
@@ -4045,20 +4046,20 @@ const AgentKitAssistantChatBody = forwardRef<
       );
       const announced = announceComposerSubmit(text, runWasActiveAtSubmit);
       setContinueSubmissionFailed(false);
-      const release = await acquireSubmission();
-      if (!release) {
-        withdrawAgentChatComposerSubmit(announced);
-        throw new Error(t("agentChat.recovery.deferredSubmissionFailed"));
-      }
-      noticeAttempt.promote();
       const pending =
         !runWasActiveAtSubmit && !composerOptions.submissionId
           ? beginSubmittedMessage(text, files)
           : undefined;
-      if (pending) {
-        composerOptions = { ...composerOptions, submissionId: pending.id };
-      }
+      let release: (() => void) | null = null;
       try {
+        release = await acquireSubmission();
+        if (!release) {
+          throw new Error(t("agentChat.recovery.deferredSubmissionFailed"));
+        }
+        noticeAttempt.promote();
+        if (pending) {
+          composerOptions = { ...composerOptions, submissionId: pending.id };
+        }
         const preparedOptions = prepare
           ? { ...(await prepare()), submissionId: composerOptions.submissionId }
           : composerOptions;
@@ -5313,6 +5314,9 @@ function AgentKitAssistantEmptyState({ threadId }: { threadId: string }) {
         </AgentKitEmptyState>
       ) : null}
       {surface.props.emptyStateAddon}
+      {!surface.props.centerComposerWhenEmpty ? (
+        <ConnectToYourAgentPill variant="sidebar-empty" />
+      ) : null}
       {surface.props.emptyStateFooter}
     </div>
   );
@@ -6487,6 +6491,11 @@ function AgentKitComposerSurface({
           </ComposerNotice>
         ) : null}
         <ExternalAgentNudge variant="prompt" />
+        {props.composerLayoutVariant === "hero" &&
+        !hasRenderedMessages &&
+        threadRestore.status === "ready" ? (
+          <ConnectToYourAgentPill variant="hero" />
+        ) : null}
       </div>
       {showAfterComposerSuggestions ? (
         <AgentKitSuggestedPrompts
@@ -7088,14 +7097,22 @@ function AgentKitRunFailure({
           () => sendContinueRequest(surface, retryRequest, runId),
           setContinueFailed,
         );
+  const genericFailure =
+    error.code === "runtime_error" ||
+    error.code === "provider_internal_error" ||
+    /^http_5\d\d$/.test(error.code);
   const info: RunErrorInfo = {
     message: canRetryWithoutAttachment
       ? t("agentChat.errorMessages.invalidAttachmentNamed", {
           name: failedAttachmentNames.join(", "),
         })
-      : formatAgentKitErrorText(error, t),
+      : genericFailure
+        ? t("actionErrors.failed")
+        : formatAgentKitErrorText(error, t),
     errorCode: error.code,
-    details: formatErrorDetails(error.details),
+    details:
+      formatErrorDetails(error.details) ||
+      (genericFailure ? error.message : undefined),
     runId,
     recoverable: error.retryable,
   };

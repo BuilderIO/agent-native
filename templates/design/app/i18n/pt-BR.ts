@@ -366,6 +366,8 @@ export default {
       blur: "Desfoque",
       spread: "Espalhamento",
       rotation3d: "Rotação 3D",
+      constraints: "Restrições",
+      absolutePosition: "Posição absoluta",
       rotationX: "Girar X",
       rotationY: "Girar Y",
       perspective: "Perspectiva",
@@ -859,6 +861,10 @@ export default {
     exportPreview: {
       rendering: "Gerando pré-visualização…",
       failed: "Pré-visualização indisponível",
+      noPreview: "Nenhuma tela para visualizar",
+      externalPreview: "A visualização precisa do app ao vivo",
+      readOnlyPreview: "Visualização indisponível no modo somente leitura",
+      selectionUnresolved: "Seleção não encontrada nesta tela",
     },
     framePresets: {
       title: "Quadro",
@@ -892,6 +898,8 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription:
+      "Um arquivo HTML; recursos externos podem exigir conexão.",
     livePreview: {
       share: "Compartilhar prévia ao vivo",
       instructions:
@@ -1152,6 +1160,12 @@ export default {
         opacity: "Opacidade",
       },
       editColor: "Editar a cor de {{name}}",
+      field: {
+        open: "Tokens",
+        detach: "Desvincular token",
+        primitives: "Primitivos de {{group}}",
+        loading: "Carregando tokens…",
+      },
     },
     import: {
       description:
@@ -1288,6 +1302,7 @@ export default {
     signInToRequestAccessTitle: "Entre para solicitar acesso",
     signInToRequestAccessDescription:
       "Entre ou crie uma conta para solicitar acesso ao proprietário.",
+    designLoadFailed: "Não foi possível carregar este design.",
     accessCheckFailed: "Não foi possível verificar o acesso a este design.",
     retryAccessCheck: "Tentar novamente",
     saveAsTemplate: "Salvar como modelo…",
@@ -1316,6 +1331,10 @@ export default {
       help: "Ajuda",
       docs: "Documentação",
       joinDiscord: "Entrar no Discord",
+    },
+    versionHistory: {
+      loadListError: "Não foi possível carregar o histórico de versões",
+      loadVersionError: "Não foi possível carregar esta versão",
     },
     fileMenu: {
       pendingEditsBlocked:
@@ -1525,6 +1544,8 @@ export default {
     returnToCurrentScreen: "Voltar à página atual",
     openScreenOverview: "Abrir visão geral das páginas",
     currentScreen: "Página atual",
+    viewSettingOverviewOnly: "Disponível na visão geral das páginas",
+    viewSettingPageOnly: "Disponível quando uma página está aberta",
     screenOverview: "Visão geral das páginas",
     devicePreview: "Prévia do dispositivo",
     devices: {
@@ -1862,8 +1883,6 @@ export default {
       redoSkippedConcurrentEdit: "Refazer ignorado — outra pessoa moveu isso",
       saveConflict:
         "Esta página foi alterada em outro lugar. Sua última edição não foi salva.",
-      versionHistoryUnavailable:
-        "O histórico de versões não está disponível para este design. Sua edição foi salva mesmo assim.",
       removeAutoLayoutFailed: "Não foi possível remover o auto layout",
       autoLayoutScreensUnsupported:
         "Adicionar layout automático não se aplica a páginas",
@@ -1936,11 +1955,17 @@ export default {
     toggleCommentsHide: "Ocultar comentários",
     sendTo: "Enviar para",
     sendToAgents: "Agents",
+    pasteUnavailable: "Copie uma camada ou imagem para colá-la",
+    pasteToReplaceUnavailable:
+      "Copie uma única camada ou imagem para substituir a seleção",
+    pastePropsUnavailable: "Copie as propriedades de uma camada para colá-las",
+    removeAutoLayoutUnavailable: "A seleção não usa layout automático",
     copyAgentPrompt: "Copiar prompt do agente",
   },
   layersPanel: {
     title: "Camadas",
     screens: "Páginas",
+    components: "Componentes",
     resizeScreens: "Redimensionar a seção de páginas",
     thumbnail: "Miniatura",
     addScreen: "Adicionar página",
@@ -1970,6 +1995,8 @@ export default {
     bringToFront: "Trazer para o topo",
     sendBackward: "Enviar para trás",
     sendToBack: "Enviar para o fundo",
+    arrangeUnavailable:
+      "Selecione uma camada em um design editável para reordená-la",
     pasteToReplace: "Colar para substituir",
     frameSelection: "Enquadrar seleção",
     flipHorizontal: "Inverter horizontalmente",

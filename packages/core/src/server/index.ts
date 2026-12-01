@@ -832,6 +832,7 @@ export {
   BUILDER_CONTENT_WRITE_SCOPE,
   BUILDER_OAUTH_RESOURCE,
   BUILDER_OAUTH_SCOPE,
+  hasOwnStoredBuilderOAuthGrantForUse,
   resolveBuilderOAuthRequestAccessState,
   type BuilderOAuthPermissionScope,
   type BuilderOAuthRequestAccessState,
@@ -1024,6 +1025,7 @@ export {
   normalizeAppBasePath,
   withConfiguredAppBasePath,
 } from "./app-base-path.js";
+export { registerCsrfExemptPath } from "./csrf.js";
 export {
   signShortLivedToken,
   verifyShortLivedToken,
@@ -1078,3 +1080,8 @@ export {
   isProviderPauseOperator,
   type ProviderPauseCaller,
 } from "./provider-pause-operator.js";
+export type {
+  AgentChatRunCompleteOutcome,
+  AgentChatRunNotStartedDetails,
+  AgentChatRunProjectionOutcome,
+} from "./agent-chat/plugin-options.js";

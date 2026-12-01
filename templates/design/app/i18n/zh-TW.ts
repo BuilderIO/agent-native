@@ -550,6 +550,8 @@ export default {
       blur: "模糊",
       spread: "擴散",
       rotation3d: "3D 旋轉",
+      constraints: "約束",
+      absolutePosition: "絕對定位",
       rotationX: "旋轉 X",
       rotationY: "旋轉 Y",
       perspective: "透視",
@@ -1027,6 +1029,10 @@ export default {
     exportPreview: {
       rendering: "正在產生預覽…",
       failed: "無法產生預覽",
+      noPreview: "沒有可預覽的畫面",
+      externalPreview: "預覽需要即時應用程式",
+      readOnlyPreview: "唯讀模式下無法預覽",
+      selectionUnresolved: "在此畫面上找不到所選內容",
     },
     framePresets: {
       title: "外框",
@@ -1044,6 +1050,7 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription: "一個 HTML 檔案；外部資源可能需要網路連線。",
     livePreview: {
       share: "分享即時預覽",
       instructions:
@@ -1142,6 +1149,7 @@ export default {
       "已記錄你的請求。存取權限核准後即可開啟此設計。",
     signInToRequestAccessTitle: "登入以請求存取權限",
     signInToRequestAccessDescription: "登入或建立帳戶，向擁有者請求存取權限。",
+    designLoadFailed: "無法載入此設計。",
     accessCheckFailed: "無法檢查此設計的存取權限。",
     retryAccessCheck: "重試",
     commenterRoleLabel: "評論者",
@@ -1351,6 +1359,12 @@ export default {
         opacity: "不透明度",
       },
       editColor: "編輯 {{name}} 的顏色",
+      field: {
+        open: "權杖",
+        detach: "卸離權杖",
+        primitives: "{{group}}原始權杖",
+        loading: "正在載入權杖…",
+      },
     },
     import: {
       description: "將 Figma 剪貼簿 HTML 或獨立 HTML 匯入為 Design 頁面。",
@@ -1477,6 +1491,10 @@ export default {
       docs: "文件",
       joinDiscord: "加入 Discord",
     },
+    versionHistory: {
+      loadListError: "無法載入版本記錄",
+      loadVersionError: "無法載入此版本",
+    },
     fileMenu: {
       pendingEditsBlocked: "複製前，請先套用或捨棄待處理的視覺編輯。",
       allDesigns: "所有設計",
@@ -1540,6 +1558,8 @@ export default {
     returnToCurrentScreen: "返回目前頁面",
     openScreenOverview: "開啟頁面總覽",
     currentScreen: "目前頁面",
+    viewSettingOverviewOnly: "在頁面概覽中可用",
+    viewSettingPageOnly: "開啟頁面時可用",
     screenOverview: "頁面總覽",
     devicePreview: "設備預覽",
     devices: {
@@ -1822,7 +1842,6 @@ export default {
       undoSkippedConcurrentEdit: "已略過復原 — 其他人移動了該項目",
       redoSkippedConcurrentEdit: "已略過重做 — 其他人移動了該項目",
       saveConflict: "此頁面已在別處變更。你的上一次編輯未儲存。",
-      versionHistoryUnavailable: "此設計暫無法使用版本歷史。您的編輯已儲存。",
       removeAutoLayoutFailed: "無法移除自動版面配置",
       autoLayoutScreensUnsupported: "新增自動布局不適用於頁面",
       booleanSubtractUnsupported:
@@ -2008,11 +2027,16 @@ export default {
     toggleCommentsHide: "隱藏留言",
     sendTo: "傳送到",
     sendToAgents: "智慧代理",
+    pasteUnavailable: "複製一個圖層或圖片後即可貼上",
+    pasteToReplaceUnavailable: "僅複製一個圖層或圖片即可取代所選內容",
+    pastePropsUnavailable: "複製圖層的屬性後即可貼上",
+    removeAutoLayoutUnavailable: "所選內容未使用自動版面",
     copyAgentPrompt: "複製智慧代理提示詞",
   },
   layersPanel: {
     title: "圖層",
     screens: "頁面",
+    components: "元件",
     resizeScreens: "調整頁面區塊大小",
     thumbnail: "縮圖",
     addScreen: "新增頁面",
@@ -2042,6 +2066,7 @@ export default {
     bringToFront: "移到最上層",
     sendBackward: "下移一層",
     sendToBack: "移到最下層",
+    arrangeUnavailable: "請在可編輯的設計中選取圖層以調整順序",
     pasteToReplace: "貼上以取代",
     frameSelection: "將選取範圍建立畫框",
     flipHorizontal: "水平翻轉",

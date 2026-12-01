@@ -1087,6 +1087,7 @@ const messages = {
     visibilityDescription:
       "应用于你创建的录制内容。你可以在任意录制内容上更改。",
     useOrgDefault: "使用 {{org}} 的默认设置（{{visibility}}）",
+    enforceOrgDefault: "成员无法设置自己的默认值",
     useDefault: "使用默认设置（{{visibility}}）",
     transcriptExport: "转录导出",
     logoDescription: "显示在分享邮件和公开 Clip 页面中。",
@@ -1235,11 +1236,9 @@ const messages = {
     transcript: "转录",
     transcriptYes: "有转录",
     transcriptNo: "无转录",
-    items: "剪辑",
     matchCount_one: "{{count}} 个剪辑符合",
     matchCount_other: "{{count}} 个剪辑符合",
-    showCount_one: "显示 {{count}} 个剪辑",
-    showCount_other: "显示 {{count}} 个剪辑",
+    showingWhere: "显示满足以下条件的剪辑",
     emptyTitle: "没有剪辑符合这些筛选条件",
     emptyBody: "更改或清除筛选条件即可查看更多剪辑。",
     showAll: "显示所有来源的剪辑",
@@ -1296,6 +1295,7 @@ const messages = {
     connectStorage:
       "拼接录制前，请使用 Builder.io 存储（免费套餐存储和 AI）或 S3 兼容存储。",
     created: "拼接录制已创建",
+    timeout: "合并录制超时。请尝试较短的录制，或重试。",
     failed: "拼接录制失败",
     noOtherRecordings: "没有其他可用录制。",
     combineOrder: "合并顺序",

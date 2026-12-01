@@ -232,6 +232,36 @@ edit commits. Restore it before editing. A local-folder sync
 (`import-content-source`) leaves a page in Trash unchanged and lists it in
 `skipped`.
 
+### undo-document-change
+
+Undo one History entry on a page, such as one agent's edits, keeping every
+change made since. An external `edit-document` receipt names its entry as
+`receipt.historyGroupId`. Otherwise find it with `list-document-history`.
+`get-document-history-change` reads what it changed: each change's title and
+body before and after, oldest first.
+
+```bash
+pnpm action get-document-history-change --documentId abc123 \
+  --groupId '<historyGroupId>'
+pnpm action undo-document-change --documentId abc123 \
+  --groupId '<historyGroupId>' --idempotencyKey '<uuid>'
+```
+
+Each block the entry changed goes back to how it read before, unless a later
+change touched it or the place it goes back to. Those blocks stay as they are
+and are listed in `keptBack`: `changedTo` is the entry's text, `changedFrom` the
+text before it. `outcome` is `undone`, `partly-undone`, `nothing-undone` (every
+change was kept back), `already-undone` (the page already reads as it did), or
+`replayed`, for a retry with the same key and entry, which returns the page as
+it is now. An undo that changed nothing records no entry, so a retry of it runs
+again. The undo is a History entry of its own, `undoGroupId`, so it can be
+undone too. It refuses as a version restore does:
+`DOCUMENT_RESTORE_SOURCE_UNSUPPORTED` for a page linked to a local file, and
+`DOCUMENT_RESTORE_CONFLICT` when the page, or the entry its agent is still
+adding to, kept changing through three tries; read it again and retry. It refuses with `DOCUMENT_UNDO_UNAVAILABLE` for an
+entry with no change to undo or more than 100, and for a page written in a form
+the merge can't keep in full; restore a checkpoint instead.
+
 ### edit-table
 
 Change one table on a page without rewriting it: everything the table's row,
@@ -308,6 +338,15 @@ that changes text on both sides of a cell or frame edge, adds or removes
 table rows or cells or a column, or changes a callout's icon, a toggle's
 title, or an image, fails with `suggestion_structure_unsupported`.
 
+When an edit answers a comment, as when the user asks you to address a page's
+open comments, pass that comment's `id` from `list-comments` as `commentId`, so
+its suggestion card links to the comment. Make a separate call for each comment.
+The comment must be open and on the page body: a resolved one fails with
+`SUGGESTION_COMMENT_RESOLVED`, one on a Property or in another Blocks field tab
+with `SUGGESTION_COMMENT_NOT_ON_BODY`, and an id not on the page with
+`SUGGESTION_COMMENT_NOT_FOUND`. If the edit answers such a comment anyway, leave
+`commentId` off.
+
 Use `suggest-document-edit` for every suggested body edit. The generic
 `create-resource-suggestion` action remains for advanced proposals that build
 typed Page-body operations by hand: `resourceType: "document"`, adapter kind
@@ -345,8 +384,12 @@ pnpm action suggest-document-edit --id abc123 \
 ### delete-document
 
 Move a page and all its sub-pages to Trash. IDs, bodies, hierarchy, and
-collection membership remain intact so the subtree can be restored. Agents pass
-the page's exact `updatedAt` from `<current-screen>` or a fresh read, plus an
+collection membership remain intact so the subtree can be restored. A Trash
+root becomes eligible for automatic deletion after 30 days in Trash, counted
+from when automatic deletion started for Pages already in Trash then. A daily
+job deletes eligible roots, so deletion can come a little later. A sub-page
+trashed on its own keeps its own 30 days, and restoring a page then trashing it
+again starts its 30 days over. Agents pass the page's exact `updatedAt` from `<current-screen>` or a fresh read, plus an
 idempotency key. A conflict means the page changed: read it again before
 deciding to trash it. Collection pages use `delete-content-database` instead.
 
@@ -355,8 +398,9 @@ pnpm action delete-document --id abc123 \
   --expectedUpdatedAt '<updatedAt>' --idempotencyKey '<uuid>'
 ```
 
-Restore the receipt's `trashRootId` with its `trashedAt` (also listed by
-`list-content-trash`), or permanently delete it only after it is in Trash:
+Before those 30 days pass, restore the receipt's `trashRootId` with its
+`trashedAt` (also listed by `list-content-trash`), or permanently delete it
+sooner, only after it is in Trash:
 
 ```bash
 pnpm action restore-document --id abc123 \
@@ -368,6 +412,24 @@ pnpm action permanently-delete-document --id abc123 --planId '<reviewed plan ID>
 Permanent deletion requires the exact `planId` and `scopeToken` returned by
 `plan-content-trash-purge`. Inspect the plan's affected and blocked items before
 executing it; if Trash changes after review, create and inspect a new plan.
+
+`list-content-trash` and a matching-mode plan (`filters.where`) take the Trash
+page's filter chips as `where`: people, workspace, location, type, and a deleted
+date range, combined with `and` or `or`. A scope-mode plan ignores filters,
+`where` included, and covers the workspace's whole Trash. One plan holds one
+workspace's pages, so emptying Trash or deleting a selection that spans
+workspaces plans once per workspace. A plan fails with `invalid_scope` in a
+workspace where you are only a viewer, even for pages you own there.
+
+The `content-trash` application state stores the chips as `where`. The
+`content-trash-purges` state holds one `purgeStarts` record per planned
+workspace: plan id, idempotency key, status (`started`, `failed`, or
+`unknown`), the plan's input, and operation id once known. `unknown` means the
+start request may have been accepted. Executing the same plan with the same key
+returns the original operation instead of starting another. Without the scope
+token, send `recover: true` with the plan id and key: it returns the operation
+that key started, fails with `start_pending` while the plan could still start
+(retry later), or with `start_expired` once it never can (plan again).
 
 ## Comments
 
@@ -553,6 +615,56 @@ source is the diagram, so it stays the editable copy.
   source. If the source has a syntax error, the block shows it beside the
   source; fix it there. Public pages show the source as code.
 
+### Interactive HTML
+
+An interactive HTML block is a fenced code block whose language is
+`html interactive`. Its source is a whole HTML page that runs where the block
+sits, in a frame that can reach nothing but itself:
+
+````md
+```html interactive
+<title>Tap counter</title>
+<button id="tap">0</button>
+<script>
+  tap.onclick = () => tap.textContent++;
+</script>
+```
+````
+
+- Write one when the user asks for something to click, drag or play with: a
+  calculator, an explorable chart, a small game. Keep text, tables, diagrams and
+  charts that only need reading in their own blocks. A plain `html` code block
+  stays code.
+- Give it a `<title>`. It is the block's caption, and the words of its link
+  wherever the block can't run.
+- Inline `<script>` and `<style>` work. Scripts, stylesheets and fonts load only
+  from `https://cdn.jsdelivr.net` (`/npm/<package>@<version>/<file>`; pin the
+  version). Images load from `/api/private-media/<id>`, `data:` addresses and
+  the deployment's allowed hosts.
+- Nothing else works, by design: no `fetch`, storage, cookies, parent page,
+  popups, dialogs, nested frames or links to other pages. Keep state in
+  variables.
+- The block is as tall as its content, up to 1,000px, and scrolls past that; it
+  also opens full screen, so make the layout fill what it is given and follow
+  `prefers-color-scheme`.
+- Change it with small `edit-document` find/replace edits, like any text. The
+  page runs the new version as soon as the edit saves.
+- A write that adds or changes a block that can't work is refused with
+  `INTERACTIVE_HTML_BLOCK_REFUSED`, which says what to change. Nothing is saved,
+  so fix the block and send the whole write again.
+- "Make this button blue" means the selected block: `view-screen` returns its
+  `interactiveBlock` with `title`, `blockId`, and `number`, which counts the
+  page's `html interactive` fences from 1.
+- `get-document` and `pull-document` list the page's `interactiveBlocks`, each
+  with the `url` that opens it full screen. Give people that `url`, and match a
+  block link a person gives you to its `blockId` there. They list the page's
+  body; a block in another Blocks field runs but has no link.
+- A block runs on its own on pages its reader owns. Other readers, public ones
+  included, click Run.
+- HTML and PDF exports and Builder get the caption linked to the block. That link
+  is how a body pulled back from Builder finds its block again. Markdown keeps
+  the source. For Notion, see `notion-integration`.
+
 ### Analytics charts
 
 An `<AnalyticsChart … />` block is a copy of one Analytics dashboard panel (a
@@ -600,6 +712,19 @@ Who can open the page and who can open the dashboard can differ:
 
 Analytics refusals (`analytics_refused`, such as a dashboard the person can't
 open) come back with Analytics' own reason; pass it on.
+
+### Link cards
+
+A `<LinkCard app="design" url="…" />` block shows a link to a design, a
+Slides deck, or a Clips recording (`app` is `design`, `slides` or `clips`) as
+a card. The page stores only the app and the link. Each reader's card asks the
+owning app for the item's title as that reader, so someone who can't open the
+item sees the app's name and the link, and Markdown, HTML and PDF exports
+carry the plain link. When people paste such a link alone on a line of a page
+they can edit, Content makes the card for them; a link to one Design screen
+becomes a pinned picture instead (see Design screens), and a link that carries
+a token or key, such as a Clips agent link, stays a plain link. To add a card,
+write the tag with `edit-document` as its own block; never put a title in it.
 
 ### Design screens
 
@@ -699,6 +824,7 @@ failures stop the run.
 | "Import my Notion export"    | Pass the zip's files with their paths; dry run, report losses and `databases`, then apply     |
 | "Add this Analytics chart"   | `capture-analytics-chart --documentId ... --link ...`, then `edit-document` with the tag       |
 | "Pin this Design screen"     | `capture-design-screen --documentId ... --link ...`, then `edit-document` with the tag         |
+| "What links to this page?"   | `list-backlinks --documentId ...` lists the pages you can open that link to or mention it     |
 | "Show me the document tree"  | `list-documents`                                                                              |
 
 Always run `refresh-list` after any create, update, or delete operation.

@@ -712,6 +712,8 @@ const messages: ToolkitAgentChatTranslation = {
     "도구 스키마가 올바르지 않아 모델이 요청 시작 전에 거부했습니다. 올바르지 않은 도구를 건너뛰고 요청을 다시 시도할 수 있습니다.",
   "errorMessages.malformedRequest":
     "모델 제공업체가 이 요청을 잘못된 형식으로 거부하여 재시도하지 않았습니다. 다시 시도하거나 문제가 계속되면 새 채팅을 시작하세요.",
+  "errorMessages.requestNotRead":
+    "요청이 너무 크거나 복잡해서(예: 도구가 너무 많음) 모델이 이 요청을 읽지 못했고, 재시도하지 않았습니다. 새 채팅을 시작하거나 다른 모델을 선택하세요.",
   "errorMessages.requestTooLarge":
     "이 요청은 서버 크기 제한을 초과했습니다(HTTP 413). 새 채팅을 시작하거나 큰 첨부 파일 또는 참조를 제거한 뒤 다시 시도하세요.",
   "errorMessages.capabilityUnavailable":
@@ -720,6 +722,8 @@ const messages: ToolkitAgentChatTranslation = {
     "이 앱은 저장된 프롬프트를 아직 안전하게 다시 시도할 수 없습니다. 앱을 업데이트한 뒤 다시 시도하세요.",
   "errorMessages.runInterrupted": "에이전트가 완료하기 전에 중지되었습니다.",
   "errorMessages.runFailed": "에이전트 실행이 실패했습니다.",
+  "errorMessages.writeOutcomeUnknown":
+    "이전 시도에서 이미 변경 사항이 저장되었을 수 있고 결과를 확인할 수 없어 쓰기 작업을 반복하기 전에 중단했습니다. 다시 시도하기 전에 저장된 내용을 확인하세요.",
   "errorMessages.runUnverified":
     "이 채팅에서 에이전트를 더 이상 추적할 수 없습니다. 에이전트가 아직 실행 중일 수 있습니다. 새로고침하여 진행 상황을 확인하세요.",
   "errorMessages.runSignedOut":
@@ -3209,6 +3213,45 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsModel.chatgptReconnect": "다시 연결",
   "settingsModel.chatgptSelectAccount": "ChatGPT 계정",
   "settingsModel.chatgptUsageLimit": "ChatGPT 요금제 사용 한도에 도달했습니다.",
+  "settingsModel.t3CodeTitle": "T3 Code",
+  "settingsModel.t3CodeDescription":
+    "댓글에서 Claude Code와 Codex를 태그하세요. T3 Code를 통해 내 컴퓨터에서 내 요금제로 실행됩니다.",
+  "settingsModel.t3CodeConnect": "연결",
+  "settingsModel.t3CodeReadOnly": "읽기 전용",
+  "settingsModel.t3CodeCanStart": "스레드 시작 가능",
+  "settingsModel.t3CodeReadOnlyHint":
+    "읽기 전용으로는 스레드를 시작할 수 없습니다. 다시 연결하고 Supervised 이상을 선택해야 에이전트가 답할 수 있습니다.",
+  "settingsModel.t3CodeNoAgents":
+    "T3 Code에 로그인된 Claude Code나 Codex가 없습니다.",
+  "settingsModel.t3CodeSignInAgain":
+    "{{date}}에 T3가 다시 로그인하라고 요청합니다.",
+  "settingsModel.t3CodeReconnectHint":
+    "T3 Code가 이 로그인을 종료했습니다. 다시 연결하면 에이전트를 다시 태그할 수 있습니다.",
+  "settingsModel.t3CodeUnreachable":
+    "T3 Code에 연결할 수 없습니다. 실행 중인지, 이 컴퓨터에서 T3 Connect가 켜져 있는지 확인하세요.",
+  "settingsModel.t3CodeDialogTitle": "T3 Code 연결",
+  "settingsModel.t3CodeDialogDescription":
+    "태그는 내 컴퓨터의 T3 Code로 전달됩니다. Claude Code와 Codex 로그인 정보는 그곳에 남고, 이 앱은 볼 수 없습니다.",
+  "settingsModel.t3CodeDialogStep1":
+    "T3 Code에서 Settings › Environments를 열고, 이 컴퓨터의 메뉴에서 Copy MCP URL을 선택하세요.",
+  "settingsModel.t3CodeDialogStep2":
+    "여기에 붙여 넣으세요. 이 앱이 내 컴퓨터에 닿으려면 T3 Connect가 켜져 있어야 합니다.",
+  "settingsModel.t3CodeAddressLabel": "T3 Code의 MCP URL",
+  "settingsModel.t3CodeAccessHint":
+    "다음 단계에서 T3 Code가 이 앱에 허용할 작업을 묻습니다. 에이전트가 답할 수 있도록 Supervised 이상을 선택하세요.",
+  "settingsModel.t3CodeContinue": "T3 Code로 계속",
+  "settingsModel.t3CodeChecking": "확인 중…",
+  "settingsModel.t3CodeAddressHttp":
+    "T3 Connect가 제공하는 https 주소를 사용하세요. 일반 http 주소로는 로그인을 마칠 수 없습니다.",
+  "settingsModel.t3CodeAddressInvalid":
+    "웹 주소가 아닙니다. T3 Code의 Copy MCP URL로 복사하세요.",
+  "settingsModel.t3CodeAddressNotMcp":
+    "주소는 /mcp로 끝나야 합니다. T3 Code의 Copy MCP URL로 복사하세요.",
+  "settingsModel.t3CodeAddressUnreachable":
+    "그 주소로 T3 Code에 연결할 수 없습니다. T3 Code에서 이 컴퓨터의 T3 Connect를 켜고 Copy MCP URL이 주는 주소를 사용하세요.",
+  "settingsModel.t3CodeDisconnectTitle": "T3 Code 연결을 해제할까요?",
+  "settingsModel.t3CodeDisconnectDescription":
+    "Claude Code와 Codex가 @ 메뉴에서 사라지고, T3 Code에 이 로그인 종료를 요청합니다. 언제든 다시 연결할 수 있습니다.",
   "settingsModel.checkAgain": "다시 확인",
   "settingsModel.checkedJustNow": "방금 확인했습니다.",
   "settingsModel.checkedOn": "{{date}}에 확인했습니다.",
@@ -3480,6 +3523,7 @@ const messages: ToolkitAgentChatTranslation = {
   "mcpApps.openInNewTab": "새 탭에서 열기",
   "mcpApps.initFailed": "MCP 앱을 초기화하지 못했습니다.",
   "mcpApps.readOnly": "저장된 이 MCP 앱은 읽기 전용입니다.",
+  "markdown.opensInNewTab": "(새 탭에서 열림)",
   "iframeEmbed.blocked": "임베드 차단됨",
   "iframeEmbed.missingSrc": "소스 없음",
   "iframeEmbed.crossOrigin": "다른 출처의 URL은 허용되지 않습니다",
@@ -3944,6 +3988,75 @@ const messages: ToolkitAgentChatTranslation = {
   "filters.views.yours": "내 보기",
   "filters.views.team": "모두와 공유됨",
   "filters.views.menu": "{{name}} 옵션",
+  "filters.menu.title": "필터",
+  "filters.menu.where": "조건",
+  "filters.menu.either": "다음 중 하나",
+  "filters.menu.both": "둘 다",
+  "filters.menu.allOf": "모두",
+  "filters.menu.wholeGroup": "그룹 전체에",
+  "filters.menu.everyLine": "모든 줄에",
+  "filters.menu.joinLabel": "{{line}} 앞의 “{{word}}”. 변경",
+  "filters.menu.theGroup": "그룹",
+  "filters.menu.nowWord": "이제 “{{word}}”",
+  "filters.menu.nowWordWhole": "이제 {{scope}} “{{word}}”",
+  "filters.menu.boxEither": "그룹: 하나만 맞으면 됨",
+  "filters.menu.boxAll": "그룹: 모든 줄이 맞아야 함",
+  "filters.menu.addFilter": "필터 추가",
+  "filters.menu.addGroup": "그룹 추가",
+  "filters.menu.addToGroup": "그룹에 추가",
+  "filters.menu.already": "{{field}}은(는) 이미 필터입니다",
+  "filters.menu.closeLine": "이 필터 닫기",
+  "filters.menu.removeLine": "필터 제거: {{line}}",
+  "filters.menu.removed": "{{line}} 제거됨",
+  "filters.menu.cleared": "필터를 지웠습니다",
+  "filters.menu.moreFor": "{{line}} 더 보기",
+  "filters.menu.moreForGroup": "이 그룹 더 보기",
+  "filters.menu.turnIntoGroup": "그룹으로 만들기",
+  "filters.menu.groupWith": "{{line}}과(와) 묶을 항목",
+  "filters.menu.takeOut": "그룹에서 빼기",
+  "filters.menu.takenOut": "그룹에서 뺐습니다",
+  "filters.menu.ungroup": "그룹 해제",
+  "filters.menu.ungrouped": "그룹 해제됨",
+  "filters.menu.removeGroup": "그룹 제거",
+  "filters.menu.duplicated": "복제됨",
+  "filters.menu.dragHandle": "{{line}} 끌기",
+  "filters.menu.dragStart": "{{line}} 집음",
+  "filters.menu.dragOver": "{{line}}: {{place}}",
+  "filters.menu.dragBefore": "{{line}} 앞",
+  "filters.menu.dragEndOfList": "맨 끝",
+  "filters.menu.dragEndOfGroup": "그룹의 맨 끝",
+  "filters.menu.dragEnd": "{{line}} 놓음",
+  "filters.menu.dragCancel": "{{line}} 제자리로 돌림",
+  "filters.menu.cantMoveThere":
+    "그룹은 최대 두 단계까지만 가능하므로 그곳으로 옮길 수 없습니다",
+  "filters.menu.clear": "필터 지우기",
+  "filters.menu.remove": "제거",
+  "filters.menu.duplicate": "복제",
+  "filters.menu.none": "필터가 없습니다.",
+  "settingsShell.appGroup.connectToYourAgent": "에이전트에 연결",
+  "settingsShell.appGroup.connectToYourAgentDescription":
+    "Claude, ChatGPT, Codex, Cursor 또는 CLI 에이전트에서 이 앱을 열고 제어할 수 있는 원클릭 프롬프트를 표시합니다.",
+  "settingsShell.appGroup.googleBrokerRevoke": "취소",
+  "settingsShell.appGroup.googleBrokerAccount": "Google 계정 선택",
+  "settingsShell.appGroup.googleBrokerAllow": "ID 목록 조회 허용",
+  "settingsShell.appGroup.googleBroker": "앱 간 Google 액세스",
+  "settingsShell.appGroup.googleBrokerDescription":
+    "승인된 앱이 Dispatch를 통해 Google 서비스를 사용하도록 허용합니다.",
+  "settingsShell.appGroup.googleSuiteConnect": "Google 한 번만 연결",
+  "settingsShell.appGroup.googleSuiteConnectDescription":
+    "Gmail 또는 캘린더를 연결하면 두 권한을 함께 요청하므로 같은 Google 계정을 다시 로그인하지 않고 Mail과 캘린더에서 사용할 수 있습니다.",
+  "googleServices.ready": "준비됨",
+  "googleServices.allow": "허용",
+  "googleServices.reconnect": "다시 연결",
+  "googleServices.retry": "다시 시도",
+  "googleServices.loadFailed": "Google 액세스를 확인하지 못했습니다.",
+  "connectAgent.pillLabel": "에이전트에 연결",
+  "connectAgent.copiedLabel": "프롬프트 복사됨",
+  "connectAgent.copyFailed": "프롬프트를 복사할 수 없습니다",
+  "connectAgent.menuItem": "에이전트에 연결",
+  "connectAgent.copiedToast":
+    "프롬프트가 복사되었습니다 — Claude, ChatGPT, Codex 또는 에이전트에 붙여 넣으세요",
+  "connectAgent.pillAriaLabel": "이 앱을 에이전트에 연결하는 프롬프트 복사",
 };
 
 export default messages;

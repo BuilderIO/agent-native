@@ -18,12 +18,17 @@ import {
   resolveMaxRichBytes,
 } from "../../shared/upload-limits.js";
 import { getDb, schema } from "../db/index.js";
+import type { RecordingLease } from "./recording-leases.js";
 import { deleteStoredMediaUrl } from "./recording-media-cleanup.js";
 import { withRecordingMediaProduction } from "./recording-media-lifecycle.js";
 import { ownerEmailMatches } from "./recordings.js";
 import type { StoredResumableSession } from "./resumable-session.js";
 import { abortResumableUploadSession } from "./resumable-upload-cleanup.js";
 import { resolveResumableUploadProvider } from "./resumable-upload-provider.js";
+import {
+  type FinalizeRichRecordingInput,
+  finalizeRichRecordingSchema,
+} from "./rich-recording-manifest.js";
 import { deleteRejectedHostedUpload } from "./upload-recording-media.js";
 
 /**
@@ -62,11 +67,13 @@ export async function compareAndSetTrackSession(
   track: RichTrackId,
   expected: StoredResumableSession | null,
   next: StoredResumableSession,
+  lease?: RecordingLease,
 ): Promise<boolean> {
   return compareAndSetAppState(
     trackSessionKey(recordingId, track),
     expected as unknown as Record<string, unknown> | null,
     next as unknown as Record<string, unknown>,
+    lease ? { lease } : undefined,
   );
 }
 
@@ -85,13 +92,13 @@ export async function deleteTrackSessionIf(
   recordingId: string,
   track: RichTrackId,
   expected: StoredResumableSession,
+  lease?: RecordingLease,
 ): Promise<boolean> {
-  const current = await getTrackSession(recordingId, track);
-  if (!current || current.sessionId !== expected.sessionId) return false;
   return compareAndSetAppState(
     trackSessionKey(recordingId, track),
-    current as unknown as Record<string, unknown>,
+    expected as unknown as Record<string, unknown>,
     null,
+    lease ? { lease } : undefined,
   );
 }
 
@@ -109,6 +116,50 @@ export async function listTrackSessions(
     (entry): entry is { track: RichTrackId; session: StoredResumableSession } =>
       entry.session !== null,
   );
+}
+
+export function richDraftKey(recordingId: string): string {
+  return `recording-rich-draft-${recordingId}`;
+}
+
+export async function readSavedRichDraft(
+  recordingId: string,
+): Promise<Record<string, unknown> | null> {
+  return readAppState(richDraftKey(recordingId));
+}
+
+export async function readRichDraft(
+  recordingId: string,
+): Promise<FinalizeRichRecordingInput | null> {
+  const saved = await readSavedRichDraft(recordingId);
+  const parsed = finalizeRichRecordingSchema.safeParse(saved?.body);
+  return parsed.success ? parsed.data : null;
+}
+
+export async function saveRichDraft(
+  recordingId: string,
+  previous: Record<string, unknown> | null,
+  draft: FinalizeRichRecordingInput,
+): Promise<Record<string, unknown> | null> {
+  const saved = { version: 1, body: draft };
+  return (await compareAndSetAppState(
+    richDraftKey(recordingId),
+    previous,
+    saved,
+  ))
+    ? saved
+    : null;
+}
+
+export async function withdrawRichDraft(
+  recordingId: string,
+  saved: Record<string, unknown>,
+): Promise<void> {
+  await compareAndSetAppState(richDraftKey(recordingId), saved, null);
+}
+
+export async function deleteRichDraft(recordingId: string): Promise<void> {
+  await deleteAppState(richDraftKey(recordingId));
 }
 
 /** All of a recording's tracks together may not pass this many bytes. */
@@ -244,20 +295,54 @@ export async function discardTrackUpload(input: {
   }).catch((err: unknown) => err === discarded);
 }
 
+export async function retireTrackUpload(input: {
+  recordingId: string;
+  ownerEmail: string;
+  storageMode: "own" | "hosted" | null;
+  track: RichTrackId;
+  session: StoredResumableSession;
+  lease?: RecordingLease;
+  asSessionOwner?: <T>(run: () => Promise<T>) => Promise<T>;
+}): Promise<boolean> {
+  const { recordingId, track, lease } = input;
+  const asSessionOwner =
+    input.asSessionOwner ?? (<T>(run: () => Promise<T>) => run());
+  let session = input.session;
+  if (!session.discarding) {
+    const marked: StoredResumableSession = { ...session, discarding: true };
+    if (
+      !(await asSessionOwner(() =>
+        compareAndSetTrackSession(recordingId, track, session, marked, lease),
+      ))
+    ) {
+      return false;
+    }
+    session = marked;
+  }
+  if (!(await discardTrackUpload({ ...input, session }))) return false;
+  await asSessionOwner(() =>
+    deleteTrackSessionIf(recordingId, track, session, lease),
+  );
+  return true;
+}
+
 /**
  * Discards every track upload the recording still holds. A session whose file
  * a stored track already points to only loses its session; the file goes with
  * the track. Returns the uploads storage didn't confirm, whose sessions are
  * kept so permanent deletion still finds them.
  */
-export async function discardTrackUploads(recording: {
-  id: string;
-  ownerEmail: string;
-  storageMode: "own" | "hosted" | null;
-}): Promise<string[]> {
+export async function discardTrackUploads(
+  recording: {
+    id: string;
+    ownerEmail: string;
+    storageMode: "own" | "hosted" | null;
+  },
+  options: { stillHeld?: () => Promise<boolean> } = {},
+): Promise<string[]> {
   // The owner's track uploads keep their sessions in the owner's app state,
   // and an editor can run a burn.
-  const asOwner = <T>(run: () => Promise<T>) =>
+  const asOwner = async <T>(run: () => Promise<T>): Promise<T> =>
     runWithRequestContext(
       { userEmail: recording.ownerEmail.trim().toLowerCase() },
       run,
@@ -272,18 +357,26 @@ export async function discardTrackUploads(recording: {
     ),
   );
   for (const { track, session } of sessions) {
+    if (options.stillHeld && !(await options.stillHeld())) {
+      left.push(`unfinished ${track} track upload of ${recording.id}`);
+      continue;
+    }
     const completedUrl = session.meta.completedUrl;
-    const discarded =
-      (typeof completedUrl === "string" && stored.has(completedUrl)) ||
-      (await discardTrackUpload({
-        recordingId: recording.id,
-        ownerEmail: recording.ownerEmail,
-        storageMode: recording.storageMode,
-        session,
-      }));
-    if (discarded)
+    if (typeof completedUrl === "string" && stored.has(completedUrl)) {
       await asOwner(() => deleteTrackSessionIf(recording.id, track, session));
-    else left.push(`unfinished ${track} track upload of ${recording.id}`);
+      continue;
+    }
+    const discarded = await retireTrackUpload({
+      recordingId: recording.id,
+      ownerEmail: recording.ownerEmail,
+      storageMode: recording.storageMode,
+      track,
+      session,
+      asSessionOwner: asOwner,
+    });
+    if (!discarded) {
+      left.push(`unfinished ${track} track upload of ${recording.id}`);
+    }
   }
   return left;
 }

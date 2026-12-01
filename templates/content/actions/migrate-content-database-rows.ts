@@ -10,6 +10,7 @@ import { getDb, schema } from "../server/db/index.js";
 import { syncAnalyticsChartCitations } from "../server/lib/analytics-chart-citations.js";
 import { lockLegacyBodyWrites } from "../server/lib/document-body-revision.js";
 import { documentChangeResource } from "../server/lib/document-change-resource.js";
+import { syncPageLinks } from "../server/lib/page-links.js";
 import { chunks } from "./_batch-utils.js";
 import {
   assertNoColumnRuleOn,
@@ -219,6 +220,7 @@ export async function runMigration(
         validatePlan(
           args.plan,
           await snapshotMigration(tx, args.plan.databaseId),
+          { ctx },
         );
         return null;
       });
@@ -408,12 +410,13 @@ export async function runMigration(
             validatePlan(
               args.plan,
               await snapshotMigration(tx, args.plan.databaseId),
+              { ctx },
             );
             await flushMigrationDocuments(args.plan.rows);
           }
         }
         const snapshot = await snapshotMigration(tx, args.plan.databaseId);
-        validatePlan(args.plan, snapshot);
+        validatePlan(args.plan, snapshot, { ctx });
         const preDigest = snapshotDigest(snapshot);
         const orderedIds = snapshot.rows.map((row: any) => ({
           itemId: row.item.id,
@@ -778,6 +781,10 @@ export async function runMigration(
               after: version.content,
             },
           );
+          await syncPageLinks(tx as unknown as ReturnType<typeof getDb>, {
+            documentId: prior.documentId,
+            after: version.content,
+          });
         }
         const ids = rollback.createdPropertyIds ?? [];
         if (ids.length) {
