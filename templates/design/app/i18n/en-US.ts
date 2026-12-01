@@ -665,6 +665,7 @@ export default {
     },
     fontPicker: {
       catalogUnavailable: "Couldn't load the full font library.",
+      uploadFont: "Upload font",
     },
     fontFamilies: {
       inherit: "Inherit",
