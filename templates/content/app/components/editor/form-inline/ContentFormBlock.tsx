@@ -142,10 +142,12 @@ export function InlineContentForm({
   token,
   hostDocumentId,
   canEditPage,
+  laterCopy,
 }: {
   token: string;
   hostDocumentId: string | null;
   canEditPage: boolean;
+  laterCopy?: ReactNode;
 }) {
   const t = useT();
   const { status } = useSession();
@@ -187,6 +189,7 @@ export function InlineContentForm({
       unreadable={unreadable}
       controls={where ? <FormEditorControls location={where} /> : null}
       reserveEditSpace={canEditPage}
+      laterCopy={laterCopy}
       host={
         hostDocumentId
           ? {
@@ -204,14 +207,14 @@ export function InlineContentForm({
   );
 }
 
-function FirstCopyOfForm({
+function FormCopy({
   token,
   hostDocumentId,
-  children,
+  canEditPage,
 }: {
   token: string;
   hostDocumentId: string | null;
-  children: ReactNode;
+  canEditPage: boolean;
 }) {
   const t = useT();
   const [element, setElement] = useState<HTMLDivElement | null>(null);
@@ -219,21 +222,28 @@ function FirstCopyOfForm({
   const first = useFirstCopyOfFormOnPage(key, element);
   return (
     <div ref={setElement} data-content-form-copy="">
-      {first === null ? null : first ? (
-        children
-      ) : (
-        <InlineNotice
-          message={t("formInline.alreadyOnPage")}
-          icon={<IconForms size={16} />}
-          action={
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              onClick={() => goToFirstCopy(key)}
-            >
-              {t("formInline.goToForm")}
-            </Button>
+      {first === null ? null : (
+        <InlineContentForm
+          token={token}
+          hostDocumentId={hostDocumentId}
+          canEditPage={canEditPage}
+          laterCopy={
+            first ? undefined : (
+              <InlineNotice
+                message={t("formInline.alreadyOnPage")}
+                icon={<IconForms size={16} />}
+                action={
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => goToFirstCopy(key)}
+                  >
+                    {t("formInline.goToForm")}
+                  </Button>
+                }
+              />
+            )
           }
         />
       )}
@@ -260,15 +270,12 @@ export function ContentFormRead({
   if (!block) {
     return <InlineNotice message={t("formInline.unavailableHere")} />;
   }
-  const hostDocumentId = contentCtx.documentId ?? null;
   return (
-    <FirstCopyOfForm token={block.link} hostDocumentId={hostDocumentId}>
-      <InlineContentForm
-        token={block.link}
-        hostDocumentId={hostDocumentId}
-        canEditPage={contentCtx.canEdit === true}
-      />
-    </FirstCopyOfForm>
+    <FormCopy
+      token={block.link}
+      hostDocumentId={contentCtx.documentId ?? null}
+      canEditPage={contentCtx.canEdit === true}
+    />
   );
 }
 

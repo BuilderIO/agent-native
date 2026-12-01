@@ -267,6 +267,7 @@ export function FormLinkView({
   controls,
   reserveEditSpace = false,
   host,
+  laterCopy,
 }: {
   token: string;
   layout?: FormLinkLayout | undefined;
@@ -274,6 +275,7 @@ export function FormLinkView({
   controls?: ReactNode;
   reserveEditSpace?: boolean | undefined;
   host?: FormLinkHost | undefined;
+  laterCopy?: ReactNode;
 }) {
   return (
     <FormLinkLayoutContext.Provider value={layout}>
@@ -284,6 +286,7 @@ export function FormLinkView({
           unreadable={unreadable}
           controls={controls}
           host={host}
+          laterCopy={laterCopy}
         />
       </FormLinkEditSpaceContext.Provider>
     </FormLinkLayoutContext.Provider>
@@ -295,11 +298,13 @@ function FormLinkRead({
   unreadable,
   controls,
   host,
+  laterCopy,
 }: {
   token: string;
   unreadable: ((code: FormLinkUnreadable) => ReactNode) | undefined;
   controls: ReactNode;
   host: FormLinkHost | undefined;
+  laterCopy: ReactNode;
 }) {
   const t = useT();
   const layout = useContext(FormLinkLayoutContext);
@@ -463,6 +468,7 @@ function FormLinkRead({
   }
   if (shown === undefined) return <FormLinkSkeleton />;
   if (host && shown.hostIsFormPage) return host.formPage;
+  if (laterCopy) return laterCopy;
   return (
     <FormLinkAnswering
       key={owner}

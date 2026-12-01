@@ -70,6 +70,7 @@ vi.mock("@/components/form-link/FormLinkPage", () => ({
     controls,
     reserveEditSpace,
     host,
+    laterCopy,
   }: {
     token: string;
     layout: string;
@@ -77,12 +78,15 @@ vi.mock("@/components/form-link/FormLinkPage", () => ({
     controls: ReactNode;
     reserveEditSpace: boolean;
     host?: { documentId: string; formPage: ReactNode };
+    laterCopy?: ReactNode;
   }) => {
     mocks.hosts.push(host?.documentId);
     return mocks.unreadable.current ? (
       unreadable(mocks.unreadable.current)
     ) : host && mocks.onFormPage.current ? (
       host.formPage
+    ) : laterCopy ? (
+      laterCopy
     ) : (
       <div
         data-testid="form"
@@ -360,6 +364,22 @@ describe("a form on a page", () => {
     expect(document.activeElement).toBe(
       firstCopy.querySelector("[data-testid=field]"),
     );
+  });
+
+  it("shows every copy the notice the first copy shows when the form can't be shown, with no Go to the form", () => {
+    mocks.unreadable.current = "form_not_found";
+    render(
+      <>
+        <div data-copy="first">{read({ canEdit: true })}</div>
+        <div data-copy="second">{read({ canEdit: true })}</div>
+      </>,
+    );
+
+    expect(shownCopies()).toEqual([
+      "formInline.linkReplaced formInline.linkReplacedDetail",
+      "formInline.linkReplaced formInline.linkReplacedDetail",
+    ]);
+    expect(host.textContent).not.toContain("formInline.goToForm");
   });
 });
 

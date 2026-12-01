@@ -1134,6 +1134,7 @@ describe("a form shown inline on another page", () => {
       unreadable?: (code: string) => React.ReactNode;
       token?: string;
       host?: { documentId: string; formPage: React.ReactNode };
+      laterCopy?: React.ReactNode;
     } = {},
   ) {
     await act(async () => {
@@ -1144,6 +1145,7 @@ describe("a form shown inline on another page", () => {
           unreadable={options.unreadable}
           controls={<button type="button">Share form</button>}
           host={options.host}
+          laterCopy={options.laterCopy}
         />,
       );
     });
@@ -1205,6 +1207,22 @@ describe("a form shown inline on another page", () => {
         (paragraph) => paragraph.getAttribute("aria-hidden"),
       ),
     ).toEqual([null, null]);
+  });
+
+  it("shows a later copy's notice in place of the form, but the page's own notice when the link no longer opens a form", async () => {
+    const laterCopy = <p data-testid="later-copy">already on this page</p>;
+    await showInline({ laterCopy });
+    expect(container.textContent).toBe("already on this page");
+    expect(input("name")).toBeNull();
+
+    act(() => root.unmount());
+    root = createRoot(container);
+    mocks.read.current = refused("form_not_found");
+    await showInline({
+      laterCopy,
+      unreadable: (code) => <p data-testid="explained">{code}</p>,
+    });
+    expect(container.textContent).toBe("form_not_found");
   });
 
   it("lets the page explain a link that no longer opens a form", async () => {
