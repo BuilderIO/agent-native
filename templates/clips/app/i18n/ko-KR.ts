@@ -1363,6 +1363,8 @@ const messages = {
     connectStorage:
       "녹화를 이어 붙이기 전에 Builder.io 스토리지(무료 티어 스토리지 및 AI) 또는 S3 호환 스토리지를 사용하세요.",
     created: "이어붙인 녹화가 생성됨",
+    timeout:
+      "녹화 결합 시간이 초과되었습니다. 더 짧은 녹화를 사용하거나 다시 시도하세요.",
     failed: "녹화 이어붙이기 실패",
     noOtherRecordings: "사용 가능한 다른 녹화가 없습니다.",
     combineOrder: "결합 순서",

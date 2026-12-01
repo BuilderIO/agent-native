@@ -318,6 +318,7 @@ function isFocusableChromeTarget(target: EventTarget | null) {
   if (target === document.body || target === document.documentElement) {
     return false;
   }
+  if (target.matches('[data-hotkeys-scope="canvas"]')) return false;
   if (target.closest("[data-layer-row-button]")) return false;
   return Boolean(
     target.closest(

@@ -132,6 +132,21 @@ export const pageLinks = table(
   ],
 );
 
+export const pageNames = table(
+  "content_page_names",
+  {
+    documentId: text("document_id").notNull(),
+    nameKey: text("name_key").notNull(),
+    name: text("name").notNull(),
+    kind: text("kind").notNull(),
+    createdAt: text("created_at").notNull().default(now()),
+  },
+  (row) => [
+    uniqueIndex("content_page_name_unique").on(row.documentId, row.nameKey),
+    index("content_page_name_key_idx").on(row.nameKey),
+  ],
+);
+
 export const contentSpaces = table(
   "content_spaces",
   {

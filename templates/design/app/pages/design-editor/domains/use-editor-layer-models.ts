@@ -706,6 +706,7 @@ export function useEditorLayerModels({
             model?.tree ?? [],
             layerStateIdsForScreen(lockedLayerIds, file.id),
             layerStateIdsForScreen(hiddenLayerIds, file.id),
+            file.id,
           ),
         };
       }),
@@ -727,6 +728,7 @@ export function useEditorLayerModels({
       model.tree,
       layerStateIdsForScreen(lockedLayerIds, boardFileId),
       layerStateIdsForScreen(hiddenLayerIds, boardFileId),
+      boardFileId,
     );
     return nodes.length > 0 ? nodes : undefined;
   }, [boardFileId, codeLayerModelByFileId, lockedLayerIds, hiddenLayerIds]);
@@ -767,6 +769,7 @@ export function useEditorLayerModels({
       activeFile?.id
         ? layerStateIdsForScreen(hiddenLayerIds, activeFile.id)
         : new Set(),
+      activeFile?.id,
     );
   }, [
     activeCodeLayerTree,

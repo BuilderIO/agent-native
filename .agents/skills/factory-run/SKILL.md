@@ -113,6 +113,11 @@ Deliberate differences from `review-latest-feedback`, in both modes:
   reply or an `ask`, or ask anyone to restore, grant, or sync the factory's
   or a branch's access, publishing, or checkout. A source that's missing is
   for the finish summary (see below), where an operator reads it.
+- Look for a credential you weren't given: list or read Secret Manager
+  (`gcloud secrets`), query the metadata server, read env files, or borrow
+  another token for a repo or service. A token that's missing or empty is a
+  missing source: what it would read is unknown, and it goes in the finish
+  summary.
 - Edit the feedback skills or this skill.
 - Wait for a fix branch, or end your turn to wait for one.
 

@@ -2035,6 +2035,21 @@ export const runContentMigrations = runMigrations(
       CREATE INDEX IF NOT EXISTS content_page_link_target_idx
         ON content_page_links (target_document_id)`,
     },
+    {
+      version: 151,
+      name: "content-page-names",
+      sql: `CREATE TABLE IF NOT EXISTS content_page_names (
+        document_id TEXT NOT NULL,
+        name_key TEXT NOT NULL,
+        name TEXT NOT NULL,
+        kind TEXT NOT NULL,
+        created_at TEXT NOT NULL DEFAULT to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"')
+      );
+      CREATE UNIQUE INDEX IF NOT EXISTS content_page_name_unique
+        ON content_page_names (document_id, name_key);
+      CREATE INDEX IF NOT EXISTS content_page_name_key_idx
+        ON content_page_names (name_key)`,
+    },
   ],
   { table: "content_migrations" },
 );

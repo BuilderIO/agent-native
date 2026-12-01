@@ -2,7 +2,10 @@ import { parse } from "parse5";
 
 import { isStructurePreservingEdit } from "./code-layer";
 import { scriptGrammar } from "./html-integrity";
-import { memoizeByContent } from "./memoize-by-content";
+import {
+  MAX_CACHED_CONTENT_CHARS,
+  memoizeByContent,
+} from "./memoize-by-content";
 import { sourceContentHash } from "./source-workspace";
 
 export interface SourceDocumentProvenance {
@@ -84,6 +87,7 @@ export const createSourceDocumentProvenance = memoizeByContent(
           uniqueNodeIds: previous.uniqueNodeIds,
         }
       : null,
+  MAX_CACHED_CONTENT_CHARS,
 );
 
 export function readSourceNodeProvenance(
