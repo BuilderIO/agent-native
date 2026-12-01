@@ -926,8 +926,16 @@ async function runSession() {
       return arrivedEverywhere;
     });
     await step("visits", async () => {
-      const start = (iteration * 3) % visits.length;
-      for (const name of visits.slice(start, start + 3)) {
+      const pattern = process.env.DESIGN_QA_VISITS ?? "rotating-visits";
+      const rotatingStart = (iteration * 3) % visits.length;
+      const visitCount = Math.min(3, visits.length - rotatingStart);
+      const start = pattern === "repeated-visits" ? 0 : rotatingStart;
+      const names = visits.slice(start, start + visitCount);
+      console.log(
+        "qa-visit-pattern",
+        JSON.stringify({ pattern, iteration: iteration + 1, names }),
+      );
+      for (const name of names) {
         await focusScreen(name);
         const filename = `${name.toLowerCase().replace(" ", "-")}.html`;
         const editor = page.locator(

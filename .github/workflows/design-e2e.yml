@@ -1,6 +1,6 @@
 name: Design E2E (browser)
 
-run-name: Design active heap ownership checkpoints
+run-name: Design repeated versus varied screen visits
 
 on:
   workflow_dispatch: {}
@@ -26,7 +26,9 @@ jobs:
       matrix:
         include:
           - shard: runtime-budget
-            profile: active-owners
+            profile: rotating-visits
+          - shard: runtime-budget
+            profile: repeated-visits
     services:
       postgres:
         image: ghcr.io/builderio/agent-native-ci-postgres-fallback:17-alpine
@@ -114,6 +116,7 @@ jobs:
         env:
           DATABASE_URL: postgres://postgres@127.0.0.1:5432/design_e2e
           AUTH_DISABLED: "1"
+          DESIGN_QA_VISITS: ${{ matrix.profile }}
           # Undoing a duplicate checkpoints the screen, which needs blob storage.
           AGENT_NATIVE_DESIGN_QA_LOCAL_UPLOADS: "1"
           # guard:allow-secret-literal — local ephemeral CI server only.
