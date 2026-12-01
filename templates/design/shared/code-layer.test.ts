@@ -35,7 +35,7 @@ describe("code-layer projection cache", () => {
     const unrelated = "<main><h1>Keep warm</h1></main>";
     const projection = buildCodeLayerProjection(html);
     const warm = buildCodeLayerProjection(unrelated);
-    pinCodeLayerDocuments("editor", [html]);
+    pinCodeLayerDocuments("editor", [{ html }]);
     releaseRetiredCodeLayerDocument(html);
     expect(buildCodeLayerProjection(html)).toBe(projection);
 

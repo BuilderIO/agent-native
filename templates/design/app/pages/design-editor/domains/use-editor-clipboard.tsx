@@ -1320,30 +1320,14 @@ export function useEditorClipboard({
     [handlePastedImageFiles, handlePastedSvg],
   );
 
-  const handleOverviewDropFiles = useCallback(
-    (files: File[], target: { canvasPoint: Point; frameId?: string }) => {
-      if (!boardFileId) return;
-      if (target.frameId) {
-        const frame = getAllScreenFrameEntries({
-          overviewScreens,
-          canvasFrameGeometryById,
-        }).find((entry) => entry.id === target.frameId);
-        if (frame) {
-          insertDroppedImageFiles(files, target.frameId, {
-            x: target.canvasPoint.x - frame.geometry.x,
-            y: target.canvasPoint.y - frame.geometry.y,
-          });
-          return;
-        }
-      }
-      insertDroppedImageFiles(files, boardFileId, target.canvasPoint);
+  const handleOverviewDropFiles = useCallback<
+    NonNullable<MultiScreenCanvasProps["onDropFiles"]>
+  >(
+    (files, { point, screenId }) => {
+      const fileId = screenId ?? boardFileId;
+      if (fileId) insertDroppedImageFiles(files, fileId, point);
     },
-    [
-      boardFileId,
-      canvasFrameGeometryById,
-      insertDroppedImageFiles,
-      overviewScreens,
-    ],
+    [boardFileId, insertDroppedImageFiles],
   );
 
   const handleSingleScreenDropFiles = useCallback(
@@ -1450,11 +1434,23 @@ export function useEditorClipboard({
 
   const handlePasteToReplace = useCallback(
     async (menuClipboardFiles?: File[]) => {
+      if (!canEditDesign || !activeFile) return;
+      const targetFileId = activeFile.id;
+      const selectionRevisionAtStart = selectionRevisionRef.current;
       const replace = (externalLayerHtml?: string) =>
         runPasteToReplace(
           {
             activeFile,
-            applyLocalContentUpdate,
+            applyLocalContentUpdate: (content, options) => {
+              const publication = applyFileContentUpdateRef.current(
+                targetFileId,
+                content,
+                options,
+              );
+              return publication.status === "deferred"
+                ? { status: "refused" }
+                : publication;
+            },
             cancelPendingPastedMediaAbsentFromContent: (screenId, content) =>
               cancelPendingPastedMediaAbsentFromContentInMap(
                 pendingPastedMediaRef.current,
@@ -1463,11 +1459,19 @@ export function useEditorClipboard({
               ),
             canEditDesign,
             getCanvasClipboardEntries,
-            getFreshActiveContent,
+            getFreshActiveContent: () =>
+              getScreenContentRef.current(targetFileId),
             getRenderedElementInfoForSelector,
             getPreparedCloneVisualOffset,
             runtimeStructureInsertRevisionRef,
-            selectInsertedLayers,
+            selectInsertedLayers: (screenId, content, rootNodeIds) => {
+              if (
+                activeFileIdRef.current === screenId &&
+                selectionRevisionRef.current === selectionRevisionAtStart
+              ) {
+                selectInsertedLayers(screenId, content, rootNodeIds);
+              }
+            },
             selectedCanvasSelector,
             selectedElement,
             setRuntimeStructureInsertRequest,
@@ -1493,11 +1497,10 @@ export function useEditorClipboard({
     },
     [
       activeFile,
-      applyLocalContentUpdate,
+      activeFileIdRef,
       canEditDesign,
       uploadImageFileForHtml,
       getCanvasClipboardEntries,
-      getFreshActiveContent,
       getRenderedElementInfoForSelector,
       getPreparedCloneVisualOffset,
       selectedCanvasSelector,
@@ -1507,6 +1510,7 @@ export function useEditorClipboard({
       selectedElement?.runtimeSourceId,
       selectedElement?.selector,
       selectedElement?.sourceId,
+      selectionRevisionRef,
       t,
     ],
   );
