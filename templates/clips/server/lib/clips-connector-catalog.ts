@@ -21,6 +21,7 @@ export const CLIPS_CONNECTOR_CATALOG = [
   "search-meetings",
   "search-recordings",
   "set-chapters",
+  "set-resource-visibility",
   "tag-recording",
   "trash-recording",
 ] as const;
