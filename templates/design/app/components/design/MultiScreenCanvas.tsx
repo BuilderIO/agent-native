@@ -85,6 +85,7 @@ import {
 import { IconCopy, IconDots, IconLoader2, IconPlus } from "@tabler/icons-react";
 import { useTheme } from "next-themes";
 import {
+  Fragment,
   memo,
   useRef,
   useState,
@@ -459,6 +460,10 @@ import {
 import {
   EDGE_HANDLE_HIT_OUTWARD_PX,
   getCornerHandleGeometry,
+  getCornerHitGeometry,
+  ROTATE_HIT_REACH_PX,
+  ROTATE_HANDLE_RADIUS,
+  watchOuterHandlePriority,
   EDGE_HANDLE_HIT_INWARD_PX,
   getEdgeHandleHitGeometry,
   getEdgeOutwardReachClearOf,
@@ -9340,6 +9345,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
           ),
           state.handle,
           {
+            origin: state.originBounds,
             thresholdScreenPx: DEFAULT_SNAP_THRESHOLD_SCREEN_PX,
             zoom: zoomRef.current,
             bypass: ev.metaKey || ev.ctrlKey,
@@ -13548,6 +13554,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
 
         {singleSelectedFrame && !suppressBaseSelectionBox ? (
           <SelectionBox
+            screenId={singleSelectedFrame.id}
             geometry={singleSelectedFrame.geometry}
             chromeScale={chromeScale}
             chromeSettling={chromeSettling}
@@ -16643,6 +16650,7 @@ function PassiveSelectionBox({
 
 function SelectionBox({
   geometry,
+  screenId,
   chromeScale,
   chromeSettling,
   showRotate = true,
@@ -16655,6 +16663,7 @@ function SelectionBox({
   edgeOutwardReach,
 }: {
   geometry: FrameGeometry;
+  screenId?: string;
   chromeScale: number;
   chromeSettling: boolean;
   showRotate?: boolean;
@@ -16666,18 +16675,44 @@ function SelectionBox({
   boardObject?: boolean;
   edgeOutwardReach?: Record<EdgeHandle, number>;
 }) {
+  const boxRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const box = boxRef.current;
+    if (!screenId || !box) return;
+    return watchOuterHandlePriority(
+      box,
+      "[data-resize-handle],[data-rotate-handle]",
+      (stack) => {
+        if (
+          stack.some(
+            (el) =>
+              (box.contains(el) &&
+                el.hasAttribute("data-frame-drag-surface")) ||
+              (el.hasAttribute("data-screen-card") &&
+                el.closest("[data-frame-id]")?.getAttribute("data-frame-id") ===
+                  screenId),
+          )
+        )
+          return false;
+        const shell = stack.find((el) => el.hasAttribute("data-screen-shell"));
+        return !!shell && shell.getAttribute("data-frame-id") !== screenId;
+      },
+    );
+  }, [screenId]);
   return (
     <div
+      ref={boxRef}
       data-frame-selection-box
       data-frame-shell
       data-board-object-selection-box={boardObject || undefined}
-      className="pointer-events-none absolute border border-[var(--design-editor-accent-color)]"
+      className="pointer-events-none absolute outline-solid outline-[var(--design-editor-accent-color)]"
       style={{
         left: SURFACE_PADDING + geometry.x,
         top: SURFACE_PADDING + geometry.y,
         width: geometry.width,
         height: geometry.height,
-        borderWidth: 1.5 * chromeScale,
+        outlineWidth: 1.5 * chromeScale,
+        outlineOffset: -1.5 * chromeScale,
         transition: getSelectionBoxTransition(chromeSettling),
         transform: geometry.rotation
           ? `rotate(${geometry.rotation}deg)`
@@ -16742,7 +16777,8 @@ function ResizeHandles({
   const easeGeometry = chromeSettling && (active || showOnHover);
 
   const visibleHandleClass = cn(
-    "pointer-events-auto absolute z-20 rounded-none border border-[var(--design-editor-accent-color)] bg-[var(--design-editor-accent-contrast-color)] shadow transition-opacity",
+    "absolute z-20 rounded-none border border-[var(--design-editor-accent-color)] bg-[var(--design-editor-accent-contrast-color)] shadow transition-opacity",
+    active ? "pointer-events-none" : "pointer-events-auto",
     active
       ? "opacity-100"
       : cn(
@@ -16774,29 +16810,67 @@ function ResizeHandles({
           onMouseDown={(e) => onStartResize(config.handle, e)}
         />
       ))}
-      {CORNER_RESIZE_HANDLE_CONFIGS.map((config) => (
-        <span
-          key={config.handle}
-          data-resize-handle={config.handle}
-          className={visibleHandleClass}
-          style={cornerHandleStyle(
-            config.handle,
-            getResizeCursorForHandle(config.handle, rotationDeg),
-            chromeScale,
-            easeGeometry,
-            frameWidth,
-            frameHeight,
-          )}
-          onMouseDown={(e) => onStartResize(config.handle, e)}
-        />
-      ))}
+      {CORNER_RESIZE_HANDLE_CONFIGS.map(({ handle }) => {
+        const cursor = getResizeCursorForHandle(handle, rotationDeg);
+        const markStyle = cornerHandleStyle(
+          handle,
+          cursor,
+          chromeScale,
+          easeGeometry,
+          frameWidth,
+          frameHeight,
+        );
+        const startResize = (event: React.MouseEvent) =>
+          onStartResize(handle, event);
+        if (!active) {
+          return (
+            <span
+              key={handle}
+              data-resize-handle={handle}
+              className={visibleHandleClass}
+              style={markStyle}
+              onMouseDown={startResize}
+            />
+          );
+        }
+        const hit = getCornerHitGeometry(
+          chromeScale,
+          chromeScale,
+          frameWidth,
+          frameHeight,
+        );
+        const vertical = handle.includes("n") ? "top" : "bottom";
+        const horizontal = handle.includes("w") ? "left" : "right";
+        return (
+          <Fragment key={handle}>
+            <span
+              data-resize-handle={handle}
+              className="pointer-events-auto absolute z-20"
+              style={{
+                cursor,
+                transition: markStyle.transition,
+                width: hit.width,
+                height: hit.height,
+                [horizontal]: -hit.outwardX,
+                [vertical]: -hit.outwardY,
+              }}
+              onMouseDown={startResize}
+            />
+            <span
+              aria-hidden="true"
+              className={visibleHandleClass}
+              style={markStyle}
+            />
+          </Fragment>
+        );
+      })}
       {showRotate
         ? ROTATE_HANDLE_CONFIGS.map((config) => (
             <span
               key={config.corner}
               data-rotate-handle
               className={cn(
-                "pointer-events-auto absolute z-10 size-5 rounded-full transition-opacity",
+                "pointer-events-auto absolute z-[9] transition-opacity",
                 active
                   ? "opacity-100"
                   : cn(
@@ -16845,7 +16919,7 @@ const ALL_RESIZE_HANDLE_CONFIGS = [
 ];
 
 const ROTATE_HANDLE_CONFIGS: Array<{
-  corner: string;
+  corner: keyof typeof ROTATE_HANDLE_RADIUS;
 }> = [{ corner: "nw" }, { corner: "ne" }, { corner: "se" }, { corner: "sw" }];
 
 function edgeHandleStyle(
@@ -16951,20 +17025,21 @@ const COMMENT_CURSOR = (() => {
 })();
 
 function rotateHandleStyle(
-  corner: string,
+  corner: keyof typeof ROTATE_HANDLE_RADIUS,
   chromeScale: number,
   chromeSettling: boolean,
   rotationDeg = 0,
 ): CSSProperties {
-  const size = 28 * chromeScale;
-  const offset = -34 * chromeScale;
+  const size = ROTATE_HIT_REACH_PX * chromeScale;
+  const offset = -size;
   const baseAngle = ROTATE_HANDLE_BASE_ANGLE[corner] ?? 0;
   const quantized = quantizeAngleTo8Buckets(baseAngle + rotationDeg);
   return {
     cursor: rotateCursorDataUri(quantized),
+    borderRadius: ROTATE_HANDLE_RADIUS[corner],
     transition: getChromeHandleTransition(chromeSettling),
-    width: size,
-    height: size,
+    width: size + 2 * chromeScale,
+    height: size + 2 * chromeScale,
     ...(corner.includes("n") ? { top: offset } : { bottom: offset }),
     ...(corner.includes("w") ? { left: offset } : { right: offset }),
   };

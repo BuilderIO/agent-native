@@ -98,3 +98,58 @@ export function getCornerHandleGeometry(
   const inwardY = clampHandleInwardReach(size / 2, frameHeight);
   return { size, offsetX: inwardX - size, offsetY: inwardY - size };
 }
+
+export const CORNER_HIT_REACH_PX = 11;
+export const ROTATE_HANDLE_RADIUS = {
+  nw: "18% 0 0 0",
+  ne: "0 18% 0 0",
+  se: "0 0 18% 0",
+  sw: "0 0 0 18%",
+};
+export const ROTATE_HIT_REACH_PX = 34;
+
+export function getCornerHitGeometry(
+  scaleX: number,
+  scaleY: number,
+  width: number,
+  height: number,
+) {
+  const outwardX = CORNER_HIT_REACH_PX * scaleX;
+  const outwardY = CORNER_HIT_REACH_PX * scaleY;
+  return {
+    width: outwardX + clampHandleInwardReach(outwardX, width),
+    height: outwardY + clampHandleInwardReach(outwardY, height),
+    outwardX,
+    outwardY,
+  };
+}
+
+export function watchOuterHandlePriority(
+  overlay: HTMLElement,
+  handleSelector: string,
+  isNeighbor: (stack: Element[], point: { x: number; y: number }) => boolean,
+) {
+  const doc = overlay.ownerDocument;
+  let yielding = false;
+  function update(event: PointerEvent) {
+    if (event.buttons || !(event.target instanceof Element)) return;
+    if (
+      !yielding &&
+      !(overlay.contains(event.target) && event.target.matches(handleSelector))
+    )
+      return;
+    const next = isNeighbor(
+      doc.elementsFromPoint(event.clientX, event.clientY),
+      { x: event.clientX, y: event.clientY },
+    );
+    if (next !== yielding) {
+      yielding = next;
+      overlay.toggleAttribute("data-yield-outer-handles", next);
+    }
+  }
+  doc.addEventListener("pointermove", update, true);
+  return () => {
+    doc.removeEventListener("pointermove", update, true);
+    overlay.removeAttribute("data-yield-outer-handles");
+  };
+}

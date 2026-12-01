@@ -65,6 +65,15 @@ import {
   visualLayerKindFor,
   visualLayersOverlapping,
 } from "../../../../shared/visual-layers";
+import {
+  clampHandleInwardReach,
+  CORNER_HIT_REACH_PX,
+  getCornerHitGeometry,
+  HANDLE_MAX_INWARD_FRACTION,
+  ROTATE_HIT_REACH_PX,
+  ROTATE_HANDLE_RADIUS,
+  watchOuterHandlePriority,
+} from "../multi-screen/handle-hit-zones";
 import { NATIVE_EDITOR_VIEWPORT_CLIP_RULE } from "./native-region-export";
 
 declare var __READ_ONLY__: boolean;
@@ -979,6 +988,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       "[data-agent-native-text-editing]{outline:none!important;outline-offset:0!important}" +
       "[data-agent-native-drawn-caret]{caret-color:transparent!important}" +
       "[data-agent-native-inspector-styling-range] ::selection{background:transparent!important}" +
+      "[data-yield-outer-handles] :is([data-agent-native-edit-handle],[data-agent-native-edge-handle],[data-agent-native-rotate-handle]){pointer-events:none!important}" +
       "[data-agent-native-edge-handle],[data-agent-native-edit-handle],[data-agent-native-rotate-handle]{transition:width 150ms ease-out,height 150ms ease-out,border-width 150ms ease-out,top 150ms ease-out,bottom 150ms ease-out,left 150ms ease-out,right 150ms ease-out}" +
       "[data-agent-native-suppress-handle-transition] [data-agent-native-edge-handle],[data-agent-native-suppress-handle-transition] [data-agent-native-edit-handle],[data-agent-native-suppress-handle-transition] [data-agent-native-rotate-handle]{transition:none!important}" +
       // A selected line is its two ends: no box, no box handles.
@@ -7859,31 +7869,13 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   ["nw", "ne", "se", "sw"].forEach(function (pos) {
     var handle = document.createElement("span");
     handle.setAttribute("data-agent-native-edit-handle", pos);
-    var cursor =
-      pos === "n" || pos === "s"
-        ? "ns-resize"
-        : pos === "e" || pos === "w"
-          ? "ew-resize"
-          : pos === "nw" || pos === "se"
-            ? "nwse-resize"
-            : "nesw-resize";
-    handle.style.cssText =
-      "position:absolute;z-index:1;width:7px;height:7px;border:1px solid var(--design-editor-accent-color);background:var(--design-editor-accent-contrast-color);box-sizing:border-box;border-radius:2px;box-shadow:0 1px 2px color-mix(in srgb,var(--design-editor-accent-color) 25%,transparent);pointer-events:auto;cursor:" +
-      cursor +
-      ";";
-    if (pos.length === 2) handle.style.zIndex = "4";
-    if (pos.indexOf("n") !== -1) handle.style.top = "-4px";
-    if (pos.indexOf("s") !== -1) handle.style.bottom = "-4px";
-    if (pos.indexOf("w") !== -1) handle.style.left = "-4px";
-    if (pos.indexOf("e") !== -1) handle.style.right = "-4px";
-    if (pos === "n" || pos === "s") {
-      handle.style.left = "50%";
-      handle.style.transform = "translateX(-50%)";
-    }
-    if (pos === "e" || pos === "w") {
-      handle.style.top = "50%";
-      handle.style.transform = "translateY(-50%)";
-    }
+    handle.style.cssText = "position:absolute;z-index:4;pointer-events:auto;";
+    handle.style.cursor =
+      pos === "nw" || pos === "se" ? "nwse-resize" : "nesw-resize";
+    var mark = document.createElement("span");
+    mark.style.cssText =
+      "position:absolute;pointer-events:none;box-sizing:border-box;border:solid var(--design-editor-accent-color);background:var(--design-editor-accent-contrast-color);border-radius:2px;box-shadow:0 1px 2px color-mix(in srgb,var(--design-editor-accent-color) 25%,transparent);";
+    handle.appendChild(mark);
     selectionOverlay.appendChild(handle);
   });
   (function () {
@@ -7906,13 +7898,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     ["nw", "ne", "se", "sw"].forEach(function (pos) {
       var handle = document.createElement("span");
       handle.setAttribute("data-agent-native-rotate-handle", pos);
-      handle.style.cssText =
-        "position:absolute;width:28px;height:28px;border-radius:999px;pointer-events:auto;";
+      handle.style.cssText = "position:absolute;pointer-events:auto;";
+      handle.style.borderRadius = ROTATE_HANDLE_RADIUS[pos];
       handle.style.cursor = rotateCursorUri(baseAngles[pos]);
-      if (pos.indexOf("n") !== -1) handle.style.top = "-34px";
-      if (pos.indexOf("s") !== -1) handle.style.bottom = "-34px";
-      if (pos.indexOf("w") !== -1) handle.style.left = "-34px";
-      if (pos.indexOf("e") !== -1) handle.style.right = "-34px";
       selectionOverlay.appendChild(handle);
     });
   })();
@@ -7949,6 +7937,60 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     "position:absolute;inset:0;display:none;pointer-events:none;";
   selectionOverlay.appendChild(spacingOverlay);
   appendEditorChromeNode(selectionOverlay);
+  watchOuterHandlePriority(
+    selectionOverlay,
+    "[data-agent-native-edit-handle],[data-agent-native-edge-handle],[data-agent-native-rotate-handle]",
+    function (stack, point) {
+      if (
+        !selectedEl ||
+        stack.some(function (entry) {
+          return selectedEl.contains(entry);
+        })
+      )
+        return false;
+      var hit = stack.find(function (entry) {
+        return !isOverlayElement(entry);
+      });
+      if (hit?.contains(selectedEl)) {
+        if (!hasStableOwnSource(hit) || isBoardRootMarqueeSurface(hit))
+          return false;
+        var bounds = selectedEl.getBoundingClientRect();
+        var line = chromeLineScale();
+        var towardX = Math.sign(bounds.left + bounds.width / 2 - point.x);
+        var towardY = Math.sign(bounds.top + bounds.height / 2 - point.y);
+        if (
+          document
+            .elementsFromPoint(
+              point.x + towardX * line,
+              point.y + towardY * line,
+            )
+            .some(function (entry) {
+              return selectedEl.contains(entry);
+            })
+        )
+          return false;
+      }
+      return !!(
+        hit &&
+        !Array.from(
+          selectionOverlay.querySelectorAll(
+            "[data-agent-native-edit-handle] > span",
+          ),
+        ).some(function (mark) {
+          var rect = mark.getBoundingClientRect();
+          return (
+            point.x >= rect.left &&
+            point.x < rect.right &&
+            point.y >= rect.top &&
+            point.y < rect.bottom
+          );
+        }) &&
+        !isDocumentRootElement(hit) &&
+        !isLayerInteractionBlocked(hit)
+      );
+    },
+  );
+
   if (readOnly) setSelectionOverlayResizeChromeVisible(false);
 
   // ── Gradient edit overlay (in-iframe counterpart to MultiScreenCanvas's
@@ -11567,8 +11609,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     return false;
   }
 
-  var HANDLE_MAX_INWARD_FRACTION = 0.25;
-
   function isAxisAlignedTransform(transform: string): boolean {
     if (!transform || transform === "none") return true;
     var matrixMatch = /^matrix\(([^)]+)\)$/.exec(transform);
@@ -11602,16 +11642,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       Math.abs(matrix3dValues[11]!) < 0.001 &&
       Math.abs(matrix3dValues[10]! - 1) < 0.001 &&
       Math.abs(matrix3dValues[15]! - 1) < 0.001
-    );
-  }
-
-  function clampHandleInwardReach(nominalInward, elementDimension) {
-    if (!Number.isFinite(elementDimension) || elementDimension <= 0) {
-      return nominalInward;
-    }
-    return Math.min(
-      nominalInward,
-      elementDimension * HANDLE_MAX_INWARD_FRACTION,
     );
   }
 
@@ -12301,25 +12331,18 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       .querySelectorAll("[data-agent-native-edit-handle]")
       .forEach(function (handle) {
         var pos = handle.getAttribute("data-agent-native-edit-handle") || "";
-        var sizeX = 7 * line;
-        var sizeY = 7 * line;
-        var inwardX = clampHandleInwardReach(sizeX - 4 * line, elWidth);
-        var inwardY = clampHandleInwardReach(sizeY - 4 * line, elHeight);
-        handle.style.width = sizeX + "px";
-        handle.style.height = sizeY + "px";
-        handle.style.borderWidth = 1 * line + "px";
-        if (pos.indexOf("n") !== -1) {
-          handle.style.top = inwardY - sizeY + "px";
-        }
-        if (pos.indexOf("s") !== -1) {
-          handle.style.bottom = inwardY - sizeY + "px";
-        }
-        if (pos.indexOf("w") !== -1) {
-          handle.style.left = inwardX - sizeX + "px";
-        }
-        if (pos.indexOf("e") !== -1) {
-          handle.style.right = inwardX - sizeX + "px";
-        }
+        var hit = getCornerHitGeometry(sx, sy, elWidth, elHeight);
+        var vertical = pos.includes("n") ? "top" : "bottom";
+        var horizontal = pos.includes("w") ? "left" : "right";
+        handle.style.width = hit.width + "px";
+        handle.style.height = hit.height + "px";
+        handle.style[horizontal] = -hit.outwardX + "px";
+        handle.style[vertical] = -hit.outwardY + "px";
+        var mark = handle.firstElementChild;
+        mark.style.width = mark.style.height = 7 * line + "px";
+        mark.style.borderWidth = line + "px";
+        mark.style[horizontal] = hit.outwardX - 4 * line + "px";
+        mark.style[vertical] = hit.outwardY - 4 * line + "px";
       });
 
     var radiusHandleKeys = cornerRadiusHandleKeys(el);
@@ -12438,14 +12461,47 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         var yLength = Math.hypot(matrix.c, matrix.d) || 1;
         var signX = west ? 1 : -1;
         var signY = north ? 1 : -1;
+        var sine =
+          Math.abs(matrix.a * matrix.d - matrix.b * matrix.c) /
+          (xLength * yLength);
+        var widthNormal = box.width * xLength * sine;
+        var heightNormal = box.height * yLength * sine;
+        var discClearance = size / 2 + selectionOverlay.clientLeft + 0.5 * line;
+        var clearance = CORNER_HIT_REACH_PX * Math.max(sx, sy) + discClearance;
+        if (Math.min(widthNormal, heightNormal) < 2 * (clearance + size / 2)) {
+          handle.style.display = "none";
+          return;
+        }
+        if (
+          isNewSelectionTarget ||
+          !isRadiusHandleVisible ||
+          handle.radiusInset === undefined
+        ) {
+          var radiusX = radii.x * xLength * sine;
+          var radiusY = radii.y * yLength * sine;
+          var edgeClearance = 5 * Math.max(sx, sy) + discClearance;
+          var desiredInset = Math.max(
+            4 * line * sine,
+            clearance - Math.max(radiusX, radiusY),
+            edgeClearance - Math.min(radiusX, radiusY),
+          );
+          var inset = Math.min(
+            desiredInset,
+            Math.min(widthNormal - radiusX, heightNormal - radiusY) - clearance,
+          );
+          handle.radiusInset = {
+            x: Math.max(edgeClearance - radiusX, inset) / (sine * line),
+            y: Math.max(edgeClearance - radiusY, inset) / (sine * line),
+          };
+        }
+        var insetX = handle.radiusInset.x * line;
+        var insetY = handle.radiusInset.y * line;
         targetPoint.x +=
-          4 *
-          line *
-          ((signX * matrix.a) / xLength + (signY * matrix.c) / yLength);
+          (insetX * signX * matrix.a) / xLength +
+          (insetY * signY * matrix.c) / yLength;
         targetPoint.y +=
-          4 *
-          line *
-          ((signX * matrix.b) / xLength + (signY * matrix.d) / yLength);
+          (insetX * signX * matrix.b) / xLength +
+          (insetY * signY * matrix.d) / yLength;
         var overlayBox = borderBoxDimensions(
           window.getComputedStyle(selectionOverlay),
         );
@@ -12463,8 +12519,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           handle.style.display = "none";
           return;
         }
-        handle.style.left = overlayPoint.x - size / 2 + "px";
-        handle.style.top = overlayPoint.y - size / 2 + "px";
+        handle.style.left =
+          overlayPoint.x - selectionOverlay.clientLeft - size / 2 + "px";
+        handle.style.top =
+          overlayPoint.y - selectionOverlay.clientTop - size / 2 + "px";
       });
     syncLineEndpointChrome(el);
 
@@ -12492,7 +12550,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       selectedEl &&
       document.documentElement.contains(selectedEl)
     ) {
-      var threshold = 16 * chromeLineScale();
+      var threshold = 22 * chromeLineScale();
       var nearestDistance = threshold;
       selectionOverlay
         .querySelectorAll("[data-agent-native-radius-handle]")
@@ -12547,13 +12605,12 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           handle.style.top = -22 * sy + "px";
           return;
         }
-        var size = Math.min(sx, sy);
-        handle.style.width = 28 * size + "px";
-        handle.style.height = 28 * size + "px";
-        if (pos.indexOf("n") !== -1) handle.style.top = -34 * sy + "px";
-        if (pos.indexOf("s") !== -1) handle.style.bottom = -34 * sy + "px";
-        if (pos.indexOf("w") !== -1) handle.style.left = -34 * sx + "px";
-        if (pos.indexOf("e") !== -1) handle.style.right = -34 * sx + "px";
+        var reachX = ROTATE_HIT_REACH_PX * sx;
+        var reachY = ROTATE_HIT_REACH_PX * sy;
+        handle.style.width = reachX + 2 * sx + "px";
+        handle.style.height = reachY + 2 * sy + "px";
+        handle.style[pos.includes("n") ? "top" : "bottom"] = -reachY + "px";
+        handle.style[pos.includes("w") ? "left" : "right"] = -reachX + "px";
       });
   }
 
@@ -12566,6 +12623,18 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var elH = readFinitePx((el as HTMLElement).style.height || elCs.height);
     var elRot = currentRotation(el);
     if (Math.abs(elRot) < 0.01 || elW === null || elH === null) return false;
+    var projected = radiusViewportLinearTransform(el);
+    if (projected) {
+      var xLength = Math.hypot(projected.a, projected.b);
+      var yLength = Math.hypot(projected.c, projected.d);
+      var dot = projected.a * projected.c + projected.b * projected.d;
+      if (xLength && yLength && Math.abs(dot) < 0.0001 * xLength * yLength) {
+        var box = borderBoxDimensions(elCs);
+        elW = box.width * xLength;
+        elH = box.height * yLength;
+        elRot = (Math.atan2(projected.b, projected.a) * 180) / Math.PI;
+      }
+    }
     var rect = (el as HTMLElement).getBoundingClientRect();
     var cx = rect.left + rect.width / 2;
     var cy = rect.top + rect.height / 2;
@@ -17668,32 +17737,34 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     );
   }
 
-  function mergeAbsoluteRotation(transform, degrees, computedTransform) {
-    var rotatePattern = /rotate(?:Z)?\((-?\d+(?:\.\d+)?)deg\)/i;
-    if (rotatePattern.test(transform)) {
-      return transform
-        .replace(rotatePattern, "rotate(" + degrees + "deg)")
-        .trim();
-    }
-    if (/^matrix(?:3d)?\(/i.test(transform.trim())) {
-      var sourceMatrix = new DOMMatrixReadOnly(
-        computedTransform === "none" ? undefined : computedTransform,
+  function rotateTransformBy(transform, computedTransform, delta) {
+    var round = (angle) => Math.round(angle * 1000) / 1000;
+    var rotation = /rotate(?:Z)?\((-?\d+(?:\.\d+)?)deg\)/i;
+    if (rotation.test(transform)) {
+      return transform.replace(
+        rotation,
+        (_, degrees) => "rotate(" + round(Number(degrees) + delta) + "deg)",
       );
-      var currentDegrees =
-        (Math.atan2(sourceMatrix.b, sourceMatrix.a) * 180) / Math.PI;
-      var rotatedMatrix = new DOMMatrix()
-        .rotate(degrees - currentDegrees)
-        .multiply(sourceMatrix);
-      rotatedMatrix.m41 = sourceMatrix.m41;
-      rotatedMatrix.m42 = sourceMatrix.m42;
-      return rotatedMatrix.toString();
     }
-    return (
-      (transform && transform !== "none" ? transform + " " : "") +
-      "rotate(" +
-      degrees +
-      "deg)"
-    ).trim();
+    if (!transform || transform === "none")
+      return "rotate(" + round(delta) + "deg)";
+    var matrix = new DOMMatrix(computedTransform);
+    if (
+      matrix.is2D &&
+      Math.abs(Math.hypot(matrix.a, matrix.b) - 1) < 0.00001 &&
+      matrix.a === matrix.d &&
+      matrix.b === -matrix.c &&
+      !matrix.e &&
+      !matrix.f
+    ) {
+      return (
+        "rotate(" + round(rotationFromTransform(transform) + delta) + "deg)"
+      );
+    }
+    var rotated = new DOMMatrix().rotate(delta).multiply(matrix);
+    rotated.m41 = matrix.m41;
+    rotated.m42 = matrix.m42;
+    return rotated.toString();
   }
 
   function readScalePair(value) {
@@ -27771,10 +27842,15 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       var rect = nextRect(ev);
       if (rect.touchesWidth) widthTouched = true;
       if (rect.touchesHeight) heightTouched = true;
+      function snapResize(value, start) {
+        return value === start || layoutGridStep <= 1
+          ? start + Math.round(value - start)
+          : quantizeToLayoutGrid(value);
+      }
       if (widthTouched)
-        resizeEl.style.width = quantizeToLayoutGrid(rect.width) + "px";
+        resizeEl.style.width = snapResize(rect.width, origin.width) + "px";
       if (heightTouched)
-        resizeEl.style.height = quantizeToLayoutGrid(rect.height) + "px";
+        resizeEl.style.height = snapResize(rect.height, origin.height) + "px";
       if (resizeTheta || ownScale.x !== 1 || ownScale.y !== 1) {
         var pivot = cs.transformOrigin.split(" ");
         var pivotDx =
@@ -27791,8 +27867,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       var translation = resizeTranslation(resizeEl, cs);
       rect.left -= translation.x - originTranslation.x;
       rect.top -= translation.y - originTranslation.y;
-      resizeEl.style.left = quantizeToLayoutGrid(rect.left) + "px";
-      resizeEl.style.top = quantizeToLayoutGrid(rect.top) + "px";
+      resizeEl.style.left = snapResize(rect.left, origin.left) + "px";
+      resizeEl.style.top = snapResize(rect.top, origin.top) + "px";
       if (rect.flipX || rect.flipY) {
         if (mirrorUsesScale) {
           scaleTouched = true;
@@ -28357,6 +28433,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     };
     var originAngle =
       (Math.atan2(e.clientY - center.y, e.clientX - center.x) * 180) / Math.PI;
+    var startX = e.clientX;
+    var startY = e.clientY;
     var rotateEl = selectedEl;
     var originalInlineTransform = rotateEl.style.transform;
     var originalComputedStyle = window.getComputedStyle(rotateEl);
@@ -28375,15 +28453,18 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       var pointerAngle =
         (Math.atan2(ev.clientY - center.y, ev.clientX - center.x) * 180) /
         Math.PI;
-      var next = originRotation + pointerAngle - originAngle;
-      if (ev.shiftKey) next = Math.round(next / 15) * 15;
-      next = Math.round(next);
-      rotateEl.style.transform = mergeAbsoluteRotation(
-        baseTransform,
-        next - independentAngle,
-        originalComputedTransform,
+      var delta = ((pointerAngle - originAngle + 540) % 360) - 180;
+      if (ev.shiftKey && (ev.clientX !== startX || ev.clientY !== startY)) {
+        delta = Math.round((originRotation + delta) / 15) * 15 - originRotation;
+      }
+      rotateEl.style.transform = delta
+        ? rotateTransformBy(baseTransform, originalComputedTransform, delta)
+        : originalInlineTransform;
+      showTransformBadge(
+        Math.round(originRotation + delta) + "deg",
+        ev.clientX,
+        ev.clientY,
       );
-      showTransformBadge(next + "deg", ev.clientX, ev.clientY);
       refreshOverlays();
     }
     function cleanupRotateDrag() {
@@ -28412,7 +28493,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     function onUp() {
       cleanupRotateDrag();
       hideTransformBadge();
-      if (!rotateEl) return;
+      if (rotateEl.style.transform === originalInlineTransform) return;
       var styles = { transform: rotateEl.style.transform };
       (window.parent as Window).postMessage(
         {
