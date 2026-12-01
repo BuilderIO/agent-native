@@ -9,6 +9,7 @@ const useActionMutation = vi.hoisted(() => vi.fn());
 const useActionQuery = vi.hoisted(() => vi.fn());
 const useQueryClient = vi.hoisted(() => vi.fn());
 const toastError = vi.hoisted(() => vi.fn());
+const reportWriteFailure = vi.hoisted(() => vi.fn());
 
 vi.mock("@agent-native/core/client/hooks", () => ({
   actionErrorMessage: (error: { actionMessage?: string }) =>
@@ -26,10 +27,23 @@ vi.mock("sonner", () => ({
   toast: { error: toastError },
 }));
 
+vi.mock("@agent-native/core/client/i18n", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@agent-native/core/client/i18n")>()),
+  useT: () => (key: string) => key,
+}));
+
+vi.mock("@agent-native/core/client/write-failure", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("@agent-native/core/client/write-failure")
+  >()),
+  reportWriteFailure,
+}));
+
 import {
   documentPropertiesPlaceholder,
   documentPropertiesReadFailed,
   documentPropertiesResponseMatchesScope,
+  propertyReadPrecondition,
   useConfigureDocumentProperty,
   useDeleteDocumentProperty,
   useDocumentProperties,
@@ -457,6 +471,60 @@ describe("useConfigureDocumentProperty", () => {
       });
     },
   );
+
+  it("reports a save made from an old read, and reads the column again", async () => {
+    const queryClient = new QueryClient();
+    const databaseKey = [
+      "action",
+      "get-content-database",
+      { documentId: "database-page" },
+    ];
+    const propertiesKey = documentPropertiesQueryKey(
+      "database-page",
+      "database-1",
+    );
+    queryClient.setQueryData(databaseKey, { database: { id: "database-1" } });
+    queryClient.setQueryData(propertiesKey, { properties: [] });
+    useQueryClient.mockReturnValue(queryClient);
+    useActionMutation.mockReturnValue({ mutateAsync: vi.fn() });
+    reportWriteFailure.mockReset();
+    useConfigureDocumentProperty("database-page", "database-1");
+    const options = useActionMutation.mock.lastCall?.[1] as
+      | { onError: (error: unknown) => void }
+      | undefined;
+    if (!options) throw new Error("The hook made no mutation.");
+    const { onError } = options;
+
+    onError(Object.assign(new Error("Invalid input"), { errorCode: "BAD" }));
+    expect(reportWriteFailure).not.toHaveBeenCalled();
+
+    const stale = Object.assign(new Error("Shift changed since it was read."), {
+      errorCode: "PROPERTY_CHANGED",
+    });
+    onError(stale);
+    expect(reportWriteFailure).toHaveBeenCalledWith(stale, {
+      label: "editor.properties.propertyChangedElsewhere",
+    });
+    for (const key of [databaseKey, propertiesKey]) {
+      expect(queryClient.getQueryState(key)?.isInvalidated).toBe(true);
+    }
+  });
+
+  it("sends a column's name, type and options as the read a save was made from", () => {
+    expect(
+      propertyReadPrecondition({
+        name: "Shift",
+        type: "select",
+        options: {
+          options: [{ id: "day", name: "Day", color: "blue" }],
+        },
+      }),
+    ).toEqual({
+      expectedName: "Shift",
+      expectedType: "select",
+      expectedOptions: [{ id: "day", name: "Day" }],
+    });
+  });
 
   it("leaves a Blocks field's options out of a rename", async () => {
     const transport = vi.fn(async (_input: unknown) => undefined);

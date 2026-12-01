@@ -67,6 +67,7 @@ import {
 } from "./_content-form-receipts.js";
 import { assertCollectionAcceptsNewRows } from "./_document-source.js";
 import { parseDatabaseViewConfig } from "./_property-utils.js";
+import { lockDocumentRows } from "./_row-lock-order.js";
 import {
   prepareCollectionFormRecord,
   propertyDefinitionFingerprint,
@@ -197,11 +198,10 @@ export async function loadEditableContentForm(form: ContentFormIdentity) {
 }
 
 async function assertContentFormCanvas(
+  db: ContentDb,
   database: ContentDatabaseRow,
   canvasDocumentId: string,
 ) {
-  await assertAccess("document", canvasDocumentId, "editor");
-  const db = getDb();
   const canvas = firstRow(
     await db
       .select({
@@ -244,7 +244,33 @@ export interface ConfigureContentFormInput extends ContentFormIdentity {
   acceptingAnswers?: boolean | undefined;
   thankYouMessage?: string | undefined;
   canvasDocumentId?: string | null | undefined;
+  keepLivePage?: boolean | undefined;
   rotateLink?: boolean | undefined;
+}
+
+async function isLiveContentFormCanvas(
+  db: ContentDb,
+  database: ContentDatabaseRow,
+  documentId: string,
+) {
+  // guard:allow-unscoped — reads, under the collection's lock, whether the page a form already points at is still a live page inside that collection; the caller checked edit access to the collection.
+  const page = firstRow(
+    await db
+      .select({
+        parentId: schema.documents.parentId,
+        ownerEmail: schema.documents.ownerEmail,
+        trashedAt: schema.documents.trashedAt,
+      })
+      .from(schema.documents)
+      .where(eq(schema.documents.id, documentId))
+      .limit(1),
+  );
+  return (
+    !!page &&
+    page.trashedAt === null &&
+    page.parentId === database.documentId &&
+    page.ownerEmail === database.ownerEmail
+  );
 }
 
 export async function configureContentForm(
@@ -254,16 +280,54 @@ export async function configureContentForm(
   const { database, view } = await loadEditableContentForm(input);
   const form = { databaseId: database.id, viewId: view.id };
   if (input.canvasDocumentId) {
-    await assertContentFormCanvas(database, input.canvasDocumentId);
+    await assertAccess("document", input.canvasDocumentId, "editor");
+    await assertContentFormCanvas(getDb(), database, input.canvasDocumentId);
   }
   const actor = documentAttributionActor(ctx);
   await getDb().transaction(async (tx) => {
     const lockedDb = tx as unknown as ContentDb;
     await lockContentDatabaseMutation(lockedDb, database.id);
+    const locked = firstRow(
+      await lockedDb
+        .select({
+          deletedAt: schema.contentDatabases.deletedAt,
+          viewConfigJson: schema.contentDatabases.viewConfigJson,
+        })
+        .from(schema.contentDatabases)
+        .where(eq(schema.contentDatabases.id, database.id))
+        .limit(1),
+    );
+    const lockedView = locked
+      ? parseDatabaseViewConfig(locked.viewConfigJson).views.find(
+          (candidate) => candidate.id === form.viewId,
+        )
+      : undefined;
+    if (!locked || locked.deletedAt !== null || lockedView?.type !== "form") {
+      fail(
+        `View "${form.viewId}" is no longer a form view of this collection.`,
+        {
+          errorCode: "not_a_form_view",
+          statusCode: 409,
+        },
+      );
+    }
     const current = contentFormSettings(
       form,
       await readContentFormRow(lockedDb, form),
     );
+    const keepsLivePage =
+      input.keepLivePage === true &&
+      !!current.canvasDocumentId &&
+      current.canvasDocumentId !== input.canvasDocumentId &&
+      (await isLiveContentFormCanvas(
+        lockedDb,
+        database,
+        current.canvasDocumentId,
+      ));
+    if (input.canvasDocumentId && !keepsLivePage) {
+      await lockDocumentRows(lockedDb, [input.canvasDocumentId]);
+      await assertContentFormCanvas(lockedDb, database, input.canvasDocumentId);
+    }
     const audience = input.audience ?? current.audience;
     const oneAnswerPerPerson =
       input.oneAnswerPerPerson ?? current.oneAnswerPerPerson;
@@ -285,7 +349,7 @@ export async function configureContentForm(
         (input.acceptingAnswers ?? current.acceptingAnswers) ? 1 : 0,
       thankYouMessage: input.thankYouMessage ?? current.thankYouMessage,
       canvasDocumentId:
-        input.canvasDocumentId === undefined
+        input.canvasDocumentId === undefined || keepsLivePage
           ? current.canvasDocumentId
           : input.canvasDocumentId,
       updatedBy: actor,

@@ -4,6 +4,8 @@ import {
   useActionMutation,
   useActionQuery,
 } from "@agent-native/core/client/hooks";
+import { useT } from "@agent-native/core/client/i18n";
+import { reportWriteFailure } from "@agent-native/core/client/write-failure";
 import type {
   ConfigureDocumentPropertyRequest,
   ConfigureDocumentPropertyResponse,
@@ -41,6 +43,7 @@ import {
 import { toast } from "sonner";
 
 import { dbText } from "../components/editor/database/text";
+import { isStalePropertyRead } from "../lib/content-action-errors";
 import { trackDocumentPropertyWrite } from "./document-property-persistence";
 import {
   cachedDocumentPropertyState,
@@ -51,7 +54,10 @@ import {
   startDocumentPropertySave,
   withExpectedGeneration,
 } from "./document-property-undo";
-import { useContentActionMutation } from "./use-content-action-mutation";
+import {
+  invalidateContentQueries,
+  useContentActionMutation,
+} from "./use-content-action-mutation";
 import {
   applyDocumentPropertiesToDatabaseResponse,
   applyDocumentPropertyValueToDatabaseResponse,
@@ -467,11 +473,28 @@ export function useCollectionAddablePropertyTypes(
   return addablePropertyTypes(null);
 }
 
+export function propertyReadPrecondition(
+  definition: Pick<DocumentPropertyDefinition, "name" | "type" | "options">,
+): Pick<
+  ConfigureDocumentPropertyRequest,
+  "expectedName" | "expectedType" | "expectedOptions"
+> {
+  return {
+    expectedName: definition.name,
+    expectedType: definition.type,
+    expectedOptions: (definition.options.options ?? []).map(({ id, name }) => ({
+      id,
+      name,
+    })),
+  };
+}
+
 export function useConfigureDocumentProperty(
   documentId: string,
   databaseId: string,
   databaseDocumentId = documentId,
 ) {
+  const t = useT();
   const queryClient = useQueryClient();
   const getSetupSnapshot = () =>
     queryClient
@@ -490,6 +513,17 @@ export function useConfigureDocumentProperty(
     ConfigureDocumentPropertyRequest | GuardedConfigurePropertyInput
   >("configure-document-property", {
     skipActionQueryInvalidation: true,
+    onError: (error) => {
+      if (!isStalePropertyRead(error)) return;
+      reportWriteFailure(error, {
+        label: t("editor.properties.propertyChangedElsewhere"),
+      });
+      invalidateContentQueries(queryClient, [
+        contentDatabaseQueryFilter(databaseDocumentId),
+        contentDatabaseConstrainedQueryFilter(databaseDocumentId),
+        documentPropertiesQueryKey(documentId, databaseId),
+      ]);
+    },
     onSuccess: (data) => {
       if ("receipt" in data) {
         queryClient.setQueriesData<ContentDatabaseResponse>(

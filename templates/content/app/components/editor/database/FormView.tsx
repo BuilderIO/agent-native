@@ -11,7 +11,7 @@ import {
   IconChevronDown,
   IconExternalLink,
 } from "@tabler/icons-react";
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 
 import { Button } from "@/components/ui/button";
@@ -35,6 +35,7 @@ interface DatabaseFormViewProps {
   view: ContentDatabaseView;
   properties: DocumentProperty[];
   canEdit: boolean;
+  action?: ReactNode;
 }
 
 function valueIsEmpty(value: unknown) {
@@ -53,7 +54,7 @@ function optionValueIds(value: unknown) {
   return typeof value === "string" && value ? [value] : [];
 }
 
-function QuestionLabel({
+export function QuestionLabel({
   label,
   required,
   htmlFor,
@@ -171,22 +172,25 @@ function OptionQuestion({
   );
 }
 
-function PropertyQuestion({
+export function PropertyQuestion({
   property,
   value,
   invalid,
   errorId,
   onChange,
+  id = `database-form-${property.definition.id}`,
+  placeholder,
 }: {
   property: DocumentProperty;
   value: unknown;
   invalid: boolean;
   errorId?: string;
   onChange: (value: DocumentPropertyValue) => void;
+  id?: string;
+  placeholder?: string | undefined;
 }) {
   const t = useT();
   const type = property.definition.type;
-  const id = `database-form-${property.definition.id}`;
   if (type === "select" || type === "status" || type === "multi_select") {
     return (
       <OptionQuestion
@@ -238,9 +242,10 @@ function PropertyQuestion({
         aria-invalid={invalid}
         aria-describedby={invalid ? errorId : undefined}
         placeholder={
-          type === "blocks"
+          placeholder ??
+          (type === "blocks"
             ? t("database.formLongAnswerPlaceholder")
-            : t("database.formOnePerLinePlaceholder")
+            : t("database.formOnePerLinePlaceholder"))
         }
         onChange={(event) =>
           onChange(
@@ -274,6 +279,7 @@ function PropertyQuestion({
       value={
         typeof value === "number" || typeof value === "string" ? value : ""
       }
+      placeholder={placeholder}
       aria-invalid={invalid}
       aria-describedby={invalid ? errorId : undefined}
       onChange={(event) =>
@@ -296,6 +302,7 @@ export function DatabaseFormView({
   view,
   properties,
   canEdit,
+  action,
 }: DatabaseFormViewProps) {
   const t = useT();
 
@@ -351,9 +358,12 @@ export function DatabaseFormView({
   return (
     <div className="mx-auto w-full max-w-2xl px-4 py-10 sm:px-6">
       <div className="mb-8 grid gap-2">
-        <h2 className="text-2xl font-semibold tracking-tight text-foreground">
-          {databaseTitle}
-        </h2>
+        <div className="flex items-start justify-between gap-3">
+          <h2 className="text-2xl font-semibold tracking-tight text-foreground">
+            {databaseTitle}
+          </h2>
+          {action}
+        </div>
         <p className="text-sm text-muted-foreground">
           {t("database.formDescription")}
         </p>

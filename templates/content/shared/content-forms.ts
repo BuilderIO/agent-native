@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import type { DocumentPropertyType } from "./properties";
+
 export const CONTENT_FORM_AUDIENCES = [
   "anonymous",
   "signed_in",
@@ -28,6 +30,30 @@ export const CONTENT_FORM_ANSWER_TYPES = [
   "place",
 ] as const;
 export type ContentFormAnswerType = (typeof CONTENT_FORM_ANSWER_TYPES)[number];
+
+const ANSWER_TYPES: Partial<
+  Record<DocumentPropertyType, ContentFormAnswerType>
+> = {
+  text: "text",
+  blocks: "long_text",
+  number: "number",
+  select: "one_choice",
+  status: "one_choice",
+  multi_select: "several_choices",
+  date: "date",
+  checkbox: "checkbox",
+  email: "email",
+  url: "url",
+  phone: "phone",
+  person: "people",
+  place: "place",
+};
+
+export function contentFormAnswerType(
+  type: DocumentPropertyType,
+): ContentFormAnswerType | null {
+  return ANSWER_TYPES[type] ?? null;
+}
 
 export const CONTENT_FORM_REFUSAL_CODES = [
   "form_not_found",

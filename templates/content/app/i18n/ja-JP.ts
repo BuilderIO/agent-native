@@ -1148,6 +1148,8 @@ const editor = {
     noMatchingPropertyTypes: "一致するプロパティ タイプがありません",
     typeChangeUnavailable:
       "既存の値を保護するため、プロパティの種類は変更できません。",
+    propertyChangedElsewhere:
+      "このプロパティは別の場所で変更されたため、変更は保存されませんでした。最新の設定を表示しています。",
     notMappedToBuilder: "ビルダーにマッピングされていません。",
     onlyBlocksPropertyWarning:
       "これは、このオブジェクト タイプに存在する唯一のブロック プロパティです。これにより、このタイプのすべてのオブジェクトのメイン コンテンツ (本文) が削除されます。",

@@ -243,6 +243,7 @@ import {
   useDeleteContentSpace,
 } from "@/hooks/use-content-spaces";
 import {
+  propertyReadPrecondition,
   useConfigureDocumentProperty,
   useSetDocumentProperty,
   useUpdateDatabaseItems,
@@ -265,6 +266,7 @@ import { useStableCallback } from "@/hooks/use-stable-callback";
 import { useStableRecord } from "@/hooks/use-stable-record";
 import { messagesByLocale } from "@/i18n-data";
 import {
+  isStalePropertyRead,
   optionRemovalErrorMessage,
   workspaceReferenceErrorMessage,
 } from "@/lib/content-action-errors";
@@ -326,6 +328,7 @@ import {
   updatePropertyOptionColor,
 } from "../DocumentProperties";
 import { EmojiPicker } from "../EmojiPicker";
+import { FormCanvasView, useMakeFormPage } from "../form-canvas/FormCanvasView";
 import {
   type PreviewControls,
   PreviewControlsContext,
@@ -400,7 +403,6 @@ import {
 } from "./DetailsSourcePanel";
 import { databaseFilterSelectedValues } from "./filter-chips";
 import { contentFilterFields, useContentFilterKitState } from "./filter-kit";
-import { DatabaseFormView } from "./FormView";
 import { DatabaseGalleryView } from "./GalleryView";
 import type { GitHubCollectionPlace } from "./github-availability";
 import { GitHubSourcePanel, useGitHubSourcesRow } from "./GitHubSourcePanel";
@@ -1388,6 +1390,8 @@ function DatabaseTable({
   const [savedViewConfig, setSavedViewConfig] =
     useState<ContentDatabaseViewConfig>(defaultDatabaseViewConfig());
   const [personalQueryDirty, setPersonalQueryDirty] = useState(false);
+  const [makingFormViewId, setMakingFormViewId] = useState<string | null>(null);
+  const { make: makeFormPage } = useMakeFormPage(databaseId, document.id);
   const [effectiveFrozenColumnIds, setEffectiveFrozenColumnIds] =
     useState<string[]>();
   const viewPersistenceRef = useRef({
@@ -2690,6 +2694,28 @@ function DatabaseTable({
     [saveSharedDatabaseView],
   );
 
+  async function createFormView(name: string) {
+    if (!databaseId) return;
+    const next = addDatabaseView(viewConfig, name, "form");
+    const viewId = next.activeViewId;
+    if (!viewId) return;
+    const shared = personalQueryDirty
+      ? databaseViewConfigWithSavedQueryState(next, savedViewConfig)
+      : next;
+    if (saveViewTimerRef.current) clearTimeout(saveViewTimerRef.current);
+    setMakingFormViewId(viewId);
+    const saved = persistSharedDatabaseView(databaseId, shared);
+    handleViewConfigChange(next);
+    try {
+      await saved;
+    } catch {
+      setMakingFormViewId(null);
+      return;
+    }
+    await makeFormPage(viewId);
+    setMakingFormViewId(null);
+  }
+
   function handleViewIconChange(
     viewId: string,
     icon: ContentDatabaseView["icon"],
@@ -3662,6 +3688,9 @@ function DatabaseTable({
             viewConfig={viewConfig}
             canEdit={effectiveCanEdit}
             onViewConfigChange={handleViewConfigChange}
+            onCreateFormView={
+              databaseId ? (name) => void createFormView(name) : undefined
+            }
             onViewIconChange={handleViewIconChange}
             onViewSelect={selectPersonalView}
             viewLink={(viewId) =>
@@ -4024,13 +4053,14 @@ function DatabaseTable({
               retrying={database.itemsRetrying}
             />
           ) : activeView.type === "form" ? (
-            <DatabaseFormView
+            <FormCanvasView
               databaseId={databaseId}
               databaseDocumentId={document.id}
               databaseTitle={data?.database.title ?? document.title}
               view={activeView}
               properties={orderedProperties}
               canEdit={effectiveCanEdit}
+              makingPage={makingFormViewId === activeView.id}
             />
           ) : activeView.type === "board" ? (
             <DatabaseBoardView
@@ -11751,6 +11781,7 @@ function DatabaseBoardView({
       type: groupProperty.definition.type,
       visibility: groupProperty.definition.visibility,
       options: { options: [...options, option] },
+      ...propertyReadPrecondition(groupProperty.definition),
     });
   }
 
@@ -11765,6 +11796,7 @@ function DatabaseBoardView({
       type: property.definition.type,
       visibility: property.definition.visibility,
       options,
+      ...propertyReadPrecondition(property.definition),
     });
   }
 
@@ -11797,6 +11829,7 @@ function DatabaseBoardView({
     try {
       await configureGroupProperty(group.property, { options: nextOptions });
     } catch (error) {
+      if (isStalePropertyRead(error)) return;
       reportWriteFailure(error, {
         label: optionRemovalErrorMessage(error, {
           inUse: t("editor.properties.optionInUse", { name: option.name }),
@@ -14356,6 +14389,7 @@ function DatabaseViewTabs({
   viewConfig,
   canEdit,
   onViewConfigChange,
+  onCreateFormView,
   onViewIconChange,
   onViewSelect,
   viewLink,
@@ -14364,6 +14398,7 @@ function DatabaseViewTabs({
   viewConfig: ContentDatabaseViewConfig;
   canEdit: boolean;
   onViewConfigChange: (viewConfig: ContentDatabaseViewConfig) => void;
+  onCreateFormView?: (name: string) => void;
   onViewIconChange: (
     viewId: string,
     icon: ContentDatabaseView["icon"],
@@ -14402,9 +14437,13 @@ function DatabaseViewTabs({
 
   function createView(type: ContentDatabaseViewType) {
     const defaultName = databaseViewDefaultName(type);
-    onViewConfigChange(
-      addDatabaseView(normalized, newViewName || defaultName, type),
-    );
+    if (type === "form" && onCreateFormView) {
+      onCreateFormView(newViewName || defaultName);
+    } else {
+      onViewConfigChange(
+        addDatabaseView(normalized, newViewName || defaultName, type),
+      );
+    }
     setNewViewName("");
     setAddViewOpen(false);
   }

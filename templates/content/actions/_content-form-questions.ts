@@ -1,5 +1,5 @@
 import { fail } from "@agent-native/core/action";
-import { and, eq } from "drizzle-orm";
+import { and, eq, isNull } from "drizzle-orm";
 
 import { getDb, schema } from "../server/db/index.js";
 import { firstRow } from "../server/lib/first-row.js";
@@ -7,10 +7,11 @@ import type {
   ContentDatabaseView,
   DocumentPropertySystemRole,
 } from "../shared/api.js";
-import type {
-  ContentFormAnswerType,
-  ContentFormChannel,
-  ContentFormQuestion,
+import {
+  contentFormAnswerType,
+  type ContentFormAnswerType,
+  type ContentFormChannel,
+  type ContentFormQuestion,
 } from "../shared/content-forms.js";
 import { contentDatabaseFormQuestions } from "../shared/database-form.js";
 import {
@@ -28,6 +29,7 @@ import {
   type DocumentPropertyType,
   type DocumentPropertyValue,
 } from "../shared/properties.js";
+import { parseDatabaseViewConfig } from "./_property-utils.js";
 import type {
   PreparedCollectionFormRecord,
   PropertyDefinitionRow,
@@ -44,24 +46,6 @@ export interface ContentFormIdentity {
 
 export const CONTENT_FORM_TITLE_WORDING = "Name";
 
-const ANSWER_TYPES: Partial<
-  Record<DocumentPropertyType, ContentFormAnswerType>
-> = {
-  text: "text",
-  blocks: "long_text",
-  number: "number",
-  select: "one_choice",
-  status: "one_choice",
-  multi_select: "several_choices",
-  date: "date",
-  checkbox: "checkbox",
-  email: "email",
-  url: "url",
-  phone: "phone",
-  person: "people",
-  place: "place",
-};
-
 export interface ResolvedContentFormQuestion {
   key: string;
   wording: string;
@@ -70,6 +54,7 @@ export interface ResolvedContentFormQuestion {
   placeholder: string | null;
   definition: PropertyDefinitionRow | null;
   answerType: ContentFormAnswerType | null;
+  blockId?: string;
 }
 
 export type AnswerableContentFormQuestion = ResolvedContentFormQuestion & {
@@ -157,22 +142,61 @@ export async function assertContentFormUnchanged(
 
 async function readContentFormCanvas(
   database: ContentDatabaseRow,
-  canvasDocumentId: string,
+  settings: ContentFormRow,
 ): Promise<ContentFormCanvas> {
-  const canvas = firstRow(
+  // guard:allow-unscoped — reads the form these settings were read from with the page it points at, in one statement, so the body returned is the one the form still points at; the page counts only in place under the collection with its owner.
+  const read = firstRow(
     await getDb()
       .select({
-        id: schema.documents.id,
-        title: schema.documents.title,
-        content: schema.documents.content,
-        parentId: schema.documents.parentId,
-        ownerEmail: schema.documents.ownerEmail,
-        trashedAt: schema.documents.trashedAt,
+        settings: schema.contentForms,
+        viewConfigJson: schema.contentDatabases.viewConfigJson,
+        canvas: {
+          id: schema.documents.id,
+          title: schema.documents.title,
+          content: schema.documents.content,
+          parentId: schema.documents.parentId,
+          ownerEmail: schema.documents.ownerEmail,
+          trashedAt: schema.documents.trashedAt,
+        },
       })
-      .from(schema.documents)
-      .where(eq(schema.documents.id, canvasDocumentId))
+      .from(schema.contentForms)
+      .leftJoin(
+        schema.contentDatabases,
+        and(
+          eq(schema.contentDatabases.id, schema.contentForms.databaseId),
+          isNull(schema.contentDatabases.deletedAt),
+        ),
+      )
+      .leftJoin(
+        schema.documents,
+        eq(schema.documents.id, schema.contentForms.canvasDocumentId),
+      )
+      .where(
+        and(
+          eq(schema.contentForms.databaseId, settings.databaseId),
+          eq(schema.contentForms.viewId, settings.viewId),
+        ),
+      )
       .limit(1),
   );
+  if (
+    contentFormSettingsSnapshot(read?.settings) !==
+    contentFormSettingsSnapshot(settings)
+  ) {
+    fail("This form changed while it was being read. Read it again.", {
+      errorCode: "form_changed",
+      statusCode: 409,
+    });
+  }
+  const view = read?.viewConfigJson
+    ? parseDatabaseViewConfig(read.viewConfigJson).views.find(
+        (candidate) => candidate.id === settings.viewId,
+      )
+    : undefined;
+  if (view?.type !== "form") {
+    formUnavailable("This form is no longer available.");
+  }
+  const canvas = read?.canvas;
   if (
     !canvas ||
     canvas.trashedAt !== null ||
@@ -200,32 +224,58 @@ function collectNodes(
   return found;
 }
 
-export async function contentFormCanvasQuestions(
+export interface FormPageQuestionBlockRead {
+  blockId: string | undefined;
+  raw: string;
+  data: FormQuestionData | null;
+}
+
+export async function readFormPageQuestionBlocks(
   content: string,
-): Promise<FormQuestionData[]> {
+): Promise<FormPageQuestionBlockRead[]> {
   const blocks = collectNodes(
     nfmToDoc(content),
     (node) =>
       node.type === "registryBlock" &&
       node.attrs?.blockType === FORM_QUESTION_BLOCK_TYPE,
   );
-  const questions: FormQuestionData[] = [];
+  const read: FormPageQuestionBlockRead[] = [];
   for (const block of blocks) {
     const raw: unknown = block.attrs?.__raw;
+    const blockId: unknown = block.attrs?.blockId;
     const parsed =
       typeof raw === "string" && raw ? await parseRegistryBlockData(raw) : null;
-    const data =
-      parsed?.type === FORM_QUESTION_BLOCK_TYPE
-        ? readFormQuestionData(parsed.data)
-        : null;
+    read.push({
+      blockId: typeof blockId === "string" && blockId ? blockId : undefined,
+      raw: typeof raw === "string" ? raw : "",
+      data:
+        parsed?.type === FORM_QUESTION_BLOCK_TYPE
+          ? readFormQuestionData(parsed.data)
+          : null,
+    });
+  }
+  return read;
+}
+
+function readableQuestionBlocks(
+  blocks: readonly FormPageQuestionBlockRead[],
+): Array<{ blockId: string | undefined; data: FormQuestionData }> {
+  return blocks.map(({ blockId, data }) => {
     if (!data) {
       formUnavailable(
         "A question on this form's page can't be read, so the form can't be answered right now.",
       );
     }
-    questions.push(data);
-  }
-  return questions;
+    return { blockId, data };
+  });
+}
+
+export async function contentFormCanvasQuestions(
+  content: string,
+): Promise<FormQuestionData[]> {
+  return readableQuestionBlocks(await readFormPageQuestionBlocks(content)).map(
+    (block) => block.data,
+  );
 }
 
 function resolvedQuestion(
@@ -244,7 +294,7 @@ function resolvedQuestion(
     placeholder: rule.placeholder?.trim() || null,
     definition,
     answerType: definition
-      ? (ANSWER_TYPES[definition.type as DocumentPropertyType] ?? null)
+      ? contentFormAnswerType(definition.type as DocumentPropertyType)
       : "text",
   };
 }
@@ -253,6 +303,49 @@ export function isAnswerableContentFormQuestion(
   question: ResolvedContentFormQuestion,
 ): question is AnswerableContentFormQuestion {
   return question.answerType !== null;
+}
+
+function askableDefinitions(definitions: PropertyDefinitionRow[]) {
+  return new Map(
+    definitions
+      .filter(
+        (definition) =>
+          !definition.systemRole &&
+          !isComputedPropertyType(definition.type as DocumentPropertyType),
+      )
+      .map((definition) => [definition.id, definition]),
+  );
+}
+
+export function contentFormCanvasBlockQuestions(
+  blocks: readonly FormPageQuestionBlockRead[],
+  definitions: PropertyDefinitionRow[],
+): ResolvedContentFormQuestion[] {
+  const blockIds = blocks.flatMap((block) =>
+    block.blockId ? [block.blockId] : [],
+  );
+  if (new Set(blockIds).size !== blockIds.length) {
+    formUnavailable(
+      "Two questions on this form's page share one block, so the form can't be answered right now.",
+    );
+  }
+  const askable = askableDefinitions(definitions);
+  const seen = new Set<string>();
+  const questions: ResolvedContentFormQuestion[] = [];
+  for (const { blockId, data } of readableQuestionBlocks(blocks)) {
+    if (seen.has(data.propertyId)) continue;
+    const definition =
+      data.propertyId === FORM_TITLE_QUESTION_KEY
+        ? null
+        : askable.get(data.propertyId);
+    if (definition === undefined) continue;
+    seen.add(data.propertyId);
+    questions.push({
+      ...resolvedQuestion(definition, data),
+      ...(blockId ? { blockId } : {}),
+    });
+  }
+  return questions;
 }
 
 export async function loadContentFormQuestions(input: {
@@ -265,35 +358,17 @@ export async function loadContentFormQuestions(input: {
   questions: ResolvedContentFormQuestion[];
   canvas: ContentFormCanvas | null;
 }> {
-  const askable = new Map(
-    input.definitions
-      .filter(
-        (definition) =>
-          !definition.systemRole &&
-          !isComputedPropertyType(definition.type as DocumentPropertyType),
-      )
-      .map((definition) => [definition.id, definition]),
-  );
-  const canvasDocumentId = input.settings?.canvasDocumentId;
-  if (canvasDocumentId) {
-    const canvas = await readContentFormCanvas(
-      input.database,
-      canvasDocumentId,
-    );
-    const seen = new Set<string>();
-    const questions: ResolvedContentFormQuestion[] = [];
-    for (const block of await contentFormCanvasQuestions(canvas.content)) {
-      if (seen.has(block.propertyId)) continue;
-      const definition =
-        block.propertyId === FORM_TITLE_QUESTION_KEY
-          ? null
-          : askable.get(block.propertyId);
-      if (definition === undefined) continue;
-      seen.add(block.propertyId);
-      questions.push(resolvedQuestion(definition, block));
-    }
-    return { questions, canvas };
+  if (input.settings?.canvasDocumentId) {
+    const canvas = await readContentFormCanvas(input.database, input.settings);
+    return {
+      questions: contentFormCanvasBlockQuestions(
+        await readFormPageQuestionBlocks(canvas.content),
+        input.definitions,
+      ),
+      canvas,
+    };
   }
+  const askable = askableDefinitions(input.definitions);
 
   const properties = input.definitions.map((definition) => ({
     definition: {
