@@ -143,6 +143,13 @@ export function overviewSelectionTargetsElement(args: {
   );
 }
 
+export function selectionIncludesLockedLayer(
+  selectedLayerIds: readonly string[],
+  lockedIds: ReadonlySet<string>,
+): boolean {
+  return selectedLayerIds.some((layerId) => lockedIds.has(layerId));
+}
+
 export function overviewNudgeTargetsElement(args: {
   targetScreenIds: readonly string[];
   explicitScreenIds: readonly string[];

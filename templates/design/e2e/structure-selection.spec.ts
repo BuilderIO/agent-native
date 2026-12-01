@@ -1174,6 +1174,7 @@ test.describe("groups", () => {
       name: "Opacity",
       exact: true,
     });
+    await opacity.hover({ trial: true });
     const box = await opacity.boundingBox();
     if (!box) throw new Error("Selection color opacity slider is missing");
     const startX = box.x + box.width * 0.9;
