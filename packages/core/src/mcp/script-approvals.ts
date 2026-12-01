@@ -202,12 +202,23 @@ function singleLine(text: string): boolean {
  * with its field and its own values now and after, in order, so two calls
  * that differ never read the same.
  */
+const PREVIEW_SEPARATORS = [", ", "; ", " · ", " → ", ": ", "Now:", "After:"];
+
+function shown(value: string): string {
+  const plain =
+    value !== "" &&
+    value.trim() === value &&
+    !value.includes('"') &&
+    !PREVIEW_SEPARATORS.some((separator) => value.includes(separator));
+  return plain ? value : JSON.stringify(value);
+}
+
 export function scriptApprovalFieldText(
   preview: readonly McpScriptApprovalChange[],
 ): { title: string; description: string } {
   if (preview.length === 0) return { title: "", description: "" };
   const first = preview[0];
-  const targets = preview.map((change) => change.target).join(", ");
+  const targets = preview.map((change) => shown(change.target)).join(", ");
   const oneField = preview.every((change) => change.field === first.field);
   if (
     oneField &&
@@ -216,18 +227,23 @@ export function scriptApprovalFieldText(
     )
   ) {
     return {
-      title: `${targets} · ${first.field}`,
-      description: `Now: ${first.now} After: ${first.after}`,
+      title: `${targets} · ${shown(first.field)}`,
+      description: `Now: ${shown(first.now)} After: ${shown(first.after)}`,
     };
   }
   const named = (change: McpScriptApprovalChange) =>
-    oneField ? change.target : `${change.target} · ${change.field}`;
+    oneField
+      ? shown(change.target)
+      : `${shown(change.target)} · ${shown(change.field)}`;
   return {
     title: oneField
-      ? `${targets} · ${first.field}`
+      ? `${targets} · ${shown(first.field)}`
       : preview.map(named).join(", "),
     description: preview
-      .map((change) => `${named(change)}: ${change.now} → ${change.after}`)
+      .map(
+        (change) =>
+          `${named(change)}: ${shown(change.now)} → ${shown(change.after)}`,
+      )
       .join("; "),
   };
 }

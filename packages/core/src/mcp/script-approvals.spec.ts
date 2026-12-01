@@ -296,6 +296,36 @@ describe("scriptApprovalFieldText", () => {
     });
   });
 
+  it("quotes a value that contains the preview's own separators, so one change never reads as several", () => {
+    expect(
+      scriptApprovalFieldText([
+        {
+          target: "Row a",
+          field: "Owner",
+          now: "Ada",
+          after: "Grace; Row b: Ada → Lin",
+        },
+        { target: "Row c", field: "Owner", now: "Ada", after: "Lin" },
+      ]),
+    ).toEqual({
+      title: "Row a, Row c · Owner",
+      description: 'Row a: Ada → "Grace; Row b: Ada → Lin"; Row c: Ada → Lin',
+    });
+    expect(
+      scriptApprovalFieldText([
+        {
+          target: "Q3: plan",
+          field: "Owner",
+          now: "",
+          after: 'Grace After: "Lin"',
+        },
+      ]),
+    ).toEqual({
+      title: '"Q3: plan" · Owner',
+      description: 'Now: "" After: "Grace After: \\"Lin\\""',
+    });
+  });
+
   it("asks nothing and names the change when its pairing does not fit", () => {
     const form = buildScriptApprovalForm(
       [
