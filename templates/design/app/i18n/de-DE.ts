@@ -1,4 +1,9 @@
 export default {
+  renderedLayerStyle: {
+    title: "Berechnete Ebenenstile lesen",
+    description:
+      "Liest CSS-Eigenschaften einer Ebene über ihre dauerhafte ID. Ohne breakpointWidth wird der Hauptbildschirm verwendet. Alternativ kann ein geladener Breakpoint angegeben werden. Gibt Größe des Ansichtsbereichs, Fokus und Hover-Zustand zurück.",
+  },
   responseGuard: {
     noDesignChangesSaved:
       "In diesem Durchgang wurden keine Designänderungen gespeichert.",

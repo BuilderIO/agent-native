@@ -1,4 +1,9 @@
 export default {
+  renderedLayerStyle: {
+    title: "레이어의 계산된 스타일 읽기",
+    description:
+      "영구 ID로 레이어의 CSS 속성을 읽습니다. 기본 화면에서는 breakpointWidth를 생략하고, 로드된 중단점을 사용하려면 너비를 지정하세요. 뷰포트 크기와 포커스 및 호버 상태를 반환합니다.",
+  },
   responseGuard: {
     noDesignChangesSaved:
       "이번 턴에서는 디자인 변경 사항이 저장되지 않았습니다.",

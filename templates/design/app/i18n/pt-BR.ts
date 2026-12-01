@@ -1,4 +1,9 @@
 export default {
+  renderedLayerStyle: {
+    title: "Ler estilos calculados da camada",
+    description:
+      "Lê propriedades CSS de uma camada pelo ID persistente. Omita breakpointWidth para usar a tela principal ou indique um ponto de interrupção carregado. Retorna o tamanho da área visível e os estados de foco e de passagem do ponteiro.",
+  },
   responseGuard: {
     noDesignChangesSaved: "Nenhuma alteração de design foi salva neste turno.",
   },

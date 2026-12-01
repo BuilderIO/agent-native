@@ -1,4 +1,9 @@
 export default {
+  renderedLayerStyle: {
+    title: "读取图层的计算样式",
+    description:
+      "通过持久 ID 读取图层的 CSS 属性。省略 breakpointWidth 可使用主屏幕，也可以指定已加载断点的宽度。返回视口大小、焦点和悬停状态。",
+  },
   responseGuard: { noDesignChangesSaved: "本轮未保存任何设计更改。" },
   journeyCanvas: {
     observedSessionReference: "已观察会话参考",

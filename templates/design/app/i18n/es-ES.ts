@@ -1,4 +1,9 @@
 export default {
+  renderedLayerStyle: {
+    title: "Leer estilos calculados de una capa",
+    description:
+      "Lee las propiedades CSS de una capa por su ID persistente. Omite breakpointWidth para usar la pantalla principal o indica un punto de interrupción cargado. Devuelve el tamaño del área visible y los estados de foco y del puntero.",
+  },
   responseGuard: {
     noDesignChangesSaved: "No se guardó ningún cambio de diseño en este turno.",
   },
