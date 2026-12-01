@@ -71,7 +71,9 @@ export type DesignHotkeyToolHandler = (
 export type DesignHotkeyNudgeHandler = (
   details: DesignHotkeyNudgeDetails,
 ) => void;
-export type DesignHotkeyTabHandler = (details: DesignHotkeyTabDetails) => void;
+export type DesignHotkeyTabHandler = (
+  details: DesignHotkeyTabDetails,
+) => boolean | void;
 export type DesignHotkeyOpacityHandler = (
   details: DesignHotkeyOpacityDetails,
 ) => void;
@@ -661,8 +663,9 @@ export function handleDesignHotkey(
     !isFocusableChromeTarget(event.target) &&
     !isDesignHotkeyEditableTarget(document.activeElement)
   ) {
+    if (props.onTab({ ...details, backwards: event.shiftKey }) === false)
+      return false;
     prevent();
-    props.onTab({ ...details, backwards: event.shiftKey });
     return true;
   }
   if ((event.key === "Delete" || event.key === "Backspace") && !primary) {
