@@ -1316,6 +1316,8 @@ export default {
       unreadable: "無法讀取頁面以進行擷取。",
       failed: "無法擷取到畫布。",
       captured: "已擷取到畫布，名稱為 {{name}}",
+      capturedPageTop:
+        "已將 {{height}}px 頁面頂部的 {{max}}px 擷取到畫布，名稱為 {{name}}",
       pickPrompt: "點選要擷取的頁面部分",
       layersLoading: "此畫面的圖層仍在載入，請稍後再選取。",
       noLayer: "頁面的該部分不是此畫面的圖層。",

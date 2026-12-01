@@ -1146,6 +1146,8 @@ export default {
       unreadable: "Não foi possível ler a página para capturá-la.",
       failed: "Não foi possível capturar no canvas.",
       captured: "Capturado no canvas como {{name}}",
+      capturedPageTop:
+        "Os {{max}} px do topo de uma página de {{height}} px foram capturados no canvas como {{name}}",
       pickPrompt: "Clique na parte da página que você quer capturar",
       layersLoading:
         "As camadas desta tela ainda estão carregando. Selecione novamente em instantes.",

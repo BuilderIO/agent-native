@@ -1151,6 +1151,8 @@ export default {
       unreadable: "キャプチャするためのページを読み取れませんでした。",
       failed: "キャンバスへのキャプチャに失敗しました。",
       captured: "{{name}} としてキャンバスにキャプチャしました",
+      capturedPageTop:
+        "{{height}}px のページの上部 {{max}}px を {{name}} としてキャンバスにキャプチャしました",
       pickPrompt: "キャプチャするページの部分をクリックしてください",
       layersLoading:
         "この画面のレイヤーはまだ読み込み中です。少し待ってから選び直してください。",

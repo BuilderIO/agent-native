@@ -1119,6 +1119,8 @@ export default {
       unreadable: "无法读取页面以进行捕获。",
       failed: "无法捕获到画布。",
       captured: "已捕获到画布，名称为 {{name}}",
+      capturedPageTop:
+        "已将 {{height}}px 页面顶部的 {{max}}px 捕获到画布，名称为 {{name}}",
       pickPrompt: "点击要捕获的页面部分",
       layersLoading: "此屏幕的图层仍在加载，请稍后再选择。",
       noLayer: "页面的该部分不是此屏幕的图层。",

@@ -59,7 +59,10 @@ vi.mock("./create-file.js", () => ({
   default: { run: mocks.createFileRun },
 }));
 
-import { CAPTURE_MAX_CHARS } from "../shared/interact-capture.js";
+import {
+  CAPTURE_MAX_CHARS,
+  CAPTURE_MAX_DIMENSION_PX,
+} from "../shared/interact-capture.js";
 import action from "./capture-screen-to-canvas.js";
 
 const PAGE = `<!doctype html><html><head><style>.card{color:red}</style><script>window.x=1</script></head><body class="page"><nav data-agent-native-node-id="nav"><a href="javascript:alert(1)" onclick="steal()">Home</a></nav><main data-agent-native-node-id="main"><div class="card" data-agent-native-node-id="card" data-agent-native-capture-root="">Card</div></main><iframe src="https://example.com"></iframe></body></html>`;
@@ -201,6 +204,57 @@ describe("capture-screen-to-canvas", () => {
       mode: "page",
       placement: "beside-source",
     });
+  });
+
+  it("keeps the images a running app's capture inlined", async () => {
+    const image = "data:image/png;base64,iVBORw0KGgo=";
+    await action.run({
+      designId: "design-1",
+      sourceFileId: "home",
+      mode: "page",
+      html: PAGE.replace(
+        "Card</div>",
+        `Card<img src="${image}" srcset="${image} 2x"><svg><image href="${image}"></image></svg><a href="${image}">open</a></div>`,
+      ),
+    });
+    const content = capturedContent();
+    expect(content).toContain(`<img src="${image}" srcset="${image} 2x">`);
+    expect(content).toContain(`<image href="${image}"></image>`);
+    expect(content).toContain("<a>open</a>");
+  });
+
+  it("refuses a frame size over the cap with a typed error and the cap", async () => {
+    await expect(
+      action.run({
+        designId: "design-1",
+        sourceFileId: "home",
+        mode: "page",
+        html: PAGE,
+        size: { width: 1280, height: CAPTURE_MAX_DIMENSION_PX + 1 },
+      }),
+    ).rejects.toMatchObject({
+      errorCode: "capture_size_too_large",
+      details: {
+        maxPx: CAPTURE_MAX_DIMENSION_PX,
+        width: 1280,
+        height: CAPTURE_MAX_DIMENSION_PX + 1,
+      },
+    });
+    await expect(
+      action.run({
+        designId: "design-1",
+        sourceFileId: "home",
+        mode: "visible",
+        html: PAGE,
+        viewport: {
+          width: CAPTURE_MAX_DIMENSION_PX + 1,
+          height: 800,
+          scrollX: 0,
+          scrollY: 0,
+        },
+      }),
+    ).rejects.toMatchObject({ errorCode: "capture_size_too_large" });
+    expect(mocks.createFileRun).not.toHaveBeenCalled();
   });
 
   it("places the capture to the right of its source, past screens in the way", async () => {

@@ -1162,6 +1162,8 @@ export default {
       unreadable: "Die Seite konnte zum Erfassen nicht gelesen werden.",
       failed: "Konnte nicht auf die Zeichenfläche erfassen.",
       captured: "Auf die Zeichenfläche erfasst als {{name}}",
+      capturedPageTop:
+        "Die oberen {{max}} px einer {{height}} px hohen Seite auf die Zeichenfläche erfasst als {{name}}",
       pickPrompt: "Klicke auf den Teil der Seite, den du erfassen möchtest",
       layersLoading:
         "Die Ebenen dieses Screens werden noch geladen. Wähle in einem Moment erneut aus.",

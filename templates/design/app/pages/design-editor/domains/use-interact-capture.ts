@@ -7,6 +7,7 @@ import type {
   CodeLayerTreeNode,
 } from "@shared/code-layer";
 import {
+  CAPTURE_MAX_DIMENSION_PX,
   INTERACT_CANCEL,
   INTERACT_MARK,
   INTERACT_MARK_RECT,
@@ -166,6 +167,10 @@ function captureFailureMessage(reason: string, t: Translate): string {
     return t("designEditor.interactCapture.nothingPicked");
   }
   return t("designEditor.interactCapture.unreadable");
+}
+
+function capDimension(value: number): number {
+  return Math.min(CAPTURE_MAX_DIMENSION_PX, Math.max(1, value));
 }
 
 export function useInteractCapture({
@@ -337,25 +342,28 @@ export function useInteractCapture({
           toast.error(t("designEditor.interactCapture.nothingPicked"));
           return;
         }
+        const pageHeight = Math.max(
+          result.viewport.height,
+          result.documentHeight,
+        );
+        const pageClipped =
+          mode === "page" && pageHeight > CAPTURE_MAX_DIMENSION_PX;
         const saved = await captureMutationRef.current({
           designId,
           sourceFileId,
           html: result.html,
           mode,
           viewport: {
-            width: result.viewport.width,
-            height: result.viewport.height,
+            width: capDimension(result.viewport.width),
+            height: capDimension(result.viewport.height),
             scrollX: Math.max(0, result.viewport.scrollX),
             scrollY: Math.max(0, result.viewport.scrollY),
           },
           ...(mode === "page"
             ? {
                 size: {
-                  width: result.viewport.width,
-                  height: Math.max(
-                    result.viewport.height,
-                    result.documentHeight,
-                  ),
+                  width: capDimension(result.viewport.width),
+                  height: capDimension(pageHeight),
                 },
               }
             : {}),
@@ -363,16 +371,22 @@ export function useInteractCapture({
             ? {
                 nodeId: result.part.nodeId,
                 size: {
-                  width: Math.max(1, result.part.width),
-                  height: Math.max(1, result.part.height),
+                  width: capDimension(result.part.width),
+                  height: capDimension(result.part.height),
                 },
               }
             : {}),
         });
         toast.success(
-          t("designEditor.interactCapture.captured", {
-            name: saved.filename,
-          }),
+          pageClipped
+            ? t("designEditor.interactCapture.capturedPageTop", {
+                name: saved.filename,
+                max: CAPTURE_MAX_DIMENSION_PX.toLocaleString(),
+                height: Math.round(pageHeight).toLocaleString(),
+              })
+            : t("designEditor.interactCapture.captured", {
+                name: saved.filename,
+              }),
         );
       } catch (error) {
         toast.error(

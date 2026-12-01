@@ -1070,6 +1070,8 @@ export default {
       unreadable: "Couldn't read the page to capture it.",
       failed: "Couldn't capture to the canvas.",
       captured: "Captured to the canvas as {{name}}",
+      capturedPageTop:
+        "Captured the top {{max}}px of a {{height}}px page as {{name}}",
       pickPrompt: "Click the part of the page to capture",
       layersLoading:
         "This screen's layers are still loading. Pick again in a moment.",

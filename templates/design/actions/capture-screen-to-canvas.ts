@@ -37,6 +37,7 @@ import { assertDesignWidgetWriteScope } from "./widget-write-scope.js";
 type CaptureErrorCode =
   | "capture_needs_live_page"
   | "capture_too_large"
+  | "capture_size_too_large"
   | "capture_source_not_found"
   | "capture_viewport_required"
   | "capture_part_not_found"
@@ -47,6 +48,7 @@ type CaptureErrorCode =
 const errors: ActionErrors<CaptureErrorCode> = defineActionErrors(
   "capture_needs_live_page",
   "capture_too_large",
+  "capture_size_too_large",
   "capture_source_not_found",
   "capture_viewport_required",
   "capture_part_not_found",
@@ -61,8 +63,7 @@ const DEFAULT_CAPTURE_HEIGHT = 1024;
 const dimension = z
   .number()
   .positive()
-  .max(CAPTURE_MAX_DIMENSION_PX)
-  .describe("CSS pixels");
+  .describe(`CSS pixels, at most ${CAPTURE_MAX_DIMENSION_PX}`);
 const scrollOffset = z
   .number()
   .min(0)
@@ -204,6 +205,26 @@ export default defineAction({
         },
       );
     }
+    const oversize = [viewport, size].find(
+      (box) =>
+        box !== undefined &&
+        (box.width > CAPTURE_MAX_DIMENSION_PX ||
+          box.height > CAPTURE_MAX_DIMENSION_PX),
+    );
+    if (oversize) {
+      errors.fail(
+        `Capture frames are at most ${CAPTURE_MAX_DIMENSION_PX}px on each side; pass a smaller size, such as the top ${CAPTURE_MAX_DIMENSION_PX}px of the page.`,
+        "capture_size_too_large",
+        {
+          statusCode: 400,
+          details: {
+            maxPx: CAPTURE_MAX_DIMENSION_PX,
+            width: oversize.width,
+            height: oversize.height,
+          },
+        },
+      );
+    }
     if (mode === "visible" && !viewport) {
       errors.fail(
         'mode "visible" needs the viewport and scroll position.',
@@ -272,6 +293,7 @@ export default defineAction({
     }
     const content = sanitizeMarkup(shaped.html, {
       keepStyleElements: true,
+      allowDataImages: true,
     }).trim();
     if (!/<body\b[^>]*>[\s\S]*<[a-z]/i.test(content)) {
       errors.fail(

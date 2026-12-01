@@ -1136,6 +1136,8 @@ export default {
       unreadable: "캡처하려고 페이지를 읽지 못했습니다.",
       failed: "캔버스에 캡처하지 못했습니다.",
       captured: "캔버스에 캡처됨: {{name}}",
+      capturedPageTop:
+        "{{height}}px 페이지의 상단 {{max}}px를 캔버스에 캡처됨: {{name}}",
       pickPrompt: "캡처할 페이지 부분을 클릭하세요",
       layersLoading:
         "이 화면의 레이어를 아직 불러오는 중입니다. 잠시 후 다시 선택하세요.",

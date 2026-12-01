@@ -1155,6 +1155,8 @@ export default {
       unreadable: "Impossible de lire la page pour la capturer.",
       failed: "Impossible de capturer sur le canevas.",
       captured: "Capturé sur le canevas sous le nom {{name}}",
+      capturedPageTop:
+        "Les {{max}} px du haut d’une page de {{height}} px ont été capturés sur le canevas sous le nom {{name}}",
       pickPrompt: "Cliquez sur la partie de la page à capturer",
       layersLoading:
         "Les calques de cet écran sont encore en cours de chargement. Réessayez dans un instant.",

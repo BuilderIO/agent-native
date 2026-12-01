@@ -5,6 +5,7 @@ import {
   buildCodeLayerTree,
 } from "@shared/code-layer";
 import {
+  CAPTURE_MAX_DIMENSION_PX,
   INTERACT_CANCEL,
   INTERACT_CAPTURE,
   INTERACT_CAPTURE_RESULT,
@@ -157,7 +158,8 @@ async function mount(
   const latest: { current: Controls | null } = { current: null };
   function Harness() {
     latest.current = useInteractCapture({
-      t: (key, values) => (values?.name ? `${key}:${values.name}` : key),
+      t: (key, values) =>
+        values ? `${key}:${Object.values(values).join("|")}` : key,
       designId: "design-1",
       interactActive: true,
       singleScreenView: true,
@@ -647,6 +649,37 @@ describe("useInteractCapture", () => {
     );
     expect(mocks.toastSuccess).toHaveBeenCalledWith(
       "designEditor.interactCapture.captured:home-capture.html",
+    );
+  });
+
+  it("captures the top of a page taller than the size cap and says so", async () => {
+    const frame = interactFrame();
+    const post = vi.spyOn(
+      must(frame.contentWindow, "frame window"),
+      "postMessage",
+    );
+    mocks.mutateAsync.mockResolvedValue({ filename: "home-capture.html" });
+    const { latest } = await mount();
+    await act(async () => must(latest.current, "controls").capture("page"));
+    const request = capturePosted(post)?.[0];
+    await act(async () =>
+      fromFrame(frame, {
+        type: INTERACT_CAPTURE_RESULT,
+        requestId: must(request, "capture request").requestId,
+        ok: true,
+        html: "<html><body><p>hi</p></body></html>",
+        viewport: { width: 1280, height: 800, scrollX: 0, scrollY: 0 },
+        documentHeight: 31_240,
+      }),
+    );
+    expect(mocks.mutateAsync).toHaveBeenCalledWith(
+      expect.objectContaining({
+        mode: "page",
+        size: { width: 1280, height: CAPTURE_MAX_DIMENSION_PX },
+      }),
+    );
+    expect(mocks.toastSuccess).toHaveBeenCalledWith(
+      `designEditor.interactCapture.capturedPageTop:home-capture.html|${CAPTURE_MAX_DIMENSION_PX.toLocaleString()}|${(31_240).toLocaleString()}`,
     );
   });
 

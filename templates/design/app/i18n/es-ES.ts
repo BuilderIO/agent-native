@@ -1153,6 +1153,8 @@ export default {
       unreadable: "No se pudo leer la página para capturarla.",
       failed: "No se pudo capturar en el lienzo.",
       captured: "Capturado en el lienzo como {{name}}",
+      capturedPageTop:
+        "Se capturaron en el lienzo los {{max}} px superiores de una página de {{height}} px como {{name}}",
       pickPrompt: "Haz clic en la parte de la página que quieres capturar",
       layersLoading:
         "Las capas de esta pantalla todavía se están cargando. Vuelve a elegir en un momento.",
