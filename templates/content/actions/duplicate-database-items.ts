@@ -228,6 +228,7 @@ export default defineAction({
           position: duplicate.position,
           isFavorite: 0,
           hideFromSearch: duplicate.row.document.hideFromSearch,
+          fullWidth: duplicate.row.document.fullWidth,
           visibility: duplicate.row.document.visibility,
           ...documentCreationAttribution(currentUserEmail),
           createdAt: now,

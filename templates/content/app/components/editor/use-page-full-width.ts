@@ -12,7 +12,11 @@ export function usePageFullWidth(documentId: string, fullWidth: boolean) {
   const setFullWidth = useContentActionMutation("set-document-full-width", {
     invalidates: [],
   });
+  const queue = useRef<Promise<unknown>>(Promise.resolve());
   const latestChange = useRef(0);
+  const unsettled = useRef(0);
+  const wanted = useRef(fullWidth);
+  const saved = useRef(fullWidth);
 
   const writeCache = useCallback(
     (next: boolean) => {
@@ -28,23 +32,40 @@ export function usePageFullWidth(documentId: string, fullWidth: boolean) {
   const setPageFullWidth = useCallback(
     async (next: boolean) => {
       if (next === fullWidth) return;
+      if (unsettled.current === 0) saved.current = fullWidth;
       const change = ++latestChange.current;
-      const previous = fullWidth;
+      unsettled.current += 1;
+      wanted.current = next;
       await queryClient.cancelQueries(documentQueryFilter(documentId));
       writeCache(next);
-      try {
-        await setFullWidth.mutateAsync({ id: documentId, fullWidth: next });
-      } catch (err) {
-        if (change === latestChange.current) writeCache(previous);
+
+      const save = queue.current.then(() =>
+        setFullWidth.mutateAsync({ id: documentId, fullWidth: next }).then(
+          () => {
+            saved.current = next;
+            return null;
+          },
+          (err: unknown) => err,
+        ),
+      );
+      queue.current = save;
+      const failure = await save;
+      unsettled.current -= 1;
+
+      if (change !== latestChange.current) {
+        writeCache(wanted.current);
+        return;
+      }
+      if (failure !== null) {
+        writeCache(saved.current);
         toast.error(t("editor.toolbar.fullWidthUpdateFailed"), {
           description:
-            err instanceof Error ? err.message : t("empty.genericError"),
+            failure instanceof Error
+              ? failure.message
+              : t("empty.genericError"),
         });
-      } finally {
-        if (change === latestChange.current) {
-          void queryClient.invalidateQueries(documentQueryFilter(documentId));
-        }
       }
+      void queryClient.invalidateQueries(documentQueryFilter(documentId));
     },
     [documentId, fullWidth, queryClient, setFullWidth, t, writeCache],
   );

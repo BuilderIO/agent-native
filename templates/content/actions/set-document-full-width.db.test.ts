@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { runWithRequestContext } from "@agent-native/core/server";
-import { eq } from "drizzle-orm";
+import { eq, inArray } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 vi.mock("./_local-file-documents.js", async (importOriginal) => {
@@ -33,6 +33,11 @@ let createDocument: typeof import("./create-document.js").default;
 let getDocument: typeof import("./get-document.js").default;
 let setFullWidth: typeof import("./set-document-full-width.js").default;
 let duplicatePage: typeof import("./duplicate-page.js").default;
+let createDatabase: typeof import("./create-content-database.js").default;
+let getDatabase: typeof import("./get-content-database.js").default;
+let addRow: typeof import("./add-database-item.js").default;
+let duplicateRow: typeof import("./duplicate-database-item.js").default;
+let duplicateRows: typeof import("./duplicate-database-items.js").default;
 
 const as = <T>(userEmail: string, run: () => Promise<T>) =>
   runWithRequestContext({ userEmail, orgId: null }, run);
@@ -42,6 +47,24 @@ async function readFullWidth(userEmail: string, id: string) {
     getDocument.run({ id }, { caller: "frontend", userEmail }),
   );
   return (document as { fullWidth?: unknown }).fullWidth;
+}
+
+async function storedFullWidth(ids: string[]) {
+  const rows = await db
+    .getDb()
+    .select({ fullWidth: db.schema.documents.fullWidth })
+    .from(db.schema.documents)
+    .where(inArray(db.schema.documents.id, ids));
+  return rows.map((row) => row.fullWidth);
+}
+
+async function rowDocumentIds(itemIds: string[]) {
+  const rows = await db
+    .getDb()
+    .select({ documentId: db.schema.contentDatabaseItems.documentId })
+    .from(db.schema.contentDatabaseItems)
+    .where(inArray(db.schema.contentDatabaseItems.id, itemIds));
+  return rows.map((row) => row.documentId);
 }
 
 async function newPage(title: string) {
@@ -55,7 +78,12 @@ beforeAll(async () => {
   getDocument = (await import("./get-document.js")).default;
   setFullWidth = (await import("./set-document-full-width.js")).default;
   duplicatePage = (await import("./duplicate-page.js")).default;
-  await (await import("../server/plugins/db.js")).default(undefined as any);
+  createDatabase = (await import("./create-content-database.js")).default;
+  getDatabase = (await import("./get-content-database.js")).default;
+  addRow = (await import("./add-database-item.js")).default;
+  duplicateRow = (await import("./duplicate-database-item.js")).default;
+  duplicateRows = (await import("./duplicate-database-items.js")).default;
+  await (await import("../server/plugins/db.js")).default(undefined as never);
 }, 60_000);
 
 afterAll(() => {
@@ -63,6 +91,10 @@ afterAll(() => {
 });
 
 describe("set-document-full-width", () => {
+  it("is served to outside agents through tool search", () => {
+    expect(setFullWidth.mcpTool).toBe("search");
+  });
+
   it("names the page it changes so every open copy redraws", () => {
     expect(
       setFullWidth.changeResource?.({ id: "doc-1" } as never, {} as never),
@@ -156,5 +188,75 @@ describe("set-document-full-width", () => {
     );
 
     expect(await readFullWidth(OWNER, copy.id)).toBe(true);
+  });
+
+  it("leaves a page in Trash alone", async () => {
+    const page = await newPage("Thrown out");
+    await db
+      .getDb()
+      .update(db.schema.documents)
+      .set({ trashedAt: new Date().toISOString(), trashRootId: page.id })
+      .where(eq(db.schema.documents.id, page.id));
+
+    await expect(
+      as(OWNER, () =>
+        setFullWidth.run({ id: page.id, fullWidth: true }, person),
+      ),
+    ).rejects.toThrow();
+    expect(await storedFullWidth([page.id])).toEqual([0]);
+  });
+
+  it("keeps the layout on a collection row's copies", async () => {
+    const created = await as(OWNER, () =>
+      createDatabase.run({ title: "Wide rows" }),
+    );
+    const read = await as(OWNER, () =>
+      getDatabase.run({ databaseId: created.database.id }),
+    );
+    if (!("database" in read) || !read.mutationContract) {
+      throw new Error("The collection has no mutation contract.");
+    }
+    const contract = read.mutationContract;
+    const added = await as(OWNER, () =>
+      addRow.run(
+        {
+          target: {
+            spaceId: contract.target.spaceId,
+            databaseId: contract.target.databaseId,
+            databaseDocumentId: contract.target.databaseDocumentId,
+          },
+          expectedSchemaRevision: contract.schemaRevision,
+          idempotencyKey: "wide-row",
+          title: "Wide row",
+        },
+        person,
+      ),
+    );
+    await as(OWNER, () =>
+      setFullWidth.run(
+        { id: added.receipt.row.documentId, fullWidth: true },
+        person,
+      ),
+    );
+
+    const one = await as(OWNER, () =>
+      duplicateRow.run({ itemId: added.receipt.row.itemId }, person),
+    );
+    const many = await as(OWNER, () =>
+      duplicateRows.run(
+        {
+          databaseId: created.database.id,
+          itemIds: [added.receipt.row.itemId],
+        },
+        person,
+      ),
+    );
+    const copies = await rowDocumentIds([
+      one.duplicatedItemId,
+      ...(many.duplicatedItems ?? []).map((item) => item.id),
+    ]);
+
+    expect(copies).toHaveLength(2);
+    expect(await storedFullWidth(copies)).toEqual([1, 1]);
   });
 });

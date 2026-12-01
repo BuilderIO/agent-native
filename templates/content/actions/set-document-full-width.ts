@@ -1,13 +1,14 @@
+import { ActionContractError } from "@agent-native/core";
 import { defineAction } from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
 import { buildDeepLink } from "@agent-native/core/server";
 import { assertAccess } from "@agent-native/core/sharing";
-import { eq } from "drizzle-orm";
+import { and, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { documentChangeResource } from "../server/lib/document-change-resource.js";
-import { assertAgentsMayEditPageText } from "./_document-agent-lock.js";
+import { lockPagesAndAssertAgentsMayEditText } from "./_document-agent-lock.js";
 
 const booleanArg = z.preprocess((value) => {
   if (typeof value !== "string") return value;
@@ -20,6 +21,7 @@ const booleanArg = z.preprocess((value) => {
 export default defineAction({
   changeResource: (input) => documentChangeResource(input.id),
   retrySafe: true,
+  mcpTool: "search",
   description:
     "Set whether a page uses the window's full width. Off, the default, keeps text in a reading-width column; on, its text and tables use the page's whole width. It's saved on the page, so everyone who opens it sees the same layout. The page's ••• menu has the same Full width switch.",
   schema: z.object({
@@ -35,13 +37,28 @@ export default defineAction({
     deepLink: z.string(),
   }),
   run: async ({ id, fullWidth }, ctx) => {
-    const access = await assertAccess("document", id, "editor");
-    assertAgentsMayEditPageText(access.resource, ctx);
+    await assertAccess("document", id, "editor");
 
-    await getDb()
-      .update(schema.documents)
-      .set({ fullWidth: fullWidth ? 1 : 0 })
-      .where(eq(schema.documents.id, id));
+    const updated = await getDb().transaction(async (tx) => {
+      await lockPagesAndAssertAgentsMayEditText(
+        tx as unknown as ReturnType<typeof getDb>,
+        [id],
+        ctx,
+      );
+      return tx
+        .update(schema.documents)
+        .set({ fullWidth: fullWidth ? 1 : 0 })
+        .where(
+          and(eq(schema.documents.id, id), isNull(schema.documents.trashedAt)),
+        )
+        .returning({ id: schema.documents.id });
+    });
+    if (updated.length === 0) {
+      throw new ActionContractError("Document not found.", {
+        errorCode: "DOCUMENT_NOT_FOUND",
+        statusCode: 404,
+      });
+    }
 
     await writeAppState("refresh-signal", { ts: Date.now() });
 

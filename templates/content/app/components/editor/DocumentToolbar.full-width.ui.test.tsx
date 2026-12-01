@@ -13,6 +13,8 @@ import { documentQueryKey } from "@/lib/document-query";
 const mocks = vi.hoisted(() => ({
   saves: [] as unknown[],
   saveStatus: 200,
+  holdSaves: false,
+  releases: [] as Array<() => void>,
 }));
 
 vi.mock("@agent-native/toolkit/clipboard", () => ({
@@ -92,9 +94,9 @@ describe("DocumentToolbar's Full width switch", () => {
     const trigger = container.querySelector<HTMLButtonElement>(
       'button[aria-label="editor.toolbar.morePageActions"]',
     );
-    expect(trigger).not.toBeNull();
+    if (!trigger) throw new Error("The toolbar has no page actions menu.");
     await act(async () => {
-      trigger!.dispatchEvent(
+      trigger.dispatchEvent(
         new PointerEvent("pointerdown", {
           bubbles: true,
           button: 0,
@@ -107,7 +109,13 @@ describe("DocumentToolbar's Full width switch", () => {
   function fullWidthSwitch() {
     return Array.from(
       document.body.querySelectorAll<HTMLElement>('[role="menuitemcheckbox"]'),
-    ).find((item) => item.textContent?.includes("editor.toolbar.fullWidth"));
+    ).find((item) => item.textContent.includes("editor.toolbar.fullWidth"));
+  }
+
+  function requireFullWidthSwitch() {
+    const item = fullWidthSwitch();
+    if (!item) throw new Error("The menu has no Full width switch.");
+    return item;
   }
 
   function cachedFullWidth() {
@@ -125,6 +133,8 @@ describe("DocumentToolbar's Full width switch", () => {
   beforeEach(() => {
     mocks.saves.length = 0;
     mocks.saveStatus = 200;
+    mocks.holdSaves = false;
+    mocks.releases.length = 0;
     vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
     vi.stubGlobal(
       "fetch",
@@ -132,6 +142,9 @@ describe("DocumentToolbar's Full width switch", () => {
         const href = String(input);
         if (href.includes("/_agent-native/actions/set-document-full-width")) {
           mocks.saves.push(JSON.parse(String(init?.body)));
+          if (mocks.holdSaves) {
+            await new Promise<void>((resolve) => mocks.releases.push(resolve));
+          }
           return mocks.saveStatus === 200
             ? json({ ok: true, id: PAGE, fullWidth: true, deepLink: "" })
             : json({ error: "Nope" }, mocks.saveStatus);
@@ -164,11 +177,10 @@ describe("DocumentToolbar's Full width switch", () => {
     await renderToolbar({ fullWidth: false });
     await openPageActions();
 
-    const item = fullWidthSwitch();
-    expect(item).toBeDefined();
-    expect(item!.getAttribute("aria-checked")).toBe("false");
+    const item = requireFullWidthSwitch();
+    expect(item.getAttribute("aria-checked")).toBe("false");
 
-    await act(async () => item!.click());
+    await act(async () => item.click());
     await settle();
 
     expect(mocks.saves).toEqual([{ id: PAGE, fullWidth: true }]);
@@ -181,7 +193,7 @@ describe("DocumentToolbar's Full width switch", () => {
     await renderToolbar({ fullWidth: false });
     await openPageActions();
 
-    await act(async () => fullWidthSwitch()!.click());
+    await act(async () => requireFullWidthSwitch().click());
     await settle();
 
     expect(mocks.saves).toHaveLength(1);
@@ -192,11 +204,39 @@ describe("DocumentToolbar's Full width switch", () => {
     );
   });
 
+  it("saves quick clicks one at a time, so the last one wins", async () => {
+    mocks.holdSaves = true;
+    await renderToolbar({ fullWidth: false });
+    await openPageActions();
+    await act(async () => requireFullWidthSwitch().click());
+    await settle();
+    expect(mocks.saves).toEqual([{ id: PAGE, fullWidth: true }]);
+
+    await renderToolbar({ fullWidth: true });
+    await act(async () => requireFullWidthSwitch().click());
+    await settle();
+    expect(mocks.saves).toHaveLength(1);
+    expect(cachedFullWidth()).toBe(false);
+
+    await act(async () => mocks.releases.shift()?.());
+    await settle();
+    expect(mocks.saves).toEqual([
+      { id: PAGE, fullWidth: true },
+      { id: PAGE, fullWidth: false },
+    ]);
+    expect(cachedFullWidth()).toBe(false);
+
+    await act(async () => mocks.releases.shift()?.());
+    await settle();
+    expect(cachedFullWidth()).toBe(false);
+    expect(toast.error).not.toHaveBeenCalled();
+  });
+
   it("reads on when the page is already wide", async () => {
     await renderToolbar({ fullWidth: true });
     await openPageActions();
 
-    expect(fullWidthSwitch()!.getAttribute("aria-checked")).toBe("true");
+    expect(requireFullWidthSwitch().getAttribute("aria-checked")).toBe("true");
   });
 
   it("leaves the switch out where a page can't change its width", async () => {
