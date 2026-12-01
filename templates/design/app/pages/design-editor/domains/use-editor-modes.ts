@@ -39,6 +39,7 @@ import {
   getFocusedScreenNavigationPlan,
 } from "../created-screen-navigation";
 import { isUrlBackedScreen } from "../derive/url-screen";
+import { getDesignDataRecord } from "../design-data-geometry-utils";
 import { isRadixOverlayOpen } from "../dom-guards";
 import { OVERVIEW_ZOOM_THRESHOLD } from "../editor-constants";
 import {
@@ -181,6 +182,7 @@ export function useEditorModes({
     overviewScreens,
     remoteVisualEditPending,
     designSourceType,
+    designDataJson,
     visualEditPendingQuery,
     settlePendingTweakSaves,
     resetTweakSelectionsToSourceBaseline,
@@ -627,12 +629,17 @@ export function useEditorModes({
   const anStudioEnabled = useFeatureFlag(AN_STUDIO_FLAG.key);
   const interactLocationEnabled =
     anStudioEnabled && designSourceType === "fusion";
-  useInteractLocation({
+  const screenMetadata = useMemo(
+    () => getDesignDataRecord(designDataJson, "screenMetadata"),
+    [designDataJson],
+  );
+  const { interactRoutePathFor } = useInteractLocation({
     enabled: interactLocationEnabled,
     designId: id,
     interactActive: responsiveInteractActive,
     activeScreenId: activeFile?.id ?? null,
     screens: overviewScreens,
+    screenMetadata,
     liveRoutePathsByScreenId,
     setLiveRoutePath: handleLiveRoutePathChange,
     focusScreen: focusOverviewScreen,
@@ -1388,6 +1395,7 @@ export function useEditorModes({
     handleRedo,
     responsiveInteractActive,
     interactLocationEnabled,
+    interactRoutePathFor,
     suppressOverviewPopForExplicitZoomRef,
     handleModeChange,
     handleOverviewFrameAction,

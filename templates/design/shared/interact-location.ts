@@ -10,6 +10,15 @@ export interface InteractLocation extends InteractRoute {
   screenId: string;
 }
 
+export function isSameOriginRoute(route: unknown): route is string {
+  return (
+    typeof route === "string" &&
+    route.startsWith("/") &&
+    !route.startsWith("//") &&
+    !route.includes("\\")
+  );
+}
+
 export function routeWithState({ route, state }: InteractRoute): string {
   const url = new URL(route, "http://interact.invalid");
   if (state) url.searchParams.set(STATE_PARAM, state);
@@ -37,9 +46,7 @@ export function parseInteractLocation(
     entry.designId !== designId ||
     typeof entry.screenId !== "string" ||
     !entry.screenId ||
-    typeof entry.route !== "string" ||
-    !entry.route.startsWith("/") ||
-    entry.route.startsWith("//")
+    !isSameOriginRoute(entry.route)
   ) {
     return null;
   }
@@ -53,16 +60,32 @@ export function parseInteractLocation(
   };
 }
 
-export function screenIdAtRoute(
-  screens: ReadonlyArray<{ id: string; url?: string }>,
+export function frameRoute(
+  screen: { url?: string },
+  metadata: unknown,
+): InteractRoute | null {
+  const captured = (
+    metadata as { appCapture?: { location?: Record<string, unknown> } } | null
+  )?.appCapture?.location;
+  if (captured && isSameOriginRoute(captured.route)) {
+    return {
+      route: captured.route,
+      ...(typeof captured.state === "string" && captured.state
+        ? { state: captured.state }
+        : {}),
+    };
+  }
+  if (!screen.url || !URL.canParse(screen.url)) return null;
+  const url = new URL(screen.url);
+  return splitRouteState(`${url.pathname}${url.search}${url.hash}`);
+}
+
+export function screenIdAtLocation(
+  frames: ReadonlyArray<{ id: string } & InteractRoute>,
   routePath: string,
 ): string | undefined {
-  const { route } = splitRouteState(routePath);
-  return screens.find((screen) => {
-    if (!screen.url || !URL.canParse(screen.url)) return false;
-    const url = new URL(screen.url);
-    return (
-      splitRouteState(`${url.pathname}${url.search}${url.hash}`).route === route
-    );
-  })?.id;
+  const at = splitRouteState(routePath);
+  return frames.find(
+    (frame) => frame.route === at.route && frame.state === at.state,
+  )?.id;
 }
