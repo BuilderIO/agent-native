@@ -111,6 +111,19 @@ const context = await browser.newContext({
 });
 const page = await context.newPage();
 await page.addInitScript("globalThis.__name = (fn) => fn;");
+const duplicateWarmMode = process.env.DESIGN_QA_WARM_SOURCE;
+if (duplicateWarmMode) {
+  if (duplicateWarmMode !== "normalized" && duplicateWarmMode !== "authored")
+    throw new Error(`Unknown Duplicate prewarm mode: ${duplicateWarmMode}`);
+  await page.addInitScript((useAuthored) => {
+    const qa = globalThis as typeof globalThis & {
+      __qaDuplicateWarmRaw?: boolean;
+      __qaDuplicatePreparationMs?: number[];
+    };
+    qa.__qaDuplicateWarmRaw = useAuthored;
+    qa.__qaDuplicatePreparationMs = [];
+  }, duplicateWarmMode === "authored");
+}
 await page.addInitScript(() => {
   const w = window as unknown as Record<string, unknown> & {
     __budget: {
@@ -1017,9 +1030,11 @@ if (duplicateMode) {
     )
       break;
     const startHeap = await readRendererMemory();
+    let copyReadyMs: number | undefined;
     if (
       !(await step("duplicate", async () => {
         if (duplicate) {
+          const started = performance.now();
           await page.keyboard.press("ControlOrMeta+d");
           if (
             !(await until(
@@ -1027,6 +1042,7 @@ if (duplicateMode) {
             ))
           )
             return false;
+          copyReadyMs = performance.now() - started;
         }
         await page.waitForTimeout(1500);
         return (await cards.count()) === initialCardCount + (duplicate ? 1 : 0);
@@ -1069,12 +1085,31 @@ if (duplicateMode) {
       overviewHeap,
       dom,
       ownership,
+      duplicateWarmMode,
+      copyReadyMs,
     };
     measurements.push(record);
     console.log("qa-duplicate-phase", JSON.stringify(record));
   }
+  const preparationMs = await page.evaluate(
+    () =>
+      (
+        globalThis as typeof globalThis & {
+          __qaDuplicatePreparationMs?: number[];
+        }
+      ).__qaDuplicatePreparationMs ?? [],
+  );
+  if (duplicateWarmMode && preparationMs.length !== budgets.iterations) {
+    failedSteps.push("duplicate prewarm did not run once per iteration");
+  }
+  console.log(
+    "qa-duplicate-preparation",
+    JSON.stringify({ duplicateWarmMode, preparationMs }),
+  );
   const result = {
     mode: duplicateMode,
+    duplicateWarmMode,
+    preparationMs,
     measuredIn,
     expectedRounds: budgets.iterations,
     baseline: heapSeries[0],

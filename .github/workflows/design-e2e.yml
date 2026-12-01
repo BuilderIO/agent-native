@@ -1,6 +1,6 @@
 name: Design E2E (browser)
 
-run-name: Design retired duplicate source cache release
+run-name: Design authored and normalized Duplicate preview prewarm
 
 on:
   workflow_dispatch: {}
@@ -133,9 +133,13 @@ jobs:
             tail -50 "$RUNNER_TEMP/design-server.log"
             exit 1
           fi
-          pnpm perf:runtime-budget --base-url "$APP_URL" \
-            --out "$RUNNER_TEMP/runtime-budget/result.json" \
-            --summary "$GITHUB_STEP_SUMMARY"
+          failed=0
+          for warm in normalized authored; do
+            DESIGN_QA_WARM_SOURCE="$warm" pnpm perf:runtime-budget --base-url "$APP_URL" \
+              --out "$RUNNER_TEMP/runtime-budget/$warm.json" \
+              --summary "$GITHUB_STEP_SUMMARY" || failed=1
+          done
+          exit "$failed"
 
       - name: Upload runtime budget measurements
         if: ${{ !cancelled() && matrix.shard == 'runtime-budget' }}

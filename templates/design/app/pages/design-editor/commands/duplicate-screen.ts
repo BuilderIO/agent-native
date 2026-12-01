@@ -752,7 +752,16 @@ export function runDuplicateScreen(
   // The copy's markup is known before the server answers, so its annotation and
   // parse run during the round trip instead of in the frame that inserts it.
   setTimeout(() => {
-    requestPreviewParses([annotateScreenHtmlForPersist(content, fileType)]);
+    const qa = globalThis as typeof globalThis & {
+      __qaDuplicateWarmRaw?: boolean;
+      __qaDuplicatePreparationMs?: number[];
+    };
+    const started = performance.now();
+    const previewSource = qa.__qaDuplicateWarmRaw
+      ? content
+      : annotateScreenHtmlForPersist(content, fileType);
+    qa.__qaDuplicatePreparationMs?.push(performance.now() - started);
+    requestPreviewParses([previewSource]);
   }, 0);
   const createPromise = !recoveryEntry
     ? callCreateFile().catch(async (error: unknown) => {
