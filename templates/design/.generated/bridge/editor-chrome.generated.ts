@@ -7039,13 +7039,15 @@ export const editorChromeBridgeScript: string = `"use strict";
       var selectionGenerationAtPost = ++selectionGeneration;
       rememberLiveVisualEditOriginalStyles(el);
       var intent = e ? selectionIntentFromEvent(e) : void 0;
+      var pointerGeneration = e?.isTrusted && intent?.source === "pointer" ? ++pointerSelectionGeneration : void 0;
       var payload = getElementInfo(el);
       var effects = effectCandidatesForElement(el);
       payload.effectCandidates = effects.candidates;
       if (effects.truncated) payload.effectCandidatesTruncated = true;
       var message = {
         type: "element-select",
-        payload
+        payload,
+        selectionGeneration: pointerGeneration
       };
       if (intent) message.intent = intent;
       if (e?.isTrusted && intent?.source === "pointer") {
@@ -7065,7 +7067,11 @@ export const editorChromeBridgeScript: string = `"use strict";
             remapped.effectCandidatesTruncated = true;
           }
           window.parent.postMessage(
-            { type: "element-select", payload: remapped },
+            {
+              type: "element-select",
+              payload: remapped,
+              selectionGeneration: pointerGeneration
+            },
             "*"
           );
           remapReactDocumentProvenance();
@@ -7564,6 +7570,7 @@ export const editorChromeBridgeScript: string = `"use strict";
     var enteredContainerElement = null;
     var hostSelectedEl = null;
     var selectionGeneration = 0;
+    var pointerSelectionGeneration = 0;
     var selectionChromeHidden = false;
     var hoveredEl = null;
     var measurementModifierActive = false;
@@ -23570,8 +23577,9 @@ export const editorChromeBridgeScript: string = `"use strict";
       true
     );
     try {
-      var parentDocument = window.parent.document;
-      var modifierListenerWindows = parentDocument.__agentNativeDesignModifierListeners || /* @__PURE__ */ new WeakMap();
+      var parentWindow = window.parent;
+      var parentDocument = parentWindow.document;
+      var modifierListenerWindows = parentDocument.__agentNativeDesignModifierListeners || new parentWindow.WeakMap();
       parentDocument.__agentNativeDesignModifierListeners = modifierListenerWindows;
       modifierListenerWindows.get(window)?.cleanup();
       var onParentModifierKeyDown = function(e) {
@@ -25236,6 +25244,9 @@ export const editorChromeBridgeScript: string = `"use strict";
         }
         if (!target) return;
         var selectionChangedByHost = target !== selectedEl;
+        if (selectionChangedByHost && typeof e.data.afterSelectionGeneration === "number" && e.data.afterSelectionGeneration < pointerSelectionGeneration) {
+          return;
+        }
         if (suspendedTextEditRange && !matchesExactSelectorList(suspendedTextEditRange.target, candidates)) {
           clearSuspendedTextEditRange();
         }

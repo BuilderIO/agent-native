@@ -144,10 +144,12 @@ async function activeBreakpointState(
     `${BASE_URL}/_agent-native/application-state/design-active-breakpoint:${designId}`,
   );
   if (!response.ok()) throw new Error(await response.text());
-  return response.json() as Promise<{
+  const body = await response.text();
+  if (body === "") return null;
+  return JSON.parse(body) as {
     activeBreakpointId?: string;
     responsiveEditScope?: string;
-  } | null>;
+  } | null;
 }
 
 async function designFileIds(
@@ -399,6 +401,7 @@ test("after a Mobile edit, a 'This breakpoint only' X edit at Tablet adds exactl
   const [fileId] = fileIds;
   await page.setViewportSize({ width: 2200, height: 1000 });
   await configureResponsiveDesign(request, designId, fileIds);
+  expect(await activeBreakpointState(request, designId)).toBeNull();
   await gotoEditor(page, designId);
   await expect(page.locator("[data-breakpoint-frame]")).toHaveCount(2);
 

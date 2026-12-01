@@ -33,6 +33,7 @@ import { useEditorScreenRendering } from "./design-editor/domains/use-editor-scr
 import { useEditorSelectionAndStyles } from "./design-editor/domains/use-editor-selection-and-styles";
 import { useEditorSourceAndSync } from "./design-editor/domains/use-editor-source-and-sync";
 import { useEditorToolsAndVectors } from "./design-editor/domains/use-editor-tools-and-vectors";
+import { useEditorPreviewCache } from "./design-editor/use-editor-preview-cache";
 
 export default function DesignEditorRoute() {
   const { id } = useParams<{ id: string }>();
@@ -41,6 +42,7 @@ export default function DesignEditorRoute() {
 }
 
 function DesignEditor() {
+  useEditorPreviewCache();
   const editorCore = useEditorCore();
   const editorHistory = useEditorHistory({ editorCore });
   const editorGenerationAndAccess = useEditorGenerationAndAccess({
