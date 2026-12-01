@@ -4125,6 +4125,12 @@ const messages: ToolkitAgentChatTranslation = {
     "プロンプトをコピーしました — Claude、ChatGPT、Codex、またはエージェントに貼り付けてください",
   "connectAgent.pillAriaLabel":
     "このアプリをエージェントに接続するプロンプトをコピー",
+  "approvalsTab.noApprovals": "承認なし",
+  "approvalsTab.askBeforeRowChanges": "エージェントが行を変更する前に確認する",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "エージェントはコレクションの行を変更する前に確認します。",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "「承認なし」がオンのため、エージェントは確認しません。",
 };
 
 export default messages;

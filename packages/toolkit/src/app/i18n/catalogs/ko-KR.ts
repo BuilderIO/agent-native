@@ -4057,6 +4057,12 @@ const messages: ToolkitAgentChatTranslation = {
   "connectAgent.copiedToast":
     "프롬프트가 복사되었습니다 — Claude, ChatGPT, Codex 또는 에이전트에 붙여 넣으세요",
   "connectAgent.pillAriaLabel": "이 앱을 에이전트에 연결하는 프롬프트 복사",
+  "approvalsTab.noApprovals": "승인 없음",
+  "approvalsTab.askBeforeRowChanges": "에이전트가 행을 변경하기 전에 확인",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "에이전트가 컬렉션의 행을 변경하기 전에 먼저 확인합니다.",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "'승인 없음'이 켜져 있어 에이전트가 확인하지 않습니다.",
 };
 
 export default messages;

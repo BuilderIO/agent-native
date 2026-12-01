@@ -4047,6 +4047,12 @@ const messages: ToolkitAgentChatTranslation = {
     "प्रॉम्प्ट कॉपी हो गया — इसे Claude, ChatGPT, Codex या अपने एजेंट में पेस्ट करें",
   "connectAgent.pillAriaLabel":
     "इस ऐप को अपने एजेंट से कनेक्ट करने के लिए प्रॉम्प्ट कॉपी करें",
+  "approvalsTab.noApprovals": "अनुमति की ज़रूरत नहीं",
+  "approvalsTab.askBeforeRowChanges": "एजेंट के पंक्तियाँ बदलने से पहले पूछें",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "एजेंट किसी संग्रह की पंक्तियाँ बदलने से पहले आपसे पूछते हैं।",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "“अनुमति की ज़रूरत नहीं” चालू है, इसलिए एजेंट नहीं पूछते।",
 };
 
 export default messages;

@@ -1,68 +1,142 @@
 import { agentNativePath } from "@agent-native/core/client/api-path";
+import { useT } from "@agent-native/core/client/i18n";
 import { Switch } from "@agent-native/toolkit/ui/switch";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 
-const SETTING_PATH = "/_agent-native/settings/no-approvals";
+import { SettingsGroup, SettingsRow } from "../settings/SettingsRow.js";
 
-export async function fetchNoApprovals(): Promise<boolean | null> {
-  const response = await fetch(agentNativePath(SETTING_PATH), {
-    credentials: "include",
-  });
-  if (response.status === 404) return null;
-  if (!response.ok) throw new Error("Could not load the approvals setting.");
-  const body = (await response.json()) as { enabled?: unknown };
-  return typeof body.enabled === "boolean" ? body.enabled : null;
+const NO_APPROVALS_KEY = "no-approvals";
+const ASK_BEFORE_ROW_CHANGES_KEY = "ask-before-reversible-writes";
+
+function settingPath(key: string): string {
+  return agentNativePath(`/_agent-native/settings/${key}`);
 }
 
-export async function saveNoApprovals(enabled: boolean): Promise<void> {
-  const response = await fetch(agentNativePath(SETTING_PATH), {
+export async function fetchEnabledSetting(
+  key: string,
+): Promise<boolean | null> {
+  const response = await fetch(settingPath(key), { credentials: "include" });
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(`Could not load the ${key} setting.`);
+  const body = (await response.json()) as { enabled?: unknown };
+  if (typeof body.enabled !== "boolean") {
+    throw new Error(`The ${key} setting is not a boolean.`);
+  }
+  return body.enabled;
+}
+
+export async function saveEnabledSetting(
+  key: string,
+  enabled: boolean,
+): Promise<void> {
+  const response = await fetch(settingPath(key), {
     method: "PUT",
     credentials: "include",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ enabled }),
   });
-  if (!response.ok) throw new Error("Could not save the approvals setting.");
+  if (!response.ok) throw new Error(`Could not save the ${key} setting.`);
 }
 
-export function ApprovalsTab() {
+interface EnabledSetting {
+  enabled: boolean | null;
+  failed: boolean;
+  toggle: (next: boolean) => void;
+}
+
+function useEnabledSetting(key: string): EnabledSetting {
   const [enabled, setEnabled] = useState<boolean | null>(null);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     let live = true;
-    fetchNoApprovals()
+    fetchEnabledSetting(key)
       .then((value) => live && setEnabled(value ?? false))
       .catch(() => live && setFailed(true));
     return () => {
       live = false;
     };
-  }, []);
+  }, [key]);
 
   const toggle = (next: boolean) => {
     const previous = enabled;
     setEnabled(next);
     setFailed(false);
-    saveNoApprovals(next).catch(() => {
+    saveEnabledSetting(key, next).catch(() => {
       setEnabled(previous);
       setFailed(true);
     });
   };
 
+  return { enabled, failed, toggle };
+}
+
+function ApprovalSwitchRow({
+  id,
+  label,
+  description,
+  setting,
+  overridden = false,
+}: {
+  id: string;
+  label: string;
+  description?: ReactNode;
+  setting: EnabledSetting;
+  overridden?: boolean;
+}) {
+  const descriptionId = useId();
   return (
-    <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4">
-      <label
-        htmlFor="no-approvals-switch"
-        className="text-sm font-medium text-foreground"
-      >
-        No approvals
-      </label>
-      <Switch
-        id="no-approvals-switch"
-        checked={enabled === true}
-        disabled={enabled === null && !failed}
-        onCheckedChange={toggle}
-        aria-invalid={failed}
+    <SettingsRow
+      id={id}
+      label={label}
+      description={
+        description ? <span id={descriptionId}>{description}</span> : null
+      }
+      control={
+        <Switch
+          checked={setting.enabled === true}
+          disabled={(setting.enabled === null && !setting.failed) || overridden}
+          onCheckedChange={setting.toggle}
+          aria-label={label}
+          aria-describedby={description ? descriptionId : undefined}
+          aria-invalid={setting.failed}
+        />
+      }
+    />
+  );
+}
+
+export function ApprovalsTab() {
+  const t = useT();
+  const noApprovals = useEnabledSetting(NO_APPROVALS_KEY);
+  const askBeforeRowChanges = useEnabledSetting(ASK_BEFORE_ROW_CHANGES_KEY);
+  const overridden = noApprovals.enabled === true;
+
+  return (
+    <SettingsGroup className="mx-auto w-full max-w-5xl">
+      <ApprovalSwitchRow
+        id="no-approvals"
+        label={t("agentChat.approvalsTab.noApprovals")}
+        setting={noApprovals}
       />
-    </div>
+      <ApprovalSwitchRow
+        id="ask-before-row-changes"
+        label={t("agentChat.approvalsTab.askBeforeRowChanges")}
+        description={
+          <>
+            <span className="block">
+              {t("agentChat.approvalsTab.askBeforeRowChangesDescription")}
+            </span>
+            {overridden ? (
+              <span className="block">
+                {t("agentChat.approvalsTab.askBeforeRowChangesOverridden")}
+              </span>
+            ) : null}
+          </>
+        }
+        setting={askBeforeRowChanges}
+        overridden={overridden}
+      />
+    </SettingsGroup>
   );
 }

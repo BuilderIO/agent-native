@@ -4301,6 +4301,12 @@ const messages: ToolkitAgentChatTranslation = {
   "connectAgent.copiedToast":
     "تم نسخ المطالبة — الصقها في Claude أو ChatGPT أو Codex أو وكيلك",
   "connectAgent.pillAriaLabel": "نسخ المطالبة لربط هذا التطبيق بوكيلك",
+  "approvalsTab.noApprovals": "بدون موافقات",
+  "approvalsTab.askBeforeRowChanges": "السؤال قبل أن يغيّر الوكلاء الصفوف",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "يسألك الوكلاء قبل تغيير الصفوف في مجموعة.",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "خيار «بدون موافقات» مُشغّل، لذا لا يسأل الوكلاء.",
 };
 
 export default messages;
