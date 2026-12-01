@@ -93,7 +93,10 @@ import {
   applyScopedVisualStyleEdit,
   resolveOverviewScreenSourceType,
 } from "../pending-edits";
-import { buildActiveFileNodeIdSet } from "../selection-state";
+import {
+  buildActiveFileNodeIdSet,
+  selectionIncludesLockedLayer,
+} from "../selection-state";
 import { areCommentPinsHidden } from "../tool-state";
 import type { EditorActiveScreenAndGeometry } from "./use-editor-active-screen-and-geometry";
 import type { EditorCanvasAndScreens } from "./use-editor-canvas-and-screens";
@@ -554,6 +557,13 @@ export function useEditorLayoutAndStructure({
   const handleAlignSelection = useCallback(
     (edge: DesignHotkeyAlignEdge) => {
       if (!activeFile) return;
+      if (
+        selectionIncludesLockedLayer(
+          selectedLayerIdsState,
+          effectiveCodeLayerStateRef.current.lockedIds,
+        )
+      )
+        return;
       return runAlignSelection(
         {
           activeFile,
@@ -625,6 +635,13 @@ export function useEditorLayoutAndStructure({
   const handleDistributeSelection = useCallback(
     (axis: DesignHotkeyDistributeAxis) => {
       if (!activeFile) return;
+      if (
+        selectionIncludesLockedLayer(
+          selectedLayerIdsState,
+          effectiveCodeLayerStateRef.current.lockedIds,
+        )
+      )
+        return;
       return runDistributeSelection(
         {
           activeFile,
@@ -743,6 +760,13 @@ export function useEditorLayoutAndStructure({
 
   const handleTidyUp = useCallback(() => {
     if (!activeFile) return;
+    if (
+      selectionIncludesLockedLayer(
+        selectedLayerIdsState,
+        effectiveCodeLayerStateRef.current.lockedIds,
+      )
+    )
+      return;
     return runTidyUp({
       activeFile,
       boardFileId,
