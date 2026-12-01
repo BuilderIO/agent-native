@@ -225,8 +225,8 @@ describe("splitDocSegments", () => {
 
     const segments = splitDocSegments(md);
     expect(segments).toHaveLength(1);
-    const block = segments[0];
-    if (block.kind !== "block" || block.source !== "mdx") {
+    const block = segments.find((segment) => segment.kind === "block");
+    if (block?.kind !== "block" || block.source !== "mdx") {
       throw new Error("expected MDX block");
     }
     expect(block.data).toMatchObject({

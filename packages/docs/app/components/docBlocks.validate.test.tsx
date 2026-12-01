@@ -153,8 +153,9 @@ function multilineTagSources(body: string): string[] {
 }
 
 function indentedTemplateLines(tagSource: string): string[] {
-  return [...tagSource.matchAll(/`((?:[^`\\]|\\[\s\S])*)`/g)].flatMap((match) =>
-    (match[1] ?? "")
+  return [...tagSource.matchAll(/`(?:[^`\\]|\\[\s\S])*`/g)].flatMap((match) =>
+    match[0]
+      .slice(1, -1)
       .split("\n")
       .slice(1)
       .filter((line) => /^[ \t]+\S/.test(line) && !line.includes("\\")),
@@ -241,7 +242,9 @@ describe("docs visual blocks", () => {
       const parsedLines = new Set(
         doc.segments
           .flatMap((segment) =>
-            segment.kind === "block" ? stringValues(segment.data) : [],
+            segment.kind === "block" && segment.source === "mdx"
+              ? stringValues(segment.data)
+              : [],
           )
           .flatMap((value) => value.split("\n")),
       );
