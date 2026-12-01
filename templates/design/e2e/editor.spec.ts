@@ -69,12 +69,20 @@ test("editor renders the toolbar and the design iframe content", async ({
   await openFixture(app);
   const page = app.page;
   const toolbar = page.locator("[data-design-bottom-toolbar]");
-  for (const tool of ["Move", "Frame", "Rectangle", "Text", "Pen", "Comment"]) {
+  // oracle-change: Ask agent is a toolbar button between Pen and Comment (ENG-14611), so it is listed instead of asserted absent.
+  for (const tool of [
+    "Move",
+    "Frame",
+    "Rectangle",
+    "Text",
+    "Pen",
+    "Ask agent",
+    "Comment",
+  ]) {
     await expect(
       toolbar.getByRole("button", { name: tool, exact: true }),
     ).toBeVisible();
   }
-  await expect(toolbar.getByRole("button", { name: /agent/i })).toHaveCount(0);
   await expect(
     toolbar.getByRole("button", { name: "Design", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");

@@ -81,78 +81,93 @@ test.describe("floating toolbar", () => {
     });
   }
 
-  for (const width of [1024, 768]) {
-    test(`at ${width}px the toolbar stays one row and folds what does not fit into More tools`, async ({
-      page,
-    }) => {
-      await page.setViewportSize({ width, height: 900 });
-      await gotoEditor(page, await readSeedDesignId());
-      const toolbar = page.locator(TOOLBAR);
-      await expect(
-        toolbar.getByRole("button", { name: "Move", exact: true }),
-      ).toBeVisible();
-      await expect(
-        toolbar.getByRole("button", { name: /^\d+%$/ }),
-      ).toBeVisible();
-      await expect(
-        toolbar.getByRole("button", { name: "Design", exact: true }),
-      ).toBeVisible();
-      const box = await toolbar.boundingBox();
-      expect(box?.height).toBeLessThan(64);
-      expect(
-        await toolbar.evaluate(
-          (element) => element.scrollWidth <= element.clientWidth,
-        ),
-      ).toBe(true);
-
-      const shown = await toolbarGroups(page);
-      const more = toolbar.getByRole("button", {
-        name: "More tools",
-        exact: true,
-      });
-      let folded: (string | null)[] = [];
-      if (
-        (await toolbar.getAttribute("data-design-toolbar-layout")) === "folded"
-      ) {
-        await expect(more).toHaveAttribute("aria-haspopup", "menu");
-        await more.click();
-        folded = await page
-          .locator("[data-overflow-entry]")
-          .evaluateAll((rows) =>
-            rows.map((row) => row.getAttribute("data-overflow-entry")),
-          );
-        await page.keyboard.press("Escape");
-        expect(folded.length).toBeGreaterThan(0);
-      } else {
-        await expect(more).toHaveCount(0);
-      }
-      expect([...shown, ...folded]).toEqual([
-        "move",
-        "frame",
-        "shapes",
-        "text",
-        "pen",
-        "comment",
-      ]);
-    });
+  async function foldedEntries(page: Page) {
+    const more = page
+      .locator(TOOLBAR)
+      .getByRole("button", { name: "More tools", exact: true });
+    await expect(more).toHaveAttribute("aria-haspopup", "menu");
+    await more.click();
+    const entries = await page
+      .locator("[data-overflow-entry]")
+      .evaluateAll((rows) =>
+        rows.map((row) => row.getAttribute("data-overflow-entry")),
+      );
+    await page.keyboard.press("Escape");
+    return entries;
   }
 
-  test("offers Move, Frame, Shapes, Text, Pen and Comment, each with the menu it needs, and no Agent", async ({
+  const DESIGN_TOOLS = [
+    "move",
+    "frame",
+    "shapes",
+    "text",
+    "pen",
+    "ask-agent",
+    "comment",
+  ];
+
+  test("at 1024px the toolbar stays one row and folds what does not fit into More tools", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1024, height: 900 });
+    await gotoEditor(page, await readSeedDesignId());
+    const toolbar = page.locator(TOOLBAR);
+    await expect(toolbar).toHaveAttribute(
+      "data-design-toolbar-layout",
+      "folded",
+    );
+    for (const name of ["Move", "Design", "Interact"]) {
+      await expect(
+        toolbar.getByRole("button", { name, exact: true }),
+      ).toBeVisible();
+    }
+    await expect(toolbar.getByRole("button", { name: /^\d+%$/ })).toBeVisible();
+    expect((await toolbar.boundingBox())?.height).toBeLessThan(64);
+    expect(
+      await toolbar.evaluate(
+        (element) => element.scrollWidth <= element.clientWidth,
+      ),
+    ).toBe(true);
+
+    const shown = await toolbarGroups(page);
+    const folded = await foldedEntries(page);
+    expect(folded.length).toBeGreaterThan(0);
+    expect([...shown, ...folded]).toEqual(DESIGN_TOOLS);
+  });
+
+  // oracle-change: at 768px the canvas gap between the open panels is narrower than Move, More tools, zoom and the mode switch, so after folding every tool the toolbar wraps instead of scrolling controls out of reach.
+  test("at 768px every tool folds into More tools and the toolbar wraps rather than scrolls", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 768, height: 900 });
+    await gotoEditor(page, await readSeedDesignId());
+    const toolbar = page.locator(TOOLBAR);
+    await expect(toolbar).toHaveAttribute(
+      "data-design-toolbar-layout",
+      "wrapped",
+    );
+    for (const name of ["Move", "Design", "Interact"]) {
+      await expect(
+        toolbar.getByRole("button", { name, exact: true }),
+      ).toBeVisible();
+    }
+    expect(
+      await toolbar.evaluate(
+        (element) => element.scrollWidth <= element.clientWidth,
+      ),
+    ).toBe(true);
+
+    expect(await toolbarGroups(page)).toEqual(["move"]);
+    expect(["move", ...(await foldedEntries(page))]).toEqual(DESIGN_TOOLS);
+  });
+
+  // oracle-change: Ask agent is a toolbar button between Pen and Comment (ENG-14611), so the toolbar no longer has zero agent controls.
+  test("offers Move, Frame, Shapes, Text, Pen, Ask agent and Comment, each with the menu it needs", async ({
     page,
   }) => {
     await gotoEditor(page, await readSeedDesignId());
 
-    expect(await toolbarGroups(page)).toEqual([
-      "move",
-      "frame",
-      "shapes",
-      "text",
-      "pen",
-      "comment",
-    ]);
-    await expect(
-      page.locator(TOOLBAR).getByRole("button", { name: /agent/i }),
-    ).toHaveCount(0);
+    expect(await toolbarGroups(page)).toEqual(DESIGN_TOOLS);
     expect(await menuOptions(page, "Move")).toEqual(["move", "hand", "scale"]);
     expect(await menuOptions(page, "Frame")).toEqual(["frame", "screen"]);
     // oracle-change: Shapes lists Rectangle, Ellipse, Line, Arrow to match the Figma toolbar menu.
@@ -165,14 +180,12 @@ test.describe("floating toolbar", () => {
       "star",
       "image-video",
     ]);
-    // Text, Pen and Comment are one item each, so
-    // they are plain buttons with no menu to open.
-    for (const group of ["Text", "Pen", "Comment"]) {
+    for (const group of ["Text", "Pen", "Ask agent", "Comment"]) {
       await expect(
         page.locator(TOOLBAR).getByRole("button", { name: `${group} options` }),
       ).toHaveCount(0);
     }
-    for (const name of ["Text", "Pen", "Comment"]) {
+    for (const name of ["Text", "Pen", "Ask agent", "Comment"]) {
       await expect(
         page.locator(TOOLBAR).getByRole("button", { name, exact: true }),
       ).toBeVisible();
@@ -281,7 +294,8 @@ test.describe("floating toolbar", () => {
     );
   });
 
-  test("Interact keeps only the mode switch and zoom in the bottom toolbar, and tool shortcuts arm nothing there", async ({
+  // oracle-change: Interact's bottom toolbar carries its own Select, Ask agent, Comment and Capture controls (ENG-14611); the Design tool groups still leave.
+  test("Interact swaps the Design tools for its own controls in the bottom toolbar, and tool shortcuts arm nothing there", async ({
     page,
   }) => {
     await gotoEditor(page, await readSeedDesignId());
@@ -298,9 +312,9 @@ test.describe("floating toolbar", () => {
     await expect(
       toolbar.getByRole("button", { name: "Move", exact: true }),
     ).toHaveCount(0);
-    await expect(
-      toolbar.getByRole("button", { name: "Comment", exact: true }),
-    ).toHaveCount(0);
+    await expect
+      .poll(() => toolbarGroups(page))
+      .toEqual(["select", "ask-agent", "comment", "capture"]);
     for (const key of ["r", "t", "p", "h", "k", "f"]) {
       await page.keyboard.press(key);
     }
@@ -326,9 +340,10 @@ test.describe("floating toolbar", () => {
     await expect(move).toBeVisible({ timeout: 30_000 });
 
     await expect(move).toHaveAttribute("aria-pressed", "true");
-    await expect(toolbar.getByRole("button", { name: /agent/i })).toHaveCount(
-      0,
-    );
+    // oracle-change: Ask agent is now a toolbar button (ENG-14611); a stale agent tool link must leave it unpressed rather than absent.
+    await expect(
+      toolbar.getByRole("button", { name: "Ask agent", exact: true }),
+    ).toHaveAttribute("aria-pressed", "false");
     await expect
       .poll(() => agentContext(page))
       .toMatchObject({ activeTool: "move" });

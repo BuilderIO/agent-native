@@ -48,6 +48,7 @@ import {
   FULL_TOOLBAR,
   pickToolbarFold,
   sameToolbarFold,
+  toolbarFoldWidth,
   type ToolbarFold,
   type ToolbarFoldInput,
 } from "@/components/design/editor/toolbar-fold";
@@ -212,10 +213,12 @@ function useToolbarFold({
   canCompact: boolean;
 }) {
   const [fold, setFold] = useState<ToolbarFold | null>(null);
+  const [wraps, setWraps] = useState(false);
   const [measuredKey, setMeasuredKey] = useState(contentKey);
   if (measuredKey !== contentKey) {
     setMeasuredKey(contentKey);
     setFold(null);
+    setWraps(false);
   }
   const toolbarRef = useRef<HTMLDivElement | null>(null);
   const metrics = useRef({
@@ -224,10 +227,23 @@ function useToolbarFold({
     overflow: OVERFLOW_BUTTON_ESTIMATE,
     items: new Map<string, number>(),
   });
-  const latest = useRef({ fold, itemIds, steps, canCompact });
+  const latest = useRef({ fold, wraps, itemIds, steps, canCompact });
   useLayoutEffect(() => {
-    latest.current = { fold, itemIds, steps, canCompact };
+    latest.current = { fold, wraps, itemIds, steps, canCompact };
   });
+
+  const overflows = useCallback((next: ToolbarFold) => {
+    if (next.compact) return false;
+    const { itemIds: ids } = latest.current;
+    const { available, fixed, overflow, items } = metrics.current;
+    return (
+      toolbarFoldWidth(next, {
+        fixed,
+        overflow,
+        items: ids.map((id) => items.get(id) ?? 0),
+      }) > available
+    );
+  }, []);
 
   const pick = useCallback((current: ToolbarFold | null) => {
     const {
@@ -286,8 +302,10 @@ function useToolbarFold({
         `[${DESIGN_BOTTOM_TOOLBAR_DOCK_ATTRIBUTE}]`,
       ) ?? toolbar.parentElement;
     if (dock) metrics.current.available = contentWidth(dock);
-    setFold(pick(null));
-  }, [fold, pick, remeasure]);
+    const next = pick(null);
+    setFold(next);
+    setWraps(overflows(next));
+  }, [fold, overflows, pick, remeasure]);
 
   const attachToolbar = useCallback(
     (toolbar: HTMLDivElement | null) => {
@@ -315,10 +333,12 @@ function useToolbarFold({
               for (const entry of entries) {
                 if (entry.target === dock)
                   metrics.current.available = entry.contentRect.width;
-                else remeasure(toolbar, current);
+                else if (!latest.current.wraps) remeasure(toolbar, current);
               }
               const next = pick(current);
               if (!sameToolbarFold(current, next)) setFold(next);
+              const nextWraps = overflows(next);
+              if (nextWraps !== latest.current.wraps) setWraps(nextWraps);
             });
       if (dock) observer?.observe(dock);
       observer?.observe(toolbar);
@@ -327,12 +347,13 @@ function useToolbarFold({
         observer?.disconnect();
       };
     },
-    [pick, remeasure],
+    [overflows, pick, remeasure],
   );
 
   return {
     fold: fold ?? FULL_TOOLBAR,
     measuring: fold === null,
+    wraps: fold !== null && wraps,
     attachToolbar,
   };
 }
@@ -821,7 +842,7 @@ export function DesignBottomToolbar({
   const hasToolControls = interact
     ? Boolean(interactControls) || foldableItems.length > 0
     : groups.length > 0;
-  const { fold, measuring, attachToolbar } = useToolbarFold({
+  const { fold, measuring, wraps, attachToolbar } = useToolbarFold({
     contentKey: [
       mode,
       interactControls ? "controls" : "",
@@ -910,11 +931,21 @@ export function DesignBottomToolbar({
           data-design-bottom-toolbar
           data-design-toolbar-mode={mode === "interact" ? "interact" : "design"}
           data-design-toolbar-layout={
-            fold.compact ? "smallest" : fold.folded > 0 ? "folded" : "full"
+            fold.compact
+              ? "smallest"
+              : wraps
+                ? "wrapped"
+                : fold.folded > 0
+                  ? "folded"
+                  : "full"
           }
           className={cn(
             "pointer-events-auto flex items-center gap-0.5 overscroll-x-contain rounded-xl border border-border bg-[var(--design-editor-panel-bg)] p-2 text-foreground shadow-xl",
-            measuring ? "w-max max-w-none" : "max-w-full overflow-x-auto",
+            measuring
+              ? "w-max max-w-none"
+              : wraps
+                ? "max-w-full flex-wrap justify-center"
+                : "max-w-full overflow-x-auto",
           )}
         >
           <input

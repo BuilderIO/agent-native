@@ -112,6 +112,12 @@ export default defineAction({
     "html is the live page's DOM snapshot, which only the open Interact preview can produce; without it the action fails with capture_needs_live_page. Returns the new screen's id.",
   errors,
   capabilityScopes: ["visual-edit"],
+  mcpTool: false,
+  mcpAnnotations: {
+    readOnlyHint: false,
+    destructiveHint: false,
+    openWorldHint: false,
+  },
   schema: z.object({
     designId: z.string().min(1).describe("Design project ID."),
     sourceFileId: z
