@@ -25,6 +25,8 @@ vi.mock("@agent-native/core/client/uploads", async (importOriginal) => ({
   }),
 }));
 
+vi.mock("../design-canvas/native-public-worker-preview", () => ({}));
+
 vi.mock("@agent-native/toolkit/app/chat/FileStorageSetupPopover", () => ({
   FileStorageSetupPopover: (props: FileStorageSetupPopoverProps) => {
     popoverProps.current = props;
