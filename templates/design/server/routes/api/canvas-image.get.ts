@@ -3,7 +3,7 @@ import {
   readBoundedResponseBytes,
   RemoteArtifactTooLargeError,
 } from "@agent-native/core/ingestion";
-import { defineEventHandler, getQuery } from "h3";
+import { defineEventHandler, getQuery, setResponseHeader } from "h3";
 
 import { CANVAS_IMAGE_MAX_EDGE } from "../../../shared/canvas-image-url.js";
 import { verifyCanvasImageToken } from "../../lib/canvas-image-token.js";
@@ -32,6 +32,7 @@ const CDN_IMAGE_CACHE =
 const CDN_VARY = "query=src|w";
 
 export default defineEventHandler(async (event) => {
+  setResponseHeader(event, "Cross-Origin-Resource-Policy", "cross-origin");
   const query = getQuery(event);
   if (Object.keys(query).some((key) => !ALLOWED_QUERY_KEYS.has(key))) {
     return reject(400, "Only src, w, u, exp and t are accepted");
