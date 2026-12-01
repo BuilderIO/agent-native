@@ -12,8 +12,6 @@ interface DeployShape {
   calendar: string;
 }
 
-// Rows A-C are what deploy tooling produces; D and E have no preset and pass
-// because the resolver only consumes addresses.
 const SHAPES: DeployShape[] = [
   {
     name: "A. local gateway",
@@ -182,7 +180,10 @@ describe("resolveWorkspaceLink failures", () => {
   it("reports a registry without Dispatch", () => {
     expect(
       resolveWorkspaceLink(
-        { apps: [apps[1]!], fallbackOrigin: "https://example.com" },
+        {
+          apps: [{ id: "calendar", path: "/calendar" }],
+          fallbackOrigin: "https://example.com",
+        },
         { kind: "dispatch-page", page: "apps" },
       ),
     ).toEqual({ ok: false, reason: "no-dispatch" });

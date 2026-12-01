@@ -732,9 +732,6 @@ function applyWorkspaceAppMetadataOverride(
 // code belongs here; changes to authorship, content trust, or sharing require
 // an explicit auth, origin, or sandbox boundary before this invariant changes.
 //
-// The registry `url` is the app's own address: workspace root + the app's
-// mount. Dispatch's base path belongs to Dispatch alone; applying it to other
-// apps is what produced `/dispatch/apps/<id>` addresses.
 function workspaceAppUrl(mountPath: string): string | null {
   const root = workspaceRootUrl();
   if (!root) return null;
@@ -754,8 +751,7 @@ function workspaceRootUrl(): URL | null {
   try {
     return withoutDispatchBasePath(new URL(projectEnvironmentUrl(base)));
   } catch {
-    // coercion-ok: an unparseable runtime URL leaves the address absent, which
-    // readers treat as "build it from the mount path".
+    // coercion-ok: an unparseable runtime URL leaves the address absent.
     return null;
   }
 }
@@ -823,14 +819,10 @@ function isLocalWorkspaceGateway(url: URL): boolean {
   );
 }
 
-// A manifest address is already the app's address, so it passes through.
-// Only a missing or mount-relative value is built from the workspace root.
 function workspaceAppLink(
   mountPath: string,
   explicitUrl?: unknown,
 ): string | null {
-  // Resolved for every entry, not just relative ones, so a malformed gateway
-  // config throws here instead of surfacing only once a relative entry appears.
   workspaceRootUrl();
   const urlValue = typeof explicitUrl === "string" ? explicitUrl.trim() : "";
   if (!urlValue || urlValue.startsWith("/")) {

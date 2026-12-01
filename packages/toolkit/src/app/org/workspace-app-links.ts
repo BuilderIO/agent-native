@@ -34,8 +34,6 @@ type RuntimeEnv = Record<string, string | boolean | undefined>;
 const DISPATCH_ID = "dispatch";
 export const ORG_SWITCHER_MAX_APP_LINKS = 9;
 
-// Every deploy preset mounts Dispatch at /dispatch; used only until the
-// registry, which always lists Dispatch, has loaded.
 const DEFAULT_DISPATCH_APP: WorkspaceLinkApp = {
   id: DISPATCH_ID,
   path: "/dispatch",
@@ -90,8 +88,7 @@ function workspaceLinkContext(
     try {
       fallbackOrigin = new URL(gatewayUrl).origin;
     } catch {
-      // coercion-ok: a malformed gateway URL leaves same-origin links, which
-      // is what the page would resolve relative hrefs against anyway.
+      // coercion-ok: a malformed gateway URL falls back to same-origin links.
     }
   }
   return {
@@ -130,8 +127,6 @@ function appEntryToLink(
   };
   const context = workspaceLinkContext([parsed], env);
   const base = resolveWorkspaceLink(context, { kind: "app-base", appId: id });
-  // Keep the address the env resolved, so later Dispatch-page lookups that
-  // run without this env still land on the same origin.
   const workspaceApp: WorkspaceLinkApp =
     base.ok && !parsed.url && /^https?:/i.test(base.url)
       ? { ...parsed, url: base.url }
@@ -227,37 +222,35 @@ export function parseWorkspaceAppLinksJson(
 
 export function defaultOrgAppLinks(): OrgSwitcherAppLink[] {
   return sortAppLinks(
-    coreTemplates()
-      .filter((template) => !template.hidden && template.prodUrl)
-      .flatMap((template) => {
-        const isDispatch = template.name === DISPATCH_ID;
-        // Catalog prodUrls are landing pages already, hence homePath "/".
-        const workspaceApp: WorkspaceLinkApp = {
+    coreTemplates().flatMap((template) => {
+      if (template.hidden || !template.prodUrl) return [];
+      const isDispatch = template.name === DISPATCH_ID;
+      const workspaceApp: WorkspaceLinkApp = {
+        id: template.name,
+        url: template.prodUrl,
+        homePath: "/",
+        isDispatch,
+      };
+      const resolved = resolveWorkspaceLink(
+        { apps: [workspaceApp] },
+        isDispatch
+          ? { kind: "dispatch-page", page: "overview" }
+          : { kind: "app-home", appId: template.name },
+      );
+      if (!resolved.ok) return [];
+      return [
+        {
           id: template.name,
-          url: template.prodUrl!,
-          homePath: "/",
+          name: template.label,
+          href: resolved.url,
+          description: template.hint,
+          icon: template.icon,
           isDispatch,
-        };
-        const resolved = resolveWorkspaceLink(
-          { apps: [workspaceApp] },
-          isDispatch
-            ? { kind: "dispatch-page", page: "overview" }
-            : { kind: "app-home", appId: template.name },
-        );
-        if (!resolved.ok) return [];
-        return [
-          {
-            id: template.name,
-            name: template.label,
-            href: resolved.url,
-            description: template.hint,
-            icon: template.icon,
-            isDispatch,
-            status: "ready" as const,
-            workspaceApp,
-          },
-        ];
-      }),
+          status: "ready" as const,
+          workspaceApp,
+        },
+      ];
+    }),
   );
 }
 

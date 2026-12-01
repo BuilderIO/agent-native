@@ -60,9 +60,7 @@ export type WorkspaceLinkResult =
   | { ok: false; reason: WorkspaceLinkFailureReason; appId?: string };
 
 interface Address {
-  /** Absolute origin, or "" for a root-relative address. */
   origin: string;
-  /** Mount pathname without a trailing slash; "" at the origin root. */
   pathname: string;
 }
 

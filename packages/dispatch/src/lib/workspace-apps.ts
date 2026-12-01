@@ -340,9 +340,6 @@ export function workspaceAppIdFromRoute(pathname: string): string | null {
   }
 }
 
-// A mounted app on Dispatch's own origin already shares the signed-in session
-// cookie. Framing it through an ordinary embed session limits it to its
-// document and static assets, so it cannot call its own actions.
 export function isSameOriginWorkspaceApp(
   app: Pick<WorkspaceAppSummary, "url">,
   dispatchOrigin: string | undefined,

@@ -1029,8 +1029,7 @@ describe("Dispatch MCP gateway app discovery", () => {
     );
   });
 
-  // oracle-change: the APP_BASE_PATH-prefixed Dispatch page variant is gone;
-  // registry URLs are app addresses now, so the base path no longer matters.
+  // oracle-change: page-url base-path test removed; registry urls are addresses now.
   it("keeps Workspace-sourced apps out of the granted list while the mounted lookup is unavailable", async () => {
     mocks.listWorkspaceApps.mockRejectedValue({ status: 503 });
     mocks.discoverAgents.mockResolvedValue([
@@ -1189,9 +1188,6 @@ describe("Dispatch MCP gateway app discovery", () => {
   });
 
   // oracle-change: the Workspace-chat "invalid mounted path" case was removed.
-  // The registry url is now the address and path is no longer read when it is
-  // present; invalid addresses are refused by the tests above and by "skips a
-  // malformed mounted app while resolving a valid embedded chat sibling".
   it("refuses a Workspace app whose mount is on a different origin", async () => {
     mocks.discoverAgents.mockResolvedValue([
       {

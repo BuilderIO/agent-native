@@ -2738,7 +2738,6 @@ describe("listWorkspaceApps", () => {
     expect(apps.find((app) => app.id === "mail")?.builderUrl).toContain(
       "feature-a",
     );
-    // The registry url is only ever an app address; a pending app has none yet.
     expect(apps.find((app) => app.id === "mail")?.url).toBeNull();
   });
 
