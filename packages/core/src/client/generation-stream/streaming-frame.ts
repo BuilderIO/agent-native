@@ -11,6 +11,8 @@ export const STREAMING_FRAME_MESSAGE = "agent-native:streaming-frame";
  * frame drawn until a later edit replaces it.
  */
 export const SKELETON_ATTRIBUTE = "data-skeleton";
+export const STREAMING_FRAME_HEIGHT_MESSAGE =
+  "agent-native:streaming-frame-height";
 export const STREAMING_FRAME_READY_MESSAGE =
   "agent-native:streaming-frame-ready";
 export const STREAMING_FRAME_CONNECT_MESSAGE =
@@ -215,11 +217,25 @@ function frameScript(token: string): string {
     morph(document.body, parsed.body, MARK, undefined, undefined, ownership);
     if (completed) syncBodyScripts(parsed.body);
     else if (lower.indexOf("</html") !== -1) complete();
+    reportHeight();
   };
   // The parent hands over a private port once, and every document arrives on
   // it. A page the frame is navigated to never holds the port, so it cannot
   // receive what streams after the navigation.
   var port = null;
+  // The document's height travels back on the same private port, after each
+  // patch and whenever a runtime later resizes the body.
+  var lastHeight = -1;
+  var reportHeight = function () {
+    if (!port) return;
+    var height = document.documentElement.scrollHeight;
+    if (height === lastHeight) return;
+    lastHeight = height;
+    port.postMessage({ type: ${JSON.stringify(STREAMING_FRAME_HEIGHT_MESSAGE)}, height: height });
+  };
+  if (typeof ResizeObserver === "function") {
+    new ResizeObserver(reportHeight).observe(document.documentElement);
+  }
   window.addEventListener("message", function (event) {
     if (port || event.source !== window.parent) return;
     var data = event.data;
@@ -293,6 +309,19 @@ export function postStreamingFrameHtml(
     html,
     accent: options.accent,
   });
+}
+
+/**
+ * The content height a frame reported on its port, or null for any other
+ * message or a value that is not a finite, non-negative number.
+ */
+export function readStreamingFrameHeight(data: unknown): number | null {
+  const message = data as { type?: unknown; height?: unknown } | null;
+  if (message?.type !== STREAMING_FRAME_HEIGHT_MESSAGE) return null;
+  const height = message.height;
+  return typeof height === "number" && Number.isFinite(height) && height >= 0
+    ? height
+    : null;
 }
 
 export function isStreamingFrameReadyMessage(

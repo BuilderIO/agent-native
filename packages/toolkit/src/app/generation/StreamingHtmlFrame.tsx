@@ -3,6 +3,7 @@ import {
   connectStreamingFrame,
   isStreamingFrameReadyMessage,
   postStreamingFrameHtml,
+  readStreamingFrameHeight,
   renderableHtmlPrefix,
 } from "@agent-native/core/client/generation-stream";
 import {
@@ -24,6 +25,11 @@ export interface StreamingHtmlFrameProps {
    * surrounding `GeneratingFrame` accent.
    */
   accent?: string | undefined;
+  /**
+   * Called with the streamed document's scroll height in CSS pixels, after
+   * each patch and when the document later resizes.
+   */
+  onContentHeightChange?: ((height: number) => void) | undefined;
   className?: string | undefined;
   style?: CSSProperties | undefined;
 }
@@ -38,9 +44,12 @@ export function StreamingHtmlFrame({
   title,
   baseHref,
   accent,
+  onContentHeightChange,
   className,
   style,
 }: StreamingHtmlFrameProps) {
+  const onHeightRef = useRef(onContentHeightChange);
+  onHeightRef.current = onContentHeightChange;
   const frameRef = useRef<HTMLIFrameElement>(null);
   // The private channel to the document this component wrote; null until it
   // is ready, and again once the frame navigates away.
@@ -84,6 +93,10 @@ export function StreamingHtmlFrame({
     const port = connectStreamingFrame(frame);
     if (!port) return;
     portRef.current = port;
+    port.onmessage = (message) => {
+      const height = readStreamingFrameHeight(message.data);
+      if (height !== null) onHeightRef.current?.(height);
+    };
     send(frame, port, latestRef.current);
   };
 

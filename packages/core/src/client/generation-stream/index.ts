@@ -23,7 +23,9 @@ export {
   connectStreamingFrame,
   isStreamingFrameReadyMessage,
   postStreamingFrameHtml,
+  readStreamingFrameHeight,
   SKELETON_ATTRIBUTE,
+  STREAMING_FRAME_HEIGHT_MESSAGE,
   STREAMING_FRAME_MESSAGE,
   STREAMING_FRAME_READY_MESSAGE,
 } from "./streaming-frame.js";

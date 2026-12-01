@@ -32,7 +32,10 @@ export function GeneratingDesignPreview({
   const [fitScale, setFitScale] = useState(0);
   const scale = canvasScale ?? fitScale;
   const width = preview?.width ?? GENERATING_PREVIEW_DEFAULT_SIZE.width;
-  const height = preview?.height ?? GENERATING_PREVIEW_DEFAULT_SIZE.height;
+  const viewportHeight =
+    preview?.height ?? GENERATING_PREVIEW_DEFAULT_SIZE.height;
+  const [contentHeight, setContentHeight] = useState(0);
+  const height = Math.max(viewportHeight, contentHeight);
   // A streaming call shows what it has written; between calls the saved
   // screen shows, so each edit of a skeleton-first build drafts in place.
   const source =
@@ -61,7 +64,7 @@ export function GeneratingDesignPreview({
       style={
         canvasScale === undefined
           ? {
-              maxWidth: `min(960px, calc((100vh - 240px) * ${width / height}))`,
+              maxWidth: `min(960px, calc((100vh - 240px) * ${width / viewportHeight}))`,
             }
           : { width: width * canvasScale }
       }
@@ -87,6 +90,7 @@ export function GeneratingDesignPreview({
             html={html}
             title={t("designEditor.generating")}
             baseHref={window.location.href}
+            onContentHeightChange={setContentHeight}
             style={{
               width,
               height,
