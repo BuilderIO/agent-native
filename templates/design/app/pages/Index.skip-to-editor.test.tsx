@@ -252,6 +252,12 @@ vi.mock("@agent-native/core/client/i18n", async (importOriginal) => ({
   useFormatters: () => ({ formatDate: (value: string) => value }),
   useT: () => (key: string) => {
     if (key === "home.untitledDesign") return "Untitled Design";
+    if (key === "home.designPromptTitle")
+      return "Let's create your first design";
+    if (key === "home.designPromptTitleReturning")
+      return "What do you want to design next?";
+    if (key === "home.designPromptTitleNeutral")
+      return "What do you want to design?";
     if (key === "home.starterDashboardPrompt") return mocks.starterPrompt;
     if (key === "home.searchNoResultsTitle") {
       return "No designs match your search";
@@ -1164,25 +1170,24 @@ describe("home library", () => {
   });
 
   it("words the home prompt from the accessible-design summary", async () => {
-    const title = () => container.textContent ?? "";
+    const title = () =>
+      container.querySelector(".agent-prompt-home-hero h2")?.textContent;
+    mocks.ownCount = 4;
     mocks.ownStatus = "pending";
     await act(async () => root.render(<Index />));
-    expect(title()).toContain("home.designPromptTitleNeutral");
+    expect(title()).toBe("What do you want to design?");
 
     mocks.ownStatus = "error";
     await act(async () => root.render(<Index />));
-    expect(title()).toContain("home.designPromptTitleNeutral");
+    expect(title()).toBe("What do you want to design?");
 
     mocks.ownStatus = "success";
+    await act(async () => root.render(<Index />));
+    expect(title()).toBe("What do you want to design next?");
+
     mocks.ownCount = 0;
     await act(async () => root.render(<Index />));
-    expect(title()).toContain("home.designPromptTitle");
-    expect(title()).not.toContain("home.designPromptTitleReturning");
-
-    mocks.ownCount = 4;
-    mocks.ownedCount = 0;
-    await act(async () => root.render(<Index />));
-    expect(title()).toContain("home.designPromptTitleReturning");
+    expect(title()).toBe("Let's create your first design");
   });
 
   it("keeps both tabs visible while the accessible-design summary is pending", async () => {
