@@ -64,7 +64,7 @@ export function ExportMenuItems({
   return (
     <>
       <DropdownMenuItem
-        onClick={handleDownloadHtml}
+        onClick={() => void handleDownloadHtml()}
         disabled={
           !hasExportableScreen ||
           !activeFile ||
@@ -116,7 +116,7 @@ export function ExportMenuItems({
         {t("designEditor.downloadFigmaSvg")}
       </DropdownMenuItem>
       <DropdownMenuItem
-        onClick={handleDownloadZip}
+        onClick={() => void handleDownloadZip()}
         disabled={
           !hasExportableScreen ||
           !activeFile ||

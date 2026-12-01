@@ -228,6 +228,71 @@ test.describe("in-screen moves", () => {
     expect(await app.designRect("box-b")).toEqual(heldB);
   });
 
+  test("in-screen: keyboard nudges move every selected layer and undo together", async ({
+    app,
+    page,
+  }) => {
+    const id = await openShapes(app);
+    const before = await app.savedNodes(id);
+    await clickCentre(app, "box-a");
+    const b = await app.designRect("box-b");
+    const point = await app.pagePoint(b.x + b.width / 2, b.y + b.height / 2);
+    await page.keyboard.down("Shift");
+    await page.mouse.click(point.x, point.y);
+    await page.keyboard.up("Shift");
+    await expect
+      .poll(async () => (await app.selectedLayers()).sort())
+      .toEqual(["Box A", "Box B"]);
+    for (let i = 0; i < 5; i++) await page.keyboard.press("ArrowRight");
+    await app.settled();
+    const moved = await app.savedNodes(id);
+    expect(styleOf(moved.get("box-a")).left).toBe("105px");
+    expect(styleOf(moved.get("box-b")).left).toBe("405px");
+    await page.keyboard.press(`${MOD}+z`);
+    await app.settled();
+    const undone = await app.savedNodes(id);
+    expect(styleOf(undone.get("box-a")).left).toBe("104px");
+    expect(styleOf(undone.get("box-b")).left).toBe("404px");
+    await page.reload();
+    await app.settled();
+    expect((await app.designRect("box-a")).x).toBe(104);
+    expect((await app.designRect("box-b")).x).toBe(404);
+    expectOnlyChanged(before, undone, ["box-a", "box-b"]);
+  });
+
+  for (const transform of ["scale(2)", "rotate(90deg)"]) {
+    test(`in-screen: right nudge follows the screen axis inside ${transform}`, async ({
+      app,
+      page,
+    }) => {
+      const html = `<!doctype html><html><body style="margin:0;min-height:900px"><div data-agent-native-node-id="parent" data-agent-native-layer-name="Parent" style="position:absolute;left:200px;top:100px;transform:${transform};transform-origin:0 0;width:200px;height:200px"><div data-agent-native-node-id="child" data-agent-native-layer-name="Child" style="position:absolute;left:20px;top:20px;width:60px;height:40px;background:red"></div></div></body></html>`;
+      const id = await app.seed(html);
+      await app.open(id);
+      await app.zoomToFit();
+      const before = await app.designRect("child");
+      const point = await app.pagePoint(
+        before.x + before.width / 2,
+        before.y + before.height / 2,
+      );
+      await page.keyboard.down(MOD);
+      await page.mouse.click(point.x, point.y);
+      await page.keyboard.up(MOD);
+      await expect.poll(() => app.selectedLayers()).toEqual(["Child"]);
+      await page.keyboard.press("ArrowRight");
+      await app.settled();
+      expect(await app.designRect("child")).toEqual({
+        ...before,
+        x: before.x + 1,
+      });
+      await page.reload();
+      await app.settled();
+      expect(await app.designRect("child")).toEqual({
+        ...before,
+        x: before.x + 1,
+      });
+    });
+  }
+
   test("in-screen: smart guides disappear once the drop commits", async ({
     app,
     page,

@@ -604,7 +604,7 @@ export function ContentTableSelectionControl({
   disabled?: boolean;
   quietUntilHover?: boolean;
   label: string;
-  onToggle: () => void;
+  onToggle: (options: { shiftKey: boolean }) => void;
 }) {
   const quiet = quietUntilHover && !checked && !indeterminate;
   return (
@@ -620,9 +620,12 @@ export function ContentTableSelectionControl({
         quiet &&
           "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 group-hover/name:opacity-100 group-focus-within/name:opacity-100 [[data-table-selecting]_&]:opacity-100",
       )}
+      onMouseDown={(event) => {
+        if (event.shiftKey) event.preventDefault();
+      }}
       onClick={(event) => {
         event.stopPropagation();
-        onToggle();
+        onToggle({ shiftKey: event.shiftKey });
       }}
     >
       <span

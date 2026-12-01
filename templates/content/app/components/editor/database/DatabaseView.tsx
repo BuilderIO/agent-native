@@ -51,6 +51,7 @@ import {
   type DocumentPropertyOption,
   type DocumentPropertyType,
   type DocumentPropertyValue,
+  DATABASE_ROW_BATCH_LIMIT,
 } from "@shared/api";
 import { contentRecentHref } from "@shared/content-personal-navigation";
 import { contentDatabaseFormQuestions } from "@shared/database-form";
@@ -4330,6 +4331,11 @@ function DatabaseTable({
                   toggleDatabaseRowSelection(current, itemId),
                 )
               }
+              onSetRowsSelection={(itemIds, selected) =>
+                setSelectedItemIds((current) =>
+                  setDatabaseRowsSelection(current, itemIds, selected),
+                )
+              }
               onToggleAllRowsSelection={() =>
                 setSelectedItemIds((current) =>
                   toggleAllDatabaseRowSelection(current, visibleItems),
@@ -5627,6 +5633,45 @@ export function toggleDatabaseRowSelection(
     : [...selectedItemIds, itemId];
 }
 
+export type DatabaseDisplayedRow = { itemId: string; groupId: string | null };
+
+export function databaseRowSelectionRange(
+  displayedRows: DatabaseDisplayedRow[],
+  anchor: DatabaseDisplayedRow,
+  target: DatabaseDisplayedRow,
+) {
+  const indexOf = (row: DatabaseDisplayedRow) =>
+    displayedRows.findIndex(
+      (entry) => entry.itemId === row.itemId && entry.groupId === row.groupId,
+    );
+  const start = indexOf(anchor);
+  const end = indexOf(target);
+  if (start < 0 || end < 0) return [target.itemId];
+  return displayedRows
+    .slice(Math.min(start, end), Math.max(start, end) + 1)
+    .map((row) => row.itemId);
+}
+
+export function databaseRowBatches<T>(rows: T[]) {
+  const batches: T[][] = [];
+  for (let start = 0; start < rows.length; start += DATABASE_ROW_BATCH_LIMIT) {
+    batches.push(rows.slice(start, start + DATABASE_ROW_BATCH_LIMIT));
+  }
+  return batches;
+}
+
+export function setDatabaseRowsSelection(
+  selectedItemIds: string[],
+  itemIds: string[],
+  selected: boolean,
+) {
+  if (!selected) {
+    const removedIds = new Set(itemIds);
+    return selectedItemIds.filter((id) => !removedIds.has(id));
+  }
+  return [...new Set([...selectedItemIds, ...itemIds])];
+}
+
 export function pruneDatabaseRowSelection(
   selectedItemIds: string[],
   visibleItems: ContentDatabaseItem[],
@@ -6253,6 +6298,7 @@ function DatabaseTableView({
   calculations,
   onCalculationChange,
   onToggleRowSelection,
+  onSetRowsSelection,
   onToggleAllRowsSelection,
   onClearSelection,
   onRemoveSelection,
@@ -6331,6 +6377,7 @@ function DatabaseTableView({
     calculation: DatabaseColumnCalculation | null,
   ) => void;
   onToggleRowSelection: (itemId: string) => void;
+  onSetRowsSelection: (itemIds: string[], selected: boolean) => void;
   onToggleAllRowsSelection: () => void;
   onClearSelection: () => void;
   onRemoveSelection: (itemIds: string[]) => void;
@@ -6404,7 +6451,7 @@ function DatabaseTableView({
     databaseDocumentId,
     { errorNotification: "caller" },
   );
-  const updateItems = useUpdateDatabaseItems(databaseDocumentId);
+  const updateItems = useUpdateDatabaseItems(databaseDocumentId, databaseId);
   const removeItems = useRemoveDatabaseItems(databaseDocumentId);
   const [draggedItemId, setDraggedItemId] = useState<string | null>(null);
   const [dropTargetItemId, setDropTargetItemId] = useState<string | null>(null);
@@ -6730,7 +6777,35 @@ function DatabaseTableView({
   // redraw every row; pass rows these instead.
   const onRowDragHandlePointerDown = useStableCallback(startRowDrag);
   const onRowToggleCheckbox = useStableCallback(toggleCheckboxCell);
-  const onRowToggleSelected = useStableCallback(onToggleRowSelection);
+  const selectionAnchorRef = useRef<DatabaseDisplayedRow | null>(null);
+  function toggleRowSelection(
+    itemId: string,
+    extend = false,
+    groupId: string | null = null,
+  ) {
+    const anchor = selectionAnchorRef.current;
+    const target = { itemId, groupId };
+    selectionAnchorRef.current = target;
+    if (!extend || !anchor || selectedCount === 0) {
+      onToggleRowSelection(itemId);
+      return;
+    }
+    const displayedRows = grouped
+      ? groups.flatMap((group) =>
+          databaseGroupIsCollapsed(collapsedGroupIds, group.id)
+            ? []
+            : group.items.map((item) => ({
+                itemId: item.id,
+                groupId: group.id,
+              })),
+        )
+      : items.map((item) => ({ itemId: item.id, groupId: null }));
+    onSetRowsSelection(
+      databaseRowSelectionRange(displayedRows, anchor, target),
+      !selectedIdSet.has(itemId),
+    );
+  }
+  const onRowToggleSelected = useStableCallback(toggleRowSelection);
   const onRowPreview = useStableCallback(onPreview);
   const onRowDeletedPreview = useStableCallback(onDeletedPreviewItem);
   const onRowTitleEditStarted = useStableCallback(onTitleFocusHandled);
@@ -6834,27 +6909,45 @@ function DatabaseTableView({
         return {
           target,
           before: cachedDocumentPropertyState(queryClient, target),
-          run: startDocumentPropertySave(queryClient, target, {
-            optimistic: false,
-          }),
+          run: startDocumentPropertySave(queryClient, target),
         };
       });
       try {
-        const response = await updateItems.mutateAsync({
-          databaseId,
-          itemIds: selectedSnapshot.map((item) => item.id),
-          propertyId: property.definition.id,
-          value: operation.value,
-        });
+        const batches = await Promise.allSettled(
+          databaseRowBatches(selectedSnapshot).map((batch) =>
+            updateItems.mutateAsync({
+              databaseId,
+              itemIds: batch.map((item) => item.id),
+              propertyId: property.definition.id,
+              value: operation.value,
+            }),
+          ),
+        );
+        const refused = batches.find((batch) => batch.status === "rejected");
+        if (refused && batches.every((batch) => batch.status === "rejected")) {
+          throw refused.reason;
+        }
+        const responses = batches.flatMap((batch) =>
+          batch.status === "fulfilled" ? [batch.value] : [],
+        );
+        const updatedCount = responses.reduce(
+          (count, response) => count + response.updated,
+          0,
+        );
+        const failedCount = selectedSnapshot.length - updatedCount;
         const samePage = !changes.some((change) => change.run.leftPage());
         const generations = new Map(
-          response.results
+          responses
+            .flatMap((response) => response.results)
             .filter((result) => result.success)
             .map((result) => [result.documentId, result.generation]),
         );
         const savedChanges = changes.filter((change) =>
           generations.has(change.target.documentId),
         );
+        for (const change of changes) {
+          if (!generations.has(change.target.documentId)) change.run.failed();
+        }
         if (
           samePage &&
           savedChanges.some(
@@ -6891,19 +6984,13 @@ function DatabaseTableView({
             },
           );
         }
-        await queryClient.invalidateQueries({
-          queryKey: [
-            "action",
-            "get-content-database",
-            { documentId: databaseDocumentId },
-          ],
-        });
-        if (response.failed > 0) {
+        if (failedCount > 0) {
           toast.error(dbText("failedToUpdateEverySelectedRow"), {
-            description: `${response.updated} updated, ${response.failed} failed.`,
+            description: `${updatedCount} updated, ${failedCount} failed.`,
           });
         }
       } catch (err) {
+        for (const change of changes) change.run.failed();
         forgetDocumentPropertyChanges(queryClient);
         toast.error(dbText("failedToUpdateEverySelectedRow"), {
           description:
@@ -6915,18 +7002,16 @@ function DatabaseTableView({
       return;
     }
 
-    let updatedCount = 0;
-    let failedCount = 0;
-    await groupDocumentPropertyChanges(
+    const results = await groupDocumentPropertyChanges(
       queryClient,
       selectedSnapshot.map((item) => ({
         documentId: item.document.id,
         propertyId: property.definition.id,
       })),
-      async () => {
-        for (const item of selectedSnapshot) {
-          try {
-            await setProperty.mutateAsync({
+      () =>
+        Promise.allSettled(
+          selectedSnapshot.map((item) =>
+            setProperty.mutateAsync({
               documentId: item.document.id,
               propertyId: property.definition.id,
               value: databaseBulkPropertyValueForItem(
@@ -6934,22 +7019,14 @@ function DatabaseTableView({
                 property,
                 operation,
               ),
-            });
-            updatedCount += 1;
-          } catch {
-            failedCount += 1;
-          }
-        }
-      },
+            }),
+          ),
+        ),
     );
-
-    await queryClient.invalidateQueries({
-      queryKey: [
-        "action",
-        "get-content-database",
-        { documentId: databaseDocumentId },
-      ],
-    });
+    const failedCount = results.filter(
+      (result) => result.status === "rejected",
+    ).length;
+    const updatedCount = results.length - failedCount;
 
     if (failedCount > 0) {
       toast.error(dbText("failedToUpdateEverySelectedRow"), {
@@ -7049,7 +7126,6 @@ function DatabaseTableView({
                 }
                 removeDisabled={removeItems.isPending}
                 removesFavoriteMembership={removesFavoriteMembership}
-                updateDisabled={setProperty.isPending || updateItems.isPending}
                 onClearSelection={onClearSelection}
                 onSetPropertyValue={setSelectedPropertyValue}
                 onDuplicateSelected={() => void duplicateSelectedRows()}
@@ -14969,7 +15045,6 @@ export function DatabaseSelectionBar({
   duplicateDisabled,
   removeDisabled,
   removesFavoriteMembership,
-  updateDisabled,
   onClearSelection,
   onSetPropertyValue,
   onDuplicateSelected,
@@ -14984,7 +15059,6 @@ export function DatabaseSelectionBar({
   duplicateDisabled: boolean;
   removeDisabled: boolean;
   removesFavoriteMembership: boolean;
-  updateDisabled: boolean;
   onClearSelection: () => void;
   onSetPropertyValue: (
     property: DocumentProperty,
@@ -15000,7 +15074,7 @@ export function DatabaseSelectionBar({
           properties={properties}
           selectedCount={selectedCount}
           selectedItems={selectedItems}
-          disabled={updateDisabled || properties.length === 0}
+          disabled={properties.length === 0}
           onSetPropertyValue={onSetPropertyValue}
         />
       ) : null}
@@ -15083,12 +15157,12 @@ function DatabaseBulkEditPopover({
     setSelectedPropertyId(properties[0].definition.id);
   }, [open, properties, selectedProperty]);
 
-  async function applyValue(
+  function applyValue(
     property: DocumentProperty,
     operation: DatabaseBulkPropertyValueOperation,
   ) {
-    await onSetPropertyValue(property, operation);
     setOpen(false);
+    return onSetPropertyValue(property, operation);
   }
 
   return (
@@ -16629,11 +16703,19 @@ function DatabaseGroupedTableSection({
     item: ContentDatabaseItem,
     property: DocumentProperty,
   ) => Promise<void>;
-  onToggleRowSelection: (itemId: string) => void;
+  onToggleRowSelection: (
+    itemId: string,
+    extend: boolean | undefined,
+    groupId: string,
+  ) => void;
   onPreview: (item: ContentDatabaseItem) => void;
   onDeletedPreviewItem: (item: ContentDatabaseItem) => boolean;
   onOpenPage: (item: ContentDatabaseItem) => void;
 }) {
+  const onToggleSelected = useStableCallback(
+    (itemId: string, extend?: boolean) =>
+      onToggleRowSelection(itemId, extend, group.id),
+  );
   return (
     <section>
       <DatabaseGroupHeader
@@ -16665,7 +16747,7 @@ function DatabaseGroupedTableSection({
               columnWrapOverrides={columnWrapOverrides}
               rowDensity={rowDensity}
               onToggleCheckbox={onToggleCheckbox}
-              onToggleSelected={onToggleRowSelection}
+              onToggleSelected={onToggleSelected}
               onPreview={onPreview}
               onDeletedPreviewItem={onDeletedPreviewItem}
               onTitleEditStarted={onTitleFocusHandled}
@@ -16787,7 +16869,7 @@ const DatabaseTableRow = memo(function DatabaseTableRow({
     item: ContentDatabaseItem,
     property: DocumentProperty,
   ) => Promise<void>;
-  onToggleSelected: (itemId: string) => void;
+  onToggleSelected: (itemId: string, extend?: boolean) => void;
   onPreview: (item: ContentDatabaseItem) => void;
   onDeletedPreviewItem: (item: ContentDatabaseItem) => boolean;
   onTitleEditStarted: () => void;
@@ -16827,7 +16909,7 @@ const DatabaseTableRow = memo(function DatabaseTableRow({
             checked={selected}
             quietUntilHover
             label={`${selected ? "Deselect" : "Select"} ${item.document.title || "Untitled"}`}
-            onToggle={() => onToggleSelected(item.id)}
+            onToggle={({ shiftKey }) => onToggleSelected(item.id, shiftKey)}
           />
           {canDragRow && onDragHandlePointerDown ? (
             <button

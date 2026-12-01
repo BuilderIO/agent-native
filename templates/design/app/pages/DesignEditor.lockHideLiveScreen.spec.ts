@@ -16,16 +16,16 @@ function runtimeHeroNode() {
 }
 
 describe("lock/hide attribute writes against a route URL", () => {
-  it("corrupts the stored URL when a runtime node is written into it", () => {
-    const corrupted = setCodeLayerAttributeInHtml(
-      ROUTE_URL,
-      runtimeHeroNode(),
-      "data-agent-native-locked",
-      "true",
-    );
-    expect(corrupted).not.toBe(ROUTE_URL);
-    expect(corrupted).toContain('data-agent-native-locked="true"');
-    expect(corrupted).not.toContain("/about");
+  // oracle-change: the writer now refuses content that does not hold the node instead of corrupting it
+  it("refuses to write a runtime node into the stored route URL", () => {
+    expect(
+      setCodeLayerAttributeInHtml(
+        ROUTE_URL,
+        runtimeHeroNode(),
+        "data-agent-native-locked",
+        "true",
+      ),
+    ).toBeNull();
   });
 
   it("writes cleanly when given the live snapshot instead", () => {
@@ -38,5 +38,32 @@ describe("lock/hide attribute writes against a route URL", () => {
     expect(next).toContain('data-agent-native-hidden="true"');
     expect(next).toContain("<section");
     expect(next).not.toContain("https://");
+  });
+
+  it("writes each layer of a multi-selection into its own tag", () => {
+    const html = `<div><h1 data-agent-native-node-id="a">A</h1><p data-agent-native-node-id="b">B</p></div>`;
+    const nodes = buildCodeLayerProjection(html).nodes;
+    const [a, b] = ["a", "b"].map((id) =>
+      nodes.find(
+        (node) => node.dataAttributes["data-agent-native-node-id"] === id,
+      ),
+    );
+    if (!a || !b) throw new Error("projection lost a node");
+    const first = setCodeLayerAttributeInHtml(
+      html,
+      a,
+      "data-agent-native-hidden",
+      "true",
+    );
+    if (first === null) throw new Error("first write refused");
+    const both = setCodeLayerAttributeInHtml(
+      first,
+      b,
+      "data-agent-native-hidden",
+      "true",
+    );
+    expect(both).toBe(
+      `<div><h1 data-agent-native-node-id="a" data-agent-native-hidden="true">A</h1><p data-agent-native-node-id="b" data-agent-native-hidden="true">B</p></div>`,
+    );
   });
 });

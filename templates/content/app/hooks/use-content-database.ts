@@ -516,7 +516,7 @@ export function applyDocumentPropertyValueToDatabaseResponse<
     relationTargets?: DocumentPropertyRelationTarget[];
   },
 ): T | undefined {
-  if (!current) return current;
+  if (!current || !Array.isArray(current.items)) return current;
   const databaseProperty =
     "properties" in current
       ? current.properties.find(
