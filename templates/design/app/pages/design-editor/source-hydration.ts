@@ -39,6 +39,7 @@ export interface SourceHydrationFile {
 
 export type SourceHydrationRead = (
   id: string,
+  signal: AbortSignal,
 ) => Promise<{ content: string; updatedAt: string }>;
 
 /** The demand and file metadata a render is about to hand the loader. */
@@ -75,6 +76,7 @@ export function admitInView(
 
 /** Keeps unrequested, failed, and genuinely empty source distinct. */
 export class SourceHydration {
+  private readonly controller = new AbortController();
   private readonly states = new Map<string, SourceHydrationState>();
   private readonly versions = new Map<string, string>();
   private readonly lru = new Map<string, number>();
@@ -375,6 +377,7 @@ export class SourceHydration {
 
   /** `low` loads a wanted source after held ones, and only within the budget. */
   request(id: string, priority: "high" | "low" = "high"): Promise<void> {
+    if (this.disposed) return Promise.resolve();
     const existing = this.pending.get(id);
     if (existing) {
       const queued = this.lowQueue.get(id);
@@ -386,7 +389,7 @@ export class SourceHydration {
       }
       return existing;
     }
-    if (!this.versions.has(id) || this.disposed) return Promise.resolve();
+    if (!this.versions.has(id)) return Promise.resolve();
     if (priority === "low" && !this.canLoad(id)) return Promise.resolve();
     const previous = this.get(id);
     if (previous.status === "ready" && !this.needsRefresh.has(id))
@@ -434,7 +437,11 @@ export class SourceHydration {
           this.active++;
           this.reading.add(id);
           void Promise.resolve()
-            .then(() => this.read(id))
+            .then(() => {
+              const { signal } = this.controller;
+              signal.throwIfAborted();
+              return this.read(id, signal);
+            })
             .then(
               (file) => {
                 if (!this.disposed && this.versions.get(id) === version) {
@@ -487,6 +494,9 @@ export class SourceHydration {
     this.disposed = true;
     for (const entry of this.queue.splice(0)) entry.cancel();
     for (const entry of [...this.lowQueue.values()]) entry.cancel();
+    this.states.clear();
+    this.lru.clear();
+    this.controller.abort();
   }
 
   private nextLow(): QueuedRead | undefined {

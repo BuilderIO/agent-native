@@ -7577,6 +7577,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var selectionGenerationAtPost = ++selectionGeneration;
     rememberLiveVisualEditOriginalStyles(el);
     var intent = e ? selectionIntentFromEvent(e) : undefined;
+    var pointerGeneration =
+      e?.isTrusted && intent?.source === "pointer"
+        ? ++pointerSelectionGeneration
+        : undefined;
     var payload = getElementInfo(el) as Record<string, unknown>;
     var effects = effectCandidatesForElement(el);
     payload.effectCandidates = effects.candidates;
@@ -7584,6 +7588,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var message: {
       type: string;
       payload: unknown;
+      selectionGeneration?: number;
       intent?: ReturnType<typeof selectionIntentFromEvent>;
       trustedPointer?: boolean;
       focusSafe?: boolean;
@@ -7591,6 +7596,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     } = {
       type: "element-select",
       payload: payload,
+      selectionGeneration: pointerGeneration,
     };
     if (intent) message.intent = intent;
     if (hostEcho) message.hostEcho = true;
@@ -7621,9 +7627,12 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           remapped.effectCandidatesTruncated = true;
         }
         (window.parent as Window).postMessage(
-          hostEcho
-            ? { type: "element-select", payload: remapped, hostEcho: true }
-            : { type: "element-select", payload: remapped },
+          {
+            type: "element-select",
+            payload: remapped,
+            selectionGeneration: pointerGeneration,
+            hostEcho: hostEcho === true || undefined,
+          },
           "*",
         );
         remapReactDocumentProvenance();
@@ -8300,6 +8309,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   var enteredContainerElement: Element | null = null;
   var hostSelectedEl: Element | null = null;
   var selectionGeneration = 0;
+  var pointerSelectionGeneration = 0;
   var selectionChromeHidden = false;
   var hoveredEl: Element | null = null;
   var measurementModifierActive = false;
@@ -29754,7 +29764,16 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
             }
             try {
               activeTextEditEl.focus();
-              collapseSelectionIntoContents(activeTextEditEl);
+              if (
+                collapseSelectionIntoContents(activeTextEditEl) &&
+                e.key.length === 1 &&
+                !e.ctrlKey &&
+                !e.metaKey &&
+                insertPlainTextAtSelection(e.key)
+              ) {
+                stopNativeInteraction(e);
+                return;
+              }
             } catch (_err) {
               /* focus/selection APIs unavailable — key is still swallowed */
             }
@@ -29796,7 +29815,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     true,
   );
   try {
-    var parentDocument = window.parent.document as Document & {
+    var parentWindow = window.parent as Window & typeof globalThis;
+    var parentDocument = parentWindow.document as Document & {
       __agentNativeDesignModifierListeners?: WeakMap<
         Window,
         { cleanup: () => void }
@@ -29804,7 +29824,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     };
     var modifierListenerWindows =
       parentDocument.__agentNativeDesignModifierListeners ||
-      new WeakMap<Window, { cleanup: () => void }>();
+      new parentWindow.WeakMap<Window, { cleanup: () => void }>();
     parentDocument.__agentNativeDesignModifierListeners =
       modifierListenerWindows;
     modifierListenerWindows.get(window)?.cleanup();
@@ -30463,13 +30483,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
 
     var emptyProgrammaticRefocusScheduled = false;
     function refocusEmptyProgrammaticEdit() {
-      if (
-        emptyProgrammaticRefocusScheduled ||
-        !isTextCreation ||
-        (target.textContent || "").trim()
-      ) {
+      if (!isTextCreation || (target.textContent || "").trim()) {
         return false;
       }
+      if (emptyProgrammaticRefocusScheduled) return true;
       emptyProgrammaticRefocusScheduled = true;
       window.setTimeout(function () {
         emptyProgrammaticRefocusScheduled = false;
@@ -30808,7 +30825,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       pendingBeginTextEdit.force = pendingBeginTextEdit.force || force;
       pendingBeginTextEdit.isTextCreation ||= isTextCreation;
       pendingBeginTextEdit.deadline = Date.now() + PENDING_BEGIN_TEXT_EDIT_MS;
-      if (insertText) pendingBeginTextEdit.buffer += insertText;
+      if (insertText)
+        pendingBeginTextEdit.buffer = insertText + pendingBeginTextEdit.buffer;
       if (commitImmediately) pendingBeginTextEdit.commitImmediately = true;
       return;
     }
@@ -31425,6 +31443,18 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         postTextEditPending(nodeId, true);
         return;
       }
+      if (
+        pendingBeginTextEdit?.nodeId === nodeId &&
+        sameBeginTextEditRepeat(
+          pendingBeginTextEdit.repeat,
+          beginTextEditRepeat,
+        )
+      ) {
+        beginInsertText += pendingBeginTextEdit.buffer;
+        beginCommitImmediately ||= pendingBeginTextEdit.commitImmediately;
+        forceBeginTextEdit ||= pendingBeginTextEdit.force;
+        isTextCreation ||= pendingBeginTextEdit.isTextCreation;
+      }
       cancelPendingBeginTextEdit();
       activateProgrammaticTextEdit(textTarget, forceBeginTextEdit, {
         isTextCreation,
@@ -31868,6 +31898,13 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       }
       if (!target) return;
       var selectionChangedByHost = target !== selectedEl;
+      if (
+        selectionChangedByHost &&
+        typeof e.data.afterSelectionGeneration === "number" &&
+        e.data.afterSelectionGeneration < pointerSelectionGeneration
+      ) {
+        return;
+      }
       if (
         suspendedTextEditRange &&
         !matchesExactSelectorList(suspendedTextEditRange.target, candidates)

@@ -714,7 +714,8 @@ declare var __INTERACTION_MODE__: boolean;
       e.ctrlKey ||
       e.altKey ||
       e.shiftKey ||
-      isTypingTarget(e.target)
+      isTypingTarget(e.target) ||
+      document.querySelector("[data-agent-native-text-editing]")
     ) {
       return;
     }

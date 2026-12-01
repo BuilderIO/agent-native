@@ -7039,13 +7039,15 @@ export const editorChromeBridgeScript: string = `"use strict";
       var selectionGenerationAtPost = ++selectionGeneration;
       rememberLiveVisualEditOriginalStyles(el);
       var intent = e ? selectionIntentFromEvent(e) : void 0;
+      var pointerGeneration = e?.isTrusted && intent?.source === "pointer" ? ++pointerSelectionGeneration : void 0;
       var payload = getElementInfo(el);
       var effects = effectCandidatesForElement(el);
       payload.effectCandidates = effects.candidates;
       if (effects.truncated) payload.effectCandidatesTruncated = true;
       var message = {
         type: "element-select",
-        payload
+        payload,
+        selectionGeneration: pointerGeneration
       };
       if (intent) message.intent = intent;
       if (hostEcho) message.hostEcho = true;
@@ -7066,7 +7068,12 @@ export const editorChromeBridgeScript: string = `"use strict";
             remapped.effectCandidatesTruncated = true;
           }
           window.parent.postMessage(
-            hostEcho ? { type: "element-select", payload: remapped, hostEcho: true } : { type: "element-select", payload: remapped },
+            {
+              type: "element-select",
+              payload: remapped,
+              selectionGeneration: pointerGeneration,
+              hostEcho: hostEcho === true || void 0
+            },
             "*"
           );
           remapReactDocumentProvenance();
@@ -7565,6 +7572,7 @@ export const editorChromeBridgeScript: string = `"use strict";
     var enteredContainerElement = null;
     var hostSelectedEl = null;
     var selectionGeneration = 0;
+    var pointerSelectionGeneration = 0;
     var selectionChromeHidden = false;
     var hoveredEl = null;
     var measurementModifierActive = false;
@@ -23566,7 +23574,10 @@ export const editorChromeBridgeScript: string = `"use strict";
               }
               try {
                 activeTextEditEl.focus();
-                collapseSelectionIntoContents(activeTextEditEl);
+                if (collapseSelectionIntoContents(activeTextEditEl) && e.key.length === 1 && !e.ctrlKey && !e.metaKey && insertPlainTextAtSelection(e.key)) {
+                  stopNativeInteraction(e);
+                  return;
+                }
               } catch (_err) {
               }
               e.stopPropagation();
@@ -23606,8 +23617,9 @@ export const editorChromeBridgeScript: string = `"use strict";
       true
     );
     try {
-      var parentDocument = window.parent.document;
-      var modifierListenerWindows = parentDocument.__agentNativeDesignModifierListeners || /* @__PURE__ */ new WeakMap();
+      var parentWindow = window.parent;
+      var parentDocument = parentWindow.document;
+      var modifierListenerWindows = parentDocument.__agentNativeDesignModifierListeners || new parentWindow.WeakMap();
       parentDocument.__agentNativeDesignModifierListeners = modifierListenerWindows;
       modifierListenerWindows.get(window)?.cleanup();
       var onParentModifierKeyDown = function(e) {
@@ -24125,9 +24137,10 @@ export const editorChromeBridgeScript: string = `"use strict";
       finishActiveTextEdit = finish;
       var emptyProgrammaticRefocusScheduled = false;
       function refocusEmptyProgrammaticEdit() {
-        if (emptyProgrammaticRefocusScheduled || !isTextCreation || (target.textContent || "").trim()) {
+        if (!isTextCreation || (target.textContent || "").trim()) {
           return false;
         }
+        if (emptyProgrammaticRefocusScheduled) return true;
         emptyProgrammaticRefocusScheduled = true;
         window.setTimeout(function() {
           emptyProgrammaticRefocusScheduled = false;
@@ -24372,7 +24385,8 @@ export const editorChromeBridgeScript: string = `"use strict";
         pendingBeginTextEdit.force = pendingBeginTextEdit.force || force;
         pendingBeginTextEdit.isTextCreation || (pendingBeginTextEdit.isTextCreation = isTextCreation);
         pendingBeginTextEdit.deadline = Date.now() + PENDING_BEGIN_TEXT_EDIT_MS;
-        if (insertText) pendingBeginTextEdit.buffer += insertText;
+        if (insertText)
+          pendingBeginTextEdit.buffer = insertText + pendingBeginTextEdit.buffer;
         if (commitImmediately) pendingBeginTextEdit.commitImmediately = true;
         return;
       }
@@ -24908,6 +24922,15 @@ export const editorChromeBridgeScript: string = `"use strict";
           postTextEditPending(nodeId, true);
           return;
         }
+        if (pendingBeginTextEdit?.nodeId === nodeId && sameBeginTextEditRepeat(
+          pendingBeginTextEdit.repeat,
+          beginTextEditRepeat
+        )) {
+          beginInsertText += pendingBeginTextEdit.buffer;
+          beginCommitImmediately || (beginCommitImmediately = pendingBeginTextEdit.commitImmediately);
+          forceBeginTextEdit || (forceBeginTextEdit = pendingBeginTextEdit.force);
+          isTextCreation || (isTextCreation = pendingBeginTextEdit.isTextCreation);
+        }
         cancelPendingBeginTextEdit();
         activateProgrammaticTextEdit(textTarget, forceBeginTextEdit, {
           isTextCreation
@@ -25273,6 +25296,9 @@ export const editorChromeBridgeScript: string = `"use strict";
         }
         if (!target) return;
         var selectionChangedByHost = target !== selectedEl;
+        if (selectionChangedByHost && typeof e.data.afterSelectionGeneration === "number" && e.data.afterSelectionGeneration < pointerSelectionGeneration) {
+          return;
+        }
         if (suspendedTextEditRange && !matchesExactSelectorList(suspendedTextEditRange.target, candidates)) {
           clearSuspendedTextEditRange();
         }

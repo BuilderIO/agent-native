@@ -48,11 +48,11 @@ export function useDesignSourceHydration(
       setLoader(null);
       return;
     }
-    const next = new SourceHydration(async (fileId) => {
+    const next = new SourceHydration(async (fileId, signal) => {
       const result = await callAction<SourceReadResult>(
         "get-design",
         { id: designId, fileId },
-        { method: "GET" },
+        { method: "GET", signal },
       );
       const file = result.files.find((entry) => entry.id === fileId);
       if (!file || typeof file.content !== "string") {

@@ -140,6 +140,47 @@ describe("SourceHydration", () => {
     await loader.request("b");
     expect(read).toHaveBeenCalledOnce();
   });
+  it("drops cached bodies and aborts in-flight reads when the loader is disposed", async () => {
+    let signal: AbortSignal | undefined;
+    let finish: (() => void) | undefined;
+    const read = vi.fn(
+      (_id: string, readSignal?: AbortSignal) =>
+        new Promise<{ content: string; updatedAt: string }>(
+          (resolve, reject) => {
+            signal = readSignal;
+            readSignal?.addEventListener(
+              "abort",
+              () => reject(readSignal.reason),
+              {
+                once: true,
+              },
+            );
+            finish = () => resolve({ content: "late", updatedAt: "1" });
+          },
+        ),
+    );
+    const loader = new SourceHydration(read, () => {}, 1);
+    loader.sync([
+      { id: "cached", updatedAt: "1" },
+      { id: "pending", updatedAt: "1" },
+    ]);
+    loader.prime("cached", { content: "cached HTML", updatedAt: "1" });
+    const pending = loader.request("pending");
+    await vi.waitFor(() => expect(read).toHaveBeenCalledOnce());
+    expect(loader.get("cached").status).toBe("ready");
+
+    try {
+      loader.dispose();
+      expect(loader.get("cached")).toEqual({ status: "unloaded" });
+      expect(signal?.aborted).toBe(true);
+      await pending;
+      expect(loader.get("pending")).toEqual({ status: "unloaded" });
+    } finally {
+      finish?.();
+      await pending;
+    }
+  });
+
   it("bounds concurrent reads and releases queued demand", async () => {
     const releases: Array<() => void> = [];
     let active = 0;
@@ -829,6 +870,9 @@ it("rejects a queued source lease when its editor unmounts", async () => {
   });
   await outcome;
   expect(callAction).toHaveBeenCalledTimes(4);
+  for (const [, , options] of callAction.mock.calls) {
+    expect(options.signal?.aborted).toBe(true);
+  }
   releases.forEach((release) => release());
   await Promise.all(active);
 });
