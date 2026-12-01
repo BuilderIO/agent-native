@@ -1436,6 +1436,8 @@ export interface ActionEntry {
   mcpScript?: "read" | "write";
   /** See `mcpScriptWrite` in `defineAction`. */
   mcpScriptWrite?: import("../action.js").McpScriptWriteContract;
+  /** See `mcpScriptApproval` in `defineAction`. */
+  mcpScriptApproval?: import("../action.js").McpScriptApprovalContract;
   mcpOutputContract?: import("../action-output-contract.js").ActionMcpOutputContract;
   /** Hints the framework supplies for an action that declares none, such as a
    *  file a dev server discovers. MCP advertises them only when

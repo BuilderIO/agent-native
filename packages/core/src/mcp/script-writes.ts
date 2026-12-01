@@ -36,6 +36,7 @@ import {
   type McpActionCallOutcome,
   redactEmbedCredentials,
 } from "./execute-action-call.js";
+import { listScriptRunApprovals } from "./script-approval-store.js";
 import {
   insertPendingScriptWrite,
   listDueScriptOutbox,
@@ -94,12 +95,13 @@ export type ScriptWriteBegin =
 export interface ScriptWriteGate {
   readonly owner: ScriptRunOwner;
   begin(call: ScriptWriteCall): Promise<ScriptWriteBegin>;
-  /** Settles the ledger row and delivers what a commit owes. Never throws. */
+  /** Settles the ledger row and delivers what a commit owes, and returns
+   *  the effect it recorded. Never throws. */
   settle(
     ticket: ScriptWriteTicket,
     outcome: McpActionCallOutcome,
     response: { status: ScriptCallResponse; code?: string },
-  ): Promise<void>;
+  ): Promise<Exclude<ScriptWriteEffect, "pending">>;
   /** Settles a write that passed the gate and was never run. Never throws. */
   abandon(ticket: ScriptWriteTicket): Promise<void>;
   /** Records a policy denial in the run's ledger. Throws when it cannot. */
@@ -110,6 +112,25 @@ export interface ScriptWriteGate {
     reason: string;
     args: unknown;
   }): Promise<void>;
+  /** The rows the run holds, to carry across a pause; taken when no write
+   *  is running. */
+  snapshot(): ScriptWriteGateSnapshot;
+}
+
+/** What a paused run's writes hold, restored when it resumes, so a resume
+ *  never frees rows a committed write holds or charges a receipt twice. */
+export interface ScriptWriteGateSnapshot {
+  reserved: number;
+  reservations: Array<[string, { rows: number; kept: boolean }]>;
+}
+
+function isGateSnapshot(value: unknown): value is ScriptWriteGateSnapshot {
+  if (typeof value !== "object" || value === null) return false;
+  const snapshot = value as Record<string, unknown>;
+  return (
+    typeof snapshot.reserved === "number" &&
+    Array.isArray(snapshot.reservations)
+  );
 }
 
 export interface ScriptWriteGateOptions {
@@ -121,6 +142,8 @@ export interface ScriptWriteGateOptions {
   /** Read before each write, so turning writes off stops the next one. */
   writesEnabled: () => boolean;
   now?: () => number;
+  /** What a paused run held, from `snapshot`. */
+  restore?: unknown;
 }
 
 interface Reservation {
@@ -158,6 +181,15 @@ export function createScriptWriteGate(
   const { owner } = options;
   let reserved = 0;
   const reservations = new Map<string, Reservation>();
+  if (options.restore !== undefined) {
+    if (!isGateSnapshot(options.restore)) {
+      throw new TypeError("A paused run's write budget could not be read.");
+    }
+    reserved = options.restore.reserved;
+    for (const [key, held] of options.restore.reservations) {
+      reservations.set(key, { rows: held.rows, holders: 0, kept: held.kept });
+    }
+  }
   const audits = new WeakMap<ScriptWriteTicket, RecordActionAuditInput[]>();
   let queue: Promise<unknown> = Promise.resolve();
   const serially = <T>(step: () => Promise<T>): Promise<T> => {
@@ -323,7 +355,7 @@ export function createScriptWriteGate(
         console.error(
           `[mcp] Could not settle a script write's ledger row: ${describeThrownForLog(error)}`,
         );
-        return;
+        return effect;
       }
       if (outbox.length > 0) {
         await deliverScriptOutbox(owner.appId, {
@@ -331,6 +363,7 @@ export function createScriptWriteGate(
           now: now(),
         });
       }
+      return effect;
     },
 
     async abandon(ticket) {
@@ -355,6 +388,13 @@ export function createScriptWriteGate(
     },
 
     recordDenial: (denial) => recordScriptDenialRow(owner, denial, now()),
+
+    snapshot: () => ({
+      reserved,
+      reservations: [...reservations]
+        .filter(([, held]) => held.kept || held.holders > 0)
+        .map(([key, held]) => [key, { rows: held.rows, kept: held.kept }]),
+    }),
   };
 }
 
@@ -840,7 +880,12 @@ export async function mcpScriptRunStatusResult(
       orgId,
       isOrgAdmin,
     });
-    if (calls.length === 0) {
+    const approvals = await listScriptRunApprovals(appId, runId, {
+      email,
+      orgId,
+      isOrgAdmin,
+    });
+    if (calls.length === 0 && approvals.length === 0) {
       return {
         content: text(
           `No run ${runId} with writes or refused calls is visible to you.`,
@@ -848,7 +893,15 @@ export async function mcpScriptRunStatusResult(
         isError: true,
       };
     }
-    return { content: text(JSON.stringify({ runId, calls }, null, 2)) };
+    return {
+      content: text(
+        JSON.stringify(
+          { runId, calls, ...(approvals.length > 0 ? { approvals } : {}) },
+          null,
+          2,
+        ),
+      ),
+    };
   } catch (error) {
     console.error(
       `[mcp] Could not read a script run's ledger: ${describeThrownForLog(error)}`,

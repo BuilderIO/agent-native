@@ -1,10 +1,25 @@
-import type { HostFunctions, Runner, RunError as RunErrorClass } from "run";
+import type {
+  ContinuationStorage,
+  HostFunctionContext,
+  HostFunctions,
+  Runner,
+  RunError as RunErrorClass,
+  RunLimits,
+  RunResolution,
+} from "run";
 
 import { isMcpReadOnlyTool } from "../action-call-classification.js";
 import { runOutsideActionInvocation } from "../action-frame.js";
 import {
   type ActionRunContext,
+  actionCallIntent,
+  isMcpScriptApprovalContract,
   isMcpScriptWriteContract,
+  isReversibleWriteInlineApprovalAction,
+  type McpScriptApprovalChange,
+  type McpScriptReadNote,
+  type PreparedActionCall,
+  preparedCallArguments,
   semanticInputSchema,
 } from "../action.js";
 import type { ActionEntry } from "../agent/production-agent.js";
@@ -18,6 +33,17 @@ import {
   redactEmbedCredentials,
   toJsonData,
 } from "./execute-action-call.js";
+import { SCRIPT_APPROVAL_TTL_MS } from "./script-approval-store.js";
+import {
+  isScriptPausedCallPayload,
+  SCRIPT_APPROVAL_MAX_CALLS,
+  SCRIPT_APPROVAL_MAX_ROUNDS,
+  SCRIPT_READ_NOTES_MAX,
+  type McpScriptRunState,
+  type ScriptApprovalResolution,
+  type ScriptPausedCallPayload,
+  type ScriptReadRecord,
+} from "./script-approvals.js";
 import {
   actionRecordsInputs,
   type ScriptWriteGate,
@@ -62,6 +88,7 @@ export const MCP_SCRIPT_LIMITS = Object.freeze({
   calls: 64,
   /** Calls a script may have started and not yet settled. */
   inFlightCalls: 8,
+  approvalInFlightCalls: 25,
   /** The JSON bytes of every value delivered into the script, summed. */
   readBytes: 8 * 1024 * 1024,
   /** The JSON bytes of one value delivered into the script. */
@@ -166,7 +193,7 @@ export type McpScriptCallPolicy =
 export function mcpScriptCallPolicy(
   name: string,
   entry: ActionEntry,
-  options: { writes?: boolean } = {},
+  options: McpScriptCatalogOptions = {},
 ): McpScriptCallPolicy {
   if (NESTED_EXECUTORS.has(name)) {
     return { allowed: false, reason: "nested-executor" };
@@ -184,6 +211,11 @@ export function mcpScriptCallPolicy(
   ) {
     return { allowed: false, reason: "mutating" };
   }
+  if (isMcpScriptApprovalAction(entry)) {
+    return options.approvals === true
+      ? { allowed: true }
+      : { allowed: false, reason: "needs-approval" };
+  }
   if (
     (entry.needsApproval !== undefined && entry.needsApproval !== false) ||
     entry.publicAgent?.isConsequential === true
@@ -193,9 +225,35 @@ export function mcpScriptCallPolicy(
   return { allowed: true };
 }
 
+/** What a catalog may hold beyond reads. */
+export interface McpScriptCatalogOptions {
+  /** Script writes are on for this caller. */
+  writes?: boolean;
+  /** This connection can ask the person about paused calls, so a write that
+   *  asks for approval and opts in with `mcpScriptApproval` is callable. */
+  approvals?: boolean;
+}
+
 /** A scriptable write, which runs through the script ledger. */
 export function isMcpScriptWrite(entry: ActionEntry): boolean {
   return entry.mcpScript === "write";
+}
+
+/**
+ * A script write that asks for approval and opted in to pausing for it. One
+ * that needs a user turn, the review page or is consequential never qualifies,
+ * whatever it declares.
+ */
+export function isMcpScriptApprovalAction(entry: ActionEntry): boolean {
+  return (
+    entry.mcpScript === "write" &&
+    isMcpScriptWriteContract(entry.mcpScriptWrite) &&
+    isMcpScriptApprovalContract(entry.mcpScriptApproval) &&
+    entry.userTurn === undefined &&
+    entry.requiresUserTurn !== true &&
+    entry.approvalProof !== "review-page" &&
+    entry.publicAgent?.isConsequential !== true
+  );
 }
 
 /** `get-document` → `getDocument`; a leading digit gets an underscore. */
@@ -217,6 +275,8 @@ export interface McpScriptCatalog {
   readonly collisions: ReadonlyMap<string, readonly string[]>;
   /** Writes are on for this catalog, so its write actions are callable. */
   readonly writes: boolean;
+  /** Paused approvals are on for this catalog. */
+  readonly approvals: boolean;
   /** Some callable write can remove or overwrite data. */
   readonly destructive: boolean;
 }
@@ -229,12 +289,15 @@ export interface McpScriptCatalog {
  */
 export function buildMcpScriptCatalog(
   reachable: Record<string, ActionEntry>,
-  options: { writes?: boolean } = {},
+  options: McpScriptCatalogOptions = {},
 ): McpScriptCatalog {
   const writes = options.writes === true;
+  const approvals = writes && options.approvals === true;
   const byName = new Map<string, Array<[string, ActionEntry]>>();
   for (const [name, entry] of Object.entries(reachable)) {
-    if (!mcpScriptCallPolicy(name, entry, { writes }).allowed) continue;
+    if (!mcpScriptCallPolicy(name, entry, { writes, approvals }).allowed) {
+      continue;
+    }
     const fn = mcpScriptFunctionName(name);
     if (!fn) continue;
     byName.set(fn, [...(byName.get(fn) ?? []), [name, entry]]);
@@ -259,6 +322,7 @@ export function buildMcpScriptCatalog(
     actions: Object.freeze(actions),
     collisions,
     writes,
+    approvals,
     destructive: Object.values(actions).some(
       (entry) => entry.mcpScriptWrite?.destructive === true,
     ),
@@ -284,6 +348,7 @@ export function explainMcpScriptDenial(
   for (const [name, entry] of named) {
     const policy = mcpScriptCallPolicy(name, entry, {
       writes: catalog.writes,
+      approvals: catalog.approvals,
     });
     if (!policy.allowed) return { action: name, reason: policy.reason };
   }
@@ -691,6 +756,13 @@ export function mcpScriptDeclaration(
       `changes data${entry.mcpScriptWrite?.destructive === true ? ", and can remove or overwrite it" : ""}: recorded before it runs, and its rows count against the script's write budget`,
     );
   }
+  if (isMcpScriptApprovalAction(entry)) {
+    notes.splice(
+      1,
+      0,
+      `may ask the person to approve it: start these calls together with Promise.all, so one prompt covers them (at most ${SCRIPT_APPROVAL_MAX_CALLS}); a call that is not approved throws with code "approval_denied"`,
+    );
+  }
   return [
     `  /** ${commentText(description)} (tool "${actionName}") */`,
     ...notes.map((note) => `  // ${note}`),
@@ -783,6 +855,12 @@ export function mcpScriptToolDescriptors(catalog: McpScriptCatalog): Array<{
     const entry = scriptCatalogEntry(catalog, action);
     return entry !== undefined && isMcpScriptWrite(entry);
   });
+  const asks =
+    catalog.approvals &&
+    [...catalog.byFunction.values()].some((action) => {
+      const entry = scriptCatalogEntry(catalog, action);
+      return entry !== undefined && isMcpScriptApprovalAction(entry);
+    });
   const status = catalog.writes
     ? [
         {
@@ -817,8 +895,13 @@ export function mcpScriptToolDescriptors(catalog: McpScriptCatalog): Array<{
         "The code is the body of an async function: use `await`, then `return` a value. `console.log`, `info`, `warn`, `error` and `debug` output comes back as `logs`.",
         "Each `api` call resolves to the action's full result, with the same identity, access checks and redaction as calling it directly. A refused or failed call throws an Error with `code` and `message`; catch it to carry on. The result lists every call the script made.",
         writes
-          ? `Limits: ${limits.calls} calls, ${limits.inFlightCalls} at once, ${limits.readBytes / (1024 * 1024)} MB of results read, ${limits.timeoutMs / 1000} s, ${limits.sourceBytes / 1024} KB of code. No network, files, timers or imports. A function that changes data is recorded before it runs, and the rows it can change count against the script's write budget; a write past the budget is refused before it runs. Await every write. If a script stops before a write's result comes back, ${MCP_SCRIPT_STATUS_TOOL} says what the write did. BigInt values come back as strings ending in "n".`
+          ? `Limits: ${limits.calls} calls, ${asks ? limits.approvalInFlightCalls : limits.inFlightCalls} at once, ${limits.readBytes / (1024 * 1024)} MB of results read, ${limits.timeoutMs / 1000} s, ${limits.sourceBytes / 1024} KB of code. No network, files, timers or imports. A function that changes data is recorded before it runs, and the rows it can change count against the script's write budget; a write past the budget is refused before it runs. Await every write. If a script stops before a write's result comes back, ${MCP_SCRIPT_STATUS_TOOL} says what the write did. BigInt values come back as strings ending in "n".`
           : `Limits: ${limits.calls} calls, ${limits.inFlightCalls} at once, ${limits.readBytes / (1024 * 1024)} MB of results read, ${limits.timeoutMs / 1000} s, ${limits.sourceBytes / 1024} KB of code. No network, files, timers or imports. Scripts can only read; call other tools directly. BigInt values come back as strings ending in "n".`,
+        ...(asks
+          ? [
+              `Some functions ask the person to approve their changes. Their calls pause, and every such call the script has started when it can go no further is asked about in one prompt, at most ${SCRIPT_APPROVAL_MAX_CALLS} per prompt and ${SCRIPT_APPROVAL_MAX_ROUNDS} prompts per script. Start them together, as \`await Promise.all(rows.map((row) => api.fn(row)))\`, not one \`await\` at a time in a loop, which asks once per change. Approved calls then run and resolve; one that is turned down throws with code "approval_denied", and one whose data changed while the person decided throws with code "data_changed".`,
+            ]
+          : []),
         `The returned value comes back in a reply of at most ${limits.resultChars.toLocaleString("en-US")} characters, together with the list of calls; past that it is cut and you have to run the script again. Return the fields you will use, not whole results: \`return items.map((item) => ({ id: item.id, title: item.title }));\``,
         `Call ${MCP_SCRIPT_SEARCH_TOOL} for exact argument and result types.`,
         catalog.byFunction.size > 0
@@ -1035,17 +1118,32 @@ export type McpScriptErrorCode =
   | "script_detached_call"
   | "script_result_too_large"
   | "script_result_unserializable"
-  | "script_failed";
+  | "script_failed"
+  | "approval_required"
+  | "approval_not_asked"
+  | "approval_round_limit"
+  | "approval_invalid"
+  | "approval_expired"
+  | "approval_revoked"
+  | "script_not_resumed";
 
 /** `unfinished`: the script stopped before the call settled. A read can still
  * finish on the server after that, and so can a write, whose ledger row says
- * what it did. */
+ * what it did. `waiting`: the call paused for approval. */
 export type McpScriptCallStatus =
   | "completed"
   | "failed"
   | "denied"
   | "refused"
-  | "unfinished";
+  | "unfinished"
+  | "waiting";
+
+/** What became of a change, as the run record keeps it. */
+export type McpScriptChangeState =
+  | "committed"
+  | "not-applied"
+  | "waiting"
+  | "unknown";
 
 export interface McpScriptCallRecord {
   function: string;
@@ -1054,6 +1152,29 @@ export interface McpScriptCallRecord {
   ms: number;
   code?: string;
   message?: string;
+  /** In a script whose calls may pause for approval: the call's place among
+   *  the sandbox's calls, which its ledger row keys on. */
+  seq?: number;
+  /** For a change, in a script whose calls may pause for approval. */
+  change?: McpScriptChangeState;
+}
+
+/** Every change a run made or paused, by state, with the ledger seq of each,
+ *  kept whole however much else the reply leaves out. */
+export interface McpScriptChangeSummary {
+  committed: number[];
+  notApplied: number[];
+  waiting: number[];
+  unknown: number[];
+}
+
+/** A run stopped at a batch of calls that ask for approval. */
+export interface McpScriptPausedRun {
+  /** The stored continuation's key, which never leaves the server. */
+  continuationKey: string;
+  logicalRunId: string;
+  calls: Array<{ interruptionId: string; payload: ScriptPausedCallPayload }>;
+  state: McpScriptRunState;
 }
 
 export interface McpScriptRunPayload {
@@ -1064,6 +1185,45 @@ export interface McpScriptRunPayload {
   logs?: string[];
   logsDropped?: number;
   calls: McpScriptCallRecord[];
+  changes?: McpScriptChangeSummary;
+  /** Set only when the run paused; never part of the reply. */
+  paused?: McpScriptPausedRun;
+}
+
+/**
+ * What a script whose calls may pause for approval needs from the server.
+ * Without it, no call pauses and none of these actions is callable.
+ */
+export interface McpScriptApprovals {
+  /** Where the run's continuation is stored when it pauses. */
+  storage: ContinuationStorage;
+  /** The signed-in request's binding, which a resume must match. */
+  context: unknown;
+  /** Whether this prepared call asks for approval: true pauses it, false
+   *  runs it as any write, and text refuses it with that message. */
+  decide(
+    action: string,
+    entry: ActionEntry,
+    prepared: PreparedActionCall,
+  ): Promise<boolean | string>;
+  /** The call's changes, from its prepared arguments, read as the caller. */
+  preview(action: string, entry: ActionEntry, args: unknown): Promise<unknown>;
+  /** Present when this run resumes a paused one. */
+  resume?: McpScriptResume;
+}
+
+export interface McpScriptResume {
+  continuationKey: string;
+  /** Exactly one per paused call, each a `ScriptApprovalResolution`. */
+  resolutions: RunResolution[];
+  state: McpScriptRunState;
+  /** Moves an approved change to running; false once it has moved. */
+  start(interruptionId: string): Promise<boolean>;
+  /** Records what a change that ran, or was refused at the last step, did. */
+  settle(
+    interruptionId: string,
+    effect: "committed" | "not-applied" | "unknown",
+  ): Promise<void>;
 }
 
 export interface McpScriptDenial {
@@ -1094,6 +1254,7 @@ export interface RunMcpScriptInput {
     action: string,
     args: unknown,
     write?: ScriptWriteTicket,
+    approved?: { argumentsHash: string },
   ) => Promise<McpActionCallOutcome>;
   /** Records a policy denial; a failure to record is logged, not thrown. */
   recordDenial: (denial: McpScriptDenial) => Promise<void>;
@@ -1102,6 +1263,8 @@ export interface RunMcpScriptInput {
    * before it runs; without it a write is refused.
    */
   writes?: ScriptWriteGate;
+  /** Calls that ask for approval pause; see `McpScriptApprovals`. */
+  approvals?: McpScriptApprovals;
   runId?: string;
   signal?: AbortSignal;
   /** A shorter timeout than `MCP_SCRIPT_LIMITS.timeoutMs`; longer is ignored. */
@@ -1119,36 +1282,51 @@ let lingeringCalls = 0;
 /** Each caller's share of those two, while it has one. */
 const callerUse = new Map<string, { runs: number; lingering: number }>();
 
+const RUNNER_LIMITS: RunLimits = Object.freeze({
+  memoryLimitBytes: MCP_SCRIPT_LIMITS.memoryBytes,
+  maxStackSizeBytes: 2 * 1024 * 1024,
+  maxResultBytes: 4 * 1024 * 1024,
+  maxConsoleOutputBytes: 64 * 1024,
+  maxSourceBytes: MCP_SCRIPT_LIMITS.sourceBytes + 16 * 1024,
+  maxHostFunctionArgumentsBytes: MCP_SCRIPT_LIMITS.argumentBytes + 64 * 1024,
+  maxHostFunctionOutputBytes: MCP_SCRIPT_LIMITS.callResultBytes + 64 * 1024,
+  maxBridgeRequests: MCP_SCRIPT_LIMITS.calls + 32,
+  maxInFlightBridgeRequests: MCP_SCRIPT_LIMITS.inFlightCalls,
+});
+
+const MAX_CONTINUATION_BYTES = 16 * 1024 * 1024;
+
+const CONTINUATION_AUDIENCE = "agent-native:mcp:run-script";
+
+type RunModule = typeof import("run");
+
 let runtime:
-  | Promise<{ runner: Runner; RunError: typeof RunErrorClass }>
+  | Promise<{
+      runner: Runner;
+      RunError: typeof RunErrorClass;
+      createRunner: RunModule["createRunner"];
+      createStoredContinuationCodec: RunModule["createStoredContinuationCodec"];
+      getHostFunctionContext: RunModule["getHostFunctionContext"];
+    }>
   | undefined;
 // QuickJS is megabytes to compile, so it loads on the first script, as
 // `run-code` loads it. A failed start is not kept.
 function loadRuntime() {
   return (runtime ??= import("run")
-    .then(({ createRunner, RunError }) => ({
-      RunError,
-      runner: createRunner({
-        limits: {
-          memoryLimitBytes: MCP_SCRIPT_LIMITS.memoryBytes,
-          maxStackSizeBytes: 2 * 1024 * 1024,
-          maxResultBytes: 4 * 1024 * 1024,
-          maxConsoleOutputBytes: 64 * 1024,
-          // The prelude and wrapper add a few kilobytes to the model's code.
-          maxSourceBytes: MCP_SCRIPT_LIMITS.sourceBytes + 16 * 1024,
-          // What the sandbox sends holds a repeated part once, so it is never
-          // longer than the server's copy; the room past it is its framing.
-          maxHostFunctionArgumentsBytes:
-            MCP_SCRIPT_LIMITS.argumentBytes + 64 * 1024,
-          maxHostFunctionOutputBytes:
-            MCP_SCRIPT_LIMITS.callResultBytes + 64 * 1024,
-          // Calls past the script limit are refused by the bridge itself;
-          // this only stops a script that keeps calling after refusals.
-          maxBridgeRequests: MCP_SCRIPT_LIMITS.calls + 32,
-          maxInFlightBridgeRequests: MCP_SCRIPT_LIMITS.inFlightCalls,
-        },
+    .then(
+      ({
+        createRunner,
+        createStoredContinuationCodec,
+        getHostFunctionContext,
+        RunError,
+      }) => ({
+        RunError,
+        createRunner,
+        createStoredContinuationCodec,
+        getHostFunctionContext,
+        runner: createRunner({ limits: RUNNER_LIMITS }),
       }),
-    }))
+    )
     .catch((error: unknown) => {
       runtime = undefined;
       throw error;
@@ -1319,6 +1497,82 @@ function deniedCallArguments(args: unknown): unknown {
   }
 }
 
+function createSlots(size: number): {
+  run<T>(work: () => Promise<T>): Promise<T>;
+} {
+  let running = 0;
+  const waiting: Array<() => void> = [];
+  return {
+    async run<T>(work: () => Promise<T>): Promise<T> {
+      if (running >= size) {
+        await new Promise<void>((resolve) => waiting.push(resolve));
+      } else {
+        running += 1;
+      }
+      try {
+        return await work();
+      } finally {
+        const next = waiting.shift();
+        if (next) next();
+        else running -= 1;
+      }
+    },
+  };
+}
+
+function isReadNote(value: unknown): value is McpScriptReadNote {
+  if (!isSchemaObject(value)) return false;
+  return (
+    typeof value.key === "string" &&
+    value.key !== "" &&
+    typeof value.label === "string" &&
+    (value.revision === null || typeof value.revision === "string")
+  );
+}
+
+function approvalPreview(value: unknown): McpScriptApprovalChange[] {
+  if (!Array.isArray(value) || value.length === 0) {
+    throw new TypeError("the preview names no change");
+  }
+  return value.map((change: unknown) => {
+    if (
+      !isSchemaObject(change) ||
+      typeof change.target !== "string" ||
+      typeof change.field !== "string" ||
+      typeof change.now !== "string" ||
+      typeof change.after !== "string"
+    ) {
+      throw new TypeError(
+        "each change in the preview needs a target, field, now and after, all text",
+      );
+    }
+    return {
+      target: change.target,
+      field: change.field,
+      now: change.now,
+      after: change.after,
+    };
+  });
+}
+
+/** Every change a run listed, by what became of it. */
+export function mcpScriptChangeSummary(
+  calls: readonly McpScriptCallRecord[],
+): McpScriptChangeSummary {
+  const summary: McpScriptChangeSummary = {
+    committed: [],
+    notApplied: [],
+    waiting: [],
+    unknown: [],
+  };
+  for (const call of calls) {
+    if (call.change === undefined || call.seq === undefined) continue;
+    const bucket = call.change === "not-applied" ? "notApplied" : call.change;
+    summary[bucket].push(call.seq);
+  }
+  return summary;
+}
+
 /**
  * Runs a script. Never throws: every failure, including a busy process, is a
  * payload with `ok: false` and a typed `error.code`, and the payload always
@@ -1332,16 +1586,30 @@ export async function runMcpScript(
     input.timeoutMs ?? MCP_SCRIPT_LIMITS.timeoutMs,
     MCP_SCRIPT_LIMITS.timeoutMs,
   );
-  const calls: McpScriptCallRecord[] = [];
+  const approvals = input.catalog.approvals ? input.approvals : undefined;
+  const resume = approvals?.resume;
+  const restored = resume?.state;
+  const calls: Array<McpScriptCallRecord | undefined> = [];
+  for (const [index, call] of (restored?.calls ?? []).entries()) {
+    if (isSchemaObject(call))
+      calls[index] = call as unknown as McpScriptCallRecord;
+  }
+  const listed = () =>
+    calls.filter((call): call is McpScriptCallRecord => call !== undefined);
+  const withChanges = (payload: McpScriptRunPayload): McpScriptRunPayload =>
+    approvals
+      ? { ...payload, changes: mcpScriptChangeSummary(listed()) }
+      : payload;
   const fail = (
     code: McpScriptErrorCode,
     message: string,
-  ): McpScriptRunPayload => ({
-    ok: false,
-    runId,
-    error: { code, message },
-    calls: [...calls],
-  });
+  ): McpScriptRunPayload =>
+    withChanges({
+      ok: false,
+      runId,
+      error: { code, message },
+      calls: listed(),
+    });
 
   const code = typeof input.code === "string" ? input.code : "";
   if (!code.trim()) {
@@ -1388,8 +1656,83 @@ export async function runMcpScript(
   }
   let stopped = false;
   const hasStopped = () => stopped;
-  let callCount = 0;
-  let readBytes = 0;
+  let readBytes = restored?.readBytes ?? 0;
+  let pausedCount = 0;
+  let logicalRunId: string | undefined;
+  const reads: ScriptReadRecord[] = [...(restored?.reads ?? [])];
+  let readsUnverifiable = restored?.readsOverflow === true;
+  let readNotes = reads.reduce((total, read) => total + read.notes.length, 0);
+  const actionSlots = createSlots(MCP_SCRIPT_LIMITS.inFlightCalls);
+  const readCheckers = new Map<
+    string,
+    Array<{
+      checker: string;
+      extract: (result: unknown, args: unknown) => readonly McpScriptReadNote[];
+    }>
+  >();
+  const writtenNotes = new Map<
+    string,
+    (args: unknown, result: unknown) => readonly McpScriptReadNote[]
+  >();
+  if (approvals) {
+    for (const [name, entry] of Object.entries(input.catalog.actions)) {
+      const contract = entry.mcpScriptApproval;
+      if (!isMcpScriptApprovalAction(entry) || !contract) continue;
+      for (const [readAction, extract] of Object.entries(
+        contract.freshness.reads,
+      )) {
+        readCheckers.set(readAction, [
+          ...(readCheckers.get(readAction) ?? []),
+          { checker: name, extract },
+        ]);
+      }
+      if (contract.freshness.written) {
+        writtenNotes.set(name, contract.freshness.written);
+      }
+    }
+  }
+  const noteRead = (
+    action: string,
+    sources: ReadonlyArray<{
+      checker: string;
+      notes: () => readonly McpScriptReadNote[];
+    }>,
+    written: boolean,
+  ) => {
+    if (sources.length === 0) return;
+    const notes: ScriptReadRecord["notes"] = [];
+    for (const source of sources) {
+      let found: readonly McpScriptReadNote[];
+      try {
+        found = source.notes();
+      } catch (error) {
+        console.warn(
+          `[mcp] Could not note what ${action} read for script run ${runId}: ${describeThrownForLog(error)}`,
+        );
+        readsUnverifiable = true;
+        continue;
+      }
+      for (const note of Array.isArray(found) ? found : []) {
+        if (!isReadNote(note) || readNotes >= SCRIPT_READ_NOTES_MAX) {
+          readsUnverifiable = true;
+          continue;
+        }
+        readNotes += 1;
+        notes.push({
+          key: note.key,
+          label: note.label,
+          revision: note.revision,
+          checker: source.checker,
+        });
+      }
+    }
+    reads.push({
+      action,
+      at: Date.now(),
+      notes,
+      ...(written ? { written } : {}),
+    });
+  };
   let denialCount = 0;
   let ledgerRefusals = 0;
   // The sandbox can't cancel a call it started, so a run that stops with
@@ -1464,7 +1807,21 @@ export async function runMcpScript(
         "The script runner could not start on this server. Call the tools directly.",
       );
     }
-    const { runner, RunError } = loaded;
+    const { RunError, getHostFunctionContext } = loaded;
+    const runner = approvals
+      ? loaded.createRunner({
+          limits: {
+            ...RUNNER_LIMITS,
+            maxInFlightBridgeRequests: MCP_SCRIPT_LIMITS.approvalInFlightCalls,
+            maxContinuationBytes: MAX_CONTINUATION_BYTES,
+          },
+          continuationCodec: loaded.createStoredContinuationCodec({
+            storage: approvals.storage,
+            maxAgeMs: SCRIPT_APPROVAL_TTL_MS,
+          }),
+          continuationAudience: CONTINUATION_AUDIENCE,
+        })
+      : loaded.runner;
 
     // Records a refused call. Each is a row in the audit log, so a script
     // refused in a loop would write one per call; a run records its first
@@ -1503,7 +1860,11 @@ export async function runMcpScript(
 
     // One call from the script's `api`, answered as the guest's `__call`
     // reads it.
-    const answerCall = async (rawName: unknown, rawArgs: unknown) => {
+    const answerCall = async (
+      rawName: unknown,
+      rawArgs: unknown,
+      host: HostFunctionContext,
+    ) => {
       const startedAt = Date.now();
       // The guest's `api` names every call with a string. Anything else
       // is not turned into text, which for a nested array the sandbox
@@ -1516,11 +1877,18 @@ export async function runMcpScript(
           : "(unnamed)";
       // A call is listed when it starts, so a script that stops while
       // waiting on one still shows it, as unfinished.
-      const slot = stopped
-        ? -1
-        : calls.push({ function: fn, status: "unfinished", ms: 0 }) - 1;
+      const slot = stopped ? -1 : host.requestIndex - 1;
+      const listedSeq = approvals && slot >= 0 ? { seq: slot } : {};
+      if (slot >= 0) {
+        calls[slot] = {
+          function: fn,
+          status: "unfinished",
+          ms: 0,
+          ...listedSeq,
+        };
+      }
       const record = (call: McpScriptCallRecord) => {
-        if (!stopped && slot >= 0) calls[slot] = call;
+        if (!stopped && slot >= 0) calls[slot] = { ...call, ...listedSeq };
       };
       const refuse = (
         functionName: string,
@@ -1550,8 +1918,7 @@ export async function runMcpScript(
           startedAt,
         );
       }
-      callCount += 1;
-      if (callCount > MCP_SCRIPT_LIMITS.calls) {
+      if (host.requestIndex > MCP_SCRIPT_LIMITS.calls) {
         return refuse(
           fn,
           undefined,
@@ -1614,6 +1981,7 @@ export async function runMcpScript(
           ? undefined
           : mcpScriptCallPolicy(action, entry, {
               writes: input.catalog.writes && input.writes !== undefined,
+              approvals: approvals !== undefined,
             });
       const recordDenial = async (denial: McpScriptDenial) => {
         recordMcpScriptPolicyDenial(denial.reason);
@@ -1677,7 +2045,130 @@ export async function runMcpScript(
         );
       }
       let ticket: ScriptWriteTicket | undefined;
-      if (entry !== undefined && isMcpScriptWrite(entry)) {
+      let approved:
+        | { interruptionId: string; argumentsHash: string }
+        | undefined;
+      if (
+        approvals &&
+        entry !== undefined &&
+        isMcpScriptApprovalAction(entry)
+      ) {
+        const resumed = host.resume;
+        if (resumed !== undefined) {
+          const step = await startApprovedCall({
+            fn,
+            action,
+            entry,
+            slot,
+            resumed,
+            startedAt,
+          });
+          if ("refused" in step) {
+            const { status, code, message } = step.refused;
+            const refused = refuse(
+              fn,
+              action,
+              status,
+              code,
+              message,
+              startedAt,
+            );
+            const listedCall =
+              hasStopped() || slot < 0 ? undefined : calls[slot];
+            if (listedCall) {
+              calls[slot] = { ...listedCall, change: "not-applied" };
+            }
+            return refused;
+          }
+          ticket = step.ticket;
+          approved = step.approved;
+        } else {
+          const prepared = await actionCallIntent(entry, args);
+          if (!prepared.valid) {
+            return refuse(
+              fn,
+              action,
+              "failed",
+              "invalid_arguments",
+              `api.${fn} was called with invalid arguments: ${describeThrownForLog(prepared.error)}`,
+              startedAt,
+            );
+          }
+          let asks: boolean | string;
+          try {
+            asks = await approvals.decide(action, entry, prepared);
+          } catch (error) {
+            console.warn(
+              `[mcp] Could not decide whether api.${fn} asks for approval; it asks: ${describeThrownForLog(error)}`,
+            );
+            asks = true;
+          }
+          if (typeof asks === "string") {
+            return refuse(
+              fn,
+              action,
+              "denied",
+              "needs-approval",
+              asks,
+              startedAt,
+            );
+          }
+          if (asks) {
+            if (pausedCount >= SCRIPT_APPROVAL_MAX_CALLS) {
+              return refuse(
+                fn,
+                action,
+                "refused",
+                "approval_batch_full",
+                `api.${fn} was not asked about: one approval holds at most ${SCRIPT_APPROVAL_MAX_CALLS} changes, and this script already started that many. Nothing was changed by this call.`,
+                startedAt,
+              );
+            }
+            const preparedArgs = preparedCallArguments(prepared);
+            let preview: McpScriptApprovalChange[];
+            try {
+              preview = approvalPreview(
+                await approvals.preview(action, entry, preparedArgs),
+              );
+            } catch (error) {
+              return refuse(
+                fn,
+                action,
+                "failed",
+                "approval_preview",
+                `api.${fn} could not describe this change for approval, so it was not asked about or run: ${describeThrownForLog(error)}`,
+                startedAt,
+              );
+            }
+            pausedCount += 1;
+            logicalRunId = host.logicalRunId;
+            record({
+              function: fn,
+              action,
+              status: "waiting",
+              ms: Date.now() - startedAt,
+              code: "approval_required",
+              change: "waiting",
+            });
+            const payload: ScriptPausedCallPayload = {
+              version: 1,
+              seq: slot,
+              functionName: fn,
+              action,
+              args: preparedArgs,
+              argumentsHash: prepared.argumentsHash,
+              preview,
+              inlineOnly: isReversibleWriteInlineApprovalAction(entry),
+            };
+            host.interrupt(payload);
+          }
+        }
+      }
+      if (
+        ticket === undefined &&
+        entry !== undefined &&
+        isMcpScriptWrite(entry)
+      ) {
         if (!input.writes) {
           return refuse(
             fn,
@@ -1797,6 +2288,17 @@ export async function runMcpScript(
               status: "completed",
               ms: Date.now() - startedAt,
             });
+            const checkers = ticket ? undefined : readCheckers.get(action);
+            if (checkers) {
+              noteRead(
+                action,
+                checkers.map(({ checker, extract }) => ({
+                  checker,
+                  notes: () => extract(outcome.value, args),
+                })),
+                false,
+              );
+            }
             return { ok: true, value: outcome.value };
           }
           case "failed":
@@ -1855,24 +2357,180 @@ export async function runMcpScript(
         }
       };
       record({ function: fn, action, status: "unfinished", ms: 0 });
-      const outcome = await input.callAction(action, args, ticket);
+      const outcome = await actionSlots.run(() =>
+        input.callAction(
+          action,
+          ticket && approved ? ticket.args : args,
+          ticket,
+          approved ? { argumentsHash: approved.argumentsHash } : undefined,
+        ),
+      );
       try {
         return await answer(outcome);
       } finally {
         if (ticket && input.writes) {
           const seen = !hasStopped() && slot >= 0 ? calls[slot] : undefined;
-          await input.writes.settle(
+          const effect = await input.writes.settle(
             ticket,
             outcome,
-            seen
+            seen && seen.status !== "waiting"
               ? {
                   status: seen.status,
                   ...(seen.code === undefined ? {} : { code: seen.code }),
                 }
               : { status: "unfinished" },
           );
+          if (approved && resume) {
+            try {
+              await resume.settle(approved.interruptionId, effect);
+            } catch (error) {
+              console.error(
+                `[mcp] Could not record what an approved script change did; the sweep settles it from the ledger: ${describeThrownForLog(error)}`,
+              );
+            }
+          }
+          if (approvals && seen && slot >= 0 && !hasStopped()) {
+            calls[slot] = { ...seen, change: effect };
+          }
+          const written = writtenNotes.get(action);
+          if (written && effect === "committed") {
+            const result =
+              outcome.status === "completed" ? outcome.value : undefined;
+            noteRead(
+              action,
+              [{ checker: action, notes: () => written(ticket.args, result) }],
+              true,
+            );
+          }
         }
       }
+    };
+
+    const startApprovedCall = async (call: {
+      fn: string;
+      action: string;
+      entry: ActionEntry;
+      slot: number;
+      resumed: NonNullable<HostFunctionContext["resume"]>;
+      startedAt: number;
+    }): Promise<
+      | {
+          refused: {
+            status: "denied" | "refused" | "failed";
+            code: string;
+            message: string;
+          };
+        }
+      | {
+          ticket: ScriptWriteTicket;
+          approved: { interruptionId: string; argumentsHash: string };
+        }
+    > => {
+      const { fn, action, entry, slot, resumed } = call;
+      const interruptionId = resumed.interruptionId;
+      const payload = resumed.payload;
+      const refused = (
+        status: "denied" | "refused" | "failed",
+        code: string,
+        message: string,
+      ) => ({ refused: { status, code, message } });
+      const settleItem = async () => {
+        try {
+          await resume?.settle(interruptionId, "not-applied");
+        } catch (error) {
+          console.error(
+            `[mcp] Could not record a paused script change as not applied: ${describeThrownForLog(error)}`,
+          );
+        }
+      };
+      if (
+        !resume ||
+        !isScriptPausedCallPayload(payload) ||
+        payload.action !== action ||
+        payload.seq !== slot
+      ) {
+        await settleItem();
+        return refused(
+          "refused",
+          "approval_mismatch",
+          `api.${fn} does not match the change that was asked about, so it was not run.`,
+        );
+      }
+      const resolution = resumed.resolution as
+        | ScriptApprovalResolution
+        | undefined;
+      const decision = resolution?.decision;
+      if (decision !== "approve") {
+        const [code, message] =
+          decision === "deny"
+            ? [
+                "approval_denied",
+                `api.${fn} was not approved, so it did not run.`,
+              ]
+            : decision === "data_changed"
+              ? [
+                  "data_changed",
+                  `api.${fn} did not run: data the script read changed while the approval waited. Read it again before changing it.`,
+                ]
+              : decision === "data_unverified"
+                ? [
+                    "data_changed",
+                    `api.${fn} did not run: the data the script read could not be checked again after the approval. Read it again before changing it.`,
+                  ]
+                : [
+                    "approval_cancelled",
+                    `api.${fn} did not run: the approval was declined or cancelled.`,
+                  ];
+        return refused("denied", code, message);
+      }
+      if (!input.writes) {
+        await settleItem();
+        return refused(
+          "refused",
+          "writes_off",
+          `api.${fn} ${DENIAL_MESSAGES.mutating}.`,
+        );
+      }
+      const prepared = await actionCallIntent(entry, payload.args);
+      if (!prepared.valid || prepared.argumentsHash !== payload.argumentsHash) {
+        await settleItem();
+        return refused(
+          "refused",
+          "approval_mismatch",
+          `api.${fn} would no longer run the arguments that were approved, so it was not run.`,
+        );
+      }
+      if (!(await resume.start(interruptionId))) {
+        return refused(
+          "refused",
+          "approval_spent",
+          `api.${fn} was already run or is no longer approved, so it was not run again.`,
+        );
+      }
+      const begun = await input.writes.begin({
+        seq: slot,
+        functionName: fn,
+        action,
+        entry,
+        args: payload.args,
+      });
+      if (begun.status === "refused") {
+        await settleItem();
+        return refused("refused", begun.code, begun.message);
+      }
+      if (begun.ticket.prepared.argumentsHash !== payload.argumentsHash) {
+        await input.writes.abandon(begun.ticket);
+        await settleItem();
+        return refused(
+          "refused",
+          "approval_mismatch",
+          `api.${fn} would no longer run the arguments that were approved, so it was not run.`,
+        );
+      }
+      return {
+        ticket: begun.ticket,
+        approved: { interruptionId, argumentsHash: payload.argumentsHash },
+      };
     };
 
     const hostFunctions: HostFunctions = {
@@ -1884,7 +2542,7 @@ export async function runMcpScript(
             if (use !== undefined) use.lingering += 1;
           }
           try {
-            return await answerCall(rawName, rawArgs);
+            return await answerCall(rawName, rawArgs, getHostFunctionContext());
           } finally {
             callsInFlight -= 1;
             if (lingering) {
@@ -1914,6 +2572,13 @@ export async function runMcpScript(
         hostFunctions,
         limits: { timeoutMs },
         ...(input.signal ? { abortSignal: input.signal } : {}),
+        ...(approvals ? { continuationContext: approvals.context } : {}),
+        ...(resume
+          ? {
+              continuation: resume.continuationKey,
+              resolutions: resume.resolutions,
+            }
+          : {}),
       });
     } catch (error) {
       stopped = true;
@@ -1936,7 +2601,7 @@ export async function runMcpScript(
         case "RUN_BRIDGE_LIMIT":
           return fail(
             "script_call_limit",
-            `The script started more than ${MCP_SCRIPT_LIMITS.inFlightCalls} calls at once or made too many calls. Await some calls before starting more.`,
+            `The script started more than ${approvals ? MCP_SCRIPT_LIMITS.approvalInFlightCalls : MCP_SCRIPT_LIMITS.inFlightCalls} calls at once or made too many calls. Await some calls before starting more.`,
           );
         case "RUN_DETACHED_BRIDGE_REQUEST":
           return fail(
@@ -1952,11 +2617,64 @@ export async function runMcpScript(
           return /exceeds/i.test(error.message)
             ? fail("script_result_too_large", RESULT_TOO_LARGE)
             : fail("script_result_unserializable", error.message);
+        case "RUN_PROTOCOL_ERROR":
+          if (resume) {
+            console.warn(
+              `[mcp] Script run ${runId} could not resume: ${describeThrownForLog(error)}`,
+            );
+            return fail(
+              "script_not_resumed",
+              "The paused script could not be resumed, so none of its waiting changes ran. Changes it made before it paused are listed in calls.",
+            );
+          }
+          return fail("script_error", rebaseLines(error.message, offset));
         default:
           return fail("script_error", rebaseLines(error.message, offset));
       }
     }
     stopped = true;
+    if (result.status === "interrupted") {
+      const paused: McpScriptPausedRun["calls"] = [];
+      for (const interruption of result.interruptions) {
+        if (!isScriptPausedCallPayload(interruption.payload)) {
+          return fail(
+            "script_failed",
+            "The script paused at a call the server did not pause.",
+          );
+        }
+        paused.push({
+          interruptionId: interruption.id,
+          payload: interruption.payload,
+        });
+      }
+      if (typeof result.continuation !== "string" || !logicalRunId) {
+        return fail("script_failed", "The paused script could not be kept.");
+      }
+      return withChanges({
+        ok: false,
+        runId,
+        error: {
+          code: "approval_required",
+          message: `The script is waiting for approval of ${paused.length} change${paused.length === 1 ? "" : "s"}.`,
+        },
+        calls: listed(),
+        paused: {
+          continuationKey: result.continuation,
+          logicalRunId,
+          calls: paused,
+          state: {
+            version: 1,
+            runId,
+            round: restored === undefined ? 1 : restored.round + 1,
+            calls: [...calls].map((call) => call ?? null),
+            readBytes,
+            ...(input.writes ? { writes: input.writes.snapshot() } : {}),
+            reads,
+            ...(readsUnverifiable ? { readsOverflow: true } : {}),
+          },
+        },
+      });
+    }
     // A script that catches the interrupt in its own async function still
     // stops, and past the deadline it has timed out whatever it returned.
     if (Date.now() - startedAt >= timeoutMs) return timedOut();
@@ -1991,7 +2709,7 @@ export async function runMcpScript(
       runId,
       ...(logs.length > 0 ? { logs } : {}),
       ...(logsDropped > 0 ? { logsDropped } : {}),
-      calls: [...calls],
+      calls: listed(),
     };
     if (envelope.ok === true) {
       let value: unknown;
@@ -2005,10 +2723,10 @@ export async function runMcpScript(
               `The script's result could not be read: ${describeThrownForLog(error)}`,
             );
       }
-      return { ok: true, ...shared, result: value };
+      return withChanges({ ok: true, ...shared, result: value });
     }
     const thrown = isSchemaObject(envelope.error) ? envelope.error : {};
-    return {
+    return withChanges({
       ok: false,
       ...shared,
       error: {
@@ -2029,7 +2747,7 @@ export async function runMcpScript(
           ERROR_MESSAGE_CHARS,
         ),
       },
-    };
+    });
   } finally {
     stopped = true;
     release();
@@ -2282,9 +3000,10 @@ export function plainResultValue(
  * always valid JSON and always keeps `ok`, `runId` and any error.
  */
 export function formatMcpScriptPayload(
-  payload: McpScriptRunPayload,
+  full: McpScriptRunPayload,
   maxChars: number = MCP_SCRIPT_LIMITS.resultChars,
 ): string {
+  const { paused: _paused, ...payload } = full;
   let text = JSON.stringify(payload);
   if (text.length <= maxChars) return text;
   const trimmed: Record<string, unknown> = { ...payload };
@@ -2377,6 +3096,7 @@ export function formatMcpScriptPayload(
         note: "The result was too long to return. Return less data.",
       },
       callsOmitted: payload.calls.length,
+      ...(payload.changes ? { changes: payload.changes } : {}),
     });
   }
   return text;
