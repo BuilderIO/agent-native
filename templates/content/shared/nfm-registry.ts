@@ -37,6 +37,7 @@ import { designScreenBlockConfig } from "./design-screen-block";
 import { formQuestionBlockConfig } from "./form-question-block";
 import { inlineDatabaseBlockConfig } from "./inline-database-block";
 import { linkCardBlockConfig } from "./link-card-block";
+import { linkedCollectionBlockConfig } from "./linked-collection-block";
 import { sourceComponentBlockConfig } from "./source-component-block";
 
 export function registerContentBlocks(registry: BlockRegistry): void {
@@ -48,6 +49,7 @@ export function registerContentBlocks(registry: BlockRegistry): void {
   }
   registry.register(sourceComponentBlockConfig);
   registry.register(inlineDatabaseBlockConfig);
+  registry.register(linkedCollectionBlockConfig);
   registry.register(clipEmbedBlockConfig);
   registry.register(analyticsChartBlockConfig);
   registry.register(linkCardBlockConfig);

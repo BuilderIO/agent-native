@@ -1159,9 +1159,9 @@ const SCREEN_TWO = `<!doctype html>
   </body>
 </html>`;
 
-async function openTwoScreens(app: App) {
+async function openTwoScreens(app: App, secondScreen = SCREEN_TWO) {
   const id = await app.seed(SCREEN_ONE, {
-    files: { "page-two.html": SCREEN_TWO },
+    files: { "page-two.html": secondScreen },
   });
   await app.open(id);
   await expandAllLayers(app.page);
@@ -1315,4 +1315,34 @@ test.describe("overview screen selection vs stale layer selection (Cmd+A)", () =
       TWO_SCREEN_FRAMES,
     );
   });
+});
+
+test("overview marquee selects visible layers and skips layers clipped by the screen", async ({
+  app,
+  page,
+}) => {
+  const secondScreen = SCREEN_TWO.replace(
+    "</body>",
+    `<div data-agent-native-node-id="clipped-layer"
+          data-agent-native-layer-name="Clipped layer"
+          style="position:absolute;left:-26px;top:40px;width:20px;height:80px;background:#f97316"></div></body>`,
+  );
+  const id = await openTwoScreens(app, secondScreen);
+  const screen = "page-two.html";
+  const visible = await app.designRect("s2-target", screen);
+  const clipped = await app.designRect("clipped-layer", screen);
+  expect(clipped.x + clipped.width).toBeLessThan(0);
+  const before = await app.savedNodes(id, screen);
+
+  const start = await app.pagePoint(clipped.x - 5, visible.y - 15, screen);
+  const end = await app.pagePoint(
+    visible.x + visible.width / 2,
+    clipped.y + clipped.height / 2,
+    screen,
+  );
+  await sweep(page, start, end);
+
+  await expect.poll(() => app.selectedLayers()).toEqual(["Page2Target"]);
+  await app.settled();
+  expectOnlyChanged(before, await app.savedNodes(id, screen), []);
 });

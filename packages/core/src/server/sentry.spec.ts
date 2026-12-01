@@ -222,6 +222,7 @@ describe("server/sentry", () => {
             "x-webhook-secret": "CANARYWEBHOOK",
             "x-hub-signature-256": "CANARYSIGNATURE",
             "x-agent-native-device-token": "CANARYDEVICE",
+            "x-agent-native-google-grant": "CANARYGOOGLEGRANT",
           },
         },
       } as never) as {

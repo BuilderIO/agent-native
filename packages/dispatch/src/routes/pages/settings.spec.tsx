@@ -72,6 +72,10 @@ vi.mock("../../components/hosted-apps-settings-group", () => ({
   HostedAppsSettingsGroup: () => <section data-hosted-apps-group />,
 }));
 
+vi.mock("../../components/google-broker-settings-group.js", () => ({
+  GoogleBrokerSettingsGroup: () => <section data-google-broker-group />,
+}));
+
 vi.mock("@agent-native/toolkit/app/settings", () => ({
   AccountSettingsCard: () => null,
   CORE_SETTINGS_PAGES: [

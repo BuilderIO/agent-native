@@ -37,13 +37,14 @@ export function renderMobileInspectorSheet({
   >;
 }) {
   const { hostOwnsChrome, mode, t } = editorCore;
-  const { minimalUi } = editorHistory;
+  const { isMobileViewport, minimalUi } = editorHistory;
   const { initialGenerationChromeLimited } = editorLiveEditsAndPresence;
   const { uiHidden } = editorContentAndComponents;
 
   return (
     <>
-      {!hostOwnsChrome &&
+      {isMobileViewport &&
+      !hostOwnsChrome &&
       !minimalUi &&
       !uiHidden &&
       !initialGenerationChromeLimited &&
@@ -63,6 +64,7 @@ export function renderMobileInspectorSheet({
           </SheetTrigger>
           <SheetContent
             side="right"
+            aria-describedby={undefined}
             className="w-[min(92vw,360px)] overflow-hidden p-0 md:hidden"
           >
             <SheetHeader className="sr-only">

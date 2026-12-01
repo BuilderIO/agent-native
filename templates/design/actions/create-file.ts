@@ -206,10 +206,9 @@ export default defineAction({
           : frameTypeFromStored(frameType),
     });
     const annotatedContent = annotateScreenHtmlForPersist(content, fileType);
-    const restoredContentHashes = screenRestoreContentHashes(
-      annotatedContent,
-      fileType,
-    );
+    const restoredContentHashes = restoreClaimId
+      ? screenRestoreContentHashes(annotatedContent, fileType)
+      : [];
 
     const advisory = assertDesignHtmlCreateIntegrity({
       content: annotatedContent,

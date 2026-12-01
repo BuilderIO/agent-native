@@ -126,6 +126,39 @@ function headings() {
 }
 
 describe("TokenScrubInput", () => {
+  it("lets ↓ and ↑ nudge the number when no token matches the field", () => {
+    const onChange = vi.fn();
+    act(() =>
+      root.render(
+        <DesignColorTokensProvider designId="design-1">
+          <TokenScrubInput
+            label="O"
+            ariaLabel="Opacity"
+            value={80}
+            onChange={onChange}
+            unit="%"
+            tokenBinding={{
+              accepts: ["opacity"],
+              authored: undefined,
+              onBind: vi.fn(),
+              onDetach: vi.fn(),
+            }}
+          />
+        </DesignColorTokensProvider>,
+      ),
+    );
+    const input = container.querySelector<HTMLInputElement>(
+      'input[aria-label="Opacity"]',
+    );
+    if (!input) throw new Error("missing field");
+    act(() => input.focus());
+    key(input, "ArrowDown");
+    key(input, "ArrowDown");
+    expect(onChange).toHaveBeenLastCalledWith(79, expect.anything());
+    key(input, "ArrowUp");
+    expect(onChange).toHaveBeenLastCalledWith(80, expect.anything());
+  });
+
   it("opens on ↓ with the accepted tokens grouped, aliases before scales", () => {
     const { input } = render(undefined);
     act(() => input.focus());

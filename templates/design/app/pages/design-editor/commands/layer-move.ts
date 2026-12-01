@@ -1,4 +1,3 @@
-import { computeReparentedChildPosition } from "@shared/board-file";
 import type {
   CodeLayerNode,
   CodeLayerProjection,
@@ -59,8 +58,7 @@ import {
   stampContentHistorySelectionAfter,
 } from "@/pages/design-editor/history";
 import {
-  authoredAbsoluteChildOriginForNode,
-  getAbsolutePositioningForNodeInHtml,
+  authoredReparentedChildPosition,
   setAbsolutePositioningForNodeInHtml,
 } from "@/pages/design-editor/html-layer-positioning";
 import {
@@ -246,24 +244,6 @@ function isNodeParentFlow(
     : undefined;
   if (parent) return isFlowContainerNode(parent);
   return isFlowDisplay(node.layout.parentDisplay);
-}
-
-function authoredReparentedChildPosition(
-  content: string,
-  nodeAttrId: string,
-  newParentAttrId: string,
-): { x: number; y: number } | null {
-  const sourcePosition = getAbsolutePositioningForNodeInHtml(
-    content,
-    nodeAttrId,
-  );
-  const childOrigin = authoredAbsoluteChildOriginForNode(
-    content,
-    newParentAttrId,
-  );
-  return sourcePosition && childOrigin
-    ? computeReparentedChildPosition(sourcePosition, childOrigin)
-    : null;
 }
 
 function tryDuplicateOnPanelDrop(

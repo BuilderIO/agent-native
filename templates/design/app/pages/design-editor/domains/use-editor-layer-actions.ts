@@ -56,6 +56,7 @@ import {
 } from "../editor-helpers";
 import { getLocalhostRouteSourceFile } from "../editor-state";
 import { getBodyInlineStyles } from "../html-layer-positioning";
+import { hasScopedLayerState } from "../layer-state-scope";
 import { deriveStatePreviewTarget } from "../pending-edits";
 import {
   measurePositionCoordinateContext,
@@ -150,6 +151,7 @@ function readRenderedLayerInfo(
               parentLayout: {
                 ...base.parentLayout,
                 display: parentComputed.display,
+                direction: parentComputed.direction,
               },
             }
           : {}),
@@ -586,6 +588,14 @@ export function useEditorLayerActions({
   const activeLayerHidden = Boolean(
     activeLayerId && effectiveCodeLayerState.hiddenIds.has(activeLayerId),
   );
+  const selectionHasDirectLayerState = (
+    stateIds: ReadonlySet<string>,
+    enabled: boolean,
+  ) =>
+    selectedLayerIds.some((layerId) => {
+      const screenId = codeLayerOwnerByNodeId.get(layerId)?.fileId ?? layerId;
+      return hasScopedLayerState(stateIds, screenId, layerId) === enabled;
+    });
 
   const activeScreenIsLocalSource =
     Boolean(activeFile) && activeOverviewScreen?.sourceType === "localhost";
@@ -1169,19 +1179,19 @@ export function useEditorLayerActions({
       } = {},
     ) => {
       if (!intent.cancelled) selectionRevisionRef.current += 1;
-      applyMarqueeSelectionChange(() => {
+      applyMarqueeSelectionChange((before) => {
         if (
           !intent.cancelled &&
           (intent.source !== "marquee" || options.clearExplicitScreenSelection)
         ) {
           explicitOverviewScreenSelectionRef.current = [];
         }
-        if (!intent.cancelled && options.clearExplicitScreenIds?.length) {
+        if (!intent.cancelled && options.clearExplicitScreenIds) {
           const clearedScreenIds = new Set(options.clearExplicitScreenIds);
-          explicitOverviewScreenSelectionRef.current =
-            explicitOverviewScreenSelectionRef.current.filter(
-              (screenId) => !clearedScreenIds.has(screenId),
-            );
+          explicitOverviewScreenSelectionRef.current = (
+            before?.explicitOverviewScreenIds ??
+            explicitOverviewScreenSelectionRef.current
+          ).filter((screenId) => !clearedScreenIds.has(screenId));
         }
         if (
           !intent.cancelled &&
@@ -1224,6 +1234,7 @@ export function useEditorLayerActions({
           },
           selection,
           intent,
+          before ?? undefined,
         );
       }, intent);
     },
@@ -1287,6 +1298,8 @@ export function useEditorLayerActions({
           range: Boolean(intent?.range || intent?.shiftKey),
           source: "marquee",
           final: intent?.final === true,
+          cancelled: intent?.cancelled === true,
+          restoreHostSelection: intent?.restoreHostSelection === true,
           shiftKey: Boolean(intent?.shiftKey),
           metaKey: Boolean(intent?.metaKey),
           ctrlKey: Boolean(intent?.ctrlKey),
@@ -1300,7 +1313,9 @@ export function useEditorLayerActions({
             intent?.shiftKey &&
             intent.metaKey !== true &&
             intent.ctrlKey !== true
-              ? [screenId]
+              ? infos.length
+                ? [screenId]
+                : []
               : undefined,
         },
       );
@@ -1576,7 +1591,6 @@ export function useEditorLayerActions({
     pageStyles,
     editableLiveScreenIds,
     handleJoinPublishWaitlist,
-    activeLayerId,
     handleCopyLayerLink,
     gradientEditTarget,
     inScreenGradientEditTarget,
@@ -1585,6 +1599,14 @@ export function useEditorLayerActions({
     statePreviewTarget,
     activeLayerLocked,
     activeLayerHidden,
+    canToggleLockedForSelection: selectionHasDirectLayerState(
+      lockedLayerIds,
+      activeLayerLocked,
+    ),
+    canToggleHiddenForSelection: selectionHasDirectLayerState(
+      hiddenLayerIds,
+      activeLayerHidden,
+    ),
     activeScreenIsLocalSource,
     activeScreenRouteSourceFile,
     addLocalhostScreenOpen,
@@ -1605,8 +1627,6 @@ export function useEditorLayerActions({
     handleCanvasLayerMarqueeSelectionChange,
     handleScreenElementMarqueeSelect,
     handleElementMarqueeSelect,
-    handleToggleLayerLocked,
-    handleToggleLayerHidden,
     layerPanelCallbacks,
     handleToggleHiddenForSelection,
     handleToggleLockedForSelection,

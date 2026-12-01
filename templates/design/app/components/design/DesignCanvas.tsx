@@ -19,6 +19,7 @@ import type { ReviewComment } from "@agent-native/core/review";
 import { injectDocumentMarkup } from "@agent-native/core/shared";
 import { type ReviewThread } from "@agent-native/toolkit/app/review";
 import { isLoopbackPreviewAllowed } from "@shared/builder-preview-url";
+import { restoreCanvasImageUrlsInMessage } from "@shared/canvas-image-url";
 import {
   DEFAULT_CANVAS_MAX_ZOOM,
   DEFAULT_CANVAS_MIN_ZOOM,
@@ -126,6 +127,11 @@ import type {
 import { isTrustedCanvasBridgeMessage } from "./bridge-security";
 import { hydrateInitialSourceTokens } from "./bridge/source-token-hydration";
 import { isCanvasOverlayInteractionTarget } from "./canvas-interactions/review-overlay-interaction";
+import {
+  canvasImageBootstrapMarkup,
+  withCanvasImageBootstrap,
+  withCanvasRenderSources,
+} from "./design-canvas/canvas-image-sources";
 import { appendContentSizeReporter } from "./design-canvas/content-size-report";
 import {
   getScreenContentPointFromClient,
@@ -3685,7 +3691,9 @@ export function DesignCanvas({
       });
       return inlineDesignStylesheets(interactDocument, designStylesheets);
     }
-    const localizedContent = withLocalRuntimes(iframeRenderContent);
+    const localizedContent = withCanvasRenderSources(
+      withLocalRuntimes(iframeRenderContent),
+    );
     const frameContent = getEmbeddedFrameDocumentContent({
       content: localizedContent,
       embeddedFrameBackground,
@@ -3755,7 +3763,7 @@ export function DesignCanvas({
     let frameDocument: string;
     if (/<\/(?:body|html)\s*>/i.test(frameContent)) {
       frameDocument = injectDocumentMarkup(
-        injectCanvasContextRecorder(frameContent),
+        injectCanvasContextRecorder(withCanvasImageBootstrap(frameContent)),
         bridgeToInject,
       );
     } else {
@@ -3769,7 +3777,7 @@ export function DesignCanvas({
           embeddedFrame?.contentOffsetY ?? 0,
         ),
       ].join("");
-      frameDocument = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${frameStyle}${CANVAS_CONTEXT_RECORDER_SCRIPT}</head><body>${localizedContent}${bridgeToInject}</body></html>`;
+      frameDocument = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${frameStyle}${canvasImageBootstrapMarkup()}${CANVAS_CONTEXT_RECORDER_SCRIPT}</head><body>${localizedContent}${bridgeToInject}</body></html>`;
     }
     frameDocument = inlineDesignStylesheets(frameDocument, designStylesheets);
     if (isEmbeddedFrame) {
@@ -4019,6 +4027,7 @@ export function DesignCanvas({
           allowedOrigins: canvasBridgeAllowedOrigins,
         });
       if (trustedRuntimeVerificationFrame) {
+        restoreCanvasImageUrlsInMessage(e.data, window.location.origin);
         if (e.data?.type === "agent-native:runtime-layer-snapshot-error") {
           onRuntimeStructureInsertRejected?.(
             e.data.payload?.reason === "snapshot-too-large"
@@ -4080,6 +4089,7 @@ export function DesignCanvas({
       if (!trusted) {
         return;
       }
+      restoreCanvasImageUrlsInMessage(e.data, window.location.origin);
       // The live route ref, onRoutePathChange and every stored routePath compare
       // against this one key-free value; stripping the bridge key anywhere
       // later would make keyed frames drop pending style, text and rename replays.
@@ -4664,6 +4674,9 @@ export function DesignCanvas({
           runtimeReloadingFromDocumentIdRef.current = undefined;
           onRuntimeReload?.();
         }
+        if (readyRuntimeLayerDocumentIdRef.current !== documentId) {
+          iframePointerSelectionGenerationRef.current = undefined;
+        }
         readyRuntimeLayerDocumentIdRef.current = documentId;
         bridgeReadyRef.current = true;
         editorChromeReadyRef.current = true;
@@ -4692,6 +4705,9 @@ export function DesignCanvas({
         return;
       }
       if (e.data.type === "element-select") {
+        const generation = e.data.selectionGeneration;
+        iframePointerSelectionGenerationRef.current =
+          typeof generation === "number" ? generation : undefined;
         const activePreviewFrame = iframeRef.current;
         const reported = e.data.payload as
           | { selector?: string; sourceId?: string; runtimeSourceId?: string }
@@ -5546,6 +5562,7 @@ export function DesignCanvas({
           sourceId:
             typeof e.data.sourceId === "string" ? e.data.sourceId : undefined,
           hasRange: Boolean(e.data.hasRange),
+          dirty: e.data.dirty === true,
           computedStyles:
             e.data.computedStyles &&
             typeof e.data.computedStyles === "object" &&
@@ -5851,6 +5868,9 @@ export function DesignCanvas({
   // Mirror the selection down only when it changes, so stale re-posts can't
   // race a fast click and re-highlight the old element.
   const lastSelectionMirrorSignatureRef = useRef<string | null>(null);
+  const iframePointerSelectionGenerationRef = useRef<number | undefined>(
+    undefined,
+  );
   const forceSelectionMirrorResyncRef = useRef(true);
   const suppressMirrorSelectorsRef = useRef<string[] | null>(null);
   const iframeClearedSelectorRef = useRef<string | null>(null);
@@ -5943,6 +5963,8 @@ export function DesignCanvas({
               type: "select-element",
               selector: selectedSelector,
               selectorCandidates: selectedSelectorCandidates,
+              afterSelectionGeneration:
+                iframePointerSelectionGenerationRef.current,
             }
           : { type: "clear-selection" },
         "*",
@@ -6291,6 +6313,7 @@ export function DesignCanvas({
       const iframe = iframeRef.current;
       if (!iframe?.contentWindow || !nodeId) return false;
       const owner = capturedOwnerRef.current;
+      const isTextCreation = !!owner && isPendingTextRequestLive(owner, nodeId);
       const adopted = owner ? takePendingTextCapture(owner, nodeId) : null;
       if (pendingTextEditRef.current?.nodeId !== nodeId) {
         pendingTextEditRef.current = {
@@ -6322,6 +6345,7 @@ export function DesignCanvas({
           type: "begin-text-edit",
           nodeId,
           force: true,
+          isTextCreation,
           insertText,
           ...(commitImmediately ? { commitImmediately: true } : {}),
         });
@@ -6346,6 +6370,7 @@ export function DesignCanvas({
             type: "begin-text-edit",
             nodeId,
             force: true,
+            isTextCreation,
           });
         },
         { afterPointerGesture: options?.afterPointerGesture },
@@ -7103,7 +7128,7 @@ export function DesignCanvas({
         : rawNextContent;
       const replaced = replacePreviewContent(
         getEmbeddedFrameDocumentContent({
-          content: withLocalRuntimes(nextContent),
+          content: withCanvasRenderSources(withLocalRuntimes(nextContent)),
           embeddedFrameBackground,
           transparentBackground,
           contentOffsetX: embeddedFrame?.contentOffsetX ?? 0,
@@ -7171,7 +7196,7 @@ export function DesignCanvas({
         : rawNextContent;
       return replacePreviewContent(
         getEmbeddedFrameDocumentContent({
-          content: withLocalRuntimes(nextContent),
+          content: withCanvasRenderSources(withLocalRuntimes(nextContent)),
           embeddedFrameBackground,
           transparentBackground,
           contentOffsetX: embeddedFrame?.contentOffsetX ?? 0,
@@ -8507,6 +8532,7 @@ export function DesignCanvas({
       return (
         <div
           ref={scrollContainerRef}
+          data-hotkeys-scope="canvas"
           tabIndex={-1}
           onPointerEnter={handleCanvasPointerEnter}
           onMouseEnter={handleCanvasPointerEnter}
@@ -8525,6 +8551,7 @@ export function DesignCanvas({
     return (
       <div
         ref={scrollContainerRef}
+        data-hotkeys-scope="canvas"
         tabIndex={-1}
         onPointerEnter={handleCanvasPointerEnter}
         onMouseEnter={handleCanvasPointerEnter}
@@ -8579,6 +8606,7 @@ export function DesignCanvas({
   return (
     <div
       ref={scrollContainerRef}
+      data-hotkeys-scope="canvas"
       tabIndex={-1}
       onPointerEnter={handleCanvasPointerEnter}
       onMouseEnter={handleCanvasPointerEnter}

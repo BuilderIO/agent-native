@@ -1,4 +1,4 @@
-import { fail } from "@agent-native/core/action";
+import { fail, type ActionRunContext } from "@agent-native/core/action";
 import {
   evaluateFeatureFlagStrict,
   type FeatureFlagScope,
@@ -18,16 +18,22 @@ import {
   publicClipVisitor,
   takePublicClipRead,
 } from "../server/lib/clip-public-visitor.js";
-import type { ClipReader, ClipUploader } from "../server/lib/clips-peer.js";
+import {
+  requestClips,
+  type ClipReader,
+  type ClipUploader,
+} from "../server/lib/clips-peer.js";
 import { isPublicViewerOwner } from "../server/lib/public-documents.js";
 import { isClipRecordingId } from "../shared/clip-embed-block.js";
 import {
   CLIP_PLAYBACK_ERRORS,
   CLIP_UPLOAD_ERRORS,
+  type ClipPlayback,
   type ClipPlaybackErrorCode,
   type ClipUploadErrorCode,
 } from "../shared/clips-peer-contract.js";
 import { CLIP_EMBED_FLAG } from "../shared/feature-flags.js";
+import { readContentFormClipPage } from "./_content-forms.js";
 import { resolveDocumentAccess } from "./_document-access.js";
 import {
   assertAgentsMayCommentOnPage,
@@ -190,6 +196,91 @@ export async function authorizeClipReader(
     failClip(CLIP_PLAYBACK_ERRORS.rateLimited);
   }
   return { kind: "public", visitorKey: visitor.key };
+}
+
+export async function authorizeClipReaderThroughForm(
+  link: string,
+  recordingId: string,
+  ctx: ActionRunContext | undefined,
+): Promise<{ reader: ClipReader; documentId: string }> {
+  const page = await readContentFormClipPage(link, recordingId, ctx);
+  if (!page) failClip(CLIP_PLAYBACK_ERRORS.notFound);
+  const email = getRequestUserEmail();
+  const readerEmail = email && !isPublicViewerOwner(email) ? email : null;
+  await requireClipEmbedFlag(
+    {
+      ...(readerEmail ? { userEmail: readerEmail } : {}),
+      ...(page.orgId !== null ? { orgId: page.orgId } : {}),
+    },
+    {
+      disabled: CLIP_PLAYBACK_ERRORS.disabled,
+      unavailable: CLIP_PLAYBACK_ERRORS.flagUnavailable,
+    },
+  );
+  if (readerEmail) {
+    return {
+      reader: {
+        kind: "signed-in",
+        email: readerEmail,
+        name: getRequestUserName() ?? null,
+      },
+      documentId: page.documentId,
+    };
+  }
+  const visitor = publicClipVisitor(ctx?.requestHeaders);
+  if (visitor.key !== null && !takePublicClipRead(visitor.key)) {
+    failClip(CLIP_PLAYBACK_ERRORS.rateLimited);
+  }
+  return {
+    reader: { kind: "public", visitorKey: visitor.key },
+    documentId: page.documentId,
+  };
+}
+
+const mediaUrl = z
+  .string()
+  .refine(
+    (value) =>
+      URL.canParse(value) &&
+      ["https:", "http:"].includes(new URL(value).protocol),
+  )
+  .nullable();
+
+export const clipPlaybackSchema = z.object({
+  recording: z.object({
+    id: z.string(),
+    title: z.string().nullable(),
+    kind: z.string().nullable(),
+    status: z.string().nullable(),
+    durationMs: z.number().nullable(),
+    width: z.number().nullable(),
+    height: z.number().nullable(),
+    enableComments: z.boolean(),
+    embedProvider: z.string().nullable(),
+  }),
+  playback: z.object({
+    videoUrl: mediaUrl,
+    posterUrl: mediaUrl,
+    expiresAt: z.string().refine((value) => !Number.isNaN(Date.parse(value))),
+  }),
+  viewer: z.object({ isOwner: z.boolean(), canComment: z.boolean() }),
+});
+
+export async function playClip(input: {
+  reader: ClipReader;
+  documentId: string;
+  recordingId: string;
+}): Promise<ClipPlayback> {
+  const result = await requestClips({ ...input, resource: "playback" });
+  if (!result.ok) failClip(result.code);
+  const parsed = clipPlaybackSchema.safeParse(result.body);
+  if (!parsed.success || parsed.data.recording.id !== input.recordingId) {
+    console.warn("[content-clips] unreadable playback answer", {
+      recordingId: input.recordingId,
+    });
+    failClip(CLIP_PLAYBACK_ERRORS.unreachable);
+  }
+  return parsed.data;
 }
 
 /**
