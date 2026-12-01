@@ -1021,6 +1021,7 @@ function LayersPanelImpl(
   const autoScrollFrameRef = useRef<number | null>(null);
   const autoScrollSpeedRef = useRef(0);
   const [renamingId, setRenamingId] = useState<string | null>(null);
+  const [focusedRowId, setFocusedRowId] = useState<string | null>(null);
   const [renameDraft, setRenameDraft] = useState("");
   const renameOriginalNameRef = useRef<string>("");
   const [dropIndicator, setDropIndicator] =
@@ -1327,6 +1328,7 @@ function LayersPanelImpl(
     const rowKey = visibleRows.find((row) => row.node.id === pendingId)?.rowKey;
     if (!rowKey) return;
     const frame = window.requestAnimationFrame(() => {
+      pendingRenameFocusIdRef.current = null;
       const rowElement = rowElementRefs.current.get(rowKey);
       rowElement
         ?.querySelector<HTMLElement>("[data-layer-row-icon]")
@@ -1335,7 +1337,6 @@ function LayersPanelImpl(
         ?.querySelector<HTMLInputElement>("input")
         ?.focus({ preventScroll: true });
     });
-    pendingRenameFocusIdRef.current = null;
     return () => window.cancelAnimationFrame(frame);
   }, [renamingId, visibleRows]);
 
@@ -1385,11 +1386,13 @@ function LayersPanelImpl(
   const mountedRowSegments = mountedLayerRowSegments(
     visibleRows.length,
     rowViewport,
-    [renamingId, activeDragState?.sourceId].flatMap((pinnedId) => {
-      if (!pinnedId) return [];
-      const index = visibleRows.findIndex((row) => row.node.id === pinnedId);
-      return index < 0 ? [] : [index];
-    }),
+    [renamingId, activeDragState?.sourceId, focusedRowId].flatMap(
+      (pinnedId) => {
+        if (!pinnedId) return [];
+        const index = visibleRows.findIndex((row) => row.node.id === pinnedId);
+        return index < 0 ? [] : [index];
+      },
+    ),
   );
   const mountedRowsEnd =
     mountedRowSegments[mountedRowSegments.length - 1]?.end ?? 0;
@@ -1815,6 +1818,23 @@ function LayersPanelImpl(
               className="w-full min-w-0"
               role="tree"
               aria-label={labels.title}
+              onFocus={(event) => {
+                const rowButton =
+                  event.target instanceof Element
+                    ? event.target
+                        .closest('[role="treeitem"]')
+                        ?.querySelector<HTMLElement>("[data-layer-row-button]")
+                    : null;
+                setFocusedRowId(rowButton?.dataset.layerNodeId ?? null);
+              }}
+              onBlur={(event) => {
+                if (
+                  !(event.relatedTarget instanceof Node) ||
+                  !event.currentTarget.contains(event.relatedTarget)
+                ) {
+                  setFocusedRowId(null);
+                }
+              }}
             >
               {mountedRowSegments.flatMap((segment, segmentIndex) => [
                 segment.start >

@@ -84,6 +84,68 @@ describe("Layers panel selection with windowed rows", () => {
     expect([...selectedIds].sort()).toEqual(["row-0", "row-398", "row-399"]);
     await act(async () => root.unmount());
   });
+
+  it("keeps the focused row mounted and focused when it scrolls out of the window", async () => {
+    vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(
+      ROW_HEIGHT_PX,
+    );
+    vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(
+      VIEWPORT_HEIGHT_PX,
+    );
+    const layers: LayersPanelNode[] = Array.from(
+      { length: 400 },
+      (_, index) => ({
+        id: `row-${index}`,
+        name: `Row ${index}`,
+        type: "element" as const,
+      }),
+    );
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const root = createRoot(host);
+    await act(async () => {
+      root.render(
+        <LayersPanel
+          layers={layers}
+          selectedIds={["row-399"]}
+          expandedIds={[]}
+          searchQuery=""
+          onSearchQueryChange={() => {}}
+          onExpandedIdsChange={() => {}}
+          onSelectionChange={() => {}}
+          onToggleLocked={() => {}}
+          onToggleHidden={() => {}}
+        />,
+      );
+    });
+    const tree = host.querySelector('[role="tree"]');
+    const container = tree?.parentElement;
+    const focused = tree?.querySelector<HTMLElement>(
+      '[data-layer-row-button][data-layer-node-id="row-398"]',
+    );
+    if (!tree || !container || !focused) {
+      throw new Error("row-398 is not mounted");
+    }
+    await act(async () => focused.focus());
+
+    const scrollTop = 300 * ROW_HEIGHT_PX;
+    await act(async () => {
+      Object.defineProperty(container, "scrollTop", {
+        configurable: true,
+        value: scrollTop,
+      });
+      vi.spyOn(tree, "getBoundingClientRect").mockReturnValue(
+        new DOMRect(0, -scrollTop, 200, 400 * ROW_HEIGHT_PX),
+      );
+      container.dispatchEvent(new Event("scroll"));
+    });
+
+    expect(tree.querySelector('[data-layer-node-id="row-100"]')).not.toBeNull();
+    expect(tree.querySelector('[data-layer-node-id="row-397"]')).toBeNull();
+    expect(focused.isConnected).toBe(true);
+    expect(document.activeElement).toBe(focused);
+    await act(async () => root.unmount());
+  });
 });
 
 describe("mountedLayerRowSegments", () => {
