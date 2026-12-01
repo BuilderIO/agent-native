@@ -1,6 +1,6 @@
 name: Design E2E (browser)
 
-run-name: Design retained heap after editor exit
+run-name: Resolve Design retained allocation sites
 
 on:
   workflow_dispatch: {}
@@ -26,7 +26,7 @@ jobs:
       matrix:
         include:
           - shard: runtime-budget
-            profile: retained-heap
+            profile: source-map
     services:
       postgres:
         image: ghcr.io/builderio/agent-native-ci-postgres-fallback:17-alpine
@@ -46,7 +46,7 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
-          ref: ${{ github.sha }}
+          ref: 97d2917bf34f7df8528b057d3971c4b8228b0151
           persist-credentials: false
 
       # Deleted in parallel because these are independent inode-heavy trees and
@@ -67,82 +67,57 @@ jobs:
         with:
           restore-dist-cache: "true"
 
-      # The runtime budget needs full Chromium: the headless shell runs every
-      # frame in one renderer, while Chrome isolates the sandboxed previews.
-      - name: Restore Playwright browser cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/ms-playwright
-          key: ${{ matrix.shard == 'runtime-budget' && 'playwright-chromium' || 'playwright' }}-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
-          restore-keys: ${{ matrix.shard == 'runtime-budget' && 'playwright-chromium' || 'playwright' }}-${{ runner.os }}-
-
-      - name: Install Playwright Chromium
-        run: pnpm exec playwright install ${{ matrix.shard == 'runtime-budget' && '--no-shell' || '--only-shell' }} --with-deps chromium
-
-      - name: Allow the downloaded Chromium sandbox
-        run: |
-          if [[ "$(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns 2>/dev/null || echo 0)" == "1" ]]; then
-            browser_path="$HOME/.cache/ms-playwright/**/chrome-headless-shell"
-            printf 'abi <abi/4.0>,\ninclude <tunables/global>\n\nprofile design-playwright-chromium %s flags=(unconfined) {\n  userns,\n}\n' "$browser_path" | sudo tee /etc/apparmor.d/design-playwright-chromium >/dev/null
-            sudo apparmor_parser -r /etc/apparmor.d/design-playwright-chromium
-          fi
-
-      - name: Migrate the isolated test database
-        working-directory: templates/design
-        env:
-          APP_NAME: design
-          E2E_DATABASE_URL: postgres://postgres@127.0.0.1:5432/design_e2e
-          DATABASE_URL: postgres://postgres@127.0.0.1:5432/design_e2e
-          DESIGN_DATABASE_URL: postgres://postgres@127.0.0.1:5432/design_e2e
-        run: pnpm migrate:production
-
-      - name: Set the workload to eight rounds
-        run: |
-          git rev-parse HEAD
-          node -e 'const fs = require("node:fs"); const p = "templates/design/scripts/runtime-budget.json"; const d = JSON.parse(fs.readFileSync(p, "utf8")); if (d.iterations !== 4) throw new Error("Unexpected normal workload"); d.iterations = 8; fs.writeFileSync(p, JSON.stringify(d, null, 2) + "\n");'
-
       - name: Build Design for production
         if: matrix.shard == 'runtime-budget'
         working-directory: templates/design
         timeout-minutes: 20
-        run: pnpm build
-
-      - name: Measure the runtime budget
-        if: matrix.shard == 'runtime-budget'
-        working-directory: templates/design
-        timeout-minutes: 50
-        env:
-          DATABASE_URL: postgres://postgres@127.0.0.1:5432/design_e2e
-          AUTH_DISABLED: "1"
-          # Undoing a duplicate checkpoints the screen, which needs blob storage.
-          AGENT_NATIVE_DESIGN_QA_LOCAL_UPLOADS: "1"
-          # guard:allow-secret-literal — local ephemeral CI server only.
-          BETTER_AUTH_SECRET: design-runtime-budget-test-secret
-          PORT: "9444"
-          APP_URL: http://127.0.0.1:9444
         run: |
-          mkdir -p "$RUNNER_TEMP/runtime-budget"
-          nohup pnpm start > "$RUNNER_TEMP/design-server.log" 2>&1 &
-          for _ in $(seq 1 120); do
-            curl -sf -o /dev/null "$APP_URL/_agent-native/ping" && break
-            sleep 1
-          done
-          if ! curl -sf -o /dev/null "$APP_URL/_agent-native/ping"; then
-            echo "::error::Design did not answer on $APP_URL"
-            tail -50 "$RUNNER_TEMP/design-server.log"
-            exit 1
-          fi
-          pnpm perf:runtime-budget --base-url "$APP_URL" \
-            --out "$RUNNER_TEMP/runtime-budget/result.json" \
-            --summary "$GITHUB_STEP_SUMMARY"
+          git rev-parse HEAD
+          node -e 'const fs = require("node:fs"); const p = "vite.config.ts"; const s = fs.readFileSync(p, "utf8"); const anchor = "export default defineConfig({"; if (s.split(anchor).length !== 2) throw Error("Could not enable hidden source maps"); fs.writeFileSync(p, s.replace(anchor, anchor + "\n  build: { sourcemap: \"hidden\" },"));'
+          pnpm build
 
-      - name: Upload runtime budget measurements
-        if: ${{ !cancelled() && matrix.shard == 'runtime-budget' }}
+      - name: Map exact sampled bundle positions
+        working-directory: templates/design
+        run: |
+          mkdir -p "$RUNNER_TEMP/retained-stack-map"
+          mapping_pkg=$(find ../../node_modules/.pnpm -path '*/@jridgewell/trace-mapping/package.json' -print -quit)
+          if [[ -z "$mapping_pkg" ]]; then exit 2; fi
+          MAP_MODULE="$(realpath "$mapping_pkg")" node --input-type=module - "$RUNNER_TEMP/retained-stack-map/sites.json" <<'JS'
+          import { createRequire } from "node:module";
+          import { existsSync, readFileSync, writeFileSync } from "node:fs";
+          import { join } from "node:path";
+          const require = createRequire(import.meta.url);
+          const { TraceMap, originalPositionFor } = require(process.env.MAP_MODULE.replace(/package\.json$/, ""));
+          const entries = [
+            ["m-B6_CgXZw.js", 1, 51271, "Cr", 57.30],
+            ["m-C1NErRsf.js", 24, 1337, "ku", 26.22],
+            ["m-C1NErRsf.js", 22, 110044, "Bl", 14.97],
+            ["m-C1NErRsf.js", 22, 111582, "Vl", 12.58],
+            ["m-C1NErRsf.js", 23, 5720, "bu", 12.32],
+            ["m-CsfzOmUI.js", 27076, 2550, "", 5.85],
+            ["m-C1NErRsf.js", 24, 15250, "xd", 4.72],
+            ["m-C1NErRsf.js", 22, 104834, "H", 4.46],
+          ];
+          const result = entries.map(([bundle, line, column, name, sampledMB]) => {
+            const target = [".output/public/assets", "build/client/assets", "dist/spa/assets"]
+              .map(dir => join(dir, bundle))
+              .find(file => existsSync(file));
+            if (!target) return { bundle, line, column, name, sampledMB, problem: "exact bundle missing" };
+            const map = target + ".map";
+            if (!existsSync(map)) return { bundle, line, column, name, sampledMB, problem: "source map missing" };
+            const result = originalPositionFor(new TraceMap(readFileSync(map, "utf8")), { line, column });
+            return { bundle, line, column, name, sampledMB, original: result };
+          });
+          console.log(JSON.stringify(result, null, 2));
+          writeFileSync(process.argv[2], JSON.stringify(result, null, 2));
+          if (result.some(row => !row.original?.source)) process.exitCode = 2;
+          JS
+
+      - name: Upload mapped allocation sites
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: design-runtime-budget-${{ matrix.profile }}
-          path: |
-            ${{ runner.temp }}/runtime-budget
-            ${{ runner.temp }}/design-server.log
+          name: design-retained-stack-map
+          path: ${{ runner.temp }}/retained-stack-map/sites.json
           retention-days: 7
-          if-no-files-found: warn
+          if-no-files-found: error
