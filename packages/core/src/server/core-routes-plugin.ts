@@ -277,6 +277,7 @@ import {
   BUILDER_OAUTH_SCOPE,
   builderOAuthScopeFor,
   canRoleConnectPersonalBuilder,
+  BUILDER_DESIGN_CLIENT_INFORMATION,
   deleteBuilderOAuthSession,
   exchangeBuilderOAuthAuthorization,
   getBuilderOAuthGrants,
@@ -722,6 +723,13 @@ const BUILDER_WRITE_REFUSALS: Record<CredentialWriteRefusal, string> = {
  * is refused (see `decideCredentialWriteScope`). The connect route has already
  * refused a personal write the org's policy restricts.
  */
+async function isDesignStudioAccount(userEmail: string): Promise<boolean> {
+  return (
+    getBuilderSignupTrackingIdentity().agentNativeApp === "design" &&
+    (await evaluateFeatureFlagStrict(AN_STUDIO_FLAG.key, { userEmail }))
+  );
+}
+
 export function resolveBuilderActivationWrite(input: {
   requestedScope: BuilderConnectionScope | null;
   orgId: string | null;
@@ -3550,12 +3558,7 @@ export function createCoreRoutesPlugin(
         };
       },
 
-      isHeadless: async (session) =>
-        getBuilderSignupTrackingIdentity().agentNativeApp === "design" &&
-        (await evaluateFeatureFlagStrict(
-          AN_STUDIO_FLAG.key,
-          { userEmail: session.email },
-        )),
+      isHeadless: (session) => isDesignStudioAccount(session.email),
       needsHeadlessRegrant: async (session) => {
         if (await getSetting("builder-disconnected")) return false;
         try {
@@ -5158,6 +5161,9 @@ export function createCoreRoutesPlugin(
               ownerEmail,
               redirectUri: callbackUrl,
               state,
+              ...((await isDesignStudioAccount(ownerEmail))
+                ? { clientInformation: BUILDER_DESIGN_CLIENT_INFORMATION }
+                : {}),
             });
             oauthFlow = started.pending;
             authorizationUrl = withBuilderConnectTrackingParams(

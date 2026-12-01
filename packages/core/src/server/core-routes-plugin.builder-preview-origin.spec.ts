@@ -12,6 +12,7 @@ const mocks = vi.hoisted(() => ({
   resolveCredentialSource: vi.fn(),
   getCredentialAuthFailure: vi.fn(),
   startOAuth: vi.fn(),
+  designStudio: { on: false },
   exchangeOAuth: vi.fn(),
   saveOAuth: vi.fn(),
   track: vi.fn(),
@@ -54,6 +55,15 @@ vi.mock("../settings/store.js", async (importOriginal) => ({
     Array.from(mocks.settings.entries())
       .filter(([key]) => key.startsWith(prefix))
       .map(([key, value]) => ({ key, value })),
+}));
+
+vi.mock("./builder-signup-experiment.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("./builder-signup-experiment.js")>()),
+  getBuilderSignupTrackingIdentity: () => ({ agentNativeApp: "design" }),
+}));
+vi.mock("../feature-flags/store.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../feature-flags/store.js")>()),
+  evaluateFeatureFlagStrict: async () => mocks.designStudio.on,
 }));
 
 vi.mock("./builder-oauth.js", async (importOriginal) => ({
@@ -201,6 +211,7 @@ beforeEach(() => {
         pending: { codeVerifier: "test-verifier", redirectUri },
       }),
     );
+  mocks.designStudio.on = false;
   mocks.exchangeOAuth.mockReset().mockResolvedValue({ accessToken: "fake" });
   mocks.saveOAuth.mockReset().mockResolvedValue("user");
   mocks.track.mockReset().mockResolvedValue(undefined);
@@ -222,6 +233,33 @@ afterEach(() => {
 });
 
 describe("Builder preview-origin routes", () => {
+  it("starts the interactive connect as the Design client for a Design account with an-studio on", async () => {
+    mocks.designStudio.on = true;
+    const nitroApp = createNitroApp();
+    await createCoreRoutesPlugin()(nitroApp);
+
+    const status = await dispatch(nitroApp, LOOPBACK_ORIGIN + STATUS_PATH, {
+      host: "127.0.0.1:8080",
+      origin: PREVIEW_ORIGIN,
+      "sec-fetch-site": "same-origin",
+      "x-agent-native-preview-origin": PREVIEW_ORIGIN,
+    });
+    const connect = new URL(getStatusConnectUrl(status.body));
+    await dispatch(
+      nitroApp,
+      LOOPBACK_ORIGIN + connect.pathname + connect.search,
+      { host: "127.0.0.1:8080", "sec-fetch-site": "cross-site" },
+    );
+
+    expect(mocks.startOAuth).toHaveBeenCalledWith(
+      expect.objectContaining({
+        clientInformation: expect.objectContaining({
+          client_id: "agent-native-design",
+        }),
+      }),
+    );
+  });
+
   it("carries a Fusion alias from status through pending OAuth state and callback", async () => {
     const nitroApp = createNitroApp();
     await createCoreRoutesPlugin()(nitroApp);
