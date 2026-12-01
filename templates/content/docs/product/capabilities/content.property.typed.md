@@ -21,7 +21,7 @@ proof_requirements:
   ]
 evidence: []
 superseded_by: null
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # Typed Properties
@@ -57,7 +57,7 @@ Given unreadable relation and blank text, then renderers keep them distinct.
 
 ## Current evidence
 
-`shared/properties.ts`, `actions/configure-document-property.ts`, and `app/components/editor/DocumentProperties.tsx` are donors; formula output types are not durable general declarations.
+`shared/properties.ts`, `actions/configure-document-property.ts`, and `app/components/editor/DocumentProperties.tsx` define fifteen editable Property types (text, number, select, multi-select, status, date, person, place, files and media, checkbox, URL, email, phone, relation, and Blocks) and seven computed ones (formula, rollup, ID, and created and last-edited time and person). Stale Property writes are refused even after a value changes and changes back, unsafe type changes are refused while metadata stays editable, people and agents can remove unused select options, and ⌘Z undoes Property changes. Formula output types are not durable general declarations, so this remains `in_progress`.
 
 ## Proof plan
 
