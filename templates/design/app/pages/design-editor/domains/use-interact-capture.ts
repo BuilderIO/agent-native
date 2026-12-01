@@ -4,6 +4,7 @@ import {
   useActionMutation,
 } from "@agent-native/core/client/hooks";
 import { AN_STUDIO_FLAG } from "@agent-native/core/feature-flags/registry";
+import type { AppEventProperties } from "@shared/app-events";
 import type {
   CodeLayerProjection,
   CodeLayerTreeNode,
@@ -33,6 +34,7 @@ import {
   isDesignHotkeyBlockedByOpenLayer,
   isDesignHotkeyEditableTarget,
 } from "@/hooks/useDesignHotkeys";
+import { trackDesignRelay } from "@/lib/design-relay-tracking";
 import { resolveCodeLayerTargetFromBridge } from "@/pages/design-editor/code-layer-state";
 
 import type { RuntimeLayerSnapshot } from "../command-types";
@@ -333,6 +335,7 @@ export function useInteractCapture({
       const { t } = latestRef.current;
       if (!designId) return;
       setCapturing(true);
+      const startedAt = performance.now();
       try {
         const runningApp = isRunningAppFrame(frame);
         const result = await requestInteractCapture(frame, mode, {
@@ -383,6 +386,19 @@ export function useInteractCapture({
               }
             : {}),
         });
+        if (saved.appCapture) {
+          const captured: AppEventProperties["app_frame_captured"] = {
+            scope:
+              mode === "page"
+                ? "page"
+                : mode === "visible"
+                  ? "viewport"
+                  : "pick",
+            ms: Math.round(performance.now() - startedAt),
+            firstCapture: saved.appCapture.firstCapture,
+          };
+          trackDesignRelay("app_frame_captured", captured);
+        }
         toast.success(
           pageClipped
             ? t("designEditor.interactCapture.capturedPageTop", {

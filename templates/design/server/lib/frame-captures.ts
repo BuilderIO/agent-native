@@ -83,6 +83,15 @@ export async function newestCapturedFrameIds(
   return new Map(rows.map((row) => [row.designId, row.frameId]));
 }
 
+export async function hasFrameCapture(designId: string): Promise<boolean> {
+  const rows = await getDb()
+    .select({ id: schema.designFrameCaptures.id })
+    .from(schema.designFrameCaptures)
+    .where(eq(schema.designFrameCaptures.designId, designId))
+    .limit(1);
+  return rows.length > 0;
+}
+
 async function latestFinishedRunId(designId: string): Promise<string | null> {
   const run = itemAt(
     await getDb()

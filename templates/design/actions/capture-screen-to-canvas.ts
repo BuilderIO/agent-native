@@ -19,6 +19,7 @@ import {
   CaptureFileStorageUnavailableError,
   CaptureResourceTypeRefusedError,
   moveDataUrlsToFiles,
+  hasFrameCapture,
   saveFrameCapture,
 } from "../server/lib/frame-captures.js";
 import type {
@@ -258,6 +259,7 @@ export default defineAction({
     height: z.number(),
     urlPath: z.string().nullable(),
     message: z.string(),
+    appCapture: z.object({ firstCapture: z.boolean() }).optional(),
     _receipt: z.object({
       changed: z.boolean(),
       verified: z.boolean(),
@@ -416,7 +418,9 @@ export default defineAction({
     );
 
     let savedCapture: AppFrameCapture | null = null;
+    let firstAppCapture = false;
     if (appFrame) {
+      firstAppCapture = !(await hasFrameCapture(designId));
       try {
         savedCapture = await saveFrameCapture({
           ...appFrame,
@@ -515,6 +519,9 @@ export default defineAction({
         placement === "beside-source"
           ? `Captured ${source.filename} as ${created.filename}, placed to its right.`
           : `Captured ${source.filename} as ${created.filename}; the source screen has no canvas position, so the copy went on the next row.`,
+      ...(savedCapture
+        ? { appCapture: { firstCapture: firstAppCapture } }
+        : {}),
       _receipt: designOutputWriteReceipt(designId, 1),
     };
   },

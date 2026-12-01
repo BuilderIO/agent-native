@@ -74,6 +74,7 @@ vi.mock("@agent-native/core/server/request-context", () => ({
 vi.mock("../server/lib/frame-captures.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../server/lib/frame-captures.js")>()),
   saveFrameCapture: mocks.saveFrameCapture,
+  hasFrameCapture: async () => false,
 }));
 
 import {
