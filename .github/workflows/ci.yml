@@ -279,6 +279,23 @@ jobs:
           docker logs feedback-proof-postgres
           exit 1
 
+      - name: Restore Playwright browser cache for feedback proofs
+        id: proof_pw_cache
+        if: needs.change-scope.outputs.has_reports == 'true' && contains(github.event.pull_request.body, '.browser.spec.ts')
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-unit-v2-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: playwright-unit-v2-${{ runner.os }}-
+
+      - name: Install Playwright Chromium for feedback proofs
+        if: needs.change-scope.outputs.has_reports == 'true' && contains(github.event.pull_request.body, '.browser.spec.ts') && steps.proof_pw_cache.outputs.cache-hit != 'true'
+        run: pnpm exec playwright install --only-shell chromium
+
+      - name: Allow the downloaded Chromium sandbox for feedback proofs
+        if: needs.change-scope.outputs.has_reports == 'true' && contains(github.event.pull_request.body, '.browser.spec.ts')
+        uses: ./.github/actions/allow-playwright-sandbox
+
       - name: Re-run feedback fix proofs
         if: needs.change-scope.outputs.has_reports == 'true'
         env:
