@@ -104,6 +104,45 @@ describe("serializeActionQueryParams", () => {
 });
 
 describe("callAction", () => {
+  it("sends a large write without encoding its body to check keepalive", async () => {
+    const content = "x".repeat(700 * 1024);
+    const body = JSON.stringify({ content });
+    const fetchMock = vi.fn().mockResolvedValue(jsonResponse({ ok: true }));
+    vi.stubGlobal("fetch", fetchMock);
+    const encode = vi.spyOn(TextEncoder.prototype, "encode");
+
+    await expect(callAction("update-file", { content })).resolves.toEqual({
+      ok: true,
+    });
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/_agent-native/actions/update-file",
+      expect.objectContaining({ body, keepalive: undefined }),
+    );
+    expect(encode).not.toHaveBeenCalledWith(body);
+  });
+
+  it.each([
+    ["small", "😀", true],
+    ["over budget in UTF-8", "界".repeat(32 * 1024), undefined],
+  ])(
+    "uses the byte budget for a %s Unicode write",
+    async (_label, content, keepalive) => {
+      const fetchMock = vi.fn().mockResolvedValue(jsonResponse({ ok: true }));
+      vi.stubGlobal("fetch", fetchMock);
+
+      await expect(callAction("update-file", { content })).resolves.toEqual({
+        ok: true,
+      });
+      expect(fetchMock).toHaveBeenCalledWith(
+        "/_agent-native/actions/update-file",
+        expect.objectContaining({
+          body: JSON.stringify({ content }),
+          keepalive,
+        }),
+      );
+    },
+  );
+
   it("does not commit a response whose signal was aborted while its body was reading", async () => {
     let resolveBody!: (body: string) => void;
     const body = new Promise<string>((resolve) => {
