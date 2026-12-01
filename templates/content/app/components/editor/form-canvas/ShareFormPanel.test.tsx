@@ -299,6 +299,48 @@ describe("the Share form panel", () => {
     ).toBe(`${window.location.origin}/form/token-2`);
   });
 
+  it("keeps a new link on screen to copy, and reads the page's forms again once the panel closes, so a copy placed on the page stops showing the old one", async () => {
+    const placedRead = ["action", "get-content-form", { link: "token-1" }];
+    client.setQueryData(placedRead, { title: "Sleep study intake" });
+    mocks.settings.current = settings();
+    mocks.callAction.mockResolvedValueOnce(
+      settings({ link: { token: "token-2", path: "/form/token-2" } }),
+    );
+    await show();
+    await act(async () => byText("button", "formShare.newLink")?.click());
+    await act(async () =>
+      byText(
+        '[role="alertdialog"] button',
+        "formShare.newLinkConfirm",
+      )?.click(),
+    );
+    await settle();
+    expect(
+      document.querySelector<HTMLInputElement>("input[readonly]")?.value,
+    ).toBe(`${window.location.origin}/form/token-2`);
+    expect(client.getQueryState(placedRead)?.isInvalidated).toBe(false);
+
+    act(() => root.render(<QueryClientProvider client={client} />));
+    expect(client.getQueryState(placedRead)?.isInvalidated).toBe(true);
+  });
+
+  it("leaves the page's forms alone when the panel closes with the same link", async () => {
+    const placedRead = ["action", "get-content-form", { link: "token-1" }];
+    client.setQueryData(placedRead, { title: "Sleep study intake" });
+    mocks.settings.current = settings();
+    mocks.callAction.mockResolvedValueOnce(
+      settings({ acceptingAnswers: false }),
+    );
+    await show();
+    await act(async () =>
+      document.querySelector<HTMLElement>('[role="switch"]')?.click(),
+    );
+    await settle();
+
+    act(() => root.render(<QueryClientProvider client={client} />));
+    expect(client.getQueryState(placedRead)?.isInvalidated).toBe(false);
+  });
+
   it("puts a setting back and says so when it can't be saved", async () => {
     mocks.settings.current = settings();
     mocks.callAction.mockRejectedValueOnce(new Error("offline"));

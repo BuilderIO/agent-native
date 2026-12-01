@@ -19,6 +19,7 @@ import {
   IconUsersGroup,
   IconWorld,
 } from "@tabler/icons-react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useId, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { toast } from "sonner";
@@ -190,9 +191,11 @@ export function ShareFormPanel({
   onLeave?: (() => void) | undefined;
 }) {
   const t = useT();
+  const queryClient = useQueryClient();
   const read = useContentFormSettings(form);
   const configure = useConfigureContentForm(form);
   const creating = useRef(false);
+  const rotated = useRef(false);
   const settings = read.data;
   useEffect(() => {
     if (!settings || settings.configured || creating.current) return;
@@ -202,6 +205,15 @@ export function ShareFormPanel({
       toast.error(t("formShare.saveFailed"));
     });
   }, [configure, settings, t]);
+  useEffect(
+    () => () => {
+      if (!rotated.current) return;
+      void queryClient.invalidateQueries({
+        queryKey: ["action", "get-content-form"],
+      });
+    },
+    [queryClient],
+  );
 
   if (read.isError) {
     return (
@@ -235,6 +247,7 @@ export function ShareFormPanel({
       save={async (change) => {
         try {
           await configure(change);
+          if (change.rotateLink) rotated.current = true;
           return true;
         } catch (error) {
           toast.error(t("formShare.saveFailed"), {
