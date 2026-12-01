@@ -11,6 +11,7 @@ import {
   runAlignSelection,
   runSharedLayoutMove,
 } from "@/pages/design-editor/commands/align-selection";
+import { runDistributeSelection } from "@/pages/design-editor/commands/distribute-selection";
 import { runTidyUp } from "@/pages/design-editor/commands/tidy-up";
 import {
   computeDistributedPositions,
@@ -824,6 +825,49 @@ describe("runTidyUp on overview screens", () => {
     expect(saved).toMatchObject({
       first: { x: 0, y: 0 },
       turned: { x: 1000, y: -200, rotation: 90 },
+    });
+  });
+});
+
+describe("overview layout of rotated screens", () => {
+  const frames = {
+    first: { x: 0, y: 0, width: 400, height: 800 },
+    turned: { x: 1000, y: 0, width: 400, height: 800, rotation: 90 },
+    middle: { x: 0, y: 1000, width: 400, height: 800 },
+    last: { x: 0, y: 2400, width: 400, height: 800 },
+  };
+  const overviewArgs = (selected: string[]) => {
+    const run = runArgs([], UNMEASURABLE);
+    return {
+      handleGeometryCommit: run.handleGeometryCommit,
+      args: {
+        ...run.args,
+        designDataJsonRef: { current: { canvasFrames: frames } },
+        overviewScreens: selected.map((id) => ({ id })) as never,
+        overviewSelectedScreenIds: selected,
+        viewModeRef: { current: "overview" as const },
+      },
+    };
+  };
+
+  it("aligns the edge the screen paints, not its unrotated box", () => {
+    const { args, handleGeometryCommit } = overviewArgs(["first", "turned"]);
+    runAlignSelection(args, "left");
+    expect(handleGeometryCommit.mock.calls[0]?.[1]).toMatchObject({
+      first: { x: 0, y: 0 },
+      turned: { x: 200, y: 0 },
+    });
+  });
+
+  it("spaces screens evenly by their painted height", () => {
+    const { args, handleGeometryCommit } = overviewArgs([
+      "turned",
+      "middle",
+      "last",
+    ]);
+    runDistributeSelection(args, "vertical");
+    expect(handleGeometryCommit.mock.calls[0]?.[1]).toMatchObject({
+      middle: { x: 0, y: 1100 },
     });
   });
 });
