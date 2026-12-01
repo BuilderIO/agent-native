@@ -2474,6 +2474,8 @@ export default {
     starterPricingPrompt:
       "صفحة أسعار بثلاث خطط، مع التبديل بين الدفع الشهري والسنوي، وقوائم للميزات، وإبراز الخطة الموصى بها.",
     designPromptTitle: "لنصمم أول تصميم لك",
+    designPromptTitleReturning: "ماذا تريد أن تصمم بعد ذلك؟",
+    designPromptTitleNeutral: "ماذا تريد أن تصمم؟",
     recent: "الأخيرة",
     browseAllTemplates: "تصفح الكل",
     connectBuilderIo: "استخدم Builder.io",

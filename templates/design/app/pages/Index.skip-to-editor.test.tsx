@@ -1163,6 +1163,28 @@ describe("home library", () => {
     ).toBe("home.recent");
   });
 
+  it("words the home prompt from the accessible-design summary", async () => {
+    const title = () => container.textContent ?? "";
+    mocks.ownStatus = "pending";
+    await act(async () => root.render(<Index />));
+    expect(title()).toContain("home.designPromptTitleNeutral");
+
+    mocks.ownStatus = "error";
+    await act(async () => root.render(<Index />));
+    expect(title()).toContain("home.designPromptTitleNeutral");
+
+    mocks.ownStatus = "success";
+    mocks.ownCount = 0;
+    await act(async () => root.render(<Index />));
+    expect(title()).toContain("home.designPromptTitle");
+    expect(title()).not.toContain("home.designPromptTitleReturning");
+
+    mocks.ownCount = 4;
+    mocks.ownedCount = 0;
+    await act(async () => root.render(<Index />));
+    expect(title()).toContain("home.designPromptTitleReturning");
+  });
+
   it("keeps both tabs visible while the accessible-design summary is pending", async () => {
     await act(async () => root.unmount());
     mocks.ownCount = 1;

@@ -2539,6 +2539,8 @@ export default {
     starterPricingPrompt:
       "Une page de tarifs à trois offres avec un sélecteur mensuel/annuel, des listes de fonctionnalités et une offre recommandée mise en avant.",
     designPromptTitle: "Créons votre premier design",
+    designPromptTitleReturning: "Que voulez-vous concevoir ensuite ?",
+    designPromptTitleNeutral: "Que voulez-vous concevoir ?",
     recent: "Récents",
     browseAllTemplates: "Tout parcourir",
     connectBuilderIo: "Utiliser Builder.io",

@@ -2481,6 +2481,8 @@ export default {
     starterPricingPrompt:
       "월간/연간 전환, 기능 체크리스트, 강조된 추천 요금제가 있는 3단계 요금 페이지.",
     designPromptTitle: "첫 번째 디자인을 만들어 볼까요?",
+    designPromptTitleReturning: "다음에는 무엇을 디자인할까요?",
+    designPromptTitleNeutral: "무엇을 디자인할까요?",
     recent: "최근",
     browseAllTemplates: "모두 둘러보기",
     connectBuilderIo: "Builder.io 사용",

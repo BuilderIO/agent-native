@@ -323,6 +323,12 @@ export default function Index() {
     accessibleDesignsSummary.isSuccess &&
     accessibleDesignCount !== undefined &&
     accessibleDesignCount > 0;
+  const designPromptTitleKey =
+    accessibleDesignsSummary.isSuccess && accessibleDesignCount !== undefined
+      ? accessibleDesignCount === 0
+        ? "home.designPromptTitle"
+        : "home.designPromptTitleReturning"
+      : "home.designPromptTitleNeutral";
   const ownedDesignsSummary = useActionQuery<
     Pick<DesignListResult, "totalCount">
   >("list-designs", {
@@ -1297,7 +1303,7 @@ export default function Index() {
       {newDesignHandoffPending ? <NewDesignHandoffOverlay /> : null}
       {homeContext.dialogs}
       <PromptHome
-        title={t("home.designPromptTitle")}
+        title={t(designPromptTitleKey)}
         focusComposer={focusComposer}
         connectionAttached={agentEngine.state !== "configured"}
         connection={
