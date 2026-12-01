@@ -3677,6 +3677,14 @@ export function pinCodeLayerDocuments(
   else pinnedDocumentsByOwner.delete(owner);
 }
 
+export function releaseCodeLayerEditor(owner: string): void {
+  if (!pinnedDocumentsByOwner.delete(owner) || pinnedDocumentsByOwner.size)
+    return;
+  queueMicrotask(() => {
+    if (!pinnedDocumentsByOwner.size) clearCodeLayerProjectionCache();
+  });
+}
+
 function isPinnedDocument(html: string, sourceKey: string): boolean {
   for (const pinned of pinnedDocumentsByOwner.values()) {
     if (pinned.get(sourceKey) === html) return true;
