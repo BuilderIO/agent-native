@@ -2126,7 +2126,9 @@ function MemberAutocomplete({
       <div
         className={cn(
           "flex min-w-0 flex-1 items-center overflow-hidden rounded-md border border-input bg-card focus-within:ring-1 focus-within:ring-ring",
-          leading ? "min-h-9 flex-wrap gap-1 ps-1.5" : "h-9",
+          leading
+            ? "min-h-9 flex-wrap gap-1 ps-1.5"
+            : "h-9 max-[359px]:h-auto max-[359px]:min-h-9 max-[359px]:flex-wrap",
         )}
       >
         {leading}
@@ -2158,7 +2160,7 @@ function MemberAutocomplete({
           }}
           onKeyDown={handleKeyDown}
           autoComplete="off"
-          className="h-full min-w-0 flex-1 bg-transparent px-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+          className="h-full min-w-0 flex-1 bg-transparent px-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none max-[359px]:h-9 max-[359px]:basis-full"
         />
         {search.isLoading ? (
           <IconLoader2

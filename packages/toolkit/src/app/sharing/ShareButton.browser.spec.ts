@@ -219,6 +219,8 @@ describe("share invite suggestions", () => {
     { width: 1440, height: 900, sheet: false },
     { width: 360, height: 720, sheet: false },
     { width: 360, height: 720, sheet: true },
+    { width: 320, height: 720, sheet: false },
+    { width: 320, height: 720, sheet: true },
   ])(
     "shows the full custom placeholder and keeps staged invites working at $width px (mobile sheet: $sheet)",
     async ({ sheet, ...viewport }) => {
@@ -266,6 +268,21 @@ describe("share invite suggestions", () => {
         const shareBox = await share.boundingBox();
         const roleBox = await role.boundingBox();
         if (!panelBox || !shareBox || !roleBox) throw new Error("Missing box");
+        const inputBox = await input.boundingBox();
+        const fieldBox = await input.locator("xpath=..").boundingBox();
+        if (!inputBox || !fieldBox) throw new Error("Missing field box");
+        expect(roleBox.x).toBeGreaterThanOrEqual(fieldBox.x);
+        expect(roleBox.x + roleBox.width).toBeLessThanOrEqual(
+          fieldBox.x + fieldBox.width + 0.5,
+        );
+        expect(roleBox.y + roleBox.height).toBeLessThanOrEqual(
+          fieldBox.y + fieldBox.height + 0.5,
+        );
+        if (viewport.width < 360) {
+          expect(roleBox.y).toBeGreaterThanOrEqual(
+            inputBox.y + inputBox.height - 0.5,
+          );
+        }
         for (const box of [shareBox, roleBox]) {
           expect(box.x).toBeGreaterThanOrEqual(panelBox.x);
           expect(box.x + box.width).toBeLessThanOrEqual(
