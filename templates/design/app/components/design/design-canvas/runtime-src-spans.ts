@@ -1,6 +1,9 @@
 import { parse } from "parse5";
 
-import { memoizeByContent } from "../../../../shared/memoize-by-content";
+import {
+  MAX_CACHED_CONTENT_CHARS,
+  memoizeByContent,
+} from "../../../../shared/memoize-by-content";
 
 function substitutable(src: string, pinned: RegExp, vendored: RegExp): boolean {
   const version = pinned.exec(src);
@@ -63,6 +66,10 @@ export function runtimeSrcSpansFromTree(root: unknown): SrcSpan[] {
   return spans.sort((left, right) => left.start - right.start);
 }
 
-export const runtimeSrcSpans = memoizeByContent(256, (html: string) =>
-  runtimeSrcSpansFromTree(parse(html, { sourceCodeLocationInfo: true })),
+export const runtimeSrcSpans = memoizeByContent(
+  256,
+  (html: string) =>
+    runtimeSrcSpansFromTree(parse(html, { sourceCodeLocationInfo: true })),
+  undefined,
+  MAX_CACHED_CONTENT_CHARS,
 );

@@ -7645,7 +7645,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       if (NON_SELECTABLE_TAGS.indexOf(node.tagName.toLowerCase()) !== -1) {
         return;
       }
-      var target = selectionTargetForHit(node);
+      var target = selectionTargetForHit(node, deep);
       if (target && scope) {
         if (scope.contains(target)) {
           target = containerScopeAncestor(target, scope);
@@ -7660,28 +7660,35 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         isBoardRootMarqueeSurface(target) ||
         isOverlayElement(target) ||
         isLayerInteractionBlocked(target) ||
-        seen.has(target) ||
-        isTemplateCloneElement(target, templateSiblingsByParent) ||
-        isPaddedAwayFromView(target)
+        seen.has(target)
       ) {
         return;
       }
       seen.add(target);
+      if (
+        isTemplateCloneElement(target, templateSiblingsByParent) ||
+        !isMarqueeCandidateVisible(target)
+      ) {
+        return;
+      }
       elements.push(target);
     });
     return elements;
   }
 
-  function isPaddedAwayFromView(el: Element): boolean {
-    var rect = el.getBoundingClientRect();
+  function isMarqueeCandidateVisible(el: Element): boolean {
+    var hasVisibilityCheck = typeof el.checkVisibility === "function";
     if (
-      rect.width >= MIN_SELECTABLE_EXTENT_PX &&
-      rect.height >= MIN_SELECTABLE_EXTENT_PX
+      hasVisibilityCheck &&
+      el.checkVisibility({ visibilityProperty: true, checkVisibilityCSS: true })
     ) {
-      return false;
+      return true;
     }
     var cs = window.getComputedStyle(el);
-    return cs.display === "none" || cs.visibility === "hidden";
+    return (
+      cs.visibility === "visible" &&
+      (cs.display === "contents" || (!hasVisibilityCheck && hasLayoutBox(el)))
+    );
   }
 
   function readSelectablePoint(raw: unknown): SelectablePoint | null {
@@ -8307,8 +8314,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   var activeMarqueeSelection: {
     startX: number;
     startY: number;
-    additive: boolean;
-    deep: boolean;
+    shiftKey: boolean;
+    metaKey: boolean;
+    ctrlKey: boolean;
     scope?: Element | null;
     selectedBefore: Element | null;
     passiveBefore: Element[];
@@ -15078,7 +15086,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   function postElementMarqueeSelect(
     elements: Element[],
     additive: boolean,
-    e,
+    modifiers: Pick<MouseEvent, "shiftKey" | "metaKey" | "ctrlKey"> | undefined,
     final?: boolean,
     infoCache?: Map<Element, unknown> | null,
     lightInfoCache?: Map<Element, unknown> | null,
@@ -15108,11 +15116,11 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         }),
         intent: {
           additive: additive,
-          range: Boolean(e && e.shiftKey),
+          range: Boolean(modifiers?.shiftKey),
           source: "marquee",
-          shiftKey: Boolean(e && e.shiftKey),
-          metaKey: Boolean(e && e.metaKey),
-          ctrlKey: Boolean(e && e.ctrlKey),
+          shiftKey: Boolean(modifiers?.shiftKey),
+          metaKey: Boolean(modifiers?.metaKey),
+          ctrlKey: Boolean(modifiers?.ctrlKey),
           final: final === true,
         },
       },
@@ -15122,6 +15130,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
 
   function updateMarqueeSelection(e, final?: boolean): void {
     if (!activeMarqueeSelection) return;
+    var { shiftKey, metaKey, ctrlKey, selectedBefore, passiveBefore } =
+      activeMarqueeSelection;
     var rect = marqueeRectFromPoints(
       activeMarqueeSelection.startX,
       activeMarqueeSelection.startY,
@@ -15136,7 +15146,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
 
     if (!activeMarqueeSelection.candidates) {
       var collected = collectSelectableElements(
-        activeMarqueeSelection.deep,
+        metaKey || ctrlKey,
         activeMarqueeSelection.scope,
       );
       activeMarqueeSelection.candidates = collected;
@@ -15160,10 +15170,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         hitElements.push(candidates[index]!);
       }
     }
-    var { additive, selectedBefore, passiveBefore } = activeMarqueeSelection;
     paintMarqueeSelection(
-      hitElements[hitElements.length - 1] || (additive ? selectedBefore : null),
-      additive
+      hitElements[hitElements.length - 1] || (shiftKey ? selectedBefore : null),
+      shiftKey
         ? (selectedBefore ? [selectedBefore] : []).concat(
             passiveBefore,
             hitElements,
@@ -15181,8 +15190,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     activeMarqueeSelection.lastReportedElements = hitElements;
     postElementMarqueeSelect(
       hitElements,
-      activeMarqueeSelection.additive,
-      e,
+      shiftKey,
+      activeMarqueeSelection,
       final,
       activeMarqueeSelection.infoCache,
       activeMarqueeSelection.lightInfoCache,
@@ -15194,7 +15203,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     if (activeTextEditEl && !exitStaleTextEditSession()) return;
     clearActiveMarqueeSelection();
     var events = dragEventNames(e);
-    var additive = Boolean(e && e.shiftKey);
     var selectedBefore = selectedEl;
     var passiveBefore = passiveSelectionEls;
     function onCancel() {
@@ -15276,8 +15284,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     activeMarqueeSelection = {
       startX: e.clientX,
       startY: e.clientY,
-      additive: additive,
-      deep: Boolean(e && (e.metaKey || e.ctrlKey)),
+      shiftKey: Boolean(e.shiftKey),
+      metaKey: Boolean(e.metaKey),
+      ctrlKey: Boolean(e.ctrlKey),
       scope: scope || null,
       selectedBefore,
       passiveBefore,
@@ -26581,6 +26590,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       lastPointerClientY = ev.clientY;
       var rawDx = controllerMove.gesture.canvasDelta.x;
       var rawDy = controllerMove.gesture.canvasDelta.y;
+      var lockedAxes = {
+        x: ev.shiftKey && rawDx === 0,
+        y: ev.shiftKey && rawDy === 0,
+      };
       var nextLeft = originLeft + rawDx;
       var nextTop = originTop + rawDy;
       var snapBypass = ignoreAutoLayoutHeld(ev) || isPlatformPrimaryChord(ev);
@@ -26600,7 +26613,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
               snapCandidateRects,
               SNAP_THRESHOLD_PX * chromeLineScale(),
               isGroupDrag,
-              ev.shiftKey ? { x: rawDx === 0, y: rawDy === 0 } : null,
+              lockedAxes,
             )
           : { dx: 0, dy: 0, guides: [], spacingGuides: [], measurements: [] };
       if ((window as any).__DND_DEBUG)
@@ -26623,39 +26636,51 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       nextTop += snapResult.dy / dragElOffsetScaleY;
       var appliedDx = nextLeft - originLeft;
       var appliedDy = nextTop - originTop;
-      var groupAppliedDx = appliedDx;
-      var groupAppliedDy = appliedDy;
+      var gridOriginLeft = originLeft;
+      var gridOriginTop = originTop;
       if (isGroupDrag) {
-        var groupOriginLeft = Infinity;
-        var groupOriginTop = Infinity;
         memberStates.forEach(function (state) {
-          groupOriginLeft = Math.min(groupOriginLeft, state.originLeft);
-          groupOriginTop = Math.min(groupOriginTop, state.originTop);
+          gridOriginLeft = Math.min(gridOriginLeft, state.originLeft);
+          gridOriginTop = Math.min(gridOriginTop, state.originTop);
         });
-        var guideClaimsX = snapResult.guides.some(function (guide) {
-          return guide.orientation === "vertical";
-        });
-        var guideClaimsY = snapResult.guides.some(function (guide) {
-          return guide.orientation === "horizontal";
-        });
-        if (!guideClaimsX) {
-          groupAppliedDx =
-            quantizeToLayoutGrid(groupOriginLeft + appliedDx) - groupOriginLeft;
-        }
-        if (!guideClaimsY) {
-          groupAppliedDy =
-            quantizeToLayoutGrid(groupOriginTop + appliedDy) - groupOriginTop;
-        }
+      }
+      function hasSnapGuide(orientation: string) {
+        return (
+          snapResult.guides.some(
+            (guide) => guide.orientation === orientation,
+          ) ||
+          snapResult.spacingGuides.some(
+            (guide) => guide.orientation === orientation,
+          )
+        );
+      }
+      if (
+        !snapBypass &&
+        !lockedAxes.x &&
+        !snapResult.dx &&
+        !hasSnapGuide("vertical")
+      ) {
+        appliedDx =
+          quantizeToLayoutGrid(gridOriginLeft + appliedDx) - gridOriginLeft;
+      }
+      if (
+        !snapBypass &&
+        !lockedAxes.y &&
+        !snapResult.dy &&
+        !hasSnapGuide("horizontal")
+      ) {
+        appliedDy =
+          quantizeToLayoutGrid(gridOriginTop + appliedDy) - gridOriginTop;
       }
       memberStates.forEach(function (state) {
         state.el.style.left =
-          (isGroupDrag
-            ? Math.round(state.originLeft + groupAppliedDx)
-            : quantizeToLayoutGrid(state.originLeft + appliedDx)) + "px";
+          Math.round(
+            lockedAxes.x ? state.originLeft : state.originLeft + appliedDx,
+          ) + "px";
         state.el.style.top =
-          (isGroupDrag
-            ? Math.round(state.originTop + groupAppliedDy)
-            : quantizeToLayoutGrid(state.originTop + appliedDy)) + "px";
+          Math.round(
+            lockedAxes.y ? state.originTop : state.originTop + appliedDy,
+          ) + "px";
       });
       if (!isGroupDrag && !duplicatedForDrag) {
         postLiveDragPosition(dragEl, true);

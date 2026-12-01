@@ -9,6 +9,11 @@ export function workspaceReferenceErrorMessage(
     : undefined;
 }
 
+export function isStalePropertyRead(error: unknown): boolean {
+  const code = actionErrorCode(error);
+  return code === "PROPERTY_CHANGED" || code === "SCHEMA_REVISION_CONFLICT";
+}
+
 export function optionRemovalErrorMessage(
   error: unknown,
   messages: { inUse: string; keptByRule: string },

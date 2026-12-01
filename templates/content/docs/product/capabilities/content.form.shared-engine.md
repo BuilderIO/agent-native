@@ -35,9 +35,13 @@ evidence:
     "templates/content/actions/submit-content-form.ts",
     "templates/content/shared/form-question-block.ts",
     "templates/content/actions/content-forms.db.test.ts",
+    "templates/content/actions/_content-form-page.ts",
+    "templates/content/actions/content-form-page.db.test.ts",
+    "templates/content/app/components/editor/form-canvas/FormQuestionBlock.tsx",
+    "templates/content/app/components/editor/form-canvas/FormCanvasView.tsx",
   ]
 superseded_by: null
-last_reviewed: "2026-11-23"
+last_reviewed: "2026-11-28"
 ---
 
 # Shared Form engine
@@ -92,7 +96,9 @@ Given a person's agent connected over MCP and a Form link, when the agent submit
 
 The engine exists without its screens. A Form is a Collection's Form View, optionally with a Page of `form-question` Blocks (`templates/content/shared/form-question-block.ts`); its settings, link, receipts, and server drafts live in their own tables. `templates/content/actions/submit-content-database-form.ts` holds the one submission core that the Collection's own Form View, Slack intake, and `submit-content-form` share: it validates every answer with the Collection's existing write rules, returns every problem at once, and writes the record and its receipt in one transaction under an idempotency key. `templates/content/actions/_content-forms.ts` resolves a Form from its link, applies who may answer (anonymous, signed in, or organization members), one answer per person, flood limits, and drafts, and writes link submissions as the Collection's owner so the sender gains no access. `get-content-form` and `submit-content-form` are the agent pair over MCP.
 
-`templates/content/actions/content-forms.db.test.ts` proves settings and access, the read's limits, all-at-once validation with the Collection's messages, the Collection's own value checks and natural key on both channels, idempotent retry and conflict, a resent key winning every race, refusal when the Form's page or settings change before the write, a link asking only the questions its Form View lists, record-and-receipt atomicity, a purged record taking its receipts with it, an anonymous answer leaving no sender identity in any table, audiences, receipts, one answer per person, flood refusals, drafts and their expiry, and an agent's correct-then-resend flow. Not yet proven: the Form page and Share panel, Forms shown inside other Pages, the committed Event and Rule handoff, browser drafts, and the real-interface and accessibility workflows in the proof plan.
+A collection editor adds a Form view and lands on its page: a plain Page inside the Collection, not one of its rows, made by `create-content-form-page` with the questions the view asked. In Content's editor a question is its wording over a preview of its answer box, with no box around it; Required sits beside it and one hover menu holds help text, the placeholder, the kind of answer and the column it saves to. `/` offers new questions by kind and, under "Columns you have", the Collection's columns no question asks yet. A new question gets its own column the moment it is added (`add-content-form-question`), and its wording is that column's name: renaming a question renames only the column's name (`update-content-form-question`), one rename at a time so the last wording wins. The kind of answer changes only while the column holds no answers, and removing a question leaves its column and answers in place. The Collection's Form view renders the same page read-only with live answer fields and submits through the same Action, so it asks exactly what the page asks; a view without a page keeps its own question list and offers to write one.
+
+`templates/content/actions/content-form-page.db.test.ts` proves the page's placement, seeding and reuse, adding a question with its column (and once for a retried id), bringing in an existing column, renames that keep other column settings, required, help and placeholder on the page, choices, the kind guard, and that removing a question keeps its column and answers. `templates/content/actions/content-forms.db.test.ts` proves settings and access, the read's limits, all-at-once validation with the Collection's messages, the Collection's own value checks and natural key on both channels, idempotent retry and conflict, a resent key winning every race, refusal when the Form's page or settings change before the write, a link asking only the questions its Form View lists, record-and-receipt atomicity, a purged record taking its receipts with it, an anonymous answer leaving no sender identity in any table, audiences, receipts, one answer per person, flood refusals, drafts and their expiry, and an agent's correct-then-resend flow. Not yet proven: the Share panel and the page someone answers by link, Forms shown inside other Pages, the committed Event and Rule handoff, browser drafts, and the real-interface and accessibility workflows in the proof plan.
 
 ## Proof plan
 

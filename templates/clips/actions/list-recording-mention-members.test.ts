@@ -65,7 +65,7 @@ import action from "./list-recording-mention-members";
 
 const baseResource = {
   organizationId: "org-recording",
-  expiresAt: "2099-01-01T00:00:00.000Z",
+  expiresAt: "2999-12-01T00:00:00.000Z",
   visibility: "org" as const,
   password: null,
   ownerEmail: "owner@example.com",
