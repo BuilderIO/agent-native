@@ -11,6 +11,7 @@ export default defineAction({
   outputSchema: z.object({
     role: z.enum(["owner", "editor", "commenter"]).nullable(),
   }),
+  mcpTool: false,
   readOnly: true,
   http: { method: "GET" },
   run: async ({ designId }) => ({ role: await designRoleFor(designId) }),
