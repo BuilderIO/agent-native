@@ -1446,9 +1446,11 @@ export function SharePeopleInvite({
                   ? staged.map((email) => (
                       <span
                         key={email}
-                        className="inline-flex shrink-0 items-center gap-1 rounded bg-muted px-1.5 py-0.5 text-xs text-foreground"
+                        className="inline-flex min-w-0 max-w-full items-center gap-1 rounded bg-muted px-1.5 py-0.5 text-xs text-foreground"
                       >
-                        {email}
+                        <span className="min-w-0 truncate" title={email}>
+                          {email}
+                        </span>
                         <button
                           type="button"
                           aria-label={t("agentChat.share.removeInvitee", {
@@ -1460,7 +1462,7 @@ export function SharePeopleInvite({
                               previous.filter((value) => value !== email),
                             )
                           }
-                          className="text-muted-foreground hover:text-foreground"
+                          className="shrink-0 text-muted-foreground hover:text-foreground"
                         >
                           <IconX size={12} aria-hidden />
                         </button>
@@ -2160,7 +2162,10 @@ function MemberAutocomplete({
           }}
           onKeyDown={handleKeyDown}
           autoComplete="off"
-          className="h-full min-w-0 flex-1 bg-transparent px-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none max-[359px]:h-9 max-[359px]:basis-full"
+          className={cn(
+            "h-full min-w-0 flex-1 bg-transparent px-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none max-[359px]:h-9 max-[359px]:basis-full",
+            leading && "h-8 min-w-32 basis-32 max-w-full",
+          )}
         />
         {search.isLoading ? (
           <IconLoader2

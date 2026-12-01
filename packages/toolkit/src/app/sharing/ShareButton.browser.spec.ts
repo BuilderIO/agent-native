@@ -307,4 +307,94 @@ describe("share invite suggestions", () => {
       }
     },
   );
+
+  it.each([
+    { width: 1440, height: 900, sheet: false },
+    { width: 360, height: 720, sheet: false },
+    { width: 360, height: 720, sheet: true },
+    { width: 320, height: 720, sheet: false },
+    { width: 320, height: 720, sheet: true },
+  ])(
+    "keeps the invite input usable and long chips removable at $width px (mobile sheet: $sheet)",
+    async ({ sheet, ...viewport }) => {
+      if (!server || !browser) throw new Error("Share fixture did not start");
+      const page = await browser.newPage({ viewport });
+      try {
+        await setupPage(page);
+        const url = server.resolvedUrls?.local[0];
+        if (!url) throw new Error("Missing test server URL");
+        await page.goto(
+          new URL(
+            `/share-test?variant=reported${sheet ? "&sheet=1" : ""}`,
+            url,
+          ).toString(),
+        );
+        const input = page.locator('input[role="combobox"]');
+        await input.waitFor();
+        await page.getByRole("listbox").waitFor();
+        const role = page.getByRole("combobox", { name: "Role" });
+        const field = input.locator("xpath=..");
+        await input.fill("first.fake.person@example.test");
+        await input.press("Enter");
+        await page
+          .getByRole("button", {
+            name: "Remove first.fake.person@example.test",
+          })
+          .waitFor();
+        await input.fill("second.realistic.long.address@example.test");
+        expect((await input.boundingBox())?.width).toBeGreaterThanOrEqual(120);
+        await page
+          .getByRole("button", {
+            name: "Remove first.fake.person@example.test",
+          })
+          .click();
+        await input.fill("");
+        const longChip = `${"x".repeat(62)}@example.test`;
+        expect(longChip).toHaveLength(75);
+        await input.fill(longChip);
+        await input.press("Enter");
+        const removeLong = page.getByRole("button", {
+          name: `Remove ${longChip}`,
+        });
+        await removeLong.waitFor();
+        const secondAddress = "second.realistic.long.address@example.test";
+        await input.fill(secondAddress);
+        expect(await input.inputValue()).toBe(secondAddress);
+
+        const [inputBox, fieldBox, removeBox, roleBox] = await Promise.all([
+          input.boundingBox(),
+          field.boundingBox(),
+          removeLong.boundingBox(),
+          role.boundingBox(),
+        ]);
+        if (!inputBox || !fieldBox || !removeBox || !roleBox)
+          throw new Error("Missing box");
+        expect(inputBox.width).toBeGreaterThanOrEqual(120);
+        const within = (box: typeof fieldBox) => {
+          expect(box.x).toBeGreaterThanOrEqual(fieldBox.x - 0.5);
+          expect(box.x + box.width).toBeLessThanOrEqual(
+            fieldBox.x + fieldBox.width + 0.5,
+          );
+          expect(box.y + box.height).toBeLessThanOrEqual(
+            fieldBox.y + fieldBox.height + 0.5,
+          );
+        };
+        within(inputBox);
+        within(removeBox);
+        within(roleBox);
+        expect(await role.innerText()).toBe("Explorer");
+        expect(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth <= window.innerWidth,
+          ),
+        ).toBe(true);
+
+        await removeLong.click();
+        await removeLong.waitFor({ state: "detached" });
+        expect(await input.inputValue()).toBe(secondAddress);
+      } finally {
+        await page.close();
+      }
+    },
+  );
 });
