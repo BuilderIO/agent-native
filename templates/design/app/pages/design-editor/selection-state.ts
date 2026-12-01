@@ -3,6 +3,10 @@ import type {
   CanvasFrameGeometryById,
 } from "@shared/canvas-frames";
 import type { CodeLayerNode, CodeLayerProjection } from "@shared/code-layer";
+import {
+  MAX_CACHED_CONTENT_CHARS,
+  memoizeByContent,
+} from "@shared/memoize-by-content";
 import type { DesignSourceType } from "@shared/source-mode";
 
 import type { ScreenGeometrySelection } from "@/components/design/EditPanel";
@@ -22,28 +26,26 @@ import {
 import type { GeometryHistorySelection } from "./history";
 import type { DesignTool, EditorMode } from "./types";
 
-const CONTENT_SIGNATURE_CACHE_MAX = 200;
-const contentSignatureCache = new Map<string, string>();
+const contentSignatureCache = memoizeByContent(
+  200,
+  (content) => {
+    let hash = 2166136261;
+    for (let index = 0; index < content.length; index += 1) {
+      hash ^= content.charCodeAt(index);
+      hash = Math.imul(hash, 16777619) >>> 0;
+    }
+    return `${content.length}:${hash.toString(36)}`;
+  },
+  undefined,
+  MAX_CACHED_CONTENT_CHARS,
+);
 
 export function clearScreenContentSignatureCache(): void {
   contentSignatureCache.clear();
 }
 
 export function getContentSignature(content: string): string {
-  const cached = contentSignatureCache.get(content);
-  if (cached !== undefined) return cached;
-  let hash = 2166136261;
-  for (let index = 0; index < content.length; index += 1) {
-    hash ^= content.charCodeAt(index);
-    hash = Math.imul(hash, 16777619) >>> 0;
-  }
-  const signature = `${content.length}:${hash.toString(36)}`;
-  if (contentSignatureCache.size >= CONTENT_SIGNATURE_CACHE_MAX) {
-    const oldestKey = contentSignatureCache.keys().next().value;
-    if (oldestKey !== undefined) contentSignatureCache.delete(oldestKey);
-  }
-  contentSignatureCache.set(content, signature);
-  return signature;
+  return contentSignatureCache(content);
 }
 
 export function getOverviewScreenRuntimeReplacementKey({
