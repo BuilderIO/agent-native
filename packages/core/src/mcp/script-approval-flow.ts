@@ -14,9 +14,12 @@ import {
   createScriptContinuationStorage,
   discardScriptContinuation,
   insertScriptApprovalBatch,
+  listScriptApprovalItems,
   moveScriptApprovalItem,
   SCRIPT_APPROVAL_TTL_MS,
+  scriptApprovalChange,
   settleScriptApprovalItem,
+  type ScriptApprovalBatch,
   type ScriptApprovalItem,
   type ScriptContinuationBinding,
 } from "./script-approval-store.js";
@@ -30,10 +33,12 @@ import {
   SCRIPT_APPROVAL_POLICY_VERSION,
   SCRIPT_APPROVAL_SOURCE,
   type ScriptApprovalResolution,
+  summarizeScriptReads,
 } from "./script-approvals.js";
 import {
   type McpScriptApprovals,
   type McpScriptCallRecord,
+  type McpScriptChangeState,
   type McpScriptErrorCode,
   mcpScriptChangeSummary,
   type McpScriptResume,
@@ -244,7 +249,7 @@ export async function pauseScriptRun(input: {
       await insertScriptApprovalBatch(
         {
           ...batchBase,
-          readsNote: null,
+          reads: [],
           state: "cancelled",
           stateReason: reason,
         },
@@ -289,7 +294,7 @@ export async function pauseScriptRun(input: {
   }
   try {
     await insertScriptApprovalBatch(
-      { ...batchBase, readsNote: form.message.split("\n")[1] ?? null },
+      { ...batchBase, reads: summarizeScriptReads(state.reads) },
       now,
     );
   } catch (error) {
@@ -297,10 +302,15 @@ export async function pauseScriptRun(input: {
       `[mcp] Could not store a paused script's approval: ${describeThrownForLog(error)}`,
     );
     try {
-      await discardScriptContinuation(paused.continuationKey, now);
-    } catch (discardError) {
+      await closeScriptApprovalBatch(
+        { batchId, continuationKey: paused.continuationKey },
+        "cancelled",
+        "not_stored",
+        now,
+      );
+    } catch (closeError) {
       console.error(
-        `[mcp] Could not discard a paused script's continuation; it expires unused: ${describeThrownForLog(discardError)}`,
+        `[mcp] Could not close a paused script's approval that was not stored; it expires unused: ${describeThrownForLog(closeError)}`,
       );
     }
     return {
@@ -372,22 +382,34 @@ export interface ResumeScriptRunInput {
   now?: number;
 }
 
-/**
- * Answers a paused run: claims its batch for this one answer, reads the
- * answer, checks again who is asking and what the approved changes read, then
- * resumes the script with exactly one resolution per paused call. Anything
- * that fails before the resume runs none of the waiting changes; what
- * committed before the pause stays and is listed.
- */
-export async function resumeScriptRun(
-  input: ResumeScriptRunInput,
-): Promise<McpScriptRunPayload> {
-  const now = input.now ?? Date.now();
-  const { requestState, caller } = input;
+type ClaimedScriptAnswer =
+  | { status: "done"; payload: McpScriptRunPayload }
+  | {
+      status: "claimed";
+      claim: Extract<
+        Awaited<ReturnType<typeof claimScriptApprovalBatch>>,
+        { status: "claimed" }
+      >;
+      runState: McpScriptRunState | undefined;
+      close(
+        state: "expired" | "cancelled",
+        reason: string,
+        code: McpScriptErrorCode,
+        message: string,
+      ): Promise<McpScriptRunPayload>;
+    };
+
+async function claimScriptAnswer(
+  requestState: McpScriptApprovalRequestState,
+  binding: ScriptContinuationBinding,
+  now: number,
+): Promise<ClaimedScriptAnswer> {
   const runId = requestState.runId;
-  const refused = (code: McpScriptErrorCode, message: string) =>
-    stoppedScriptPayload(runId, [], code, message);
-  if (requestState.runId !== caller.binding.runId) {
+  const refused = (code: McpScriptErrorCode, message: string) => ({
+    status: "done" as const,
+    payload: stoppedScriptPayload(runId, [], code, message),
+  });
+  if (requestState.runId !== binding.runId) {
     return refused(
       "approval_invalid",
       "This approval does not belong to this script run.",
@@ -395,11 +417,7 @@ export async function resumeScriptRun(
   }
   let claim: Awaited<ReturnType<typeof claimScriptApprovalBatch>>;
   try {
-    claim = await claimScriptApprovalBatch(
-      requestState.batchId,
-      caller.binding,
-      now,
-    );
+    claim = await claimScriptApprovalBatch(requestState.batchId, binding, now);
   } catch (error) {
     console.error(
       `[mcp] Could not read a paused script's approval: ${describeThrownForLog(error)}`,
@@ -424,7 +442,7 @@ export async function resumeScriptRun(
   const runState = isScriptRunState(claim.runState)
     ? claim.runState
     : undefined;
-  const calls = runState?.calls ?? [];
+  const { batch } = claim;
   const close = async (
     state: "expired" | "cancelled",
     reason: string,
@@ -432,22 +450,71 @@ export async function resumeScriptRun(
     message: string,
   ) => {
     try {
-      await closeScriptApprovalBatch(claim.batch, state, reason, now);
+      await closeScriptApprovalBatch(batch, state, reason, now);
     } catch (error) {
       console.error(
         `[mcp] Could not close a paused script's approval; the sweep closes it: ${describeThrownForLog(error)}`,
       );
     }
-    return stoppedScriptPayload(runId, calls, code, message);
+    return stoppedScriptPayload(runId, runState?.calls ?? [], code, message);
   };
   if (claim.status === "expired") {
-    return close(
-      "expired",
-      "expired",
-      "approval_expired",
-      "The approval expired before it was answered, so none of the waiting changes ran. Changes made before the pause are listed in calls.",
-    );
+    return {
+      status: "done",
+      payload: await close(
+        "expired",
+        "expired",
+        "approval_expired",
+        "The approval expired before it was answered, so none of the waiting changes ran. Changes made before the pause are listed in calls.",
+      ),
+    };
   }
+  return { status: "claimed", claim, runState, close };
+}
+
+/**
+ * Closes an answer to a paused run that may no longer resume, whatever the
+ * answer: none of its waiting changes runs, its batch is closed, and what
+ * committed before the pause is listed.
+ */
+export async function revokeScriptRunAnswer(input: {
+  requestState: McpScriptApprovalRequestState;
+  binding: ScriptContinuationBinding;
+  reason: string;
+  now?: number;
+}): Promise<McpScriptRunPayload> {
+  const answered = await claimScriptAnswer(
+    input.requestState,
+    input.binding,
+    input.now ?? Date.now(),
+  );
+  if (answered.status === "done") return answered.payload;
+  return answered.close(
+    "cancelled",
+    "revoked",
+    "approval_revoked",
+    input.reason,
+  );
+}
+
+/**
+ * Answers a paused run: claims its batch for this one answer, reads the
+ * answer, checks again who is asking and what the approved changes read, then
+ * resumes the script with exactly one resolution per paused call. Anything
+ * that fails before the resume runs none of the waiting changes; what
+ * committed before the pause stays and is listed.
+ */
+export async function resumeScriptRun(
+  input: ResumeScriptRunInput,
+): Promise<McpScriptRunPayload> {
+  const now = input.now ?? Date.now();
+  const answered = await claimScriptAnswer(
+    input.requestState,
+    input.caller.binding,
+    now,
+  );
+  if (answered.status === "done") return answered.payload;
+  const { claim, runState, close } = answered;
   const { batch, items } = claim;
   if (
     runState === undefined ||
@@ -566,15 +633,23 @@ export async function resumeScriptRun(
       value: { decision: decisions.get(item.interruptionId) ?? "cancel" },
     })),
     state: runState,
-    start: (interruptionId) =>
+    start: (interruptionId, exec) =>
       moveScriptApprovalItem(
         batch.batchId,
         interruptionId,
         ["approved"],
         "running",
+        null,
+        Date.now(),
+        exec,
       ),
-    settle: (interruptionId, effect) =>
-      settleScriptApprovalItem(batch.batchId, interruptionId, effect),
+    settle: (interruptionId, effect, reason) =>
+      settleScriptApprovalItem(
+        batch.batchId,
+        interruptionId,
+        effect,
+        reason ?? null,
+      ),
   };
   let payload: McpScriptRunPayload;
   try {
@@ -588,7 +663,60 @@ export async function resumeScriptRun(
       );
     }
   }
-  return payload;
+  return closedBatchPayload(payload, batch, items);
+}
+
+async function closedBatchPayload(
+  payload: McpScriptRunPayload,
+  batch: ScriptApprovalBatch,
+  items: readonly ScriptApprovalItem[],
+): Promise<McpScriptRunPayload> {
+  const paused = new Set(items.map((item) => item.seq));
+  if (
+    !payload.calls.some(
+      (call) =>
+        call.seq !== undefined &&
+        paused.has(call.seq) &&
+        (call.status === "waiting" || call.change === undefined),
+    )
+  ) {
+    return payload;
+  }
+  let stored: Map<number, ScriptApprovalItem["state"]> | undefined;
+  try {
+    stored = new Map(
+      (await listScriptApprovalItems(batch.batchId)).map((item) => [
+        item.seq,
+        item.state,
+      ]),
+    );
+  } catch (error) {
+    console.error(
+      `[mcp] Could not read a resumed script's approval; its unsettled changes are listed as unknown: ${describeThrownForLog(error)}`,
+    );
+  }
+  const code = payload.error?.code ?? "script_not_resumed";
+  const message =
+    payload.error?.message ??
+    "The script stopped before it got back to this change, so it did not run.";
+  const calls = payload.calls.map((call): McpScriptCallRecord => {
+    if (call.seq === undefined || !paused.has(call.seq)) return call;
+    const state = stored?.get(call.seq);
+    const change: McpScriptChangeState =
+      call.change === "committed"
+        ? "committed"
+        : state !== undefined
+          ? state === "waiting" || state === "approved"
+            ? "not-applied"
+            : scriptApprovalChange(state)
+          : call.status === "waiting"
+            ? "not-applied"
+            : (call.change ?? "unknown");
+    return call.status === "waiting"
+      ? { ...call, status: "refused", code, message, change }
+      : { ...call, change };
+  });
+  return { ...payload, calls, changes: mcpScriptChangeSummary(calls) };
 }
 
 async function recheckScriptReads(

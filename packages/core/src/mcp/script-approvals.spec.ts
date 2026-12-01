@@ -5,6 +5,8 @@ import {
   expectedScriptReadRevisions,
   readScriptApprovalAnswer,
   SCRIPT_APPROVAL_FORM_LIMITS,
+  scriptApprovalColumns,
+  scriptApprovalFieldText,
   scriptApprovalMessage,
   type ScriptReadRecord,
 } from "./script-approvals.js";
@@ -95,12 +97,93 @@ describe("buildScriptApprovalForm", () => {
     ).toMatchObject({ status: "too_long", interruptionId: "i1" });
   });
 
-  it("counts characters as a terminal does, one per code point", () => {
+  it("measures emoji as two columns each, so 52 of them do not fit a title", () => {
+    const room = SCRIPT_APPROVAL_FORM_LIMITS.titleChars - " · Owner".length;
+    expect(
+      buildScriptApprovalForm(
+        [item("i1", { target: "😀".repeat(room / 2) })],
+        [],
+      ).status,
+    ).toBe("ok");
+    expect(
+      buildScriptApprovalForm(
+        [item("i1", { target: "😀".repeat(room / 2 + 1) })],
+        [],
+      ),
+    ).toMatchObject({ status: "too_long", interruptionId: "i1" });
+    expect(
+      buildScriptApprovalForm([item("i1", { target: "😀".repeat(52) })], []),
+    ).toMatchObject({ status: "too_long", interruptionId: "i1" });
+  });
+
+  it("measures wide CJK characters as two columns each", () => {
+    const room = SCRIPT_APPROVAL_FORM_LIMITS.titleChars - " · Owner".length;
+    expect(
+      buildScriptApprovalForm(
+        [item("i1", { target: "漢".repeat(room / 2) })],
+        [],
+      ).status,
+    ).toBe("ok");
     const form = buildScriptApprovalForm(
-      [item("i1", { target: "😀".repeat(52) })],
+      [item("i1", { target: "漢".repeat(room / 2 + 1) })],
       [],
     );
-    expect(form.status).toBe("ok");
+    expect(form).toMatchObject({ status: "too_long", interruptionId: "i1" });
+    if (form.status !== "too_long") return;
+    expect(form.message).toContain("take 62 columns, past 60");
+  });
+
+  it("measures a letter with combining marks as one column", () => {
+    const room = SCRIPT_APPROVAL_FORM_LIMITS.titleChars - " · Owner".length;
+    const accented = "e\u0301\u0323".repeat(room);
+    expect(accented.length).toBe(room * 3);
+    expect(
+      buildScriptApprovalForm([item("i1", { target: accented })], []).status,
+    ).toBe("ok");
+    expect(
+      buildScriptApprovalForm([item("i1", { target: `${accented}x` })], [])
+        .status,
+    ).toBe("too_long");
+  });
+
+  it("measures terminal columns per grapheme, counting what a terminal may draw wide at its widest", () => {
+    expect(scriptApprovalColumns("Grace")).toBe(5);
+    expect(scriptApprovalColumns("😀")).toBe(2);
+    expect(scriptApprovalColumns("漢字")).toBe(4);
+    expect(scriptApprovalColumns("ｶ")).toBe(1);
+    expect(scriptApprovalColumns("Ａ")).toBe(2);
+    expect(scriptApprovalColumns("e\u0301")).toBe(1);
+    expect(scriptApprovalColumns("a\u200bb")).toBe(2);
+    expect(scriptApprovalColumns("1\ufe0f\u20e3")).toBe(2);
+    expect(scriptApprovalColumns("❤\ufe0f")).toBe(2);
+    expect(scriptApprovalColumns("👍🏽")).toBeGreaterThanOrEqual(2);
+    expect(scriptApprovalColumns("👨\u200d👩\u200d👧")).toBeGreaterThanOrEqual(
+      2,
+    );
+    expect(scriptApprovalColumns("🇺🇸")).toBeGreaterThanOrEqual(2);
+  });
+
+  it("fits an ASCII title and description at exactly their limits and refuses one column more", () => {
+    const fit = item("i1", {
+      target: "x".repeat(SCRIPT_APPROVAL_FORM_LIMITS.titleChars - 8),
+      now: "a",
+      after: "y".repeat(SCRIPT_APPROVAL_FORM_LIMITS.descriptionChars - 14),
+    });
+    expect(buildScriptApprovalForm([fit], []).status).toBe("ok");
+    expect(
+      buildScriptApprovalForm(
+        [
+          item("i1", {
+            target: "x".repeat(SCRIPT_APPROVAL_FORM_LIMITS.titleChars - 8),
+            now: "a",
+            after: "y".repeat(
+              SCRIPT_APPROVAL_FORM_LIMITS.descriptionChars - 13,
+            ),
+          }),
+        ],
+        [],
+      ),
+    ).toMatchObject({ status: "too_long", interruptionId: "i1" });
   });
 
   it("keeps the message to two lines of at most 72 characters", () => {
@@ -119,12 +202,126 @@ describe("buildScriptApprovalForm", () => {
         const lines = scriptApprovalMessage(count, shown).split("\n");
         expect(lines).toHaveLength(2);
         for (const line of lines)
-          expect([...line].length).toBeLessThanOrEqual(72);
+          expect(scriptApprovalColumns(line)).toBeLessThanOrEqual(72);
       }
     }
     expect(scriptApprovalMessage(20, reads)).toBe(
-      "Approve 20 changes a script wants to make?\nBased on 1 read from 14:02:11 UTC; 1 can't be rechecked.",
+      "Approve 20 changes a script wants to make?\nRead at 14:02:11 UTC: get-row not rechecked.",
     );
+  });
+
+  it("names each read action with its count and when the script made them", () => {
+    const at = Date.UTC(2026, 11, 1, 14, 2, 11);
+    const read = (action: string, offset: number, revision: string | null) => ({
+      action,
+      at: at + offset * 1000,
+      notes: [{ key: action, label: action, revision, checker: "set-owner" }],
+    });
+    expect(
+      scriptApprovalMessage(3, [
+        read("get-row", 0, "1"),
+        read("get-row", 2, "1"),
+        read("list-rows", 1, null),
+        { ...read("set-owner", 3, "2"), written: true },
+        read("get-row", 4, "1"),
+      ]),
+    ).toBe(
+      "Approve 3 changes a script wants to make?\nRead 14:02:11-14:02:15 UTC: get-row (3), list-rows not rechecked.",
+    );
+  });
+
+  it("names as many read actions as fit and counts the rest, without refusing", () => {
+    const at = Date.UTC(2026, 11, 1, 14, 2, 11);
+    const reads: ScriptReadRecord[] = Array.from({ length: 6 }, (_, i) => ({
+      action: `list-rows-${i}`,
+      at: at + i * 1000,
+      notes: [{ key: `k${i}`, label: "row", revision: "1", checker: "x" }],
+    }));
+    const [, line] = scriptApprovalMessage(25, reads).split("\n");
+    expect(line).toBe(
+      "Read 14:02:11-14:02:16 UTC: list-rows-0, +5 more; run status lists them.",
+    );
+    expect(scriptApprovalColumns(line)).toBe(72);
+    const long: ScriptReadRecord[] = [
+      { ...reads[0], action: "r".repeat(80) },
+      reads[1],
+    ];
+    expect(scriptApprovalMessage(25, long).split("\n")[1]).toBe(
+      "Read 14:02:11-14:02:12 UTC: 2 actions; run status lists them.",
+    );
+    expect(
+      buildScriptApprovalForm([item("i1")], [...reads, ...long]).status,
+    ).toBe("ok");
+  });
+});
+
+describe("scriptApprovalFieldText", () => {
+  const rows = (afters: readonly string[]) =>
+    afters.map((after, index) => ({
+      target: ["Row a", "Row b", "Row c"][index] ?? "",
+      field: "Owner",
+      now: "Ada",
+      after,
+    }));
+
+  it("lists a call's rows once when every change sets one field from one value to one value", () => {
+    expect(scriptApprovalFieldText(rows(["Grace", "Grace", "Grace"]))).toEqual({
+      title: "Row a, Row b, Row c · Owner",
+      description: "Now: Ada After: Grace",
+    });
+  });
+
+  it("pairs each row with its own values, so calls that differ never read the same", () => {
+    const first = scriptApprovalFieldText(rows(["Grace", "Grace", "Lin"]));
+    const second = scriptApprovalFieldText(rows(["Grace", "Lin", "Grace"]));
+    expect(first).toEqual({
+      title: "Row a, Row b, Row c · Owner",
+      description: "Row a: Ada → Grace; Row b: Ada → Grace; Row c: Ada → Lin",
+    });
+    expect(second.description).toBe(
+      "Row a: Ada → Grace; Row b: Ada → Lin; Row c: Ada → Grace",
+    );
+    expect(second).not.toEqual(first);
+  });
+
+  it("pairs each row with its field when a call changes more than one field", () => {
+    expect(
+      scriptApprovalFieldText([
+        { target: "Row a", field: "Owner", now: "Ada", after: "Lin" },
+        { target: "Row a", field: "Status", now: "Open", after: "Done" },
+      ]),
+    ).toEqual({
+      title: "Row a · Owner, Row a · Status",
+      description: "Row a · Owner: Ada → Lin; Row a · Status: Open → Done",
+    });
+  });
+
+  it("asks nothing and names the change when its pairing does not fit", () => {
+    const form = buildScriptApprovalForm(
+      [
+        item("i1"),
+        {
+          interruptionId: "i2",
+          functionName: "setOwners",
+          preview: ["a", "b", "c", "d", "e"].map((key, index) => ({
+            target: `Row ${key}`,
+            field: "Owner",
+            now: "Ada",
+            after: index % 2 === 0 ? "Grace" : "Lin",
+          })),
+        },
+      ],
+      [],
+    );
+    expect(form).toMatchObject({
+      status: "too_long",
+      interruptionId: "i2",
+      position: 1,
+    });
+    if (form.status !== "too_long") return;
+    expect(form.message).toContain("Change 2 (api.setOwners)");
+    expect(form.message).toContain("its values now and after take");
+    expect(form.message).toContain("one call each");
   });
 });
 

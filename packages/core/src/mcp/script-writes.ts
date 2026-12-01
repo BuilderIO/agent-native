@@ -21,6 +21,7 @@ import {
 } from "../audit/record.js";
 import { insertAuditEventOnce } from "../audit/store.js";
 import type { ActionAuditConfig, AuditEvent } from "../audit/types.js";
+import type { DbExec } from "../db/client.js";
 import {
   recordMcpScriptBudgetRefusal,
   recordMcpScriptWriteEffect,
@@ -36,8 +37,14 @@ import {
   type McpActionCallOutcome,
   redactEmbedCredentials,
 } from "./execute-action-call.js";
-import { listScriptRunApprovals } from "./script-approval-store.js";
 import {
+  ensureScriptApprovalTables,
+  inScriptApprovalTransaction,
+  listScriptRunApprovalReads,
+  listScriptRunApprovals,
+} from "./script-approval-store.js";
+import {
+  ensureScriptLedgerTables,
   insertPendingScriptWrite,
   listDueScriptOutbox,
   listScriptRunCalls,
@@ -92,9 +99,23 @@ export type ScriptWriteBegin =
   | { status: "go"; ticket: ScriptWriteTicket }
   | { status: "refused"; code: string; message: string };
 
+/**
+ * A change the person approved, about to run: the arguments it was approved
+ * with, and the claim that moves it to running in the same transaction that
+ * writes its ledger row, so neither is ever recorded without the other.
+ */
+export interface ScriptWriteApproval {
+  argumentsHash: string;
+  /** False when the change is no longer approved, and then nothing is written. */
+  claim(exec: DbExec): Promise<boolean>;
+}
+
 export interface ScriptWriteGate {
   readonly owner: ScriptRunOwner;
-  begin(call: ScriptWriteCall): Promise<ScriptWriteBegin>;
+  begin(
+    call: ScriptWriteCall,
+    approval?: ScriptWriteApproval,
+  ): Promise<ScriptWriteBegin>;
   /** Settles the ledger row and delivers what a commit owes, and returns
    *  the effect it recorded. Never throws. */
   settle(
@@ -218,7 +239,7 @@ export function createScriptWriteGate(
 
   return {
     owner,
-    begin: (call) =>
+    begin: (call, approval) =>
       serially(async (): Promise<ScriptWriteBegin> => {
         if (!options.writesEnabled()) {
           return refused(
@@ -238,6 +259,15 @@ export function createScriptWriteGate(
           return refused(
             "invalid_arguments",
             `api.${call.functionName} was called with invalid arguments: ${describeThrownForLog(prepared.error)}`,
+          );
+        }
+        if (
+          approval !== undefined &&
+          prepared.argumentsHash !== approval.argumentsHash
+        ) {
+          return refused(
+            "approval_mismatch",
+            `api.${call.functionName} would no longer run the arguments that were approved, so it was not run.`,
           );
         }
         const args = preparedCallArguments(prepared);
@@ -274,23 +304,34 @@ export function createScriptWriteGate(
           );
         }
         const startedAt = now();
+        const pending = {
+          seq: call.seq,
+          functionName: call.functionName,
+          action: call.action,
+          args: actionRecordsInputs(call.action, call.entry) ? args : undefined,
+          locator,
+          rowBound,
+          reservedRows,
+          recoverAfter: startedAt + options.recoveryMs,
+        };
         try {
-          await insertPendingScriptWrite(
-            owner,
-            {
-              seq: call.seq,
-              functionName: call.functionName,
-              action: call.action,
-              args: actionRecordsInputs(call.action, call.entry)
-                ? args
-                : undefined,
-              locator,
-              rowBound,
-              reservedRows,
-              recoverAfter: startedAt + options.recoveryMs,
-            },
-            startedAt,
-          );
+          if (approval === undefined) {
+            await insertPendingScriptWrite(owner, pending, startedAt);
+          } else {
+            await ensureScriptLedgerTables();
+            await ensureScriptApprovalTables();
+            const claimed = await inScriptApprovalTransaction(async (tx) => {
+              if (!(await approval.claim(tx))) return false;
+              await insertPendingScriptWrite(owner, pending, startedAt, tx);
+              return true;
+            });
+            if (!claimed) {
+              return refused(
+                "approval_spent",
+                `api.${call.functionName} was already run or is no longer approved, so it was not run again.`,
+              );
+            }
+          }
         } catch (error) {
           console.error(
             `[mcp] Could not record a script write before running it: ${describeThrownForLog(error)}`,
@@ -885,6 +926,14 @@ export async function mcpScriptRunStatusResult(
       orgId,
       isOrgAdmin,
     });
+    const approvalReads =
+      approvals.length > 0
+        ? await listScriptRunApprovalReads(appId, runId, {
+            email,
+            orgId,
+            isOrgAdmin,
+          })
+        : [];
     if (calls.length === 0 && approvals.length === 0) {
       return {
         content: text(
@@ -896,7 +945,25 @@ export async function mcpScriptRunStatusResult(
     return {
       content: text(
         JSON.stringify(
-          { runId, calls, ...(approvals.length > 0 ? { approvals } : {}) },
+          {
+            runId,
+            calls,
+            ...(approvals.length > 0 ? { approvals } : {}),
+            ...(approvalReads.length > 0
+              ? {
+                  approvalReads: approvalReads.map(({ round, reads }) => ({
+                    round,
+                    reads: reads.map((read) => ({
+                      action: read.action,
+                      count: read.count,
+                      firstAt: new Date(read.firstAt).toISOString(),
+                      lastAt: new Date(read.lastAt).toISOString(),
+                      notRechecked: read.notRechecked,
+                    })),
+                  })),
+                }
+              : {}),
+          },
           null,
           2,
         ),

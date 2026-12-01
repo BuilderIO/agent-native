@@ -412,7 +412,7 @@ describe("the approval opt-in in the script catalog", () => {
     const run = mcpScriptToolDescriptors(catalog)[0];
     expect(run.description).toContain("Promise.all");
     expect(run.description).toContain(
-      `${MCP_SCRIPT_LIMITS.approvalInFlightCalls} at once`,
+      `Limits: ${MCP_SCRIPT_LIMITS.calls} calls, any number of them started at once (the server runs ${MCP_SCRIPT_LIMITS.inFlightCalls} at a time),`,
     );
     expect(mcpScriptDeclaration("set-owner", asks)).toContain(
       "may ask the person to approve it: start these calls together with Promise.all",

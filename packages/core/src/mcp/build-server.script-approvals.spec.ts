@@ -1,4 +1,7 @@
-import { Client } from "@modelcontextprotocol/client";
+import {
+  Client,
+  StreamableHTTPClientTransport,
+} from "@modelcontextprotocol/client";
 import { InMemoryTransport } from "@modelcontextprotocol/server";
 import {
   afterAll,
@@ -14,11 +17,13 @@ import { z } from "zod";
 
 import { createTestPglite } from "../a2a/test-pglite.js";
 import { defineAction, type McpScriptReadNote } from "../action.js";
+import type { DbExec } from "../db/client.js";
 import {
   createMCPServerForRequest,
   type MCPCallerIdentity,
   type MCPConfig,
 } from "./build-server.js";
+import { handleMcpFetchRequest } from "./framework-fetch-handler.js";
 import { ensureScriptApprovalTables } from "./script-approval-store.js";
 import { ensureScriptLedgerTables } from "./script-ledger.js";
 
@@ -35,6 +40,8 @@ const executor = {
       rowsAffected: result.affectedRows ?? 0,
     };
   },
+  transaction: <T>(work: (tx: DbExec) => Promise<T>): Promise<T> =>
+    pglite.transaction(work),
 };
 
 vi.mock("../db/client.js", async (importOriginal) => ({
@@ -81,6 +88,7 @@ vi.mock("../server/better-auth-instance.js", async (importOriginal) => ({
 
 const owners = new Map<string, string>();
 const receipts = new Set<string>();
+const notes = new Set<string>();
 
 function app(): MCPConfig {
   const setOwner = defineAction({
@@ -113,9 +121,14 @@ function app(): MCPConfig {
         },
       ],
       freshness: {
-        reads: {},
-        recheck: async (notes: readonly McpScriptReadNote[]) =>
-          notes.map((note) => ({ key: note.key, revision: note.revision })),
+        reads: {
+          "get-row": (result: unknown): McpScriptReadNote[] => {
+            const row = result as { key: string };
+            return [{ key: row.key, label: row.key, revision: "1" }];
+          },
+        },
+        recheck: async (noted: readonly McpScriptReadNote[]) =>
+          noted.map((note) => ({ key: note.key, revision: note.revision })),
       },
     },
     run: async (args) => {
@@ -124,12 +137,48 @@ function app(): MCPConfig {
       return { key: args.key, owner: args.owner };
     },
   });
+  const getRow = defineAction({
+    description: "Read a row",
+    schema: z.object({ key: z.string() }),
+    readOnly: true,
+    mcpTool: true,
+    mcpScript: "read",
+    run: async (args) => ({ key: args.key, owner: owners.get(args.key) }),
+  });
+  const saveNote = defineAction({
+    description: "Save a note",
+    schema: z.object({ key: z.string() }),
+    mcpTool: true,
+    mcpScript: "write",
+    mcpScriptWrite: {
+      rowBound: () => 1,
+      receiptLocator: (args) => ({
+        scope: "notes",
+        idempotencyKey: args.key,
+        payloadDigest: `digest-${args.key}`,
+      }),
+      reconcile: async (locator) =>
+        notes.has(locator.idempotencyKey)
+          ? { status: "committed", receipt: locator.idempotencyKey }
+          : { status: "absent" },
+      fence: async () => ({ status: "fenced" }),
+      destructive: false,
+    },
+    run: async (args) => {
+      notes.add(args.key);
+      return { key: args.key };
+    },
+  });
   return {
     name: "Rows",
     appId: "rows",
     description: "Test app",
     builtinCrossAppTools: false,
-    actions: { "set-owner": setOwner as never },
+    actions: {
+      "set-owner": setOwner as never,
+      "get-row": getRow as never,
+      "save-note": saveNote as never,
+    },
   };
 }
 
@@ -152,6 +201,38 @@ type AnswerOption = ((request: FormRequest) => unknown) | undefined;
 
 interface TextResult {
   content: Array<{ text: string }>;
+}
+
+async function clientPerRequest() {
+  const transport = new StreamableHTTPClientTransport(
+    new URL("http://localhost:8100/_agent-native/mcp"),
+    {
+      fetch: async (input, init) =>
+        handleMcpFetchRequest(
+          input instanceof Request ? input : new Request(input, init),
+          app(),
+          {
+            identity: user,
+            requestMeta: {
+              origin: "http://localhost:8100",
+              transport: "http",
+              inlineMcpApps: false,
+              scriptCatalog: true,
+            } as never,
+          },
+        ),
+    },
+  );
+  const client = new Client(
+    { name: "test-client", version: "1.0.0" },
+    {
+      versionNegotiation: { mode: "auto" },
+      inputRequired: { autoFulfill: false },
+    },
+  );
+  client.registerCapabilities({ elicitation: { form: {} } } as never);
+  await client.connect(transport);
+  return client;
 }
 
 async function clientFor(options: { answer?: AnswerOption } = {}) {
@@ -204,6 +285,7 @@ afterAll(async () => {
 beforeEach(() => {
   owners.clear();
   receipts.clear();
+  notes.clear();
   vi.stubEnv("AGENT_NATIVE_MCP_SCRIPT_TOOLS", "true");
   vi.stubEnv("AGENT_NATIVE_MCP_SCRIPT_ORGS", "org_1");
   vi.stubEnv("AGENT_NATIVE_MCP_SCRIPT_WRITES", "true");
@@ -316,6 +398,101 @@ describe("script approvals over MCP", () => {
       expect(owners.size).toBe(0);
       vi.stubEnv("AGENT_NATIVE_MCP_SCRIPT_WRITES", "true");
       vi.stubEnv("AGENT_NATIVE_MCP_SCRIPT_ORGS", "org_1");
+    }
+  });
+
+  it("names the reads in the prompt and lists every one in run status", async () => {
+    const asked: FormRequest[] = [];
+    const client = await clientFor({
+      answer: (request) => {
+        asked.push(request);
+        return { action: "accept", content: { change_01: "approve" } };
+      },
+    });
+    const payload = await runScript(
+      client,
+      `const rows = [await api.getRow({ key: "a" }), await api.getRow({ key: "b" })];
+       return await Promise.all([api.setOwner({ key: rows[0].key, owner: "Grace" })]);`,
+    );
+    expect(payload.ok).toBe(true);
+    expect(asked[0]?.message.split("\n")[1]).toMatch(
+      /^Read (at )?[\d:-]+ UTC: get-row \(2\)\.$/,
+    );
+    const status = (await client.callTool({
+      name: "get-script-run",
+      arguments: { runId: payload.runId },
+    })) as TextResult;
+    const record = JSON.parse(status.content[0]?.text ?? "");
+    expect(record.approvalReads).toEqual([
+      {
+        round: 1,
+        reads: [
+          expect.objectContaining({
+            action: "get-row",
+            count: 2,
+            notRechecked: 0,
+          }),
+        ],
+      },
+    ]);
+  });
+
+  it("closes an answer that reaches a rebuilt server after script writes go off or the org leaves the list, listing the earlier write", async () => {
+    for (const [name, value] of [
+      ["AGENT_NATIVE_MCP_SCRIPT_WRITES", "false"],
+      ["AGENT_NATIVE_MCP_SCRIPT_ORGS", "org_2"],
+    ] as const) {
+      notes.clear();
+      const code = `await api.saveNote({ key: "before" });
+        return await Promise.all(["a", "b"].map((key) => api.setOwner({ key, owner: "Grace" })));`;
+      const client = await clientPerRequest();
+      const first = (await client.callTool(
+        { name: "run-script", arguments: { code } },
+        { allowInputRequired: true } as never,
+      )) as unknown as { resultType: string; requestState: string };
+      expect(first.resultType).toBe("input_required");
+      expect([...notes]).toEqual(["before"]);
+      vi.stubEnv(name, value);
+      const answer = {
+        name: "run-script",
+        arguments: { code },
+        requestState: first.requestState,
+        inputResponses: {
+          script_approval: {
+            action: "accept",
+            content: { change_01: "approve", change_02: "approve" },
+          },
+        },
+      };
+      const result = (await client.callTool(answer as never)) as TextResult;
+      const payload = JSON.parse(result.content.map((c) => c.text).join(""));
+      expect(payload.error.code).toBe("approval_revoked");
+      expect(owners.size).toBe(0);
+      expect(payload.calls[0]).toMatchObject({
+        function: "saveNote",
+        change: "committed",
+      });
+      expect(payload.changes).toMatchObject({
+        committed: [0],
+        notApplied: [1, 2],
+        waiting: [],
+      });
+      const { rows } = await pglite.query(
+        "SELECT b.state AS batch, i.state AS item FROM mcp_script_approval_batches b JOIN mcp_script_approval_items i ON i.batch_id = b.batch_id WHERE b.run_id = $1",
+        [payload.runId],
+      );
+      expect(rows).toEqual([
+        { batch: "cancelled", item: "cancelled" },
+        { batch: "cancelled", item: "cancelled" },
+      ]);
+      vi.stubEnv("AGENT_NATIVE_MCP_SCRIPT_WRITES", "true");
+      vi.stubEnv("AGENT_NATIVE_MCP_SCRIPT_ORGS", "org_1");
+      const again = (await client.callTool(answer as never)) as TextResult;
+      expect(
+        JSON.parse(again.content.map((c) => c.text).join("")).error.code,
+      ).toBe("approval_invalid");
+      expect(owners.size).toBe(0);
+      expect([...notes]).toEqual(["before"]);
     }
   });
 

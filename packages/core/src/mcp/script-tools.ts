@@ -23,6 +23,7 @@ import {
   semanticInputSchema,
 } from "../action.js";
 import type { ActionEntry } from "../agent/production-agent.js";
+import type { DbExec } from "../db/client.js";
 import {
   recordMcpScriptBusyRefusal,
   recordMcpScriptPolicyDenial,
@@ -78,6 +79,9 @@ export const MCP_SCRIPT_TOOL_NAMES: ReadonlySet<string> = new Set([
   MCP_SCRIPT_STATUS_TOOL,
 ]);
 
+const SCRIPT_CALLS = 64;
+const SCRIPT_BRIDGE_CALLS = SCRIPT_CALLS + 32;
+
 /** Limits on one script run, and on runs in one process. */
 export const MCP_SCRIPT_LIMITS = Object.freeze({
   /** The model's code, before the prelude this module adds. */
@@ -85,10 +89,10 @@ export const MCP_SCRIPT_LIMITS = Object.freeze({
   memoryBytes: 64 * 1024 * 1024,
   timeoutMs: 30_000,
   /** Calls a script may make, counting denied and failed ones. */
-  calls: 64,
+  calls: SCRIPT_CALLS,
   /** Calls a script may have started and not yet settled. */
   inFlightCalls: 8,
-  approvalInFlightCalls: 25,
+  approvalInFlightCalls: SCRIPT_BRIDGE_CALLS,
   /** The JSON bytes of every value delivered into the script, summed. */
   readBytes: 8 * 1024 * 1024,
   /** The JSON bytes of one value delivered into the script. */
@@ -895,7 +899,7 @@ export function mcpScriptToolDescriptors(catalog: McpScriptCatalog): Array<{
         "The code is the body of an async function: use `await`, then `return` a value. `console.log`, `info`, `warn`, `error` and `debug` output comes back as `logs`.",
         "Each `api` call resolves to the action's full result, with the same identity, access checks and redaction as calling it directly. A refused or failed call throws an Error with `code` and `message`; catch it to carry on. The result lists every call the script made.",
         writes
-          ? `Limits: ${limits.calls} calls, ${asks ? limits.approvalInFlightCalls : limits.inFlightCalls} at once, ${limits.readBytes / (1024 * 1024)} MB of results read, ${limits.timeoutMs / 1000} s, ${limits.sourceBytes / 1024} KB of code. No network, files, timers or imports. A function that changes data is recorded before it runs, and the rows it can change count against the script's write budget; a write past the budget is refused before it runs. Await every write. If a script stops before a write's result comes back, ${MCP_SCRIPT_STATUS_TOOL} says what the write did. BigInt values come back as strings ending in "n".`
+          ? `Limits: ${limits.calls} calls, ${asks ? `any number of them started at once (the server runs ${limits.inFlightCalls} at a time)` : `${limits.inFlightCalls} at once`}, ${limits.readBytes / (1024 * 1024)} MB of results read, ${limits.timeoutMs / 1000} s, ${limits.sourceBytes / 1024} KB of code. No network, files, timers or imports. A function that changes data is recorded before it runs, and the rows it can change count against the script's write budget; a write past the budget is refused before it runs. Await every write. If a script stops before a write's result comes back, ${MCP_SCRIPT_STATUS_TOOL} says what the write did. BigInt values come back as strings ending in "n".`
           : `Limits: ${limits.calls} calls, ${limits.inFlightCalls} at once, ${limits.readBytes / (1024 * 1024)} MB of results read, ${limits.timeoutMs / 1000} s, ${limits.sourceBytes / 1024} KB of code. No network, files, timers or imports. Scripts can only read; call other tools directly. BigInt values come back as strings ending in "n".`,
         ...(asks
           ? [
@@ -1217,12 +1221,14 @@ export interface McpScriptResume {
   /** Exactly one per paused call, each a `ScriptApprovalResolution`. */
   resolutions: RunResolution[];
   state: McpScriptRunState;
-  /** Moves an approved change to running; false once it has moved. */
-  start(interruptionId: string): Promise<boolean>;
-  /** Records what a change that ran, or was refused at the last step, did. */
+  /** Moves an approved change to running in `exec`, the transaction that
+   *  writes its ledger row; false once it has moved. */
+  start(interruptionId: string, exec: DbExec): Promise<boolean>;
+  /** Records what a change that ran, or was refused before it started, did. */
   settle(
     interruptionId: string,
     effect: "committed" | "not-applied" | "unknown",
+    reason?: string,
   ): Promise<void>;
 }
 
@@ -1290,7 +1296,7 @@ const RUNNER_LIMITS: RunLimits = Object.freeze({
   maxSourceBytes: MCP_SCRIPT_LIMITS.sourceBytes + 16 * 1024,
   maxHostFunctionArgumentsBytes: MCP_SCRIPT_LIMITS.argumentBytes + 64 * 1024,
   maxHostFunctionOutputBytes: MCP_SCRIPT_LIMITS.callResultBytes + 64 * 1024,
-  maxBridgeRequests: MCP_SCRIPT_LIMITS.calls + 32,
+  maxBridgeRequests: SCRIPT_BRIDGE_CALLS,
   maxInFlightBridgeRequests: MCP_SCRIPT_LIMITS.inFlightCalls,
 });
 
@@ -2124,6 +2130,7 @@ export async function runMcpScript(
                 startedAt,
               );
             }
+            pausedCount += 1;
             const preparedArgs = preparedCallArguments(prepared);
             let preview: McpScriptApprovalChange[];
             try {
@@ -2131,6 +2138,7 @@ export async function runMcpScript(
                 await approvals.preview(action, entry, preparedArgs),
               );
             } catch (error) {
+              pausedCount -= 1;
               return refuse(
                 fn,
                 action,
@@ -2140,7 +2148,6 @@ export async function runMcpScript(
                 startedAt,
               );
             }
-            pausedCount += 1;
             logicalRunId = host.logicalRunId;
             record({
               function: fn,
@@ -2434,9 +2441,9 @@ export async function runMcpScript(
         code: string,
         message: string,
       ) => ({ refused: { status, code, message } });
-      const settleItem = async () => {
+      const settleItem = async (reason: string) => {
         try {
-          await resume?.settle(interruptionId, "not-applied");
+          await resume?.settle(interruptionId, "not-applied", reason);
         } catch (error) {
           console.error(
             `[mcp] Could not record a paused script change as not applied: ${describeThrownForLog(error)}`,
@@ -2449,7 +2456,7 @@ export async function runMcpScript(
         payload.action !== action ||
         payload.seq !== slot
       ) {
-        await settleItem();
+        await settleItem("approval_mismatch");
         return refused(
           "refused",
           "approval_mismatch",
@@ -2484,48 +2491,29 @@ export async function runMcpScript(
         return refused("denied", code, message);
       }
       if (!input.writes) {
-        await settleItem();
+        await settleItem("writes_off");
         return refused(
           "refused",
           "writes_off",
           `api.${fn} ${DENIAL_MESSAGES.mutating}.`,
         );
       }
-      const prepared = await actionCallIntent(entry, payload.args);
-      if (!prepared.valid || prepared.argumentsHash !== payload.argumentsHash) {
-        await settleItem();
-        return refused(
-          "refused",
-          "approval_mismatch",
-          `api.${fn} would no longer run the arguments that were approved, so it was not run.`,
-        );
-      }
-      if (!(await resume.start(interruptionId))) {
-        return refused(
-          "refused",
-          "approval_spent",
-          `api.${fn} was already run or is no longer approved, so it was not run again.`,
-        );
-      }
-      const begun = await input.writes.begin({
-        seq: slot,
-        functionName: fn,
-        action,
-        entry,
-        args: payload.args,
-      });
+      const begun = await input.writes.begin(
+        {
+          seq: slot,
+          functionName: fn,
+          action,
+          entry,
+          args: payload.args,
+        },
+        {
+          argumentsHash: payload.argumentsHash,
+          claim: (exec) => resume.start(interruptionId, exec),
+        },
+      );
       if (begun.status === "refused") {
-        await settleItem();
+        if (begun.code !== "approval_spent") await settleItem(begun.code);
         return refused("refused", begun.code, begun.message);
-      }
-      if (begun.ticket.prepared.argumentsHash !== payload.argumentsHash) {
-        await input.writes.abandon(begun.ticket);
-        await settleItem();
-        return refused(
-          "refused",
-          "approval_mismatch",
-          `api.${fn} would no longer run the arguments that were approved, so it was not run.`,
-        );
       }
       return {
         ticket: begun.ticket,
@@ -2601,7 +2589,9 @@ export async function runMcpScript(
         case "RUN_BRIDGE_LIMIT":
           return fail(
             "script_call_limit",
-            `The script started more than ${approvals ? MCP_SCRIPT_LIMITS.approvalInFlightCalls : MCP_SCRIPT_LIMITS.inFlightCalls} calls at once or made too many calls. Await some calls before starting more.`,
+            approvals
+              ? `The script made more than ${MCP_SCRIPT_LIMITS.approvalInFlightCalls} calls, counting the ones refused past its ${MCP_SCRIPT_LIMITS.calls}. Make fewer calls.`
+              : `The script started more than ${MCP_SCRIPT_LIMITS.inFlightCalls} calls at once or made too many calls. Await some calls before starting more.`,
           );
         case "RUN_DETACHED_BRIDGE_REQUEST":
           return fail(

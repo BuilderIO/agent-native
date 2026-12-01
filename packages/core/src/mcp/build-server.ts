@@ -205,6 +205,7 @@ import {
 import {
   pauseScriptRun,
   resumeScriptRun,
+  revokeScriptRunAnswer,
   type ScriptApprovalCaller,
   type ScriptApprovalReply,
   scriptApprovalsFor,
@@ -213,6 +214,7 @@ import {
 import {
   isMcpScriptApprovalRequestState,
   MCP_SCRIPT_APPROVAL_INPUT_KEY,
+  type McpScriptApprovalRequestState,
 } from "./script-approvals.js";
 import {
   MCP_SCRIPT_RUN_TOOL,
@@ -4730,6 +4732,50 @@ export async function createMCPServerForRequest(
     );
   }
 
+  function scriptApprovalAnswer(
+    ctx: ServerContext,
+  ): McpScriptApprovalRequestState | undefined {
+    const state = ctx.mcpReq.requestState<unknown>();
+    return isMcpScriptApprovalRequestState(state) ? state : undefined;
+  }
+
+  function scriptApprovalsRevoked(orgId: string | null): string {
+    if (!mcpScriptCatalogOfferedToOrg(orgId)) {
+      return "This organization can no longer use scripts, so none of the waiting changes ran. Changes made before the pause are listed in calls.";
+    }
+    if (getAppConfig().mcp.scriptWrites !== true) {
+      return "Script writes were turned off, so none of the waiting changes ran. Changes made before the pause are listed in calls.";
+    }
+    return "This connection can no longer approve script changes, so none of the waiting changes ran. Changes made before the pause are listed in calls.";
+  }
+
+  async function closeRevokedScriptAnswer(
+    answered: McpScriptApprovalRequestState,
+    onFailure: (failure: { errorType: string; errorMessage: string }) => void,
+  ): Promise<CallToolResult> {
+    const callerContext = getRequestContext();
+    const orgId = callerContext?.orgId ?? null;
+    const payload = await revokeScriptRunAnswer({
+      requestState: answered,
+      binding: {
+        appId: approvalAppId,
+        runId: answered.runId,
+        ownerEmail:
+          effectiveIdentity?.userEmail ?? callerContext?.userEmail ?? null,
+        orgId,
+        oauthClientId: effectiveIdentity?.oauthClientId ?? null,
+      },
+      reason: scriptApprovalsRevoked(orgId),
+    });
+    if (payload.error) {
+      onFailure({
+        errorType: payload.error.code,
+        errorMessage: `The script failed: ${payload.error.code}.`,
+      });
+    }
+    return mcpScriptCallResult(payload);
+  }
+
   function clientShowsForms(ctx: ServerContext): boolean {
     const envelope = ctx.mcpReq.envelope as
       | Record<string, ClientCapabilities | undefined>
@@ -4810,18 +4856,16 @@ export async function createMCPServerForRequest(
         ],
       };
     }
+    const resumed = scriptApprovalAnswer(ctx);
+    if (resumed && !approvalsOn) {
+      return closeRevokedScriptAnswer(resumed, onFailure);
+    }
     const attribution = mcpCallAttribution({
       request,
       envelope: ctx.mcpReq.envelope,
       oauthClientId: effectiveIdentity?.oauthClientId,
       userAgent: requestMeta?.clientName,
     });
-    const answering = approvalsOn
-      ? ctx.mcpReq.requestState<unknown>()
-      : undefined;
-    const resumed = isMcpScriptApprovalRequestState(answering)
-      ? answering
-      : undefined;
     const runId = resumed?.runId ?? crypto.randomUUID();
     const code = metadataObject(args).code;
     const mcpSettings = getAppConfig().mcp;
@@ -4925,11 +4969,11 @@ export async function createMCPServerForRequest(
             caller: approvalCaller,
             code: typeof code === "string" ? code : "",
             reauthorize: (items) => {
-              if (!mcpScriptCatalogOfferedToOrg(runOwner.orgId)) {
-                return "This organization can no longer use scripts, so none of the waiting changes ran. Changes made before the pause are listed in calls.";
-              }
-              if (getAppConfig().mcp.scriptWrites !== true) {
-                return "Script writes were turned off, so none of the waiting changes ran. Changes made before the pause are listed in calls.";
+              if (
+                !mcpScriptCatalogOfferedToOrg(runOwner.orgId) ||
+                getAppConfig().mcp.scriptWrites !== true
+              ) {
+                return scriptApprovalsRevoked(runOwner.orgId);
               }
               const lost = items.find(
                 (item) =>
@@ -5078,6 +5122,16 @@ export async function createMCPServerForRequest(
             content: [{ type: "text", text: `Unknown tool: ${name}` }],
             isError: true,
           };
+        }
+
+        const strandedAnswer =
+          !scriptCatalog && name === MCP_SCRIPT_RUN_TOOL
+            ? scriptApprovalAnswer(ctx)
+            : undefined;
+        if (strandedAnswer) {
+          return closeRevokedScriptAnswer(strandedAnswer, (error) => {
+            failure = error;
+          });
         }
 
         // The script catalog has only its own tools. Any other name is the

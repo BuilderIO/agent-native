@@ -14,6 +14,7 @@ import { z } from "zod";
 import { createTestPglite } from "../a2a/test-pglite.js";
 import type { McpScriptReadNote } from "../action.js";
 import type { ActionEntry } from "../agent/production-agent.js";
+import type { DbExec } from "../db/client.js";
 import type { McpActionCallOutcome } from "./execute-action-call.js";
 import {
   pauseScriptRun,
@@ -28,6 +29,7 @@ import {
   claimScriptApprovalBatch,
   createScriptContinuationStorage,
   ensureScriptApprovalTables,
+  insertScriptApprovalBatch,
   listScriptRunApprovals,
   SCRIPT_APPROVAL_RESUME_LEASE_MS,
   SCRIPT_APPROVAL_TTL_MS,
@@ -48,6 +50,7 @@ import { createScriptWriteGate, recoverScriptWrites } from "./script-writes.js";
 
 let pglite: Awaited<ReturnType<typeof createTestPglite>>;
 let failing: RegExp | undefined;
+let failingAfter = 0;
 
 vi.mock("../db/client.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../db/client.js")>()),
@@ -66,10 +69,21 @@ vi.mock("../server/action-change-marker-write.js", async (importOriginal) => ({
   writeActionChangeMarker: vi.fn(async () => {}),
 }));
 
+type Statement = string | { sql: string; args?: unknown[] };
+
+function failIfAsked(input: Statement) {
+  const sql = typeof input === "string" ? input : input.sql;
+  if (!failing?.test(sql)) return;
+  if (failingAfter > 0) {
+    failingAfter -= 1;
+    return;
+  }
+  throw new Error("connection reset");
+}
+
 const executor = {
-  execute: async (input: string | { sql: string; args?: unknown[] }) => {
-    const sql = typeof input === "string" ? input : input.sql;
-    if (failing?.test(sql)) throw new Error("connection reset");
+  execute: async (input: Statement) => {
+    failIfAsked(input);
     const result =
       typeof input === "string"
         ? await pglite.query(input)
@@ -79,6 +93,15 @@ const executor = {
       rowsAffected: result.affectedRows ?? 0,
     };
   },
+  transaction: <T>(work: (tx: DbExec) => Promise<T>): Promise<T> =>
+    pglite.transaction((tx) =>
+      work({
+        execute: async (input) => {
+          failIfAsked(input as Statement);
+          return tx.execute(input);
+        },
+      }),
+    ),
 };
 
 beforeAll(async () => {
@@ -98,6 +121,7 @@ const ran: Array<{ action: string; args: unknown }> = [];
 
 beforeEach(async () => {
   failing = undefined;
+  failingAfter = 0;
   owners.clear();
   revisions.clear();
   receipts.clear();
@@ -413,8 +437,18 @@ async function ledger(runId: string) {
   return rows as Array<Record<string, unknown>>;
 }
 
+async function batches(runId: string) {
+  const { rows } = await pglite.query(
+    "SELECT batch_id, round, state, state_reason FROM mcp_script_approval_batches WHERE run_id = $1 ORDER BY round",
+    [runId],
+  );
+  return rows as Array<Record<string, unknown>>;
+}
+
 const writesOf = (action = "set-owner") =>
   ran.filter((call) => call.action === action);
+
+const THIRTY = `return await Promise.all(Array.from({ length: 30 }, (_, i) => api.setOwner({ key: "k" + i, owner: "Grace" }).then(() => "ok", (e) => e.code)));`;
 
 const TWENTY = `const keys = Array.from({ length: 20 }, (_, i) => "r" + i);
 return await Promise.all(keys.map((key) => api.setOwner({ key, owner: "Grace" }).then(() => "ok", (e) => e.code)));`;
@@ -513,28 +547,167 @@ describe("pausing", () => {
     expect(await items(session.binding.runId)).toHaveLength(25);
   });
 
-  it("never pauses more than 25 or runs any when 26 start at once", async () => {
-    const { session, payload, paused } = await start(
-      `return await Promise.all(Array.from({ length: ${MCP_SCRIPT_LIMITS.approvalInFlightCalls + 1} }, (_, i) => api.setOwner({ key: "k" + i, owner: "Grace" }).then(() => "ok", (e) => e.code)));`,
+  it("pauses 25 and refuses the other 5 before they pause when 30 start at once, running none", async () => {
+    expect(MCP_SCRIPT_LIMITS.approvalInFlightCalls).toBeGreaterThanOrEqual(
+      MCP_SCRIPT_LIMITS.calls,
+    );
+    const { session, payload, paused } = await start(THIRTY);
+    const prompt = asked(paused);
+    expect(payload.paused?.calls).toHaveLength(25);
+    expect(prompt.requestedSchema.required as string[]).toHaveLength(25);
+    expect(
+      payload.calls.filter((call) => call.status === "waiting"),
+    ).toHaveLength(25);
+    expect(
+      payload.calls.filter((call) => call.code === "approval_batch_full"),
+    ).toEqual(
+      Array.from({ length: 5 }, () =>
+        expect.objectContaining({ function: "setOwner", status: "refused" }),
+      ),
     );
     expect(writesOf()).toEqual([]);
-    const outcome =
-      paused.kind === "done"
-        ? [
-            "ended",
-            paused.payload.error?.code,
-            (await items(session.binding.runId)).length,
-          ]
-        : [
-            "asked",
-            payload.paused?.calls.length,
-            payload.calls.filter((call) => call.code === "approval_batch_full")
-              .length,
-          ];
-    expect([
-      ["ended", "script_call_limit", 0],
-      ["asked", 25, 1],
-    ]).toContainEqual(outcome);
+    expect(await ledger(session.binding.runId)).toEqual([]);
+    expect(await items(session.binding.runId)).toHaveLength(25);
+    const result = await answer(session, prompt.requestState, approveAll(25));
+    expect(
+      (result.result as string[]).filter((code) => code === "ok"),
+    ).toHaveLength(25);
+    expect(
+      (result.result as string[]).filter(
+        (code) => code === "approval_batch_full",
+      ),
+    ).toHaveLength(5);
+    expect(writesOf()).toHaveLength(25);
+  });
+
+  it("holds a paused place from before its preview, so previews that finish late never overshoot 25", async () => {
+    const session: Session = {
+      code: THIRTY,
+      binding: bindingFor(randomUUID()),
+      catalog: buildMcpScriptCatalog(ACTIONS, {
+        writes: true,
+        approvals: true,
+      }),
+      rowBudget: 200,
+    };
+    const approvals = scriptApprovalsFor(
+      callerFor(session.binding),
+      session.code,
+    );
+    let open: () => void = () => {};
+    const opened = new Promise<void>((resolve) => {
+      open = resolve;
+    });
+    let decided = 0;
+    let previewed = 0;
+    const payload = await runMcpScript({
+      code: session.code,
+      catalog: session.catalog,
+      known: ACTIONS,
+      runId: session.binding.runId,
+      writes: gate(session.binding),
+      approvals: {
+        ...approvals,
+        decide: async (...decision) => {
+          const asks = await approvals.decide(...decision);
+          decided += 1;
+          if (decided === 30) open();
+          return asks;
+        },
+        preview: async (...request) => {
+          previewed += 1;
+          await opened;
+          return approvals.preview(...request);
+        },
+      },
+      callAction: (action, args) => callAction(action, args),
+      recordDenial: async () => {},
+    });
+    expect(decided).toBe(30);
+    expect(previewed).toBe(25);
+    expect(payload.paused?.calls).toHaveLength(25);
+    expect(
+      payload.calls.filter((call) => call.code === "approval_batch_full"),
+    ).toHaveLength(5);
+    expect(writesOf()).toEqual([]);
+  });
+
+  it("gives a paused place back when the call's preview fails", async () => {
+    const code = `const first = await api.setOwner({ key: "bad", owner: "Grace" }).then(() => "ok", (e) => e.code);
+      const rest = await Promise.all(Array.from({ length: 25 }, (_, i) => api.setOwner({ key: "k" + i, owner: "Grace" }).then(() => "ok", (e) => e.code)));
+      return [first, ...rest];`;
+    const session: Session = {
+      code,
+      binding: bindingFor(randomUUID()),
+      catalog: buildMcpScriptCatalog(ACTIONS, {
+        writes: true,
+        approvals: true,
+      }),
+      rowBudget: 200,
+    };
+    const approvals = scriptApprovalsFor(callerFor(session.binding), code);
+    const payload = await runMcpScript({
+      code,
+      catalog: session.catalog,
+      known: ACTIONS,
+      runId: session.binding.runId,
+      writes: gate(session.binding),
+      approvals: {
+        ...approvals,
+        preview: async (action, entry, args) => {
+          if ((args as { key: string }).key === "bad") {
+            throw new Error("no such row");
+          }
+          return approvals.preview(action, entry, args);
+        },
+      },
+      callAction: (action, args) => callAction(action, args),
+      recordDenial: async () => {},
+    });
+    expect(payload.calls[0]).toMatchObject({
+      status: "failed",
+      code: "approval_preview",
+    });
+    expect(payload.paused?.calls).toHaveLength(25);
+    expect(
+      payload.calls.filter((call) => call.code === "approval_batch_full"),
+    ).toEqual([]);
+  });
+
+  it("refuses to store a batch of more than 25 paused calls, and stores none of it", async () => {
+    const binding = bindingFor(randomUUID());
+    await expect(
+      insertScriptApprovalBatch({
+        batchId: randomUUID(),
+        binding,
+        logicalRunId: "logical-1",
+        round: 1,
+        continuationKey: "never-stored",
+        contextHash: scriptContextHash(binding),
+        reads: [],
+        runState: {},
+        items: Array.from({ length: 26 }, (_, seq) => ({
+          interruptionId: `interrupt-${seq + 1}`,
+          seq,
+          functionName: "setOwner",
+          action: "set-owner",
+          args: { key: `k${seq}`, owner: "Grace" },
+          argumentsHash: `hash-${seq}`,
+          preview: [
+            {
+              target: `Row ${seq}`,
+              field: "Owner",
+              now: "Ada",
+              after: "Grace",
+            },
+          ],
+          inlineOnly: false,
+        })),
+        expiresAt: Date.now() + SCRIPT_APPROVAL_TTL_MS,
+      }),
+    ).rejects.toThrow(RangeError);
+    expect(await items(binding.runId)).toEqual([]);
+    expect(await batches(binding.runId)).toEqual([]);
   });
 
   it("runs a call whose rule does not ask as an ordinary write, without pausing", async () => {
@@ -838,8 +1011,38 @@ describe("storage failures", () => {
     ).toBeUndefined();
   });
 
-  it("runs none of the waiting changes when the continuation cannot be read at the resume", async () => {
-    const { session, paused } = await start(TWENTY);
+  it("stores none of a batch when its second item cannot be written, and asks nothing", async () => {
+    failing = /INSERT INTO mcp_script_approval_items/;
+    failingAfter = 1;
+    const { session, paused, payload } = await start(TWENTY);
+    failing = undefined;
+    expect(paused.kind === "done" && paused.payload.error?.code).toBe(
+      "approval_not_asked",
+    );
+    expect(paused.kind === "done" && paused.payload.changes).toEqual({
+      committed: [],
+      notApplied: Array.from({ length: 20 }, (_, seq) => seq),
+      waiting: [],
+      unknown: [],
+    });
+    expect(await batches(session.binding.runId)).toEqual([]);
+    expect(await items(session.binding.runId)).toEqual([]);
+    const storage = createScriptContinuationStorage({
+      binding: session.binding,
+      contextHash: scriptContextHash(session.binding),
+      sourceHash: scriptSourceHash(session.code),
+    });
+    expect(
+      await storage.acquire(payload.paused?.continuationKey ?? "", "c"),
+    ).toBeUndefined();
+    expect(writesOf()).toEqual([]);
+  });
+
+  it("runs none of the waiting changes when the continuation cannot be read at the resume, and lists them as the closed batch does", async () => {
+    const { session, paused } = await start(
+      `await api.saveNote({ key: "before" });
+       return await Promise.all(Array.from({ length: 20 }, (_, i) => api.setOwner({ key: "r" + i, owner: "Grace" })));`,
+    );
     failing = /SET claim_id = \?, claimed_until/;
     const result = await answer(
       session,
@@ -854,6 +1057,75 @@ describe("storage failures", () => {
         (row) => row.state === "not-applied",
       ),
     ).toBe(true);
+    expect(result.calls[0]).toMatchObject({
+      function: "saveNote",
+      status: "completed",
+      change: "committed",
+    });
+    expect(result.calls.slice(1)).toEqual(
+      Array.from({ length: 20 }, () =>
+        expect.objectContaining({
+          function: "setOwner",
+          status: "refused",
+          code: "script_not_resumed",
+          change: "not-applied",
+        }),
+      ),
+    );
+    expect(result.changes).toEqual({
+      committed: [0],
+      notApplied: Array.from({ length: 20 }, (_, i) => i + 1),
+      waiting: [],
+      unknown: [],
+    });
+  });
+
+  it("moves a change to running only with its ledger row, so a stop between them leaves it approved, then closed", async () => {
+    const { session, paused, payload } = await start(
+      `return await Promise.all([api.setOwner({ key: "a", owner: "Grace" })]);`,
+    );
+    const call = payload.paused?.calls[0];
+    if (call === undefined) throw new Error("expected a paused call");
+    const itemState = async () =>
+      (await items(session.binding.runId))[0]?.state;
+    let late: (() => Promise<{ status: string; code?: string }>) | undefined;
+    const resumed = answer(session, asked(paused).requestState, approveAll(1), {
+      run: async (resume) => {
+        const writes = gate(session.binding);
+        const begin = () =>
+          writes.begin(
+            {
+              seq: call.payload.seq,
+              functionName: call.payload.functionName,
+              action: call.payload.action,
+              entry: setOwner,
+              args: call.payload.args,
+            },
+            {
+              argumentsHash: call.payload.argumentsHash,
+              claim: (exec) => resume.start(call.interruptionId, exec),
+            },
+          );
+        failing = /INSERT INTO mcp_script_calls/;
+        expect(await begin()).toMatchObject({
+          status: "refused",
+          code: "ledger_unavailable",
+        });
+        failing = undefined;
+        expect(await itemState()).toBe("approved");
+        expect(await ledger(session.binding.runId)).toEqual([]);
+        late = begin;
+        throw new Error("the process stopped");
+      },
+    });
+    await expect(resumed).rejects.toThrow("the process stopped");
+    expect(await itemState()).toBe("not-applied");
+    expect(await late?.()).toMatchObject({
+      status: "refused",
+      code: "approval_spent",
+    });
+    expect(await ledger(session.binding.runId)).toEqual([]);
+    expect(writesOf()).toEqual([]);
   });
 
   it("closes a resume that stopped after claiming its continuation, with what committed and what is unknown", async () => {
@@ -876,14 +1148,19 @@ describe("storage failures", () => {
         await storage.consume(resume.continuationKey, "claim");
         const writes = gate(session.binding);
         for (const [index, call] of calls.slice(0, 2).entries()) {
-          expect(await resume.start(call.interruptionId)).toBe(true);
-          const begun = await writes.begin({
-            seq: call.payload.seq,
-            functionName: call.payload.functionName,
-            action: call.payload.action,
-            entry: setOwner,
-            args: call.payload.args,
-          });
+          const begun = await writes.begin(
+            {
+              seq: call.payload.seq,
+              functionName: call.payload.functionName,
+              action: call.payload.action,
+              entry: setOwner,
+              args: call.payload.args,
+            },
+            {
+              argumentsHash: call.payload.argumentsHash,
+              claim: (exec) => resume.start(call.interruptionId, exec),
+            },
+          );
           expect(begun.status).toBe("go");
           if (index === 0) receipts.add("a:Grace");
         }
@@ -1102,7 +1379,9 @@ describe("freshness", () => {
        return await Promise.all([api.setOwner({ key: row.key, owner: "Grace" }).then(() => "ok", (e) => e.code)]);`,
     );
     const prompt = asked(paused);
-    expect(prompt.message).toContain("Based on 1 read from");
+    expect(prompt.message.split("\n")[1]).toMatch(
+      /^Read at \d\d:\d\d:\d\d UTC: get-row\.$/,
+    );
     revisions.set("a", "2");
     const result = await answer(session, prompt.requestState, approveAll(1));
     expect(result.result).toEqual(["data_changed"]);

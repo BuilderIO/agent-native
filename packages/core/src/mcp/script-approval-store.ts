@@ -6,9 +6,13 @@ import type {
 } from "run";
 
 import type { McpScriptApprovalChange } from "../action.js";
-import { getDbExec } from "../db/client.js";
+import { type DbExec, getDbExec } from "../db/client.js";
 import { ensureTableExists } from "../db/ddl-guard.js";
 import { defineStore } from "../db/store-registry.js";
+import {
+  SCRIPT_APPROVAL_MAX_CALLS,
+  type ScriptApprovalReadSummary,
+} from "./script-approvals.js";
 import { SCRIPT_LEDGER_RETENTION_MS } from "./script-ledger.js";
 
 export const mcpScriptApprovalStore = defineStore({
@@ -175,11 +179,6 @@ function bindingArgs(binding: ScriptContinuationBinding): unknown[] {
   ];
 }
 
-const BINDING_MATCH = `app_id = ? AND run_id = ?
-  AND owner_email IS NOT DISTINCT FROM ?
-  AND org_id IS NOT DISTINCT FROM ?
-  AND oauth_client_id IS NOT DISTINCT FROM ?`;
-
 /**
  * `run`'s continuation storage over `mcp_script_continuations`, for one
  * signed-in caller. A row is found only under the binding and context hash
@@ -223,7 +222,10 @@ export function createScriptContinuationStorage(options: {
       const { rows } = await getDbExec().execute({
         sql: `UPDATE mcp_script_continuations
           SET claim_id = ?, claimed_until = ?
-          WHERE continuation_key = ? AND ${BINDING_MATCH}
+          WHERE continuation_key = ? AND app_id = ? AND run_id = ?
+            AND owner_email IS NOT DISTINCT FROM ?
+            AND org_id IS NOT DISTINCT FROM ?
+            AND oauth_client_id IS NOT DISTINCT FROM ?
             AND context_hash = ? AND source_hash = ?
             AND consumed_at IS NULL AND state_json IS NOT NULL
             AND (claim_id IS NULL OR claimed_until < ?)
@@ -312,16 +314,29 @@ export interface ScriptApprovalBatch {
   round: number;
   continuationKey: string | null;
   inlineOnly: boolean;
-  readsNote: string | null;
   state: ScriptApprovalBatchState;
   stateReason: string | null;
   expiresAt: number;
 }
 
+/** Runs `work` in one transaction, where every statement commits or none does. */
+export function inScriptApprovalTransaction<T>(
+  work: (exec: DbExec) => Promise<T>,
+): Promise<T> {
+  const client = getDbExec();
+  if (!client.transaction) {
+    return Promise.reject(
+      new Error("Script approvals need a database with transactions."),
+    );
+  }
+  return client.transaction(work);
+}
+
 /**
- * Records a paused run: its batch and items, `waiting`, and its server run
- * state on the continuation row. Throws when any of it cannot be written;
- * the caller then discards the continuation and asks nothing.
+ * Records a paused run in one transaction: its batch and items, `waiting`,
+ * and its server run state on the continuation row. Throws, having written
+ * none of it, when any part cannot be written or the batch holds more than
+ * one round may; the caller then closes the batch and asks nothing.
  */
 export async function insertScriptApprovalBatch(
   input: {
@@ -331,7 +346,7 @@ export async function insertScriptApprovalBatch(
     round: number;
     continuationKey: string;
     contextHash: string;
-    readsNote: string | null;
+    reads: readonly ScriptApprovalReadSummary[];
     runState: unknown;
     items: readonly ScriptApprovalItemInput[];
     state?: ScriptApprovalBatchState;
@@ -340,77 +355,95 @@ export async function insertScriptApprovalBatch(
   },
   now = Date.now(),
 ): Promise<void> {
-  await ensureScriptApprovalTables();
-  const client = getDbExec();
-  const inlineOnly = input.items.some((item) => item.inlineOnly);
   const state = input.state ?? "waiting";
+  if (input.items.length > SCRIPT_APPROVAL_MAX_CALLS) {
+    throw new RangeError(
+      `A batch holds at most ${SCRIPT_APPROVAL_MAX_CALLS} paused calls, not ${input.items.length}.`,
+    );
+  }
+  if (state === "waiting" && input.items.length === 0) {
+    throw new RangeError("A waiting batch needs a paused call.");
+  }
+  await ensureScriptApprovalTables();
+  const inlineOnly = input.items.some((item) => item.inlineOnly);
   const itemState: ScriptApprovalItemState =
     state === "waiting" ? "waiting" : "cancelled";
   const retainUntil = now + SCRIPT_LEDGER_RETENTION_MS;
-  await client.execute({
-    sql: `INSERT INTO mcp_script_approval_batches (batch_id, format_version, app_id, run_id, logical_run_id, owner_email, org_id, oauth_client_id, context_hash, round, continuation_key, inline_only, reads_note, state, state_reason, expires_at, created_at, updated_at, retain_until)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-    args: [
-      input.batchId,
-      SCRIPT_APPROVAL_FORMAT_VERSION,
-      input.binding.appId,
-      input.binding.runId,
-      input.logicalRunId,
-      normalizedEmail(input.binding.ownerEmail),
-      input.binding.orgId,
-      input.binding.oauthClientId,
-      input.contextHash,
-      input.round,
-      input.continuationKey,
-      inlineOnly ? 1 : 0,
-      input.readsNote,
-      state,
-      input.stateReason ?? null,
-      input.expiresAt,
-      now,
-      now,
-      retainUntil,
-    ],
-  });
-  for (const [position, item] of input.items.entries()) {
+  await inScriptApprovalTransaction(async (client) => {
     await client.execute({
-      sql: `INSERT INTO mcp_script_approval_items (batch_id, interruption_id, app_id, run_id, seq, position, round, function_name, action_name, call_arguments, arguments_hash, preview, inline_only, state, state_reason, created_at, updated_at, retain_until)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      sql: `INSERT INTO mcp_script_approval_batches (batch_id, format_version, app_id, run_id, logical_run_id, owner_email, org_id, oauth_client_id, context_hash, round, continuation_key, inline_only, reads_note, state, state_reason, expires_at, created_at, updated_at, retain_until)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       args: [
         input.batchId,
-        item.interruptionId,
+        SCRIPT_APPROVAL_FORMAT_VERSION,
         input.binding.appId,
         input.binding.runId,
-        item.seq,
-        position,
+        input.logicalRunId,
+        normalizedEmail(input.binding.ownerEmail),
+        input.binding.orgId,
+        input.binding.oauthClientId,
+        input.contextHash,
         input.round,
-        item.functionName,
-        item.action,
-        JSON.stringify(item.args ?? null),
-        item.argumentsHash,
-        JSON.stringify(item.preview),
-        item.inlineOnly ? 1 : 0,
-        itemState,
-        state === "waiting" ? null : (input.stateReason ?? null),
+        input.continuationKey,
+        inlineOnly ? 1 : 0,
+        JSON.stringify(input.reads),
+        state,
+        input.stateReason ?? null,
+        input.expiresAt,
         now,
         now,
         retainUntil,
       ],
     });
-  }
-  if (state !== "waiting") return;
-  const updated = await client.execute({
-    sql: `UPDATE mcp_script_continuations SET run_state = ?, batch_id = ?
-      WHERE continuation_key = ? AND consumed_at IS NULL`,
-    args: [
-      JSON.stringify(input.runState),
-      input.batchId,
-      input.continuationKey,
-    ],
+    for (const [position, item] of input.items.entries()) {
+      await client.execute({
+        sql: `INSERT INTO mcp_script_approval_items (batch_id, interruption_id, app_id, run_id, seq, position, round, function_name, action_name, call_arguments, arguments_hash, preview, inline_only, state, state_reason, created_at, updated_at, retain_until)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        args: [
+          input.batchId,
+          item.interruptionId,
+          input.binding.appId,
+          input.binding.runId,
+          item.seq,
+          position,
+          input.round,
+          item.functionName,
+          item.action,
+          JSON.stringify(item.args ?? null),
+          item.argumentsHash,
+          JSON.stringify(item.preview),
+          item.inlineOnly ? 1 : 0,
+          itemState,
+          state === "waiting" ? null : (input.stateReason ?? null),
+          now,
+          now,
+          retainUntil,
+        ],
+      });
+    }
+    if (state !== "waiting") return;
+    const updated = await client.execute({
+      sql: `UPDATE mcp_script_continuations SET run_state = ?, batch_id = ?
+        WHERE continuation_key = ? AND consumed_at IS NULL`,
+      args: [
+        JSON.stringify(input.runState),
+        input.batchId,
+        input.continuationKey,
+      ],
+    });
+    if (updated.rowsAffected !== 1) {
+      throw new Error("The paused script's continuation was not stored.");
+    }
   });
-  if (updated.rowsAffected !== 1) {
-    throw new Error("The paused script's continuation was not stored.");
+}
+
+function readSummaries(text: unknown): ScriptApprovalReadSummary[] {
+  const parsed = parsedJson(text);
+  if (parsed === undefined) return [];
+  if (!Array.isArray(parsed)) {
+    throw new TypeError("A batch's reads could not be read.");
   }
+  return parsed as ScriptApprovalReadSummary[];
 }
 
 function batchFromRow(row: Record<string, unknown>): ScriptApprovalBatch {
@@ -428,7 +461,6 @@ function batchFromRow(row: Record<string, unknown>): ScriptApprovalBatch {
     round: Number(row.round),
     continuationKey: stringOrNull(row.continuation_key),
     inlineOnly: Number(row.inline_only) === 1,
-    readsNote: stringOrNull(row.reads_note),
     state: String(row.state) as ScriptApprovalBatchState,
     stateReason: stringOrNull(row.state_reason),
     expiresAt: Number(row.expires_at),
@@ -514,7 +546,11 @@ export async function claimScriptApprovalBatch(
   await ensureScriptApprovalTables();
   const client = getDbExec();
   const { rows } = await client.execute({
-    sql: `SELECT * FROM mcp_script_approval_batches WHERE batch_id = ? AND ${BINDING_MATCH}`,
+    sql: `SELECT * FROM mcp_script_approval_batches
+      WHERE batch_id = ? AND app_id = ? AND run_id = ?
+        AND owner_email IS NOT DISTINCT FROM ?
+        AND org_id IS NOT DISTINCT FROM ?
+        AND oauth_client_id IS NOT DISTINCT FROM ?`,
     args: [batchId, ...bindingArgs(binding)],
   });
   const row = rows[0] as Record<string, unknown> | undefined;
@@ -561,7 +597,7 @@ export async function claimScriptApprovalBatch(
 
 /**
  * Moves one item from one of `from` to `to`. Returns whether it moved, so a
- * change claimed to run is claimed once.
+ * change claimed to run is claimed once. `exec` is the transaction it joins.
  */
 export async function moveScriptApprovalItem(
   batchId: string,
@@ -570,11 +606,12 @@ export async function moveScriptApprovalItem(
   to: ScriptApprovalItemState,
   reason: string | null = null,
   now = Date.now(),
+  exec?: DbExec,
 ): Promise<boolean> {
-  await ensureScriptApprovalTables();
+  if (exec === undefined) await ensureScriptApprovalTables();
   const placeholders = from.map(() => "?").join(", ");
   // raw-sql-ok: the placeholder list is built from the count of bound states.
-  const result = await getDbExec().execute({
+  const result = await (exec ?? getDbExec()).execute({
     sql: `UPDATE mcp_script_approval_items
       SET state = ?, state_reason = COALESCE(?, state_reason), updated_at = ?,
         decided_at = CASE WHEN state = 'waiting' THEN ? ELSE decided_at END
@@ -643,11 +680,15 @@ export async function closeScriptApprovalBatch(
   }
 }
 
-/** Copies a running change's ledger effect onto its item, once settled. */
+/**
+ * Copies a running change's ledger effect onto its item, once settled. An
+ * approved change refused before it started ends `not-applied` with `reason`.
+ */
 export async function settleScriptApprovalItem(
   batchId: string,
   interruptionId: string,
   effect: "committed" | "not-applied" | "unknown",
+  reason: string | null = null,
   now = Date.now(),
 ): Promise<void> {
   await moveScriptApprovalItem(
@@ -655,9 +696,11 @@ export async function settleScriptApprovalItem(
     interruptionId,
     effect === "committed"
       ? ["running", "unknown", "not-applied"]
-      : ["running"],
+      : effect === "not-applied"
+        ? ["approved", "running"]
+        : ["running"],
     effect,
-    null,
+    reason,
     now,
   );
 }
@@ -829,4 +872,35 @@ export async function listScriptRunApprovals(
         email !== null && raw.batch_owner === email ? item.preview : null,
     };
   });
+}
+
+/** The reads each round's changes may rest on, for the run's owner or an
+ *  admin of its org. */
+export async function listScriptRunApprovalReads(
+  appId: string,
+  runId: string,
+  reader: { email: string; orgId: string | null; isOrgAdmin: boolean },
+): Promise<Array<{ round: number; reads: ScriptApprovalReadSummary[] }>> {
+  await ensureScriptApprovalTables();
+  const email = normalizedEmail(reader.email);
+  const { rows } =
+    reader.isOrgAdmin && reader.orgId !== null
+      ? await getDbExec().execute({
+          sql: `SELECT round, reads_note FROM mcp_script_approval_batches
+            WHERE app_id = ? AND run_id = ? AND (owner_email = ? OR org_id = ?)
+            ORDER BY round`,
+          args: [appId, runId, email, reader.orgId],
+        })
+      : await getDbExec().execute({
+          sql: `SELECT round, reads_note FROM mcp_script_approval_batches
+            WHERE app_id = ? AND run_id = ? AND owner_email = ?
+            ORDER BY round`,
+          args: [appId, runId, email],
+        });
+  return rows
+    .map((row: Record<string, unknown>) => ({
+      round: Number(row.round),
+      reads: readSummaries(row.reads_note),
+    }))
+    .filter((batch) => batch.reads.length > 0);
 }

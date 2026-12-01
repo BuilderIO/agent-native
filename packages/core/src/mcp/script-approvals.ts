@@ -122,8 +122,62 @@ export function isMcpScriptApprovalRequestState(
   );
 }
 
-function columns(text: string): number {
-  return [...text].length;
+const graphemes = new Intl.Segmenter("en", { granularity: "grapheme" });
+const ZERO_WIDTH = /^[\p{Mn}\p{Me}\p{Cf}]$/u;
+const COMBINING = /^[\p{Mn}\p{Me}]$/u;
+const PICTOGRAPH = /^[\p{Extended_Pictographic}\p{Regional_Indicator}]$/u;
+const SOFT_HYPHEN = 0xad;
+const EMOJI_PRESENTATION = "\uFE0F";
+
+const WIDE_RANGES: ReadonlyArray<readonly [number, number]> = [
+  [0x1100, 0x115f],
+  [0x2329, 0x232a],
+  [0x2e80, 0x303e],
+  [0x3041, 0x33ff],
+  [0x3400, 0x4dbf],
+  [0x4e00, 0x9fff],
+  [0xa000, 0xa4cf],
+  [0xa960, 0xa97f],
+  [0xac00, 0xd7a3],
+  [0xf900, 0xfaff],
+  [0xfe10, 0xfe19],
+  [0xfe30, 0xfe6f],
+  [0xff00, 0xff60],
+  [0xffe0, 0xffe6],
+  [0x16fe0, 0x18dff],
+  [0x1aff0, 0x1b2ff],
+  [0x1f000, 0x1faff],
+  [0x20000, 0x3fffd],
+];
+
+function codePointColumns(char: string): number {
+  const code = char.codePointAt(0) ?? 0;
+  if (code === SOFT_HYPHEN) return 1;
+  if (ZERO_WIDTH.test(char)) return 0;
+  if (PICTOGRAPH.test(char)) return 2;
+  return WIDE_RANGES.some(([low, high]) => code >= low && code <= high) ? 2 : 1;
+}
+
+/**
+ * The terminal columns `text` takes, as Claude Code lays out a prompt: per
+ * grapheme cluster, wide and fullwidth characters and emoji take two,
+ * combining marks and zero-width characters none. A cluster a terminal may
+ * draw either way is counted at its widest, so a line measured to fit does.
+ */
+export function scriptApprovalColumns(text: string): number {
+  let total = 0;
+  for (const { segment } of graphemes.segment(text)) {
+    let width = 0;
+    let combining = false;
+    for (const char of segment) {
+      width += codePointColumns(char);
+      if (COMBINING.test(char)) combining = true;
+    }
+    if (segment.includes(EMOJI_PRESENTATION)) width = Math.max(width, 2);
+    if (width === 0 && combining) width = 1;
+    total += width;
+  }
+  return total;
 }
 
 function singleLine(text: string): boolean {
@@ -141,22 +195,40 @@ function singleLine(text: string): boolean {
   return true;
 }
 
-function unique(values: readonly string[]): string[] {
-  return [...new Set(values)];
-}
-
-/** The title and description of one call's field: its rows and field, then
- *  its values now and after. */
+/**
+ * The title and description of one call's field. A call whose changes all
+ * set one field from one value to one value lists its rows, then that field,
+ * and `Now: … After: …`. Any other call keeps each change whole: every row
+ * with its field and its own values now and after, in order, so two calls
+ * that differ never read the same.
+ */
 export function scriptApprovalFieldText(
   preview: readonly McpScriptApprovalChange[],
 ): { title: string; description: string } {
-  const targets = unique(preview.map((change) => change.target));
-  const fields = unique(preview.map((change) => change.field));
-  const nows = preview.map((change) => change.now);
-  const afters = unique(preview.map((change) => change.after));
+  if (preview.length === 0) return { title: "", description: "" };
+  const first = preview[0];
+  const targets = preview.map((change) => change.target).join(", ");
+  const oneField = preview.every((change) => change.field === first.field);
+  if (
+    oneField &&
+    preview.every(
+      (change) => change.now === first.now && change.after === first.after,
+    )
+  ) {
+    return {
+      title: `${targets} · ${first.field}`,
+      description: `Now: ${first.now} After: ${first.after}`,
+    };
+  }
+  const named = (change: McpScriptApprovalChange) =>
+    oneField ? change.target : `${change.target} · ${change.field}`;
   return {
-    title: `${targets.join(", ")} · ${fields.join(", ")}`,
-    description: `Now: ${nows.join(", ")} After: ${afters.join(", ")}`,
+    title: oneField
+      ? `${targets} · ${first.field}`
+      : preview.map(named).join(", "),
+    description: preview
+      .map((change) => `${named(change)}: ${change.now} → ${change.after}`)
+      .join("; "),
   };
 }
 
@@ -203,24 +275,77 @@ function clock(at: number): string {
   return new Date(at).toISOString().slice(11, 19);
 }
 
-/** The prompt's message: what is asked, then which reads it rests on. */
+/** The reads of one action an approval may rest on, as the prompt names
+ *  them and run status lists them. */
+export interface ScriptApprovalReadSummary {
+  action: string;
+  count: number;
+  firstAt: number;
+  lastAt: number;
+  /** Of these reads, those that noted something nothing can recheck. */
+  notRechecked: number;
+}
+
+/** The script's own reads, by action in the order it first made each. */
+export function summarizeScriptReads(
+  reads: readonly ScriptReadRecord[],
+): ScriptApprovalReadSummary[] {
+  const byAction = new Map<string, ScriptApprovalReadSummary>();
+  for (const read of reads) {
+    if (read.written === true) continue;
+    const notRechecked = read.notes.some((note) => note.revision === null)
+      ? 1
+      : 0;
+    const seen = byAction.get(read.action);
+    if (seen === undefined) {
+      byAction.set(read.action, {
+        action: read.action,
+        count: 1,
+        firstAt: read.at,
+        lastAt: read.at,
+        notRechecked,
+      });
+      continue;
+    }
+    seen.count += 1;
+    seen.firstAt = Math.min(seen.firstAt, read.at);
+    seen.lastAt = Math.max(seen.lastAt, read.at);
+    seen.notRechecked += notRechecked;
+  }
+  return [...byAction.values()].sort((a, b) => a.firstAt - b.firstAt);
+}
+
+/**
+ * The prompt's message: what is asked, then which reads it rests on and when
+ * the script made them. Reads that do not fit the line are counted, and run
+ * status lists every one.
+ */
 export function scriptApprovalMessage(
   count: number,
   reads: readonly ScriptReadRecord[],
 ): string {
   const first = `Approve ${count} change${count === 1 ? "" : "s"} a script wants to make?`;
-  const made = reads.filter((read) => read.written !== true);
-  if (made.length === 0) {
+  const summary = summarizeScriptReads(reads);
+  if (summary.length === 0) {
     return `${first}\nNo reads to recheck; each change shows its value now.`;
   }
-  const notes = made.flatMap((read) => read.notes);
-  const unchecked = notes.filter((note) => note.revision === null).length;
-  const since = clock(Math.min(...made.map((read) => read.at)));
-  const second =
-    unchecked === 0
-      ? `Based on ${made.length} read${made.length === 1 ? "" : "s"} from ${since} UTC, rechecked before it runs.`
-      : `Based on ${made.length} read${made.length === 1 ? "" : "s"} from ${since} UTC; ${unchecked} can't be rechecked.`;
-  return `${first}\n${second}`;
+  const since = clock(Math.min(...summary.map((read) => read.firstAt)));
+  const until = clock(Math.max(...summary.map((read) => read.lastAt)));
+  const lead = `Read ${since === until ? `at ${since}` : `${since}-${until}`} UTC: `;
+  const named = summary.map(
+    (read) =>
+      `${read.action}${read.count > 1 ? ` (${read.count})` : ""}${read.notRechecked > 0 ? " not rechecked" : ""}`,
+  );
+  const fits = (line: string) =>
+    singleLine(line) &&
+    scriptApprovalColumns(line) <= SCRIPT_APPROVAL_FORM_LIMITS.messageLineChars;
+  const whole = `${lead}${named.join(", ")}.`;
+  if (fits(whole)) return `${first}\n${whole}`;
+  for (let shown = named.length - 1; shown > 0; shown -= 1) {
+    const line = `${lead}${named.slice(0, shown).join(", ")}, +${named.length - shown} more; run status lists them.`;
+    if (fits(line)) return `${first}\n${line}`;
+  }
+  return `${first}\n${lead}${named.length} actions; run status lists them.`;
 }
 
 /**
@@ -241,15 +366,17 @@ export function buildScriptApprovalForm(
   const keys = new Map<string, string>();
   for (const [position, item] of items.entries()) {
     const { title, description } = scriptApprovalFieldText(item.preview);
+    const titleColumns = scriptApprovalColumns(title);
+    const descriptionColumns = scriptApprovalColumns(description);
     const tooLong =
       item.preview.length === 0
         ? "it names no change"
         : !singleLine(title) || !singleLine(description)
           ? "it holds a line break"
-          : columns(title) > limits.titleChars
-            ? `its row and field take ${columns(title)} characters, past ${limits.titleChars}`
-            : columns(description) > limits.descriptionChars
-              ? `its values now and after take ${columns(description)} characters, past ${limits.descriptionChars}`
+          : titleColumns > limits.titleChars
+            ? `its rows and fields take ${titleColumns} columns, past ${limits.titleChars}`
+            : descriptionColumns > limits.descriptionChars
+              ? `its values now and after take ${descriptionColumns} columns, past ${limits.descriptionChars}`
               : undefined;
     if (tooLong) {
       return {
@@ -257,7 +384,11 @@ export function buildScriptApprovalForm(
         interruptionId: item.interruptionId,
         functionName: item.functionName,
         position,
-        message: `Change ${position + 1} (api.${item.functionName}) is too long to show in the approval prompt: ${tooLong}. Nothing was asked and none of these changes ran. Make that change on its own, with shorter values, or in the app.`,
+        message: `Change ${position + 1} (api.${item.functionName}) is too long to show in the approval prompt: ${tooLong}. Nothing was asked and none of these changes ran. ${
+          item.preview.length > 1
+            ? "Change its rows one call each, or make it in the app."
+            : "Make that change on its own, with shorter values, or in the app."
+        }`,
       };
     }
     const key = scriptApprovalFieldKey(position);
@@ -273,7 +404,7 @@ export function buildScriptApprovalForm(
   const lines = message.split("\n");
   if (
     lines.length > limits.messageLines ||
-    lines.some((line) => columns(line) > limits.messageLineChars)
+    lines.some((line) => scriptApprovalColumns(line) > limits.messageLineChars)
   ) {
     throw new RangeError(
       "The approval prompt's message does not fit its two lines.",
