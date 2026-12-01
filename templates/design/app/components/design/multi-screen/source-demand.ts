@@ -123,6 +123,6 @@ export function selectSourceDemand({
   return {
     pinned,
     preview,
-    inView: onScreenIds.slice(0, preview.length),
+    inView: [...painted, ...onScreenIds.slice(0, preview.length)],
   };
 }

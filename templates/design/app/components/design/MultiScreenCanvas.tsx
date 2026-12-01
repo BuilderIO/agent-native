@@ -12886,9 +12886,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     const preview = (cameraMoving ? previous.preview : demand.preview).filter(
       (id) => !pinnedSet.has(id),
     );
-    const inView = (cameraMoving ? previous.inView : demand.inView).filter(
-      (id) => !pinnedSet.has(id),
-    );
+    const inView = cameraMoving ? previous.inView : demand.inView;
     sourceDemandRef.current = { pinned, settledPinned, preview, inView };
     return JSON.stringify({ pinned, preview, inView });
   }, [

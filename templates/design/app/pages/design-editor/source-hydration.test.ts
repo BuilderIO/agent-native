@@ -421,6 +421,22 @@ describe("SourceHydration", () => {
       expect(loaded).toEqual(ids.slice(0, SOURCE_HYDRATION_MAX_IN_VIEW));
     });
 
+    it("stay capped once the loaded ones are painted and pinned", async () => {
+      const ids = Array.from(
+        { length: SOURCE_HYDRATION_MAX_IN_VIEW + 3 },
+        (_, i) => `s${i}`,
+      );
+      const { loader } = bigLoader(5, ids);
+      loader.setDemand(new Set(), ids, ids);
+      for (const id of ids) await loader.request(id, "low");
+      const painted = ids.slice(0, SOURCE_HYDRATION_MAX_IN_VIEW);
+      const rest = ids.slice(SOURCE_HYDRATION_MAX_IN_VIEW);
+      loader.setDemand(new Set(painted), rest, ids);
+      for (const id of rest) await loader.request(id, "low");
+      expect(status(loader, rest)).toEqual(rest.map(() => "unloaded"));
+      expect(status(loader, painted)).toEqual(painted.map(() => "ready"));
+    });
+
     it("bring the sources they depend on past the budget too", async () => {
       const ids = ["a", "a.css", "b"];
       const { loader } = bigLoader(5, ids);

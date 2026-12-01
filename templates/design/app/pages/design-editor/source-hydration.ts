@@ -59,13 +59,14 @@ interface QueuedRead {
 export function admitInView(
   inView: readonly string[],
   wantedRank: ReadonlyMap<string, number>,
+  pinned: ReadonlySet<string>,
   dependenciesOf: ReadonlyMap<string, readonly string[]> = new Map(),
 ): ReadonlySet<string> {
   const admitted = new Set<string>();
   let screens = 0;
   for (const id of inView) {
     if (screens >= SOURCE_HYDRATION_MAX_IN_VIEW) break;
-    if (!wantedRank.has(id)) continue;
+    if (!wantedRank.has(id) && !pinned.has(id)) continue;
     screens += 1;
     admitted.add(id);
     for (const dependency of dependenciesOf.get(id) ?? [])
@@ -257,7 +258,12 @@ export class SourceHydration {
     }
     this.inViewIds = inView;
     this.inViewDependencies = inViewDependencies;
-    this.inView = admitInView(inView, this.wantedRank, inViewDependencies);
+    this.inView = admitInView(
+      inView,
+      this.wantedRank,
+      this.pinned,
+      inViewDependencies,
+    );
     this.budgeted = 0;
     for (const [id, size] of this.lru)
       if (!this.inView.has(id)) this.budgeted += size;

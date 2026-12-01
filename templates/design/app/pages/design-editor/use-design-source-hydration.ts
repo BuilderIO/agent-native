@@ -191,7 +191,12 @@ export function useDesignSourceHydration(
     const upcoming = {
       pinned: demandPinned,
       wantedRank,
-      inView: admitInView(inViewIds, wantedRank, scheduled.idsByRoot),
+      inView: admitInView(
+        inViewIds,
+        wantedRank,
+        demandPinned,
+        scheduled.idsByRoot,
+      ),
       files: new Map(files.map((file) => [file.id, file])),
     };
     // A preview the budget cannot reach, or one whose dependencies it cannot,

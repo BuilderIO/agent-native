@@ -1,12 +1,13 @@
 // @vitest-environment happy-dom
 
-import { act } from "react";
+import { act, createRef } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
   LayersPanel,
   mountedLayerRowSegments,
+  type LayersPanelHandle,
   type LayersPanelNode,
 } from "./LayersPanel";
 
@@ -144,6 +145,64 @@ describe("Layers panel selection with windowed rows", () => {
     expect(tree.querySelector('[data-layer-node-id="row-397"]')).toBeNull();
     expect(focused.isConnected).toBe(true);
     expect(document.activeElement).toBe(focused);
+    await act(async () => root.unmount());
+  });
+});
+
+describe("Layers panel row focus through its handle", () => {
+  it("mounts and focuses a row windowed out of view, and refuses rows it does not show", async () => {
+    vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(
+      ROW_HEIGHT_PX,
+    );
+    vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(
+      VIEWPORT_HEIGHT_PX,
+    );
+    const layers: LayersPanelNode[] = [
+      ...Array.from({ length: 400 }, (_, index) => ({
+        id: `row-${index}`,
+        name: `Row ${index}`,
+        type: "element" as const,
+      })),
+      {
+        id: "locked",
+        name: "Locked",
+        type: "element",
+        selectable: false,
+      },
+    ];
+    const ref = createRef<LayersPanelHandle>();
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const root = createRoot(host);
+    await act(async () => {
+      root.render(
+        <LayersPanel
+          ref={ref}
+          layers={layers}
+          selectedIds={[]}
+          expandedIds={[]}
+          searchQuery=""
+          onSearchQueryChange={() => {}}
+          onExpandedIdsChange={() => {}}
+          onSelectionChange={() => {}}
+          onToggleLocked={() => {}}
+          onToggleHidden={() => {}}
+        />,
+      );
+    });
+    const rowButton = () =>
+      host.querySelector<HTMLElement>(
+        '[data-layer-row-button][data-layer-node-id="row-0"]',
+      );
+    expect(rowButton()).toBeNull();
+
+    expect(ref.current?.canFocusRow("row-0")).toBe(true);
+    expect(ref.current?.canFocusRow("locked")).toBe(false);
+    expect(ref.current?.canFocusRow("missing")).toBe(false);
+    await act(async () => ref.current?.focusRow("row-0"));
+
+    expect(rowButton()).not.toBeNull();
+    expect(document.activeElement).toBe(rowButton());
     await act(async () => root.unmount());
   });
 });

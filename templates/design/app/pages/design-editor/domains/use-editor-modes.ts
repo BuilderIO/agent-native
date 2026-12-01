@@ -181,6 +181,7 @@ export function useEditorModes({
   const {
     pendingVisualEditPublicationQueueRef,
     pendingVisualEditClearFenceRef,
+    layersPanelRef,
   } = editorExportAndHandoff;
   const {
     setScreenZoom,
@@ -1147,7 +1148,7 @@ export function useEditorModes({
       if (!siblingOrder) return false;
       const { index, siblingIds } = siblingOrder;
       const direction = backwards ? -1 : 1;
-      const tree = focusedRow?.closest('[role="tree"]');
+      const layersPanel = focusedRow ? layersPanelRef.current : null;
       for (let offset = 1; offset < siblingIds.length; offset += 1) {
         const nextIndex = index + direction * offset;
         if (focusedRow && (nextIndex < 0 || nextIndex >= siblingIds.length)) {
@@ -1156,10 +1157,7 @@ export function useEditorModes({
         const nextId =
           siblingIds[(nextIndex + siblingIds.length) % siblingIds.length];
         if (!nextId) continue;
-        const nextRow = tree?.querySelector<HTMLButtonElement>(
-          `[data-layer-row-button][data-layer-node-id="${CSS.escape(nextId)}"]:not(:disabled)`,
-        );
-        if (focusedRow && !nextRow?.getClientRects().length) continue;
+        if (focusedRow && !layersPanel?.canFocusRow(nextId)) continue;
         const nextOwner = codeLayerOwnerByNodeIdRef.current.get(nextId);
         if (!nextOwner || nextOwner.fileId !== owner.fileId) continue;
         const selected = selectCodeLayerNodesForHotkey(
@@ -1167,12 +1165,12 @@ export function useEditorModes({
           [nextOwner.node],
           collectCodeLayerAncestors(nextOwner.tree, nextId),
         );
-        if (selected) nextRow?.focus({ preventScroll: true });
+        if (selected) layersPanel?.focusRow(nextId);
         return selected;
       }
       return false;
     },
-    [selectCodeLayerNodesForHotkey, selectedLayerIdsState],
+    [layersPanelRef, selectCodeLayerNodesForHotkey, selectedLayerIdsState],
   );
 
   const handleSelectParentLayer = useCallback(() => {

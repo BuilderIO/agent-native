@@ -227,6 +227,8 @@ export interface LayersPanelProps {
 export interface LayersPanelHandle {
   beginRename: (layerId: string) => boolean;
   focusSearch: () => void;
+  canFocusRow: (layerId: string) => boolean;
+  focusRow: (layerId: string) => void;
 }
 
 export interface FlatLayerRow {
@@ -1285,6 +1287,52 @@ function LayersPanelImpl(
     window.requestAnimationFrame(() => searchInputRef.current?.focus());
   }, []);
 
+  const focusableRow = useCallback(
+    (layerId: string) => {
+      if (!layersExpanded) return null;
+      const row = visibleRowsRef.current.find(
+        (candidate) => candidate.node.id === layerId,
+      );
+      return row && row.node.selectable !== false ? row : null;
+    },
+    [layersExpanded],
+  );
+
+  const canFocusRow = useCallback(
+    (layerId: string) => focusableRow(layerId) !== null,
+    [focusableRow],
+  );
+
+  const pendingRowFocusIdRef = useRef<string | null>(null);
+  const focusRow = useCallback(
+    (layerId: string) => {
+      const row = focusableRow(layerId);
+      if (!row) return;
+      const button = rowElementRefs.current
+        .get(row.rowKey)
+        ?.querySelector<HTMLElement>("[data-layer-row-button]");
+      if (button) {
+        button.focus({ preventScroll: true });
+        return;
+      }
+      pendingRowFocusIdRef.current = layerId;
+      setFocusedRowId(layerId);
+    },
+    [focusableRow],
+  );
+
+  useEffect(() => {
+    const pendingId = pendingRowFocusIdRef.current;
+    if (!pendingId || focusedRowId !== pendingId) return;
+    pendingRowFocusIdRef.current = null;
+    const rowKey = visibleRows.find((row) => row.node.id === pendingId)?.rowKey;
+    if (!rowKey) return;
+    rowElementRefs.current
+      .get(rowKey)
+      ?.querySelector<HTMLElement>("[data-layer-row-button]")
+      ?.focus({ preventScroll: true });
+  }, [focusedRowId, visibleRows]);
+
   const toggleSearch = useCallback(() => {
     if (searchOpen || searchQuery.trim()) {
       setSearchOpen(false);
@@ -1317,10 +1365,11 @@ function LayersPanelImpl(
     [onExpandedIdsChange, onRename],
   );
 
-  useImperativeHandle(ref, () => ({ beginRename, focusSearch }), [
-    beginRename,
-    focusSearch,
-  ]);
+  useImperativeHandle(
+    ref,
+    () => ({ beginRename, focusSearch, canFocusRow, focusRow }),
+    [beginRename, focusSearch, canFocusRow, focusRow],
+  );
 
   useEffect(() => {
     const pendingId = pendingRenameFocusIdRef.current;
