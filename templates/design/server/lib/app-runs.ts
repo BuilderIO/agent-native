@@ -100,6 +100,9 @@ export async function runFusionAgent(
 ): Promise<SendFusionMessageResult> {
   if (!(await isAnStudioEnabled())) return sendFusionBranchMessage(args);
   return withOwnerBuilderAccess(run.designId, async (requestedBy) => {
+    if (!requestedBy) {
+      throw new Error("An agent run needs a signed-in user to log it against");
+    }
     await assertOwnerCredits();
     return logFusionRun(run, args, requestedBy);
   });

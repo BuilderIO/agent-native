@@ -67,8 +67,12 @@ describe("runFusionAgent", () => {
       expect.objectContaining({
         designId: "d1",
         kind: "build",
+        requestedBy: "pat@example.com",
         outcome: "running",
       }),
+    );
+    expect(mocks.send).toHaveBeenCalledWith(
+      expect.objectContaining({ userEmail: "pat@example.com" }),
     );
     expect(mocks.update).toHaveBeenCalledWith(
       expect.objectContaining({
