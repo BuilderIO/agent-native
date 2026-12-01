@@ -100,7 +100,7 @@ export function InlineDatabaseRead({
   );
 }
 
-function InlineDatabaseUnavailable() {
+export function InlineDatabaseUnavailable() {
   return (
     <div
       data-plan-interactive

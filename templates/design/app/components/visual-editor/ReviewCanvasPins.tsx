@@ -39,6 +39,7 @@ import {
   type ReviewMentionOption,
   type ReviewThread,
 } from "@agent-native/toolkit/app/review";
+import { restoreCanvasImageUrls } from "@shared/canvas-image-url";
 import { canvasToScreenPoint, screenToCanvasPoint } from "@shared/canvas-math";
 import type { NodeRewriteTarget } from "@shared/node-rewrite";
 import {
@@ -2748,7 +2749,7 @@ export function ReviewCanvasPins({
         const submission = formatNodeRepromptSubmission({
           ...pending,
           subtreeHtml: isRenderedElement(element)
-            ? element.outerHTML
+            ? restoreCanvasImageUrls(element.outerHTML, window.location.origin)
             : undefined,
         });
         const delivery = await sendToDesignAgentChatAndConfirm(
