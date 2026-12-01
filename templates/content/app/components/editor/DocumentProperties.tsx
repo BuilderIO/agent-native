@@ -1645,6 +1645,7 @@ export function PropertyManagementPopover({
   icon: Icon,
   triggerClassName,
   iconClassName,
+  labelClassName,
   triggerTrailing,
   sourceField,
   sourceAttached = false,
@@ -1667,6 +1668,7 @@ export function PropertyManagementPopover({
   icon: Icon;
   triggerClassName?: string;
   iconClassName?: string;
+  labelClassName?: string;
   triggerTrailing?: ReactNode;
   sourceField?: ContentDatabaseSource["fields"][number] | null;
   sourceAttached?: boolean;
@@ -2033,7 +2035,10 @@ export function PropertyManagementPopover({
               property={property}
               className={cn("size-4 shrink-0", iconClassName)}
             />
-            <span className="truncate" data-property-label="">
+            <span
+              className={cn("truncate", labelClassName)}
+              data-property-label=""
+            >
               {property.definition.name}
             </span>
             {triggerTrailing}
