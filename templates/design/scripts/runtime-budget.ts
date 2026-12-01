@@ -1032,10 +1032,15 @@ metrics.totalHeapGrowthPerIterationMB = growthPerIteration(
 for (const [name, worst] of Object.entries(worstFrameByStep)) {
   metrics[`${name}WorstFrameMs`] = worst;
 }
-const retention: Record<string, RendererMemory> = {};
+type SessionMemory = Awaited<ReturnType<typeof readSessionMemory>>;
+const retention: {
+  editorAfterIdle?: RendererMemory;
+  afterEditorExit?: SessionMemory;
+  dashboardAfterIdle?: SessionMemory;
+} = {};
 if (heapSeries.length === 9 && failedSteps.length === 0) {
   try {
-    const { profile } = await cdp.send("HeapProfiler.stopSampling");
+    const { profile } = await cdp.send("HeapProfiler.getSamplingProfile");
     if (values.out) {
       writeFileSync(
         `${values.out}.rounds-5-8.heapprofile`,
@@ -1060,9 +1065,18 @@ if (heapSeries.length === 9 && failedSteps.length === 0) {
     if (!sameDocument)
       throw new Error("The dashboard navigation replaced the document");
 
-    retention.afterEditorExit = await readRendererMemory();
+    retention.afterEditorExit = await readSessionMemory(cdp);
     await page.waitForTimeout(30_000);
-    retention.dashboardAfterIdle = await readRendererMemory();
+    retention.dashboardAfterIdle = await readSessionMemory(cdp);
+    const { profile: afterExitProfile } = await cdp.send(
+      "HeapProfiler.stopSampling",
+    );
+    if (values.out) {
+      writeFileSync(
+        `${values.out}.after-editor-exit.heapprofile`,
+        JSON.stringify(afterExitProfile),
+      );
+    }
     console.log("Post-workload retention", JSON.stringify(retention));
   } catch (error) {
     console.error("Post-workload retention measurement failed", error);
