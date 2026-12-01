@@ -23,6 +23,7 @@ import {
   createAttrReader,
   attributeValue,
   registerLibraryBlockConfigs,
+  restoreMdxExpressionSource,
   type BlockSpec,
   type MdxJsxNode,
   type MdxAttrNode,
@@ -302,6 +303,7 @@ export async function parseRegistryBlockData(
     .use(mdx.remarkParse)
     .use(mdx.remarkMdx)
     .parse(raw) as unknown as MdxNode;
+  restoreMdxExpressionSource(tree, raw);
   const node = (tree.children ?? []).find((child) => {
     const name = elementName(child);
     return name ? isRegistryBlockTag(name) : false;
