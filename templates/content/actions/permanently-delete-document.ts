@@ -28,7 +28,7 @@ export default defineAction({
       .describe("Opaque token returned by that plan"),
   }),
   needsApproval: true,
-  mcpTool: "search",
+  mcpTool: false,
   run: async ({ id, planId, scopeToken }) => {
     const actorEmail = getRequestUserEmail();
     if (!actorEmail)

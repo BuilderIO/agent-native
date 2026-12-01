@@ -19,8 +19,6 @@ const SERVED = [
   "export-content-source",
   "export-document",
   "get-content-recent",
-  "get-content-trash-operation",
-  "get-content-trash-purge-plan",
   "get-document-activity",
   "get-trashed-document",
   "import-content-source",
@@ -38,7 +36,6 @@ const SERVED = [
   "list-trashed-documents",
   "move-database-item",
   "mutate-content-database-block",
-  "plan-content-trash-purge",
   "prepare-builder-source-execution",
   "prepare-builder-source-review",
   "preview-builder-source-review",
@@ -66,12 +63,7 @@ const SERVED = [
   "write-local-component-file",
 ] as const;
 
-// These already ask everyone, Content's own agent included.
-const ASKS_EVERYONE = [
-  "execute-content-trash-purge",
-  "manage-content-database-migration",
-  "permanently-delete-document",
-] as const;
+const ASKS_EVERYONE = ["manage-content-database-migration"] as const;
 
 const APPROVED_WHEN_OUTSIDE = [
   "create-and-link-notion-page",
@@ -98,9 +90,14 @@ const IN_APP_ONLY = [
   "disconnect-local-folder-source",
   "disconnect-notion",
   "ensure-content-spaces",
+  "execute-content-trash-purge",
   "get-comment-ai-context",
   "get-content-database-personal-view",
   "get-content-notification-prefs",
+  "get-content-trash-operation",
+  "get-content-trash-purge-plan",
+  "permanently-delete-document",
+  "plan-content-trash-purge",
   "reconcile-comment-ai-session",
   "refresh-list",
   "remove-content-recent",

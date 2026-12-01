@@ -53,7 +53,7 @@ export default defineAction({
   description:
     "Freeze and review an exact permanent-deletion plan for selected, matching, or scoped Trash. Scope mode intentionally ignores browsing filters.",
   schema: inputSchema,
-  mcpTool: "search",
+  mcpTool: false,
   run: async (args): Promise<ContentTrashPurgePlanResponse> => {
     const actorEmail = getRequestUserEmail();
     if (!actorEmail) {
