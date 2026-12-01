@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import {
   ActionContractError,
   defineAction,
+  fail,
   isActionContractError,
   type ActionRunContext,
 } from "@agent-native/core/action";
@@ -1589,7 +1590,8 @@ export default defineAction({
       );
     const args = input as z.infer<typeof legacyTrashSchema>;
     const id = args.id;
-    if (!id) throw new Error("--id is required");
+    if (!id)
+      fail("--id is required", { errorCode: "action_invalid_parameters" });
 
     const db = getDb();
     if (args.databaseDocumentId) {
