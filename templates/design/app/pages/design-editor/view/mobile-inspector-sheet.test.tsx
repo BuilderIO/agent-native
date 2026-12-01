@@ -17,7 +17,13 @@ vi.mock("@/components/design/EditPanel", () => ({
 
 type SheetArgs = Parameters<typeof renderMobileInspectorSheet>[0];
 
-function sheetArgs(overrides: { minimalUi: boolean }): SheetArgs {
+function sheetArgs({
+  minimalUi,
+  isMobileViewport = true,
+}: {
+  minimalUi: boolean;
+  isMobileViewport?: boolean;
+}): SheetArgs {
   return {
     editorCore: {
       t: (key: string) => key,
@@ -25,7 +31,8 @@ function sheetArgs(overrides: { minimalUi: boolean }): SheetArgs {
       hostOwnsChrome: false,
     } as unknown as EditorCore,
     editorHistory: {
-      minimalUi: overrides.minimalUi,
+      minimalUi,
+      isMobileViewport,
     } as unknown as EditorHistory,
     editorLiveEditsAndPresence: {
       initialGenerationChromeLimited: false,
@@ -44,10 +51,11 @@ async function mount(args: SheetArgs) {
   const host = document.createElement("div");
   document.body.appendChild(host);
   const root = createRoot(host);
-  await act(async () => {
-    root.render(<>{renderMobileInspectorSheet(args)}</>);
-  });
+  const render = (next: SheetArgs) =>
+    act(async () => root.render(<>{renderMobileInspectorSheet(next)}</>));
+  await render(args);
   return {
+    render,
     unmount: () => act(async () => root.unmount()).then(() => host.remove()),
   };
 }
@@ -60,8 +68,8 @@ describe("mobile inspector sheet", () => {
     await unmount();
   });
 
-  it("stays a closed sheet with its trigger on the docked layout", async () => {
-    const { unmount } = await mount(sheetArgs({ minimalUi: false }));
+  it("opens from the docked mobile layout and dismisses on desktop", async () => {
+    const { render, unmount } = await mount(sheetArgs({ minimalUi: false }));
     expect(document.querySelector('[role="dialog"]')).toBeNull();
     const trigger = document.querySelector(
       'button[aria-label="editPanel.properties"]',
@@ -72,6 +80,8 @@ describe("mobile inspector sheet", () => {
     });
     const dialog = document.querySelector<HTMLElement>('[role="dialog"]');
     expect(dialog?.className).toContain("w-[min(92vw,360px)]");
+    await render(sheetArgs({ minimalUi: false, isMobileViewport: false }));
+    expect(document.querySelector('[role="dialog"]')).toBeNull();
     await unmount();
   });
 });

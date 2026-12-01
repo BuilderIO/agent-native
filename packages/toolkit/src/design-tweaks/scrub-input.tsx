@@ -125,8 +125,11 @@ export function readVisualScrubInputs(): ScrubInputDisplay[] {
   return [...mountedScrubInputs].map((read) => read());
 }
 
-export function cancelActiveScrubInputs() {
-  for (const cancel of [...activeScrubCancelCallbacks]) cancel();
+/** Cancels every scrub drag in progress. Returns whether any was active. */
+export function cancelActiveScrubInputs(): boolean {
+  const active = [...activeScrubCancelCallbacks];
+  for (const cancel of active) cancel();
+  return active.length > 0;
 }
 
 export function registerActiveScrubInput(cancel: () => void) {
@@ -206,6 +209,7 @@ export function VisualScrubInput({
     textValue ?? formatScrubValue(value, { unit, displayUnit, precision }),
   );
   const lastScrubValueRef = useRef(value);
+  const dragValueRef = useRef(value);
   const pendingCommitRef = useRef<PendingScrubCommit | null>(null);
   const pendingTextCommitRef = useRef<PendingScrubTextCommit | null>(null);
   const rawDraftChangedRef = useRef(false);
@@ -502,6 +506,7 @@ export function VisualScrubInput({
     dragStartValueRef.current = startValue;
     dragStartTextRef.current = startText;
     lastScrubValueRef.current = startValue;
+    dragValueRef.current = startValue;
     dragContainerRef.current?.setPointerCapture(event.pointerId);
     setDragging(true);
   };
@@ -518,7 +523,7 @@ export function VisualScrubInput({
     dragRef.current.drag = tick.state;
     if (tick.deltaX === null) return;
     const next =
-      lastScrubValueRef.current +
+      dragValueRef.current +
       tick.deltaX *
         getScrubStepFromEvent(
           {
@@ -527,7 +532,12 @@ export function VisualScrubInput({
           },
           step,
         );
-    lastScrubValueRef.current = setNextValue(roundScrubDragValue(next, unit), {
+    dragValueRef.current = Math.min(
+      max ?? Infinity,
+      Math.max(min ?? -Infinity, next),
+    );
+    const rounded = roundScrubDragValue(dragValueRef.current, unit);
+    lastScrubValueRef.current = setNextValue(rounded, {
       source: "scrub",
       phase: "preview",
       ...(dragRef.current.altKey ? { altKey: true } : {}),
