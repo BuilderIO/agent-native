@@ -56,6 +56,9 @@ describe("default onboarding steps", () => {
   beforeEach(() => {
     vi.resetModules();
     vi.unstubAllEnvs();
+    vi.stubEnv("RESEND_API_KEY", "");
+    vi.stubEnv("SENDGRID_API_KEY", "");
+    vi.stubEnv("EMAIL_FROM", "");
     vi.clearAllMocks();
     resolveHasCompleteBuilderConnectionMock.mockResolvedValue(false);
     detectEngineFromUserSecretsMock.mockResolvedValue(null);

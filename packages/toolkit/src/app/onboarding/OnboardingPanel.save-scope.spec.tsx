@@ -169,6 +169,39 @@ async function saveAs(
 }
 
 describe("onboarding form save scope", () => {
+  it("renders translated setup method labels and descriptions", async () => {
+    steps = [
+      {
+        id: "social-sign-in",
+        title: "Authentication",
+        description: "Built-in email/password accounts work by default.",
+        order: 1,
+        required: false,
+        complete: false,
+        methods: [
+          {
+            id: "host-variables",
+            kind: "link",
+            label: "Configure social sign-in on the host",
+            labelKey: "onboarding.authSocialSignInLabel",
+            description: "Set the Google and GitHub OAuth variables on the host.",
+            descriptionKey: "onboarding.authSocialSignInDescription",
+            payload: {
+              url: "https://agent-native.com/docs/authentication#social-providers",
+              external: true,
+            },
+          },
+        ],
+      },
+    ];
+
+    await renderOnboarding(<OnboardingPanel />);
+
+    expect(container?.textContent).toContain("Configure social sign-in on the host");
+    expect(container?.textContent).toContain("GOOGLE_SIGN_IN_CLIENT_ID");
+    expect(container?.textContent).toContain("GITHUB_CLIENT_SECRET");
+  });
+
   it("saves a member's key personally, not to the step's workspace scope", async () => {
     const [save] = await saveAs("member");
     expect(save.url).toContain("/_agent-native/env-vars");
