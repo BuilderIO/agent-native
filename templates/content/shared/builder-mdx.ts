@@ -2422,6 +2422,10 @@ function contentTableRows(table: MdxNode): MdxNode[][] {
   return rows;
 }
 
+function itemAt<T>(items: readonly T[], index: number): T | undefined {
+  return index >= 0 && index < items.length ? items[index] : undefined;
+}
+
 function contentTableCellMarkdown(body: string, cell: MdxNode | undefined) {
   if (!cell) return "";
   const raw = nodeSlice(body, cell);
@@ -2482,7 +2486,7 @@ function freshMaterialTableBlock(
         headColumns: Array.from({ length: columnCount }, (_, index) => ({
           label: htmlToPlainText(
             contentTableCellHtml(
-              contentTableCellMarkdown(body, headerCells.at(index)),
+              contentTableCellMarkdown(body, itemAt(headerCells, index)),
             ),
           ),
         })),
@@ -2491,7 +2495,7 @@ function freshMaterialTableBlock(
             content: [
               cellBlock(
                 contentTableCellHtml(
-                  contentTableCellMarkdown(body, cells.at(columnIndex)),
+                  contentTableCellMarkdown(body, itemAt(cells, columnIndex)),
                 ),
                 rowIndex,
                 columnIndex,
@@ -3389,7 +3393,7 @@ function inlineMarkdownToHtml(value: string) {
     })
     .replace(
       INLINE_PLACEHOLDER,
-      (_match, index: string) => held.at(Number(index)) ?? "",
+      (_match, index: string) => itemAt(held, Number(index)) ?? "",
     );
 }
 

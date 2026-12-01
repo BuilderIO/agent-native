@@ -1185,9 +1185,9 @@ describe("Builder MDX conversion", () => {
           };
         }
       ).component.options.bodyRows
-        .at(row)
-        ?.columns.at(column)
-        ?.content.at(0)?.component.options.text;
+        .find((_, index) => index === row)
+        ?.columns.find((_, index) => index === column)
+        ?.content.find((_, index) => index === 0)?.component.options.text;
 
     expect(first).toEqual(second);
     expect(first).toMatchObject([
