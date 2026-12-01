@@ -438,6 +438,17 @@ describe("DesignBottomToolbar", () => {
     );
     expect(toolbar?.classList.contains("overflow-x-auto")).toBe(true);
     expect(toolbar?.classList.contains("overscroll-x-contain")).toBe(true);
+    if (!toolbar) throw new Error("Toolbar missing");
+    const wheel = (init: WheelEventInit) => {
+      const event = new WheelEvent("wheel", { cancelable: true, ...init });
+      Object.defineProperty(event, "ctrlKey", { value: init.ctrlKey ?? false });
+      return toolbar.dispatchEvent(event);
+    };
+    expect(wheel({ deltaX: -300 })).toBe(false);
+    expect(wheel({ deltaY: 300 })).toBe(true);
+    expect(wheel({ deltaX: -300, ctrlKey: true })).toBe(true);
+    Object.defineProperty(toolbar, "scrollWidth", { value: 500 });
+    expect(wheel({ deltaX: -300 })).toBe(true);
   });
 
   it.each([

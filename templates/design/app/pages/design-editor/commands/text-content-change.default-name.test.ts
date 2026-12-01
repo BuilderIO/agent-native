@@ -87,6 +87,22 @@ describe("runTextContentChange default text-layer naming", () => {
     );
   });
 
+  it("bounds the generated layer name and saves the complete text", () => {
+    const content = `<body><div data-agent-native-node-id="t1" data-agent-native-layer-name="Text"></div></body>`;
+    const { args, getContent } = buildArgs(content, true);
+    const start = "a".repeat(118);
+    const text = start + "😀" + "\nSecond paragraph & more.".repeat(80);
+
+    runTextContentChange(args, `[data-agent-native-node-id="t1"]`, text);
+
+    const saved = new DOMParser().parseFromString(getContent(), "text/html");
+    const layer = saved.querySelector(`[data-agent-native-node-id="t1"]`);
+    expect(layer?.getAttribute("data-agent-native-layer-name")).toBe(
+      start + "…",
+    );
+    expect(layer?.textContent).toBe(text);
+  });
+
   it("does not rename an already-named text layer on a later edit", () => {
     const content = `<body><div data-agent-native-node-id="t1" data-agent-native-layer-name="Label">Button</div></body>`;
     const { args, nodeId, getContent } = buildArgs(content, false);
@@ -102,6 +118,29 @@ describe("runTextContentChange default text-layer naming", () => {
     expect(nextNode.textSnippet?.trim()).toBe("Sign up");
   });
 });
+
+it.each(["td", "th"])(
+  "clears a %s's text without shifting the other cells in its row",
+  (tag) => {
+    const content = `<body><table><tbody><tr><${tag} data-agent-native-node-id="t1">One</${tag}><${tag} data-agent-native-node-id="t2">Two</${tag}></tr></tbody></table></body>`;
+    const { args, getContent } = buildArgs(content, false);
+
+    expect(
+      runTextContentChange(
+        args,
+        '[data-agent-native-node-id="t1"]',
+        "",
+        undefined,
+        { html: "<br>" },
+      ),
+    ).toBe("accepted");
+
+    const doc = new DOMParser().parseFromString(getContent(), "text/html");
+    expect(
+      Array.from(doc.querySelectorAll("tr > *"), (cell) => cell.textContent),
+    ).toEqual(["", "Two"]);
+  },
+);
 
 it("clears a button's text without removing its control or accessible name", () => {
   const content = `<body><button data-agent-native-node-id="t1" type="submit" aria-label="Save settings">Save label</button></body>`;

@@ -166,7 +166,15 @@ export function SaturationBrightnessField({
     cleanupWindowFallbackRef.current = null;
   };
 
-  useEffect(() => () => clearWindowFallback(), []);
+  useEffect(
+    () => () => {
+      clearWindowFallback();
+      const ended = endPointerGesture(draggingRef.current);
+      draggingRef.current = ended.state;
+      if (ended.shouldCommit) latestRef.current.onCommit?.();
+    },
+    [],
+  );
 
   useEffect(() => {
     if (!disabled || !draggingRef.current) return;
@@ -360,7 +368,15 @@ export function ColorTrack({
     cleanupWindowFallbackRef.current = null;
   };
 
-  useEffect(() => () => clearWindowFallback(), []);
+  useEffect(
+    () => () => {
+      clearWindowFallback();
+      const ended = endPointerGesture(draggingRef.current);
+      draggingRef.current = ended.state;
+      if (ended.shouldCommit) latestRef.current.onCommit?.();
+    },
+    [],
+  );
 
   useEffect(() => {
     if (!disabled || !draggingRef.current) return;

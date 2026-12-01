@@ -46,14 +46,21 @@ import {
   projectAcceptedSource,
 } from "./selection-publication";
 
-const TEXT_LABEL_CONTROL_TAGS = new Set(["a", "button", "label", "summary"]);
+const KEPT_WHEN_EMPTIED_TAGS = new Set([
+  "a",
+  "button",
+  "label",
+  "summary",
+  "td",
+  "th",
+]);
 
 export function removeEmptiedTextLayer(
   content: string,
   node: CodeLayerNode | null,
   value: string,
 ): string | null {
-  if (!node || value.trim() || TEXT_LABEL_CONTROL_TAGS.has(node.tag))
+  if (!node || value.trim() || KEPT_WHEN_EMPTIED_TAGS.has(node.tag))
     return null;
   return removeCodeLayerNodeFromHtml(content, node);
 }

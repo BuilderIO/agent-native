@@ -770,6 +770,8 @@ const editor = {
     "इस पेज के कुछ विवरण Notion में {{name}} डेटाबेस से आते हैं और यहाँ केवल देखने के लिए हैं।",
   syncedPageSourceUnreadable: "यह पेज कहाँ से आता है, इसकी जाँच नहीं हो सकी।",
   syncedPageCheckAgain: "फिर से कोशिश करें",
+  localFileMissing:
+    "फ़ाइल अब उपलब्ध नहीं है। इसे डिस्क पर ले जाया या हटाया गया है, इसलिए यह पेज संपादित नहीं किया जा सकता।",
   textColor: "टेक्स्ट का रंग",
   resizeColumns: "कॉलम का आकार बदलें",
   backgroundColor: "पृष्ठभूमि का रंग",
@@ -1107,6 +1109,8 @@ const editor = {
     noMatchingPropertyTypes: "कोई मेल खाता संपत्ति प्रकार नहीं",
     typeChangeUnavailable:
       "मौजूदा मानों की सुरक्षा के लिए प्रॉपर्टी का प्रकार नहीं बदला जा सकता।",
+    propertyChangedElsewhere:
+      "यह प्रॉपर्टी कहीं और बदल गई, इसलिए आपका बदलाव सहेजा नहीं गया। अब इसकी नवीनतम सेटिंग्स दिख रही हैं।",
     notMappedToBuilder: "बिल्डर को मैप नहीं किया गया.",
     onlyBlocksPropertyWarning:
       "यह इस ऑब्जेक्ट प्रकार में मौजूद एकमात्र ब्लॉक प्रॉपर्टी है। यह इस प्रकार की सभी वस्तुओं के लिए मुख्य सामग्री (मुख्य भाग) को हटा देगा।",
@@ -1782,6 +1786,25 @@ const history = {
   historyVersionNameTaken: "इस पेज के किसी दूसरे संस्करण का नाम पहले से “{{name}}” है।",
   historyVersionNamed: "“{{name}}” के रूप में सहेजा गया।",
   historyViewMode: "दिखाएँ",
+  historyGroupUndo: "पूर्ववत",
+  historyGroupAgentUndo: "एजेंट द्वारा पूर्ववत",
+  historyViewChanges: "बदलाव देखें",
+  historyChangesLoadError: "ये बदलाव लोड नहीं किए जा सके।",
+  historyChangesNone: "दिखाने के लिए कोई बदलाव नहीं है।",
+  historyChangesInParts:
+    "बीच में किसी और ने पेज संपादित किया, इसलिए ये बदलाव हिस्सों में दिखते हैं।",
+  historyChangesMore: "पहले 100 बदलाव दिखाए जा रहे हैं।",
+  historyUndoChanges: "ये बदलाव पूर्ववत करें",
+  historyUndoingChanges: "पूर्ववत किया जा रहा है…",
+  historyUndoTooMany:
+    "एक बार में पूर्ववत करने के लिए बहुत ज़्यादा बदलाव हैं। इसके बजाय कोई चेकपॉइंट पुनर्स्थापित करें।",
+  historyUndoFailed: "ये बदलाव पूर्ववत नहीं किए जा सके।",
+  historyChangesUndone: "बदलाव पूर्ववत किए गए।",
+  historyUndoAlreadyDone: "ये बदलाव पहले ही पूर्ववत हो चुके हैं।",
+  historyUndoPartly:
+    "पूर्ववत किया गया, सिवाय उन ब्लॉक के जिन्हें बाद में किसी ने संपादित किया; वे जैसे हैं वैसे ही रहेंगे। इन बदलावों ने उनमें यह बदला था।",
+  historyUndoNothing:
+    "कुछ भी पूर्ववत नहीं हुआ: हर बदले गए ब्लॉक को बाद में किसी ने संपादित किया, इसलिए वे जैसे हैं वैसे ही रहेंगे। इन बदलावों ने उनमें यह बदला था।",
   historyLoadError: "संस्करण इतिहास लोड नहीं किया जा सका।",
   historyLoadMore: "और लोड करें",
   historyLinkedLocalRestoreUnavailable:
@@ -1991,6 +2014,9 @@ const overrides = {
     pageMissing: "यह पेज मौजूद नहीं है",
     pageInTrash: "यह पेज ट्रैश में है",
     pageInTrashAskOwner: "मालिक से इसे रीस्टोर करने के लिए कहें।",
+    pageInTrashFileDeleted:
+      "इसकी फ़ाइल हटा दी गई है या फ़ोल्डर से बाहर ले जाई गई है, इसलिए यह पेज ट्रैश में चला गया है। इसे पुनर्स्थापित करने से फ़ाइल दोबारा नहीं बनेगी।",
+    localFileGone: "फ़ाइल अब उपलब्ध नहीं है",
     openTrash: "ट्रैश खोलें",
     goToMyPages: "मेरे पेज पर जाएं",
     noPageDescription: "sidebar से page चुनें या नया बनाएं।",

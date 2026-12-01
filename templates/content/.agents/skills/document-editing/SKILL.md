@@ -147,6 +147,15 @@ the same text before and is still out of Trash; applying again makes new
 pages, so ask first. The Import dialog reads the `.zip` itself; an agent
 passes the files inside it.
 
+Wiki links (`[[Note]]`, `[[Note|label]]`, `[[Note#Heading]]`) link to the
+note of that name in the same import, matched as Obsidian does (the closest
+path wins), or else to a page in the destination space whose title, imported
+file name or `aliases:` entry matches. `![[file.png]]` embeds an imported
+image, and `![[Note]]` becomes a link. A link nothing matches stays greyed as
+`/wiki/<name>` and is noted as `wiki-link-not-in-content`; a name that two
+existing pages share is noted as `wiki-link-ambiguous`, naming both. Markdown
+export writes a greyed link back as `[[Name]]`.
+
 Pass an
 `idempotencyKey` on every apply, and reuse it only to retry the same files,
 with the same image `url`s, into the same place. `IMPORT_INCOMPLETE` means
@@ -231,6 +240,19 @@ A page in Trash refuses edits with `DOCUMENT_NOT_FOUND`, the same way
 edit commits. Restore it before editing. A local-folder sync
 (`import-content-source`) leaves a page in Trash unchanged and lists it in
 `skipped`.
+
+A page a local folder owns (linked with `truthPolicy: "source_primary"`)
+refuses title, body and description edits, moves and Trash with
+`SOURCE_READ_ONLY` (409), naming the folder. So do batch row titles, Notion
+link and pull, deleting a collection's last Blocks field, row migrations, and
+Trash of a page that holds one; `import-content-source` lists its file in
+`skipped`, as it does a new place for one in its front matter. A page is the
+folder's only while the folder's link to it remains and stores that policy; a
+one-time Markdown import or a folder with no stored policy stays editable in
+Content. Don't retry another writer: the file on the device that holds the
+folder is the only place to change it. Without a revision, `edit-document`
+asks an open Content tab on that device to write the file. When none can, it
+refuses the same way.
 
 ### undo-document-change
 

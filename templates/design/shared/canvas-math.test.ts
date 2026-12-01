@@ -1926,6 +1926,26 @@ describe("canvas group bounds and camera math", () => {
     });
   });
 
+  it("computes bounds for a very large selection", () => {
+    const frames = Array.from({ length: 150_000 }, (_, i) => ({
+      x: i - 80_000,
+      y: 70_000 - i,
+      width: 100,
+      height: 200,
+    }));
+
+    expect(getFrameGroupBounds(frames)).toEqual({
+      left: -80_000,
+      top: -79_999,
+      right: 70_099,
+      bottom: 70_200,
+      width: 150_099,
+      height: 150_199,
+      centerX: -4_950.5,
+      centerY: -4_899.5,
+    });
+  });
+
   it("translates a selected element's screen-local rect into world-space bounds for zoom-to-selection", () => {
     const screenGeometry: FrameGeometry = {
       x: 500,

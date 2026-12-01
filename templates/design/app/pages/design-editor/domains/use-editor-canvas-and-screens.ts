@@ -589,6 +589,7 @@ export function useEditorCanvasAndScreens({
     ],
   );
 
+  const pendingBlankScreenFilenamesRef = useRef<Set<string>>(new Set());
   const handleAddScreen = useCallback(
     () =>
       runAddScreen({
@@ -602,6 +603,7 @@ export function useEditorCanvasAndScreens({
         id,
         optimisticallyInsertCreatedFile,
         overviewScreens,
+        pendingBlankScreenFilenamesRef,
         queryClient,
         recordFileCreationHistoryEntry,
         t,
@@ -636,6 +638,7 @@ export function useEditorCanvasAndScreens({
           id,
           locallyPinnedHeightIdsRef,
           optimisticallyInsertCreatedFile,
+          pendingBlankScreenFilenamesRef,
           queryClient,
           recordFileCreationHistoryEntry,
           t,

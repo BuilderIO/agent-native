@@ -34,7 +34,7 @@ description: >-
    do not start generation.
 5. **Adapt copied screens.** When the user supplied a prompt, call `get-design-snapshot`,
    then refine the existing unlocked content with `edit-design` in bounded passes.
-   Re-read after any edit conflict and summarize after all intended edits are saved. Never call
+   If an edit batch conflicts, reread the current file before retrying, and summarize after all intended edits are saved. Never call
    `generate-design`, delete the copied screens, or recreate the template from
    scratch.
 6. **Verify.** Read back the copied design and confirm its screens, canvas

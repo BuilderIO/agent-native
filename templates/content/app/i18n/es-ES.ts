@@ -816,6 +816,8 @@ const editor = {
   syncedPageSourceUnreadable:
     "No se pudo comprobar de dónde viene esta página.",
   syncedPageCheckAgain: "Reintentar",
+  localFileMissing:
+    "El archivo ya no está disponible. Se movió o se eliminó en el disco, así que esta página no se puede editar.",
   textColor: "Color de texto",
   resizeColumns: "Cambiar el ancho de las columnas",
   backgroundColor: "Color de fondo",
@@ -1164,6 +1166,8 @@ const editor = {
     noMatchingPropertyTypes: "No hay tipos de propiedad coincidentes",
     typeChangeUnavailable:
       "No se puede cambiar el tipo de propiedad para proteger los valores existentes.",
+    propertyChangedElsewhere:
+      "Esta propiedad cambió en otro lugar, así que tu cambio no se guardó. Ahora se muestra su configuración más reciente.",
     notMappedToBuilder: "No asignado al constructor.",
     onlyBlocksPropertyWarning:
       "Esta es la única propiedad de bloques presente en este tipo de objeto. Esto eliminará el contenido principal (cuerpo) de todos los objetos de este tipo.",
@@ -2114,6 +2118,25 @@ const history = {
     "Otra versión de esta página ya se llama «{{name}}».",
   historyVersionNamed: "Guardada como «{{name}}».",
   historyViewMode: "Mostrar",
+  historyGroupUndo: "Deshacer",
+  historyGroupAgentUndo: "Deshecho por el agente",
+  historyViewChanges: "Ver cambios",
+  historyChangesLoadError: "No se pudieron cargar estos cambios.",
+  historyChangesNone: "No hay cambios que mostrar.",
+  historyChangesInParts:
+    "Otra persona editó la página entre medias, así que estos cambios se muestran por partes.",
+  historyChangesMore: "Se muestran los primeros 100 cambios.",
+  historyUndoChanges: "Deshacer estos cambios",
+  historyUndoingChanges: "Deshaciendo…",
+  historyUndoTooMany:
+    "Hay demasiados cambios para deshacerlos de una vez. Restaura un punto de control en su lugar.",
+  historyUndoFailed: "No se pudieron deshacer estos cambios.",
+  historyChangesUndone: "Cambios deshechos.",
+  historyUndoAlreadyDone: "Estos cambios ya están deshechos.",
+  historyUndoPartly:
+    "Deshecho, salvo los bloques que alguien editó después, que se quedan como están. Esto es lo que les hicieron estos cambios.",
+  historyUndoNothing:
+    "No se deshizo nada: alguien editó después cada bloque cambiado, así que se quedan como están. Esto es lo que les hicieron estos cambios.",
   historyLoadError: "No se pudo cargar el historial de versiones.",
   historyLoadMore: "Cargar más",
   historyLinkedLocalRestoreUnavailable:
@@ -2338,6 +2361,9 @@ const overrides = {
     pageMissing: "Esta página no existe",
     pageInTrash: "Esta página está en la papelera",
     pageInTrashAskOwner: "Pide al propietario que la restaure.",
+    pageInTrashFileDeleted:
+      "Su archivo se eliminó o se movió fuera de la carpeta, así que esta página se movió a la papelera. Restaurarla no volverá a crear el archivo.",
+    localFileGone: "El archivo ya no está disponible",
     openTrash: "Abrir la papelera",
     goToMyPages: "Ir a mis páginas",
     noPageDescription:

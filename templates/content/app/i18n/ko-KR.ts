@@ -792,6 +792,8 @@ const editor = {
     "이 페이지의 일부 세부 정보는 Notion의 {{name}} 데이터베이스에서 가져오며 여기서는 보기 전용입니다.",
   syncedPageSourceUnreadable: "이 페이지의 출처를 확인하지 못했습니다.",
   syncedPageCheckAgain: "다시 시도",
+  localFileMissing:
+    "파일을 더 이상 사용할 수 없습니다. 디스크에서 이동되거나 삭제되어 이 페이지를 편집할 수 없습니다.",
   textColor: "텍스트 색상",
   resizeColumns: "열 너비 조절",
   backgroundColor: "배경색",
@@ -1138,6 +1140,8 @@ const editor = {
     noMatchingPropertyTypes: "일치하는 속성 유형이 없습니다.",
     typeChangeUnavailable:
       "기존 값을 보호하기 위해 속성 유형을 변경할 수 없습니다.",
+    propertyChangedElsewhere:
+      "이 속성이 다른 곳에서 변경되어 변경 내용이 저장되지 않았습니다. 지금은 최신 설정이 표시됩니다.",
     notMappedToBuilder: "빌더에 매핑되지 않았습니다.",
     onlyBlocksPropertyWarning:
       "이는 이 객체 유형에 존재하는 유일한 블록 특성입니다. 이 유형의 모든 개체에 대한 기본 콘텐츠(본문)가 삭제됩니다.",
@@ -1818,6 +1822,25 @@ const history = {
     "이 페이지의 다른 버전에 이미 “{{name}}” 이름이 붙어 있습니다.",
   historyVersionNamed: "“{{name}}”(으)로 저장했습니다.",
   historyViewMode: "보기",
+  historyGroupUndo: "실행 취소",
+  historyGroupAgentUndo: "에이전트 실행 취소",
+  historyViewChanges: "변경 사항 보기",
+  historyChangesLoadError: "이 변경 사항을 불러오지 못했습니다.",
+  historyChangesNone: "표시할 변경 사항이 없습니다.",
+  historyChangesInParts:
+    "중간에 다른 사람이 페이지를 편집해서 이 변경 사항은 나뉘어 표시됩니다.",
+  historyChangesMore: "처음 100개의 변경 사항을 표시합니다.",
+  historyUndoChanges: "이 변경 사항 실행 취소",
+  historyUndoingChanges: "실행 취소하는 중…",
+  historyUndoTooMany:
+    "변경 사항이 너무 많아 한 번에 실행 취소할 수 없습니다. 대신 체크포인트를 복원하세요.",
+  historyUndoFailed: "이 변경 사항을 실행 취소하지 못했습니다.",
+  historyChangesUndone: "변경 사항을 실행 취소했습니다.",
+  historyUndoAlreadyDone: "이 변경 사항은 이미 실행 취소되었습니다.",
+  historyUndoPartly:
+    "실행 취소했습니다. 단, 그 뒤에 누군가 편집한 블록은 그대로 둡니다. 이 변경 사항이 그 블록을 어떻게 바꿨는지는 아래와 같습니다.",
+  historyUndoNothing:
+    "아무것도 실행 취소하지 않았습니다. 변경된 블록이 모두 그 뒤에 편집되어 그대로 둡니다. 이 변경 사항이 바꾼 내용은 아래와 같습니다.",
   historyLoadError: "버전 기록을 불러오지 못했습니다.",
   historyLoadMore: "더 불러오기",
   historyLinkedLocalRestoreUnavailable:
@@ -2032,6 +2055,9 @@ const overrides = {
     pageMissing: "이 페이지는 존재하지 않습니다",
     pageInTrash: "이 페이지는 휴지통에 있습니다",
     pageInTrashAskOwner: "소유자에게 복원을 요청하세요.",
+    pageInTrashFileDeleted:
+      "파일이 삭제되었거나 폴더 밖으로 이동되어 이 페이지가 휴지통으로 이동했습니다. 복원해도 파일은 다시 만들어지지 않습니다.",
+    localFileGone: "파일을 더 이상 사용할 수 없습니다",
     openTrash: "휴지통 열기",
     goToMyPages: "내 페이지로 이동",
     noPageDescription: "사이드바에서 페이지를 선택하거나 새로 만드세요.",

@@ -743,6 +743,8 @@ const editor = {
     "此页面上的部分详细信息来自 Notion 中的 {{name}} 数据库，在这里仅供查看。",
   syncedPageSourceUnreadable: "无法确认此页面的来源。",
   syncedPageCheckAgain: "重试",
+  localFileMissing:
+    "文件已不可用。它已在磁盘上被移动或删除，因此无法编辑此页面。",
   textColor: "文本颜色",
   resizeColumns: "调整列宽",
   backgroundColor: "背景颜色",
@@ -1071,6 +1073,8 @@ const editor = {
     noMatchingOptions: "没有匹配的选项",
     noMatchingPropertyTypes: "没有匹配的属性类型",
     typeChangeUnavailable: "为保护现有值，无法更改属性类型。",
+    propertyChangedElsewhere:
+      "此属性已在其他地方更改，所以你的更改没有保存。现在显示的是它的最新设置。",
     notMappedToBuilder: "未映射到生成器。",
     onlyBlocksPropertyWarning:
       "这是此对象类型中存在的唯一块属性。这将删除该类型的所有对象的主要内容（主体）。",
@@ -1846,6 +1850,23 @@ const history = {
   historyVersionNameTaken: "此页面的另一个版本已命名为“{{name}}”。",
   historyVersionNamed: "已保存为“{{name}}”。",
   historyViewMode: "显示",
+  historyGroupUndo: "撤销",
+  historyGroupAgentUndo: "代理撤销",
+  historyViewChanges: "查看更改",
+  historyChangesLoadError: "无法加载这些更改。",
+  historyChangesNone: "没有可显示的更改。",
+  historyChangesInParts: "期间有其他人编辑了页面，因此这些更改分段显示。",
+  historyChangesMore: "显示前 100 项更改。",
+  historyUndoChanges: "撤销这些更改",
+  historyUndoingChanges: "正在撤销…",
+  historyUndoTooMany: "更改太多，无法一次撤销。请改为恢复一个检查点。",
+  historyUndoFailed: "无法撤销这些更改。",
+  historyChangesUndone: "已撤销更改。",
+  historyUndoAlreadyDone: "这些更改已撤销。",
+  historyUndoPartly:
+    "已撤销，但之后有人编辑过的块保持不变。以下是这些更改对它们做的修改。",
+  historyUndoNothing:
+    "未撤销任何内容：每个更改过的块之后都有人编辑过，因此保持不变。以下是这些更改对它们做的修改。",
   historyLoadError: "无法加载版本历史。",
   historyLoadMore: "加载更多",
   historyLinkedLocalRestoreUnavailable:
@@ -2046,6 +2067,9 @@ const overrides = {
     pageMissing: "此页面不存在",
     pageInTrash: "此页面在回收站中",
     pageInTrashAskOwner: "请让所有者恢复它。",
+    pageInTrashFileDeleted:
+      "它的文件已被删除或移出文件夹，因此此页面已移到回收站。恢复它不会重新创建文件。",
+    localFileGone: "文件已不可用",
     openTrash: "打开回收站",
     goToMyPages: "前往我的页面",
     noPageDescription: "从侧边栏选择页面，或创建新页面开始。",

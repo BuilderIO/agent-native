@@ -15,6 +15,7 @@ import {
 import { IMPORT_CONTENT_OPERATION } from "@shared/import/types";
 import {
   IconAlertCircle,
+  IconArrowBackUp,
   IconArrowLeft,
   IconBookmark,
   IconBookmarkEdit,
@@ -22,6 +23,7 @@ import {
   IconBookmarkPlus,
   IconChevronDown,
   IconChevronRight,
+  IconFileDiff,
   IconLoader2,
   IconRefresh,
   IconRotate,
@@ -60,6 +62,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import {
+  useDocumentHistoryChanges,
   useDocumentHistoryCheckpoint,
   useDocumentHistoryCheckpoints,
   useDocumentHistoryPage,
@@ -68,11 +71,17 @@ import {
   useNameDocumentVersion,
   useNamedDocumentVersions,
   useRestoreDocumentVersion,
+  useUndoDocumentChange,
+  type DocumentUndoResult,
 } from "@/hooks/use-document-versions";
 
 import { BodyLineDiffView } from "./BodyLineDiffView";
 import { setHistoryApplicationState } from "./history-application-state";
+import { historyChangeSpans } from "./history-change-diff";
+import { DiffValue } from "./RecoveryComparison";
 import { VisualEditor } from "./VisualEditor";
+
+const UNDO_OPERATION = "undo-document-change";
 
 export type HistoryRestoreApplyResult =
   | { status: "applied" }
@@ -106,6 +115,15 @@ type SelectedVersion = Pick<
 type DetailView = "preview" | "compare";
 
 type NamingTarget = "current" | "checkpoint";
+
+interface UndoKeptBack {
+  outcome: DocumentUndoResult["outcome"];
+  keptBack: NonNullable<DocumentUndoResult["keptBack"]>;
+}
+
+function isUndoable(group: DocumentHistoryGroup) {
+  return group.kind === "agent_run" || group.operation === UNDO_OPERATION;
+}
 
 function mergeRefreshedFirstPage<T extends { id: string }>(
   refreshed: T[],
@@ -165,6 +183,7 @@ export function VersionHistoryPanel({
   );
   const restoreButtonRef = useRef<HTMLButtonElement>(null);
   const cancelButtonRef = useRef<HTMLButtonElement>(null);
+  const backButtonRef = useRef<HTMLButtonElement>(null);
   const nameCurrentButtonRef = useRef<HTMLButtonElement>(null);
   const nameCheckpointButtonRef = useRef<HTMLButtonElement>(null);
   const focusAfterNamingRef = useRef<NamingTarget | null>(null);
@@ -183,6 +202,11 @@ export function VersionHistoryPanel({
   const [versionNames, setVersionNames] = useState<VersionNames>(
     () => new Map(),
   );
+  const [selectedChangeGroup, setSelectedChangeGroup] =
+    useState<DocumentHistoryGroup | null>(null);
+  const [undoKey, setUndoKey] = useState("");
+  const [undoKeptBack, setUndoKeptBack] = useState<UndoKeptBack | null>(null);
+  const [undoSettled, setUndoSettled] = useState(false);
   const [pendingRestore, setPendingRestore] = useState<PendingRestore | null>(
     null,
   );
@@ -208,6 +232,15 @@ export function VersionHistoryPanel({
   );
   const restoreVersion = useRestoreDocumentVersion(documentId);
   const nameVersion = useNameDocumentVersion();
+  const historyChanges = useDocumentHistoryChanges(
+    open ? documentId : null,
+    selectedChangeGroup?.id ?? null,
+  );
+  const undoChange = useUndoDocumentChange(documentId);
+  const changeSpans = useMemo(
+    () => historyChangeSpans(historyChanges.data?.changes ?? []),
+    [historyChanges.data],
+  );
 
   useEffect(() => {
     setCursor(null);
@@ -218,6 +251,8 @@ export function VersionHistoryPanel({
     setNamingTarget(null);
     setNameError(null);
     setVersionNames(new Map());
+    setSelectedChangeGroup(null);
+    setUndoKeptBack(null);
     setPendingRestore(null);
     setRestoreApplyFailed(false);
     setRestoreError(null);
@@ -226,7 +261,12 @@ export function VersionHistoryPanel({
 
   useEffect(() => {
     setRestoreError(null);
-  }, [selectedCheckpoint?.id, open]);
+  }, [selectedCheckpoint?.id, selectedChangeGroup?.id, open]);
+
+  const viewId = selectedCheckpoint?.id ?? selectedChangeGroup?.id ?? null;
+  useEffect(() => {
+    if (viewId) backButtonRef.current?.focus();
+  }, [viewId, undoKeptBack, undoSettled]);
 
   useEffect(() => {
     if (!open || firstHistoryPage.isPlaceholderData || !firstHistoryPage.data)
@@ -263,6 +303,7 @@ export function VersionHistoryPanel({
             expandedGroupIds: expandedGroupIdList,
             selectedCheckpointId: selectedCheckpoint?.id ?? null,
             selectedCheckpointView,
+            selectedChangesGroupId: selectedChangeGroup?.id ?? null,
           }
         : null,
     ).catch((error) =>
@@ -275,6 +316,7 @@ export function VersionHistoryPanel({
     open,
     selectedCheckpoint?.id,
     selectedCheckpointView,
+    selectedChangeGroup?.id,
   ]);
   useEffect(
     () => () => {
@@ -327,6 +369,22 @@ export function VersionHistoryPanel({
     );
   };
 
+  const selectChangeGroup = (group: DocumentHistoryGroup | null) => {
+    operationContextRef.current.generation += 1;
+    setIsPreparingRestore(false);
+    setNamingTarget(null);
+    setNameError(null);
+    setUndoKeptBack(null);
+    setUndoSettled(false);
+    setUndoKey(group ? globalThis.crypto.randomUUID() : "");
+    setSelectedChangeGroup(group);
+  };
+
+  const backToHistory = () => {
+    selectCheckpoint(null);
+    selectChangeGroup(null);
+  };
+
   const handleClose = (nextOpen: boolean) => {
     if (!nextOpen) {
       operationContextRef.current.generation += 1;
@@ -336,6 +394,9 @@ export function VersionHistoryPanel({
       setNamingTarget(null);
       setNameError(null);
       setVersionNames(new Map());
+      setSelectedChangeGroup(null);
+      setUndoKeptBack(null);
+      setUndoSettled(false);
       setPendingRestore(null);
     }
     onOpenChange(nextOpen);
@@ -455,6 +516,76 @@ export function VersionHistoryPanel({
     onOpenChange(false);
   };
 
+  const doUndo = async (group: DocumentHistoryGroup) => {
+    if (!prepareRestore || !restoreReady) return;
+    const generation = operationContextRef.current.generation;
+    const stale = () => operationContextRef.current.generation !== generation;
+    setIsPreparingRestore(true);
+    setRestoreError(null);
+    try {
+      await prepareRestore();
+    } catch (error) {
+      if (stale()) return;
+      setIsPreparingRestore(false);
+      toast.error(
+        actionErrorMessage(error) ?? t("editor.historySaveBeforeRestoreFailed"),
+      );
+      return;
+    }
+    if (stale()) return;
+    setIsPreparingRestore(false);
+    let result: DocumentUndoResult;
+    try {
+      result = await undoChange.mutateAsync({
+        documentId,
+        groupId: group.id,
+        idempotencyKey: undoKey,
+      });
+    } catch (error) {
+      if (stale()) return;
+      const message =
+        actionErrorMessage(error) ?? t("editor.historyUndoFailed");
+      setRestoreError(message);
+      toast.error(message);
+      return;
+    }
+    if (stale()) return;
+    if (result.undoGroupId) {
+      let application: HistoryRestoreApplyResult;
+      try {
+        application = onRestored
+          ? await onRestored(result)
+          : { status: "committed-editor-refresh-required" };
+      } catch {
+        application = { status: "committed-editor-refresh-required" };
+      }
+      if (stale()) return;
+      if (application.status === "committed-editor-refresh-required") {
+        setRestoreApplyFailed(true);
+        toast.error(t("editor.historyRestoreAppliedRefreshFailed"));
+        return;
+      }
+    }
+    const keptBack = result.keptBack ?? [];
+    if (keptBack.length > 0) {
+      setUndoKeptBack({ outcome: result.outcome, keptBack });
+      toast.info(
+        result.outcome === "nothing-undone"
+          ? t("editor.historyUndoNothing")
+          : t("editor.historyUndoPartly"),
+      );
+      return;
+    }
+    if (result.outcome === "already-undone" || result.outcome === "replayed") {
+      setUndoSettled(true);
+      toast.info(t("editor.historyUndoAlreadyDone"));
+      return;
+    }
+    toast.success(t("editor.historyChangesUndone"));
+    selectChangeGroup(null);
+    onOpenChange(false);
+  };
+
   const showRestore = canRestore;
   const namedVersionList = namedVersions.data?.versions ?? [];
   const restoreDisabled =
@@ -464,6 +595,21 @@ export function VersionHistoryPanel({
     !prepareRestore ||
     isPreparingRestore ||
     restoreVersion.isPending;
+  const showUndo =
+    canRestore &&
+    !!selectedChangeGroup &&
+    isUndoable(selectedChangeGroup) &&
+    !undoKeptBack &&
+    !undoSettled &&
+    changeSpans.length > 0;
+  const undoDisabled =
+    !restoreReady ||
+    restoreApplyFailed ||
+    !!restoreUnavailableReason ||
+    !prepareRestore ||
+    isPreparingRestore ||
+    undoChange.isPending ||
+    !!historyChanges.data?.hasMore;
 
   return (
     <>
@@ -479,10 +625,11 @@ export function VersionHistoryPanel({
         >
           <SheetHeader className="px-4 pt-4 pb-0">
             <SheetTitle className="text-sm font-medium">
-              {selectedCheckpoint ? (
+              {selectedCheckpoint || selectedChangeGroup ? (
                 <button
+                  ref={backButtonRef}
                   type="button"
-                  onClick={() => selectCheckpoint(null)}
+                  onClick={backToHistory}
                   className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground"
                 >
                   <IconArrowLeft className="size-3.5" />
@@ -691,9 +838,123 @@ export function VersionHistoryPanel({
               ) : null}
             </div>
           ) : null}
+          {selectedChangeGroup ? (
+            <div className="flex h-[calc(100%-60px)] flex-col">
+              <div className="border-b border-border px-4 py-3">
+                <p className="truncate text-xs font-medium">
+                  {historyGroupTitle(selectedChangeGroup, t)}
+                </p>
+                <p className="mt-0.5 truncate text-[10px] text-muted-foreground">
+                  {selectedChangeGroup.actorEmail
+                    ? `${selectedChangeGroup.actorEmail} · `
+                    : ""}
+                  {formatHistoryDate(
+                    selectedChangeGroup.endedAt,
+                    formatters.formatDate,
+                  )}
+                </p>
+              </div>
+              <ScrollArea className="flex-1">
+                {undoKeptBack ? (
+                  <div className="grid gap-3 px-4 py-4">
+                    <p className="text-xs text-muted-foreground">
+                      {undoKeptBack.outcome === "nothing-undone"
+                        ? t("editor.historyUndoNothing")
+                        : t("editor.historyUndoPartly")}
+                    </p>
+                    {undoKeptBack.keptBack.map((blocks) => (
+                      <HistoryChangeComparison
+                        key={`${blocks.changedFrom}\u0000${blocks.changedTo}`}
+                        before={{ title: "", content: blocks.changedFrom }}
+                        after={{ title: "", content: blocks.changedTo }}
+                      />
+                    ))}
+                  </div>
+                ) : historyChanges.isLoading ? (
+                  <HistoryPreviewSkeleton />
+                ) : historyChanges.error ? (
+                  <HistoryError
+                    message={t("editor.historyChangesLoadError")}
+                    retry={() => void historyChanges.refetch()}
+                  />
+                ) : changeSpans.length === 0 ? (
+                  <div className="px-4 py-12 text-center text-xs text-muted-foreground">
+                    {t("editor.historyChangesNone")}
+                  </div>
+                ) : (
+                  <div className="grid gap-4 px-4 py-4">
+                    {changeSpans.length > 1 ? (
+                      <p className="text-xs text-muted-foreground">
+                        {t("editor.historyChangesInParts")}
+                      </p>
+                    ) : null}
+                    {changeSpans.map((span) => (
+                      <HistoryChangeComparison
+                        key={span.after.checkpointId}
+                        before={span.before}
+                        after={span.after}
+                      />
+                    ))}
+                    {historyChanges.data?.hasMore ? (
+                      <p className="text-xs text-muted-foreground">
+                        {t("editor.historyChangesMore")}
+                      </p>
+                    ) : null}
+                  </div>
+                )}
+              </ScrollArea>
+              {showUndo ? (
+                <div className="border-t border-border p-3">
+                  <Button
+                    size="sm"
+                    className="w-full"
+                    onClick={() => void doUndo(selectedChangeGroup)}
+                    disabled={undoDisabled}
+                  >
+                    {isPreparingRestore || undoChange.isPending ? (
+                      <IconLoader2 className="size-3.5 animate-spin" />
+                    ) : (
+                      <IconArrowBackUp className="size-3.5" />
+                    )}
+                    {isPreparingRestore
+                      ? t("editor.historyPreparingRestore")
+                      : undoChange.isPending
+                        ? t("editor.historyUndoingChanges")
+                        : t("editor.historyUndoChanges")}
+                  </Button>
+                  {restoreError ? (
+                    <p
+                      role="alert"
+                      className="mt-2 text-center text-xs text-destructive"
+                    >
+                      {restoreError}
+                    </p>
+                  ) : null}
+                  {restoreApplyFailed ? (
+                    <p
+                      role="alert"
+                      className="mt-2 text-center text-xs text-destructive"
+                    >
+                      {t("editor.historyRestoreAppliedRefreshFailed")}
+                    </p>
+                  ) : null}
+                  {historyChanges.data?.hasMore ? (
+                    <p className="mt-2 text-center text-xs text-muted-foreground">
+                      {t("editor.historyUndoTooMany")}
+                    </p>
+                  ) : restoreUnavailableReason || !prepareRestore ? (
+                    <p className="mt-2 text-center text-xs text-muted-foreground">
+                      {restoreUnavailableReason ??
+                        t("editor.historyRestoreUnavailable")}
+                    </p>
+                  ) : null}
+                </div>
+              ) : null}
+            </div>
+          ) : null}
           <div
             className={
-              selectedCheckpoint
+              selectedCheckpoint || selectedChangeGroup
                 ? "hidden"
                 : "flex h-[calc(100%-60px)] flex-col"
             }
@@ -800,6 +1061,11 @@ export function VersionHistoryPanel({
                       }
                       onSelectCheckpoint={selectCheckpoint}
                       versionNames={versionNames}
+                      onViewChanges={
+                        group.kind === "legacy"
+                          ? undefined
+                          : () => selectChangeGroup(group)
+                      }
                       formatDate={formatters.formatDate}
                     />
                   ))}
@@ -894,6 +1160,7 @@ function HistoryGroupRow({
   onOpenChange,
   onSelectCheckpoint,
   versionNames,
+  onViewChanges,
   formatDate,
 }: {
   documentId: string;
@@ -902,6 +1169,7 @@ function HistoryGroupRow({
   onOpenChange: (open: boolean) => void;
   onSelectCheckpoint: (checkpoint: DocumentHistoryCheckpoint) => void;
   versionNames: VersionNames;
+  onViewChanges?: () => void;
   formatDate: ReturnType<typeof useFormatters>["formatDate"];
 }) {
   const t = useT();
@@ -959,6 +1227,18 @@ function HistoryGroupRow({
         </button>
       </CollapsibleTrigger>
       <CollapsibleContent className="ms-5 border-s border-border ps-2">
+        {onViewChanges ? (
+          <button
+            type="button"
+            className="flex w-full items-center gap-2 rounded-md px-2 py-2 text-start hover:bg-accent"
+            onClick={onViewChanges}
+          >
+            <IconFileDiff className="size-3.5 shrink-0 text-muted-foreground" />
+            <span className="min-w-0 flex-1 truncate text-xs">
+              {t("editor.historyViewChanges")}
+            </span>
+          </button>
+        ) : null}
         {firstCheckpoints.isLoading && loadedCheckpoints.length === 0 ? (
           <div className="grid gap-2 px-2 py-2">
             <Skeleton className="h-8 w-full" />
@@ -1245,6 +1525,59 @@ function HistoryError({
   );
 }
 
+function HistoryChangeComparison({
+  before,
+  after,
+}: {
+  before: { title: string; content: string };
+  after: { title: string; content: string };
+}) {
+  const t = useT();
+  return (
+    <div className="grid min-w-0 gap-2">
+      {[
+        {
+          key: "before",
+          label: t("editor.historyCheckpointBefore"),
+          value: before,
+          other: after,
+        },
+        {
+          key: "after",
+          label: t("editor.historyCheckpointAfter"),
+          value: after,
+          other: before,
+        },
+      ].map((version) => (
+        <section
+          key={version.key}
+          className="min-w-0 rounded-md border bg-background p-3"
+        >
+          <h3 className="mb-2 text-xs font-medium text-muted-foreground">
+            {version.label}
+          </h3>
+          {version.value.title !== version.other.title ? (
+            <p className="mb-2 text-sm font-medium break-words">
+              <DiffValue
+                value={version.value.title}
+                other={version.other.title}
+              />
+            </p>
+          ) : null}
+          {version.value.content !== version.other.content ? (
+            <pre className="overflow-x-auto whitespace-pre-wrap break-words font-sans text-sm">
+              <DiffValue
+                value={version.value.content}
+                other={version.other.content}
+              />
+            </pre>
+          ) : null}
+        </section>
+      ))}
+    </div>
+  );
+}
+
 function HistoryListSkeleton() {
   return (
     <div className="grid gap-3 p-4">
@@ -1276,6 +1609,11 @@ function historyGroupTitle(
   group: DocumentHistoryGroup,
   t: ReturnType<typeof useT>,
 ) {
+  if (group.operation === UNDO_OPERATION) {
+    return group.kind === "agent_run"
+      ? t("editor.historyGroupAgentUndo")
+      : t("editor.historyGroupUndo");
+  }
   if (group.kind === "human_session") return t("editor.historyGroupHuman");
   if (group.kind === "agent_run") return t("editor.historyGroupAgent");
   if (group.kind === "operation") {

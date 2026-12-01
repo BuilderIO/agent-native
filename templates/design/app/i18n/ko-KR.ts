@@ -891,6 +891,8 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription:
+      "HTML 파일 하나입니다. 외부 리소스에는 연결이 필요할 수 있습니다.",
     livePreview: {
       share: "실시간 미리보기 공유",
       instructions:
@@ -1287,6 +1289,7 @@ export default {
     signInToRequestAccessTitle: "로그인하여 액세스 요청",
     signInToRequestAccessDescription:
       "로그인하거나 계정을 만들어 소유자에게 액세스를 요청하세요.",
+    designLoadFailed: "이 디자인을 불러올 수 없습니다.",
     accessCheckFailed: "이 디자인에 대한 액세스를 확인할 수 없습니다.",
     retryAccessCheck: "다시 시도",
     saveAsTemplate: "템플릿으로 저장…",
@@ -1315,6 +1318,10 @@ export default {
       help: "도움말",
       docs: "문서",
       joinDiscord: "Discord 참여",
+    },
+    versionHistory: {
+      loadListError: "버전 기록을 불러올 수 없습니다",
+      loadVersionError: "이 버전을 불러올 수 없습니다",
     },
     fileMenu: {
       pendingEditsBlocked:

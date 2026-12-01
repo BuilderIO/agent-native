@@ -307,6 +307,31 @@ describe("AISDKEngine Google Gemini thinking config", () => {
     );
   });
 
+  it("routes Gemini 4 through the Google provider with thinkingLevel", async () => {
+    const { streamText } = mockAiSdk();
+    const { provider } = mockGoogleProvider();
+
+    const { createAISDKEngine } = await import("./ai-sdk-engine.js");
+    const engine = createAISDKEngine("google", { apiKey: "key" });
+
+    await drain(
+      engine.stream({
+        ...BASE_STREAM_OPTIONS,
+        model: "gemini-4-neon",
+        reasoningEffort: "high",
+      }),
+    );
+
+    expect(provider).toHaveBeenCalledWith("gemini-4-neon");
+    expect(streamText).toHaveBeenCalledWith(
+      expect.objectContaining({
+        providerOptions: expect.objectContaining({
+          google: { thinkingConfig: { thinkingLevel: "high" } },
+        }),
+      }),
+    );
+  });
+
   it("uses thinkingLevel 'medium' for Gemini 3.x medium effort", async () => {
     const { streamText } = mockAiSdk();
     mockGoogleProvider();

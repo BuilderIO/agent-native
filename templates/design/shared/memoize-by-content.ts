@@ -18,6 +18,7 @@ export function memoizeByContent<T>(
   limit: number,
   compute: (content: string) => T,
   derive?: (previousContent: string, previous: T, content: string) => T | null,
+  maxCachedChars = 8_000_000,
 ): ContentMemo<T> {
   const cache = new Map<string, T>();
   let cachedChars = 0;
@@ -26,7 +27,7 @@ export function memoizeByContent<T>(
     cachedChars += content.length;
     while (
       cache.size > 1 &&
-      (cache.size > limit || cachedChars > MAX_CACHED_CONTENT_CHARS)
+      (cache.size > limit || cachedChars > maxCachedChars)
     ) {
       const oldest = cache.keys().next().value as string;
       cache.delete(oldest);

@@ -822,6 +822,8 @@ const editor = {
   syncedPageSourceUnreadable:
     "Es konnte nicht geprüft werden, woher diese Seite stammt.",
   syncedPageCheckAgain: "Erneut versuchen",
+  localFileMissing:
+    "Datei nicht mehr verfügbar. Sie wurde auf dem Datenträger verschoben oder gelöscht, daher kann diese Seite nicht bearbeitet werden.",
   textColor: "Textfarbe",
   resizeColumns: "Spaltenbreite ändern",
   backgroundColor: "Hintergrundfarbe",
@@ -1178,6 +1180,8 @@ const editor = {
     noMatchingPropertyTypes: "Keine passenden Immobilientypen",
     typeChangeUnavailable:
       "Der Eigenschaftstyp kann zum Schutz bestehender Werte nicht geändert werden.",
+    propertyChangedElsewhere:
+      "Diese Eigenschaft wurde an anderer Stelle geändert, daher wurde deine Änderung nicht gespeichert. Jetzt werden ihre neuesten Einstellungen angezeigt.",
     notMappedToBuilder: "Nicht dem Builder zugeordnet.",
     onlyBlocksPropertyWarning:
       "Dies ist die einzige Blockeigenschaft, die in diesem Objekttyp vorhanden ist. Dadurch wird der Hauptinhalt (Body) für alle Objekte dieses Typs gelöscht.",
@@ -1878,6 +1882,26 @@ const history = {
     "Eine andere Version dieser Seite heißt bereits „{{name}}“.",
   historyVersionNamed: "Als „{{name}}“ gespeichert.",
   historyViewMode: "Anzeigen",
+  historyGroupUndo: "Rückgängig",
+  historyGroupAgentUndo: "Rückgängig durch Agent",
+  historyViewChanges: "Änderungen anzeigen",
+  historyChangesLoadError: "Diese Änderungen konnten nicht geladen werden.",
+  historyChangesNone: "Hier gibt es keine Änderungen.",
+  historyChangesInParts:
+    "Zwischendurch hat jemand anderes die Seite bearbeitet, daher erscheinen diese Änderungen in Teilen.",
+  historyChangesMore: "Die ersten 100 Änderungen werden angezeigt.",
+  historyUndoChanges: "Diese Änderungen rückgängig machen",
+  historyUndoingChanges: "Wird rückgängig gemacht…",
+  historyUndoTooMany:
+    "Zu viele Änderungen für einen Schritt. Stellen Sie stattdessen einen Prüfpunkt wieder her.",
+  historyUndoFailed:
+    "Diese Änderungen konnten nicht rückgängig gemacht werden.",
+  historyChangesUndone: "Änderungen rückgängig gemacht.",
+  historyUndoAlreadyDone: "Diese Änderungen sind bereits rückgängig gemacht.",
+  historyUndoPartly:
+    "Rückgängig gemacht, außer Blöcken, die seitdem jemand bearbeitet hat. Sie bleiben, wie sie sind. So hatten diese Änderungen sie verändert.",
+  historyUndoNothing:
+    "Nichts rückgängig gemacht: Jeder geänderte Block wurde seitdem bearbeitet und bleibt, wie er ist. So hatten diese Änderungen sie verändert.",
   historyLoadError: "Versionsverlauf konnte nicht geladen werden.",
   historyLoadMore: "Mehr laden",
   historyLinkedLocalRestoreUnavailable:
@@ -2105,6 +2129,9 @@ const overrides = {
     pageMissing: "Diese Seite gibt es nicht",
     pageInTrash: "Diese Seite liegt im Papierkorb",
     pageInTrashAskOwner: "Bitte den Eigentümer, sie wiederherzustellen.",
+    pageInTrashFileDeleted:
+      "Ihre Datei wurde gelöscht oder aus dem Ordner verschoben, daher liegt diese Seite im Papierkorb. Beim Wiederherstellen wird die Datei nicht neu erstellt.",
+    localFileGone: "Datei nicht mehr verfügbar",
     openTrash: "Papierkorb öffnen",
     goToMyPages: "Zu meinen Seiten",
     noPageDescription:
