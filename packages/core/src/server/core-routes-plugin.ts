@@ -718,11 +718,6 @@ const BUILDER_WRITE_REFUSALS: Record<CredentialWriteRefusal, string> = {
   org_reconnect_by_login: BUILDER_ORG_RECONNECT_BY_LOGIN,
 };
 
-/**
- * Where a new Builder.io account from account activation is stored, or why it
- * is refused (see `decideCredentialWriteScope`). The connect route has already
- * refused a personal write the org's policy restricts.
- */
 async function isDesignStudioAccount(userEmail: string): Promise<boolean> {
   return (
     getBuilderSignupTrackingIdentity().agentNativeApp === "design" &&
@@ -730,6 +725,11 @@ async function isDesignStudioAccount(userEmail: string): Promise<boolean> {
   );
 }
 
+/**
+ * Where a new Builder.io account from account activation is stored, or why it
+ * is refused (see `decideCredentialWriteScope`). The connect route has already
+ * refused a personal write the org's policy restricts.
+ */
 export function resolveBuilderActivationWrite(input: {
   requestedScope: BuilderConnectionScope | null;
   orgId: string | null;
@@ -5151,6 +5151,21 @@ export function createCoreRoutesPlugin(
               "org_authorization_required",
             );
           }
+          let useDesignClient = false;
+          try {
+            useDesignClient =
+              (await isDesignStudioAccount(ownerEmail)) &&
+              (await getBuilderSignupConnectError(
+                event,
+                ownerContext.session?.userId,
+              )) !== undefined;
+          } catch (err) {
+            // coercion-ok: an unreadable flag or record falls back to the standard client, which connects any account.
+            console.error(
+              "[builder] Could not read the Design sign-in state; connecting with the standard client:",
+              err instanceof Error ? err.message : String(err),
+            );
+          }
           // The standard OAuth client discovers Builder's protected-resource
           // metadata, dynamically registers, and creates its S256 verifier.
           // Persist that opaque protocol state encrypted and consume it once.
@@ -5161,7 +5176,7 @@ export function createCoreRoutesPlugin(
               ownerEmail,
               redirectUri: callbackUrl,
               state,
-              ...((await isDesignStudioAccount(ownerEmail))
+              ...(useDesignClient
                 ? { clientInformation: BUILDER_DESIGN_CLIENT_INFORMATION }
                 : {}),
             });
