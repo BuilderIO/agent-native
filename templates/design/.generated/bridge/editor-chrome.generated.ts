@@ -23451,8 +23451,7 @@ export const editorChromeBridgeScript: string = `"use strict";
     try {
       var parentWindow = window.parent;
       var parentDocument = parentWindow.document;
-      var modifierListenerWindows = parentDocument.__agentNativeDesignModifierListeners || // A host-owned registry must not keep the first preview window alive.
-      new parentWindow.WeakMap();
+      var modifierListenerWindows = parentDocument.__agentNativeDesignModifierListeners || new parentWindow.WeakMap();
       parentDocument.__agentNativeDesignModifierListeners = modifierListenerWindows;
       modifierListenerWindows.get(window)?.cleanup();
       var onParentModifierKeyDown = function(e) {

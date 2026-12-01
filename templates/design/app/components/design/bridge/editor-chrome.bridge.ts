@@ -29680,7 +29680,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     };
     var modifierListenerWindows =
       parentDocument.__agentNativeDesignModifierListeners ||
-      // A host-owned registry must not keep the first preview window alive.
       new parentWindow.WeakMap<Window, { cleanup: () => void }>();
     parentDocument.__agentNativeDesignModifierListeners =
       modifierListenerWindows;
