@@ -24,6 +24,7 @@ describe("design review plugin", () => {
     expect(mocks.registerReviewableResource).toHaveBeenCalledWith({
       type: "design",
       displayName: "Design",
+      comments: { minimumRole: "commenter", resolveRole: "editor" },
     });
   });
 });
