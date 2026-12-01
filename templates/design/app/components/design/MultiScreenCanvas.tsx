@@ -160,6 +160,7 @@ import {
 import { roundGeo, trace, type TraceArea } from "./design-trace";
 import { DesignCanvas } from "./DesignCanvas";
 import { dndHostLog } from "./dnd-debug";
+import { normalizeRotationDegrees } from "./edit-panel/transform-helpers";
 import {
   gradientToCss,
   parseGradientCss,
@@ -9848,7 +9849,9 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
         const pointerAngle = angleBetween(center, pointer);
         const raw =
           state.originRotation + pointerAngle - state.originPointerAngle;
-        const rotation = ev.shiftKey ? Math.round(raw / 15) * 15 : raw;
+        const rotation = normalizeRotationDegrees(
+          ev.shiftKey ? Math.round(raw / 15) * 15 : raw,
+        );
         const roundedRotation = Math.round(rotation * 10) / 10;
         updateFrameGeometryRefOnly((current) => ({
           ...current,
@@ -9979,7 +9982,9 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
 
         const pointer = getCanvasPoint(ev.clientX, ev.clientY);
         const currentAngle = angleBetween(state.groupCenter, pointer);
-        const rawDelta = currentAngle - state.originPointerAngle;
+        const rawDelta = normalizeRotationDegrees(
+          currentAngle - state.originPointerAngle,
+        );
         const delta = ev.shiftKey ? Math.round(rawDelta / 15) * 15 : rawDelta;
         setDragCursor(
           rotateCursorDataUri(quantizeAngleTo8Buckets(currentAngle)),
@@ -10001,6 +10006,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
             next[entry.id] = {
               ...state.originFrames[entry.id],
               ...entry.geometry,
+              rotation: normalizeRotationDegrees(entry.geometry.rotation ?? 0),
             };
           });
           nextGeometryById = next;
