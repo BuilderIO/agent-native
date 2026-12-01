@@ -112,8 +112,18 @@ jobs:
           pnpm codegen:bridge
           pnpm exec agent-native build
           mkdir -p "$RUNNER_TEMP/design-private-source-maps"
-          find .output/public/assets -maxdepth 1 -name '*.js.map' -exec mv -t "$RUNNER_TEMP/design-private-source-maps" {} +
+          test -d .output/public/assets
+          test -d build/client/assets
+          find .output/public/assets build/client/assets -type f -name '*.map' -print0 | while IFS= read -r -d '' map; do
+            target="$RUNNER_TEMP/design-private-source-maps/${map##*/}"
+            if [[ -e "$target" ]]; then
+              rm -- "$map"
+            else
+              mv -- "$map" "$target"
+            fi
+          done
           test -n "$(find "$RUNNER_TEMP/design-private-source-maps" -name '*.js.map' -print -quit)"
+          test -z "$(find build/client .output/public -name '*.map' -print -quit)"
           pnpm exec tsx scripts/check-client-server-boundary.ts
 
       - name: Measure the runtime budget
