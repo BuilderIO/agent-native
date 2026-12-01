@@ -70,7 +70,7 @@ export const CustomGrid: StoryObj = {
     );
     await expect(measurePart(".paint-editor-trigger")).toEqual([
       24,
-      region.width - 24 - 12 - 2 * 40 - 16,
+      region.width - 24 - 12 - 2 * 40 - 4 - 16,
     ]);
     const first = measurePart('.input:has(input[aria-label="Width"])');
     const second = measurePart('.input:has(input[aria-label="Height"])');
