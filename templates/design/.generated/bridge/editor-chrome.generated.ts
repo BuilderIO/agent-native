@@ -6944,7 +6944,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         "*"
       );
     }
-    function postElementSelect(el, e) {
+    function postElementSelect(el, e, hostEcho) {
       var selectionGenerationAtPost = ++selectionGeneration;
       rememberLiveVisualEditOriginalStyles(el);
       var intent = e ? selectionIntentFromEvent(e) : void 0;
@@ -6957,6 +6957,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         payload
       };
       if (intent) message.intent = intent;
+      if (hostEcho) message.hostEcho = true;
       if (e?.isTrusted && intent?.source === "pointer") {
         message.trustedPointer = true;
         message.focusSafe = !activeTextEditEl && isCanvasFocusTransferSafe();
@@ -25203,7 +25204,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         positionMultiSelectionBounds();
         if (hoveredEl === selectedEl) highlightOverlay.style.display = "none";
         if (selectionChangedByHost) {
-          postElementSelect(target);
+          postElementSelect(target, void 0, true);
         }
         return;
       }

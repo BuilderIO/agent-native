@@ -4668,6 +4668,7 @@ export function DesignCanvas({
         return;
       }
       if (e.data.type === "element-select") {
+        if (e.data.hostEcho === true && !selectedSelectorRef.current) return;
         const activePreviewFrame = iframeRef.current;
         const reported = e.data.payload as
           | { selector?: string; sourceId?: string; runtimeSourceId?: string }

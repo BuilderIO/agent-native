@@ -7560,7 +7560,11 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     );
   }
 
-  function postElementSelect(el: Element, e?: MouseEvent): void {
+  function postElementSelect(
+    el: Element,
+    e?: MouseEvent,
+    hostEcho?: boolean,
+  ): void {
     var selectionGenerationAtPost = ++selectionGeneration;
     rememberLiveVisualEditOriginalStyles(el);
     var intent = e ? selectionIntentFromEvent(e) : undefined;
@@ -7574,11 +7578,13 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       intent?: ReturnType<typeof selectionIntentFromEvent>;
       trustedPointer?: boolean;
       focusSafe?: boolean;
+      hostEcho?: boolean;
     } = {
       type: "element-select",
       payload: payload,
     };
     if (intent) message.intent = intent;
+    if (hostEcho) message.hostEcho = true;
     if (e?.isTrusted && intent?.source === "pointer") {
       message.trustedPointer = true;
       message.focusSafe = !activeTextEditEl && isCanvasFocusTransferSafe();
@@ -31885,7 +31891,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       positionMultiSelectionBounds();
       if (hoveredEl === selectedEl) highlightOverlay.style.display = "none";
       if (selectionChangedByHost) {
-        postElementSelect(target);
+        postElementSelect(target, undefined, true);
       }
       return;
     }
