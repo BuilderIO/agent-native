@@ -1,4 +1,6 @@
+import { useFeatureFlag } from "@agent-native/core/client/feature-flags";
 import { useActionMutation } from "@agent-native/core/client/hooks";
+import { AN_STUDIO_FLAG } from "@agent-native/core/feature-flags/registry";
 import { getFrameGroupBounds } from "@shared/canvas-math";
 import { type CodeLayerNode } from "@shared/code-layer";
 import { type NodeRewriteProposal } from "@shared/node-rewrite";
@@ -37,6 +39,7 @@ import {
   getFocusedScreenNavigationPlan,
 } from "../created-screen-navigation";
 import { isUrlBackedScreen } from "../derive/url-screen";
+import { getDesignDataRecord } from "../design-data-geometry-utils";
 import { isRadixOverlayOpen } from "../dom-guards";
 import { OVERVIEW_ZOOM_THRESHOLD } from "../editor-constants";
 import {
@@ -75,6 +78,7 @@ import type { EditorLayoutAndStructure } from "./use-editor-layout-and-structure
 import type { EditorLiveEditsAndPresence } from "./use-editor-live-edits-and-presence";
 import type { EditorToolsAndVectors } from "./use-editor-tools-and-vectors";
 import { useInteractControls } from "./use-interact-controls";
+import { useInteractLocation } from "./use-interact-location";
 
 export function useEditorModes({
   editorCore,
@@ -130,6 +134,8 @@ export function useEditorModes({
     activeFileId,
     setActiveFileId,
     previewThemeStatusByScreenId,
+    liveRoutePathsByScreenId,
+    handleLiveRoutePathChange,
   } = editorCore;
   const {
     pendingVisualStyleEdits,
@@ -176,6 +182,7 @@ export function useEditorModes({
     overviewScreens,
     remoteVisualEditPending,
     designSourceType,
+    designDataJson,
     visualEditPendingQuery,
     settlePendingTweakSaves,
     resetTweakSelectionsToSourceBaseline,
@@ -619,6 +626,24 @@ export function useEditorModes({
       }),
     [handleModeChange],
   );
+  const anStudioEnabled = useFeatureFlag(AN_STUDIO_FLAG.key);
+  const interactLocationEnabled =
+    anStudioEnabled && designSourceType === "fusion";
+  const screenMetadata = useMemo(
+    () => getDesignDataRecord(designDataJson, "screenMetadata"),
+    [designDataJson],
+  );
+  const { interactRoutePathFor } = useInteractLocation({
+    enabled: interactLocationEnabled,
+    designId: id,
+    interactActive: responsiveInteractActive,
+    activeScreenId: activeFile?.id ?? null,
+    screens: overviewScreens,
+    screenMetadata,
+    liveRoutePathsByScreenId,
+    setLiveRoutePath: handleLiveRoutePathChange,
+    focusScreen: focusOverviewScreen,
+  });
   const requestDarkStyles = useCallback(() => {
     runRequestDarkStyles({
       designId: id,
@@ -1369,6 +1394,8 @@ export function useEditorModes({
     handleUndo,
     handleRedo,
     responsiveInteractActive,
+    interactLocationEnabled,
+    interactRoutePathFor,
     suppressOverviewPopForExplicitZoomRef,
     handleModeChange,
     handleOverviewFrameAction,
