@@ -30,6 +30,7 @@ export default defineAction({
     path: z.string(),
   }),
   readOnly: true,
+  mcpTool: true,
   mcpAnnotations: {
     readOnlyHint: true,
     destructiveHint: false,
