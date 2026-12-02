@@ -931,7 +931,11 @@ export default {
     kindBuild: "Build",
     kindInteractChat: "Chat Interact",
     kindReject: "Annuler",
-    outsideSelection:
+    outsideSelection_one:
+      "L'agent a modifié {{count}} fichier en dehors de votre sélection",
+    outsideSelection_many:
+      "L'agent a modifié {{count}} fichiers en dehors de votre sélection",
+    outsideSelection_other:
       "L'agent a modifié {{count}} fichiers en dehors de votre sélection",
   },
   designEditor: {

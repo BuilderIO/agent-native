@@ -908,7 +908,7 @@ export default {
     kindBuild: "构建",
     kindInteractChat: "Interact 聊天",
     kindReject: "撤销",
-    outsideSelection: "智能体更改了所选范围之外的 {{count}} 个文件",
+    outsideSelection_other: "智能体更改了所选范围之外的 {{count}} 个文件",
   },
   designEditor: {
     standaloneHtmlDescription: "一个 HTML 文件；外部资源可能需要网络连接。",

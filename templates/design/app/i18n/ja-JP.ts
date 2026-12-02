@@ -926,7 +926,7 @@ export default {
     kindBuild: "ビルド",
     kindInteractChat: "Interactチャット",
     kindReject: "元に戻す",
-    outsideSelection:
+    outsideSelection_other:
       "エージェントが選択範囲外の {{count}} 個のファイルを変更しました",
   },
   designEditor: {

@@ -1083,7 +1083,7 @@ export default {
     kindBuild: "建置",
     kindInteractChat: "Interact 聊天",
     kindReject: "復原",
-    outsideSelection: "代理變更了所選範圍之外的 {{count}} 個檔案",
+    outsideSelection_other: "代理變更了所選範圍之外的 {{count}} 個檔案",
   },
   designEditor: {
     standaloneHtmlDescription: "一個 HTML 檔案；外部資源可能需要網路連線。",

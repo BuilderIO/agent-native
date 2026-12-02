@@ -929,7 +929,11 @@ export default {
     kindBuild: "Build",
     kindInteractChat: "Chat de Interact",
     kindReject: "Deshacer",
-    outsideSelection:
+    outsideSelection_one:
+      "El agente cambió {{count}} archivo fuera de tu selección",
+    outsideSelection_many:
+      "El agente cambió {{count}} archivos fuera de tu selección",
+    outsideSelection_other:
       "El agente cambió {{count}} archivos fuera de tu selección",
   },
   designEditor: {

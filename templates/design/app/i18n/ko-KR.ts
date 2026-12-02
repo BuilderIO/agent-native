@@ -919,7 +919,7 @@ export default {
     kindBuild: "빌드",
     kindInteractChat: "Interact 채팅",
     kindReject: "되돌리기",
-    outsideSelection:
+    outsideSelection_other:
       "에이전트가 선택 영역 밖의 파일 {{count}}개를 변경했습니다",
   },
   designEditor: {
