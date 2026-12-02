@@ -140,6 +140,53 @@ const AUTO_LAYOUT_CHILD_FIXTURE = `<!doctype html><html><body style="margin:0">
 </body></html>`;
 
 describe("container-first click selection", () => {
+  it("hovers inside a board frame without inspecting offscreen siblings", async () => {
+    const browser = await chromium.launch({ headless: true });
+    try {
+      const page = await browser.newPage();
+      await page.setContent(LAYERED_SELECTION_FIXTURE);
+      await page.evaluate(() => {
+        const offscreen = document.createElement("template");
+        offscreen.innerHTML =
+          '<div data-offscreen data-an-primitive="frame" style="position:absolute;left:4000px"><div></div></div>'.repeat(
+            1_000,
+          );
+        document.body.append(offscreen.content);
+      });
+      await page.addScriptTag({ content: hydratedEditorChromeBridgeScript() });
+      await page.evaluate(() => {
+        const probe = { siblingReads: 0, hoveredId: "" };
+        Object.assign(window, { boardHoverProbe: probe });
+        const getAttribute = Element.prototype.getAttribute;
+        Element.prototype.getAttribute = function (name: string) {
+          if (
+            name === "data-an-primitive" &&
+            this.hasAttribute("data-offscreen")
+          ) {
+            probe.siblingReads += 1;
+          }
+          return getAttribute.call(this, name);
+        };
+        window.addEventListener("message", ({ data }: MessageEvent) => {
+          if (data?.type === "element-hover") {
+            probe.hoveredId = data.payload?.sourceId;
+          }
+        });
+      });
+
+      await page.mouse.move(100, 100);
+      await page.waitForFunction(
+        () => Reflect.get(window, "boardHoverProbe").hoveredId !== "",
+      );
+      const probe = await page.evaluate(() =>
+        Reflect.get(window, "boardHoverProbe"),
+      );
+      expect(probe).toEqual({ siblingReads: 0, hoveredId: "outer-frame" });
+    } finally {
+      await browser.close();
+    }
+  });
+
   it("keeps the newer layer when two host selection echoes arrive late", async () => {
     const browser = await chromium.launch({ headless: true });
     try {
