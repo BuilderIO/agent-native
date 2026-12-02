@@ -53,10 +53,12 @@ describe("usePendingChanges", () => {
     const view = await mount(() => html);
     await view.render(html);
     expect(view.state()?.changes).toHaveLength(1);
+    expect(view.state()?.countsByFrame).toEqual({ f1: 1 });
 
     html = baseHtml;
     await view.render(html);
     expect(view.state()?.changes).toEqual([]);
+    expect(view.state()?.countsByFrame).toEqual({ f1: 0 });
   });
 
   it("dismiss writes the restored frame back", async () => {

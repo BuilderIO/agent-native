@@ -1144,6 +1144,9 @@ export default {
       unreadable: "캡처하려고 페이지를 읽지 못했습니다.",
       failed: "캔버스에 캡처하지 못했습니다.",
       refreshed: "앱에서 {{name}}을(를) 새로 고침했습니다",
+      pending: "대기 중 {{count}}개",
+      pendingHint:
+        "아직 코드에 반영되지 않은 이 프레임의 편집입니다. Build 메뉴에서 반영하세요.",
       codeChanged: "코드 변경됨",
       codeChangedHint:
         "에이전트가 이 프레임의 코드를 변경했습니다. 이 페이지에서 앱을 연 다음 캡처에서 새로 고침을 선택하세요.",

@@ -801,6 +801,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
   hiddenScreenIds = EMPTY_SCREEN_IDS,
   lockedScreenIds = EMPTY_SCREEN_IDS,
   appFrameLabels,
+  pendingCountsByScreenId,
   onOpenAppFrame,
   review: {
     pendingReviewScreenIds = EMPTY_SCREEN_IDS,
@@ -13377,6 +13378,13 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
               onReviewPendingScreen={onReviewPendingScreen}
               appFramePage={appFrameLabels?.[screen.id]?.page}
               appFrameBadge={appFrameLabels?.[screen.id]?.badge}
+              appFramePending={
+                appFrameLabels?.[screen.id] && pendingCountsByScreenId
+                  ? pendingCountsByScreenId === "unknown"
+                    ? "unknown"
+                    : (pendingCountsByScreenId[screen.id] ?? "unknown")
+                  : undefined
+              }
               onOpenAppFrame={onOpenAppFrame}
               isDirectlyHovered={screen.id === directlyHoveredScreenId}
               isFileDragOver={
@@ -14912,6 +14920,7 @@ interface ScreenProps {
   onReviewPendingScreen?: (screenId: string) => void;
   appFramePage?: string | undefined;
   appFrameBadge?: AppFrameLabel["badge"];
+  appFramePending?: number | "unknown" | undefined;
   onOpenAppFrame?: ((screenId: string) => void) | undefined;
   readOnly: boolean;
   isDirectlyHovered: boolean;
@@ -15014,6 +15023,7 @@ const Screen = memo(function Screen({
   onReviewPendingScreen,
   appFramePage,
   appFrameBadge,
+  appFramePending,
   onOpenAppFrame,
   readOnly,
   isDirectlyHovered,
@@ -15424,7 +15434,18 @@ const Screen = memo(function Screen({
                   {appFramePage}
                 </span>
               ) : null}
-              {appFrameBadge === "code-changed" && onOpenAppFrame ? (
+              {typeof appFramePending === "number" && appFramePending > 0 ? (
+                <span
+                  data-frame-pending-badge
+                  className="flex h-5 shrink-0 items-center gap-1 rounded-full border border-border bg-background/95 px-1.5 !text-[9px] font-medium text-foreground shadow-sm"
+                  title={t("designEditor.interactCapture.pendingHint")}
+                >
+                  <span className="size-1.5 rounded-full bg-primary" />
+                  {t("designEditor.interactCapture.pending", {
+                    count: appFramePending,
+                  })}
+                </span>
+              ) : appFrameBadge === "code-changed" && onOpenAppFrame ? (
                 <button
                   type="button"
                   data-frame-code-changed-badge
@@ -15443,7 +15464,8 @@ const Screen = memo(function Screen({
                   <span className="size-1.5 rounded-full bg-primary" />
                   {t("designEditor.interactCapture.codeChanged")}
                 </button>
-              ) : appFrameBadge === "status-unknown" ? (
+              ) : appFrameBadge === "status-unknown" ||
+                appFramePending === "unknown" ? (
                 <span
                   data-frame-status-unknown-badge
                   className="shrink-0 rounded-full border border-border px-1.5 !text-[9px] font-medium text-muted-foreground"

@@ -46,6 +46,7 @@ import {
   type InteractCaptureMode,
 } from "../shared/interact-capture.js";
 import { itemAt } from "../shared/item-at.js";
+import { diffFrameAgainstCapture } from "../shared/pending-changes.js";
 import { annotateScreenHtmlForPersist } from "../shared/screen-annotation.js";
 import createFile from "./create-file.js";
 import deleteFile from "./delete-file.js";
@@ -217,7 +218,12 @@ async function frameToRefresh(
       { statusCode: 404 },
     );
   }
-  if (frame.content !== annotateScreenHtmlForPersist(capture.html, "html")) {
+  if (
+    diffFrameAgainstCapture(
+      { id: frameId, html: frame.content },
+      { html: capture.html, elements: capture.capture.elements },
+    ).length > 0
+  ) {
     errors.fail(
       "This frame has edits that aren't in the code yet. Build or undo them before refreshing it.",
       "capture_frame_has_edits",

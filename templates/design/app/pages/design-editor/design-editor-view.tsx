@@ -1656,6 +1656,12 @@ export function renderDesignEditorView({
             leftChromeOverlayInset,
             rightSidebarVisible,
             chromeInsetLeft,
+            pendingCounts:
+              pendingChanges.status === "error"
+                ? "unknown"
+                : pendingChanges.status === "ready"
+                  ? pendingChanges.countsByFrame
+                  : undefined,
           })
         )}
 

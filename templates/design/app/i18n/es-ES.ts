@@ -1161,6 +1161,9 @@ export default {
       unreadable: "No se pudo leer la página para capturarla.",
       failed: "No se pudo capturar en el lienzo.",
       refreshed: "{{name}} actualizado desde la app",
+      pending: "{{count}} pendientes",
+      pendingHint:
+        "Cambios en este marco que aún no están en el código. Aplícalos desde el menú Build.",
       codeChanged: "Código cambiado",
       codeChangedHint:
         "Un agente cambió el código de este marco. Abre la app en esta página y elige Actualizar en Capturar.",

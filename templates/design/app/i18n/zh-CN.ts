@@ -1126,6 +1126,8 @@ export default {
       unreadable: "无法读取页面以进行捕获。",
       failed: "无法捕获到画布。",
       refreshed: "已从应用刷新 {{name}}",
+      pending: "{{count}} 项待处理",
+      pendingHint: "此画框中尚未写入代码的编辑。请从 Build 菜单中构建。",
       codeChanged: "代码已更改",
       codeChangedHint:
         "智能体更改了此画框的代码。在此页面打开应用，然后在捕获中选择刷新。",

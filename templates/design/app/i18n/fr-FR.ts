@@ -1163,6 +1163,9 @@ export default {
       unreadable: "Impossible de lire la page pour la capturer.",
       failed: "Impossible de capturer sur le canevas.",
       refreshed: "{{name}} actualisé depuis l'app",
+      pending: "{{count}} en attente",
+      pendingHint:
+        "Modifications de ce cadre qui ne sont pas encore dans le code. Appliquez-les depuis le menu Build.",
       codeChanged: "Code modifié",
       codeChangedHint:
         "Un agent a modifié le code de ce cadre. Ouvrez l'app sur cette page, puis choisissez Actualiser dans Capturer.",

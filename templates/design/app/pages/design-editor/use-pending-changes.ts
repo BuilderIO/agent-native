@@ -18,6 +18,7 @@ interface Baseline {
 
 export interface PendingChangesState {
   changes: readonly PendingChange[];
+  countsByFrame: Readonly<Record<string, number>>;
   status: "loading" | "error" | "ready";
   truncated: boolean;
   dismiss: (change: PendingChange) => boolean;
@@ -77,6 +78,17 @@ export function usePendingChanges({
     });
   }, [baselines, files, activeContent, getScreenContent]);
 
+  const countsByFrame = useMemo(() => {
+    if (!baselines) return {};
+    const counts: Record<string, number> = Object.fromEntries(
+      Object.keys(baselines).map((frameId) => [frameId, 0]),
+    );
+    for (const change of changes) {
+      counts[change.frameId] = (counts[change.frameId] ?? 0) + 1;
+    }
+    return counts;
+  }, [baselines, changes]);
+
   const dismiss = useCallback(
     (change: PendingChange) => {
       const baseline = baselines?.[change.frameId];
@@ -95,6 +107,7 @@ export function usePendingChanges({
 
   return {
     changes,
+    countsByFrame,
     status: !active
       ? "ready"
       : isError

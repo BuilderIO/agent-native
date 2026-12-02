@@ -194,6 +194,7 @@ export interface MultiScreenCanvasProps {
   pendingReviewScreenIds?: ReadonlySet<string> | readonly string[];
   onReviewPendingScreen?: (screenId: string) => void;
   appFrameLabels?: Record<string, AppFrameLabel>;
+  pendingCountsByScreenId?: PendingCounts;
   onOpenAppFrame?: (screenId: string) => void;
   interactMode?: boolean;
   interactScreenId?: string | null;
@@ -1139,6 +1140,8 @@ export type {
   RuntimeStructureInsertRequest,
   RuntimeStructureRollbackRequest,
 };
+
+export type PendingCounts = Readonly<Record<string, number>> | "unknown";
 
 export interface AppFrameLabel {
   page: string;

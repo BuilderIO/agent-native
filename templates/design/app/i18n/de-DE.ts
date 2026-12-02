@@ -1170,6 +1170,9 @@ export default {
       unreadable: "Die Seite konnte zum Erfassen nicht gelesen werden.",
       failed: "Konnte nicht auf die Zeichenfläche erfassen.",
       refreshed: "{{name}} aus der App aktualisiert",
+      pending: "{{count}} ausstehend",
+      pendingHint:
+        "Änderungen an diesem Frame, die noch nicht im Code sind. Übernimm sie über das Build-Menü.",
       codeChanged: "Code geändert",
       codeChangedHint:
         "Ein Agent hat den Code dieses Frames geändert. Öffne die App auf dieser Seite und wähle dann unter Erfassen Aktualisieren.",

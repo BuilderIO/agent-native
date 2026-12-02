@@ -5,6 +5,7 @@ import {
 
 import { getInteractFrameCornerClass } from "@/components/design/interact-frame-corners";
 import { shouldRenderOverviewReviewCanvas } from "@/components/design/multi-screen/board-surface-html";
+import type { PendingCounts } from "@/components/design/multi-screen/types";
 import { MultiScreenCanvas } from "@/components/design/MultiScreenCanvas";
 import { ReviewCanvasPins } from "@/components/visual-editor";
 
@@ -66,7 +67,9 @@ export function renderOverviewCanvas({
   chromeInsetLeft,
   chromeInsetRight,
   selectedPenPathNodeId,
+  pendingCounts,
 }: {
+  pendingCounts: PendingCounts | undefined;
   editorCore: EditorCore;
   editorHistory: EditorHistory;
   editorGenerationAndAccess: EditorGenerationAndAccess;
@@ -324,6 +327,7 @@ export function renderOverviewCanvas({
         hiddenScreenIds={hiddenLayerIds}
         lockedScreenIds={lockedLayerIds}
         appFrameLabels={editorModes.appFrameLabels}
+        pendingCountsByScreenId={pendingCounts}
         onOpenAppFrame={editorModes.openAppFrameInInteract}
         pixelGridEnabled={pixelGrid}
         snapToPixelGrid={snapToPixelGrid}

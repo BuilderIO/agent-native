@@ -333,13 +333,21 @@ describe("capture-screen-to-canvas", () => {
       expect(mocks.saveFrameCapture).not.toHaveBeenCalled();
     });
 
-    const old = annotateScreenHtmlForPersist("<p>old</p>", "html");
+    const baseline = '<p data-agent-native-node-id="title">old</p>';
+    const old = annotateScreenHtmlForPersist(baseline, "html");
     function stageRefresh(frameContent: string, writes = true): void {
       mocks.uploadFile.mockResolvedValue({
         url: "https://cdn.example.com/capture.png",
         provider: "test",
       });
-      mocks.readFrameCapture.mockResolvedValueOnce({ html: "<p>old</p>" });
+      mocks.readFrameCapture.mockResolvedValueOnce({
+        html: baseline,
+        capture: {
+          elements: {
+            title: { anchor: { file: "src/Title.tsx", line: 3, column: 1 } },
+          },
+        },
+      });
       mocks.selectLimit
         .mockResolvedValueOnce([
           { id: "home", filename: "home.html", fileType: "html" },
@@ -393,7 +401,7 @@ describe("capture-screen-to-canvas", () => {
 
     it("refuses to refresh a frame with edits that aren't in the code yet", async () => {
       stageRefresh(
-        annotateScreenHtmlForPersist("<p>edited</p>", "html"),
+        annotateScreenHtmlForPersist(baseline.replace("old", "edited"), "html"),
         false,
       );
       await expect(refresh()).rejects.toMatchObject({

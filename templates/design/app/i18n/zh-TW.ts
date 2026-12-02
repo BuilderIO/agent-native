@@ -1330,6 +1330,8 @@ export default {
       unreadable: "無法讀取頁面以進行擷取。",
       failed: "無法擷取到畫布。",
       refreshed: "已從應用程式重新整理 {{name}}",
+      pending: "{{count}} 項待處理",
+      pendingHint: "此畫框中尚未寫入程式碼的編輯。請從 Build 選單中建置。",
       codeChanged: "程式碼已變更",
       codeChangedHint:
         "代理程式變更了此畫框的程式碼。在此頁面開啟應用程式，然後在擷取中選擇重新整理。",

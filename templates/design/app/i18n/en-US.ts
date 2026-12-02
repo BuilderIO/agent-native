@@ -1078,6 +1078,9 @@ export default {
       unreadable: "Couldn't read the page to capture it.",
       failed: "Couldn't capture to the canvas.",
       refreshed: "Refreshed {{name}} from the app",
+      pending: "{{count}} pending",
+      pendingHint:
+        "Edits on this frame that aren't in the code yet. Build them from the Build menu.",
       codeChanged: "Code changed",
       codeChangedHint:
         "An agent changed this frame's code. Open the app at this page, then choose Refresh in Capture.",
