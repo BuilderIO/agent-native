@@ -16,12 +16,15 @@ import {
 
 import changelog from "../../../../CHANGELOG.md?raw";
 
-const latestRelease = parseChangelog(changelog).at(0);
-const latestUpdates = latestRelease?.body
-  .split(/\r?\n/)
-  .filter((line) => line.startsWith("- "))
-  .slice(0, 3)
-  .map((line) => line.slice(2));
+const releases = parseChangelog(changelog);
+const latestRelease = releases.length > 0 ? releases[0] : null;
+const latestUpdates = latestRelease
+  ? latestRelease.body
+      .split(/\r?\n/)
+      .filter((line) => line.startsWith("- "))
+      .slice(0, 3)
+      .map((line) => line.slice(2))
+  : [];
 
 export function WhatsNewPopover({
   label,
@@ -70,7 +73,7 @@ export function WhatsNewPopover({
                 {latestRelease.title}
               </p>
               <ul className="list-disc space-y-2 ps-4 text-sm leading-5 text-foreground marker:text-muted-foreground">
-                {latestUpdates?.map((update) => (
+                {latestUpdates.map((update) => (
                   <li key={update}>{update}</li>
                 ))}
               </ul>
