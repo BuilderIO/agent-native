@@ -21,6 +21,10 @@ import {
   resolveAgentEngineStatus,
   type AgentEngineStatusResult,
 } from "../../agent/engine-status.js";
+import {
+  BuilderModelNotSelectableError,
+  checkBuilderModelsSelectable,
+} from "../../agent/engine/builder-model-validation.js";
 import { listChatGPTSubscriptionModels } from "../../agent/engine/chatgpt-subscription-engine.js";
 import {
   listAgentEngines,
@@ -300,6 +304,17 @@ export async function selectDefaultAgentEngine(
     acceptsCustomModels,
     preserveCustomModels,
   });
+  if (entry.name === "builder") {
+    try {
+      await checkBuilderModelsSelectable([resolvedModel]);
+    } catch (error) {
+      if (!(error instanceof BuilderModelNotSelectableError)) throw error;
+      return {
+        status: error.statusCode === 503 ? "unavailable" : "invalid",
+        message: error.message,
+      };
+    }
+  }
 
   const config = getAppConfig();
   const appIdInput =

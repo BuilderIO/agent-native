@@ -2,6 +2,10 @@ import { z } from "zod";
 
 import { defineAction, fail } from "../../action.js";
 import { REASONING_EFFORTS } from "../../shared/reasoning-effort.js";
+import {
+  getBuilderModelCatalog,
+  refreshBuilderModelCatalog,
+} from "../engine/builder-model-catalog.js";
 import { registerBuiltinEngines } from "../engine/builtin.js";
 import { getAgentEngineEntry } from "../engine/registry.js";
 import {
@@ -81,6 +85,7 @@ const modelDescriptionSchema = z.object({
 
 const describeModelsResultSchema = z.object({
   engine: z.string().optional(),
+  builderModelList: z.enum(["gateway", "unread", "unavailable"]).optional(),
   metadata: z.discriminatedUnion("state", [
     z.object({ state: z.literal("available"), fetchedAt: z.number() }),
     z.object({
@@ -133,6 +138,7 @@ export default defineAction({
           statusCode: 404,
         });
       }
+      if (entry.name === "builder") await refreshBuilderModelCatalog();
       modelIds = [...entry.supportedModels];
     }
     const metadata =
@@ -147,6 +153,9 @@ export default defineAction({
       live && !args.models ? [...new Set([...ids, ...Object.keys(live)])] : ids;
     return {
       ...(args.engine ? { engine: args.engine } : {}),
+      ...(args.engine === "builder"
+        ? { builderModelList: getBuilderModelCatalog().source }
+        : {}),
       metadata: metadata
         ? metadata.state === "available"
           ? { state: "available", fetchedAt: metadata.fetchedAt }

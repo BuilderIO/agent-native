@@ -203,13 +203,29 @@ describe("describe-models", () => {
     }
   });
 
-  it("registers the built-in engines itself before listing an engine's models", async () => {
+  it("registers the built-in engines itself and describes the gateway's Builder models", async () => {
     vi.resetModules();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => {
+        if (!String(input).endsWith("/agent-native/gateway/v1/discover")) {
+          throw new Error(`unexpected fetch: ${String(input)}`);
+        }
+        return Response.json({
+          models: [{ publicId: "gpt-6-luna" }, { publicId: "gpt-6-3-sol" }],
+        });
+      }),
+    );
     const { default: fresh } = await import("./describe-models.js");
 
     const result = await fresh.run({ engine: "builder" });
+    vi.unstubAllGlobals();
 
-    expect(result.models.length).toBeGreaterThan(0);
+    expect(result.builderModelList).toBe("gateway");
+    expect(result.models.map((model) => model.modelId)).toEqual([
+      "gpt-6-luna",
+      "gpt-6-3-sol",
+    ]);
     expect(result.models[0]?.billing).toEqual({ kind: "builder-credits" });
   });
 

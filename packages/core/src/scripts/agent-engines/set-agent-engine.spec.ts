@@ -30,6 +30,13 @@ vi.mock("../../db/client.js", () => ({
 const isStoredEngineUsableForRequest = vi.hoisted(() => vi.fn());
 const getUserLabEnabled = vi.hoisted(() => vi.fn());
 const listChatGPTSubscriptionModels = vi.hoisted(() => vi.fn());
+const builderModelListVerified = vi.hoisted(() => vi.fn(() => false));
+
+vi.mock("../../agent/engine/builder-model-catalog.js", () => ({
+  builderModelListVerified: () => builderModelListVerified(),
+  currentBuilderSupportedModels: () => ["auto", "gpt-6-luna", "gpt-6-2-sol"],
+  refreshBuilderModelCatalog: async () => undefined,
+}));
 
 vi.mock("../../agent/engine/index.js", () => {
   const entry = {
@@ -46,6 +53,16 @@ vi.mock("../../agent/engine/index.js", () => {
       "pinned-model",
     ],
     requiredEnvVars: ["OPENAI_API_KEY"],
+    create: vi.fn(),
+  };
+  const builderEntry = {
+    name: "builder",
+    label: "Builder.io Gateway",
+    description: "",
+    capabilities: {},
+    defaultModel: "gpt-6-luna",
+    supportedModels: ["auto", "gpt-6-luna", "gpt-6-2-sol"],
+    requiredEnvVars: [],
     create: vi.fn(),
   };
   const chatGPTEntry = {
@@ -65,9 +82,11 @@ vi.mock("../../agent/engine/index.js", () => {
     getAgentEngineEntry: (name: string) =>
       name === "ai-sdk:openai"
         ? entry
-        : name === "chatgpt-subscription"
-          ? chatGPTEntry
-          : undefined,
+        : name === "builder"
+          ? builderEntry
+          : name === "chatgpt-subscription"
+            ? chatGPTEntry
+            : undefined,
     isAgentEnginePackageInstalled: () => true,
     isStoredEngineUsableForRequest: (...args: unknown[]) =>
       isStoredEngineUsableForRequest(...args),
@@ -510,6 +529,55 @@ describe("manage-agent-engine set", () => {
         orgScope: "personal",
       }),
     ).resolves.toMatchObject({ source: "user" });
+  });
+
+  it("refuses a Builder model it can't check while the gateway's list is unreadable, saving nothing", async () => {
+    builderModelListVerified.mockReturnValue(false);
+
+    const result = await as("solo@example.test", undefined, () =>
+      runSet({ engine: "builder", model: "gpt-6-3-sol" }),
+    );
+
+    expect(result).toMatch(
+      /^Error: Builder\.io's model list can't be read right now/,
+    );
+    await expect(
+      readDefaultAgentEngineSettingDetailed({
+        userEmail: "solo@example.test",
+        orgScope: "personal",
+      }),
+    ).resolves.not.toMatchObject({ source: "user" });
+  });
+
+  it("refuses a Builder app default it can't check while the gateway's list is unreadable, saving nothing", async () => {
+    builderModelListVerified.mockReturnValue(false);
+    const ctx = { userEmail: "admin@a.test", orgId: "org-a" };
+
+    const result = await as(ctx.userEmail, ctx.orgId, () =>
+      runManage({
+        action: "set-app-default",
+        appId: "builder-check",
+        engine: "builder",
+        model: "gpt-6-3-sol",
+      }),
+    );
+
+    expect(result).toMatch(
+      /^Error: Builder\.io's model list can't be read right now/,
+    );
+    expect(
+      await readAgentAppModelDefaultSettings(ctx, "builder-check"),
+    ).toMatchObject({ engine: null, model: null, source: "default" });
+  });
+
+  it("refuses a Builder model the gateway's list doesn't hold", async () => {
+    builderModelListVerified.mockReturnValue(true);
+
+    const result = await as("solo@example.test", undefined, () =>
+      runSet({ engine: "builder", model: "gpt-6-3-sol" }),
+    );
+
+    expect(result).toMatch(/Builder\.io doesn't offer gpt-6-3-sol/);
   });
 
   it("rejects ChatGPT plan access as an organization default", async () => {

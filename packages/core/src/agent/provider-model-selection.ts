@@ -45,6 +45,10 @@ import {
   refreshBuilderModelCatalog,
 } from "./engine/builder-model-catalog.js";
 import {
+  assertBuilderModelsSelectable,
+  BuilderModelNotSelectableError,
+} from "./engine/builder-model-validation.js";
+import {
   isCustomOpenAiBaseUrl,
   OLLAMA_BASE_URL_ENV_VAR,
   OPENAI_BASE_URL_ENV_VAR,
@@ -203,19 +207,13 @@ export function normalizeSelectedModels(
     ),
   ];
   if (provider === "builder") {
-    const catalog = new Set<string>(currentBuilderSupportedModels());
-    const unknown = normalized.filter((id) => !catalog.has(id));
-    if (unknown.length > 0 && !builderModelListVerified()) {
-      throw new ProviderModelSelectionError(
-        `Builder.io's model list can't be read right now, so ${unknown.join(", ")} can't be checked. Try again in a minute.`,
-        503,
-      );
-    }
-    if (unknown.length > 0) {
-      throw new ProviderModelSelectionError(
-        `Builder.io doesn't offer ${unknown.join(", ")}.`,
-        400,
-      );
+    try {
+      assertBuilderModelsSelectable(normalized);
+    } catch (error) {
+      if (error instanceof BuilderModelNotSelectableError) {
+        throw new ProviderModelSelectionError(error.message, error.statusCode);
+      }
+      throw error;
     }
   }
   return normalized;
