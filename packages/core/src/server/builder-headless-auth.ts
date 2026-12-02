@@ -17,28 +17,15 @@ import {
 
 const HEADLESS_VERSION = "agent-native-account-v4";
 
-export function isRetryableHeadlessFailure(error: unknown): boolean {
-  if (!(error instanceof BuilderAccountProvisioningError)) return true;
-  if (error.transport) return true;
-  if (
-    error.code === "account_provisioning" ||
-    error.code === "request_replayed"
-  )
-    return true;
-  if (
-    error.code === "headless_authorization_disabled" ||
-    error.code === "agent_native_not_configured"
-  )
-    return false;
-  const status = error.upstreamStatus;
-  return status === 429 || (status !== null && status >= 500);
-}
-
 export function isBuilderHeadlessAuthConfigured(): boolean {
   return Boolean(getAppConfig().onboarding.builderHeadlessAuthSecret);
 }
 
-/** The PKCE verifier stays on this server, so Builder's code is useless to anyone else. */
+/**
+ * Gets a Builder OAuth grant for a verified Design user with no browser
+ * redirect: Builder returns the authorization code to this server, which
+ * redeems it with the PKCE verifier that never leaves it.
+ */
 export async function authorizeBuilderHeadless(input: {
   ownerEmail: string;
   name?: string;
