@@ -36,6 +36,7 @@ async function sectionTitles(page: Page): Promise<string[]> {
 
 // A text layer's sections, top to bottom. Layout is left out: it only shows
 // for containers.
+// oracle-change: the Responsive section was removed from the inspector
 const TEXT_LAYER_SECTIONS = [
   "Position",
   "Appearance",
@@ -43,7 +44,6 @@ const TEXT_LAYER_SECTIONS = [
   "Fill",
   "Stroke",
   "Effects",
-  "Responsive",
   "Export",
 ];
 

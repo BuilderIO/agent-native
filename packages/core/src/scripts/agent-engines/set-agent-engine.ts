@@ -8,6 +8,7 @@ import {
   normalizeAgentAppModelDefaultAppId,
   readAgentAppModelDefaultSettings,
 } from "../../agent/app-model-defaults.js";
+import { ensureBuilderModelKnown } from "../../agent/builder-gateway-models.js";
 import { CHATGPT_SUBSCRIPTION_ENGINE_NAME } from "../../agent/chatgpt-subscription-contract.js";
 import {
   recordDefaultAgentEngineRefusal,
@@ -293,6 +294,9 @@ export async function selectDefaultAgentEngine(
             : "Unable to load the ChatGPT account's model list.",
       };
     }
+  }
+  if (engineName === "builder" && requestedModel) {
+    await ensureBuilderModelKnown(requestedModel);
   }
   const acceptsCustomModels = await resolveEngineAcceptsCustomModels(entry);
   const preserveCustomModels = await resolveEnginePreservesCustomModels(entry);

@@ -1,11 +1,9 @@
-import { breakpointUpperBoundPx } from "@shared/responsive-classes";
 import { isRunningAppSourceType } from "@shared/source-mode";
 import { useEffect, useCallback, useRef, useMemo } from "react";
 
 import { registerPendingTextHostCommit } from "@/components/design/design-canvas/pending-text-capture";
 import { type StyleChangeMeta } from "@/components/design/EditPanel";
 import {
-  sendBreakpointPreviewStyleChange,
   sendLinkedScreenPreviewInteractionStateStyle,
   sendLinkedScreenPreviewStyleChange,
 } from "@/components/design/multi-screen/linked-screen-preview";
@@ -84,7 +82,6 @@ export function useEditorScreenChangeHandlers({
     setSelectedLayerIdsState,
     selectedScreenStyleChangeRef,
     activeBreakpointWidthState,
-    activeBreakpointWidthStateRef,
     undoManagerRef,
     localContentUndoStackRef,
     captureCurrentSelection,
@@ -102,28 +99,11 @@ export function useEditorScreenChangeHandlers({
     updateLiveScreenSnapshotContent,
   } = editorFilesAndSaving;
   const {
-    responsiveEditScope,
-    responsiveEditScopeRef,
     activeFile,
     designBreakpoints,
     activeScreenBaseWidthPx,
-    activeBreakpointUpperBoundPx,
     activeCanvasSourceType,
   } = editorActiveScreenAndGeometry;
-  const activeBreakpointUpperBoundAtEvent = useCallback(() => {
-    const activeWidthPx = activeBreakpointWidthStateRef.current;
-    return activeWidthPx == null
-      ? null
-      : breakpointUpperBoundPx(
-          designBreakpoints.map((breakpoint) => breakpoint.widthPx),
-          activeWidthPx,
-          activeScreenBaseWidthPx,
-        );
-  }, [
-    activeBreakpointWidthStateRef,
-    activeScreenBaseWidthPx,
-    designBreakpoints,
-  ]);
   const {
     localhostConnectionRootPathByIdRef,
     recordPendingHistoryEntry,
@@ -243,20 +223,13 @@ export function useEditorScreenChangeHandlers({
       breakpointWidths: designBreakpoints.map((bp) => bp.widthPx),
       baseWidthPx: activeScreenBaseWidthPx,
       activeWidthPx: activeBreakpointWidthState ?? null,
-      upperBoundPx: activeBreakpointUpperBoundPx,
-      lowerBoundPx:
-        responsiveEditScope === "only"
-          ? (activeBreakpointWidthState ?? null)
-          : null,
       html: activeContent,
     };
   }, [
-    activeBreakpointUpperBoundPx,
     activeBreakpointWidthState,
     activeContent,
     activeScreenBaseWidthPx,
     designBreakpoints,
-    responsiveEditScope,
   ]);
 
   const handleVisualStyleChange = useCallback(
@@ -522,8 +495,6 @@ export function useEditorScreenChangeHandlers({
       if (!activeFile) return;
       return runScreenVisualStyleChange(
         {
-          activeBreakpointUpperBoundPx: activeBreakpointUpperBoundAtEvent(),
-          activeBreakpointWidthStateRef,
           activeFile,
           applyFileContentUpdate,
           canEditDesign,
@@ -533,7 +504,6 @@ export function useEditorScreenChangeHandlers({
           handleVisualStyleChange,
           overviewScreens,
           recordPendingVisualStyleEdit,
-          responsiveEditScopeRef,
           t,
         },
         screenId,
@@ -544,7 +514,6 @@ export function useEditorScreenChangeHandlers({
       );
     },
     [
-      activeBreakpointUpperBoundAtEvent,
       activeFile?.id,
       applyFileContentUpdate,
       canEditDesign,
@@ -635,7 +604,6 @@ export function useEditorScreenChangeHandlers({
           elementInfo.sourceId,
           interactionState,
           styles,
-          activeBreakpointUpperBoundAtEvent(),
         );
         if (nextContent === baseContent) return;
         const publication = applyFileContentUpdate(screenId, nextContent, {
@@ -652,44 +620,24 @@ export function useEditorScreenChangeHandlers({
         previewInteractionState(clearPreview);
         return;
       }
-      // A runtime style lands inline in every frame it reaches, so a
-      // breakpoint-scoped edit previews only its own frame and commits by
-      // replacing content, which carries the scoped @media rule.
-      const scopedBreakpointWidthPx =
-        activeBreakpointUpperBoundAtEvent() == null
-          ? null
-          : (activeBreakpointWidthStateRef.current ?? null);
       if (!metadata?.requirePersistedSourceAcceptance) {
         for (const [property, value] of Object.entries(styles)) {
-          const previewOptions = {
-            selectorCandidates,
-            nodeId: elementInfo?.runtimeSourceId ?? elementInfo?.sourceId,
-            relativeOperation: relativeOperationsForStyles(
-              { [property]: value },
-              metadata,
-            )?.[property],
-          };
-          if (scopedBreakpointWidthPx == null) {
-            sendLinkedScreenPreviewStyleChange(
-              screenId,
-              selector,
-              property,
-              value,
-              previewOptions,
-            );
-          } else if (
-            metadata?.phase === "preview" ||
-            metadata?.phase === "cancel"
-          ) {
-            sendBreakpointPreviewStyleChange(
-              screenId,
-              scopedBreakpointWidthPx,
-              selector,
-              property,
-              value,
-              previewOptions,
-            );
-          }
+          const relativeOperation = relativeOperationsForStyles(
+            { [property]: value },
+            metadata,
+          )?.[property];
+          sendLinkedScreenPreviewStyleChange(
+            screenId,
+            selector,
+            property,
+            value,
+            {
+              selectorCandidates,
+              nodeId:
+                elementInfo?.runtimeSourceId ?? elementInfo?.sourceId ?? null,
+              ...(relativeOperation ? { relativeOperation } : {}),
+            },
+          );
         }
       }
       if (
@@ -701,9 +649,7 @@ export function useEditorScreenChangeHandlers({
       const relativeOperations = relativeOperationsForStyles(styles, metadata);
       handleScreenVisualStyleChange(screenId, selector, styles, elementInfo, {
         phase: metadata?.phase === "commit" ? "commit" : undefined,
-        runtimeApplied:
-          !metadata?.requirePersistedSourceAcceptance &&
-          scopedBreakpointWidthPx == null,
+        runtimeApplied: !metadata?.requirePersistedSourceAcceptance,
         requirePersistedSourceAcceptance:
           metadata?.requirePersistedSourceAcceptance,
         ...(relativeOperations ? { relativeOperations } : {}),
@@ -712,7 +658,6 @@ export function useEditorScreenChangeHandlers({
       });
     },
     [
-      activeBreakpointUpperBoundAtEvent,
       activeFile?.id,
       applyFileContentUpdate,
       canEditDesign,

@@ -49,12 +49,12 @@
 
     box-sizing: border-box;
     z-index: var(--layer-popup);
-    min-width: min(var(--menu-min-width, 10rem), var(--available-width, 100vi));
+    min-width: min(var(--menu-min-width, 15rem), var(--available-width, 100vi));
     max-width: var(--available-width, 100vi);
-    max-height: var(--available-height, 100vb);
+    max-height: min(24rem, var(--available-height, 24rem));
     overflow: auto;
     overflow-wrap: anywhere;
-    padding: var(--space-1);
+    padding: var(--space-2);
     border: 0;
     border-radius: calc(var(--shape-popup) * var(--corner-scale, 1));
     corner-shape: var(--corner-shape, round);
@@ -118,11 +118,7 @@
     box-sizing: border-box;
     min-height: var(--_row-height);
     padding: 0 var(--space-2);
-    /* Concentric with the popup: its radius less its padding. */
-    border-radius: max(
-      0px,
-      calc(var(--shape-popup) * var(--corner-scale, 1) - var(--space-1))
-    );
+    border-radius: calc(var(--radius-1) * var(--corner-scale, 1));
     corner-shape: var(--corner-shape, round);
     font-size: var(--control-font-size);
     line-height: var(--control-line-height);

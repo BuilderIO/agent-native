@@ -48,8 +48,6 @@ function twoLayerArgs(content: string) {
     updatedAt: "2026-01-01T00:00:00.000Z",
   };
   const args = {
-    activeBreakpointUpperBoundPx: null,
-    activeBreakpointWidthStateRef: { current: undefined },
     activeCanvasSourceType: "inline" as const,
     activeContent: content,
     activeFile,
@@ -61,7 +59,6 @@ function twoLayerArgs(content: string) {
     getScreenContent: () => content,
     lastLocalContentRef: { current: null },
     latestActiveContentRef: { current: null },
-    responsiveEditScopeRef: { current: "cascade-smaller" as const },
     selectedLayerTargetsRef: { current: selectedLayerTargets },
     setSelectedElement: vi.fn(),
   };

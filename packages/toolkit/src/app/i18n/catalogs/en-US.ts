@@ -3741,9 +3741,9 @@ const messages = {
   "composer.modelDescription.auto": "Uses the default model",
   "composer.modelDescription.claude-opus-5-5":
     "Most capable Claude model for complex work",
-  "composer.modelDescription.gpt-6-1-sol":
+  "composer.modelDescription.gpt-6-2-sol":
     "Most capable GPT model for complex reasoning",
-  "composer.modelDescription.gemini-3-1-pro":
+  "composer.modelDescription.gemini-4-carbon":
     "Most capable Gemini model for complex work",
   "composer.modelDescription.claude-sonnet-5-5":
     "Balanced speed and capability for everyday work",
@@ -3753,7 +3753,7 @@ const messages = {
     "Fastest Claude model for quick tasks",
   "composer.modelDescription.gpt-6-luna":
     "Fast, lower-cost GPT model for everyday tasks",
-  "composer.modelDescription.gemini-3-8-flash":
+  "composer.modelDescription.gemini-4-hydrogen":
     "Fast Gemini model for everyday tasks",
   "composer.modelDescription.gpt-5-4-mini": "Small, low-cost GPT model",
   "composer.modelDescription.gpt-5-1-codex-mini":

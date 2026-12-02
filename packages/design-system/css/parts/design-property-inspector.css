@@ -3,7 +3,7 @@
     --_field-inset: var(--inspector-inset-start, var(--space-4));
     --_action-inset: var(--inspector-inset-end, var(--space-2));
     --_field-end-offset: calc(var(--_field-inset) - var(--_action-inset));
-    --_action-track: var(--inspector-action-width, var(--size-4));
+    --_action-track: var(--inspector-action-width, var(--control-height-3));
     --_field-gap: var(--inspector-gap, var(--space-2));
     --_property-tracks: repeat(2, minmax(0, 1fr)) var(--_action-track);
     background: var(--surface-nav);
@@ -146,7 +146,7 @@
     grid-auto-flow: column;
     grid-auto-columns: minmax(var(--_action-track), max-content);
     justify-items: center;
-    gap: 0;
+    gap: var(--space-1);
   }
   .design-property-inspector-layout
     .input-slot[data-side="right"]:has(> .icon-button) {
@@ -196,30 +196,5 @@
     color: var(--fg-default);
     font-family: var(--font-family-mono);
     font-size: var(--font-size-1);
-  }
-  .design-property-inspector-responsive-rule {
-    display: grid;
-    grid-template-columns:
-      minmax(0, var(--inspector-rule-width, 11rem))
-      var(--_action-track);
-    gap: var(--space-1) var(--_field-gap);
-    align-items: center;
-  }
-  .design-property-inspector-responsive-rule:last-child {
-    padding-block-end: var(--space-3);
-  }
-  .design-property-inspector-responsive-rule > button.icon-button {
-    justify-self: center;
-  }
-  .design-property-inspector-responsive-rule .select-trigger {
-    grid-column: 1;
-    width: 100%;
-  }
-  .design-property-inspector-responsive-rule code {
-    grid-column: 1/-1;
-    color: var(--fg-muted);
-    font-family: var(--font-family-mono);
-    font-size: var(--font-size-1);
-    line-height: var(--line-height-1);
   }
 }

@@ -281,7 +281,6 @@ export default {
       fill: "Llenar",
       stroke: "Trazo",
       effects: "Efectos",
-      responsive: "Responsive",
       codeConfidence: "Código",
       export: "Export",
     },
@@ -344,6 +343,8 @@ export default {
       removeGrid: "Eliminar cuadrícula",
       showGrid: "Mostrar cuadrícula",
       hideGrid: "Ocultar cuadrícula",
+      gridColumnsAuto: "Automático",
+      gridColumnMinWidth: "Ancho mínimo",
       reorderLayer: "Reordenar capa",
       linkSides: "Vincular lados",
       unlinkSides: "Desvincular lados",
@@ -1076,27 +1077,6 @@ export default {
       showFilePanel: "Mostrar panel de archivos",
       switchPage: "Cambiar de página",
     },
-    breakpointBar: {
-      base: "Base",
-      editBaseWidth: "Editar ancho de base",
-      addBreakpoint: "Añadir punto de quiebre",
-      remove: "Quitar punto de quiebre",
-      options: "Opciones de punto de quiebre",
-      changeWidth: "Cambiar ancho",
-      customWidth: "Ancho personalizado",
-      add: "Añadir",
-      showAllBreakpoints: "Mostrar todos los puntos de quiebre",
-      desktop: "Escritorio",
-      tablet: "Tablet",
-      phone: "Teléfono",
-      scope: {
-        label: "Ámbito de edición adaptable",
-        cascadeSmaller: "Este punto y tamaños menores",
-        only: "Solo este punto",
-        firstEditGuidance:
-          "Las ediciones adaptables afectan este punto y tamaños menores de forma predeterminada. Cambia el ámbito junto al control.",
-      },
-    },
     responsiveInteract: {
       device: "Dispositivo",
       deviceCustom: "Personalizado · {{width}}×{{height}}",
@@ -1706,7 +1686,7 @@ export default {
     addTweakControls: "Agregar controles de ajuste",
     closeTweaks: "Cerrar ajustes",
     tweaksHelp:
-      "Los ajustes son modificaciones visuales por punto de quiebre y estado superpuestas al diseño base. Restablece un control para volver al valor heredado.",
+      "Los ajustes son modificaciones visuales por estado superpuestas al diseño base. Restablece un control para volver al valor heredado.",
     tweaksDocs: "Más información.",
     noTweakControls: "Aún no hay controles de ajuste.",
     extensions: "Extensiones",
@@ -2138,8 +2118,6 @@ export default {
     },
   },
   multiScreenCanvas: {
-    addBreakpointToAllScreens:
-      "Añadir el punto de quiebre {{label}} ({{width}}px) a todas las páginas",
     preparingLiveEditor: "Preparando el editor en vivo…",
     duplicate: "Duplicar",
     fork: "Bifurcar",
@@ -2527,6 +2505,10 @@ export default {
     starterPricingPrompt:
       "Una página de precios con tres planes, un selector mensual/anual, listas de funciones y el plan recomendado destacado.",
     designPromptTitle: "Vamos a crear tu primer diseño",
+    designNextPromptTitle: "¿Qué quieres diseñar ahora?",
+    designSomethingNewPromptTitle: "Vamos a crear algo nuevo",
+    designTodayPromptTitle: "¿Qué creamos hoy?",
+    designNextAppPromptTitle: "Demos vida a tu próxima app",
     recent: "Recientes",
     browseAllTemplates: "Ver todo",
     connectBuilderIo: "Usar Builder.io",

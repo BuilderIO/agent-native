@@ -557,7 +557,7 @@ describe("WorkspaceAppCard", () => {
     );
   });
 
-  it("opens in a new tab at the standalone app URL when registry url is Dispatch's host page", async () => {
+  it("opens a same-origin app in a new tab at its standalone URL", async () => {
     const origin = window.location.origin;
     await act(async () => {
       root.render(
@@ -569,7 +569,7 @@ describe("WorkspaceAppCard", () => {
                 name: "Coach",
                 path: "/coach",
                 homePath: "/",
-                url: `${origin}/dispatch/apps/coach`,
+                url: `${origin}/coach`,
                 status: "ready",
               }}
             />
@@ -591,7 +591,7 @@ describe("WorkspaceAppCard", () => {
     ).find((item) =>
       item.textContent.includes("dispatch.pages.chatFirstOpenInNewTab"),
     );
-    expect(newTabItem?.getAttribute("href")).toBe("/coach");
+    expect(newTabItem?.getAttribute("href")).toBe(`${origin}/coach`);
     expect(newTabItem?.getAttribute("target")).toBe("_blank");
   });
 
@@ -616,7 +616,7 @@ describe("WorkspaceAppCard", () => {
                   name: "Coach",
                   path: "/coach",
                   homePath: "/",
-                  url: `${window.location.origin}/dispatch/apps/coach`,
+                  url: `${window.location.origin}/coach`,
                   status: "ready",
                 }}
               />

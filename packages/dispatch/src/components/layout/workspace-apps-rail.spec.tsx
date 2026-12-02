@@ -23,7 +23,7 @@ vi.mock("@agent-native/core/client/hooks", () => ({
                 id: "reports",
                 name: "Reports",
                 path: "/reports",
-                url: "/reports",
+                url: null,
                 status: "ready",
               },
             ]

@@ -3920,8 +3920,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.modelDescription.auto": "يستخدم النموذج الافتراضي",
   "composer.modelDescription.claude-opus-5-5":
     "أقوى نموذج Claude للمهام المعقدة",
-  "composer.modelDescription.gpt-6-1-sol": "أقوى نموذج GPT للاستدلال المعقد",
-  "composer.modelDescription.gemini-3-1-pro":
+  "composer.modelDescription.gpt-6-2-sol": "أقوى نموذج GPT للاستدلال المعقد",
+  "composer.modelDescription.gemini-4-carbon":
     "أقوى نموذج Gemini للمهام المعقدة",
   "composer.modelDescription.claude-sonnet-5-5":
     "توازن بين السرعة والقدرة للعمل اليومي",
@@ -3931,7 +3931,7 @@ const messages: ToolkitAgentChatTranslation = {
     "أسرع نموذج Claude للمهام السريعة",
   "composer.modelDescription.gpt-6-luna":
     "نموذج GPT سريع وأقل تكلفة للمهام اليومية",
-  "composer.modelDescription.gemini-3-8-flash":
+  "composer.modelDescription.gemini-4-hydrogen":
     "نموذج Gemini سريع للمهام اليومية",
   "composer.modelDescription.gpt-5-4-mini": "نموذج GPT صغير ومنخفض التكلفة",
   "composer.modelDescription.gpt-5-1-codex-mini":
