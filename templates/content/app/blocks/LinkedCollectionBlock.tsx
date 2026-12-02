@@ -22,9 +22,9 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { useDocument } from "@/hooks/use-documents";
 
 import { InlineDatabaseUnavailable } from "./InlineDatabaseBlock";
+import { useCollectionSource } from "./use-collection-source";
 
 const LinkedDatabaseView = lazy(async () => {
   const module = await import("@/components/editor/database/DatabaseView");
@@ -53,18 +53,14 @@ function LinkedCollectionView({
   const [searchParams, setSearchParams] = useSearchParams();
   const fullScreen =
     searchParams.get(LINKED_COLLECTION_FULL_SCREEN_PARAM) === blockId;
-  const documentQuery = useDocument(data.databaseDocumentId || null);
-  const document = documentQuery.data;
+  const { document, unavailable } = useCollectionSource(
+    data.databaseId,
+    data.databaseDocumentId,
+  );
   const [fullScreenElement, setFullScreenElement] =
     useState<HTMLDivElement | null>(null);
 
-  if (
-    !data.databaseId ||
-    !data.databaseDocumentId ||
-    documentQuery.isError ||
-    (document &&
-      (!document.database || document.database.id !== data.databaseId))
-  ) {
+  if (unavailable || !data.databaseId || !data.databaseDocumentId) {
     return <InlineDatabaseUnavailable />;
   }
 

@@ -560,6 +560,10 @@ export function coreActionLoaderEntries(): Array<[string, () => Promise<any>]> {
       () => import("../problem-report/actions/save-problem-report.js"),
     ],
     [
+      "archive-notification",
+      () => import("../notifications/actions/archive-notification.js"),
+    ],
+    [
       "read-problem-report",
       () => import("../problem-report/actions/read-problem-report.js"),
     ],
