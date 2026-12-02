@@ -414,7 +414,7 @@ if (!email) {
 
 The browser receives `{ error, errorCode, details }`. `useActionQuery()`, `useActionMutation()`, and `callAction()` all surface it as an `Error` carrying `status`, `errorCode`, `details`, and `actionMessage`.
 
-`error.message` keeps an `Action <name> failed:` prefix, which belongs in a console and reads wrong in a toast. `actionErrorMessage()` returns just the text the action wrote, or `undefined` when nothing authored one:
+`error.message` keeps an `Action <name> failed:` prefix, which belongs in a console and reads wrong in a toast. `actionErrorMessage()` returns the text the action wrote for a 4xx refusal, or `undefined` otherwise:
 
 ```tsx
 import {
@@ -428,7 +428,7 @@ const reply = useActionMutation("reply-to-email", {
 });
 ```
 
-A network drop, a proxy's HTML error page, and a bare status line author no message, so they return `undefined` rather than a string a UI would show by mistake. Always pair it with your own copy.
+An unexpected server failure (`action_execution_failed`), a 5xx response, a network drop, a proxy's HTML error page, and a bare status line return `undefined` rather than a string a UI would show by mistake. Always pair it with your own copy.
 
 ### What each throw produces {#failure-shapes}
 

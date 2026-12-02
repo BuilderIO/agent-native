@@ -414,7 +414,7 @@ if (!email) {
 
 Le navigateur reçoit `{ error, errorCode, details }`. `useActionQuery()`, `useActionMutation()` et `callAction()` l’exposent comme une `Error` portant `status`, `errorCode`, `details` et `actionMessage`.
 
-`error.message` conserve un préfixe `Action <name> failed:`, qui a sa place dans une console et se lit mal dans un toast. `actionErrorMessage()` ne renvoie que le texte écrit par l’action, ou `undefined` si personne n’en a rédigé un :
+`error.message` conserve un préfixe `Action <name> failed:`, qui a sa place dans une console et se lit mal dans un toast. `actionErrorMessage()` renvoie le texte écrit par l’action pour un refus 4xx, ou `undefined` dans les autres cas :
 
 ```tsx
 import {
@@ -428,7 +428,7 @@ const reply = useActionMutation("reply-to-email", {
 });
 ```
 
-Une coupure réseau, une page d’erreur HTML d’un proxy et une simple ligne de statut ne rédigent aucun message. Elles renvoient donc `undefined` plutôt qu’une chaîne qu’une UI afficherait par erreur. Associez toujours cette fonction à vos propres textes.
+Une défaillance inattendue du serveur (`action_execution_failed`), une réponse 5xx, une coupure réseau, une page d’erreur HTML d’un proxy et une simple ligne de statut renvoient `undefined` plutôt qu’une chaîne qu’une UI afficherait par erreur. Associez toujours cette fonction à vos propres textes.
 
 ### Ce que produit chaque levée {#failure-shapes}
 

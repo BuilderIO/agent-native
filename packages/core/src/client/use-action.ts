@@ -218,7 +218,23 @@ export function actionErrorMessage(
   error: unknown,
   fallback?: string,
 ): string | undefined {
-  if (error instanceof ActionError) return error.catalogMessage ?? fallback;
+  if (error instanceof ActionError) {
+    // Only a 4xx refusal's authored text is safe to show; the server stamps an
+    // unexpected failure's body with a generic message under this code.
+    const authored = (error.cause as { actionMessage?: unknown } | undefined)
+      ?.actionMessage;
+    if (
+      typeof error.status === "number" &&
+      error.status >= 400 &&
+      error.status < 500 &&
+      error.code !== "action_execution_failed" &&
+      typeof authored === "string" &&
+      authored
+    ) {
+      return authored;
+    }
+    return error.catalogMessage ?? fallback;
+  }
   const value = (error as { actionMessage?: unknown } | undefined)
     ?.actionMessage;
   return typeof value === "string" ? value : fallback;

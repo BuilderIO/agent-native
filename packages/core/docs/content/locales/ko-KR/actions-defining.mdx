@@ -414,7 +414,7 @@ if (!email) {
 
 브라우저는 `{ error, errorCode, details }`를 받습니다. `useActionQuery()`, `useActionMutation()`, `callAction()` 모두 `status`, `errorCode`, `details`, `actionMessage`를 지닌 `Error`로 노출합니다.
 
-`error.message`에는 `Action <name> failed:` 접두사가 남습니다. 콘솔에는 어울리지만 토스트에서는 어색하게 읽힙니다. `actionErrorMessage()`는 action이 쓴 텍스트만 반환하고, 아무도 쓰지 않았으면 `undefined`를 반환합니다.
+`error.message`에는 `Action <name> failed:` 접두사가 남습니다. 콘솔에는 어울리지만 토스트에서는 어색하게 읽힙니다. `actionErrorMessage()`는 4xx로 거부될 때 action이 쓴 텍스트를 반환하고, 그 외에는 `undefined`를 반환합니다.
 
 ```tsx
 import {
@@ -428,7 +428,7 @@ const reply = useActionMutation("reply-to-email", {
 });
 ```
 
-네트워크 끊김, 프록시의 HTML 오류 페이지, 맨 상태 줄은 메시지를 쓰지 않습니다. 그래서 UI가 실수로 보여줄 문자열 대신 `undefined`를 반환합니다. 항상 자체 문구와 함께 사용하세요.
+예기치 않은 서버 오류(`action_execution_failed`), 5xx 응답, 네트워크 끊김, 프록시의 HTML 오류 페이지, 맨 상태 줄은 UI가 실수로 보여줄 문자열 대신 `undefined`를 반환합니다. 항상 자체 문구와 함께 사용하세요.
 
 ### 각 throw가 만들어내는 것 {#failure-shapes}
 

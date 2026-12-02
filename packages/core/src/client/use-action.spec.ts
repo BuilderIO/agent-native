@@ -1545,7 +1545,7 @@ describe("tryCallActionKeepalive", () => {
 });
 
 describe("actionErrorMessage", () => {
-  it("returns catalog text while preserving the diagnostic cause", async () => {
+  it("returns authored 4xx text while preserving the diagnostic cause", async () => {
     vi.stubGlobal("fetch", async () =>
       jsonResponse(
         { error: "No such meeting", errorCode: "not_found" },
@@ -1559,8 +1559,47 @@ describe("actionErrorMessage", () => {
       "Action get-meeting failed: No such meeting",
     );
     expect(error.message).toBe("Something went wrong. Try again.");
-    expect(actionErrorMessage(error)).toBeUndefined();
+    expect(actionErrorMessage(error)).toBe("No such meeting");
     expect(error.errorCode).toBe("not_found");
+  });
+
+  it("returns the authored text of a 4xx refusal", async () => {
+    vi.stubGlobal("fetch", async () =>
+      jsonResponse(
+        {
+          error: "A room with that name already exists.",
+          errorCode: "name_taken",
+        },
+        { status: 409 },
+      ),
+    );
+
+    const error: any = await callAction("create-room").catch((err) => err);
+
+    expect(actionErrorMessage(error)).toBe(
+      "A room with that name already exists.",
+    );
+    expect(actionErrorMessage(error, "fallback")).toBe(
+      "A room with that name already exists.",
+    );
+    expect(error.message).toBe("Something went wrong. Try again.");
+  });
+
+  it("withholds the text of an unexpected server failure", async () => {
+    vi.stubGlobal("fetch", async () =>
+      jsonResponse(
+        {
+          error: "Internal server error",
+          errorCode: "action_execution_failed",
+        },
+        { status: 503 },
+      ),
+    );
+
+    const error: any = await callAction("create-room").catch((err) => err);
+
+    expect(actionErrorMessage(error)).not.toBe("Internal server error");
+    expect(actionErrorMessage(error, "fallback")).toBe("fallback");
   });
 
   it("returns catalog text when nothing authored a message", async () => {

@@ -412,7 +412,7 @@ if (!email) {
 
 يستقبل المتصفح `{ error, errorCode, details }`. وتُظهرها `useActionQuery()` و`useActionMutation()` و`callAction()` جميعًا ككائن `Error` يحمل `status` و`errorCode` و`details` و`actionMessage`.
 
-يحتفظ `error.message` بالبادئة `Action <name> failed:`، وهي بادئة تناسب سجل الطرفية وتبدو في غير موضعها داخل إشعار منبثق. تعيد `actionErrorMessage()` النص الذي كتبه الإجراء فقط، أو `undefined` إن لم يكتبه أحد:
+يحتفظ `error.message` بالبادئة `Action <name> failed:`، وهي بادئة تناسب سجل الطرفية وتبدو في غير موضعها داخل إشعار منبثق. تعيد `actionErrorMessage()` النص الذي كتبه الإجراء عند الرفض بحالة 4xx، أو `undefined` في غير ذلك:
 
 ```tsx
 import {
@@ -426,7 +426,7 @@ const reply = useActionMutation("reply-to-email", {
 });
 ```
 
-انقطاع الشبكة، وصفحة الخطأ بصيغة HTML من وسيط، وسطر الحالة المجرد لا يكتب أي منها رسالة. لذا تعيد `undefined` بدلًا من نص قد تعرضه الواجهة عن طريق الخطأ. اقرنها دائمًا بنصوصك أنت.
+فشل الخادم غير المتوقع (`action_execution_failed`)، واستجابة 5xx، وانقطاع الشبكة، وصفحة الخطأ بصيغة HTML من وسيط، وسطر الحالة المجرد تعيد جميعها `undefined` بدلًا من نص قد تعرضه الواجهة عن طريق الخطأ. اقرنها دائمًا بنصوصك أنت.
 
 ### ما ينتجه كل طرح {#failure-shapes}
 
