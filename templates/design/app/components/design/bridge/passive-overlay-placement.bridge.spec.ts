@@ -105,11 +105,17 @@ async function passivePlacement(contentTransform: string, chromeScale: number) {
         const w = parseFloat((el as HTMLElement).style.width || cs.width);
         const h = parseFloat((el as HTMLElement).style.height || cs.height);
         if (Math.abs(rotation) >= 0.01) {
+          const radians = (rotation * Math.PI) / 180;
+          const scale =
+            rect.width /
+            (w * Math.abs(Math.cos(radians)) + h * Math.abs(Math.sin(radians)));
+          const width = w * scale;
+          const height = h * scale;
           return {
-            left: rect.left + rect.width / 2 - w / 2,
-            top: rect.top + rect.height / 2 - h / 2,
-            width: w,
-            height: h,
+            left: rect.left + rect.width / 2 - width / 2,
+            top: rect.top + rect.height / 2 - height / 2,
+            width,
+            height,
             transform: `rotate(${rotation}deg)`,
           };
         }

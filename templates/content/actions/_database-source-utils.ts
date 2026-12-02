@@ -16,6 +16,7 @@ import {
 } from "drizzle-orm";
 
 import { getDb, schema } from "../server/db/index.js";
+import { announceContentRecordsCreated } from "../server/lib/content-record-events.js";
 import {
   assertUnswitchedCollectionRows,
   isUnsupportedBodyWriter,
@@ -8924,6 +8925,14 @@ export async function importBuilderCmsEntriesAsDatabaseItems(args: {
                 },
               };
             });
+          await announceContentRecordsCreated(
+            importedItems.map((item) => ({
+              database: args.database,
+              itemId: item.id,
+              documentId: item.document.id,
+            })),
+            "sync",
+          );
           return {
             imported: insertedItemIds.size,
             importedEntriesByDocumentId,

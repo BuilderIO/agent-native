@@ -2767,7 +2767,7 @@ function IconTooltipButton({
   );
 }
 
-function LayerGlyph({
+export function LayerGlyph({
   node,
 }: {
   node: Pick<LayersPanelNode, "type" | "layout" | "tagName" | "detail">;

@@ -323,7 +323,9 @@ function TokenCombobox({
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     const plain = !event.metaKey && !event.ctrlKey && !event.shiftKey;
     if (!open) {
-      if (event.key === "ArrowDown" && plain) {
+      const listHasSomethingToShow =
+        rows.length > 0 || source?.tokens.status === "error";
+      if (event.key === "ArrowDown" && plain && listHasSomethingToShow) {
         event.preventDefault();
         openList();
         return true;

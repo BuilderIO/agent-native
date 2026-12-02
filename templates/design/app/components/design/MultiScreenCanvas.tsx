@@ -82,9 +82,10 @@ import {
   vectorEndpointMarkerRefX,
   vectorEndpointShape,
 } from "@shared/vector-endpoints";
-import { IconCopy, IconDots, IconLoader2, IconPlus } from "@tabler/icons-react";
+import { IconCopy } from "@tabler/icons-react";
 import { useTheme } from "next-themes";
 import {
+  Fragment,
   memo,
   useRef,
   useState,
@@ -109,14 +110,6 @@ import {
   prepareNativePreviewSurface,
   type NativePreviewSurfaceDocument,
 } from "@/components/design/design-canvas/native-preview-surface";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Input } from "@/components/ui/input";
 import { ReviewCanvasPins } from "@/components/visual-editor/ReviewCanvasPins";
 import { isDesignHotkeyBlockedByOpenLayer } from "@/hooks/useDesignHotkeys";
 import { prettyScreenName } from "@/lib/screen-names";
@@ -131,7 +124,6 @@ import { readIframeScrollOffset } from "@/pages/design-editor/iframe-scroll";
 import { getMarqueeScreenSelectionIds } from "@/pages/design-editor/selection-state";
 
 import { tweakBridgeScript } from "../../../.generated/bridge/tweak.generated";
-import { parseBreakpointWidthInput } from "./BreakpointBar";
 import {
   isCanvasOverlayInteractionTarget,
   isReviewForwardedWheel,
@@ -463,7 +455,6 @@ import {
   shouldBeginCanvasPan,
   shouldBoardSurfaceCapturePointerEvents,
   shouldClearSelectionOnEmptyCanvasClick,
-  shouldShowBreakpointMenuAffordance,
 } from "./multi-screen/canvas-tools";
 import {
   CHROME_SETTLE_MS,
@@ -488,6 +479,10 @@ import {
 import {
   EDGE_HANDLE_HIT_OUTWARD_PX,
   getCornerHandleGeometry,
+  getCornerHitGeometry,
+  ROTATE_HIT_REACH_PX,
+  ROTATE_HANDLE_RADIUS,
+  watchOuterHandlePriority,
   EDGE_HANDLE_HIT_INWARD_PX,
   getEdgeHandleHitGeometry,
   getEdgeOutwardReachClearOf,
@@ -889,11 +884,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
   breakpoints: {
     onBreakpointContentHeightChange,
     renderBreakpointContent,
-    onAddBreakpoint,
-    breakpointMutationPending = false,
     onActiveBreakpointChange,
-    onRemoveBreakpoint,
-    onChangeBreakpointWidth,
     onEditBreakpoint,
   } = {},
   onDeleteSelection,
@@ -3291,12 +3282,28 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       if (files.length === 0 || !onDropFiles) return;
       const canvasPoint = getCanvasPoint(e.clientX, e.clientY);
       const frame = getFrameEntryAtPoint(canvasPoint);
+      const screen = frame
+        ? screensRef.current.find((entry) => entry.id === frame.id)
+        : undefined;
       onDropFiles(files, {
-        canvasPoint,
-        frameId: frame?.id,
+        point:
+          frame && screen
+            ? boardPointToScreenLocalPoint(
+                canvasPoint,
+                frame.geometry,
+                getFrameViewportSize(screen),
+              )
+            : canvasPoint,
+        screenId: screen?.id,
       });
     },
-    [clearFileDragState, getCanvasPoint, getFrameEntryAtPoint, onDropFiles],
+    [
+      clearFileDragState,
+      getCanvasPoint,
+      getFrameEntryAtPoint,
+      getFrameViewportSize,
+      onDropFiles,
+    ],
   );
 
   useEffect(() => clearFileDragState, [clearFileDragState]);
@@ -4920,9 +4927,24 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
             "*",
           );
         };
-        const handleParentWindowBlur = () => {
-          if (document.hasFocus()) return;
+        const cancelParentDrag = (timeStamp: number) => {
           cancelPendingParentDrag();
+          crossScreenCommittedDropSeqsRef.current.delete(
+            crossScreenDropSeqRef.current,
+          );
+          crossScreenDropSeqRef.current += 1;
+          crossScreenEndSeenRef.current = true;
+          sourcePreviewIframe.contentWindow?.postMessage(
+            {
+              type: "agent-native:cancel-active-drag",
+              pressedAt: eventEpochMilliseconds(timeStamp),
+            },
+            "*",
+          );
+          clearCrossScreenDrag();
+        };
+        const handleParentWindowBlur = (ev: FocusEvent) => {
+          if (document.hasFocus()) return;
           settleAllCrossScreenModifierProbes();
           if (
             shouldClearCrossScreenSKeyTimesOnWindowBlur(document.hasFocus())
@@ -4931,7 +4953,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
             crossScreenControlPressedRef.current = false;
             crossScreenSKeyTimesRef.current = { downAt: null, upAt: null };
           }
-          clearCrossScreenDrag();
+          cancelParentDrag(ev.timeStamp);
         };
         const hostUsesSForIgnoreAutoLayout = () => !isApplePlatform();
         const syncHostIgnoreAutoLayout = (
@@ -4956,20 +4978,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
           ev.preventDefault();
           ev.stopPropagation();
           ev.stopImmediatePropagation();
-          cancelPendingParentDrag();
-          crossScreenCommittedDropSeqsRef.current.delete(
-            crossScreenDropSeqRef.current,
-          );
-          crossScreenDropSeqRef.current += 1;
-          crossScreenEndSeenRef.current = true;
-          sourcePreviewIframe.contentWindow?.postMessage(
-            {
-              type: "agent-native:cancel-active-drag",
-              pressedAt: eventEpochMilliseconds(ev.timeStamp),
-            },
-            "*",
-          );
-          clearCrossScreenDrag();
+          cancelParentDrag(ev.timeStamp);
         };
         const handleParentKeyUp = (ev: KeyboardEvent) => {
           if (isApplePlatform() && ev.key === "Control") {
@@ -9393,6 +9402,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
           ),
           state.handle,
           {
+            origin: state.originBounds,
             thresholdScreenPx: DEFAULT_SNAP_THRESHOLD_SCREEN_PX,
             zoom: zoomRef.current,
             bypass: ev.metaKey || ev.ctrlKey,
@@ -10260,10 +10270,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     beginFrameDrag,
     beginResize,
     beginRotate,
-    onAddBreakpoint,
     onActiveBreakpointChange,
-    onRemoveBreakpoint,
-    onChangeBreakpointWidth,
     onEditBreakpoint,
     onRenameScreen,
   });
@@ -10275,10 +10282,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     beginFrameDrag,
     beginResize,
     beginRotate,
-    onAddBreakpoint,
     onActiveBreakpointChange,
-    onRemoveBreakpoint,
-    onChangeBreakpointWidth,
     onEditBreakpoint,
     onRenameScreen,
   };
@@ -10300,18 +10304,9 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
         latest().beginResize(...args),
       onStartRotate: (...args: Parameters<typeof beginRotate>) =>
         latest().beginRotate(...args),
-      onAddBreakpoint: (
-        ...args: Parameters<NonNullable<typeof onAddBreakpoint>>
-      ) => latest().onAddBreakpoint?.(...args),
       onActiveBreakpointChange: (
         ...args: Parameters<NonNullable<typeof onActiveBreakpointChange>>
       ) => latest().onActiveBreakpointChange?.(...args),
-      onRemoveBreakpoint: (
-        ...args: Parameters<NonNullable<typeof onRemoveBreakpoint>>
-      ) => latest().onRemoveBreakpoint?.(...args),
-      onChangeBreakpointWidth: (
-        ...args: Parameters<NonNullable<typeof onChangeBreakpointWidth>>
-      ) => latest().onChangeBreakpointWidth?.(...args),
       onEditBreakpoint: (
         ...args: Parameters<NonNullable<typeof onEditBreakpoint>>
       ) => latest().onEditBreakpoint?.(...args),
@@ -13521,23 +13516,9 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
               onStartFrameDrag={screenHandlers.onStartFrameDrag}
               onStartResize={screenHandlers.onStartResize}
               onStartRotate={screenHandlers.onStartRotate}
-              onAddBreakpoint={
-                onAddBreakpoint ? screenHandlers.onAddBreakpoint : undefined
-              }
-              breakpointMutationPending={breakpointMutationPending}
               onActiveBreakpointChange={
                 onActiveBreakpointChange
                   ? screenHandlers.onActiveBreakpointChange
-                  : undefined
-              }
-              onRemoveBreakpoint={
-                onRemoveBreakpoint
-                  ? screenHandlers.onRemoveBreakpoint
-                  : undefined
-              }
-              onChangeBreakpointWidth={
-                onChangeBreakpointWidth
-                  ? screenHandlers.onChangeBreakpointWidth
                   : undefined
               }
               onEditBreakpoint={
@@ -13672,6 +13653,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
 
         {singleSelectedFrame && !suppressBaseSelectionBox ? (
           <SelectionBox
+            screenId={singleSelectedFrame.id}
             geometry={singleSelectedFrame.geometry}
             chromeScale={chromeScale}
             chromeSettling={chromeSettling}
@@ -14979,22 +14961,10 @@ function screenRootRequiresTransparentHost(
   );
 }
 
-const STANDARD_BREAKPOINT_WIDTHS = [390, 768, 1280] as const;
-
 function breakpointLabel(widthPx: number): string {
   if (widthPx <= 640) return "Mobile";
   if (widthPx <= 1024) return "Tablet";
   return "Desktop";
-}
-
-function nextBreakpointWidth(
-  existing: number[],
-  primaryWidthPx: number,
-): number | undefined {
-  return STANDARD_BREAKPOINT_WIDTHS.find(
-    (width) =>
-      !existing.includes(width) && Math.abs(width - primaryWidthPx) > 1,
-  );
 }
 
 type StaticPreviewHandoff = "over-editor" | "under-editor";
@@ -15062,17 +15032,9 @@ interface ScreenProps {
     e: React.MouseEvent,
   ) => void;
   onStartRotate: (id: string, e: React.MouseEvent) => void;
-  onAddBreakpoint?: (widthPx: number) => void;
-  breakpointMutationPending?: boolean;
   onActiveBreakpointChange?: (
     screenId: string,
     widthPx: number | undefined,
-  ) => void;
-  onRemoveBreakpoint?: (screenId: string, widthPx: number) => void;
-  onChangeBreakpointWidth?: (
-    screenId: string,
-    widthPx: number,
-    nextWidthPx: number,
   ) => void;
   onEditBreakpoint?: (screenId: string, widthPx: number) => void;
   layoutGridBoardSize?: number;
@@ -15153,11 +15115,7 @@ const Screen = memo(function Screen({
   getRuntimeReloadCallback,
   cullTier,
   isExportPreview,
-  onAddBreakpoint,
-  breakpointMutationPending = false,
   onActiveBreakpointChange,
-  onRemoveBreakpoint,
-  onChangeBreakpointWidth,
   onEditBreakpoint,
 }: ScreenProps) {
   const t = useT();
@@ -15895,27 +15853,11 @@ const Screen = memo(function Screen({
               ? (widthPx) => onActiveBreakpointChange(screen.id, widthPx)
               : undefined
           }
-          onAddBreakpoint={onAddBreakpoint}
-          breakpointMutationPending={breakpointMutationPending}
-          onRemoveBreakpoint={
-            onRemoveBreakpoint
-              ? (widthPx) => onRemoveBreakpoint(screen.id, widthPx)
-              : undefined
-          }
-          onChangeBreakpointWidth={
-            onChangeBreakpointWidth
-              ? (widthPx, nextWidthPx) =>
-                  onChangeBreakpointWidth(screen.id, widthPx, nextWidthPx)
-              : undefined
-          }
           onEditBreakpoint={
             onEditBreakpoint
               ? (widthPx) => onEditBreakpoint(screen.id, widthPx)
               : undefined
           }
-          canEdit={Boolean(
-            onRemoveBreakpoint || onChangeBreakpointWidth || onAddBreakpoint,
-          )}
         />
       ) : null}
     </div>
@@ -15997,11 +15939,7 @@ export function areScreenPropsEqual(prev: ScreenProps, next: ScreenProps) {
     prev.onStartFrameDrag === next.onStartFrameDrag &&
     prev.onStartResize === next.onStartResize &&
     prev.onStartRotate === next.onStartRotate &&
-    prev.onAddBreakpoint === next.onAddBreakpoint &&
-    prev.breakpointMutationPending === next.breakpointMutationPending &&
     prev.onActiveBreakpointChange === next.onActiveBreakpointChange &&
-    prev.onRemoveBreakpoint === next.onRemoveBreakpoint &&
-    prev.onChangeBreakpointWidth === next.onChangeBreakpointWidth &&
     prev.onEditBreakpoint === next.onEditBreakpoint
   );
 }
@@ -16052,12 +15990,7 @@ function BreakpointPreviewRow({
   onPick,
   onStartFrameDrag,
   onActiveBreakpointChange,
-  onAddBreakpoint,
-  breakpointMutationPending = false,
-  onRemoveBreakpoint,
-  onChangeBreakpointWidth,
   onEditBreakpoint,
-  canEdit = false,
 }: {
   screen: ScreenFile;
   primaryGeometry: FrameGeometry;
@@ -16085,14 +16018,8 @@ function BreakpointPreviewRow({
   onPick?: (id: string, e: React.MouseEvent<HTMLElement>) => void;
   onStartFrameDrag?: (id: string, e: React.MouseEvent) => void;
   onActiveBreakpointChange?: (widthPx: number | undefined) => void;
-  onAddBreakpoint?: (widthPx: number) => void;
-  breakpointMutationPending?: boolean;
-  onRemoveBreakpoint?: (widthPx: number) => void;
-  onChangeBreakpointWidth?: (widthPx: number, nextWidthPx: number) => void;
   onEditBreakpoint?: (widthPx: number) => void;
-  canEdit?: boolean;
 }) {
-  const t = useT();
   const browserOrigin = useBrowserOrigin();
   const { syncFrame: syncNativeShaderApprovals, approvedDefinitionHashes } =
     useNativeShaderApprovals({
@@ -16110,9 +16037,6 @@ function BreakpointPreviewRow({
   );
   let offsetX = primaryGeometry.width + BREAKPOINT_FRAME_GAP;
 
-  const nextWidth = nextBreakpointWidth(breakpointWidths, primaryWidthPx);
-  const [menuOpenForWidth, setMenuOpenForWidth] = useState<number | null>(null);
-  const [widthDraft, setWidthDraft] = useState("");
   const { shouldMount: shouldMountContent } =
     getScreenContentCullState(cullTier);
   const privateScreenshotPreview = useMemo(
@@ -16205,14 +16129,6 @@ function BreakpointPreviewRow({
           onPick?.(screen.id, e);
           onActiveBreakpointChange?.(widthPx);
         };
-        const showMenuAffordance = shouldShowBreakpointMenuAffordance({
-          canEdit,
-          hasRemoveOrChangeWidth: Boolean(
-            onRemoveBreakpoint || onChangeBreakpointWidth,
-          ),
-          isActive,
-          menuOpen: menuOpenForWidth === widthPx,
-        });
         const rootStyles =
           screenRootComputedStylesById?.[
             getBreakpointIframeId(screen.id, widthPx)
@@ -16297,112 +16213,6 @@ function BreakpointPreviewRow({
                   </span>
                 ) : null}
               </div>
-              {/* Item 8b — "…" menu (Change width / Remove), reusing the
-                  exact affordance BreakpointDeviceControl already offers per
-                  segment, so a breakpoint frame in overview and its chip in
-                  the inspector behave identically. Shown for the active
-                  frame (and while its own menu is open) so idle frames stay
-                  visually clean, same rule as the chip control. */}
-              {showMenuAffordance ? (
-                <div
-                  className="absolute right-1 top-1/2 z-30"
-                  data-an-chrome-scale
-                  style={{
-                    transform: `translateY(-50%) scale(var(${CHROME_SCALE_CSS_VAR}, ${chromeScale}))`,
-                    transformOrigin: "right center",
-                  }}
-                >
-                  <DropdownMenu
-                    open={menuOpenForWidth === widthPx}
-                    onOpenChange={(open) => {
-                      setMenuOpenForWidth(open ? widthPx : null);
-                      setWidthDraft(open ? String(widthPx) : "");
-                    }}
-                  >
-                    <DropdownMenuTrigger asChild>
-                      <button
-                        type="button"
-                        aria-label={t("designEditor.breakpointBar.options")}
-                        className="flex h-5 w-4 shrink-0 cursor-pointer items-center justify-center rounded-[5px] bg-background/95 text-muted-foreground shadow-sm hover:text-foreground"
-                        onClick={(e) => e.stopPropagation()}
-                        onMouseDown={(e) => {
-                          e.preventDefault();
-                          e.stopPropagation();
-                        }}
-                      >
-                        <IconDots className="size-3" />
-                      </button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent
-                      align="end"
-                      className="design-editor-app-menu-content w-52 bg-[var(--design-editor-panel-bg)]"
-                    >
-                      {onChangeBreakpointWidth ? (
-                        <div className="flex items-center gap-1.5 px-1.5 py-1">
-                          <span className="shrink-0 !text-[11px] text-muted-foreground">
-                            {t("designEditor.breakpointBar.changeWidth")}
-                          </span>
-                          <Input
-                            type="number"
-                            min={320}
-                            max={3840}
-                            value={widthDraft}
-                            autoFocus
-                            onChange={(e) => setWidthDraft(e.target.value)}
-                            onKeyDownCapture={(e) => {
-                              e.stopPropagation();
-                              if (e.key !== "Enter") return;
-                              e.preventDefault();
-                              const nextWidthPx = parseBreakpointWidthInput(
-                                widthDraft,
-                                breakpointWidths.filter((w) => w !== widthPx),
-                              );
-                              if (nextWidthPx === null) return;
-                              setMenuOpenForWidth(null);
-                              if (nextWidthPx !== widthPx) {
-                                onChangeBreakpointWidth(widthPx, nextWidthPx);
-                              }
-                            }}
-                            aria-invalid={
-                              parseBreakpointWidthInput(
-                                widthDraft,
-                                breakpointWidths.filter((w) => w !== widthPx),
-                              ) === null
-                            }
-                            className="h-6 px-1.5 !text-[11px] tabular-nums aria-invalid:border-destructive"
-                            aria-label={t(
-                              "designEditor.breakpointBar.changeWidth",
-                            )}
-                          />
-                        </div>
-                      ) : null}
-                      {onChangeBreakpointWidth && onRemoveBreakpoint ? (
-                        <DropdownMenuSeparator />
-                      ) : null}
-                      {onRemoveBreakpoint ? (
-                        <DropdownMenuItem
-                          variant="destructive"
-                          disabled={breakpointMutationPending}
-                          onSelect={() => {
-                            if (breakpointMutationPending) return;
-                            setMenuOpenForWidth(null);
-                            onRemoveBreakpoint(widthPx);
-                          }}
-                        >
-                          {breakpointMutationPending ? (
-                            <span className="inline-flex items-center gap-1.5">
-                              <IconLoader2 className="size-3 animate-spin" />
-                              {t("designEditor.breakpointBar.remove")}
-                            </span>
-                          ) : (
-                            t("designEditor.breakpointBar.remove")
-                          )}
-                        </DropdownMenuItem>
-                      ) : null}
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </div>
-              ) : null}
             </div>
             {/* Frame card — same corner/hover-outline chrome as the primary
                 frame's own `data-screen-card` (BP-DEEP item 3c), sized to the
@@ -16561,51 +16371,6 @@ function BreakpointPreviewRow({
           </div>
         );
       })}
-
-      {onAddBreakpoint && nextWidth !== undefined ? (
-        <div
-          className="pointer-events-auto absolute flex items-center"
-          style={{
-            left: offsetX,
-            top:
-              FRAME_LABEL_HEIGHT * chromeScale +
-              primaryGeometry.height / 2 -
-              14,
-            zIndex: primaryGeometry.z,
-          }}
-        >
-          <button
-            type="button"
-            disabled={breakpointMutationPending}
-            aria-busy={breakpointMutationPending || undefined}
-            className={cn(
-              "flex size-7 items-center justify-center rounded-full border border-border bg-background/95 text-muted-foreground shadow-sm transition-colors",
-              "hover:border-[var(--design-editor-accent-color)] hover:text-[var(--design-editor-accent-color)]",
-              breakpointMutationPending && "opacity-70",
-            )}
-            data-an-chrome-scale
-            style={{
-              transform: `scale(var(${CHROME_SCALE_CSS_VAR}, ${chromeScale}))`,
-              transformOrigin: "left center",
-            }}
-            title={t("multiScreenCanvas.addBreakpointToAllScreens", {
-              label: breakpointLabel(nextWidth),
-              width: nextWidth,
-            })}
-            onClick={(e) => {
-              e.stopPropagation();
-              if (breakpointMutationPending) return;
-              onAddBreakpoint(nextWidth);
-            }}
-          >
-            {breakpointMutationPending ? (
-              <IconLoader2 className="size-3.5 animate-spin" />
-            ) : (
-              <IconPlus className="size-3.5" />
-            )}
-          </button>
-        </div>
-      ) : null}
     </>
   );
 }
@@ -16766,6 +16531,7 @@ function PassiveSelectionBox({
 
 function SelectionBox({
   geometry,
+  screenId,
   chromeScale,
   chromeSettling,
   showRotate = true,
@@ -16778,6 +16544,7 @@ function SelectionBox({
   edgeOutwardReach,
 }: {
   geometry: FrameGeometry;
+  screenId?: string;
   chromeScale: number;
   chromeSettling: boolean;
   showRotate?: boolean;
@@ -16789,18 +16556,44 @@ function SelectionBox({
   boardObject?: boolean;
   edgeOutwardReach?: Record<EdgeHandle, number>;
 }) {
+  const boxRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const box = boxRef.current;
+    if (!screenId || !box) return;
+    return watchOuterHandlePriority(
+      box,
+      "[data-resize-handle],[data-rotate-handle]",
+      (stack) => {
+        if (
+          stack.some(
+            (el) =>
+              (box.contains(el) &&
+                el.hasAttribute("data-frame-drag-surface")) ||
+              (el.hasAttribute("data-screen-card") &&
+                el.closest("[data-frame-id]")?.getAttribute("data-frame-id") ===
+                  screenId),
+          )
+        )
+          return false;
+        const shell = stack.find((el) => el.hasAttribute("data-screen-shell"));
+        return !!shell && shell.getAttribute("data-frame-id") !== screenId;
+      },
+    );
+  }, [screenId]);
   return (
     <div
+      ref={boxRef}
       data-frame-selection-box
       data-frame-shell
       data-board-object-selection-box={boardObject || undefined}
-      className="pointer-events-none absolute border border-[var(--design-editor-accent-color)]"
+      className="pointer-events-none absolute outline-solid outline-[var(--design-editor-accent-color)]"
       style={{
         left: SURFACE_PADDING + geometry.x,
         top: SURFACE_PADDING + geometry.y,
         width: geometry.width,
         height: geometry.height,
-        borderWidth: 1.5 * chromeScale,
+        outlineWidth: 1.5 * chromeScale,
+        outlineOffset: -1.5 * chromeScale,
         transition: getSelectionBoxTransition(chromeSettling),
         transform: geometry.rotation
           ? `rotate(${geometry.rotation}deg)`
@@ -16865,7 +16658,8 @@ function ResizeHandles({
   const easeGeometry = chromeSettling && (active || showOnHover);
 
   const visibleHandleClass = cn(
-    "pointer-events-auto absolute z-20 rounded-none border border-[var(--design-editor-accent-color)] bg-[var(--design-editor-accent-contrast-color)] shadow transition-opacity",
+    "absolute z-20 rounded-none border border-[var(--design-editor-accent-color)] bg-[var(--design-editor-accent-contrast-color)] shadow transition-opacity",
+    active ? "pointer-events-none" : "pointer-events-auto",
     active
       ? "opacity-100"
       : cn(
@@ -16897,29 +16691,67 @@ function ResizeHandles({
           onMouseDown={(e) => onStartResize(config.handle, e)}
         />
       ))}
-      {CORNER_RESIZE_HANDLE_CONFIGS.map((config) => (
-        <span
-          key={config.handle}
-          data-resize-handle={config.handle}
-          className={visibleHandleClass}
-          style={cornerHandleStyle(
-            config.handle,
-            getResizeCursorForHandle(config.handle, rotationDeg),
-            chromeScale,
-            easeGeometry,
-            frameWidth,
-            frameHeight,
-          )}
-          onMouseDown={(e) => onStartResize(config.handle, e)}
-        />
-      ))}
+      {CORNER_RESIZE_HANDLE_CONFIGS.map(({ handle }) => {
+        const cursor = getResizeCursorForHandle(handle, rotationDeg);
+        const markStyle = cornerHandleStyle(
+          handle,
+          cursor,
+          chromeScale,
+          easeGeometry,
+          frameWidth,
+          frameHeight,
+        );
+        const startResize = (event: React.MouseEvent) =>
+          onStartResize(handle, event);
+        if (!active) {
+          return (
+            <span
+              key={handle}
+              data-resize-handle={handle}
+              className={visibleHandleClass}
+              style={markStyle}
+              onMouseDown={startResize}
+            />
+          );
+        }
+        const hit = getCornerHitGeometry(
+          chromeScale,
+          chromeScale,
+          frameWidth,
+          frameHeight,
+        );
+        const vertical = handle.includes("n") ? "top" : "bottom";
+        const horizontal = handle.includes("w") ? "left" : "right";
+        return (
+          <Fragment key={handle}>
+            <span
+              data-resize-handle={handle}
+              className="pointer-events-auto absolute z-20"
+              style={{
+                cursor,
+                transition: markStyle.transition,
+                width: hit.width,
+                height: hit.height,
+                [horizontal]: -hit.outwardX,
+                [vertical]: -hit.outwardY,
+              }}
+              onMouseDown={startResize}
+            />
+            <span
+              aria-hidden="true"
+              className={visibleHandleClass}
+              style={markStyle}
+            />
+          </Fragment>
+        );
+      })}
       {showRotate
         ? ROTATE_HANDLE_CONFIGS.map((config) => (
             <span
               key={config.corner}
               data-rotate-handle
               className={cn(
-                "pointer-events-auto absolute z-10 size-5 rounded-full transition-opacity",
+                "pointer-events-auto absolute z-[9] transition-opacity",
                 active
                   ? "opacity-100"
                   : cn(
@@ -16968,7 +16800,7 @@ const ALL_RESIZE_HANDLE_CONFIGS = [
 ];
 
 const ROTATE_HANDLE_CONFIGS: Array<{
-  corner: string;
+  corner: keyof typeof ROTATE_HANDLE_RADIUS;
 }> = [{ corner: "nw" }, { corner: "ne" }, { corner: "se" }, { corner: "sw" }];
 
 function edgeHandleStyle(
@@ -17074,20 +16906,21 @@ const COMMENT_CURSOR = (() => {
 })();
 
 function rotateHandleStyle(
-  corner: string,
+  corner: keyof typeof ROTATE_HANDLE_RADIUS,
   chromeScale: number,
   chromeSettling: boolean,
   rotationDeg = 0,
 ): CSSProperties {
-  const size = 28 * chromeScale;
-  const offset = -34 * chromeScale;
+  const size = ROTATE_HIT_REACH_PX * chromeScale;
+  const offset = -size;
   const baseAngle = ROTATE_HANDLE_BASE_ANGLE[corner] ?? 0;
   const quantized = quantizeAngleTo8Buckets(baseAngle + rotationDeg);
   return {
     cursor: rotateCursorDataUri(quantized),
+    borderRadius: ROTATE_HANDLE_RADIUS[corner],
     transition: getChromeHandleTransition(chromeSettling),
-    width: size,
-    height: size,
+    width: size + 2 * chromeScale,
+    height: size + 2 * chromeScale,
     ...(corner.includes("n") ? { top: offset } : { bottom: offset }),
     ...(corner.includes("w") ? { left: offset } : { right: offset }),
   };

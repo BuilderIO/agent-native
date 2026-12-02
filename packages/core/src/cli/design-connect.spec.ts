@@ -2266,6 +2266,100 @@ describe("design connect bridge endpoints", () => {
     }
   });
 
+  it("accepts the Interact capture bridge as a keyed-only script that never replaces the default editor bridge", async () => {
+    const root = tmpDir();
+    const devPort = await freePort();
+    const devServer = http.createServer((_req, res) => {
+      res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+      res.end("<!doctype html><html><body><main>Screen</main></body></html>");
+    });
+    await new Promise<void>((resolve, reject) => {
+      devServer.once("error", reject);
+      devServer.listen(devPort, "127.0.0.1", () => {
+        devServer.off("error", reject);
+        resolve();
+      });
+    });
+    const port = await freePort();
+    const manifest = await prepareDesignConnectManifest({
+      root,
+      url: `http://127.0.0.1:${devPort}`,
+      port,
+    });
+    const bridge = await startDesignConnectBridge(manifest);
+    try {
+      const base = `http://127.0.0.1:${port}`;
+      const auth = liveEditAuth(bridge, "test-design");
+      const editorScript =
+        '<script>window.__screenBridge="editor";window.parent.postMessage({type:"agent-native:editor-chrome-ready"},"*");</script>';
+      const captureScript =
+        '<script>window.__screenBridge="capture";window.parent.postMessage({type:"agent-native:interact-capture-ready"},"*");</script>';
+
+      const editorRegistration = await postJson(
+        `${base}/live-edit-bridge`,
+        {
+          script: editorScript,
+          bridgeKey: "edit-screen",
+          designId: "test-design",
+        },
+        auth,
+      );
+      expect(editorRegistration.status).toBe(200);
+      const defaultAfterEditor = await getText(
+        `${base}/live-edit?path=/&previewToken=${bridge.previewToken}`,
+      );
+      expect(defaultAfterEditor.body).toContain(
+        'window.__screenBridge="editor"',
+      );
+
+      const captureRegistration = await postJson(
+        `${base}/live-edit-bridge`,
+        {
+          script: captureScript,
+          bridgeKey: "interact-screen",
+          designId: "test-design",
+        },
+        auth,
+      );
+      expect(captureRegistration.status).toBe(200);
+      expect(captureRegistration.body["ok"]).toBe(true);
+
+      const keyedCapture = await getText(
+        `${base}/live-edit?path=/&bridgeKey=interact-screen&previewToken=${bridge.previewToken}`,
+      );
+      expect(keyedCapture.status).toBe(200);
+      expect(keyedCapture.body).toContain('window.__screenBridge="capture"');
+      expect(keyedCapture.body).not.toContain('window.__screenBridge="editor"');
+
+      const defaultAfterCapture = await getText(
+        `${base}/live-edit?path=/&previewToken=${bridge.previewToken}`,
+      );
+      expect(defaultAfterCapture.body).toContain(
+        'window.__screenBridge="editor"',
+      );
+      expect(defaultAfterCapture.body).not.toContain(
+        'window.__screenBridge="capture"',
+      );
+
+      const rejectedArbitraryScript = await postJson(
+        `${base}/live-edit-bridge`,
+        {
+          script: "<script>window.__arbitrary = true</script>",
+          bridgeKey: "arbitrary-screen",
+          designId: "test-design",
+        },
+        auth,
+      );
+      expect(rejectedArbitraryScript.status).toBe(400);
+      expect(rejectedArbitraryScript.body["ok"]).toBe(false);
+    } finally {
+      await new Promise<void>((resolve) =>
+        bridge.server.close(() => resolve()),
+      );
+      await new Promise<void>((resolve) => devServer.close(() => resolve()));
+    }
+  });
+
   it("serves N simultaneously-mounted overview frames independently: concurrent registration, live-edit fetch, proxied asset requests, and HMR upgrades never let one frame starve or overwrite another", async () => {
     const root = tmpDir();
     const devPort = await freePort();

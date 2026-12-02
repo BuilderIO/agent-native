@@ -49,6 +49,7 @@ import {
   cloneCanvasFrameGeometry,
   getCanvasFrameGeometry,
 } from "../design-data-geometry-utils";
+import { LOCALHOST_WRITE_EXTENSIONS } from "../editor-constants";
 import {
   buildSignInHrefForDesignIntent,
   samePlainData,
@@ -56,7 +57,10 @@ import {
 import { getLocalhostRouteSourceFile } from "../editor-state";
 import { getBodyInlineStyles } from "../html-layer-positioning";
 import { hasScopedLayerState } from "../layer-state-scope";
-import { deriveStatePreviewTarget } from "../pending-edits";
+import {
+  deriveStatePreviewTarget,
+  resolveOverviewScreenSourceType,
+} from "../pending-edits";
 import {
   measurePositionCoordinateContext,
   positionCoordinateRenderOffsetForWindow,
@@ -81,6 +85,7 @@ import type { EditorLayoutAndStructure } from "./use-editor-layout-and-structure
 import type { EditorLiveEditsAndPresence } from "./use-editor-live-edits-and-presence";
 import type { EditorSelectionAndStyles } from "./use-editor-selection-and-styles";
 import type { EditorToolsAndVectors } from "./use-editor-tools-and-vectors";
+import { useInteractCapture } from "./use-interact-capture";
 
 function readRenderedLayerInfo(
   owner: {
@@ -201,6 +206,7 @@ export function useEditorLayerActions({
     id,
     isSignedIn,
     queryClient,
+    mode,
     setMode,
     setActiveTool,
     viewMode,
@@ -251,6 +257,7 @@ export function useEditorLayerActions({
     applyMarqueeSelectionChange,
     design,
     canEditDesign,
+    canCommentDesign,
     canEditLiveScreens,
     renameScreenMutation,
   } = editorGenerationAndAccess;
@@ -266,6 +273,7 @@ export function useEditorLayerActions({
     boardFileIdRef,
     overviewScreens,
     updateLiveScreenSnapshotContent,
+    handleScreenRuntimeLayerSnapshot,
   } = editorFilesAndSaving;
   const {
     handleGeometryCommit,
@@ -305,14 +313,19 @@ export function useEditorLayerActions({
     handleStyleChange,
     canvasContextMenuRef,
   } = editorSelectionAndStyles;
-  const { setRuntimeStructureDeleteRequest, getActiveFileSelectedNodeIds } =
-    editorLayoutAndStructure;
+  const {
+    setRuntimeStructureDeleteRequest,
+    getActiveFileSelectedNodeIds,
+    viewSettings,
+    showComments,
+  } = editorLayoutAndStructure;
   const {
     setRuntimeStructureMoveRequest,
     runtimeStructureMoveRevisionRef,
     setRuntimeLayerRenameRequest,
   } = editorEditCommands;
   const {
+    codeLayerModelsByFile,
     codeLayerOwnerByNodeId,
     effectiveCodeLayerState,
     visualScreenFileIds,
@@ -652,16 +665,24 @@ export function useEditorLayerActions({
     activeScreenRouteSourceFile,
     activeOverviewScreen?.url,
   ]);
+  const activeLocalhostWriteExtension = (
+    activeLocalhostRelPath?.match(/\.[^.]+$/)?.[0] ?? ""
+  ).toLowerCase();
+  const activeLocalhostWritablePath = LOCALHOST_WRITE_EXTENSIONS.has(
+    activeLocalhostWriteExtension,
+  )
+    ? activeLocalhostRelPath
+    : undefined;
   const activeLocalhostSourceSnapshot = activeFile?.id
     ? liveScreenSnapshotsById[activeFile.id]
     : undefined;
   const currentLocalhostPreviewUrl = activeOverviewScreen?.url;
-  const activeLocalhostSourceSnapshotHtml =
-    activeLocalhostSourceSnapshot &&
+  const activeLocalhostWriteSnapshot =
     currentLocalhostPreviewUrl &&
-    activeLocalhostSourceSnapshot.url === currentLocalhostPreviewUrl
-      ? activeLocalhostSourceSnapshot.html
+    activeLocalhostSourceSnapshot?.url === currentLocalhostPreviewUrl
+      ? activeLocalhostSourceSnapshot
       : undefined;
+  const activeLocalhostSourceSnapshotHtml = activeLocalhostWriteSnapshot?.html;
 
   const fileIdSet = new Set(files.map((f) => f.id));
   const selectedDomLayerIds = selectedLayerIds.filter(
@@ -1105,6 +1126,7 @@ export function useEditorLayerActions({
         currentSelectedIds?: string[];
         id: string;
         range: boolean;
+        preserveMode?: boolean;
       },
     ) => {
       if (!sameStringIds(selectedLayerIdsStateRef.current, ids)) {
@@ -1575,8 +1597,39 @@ export function useEditorLayerActions({
     },
     [boardFileId, handleScreenElementMarqueeSelect],
   );
+  const interactCapture = useInteractCapture({
+    t,
+    designId: id,
+    interactActive: mode === "interact",
+    singleScreenView: viewMode === "single",
+    activeScreen: activeOverviewScreen
+      ? {
+          ...activeOverviewScreen,
+          sourceType: resolveOverviewScreenSourceType(
+            activeOverviewScreen,
+            designSourceType,
+          ),
+        }
+      : null,
+    canEditDesign,
+    canComment: canCommentDesign,
+    commentsHidden: viewSettings.commentsHidden,
+    showComments,
+    getFileModel: (fileId) =>
+      codeLayerModelsByFile.find((model) => model.fileId === fileId) ?? null,
+    selectLayer: (layerId) =>
+      handleLayerSelectionChange([layerId], {
+        additive: false,
+        id: layerId,
+        range: false,
+        preserveMode: true,
+      }),
+    setActiveFileId,
+    onRuntimeLayerSnapshot: handleScreenRuntimeLayerSnapshot,
+  });
 
   return {
+    interactCapture,
     publishWaitlistJoined,
     joiningPublishWaitlist,
     publishWaitlistError,
@@ -1608,6 +1661,9 @@ export function useEditorLayerActions({
     addLocalhostScreenFallbackPaths,
     handleAddScreenAffordance,
     activeLocalhostRelPath,
+    activeLocalhostWritablePath,
+    activeLocalhostWriteExtension,
+    activeLocalhostWriteSnapshot,
     activeLocalhostSourceSnapshotHtml,
     selectedDomLayerIds,
     selectedActiveFileNodeIds,

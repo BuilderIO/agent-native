@@ -6,7 +6,10 @@ import {
 } from "@agent-native/core/client/hooks";
 import { useFormatters } from "@agent-native/core/client/i18n";
 import { useFileUploadStatus } from "@agent-native/core/client/uploads";
-import { pinCodeLayerDocuments } from "@shared/code-layer";
+import {
+  pinCodeLayerDocuments,
+  releaseCodeLayerEditor,
+} from "@shared/code-layer";
 import { extractProps } from "@shared/component-model";
 import { normalizeScreenHtml } from "@shared/screen-annotation";
 import {
@@ -1309,7 +1312,6 @@ export function useEditorSourceAndSync({
         : { html: activeContent },
       ...recentLayerModelFileIdsRef.current.map(documentForScreen),
     ]);
-    return () => pinCodeLayerDocuments(projectionPinOwner, []);
   }, [
     activeContent,
     activeFile?.id,
@@ -1318,6 +1320,10 @@ export function useEditorSourceAndSync({
     getProjectionContentForScreen,
     projectionPinOwner,
   ]);
+  useEffect(
+    () => () => releaseCodeLayerEditor(projectionPinOwner),
+    [projectionPinOwner],
+  );
   useEffect(() => {
     shouldPreserveBlockedOverviewLayerSelectionRef.current = (
       screenId: string,

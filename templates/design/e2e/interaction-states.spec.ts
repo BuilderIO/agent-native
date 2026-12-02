@@ -263,7 +263,7 @@ test("in Interact mode saved state rules follow real hover, click focus, keyboar
     .click();
   await expect(
     app.page.locator(
-      "[data-design-interact-floating-bar] [data-design-interact-route]",
+      "[data-design-bottom-toolbar] [data-design-interact-route]",
     ),
   ).toBeVisible();
   const alpha = app.node("alpha");
