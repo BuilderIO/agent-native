@@ -327,6 +327,36 @@ describe("upload-image idempotency receipts", () => {
     );
   });
 
+  it("keeps an expired committed receipt as the explicit-delete handle", async () => {
+    const now = Date.now();
+    mocks.appStateListByKeyPrefix.mockResolvedValue([
+      {
+        key: "file-upload-receipt:fig-import:image-1",
+        sessionId: "owner@example.com",
+        value: {
+          expiresAt: now - 1,
+          filename: "figma-image.png",
+          id: "asset-1",
+          provider: "builder",
+          status: "committed",
+          url: "https://cdn.builder.io/asset-1.png",
+        },
+      },
+    ]);
+
+    await expect(
+      runUploadReceiptCleanupOnce({ force: true, now }),
+    ).resolves.toMatchObject({
+      deleted: 0,
+      failed: 0,
+      released: 0,
+      scanned: 1,
+    });
+
+    expect(mocks.appStateCompareAndSet).not.toHaveBeenCalled();
+    expect(mocks.deleteUploadedFile).not.toHaveBeenCalled();
+  });
+
   it("commits a short-lived legacy staged receipt without deleting the provider object", async () => {
     const now = Date.now();
     mocks.appStateListByKeyPrefix.mockResolvedValue([

@@ -395,17 +395,11 @@ export async function runUploadReceiptCleanupOnce(options?: {
       failed += 1;
       continue;
     }
+    // The committed receipt is the only handle for an explicit delete.
+    if (receipt.status === "committed") continue;
     if (receipt.expiresAt > now) continue;
 
     if (receipt.status === "pending") {
-      if (
-        await appStateCompareAndSet(row.sessionId, row.key, row.value, null)
-      ) {
-        released += 1;
-      }
-      continue;
-    }
-    if (receipt.status === "committed") {
       if (
         await appStateCompareAndSet(row.sessionId, row.key, row.value, null)
       ) {
@@ -604,8 +598,8 @@ function uploadNotConfiguredError(): string {
 export default defineAction({
   description:
     "Upload an image to the configured file-upload provider (Builder.io by default) and return a hosted CDN URL. " +
-    "With `idempotencyKey`, retries reuse the existing URL only while its receipt exists, so the key is not idempotent indefinitely. A staged receipt transitions after 24h; receipt expiry never deletes the image, and no release is required to retain it. " +
-    'Pass `cleanup: "delete"` with the key to request deletion of the uploaded image, or `cleanup: "release"` to commit the receipt early. ' +
+    "With `idempotencyKey`, retries reuse the existing URL while its receipt exists. A staged receipt auto-commits after 24h without deleting the image; committed receipts, and so the retry key, stay available until explicit deletion, and no release is required to keep the image. " +
+    'Pass `cleanup: "delete"` with the key to request deletion of the uploaded image (a provider failure leaves the delete queued for retry), or `cleanup: "release"` to commit the receipt early. ' +
     "Use this to turn a base64 data URL, a chat-attached image, or a transient remote URL into a hosted URL that " +
     'can be embedded in <img src="...">, slide HTML, documents, or shared with other apps. Returns storage setup guidance when no provider is configured.',
   schema: z
@@ -635,7 +629,7 @@ export default defineAction({
         .max(200)
         .optional()
         .describe(
-          "Optional retry key. Reusing the same key returns the existing URL while its receipt exists instead of uploading again. A staged receipt transitions after 24h, and once the receipt is gone the key no longer replays. Receipt expiry does not delete the image.",
+          "Optional retry key. Reusing the same key returns the existing URL while its receipt exists instead of uploading again. A staged receipt auto-commits after 24h without deleting the image, and committed receipts keep the key replayable until explicit `cleanup: \"delete\"`. No release is required to keep the image.",
         ),
       cleanup: z
         .enum(["delete", "release"])
