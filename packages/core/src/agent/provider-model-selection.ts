@@ -40,12 +40,15 @@ import {
   putUserSetting,
 } from "../settings/index.js";
 import {
+  currentBuilderSupportedModels,
+  refreshBuilderModelCatalog,
+} from "./engine/builder-model-catalog.js";
+import {
   isCustomOpenAiBaseUrl,
   OLLAMA_BASE_URL_ENV_VAR,
   OPENAI_BASE_URL_ENV_VAR,
 } from "./engine/openai-compatible-endpoint.js";
 import { PROVIDER_ENV_META } from "./engine/provider-env-vars.js";
-import { BUILDER_MODEL_CONFIG } from "./model-config.js";
 import { upgradeModelForProvider } from "./model-version.js";
 
 export const PROVIDER_MODEL_SELECTION_KEY_PREFIX = "agent-provider-models";
@@ -146,7 +149,7 @@ export function providerForEngineName(
 export function recommendedProviderModels(
   provider: ProviderModelSelectionProvider,
 ): readonly string[] {
-  if (provider === "builder") return BUILDER_MODEL_CONFIG.supportedModels;
+  if (provider === "builder") return currentBuilderSupportedModels();
   return (
     AGENT_PROVIDER_CATALOG.find((option) => option.id === provider)
       ?.supportedModels ?? []
@@ -199,7 +202,7 @@ export function normalizeSelectedModels(
     ),
   ];
   if (provider === "builder") {
-    const catalog = new Set<string>(BUILDER_MODEL_CONFIG.supportedModels);
+    const catalog = new Set<string>(currentBuilderSupportedModels());
     const unknown = normalized.filter((id) => !catalog.has(id));
     if (unknown.length > 0) {
       throw new ProviderModelSelectionError(
@@ -355,11 +358,7 @@ function parseRow(
     ...customModelMetadata,
     models:
       provider === "builder"
-        ? currentModels.filter((model) =>
-            (
-              BUILDER_MODEL_CONFIG.supportedModels as readonly string[]
-            ).includes(model),
-          )
+        ? currentModels.filter((model) => supportedModels.includes(model))
         : currentModels,
     ...(typeof stored.updatedAt === "number" &&
     Number.isFinite(stored.updatedAt)
@@ -396,6 +395,7 @@ export async function readProviderModelSelection(
   provider: ProviderModelSelectionProvider,
   scope: ProviderModelSelectionScope,
 ): Promise<ProviderModelSelectionRow> {
+  if (provider === "builder") await refreshBuilderModelCatalog();
   const scopeId = scopeIdFor(ctx, scope);
   const key = providerModelSelectionSettingsKey(provider);
   const stored =
@@ -438,6 +438,7 @@ export async function writeProviderModelSelection(
   models: readonly unknown[],
 ): Promise<ProviderModelSelectionRow> {
   await assertMayWriteProviderModelSelection(ctx, scope);
+  if (provider === "builder") await refreshBuilderModelCatalog();
   const preserveCustomModels = await preserveCustomModelsForScope(
     provider,
     scope,

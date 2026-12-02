@@ -34,6 +34,7 @@ import {
 import { isInBackgroundFunctionRuntime } from "../durable-background.js";
 import { BUILDER_MODEL_CONFIG } from "../model-config.js";
 import { getBuilderGatewayRequestHeaders } from "./builder-gateway-headers.js";
+import { currentBuilderSupportedModels } from "./builder-model-catalog.js";
 import {
   gatewayVisitorFacingError,
   LLM_MISSING_CREDENTIALS_ERROR_CODE,
@@ -205,7 +206,9 @@ class BuilderEngine implements AgentEngine {
   readonly name = "builder";
   readonly label = "Builder.io Gateway";
   readonly defaultModel = BUILDER_DEFAULT_MODEL;
-  readonly supportedModels = BUILDER_SUPPORTED_MODELS;
+  get supportedModels(): readonly string[] {
+    return currentBuilderSupportedModels();
+  }
   readonly capabilities = BUILDER_CAPABILITIES;
   readonly supportsPrivateContent = true;
 

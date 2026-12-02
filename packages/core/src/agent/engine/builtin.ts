@@ -21,8 +21,8 @@ import {
   createBuilderEngine,
   BUILDER_CAPABILITIES,
   BUILDER_DEFAULT_MODEL,
-  BUILDER_SUPPORTED_MODELS,
 } from "./builder-engine.js";
+import { currentBuilderSupportedModels } from "./builder-model-catalog.js";
 import { createChatGPTSubscriptionEngine } from "./chatgpt-subscription-engine.js";
 import {
   registerAgentEngine,
@@ -76,7 +76,9 @@ function builtinEngineEntries(): AgentEngineEntry[] {
         "Managed LLM access via Builder.io — Claude, GPT, Gemini, and more through a single connection.",
       capabilities: BUILDER_CAPABILITIES,
       defaultModel: BUILDER_DEFAULT_MODEL,
-      supportedModels: BUILDER_SUPPORTED_MODELS,
+      get supportedModels() {
+        return currentBuilderSupportedModels();
+      },
       requiredEnvVars: ["BUILDER_PRIVATE_KEY", "BUILDER_PUBLIC_KEY"],
       alternateRequiredEnvVars: [
         {

@@ -1,6 +1,6 @@
 import path from "node:path";
 
-import { afterAll, inject } from "vitest";
+import { afterAll, inject, vi } from "vitest";
 
 import { isolateUserHome } from "./vitest.isolated-home";
 
@@ -47,3 +47,17 @@ if (!process.env.DATABASE_URL && poolId) {
 for (const name of ["FUSION_ENVIRONMENT", "FUSION_POD_UID"]) {
   delete process.env[name]; // guard:allow-env-mutation — a Builder cloud dev container sets these, which turns off loopback trust; specs that need them stub them
 }
+
+vi.mock(
+  "./src/agent/engine/builder-model-catalog.js",
+  async (importOriginal) => {
+    const actual =
+      await importOriginal<
+        typeof import("./src/agent/engine/builder-model-catalog.js")
+      >();
+    return {
+      ...actual,
+      refreshBuilderModelCatalog: async () => actual.getBuilderModelCatalog(),
+    };
+  },
+);

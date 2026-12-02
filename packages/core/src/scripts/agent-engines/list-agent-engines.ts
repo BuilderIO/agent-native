@@ -6,6 +6,10 @@ import {
   resolveDefaultAgentEngineAuthority,
 } from "../../agent/default-agent-engine.js";
 import { resolveDefaultAgentEngineModel } from "../../agent/engine-status.js";
+import {
+  getBuilderModelCatalog,
+  refreshBuilderModelCatalog,
+} from "../../agent/engine/builder-model-catalog.js";
 import { listChatGPTSubscriptionModels } from "../../agent/engine/chatgpt-subscription-engine.js";
 import {
   listAgentEngines,
@@ -81,7 +85,7 @@ async function readSavedKeyRejections(
 
 export async function run(args: Record<string, string> = {}): Promise<string> {
   registerBuiltinEngines();
-
+  await refreshBuilderModelCatalog();
   const availableEngines = listAgentEngines();
   const requestEmail = getRequestUserEmail();
   const chatGPTLabEnabled =
@@ -295,6 +299,9 @@ export async function run(args: Record<string, string> = {}): Promise<string> {
             : applyProviderModelSelection(e.supportedModels, modelSelection),
         ...(e.name === CHATGPT_SUBSCRIPTION_ENGINE_NAME && chatGPTCatalog
           ? { modelDisplayNames: chatGPTCatalog.modelDisplayNames }
+          : {}),
+        ...(e.name === "builder"
+          ? { modelCatalogSource: getBuilderModelCatalog().source }
           : {}),
         recommendedModels:
           e.name === CHATGPT_SUBSCRIPTION_ENGINE_NAME
