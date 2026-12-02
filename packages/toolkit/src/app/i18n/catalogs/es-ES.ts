@@ -140,6 +140,10 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.summaryExpired":
     "Aún no hay ningún resumen. Puedes volver a intentarlo, aunque el agente podría seguir trabajando.",
   "onboarding.back": "Atrás",
+  "onboarding.authSocialSignInLabel":
+    "Configurar el inicio de sesión social en el host",
+  "onboarding.authSocialSignInDescription":
+    "Define GOOGLE_SIGN_IN_CLIENT_ID y GOOGLE_SIGN_IN_CLIENT_SECRET, o GOOGLE_CLIENT_ID y GOOGLE_CLIENT_SECRET, para iniciar sesión con Google. Define GITHUB_CLIENT_ID y GITHUB_CLIENT_SECRET para iniciar sesión con GitHub.",
   "onboarding.chooseRole": "Elige tu rol",
   "onboarding.customizeRole": "Personalicemos esto para ti.",
   "onboarding.roleQuestion": "¿Qué describe mejor tu función?",
@@ -3956,9 +3960,9 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.modelDescription.auto": "Usa el modelo predeterminado",
   "composer.modelDescription.claude-opus-5-5":
     "El modelo Claude más capaz para trabajo complejo",
-  "composer.modelDescription.gpt-6-1-sol":
+  "composer.modelDescription.gpt-6-2-sol":
     "El modelo GPT más capaz para razonamiento complejo",
-  "composer.modelDescription.gemini-3-1-pro":
+  "composer.modelDescription.gemini-4-carbon":
     "El modelo Gemini más capaz para trabajo complejo",
   "composer.modelDescription.claude-sonnet-5-5":
     "Velocidad y capacidad equilibradas para el trabajo diario",
@@ -3968,7 +3972,7 @@ const messages: ToolkitAgentChatTranslation = {
     "El modelo Claude más rápido para tareas rápidas",
   "composer.modelDescription.gpt-6-luna":
     "Modelo GPT rápido y económico para tareas diarias",
-  "composer.modelDescription.gemini-3-8-flash":
+  "composer.modelDescription.gemini-4-hydrogen":
     "Modelo Gemini rápido para tareas diarias",
   "composer.modelDescription.gpt-5-4-mini":
     "Modelo GPT pequeño y de bajo coste",

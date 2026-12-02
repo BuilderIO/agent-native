@@ -2826,7 +2826,7 @@ enabled: true`,
     ).resolves.toBe(Date.parse("2026-11-20T18:00:00.000Z"));
   });
 
-  it("does not stay awake for due runs the sweep would skip", async () => {
+  it("wakes immediately to pause scheduled jobs with missing instructions", async () => {
     resourceListAllOwnersMock.mockResolvedValueOnce([
       {
         ...job("jobs/empty.md", ""),
@@ -2848,6 +2848,15 @@ appId: calendar
 ---
 `,
       },
+    ]);
+
+    await expect(
+      nextRecurringJobWakeAt({ appId: "calendar" }, now),
+    ).resolves.toBe(now);
+  });
+
+  it("waits until the identity failure retry is due", async () => {
+    resourceListAllOwnersMock.mockResolvedValueOnce([
       job(
         "jobs/owner-gone.md",
         `schedule: "0 9 * * *"

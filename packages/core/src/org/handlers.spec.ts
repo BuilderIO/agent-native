@@ -158,6 +158,7 @@ import {
   removeMemberHandler,
   retryPendingFederatedRemovalHandler,
   acceptInvitationHandler,
+  listInvitationsHandler,
   cancelInvitationHandler,
   createInvitationHandler,
   joinByDomainHandler,
@@ -614,6 +615,58 @@ describe("org handlers", () => {
       ),
     ).rejects.toMatchObject({ statusCode: 409 });
     expect(mockExecute).toHaveBeenCalledTimes(1);
+  });
+
+  it("returns pending invitations only to organization owners and admins", async () => {
+    const invitation = {
+      id: "invite-1",
+      email: "invited@example.test",
+      invitedBy: "owner@example.test",
+      createdAt: 123,
+      status: "pending",
+      role: "member",
+      appRoles: { design: ["editor"] },
+    };
+    mockExecute.mockResolvedValue({
+      rows: [
+        {
+          id: invitation.id,
+          email: invitation.email,
+          invitedBy: invitation.invitedBy,
+          createdAt: invitation.createdAt,
+          status: invitation.status,
+          role: invitation.role,
+          appRolesJson: JSON.stringify(invitation.appRoles),
+        },
+      ],
+    });
+
+    mockGetOrgContext.mockResolvedValue({
+      email: "member@example.test",
+      orgId: "org-1",
+      orgName: "Example",
+      role: "member",
+    });
+    await expect(
+      listInvitationsHandler(makeEvent("/_agent-native/org/invitations")),
+    ).resolves.toEqual({ invitations: [] });
+    expect(mockExecute).not.toHaveBeenCalled();
+
+    for (const role of ["owner", "admin"] as const) {
+      mockExecute.mockClear();
+      mockGetOrgContext.mockResolvedValue({
+        email: `${role}@example.test`,
+        orgId: "org-1",
+        orgName: "Example",
+        role,
+      });
+
+      await expect(
+        listInvitationsHandler(makeEvent("/_agent-native/org/invitations")),
+      ).resolves.toEqual({ invitations: [invitation] });
+      expect(mockExecute).toHaveBeenCalledTimes(1);
+      expect(mockExecute.mock.calls[0][0].args).toEqual(["org-1"]);
+    }
   });
 
   it("refuses email-derived membership before verification", async () => {

@@ -36,7 +36,7 @@ import {
   type WorkspaceAppFrameView,
 } from "../lib/workspace-app-frame-view";
 import {
-  isWorkspaceAppHostPageUrl,
+  isSameOriginWorkspaceApp,
   isWorkspaceSsoApp,
   isDispatchWorkspaceAppId,
   navigateToWorkspaceApp,
@@ -140,7 +140,7 @@ export function usePrefetchChatFirstEmbedSession(): (
   return useCallback(
     (app, embedPath) => {
       if (typeof window === "undefined" || !embedPath.startsWith("/")) return;
-      if (isWorkspaceAppHostPageUrl(app, window.location.origin)) return;
+      if (isSameOriginWorkspaceApp(app, window.location.origin)) return;
       if (shouldOpenWorkspaceAppInTopWindow()) return;
       if (workspaceSsoEnabled && isWorkspaceSsoApp(app)) return;
       const input = buildChatFirstEmbedSessionInput(app.id, embedPath);
@@ -538,11 +538,11 @@ export function WorkspaceAppFrame({
     skipActionQueryInvalidation: true,
     timeoutMs: EMBED_SESSION_TIMEOUT_MS,
   });
-  const isHostPageUrl = isWorkspaceAppHostPageUrl(
+  const isSameOriginMount = isSameOriginWorkspaceApp(
     app,
     typeof window === "undefined" ? undefined : window.location.origin,
   );
-  const appUrl = isHostPageUrl ? null : (app.url ?? null);
+  const appUrl = app.url ?? null;
   const appHref = workspaceAppHref({
     id: app.id,
     name: app.name,
@@ -578,8 +578,8 @@ export function WorkspaceAppFrame({
   // the token the app answered none of 16 action calls with 200 and rendered its
   // failure copy; framed directly it answered all 16.
   // Keep the embedded presentation without the credential.
-  const hostPageDirectUrl = useMemo(() => {
-    if (!isHostPageUrl) return null;
+  const sameOriginDirectUrl = useMemo(() => {
+    if (!isSameOriginMount) return null;
     const targetPath = framePath;
     const href =
       targetPath !== undefined
@@ -592,14 +592,14 @@ export function WorkspaceAppFrame({
     // batching, and the plain app URL is what the existing direct fallback
     // already loads when a mint fails.
     return href || null;
-  }, [app.path, appHref, appUrl, framePath, isHostPageUrl]);
+  }, [app.path, appHref, appUrl, framePath, isSameOriginMount]);
 
   const embedInput = useMemo<EmbedSessionInput | null>(() => {
     if (framePath !== undefined) {
       return buildChatFirstEmbedSessionInput(app.id, framePath);
     }
     if (!appHref) return null;
-    if (isHostPageUrl) {
+    if (isSameOriginMount) {
       return buildChatFirstEmbedSessionInput(
         app.id,
         workspaceAppTargetPath({ homePath: app.homePath ?? null }),
@@ -610,7 +610,7 @@ export function WorkspaceAppFrame({
       ...(appUrl?.trim() ? { url: appHref } : { path: appHref }),
       chrome: "minimal",
     };
-  }, [app.homePath, app.id, appHref, appUrl, framePath, isHostPageUrl]);
+  }, [app.homePath, app.id, appHref, appUrl, framePath, isSameOriginMount]);
 
   useEffect(() => {
     if (openInTopWindow && useWorkspaceSso && embedInput) {
@@ -645,21 +645,24 @@ export function WorkspaceAppFrame({
     setLoadedDocument(null);
     observedPath.current = null;
     childBrowserTabClaim.current = null;
-    if (hostPageDirectUrl && (!openInTopWindow || topWindowNavigationFailed)) {
+    if (
+      sameOriginDirectUrl &&
+      (!openInTopWindow || topWindowNavigationFailed)
+    ) {
       if (claimBrowserTab) {
-        const url = new URL(hostPageDirectUrl, window.location.href);
+        const url = new URL(sameOriginDirectUrl, window.location.href);
         const id = crypto.randomUUID();
         url.searchParams.set(DISPATCH_CHILD_BROWSER_TAB_PARAM, id);
         childBrowserTabClaim.current = { startUrl: url.href, id };
         setEmbedUrl(url.href);
       } else {
-        setEmbedUrl(hostPageDirectUrl);
+        setEmbedUrl(sameOriginDirectUrl);
       }
       setEmbedError(null);
       setIsDirectFallback(false);
       return;
     }
-    if (hostPageDirectUrl) return;
+    if (sameOriginDirectUrl) return;
     const useTopWindowSso = openInTopWindow && useWorkspaceSso && !!embedInput;
     if (
       !embedInput ||
@@ -745,7 +748,7 @@ export function WorkspaceAppFrame({
     createWorkspaceSsoEmbedSession.mutateAsync,
     embedInput,
     framePath,
-    hostPageDirectUrl,
+    sameOriginDirectUrl,
     embedAttempt,
     openInTopWindow,
     navigateToTopWindow,
@@ -819,7 +822,7 @@ export function WorkspaceAppFrame({
       return;
     }
     if (
-      hostPageDirectUrl &&
+      sameOriginDirectUrl &&
       navigateSameOriginWorkspaceApp(target, app.path, url)
     ) {
       finishNavigation(requestedPath, true);
@@ -850,7 +853,7 @@ export function WorkspaceAppFrame({
     appUrl,
     completedNavigation,
     embedUrl,
-    hostPageDirectUrl,
+    sameOriginDirectUrl,
     loadedDocument,
     requestedPathAccepted,
     openInTopWindow,

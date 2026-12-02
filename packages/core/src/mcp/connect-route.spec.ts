@@ -662,7 +662,9 @@ describe("handleMcpConnect", () => {
       getSessionMock.mockResolvedValue({ email: "u@example.com" });
       const res = await handleMcpConnect(ev({ acceptLanguage: "es-ES" }), "/");
       const body = await res.text();
-      expect(body).toContain("Haz clic en Añadir a Claude.");
+      expect(body).toContain(
+        "Selecciona Añadir a Claude para abrir Connectors.",
+      );
       expect(body).not.toContain("Click Add to Claude.");
       expect(body).toContain("Tu URL de MCP");
       expect(body).toContain("Conexiones existentes");
@@ -705,7 +707,9 @@ describe("handleMcpConnect", () => {
         "/",
       );
       const body = await res.text();
-      expect(body).toContain("Haz clic en Añadir a Claude.");
+      expect(body).toContain(
+        "Selecciona Añadir a Claude para abrir Connectors.",
+      );
       expect(body).not.toContain("Click Add to Claude.");
       expect(body).toContain('<html lang="es-ES" dir="ltr">');
     });
