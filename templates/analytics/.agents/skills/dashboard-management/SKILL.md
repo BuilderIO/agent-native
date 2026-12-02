@@ -236,9 +236,11 @@ read and paid for but never stored. Every post kept is stored as an `x` item
 with `relevance` `counted` or `not_counted` and `metadata.countedBy`; each
 account is an `x` item with `relevance` `account` whose metadata holds its
 newest-read mark (`sinceId`, `sinceAt`, or the `startTime` of an unfinished
-first read) and, in `coveredRunId`, the newest successful run that covered it,
-written only as that run succeeds. The X panels read only the accounts the
-newest successful `x` run covered, so a failed or stopped run never changes
+first read) and, in `coveredRunId`, the newest successful run that finished
+reading it (back to the mark or the read's start, to the end of its timeline,
+or to the 40-page limit), written only as that run succeeds. The X panels read
+only the accounts the newest successful `x` run covered, so a failed or
+stopped run, or one that stopped partway through an account, never changes
 what they show. Only counted posts get `x_views`, `x_likes`, `x_reposts`,
 `x_replies`, `x_quotes`, `x_bookmarks` and `x_age_hours` snapshots (from
 TwitterAPI.io's `viewCount`, `likeCount`, `retweetCount`, `replyCount`,
@@ -261,7 +263,8 @@ TwitterAPI.io bills $0.15 per 1,000 posts ($0.00015 a post) and up to $0.00018
 an account lookup, at least one post's worth a request, so an empty page still
 costs one post. Before each request a run reserves the request's most in its
 `cost_usd` (21 posts for a timeline page, pinned post included), then lowers it
-to what the answer returned, or to nothing when TwitterAPI.io refused the
+to what the answer returned (for a re-read, every post it asked for, returned
+or not), or to nothing when TwitterAPI.io refused the
 request (401, 402, 403 or 429); any other failure keeps its reservation, since
 it doesn't show what was billed. A 402 means TwitterAPI.io is out of credits
 and stops the run as `cost_limited` (`x_spending_limit_reached`). Runs stop as
@@ -273,7 +276,7 @@ in the last 2 minutes of a UTC month, and each request gives up after 60
 seconds, so its reads are billed in the month that reserved them; the Sources
 table counts the month in UTC whatever the database's time zone. A post
 without all six counts fails the run as `x_fields_missing`. The first run
-reads back 30 days. It stays off until turned on and reports `not_configured`
+reads back 30 days, and a retried first read never reads back further. It stays off until turned on and reports `not_configured`
 without accounts, a counting rule or a key. A changed rule applies only to
 posts read after the change, and a run whose settings change midway keeps the
 pages it saved before and stops as `content_config_changed`.
