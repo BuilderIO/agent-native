@@ -315,27 +315,6 @@ async function settleUploadReceipt(
   return { idempotencyKey, deleted: false };
 }
 
-// Before failed deletes moved to `deleting`, they were requeued as `staged`
-// with a retry-delay expiry; a normal staged receipt is written with the full
-// staged TTL. The stored lifetime tells the two apart without a wall clock;
-// the cutoff is a small multiple of the retry delay so write timing skew does
-// not misclassify, yet it stays far below the staged TTL.
-const LEGACY_STAGED_RETRY_MAX_LIFETIME_MS = UPLOAD_RECEIPT_RETRY_DELAY_MS * 2;
-
-function isLegacyStagedDeleteRetry(
-  receipt: UploadReceipt,
-  row: { updatedAt: number },
-): boolean {
-  if (!Number.isFinite(row.updatedAt)) {
-    fail("Stored image upload receipt has an unreadable updatedAt timestamp.", {
-      statusCode: 500,
-    });
-  }
-  return (
-    receipt.expiresAt - row.updatedAt < LEGACY_STAGED_RETRY_MAX_LIFETIME_MS
-  );
-}
-
 function receiptBelongsToRequest(receipt: UploadReceipt): boolean {
   const owner = requestReceiptOwner();
   return (
@@ -438,10 +417,7 @@ export async function runUploadReceiptCleanupOnce(options?: {
       failed += 1;
       continue;
     }
-    if (
-      receipt.status === "staged" &&
-      !isLegacyStagedDeleteRetry(receipt, row)
-    ) {
+    if (receipt.status === "staged") {
       if (
         await appStateCompareAndSet(row.sessionId, row.key, row.value, {
           ...receipt,
