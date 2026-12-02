@@ -2268,39 +2268,43 @@ export const interactCaptureBridgeScript: string = `"use strict";
       settled = true;
       return found2;
     }
-    function tokenRefs(declarations, found2) {
+    function tokenRefs(declarations) {
+      var found2 = {};
       Array.from(declarations).forEach(function(property) {
         var name = /var\\(\\s*(--(?!_|tw-)[\\w-]+)/.exec(
           declarations.getPropertyValue(property)
         )?.[1];
         if (name) found2[property] = name;
       });
+      return found2;
     }
-    function styleRules(rules, out) {
+    function collectTokenRules(rules, out) {
       Array.from(rules).forEach(function(rule) {
         if (rule instanceof CSSStyleRule) {
-          out.push(rule);
+          var refs = tokenRefs(rule.style);
+          if (Object.keys(refs).length && CSS.supports("selector(" + rule.selectorText + ")")) {
+            out.push({ selector: rule.selectorText, refs });
+          }
         } else if (rule instanceof CSSMediaRule && !window.matchMedia(rule.conditionText).matches) {
           return;
-        } else if (rule instanceof CSSGroupingRule) {
-          styleRules(rule.cssRules, out);
+        }
+        if (rule instanceof CSSGroupingRule) {
+          collectTokenRules(rule.cssRules, out);
         }
       });
     }
-    function readableStyleRules() {
+    function readableTokenRules() {
       var out = [];
       Array.from(document.styleSheets).forEach(function(sheet) {
         if (sheet.href && new URL(sheet.href).origin !== window.location.origin) {
           return;
         }
-        styleRules(sheet.cssRules, out);
+        collectTokenRules(sheet.cssRules, out);
       });
       return out;
     }
     function addDesignSystemMarks(elements, sources) {
-      var rules = readableStyleRules().filter(function(rule) {
-        return rule.cssText.indexOf("var(--") !== -1;
-      });
+      var rules = readableTokenRules();
       Object.entries(elements).forEach(function([nodeId, entry]) {
         var el = sources.get(nodeId);
         if (!el) return;
@@ -2309,9 +2313,11 @@ export const interactCaptureBridgeScript: string = `"use strict";
         if (variant) entry.variant = variant;
         var tokens = {};
         rules.forEach(function(rule) {
-          if (source.matches(rule.selectorText)) tokenRefs(rule.style, tokens);
+          if (source.matches(rule.selector)) Object.assign(tokens, rule.refs);
         });
-        if (source instanceof HTMLElement) tokenRefs(source.style, tokens);
+        if (source instanceof HTMLElement) {
+          Object.assign(tokens, tokenRefs(source.style));
+        }
         if (Object.keys(tokens).length) entry.tokens = tokens;
       });
     }

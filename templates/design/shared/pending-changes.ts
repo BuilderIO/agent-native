@@ -265,6 +265,7 @@ export function dismissPendingChange(
               target,
               name: VARIANT_ATTRIBUTE,
               value: change.before,
+              ...(change.before ? {} : { operation: "remove" as const }),
             }
           : change.before
             ? {

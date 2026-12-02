@@ -44,13 +44,15 @@ describe("resolveFusionCapabilities", () => {
     expect(hasCapability(caps, "deploy")).toBe(false);
   });
 
-  it("token write-back is on for a connected app and off before it connects", () => {
-    expect(hasCapability(resolveFusionCapabilities(true), "writeTokens")).toBe(
-      true,
-    );
-    expect(hasCapability(resolveFusionCapabilities(false), "writeTokens")).toBe(
-      false,
-    );
+  it("token write-back needs both a connected app and an-studio", () => {
+    const writes = (connected: boolean, anStudio: boolean) =>
+      hasCapability(
+        resolveFusionCapabilities(connected, anStudio),
+        "writeTokens",
+      );
+    expect(writes(true, true)).toBe(true);
+    expect(writes(true, false)).toBe(false);
+    expect(writes(false, true)).toBe(false);
   });
 
   it("connected fusion also has indexComponents available", () => {

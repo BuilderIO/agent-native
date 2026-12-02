@@ -23,7 +23,10 @@ const change: PendingChange = {
   scope: "all-copies",
 };
 
-async function openMenu(dismiss: (change: PendingChange) => boolean) {
+async function openMenu(
+  dismiss: (change: PendingChange) => boolean,
+  changes: PendingChange[] = [change],
+) {
   (
     globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
   ).IS_REACT_ACT_ENVIRONMENT = true;
@@ -34,8 +37,8 @@ async function openMenu(dismiss: (change: PendingChange) => boolean) {
     root.render(
       <BuildMenu
         pending={{
-          changes: [change],
-          countsByFrame: { [change.frameId]: 1 },
+          changes,
+          countsByFrame: { [change.frameId]: changes.length },
           status: "ready",
           truncated: false,
           dismiss,
@@ -74,6 +77,17 @@ describe("BuildMenu", () => {
     await clickDismiss();
     expect(dismiss).toHaveBeenCalledWith(change);
     expect(toastError).not.toHaveBeenCalled();
+    await close();
+  });
+
+  it("lists a variant switch with the variant before and after", async () => {
+    const close = await openMenu(
+      vi.fn(() => true),
+      [{ ...change, property: "variant", before: "solid", after: "ghost" }],
+    );
+    expect(document.body.textContent).toContain("variant");
+    expect(document.body.textContent).toContain("solid");
+    expect(document.body.textContent).toContain("ghost");
     await close();
   });
 

@@ -78,6 +78,17 @@ describe("diffFrameAgainstCapture", () => {
         withVariant,
       ),
     ).toEqual([]);
+    const added = withVariant.html.replace(' data-variant="solid"', "");
+    const addedChanges = diffFrameAgainstCapture(
+      { id: "f1", html: withVariant.html },
+      { ...baseline, html: added },
+    );
+    expect(summary(addedChanges)).toEqual([["b", "variant", "", "solid"]]);
+    expect(
+      addedChanges.map((change) =>
+        dismissPendingChange(withVariant.html, change, baseline),
+      )[0],
+    ).not.toContain("data-variant");
   });
 
   it("lists a deleted element and an added one", () => {

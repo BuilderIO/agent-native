@@ -54,13 +54,16 @@ function OptionSelect({
 }
 
 export function DesignSystemSection({
-  variant,
+  variant: capturedVariant,
   tokens,
   onVariantChange,
   onTokenChange,
 }: DesignSystemSectionProps) {
   const t = useT();
   const tokenSource = useDesignColorTokenSource();
+  const variant = VARIANTS.some((v) => v === capturedVariant)
+    ? capturedVariant
+    : undefined;
   const rows = Object.entries(tokens ?? {});
   const hasTokenRows = rows.length > 0;
   useEffect(() => {
@@ -72,11 +75,6 @@ export function DesignSystemSection({
     tokenSource?.tokens.status === "ready"
       ? tokenSource.tokens.tokens.map((token) => token.cssVar)
       : [];
-  const variants =
-    variant && !VARIANTS.some((v) => v === variant)
-      ? [variant, ...VARIANTS]
-      : VARIANTS;
-
   return (
     <section
       className="design-sidebar-section shrink-0"
@@ -94,7 +92,7 @@ export function DesignSystemSection({
               <InspectorGridCell span={20}>
                 <OptionSelect
                   value={variant}
-                  options={variants}
+                  options={VARIANTS}
                   label={t("designEditor.designSystem.variant")}
                   onChange={onVariantChange}
                 />
