@@ -1314,6 +1314,7 @@ interface CommentsSidebarOptions {
   commentAi?: CommentAiController;
   alignToAnchors?: boolean;
   forceVisible?: boolean;
+  pendingFocusHolder?: HTMLElement | null;
   suggestions?: ResourceSuggestion[];
   /** Suggestions an agent's request names that the Page has not loaded yet. */
   awaitedSuggestionIds?: ReadonlySet<string>;
@@ -1441,6 +1442,7 @@ function CommentsSidebarBody({
   commentAi,
   alignToAnchors = true,
   forceVisible = false,
+  pendingFocusHolder,
   suggestions = NO_SUGGESTIONS,
   awaitedSuggestionIds = NO_SUGGESTION_IDS,
   unreadableSuggestionIds = NO_SUGGESTION_IDS,
@@ -2345,6 +2347,22 @@ function CommentsSidebarBody({
     threadPositions,
   ]);
 
+  const pendingFocusHolderRef = useRef(pendingFocusHolder);
+  pendingFocusHolderRef.current = pendingFocusHolder;
+  const refocusAfterFailureRef =
+    useRef<PendingCommentDraft["focus"]["current"]>(null);
+  useEffect(() => {
+    const caret = refocusAfterFailureRef.current;
+    if (pendingSubmitting || !caret) return;
+    refocusAfterFailureRef.current = null;
+    const input = pendingInputRef.current;
+    if (!input || document.activeElement !== pendingFocusHolderRef.current)
+      return;
+    input.focus();
+    if (caret.start !== undefined && caret.end !== undefined)
+      input.setSelection(caret.start, caret.end, caret.direction);
+  }, [pendingSubmitting]);
+
   const pendingFocus = displayedPendingComment?.focus;
   useEffect(() => {
     if (!pendingFocus || presentation !== "inline") return;
@@ -2355,10 +2373,11 @@ function CommentsSidebarBody({
     // takes focus nobody else holds.
     const isNew =
       pendingFocus.current !== null && pendingFocus.current.start === undefined;
-    const heldElsewhere = (node: Node) => {
-      const card = pendingCardRef.current;
-      return !card?.contains(node) && !(card && node.contains(card));
-    };
+    const heldElsewhere = (node: Node) =>
+      node !== document.body &&
+      node !== document.documentElement &&
+      node !== pendingFocusHolderRef.current &&
+      !pendingCardRef.current?.contains(node);
     let movedAway = false;
     const relinquish = (event: FocusEvent) => {
       if (event.target instanceof Node && heldElsewhere(event.target))
@@ -2487,6 +2506,12 @@ function CommentsSidebarBody({
         ? retryOperationId(pendingDraft.draft, clipPayload)
         : undefined;
     const clientOperationId = retryId ?? crypto.randomUUID();
+    const holder = pendingFocusHolderRef.current;
+    const heldCaret =
+      holder && pendingCardRef.current?.contains(document.activeElement)
+        ? (pendingInputRef.current?.getSelection() ?? {})
+        : null;
+    if (holder && heldCaret) holder.focus({ preventScroll: true });
     pendingDraft.beginSubmission(clientOperationId);
     onPendingChange(id, () => ({ submitting: true }));
     setPendingHandoff({ id, operationId: clientOperationId });
@@ -2553,6 +2578,7 @@ function CommentsSidebarBody({
             : null,
         );
         setPendingHandoff(null);
+        refocusAfterFailureRef.current = heldCaret;
       }
       pendingDraft.finishSubmission(clientOperationId);
       if (isCurrentPendingComment) {

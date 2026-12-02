@@ -313,11 +313,7 @@ export function DatabaseCellComments({
                 currentUserEmail={session?.email ?? undefined}
                 currentUserOrgId={session?.orgId ?? undefined}
                 keepOpenRef={keepOpenRef}
-                onPosted={() => {
-                  if (layer?.contains(document.activeElement)) {
-                    layer.focus({ preventScroll: true });
-                  }
-                }}
+                wrapper={layer}
                 onClose={close}
                 onSettled={settle}
                 onOpenRow={(threadId) => {
@@ -345,7 +341,7 @@ function DatabaseCellCommentCard({
   currentUserEmail,
   currentUserOrgId,
   keepOpenRef,
-  onPosted,
+  wrapper,
   onClose,
   onSettled,
   onOpenRow,
@@ -358,7 +354,7 @@ function DatabaseCellCommentCard({
   currentUserEmail?: string;
   currentUserOrgId?: string;
   keepOpenRef: MutableRefObject<boolean>;
-  onPosted: () => void;
+  wrapper: HTMLDivElement | null;
   onClose: () => void;
   onSettled: () => void;
   onOpenRow: (threadId: string) => void;
@@ -502,9 +498,12 @@ function DatabaseCellCommentCard({
           onClose();
           return;
         }
-        onPosted();
+        if (wrapper?.contains(document.activeElement)) {
+          wrapper.focus({ preventScroll: true });
+        }
         setPostedThreadId(threadId);
       }}
+      pendingFocusHolder={wrapper}
       currentUserEmail={currentUserEmail}
       currentUserOrgId={currentUserOrgId}
       canComment={canComment}
