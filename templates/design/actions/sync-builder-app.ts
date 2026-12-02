@@ -16,6 +16,7 @@ import {
   DEFAULT_FUSION_SCREEN_WIDTH,
   upsertFusionScreens,
 } from "../server/lib/fusion-screens.js";
+import { withOwnerBuilderAccess } from "../server/lib/owner-access.js";
 import {
   parseDesignDataBlob,
   readFusionApp,
@@ -99,11 +100,13 @@ export default defineAction({
     }
 
     const ensureStartedAt = Date.now();
-    const container = await ensureFusionContainer({
-      projectId: fusionApp.projectId,
-      branchName: fusionApp.branchName,
-      timeoutMs: 20_000,
-    }).catch((err: unknown) => ({
+    const container = await withOwnerBuilderAccess(designId, () =>
+      ensureFusionContainer({
+        projectId: fusionApp.projectId,
+        branchName: fusionApp.branchName,
+        timeoutMs: 20_000,
+      }),
+    ).catch((err: unknown) => ({
       // Reaching Builder failed (e.g. this caller has no Builder
       // credentials): a failed check, not a failed app.
       status: "error" as const,

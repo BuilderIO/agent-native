@@ -26,6 +26,7 @@ import { ShortcutTooltipContent } from "@/components/design/editor/shortcut-tool
 import { UrlScreenControls } from "@/components/design/editor/UrlScreenControls";
 import { FusionAppEditsMenu } from "@/components/design/FusionAppEditsMenu";
 import { FusionAppMenu } from "@/components/design/FusionAppMenu";
+import { InviteCommenterButton } from "@/components/design/InviteCommenterButton";
 import { KeyboardShortcutsDialog } from "@/components/design/KeyboardShortcutsDialog";
 import { NudgeAmountDialog } from "@/components/design/NudgeAmountDialog";
 import { QuestionFlow } from "@/components/design/QuestionFlow";
@@ -1007,6 +1008,9 @@ export function renderDesignEditorView({
             tunnelUrl={activeOverviewScreen.tunnelUrl}
             liveCollaborationEnabled={liveCollaborationEnabled}
           />
+        ) : null}
+        {anStudioEnabled && fusionApp && design.accessRole === "editor" ? (
+          <InviteCommenterButton designId={id} />
         ) : null}
         <ShareButton
           resourceType="design"
