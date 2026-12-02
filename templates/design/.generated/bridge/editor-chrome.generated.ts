@@ -2905,7 +2905,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       // restyles the whole document, deferred into the next time it scrolls in.
       '@property --agent-native-editor-chrome-scale-x{syntax:"<number>";inherits:false;initial-value:1}@property --agent-native-editor-chrome-scale-y{syntax:"<number>";inherits:false;initial-value:1}@property --agent-native-editor-chrome-line-scale{syntax:"<number>";inherits:false;initial-value:1}' + // A clipped root is a hidden viewport: the wheel reaches a live page in
       // Interact and moves nothing. Interact owns scrolling, so it is released.
-      NATIVE_EDITOR_VIEWPORT_CLIP_RULE + '[data-agent-native-edit-overlay="selection"]{transition:border-width 150ms ease-out}[data-agent-native-empty-text-editing="true"] [data-agent-native-edit-overlay="selection"]{display:none!important}[data-agent-native-text-editing]{outline:none!important;outline-offset:0!important}[data-agent-native-drawn-caret]{caret-color:transparent!important}[data-agent-native-inspector-styling-range] ::selection{background:transparent!important}[data-yield-outer-handles] :is([data-agent-native-edit-handle],[data-agent-native-edge-handle],[data-agent-native-rotate-handle]){pointer-events:none!important}[data-agent-native-edge-handle],[data-agent-native-edit-handle],[data-agent-native-rotate-handle]{transition:width 150ms ease-out,height 150ms ease-out,border-width 150ms ease-out,top 150ms ease-out,bottom 150ms ease-out,left 150ms ease-out,right 150ms ease-out}[data-agent-native-suppress-handle-transition] [data-agent-native-edge-handle],[data-agent-native-suppress-handle-transition] [data-agent-native-edit-handle],[data-agent-native-suppress-handle-transition] [data-agent-native-rotate-handle]{transition:none!important}[data-agent-native-line-endpoint-handle],[data-agent-native-line-endpoint-segment]{display:none}[data-agent-native-line-endpoints]{border-color:transparent!important}[data-agent-native-line-endpoints]>[data-agent-native-edge-handle],[data-agent-native-line-endpoints]>[data-agent-native-edit-handle],[data-agent-native-line-endpoints]>[data-agent-native-rotate-handle],[data-agent-native-line-endpoints]>[data-agent-native-radius-handle]{display:none!important}[data-agent-native-line-endpoints]>[data-agent-native-line-endpoint-handle],[data-agent-native-line-endpoints]>[data-agent-native-line-endpoint-segment]{display:block}[data-agent-native-runtime-locked="true"]{outline:1px dashed rgba(148,163,184,0.9)!important;outline-offset:0!important;cursor:not-allowed!important}[data-agent-native-spacing-line]{position:absolute;display:none;pointer-events:none;border-radius:999px}[data-agent-native-spacing-region]{position:absolute;display:none;box-sizing:border-box;pointer-events:auto;background-size:6px 6px}[data-agent-native-spacing-region][data-orientation="vertical"]{cursor:ew-resize}[data-agent-native-spacing-region][data-orientation="horizontal"]{cursor:ns-resize}';
+      NATIVE_EDITOR_VIEWPORT_CLIP_RULE + '[data-agent-native-edit-overlay="selection"]{transition:border-width 150ms ease-out}[data-agent-native-empty-text-editing="true"] [data-agent-native-edit-overlay="selection"]{display:none!important}[data-agent-native-text-editing]{outline:none!important;outline-offset:0!important}[data-agent-native-drawn-caret]{caret-color:transparent!important}[data-agent-native-inspector-styling-range] ::selection{background:transparent!important}[data-yield-outer-handles] :is([data-agent-native-edit-handle],[data-agent-native-edge-handle],[data-agent-native-rotate-handle]){pointer-events:none!important}[data-agent-native-edit-handle],[data-agent-native-rotate-handle]{transition:width 150ms ease-out,height 150ms ease-out,border-width 150ms ease-out,top 150ms ease-out,bottom 150ms ease-out,left 150ms ease-out,right 150ms ease-out}[data-agent-native-suppress-handle-transition] [data-agent-native-edge-handle],[data-agent-native-suppress-handle-transition] [data-agent-native-edit-handle],[data-agent-native-suppress-handle-transition] [data-agent-native-rotate-handle]{transition:none!important}[data-agent-native-line-endpoint-handle],[data-agent-native-line-endpoint-segment]{display:none}[data-agent-native-line-endpoints]{border-color:transparent!important}[data-agent-native-line-endpoints]>[data-agent-native-edge-handle],[data-agent-native-line-endpoints]>[data-agent-native-edit-handle],[data-agent-native-line-endpoints]>[data-agent-native-rotate-handle],[data-agent-native-line-endpoints]>[data-agent-native-radius-handle]{display:none!important}[data-agent-native-line-endpoints]>[data-agent-native-line-endpoint-handle],[data-agent-native-line-endpoints]>[data-agent-native-line-endpoint-segment]{display:block}[data-agent-native-runtime-locked="true"]{outline:1px dashed rgba(148,163,184,0.9)!important;outline-offset:0!important;cursor:not-allowed!important}[data-agent-native-spacing-line]{position:absolute;display:none;pointer-events:none;border-radius:999px}[data-agent-native-spacing-region]{position:absolute;display:none;box-sizing:border-box;pointer-events:auto;background-size:6px 6px}[data-agent-native-spacing-region][data-orientation="vertical"]{cursor:ew-resize}[data-agent-native-spacing-region][data-orientation="horizontal"]{cursor:ns-resize}';
       (document.head || document.documentElement).appendChild(
         chromeTransitionStyle
       );
@@ -7456,6 +7456,7 @@ export const editorChromeBridgeScript: string = `"use strict";
     );
     transformBadge.style.cssText = "position:fixed;z-index:100000;display:none;pointer-events:none;border:1px solid rgba(255,255,255,0.16);border-radius:4px;background:rgba(24,24,27,0.96);color:rgba(255,255,255,0.96);font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;padding:3px 5px;box-shadow:0 8px 20px rgba(0,0,0,0.28);";
     appendEditorChromeNode(transformBadge);
+    var spacingLabels = {};
     var spacingBadge = document.createElement("div");
     spacingBadge.setAttribute("data-agent-native-spacing-badge", "");
     spacingBadge.setAttribute("data-agent-native-edit-overlay", "spacing-badge");
@@ -7593,7 +7594,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         overlay.style.background = "transparent";
       }
       overlay.querySelectorAll(
-        "[data-agent-native-edit-handle],[data-agent-native-edit-overlay='multi-selection-handle']"
+        "[data-agent-native-edit-handle] > span,[data-agent-native-edit-overlay='multi-selection-handle']"
       ).forEach(function(node) {
         if (!(node instanceof HTMLElement)) return;
         node.style.borderColor = color;
@@ -9099,11 +9100,12 @@ export const editorChromeBridgeScript: string = `"use strict";
       });
     }
     function spacingColor(kind) {
-      return kind === "gap" ? "#ff4fd8" : "var(--design-editor-accent-color)";
+      return kind === "padding" ? "var(--design-editor-accent-color)" : "var(--design-editor-spacing-fuchsia, fuchsia)";
     }
     function spacingFill(kind, orientation) {
-      var tint = kind === "gap" ? "rgba(255, 79, 216, 0.28)" : "rgba(46, 168, 255, 0.24)";
-      var stripe = kind === "gap" ? "rgba(255, 79, 216, 0.58)" : "rgba(46, 168, 255, 0.52)";
+      var color = spacingColor(kind);
+      var tint = "color-mix(in srgb," + color + " 24%,transparent)";
+      var stripe = "color-mix(in srgb," + color + " 56%,transparent)";
       var angle = orientation === "vertical" ? "135deg" : "45deg";
       var scale = chromeLineScale();
       return "repeating-linear-gradient(" + angle + ", " + stripe + " 0 " + 1 * scale + "px, " + tint + " " + 1 * scale + "px " + 4 * scale + "px, transparent " + 4 * scale + "px " + 7 * scale + "px)";
@@ -9113,7 +9115,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       if (!Number.isFinite(rounded)) return 0;
       return Math.max(allowNegative ? -999 : 0, Math.min(999, rounded));
     }
-    var PADDING_HANDLE_HIT_TOLERANCE_BASE = 4;
+    var PADDING_HANDLE_HIT_TOLERANCE_BASE = 6;
     function hitRectForPaddingHandle(line, region, tolerance) {
       if (!line) return region;
       var minX = Math.min(line.x, region.x);
@@ -9179,6 +9181,26 @@ export const editorChromeBridgeScript: string = `"use strict";
         config.side || "",
         config.elementRect || { width: 0, height: 0 }
       ) : roundedRegion;
+      if (config.kind === "padding" || config.kind === "margin") {
+        var axis = config.orientation === "vertical" ? "x" : "y";
+        var extent = axis === "x" ? "width" : "height";
+        var near = config.side === "top" || config.side === "left";
+        var boundary = config.kind === "padding" ? roundedRegion[axis] + (near ? 0 : roundedRegion[extent]) : near ? 0 : config.elementRect[extent];
+        var positive = config.line[axis] + config.line[extent] / 2 > boundary;
+        var band = chromeLineScale();
+        var end = hit[axis] + hit[extent];
+        if (positive) hit[axis] = Math.max(hit[axis], boundary + band);
+        else end = Math.min(end, boundary - band);
+        if (config.kind === "padding" && config.elementRect) {
+          var reach = Math.min(
+            4 * band,
+            config.elementRect[extent] * HANDLE_MAX_INWARD_FRACTION - band
+          );
+          if (positive) end = Math.max(end, boundary + band + reach);
+          else hit[axis] = Math.min(hit[axis], boundary - band - reach);
+        }
+        hit[extent] = Math.max(0, end - hit[axis]);
+      }
       return {
         key: config.key,
         groupKey: config.groupKey || config.key,
@@ -9232,6 +9254,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           makeSpacingHandle({
             key: "padding:top",
             kind: "padding",
+            elementRect: rect,
             property: "paddingTop",
             oppositeProperty: "paddingBottom",
             side: "top",
@@ -9257,6 +9280,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           makeSpacingHandle({
             key: "padding:bottom",
             kind: "padding",
+            elementRect: rect,
             property: "paddingBottom",
             oppositeProperty: "paddingTop",
             side: "bottom",
@@ -9282,6 +9306,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           makeSpacingHandle({
             key: "padding:left",
             kind: "padding",
+            elementRect: rect,
             property: "paddingLeft",
             oppositeProperty: "paddingRight",
             side: "left",
@@ -9307,6 +9332,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           makeSpacingHandle({
             key: "padding:right",
             kind: "padding",
+            elementRect: rect,
             property: "paddingRight",
             oppositeProperty: "paddingLeft",
             side: "right",
@@ -9569,9 +9595,11 @@ export const editorChromeBridgeScript: string = `"use strict";
         x = rect.left + handle.region.x + handle.region.width / 2;
         y = rect.top + handle.region.y + handle.region.height / 2;
       }
-      spacingBadge.textContent = handle.kind === "margin" && handle.valueLabel === "auto" && value === handle.value ? "auto" : String(clampSpacingValue(value, handle.kind === "margin")) + "px";
+      var spacingValue = handle.kind === "margin" && handle.valueLabel === "auto" && value === handle.value ? "auto" : String(clampSpacingValue(value, handle.kind === "margin")) + "px";
       spacingBadge.style.display = "block";
-      spacingBadge.style.background = spacingColor(handle.kind);
+      var label = spacingLabels[handle.kind];
+      spacingBadge.textContent = label ? label + " " + spacingValue : spacingValue;
+      spacingBadge.style.background = "color-mix(in srgb," + spacingColor(handle.kind) + " 65%, black)";
       spacingBadge.style.fontSize = 10 * line + "px";
       spacingBadge.style.padding = 2 * line + "px " + 4 * line + "px";
       spacingBadge.style.borderRadius = 3 * line + "px";
@@ -9621,7 +9649,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       regionNode.style.display = "block";
       regionNode.style.boxSizing = "border-box";
       regionNode.style.pointerEvents = "auto";
-      regionNode.style.zIndex = handle.kind === "padding" ? "3" : handle.kind === "margin" ? "1" : "0";
+      regionNode.style.zIndex = handle.kind === "padding" || handle.kind === "margin" ? "3" : "0";
       regionNode.style.backgroundSize = hatchTile + " " + hatchTile;
       regionNode.style.cursor = handle.orientation === "vertical" ? "ew-resize" : "ns-resize";
       var hitRect = handle.kind === "padding" || handle.kind === "margin" ? handle.hit : handle.region;
@@ -9799,7 +9827,14 @@ export const editorChromeBridgeScript: string = `"use strict";
       var spacingKey = spacingKeyFromTarget(
         e.target && e.target.nodeType === 1 ? e.target : null
       );
-      if (!spacingKey) return;
+      if (!spacingKey) {
+        if (hoveredSpacingHandleKey) {
+          clearSpacingHoverTimer();
+          hoveredSpacingHandleKey = "";
+          updateSpacingOverlay(selectedEl);
+        }
+        return;
+      }
       if (e.altKey) {
         handleShieldPointerMove(e);
         return;
@@ -9807,43 +9842,14 @@ export const editorChromeBridgeScript: string = `"use strict";
       stopNativeInteraction(e);
       activateSpacingHandle(spacingKey);
     }
-    function spacingHandleKeyAtPoint(clientX, clientY) {
-      if (!selectedEl || !document.documentElement.contains(selectedEl)) {
-        return "";
-      }
-      var rect = selectedEl.getBoundingClientRect();
-      var localX = clientX - rect.left;
-      var localY = clientY - rect.top;
-      var keys = Object.keys(spacingHandleStateByKey);
-      for (var i = 0; i < keys.length; i += 1) {
-        var handle = spacingHandleStateByKey[keys[i]];
-        if (!handle) continue;
-        var hit = handle.hit || handle.region;
-        if (!hit) continue;
-        if (localX >= hit.x && localX <= hit.x + hit.width && localY >= hit.y && localY <= hit.y + hit.height) {
-          return handle.key;
-        }
-      }
-      return "";
-    }
-    function spacingRegionFromPoint(clientX, clientY) {
-      var targets = document.elementsFromPoint ? document.elementsFromPoint(clientX, clientY) : [document.elementFromPoint(clientX, clientY)];
-      for (var i = 0; i < targets.length; i += 1) {
-        var target = targets[i];
-        if (!target || target.nodeType !== 1 || !target.closest) continue;
-        var region = target.closest("[data-agent-native-spacing-region]");
-        if (region) return region;
-      }
-      return null;
-    }
     function selectedSpacingSurfaceContainsPoint(clientX, clientY) {
       if (!selectedEl || !document.documentElement.contains(selectedEl))
         return false;
-      var region = spacingRegionFromPoint(clientX, clientY);
-      if (region) {
-        var spacingKey = region.getAttribute ? region.getAttribute("data-spacing-key") : "";
-        if (spacingKey) activateSpacingHandle(spacingKey);
-        setHoverToSelectedElementFromSpacingSurface();
+      var spacingKey = spacingKeyFromTarget(
+        document.elementFromPoint(clientX, clientY)
+      );
+      if (spacingKey) {
+        activateSpacingHandle(spacingKey);
         return true;
       }
       var hit = elementFromEditorPoint(clientX, clientY);
@@ -10215,10 +10221,11 @@ export const editorChromeBridgeScript: string = `"use strict";
     function cornerRadiusHandleKeys(el) {
       if (!el || el.nodeType !== 1) return [];
       var kind = (el.getAttribute("data-an-primitive") || el.getAttribute("data-agent-native-primitive") || "").toLowerCase();
-      if (kind !== "rectangle" && kind !== "polygon" && kind !== "star")
+      if (kind !== "frame" && kind !== "rectangle" && kind !== "polygon" && kind !== "star")
         return [];
       if (!cornerRadiusHasVisiblePaint(el)) return [];
-      if (kind === "rectangle") return ["nw", "ne", "se", "sw"];
+      if (kind === "frame" || kind === "rectangle")
+        return ["nw", "ne", "se", "sw"];
       var path = radiusPathData(el);
       if (!path || path.malformed) return [];
       if (kind === "star") return ["vertex-0"];
@@ -10534,32 +10541,50 @@ export const editorChromeBridgeScript: string = `"use strict";
         var heightNormal = box.height * yLength * sine;
         var discClearance = size / 2 + selectionOverlay.clientLeft + 0.5 * line;
         var clearance = CORNER_HIT_REACH_PX * Math.max(sx, sy) + discClearance;
-        if (Math.min(widthNormal, heightNormal) < 2 * (clearance + size / 2)) {
-          handle.style.display = "none";
-          return;
-        }
-        if (isNewSelectionTarget || !isRadiusHandleVisible || handle.radiusInset === void 0) {
-          var radiusX = radii.x * xLength * sine;
-          var radiusY = radii.y * yLength * sine;
-          var edgeClearance = 5 * Math.max(sx, sy) + discClearance;
-          var desiredInset = Math.max(
-            4 * line * sine,
-            clearance - Math.max(radiusX, radiusY),
-            edgeClearance - Math.min(radiusX, radiusY)
+        if (radiusPrimitiveKind(el) === "frame") {
+          var frameInset = Math.max(
+            clearance,
+            Math.min(radii.x * xLength, radii.y * yLength) * (1 - Math.SQRT1_2)
           );
-          var inset = Math.min(
-            desiredInset,
-            Math.min(widthNormal - radiusX, heightNormal - radiusY) - clearance
+          var frameX = Math.min(frameInset, (widthNormal - size) / 2);
+          var frameY = Math.min(frameInset, (heightNormal - size) / 2);
+          if (Math.min(frameX, frameY) < 5 * line + discClearance || Math.max(frameX, frameY) < clearance) {
+            handle.style.display = "none";
+            return;
+          }
+          targetPoint = radiusLocalBoxPointToViewport(
+            targetGeometry,
+            west ? frameX / (xLength * sine) : box.width - frameX / (xLength * sine),
+            north ? frameY / (yLength * sine) : box.height - frameY / (yLength * sine)
           );
-          handle.radiusInset = {
-            x: Math.max(edgeClearance - radiusX, inset) / (sine * line),
-            y: Math.max(edgeClearance - radiusY, inset) / (sine * line)
-          };
+        } else {
+          if (Math.min(widthNormal, heightNormal) < 2 * (clearance + size / 2)) {
+            handle.style.display = "none";
+            return;
+          }
+          if (isNewSelectionTarget || !isRadiusHandleVisible || handle.radiusInset === void 0) {
+            var radiusX = radii.x * xLength * sine;
+            var radiusY = radii.y * yLength * sine;
+            var edgeClearance = 5 * Math.max(sx, sy) + discClearance;
+            var desiredInset = Math.max(
+              4 * line * sine,
+              clearance - Math.max(radiusX, radiusY),
+              edgeClearance - Math.min(radiusX, radiusY)
+            );
+            var inset = Math.min(
+              desiredInset,
+              Math.min(widthNormal - radiusX, heightNormal - radiusY) - clearance
+            );
+            handle.radiusInset = {
+              x: Math.max(edgeClearance - radiusX, inset) / (sine * line),
+              y: Math.max(edgeClearance - radiusY, inset) / (sine * line)
+            };
+          }
+          var insetX = handle.radiusInset.x * line;
+          var insetY = handle.radiusInset.y * line;
+          targetPoint.x += insetX * signX * matrix.a / xLength + insetY * signY * matrix.c / yLength;
+          targetPoint.y += insetX * signX * matrix.b / xLength + insetY * signY * matrix.d / yLength;
         }
-        var insetX = handle.radiusInset.x * line;
-        var insetY = handle.radiusInset.y * line;
-        targetPoint.x += insetX * signX * matrix.a / xLength + insetY * signY * matrix.c / yLength;
-        targetPoint.y += insetX * signX * matrix.b / xLength + insetY * signY * matrix.d / yLength;
         var overlayBox = borderBoxDimensions(
           window.getComputedStyle(selectionOverlay)
         );
@@ -10599,7 +10624,9 @@ export const editorChromeBridgeScript: string = `"use strict";
       var nextHoveredKey = "";
       if (!readOnly && !activeTextEditEl && !selectionChromeHidden && selectedEl && document.documentElement.contains(selectedEl)) {
         var threshold = 22 * chromeLineScale();
-        var nearestDistance = threshold;
+        var bounds = selectionOverlay.getBoundingClientRect();
+        var insideFrame = radiusPrimitiveKind(selectedEl) === "frame" && e.clientX >= bounds.left && e.clientX <= bounds.right && e.clientY >= bounds.top && e.clientY <= bounds.bottom;
+        var nearestDistance = insideFrame ? Infinity : threshold;
         selectionOverlay.querySelectorAll("[data-agent-native-radius-handle]").forEach(function(handle) {
           var rect = handle.getBoundingClientRect();
           if (!(rect.width > 0) || !(rect.height > 0)) return;
@@ -22708,7 +22735,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       var radii = normalizeCornerRadiusMap(authoredRadii, elWidthPx, elHeightPx);
       var radiiWereNormalized = radii !== authoredRadii;
       var originRadius = radii[corner] || { x: 0, y: 0 };
-      var wholeShape = radiusPrimitiveKind(radiusEl) === "rectangle" && !e.altKey;
+      var wholeShape = !e.altKey && ["rectangle", "frame"].includes(radiusPrimitiveKind(radiusEl));
       var maxRadius = wholeShape && radiiWereNormalized ? uniformCornerRadiusMaximums(corner, radii, elWidthPx, elHeightPx) : radiusDragMaximums(
         corner,
         radii,
@@ -23384,6 +23411,10 @@ export const editorChromeBridgeScript: string = `"use strict";
       "pointerdown",
       function(e) {
         if (readOnly || e.button !== 0) return;
+        if ((e.metaKey || e.ctrlKey) && spacingKeyFromTarget(e.target)) {
+          beginPotentialShieldDrag(e);
+          return;
+        }
         if (rerouteStaleSelectionHandleHitToMove(e)) return;
         if (e.pointerId !== void 0 && e.target && e.target.getAttribute && e.target.getAttribute("data-agent-native-radius-handle")) {
           activeRadiusPointerId = e.pointerId;
@@ -24627,7 +24658,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           clearSpacingHoverTimer();
           lastSpacingPointerPoint = { x: e.clientX, y: e.clientY };
           updateSpacingOverlay(selectedEl);
-          var pointSpacingKey = spacingHandleKeyAtPoint(e.clientX, e.clientY);
+          var pointSpacingKey = spacingKeyFromTarget(e.target);
           if (pointSpacingKey) {
             activateSpacingHandle(pointSpacingKey);
           } else if (hoveredSpacingHandleKey) {
@@ -25087,6 +25118,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         return;
       }
       if (e.data.type === "set-editor-chrome-scale") {
+        if (e.data.spacingLabels) spacingLabels = e.data.spacingLabels;
         editorChromeScaleX = Math.max(0.05, Number(e.data.scaleX) || 1);
         editorChromeScaleY = Math.max(
           0.05,
