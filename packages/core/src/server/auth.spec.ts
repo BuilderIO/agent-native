@@ -7890,7 +7890,11 @@ describe("server/auth", () => {
         ]);
         const expected =
           completion === "token"
-            ? { token: "qa-test-session", email: "qa-test@example.test" }
+            ? {
+                token: "qa-test-session",
+                email: "qa-test@example.test",
+                expiresAt: expect.any(Number),
+              }
             : {
                 error: "QA test denied",
                 message: "QA test denied",
