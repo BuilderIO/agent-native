@@ -1111,6 +1111,11 @@ export default {
         "An agent changed this frame's code. Open the app at this page, then choose Refresh in Capture.",
       statusUnknown: "Status unknown",
       statusUnknownHint: "Couldn't check whether this frame's code changed.",
+      origin: "Captured from",
+      originWidth: "{{width}} px wide",
+      askAgent: "Ask the agent",
+      openInInteract: "Open in Interact",
+      deleteFrame: "Delete frame",
       captured: "Captured to the canvas as {{name}}",
       capturedPageTop:
         "Captured the top {{max}}px of a {{height}}px page as {{name}}",

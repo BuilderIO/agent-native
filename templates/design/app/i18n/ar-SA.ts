@@ -1169,6 +1169,11 @@ export default {
         "غيّر وكيل كود هذا الإطار. افتح التطبيق على هذه الصفحة، ثم اختر تحديث من الالتقاط.",
       statusUnknown: "الحالة غير معروفة",
       statusUnknownHint: "تعذّر التحقق مما إذا كان كود هذا الإطار قد تغيّر.",
+      origin: "تم الالتقاط من",
+      originWidth: "بعرض {{width}} بكسل",
+      askAgent: "اسأل الوكيل",
+      openInInteract: "فتح في Interact",
+      deleteFrame: "حذف الإطار",
       captured: "تم الالتقاط إلى اللوحة باسم {{name}}",
       capturedPageTop:
         "تم التقاط أعلى {{max}} بكسل من صفحة طولها {{height}} بكسل إلى اللوحة باسم {{name}}",

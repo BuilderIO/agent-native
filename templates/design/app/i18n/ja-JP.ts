@@ -1193,6 +1193,11 @@ export default {
       statusUnknown: "状態不明",
       statusUnknownHint:
         "このフレームのコードが変更されたか確認できませんでした。",
+      origin: "キャプチャ元",
+      originWidth: "幅 {{width}} px",
+      askAgent: "エージェントに質問",
+      openInInteract: "Interact で開く",
+      deleteFrame: "フレームを削除",
       captured: "{{name}} としてキャンバスにキャプチャしました",
       capturedPageTop:
         "{{height}}px のページの上部 {{max}}px を {{name}} としてキャンバスにキャプチャしました",

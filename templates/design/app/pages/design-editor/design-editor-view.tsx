@@ -61,6 +61,7 @@ import {
 } from "@/lib/design-import-file-picker";
 import { cn } from "@/lib/utils";
 
+import { appFrameOriginFor } from "./app-frame-origin";
 import type { ResponsiveEditScope, ShareExportFormat } from "./command-types";
 import { layoutMoveRefusalMessageKey } from "./commands/align-selection";
 import { runAskAgentSubmit } from "./commands/ask-agent-submit";
@@ -1297,6 +1298,15 @@ export function renderDesignEditorView({
       ? pendingChanges.copiesOf(copiesFrameId, copiesNodeId)
       : null;
   const editPanelProps = {
+    appFrameOrigin: appFrameOriginFor({
+      designId: id,
+      selectedScreenId: selectedScreenGeometry?.id,
+      capturedFrames: editorModes.capturedFrames,
+      appScreenId: editorModes.appScreenId,
+      canEditDesign,
+      openInInteract: editorModes.openAppFrameInInteract,
+      deleteFrame: handleRemoveSelectedScreen,
+    }),
     appCopies:
       appCopies && copiesFrameId && copiesNodeId
         ? {

@@ -1195,6 +1195,11 @@ export default {
       statusUnknown: "Estado desconocido",
       statusUnknownHint:
         "No se pudo comprobar si el código de este marco cambió.",
+      origin: "Capturado de",
+      originWidth: "{{width}} px de ancho",
+      askAgent: "Preguntar al agente",
+      openInInteract: "Abrir en Interact",
+      deleteFrame: "Eliminar marco",
       captured: "Capturado en el lienzo como {{name}}",
       capturedPageTop:
         "Se capturaron en el lienzo los {{max}} px superiores de una página de {{height}} px como {{name}}",
