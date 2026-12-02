@@ -28,6 +28,7 @@ export interface PendingChangesState {
     nodeId: string,
   ) => { variant?: string; tokens?: Record<string, string> } | undefined;
   setVariant: (frameId: string, nodeId: string, variant: string) => boolean;
+  dismissAll: () => boolean;
 }
 
 export function usePendingChanges({
@@ -136,12 +137,27 @@ export function usePendingChanges({
     },
     [getScreenContent, applyFileContentUpdate],
   );
+  const dismissAll = useCallback(() => {
+    let allDismissed = true;
+    for (const [frameId, baseline] of Object.entries(baselines ?? {})) {
+      const original = getScreenContent(frameId);
+      let html = original;
+      for (const change of changes.filter((c) => c.frameId === frameId)) {
+        const next = dismissPendingChange(html, change, baseline);
+        if (next === null) allDismissed = false;
+        else html = next;
+      }
+      if (html !== original) applyFileContentUpdate(frameId, html);
+    }
+    return allDismissed;
+  }, [baselines, changes, getScreenContent, applyFileContentUpdate]);
 
   return {
     changes,
     countsByFrame,
     designSystemMarks,
     setVariant,
+    dismissAll,
     status: !active
       ? "ready"
       : isError

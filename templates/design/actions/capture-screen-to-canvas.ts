@@ -10,6 +10,10 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { isAnStudioEnabled } from "../server/lib/an-studio.js";
+import {
+  MAX_CHANGES_PER_BUILD as MAX_BUILD_CHANGES,
+  settleBuildBatch,
+} from "../server/lib/build-frame-changes.js";
 import { designChangeResource } from "../server/lib/design-change-resource.js";
 import {
   mutateDesignData,
@@ -197,10 +201,48 @@ async function prepareAppFrame(
   };
 }
 
+const builtChangeSchema = z.object({
+  nodeId: z.string(),
+  property: z.string(),
+  after: z.string(),
+});
+
+const changeKey = (change: z.infer<typeof builtChangeSchema>) =>
+  `${change.nodeId}|${change.property}|${change.after}`;
+
+async function sentChangeKeys(
+  designId: string,
+  frameId: string,
+  batchId: string | undefined,
+): Promise<Set<string>> {
+  if (!batchId) return new Set();
+  const rows = await getDb()
+    .select({ change: schema.designFusionEdits.change })
+    .from(schema.designFusionEdits)
+    .where(
+      and(
+        eq(schema.designFusionEdits.designId, designId),
+        eq(schema.designFusionEdits.batchId, batchId),
+        eq(schema.designFusionEdits.frameId, frameId),
+        eq(schema.designFusionEdits.status, "sent"),
+      ),
+    )
+    .limit(MAX_BUILD_CHANGES);
+  return new Set(
+    rows.flatMap((row) => {
+      const change = builtChangeSchema.safeParse(
+        JSON.parse(row.change ?? "null"),
+      );
+      return change.success ? [changeKey(change.data)] : [];
+    }),
+  );
+}
+
 async function frameToRefresh(
   designId: string,
   frameId: string,
   appFrame: unknown,
+  buildBatchId: string | undefined,
 ): Promise<{ id: string; filename: string; content: string }> {
   if (!appFrame) {
     errors.fail(
@@ -218,12 +260,12 @@ async function frameToRefresh(
       { statusCode: 404 },
     );
   }
-  if (
-    diffFrameAgainstCapture(
-      { id: frameId, html: frame.content },
-      { html: capture.html, elements: capture.capture.elements },
-    ).length > 0
-  ) {
+  const built = await sentChangeKeys(designId, frameId, buildBatchId);
+  const unbuilt = diffFrameAgainstCapture(
+    { id: frameId, html: frame.content },
+    { html: capture.html, elements: capture.capture.elements },
+  ).filter((change) => !built.has(changeKey(change)));
+  if (unbuilt.length > 0) {
     errors.fail(
       "This frame has edits that aren't in the code yet. Build or undo them before refreshing it.",
       "capture_frame_has_edits",
@@ -311,6 +353,13 @@ export default defineAction({
       .describe(
         "Running-app capture details from the Interact preview: the page's route, state and width, and each element's code location keyed by data-agent-native-node-id.",
       ),
+    buildBatchId: z
+      .string()
+      .min(1)
+      .optional()
+      .describe(
+        "Refresh after a Build: the batch whose changes this frame is waiting on. Skips the pending-edits refusal for that frame, then marks each change landed or missed and re-applies the missed ones.",
+      ),
     refreshFrameId: z
       .string()
       .min(1)
@@ -336,6 +385,9 @@ export default defineAction({
     urlPath: z.string().nullable(),
     message: z.string(),
     appCapture: z.object({ firstCapture: z.boolean() }).optional(),
+    build: z
+      .object({ landed: z.number(), missed: z.number(), reapplied: z.number() })
+      .optional(),
     _receipt: z.object({
       changed: z.boolean(),
       verified: z.boolean(),
@@ -354,6 +406,7 @@ export default defineAction({
       size,
       app,
       refreshFrameId,
+      buildBatchId,
     },
     context,
   ) => {
@@ -361,6 +414,13 @@ export default defineAction({
       actionName: "capture-screen-to-canvas",
     });
     await assertAccess("design", designId, "editor");
+    if (buildBatchId && !refreshFrameId) {
+      errors.fail(
+        "A Build's batch id only goes with the frame being refreshed.",
+        "capture_app_invalid",
+        { statusCode: 400 },
+      );
+    }
 
     if (!html?.trim()) {
       errors.fail(
@@ -493,7 +553,7 @@ export default defineAction({
         : null;
 
     const refreshed = refreshFrameId
-      ? await frameToRefresh(designId, refreshFrameId, appFrame)
+      ? await frameToRefresh(designId, refreshFrameId, appFrame, buildBatchId)
       : null;
     if (refreshed && appFrame) {
       await updateFile.run(
@@ -631,6 +691,11 @@ export default defineAction({
       },
     });
 
+    const settled =
+      refreshed && buildBatchId
+        ? await settleBuildBatch(designId, buildBatchId, refreshed.id, context)
+        : null;
+
     const { placement } = placed;
     return {
       id: created.id,
@@ -650,6 +715,7 @@ export default defineAction({
       ...(savedCapture
         ? { appCapture: { firstCapture: firstAppCapture } }
         : {}),
+      ...(settled ? { build: settled } : {}),
       _receipt: designOutputWriteReceipt(designId, 1),
     };
   },

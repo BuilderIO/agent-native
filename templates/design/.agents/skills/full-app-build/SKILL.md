@@ -133,6 +133,20 @@ listed. A capture needs the live page, so you can't refresh a frame yourself;
 tell the user to click the frame's `Code changed` badge, which opens the app
 at that page, then choose `Refresh` under Capture.
 
+## Building Edits Made On Captured Frames
+
+Edits on a captured frame stay pending until they are built.
+`build-frame-changes` `{designId}` sends them to the app's agent in one run and
+returns the files the run changed (`null` means unknown, not none). One Build
+runs at a time per design. A change then counts as landed or missed only after
+the user refreshes its frame (Refresh under Capture): `read-build-batch`
+`{designId}` shows each change as sent (waiting for that refresh), landed or
+missed. Missed changes are put back on the refreshed frame locally, as pending
+edits with no agent run, to Build again or dismiss; a missed `add` is listed
+as missed but not restored. A change counts as landed only when the refreshed
+capture shows its inline value or text, so a style the app's agent wrote as a
+class reads as missed.
+
 ## Drafts
 
 The running app is the draft. `merge-draft` `{designId}` merges it into the
