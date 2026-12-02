@@ -62,7 +62,7 @@ export function describeChange(change: PendingChange): string {
     reach:
       change.scope === "all-copies"
         ? "every copy of this element"
-        : `copy ${change.scope.copyIndex + 1} only`,
+        : `edit only this instance, copy ${change.scope.copyIndex + 1} (nodeId ${capped(change.nodeId, MAX_VALUE_LENGTH)}) at ${capped(change.anchor.file, MAX_VALUE_LENGTH)}:${change.anchor.line}:${change.anchor.column}, not the shared component`,
     ...(change.before.length > max || change.after.length > max
       ? { truncated: true }
       : {}),

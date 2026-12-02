@@ -1432,6 +1432,9 @@ export default {
       cannotDismiss: "لا يمكن تجاهل هذا التغيير هنا",
       added: "مضاف",
       removed: "محذوف",
+      copies: "سيغيّر البناء جميع النسخ ({{count}})",
+      justThisOne: "هذه النسخة فقط",
+      justThisOneFailed: "تعذّر تغيير هذا الإعداد",
       run: "بناء التغييرات",
       finished: "اكتمل البناء",
       result:

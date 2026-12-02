@@ -1,8 +1,10 @@
 import { useActionQuery } from "@agent-native/core/client/hooks";
 import type { AppFrameCapture } from "@shared/app-frames";
 import {
+  copiesOf,
   diffFrameAgainstCapture,
   dismissPendingChange,
+  setJustThisOne,
   type PendingChange,
 } from "@shared/pending-changes";
 import { useCallback, useMemo, useRef } from "react";
@@ -23,6 +25,11 @@ export interface PendingChangesState {
   truncated: boolean;
   elementsByFrame?: Readonly<Record<string, AppFrameCapture["elements"]>>;
   dismiss: (change: PendingChange) => boolean;
+  copiesOf: (
+    frameId: string,
+    nodeId: string,
+  ) => { count: number; justThisOne: boolean } | null;
+  setJustThisOne: (frameId: string, nodeId: string, on: boolean) => boolean;
   dismissAll: () => boolean;
 }
 
@@ -95,16 +102,63 @@ export function usePendingChanges({
     (change: PendingChange) => {
       const baseline = baselines?.[change.frameId];
       if (!baseline) return false;
-      const html = dismissPendingChange(
+      let html = dismissPendingChange(
         getScreenContent(change.frameId),
         change,
         baseline,
       );
       if (html === null) return false;
+      const nodeHasOthers = changes.some(
+        (other) =>
+          other.frameId === change.frameId &&
+          other.nodeId === change.nodeId &&
+          other.property !== change.property,
+      );
+      if (!nodeHasOthers) {
+        html = setJustThisOne(html, change.nodeId, false) ?? html;
+      }
       applyFileContentUpdate(change.frameId, html);
       return true;
     },
-    [baselines, getScreenContent, applyFileContentUpdate],
+    [baselines, changes, getScreenContent, applyFileContentUpdate],
+  );
+
+  const copiesCache = useRef(
+    new Map<
+      string,
+      {
+        html: string;
+        baseline: Baseline;
+        result: ReturnType<PendingChangesState["copiesOf"]>;
+      }
+    >(),
+  );
+
+  const copiesForNode = useCallback(
+    (frameId: string, nodeId: string) => {
+      const baseline = baselines?.[frameId];
+      if (!baseline) return null;
+      const html = getScreenContent(frameId);
+      const key = `${frameId}\0${nodeId}`;
+      const cached = copiesCache.current.get(key);
+      if (cached?.html === html && cached.baseline === baseline) {
+        return cached.result;
+      }
+      const result = copiesOf(baseline.elements, html, nodeId);
+      copiesCache.current.set(key, { html, baseline, result });
+      return result;
+    },
+    [baselines, getScreenContent],
+  );
+
+  const markJustThisOne = useCallback(
+    (frameId: string, nodeId: string, on: boolean) => {
+      const html = setJustThisOne(getScreenContent(frameId), nodeId, on);
+      if (html === null) return false;
+      applyFileContentUpdate(frameId, html);
+      return true;
+    },
+    [getScreenContent, applyFileContentUpdate],
   );
 
   const dismissAll = useCallback(() => {
@@ -112,10 +166,19 @@ export function usePendingChanges({
     for (const [frameId, baseline] of Object.entries(baselines ?? {})) {
       const original = getScreenContent(frameId);
       let html = original;
-      for (const change of changes.filter((c) => c.frameId === frameId)) {
+      const frameChanges = changes.filter((c) => c.frameId === frameId);
+      let frameDismissed = true;
+      for (const change of frameChanges) {
         const next = dismissPendingChange(html, change, baseline);
-        if (next === null) allDismissed = false;
-        else html = next;
+        if (next === null) {
+          allDismissed = false;
+          frameDismissed = false;
+        } else html = next;
+      }
+      if (frameDismissed) {
+        for (const nodeId of new Set(frameChanges.map((c) => c.nodeId))) {
+          html = setJustThisOne(html, nodeId, false) ?? html;
+        }
       }
       if (html !== original) applyFileContentUpdate(frameId, html);
     }
@@ -137,6 +200,8 @@ export function usePendingChanges({
     changes,
     countsByFrame,
     elementsByFrame,
+    copiesOf: copiesForNode,
+    setJustThisOne: markJustThisOne,
     dismissAll,
     status: !active
       ? "ready"

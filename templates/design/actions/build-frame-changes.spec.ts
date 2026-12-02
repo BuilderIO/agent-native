@@ -128,6 +128,27 @@ describe("build-frame-changes", () => {
     );
   });
 
+  it("tells the agent to edit one instance only when the change is Just this one", async () => {
+    const { describeChange } =
+      await import("../server/lib/build-frame-changes.js");
+    const change = {
+      frameId: "f1",
+      nodeId: "n7",
+      anchor: { file: "src/Card.tsx", line: 4, column: 6 },
+      property: "color",
+      before: "red",
+      after: "blue",
+    } as const;
+    expect(describeChange({ ...change, scope: "all-copies" })).toContain(
+      "every copy",
+    );
+    const one = describeChange({ ...change, scope: { copyIndex: 1 } });
+    expect(one).toContain("edit only this instance");
+    expect(one).toContain("copy 2");
+    expect(one).toContain("src/Card.tsx:4:6");
+    expect(one).toContain("not the shared component");
+  });
+
   it("reports the files as unknown when the run could not list them", async () => {
     mocks.runRow.mockResolvedValue([{ changedFiles: null }]);
     await expect(action.run({ designId: "d1" }, {})).resolves.toMatchObject({
