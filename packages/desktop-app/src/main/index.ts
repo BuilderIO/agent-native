@@ -9786,6 +9786,7 @@ function contentFilesFolderInfo(
     repository: grant.repository,
     contentSource: grant.contentSource,
     sourcePrefix: grant.sourcePrefix,
+    createdAt: grant.createdAt,
     updatedAt: grant.updatedAt,
   };
 }
@@ -9883,6 +9884,16 @@ function setContentFilesGrant(folder: string): {
   grants[id] = grant;
   saveContentFilesStore({ version: 1, activeGrantId: id, grants });
   return { grant, grants: Object.values(grants) };
+}
+
+function touchContentFilesGrant(grant: ContentFilesGrant): {
+  grant: ContentFilesGrant;
+  grants: ContentFilesGrant[];
+} {
+  if (grant.kind === "temporary") {
+    return { grant, grants: getContentFilesGrants() };
+  }
+  return setContentFilesGrant(grant.path);
 }
 
 export function attachTemporaryContentFilesWorkingCopy(
@@ -10690,7 +10701,7 @@ async function writeContentFilesForRequest(
       expectedRevisions,
     );
     emitContentFilesChange(grant.id);
-    const { grant: updatedGrant, grants } = setContentFilesGrant(grant.path);
+    const { grant: updatedGrant, grants } = touchContentFilesGrant(grant);
     return {
       ok: true,
       folder: contentFilesFolderInfo(updatedGrant),
@@ -10734,7 +10745,7 @@ async function writeContentFileForRequest(
       file.expectedRevision,
     );
     emitContentFilesChange(grant.id);
-    const { grant: updatedGrant, grants } = setContentFilesGrant(grant.path);
+    const { grant: updatedGrant, grants } = touchContentFilesGrant(grant);
     return {
       ok: true,
       folder: contentFilesFolderInfo(updatedGrant),
@@ -10782,7 +10793,7 @@ async function deleteContentFileForRequest(
       file.expectedRevision,
     );
     emitContentFilesChange(grant.id);
-    const { grant: updatedGrant, grants } = setContentFilesGrant(grant.path);
+    const { grant: updatedGrant, grants } = touchContentFilesGrant(grant);
     return {
       ok: true,
       folder: contentFilesFolderInfo(updatedGrant),
@@ -10824,7 +10835,7 @@ async function revealContentFileForRequest(
     });
     await fs.promises.access(target, fs.constants.F_OK);
     shell.showItemInFolder(target);
-    const { grant: updatedGrant, grants } = setContentFilesGrant(grant.path);
+    const { grant: updatedGrant, grants } = touchContentFilesGrant(grant);
     return {
       ok: true,
       folder: contentFilesFolderInfo(updatedGrant),
@@ -10862,7 +10873,7 @@ async function readContentFilesForRequest(
         createHash("sha256").update(content, "utf-8").digest("hex"),
       ]),
     );
-    const { grant: updatedGrant, grants } = setContentFilesGrant(grant.path);
+    const { grant: updatedGrant, grants } = touchContentFilesGrant(grant);
     return {
       ok: true,
       folder: contentFilesFolderInfo(updatedGrant),

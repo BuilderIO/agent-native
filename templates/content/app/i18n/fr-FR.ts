@@ -760,6 +760,9 @@ const databaseExactEnglish = {
 };
 
 const localFiles = {
+  localWorkingCopies: "Copies de travail locales",
+  workingCopyAdded: "Ajoutée {{time}}",
+  workingCopyUnavailable: "Copie de travail plus disponible",
   interruptedPicker:
     "Le sélecteur de dossiers ne s’est pas terminé la dernière fois. Il a donc été désactivé dans ce profil de navigateur. Utilisez Agent-Native Desktop, Chrome, Edge ou un autre navigateur Chromium.",
   unsupportedElectron:

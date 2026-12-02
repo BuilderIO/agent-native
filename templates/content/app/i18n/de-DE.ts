@@ -759,6 +759,9 @@ const databaseExactEnglish = {
 };
 
 const localFiles = {
+  localWorkingCopies: "Lokale Arbeitskopien",
+  workingCopyAdded: "Hinzugefügt {{time}}",
+  workingCopyUnavailable: "Arbeitskopie nicht mehr verfügbar",
   interruptedPicker:
     "Die Ordnerauswahl wurde beim letzten Mal nicht abgeschlossen und ist daher in diesem Browserprofil deaktiviert. Verwende Agent-Native Desktop, Chrome, Edge oder einen anderen Chromium-Browser.",
   unsupportedElectron:

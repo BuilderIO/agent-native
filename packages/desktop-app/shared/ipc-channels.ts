@@ -417,6 +417,7 @@ export interface DesktopContentFilesFolder {
   };
   path?: string;
   sourcePrefix?: string;
+  createdAt?: string;
   updatedAt?: string;
 }
 

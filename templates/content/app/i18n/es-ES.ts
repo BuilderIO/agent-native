@@ -752,6 +752,9 @@ const databaseExactEnglish = {
 };
 
 const localFiles = {
+  localWorkingCopies: "Copias de trabajo locales",
+  workingCopyAdded: "Añadida {{time}}",
+  workingCopyUnavailable: "La copia de trabajo ya no está disponible",
   interruptedPicker:
     "El selector de carpetas no terminó la última vez, por lo que se ha desactivado en este perfil del navegador. Usa Agent-Native Desktop, Chrome, Edge u otro navegador Chromium.",
   unsupportedElectron:

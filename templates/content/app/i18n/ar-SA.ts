@@ -713,6 +713,9 @@ const databaseExactEnglish = {
 };
 
 const localFiles = {
+  localWorkingCopies: "نسخ العمل المحلية",
+  workingCopyAdded: "أُضيفت {{time}}",
+  workingCopyUnavailable: "لم تعد نسخة العمل متاحة",
   interruptedPicker:
     "لم يكتمل منتقي المجلدات في المرة السابقة، لذلك تم تعطيله في ملف تعريف المتصفح هذا. استخدم Agent-Native Desktop أو Chrome أو Edge أو متصفح Chromium آخر.",
   unsupportedElectron:

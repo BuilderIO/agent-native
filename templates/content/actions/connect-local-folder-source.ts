@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, fail } from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { and, eq } from "drizzle-orm";
@@ -79,6 +79,12 @@ export default defineAction({
     const label = args.label.trim();
     const truthPolicy = args.truthPolicy as ContentDatabaseSourceTruthPolicy;
     const connectionMetadata = args.connectionMetadata;
+    if (connectionMetadata?.workingCopy?.kind === "temporary") {
+      fail(
+        "A temporary working copy stays in Agent-Native Desktop on the computer that opened it, so it can't be connected as a Content source.",
+        { errorCode: "LOCAL_WORKING_COPY_STAYS_LOCAL", statusCode: 400 },
+      );
+    }
     if (args.dryRun) {
       const [existing] = await db
         .select({

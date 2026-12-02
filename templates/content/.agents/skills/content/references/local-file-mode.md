@@ -51,6 +51,24 @@ catch a sync in between, which moves the page to Trash until the next sync
 brings it back. Restoring it from Trash makes it an ordinary page outside the
 folder and never recreates the file.
 
+## Temporary working copies
+
+A Git worktree an agent opens in Agent-Native Desktop with
+`content_open_local_working_copy` is a temporary working copy. It stays on
+the computer that opened it: its Files tree and pages come from Desktop's
+content-files bridge inside the Desktop window and never reach SQL, so other
+devices and browsers don't show it and it can't be shared. It appears only in
+the working-copy switcher above its repository's main-folder Files tree, and
+only the selected copy's files are shown. A page edit writes the file through
+the bridge with the revision the page read; comments, sharing, history and
+collaboration don't apply. `connect-local-folder-source` and
+`sync-local-folder-source` refuse a temporary working copy. When its folder
+disappears or its grant is revoked, Content drops its pages, says "Working copy
+no longer available", and returns to the main folder. Pages an earlier release
+synced for a temporary working copy move to Trash (`trashOrigin:
+"local-folder"`) and are reported as `retired` the next time the main folder
+syncs; no file on disk changes.
+
 ## Manifest/CLI bridge
 
 `agent-native content local-files <target>` remains as a compatibility

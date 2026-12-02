@@ -18,6 +18,7 @@ export function navigationStateForLocation({
 }): NavigationState {
   if (pathname === "/home" || pathname === "") return { view: "list" };
   if (pathname.startsWith("/local-files")) return { view: "local-files" };
+  if (pathname.startsWith("/working-copy/")) return { view: "working-copy" };
 
   const pageMatch = pathname.match(/^\/page\/(.+)/);
   const directMatch = pathname.match(/^\/([a-f0-9]+)$/);

@@ -13,6 +13,7 @@ export interface DesktopContentFilesFolder {
     databaseId?: string;
   };
   sourcePrefix?: string;
+  createdAt?: string;
   updatedAt?: string;
 }
 

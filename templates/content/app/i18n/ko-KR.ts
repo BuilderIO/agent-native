@@ -730,6 +730,9 @@ const databaseExactEnglish = {
 };
 
 const localFiles = {
+  localWorkingCopies: "로컬 작업 사본",
+  workingCopyAdded: "{{time}} 추가됨",
+  workingCopyUnavailable: "작업 사본을 더 이상 사용할 수 없습니다",
   interruptedPicker:
     "지난번에 폴더 선택기가 완료되지 않아 이 브라우저 프로필에서 비활성화되었습니다. Agent-Native Desktop, Chrome, Edge 또는 다른 Chromium 브라우저를 사용하세요.",
   unsupportedElectron:

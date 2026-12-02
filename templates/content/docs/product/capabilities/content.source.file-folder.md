@@ -58,7 +58,7 @@ Given a browser without bridge authority, when it opens a materialized folder it
 
 ## Current evidence
 
-Current implementation adds opaque Desktop grants, recursive Markdown materialization, watched reconciliation with a bounded fallback, atomic revision-guarded writes, and local working-copy identity. Focused tests cover the substrate, but packaged real-interface authority, recovery, redaction, and cleanup proof is still pending, and heterogeneous file families remain exploratory. This Capability therefore remains `exploring`.
+Current implementation adds opaque Desktop grants, recursive Markdown materialization, watched reconciliation with a bounded fallback, atomic revision-guarded writes, and local working-copy identity. Temporary working copies stay client-side in Desktop: they never create server pages, appear only in the main folder's working-copy switcher, and are removed when their folder disappears. Focused tests cover the substrate, but packaged real-interface authority, recovery, redaction, and cleanup proof is still pending, and heterogeneous file families remain exploratory. This Capability therefore remains `exploring`.
 
 ## Proof plan
 
