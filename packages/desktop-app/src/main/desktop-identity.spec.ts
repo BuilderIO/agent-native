@@ -2794,6 +2794,7 @@ describe("DesktopIdentityBroker", () => {
   it("polls the system-browser OAuth exchange before completing the parent session", async () => {
     const authority = authorityFixture();
     const identityCookies = cookieStore();
+    const expiresAt = Date.now() + 60_000;
     const identityFetch = vi
       .fn<() => Promise<Response>>()
       .mockResolvedValueOnce(
@@ -2804,7 +2805,7 @@ describe("DesktopIdentityBroker", () => {
           JSON.stringify({
             token: "desktop-session",
             email: "steve@example.com",
-            expiresAt: 1_800_000_000_000,
+            expiresAt,
           }),
           { status: 200 },
         ),
@@ -2869,7 +2870,7 @@ describe("DesktopIdentityBroker", () => {
       expect.objectContaining({
         name: "an_session_dispatch",
         value: "desktop-session",
-        expirationDate: 1_800_000_000,
+        expirationDate: expiresAt / 1000,
       }),
     );
   });
