@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 
+import * as canvasMath from "@shared/canvas-math";
 import {
   createCornerNode,
   serializePenNodes,
@@ -1125,6 +1126,94 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
       postMessageSpies.forEach((spy) => spy.mockRestore());
     }
   });
+
+  it.each([100, 1_000, 10_000])(
+    "keeps overview marquee hit tests local with %i distant layers",
+    async (layerCount) => {
+      const {
+        clientPointForCanvas,
+        delayedReplies,
+        onLayerMarqueeSelectionChange,
+        postMessageSpies,
+        screenB,
+        surface,
+      } = await renderDelayedTwoScreenMarquee();
+      const move = (x: number, y: number) => {
+        const point = clientPointForCanvas(x, y);
+        dispatchMouse(window, "mousemove", point.clientX, point.clientY);
+      };
+      const candidate = (sourceId: string, x: number, y: number) => ({
+        tagName: "article",
+        sourceId,
+        selector: `[data-agent-native-node-id="${sourceId}"]`,
+        boundingRect: { x, y, width: 4, height: 4 },
+      });
+      const intersection = vi.spyOn(canvasMath, "rotatedRectIntersects");
+
+      try {
+        await act(async () => {
+          const origin = clientPointForCanvas(375, -20);
+          dispatchMouse(surface, "mousedown", origin.clientX, origin.clientY);
+          move(405, 5);
+          await nextAnimationFrame();
+        });
+        expect(delayedReplies).toHaveLength(1);
+        const [reply] = delayedReplies;
+
+        await act(async () => {
+          window.dispatchEvent(
+            new MessageEvent("message", {
+              data: {
+                type: "agent-native:selectable-rects-result",
+                correlationId: reply.correlationId,
+                payload: [
+                  candidate("second-column", 36, 10),
+                  ...Array.from({ length: layerCount }, (_, index) =>
+                    candidate(
+                      `distant-${index}`,
+                      400 + (index % 100) * 8,
+                      100 + Math.floor(index / 100) * 8,
+                    ),
+                  ),
+                  candidate("first-column", 8, 10),
+                ],
+              },
+              source: screenB.contentWindow,
+            }),
+          );
+        });
+        expect(onLayerMarqueeSelectionChange).toHaveBeenLastCalledWith(
+          [
+            expect.objectContaining({
+              info: expect.objectContaining({ sourceId: "first-column" }),
+            }),
+          ],
+          expect.objectContaining({ source: "marquee" }),
+        );
+
+        intersection.mockClear();
+        await act(async () => {
+          move(412, 6);
+          await nextAnimationFrame();
+        });
+        expect(onLayerMarqueeSelectionChange).toHaveBeenLastCalledWith(
+          [
+            expect.objectContaining({
+              info: expect.objectContaining({ sourceId: "second-column" }),
+            }),
+            expect.objectContaining({
+              info: expect.objectContaining({ sourceId: "first-column" }),
+            }),
+          ],
+          expect.objectContaining({ source: "marquee" }),
+        );
+        expect(intersection.mock.calls.length).toBeLessThan(16);
+      } finally {
+        intersection.mockRestore();
+        postMessageSpies.forEach((spy) => spy.mockRestore());
+      }
+    },
+  );
 
   it("retires a released marquee before a newer gesture can finalize", async () => {
     const {

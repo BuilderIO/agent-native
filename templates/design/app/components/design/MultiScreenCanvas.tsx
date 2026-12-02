@@ -163,6 +163,7 @@ import {
   parseGradientCss,
   type GradientStopValue,
 } from "./inspector/GradientEditor";
+import { createLayerMarqueeIndex } from "./multi-screen/layer-marquee-index";
 import { sendLinkedScreenPreviewCancelPendingDelete } from "./multi-screen/linked-screen-preview";
 import {
   cancelPreviewParses,
@@ -6464,7 +6465,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
         );
       const marqueeToken = ++marqueeLifecycleRef.current;
       let latestRect = normalizeRectFromPoints(originCanvas, originCanvas);
-      let layerCandidates: CanvasLayerMarqueeCandidate[] = [];
+      const layerCandidates = createLayerMarqueeIndex();
       let lastLayerSelectionSignature: string | null = null;
       let latestFullyEnclosedScreenIds = new Set<string>();
       const marqueeState: MarqueeDragState = {
@@ -6483,14 +6484,11 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       const timedOutScreenIds = new Set<string>();
       const pendingMarqueeCollections: Array<Promise<void>> = [];
       let marqueeReleased = false;
-      const reportLayerSelection = (rect: MarqueeRect, final?: boolean) => {
-        const state = dragState.current;
-        if (
-          state !== marqueeState ||
-          marqueeLifecycleRef.current !== marqueeToken
-        )
-          return;
-        const selection = layerCandidates
+      const findLayerHits = (
+        rect: MarqueeRect,
+        candidates = layerCandidates.query(rect),
+      ) =>
+        candidates
           .filter(
             (candidate) =>
               deepSelect ||
@@ -6504,11 +6502,21 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
               getFrameCenter(candidate.geometry),
               candidate.geometry.rotation ?? 0,
             ),
-          )
-          .map((candidate) => ({
-            screenId: candidate.screenId,
-            info: candidate.info,
-          }));
+          );
+      const reportLayerSelection = (
+        rect: MarqueeRect,
+        final?: boolean,
+        candidates?: readonly CanvasLayerMarqueeCandidate[],
+      ) => {
+        const state = dragState.current;
+        if (
+          state !== marqueeState ||
+          marqueeLifecycleRef.current !== marqueeToken
+        )
+          return;
+        const selection = findLayerHits(rect, candidates).map(
+          ({ screenId, info }) => ({ screenId, info }),
+        );
         const signature = selection
           .map(
             (item) =>
@@ -6582,7 +6590,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
             marqueeLifecycleRef.current !== marqueeToken
           )
             return;
-          layerCandidates = [...layerCandidates, ...result.candidates];
+          layerCandidates.add(result.candidates);
           if (!marqueeReleased) reportLayerSelection(latestRect);
         });
         pendingMarqueeCollections.push(collection);
@@ -6745,24 +6753,12 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
                   finishDrag();
                   return;
                 }
+                const hits = findLayerHits(finalRect);
                 const selectedScreenIds = new Set(
-                  layerCandidates
-                    .filter(
-                      (candidate) =>
-                        (deepSelect ||
-                          !latestFullyEnclosedScreenIds.has(
-                            candidate.screenId,
-                          )) &&
-                        !enclosesMarqueeRect(candidate.geometry, finalRect) &&
-                        rotatedRectIntersects(
-                          finalRect,
-                          getLayerSelectableBounds(candidate.geometry),
-                          getFrameCenter(candidate.geometry),
-                          candidate.geometry.rotation ?? 0,
-                        ),
-                    )
-                    .map((candidate) => candidate.screenId),
+                  hits.map(({ screenId }) => screenId),
                 );
+                let refreshedCandidates: readonly CanvasLayerMarqueeCandidate[] =
+                  hits;
                 if (selectedScreenIds.size > 0) {
                   const full = await collectLayerMarqueeCandidates(
                     selectedScreenIds,
@@ -6774,10 +6770,12 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
                       candidate,
                     ]),
                   );
-                  layerCandidates = layerCandidates.map((candidate) => {
-                    const key = `${candidate.screenId}:${candidate.info.sourceId ?? candidate.info.pendingNodeId ?? candidate.info.selector ?? candidate.info.id ?? ""}`;
-                    return fullByIdentity.get(key) ?? candidate;
-                  });
+                  refreshedCandidates = layerCandidates
+                    .all()
+                    .map((candidate) => {
+                      const key = `${candidate.screenId}:${candidate.info.sourceId ?? candidate.info.pendingNodeId ?? candidate.info.selector ?? candidate.info.id ?? ""}`;
+                      return fullByIdentity.get(key) ?? candidate;
+                    });
                 }
                 if (
                   dragState.current !== marqueeState ||
@@ -6797,7 +6795,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
                   finishDrag();
                   return;
                 }
-                reportLayerSelection(finalRect, true);
+                reportLayerSelection(finalRect, true, refreshedCandidates);
                 finishDrag();
               },
             );
