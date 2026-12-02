@@ -11,13 +11,13 @@ import {
 import { z } from "zod";
 
 import { BigQueryMaximumBytesBilledError } from "../server/lib/bigquery";
-import { FirstPartyAnalyticsValidationError } from "../server/lib/first-party-analytics-errors.js";
 import { withBigQueryUsageAttribution } from "../server/lib/bigquery-usage";
 import {
   DASHBOARD_PANEL_SOURCES,
   normalizeDashboardPanelQuery,
 } from "../server/lib/dashboard-panel-query";
 import { resolveAnalyticsPanelSource } from "../server/lib/dashboard-panel-source-resolver";
+import { FirstPartyAnalyticsValidationError } from "../server/lib/first-party-analytics-errors.js";
 import { TRAFFIC_ENVIRONMENTS } from "../shared/traffic-environment";
 
 export default defineAction({

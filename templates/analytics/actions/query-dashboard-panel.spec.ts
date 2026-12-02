@@ -25,9 +25,8 @@ const { default: queryDashboardPanel } =
 const { BigQueryMaximumBytesBilledError } =
   await import("../server/lib/bigquery");
 const { newBigQueryJobUsage } = await import("../server/lib/bigquery-usage");
-const { FirstPartyAnalyticsValidationError } = await import(
-  "../server/lib/first-party-analytics-errors.js"
-);
+const { FirstPartyAnalyticsValidationError } =
+  await import("../server/lib/first-party-analytics-errors.js");
 
 describe("query-dashboard-panel", () => {
   beforeEach(() => {
