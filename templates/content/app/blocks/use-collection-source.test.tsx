@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 
 import {
+  CancelledError,
   notifyManager,
   QueryClient,
   QueryClientProvider,
@@ -258,6 +259,49 @@ describe("useCollectionSource", () => {
 
     await settle(10_000);
     expect(reads.answer).toHaveBeenCalledTimes(4);
+  });
+
+  it("counts rechecks called off on a hidden tab, and gives up on a never-loaded collection after the third", async () => {
+    answer(failure(503));
+    await mount();
+    expect(waiting()).toBe(true);
+
+    answer(new CancelledError({ revert: true }));
+    for (const readsSoFar of [2, 3]) {
+      await recheck();
+      expect(reads.answer).toHaveBeenCalledTimes(readsSoFar);
+      expect(waiting()).toBe(true);
+    }
+
+    await recheck();
+    expect(reads.answer).toHaveBeenCalledTimes(4);
+    expect(unavailable()).toBe(true);
+  });
+
+  it("keeps to three rechecks when a recheck's lapsed sign-in drops the loaded collection", async () => {
+    answer(collectionPage);
+    await mount();
+
+    answerOnce(failure(503));
+    await readSourceAgain();
+    expect(shown()).toBe(true);
+
+    answerOnce(failure(401));
+    answer(failure(503));
+    await recheck();
+    expect(reads.answer).toHaveBeenCalledTimes(3);
+    expect(waiting()).toBe(true);
+
+    await recheck();
+    expect(reads.answer).toHaveBeenCalledTimes(4);
+    expect(waiting()).toBe(true);
+
+    await recheck();
+    expect(reads.answer).toHaveBeenCalledTimes(5);
+    expect(unavailable()).toBe(true);
+
+    await settle(10_000);
+    expect(reads.answer).toHaveBeenCalledTimes(5);
   });
 
   it("says a never-loaded collection is unavailable at once on a 403, and shows it when a recheck finds it", async () => {

@@ -27,8 +27,9 @@ export function useCollectionSource(
     isDocumentNotYetVisibleError(
       documentReadFailure(queryClient, documentQueryKey(id), read),
     );
-  const failureRun = failing ? `${id}:${read.dataUpdatedAt}` : null;
+  const failureRun = failing ? id : null;
   const [gaveUpOn, setGaveUpOn] = useState<string | null>(null);
+  if (gaveUpOn !== null && gaveUpOn !== failureRun) setGaveUpOn(null);
   const gaveUp = failureRun !== null && gaveUpOn === failureRun;
 
   useEffect(() => {
@@ -45,7 +46,7 @@ export function useCollectionSource(
         await pause(delay);
         if (stopped()) return;
         const result = await refetch({ cancelRefetch: false });
-        if (stopped() || !result.isError) return;
+        if (stopped() || result.isSuccess) return;
       }
       setGaveUpOn(failureRun);
     })();
@@ -63,7 +64,6 @@ export function useCollectionSource(
     }
     if (!document || !id || recoveringFrom.current !== id) return;
     recoveringFrom.current = null;
-    setGaveUpOn(null);
     void queryClient.invalidateQueries(contentDatabaseQueryFilter(id), {
       cancelRefetch: false,
     });
