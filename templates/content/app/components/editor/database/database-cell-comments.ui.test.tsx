@@ -598,40 +598,41 @@ describe("Comments on a Collection table cell", () => {
         )}
       </FullScreen>,
     );
-    const dialog = document.querySelector<HTMLElement>('[role="dialog"]')!;
-    const start = dialog.querySelector<HTMLButtonElement>(
+    const dialog = document.querySelector<HTMLElement>('[role="dialog"]');
+    const start = dialog?.querySelector<HTMLButtonElement>(
       "[data-database-cell-comment-start]",
-    )!;
-    // A mouse press focuses the button before its click.
-    start.focus();
-    await act(async () => start.click());
+    );
+    const composer = () => richEditor(card() ?? undefined);
+    expect(start).toBeTruthy();
+    start?.focus();
+    await act(async () => start?.click());
     await settle();
     expect(card()?.getAttribute("data-database-cell-comment-card")).toBe(
       "start",
     );
-    expect(dialog.contains(card())).toBe(true);
-    expect(document.activeElement).toBe(richEditor(card()!));
+    expect(dialog?.contains(card())).toBe(true);
+    expect(document.activeElement).toBe(composer());
 
-    await act(async () => start.click());
+    await act(async () => start?.click());
     await settle();
     expect(card()).toBeNull();
 
-    const marker = dialog.querySelector<HTMLButtonElement>(
+    const marker = dialog?.querySelector<HTMLButtonElement>(
       "[data-database-cell-comments]",
-    )!;
-    marker.focus();
-    await act(async () => marker.click());
+    );
+    marker?.focus();
+    await act(async () => marker?.click());
     await settle();
     expect(card()?.getAttribute("data-database-cell-comment-card")).toBe(
       "read",
     );
-    start.focus();
-    await act(async () => start.click());
+    start?.focus();
+    await act(async () => start?.click());
     await settle();
     expect(card()?.getAttribute("data-database-cell-comment-card")).toBe(
       "start",
     );
-    expect(document.activeElement).toBe(richEditor(card()!));
+    expect(document.activeElement).toBe(composer());
   });
 
   it("offers no way to start a comment to someone who can only view", async () => {

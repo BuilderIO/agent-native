@@ -153,7 +153,7 @@ export function DatabaseCellComments({
       return;
     }
     // Switching an open card to a new comment remounts only the card, so
-    // the card holds focus until its new composer takes it.
+    // the composer takes focus once the clicked button lets go of it.
     if (card && mode === "start") layer?.focus({ preventScroll: true });
     openerRef.current = opener;
     skipFocusReturnRef.current = false;
@@ -265,9 +265,6 @@ export function DatabaseCellComments({
           data-overflowing={overflowing ? "" : undefined}
           onOpenAutoFocus={(event) => {
             if (card?.mode !== "start") return;
-            // The composer takes focus once it mounts. Until then the card
-            // holds it: focus dropped to the page would be pulled back by a
-            // full-screen dialog's focus trap, which closes the card.
             event.preventDefault();
             if (event.target instanceof HTMLElement) {
               event.target.focus({ preventScroll: true });

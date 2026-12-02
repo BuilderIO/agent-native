@@ -2352,9 +2352,7 @@ function CommentsSidebarBody({
     // none at all (null) and stays put. A new comment takes focus from the
     // page, which keeps it through the toolbar click or shortcut that opened
     // the comment, so typing goes into the comment. A restored draft only
-    // takes focus nobody else holds. Focus on something around the composer,
-    // such as the page or the popover holding focus while the composer
-    // mounts, is held by nobody else.
+    // takes focus nobody else holds.
     const isNew =
       pendingFocus.current !== null && pendingFocus.current.start === undefined;
     const heldElsewhere = (node: Node) => {
