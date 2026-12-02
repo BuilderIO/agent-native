@@ -219,11 +219,15 @@ export function actionErrorMessage(
   fallback?: string,
 ): string | undefined {
   if (error instanceof ActionError) {
+    if (error.catalogMessage) return error.catalogMessage;
     // Only a 4xx refusal's authored text is safe to show; the server stamps an
     // unexpected failure's body with a generic message under this code.
-    const authored = (error.cause as { actionMessage?: unknown } | undefined)
-      ?.actionMessage;
+    const { actionMessage: authored, requestId } = (error.cause ?? {}) as {
+      actionMessage?: unknown;
+      requestId?: unknown;
+    };
     if (
+      requestId &&
       typeof error.status === "number" &&
       error.status >= 400 &&
       error.status < 500 &&
@@ -233,7 +237,7 @@ export function actionErrorMessage(
     ) {
       return authored;
     }
-    return error.catalogMessage ?? fallback;
+    return fallback;
   }
   const value = (error as { actionMessage?: unknown } | undefined)
     ?.actionMessage;
@@ -1064,6 +1068,18 @@ async function performActionFetch<T>(
         : typeof data?.message === "string" && data.message
           ? data.message
           : undefined;
+    const requestId = res.headers.get("x-agent-native-request-id");
+    // Only the action server's own refusal envelope (`error` + `errorCode`, on a
+    // response Core stamped with a request id) is action-authored; a proxy or
+    // framework JSON body can carry `error`/`message` too.
+    const actionAuthored =
+      typeof data?.error === "string" &&
+      data.error &&
+      typeof data.errorCode === "string" &&
+      data.errorCode &&
+      requestId
+        ? data.error
+        : undefined;
     const message =
       authored ||
       (raw && raw.slice(0, 200)) ||
@@ -1111,13 +1127,13 @@ async function performActionFetch<T>(
     ) {
       (error as any).retryAfterMs = retryAfterSeconds * 1000;
     }
-    if (authored !== undefined) (error as any).actionMessage = authored;
+    if (actionAuthored !== undefined)
+      (error as any).actionMessage = actionAuthored;
     if (typeof data?.errorCode === "string") {
       (error as any).errorCode = data.errorCode;
     }
     // The id the server stamps on every response; it is also on the server's
     // own capture of this failure, so a report that quotes it opens that event.
-    const requestId = res.headers.get("x-agent-native-request-id");
     if (requestId) (error as any).requestId = requestId;
     if (
       data?.details &&

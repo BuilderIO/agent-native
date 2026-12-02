@@ -425,6 +425,7 @@ describe("action GET batching", () => {
                     error: "Not allowed for this design",
                     errorCode: "forbidden",
                   },
+                  headers: { "x-agent-native-request-id": "batch-item" },
                 }
               : { status: 200, body: { index } },
           )

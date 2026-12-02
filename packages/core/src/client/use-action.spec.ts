@@ -1545,11 +1545,16 @@ describe("tryCallActionKeepalive", () => {
 });
 
 describe("actionErrorMessage", () => {
+  const actionServerHeaders = {
+    "Content-Type": "application/json",
+    "X-Agent-Native-Request-Id": "req_action",
+  };
+
   it("returns authored 4xx text while preserving the diagnostic cause", async () => {
     vi.stubGlobal("fetch", async () =>
       jsonResponse(
         { error: "No such meeting", errorCode: "not_found" },
-        { status: 404 },
+        { status: 404, headers: actionServerHeaders },
       ),
     );
 
@@ -1570,7 +1575,7 @@ describe("actionErrorMessage", () => {
           error: "A room with that name already exists.",
           errorCode: "name_taken",
         },
-        { status: 409 },
+        { status: 409, headers: actionServerHeaders },
       ),
     );
 
@@ -1592,7 +1597,7 @@ describe("actionErrorMessage", () => {
           error: "Internal server error",
           errorCode: "action_execution_failed",
         },
-        { status: 503 },
+        { status: 503, headers: actionServerHeaders },
       ),
     );
 
@@ -1600,6 +1605,20 @@ describe("actionErrorMessage", () => {
 
     expect(actionErrorMessage(error)).not.toBe("Internal server error");
     expect(actionErrorMessage(error, "fallback")).toBe("fallback");
+  });
+
+  it("withholds a framework-style 4xx body that is not an action refusal", async () => {
+    vi.stubGlobal("fetch", async () =>
+      jsonResponse(
+        { statusCode: 400, message: "Invalid payload for upstream route" },
+        { status: 400, headers: actionServerHeaders },
+      ),
+    );
+
+    const error: any = await callAction("create-room").catch((err) => err);
+
+    expect(actionErrorMessage(error, "fallback")).toBe("fallback");
+    expect(actionErrorMessage(error)).toBeUndefined();
   });
 
   it("returns catalog text when nothing authored a message", async () => {
