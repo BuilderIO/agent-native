@@ -862,7 +862,7 @@ function mountActionRoutesInternal(
         setResponseHeader(
           event,
           "Access-Control-Expose-Headers",
-          `X-Agent-Native-Client-Mismatch,X-Agent-Native-Build-Id,X-Agent-Native-Client-Compatibility,X-Agent-Native-Request-Id,Retry-After,${ACTION_BROWSER_PERSIST_HEADER},${ACTION_CHANGE_MARKER_HEADER},${MCP_DIRECTORY_WIDGET_SESSION_EXPIRED_HEADER}`,
+          `X-Agent-Native-Client-Mismatch,X-Agent-Native-Build-Id,X-Agent-Native-Client-Compatibility,X-Agent-Native-Request-Id,X-Agent-Native-Action-Message,Retry-After,${ACTION_BROWSER_PERSIST_HEADER},${ACTION_CHANGE_MARKER_HEADER},${MCP_DIRECTORY_WIDGET_SESSION_EXPIRED_HEADER}`,
         );
 
         const isFrontendMutation =
@@ -1959,6 +1959,15 @@ function mountActionRoutesInternal(
                   isActionContractError(err) ||
                   isAgentActionStopError(err) ||
                   markedExpected;
+                // Only typed refusals vouch for their text; validation and
+                // arbitrary explicit-status errors share this body shape.
+                if (isContractError) {
+                  setResponseHeader(
+                    event,
+                    "X-Agent-Native-Action-Message",
+                    "1",
+                  );
+                }
                 const errorCode =
                   typeof err?.errorCode === "string" && err.errorCode.length > 0
                     ? err.errorCode

@@ -423,7 +423,7 @@ const reply = useActionMutation("reply-to-email", {
 });
 ```
 
-非預期的伺服器故障（`action_execution_failed`）、5xx 回應、網路中斷、代理伺服器回傳的 HTML 或 JSON 錯誤，以及單純的狀態行，都不會把伺服器或代理伺服器的文字當作 action 撰寫的訊息公開。若它們沒有已知的目錄訊息，`actionErrorMessage()` 會回傳你傳入的 fallback，未傳入時回傳 `undefined`。請務必搭配你自己的文案使用。
+非預期的伺服器故障（`action_execution_failed`）、5xx 回應、網路中斷、驗證錯誤、代理伺服器回傳的 HTML 或 JSON 錯誤，以及單純的狀態行，都不會把伺服器或代理伺服器的文字當作 action 撰寫的訊息公開。若它們沒有已知的目錄訊息，`actionErrorMessage()` 會回傳你傳入的 fallback，未傳入時回傳 `undefined`。請務必搭配你自己的文案使用。
 
 ### 每種拋出會產生什麼 {#failure-shapes}
 

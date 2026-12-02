@@ -428,7 +428,7 @@ const reply = useActionMutation("reply-to-email", {
 });
 ```
 
-Une défaillance inattendue du serveur (`action_execution_failed`), une réponse 5xx, une coupure réseau, une erreur HTML ou JSON d’un proxy et une simple ligne de statut n’exposent jamais de texte du serveur ou du proxy comme message rédigé par l’action. Si aucun message de catalogue connu n’existe pour eux, `actionErrorMessage()` renvoie votre repli, ou `undefined` si vous n’en passez pas. Associez toujours cette fonction à vos propres textes.
+Une défaillance inattendue du serveur (`action_execution_failed`), une réponse 5xx, une coupure réseau, une erreur de validation, une erreur HTML ou JSON d’un proxy et une simple ligne de statut n’exposent jamais de texte du serveur ou du proxy comme message rédigé par l’action. Si aucun message de catalogue connu n’existe pour eux, `actionErrorMessage()` renvoie votre repli, ou `undefined` si vous n’en passez pas. Associez toujours cette fonction à vos propres textes.
 
 ### Ce que produit chaque levée {#failure-shapes}
 

@@ -428,7 +428,7 @@ const reply = useActionMutation("reply-to-email", {
 });
 ```
 
-예기치 않은 서버 오류(`action_execution_failed`), 5xx 응답, 네트워크 끊김, 프록시의 HTML 또는 JSON 오류, 맨 상태 줄은 서버나 프록시의 텍스트를 action이 작성한 메시지로 노출하지 않습니다. 이런 경우에 알려진 카탈로그 메시지가 없으면 `actionErrorMessage()`는 전달한 fallback을 반환하고, fallback이 없으면 `undefined`를 반환합니다. 항상 자체 문구와 함께 사용하세요.
+예기치 않은 서버 오류(`action_execution_failed`), 5xx 응답, 네트워크 끊김, 검증 오류, 프록시의 HTML 또는 JSON 오류, 맨 상태 줄은 서버나 프록시의 텍스트를 action이 작성한 메시지로 노출하지 않습니다. 이런 경우에 알려진 카탈로그 메시지가 없으면 `actionErrorMessage()`는 전달한 fallback을 반환하고, fallback이 없으면 `undefined`를 반환합니다. 항상 자체 문구와 함께 사용하세요.
 
 ### 각 throw가 만들어내는 것 {#failure-shapes}
 

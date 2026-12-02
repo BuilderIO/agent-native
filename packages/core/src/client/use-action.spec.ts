@@ -1558,9 +1558,13 @@ describe("actionErrorMessage", () => {
     return instance;
   }
 
-  const actionServerHeaders = {
+  const unmarkedActionHeaders = {
     "Content-Type": "application/json",
     "X-Agent-Native-Request-Id": "req_action",
+  };
+  const actionServerHeaders = {
+    ...unmarkedActionHeaders,
+    "X-Agent-Native-Action-Message": "1",
   };
 
   it("returns authored 4xx text while preserving the diagnostic cause", async () => {
@@ -1627,7 +1631,7 @@ describe("actionErrorMessage", () => {
     );
   });
 
-  it("returns the catalog message when a 4xx body is not trusted authored text", async () => {
+  it("returns the catalog message for an unmarked 4xx with a request id", async () => {
     const errorI18n = await catalogInstance({
       name_taken: "Name unavailable.",
     });
@@ -1637,7 +1641,7 @@ describe("actionErrorMessage", () => {
           error: "A room with that name already exists.",
           errorCode: "name_taken",
         },
-        { status: 409, headers: { "Content-Type": "application/json" } },
+        { status: 409, headers: unmarkedActionHeaders },
       ),
     );
 
@@ -1645,10 +1649,49 @@ describe("actionErrorMessage", () => {
       errorI18n,
     }).catch((err) => err);
 
+    expect(error.cause.actionMessage).toBeUndefined();
     expect(actionErrorMessage(error, "fallback")).toBe("Name unavailable.");
   });
 
-  it("withholds action_execution_failed text even with trusted headers", async () => {
+  it("falls back for an unmarked 4xx refusal with no catalog entry", async () => {
+    vi.stubGlobal("fetch", async () =>
+      jsonResponse(
+        { error: "Rejected by upstream", errorCode: "upstream_rejected" },
+        { status: 400, headers: unmarkedActionHeaders },
+      ),
+    );
+
+    const error: any = await callAction("create-room").catch((err) => err);
+
+    expect(actionErrorMessage(error, "fallback")).toBe("fallback");
+    expect(actionErrorMessage(error)).toBeUndefined();
+  });
+
+  it("returns the catalog message for action_execution_failed on a marked 4xx", async () => {
+    const errorI18n = await catalogInstance({
+      action_execution_failed: "Could not complete that.",
+    });
+    vi.stubGlobal("fetch", async () =>
+      jsonResponse(
+        {
+          error: "Internal server error",
+          errorCode: "action_execution_failed",
+        },
+        { status: 409, headers: actionServerHeaders },
+      ),
+    );
+
+    const error: any = await callAction("create-room", undefined, {
+      errorI18n,
+    }).catch((err) => err);
+
+    expect(error.cause.actionMessage).toBe("Internal server error");
+    expect(actionErrorMessage(error, "fallback")).toBe(
+      "Could not complete that.",
+    );
+  });
+
+  it("returns the catalog message for action_execution_failed on a marked 5xx", async () => {
     const errorI18n = await catalogInstance({
       action_execution_failed: "Could not complete that.",
     });
@@ -1671,14 +1714,14 @@ describe("actionErrorMessage", () => {
     );
   });
 
-  it("withholds the text of an unexpected server failure", async () => {
+  it("falls back for an unexpected server failure", async () => {
     vi.stubGlobal("fetch", async () =>
       jsonResponse(
         {
           error: "Internal server error",
           errorCode: "action_execution_failed",
         },
-        { status: 503, headers: actionServerHeaders },
+        { status: 503, headers: unmarkedActionHeaders },
       ),
     );
 
@@ -1702,7 +1745,7 @@ describe("actionErrorMessage", () => {
     expect(actionErrorMessage(error)).toBeUndefined();
   });
 
-  it("returns catalog text when nothing authored a message", async () => {
+  it("returns undefined for a non-JSON proxy error", async () => {
     vi.stubGlobal(
       "fetch",
       async () =>
@@ -1718,7 +1761,7 @@ describe("actionErrorMessage", () => {
     expect(error.status).toBe(502);
   });
 
-  it("returns catalog text for a network failure and undefined for a non-error value", async () => {
+  it("returns undefined for a network failure and a non-error value", async () => {
     vi.stubGlobal("fetch", async () => {
       throw new TypeError("Failed to fetch");
     });

@@ -428,7 +428,7 @@ const reply = useActionMutation("reply-to-email", {
 });
 ```
 
-अप्रत्याशित server विफलता (`action_execution_failed`), 5xx response, नेटवर्क टूटना, proxy का HTML या JSON error, और सिर्फ़ एक status line server या proxy का text कभी action के लिखे message के रूप में सामने नहीं रखते। इनके लिए कोई ज्ञात catalog message न हो तो `actionErrorMessage()` आपका दिया fallback लौटाता है, और fallback न देने पर `undefined`। इसे हमेशा अपनी copy के साथ इस्तेमाल करें।
+अप्रत्याशित server विफलता (`action_execution_failed`), 5xx response, नेटवर्क टूटना, validation error, proxy का HTML या JSON error, और सिर्फ़ एक status line server या proxy का text कभी action के लिखे message के रूप में सामने नहीं रखते। इनके लिए कोई ज्ञात catalog message न हो तो `actionErrorMessage()` आपका दिया fallback लौटाता है, और fallback न देने पर `undefined`। इसे हमेशा अपनी copy के साथ इस्तेमाल करें।
 
 ### हर throw क्या पैदा करता है {#failure-shapes}
 

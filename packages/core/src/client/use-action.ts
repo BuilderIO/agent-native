@@ -1068,15 +1068,16 @@ async function performActionFetch<T>(
           ? data.message
           : undefined;
     const requestId = res.headers.get("x-agent-native-request-id");
-    // Only the action server's own refusal envelope (`error` + `errorCode`, on a
-    // response Core stamped with a request id) is action-authored; a proxy or
-    // framework JSON body can carry `error`/`message` too.
+    // Only a typed refusal the server marked as such (`error` + `errorCode`, a
+    // Core request id, and the action-message header) is action-authored;
+    // validation, proxy, and framework JSON bodies can share that shape.
     const actionAuthored =
       typeof data?.error === "string" &&
       data.error &&
       typeof data.errorCode === "string" &&
       data.errorCode &&
-      requestId
+      requestId &&
+      res.headers.get("x-agent-native-action-message") === "1"
         ? data.error
         : undefined;
     const message =

@@ -428,7 +428,7 @@ const reply = useActionMutation("reply-to-email", {
 });
 ```
 
-Ein unerwarteter Serverfehler (`action_execution_failed`), eine 5xx-Antwort, ein Netzwerkabbruch, ein HTML- oder JSON-Fehler eines Proxys und eine bloße Statuszeile geben Server- oder Proxy-Text nie als von der Action verfasste Meldung preis. Gibt es dafür keine bekannte Katalogmeldung, liefert `actionErrorMessage()` deinen Fallback oder `undefined`, wenn du keinen übergibst. Kombiniere die Funktion immer mit eigenen Texten.
+Ein unerwarteter Serverfehler (`action_execution_failed`), eine 5xx-Antwort, ein Netzwerkabbruch, ein Validierungsfehler, ein HTML- oder JSON-Fehler eines Proxys und eine bloße Statuszeile geben Server- oder Proxy-Text nie als von der Action verfasste Meldung preis. Gibt es dafür keine bekannte Katalogmeldung, liefert `actionErrorMessage()` deinen Fallback oder `undefined`, wenn du keinen übergibst. Kombiniere die Funktion immer mit eigenen Texten.
 
 ### Was jeder Throw erzeugt {#failure-shapes}
 

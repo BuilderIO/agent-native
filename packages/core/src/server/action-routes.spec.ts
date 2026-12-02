@@ -300,7 +300,7 @@ describe("mountActionRoutes", () => {
       _responseHeaders: {
         "cache-control": "no-store",
         "access-control-expose-headers":
-          "X-Agent-Native-Client-Mismatch,X-Agent-Native-Build-Id,X-Agent-Native-Client-Compatibility,X-Agent-Native-Request-Id,Retry-After,X-Agent-Native-Browser-Persist,X-Agent-Native-Change-Marker,x-agent-native-widget-session-expired",
+          "X-Agent-Native-Client-Mismatch,X-Agent-Native-Build-Id,X-Agent-Native-Client-Compatibility,X-Agent-Native-Request-Id,X-Agent-Native-Action-Message,Retry-After,X-Agent-Native-Browser-Persist,X-Agent-Native-Change-Marker,x-agent-native-widget-session-expired",
         "x-agent-native-client-mismatch": "1",
       },
     });
@@ -1487,11 +1487,14 @@ describe("mountActionRoutes", () => {
         getOwnerFromEvent: async () => "owner@example.com",
       });
 
-      const event = { _method: "POST", req: { json: async () => ({}) } };
+      const event: any = { _method: "POST", req: { json: async () => ({}) } };
       const result = await mounted[0].handler(event);
 
       expect(result).toEqual(expected);
       expect(event._status).toBe(status);
+      expect(event._responseHeaders).not.toHaveProperty(
+        "x-agent-native-action-message",
+      );
     },
   );
 
@@ -1812,10 +1815,16 @@ describe("mountActionRoutes", () => {
     mountActionRoutes(nitroApp, actions as any, {
       getOwnerFromEvent: async () => "owner@example.com",
     });
-    const event = { _method: "POST", req: { json: async () => ({}) } };
+    const event: any = { _method: "POST", req: { json: async () => ({}) } };
     const result = await mounted[0].handler(event);
 
     expect(event._status).toBe(404);
+    expect(event._responseHeaders).toMatchObject({
+      "x-agent-native-action-message": "1",
+      "access-control-expose-headers": expect.stringContaining(
+        "X-Agent-Native-Action-Message",
+      ),
+    });
     expect(result).toEqual({
       error: "No such meeting",
       errorCode: "not_found",
