@@ -2156,29 +2156,24 @@ export const interactCaptureBridgeScript: string = `"use strict";
       });
       return found2;
     }
-    function locationKey(at) {
-      return at.file + ":" + at.line + ":" + at.column;
-    }
-    async function nodesAtSourceKeys(wanted) {
-      var elements = /* @__PURE__ */ new Map();
-      var all = Array.from(document.body.querySelectorAll("*")).slice(0, 3e3);
-      all.forEach(function(el, index) {
-        if (!isOverlay(el)) elements.set(String(index), el);
+    async function locatedElements() {
+      var sources = /* @__PURE__ */ new Map();
+      document.body.querySelectorAll("*").forEach(function(el, index) {
+        if (!isOverlay(el)) sources.set(String(index), el);
       });
-      var found2 = await codeLocations(elements);
-      var matches = /* @__PURE__ */ new Map();
+      var found2 = await codeLocations(sources);
+      var byNode = /* @__PURE__ */ new Map();
       Object.entries(found2).forEach(function([index, entry]) {
-        var key = locationKey(entry.anchor);
-        var el = elements.get(index);
-        if (!el || !wanted.has(key)) return;
-        matches.set(key, (matches.get(key) ?? []).concat(el));
+        var el = sources.get(index);
+        if (!el) return;
+        var nodeId = nodeIdFor(el);
+        var seen = byNode.get(nodeId);
+        byNode.set(
+          nodeId,
+          seen ? { ...seen, copies: (seen.copies ?? 1) + 1 } : entry
+        );
       });
-      var nodes = {};
-      matches.forEach(function(list, key) {
-        var only = itemAt(list, 0);
-        if (list.length === 1 && only) nodes[key] = nodeIdFor(only);
-      });
-      return nodes;
+      return Object.fromEntries(byNode);
     }
     function answerReview(data) {
       var correlationId = data.correlationId;
@@ -2221,19 +2216,12 @@ export const interactCaptureBridgeScript: string = `"use strict";
         });
         return;
       }
-      if (data.type === "agent-native:review-source-nodes") {
-        var wanted = /* @__PURE__ */ new Set();
-        (Array.isArray(data.anchors) ? data.anchors : []).slice(0, 200).forEach(function(value) {
-          var at = value;
-          if (at && typeof at.file === "string" && Number.isInteger(at.line) && Number.isInteger(at.column)) {
-            wanted.add(locationKey(at));
-          }
-        });
-        void nodesAtSourceKeys(wanted).then(function(nodes) {
+      if (data.type === "agent-native:review-source-elements") {
+        void locatedElements().then(function(elements2) {
           postReviewReply({
-            type: "agent-native:review-source-nodes-result",
+            type: "agent-native:review-source-elements-result",
             correlationId,
-            nodes
+            elements: elements2
           });
         });
         return;

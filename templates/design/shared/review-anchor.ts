@@ -191,7 +191,7 @@ export function parseReviewAnchor(value: unknown): DesignReviewAnchor | null {
     ...(worldRegion ? { worldRegion } : {}),
     ...(canvasPoint ? { canvasPoint } : {}),
     ...(sourceAnchor ? { sourceAnchor } : {}),
-    ...(sourceAnchor && captureRunId ? { captureRunId } : {}),
+    ...(captureRunId ? { captureRunId } : {}),
   };
 }
 

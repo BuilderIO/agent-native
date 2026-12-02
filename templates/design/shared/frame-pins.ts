@@ -11,7 +11,7 @@ export type PinOnFrame =
   | { status: "missing" }
   | { status: "unrelated" };
 
-export const locationKey = (file: string, line: number, column: number) =>
+const locationKey = (file: string, line: number, column: number) =>
   `${file}:${line}:${column}`;
 
 export function indexFrameElements(
@@ -58,16 +58,6 @@ function placedAnchor(parsed: DesignReviewAnchor, nodeId: string) {
   };
 }
 
-export function anchorOnLiveNode(
-  anchor: unknown,
-  nodeIds: Readonly<Record<string, string>>,
-): Record<string, unknown> | null {
-  const parsed = parseReviewAnchor(anchor);
-  const at = parsed?.sourceAnchor;
-  const nodeId = at ? nodeIds[locationKey(at.file, at.line, at.column)] : null;
-  return parsed && nodeId ? placedAnchor(parsed, nodeId) : null;
-}
-
 export function recordPinCode(
   anchor: DesignReviewAnchor,
   frameElements: Record<string, CapturedElement> | undefined,
@@ -77,6 +67,9 @@ export function recordPinCode(
   const sourceAnchor =
     anchor.sourceAnchor ??
     (element && (element.copies ?? 1) <= 1 ? element.anchor : undefined);
-  if (!sourceAnchor) return anchor;
-  return { ...anchor, sourceAnchor, ...(runId ? { captureRunId: runId } : {}) };
+  return {
+    ...anchor,
+    ...(sourceAnchor ? { sourceAnchor } : {}),
+    ...(runId ? { captureRunId: runId } : {}),
+  };
 }

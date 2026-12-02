@@ -256,18 +256,18 @@ describe("interact capture bridge", () => {
       sourceAnchor: { file: "src/Card.tsx", line: 12, column: 5 },
     });
     await post(page, {
-      type: "agent-native:review-source-nodes",
-      correlationId: "nodes-1",
-      anchors: [
-        { file: "src/Card.tsx", line: 12, column: 5 },
-        { file: "src/Gone.tsx", line: 1, column: 0 },
-      ],
+      type: "agent-native:review-source-elements",
+      correlationId: "elements-1",
     });
     const found = await waitForMessage(
       page,
-      "agent-native:review-source-nodes-result",
+      "agent-native:review-source-elements-result",
     );
-    expect(Object.keys(found.nodes as object)).toEqual(["src/Card.tsx:12:5"]);
+    expect(
+      Object.values(found.elements as Record<string, object>),
+    ).toContainEqual({
+      anchor: { file: "src/Card.tsx", line: 12, column: 5 },
+    });
     await page.close();
   });
 

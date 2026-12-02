@@ -43,7 +43,7 @@ import {
   type ReviewMentionOption,
   type ReviewThread,
 } from "@agent-native/toolkit/app/review";
-import type { SourceAnchor } from "@shared/app-frames";
+import type { CapturedElement } from "@shared/app-frames";
 import { APP_RUN_ACTIONS, APP_RUNS_SHOWN } from "@shared/app-run-actions";
 import { restoreCanvasImageUrls } from "@shared/canvas-image-url";
 import { canvasToScreenPoint, screenToCanvasPoint } from "@shared/canvas-math";
@@ -112,9 +112,7 @@ import { cn } from "@/lib/utils";
 
 import {
   anchorOnFrame,
-  anchorOnLiveNode,
   indexFrameElements,
-  locationKey,
   recordPinCode,
 } from "../../../shared/frame-pins";
 import { resolveLayerNameAttribute } from "../../../shared/layer-name";
@@ -1124,7 +1122,7 @@ export function ReviewCanvasPins({
     { designId: resourceId, limit: APP_RUNS_SHOWN },
     { enabled: recordSourceAnchors },
   );
-  const liveRunId = appRuns?.runs.find((run) => run.finishedAt)?.id ?? null;
+  const liveRunId = appRuns?.runs[0]?.id ?? null;
   const comments = useReviewComments(
     {
       resourceType,
@@ -1381,19 +1379,26 @@ export function ReviewCanvasPins({
   // A null `targetId` is dropped from the GET query, so the board's list arrives
   // with every screen's threads. A screen with its own overlay draws its own
   // threads; the board draws only the rest, or each pin would show twice.
-  const [sourceNodeIds, setSourceNodeIds] = useState<Record<string, string>>(
-    {},
+  const [liveElements, setLiveElements] = useState<Record<
+    string,
+    CapturedElement
+  > | null>(null);
+  const hasPinsFromFrames = useMemo(
+    () =>
+      recordSourceAnchors &&
+      targetId !== null &&
+      (comments.data?.comments ?? []).some(
+        (comment) =>
+          comment.targetId !== targetId &&
+          !comment.parentCommentId &&
+          parseReviewAnchor(comment.anchor)?.sourceAnchor,
+      ),
+    [comments.data?.comments, recordSourceAnchors, targetId],
   );
-  const pinSourcesFromFrames = useMemo(() => {
-    const found = new Map<string, SourceAnchor>();
-    if (!recordSourceAnchors || targetId === null) return [];
-    for (const comment of comments.data?.comments ?? []) {
-      if (comment.targetId === targetId || comment.parentCommentId) continue;
-      const at = parseReviewAnchor(comment.anchor)?.sourceAnchor;
-      if (at) found.set(locationKey(at.file, at.line, at.column), at);
-    }
-    return [...found.values()];
-  }, [comments.data?.comments, recordSourceAnchors, targetId]);
+  const liveIndex = useMemo(
+    () => (liveElements ? indexFrameElements(liveElements) : null),
+    [liveElements],
+  );
   const frameIndex = useMemo(
     () => (frameElements ? indexFrameElements({ ...frameElements }) : null),
     [frameElements],
@@ -1425,22 +1430,19 @@ export function ReviewCanvasPins({
         }
       }
     }
-    if (targetId !== null && frameIndex) {
+    const placeIndex = frameIndex ?? liveIndex;
+    if (targetId !== null && placeIndex) {
       for (const comment of all) {
         if (comment.targetId === targetId || comment.parentCommentId) continue;
-        const result = anchorOnFrame(comment.anchor, frameIndex);
+        const result = anchorOnFrame(comment.anchor, placeIndex);
         if (result.status === "on-frame") {
           onFrame.set(comment.threadId, result.anchor);
-        } else if (result.status === "missing") {
+        } else if (
+          result.status === "missing" ||
+          (!frameIndex && parseReviewAnchor(comment.anchor)?.sourceAnchor)
+        ) {
           hidden += 1;
         }
-      }
-    }
-    if (recordSourceAnchors && targetId !== null) {
-      for (const comment of all) {
-        if (comment.targetId === targetId || comment.parentCommentId) continue;
-        const anchor = anchorOnLiveNode(comment.anchor, sourceNodeIds);
-        if (anchor) onFrame.set(comment.threadId, anchor);
       }
     }
     return {
@@ -1466,8 +1468,7 @@ export function ReviewCanvasPins({
     comments.data?.comments,
     coveredTargets,
     frameIndex,
-    recordSourceAnchors,
-    sourceNodeIds,
+    liveIndex,
     targetId,
   ]);
   const discussion = comments.data?.discussion;
@@ -2093,34 +2094,21 @@ export function ReviewCanvasPins({
     const iframe = canvas?.querySelector<HTMLIFrameElement>(
       "iframe[data-design-preview-iframe]",
     );
-    if (!iframe?.contentWindow || pinSourcesFromFrames.length === 0) {
-      setSourceNodeIds((current) =>
-        Object.keys(current).length > 0 ? {} : current,
-      );
+    if (!iframe?.contentWindow || !hasPinsFromFrames) {
+      setLiveElements(null);
       return;
     }
     const callbacks = frameCallbacksRef.current;
     const correlationId = crypto.randomUUID();
     const timer = window.setTimeout(() => {
       callbacks.set(correlationId, (payload) => {
-        const nodes = payload.nodes;
-        setSourceNodeIds(
-          nodes && typeof nodes === "object"
-            ? Object.fromEntries(
-                Object.entries(nodes).filter(
-                  (entry): entry is [string, string] =>
-                    typeof entry[1] === "string",
-                ),
-              )
-            : {},
-        );
+        const { elements } = payload;
+        if (elements && typeof elements === "object") {
+          setLiveElements(elements as Record<string, CapturedElement>);
+        }
       });
       iframe.contentWindow?.postMessage(
-        {
-          type: "agent-native:review-source-nodes",
-          correlationId,
-          anchors: pinSourcesFromFrames,
-        },
+        { type: "agent-native:review-source-elements", correlationId },
         "*",
       );
     }, 400);
@@ -2128,7 +2116,7 @@ export function ReviewCanvasPins({
       window.clearTimeout(timer);
       callbacks.delete(correlationId);
     };
-  }, [canvas, layoutTick, pinSourcesFromFrames]);
+  }, [canvas, hasPinsFromFrames, layoutTick]);
 
   useEffect(() => {
     if (

@@ -373,32 +373,24 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     return found;
   }
 
-  function locationKey(at: SourceAnchor): string {
-    return at.file + ":" + at.line + ":" + at.column;
-  }
-
-  async function nodesAtSourceKeys(
-    wanted: Set<string>,
-  ): Promise<Record<string, string>> {
-    var elements = new Map<string, Element>();
-    var all = Array.from(document.body.querySelectorAll("*")).slice(0, 3000);
-    all.forEach(function (el, index) {
-      if (!isOverlay(el)) elements.set(String(index), el);
+  async function locatedElements(): Promise<Record<string, CapturedElement>> {
+    var sources = new Map<string, Element>();
+    document.body.querySelectorAll("*").forEach(function (el, index) {
+      if (!isOverlay(el)) sources.set(String(index), el);
     });
-    var found = await codeLocations(elements);
-    var matches = new Map<string, Element[]>();
+    var found = await codeLocations(sources);
+    var byNode = new Map<string, CapturedElement>();
     Object.entries(found).forEach(function ([index, entry]) {
-      var key = locationKey(entry.anchor);
-      var el = elements.get(index);
-      if (!el || !wanted.has(key)) return;
-      matches.set(key, (matches.get(key) ?? []).concat(el));
+      var el = sources.get(index);
+      if (!el) return;
+      var nodeId = nodeIdFor(el);
+      var seen = byNode.get(nodeId);
+      byNode.set(
+        nodeId,
+        seen ? { ...seen, copies: (seen.copies ?? 1) + 1 } : entry,
+      );
     });
-    var nodes: Record<string, string> = {};
-    matches.forEach(function (list, key) {
-      var only = itemAt(list, 0);
-      if (list.length === 1 && only) nodes[key] = nodeIdFor(only);
-    });
-    return nodes;
+    return Object.fromEntries(byNode);
   }
 
   function answerReview(data: Record<string, unknown>): void {
@@ -445,26 +437,12 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
       });
       return;
     }
-    if (data.type === "agent-native:review-source-nodes") {
-      var wanted = new Set<string>();
-      (Array.isArray(data.anchors) ? data.anchors : [])
-        .slice(0, 200)
-        .forEach(function (value: unknown) {
-          var at = value as Partial<SourceAnchor> | null;
-          if (
-            at &&
-            typeof at.file === "string" &&
-            Number.isInteger(at.line) &&
-            Number.isInteger(at.column)
-          ) {
-            wanted.add(locationKey(at as SourceAnchor));
-          }
-        });
-      void nodesAtSourceKeys(wanted).then(function (nodes) {
+    if (data.type === "agent-native:review-source-elements") {
+      void locatedElements().then(function (elements) {
         postReviewReply({
-          type: "agent-native:review-source-nodes-result",
+          type: "agent-native:review-source-elements-result",
           correlationId: correlationId,
-          nodes: nodes,
+          elements: elements,
         });
       });
       return;

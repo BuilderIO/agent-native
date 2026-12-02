@@ -1206,7 +1206,7 @@ export default {
       noLayer: "Essa parte da página não é uma camada desta tela.",
       pickPath: "Caminho da camada selecionada",
     },
-    pinsNotShown: "Pins não exibidos neste quadro: {{count}}",
+    pinsNotShown: "Pins não exibidos aqui: {{count}}",
     codePanel: {
       title: "Código",
       close: "Fechar código",

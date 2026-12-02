@@ -3854,15 +3854,19 @@ describe("ReviewCanvasPins persisted thread popover", () => {
       document.querySelector("[data-review-hidden-pins]")?.textContent;
 
     it.each([
-      [
-        "finds one element there",
-        { "app/routes/home.tsx:12:4": "capture-live" },
-        1,
-      ],
+      ["finds one element there", { "capture-live": { anchor: location } }, 1],
       ["finds none", {}, 0],
+      [
+        "finds the line in two places",
+        {
+          "capture-a": { anchor: location },
+          "capture-b": { anchor: location },
+        },
+        0,
+      ],
     ])(
       "shows a pin placed on a frame at the same line of code only when the app %s",
-      async (_name, nodes, shown) => {
+      async (_name, elements, shown) => {
         vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
         const { fromFrame, requests } = crossOriginFrame();
         reviewComments = [{ ...interactPin(), targetId: "frame-1" }];
@@ -3886,18 +3890,19 @@ describe("ReviewCanvasPins persisted thread popover", () => {
           await vi.advanceTimersByTimeAsync(450);
         });
         const request = itemAt(
-          requests("agent-native:review-source-nodes"),
+          requests("agent-native:review-source-elements"),
           -1,
         );
-        expect(request?.anchors).toEqual([location]);
+        expect(request?.anchors).toBeUndefined();
         await act(async () => {
           fromFrame({
-            type: "agent-native:review-source-nodes-result",
+            type: "agent-native:review-source-elements-result",
             correlationId: request?.correlationId,
-            nodes,
+            elements,
           });
         });
         expect(pins()).toBe(shown);
+        expect(hidden()).toBe(shown ? undefined : "designEditor.pinsNotShown");
       },
     );
 

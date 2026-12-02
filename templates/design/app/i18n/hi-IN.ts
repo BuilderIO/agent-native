@@ -1190,7 +1190,7 @@ export default {
       noLayer: "पेज का वह हिस्सा इस स्क्रीन की कोई परत नहीं है।",
       pickPath: "चुनी गई परत का पथ",
     },
-    pinsNotShown: "इस फ़्रेम पर न दिखने वाले पिन: {{count}}",
+    pinsNotShown: "यहाँ न दिखने वाले पिन: {{count}}",
     codePanel: {
       title: "कोड",
       close: "कोड बंद करें",

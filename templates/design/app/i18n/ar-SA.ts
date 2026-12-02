@@ -1187,7 +1187,7 @@ export default {
       noLayer: "ذلك الجزء من الصفحة ليس طبقة في هذه الشاشة.",
       pickPath: "مسار الطبقة المختارة",
     },
-    pinsNotShown: "الدبابيس غير المعروضة في هذا الإطار: {{count}}",
+    pinsNotShown: "الدبابيس غير المعروضة هنا: {{count}}",
     codePanel: {
       title: "الشيفرة",
       close: "إغلاق الشيفرة",

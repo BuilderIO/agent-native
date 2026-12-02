@@ -1213,7 +1213,7 @@ export default {
       noLayer: "Esa parte de la página no es una capa de esta pantalla.",
       pickPath: "Ruta de la capa seleccionada",
     },
-    pinsNotShown: "Pines que no se muestran en este marco: {{count}}",
+    pinsNotShown: "Pines que no se muestran aquí: {{count}}",
     codePanel: {
       title: "Código",
       close: "Cerrar código",

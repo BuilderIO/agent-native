@@ -1195,7 +1195,7 @@ export default {
       noLayer: "페이지의 그 부분은 이 화면의 레이어가 아닙니다.",
       pickPath: "선택한 레이어 경로",
     },
-    pinsNotShown: "이 프레임에 표시되지 않은 핀: {{count}}",
+    pinsNotShown: "여기에 표시되지 않은 핀: {{count}}",
     codePanel: {
       title: "코드",
       close: "코드 닫기",
