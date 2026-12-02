@@ -29,6 +29,7 @@ import {
   pushFusionBranch,
   sendFusionBranchMessage,
 } from "./fusion-app.js";
+import { runWithRequestContext } from "./request-context.js";
 
 describe("Fusion Builder authorization", () => {
   beforeEach(() => {
@@ -66,6 +67,45 @@ describe("Fusion Builder authorization", () => {
       method: "POST",
       headers: { Authorization: "Bearer <OAUTH_TOKEN_EXAMPLE>" },
     });
+  });
+
+  it("sends the AN user id, and refuses a non-OAuth credential, for service-account calls", async () => {
+    resolveBuilderRequestAuthorizationMock.mockResolvedValue({
+      token: "<OAUTH_TOKEN_EXAMPLE>",
+      authorization: "Bearer <OAUTH_TOKEN_EXAMPLE>",
+      source: "oauth",
+      oauthScope: "user",
+    });
+    const fetchMock = vi.mocked(fetch);
+    fetchMock.mockResolvedValue(
+      new Response(JSON.stringify({}), { status: 200 }),
+    );
+
+    await runWithRequestContext({ anStudioUserId: "an_user_1" }, () =>
+      pushFusionBranch({ projectId: "project-1", branchName: "main" }),
+    );
+    expect(fetchMock).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({
+        headers: expect.objectContaining({
+          Authorization: "Bearer <OAUTH_TOKEN_EXAMPLE>",
+          "x-agent-native-user-id": "an_user_1",
+        }),
+      }),
+    );
+
+    resolveBuilderRequestAuthorizationMock.mockResolvedValue({
+      token: "k",
+      authorization: "Bearer k",
+      source: "legacy",
+      legacyPublicKey: "pk",
+    });
+    await expect(
+      runWithRequestContext({ anStudioUserId: "an_user_1" }, () =>
+        pushFusionBranch({ projectId: "project-1", branchName: "main" }),
+      ),
+    ).rejects.toThrow("service account");
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
   it("uses the project read scope for deploy listing", async () => {

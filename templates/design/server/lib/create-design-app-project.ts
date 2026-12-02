@@ -16,6 +16,7 @@ import {
   failureMessage,
   isProjectCapError,
 } from "./fusion-errors.js";
+import { withOwnerBuilderAccess } from "./owner-access.js";
 
 function buildConnectUrl(origin: string): string {
   const base = origin.replace(/\/+$/, "");
@@ -31,7 +32,9 @@ export async function createDesignAppProject({
   title: string;
   prompt: string;
 }) {
-  const builderStatus = await resolveBuilderStatus();
+  const builderStatus = await withOwnerBuilderAccess(designId, () =>
+    resolveBuilderStatus(),
+  );
   if (!builderStatus.connected) {
     return {
       status: "not-configured" as const,
@@ -63,7 +66,9 @@ export async function createDesignAppProject({
 
   let draft: Awaited<ReturnType<typeof createFusionProject>>;
   try {
-    draft = await createFusionProject({ name: title });
+    draft = await withOwnerBuilderAccess(designId, () =>
+      createFusionProject({ name: title }),
+    );
   } catch (error) {
     fail(failureMessage(error), {
       errorCode: isProjectCapError(error)

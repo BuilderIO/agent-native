@@ -63,7 +63,7 @@ export const AN_STUDIO_FLAG = defineFeatureFlag({
   key: "an-studio",
   displayName: "AN Studio",
   description:
-    "Run Design on its own Builder sign-in and its own Fusion project per app, with no Builder menus.",
+    "Run Design on AN's Builder service account and its own Fusion project per app, with no Builder menus.",
 });
 
 export const CONNECT_TO_YOUR_AGENT_FLAG = defineFeatureFlag({

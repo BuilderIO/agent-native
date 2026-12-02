@@ -2526,8 +2526,7 @@ export function AuthPage(props: AuthPageProps) {
   const builderLegalNote =
     (view !== "login" || showGoogle) &&
     builderSignup?.status === "assigned" &&
-    builderSignup.variant === "automatic" &&
-    !builderSignup.termsHidden ? (
+    builderSignup.variant === "automatic" ? (
       <span>
         {t(
           view === "login"

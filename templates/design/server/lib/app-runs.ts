@@ -8,7 +8,7 @@ import { nanoid } from "nanoid";
 
 import { getDb, schema } from "../db/index.js";
 import { isAnStudioEnabled } from "./an-studio.js";
-import { assertOwnerCredits, withOwnerBuilderAccess } from "./owner-access.js";
+import { withOwnerBuilderAccess } from "./owner-access.js";
 
 export type AppRunKind = "prompt" | "build" | "interact-chat" | "reject";
 export type AppRunOutcome =
@@ -110,7 +110,6 @@ export async function runFusionAgent(
     if (!requestedBy) {
       throw new Error("An agent run needs a signed-in user to log it against");
     }
-    await assertOwnerCredits();
     return logFusionRun(run, args, requestedBy);
   });
 }

@@ -41,6 +41,9 @@ vi.mock("../server/db/index.js", () => ({
 }));
 vi.mock("../server/lib/an-studio.js", () => ({ requireAnStudio: vi.fn() }));
 vi.mock("../server/lib/design-tracking.js", () => ({ trackDesign: vi.fn() }));
+vi.mock("../server/lib/owner-access.js", () => ({
+  withOwnerBuilderAccess: (_id: string, fn: () => Promise<unknown>) => fn(),
+}));
 
 import action from "./create-app-preview.js";
 

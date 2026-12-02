@@ -3,10 +3,12 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   assertAccess: vi.fn(),
   caller: vi.fn(),
+  runAsService: vi.fn(),
   runAs: vi.fn(),
-  usage: vi.fn(),
-  enabled: vi.fn(),
   ownerOrg: vi.fn(),
+  enabled: vi.fn(),
+  serviceUserId: vi.fn(),
+  record: vi.fn(),
 }));
 
 vi.mock("@agent-native/core/action", () => ({
@@ -18,7 +20,7 @@ vi.mock("@agent-native/core/sharing", () => ({
   assertAccess: mocks.assertAccess,
 }));
 vi.mock("@agent-native/core/server", () => ({
-  getBuilderCreditUsage: mocks.usage,
+  runAsAnStudioServiceAccount: mocks.runAsService,
 }));
 vi.mock("@agent-native/core/server/request-context", () => ({
   getRequestUserEmail: mocks.caller,
@@ -27,41 +29,70 @@ vi.mock("@agent-native/core/server/request-context", () => ({
 vi.mock("@agent-native/core/org", () => ({
   resolveOrgIdForEmail: mocks.ownerOrg,
 }));
+vi.mock("./an-studio-account.js", () => ({
+  recordAnStudioAccount: mocks.record,
+  serviceAccountUserId: mocks.serviceUserId,
+}));
 vi.mock("./an-studio.js", () => ({ isAnStudioEnabled: mocks.enabled }));
 
-import { assertOwnerCredits, withOwnerBuilderAccess } from "./owner-access.js";
+import { withOwnerBuilderAccess } from "./owner-access.js";
 
 describe("withOwnerBuilderAccess", () => {
   beforeEach(() => {
     mocks.assertAccess.mockReset().mockResolvedValue({
       resource: { ownerEmail: "owner@example.com" },
     });
+    mocks.runAsService
+      .mockReset()
+      .mockImplementation((_id: string, fn: () => unknown) => fn());
     mocks.runAs
       .mockReset()
       .mockImplementation((_ctx: object, fn: () => unknown) => fn());
-    mocks.enabled.mockReset().mockResolvedValue(true);
     mocks.ownerOrg.mockReset().mockResolvedValue("org1");
+    mocks.enabled.mockReset().mockResolvedValue(true);
+    mocks.serviceUserId.mockReset().mockResolvedValue("an_user_1");
+    mocks.record.mockReset();
   });
 
-  it("runs an Editor's call as the Owner and still hands over the caller", async () => {
+  it("runs a new owner's app as the service account with the owner's id and still hands over the caller", async () => {
     mocks.caller.mockReturnValue("editor@example.com");
     const fn = vi.fn().mockResolvedValue("ok");
     await expect(withOwnerBuilderAccess("d1", fn)).resolves.toBe("ok");
-    expect(mocks.runAs).toHaveBeenCalledWith(
-      { userEmail: "owner@example.com", orgId: "org1" },
+    expect(mocks.serviceUserId).toHaveBeenCalledWith("owner@example.com");
+    expect(mocks.runAsService).toHaveBeenCalledWith(
+      "an_user_1",
       expect.any(Function),
     );
     expect(fn).toHaveBeenCalledWith("editor@example.com");
   });
 
-  it("runs without the Owner's org when the Owner has none", async () => {
+  it("runs an editor's call on an existing Builder user's app as that owner", async () => {
     mocks.caller.mockReturnValue("editor@example.com");
-    mocks.ownerOrg.mockResolvedValue(null);
-    await withOwnerBuilderAccess("d1", async () => "ok");
+    mocks.serviceUserId.mockResolvedValue(null);
+    await expect(
+      withOwnerBuilderAccess("d1", async (caller) => caller),
+    ).resolves.toBe("editor@example.com");
+    expect(mocks.runAsService).not.toHaveBeenCalled();
     expect(mocks.runAs).toHaveBeenCalledWith(
-      { userEmail: "owner@example.com" },
+      { userEmail: "owner@example.com", orgId: "org1" },
       expect.any(Function),
     );
+  });
+
+  it("leaves an existing Builder user's own call on their credential", async () => {
+    mocks.caller.mockReturnValue("Owner@example.com");
+    mocks.serviceUserId.mockResolvedValue(null);
+    await withOwnerBuilderAccess("d1", async () => "ok");
+    expect(mocks.runAs).not.toHaveBeenCalled();
+  });
+
+  it("records the account only on the owner's own visit", async () => {
+    mocks.caller.mockReturnValue("editor@example.com");
+    await withOwnerBuilderAccess("d1", async () => "ok");
+    expect(mocks.record).not.toHaveBeenCalled();
+    mocks.caller.mockReturnValue("Owner@example.com");
+    await withOwnerBuilderAccess("d1", async () => "ok");
+    expect(mocks.record).toHaveBeenCalledOnce();
   });
 
   it("lets a Commenter through when the caller asks for that floor", async () => {
@@ -92,13 +123,7 @@ describe("withOwnerBuilderAccess", () => {
       withOwnerBuilderAccess("d1", async (caller) => caller),
     ).resolves.toBe("editor@example.com");
     expect(mocks.assertAccess).not.toHaveBeenCalled();
-    expect(mocks.runAs).not.toHaveBeenCalled();
-  });
-
-  it("keeps the Owner's own call as it is", async () => {
-    mocks.caller.mockReturnValue("Owner@example.com");
-    await withOwnerBuilderAccess("d1", async () => "ok");
-    expect(mocks.runAs).not.toHaveBeenCalled();
+    expect(mocks.runAsService).not.toHaveBeenCalled();
   });
 
   it("refuses someone below the required role", async () => {
@@ -107,31 +132,5 @@ describe("withOwnerBuilderAccess", () => {
     const fn = vi.fn();
     await expect(withOwnerBuilderAccess("d1", fn)).rejects.toThrow("editor");
     expect(fn).not.toHaveBeenCalled();
-  });
-});
-
-describe("assertOwnerCredits", () => {
-  it("stops a run when the Owner is out of credits and says when they reset", async () => {
-    mocks.usage.mockResolvedValue({
-      quota: { remaining: 0, period: "daily" },
-    });
-    await expect(assertOwnerCredits()).rejects.toMatchObject({
-      errorCode: "credits_exhausted",
-      message: expect.stringContaining("every day"),
-    });
-  });
-
-  it("refuses when the Owner has no Builder connection to read", async () => {
-    mocks.usage.mockResolvedValue(null);
-    await expect(assertOwnerCredits()).rejects.toMatchObject({
-      errorCode: "builder_owner_not_connected",
-    });
-  });
-
-  it("lets a run through while credits remain", async () => {
-    mocks.usage.mockResolvedValue({
-      quota: { remaining: 3, period: "monthly" },
-    });
-    await expect(assertOwnerCredits()).resolves.toBeUndefined();
   });
 });

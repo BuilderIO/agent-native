@@ -7,6 +7,7 @@ import { and, desc, eq, inArray, sql } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import { recordAnStudioAccount } from "../server/lib/an-studio-account.js";
 import { isAnStudioEnabled } from "../server/lib/an-studio.js";
 import { newestCapturedFrameIds } from "../server/lib/frame-captures.js";
 import { isAppScreenFile } from "../server/lib/fusion-screens.js";
@@ -83,6 +84,14 @@ export default defineAction({
     openWorldHint: false,
   },
   run: async (args) => {
+    if (await isAnStudioEnabled()) {
+      await recordAnStudioAccount().catch((error) => {
+        console.error(
+          "[design] Could not record the AN Studio account:",
+          error,
+        );
+      });
+    }
     const includeAll = args.includeAll === true;
     const page = includeAll ? 1 : (args.page ?? 1);
     const pageSize = includeAll

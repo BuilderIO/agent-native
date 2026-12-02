@@ -32,12 +32,14 @@ import {
   builderReferralInfoSchema,
   type BuilderReferralInfo,
 } from "../shared/builder-referrals.js";
+import { AN_USER_ID_HEADER } from "./an-studio-service-account.js";
 import {
   resolveBuilderRequestAuthorization,
   type BuilderRequestAuthorization,
 } from "./builder-api-auth.js";
 import { getBuilderApiHost, getBuilderAppHost } from "./builder-browser.js";
 import type { BuilderOAuthPermissionScope } from "./builder-oauth.js";
+import { getRequestContext } from "./request-context.js";
 
 export interface FusionBranchRef {
   projectId: string;
@@ -88,6 +90,16 @@ export interface SendFusionMessageResult {
   timedOut?: true;
 }
 
+function fusionAuthHeaders(
+  authorization: BuilderRequestAuthorization,
+): Record<string, string> {
+  const anUserId = getRequestContext()?.anStudioUserId;
+  return {
+    Authorization: authorization.authorization,
+    ...(anUserId ? { [AN_USER_ID_HEADER]: anUserId } : {}),
+  };
+}
+
 async function resolveFusionAuth(
   requiredScope: BuilderOAuthPermissionScope,
 ): Promise<BuilderRequestAuthorization> {
@@ -97,6 +109,11 @@ async function resolveFusionAuth(
   if (!authorization) {
     throw new Error(
       "Builder.io is not connected. Sign in to Builder.io in Settings to continue.",
+    );
+  }
+  if (getRequestContext()?.anStudioUserId && authorization.source !== "oauth") {
+    throw new Error(
+      "AN Studio Fusion calls need the service account's OAuth grant.",
     );
   }
   if (authorization.source === "legacy" && !authorization.legacyPublicKey) {
@@ -290,7 +307,7 @@ export async function ensureFusionContainer(
       {
         method: "POST",
         headers: {
-          Authorization: auth.authorization,
+          ...fusionAuthHeaders(auth),
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
@@ -413,7 +430,7 @@ export async function sendFusionBranchMessage(
     const response = await fetch(fusionUrl("/projects/branch/message", auth), {
       method: "POST",
       headers: {
-        Authorization: auth.authorization,
+        ...fusionAuthHeaders(auth),
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
@@ -422,7 +439,8 @@ export async function sendFusionBranchMessage(
         fireAndForget,
         userMessage: {
           userPrompt: prompt,
-          ...(auth.userId || args.userEmail
+          ...(!getRequestContext()?.anStudioUserId &&
+          (auth.userId || args.userEmail)
             ? {
                 user: {
                   source: "agent-native",
@@ -536,7 +554,7 @@ async function fusionJsonRequest(
   const response = await fetch(fusionUrl(path, auth, params), {
     method: init.method,
     headers: {
-      Authorization: auth.authorization,
+      ...fusionAuthHeaders(auth),
       ...(init.body ? { "Content-Type": "application/json" } : {}),
     },
     ...(init.body ? { body: JSON.stringify(init.body) } : {}),
@@ -709,7 +727,7 @@ export async function createFusionBranch(args: {
     {
       method: "POST",
       headers: {
-        Authorization: auth.authorization,
+        ...fusionAuthHeaders(auth),
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
