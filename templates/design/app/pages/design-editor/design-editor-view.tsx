@@ -999,6 +999,20 @@ export function renderDesignEditorView({
       return sessionResolved ? signedOutPersistenceActions : null;
     }
 
+    if (
+      anStudioEnabled &&
+      (pendingChanges.changes.length > 0 || pendingChanges.status === "error")
+    ) {
+      return (
+        <div className="flex shrink-0 items-center">
+          <BuildMenu
+            pending={pendingChanges}
+            triggerClassName={shareSegmentClassName}
+          />
+        </div>
+      );
+    }
+
     return (
       <div className="flex shrink-0 items-center [&_[data-slot=button-group]>button+button]:size-[var(--design-control-height)] [&_[data-slot=button-group]>button]:h-[var(--design-control-height)]">
         {canEditDesign && activeOverviewScreen?.sourceType === "localhost" ? (
@@ -1010,38 +1024,29 @@ export function renderDesignEditorView({
             liveCollaborationEnabled={liveCollaborationEnabled}
           />
         ) : null}
-        {anStudioEnabled &&
-        (pendingChanges.changes.length > 0 ||
-          pendingChanges.status === "error") ? (
-          <BuildMenu
-            pending={pendingChanges}
-            triggerClassName={shareSegmentClassName}
-          />
-        ) : (
-          <ShareButton
-            resourceType="design"
-            resourceId={id}
-            resourceTitle={design.title}
-            actionEvent={actionEvent}
-            hideTriggerIcon
-            autoFocusInvite
-            defaultOpen={shouldOpenShare}
-            shareUrl={editorShareUrl}
-            shareUrlLabel={t(
-              hasLocalhostScreens
-                ? "designEditor.liveCanvasLink"
-                : "designEditor.shareEditorLink",
-            )}
-            shareUrlDescription={t("designEditor.shareEditorLinkDescription")}
-            shareTabs={designShareTabs}
-            sendTo={designShareSendTo}
-            popoverClassName="z-[100010]"
-            triggerClassName={cn(
-              shareSegmentClassName,
-              "px-[var(--design-baseline-unit)] text-xs",
-            )}
-          />
-        )}
+        <ShareButton
+          resourceType="design"
+          resourceId={id}
+          resourceTitle={design.title}
+          actionEvent={actionEvent}
+          hideTriggerIcon
+          autoFocusInvite
+          defaultOpen={shouldOpenShare}
+          shareUrl={editorShareUrl}
+          shareUrlLabel={t(
+            hasLocalhostScreens
+              ? "designEditor.liveCanvasLink"
+              : "designEditor.shareEditorLink",
+          )}
+          shareUrlDescription={t("designEditor.shareEditorLinkDescription")}
+          shareTabs={designShareTabs}
+          sendTo={designShareSendTo}
+          popoverClassName="z-[100010]"
+          triggerClassName={cn(
+            shareSegmentClassName,
+            "px-[var(--design-baseline-unit)] text-xs",
+          )}
+        />
       </div>
     );
   };
