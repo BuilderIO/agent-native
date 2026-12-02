@@ -58,7 +58,7 @@ function requestId(): number {
   const calls = mocks.post.mock.calls as unknown as Array<
     [unknown, { requestId: number }]
   >;
-  const last = calls[calls.length - 1];
+  const last = [...calls].pop();
   if (!last) throw new Error("no request was sent");
   return last[1].requestId;
 }
