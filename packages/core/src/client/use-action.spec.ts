@@ -1,4 +1,5 @@
 // oracle-change: diagnostics now live in ActionError.cause; message is catalog copy.
+import i18next from "i18next";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const analyticsMocks = vi.hoisted(() => ({
@@ -1545,6 +1546,18 @@ describe("tryCallActionKeepalive", () => {
 });
 
 describe("actionErrorMessage", () => {
+  async function catalogInstance(codes: Record<string, string>) {
+    const instance = i18next.createInstance();
+    await instance.init({
+      lng: "en",
+      initAsync: false,
+      resources: {
+        en: { translation: { actionErrors: { failed: "Generic.", codes } } },
+      },
+    });
+    return instance;
+  }
+
   const actionServerHeaders = {
     "Content-Type": "application/json",
     "X-Agent-Native-Request-Id": "req_action",
@@ -1588,6 +1601,74 @@ describe("actionErrorMessage", () => {
       "A room with that name already exists.",
     );
     expect(error.message).toBe("Something went wrong. Try again.");
+  });
+
+  it("prefers trusted authored 4xx text over a mapped catalog message", async () => {
+    const errorI18n = await catalogInstance({
+      name_taken: "Name unavailable.",
+    });
+    vi.stubGlobal("fetch", async () =>
+      jsonResponse(
+        {
+          error: "A room with that name already exists.",
+          errorCode: "name_taken",
+        },
+        { status: 409, headers: actionServerHeaders },
+      ),
+    );
+
+    const error: any = await callAction("create-room", undefined, {
+      errorI18n,
+    }).catch((err) => err);
+
+    expect(error.catalogMessage).toBe("Name unavailable.");
+    expect(actionErrorMessage(error, "fallback")).toBe(
+      "A room with that name already exists.",
+    );
+  });
+
+  it("returns the catalog message when a 4xx body is not trusted authored text", async () => {
+    const errorI18n = await catalogInstance({
+      name_taken: "Name unavailable.",
+    });
+    vi.stubGlobal("fetch", async () =>
+      jsonResponse(
+        {
+          error: "A room with that name already exists.",
+          errorCode: "name_taken",
+        },
+        { status: 409, headers: { "Content-Type": "application/json" } },
+      ),
+    );
+
+    const error: any = await callAction("create-room", undefined, {
+      errorI18n,
+    }).catch((err) => err);
+
+    expect(actionErrorMessage(error, "fallback")).toBe("Name unavailable.");
+  });
+
+  it("withholds action_execution_failed text even with trusted headers", async () => {
+    const errorI18n = await catalogInstance({
+      action_execution_failed: "Could not complete that.",
+    });
+    vi.stubGlobal("fetch", async () =>
+      jsonResponse(
+        {
+          error: "Internal server error",
+          errorCode: "action_execution_failed",
+        },
+        { status: 409, headers: actionServerHeaders },
+      ),
+    );
+
+    const error: any = await callAction("create-room", undefined, {
+      errorI18n,
+    }).catch((err) => err);
+
+    expect(actionErrorMessage(error, "fallback")).toBe(
+      "Could not complete that.",
+    );
   });
 
   it("withholds the text of an unexpected server failure", async () => {

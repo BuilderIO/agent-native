@@ -414,7 +414,7 @@ if (!email) {
 
 Der Browser erhält `{ error, errorCode, details }`. `useActionQuery()`, `useActionMutation()` und `callAction()` reichen es als `Error` mit `status`, `errorCode`, `details` und `actionMessage` weiter.
 
-`error.message` behält das Präfix `Action <name> failed:`, das in eine Konsole gehört und in einem Toast falsch klingt. `actionErrorMessage()` wählt die Meldung in dieser Reihenfolge. Bekannter Katalogtext der App hat Vorrang. Ohne Katalogtext liefert eine vertrauenswürdige, sichere 4xx-Ablehnung der Action die von der Action geschriebene Meldung. Andernfalls liefert die Funktion den übergebenen Fallback oder `undefined`, wenn keiner übergeben wurde. `action_execution_failed`, 5xx-Antworten, Netzwerkabbrüche, HTML- oder JSON-Fehler eines Proxys und reine Statuszeilen werden nie zu einem von der Action verfassten Text:
+`error.message` behält das Präfix `Action <name> failed:`, das in eine Konsole gehört und in einem Toast falsch klingt. `actionErrorMessage()` wählt die Meldung in dieser Reihenfolge. Eine vertrauenswürdige, sichere 4xx-Ablehnung der Action liefert die von der Action geschriebene Meldung. Gibt es keine, wird der bekannte Katalogtext der App geliefert. Andernfalls liefert die Funktion den übergebenen Fallback oder `undefined`, wenn keiner übergeben wurde. `action_execution_failed`, 5xx-Antworten, Netzwerkabbrüche, HTML- oder JSON-Fehler eines Proxys und reine Statuszeilen werden nie zu einem von der Action verfassten Text, sondern ergeben den Katalogtext oder den Fallback:
 
 ```tsx
 import {
