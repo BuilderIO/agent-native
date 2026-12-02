@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   AGENT_CHAT_AI_SETUP_REQUIRED_CODE,
@@ -33,6 +33,21 @@ const throws = (async () => {
   throw new Error("cold start: the function did not answer");
 }) as unknown as typeof fetch;
 
+const answersAfter = (delayMs: number, body: unknown) =>
+  (() =>
+    new Promise<Response>((resolve) => {
+      setTimeout(
+        () =>
+          resolve(
+            new Response(JSON.stringify(body), {
+              status: 200,
+              headers: { "content-type": "application/json" },
+            }),
+          ),
+        delayMs,
+      );
+    })) as unknown as typeof fetch;
+
 const gate = (fetchImpl: typeof fetch, timeoutMs = 20) =>
   requireAgentEngineConfiguredForDispatch({
     source: { fetch: fetchImpl },
@@ -40,6 +55,7 @@ const gate = (fetchImpl: typeof fetch, timeoutMs = 20) =>
   });
 
 beforeEach(() => resetAgentEngineReadinessForTests());
+afterEach(() => vi.useRealTimers());
 
 describe("the chat readiness gate", () => {
   it("reports an unverified connection when the status answer is slower than the budget", async () => {
@@ -86,5 +102,19 @@ describe("the chat readiness gate", () => {
     expect((failure as Error).message).toBe(
       "Use Builder.io or a provider API key before chatting.",
     );
+  });
+
+  it("does not reject a dispatch with no explicit timeout before a status answer delayed 12 seconds arrives", async () => {
+    vi.useFakeTimers();
+    const outcome = requireAgentEngineConfiguredForDispatch({
+      source: {
+        fetch: answersAfter(12_000, { engine: "builder", chatEligible: true }),
+      },
+    }).then(
+      () => "resolved",
+      (error: unknown) => error,
+    );
+    await vi.advanceTimersByTimeAsync(12_000);
+    await expect(outcome).resolves.toBe("resolved");
   });
 });
