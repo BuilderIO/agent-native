@@ -2320,6 +2320,9 @@ const overrides = {
     labCreativeContext: "Contexto creativo",
     labCreativeContextDescription:
       "Conecta y reutiliza contexto de referencia regulado en Content.",
+    labRules: "Reglas",
+    labRulesDescription:
+      "Rellena una columna de la colección automáticamente cuando se añade una fila o cambia otra columna.",
     labSlashAdvancedCode: "Bloques de código avanzados",
     labSlashAdvancedCodeDescription:
       "Añade bloques de código y pestañas de código al menú de comandos.",

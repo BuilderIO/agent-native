@@ -7,6 +7,7 @@ import { analyticsChartMessagesByLocale } from "./analytics-chart-messages";
 import { backlinkMessagesByLocale } from "./backlink-messages";
 import { builderAutosaveMessagesByLocale } from "./builder-autosave-messages";
 import { clipEmbedMessagesByLocale } from "./clip-embed-messages";
+import { contentRulesMessagesByLocale } from "./content-rules-messages";
 import { designScreenMessagesByLocale } from "./design-screen-messages";
 import {
   discussionMessages,
@@ -1678,6 +1679,9 @@ const enUS = {
     labCreativeContext: "Creative Context",
     labCreativeContextDescription:
       "Connect and reuse governed reference context in Content.",
+    labRules: "Rules",
+    labRulesDescription:
+      "Set a collection column automatically when a row is added or another column changes.",
     labSlashAdvancedCode: "Advanced code blocks",
     labSlashAdvancedCodeDescription:
       "Add structured code and code-tabs blocks to the slash menu.",
@@ -2631,6 +2635,7 @@ const enUS = {
   formShare: formShareMessagesByLocale["en-US"],
   formInline: formInlineMessagesByLocale["en-US"],
   pageChecks: pageCheckMessagesByLocale["en-US"],
+  contentRules: contentRulesMessagesByLocale["en-US"],
   backlinks: backlinkMessagesByLocale["en-US"],
   designScreen: designScreenMessagesByLocale["en-US"],
   builderAutosave: builderAutosaveMessagesByLocale["en-US"],
@@ -2706,6 +2711,7 @@ function mergeMessages(overrides: PartialMessages): Messages {
     formShare: enUS.formShare,
     formInline: enUS.formInline,
     pageChecks: enUS.pageChecks,
+    contentRules: enUS.contentRules,
     backlinks: enUS.backlinks,
     designScreen: enUS.designScreen,
     builderAutosave: enUS.builderAutosave,
@@ -3239,6 +3245,7 @@ function mergeMessagesForLocale(
     formShare: formShareMessagesByLocale[locale],
     formInline: formInlineMessagesByLocale[locale],
     pageChecks: pageCheckMessagesByLocale[locale],
+    contentRules: contentRulesMessagesByLocale[locale],
     backlinks: backlinkMessagesByLocale[locale],
     designScreen: designScreenMessagesByLocale[locale],
     builderAutosave: builderAutosaveMessagesByLocale[locale],

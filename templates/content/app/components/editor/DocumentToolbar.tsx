@@ -3,6 +3,7 @@ import { appPath } from "@agent-native/core/client/api-path";
 import { type CollabUser } from "@agent-native/core/client/collab";
 import { useActionQuery } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
+import { useLabState } from "@agent-native/core/client/labs";
 import {
   openMcpAppHostLink,
   useIsMcpAppWidgetEmbed,
@@ -34,6 +35,7 @@ import type {
   DocumentSourceInfo,
 } from "@shared/api";
 import { isCollectionFormPage } from "@shared/form-page-schemas";
+import { CONTENT_RULES } from "@shared/labs";
 import {
   IconArrowBarDown,
   IconArrowBarUp,
@@ -171,6 +173,7 @@ import { cn } from "@/lib/utils";
 
 import { type AgentLevel, AgentLevelNote, useAgentLevel } from "./AgentLevel";
 import { AutoSyncToggle } from "./AutoSyncToggle";
+import { ContentRulesDialog } from "./database/ContentRulesDialog";
 import {
   DatabaseExportDialog,
   type DatabaseExportContext,
@@ -1418,6 +1421,10 @@ export function DocumentToolbar({
   >(null);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [databaseExportOpen, setDatabaseExportOpen] = useState(false);
+  const [rulesOpen, setRulesOpen] = useState(false);
+  const rulesLab = useLabState(CONTENT_RULES);
+  const showRules =
+    Boolean(databaseExportContext) && canEdit && !readOnly && rulesLab.enabled;
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
@@ -2591,6 +2598,11 @@ export function DocumentToolbar({
                     </DropdownMenuItem>
                   </DropdownMenuGroup>
                   <DropdownMenuSeparator />
+                  {showRules ? (
+                    <DropdownMenuItem onSelect={() => setRulesOpen(true)}>
+                      {t("contentRules.menuItem")}
+                    </DropdownMenuItem>
+                  ) : null}
                   {databaseExportContext ? (
                     <DropdownMenuItem
                       onSelect={() => setDatabaseExportOpen(true)}
@@ -3019,6 +3031,13 @@ export function DocumentToolbar({
             open={databaseExportOpen}
             onOpenChange={setDatabaseExportOpen}
           />
+          {showRules ? (
+            <ContentRulesDialog
+              documentId={documentId}
+              open={rulesOpen}
+              onOpenChange={setRulesOpen}
+            />
+          ) : null}
         </>
       )}
     </>

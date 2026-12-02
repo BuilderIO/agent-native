@@ -2033,6 +2033,9 @@ const overrides = {
     labCreativeContext: "クリエイティブコンテキスト",
     labCreativeContextDescription:
       "Content 内で管理された参照コンテキストを接続して再利用します。",
+    labRules: "ルール",
+    labRulesDescription:
+      "行が追加されたときや別の列が変わったときに、コレクションの列を自動で設定します。",
     labSlashAdvancedCode: "高度なコードブロック",
     labSlashAdvancedCodeDescription:
       "スラッシュメニューにコードとコードタブのブロックを追加します。",

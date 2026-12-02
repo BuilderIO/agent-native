@@ -7,6 +7,10 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { syncAnalyticsChartCitations } from "../server/lib/analytics-chart-citations.js";
+import {
+  enqueuePropertyChangeRuleRuns,
+  scheduleContentRuleRuns,
+} from "../server/lib/content-rule-outbox.js";
 import { documentAttributionActor } from "../server/lib/document-attribution.js";
 import { lockLegacyBodyWrites } from "../server/lib/document-body-revision.js";
 import { documentChangeResource } from "../server/lib/document-change-resource.js";
@@ -664,6 +668,7 @@ export default defineAction({
 
     let valueJson = normalizedValueJson(type, value);
     let webhookEvents = 0;
+    let ruleRuns = 0;
     let generation = 0;
     let changeId: number | null = null;
     await db.transaction(async (tx) => {
@@ -908,24 +913,29 @@ export default defineAction({
             ne(schema.contentDatabaseItemKeyClaims.keyValueJson, valueJson),
           ),
         );
+      const propertyChanges = {
+        databaseId: database.id,
+        rows: [
+          {
+            documentId,
+            changes: [
+              {
+                definition: lockedDefinition,
+                oldValueJson: existing?.valueJson,
+                newValueJson: valueJson,
+              },
+            ],
+          },
+        ],
+        actor: contentChangeActor(ctx),
+      };
       webhookEvents = await enqueuePropertyChangeWebhooks(
         tx as unknown as ReturnType<typeof getDb>,
-        {
-          databaseId: database.id,
-          rows: [
-            {
-              documentId,
-              changes: [
-                {
-                  definition: lockedDefinition,
-                  oldValueJson: existing?.valueJson,
-                  newValueJson: valueJson,
-                },
-              ],
-            },
-          ],
-          actor: contentChangeActor(ctx),
-        },
+        propertyChanges,
+      );
+      ruleRuns = await enqueuePropertyChangeRuleRuns(
+        tx as unknown as ReturnType<typeof getDb>,
+        propertyChanges,
       );
       // Read before commit, while this write still holds the value's row, so
       // a later writer's generation can't be returned as this one's.
@@ -947,6 +957,7 @@ export default defineAction({
       );
     });
     if (webhookEvents) scheduleContentWebhookDelivery();
+    if (ruleRuns) scheduleContentRuleRuns();
 
     // `generation` and `changeId` are this write's. The page is read after
     // commit, so it carries its own maps from the same read; a write that

@@ -1999,6 +1999,9 @@ const overrides = {
     labCreativeContext: "السياق الإبداعي",
     labCreativeContextDescription:
       "ربط سياق المرجع الخاضع للإدارة وإعادة استخدامه في Content.",
+    labRules: "القواعد",
+    labRulesDescription:
+      "اضبط عمودًا في المجموعة تلقائيًا عند إضافة صف أو تغيّر عمود آخر.",
     labSlashAdvancedCode: "كتل التعليمات البرمجية المتقدمة",
     labSlashAdvancedCodeDescription:
       "أضف كتل التعليمات البرمجية وعلامات تبويبها إلى قائمة الشرطة المائلة.",

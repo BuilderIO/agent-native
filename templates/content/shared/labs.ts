@@ -35,8 +35,17 @@ export const CONTENT_SLASH_DEVELOPER_DOCS = defineLab({
   keywords: "slash commands api openapi data model diff file tree json",
 });
 
+export const CONTENT_RULES = defineLab({
+  key: "content.rules",
+  displayName: "Rules",
+  description:
+    "Set a collection column automatically when a row is added or another column changes.",
+  keywords: "rules automation automations trigger when then collection",
+});
+
 export const CONTENT_LABS = defineLabs([
   CONTENT_CREATIVE_CONTEXT,
+  CONTENT_RULES,
   CONTENT_SLASH_ADVANCED_CODE,
   CONTENT_SLASH_LAYOUTS,
   CONTENT_SLASH_VISUALS,

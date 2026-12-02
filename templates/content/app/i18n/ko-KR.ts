@@ -2013,6 +2013,9 @@ const overrides = {
     labCreativeContext: "크리에이티브 컨텍스트",
     labCreativeContextDescription:
       "Content에서 제어된 참조 컨텍스트를 연결하고 재사용합니다.",
+    labRules: "규칙",
+    labRulesDescription:
+      "행이 추가되거나 다른 열이 바뀌면 컬렉션의 열을 자동으로 설정합니다.",
     labSlashAdvancedCode: "고급 코드 블록",
     labSlashAdvancedCodeDescription:
       "슬래시 메뉴에 코드 및 코드 탭 블록을 추가합니다.",
