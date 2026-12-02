@@ -19,6 +19,7 @@ import { CodePanel } from "./code-panel";
 const ready: InteractSourceFiles = {
   status: "ready",
   truncated: false,
+  failed: 0,
   files: [
     { path: "app/other.tsx", content: "other" },
     { path: "app/routes/home.tsx", content: "one\ntwo\nthree" },

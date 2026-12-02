@@ -16,7 +16,6 @@ import {
   IconLink,
   IconMessageCircle,
 } from "@tabler/icons-react";
-import { useState } from "react";
 
 import { BreakpointDeviceControl } from "@/components/design/BreakpointBar";
 import { DesignEditorSkeleton } from "@/components/design/DesignEditorSkeleton";
@@ -82,8 +81,6 @@ import type { EditorScreenRendering } from "./domains/use-editor-screen-renderin
 import type { EditorSelectionAndStyles } from "./domains/use-editor-selection-and-styles";
 import type { EditorSourceAndSync } from "./domains/use-editor-source-and-sync";
 import type { EditorToolsAndVectors } from "./domains/use-editor-tools-and-vectors";
-import { useInteractSourceFiles } from "./domains/use-interact-source-files";
-import { usePickedSourceAnchor } from "./domains/use-picked-source-anchor";
 import {
   LOCALHOST_COMPILED_SOURCE_EXTENSIONS,
   NO_LOCALHOST_WRITE_CONTENT_MESSAGE,
@@ -430,20 +427,8 @@ export function renderDesignEditorView({
     activeLocalhostSourceSnapshotHtml,
     handleToggleHiddenForSelection,
     interactCapture,
+    codePanel,
   } = editorLayerActions;
-  const [codePanelOpen, setCodePanelOpen] = useState(false);
-  const sourceFiles = useInteractSourceFiles({
-    open:
-      codePanelOpen &&
-      editorModes.interactLocationEnabled &&
-      mode === "interact",
-    screenId: activeFile?.id ?? null,
-  });
-  const pickedAnchor = usePickedSourceAnchor({
-    enabled: codePanelOpen && editorModes.interactLocationEnabled,
-    screenId: activeFile?.id ?? null,
-    pickRect: interactCapture.pick?.anchor ?? null,
-  });
   const {
     frameToolDraws,
     setFrameToolDraws,
@@ -1564,10 +1549,10 @@ export function renderDesignEditorView({
                     {...(canEditDesign
                       ? { onCapture: interactCapture.capture }
                       : {})}
-                    {...(editorModes.interactLocationEnabled
+                    {...(codePanel.available
                       ? {
-                          onCodePanel: () => setCodePanelOpen((open) => !open),
-                          codePanelActive: codePanelOpen,
+                          onCodePanel: codePanel.toggle,
+                          codePanelActive: codePanel.open,
                         }
                       : {})}
                     onModeChange={handleToolbarModeChange}
@@ -1579,15 +1564,13 @@ export function renderDesignEditorView({
             </div>
           )}
 
-        {mode === "interact" &&
-        editorModes.interactLocationEnabled &&
-        codePanelOpen ? (
+        {codePanel.open ? (
           <div className="fixed bottom-0 right-0 top-12 z-[60]">
             <CodePanel
-              state={sourceFiles.state}
-              anchor={pickedAnchor}
-              onClose={() => setCodePanelOpen(false)}
-              onRefresh={sourceFiles.refresh}
+              state={codePanel.sourceFiles.state}
+              anchor={codePanel.anchor}
+              onClose={codePanel.close}
+              onRefresh={codePanel.sourceFiles.refresh}
             />
           </div>
         ) : null}
