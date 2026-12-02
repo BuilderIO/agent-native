@@ -3823,7 +3823,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           isVisualNode: isRuntimeLayerVisualNode,
           nodeIdFor: ensureRuntimeLayerNodeId,
           isBridgeHeadStyle: function(style) {
-            return style.hasAttribute("data-agent-native-editor-chrome-style") || style.hasAttribute("data-agent-native-runtime-state-previews") || style.hasAttribute("data-agent-native-editing-safety-style");
+            return style.hasAttribute("data-agent-native-editor-chrome-style") || style.hasAttribute("data-agent-native-runtime-state-previews") || style.hasAttribute("data-agent-native-editing-safety-style") || style.hasAttribute("data-agent-native-animations-paused");
           },
           decorateClone: function(source, clone, nodeId) {
             var provenance = elementDebugProvenance(source);
@@ -7114,7 +7114,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         "*"
       );
     }
-    function postElementSelect(el, e) {
+    function postElementSelect(el, e, hostEcho) {
       var selectionGenerationAtPost = ++selectionGeneration;
       rememberLiveVisualEditOriginalStyles(el);
       var intent = e ? selectionIntentFromEvent(e) : void 0;
@@ -7129,6 +7129,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         selectionGeneration: pointerGeneration
       };
       if (intent) message.intent = intent;
+      if (hostEcho) message.hostEcho = true;
       if (e?.isTrusted && intent?.source === "pointer") {
         message.trustedPointer = true;
         message.focusSafe = !activeTextEditEl && isCanvasFocusTransferSafe();
@@ -7149,7 +7150,8 @@ export const editorChromeBridgeScript: string = `"use strict";
             {
               type: "element-select",
               payload: remapped,
-              selectionGeneration: pointerGeneration
+              selectionGeneration: pointerGeneration,
+              hostEcho: hostEcho === true || void 0
             },
             "*"
           );
@@ -8082,8 +8084,13 @@ export const editorChromeBridgeScript: string = `"use strict";
       return true;
     }
     function setPassiveSelectionElements(elements, style = "default") {
-      var nextPassiveEls = elements.filter(function(el, index, all) {
-        return el && el !== selectedEl && document.documentElement.contains(el) && all.indexOf(el) === index;
+      var seenPassiveEls = /* @__PURE__ */ new Set();
+      var nextPassiveEls = elements.filter(function(el) {
+        if (el === selectedEl || !document.documentElement.contains(el) || seenPassiveEls.has(el)) {
+          return false;
+        }
+        seenPassiveEls.add(el);
+        return true;
       });
       if (style === passiveSelectionOverlayPoolStyle && passiveSelectionOverlays.length === nextPassiveEls.length && samePassiveSelectionElements(passiveSelectionEls, nextPassiveEls)) {
         passiveSelectionEls = nextPassiveEls;
@@ -8098,14 +8105,27 @@ export const editorChromeBridgeScript: string = `"use strict";
       passiveSelectionOverlayRects = passiveSelectionEls.map(function(el) {
         return el.getBoundingClientRect();
       });
+      var repositioned = [];
       passiveSelectionEls.forEach(function(el, index) {
         var overlay = passiveSelectionOverlays[index];
         var previousRect = previousPassiveRects[index];
         var nextRect = passiveSelectionOverlayRects[index];
         var boundsChanged = !previousRect || previousRect.left !== nextRect.left || previousRect.top !== nextRect.top || previousRect.width !== nextRect.width || previousRect.height !== nextRect.height;
         if (overlay && (poolStyleChanged || previousPassiveEls[index] !== el || boundsChanged)) {
-          positionOverlay(overlay, el);
+          repositioned.push({
+            overlay,
+            el,
+            placement: readOverlayPlacement(el)
+          });
         }
+      });
+      repositioned.forEach(function(entry) {
+        if (entry.placement.kind === "hidden") {
+          entry.overlay.style.display = "none";
+          return;
+        }
+        writeOverlayPlacement(entry.overlay, entry.placement);
+        applyElementOverlayChrome(entry.overlay, entry.el);
       });
       positionMultiSelectionBounds();
     }
@@ -8875,6 +8895,7 @@ export const editorChromeBridgeScript: string = `"use strict";
             "script[data-agent-native-preview-theme-bridge]",
             "script[data-agent-native-hit-test-bridge]",
             "script[data-agent-native-embedded-wheel-bridge]",
+            "script[data-agent-native-animation-pause-bridge]",
             "script[data-agent-native-editor-theme]",
             "script[data-agent-native-editor-chrome-bridge]",
             "script[data-agent-native-content-size-bridge]"
@@ -10678,35 +10699,59 @@ export const editorChromeBridgeScript: string = `"use strict";
         handle.style[pos.includes("w") ? "left" : "right"] = -reachX + "px";
       });
     }
-    function positionOverlayForRotatedLocalBox(overlay, el) {
+    function readOverlayPlacement(el) {
+      if (!el || !document.documentElement.contains(el) || !hasLayoutBox(el)) {
+        return { kind: "hidden" };
+      }
       var elCs = window.getComputedStyle(el);
       var elW = readFinitePx(el.style.width || elCs.width);
       var elH = readFinitePx(el.style.height || elCs.height);
       var elRot = currentRotation(el);
-      if (Math.abs(elRot) < 0.01 || elW === null || elH === null) return false;
-      var projected = radiusViewportLinearTransform(el);
-      if (projected) {
-        var xLength = Math.hypot(projected.a, projected.b);
-        var yLength = Math.hypot(projected.c, projected.d);
-        var dot = projected.a * projected.c + projected.b * projected.d;
-        if (xLength && yLength && Math.abs(dot) < 1e-4 * xLength * yLength) {
-          var box = borderBoxDimensions(elCs);
-          elW = box.width * xLength;
-          elH = box.height * yLength;
-          elRot = Math.atan2(projected.b, projected.a) * 180 / Math.PI;
+      if (Math.abs(elRot) >= 0.01 && elW !== null && elH !== null) {
+        var projected = radiusViewportLinearTransform(el);
+        if (projected) {
+          var xLength = Math.hypot(projected.a, projected.b);
+          var yLength = Math.hypot(projected.c, projected.d);
+          var dot = projected.a * projected.c + projected.b * projected.d;
+          if (xLength && yLength && Math.abs(dot) < 1e-4 * xLength * yLength) {
+            var borderBox = borderBoxDimensions(elCs);
+            elW = borderBox.width * xLength;
+            elH = borderBox.height * yLength;
+            elRot = Math.atan2(projected.b, projected.a) * 180 / Math.PI;
+          }
         }
+        var rotatedRect = el.getBoundingClientRect();
+        return {
+          kind: "rotated",
+          left: rotatedRect.left + rotatedRect.width / 2 - elW / 2,
+          top: rotatedRect.top + rotatedRect.height / 2 - elH / 2,
+          width: elW,
+          height: elH,
+          rotation: elRot
+        };
       }
-      var rect = el.getBoundingClientRect();
-      var cx = rect.left + rect.width / 2;
-      var cy = rect.top + rect.height / 2;
+      return {
+        kind: "box",
+        rect: el.getBoundingClientRect(),
+        box: selectableBounds(el)
+      };
+    }
+    function writeOverlayPlacement(overlay, placement) {
       overlay.style.display = "block";
-      overlay.style.left = cx - elW / 2 + "px";
-      overlay.style.top = cy - elH / 2 + "px";
-      overlay.style.width = elW + "px";
-      overlay.style.height = elH + "px";
-      overlay.style.transform = "rotate(" + elRot + "deg)";
-      overlay.style.transformOrigin = "50% 50%";
-      return true;
+      if (placement.kind === "rotated") {
+        overlay.style.left = placement.left + "px";
+        overlay.style.top = placement.top + "px";
+        overlay.style.width = placement.width + "px";
+        overlay.style.height = placement.height + "px";
+        overlay.style.transform = "rotate(" + placement.rotation + "deg)";
+        overlay.style.transformOrigin = "50% 50%";
+        return;
+      }
+      overlay.style.top = placement.box.top + "px";
+      overlay.style.left = placement.box.left + "px";
+      overlay.style.width = placement.box.width + "px";
+      overlay.style.height = placement.box.height + "px";
+      overlay.style.transform = "";
     }
     function ensureMultiSelectionBoundsOverlay() {
       if (multiSelectionBoundsOverlay) return multiSelectionBoundsOverlay;
@@ -10843,7 +10888,8 @@ export const editorChromeBridgeScript: string = `"use strict";
       scalePassiveSelectionOverlay(overlay);
     }
     function positionOverlay(overlay, el) {
-      if (!el || !document.documentElement.contains(el) || !hasLayoutBox(el)) {
+      var placement = readOverlayPlacement(el);
+      if (placement.kind === "hidden") {
         overlay.style.display = "none";
         if (overlay === selectionOverlay) {
           hideSelectionOverlay();
@@ -10851,17 +10897,8 @@ export const editorChromeBridgeScript: string = `"use strict";
         }
         return;
       }
-      var placedRotatedLocalBox = positionOverlayForRotatedLocalBox(overlay, el);
-      if (!placedRotatedLocalBox) {
-        var rect = overlay === selectionOverlay ? el.getBoundingClientRect() : void 0;
-        var box = selectableBounds(el);
-        overlay.style.display = "block";
-        overlay.style.top = box.top + "px";
-        overlay.style.left = box.left + "px";
-        overlay.style.width = box.width + "px";
-        overlay.style.height = box.height + "px";
-        overlay.style.transform = "";
-      }
+      var rect = overlay === selectionOverlay && placement.kind === "box" ? placement.rect : void 0;
+      writeOverlayPlacement(overlay, placement);
       if (overlay === selectionOverlay) {
         paintRepeatInstances(el);
         applySelectionChrome(el);
@@ -25276,6 +25313,7 @@ export const editorChromeBridgeScript: string = `"use strict";
             type: "agent-native:selection-measured",
             correlationId: typeof e.data.correlationId === "string" ? e.data.correlationId : "",
             screenId: designCanvasScreenId,
+            ready: document.readyState === "complete",
             payload: !measureTarget ? null : measureAtMoveOrigin ? measureAtMoveOrigin(measureTarget, function() {
               return getElementInfo(measureTarget);
             }) : getElementInfo(measureTarget)
@@ -25456,7 +25494,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         positionMultiSelectionBounds();
         if (hoveredEl === selectedEl) highlightOverlay.style.display = "none";
         if (selectionChangedByHost) {
-          postElementSelect(target);
+          postElementSelect(target, void 0, e.data.mirror === true);
         }
         return;
       }

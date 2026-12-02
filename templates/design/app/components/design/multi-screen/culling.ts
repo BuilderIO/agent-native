@@ -553,3 +553,19 @@ export function computeScreenCullTier({
   if (isWithinViewport) return "visible";
   return hasBeenVisible ? "culled" : "placeholder";
 }
+
+const OVERVIEW_ANIMATION_PAUSE_MAX_ZOOM = 25;
+
+export function resolveAnimationPausedScreenIds(
+  candidates: readonly { id: string; tier: ScreenCullTier }[],
+  zoom: number,
+  exemptScreenId: string | null = null,
+): Set<string> {
+  const overview = zoom < OVERVIEW_ANIMATION_PAUSE_MAX_ZOOM;
+  const paused = new Set<string>();
+  for (const candidate of candidates) {
+    if (candidate.id === exemptScreenId) continue;
+    if (overview || candidate.tier !== "visible") paused.add(candidate.id);
+  }
+  return paused;
+}

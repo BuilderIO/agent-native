@@ -2302,7 +2302,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           return (
             style.hasAttribute("data-agent-native-editor-chrome-style") ||
             style.hasAttribute("data-agent-native-runtime-state-previews") ||
-            style.hasAttribute("data-agent-native-editing-safety-style")
+            style.hasAttribute("data-agent-native-editing-safety-style") ||
+            style.hasAttribute("data-agent-native-animations-paused")
           );
         },
         decorateClone: function (source, clone, nodeId) {
@@ -6776,7 +6777,11 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     );
   }
 
-  function postElementSelect(el: Element, e?: MouseEvent): void {
+  function postElementSelect(
+    el: Element,
+    e?: MouseEvent,
+    hostEcho?: boolean,
+  ): void {
     var selectionGenerationAtPost = ++selectionGeneration;
     rememberLiveVisualEditOriginalStyles(el);
     var intent = e ? selectionIntentFromEvent(e) : undefined;
@@ -6795,12 +6800,14 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       intent?: ReturnType<typeof selectionIntentFromEvent>;
       trustedPointer?: boolean;
       focusSafe?: boolean;
+      hostEcho?: boolean;
     } = {
       type: "element-select",
       payload: payload,
       selectionGeneration: pointerGeneration,
     };
     if (intent) message.intent = intent;
+    if (hostEcho) message.hostEcho = true;
     if (e?.isTrusted && intent?.source === "pointer") {
       message.trustedPointer = true;
       message.focusSafe = !activeTextEditEl && isCanvasFocusTransferSafe();
@@ -6832,6 +6839,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
             type: "element-select",
             payload: remapped,
             selectionGeneration: pointerGeneration,
+            hostEcho: hostEcho === true || undefined,
           },
           "*",
         );
@@ -8282,13 +8290,17 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     elements: Element[],
     style: "default" | "soft" = "default",
   ): void {
-    var nextPassiveEls = elements.filter(function (el, index, all) {
-      return (
-        el &&
-        el !== selectedEl &&
-        document.documentElement.contains(el) &&
-        all.indexOf(el) === index
-      );
+    var seenPassiveEls = new Set<Element>();
+    var nextPassiveEls = elements.filter(function (el) {
+      if (
+        el === selectedEl ||
+        !document.documentElement.contains(el) ||
+        seenPassiveEls.has(el)
+      ) {
+        return false;
+      }
+      seenPassiveEls.add(el);
+      return true;
     });
     if (
       style === passiveSelectionOverlayPoolStyle &&
@@ -8307,6 +8319,11 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     passiveSelectionOverlayRects = passiveSelectionEls.map(function (el) {
       return el.getBoundingClientRect();
     });
+    var repositioned: Array<{
+      overlay: HTMLElement;
+      el: Element;
+      placement: OverlayPlacement;
+    }> = [];
     passiveSelectionEls.forEach(function (el, index) {
       var overlay = passiveSelectionOverlays[index];
       var previousRect = previousPassiveRects[index];
@@ -8321,8 +8338,20 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         overlay &&
         (poolStyleChanged || previousPassiveEls[index] !== el || boundsChanged)
       ) {
-        positionOverlay(overlay, el);
+        repositioned.push({
+          overlay: overlay,
+          el: el,
+          placement: readOverlayPlacement(el),
+        });
       }
+    });
+    repositioned.forEach(function (entry) {
+      if (entry.placement.kind === "hidden") {
+        entry.overlay.style.display = "none";
+        return;
+      }
+      writeOverlayPlacement(entry.overlay, entry.placement);
+      applyElementOverlayChrome(entry.overlay, entry.el);
     });
     positionMultiSelectionBounds();
   }
@@ -9392,6 +9421,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           "script[data-agent-native-preview-theme-bridge]",
           "script[data-agent-native-hit-test-bridge]",
           "script[data-agent-native-embedded-wheel-bridge]",
+          "script[data-agent-native-animation-pause-bridge]",
           "script[data-agent-native-editor-theme]",
           "script[data-agent-native-editor-chrome-bridge]",
           "script[data-agent-native-content-size-bridge]",
@@ -11854,38 +11884,75 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       });
   }
 
-  function positionOverlayForRotatedLocalBox(
-    overlay: HTMLElement,
-    el: Element,
-  ): boolean {
+  type OverlayPlacement =
+    | { kind: "hidden" }
+    | {
+        kind: "rotated";
+        left: number;
+        top: number;
+        width: number;
+        height: number;
+        rotation: number;
+      }
+    | { kind: "box"; rect: DOMRect; box: SelectableBounds };
+
+  function readOverlayPlacement(el: Element | null): OverlayPlacement {
+    if (!el || !document.documentElement.contains(el) || !hasLayoutBox(el)) {
+      return { kind: "hidden" };
+    }
     var elCs = window.getComputedStyle(el);
     var elW = readFinitePx((el as HTMLElement).style.width || elCs.width);
     var elH = readFinitePx((el as HTMLElement).style.height || elCs.height);
     var elRot = currentRotation(el);
-    if (Math.abs(elRot) < 0.01 || elW === null || elH === null) return false;
-    var projected = radiusViewportLinearTransform(el);
-    if (projected) {
-      var xLength = Math.hypot(projected.a, projected.b);
-      var yLength = Math.hypot(projected.c, projected.d);
-      var dot = projected.a * projected.c + projected.b * projected.d;
-      if (xLength && yLength && Math.abs(dot) < 0.0001 * xLength * yLength) {
-        var box = borderBoxDimensions(elCs);
-        elW = box.width * xLength;
-        elH = box.height * yLength;
-        elRot = (Math.atan2(projected.b, projected.a) * 180) / Math.PI;
+    if (Math.abs(elRot) >= 0.01 && elW !== null && elH !== null) {
+      var projected = radiusViewportLinearTransform(el);
+      if (projected) {
+        var xLength = Math.hypot(projected.a, projected.b);
+        var yLength = Math.hypot(projected.c, projected.d);
+        var dot = projected.a * projected.c + projected.b * projected.d;
+        if (xLength && yLength && Math.abs(dot) < 0.0001 * xLength * yLength) {
+          var borderBox = borderBoxDimensions(elCs);
+          elW = borderBox.width * xLength;
+          elH = borderBox.height * yLength;
+          elRot = (Math.atan2(projected.b, projected.a) * 180) / Math.PI;
+        }
       }
+      var rotatedRect = (el as HTMLElement).getBoundingClientRect();
+      return {
+        kind: "rotated",
+        left: rotatedRect.left + rotatedRect.width / 2 - elW / 2,
+        top: rotatedRect.top + rotatedRect.height / 2 - elH / 2,
+        width: elW,
+        height: elH,
+        rotation: elRot,
+      };
     }
-    var rect = (el as HTMLElement).getBoundingClientRect();
-    var cx = rect.left + rect.width / 2;
-    var cy = rect.top + rect.height / 2;
+    return {
+      kind: "box",
+      rect: el.getBoundingClientRect(),
+      box: selectableBounds(el),
+    };
+  }
+
+  function writeOverlayPlacement(
+    overlay: HTMLElement,
+    placement: Exclude<OverlayPlacement, { kind: "hidden" }>,
+  ): void {
     overlay.style.display = "block";
-    overlay.style.left = cx - elW / 2 + "px";
-    overlay.style.top = cy - elH / 2 + "px";
-    overlay.style.width = elW + "px";
-    overlay.style.height = elH + "px";
-    overlay.style.transform = "rotate(" + elRot + "deg)";
-    overlay.style.transformOrigin = "50% 50%";
-    return true;
+    if (placement.kind === "rotated") {
+      overlay.style.left = placement.left + "px";
+      overlay.style.top = placement.top + "px";
+      overlay.style.width = placement.width + "px";
+      overlay.style.height = placement.height + "px";
+      overlay.style.transform = "rotate(" + placement.rotation + "deg)";
+      overlay.style.transformOrigin = "50% 50%";
+      return;
+    }
+    overlay.style.top = placement.box.top + "px";
+    overlay.style.left = placement.box.left + "px";
+    overlay.style.width = placement.box.width + "px";
+    overlay.style.height = placement.box.height + "px";
+    overlay.style.transform = "";
   }
 
   function ensureMultiSelectionBoundsOverlay(): HTMLElement {
@@ -12031,7 +12098,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   }
 
   function positionOverlay(overlay: HTMLElement, el: Element): void {
-    if (!el || !document.documentElement.contains(el) || !hasLayoutBox(el)) {
+    var placement = readOverlayPlacement(el);
+    if (placement.kind === "hidden") {
       overlay.style.display = "none";
       if (overlay === selectionOverlay) {
         hideSelectionOverlay();
@@ -12040,18 +12108,11 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       }
       return;
     }
-    var placedRotatedLocalBox = positionOverlayForRotatedLocalBox(overlay, el);
-    if (!placedRotatedLocalBox) {
-      var rect =
-        overlay === selectionOverlay ? el.getBoundingClientRect() : undefined;
-      var box = selectableBounds(el);
-      overlay.style.display = "block";
-      overlay.style.top = box.top + "px";
-      overlay.style.left = box.left + "px";
-      overlay.style.width = box.width + "px";
-      overlay.style.height = box.height + "px";
-      overlay.style.transform = "";
-    }
+    var rect =
+      overlay === selectionOverlay && placement.kind === "box"
+        ? placement.rect
+        : undefined;
+    writeOverlayPlacement(overlay, placement);
     if (overlay === selectionOverlay) {
       paintRepeatInstances(el);
       applySelectionChrome(el);
@@ -30973,6 +31034,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
               ? e.data.correlationId
               : "",
           screenId: designCanvasScreenId,
+          ready: document.readyState === "complete",
           payload: !measureTarget
             ? null
             : measureAtMoveOrigin
@@ -31213,7 +31275,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       positionMultiSelectionBounds();
       if (hoveredEl === selectedEl) highlightOverlay.style.display = "none";
       if (selectionChangedByHost) {
-        postElementSelect(target);
+        postElementSelect(target, undefined, e.data.mirror === true);
       }
       return;
     }
