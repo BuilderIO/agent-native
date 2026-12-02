@@ -1399,6 +1399,11 @@ export default {
       trigger: "빌드",
       dismiss: "변경 취소",
       text: "텍스트",
+      loadError: "변경 사항을 불러오지 못했습니다",
+      truncated: "처음 50개 프레임만 변경 사항을 확인합니다",
+      cannotDismiss: "이 변경은 여기서 취소할 수 없습니다",
+      added: "추가됨",
+      removed: "삭제됨",
     },
     signUpToSave: "가입",
     signUpToSaveDescription:

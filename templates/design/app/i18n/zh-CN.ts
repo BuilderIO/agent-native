@@ -1363,6 +1363,11 @@ export default {
       trigger: "构建",
       dismiss: "放弃更改",
       text: "文本",
+      loadError: "无法加载你的更改",
+      truncated: "仅检查前 50 个画框的更改",
+      cannotDismiss: "此更改无法在此放弃",
+      added: "已添加",
+      removed: "已删除",
     },
     signUpToSave: "注册",
     signUpToSaveDescription:

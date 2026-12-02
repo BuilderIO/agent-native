@@ -1422,6 +1422,11 @@ export default {
       trigger: "Build",
       dismiss: "Ignorer la modification",
       text: "Texte",
+      loadError: "Impossible de charger vos modifications",
+      truncated: "Seuls les 50 premiers frames sont vérifiés",
+      cannotDismiss: "Cette modification ne peut pas être ignorée ici",
+      added: "Ajouté",
+      removed: "Supprimé",
     },
     signUpToSave: "S'inscrire",
     signUpToSaveDescription:

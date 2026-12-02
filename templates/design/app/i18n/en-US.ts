@@ -1334,6 +1334,11 @@ export default {
       trigger: "Build",
       dismiss: "Dismiss change",
       text: "Text",
+      loadError: "Couldn't load your changes",
+      truncated: "Only the first 50 frames are checked for changes",
+      cannotDismiss: "This change can't be dismissed here",
+      added: "Added",
+      removed: "Removed",
     },
     signUpToSave: "Sign up",
     signUpToSaveDescription:

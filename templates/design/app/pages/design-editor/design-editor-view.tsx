@@ -103,7 +103,7 @@ import { mergePresenceUsers } from "./presence-users";
 import { shouldDisableExportsUntilCanvasFramesExist } from "./selection-state";
 import { getDesignBottomToolbarMode } from "./tool-state";
 import { type EditorMode } from "./types";
-import { usePendingChanges } from "./use-pending-changes";
+import type { PendingChangesState } from "./use-pending-changes";
 import { renderEditorCanvasArea } from "./view/editor-canvas-area";
 import { renderEditorDialogs } from "./view/editor-dialogs";
 import { DesignFirstOutputNextStep } from "./view/first-output-next-step";
@@ -159,6 +159,7 @@ export function renderDesignEditorView({
   editorSourceAndSync,
   editorScreenRendering,
   canvasImagesReady,
+  pendingChanges,
 }: {
   editorCore: EditorCore;
   editorHistory: EditorHistory;
@@ -182,6 +183,7 @@ export function renderDesignEditorView({
   editorSourceAndSync: EditorSourceAndSync;
   editorScreenRendering: EditorScreenRendering;
   canvasImagesReady: boolean;
+  pendingChanges: PendingChangesState;
 }) {
   const {
     t,
@@ -338,15 +340,6 @@ export function renderDesignEditorView({
     handleShaderSourceEdit,
     handleToggleMinimalUi,
   } = editorContentAndComponents;
-  const { changes: pendingChanges, dismiss: dismissPendingChange } =
-    usePendingChanges({
-      designId: id,
-      enabled: anStudioEnabled,
-      files: editorFilesAndSaving.files,
-      activeContent,
-      getScreenContent: editorCanvasAndScreens.getScreenContent,
-      applyFileContentUpdate: editorContentAndComponents.applyFileContentUpdate,
-    });
   const {
     vectorEditingState,
     handleVectorCornerRadiusChange,
@@ -1017,10 +1010,11 @@ export function renderDesignEditorView({
             liveCollaborationEnabled={liveCollaborationEnabled}
           />
         ) : null}
-        {anStudioEnabled && pendingChanges.length > 0 ? (
+        {anStudioEnabled &&
+        (pendingChanges.changes.length > 0 ||
+          pendingChanges.status === "error") ? (
           <BuildMenu
-            changes={pendingChanges}
-            onDismiss={dismissPendingChange}
+            pending={pendingChanges}
             triggerClassName={shareSegmentClassName}
           />
         ) : (

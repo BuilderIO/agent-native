@@ -1390,6 +1390,11 @@ export default {
       trigger: "बिल्ड",
       dismiss: "बदलाव हटाएं",
       text: "टेक्स्ट",
+      loadError: "आपके बदलाव लोड नहीं हो सके",
+      truncated: "बदलावों के लिए केवल पहले 50 फ़्रेम जाँचे जाते हैं",
+      cannotDismiss: "इस बदलाव को यहाँ हटाया नहीं जा सकता",
+      added: "जोड़ा गया",
+      removed: "हटाया गया",
     },
     signUpToSave: "साइन अप करें",
     signUpToSaveDescription:

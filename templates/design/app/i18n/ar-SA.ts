@@ -1381,6 +1381,11 @@ export default {
       trigger: "تنفيذ",
       dismiss: "تجاهل التغيير",
       text: "النص",
+      loadError: "تعذّر تحميل تغييراتك",
+      truncated: "يتم فحص أول 50 إطارًا فقط بحثًا عن التغييرات",
+      cannotDismiss: "لا يمكن تجاهل هذا التغيير هنا",
+      added: "مضاف",
+      removed: "محذوف",
     },
     signUpToSave: "سجل",
     signUpToSaveDescription:

@@ -1419,6 +1419,11 @@ export default {
       trigger: "Build",
       dismiss: "Descartar cambio",
       text: "Texto",
+      loadError: "No se pudieron cargar tus cambios",
+      truncated: "Solo se revisan los primeros 50 frames en busca de cambios",
+      cannotDismiss: "Este cambio no se puede descartar aquí",
+      added: "Añadido",
+      removed: "Eliminado",
     },
     signUpToSave: "Registrarse",
     signUpToSaveDescription:

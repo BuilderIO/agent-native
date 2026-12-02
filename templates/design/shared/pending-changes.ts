@@ -1,11 +1,12 @@
-import { parseFragment } from "parse5";
+import {
+  parseFragment,
+  serializeOuter,
+  type DefaultTreeAdapterTypes as Tree,
+} from "parse5";
 
-import type {
-  AppFrameCapture,
-  CapturedElement,
-  SourceAnchor,
-} from "./app-frames.js";
+import type { AppFrameCapture, SourceAnchor } from "./app-frames.js";
 import { applyVisualEdit, type EditIntent } from "./code-layer.js";
+import { itemAt } from "./item-at.js";
 
 export interface PendingChange {
   frameId: string;
@@ -18,117 +19,239 @@ export interface PendingChange {
 }
 
 const NODE_ID_ATTRIBUTE = "data-agent-native-node-id";
+const NOT_CONTENT_TAGS = new Set([
+  "script",
+  "style",
+  "link",
+  "meta",
+  "title",
+  "noscript",
+  "template",
+]);
 
-interface ParsedNode {
-  nodeName: string;
-  value?: string;
-  attrs?: { name: string; value: string }[];
-  childNodes?: ParsedNode[];
+type Parent = Tree.DocumentFragment | Tree.Element;
+type Elements = AppFrameCapture["elements"];
+
+function elementChildren(parent: Parent): Tree.Element[] {
+  return parent.childNodes.filter(
+    (node): node is Tree.Element =>
+      "tagName" in node && !NOT_CONTENT_TAGS.has(node.tagName),
+  );
 }
 
-interface ElementState {
-  text: string;
-  styles: Map<string, string>;
+function attribute(el: Tree.Element, name: string): string | undefined {
+  return el.attrs.find((attr) => attr.name === name)?.value;
 }
 
-function parseStyleAttribute(style: string): Map<string, string> {
-  const declarations = new Map<string, string>();
-  for (const declaration of style.split(";")) {
+function idOf(el: Tree.Element): string | undefined {
+  return attribute(el, NODE_ID_ATTRIBUTE) || undefined;
+}
+
+function ownText(el: Tree.Element): string {
+  return el.childNodes
+    .filter((node): node is Tree.TextNode => node.nodeName === "#text")
+    .map((node) => node.value)
+    .join("")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function styleDeclarations(
+  el: Tree.Element,
+): Map<string, { shown: string; compared: string }> {
+  const declarations = new Map<string, { shown: string; compared: string }>();
+  for (const declaration of (attribute(el, "style") ?? "").split(";")) {
     const colon = declaration.indexOf(":");
     if (colon === -1) continue;
     const property = declaration.slice(0, colon).trim().toLowerCase();
-    const value = declaration.slice(colon + 1).trim();
-    if (property && value) declarations.set(property, value);
+    const shown = declaration
+      .slice(colon + 1)
+      .replace(/!\s*important\s*$/i, "")
+      .trim();
+    if (property && shown) {
+      declarations.set(property, {
+        shown,
+        compared: shown.toLowerCase().replace(/\s+/g, " "),
+      });
+    }
   }
   return declarations;
 }
 
-function readElementStates(html: string): Map<string, ElementState> {
-  const states = new Map<string, ElementState>();
-  const visit = (node: ParsedNode) => {
-    const nodeId = node.attrs?.find((a) => a.name === NODE_ID_ATTRIBUTE)?.value;
-    if (nodeId) {
-      const style = node.attrs?.find((a) => a.name === "style")?.value ?? "";
-      const text = (node.childNodes ?? [])
-        .filter((child) => child.nodeName === "#text")
-        .map((child) => child.value ?? "")
-        .join("")
-        .replace(/\s+/g, " ")
-        .trim();
-      states.set(nodeId, { text, styles: parseStyleAttribute(style) });
-    }
-    for (const child of node.childNodes ?? []) visit(child);
-  };
-  visit(parseFragment(html) as ParsedNode);
-  return states;
-}
-
 export function diffFrameAgainstCapture(
   frame: { id: string; html: string },
-  capture: { html: string; elements: AppFrameCapture["elements"] },
+  capture: { html: string; elements: Elements },
 ): PendingChange[] {
-  const before = readElementStates(capture.html);
-  const after = readElementStates(frame.html);
-  const elements = new Map<string, CapturedElement>(
-    Object.entries(capture.elements),
-  );
+  const elements = new Map(Object.entries(capture.elements));
   const changes: PendingChange[] = [];
+  const emit = (
+    nodeId: string,
+    anchor: SourceAnchor,
+    property: string,
+    before: string,
+    after: string,
+  ) =>
+    changes.push({
+      frameId: frame.id,
+      nodeId,
+      anchor,
+      property,
+      before,
+      after,
+      scope: "all-copies",
+    });
 
-  for (const [nodeId, current] of after) {
-    const original = before.get(nodeId);
-    const captured = elements.get(nodeId);
-    if (!original || !captured) continue;
-    const { anchor } = captured;
-    const push = (property: string, from: string, to: string) =>
-      changes.push({
-        frameId: frame.id,
-        nodeId,
-        anchor,
-        property,
-        before: from,
-        after: to,
-        scope: "all-copies",
-      });
-
-    if (current.text !== original.text) {
-      push("text", original.text, current.text);
+  const compare = (base: Tree.Element, current: Tree.Element, id: string) => {
+    const anchor = elements.get(id)?.anchor;
+    if (!anchor) return;
+    const textBefore = ownText(base);
+    const textAfter = ownText(current);
+    if (textBefore !== textAfter)
+      emit(id, anchor, "text", textBefore, textAfter);
+    const was = styleDeclarations(base);
+    const now = styleDeclarations(current);
+    for (const property of new Set([...was.keys(), ...now.keys()])) {
+      const from = was.get(property);
+      const to = now.get(property);
+      if (from?.compared !== to?.compared) {
+        emit(id, anchor, property, from?.shown ?? "", to?.shown ?? "");
+      }
     }
-    const properties = new Set([
-      ...original.styles.keys(),
-      ...current.styles.keys(),
-    ]);
-    for (const property of properties) {
-      const from = original.styles.get(property) ?? "";
-      const to = current.styles.get(property) ?? "";
-      if (from !== to) push(property, from, to);
+  };
+
+  const walk = (
+    base: Parent,
+    current: Parent,
+    inherited: SourceAnchor | undefined,
+  ) => {
+    const baseKids = elementChildren(base);
+    const currentKids = elementChildren(current);
+    const baseById = new Map<string, Tree.Element>();
+    for (const kid of baseKids) {
+      const id = idOf(kid);
+      if (id && !baseById.has(id)) baseById.set(id, kid);
+    }
+
+    const paired = new Set<Tree.Element>();
+    const unmatched: Tree.Element[] = [];
+    for (const kid of currentKids) {
+      const id = idOf(kid);
+      const twin = id ? baseById.get(id) : undefined;
+      if (id && twin && !paired.has(twin)) {
+        paired.add(twin);
+        compare(twin, kid, id);
+        walk(twin, kid, elements.get(id)?.anchor ?? inherited);
+      } else {
+        unmatched.push(kid);
+      }
+    }
+
+    for (const kid of baseKids.filter((candidate) => !idOf(candidate))) {
+      const at = unmatched.findIndex((other) => other.tagName === kid.tagName);
+      const stamped =
+        at === -1 ? undefined : itemAt(unmatched.splice(at, 1), 0);
+      if (stamped) walk(kid, stamped, inherited);
+    }
+    for (const kid of unmatched) {
+      const id = idOf(kid);
+      if (id && inherited) {
+        emit(id, inherited, "add", "", serializeOuter(kid));
+      }
+    }
+
+    for (const kid of baseKids) {
+      const id = idOf(kid);
+      const anchor = id ? elements.get(id)?.anchor : undefined;
+      if (id && anchor && !paired.has(kid)) {
+        emit(id, anchor, "remove", serializeOuter(kid), "");
+      }
+    }
+  };
+
+  walk(parseFragment(capture.html), parseFragment(frame.html), undefined);
+  return changes;
+}
+
+function selectorFor(nodeId: string): string {
+  return `[${NODE_ID_ATTRIBUTE}="${nodeId.replace(/["\\]/g, "\\$&")}"]`;
+}
+
+function findById(parent: Parent, id: string): Tree.Element | undefined {
+  for (const kid of parent.childNodes) {
+    if (!("tagName" in kid)) continue;
+    if (idOf(kid) === id) return kid;
+    const found = findById(kid, id);
+    if (found) return found;
+  }
+  return undefined;
+}
+
+function reinsertRemoved(
+  html: string,
+  change: Pick<PendingChange, "nodeId" | "before">,
+  baselineHtml: string,
+): string | null {
+  const baseRoot = parseFragment(baselineHtml);
+  const removed = findById(baseRoot, change.nodeId);
+  if (!removed) return null;
+  const baseParent = removed.parentNode as Parent;
+  const root = parseFragment(html, { sourceCodeLocationInfo: true });
+  const parentId = "tagName" in baseParent ? idOf(baseParent) : undefined;
+  const parent =
+    "tagName" in baseParent
+      ? parentId
+        ? findById(root, parentId)
+        : undefined
+      : root;
+  if (!parent) return null;
+
+  const siblings = elementChildren(baseParent);
+  const before = siblings.slice(0, siblings.indexOf(removed)).reverse();
+  for (const sibling of before) {
+    const id = idOf(sibling);
+    const present = id ? findById(parent, id) : undefined;
+    const end = present?.sourceCodeLocation?.endOffset;
+    if (end !== undefined) {
+      return html.slice(0, end) + change.before + html.slice(end);
     }
   }
-  return changes;
+  const first = elementChildren(parent)[0]?.sourceCodeLocation?.startOffset;
+  const at =
+    first ??
+    ("tagName" in parent
+      ? parent.sourceCodeLocation?.endTag?.startOffset
+      : html.length);
+  if (at === undefined) return null;
+  return html.slice(0, at) + change.before + html.slice(at);
 }
 
 export function dismissPendingChange(
   html: string,
   change: Pick<PendingChange, "nodeId" | "property" | "before">,
+  capture: { html: string },
 ): string | null {
-  const target = {
-    selector: `[${NODE_ID_ATTRIBUTE}="${change.nodeId.replace(/["\\]/g, "\\$&")}"]`,
-  };
+  if (change.property === "remove") {
+    return reinsertRemoved(html, change, capture.html);
+  }
+  const target = { selector: selectorFor(change.nodeId) };
   const intent: EditIntent =
-    change.property === "text"
-      ? { kind: "textContent", target, value: change.before }
-      : change.before
-        ? {
-            kind: "style",
-            target,
-            property: change.property,
-            value: change.before,
-          }
-        : {
-            kind: "style",
-            operation: "remove",
-            target,
-            property: change.property,
-          };
+    change.property === "add"
+      ? { kind: "deleteNode", target }
+      : change.property === "text"
+        ? { kind: "textContent", target, value: change.before }
+        : change.before
+          ? {
+              kind: "style",
+              target,
+              property: change.property,
+              value: change.before,
+            }
+          : {
+              kind: "style",
+              operation: "remove",
+              target,
+              property: change.property,
+            };
   const edit = applyVisualEdit(html, intent);
   return edit.result.status === "applied" ? edit.content : null;
 }

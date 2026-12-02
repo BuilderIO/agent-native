@@ -3,70 +3,120 @@ import { describe, expect, it } from "vitest";
 import {
   diffFrameAgainstCapture,
   dismissPendingChange,
+  type PendingChange,
 } from "./pending-changes";
 
-const anchor = { file: "src/Card.tsx", line: 4, column: 6 };
-const capture = {
-  html: '<h1 data-agent-native-node-id="a" style="color: red">Hi</h1><p data-agent-native-node-id="b">Body</p>',
-  elements: { a: { anchor } },
+const at = (line: number) => ({ file: "src/Card.tsx", line, column: 6 });
+const baseline = {
+  html: '<html><body><section data-agent-native-node-id="list"><h1 data-agent-native-node-id="a" style="color: red">Hi</h1><p data-agent-native-node-id="b">One</p><p data-agent-native-node-id="c">Two</p><i>unmarked</i></section></body></html>',
+  elements: {
+    list: { anchor: at(1) },
+    a: { anchor: at(2) },
+    b: { anchor: at(3) },
+    c: { anchor: at(4) },
+  },
 };
+const diff = (html: string) =>
+  diffFrameAgainstCapture({ id: "f1", html }, baseline);
+const summary = (changes: PendingChange[]) =>
+  changes.map((c) => [c.nodeId, c.property, c.before, c.after]);
 
-describe("dismissPendingChange", () => {
-  it("puts the capture's value back so the change leaves the list", () => {
-    const edited =
-      '<h1 data-agent-native-node-id="a" style="color: blue; margin: 4px">Hello</h1>';
-    let html: string | null = edited;
-    for (const change of diffFrameAgainstCapture(
-      { id: "f1", html: edited },
-      capture,
-    )) {
-      html = dismissPendingChange(html ?? "", change);
-      expect(html).not.toBeNull();
-    }
+function dismissAll(html: string) {
+  let current: string | null = html;
+  for (const change of diff(html)) {
+    current = dismissPendingChange(current ?? "", change, baseline);
+    expect(current).not.toBeNull();
+  }
+  return current ?? "";
+}
+
+describe("diffFrameAgainstCapture", () => {
+  it("lists edited text and styles, ignoring case and !important", () => {
+    const html = baseline.html
+      .replace('style="color: red"', 'style="color: BLUE; margin: 4px"')
+      .replace(">Hi<", ">Hello<");
+    expect(summary(diff(html))).toEqual([
+      ["a", "text", "Hi", "Hello"],
+      ["a", "color", "red", "BLUE"],
+      ["a", "margin", "", "4px"],
+    ]);
     expect(
-      diffFrameAgainstCapture({ id: "f1", html: html ?? "" }, capture),
+      diff(baseline.html.replace("color: red", "color: RED !important")),
     ).toEqual([]);
   });
 
-  it("returns null for an element that is no longer in the frame", () => {
-    expect(
-      dismissPendingChange("<p>x</p>", {
-        nodeId: "gone",
-        property: "color",
-        before: "red",
-      }),
-    ).toBeNull();
+  it("is empty for an untouched frame, including elements the capture left unmarked", () => {
+    const stamped = baseline.html.replace(
+      "<i>",
+      '<i data-agent-native-node-id="an-new">',
+    );
+    expect(diff(stamped)).toEqual([]);
+  });
+
+  it("lists a deleted element and an added one", () => {
+    const deleted = baseline.html.replace(
+      '<p data-agent-native-node-id="b">One</p>',
+      "",
+    );
+    expect(summary(diff(deleted))).toEqual([
+      ["b", "remove", '<p data-agent-native-node-id="b">One</p>', ""],
+    ]);
+    const added = baseline.html.replace(
+      "<i>",
+      '<p data-agent-native-node-id="d">New</p><i>',
+    );
+    expect(summary(diff(added))).toEqual([
+      ["d", "add", "", '<p data-agent-native-node-id="d">New</p>'],
+    ]);
   });
 });
 
-describe("diffFrameAgainstCapture", () => {
-  it("lists edited text and styles against the capture", () => {
-    const changes = diffFrameAgainstCapture(
-      {
-        id: "f1",
-        html: '<h1 data-agent-native-node-id="a" style="color: blue; margin: 4px">Hello</h1><p data-agent-native-node-id="b">Body</p>',
-      },
-      capture,
+describe("dismissPendingChange", () => {
+  it("restores edits, a deleted element in its place, and removes an added one", () => {
+    const edited = baseline.html
+      .replace("color: red", "color: blue")
+      .replace(">Hi<", ">Hello<");
+    expect(diff(dismissAll(edited))).toEqual([]);
+
+    const deleted = baseline.html.replace(
+      '<p data-agent-native-node-id="b">One</p>',
+      "",
     );
-    expect(changes.map((c) => [c.property, c.before, c.after])).toEqual([
-      ["text", "Hi", "Hello"],
-      ["color", "red", "blue"],
-      ["margin", "", "4px"],
-    ]);
+    expect(dismissAll(deleted)).toBe(baseline.html);
+
+    const added = baseline.html.replace(
+      "<i>",
+      '<p data-agent-native-node-id="d">New</p><i>',
+    );
+    expect(diff(dismissAll(added))).toEqual([]);
   });
 
-  it("is empty once an edit is undone, and skips elements with no code location", () => {
+  it("returns null when it can't undo in place", () => {
+    const withChild = baseline.html.replace(
+      '<p data-agent-native-node-id="b">One</p>',
+      '<p data-agent-native-node-id="b">Uno<b>!</b></p>',
+    );
+    const [change] = diffFrameAgainstCapture(
+      { id: "f1", html: withChild },
+      {
+        ...baseline,
+        html: baseline.html.replace(">One<", ">Uno<"),
+      },
+    );
+    expect(change).toBeUndefined();
     expect(
-      diffFrameAgainstCapture({ id: "f1", html: capture.html }, capture),
-    ).toEqual([]);
-    expect(
-      diffFrameAgainstCapture(
-        {
-          id: "f1",
-          html: '<h1 data-agent-native-node-id="a" style="color: red">Hi</h1><p data-agent-native-node-id="b">Changed</p>',
-        },
-        capture,
+      dismissPendingChange(
+        withChild,
+        { nodeId: "b", property: "text", before: "One" },
+        baseline,
       ),
-    ).toEqual([]);
+    ).toBeNull();
+    expect(
+      dismissPendingChange(
+        "<p>x</p>",
+        { nodeId: "gone", property: "remove", before: "<p></p>" },
+        baseline,
+      ),
+    ).toBeNull();
   });
 });
