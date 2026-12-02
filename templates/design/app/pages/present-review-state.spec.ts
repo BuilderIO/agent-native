@@ -3,41 +3,14 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
+  designQuery: vi.fn(),
+  sourceQuery: vi.fn(),
   reviewEmbedSearch: "",
   reviewQuery: vi.fn(),
 }));
 
 vi.mock("@agent-native/core/client/hooks", () => ({
-  useActionQuery: () => ({
-    data: {
-      id: "design-1",
-      title: "Example",
-      files: [
-        {
-          id: "screen-1",
-          filename: "index.html",
-          fileType: "html",
-          content: "<main>Preview</main>",
-        },
-        {
-          id: "screen-2",
-          filename: "pricing.html",
-          fileType: "html",
-          content: "<main>Pricing</main>",
-        },
-        {
-          id: "board",
-          filename: "__board__.html",
-          fileType: "html",
-          content: "<body></body>",
-        },
-      ],
-    },
-    isLoading: false,
-    isError: false,
-    isFetching: false,
-    refetch: vi.fn(),
-  }),
+  useActionQuery: (...args: unknown[]) => mocks.designQuery(...args),
   useSession: () => ({ session: null }),
 }));
 
@@ -102,7 +75,7 @@ vi.mock("@/components/design/ReviewCommentsPanel", () => ({
 }));
 
 vi.mock("@/components/QueryErrorState", () => ({
-  QueryErrorState: () => null,
+  QueryErrorState: () => "screen-read-error",
 }));
 
 vi.mock("@/components/ui/button", () => ({
@@ -122,7 +95,7 @@ vi.mock("@/components/ui/sheet", () => {
 });
 
 vi.mock("@/components/ui/skeleton", () => ({
-  Skeleton: () => null,
+  Skeleton: () => "screen-read-skeleton",
 }));
 
 vi.mock("@/components/visual-editor/ReviewCanvasPins", () => ({
@@ -144,6 +117,48 @@ import {
   resolvePresentLinkTarget,
   shouldBlockPresentPageNavigation,
 } from "./present-review-state";
+
+const fileMetadata = [
+  { id: "screen-1", filename: "index.html", fileType: "html" },
+  { id: "screen-2", filename: "pricing.html", fileType: "html" },
+  { id: "board", filename: "__board__.html", fileType: "html" },
+];
+const firstScreen = {
+  ...fileMetadata[0],
+  content: "<main>Preview</main>",
+};
+const fullFiles = [
+  firstScreen,
+  { ...fileMetadata[1], content: "<main>Pricing</main>" },
+  { ...fileMetadata[2], content: "<body></body>" },
+];
+const readyQuery = {
+  isLoading: false,
+  isPending: false,
+  isError: false,
+  isFetching: false,
+  refetch: () => {},
+};
+
+beforeEach(() => {
+  mocks.sourceQuery.mockReset().mockReturnValue({
+    ...readyQuery,
+    data: { files: [firstScreen] },
+  });
+  mocks.designQuery.mockReset().mockImplementation((_, params) => ({
+    ...(params?.fileId
+      ? mocks.sourceQuery()
+      : {
+          ...readyQuery,
+          data: {
+            id: "design-1",
+            title: "Example",
+            files:
+              params?.includeFileContent === false ? fileMetadata : fullFiles,
+          },
+        }),
+  }));
+});
 
 describe("present review keyboard state", () => {
   it("closes the comments sheet before leaving presentation mode", () => {
@@ -269,6 +284,48 @@ describe("Present pages", () => {
       `aria-label="${prettyScreenName("pricing.html")}"`,
     );
     expect(markup).not.toContain("__board__");
+  });
+
+  it("reads the page index and only the displayed screen's HTML", () => {
+    const markup = renderToStaticMarkup(createElement(Present));
+
+    expect(
+      mocks.designQuery.mock.calls.map(([name, params]) => [name, params]),
+    ).toEqual([
+      [
+        "get-design",
+        { id: "design-1", includeFileContent: false, includeDesignData: false },
+      ],
+      [
+        "get-design",
+        { id: "design-1", fileId: "screen-1", includeDesignData: false },
+      ],
+    ]);
+    expect(markup).toContain("&lt;main&gt;Preview&lt;/main&gt;");
+  });
+
+  it("keeps page navigation available while the displayed screen loads", () => {
+    mocks.sourceQuery.mockReturnValueOnce({ ...readyQuery, isPending: true });
+
+    const markup = renderToStaticMarkup(createElement(Present));
+
+    expect(markup).toContain("screen-read-skeleton");
+    expect(markup).not.toContain("data-design-preview-iframe");
+    expect(markup).toContain(
+      `aria-label="${prettyScreenName("pricing.html")}"`,
+    );
+  });
+
+  it("shows a retry state when the requested source is missing", () => {
+    mocks.sourceQuery.mockReturnValueOnce({
+      ...readyQuery,
+      data: { files: [] },
+    });
+
+    const markup = renderToStaticMarkup(createElement(Present));
+
+    expect(markup).toContain("screen-read-error");
+    expect(markup).not.toContain("data-design-preview-iframe");
   });
 
   it("forwards navigation keys out of the sandboxed prototype frame", () => {
