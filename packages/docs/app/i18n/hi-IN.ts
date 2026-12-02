@@ -2644,6 +2644,7 @@ const hiIN = {
     internationalization: "अंतरराष्ट्रीयकरण",
     localFileMode: "Local File Mode",
     fileUploads: "File uploads",
+    stagedUploads: "Staged uploads",
     deployment: "Deployment",
     deploymentOverview: "अवलोकन",
     deploymentProviders: "होस्टिंग प्रदाता",

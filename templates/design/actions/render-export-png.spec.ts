@@ -10,6 +10,41 @@ vi.mock("../server/lib/playwright-runtime.js", () => ({
   launchChromium: playwrightMocks.launchChromium,
 }));
 
+const storageMocks = vi.hoisted(() => {
+  class StagedUploadError extends Error {
+    constructor(
+      readonly kind: string,
+      message: string,
+    ) {
+      super(message);
+    }
+  }
+  return {
+    StagedUploadError,
+    readStagedUpload: vi.fn(),
+    getTransportCeilingBytes: vi.fn(),
+    hydrateOwnedImageUrl: vi.fn(),
+    stageServerBytes: vi.fn(),
+    getStagedUploadReadUrl: vi.fn(),
+    deleteStagedUploads: vi.fn(),
+  };
+});
+
+vi.mock("@agent-native/core/staged-upload", () => ({
+  StagedUploadError: storageMocks.StagedUploadError,
+  deleteStagedUploads: storageMocks.deleteStagedUploads,
+  getStagedUploadReadUrl: storageMocks.getStagedUploadReadUrl,
+  getTransportCeilingBytes: storageMocks.getTransportCeilingBytes,
+  isStagedUploadHandle: (value: unknown) =>
+    typeof value === "string" && value.startsWith("staged-upload:"),
+  readStagedUpload: storageMocks.readStagedUpload,
+  stageServerBytes: storageMocks.stageServerBytes,
+}));
+
+vi.mock("@agent-native/core/file-upload", () => ({
+  hydrateOwnedImageUrl: storageMocks.hydrateOwnedImageUrl,
+}));
+
 let action: (typeof import("./render-export-png.js"))["default"];
 
 function makePage(evaluateResults: unknown[]) {
@@ -72,11 +107,49 @@ function makeRenderer(evaluateResults: unknown[]) {
   return { page, context, browser };
 }
 
+function pngWithSize(width: number, height: number): Buffer {
+  const png = Buffer.from(onePixelPng);
+  png.writeUInt32BE(width, 16);
+  png.writeUInt32BE(height, 20);
+  return png;
+}
+
+type RouteHandler = (route: {
+  request: () => { url: () => string };
+  abort: (reason?: string) => Promise<void>;
+  continue: () => Promise<void>;
+  fulfill: (response: Record<string, unknown>) => Promise<void>;
+}) => Promise<void>;
+
+function fakeRoute(url: string) {
+  return {
+    request: () => ({ url: () => url }),
+    abort: vi.fn().mockResolvedValue(undefined),
+    continue: vi.fn().mockResolvedValue(undefined),
+    fulfill: vi.fn().mockResolvedValue(undefined),
+  };
+}
+
+function requestDuringLoad(
+  renderer: ReturnType<typeof makeRenderer>,
+  url: string,
+) {
+  const route = fakeRoute(url);
+  renderer.page.setContent.mockImplementation(async () => {
+    const handler = renderer.context.route.mock.calls[0]?.[1] as RouteHandler;
+    await handler(route);
+  });
+  return route;
+}
+
 function runAction(
   overrides: Partial<{
     clip: { x: number; y: number; width: number; height: number };
     html: string;
     height: number;
+    resources: Array<
+      { key: string; ownedUrl: string } | { key: string; handle: string }
+    >;
     scale: number;
     width: number;
   }> = {},
@@ -97,6 +170,17 @@ describe("render-export-png action", () => {
   beforeEach(async () => {
     playwrightMocks.importPlaywright.mockReset();
     playwrightMocks.launchChromium.mockReset();
+    for (const mock of [
+      storageMocks.readStagedUpload,
+      storageMocks.getTransportCeilingBytes,
+      storageMocks.hydrateOwnedImageUrl,
+      storageMocks.stageServerBytes,
+      storageMocks.getStagedUploadReadUrl,
+      storageMocks.deleteStagedUploads,
+    ]) {
+      mock.mockReset();
+    }
+    storageMocks.getTransportCeilingBytes.mockReturnValue(null);
     vi.resetModules();
     ({ default: action } = await import("./render-export-png.js"));
   });
@@ -423,6 +507,264 @@ describe("render-export-png action", () => {
     await expect(runAction()).rejects.toMatchObject({
       errorCode: "export_resources_unavailable",
       statusCode: 424,
+    });
+  });
+
+  describe("placeholder resources", () => {
+    const placeholder = "https://export.invalid/r/r0";
+
+    it("serves a placeholder from a staged upload", async () => {
+      storageMocks.readStagedUpload.mockResolvedValue({
+        bytes: onePixelPng,
+        mimeType: "image/png",
+        sha256: "unused",
+        byteLength: onePixelPng.byteLength,
+      });
+      const renderer = makeRenderer([
+        undefined,
+        completeResources,
+        { width: 800, height: 600 },
+      ]);
+      const route = requestDuringLoad(renderer, placeholder);
+
+      await expect(
+        runAction({
+          html: `<img src="${placeholder}">`,
+          resources: [{ key: "r0", handle: "staged-upload:one" }],
+        }),
+      ).resolves.toMatchObject({ status: 200 });
+
+      expect(route.fulfill).toHaveBeenCalledWith(
+        expect.objectContaining({
+          contentType: "image/png",
+          body: onePixelPng,
+        }),
+      );
+      expect(route.abort).not.toHaveBeenCalled();
+    });
+
+    it("serves a placeholder from an owned upload URL", async () => {
+      storageMocks.hydrateOwnedImageUrl.mockResolvedValue({
+        kind: "hydrated",
+        dataUrl: `data:image/png;base64,${onePixelPng.toString("base64")}`,
+        mediaType: "image/png",
+        provider: "s3",
+      });
+      const renderer = makeRenderer([
+        undefined,
+        completeResources,
+        { width: 800, height: 600 },
+      ]);
+      const route = requestDuringLoad(renderer, placeholder);
+
+      await runAction({
+        html: `<img src="${placeholder}">`,
+        resources: [
+          { key: "r0", ownedUrl: "https://uploads.example.com/a.png" },
+        ],
+      });
+
+      expect(storageMocks.hydrateOwnedImageUrl).toHaveBeenCalledWith(
+        "https://uploads.example.com/a.png",
+      );
+      expect(route.fulfill).toHaveBeenCalledWith(
+        expect.objectContaining({
+          contentType: "image/png",
+          body: Buffer.from(onePixelPng),
+        }),
+      );
+    });
+
+    it("blocks a placeholder that is not in the manifest", async () => {
+      const renderer = makeRenderer([undefined, completeResources]);
+      const route = requestDuringLoad(renderer, "https://export.invalid/r/r9");
+
+      await expect(
+        runAction({ html: '<img src="https://export.invalid/r/r9">' }),
+      ).rejects.toMatchObject({
+        errorCode: "export_resources_unavailable",
+        statusCode: 424,
+        message: expect.stringContaining("unknownPlaceholders=1"),
+      });
+      expect(route.abort).toHaveBeenCalledWith("blockedbyclient");
+      expect(renderer.page.screenshot).not.toHaveBeenCalled();
+    });
+
+    it("refuses an unclaimed owned URL before reading staged uploads or launching Chromium", async () => {
+      storageMocks.hydrateOwnedImageUrl.mockResolvedValue({
+        kind: "unowned",
+        code: "unowned-url",
+      });
+
+      await expect(
+        runAction({
+          html: `<img src="${placeholder}"><img src="https://export.invalid/r/r1">`,
+          resources: [
+            { key: "r0", ownedUrl: "https://elsewhere.example.com/a.png" },
+            { key: "r1", handle: "staged-upload:kept" },
+          ],
+        }),
+      ).rejects.toMatchObject({
+        errorCode: "export_owned_resource_refused",
+        statusCode: 424,
+        details: { refusedKeys: ["r0"] },
+      });
+      expect(playwrightMocks.launchChromium).not.toHaveBeenCalled();
+      expect(storageMocks.readStagedUpload).not.toHaveBeenCalled();
+    });
+
+    it("rejects a staged file over the per-file cap", async () => {
+      const { MAX_EXPORT_RESOURCE_BYTES } =
+        await import("../shared/export-limits.js");
+      storageMocks.readStagedUpload.mockResolvedValue({
+        bytes: Buffer.alloc(MAX_EXPORT_RESOURCE_BYTES + 1),
+        mimeType: "font/woff2",
+        sha256: "unused",
+        byteLength: MAX_EXPORT_RESOURCE_BYTES + 1,
+      });
+
+      await expect(
+        runAction({
+          html: `<style>@font-face { src: url("${placeholder}"); }</style>`,
+          resources: [{ key: "r0", handle: "staged-upload:big" }],
+        }),
+      ).rejects.toMatchObject({
+        errorCode: "export_file_too_large",
+        statusCode: 413,
+      });
+      expect(playwrightMocks.launchChromium).not.toHaveBeenCalled();
+    });
+
+    it("shares the decoded-pixel budget across staged files", async () => {
+      storageMocks.readStagedUpload.mockResolvedValue({
+        bytes: pngWithSize(5_000, 4_000),
+        mimeType: "image/png",
+        sha256: "unused",
+        byteLength: 24,
+      });
+
+      await expect(
+        runAction({
+          html: `<img src="${placeholder}"><img src="https://export.invalid/r/r1">`,
+          resources: [
+            { key: "r0", handle: "staged-upload:one" },
+            { key: "r1", handle: "staged-upload:two" },
+          ],
+        }),
+      ).rejects.toMatchObject({
+        errorCode: "export_too_large",
+        statusCode: 413,
+      });
+      expect(playwrightMocks.launchChromium).not.toHaveBeenCalled();
+    });
+
+    it("maps an expired staged upload to the typed unavailable failure", async () => {
+      storageMocks.readStagedUpload.mockRejectedValue(
+        new storageMocks.StagedUploadError("expired", "expired"),
+      );
+
+      await expect(
+        runAction({
+          html: `<img src="${placeholder}">`,
+          resources: [{ key: "r0", handle: "staged-upload:old" }],
+        }),
+      ).rejects.toMatchObject({
+        errorCode: "export_resources_unavailable",
+        statusCode: 424,
+      });
+    });
+  });
+
+  describe("PNG delivery", () => {
+    it("streams a PNG at or under the transport ceiling", async () => {
+      storageMocks.getTransportCeilingBytes.mockReturnValue(4_000_000);
+      makeRenderer([undefined, completeResources, { width: 800, height: 600 }]);
+
+      await expect(runAction()).resolves.toMatchObject({ status: 200 });
+      expect(storageMocks.stageServerBytes).not.toHaveBeenCalled();
+    });
+
+    it("returns a storage link for a PNG over the transport ceiling", async () => {
+      storageMocks.getTransportCeilingBytes.mockReturnValue(10);
+      storageMocks.stageServerBytes.mockResolvedValue({
+        handle: "staged-upload:png",
+        expiresAt: 1,
+      });
+      storageMocks.getStagedUploadReadUrl.mockResolvedValue({
+        url: "https://bucket.example.com/png?signature=fake",
+        expiresAt: "2026-12-02T01:00:00.000Z",
+      });
+      makeRenderer([undefined, completeResources, { width: 800, height: 600 }]);
+
+      await expect(runAction()).resolves.toEqual({
+        downloadUrl: "https://bucket.example.com/png?signature=fake",
+        expiresAt: "2026-12-02T01:00:00.000Z",
+      });
+      expect(storageMocks.stageServerBytes).toHaveBeenCalledWith(
+        expect.any(Buffer),
+        { purpose: "design-export-png", mimeType: "image/png" },
+      );
+      expect(storageMocks.getStagedUploadReadUrl).toHaveBeenCalledWith(
+        "staged-upload:png",
+        { contentType: "image/png" },
+      );
+      expect(storageMocks.deleteStagedUploads).not.toHaveBeenCalled();
+    });
+
+    it("deletes the staged PNG and streams it when storage cannot hand out a link", async () => {
+      storageMocks.getTransportCeilingBytes.mockReturnValue(10);
+      storageMocks.stageServerBytes.mockResolvedValue({
+        handle: "staged-upload:png",
+        expiresAt: 1,
+      });
+      storageMocks.getStagedUploadReadUrl.mockResolvedValue(null);
+      storageMocks.deleteStagedUploads.mockResolvedValue(undefined);
+      makeRenderer([undefined, completeResources, { width: 800, height: 600 }]);
+
+      await expect(runAction()).resolves.toMatchObject({ status: 200 });
+      expect(storageMocks.deleteStagedUploads).toHaveBeenCalledWith([
+        "staged-upload:png",
+      ]);
+    });
+
+    it("streams a PNG under 20 MB when no storage is connected", async () => {
+      storageMocks.getTransportCeilingBytes.mockReturnValue(10);
+      storageMocks.stageServerBytes.mockRejectedValue(
+        new storageMocks.StagedUploadError(
+          "storage_unavailable",
+          "No storage.",
+        ),
+      );
+      makeRenderer([undefined, completeResources, { width: 800, height: 600 }]);
+
+      await expect(runAction()).resolves.toMatchObject({ status: 200 });
+      expect(storageMocks.getStagedUploadReadUrl).not.toHaveBeenCalled();
+    });
+
+    it("streams a PNG under 20 MB when the staging quota is full", async () => {
+      storageMocks.getTransportCeilingBytes.mockReturnValue(10);
+      storageMocks.stageServerBytes.mockRejectedValue(
+        new storageMocks.StagedUploadError(
+          "quota_exceeded",
+          "Too many staged bytes.",
+        ),
+      );
+      makeRenderer([undefined, completeResources, { width: 800, height: 600 }]);
+
+      await expect(runAction()).resolves.toMatchObject({ status: 200 });
+      expect(storageMocks.getStagedUploadReadUrl).not.toHaveBeenCalled();
+    });
+
+    it("keeps other staging failures loud", async () => {
+      storageMocks.getTransportCeilingBytes.mockReturnValue(10);
+      const mismatch = new storageMocks.StagedUploadError(
+        "hash_mismatch",
+        "Stored bytes do not match.",
+      );
+      storageMocks.stageServerBytes.mockRejectedValue(mismatch);
+      makeRenderer([undefined, completeResources, { width: 800, height: 600 }]);
+
+      await expect(runAction()).rejects.toBe(mismatch);
     });
   });
 });

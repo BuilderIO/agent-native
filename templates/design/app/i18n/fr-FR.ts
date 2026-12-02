@@ -1910,7 +1910,13 @@ export default {
       pngSaveError: "Impossible d’enregistrer PNG",
       pngExportError: "Impossible d’exporter PNG",
       exportTooLarge:
-        "L’export est trop volumineux. Les requêtes sont limitées à 5 Mo ; réduisez les ressources intégrées ou les dimensions de rastérisation, puis réessayez.",
+        "L’export est trop volumineux. Gardez les images et polices intégrées sous 100 Mo au total, ou réduisez les dimensions de l’export, puis réessayez.",
+      exportFileTooLarge:
+        "Une image ou une police de cet export dépasse la limite de {{limit}} Mo par fichier. Utilisez un fichier plus petit, puis réessayez.",
+      exportStorageUnavailable:
+        "Cet export est trop volumineux pour être envoyé sans stockage de fichiers. Connectez un stockage de fichiers, ou réduisez les images et polices intégrées, puis réessayez.",
+      exportDownloadBlocked:
+        "Le PNG exporté n’a pas pu être téléchargé depuis le stockage de fichiers. Autorisez les requêtes GET cross-origin depuis cette application sur le bucket de stockage (CORS), puis réessayez.",
       exportResourcesUnavailable:
         "L’export n’a pas pu être rendu fidèlement, car une ou plusieurs images, polices ou feuilles de style sont indisponibles. Vérifiez ces ressources, puis réessayez.",
       exportTimedOut:

@@ -1864,7 +1864,13 @@ export default {
       pngSaveError: "PNG를 저장할 수 없음",
       pngExportError: "PNG를 내보낼 수 없음",
       exportTooLarge:
-        "내보내기 크기가 너무 큽니다. 요청 한도는 5MB입니다. 포함된 리소스나 래스터 크기를 줄이고 다시 시도하세요.",
+        "내보내기 크기가 너무 큽니다. 포함된 이미지와 글꼴의 총합을 100MB 미만으로 유지하거나 내보내기 크기를 줄인 뒤 다시 시도하세요.",
+      exportFileTooLarge:
+        "이 내보내기에 포함된 이미지 또는 글꼴이 파일당 {{limit}}MB 제한을 초과합니다. 더 작은 파일을 사용한 뒤 다시 시도하세요.",
+      exportStorageUnavailable:
+        "파일 스토리지 없이는 이 내보내기를 보낼 수 없을 만큼 큽니다. 파일 스토리지를 연결하거나 포함된 이미지와 글꼴을 줄인 뒤 다시 시도하세요.",
+      exportDownloadBlocked:
+        "내보낸 PNG를 파일 스토리지에서 다운로드할 수 없습니다. 스토리지 버킷에서 이 앱의 GET 요청을 교차 출처로 허용(CORS)한 뒤 다시 시도하세요.",
       exportResourcesUnavailable:
         "하나 이상의 이미지, 글꼴 또는 스타일시트를 사용할 수 없어 정확히 렌더링하지 못했습니다. 해당 리소스를 확인하고 다시 시도하세요.",
       exportTimedOut:

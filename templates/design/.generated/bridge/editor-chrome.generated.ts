@@ -1811,6 +1811,24 @@ export const editorChromeBridgeScript: string = `"use strict";
     return { ok: true, html, nodeCount };
   }
 
+  // shared/export-limits.ts
+  var MAX_EXPORT_TOTAL_BYTES = 100 * 1024 * 1024;
+  var MAX_EXPORT_RESOURCE_BYTES = 25 * 1024 * 1024;
+  var MAX_EXPORT_RESOURCES = 256;
+  var MAX_EXPORT_REQUEST_BYTES = Math.ceil(MAX_EXPORT_TOTAL_BYTES * 4 / 3) + 8 * 1024 * 1024;
+  var EXPORT_RENDER_MAX_PIXELS = 64 * 1024 * 1024;
+  var EXPORT_EMBEDDED_IMAGE_MAX_PIXELS = 32 * 1024 * 1024;
+  var EXPORT_RESOURCE_PLACEHOLDER_PREFIX = "https://export.invalid/r/";
+  var EXPORT_RESOURCE_KEY_PATTERN = /^[a-z0-9]{1,16}$/;
+  function exportResourcePlaceholder(key) {
+    return EXPORT_RESOURCE_PLACEHOLDER_PREFIX + key;
+  }
+  function exportResourceKeyFromUrl(url) {
+    if (!url.startsWith(EXPORT_RESOURCE_PLACEHOLDER_PREFIX)) return null;
+    const [key = ""] = url.slice(EXPORT_RESOURCE_PLACEHOLDER_PREFIX.length).split(/[?#]/, 1);
+    return EXPORT_RESOURCE_KEY_PATTERN.test(key) ? key : null;
+  }
+
   // shared/srcset.ts
   function parseSrcset(value) {
     const candidates = [];
@@ -1847,7 +1865,111 @@ export const editorChromeBridgeScript: string = `"use strict";
   }
 
   // app/components/design/bridge/runtime-snapshot-resources.ts
+  var LEGACY_INLINE_LIMITS = {
+    maxResourceBytes: 4e6,
+    maxTotalBytes: 8e6
+  };
+  var EXPORT_RESOURCE_LIMITS = {
+    maxResourceBytes: MAX_EXPORT_RESOURCE_BYTES,
+    maxTotalBytes: MAX_EXPORT_TOTAL_BYTES,
+    maxResources: MAX_EXPORT_RESOURCES,
+    extractDataUrlsOverChars: 64 * 1024
+  };
+  var PLACEHOLDER_PATTERN = new RegExp(
+    EXPORT_RESOURCE_PLACEHOLDER_PREFIX.replace(/[.*+?^\${}()|[\\]\\\\/]/g, "\\\\$&") + "[a-z0-9]+",
+    "g"
+  );
+  function blobDataUrl(blob) {
+    return new Promise(function(resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function() {
+        var result = typeof reader.result === "string" ? reader.result : "";
+        if (result) resolve(result);
+        else reject(new Error("resource encoding failed"));
+      };
+      reader.onerror = function() {
+        reject(reader.error || new Error("resource encoding failed"));
+      };
+      reader.readAsDataURL(blob);
+    });
+  }
+  function isStylesheetResource(resource) {
+    return /^text\\/css(?:;|$)/i.test(resource.mimeType);
+  }
+  async function materializeRuntimeSnapshot(html, resources) {
+    var byKey = new Map(
+      resources.map(function(resource) {
+        return [resource.key, resource];
+      })
+    );
+    var dataUrls = /* @__PURE__ */ new Map();
+    function dataUrlFor(resource) {
+      var pending = dataUrls.get(resource.key);
+      if (pending) return pending;
+      pending = (async function() {
+        if (!isStylesheetResource(resource)) return blobDataUrl(resource.blob);
+        var css = await substitute(await resource.blob.text());
+        return blobDataUrl(new Blob([css], { type: resource.blob.type }));
+      })();
+      dataUrls.set(resource.key, pending);
+      return pending;
+    }
+    async function substitute(text) {
+      var placeholders = /* @__PURE__ */ new Map();
+      for (var match of text.matchAll(PLACEHOLDER_PATTERN)) {
+        var resource = byKey.get(exportResourceKeyFromUrl(match[0]) ?? "");
+        if (resource) placeholders.set(match[0], resource);
+      }
+      if (placeholders.size === 0) return text;
+      var replacements = /* @__PURE__ */ new Map();
+      for (var [placeholder, placeholderResource] of placeholders) {
+        replacements.set(placeholder, await dataUrlFor(placeholderResource));
+      }
+      return text.replace(PLACEHOLDER_PATTERN, function(placeholder2) {
+        return replacements.get(placeholder2) ?? placeholder2;
+      });
+    }
+    return substitute(html);
+  }
+  async function collectRuntimeSnapshotResources(html, limits = EXPORT_RESOURCE_LIMITS) {
+    var collected = await collectResources(html, limits);
+    return {
+      html: collected.serialize(true),
+      complete: collected.complete(),
+      resources: collected.resources,
+      ...collected.errorCode()
+    };
+  }
   async function inlineRuntimeSnapshotResources(html, maxSerializedRequestBytes) {
+    var collected = await collectResources(html, LEGACY_INLINE_LIMITS);
+    var outputHtml = await materializeRuntimeSnapshot(
+      collected.serialize(false),
+      collected.resources
+    );
+    if (maxSerializedRequestBytes !== void 0) {
+      var requestBody = JSON.stringify({
+        html: outputHtml,
+        width: Number.MAX_SAFE_INTEGER,
+        height: Number.MAX_SAFE_INTEGER,
+        scale: 4
+      });
+      if (new TextEncoder().encode(requestBody).byteLength > maxSerializedRequestBytes) {
+        collected.markTooLarge("export-request-size-limit");
+      }
+    }
+    if (!collected.complete()) {
+      outputHtml = await materializeRuntimeSnapshot(
+        collected.serialize(true),
+        collected.resources
+      );
+    }
+    return {
+      html: outputHtml,
+      complete: collected.complete(),
+      ...collected.errorCode()
+    };
+  }
+  async function collectResources(html, limits) {
     var resourceAbortController = new AbortController();
     var resourceSignal = resourceAbortController.signal;
     var resourceState = { timedOut: false, budgetExceeded: false };
@@ -1864,18 +1986,55 @@ export const editorChromeBridgeScript: string = `"use strict";
       restoreCanvasImageUrls(html, canvasImageOrigin(document)),
       "text/html"
     );
-    var resourceData = /* @__PURE__ */ new Map();
+    var resources = [];
+    var resourceKeys = /* @__PURE__ */ new Map();
     var resourceRequests = /* @__PURE__ */ new Map();
+    var objectUrls = /* @__PURE__ */ new Map();
     var totalBytes = 0;
-    var maxResourceBytes = 4e6;
-    var maxTotalBytes = 8e6;
+    var maxResourceBytes = limits.maxResourceBytes;
+    var maxTotalBytes = limits.maxTotalBytes;
     var failures = (parsed.documentElement.getAttribute(
       "data-agent-native-export-resource-failures"
     ) || "").split(",").filter(Boolean);
     var complete = failures.length === 0;
+    var tooLarge = false;
     function markFailure(reason) {
       complete = false;
       if (!failures.includes(reason)) failures.push(reason);
+    }
+    function exceedsBudget() {
+      resourceState.budgetExceeded = true;
+      markFailure("export-resource-size-limit");
+      resourceAbortController.abort();
+      return null;
+    }
+    function addResource(sourceUrl, blob, mimeType) {
+      if (limits.maxResources !== void 0 && resources.length >= limits.maxResources) {
+        tooLarge = true;
+        markFailure("export-resource-count-limit");
+        return null;
+      }
+      var key = "r" + resources.length.toString(36);
+      resources.push({
+        key,
+        sourceUrl,
+        mimeType,
+        blob
+      });
+      return key;
+    }
+    function objectUrlFor(reference2) {
+      var key = exportResourceKeyFromUrl(reference2);
+      if (!key) return reference2;
+      var objectUrl = objectUrls.get(key);
+      var resource = resources.find(function(candidate) {
+        return candidate.key === key;
+      });
+      if (!objectUrl && resource) {
+        objectUrl = URL.createObjectURL(resource.blob);
+        objectUrls.set(key, objectUrl);
+      }
+      return objectUrl ?? reference2;
     }
     async function readBoundedBody(response) {
       if (!response.body) return new Blob([]);
@@ -1987,13 +2146,43 @@ export const editorChromeBridgeScript: string = `"use strict";
       }
       return tokens;
     }
-    async function resourceDataUrl(rawUrl, baseUrl) {
+    function extractsDataUrl(rawUrl) {
+      return limits.extractDataUrlsOverChars !== void 0 && rawUrl.length > limits.extractDataUrlsOverChars && /^data:/i.test(rawUrl);
+    }
+    async function extractDataUrl(dataUrl) {
+      var known = resourceKeys.get(dataUrl);
+      if (known) return exportResourcePlaceholder(known);
+      try {
+        var blob = await (await fetch(dataUrl, { signal: resourceSignal })).blob();
+        if (blob.size > maxResourceBytes || totalBytes + blob.size > maxTotalBytes) {
+          return exceedsBudget();
+        }
+        totalBytes += blob.size;
+        var key = addResource(
+          "data:",
+          blob,
+          blob.type || "application/octet-stream"
+        );
+        if (!key) return null;
+        resourceKeys.set(dataUrl, key);
+        return exportResourcePlaceholder(key);
+      } catch {
+        markFailure(
+          resourceState.timedOut ? "resource-timeout" : "resource-data-url"
+        );
+        return null;
+      }
+    }
+    async function resourceReference(rawUrl, baseUrl) {
       var url;
       try {
         url = new URL(rawUrl, baseUrl);
       } catch {
         markFailure("resource-url-invalid");
         return null;
+      }
+      if (url.protocol === "data:" && extractsDataUrl(rawUrl)) {
+        return extractDataUrl(rawUrl);
       }
       if (url.protocol === "data:" || rawUrl.startsWith("#")) return rawUrl;
       if (url.protocol !== "http:" && url.protocol !== "https:" && url.protocol !== "blob:") {
@@ -2004,8 +2193,8 @@ export const editorChromeBridgeScript: string = `"use strict";
       var fragment = url.hash;
       url.hash = "";
       var key = url.href;
-      var cached = resourceData.get(key);
-      if (cached) return cached + fragment;
+      var cached = resourceKeys.get(key);
+      if (cached) return exportResourcePlaceholder(cached) + fragment;
       var pendingRequest = resourceRequests.get(key);
       if (!pendingRequest) {
         pendingRequest = (async function() {
@@ -2017,19 +2206,11 @@ export const editorChromeBridgeScript: string = `"use strict";
             if (!response.ok) throw new Error("resource unavailable");
             var body = await readBoundedBody(response);
             if (!body) return null;
-            var blob = body;
-            var dataUrl2 = await new Promise(function(resolve, reject) {
-              var reader = new FileReader();
-              reader.onload = function() {
-                resolve(typeof reader.result === "string" ? reader.result : "");
-              };
-              reader.onerror = function() {
-                reject(reader.error || new Error("resource encoding failed"));
-              };
-              reader.readAsDataURL(blob);
-            });
-            if (!dataUrl2) throw new Error("resource encoding failed");
-            return dataUrl2;
+            return addResource(
+              key,
+              body,
+              body.type || "application/octet-stream"
+            );
           } catch {
             markFailure(
               resourceState.timedOut ? "resource-timeout" : resourceState.budgetExceeded ? "export-resource-size-limit" : "resource-fetch-" + resourceKind
@@ -2040,10 +2221,10 @@ export const editorChromeBridgeScript: string = `"use strict";
         resourceRequests.set(key, pendingRequest);
       }
       try {
-        var dataUrl = await pendingRequest;
-        if (!dataUrl) return null;
-        resourceData.set(key, dataUrl);
-        return dataUrl + fragment;
+        var resourceKey = await pendingRequest;
+        if (!resourceKey) return null;
+        resourceKeys.set(key, resourceKey);
+        return exportResourcePlaceholder(resourceKey) + fragment;
       } finally {
         if (resourceRequests.get(key) === pendingRequest)
           resourceRequests.delete(key);
@@ -2052,12 +2233,18 @@ export const editorChromeBridgeScript: string = `"use strict";
     async function inlineCssUrls(css, baseUrl) {
       var matches = findCssUrlTokens(css);
       var resourceGroups = /* @__PURE__ */ new Map();
-      var resourceKeys = [];
+      var groupKeys = [];
       var resourceFragments = [];
       for (var urlToken of matches) {
         var rawUrl = urlToken.value;
+        if (extractsDataUrl(rawUrl)) {
+          resourceGroups.set(rawUrl, rawUrl);
+          groupKeys.push(rawUrl);
+          resourceFragments.push("");
+          continue;
+        }
         if (!rawUrl || rawUrl.startsWith("#") || /^(?:data|about):/i.test(rawUrl)) {
-          resourceKeys.push(null);
+          groupKeys.push(null);
           resourceFragments.push("");
           continue;
         }
@@ -2067,12 +2254,12 @@ export const editorChromeBridgeScript: string = `"use strict";
           resourceUrl.hash = "";
           var key = resourceUrl.href;
           resourceGroups.set(key, key);
-          resourceKeys.push(key);
+          groupKeys.push(key);
           resourceFragments.push(fragment);
         } catch {
           var invalidKey = "invalid:" + rawUrl;
           resourceGroups.set(invalidKey, rawUrl);
-          resourceKeys.push(invalidKey);
+          groupKeys.push(invalidKey);
           resourceFragments.push("");
         }
       }
@@ -2087,17 +2274,17 @@ export const editorChromeBridgeScript: string = `"use strict";
             if (!entry) break;
             resourceResults.set(
               entry[0],
-              await resourceDataUrl(entry[1], baseUrl)
+              await resourceReference(entry[1], baseUrl)
             );
           }
         }
       );
       await Promise.all(resourceWorkers);
       var replacements = matches.map(function(_match, index2) {
-        var key2 = resourceKeys[index2];
+        var key2 = groupKeys[index2];
         if (!key2) return null;
-        var dataUrl = resourceResults.get(key2);
-        return dataUrl ? { dataUrl: dataUrl + resourceFragments[index2] } : null;
+        var reference2 = resourceResults.get(key2);
+        return reference2 ? { reference: reference2 + resourceFragments[index2] } : null;
       });
       var result = "";
       var cursor = 0;
@@ -2106,7 +2293,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         if (!match) break;
         var replacement = replacements[index];
         result += css.slice(cursor, match.start);
-        result += replacement ? 'url("' + replacement.dataUrl + '")' : css.slice(match.start, match.end);
+        result += replacement ? 'url("' + replacement.reference + '")' : css.slice(match.start, match.end);
         cursor = match.end;
       }
       return result + css.slice(cursor);
@@ -2159,23 +2346,18 @@ export const editorChromeBridgeScript: string = `"use strict";
             importedFrom.concat(importedUrl.href),
             depth + 1
           );
-          var importedDataUrl = await new Promise(
-            function(resolve, reject) {
-              var reader = new FileReader();
-              reader.onload = function() {
-                resolve(typeof reader.result === "string" ? reader.result : "");
-              };
-              reader.onerror = function() {
-                reject(reader.error || new Error("stylesheet encoding failed"));
-              };
-              reader.readAsDataURL(
-                new Blob([importedCss], { type: "text/css;charset=utf-8" })
-              );
-            }
+          var importedKey = addResource(
+            importedUrl.href,
+            new Blob([importedCss], { type: "text/css;charset=utf-8" }),
+            "text/css;charset=utf-8"
           );
-          if (!importedDataUrl) throw new Error("stylesheet encoding failed");
+          if (!importedKey) {
+            result += importMatch[0];
+            cursor = start + importMatch[0].length;
+            continue;
+          }
           var importQualifier = String(importMatch[3] || "").trim();
-          result += '@import url("' + importedDataUrl + '")' + (importQualifier ? " " + importQualifier : "") + ";";
+          result += '@import url("' + exportResourcePlaceholder(importedKey) + '")' + (importQualifier ? " " + importQualifier : "") + ";";
         } catch {
           markFailure(
             resourceState.timedOut ? "resource-timeout" : resourceState.budgetExceeded ? "export-resource-size-limit" : "stylesheet-import"
@@ -2247,62 +2429,72 @@ export const editorChromeBridgeScript: string = `"use strict";
         "img[src], img[data-agent-native-export-image-natural-width], image[href], image[xlink\\\\:href]"
       )
     );
-    for (var image of imageNodes) {
-      var markedResponsiveImage = image.localName === "img" && image.hasAttribute("data-agent-native-export-image-natural-width");
-      var responsiveSrcset = markedResponsiveImage && !image.hasAttribute("src") ? parseSrcset(image.getAttribute("srcset") || "")[0] : null;
-      var attribute = responsiveSrcset ? "srcset" : image.hasAttribute("src") ? "src" : image.hasAttribute("href") ? "href" : "xlink:href";
-      var source = responsiveSrcset ? responsiveSrcset.url : image.getAttribute(attribute);
-      if (!source) {
-        if (markedResponsiveImage) markFailure("image-unavailable");
-        continue;
-      }
-      var dataSource = /^(?:data|about):/i.test(source) ? source : await resourceDataUrl(source, document.baseURI);
-      if (dataSource) {
-        image.setAttribute(
-          attribute,
-          responsiveSrcset ? \`\${dataSource} \${responsiveSrcset.descriptor}\` : dataSource
-        );
-      } else markFailure("image-fetch");
-      if (image.localName === "img") {
-        try {
-          if (dataSource) {
-            await resolveExportImageSource(image, dataSource, resourceSignal);
-          }
-        } catch {
-          markFailure(
-            resourceState.timedOut ? "resource-timeout" : "image-unavailable"
+    try {
+      for (var image of imageNodes) {
+        var markedResponsiveImage = image.localName === "img" && image.hasAttribute("data-agent-native-export-image-natural-width");
+        var responsiveSrcset = markedResponsiveImage && !image.hasAttribute("src") ? parseSrcset(image.getAttribute("srcset") || "")[0] : null;
+        var attribute = responsiveSrcset ? "srcset" : image.hasAttribute("src") ? "src" : image.hasAttribute("href") ? "href" : "xlink:href";
+        var source = responsiveSrcset ? responsiveSrcset.url : image.getAttribute(attribute);
+        if (!source) {
+          if (markedResponsiveImage) markFailure("image-unavailable");
+          continue;
+        }
+        var reference = /^(?:data|about):/i.test(source) && !extractsDataUrl(source) ? source : await resourceReference(source, document.baseURI);
+        if (reference) {
+          image.setAttribute(
+            attribute,
+            responsiveSrcset ? \`\${reference} \${responsiveSrcset.descriptor}\` : reference
           );
+        } else markFailure("image-fetch");
+        if (image.localName === "img") {
+          try {
+            if (reference) {
+              var decodable = objectUrlFor(reference);
+              await resolveExportImageSource(image, decodable, resourceSignal);
+              var srcset = image.getAttribute("srcset");
+              if (decodable !== reference && srcset) {
+                image.setAttribute(
+                  "srcset",
+                  srcset.replace(decodable, reference)
+                );
+              }
+            }
+          } catch {
+            markFailure(
+              resourceState.timedOut ? "resource-timeout" : "image-unavailable"
+            );
+          }
         }
       }
-    }
-    var tooLarge = failures.includes("export-resource-size-limit");
-    var outputHtml = "<!doctype html>" + parsed.documentElement.outerHTML;
-    if (maxSerializedRequestBytes !== void 0) {
-      var requestBody = JSON.stringify({
-        html: outputHtml,
-        width: Number.MAX_SAFE_INTEGER,
-        height: Number.MAX_SAFE_INTEGER,
-        scale: 4
+    } finally {
+      objectUrls.forEach(function(objectUrl) {
+        URL.revokeObjectURL(objectUrl);
       });
-      tooLarge = tooLarge || new TextEncoder().encode(requestBody).byteLength > maxSerializedRequestBytes;
-      if (tooLarge && !failures.includes("export-request-size-limit")) {
-        failures.push("export-request-size-limit");
-        complete = false;
-      }
-    }
-    if (!complete) {
-      parsed.documentElement.setAttribute(
-        "data-agent-native-export-resource-failures",
-        failures.join(",")
-      );
-      outputHtml = "<!doctype html>" + parsed.documentElement.outerHTML;
     }
     return {
-      html: outputHtml,
-      complete,
-      ...!complete ? {
-        errorCode: tooLarge ? "export_too_large" : "export_resources_unavailable"
-      } : {}
+      resources,
+      complete: function() {
+        return complete;
+      },
+      markTooLarge: function(reason) {
+        tooLarge = true;
+        markFailure(reason);
+      },
+      errorCode: function() {
+        if (complete) return {};
+        return {
+          errorCode: tooLarge || failures.includes("export-resource-size-limit") ? "export_too_large" : "export_resources_unavailable"
+        };
+      },
+      serialize: function(withFailures) {
+        if (withFailures && !complete) {
+          parsed.documentElement.setAttribute(
+            "data-agent-native-export-resource-failures",
+            failures.join(",")
+          );
+        }
+        return "<!doctype html>" + parsed.documentElement.outerHTML;
+      }
     };
   }
 
@@ -26448,8 +26640,8 @@ export const editorChromeBridgeScript: string = `"use strict";
         observeEditorChromeHost();
         repairEditorChromeHost();
       },
-      inlineExportResources: function(html) {
-        return inlineRuntimeSnapshotResources(html, 5e6);
+      collectExportResources: function(html) {
+        return collectRuntimeSnapshotResources(html);
       },
       collectPortableStyleSnapshot: function(screenId, selector, instanceIndex) {
         if (screenId !== designCanvasScreenId) return null;

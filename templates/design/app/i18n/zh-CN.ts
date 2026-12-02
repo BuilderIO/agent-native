@@ -1815,7 +1815,13 @@ export default {
       pngSaveError: "无法保存 PNG",
       pngExportError: "无法导出 PNG",
       exportTooLarge:
-        "导出内容过大。请求上限为 5 MB；请减少嵌入资源或栅格尺寸后重试。",
+        "导出内容过大。嵌入的图像和字体总计请保持在 100 MB 以内，或减小导出尺寸后重试。",
+      exportFileTooLarge:
+        "此导出中有一个图像或字体超过了每个文件 {{limit}} MB 的上限。请使用较小的文件后重试。",
+      exportStorageUnavailable:
+        "此导出内容过大，无法在没有文件存储的情况下发送。请连接文件存储，或减少嵌入的图像和字体后重试。",
+      exportDownloadBlocked:
+        "无法从文件存储下载导出的 PNG。请在存储桶上允许来自此应用的跨域 GET 请求 (CORS)，然后重试。",
       exportResourcesUnavailable:
         "由于一个或多个图像、字体或样式表不可用，无法准确渲染导出内容。请检查这些资源后重试。",
       exportTimedOut: "导出超时。请重试，或缩小设计尺寸。",

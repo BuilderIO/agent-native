@@ -438,6 +438,10 @@ export const FRAMEWORK_STORES: ReadonlyArray<
       ),
   ],
   [
+    "staged_uploads",
+    () => import("../staged-upload/store.js").then((m) => m.stagedUploadsStore),
+  ],
+  [
     "sync_events",
     () => import("../server/poll.js").then((m) => m.syncEventsStore),
   ],
