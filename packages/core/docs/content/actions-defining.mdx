@@ -414,7 +414,7 @@ if (!email) {
 
 The browser receives `{ error, errorCode, details }`. `useActionQuery()`, `useActionMutation()`, and `callAction()` all surface it as an `Error` carrying `status`, `errorCode`, `details`, and `actionMessage`.
 
-`error.message` keeps an `Action <name> failed:` prefix, which belongs in a console and reads wrong in a toast. `actionErrorMessage()` returns the text the action wrote for a 4xx refusal, or `undefined` otherwise:
+`error.message` keeps an `Action <name> failed:` prefix, which belongs in a console and reads wrong in a toast. `actionErrorMessage()` picks the message in this order. Known app catalog copy takes precedence. With no catalog copy, a trusted, safe 4xx action refusal returns the message the action wrote. Otherwise it returns the fallback you pass, or `undefined` if you pass none. `action_execution_failed`, 5xx responses, network drops, proxy HTML or JSON errors, and bare status lines never become authored text:
 
 ```tsx
 import {

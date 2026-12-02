@@ -412,7 +412,7 @@ if (!email) {
 
 يستقبل المتصفح `{ error, errorCode, details }`. وتُظهرها `useActionQuery()` و`useActionMutation()` و`callAction()` جميعًا ككائن `Error` يحمل `status` و`errorCode` و`details` و`actionMessage`.
 
-يحتفظ `error.message` بالبادئة `Action <name> failed:`، وهي بادئة تناسب سجل الطرفية وتبدو في غير موضعها داخل إشعار منبثق. تعيد `actionErrorMessage()` النص الذي كتبه الإجراء عند الرفض بحالة 4xx، أو `undefined` في غير ذلك:
+يحتفظ `error.message` بالبادئة `Action <name> failed:`، وهي بادئة تناسب سجل الطرفية وتبدو في غير موضعها داخل إشعار منبثق. تختار `actionErrorMessage()` الرسالة بهذا الترتيب. لنص كتالوج التطبيق المعروف الأسبقية. وعند غياب نص الكتالوج، يعيد رفض 4xx موثوق وآمن من الإجراء الرسالة التي كتبها الإجراء. وإلا تعيد القيمة الاحتياطية التي تمررها، أو `undefined` إن لم تمرر أي قيمة. لا تتحول `action_execution_failed` واستجابات 5xx وانقطاعات الشبكة وأخطاء HTML أو JSON الصادرة عن الوكيل (proxy) وأسطر الحالة المجردة إلى نص كتبه الإجراء:
 
 ```tsx
 import {

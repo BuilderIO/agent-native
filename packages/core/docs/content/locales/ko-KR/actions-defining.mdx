@@ -414,7 +414,7 @@ if (!email) {
 
 브라우저는 `{ error, errorCode, details }`를 받습니다. `useActionQuery()`, `useActionMutation()`, `callAction()` 모두 `status`, `errorCode`, `details`, `actionMessage`를 지닌 `Error`로 노출합니다.
 
-`error.message`에는 `Action <name> failed:` 접두사가 남습니다. 콘솔에는 어울리지만 토스트에서는 어색하게 읽힙니다. `actionErrorMessage()`는 4xx로 거부될 때 action이 쓴 텍스트를 반환하고, 그 외에는 `undefined`를 반환합니다.
+`error.message`에는 `Action <name> failed:` 접두사가 남습니다. 콘솔에는 어울리지만 토스트에서는 어색하게 읽힙니다. `actionErrorMessage()`는 다음 순서로 메시지를 고릅니다. 앱의 알려진 카탈로그 문구가 우선합니다. 카탈로그 문구가 없으면 신뢰할 수 있고 안전한 4xx action 거부는 action이 쓴 메시지를 반환합니다. 그렇지 않으면 전달한 fallback을 반환하고, fallback이 없으면 `undefined`를 반환합니다. `action_execution_failed`, 5xx, 네트워크 끊김, 프록시의 HTML 또는 JSON 오류, 상태 줄만 있는 응답은 action이 작성한 텍스트로 바뀌지 않습니다.
 
 ```tsx
 import {

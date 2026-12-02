@@ -409,7 +409,7 @@ if (!email) {
 
 浏览器收到 `{ error, errorCode, details }`。`useActionQuery()`、`useActionMutation()` 和 `callAction()` 都会把它暴露为带有 `status`、`errorCode`、`details` 和 `actionMessage` 的 `Error`。
 
-`error.message` 会保留 `Action <name> failed:` 前缀，它适合出现在控制台，放进 toast 里则读起来别扭。`actionErrorMessage()` 在 action 以 4xx 拒绝时返回其写下的文本，否则返回 `undefined`：
+`error.message` 会保留 `Action <name> failed:` 前缀，它适合出现在控制台，放进 toast 里则读起来别扭。`actionErrorMessage()` 按以下顺序选择消息。应用已知的目录文案优先。没有目录文案时，若是可信且安全的 4xx action 拒绝，则返回 action 写下的消息。否则返回你传入的 fallback，未传入时返回 `undefined`。`action_execution_failed`、5xx、网络中断、代理返回的 HTML 或 JSON 错误以及仅有状态行的响应，都不会变成 action 编写的文本：
 
 ```tsx
 import {
