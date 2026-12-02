@@ -80,6 +80,7 @@ import {
 } from "./action-query-foreground.js";
 import {
   ACTION_RESOURCES_META_KEY,
+  ACTION_SELF_REFRESHING_META_KEY,
   actionQueryAffectedByResources,
   type ActionScopedQuery,
 } from "./action-query-scope.js";
@@ -258,6 +259,23 @@ type ActionParams<T extends string> = T extends keyof ActionRegistry
 
 export type ClientActionMethod = "GET" | "POST" | "PUT" | "DELETE";
 
+export function actionQueryDescriptor<TName extends ActionName>(
+  actionName: TName,
+  params?: ActionParams<TName>,
+  options?: {
+    queryKeyScope?: readonly unknown[] | undefined;
+    resources?: readonly string[] | undefined;
+    meta?: Record<string, unknown> | undefined;
+  },
+): { queryKey: QueryKey; meta?: Record<string, unknown> | undefined } {
+  return {
+    queryKey: ["action", actionName, params, ...(options?.queryKeyScope ?? [])],
+    meta: options?.resources
+      ? { ...options.meta, [ACTION_RESOURCES_META_KEY]: options.resources }
+      : options?.meta,
+  };
+}
+
 export interface ClientActionCallOptions {
   /** Bind imperative calls to an isolated app catalog; hooks bind their provider automatically. */
   errorI18n?: I18nInstance | undefined;
@@ -339,6 +357,7 @@ type InternalActionFetchOptions = ActionFetchOptions & {
   uiCapabilityRetry?: boolean;
   /** A GET that may share one request with the other GETs in its tick. */
   batch?: boolean;
+  batchGroup?: string;
   /** Internal: never retain a private request body beyond transport handoff. */
   privateInput?: boolean;
   /** Internal: this read was already re-sent with the method the action declared. */
@@ -355,16 +374,6 @@ const UI_CAPABILITY_MINT_TIMEOUT_MS = 10_000;
 let uiCapabilityRequest: Promise<void> | undefined;
 let uiCapabilityRequestIdentity: string | null | undefined;
 let abortUiCapabilityRequest: (() => void) | undefined;
-
-/** A caller asked to share a mint another identity's session is waiting on. */
-class UiCapabilityIdentityError extends Error {
-  constructor() {
-    super(
-      "A UI capability for a different user is still being established; retry once it settles.",
-    );
-    this.name = "UiCapabilityIdentityError";
-  }
-}
 
 // The capability is the Set-Cookie header, so the mint is answered by its
 // status. Its body must still be read, or the request stays open and the page
@@ -471,6 +480,34 @@ function abandonUiCapabilityMint(): void {
   uiCapabilityRequest = undefined;
 }
 
+class UiCapabilityIdentityError extends Error {
+  constructor() {
+    super("The signed-in session changed while waiting for the UI capability.");
+    this.name = "UiCapabilityIdentityError";
+  }
+}
+
+function waitForUiCapabilityMint(
+  request: Promise<void>,
+  signal?: AbortSignal,
+): Promise<void> {
+  return new Promise<void>((resolve, reject) => {
+    const onAbort = () => {
+      signal?.removeEventListener("abort", onAbort);
+      reject(signal?.reason);
+    };
+    if (signal?.aborted) return reject(signal.reason);
+    signal?.addEventListener("abort", onAbort, { once: true });
+    void request
+      .then(
+        () => undefined,
+        () => undefined,
+      )
+      .then(resolve)
+      .finally(() => signal?.removeEventListener("abort", onAbort));
+  });
+}
+
 // The mint is shared by concurrent callers, so one caller's abort rejects only
 // its own wait and never cancels the request the others are waiting on.
 function ensureUiActionCapability(signal?: AbortSignal): Promise<void> {
@@ -479,7 +516,13 @@ function ensureUiActionCapability(signal?: AbortSignal): Promise<void> {
   // A pending mint was sent with the cookies of the session that started it.
   // Another identity waiting on it would act under that session's capability.
   if (uiCapabilityRequest && uiCapabilityRequestIdentity !== identity) {
-    return Promise.reject(new UiCapabilityIdentityError());
+    const scope = currentSessionScope();
+    return waitForUiCapabilityMint(uiCapabilityRequest, signal).then(() => {
+      if (currentSessionScope() !== scope) {
+        throw new UiCapabilityIdentityError();
+      }
+      return ensureUiActionCapability(signal);
+    });
   }
   if (!uiCapabilityRequest) {
     uiCapabilityRequestIdentity = identity;
@@ -604,6 +647,7 @@ function presentUiCapability(
   signal: AbortSignal | undefined,
 ): Promise<void> | undefined {
   const identity = currentSessionIdentity();
+  const scope = currentSessionScope();
   const headers = new Headers(options?.headers);
   const interactiveRead =
     method === "GET" && headers.get("x-agent-native-interactive") === "1";
@@ -624,14 +668,16 @@ function presentUiCapability(
     return undefined;
   } else {
     pending = ensureUiActionCapability(signal).catch((error) => {
-      if (signal?.aborted || error instanceof UiCapabilityIdentityError)
-        throw error;
+      if (signal?.aborted) throw error;
     });
   }
   // The request leaves only after the mint, using the browser’s current
   // cookies. Never send it under an identity that changed while waiting.
   return pending.then(() => {
-    if (currentSessionIdentity() !== identity) {
+    if (
+      currentSessionIdentity() !== identity ||
+      currentSessionScope() !== scope
+    ) {
       throw new Error(
         "The signed-in user changed before this action was sent.",
       );
@@ -668,12 +714,20 @@ function utf8ByteLength(value: string): number {
  * refused where its GETs would pass, so an embed keeps one request per call.
  */
 function canBatchActionGet(options?: InternalActionFetchOptions): boolean {
-  return (
-    options?.batch === true &&
-    options.responseType !== "blob" &&
-    options.headers === undefined &&
-    !isEmbedAuthActive()
-  );
+  if (options?.batch !== true) return false;
+  if (options.responseType === "blob") {
+    console.debug(
+      "[agent-native] Skipping action-GET batching: responseType is blob",
+    );
+    return false;
+  }
+  if (isEmbedAuthActive()) {
+    console.debug(
+      "[agent-native] Skipping action-GET batching: embed auth is active",
+    );
+    return false;
+  }
+  return true;
 }
 
 function waitForActionSend(
@@ -765,7 +819,11 @@ async function performActionFetch<T>(
   // keepalive bodies pass its limit, so the default shares the page budget the
   // explicit keepalive writes use and goes without keepalive when it doesn't fit.
   let releaseImplicitKeepalive: (() => void) | undefined;
-  if (implicitKeepalive && typeof init.body === "string") {
+  if (
+    implicitKeepalive &&
+    typeof init.body === "string" &&
+    init.body.length <= KEEPALIVE_BODY_LIMIT_BYTES
+  ) {
     const bodyBytes = new TextEncoder().encode(init.body).length;
     if (bodyBytes <= KEEPALIVE_BODY_LIMIT_BYTES) {
       releaseImplicitKeepalive = reserveKeepaliveBytes("action", bodyBytes);
@@ -824,6 +882,9 @@ async function performActionFetch<T>(
               init,
               headers,
               batchUrl: `${actionPrefix()}/${ACTION_BATCH_ACTION_NAME}`,
+              ...(options?.batchGroup
+                ? { batchGroup: options.batchGroup }
+                : {}),
             })
           : (() => {
               try {
@@ -1881,6 +1942,7 @@ export function useActionQuery<
      * than waiting on the other reads in their batch.
      */
     batchRefetches?: boolean;
+    batchInitial?: boolean;
     /** Captures a local projection fence before the authorized read starts. */
     onRequestStart?: () => unknown;
     /** Receives canonical responses only, never optimistic query-cache writes. */
@@ -1901,6 +1963,7 @@ export function useActionQuery<
     queryKeyScope,
     resources,
     batchRefetches,
+    batchInitial,
     onRequestStart,
     onServerResult,
     onServerError,
@@ -1910,7 +1973,11 @@ export function useActionQuery<
     retryUiCapability,
     ...restOptions
   } = options ?? {};
-  const queryKey = ["action", actionName, params, ...(queryKeyScope ?? [])];
+  const { queryKey, meta } = actionQueryDescriptor(actionName, params, {
+    queryKeyScope,
+    resources,
+    meta: restOptions.meta,
+  });
   const queryClient = useQueryClient();
   const errorI18n = (
     useContext(I18nContext) as { i18n: I18nInstance } | undefined
@@ -1960,6 +2027,8 @@ export function useActionQuery<
     queryFn: async ({ signal, client }) => {
       const key = circuitKey();
       const query = client.getQueryCache().find({ queryKey, exact: true });
+      const initialBatch =
+        batchInitial === true && query?.state.data === undefined;
       if (!restOptions.refetchIntervalInBackground && isSurfaceHidden())
         throw new CancelledError({ revert: true });
       const foreground =
@@ -1990,7 +2059,10 @@ export function useActionQuery<
               visibleOnly: !restOptions.refetchIntervalInBackground,
               uiOnly: uiOnly || interactive,
               ...(retryUiCapability === undefined ? {} : { retryUiCapability }),
-              batch: method === "GET" && canBatchActionQueryFetch(query),
+              batch:
+                method === "GET" &&
+                (initialBatch || canBatchActionQueryFetch(query)),
+              ...(initialBatch ? { batchGroup: "initial" } : {}),
               onResponse: (response) => {
                 lastResponse = response;
                 onResponse(response);
@@ -2049,17 +2121,11 @@ export function useActionQuery<
         ? callerEnabled(query)
         : callerEnabled !== false;
     },
-    ...(resources || batchRefetches === false
-      ? {
-          meta: {
-            ...restOptions.meta,
-            ...(resources ? { [ACTION_RESOURCES_META_KEY]: resources } : {}),
-            ...(batchRefetches === false
-              ? { [UNBATCHED_REFETCHES_META_KEY]: true }
-              : {}),
-          },
-        }
-      : {}),
+    ...(batchRefetches === false
+      ? { meta: { ...meta, [UNBATCHED_REFETCHES_META_KEY]: true } }
+      : meta === undefined
+        ? {}
+        : { meta }),
     ...(refetchInterval !== undefined
       ? { refetchInterval: guardActionQueryRefetchInterval(refetchInterval) }
       : {}),
@@ -2131,7 +2197,12 @@ export type ActionReadState<T> =
  * refreshes every action query.
  */
 function actionQueryInvalidation(resources: readonly string[] | undefined) {
-  if (!resources?.length) return { queryKey: ["action"] };
+  if (!resources?.length)
+    return {
+      queryKey: ["action"],
+      predicate: (query: ActionScopedQuery) =>
+        query.meta?.[ACTION_SELF_REFRESHING_META_KEY] !== true,
+    };
   const changed = new Set(resources);
   return {
     predicate: (query: ActionScopedQuery) =>
@@ -2588,6 +2659,12 @@ function useNormalActionMutation<
     ) => void;
     /** The resource types this write changes; see `useActionQuery`. */
     resources?: readonly string[];
+    resolveResources?: (
+      data: TData extends undefined ? ActionResult<TName> : TData,
+      variables: TVariables extends undefined
+        ? ActionParams<TName>
+        : TVariables,
+    ) => readonly string[] | undefined;
     timeoutMs?: number;
     /** Set when the action is declared `uiOnly`, so its first request carries the UI capability. */
     uiOnly?: boolean;
@@ -2633,6 +2710,7 @@ function useNormalActionMutation<
     beforeInvalidate,
     resolveResult,
     resources,
+    resolveResources,
     timeoutMs,
     uiOnly,
     interactive = false,
@@ -2641,7 +2719,7 @@ function useNormalActionMutation<
     errorNotification = "auto",
     errorLabel,
     ...restOptions
-  } = options ?? ({} as any);
+  } = options ?? {};
   const method = methodOpt ?? "POST";
   const observesProviderWrites = resolveResult !== undefined;
 
@@ -2832,13 +2910,20 @@ function useNormalActionMutation<
       if (!skipActionQueryInvalidation) {
         if (advanceMutationEpoch()) ownEpoch = readMutationEpoch();
         else revokeActionQueryCacheForClient(queryClient);
+        let changedResources = mutationContext
+          ? invocationResources.get(mutationContext)
+          : resourcesForPending(variables);
+        if (resolveResources) {
+          try {
+            changedResources = resolveResources(data, variables);
+          } catch {
+            changedResources = undefined;
+            console.warn("Action mutation resource resolver failed");
+          }
+        }
         refetched = invalidateForegroundActionQueries(
           queryClient,
-          actionQueryInvalidation(
-            mutationContext
-              ? invocationResources.get(mutationContext)
-              : resourcesForPending(variables),
-          ),
+          actionQueryInvalidation(changedResources),
           interactive,
         );
       }

@@ -51,6 +51,7 @@ import {
   parseDocumentFavorite,
   parseDocumentHideFromSearch,
 } from "../server/lib/documents.js";
+import { assertInteractiveHtmlBlocks } from "../server/lib/interactive-html-blocks.js";
 import {
   liveBodyWriterGateForRow,
   liveBodyWriterPageColumns,
@@ -66,6 +67,7 @@ import type {
   DocumentUpdateResponse,
   LiveCopyBodySave,
 } from "../shared/api.js";
+import { editorBlockIdsForSavedText } from "../shared/block-identity-ids.js";
 import { applyContentPersonalNavigationPatch } from "../shared/content-personal-navigation-patch.js";
 import { mergeDocumentBodyIntents } from "../shared/document-intent-merge.js";
 import { inspectNfmFidelity } from "../shared/nfm.js";
@@ -98,7 +100,10 @@ import {
 } from "./_content-save-outcomes.js";
 import { listContentOrganizationMemberships } from "./_content-space-access.js";
 import { provisionContentSpaces } from "./_content-spaces.js";
-import { assertAgentsMayEditPageText } from "./_document-agent-lock.js";
+import {
+  assertAgentsMayEditPageText,
+  isAgentCall,
+} from "./_document-agent-lock.js";
 import {
   assertEditableDocument,
   documentContentHash,
@@ -111,6 +116,7 @@ import {
 } from "./_document-mutation-access.js";
 import { lockDocumentForSave } from "./_document-save-locks.js";
 import {
+  assertLocalFolderAllowsPageEdit,
   assertSourceAllowsPageEdit,
   serializeDocumentSource,
 } from "./_document-source.js";
@@ -661,6 +667,15 @@ const updateDocumentAction = defineAction({
         "The saved title the editor's snapshot title started from; when they match, the editor never edited the title",
       ),
     editorSnapshotContent: z.string().optional(),
+    editorBlockIds: z
+      .object({
+        shape: z.string().min(1).max(100),
+        idsByPath: z.record(z.string().max(200), z.string().min(1).max(200)),
+      })
+      .optional()
+      .describe(
+        "The browser editor's block IDs by path, so links to its blocks survive the save",
+      ),
     browserSaveAttemptId: z
       .string()
       .min(1)
@@ -668,6 +683,14 @@ const updateDocumentAction = defineAction({
       .optional()
       .describe(
         "Immutable browser save attempt ID; retry with the exact same payload",
+      ),
+    localSourceRevision: z
+      .string()
+      .min(1)
+      .max(256)
+      .optional()
+      .describe(
+        "Revision the local folder bridge returned after this editor save wrote the page's file. Only the browser editor that wrote the file sends it.",
       ),
     preserveLeadingTitleHeading: z
       .boolean()
@@ -810,6 +833,7 @@ const updateDocumentAction = defineAction({
         ctx?.caller === "mcp" ||
         ctx?.caller === "webmcp" ||
         ctx?.caller === "a2a";
+      const trustsEditorBlockIds = !ctx || ctx.caller === "frontend";
       const respond = (result: DocumentUpdateActionResponse, owner: string) =>
         scopeDocumentAudit(
           isExternalCaller ? documentMetadataResponse(result) : result,
@@ -966,7 +990,7 @@ const updateDocumentAction = defineAction({
         ? (await favoriteDocumentIds(db, requestUserEmail, [id])).has(id)
         : parseDocumentFavorite(existing.isFavorite);
       const browserSavePayload = args.browserSaveAttemptId
-        ? browserSavePayloadDigest(args)
+        ? browserSavePayloadDigest({ ...args, editorBlockIds: undefined })
         : undefined;
       const authoredMetadataHash = authoredBase
         ? browserSavePayloadDigest({
@@ -1029,7 +1053,12 @@ const updateDocumentAction = defineAction({
       if (!favoriteOnly) assertEditableDocument(existing);
 
       const normalizeAuthoredContent = (value: string) => {
-        if (args.preserveLeadingTitleHeading) return value;
+        if (
+          args.preserveLeadingTitleHeading ||
+          existing.sourceMode === "local-files"
+        ) {
+          return value;
+        }
         const titleToCheck = args.title || existing.title;
         if (!titleToCheck) return value;
         const h1Match = value.match(/^#\s+(.+?)(\r?\n|$)/);
@@ -1042,6 +1071,7 @@ const updateDocumentAction = defineAction({
         args.content === undefined
           ? undefined
           : normalizeAuthoredContent(args.content);
+      const editorContent = content;
       const authoredCandidateContent =
         args.authoredCandidateContent === undefined
           ? undefined
@@ -1148,7 +1178,20 @@ const updateDocumentAction = defineAction({
         args.description !== undefined &&
         args.description.trim() !== existing.description;
       const textChanged = titleChanged || contentChanged || descriptionChanged;
-      if (textChanged) assertSourceAllowsPageEdit(existing);
+      const wroteLocalFile =
+        args.localSourceRevision !== undefined &&
+        ctx?.caller === "frontend" &&
+        !isAgentCall(ctx);
+      const assertFolderAllowsTextWrite = async (
+        db?: ReturnType<typeof getDb>,
+      ) => {
+        if (!wroteLocalFile)
+          await assertLocalFolderAllowsPageEdit(existing, "edit", db);
+      };
+      if (textChanged) {
+        assertSourceAllowsPageEdit(existing);
+        await assertFolderAllowsTextWrite();
+      }
       // The page's level keeps its icon out of agents' reach with its text.
       if (textChanged || iconChanged)
         assertAgentsMayEditPageText(existing, ctx);
@@ -1463,6 +1506,7 @@ const updateDocumentAction = defineAction({
             candidateContent: string,
             reason: "structure" | "provenance",
           ) => {
+            await assertFolderAllowsTextWrite(tx);
             const checkpointId = await preserveDocumentBodyIntent({
               db: tx as ReturnType<typeof getDb>,
               ownerEmail,
@@ -1609,6 +1653,13 @@ const updateDocumentAction = defineAction({
             lockedDescriptionChanged ||
             lockedIconChanged;
           if (
+            lockedTitleChanged ||
+            lockedContentChanged ||
+            lockedDescriptionChanged
+          ) {
+            await assertFolderAllowsTextWrite(tx);
+          }
+          if (
             lockedContentChanged &&
             args.baseRevision &&
             !intentMerge &&
@@ -1647,6 +1698,11 @@ const updateDocumentAction = defineAction({
             updates.description = args.description?.trim();
           if (lockedContentChanged) {
             assertNoNewlySharedVideoIds(
+              historyBefore.content,
+              content as string,
+            );
+            assertInteractiveHtmlBlocks(
+              ctx,
               historyBefore.content,
               content as string,
             );
@@ -1722,6 +1778,16 @@ const updateDocumentAction = defineAction({
             },
             afterWrite: async () => {
               if (lockedContentChanged && content !== undefined) {
+                const editorIds =
+                  args.editorBlockIds &&
+                  trustsEditorBlockIds &&
+                  editorContent !== undefined
+                    ? editorBlockIdsForSavedText({
+                        editorMarkdown: editorContent,
+                        savedMarkdown: content,
+                        ids: args.editorBlockIds,
+                      })
+                    : undefined;
                 for (const field of primaryBlocksFields) {
                   await persistBlocksFieldIdentity({
                     db: tx as unknown as ReturnType<typeof getDb>,
@@ -1730,6 +1796,7 @@ const updateDocumentAction = defineAction({
                     propertyId: field.propertyId,
                     previousMarkdown: historyBefore.content,
                     markdown: content,
+                    ...(editorIds ? { editorIds } : {}),
                     now: updatedAt,
                   });
                 }

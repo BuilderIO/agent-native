@@ -1,4 +1,12 @@
 export default {
+  renderedLayerStyle: {
+    title: "Ler estilos calculados da camada",
+    description:
+      "Lê propriedades CSS de uma camada pelo ID persistente. Omita breakpointWidth para usar a tela principal ou indique um ponto de interrupção carregado. Retorna o tamanho da área visível e os estados de foco e de passagem do ponteiro.",
+  },
+  responseGuard: {
+    noDesignChangesSaved: "Nenhuma alteração de design foi salva neste turno.",
+  },
   journeyCanvas: {
     observedSessionReference: "Referência de sessão observada",
     sessionsOfAll: "{count} sessões · {percent} do total",
@@ -260,7 +268,7 @@ export default {
     pageHelpDescription:
       "Edite tipografia, espaçamento, dimensionamento, bordas e preenchimento de acordo com o que você selecionar. Padrões de página abaixo.",
     sections: {
-      page: "Tela",
+      page: "Página",
       canvas: "Tela de trabalho",
       typography: "Tipografia",
       autoLayout: "Layout automático",
@@ -273,7 +281,6 @@ export default {
       fill: "Preencher",
       stroke: "Traço",
       effects: "Efeitos",
-      responsive: "Responsivo",
       codeConfidence: "Código",
       export: "Export",
     },
@@ -336,6 +343,8 @@ export default {
       removeGrid: "Remover grade",
       showGrid: "Mostrar grade",
       hideGrid: "Ocultar grade",
+      gridColumnsAuto: "Automático",
+      gridColumnMinWidth: "Largura mínima",
       reorderLayer: "Reordenar camada",
       linkSides: "Vincular lados",
       unlinkSides: "Desvincular lados",
@@ -363,6 +372,8 @@ export default {
       blur: "Desfoque",
       spread: "Espalhamento",
       rotation3d: "Rotação 3D",
+      constraints: "Restrições",
+      absolutePosition: "Posição absoluta",
       rotationX: "Girar X",
       rotationY: "Girar Y",
       perspective: "Perspectiva",
@@ -417,7 +428,7 @@ export default {
       addRecordRow: "Adicionar {{item}}",
       recordRowLabel: "{{item}} {{index}}",
       removeRecordRow: "Remover {{item}} {{index}}",
-      selectElementFirst: "Selecione primeiro um elemento da tela",
+      selectElementFirst: "Primeiro selecione um elemento da página",
       selectCanvasElementFirst: "Selecione primeiro um elemento no canvas",
       saveFailed: "Não foi possível salvar o shader",
       custom: "Personalizado",
@@ -738,6 +749,7 @@ export default {
     fontPicker: {
       catalogUnavailable:
         "Não foi possível carregar a biblioteca completa de fontes.",
+      uploadFont: "Carregar fonte",
     },
     fontFamilies: {
       inherit: "Herdar",
@@ -840,11 +852,11 @@ export default {
     screenSource: {
       title: "Fonte",
       url: "URL",
-      urlLabel: "URL da tela",
+      urlLabel: "URL da página",
       urlPlaceholder: "/plans ou http://localhost:5173/plans",
       update: "Atualizar",
       chooseLocalApp: "Escolher app local",
-      remove: "Remover tela",
+      remove: "Remover página",
     },
     borderStyleOptions: {
       none: "Nenhum",
@@ -856,6 +868,10 @@ export default {
     exportPreview: {
       rendering: "Gerando pré-visualização…",
       failed: "Pré-visualização indisponível",
+      noPreview: "Nenhuma tela para visualizar",
+      externalPreview: "A visualização precisa do app ao vivo",
+      readOnlyPreview: "Visualização indisponível no modo somente leitura",
+      selectionUnresolved: "Seleção não encontrada nesta tela",
     },
     framePresets: {
       title: "Quadro",
@@ -889,6 +905,8 @@ export default {
     },
   },
   designEditor: {
+    standaloneHtmlDescription:
+      "Um arquivo HTML; recursos externos podem exigir conexão.",
     livePreview: {
       share: "Compartilhar prévia ao vivo",
       instructions:
@@ -920,7 +938,7 @@ export default {
       original: "Tentar página original",
     },
 
-    sourceLoadFailed: "Não foi possível carregar esta tela.",
+    sourceLoadFailed: "Não foi possível carregar esta página.",
     selectionPublishFailed:
       "O agente pode não ver sua seleção mais recente. Selecione-a novamente.",
     liveCollaboration: {
@@ -1034,30 +1052,53 @@ export default {
       collapse: "Recolher barra lateral",
       expand: "Expandir barra lateral",
     },
-    breakpointBar: {
-      base: "Base",
-      editBaseWidth: "Editar largura base",
-      addBreakpoint: "Adicionar ponto de interrupção",
-      remove: "Remover ponto de interrupção",
-      options: "Opções de ponto de interrupção",
-      changeWidth: "Alterar largura",
-      customWidth: "Largura personalizada",
-      add: "Adicionar",
-      showAllBreakpoints: "Mostrar todos os pontos de interrupção",
-      desktop: "Desktop",
-      tablet: "Tablet",
-      phone: "Telefone",
-      scope: {
-        label: "Escopo de edição responsiva",
-        cascadeSmaller: "Este ponto e tamanhos menores",
-        only: "Somente este ponto",
-        firstEditGuidance:
-          "As edições responsivas afetam este ponto e tamanhos menores por padrão. Altere o escopo ao lado do controle.",
-      },
+    leftTabs: {
+      label: "Painel lateral",
+      agent: "Agente",
+      file: "Arquivo",
+      library: "Biblioteca",
+    },
+    columnHead: {
+      comments: "Comentários",
+      unreadComments: "Comentários não lidos",
+      shareAndPeople: "Compartilhar e pessoas",
+      resizeLeftPanel: "Redimensionar painel esquerdo",
+      resizeInspector: "Redimensionar inspetor",
+      whatsNew: "Novidades",
+      search: "Pesquisar",
+      hideFilePanel: "Ocultar painel de arquivos",
+      showFilePanel: "Mostrar painel de arquivos",
+      switchPage: "Trocar de página",
     },
     responsiveInteract: {
       device: "Dispositivo",
       deviceCustom: "Personalizado · {{width}}×{{height}}",
+      deviceScreen: "Tela",
+      deviceSummary: "{{device}} · {{size}}",
+      deviceSize: "{{width}} × {{height}}",
+      devicePreset: "Predefinição do dispositivo",
+      deviceDesktop: "Desktop",
+      deviceTablet: "Tablet",
+      devicePhone: "Celular",
+      format: "Formato",
+      formatResponsive: "Responsivo",
+      formatFixed: "Fixo",
+      size: "Tamanho",
+      width: "Largura",
+      widthShort: "W",
+      height: "Altura",
+      heightShort: "H",
+      pixels: "px",
+      themeLabel: "Tema",
+      goTo: "Ir para",
+      goToPage: "Ir para uma página",
+      selectToEdit: "Selecione para editar",
+      selectToEditHint: "Escolha algo na página para alterá-lo",
+      capture: "Capturar para a tela",
+      captureHint: "Copie parte da página para a tela para criar o design",
+      captureWholePage: "Página inteira",
+      captureVisible: "O que está na tela",
+      capturePick: "Escolher uma parte",
       theme: "Tema da visualização",
       themeLight: "Claro",
       themeDark: "Escuro",
@@ -1066,7 +1107,7 @@ export default {
       themeSystem: "Sistema",
       themeSystemHint:
         "Mostra o design como foi criado (usa a configuração do sistema)",
-      screen: "Tela",
+      screen: "Página",
       back: "Voltar",
       forward: "Avançar",
       reload: "Recarregar visualização",
@@ -1076,9 +1117,28 @@ export default {
       zoomToPreset: "Zoom para {{percent}}%",
       zoomFit: "Ajustado à tela",
       zoomFitOption: "Ajustar",
-      exit: "Sair da visualização responsiva",
-      noScreens: "Este design não tem telas para visualizar.",
-      unknownScreen: "Essa tela não faz parte deste design.",
+      noScreens: "Este design não tem páginas para visualizar.",
+      unknownScreen: "Essa página não faz parte deste design.",
+    },
+    interactCapture: {
+      unsupportedUrlPage:
+        "Selecionar e Capturar funcionam em telas HTML. Esta página é carregada de outro site, que o Design não consegue ler.",
+      noScreen: "Abra uma tela para usar Selecionar ou Capturar.",
+      notLoaded:
+        "A página ainda não terminou de carregar. Tente novamente em instantes.",
+      tooLarge:
+        "Esta página é grande demais para capturar. Tente What's on screen ou Pick a part.",
+      nothingPicked: "Selecione primeiro uma parte da página.",
+      unreadable: "Não foi possível ler a página para capturá-la.",
+      failed: "Não foi possível capturar no canvas.",
+      captured: "Capturado no canvas como {{name}}",
+      capturedPageTop:
+        "Os {{max}} px do topo de uma página de {{height}} px foram capturados no canvas como {{name}}",
+      pickPrompt: "Clique na parte da página que você quer capturar",
+      layersLoading:
+        "As camadas desta tela ainda estão carregando. Selecione novamente em instantes.",
+      noLayer: "Essa parte da página não é uma camada desta tela.",
+      pickPath: "Caminho da camada selecionada",
     },
     applyToSource: "Aplicar à origem",
     applyToSourcePath: "Aplicar à origem ({{path}})",
@@ -1136,10 +1196,16 @@ export default {
         opacity: "Opacidade",
       },
       editColor: "Editar a cor de {{name}}",
+      field: {
+        open: "Tokens",
+        detach: "Desvincular token",
+        primitives: "Primitivos de {{group}}",
+        loading: "Carregando tokens…",
+      },
     },
     import: {
       description:
-        "Traga HTML da área de transferência do Figma ou HTML independente como telas do Design.",
+        "Traga HTML da área de transferência do Figma ou HTML independente como páginas do Design.",
       figmaUrlLabel: "URL de frame ou arquivo do Figma",
       figmaUrlPlaceholder: "https://www.figma.com/design/…",
       figmaTokenLabel: "Token de acesso do Figma",
@@ -1205,10 +1271,10 @@ export default {
       figUploadImagesSkippedWarning:
         "Skipped embedded images ({{count}}) because browser uploads have a per-image limit.",
       htmlDescription:
-        "Cole ou envie HTML independente. O Design salva como uma nova tela sem injetar nesta interface.",
+        "Cole ou envie HTML independente. O Design o salva como uma nova página sem injetá-lo na interface deste editor.",
       allSupportedFiles: "Todos os arquivos compatíveis",
       githubDescription:
-        "Em breve: importe telas e componentes diretamente de um repositório.",
+        "Em breve: importe páginas e componentes diretamente de um repositório.",
       localDescription:
         "Conecte qualquer app local em execução com /visual-edit.",
       warningsToast: "Importação concluída com avisos",
@@ -1225,7 +1291,7 @@ export default {
       pasteNeedsEditAccess:
         "Você precisa de acesso de edição para colar neste design.",
       pastePartialImport:
-        "A colagem falhou e algumas telas podem ter sido criadas. Confira suas telas.",
+        "A colagem falhou e algumas páginas podem ter sido criadas. Verifique suas páginas.",
       figmaSuccess: "Colagem do Figma importada",
       htmlSuccess: "HTML importado",
       uploadSuccess: "Arquivo importado",
@@ -1272,20 +1338,22 @@ export default {
     signInToRequestAccessTitle: "Entre para solicitar acesso",
     signInToRequestAccessDescription:
       "Entre ou crie uma conta para solicitar acesso ao proprietário.",
+    designLoadFailed: "Não foi possível carregar este design.",
     accessCheckFailed: "Não foi possível verificar o acesso a este design.",
     retryAccessCheck: "Tentar novamente",
     saveAsTemplate: "Salvar como modelo…",
     saveTemplateDescription:
-      "Capture as telas, dimensões, padrões e camadas bloqueadas como um ponto de partida reutilizável.",
+      "Salve as páginas, dimensões, padrões e camadas bloqueadas atuais como ponto de partida reutilizável.",
     templateName: "Nome do modelo",
     templateDescription: "Descrição",
     templateCategory: "Categoria",
     templateSnapshotSummary:
-      "{{screens}} tela(s) · {{locks}} camada(s) bloqueada(s) serão preservadas",
+      "{{screens}} página(s) · {{locks}} camada(s) bloqueada(s) serão preservadas",
     saveTemplate: "Salvar modelo",
     templateSaved: "Modelo salvo na biblioteca",
     templateSaveFailed: "Não foi possível salvar este modelo",
     appMenu: {
+      backToDashboard: "Voltar ao painel",
       file: "Arquivo",
       preferences: "Preferências",
       newDesign: "Novo design",
@@ -1299,6 +1367,10 @@ export default {
       help: "Ajuda",
       docs: "Documentação",
       joinDiscord: "Entrar no Discord",
+    },
+    versionHistory: {
+      loadListError: "Não foi possível carregar o histórico de versões",
+      loadVersionError: "Não foi possível carregar esta versão",
     },
     fileMenu: {
       pendingEditsBlocked:
@@ -1331,7 +1403,7 @@ export default {
       comment: "Comentário",
       edit: "Editar",
       interact: "Interact",
-      screens: "Telas",
+      screens: "Páginas",
     },
     topBar: {
       modeDesign: "Design",
@@ -1342,7 +1414,7 @@ export default {
     tools: {
       move: "Move",
       frame: "Frame",
-      screen: "Screen",
+      screen: "Página",
       shapes: "Formas",
       rect: "Rectangle",
       line: "Linha",
@@ -1355,7 +1427,46 @@ export default {
       pen: "Pen",
       hand: "Hand",
       scale: "Scale",
+      askAgent: "Perguntar ao agente",
+      more: "Mais ferramentas",
       options: "Opções de {{tool}}",
+    },
+    toolHelp: {
+      move: "Selecionar, mover e redimensionar elementos",
+      hand: "Arraste para navegar pela tela",
+      scale: "Redimensionar elementos junto com tudo o que há dentro deles",
+      frame:
+        "Uma caixa que contém outros elementos, como uma seção ou um cartão",
+      screen: "Uma página inteira do seu app, no tamanho de um dispositivo",
+      rect: "Arraste para desenhar um retângulo",
+      ellipse: "Arraste para desenhar um círculo ou uma elipse",
+      line: "Arraste para desenhar uma linha reta",
+      arrow: "Arraste para desenhar uma linha com ponta de seta",
+      polygon: "Arraste para desenhar uma forma com lados retos",
+      star: "Arraste para desenhar uma estrela",
+      text: "Clique onde as palavras devem aparecer",
+      pen: "Desenhe a sua própria forma ponto a ponto",
+      askAgent:
+        "Pergunte qualquer coisa ao agente ou dê contexto da tela a ele",
+      comment:
+        "Deixe uma nota em qualquer elemento para um colega ou para o agente",
+      interact: "Use o app em execução",
+      design: "Edite na tela",
+    },
+    askAgentBar: {
+      placeholder: "Pergunte ao agente ou selecione camadas primeiro",
+      placeholderSelection_one: "O que o agente deve fazer com {{count}} item?",
+      placeholderSelection_many:
+        "O que o agente deve fazer com estes {{count}}?",
+      placeholderSelection_other:
+        "O que o agente deve fazer com estes {{count}}?",
+      moreLayers: "+{{count}}",
+      escKey: "esc",
+      onIt: "O agente está cuidando disso",
+      onItWithLayers: "O agente está cuidando disso · {{layers}}",
+      openChat: "Abrir chat",
+      sendFailed:
+        "Não foi possível enviar isso ao agente. Seu prompt voltou para a barra.",
     },
     keyboardShortcuts: {
       title: "Atalhos de teclado",
@@ -1365,7 +1476,7 @@ export default {
       categoriesLabel: "Categorias de atalhos",
       empty: "Nenhum atalho corresponde a “{{query}}”",
       codeContext: "Código",
-      screenContext: "Telas",
+      screenContext: "Página",
       nudgeAmount: {
         title: "Distância de deslocamento",
         small: "Deslocamento pequeno",
@@ -1451,8 +1562,8 @@ export default {
         enterSelection: "Seleção",
         nextSibling: "Seleção →",
         previousSibling: "← Seleção",
-        nextScreen: "Telas →",
-        previousScreen: "← Telas",
+        nextScreen: "Próxima página",
+        previousScreen: "Página anterior",
         toggleLayoutGrids: "Mostrar ou ocultar as grades de layout",
         toggleRulers: "Mostrar ou ocultar as réguas",
         nudge: "Move",
@@ -1505,10 +1616,13 @@ export default {
     duplicate: "Duplicate",
     delete: "Delete",
     view: "View",
-    returnToCurrentScreen: "Voltar à tela atual",
-    openScreenOverview: "Abrir visão geral das telas",
-    currentScreen: "Tela atual",
-    screenOverview: "Visão geral das telas",
+    returnToCurrentScreen: "Voltar à página atual",
+    openScreenOverview: "Abrir visão geral das páginas",
+    currentScreen: "Página atual",
+    viewSettingOverviewOnly: "Disponível na visão geral das páginas",
+    viewSettingPageOnly: "Disponível quando uma página está aberta",
+    layoutGrids: "Grades de layout",
+    screenOverview: "Visão geral das páginas",
     devicePreview: "Prévia do dispositivo",
     devices: {
       responsive: "Responsivo",
@@ -1538,7 +1652,7 @@ export default {
     downloadSvg: "Baixar SVG",
     downloadFigmaSvg: "Baixar para o Figma (SVG)",
     downloadZip: "Baixar ZIP",
-    downloadPdfAllScreens: "Baixar PDF (todas as telas)",
+    downloadPdfAllScreens: "Baixar PDF (todas as páginas)",
     publishApp: "Publicar app",
     exportOptions: "Opções de exportação",
     exportHtml: "Exportar HTML",
@@ -1564,7 +1678,7 @@ export default {
     addTweakControls: "Adicionar controles de ajuste",
     closeTweaks: "Fechar ajustes",
     tweaksHelp:
-      "Os ajustes são substituições visuais específicas de breakpoint e estado sobre o design base. Redefina um controle para voltar ao valor herdado.",
+      "Os ajustes são substituições visuais específicas de estado sobre o design base. Redefina um controle para voltar ao valor herdado.",
     tweaksDocs: "Saiba mais.",
     noTweakControls: "Nenhum controle de ajuste ainda.",
     extensions: "Extensões",
@@ -1608,13 +1722,14 @@ export default {
       verified: "Escrita de fonte verificada; rollback disponível",
       rollback: "Reverter",
       keep: "Manter",
-      selectorMissing: "O elemento selecionado não existe mais nesta tela.",
+      selectorMissing:
+        "O elemento selecionado não tem correspondência editável no código-fonte desta página. Se um componente o renderiza, aplique a alteração pelo agente.",
       noRenderedBox:
         "A camada selecionada não tem uma caixa renderizada, então a alteração de estilo não foi aplicada.",
       clientRenderedShell:
-        "Esta tela é renderizada no cliente, então o HTML fornecido não contém marcação do app que possa ser modificada. Peça ao agente para aplicar esta alteração ao código-fonte do componente.",
+        "Esta página é renderizada no cliente, então o HTML servido não contém marcação do app para corrigir. Peça ao agente para aplicar esta alteração ao código-fonte do componente.",
       snapshotNotLoaded:
-        "O código-fonte desta tela ainda não foi carregado, por isso a edição não foi gravada. Aguarde o carregamento da tela e tente novamente.",
+        "O código-fonte desta página ainda não carregou, então a edição não foi gravada. Aguarde a página terminar de carregar e tente novamente.",
       selectorAmbiguous:
         "Este elemento é uma de {{count}} instâncias idênticas no código-fonte, por isso a alteração não foi gravada. Peça ao agente para restringi-la a esta instância.",
       status: {
@@ -1669,18 +1784,18 @@ export default {
       leave: "Sair sem aplicar",
     },
     addLocalhostScreen: {
-      title: "Adicionar uma tela do seu app",
+      title: "Adicionar uma página do seu app",
       description:
         "Escolha uma rota para adicionar como novo quadro, ou digite um caminho.",
       searchPlaceholder: "Buscar rotas…",
       noRoutes: "Nenhuma rota encontrada",
       noDiscoveredRoutes:
-        "Nenhuma rota foi encontrada neste app. Digite um caminho para adicionar uma tela.",
+        "Nenhuma rota foi encontrada neste app. Digite um caminho para adicionar uma página.",
       useCustomPath: 'Adicionar "{{path}}"',
       viewportDesktop: "Desktop",
       viewportMobile: "Celular",
-      added: "Tela adicionada",
-      addFailed: "Não foi possível adicionar a tela",
+      added: "Página adicionada",
+      addFailed: "Não foi possível adicionar a página",
     },
     localhostConsent: {
       approvedTitle: "Aprovado — execute a edição novamente",
@@ -1766,7 +1881,7 @@ export default {
       zipCreateError: "Não foi possível criar o download ZIP",
       zipDownloaded: "ZIP baixado",
       zipExportError: "Não foi possível exportar ZIP",
-      openScreenPng: "Abra uma tela antes de exportar PNG",
+      openScreenPng: "Abra uma página antes de exportar PNG",
       pngCreateError: "Não foi possível criar o download PNG",
       pngDownloaded: "PNG baixado",
       pngCopied: "PNG copiado para a área de transferência",
@@ -1794,8 +1909,8 @@ export default {
         "A exportação está indisponível porque o renderizador não conseguiu iniciar. Tente novamente mais tarde.",
       pdfExportError: "Não foi possível exportar PDF",
       pdfDownloaded: "PDF baixado",
-      pdfAllScreensDownloaded: "PDF baixado (todas as telas)",
-      openScreenSvg: "Abra uma tela antes de exportar SVG",
+      pdfAllScreensDownloaded: "PDF baixado (todas as páginas)",
+      openScreenSvg: "Abra uma página antes de exportar SVG",
       svgDownloaded: "SVG baixado",
       svgExportError: "Não foi possível exportar SVG",
       figmaSvgCopied: "Copiado como Figma SVG",
@@ -1808,16 +1923,16 @@ export default {
         "Não foi possível copiar o SVG para a área de transferência",
       figmaSvgRenderError: "Não foi possível criar o Figma SVG",
       figmaSvgExportError: "Não foi possível exportar o Figma SVG",
-      screenDuplicated: "Tela duplicada",
-      screenDuplicateError: "Não foi possível duplicar a tela",
+      screenDuplicated: "Página duplicada",
+      screenDuplicateError: "Não foi possível duplicar a página",
       copied: "Copied",
       pasted: "Pasted",
       deleted: "Deleted",
       propsCopied: "Propriedades copiadas",
       propsPasted: "Propriedades coladas",
-      primitiveInsertFailed: "Não foi possível adicionar essa camada à tela",
+      primitiveInsertFailed: "Não foi possível adicionar essa camada à página",
       designStateLiveScreen:
-        "Estados de design não podem ser visualizados em uma tela ao vivo — o conteúdo dela é o app em execução, não um documento.",
+        "Estados de design não podem ser visualizados em uma página ao vivo: o conteúdo dela é o app em execução, não um documento.",
       layerMoveFailed: "Não foi possível mover essa camada",
       groupFillApplyFailed:
         "Não foi possível aplicar este preenchimento a todas as camadas do grupo.",
@@ -1843,12 +1958,10 @@ export default {
       undoSkippedConcurrentEdit: "Desfazer ignorado — outra pessoa moveu isso",
       redoSkippedConcurrentEdit: "Refazer ignorado — outra pessoa moveu isso",
       saveConflict:
-        "Esta tela mudou em outro lugar. Sua última edição não foi salva.",
-      versionHistoryUnavailable:
-        "O histórico de versões não está disponível para este design. Sua edição foi salva mesmo assim.",
+        "Esta página foi alterada em outro lugar. Sua última edição não foi salva.",
       removeAutoLayoutFailed: "Não foi possível remover o auto layout",
       autoLayoutScreensUnsupported:
-        "Adicionar layout automático não se aplica a telas",
+        "Adicionar layout automático não se aplica a páginas",
       booleanSubtractUnsupported:
         "Selecione retângulos ou elipses adjacentes com preenchimento sólido para subtraí-los.",
       booleanSubtractFailed: "Não foi possível subtrair essas camadas.",
@@ -1858,8 +1971,8 @@ export default {
         "Este app não expõe localizações de código ao editor, então esta camada não pode ser associada a uma linha. Peça ao agente para fazer essa alteração.",
       sourceLocationSnapshotFailed:
         "Não foi possível verificar os locais do código-fonte desta visualização.",
-      screenSourceUpdated: "Fonte da tela atualizada",
-      screenSourceUpdateFailed: "Não foi possível atualizar a fonte da tela",
+      screenSourceUpdated: "Origem da página atualizada",
+      screenSourceUpdateFailed: "Não foi possível atualizar a origem da página",
       vectorEditUnsupported:
         "A edição vetorial não está disponível para esta forma ou transformação.",
       imageUploading: "Enviando imagem…",
@@ -1873,7 +1986,7 @@ export default {
       swapFillStrokeLayeredFill:
         "Vários preenchimentos ou preenchimentos de imagem ainda não podem virar contorno",
       alignNeedsTwoLayers: "Selecione duas ou mais camadas para alinhá-las",
-      alignNeedsTwoScreens: "Selecione duas ou mais telas para alinhá-las",
+      alignNeedsTwoScreens: "Selecione duas ou mais páginas para alinhá-las",
       layoutUnmeasurable:
         "Não foi possível medir uma camada selecionada. Verifique se ela está visível no canvas e tente novamente.",
       layoutAutoLayoutChildren:
@@ -1918,15 +2031,20 @@ export default {
     toggleCommentsHide: "Ocultar comentários",
     sendTo: "Enviar para",
     sendToAgents: "Agents",
+    pasteUnavailable: "Copie uma camada ou imagem para colá-la",
+    pasteToReplaceUnavailable:
+      "Copie uma única camada ou imagem para substituir a seleção",
+    pastePropsUnavailable: "Copie as propriedades de uma camada para colá-las",
+    removeAutoLayoutUnavailable: "A seleção não usa layout automático",
     copyAgentPrompt: "Copiar prompt do agente",
   },
   layersPanel: {
     title: "Camadas",
-    screens: "Telas",
-    resizeScreens: "Redimensionar seção de telas",
-    allScreens: "Todas as telas",
+    screens: "Páginas",
+    components: "Componentes",
+    resizeScreens: "Redimensionar a seção de páginas",
     thumbnail: "Miniatura",
-    addScreen: "Adicionar tela",
+    addScreen: "Adicionar página",
     searchPlaceholder: "Buscar camadas",
     empty: "Nenhuma camada",
     noMatches: "Nenhuma camada corresponde",
@@ -1953,6 +2071,8 @@ export default {
     bringToFront: "Trazer para o topo",
     sendBackward: "Enviar para trás",
     sendToBack: "Enviar para o fundo",
+    arrangeUnavailable:
+      "Selecione uma camada em um design editável para reordená-la",
     pasteToReplace: "Colar para substituir",
     frameSelection: "Enquadrar seleção",
     flipHorizontal: "Inverter horizontalmente",
@@ -1975,7 +2095,7 @@ export default {
         "Mesmo após várias tentativas, a ponte do editor em tempo real não confirmou a conexão.",
       connectionNotConfirmed:
         "A ponte do editor em tempo real não confirmou a conexão. O servidor de desenvolvimento local ainda está em execução?",
-      permissionPromptTitle: "Conecte suas telas locais",
+      permissionPromptTitle: "Conecte suas páginas locais",
       permissionPromptDescription:
         "Para ativar a edição ao vivo, escolha Permitir no aviso do Chrome.",
       permissionPromptNoPrompt: "O aviso do Chrome não apareceu?",
@@ -1985,15 +2105,13 @@ export default {
       previewCredentialsUnavailableTitle:
         "As credenciais da pré-visualização local não estão disponíveis",
       previewCredentialsUnavailableDescription:
-        "Reconecte a conexão localhost desta tela no inspetor e tente novamente.",
+        "Reconecte a conexão localhost desta página no inspetor e tente novamente.",
       publicPreviewUnavailableDescription:
-        "Pré-visualizações do localhost não são compartilhadas com visitantes públicos. Abra este Design como colaborador para ver esta tela.",
+        "Pré-visualizações de localhost não são compartilhadas com visitantes públicos. Abra este Design como colaborador para ver esta página.",
       previewCredentialsRetry: "Tentar credenciais novamente",
     },
   },
   multiScreenCanvas: {
-    addBreakpointToAllScreens:
-      "Adicionar ponto de quebra {{label}} ({{width}}px) a todas as telas",
     preparingLiveEditor: "Preparando o editor ao vivo…",
     duplicate: "Duplicar",
     fork: "Ramificar",
@@ -2379,6 +2497,10 @@ export default {
     starterPricingPrompt:
       "Uma página de preços com três planos, alternância mensal/anual, listas de funcionalidades e o plano recomendado em destaque.",
     designPromptTitle: "Vamos criar seu primeiro design",
+    designNextPromptTitle: "O que você quer criar agora?",
+    designSomethingNewPromptTitle: "Vamos criar algo novo",
+    designTodayPromptTitle: "O que vamos criar hoje?",
+    designNextAppPromptTitle: "Vamos dar vida ao seu próximo app",
     recent: "Recentes",
     browseAllTemplates: "Ver todos",
     connectBuilderIo: "Usar Builder.io",
@@ -2532,10 +2654,10 @@ export default {
     openDesign: "Abrir Design",
     templatesCta: "Ver modelos",
     previewLabel: "Previa local",
-    layoutLabel: "Layout de tela pronto para salvar",
+    layoutLabel: "Layout da página pronto para salvar",
   },
   templatesPage: {
-    previewEmpty: "Este modelo não contém telas para visualizar.",
+    previewEmpty: "Este modelo não tem páginas para visualizar.",
     loading: "Carregando modelos",
     title: "Modelos",
     description:
@@ -2599,8 +2721,8 @@ export default {
     commentsTab: "Comentários · {{count}}",
     commentsTitle: "Comentários da revisão",
     commentNumber: "Comentário da revisão {{count}}",
-    thisScreen: "Esta tela",
-    allScreens: "Todas as telas",
+    thisScreen: "Esta página",
+    allScreens: "Todas as páginas",
     signInToComment: "Entre para comentar",
     panelTitle: "Feedback",
     placeholder: "Deixe seu feedback…",
@@ -2754,7 +2876,7 @@ export default {
         permission: "Você não tem mais acesso de edição",
         threadUnavailable: "Esta conversa não está mais aberta",
         targetChanged: "O design mudou enquanto o agente trabalhava",
-        applyUnavailable: "Um agente não pode editar esta tela",
+        applyUnavailable: "Um agente não pode editar esta página",
         applyIncomplete:
           "O design foi editado, mas a conversa não foi resolvida. Revise a alteração.",
         cancelledAfterEdit:

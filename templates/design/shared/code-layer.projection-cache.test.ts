@@ -4,6 +4,8 @@ import {
   buildCodeLayerProjection,
   clearCodeLayerProjectionCache,
   resolveCodeLayerTarget,
+  pinCodeLayerDocuments,
+  releaseCodeLayerEditor,
   type CodeLayerSource,
 } from "./code-layer";
 
@@ -45,6 +47,34 @@ describe("code layer projection cache", () => {
     ).toBe(first);
   });
 
+  it("releases the final editor's projection after teardown", async () => {
+    pinCodeLayerDocuments("last", [{ html: SCREEN }]);
+    const first = buildCodeLayerProjection(SCREEN);
+    releaseCodeLayerEditor("last");
+    await Promise.resolve();
+    const reopened = buildCodeLayerProjection(SCREEN);
+    expect(reopened).not.toBe(first);
+    expect(reopened).toEqual(first);
+  });
+
+  it("keeps projections across pin changes, peer editors and synchronous remounts", async () => {
+    const first = buildCodeLayerProjection(SCREEN);
+    pinCodeLayerDocuments("current", [{ html: SCREEN }]);
+    pinCodeLayerDocuments("current", [{ html: SCREEN + " " }]);
+    pinCodeLayerDocuments("peer", [{ html: SCREEN }]);
+    releaseCodeLayerEditor("current");
+    await Promise.resolve();
+    expect(buildCodeLayerProjection(SCREEN)).toBe(first);
+    releaseCodeLayerEditor("peer");
+    pinCodeLayerDocuments("next", [{ html: SCREEN }]);
+    await Promise.resolve();
+    expect(buildCodeLayerProjection(SCREEN)).toBe(first);
+    releaseCodeLayerEditor("next");
+    pinCodeLayerDocuments("next", [{ html: SCREEN }]);
+    await Promise.resolve();
+    expect(buildCodeLayerProjection(SCREEN)).toBe(first);
+  });
+
   it("projects a new version of the screen afresh", () => {
     const first = buildCodeLayerProjection(SCREEN, { source: SOURCE });
     const edited = SCREEN.replace("Revenue", "Bookings");
@@ -55,6 +85,18 @@ describe("code layer projection cache", () => {
     expect(next.nodes.find((node) => node.tag === "h1")?.textSnippet).toBe(
       "Bookings",
     );
+  });
+
+  it("reuses later layers when an edit preserves their source offsets", () => {
+    const previous = buildCodeLayerProjection(SCREEN, { source: SOURCE });
+    const edited = SCREEN.replace("Revenue", "Balance");
+    const next = buildCodeLayerProjection(edited, { source: SOURCE });
+    const last = previous.nodes.find((node) => node.textSnippet === "7");
+
+    expect(last).toBeDefined();
+    expect(next.nodes[next.nodes.length - 1]).toBe(last);
+    clearCodeLayerProjectionCache();
+    expect(next).toEqual(buildCodeLayerProjection(edited, { source: SOURCE }));
   });
 
   it("resolves the same layer for a selector on every lookup", () => {

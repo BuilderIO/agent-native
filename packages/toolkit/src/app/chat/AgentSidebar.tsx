@@ -36,6 +36,8 @@ import {
 } from "@agent-native/core/client/agent-chat";
 import {
   AGENT_SIDEBAR_WIDTH_STEP,
+  getAgentSidebarOpenPreferenceKey,
+  SIDEBAR_OPEN_PREFERENCE_CHANGE_EVENT,
   snapAgentSidebarWidth,
 } from "@agent-native/core/client/agent-sidebar-state";
 import { injectedAgentNativeConfig } from "@agent-native/core/client/app-config";
@@ -252,6 +254,8 @@ const EXPECTED_CANCELLATION_REASONS = new Set([
   "navigation-superseded",
 ]);
 
+const claimedPerAppToggleEvents = new WeakSet<Event>();
+
 function postPerAppChatSidebarStateToEmbeddedFrames(open: boolean): void {
   const message = buildAppChatSidebarStateMessage(open);
   for (const frame of document.querySelectorAll("iframe")) {
@@ -275,6 +279,8 @@ export interface AgentSidebarProps {
   dynamicSuggestions?: AssistantChatProps["dynamicSuggestions"];
   composerToolbarSlot?: AssistantChatProps["composerToolbarSlot"];
   composerSlot?: AssistantChatProps["composerSlot"];
+  composerHeaderSlot?: AssistantChatProps["composerHeaderSlot"];
+  hiddenComposerContextItemKeys?: AssistantChatProps["hiddenComposerContextItemKeys"];
   composerContextProvider?: AssistantChatProps["composerContextProvider"];
   onComposerTextChange?: AssistantChatProps["onComposerTextChange"];
   imageModelMenu?: AssistantChatProps["imageModelMenu"];
@@ -400,6 +406,8 @@ export function AgentSidebar({
   dynamicSuggestions,
   composerToolbarSlot,
   composerSlot,
+  composerHeaderSlot,
+  hiddenComposerContextItemKeys,
   composerContextProvider,
   onComposerTextChange,
   imageModelMenu,
@@ -626,6 +634,25 @@ export function AgentSidebar({
     },
     [enabled, setOpenCurrent, sidebarOpenStorageKey],
   );
+  useEffect(() => {
+    if (!isPerAppChatSidebar) return;
+    const key = getAgentSidebarOpenPreferenceKey(sidebarOpenStorageKey);
+    const handleSharedOpen = (event: Event) => {
+      const detail = (event as CustomEvent<{ key?: unknown; open?: unknown }>)
+        .detail;
+      if (detail.key !== key || typeof detail.open !== "boolean") return;
+      if (openRef.current !== detail.open) setOpenCurrent(detail.open);
+    };
+    window.addEventListener(
+      SIDEBAR_OPEN_PREFERENCE_CHANGE_EVENT,
+      handleSharedOpen,
+    );
+    return () =>
+      window.removeEventListener(
+        SIDEBAR_OPEN_PREFERENCE_CHANGE_EVENT,
+        handleSharedOpen,
+      );
+  }, [isPerAppChatSidebar, setOpenCurrent, sidebarOpenStorageKey]);
   const autoOpen = useCallback(() => {
     if (openRef.current) return;
     setEntryAnimated(true);
@@ -1399,6 +1426,10 @@ export function AgentSidebar({
     if (!enabled) return;
     const toggleHandler = (event: Event) => {
       if (!shouldHandleAgentSidebarToggle(event, toggleScopeId)) return;
+      if (isPerAppChatSidebar) {
+        if (claimedPerAppToggleEvents.has(event)) return;
+        claimedPerAppToggleEvents.add(event);
+      }
       const focusOnOpen =
         (event as CustomEvent<{ focus?: unknown }>).detail?.focus === true;
       const sidebarIsOpen = isPerAppChatHosted
@@ -1473,6 +1504,7 @@ export function AgentSidebar({
     frameSidebarOpen,
     enabled,
     isPerAppChatHosted,
+    isPerAppChatSidebar,
     open,
     perAppChatState.open,
     setOpenPersisted,
@@ -1836,6 +1868,8 @@ export function AgentSidebar({
           suggestionPlacement="context-chips"
           composerToolbarSlot={composerToolbarSlot}
           composerSlot={composerSlot}
+          composerHeaderSlot={composerHeaderSlot}
+          hiddenComposerContextItemKeys={hiddenComposerContextItemKeys}
           // A host's tab opens the chat without taking focus from the tab.
           {...(hostedPanel
             ? {

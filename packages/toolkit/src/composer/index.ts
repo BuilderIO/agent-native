@@ -75,6 +75,7 @@ export {
   sameComposerDraft,
   type ComposerDraftSnapshot,
   type ComposerEnterKey,
+  type ComposerFocusOptions,
   type ComposerEnterSubmitMode,
   type ComposerSubmitIntent,
   type ComposerSubmitStart,

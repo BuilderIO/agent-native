@@ -168,7 +168,14 @@ interface DesignListResult {
 }
 
 const DESIGN_PAGE_SIZE = 50;
+const DESIGN_SEARCH_MAX_LENGTH = 200;
 const HOME_TEMPLATE_LIMIT = 8;
+const RETURNING_DESIGN_PROMPT_TITLES = [
+  "home.designNextPromptTitle",
+  "home.designSomethingNewPromptTitle",
+  "home.designTodayPromptTitle",
+  "home.designNextAppPromptTitle",
+] as const;
 
 export default function Index() {
   const t = useT();
@@ -179,10 +186,13 @@ export default function Index() {
   const isSaveTemplateGettingStarted =
     searchParams.get("gettingStarted") === "save-template";
   const queryClient = useQueryClient();
-  const [search, setSearch] = useState("");
-  const [designFilter, setDesignFilter] = useState<DesignFilter>(
-    () => readStoredDesignFilter() ?? "mine",
-  );
+  const urlSearch = searchParams.get("search") ?? "";
+  const lastUrlSearchRef = useRef(urlSearch);
+  const [search, setSearch] = useState(urlSearch);
+  const [designFilter, setDesignFilter] = useState<DesignFilter>(() => {
+    const stored = readStoredDesignFilter() ?? "mine";
+    return urlSearch.trim() && stored === "mine" ? "all" : stored;
+  });
   const [page, setPage] = useState(1);
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
@@ -217,6 +227,8 @@ export default function Index() {
   const [newDesignMode] = useState<"design" | "app">("design");
   const [renameId, setRenameId] = useState<string | null>(null);
   const [renameDraft, setRenameDraft] = useState("");
+  const renameOriginalTitleRef = useRef("");
+  const renameInputRef = useRef<HTMLInputElement>(null);
 
   useLayoutEffect(() => {
     const unsubscribe = subscribeToDesignHomeLibraryTab((tab) => {
@@ -279,7 +291,7 @@ export default function Index() {
     new Map<string, { key: string; id: string }>(),
   );
 
-  const normalizedSearch = search.trim();
+  const normalizedSearch = search.trim().slice(0, DESIGN_SEARCH_MAX_LENGTH);
   const listDesignsParams = useMemo(
     () => ({
       page,
@@ -326,6 +338,18 @@ export default function Index() {
     compact: "true",
     includePreview: "false",
   });
+  const [returningPromptTitle] = useState(() => {
+    const utcDay = Math.floor(Date.now() / 86_400_000);
+    return (
+      RETURNING_DESIGN_PROMPT_TITLES[
+        utcDay % RETURNING_DESIGN_PROMPT_TITLES.length
+      ] ?? RETURNING_DESIGN_PROMPT_TITLES[0]
+    );
+  });
+  const homePromptTitle =
+    ownedDesignsSummary.isSuccess && ownedDesignsSummary.data.totalCount === 0
+      ? "home.designTodayPromptTitle"
+      : returningPromptTitle;
   const hasSearchResultsSection = normalizedSearch.length > 0;
   const revealRecentSearch = useCallback(() => {
     homeLibraryTabWasSelectedRef.current = true;
@@ -379,7 +403,9 @@ export default function Index() {
   const deleteMutation = useActionMutation("delete-design", {
     errorNotification: "shared",
   });
-  const duplicateMutation = useActionMutation("duplicate-design");
+  const duplicateMutation = useActionMutation("duplicate-design", {
+    errorNotification: "shared",
+  });
   const updateMutation = useActionMutation("update-design", {
     errorNotification: "shared",
   });
@@ -585,6 +611,17 @@ export default function Index() {
   const totalPages = Math.max(1, designsData?.totalPages ?? 1);
 
   useEffect(() => {
+    setSelectedDesignIds((current) => {
+      if (current.size === 0) return current;
+      const visibleIds = new Set(designs.map((design) => design.id));
+      const next = new Set(
+        Array.from(current).filter((id) => visibleIds.has(id)),
+      );
+      return next.size === current.size ? current : next;
+    });
+  }, [designs]);
+
+  useEffect(() => {
     if (!designsData || page <= totalPages) return;
     setPage(totalPages);
     setSelectedDesignIds(new Set());
@@ -650,14 +687,38 @@ export default function Index() {
     });
   }, [designs]);
 
-  const handleSearchChange = useCallback((query: string) => {
-    setSearch(query);
-    if (query.trim()) setHomeSection("recent");
+  const handleSearchChange = useCallback(
+    (query: string) => {
+      setSearch(query);
+      if (query.trim()) setHomeSection("recent");
+      setPage(1);
+      setSelectedDesignIds((current) =>
+        current.size === 0 ? current : new Set(),
+      );
+      lastUrlSearchRef.current = query;
+      const next = new URLSearchParams(searchParams);
+      if (query) next.set("search", query);
+      else next.delete("search");
+      if (next.toString() !== searchParams.toString()) {
+        setSearchParams(next, { replace: true });
+      }
+    },
+    [searchParams, setSearchParams],
+  );
+
+  useEffect(() => {
+    if (lastUrlSearchRef.current === urlSearch) return;
+    lastUrlSearchRef.current = urlSearch;
+    setSearch(urlSearch);
+    if (urlSearch.trim()) {
+      setDesignFilter((current) => (current === "mine" ? "all" : current));
+    }
+    if (urlSearch.trim()) setHomeSection("recent");
     setPage(1);
     setSelectedDesignIds((current) =>
       current.size === 0 ? current : new Set(),
     );
-  }, []);
+  }, [urlSearch]);
 
   const handleDesignFilterChange = useCallback(
     (next: "all" | "mine" | "shared") => {
@@ -1154,6 +1215,8 @@ export default function Index() {
 
   const handleDuplicate = useCallback(
     (id: string) => {
+      if (newDesignHandoffPending) return;
+      setNewDesignHandoffPending(true);
       duplicateMutation.mutate({ id } as any, {
         onSuccess: (data: any) => {
           void queryClient.invalidateQueries({
@@ -1161,14 +1224,23 @@ export default function Index() {
           });
           if (data?.id) {
             void navigate(`/design/${data.id}`);
+          } else {
+            setNewDesignHandoffPending(false);
           }
+        },
+        onError: () => {
+          setNewDesignHandoffPending(false);
+          void queryClient.invalidateQueries({
+            queryKey: ["action", "list-designs"],
+          });
         },
       });
     },
-    [duplicateMutation, queryClient, navigate],
+    [duplicateMutation, newDesignHandoffPending, queryClient, navigate],
   );
 
   const startRename = useCallback((design: Design) => {
+    renameOriginalTitleRef.current = design.title;
     setRenameId(design.id);
     setRenameDraft(design.title);
   }, []);
@@ -1177,8 +1249,9 @@ export default function Index() {
     if (!renameId) return;
     const id = renameId;
     const next = renameDraft.trim();
-    setRenameId(null);
     if (!next) return;
+    setRenameId(null);
+    if (next === renameOriginalTitleRef.current) return;
 
     userRenamedDesignIdsRef.current.add(id);
 
@@ -1232,6 +1305,7 @@ export default function Index() {
         placeholder={t("home.searchPlaceholder")}
         aria-label={t("home.searchPlaceholder")}
         data-home-search="true"
+        maxLength={DESIGN_SEARCH_MAX_LENGTH}
         className="h-9 w-full pe-3 ps-8"
       />
     </div>
@@ -1241,7 +1315,7 @@ export default function Index() {
       {newDesignHandoffPending ? <NewDesignHandoffOverlay /> : null}
       {homeContext.dialogs}
       <PromptHome
-        title={t("home.designPromptTitle")}
+        title={t(homePromptTitle)}
         focusComposer={focusComposer}
         connectionAttached={agentEngine.state !== "configured"}
         connection={
@@ -1395,7 +1469,8 @@ export default function Index() {
           </div>
         }
       >
-        {accessibleDesignsSummary.isError ? (
+        {accessibleDesignsSummary.isError &&
+        !(homeSection === "recent" && isError) ? (
           <QueryErrorState
             onRetry={() => void accessibleDesignsSummary.refetch()}
             retrying={accessibleDesignsSummary.isFetching}
@@ -1457,7 +1532,12 @@ export default function Index() {
                   <DesignRecentSkeleton />
                 ) : isError ? (
                   <QueryErrorState
-                    onRetry={() => void refetch()}
+                    onRetry={() => {
+                      void refetch();
+                      if (accessibleDesignsSummary.isError) {
+                        void accessibleDesignsSummary.refetch();
+                      }
+                    }}
                     retrying={isFetching}
                   />
                 ) : designs.length === 0 ? (
@@ -1622,7 +1702,7 @@ export default function Index() {
                                   onClick={() =>
                                     setTimeout(() => setDeleteId(design.id))
                                   }
-                                  className="text-destructive focus:text-destructive"
+                                  variant="destructive"
                                 >
                                   <IconTrash />
                                   {t("home.delete")}
@@ -1729,14 +1809,19 @@ export default function Index() {
           if (!open) setRenameId(null);
         }}
       >
-        <AlertDialogContent>
+        <AlertDialogContent
+          onOpenAutoFocus={(event) => {
+            event.preventDefault();
+            renameInputRef.current?.select();
+          }}
+        >
           <AlertDialogHeader>
             <AlertDialogTitle>{t("home.renameDesign")}</AlertDialogTitle>
           </AlertDialogHeader>
           <Input
+            ref={renameInputRef}
             value={renameDraft}
             onChange={(e) => setRenameDraft(e.target.value)}
-            autoFocus
             onKeyDown={(e) => {
               if (e.key === "Enter") {
                 e.preventDefault();
@@ -1813,14 +1898,12 @@ function SearchEmptyState() {
   return (
     <div
       aria-live="polite"
-      className="flex flex-col items-center justify-center min-h-[60vh] text-center"
+      className="rounded-xl bg-card p-6 text-center text-sm text-muted-foreground"
     >
-      <h2 className="text-xl font-semibold text-foreground mb-2">
+      <h2 className="mb-1 font-medium text-foreground">
         {t("home.searchNoResultsTitle")}
       </h2>
-      <p className="text-sm text-muted-foreground max-w-sm mb-6 leading-relaxed">
-        {t("home.searchNoResultsDescription")}
-      </p>
+      <p>{t("home.searchNoResultsDescription")}</p>
     </div>
   );
 }

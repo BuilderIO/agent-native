@@ -7,9 +7,12 @@ import type {
   PreviewBuilderSourceReviewRequest,
   PreviewBuilderSourceReviewResponse,
 } from "../shared/api.js";
+import { createBuilderSourceTiming } from "./_builder-source-timings.js";
 import {
   builderReviewDocumentScope,
+  builderReviewFirstDocumentIds,
   getContentDatabaseSourceSnapshotForReview,
+  isReviewableBuilderChangeSet,
   resolveDatabaseForSourceMutation,
 } from "./_database-source-utils.js";
 import {
@@ -72,12 +75,19 @@ export default defineAction({
       .describe(
         "Review only this many pages and list the rest in remainingDocumentIds; 0 lists a whole-source review's pages without reviewing any, unless a change has no page, when the whole source is reviewed",
       ),
+    quickStart: z
+      .boolean()
+      .optional()
+      .describe(
+        "With scope all and a batchSize above 0, review the first pages whose body changed, without working out field edits from the rows or listing the rest; reviews none when a saved change is pending. List the rest after with batchSize 0",
+      ),
   }),
   http: { method: "GET" },
   readOnly: true,
   run: async (
     args: PreviewBuilderSourceReviewRequest,
   ): Promise<PreviewBuilderSourceReviewResponse> => {
+    const timing = createBuilderSourceTiming("preview_builder_source_review");
     const database = await resolveDatabaseForSourceMutation(args);
     if (!database) throw new Error("Database not found.");
     await assertAccess("document", database.documentId, "editor");
@@ -95,8 +105,38 @@ export default defineAction({
     const bodyComparison = args.bodyComparison ?? "blocks";
     let reviewDocumentIds =
       args.scope === "selected" ? args.documentIds : undefined;
-    if (args.batchSize !== undefined && args.scope !== "selected") {
-      const scope = await builderReviewDocumentScope(database, args.sourceId);
+    const quickStartBatchSize =
+      args.quickStart && args.scope !== "selected" ? (args.batchSize ?? 0) : 0;
+    if (quickStartBatchSize > 0) {
+      const first = await timing.measure("scope", () =>
+        builderReviewFirstDocumentIds(
+          database,
+          args.sourceId,
+          quickStartBatchSize,
+        ),
+      );
+      if (!first || first.sourceType !== "builder-cms") {
+        fail("Attach a Builder CMS source before reviewing updates.", {
+          errorCode: "builder_source_missing",
+          statusCode: 412,
+        });
+      }
+      if (first.documentIds.length === 0) {
+        return {
+          sourceId: first.sourceId,
+          sourceTable: first.sourceTable,
+          changeSetIds: [],
+          review: null,
+          bodyComparison,
+          documentIds: [],
+          timings: timing.finish(),
+        };
+      }
+      reviewDocumentIds = first.documentIds;
+    } else if (args.batchSize !== undefined && args.scope !== "selected") {
+      const scope = await timing.measure("scope", () =>
+        builderReviewDocumentScope(database, args.sourceId),
+      );
       if (!scope || scope.lightweight.sourceType !== "builder-cms") {
         fail("Attach a Builder CMS source before reviewing updates.", {
           errorCode: "builder_source_missing",
@@ -112,24 +152,33 @@ export default defineAction({
           bodyComparison,
           documentIds: [],
           remainingDocumentIds: [],
+          timings: timing.finish(),
         };
       }
       if (scope.documentIds) {
+        const reviewableChangeSetIds = new Set(scope.reviewableChangeSetIds);
         const priorityByDocumentId = new Map<string, number>();
+        const rejectedDocumentIds = new Set<string>();
         for (const changeSet of scope.lightweight.changeSets) {
           if (!changeSet.documentId) continue;
+          if (changeSet.state === "rejected") {
+            rejectedDocumentIds.add(changeSet.documentId);
+          }
+          if (!reviewableChangeSetIds.has(changeSet.id)) continue;
           const priority = reviewPreparePriority(changeSet, scope.lightweight);
           const known = priorityByDocumentId.get(changeSet.documentId);
           if (known === undefined || priority < known) {
             priorityByDocumentId.set(changeSet.documentId, priority);
           }
         }
+        const priorityOf = (documentId: string) =>
+          priorityByDocumentId.get(documentId) ??
+          (rejectedDocumentIds.has(documentId) ? 100 : 99);
         reviewDocumentIds = scope.documentIds
           .map((documentId, index) => ({ documentId, index }))
           .sort(
             (left, right) =>
-              (priorityByDocumentId.get(left.documentId) ?? 99) -
-                (priorityByDocumentId.get(right.documentId) ?? 99) ||
+              priorityOf(left.documentId) - priorityOf(right.documentId) ||
               left.index - right.index,
           )
           .map((entry) => entry.documentId);
@@ -142,22 +191,25 @@ export default defineAction({
             bodyComparison,
             documentIds: [],
             remainingDocumentIds: reviewDocumentIds,
+            timings: timing.finish(),
           };
         }
       }
     }
     let remainingDocumentIds: string[] | undefined;
-    if (args.batchSize && reviewDocumentIds) {
+    if (args.batchSize && reviewDocumentIds && quickStartBatchSize === 0) {
       remainingDocumentIds = reviewDocumentIds.slice(args.batchSize);
       reviewDocumentIds = reviewDocumentIds.slice(0, args.batchSize);
     }
 
     const blocksCheckDocumentIds = new Set<string>();
-    const source = await getContentDatabaseSourceSnapshotForReview(
-      database,
-      args.sourceId,
-      reviewDocumentIds,
-      { builderBodyComparison: bodyComparison, blocksCheckDocumentIds },
+    const source = await timing.measure("snapshot", () =>
+      getContentDatabaseSourceSnapshotForReview(
+        database,
+        args.sourceId,
+        reviewDocumentIds,
+        { builderBodyComparison: bodyComparison, blocksCheckDocumentIds },
+      ),
     );
     if (!source || source.sourceType !== "builder-cms") {
       throw new Error("Attach a Builder CMS source before reviewing updates.");
@@ -167,14 +219,7 @@ export default defineAction({
       ? new Set(reviewDocumentIds)
       : null;
     const allReviewableChanges = source.changeSets.filter((changeSet) => {
-      if (
-        changeSet.direction !== "outbound" ||
-        (changeSet.state !== "pending_push" &&
-          changeSet.state !== "staged_revision" &&
-          changeSet.state !== "approved")
-      ) {
-        return false;
-      }
+      if (!isReviewableBuilderChangeSet(changeSet)) return false;
       return (
         !reviewDocumentIdSet ||
         (!!changeSet.documentId &&
@@ -188,10 +233,10 @@ export default defineAction({
           reviewPreparePriority(right, source),
       )
       .slice(0, BUILDER_SOURCE_REVIEW_PREPARE_LIMIT);
-    const authoritativeSource = await withAuthoritativeBuilderTargetRows({
-      source,
-      changeSets,
-    });
+    const authoritativeSource = await timing.measure("targets", () =>
+      withAuthoritativeBuilderTargetRows({ source, changeSets }),
+    );
+    const payloadStartedAt = timing.start();
     const review =
       changeSets.length > 0
         ? withoutBodyPayloads(
@@ -205,6 +250,7 @@ export default defineAction({
       review.totalRowCount = allReviewableChanges.length;
       review.preparedRowLimit = changeSets.length;
     }
+    timing.record("payload", payloadStartedAt);
 
     return {
       sourceId: source.id,
@@ -222,6 +268,7 @@ export default defineAction({
             ),
           }
         : {}),
+      timings: timing.finish(),
     };
   },
 });

@@ -9,7 +9,7 @@ import {
 import { DESIGN_TOKEN_IMPORT_MAX_TOTAL_BYTES } from "../shared/design-token-import-limits";
 import { e2eBaseURL } from "./base-url";
 import { FIXTURE_HTML } from "./global-setup";
-import { gotoEditor } from "./helpers";
+import { gotoEditor, postUiAction } from "./helpers";
 
 let designId: string;
 let baseURLForActions: string;
@@ -79,7 +79,9 @@ test.beforeAll(async ({ request }, workerInfo) => {
 
 test.afterAll(async ({ request }) => {
   if (!designId) return;
-  await postAction(request, "delete-design", { id: designId }).catch(() => {});
+  await postUiAction(request, baseURLForActions, "delete-design", {
+    id: designId,
+  }).catch(() => {});
 });
 
 test.beforeEach(async ({ page }) => {
@@ -89,7 +91,7 @@ test.beforeEach(async ({ page }) => {
 test("token file import continues after an oversized selection", async ({
   page,
 }) => {
-  await page.getByRole("button", { name: "Tokens", exact: true }).click();
+  await page.getByRole("tab", { name: "Library", exact: true }).click();
   await page
     .getByRole("button", { name: "Import tokens", exact: true })
     .click();
@@ -130,7 +132,7 @@ test("token file import continues after an oversized selection", async ({
 test("DTCG JSON import updates the token list and shows success feedback", async ({
   page,
 }) => {
-  await page.getByRole("button", { name: "Tokens", exact: true }).click();
+  await page.getByRole("tab", { name: "Library", exact: true }).click();
   await page
     .getByRole("button", { name: "Import tokens", exact: true })
     .click();

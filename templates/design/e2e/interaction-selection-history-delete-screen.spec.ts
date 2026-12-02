@@ -1069,6 +1069,9 @@ test("failed Screen deletion keeps the explicit Screen target for retry", async 
   await page.keyboard.press("Delete");
   await expect.poll(() => deleteTargets.length).toBe(1);
   expect(deleteTargets[0]).toEqual([secondId]);
+  await expect(
+    page.locator('[data-sonner-toast][data-type="error"]'),
+  ).toHaveCount(1);
   await expect(layerRow(page, "Second")).toHaveCount(1);
   await expect(blueBoxRow).toHaveAttribute("aria-selected", "true");
 
@@ -1278,14 +1281,16 @@ test("a newer sidebar Screen selection survives failed Screen deletion settlemen
     const homeSidebarRow = page
       .locator("[data-screen-row]")
       .filter({ hasText: "Home" });
-    const allScreensRow = page.locator('button[title="All screens"]');
+    const currentPageRow = page.locator(
+      '[data-screen-row][aria-current="page"]',
+    );
     await homeSidebarRow.click();
     await expect.poll(() => selectedScreenIds(page)).toEqual([homeId]);
-    await expect(allScreensRow).toHaveAttribute("aria-current", "page");
+    await expect(currentPageRow).toHaveCount(0);
     releaseFirstDelete();
 
     await expect.poll(() => selectedScreenIds(page)).toEqual([homeId]);
-    await expect(allScreensRow).toHaveAttribute("aria-current", "page");
+    await expect(currentPageRow).toHaveCount(0);
     await expect(
       page.locator("[data-screen-row]").filter({ hasText: "Second" }),
     ).toHaveCount(1);

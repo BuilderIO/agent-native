@@ -39,6 +39,7 @@ import {
   type ReviewMentionOption,
   type ReviewThread,
 } from "@agent-native/toolkit/app/review";
+import { restoreCanvasImageUrls } from "@shared/canvas-image-url";
 import { canvasToScreenPoint, screenToCanvasPoint } from "@shared/canvas-math";
 import type { NodeRewriteTarget } from "@shared/node-rewrite";
 import {
@@ -950,6 +951,8 @@ function reviewAgentAttachments(attachments: readonly ReviewCommentImage[]) {
 const WORKING_AREA_CHROME_SELECTOR =
   '[data-design-chrome-region="left-shell"], [data-design-chrome-region="right-panel"], [data-design-chrome-region="top-bar"]';
 const BOTTOM_TOOLBAR_SELECTOR = "[data-design-bottom-toolbar]";
+const BOTTOM_CHROME_SELECTOR = `${BOTTOM_TOOLBAR_SELECTOR}, [data-design-ask-agent-bar]`;
+const CAMERA_SETTLE_RESCAN_MS = 150;
 // The Pin comment tool, which the label cannot find: it is translated.
 const COMMENT_TOOL_SELECTOR = `${BOTTOM_TOOLBAR_SELECTOR} [data-design-toolbar-group="comment"] button`;
 const MAIN_SURFACE_SELECTOR =
@@ -1045,16 +1048,19 @@ function reviewVisibleRegion(canvas: HTMLElement): ReviewVisibleRegion {
           bottom: window.innerHeight,
         },
   );
-  const toolbar = document
-    .querySelector(BOTTOM_TOOLBAR_SELECTOR)
-    ?.getBoundingClientRect();
-  return {
-    ...area,
-    bottomNotch:
-      toolbar && toolbar.width > 0 && toolbar.height > 0
-        ? { left: toolbar.left, right: toolbar.right, top: toolbar.top }
-        : null,
-  };
+  let bottomNotch: ReviewVisibleRegion["bottomNotch"] = null;
+  document.querySelectorAll(BOTTOM_CHROME_SELECTOR).forEach((element) => {
+    const rect = element.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    bottomNotch = bottomNotch
+      ? {
+          left: Math.min(bottomNotch.left, rect.left),
+          right: Math.max(bottomNotch.right, rect.right),
+          top: Math.min(bottomNotch.top, rect.top),
+        }
+      : { left: rect.left, right: rect.right, top: rect.top };
+  });
+  return { ...area, bottomNotch };
 }
 
 export function ReviewCanvasPins({
@@ -1241,6 +1247,9 @@ export function ReviewCanvasPins({
   const [frameNodeGeometry, setFrameNodeGeometry] = useState<
     Record<string, ReviewFrameNodeGeometry>
   >({});
+  const [frameSelectorGeometry, setFrameSelectorGeometry] = useState<
+    Record<string, ReviewFrameNodeGeometry>
+  >({});
   const [hoverTarget, setHoverTarget] = useState<ReviewHoverTarget | null>(
     null,
   );
@@ -1373,16 +1382,28 @@ export function ReviewCanvasPins({
         const element =
           nodeElement ??
           (parsed.selector ? selectorElement(canvas, parsed.selector) : null);
+        const nodeGeometry = nodeId ? frameNodeGeometry[nodeId] : undefined;
+        const frameGeometry = element
+          ? nodeElement
+            ? nodeGeometry
+            : undefined
+          : (nodeGeometry ??
+            (parsed.selector
+              ? frameSelectorGeometry[parsed.selector]
+              : undefined));
         const point = relativeElementCanvasPoint(
           canvas,
           element,
           parsed.relativePoint,
-          nodeElement && nodeId ? frameNodeGeometry[nodeId] : undefined,
+          frameGeometry,
         );
         if (point) {
           return {
             point,
-            source: nodeElement ? ("node" as const) : ("selector" as const),
+            source:
+              nodeElement || (!element && nodeGeometry)
+                ? ("node" as const)
+                : ("selector" as const),
           };
         }
       }
@@ -1399,6 +1420,7 @@ export function ReviewCanvasPins({
       boardGeometry,
       canvas,
       frameNodeGeometry,
+      frameSelectorGeometry,
       optimisticAnchors,
       screenAnchorId,
       targetId,
@@ -1657,71 +1679,12 @@ export function ReviewCanvasPins({
 
   useEffect(() => {
     if (!canvas) return;
-    let animationFrame = 0;
-    const resizeObserver = new ResizeObserver(() => bump());
-    // Chrome that mounted after the last pass is picked up on the next bump.
-    const observeChrome = () => {
-      document
-        .querySelectorAll(
-          `${WORKING_AREA_CHROME_SELECTOR}, ${BOTTOM_TOOLBAR_SELECTOR}`,
-        )
-        .forEach((region) => resizeObserver.observe(region));
-      const surface = canvas.closest(MAIN_SURFACE_SELECTOR);
-      if (surface) resizeObserver.observe(surface);
-    };
-    const bump = () => {
-      if (animationFrame) return;
-      animationFrame = window.requestAnimationFrame(() => {
-        animationFrame = 0;
-        observeChrome();
-        setLayoutTick((current) => current + 1);
-      });
-    };
-    resizeObserver.observe(canvas);
-    const iframe = canvas.querySelector<HTMLIFrameElement>(
-      "iframe[data-design-preview-iframe]",
-    );
-    if (iframe) resizeObserver.observe(iframe);
-    const frameShell = canvas.closest<HTMLElement>("[data-frame-shell]");
-    if (frameShell) resizeObserver.observe(frameShell);
-    observeChrome();
-    const layoutOwners = new Set<HTMLElement>();
-    for (const owner of [
-      canvas.querySelector<HTMLElement>("[data-multi-screen-canvas-world]"),
-      canvas.closest<HTMLElement>("[data-multi-screen-canvas-world]"),
-      frameShell,
-    ]) {
-      if (owner) layoutOwners.add(owner);
-    }
-    const mutationObservers = [...layoutOwners].map((owner) => {
-      const observer = new MutationObserver(bump);
-      observer.observe(owner, {
-        attributes: true,
-        attributeFilter: ["style"],
-      });
-      return observer;
-    });
-    window.addEventListener("resize", bump);
-    window.addEventListener("scroll", bump, { capture: true, passive: true });
-    iframe?.addEventListener("load", bump);
-    return () => {
-      if (animationFrame) window.cancelAnimationFrame(animationFrame);
-      resizeObserver.disconnect();
-      mutationObservers.forEach((observer) => observer.disconnect());
-      window.removeEventListener("resize", bump);
-      window.removeEventListener("scroll", bump, true);
-      iframe?.removeEventListener("load", bump);
-    };
-  }, [canvas]);
-
-  useEffect(() => {
-    if (!canvas) return;
-    const iframe = canvas.querySelector<HTMLIFrameElement>(
-      "iframe[data-design-preview-iframe]",
-    );
-    if (!iframe) return;
     const handleMessage = (event: MessageEvent) => {
-      if (event.source !== iframe.contentWindow || !event.data) return;
+      const iframe = canvas.querySelector<HTMLIFrameElement>(
+        "iframe[data-design-preview-iframe]",
+      );
+      if (!iframe || event.source !== iframe.contentWindow || !event.data)
+        return;
       if (event.data.type === "agent-native:review-layout") {
         setLayoutTick((current) => current + 1);
         return;
@@ -1882,6 +1845,54 @@ export function ReviewCanvasPins({
       "*",
     );
   }, [anchoredNodeIds, canvas, layoutTick, targetId]);
+
+  const selectorOnlyAnchors = useMemo(() => {
+    const anchors = new Map<string, string | null>();
+    for (const thread of threads) {
+      const parsed = parseReviewAnchor(thread.root.anchor);
+      if (parsed?.selector && parsed.relativePoint) {
+        anchors.set(parsed.selector, parsed.nodeId ?? null);
+      }
+    }
+    return [...anchors].sort(([left], [right]) => left.localeCompare(right));
+  }, [threads]);
+
+  useEffect(() => {
+    const iframe = canvas?.querySelector<HTMLIFrameElement>(
+      "iframe[data-design-preview-iframe]",
+    );
+    const missing = selectorOnlyAnchors
+      .filter(([, nodeId]) => !nodeId || !frameNodeGeometry[nodeId])
+      .map(([selector]) => selector);
+    if (!iframe?.contentWindow || iframe.contentDocument || !missing.length) {
+      setFrameSelectorGeometry((current) =>
+        Object.keys(current).length > 0 ? {} : current,
+      );
+      return;
+    }
+    const callbacks = frameCallbacksRef.current;
+    const correlationIds = missing.map((selector) => {
+      const correlationId = crypto.randomUUID();
+      callbacks.set(correlationId, (payload) => {
+        const box = frameBoxFromPayload(payload);
+        setFrameSelectorGeometry((current) => {
+          if (!box) {
+            if (!(selector in current)) return current;
+            const next = { ...current };
+            delete next[selector];
+            return next;
+          }
+          return { ...current, [selector]: box };
+        });
+      });
+      iframe.contentWindow?.postMessage(
+        { type: "agent-native:review-selector-rects", correlationId, selector },
+        "*",
+      );
+      return correlationId;
+    });
+    return () => correlationIds.forEach((id) => callbacks.delete(id));
+  }, [canvas, frameNodeGeometry, selectorOnlyAnchors]);
 
   useEffect(() => {
     if (
@@ -2195,6 +2206,7 @@ export function ReviewCanvasPins({
     setActiveThreadId(null);
     setExpandedClusterKey(null);
     setFrameNodeGeometry({});
+    setFrameSelectorGeometry({});
     setOptimisticAnchors({});
     setOptimisticUnread({});
     migratedBoardAnchorIdsRef.current.clear();
@@ -2358,7 +2370,12 @@ export function ReviewCanvasPins({
         return;
       }
       const correlationId = crypto.randomUUID();
+      const frameX =
+        (clientX - iframeRect.left) * (iframe.clientWidth / iframeRect.width);
+      const frameY =
+        (clientY - iframeRect.top) * (iframe.clientHeight / iframeRect.height);
       frameCallbacksRef.current.set(correlationId, (payload) => {
+        const hitBox = frameBoxFromPayload(payload);
         const nodeId =
           typeof payload.nodeId === "string" ? payload.nodeId : undefined;
         const targetSelector =
@@ -2425,6 +2442,22 @@ export function ReviewCanvasPins({
           ) {
             if (!sourceSelectorKeepsIdentity) delete anchor.relativePoint;
           }
+          if (
+            !anchor.relativePoint &&
+            (anchor.nodeId || anchor.selector) &&
+            hitBox &&
+            hitBox.rect.width > 0 &&
+            hitBox.rect.height > 0
+          ) {
+            anchor.relativePoint = {
+              xPct: clampPercent(
+                ((frameX - hitBox.rect.left) / hitBox.rect.width) * 100,
+              ),
+              yPct: clampPercent(
+                ((frameY - hitBox.rect.top) / hitBox.rect.height) * 100,
+              ),
+            };
+          }
           const metadata = { ...current.metadata };
           if (nodeFoundById) delete metadata.targetSelector;
           else if (anchorSelector) metadata.targetSelector = anchorSelector;
@@ -2448,12 +2481,8 @@ export function ReviewCanvasPins({
         {
           type: "agent-native:review-anchor-at-point",
           correlationId,
-          x:
-            (clientX - iframeRect.left) *
-            (iframe.clientWidth / iframeRect.width),
-          y:
-            (clientY - iframeRect.top) *
-            (iframe.clientHeight / iframeRect.height),
+          x: frameX,
+          y: frameY,
         },
         "*",
       );
@@ -2806,7 +2835,7 @@ export function ReviewCanvasPins({
         const submission = formatNodeRepromptSubmission({
           ...pending,
           subtreeHtml: isRenderedElement(element)
-            ? element.outerHTML
+            ? restoreCanvasImageUrls(element.outerHTML, window.location.origin)
             : undefined,
         });
         const delivery = await sendToDesignAgentChatAndConfirm(
@@ -2980,6 +3009,107 @@ export function ReviewCanvasPins({
   useEffect(() => {
     if (!planeMounted) clearHoverNode();
   }, [clearHoverNode, planeMounted]);
+
+  const rendersNothing =
+    hidden ||
+    !canvas ||
+    (!active &&
+      !draftPin &&
+      !deleteCandidate &&
+      !threads.some((thread) => thread.root.anchor));
+  useEffect(() => {
+    if (!rendersNothing) setLayoutTick((current) => current + 1);
+  }, [rendersNothing]);
+  useEffect(() => {
+    if (!canvas || rendersNothing) return;
+    let animationFrame = 0;
+    const resizeObserver = new ResizeObserver(() => bump());
+    const watchedRegions = new Set<Element>();
+    const observeChrome = (rescan: boolean) => {
+      if (rescan || [...watchedRegions].some((region) => !region.isConnected)) {
+        watchedRegions.clear();
+        document
+          .querySelectorAll(
+            `${WORKING_AREA_CHROME_SELECTOR}, ${BOTTOM_CHROME_SELECTOR}`,
+          )
+          .forEach((region) => {
+            watchedRegions.add(region);
+            resizeObserver.observe(region);
+          });
+      }
+      const surface = canvas.closest(MAIN_SURFACE_SELECTOR);
+      if (surface) resizeObserver.observe(surface);
+    };
+    let rescanChrome = false;
+    const innerWorld = canvas.querySelector<HTMLElement>(
+      "[data-multi-screen-canvas-world]",
+    );
+    let lastPlacement: string | null = null;
+    const bump = (cameraOnly = false) => {
+      if (!cameraOnly) rescanChrome = true;
+      if (animationFrame) return;
+      animationFrame = window.requestAnimationFrame(() => {
+        animationFrame = 0;
+        const rescan = rescanChrome;
+        observeChrome(rescan);
+        rescanChrome = false;
+        const rect = canvas.getBoundingClientRect();
+        const placement = `${rect.left},${rect.top},${rect.width},${rect.height},${innerWorld?.style.transform ?? ""}`;
+        if (cameraOnly && !rescan && placement === lastPlacement) return;
+        lastPlacement = placement;
+        setLayoutTick((current) => current + 1);
+      });
+    };
+    let settleTimer: number | null = null;
+    const bumpCamera = () => {
+      bump(true);
+      if (settleTimer !== null) window.clearTimeout(settleTimer);
+      settleTimer = window.setTimeout(() => {
+        settleTimer = null;
+        bump();
+      }, CAMERA_SETTLE_RESCAN_MS);
+    };
+    resizeObserver.observe(canvas);
+    const iframe = canvas.querySelector<HTMLIFrameElement>(
+      "iframe[data-design-preview-iframe]",
+    );
+    if (iframe) resizeObserver.observe(iframe);
+    const frameShell = canvas.closest<HTMLElement>("[data-frame-shell]");
+    if (frameShell) resizeObserver.observe(frameShell);
+    observeChrome(true);
+    const layoutOwners = new Set<HTMLElement>();
+    for (const owner of [
+      canvas.querySelector<HTMLElement>("[data-multi-screen-canvas-world]"),
+      canvas.closest<HTMLElement>("[data-multi-screen-canvas-world]"),
+      frameShell,
+    ]) {
+      if (owner) layoutOwners.add(owner);
+    }
+    const mutationObservers = [...layoutOwners].map((owner) => {
+      const observer = new MutationObserver(bumpCamera);
+      observer.observe(owner, {
+        attributes: true,
+        attributeFilter: ["style"],
+      });
+      return observer;
+    });
+    const bumpResize = () => bump();
+    window.addEventListener("resize", bumpResize);
+    window.addEventListener("scroll", bumpCamera, {
+      capture: true,
+      passive: true,
+    });
+    iframe?.addEventListener("load", bumpResize);
+    return () => {
+      if (animationFrame) window.cancelAnimationFrame(animationFrame);
+      if (settleTimer !== null) window.clearTimeout(settleTimer);
+      resizeObserver.disconnect();
+      mutationObservers.forEach((observer) => observer.disconnect());
+      window.removeEventListener("resize", bumpResize);
+      window.removeEventListener("scroll", bumpCamera, true);
+      iframe?.removeEventListener("load", bumpResize);
+    };
+  }, [canvas, rendersNothing]);
 
   if (hidden || !canvas) return null;
   if (

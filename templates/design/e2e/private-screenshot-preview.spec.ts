@@ -252,7 +252,7 @@ test("renders an authorized private replay image in the opaque presentation fram
       .locator("iframe[data-design-preview-iframe]")
       .first();
     await expect(screen).toBeVisible({ timeout: 45_000 });
-    await viewerPage.keyboard.press("ArrowRight");
+    await expect(screen).not.toHaveAttribute("title", /__board__\.html$/);
     await viewerPage.keyboard.press("ArrowRight");
     await expect(screen).toHaveAttribute("title", /index\.html$/);
     expect(await screen.getAttribute("sandbox")).not.toContain(
@@ -286,7 +286,8 @@ test("renders an authorized private replay image in the opaque presentation fram
     expect(new URL(screenshotResponseUrl!).searchParams.get("designId")).toBe(
       designId,
     );
-    expect(screenshotResponsePaths).toEqual([screenshotPath]);
+    // oracle-change: the journey screen before index.html shows the same capture, so each page fetches it once; the unused candidate must still never load
+    expect([...new Set(screenshotResponsePaths)]).toEqual([screenshotPath]);
     expect(
       viewerFailures,
       "the viewer's presentation reported failures",

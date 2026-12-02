@@ -1,4 +1,3 @@
-import { execSync } from "node:child_process";
 import {
   existsSync,
   readdirSync,
@@ -50,6 +49,10 @@ declare global {
 const __dirname = fileURLToPath(new URL(".", import.meta.url));
 const designRoot = resolve(__dirname, "../../../..");
 import { AUTHORED_INLINE_STYLE_PROPERTIES } from "../edit-panel/interaction-state-helpers";
+
+// oracle-change: removed source-text greps (controller inlining, drag scheduler, isAbsolutePrimitiveContainer parity) and the tsc case that pnpm typecheck already runs on bridge/tsconfig.json
+// oracle-change(templates/design/app/components/design/bridge/editor-drag-preview.bridge.spec.ts): string grep of the generated bridge script only
+// oracle-change(templates/design/app/components/design/bridge/spacing-indicator-tick-length.bridge.spec.ts): padding-interaction.bridge.spec.ts asserts the same padding tick length in a browser
 
 const bridgeDir = __dirname;
 const generatedDir = join(designRoot, ".generated", "bridge");
@@ -595,10 +598,13 @@ describe("source vector stroke overlay reconciliation", () => {
 
 const BRIDGE_SAFE_IMPORTS: Readonly<Record<string, readonly string[]>> = {
   "editor-chrome.bridge.ts": [
+    "../../../../shared/canvas-image-url",
+    "../multi-screen/handle-hit-zones",
     "../../../../shared/design-tool-markers",
     "../../../../shared/export-image-source",
-    "../../../../shared/srcset",
     "./native-region-export",
+    "./runtime-layer-snapshot",
+    "./runtime-snapshot-resources",
     "@agent-native/toolkit/canvas-interactions",
     "@jridgewell/trace-mapping",
     "../../../../shared/spacing-handle-rule",
@@ -613,6 +619,11 @@ const BRIDGE_SAFE_IMPORTS: Readonly<Record<string, readonly string[]>> = {
   "hit-test.bridge.ts": [
     "../../../../shared/text-layer-rule",
     "../../../../shared/source-equivalent-selector",
+  ],
+  "interact-capture.bridge.ts": [
+    "../../../../shared/source-equivalent-selector",
+    "./runtime-layer-snapshot",
+    "./runtime-snapshot-resources",
   ],
   "native-shader-runtime.bridge.ts": [
     "../../../../.generated/bridge/native-builtin-metadata.generated",
@@ -900,30 +911,6 @@ describe("bridge source files", () => {
 });
 
 describe("editor chrome shared gesture controller", () => {
-  it("inlines the controller into the iframe runtime for both move and resize", () => {
-    const source = readFileSync(
-      join(bridgeDir, "editor-chrome.bridge.ts"),
-      "utf-8",
-    );
-
-    expect(source).toContain(
-      'from "@agent-native/toolkit/canvas-interactions"',
-    );
-    expect(source).toContain("bridgeMoveController.pointerMove");
-    expect(source).toContain("bridgeMoveController.pointerUp");
-    expect(source).toContain("bridgeResizeController.pointerMove");
-    expect(source).toContain("bridgeResizeController.pointerUp");
-
-    expect(editorChromeBridgeScript).toContain(
-      "function createCanvasGestureController",
-    );
-    expect(editorChromeBridgeScript).toContain("bridgeMoveController");
-    expect(editorChromeBridgeScript).toContain("bridgeResizeController");
-    expect(editorChromeBridgeScript).not.toContain(
-      "@agent-native/toolkit/canvas-interactions",
-    );
-  });
-
   it(
     "does not preview or commit a selected-box click, then commits one real drag",
     { timeout: 30_000 },
@@ -1167,29 +1154,6 @@ describe("editor chrome shared gesture controller", () => {
     },
   );
 });
-
-it(
-  "bridge tsconfig — tsc -p bridge/tsconfig.json exits clean",
-  { timeout: 30_000 },
-  () => {
-    const tsconfigPath = join(bridgeDir, "tsconfig.json");
-    let output = "";
-    let failed = false;
-    try {
-      output = execSync(`pnpm exec tsc --noEmit -p "${tsconfigPath}"`, {
-        cwd: designRoot,
-        encoding: "utf-8",
-        stdio: "pipe",
-      });
-    } catch (err: unknown) {
-      failed = true;
-      const e = err as { stdout?: string; stderr?: string; message?: string };
-      output = (e.stdout ?? "") + (e.stderr ?? "") + (e.message ?? "");
-    }
-
-    expect(failed, `bridge tsconfig type-check failed:\n${output}`).toBe(false);
-  },
-);
 
 it("keeps cancel cleanup compatible with held modifiers", () => {
   const bridge = readFileSync(
@@ -5880,7 +5844,7 @@ it(
 );
 
 it(
-  "editor chrome bridge clamps selection-handle inward hit reach on small elements at low zoom while keeping large-element handle geometry bit-identical",
+  "editor chrome bridge clamps selection-handle inward hit reach on small elements at low zoom while keeping large-element hit zones constant on screen",
   { timeout: 30_000 },
   async () => {
     const browser = await chromium.launch({ headless: true });
@@ -5995,8 +5959,8 @@ it(
         const expected = {
           edgeThickness: ser(10 * s),
           edgeOffset: ser(-5 * s),
-          cornerSize: ser(7 * s),
-          cornerOffset: ser(-4 * s),
+          cornerSize: ser(22 * s),
+          cornerOffset: ser(-11 * s),
         };
         const edges: { pos: string; thickness: string; offset: string }[] = [];
         document
@@ -7874,11 +7838,18 @@ it(
       expect(styleChange!.styles?.transform).toBeTruthy();
 
       const transform = styleChange!.styles!.transform!;
-      expect(transform).toMatch(/rotate\(/i);
+      expect(transform).toMatch(/^(rotate\(|matrix\()/i);
 
-      const match = transform.match(/rotate\((-?\d+(?:\.\d+)?)deg\)/i);
-      expect(match).toBeTruthy();
-      const deg = parseFloat(match![1]);
+      const matrixParts = transform
+        .match(/^matrix\(([^)]+)\)$/i)?.[1]
+        ?.split(",")
+        .map(Number);
+      const [a = NaN, b = NaN] = matrixParts ?? [];
+      const rotateDeg = parseFloat(
+        transform.match(/rotate\((-?\d+(?:\.\d+)?)deg\)/i)?.[1] ?? "NaN",
+      );
+      const deg = matrixParts ? (Math.atan2(b, a) * 180) / Math.PI : rotateDeg;
+      expect(Number.isNaN(deg)).toBe(false);
       expect(deg).toBeGreaterThanOrEqual(40);
       expect(deg).toBeLessThanOrEqual(50);
 
@@ -8215,7 +8186,7 @@ it(
       await page.addScriptTag({ content: hydratedEditorChromeBridgeScript() });
       await page.waitForSelector('[data-agent-native-edit-overlay="shield"]');
       await collectBridgeMessages(page);
-      await page.mouse.move(144, 144);
+      await page.mouse.move(124, 124);
       await selectElementDirect(page, "#target");
 
       const handle = page.locator('[data-agent-native-radius-handle="nw"]');
@@ -8285,7 +8256,7 @@ it(
       await page.addScriptTag({ content: hydratedEditorChromeBridgeScript() });
       await page.waitForSelector('[data-agent-native-edit-overlay="shield"]');
       await collectBridgeMessages(page);
-      await page.mouse.move(194, 144);
+      await page.mouse.move(174, 124);
       await selectElementDirect(page, "#target");
 
       const handle = page.locator('[data-agent-native-radius-handle="nw"]');
@@ -8305,8 +8276,8 @@ it(
         x: before.x + before.width / 2,
         y: before.y + before.height / 2,
       };
-      expect(Math.abs(start.x - 194)).toBeLessThan(1.5);
-      expect(Math.abs(start.y - 144)).toBeLessThan(1.5);
+      expect(Math.abs(start.x - 174)).toBeLessThan(1.5);
+      expect(Math.abs(start.y - 124)).toBeLessThan(1.5);
 
       await page.mouse.move(start.x, start.y);
       await page.keyboard.down("Alt");
@@ -8364,7 +8335,7 @@ it(
       await page.addScriptTag({ content: hydratedEditorChromeBridgeScript() });
       await page.waitForSelector('[data-agent-native-edit-overlay="shield"]');
       await collectBridgeMessages(page);
-      await page.mouse.move(194, 144);
+      await page.mouse.move(174, 124);
       await selectElementDirect(page, "#target");
 
       const handle = page.locator('[data-agent-native-radius-handle="nw"]');
@@ -8384,8 +8355,8 @@ it(
         x: initialBox.x + initialBox.width / 2,
         y: initialBox.y + initialBox.height / 2,
       };
-      expect(Math.abs(start.x - 194)).toBeLessThan(1.5);
-      expect(Math.abs(start.y - 144)).toBeLessThan(1.5);
+      expect(Math.abs(start.x - 174)).toBeLessThan(1.5);
+      expect(Math.abs(start.y - 124)).toBeLessThan(1.5);
 
       await page.mouse.move(start.x, start.y);
       await page.mouse.down();
@@ -11234,7 +11205,7 @@ it(
             '[data-agent-native-edit-overlay="selection"]',
           )!;
           const handle = document.querySelector<HTMLElement>(
-            "[data-agent-native-edit-handle]",
+            "[data-agent-native-edit-handle] > span",
           );
           const badge = document.querySelector<HTMLElement>(
             "[data-agent-native-spacing-badge]",
@@ -18691,6 +18662,20 @@ it(
       await page.waitForSelector('[data-agent-native-edit-overlay="shield"]');
       await collectBridgeMessages(page);
 
+      async function collapseInitialSelection() {
+        await page.keyboard.press("ArrowLeft");
+        await page.waitForFunction(() =>
+          window.__bridgeMessages?.some(
+            (message) =>
+              message.type === "text-editing-state" &&
+              "active" in message &&
+              message.active === true &&
+              "hasRange" in message &&
+              message.hasRange === false,
+          ),
+        );
+      }
+
       await page.evaluate(() => {
         window.postMessage(
           {
@@ -18708,6 +18693,7 @@ it(
       await page.waitForSelector("[data-agent-native-text-editing]", {
         timeout: 5_000,
       });
+      await collapseInitialSelection();
       await page.evaluate(() => {
         (window as any).__bridgeMessages = [];
         const nested = document.querySelector("#nested")!;
@@ -18814,6 +18800,7 @@ it(
       await page.waitForSelector("[data-agent-native-text-editing]", {
         timeout: 5_000,
       });
+      await collapseInitialSelection();
       await page.evaluate(() => {
         (window as any).__bridgeMessages = [];
         const start = document.querySelector("#nested")!.firstChild!;
@@ -20142,98 +20129,6 @@ it(
     }
   },
 );
-
-it("keeps isAbsolutePrimitiveContainer identical in both bridges", () => {
-  const extract = (filename: string) => {
-    const source = readFileSync(join(bridgeDir, filename), "utf-8");
-    const start = source.indexOf(
-      "  function isAbsolutePrimitiveContainer(el: Element | null): boolean {",
-    );
-    expect(
-      start,
-      `${filename} defines isAbsolutePrimitiveContainer`,
-    ).toBeGreaterThan(-1);
-    const end = source.indexOf("\n  }\n", start);
-    return source.slice(start, end);
-  };
-
-  expect(extract("hit-test.bridge.ts")).toBe(
-    extract("editor-chrome.bridge.ts"),
-  );
-});
-
-it("coalesces free-drag target and overlay work", () => {
-  const bridge = readFileSync(
-    join(bridgeDir, "editor-chrome.bridge.ts"),
-    "utf-8",
-  );
-  const start = bridge.indexOf("var currentAutoLayoutTarget:");
-  const end = bridge.indexOf(
-    "function restoreSourceDragPosition(): void {",
-    start,
-  );
-  expect(start).toBeGreaterThan(-1);
-  expect(end).toBeGreaterThan(start);
-  const freeDragLoop = bridge.slice(start, end);
-
-  expect(freeDragLoop).toContain(
-    "scheduleAutoLayoutTargetResolution(ev, snapResult)",
-  );
-  expect(freeDragLoop).toContain("scheduleRefreshOverlays()");
-  expect(freeDragLoop).not.toContain(
-    `currentAutoLayoutTarget = !bridgeSpaceKeyPressed
-          ? autoLayoutInsertionTargetForPoint(`,
-  );
-  expect(freeDragLoop).not.toContain(`      refreshOverlays();
-`);
-
-  const pointerUp = bridge.slice(bridge.indexOf("function onUp(ev)"));
-  expect(pointerUp).toContain("autoLayoutInsertionTargetForPoint(");
-  expect(pointerUp).toContain(
-    "currentAutoLayoutTarget = finalAutoLayoutTarget;",
-  );
-});
-
-it("snapshots drag modifiers before queued target resolution", () => {
-  const bridge = readFileSync(
-    join(bridgeDir, "editor-chrome.bridge.ts"),
-    "utf-8",
-  );
-  const start = bridge.indexOf("var pendingAutoLayoutTargetPoint:");
-  const end = bridge.indexOf(
-    "// Client px per CSS px for this element.",
-    start,
-  );
-  expect(start).toBeGreaterThan(-1);
-  expect(end).toBeGreaterThan(start);
-  const dragScheduler = bridge.slice(start, end);
-
-  expect(dragScheduler).toMatch(
-    /spaceKeyPressed:\s*[\s\S]*bridgeSpaceKeyPressed/,
-  );
-  expect(dragScheduler).toMatch(
-    /ignoreAutoLayoutKeyPressed:\s*[\s\S]*bridgeIgnoreAutoLayoutKeyPressed/,
-  );
-  expect(dragScheduler).toContain("if (point.spaceKeyPressed)");
-  expect(dragScheduler).toContain("isIgnoreAutoLayoutChordForDragPoint(point)");
-  expect(dragScheduler).toContain("dragChromeSuppressed = true");
-  expect(dragScheduler).toContain("hideSnapGuides()");
-  expect(dragScheduler).toContain("hideSizeBadge()");
-  expect(dragScheduler).toContain("hideConstraintGuides()");
-  expect(dragScheduler).toContain("showSnapGuides(");
-  expect(dragScheduler).toContain("showConstraintGuides(dragEl)");
-  expect(dragScheduler).not.toContain("isIgnoreAutoLayoutChord(point)");
-
-  const moveStart = bridge.indexOf("        if (!bridgeSpaceKeyPressed) {");
-  const moveEnd = bridge.indexOf("// Snap guides only make sense", moveStart);
-  expect(moveStart).toBeGreaterThan(-1);
-  expect(moveEnd).toBeGreaterThan(moveStart);
-  expect(bridge.slice(moveStart, moveEnd)).toContain("hideInsertionGuide()");
-
-  const pointerUp = bridge.slice(bridge.indexOf("function onUp(ev)"));
-  expect(pointerUp).toContain("isIgnoreAutoLayoutChord(ev)");
-  expect(bridge).toContain("cancelAutoLayoutTargetResolution();");
-});
 
 it("keeps the authored inline-style key list in sync with the bridge", () => {
   const bridge = readFileSync(

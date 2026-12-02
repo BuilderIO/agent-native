@@ -1,5 +1,58 @@
 # @agent-native/agentkit
 
+## 0.237.1
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.237.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.236.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.235.1
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- d70dc40: Switch workspace and `agent-native typecheck` CLI typechecking to native `tsgo` when available, falling back to `tsc`.
+
+## 0.235.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.234.0
+
+### Patch Changes
+
+- e466d90: Keep a chat alive when it reconnects after its run moved on: the client and event stream now skip events from a run other than the subscribed one, and reconnecting from a sequence the server already pruned resumes from the earliest retained event instead of failing with `run_stream_failed`.
+- Release all public npm packages with a patch version bump.
+
+## 0.233.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.232.0
+
+### Patch Changes
+
+- 6facea0: Keep the Thinking indicator visible after a chat message appears while its run is starting, including when a queued message starts immediately.
+- 4163448: Define typed action suggestions and receipts so hosts can execute the specific action a user selects.
+- Release all public npm packages with a patch version bump.
+- 88dad0f: Keep a stopped chat reply's text the same live and after reload: Stop tells the server the last part of the reply the browser showed, the server saves the reply only up to there, and a run whose Stop reached another server still saves its reply.
+
 ## 0.231.0
 
 ### Patch Changes

@@ -17,6 +17,7 @@ import type {
   checkboxGroupProps,
   checkboxProps,
   codeProps,
+  colorSwatchProps,
   comboboxPopupProps,
   comboboxProps,
   contextMenuItemProps,
@@ -24,6 +25,7 @@ import type {
   dataListProps,
   dialogPopupProps,
   drawerProps,
+  fontPickerProps,
   gridSizePickerProps,
   headingProps,
   iconButtonProps,
@@ -186,7 +188,7 @@ export interface BlockquoteOwnProps {
   /**
    * Font weight, one of the weight tokens.
    */
-  weight?: "light" | "regular" | "medium" | "semibold" | "bold";
+  weight?: "light" | "regular" | "medium" | "strong" | "semibold" | "bold";
   /**
    * Truncates to one line with an ellipsis.
    * @default false
@@ -349,7 +351,7 @@ export interface CodeOwnProps {
   /**
    * Font weight, one of the weight tokens.
    */
-  weight?: "light" | "regular" | "medium" | "semibold" | "bold";
+  weight?: "light" | "regular" | "medium" | "strong" | "semibold" | "bold";
   /**
    * Truncates to one line with an ellipsis.
    * @default false
@@ -368,6 +370,18 @@ export interface CodeOwnProps {
    * @default false
    */
   highContrast?: boolean;
+}
+
+export interface ColorSwatchOwnProps {
+  /**
+   * Control height: sm is 20px, md is 24px.
+   * @default "md"
+   */
+  size?: "sm" | "md";
+  /**
+   * Overrides the theme's corner radius for this component.
+   */
+  radius?: "none" | "small" | "medium" | "large" | "full";
 }
 
 export interface ComboboxPopupOwnProps {
@@ -456,6 +470,22 @@ export interface DrawerOwnProps {
   side?: "top" | "right" | "bottom" | "left";
 }
 
+export interface FontPickerOwnProps {
+  /**
+   * How the component applies its color.
+   * @default "surface"
+   */
+  variant?: "surface" | "soft";
+  /**
+   * The scale the component draws from. Unset, it inherits the nearest color, and the theme's accent at the root.
+   */
+  color?: "accent" | "gray" | "danger" | "warning" | "success" | "info";
+  /**
+   * Overrides the theme's corner radius for this component.
+   */
+  radius?: "none" | "small" | "medium" | "large" | "full";
+}
+
 export interface GridSizePickerOwnProps {
   /**
    * How the component applies its color.
@@ -482,7 +512,7 @@ export interface HeadingOwnProps {
    * A named text style: its size, line height, letter spacing, weight and family. `size` and `weight` override it.
    * @default "title-large"
    */
-  textStyle?: "display" | "headline" | "title-large" | "title" | "title-small" | "body-large" | "body" | "body-small" | "label-large" | "label" | "label-small" | "caption" | "code";
+  textStyle?: "display" | "headline" | "title-large" | "title" | "title-small" | "body-large" | "body" | "body-small" | "label-large" | "label" | "label-strong" | "label-small" | "caption" | "code";
   /**
    * A step of the type scale, overriding the text style's.
    */
@@ -490,7 +520,7 @@ export interface HeadingOwnProps {
   /**
    * Font weight, one of the weight tokens.
    */
-  weight?: "light" | "regular" | "medium" | "semibold" | "bold";
+  weight?: "light" | "regular" | "medium" | "strong" | "semibold" | "bold";
   /**
    * Text alignment.
    */
@@ -632,7 +662,7 @@ export interface LinkOwnProps {
   /**
    * Font weight, one of the weight tokens.
    */
-  weight?: "light" | "regular" | "medium" | "semibold" | "bold";
+  weight?: "light" | "regular" | "medium" | "strong" | "semibold" | "bold";
   /**
    * Trims the leading above the first line, below the last, or both, so text sits flush with its box.
    */
@@ -1069,7 +1099,7 @@ export interface TextComponentOwnProps {
   /**
    * A named text style: its size, line height, letter spacing, weight and family. `size` and `weight` override it; unset, it inherits.
    */
-  textStyle?: "display" | "headline" | "title-large" | "title" | "title-small" | "body-large" | "body" | "body-small" | "label-large" | "label" | "label-small" | "caption" | "code";
+  textStyle?: "display" | "headline" | "title-large" | "title" | "title-small" | "body-large" | "body" | "body-small" | "label-large" | "label" | "label-strong" | "label-small" | "caption" | "code";
   /**
    * A step of the type scale; unset, it inherits.
    */
@@ -1077,7 +1107,7 @@ export interface TextComponentOwnProps {
   /**
    * Font weight, one of the weight tokens.
    */
-  weight?: "light" | "regular" | "medium" | "semibold" | "bold";
+  weight?: "light" | "regular" | "medium" | "strong" | "semibold" | "bold";
   /**
    * Text alignment.
    */
@@ -1212,6 +1242,7 @@ export type PropTypesMatchDefinitions = [
   Expect<Equal<CheckboxGroupOwnProps, PropsOf<typeof checkboxGroupProps>>>,
   Expect<Equal<CheckboxOwnProps, PropsOf<typeof checkboxProps>>>,
   Expect<Equal<CodeOwnProps, PropsOf<typeof codeProps>>>,
+  Expect<Equal<ColorSwatchOwnProps, PropsOf<typeof colorSwatchProps>>>,
   Expect<Equal<ComboboxPopupOwnProps, PropsOf<typeof comboboxPopupProps>>>,
   Expect<Equal<ComboboxOwnProps, PropsOf<typeof comboboxProps>>>,
   Expect<Equal<ContextMenuItemOwnProps, PropsOf<typeof contextMenuItemProps>>>,
@@ -1221,6 +1252,7 @@ export type PropTypesMatchDefinitions = [
   Expect<Equal<DataListOwnProps, PropsOf<typeof dataListProps>>>,
   Expect<Equal<DialogPopupOwnProps, PropsOf<typeof dialogPopupProps>>>,
   Expect<Equal<DrawerOwnProps, PropsOf<typeof drawerProps>>>,
+  Expect<Equal<FontPickerOwnProps, PropsOf<typeof fontPickerProps>>>,
   Expect<Equal<GridSizePickerOwnProps, PropsOf<typeof gridSizePickerProps>>>,
   Expect<Equal<HeadingOwnProps, PropsOf<typeof headingProps>>>,
   Expect<Equal<IconButtonOwnProps, PropsOf<typeof iconButtonProps>>>,

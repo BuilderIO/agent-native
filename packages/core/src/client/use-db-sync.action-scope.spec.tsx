@@ -10,10 +10,17 @@ import {
   useDbSync,
 } from "./use-db-sync.js";
 
-function SyncProbe({ queryClient }: { queryClient: QueryClient }) {
+function SyncProbe({
+  queryClient,
+  resourceType,
+}: {
+  queryClient: QueryClient;
+  resourceType?: string;
+}) {
   useDbSync({
     queryClient: queryClient as never,
     sseUrl: false,
+    resourceType,
     realtime: { reason: "test resource-scoped action invalidation" },
     interval: 50,
     fallbackInterval: 50,
@@ -59,6 +66,7 @@ describe("useDbSync action-event invalidation scope", () => {
   async function syncEvents(
     client: QueryClient,
     events: Array<Record<string, unknown>>,
+    resourceType?: string,
   ) {
     vi.stubGlobal(
       "fetch",
@@ -71,7 +79,9 @@ describe("useDbSync action-event invalidation scope", () => {
     containers.push(container);
     vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
     await act(async () => {
-      root.render(<SyncProbe queryClient={client} />);
+      root.render(
+        <SyncProbe queryClient={client} resourceType={resourceType} />,
+      );
       await Promise.resolve();
     });
     await act(async () => {
@@ -243,14 +253,16 @@ describe("useDbSync action-event invalidation scope", () => {
     expect(invalidatedActionNames(client)).toEqual(["list-designs"]);
   });
 
-  it("invalidates every action query for an action event that names no resource", async () => {
+  it("invalidates every action query for an untagged event in a resource-scoped subscription", async () => {
     const client = new QueryClient();
     cacheActionQuery(client, "list-designs", ["design"]);
     cacheActionQuery(client, "list-documents", ["document"]);
 
-    await syncEvents(client, [
-      { version: 1, source: "action", type: "change", key: "create-project" },
-    ]);
+    await syncEvents(
+      client,
+      [{ version: 1, source: "action", type: "change", key: "create-project" }],
+      "design",
+    );
 
     expect(invalidatedActionNames(client)).toEqual([
       "list-designs",

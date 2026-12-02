@@ -10,6 +10,7 @@ import type {
 } from "./github-source";
 import type { NfmFidelityReport } from "./nfm";
 import type {
+  DocumentPropertyOption,
   DocumentPropertyOptions,
   DocumentPropertyType,
   DocumentPropertyValue,
@@ -167,6 +168,7 @@ export interface DocumentUpdateRequest {
   editorSnapshotTitle?: string;
   editorSnapshotTitleBase?: string;
   editorSnapshotContent?: string;
+  editorBlockIds?: { shape: string; idsByPath: Record<string, string> };
   description?: string;
   icon?: IconValue | string | null;
   isFavorite?: boolean;
@@ -224,6 +226,7 @@ export interface ContentNavigationPathEntry {
   databaseId: string | null;
   databaseDocumentId: string | null;
   isFavorite: boolean;
+  canMove?: boolean;
   /**
    * Whether the Files tree draws children under this page, by the rule its
    * own navigation row follows. Absent outside a Files database.
@@ -339,6 +342,7 @@ export interface DocumentProperty {
   definition: DocumentPropertyDefinition;
   value: DocumentPropertyValue;
   editable: boolean;
+  sourceWriteback?: boolean;
   blocksField?: BlocksFieldIdentity;
   /**
    * Relation properties only: the linked rows this viewer may see, in value
@@ -392,11 +396,8 @@ export interface DocumentPropertiesResponse {
   canManageSchema?: boolean;
   /** Full access to the collection: column rules, such as a tab's freeze, are theirs to set. */
   canManageColumnRules?: boolean;
-  /**
-   * False where schema rights can't add a property: a system collection such
-   * as Files keeps only the ones the app gives it.
-   */
   canAddProperties?: boolean;
+  addablePropertyTypes?: DocumentPropertyType[];
   properties: DocumentProperty[];
 }
 
@@ -411,6 +412,9 @@ export interface ConfigureDocumentPropertyRequest {
   databaseId: string;
   name: string;
   type: DocumentPropertyType;
+  expectedType?: DocumentPropertyType;
+  expectedOptions?: Array<Pick<DocumentPropertyOption, "id" | "name">>;
+  expectedName?: string;
   description?: string;
   icon?: IconValue | null;
   visibility?: DocumentPropertyVisibility;
@@ -1046,6 +1050,7 @@ export interface ContentDatabaseSourceBodyChange {
   sidecarsJson?: string | null;
   warnings?: string[];
   textOnly?: boolean;
+  currentEmpty?: true;
 }
 
 export interface ContentDatabaseSourceReviewEvent {
@@ -1385,10 +1390,11 @@ export interface ContentDatabaseNavigationItem {
   parentId: string | null;
   title: string;
   icon: string | null;
-  type: "page" | "database";
+  type: "page" | "database" | "folder";
   hasChildren: boolean;
   spaceId: string | null;
   sourceKind: string | null;
+  canMove?: boolean;
   isFavorite: boolean;
   canEdit: boolean;
   canManage: boolean;
@@ -1414,13 +1420,23 @@ export interface ContentDatabaseNavigationPageResponse {
    * their own pages.
    */
   branchesTruncated?: boolean;
+  groups?: ContentDatabaseNavigationGroup[];
+  locatedGroupIds?: string[];
 }
 
 /** One Files navigation page on its own, without expanded folders. */
 export type ContentDatabaseNavigationPage = Omit<
   ContentDatabaseNavigationPageResponse,
-  "branches" | "branchesTruncated"
+  "branches" | "branchesTruncated" | "groups" | "locatedGroupIds"
 >;
+
+export interface ContentDatabaseNavigationGroup {
+  id: string;
+  label: string;
+  unset: boolean;
+  count: number;
+  page: ContentDatabaseNavigationPage;
+}
 
 export interface BuilderActionTiming {
   name: string;
@@ -1502,6 +1518,7 @@ export interface SubmitContentDatabaseFormRequest {
   content?: string;
   propertyEntries?: Array<{ property: string; value: unknown }>;
   propertyValues?: Record<string, unknown>;
+  idempotencyKey?: string;
 }
 
 export interface SubmitContentDatabaseFormResponse {
@@ -1521,6 +1538,8 @@ export interface DuplicateDatabaseItemRequest {
   documentId?: string;
   title?: string;
 }
+
+export const DATABASE_ROW_BATCH_LIMIT = 100;
 
 export interface DatabaseItemsBatchRequest {
   databaseId?: string;
@@ -1985,6 +2004,8 @@ export type BuilderArticleAutosaveReason =
   | "builder_editor_changes"
   | "checking_last_save"
   | "another_save_running"
+  | "builder_body_unread"
+  | "builder_body_unreadable"
   | "published"
   | "needs_review"
   | "edit_conflict"
@@ -2070,6 +2091,7 @@ export interface PreviewBuilderSourceReviewRequest {
   documentIds?: string[];
   bodyComparison?: "text" | "blocks";
   batchSize?: number;
+  quickStart?: boolean;
 }
 
 export interface PreviewBuilderSourceReviewResponse {
@@ -2081,6 +2103,7 @@ export interface PreviewBuilderSourceReviewResponse {
   documentIds?: string[];
   remainingDocumentIds?: string[];
   blocksCheckDocumentIds?: string[];
+  timings?: BuilderActionTiming[];
 }
 
 export interface PrepareBuilderSourceReviewResponse {

@@ -52,6 +52,17 @@ export function parseScaleValue(value: string | undefined): [number, number] {
   return [Number.isFinite(x) ? x : 1, Number.isFinite(y) ? y : 1];
 }
 
+export type FlipProperty = "flipX" | "flipY";
+
+export function isFlipProperty(property: string): property is FlipProperty {
+  return property === "flipX" || property === "flipY";
+}
+
+export function flipScale(value: string | undefined, flip: FlipProperty) {
+  const [x, y] = parseScaleValue(value);
+  return flip === "flipX" ? `${-x} ${y}` : `${x} ${-y}`;
+}
+
 export function normalizeRotationDegrees(degrees: number): number {
   if (!Number.isFinite(degrees)) return 0;
   let normalized = degrees % 360;

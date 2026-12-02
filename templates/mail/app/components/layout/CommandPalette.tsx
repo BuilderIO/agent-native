@@ -1,5 +1,6 @@
 import { useT } from "@agent-native/core/client/i18n";
 import { CommandMenu } from "@agent-native/toolkit/app/shared";
+import { STARRED_MAIL_PATH } from "@shared/mail-routes";
 import {
   IconHierarchy2,
   IconInbox,
@@ -18,6 +19,7 @@ import {
   IconShieldExclamation,
   IconBan,
   IconBellOff,
+  IconLink,
   IconPhotoOff,
   IconPhoto,
   IconEye,
@@ -43,6 +45,7 @@ interface CommandPaletteProps {
   onSpam?: () => void;
   onBlockSender?: () => void;
   onMuteThread?: () => void;
+  onCopyLink?: (() => void) | undefined;
   onSend?: () => void;
   onSendLater?: () => void;
   onSendAndMarkDone?: () => void;
@@ -60,7 +63,7 @@ const navCommands = [
   {
     labelKey: "commandPalette.goToStarred",
     icon: IconStar,
-    route: "/starred",
+    route: STARRED_MAIL_PATH,
     shortcut: "G S",
   },
   {
@@ -112,6 +115,7 @@ export function CommandPalette({
   onSpam,
   onBlockSender,
   onMuteThread,
+  onCopyLink,
   onSend,
   onSendLater,
   onSendAndMarkDone,
@@ -183,6 +187,8 @@ export function CommandPalette({
         [t("mail.actions.moveToTrash"), "# / D"],
         [t("commandPalette.toggleReadState"), "U"],
         [t("mail.mobileActions.star"), "S"],
+        [t("mail.actions.labelAs"), "L"],
+        [t("mail.actions.moveTo"), "V"],
         [t("commandPalette.reply"), "R"],
         [t("mail.compose.forward"), "F"],
         [t("mail.mobileActions.replyAll"), "A"],
@@ -198,7 +204,10 @@ export function CommandPalette({
         [t("mail.actions.archive"), "E"],
         [t("mail.actions.moveToTrash"), "# / D"],
         [t("commandPalette.toggleReadState"), "U"],
+        [t("mail.summary.summarize"), "I"],
         [t("mail.mobileActions.star"), "S"],
+        [t("mail.actions.labelAs"), "L"],
+        [t("mail.actions.moveTo"), "V"],
         [t("commandPalette.reply"), "R"],
         [t("mail.mobileActions.replyAll"), "Enter / A"],
         [t("mail.compose.forward"), "F"],
@@ -418,6 +427,15 @@ export function CommandPalette({
             >
               <IconBellOff className="h-4 w-4" />
               {t("commandPalette.muteThread")}
+            </CommandMenu.Item>
+          )}
+          {!isComposeContext && onCopyLink && (
+            <CommandMenu.Item
+              onSelect={onCopyLink}
+              keywords={["copy", "link", "permalink", "url", "share"]}
+            >
+              <IconLink className="h-4 w-4" />
+              {t("mail.actions.copyLink")}
             </CommandMenu.Item>
           )}
         </CommandMenu.Group>

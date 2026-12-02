@@ -21,6 +21,7 @@ import {
   actionQueryAffectedByChanges,
   actionQueryAffectedByResources,
   type ActionResourceChange,
+  type ActionScopedQuery,
 } from "./action-query-scope.js";
 import { agentNativePath, apiBaseUrl, isApiBaseUrl } from "./api-path.js";
 import { getBrowserTabId, resolveBrowserTabIdAlias } from "./browser-tab-id.js";
@@ -36,8 +37,7 @@ import {
   bumpLocalChangeVersion,
 } from "./use-change-version.js";
 
-interface Query {
-  queryKey: readonly unknown[];
+interface Query extends ActionScopedQuery {
   state?: { error?: unknown };
 }
 
@@ -1796,7 +1796,10 @@ export function useDbSync(
           (!resourceType ||
             event.source === "app-state" ||
             event.version === 0 ||
-            event.resourceType === resourceType) &&
+            event.resourceType === resourceType ||
+            (event.source === "action" &&
+              (typeof event.resourceType !== "string" ||
+                !event.resourceType))) &&
           !(
             event.source === "action" &&
             event.requestSource === ownBrowserSource

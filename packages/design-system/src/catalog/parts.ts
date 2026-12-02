@@ -1,3 +1,4 @@
+import { switchCssInputs } from "../tokens/component-inputs.js";
 import {
   alertDialogPopupProps,
   alignmentPickerProps,
@@ -14,6 +15,7 @@ import {
   checkboxGroupProps,
   checkboxProps,
   codeProps,
+  colorSwatchProps,
   comboboxPopupProps,
   comboboxProps,
   contextMenuPopupProps,
@@ -21,6 +23,7 @@ import {
   dataListProps,
   dialogPopupProps,
   drawerProps,
+  fontPickerProps,
   gridSizePickerProps,
   headingProps,
   iconButtonProps,
@@ -67,6 +70,27 @@ import {
   toggleProps,
   toolbarProps,
 } from "./components/index.js";
+import {
+  checkboxCardsCssInputs,
+  designFilePanelCssInputs,
+  designPropertyInspectorCssInputs,
+  dockWorkspaceCssInputs,
+  gridSizePickerCssInputs,
+  insetCssInputs,
+  inspectorCssInputs,
+  layerTreeCssInputs,
+  layoutCssInputs,
+  menuCssInputs,
+  paintEditorCssInputs,
+  progressCssInputs,
+  radioCardsCssInputs,
+  selectCssInputs,
+  splitPaneCssInputs,
+  tableCssInputs,
+  tabsCssInputs,
+  toastCssInputs,
+  type CssInputs,
+} from "./css-inputs.js";
 import type { PropDefs } from "./props.js";
 
 /**
@@ -95,6 +119,8 @@ export interface PartDefinition {
    * boolean prop is a data attribute the part CSS reads.
    */
   props?: PropDefs;
+  /** Inherited CSS customization inputs and their stylesheet fallbacks. */
+  cssInputs?: CssInputs;
   /** Props of a sub-part that takes its own, as Radix Themes' `Select.Content`. */
   subPartProps?: Readonly<Record<string, PropDefs>>;
   /** False for a pattern that only composes components and draws no CSS of its own. */
@@ -195,6 +221,14 @@ export const PARTS: readonly PartDefinition[] = [
     props: checkboxGroupProps,
   },
   {
+    name: "color-swatch",
+    props: colorSwatchProps,
+    kind: "component",
+    subParts: ["paint"],
+    toolkit: "@agent-native/toolkit/ui/base-ui/color-swatch",
+    status: "built",
+  },
+  {
     name: "collapsible",
     kind: "component",
     subParts: ["trigger", "chevron", "panel"],
@@ -220,6 +254,7 @@ export const PARTS: readonly PartDefinition[] = [
       "separator",
       "chips",
       "chip",
+      "chip-label",
       "chip-remove",
     ],
     baseUi: "@base-ui/react/combobox",
@@ -246,6 +281,8 @@ export const PARTS: readonly PartDefinition[] = [
     subParts: [
       "backdrop",
       "popup",
+      "media",
+      "body",
       "header",
       "title",
       "description",
@@ -313,6 +350,7 @@ export const PARTS: readonly PartDefinition[] = [
   },
   {
     name: "menu",
+    cssInputs: menuCssInputs,
     kind: "component",
     subParts: [
       "positioner",
@@ -376,6 +414,7 @@ export const PARTS: readonly PartDefinition[] = [
     toolkit: "@agent-native/toolkit/ui/base-ui/number-field",
     status: "built",
     props: numberFieldProps,
+    attributes: { "data-orientation": ["horizontal", "vertical"] },
   },
   {
     name: "otp-field",
@@ -406,6 +445,7 @@ export const PARTS: readonly PartDefinition[] = [
   },
   {
     name: "progress",
+    cssInputs: progressCssInputs,
     kind: "component",
     subParts: ["label", "value", "track", "indicator"],
     baseUi: "@base-ui/react/progress",
@@ -442,6 +482,7 @@ export const PARTS: readonly PartDefinition[] = [
   },
   {
     name: "select",
+    cssInputs: selectCssInputs,
     kind: "component",
     subParts: [
       "trigger",
@@ -485,6 +526,7 @@ export const PARTS: readonly PartDefinition[] = [
   },
   {
     name: "switch",
+    cssInputs: switchCssInputs,
     kind: "component",
     subParts: ["thumb"],
     baseUi: "@base-ui/react/switch",
@@ -494,6 +536,7 @@ export const PARTS: readonly PartDefinition[] = [
   },
   {
     name: "tabs",
+    cssInputs: tabsCssInputs,
     kind: "component",
     subParts: ["list", "tab", "indicator", "panel"],
     baseUi: "@base-ui/react/tabs",
@@ -503,6 +546,7 @@ export const PARTS: readonly PartDefinition[] = [
   },
   {
     name: "toast",
+    cssInputs: toastCssInputs,
     kind: "component",
     subParts: [
       "portal",
@@ -668,6 +712,7 @@ export const PARTS: readonly PartDefinition[] = [
   },
   {
     name: "table",
+    cssInputs: tableCssInputs,
     kind: "component",
     subParts: [
       "root",
@@ -751,6 +796,7 @@ export const PARTS: readonly PartDefinition[] = [
   },
   {
     name: "inset",
+    cssInputs: insetCssInputs,
     kind: "component",
     subParts: [],
     toolkit: "@agent-native/toolkit/ui/base-ui/inset",
@@ -759,6 +805,7 @@ export const PARTS: readonly PartDefinition[] = [
   },
   {
     name: "radio-cards",
+    cssInputs: radioCardsCssInputs,
     kind: "component",
     subParts: ["item"],
     baseUi: "@base-ui/react/radio-group",
@@ -768,8 +815,9 @@ export const PARTS: readonly PartDefinition[] = [
   },
   {
     name: "checkbox-cards",
+    cssInputs: checkboxCardsCssInputs,
     kind: "component",
-    subParts: ["item", "checkbox"],
+    subParts: ["item", "checkbox", "mark"],
     baseUi: "@base-ui/react/checkbox-group",
     toolkit: "@agent-native/toolkit/ui/base-ui/checkbox-cards",
     status: "built",
@@ -796,9 +844,11 @@ export const PARTS: readonly PartDefinition[] = [
       "preview",
       "preview-cell",
       "label",
+      "popup",
       "panel",
       "fields",
       "times",
+      "sizing",
       "matrix",
       "row",
       "cell",
@@ -809,6 +859,31 @@ export const PARTS: readonly PartDefinition[] = [
     status: "built",
     attributes: { "data-auto": [""] },
     props: gridSizePickerProps,
+    cssInputs: gridSizePickerCssInputs,
+  },
+  {
+    name: "font-picker",
+    kind: "component",
+    subParts: [
+      "popup",
+      "header",
+      "tabs",
+      "toolbar",
+      "search",
+      "actions",
+      "list",
+      "rows",
+      "row",
+      "check",
+      "label",
+      "heading",
+      "status",
+      "note",
+    ],
+    baseUi: "@base-ui/react/popover",
+    toolkit: "@agent-native/toolkit/ui/base-ui/font-picker",
+    status: "built",
+    props: fontPickerProps,
   },
   {
     name: "app-shell",
@@ -832,6 +907,21 @@ export const PARTS: readonly PartDefinition[] = [
       "drawer",
     ],
     toolkit: "@agent-native/toolkit/ui/base-ui/sidebar",
+    status: "built",
+  },
+  {
+    name: "image-card",
+    kind: "component",
+    subParts: ["target", "body", "media", "actions"],
+    props: cardProps,
+    toolkit: "@agent-native/toolkit/ui/base-ui/image-card",
+    status: "built",
+  },
+  {
+    name: "announcement",
+    kind: "pattern",
+    subParts: [],
+    stylesheet: false,
     status: "built",
   },
   {
@@ -902,8 +992,132 @@ export const PARTS: readonly PartDefinition[] = [
   planned("timeline", "pattern", ["item", "marker"]),
   planned("calendar-view", "pattern", ["grid", "event"]),
   planned("chart", "pattern", ["legend", "tooltip"], undefined, "ui/chart"),
-  planned("inspector", "pattern", ["section", "row"]),
-  planned("property-list", "pattern", ["row", "label", "value"]),
+  {
+    name: "layer-tree",
+    cssInputs: layerTreeCssInputs,
+    kind: "pattern",
+    subParts: ["row", "icon", "label", "disclosure", "actions", "measure"],
+    toolkit: "@agent-native/toolkit/ui/base-ui/layer-tree",
+    status: "built",
+  },
+  {
+    name: "layout",
+    cssInputs: layoutCssInputs,
+    kind: "component",
+    subParts: ["stack", "inline", "grid"],
+    toolkit: "@agent-native/toolkit/ui/base-ui/layout",
+    status: "built",
+  },
+  {
+    name: "dock-workspace",
+    cssInputs: dockWorkspaceCssInputs,
+    kind: "pattern",
+    subParts: ["group", "actions", "split", "surface"],
+    toolkit: "@agent-native/toolkit/ui/base-ui/dock-workspace",
+    status: "built",
+  },
+  {
+    name: "split-pane",
+    cssInputs: splitPaneCssInputs,
+    kind: "pattern",
+    subParts: ["panel", "handle", "content"],
+    toolkit: "@agent-native/toolkit/ui/base-ui/split-pane",
+    status: "built",
+  },
+  {
+    name: "design-file-panel",
+    cssInputs: designFilePanelCssInputs,
+    kind: "pattern",
+    subParts: [
+      "brand",
+      "footer",
+      "header",
+      "page",
+      "page-icon",
+      "page-label",
+      "pages",
+      "section",
+      "section-content",
+      "section-header",
+      "tabs",
+      "tools",
+      "tree",
+    ],
+    toolkit: "@agent-native/toolkit/ui/base-ui/design-file-panel",
+    status: "built",
+  },
+  {
+    name: "design-property-inspector",
+    cssInputs: designPropertyInspectorCssInputs,
+    kind: "pattern",
+    subParts: [
+      "collaboration",
+      "instance",
+      "instance-heading",
+      "layout",
+      "locked",
+      "mixed-paints",
+      "position-pair",
+      "property-actions",
+      "property-popup",
+      "section",
+      "selection",
+      "transform",
+    ],
+    toolkit: "@agent-native/toolkit/ui/base-ui/design-property-inspector",
+    status: "built",
+  },
+  {
+    name: "inspector",
+    cssInputs: inspectorCssInputs,
+    kind: "pattern",
+    subParts: [
+      "header",
+      "section",
+      "section-header",
+      "content",
+      "grid",
+      "field",
+      "layout-flow",
+      "layout-matrix",
+    ],
+    toolkit: "@agent-native/toolkit/ui/base-ui/inspector",
+    status: "built",
+  },
+  {
+    name: "property-list",
+    kind: "pattern",
+    subParts: ["row", "label", "value"],
+    toolkit: "@agent-native/toolkit/ui/base-ui/property-list",
+    status: "built",
+  },
+  {
+    name: "layout-properties",
+    stylesheet: false,
+    kind: "pattern",
+    subParts: [],
+    toolkit: "@agent-native/toolkit/ui/base-ui/layout-properties",
+    status: "built",
+  },
+  {
+    name: "paint-editor",
+    cssInputs: paintEditorCssInputs,
+    kind: "pattern",
+    subParts: [
+      "actions",
+      "list",
+      "row",
+      "trigger",
+      "chip",
+      "controls",
+      "field",
+      "stops",
+      "gradient",
+      "stop",
+    ],
+    toolkit: "@agent-native/toolkit/ui/base-ui/paint-editor",
+    status: "built",
+  },
   planned("activity-feed", "pattern", ["item", "avatar", "body"]),
   planned(
     "rich-text-editor",

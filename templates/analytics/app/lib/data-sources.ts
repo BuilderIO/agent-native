@@ -13,6 +13,7 @@ import {
   IconMessage,
   IconFileText,
   IconBrandX,
+  IconBrandYoutube,
   IconHeadset,
   IconUsers,
   IconSearch,
@@ -847,30 +848,68 @@ export const dataSources: DataSource[] = [
   {
     id: "twitter",
     name: "X / Twitter",
-    description: "Tweet engagement and social metrics",
+    description:
+      "Views, likes, reposts and replies for chosen accounts' posts, through the official X API",
     category: "communication",
     icon: IconBrandX,
     envKeys: ["TWITTER_BEARER_TOKEN"],
-    docsUrl: "https://developer.x.com/en/docs",
+    docsUrl: "https://docs.x.com/x-api/posts/timelines/integrate",
     walkthroughSteps: [
       {
-        title: "Apply for a Developer Account",
+        title: "Create an app in the X Developer Console",
         description:
-          "Go to the X Developer Portal and apply for access (or sign in if you already have it).",
-        url: "https://developer.x.com/en/portal/dashboard",
-        linkText: "X Developer Portal",
+          "Sign in to the X Developer Console with the account that will pay for reads, create an app, and copy its Bearer Token under Keys and Tokens. Collection reads public posts with the app's own token, so no account has to sign in.",
+        url: "https://docs.x.com/fundamentals/developer-portal",
+        linkText: "Developer Console guide",
       },
       {
-        title: "Create a project and app",
+        title: "Set a $25 spending limit",
         description:
-          "Create a new project and app in the developer portal. Generate a Bearer Token under Keys and Tokens.",
+          "X bills every post and account a request returns: $0.005 a post and $0.010 an account. The Content dashboard stops its own reads before $25 in each UTC calendar month, but that cap covers only this workspace's Content collection. In the console, set the app's spending limit too: it caps everything else that uses this app, such as other workspaces with the same token and the agent's own X API calls.",
+        url: "https://docs.x.com/x-api/getting-started/pricing",
+        linkText: "X API pricing",
       },
       {
         title: "Enter your Bearer Token",
-        description: "Paste the Bearer Token from your app settings.",
+        description:
+          "Paste the Bearer Token. Testing the connection asks X for the app's usage, which returns no posts. Then ask the agent to turn on X collection for the Content dashboard and name the accounts to follow. It takes an organization owner or admin.",
         inputKey: "TWITTER_BEARER_TOKEN",
         inputLabel: "Bearer Token",
         inputPlaceholder: "AAAA...",
+        inputType: "password",
+      },
+    ],
+  },
+  {
+    id: "youtube",
+    name: "YouTube",
+    description: "Public views, likes and comments for a channel's videos",
+    category: "communication",
+    icon: IconBrandYoutube,
+    envKeys: ["YOUTUBE_API_KEY"],
+    docsUrl: "https://developers.google.com/youtube/v3/getting-started",
+    walkthroughSteps: [
+      {
+        title: "Turn on the YouTube Data API",
+        description:
+          "In a Google Cloud project, enable the YouTube Data API v3. Its free quota of 10,000 units a day covers thousands of videos.",
+        url: "https://console.cloud.google.com/apis/library/youtube.googleapis.com",
+        linkText: "YouTube Data API v3",
+      },
+      {
+        title: "Create an API key",
+        description:
+          "Under APIs & Services > Credentials, create an API key and restrict it to the YouTube Data API v3. It reads public data only, so no channel owner has to grant access.",
+        url: "https://console.cloud.google.com/apis/credentials",
+        linkText: "Credentials",
+      },
+      {
+        title: "Enter your API key",
+        description:
+          "Paste the API key. Then ask the agent to turn on YouTube collection for the Content dashboard and name your channels, for example @Builderio. It takes an organization owner or admin.",
+        inputKey: "YOUTUBE_API_KEY",
+        inputLabel: "API Key",
+        inputPlaceholder: "AIza...",
         inputType: "password",
       },
     ],

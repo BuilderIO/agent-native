@@ -24,6 +24,7 @@ export const COMPUTED_DOCUMENT_PROPERTY_TYPES = [
   "created_by",
   "last_edited_time",
   "last_edited_by",
+  "form_response",
 ] as const;
 
 export const DOCUMENT_PROPERTY_TYPES = [
@@ -70,7 +71,30 @@ export const CREATABLE_DOCUMENT_PROPERTY_TYPES = [
   "created_by",
   "last_edited_time",
   "last_edited_by",
+  "form_response",
 ] as const satisfies readonly DocumentPropertyType[];
+
+export const FILES_PROPERTY_TYPES = [
+  "text",
+  "number",
+  "select",
+  "multi_select",
+  "status",
+  "date",
+  "person",
+  "place",
+  "checkbox",
+  "url",
+  "email",
+  "phone",
+] as const satisfies readonly DocumentPropertyType[];
+
+export function addablePropertyTypes(
+  systemRole: string | null | undefined,
+): readonly DocumentPropertyType[] {
+  if (!systemRole) return CREATABLE_DOCUMENT_PROPERTY_TYPES;
+  return systemRole === "files" ? FILES_PROPERTY_TYPES : [];
+}
 
 export type EditableDocumentPropertyType =
   (typeof EDITABLE_DOCUMENT_PROPERTY_TYPES)[number];
@@ -182,6 +206,7 @@ export const DOCUMENT_PROPERTY_TYPE_LABELS: Record<
   created_by: "Created by",
   last_edited_time: "Last edited time",
   last_edited_by: "Last edited by",
+  form_response: "Form",
 };
 
 export const DOCUMENT_PROPERTY_VISIBILITY_LABELS: Record<
@@ -192,6 +217,26 @@ export const DOCUMENT_PROPERTY_VISIBILITY_LABELS: Record<
   hide_when_empty: "Hide when empty",
   always_hide: "Always hide",
 };
+
+export const CONTENT_FORM_RESPONSE_ANONYMOUS = "anonymous";
+
+export interface ContentFormResponse {
+  viewId: string;
+  form: string;
+  sender: string;
+}
+
+export function contentFormResponseValue(response: ContentFormResponse) {
+  return [response.viewId, response.form, response.sender];
+}
+
+export function readContentFormResponse(
+  value: DocumentPropertyValue | undefined,
+): ContentFormResponse | null {
+  if (!Array.isArray(value) || value.length !== 3) return null;
+  const [viewId, form, sender] = value as [string, string, string];
+  return viewId && sender ? { viewId, form, sender } : null;
+}
 
 export function isComputedPropertyType(
   type: DocumentPropertyType,
@@ -452,6 +497,14 @@ export function documentPropertyDatePart(
   if (part === "end") return "";
   if (typeof value === "string") return value.trim();
   return "";
+}
+
+export function documentPropertyDateTimestamp(start: string) {
+  const trimmed = start.trim();
+  const zoneless = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(
+    trimmed,
+  );
+  return new Date(zoneless ? `${trimmed}Z` : trimmed).getTime();
 }
 
 export function documentPropertyDateIncludesTime(value: unknown) {

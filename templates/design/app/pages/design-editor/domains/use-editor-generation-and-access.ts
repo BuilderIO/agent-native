@@ -7,7 +7,6 @@ import {
   getBrowserTabId,
   readClientAppState,
   setClientAppState,
-  useChangeVersion,
   useChangeVersions,
   useAvatarUrl,
 } from "@agent-native/core/client/hooks";
@@ -23,6 +22,7 @@ import { designRepromptPendingStateKey } from "@shared/node-rewrite";
 import { readDesignReviewSummary } from "@shared/review-summary";
 import { sourceContentHash } from "@shared/source-workspace";
 import {
+  startTransition,
   useState,
   useEffect,
   useLayoutEffect,
@@ -66,7 +66,7 @@ import {
 } from "@/lib/pending-generation";
 import { buildShellDesign } from "@/lib/shell-design";
 
-import type { ResponsiveEditScope, RetryablePrompt } from "../command-types";
+import type { RetryablePrompt } from "../command-types";
 import { runMarqueeSelectionCancellation } from "../commands/layer-marquee-selection-change";
 import {
   createVisualEditSnapshotPublicationState,
@@ -77,6 +77,7 @@ import {
 } from "../commands/publish-visual-edit-snapshot";
 import { runStartRetryGeneration } from "../commands/start-retry-generation";
 import { isDesignData } from "../design-data-geometry-utils";
+import { isDesignRead, useRetainedDesignRead } from "../design-read-retention";
 import { designSelectionStateKeys } from "../editor-helpers";
 import { TAB_ID } from "../editor-session";
 import {
@@ -88,7 +89,6 @@ import {
   imageAttachmentsFromUploadedFiles,
 } from "../generation-prompt-directives";
 import { type GeometryHistorySelection } from "../history";
-import { createLatestWriteQueue } from "../latest-write-queue";
 import { reconcileLiveCollaborationOverride } from "../live-collaboration-override";
 import {
   applyMcpDirectoryWidgetReadOnlyPolicy,
@@ -122,10 +122,8 @@ const EMPTY_READY_VIEW_FILES: readonly DesignFile[] = [];
 // Each refetch re-renders the live canvas; the ghost refetches on its own when its call lands.
 const GENERATION_REFETCH_INTERVAL_MS = 3000;
 
-type ActiveBreakpointWrite = {
-  designId: string;
-  breakpointId: string;
-  editScope: ResponsiveEditScope;
+type MarqueeSelectionSnapshot = GeometryHistorySelection & {
+  selectedElement: ElementInfo | null;
 };
 
 /** Whether the tracked run saved design output, from its persisted turn. */
@@ -188,7 +186,9 @@ export function useEditorGenerationAndAccess({
     schedulePendingOverviewLayerSelectionClear,
     latestClipboardMutationContentRef,
     explicitOverviewScreenSelectionRef,
-    captureCurrentSelection,
+    activeFileIdForUndoRef,
+    overviewSelectedScreenIdsRef,
+    selectedLayerIdsStateRef,
   } = editorHistory;
 
   const browserTabId = getBrowserTabId();
@@ -196,10 +196,9 @@ export function useEditorGenerationAndAccess({
     useState<number | null>(null);
   const lastOverviewSelectedScreenIdsRef = useRef<string[]>([]);
   const lastMarqueeSelectionSignatureRef = useRef<string | null>(null);
-  const marqueeSelectionBeforeRef = useRef<GeometryHistorySelection | null>(
+  const marqueeSelectionBeforeRef = useRef<MarqueeSelectionSnapshot | null>(
     null,
   );
-  const marqueeSelectedElementBeforeRef = useRef<ElementInfo | null>(null);
   const persistedSelectionStateRef = useRef<string | null>(null);
   const persistedSelectionContextRef = useRef<string | null>(null);
   const pendingPersistedSelectionWriteRef = useRef<{
@@ -492,6 +491,14 @@ export function useEditorGenerationAndAccess({
       clearGenerationCompleteTimer();
       clearAutoRetryTimer();
       const reportFailure = () => {
+        if (failure?.setupRequired) {
+          clearPendingGeneration(id);
+          setHasPendingGeneration(false);
+          setRetryablePrompt(null);
+          setGenerationIssue(null);
+          staleToastShownRef.current = false;
+          return;
+        }
         // A rejected request fails the same way on resend; keep only the manual retry.
         const preservedForRetry = rememberPendingGenerationForRetry(
           failure?.retryable !== false,
@@ -748,10 +755,10 @@ export function useEditorGenerationAndAccess({
   ] = useState(0);
 
   const {
-    data: metadataResult,
+    data: designReadResult,
     error: designQueryError,
     isError: designQueryFailed,
-    isLoading: designLoading,
+    isLoading: designReadLoading,
     isFetching: designFetching,
     dataUpdatedAt: designDataUpdatedAt,
     refetch: refetchDesign,
@@ -775,6 +782,33 @@ export function useEditorGenerationAndAccess({
           : false,
     },
   );
+  const {
+    data: designAccessStatus,
+    isLoading: designAccessStatusLoading,
+    isFetching: designAccessStatusFetching,
+    isError: designAccessStatusError,
+    dataUpdatedAt: designAccessStatusUpdatedAt,
+    refetch: refetchDesignAccessStatus,
+  } = useActionQuery<DesignAccessStatus>(
+    "get-design-access-status",
+    id ? { designId: id } : undefined,
+    {
+      enabled: !shellMode && Boolean(id) && !isDesignRead(designReadResult),
+    },
+  );
+  const { state: designReadState, metadata: metadataResult } =
+    useRetainedDesignRead({
+      id,
+      read: designReadResult,
+      accessStatus: designAccessStatus,
+      accessCheckedAt: designAccessStatusUpdatedAt,
+      accessCheckPending: designAccessStatusFetching,
+      accessCheckFailed: designAccessStatusError,
+      viewerSignedIn: sessionResolved ? isSignedIn : undefined,
+      retryRead: () => void refetchDesign(),
+      checkAccess: () => void refetchDesignAccessStatus(),
+    });
+  const designLoading = designReadLoading && designReadState !== "retained";
   const sourceMetadata = useMemo(
     () =>
       metadataResult &&
@@ -790,15 +824,23 @@ export function useEditorGenerationAndAccess({
   const [previewSourceIds, setPreviewSourceIds] = useState<readonly string[]>(
     [],
   );
+  const [inViewSourceIds, setInViewSourceIds] = useState<readonly string[]>([]);
   const onSourceDemandChange = useCallback(
-    (demand: { pinned: readonly string[]; preview: readonly string[] }) => {
+    (demand: {
+      pinned: readonly string[];
+      preview: readonly string[];
+      inView: readonly string[];
+    }) => {
       const keep = (ids: readonly string[]) => (previous: readonly string[]) =>
         previous.length === ids.length &&
         previous.every((id, index) => id === ids[index])
           ? previous
           : ids;
-      setVisibleSourceIds(keep(demand.pinned));
-      setPreviewSourceIds(keep(demand.preview));
+      startTransition(() => {
+        setVisibleSourceIds(keep(demand.pinned));
+        setPreviewSourceIds(keep(demand.preview));
+        setInViewSourceIds(keep(demand.inView));
+      });
     },
     [],
   );
@@ -851,6 +893,7 @@ export function useEditorGenerationAndAccess({
     pinnedSourceIds,
     dirtySourceIds,
     previewSourceIds,
+    inViewSourceIds,
   );
   const hydratedFilesCacheRef = useRef<IdentityCache<DesignFile | null>>(
     new Map(),
@@ -877,18 +920,6 @@ export function useEditorGenerationAndAccess({
     hydratedDesignRef.current = { metadata: metadataResult, design };
     return design;
   }, [metadataResult, sourceLoader, sourceRevision, dependencyStatusByRoot]);
-  const {
-    data: designAccessStatus,
-    isLoading: designAccessStatusLoading,
-    isError: designAccessStatusError,
-    refetch: refetchDesignAccessStatus,
-  } = useActionQuery<DesignAccessStatus>(
-    "get-design-access-status",
-    { designId: id! },
-    {
-      enabled: !shellMode && Boolean(id) && !isDesignData(designResult),
-    },
-  );
   const requestDesignAccessMutation = useActionMutation<
     RequestDesignAccessResult,
     { designId: string }
@@ -986,9 +1017,6 @@ export function useEditorGenerationAndAccess({
     sessionResolved,
     trackAgentGeneration,
   ]);
-  const activeBreakpointStateVersion = useChangeVersion(
-    id ? `app-state:design-active-breakpoint:${id}` : "",
-  );
   const designEditorCommandKeys = useMemo(
     () =>
       browserTabId
@@ -1166,7 +1194,7 @@ export function useEditorGenerationAndAccess({
       newestFirst: true,
       limit: 500,
     },
-    { enabled: Boolean(id) && !shellMode },
+    { enabled: Boolean(id) && !shellMode && designDataReady },
   );
   const reviewComments = reviewResult.data?.comments ?? [];
   const reviewUnreadCount = useMemo(
@@ -1268,13 +1296,12 @@ export function useEditorGenerationAndAccess({
   );
   const applySelectionChange = useCallback((run: () => void) => {
     marqueeSelectionBeforeRef.current = null;
-    marqueeSelectedElementBeforeRef.current = null;
     lastMarqueeSelectionSignatureRef.current = null;
     run();
   }, []);
   const applyMarqueeSelectionChange = useCallback(
     (
-      run: () => void,
+      run: (before: MarqueeSelectionSnapshot | null) => void,
       intent: {
         source?: string;
         final?: boolean;
@@ -1285,44 +1312,45 @@ export function useEditorGenerationAndAccess({
     ) => {
       if (intent.source === "marquee" && intent.cancelled) {
         const before = marqueeSelectionBeforeRef.current;
-        const selectedElementBefore = marqueeSelectedElementBeforeRef.current;
         marqueeSelectionBeforeRef.current = null;
-        marqueeSelectedElementBeforeRef.current = null;
         lastMarqueeSelectionSignatureRef.current = null;
         runMarqueeSelectionCancellation({
           before,
           flushSync,
           restoreHostSelection: intent.restoreHostSelection === true,
           restoreSelectionSnapshot,
-          run,
-          selectedElementBefore,
+          run: () => run(null),
+          selectedElementBefore: before?.selectedElement ?? null,
           setSelectedElement,
         });
         return;
       }
       if (intent.source === "marquee" && intent.resetHistory) {
         marqueeSelectionBeforeRef.current = null;
-        marqueeSelectedElementBeforeRef.current = null;
         lastMarqueeSelectionSignatureRef.current = null;
       }
-      if (intent.source !== "marquee" || viewModeRef.current !== "overview") {
-        applySelectionChange(run);
+      if (intent.source !== "marquee") {
+        applySelectionChange(() => run(null));
         return;
       }
-      recordDesignPerformance("marqueeSelectionChange");
-      if (intent.final !== true) {
-        if (marqueeSelectionBeforeRef.current === null) {
-          lastMarqueeSelectionSignatureRef.current = null;
-          marqueeSelectionBeforeRef.current = captureCurrentSelection();
-          marqueeSelectedElementBeforeRef.current = selectedElementRef.current;
-        }
-        run();
-        return;
+      const overview = viewModeRef.current === "overview";
+      if (overview) recordDesignPerformance("marqueeSelectionChange");
+      if (intent.final !== true && marqueeSelectionBeforeRef.current === null) {
+        lastMarqueeSelectionSignatureRef.current = null;
+        marqueeSelectionBeforeRef.current = {
+          activeFileId: activeFileIdForUndoRef.current,
+          overviewSelectedScreenIds: [...overviewSelectedScreenIdsRef.current],
+          explicitOverviewScreenIds: [
+            ...explicitOverviewScreenSelectionRef.current,
+          ],
+          selectedLayerIds: [...selectedLayerIdsStateRef.current],
+          selectedElement: selectedElementRef.current,
+        };
       }
-      run();
-      recordDesignPerformance("marqueeFinalSelectionChange");
+      run(marqueeSelectionBeforeRef.current);
+      if (intent.final !== true) return;
+      if (overview) recordDesignPerformance("marqueeFinalSelectionChange");
       marqueeSelectionBeforeRef.current = null;
-      marqueeSelectedElementBeforeRef.current = null;
       lastMarqueeSelectionSignatureRef.current = null;
     },
     [applySelectionChange, restoreSelectionSnapshot],
@@ -1474,28 +1502,6 @@ export function useEditorGenerationAndAccess({
   );
   const exportHtmlMutation = useActionMutation("export-html");
   const exportZipMutation = useActionMutation("export-zip");
-  const addBreakpointMutation = useActionMutation("add-breakpoint");
-  const removeBreakpointMutation = useActionMutation("remove-breakpoint");
-  const updateBreakpointMutation = useActionMutation("update-breakpoint");
-  const setActiveBreakpointMutation = useActionMutation(
-    "set-active-breakpoint",
-    { errorNotification: "shared" },
-  );
-  const setActiveBreakpointMutateAsyncRef = useRef(
-    setActiveBreakpointMutation.mutateAsync,
-  );
-  setActiveBreakpointMutateAsyncRef.current =
-    setActiveBreakpointMutation.mutateAsync;
-  const activeBreakpointWriteQueueRef =
-    useRef<ReturnType<typeof createLatestWriteQueue<ActiveBreakpointWrite>>>(
-      null,
-    );
-  if (!activeBreakpointWriteQueueRef.current) {
-    activeBreakpointWriteQueueRef.current = createLatestWriteQueue((input) =>
-      setActiveBreakpointMutateAsyncRef.current(input),
-    );
-  }
-
   const openComponentSourceMutation = useActionMutation(
     "open-component-source",
   );
@@ -1757,6 +1763,7 @@ export function useEditorGenerationAndAccess({
     currentUserAvatarUrl,
     pendingGenerationActive,
     designLoading,
+    designReadState,
     designDataReady,
     refetchDesign,
     designAccessStatus,
@@ -1777,7 +1784,6 @@ export function useEditorGenerationAndAccess({
     awaitCommittedSources,
     onSourceDemandChange,
     overviewDataReady,
-    activeBreakpointStateVersion,
     designEditorCommandVersion,
     pendingNodeRewriteStateVersion,
     designAccessRole,
@@ -1823,10 +1829,6 @@ export function useEditorGenerationAndAccess({
     saveDesignAsTemplateMutation,
     exportHtmlMutation,
     exportZipMutation,
-    addBreakpointMutation,
-    removeBreakpointMutation,
-    updateBreakpointMutation,
-    activeBreakpointWriteQueueRef,
     goToMainComponentMutation,
     detachComponentInstanceMutation,
     migrateBoardObjectsMutation,

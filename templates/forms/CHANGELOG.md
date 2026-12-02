@@ -3,6 +3,18 @@
 All notable user-facing changes to Agent-Native Forms are documented here. Open it any
 time from the command menu (Cmd+K → "What's new").
 
+## 2026-11-26
+
+### Added
+
+- Agents connected to Forms through MCP can now find and use its tools for existing forms, such as reading, editing, publishing and restoring forms and listing, analyzing and exporting responses, and they ask you first before deleting a form, changing where a form sends its responses, retrying a response's deliveries, or publishing a community app submission.
+
+## 2026-11-18
+
+### Added
+
+- New hosted signups now set up a Builder account automatically, so AI features are ready on first load.
+
 ## 2026-10-05
 
 ### Fixed

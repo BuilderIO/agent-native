@@ -30,6 +30,7 @@ import { IconShield } from "@tabler/icons-react";
 import { useMemo, useState } from "react";
 import { Link } from "react-router";
 
+import { GoogleBrokerSettingsGroup } from "../../components/google-broker-settings-group.js";
 import { HostedAppsSettingsGroup } from "../../components/hosted-apps-settings-group";
 import { Button } from "../../components/ui/button";
 import { Switch } from "../../components/ui/switch";
@@ -246,26 +247,30 @@ export function DispatchSettingsPage({ changelog }: DispatchSettingsPageProps) {
               {chatFirstStorageAlert}
             </SettingsRow>
           </SettingsGroup>
+          <GoogleBrokerSettingsGroup />
         </div>
       }
       generalGroups={
-        <SettingsGroup id="workspace" title={t("settings.workspaceTitle")}>
-          <SettingsRow
-            id="chat-first"
-            label={t("settings.chatFirstTitle")}
-            description={t("settings.chatFirstDescription")}
-            control={chatFirstSwitch}
-          >
-            {chatFirstStorageAlert}
-          </SettingsRow>
-          <SettingsRow
-            id="workspace-resources"
-            label={t("settings.resourcesTitle")}
-            description={t("settings.workspaceDescription")}
-            control={resourceSettingsButton}
-          />
-          {connectAppsRow}
-        </SettingsGroup>
+        <>
+          <SettingsGroup id="workspace" title={t("settings.workspaceTitle")}>
+            <SettingsRow
+              id="chat-first"
+              label={t("settings.chatFirstTitle")}
+              description={t("settings.chatFirstDescription")}
+              control={chatFirstSwitch}
+            >
+              {chatFirstStorageAlert}
+            </SettingsRow>
+            <SettingsRow
+              id="workspace-resources"
+              label={t("settings.resourcesTitle")}
+              description={t("settings.workspaceDescription")}
+              control={resourceSettingsButton}
+            />
+            {connectAppsRow}
+          </SettingsGroup>
+          <GoogleBrokerSettingsGroup />
+        </>
       }
       whatsNew={
         <div className="mx-auto w-full max-w-2xl">

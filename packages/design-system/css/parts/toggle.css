@@ -19,7 +19,7 @@
     --control-line-height: var(--control-line-height-3);
     --_height: var(--control-height-3);
     --_icon: var(--control-icon-size-3);
-    --_radius: var(--radius-3);
+    --_radius: var(--radius-2);
     --_padding: var(--space-2);
 
     display: inline-flex;
@@ -65,7 +65,6 @@
   /* ---- sizes ---- */
 
   .toggle[data-size="sm"] {
-    --_radius: var(--radius-2);
     --control-font-size: var(--control-font-size-2);
     --control-line-height: var(--control-line-height-2);
     --_height: var(--control-height-2);
@@ -133,6 +132,19 @@
     background-color: var(--accent-a3);
   }
 
+  .toggle[aria-pressed="mixed"] {
+    position: relative;
+  }
+
+  .toggle[aria-pressed="mixed"]::after {
+    position: absolute;
+    inset-block-end: 1px;
+    inline-size: var(--space-2);
+    border-block-end: 2px dashed currentColor;
+    content: "";
+    pointer-events: none;
+  }
+
   .toggle:active {
     scale: 0.98;
   }
@@ -173,5 +185,10 @@
 
   .toggle:is(:disabled, [data-disabled])[data-pressed] {
     background-color: var(--gray-a4);
+  }
+  @media (forced-colors: active) {
+    .toggle[data-pressed] {
+      border-block-end: 2px solid Highlight;
+    }
   }
 }

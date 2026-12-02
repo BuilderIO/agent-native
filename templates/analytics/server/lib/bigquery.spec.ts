@@ -86,6 +86,7 @@ vi.mock("./gcloud", async (importOriginal) => ({
 const {
   BigQueryBackendError,
   BigQueryDryRunPreparationError,
+  BigQueryJobNotClaimedError,
   BigQueryMaximumBytesBilledError,
   BigQueryQueryTimeoutError,
   dryRunQuery,
@@ -1004,7 +1005,8 @@ describe("runQuery cancellation", () => {
   });
 
   it.each([
-    ["a next page token", { nextPageToken: "page-2" }],
+    ["a page token", { pageToken: "page-2", totalRows: "1" }],
+    ["fewer rows than its total row count", { totalRows: "2" }],
     ["no total row count", {}],
   ])(
     "marks BigQuery rows incomplete when the response has %s",
@@ -2237,6 +2239,86 @@ describe("runQuery cancellation", () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
+  it("asks claimJob only on a cache miss and starts no job when it declines", async () => {
+    const cache = useCacheDatabase();
+    const fetchMock = mockQueryJobs(
+      jsonResponse({
+        jobComplete: true,
+        schema: { fields: [] },
+        rows: [],
+        totalBytesProcessed: "4096",
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const declined = vi.fn(async () => false);
+    const granted = vi.fn(async () => true);
+
+    await expect(
+      runQuery("SELECT 1 AS declined_job_claim", { claimJob: declined }),
+    ).rejects.toBeInstanceOf(BigQueryJobNotClaimedError);
+    expect(fetchMock).not.toHaveBeenCalled();
+    for (const entry of cache.values()) {
+      expect(entry.refreshInProgress).toBe(false);
+    }
+
+    const sql = "SELECT 1 AS granted_job_claim";
+    await runQuery(sql, { claimJob: granted });
+    const hit = await runQuery(sql, { claimJob: granted });
+
+    expect(hit).toMatchObject({ cached: true });
+    expect(declined).toHaveBeenCalledTimes(1);
+    expect(granted).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("tells onUncachedResult only about fresh results the cache did not keep", async () => {
+    useCacheDatabase();
+    const cacheDatabase = execute.getMockImplementation();
+    const complete = () =>
+      jsonResponse({
+        jobComplete: true,
+        schema: { fields: [] },
+        rows: [],
+        totalRows: "0",
+        totalBytesProcessed: "4096",
+      });
+    const fetchMock = mockQueryJobs(
+      jsonResponse({
+        jobComplete: true,
+        schema: { fields: [] },
+        rows: [],
+        totalRows: "0",
+        totalBytesProcessed: "4096",
+        errors: [{ reason: "other", message: "A nonfatal query warning" }],
+      }),
+      complete(),
+      complete(),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const uncached = vi.fn();
+
+    await runQuery("SELECT 1 AS warned_result", { onUncachedResult: uncached });
+    expect(uncached).toHaveBeenCalledTimes(1);
+
+    const kept = "SELECT 1 AS kept_result";
+    await runQuery(kept, { onUncachedResult: uncached });
+    await expect(
+      runQuery(kept, { onUncachedResult: uncached }),
+    ).resolves.toMatchObject({ cached: true });
+    expect(uncached).toHaveBeenCalledTimes(1);
+
+    execute.mockImplementation(async (query) =>
+      String(query.sql).startsWith("UPDATE bigquery_cache SET sql")
+        ? { rows: [] }
+        : cacheDatabase?.(query),
+    );
+    await runQuery("SELECT 1 AS unsaved_result", {
+      onUncachedResult: uncached,
+    });
+    expect(uncached).toHaveBeenCalledTimes(2);
+    expect(fetchMock).toHaveBeenCalledTimes(6);
+  });
+
   it("falls back to the cache row's created_at for results cached before fetchedAt existed", async () => {
     const cache = useCacheDatabase();
     vi.useFakeTimers();
@@ -3163,6 +3245,52 @@ describe("runQuery cancellation", () => {
       },
     );
 
+    it.each([
+      { code: "resourcesExceeded", reason: "resources_exceeded" },
+      { code: "invalidQuery", reason: "invalid_query" },
+    ])(
+      "reports an existing job's $code failure instead of running the same SQL again",
+      async ({ code, reason }) => {
+        vi.useFakeTimers();
+        const { fetchMock } = fakeBigQuery({
+          complete: () => false,
+          lookup: () => ({
+            status: { state: "DONE", errorResult: { reason: code } },
+          }),
+        });
+        vi.stubGlobal("fetch", fetchMock);
+        await callUntilDeadline();
+
+        const trace = newBigQueryQueryTrace();
+        const failure = await runQuery(sql, {
+          resumeAfter: new AbortController().signal,
+          trace,
+        }).catch((error: unknown) => error);
+
+        const [resumableId] = submissions(fetchMock);
+        expect(submissions(fetchMock)).toEqual([resumableId, resumableId]);
+        expect(failure).toBeInstanceOf(BigQueryBackendError);
+        expect(failure).toMatchObject({
+          operation: "job",
+          backendStatus: null,
+          backendReason: reason,
+        });
+        expect(trace.jobs).toEqual([
+          {
+            job: "existing",
+            slot: 1,
+            collectable: false,
+            state: "DONE",
+            ageSeconds: 0,
+            sameQuery: true,
+            failureReason: reason,
+            failureCode: code,
+          },
+        ]);
+        expect(cancellations(fetchMock)).toHaveLength(0);
+      },
+    );
+
     it("leaves a replacement job its deadline stopped running for the next call", async () => {
       vi.useFakeTimers();
       let complete = false;
@@ -3302,6 +3430,34 @@ describe("runQuery cancellation", () => {
             state: "DONE",
             sameQuery: true,
             failureReason: "backend_error",
+            failureCode: "backendError",
+          },
+        },
+        {
+          name: "was cancelled",
+          lookup: () => ({
+            status: { state: "DONE", errorResult: { reason: "stopped" } },
+          }),
+          attempt: {
+            state: "DONE",
+            sameQuery: true,
+            failureReason: "other",
+            failureCode: "stopped",
+          },
+        },
+        {
+          name: "failed with a reason that isn't a plain code",
+          lookup: () => ({
+            status: {
+              state: "DONE",
+              errorResult: { reason: "Not found: table a.b" },
+            },
+          }),
+          attempt: {
+            state: "DONE",
+            sameQuery: true,
+            failureReason: "other",
+            failureCode: null,
           },
         },
         {
