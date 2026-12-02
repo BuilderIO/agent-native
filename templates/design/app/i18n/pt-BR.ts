@@ -2497,6 +2497,10 @@ export default {
     starterPricingPrompt:
       "Uma página de preços com três planos, alternância mensal/anual, listas de funcionalidades e o plano recomendado em destaque.",
     designPromptTitle: "Vamos criar seu primeiro design",
+    designNextPromptTitle: "O que você quer criar agora?",
+    designSomethingNewPromptTitle: "Vamos criar algo novo",
+    designTodayPromptTitle: "O que vamos criar hoje?",
+    designNextAppPromptTitle: "Vamos dar vida ao seu próximo app",
     recent: "Recentes",
     browseAllTemplates: "Ver todos",
     connectBuilderIo: "Usar Builder.io",

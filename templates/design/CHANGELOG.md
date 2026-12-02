@@ -3,6 +3,12 @@
 All notable user-facing changes to Design are documented here. Open it any time
 from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-02
+
+### Fixed
+
+- Design home greets returning users with a new prompt
+
 ## 2026-12-01
 
 ### Added
@@ -11,12 +17,14 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 ### Improved
 
+- Large boards stay responsive: screens in view always load, off-screen and overview screens stop animating, and marquee selection and the layers panel no longer slow down as designs grow
 - Design holds less memory while editing large boards
 - Design releases more memory after you close the editor
 - Uses less memory when you duplicate screens and undo the copies.
 
 ### Fixed
 
+- Frame corner radius, spacing, and edge resize handles are easier to grab on the canvas.
 - Alignment moves Auto Layout children to the intended edge in reversed and right-to-left layouts.
 - Alt-dragging a screen resize handle keeps the screen centered when it snaps
 - Arrow keys on a focused panel handle or collapsed layer no longer move the selected screen
@@ -2174,11 +2182,5 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 - The Agent sidebar now links to the full Agent workspace so its context, resources, connections, automations, and access tabs remain reachable.
 - The export panel no longer stacks a duplicate Export block on every inspector update.
 - Screens no longer blink out and back in while zooming a multi-screen canvas.
-
-## 2026-08-01
-
-### Added
-
-- Review comments, replies, and mentions now send an email to the people involved
 
 For the full list of updates, see the [changelog folder](./changelog/).

@@ -749,7 +749,9 @@ export async function handleWorkspaceProviderOAuthCallback(
         }
         [clientId, clientSecret] = credentials;
       }
-      const tokens = await exchangeWorkspaceProviderOAuthCode({
+      const exchangeInput: Parameters<
+        typeof exchangeWorkspaceProviderOAuthCode
+      >[0] = {
         providerId,
         provider,
         clientId,
@@ -774,7 +776,18 @@ export async function handleWorkspaceProviderOAuthCallback(
               },
             }
           : {}),
-      });
+      };
+      let tokens: Record<string, unknown>;
+      try {
+        tokens = await exchangeWorkspaceProviderOAuthCode(exchangeInput);
+      } catch (error) {
+        if (!isGoogleWorkspaceOAuthProvider(providerId)) throw error;
+        return oauthFlowFailure(
+          event,
+          502,
+          `${provider.label} could not complete the OAuth token exchange. Start the connection again.`,
+        );
+      }
       const personalGrant =
         isPersonalProviderOAuth(providerId) &&
         resolvePersonalGrant(provider, flow, tokens);

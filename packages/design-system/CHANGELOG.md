@@ -1,5 +1,12 @@
 # @agent-native/design-system
 
+## 0.237.1
+
+### Patch Changes
+
+- 4857951: Declare the package's GitHub repository so npm accepts its provenance on publish.
+- Release all public npm packages with a patch version bump.
+
 ## 0.237.0
 
 ### Patch Changes

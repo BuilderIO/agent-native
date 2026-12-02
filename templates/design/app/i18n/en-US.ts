@@ -2394,6 +2394,10 @@ export default {
     starterPricingPrompt:
       "A three-tier pricing page with a monthly/annual toggle, feature checklists, and a highlighted recommended tier.",
     designPromptTitle: "Let's create your first design",
+    designNextPromptTitle: "What do you want to design next?",
+    designSomethingNewPromptTitle: "Let's create something new",
+    designTodayPromptTitle: "What are we creating today?",
+    designNextAppPromptTitle: "Let's bring your next app to life",
     recent: "Recent",
     browseAllTemplates: "Browse all",
     connectBuilderIo: "Use Builder.io",

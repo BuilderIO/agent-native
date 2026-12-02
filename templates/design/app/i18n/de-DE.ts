@@ -2528,6 +2528,10 @@ export default {
     starterPricingPrompt:
       "Eine Preisseite mit drei Tarifen, einer monatlichen/jährlichen Umschaltung, Funktionslisten und einem hervorgehobenen empfohlenen Tarif.",
     designPromptTitle: "Lass uns dein erstes Design erstellen",
+    designNextPromptTitle: "Was möchtest du als Nächstes entwerfen?",
+    designSomethingNewPromptTitle: "Lass uns etwas Neues gestalten",
+    designTodayPromptTitle: "Was gestalten wir heute?",
+    designNextAppPromptTitle: "Erwecken wir deine nächste App zum Leben",
     recent: "Zuletzt verwendet",
     browseAllTemplates: "Alle ansehen",
     connectBuilderIo: "Builder.io verwenden",
