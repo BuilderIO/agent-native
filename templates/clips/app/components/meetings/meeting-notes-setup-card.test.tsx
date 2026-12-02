@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   useBuilderConnectFlow: vi.fn(),
-  connectOptions: [] as Array<{ onConnected?: () => void }>,
+  latestConnectOptions: undefined as { onConnected?: () => void } | undefined,
 }));
 
 vi.mock("@agent-native/core/client/i18n", () => ({
@@ -14,7 +14,7 @@ vi.mock("@agent-native/core/client/i18n", () => ({
 
 vi.mock("@agent-native/toolkit/app/settings", () => ({
   useBuilderConnectFlow: (options: { onConnected?: () => void }) => {
-    mocks.connectOptions.push(options);
+    mocks.latestConnectOptions = options;
     return mocks.useBuilderConnectFlow(options);
   },
   BuilderConnectPopover: ({ children }: { children: React.ReactNode }) => (
@@ -60,7 +60,7 @@ describe("MeetingNotesSetupCard", () => {
   beforeEach(() => {
     vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
     mocks.useBuilderConnectFlow.mockReset().mockReturnValue(flowState());
-    mocks.connectOptions = [];
+    mocks.latestConnectOptions = undefined;
     host = document.createElement("div");
     document.body.append(host);
     root = createRoot(host);
@@ -79,7 +79,7 @@ describe("MeetingNotesSetupCard", () => {
 
   const button = (name: string) =>
     [...host.querySelectorAll("button")].find((b) =>
-      b.textContent?.includes(name),
+      b.textContent.includes(name),
     );
 
   it("asks to connect Builder.io when it isn't connected", async () => {
@@ -95,8 +95,7 @@ describe("MeetingNotesSetupCard", () => {
     await render(onRetry);
     expect(onRetry).not.toHaveBeenCalled();
 
-    const latest = mocks.connectOptions[mocks.connectOptions.length - 1];
-    await act(async () => latest?.onConnected?.());
+    await act(async () => mocks.latestConnectOptions?.onConnected?.());
     expect(onRetry).toHaveBeenCalledOnce();
   });
 
