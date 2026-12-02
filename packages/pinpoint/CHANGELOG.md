@@ -1,5 +1,11 @@
 # @agent-native/pinpoint
 
+## 0.1.125
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
 ## 0.1.124
 
 ### Patch Changes
@@ -595,12 +601,6 @@
 - Release all public npm packages with a patch version bump.
 
 ## 0.1.26
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.1.25
 
 ### Patch Changes
 
