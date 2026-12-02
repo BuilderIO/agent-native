@@ -1,3 +1,13 @@
+## 0.1.270
+
+### Patch Changes
+
+- Updated dependencies [96d0181]
+- Updated dependencies [462f53c]
+- Updated dependencies
+- Updated dependencies [84ab540]
+  - @agent-native/core@0.175.2
+
 ## 0.1.269
 
 ### Patch Changes
