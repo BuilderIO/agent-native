@@ -573,6 +573,54 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     });
   }
 
+  function ownText(el: Element): string {
+    return Array.from(el.childNodes)
+      .filter(function (node) {
+        return node.nodeType === Node.TEXT_NODE;
+      })
+      .map(function (node) {
+        return node.textContent ?? "";
+      })
+      .join("")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function addDataBoundMarks(
+    elements: Record<string, CapturedElement>,
+    sources: Map<string, Element>,
+  ): void {
+    var byAnchor = new Map<
+      string,
+      { entry: CapturedElement; text: string }[]
+    >();
+    Object.entries(elements).forEach(function ([nodeId, entry]) {
+      var key =
+        entry.anchor.file + ":" + entry.anchor.line + ":" + entry.anchor.column;
+      var el = sources.get(nodeId);
+      byAnchor.set(
+        key,
+        (byAnchor.get(key) ?? []).concat({
+          entry: entry,
+          text: el ? ownText(el) : "",
+        }),
+      );
+    });
+    byAnchor.forEach(function (copies) {
+      var texts = new Set(
+        copies
+          .map(function (copy) {
+            return copy.text;
+          })
+          .filter(Boolean),
+      );
+      if (texts.size < 2) return;
+      copies.forEach(function (copy) {
+        copy.entry.dataBound = ["text"];
+      });
+    });
+  }
+
   function frameLocation(): FrameLocation {
     var url = new URL(window.location.href);
     var state = url.searchParams.get(STATE_PARAM);
@@ -648,6 +696,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
         ? { location: frameLocation(), elements: await codeLocations(sources) }
         : null;
       if (app) addDesignSystemMarks(app.elements, sources);
+      if (app) addDataBoundMarks(app.elements, sources);
       if (inlineResources) {
         var inlined = await inlineRuntimeSnapshotResources(
           html,

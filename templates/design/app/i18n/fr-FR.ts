@@ -1502,6 +1502,9 @@ export default {
         "Modifications pas encore dans le code de l'app : {{count}}.",
       stay: "Rester",
       discard: "Annuler les modifications",
+      textFromData:
+        "Ce texte provient de données. Demandez à l'agent de le modifier.",
+      askAgent: "Demander à l'agent",
     },
     signUpToSave: "S'inscrire",
     signUpToSaveDescription:

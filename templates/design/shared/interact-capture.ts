@@ -203,12 +203,19 @@ export function parseInteractCaptureApp(
     ) {
       return null;
     }
-    const marks = raw as { variant?: unknown; tokens?: unknown };
+    const marks = raw as {
+      variant?: unknown;
+      tokens?: unknown;
+      dataBound?: unknown;
+    };
     const tokens = parseTokens(marks.tokens);
     elements[nodeId] = {
       anchor: { file: anchor.file, line: anchor.line, column: anchor.column },
       ...(boundedString(marks.variant, 64) ? { variant: marks.variant } : {}),
       ...(tokens ? { tokens } : {}),
+      ...(Array.isArray(marks.dataBound) && marks.dataBound.includes("text")
+        ? { dataBound: ["text"] }
+        : {}),
     };
   }
   return {

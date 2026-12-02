@@ -1411,6 +1411,8 @@ export default {
       switchDescription: "Changes not in the app's code yet: {{count}}.",
       stay: "Stay",
       discard: "Discard",
+      textFromData: "This text comes from data. Ask the agent to change it.",
+      askAgent: "Ask agent",
     },
     signUpToSave: "Sign up",
     signUpToSaveDescription:

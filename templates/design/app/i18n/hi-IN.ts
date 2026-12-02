@@ -1465,6 +1465,8 @@ export default {
       switchDescription: "ऐप के कोड में अभी न आए बदलाव: {{count}}।",
       stay: "रुकें",
       discard: "छोड़ें",
+      textFromData: "यह टेक्स्ट डेटा से आता है। इसे बदलने के लिए एजेंट से कहें।",
+      askAgent: "एजेंट से पूछें",
     },
     signUpToSave: "साइन अप करें",
     signUpToSaveDescription:

@@ -2321,6 +2321,38 @@ export const interactCaptureBridgeScript: string = `"use strict";
         if (Object.keys(tokens).length) entry.tokens = tokens;
       });
     }
+    function ownText(el) {
+      return Array.from(el.childNodes).filter(function(node) {
+        return node.nodeType === Node.TEXT_NODE;
+      }).map(function(node) {
+        return node.textContent ?? "";
+      }).join("").replace(/\\s+/g, " ").trim();
+    }
+    function addDataBoundMarks(elements, sources) {
+      var byAnchor = /* @__PURE__ */ new Map();
+      Object.entries(elements).forEach(function([nodeId, entry]) {
+        var key = entry.anchor.file + ":" + entry.anchor.line + ":" + entry.anchor.column;
+        var el = sources.get(nodeId);
+        byAnchor.set(
+          key,
+          (byAnchor.get(key) ?? []).concat({
+            entry,
+            text: el ? ownText(el) : ""
+          })
+        );
+      });
+      byAnchor.forEach(function(copies) {
+        var texts = new Set(
+          copies.map(function(copy) {
+            return copy.text;
+          }).filter(Boolean)
+        );
+        if (texts.size < 2) return;
+        copies.forEach(function(copy) {
+          copy.entry.dataBound = ["text"];
+        });
+      });
+    }
     function frameLocation() {
       var url = new URL(window.location.href);
       var state = url.searchParams.get(STATE_PARAM);
@@ -2384,6 +2416,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
         var html = snapshot.html;
         var app = withCodeLocations ? { location: frameLocation(), elements: await codeLocations(sources) } : null;
         if (app) addDesignSystemMarks(app.elements, sources);
+        if (app) addDataBoundMarks(app.elements, sources);
         if (inlineResources) {
           var inlined = await inlineRuntimeSnapshotResources(
             html,

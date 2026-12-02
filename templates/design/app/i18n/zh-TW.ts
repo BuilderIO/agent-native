@@ -1650,6 +1650,8 @@ export default {
       switchDescription: "尚未進入應用程式程式碼的變更：{{count}} 項。",
       stay: "留下",
       discard: "捨棄",
+      textFromData: "此文字來自資料。請讓代理來修改。",
+      askAgent: "詢問代理",
     },
     signUpToSave: "註冊",
     signUpToSaveDescription: "登入即可儲存這個設計的可編輯副本。",

@@ -1458,6 +1458,8 @@ export default {
       switchDescription: "التغييرات التي ليست في كود التطبيق بعد: {{count}}.",
       stay: "البقاء",
       discard: "تجاهل",
+      textFromData: "هذا النص يأتي من البيانات. اطلب من الوكيل تغييره.",
+      askAgent: "اسأل الوكيل",
     },
     signUpToSave: "سجل",
     signUpToSaveDescription:

@@ -1494,6 +1494,9 @@ export default {
       switchDescription: "まだアプリのコードにない変更: {{count}} 件。",
       stay: "とどまる",
       discard: "破棄",
+      textFromData:
+        "このテキストはデータから来ています。変更はエージェントに依頼してください。",
+      askAgent: "エージェントに依頼",
     },
     signUpToSave: "登録",
     signUpToSaveDescription:

@@ -26,4 +26,13 @@ describe("parseInteractCaptureApp", () => {
         .b,
     ).toEqual({ anchor });
   });
+
+  it("keeps only a text mark for data-bound values", () => {
+    expect(app({ dataBound: ["text", "x"] })?.elements.b?.dataBound).toEqual([
+      "text",
+    ]);
+    expect(
+      app({ dataBound: ["color"] })?.elements.b?.dataBound,
+    ).toBeUndefined();
+  });
 });

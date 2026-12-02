@@ -1,3 +1,5 @@
+import { sendToAgentChat } from "@agent-native/core/client/agent-chat";
+import type { SourceAnchor } from "@shared/app-frames";
 import {
   applyVisualEdit,
   buildCodeLayerProjection,
@@ -112,6 +114,10 @@ export interface TextContentChangeArgs {
   ) => ApplyLocalContentUpdateResult;
   canEditDesign: boolean;
   canEditLiveScreen?: boolean;
+  dataBoundTextAnchor?: (
+    frameId: string,
+    nodeId: string,
+  ) => SourceAnchor | null;
   prepareTextCreationFinalization: (
     fileId: string,
     nodeIds: readonly (string | null | undefined)[],
@@ -152,6 +158,7 @@ export function runTextContentChange(
     applyLocalContentUpdate,
     canEditDesign,
     canEditLiveScreen,
+    dataBoundTextAnchor,
     getFreshActiveContent,
     liveScreenSnapshotsById,
     prepareTextCreationFinalization,
@@ -204,6 +211,23 @@ export function runTextContentChange(
           ) ?? null)
         : null))
     : resolveCodeLayerNodeFromBridge(projection, selector);
+  const boundNodeId = targetNode?.dataAttributes["data-agent-native-node-id"];
+  const boundAnchor = boundNodeId
+    ? dataBoundTextAnchor?.(activeFile.id, boundNodeId)
+    : null;
+  if (boundAnchor) {
+    toast.error(t("designEditor.build.textFromData"), {
+      action: {
+        label: t("designEditor.build.askAgent"),
+        onClick: () =>
+          sendToAgentChat({
+            message: `The text of the element at ${boundAnchor.file}:${boundAnchor.line}:${boundAnchor.column} comes from data. Change it where that data is defined, not in this element.`,
+            submit: true,
+          }),
+      },
+    });
+    return "refused";
+  }
   const repeatXFor = targetNode?.repeatXFor;
   const textBinding =
     typeof targetNode?.attributes["x-text"] === "string"

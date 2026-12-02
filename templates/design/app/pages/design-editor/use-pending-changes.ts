@@ -1,5 +1,5 @@
 import { useActionQuery } from "@agent-native/core/client/hooks";
-import type { AppFrameCapture } from "@shared/app-frames";
+import type { AppFrameCapture, SourceAnchor } from "@shared/app-frames";
 import {
   copiesOf,
   diffFrameAgainstCapture,
@@ -37,6 +37,7 @@ export interface PendingChangesState {
   ) => { count: number; justThisOne: boolean } | null;
   setJustThisOne: (frameId: string, nodeId: string, on: boolean) => boolean;
   dismissAll: () => boolean;
+  dataBoundTextAnchor: (frameId: string, nodeId: string) => SourceAnchor | null;
 }
 
 export function usePendingChanges({
@@ -233,6 +234,12 @@ export function usePendingChanges({
     designSystemMarks,
     setVariant,
     elementsByFrame,
+    dataBoundTextAnchor: (frameId: string, nodeId: string) => {
+      const element = new Map(
+        Object.entries(baselines?.[frameId]?.elements ?? {}),
+      ).get(nodeId);
+      return element?.dataBound?.includes("text") ? element.anchor : null;
+    },
     copiesOf: copiesForNode,
     setJustThisOne: markJustThisOne,
     dismissAll,
