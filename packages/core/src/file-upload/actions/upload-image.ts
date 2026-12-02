@@ -596,8 +596,8 @@ function uploadNotConfiguredError(): string {
 export default defineAction({
   description:
     "Upload an image to the configured file-upload provider (Builder.io by default) and return a hosted CDN URL. " +
-    "With `idempotencyKey`, retries reuse the existing URL while its receipt exists; the receipt is auto-released after 24h if not released earlier, and the uploaded image is retained, not deleted. " +
-    'Pass `cleanup: "delete"` with the key to explicitly delete the uploaded image, or `cleanup: "release"` to commit it early. ' +
+    "With `idempotencyKey`, retries reuse the existing URL while its receipt exists. The receipt is staged for 24h, then committed for another 24h (or 24h from an early release) before it expires, so the key is not idempotent indefinitely. Receipt expiry never deletes the image, and no release is required to retain it. " +
+    'Pass `cleanup: "delete"` with the key to explicitly delete the uploaded image, or `cleanup: "release"` to commit the receipt early. ' +
     "Use this to turn a base64 data URL, a chat-attached image, or a transient remote URL into a hosted URL that " +
     'can be embedded in <img src="...">, slide HTML, documents, or shared with other apps. Returns storage setup guidance when no provider is configured.',
   schema: z
@@ -627,13 +627,13 @@ export default defineAction({
         .max(200)
         .optional()
         .describe(
-          "Optional retry key. Reusing the same key returns the existing URL while its receipt exists instead of uploading again. Staged receipts are auto-released after 24h without deleting the image.",
+          "Optional retry key. Reusing the same key returns the existing URL while its receipt exists instead of uploading again. The receipt is staged for 24h, then committed for another 24h (or 24h from an early release), after which the key no longer replays. Receipt expiry does not delete the image.",
         ),
       cleanup: z
         .enum(["delete", "release"])
         .optional()
         .describe(
-          'Requires `idempotencyKey`. "delete" explicitly deletes the uploaded image; "release" commits the upload early so it is kept.',
+          'Requires `idempotencyKey`. "delete" explicitly deletes the uploaded image; "release" commits the receipt early. No release is required to keep the image.',
         ),
     })
     .refine(
