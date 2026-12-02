@@ -46,6 +46,7 @@ import type {
   ElementSelectionIntent,
 } from "@/components/design/types";
 import { type RepromptDraftRequest } from "@/components/visual-editor";
+import { noteUserAction } from "@/lib/app-events";
 import type { UploadedFont } from "@/lib/font-upload";
 
 import {
@@ -560,6 +561,13 @@ export function useEditorSelectionAndStyles({
           isSupersededSelectionEcho(info, selectedElementRef.current)
         ) {
           return;
+        }
+        if (intent?.source === "pointer" && info.sourceId) {
+          noteUserAction({
+            kind: "select",
+            frameId: screenId,
+            nodeId: info.sourceId,
+          });
         }
         handleScreenElementSelect(screenId, info, intent);
         return;

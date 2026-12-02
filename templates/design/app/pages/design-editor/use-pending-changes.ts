@@ -8,9 +8,7 @@ import {
   setJustThisOne,
   type PendingChange,
 } from "@shared/pending-changes";
-import { useCallback, useEffect, useMemo, useRef } from "react";
-
-import { trackAppEventRelay } from "@/lib/app-events";
+import { useCallback, useMemo, useRef } from "react";
 
 import type { DesignFile } from "./types";
 
@@ -30,6 +28,7 @@ export interface PendingChangesState {
   truncated: boolean;
   elementsByFrame?: Readonly<Record<string, AppFrameCapture["elements"]>>;
   captureRunIdByFrame?: Readonly<Record<string, string | null>>;
+  capturedAtByFrame?: Readonly<Record<string, string>>;
   dismiss: (change: PendingChange) => boolean;
   designSystemMarks: (
     frameId: string,
@@ -109,27 +108,6 @@ export function usePendingChanges({
     }
     return counts;
   }, [baselines, changes]);
-
-  const editedFrames = useRef(new Set<string>());
-  const seenUnedited = useRef(new Set<string>());
-  useEffect(() => {
-    if (!baselines) return;
-    for (const [frameId, baseline] of Object.entries(baselines)) {
-      const count = countsByFrame[frameId] ?? 0;
-      if (count === 0) {
-        seenUnedited.current.add(frameId);
-      } else if (seenUnedited.current.delete(frameId)) {
-        trackAppEventRelay("app_frame_edited", {
-          msSinceFirstCapture: Math.max(
-            0,
-            Date.now() - Date.parse(baseline.capturedAt),
-          ),
-          first: !editedFrames.current.has(frameId),
-        });
-        editedFrames.current.add(frameId);
-      }
-    }
-  }, [baselines, countsByFrame]);
 
   const dismiss = useCallback(
     (change: PendingChange) => {
@@ -254,6 +232,17 @@ export function usePendingChanges({
     [baselines],
   );
 
+  const capturedAtByFrame = useMemo(
+    () =>
+      Object.fromEntries(
+        Object.entries(baselines ?? {}).map(([frameId, baseline]) => [
+          frameId,
+          baseline.capturedAt,
+        ]),
+      ),
+    [baselines],
+  );
+
   const captureRunIdByFrame = useMemo(
     () =>
       Object.fromEntries(
@@ -272,6 +261,7 @@ export function usePendingChanges({
     setVariant,
     elementsByFrame,
     captureRunIdByFrame,
+    capturedAtByFrame,
     copiesOf: copiesForNode,
     setJustThisOne: markJustThisOne,
     anchorFileOf: (frameId: string, nodeId: string) =>
