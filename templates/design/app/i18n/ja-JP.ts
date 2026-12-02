@@ -1207,6 +1207,7 @@ export default {
       noLayer: "ページのその部分は、この画面のレイヤーではありません。",
       pickPath: "選択したレイヤーのパス",
     },
+    pinsNotShown: "このフレームに表示されていないピン: {{count}}",
     codePanel: {
       title: "コード",
       close: "コードを閉じる",

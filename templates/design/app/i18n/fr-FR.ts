@@ -1212,6 +1212,7 @@ export default {
       noLayer: "Cette partie de la page n’est pas un calque de cet écran.",
       pickPath: "Chemin du calque sélectionné",
     },
+    pinsNotShown: "Épingles non affichées sur ce cadre : {{count}}",
     codePanel: {
       title: "Code",
       close: "Fermer le code",

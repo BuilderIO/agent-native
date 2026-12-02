@@ -1170,6 +1170,7 @@ export default {
       noLayer: "页面的该部分不是此屏幕的图层。",
       pickPath: "已选择图层路径",
     },
+    pinsNotShown: "此画框中未显示的标记：{{count}}",
     codePanel: {
       title: "代码",
       close: "关闭代码",

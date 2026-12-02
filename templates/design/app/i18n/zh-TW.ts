@@ -1374,6 +1374,7 @@ export default {
       noLayer: "頁面的該部分不是此畫面的圖層。",
       pickPath: "已選取圖層路徑",
     },
+    pinsNotShown: "此畫框中未顯示的標記：{{count}}",
     codePanel: {
       title: "程式碼",
       close: "關閉程式碼",

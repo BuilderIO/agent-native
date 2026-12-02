@@ -16,12 +16,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { isCanvasOverlayInteractionTarget } from "@/components/design/canvas-interactions/review-overlay-interaction";
 import { stubFaithfulWheelEvent } from "@/components/design/canvas-interactions/test-wheel-event";
 import { useReviewFocusRequest } from "@/hooks/use-review-focus-request";
+import { FramePinSourcesContext } from "@/lib/frame-pin-sources";
 import { ReviewAgentProvider } from "@/lib/review-agent/review-agent-context";
 import {
   makeReviewAgentRequest,
   REVIEW_AGENT_TEST_NOW,
 } from "@/lib/review-agent/test-review-agent-request";
 import type { ReviewAgentController } from "@/lib/review-agent/use-review-agent-requests";
+import { ReviewCommentEventContext } from "@/lib/review-comment-events";
 
 const mocks = vi.hoisted(() => ({
   createMutate: vi.fn(),
@@ -94,6 +96,10 @@ const comment: ReviewComment = vi.hoisted(
 );
 
 let reviewComments: ReviewComment[] = [comment];
+const filteredByTarget = new Map<
+  string | null,
+  { source: ReviewComment[]; result: object }
+>();
 
 // The composer's ProseMirror root exposes its tiptap editor on the DOM node.
 interface Editor {
@@ -206,9 +212,21 @@ vi.mock("@agent-native/core/client/review", async () => {
       mutate: mocks.updateMutate,
       isPending: false,
     }),
-    useReviewComments: () => ({
-      data: { comments: reviewComments, discussion: mocks.discussion },
-    }),
+    useReviewComments: (query: { targetId?: string | null }) => {
+      const key = query.targetId ?? null;
+      const cached = filteredByTarget.get(key);
+      if (cached?.source === reviewComments) return cached.result;
+      const result = {
+        data: {
+          comments: reviewComments.filter(
+            (item) => key === null || item.targetId === key,
+          ),
+          discussion: mocks.discussion,
+        },
+      };
+      filteredByTarget.set(key, { source: reviewComments, result });
+      return result;
+    },
   };
 });
 
@@ -3709,6 +3727,192 @@ describe("ReviewCanvasPins persisted thread popover", () => {
         selector: "source-equivalent:v1:body > main > div:nth-of-type(3)",
         relativePoint: { xPct: 25, yPct: 25 },
       },
+    });
+  });
+
+  it.each([true, false])(
+    "keeps the element's code location on a pin only when asked for it (%s)",
+    async (recordSourceAnchors) => {
+      const { fromFrame, requests } = crossOriginFrame();
+      const reported = vi.fn();
+      await act(async () => {
+        root.render(
+          <ReviewCommentEventContext.Provider value={reported}>
+            <ReviewCanvasPins
+              active
+              onClose={vi.fn()}
+              canvasSelector=".review-test-canvas"
+              resourceType="design"
+              resourceId="design-1"
+              targetId="screen-1"
+              canPost
+              canResolve
+              sourceType="fusion"
+              recordSourceAnchors={recordSourceAnchors}
+            />
+          </ReviewCommentEventContext.Provider>,
+        );
+      });
+      await act(async () => {
+        document
+          .querySelector<HTMLElement>("[data-review-click-plane]")
+          ?.dispatchEvent(
+            new MouseEvent("click", {
+              bubbles: true,
+              clientX: 150,
+              clientY: 175,
+            }),
+          );
+      });
+      const request = itemAt(
+        requests("agent-native:review-anchor-at-point"),
+        -1,
+      );
+      expect(request?.withSourceAnchor === true).toBe(recordSourceAnchors);
+      await act(async () => {
+        fromFrame({
+          type: "agent-native:review-anchor-at-point-result",
+          correlationId: request?.correlationId,
+          nodeId: "capture-card",
+          hitSelector: "source-equivalent:v1:body > main > div:nth-of-type(3)",
+          tagName: "div",
+          rect: { left: 100, top: 150, width: 200, height: 100 },
+          sourceAnchor: { file: "app/routes/home.tsx", line: 12, column: 4 },
+          viewportWidth: 800,
+          viewportHeight: 600,
+        });
+        document
+          .querySelector<HTMLButtonElement>("[data-review-test-type]")
+          ?.click();
+      });
+      await act(async () => {
+        document
+          .querySelector<HTMLButtonElement>("[data-review-test-submit]")
+          ?.click();
+      });
+      const anchor = mocks.createMutate.mock.calls[0]?.[0]?.anchor;
+      expect(anchor?.nodeId).toBe("capture-card");
+      expect(anchor?.sourceAnchor).toEqual(
+        recordSourceAnchors
+          ? { file: "app/routes/home.tsx", line: 12, column: 4 }
+          : undefined,
+      );
+      mocks.createMutate.mock.calls[0]?.[1]?.onSuccess?.(comment);
+      expect(reported).toHaveBeenCalledWith(
+        recordSourceAnchors ? "interact" : "design",
+      );
+    },
+  );
+
+  describe("pins placed in Interact", () => {
+    const location = { file: "app/routes/home.tsx", line: 12, column: 4 };
+    const interactPin = (overrides: Record<string, unknown> = {}) => ({
+      ...comment,
+      targetId: "interact-screen",
+      anchor: {
+        nodeId: "capture-live",
+        point: { xPct: 25, yPct: 30 },
+        sourceAnchor: location,
+        ...overrides,
+      },
+    });
+    const renderFrame = async (
+      elements: Record<string, { anchor: typeof location; copies?: number }>,
+    ) => {
+      await act(async () => {
+        root.render(
+          <FramePinSourcesContext.Provider value={{ "frame-1": elements }}>
+            <ReviewCanvasPins
+              active={false}
+              onClose={vi.fn()}
+              canvasSelector=".review-test-canvas"
+              resourceType="design"
+              resourceId="design-1"
+              targetId="frame-1"
+              screenId="frame-1"
+              canPost
+              canResolve
+            />
+          </FramePinSourcesContext.Provider>,
+        );
+      });
+    };
+    const pins = () => document.querySelectorAll("[data-review-pin]").length;
+    const hidden = () =>
+      document.querySelector("[data-review-hidden-pins]")?.textContent;
+
+    it("shows the pin on the frame's element from the same line of code", async () => {
+      reviewComments = [interactPin()];
+      await renderFrame({ card: { anchor: location } });
+      expect(pins()).toBe(1);
+      expect(hidden()).toBeUndefined();
+    });
+
+    it("counts a pin it cannot place instead of dropping it silently", async () => {
+      reviewComments = [interactPin()];
+      for (const other of [
+        { ...location, line: 99 },
+        { ...location, column: 9 },
+      ]) {
+        await renderFrame({ card: { anchor: other } });
+        expect(pins()).toBe(0);
+        expect(hidden()).toBe("designEditor.pinsNotShown");
+      }
+      await renderFrame({ card: { anchor: location, copies: 3 } });
+      expect(pins()).toBe(0);
+      expect(hidden()).toBe("designEditor.pinsNotShown");
+    });
+
+    it("keeps the board from drawing a second copy of a pin a frame already shows", async () => {
+      reviewComments = [interactPin()];
+      const renderBoard = async () => {
+        await act(async () => {
+          root.render(
+            <FramePinSourcesContext.Provider
+              value={{ "frame-1": { card: { anchor: location } } }}
+            >
+              <ReviewCanvasPins
+                active={false}
+                onClose={vi.fn()}
+                canvasSelector=".review-test-canvas"
+                resourceType="design"
+                resourceId="design-1"
+                targetId={null}
+                canPost
+                canResolve
+              />
+            </FramePinSourcesContext.Provider>,
+          );
+        });
+      };
+      await renderBoard();
+      expect(pins()).toBe(0);
+      reviewComments = [
+        interactPin({ sourceAnchor: { ...location, line: 99 } }),
+      ];
+      await renderBoard();
+      expect(pins()).toBe(1);
+    });
+
+    it("shows nothing from Interact on a frame with no captured elements", async () => {
+      reviewComments = [interactPin()];
+      await act(async () => {
+        root.render(
+          <ReviewCanvasPins
+            active={false}
+            onClose={vi.fn()}
+            canvasSelector=".review-test-canvas"
+            resourceType="design"
+            resourceId="design-1"
+            targetId="frame-1"
+            screenId="frame-1"
+            canPost
+            canResolve
+          />,
+        );
+      });
+      expect(pins()).toBe(0);
+      expect(hidden()).toBeUndefined();
     });
   });
 

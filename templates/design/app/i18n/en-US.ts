@@ -1125,6 +1125,7 @@ export default {
       noLayer: "That part of the page isn't a layer of this screen.",
       pickPath: "Picked layer path",
     },
+    pinsNotShown: "Pins not shown on this frame: {{count}}",
     codePanel: {
       title: "Code",
       close: "Close code",
