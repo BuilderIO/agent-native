@@ -6,7 +6,6 @@ import {
   contentDatabaseQueryFilter,
 } from "@/hooks/use-content-database";
 import { useDocument } from "@/hooks/use-documents";
-import { useStableCallback } from "@/hooks/use-stable-callback";
 import { documentQueryKey } from "@/lib/document-query";
 import { documentReadFailure } from "@/lib/document-read-failures";
 import { isDocumentNotYetVisibleError } from "@/lib/document-scoped-read-retry";
@@ -20,19 +19,17 @@ export function useCollectionSource(
   const queryClient = useQueryClient();
   const id = databaseDocumentId || null;
   const read = useDocument(id);
-  const document = read.data;
+  const { data: document, refetch } = read;
   const failing = id !== null && read.errorUpdatedAt > read.dataUpdatedAt;
   const refused =
     failing &&
+    document === undefined &&
     isDocumentNotYetVisibleError(
       documentReadFailure(queryClient, documentQueryKey(id), read),
     );
   const failureRun = failing ? `${id}:${read.dataUpdatedAt}` : null;
   const [gaveUpOn, setGaveUpOn] = useState<string | null>(null);
   const gaveUp = failureRun !== null && gaveUpOn === failureRun;
-  const readAgain = useStableCallback(() =>
-    read.refetch({ cancelRefetch: false }),
-  );
 
   useEffect(() => {
     if (failureRun === null) return;
@@ -47,7 +44,7 @@ export function useCollectionSource(
       for (const delay of COLLECTION_SOURCE_RECHECK_DELAYS_MS) {
         await pause(delay);
         if (stopped()) return;
-        const result = await readAgain();
+        const result = await refetch({ cancelRefetch: false });
         if (stopped() || !result.isError) return;
       }
       setGaveUpOn(failureRun);
@@ -56,19 +53,23 @@ export function useCollectionSource(
       stop.abort();
       window.clearTimeout(timer);
     };
-  }, [failureRun, readAgain]);
+  }, [failureRun, refetch]);
 
-  const recovering = useRef(false);
+  const recoveringFrom = useRef<string | null>(null);
   useEffect(() => {
     if (failing) {
-      recovering.current = true;
+      recoveringFrom.current = id;
       return;
     }
-    if (!document || !id || !recovering.current) return;
-    recovering.current = false;
-    void queryClient.invalidateQueries(contentDatabaseQueryFilter(id));
+    if (!document || !id || recoveringFrom.current !== id) return;
+    recoveringFrom.current = null;
+    setGaveUpOn(null);
+    void queryClient.invalidateQueries(contentDatabaseQueryFilter(id), {
+      cancelRefetch: false,
+    });
     void queryClient.invalidateQueries(
       contentDatabaseConstrainedQueryFilter(id),
+      { cancelRefetch: false },
     );
   }, [document, failing, id, queryClient]);
 
@@ -79,7 +80,7 @@ export function useCollectionSource(
     !databaseId ||
     !id ||
     wrongCollection ||
-    (failing && (document ? refused && gaveUp : refused || gaveUp));
+    (failing && document === undefined && (refused || gaveUp));
 
   return { document, unavailable };
 }
