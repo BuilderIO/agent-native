@@ -388,6 +388,14 @@ describe("TwitterAPI.io client", () => {
       billed: 3,
     });
 
+    serve(() => ({
+      body: { status: "success", msg: "success", tweets: [rawPost("1")] },
+    }));
+    expect(await lookupXPosts("test-token", ["1", "2", "3", "4"])).toEqual({
+      posts: [expect.objectContaining({ id: "1" })],
+      unavailable: ["2", "3", "4"],
+      billed: 4,
+    });
     expect(first(requests).url.pathname).toBe("/twitter/tweets");
     expect(first(requests).url.searchParams.get("tweet_ids")).toBe("1,2,3");
 

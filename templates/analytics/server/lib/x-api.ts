@@ -358,11 +358,12 @@ function fieldsMissing(
   path: string,
   missing: number,
   returned: number,
+  billed: number,
 ): XRequestError {
   return xError(
     `TwitterAPI.io ${path} returned ${missing} of ${returned} posts without all of ${POST_FIELDS}. TwitterAPI.io may have renamed a field.`,
     "x_fields_missing",
-    Math.max(1, returned),
+    billed,
   );
 }
 
@@ -516,7 +517,12 @@ export async function listXUserPostsPage(
     if (parsed) entries.push({ kind: "post", id, createdAt, post: parsed });
   }
   if (entries.length < raws.length) {
-    throw fieldsMissing(path, raws.length - entries.length, raws.length);
+    throw fieldsMissing(
+      path,
+      raws.length - entries.length,
+      raws.length,
+      billed,
+    );
   }
   if (typeof body.has_next_page !== "boolean") {
     throw xError(
@@ -564,7 +570,7 @@ export async function lookupXPosts(
       null,
     );
   }
-  const billed = Math.max(1, body.tweets.length);
+  const billed = Math.max(1, ids.length, body.tweets.length);
   const asked = new Set(ids);
   const named = body.tweets.filter(
     (raw) => !(isRecord(raw) && (raw.id === "" || raw.id === undefined)),
@@ -572,7 +578,7 @@ export async function lookupXPosts(
   const posts: XPost[] = [];
   for (const raw of named) {
     const post = isRecord(raw) ? parseXPost(raw as RawPost) : null;
-    if (!post) throw fieldsMissing(path, 1, body.tweets.length);
+    if (!post) throw fieldsMissing(path, 1, body.tweets.length, billed);
     if (asked.has(post.id)) posts.push(post);
   }
   const returned = new Set(posts.map((post) => post.id));
