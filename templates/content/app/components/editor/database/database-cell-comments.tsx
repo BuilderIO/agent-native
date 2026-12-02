@@ -261,6 +261,7 @@ export function DatabaseCellComments({
           collisionPadding={12}
           collisionBoundary={cardContainer ?? []}
           className="database-cell-comment-card"
+          aria-label={t("comments.commentTitle")}
           data-database-cell-comment-card={card?.mode}
           data-overflowing={overflowing ? "" : undefined}
           onOpenAutoFocus={(event) => {
@@ -312,6 +313,11 @@ export function DatabaseCellComments({
                 currentUserEmail={session?.email ?? undefined}
                 currentUserOrgId={session?.orgId ?? undefined}
                 keepOpenRef={keepOpenRef}
+                onPosted={() => {
+                  if (layer?.contains(document.activeElement)) {
+                    layer.focus({ preventScroll: true });
+                  }
+                }}
                 onClose={close}
                 onSettled={settle}
                 onOpenRow={(threadId) => {
@@ -339,6 +345,7 @@ function DatabaseCellCommentCard({
   currentUserEmail,
   currentUserOrgId,
   keepOpenRef,
+  onPosted,
   onClose,
   onSettled,
   onOpenRow,
@@ -351,6 +358,7 @@ function DatabaseCellCommentCard({
   currentUserEmail?: string;
   currentUserOrgId?: string;
   keepOpenRef: MutableRefObject<boolean>;
+  onPosted: () => void;
   onClose: () => void;
   onSettled: () => void;
   onOpenRow: (threadId: string) => void;
@@ -490,8 +498,12 @@ function DatabaseCellCommentCard({
       onPendingChange={changePendingComment}
       onPendingDone={(id, threadId) => {
         if (!completePendingComment(id)) return;
-        if (threadId) setPostedThreadId(threadId);
-        else onClose();
+        if (!threadId) {
+          onClose();
+          return;
+        }
+        onPosted();
+        setPostedThreadId(threadId);
       }}
       currentUserEmail={currentUserEmail}
       currentUserOrgId={currentUserOrgId}

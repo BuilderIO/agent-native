@@ -212,6 +212,21 @@ const startButton = () =>
     "[data-database-cell-comment-start]",
   )!;
 
+function FullScreen({ children }: { children: ReactNode }) {
+  const [element, setElement] = useState<HTMLDivElement | null>(null);
+  return (
+    <Dialog open>
+      <DialogContent ref={setElement} closeLabel="Close">
+        <DialogTitle>Tasks</DialogTitle>
+        <DialogDescription>Tasks</DialogDescription>
+        <DatabaseCellCommentsContainerContext.Provider value={element}>
+          {children}
+        </DatabaseCellCommentsContainerContext.Provider>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 function stubHover(canHover: boolean) {
   vi.stubGlobal(
     "matchMedia",
@@ -533,58 +548,33 @@ describe("Comments on a Collection table cell", () => {
     expect(client.getQueryState(rows)?.isInvalidated).toBe(true);
   });
 
-  it("opens inside the dialog showing the table, and the cell's buttons still switch it", async () => {
+  it("leaves the rest of the page clickable while a card is open", async () => {
     stored = [comment("t-status", "status")];
-    const dialog = document.createElement("div");
-    document.body.append(dialog);
     await render(
-      <DatabaseCellCommentsContainerContext.Provider value={dialog}>
-        {cell(
-          row(
-            { canComment: true, canEdit: true },
-            {
-              open: 1,
-              properties: { status: { open: 1, latestThreadId: "t-status" } },
-            },
-          ),
-        )}
-      </DatabaseCellCommentsContainerContext.Provider>,
+      cell(
+        row(
+          { canComment: true, canEdit: true },
+          {
+            open: 1,
+            properties: { status: { open: 1, latestThreadId: "t-status" } },
+          },
+        ),
+      ),
     );
-    const marker = container.querySelector<HTMLButtonElement>(
-      "[data-database-cell-comments]",
+    await act(async () =>
+      container
+        .querySelector<HTMLButtonElement>("[data-database-cell-comments]")
+        ?.click(),
     );
-    expect(marker).not.toBeNull();
-    await act(async () => marker?.click());
-    await settle();
-    expect(dialog.contains(card())).toBe(true);
-    expect(document.body.style.pointerEvents).not.toBe("none");
-    await act(async () => startButton().click());
     await settle();
     expect(card()?.getAttribute("data-database-cell-comment-card")).toBe(
-      "start",
+      "read",
     );
-    expect(dialog.contains(card())).toBe(true);
-    await act(async () => root.unmount());
-    root = createRoot(container);
-    dialog.remove();
+    expect(document.body.style.pointerEvents).not.toBe("none");
   });
 
   it("starts a comment from a cell in a full-screen view, whose dialog keeps focus inside it", async () => {
     stored = [comment("t-status", "status")];
-    function FullScreen({ children }: { children: ReactNode }) {
-      const [element, setElement] = useState<HTMLDivElement | null>(null);
-      return (
-        <Dialog open>
-          <DialogContent ref={setElement} closeLabel="Close">
-            <DialogTitle>Tasks</DialogTitle>
-            <DialogDescription>Tasks</DialogDescription>
-            <DatabaseCellCommentsContainerContext.Provider value={element}>
-              {children}
-            </DatabaseCellCommentsContainerContext.Provider>
-          </DialogContent>
-        </Dialog>
-      );
-    }
     await render(
       <FullScreen>
         {cell(
@@ -633,6 +623,39 @@ describe("Comments on a Collection table cell", () => {
       "start",
     );
     expect(document.activeElement).toBe(composer());
+  });
+
+  it("keeps focus in the card when a comment posted in a full-screen view becomes its thread", async () => {
+    await render(
+      <FullScreen>{cell(row({ canComment: true, canEdit: true }))}</FullScreen>,
+    );
+    const dialog = document.querySelector<HTMLElement>('[role="dialog"]');
+    const start = dialog?.querySelector<HTMLButtonElement>(
+      "[data-database-cell-comment-start]",
+    );
+    start?.focus();
+    await act(async () => start?.click());
+    await settle();
+    const composer = richEditor(card() ?? undefined);
+    expect(document.activeElement).toBe(composer);
+    if (composer) await setRichEditorValue(composer, "Should this be Done?");
+    const send = button(card() ?? document, "comments.submit");
+    expect(send).toBeTruthy();
+    await act(async () => send?.click());
+    await settle();
+    await settle();
+    expect(card()?.querySelector('[data-thread-card="posted"]')).not.toBeNull();
+    expect(composer?.isConnected).toBe(false);
+    expect(card()?.contains(document.activeElement)).toBe(true);
+  });
+
+  it("names the card for assistive technology", async () => {
+    await render(cell(row({ canComment: true, canEdit: true })));
+    await act(async () => startButton().click());
+    await settle();
+    expect(card()?.getAttribute("role")).toBe("dialog");
+    expect(card()?.getAttribute("aria-label")).toBe("comments.commentTitle");
+    expect(card()?.getAttribute("tabindex")).toBe("-1");
   });
 
   it("offers no way to start a comment to someone who can only view", async () => {
