@@ -10,16 +10,8 @@ import {
 /**
  * The client gate that blocks a chat turn before any agent call.
  *
- * Reported: "the first question after a cold start can fail with 'Could not verify
- * saved AI connections. Try again shortly.'" — a message that reads like a credentials problem. The
- * mechanism is here, and it is a timeout: `waitForStatus` races the status request against a timer
- * and resolves `{state:"unavailable"}` when the timer wins, so a cold function whose
- * `/_agent-native/agent-engine/status` answer lands late is reported to the person as a connection
- * failure. These cases pin that behaviour deterministically (a small `timeoutMs`, a fetch that never
- * answers), and the last two prove the harness is not simply failing everything.
- *
- * They characterise what ships today. The fix changes the slow case into a distinguishable state
- * ("still connecting") — that test will need a new expectation next to these, not a rewrite of them.
+ * A status request that exceeds its deadline is unavailable, while a later valid answer within the
+ * probe window must still allow dispatch. Missing and unavailable answers remain distinct.
  */
 const status = (body: unknown) =>
   (async () =>
