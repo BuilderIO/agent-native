@@ -106,6 +106,15 @@ describe("TwitterAPI.io client", () => {
     expect(parseXCreatedAt(undefined)).toBeNull();
   });
 
+  it("refuses a createdAt offset with 60 or more minutes or more than 14 hours", () => {
+    expect(parseXCreatedAt("Tue Dec 10 07:00:30 +1400 2024")).toBe(
+      "2024-12-09T17:00:30.000Z",
+    );
+    expect(parseXCreatedAt("Tue Dec 10 07:00:30 +0060 2024")).toBeNull();
+    expect(parseXCreatedAt("Tue Dec 10 07:00:30 -0199 2024")).toBeNull();
+    expect(parseXCreatedAt("Tue Dec 10 07:00:30 +1500 2024")).toBeNull();
+  });
+
   it("maps the six counts and the links, with no unwound address, and links a quoted post", () => {
     expect(
       parseXPost(

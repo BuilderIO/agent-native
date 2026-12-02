@@ -235,7 +235,7 @@ export function parseXCreatedAt(value: unknown): string | null {
   const [, monthName, day, hour, minute, second, sign, offH, offM, year] =
     match;
   const month = MONTHS.indexOf(String(monthName));
-  if (month === -1) return null;
+  if (month === -1 || Number(offH) > 14 || Number(offM) >= 60) return null;
   const local = Date.UTC(
     Number(year),
     month,
