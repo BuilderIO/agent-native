@@ -1156,6 +1156,7 @@ export default {
       capture: "Auf die Zeichenfläche übernehmen",
       captureHint:
         "Kopiere einen Teil der Seite auf die Zeichenfläche, um damit zu gestalten",
+      captureRefresh: "{{name}} aktualisieren",
       captureWholePage: "Ganze Seite",
       captureVisible: "Was auf dem Bildschirm zu sehen ist",
       capturePick: "Einen Bereich auswählen",
@@ -1191,6 +1192,16 @@ export default {
       nothingPicked: "Wähle zuerst einen Teil der Seite aus.",
       unreadable: "Die Seite konnte zum Erfassen nicht gelesen werden.",
       failed: "Konnte nicht auf die Zeichenfläche erfassen.",
+      refreshed: "{{name}} aus der App aktualisiert",
+      pending: "{{count}} ausstehend",
+      pendingHint:
+        "Änderungen an diesem Frame, die noch nicht im Code sind. Übernimm sie über das Build-Menü.",
+      codeChanged: "Code geändert",
+      codeChangedHint:
+        "Ein Agent hat den Code dieses Frames geändert. Öffne die App auf dieser Seite und wähle dann unter Erfassen Aktualisieren.",
+      statusUnknown: "Status unbekannt",
+      statusUnknownHint:
+        "Konnte nicht prüfen, ob sich der Code dieses Frames geändert hat.",
       captured: "Auf die Zeichenfläche erfasst als {{name}}",
       capturedPageTop:
         "Die oberen {{max}} px einer {{height}} px hohen Seite auf die Zeichenfläche erfasst als {{name}}",

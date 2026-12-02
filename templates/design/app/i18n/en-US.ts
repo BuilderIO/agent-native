@@ -1065,6 +1065,7 @@ export default {
       selectToEditHint: "Pick something on the page to change it",
       capture: "Capture to the canvas",
       captureHint: "Copy part of the page onto the canvas to design with",
+      captureRefresh: "Refresh {{name}}",
       captureWholePage: "Whole page",
       captureVisible: "What's on screen",
       capturePick: "Pick a part",
@@ -1099,6 +1100,15 @@ export default {
       nothingPicked: "Pick a part of the page first.",
       unreadable: "Couldn't read the page to capture it.",
       failed: "Couldn't capture to the canvas.",
+      refreshed: "Refreshed {{name}} from the app",
+      pending: "{{count}} pending",
+      pendingHint:
+        "Edits on this frame that aren't in the code yet. Build them from the Build menu.",
+      codeChanged: "Code changed",
+      codeChangedHint:
+        "An agent changed this frame's code. Open the app at this page, then choose Refresh in Capture.",
+      statusUnknown: "Status unknown",
+      statusUnknownHint: "Couldn't check whether this frame's code changed.",
       captured: "Captured to the canvas as {{name}}",
       capturedPageTop:
         "Captured the top {{max}}px of a {{height}}px page as {{name}}",

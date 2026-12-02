@@ -6,6 +6,7 @@ import { getBrowserTabId } from "@agent-native/core/client/hooks";
 import {
   INTERACT_LOCATION_KEY,
   frameRoute,
+  appFrameScope,
   parseInteractLocation,
   routeWithState,
   screenIdAtLocation,
@@ -131,5 +132,16 @@ export function useInteractLocation({
     focusScreen,
   ]);
 
-  return { interactRoutePathFor };
+  const capturedFrameAtPage = useMemo(
+    () =>
+      enabled && interactActive && routePath
+        ? screenIdAtLocation(
+            frames.filter((frame) => appFrameScope(screenMetadata[frame.id])),
+            routePath,
+          )
+        : undefined,
+    [enabled, interactActive, routePath, frames, screenMetadata],
+  );
+
+  return { interactRoutePathFor, capturedFrameAtPage };
 }

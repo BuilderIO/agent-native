@@ -1114,6 +1114,7 @@ export default {
       selectToEditHint: "在页面上选择要修改的内容",
       capture: "捕获到画布",
       captureHint: "将页面的一部分复制到画布上，用于设计",
+      captureRefresh: "刷新 {{name}}",
       captureWholePage: "整个页面",
       captureVisible: "屏幕上的内容",
       capturePick: "选取一部分",
@@ -1146,6 +1147,14 @@ export default {
       nothingPicked: "请先选择页面的一部分。",
       unreadable: "无法读取页面以进行捕获。",
       failed: "无法捕获到画布。",
+      refreshed: "已从应用刷新 {{name}}",
+      pending: "{{count}} 项待处理",
+      pendingHint: "此画框中尚未写入代码的编辑。请从 Build 菜单中构建。",
+      codeChanged: "代码已更改",
+      codeChangedHint:
+        "智能体更改了此画框的代码。在此页面打开应用，然后在捕获中选择刷新。",
+      statusUnknown: "状态未知",
+      statusUnknownHint: "无法检查此画框的代码是否已更改。",
       captured: "已捕获到画布，名称为 {{name}}",
       capturedPageTop:
         "已将 {{height}}px 页面顶部的 {{max}}px 捕获到画布，名称为 {{name}}",

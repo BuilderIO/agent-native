@@ -240,6 +240,7 @@ function DesignEditor() {
     editorLayoutAndStructure,
     editorEditCommands,
     editorLayerModels,
+    editorModes,
   });
   const editorSourceAndSync = useEditorSourceAndSync({
     editorCore,

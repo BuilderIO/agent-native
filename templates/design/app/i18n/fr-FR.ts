@@ -1150,6 +1150,7 @@ export default {
       selectToEditHint: "Choisissez un élément de la page à modifier",
       capture: "Capturer sur le canevas",
       captureHint: "Copier une partie de la page sur le canevas pour concevoir",
+      captureRefresh: "Actualiser {{name}}",
       captureWholePage: "Page entière",
       captureVisible: "Ce qui est affiché à l'écran",
       capturePick: "Choisir une partie",
@@ -1185,6 +1186,16 @@ export default {
       nothingPicked: "Sélectionnez d’abord une partie de la page.",
       unreadable: "Impossible de lire la page pour la capturer.",
       failed: "Impossible de capturer sur le canevas.",
+      refreshed: "{{name}} actualisé depuis l'app",
+      pending: "{{count}} en attente",
+      pendingHint:
+        "Modifications de ce cadre qui ne sont pas encore dans le code. Appliquez-les depuis le menu Build.",
+      codeChanged: "Code modifié",
+      codeChangedHint:
+        "Un agent a modifié le code de ce cadre. Ouvrez l'app sur cette page, puis choisissez Actualiser dans Capturer.",
+      statusUnknown: "Statut inconnu",
+      statusUnknownHint:
+        "Impossible de vérifier si le code de ce cadre a changé.",
       captured: "Capturé sur le canevas sous le nom {{name}}",
       capturedPageTop:
         "Les {{max}} px du haut d’une page de {{height}} px ont été capturés sur le canevas sous le nom {{name}}",

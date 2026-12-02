@@ -1146,6 +1146,7 @@ export default {
       selectToEditHint: "ページ上の要素を選んで変更します",
       capture: "キャンバスに取り込む",
       captureHint: "ページの一部をキャンバスにコピーして、デザインに使います",
+      captureRefresh: "{{name}} を更新",
       captureWholePage: "ページ全体",
       captureVisible: "画面に表示中の部分",
       capturePick: "部分を選ぶ",
@@ -1180,6 +1181,16 @@ export default {
       nothingPicked: "先にページの一部を選択してください。",
       unreadable: "キャプチャするためのページを読み取れませんでした。",
       failed: "キャンバスへのキャプチャに失敗しました。",
+      refreshed: "{{name}} をアプリから更新しました",
+      pending: "保留中 {{count}} 件",
+      pendingHint:
+        "まだコードに反映されていないこのフレームの編集です。Build メニューから反映してください。",
+      codeChanged: "コード変更あり",
+      codeChangedHint:
+        "エージェントがこのフレームのコードを変更しました。このページでアプリを開き、キャプチャから更新を選んでください。",
+      statusUnknown: "状態不明",
+      statusUnknownHint:
+        "このフレームのコードが変更されたか確認できませんでした。",
       captured: "{{name}} としてキャンバスにキャプチャしました",
       capturedPageTop:
         "{{height}}px のページの上部 {{max}}px を {{name}} としてキャンバスにキャプチャしました",

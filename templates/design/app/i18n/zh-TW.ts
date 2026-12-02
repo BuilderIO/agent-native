@@ -1177,6 +1177,7 @@ export default {
       selectToEditHint: "在頁面上選取要變更的內容",
       capture: "擷取到畫布",
       captureHint: "將頁面的一部分複製到畫布上，用來設計",
+      captureRefresh: "重新整理 {{name}}",
       captureWholePage: "整個頁面",
       captureVisible: "螢幕上的內容",
       capturePick: "選取一部分",
@@ -1350,6 +1351,14 @@ export default {
       nothingPicked: "請先選取頁面的一部分。",
       unreadable: "無法讀取頁面以進行擷取。",
       failed: "無法擷取到畫布。",
+      refreshed: "已從應用程式重新整理 {{name}}",
+      pending: "{{count}} 項待處理",
+      pendingHint: "此畫框中尚未寫入程式碼的編輯。請從 Build 選單中建置。",
+      codeChanged: "程式碼已變更",
+      codeChangedHint:
+        "代理程式變更了此畫框的程式碼。在此頁面開啟應用程式，然後在擷取中選擇重新整理。",
+      statusUnknown: "狀態不明",
+      statusUnknownHint: "無法確認此畫框的程式碼是否已變更。",
       captured: "已擷取到畫布，名稱為 {{name}}",
       capturedPageTop:
         "已將 {{height}}px 頁面頂部的 {{max}}px 擷取到畫布，名稱為 {{name}}",

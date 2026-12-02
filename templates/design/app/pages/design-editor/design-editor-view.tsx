@@ -1571,7 +1571,10 @@ export function renderDesignEditorView({
                         }
                       : {})}
                     {...(canEditDesign
-                      ? { onCapture: interactCapture.capture }
+                      ? {
+                          onCapture: interactCapture.capture,
+                          refreshFrameName: interactCapture.refreshFrameName,
+                        }
                       : {})}
                     onModeChange={handleToolbarModeChange}
                     showModeTabs
@@ -1657,6 +1660,12 @@ export function renderDesignEditorView({
             leftChromeOverlayInset,
             rightSidebarVisible,
             chromeInsetLeft,
+            pendingCounts:
+              pendingChanges.status === "error"
+                ? "unknown"
+                : pendingChanges.status === "ready"
+                  ? pendingChanges.countsByFrame
+                  : undefined,
           })
         )}
 
