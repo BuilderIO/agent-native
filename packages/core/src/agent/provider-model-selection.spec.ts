@@ -62,6 +62,8 @@ const keySources = new Map<string, KeySource>();
 let keyLookupFails = false;
 let builderSource: KeySource = undefined;
 vi.mock("../server/credential-provider.js", () => ({
+  getBuilderGatewayBaseUrl: () =>
+    "https://api.builder.io/agent-native/gateway/v1",
   canUseDeployCredentialFallbackForRequest: vi.fn(
     () => deploymentFallbackState.allowed,
   ),
