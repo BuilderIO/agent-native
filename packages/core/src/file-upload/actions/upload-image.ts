@@ -274,10 +274,12 @@ async function settleUploadReceipt(
 
     const deleted = await deleteReceiptProviderObject(receipt);
     if (!deleted) {
+      const retryAt = Date.now() + UPLOAD_RECEIPT_RETRY_DELAY_MS;
       await compareAndSetAppState(key, deleting, {
         ...receipt,
-        status: "staged",
-        expiresAt: Date.now() + UPLOAD_RECEIPT_RETRY_DELAY_MS,
+        status: "deleting",
+        expiresAt: retryAt,
+        leaseExpiresAt: retryAt,
       });
       return { idempotencyKey, deleted: false };
     }
@@ -446,8 +448,9 @@ export async function runUploadReceiptCleanupOnce(options?: {
     try {
       await appStateCompareAndSet(row.sessionId, row.key, deleting, {
         ...receipt,
-        status: "staged",
+        status: "deleting",
         expiresAt: now + UPLOAD_RECEIPT_RETRY_DELAY_MS,
+        leaseExpiresAt: now + UPLOAD_RECEIPT_RETRY_DELAY_MS,
       });
     } catch (error) {
       console.error(
@@ -577,7 +580,7 @@ export default defineAction({
     "Upload an image to the configured file-upload provider (Builder.io by default) and return a hosted CDN URL. " +
     "With `idempotencyKey`, retries reuse the existing URL while its receipt exists; the receipt is auto-released after 24h if not released earlier, and the uploaded image is retained, not deleted. " +
     'Pass `cleanup: "delete"` with the key to explicitly delete the uploaded image, or `cleanup: "release"` to commit it early. ' +
-    "Use this to turn a base64 data URL, a chat-attached image, or a transient remote URL into a stable URL that " +
+    "Use this to turn a base64 data URL, a chat-attached image, or a transient remote URL into a hosted URL that " +
     'can be embedded in <img src="...">, slide HTML, documents, or shared with other apps. Returns storage setup guidance when no provider is configured.',
   schema: z
     .object({

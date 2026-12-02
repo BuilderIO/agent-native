@@ -376,8 +376,9 @@ describe("upload-image idempotency receipts", () => {
       "file-upload-receipt:fig-import:first",
       expect.objectContaining({ status: "deleting" }),
       expect.objectContaining({
-        status: "staged",
+        status: "deleting",
         expiresAt: now + 15 * 60 * 1000,
+        leaseExpiresAt: now + 15 * 60 * 1000,
       }),
     );
     expect(mocks.deleteUploadedFile).toHaveBeenCalledWith("builder", {
