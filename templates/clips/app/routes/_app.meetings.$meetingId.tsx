@@ -1382,15 +1382,15 @@ export default function MeetingDetailRoute() {
         onRemove={handleRemoveEarlierAudio}
       />
 
-      {finalize.isError &&
-        (isNotesSetupError(finalize.error) ? (
-          <MeetingNotesSetupCard onRetry={handleFinalize} />
-        ) : (
-          <div className="mb-4 rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">
-            {(finalize.error as Error)?.message ||
-              t("meetingDetail.generateNotesFailed")}
-          </div>
-        ))}
+      {finalize.isError && isNotesSetupError(finalize.error) && (
+        <MeetingNotesSetupCard onRetry={handleFinalize} />
+      )}
+      {finalize.isError && !isNotesSetupError(finalize.error) && (
+        <div className="mb-4 rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">
+          {(finalize.error as Error)?.message ||
+            t("meetingDetail.generateNotesFailed")}
+        </div>
+      )}
 
       <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground mb-6 shrink-0">
         <span className="inline-flex items-center gap-1">

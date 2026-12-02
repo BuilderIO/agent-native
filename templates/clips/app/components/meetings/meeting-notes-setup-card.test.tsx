@@ -95,7 +95,8 @@ describe("MeetingNotesSetupCard", () => {
     await render(onRetry);
     expect(onRetry).not.toHaveBeenCalled();
 
-    await act(async () => mocks.connectOptions.at(-1)?.onConnected?.());
+    const latest = mocks.connectOptions[mocks.connectOptions.length - 1];
+    await act(async () => latest?.onConnected?.());
     expect(onRetry).toHaveBeenCalledOnce();
   });
 
