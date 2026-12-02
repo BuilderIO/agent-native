@@ -188,7 +188,7 @@ describe("isRetryableHeadlessFailure", () => {
   const refused = (code: string | undefined, status: number | null) =>
     new BuilderAccountProvisioningError("refused", code, status);
 
-  it("retries only what Builder may accept later and settles a refused user", () => {
+  it("retries only what Builder may accept later", () => {
     expect(isRetryableHeadlessFailure(refused(undefined, 429))).toBe(true);
     expect(isRetryableHeadlessFailure(refused(undefined, 500))).toBe(true);
     expect(
@@ -209,6 +209,9 @@ describe("isRetryableHeadlessFailure", () => {
         ),
       ),
     ).toBe(true);
+  });
+
+  it("settles a user Builder refuses", () => {
     for (const [code, status] of [
       ["account_exists", 409],
       ["account_incomplete", 409],

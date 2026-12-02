@@ -847,6 +847,28 @@ describe("automatic signup receipt custody", () => {
       );
     },
   );
+  it("reconciles a headless attempt from its stored grant, which has no receipt", async () => {
+    mocks.getOrgContext.mockResolvedValue({
+      email: OWNER,
+      orgId: null,
+      role: null,
+    });
+    mocks.hasCompletedAutomaticBuilderSignup.mockResolvedValueOnce(false);
+    mocks.hasOwnGrant.mockResolvedValueOnce(true);
+    const app = createApp();
+    app.use(
+      "/receipt",
+      defineEventHandler(async (event) => ({
+        recovered: await reconcileBuilderSignupActivation(event, session(), {
+          experimentId: "design_builder_signup_v1",
+          attempt: "headless-attempt",
+          startedAt: 100,
+        }),
+      })),
+    );
+    const r = await app.fetch(new Request(ORIGIN + "/receipt"));
+    expect(await r.json()).toEqual({ recovered: true });
+  });
   it("does not read receipts when organization membership cannot be checked", async () => {
     mocks.getOrgContext.mockRejectedValue(
       new SessionResolutionUnavailableError(),

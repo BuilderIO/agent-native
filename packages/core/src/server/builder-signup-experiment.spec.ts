@@ -131,7 +131,6 @@ let sameOrigin: boolean;
 let activate: ReturnType<typeof vi.fn>;
 let reconcile: ReturnType<typeof vi.fn>;
 let isHeadless: (() => Promise<boolean>) | undefined;
-let needsHeadlessRegrant: (() => Promise<boolean>) | undefined;
 function request(
   body?: unknown,
   cookie?: string,
@@ -146,7 +145,6 @@ function request(
       activate,
       reconcile,
       isHeadless,
-      needsHeadlessRegrant,
     }).handler,
   );
   return app.fetch(
@@ -210,7 +208,6 @@ beforeEach(() => {
   activate = vi.fn(async () => ({ ok: true }));
   reconcile = vi.fn(async () => false);
   isHeadless = undefined;
-  needsHeadlessRegrant = undefined;
 });
 
 describe("pre-signup Builder experiment", () => {
@@ -1505,37 +1502,19 @@ describe("pre-signup Builder experiment", () => {
     );
   });
 
-  it("grants a headless-connected user again only when they have no usable grant", async () => {
+  it("answers a retryable failure, not an account change, when the routing flag cannot be read", async () => {
     session = signedSession();
+    isHeadless = async () => {
+      throw new Error("flag store unavailable");
+    };
     const cookie = encodeBuilderSignupAssignment(accepted());
-    const key = "design_builder_signup_v1:new-user";
-    mocks.settings.set(key, {
-      status: "connected",
-      attempt: "first",
-      startedAt: 1,
-      completedAt: 2,
-      userId: "new-user",
-      headless: true,
-    });
-    isHeadless = async () => true;
-
-    needsHeadlessRegrant = async () => false;
-    expect(
-      await (await request({ operation: "start" }, cookie)).json(),
-    ).toEqual({ status: "disabled", code: "already_completed" });
     expect(
       await (await request({ operation: "activate" }, cookie)).json(),
-    ).toEqual({ status: "connected" });
+    ).toEqual({ status: "fallback", code: "headless_failed" });
     expect(activate).not.toHaveBeenCalled();
-
-    needsHeadlessRegrant = async () => true;
     expect(
-      await (await request({ operation: "start" }, cookie)).json(),
-    ).toEqual({ status: "eligible" });
-    expect(
-      (await (await request({ operation: "activate" }, cookie)).json()).status,
-    ).toBe("connected");
-    expect(activate).toHaveBeenCalledTimes(1);
+      mocks.settings.get("design_builder_signup_v1:new-user"),
+    ).toBeUndefined();
   });
 
   describe("cross-browser magic-link landing handoff", () => {

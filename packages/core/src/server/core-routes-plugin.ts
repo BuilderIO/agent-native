@@ -281,7 +281,6 @@ import {
   deleteBuilderOAuthSession,
   exchangeBuilderOAuthAuthorization,
   getBuilderOAuthGrants,
-  getBuilderOAuthSession,
   AN_STUDIO_SERVICE_ACCOUNT_SCOPES,
   getBuilderOAuthStoredScope,
   hasOwnStoredBuilderOAuthGrantForUse,
@@ -3558,18 +3557,6 @@ export function createCoreRoutesPlugin(
           AN_STUDIO_FLAG.key,
           { userEmail: session.email },
         )),
-      needsHeadlessRegrant: async (session) => {
-        if (await getSetting("builder-disconnected")) return false;
-        try {
-          return !(await getBuilderOAuthSession(
-            session.email,
-            undefined,
-            "builder:projects:write",
-          ));
-        } catch {
-          return false; // coercion-ok: a transient refresh failure must not start a new grant
-        }
-      },
       reconcile: reconcileBuilderSignupActivation,
     });
     setBuilderSignupVerifiedStarter(async (event, session) => {
