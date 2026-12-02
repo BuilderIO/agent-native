@@ -99,7 +99,7 @@ import type { ReviewAgentController } from "@/lib/review-agent/use-review-agent-
 import type { ReviewThreadAgentAction } from "@/lib/review-thread-agent-actions";
 import { cn } from "@/lib/utils";
 
-import { anchorOnFrame } from "../../../shared/frame-pins";
+import { anchorOnFrame, indexFrameElements } from "../../../shared/frame-pins";
 import { resolveLayerNameAttribute } from "../../../shared/layer-name";
 import {
   parseReviewAnchor,
@@ -1097,11 +1097,12 @@ export function ReviewCanvasPins({
   const screenAnchorId =
     targetId !== null && !boardGeometry ? (screenId ?? targetId) : null;
   const t = useT();
+  const frameElements = useFrameElements(targetId);
   const comments = useReviewComments(
     {
       resourceType,
       resourceId,
-      targetId,
+      targetId: frameElements ? null : targetId,
       includeResolved: true,
       newestFirst: true,
       limit: 500,
@@ -1352,31 +1353,43 @@ export function ReviewCanvasPins({
   // A null `targetId` is dropped from the GET query, so the board's list arrives
   // with every screen's threads. A screen with its own overlay draws its own
   // threads; the board draws only the rest, or each pin would show twice.
-  const frameElements = useFrameElements(targetId);
-  const threads = useMemo(() => {
+  const frameIndex = useMemo(
+    () => (frameElements ? indexFrameElements({ ...frameElements }) : null),
+    [frameElements],
+  );
+  const { threads, hiddenPinCount } = useMemo(() => {
     const all = comments.data?.comments ?? [];
     const onFrame = new Map<string, Record<string, unknown>>();
-    if (targetId !== null && frameElements) {
+    let hidden = 0;
+    if (targetId !== null && frameIndex) {
       for (const comment of all) {
         if (comment.targetId === targetId || comment.parentCommentId) continue;
-        const anchor = anchorOnFrame(comment.anchor, frameElements);
-        if (anchor) onFrame.set(comment.threadId, anchor);
+        const result = anchorOnFrame(comment.anchor, frameIndex);
+        if (result.status === "on-frame") {
+          onFrame.set(comment.threadId, result.anchor);
+        } else if (result.status === "missing") {
+          hidden += 1;
+        }
       }
     }
-    return buildReviewThreads(
-      all.flatMap((comment) => {
-        const anchor = onFrame.get(comment.threadId);
-        if (anchor) {
-          return [comment.parentCommentId ? comment : { ...comment, anchor }];
-        }
-        const own =
-          targetId === null
-            ? comment.targetId === null || !coveredTargets.has(comment.targetId)
-            : comment.targetId === targetId;
-        return own ? [comment] : [];
-      }),
-    );
-  }, [comments.data?.comments, coveredTargets, frameElements, targetId]);
+    return {
+      hiddenPinCount: hidden,
+      threads: buildReviewThreads(
+        all.flatMap((comment) => {
+          const anchor = onFrame.get(comment.threadId);
+          if (anchor) {
+            return [comment.parentCommentId ? comment : { ...comment, anchor }];
+          }
+          const own =
+            targetId === null
+              ? comment.targetId === null ||
+                !coveredTargets.has(comment.targetId)
+              : comment.targetId === targetId;
+          return own ? [comment] : [];
+        }),
+      ),
+    };
+  }, [comments.data?.comments, coveredTargets, frameIndex, targetId]);
   const discussion = comments.data?.discussion;
   const normalizedCurrentUserEmail =
     currentUserEmail?.trim().toLowerCase() || null;
@@ -3131,6 +3144,7 @@ export function ReviewCanvasPins({
     (!active &&
       !draftPin &&
       !deleteCandidate &&
+      hiddenPinCount === 0 &&
       !threads.some((thread) => thread.root.anchor));
   rendersNothingRef.current = rendersNothing;
   useEffect(() => {
@@ -3141,6 +3155,7 @@ export function ReviewCanvasPins({
     !active &&
     !draftPin &&
     !deleteCandidate &&
+    hiddenPinCount === 0 &&
     !threads.some((thread) => thread.root.anchor)
   ) {
     return null;
@@ -3328,6 +3343,18 @@ export function ReviewCanvasPins({
             <span className="text-[10px] text-muted-foreground">
               {t("review.escToExit")}
             </span>
+          </div>
+        ) : null}
+        {hiddenPinCount > 0 ? (
+          <div
+            data-review-hidden-pins
+            className="pointer-events-none fixed z-[45] rounded-full border border-border bg-popover px-3 py-1.5 text-xs shadow-lg"
+            style={{
+              left: region.left + 8,
+              top: region.top + region.height - 36,
+            }}
+          >
+            {t("designEditor.pinsNotShown", { count: hiddenPinCount })}
           </div>
         ) : null}
         {pinGroups.map((group) => {

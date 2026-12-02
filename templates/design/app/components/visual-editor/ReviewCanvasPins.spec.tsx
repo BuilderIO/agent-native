@@ -95,6 +95,10 @@ const comment: ReviewComment = vi.hoisted(
 );
 
 let reviewComments: ReviewComment[] = [comment];
+const filteredByTarget = new Map<
+  string | null,
+  { source: ReviewComment[]; result: object }
+>();
 
 // The composer's ProseMirror root exposes its tiptap editor on the DOM node.
 interface Editor {
@@ -207,9 +211,21 @@ vi.mock("@agent-native/core/client/review", async () => {
       mutate: mocks.updateMutate,
       isPending: false,
     }),
-    useReviewComments: () => ({
-      data: { comments: reviewComments, discussion: mocks.discussion },
-    }),
+    useReviewComments: (query: { targetId?: string | null }) => {
+      const key = query.targetId ?? null;
+      const cached = filteredByTarget.get(key);
+      if (cached?.source === reviewComments) return cached.result;
+      const result = {
+        data: {
+          comments: reviewComments.filter(
+            (item) => key === null || item.targetId === key,
+          ),
+          discussion: mocks.discussion,
+        },
+      };
+      filteredByTarget.set(key, { source: reviewComments, result });
+      return result;
+    },
   };
 });
 
@@ -3780,21 +3796,20 @@ describe("ReviewCanvasPins persisted thread popover", () => {
     },
   );
 
-  it("shows a pin placed in Interact on the captured frame's element from the same line of code", async () => {
+  describe("pins placed in Interact", () => {
     const location = { file: "app/routes/home.tsx", line: 12, column: 4 };
-    reviewComments = [
-      {
-        ...comment,
-        targetId: "interact-screen",
-        anchor: {
-          nodeId: "capture-live",
-          point: { xPct: 25, yPct: 30 },
-          sourceAnchor: location,
-        },
+    const interactPin = (overrides: Record<string, unknown> = {}) => ({
+      ...comment,
+      targetId: "interact-screen",
+      anchor: {
+        nodeId: "capture-live",
+        point: { xPct: 25, yPct: 30 },
+        sourceAnchor: location,
+        ...overrides,
       },
-    ];
-    const render = async (
-      elements: Record<string, { anchor: typeof location }>,
+    });
+    const renderFrame = async (
+      elements: Record<string, { anchor: typeof location; copies?: number }>,
     ) => {
       await act(async () => {
         root.render(
@@ -3814,10 +3829,52 @@ describe("ReviewCanvasPins persisted thread popover", () => {
         );
       });
     };
-    await render({ card: { anchor: location } });
-    expect(document.querySelectorAll("[data-review-pin]")).toHaveLength(1);
-    await render({ card: { anchor: { ...location, line: 99 } } });
-    expect(document.querySelectorAll("[data-review-pin]")).toHaveLength(0);
+    const pins = () => document.querySelectorAll("[data-review-pin]").length;
+    const hidden = () =>
+      document.querySelector("[data-review-hidden-pins]")?.textContent;
+
+    it("shows the pin on the frame's element from the same line of code", async () => {
+      reviewComments = [interactPin()];
+      await renderFrame({ card: { anchor: location } });
+      expect(pins()).toBe(1);
+      expect(hidden()).toBeUndefined();
+    });
+
+    it("counts a pin it cannot place instead of dropping it silently", async () => {
+      reviewComments = [interactPin()];
+      for (const other of [
+        { ...location, line: 99 },
+        { ...location, column: 9 },
+      ]) {
+        await renderFrame({ card: { anchor: other } });
+        expect(pins()).toBe(0);
+        expect(hidden()).toBe("designEditor.pinsNotShown");
+      }
+      await renderFrame({ card: { anchor: location, copies: 3 } });
+      expect(pins()).toBe(0);
+      expect(hidden()).toBe("designEditor.pinsNotShown");
+    });
+
+    it("shows nothing from Interact on a frame with no captured elements", async () => {
+      reviewComments = [interactPin()];
+      await act(async () => {
+        root.render(
+          <ReviewCanvasPins
+            active={false}
+            onClose={vi.fn()}
+            canvasSelector=".review-test-canvas"
+            resourceType="design"
+            resourceId="design-1"
+            targetId="frame-1"
+            screenId="frame-1"
+            canPost
+            canResolve
+          />,
+        );
+      });
+      expect(pins()).toBe(0);
+      expect(hidden()).toBeUndefined();
+    });
   });
 
   it("moves a pin on a page it cannot read with the boxes the bridge reports", async () => {

@@ -1,37 +1,51 @@
 import { describe, expect, it } from "vitest";
 
-import { anchorOnFrame } from "./frame-pins.js";
+import { anchorOnFrame, indexFrameElements } from "./frame-pins.js";
 
-const at = (line: number) => ({ file: "app/routes/home.tsx", line, column: 4 });
-const pin = (nodeId: string, line: number) => ({
+const at = (line: number, column = 4, file = "app/routes/home.tsx") => ({
+  file,
+  line,
+  column,
+});
+const pin = (nodeId: string, location = at(12)) => ({
   nodeId,
   point: { xPct: 10, yPct: 20 },
   relativePoint: { xPct: 50, yPct: 50 },
-  sourceAnchor: at(line),
+  sourceAnchor: location,
 });
 
 describe("anchorOnFrame", () => {
-  it("puts the pin on the frame's element from the same line of code", () => {
-    const elements = { card: { anchor: at(12) }, other: { anchor: at(30) } };
-    expect(anchorOnFrame(pin("capture-1", 12), elements)).toMatchObject({
-      nodeId: "card",
-      relativePoint: { xPct: 50, yPct: 50 },
+  it("puts the pin on the frame's element from the same line and column", () => {
+    const index = indexFrameElements({
+      card: { anchor: at(12) },
+      other: { anchor: at(30) },
+    });
+    expect(anchorOnFrame(pin("capture-1"), index)).toMatchObject({
+      status: "on-frame",
+      anchor: { nodeId: "card", relativePoint: { xPct: 50, yPct: 50 } },
     });
   });
 
-  it("skips a pin whose line isn't on the frame, or has no code location", () => {
-    const elements = { card: { anchor: at(12) } };
-    expect(anchorOnFrame(pin("capture-1", 99), elements)).toBeNull();
+  it("reports a pin whose code is on the page but not found, and ignores other pages' pins", () => {
+    const index = indexFrameElements({ card: { anchor: at(12) } });
+    expect(anchorOnFrame(pin("x", at(99)), index).status).toBe("missing");
+    expect(anchorOnFrame(pin("x", at(12, 9)), index).status).toBe("missing");
     expect(
-      anchorOnFrame({ nodeId: "x", point: { xPct: 1, yPct: 1 } }, elements),
-    ).toBeNull();
+      anchorOnFrame(pin("x", at(12, 4, "app/routes/other.tsx")), index),
+    ).toEqual({ status: "unrelated" });
+    expect(
+      anchorOnFrame({ nodeId: "x", point: { xPct: 1, yPct: 1 } }, index).status,
+    ).toBe("unrelated");
   });
 
-  it("skips ambiguous copies unless the pin's own element is one of them", () => {
-    const elements = { a: { anchor: at(12) }, b: { anchor: at(12) } };
-    expect(anchorOnFrame(pin("capture-1", 12), elements)).toBeNull();
-    expect(anchorOnFrame(pin("b", 12), elements)).toMatchObject({
-      nodeId: "b",
+  it("won't guess between copies, unless the pin's own element is one of them", () => {
+    const shared = indexFrameElements({
+      a: { anchor: at(12) },
+      b: { anchor: at(12) },
     });
+    expect(anchorOnFrame(pin("capture-1"), shared).status).toBe("missing");
+    expect(anchorOnFrame(pin("b"), shared).status).toBe("on-frame");
+    const repeated = indexFrameElements({ a: { anchor: at(12), copies: 3 } });
+    expect(anchorOnFrame(pin("capture-1"), repeated).status).toBe("missing");
   });
 });
