@@ -1,6 +1,10 @@
 import { parseFragment } from "parse5";
 
-import type { AppFrameCapture, SourceAnchor } from "./app-frames.js";
+import type {
+  AppFrameCapture,
+  CapturedElement,
+  SourceAnchor,
+} from "./app-frames.js";
 import { applyVisualEdit, type EditIntent } from "./code-layer.js";
 
 export interface PendingChange {
@@ -59,21 +63,22 @@ function readElementStates(html: string): Map<string, ElementState> {
   return states;
 }
 
-// Elements without a captured anchor (added by hand, or captured without a code
-// location) are skipped: Build needs a code location to send, and P1 has no
-// structural edits.
 export function diffFrameAgainstCapture(
   frame: { id: string; html: string },
   capture: { html: string; elements: AppFrameCapture["elements"] },
 ): PendingChange[] {
   const before = readElementStates(capture.html);
   const after = readElementStates(frame.html);
+  const elements = new Map<string, CapturedElement>(
+    Object.entries(capture.elements),
+  );
   const changes: PendingChange[] = [];
 
   for (const [nodeId, current] of after) {
     const original = before.get(nodeId);
-    const anchor = capture.elements[nodeId]?.anchor;
-    if (!original || !anchor) continue;
+    const captured = elements.get(nodeId);
+    if (!original || !captured) continue;
+    const { anchor } = captured;
     const push = (property: string, from: string, to: string) =>
       changes.push({
         frameId: frame.id,

@@ -15,8 +15,31 @@ export default defineAction({
     designId: z.string(),
     frameIds: z.array(z.string()).max(MAX_FRAMES),
   }),
+  outputSchema: z.object({
+    baselines: z.record(
+      z.string(),
+      z.object({
+        html: z.string(),
+        elements: z.record(
+          z.string(),
+          z.object({
+            anchor: z.object({
+              file: z.string(),
+              line: z.number(),
+              column: z.number(),
+            }),
+            dataBound: z.array(z.string()).optional(),
+            copies: z.number().optional(),
+            variant: z.string().optional(),
+            tokens: z.record(z.string(), z.string()).optional(),
+          }),
+        ),
+      }),
+    ),
+  }),
   readOnly: true,
   http: { method: "GET" },
+  mcpTool: "search",
   run: async ({ designId, frameIds }) => {
     await requireAnStudio();
     await assertAccess("design", designId, "viewer");
