@@ -62,7 +62,11 @@ export function MeetingNotesSetupCard({ onRetry }: { onRetry: () => void }) {
             {t("meetingDetail.retry")}
           </Button>
         ) : (
-          <BuilderConnectPopover flow={builderConnect}>
+          <BuilderConnectPopover
+            flow={builderConnect}
+            side="bottom"
+            align="end"
+          >
             <Button
               type="button"
               variant="outline"
