@@ -175,9 +175,12 @@ async function reserveUploadReceipt(
         : receipt.expiresAt;
     if (leaseExpiresAt > now) {
       if (now >= deadline) {
-        fail("Image upload is still being reconciled. Please retry the import.", {
-          statusCode: 409,
-        });
+        fail(
+          "Image upload is still being reconciled. Please retry the import.",
+          {
+            statusCode: 409,
+          },
+        );
       }
       await waitForUploadReceipt();
       continue;
@@ -190,9 +193,12 @@ async function reserveUploadReceipt(
       } catch (error) {
         if (isActionContractError(error)) throw error;
         const message = error instanceof Error ? error.message : String(error);
-        fail(`Image upload cleanup is still pending (${message}). Please retry.`, {
-          statusCode: 409,
-        });
+        fail(
+          `Image upload cleanup is still pending (${message}). Please retry.`,
+          {
+            statusCode: 409,
+          },
+        );
       }
       if ("deleted" in settled && settled.deleted === false) {
         fail(
