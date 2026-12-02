@@ -705,6 +705,23 @@ CREATE INDEX IF NOT EXISTS design_motion_bridge_receipt_challenges_chain_idx
     CREATE INDEX IF NOT EXISTS design_app_runs_design_idx ON design_app_runs (design_id, started_at)`,
   },
   {
+    version: 55,
+    name: "design-frame-captures",
+    sql: `CREATE TABLE IF NOT EXISTS design_frame_captures (
+      id TEXT PRIMARY KEY,
+      design_id TEXT NOT NULL REFERENCES designs(id) ON DELETE CASCADE,
+      frame_id TEXT NOT NULL,
+      html TEXT NOT NULL,
+      elements JSONB NOT NULL,
+      location JSONB NOT NULL,
+      scope JSONB NOT NULL,
+      captured_at TEXT NOT NULL,
+      captured_after_run_id TEXT,
+      captured_by TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS design_frame_captures_frame_idx ON design_frame_captures (design_id, frame_id, captured_at)`,
+  },
+  {
     version: 58,
     name: "design-app-previews",
     sql: `CREATE TABLE IF NOT EXISTS design_app_previews (

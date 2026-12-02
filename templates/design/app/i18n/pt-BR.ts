@@ -1419,6 +1419,16 @@ export default {
     },
     collaborators: "Colaboradores",
     share: "Compartilhar",
+    build: {
+      trigger: "Build",
+      dismiss: "Descartar alteração",
+      text: "Texto",
+      loadError: "Não foi possível carregar suas alterações",
+      truncated: "Somente os primeiros 50 frames são verificados",
+      cannotDismiss: "Esta alteração não pode ser descartada aqui",
+      added: "Adicionado",
+      removed: "Removido",
+    },
     signUpToSave: "Criar conta",
     signUpToSaveDescription:
       "Crie uma conta gratis para salvar designs, layouts de tela e gerar novas direcoes.",

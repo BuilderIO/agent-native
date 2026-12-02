@@ -8,10 +8,11 @@ import { z } from "zod";
 
 import { schema } from "../server/db/index.js";
 import { requireAnStudio } from "../server/lib/an-studio.js";
-import "../server/db/index.js";
 import { mutateDesignData } from "../server/lib/design-data-mutation.js";
+import "../server/db/index.js";
 import { isFullAppBuildingEnabled } from "../server/lib/full-app-lab.js";
 import { failureMessage } from "../server/lib/fusion-errors.js";
+import { withOwnerBuilderAccess } from "../server/lib/owner-access.js";
 import { readFusionApp, writeFusionApp } from "../shared/full-app.js";
 
 export default defineAction({
@@ -54,7 +55,9 @@ export default defineAction({
 
     let next: Awaited<ReturnType<typeof createFusionBranch>>;
     try {
-      next = await createFusionBranch({ projectId: fusionApp.projectId });
+      next = await withOwnerBuilderAccess(designId, () =>
+        createFusionBranch({ projectId: fusionApp.projectId }),
+      );
     } catch (error) {
       fail(failureMessage(error), {
         errorCode: "fusion_discard_failed",
@@ -82,7 +85,10 @@ export default defineAction({
     });
 
     try {
-      await archiveFusionBranch(fusionApp.draftBranchId);
+      const draftBranchId = fusionApp.draftBranchId;
+      await withOwnerBuilderAccess(designId, () =>
+        archiveFusionBranch(draftBranchId),
+      );
     } catch (error) {
       fail(failureMessage(error), {
         errorCode: "fusion_discard_failed",

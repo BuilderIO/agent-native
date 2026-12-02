@@ -939,6 +939,7 @@ export {
   archiveFusionBranch,
   mergeFusionBranch,
   deleteFusionProject,
+  getBuilderCreditUsage,
   getFusionBranchEditorUrl,
   getFusionHostingUrl,
   type FusionBranchRef,
