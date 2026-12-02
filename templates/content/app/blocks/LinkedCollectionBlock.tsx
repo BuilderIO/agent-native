@@ -22,10 +22,10 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { useDocument } from "@/hooks/use-documents";
 import { useStableCallback } from "@/hooks/use-stable-callback";
 
 import { InlineDatabaseUnavailable } from "./InlineDatabaseBlock";
+import { useCollectionSource } from "./use-collection-source";
 
 const LinkedDatabaseView = memo(
   lazy(async () => {
@@ -61,8 +61,10 @@ function LinkedCollectionView({
   );
   if (pressedFullScreen === fullScreenInAddress) setPressedFullScreen(null);
   const fullScreen = pressedFullScreen ?? fullScreenInAddress;
-  const documentQuery = useDocument(data.databaseDocumentId || null);
-  const document = documentQuery.data;
+  const { document, unavailable } = useCollectionSource(
+    data.databaseId,
+    data.databaseDocumentId,
+  );
   const [fullScreenElement, setFullScreenElement] =
     useState<HTMLDivElement | null>(null);
 
@@ -105,13 +107,7 @@ function LinkedCollectionView({
     return [linkedViews(false), linkedViews(true)] as const;
   }, [blockId, data, editable, saveViewConfig, setFullScreen]);
 
-  if (
-    !data.databaseId ||
-    !data.databaseDocumentId ||
-    documentQuery.isError ||
-    (document &&
-      (!document.database || document.database.id !== data.databaseId))
-  ) {
+  if (unavailable || !data.databaseId || !data.databaseDocumentId) {
     return <InlineDatabaseUnavailable />;
   }
 

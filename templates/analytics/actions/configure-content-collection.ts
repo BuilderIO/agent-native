@@ -113,12 +113,12 @@ export default defineAction({
     x: cliBoolean
       .optional()
       .describe(
-        "Collect posts from xAccounts through the official X API once a day: each new post when first seen, then its views, likes, reposts and replies again at 1, 3, 7 and 30 days old, for the posts that count. Needs an X API Bearer token under Data Sources. X bills every post it returns, so the step stops before $25 of reads in a UTC calendar month.",
+        "Collect posts from xAccounts once a day through TwitterAPI.io, a third-party X data service: each new post when first seen, then its views, likes, reposts and replies again at 1, 3, 7 and 30 days old, for the posts that count. Needs a TwitterAPI.io API key under Data Sources (saved as TWITTER_BEARER_TOKEN). TwitterAPI.io bills $0.15 per 1,000 posts it returns, at least one post a request, so the step stops before $25 of reads in a UTC calendar month.",
       ),
     xAccounts: xAccountsSchema
       .optional()
       .describe(
-        'X accounts to collect, replacing the saved list. With allPosts every post counts; otherwise a post counts only when it links under xLinks or names one of xTerms. Reposts and replies are never read. E.g. [{"handle":"@builderio","allPosts":true},{"handle":"@Steve8708"}].',
+        'X accounts to collect, replacing the saved list. With allPosts every post counts; otherwise a post counts only when it links under xLinks or names one of xTerms. Reposts and replies are never collected. E.g. [{"handle":"@builderio","allPosts":true},{"handle":"@Steve8708"}].',
       ),
     xLinks: z
       .array(xLinkTargetSchema)

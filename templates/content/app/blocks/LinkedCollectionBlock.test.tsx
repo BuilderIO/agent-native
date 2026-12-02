@@ -30,10 +30,14 @@ vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
 }));
 
-vi.mock("@/hooks/use-documents", () => ({
-  useDocument: () => ({
-    data: { id: "collection-doc", title: "Tasks", database: { id: "db-1" } },
-    isError: false,
+vi.mock("./use-collection-source", () => ({
+  useCollectionSource: () => ({
+    document: {
+      id: "collection-doc",
+      title: "Tasks",
+      database: { id: "db-1" },
+    },
+    unavailable: false,
   }),
 }));
 

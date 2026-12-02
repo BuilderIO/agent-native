@@ -3,17 +3,16 @@ import {
   isXSpendingLimitError,
   listXUserPostsPage,
   lookupXPosts,
-  lookupXUsers,
-  X_MIN_PAGE_SIZE,
-  X_PAGE_SIZE,
+  lookupXUser,
+  X_LOOKUP_BATCH_SIZE,
   X_POST_READ_USD,
+  X_TIMELINE_PAGE_SIZE,
   X_USER_READ_USD,
   xBearerToken,
   xErrorBilled,
   type XPost,
-  type XRequestError,
-  type XTimelinePage,
-  type XTimelineRange,
+  type XPostLink,
+  type XTimelineEntry,
   type XUser,
 } from "../../x-api.js";
 import {
@@ -50,8 +49,7 @@ export const X_METRICS = {
 export const X_CHECKPOINT_DAYS = [1, 3, 7, 30] as const;
 export const X_CHECKPOINT_WINDOW_HOURS = 30;
 export const X_BACKFILL_DAYS = 30;
-export const X_MAX_TIMELINE_PAGES = 8;
-export const X_TIMELINE_POST_LIMIT = 800;
+export const X_MAX_TIMELINE_PAGES = 40;
 export const X_ACCOUNT_RELEVANCE = "account";
 export const X_MONTH_END_MARGIN_MS = 2 * 60 * 1000;
 
@@ -129,12 +127,30 @@ export function xTermMatches(text: string, term: string): boolean {
   return pattern.test(plainHyphens(text));
 }
 
+function replaceLinks(
+  post: XPost,
+  replacement: (link: XPostLink) => string,
+): string {
+  const hrefs = post.links
+    .flatMap((link) =>
+      [link.url, link.expandedUrl].flatMap((href) =>
+        href ? [{ href, link }] : [],
+      ),
+    )
+    .sort((a, b) => b.href.length - a.href.length);
+  if (hrefs.length === 0) return post.text;
+  const pattern = new RegExp(
+    hrefs.map(({ href }) => escapeRegExp(href)).join("|"),
+    "g",
+  );
+  return post.text.replace(pattern, (match) => {
+    const hit = hrefs.find(({ href }) => href === match);
+    return hit ? replacement(hit.link) : match;
+  });
+}
+
 function textWithoutLinks(post: XPost): string {
-  let text = post.text;
-  for (const link of post.links) {
-    if (link.url) text = text.split(link.url).join(" ");
-  }
-  return text;
+  return replaceLinks(post, () => " ");
 }
 
 export function xCountedBy(
@@ -162,10 +178,7 @@ export function xCountedBy(
 }
 
 export function xPostExcerpt(post: XPost): string | null {
-  let text = post.text;
-  for (const link of post.links) {
-    if (link.url) text = text.split(link.url).join(link.displayUrl ?? "");
-  }
+  const text = replaceLinks(post, (link) => link.displayUrl ?? "");
   const flat = text.replace(/\s+/g, " ").trim();
   if (!flat) return null;
   return flat.length > 140 ? `${flat.slice(0, 139).trimEnd()}…` : flat;
@@ -249,7 +262,8 @@ export function projectXMonthSpend(input: XProjectionInput): number {
 }
 
 function dollars(micros: number): string {
-  return `$${(micros / MICROS).toFixed(2)}`;
+  const usd = micros / MICROS;
+  return `$${micros > 0 && micros < 10_000 ? usd.toFixed(5) : usd.toFixed(2)}`;
 }
 
 function plural(count: number, one: string, many: string): string {
@@ -320,24 +334,12 @@ type XCursor = {
   sinceId: string | null;
   sinceAt: string | null;
   startTime: string | null;
-  untilId: string | null;
-  untilAt: string | null;
-  topId: string | null;
-  topAt: string | null;
-  scanCount: number;
-  olderPromised: boolean;
 };
 
 const NO_CURSOR: XCursor = {
   sinceId: null,
   sinceAt: null,
   startTime: null,
-  untilId: null,
-  untilAt: null,
-  topId: null,
-  topAt: null,
-  scanCount: 0,
-  olderPromised: false,
 };
 
 function readCursor(metadata: Record<string, unknown>): XCursor {
@@ -345,12 +347,6 @@ function readCursor(metadata: Record<string, unknown>): XCursor {
     sinceId: textValue(metadata.sinceId),
     sinceAt: textValue(metadata.sinceAt),
     startTime: textValue(metadata.startTime),
-    untilId: textValue(metadata.untilId),
-    untilAt: textValue(metadata.untilAt),
-    topId: textValue(metadata.topId),
-    topAt: textValue(metadata.topAt),
-    scanCount: typeof metadata.scanCount === "number" ? metadata.scanCount : 0,
-    olderPromised: metadata.olderPromised === true,
   };
 }
 
@@ -378,14 +374,6 @@ function accountItem(account: KnownAccount): ContentItemInput {
       coveredRunId,
     },
   };
-}
-
-function movesBack(oldestId: string | null, cursor: XCursor): boolean {
-  return (
-    oldestId !== null &&
-    (!cursor.untilId || compareXIds(oldestId, cursor.untilId) < 0) &&
-    (!cursor.sinceId || compareXIds(oldestId, cursor.sinceId) > 0)
-  );
 }
 
 class XSpend {
@@ -495,6 +483,7 @@ export const xStep: ContentStep = {
     const rule = { links: config.links, terms: config.terms };
     const fresh: ReadPost[] = [];
     const seen = new Set<string>();
+    const finished = new Set<string>();
     const notes: string[] = [];
     let rowCount = 0;
     let stopped: ContentRunOutcome["stopped"];
@@ -580,29 +569,31 @@ export const xStep: ContentStep = {
       const unknown = config.accounts
         .map((account) => account.handle.slice(1))
         .filter((name) => !known.has(name.toLowerCase()));
-      let missing: string[] = [];
-      let problem: XRequestError | null = null;
-      if (unknown.length > 0) {
+      const missing: string[] = [];
+      const unavailable: string[] = [];
+      for (const name of unknown) {
         const lookup = await dispatch(
           "user",
-          unknown.length,
-          () => lookupXUsers(token, unknown, signal),
-          (result) => result.returned,
+          1,
+          () => lookupXUser(token, name, signal),
+          (result) => result.billed,
         );
-        for (const user of lookup.users) {
-          known.set(user.username.toLowerCase(), {
-            user,
+        if (lookup.user) {
+          known.set(lookup.user.username.toLowerCase(), {
+            user: lookup.user,
             cursor: NO_CURSOR,
             coveredRunId: null,
           });
+        } else if (lookup.missing) {
+          missing.push(name);
+        } else {
+          unavailable.push(`@${name} (${lookup.reason})`);
         }
-        missing = lookup.missing;
-        problem = lookup.problem;
-        if (lookup.unavailable.length > 0) {
-          notes.push(
-            `X didn't return ${lookup.unavailable.map((name) => `@${name}`).join(", ")}, so they were skipped.`,
-          );
-        }
+      }
+      if (unavailable.length > 0) {
+        notes.push(
+          `TwitterAPI.io didn't return ${unavailable.join(", ")}, so they were skipped.`,
+        );
       }
       const accounts = config.accounts.flatMap((account) => {
         const entry = known.get(account.handle.slice(1).toLowerCase());
@@ -623,128 +614,119 @@ export const xStep: ContentStep = {
           { errorCode: "x_account_not_found" },
         );
       }
-      if (problem) throw problem;
 
+      const storedIds = new Set(recent.map((item) => item.externalId));
       for (const { account, entry } of accounts) {
         const { user } = entry;
         let cursor = entry.cursor;
         if (
-          !cursor.untilId &&
           cursor.sinceAt &&
           Date.parse(cursor.sinceAt) < backfillStart.getTime()
         ) {
           cursor = NO_CURSOR;
         }
-        let reopen = cursor.untilId !== null;
-        let promised = cursor.untilId !== null && cursor.olderPromised;
-        let pageToken: string | null = null;
-        for (let pages = 0; ; pages += 1) {
-          if (pages === X_MAX_TIMELINE_PAGES) {
-            if (cursor.untilId || pageToken) {
+        const bound: { sinceId: string } | { startTime: string } =
+          cursor.sinceId
+            ? { sinceId: cursor.sinceId }
+            : {
+                startTime:
+                  cursor.startTime &&
+                  Date.parse(cursor.startTime) > backfillStart.getTime()
+                    ? cursor.startTime
+                    : isoSeconds(backfillStart),
+              };
+        const isNew = (read: XTimelineEntry) =>
+          "sinceId" in bound
+            ? compareXIds(read.id, bound.sinceId) > 0
+            : Date.parse(read.createdAt) >= Date.parse(bound.startTime);
+        const held: XCursor = {
+          sinceId: cursor.sinceId,
+          sinceAt: cursor.sinceAt,
+          startTime: "startTime" in bound ? bound.startTime : null,
+        };
+        let newest: XTimelineEntry | null = null;
+        const advanced = (): XCursor =>
+          newest
+            ? { sinceId: newest.id, sinceAt: newest.createdAt, startTime: null }
+            : { ...held, startTime: null };
+        let oldestAt: string | null = null;
+        let pageCursor = "";
+        let pages = 0;
+        try {
+          for (;;) {
+            if (pages === X_MAX_TIMELINE_PAGES) {
               notes.push(
-                `@${user.username} has older posts left to read; the next run reads on.`,
+                `@${user.username} has more new posts than a run reads (${X_MAX_TIMELINE_PAGES} pages), so posts before ${oldestAt ? day(oldestAt) : "the last page read"} weren't read.`,
               );
-            }
-            break;
-          }
-          const startTime = cursor.startTime ?? isoSeconds(backfillStart);
-          const range: XTimelineRange = {
-            ...(cursor.sinceId ? { sinceId: cursor.sinceId } : { startTime }),
-            ...(cursor.untilId ? { untilId: cursor.untilId } : {}),
-            ...(pageToken ? { paginationToken: pageToken } : {}),
-          };
-          const size = Math.min(
-            X_PAGE_SIZE,
-            Math.floor(spend.leftMicros / POST_MICROS),
-          );
-          if (size < X_MIN_PAGE_SIZE) throw new XCapReached();
-          const page: XTimelinePage = await dispatch(
-            "post",
-            size,
-            () => listXUserPostsPage(token, user.id, range, size, signal),
-            (result) => result.returned,
-          );
-          const items: ContentItemInput[] = [];
-          const snapshots: ContentSnapshotInput[] = [];
-          for (const post of page.posts) {
-            if (seen.has(post.id)) continue;
-            seen.add(post.id);
-            const read = {
-              post,
-              user,
-              countedBy: xCountedBy(post, account, rule),
-            };
-            fresh.push(read);
-            items.push(xPostItem(read, now));
-            if (read.countedBy) {
-              snapshots.push(...postSnapshots(post, readDate, now));
-            }
-          }
-          if (page.returned > 0) promised = false;
-          const newest = page.posts.find((post) => post.id === page.newestId);
-          const topId = cursor.topId ?? page.newestId;
-          const topAt = cursor.topAt ?? newest?.createdAt ?? null;
-          const scanCount = cursor.scanCount + page.returned;
-          const reading = {
-            ...cursor,
-            startTime: cursor.sinceId ? null : startTime,
-            topId,
-            topAt,
-            scanCount,
-          };
-          if (page.problem) {
-            await saveAccount(entry, cursor, items, snapshots);
-            throw page.problem;
-          }
-          if (page.nextToken) {
-            const advanced =
-              page.returned === 0
-                ? page.nextToken !== pageToken
-                : movesBack(page.oldestId, cursor);
-            if (!advanced) {
-              notes.push(
-                `X's next page of @${user.username}'s posts didn't reach past the last one, so the run stopped reading them; the next run tries again.`,
-              );
-              await saveAccount(entry, cursor, items, snapshots);
+              await saveAccount(entry, advanced(), [], []);
+              finished.add(user.id);
               break;
             }
-            if (page.returned === 0) {
-              pageToken = page.nextToken;
-            } else {
-              pageToken = null;
-              cursor = {
-                ...reading,
-                untilId: page.oldestId,
-                untilAt: page.oldestAt,
-                olderPromised: true,
+            const page = await dispatch(
+              "post",
+              X_TIMELINE_PAGE_SIZE + 1,
+              () => listXUserPostsPage(token, user.id, pageCursor, signal),
+              (result) => result.billed,
+            );
+            pages += 1;
+            const items: ContentItemInput[] = [];
+            const snapshots: ContentSnapshotInput[] = [];
+            let oldest: XTimelineEntry | null = null;
+            for (const read of page.entries) {
+              if (
+                read.id !== page.pinnedId &&
+                read.kind !== "retweet" &&
+                (!oldest || compareXIds(read.id, oldest.id) < 0)
+              ) {
+                oldest = read;
+              }
+              if (!isNew(read)) continue;
+              if (!newest || compareXIds(read.id, newest.id) > 0) {
+                newest = read;
+              }
+              if (
+                read.kind !== "post" ||
+                seen.has(read.id) ||
+                storedIds.has(read.id)
+              ) {
+                continue;
+              }
+              seen.add(read.id);
+              const fresher = {
+                post: read.post,
+                user,
+                countedBy: xCountedBy(read.post, account, rule),
               };
+              fresh.push(fresher);
+              items.push(xPostItem(fresher, now));
+              if (fresher.countedBy) {
+                snapshots.push(...postSnapshots(read.post, readDate, now));
+              }
             }
-            await saveAccount(entry, cursor, items, snapshots);
-            continue;
+            if (oldest) oldestAt = oldest.createdAt;
+            if (!page.nextCursor || (oldest !== null && !isNew(oldest))) {
+              await saveAccount(entry, advanced(), items, snapshots);
+              finished.add(user.id);
+              break;
+            }
+            await saveAccount(entry, held, items, snapshots);
+            if (page.nextCursor === pageCursor) {
+              notes.push(
+                `TwitterAPI.io's next page of @${user.username}'s posts was the same page again, so the run stopped reading them; the next run reads them again from the newest.`,
+              );
+              break;
+            }
+            pageCursor = page.nextCursor;
           }
-          pageToken = null;
-          if (scanCount >= X_TIMELINE_POST_LIMIT) {
-            const oldestAt = page.oldestAt ?? cursor.untilAt;
+        } catch (error) {
+          if (pages > 0) {
             notes.push(
-              `X serves only an account's ${X_TIMELINE_POST_LIMIT} newest posts without replies, so @${user.username}'s posts ${oldestAt ? `older than ${day(oldestAt)} ` : ""}may not all have been read.`,
-            );
-          } else if (promised) {
-            notes.push(
-              `X had said @${user.username} had posts ${cursor.untilAt ? `older than ${day(cursor.untilAt)} ` : ""}left to read but returned none, so some may have been missed.`,
+              `@${user.username}'s new posts weren't all read before the run stopped; the next run reads them again from the newest.`,
             );
           }
-          cursor = {
-            ...NO_CURSOR,
-            sinceId: topId ?? cursor.sinceId,
-            sinceAt: topId ? topAt : cursor.sinceAt,
-          };
-          await saveAccount(entry, cursor, items, snapshots);
-          if (!reopen) break;
-          reopen = false;
-          promised = false;
+          throw error;
         }
       }
-
       const freshIds = new Set(fresh.map(({ post }) => post.id));
       const stored = recent.flatMap((item) => {
         const counted = storedCountedPost(item);
@@ -784,7 +766,9 @@ export const xStep: ContentStep = {
               lastReadAt: now.toISOString(),
             })),
         ],
-        postsPerDay: lately.size / X_BACKFILL_DAYS,
+        postsPerDay:
+          lately.size / X_BACKFILL_DAYS +
+          accounts.length * X_TIMELINE_PAGE_SIZE,
         countedPerDay:
           [...lately.values()].filter(Boolean).length / X_BACKFILL_DAYS,
       };
@@ -809,8 +793,12 @@ export const xStep: ContentStep = {
       const reading = due.filter(({ days }) => includeDay30 || days !== 30);
       skippedDay30 = due.length - reading.length;
       let held = 0;
-      for (let start = 0; start < reading.length; start += X_PAGE_SIZE) {
-        const batch = reading.slice(start, start + X_PAGE_SIZE);
+      for (
+        let start = 0;
+        start < reading.length;
+        start += X_LOOKUP_BATCH_SIZE
+      ) {
+        const batch = reading.slice(start, start + X_LOOKUP_BATCH_SIZE);
         const take = batch.slice(
           0,
           Math.max(0, Math.floor(spend.leftMicros / POST_MICROS)),
@@ -825,7 +813,7 @@ export const xStep: ContentStep = {
               take.map(({ item }) => item.externalId),
               signal,
             ),
-          (lookup) => lookup.returned,
+          (lookup) => lookup.billed,
         );
         const byId = new Map(take.map(({ item }) => [item.externalId, item]));
         const items: ContentItemInput[] = [];
@@ -847,32 +835,13 @@ export const xStep: ContentStep = {
           );
           snapshots.push(...postSnapshots(post, readDate, now));
         }
-        for (const id of result.gone) {
-          const item = byId.get(id);
-          if (!item) continue;
-          items.push({
-            source: "x",
-            externalId: item.externalId,
-            url: item.url,
-            title: item.title,
-            author: item.author,
-            authors: item.author ? [item.author] : [],
-            publishedAt: item.publishedAt,
-            relevance: item.relevance,
-            metadata: {
-              ...item.metadata,
-              unavailableSince: now.toISOString(),
-            },
-          });
-        }
         held += result.unavailable.length;
         await save(items, snapshots);
-        if (result.problem) throw result.problem;
         if (take.length < batch.length) throw new XCapReached();
       }
       if (held > 0) {
         notes.push(
-          `X held back ${plural(held, "post", "posts")} due a re-read without saying ${held === 1 ? "it was" : "they were"} deleted; the next run tries again while the window is open.`,
+          `TwitterAPI.io didn't return ${plural(held, "post", "posts")} due a re-read; ${held === 1 ? "it" : "they"} may have been deleted or made private. The next run tries again while the window is open.`,
         );
       }
     } catch (error) {
@@ -913,7 +882,10 @@ export const xStep: ContentStep = {
       ? []
       : config.accounts.flatMap((account) => {
           const entry = known.get(account.handle.slice(1).toLowerCase());
-          return entry ? [accountItem({ ...entry, coveredRunId: runId })] : [];
+          return entry &&
+            (finished.has(entry.user.id) || entry.coveredRunId !== null)
+            ? [accountItem({ ...entry, coveredRunId: runId })]
+            : [];
         });
     return {
       items: covered,
