@@ -135,6 +135,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.summaryExpired":
     "아직 요약이 표시되지 않았습니다. 다시 시도할 수 있지만 에이전트가 계속 작업 중일 수 있습니다.",
   "onboarding.back": "뒤로",
+  "onboarding.authSocialSignInLabel": "호스트에서 소셜 로그인 구성",
+  "onboarding.authSocialSignInDescription":
+    "Google 로그인을 사용하려면 GOOGLE_SIGN_IN_CLIENT_ID와 GOOGLE_SIGN_IN_CLIENT_SECRET 또는 GOOGLE_CLIENT_ID와 GOOGLE_CLIENT_SECRET을 설정하세요. GitHub 로그인을 사용하려면 GITHUB_CLIENT_ID와 GITHUB_CLIENT_SECRET을 설정하세요.",
   "onboarding.chooseRole": "역할 선택",
   "onboarding.customizeRole": "맞춤 설정을 시작해 보세요.",
   "onboarding.roleQuestion": "현재 역할을 가장 잘 설명하는 것은 무엇인가요?",
@@ -3671,8 +3674,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.modelDescription.auto": "기본 모델 사용",
   "composer.modelDescription.claude-opus-5-5":
     "복잡한 작업에 가장 뛰어난 Claude 모델",
-  "composer.modelDescription.gpt-6-1-sol": "복잡한 추론에 가장 뛰어난 GPT 모델",
-  "composer.modelDescription.gemini-3-1-pro":
+  "composer.modelDescription.gpt-6-2-sol": "복잡한 추론에 가장 뛰어난 GPT 모델",
+  "composer.modelDescription.gemini-4-carbon":
     "복잡한 작업에 가장 뛰어난 Gemini 모델",
   "composer.modelDescription.claude-sonnet-5-5":
     "일상 작업에 맞게 속도와 성능의 균형을 갖춘 모델",
@@ -3682,7 +3685,7 @@ const messages: ToolkitAgentChatTranslation = {
     "빠른 작업에 가장 빠른 Claude 모델",
   "composer.modelDescription.gpt-6-luna":
     "일상 작업을 위한 빠르고 저렴한 GPT 모델",
-  "composer.modelDescription.gemini-3-8-flash":
+  "composer.modelDescription.gemini-4-hydrogen":
     "일상 작업을 위한 빠른 Gemini 모델",
   "composer.modelDescription.gpt-5-4-mini": "소형 저비용 GPT 모델",
   "composer.modelDescription.gpt-5-1-codex-mini":

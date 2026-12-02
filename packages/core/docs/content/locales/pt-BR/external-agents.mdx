@@ -99,11 +99,7 @@ Cada aplicativo Agent-Native expõe uma URL MCP canônica:
 https://<your-app>.agent-native.com/mcp
 ```
 
-No aplicativo, abra **Settings → Connections → Integrations** e pesquise pelo nome de host que
-você já conhece: Claude, Claude Cowork, Claude Code, Anthropic, ChatGPT, OpenAI,
-Codex, Grok ou xAI. O único resultado de host externo abre **Settings → MCP server**
-com o guia mais adequado selecionado. Copie a **MCP server URL** e cole-a no
-host de IA. A URL é a URL base do aplicativo implantado seguida de `/mcp`.
+No aplicativo, abra **Settings → MCP server** e selecione seu cliente. Copie a **MCP server URL** e cole-a no cliente. O endereço é a URL base do aplicativo seguida de `/mcp`.
 
 Para trabalho em espaço de trabalho ou entre aplicativos, use Dispatch:
 
@@ -151,13 +147,13 @@ de token.
 
 ### Claude e ChatGPT OAuth {#oauth}
 
-Claude / Claude Desktop: **Adicionar ao Claude** abre **Customize → Connectors**
-com a caixa de diálogo **Add custom connector** já preenchida com o nome do app
-e a URL MCP. Selecione **Add**, faça login com sua conta Agent-Native, aprove os
-escopos MCP e ative o conector em um chat. O Claude Code usa a mesma URL:
-execute `claude mcp add --transport http --scope user <server-name> <mcp-url>`
-para que o servidor fique disponível em todos os projetos e, depois, execute
-`/mcp` e escolha **Authenticate**.
+Claude e Claude Desktop: **Adicionar ao Claude** abre **Customize → Connectors**. Se o formulário estiver vazio, adicione um conector personalizado com o nome do aplicativo e a URL MCP. Entre no Agent-Native, autorize o acesso e ative o conector em um chat.
+
+Claude Code: execute o comando abaixo e use `claude mcp get <server-name>` no mesmo terminal para confirmar o registro. Abra uma nova sessão, execute `/mcp` e escolha **Authenticate**.
+
+```bash
+claude mcp add --transport http --scope user <server-name> <mcp-url>
+```
 
 ChatGPT: aplicativos MCP personalizados exigem um espaço de trabalho web do ChatGPT
 compatível. Se você tiver acesso, abra **Settings → Apps → Advanced settings**, ative o modo

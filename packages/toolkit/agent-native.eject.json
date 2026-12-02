@@ -458,7 +458,7 @@
         "@agent-native/core/shared/builder-link-tracking",
         "@agent-native/core/shared/docs-url",
         "@agent-native/core/shared/runtime-config",
-        "@agent-native/core/shared/workspace-app-audience",
+        "@agent-native/core/shared/workspace-links",
         "@agent-native/core/user-profile/shared",
         "@agent-native/core/workspace-connections/groups"
       ]

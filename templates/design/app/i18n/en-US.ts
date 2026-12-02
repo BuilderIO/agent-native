@@ -206,7 +206,6 @@ export default {
       fill: "Fill",
       stroke: "Stroke",
       effects: "Effects",
-      responsive: "Responsive",
       codeConfidence: "Code",
       export: "Export",
     },
@@ -269,6 +268,8 @@ export default {
       removeGrid: "Remove grid",
       showGrid: "Show grid",
       hideGrid: "Hide grid",
+      gridColumnsAuto: "Auto",
+      gridColumnMinWidth: "Min width",
       reorderLayer: "Reorder layer",
       linkSides: "Link sides",
       unlinkSides: "Unlink sides",
@@ -995,27 +996,6 @@ export default {
       showFilePanel: "Show file panel",
       switchPage: "Switch page",
     },
-    breakpointBar: {
-      base: "Base",
-      editBaseWidth: "Edit base width",
-      addBreakpoint: "Add breakpoint",
-      remove: "Remove breakpoint",
-      options: "Breakpoint options",
-      changeWidth: "Change width",
-      customWidth: "Custom width",
-      add: "Add",
-      showAllBreakpoints: "Show all breakpoints",
-      desktop: "Desktop",
-      tablet: "Tablet",
-      phone: "Phone",
-      scope: {
-        label: "Responsive edit scope",
-        cascadeSmaller: "This breakpoint and smaller",
-        only: "This breakpoint only",
-        firstEditGuidance:
-          "Responsive edits affect this breakpoint and smaller sizes by default. Change the scope beside the breakpoint control.",
-      },
-    },
     responsiveInteract: {
       device: "Device",
       deviceCustom: "Custom · {{width}}×{{height}}",
@@ -1614,7 +1594,7 @@ export default {
     addTweakControls: "Add tweak controls",
     closeTweaks: "Close tweaks",
     tweaksHelp:
-      "Tweaks are breakpoint- and state-specific visual overrides layered on the base design. Reset a control to return to the inherited value.",
+      "Tweaks are state-specific visual overrides layered on the base design. Reset a control to return to the inherited value.",
     tweaksDocs: "Learn more.",
     noTweakControls: "No tweak controls yet.",
     extensions: "Extensions",
@@ -2033,8 +2013,6 @@ export default {
     },
   },
   multiScreenCanvas: {
-    addBreakpointToAllScreens:
-      "Add {{label}} breakpoint ({{width}}px) to all pages",
     preparingLiveEditor: "Preparing the live editor…",
     duplicate: "Duplicate",
     fork: "Fork",
@@ -2417,6 +2395,10 @@ export default {
     starterPricingPrompt:
       "A three-tier pricing page with a monthly/annual toggle, feature checklists, and a highlighted recommended tier.",
     designPromptTitle: "Let's create your first design",
+    designNextPromptTitle: "What do you want to design next?",
+    designSomethingNewPromptTitle: "Let's create something new",
+    designTodayPromptTitle: "What are we creating today?",
+    designNextAppPromptTitle: "Let's bring your next app to life",
     recent: "Recent",
     browseAllTemplates: "Browse all",
     connectBuilderIo: "Use Builder.io",

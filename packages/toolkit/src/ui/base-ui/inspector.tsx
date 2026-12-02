@@ -1,5 +1,8 @@
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
+import * as React from "react";
+
+import { SelectPopup, type SelectPopupProps } from "./select.js";
 
 /** The property editor for a selection. Name the landmark with aria-label or aria-labelledby.
  * @import import { Inspector } from "@agent-native/toolkit/ui/base-ui/inspector";
@@ -94,3 +97,26 @@ export function InspectorField({
     props: mergeProps<"div">({ className: "inspector-field" }, props),
   });
 }
+
+const INSPECTOR_SELECT_ROWS = {
+  "--menu-row-height": "var(--size-3)",
+} as React.CSSProperties;
+
+/** A select's list sized for the inspector: its rows match the 24px fields that open it.
+ * @import import { InspectorSelectPopup } from "@agent-native/toolkit/ui/base-ui/inspector";
+ */
+export const InspectorSelectPopup = React.forwardRef<
+  HTMLDivElement,
+  SelectPopupProps
+>(({ style, ...props }, ref) => (
+  <SelectPopup
+    ref={ref}
+    {...props}
+    style={
+      typeof style === "function"
+        ? (state) => ({ ...INSPECTOR_SELECT_ROWS, ...style(state) })
+        : { ...INSPECTOR_SELECT_ROWS, ...style }
+    }
+  />
+));
+InspectorSelectPopup.displayName = "InspectorSelectPopup";
