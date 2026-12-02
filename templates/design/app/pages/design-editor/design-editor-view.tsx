@@ -16,6 +16,7 @@ import {
   IconLink,
   IconMessageCircle,
 } from "@tabler/icons-react";
+import { toast } from "sonner";
 
 import { BreakpointDeviceControl } from "@/components/design/BreakpointBar";
 import { BuildMenu } from "@/components/design/BuildMenu";
@@ -31,6 +32,7 @@ import { FusionAppRunsMenu } from "@/components/design/FusionAppRunsMenu";
 import { InviteCommenterButton } from "@/components/design/InviteCommenterButton";
 import { KeyboardShortcutsDialog } from "@/components/design/KeyboardShortcutsDialog";
 import { NudgeAmountDialog } from "@/components/design/NudgeAmountDialog";
+import { PendingChangesSwitchDialog } from "@/components/design/PendingChangesSwitchDialog";
 import { QuestionFlow } from "@/components/design/QuestionFlow";
 import { ReviewCommentsPanel } from "@/components/design/ReviewCommentsPanel";
 import { ShareLivePreview } from "@/components/design/ShareLivePreview";
@@ -163,6 +165,8 @@ export function renderDesignEditorView({
   editorScreenRendering,
   canvasImagesReady,
   pendingChanges,
+  switchTarget,
+  setSwitchTarget,
 }: {
   editorCore: EditorCore;
   editorHistory: EditorHistory;
@@ -187,6 +191,8 @@ export function renderDesignEditorView({
   editorScreenRendering: EditorScreenRendering;
   canvasImagesReady: boolean;
   pendingChanges: PendingChangesState;
+  switchTarget: EditorMode | null;
+  setSwitchTarget: (next: EditorMode | null) => void;
 }) {
   const {
     t,
@@ -1013,6 +1019,7 @@ export function renderDesignEditorView({
       return (
         <div className="flex shrink-0 items-center">
           <BuildMenu
+            designId={id}
             pending={pendingChanges}
             triggerClassName={shareSegmentClassName}
           />
@@ -1171,10 +1178,23 @@ export function renderDesignEditorView({
   // Leaving Interact for Design needs a fresh runtime layer snapshot, same
   // as the Interact bar's own Edit button.
   const handleToolbarModeChange = (next: EditorMode) => {
+    if (
+      anStudioEnabled &&
+      mode !== "interact" &&
+      next === "interact" &&
+      pendingChanges.changes.length > 0
+    ) {
+      setSwitchTarget(next);
+      return;
+    }
     if (mode === "interact" && next === "edit") {
       setRuntimeLayerSnapshotRequest(Date.now() + Math.random());
     }
     handleModeChange(next);
+  };
+  const leaveForSwitchTarget = () => {
+    if (switchTarget) handleModeChange(switchTarget);
+    setSwitchTarget(null);
   };
   const toolbarZoomControl =
     !chromeControlsVisible ? null : responsiveInteractActive ? (
@@ -1795,6 +1815,23 @@ export function renderDesignEditorView({
         id,
         pendingVisualStyleWarningOpen,
       })}
+
+      {anStudioEnabled ? (
+        <PendingChangesSwitchDialog
+          open={switchTarget !== null}
+          designId={id}
+          count={pendingChanges.changes.length}
+          onStay={() => setSwitchTarget(null)}
+          onDiscard={() => {
+            if (!pendingChanges.dismissAll()) {
+              toast.error(t("designEditor.build.cannotDismiss"));
+              return;
+            }
+            leaveForSwitchTarget();
+          }}
+          onBuilt={leaveForSwitchTarget}
+        />
+      ) : null}
 
       {renderPromptPopovers({
         editorCore,

@@ -1101,6 +1101,8 @@ export default {
       unreadable: "Couldn't read the page to capture it.",
       failed: "Couldn't capture to the canvas.",
       refreshed: "Refreshed {{name}} from the app",
+      refreshedBuild:
+        "Refreshed {{name}}: {{landed}} landed, {{missed}} missed",
       pending: "{{count}} pending",
       pendingHint:
         "Edits on this frame that aren't in the code yet. Build them from the Build menu.",
@@ -1382,6 +1384,20 @@ export default {
       cannotDismiss: "This change can't be dismissed here",
       added: "Added",
       removed: "Removed",
+      run: "Build changes",
+      finished: "Build finished",
+      result:
+        "{{landed}} landed, {{missed}} missed, {{waiting}} waiting for refresh",
+      files: "Changed files: {{files}}",
+      filesUnknown: "Which files changed isn't known",
+      statusLanded: "Landed",
+      statusMissed: "Missed",
+      statusSent: "Waiting for refresh",
+      statusFailed: "Not applied",
+      switchTitle: "Leave with unbuilt changes?",
+      switchDescription: "Changes not in the app's code yet: {{count}}.",
+      stay: "Stay",
+      discard: "Discard",
     },
     signUpToSave: "Sign up",
     signUpToSaveDescription:

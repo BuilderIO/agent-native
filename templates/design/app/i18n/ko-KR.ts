@@ -1167,6 +1167,8 @@ export default {
       unreadable: "캡처하려고 페이지를 읽지 못했습니다.",
       failed: "캔버스에 캡처하지 못했습니다.",
       refreshed: "앱에서 {{name}}을(를) 새로 고침했습니다",
+      refreshedBuild:
+        "{{name}}을(를) 새로 고쳤습니다: {{landed}}개 반영됨, {{missed}}개 누락됨",
       pending: "대기 중 {{count}}개",
       pendingHint:
         "아직 코드에 반영되지 않은 이 프레임의 편집입니다. Build 메뉴에서 반영하세요.",
@@ -1447,6 +1449,20 @@ export default {
       cannotDismiss: "이 변경은 여기서 취소할 수 없습니다",
       added: "추가됨",
       removed: "삭제됨",
+      run: "변경 사항 빌드",
+      finished: "빌드 완료",
+      result:
+        "{{landed}}개 반영됨, {{missed}}개 누락됨, {{waiting}}개 새로 고침 대기 중",
+      files: "변경된 파일: {{files}}",
+      filesUnknown: "어떤 파일이 변경되었는지 알 수 없습니다",
+      statusLanded: "반영됨",
+      statusMissed: "누락됨",
+      statusSent: "새로 고침 대기 중",
+      statusFailed: "적용되지 않음",
+      switchTitle: "빌드하지 않은 변경 사항이 있는 채로 나갈까요?",
+      switchDescription: "아직 앱 코드에 없는 변경 사항: {{count}}개.",
+      stay: "머무르기",
+      discard: "삭제",
     },
     signUpToSave: "가입",
     signUpToSaveDescription:

@@ -1184,6 +1184,8 @@ export default {
       unreadable: "No se pudo leer la página para capturarla.",
       failed: "No se pudo capturar en el lienzo.",
       refreshed: "{{name}} actualizado desde la app",
+      refreshedBuild:
+        "{{name}} actualizado: {{landed}} aplicados, {{missed}} fallidos",
       pending: "{{count}} pendientes",
       pendingHint:
         "Cambios en este marco que aún no están en el código. Aplícalos desde el menú Build.",
@@ -1469,6 +1471,21 @@ export default {
       cannotDismiss: "Este cambio no se puede descartar aquí",
       added: "Añadido",
       removed: "Eliminado",
+      run: "Ejecutar Build",
+      finished: "Build terminado",
+      result:
+        "{{landed}} aplicados, {{missed}} fallidos, {{waiting}} esperando actualización",
+      files: "Archivos modificados: {{files}}",
+      filesUnknown: "No se sabe qué archivos cambiaron",
+      statusLanded: "Aplicado",
+      statusMissed: "Fallido",
+      statusSent: "Esperando actualización",
+      statusFailed: "No aplicado",
+      switchTitle: "¿Salir con cambios sin construir?",
+      switchDescription:
+        "Cambios que aún no están en el código de la app: {{count}}.",
+      stay: "Quedarme",
+      discard: "Descartar",
     },
     signUpToSave: "Registrarse",
     signUpToSaveDescription:

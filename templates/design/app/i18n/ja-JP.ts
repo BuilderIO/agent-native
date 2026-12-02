@@ -1182,6 +1182,8 @@ export default {
       unreadable: "キャプチャするためのページを読み取れませんでした。",
       failed: "キャンバスへのキャプチャに失敗しました。",
       refreshed: "{{name}} をアプリから更新しました",
+      refreshedBuild:
+        "{{name}} を更新しました: {{landed}} 件反映、{{missed}} 件未反映",
       pending: "保留中 {{count}} 件",
       pendingHint:
         "まだコードに反映されていないこのフレームの編集です。Build メニューから反映してください。",
@@ -1465,6 +1467,20 @@ export default {
       cannotDismiss: "この変更はここでは破棄できません",
       added: "追加",
       removed: "削除",
+      run: "変更をビルド",
+      finished: "ビルドが完了しました",
+      result:
+        "{{landed}} 件反映、{{missed}} 件未反映、{{waiting}} 件は更新待ち",
+      files: "変更されたファイル: {{files}}",
+      filesUnknown: "変更されたファイルは不明です",
+      statusLanded: "反映済み",
+      statusMissed: "未反映",
+      statusSent: "更新待ち",
+      statusFailed: "適用されていません",
+      switchTitle: "ビルドしていない変更を残して移動しますか？",
+      switchDescription: "まだアプリのコードにない変更: {{count}} 件。",
+      stay: "とどまる",
+      discard: "破棄",
     },
     signUpToSave: "登録",
     signUpToSaveDescription:

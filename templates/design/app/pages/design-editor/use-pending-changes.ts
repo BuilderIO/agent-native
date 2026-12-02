@@ -22,6 +22,7 @@ export interface PendingChangesState {
   status: "loading" | "error" | "ready";
   truncated: boolean;
   dismiss: (change: PendingChange) => boolean;
+  dismissAll: () => boolean;
 }
 
 export function usePendingChanges({
@@ -105,9 +106,25 @@ export function usePendingChanges({
     [baselines, getScreenContent, applyFileContentUpdate],
   );
 
+  const dismissAll = useCallback(() => {
+    let allDismissed = true;
+    for (const [frameId, baseline] of Object.entries(baselines ?? {})) {
+      const original = getScreenContent(frameId);
+      let html = original;
+      for (const change of changes.filter((c) => c.frameId === frameId)) {
+        const next = dismissPendingChange(html, change, baseline);
+        if (next === null) allDismissed = false;
+        else html = next;
+      }
+      if (html !== original) applyFileContentUpdate(frameId, html);
+    }
+    return allDismissed;
+  }, [baselines, changes, getScreenContent, applyFileContentUpdate]);
+
   return {
     changes,
     countsByFrame,
+    dismissAll,
     status: !active
       ? "ready"
       : isError

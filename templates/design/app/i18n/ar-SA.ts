@@ -1159,6 +1159,8 @@ export default {
       unreadable: "تعذّرت قراءة الصفحة لالتقاطها.",
       failed: "تعذّر الالتقاط إلى اللوحة.",
       refreshed: "تم تحديث {{name}} من التطبيق",
+      refreshedBuild:
+        "تم تحديث {{name}}: {{landed}} تم تطبيقها، {{missed}} لم تُطبَّق",
       pending: "{{count}} معلّقة",
       pendingHint:
         "تعديلات على هذا الإطار لم تُضف إلى الكود بعد. أنشئها من قائمة الإنشاء.",
@@ -1429,6 +1431,20 @@ export default {
       cannotDismiss: "لا يمكن تجاهل هذا التغيير هنا",
       added: "مضاف",
       removed: "محذوف",
+      run: "بناء التغييرات",
+      finished: "اكتمل البناء",
+      result:
+        "{{landed}} تم تطبيقها، {{missed}} لم تُطبَّق، {{waiting}} بانتظار التحديث",
+      files: "الملفات المتغيرة: {{files}}",
+      filesUnknown: "الملفات التي تغيرت غير معروفة",
+      statusLanded: "تم التطبيق",
+      statusMissed: "لم يُطبَّق",
+      statusSent: "بانتظار التحديث",
+      statusFailed: "لم يُطبَّق",
+      switchTitle: "المغادرة مع تغييرات غير مبنية؟",
+      switchDescription: "التغييرات التي ليست في كود التطبيق بعد: {{count}}.",
+      stay: "البقاء",
+      discard: "تجاهل",
     },
     signUpToSave: "سجل",
     signUpToSaveDescription:

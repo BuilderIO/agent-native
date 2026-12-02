@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useParams } from "react-router";
 
 import { useCanvasImagesReady } from "@/components/design/design-canvas/canvas-image-sources";
@@ -33,6 +34,7 @@ import { useEditorScreenRendering } from "./design-editor/domains/use-editor-scr
 import { useEditorSelectionAndStyles } from "./design-editor/domains/use-editor-selection-and-styles";
 import { useEditorSourceAndSync } from "./design-editor/domains/use-editor-source-and-sync";
 import { useEditorToolsAndVectors } from "./design-editor/domains/use-editor-tools-and-vectors";
+import type { EditorMode } from "./design-editor/types";
 import { useEditorPreviewCache } from "./design-editor/use-editor-preview-cache";
 import { usePendingChanges } from "./design-editor/use-pending-changes";
 
@@ -297,9 +299,12 @@ function DesignEditor() {
     getScreenContent: editorCanvasAndScreens.getScreenContent,
     applyFileContentUpdate: editorContentAndComponents.applyFileContentUpdate,
   });
+  const [switchTarget, setSwitchTarget] = useState<EditorMode | null>(null);
   const view = renderDesignEditorView({
     canvasImagesReady,
     pendingChanges,
+    switchTarget,
+    setSwitchTarget,
     editorCore,
     editorHistory,
     editorGenerationAndAccess,

@@ -194,7 +194,12 @@ export function useInteractCapture({
   onRuntimeLayerSnapshot,
   refreshFrame = null,
 }: {
-  refreshFrame?: { id: string; name: string; mode: "page" | "visible" } | null;
+  refreshFrame?: {
+    id: string;
+    name: string;
+    mode: "page" | "visible";
+    buildBatchId?: string;
+  } | null;
   t: Translate;
   designId: string | undefined;
   interactActive: boolean;
@@ -334,7 +339,7 @@ export function useInteractCapture({
       frame: HTMLIFrameElement,
       sourceFileId: string,
       mode: InteractCaptureMode,
-      refreshing?: { id: string; name: string },
+      refreshing?: { id: string; name: string; buildBatchId?: string },
     ) => {
       const { t } = latestRef.current;
       if (!designId) return;
@@ -367,6 +372,9 @@ export function useInteractCapture({
           mode,
           ...(result.app ? { app: result.app } : {}),
           ...(refreshing ? { refreshFrameId: refreshing.id } : {}),
+          ...(refreshing?.buildBatchId
+            ? { buildBatchId: refreshing.buildBatchId }
+            : {}),
           viewport: {
             width: capDimension(result.viewport.width),
             height: capDimension(result.viewport.height),
@@ -393,9 +401,15 @@ export function useInteractCapture({
         });
         if (refreshing) {
           toast.success(
-            t("designEditor.interactCapture.refreshed", {
-              name: refreshing.name,
-            }),
+            saved.build
+              ? t("designEditor.interactCapture.refreshedBuild", {
+                  name: refreshing.name,
+                  landed: saved.build.landed,
+                  missed: saved.build.missed,
+                })
+              : t("designEditor.interactCapture.refreshed", {
+                  name: refreshing.name,
+                }),
           );
           return;
         }
