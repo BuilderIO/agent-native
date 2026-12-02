@@ -454,6 +454,23 @@ describe("get-design", () => {
     );
   });
 
+  it("can return the exact file body without the board data", async () => {
+    const result = await action.run(
+      action.schema.parse({
+        id: "design_123",
+        fileId: "file_123",
+        includeDesignData: "false",
+      }),
+    );
+
+    expect(result).toMatchObject({
+      id: "design_123",
+      accessRole: "viewer",
+      data: null,
+      files: [{ id: "file_123", content: "<main>Hello</main>" }],
+    });
+  });
+
   describe("design_viewed", () => {
     const frontend = (
       userEmail?: string,

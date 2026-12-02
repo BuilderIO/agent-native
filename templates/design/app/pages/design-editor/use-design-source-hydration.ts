@@ -44,7 +44,7 @@ export function useDesignSourceHydration(
     const next = new SourceHydration(async (fileId, signal) => {
       const result = await callAction<SourceReadResult>(
         "get-design",
-        { id: designId, fileId },
+        { id: designId, fileId, includeDesignData: false },
         { method: "GET", signal },
       );
       const file = result.files.find((entry) => entry.id === fileId);

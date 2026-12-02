@@ -21,6 +21,7 @@ const { values } = parseArgs({
     height: { type: "string" },
     "image-mp": { type: "string" },
     "images-per-screen": { type: "string" },
+    "html-padding-kib": { type: "string" },
     loops: { type: "string" },
     out: { type: "string" },
     title: { type: "string" },
@@ -58,6 +59,11 @@ const imagesPerScreen = Math.floor(
   ),
 );
 const loops = Math.floor(positive("loops", values.loops, BASELINE.loops, 0));
+const htmlPaddingKiB = Math.floor(
+  positive("html-padding-kib", values["html-padding-kib"], 0, 0),
+);
+const htmlPadding =
+  htmlPaddingKiB > 0 ? `<!--${"x".repeat(htmlPaddingKiB * 1024)}-->` : "";
 const out = values.out;
 if (!out) throw new Error("--out is required");
 
@@ -194,7 +200,7 @@ function screenHtml(index: number): string {
 <div id="spin"></div>
 ${nodes.join("\n")}
 ${images}
-${script}
+${script}${htmlPadding}
 </body>
 </html>`;
 }
@@ -283,5 +289,5 @@ writeFileSync(
   }),
 );
 console.log(
-  `${out}: ${screens} screens, ${dom} dom/screen, ${height}px tall, image ${imageMp}MP${image ? ` (${image.width}x${image.height}, ${Math.round(image.data.length / 1024)} KiB png)` : ""}, ${loops} rAF loops/screen`,
+  `${out}: ${screens} screens, ${dom} dom/screen, ${height}px tall, image ${imageMp}MP${image ? ` (${image.width}x${image.height}, ${Math.round(image.data.length / 1024)} KiB png)` : ""}, ${loops} rAF loops/screen, ${htmlPaddingKiB} KiB HTML padding/screen`,
 );

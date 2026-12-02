@@ -50,6 +50,17 @@ pnpm perf:canvas-bench --base-url http://localhost:<port> --action pan,idle,zoom
 
 `--action` takes comma-separated names or repeated flags. The default is `pan`. Within a run, actions execute in the order given.
 
+To measure paint-suppression bookkeeping on 180 and 500 shells against the
+pre-optimization implementation, run from the repo root:
+
+```sh
+pnpm --filter design exec tsx scripts/canvas-bench/paint-suppression-bench.ts 413db6dc2f
+```
+
+The microbenchmark checks that both implementations suppress the same shells
+at every camera position. It measures synchronous JS and DOM work, excluding
+layout, rasterization, and frame pacing.
+
 ## One run at a time
 
 Two benchmarks on one machine ruin each other's frame timings and nothing in the result shows it, so the harness takes a lock before it seeds or launches anything: `agent-native-canvas-bench.lock` in the OS temp dir, shared by every checkout on the machine. It holds the pid, the process start time, the working directory and the command line. A second invocation prints who holds the lock and exits 2. A lock whose process is gone, or whose pid now belongs to a different process, is replaced with a warning. A lock file that is not valid JSON is never treated as stale: the run refuses and asks you to delete it. The lock is released on exit, including `Ctrl-C`, a failed run and a thrown error. It only guards benchmarks; builds and other browsers still contaminate a run.
@@ -115,6 +126,17 @@ Cold page load (`ownsNavigation`). Milestones are timed in the page against navi
 `extra`: `domContentLoadedMs`, `canvasMountedMs`, `firstScreenDrawnMs`, `allVisibleReadyMs`, `visibleScreenCount`, `heapUsedMb`. The `ready` checkpoint is taken after sampling.
 
 Fails when: the watcher is not armed, ready (stable for 1.5 s) is not reached within 60 s, zero visible screens, or a milestone or the heap reading is missing.
+
+### present-load
+
+Opens Present in a fresh browser context, waits for the first slide's iframe to load, and presses ArrowRight. It confirms that a different slide loads and reports time to the first and second slides, decoded `get-design` response bytes, and the largest response.
+
+To reproduce a board whose combined HTML exceeds 125 MiB on a local production server:
+
+```sh
+pnpm exec tsx scripts/canvas-bench/make-sweep-source.ts --screens 496 --dom 100 --html-padding-kib 270 --out ../../.tmp/present-496.json
+pnpm perf:canvas-bench --base-url http://localhost:<port> --source ../../.tmp/present-496.json --action present-load --runs 3
+```
 
 ### drag
 
@@ -189,7 +211,7 @@ Top-level JSON fields: `timestamp`, `debug`, `injectedJank`, `breakInput`, `timi
 
 ## Sweeping one design property
 
-`make-sweep-source.ts` writes a `--source` export from a few knobs, with locally generated images and no network: `--screens`, `--dom` (nodes per screen), `--height`, `--image-mp`, `--images-per-screen`, `--loops` (rAF loops per screen), `--out`. Rows are spread so a small board still extends past the view at 10%.
+`make-sweep-source.ts` writes a `--source` export with locally generated content. Its flags include `--screens`, `--dom` (nodes per screen), `--height`, `--image-mp`, `--images-per-screen`, `--loops` (rAF loops per screen), `--html-padding-kib` (source bytes in an HTML comment per screen), and `--out`. Rows are spread so a small board still extends past the view at 10%.
 
 ```sh
 pnpm exec tsx scripts/canvas-bench/make-sweep-source.ts --screens 300 --out .tmp/sweep/screens-300.json

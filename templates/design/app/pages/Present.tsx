@@ -68,17 +68,20 @@ import {
   shouldBlockPresentPageNavigation,
 } from "./present-review-state";
 
-interface DesignFile {
+interface DesignFileMetadata {
   id: string;
   filename: string;
   fileType: string;
+}
+
+interface DesignFile extends DesignFileMetadata {
   content: string;
 }
 
 interface DesignData {
   id: string;
   title: string;
-  files: DesignFile[];
+  files: DesignFileMetadata[];
   accessRole?: "viewer" | "commenter" | "editor" | "admin" | "owner";
 }
 
@@ -106,7 +109,13 @@ export default function Present() {
     isError,
     isFetching,
     refetch,
-  } = useActionQuery<DesignData>("get-design", { id: id! });
+  } = useActionQuery<DesignData>(
+    "get-design",
+    id
+      ? { id, includeFileContent: false, includeDesignData: false }
+      : undefined,
+    { enabled: Boolean(id) },
+  );
 
   useEffect(() => {
     if (!design) return;
@@ -121,11 +130,28 @@ export default function Present() {
     };
   }, [design]);
 
-  const files = useMemo<DesignFile[]>(
+  const files = useMemo(
     () => (design?.files ?? []).filter(isOverviewScreenFile),
     [design?.files],
   );
   const activeFile = files[currentPage] ?? files[0];
+  const activeFileId = files.length > 0 ? activeFile.id : undefined;
+  const screenRead = useActionQuery<{ files: DesignFile[] }>(
+    "get-design",
+    id && activeFileId
+      ? { id, fileId: activeFileId, includeDesignData: false }
+      : undefined,
+    {
+      enabled: Boolean(id && activeFileId) && !isError,
+      // The presentation only needs the current source. Retaining every
+      // visited screen would eventually put the whole board back in memory.
+      gcTime: 0,
+      batchRefetches: false,
+    },
+  );
+  const activeContent = screenRead.isError
+    ? undefined
+    : screenRead.data?.files.find((file) => file.id === activeFileId)?.content;
   const reviewQuery = useReviewComments(
     {
       resourceType: "design",
@@ -148,36 +174,32 @@ export default function Present() {
     design?.accessRole === "admin" ||
     design?.accessRole === "editor",
   );
-  const reviewableContent = useMemo(
-    () =>
-      injectSessionReplayIframeBootstrap(
-        appendHitTestResponder(activeFile?.content ?? ""),
-      ),
-    [activeFile?.content],
-  );
-  const previewDocument = useMemo(
-    () =>
-      preparePrivateReplayScreenshotPreviewDocument(
-        withLocalRuntimes(
-          injectDocumentMarkup(
-            reviewableContent,
-            PRESENT_KEY_FORWARDER_SCRIPT + INTERACT_LINKS_BRIDGE_SCRIPT,
-          ),
+  const previewDocument = useMemo(() => {
+    if (activeContent === undefined) return null;
+    const reviewableContent = injectSessionReplayIframeBootstrap(
+      appendHitTestResponder(activeContent),
+    );
+    return preparePrivateReplayScreenshotPreviewDocument(
+      withLocalRuntimes(
+        injectDocumentMarkup(
+          reviewableContent,
+          PRESENT_KEY_FORWARDER_SCRIPT + INTERACT_LINKS_BRIDGE_SCRIPT,
         ),
-        { designId: id },
       ),
-    [id, reviewableContent],
-  );
+      { designId: id },
+    );
+  }, [id, activeContent]);
   const { syncFrame: syncNativeShaderApprovals, approvedDefinitionHashes } =
     useNativeShaderApprovals({
       designId: id,
-      fileId: activeFile?.id,
+      fileId: activeFileId,
       enabled: Boolean(
-        activeFile?.content.includes("application/x-agent-native-effects"),
+        activeContent?.includes("application/x-agent-native-effects"),
       ),
     });
   const nativePreview = useMemo(
     () =>
+      previewDocument &&
       prepareNativePreviewSurface({
         html: previewDocument.html,
         sandbox: "allow-scripts",
@@ -186,11 +208,11 @@ export default function Present() {
         baseHref:
           typeof window === "undefined" ? undefined : window.location.href,
       }),
-    [approvedDefinitionHashes, previewDocument.html],
+    [approvedDefinitionHashes, previewDocument],
   );
   useEffect(() => {
     const frame = previewFrameRef.current;
-    if (!frame) return;
+    if (!frame || !nativePreview) return;
     return connectNativePreviewSurface(frame, nativePreview);
   }, [nativePreview]);
   const reviewCommentCount =
@@ -324,13 +346,15 @@ export default function Present() {
     return null;
   }
 
-  if (isLoading) {
+  function renderLoading() {
     return (
       <div className="h-screen w-screen bg-black flex items-center justify-center p-10">
         <Skeleton className="h-full w-full max-w-5xl rounded-xl bg-white/5" />
       </div>
     );
   }
+
+  if (isLoading) return renderLoading();
 
   if (isError && (error as { status?: unknown } | null)?.status === 404) {
     return (
@@ -342,13 +366,15 @@ export default function Present() {
     );
   }
 
-  if (isError) {
+  function renderReadError(onRetry: () => void, retrying: boolean) {
     return (
       <div className="flex h-screen w-screen items-center justify-center bg-black p-10">
-        <QueryErrorState onRetry={() => void refetch()} retrying={isFetching} />
+        <QueryErrorState onRetry={onRetry} retrying={retrying} />
       </div>
     );
   }
+
+  if (isError) return renderReadError(() => void refetch(), isFetching);
 
   if (!design || files.length === 0) {
     return (
@@ -367,29 +393,38 @@ export default function Present() {
   return (
     <div className="relative h-screen w-screen overflow-hidden bg-black">
       <div className="present-review-canvas h-full w-full">
-        <iframe
-          key={nativePreviewSurfaceDocumentKey(nativePreview)}
-          ref={previewFrameRef}
-          {...{ [SESSION_REPLAY_IFRAME_ATTRIBUTE]: "" }}
-          srcDoc={nativePreview.html}
-          sandbox="allow-scripts"
-          data-design-preview-iframe
-          onLoad={(event) => {
-            syncNativeShaderApprovals(event.currentTarget);
-            if (id)
+        {nativePreview && previewDocument ? (
+          <iframe
+            key={nativePreviewSurfaceDocumentKey(nativePreview)}
+            ref={previewFrameRef}
+            {...{ [SESSION_REPLAY_IFRAME_ATTRIBUTE]: "" }}
+            srcDoc={nativePreview.html}
+            sandbox="allow-scripts"
+            data-design-preview-iframe
+            onLoad={(event) => {
+              syncNativeShaderApprovals(event.currentTarget);
               connectPrivateReplayScreenshotPreview(
                 event.currentTarget,
                 previewDocument.screenshotPaths,
                 previewDocument.nonce,
                 id,
               );
-          }}
-          className="h-full w-full border-0"
-          title={`${design.title} — ${activeFile.filename}`}
-        />
+            }}
+            className="h-full w-full border-0"
+            title={`${design.title} — ${activeFile.filename}`}
+          />
+        ) : screenRead.isPending ? (
+          renderLoading()
+        ) : (
+          renderReadError(() => {
+            void refetch();
+            void screenRead.refetch();
+          }, screenRead.isFetching)
+        )}
         {!reviewEmbed ? (
           <ReviewCanvasPins
-            active={commentMode}
+            active={commentMode && Boolean(nativePreview)}
+            hidden={!nativePreview}
             onClose={() => setCommentMode(false)}
             canvasSelector=".present-review-canvas"
             resourceType="design"
@@ -398,7 +433,7 @@ export default function Present() {
             canPost={canPost}
             canResolve={canResolve}
             currentUserEmail={session?.email}
-            focusRequest={reviewFocusRequest}
+            focusRequest={nativePreview ? reviewFocusRequest : null}
           />
         ) : null}
       </div>
