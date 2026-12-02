@@ -91,7 +91,7 @@ describe("update-dashboard validates against the scope's active sink", () => {
     await expect(
       updateDashboard.run(
         dashboardWith(
-          "SELECT date_trunc('hour', timestamp) AS d, COUNT(*) AS c FROM analytics_events GROUP BY 1",
+          "SELECT date_trunc('hour', timestamp::timestamptz) AS d, COUNT(*) AS c FROM analytics_events GROUP BY 1",
         ),
       ),
     ).rejects.toThrow(/date_trunc\('hour', \.\.\.\)/);

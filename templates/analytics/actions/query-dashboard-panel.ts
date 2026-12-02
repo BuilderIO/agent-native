@@ -81,6 +81,18 @@ export default defineAction({
               : `This breakdown would read more than ${gib} GiB, so it did not run. Narrow the dashboard filters or the panel's date range and try again.`,
         };
       }
+      if (
+        (args.source === "first-party" || args.source === "postgres") &&
+        error &&
+        typeof error === "object" &&
+        "code" in error &&
+        error.code === "42883"
+      ) {
+        fail("Panel SQL is invalid for the selected data source.", {
+          errorCode: "invalid_panel_sql",
+          statusCode: 422,
+        });
+      }
       throw error;
     }
   },

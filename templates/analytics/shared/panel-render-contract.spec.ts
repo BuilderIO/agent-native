@@ -742,7 +742,7 @@ describe("rolling-average hint by source", () => {
   const exampleIn = (message: string) =>
     /for example (.+?) AS value_4wk_avg/.exec(message)?.[1] ?? "";
   const query = (expression: string) =>
-    `SELECT date_trunc('week', timestamp) AS week, ${expression} AS value_4wk_avg FROM analytics_events GROUP BY 1`;
+    `SELECT date_trunc('week', timestamp::timestamptz) AS week, ${expression} AS value_4wk_avg FROM analytics_events GROUP BY 1`;
 
   it("recommends a window function the first-party SQL policy accepts", () => {
     const message = hintFor("first-party");
