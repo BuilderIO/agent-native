@@ -3139,19 +3139,34 @@ describe("content collection", () => {
       createdAt: string;
       text: string;
       links?: FakeLink[];
-      note?: { text: string; links: FakeLink[] };
+      quoted?: { id: string; userName: string };
+      kind?: "retweet" | "reply";
       views: number;
     };
     type Failure = { status: number; body: unknown };
     const SPACED_BRAND = ["Agent", "Native"].join(" ");
-    const NOT_FOUND = "https://api.x.com/2/problems/resource-not-found";
     const USERS = new Map([
-      ["builderio", { id: "1", username: "builderio" }],
-      ["steve8708", { id: "2", username: "Steve8708" }],
+      ["builderio", { id: "1", userName: "builderio" }],
+      ["steve8708", { id: "2", userName: "Steve8708" }],
     ]);
+    const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const MONTH_NAMES = [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec",
+    ];
     let posts: FakePost[] = [];
+    let pinned = new Map<string, FakePost>();
     let requests: URL[] = [];
-    let served = Number.POSITIVE_INFINITY;
     let withheld = new Set<string>();
     let failWith: (url: URL) => Failure | null | Promise<Failure | null> = () =>
       null;
@@ -3169,33 +3184,59 @@ describe("content collection", () => {
       );
     }
 
+    function xDate(iso: string) {
+      const date = new Date(iso);
+      const two = (value: number) => String(value).padStart(2, "0");
+      return `${DAY_NAMES[date.getUTCDay()]} ${MONTH_NAMES[date.getUTCMonth()]} ${two(date.getUTCDate())} ${two(date.getUTCHours())}:${two(date.getUTCMinutes())}:${two(date.getUTCSeconds())} +0000 ${date.getUTCFullYear()}`;
+    }
+
     function raw(post: FakePost) {
+      const author = [...USERS.values()].find(
+        (user) => user.id === post.authorId,
+      );
       return {
+        type: "tweet",
         id: post.id,
+        url: `https://x.com/${author?.userName ?? "i"}/status/${post.id}`,
         text: post.text,
-        created_at: post.createdAt,
-        ...(post.links ? { entities: { urls: post.links } } : {}),
-        ...(post.note
-          ? {
-              note_post: {
-                text: post.note.text,
-                entities: { urls: post.note.links },
-              },
-            }
-          : {}),
-        public_metrics: {
-          impression_count: post.views,
-          like_count: 2,
-          repost_count: 1,
-          reply_count: 1,
-          quote_count: 0,
-          bookmark_count: 0,
-        },
+        createdAt: xDate(post.createdAt),
+        viewCount: post.views,
+        likeCount: 2,
+        retweetCount: 1,
+        replyCount: 1,
+        quoteCount: 0,
+        bookmarkCount: 0,
+        isReply: post.kind === "reply",
+        isRetweet: post.kind === "retweet",
+        isQuote: post.quoted !== undefined,
+        author: { id: post.authorId, userName: author?.userName ?? "unknown" },
+        entities: { urls: post.links ?? [] },
+        quoted_tweet: post.quoted
+          ? { id: post.quoted.id, author: { userName: post.quoted.userName } }
+          : null,
+      };
+    }
+
+    function page(tweets: unknown[], next?: string) {
+      return {
+        status: "success",
+        code: 0,
+        msg: "success",
+        data: { pin_tweet: null, tweets },
+        has_next_page: next !== undefined,
+        next_cursor: next ?? "",
       };
     }
 
     function newestFirst(a: FakePost, b: FakePost) {
       return BigInt(b.id) > BigInt(a.id) ? 1 : -1;
+    }
+
+    function isTimeline(url: URL, userId: string) {
+      return (
+        url.pathname === "/twitter/user/last_tweets" &&
+        url.searchParams.get("userId") === userId
+      );
     }
 
     function serveX() {
@@ -3206,88 +3247,53 @@ describe("content collection", () => {
           requests.push(url);
           const failure = await failWith(url);
           if (failure) return json(failure.body, failure.status);
-          if (url.pathname === "/2/users/by") {
-            const names = (url.searchParams.get("usernames") ?? "").split(",");
-            const found = names.flatMap((name) => {
-              const user = USERS.get(name.toLowerCase());
-              return user ? [user] : [];
-            });
-            const missing = names.filter(
-              (name) => !USERS.has(name.toLowerCase()),
+          if (url.pathname === "/twitter/user/info") {
+            const user = USERS.get(
+              (url.searchParams.get("userName") ?? "").toLowerCase(),
             );
-            return json({
-              ...(found.length > 0 ? { data: found } : {}),
-              ...(missing.length > 0
+            return json(
+              user
                 ? {
-                    errors: missing.map((value) => ({
-                      value,
-                      title: "Not Found Error",
-                      type: NOT_FOUND,
-                    })),
+                    status: "success",
+                    msg: "success",
+                    data: { ...user, name: user.userName },
                   }
-                : {}),
-            });
+                : { status: "error", msg: "user not found" },
+            );
           }
-          const timeline = /^\/2\/users\/(\d+)\/tweets$/.exec(url.pathname);
-          if (timeline) {
-            const sinceId = url.searchParams.get("since_id");
-            const untilId = url.searchParams.get("until_id");
-            const startTime = Date.parse(
-              url.searchParams.get("start_time") ?? "",
-            );
-            const size = Number(url.searchParams.get("max_results"));
+          if (url.pathname === "/twitter/user/last_tweets") {
+            const userId = url.searchParams.get("userId") ?? "";
+            const cursor = url.searchParams.get("cursor") ?? "";
+            const offset = Number(cursor.replace(/^\D*/, "")) || 0;
             const own = posts
-              .filter((post) => post.authorId === timeline[1])
+              .filter((post) => post.authorId === userId)
               .sort(newestFirst);
-            const servable = new Set(
-              own.slice(0, served).map((post) => post.id),
-            );
-            const matching = own.filter(
-              (post) =>
-                (sinceId
-                  ? BigInt(post.id) > BigInt(sinceId)
-                  : Date.parse(post.createdAt) >= startTime) &&
-                (!untilId || BigInt(post.id) < BigInt(untilId)),
-            );
-            const slice = matching
-              .filter((post) => servable.has(post.id))
-              .slice(0, size);
+            const more = own.length > offset + 20;
+            const pin = offset === 0 ? pinned.get(userId) : undefined;
             return json({
-              ...(slice.length > 0 ? { data: slice.map(raw) } : {}),
-              meta: {
-                result_count: slice.length,
-                ...(matching.length > size ? { next_token: "more" } : {}),
+              ...page(
+                own.slice(offset, offset + 20).map(raw),
+                more ? `after:${offset + 20}` : undefined,
+              ),
+              data: {
+                pin_tweet: pin ? raw(pin) : null,
+                tweets: own.slice(offset, offset + 20).map(raw),
               },
             });
           }
-          if (url.pathname === "/2/tweets") {
-            const ids = (url.searchParams.get("ids") ?? "").split(",");
+          if (url.pathname === "/twitter/tweets") {
+            const ids = (url.searchParams.get("tweet_ids") ?? "").split(",");
             const found = posts.filter(
               (post) => ids.includes(post.id) && !withheld.has(post.id),
             );
-            const errors = ids
-              .filter((id) => !found.some((post) => post.id === id))
-              .map((id) =>
-                withheld.has(id)
-                  ? {
-                      resource_id: id,
-                      resource_type: "tweet",
-                      title: "Authorization Error",
-                      type: "https://api.x.com/2/problems/not-authorized-for-resource",
-                    }
-                  : {
-                      resource_id: id,
-                      resource_type: "tweet",
-                      title: "Not Found Error",
-                      type: NOT_FOUND,
-                    },
-              );
             return json({
-              ...(found.length > 0 ? { data: found.map(raw) } : {}),
-              ...(errors.length > 0 ? { errors } : {}),
+              status: "success",
+              code: 0,
+              msg: "success",
+              tweets: found.map(raw),
             });
           }
-          return json({ title: "Not Found" }, 404);
+          return json({ detail: "Not Found" }, 404);
         }),
       );
     }
@@ -3389,26 +3395,19 @@ describe("content collection", () => {
     }
 
     function lookups() {
-      return requests.filter((url) => url.pathname === "/2/tweets");
+      return requests.filter((url) => url.pathname === "/twitter/tweets");
     }
 
     function lookedUp() {
       return lookups().map((url) =>
-        (url.searchParams.get("ids") ?? "").split(",").sort(),
+        (url.searchParams.get("tweet_ids") ?? "").split(",").sort(),
       );
     }
 
     function timelines(userId: string) {
       return requests
-        .filter((url) => url.pathname === `/2/users/${userId}/tweets`)
-        .map((url) => {
-          const params: Record<string, string | undefined> = Object.fromEntries(
-            url.searchParams,
-          );
-          delete params.exclude;
-          delete params["post.fields"];
-          return params;
-        });
+        .filter((url) => isTimeline(url, userId))
+        .map((url) => url.searchParams.get("cursor"));
     }
 
     async function postIds() {
@@ -3442,8 +3441,8 @@ describe("content collection", () => {
 
     beforeEach(() => {
       posts = [];
+      pinned = new Map();
       requests = [];
-      served = Number.POSITIVE_INFINITY;
       withheld = new Set();
       failWith = () => null;
       serveX();
@@ -3473,7 +3472,7 @@ describe("content collection", () => {
       expect(requests).toEqual([]);
     });
 
-    it("backfills 30 days of each account with post.fields, counting every @builderio post and others only by the rule", async () => {
+    it("backfills 30 days of each account through TwitterAPI.io, counting every @builderio post and others only by the rule", async () => {
       await xOnly();
       posts = [
         {
@@ -3494,7 +3493,7 @@ describe("content collection", () => {
           id: "2001",
           authorId: "2",
           createdAt: "2026-11-25T08:00:00.000Z",
-          text: "New article https://t.co/a",
+          text: "New article https://www.builder.io/blog/fusion",
           links: [
             {
               url: "https://t.co/a",
@@ -3524,22 +3523,34 @@ describe("content collection", () => {
         expect.objectContaining({ step: "x", status: "succeeded" }),
       ]);
 
-      expect(requests.map((url) => url.pathname)).toEqual([
-        "/2/users/by",
-        "/2/users/1/tweets",
-        "/2/users/2/tweets",
+      expect(
+        requests.map((url) => [
+          url.origin,
+          url.pathname,
+          Object.fromEntries(url.searchParams),
+        ]),
+      ).toEqual([
+        [
+          "https://api.twitterapi.io",
+          "/twitter/user/info",
+          { userName: "builderio" },
+        ],
+        [
+          "https://api.twitterapi.io",
+          "/twitter/user/info",
+          { userName: "Steve8708" },
+        ],
+        [
+          "https://api.twitterapi.io",
+          "/twitter/user/last_tweets",
+          { userId: "1", cursor: "", includeReplies: "false" },
+        ],
+        [
+          "https://api.twitterapi.io",
+          "/twitter/user/last_tweets",
+          { userId: "2", cursor: "", includeReplies: "false" },
+        ],
       ]);
-      expect(first(requests).searchParams.get("usernames")).toBe(
-        "builderio,Steve8708",
-      );
-      expect(Object.fromEntries(first(requests.slice(2)).searchParams)).toEqual(
-        {
-          max_results: "100",
-          exclude: "retweets,replies",
-          "post.fields": "created_at,public_metrics,entities,note_post",
-          start_time: "2026-10-27T08:00:00Z",
-        },
-      );
       expect(
         await rows(
           "SELECT external_id, url, title, author, relevance, metadata FROM analytics_content_items WHERE relevance <> 'account' ORDER BY external_id",
@@ -3595,7 +3606,7 @@ describe("content collection", () => {
         expect.objectContaining({
           sinceId: "1001",
           sinceAt: "2026-11-24T08:00:00.000Z",
-          untilId: null,
+          startTime: null,
         }),
       );
       expect(
@@ -3661,30 +3672,21 @@ describe("content collection", () => {
           status: "succeeded",
           row_count: 21,
           detail:
-            "Read 4 posts and 2 accounts ($0.04): 3 of 4 new posts counted, 0 re-reads. November 2026 (UTC): $0.04 of the $25.00 cap; month-end projection $0.06.",
+            "Read 5 posts and 2 accounts ($0.00111): 3 of 4 new posts counted, 0 re-reads. November 2026 (UTC): $0.00111 of the $25.00 cap; month-end projection $0.03.",
         }),
       );
-      expect(run.cost_usd).toBeCloseTo(0.04, 5);
+      expect(run.cost_usd).toBeCloseTo(0.00111, 8);
     });
 
-    it("counts a long post by a link that only its note_post text carries", async () => {
+    it("counts a quote of an @builderio post through the quoted post TwitterAPI.io sends with it", async () => {
       await xOnly({ accounts: [{ handle: "@Steve8708", allPosts: false }] });
       posts = [
         {
           id: "2000",
           authorId: "2",
           createdAt: "2026-11-25T08:00:00.000Z",
-          text: "A long thread about shipping agents, part one of many…",
-          note: {
-            text: "A long thread about shipping agents, part one of many, with the write-up at https://t.co/n",
-            links: [
-              {
-                url: "https://t.co/n",
-                expanded_url: "https://www.builder.io/blog/agents",
-                display_url: "builder.io/blog/agents",
-              },
-            ],
-          },
+          text: "This is the one to read",
+          quoted: { id: "1000", userName: "builderio" },
           views: 70,
         },
       ];
@@ -3696,17 +3698,14 @@ describe("content collection", () => {
       ).toEqual([
         {
           external_id: "2000",
-          title:
-            "A long thread about shipping agents, part one of many, with the write-up at builder.io/blog/agents",
+          title: "This is the one to read",
           relevance: "counted",
-          metadata: expect.stringContaining(
-            '"countedBy":"link:builder.io/blog"',
-          ),
+          metadata: expect.stringContaining('"countedBy":"term:@builderio"'),
         },
       ]);
     });
 
-    it("reads on from each account's saved place and re-reads a counted post at 1, 3, 7 and 30 days old, then never again", async () => {
+    it("reads each account's newest page and re-reads a counted post at 1, 3, 7 and 30 days old, then never again", async () => {
       await xOnly({ accounts: [{ handle: "@builderio", allPosts: true }] });
       posts = [
         {
@@ -3729,27 +3728,12 @@ describe("content collection", () => {
       }
 
       expect(
-        requests.filter((url) => url.pathname === "/2/users/by"),
+        requests.filter((url) => url.pathname === "/twitter/user/info"),
       ).toHaveLength(1);
-      expect(
-        timelines("1").map(
-          (params) => params.since_id ?? `start ${params.start_time}`,
-        ),
-      ).toEqual([
-        "start 2026-10-03T08:00:00Z",
-        "3000",
-        "3000",
-        "3000",
-        "3000",
-        "start 2026-11-02T08:00:00Z",
-        "start 2026-11-03T08:00:00Z",
-      ]);
-      expect(lookups().map((url) => url.searchParams.get("ids"))).toEqual([
-        "3000",
-        "3000",
-        "3000",
-        "3000",
-      ]);
+      expect(timelines("1")).toEqual(days.map(() => ""));
+      expect(lookups().map((url) => url.searchParams.get("tweet_ids"))).toEqual(
+        ["3000", "3000", "3000", "3000"],
+      );
       expect(
         await rows(
           "SELECT s.metric_date, MAX(s.value) FILTER (WHERE s.metric = 'x_age_hours') AS age_hours, MAX(s.value) FILTER (WHERE s.metric = 'x_views') AS views FROM analytics_content_metric_snapshots s GROUP BY s.metric_date ORDER BY s.metric_date",
@@ -3763,10 +3747,117 @@ describe("content collection", () => {
       ]);
     });
 
-    it("shrinks the last page to what the month's $25 has left, keeps every page it read and reads on next month", async () => {
+    it("follows next_cursor page by page until a page reaches the newest post already read", async () => {
+      await xOnly({ accounts: [{ handle: "@builderio", allPosts: true }] });
+      await storeAccount(
+        { id: "1", username: "builderio" },
+        { sinceId: "1004", sinceAt: "2026-11-20T08:00:00.000Z" },
+      );
+      posts = Array.from({ length: 60 }, (_, n) =>
+        builderPost(String(1000 + n)),
+      );
+
+      await runX("2026-11-26T08:00:00.000Z");
+
+      expect(timelines("1")).toEqual(["", "after:20", "after:40"]);
+      expect(await postIds()).toEqual(
+        Array.from({ length: 55 }, (_, n) => String(1005 + n)),
+      );
+      expect(await cursorOf("1")).toEqual(
+        expect.objectContaining({ sinceId: "1059", startTime: null }),
+      );
+      expect((await xRun()).detail).toContain(
+        "Read 60 posts and 0 accounts ($0.00900): 55 of 55 new posts counted",
+      );
+    });
+
+    it("pages past a pinned old post on the first page, and reads a new one once", async () => {
+      await xOnly({ accounts: [{ handle: "@builderio", allPosts: true }] });
+      posts = Array.from({ length: 25 }, (_, n) =>
+        builderPost(String(1000 + n)),
+      );
+      pinned.set("1", builderPost("10", "2026-01-05T08:00:00.000Z"));
+
+      await runX("2026-11-26T08:00:00.000Z");
+
+      expect(timelines("1")).toEqual(["", "after:20"]);
+      expect(await postIds()).toHaveLength(25);
+      expect(await postIds()).not.toContain("10");
+      expect(await cursorOf("1")).toEqual(
+        expect.objectContaining({ sinceId: "1024" }),
+      );
+
+      requests = [];
+      pinned.set("1", builderPost("1025", "2026-11-26T09:00:00.000Z"));
+      posts.push(builderPost("1025", "2026-11-26T09:00:00.000Z"));
+      await runX("2026-11-27T08:00:00.000Z");
+      expect(timelines("1")).toEqual([""]);
+      expect(await postIds()).toHaveLength(26);
+      expect((await xRun()).detail).toContain("1 of 1 new post counted");
+    });
+
+    it("drops reposts and replies but pays for them, and moves the newest-read mark past them", async () => {
+      await xOnly({ accounts: [{ handle: "@builderio", allPosts: true }] });
+      posts = [
+        builderPost("1000"),
+        { ...builderPost("1001"), kind: "reply" },
+        { ...builderPost("1002"), kind: "retweet" },
+      ];
+
+      await runX("2026-11-26T08:00:00.000Z");
+
+      expect(await postIds()).toEqual(["1000"]);
+      expect(await cursorOf("1")).toEqual(
+        expect.objectContaining({ sinceId: "1002" }),
+      );
+      const run = await xRun();
+      expect(run.detail).toContain(
+        "Read 3 posts and 1 account ($0.00063): 1 of 1 new post counted",
+      );
+      expect(run.cost_usd).toBeCloseTo(0.00063, 8);
+    });
+
+    it("doesn't let a repost carrying an old post's id stop the read early", async () => {
+      await xOnly({ accounts: [{ handle: "@builderio", allPosts: true }] });
+      posts = Array.from({ length: 25 }, (_, n) =>
+        builderPost(String(1000 + n)),
+      );
+      const repost: FakePost = {
+        ...builderPost("500", "2026-01-05T08:00:00.000Z"),
+        kind: "retweet",
+      };
+      failWith = (url) =>
+        isTimeline(url, "1") && url.searchParams.get("cursor") === ""
+          ? {
+              status: 200,
+              body: page(
+                [repost, ...[...posts].sort(newestFirst).slice(0, 20)].map(raw),
+                "after:20",
+              ),
+            }
+          : null;
+
+      await runX("2026-11-26T08:00:00.000Z");
+
+      expect(timelines("1")).toEqual(["", "after:20"]);
+      expect(await postIds()).toHaveLength(25);
+    });
+
+    it("charges the minimum of one post for a page with nothing on it", async () => {
+      await xOnly();
+      posts = [builderPost("1000")];
+
+      await runX("2026-11-26T08:00:00.000Z");
+
+      const run = await xRun();
+      expect(run.detail).toContain("Read 2 posts and 2 accounts ($0.00066)");
+      expect(run.cost_usd).toBeCloseTo(0.00066, 8);
+    });
+
+    it("stops before the month's $25 with every page it read saved, and rescans from the newest next month without reading saved posts again", async () => {
       await xOnly();
       await spentBefore(5, "2026-10-31T08:00:00.000Z");
-      await spentBefore(24.3, "2026-11-03T08:00:00.000Z");
+      await spentBefore(24.99, "2026-11-03T08:00:00.000Z");
       posts = [
         ...[0, 1, 2].map((n) => ({
           id: String(1000 + n),
@@ -3792,21 +3883,12 @@ describe("content collection", () => {
         }),
       ]);
 
-      expect(timelines("2")).toEqual([
-        { max_results: "100", start_time: "2026-10-27T08:00:00Z" },
-        {
-          max_results: "33",
-          start_time: "2026-10-27T08:00:00Z",
-          until_id: "2050",
-        },
-      ]);
-      expect(await postIds()).toHaveLength(136);
+      expect(timelines("2")).toEqual(["", "after:20", "after:40"]);
+      expect(await postIds()).toHaveLength(63);
       expect(await cursorOf("2")).toEqual(
         expect.objectContaining({
           sinceId: null,
           startTime: "2026-10-27T08:00:00Z",
-          untilId: "2017",
-          topId: "2149",
         }),
       );
       const run = await xRun();
@@ -3814,15 +3896,14 @@ describe("content collection", () => {
         expect.objectContaining({
           status: "cost_limited",
           error_code: "x_monthly_cap",
-          row_count: 952,
           error_message:
-            "Stopped before the $25.00 monthly X cap: $25.00 spent in November 2026 (UTC), $0.70 of it in this run.",
+            "Stopped before the $25.00 monthly X cap: $25.00 spent in November 2026 (UTC), $0.00981 of it in this run.",
           detail: expect.stringContaining(
-            "Read 136 posts and 2 accounts ($0.70)",
+            "@Steve8708's new posts weren't all read before the run stopped; the next run reads them again from the newest.",
           ),
         }),
       );
-      expect(run.cost_usd).toBeCloseTo(0.7, 5);
+      expect(run.cost_usd).toBeCloseTo(0.00981, 8);
       expect(await runX("2026-11-26T09:00:00.000Z")).toEqual([
         expect.objectContaining({
           status: "skipped",
@@ -3834,26 +3915,22 @@ describe("content collection", () => {
       expect(await runX("2026-12-01T08:00:00.000Z")).toEqual([
         expect.objectContaining({ status: "succeeded" }),
       ]);
-      expect(timelines("1")).toEqual([
-        { max_results: "100", since_id: "1002" },
-      ]);
-      expect(timelines("2")).toEqual([
-        {
-          max_results: "100",
-          start_time: "2026-10-27T08:00:00Z",
-          until_id: "2017",
-        },
-        { max_results: "100", since_id: "2149" },
-      ]);
+      expect(timelines("1")).toEqual([""]);
+      expect(timelines("2")).toEqual(
+        ["", 20, 40, 60, 80, 100, 120, 140].map((offset) =>
+          offset === "" ? "" : `after:${offset}`,
+        ),
+      );
       expect(await postIds()).toHaveLength(153);
       expect(await cursorOf("2")).toEqual(
-        expect.objectContaining({ sinceId: "2149", untilId: null }),
+        expect.objectContaining({ sinceId: "2149", startTime: null }),
       );
+      expect((await xRun()).detail).toContain("90 of 90 new posts counted");
     });
 
     it("drops the 30-day re-reads when the month-end projection with them passes $25", async () => {
       await xOnly({ accounts: [{ handle: "@builderio", allPosts: true }] });
-      await spentBefore(24.4, "2026-11-02T08:00:00.000Z");
+      await spentBefore(24.97, "2026-11-02T08:00:00.000Z");
       await storeAccount(
         { id: "1", username: "builderio" },
         { sinceId: "6001", sinceAt: "2026-11-19T03:00:00.000Z" },
@@ -3875,16 +3952,14 @@ describe("content collection", () => {
         expect.objectContaining({ step: "x", status: "succeeded" }),
       ]);
 
-      expect(timelines("1")).toEqual([
-        { max_results: "100", since_id: "6001" },
-      ]);
+      expect(timelines("1")).toEqual([""]);
       expect(lookedUp()).toEqual([["6000", "6001"]]);
       expect((await xRun()).detail).toBe(
-        "Read 2 posts and 0 accounts ($0.01): 0 of 0 new posts counted, 2 re-reads. November 2026 (UTC): $24.41 of the $25.00 cap; month-end projection $24.41. Skipped 130 30-day re-reads to keep the projection under the cap.",
+        "Read 22 posts and 0 accounts ($0.00330): 0 of 0 new posts counted, 2 re-reads. November 2026 (UTC): $24.97 of the $25.00 cap; month-end projection $24.99. Skipped 130 30-day re-reads to keep the projection under the cap.",
       );
     });
 
-    it("keeps the 30-day re-reads while the projection stays under $25, 100 posts a request", async () => {
+    it("keeps the 30-day re-reads while the projection stays under $25, 50 posts a request", async () => {
       await xOnly({ accounts: [{ handle: "@builderio", allPosts: true }] });
       await spentBefore(20, "2026-11-02T08:00:00.000Z");
       await storeAccount(
@@ -3907,13 +3982,13 @@ describe("content collection", () => {
       await runX("2026-11-26T08:00:00.000Z");
 
       const batches = lookups().map((url) =>
-        (url.searchParams.get("ids") ?? "").split(","),
+        (url.searchParams.get("tweet_ids") ?? "").split(","),
       );
-      expect(batches.map((ids) => ids.length)).toEqual([100, 32]);
+      expect(batches.map((ids) => ids.length)).toEqual([50, 50, 32]);
       expect(first(batches).slice(0, 2).sort()).toEqual(["6000", "6001"]);
       const run = await xRun();
       expect(run.detail).toContain("132 re-reads");
-      expect(run.cost_usd).toBeCloseTo(0.66, 5);
+      expect(run.cost_usd).toBeCloseTo(0.0228, 8);
       expect(
         await rows(
           "SELECT COUNT(*)::int AS reads FROM analytics_content_metric_snapshots WHERE metric = 'x_age_hours' AND value = 725",
@@ -3921,7 +3996,7 @@ describe("content collection", () => {
       ).toEqual([{ reads: 130 }]);
     });
 
-    it("marks a post X says is gone, and tries one X held back again while its window is open", async () => {
+    it("holds back posts TwitterAPI.io didn't return from a re-read and tries them again while their window is open", async () => {
       await xOnly({ accounts: [{ handle: "@builderio", allPosts: true }] });
       await storeAccount(
         { id: "1", username: "builderio" },
@@ -3945,32 +4020,31 @@ describe("content collection", () => {
           await rows(
             "SELECT external_id, metadata FROM analytics_content_items WHERE external_id IN ('7001', '7002') ORDER BY external_id",
           )
-        ).map((row) => ({
-          id: row.external_id,
-          unavailableSince: JSON.parse(String(row.metadata)).unavailableSince,
-        })),
-      ).toEqual([
-        { id: "7001", unavailableSince: "2026-11-26T08:00:00.000Z" },
-        { id: "7002", unavailableSince: undefined },
-      ]);
-      expect((await xRun()).detail).toContain(
-        "X held back 1 post due a re-read without saying it was deleted; the next run tries again while the window is open.",
+        ).map((row) => JSON.parse(String(row.metadata)).unavailableSince),
+      ).toEqual([undefined, undefined]);
+      const run = await xRun();
+      expect(run.detail).toContain(
+        "TwitterAPI.io didn't return 2 posts due a re-read; they may have been deleted or made private. The next run tries again while the window is open.",
       );
+      expect(run.detail).toContain("1 re-read.");
 
       withheld = new Set();
       requests = [];
       await runX("2026-11-27T08:00:00.000Z");
-      expect(lookedUp()).toEqual([["7002"]]);
+      expect(lookedUp()).toEqual([["7001", "7002"]]);
     });
 
-    it("stops at X's own spending limit with the pages it read saved", async () => {
+    it("stops when TwitterAPI.io is out of credits with the pages it read saved", async () => {
       await xOnly();
       posts = [builderPost("1000")];
       failWith = (url) =>
-        url.pathname === "/2/users/2/tweets"
+        isTimeline(url, "2")
           ? {
               status: 402,
-              body: { title: "Payment Required", detail: "Spend cap reached." },
+              body: {
+                error: "Unauthorized",
+                message: "Credits is not enough.Please recharge",
+              },
             }
           : null;
 
@@ -3982,16 +4056,59 @@ describe("content collection", () => {
       ]);
       expect(await postIds()).toEqual(["1000"]);
       const run = await xRun();
-      expect(run.error_message).toContain("Spend cap reached.");
-      expect(run.cost_usd).toBeCloseTo(0.025, 5);
+      expect(run.error_message).toContain("TwitterAPI.io is out of credits");
+      expect(run.cost_usd).toBeCloseTo(0.00051, 8);
     });
 
-    it("keeps the pages a failed run read, so the next run reads on from them, and the whole reservation of a request X never answered", async () => {
+    it("keeps the old mark when a scan stops partway, so the next run rescans from the newest without reading saved posts as new", async () => {
+      await xOnly({ accounts: [{ handle: "@builderio", allPosts: true }] });
+      posts = Array.from({ length: 30 }, (_, n) =>
+        builderPost(String(1000 + n)),
+      );
+      failWith = (url) =>
+        url.searchParams.get("cursor") === "after:20"
+          ? {
+              status: 402,
+              body: {
+                error: "Unauthorized",
+                message: "Credits is not enough.Please recharge",
+              },
+            }
+          : null;
+
+      expect(await runX("2026-11-26T08:00:00.000Z")).toEqual([
+        expect.objectContaining({
+          status: "cost_limited",
+          reason: "x_spending_limit_reached",
+        }),
+      ]);
+      expect(await postIds()).toHaveLength(20);
+      expect(await cursorOf("1")).toEqual(
+        expect.objectContaining({
+          sinceId: null,
+          startTime: "2026-10-27T08:00:00Z",
+        }),
+      );
+
+      failWith = () => null;
+      requests = [];
+      expect(await runX("2026-11-27T08:00:00.000Z")).toEqual([
+        expect.objectContaining({ status: "succeeded" }),
+      ]);
+      expect(timelines("1")).toEqual(["", "after:20"]);
+      expect(await postIds()).toHaveLength(30);
+      expect((await xRun()).detail).toContain("10 of 10 new posts counted");
+      expect(await cursorOf("1")).toEqual(
+        expect.objectContaining({ sinceId: "1029", startTime: null }),
+      );
+    });
+
+    it("keeps the pages a failed run read, so the next run reads on from them, and the whole reservation of a request TwitterAPI.io never answered", async () => {
       await xOnly();
       posts = [builderPost("1000")];
       failWith = (url) =>
-        url.pathname === "/2/users/2/tweets"
-          ? { status: 503, body: { title: "Service Unavailable" } }
+        isTimeline(url, "2")
+          ? { status: 503, body: { error: "Service Unavailable" } }
           : null;
 
       expect(await runX("2026-11-26T08:00:00.000Z")).toEqual([
@@ -4001,15 +4118,16 @@ describe("content collection", () => {
         }),
       ]);
       expect(await postIds()).toEqual(["1000"]);
-      expect((await xRun()).cost_usd).toBeCloseTo(0.525, 5);
+      expect((await xRun()).cost_usd).toBeCloseTo(0.00366, 8);
       expect((await cursorOf("1")).coveredRunId).toBeNull();
 
       failWith = () => null;
       requests = [];
       await runX("2026-11-27T08:00:00.000Z");
-      expect(timelines("1")).toEqual([
-        { max_results: "100", since_id: "1000" },
-      ]);
+      expect(timelines("1")).toEqual([""]);
+      expect(await cursorOf("1")).toEqual(
+        expect.objectContaining({ sinceId: "1000" }),
+      );
       expect((await cursorOf("1")).coveredRunId).toBe(
         first(
           await rows(
@@ -4024,7 +4142,7 @@ describe("content collection", () => {
       posts = [builderPost("1000")];
       let held: unknown;
       failWith = async (url) => {
-        if (url.pathname !== "/2/users/2/tweets") return null;
+        if (!isTimeline(url, "2")) return null;
         held = first(
           await rows(
             "SELECT cost_usd FROM analytics_content_collection_runs WHERE status = 'running'",
@@ -4036,15 +4154,15 @@ describe("content collection", () => {
       expect(await runX("2026-11-26T08:00:00.000Z")).toEqual([
         expect.objectContaining({ status: "failed", reason: "step_failed" }),
       ]);
-      expect(held).toBeCloseTo(0.525, 5);
-      expect((await xRun()).cost_usd).toBeCloseTo(0.525, 5);
+      expect(held).toBeCloseTo(0.00366, 8);
+      expect((await xRun()).cost_usd).toBeCloseTo(0.00366, 8);
     });
 
-    it("keeps the reservation when X answers with a body that isn't JSON", async () => {
+    it("keeps the reservation when TwitterAPI.io answers with a body that isn't JSON", async () => {
       await xOnly();
       posts = [builderPost("1000")];
       failWith = (url) =>
-        url.pathname === "/2/users/2/tweets"
+        isTimeline(url, "2")
           ? { status: 200, body: "<html>upstream reset</html>" }
           : null;
 
@@ -4054,14 +4172,14 @@ describe("content collection", () => {
           reason: "x_unexpected_response",
         }),
       ]);
-      expect((await xRun()).cost_usd).toBeCloseTo(0.525, 5);
+      expect((await xRun()).cost_usd).toBeCloseTo(0.00366, 8);
     });
 
     it("sends nothing more once another run has taken this one over", async () => {
       await xOnly();
       posts = [builderPost("1000")];
       failWith = async (url) => {
-        if (url.pathname === "/2/users/1/tweets") {
+        if (isTimeline(url, "1")) {
           await client.query(
             "UPDATE analytics_content_collection_runs SET status = 'failed', error_code = 'abandoned' WHERE status = 'running'",
           );
@@ -4076,13 +4194,14 @@ describe("content collection", () => {
         }),
       ]);
       expect(requests.map((url) => url.pathname)).toEqual([
-        "/2/users/by",
-        "/2/users/1/tweets",
+        "/twitter/user/info",
+        "/twitter/user/info",
+        "/twitter/user/last_tweets",
       ]);
       expect(await postIds()).toEqual([]);
       const run = await xRun();
       expect(run.error_code).toBe("abandoned");
-      expect(run.cost_usd).toBeCloseTo(0.52, 5);
+      expect(run.cost_usd).toBeCloseTo(0.00351, 8);
     });
 
     it("sends nothing in the UTC month's last 2 minutes and the next run reads on", async () => {
@@ -4090,7 +4209,7 @@ describe("content collection", () => {
       posts = [builderPost("1000"), { ...builderPost("2000"), authorId: "2" }];
       const clock = () =>
         new Date(
-          requests.some((url) => url.pathname === "/2/users/1/tweets")
+          requests.some((url) => isTimeline(url, "1"))
             ? "2026-11-30T23:58:00.000Z"
             : "2026-11-30T23:57:59.000Z",
         );
@@ -4099,20 +4218,19 @@ describe("content collection", () => {
         expect.objectContaining({ status: "succeeded" }),
       ]);
       expect(requests.map((url) => url.pathname)).toEqual([
-        "/2/users/by",
-        "/2/users/1/tweets",
+        "/twitter/user/info",
+        "/twitter/user/info",
+        "/twitter/user/last_tweets",
       ]);
       const run = await xRun();
       expect(run.detail).toContain(
         "The UTC month was ending, so the run stopped to keep its reads in November 2026; the next run reads on.",
       );
-      expect(run.cost_usd).toBeCloseTo(0.025, 5);
+      expect(run.cost_usd).toBeCloseTo(0.00051, 8);
 
       requests = [];
       await runX("2026-12-01T08:00:00.000Z");
-      expect(timelines("2")).toEqual([
-        { max_results: "100", start_time: "2026-11-01T08:00:00Z" },
-      ]);
+      expect(timelines("2")).toEqual([""]);
       expect(await postIds()).toEqual(["1000", "2000"]);
     });
 
@@ -4130,19 +4248,21 @@ describe("content collection", () => {
       expect(await runX("2026-11-30T23:50:00.000Z", clock)).toEqual([
         expect.objectContaining({ status: "succeeded" }),
       ]);
-      expect(requests.map((url) => url.pathname)).toEqual(["/2/users/by"]);
+      expect(requests.map((url) => url.pathname)).toEqual([
+        "/twitter/user/info",
+      ]);
       const run = await xRun();
       expect(run.detail).toContain(
         "The UTC month was ending, so the run stopped to keep its reads in November 2026; the next run reads on.",
       );
-      expect(run.cost_usd).toBeCloseTo(0.02, 5);
+      expect(run.cost_usd).toBeCloseTo(0.00018, 8);
     });
 
     it("saves the pages read before the settings changed and none after", async () => {
       await xOnly();
       posts = [builderPost("1000"), { ...builderPost("2000"), authorId: "2" }];
       failWith = async (url) => {
-        if (url.pathname === "/2/users/2/tweets") {
+        if (isTimeline(url, "2")) {
           await xOnly({ terms: ["Builder.io"] });
         }
         return null;
@@ -4157,30 +4277,23 @@ describe("content collection", () => {
       expect(await postIds()).toEqual(["1000"]);
     });
 
-    it("drops but pays for posts X returns at or below the since_id, and saves a post only once a run", async () => {
+    it("drops but pays for posts at or below the newest-read mark, and saves a post only once a run", async () => {
       await xOnly();
       await storeAccount(
         { id: "1", username: "builderio" },
         { sinceId: "1000", sinceAt: "2026-11-24T08:00:00.000Z" },
       );
       failWith = (url) => {
-        if (url.pathname === "/2/users/1/tweets") {
+        if (isTimeline(url, "1")) {
           return {
             status: 200,
-            body: {
-              data: ["1001", "1000", "999"].map((id) => raw(builderPost(id))),
-              meta: { result_count: 3 },
-            },
+            body: page(
+              ["1001", "1000", "999"].map((id) => raw(builderPost(id))),
+            ),
           };
         }
-        if (url.pathname === "/2/users/2/tweets") {
-          return {
-            status: 200,
-            body: {
-              data: [raw(builderPost("1001"))],
-              meta: { result_count: 1 },
-            },
-          };
+        if (isTimeline(url, "2")) {
+          return { status: 200, body: page([raw(builderPost("1001"))]) };
         }
         return null;
       };
@@ -4194,14 +4307,13 @@ describe("content collection", () => {
       ).toEqual([{ external_id: "1001", author: "@builderio" }]);
       const run = await xRun();
       expect(run.detail).toContain(
-        "Read 4 posts and 1 account ($0.03): 1 of 1 new post counted",
+        "Read 4 posts and 1 account ($0.00078): 1 of 1 new post counted",
       );
-      expect(run.cost_usd).toBeCloseTo(0.03, 5);
+      expect(run.cost_usd).toBeCloseTo(0.00078, 8);
     });
 
-    it("reads 8 pages an account a run, then says when X's 800-post limit kept older posts out", async () => {
+    it("reads 40 pages an account a run, then moves on and says which posts went unread", async () => {
       await xOnly({ accounts: [{ handle: "@Steve8708", allPosts: false }] });
-      served = 800;
       posts = Array.from({ length: 850 }, (_, n) => ({
         id: String(10000 + n),
         authorId: "2",
@@ -4211,37 +4323,28 @@ describe("content collection", () => {
       }));
 
       await runX("2026-11-26T08:00:00.000Z");
-      expect(timelines("2")).toHaveLength(8);
+      expect(timelines("2")).toHaveLength(40);
       expect(await postIds()).toHaveLength(800);
+      expect(await cursorOf("2")).toEqual(
+        expect.objectContaining({ sinceId: "10849", startTime: null }),
+      );
       expect((await xRun()).detail).toContain(
-        "@Steve8708 has older posts left to read; the next run reads on.",
+        "@Steve8708 has more new posts than a run reads (40 pages), so posts before 2026-11-25 weren't read.",
       );
 
       requests = [];
       await runX("2026-11-27T08:00:00.000Z");
-      expect(timelines("2")).toEqual([
-        {
-          max_results: "100",
-          start_time: "2026-10-27T08:00:00Z",
-          until_id: "10050",
-        },
-        { max_results: "100", since_id: "10849" },
-      ]);
-      expect((await xRun()).detail).toContain(
-        "X serves only an account's 800 newest posts without replies, so @Steve8708's posts older than 2026-11-25 may not all have been read.",
-      );
+      expect(timelines("2")).toEqual([""]);
+      expect(await postIds()).toHaveLength(800);
     });
 
-    it("fails visibly when X's posts lack the fields the collection asks for", async () => {
+    it("fails visibly when TwitterAPI.io's posts lack the fields the collection reads", async () => {
       await xOnly();
       failWith = (url) =>
-        url.pathname === "/2/users/1/tweets"
+        isTimeline(url, "1")
           ? {
               status: 200,
-              body: {
-                data: [{ id: "1000", text: "Ship log" }],
-                meta: { result_count: 1 },
-              },
+              body: page([{ id: "1000", text: "Ship log" }]),
             }
           : null;
 
@@ -4252,18 +4355,15 @@ describe("content collection", () => {
         }),
       ]);
       const run = await xRun();
-      expect(run.error_message).toContain(
-        "post.fields=created_at,public_metrics,entities,note_post",
-      );
-      expect(run.cost_usd).toBeCloseTo(0.025, 5);
+      expect(run.error_message).toContain("viewCount");
+      expect(run.cost_usd).toBeCloseTo(0.00051, 8);
       expect(await postIds()).toEqual([]);
     });
 
-    it("keeps the whole reservation of an answer with neither posts nor a count, or a count of posts it didn't send", async () => {
+    it("keeps the whole reservation of an answer without a status or a list of posts", async () => {
       await xOnly();
       let body: unknown = {};
-      failWith = (url) =>
-        url.pathname === "/2/users/2/tweets" ? { status: 200, body } : null;
+      failWith = (url) => (isTimeline(url, "2") ? { status: 200, body } : null);
 
       expect(await runX("2026-11-26T08:00:00.000Z")).toEqual([
         expect.objectContaining({
@@ -4271,204 +4371,64 @@ describe("content collection", () => {
           reason: "x_unexpected_response",
         }),
       ]);
-      expect((await xRun()).cost_usd).toBeCloseTo(0.52, 5);
+      expect((await xRun()).cost_usd).toBeCloseTo(0.00366, 8);
 
-      body = { meta: { result_count: 2 } };
+      body = { status: "success", data: {} };
       expect(await runX("2026-11-27T08:00:00.000Z")).toEqual([
         expect.objectContaining({
           status: "failed",
           reason: "x_unexpected_response",
         }),
       ]);
-      expect((await xRun()).cost_usd).toBeCloseTo(0.5, 5);
+      expect((await xRun()).cost_usd).toBeCloseTo(0.0033, 8);
     });
 
-    it("follows X's next_token past an empty page", async () => {
+    it("follows next_cursor past an empty page", async () => {
       await xOnly({ accounts: [{ handle: "@builderio", allPosts: true }] });
       posts = [builderPost("1000")];
       failWith = (url) =>
-        url.pathname === "/2/users/1/tweets" &&
-        !url.searchParams.has("pagination_token")
-          ? {
-              status: 200,
-              body: { meta: { result_count: 0, next_token: "after-empty" } },
-            }
+        isTimeline(url, "1") && url.searchParams.get("cursor") === ""
+          ? { status: 200, body: page([], "after-empty") }
           : null;
 
       expect(await runX("2026-11-26T08:00:00.000Z")).toEqual([
         expect.objectContaining({ status: "succeeded" }),
       ]);
-      expect(timelines("1")).toEqual([
-        { max_results: "100", start_time: "2026-10-27T08:00:00Z" },
-        {
-          max_results: "100",
-          start_time: "2026-10-27T08:00:00Z",
-          pagination_token: "after-empty",
-        },
-      ]);
+      expect(timelines("1")).toEqual(["", "after-empty"]);
       expect(await postIds()).toEqual(["1000"]);
       expect(await cursorOf("1")).toEqual(
-        expect.objectContaining({ sinceId: "1000", untilId: null }),
+        expect.objectContaining({ sinceId: "1000", startTime: null }),
       );
     });
 
-    it("stops reading an account whose next page doesn't move past the last one, without asking for it again", async () => {
+    it("stops reading an account whose next page is the same page again, keeping its old mark", async () => {
       await xOnly({ accounts: [{ handle: "@builderio", allPosts: true }] });
       failWith = (url) =>
-        url.pathname === "/2/users/1/tweets"
-          ? {
-              status: 200,
-              body: {
-                data: [raw(builderPost("1000"))],
-                meta: { result_count: 1, next_token: "same" },
-              },
-            }
+        isTimeline(url, "1")
+          ? { status: 200, body: page([raw(builderPost("1000"))], "same") }
           : null;
-      const stalled =
-        "X's next page of @builderio's posts didn't reach past the last one, so the run stopped reading them; the next run tries again.";
 
       expect(await runX("2026-11-26T08:00:00.000Z")).toEqual([
         expect.objectContaining({ status: "succeeded" }),
       ]);
-      expect(timelines("1")).toEqual([
-        { max_results: "100", start_time: "2026-10-27T08:00:00Z" },
-        {
-          max_results: "100",
-          start_time: "2026-10-27T08:00:00Z",
-          until_id: "1000",
-        },
-      ]);
-      expect((await xRun()).detail).toContain(stalled);
-
-      failWith = (url) =>
-        url.pathname === "/2/users/1/tweets"
-          ? {
-              status: 200,
-              body: { meta: { result_count: 0, next_token: "same" } },
-            }
-          : null;
-      requests = [];
-      await runX("2026-11-27T08:00:00.000Z");
-      expect(timelines("1")).toEqual([
-        {
-          max_results: "100",
-          start_time: "2026-10-27T08:00:00Z",
-          until_id: "1000",
-        },
-        {
-          max_results: "100",
-          start_time: "2026-10-27T08:00:00Z",
-          until_id: "1000",
-          pagination_token: "same",
-        },
-      ]);
-      expect((await xRun()).detail).toContain(stalled);
-    });
-
-    it("reads a capped page's range again next run, so posts X held back from it are read", async () => {
-      await xOnly({ accounts: [{ handle: "@builderio", allPosts: true }] });
-      posts = ["1000", "1001", "1002"].map((id) => builderPost(id));
-      failWith = (url) =>
-        url.pathname === "/2/users/1/tweets"
-          ? {
-              status: 200,
-              body: {
-                data: [raw(builderPost("1002")), raw(builderPost("1000"))],
-                errors: [
-                  {
-                    title: "Usage capped",
-                    detail: "Spend cap reached.",
-                    type: "https://api.x.com/2/problems/usage-capped",
-                  },
-                ],
-                meta: { result_count: 2 },
-              },
-            }
-          : null;
-
-      expect(await runX("2026-11-26T08:00:00.000Z")).toEqual([
-        expect.objectContaining({
-          status: "cost_limited",
-          reason: "x_spending_limit_reached",
-        }),
-      ]);
-      expect(await postIds()).toEqual(["1000", "1002"]);
-      expect((await xRun()).cost_usd).toBeCloseTo(0.02, 5);
-
-      failWith = () => null;
-      requests = [];
-      expect(await runX("2026-11-27T08:00:00.000Z")).toEqual([
-        expect.objectContaining({ status: "succeeded" }),
-      ]);
-      expect(timelines("1")).toEqual([
-        { max_results: "100", start_time: "2026-10-28T08:00:00Z" },
-      ]);
-      expect(await postIds()).toEqual(["1000", "1001", "1002"]);
+      expect(timelines("1")).toEqual(["", "same"]);
+      expect(await postIds()).toEqual(["1000"]);
       expect(await cursorOf("1")).toEqual(
-        expect.objectContaining({ sinceId: "1002", untilId: null }),
-      );
-    });
-
-    it("says when X promised older posts that the next run then couldn't get", async () => {
-      await xOnly({ accounts: [{ handle: "@builderio", allPosts: true }] });
-      await spentBefore(24.97, "2026-11-03T08:00:00.000Z");
-      await storeAccount({ id: "1", username: "builderio" }, {});
-      posts = Array.from({ length: 10 }, (_, n) =>
-        builderPost(String(1000 + n), "2026-11-20T08:00:00.000Z"),
-      );
-
-      expect(await runX("2026-11-26T08:00:00.000Z")).toEqual([
         expect.objectContaining({
-          status: "cost_limited",
-          reason: "x_monthly_cap",
+          sinceId: null,
+          startTime: "2026-10-27T08:00:00Z",
         }),
-      ]);
-      expect(timelines("1")).toEqual([
-        { max_results: "6", start_time: "2026-10-27T08:00:00Z" },
-      ]);
-      expect(await cursorOf("1")).toEqual(
-        expect.objectContaining({ untilId: "1004", olderPromised: true }),
       );
-
-      posts.push(builderPost("1010"), builderPost("1011"), builderPost("1012"));
-      served = 9;
-      requests = [];
-      expect(await runX("2026-12-01T08:00:00.000Z")).toEqual([
-        expect.objectContaining({ status: "succeeded" }),
-      ]);
-      expect(timelines("1")).toEqual([
-        {
-          max_results: "100",
-          start_time: "2026-10-27T08:00:00Z",
-          until_id: "1004",
-        },
-        { max_results: "100", since_id: "1009" },
-      ]);
-      expect(await postIds()).toHaveLength(9);
       expect((await xRun()).detail).toContain(
-        "X had said @builderio had posts older than 2026-11-20 left to read but returned none, so some may have been missed.",
+        "TwitterAPI.io's next page of @builderio's posts was the same page again, so the run stopped reading them; the next run reads them again from the newest.",
       );
     });
 
-    it("fails a run whose account X no longer has", async () => {
+    it("fails a run whose account TwitterAPI.io no longer finds", async () => {
       await xOnly();
       failWith = (url) =>
-        url.pathname === "/2/users/2/tweets"
-          ? {
-              status: 200,
-              body: {
-                errors: [
-                  {
-                    value: "2",
-                    resource_id: "2",
-                    resource_type: "user",
-                    detail: "Could not find user with id: [2].",
-                    title: "Not Found Error",
-                    type: NOT_FOUND,
-                  },
-                ],
-              },
-            }
+        isTimeline(url, "2")
+          ? { status: 200, body: { status: "error", msg: "user not found" } }
           : null;
 
       expect(await runX("2026-11-26T08:00:00.000Z")).toEqual([
@@ -4479,35 +4439,28 @@ describe("content collection", () => {
       ]);
     });
 
-    it("saves a page that came with X's spending limit and stops there", async () => {
+    it("skips an account TwitterAPI.io says is unavailable, with a note", async () => {
       await xOnly();
       failWith = (url) =>
-        url.pathname === "/2/users/1/tweets"
+        url.pathname === "/twitter/user/info" &&
+        url.searchParams.get("userName") === "Steve8708"
           ? {
               status: 200,
               body: {
-                data: [raw(builderPost("1000"))],
-                errors: [
-                  {
-                    title: "Usage capped",
-                    detail: "Spend cap reached.",
-                    type: "https://api.x.com/2/problems/usage-capped",
-                  },
-                ],
-                meta: { result_count: 1 },
+                status: "success",
+                msg: "success",
+                data: { unavailable: true, unavailableReason: "Suspended" },
               },
             }
           : null;
+      posts = [builderPost("1000")];
 
       expect(await runX("2026-11-26T08:00:00.000Z")).toEqual([
-        expect.objectContaining({
-          status: "cost_limited",
-          reason: "x_spending_limit_reached",
-        }),
+        expect.objectContaining({ status: "succeeded" }),
       ]);
-      expect(await postIds()).toEqual(["1000"]);
-      expect(requests.map((url) => url.pathname)).not.toContain(
-        "/2/users/2/tweets",
+      expect(timelines("2")).toEqual([]);
+      expect((await xRun()).detail).toContain(
+        "TwitterAPI.io didn't return @Steve8708 (Suspended), so they were skipped.",
       );
     });
 
@@ -4528,10 +4481,10 @@ describe("content collection", () => {
       expect(run.error_message).toBe(
         "X has no account @nobody_here. Check the collection's X accounts.",
       );
-      expect(run.cost_usd).toBeCloseTo(0.01, 5);
+      expect(run.cost_usd).toBeCloseTo(0.00036, 8);
     });
 
-    it("names a missing Bearer token, accounts or counting rule as not set up, without calling X", async () => {
+    it("names a missing TwitterAPI.io API key, accounts or counting rule as not set up, without calling TwitterAPI.io", async () => {
       mocks.xToken = null;
       await xOnly();
       expect(await runX("2026-11-24T08:00:00.000Z")).toEqual([
