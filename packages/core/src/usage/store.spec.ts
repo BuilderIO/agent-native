@@ -231,6 +231,12 @@ describe("calculateCost pricing tiers", () => {
     ];
     expect(perMillion("gemini-4-hydrogen")).toEqual([15_000, 75_000]);
     expect(perMillion("google/gemini-4-neon")).toEqual([30_000, 150_000]);
+    expect(calculateCost(1_000_000, 0, "google/gemini-4-neon", 1_000_000)).toBe(
+      1_500,
+    );
+    expect(
+      calculateCost(1_000_000, 0, "google/gemini-4-neon", 0, 1_000_000),
+    ).toBe(0);
     expect(perMillion("gemini-4-argon")).toEqual([40_000, 200_000]);
     expect(perMillion("gemini-4-carbon")).toEqual([40_000, 200_000]);
     expect(perMillion("gpt-6-2-sol")).toEqual([20_000, 100_000]);
