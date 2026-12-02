@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   diffFrameAgainstCapture,
   dismissPendingChange,
+  setJustThisOne,
   type PendingChange,
 } from "./pending-changes";
 
@@ -118,5 +119,26 @@ describe("dismissPendingChange", () => {
         baseline,
       ),
     ).toBeNull();
+  });
+});
+
+describe("copies", () => {
+  const card = (id: string, color: string) =>
+    `<div data-agent-native-node-id="${id}" style="color: ${color}">A</div>`;
+  const cards = {
+    html: `<main>${card("c1", "red")}${card("c2", "red")}</main>`,
+    elements: { c1: { anchor: at(5) }, c2: { anchor: at(5) } },
+  };
+  const edited = `<main>${card("c1", "red")}${card("c2", "blue")}</main>`;
+  const scopes = (html: string) =>
+    diffFrameAgainstCapture({ id: "f1", html }, cards).map((c) => c.scope);
+
+  it("applies an edit to every copy unless the element is marked just this one", () => {
+    expect(scopes(edited)).toEqual(["all-copies"]);
+    const marked = setJustThisOne(edited, "c2", true);
+    expect(scopes(marked ?? "")).toEqual([{ copyIndex: 1 }]);
+    expect(scopes(setJustThisOne(marked ?? "", "c2", false) ?? "")).toEqual([
+      "all-copies",
+    ]);
   });
 });

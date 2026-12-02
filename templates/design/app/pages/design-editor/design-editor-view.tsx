@@ -16,6 +16,7 @@ import {
   IconLink,
   IconMessageCircle,
 } from "@tabler/icons-react";
+import { toast } from "sonner";
 
 import { BreakpointDeviceControl } from "@/components/design/BreakpointBar";
 import { BuildMenu } from "@/components/design/BuildMenu";
@@ -1261,7 +1262,25 @@ export function renderDesignEditorView({
   const alignDisabledReason = alignDisabledReasonKey
     ? t(alignDisabledReasonKey)
     : undefined;
+  const copiesFrameId = activeFile?.id;
+  const copiesNodeId = selectedElement?.sourceId;
+  const appCopies =
+    anStudioEnabled && canEditDesign && copiesFrameId && copiesNodeId
+      ? pendingChanges.copiesOf(copiesFrameId, copiesNodeId)
+      : null;
   const editPanelProps = {
+    appCopies:
+      appCopies && copiesFrameId && copiesNodeId
+        ? {
+            ...appCopies,
+            onJustThisOneChange: (on: boolean) => {
+              if (
+                !pendingChanges.setJustThisOne(copiesFrameId, copiesNodeId, on)
+              )
+                toast.error(t("designEditor.build.justThisOneFailed"));
+            },
+          }
+        : null,
     selectedElement,
     textEditingState,
     selectionHidden: activeLayerHidden,

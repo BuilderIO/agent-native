@@ -1458,6 +1458,9 @@ export default {
       cannotDismiss: "Este cambio no se puede descartar aquí",
       added: "Añadido",
       removed: "Eliminado",
+      copies: "Build cambia las {{count}} copias",
+      justThisOne: "Solo este",
+      justThisOneFailed: "No se pudo cambiar este ajuste",
     },
     signUpToSave: "Registrarse",
     signUpToSaveDescription:

@@ -1,8 +1,10 @@
 import { useActionQuery } from "@agent-native/core/client/hooks";
 import type { AppFrameCapture } from "@shared/app-frames";
 import {
+  copiesOf,
   diffFrameAgainstCapture,
   dismissPendingChange,
+  setJustThisOne,
   type PendingChange,
 } from "@shared/pending-changes";
 import { useCallback, useMemo, useRef } from "react";
@@ -22,6 +24,11 @@ export interface PendingChangesState {
   status: "loading" | "error" | "ready";
   truncated: boolean;
   dismiss: (change: PendingChange) => boolean;
+  copiesOf: (
+    frameId: string,
+    nodeId: string,
+  ) => { count: number; justThisOne: boolean } | null;
+  setJustThisOne: (frameId: string, nodeId: string, on: boolean) => boolean;
 }
 
 export function usePendingChanges({
@@ -105,9 +112,31 @@ export function usePendingChanges({
     [baselines, getScreenContent, applyFileContentUpdate],
   );
 
+  const copiesForNode = useCallback(
+    (frameId: string, nodeId: string) => {
+      const baseline = baselines?.[frameId];
+      return baseline
+        ? copiesOf(baseline.elements, getScreenContent(frameId), nodeId)
+        : null;
+    },
+    [baselines, getScreenContent],
+  );
+
+  const markJustThisOne = useCallback(
+    (frameId: string, nodeId: string, on: boolean) => {
+      const html = setJustThisOne(getScreenContent(frameId), nodeId, on);
+      if (html === null) return false;
+      applyFileContentUpdate(frameId, html);
+      return true;
+    },
+    [getScreenContent, applyFileContentUpdate],
+  );
+
   return {
     changes,
     countsByFrame,
+    copiesOf: copiesForNode,
+    setJustThisOne: markJustThisOne,
     status: !active
       ? "ready"
       : isError

@@ -39,6 +39,8 @@ async function openMenu(dismiss: (change: PendingChange) => boolean) {
           status: "ready",
           truncated: false,
           dismiss,
+          copiesOf: () => null,
+          setJustThisOne: () => true,
         }}
       />,
     );

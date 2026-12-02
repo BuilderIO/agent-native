@@ -1462,6 +1462,9 @@ export default {
       cannotDismiss: "Cette modification ne peut pas être ignorée ici",
       added: "Ajouté",
       removed: "Supprimé",
+      copies: "Build modifie les {{count}} copies",
+      justThisOne: "Seulement celui-ci",
+      justThisOneFailed: "Impossible de modifier ce réglage",
     },
     signUpToSave: "S'inscrire",
     signUpToSaveDescription:
