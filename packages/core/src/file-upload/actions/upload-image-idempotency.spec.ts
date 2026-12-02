@@ -134,6 +134,39 @@ describe("upload-image idempotency receipts", () => {
     );
   });
 
+  it("keeps an expired deleting receipt queued and does not upload when its delete fails", async () => {
+    mocks.readAppState.mockResolvedValue({
+      expiresAt: Date.now() - 1,
+      leaseExpiresAt: Date.now() - 1,
+      filename: "figma-image.png",
+      id: "asset-1",
+      provider: "builder",
+      status: "deleting",
+      url: "https://cdn.builder.io/asset-1.png",
+    });
+    mocks.deleteUploadedFile.mockResolvedValue(false);
+
+    await expect(action.run(uploadArgs)).rejects.toThrow(
+      "Image upload cleanup is still pending",
+    );
+
+    expect(mocks.uploadFile).not.toHaveBeenCalled();
+    expect(mocks.deleteUploadedFile).toHaveBeenCalledOnce();
+    expect(mocks.compareAndSetAppState).toHaveBeenLastCalledWith(
+      "file-upload-receipt:fig-import:image-1",
+      expect.objectContaining({ status: "deleting" }),
+      expect.objectContaining({
+        status: "deleting",
+        leaseExpiresAt: expect.any(Number),
+      }),
+    );
+    expect(mocks.compareAndSetAppState).not.toHaveBeenCalledWith(
+      "file-upload-receipt:fig-import:image-1",
+      expect.anything(),
+      expect.objectContaining({ status: "pending" }),
+    );
+  });
+
   it("retries the atomic reservation instead of racing a provider upload", async () => {
     mocks.compareAndSetAppState
       .mockReset()

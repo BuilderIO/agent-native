@@ -183,6 +183,24 @@ async function reserveUploadReceipt(
       continue;
     }
 
+    if (receipt.status === "deleting") {
+      let settled: Awaited<ReturnType<typeof settleUploadReceipt>>;
+      try {
+        settled = await settleUploadReceipt(idempotencyKey, "delete");
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        throw new Error(
+          `Image upload cleanup is still pending (${message}). Please retry.`,
+        );
+      }
+      if ("deleted" in settled && settled.deleted === false) {
+        throw new Error(
+          "Image upload cleanup is still pending: the provider kept the previous object. Please retry.",
+        );
+      }
+      continue;
+    }
+
     if (await compareAndSetAppState(key, stored, pending)) return { pending };
   }
 }
