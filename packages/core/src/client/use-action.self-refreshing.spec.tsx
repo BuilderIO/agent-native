@@ -72,8 +72,8 @@ async function mountWrite(
       queryFn: () => callAction("plain-read", undefined, { method: "GET" }),
       staleTime: readOptions.staleTime,
     });
-    expect(reads["plain-read"]).toBe(1);
   }
+  expect(reads["plain-read"]).toBe(prefetch ? 1 : undefined);
   let write: () => Promise<unknown> = () =>
     Promise.reject(new Error("probe not rendered"));
   function Probe() {

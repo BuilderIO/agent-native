@@ -262,9 +262,9 @@ export function actionQueryDescriptor<TName extends ActionName>(
   actionName: TName,
   params?: ActionParams<TName>,
   options?: {
-    queryKeyScope?: readonly unknown[];
-    resources?: readonly string[];
-    meta?: Record<string, unknown>;
+    queryKeyScope?: readonly unknown[] | undefined;
+    resources?: readonly string[] | undefined;
+    meta?: Record<string, unknown> | undefined;
   },
 ): { queryKey: QueryKey; meta?: Record<string, unknown> | undefined } {
   return {
