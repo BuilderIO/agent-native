@@ -1465,6 +1465,9 @@ export default {
       switchDescription: "ऐप के कोड में अभी न आए बदलाव: {{count}}।",
       stay: "रुकें",
       discard: "छोड़ें",
+      turnTitle: "एजेंट से पूछने से पहले अपने बदलाव बिल्ड करें?",
+      turnDescription: "ऐप के कोड में अभी न आए बदलाव: {{count}}।",
+      cancel: "रद्द करें",
     },
     signUpToSave: "साइन अप करें",
     signUpToSaveDescription:

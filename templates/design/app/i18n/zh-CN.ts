@@ -1438,6 +1438,9 @@ export default {
       switchDescription: "尚未进入应用代码的更改：{{count}} 项。",
       stay: "留下",
       discard: "放弃",
+      turnTitle: "询问智能体之前先构建你的更改？",
+      turnDescription: "尚未进入应用代码的更改：{{count}} 项。",
+      cancel: "取消",
     },
     signUpToSave: "注册",
     signUpToSaveDescription:

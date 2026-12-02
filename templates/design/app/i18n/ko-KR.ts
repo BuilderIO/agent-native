@@ -1476,6 +1476,9 @@ export default {
       switchDescription: "아직 앱 코드에 없는 변경 사항: {{count}}개.",
       stay: "머무르기",
       discard: "삭제",
+      turnTitle: "에이전트에게 요청하기 전에 변경 사항을 빌드할까요?",
+      turnDescription: "아직 앱 코드에 없는 변경 사항: {{count}}개.",
+      cancel: "취소",
     },
     signUpToSave: "가입",
     signUpToSaveDescription:
