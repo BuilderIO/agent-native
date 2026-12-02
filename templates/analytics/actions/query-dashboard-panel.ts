@@ -11,6 +11,7 @@ import {
 import { z } from "zod";
 
 import { BigQueryMaximumBytesBilledError } from "../server/lib/bigquery";
+import { FirstPartyAnalyticsValidationError } from "../server/lib/first-party-analytics-errors.js";
 import { withBigQueryUsageAttribution } from "../server/lib/bigquery-usage";
 import {
   DASHBOARD_PANEL_SOURCES,
@@ -80,6 +81,15 @@ export default defineAction({
               ? `These records would read more than ${gib} GiB, so they did not load. Narrow the dashboard filters or the panel's date range and try again.`
               : `This breakdown would read more than ${gib} GiB, so it did not run. Narrow the dashboard filters or the panel's date range and try again.`,
         };
+      }
+      if (
+        args.source === "first-party" &&
+        error instanceof FirstPartyAnalyticsValidationError
+      ) {
+        fail("Panel SQL is invalid for the selected data source.", {
+          errorCode: "invalid_panel_sql",
+          statusCode: 422,
+        });
       }
       if (
         (args.source === "first-party" || args.source === "postgres") &&

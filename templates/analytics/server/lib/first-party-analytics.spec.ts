@@ -2025,6 +2025,36 @@ describe("queryFirstPartyAnalytics", () => {
     },
   );
 
+  it("accepts BigQuery-only aggregates on a BigQuery-backed first-party query", async () => {
+    backendMocks.get.mockResolvedValueOnce({ sink: "bigquery" });
+
+    await queryFirstPartyAnalytics(
+      "SELECT APPROX_QUANTILES(event_count, 100)[SAFE_OFFSET(50)] AS p50 FROM analytics_event_daily_rollups",
+      { userEmail: "translation@example.test", orgId: "org_a" },
+    );
+
+    expect(backendMocks.query).toHaveBeenCalledTimes(1);
+    expect(execute).not.toHaveBeenCalled();
+  });
+
+  it("rejects BigQuery-only aggregates on a PostgreSQL-backed first-party query", async () => {
+    const query =
+      "SELECT APPROX_QUANTILES(event_count, 100)[SAFE_OFFSET(50)] AS p50 FROM analytics_event_daily_rollups";
+
+    await expect(
+      queryFirstPartyAnalytics(query, {
+        userEmail: "translation@example.test",
+        orgId: "org_a",
+      }),
+    ).rejects.toMatchObject({
+      name: "FirstPartyAnalyticsValidationError",
+      code: "unsupported_function",
+    });
+
+    expect(execute).not.toHaveBeenCalled();
+    expect(backendMocks.query).not.toHaveBeenCalled();
+  });
+
   it("routes event queries to BigQuery after the org cuts over", async () => {
     backendMocks.get.mockResolvedValueOnce({
       sink: "bigquery",
