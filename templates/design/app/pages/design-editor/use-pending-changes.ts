@@ -21,6 +21,7 @@ export interface PendingChangesState {
   countsByFrame: Readonly<Record<string, number>>;
   status: "loading" | "error" | "ready";
   truncated: boolean;
+  elementsByFrame?: Readonly<Record<string, AppFrameCapture["elements"]>>;
   dismiss: (change: PendingChange) => boolean;
   dismissAll: () => boolean;
 }
@@ -121,9 +122,21 @@ export function usePendingChanges({
     return allDismissed;
   }, [baselines, changes, getScreenContent, applyFileContentUpdate]);
 
+  const elementsByFrame = useMemo(
+    () =>
+      Object.fromEntries(
+        Object.entries(baselines ?? {}).map(([frameId, baseline]) => [
+          frameId,
+          baseline.elements,
+        ]),
+      ),
+    [baselines],
+  );
+
   return {
     changes,
     countsByFrame,
+    elementsByFrame,
     dismissAll,
     status: !active
       ? "ready"

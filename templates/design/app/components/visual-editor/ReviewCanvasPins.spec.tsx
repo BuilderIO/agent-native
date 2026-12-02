@@ -16,6 +16,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { isCanvasOverlayInteractionTarget } from "@/components/design/canvas-interactions/review-overlay-interaction";
 import { stubFaithfulWheelEvent } from "@/components/design/canvas-interactions/test-wheel-event";
 import { useReviewFocusRequest } from "@/hooks/use-review-focus-request";
+import { FramePinSourcesContext } from "@/lib/frame-pin-sources";
 import { ReviewAgentProvider } from "@/lib/review-agent/review-agent-context";
 import {
   makeReviewAgentRequest,
@@ -3778,6 +3779,46 @@ describe("ReviewCanvasPins persisted thread popover", () => {
       );
     },
   );
+
+  it("shows a pin placed in Interact on the captured frame's element from the same line of code", async () => {
+    const location = { file: "app/routes/home.tsx", line: 12, column: 4 };
+    reviewComments = [
+      {
+        ...comment,
+        targetId: "interact-screen",
+        anchor: {
+          nodeId: "capture-live",
+          point: { xPct: 25, yPct: 30 },
+          sourceAnchor: location,
+        },
+      },
+    ];
+    const render = async (
+      elements: Record<string, { anchor: typeof location }>,
+    ) => {
+      await act(async () => {
+        root.render(
+          <FramePinSourcesContext.Provider value={{ "frame-1": elements }}>
+            <ReviewCanvasPins
+              active={false}
+              onClose={vi.fn()}
+              canvasSelector=".review-test-canvas"
+              resourceType="design"
+              resourceId="design-1"
+              targetId="frame-1"
+              screenId="frame-1"
+              canPost
+              canResolve
+            />
+          </FramePinSourcesContext.Provider>,
+        );
+      });
+    };
+    await render({ card: { anchor: location } });
+    expect(document.querySelectorAll("[data-review-pin]")).toHaveLength(1);
+    await render({ card: { anchor: { ...location, line: 99 } } });
+    expect(document.querySelectorAll("[data-review-pin]")).toHaveLength(0);
+  });
 
   it("moves a pin on a page it cannot read with the boxes the bridge reports", async () => {
     const { fromFrame, requests } = crossOriginFrame();

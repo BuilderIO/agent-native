@@ -80,6 +80,7 @@ import {
   isDesignHostChatEmbed,
   sendToDesignAgentChatAndConfirm,
 } from "@/lib/agent-chat";
+import { useFrameElements } from "@/lib/frame-pin-sources";
 import {
   formatNodeRepromptSubmission,
   NODE_REPROMPT_PREVIEW_FAILED_EVENT,
@@ -98,6 +99,7 @@ import type { ReviewAgentController } from "@/lib/review-agent/use-review-agent-
 import type { ReviewThreadAgentAction } from "@/lib/review-thread-agent-actions";
 import { cn } from "@/lib/utils";
 
+import { anchorOnFrame } from "../../../shared/frame-pins";
 import { resolveLayerNameAttribute } from "../../../shared/layer-name";
 import {
   parseReviewAnchor,
@@ -1350,17 +1352,31 @@ export function ReviewCanvasPins({
   // A null `targetId` is dropped from the GET query, so the board's list arrives
   // with every screen's threads. A screen with its own overlay draws its own
   // threads; the board draws only the rest, or each pin would show twice.
-  const threads = useMemo(
-    () =>
-      buildReviewThreads(
-        (comments.data?.comments ?? []).filter((comment) =>
+  const frameElements = useFrameElements(targetId);
+  const threads = useMemo(() => {
+    const all = comments.data?.comments ?? [];
+    const onFrame = new Map<string, Record<string, unknown>>();
+    if (targetId !== null && frameElements) {
+      for (const comment of all) {
+        if (comment.targetId === targetId || comment.parentCommentId) continue;
+        const anchor = anchorOnFrame(comment.anchor, frameElements);
+        if (anchor) onFrame.set(comment.threadId, anchor);
+      }
+    }
+    return buildReviewThreads(
+      all.flatMap((comment) => {
+        const anchor = onFrame.get(comment.threadId);
+        if (anchor) {
+          return [comment.parentCommentId ? comment : { ...comment, anchor }];
+        }
+        const own =
           targetId === null
             ? comment.targetId === null || !coveredTargets.has(comment.targetId)
-            : comment.targetId === targetId,
-        ),
-      ),
-    [comments.data?.comments, coveredTargets, targetId],
-  );
+            : comment.targetId === targetId;
+        return own ? [comment] : [];
+      }),
+    );
+  }, [comments.data?.comments, coveredTargets, frameElements, targetId]);
   const discussion = comments.data?.discussion;
   const normalizedCurrentUserEmail =
     currentUserEmail?.trim().toLowerCase() || null;

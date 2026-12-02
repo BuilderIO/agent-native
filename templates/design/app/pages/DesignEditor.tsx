@@ -7,6 +7,7 @@ import {
   designStylesheetsKey,
 } from "@/components/design/design-canvas/linked-stylesheets";
 import { useContainHorizontalOverscroll } from "@/hooks/use-contain-horizontal-overscroll";
+import { FramePinSourcesContext } from "@/lib/frame-pin-sources";
 import { ReviewAgentProvider } from "@/lib/review-agent/review-agent-context";
 import { useReviewAgentRequests } from "@/lib/review-agent/use-review-agent-requests";
 
@@ -37,6 +38,8 @@ import { useEditorToolsAndVectors } from "./design-editor/domains/use-editor-too
 import type { EditorMode } from "./design-editor/types";
 import { useEditorPreviewCache } from "./design-editor/use-editor-preview-cache";
 import { usePendingChanges } from "./design-editor/use-pending-changes";
+
+const NO_FRAME_ELEMENTS = {};
 
 export default function DesignEditorRoute() {
   const { id } = useParams<{ id: string }>();
@@ -338,7 +341,11 @@ function DesignEditor() {
       <ReviewAgentProvider
         controller={reviewAgent.enabled ? reviewAgent : null}
       >
-        {view}
+        <FramePinSourcesContext.Provider
+          value={pendingChanges.elementsByFrame ?? NO_FRAME_ELEMENTS}
+        >
+          {view}
+        </FramePinSourcesContext.Provider>
       </ReviewAgentProvider>
     </DesignStylesheetsContext.Provider>
   );
