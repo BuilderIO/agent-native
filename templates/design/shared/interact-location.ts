@@ -1,0 +1,91 @@
+import type { FrameLocation } from "./app-frames.js";
+
+export const INTERACT_LOCATION_KEY = "design-interact-location";
+export const STATE_PARAM = "an-state";
+
+export type InteractRoute = Omit<FrameLocation, "width">;
+
+export interface InteractLocation extends InteractRoute {
+  designId: string;
+  screenId: string;
+}
+
+export function isSameOriginRoute(route: unknown): route is string {
+  return (
+    typeof route === "string" &&
+    route.startsWith("/") &&
+    !route.startsWith("//") &&
+    !route.includes("\\")
+  );
+}
+
+export function routeWithState({ route, state }: InteractRoute): string {
+  const url = new URL(route, "http://interact.invalid");
+  if (state) url.searchParams.set(STATE_PARAM, state);
+  else url.searchParams.delete(STATE_PARAM);
+  return `${url.pathname}${url.search}${url.hash}`;
+}
+
+export function splitRouteState(routePath: string): InteractRoute {
+  const url = new URL(routePath, "http://interact.invalid");
+  const state = url.searchParams.get(STATE_PARAM) || undefined;
+  url.searchParams.delete(STATE_PARAM);
+  return {
+    route: `${url.pathname}${url.search}${url.hash}`,
+    ...(state ? { state } : {}),
+  };
+}
+
+export function parseInteractLocation(
+  value: unknown,
+  designId: string,
+): InteractLocation | null {
+  if (!value || typeof value !== "object") return null;
+  const entry = value as Record<string, unknown>;
+  if (
+    entry.designId !== designId ||
+    typeof entry.screenId !== "string" ||
+    !entry.screenId ||
+    !isSameOriginRoute(entry.route)
+  ) {
+    return null;
+  }
+  return {
+    designId,
+    screenId: entry.screenId,
+    route: entry.route,
+    ...(typeof entry.state === "string" && entry.state
+      ? { state: entry.state }
+      : {}),
+  };
+}
+
+export function frameRoute(
+  screen: { url?: string },
+  metadata: unknown,
+): InteractRoute | null {
+  const captured = (
+    metadata as { appCapture?: { location?: Record<string, unknown> } } | null
+  )?.appCapture?.location;
+  if (captured && isSameOriginRoute(captured.route)) {
+    return {
+      route: captured.route,
+      ...(typeof captured.state === "string" && captured.state
+        ? { state: captured.state }
+        : {}),
+    };
+  }
+  if (!screen.url || !URL.canParse(screen.url)) return null;
+  const url = new URL(screen.url);
+  return splitRouteState(`${url.pathname}${url.search}${url.hash}`);
+}
+
+export function screenIdAtLocation(
+  frames: ReadonlyArray<{ id: string } & InteractRoute>,
+  routePath: string,
+): string | undefined {
+  const at = splitRouteState(routePath);
+  return frames.find(
+    (frame) => frame.route === at.route && frame.state === at.state,
+  )?.id;
+}
