@@ -1368,6 +1368,8 @@ const editor = {
     orgLinkCanView: "링크가 있는 조직의 모든 사용자가 볼 수 있습니다.",
     pin: "고정",
     unpin: "고정 해제",
+    fullWidth: "전체 너비",
+    fullWidthUpdateFailed: "페이지 너비를 변경할 수 없습니다.",
     printDialogOpened: "인쇄 대화상자가 열렸습니다.",
     printDialogOpenedDescription:
       "PDF로 저장을 선택하여 내보내기를 완료합니다.",

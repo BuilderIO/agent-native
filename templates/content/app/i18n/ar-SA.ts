@@ -1334,6 +1334,8 @@ const editor = {
     orgLinkCanView: "يمكن لأي شخص في مؤسستك لديه الرابط العرض",
     pin: "تثبيت",
     unpin: "إلغاء التثبيت",
+    fullWidth: "عرض كامل",
+    fullWidthUpdateFailed: "تعذّر تغيير عرض الصفحة.",
     printDialogOpened: "تم فتح مربع حوار الطباعة",
     printDialogOpenedDescription: "اختر حفظ بتنسيق PDF لإنهاء عملية التصدير.",
     pulledFromNotion: "منقول من فكرة.",

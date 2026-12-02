@@ -1412,6 +1412,8 @@ const editor = {
       "Tous les membres de votre organisation disposant du lien peuvent consulter",
     pin: "Épingler",
     unpin: "Désépingler",
+    fullWidth: "Pleine largeur",
+    fullWidthUpdateFailed: "Impossible de modifier la largeur de la page.",
     printDialogOpened: "Boîte de dialogue Imprimer ouverte",
     printDialogOpenedDescription:
       "Choisissez Enregistrer au format PDF pour terminer l'exportation.",

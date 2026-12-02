@@ -2052,6 +2052,11 @@ export const runContentMigrations = runMigrations(
     },
     {
       version: 152,
+      name: "content-document-full-width",
+      sql: `ALTER TABLE documents ADD COLUMN IF NOT EXISTS full_width INTEGER NOT NULL DEFAULT 0`,
+    },
+    {
+      version: 153,
       name: "content-document-version-names",
       sql: `ALTER TABLE document_versions ADD COLUMN IF NOT EXISTS name TEXT;
       ALTER TABLE document_versions ADD COLUMN IF NOT EXISTS named_by TEXT;
