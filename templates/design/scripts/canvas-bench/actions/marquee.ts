@@ -21,8 +21,6 @@ const PAD_PX = 6;
 const MARQUEE_PADS_PX = [PAD_PX, 16, 32, 64];
 const HOVER_SETTLE_MS = 100;
 const SHELL = "[data-screen-shell]";
-// The board surface layer holds an iframe that takes presses on empty canvas
-// and runs its own element marquee, so the canvas marquee never starts there.
 const PRESS_BLOCKERS = [
   SHELL,
   "[data-rotate-handle]",
@@ -40,6 +38,7 @@ const POSITION_TOLERANCE = 0.5;
 const EDGE_TOLERANCE_PX = 3;
 const PAN_PROBE_DELTA = 120;
 const PAN_ATTEMPTS = 3;
+const MIN_SCREEN_WIDTH_PX = 24;
 
 type Rect = { left: number; top: number; right: number; bottom: number };
 type Point = { x: number; y: number };
@@ -54,9 +53,6 @@ const readRects = (ctx: ActionContext, selector: string) =>
     selector,
   );
 
-// Hovering a frame reveals rotate and resize handles whose hit areas reach past
-// its corners, so a press point is probed after the pointer has moved onto it.
-// Returns the selector that would take the press, or null when it is empty.
 const pointBlocker = async (
   ctx: ActionContext,
   x: number,
@@ -134,8 +130,13 @@ const readScreenRects = async (ctx: ActionContext, screenId: string) => ({
     ctx,
     `[data-screen-shell][data-frame-id="${screenId}"] [data-screen-content]`,
   ),
-  all: await readRects(ctx, "[data-screen-content]"),
 });
+
+const readOtherScreenRects = (ctx: ActionContext, screenId: string) =>
+  readRects(
+    ctx,
+    `[data-screen-shell]:not([data-frame-id="${screenId}"]) [data-screen-content]`,
+  );
 
 const primaryFrame = (copies: Rect[]) =>
   copies.reduce<Rect | undefined>(
@@ -146,14 +147,26 @@ const primaryFrame = (copies: Rect[]) =>
 const intersects = (a: Rect, b: Rect) =>
   a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
 
-const readSelection = async (ctx: ActionContext, target: Rect) => {
+const contains = (outer: Rect, inner: Rect) =>
+  inner.left >= outer.left - EDGE_TOLERANCE_PX &&
+  inner.top >= outer.top - EDGE_TOLERANCE_PX &&
+  inner.right <= outer.right + EDGE_TOLERANCE_PX &&
+  inner.bottom <= outer.bottom + EDGE_TOLERANCE_PX;
+
+const readSelection = async (
+  ctx: ActionContext,
+  screenId: string,
+  target: Rect,
+) => {
   const boxes = await readRects(ctx, "[data-frame-selection-box]");
+  const others = await readOtherScreenRects(ctx, screenId);
   const box = boxes.length === 1 ? boxes[0] : undefined;
   return {
     count: boxes.length,
     boxes,
     targetSelected:
       box !== undefined &&
+      !others.some((other) => contains(box, other)) &&
       Math.abs(box.left - target.left) < EDGE_TOLERANCE_PX &&
       Math.abs(box.top - target.top) < EDGE_TOLERANCE_PX &&
       Math.abs(box.right - target.right) < EDGE_TOLERANCE_PX &&
@@ -202,14 +215,8 @@ async function centerFrame(ctx: ActionContext, screenId: string) {
   }
 }
 
-type Saved = { x: number; y: number; rotation: number };
-type CanvasFrame = {
-  x?: unknown;
-  y?: unknown;
-  width?: unknown;
-  height?: unknown;
-  rotation?: unknown;
-};
+type Saved = { x: number | null; y: number | null; rotation: number };
+type CanvasFrame = { x?: unknown; y?: unknown; rotation?: unknown };
 type DesignData = { canvasFrames?: Record<string, CanvasFrame> };
 
 async function readDesignData(
@@ -222,49 +229,69 @@ async function readDesignData(
     return { error: `get-design answered ${response.status}` };
   }
   const design = (await response.json()) as { data?: string | null };
-  if (!design.data) return { error: "the design has no saved data" };
-  return { data: JSON.parse(design.data) as DesignData };
+  return { data: design.data ? (JSON.parse(design.data) as DesignData) : {} };
 }
 
-// The screen with the most room around its frame and title bar, ties by id:
-// the marquee has to start past its corner handles without touching a
-// neighbour, and frames on a grid can sit a few pixels apart on screen.
-const pickScreen = (data: DesignData) => {
-  const frames = Object.entries(data.canvasFrames ?? {}).flatMap(
-    ([id, frame]) =>
-      typeof frame.x === "number" &&
-      typeof frame.y === "number" &&
-      typeof frame.width === "number" &&
-      typeof frame.height === "number"
-        ? [{ id, x: frame.x, y: frame.y, w: frame.width, h: frame.height }]
-        : [],
-  );
-  const room = (frame: (typeof frames)[number]) => {
-    const label = (FRAME_LABEL_PX * frame.h) / VIEWPORT.height / FIT_FRACTION;
-    return Math.min(
+async function pickScreen(ctx: ActionContext) {
+  const { clear, screens } = await ctx.page.evaluate(() => {
+    if (!window.__bench) throw new Error("canvas bench hook is not installed");
+    return {
+      clear: window.__bench.clearArea(),
+      screens: [
+        ...document.querySelectorAll<HTMLElement>(
+          "[data-screen-shell][data-frame-id]",
+        ),
+      ].flatMap((shell) => {
+        const id = shell.dataset.frameId;
+        const rects = [...shell.querySelectorAll("[data-screen-content]")].map(
+          (el) => {
+            const r = el.getBoundingClientRect();
+            return {
+              left: r.left,
+              top: r.top,
+              right: r.right,
+              bottom: r.bottom,
+            };
+          },
+        );
+        const rect = rects.reduce<(typeof rects)[number] | undefined>(
+          (best, rect) => (!best || rect.left < best.left ? rect : best),
+          undefined,
+        );
+        return id && rect ? [{ id, rect }] : [];
+      }),
+    };
+  });
+  if (!clear) ctx.fail(`run ${ctx.run}: no canvas surface found`);
+  const room = (screen: (typeof screens)[number]) =>
+    Math.min(
       Infinity,
-      ...frames
-        .filter((other) => other !== frame)
+      ...screens
+        .filter((other) => other !== screen)
         .map((other) =>
           Math.hypot(
             Math.max(
               0,
-              other.x - (frame.x + frame.w),
-              frame.x - (other.x + other.w),
+              other.rect.left - screen.rect.right,
+              screen.rect.left - other.rect.right,
             ),
             Math.max(
               0,
-              other.y - label - (frame.y + frame.h),
-              frame.y - label - (other.y + other.h),
+              other.rect.top - FRAME_LABEL_PX - screen.rect.bottom,
+              screen.rect.top - FRAME_LABEL_PX - other.rect.bottom,
             ),
           ),
         ),
     );
-  };
-  return frames
-    .map((frame) => ({ id: frame.id, room: room(frame) }))
+  return screens
+    .filter(
+      (screen) =>
+        screen.rect.right - screen.rect.left > MIN_SCREEN_WIDTH_PX &&
+        intersects(screen.rect, clear),
+    )
+    .map((screen) => ({ id: screen.id, room: room(screen) }))
     .sort((a, b) => b.room - a.room || (a.id < b.id ? -1 : 1))[0]?.id;
-};
+}
 
 async function readPersistedPosition(
   ctx: ActionContext,
@@ -273,27 +300,35 @@ async function readPersistedPosition(
   const design = await readDesignData(ctx);
   if ("error" in design) return design;
   const frame = design.data.canvasFrames?.[screenId];
-  return typeof frame?.x === "number" && typeof frame?.y === "number"
-    ? {
-        x: frame.x,
-        y: frame.y,
-        rotation: typeof frame.rotation === "number" ? frame.rotation : 0,
-      }
-    : { error: `screen ${screenId} has no saved position` };
+  return {
+    x: typeof frame?.x === "number" ? frame.x : null,
+    y: typeof frame?.y === "number" ? frame.y : null,
+    rotation: typeof frame?.rotation === "number" ? frame.rotation : 0,
+  };
 }
+
+const positionMoved = (before: Saved, after: Saved) =>
+  before.x === null || before.y === null || after.x === null || after.y === null
+    ? before.x !== after.x || before.y !== after.y
+    : Math.hypot(after.x - before.x, after.y - before.y) > POSITION_TOLERANCE;
 
 const action: CanvasBenchAction = {
   name: "marquee",
   async run(ctx: ActionContext): Promise<ActionResult> {
     const { page, run } = ctx;
-    const design = await readDesignData(ctx);
-    if ("error" in design) {
-      ctx.fail(`run ${run}: could not read the design: ${design.error}`);
-    }
-    const screenId = pickScreen(design.data);
+    const open = async (query: string) => {
+      await page.goto(`${ctx.designUrl}?editorView=overview${query}`, {
+        waitUntil: "domcontentloaded",
+      });
+      await ctx.waitReady();
+      await waitForCameraRest(page);
+      await page.waitForTimeout(SETTLE_AFTER_LEG_MS);
+    };
+    await open("");
+    const screenId = await pickScreen(ctx);
     if (!screenId) {
       ctx.fail(
-        `run ${run}: the design has no screen with room around its frame for a marquee`,
+        `run ${run}: the design has no rendered screen with room around its frame for a marquee`,
       );
     }
     const positionBefore = await readPersistedPosition(ctx, screenId);
@@ -302,19 +337,10 @@ const action: CanvasBenchAction = {
         `run ${run}: could not read the saved position of the screen: ${positionBefore.error}`,
       );
     }
-    const open = async (zoom: number) => {
-      await page.goto(
-        `${ctx.designUrl}?editorView=overview&screen=${screenId}&zoom=${zoom}`,
-        { waitUntil: "domcontentloaded" },
-      );
-      await ctx.waitReady();
-      await waitForCameraRest(page);
-      await page.waitForTimeout(SETTLE_AFTER_LEG_MS);
-    };
     let zoom = MEASURE_ZOOM;
     let fit = 0;
     for (let attempt = 0; attempt < FIT_ATTEMPTS; attempt += 1) {
-      await open(zoom);
+      await open(`&screen=${screenId}&zoom=${zoom}`);
       const measured = await readScreenRects(ctx, screenId);
       if (!measured.clear) ctx.fail(`run ${run}: no canvas surface found`);
       const frame = primaryFrame(measured.copies);
@@ -347,20 +373,10 @@ const action: CanvasBenchAction = {
     const target = primaryFrame(rects.copies);
     if (!target)
       ctx.fail(`run ${run}: screen ${screenId} is not on the canvas`);
-    const others = rects.all.filter(
-      (other) =>
-        !(
-          other.left === target.left &&
-          other.top === target.top &&
-          other.right === target.right &&
-          other.bottom === target.bottom
-        ),
-    );
+    const others = await readOtherScreenRects(ctx, screenId);
     let from: Point | undefined;
     let to: Point | undefined;
     const refusals: string[] = [];
-    // The press starts at one corner with growing margin, past its corner
-    // handles; the drag ends just beyond the opposite corner.
     search: for (const startLeft of [true, false]) {
       for (const startTop of [true, false]) {
         for (const pad of MARQUEE_PADS_PX) {
@@ -418,11 +434,11 @@ const action: CanvasBenchAction = {
     if (!from || !to) ctx.fail(`run ${run}: ${refusals.join("; ")}`);
     await page.keyboard.press("Escape");
     await page.waitForTimeout(SETTLE_AFTER_LEG_MS);
-    let before = await readSelection(ctx, target);
+    let before = await readSelection(ctx, screenId, target);
     if (before.count !== 0) {
       await page.mouse.click(from.x, from.y);
       await page.waitForTimeout(SETTLE_AFTER_LEG_MS);
-      before = await readSelection(ctx, target);
+      before = await readSelection(ctx, screenId, target);
     }
     if (before.count !== 0) {
       ctx.fail(
@@ -475,11 +491,11 @@ const action: CanvasBenchAction = {
     await ctx.sampler.start();
     const releasedAt = Date.now();
     await page.mouse.up();
-    let selection = await readSelection(ctx, target);
+    let selection = await readSelection(ctx, screenId, target);
     let lastChangeAt = releasedAt;
     while (Date.now() - releasedAt < SELECTION_TIMEOUT_MS) {
       await page.waitForTimeout(SELECTION_POLL_MS);
-      const next = await readSelection(ctx, target);
+      const next = await readSelection(ctx, screenId, target);
       if (
         next.count !== selection.count ||
         next.targetSelected !== selection.targetSelected
@@ -500,10 +516,7 @@ const action: CanvasBenchAction = {
     const positionAfter = await readPersistedPosition(ctx, screenId);
     if (
       "error" in positionAfter ||
-      Math.hypot(
-        positionAfter.x - positionBefore.x,
-        positionAfter.y - positionBefore.y,
-      ) > POSITION_TOLERANCE ||
+      positionMoved(positionBefore, positionAfter) ||
       Math.abs(positionAfter.rotation - positionBefore.rotation) >
         POSITION_TOLERANCE
     ) {
@@ -518,7 +531,7 @@ const action: CanvasBenchAction = {
     }
     if (!selection.targetSelected) {
       ctx.fail(
-        `run ${run}: screen ${screenId} (frame ${JSON.stringify(target)}) was not the only selection ${SELECTION_TIMEOUT_MS / 1000}s after the marquee around it; selection boxes: ${JSON.stringify(selection.boxes)}`,
+        `run ${run}: screen ${screenId} (frame ${JSON.stringify(target)}) was not the only selected screen ${SELECTION_TIMEOUT_MS / 1000}s after the marquee around it; selection boxes: ${JSON.stringify(selection.boxes)}`,
       );
     }
     const cameraAfter = await readCamera(page);
