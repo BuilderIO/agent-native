@@ -262,7 +262,7 @@ describe("upload-image idempotency receipts", () => {
     );
   });
 
-  it("reaps expired staged receipts through the provider before deleting state", async () => {
+  it("commits expired staged receipts without deleting the provider object", async () => {
     const now = Date.now();
     mocks.appStateListByKeyPrefix.mockResolvedValue([
       {
@@ -274,6 +274,39 @@ describe("upload-image idempotency receipts", () => {
           id: "asset-1",
           provider: "builder",
           status: "staged",
+          url: "https://cdn.builder.io/asset-1.png",
+        },
+      },
+    ]);
+    await expect(
+      runUploadReceiptCleanupOnce({ force: true, now }),
+    ).resolves.toMatchObject({ deleted: 0, failed: 0, scanned: 1 });
+
+    expect(mocks.deleteUploadedFile).not.toHaveBeenCalled();
+    expect(mocks.appStateCompareAndSet).toHaveBeenCalledWith(
+      "owner@example.com",
+      "file-upload-receipt:fig-import:image-1",
+      expect.objectContaining({ status: "staged" }),
+      expect.objectContaining({
+        status: "committed",
+        expiresAt: now + 24 * 60 * 60 * 1000,
+      }),
+    );
+  });
+
+  it("reaps expired deleting receipts through the provider before deleting state", async () => {
+    const now = Date.now();
+    mocks.appStateListByKeyPrefix.mockResolvedValue([
+      {
+        key: "file-upload-receipt:fig-import:image-1",
+        sessionId: "owner@example.com",
+        value: {
+          expiresAt: now - 1,
+          leaseExpiresAt: now - 1,
+          filename: "figma-image.png",
+          id: "asset-1",
+          provider: "builder",
+          status: "deleting",
           url: "https://cdn.builder.io/asset-1.png",
         },
       },
@@ -307,7 +340,8 @@ describe("upload-image idempotency receipts", () => {
           filename: "first.png",
           id: "asset-1",
           provider: "builder",
-          status: "staged",
+          leaseExpiresAt: now - 1,
+          status: "deleting",
           url: "https://cdn.builder.io/asset-1.png",
         },
       },
@@ -319,7 +353,8 @@ describe("upload-image idempotency receipts", () => {
           filename: "second.png",
           id: "asset-2",
           provider: "builder",
-          status: "staged",
+          leaseExpiresAt: now - 1,
+          status: "deleting",
           url: "https://cdn.builder.io/asset-2.png",
         },
       },
