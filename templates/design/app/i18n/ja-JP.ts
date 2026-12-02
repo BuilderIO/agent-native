@@ -1467,6 +1467,9 @@ export default {
       cannotDismiss: "この変更はここでは破棄できません",
       added: "追加",
       removed: "削除",
+      copies: "ビルドすると {{count}} 件すべてのコピーが変わります",
+      justThisOne: "これだけ",
+      justThisOneFailed: "この設定を変更できませんでした",
       run: "変更をビルド",
       finished: "ビルドが完了しました",
       result:

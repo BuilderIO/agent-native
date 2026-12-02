@@ -34,7 +34,10 @@ const change: PendingChange = {
   scope: "all-copies",
 };
 
-async function openMenu(dismiss: (change: PendingChange) => boolean) {
+async function openMenu(
+  dismiss: (change: PendingChange) => boolean,
+  row: PendingChange = change,
+) {
   (
     globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
   ).IS_REACT_ACT_ENVIRONMENT = true;
@@ -46,11 +49,13 @@ async function openMenu(dismiss: (change: PendingChange) => boolean) {
       <BuildMenu
         designId="d1"
         pending={{
-          changes: [change],
+          changes: [row],
           countsByFrame: { [change.frameId]: 1 },
           status: "ready",
           truncated: false,
           dismiss,
+          copiesOf: () => null,
+          setJustThisOne: () => true,
           dismissAll: () => true,
         }}
       />,
@@ -116,6 +121,16 @@ describe("BuildMenu", () => {
     await clickDismiss();
     expect(dismiss).toHaveBeenCalledWith(change);
     expect(toastError).not.toHaveBeenCalled();
+    await close();
+  });
+
+  it("tags a change that applies to one copy only", async () => {
+    const tag = "designEditor.build.justThisOne";
+    let close = await openMenu(() => true);
+    expect(document.body.textContent).not.toContain(tag);
+    await close();
+    close = await openMenu(() => true, { ...change, scope: { copyIndex: 1 } });
+    expect(document.body.textContent).toContain(tag);
     await close();
   });
 

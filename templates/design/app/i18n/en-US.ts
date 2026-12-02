@@ -1384,6 +1384,9 @@ export default {
       cannotDismiss: "This change can't be dismissed here",
       added: "Added",
       removed: "Removed",
+      copies: "Build changes all {{count}} copies",
+      justThisOne: "Just this one",
+      justThisOneFailed: "Couldn't change this setting",
       run: "Build changes",
       finished: "Build finished",
       result:
