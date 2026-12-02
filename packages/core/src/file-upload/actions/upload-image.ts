@@ -630,7 +630,7 @@ export default defineAction({
         .max(200)
         .optional()
         .describe(
-          "Optional retry key. Reusing the same key returns the existing URL while its receipt exists instead of uploading again. A staged receipt auto-commits after 24h without deleting the image, and committed receipts keep the key replayable until explicit `cleanup: \"delete\"`. No release is required to keep the image.",
+          'Optional retry key. Reusing the same key returns the existing URL while its receipt exists instead of uploading again. A staged receipt auto-commits after 24h without deleting the image, and committed receipts keep the key replayable until explicit `cleanup: "delete"`. No release is required to keep the image.',
         ),
       cleanup: z
         .enum(["delete", "release"])
