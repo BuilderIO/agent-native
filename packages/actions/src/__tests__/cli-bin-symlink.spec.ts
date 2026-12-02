@@ -2,6 +2,7 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 import { build, type Options } from "tsup";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -110,6 +111,23 @@ describe("built CLI invoked as a package bin", () => {
 
     expect(result.stderr).toBe("");
     expect(JSON.parse(result.stdout)).toEqual({ greeting: "hello" });
+    expect(result.status).toBe(0);
+  });
+
+  it("can be imported by a host whose argv[1] is not a usable path", () => {
+    const dir = makeProject();
+    const script = `import(${JSON.stringify(pathToFileURL(builtCli).href)}).then(() => console.log("imported"))`;
+
+    // An over-long name is not a resolvable path on any platform; the import
+    // must neither crash nor run the CLI against the host's arguments.
+    const result = spawnSync(
+      process.execPath,
+      ["-e", script, "a".repeat(5000), "--list"],
+      { cwd: dir, encoding: "utf8" },
+    );
+
+    expect(result.stderr).toBe("");
+    expect(result.stdout).toBe("imported\n");
     expect(result.status).toBe(0);
   });
 });

@@ -689,21 +689,44 @@ export async function runActionCli(argv: readonly string[]): Promise<number> {
   }
 }
 
+const UNUSABLE_ENTRY_ERRORS = new Set([
+  "ENOENT",
+  "ENOTDIR",
+  "ENAMETOOLONG",
+  "EACCES",
+  "ELOOP",
+  "EINVAL",
+]);
+const VIRTUAL_MODULE_ERRORS = new Set([
+  "ENOENT",
+  "ENOTDIR",
+  "ERR_INVALID_URL_SCHEME",
+]);
+
 // Package managers expose the bin as a symlink; Node keeps that path in argv[1]
 // but resolves import.meta.url to the real file, so compare real paths.
 function isDirectExecutionPath(entry: string): boolean {
+  // A host that imports this module can have any string in argv[1]
+  // (`node -e ... <arg>`); a value that cannot be resolved is not a bin run.
+  let entryReal: string;
   try {
-    return (
-      fs.realpathSync(entry) === fs.realpathSync(fileURLToPath(import.meta.url))
-    );
+    entryReal = fs.realpathSync(entry);
   } catch (error) {
-    // `node -e ... <arg>` leaves a non-path in argv[1], and a bundled or
-    // virtual module has no file behind import.meta.url; neither is a bin run.
-    const code = (error as NodeJS.ErrnoException).code;
     if (
-      code === "ENOENT" ||
-      code === "ENOTDIR" ||
-      code === "ERR_INVALID_URL_SCHEME"
+      UNUSABLE_ENTRY_ERRORS.has((error as NodeJS.ErrnoException).code ?? "")
+    ) {
+      return false;
+    }
+    throw error;
+  }
+
+  // A bundled or virtual module has no file behind import.meta.url and cannot
+  // be a bin; any other failure resolving our own file is a real fault.
+  try {
+    return entryReal === fs.realpathSync(fileURLToPath(import.meta.url));
+  } catch (error) {
+    if (
+      VIRTUAL_MODULE_ERRORS.has((error as NodeJS.ErrnoException).code ?? "")
     ) {
       return false;
     }
