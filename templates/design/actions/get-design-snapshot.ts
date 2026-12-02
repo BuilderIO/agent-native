@@ -1,4 +1,5 @@
 import { defineAction, embedApp } from "@agent-native/core";
+import { resolveToolMaxResultChars } from "@agent-native/core/action";
 import { buildDeepLink } from "@agent-native/core/server";
 import { resolveAccess } from "@agent-native/core/sharing";
 import { z } from "zod";
@@ -22,6 +23,10 @@ function designDeepLink(designId: string): string {
   });
 }
 
+function resultChars(value: unknown): number {
+  return JSON.stringify(value, null, 2).length;
+}
+
 export default defineAction({
   description:
     "Get the CURRENT state of a design for an external agent to continue " +
@@ -30,7 +35,10 @@ export default defineAction({
     "definitions, the user's applied tweak selections, and the resolved CSS " +
     "custom-property values so the agent sees the *tuned* design, not the " +
     "original generated tokens. Pass fileId or filename when continuing from " +
-    "one selected screen so large multi-file designs stay bounded. Read-only.",
+    "one selected screen so large multi-file designs stay bounded. Without " +
+    "either, it returns whole screens in order until the result would pass " +
+    "its size limit, and lists the remaining screens in omittedFiles to read " +
+    "one at a time by fileId. Read-only.",
   schema: z.object({
     designId: z.string().describe("Design project ID to snapshot"),
     fileId: z
@@ -66,7 +74,7 @@ export default defineAction({
     destructiveHint: false,
     openWorldHint: false,
   },
-  run: async ({ designId, fileId, filename }) => {
+  run: async ({ designId, fileId, filename }, ctx) => {
     const access = await resolveAccess("design", designId);
     if (!access) {
       const err = new Error("Design not found") as Error & {
@@ -105,64 +113,99 @@ export default defineAction({
       throw err;
     }
     const boundedFile = requestedFileId || requestedFilename ? files[0] : null;
-
-    return {
-      designId,
-      title: design.title,
-      description: design.description ?? null,
-      projectType: design.projectType,
-      updatedAt: design.updatedAt,
-      ...(templateSource
-        ? {
-            createdFromTemplate: {
-              templateId: templateSource.templateId,
-              title: templateSource.title,
-              note:
-                "These files are edited copies of the template, not the template itself. " +
-                `Call \`get-design-template --designId="${designId}"\` for the original canvas dimensions, typography, and locked layers, and preserve them in this edit.`,
-            },
-          }
-        : {}),
-      files: files.map((f) => ({
-        id: f.id,
-        filename: f.filename,
-        fileType: f.fileType,
+    const resultCap = ctx?.maxResultChars ?? resolveToolMaxResultChars({});
+    const describedFiles = files.map((file) => ({
+      file,
+      summary: {
+        id: file.id,
+        filename: file.filename,
+        fileType: file.fileType,
         frameType: resolveScreenFrameType({
           designData,
-          fileId: f.id,
-          content: f.content,
-        }),
-        content: f.content,
-        source: f.source,
-      })),
-      fileCount: files.length,
-      totalFileCount: snapshot.files.length,
-      tweaks: snapshot.tweaks,
-      appliedTweaks: snapshot.appliedTweaks,
-      resolvedCssVars: snapshot.resolvedCssVars,
-      lockedLayers: files.flatMap((file) =>
-        lockedLayerSnapshots(file.content).map((layer) => ({
           fileId: file.id,
-          filename: file.filename,
-          nodeId: layer.id,
-          layerName: layer.label,
+          content: file.content,
+        }),
+      },
+    }));
+
+    const buildResult = (includedCount: number) => {
+      const included = describedFiles.slice(0, includedCount);
+      const omitted = describedFiles.slice(includedCount);
+      return {
+        designId,
+        title: design.title,
+        description: design.description ?? null,
+        projectType: design.projectType,
+        updatedAt: design.updatedAt,
+        ...(templateSource
+          ? {
+              createdFromTemplate: {
+                templateId: templateSource.templateId,
+                title: templateSource.title,
+                note:
+                  "These files are edited copies of the template, not the template itself. " +
+                  `Call \`get-design-template --designId="${designId}"\` for the original canvas dimensions, typography, and locked layers, and preserve them in this edit.`,
+              },
+            }
+          : {}),
+        files: included.map(({ file, summary }) => ({
+          ...summary,
+          content: file.content,
+          source: file.source,
         })),
-      ),
-      deepLink: designDeepLink(designId),
-      ...(boundedFile
-        ? {
-            editTarget: {
-              designId,
-              fileId: boundedFile.id,
-              filename: boundedFile.filename,
-            },
-            nextRequiredAction:
-              `For an in-place refinement, call edit-design with designId ${designId} and fileId ${boundedFile.id} (${boundedFile.filename}). Use one pass or smaller sequential batches when appropriate. If a batch conflicts, none of its edits were saved; re-read the current file with get-design-snapshot and retry all intended edits in the rejected batch with unique context. ` +
-              'For a requested HubSpot email rebuild, use this source to author a new email-safe HTML sibling with create-file and frameType "hubspot-email", and preserve the original. ' +
-              "Do not call delete-file unless the user requests it.",
-          }
-        : {}),
+        fileCount: included.length,
+        totalFileCount: snapshot.files.length,
+        ...(omitted.length > 0
+          ? {
+              omittedFiles: omitted.map(({ file, summary }) => ({
+                ...summary,
+                contentChars: file.content.length,
+              })),
+              omittedFilesNote:
+                `To stay within ${resultCap} characters, this result has the whole content of only the first ${included.length} of ${describedFiles.length} screens. ` +
+                `Call get-design-snapshot with designId ${designId} and a fileId from omittedFiles to read each other screen you need.`,
+            }
+          : {}),
+        tweaks: snapshot.tweaks,
+        appliedTweaks: snapshot.appliedTweaks,
+        resolvedCssVars: snapshot.resolvedCssVars,
+        lockedLayers: included.flatMap(({ file }) =>
+          lockedLayerSnapshots(file.content).map((layer) => ({
+            fileId: file.id,
+            filename: file.filename,
+            nodeId: layer.id,
+            layerName: layer.label,
+          })),
+        ),
+        deepLink: designDeepLink(designId),
+        ...(boundedFile
+          ? {
+              editTarget: {
+                designId,
+                fileId: boundedFile.id,
+                filename: boundedFile.filename,
+              },
+              nextRequiredAction:
+                `For an in-place refinement, call edit-design with designId ${designId} and fileId ${boundedFile.id} (${boundedFile.filename}). Use one pass or smaller sequential batches when appropriate. If a batch conflicts, none of its edits were saved; re-read the current file with get-design-snapshot and retry all intended edits in the rejected batch with unique context. ` +
+                'For a requested HubSpot email rebuild, use this source to author a new email-safe HTML sibling with create-file and frameType "hubspot-email", and preserve the original. ' +
+                "Do not call delete-file unless the user requests it.",
+            }
+          : {}),
+      };
     };
+
+    if (boundedFile) return buildResult(describedFiles.length);
+    let includedCount = describedFiles.length;
+    if (resultChars(buildResult(includedCount)) > resultCap) {
+      includedCount = Math.min(1, describedFiles.length);
+      while (
+        includedCount < describedFiles.length - 1 &&
+        resultChars(buildResult(includedCount + 1)) <= resultCap
+      ) {
+        includedCount += 1;
+      }
+    }
+    return buildResult(includedCount);
   },
   link: ({ result }) => {
     if (!result || typeof result !== "object") return null;
