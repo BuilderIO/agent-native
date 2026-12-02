@@ -1176,6 +1176,16 @@ export default {
       noLayer: "ذلك الجزء من الصفحة ليس طبقة في هذه الشاشة.",
       pickPath: "مسار الطبقة المختارة",
     },
+    codePanel: {
+      title: "الشيفرة",
+      close: "إغلاق الشيفرة",
+      refresh: "إعادة تحميل الملفات",
+      empty: "لم تحمّل هذه الصفحة أي ملفات مصدرية.",
+      unreadable: "تعذّرت قراءة الملفات المصدرية للصفحة.",
+      notLoaded: "الملف {{file}} غير محمّل في هذه الصفحة.",
+      truncated: "يتم عرض الملفات الأولى فقط.",
+      partial: "تعذّرت قراءة {{count}} ملفات.",
+    },
     applyToSource: "تطبيق على المصدر",
     applyToSourcePath: "تطبيق على المصدر ({{path}})",
     applyToSourceUnavailableCompiled:

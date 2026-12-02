@@ -1195,6 +1195,16 @@ export default {
       noLayer: "Essa parte da página não é uma camada desta tela.",
       pickPath: "Caminho da camada selecionada",
     },
+    codePanel: {
+      title: "Código",
+      close: "Fechar código",
+      refresh: "Recarregar arquivos",
+      empty: "Esta página não carregou nenhum arquivo de código-fonte.",
+      unreadable: "Não foi possível ler os arquivos de código-fonte da página.",
+      notLoaded: "{{file}} não está carregado nesta página.",
+      truncated: "Mostrando apenas os primeiros arquivos.",
+      partial: "Não foi possível ler {{count}} arquivos.",
+    },
     applyToSource: "Aplicar à origem",
     applyToSourcePath: "Aplicar à origem ({{path}})",
     applyToSourceUnavailableCompiled:

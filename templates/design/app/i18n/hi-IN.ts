@@ -1180,6 +1180,16 @@ export default {
       noLayer: "पेज का वह हिस्सा इस स्क्रीन की कोई परत नहीं है।",
       pickPath: "चुनी गई परत का पथ",
     },
+    codePanel: {
+      title: "कोड",
+      close: "कोड बंद करें",
+      refresh: "फ़ाइलें फिर से लोड करें",
+      empty: "इस पेज ने कोई सोर्स फ़ाइल लोड नहीं की है।",
+      unreadable: "पेज की सोर्स फ़ाइलें पढ़ी नहीं जा सकीं।",
+      notLoaded: "{{file}} इस पेज पर लोड नहीं है।",
+      truncated: "केवल शुरुआती फ़ाइलें दिखाई जा रही हैं।",
+      partial: "{{count}} फ़ाइलें पढ़ी नहीं जा सकीं।",
+    },
     applyToSource: "स्रोत पर लागू करें",
     applyToSourcePath: "स्रोत पर लागू करें ({{path}})",
     applyToSourceUnavailableCompiled:

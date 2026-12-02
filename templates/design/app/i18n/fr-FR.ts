@@ -1205,6 +1205,16 @@ export default {
       noLayer: "Cette partie de la page n’est pas un calque de cet écran.",
       pickPath: "Chemin du calque sélectionné",
     },
+    codePanel: {
+      title: "Code",
+      close: "Fermer le code",
+      refresh: "Recharger les fichiers",
+      empty: "Cette page n'a chargé aucun fichier source.",
+      unreadable: "Impossible de lire les fichiers source de la page.",
+      notLoaded: "{{file}} n'est pas chargé sur cette page.",
+      truncated: "Seuls les premiers fichiers sont affichés.",
+      partial: "{{count}} fichiers n'ont pas pu être lus.",
+    },
     applyToSource: "Appliquer à la source",
     applyToSourcePath: "Appliquer à la source ({{path}})",
     applyToSourceUnavailableCompiled:

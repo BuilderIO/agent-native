@@ -1202,6 +1202,17 @@ export default {
       noLayer: "Esa parte de la página no es una capa de esta pantalla.",
       pickPath: "Ruta de la capa seleccionada",
     },
+    codePanel: {
+      title: "Código",
+      close: "Cerrar código",
+      refresh: "Recargar archivos",
+      empty: "Esta página no ha cargado ningún archivo de código fuente.",
+      unreadable:
+        "No se pudieron leer los archivos de código fuente de la página.",
+      notLoaded: "{{file}} no está cargado en esta página.",
+      truncated: "Solo se muestran los primeros archivos.",
+      partial: "No se pudieron leer {{count}} archivos.",
+    },
     applyToSource: "Aplicar al código fuente",
     applyToSourcePath: "Aplicar al código fuente ({{path}})",
     applyToSourceUnavailableCompiled:

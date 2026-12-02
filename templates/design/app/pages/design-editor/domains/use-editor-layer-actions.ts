@@ -1,4 +1,6 @@
 import { agentNativePath } from "@agent-native/core/client/api-path";
+import { useFeatureFlag } from "@agent-native/core/client/feature-flags";
+import { AN_STUDIO_FLAG } from "@agent-native/core/feature-flags/registry";
 import { type CodeLayerNode, type CodeLayerTreeNode } from "@shared/code-layer";
 import type { InteractionState } from "@shared/interaction-states";
 import { isRunningAppSourceType } from "@shared/source-mode";
@@ -87,6 +89,7 @@ import type { EditorModes } from "./use-editor-modes";
 import type { EditorSelectionAndStyles } from "./use-editor-selection-and-styles";
 import type { EditorToolsAndVectors } from "./use-editor-tools-and-vectors";
 import { useInteractCapture } from "./use-interact-capture";
+import { useInteractCodePanel } from "./use-interact-code-panel";
 
 function readRenderedLayerInfo(
   owner: {
@@ -1629,9 +1632,17 @@ export function useEditorLayerActions({
     onRuntimeLayerSnapshot: handleScreenRuntimeLayerSnapshot,
     refreshFrame: editorModes.appFrameRefresh,
   });
+  const anStudioEnabled = useFeatureFlag(AN_STUDIO_FLAG.key);
+  const codePanel = useInteractCodePanel({
+    enabled: anStudioEnabled && designSourceType === "fusion",
+    interactActive: mode === "interact",
+    screenId: activeOverviewScreen?.id ?? null,
+    pickRect: interactCapture.pick?.anchor ?? null,
+  });
 
   return {
     interactCapture,
+    codePanel,
     publishWaitlistJoined,
     joiningPublishWaitlist,
     publishWaitlistError,

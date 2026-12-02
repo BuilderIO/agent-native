@@ -1200,6 +1200,16 @@ export default {
       noLayer: "ページのその部分は、この画面のレイヤーではありません。",
       pickPath: "選択したレイヤーのパス",
     },
+    codePanel: {
+      title: "コード",
+      close: "コードを閉じる",
+      refresh: "ファイルを再読み込み",
+      empty: "このページはソースファイルを読み込んでいません。",
+      unreadable: "ページのソースファイルを読み取れませんでした。",
+      notLoaded: "{{file}} はこのページに読み込まれていません。",
+      truncated: "最初のファイルのみ表示しています。",
+      partial: "{{count}} 個のファイルを読み取れませんでした。",
+    },
     applyToSource: "ソースに適用",
     applyToSourcePath: "ソースに適用（{{path}}）",
     applyToSourceUnavailableCompiled:

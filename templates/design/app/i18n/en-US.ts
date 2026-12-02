@@ -1118,6 +1118,16 @@ export default {
       noLayer: "That part of the page isn't a layer of this screen.",
       pickPath: "Picked layer path",
     },
+    codePanel: {
+      title: "Code",
+      close: "Close code",
+      refresh: "Reload files",
+      empty: "This page hasn't loaded any source files.",
+      unreadable: "Couldn't read the page's source files.",
+      notLoaded: "{{file}} isn't loaded on this page.",
+      truncated: "Showing the first files only.",
+      partial: "{{count}} files couldn't be read.",
+    },
     applyToSource: "Apply to source",
     applyToSourcePath: "Apply to source ({{path}})",
     applyToSourceUnavailableCompiled:

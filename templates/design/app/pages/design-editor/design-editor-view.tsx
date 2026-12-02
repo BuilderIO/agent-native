@@ -106,6 +106,7 @@ import { shouldDisableExportsUntilCanvasFramesExist } from "./selection-state";
 import { getDesignBottomToolbarMode } from "./tool-state";
 import { type EditorMode } from "./types";
 import type { PendingChangesState } from "./use-pending-changes";
+import { CodePanel } from "./view/code-panel";
 import { renderEditorCanvasArea } from "./view/editor-canvas-area";
 import { renderEditorDialogs } from "./view/editor-dialogs";
 import { DesignFirstOutputNextStep } from "./view/first-output-next-step";
@@ -432,6 +433,7 @@ export function renderDesignEditorView({
     activeLocalhostSourceSnapshotHtml,
     handleToggleHiddenForSelection,
     interactCapture,
+    codePanel,
   } = editorLayerActions;
   const {
     frameToolDraws,
@@ -1576,6 +1578,12 @@ export function renderDesignEditorView({
                           refreshFrameName: interactCapture.refreshFrameName,
                         }
                       : {})}
+                    {...(codePanel.available
+                      ? {
+                          onCodePanel: codePanel.toggle,
+                          codePanelActive: codePanel.open,
+                        }
+                      : {})}
                     onModeChange={handleToolbarModeChange}
                     showModeTabs
                     zoomControl={toolbarZoomControl}
@@ -1584,6 +1592,17 @@ export function renderDesignEditorView({
               </AskAgentDock>
             </div>
           )}
+
+        {codePanel.open ? (
+          <div className="fixed bottom-0 right-0 top-12 z-[60]">
+            <CodePanel
+              state={codePanel.sourceFiles.state}
+              anchor={codePanel.anchor}
+              onClose={codePanel.close}
+              onRefresh={codePanel.sourceFiles.refresh}
+            />
+          </div>
+        ) : null}
 
         {mode === "interact" && interactCapture.pick ? (
           <InteractPickTag
