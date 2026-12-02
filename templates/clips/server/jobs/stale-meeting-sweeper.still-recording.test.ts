@@ -1,6 +1,6 @@
 import { createRequire } from "node:module";
 
-import { getTableColumns } from "drizzle-orm";
+import { eq, getTableColumns } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/pglite";
 import {
   afterAll,
@@ -83,14 +83,14 @@ async function insertTranscript(recordingId: string, updatedAt: string) {
   );
 }
 
-async function meetingRow(id: string) {
-  const result = await client.query<{
-    transcript_status: string;
-    actual_end: string | null;
-  }>(`SELECT transcript_status, actual_end FROM clips_meetings WHERE id = $1`, [
-    id,
-  ]);
-  return result.rows[0];
+async function meetingRows(id: string) {
+  return db
+    .select({
+      transcriptStatus: meetings.transcriptStatus,
+      actualEnd: meetings.actualEnd,
+    })
+    .from(meetings)
+    .where(eq(meetings.id, id));
 }
 
 beforeAll(async () => {
@@ -132,10 +132,12 @@ describe("stale-meeting-sweeper on meetings that are still recording", () => {
 
     await runStaleMeetingSweepOnce();
 
-    expect(await meetingRow("live-calendar")).toEqual({
-      transcript_status: "pending",
-      actual_end: null,
-    });
+    expect(await meetingRows("live-calendar")).toEqual([
+      {
+        transcriptStatus: "pending",
+        actualEnd: null,
+      },
+    ]);
   });
 
   it("leaves an ad hoc meeting recording for three minutes pending", async () => {
@@ -151,10 +153,12 @@ describe("stale-meeting-sweeper on meetings that are still recording", () => {
 
     await runStaleMeetingSweepOnce();
 
-    expect(await meetingRow("live-adhoc")).toEqual({
-      transcript_status: "pending",
-      actual_end: null,
-    });
+    expect(await meetingRows("live-adhoc")).toEqual([
+      {
+        transcriptStatus: "pending",
+        actualEnd: null,
+      },
+    ]);
   });
 
   it("still restores an ended meeting whose notes run stalled", async () => {
@@ -170,9 +174,11 @@ describe("stale-meeting-sweeper on meetings that are still recording", () => {
 
     await runStaleMeetingSweepOnce();
 
-    expect(await meetingRow("ended-stalled")).toEqual({
-      transcript_status: "failed",
-      actual_end: minutesFromNow(-10),
-    });
+    expect(await meetingRows("ended-stalled")).toEqual([
+      {
+        transcriptStatus: "failed",
+        actualEnd: minutesFromNow(-10),
+      },
+    ]);
   });
 });
