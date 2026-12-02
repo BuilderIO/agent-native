@@ -1,5 +1,16 @@
 # @agent-native/toolkit
 
+## 0.237.1
+
+### Patch Changes
+
+- b3da817: Adding or removing an agent chat context item without focusing the composer no longer blocks the page while the chat re-renders.
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [4857951]
+- Updated dependencies
+  - @agent-native/design-system@0.237.1
+  - @agent-native/agentkit@0.237.1
+
 ## 0.237.0
 
 ### Minor Changes
@@ -1867,17 +1878,6 @@
 - Release all public npm packages with a patch version bump.
 
 ## 0.17.1
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.17.0
-
-### Minor Changes
-
-- cf473dc: Allow mention providers to show custom text or images with optional background
-  colors, or to omit leading media, while preserving the existing icon fallback.
 
 ### Patch Changes
 
