@@ -348,7 +348,7 @@ export default function Index() {
   });
   const homePromptTitle =
     ownedDesignsSummary.isSuccess && ownedDesignsSummary.data.totalCount === 0
-      ? "home.designPromptTitle"
+      ? "home.designTodayPromptTitle"
       : returningPromptTitle;
   const hasSearchResultsSection = normalizedSearch.length > 0;
   const revealRecentSearch = useCallback(() => {
