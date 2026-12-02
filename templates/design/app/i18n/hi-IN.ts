@@ -1442,6 +1442,9 @@ export default {
       cannotDismiss: "इस बदलाव को यहाँ हटाया नहीं जा सकता",
       added: "जोड़ा गया",
       removed: "हटाया गया",
+      copies: "बिल्ड सभी {{count}} कॉपी बदलेगा",
+      justThisOne: "सिर्फ़ यह वाला",
+      justThisOneFailed: "यह सेटिंग बदली नहीं जा सकी",
       run: "बदलाव बिल्ड करें",
       finished: "बिल्ड पूरा हुआ",
       result:

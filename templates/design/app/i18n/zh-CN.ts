@@ -1415,6 +1415,9 @@ export default {
       cannotDismiss: "此更改无法在此放弃",
       added: "已添加",
       removed: "已删除",
+      copies: "构建会更改全部 {{count}} 个副本",
+      justThisOne: "仅此一个",
+      justThisOneFailed: "无法更改此设置",
       run: "构建更改",
       finished: "构建完成",
       result:

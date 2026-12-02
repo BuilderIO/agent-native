@@ -12894,8 +12894,11 @@ export function applyOrdinaryVisualStyleBatch(
   };
 }
 
+export const JUST_THIS_ONE_ATTRIBUTE = "data-agent-native-just-this-one";
+
 const EDITOR_ONLY_ATTRIBUTES: readonly string[] = [
   "data-agent-native-node-id",
+  JUST_THIS_ONE_ATTRIBUTE,
   GENERATED_FLEX_ALIGNMENT_ATTRIBUTE,
 ];
 

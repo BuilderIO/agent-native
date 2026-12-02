@@ -5,7 +5,11 @@ import {
 } from "parse5";
 
 import type { AppFrameCapture, SourceAnchor } from "./app-frames.js";
-import { applyVisualEdit, type EditIntent } from "./code-layer.js";
+import {
+  applyVisualEdit,
+  JUST_THIS_ONE_ATTRIBUTE,
+  type EditIntent,
+} from "./code-layer.js";
 import { itemAt } from "./item-at.js";
 
 export interface PendingChange {
@@ -91,6 +95,7 @@ export function diffFrameAgainstCapture(
     property: string,
     before: string,
     after: string,
+    scope: PendingChange["scope"] = "all-copies",
   ) =>
     changes.push({
       frameId: frame.id,
@@ -99,20 +104,27 @@ export function diffFrameAgainstCapture(
       property,
       before,
       after,
-      scope: "all-copies",
+      scope,
     });
 
   const compare = (base: Tree.Element, current: Tree.Element, id: string) => {
     const anchor = elements.get(id)?.anchor;
     if (!anchor) return;
+    const copies = nodeIdsAtAnchor(capture.elements, anchor);
+    const copyIndex =
+      attribute(current, JUST_THIS_ONE_ATTRIBUTE) === "true" &&
+      copies.length > 1
+        ? copies.indexOf(id)
+        : -1;
+    const scope = copyIndex === -1 ? "all-copies" : { copyIndex };
     const textBefore = ownText(base);
     const textAfter = ownText(current);
     if (textBefore !== textAfter)
-      emit(id, anchor, "text", textBefore, textAfter);
+      emit(id, anchor, "text", textBefore, textAfter, scope);
     const variantBefore = attribute(base, VARIANT_ATTRIBUTE) ?? "";
     const variantAfter = attribute(current, VARIANT_ATTRIBUTE) ?? "";
     if (variantBefore !== variantAfter) {
-      emit(id, anchor, "variant", variantBefore, variantAfter);
+      emit(id, anchor, "variant", variantBefore, variantAfter, scope);
     }
     const was = styleDeclarations(base);
     const now = styleDeclarations(current);
@@ -120,7 +132,7 @@ export function diffFrameAgainstCapture(
       const from = was.get(property);
       const to = now.get(property);
       if (from?.compared !== to?.compared) {
-        emit(id, anchor, property, from?.shown ?? "", to?.shown ?? "");
+        emit(id, anchor, property, from?.shown ?? "", to?.shown ?? "", scope);
       }
     }
   };
@@ -284,7 +296,10 @@ export function dismissPendingChange(
   return edit.result.status === "applied" ? edit.content : null;
 }
 
-function nodeIdsAtAnchor(elements: Elements, anchor: SourceAnchor): string[] {
+export function nodeIdsAtAnchor(
+  elements: Elements,
+  anchor: SourceAnchor,
+): string[] {
   return Object.entries(elements)
     .filter(
       ([, element]) =>
@@ -293,6 +308,35 @@ function nodeIdsAtAnchor(elements: Elements, anchor: SourceAnchor): string[] {
         element.anchor.column === anchor.column,
     )
     .map(([id]) => id);
+}
+
+export function copiesOf(
+  elements: Elements,
+  html: string,
+  nodeId: string,
+): { count: number; justThisOne: boolean } | null {
+  const anchor = new Map(Object.entries(elements)).get(nodeId)?.anchor;
+  const count = anchor ? nodeIdsAtAnchor(elements, anchor).length : 0;
+  if (count < 2) return null;
+  const el = findById(parseFragment(html), nodeId);
+  return {
+    count,
+    justThisOne: !!el && attribute(el, JUST_THIS_ONE_ATTRIBUTE) === "true",
+  };
+}
+
+export function setJustThisOne(
+  html: string,
+  nodeId: string,
+  on: boolean,
+): string | null {
+  const edit = applyVisualEdit(html, {
+    kind: "attribute",
+    target: { selector: selectorFor(nodeId) },
+    name: JUST_THIS_ONE_ATTRIBUTE,
+    value: String(on),
+  });
+  return edit.result.status === "applied" ? edit.content : null;
 }
 
 function* descendants(parent: Parent): Generator<Tree.Element> {

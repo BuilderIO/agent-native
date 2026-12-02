@@ -1283,30 +1283,50 @@ export function renderDesignEditorView({
   const alignDisabledReason = alignDisabledReasonKey
     ? t(alignDisabledReasonKey)
     : undefined;
-  const selectedLayer = selectedElement?.sourceLayerIdentity;
+  const copiesFrameId = activeFile?.id;
+  const copiesNodeId = selectedElement?.sourceId;
   const selectedMarks =
-    anStudioEnabled && canEditActiveVisualScreen && selectedLayer
-      ? pendingChanges.designSystemMarks(
-          selectedLayer.screenId,
-          selectedLayer.nodeId,
-        )
+    anStudioEnabled &&
+    canEditActiveVisualScreen &&
+    copiesFrameId &&
+    copiesNodeId
+      ? pendingChanges.designSystemMarks(copiesFrameId, copiesNodeId)
       : undefined;
   const designSystem =
-    selectedLayer && selectedMarks
+    copiesFrameId && copiesNodeId && selectedMarks
       ? {
           ...selectedMarks,
           onVariantChange: (variant: string) =>
-            pendingChanges.setVariant(
-              selectedLayer.screenId,
-              selectedLayer.nodeId,
-              variant,
-            ),
+            pendingChanges.setVariant(copiesFrameId, copiesNodeId, variant),
           onTokenChange: (property: string, cssVar: string) =>
             handleStyleChange(property, `var(${cssVar})`),
         }
       : undefined;
+  const appCopies =
+    anStudioEnabled &&
+    canEditDesign &&
+    copiesFrameId &&
+    copiesNodeId &&
+    pendingChanges.changes.some(
+      (change) =>
+        change.frameId === copiesFrameId && change.nodeId === copiesNodeId,
+    )
+      ? pendingChanges.copiesOf(copiesFrameId, copiesNodeId)
+      : null;
   const editPanelProps = {
     designSystem,
+    appCopies:
+      appCopies && copiesFrameId && copiesNodeId
+        ? {
+            ...appCopies,
+            onJustThisOneChange: (on: boolean) => {
+              if (
+                !pendingChanges.setJustThisOne(copiesFrameId, copiesNodeId, on)
+              )
+                toast.error(t("designEditor.build.justThisOneFailed"));
+            },
+          }
+        : null,
     selectedElement,
     textEditingState,
     selectionHidden: activeLayerHidden,

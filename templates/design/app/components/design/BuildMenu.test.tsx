@@ -36,7 +36,7 @@ const change: PendingChange = {
 
 async function openMenu(
   dismiss: (change: PendingChange) => boolean,
-  changes: PendingChange[] = [change],
+  row: PendingChange = change,
 ) {
   (
     globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
@@ -49,11 +49,13 @@ async function openMenu(
       <BuildMenu
         designId="d1"
         pending={{
-          changes,
-          countsByFrame: { [change.frameId]: changes.length },
+          changes: [row],
+          countsByFrame: { [change.frameId]: 1 },
           status: "ready",
           truncated: false,
           dismiss,
+          copiesOf: () => null,
+          setJustThisOne: () => true,
           designSystemMarks: () => undefined,
           setVariant: () => false,
           dismissAll: () => true,
@@ -127,11 +129,21 @@ describe("BuildMenu", () => {
   it("lists a variant switch with the variant before and after", async () => {
     const close = await openMenu(
       vi.fn(() => true),
-      [{ ...change, property: "variant", before: "solid", after: "ghost" }],
+      { ...change, property: "variant", before: "solid", after: "ghost" },
     );
     expect(document.body.textContent).toContain("variant");
     expect(document.body.textContent).toContain("solid");
     expect(document.body.textContent).toContain("ghost");
+    await close();
+  });
+
+  it("tags a change that applies to one copy only", async () => {
+    const tag = "designEditor.build.justThisOne";
+    let close = await openMenu(() => true);
+    expect(document.body.textContent).not.toContain(tag);
+    await close();
+    close = await openMenu(() => true, { ...change, scope: { copyIndex: 1 } });
+    expect(document.body.textContent).toContain(tag);
     await close();
   });
 
