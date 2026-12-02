@@ -1079,6 +1079,28 @@ describe("Index skip to editor", () => {
   });
 });
 
+describe("Design home heading", () => {
+  it("uses a neutral heading whenever no owned designs remain", async () => {
+    mocks.ownedCount = 0;
+    await act(async () => root.render(<Index />));
+    expect(
+      container.querySelector(".agent-prompt-home-hero h2")?.textContent,
+    ).toBe("home.designTodayPromptTitle");
+
+    mocks.ownedCount = 1;
+    await act(async () => root.render(<Index />));
+    expect(
+      container.querySelector(".agent-prompt-home-hero h2")?.textContent,
+    ).toMatch(/^home\.design(?:Next|SomethingNew|Today|NextApp)PromptTitle$/);
+
+    mocks.ownedCount = 0;
+    await act(async () => root.render(<Index />));
+    expect(
+      container.querySelector(".agent-prompt-home-hero h2")?.textContent,
+    ).toBe("home.designTodayPromptTitle");
+  });
+});
+
 describe("Index search empty state", () => {
   it("distinguishes no search matches from a first-time empty state", async () => {
     expect(container.textContent).toContain("Starter template");

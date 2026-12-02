@@ -2438,6 +2438,10 @@ export default {
     starterPricingPrompt:
       "मासिक/वार्षिक टॉगल, फ़ीचर चेकलिस्ट और हाइलाइट की गई अनुशंसित योजना वाला तीन-स्तरीय मूल्य पृष्ठ।",
     designPromptTitle: "आइए अपना पहला डिज़ाइन बनाएं",
+    designNextPromptTitle: "अब आप क्या डिज़ाइन करना चाहते हैं?",
+    designSomethingNewPromptTitle: "आइए कुछ नया बनाएं",
+    designTodayPromptTitle: "आज हम क्या बना रहे हैं?",
+    designNextAppPromptTitle: "आइए आपके अगले ऐप को साकार करें",
     recent: "हाल के",
     browseAllTemplates: "सभी ब्राउज़ करें",
     connectBuilderIo: "Builder.io इस्तेमाल करें",
