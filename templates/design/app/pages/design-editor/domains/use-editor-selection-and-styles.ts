@@ -562,11 +562,12 @@ export function useEditorSelectionAndStyles({
         ) {
           return;
         }
-        if (intent?.source === "pointer" && info.sourceId) {
+        if (intent && info.sourceId) {
           noteUserAction({
             kind: "select",
             frameId: screenId,
             nodeId: info.sourceId,
+            source: intent.source,
           });
         }
         handleScreenElementSelect(screenId, info, intent);

@@ -41,28 +41,40 @@ async function mount() {
 }
 
 describe("useAppEvents", () => {
-  it("counts a frame edit only when the user made it", async () => {
+  it("reports every user edit, first only once per capture", async () => {
     trackAppEvent.mockClear();
     const render = await mount();
-    await render(0);
-    await render(1);
-    expect(trackAppEvent).not.toHaveBeenCalled();
-
     await render(0);
     noteUserAction({ kind: "edit", frameId: "f1" });
-    await render(1);
-    expect(trackAppEvent).toHaveBeenCalledWith(
-      "app_frame_edited",
-      expect.objectContaining({ first: true }),
-    );
+    noteUserAction({ kind: "edit", frameId: "f1" });
+    expect(trackAppEvent.mock.calls.map((call) => call[1].first)).toEqual([
+      true,
+      false,
+    ]);
   });
 
-  it("flags a different element picked right after the first", async () => {
+  it("flags a different element picked right after the first, and ignores non-pointer selection", async () => {
     trackAppEvent.mockClear();
     const render = await mount();
     await render(0);
-    noteUserAction({ kind: "select", frameId: "f1", nodeId: "a" });
-    noteUserAction({ kind: "select", frameId: "f1", nodeId: "b" });
+    noteUserAction({
+      kind: "select",
+      frameId: "f1",
+      nodeId: "a",
+      source: "pointer",
+    });
+    noteUserAction({
+      kind: "select",
+      frameId: "f1",
+      nodeId: "c",
+      source: "layers",
+    });
+    noteUserAction({
+      kind: "select",
+      frameId: "f1",
+      nodeId: "b",
+      source: "pointer",
+    });
     expect(trackAppEvent.mock.calls.map((call) => call[1])).toEqual([
       { reselectedWithin2s: false },
       { reselectedWithin2s: true },

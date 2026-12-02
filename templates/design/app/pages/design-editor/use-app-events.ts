@@ -1,10 +1,8 @@
 import { useEffect, useRef } from "react";
 
-import { trackAppEventRelay, onUserAction } from "@/lib/app-events";
+import { onUserAction, trackAppEventRelay } from "@/lib/app-events";
 
 import type { PendingChangesState } from "./use-pending-changes";
-
-const EDIT_SETTLE_MS = 2000;
 
 const MISSED_CLICK_RESELECT_MS = 2000;
 
@@ -12,25 +10,32 @@ export function useAppEvents(
   enabled: boolean,
   pending: PendingChangesState,
 ): void {
-  const edits = useRef(new Map<string, number>());
-  const reported = useRef(new Set<string>());
-  const previousCounts = useRef<Readonly<Record<string, number>>>({});
+  const edited = useRef(new Set<string>());
   const lastSelect = useRef<{
     frameId: string;
     nodeId: string;
     at: number;
   } | null>(null);
-  const capturedAt = pending.capturedAtByFrame;
+  const capturedAtByFrame = pending.capturedAtByFrame;
 
   useEffect(() => {
     if (!enabled) return;
     return onUserAction((action) => {
-      if (!capturedAt?.[action.frameId]) return;
+      const capturedAt = capturedAtByFrame?.[action.frameId];
       const now = Date.now();
+      if (!capturedAt) return;
       if (action.kind === "edit") {
-        edits.current.set(action.frameId, now);
+        const sinceCapture = now - Date.parse(capturedAt);
+        if (!Number.isFinite(sinceCapture)) return;
+        const capture = action.frameId + capturedAt;
+        trackAppEventRelay("app_frame_edited", {
+          msSinceCapture: Math.max(0, sinceCapture),
+          first: !edited.current.has(capture),
+        });
+        edited.current.add(capture);
         return;
       }
+      if (action.source !== "pointer") return;
       const last = lastSelect.current;
       trackAppEventRelay("app_element_selected", {
         reselectedWithin2s:
@@ -38,31 +43,11 @@ export function useAppEvents(
           last.nodeId !== action.nodeId &&
           now - last.at < MISSED_CLICK_RESELECT_MS,
       });
-      lastSelect.current = { ...action, at: now };
+      lastSelect.current = {
+        frameId: action.frameId,
+        nodeId: action.nodeId,
+        at: now,
+      };
     });
-  }, [enabled, capturedAt]);
-
-  useEffect(() => {
-    if (!enabled) return;
-    for (const [frameId, count] of Object.entries(pending.countsByFrame)) {
-      const editedAt = edits.current.get(frameId);
-      const captured = capturedAt?.[frameId];
-      if (
-        count > 0 &&
-        !previousCounts.current[frameId] &&
-        editedAt !== undefined &&
-        Date.now() - editedAt < EDIT_SETTLE_MS &&
-        captured
-      ) {
-        edits.current.delete(frameId);
-        const capture = frameId + captured;
-        trackAppEventRelay("app_frame_edited", {
-          msSinceCapture: Math.max(0, Date.now() - Date.parse(captured)),
-          first: !reported.current.has(capture),
-        });
-        reported.current.add(capture);
-      }
-    }
-    previousCounts.current = pending.countsByFrame;
-  }, [enabled, pending.countsByFrame, capturedAt]);
+  }, [enabled, capturedAtByFrame]);
 }
