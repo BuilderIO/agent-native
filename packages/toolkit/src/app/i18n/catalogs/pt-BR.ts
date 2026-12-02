@@ -4343,6 +4343,19 @@ const messages: ToolkitAgentChatTranslation = {
     "Prompt copiado — cole no Claude, ChatGPT, Codex ou no seu agente",
   "connectAgent.pillAriaLabel":
     "Copiar prompt para conectar este app ao seu agente",
+  "notifications.title": "Notificações",
+  "notifications.markAllRead": "Marcar tudo como lido",
+  "notifications.empty": "Nenhuma notificação ainda.",
+  "notifications.browserPrompt":
+    "Receba um alerta do sistema para novas notificações.",
+  "notifications.enableBrowser": "Ativar",
+  "notifications.dismiss": "Dispensar notificação",
+  "notifications.unread_one": "{{count}} não lida",
+  "notifications.unread_many": "{{count}} não lidas",
+  "notifications.unread_other": "{{count}} não lidas",
+  "notifications.severity.info": "Info",
+  "notifications.severity.warning": "Aviso",
+  "notifications.severity.critical": "Crítico",
 };
 
 export default messages;

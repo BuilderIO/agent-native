@@ -990,6 +990,7 @@ export default {
       resizeLeftPanel: "Resize left panel",
       resizeInspector: "Resize inspector",
       whatsNew: "What’s new",
+      viewAllUpdates: "View all updates",
       search: "Search",
       hideFilePanel: "Hide file panel",
       showFilePanel: "Show file panel",
