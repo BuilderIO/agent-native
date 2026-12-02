@@ -741,6 +741,7 @@
     "./shared/test-traffic": "./dist/shared/test-traffic.js",
     "./shared/workspace-app-audience": "./dist/shared/workspace-app-audience.js",
     "./shared/workspace-app-id": "./dist/shared/workspace-app-id.js",
+    "./shared/workspace-links": "./dist/shared/workspace-links.js",
     "./user-profile/shared": "./dist/user-profile/shared.js",
     "./workspace-connections/groups": "./dist/workspace-connections/groups.js",
     "./client/agentkit-chat": "./dist/client/tombstone/agentkit-chat.js",
