@@ -37,6 +37,7 @@ export type HelperScriptRequest =
       correlationId: string;
       x: number;
       y: number;
+      withSourceAnchor?: boolean;
     };
 
 export type HelperScriptReply =
@@ -48,4 +49,5 @@ export type HelperScriptReply =
       hitSelector?: string;
       tagName?: string;
       rect?: { left: number; top: number; width: number; height: number };
+      sourceAnchor?: SourceAnchor;
     };
