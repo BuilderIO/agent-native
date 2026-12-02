@@ -1796,7 +1796,6 @@ describe("wiki links", () => {
     expect(await bodyOf(waitingId)).toContain(
       `[Arrives later](/page/${created.id})`,
     );
-    // An editor open on the waiting page hears of it, as of an edit there.
     expect(recordChangeSpy).toHaveBeenCalledWith(
       expect.objectContaining({
         source: "action",

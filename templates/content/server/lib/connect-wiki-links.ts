@@ -30,9 +30,6 @@ export interface ConnectedWikiLinksReport {
   links: number;
 }
 
-// The calling action's change event names only the page that arrived, so an
-// editor open on a page whose links just connected would never hear of it.
-// Tell everyone who can read that page, as an edit-document on it would.
 function announceConnectedPage(documentId: string, actor: string): void {
   try {
     recordChange({
