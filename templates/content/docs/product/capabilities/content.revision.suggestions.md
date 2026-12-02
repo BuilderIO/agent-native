@@ -27,7 +27,7 @@ evidence:
     "packages/core/src/review/suggestions/actions.ts",
   ]
 superseded_by: null
-last_reviewed: "2026-10-12"
+last_reviewed: "2026-12-01"
 ---
 
 # Suggestions
@@ -67,7 +67,7 @@ Given an editor changes a target after a suggestion's observed basis, when anoth
 
 ## Current evidence
 
-Suggestions now ship for document text in the ordinary editor, including Suggesting-mode autosave, nested-block edits, grouped phrase replacements, explicit failure when an accept cannot be placed, and comment-thread AI review (#6627, #6661, #6716, #6720, #6729, #7258, #7372). This is `in_progress`: the repository does not yet prove the full pending-Revision contract, typed Property and Block review, durable disposition, or conflict behavior across Content.
+Suggestions now ship for document text in the ordinary editor, including Suggesting-mode autosave, nested-block edits, grouped phrase replacements, explicit failure when an accept cannot be placed, and comment-thread AI review. November added Suggesting in every Blocks field tab, formatting suggestions on table cells and callouts, accepting a suggestion in a table cell while the page is open, a selection-toolbar Suggest edit, cards that say each change as a sentence, keyboard access to Accept, a stated reason when Suggesting mode refuses an edit, and agent suggestions linked to the comments they answer. This is `in_progress`: the repository does not yet prove the full pending-Revision contract, typed Property and Block review, durable disposition, or conflict behavior across Content.
 
 The document-markdown slice now supports amendments through the shared `update-resource-suggestion` Action. The author must still have commenter access, the suggestion must remain pending, and its canonical basis and observed proposal revision must match. An amendment may name a newer `baseRevision` its operations were written against; it must be the Page's current revision, and the suggestion moves onto it. An amendment edits only what the suggestion already edits, so it can't move a suggestion to another Blocks field. An amendment preserves the suggestion and discussion identities and records its before/after state in durable history without writing canonical content. Acceptance checks the viewed proposal revision so an author cannot change what a reviewer accepts after the reviewer has read it. The editor's reopen path is limited to the author's own human-authored, single-operation markdown suggestions.
 
