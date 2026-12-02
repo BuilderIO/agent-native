@@ -1,4 +1,5 @@
 // oracle-change: Annotate and the Draw tool were removed from Design, so their assertions are gone
+// oracle-change: the toolbar follows the Figma shell: Shapes lists Rectangle, Ellipse, Line, Arrow; the switch reads Interact | Design; Comment is named Comment
 // @vitest-environment happy-dom
 
 import type {
@@ -85,6 +86,7 @@ vi.mock("@/components/ui/select", () => ({
   SelectValue: () => null,
 }));
 vi.mock("@/components/ui/tooltip", () => ({
+  TooltipProvider: ({ children }: { children: ReactNode }) => <>{children}</>,
   Tooltip: ({ children }: { children: ReactNode }) => <>{children}</>,
   TooltipContent: ({ children }: { children: ReactNode }) => <>{children}</>,
   TooltipTrigger: ({ children }: { children: ReactNode }) => <>{children}</>,
@@ -104,20 +106,60 @@ vi.mock("@/components/design/editor/toolbar-controls", () => ({
   DesignModeTab: ({
     active,
     label,
+    description,
     onClick,
   }: {
     active: boolean;
     label: string;
+    description?: string;
     onClick: () => void;
   }) => (
     <button
       type="button"
+      data-mode-tab
       aria-label={label}
       aria-pressed={active}
+      data-description={description}
       onClick={onClick}
     />
   ),
   DesignPenToolIcon: () => <svg data-icon="pen" />,
+  DesignToolbarCompactProvider: ({ children }: { children: ReactNode }) => (
+    <>{children}</>
+  ),
+  DesignToolbarOverflowMenu: () => <div data-design-toolbar-overflow />,
+  DesignToolbarMenuTool: ({
+    groupId,
+    label,
+    description,
+    heading,
+    options,
+  }: {
+    groupId: string;
+    label: string;
+    description?: string;
+    heading: string;
+    options: Array<{ key: string; label: string; onSelect: () => void }>;
+  }) => (
+    <div data-group={groupId} data-heading={heading}>
+      <button
+        type="button"
+        data-main={groupId}
+        data-description={description}
+        aria-label={label}
+      />
+      {options.map((option) => (
+        <button
+          key={option.key}
+          type="button"
+          data-option={option.key}
+          onClick={option.onSelect}
+        >
+          {option.label}
+        </button>
+      ))}
+    </div>
+  ),
   DesignToolbarTool: ({
     groupId,
     active,
@@ -127,6 +169,7 @@ vi.mock("@/components/design/editor/toolbar-controls", () => ({
     options,
     onPrimary,
     primaryShortcut,
+    description,
   }: {
     groupId: string;
     active: boolean;
@@ -145,12 +188,14 @@ vi.mock("@/components/design/editor/toolbar-controls", () => ({
     }>;
     onPrimary: () => void;
     primaryShortcut?: string;
+    description?: string;
   }) => (
     <div data-group={groupId} data-options-label={optionsLabel}>
       <button
         type="button"
         data-main={groupId}
         data-primary-shortcut={primaryShortcut}
+        data-description={description}
         aria-label={label}
         aria-pressed={active}
         onClick={onPrimary}
@@ -397,6 +442,196 @@ describe("DesignBottomToolbar", () => {
     expect(container.querySelector('[aria-label*="agent" i]')).toBeNull();
   });
 
+  it("orders the tools, Ask agent, Comment and zoom, then the Interact | Design switch last", async () => {
+    await renderToolbar({
+      onAskAgent: vi.fn(),
+      showModeTabs: true,
+      zoomControl: <button type="button">50%</button>,
+    });
+
+    const order = Array.from(
+      container.querySelectorAll<HTMLElement>(
+        "[data-group], [data-design-toolbar-zoom], [data-mode-tab]",
+      ),
+    ).map(
+      (item) =>
+        item.dataset.group ??
+        (item.hasAttribute("data-design-toolbar-zoom")
+          ? "zoom"
+          : item.getAttribute("aria-label")),
+    );
+    expect(order).toEqual([
+      "move",
+      "frame",
+      "shapes",
+      "text",
+      "pen",
+      "ask-agent",
+      "comment",
+      "zoom",
+      "designEditor.modes.interact",
+      "designEditor.topBar.modeDesign",
+    ]);
+  });
+
+  // oracle-change: Interact's browser controls moved from the floating top bar into this toolbar, so Interact now runs the controls, its tools, zoom, then the Interact | Design switch last
+  const interactOrder = () =>
+    Array.from(
+      container.querySelectorAll<HTMLElement>(
+        "[data-slot=interact-controls], [data-group], [data-design-toolbar-zoom], [data-mode-tab]",
+      ),
+    ).map(
+      (item) =>
+        item.dataset.slot ??
+        item.dataset.group ??
+        (item.hasAttribute("data-design-toolbar-zoom")
+          ? "zoom"
+          : item.getAttribute("aria-label")),
+    );
+
+  it("runs Interact as the browser controls, Select, Ask agent, Comment, Capture, zoom, then the switch", async () => {
+    await renderToolbar({
+      mode: "interact",
+      showModeTabs: true,
+      interactControls: <div data-slot="interact-controls" />,
+      onSelectToEdit: vi.fn(),
+      onAskAgent: vi.fn(),
+      onInteractComment: vi.fn(),
+      onCapture: vi.fn(),
+      zoomControl: <button type="button">50%</button>,
+    });
+
+    expect(interactOrder()).toEqual([
+      "interact-controls",
+      "select",
+      "ask-agent",
+      "comment",
+      "capture",
+      "zoom",
+      "designEditor.modes.interact",
+      "designEditor.topBar.modeDesign",
+    ]);
+    expect(mainButton("select")?.dataset.primaryShortcut).toBe("V");
+    expect(mainButton("select")?.dataset.description).toBe(
+      "designEditor.responsiveInteract.selectToEditHint",
+    );
+    expect(mainButton("comment")?.dataset.description).toBe(
+      "designEditor.toolHelp.comment",
+    );
+    expect(mainButton("capture")?.dataset.description).toBe(
+      "designEditor.responsiveInteract.captureHint",
+    );
+  });
+
+  it("leaves Interact's tools out until their callers wire them", async () => {
+    const onCommentPin = vi.fn();
+    await renderToolbar({
+      mode: "interact",
+      showModeTabs: true,
+      onCommentPin,
+      interactControls: <div data-slot="interact-controls" />,
+      zoomControl: <button type="button">50%</button>,
+    });
+
+    expect(interactOrder()).toEqual([
+      "interact-controls",
+      "zoom",
+      "designEditor.modes.interact",
+      "designEditor.topBar.modeDesign",
+    ]);
+    expect(container.querySelector('[aria-label*="exit" i]')).toBeNull();
+  });
+
+  it("captures the whole page, what is on screen, or a picked part", async () => {
+    const onCapture = vi.fn();
+    await renderToolbar({ mode: "interact", onCapture });
+
+    expect(
+      container
+        .querySelector('[data-group="capture"]')
+        ?.getAttribute("data-heading"),
+    ).toBe("designEditor.responsiveInteract.capture");
+    expect(optionKeys("capture")).toEqual(["page", "visible", "pick"]);
+    await act(async () => option("visible")?.click());
+    expect(onCapture).toHaveBeenCalledExactlyOnceWith("visible");
+  });
+
+  it("keeps multi-screen Interact, which has no browser controls, to zoom and the switch", async () => {
+    await renderToolbar({
+      mode: "interact",
+      showModeTabs: true,
+      zoomControl: <button type="button">50%</button>,
+    });
+
+    expect(interactOrder()).toEqual([
+      "zoom",
+      "designEditor.modes.interact",
+      "designEditor.topBar.modeDesign",
+    ]);
+  });
+
+  it("sits on the chrome's panel surface in either theme, not a dark dock", async () => {
+    await renderToolbar({ showModeTabs: true });
+
+    const toolbar = container.querySelector<HTMLElement>(
+      "[data-design-bottom-toolbar]",
+    );
+    expect(toolbar?.className).toContain("bg-[var(--design-editor-panel-bg)]");
+    expect(toolbar?.className).toContain("border-border");
+    expect(toolbar?.className).toContain("text-foreground");
+    expect(toolbar?.className).not.toContain("dock");
+    expect(toolbar?.className).not.toContain("text-white");
+  });
+
+  it("shows Ask agent only when asked for, armed by its caller and on /", async () => {
+    const onAskAgent = vi.fn();
+    await renderToolbar({ onAskAgent, askAgentActive: true });
+
+    const ask = mainButton("ask-agent");
+    expect(ask?.getAttribute("aria-label")).toBe("designEditor.tools.askAgent");
+    expect(ask?.getAttribute("aria-pressed")).toBe("true");
+    expect(ask?.dataset.primaryShortcut).toBe("/");
+    expect(ask?.dataset.description).toBe("designEditor.toolHelp.askAgent");
+    await act(async () => ask?.click());
+    expect(onAskAgent).toHaveBeenCalledOnce();
+
+    await renderToolbar({ onAskAgent, askAgentActive: false });
+    expect(mainButton("ask-agent")?.getAttribute("aria-pressed")).toBe("false");
+  });
+
+  it("gives every control a line of help for its tooltip, following the armed tool", async () => {
+    await renderToolbar({ showModeTabs: true });
+    for (const [group, key] of [
+      ["move", "move"],
+      ["frame", "frame"],
+      ["shapes", "rect"],
+      ["text", "text"],
+      ["pen", "pen"],
+      ["comment", "comment"],
+    ] as const) {
+      expect({
+        group,
+        description: mainButton(group)?.dataset.description,
+      }).toEqual({ group, description: `designEditor.toolHelp.${key}` });
+    }
+    const modeHelp = Array.from(
+      container.querySelectorAll<HTMLElement>("[data-mode-tab]"),
+    ).map((tab) => tab.dataset.description);
+    expect(modeHelp).toEqual([
+      "designEditor.toolHelp.interact",
+      "designEditor.toolHelp.design",
+    ]);
+
+    await renderToolbar({ activeTool: "hand" });
+    expect(mainButton("move")?.dataset.description).toBe(
+      "designEditor.toolHelp.hand",
+    );
+    await renderToolbar({ activeTool: "frame", frameToolDraws: "screen" });
+    expect(mainButton("frame")?.dataset.description).toBe(
+      "designEditor.toolHelp.screen",
+    );
+  });
+
   it("renders nothing in Interact while the top bar carries the mode switch", async () => {
     await renderToolbar({ mode: "interact" });
 
@@ -417,7 +652,7 @@ describe("DesignBottomToolbar", () => {
     ).toBeTruthy();
     expect(groups()).toEqual([]);
     const edit = container.querySelector<HTMLButtonElement>(
-      'button[aria-label="designEditor.modes.edit"]',
+      'button[aria-label="designEditor.topBar.modeDesign"]',
     );
     expect(edit).toBeTruthy();
     await act(async () => edit?.click());
@@ -486,9 +721,9 @@ describe("DesignBottomToolbar", () => {
 
     expect(optionKeys("shapes")).toEqual([
       "rect",
+      "ellipse",
       "line",
       "arrow",
-      "ellipse",
       "polygon",
       "star",
       "image-video",
@@ -514,7 +749,7 @@ describe("DesignBottomToolbar", () => {
     );
     expect(mainButton("text")?.dataset.primaryShortcut).toBe("T");
     expect(mainButton("comment")?.getAttribute("aria-label")).toBe(
-      "designEditor.pinComment",
+      "designEditor.modes.comment",
     );
     expect(mainButton("comment")?.dataset.primaryShortcut).toBe("C");
     await act(async () => mainButton("text")?.click());
@@ -647,7 +882,7 @@ describe("DesignBottomToolbar", () => {
     const onModeChange = vi.fn();
     await renderToolbar({ showModeTabs: false, onModeChange });
     for (const label of [
-      "designEditor.modes.edit",
+      "designEditor.topBar.modeDesign",
       "designEditor.modes.interact",
     ]) {
       expect(
@@ -662,7 +897,7 @@ describe("DesignBottomToolbar", () => {
     expect(interact).toBeTruthy();
     expect(
       container
-        .querySelector('button[aria-label="designEditor.modes.edit"]')
+        .querySelector('button[aria-label="designEditor.topBar.modeDesign"]')
         ?.getAttribute("aria-pressed"),
     ).toBe("true");
     await act(async () => interact?.click());
@@ -673,7 +908,7 @@ describe("DesignBottomToolbar", () => {
     setUploadStatus();
     const modeTab = (mode: string) =>
       container.querySelector(
-        `button[aria-label="designEditor.modes.${mode}"]`,
+        `button[aria-label="designEditor.${mode === "edit" ? "topBar.modeDesign" : `modes.${mode}`}"]`,
       );
 
     await renderToolbar({ showModeTabs: true, canComment: false });

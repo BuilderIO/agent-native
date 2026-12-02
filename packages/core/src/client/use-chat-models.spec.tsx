@@ -288,7 +288,7 @@ describe("useChatModels", () => {
           name: "builder",
           label: "Builder.io Gateway",
           supportedModels: ["gpt-6-luna"],
-          runtimeSupportedModels: ["gpt-6-luna", "gemini-3-8-flash"],
+          runtimeSupportedModels: ["gpt-6-luna", "gemini-4-hydrogen"],
           requiredEnvVars: ["BUILDER_PRIVATE_KEY", "BUILDER_PUBLIC_KEY"],
         },
       ],
@@ -299,7 +299,7 @@ describe("useChatModels", () => {
 
     expect(catalog.state).toBe("available");
     if (catalog.state !== "available") return;
-    expect(catalog.defaultModel).toBe("gemini-3-8-flash");
+    expect(catalog.defaultModel).toBe("gemini-4-hydrogen");
   });
 
   it("preserves the default model for an engine with custom model IDs", async () => {

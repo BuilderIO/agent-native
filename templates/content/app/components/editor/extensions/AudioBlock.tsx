@@ -47,6 +47,7 @@ import {
 } from "@/components/ui/tooltip";
 
 import { deleteNodeFromMenu } from "../editor-transaction-meta";
+import { useFormMediaSrc } from "../form-canvas/form-media-links";
 import { audioUploadErrorMessage, uploadAudioFile } from "../image-upload";
 import { useEditorEditable } from "../useEditorEditable";
 import type { ContentAudioOptions } from "./AudioNode";
@@ -177,7 +178,7 @@ export function AudioBlock({
   const deleteNode = () => deleteNodeFromMenu({ editor, getPos, node });
   const editorEditable = useEditorEditable(editor);
   const isEditable = editorEditable && (options.canMutateMedia?.() ?? true);
-  const src = node.attrs.src as string;
+  const src = useFormMediaSrc(node.attrs.src as string);
   const isUploading = Boolean(node.attrs.uploadId);
   const width = normalizedAudioWidth(node.attrs.width);
   const activeWidth = dragWidth ?? width;

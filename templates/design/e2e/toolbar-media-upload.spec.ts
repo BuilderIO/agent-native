@@ -3,6 +3,7 @@ import path from "node:path";
 
 import { type Page, type Route } from "@playwright/test";
 
+import { appPath, must } from "./helpers";
 import {
   expect,
   expectOnlyChanged,
@@ -267,6 +268,90 @@ test("toolbar inserts image and video through preview, upload, save, and reload"
   await expect
     .soft(liveScreen(page), "the Screen is still an inline Screen after reload")
     .toHaveAttribute("data-design-source-type", "inline");
+});
+
+test("dropping an image on a rotated Screen keeps the drop point", async ({
+  app,
+}) => {
+  const page = app.page;
+  const id = await app.seed(SCREEN_HTML);
+  const screenId = must(
+    (await app.savedRecord(id)).files.find(
+      (file) => file.filename === "index.html",
+    ),
+    "seeded Screen",
+  ).id;
+  const metadata = { width: 640, height: 400, heightMode: "fixed" };
+  const angle = 30;
+  const update = await page.request.post(
+    appPath("/_agent-native/actions/update-design"),
+    {
+      data: {
+        id,
+        dataOperations: [
+          {
+            op: "set",
+            path: ["canvasFrames", screenId],
+            value: { x: 40, y: 60, width: 640, height: 400, rotation: angle },
+          },
+          { op: "set", path: ["screenMetadata", screenId], value: metadata },
+        ],
+      },
+    },
+  );
+  expect(update.ok()).toBe(true);
+  await app.open(id);
+  await app.zoomToFit();
+  const fixture = await readFile(PNG_FIXTURE);
+  await installAssetRoute(page, PNG_URL, fixture, "image/png");
+  await page.route("**/_agent-native/actions/upload-image", (route) =>
+    route.fulfill({ json: { url: PNG_URL } }),
+  );
+  const before = await app.savedNodes(id);
+  const surface = page.locator("[data-multi-screen-canvas-surface]");
+  const content = page.locator(
+    `[data-screen-shell][data-frame-id="${screenId}"] [data-screen-content]`,
+  );
+  const bounds = must(await content.boundingBox(), "rotated Screen bounds");
+  const scale = await surface
+    .locator("[data-multi-screen-canvas-world]")
+    .evaluate(
+      (world) => new DOMMatrixReadOnly(getComputedStyle(world).transform).a,
+    );
+  const radians = (angle * Math.PI) / 180;
+  const offset = { x: 220 - metadata.width / 2, y: 160 - metadata.height / 2 };
+  const clientX =
+    bounds.x +
+    bounds.width / 2 +
+    scale * (offset.x * Math.cos(radians) - offset.y * Math.sin(radians));
+  const clientY =
+    bounds.y +
+    bounds.height / 2 +
+    scale * (offset.x * Math.sin(radians) + offset.y * Math.cos(radians));
+  const dataTransfer = await page.evaluateHandle(
+    (bytes) => {
+      const transfer = new DataTransfer();
+      transfer.items.add(
+        new File([new Uint8Array(bytes)], "async-image-upload-probe.png", {
+          type: "image/png",
+        }),
+      );
+      return transfer;
+    },
+    [...fixture],
+  );
+  await surface.dispatchEvent("drop", { clientX, clientY, dataTransfer });
+  await dataTransfer.dispose();
+
+  const image = screenMedia(app, "img", "async-image-upload-probe.png");
+  await expect(image).toHaveAttribute("src", PNG_URL);
+  await app.settled();
+  const saved = savedMediaLayer(
+    before,
+    await app.savedNodes(id),
+    "async-image-upload-probe.png",
+  );
+  expect(styleOf(saved)).toMatchObject({ left: "216px", top: "156px" });
 });
 
 test("pasting a desktop video file uploads and persists a playable layer", async ({

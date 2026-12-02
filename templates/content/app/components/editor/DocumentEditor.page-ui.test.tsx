@@ -779,6 +779,7 @@ describe("a page read from a local file", () => {
     fixture.realEditor = true;
     putOnDisk("First paragraph\n\nSecond paragraph", "disk-1");
     await render(surface("page", "page"));
+    await settle();
     const body = shownEditor();
     const { editor } = body;
     await type(
@@ -829,6 +830,7 @@ describe("a page read from a local file", () => {
     fixture.realEditor = true;
     putOnDisk("Hello!", "disk-1");
     await render(surface("page", "page"));
+    await settle();
     const body = shownEditor();
     const { editor } = body;
     await type(editor, 1 + "Hello".length, " world");

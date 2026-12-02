@@ -46,7 +46,7 @@ export const ACTION_HEADERS = {
 export const EDITOR = ".content-editor.ProseMirror";
 export const ACTIVE_EDITOR = `${EDITOR}:not([hidden] *)`;
 
-const READ_RETRIES = 3;
+export const READ_RETRIES = 3;
 
 export async function getActionResponse(
   page: Page,
@@ -67,6 +67,7 @@ export async function readAppState<T>(
 ): Promise<T | null> {
   const response = await page.request.get(
     `/_agent-native/application-state/${encodeURIComponent(key)}`,
+    { maxRetries: READ_RETRIES },
   );
   const body = await response.text();
   expect(
@@ -165,6 +166,7 @@ export async function signInAccount(
   }
   const session = await request.get(SESSION_PATH, {
     headers: { Accept: "application/json" },
+    maxRetries: READ_RETRIES,
   });
   if (session.ok())
     result.sessionEmail = ((await session.json()) as { email?: string }).email;
@@ -188,6 +190,7 @@ export async function presentUiCapability(page: Page): Promise<void> {
     headers: {
       Origin: new URL(test.info().project.use.baseURL ?? page.url()).origin,
     },
+    maxRetries: READ_RETRIES,
   });
   expect(response.ok(), `ui-capability (${response.status()})`).toBe(true);
 }
@@ -228,6 +231,7 @@ export async function postUiAction(
       ...ACTION_HEADERS,
       Origin: new URL(test.info().project.use.baseURL ?? page.url()).origin,
     },
+    maxRetries: READ_RETRIES,
   });
   expect(
     capability.ok(),
@@ -1528,7 +1532,9 @@ function readSharedConnector(): SharedConnector | null {
 }
 
 async function activeMcpTokenIds(page: Page): Promise<Set<string>> {
-  const response = await page.request.get(MCP_TOKENS_PATH);
+  const response = await page.request.get(MCP_TOKENS_PATH, {
+    maxRetries: READ_RETRIES,
+  });
   const text = await response.text();
   expect(response.ok(), `MCP token list (${response.status()}): ${text}`).toBe(
     true,

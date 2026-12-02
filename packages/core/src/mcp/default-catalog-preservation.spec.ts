@@ -116,12 +116,12 @@ describe("default template catalogs when organization tools opt in", () => {
     expect(implicit.map((app) => app.appId)).toEqual([]);
   });
 
-  it(
-    "keeps Brain's existing default catalog when its policy is explicit",
-    async () => {
-      const brain = apps.find((app) => app.appId === "brain");
-      const surface = brain?.surfaces[0];
-      if (!surface) throw new Error("Brain catalog surface is missing");
+  it.each(["brain", "clips"])(
+    "keeps %s's existing default catalog when its policy is explicit",
+    async (appId) => {
+      const app = apps.find((candidate) => candidate.appId === appId);
+      const surface = app?.surfaces[0];
+      if (!surface) throw new Error(`${appId} catalog surface is missing`);
       const config = surface.config;
       const { connectorCatalog: _catalog, ...implicit } = config;
       vi.stubEnv("AGENT_MODE", "production");

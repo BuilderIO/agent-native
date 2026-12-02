@@ -524,3 +524,32 @@ it("opens on the screen header with its route and has no tab row; the URL field 
     ),
   ).not.toBeNull();
 });
+
+it("hides the page source without a local app connection", () => {
+  renderUrlInspector({
+    onScreenSourceChange: vi.fn(),
+    selectedScreenSource: { sourceType: "static" },
+    localhostConnections: [],
+  });
+
+  expect(container.textContent).not.toContain("editPanel.screenSource.title");
+});
+
+it("keeps the page source for a URL page without a connection", () => {
+  renderUrlInspector({
+    onScreenSourceChange: vi.fn(),
+    localhostConnections: [],
+  });
+
+  expect(container.textContent).toContain("editPanel.screenSource.title");
+});
+
+it("shows the page source when a local app is connected", () => {
+  renderUrlInspector({
+    onScreenSourceChange: vi.fn(),
+    selectedScreenSource: { sourceType: "static" },
+    localhostConnections: [{ id: "localhost-1", name: "Local app" }],
+  });
+
+  expect(container.textContent).toContain("editPanel.screenSource.title");
+});

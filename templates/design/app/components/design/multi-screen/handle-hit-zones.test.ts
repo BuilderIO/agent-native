@@ -54,6 +54,17 @@ describe("getEdgeHandleHitGeometry", () => {
     expect(geometry.outwardOffset).toBe(-28);
   });
 
+  it("keeps an unselected edge outside the first paragraph at fit zoom", () => {
+    const { thickness, outwardOffset } = getEdgeHandleHitGeometry(
+      4,
+      900,
+      undefined,
+      EDGE_HANDLE_HIT_INWARD_PX,
+    );
+    expect(thickness + outwardOffset).toBe(7);
+    expect(outwardOffset).toBe(-28);
+  });
+
   it("clamps only the inward reach on small frames at low zoom", () => {
     const geometry = getEdgeHandleHitGeometry(4, 44);
     expect(geometry.outwardOffset).toBe(-28);

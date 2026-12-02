@@ -130,6 +130,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.summaryExpired":
     "尚未显示摘要。你可以重试，但智能体可能仍在处理中。",
   "onboarding.back": "返回",
+  "onboarding.authSocialSignInLabel": "在主机上配置社交登录",
+  "onboarding.authSocialSignInDescription":
+    "为 Google 登录设置 GOOGLE_SIGN_IN_CLIENT_ID 和 GOOGLE_SIGN_IN_CLIENT_SECRET，或设置 GOOGLE_CLIENT_ID 和 GOOGLE_CLIENT_SECRET。为 GitHub 登录设置 GITHUB_CLIENT_ID 和 GITHUB_CLIENT_SECRET。",
   "onboarding.chooseRole": "选择你的角色",
   "onboarding.customizeRole": "让我们为你定制体验。",
   "onboarding.roleQuestion": "哪一项最符合你的角色？",
@@ -3404,8 +3407,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.modelDescription.auto": "使用默认模型",
   "composer.modelDescription.claude-opus-5-5":
     "最强的 Claude 模型，适合复杂工作",
-  "composer.modelDescription.gpt-6-1-sol": "最强的 GPT 模型，适合复杂推理",
-  "composer.modelDescription.gemini-3-1-pro":
+  "composer.modelDescription.gpt-6-2-sol": "最强的 GPT 模型，适合复杂推理",
+  "composer.modelDescription.gemini-4-carbon":
     "最强的 Gemini 模型，适合复杂工作",
   "composer.modelDescription.claude-sonnet-5-5": "速度与能力均衡，适合日常工作",
   "composer.modelDescription.gpt-5-6-terra":
@@ -3414,7 +3417,7 @@ const messages: ToolkitAgentChatTranslation = {
     "最快的 Claude 模型，适合快速任务",
   "composer.modelDescription.gpt-6-luna":
     "快速、低成本的 GPT 模型，适合日常任务",
-  "composer.modelDescription.gemini-3-8-flash":
+  "composer.modelDescription.gemini-4-hydrogen":
     "快速的 Gemini 模型，适合日常任务",
   "composer.modelDescription.gpt-5-4-mini": "小型低成本 GPT 模型",
   "composer.modelDescription.gpt-5-1-codex-mini": "针对编程调优的小型 GPT 模型",

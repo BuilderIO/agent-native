@@ -169,6 +169,29 @@ describe("FileStorageSetupPopover", () => {
     }
   });
 
+  it("opens beside a small anchor when the host asks for the left side", () => {
+    const anchor = document.createElement("button");
+    container.appendChild(anchor);
+
+    act(() => {
+      root.render(
+        <FileStorageSetupPopover
+          open
+          onOpenChange={vi.fn()}
+          anchorRef={{ current: anchor }}
+          side="left"
+          status="missing"
+        />,
+      );
+    });
+
+    expect(
+      container
+        .querySelector('[aria-label="Connect storage to upload files"]')
+        ?.getAttribute("side"),
+    ).toBe("left");
+  });
+
   it("closes the storage popover immediately when Builder setup is canceled", () => {
     const cancel = vi.fn();
     setupMocks.connectFlow = {

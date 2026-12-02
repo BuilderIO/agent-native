@@ -437,7 +437,7 @@ export function captureSessionMessage(status: {
       return `Capture ${id} stopped and its Clip is being saved. Poll get-capture-session until state is "complete" and mediaReady is true.`;
     case "complete":
       if (status.mediaReady)
-        return `Capture ${id} is complete and Clip ${recordingId ?? "(unknown)"} is ready. ${REARM_NEXT}`;
+        return `Capture ${id} is complete and Clip ${recordingId ?? "(unknown)"} is ready. Read its frames around a marker with get-recording-frames (timeline "source"). ${REARM_NEXT}`;
       return `Capture ${id} is complete and Clip ${recordingId ?? "(unknown)"} is still processing (${status.mediaStatus ?? "status unknown"}). Poll get-capture-session until mediaReady is true.`;
     case "failed":
       return `Capture ${id} failed: ${asSentence(status.error ?? "no reason was given")} If the person's browser still shows a recording, ask them to stop it. ${REARM_NEXT}`;
@@ -507,6 +507,32 @@ export async function getCaptureSession(id: string) {
       mediaProblem,
     }),
   };
+}
+
+export async function findRecordingCaptureMarker(
+  recordingId: string,
+  ownerEmail: string,
+  markerId: string,
+) {
+  const rows = await getDb()
+    .select({
+      id: markers.id,
+      label: markers.label,
+      kind: markers.kind,
+      mediaTimeMs: markers.mediaTimeMs,
+      uncertaintyMs: markers.uncertaintyMs,
+    })
+    .from(markers)
+    .innerJoin(sessions, eq(markers.sessionId, sessions.id))
+    .where(
+      and(
+        eq(markers.id, markerId),
+        eq(sessions.recordingId, recordingId),
+        eq(sessions.ownerEmail, ownerEmail),
+      ),
+    )
+    .limit(1);
+  return rows.length > 0 ? rows[0] : undefined;
 }
 
 export async function stopCapture(id: string) {

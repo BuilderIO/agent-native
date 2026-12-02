@@ -547,3 +547,162 @@ test.describe("interaction: overview canvas and cross-boundary interactions", ()
     expect((await app.savedNodes(id)).has("chip")).toBe(false);
   });
 });
+
+async function openBoardRectangle(app: App) {
+  const id = await app.seed(EMPTY_SCREEN);
+  const fileId = await placeScreenAtOrigin(app, id);
+  await app.open(id);
+  await zoomTo25(app);
+  const origin = await screenOrigin(app, fileId);
+  await app.page.keyboard.press("r");
+  await app.page.mouse.click(origin.x - 120, origin.y + 100);
+  await app.settled();
+  const rect = [...(await app.savedNodes(id, BOARD)).values()].find(
+    (node) => node.attrs["data-an-primitive"] === "rectangle",
+  );
+  if (!rect) throw new Error("The board rectangle was not saved");
+  await app.page.keyboard.press("v");
+  await app.page.mouse.click(origin.x - 145, origin.y + 65);
+  await app.settled();
+  return { id, rect, center: await centreOf(boardNode(app, rect.id)) };
+}
+
+async function verifyFreshBoardDrag(app: App, id: string, rect: SavedNode) {
+  const saved = async () =>
+    styleOf((await app.savedNodes(id, BOARD)).get(rect.id));
+  const original = styleOf(rect);
+  await expect.poll(saved).toEqual(original);
+  await dragBy(app, await centreOf(boardNode(app, rect.id)), 12, 8);
+  const moved = {
+    ...original,
+    left: `${px(original.left) + 48}px`,
+    top: `${px(original.top) + 32}px`,
+  };
+  await expect.poll(saved).toEqual(moved);
+  await app.page.keyboard.press(`${MOD}+z`);
+  await expect.poll(saved).toEqual(original);
+  await app.page.keyboard.press(`${MOD}+Shift+z`);
+  await expect.poll(saved).toEqual(moved);
+}
+
+test("losing pointer capture finishes a held board marquee before the next drag", async ({
+  app,
+  page,
+}) => {
+  const { id, rect, center } = await openBoardRectangle(app);
+  const board = page
+    .locator("[data-board-surface-layer] iframe")
+    .contentFrame();
+  const shield = board.locator('[data-agent-native-edit-overlay="shield"]');
+  const marquee = board.locator(
+    '[data-agent-native-edit-overlay="marquee-selection"]',
+  );
+  await shield.evaluate((element) => {
+    for (const type of ["gotpointercapture", "lostpointercapture"]) {
+      element.addEventListener(
+        type,
+        (event) => {
+          if (event instanceof PointerEvent && event.isTrusted) {
+            element.setAttribute("data-qa-" + type, String(event.pointerId));
+          }
+        },
+        { once: true },
+      );
+    }
+  });
+  await page.mouse.move(center.x - 25, center.y - 22);
+  await page.mouse.down();
+  try {
+    await page.mouse.move(center.x + 7, center.y + 8, { steps: 8 });
+    await expect(marquee).toBeVisible();
+    const pointerId = await shield.evaluate((element) => {
+      const pointer = element.getAttribute("data-qa-gotpointercapture");
+      if (pointer === null || !element.hasPointerCapture(Number(pointer)))
+        throw new Error("The board marquee has no captured pointer");
+      element.releasePointerCapture(Number(pointer));
+      return pointer;
+    });
+    await page.mouse.move(center.x + 8, center.y + 9);
+    await expect(shield).toHaveAttribute(
+      "data-qa-lostpointercapture",
+      pointerId,
+    );
+    await expect(marquee).toBeHidden();
+    await page.mouse.move(center.x + 28, center.y + 15);
+    await expect(marquee).toBeHidden();
+  } finally {
+    await page.mouse.up();
+  }
+  await verifyFreshBoardDrag(app, id, rect);
+});
+
+test(
+  "losing application focus cancels the active board rectangle drag",
+  { tag: "@native-window-focus" },
+  async ({ app, page, context }) => {
+    const other = await context.newPage();
+    try {
+      await other.setContent("<button>Other document</button>");
+      await page.bringToFront();
+      const { id, rect, center } = await openBoardRectangle(app);
+      const editorInput = await context.newCDPSession(page);
+      const otherInput = await context.newCDPSession(other);
+      for (const session of [editorInput, otherInput]) {
+        await session.send("Emulation.setFocusEmulationEnabled", {
+          enabled: false,
+        });
+      }
+      await page.evaluate(() => {
+        window.addEventListener(
+          "blur",
+          (event) => {
+            if (event.isTrusted && !document.hasFocus())
+              document.body.setAttribute("data-qa-window-blurred", "true");
+          },
+          { once: true },
+        );
+      });
+      await page.mouse.move(center.x, center.y);
+      await editorInput.send("Input.dispatchMouseEvent", {
+        type: "mousePressed",
+        ...center,
+        button: "left",
+        buttons: 1,
+        clickCount: 1,
+      });
+      for (let step = 1; step <= 8; step++) {
+        await editorInput.send("Input.dispatchMouseEvent", {
+          type: "mouseMoved",
+          x: center.x + (20 * step) / 8,
+          y: center.y + (5 * step) / 8,
+          button: "left",
+          buttons: 1,
+        });
+      }
+      const node = boardNode(app, rect.id);
+      await expect
+        .poll(() => centreOf(node))
+        .toEqual({ x: center.x + 20, y: center.y + 5 });
+      await other.bringToFront();
+      await other.locator("button").focus();
+      await expect(page.locator("body")).toHaveAttribute(
+        "data-qa-window-blurred",
+        "true",
+      );
+      await otherInput.send("Input.dispatchMouseEvent", {
+        type: "mouseReleased",
+        x: 12,
+        y: 10,
+        button: "left",
+        buttons: 0,
+        clickCount: 1,
+      });
+      await page.bringToFront();
+      await page.mouse.move(center.x + 28, center.y + 15);
+      await expect.poll(() => centreOf(node)).toEqual(center);
+      await verifyFreshBoardDrag(app, id, rect);
+    } finally {
+      await other.close();
+    }
+  },
+);
