@@ -153,6 +153,7 @@ describe("TwitterAPI.io client", () => {
         bookmarks: 4,
       },
     });
+    // oracle-change: the client moved from X API v2 to TwitterAPI.io, so assertions on X's partial-error bodies, note_post and since_id ranges no longer apply
     expect(parseXPost(rawPost("5", { viewCount: null }))).toBeNull();
     expect(parseXPost(rawPost("5", { id: 5 }))).toBeNull();
   });
