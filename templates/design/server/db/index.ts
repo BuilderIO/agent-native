@@ -50,6 +50,18 @@ registerIdentityColumns([
     reason:
       "Rekeying keeps who captured each frame attributed after an email change; captures remain as the frame's Refresh history when a member leaves.",
   },
+  {
+    table: "design_app_previews",
+    column: "created_by",
+    emailChange: "rekey",
+    offboard: "retain",
+    orgScope: {
+      column: "design_id",
+      references: { table: "designs", column: "id", orgColumn: "org_id" },
+    },
+    reason:
+      "Rekeying keeps who shared each preview attributed after an email change; previews stay as the design's share history when a member leaves.",
+  },
 ]);
 
 registerShareableResource({

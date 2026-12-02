@@ -277,6 +277,7 @@ import {
   BUILDER_OAUTH_SCOPE,
   builderOAuthScopeFor,
   canRoleConnectPersonalBuilder,
+  BUILDER_DESIGN_CLIENT_INFORMATION,
   deleteBuilderOAuthSession,
   exchangeBuilderOAuthAuthorization,
   getBuilderOAuthGrants,
@@ -716,6 +717,13 @@ const BUILDER_WRITE_REFUSALS: Record<CredentialWriteRefusal, string> = {
   org_already_connected: BUILDER_ORG_ALREADY_CONNECTED,
   org_reconnect_by_login: BUILDER_ORG_RECONNECT_BY_LOGIN,
 };
+
+async function isDesignStudioAccount(userEmail: string): Promise<boolean> {
+  return (
+    getBuilderSignupTrackingIdentity().agentNativeApp === "design" &&
+    (await evaluateFeatureFlagStrict(AN_STUDIO_FLAG.key, { userEmail }))
+  );
+}
 
 /**
  * Where a new Builder.io account from account activation is stored, or why it
@@ -3550,12 +3558,7 @@ export function createCoreRoutesPlugin(
         };
       },
 
-      isHeadless: async (session) =>
-        getBuilderSignupTrackingIdentity().agentNativeApp === "design" &&
-        (await evaluateFeatureFlagStrict(
-          AN_STUDIO_FLAG.key,
-          { userEmail: session.email },
-        )),
+      isHeadless: (session) => isDesignStudioAccount(session.email),
       needsHeadlessRegrant: async (session) => {
         if (await getSetting("builder-disconnected")) return false;
         try {
@@ -5148,6 +5151,21 @@ export function createCoreRoutesPlugin(
               "org_authorization_required",
             );
           }
+          let useDesignClient = false;
+          try {
+            useDesignClient =
+              (await isDesignStudioAccount(ownerEmail)) &&
+              (await getBuilderSignupConnectError(
+                event,
+                ownerContext.session?.userId,
+              )) !== undefined;
+          } catch (err) {
+            // coercion-ok: an unreadable flag or record falls back to the standard client, which connects any account.
+            console.error(
+              "[builder] Could not read the Design sign-in state; connecting with the standard client:",
+              err instanceof Error ? err.message : String(err),
+            );
+          }
           // The standard OAuth client discovers Builder's protected-resource
           // metadata, dynamically registers, and creates its S256 verifier.
           // Persist that opaque protocol state encrypted and consume it once.
@@ -5158,6 +5176,9 @@ export function createCoreRoutesPlugin(
               ownerEmail,
               redirectUri: callbackUrl,
               state,
+              ...(useDesignClient
+                ? { clientInformation: BUILDER_DESIGN_CLIENT_INFORMATION }
+                : {}),
             });
             oauthFlow = started.pending;
             authorizationUrl = withBuilderConnectTrackingParams(

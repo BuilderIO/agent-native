@@ -224,6 +224,8 @@ export function renderSingleScreenCanvas({
   } = editorEditCommands;
   const {
     responsiveInteractActive,
+    interactLocationEnabled,
+    interactRoutePathFor,
     interactZoom,
     interactPreviewSize,
     previewColorScheme,
@@ -342,13 +344,23 @@ export function renderSingleScreenCanvas({
         deviceFrame={deviceFrame}
         sourceType={activeCanvasSourceType}
         previewUrlOverride={
-          !activeScreenSnapshotOnly && activeCanvasSourceType === "localhost"
-            ? previewUrlAtLiveRoute(
-                activeScreenPreviewUrl ?? undefined,
-                liveRoutePathsByScreenIdRef.current[activeFile.id],
-              )
-            : undefined
+          activeScreenSnapshotOnly
+            ? undefined
+            : activeCanvasSourceType === "localhost"
+              ? previewUrlAtLiveRoute(
+                  activeScreenPreviewUrl ?? undefined,
+                  liveRoutePathsByScreenIdRef.current[activeFile.id],
+                )
+              : interactLocationEnabled &&
+                  responsiveInteractActive &&
+                  activeCanvasSourceType === "fusion"
+                ? previewUrlAtLiveRoute(
+                    activeScreenPreviewUrl ?? undefined,
+                    interactRoutePathFor(activeFile.id),
+                  )
+                : undefined
         }
+        reportRouteInInteract={interactLocationEnabled}
         previewUrlSourceKey={`${activeFile.id}:${activeScreenPreviewUrl ?? ""}`}
         bridgeUrl={activeScreenBridgeUrl}
         connectionId={

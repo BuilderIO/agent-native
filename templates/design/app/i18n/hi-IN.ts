@@ -2677,6 +2677,13 @@ export default {
     teamDesign: "टीम - Design",
     visualEdit: "विजुअल एडिट - Design",
   },
+  appPreview: {
+    desktopOnly: "डेस्कटॉप पर देखना सबसे अच्छा है",
+    starting: "ऐप शुरू हो रहा है",
+    inviteRequired: "यह पूर्वावलोकन खोलने के लिए आमंत्रण चाहिए",
+    failed: "यह पूर्वावलोकन नहीं खुल सका",
+    frameTitle: "ऐप पूर्वावलोकन",
+  },
   review: {
     comments: "टिप्पणियाँ",
     commentsTab: "टिप्पणियाँ · {{count}}",

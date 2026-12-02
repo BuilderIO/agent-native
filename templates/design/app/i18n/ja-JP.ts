@@ -2730,6 +2730,13 @@ export default {
     teamDesign: "チーム - Design",
     visualEdit: "ビジュアル編集 - Design",
   },
+  appPreview: {
+    desktopOnly: "デスクトップでの表示を推奨します",
+    starting: "アプリを起動しています",
+    inviteRequired: "このプレビューを開くには招待が必要です",
+    failed: "このプレビューを開けませんでした",
+    frameTitle: "アプリのプレビュー",
+  },
   review: {
     comments: "コメント",
     commentsTab: "コメント · {{count}}",

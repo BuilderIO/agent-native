@@ -380,6 +380,25 @@ export const designFrameCaptures = table(
   ],
 );
 
+export const designAppPreviews = table(
+  "design_app_previews",
+  {
+    id: text("id").primaryKey(),
+    designId: text("design_id")
+      .notNull()
+      .references(() => designs.id, { onDelete: "cascade" }),
+    projectId: text("project_id").notNull(),
+    branchName: text("branch_name").notNull(),
+    branchId: text("branch_id").notNull(),
+    commitHash: text("commit_hash").notNull(),
+    createdBy: text("created_by").notNull(),
+    createdAt: text("created_at").notNull(),
+  },
+  (row) => [
+    index("design_app_previews_design_idx").on(row.designId, row.createdAt),
+  ],
+);
+
 export const designReviewSnapshot = table("design_review_snapshot", {
   id: text("id").primaryKey(),
   designId: text("design_id").notNull(),

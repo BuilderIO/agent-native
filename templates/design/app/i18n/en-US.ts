@@ -2635,6 +2635,13 @@ export default {
     teamDesign: "Team - Design",
     visualEdit: "Visual Edit - Design",
   },
+  appPreview: {
+    desktopOnly: "Best viewed on desktop",
+    starting: "Starting the app",
+    inviteRequired: "You need an invite to open this preview",
+    failed: "Couldn't open this preview",
+    frameTitle: "App preview",
+  },
   review: {
     comments: "Comments",
     commentsTab: "Comments · {{count}}",
