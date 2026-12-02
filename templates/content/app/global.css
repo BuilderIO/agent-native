@@ -3398,6 +3398,11 @@ button.discussion-subject-quote:hover {
   );
   max-height: calc(var(--radix-popover-content-available-height) - 0.5rem);
 }
+.database-cell-comment-card:focus-visible {
+  border-radius: 0.75rem;
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
 /* Threads taller than the room scroll rather than run off the screen. Only
    then, since scrolling clips the cards' shadows. */
 .database-cell-comment-card[data-overflowing] {
