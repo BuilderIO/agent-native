@@ -27,6 +27,10 @@ export const onboardingConfig = z.object({
     env: "BUILDER_HEADLESS_AUTH_SECRET",
     doc: "Secret that signs headless Builder authorization requests for Design signups. At least 32 characters; the flagged path is off without it.",
   }),
+  anStudioBuilderAccount: z.string().email().optional().meta({
+    env: "AN_STUDIO_BUILDER_ACCOUNT",
+    doc: "Email of the AN account whose Builder OAuth grant is the AN Studio service account. AN Studio Fusion calls are off without it.",
+  }),
   firstRunCreditsExperiment: z.enum(["v1", "v2"]).default("v1"),
   firstRunCreditsExperimentOverride: z.literal("v1").optional().meta({
     env: "FIRST_RUN_CREDITS_EXPERIMENT",

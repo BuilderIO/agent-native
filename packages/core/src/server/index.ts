@@ -815,6 +815,7 @@ export {
   BUILDER_PUBLISH_MCP_RESOURCE,
   canAuthorizeBuilderApiRequest,
   hasBuilderApiCredentialCustody,
+  hasStoredBuilderApiOAuthGrant,
   resolveBuilderApiAuthorization,
   resolveBuilderLegacyRequestAuthorization,
   resolveBuilderRequestAuthorization,
@@ -947,6 +948,12 @@ export {
   type EnsureFusionContainerResult,
   type SendFusionMessageResult,
 } from "./fusion-app.js";
+export {
+  getAnStudioServiceAccountEmail,
+  refreshAnStudioServiceAccount,
+  registerAnStudioServiceAccountRefresh,
+  runAsAnStudioServiceAccount,
+} from "./an-studio-service-account.js";
 
 export {
   sendEmail,

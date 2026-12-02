@@ -1,12 +1,15 @@
 import { fail } from "@agent-native/core/action";
-import { resolveOrgIdForEmail } from "@agent-native/core/org";
-import { getBuilderCreditUsage } from "@agent-native/core/server";
 import {
-  getRequestUserEmail,
-  runWithRequestContext,
-} from "@agent-native/core/server/request-context";
+  getBuilderCreditUsage,
+  runAsAnStudioServiceAccount,
+} from "@agent-native/core/server";
+import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { assertAccess } from "@agent-native/core/sharing";
 
+import {
+  recordAnStudioAccount,
+  serviceAccountUserId,
+} from "./an-studio-account.js";
 import { isAnStudioEnabled } from "./an-studio.js";
 
 export const CREDITS_EXHAUSTED_CODE = "credits_exhausted";
@@ -31,12 +34,12 @@ export async function withOwnerBuilderAccess<T>(
   const caller = getRequestUserEmail();
   if (!caller) fail("Not signed in", { statusCode: 401 });
   const { ownerEmail } = access.resource;
-  if (caller.toLowerCase() === ownerEmail.toLowerCase()) return fn(caller);
-  const orgId = await resolveOrgIdForEmail(ownerEmail);
-  return runWithRequestContext(
-    { userEmail: ownerEmail, ...(orgId ? { orgId } : {}) },
-    () => fn(caller),
-  );
+  if (caller.toLowerCase() === ownerEmail.toLowerCase()) {
+    await recordAnStudioAccount();
+  }
+  const anUserId = await serviceAccountUserId(ownerEmail);
+  if (!anUserId) return fn(caller);
+  return runAsAnStudioServiceAccount(anUserId, () => fn(caller));
 }
 
 export async function assertOwnerCredits(): Promise<void> {

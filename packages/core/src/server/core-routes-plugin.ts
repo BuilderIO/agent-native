@@ -267,6 +267,7 @@ import {
   type BuilderRelayCredentials,
   type BuilderPreviewRelayState,
 } from "./builder-browser.js";
+import { getAnStudioServiceAccountEmail } from "./an-studio-service-account.js";
 import { createBuilderDesktopMessagesHandler } from "./builder-desktop-messages-route.js";
 import {
   authorizeBuilderHeadless,
@@ -282,6 +283,7 @@ import {
   exchangeBuilderOAuthAuthorization,
   getBuilderOAuthGrants,
   getBuilderOAuthSession,
+  AN_STUDIO_SERVICE_ACCOUNT_SCOPES,
   getBuilderOAuthStoredScope,
   hasOwnStoredBuilderOAuthGrantForUse,
   hasUsableBuilderOAuthSessionForReadiness,
@@ -5178,6 +5180,10 @@ export function createCoreRoutesPlugin(
               state,
               ...(useDesignClient
                 ? { clientInformation: BUILDER_DESIGN_CLIENT_INFORMATION }
+                : {}),
+              ...(ownerEmail.toLowerCase() ===
+              getAnStudioServiceAccountEmail()?.toLowerCase()
+                ? { scopes: AN_STUDIO_SERVICE_ACCOUNT_SCOPES }
                 : {}),
             });
             oauthFlow = started.pending;
