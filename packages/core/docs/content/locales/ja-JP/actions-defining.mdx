@@ -428,7 +428,7 @@ const reply = useActionMutation("reply-to-email", {
 });
 ```
 
-予期しないサーバー障害 (`action_execution_failed`)、5xx レスポンス、ネットワーク切断、プロキシーの HTML エラー ページ、素のステータス行は、UI が誤って表示してしまう文字列ではなく `undefined` を返します。必ず自前の文言と組み合わせてください。
+予期しないサーバー障害 (`action_execution_failed`)、5xx レスポンス、ネットワーク切断、プロキシーの HTML や JSON エラー、素のステータス行は、サーバーやプロキシーのテキストをアクションが書いたメッセージとして公開することはありません。これらに該当する既知のカタログ メッセージがない場合、`actionErrorMessage()` は渡したフォールバックを返し、フォールバックがなければ `undefined` を返します。必ず自前の文言と組み合わせてください。
 
 ### 各 throw が生成するもの {#failure-shapes}
 

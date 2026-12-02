@@ -423,7 +423,7 @@ const reply = useActionMutation("reply-to-email", {
 });
 ```
 
-意外的服务器故障（`action_execution_failed`）、5xx 响应、网络中断、代理返回的 HTML 错误页以及单纯的状态行都会返回 `undefined`，而不是一段 UI 会误显示的字符串。请始终搭配你自己的文案使用。
+意外的服务器故障（`action_execution_failed`）、5xx 响应、网络中断、代理返回的 HTML 或 JSON 错误以及单纯的状态行，都不会把服务器或代理的文本当作 action 编写的消息暴露出来。若它们没有已知的目录消息，`actionErrorMessage()` 会返回你传入的 fallback，未传入时返回 `undefined`。请始终搭配你自己的文案使用。
 
 ### 每种抛出产生什么 {#failure-shapes}
 

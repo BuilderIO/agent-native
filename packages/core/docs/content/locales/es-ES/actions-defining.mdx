@@ -428,7 +428,7 @@ const reply = useActionMutation("reply-to-email", {
 });
 ```
 
-Un fallo inesperado del servidor (`action_execution_failed`), una respuesta 5xx, un corte de red, una página de error HTML de un proxy y una simple línea de estado devuelven `undefined` en lugar de una cadena que una UI mostraría por error. Combínala siempre con tus propios textos.
+Un fallo inesperado del servidor (`action_execution_failed`), una respuesta 5xx, un corte de red, un error HTML o JSON de un proxy y una simple línea de estado nunca exponen texto del servidor o del proxy como mensaje escrito por la acción. Si no existe un mensaje de catálogo conocido para ellos, `actionErrorMessage()` devuelve tu fallback, o `undefined` si no pasas ninguno. Combínala siempre con tus propios textos.
 
 ### Qué produce cada lanzamiento {#failure-shapes}
 

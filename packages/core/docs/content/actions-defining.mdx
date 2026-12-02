@@ -428,7 +428,7 @@ const reply = useActionMutation("reply-to-email", {
 });
 ```
 
-An unexpected server failure (`action_execution_failed`), a 5xx response, a network drop, a proxy's HTML error page, and a bare status line return `undefined` rather than a string a UI would show by mistake. Always pair it with your own copy.
+An unexpected server failure (`action_execution_failed`), a 5xx response, a network drop, a proxy's HTML or JSON error, and a bare status line never expose server or proxy text as an authored action message. When no known catalog message exists for them, `actionErrorMessage()` returns your fallback, or `undefined` if you pass none. Always pair it with your own copy.
 
 ### What each throw produces {#failure-shapes}
 
