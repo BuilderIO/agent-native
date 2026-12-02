@@ -914,6 +914,12 @@ export default {
     kindBuild: "بناء",
     kindInteractChat: "دردشة Interact",
     kindReject: "تراجع",
+    outsideSelection_zero: "لم يغيّر الوكيل أي ملفات ({{count}}) خارج تحديدك",
+    outsideSelection_one: "غيّر الوكيل ملفًا واحدًا ({{count}}) خارج تحديدك",
+    outsideSelection_two: "غيّر الوكيل ملفين ({{count}}) خارج تحديدك",
+    outsideSelection_few: "غيّر الوكيل {{count}} ملفات خارج تحديدك",
+    outsideSelection_many: "غيّر الوكيل {{count}} ملفًا خارج تحديدك",
+    outsideSelection_other: "غيّر الوكيل {{count}} ملف خارج تحديدك",
   },
   designEditor: {
     standaloneHtmlDescription:
@@ -1460,6 +1466,9 @@ export default {
       discard: "تجاهل",
       textFromData: "هذا النص يأتي من البيانات. اطلب من الوكيل تغييره.",
       askAgent: "اسأل الوكيل",
+      turnTitle: "هل تريد بناء تغييراتك قبل سؤال الوكيل؟",
+      turnDescription: "تغييرات ليست في كود التطبيق بعد: {{count}}.",
+      cancel: "إلغاء",
     },
     signUpToSave: "سجل",
     signUpToSaveDescription:

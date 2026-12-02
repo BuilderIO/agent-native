@@ -931,6 +931,12 @@ export default {
     kindBuild: "Build",
     kindInteractChat: "Chat Interact",
     kindReject: "Annuler",
+    outsideSelection_one:
+      "L'agent a modifié {{count}} fichier en dehors de votre sélection",
+    outsideSelection_many:
+      "L'agent a modifié {{count}} fichiers en dehors de votre sélection",
+    outsideSelection_other:
+      "L'agent a modifié {{count}} fichiers en dehors de votre sélection",
   },
   designEditor: {
     standaloneHtmlDescription:
@@ -1505,6 +1511,10 @@ export default {
       textFromData:
         "Ce texte provient de données. Demandez à l'agent de le modifier.",
       askAgent: "Demander à l'agent",
+      turnTitle: "Construire vos modifications avant de solliciter l'agent ?",
+      turnDescription:
+        "Modifications pas encore dans le code de l'app : {{count}}.",
+      cancel: "Annuler",
     },
     signUpToSave: "S'inscrire",
     signUpToSaveDescription:

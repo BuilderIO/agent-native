@@ -1,6 +1,7 @@
 import { useActionQuery } from "@agent-native/core/client/hooks";
+import { registerBeforeAgentTurnGate } from "@agent-native/core/client/navigation";
 import type { AppEventProperties } from "@shared/app-events";
-import { useState, useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useParams } from "react-router";
 
 import { useCanvasImagesReady } from "@/components/design/design-canvas/canvas-image-sources";
@@ -323,11 +324,35 @@ function DesignEditor() {
       trackAppEventRelay("app_review_commented", { role, surface });
   }, [designRole?.role, editorLiveEditsAndPresence.anStudioEnabled]);
   const [switchTarget, setSwitchTarget] = useState<EditorMode | null>(null);
+  const [turnResolver, setTurnResolver] = useState<
+    ((go: boolean) => void) | null
+  >(null);
+  const pendingCount = useRef(0);
+  pendingCount.current = pendingChanges.changes.length;
+  const anStudioOn = editorLiveEditsAndPresence.anStudioEnabled;
+  useEffect(() => {
+    if (!anStudioOn) return;
+    let waiting: ((go: boolean) => void) | null = null;
+    const unregister = registerBeforeAgentTurnGate(() => {
+      if (pendingCount.current === 0) return true;
+      waiting?.(false);
+      return new Promise<boolean>((resolve) => {
+        waiting = resolve;
+        setTurnResolver(() => resolve);
+      });
+    });
+    return () => {
+      unregister();
+      waiting?.(false);
+    };
+  }, [anStudioOn]);
   const view = renderDesignEditorView({
     canvasImagesReady,
     pendingChanges,
     switchTarget,
     setSwitchTarget,
+    turnResolver,
+    setTurnResolver,
     editorCore,
     editorHistory,
     editorGenerationAndAccess,

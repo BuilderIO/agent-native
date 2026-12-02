@@ -1083,6 +1083,7 @@ export default {
     kindBuild: "建置",
     kindInteractChat: "Interact 聊天",
     kindReject: "復原",
+    outsideSelection_other: "代理變更了所選範圍之外的 {{count}} 個檔案",
   },
   designEditor: {
     standaloneHtmlDescription: "一個 HTML 檔案；外部資源可能需要網路連線。",
@@ -1652,6 +1653,9 @@ export default {
       discard: "捨棄",
       textFromData: "此文字來自資料。請讓代理來修改。",
       askAgent: "詢問代理",
+      turnTitle: "詢問代理之前先建置你的變更？",
+      turnDescription: "尚未進入應用程式程式碼的變更：{{count}} 項。",
+      cancel: "取消",
     },
     signUpToSave: "註冊",
     signUpToSaveDescription: "登入即可儲存這個設計的可編輯副本。",

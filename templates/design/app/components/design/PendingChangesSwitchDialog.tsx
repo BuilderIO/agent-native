@@ -18,6 +18,7 @@ export function PendingChangesSwitchDialog({
   open,
   designId,
   count,
+  beforeTurn = false,
   onStay,
   onDiscard,
   onBuilt,
@@ -25,6 +26,7 @@ export function PendingChangesSwitchDialog({
   open: boolean;
   designId: string;
   count: number;
+  beforeTurn?: boolean;
   onStay: () => void;
   onDiscard: () => void;
   onBuilt: () => void;
@@ -36,15 +38,28 @@ export function PendingChangesSwitchDialog({
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>
-            {t("designEditor.build.switchTitle")}
+            {t(
+              beforeTurn
+                ? "designEditor.build.turnTitle"
+                : "designEditor.build.switchTitle",
+            )}
           </AlertDialogTitle>
           <AlertDialogDescription>
-            {t("designEditor.build.switchDescription", { count })}
+            {t(
+              beforeTurn
+                ? "designEditor.build.turnDescription"
+                : "designEditor.build.switchDescription",
+              { count },
+            )}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel disabled={build.isPending} onClick={onStay}>
-            {t("designEditor.build.stay")}
+            {t(
+              beforeTurn
+                ? "designEditor.build.cancel"
+                : "designEditor.build.stay",
+            )}
           </AlertDialogCancel>
           <Button
             variant="outline"

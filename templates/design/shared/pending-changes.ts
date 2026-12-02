@@ -10,6 +10,7 @@ import {
   JUST_THIS_ONE_ATTRIBUTE,
   type EditIntent,
 } from "./code-layer.js";
+import { normalizePath, samePath } from "./file-paths.js";
 import { itemAt } from "./item-at.js";
 
 export interface PendingChange {
@@ -417,4 +418,14 @@ export function reapplyChange(
     }
   }
   return applied ? content : null;
+}
+
+export function filesOutsideSelection(
+  changedFiles: readonly string[],
+  selectedFile: string,
+): string[] {
+  const selected = normalizePath(selectedFile);
+  return changedFiles.filter(
+    (file) => !samePath(normalizePath(file), selected),
+  );
 }

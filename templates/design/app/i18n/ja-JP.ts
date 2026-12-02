@@ -926,6 +926,8 @@ export default {
     kindBuild: "ビルド",
     kindInteractChat: "Interactチャット",
     kindReject: "元に戻す",
+    outsideSelection_other:
+      "エージェントが選択範囲外の {{count}} 個のファイルを変更しました",
   },
   designEditor: {
     standaloneHtmlDescription:
@@ -1497,6 +1499,9 @@ export default {
       textFromData:
         "このテキストはデータから来ています。変更はエージェントに依頼してください。",
       askAgent: "エージェントに依頼",
+      turnTitle: "エージェントに依頼する前に変更をビルドしますか？",
+      turnDescription: "アプリのコードにまだ入っていない変更: {{count}} 件。",
+      cancel: "キャンセル",
     },
     signUpToSave: "登録",
     signUpToSaveDescription:

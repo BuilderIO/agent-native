@@ -7440,6 +7440,7 @@ export interface AgentKitComposerProps extends Omit<
     | "modelSelectionState"
     | "submissionScopeKey"
     | "onDisabledClick"
+    | "onBeforeSubmit"
     | "onSetupCardClick"
     | "initialText"
     | "initialTextKey"
@@ -7578,6 +7579,7 @@ export function AgentKitComposer({
   modelSelectionState,
   submissionScopeKey,
   onDisabledClick,
+  onBeforeSubmit,
   onSetupCardClick,
   placeholder,
   initialText,
@@ -8512,6 +8514,7 @@ export function AgentKitComposer({
             modelSelectionState,
             submissionScopeKey,
             onDisabledClick,
+            onBeforeSubmit,
             onSetupCardClick,
             onConnectProvider,
             onConnectLocalRuntime,

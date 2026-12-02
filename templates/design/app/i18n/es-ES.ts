@@ -929,6 +929,12 @@ export default {
     kindBuild: "Build",
     kindInteractChat: "Chat de Interact",
     kindReject: "Deshacer",
+    outsideSelection_one:
+      "El agente cambió {{count}} archivo fuera de tu selección",
+    outsideSelection_many:
+      "El agente cambió {{count}} archivos fuera de tu selección",
+    outsideSelection_other:
+      "El agente cambió {{count}} archivos fuera de tu selección",
   },
   designEditor: {
     standaloneHtmlDescription:
@@ -1501,6 +1507,10 @@ export default {
       discard: "Descartar",
       textFromData: "Este texto viene de datos. Pide al agente que lo cambie.",
       askAgent: "Preguntar al agente",
+      turnTitle: "¿Compilar tus cambios antes de preguntar al agente?",
+      turnDescription:
+        "Cambios que aún no están en el código de la app: {{count}}.",
+      cancel: "Cancelar",
     },
     signUpToSave: "Registrarse",
     signUpToSaveDescription:

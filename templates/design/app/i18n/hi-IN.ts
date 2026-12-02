@@ -917,6 +917,8 @@ export default {
     kindBuild: "बिल्ड",
     kindInteractChat: "Interact चैट",
     kindReject: "पूर्ववत करें",
+    outsideSelection_one: "एजेंट ने आपके चयन से बाहर {{count}} फ़ाइल बदली",
+    outsideSelection_other: "एजेंट ने आपके चयन से बाहर {{count}} फ़ाइलें बदलीं",
   },
   designEditor: {
     standaloneHtmlDescription:
@@ -1467,6 +1469,9 @@ export default {
       discard: "छोड़ें",
       textFromData: "यह टेक्स्ट डेटा से आता है। इसे बदलने के लिए एजेंट से कहें।",
       askAgent: "एजेंट से पूछें",
+      turnTitle: "एजेंट से पूछने से पहले अपने बदलाव बिल्ड करें?",
+      turnDescription: "ऐप के कोड में अभी न आए बदलाव: {{count}}।",
+      cancel: "रद्द करें",
     },
     signUpToSave: "साइन अप करें",
     signUpToSaveDescription:

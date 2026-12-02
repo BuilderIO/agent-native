@@ -80,6 +80,11 @@ import {
 } from "@agent-native/core/client/agentkit-chat/transport";
 import { agentNativePath } from "@agent-native/core/client/api-path";
 import {
+  hasBeforeAgentTurnGates,
+  runBeforeAgentTurnGates,
+  subscribeBeforeAgentTurnGates,
+} from "@agent-native/core/client/application-state";
+import {
   compareAndSetClientAppState,
   deleteClientAppState,
   isClientAppStateMutationPending,
@@ -5985,6 +5990,11 @@ function AgentKitComposerSurface({
     });
     return () => cancelAnimationFrame(frame);
   }, [firstRunOwnsSurface, props.centerComposerWhenEmpty]);
+  const hasTurnGate = React.useSyncExternalStore(
+    subscribeBeforeAgentTurnGates,
+    hasBeforeAgentTurnGates,
+    () => false,
+  );
   const submitComposer = async (
     message: string,
     files: PromptComposerFile[],
@@ -6427,6 +6437,7 @@ function AgentKitComposerSurface({
           contextButtonTooltipDisabled={fileStoragePromptOpen}
           onAttachmentError={setComposerError}
           onAttachmentsChange={props.onComposerAttachmentsChange}
+          {...(hasTurnGate ? { onBeforeSubmit: runBeforeAgentTurnGates } : {})}
           onSubmit={submitComposer}
           composerRef={composerRef}
           stopButton={stopButton}

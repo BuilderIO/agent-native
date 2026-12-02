@@ -848,6 +848,10 @@ export default {
     kindBuild: "Build",
     kindInteractChat: "Interact chat",
     kindReject: "Undo",
+    outsideSelection_one:
+      "The agent changed {{count}} file outside your selection",
+    outsideSelection_other:
+      "The agent changed {{count}} files outside your selection",
   },
   designEditor: {
     standaloneHtmlDescription:
@@ -1413,6 +1417,9 @@ export default {
       discard: "Discard",
       textFromData: "This text comes from data. Ask the agent to change it.",
       askAgent: "Ask agent",
+      turnTitle: "Build your changes before asking the agent?",
+      turnDescription: "Changes not in the app's code yet: {{count}}.",
+      cancel: "Cancel",
     },
     signUpToSave: "Sign up",
     signUpToSaveDescription:

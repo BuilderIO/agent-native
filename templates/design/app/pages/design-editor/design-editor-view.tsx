@@ -36,6 +36,7 @@ import { PendingChangesSwitchDialog } from "@/components/design/PendingChangesSw
 import { QuestionFlow } from "@/components/design/QuestionFlow";
 import { ReviewCommentsPanel } from "@/components/design/ReviewCommentsPanel";
 import { ShareLivePreview } from "@/components/design/ShareLivePreview";
+import { TurnSelectionNotice } from "@/components/design/TurnSelectionNotice";
 import { DesignAccessState } from "@/components/DesignAccessState";
 import { Button } from "@/components/ui/button";
 import {
@@ -168,6 +169,8 @@ export function renderDesignEditorView({
   pendingChanges,
   switchTarget,
   setSwitchTarget,
+  turnResolver,
+  setTurnResolver,
 }: {
   editorCore: EditorCore;
   editorHistory: EditorHistory;
@@ -194,6 +197,8 @@ export function renderDesignEditorView({
   pendingChanges: PendingChangesState;
   switchTarget: EditorMode | null;
   setSwitchTarget: (next: EditorMode | null) => void;
+  turnResolver: ((go: boolean) => void) | null;
+  setTurnResolver: (next: ((go: boolean) => void) | null) => void;
 }) {
   const {
     t,
@@ -906,6 +911,19 @@ export function renderDesignEditorView({
     anStudioEnabled ? (
       <>
         {canEditDesign ? <FusionAppRunsMenu designId={id} /> : null}
+        {canEditDesign ? (
+          <TurnSelectionNotice
+            designId={id}
+            selectionFile={
+              activeFile?.id && selectedElement?.sourceId
+                ? pendingChanges.anchorFileOf(
+                    activeFile.id,
+                    selectedElement.sourceId,
+                  )
+                : null
+            }
+          />
+        ) : null}
         <FusionAppEditsMenu designId={id} />
       </>
     ) : (
@@ -1192,6 +1210,10 @@ export function renderDesignEditorView({
       setRuntimeLayerSnapshotRequest(Date.now() + Math.random());
     }
     handleModeChange(next);
+  };
+  const answerTurn = (go: boolean) => {
+    turnResolver?.(go);
+    setTurnResolver(null);
   };
   const leaveForSwitchTarget = () => {
     if (switchTarget) handleModeChange(switchTarget);
@@ -1883,6 +1905,23 @@ export function renderDesignEditorView({
             leaveForSwitchTarget();
           }}
           onBuilt={leaveForSwitchTarget}
+        />
+      ) : null}
+      {anStudioEnabled ? (
+        <PendingChangesSwitchDialog
+          beforeTurn
+          open={turnResolver !== null}
+          designId={id}
+          count={pendingChanges.changes.length}
+          onStay={() => answerTurn(false)}
+          onDiscard={() => {
+            if (!pendingChanges.dismissAll()) {
+              toast.error(t("designEditor.build.cannotDismiss"));
+              return;
+            }
+            answerTurn(true);
+          }}
+          onBuilt={() => answerTurn(true)}
         />
       ) : null}
 

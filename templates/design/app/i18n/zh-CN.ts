@@ -908,6 +908,7 @@ export default {
     kindBuild: "构建",
     kindInteractChat: "Interact 聊天",
     kindReject: "撤销",
+    outsideSelection_other: "智能体更改了所选范围之外的 {{count}} 个文件",
   },
   designEditor: {
     standaloneHtmlDescription: "一个 HTML 文件；外部资源可能需要网络连接。",
@@ -1440,6 +1441,9 @@ export default {
       discard: "放弃",
       textFromData: "此文本来自数据。请让智能体来修改。",
       askAgent: "询问智能体",
+      turnTitle: "询问智能体之前先构建你的更改？",
+      turnDescription: "尚未进入应用代码的更改：{{count}} 项。",
+      cancel: "取消",
     },
     signUpToSave: "注册",
     signUpToSaveDescription:
