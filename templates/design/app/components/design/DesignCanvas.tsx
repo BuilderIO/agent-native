@@ -8546,6 +8546,7 @@ export function DesignCanvas({
         onFocusBoardPoint={onReviewFocusBoardPoint}
         canPost={reviewCanPost}
         canResolve={reviewCanResolve}
+        recordSourceAnchors={reportRouteInInteract}
         currentUserEmail={reviewCurrentUserEmail}
         focusRequest={reviewFocusRequest}
         onActiveThreadChange={onReviewActiveThreadChange}

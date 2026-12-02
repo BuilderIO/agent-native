@@ -3712,6 +3712,73 @@ describe("ReviewCanvasPins persisted thread popover", () => {
     });
   });
 
+  it.each([true, false])(
+    "keeps the element's code location on a pin only when asked for it (%s)",
+    async (recordSourceAnchors) => {
+      const { fromFrame, requests } = crossOriginFrame();
+      await act(async () => {
+        root.render(
+          <ReviewCanvasPins
+            active
+            onClose={vi.fn()}
+            canvasSelector=".review-test-canvas"
+            resourceType="design"
+            resourceId="design-1"
+            targetId="screen-1"
+            canPost
+            canResolve
+            sourceType="fusion"
+            recordSourceAnchors={recordSourceAnchors}
+          />,
+        );
+      });
+      await act(async () => {
+        document
+          .querySelector<HTMLElement>("[data-review-click-plane]")
+          ?.dispatchEvent(
+            new MouseEvent("click", {
+              bubbles: true,
+              clientX: 150,
+              clientY: 175,
+            }),
+          );
+      });
+      const request = itemAt(
+        requests("agent-native:review-anchor-at-point"),
+        -1,
+      );
+      expect(request?.withSourceAnchor === true).toBe(recordSourceAnchors);
+      await act(async () => {
+        fromFrame({
+          type: "agent-native:review-anchor-at-point-result",
+          correlationId: request?.correlationId,
+          nodeId: "capture-card",
+          hitSelector: "source-equivalent:v1:body > main > div:nth-of-type(3)",
+          tagName: "div",
+          rect: { left: 100, top: 150, width: 200, height: 100 },
+          sourceAnchor: { file: "app/routes/home.tsx", line: 12, column: 4 },
+          viewportWidth: 800,
+          viewportHeight: 600,
+        });
+        document
+          .querySelector<HTMLButtonElement>("[data-review-test-type]")
+          ?.click();
+      });
+      await act(async () => {
+        document
+          .querySelector<HTMLButtonElement>("[data-review-test-submit]")
+          ?.click();
+      });
+      const anchor = mocks.createMutate.mock.calls[0]?.[0]?.anchor;
+      expect(anchor?.nodeId).toBe("capture-card");
+      expect(anchor?.sourceAnchor).toEqual(
+        recordSourceAnchors
+          ? { file: "app/routes/home.tsx", line: 12, column: 4 }
+          : undefined,
+      );
+    },
+  );
+
   it("moves a pin on a page it cannot read with the boxes the bridge reports", async () => {
     const { fromFrame, requests } = crossOriginFrame();
     reviewComments = [

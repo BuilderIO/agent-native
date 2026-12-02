@@ -111,6 +111,7 @@ import {
   type ReviewAnchorSelectorResolution,
   type ReviewCanvasPoint,
 } from "../../../shared/review-anchor";
+import { parseSourceAnchor } from "../../../shared/source-files";
 import { forwardReviewOverlayWheel } from "../design/canvas-interactions/review-overlay-interaction";
 import { SURFACE_PADDING } from "../design/multi-screen/overview-layout";
 import type { ReviewActiveThreadReporter } from "./review-active-thread-reporter";
@@ -177,6 +178,7 @@ interface ReviewCanvasPinsProps {
   pinRequest?: ReviewCanvasPinRequest | null;
   canPost: boolean;
   canResolve: boolean;
+  recordSourceAnchors?: boolean;
   focusRequest?: ReviewFocusRequest | null;
   onDispatchCommentToAgent?: (comment: ReviewComment) => void;
   /** Backs the card menu's agent items; only editors get them. */
@@ -1079,6 +1081,7 @@ export function ReviewCanvasPins({
   pinRequest,
   canPost,
   canResolve,
+  recordSourceAnchors = false,
   focusRequest,
   onDispatchCommentToAgent,
   onSendThreadToAgent,
@@ -2499,6 +2502,10 @@ export function ReviewCanvasPins({
             return current;
           }
           const anchor = { ...current.anchor, point: current.anchor.point };
+          const sourceAnchor = recordSourceAnchors
+            ? parseSourceAnchor(payload.sourceAnchor)
+            : null;
+          if (sourceAnchor) anchor.sourceAnchor = sourceAnchor;
           const cannotResolveNodeIdentity = Boolean(
             nodeId && !nodeFoundById && !anchorSelector,
           );
@@ -2566,11 +2573,20 @@ export function ReviewCanvasPins({
           correlationId,
           x: frameX,
           y: frameY,
+          ...(recordSourceAnchors ? { withSourceAnchor: true } : {}),
         },
         "*",
       );
     },
-    [boardGeometry, canPost, canvas, dropCanvasPin, screenAnchorId, targetId],
+    [
+      boardGeometry,
+      canPost,
+      canvas,
+      dropCanvasPin,
+      recordSourceAnchors,
+      screenAnchorId,
+      targetId,
+    ],
   );
 
   const updateRegionPreview = useCallback(
