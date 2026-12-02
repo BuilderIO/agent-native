@@ -2,9 +2,11 @@ import { describe, expect, it } from "vitest";
 
 import { stripEditorOnlyAttributes } from "./code-layer";
 import {
+  changeLanded,
   copiesOf,
   diffFrameAgainstCapture,
   dismissPendingChange,
+  reapplyChange,
   setJustThisOne,
   type PendingChange,
 } from "./pending-changes";
@@ -170,5 +172,43 @@ describe("copies", () => {
     const marked = setJustThisOne(edited, "c2", true) ?? "";
     expect(marked).toContain("just-this-one");
     expect(stripEditorOnlyAttributes(marked)).not.toContain("just-this-one");
+  });
+});
+
+describe("changeLanded and reapplyChange", () => {
+  const edited = baseline.html
+    .replace('style="color: red"', 'style="color: blue"')
+    .replace(">One<", ">Uno<");
+  const [color, text] = [
+    { anchor: at(2), property: "color", after: "blue" },
+    { anchor: at(3), property: "text", after: "Uno" },
+  ];
+
+  it("judges each change by what the refreshed frame now shows", () => {
+    expect(changeLanded(color, edited, baseline.elements)).toBe(true);
+    expect(changeLanded(text, edited, baseline.elements)).toBe(true);
+    expect(changeLanded(color, baseline.html, baseline.elements)).toBe(false);
+    expect(
+      changeLanded(
+        { anchor: at(4), property: "remove", after: "" },
+        baseline.html.replace(/<p[^>]*>Two<\/p>/, ""),
+        baseline.elements,
+      ),
+    ).toBe(true);
+  });
+
+  it("puts a missed change back on the refreshed frame so it stays pending", () => {
+    const reapplied = reapplyChange(baseline.html, color, baseline.elements);
+    expect(reapplied).not.toBeNull();
+    expect(summary(diff(reapplied ?? ""))).toEqual([
+      ["a", "color", "red", "blue"],
+    ]);
+    expect(
+      reapplyChange(
+        baseline.html,
+        { anchor: at(1), property: "add", after: "<b>x</b>" },
+        baseline.elements,
+      ),
+    ).toBeNull();
   });
 });

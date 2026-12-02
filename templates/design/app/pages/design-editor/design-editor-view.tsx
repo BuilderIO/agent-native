@@ -32,6 +32,7 @@ import { FusionAppRunsMenu } from "@/components/design/FusionAppRunsMenu";
 import { InviteCommenterButton } from "@/components/design/InviteCommenterButton";
 import { KeyboardShortcutsDialog } from "@/components/design/KeyboardShortcutsDialog";
 import { NudgeAmountDialog } from "@/components/design/NudgeAmountDialog";
+import { PendingChangesSwitchDialog } from "@/components/design/PendingChangesSwitchDialog";
 import { QuestionFlow } from "@/components/design/QuestionFlow";
 import { ReviewCommentsPanel } from "@/components/design/ReviewCommentsPanel";
 import { ShareLivePreview } from "@/components/design/ShareLivePreview";
@@ -107,6 +108,7 @@ import { shouldDisableExportsUntilCanvasFramesExist } from "./selection-state";
 import { getDesignBottomToolbarMode } from "./tool-state";
 import { type EditorMode } from "./types";
 import type { PendingChangesState } from "./use-pending-changes";
+import { CodePanel } from "./view/code-panel";
 import { renderEditorCanvasArea } from "./view/editor-canvas-area";
 import { renderEditorDialogs } from "./view/editor-dialogs";
 import { DesignFirstOutputNextStep } from "./view/first-output-next-step";
@@ -163,6 +165,8 @@ export function renderDesignEditorView({
   editorScreenRendering,
   canvasImagesReady,
   pendingChanges,
+  switchTarget,
+  setSwitchTarget,
 }: {
   editorCore: EditorCore;
   editorHistory: EditorHistory;
@@ -187,6 +191,8 @@ export function renderDesignEditorView({
   editorScreenRendering: EditorScreenRendering;
   canvasImagesReady: boolean;
   pendingChanges: PendingChangesState;
+  switchTarget: EditorMode | null;
+  setSwitchTarget: (next: EditorMode | null) => void;
 }) {
   const {
     t,
@@ -433,6 +439,7 @@ export function renderDesignEditorView({
     activeLocalhostSourceSnapshotHtml,
     handleToggleHiddenForSelection,
     interactCapture,
+    codePanel,
   } = editorLayerActions;
   const {
     frameToolDraws,
@@ -1012,6 +1019,7 @@ export function renderDesignEditorView({
       return (
         <div className="flex shrink-0 items-center">
           <BuildMenu
+            designId={id}
             pending={pendingChanges}
             triggerClassName={shareSegmentClassName}
           />
@@ -1170,10 +1178,23 @@ export function renderDesignEditorView({
   // Leaving Interact for Design needs a fresh runtime layer snapshot, same
   // as the Interact bar's own Edit button.
   const handleToolbarModeChange = (next: EditorMode) => {
+    if (
+      anStudioEnabled &&
+      mode !== "interact" &&
+      next === "interact" &&
+      pendingChanges.changes.length > 0
+    ) {
+      setSwitchTarget(next);
+      return;
+    }
     if (mode === "interact" && next === "edit") {
       setRuntimeLayerSnapshotRequest(Date.now() + Math.random());
     }
     handleModeChange(next);
+  };
+  const leaveForSwitchTarget = () => {
+    if (switchTarget) handleModeChange(switchTarget);
+    setSwitchTarget(null);
   };
   const toolbarZoomControl =
     !chromeControlsVisible ? null : responsiveInteractActive ? (
@@ -1602,6 +1623,12 @@ export function renderDesignEditorView({
                           refreshFrameName: interactCapture.refreshFrameName,
                         }
                       : {})}
+                    {...(codePanel.available
+                      ? {
+                          onCodePanel: codePanel.toggle,
+                          codePanelActive: codePanel.open,
+                        }
+                      : {})}
                     onModeChange={handleToolbarModeChange}
                     showModeTabs
                     zoomControl={toolbarZoomControl}
@@ -1610,6 +1637,17 @@ export function renderDesignEditorView({
               </AskAgentDock>
             </div>
           )}
+
+        {codePanel.open ? (
+          <div className="fixed bottom-0 right-0 top-12 z-[60]">
+            <CodePanel
+              state={codePanel.sourceFiles.state}
+              anchor={codePanel.anchor}
+              onClose={codePanel.close}
+              onRefresh={codePanel.sourceFiles.refresh}
+            />
+          </div>
+        ) : null}
 
         {mode === "interact" && interactCapture.pick ? (
           <InteractPickTag
@@ -1802,6 +1840,23 @@ export function renderDesignEditorView({
         id,
         pendingVisualStyleWarningOpen,
       })}
+
+      {anStudioEnabled ? (
+        <PendingChangesSwitchDialog
+          open={switchTarget !== null}
+          designId={id}
+          count={pendingChanges.changes.length}
+          onStay={() => setSwitchTarget(null)}
+          onDiscard={() => {
+            if (!pendingChanges.dismissAll()) {
+              toast.error(t("designEditor.build.cannotDismiss"));
+              return;
+            }
+            leaveForSwitchTarget();
+          }}
+          onBuilt={leaveForSwitchTarget}
+        />
+      ) : null}
 
       {renderPromptPopovers({
         editorCore,

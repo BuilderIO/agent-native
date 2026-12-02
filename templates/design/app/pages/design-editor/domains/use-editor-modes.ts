@@ -699,6 +699,11 @@ export function useEditorModes({
     { designId: id ?? "" },
     { enabled: Boolean(id) && capturedFrames.length > 0 },
   );
+  const lastBuild = useActionQuery(
+    "read-build-batch",
+    { designId: id ?? "" },
+    { enabled: Boolean(id) && capturedFrames.length > 0 },
+  );
   const appFrameLabels = useMemo(
     () =>
       Object.fromEntries(
@@ -727,6 +732,10 @@ export function useEditorModes({
     if (!frame || (scope !== "page" && scope !== "viewport")) return null;
     const title = (screenMetadata[frame.id] as { title?: unknown } | undefined)
       ?.title;
+    const batch = lastBuild.data?.batch;
+    const waitingOnBuild = batch?.changes.some(
+      (change) => change.frameId === frame.id && change.status === "sent",
+    );
     return {
       id: frame.id,
       name:
@@ -734,8 +743,9 @@ export function useEditorModes({
           ? title
           : prettyScreenName(frame.filename),
       mode: scope === "page" ? ("page" as const) : ("visible" as const),
+      ...(batch && waitingOnBuild ? { buildBatchId: batch.batchId } : {}),
     };
-  }, [capturedFrameAtPage, overviewScreens, screenMetadata]);
+  }, [capturedFrameAtPage, overviewScreens, screenMetadata, lastBuild.data]);
   const requestDarkStyles = useCallback(() => {
     runRequestDarkStyles({
       designId: id,

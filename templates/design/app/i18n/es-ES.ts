@@ -1184,6 +1184,8 @@ export default {
       unreadable: "No se pudo leer la página para capturarla.",
       failed: "No se pudo capturar en el lienzo.",
       refreshed: "{{name}} actualizado desde la app",
+      refreshedBuild:
+        "{{name}} actualizado: {{landed}} aplicados, {{missed}} fallidos",
       pending: "{{count}} pendientes",
       pendingHint:
         "Cambios en este marco que aún no están en el código. Aplícalos desde el menú Build.",
@@ -1201,6 +1203,17 @@ export default {
         "Las capas de esta pantalla todavía se están cargando. Vuelve a elegir en un momento.",
       noLayer: "Esa parte de la página no es una capa de esta pantalla.",
       pickPath: "Ruta de la capa seleccionada",
+    },
+    codePanel: {
+      title: "Código",
+      close: "Cerrar código",
+      refresh: "Recargar archivos",
+      empty: "Esta página no ha cargado ningún archivo de código fuente.",
+      unreadable:
+        "No se pudieron leer los archivos de código fuente de la página.",
+      notLoaded: "{{file}} no está cargado en esta página.",
+      truncated: "Solo se muestran los primeros archivos.",
+      partial: "No se pudieron leer {{count}} archivos.",
     },
     applyToSource: "Aplicar al código fuente",
     applyToSourcePath: "Aplicar al código fuente ({{path}})",
@@ -1461,6 +1474,21 @@ export default {
       copies: "Build cambia las {{count}} copias",
       justThisOne: "Solo este",
       justThisOneFailed: "No se pudo cambiar este ajuste",
+      run: "Ejecutar Build",
+      finished: "Build terminado",
+      result:
+        "{{landed}} aplicados, {{missed}} fallidos, {{waiting}} esperando actualización",
+      files: "Archivos modificados: {{files}}",
+      filesUnknown: "No se sabe qué archivos cambiaron",
+      statusLanded: "Aplicado",
+      statusMissed: "Fallido",
+      statusSent: "Esperando actualización",
+      statusFailed: "No aplicado",
+      switchTitle: "¿Salir con cambios sin construir?",
+      switchDescription:
+        "Cambios que aún no están en el código de la app: {{count}}.",
+      stay: "Quedarme",
+      discard: "Descartar",
     },
     signUpToSave: "Registrarse",
     signUpToSaveDescription:

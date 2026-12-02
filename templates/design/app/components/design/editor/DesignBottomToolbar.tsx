@@ -2,6 +2,7 @@ import { useT } from "@agent-native/core/client/i18n";
 import { useFileUploadStatus } from "@agent-native/core/client/uploads";
 import { FileStorageSetupPopover } from "@agent-native/toolkit/app/chat/FileStorageSetupPopover";
 import {
+  CodeIcon,
   CornersIcon,
   CursorArrowIcon,
   Pencil2Icon,
@@ -381,6 +382,8 @@ export function DesignBottomToolbar({
   onSelectToEdit,
   selectToEditActive = false,
   onInteractComment,
+  onCodePanel,
+  codePanelActive = false,
   interactCommentActive = false,
   onCapture,
   refreshFrameName,
@@ -414,6 +417,8 @@ export function DesignBottomToolbar({
   selectToEditActive?: boolean;
   onInteractComment?: () => void;
   interactCommentActive?: boolean;
+  onCodePanel?: () => void;
+  codePanelActive?: boolean;
   onCapture?: (target: InteractCaptureTarget) => void;
   refreshFrameName?: string | null | undefined;
   selectCaptureDisabledReason?: string | null | undefined;
@@ -708,7 +713,7 @@ export function DesignBottomToolbar({
     id: string;
     label: string;
     icon: ReactNode;
-    binding: string;
+    binding?: string;
     description?: string;
     disabledReason?: string | undefined;
     active: boolean;
@@ -735,7 +740,7 @@ export function DesignBottomToolbar({
       key: id,
       label,
       icon,
-      shortcut: shortcut(binding),
+      shortcut: binding ? shortcut(binding) : undefined,
       active,
       disabled: Boolean(disabledReason),
       disabledReason,
@@ -843,6 +848,15 @@ export function DesignBottomToolbar({
                 disabledReason: selectCaptureReason,
                 active: interactCommentActive,
                 onSelect: onInteractComment,
+              })
+            : null,
+          onCodePanel
+            ? toggleItem({
+                id: "code",
+                label: t("designEditor.codePanel.title"),
+                icon: <CodeIcon className="size-4" />,
+                active: codePanelActive,
+                onSelect: onCodePanel,
               })
             : null,
           captureItem,

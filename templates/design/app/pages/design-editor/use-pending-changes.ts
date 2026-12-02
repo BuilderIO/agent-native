@@ -29,6 +29,7 @@ export interface PendingChangesState {
     nodeId: string,
   ) => { count: number; justThisOne: boolean } | null;
   setJustThisOne: (frameId: string, nodeId: string, on: boolean) => boolean;
+  dismissAll: () => boolean;
 }
 
 export function usePendingChanges({
@@ -159,11 +160,36 @@ export function usePendingChanges({
     [getScreenContent, applyFileContentUpdate],
   );
 
+  const dismissAll = useCallback(() => {
+    let allDismissed = true;
+    for (const [frameId, baseline] of Object.entries(baselines ?? {})) {
+      const original = getScreenContent(frameId);
+      let html = original;
+      const frameChanges = changes.filter((c) => c.frameId === frameId);
+      let frameDismissed = true;
+      for (const change of frameChanges) {
+        const next = dismissPendingChange(html, change, baseline);
+        if (next === null) {
+          allDismissed = false;
+          frameDismissed = false;
+        } else html = next;
+      }
+      if (frameDismissed) {
+        for (const nodeId of new Set(frameChanges.map((c) => c.nodeId))) {
+          html = setJustThisOne(html, nodeId, false) ?? html;
+        }
+      }
+      if (html !== original) applyFileContentUpdate(frameId, html);
+    }
+    return allDismissed;
+  }, [baselines, changes, getScreenContent, applyFileContentUpdate]);
+
   return {
     changes,
     countsByFrame,
     copiesOf: copiesForNode,
     setJustThisOne: markJustThisOne,
+    dismissAll,
     status: !active
       ? "ready"
       : isError
