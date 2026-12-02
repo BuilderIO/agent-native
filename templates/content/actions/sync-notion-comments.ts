@@ -1,4 +1,8 @@
-import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
+import {
+  defineAction,
+  fail,
+  isOutsideAgentCall,
+} from "@agent-native/core/action";
 import { and, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
 
@@ -17,7 +21,10 @@ export default defineAction({
   mcpTool: "search",
   run: async (args, ctx) => {
     const documentId = args.documentId;
-    if (!documentId) throw new Error("--documentId is required");
+    if (!documentId)
+      fail("--documentId is required", {
+        errorCode: "action_invalid_parameters",
+      });
 
     const {
       getNotionConnectionForOwner,

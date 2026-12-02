@@ -6,7 +6,7 @@ name: "MCP App embedding"
 user_promise: "Compatible agent hosts can show a focused Content surface without receiving a copied object or broader authority."
 primary_user_job: "Open the same governed Content object from a compatible agent host and understand what the host may do."
 kind: "surface"
-state: "approved_shape"
+state: "in_progress"
 publicness: "public"
 availability: "external_host"
 dependencies: ["content.embed.surface", "content.embed.host-grant"]
@@ -23,9 +23,10 @@ proof_requirements:
     "Grant and viewer-authority parity tests against the ordinary embedded surface",
     "Compatible-host mount, mutation, unavailable-host, and revocation workflow",
   ]
-evidence: []
+evidence:
+  ["../../../../../packages/core/src/mcp/build-server.full-app-embed.spec.ts"]
 superseded_by: null
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # MCP App embedding
@@ -60,7 +61,9 @@ Given a host that lacks a required interaction capability, when it requests that
 
 ## Current evidence
 
-Donor evidence: `changelog/2026-07-28-builder-content-reads-now-negotiate-the-newest-mcp-protocol-.md` records protocol-related substrate. No complete Content MCP App mount and grant proof exists; this record remains `approved_shape`.
+Content's MCP App surfaces now run in real hosts. The ChatGPT widget opens and edits a canonical document; MCP App support is corrected across Claude hosts, app views open in Claude's side panel with tools to read and navigate them, embed tools can open as full apps there, agents' suggestions can be reviewed inline, and curated tool catalogs expose the inline apps. Each embed session is scoped to its embed.
+
+Missing: host capability negotiation that reports an unavailable mount instead of an empty one, Content-owned grants and receipts for every host action, and real-host lifecycle proof. This Capability is `in_progress`.
 
 ## Proof plan
 

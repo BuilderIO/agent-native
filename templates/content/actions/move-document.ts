@@ -1,6 +1,7 @@
 import {
   ActionContractError,
   defineAction,
+  fail,
   isOutsideAgentCall,
 } from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
@@ -279,13 +280,16 @@ export default defineAction({
   mcpTool: "search",
   run: async (args) => {
     const id = args.id;
-    if (!id) throw new Error("--id is required");
+    if (!id)
+      fail("--id is required", { errorCode: "action_invalid_parameters" });
     if (
       args.parentId === undefined &&
       args.position === undefined &&
       args.spaceId === undefined
     ) {
-      throw new Error("--parentId, --position, or --spaceId is required");
+      fail("--parentId, --position, or --spaceId is required", {
+        errorCode: "action_invalid_parameters",
+      });
     }
     if (args.parentId === id) {
       throw new ActionContractError("A document cannot be moved under itself", {

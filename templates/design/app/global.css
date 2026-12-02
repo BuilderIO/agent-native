@@ -188,6 +188,7 @@
   );
   --design-editor-accent-strong-color: var(--design-editor-accent-color);
   --design-editor-accent-contrast-color: #ffffff;
+  --design-editor-spacing-fuchsia: #ff4fd8;
   --design-editor-measure-color: hsl(24 95% 53%);
   --design-editor-layout-grid-color: rgb(0 0 0 / 5%);
   --design-editor-panel-bg: hsl(var(--background));

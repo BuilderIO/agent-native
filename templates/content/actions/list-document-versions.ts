@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, fail } from "@agent-native/core/action";
 import { assertAccess } from "@agent-native/core/sharing";
 import { and, asc, desc, eq, like } from "drizzle-orm";
 import { z } from "zod";
@@ -24,7 +24,10 @@ export default defineAction({
   readOnly: true,
   mcpTool: "search",
   run: async (args) => {
-    if (!args.documentId) throw new Error("--documentId is required");
+    if (!args.documentId)
+      fail("--documentId is required", {
+        errorCode: "action_invalid_parameters",
+      });
 
     const access = await assertAccess("document", args.documentId, "viewer");
     const ownerEmail = access.resource.ownerEmail as string;

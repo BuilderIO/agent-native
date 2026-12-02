@@ -278,6 +278,7 @@ import {
   CONTINUE_UNAVAILABLE_CODE,
   type ContinueTrigger,
 } from "./auto-continue.js";
+import { ensureBuilderModelKnown } from "./builder-gateway-models.js";
 import { clipHead } from "./clip-text.js";
 import {
   connectionRequiredMessage,
@@ -7940,6 +7941,9 @@ async function runAgentLoopInternal(opts: {
     });
   };
   if (followUpRunId) send({ type: "suggestions", suggestions: [] });
+  if (engine.name === "builder") {
+    await ensureBuilderModelKnown(opts.model);
+  }
   let model = normalizeModelForEngine(engine, opts.model);
   let settlementCandidate = false;
   let settledEmptyFinal = false;
@@ -16718,6 +16722,9 @@ export function createProductionAgentHandler(
       }),
     );
     workerStep("model_done");
+    if (engine.name === "builder") {
+      await ensureBuilderModelKnown(modelSelection.model);
+    }
     const model = normalizeModelForEngine(engine, modelSelection.model);
     let effectiveModel = model;
     let modelSelectionSource: AgentModelSelectionSource | "experiment" =

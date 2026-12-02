@@ -10,7 +10,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
 import { richEditor, setRichEditorValue } from "../comment-composer-test-utils";
-import { DatabaseCellComments } from "./database-cell-comments";
+import {
+  DatabaseCellComments,
+  DatabaseCellCommentsContainerContext,
+} from "./database-cell-comments";
 import { DatabaseItemCommentsContext } from "./database-item-comments";
 
 vi.mock("@agent-native/core/client/agent-chat", async (importOriginal) => ({
@@ -522,6 +525,42 @@ describe("Comments on a Collection table cell", () => {
     await settle();
     expect(card()).toBeNull();
     expect(client.getQueryState(rows)?.isInvalidated).toBe(true);
+  });
+
+  it("opens inside the dialog showing the table, and the cell's buttons still switch it", async () => {
+    stored = [comment("t-status", "status")];
+    const dialog = document.createElement("div");
+    document.body.append(dialog);
+    await render(
+      <DatabaseCellCommentsContainerContext.Provider value={dialog}>
+        {cell(
+          row(
+            { canComment: true, canEdit: true },
+            {
+              open: 1,
+              properties: { status: { open: 1, latestThreadId: "t-status" } },
+            },
+          ),
+        )}
+      </DatabaseCellCommentsContainerContext.Provider>,
+    );
+    const marker = container.querySelector<HTMLButtonElement>(
+      "[data-database-cell-comments]",
+    );
+    expect(marker).not.toBeNull();
+    await act(async () => marker?.click());
+    await settle();
+    expect(dialog.contains(card())).toBe(true);
+    expect(document.body.style.pointerEvents).not.toBe("none");
+    await act(async () => startButton().click());
+    await settle();
+    expect(card()?.getAttribute("data-database-cell-comment-card")).toBe(
+      "start",
+    );
+    expect(dialog.contains(card())).toBe(true);
+    await act(async () => root.unmount());
+    root = createRoot(container);
+    dialog.remove();
   });
 
   it("offers no way to start a comment to someone who can only view", async () => {

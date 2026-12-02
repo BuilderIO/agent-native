@@ -45,8 +45,6 @@ function deleteArgs(nodeIds: string[], publish: ReturnType<typeof vi.fn>) {
   } as unknown as ElementInfo;
   return {
     t: (key: string) => key,
-    activeBreakpointUpperBoundPx: null,
-    activeBreakpointWidthStateRef: { current: undefined },
     activeCanvasSourceType: "inline",
     activeFile: { id: fileId },
     applyFileContentUpdate: publish,
@@ -60,13 +58,11 @@ function deleteArgs(nodeIds: string[], publish: ReturnType<typeof vi.fn>) {
     getSelectedLayerSnapshots: () => snapshots,
     liveScreenSnapshotsById: {},
     recordPendingLiveStructureEdit: vi.fn(),
-    responsiveEditScopeRef: { current: "all" },
     selectedElement,
     selectedLayerIdsState: snapshots.map(({ node }) => node.id),
     setOverviewSelectedScreenIds: vi.fn(),
     setSelectedElement: vi.fn(),
     setSelectedLayerIdsState: vi.fn(),
-    syncLiveScreenSnapshotPreview: vi.fn(),
     undoManagerRef: { current: { stopCapturing: vi.fn(), undoStack: [] } },
     updateLiveScreenSnapshotContent: vi.fn(),
     viewModeRef: { current: "single" },

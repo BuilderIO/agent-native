@@ -10,7 +10,9 @@ export interface OnboardingFormField {
 export interface OnboardingMethodBase {
   id: string;
   label: string;
+  labelKey?: string;
   description?: string;
+  descriptionKey?: string;
   badge?: OnboardingMethodBadge;
   primary?: boolean;
   disabled?: boolean;
