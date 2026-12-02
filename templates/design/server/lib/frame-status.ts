@@ -1,6 +1,7 @@
 import { assertAccess } from "@agent-native/core/sharing";
 import { and, desc, eq, gt, isNull, or, sql } from "drizzle-orm";
 
+import { normalizePath, samePath } from "../../shared/file-paths.js";
 import { getDb, schema } from "../db/index.js";
 import { readAppRunOutcome } from "./app-runs.js";
 
@@ -9,18 +10,6 @@ const MAX_RUNS = 500;
 
 const SHARED_FILE_RE =
   /\.(?:css|scss|sass|less|styl|pcss)$|(?:^|\/)(?:tailwind|postcss|vite|next|nuxt|svelte|astro|webpack|tsconfig|package|components)(?:\.[^/]*)?$|(?:^|\/)[^/]*(?:tokens?|theme)[^/]*$/i;
-
-function normalizePath(file: string): string {
-  return file
-    .replace(/^[a-z][a-z0-9+.-]*:\/\/\/?/i, "")
-    .replace(/[?#].*$/, "")
-    .replace(/^(?:\.\.?\/)+/, "")
-    .replace(/^\/+/, "");
-}
-
-function samePath(a: string, b: string): boolean {
-  return a === b || a.endsWith(`/${b}`) || b.endsWith(`/${a}`);
-}
 
 export function codeChangedFor(
   anchorFiles: ReadonlySet<string>,

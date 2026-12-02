@@ -36,6 +36,7 @@ import { PendingChangesSwitchDialog } from "@/components/design/PendingChangesSw
 import { QuestionFlow } from "@/components/design/QuestionFlow";
 import { ReviewCommentsPanel } from "@/components/design/ReviewCommentsPanel";
 import { ShareLivePreview } from "@/components/design/ShareLivePreview";
+import { TurnSelectionNotice } from "@/components/design/TurnSelectionNotice";
 import { DesignAccessState } from "@/components/DesignAccessState";
 import { Button } from "@/components/ui/button";
 import {
@@ -910,6 +911,19 @@ export function renderDesignEditorView({
     anStudioEnabled ? (
       <>
         {canEditDesign ? <FusionAppRunsMenu designId={id} /> : null}
+        {canEditDesign ? (
+          <TurnSelectionNotice
+            designId={id}
+            selectionFile={
+              activeFile?.id && selectedElement?.sourceId
+                ? pendingChanges.anchorFileOf(
+                    activeFile.id,
+                    selectedElement.sourceId,
+                  )
+                : null
+            }
+          />
+        ) : null}
         <FusionAppEditsMenu designId={id} />
       </>
     ) : (

@@ -917,6 +917,8 @@ export default {
     kindBuild: "बिल्ड",
     kindInteractChat: "Interact चैट",
     kindReject: "पूर्ववत करें",
+    outsideSelection_one: "एजेंट ने आपके चयन से बाहर {{count}} फ़ाइल बदली",
+    outsideSelection_other: "एजेंट ने आपके चयन से बाहर {{count}} फ़ाइलें बदलीं",
   },
   designEditor: {
     standaloneHtmlDescription:

@@ -934,6 +934,10 @@ export default {
     kindBuild: "Build",
     kindInteractChat: "Interact-Chat",
     kindReject: "Rückgängig",
+    outsideSelection_one:
+      "Der Agent hat {{count}} Datei außerhalb deiner Auswahl geändert",
+    outsideSelection_other:
+      "Der Agent hat {{count}} Dateien außerhalb deiner Auswahl geändert",
   },
   designEditor: {
     standaloneHtmlDescription:
