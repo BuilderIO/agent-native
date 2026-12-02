@@ -200,6 +200,7 @@ import {
   readBrowserSessionIdHeader,
   readBrowserTabIdHeader,
 } from "./agent-run-context.js";
+import { getAnStudioServiceAccountEmail } from "./an-studio-service-account.js";
 import { isAnonymousWaitlistSessionEmail } from "./anonymous-identity.js";
 import { getConfiguredAppBasePath, stripAppBasePath } from "./app-base-path.js";
 import { readAnalyticsSessionId } from "./attribution.js";
@@ -264,7 +265,6 @@ import {
   type BuilderRelayCredentials,
   type BuilderPreviewRelayState,
 } from "./builder-browser.js";
-import { getAnStudioServiceAccountEmail } from "./an-studio-service-account.js";
 import { createBuilderDesktopMessagesHandler } from "./builder-desktop-messages-route.js";
 import {
   BUILDER_OAUTH_SCOPE,

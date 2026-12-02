@@ -32,11 +32,11 @@ import {
   builderReferralInfoSchema,
   type BuilderReferralInfo,
 } from "../shared/builder-referrals.js";
+import { AN_USER_ID_HEADER } from "./an-studio-service-account.js";
 import {
   resolveBuilderRequestAuthorization,
   type BuilderRequestAuthorization,
 } from "./builder-api-auth.js";
-import { AN_USER_ID_HEADER } from "./an-studio-service-account.js";
 import { getBuilderApiHost, getBuilderAppHost } from "./builder-browser.js";
 import type { BuilderOAuthPermissionScope } from "./builder-oauth.js";
 import { getRequestContext } from "./request-context.js";

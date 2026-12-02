@@ -8,7 +8,7 @@ import {
   getRequestUserEmail,
 } from "@agent-native/core/server/request-context";
 import { getUserSetting, putUserSetting } from "@agent-native/core/settings";
-import { and, eq, like } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 
 import { getDb, schema } from "../db/index.js";
 
@@ -33,23 +33,17 @@ async function readRecord(
 
 async function ownsFusionApp(email: string): Promise<boolean> {
   const rows = await getDb()
-    .select({ id: schema.designs.id })
-    .from(schema.designs)
-    .where(
-      and(
-        eq(schema.designs.ownerEmail, email),
-        like(schema.designs.data, '%"fusionApp"%'),
-      ),
+    .select({ id: schema.designAppRuns.id })
+    .from(schema.designAppRuns)
+    .innerJoin(
+      schema.designs,
+      eq(schema.designs.id, schema.designAppRuns.designId),
     )
+    .where(eq(schema.designs.ownerEmail, email))
     .limit(1);
   return rows.length > 0;
 }
 
-/**
- * Decides once, on the person's first Design visit, whether they use the
- * service account. It is never re-checked: disconnecting deletes the saved
- * Builder grant, so a live check would let an existing user in.
- */
 export async function recordAnStudioAccount(): Promise<void> {
   const email = getRequestUserEmail();
   const userId = getRequestContext()?.authUserId;
@@ -65,7 +59,6 @@ export async function recordAnStudioAccount(): Promise<void> {
   });
 }
 
-/** The AN user id to send for this owner, or null when they keep their own Builder credential. */
 export async function serviceAccountUserId(
   ownerEmail: string,
 ): Promise<string | null> {

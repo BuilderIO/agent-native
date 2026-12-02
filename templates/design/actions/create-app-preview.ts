@@ -13,6 +13,7 @@ import { getDb, schema } from "../server/db/index.js";
 import { requireAnStudio } from "../server/lib/an-studio.js";
 import { trackDesign } from "../server/lib/design-tracking.js";
 import { failureMessage } from "../server/lib/fusion-errors.js";
+import { withOwnerBuilderAccess } from "../server/lib/owner-access.js";
 import { PREVIEW_CREATED_VIA } from "../shared/app-preview.js";
 import { readFusionApp } from "../shared/full-app.js";
 
@@ -58,9 +59,11 @@ export default defineAction({
     const previewId = nanoid();
     let preview: Awaited<ReturnType<typeof createFusionPreviewBranch>>;
     try {
-      preview = await createFusionPreviewBranch(
-        { projectId: fusionApp.projectId, branchName: fusionApp.branchName },
-        { createdVia: PREVIEW_CREATED_VIA, designId, previewId },
+      preview = await withOwnerBuilderAccess(designId, () =>
+        createFusionPreviewBranch(
+          { projectId: fusionApp.projectId, branchName: fusionApp.branchName },
+          { createdVia: PREVIEW_CREATED_VIA, designId, previewId },
+        ),
       );
     } catch (error) {
       fail(failureMessage(error), {
@@ -100,7 +103,11 @@ export default defineAction({
         ),
       );
     const archived = await Promise.allSettled(
-      older.map((row) => archiveFusionBranch(row.branchId)),
+      older.map((row) =>
+        withOwnerBuilderAccess(designId, () =>
+          archiveFusionBranch(row.branchId),
+        ),
+      ),
     );
     const retired = older
       .filter((_, index) => archived[index]?.status === "fulfilled")

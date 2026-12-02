@@ -67,6 +67,9 @@ const anStudio = vi.hoisted(() => ({
 vi.mock("../server/lib/an-studio.js", () => ({
   isAnStudioEnabled: async () => anStudio.enabled,
 }));
+vi.mock("../server/lib/an-studio-account.js", () => ({
+  recordAnStudioAccount: async () => {},
+}));
 vi.mock("../server/lib/frame-captures.js", () => ({
   newestCapturedFrameIds: async () => anStudio.newestCaptures,
 }));

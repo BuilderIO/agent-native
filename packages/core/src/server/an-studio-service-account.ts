@@ -8,11 +8,9 @@ import { captureRouteError } from "./sentry.js";
 
 export const AN_USER_ID_HEADER = "x-agent-native-user-id";
 
-// Fusion rejects any other shape, so a bad id fails here instead of as a 400 mid-run.
 const AN_USER_ID_PATTERN = /^[A-Za-z0-9_-]{1,128}$/;
 
 const REFRESHED_AT_KEY = "an-studio-service-account-refresh";
-// The refresh token lapses after 30 idle days; twice a day leaves room for missed ticks.
 const REFRESH_EVERY_MS = 12 * 60 * 60 * 1000;
 const RETRY_AFTER_FAILURE_MS = 60 * 60 * 1000;
 
@@ -24,10 +22,6 @@ export function isAnStudioUserId(value: string): boolean {
   return AN_USER_ID_PATTERN.test(value);
 }
 
-/**
- * Runs `fn` as the service account's Builder grant. Fusion calls inside send
- * `anUserId` and nothing else that names the person.
- */
 export async function runAsAnStudioServiceAccount<T>(
   anUserId: string,
   fn: () => Promise<T>,
@@ -64,11 +58,6 @@ function refreshDueAt(record: RefreshRecord | null): number {
     : 0;
 }
 
-/**
- * Builder rotates the refresh token on every use, so the refresh goes through
- * the shared OAuth lease (one server at a time) and a failure alerts staff
- * instead of waiting for a person's request to find it.
- */
 export async function refreshAnStudioServiceAccount(
   now = Date.now(),
 ): Promise<void> {
