@@ -7456,6 +7456,7 @@ export const editorChromeBridgeScript: string = `"use strict";
     );
     transformBadge.style.cssText = "position:fixed;z-index:100000;display:none;pointer-events:none;border:1px solid rgba(255,255,255,0.16);border-radius:4px;background:rgba(24,24,27,0.96);color:rgba(255,255,255,0.96);font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;padding:3px 5px;box-shadow:0 8px 20px rgba(0,0,0,0.28);";
     appendEditorChromeNode(transformBadge);
+    var spacingLabels = {};
     var spacingBadge = document.createElement("div");
     spacingBadge.setAttribute("data-agent-native-spacing-badge", "");
     spacingBadge.setAttribute("data-agent-native-edit-overlay", "spacing-badge");
@@ -7593,7 +7594,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         overlay.style.background = "transparent";
       }
       overlay.querySelectorAll(
-        "[data-agent-native-edit-handle],[data-agent-native-edit-overlay='multi-selection-handle']"
+        "[data-agent-native-edit-handle] > span,[data-agent-native-edit-overlay='multi-selection-handle']"
       ).forEach(function(node) {
         if (!(node instanceof HTMLElement)) return;
         node.style.borderColor = color;
@@ -9099,11 +9100,12 @@ export const editorChromeBridgeScript: string = `"use strict";
       });
     }
     function spacingColor(kind) {
-      return kind === "gap" ? "#ff4fd8" : "var(--design-editor-accent-color)";
+      return kind === "padding" ? "var(--design-editor-accent-color)" : "#ff4fd8";
     }
     function spacingFill(kind, orientation) {
-      var tint = kind === "gap" ? "rgba(255, 79, 216, 0.28)" : "rgba(46, 168, 255, 0.24)";
-      var stripe = kind === "gap" ? "rgba(255, 79, 216, 0.58)" : "rgba(46, 168, 255, 0.52)";
+      var color = spacingColor(kind);
+      var tint = "color-mix(in srgb," + color + " 24%,transparent)";
+      var stripe = "color-mix(in srgb," + color + " 56%,transparent)";
       var angle = orientation === "vertical" ? "135deg" : "45deg";
       var scale = chromeLineScale();
       return "repeating-linear-gradient(" + angle + ", " + stripe + " 0 " + 1 * scale + "px, " + tint + " " + 1 * scale + "px " + 4 * scale + "px, transparent " + 4 * scale + "px " + 7 * scale + "px)";
@@ -9581,9 +9583,11 @@ export const editorChromeBridgeScript: string = `"use strict";
         x = rect.left + handle.region.x + handle.region.width / 2;
         y = rect.top + handle.region.y + handle.region.height / 2;
       }
-      spacingBadge.textContent = handle.kind === "margin" && handle.valueLabel === "auto" && value === handle.value ? "auto" : String(clampSpacingValue(value, handle.kind === "margin")) + "px";
+      var spacingValue = handle.kind === "margin" && handle.valueLabel === "auto" && value === handle.value ? "auto" : String(clampSpacingValue(value, handle.kind === "margin")) + "px";
       spacingBadge.style.display = "block";
-      spacingBadge.style.background = spacingColor(handle.kind);
+      var label = spacingLabels[handle.kind];
+      spacingBadge.textContent = label ? label + " " + spacingValue : spacingValue;
+      spacingBadge.style.background = "color-mix(in srgb," + spacingColor(handle.kind) + " 65%, black)";
       spacingBadge.style.fontSize = 10 * line + "px";
       spacingBadge.style.padding = 2 * line + "px " + 4 * line + "px";
       spacingBadge.style.borderRadius = 3 * line + "px";
@@ -25098,6 +25102,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         return;
       }
       if (e.data.type === "set-editor-chrome-scale") {
+        if (e.data.spacingLabels) spacingLabels = e.data.spacingLabels;
         editorChromeScaleX = Math.max(0.05, Number(e.data.scaleX) || 1);
         editorChromeScaleY = Math.max(
           0.05,

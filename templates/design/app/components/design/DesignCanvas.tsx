@@ -5909,6 +5909,11 @@ export function DesignCanvas({
     iframe.contentWindow?.postMessage(
       {
         type: "set-editor-chrome-scale",
+        spacingLabels: {
+          padding: t("editPanel.labels.padding"),
+          margin: t("editPanel.labels.margin"),
+          gap: t("editPanel.labels.gap"),
+        },
         scaleX: effectiveEditorChromeScaleX,
         scaleY: effectiveEditorChromeScaleY,
       },
@@ -6028,6 +6033,7 @@ export function DesignCanvas({
       "*",
     );
   }, [
+    t,
     handToolActive,
     effectiveEditorChromeScaleX,
     effectiveEditorChromeScaleY,
