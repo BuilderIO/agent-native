@@ -1041,6 +1041,7 @@ export default {
       resizeLeftPanel: "调整左侧面板大小",
       resizeInspector: "调整检查器大小",
       whatsNew: "新功能",
+      viewAllUpdates: "查看所有更新",
       search: "搜索",
       hideFilePanel: "隐藏文件面板",
       showFilePanel: "显示文件面板",

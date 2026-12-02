@@ -51,6 +51,23 @@
   - @agent-native/toolkit@0.18.0
   - @agent-native/recap-cli@0.5.21
 
+## 0.237.2
+
+### Patch Changes
+
+- 533f6ed: Read the Builder LLM gateway's live `/discover` model list at runtime (1h TTL cache, falling back to the bundled catalog when unreachable) so newly launched gateway models appear in the Builder model picker and work without a core release.
+- c003319: The Builder.io model picker now offers the models the Builder gateway serves: GPT-6.2 Sol and Gemini 4 Hydrogen, Neon, Argon and Carbon. It no longer lists ids the gateway had retired and silently rerouted (Gemini 3.1 Pro ran Gemini 4 Argon, Gemini 3.8 Flash ran Gemini 4 Hydrogen, GPT-6.1 Sol, GPT-6 Sol, GPT-5.6 Terra and GPT-5.1 Codex Mini); saved selections of those ids move to the model the gateway was already running. Bring-your-own-key pickers add GPT-6.2 Sol and GPT-6.2 Astra (OpenAI and OpenRouter), Claude Fable 5.2 (Anthropic and OpenRouter) and Gemini 4 (OpenRouter).
+
+  Usage cost estimates now use the providers' rates for Gemini 4, GPT-6.2 Sol and Astra, GPT-6.1 Terra, GPT-6 Luna and Claude Fable 5.2, instead of the catch-all rate.
+
+- Release all public npm packages with a patch version bump.
+- 2452408: Workspace app links now resolve correctly on every deploy shape. The registry `url` is always the app's own address (never a Dispatch page), and one resolver (`@agent-native/core/shared/workspace-links`) builds app, MCP and Dispatch links from it. On a hosted workspace, Settings › Apps › Browse apps and the org switcher open the right page instead of `/dispatch/apps/dispatch/apps`, and org switcher app links open the app directly.
+- Updated dependencies [7e18934]
+- Updated dependencies
+  - @agent-native/actions@0.1.4
+  - @agent-native/agentkit@0.237.2
+  - @agent-native/recap-cli@0.5.115
+
 ## 0.237.1
 
 ### Patch Changes
@@ -4979,40 +4996,5 @@
 ### Patch Changes
 
 - c30393d: Rework Chat's docs (Overview, Your First Feature, Developer Guide) into the same focused format used by the Calendar docs rework: a "Try it out now" card linking to the live chat.agent-native.com app, a What ships Comparison with explicit accent colors, and a Developer Guide quick start plus action inventory and customizing section. Also updates the ar-SA, de-DE, es-ES, fr-FR, hi-IN, ja-JP, ko-KR, pt-BR, zh-CN, and zh-TW locale translations of template-chat.mdx and template-chat-first-edits.mdx to match. template-chat-developers.mdx still has no locale mirrors at all — that gap is pre-existing and already tracked in the i18n coverage baseline.
-
-## 0.175.2
-
-### Patch Changes
-
-- 96d0181: Keep a same-origin Referer on validated embed responses so an embedded Dispatch can open workspace apps. Embed responses previously used `Referrer-Policy: no-referrer`, which stripped the Referer from every same-origin request the page made for the life of the document, so `create-workspace-app-embed-session` rejected Dispatch itself with "Workspace app sessions must be requested by Dispatch." Cross-origin referrers stay fully suppressed.
-- 462f53c: Preserve Builder OAuth state when Builder omits it from the callback query.
-- Release all public npm packages with a patch version bump.
-- 84ab540: Fix mouse-wheel zoom running at trackpad-pinch sensitivity in `usePinchZoom`.
-
-  A single wheel notch saturated the hook's ±50px delta clamp and landed on
-  `exp(0.5)`, so every detent multiplied zoom by ~1.65× regardless of how far the
-  wheel actually turned. Wheel and pinch now run through separate curves — a
-  notch is a 1.1× step, finger separation keeps the exponential — and
-  the device is latched per gesture rather than guessed per event, because macOS
-  ramps an accelerated wheel up from pinch-sized deltas.
-
-  Adds `@agent-native/core/client/zoom-gesture` exporting the shared
-  classification and curves (`resolveZoomGestureDevice`, `zoomFactorForWheelDelta`,
-  `clampZoomFactor`, `accumulateZoomFactor`) so canvases stop re-deriving them.
-
-  `preventDefault` on wheel and touch-pinch is now guarded by `event.cancelable`,
-  which stops the browser Intervention warning Chrome logs per event during a
-  fling.
-
-  Line- and page-mode wheel deltas are converted to pixels before the curve is
-  applied. The curve is calibrated in pixels, so a Firefox line-mode notch
-  (`deltaY: 3`) was being read as three pixels of travel and moved zoom by well
-  under a percent. Classification still reads the raw delta and its real mode —
-  normalising first would push a line tick into the trackpad band.
-
-- Updated dependencies [65a3b88]
-- Updated dependencies
-  - @agent-native/toolkit@0.17.2
-  - @agent-native/recap-cli@0.5.16
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

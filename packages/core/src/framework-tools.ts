@@ -261,6 +261,7 @@ export const CORE_ACTION_GROUPS: Record<string, FrameworkToolGroup> = {
   "search-automation-accounts": "automation",
   "get-usage-alerts": "automation",
   "manage-usage-alert": "automation",
+  "archive-notification": "automation",
   "get-usage-metrics": "automation",
   "get-usage-insights": "automation",
   "get-usage-run": "automation",

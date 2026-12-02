@@ -133,6 +133,9 @@ const messages = {
   "observability.summaryExpired":
     "No summary has appeared yet. You can retry, but the agent may still be working.",
   "onboarding.back": "Back",
+  "onboarding.authSocialSignInLabel": "Configure social sign-in on the host",
+  "onboarding.authSocialSignInDescription":
+    "Set GOOGLE_SIGN_IN_CLIENT_ID and GOOGLE_SIGN_IN_CLIENT_SECRET, or GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET, for Google sign-in. Set GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET for GitHub sign-in.",
   "onboarding.chooseRole": "Choose your role",
   "onboarding.customizeRole": "Let’s customize this for you.",
   "onboarding.roleQuestion": "What best describes your role?",
@@ -4130,6 +4133,17 @@ const messages = {
   "connectAgent.copiedToast":
     "Prompt copied — paste into Claude, ChatGPT, Codex, or your agent",
   "connectAgent.pillAriaLabel": "Copy prompt to connect this app to your agent",
+  "notifications.title": "Notifications",
+  "notifications.markAllRead": "Mark all read",
+  "notifications.empty": "No notifications yet.",
+  "notifications.browserPrompt": "Get a system popup for new notifications.",
+  "notifications.enableBrowser": "Enable",
+  "notifications.dismiss": "Dismiss notification",
+  "notifications.unread_one": "{{count}} unread",
+  "notifications.unread_other": "{{count}} unread",
+  "notifications.severity.info": "Info",
+  "notifications.severity.warning": "Warning",
+  "notifications.severity.critical": "Critical",
 } as const;
 
 export default messages;

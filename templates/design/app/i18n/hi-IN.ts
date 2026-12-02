@@ -1054,6 +1054,7 @@ export default {
       resizeLeftPanel: "बायाँ पैनल का आकार बदलें",
       resizeInspector: "इंस्पेक्टर का आकार बदलें",
       whatsNew: "नया क्या है",
+      viewAllUpdates: "सभी अपडेट देखें",
       search: "खोजें",
       hideFilePanel: "फ़ाइल पैनल छिपाएँ",
       showFilePanel: "फ़ाइल पैनल दिखाएँ",
