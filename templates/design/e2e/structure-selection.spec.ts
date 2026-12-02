@@ -625,6 +625,7 @@ test.describe("groups", () => {
       fillB: "rgba(249, 115, 22, 0.5)",
       text: "rgba(249, 115, 22, 0.5)",
     });
+    await app.settled();
     const repeatedPreviewCommit = await indexHtml(page, id);
     expect(repeatedPreviewCommit).toContain('data-agent-native-group="true"');
     expect(styleOf(repeatedPreviewCommit, "fill-a")).toMatch(/0\.5|50%/);
