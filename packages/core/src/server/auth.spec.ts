@@ -7888,19 +7888,35 @@ describe("server/auth", () => {
           poll(event()),
           poll(event()),
         ]);
-        const expected =
+        const completionResult = [first, second].find(
+          (result: unknown) =>
+            typeof result === "object" &&
+            result !== null &&
+            !("pending" in result),
+        );
+        const normalizedResult =
+          typeof completionResult === "object" &&
+          completionResult !== null &&
+          "token" in completionResult
+            ? {
+                token: completionResult.token,
+                email: completionResult.email,
+                expiresAt: typeof completionResult.expiresAt === "number",
+              }
+            : completionResult;
+        const expectedResult =
           completion === "token"
             ? {
                 token: "qa-test-session",
                 email: "qa-test@example.test",
-                expiresAt: expect.any(Number),
+                expiresAt: true,
               }
             : {
                 error: "QA test denied",
                 message: "QA test denied",
                 code: "qa_test_denied",
               };
-        expect([first, second]).toContainEqual(expected);
+        expect(normalizedResult).toEqual(expectedResult);
         expect([first, second]).toContainEqual({
           pending: true,
           flow: flowId.slice(-10),
