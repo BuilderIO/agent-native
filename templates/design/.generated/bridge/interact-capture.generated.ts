@@ -337,9 +337,32 @@ export const interactCaptureBridgeScript: string = `"use strict";
 
   // app/components/design/bridge/data-bound-text.ts
   var TEXT_FROM_DATA_ATTRIBUTE = "data-agent-native-text-from-data";
-  function textInSource(source, text) {
-    const flat = source.replace(/\\s+/g, " ");
-    return flat.includes(text) || flat.includes(JSON.stringify(text).slice(1, -1));
+  var LINES_AFTER_ANCHOR = 40;
+  var ENTITIES = {
+    amp: "&",
+    lt: "<",
+    gt: ">",
+    quot: '"',
+    apos: "'",
+    nbsp: "\\xA0"
+  };
+  function parseRawModule(body) {
+    const match = /^export default ("(?:[^"\\\\]|\\\\.)*");?\\s*$/s.exec(body);
+    return match?.[1] ? JSON.parse(match[1]) : null;
+  }
+  function decodeEntities(text) {
+    return text.replace(/&(#x[0-9a-f]{1,6}|#\\d{1,7}|\\w+);/gi, (whole, name) => {
+      if (name[0] !== "#") return ENTITIES[name] ?? whole;
+      const code = name[1] === "x" || name[1] === "X" ? parseInt(name.slice(2), 16) : parseInt(name.slice(1), 10);
+      return code <= 1114111 ? String.fromCodePoint(code) : whole;
+    });
+  }
+  var flatten = (text) => text.replace(/\\s+/g, " ").trim();
+  function textInSource(source, line, text) {
+    const near = source.split("\\n").slice(Math.max(0, line - 2), line + LINES_AFTER_ANCHOR).join("\\n").replace(/\\{\\s*(["'\`])\\s*\\1\\s*\\}/g, " ");
+    const written = flatten(decodeEntities(near));
+    const escaped = JSON.stringify(text).slice(1, -1);
+    return written.includes(flatten(text)) || near.includes(escaped);
   }
 
   // ../../node_modules/.pnpm/@jridgewell+sourcemap-codec@1.5.5/node_modules/@jridgewell/sourcemap-codec/dist/sourcemap-codec.mjs
@@ -2328,25 +2351,24 @@ export const interactCaptureBridgeScript: string = `"use strict";
         if (Object.keys(tokens).length) entry.tokens = tokens;
       });
     }
-    function ownText(el) {
+    function ownTexts(el) {
       return Array.from(el.childNodes).filter(function(node) {
         return node.nodeType === Node.TEXT_NODE;
       }).map(function(node) {
-        return node.textContent ?? "";
-      }).join("").replace(/\\s+/g, " ").trim();
+        return (node.textContent ?? "").replace(/\\s+/g, " ").trim();
+      }).filter(Boolean);
     }
     async function readSource(file) {
       var res = await fetch(
         new URL(
-          file.charAt(0) === "/" ? "/@fs" + file : "/" + file,
+          (file.charAt(0) === "/" ? "/@fs" + file : "/" + file) + "?raw",
           window.location.origin
         ),
         { signal: AbortSignal.timeout(SOURCE_MAP_WAIT_MS) }
       );
-      if (!res.ok || /html/.test(res.headers.get("content-type") ?? "")) {
-        throw new Error("source-unreadable");
-      }
-      return res.text();
+      var source = res.ok ? parseRawModule(await res.text()) : null;
+      if (source === null) throw new Error("source-unreadable");
+      return source;
     }
     async function addDataBoundMarks(elements, sources, html) {
       var files = /* @__PURE__ */ new Map();
@@ -2354,13 +2376,15 @@ export const interactCaptureBridgeScript: string = `"use strict";
       await Promise.all(
         Object.entries(elements).map(async function([nodeId, entry]) {
           var el = sources.get(nodeId);
-          var text = el ? ownText(el) : "";
-          if (!text) return;
+          var texts = el ? ownTexts(el) : [];
+          if (!texts.length) return;
           var file = entry.anchor.file;
           var pending = files.get(file) ?? readSource(file);
           files.set(file, pending);
           var [read] = await Promise.allSettled([pending]);
-          if (read.status !== "fulfilled" || textInSource(read.value, text)) {
+          if (read.status !== "fulfilled" || texts.every(function(text) {
+            return textInSource(read.value, entry.anchor.line, text);
+          })) {
             return;
           }
           entry.dataBound = ["text"];

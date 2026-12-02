@@ -8,7 +8,11 @@ import {
   buildSourceEquivalentSelector,
   resolveSourceEquivalentSelectorResult,
 } from "../../../../shared/source-equivalent-selector";
-import { TEXT_FROM_DATA_ATTRIBUTE, textInSource } from "./data-bound-text";
+import {
+  parseRawModule,
+  TEXT_FROM_DATA_ATTRIBUTE,
+  textInSource,
+} from "./data-bound-text";
 import {
   elementDebugProvenance,
   remapReactElementProvenance,
@@ -574,31 +578,28 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     });
   }
 
-  function ownText(el: Element): string {
+  function ownTexts(el: Element): string[] {
     return Array.from(el.childNodes)
       .filter(function (node) {
         return node.nodeType === Node.TEXT_NODE;
       })
       .map(function (node) {
-        return node.textContent ?? "";
+        return (node.textContent ?? "").replace(/\s+/g, " ").trim();
       })
-      .join("")
-      .replace(/\s+/g, " ")
-      .trim();
+      .filter(Boolean);
   }
 
   async function readSource(file: string): Promise<string> {
     var res = await fetch(
       new URL(
-        file.charAt(0) === "/" ? "/@fs" + file : "/" + file,
+        (file.charAt(0) === "/" ? "/@fs" + file : "/" + file) + "?raw",
         window.location.origin,
       ),
       { signal: AbortSignal.timeout(SOURCE_MAP_WAIT_MS) },
     );
-    if (!res.ok || /html/.test(res.headers.get("content-type") ?? "")) {
-      throw new Error("source-unreadable");
-    }
-    return res.text();
+    var source = res.ok ? parseRawModule(await res.text()) : null;
+    if (source === null) throw new Error("source-unreadable");
+    return source;
   }
 
   async function addDataBoundMarks(
@@ -611,13 +612,18 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     await Promise.all(
       Object.entries(elements).map(async function ([nodeId, entry]) {
         var el = sources.get(nodeId);
-        var text = el ? ownText(el) : "";
-        if (!text) return;
+        var texts = el ? ownTexts(el) : [];
+        if (!texts.length) return;
         var file = entry.anchor.file;
         var pending = files.get(file) ?? readSource(file);
         files.set(file, pending);
         var [read] = await Promise.allSettled([pending]);
-        if (read.status !== "fulfilled" || textInSource(read.value, text)) {
+        if (
+          read.status !== "fulfilled" ||
+          texts.every(function (text) {
+            return textInSource(read.value, entry.anchor.line, text);
+          })
+        ) {
           return;
         }
         entry.dataBound = ["text"];
