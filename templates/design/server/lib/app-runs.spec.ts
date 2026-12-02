@@ -82,6 +82,16 @@ describe("runFusionAgent", () => {
     expect(mocks.insert).not.toHaveBeenCalled();
   });
 
+  it("blocks a run when the branch's credits can't be read", async () => {
+    mocks.record.mockRejectedValueOnce(new Error("credit_usage_unavailable"));
+
+    await expect(
+      runFusionAgent({ designId: "d1", kind: "build" }, args),
+    ).rejects.toThrow("credit_usage_unavailable");
+
+    expect(mocks.send).not.toHaveBeenCalled();
+  });
+
   it("logs a completed run with the files its edit tools wrote", async () => {
     sendWithSteps([
       { type: "tool", name: "Edit" },

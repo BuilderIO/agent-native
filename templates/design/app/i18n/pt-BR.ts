@@ -906,7 +906,8 @@ export default {
   },
   anStudioLimit: {
     daily: "Você usou os créditos de hoje. Eles são redefinidos às {{time}}.",
-    monthly: "Seu workspace usou os créditos deste mês. Eles são redefinidos às {{time}}.",
+    monthly:
+      "Seu workspace usou os créditos deste mês. Eles são redefinidos às {{time}}.",
     apps: "Você atingiu o limite de {{count}} apps. Exclua um para criar outro.",
   },
   appRuns: {

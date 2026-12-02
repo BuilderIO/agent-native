@@ -18,6 +18,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { useReportAnStudioLimit } from "@/lib/an-studio-limit";
 
 const EDITS_REFETCH_INTERVAL_MS = 10000;
 
@@ -30,6 +31,7 @@ interface FusionEditsResult {
 }
 
 export function FusionAppEditsMenu({ designId }: FusionAppEditsMenuProps) {
+  const reportLimit = useReportAnStudioLimit();
   const applyEditsMutation = useActionMutation("apply-builder-edits");
   const { data: editsData } = useActionQuery<FusionEditsResult>(
     "list-builder-edits",
@@ -79,7 +81,12 @@ export function FusionAppEditsMenu({ designId }: FusionAppEditsMenuProps) {
       >
         <DropdownMenuItem
           disabled={applying}
-          onSelect={() => applyEditsMutation.mutate({ designId })}
+          onSelect={() =>
+            applyEditsMutation.mutate(
+              { designId },
+              { onError: (error) => void reportLimit(error) },
+            )
+          }
         >
           {applying ? <Spinner /> : <IconWand className="size-4" />}
           {

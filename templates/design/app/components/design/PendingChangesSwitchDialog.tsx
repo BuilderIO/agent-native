@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
+import { useReportAnStudioLimit } from "@/lib/an-studio-limit";
 
 export function PendingChangesSwitchDialog({
   open,
@@ -32,6 +33,7 @@ export function PendingChangesSwitchDialog({
   onBuilt: () => void;
 }) {
   const t = useT();
+  const reportLimit = useReportAnStudioLimit();
   const build = useActionMutation("build-frame-changes");
   return (
     <AlertDialog open={open}>
@@ -75,7 +77,9 @@ export function PendingChangesSwitchDialog({
                 { designId },
                 {
                   onSuccess: onBuilt,
-                  onError: (error) => toast.error(error.message),
+                  onError: (error) => {
+                    if (!reportLimit(error)) toast.error(error.message);
+                  },
                 },
               )
             }

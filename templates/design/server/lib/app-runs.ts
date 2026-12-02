@@ -118,15 +118,19 @@ export async function runFusionAgent(
       throw new Error("An agent run needs a signed-in user to log it against");
     }
     const owner = await readDesignOwner(run.designId);
-    await recordCredits(args, owner);
+    await recordBranchCredits({
+      projectId: args.projectId,
+      branchName: args.branchName,
+      owner,
+    });
     await assertWithinCreditLimits(owner);
     const result = await logFusionRun(run, args, requestedBy);
-    await recordCredits(args, owner);
+    await recordCreditsAfterRun(args, owner);
     return result;
   });
 }
 
-export async function readDesignOwner(designId: string): Promise<LimitOwner> {
+async function readDesignOwner(designId: string): Promise<LimitOwner> {
   const access = await assertAccess("design", designId, "editor", undefined, {
     skipResourceBody: true,
   });
@@ -137,7 +141,10 @@ export async function readDesignOwner(designId: string): Promise<LimitOwner> {
   };
 }
 
-async function recordCredits(args: SendArgs, owner: LimitOwner): Promise<void> {
+async function recordCreditsAfterRun(
+  args: SendArgs,
+  owner: LimitOwner,
+): Promise<void> {
   try {
     await recordBranchCredits({
       projectId: args.projectId,

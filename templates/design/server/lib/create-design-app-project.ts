@@ -10,7 +10,7 @@ import {
   writeFusionApp,
   type DesignFusionApp,
 } from "../../shared/full-app.js";
-import { assertCanCreateApp, recordAnStudioApp } from "./an-studio-limits.js";
+import { releaseAnStudioApp, reserveAnStudioApp } from "./an-studio-limits.js";
 import { runFusionAgent } from "./app-runs.js";
 import { mutateDesignData } from "./design-data-mutation.js";
 import {
@@ -58,7 +58,7 @@ export async function createDesignAppProject({
 
   const ownerEmail = getRequestUserEmail();
   if (!ownerEmail) fail("Not signed in", { statusCode: 401 });
-  await assertCanCreateApp({
+  await reserveAnStudioApp(designId, {
     email: ownerEmail,
     orgId: await resolveOrgIdForEmail(ownerEmail),
   });
@@ -72,6 +72,7 @@ export async function createDesignAppProject({
   try {
     draft = await createFusionProject({ name: title });
   } catch (error) {
+    await releaseAnStudioApp(designId);
     fail(failureMessage(error), {
       errorCode: isProjectCapError(error)
         ? APP_LIMIT_CODE
@@ -105,7 +106,6 @@ export async function createDesignAppProject({
       },
     });
   await writeApp(startingApp);
-  await recordAnStudioApp(designId, ownerEmail);
 
   const sent = await runFusionAgent(
     { designId, kind: "prompt" },

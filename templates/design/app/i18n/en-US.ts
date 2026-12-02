@@ -828,7 +828,8 @@ export default {
   },
   anStudioLimit: {
     daily: "You've used today's credits. They reset at {{time}}.",
-    monthly: "Your workspace has used this month's credits. They reset at {{time}}.",
+    monthly:
+      "Your workspace has used this month's credits. They reset at {{time}}.",
     apps: "You've reached the limit of {{count}} apps. Delete one to create another.",
   },
   appRuns: {

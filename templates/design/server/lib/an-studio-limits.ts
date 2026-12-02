@@ -106,7 +106,7 @@ export async function assertWithinCreditLimits(
     );
   }
 
-  if (limits.monthlyCreditsPerOrg === undefined) return;
+  if (limits.monthlyCreditsPerOrg === undefined || !owner.orgId) return;
   const { spent } = firstRow(
     await db
       .select({
@@ -131,36 +131,44 @@ export async function assertWithinCreditLimits(
   }
 }
 
-export async function assertCanCreateApp(
+export async function reserveAnStudioApp(
+  designId: string,
   owner: LimitOwner,
   { db = getDb() }: { db?: Db } = {},
 ): Promise<void> {
   await assertWithinCreditLimits(owner, { db });
   const { appsPerOwner } = anStudioLimitsConfig.read();
-  const { apps } = firstRow(
-    await db
-      .select({ apps: count() })
-      .from(schema.anStudioApps)
-      .where(eq(schema.anStudioApps.ownerEmail, owner.email)),
-  );
-  if (apps >= appsPerOwner) {
-    limitReached(
-      "apps",
-      `App limit reached: you can have ${appsPerOwner} apps. Delete one to create another.`,
-      { count: appsPerOwner },
+  await db.transaction(async (tx) => {
+    await tx.execute(
+      sql`SELECT pg_advisory_xact_lock(hashtextextended(${`an-studio-apps:${owner.email}`}, 0::bigint))`,
     );
-  }
+    const { apps } = firstRow(
+      await tx
+        .select({ apps: count() })
+        .from(schema.anStudioApps)
+        .where(eq(schema.anStudioApps.ownerEmail, owner.email)),
+    );
+    if (apps >= appsPerOwner) {
+      limitReached(
+        "apps",
+        `App limit reached: you can have ${appsPerOwner} apps. Delete one to create another.`,
+        { count: appsPerOwner },
+      );
+    }
+    await tx
+      .insert(schema.anStudioApps)
+      .values({ designId, ownerEmail: owner.email })
+      .onConflictDoNothing();
+  });
 }
 
-export async function recordAnStudioApp(
+export async function releaseAnStudioApp(
   designId: string,
-  ownerEmail: string,
   { db = getDb() }: { db?: Db } = {},
 ): Promise<void> {
   await db
-    .insert(schema.anStudioApps)
-    .values({ designId, ownerEmail })
-    .onConflictDoNothing();
+    .delete(schema.anStudioApps)
+    .where(eq(schema.anStudioApps.designId, designId));
 }
 
 export async function recordBranchCredits(
@@ -172,7 +180,13 @@ export async function recordBranchCredits(
   { db = getDb(), now = new Date() }: { db?: Db; now?: Date } = {},
 ): Promise<void> {
   const { projectId, branchName, owner } = args;
-  const status = await getBuilderBranchStatus({ projectId, branchName });
+  const status = await getBuilderBranchStatus({ projectId, branchName }).catch(
+    () =>
+      fail("Couldn't read this app's credit usage. Try again in a moment.", {
+        errorCode: "credit_usage_unavailable",
+        statusCode: 503,
+      }),
+  );
   if (status.creditsBilled === null) return;
   const billed = status.creditsBilled;
 

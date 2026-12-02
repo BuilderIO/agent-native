@@ -28,6 +28,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { useReportAnStudioLimit } from "@/lib/an-studio-limit";
 
 const EDITS_REFETCH_INTERVAL_MS = 10000;
 const DEPLOY_POLL_INTERVAL_MS = 6000;
@@ -64,6 +65,7 @@ export function FusionAppMenu({
   editorUrl,
   deployedUrl,
 }: FusionAppMenuProps) {
+  const reportLimit = useReportAnStudioLimit();
   const applyEditsMutation = useActionMutation("apply-builder-edits");
   const pushMutation = useActionMutation("push-builder-app");
   const deployMutation = useActionMutation("deploy-builder-app");
@@ -225,7 +227,14 @@ export function FusionAppMenu({
         {pendingCount > 0 ? (
           <DropdownMenuItem
             disabled={applyEditsMutation.isPending}
-            onSelect={() => applyEditsMutation.mutate({ designId } as any)}
+            onSelect={() =>
+              applyEditsMutation.mutate(
+                { designId },
+                {
+                  onError: (error: unknown) => void reportLimit(error),
+                },
+              )
+            }
           >
             {applyEditsMutation.isPending ? (
               <Spinner className="size-4" />

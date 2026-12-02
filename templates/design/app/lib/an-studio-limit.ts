@@ -1,4 +1,5 @@
-import type { useFormatters, useT } from "@agent-native/core/client/i18n";
+import { useFormatters, useT } from "@agent-native/core/client/i18n";
+import { toast } from "sonner";
 
 const AN_STUDIO_LIMIT_CODE = "an_studio_limit_reached";
 
@@ -28,4 +29,14 @@ export function anStudioLimitNotice(
       : "anStudioLimit.daily",
     { time },
   );
+}
+
+export function useReportAnStudioLimit(): (error: unknown) => boolean {
+  const t = useT();
+  const { formatDate } = useFormatters();
+  return (error) => {
+    const notice = anStudioLimitNotice(error, t, formatDate);
+    if (notice) toast.error(notice);
+    return notice !== null;
+  };
 }

@@ -14,6 +14,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Spinner } from "@/components/ui/spinner";
+import { useReportAnStudioLimit } from "@/lib/an-studio-limit";
 import type { PendingChangesState } from "@/pages/design-editor/use-pending-changes";
 
 export interface BuildMenuProps {
@@ -32,13 +33,16 @@ export function BuildMenu({
   triggerClassName,
 }: BuildMenuProps) {
   const t = useT();
+  const reportLimit = useReportAnStudioLimit();
   const build = useActionMutation("build-frame-changes");
   const runBuild = () =>
     build.mutate(
       { designId },
       {
         onSuccess: () => toast.success(t("designEditor.build.finished")),
-        onError: (error) => toast.error(error.message),
+        onError: (error) => {
+          if (!reportLimit(error)) toast.error(error.message);
+        },
       },
     );
   const batch = useActionQuery("read-build-batch", { designId }).data?.batch;

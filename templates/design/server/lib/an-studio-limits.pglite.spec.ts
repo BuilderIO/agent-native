@@ -5,15 +5,26 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import * as schema from "../db/schema.js";
 
-const status = vi.hoisted(() => ({ creditsBilled: null as number | null }));
+const status = vi.hoisted(() => ({
+  creditsBilled: null as number | null,
+  unreadable: false,
+}));
 
 vi.mock("@agent-native/core/server", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@agent-native/core/server")>()),
-  getBuilderBranchStatus: vi.fn(async () => ({ ...status })),
+  getBuilderBranchStatus: vi.fn(async () => {
+    if (status.unreadable) throw new Error("fusion down");
+    return { creditsBilled: status.creditsBilled };
+  }),
 }));
 
-const { assertCanCreateApp, assertWithinCreditLimits, recordBranchCredits } =
-  await import("./an-studio-limits.js");
+const { resetAppConfigForTests } = await import("@agent-native/core/server");
+const {
+  assertWithinCreditLimits,
+  recordBranchCredits,
+  releaseAnStudioApp,
+  reserveAnStudioApp,
+} = await import("./an-studio-limits.js");
 
 const require = createRequire(
   new URL("../../../../packages/core/package.json", import.meta.url),
@@ -45,6 +56,7 @@ async function setup() {
 describe("AN Studio limits", () => {
   beforeEach(() => {
     status.creditsBilled = null;
+    status.unreadable = false;
   });
 
   it("counts a branch's credit growth once, even when two runs read at the same time", async () => {
@@ -91,7 +103,7 @@ describe("AN Studio limits", () => {
     await pglite.close();
   });
 
-  it("refuses a sixth app", async () => {
+  it("lets only one of two simultaneous creates take the last app slot, and a released slot frees up", async () => {
     const { pglite, db } = await setup();
     for (let i = 0; i < 4; i++) {
       await pglite.query("INSERT INTO an_studio_apps VALUES ($1, $2)", [
@@ -99,15 +111,66 @@ describe("AN Studio limits", () => {
         owner.email,
       ]);
     }
-    await expect(assertCanCreateApp(owner, { db })).resolves.toBeUndefined();
-
-    await pglite.query("INSERT INTO an_studio_apps VALUES ('d4', $1)", [
-      owner.email,
+    const results = await Promise.allSettled([
+      reserveAnStudioApp("d4", owner, { db }),
+      reserveAnStudioApp("d5", owner, { db }),
     ]);
-    await expect(assertCanCreateApp(owner, { db })).rejects.toMatchObject({
+    expect(results.map((r) => r.status).sort()).toEqual([
+      "fulfilled",
+      "rejected",
+    ]);
+    const refused = results.find((r) => r.status === "rejected");
+    expect(refused?.reason).toMatchObject({
       errorCode: "an_studio_limit_reached",
       details: { kind: "apps", count: 5 },
     });
+
+    await releaseAnStudioApp("d0", { db });
+    await expect(
+      reserveAnStudioApp("d6", owner, { db }),
+    ).resolves.toBeUndefined();
+    await pglite.close();
+  });
+
+  it("blocks with a typed error when Fusion's credit reading can't be fetched", async () => {
+    const { pglite, db } = await setup();
+    status.unreadable = true;
+    await expect(
+      recordBranchCredits(branch, { db, now }),
+    ).rejects.toMatchObject({ errorCode: "credit_usage_unavailable" });
+    await pglite.close();
+  });
+
+  it("skips the monthly cap for an owner with no workspace", async () => {
+    const { pglite, db } = await setup();
+    vi.stubEnv("DESIGN_AN_STUDIO_MONTHLY_CREDITS_PER_ORG", "1");
+    resetAppConfigForTests();
+    await pglite.exec(
+      "INSERT INTO design_credit_usage VALUES ('someone@example.com', '', '2026-12-01', 5)",
+    );
+    await expect(
+      assertWithinCreditLimits(
+        { email: "x@example.com", orgId: null },
+        { db, now },
+      ),
+    ).resolves.toBeUndefined();
+    await expect(
+      assertWithinCreditLimits(
+        { email: "x@example.com", orgId: "org-1" },
+        { db, now },
+      ),
+    ).resolves.toBeUndefined();
+    await pglite.exec(
+      "INSERT INTO design_credit_usage VALUES ('someone@example.com', 'org-1', '2026-12-01', 5)",
+    );
+    await expect(
+      assertWithinCreditLimits(
+        { email: "x@example.com", orgId: "org-1" },
+        { db, now },
+      ),
+    ).rejects.toMatchObject({ details: { kind: "monthly" } });
+    vi.unstubAllEnvs();
+    resetAppConfigForTests();
     await pglite.close();
   });
 });

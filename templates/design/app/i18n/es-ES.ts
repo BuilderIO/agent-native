@@ -909,7 +909,8 @@ export default {
   },
   anStudioLimit: {
     daily: "Has usado los créditos de hoy. Se restablecen a las {{time}}.",
-    monthly: "Tu espacio de trabajo ha usado los créditos de este mes. Se restablecen a las {{time}}.",
+    monthly:
+      "Tu espacio de trabajo ha usado los créditos de este mes. Se restablecen a las {{time}}.",
     apps: "Has alcanzado el límite de {{count}} aplicaciones. Elimina una para crear otra.",
   },
   appRuns: {
