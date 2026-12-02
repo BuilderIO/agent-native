@@ -1101,6 +1101,7 @@ export default {
       selectToEditHint: "اختر عنصرًا في الصفحة لتغييره",
       capture: "التقاط إلى اللوحة",
       captureHint: "انسخ جزءًا من الصفحة إلى اللوحة للتصميم عليه",
+      captureRefresh: "تحديث {{name}}",
       captureWholePage: "الصفحة كاملة",
       captureVisible: "ما يظهر على الشاشة",
       capturePick: "اختر جزءًا",
@@ -1134,6 +1135,15 @@ export default {
       nothingPicked: "اختر جزءًا من الصفحة أولًا.",
       unreadable: "تعذّرت قراءة الصفحة لالتقاطها.",
       failed: "تعذّر الالتقاط إلى اللوحة.",
+      refreshed: "تم تحديث {{name}} من التطبيق",
+      pending: "{{count}} معلّقة",
+      pendingHint:
+        "تعديلات على هذا الإطار لم تُضف إلى الكود بعد. أنشئها من قائمة الإنشاء.",
+      codeChanged: "تغيّر الكود",
+      codeChangedHint:
+        "غيّر وكيل كود هذا الإطار. افتح التطبيق على هذه الصفحة، ثم اختر تحديث من الالتقاط.",
+      statusUnknown: "الحالة غير معروفة",
+      statusUnknownHint: "تعذّر التحقق مما إذا كان كود هذا الإطار قد تغيّر.",
       captured: "تم الالتقاط إلى اللوحة باسم {{name}}",
       capturedPageTop:
         "تم التقاط أعلى {{max}} بكسل من صفحة طولها {{height}} بكسل إلى اللوحة باسم {{name}}",

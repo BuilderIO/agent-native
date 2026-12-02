@@ -1,8 +1,16 @@
 import { useFeatureFlag } from "@agent-native/core/client/feature-flags";
-import { useActionMutation } from "@agent-native/core/client/hooks";
+import {
+  useActionMutation,
+  useActionQuery,
+} from "@agent-native/core/client/hooks";
 import { AN_STUDIO_FLAG } from "@agent-native/core/feature-flags/registry";
 import { getFrameGroupBounds } from "@shared/canvas-math";
 import { type CodeLayerNode } from "@shared/code-layer";
+import {
+  appFrameScope,
+  frameRoute,
+  routeWithState,
+} from "@shared/interact-location";
 import { type NodeRewriteProposal } from "@shared/node-rewrite";
 import { parsePenNodes } from "@shared/pen-path";
 import { useState, useEffect, useCallback, useRef, useMemo } from "react";
@@ -10,6 +18,7 @@ import { flushSync } from "react-dom";
 import { toast } from "sonner";
 
 import { isShowKeyboardShortcutsHotkey } from "@/hooks/useDesignHotkeys";
+import { prettyScreenName } from "@/lib/screen-names";
 
 import {
   boardRenderOffset,
@@ -52,7 +61,10 @@ import {
   getScreenFrameOriginCanvas,
   shouldPopToOverviewOnZoomChange,
 } from "../overview-camera";
-import { discardPendingLiveEditCollections } from "../pending-edits";
+import {
+  discardPendingLiveEditCollections,
+  resolveOverviewScreenSourceType,
+} from "../pending-edits";
 import { cancelPrototypeNavigationTransition } from "../prototype-navigation-transition";
 import {
   computeInteractZoomToFit,
@@ -633,7 +645,7 @@ export function useEditorModes({
     () => getDesignDataRecord(designDataJson, "screenMetadata"),
     [designDataJson],
   );
-  const { interactRoutePathFor } = useInteractLocation({
+  const { interactRoutePathFor, capturedFrameAtPage } = useInteractLocation({
     enabled: interactLocationEnabled,
     designId: id,
     interactActive: responsiveInteractActive,
@@ -644,6 +656,86 @@ export function useEditorModes({
     setLiveRoutePath: handleLiveRoutePathChange,
     focusScreen: focusOverviewScreen,
   });
+  const appScreenId = useMemo(
+    () =>
+      overviewScreens.find(
+        (screen) =>
+          resolveOverviewScreenSourceType(screen, designSourceType) ===
+            "fusion" && !appFrameScope(screenMetadata[screen.id]),
+      )?.id ?? null,
+    [overviewScreens, designSourceType, screenMetadata],
+  );
+  const openAppFrameInInteract = useCallback(
+    (frameId: string) => {
+      const frame = overviewScreens.find((screen) => screen.id === frameId);
+      const route = frame ? frameRoute(frame, screenMetadata[frameId]) : null;
+      if (!appScreenId || !route) return;
+      handleLiveRoutePathChange(appScreenId, routeWithState(route));
+      navigateInteractToScreen(appScreenId);
+    },
+    [
+      appScreenId,
+      overviewScreens,
+      screenMetadata,
+      handleLiveRoutePathChange,
+      navigateInteractToScreen,
+    ],
+  );
+  const capturedFrames = useMemo(
+    () =>
+      interactLocationEnabled
+        ? overviewScreens.flatMap((screen) => {
+            const metadata = screenMetadata[screen.id];
+            const route = appFrameScope(metadata)
+              ? frameRoute(screen, metadata)
+              : null;
+            return route ? [{ id: screen.id, ...route }] : [];
+          })
+        : [],
+    [interactLocationEnabled, overviewScreens, screenMetadata],
+  );
+  const frameStatus = useActionQuery(
+    "read-app-frame-status",
+    { designId: id ?? "" },
+    { enabled: Boolean(id) && capturedFrames.length > 0 },
+  );
+  const appFrameLabels = useMemo(
+    () =>
+      Object.fromEntries(
+        capturedFrames.map((frame) => [
+          frame.id,
+          {
+            page: frame.state ? `${frame.route} · ${frame.state}` : frame.route,
+            badge:
+              frameStatus.isError ||
+              (frameStatus.data?.truncated &&
+                !(frame.id in frameStatus.data.frames))
+                ? ("status-unknown" as const)
+                : frameStatus.data?.frames[frame.id]?.codeChanged
+                  ? ("code-changed" as const)
+                  : undefined,
+          },
+        ]),
+      ),
+    [capturedFrames, frameStatus.isError, frameStatus.data],
+  );
+  const appFrameRefresh = useMemo(() => {
+    const frame = capturedFrameAtPage
+      ? overviewScreens.find((screen) => screen.id === capturedFrameAtPage)
+      : undefined;
+    const scope = frame ? appFrameScope(screenMetadata[frame.id]) : null;
+    if (!frame || (scope !== "page" && scope !== "viewport")) return null;
+    const title = (screenMetadata[frame.id] as { title?: unknown } | undefined)
+      ?.title;
+    return {
+      id: frame.id,
+      name:
+        typeof title === "string" && title
+          ? title
+          : prettyScreenName(frame.filename),
+      mode: scope === "page" ? ("page" as const) : ("visible" as const),
+    };
+  }, [capturedFrameAtPage, overviewScreens, screenMetadata]);
   const requestDarkStyles = useCallback(() => {
     runRequestDarkStyles({
       designId: id,
@@ -1396,6 +1488,9 @@ export function useEditorModes({
     responsiveInteractActive,
     interactLocationEnabled,
     interactRoutePathFor,
+    openAppFrameInInteract,
+    appFrameRefresh,
+    appFrameLabels,
     suppressOverviewPopForExplicitZoomRef,
     handleModeChange,
     handleOverviewFrameAction,

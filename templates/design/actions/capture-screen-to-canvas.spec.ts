@@ -12,6 +12,7 @@ const mocks = vi.hoisted(() => {
   selectChain.where.mockImplementation(() => selectChain);
   selectChain.limit.mockImplementation(() => Promise.resolve(sourceRows));
   return {
+    selectLimit: selectChain.limit,
     db: { select: vi.fn(() => selectChain) },
     schema: {
       designFiles: {
@@ -23,6 +24,8 @@ const mocks = vi.hoisted(() => {
     },
     assertAccess: vi.fn(),
     createFileRun: vi.fn(),
+    updateFileRun: vi.fn(),
+    readFrameCapture: vi.fn(async (): Promise<unknown> => null),
     anStudioEnabled: vi.fn(async () => false),
     uploadFile: vi.fn(),
     saveFrameCapture: vi.fn(),
@@ -62,6 +65,9 @@ vi.mock("./create-file.js", () => ({
   default: { run: mocks.createFileRun },
 }));
 vi.mock("./delete-file.js", () => ({ default: { run: vi.fn() } }));
+vi.mock("./update-file.js", () => ({
+  default: { run: mocks.updateFileRun },
+}));
 vi.mock("../server/lib/an-studio.js", () => ({
   isAnStudioEnabled: mocks.anStudioEnabled,
 }));
@@ -74,6 +80,7 @@ vi.mock("@agent-native/core/server/request-context", () => ({
 vi.mock("../server/lib/frame-captures.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../server/lib/frame-captures.js")>()),
   saveFrameCapture: mocks.saveFrameCapture,
+  readFrameCapture: mocks.readFrameCapture,
   hasFrameCapture: async () => false,
 }));
 
@@ -81,6 +88,7 @@ import {
   CAPTURE_MAX_CHARS,
   CAPTURE_MAX_DIMENSION_PX,
 } from "../shared/interact-capture.js";
+import { annotateScreenHtmlForPersist } from "../shared/screen-annotation.js";
 import action from "./capture-screen-to-canvas.js";
 
 const PAGE = `<!doctype html><html><head><style>.card{color:red}</style><script>window.x=1</script></head><body class="page"><nav data-agent-native-node-id="nav"><a href="javascript:alert(1)" onclick="steal()">Home</a></nav><main data-agent-native-node-id="main"><div class="card" data-agent-native-node-id="card" data-agent-native-capture-root="">Card</div></main><iframe src="https://example.com"></iframe></body></html>`;
@@ -321,6 +329,111 @@ describe("capture-screen-to-canvas", () => {
       ).rejects.toMatchObject({
         errorCode: "capture_file_storage_unavailable",
       });
+      expect(mocks.createFileRun).not.toHaveBeenCalled();
+      expect(mocks.saveFrameCapture).not.toHaveBeenCalled();
+    });
+
+    const baseline = '<p data-agent-native-node-id="title">old</p>';
+    const old = annotateScreenHtmlForPersist(baseline, "html");
+    function stageRefresh(frameContent: string, writes = true): void {
+      mocks.uploadFile.mockResolvedValue({
+        url: "https://cdn.example.com/capture.png",
+        provider: "test",
+      });
+      mocks.readFrameCapture.mockResolvedValueOnce({
+        html: baseline,
+        capture: {
+          elements: {
+            title: { anchor: { file: "src/Title.tsx", line: 3, column: 1 } },
+          },
+        },
+      });
+      mocks.selectLimit
+        .mockResolvedValueOnce([
+          { id: "home", filename: "home.html", fileType: "html" },
+        ])
+        .mockResolvedValueOnce([
+          { id: "about", filename: "about.html", content: frameContent },
+        ]);
+      if (!writes) return;
+      mocks.selectLimit.mockImplementationOnce(async () => {
+        const written = mocks.updateFileRun.mock.calls.at(-1)?.[0] as
+          | { content: string }
+          | undefined;
+        return [
+          {
+            id: "about",
+            filename: "about.html",
+            content: annotateScreenHtmlForPersist(
+              written?.content ?? "",
+              "html",
+            ),
+          },
+        ];
+      });
+    }
+    const refresh = () =>
+      action.run({
+        designId: "design-1",
+        sourceFileId: "home",
+        mode: "page",
+        html,
+        app,
+        refreshFrameId: "about",
+      });
+
+    it("refreshes a captured frame in place and keeps its place on the canvas", async () => {
+      stageRefresh(old);
+      const result = await refresh();
+      expect(mocks.createFileRun).not.toHaveBeenCalled();
+      expect(mocks.updateFileRun).toHaveBeenCalledWith(
+        { id: "about", content: expect.stringContaining(">Card") },
+        undefined,
+      );
+      expect(mocks.saveFrameCapture).toHaveBeenCalledWith(
+        expect.objectContaining({ frameId: "about" }),
+      );
+      expect(result.placement).toBe("refreshed");
+      expect(
+        (mocks.getDesignData().canvasFrames as Record<string, unknown>).about,
+      ).toMatchObject({ x: 1496, y: 0 });
+    });
+
+    it("refuses to refresh a frame with edits that aren't in the code yet", async () => {
+      stageRefresh(
+        annotateScreenHtmlForPersist(baseline.replace("old", "edited"), "html"),
+        false,
+      );
+      await expect(refresh()).rejects.toMatchObject({
+        errorCode: "capture_frame_has_edits",
+      });
+      expect(mocks.updateFileRun).not.toHaveBeenCalled();
+      expect(mocks.saveFrameCapture).not.toHaveBeenCalled();
+    });
+
+    it("puts the previous frame back when the new capture can't be saved", async () => {
+      stageRefresh(old);
+      mocks.saveFrameCapture.mockRejectedValueOnce(new Error("db down"));
+      await expect(refresh()).rejects.toThrow("db down");
+      expect(mocks.updateFileRun).toHaveBeenLastCalledWith(
+        { id: "about", content: old },
+        undefined,
+      );
+    });
+
+    it("refuses to refresh a frame that is not a captured app frame, or with an-studio off", async () => {
+      mocks.uploadFile.mockResolvedValue({
+        url: "https://cdn.example.com/capture.png",
+        provider: "test",
+      });
+      await expect(refresh()).rejects.toMatchObject({
+        errorCode: "capture_frame_not_found",
+      });
+      mocks.anStudioEnabled.mockResolvedValue(false);
+      await expect(refresh()).rejects.toMatchObject({
+        errorCode: "capture_app_invalid",
+      });
+      expect(mocks.updateFileRun).not.toHaveBeenCalled();
       expect(mocks.createFileRun).not.toHaveBeenCalled();
       expect(mocks.saveFrameCapture).not.toHaveBeenCalled();
     });

@@ -83,6 +83,7 @@ import type { EditorHistory } from "./use-editor-history";
 import type { EditorLayerModels } from "./use-editor-layer-models";
 import type { EditorLayoutAndStructure } from "./use-editor-layout-and-structure";
 import type { EditorLiveEditsAndPresence } from "./use-editor-live-edits-and-presence";
+import type { EditorModes } from "./use-editor-modes";
 import type { EditorSelectionAndStyles } from "./use-editor-selection-and-styles";
 import type { EditorToolsAndVectors } from "./use-editor-tools-and-vectors";
 import { useInteractCapture } from "./use-interact-capture";
@@ -185,7 +186,9 @@ export function useEditorLayerActions({
   editorLayoutAndStructure,
   editorEditCommands,
   editorLayerModels,
+  editorModes,
 }: {
+  editorModes: EditorModes;
   editorCore: EditorCore;
   editorHistory: EditorHistory;
   editorGenerationAndAccess: EditorGenerationAndAccess;
@@ -1624,6 +1627,7 @@ export function useEditorLayerActions({
       }),
     setActiveFileId,
     onRuntimeLayerSnapshot: handleScreenRuntimeLayerSnapshot,
+    refreshFrame: editorModes.appFrameRefresh,
   });
 
   return {

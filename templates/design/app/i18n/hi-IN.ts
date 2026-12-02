@@ -1106,6 +1106,7 @@ export default {
       selectToEditHint: "बदलने के लिए पेज पर कोई चीज़ चुनें",
       capture: "कैनवास पर कैप्चर करें",
       captureHint: "डिज़ाइन करने के लिए पेज का कोई हिस्सा कैनवास पर कॉपी करें",
+      captureRefresh: "{{name}} रीफ़्रेश करें",
       captureWholePage: "पूरा पेज",
       captureVisible: "स्क्रीन पर जो दिख रहा है",
       capturePick: "कोई हिस्सा चुनें",
@@ -1140,6 +1141,14 @@ export default {
       nothingPicked: "पहले पेज का कोई हिस्सा चुनें।",
       unreadable: "कैप्चर करने के लिए पेज पढ़ा नहीं जा सका।",
       failed: "कैनवास पर कैप्चर नहीं हो सका।",
+      refreshed: "{{name}} को ऐप से रीफ़्रेश किया गया",
+      pending: "{{count}} लंबित",
+      pendingHint: "इस फ़्रेम के बदलाव जो अभी कोड में नहीं हैं। उन्हें Build मेनू से बनाएँ।",
+      codeChanged: "कोड बदला",
+      codeChangedHint:
+        "एक एजेंट ने इस फ़्रेम का कोड बदला है। ऐप को इस पेज पर खोलें, फिर कैप्चर में रीफ़्रेश चुनें।",
+      statusUnknown: "स्थिति अज्ञात",
+      statusUnknownHint: "यह जाँचा नहीं जा सका कि इस फ़्रेम का कोड बदला या नहीं।",
       captured: "{{name}} नाम से कैनवास पर कैप्चर किया गया",
       capturedPageTop:
         "{{height}}px पेज के ऊपरी {{max}}px को {{name}} नाम से कैनवास पर कैप्चर किया गया",

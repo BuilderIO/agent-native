@@ -42,6 +42,7 @@ async function openMenu(dismiss: (change: PendingChange) => boolean) {
         designId="d1"
         pending={{
           changes: [change],
+          countsByFrame: { [change.frameId]: 1 },
           status: "ready",
           truncated: false,
           dismiss,

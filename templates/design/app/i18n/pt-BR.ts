@@ -1117,6 +1117,7 @@ export default {
       selectToEditHint: "Escolha algo na página para alterá-lo",
       capture: "Capturar para a tela",
       captureHint: "Copie parte da página para a tela para criar o design",
+      captureRefresh: "Atualizar {{name}}",
       captureWholePage: "Página inteira",
       captureVisible: "O que está na tela",
       capturePick: "Escolher uma parte",
@@ -1152,6 +1153,16 @@ export default {
       nothingPicked: "Selecione primeiro uma parte da página.",
       unreadable: "Não foi possível ler a página para capturá-la.",
       failed: "Não foi possível capturar no canvas.",
+      refreshed: "{{name}} atualizado a partir do app",
+      pending: "{{count}} pendentes",
+      pendingHint:
+        "Edições neste quadro que ainda não estão no código. Aplique-as pelo menu Build.",
+      codeChanged: "Código alterado",
+      codeChangedHint:
+        "Um agente alterou o código deste quadro. Abra o app nesta página e escolha Atualizar em Capturar.",
+      statusUnknown: "Status desconhecido",
+      statusUnknownHint:
+        "Não foi possível verificar se o código deste quadro mudou.",
       captured: "Capturado no canvas como {{name}}",
       capturedPageTop:
         "Os {{max}} px do topo de uma página de {{height}} px foram capturados no canvas como {{name}}",

@@ -1124,6 +1124,7 @@ export default {
       selectToEditHint: "Elige algo de la página para cambiarlo",
       capture: "Capturar en el lienzo",
       captureHint: "Copia parte de la página al lienzo para diseñar con ella",
+      captureRefresh: "Actualizar {{name}}",
       captureWholePage: "Página completa",
       captureVisible: "Lo que se ve en pantalla",
       capturePick: "Elegir una parte",
@@ -1159,6 +1160,16 @@ export default {
       nothingPicked: "Primero selecciona una parte de la página.",
       unreadable: "No se pudo leer la página para capturarla.",
       failed: "No se pudo capturar en el lienzo.",
+      refreshed: "{{name}} actualizado desde la app",
+      pending: "{{count}} pendientes",
+      pendingHint:
+        "Cambios en este marco que aún no están en el código. Aplícalos desde el menú Build.",
+      codeChanged: "Código cambiado",
+      codeChangedHint:
+        "Un agente cambió el código de este marco. Abre la app en esta página y elige Actualizar en Capturar.",
+      statusUnknown: "Estado desconocido",
+      statusUnknownHint:
+        "No se pudo comprobar si el código de este marco cambió.",
       captured: "Capturado en el lienzo como {{name}}",
       capturedPageTop:
         "Se capturaron en el lienzo los {{max}} px superiores de una página de {{height}} px como {{name}}",

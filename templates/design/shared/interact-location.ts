@@ -1,4 +1,4 @@
-import type { FrameLocation } from "./app-frames.js";
+import type { FrameCaptureScope, FrameLocation } from "./app-frames.js";
 
 export const INTERACT_LOCATION_KEY = "design-interact-location";
 export const STATE_PARAM = "an-state";
@@ -58,6 +58,17 @@ export function parseInteractLocation(
       ? { state: entry.state }
       : {}),
   };
+}
+
+export function appFrameScope(metadata: unknown): FrameCaptureScope | null {
+  const scope = (metadata as { appCapture?: { scope?: unknown } } | null)
+    ?.appCapture?.scope;
+  if (scope === "page" || scope === "viewport") return scope;
+  return scope &&
+    typeof scope === "object" &&
+    typeof (scope as { nodeId?: unknown }).nodeId === "string"
+    ? { nodeId: (scope as { nodeId: string }).nodeId }
+    : null;
 }
 
 export function frameRoute(

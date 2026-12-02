@@ -20,6 +20,7 @@ import {
   CaptureResourceTypeRefusedError,
   moveDataUrlsToFiles,
   hasFrameCapture,
+  readFrameCapture,
   saveFrameCapture,
 } from "../server/lib/frame-captures.js";
 import type {
@@ -45,8 +46,11 @@ import {
   type InteractCaptureMode,
 } from "../shared/interact-capture.js";
 import { itemAt } from "../shared/item-at.js";
+import { diffFrameAgainstCapture } from "../shared/pending-changes.js";
+import { annotateScreenHtmlForPersist } from "../shared/screen-annotation.js";
 import createFile from "./create-file.js";
 import deleteFile from "./delete-file.js";
+import updateFile from "./update-file.js";
 import { assertDesignWidgetWriteScope } from "./widget-write-scope.js";
 
 type CaptureErrorCode =
@@ -61,7 +65,10 @@ type CaptureErrorCode =
   | "capture_empty"
   | "capture_app_invalid"
   | "capture_file_storage_unavailable"
-  | "capture_resource_type_refused";
+  | "capture_resource_type_refused"
+  | "capture_frame_not_found"
+  | "capture_frame_has_edits"
+  | "capture_refresh_not_saved";
 
 const errors: ActionErrors<CaptureErrorCode> = defineActionErrors(
   "capture_needs_live_page",
@@ -76,6 +83,9 @@ const errors: ActionErrors<CaptureErrorCode> = defineActionErrors(
   "capture_app_invalid",
   "capture_file_storage_unavailable",
   "capture_resource_type_refused",
+  "capture_frame_not_found",
+  "capture_frame_has_edits",
+  "capture_refresh_not_saved",
 );
 
 const DEFAULT_CAPTURE_WIDTH = 1440;
@@ -187,6 +197,65 @@ async function prepareAppFrame(
   };
 }
 
+async function frameToRefresh(
+  designId: string,
+  frameId: string,
+  appFrame: unknown,
+): Promise<{ id: string; filename: string; content: string }> {
+  if (!appFrame) {
+    errors.fail(
+      "Refresh needs a capture from the running app.",
+      "capture_app_invalid",
+      { statusCode: 400 },
+    );
+  }
+  const frame = await readFrameFile(designId, frameId);
+  const capture = frame ? await readFrameCapture(designId, frameId) : null;
+  if (!frame || !capture) {
+    errors.fail(
+      "The frame to refresh is no longer a captured app frame in this design.",
+      "capture_frame_not_found",
+      { statusCode: 404 },
+    );
+  }
+  if (
+    diffFrameAgainstCapture(
+      { id: frameId, html: frame.content },
+      { html: capture.html, elements: capture.capture.elements },
+    ).length > 0
+  ) {
+    errors.fail(
+      "This frame has edits that aren't in the code yet. Build or undo them before refreshing it.",
+      "capture_frame_has_edits",
+      { statusCode: 409 },
+    );
+  }
+  return frame;
+}
+
+async function readFrameFile(
+  designId: string,
+  frameId: string,
+): Promise<{ id: string; filename: string; content: string } | undefined> {
+  return itemAt(
+    await getDb()
+      .select({
+        id: schema.designFiles.id,
+        filename: schema.designFiles.filename,
+        content: schema.designFiles.content,
+      })
+      .from(schema.designFiles)
+      .where(
+        and(
+          eq(schema.designFiles.designId, designId),
+          eq(schema.designFiles.id, frameId),
+        ),
+      )
+      .limit(1),
+    0,
+  );
+}
+
 export default defineAction({
   description:
     "Copy a running Interact page onto the canvas as a new editable HTML screen placed to the right of its source screen. " +
@@ -242,6 +311,13 @@ export default defineAction({
       .describe(
         "Running-app capture details from the Interact preview: the page's route, state and width, and each element's code location keyed by data-agent-native-node-id.",
       ),
+    refreshFrameId: z
+      .string()
+      .min(1)
+      .optional()
+      .describe(
+        "Refresh: replace this captured app frame with the new capture instead of adding a screen. Needs app. The frame keeps its place, and its previous capture stays in its history.",
+      ),
     size: z
       .object({ width: dimension, height: dimension })
       .optional()
@@ -254,7 +330,7 @@ export default defineAction({
     designId: z.string(),
     filename: z.string(),
     mode: z.enum(["page", "visible", "part"]),
-    placement: z.enum(["beside-source", "next-row"]),
+    placement: z.enum(["beside-source", "next-row", "refreshed"]),
     width: z.number(),
     height: z.number(),
     urlPath: z.string().nullable(),
@@ -268,7 +344,17 @@ export default defineAction({
     }),
   }),
   run: async (
-    { designId, sourceFileId, html, mode, nodeId, viewport, size, app },
+    {
+      designId,
+      sourceFileId,
+      html,
+      mode,
+      nodeId,
+      viewport,
+      size,
+      app,
+      refreshFrameId,
+    },
     context,
   ) => {
     assertDesignWidgetWriteScope(designId, context, {
@@ -406,16 +492,40 @@ export default defineAction({
         ? await prepareAppFrame(app, content, mode, nodeId)
         : null;
 
-    const created = await createFile.run(
-      {
-        designId,
-        filename: captureFilename(source.filename),
-        content: appFrame?.html ?? content,
-        fileType: "html",
-        ifNameTaken: "next-free",
-      },
-      context,
-    );
+    const refreshed = refreshFrameId
+      ? await frameToRefresh(designId, refreshFrameId, appFrame)
+      : null;
+    if (refreshed && appFrame) {
+      await updateFile.run(
+        { id: refreshed.id, content: appFrame.html },
+        context,
+      );
+      const written = await readFrameFile(designId, refreshed.id);
+      if (
+        written?.content !== annotateScreenHtmlForPersist(appFrame.html, "html")
+      ) {
+        errors.fail(
+          "The refreshed frame was not saved; it still shows the previous capture.",
+          "capture_refresh_not_saved",
+          { statusCode: 409 },
+        );
+      }
+    }
+    const created = refreshed
+      ? {
+          ...refreshed,
+          urlPath: `/design/${encodeURIComponent(designId)}?editorView=overview&screen=${encodeURIComponent(refreshed.id)}`,
+        }
+      : await createFile.run(
+          {
+            designId,
+            filename: captureFilename(source.filename),
+            content: appFrame?.html ?? content,
+            fileType: "html",
+            ifNameTaken: "next-free",
+          },
+          context,
+        );
 
     let savedCapture: AppFrameCapture | null = null;
     let firstAppCapture = false;
@@ -428,7 +538,14 @@ export default defineAction({
           frameId: created.id,
         });
       } catch (error) {
-        await deleteFile.run({ id: created.id, designId }, context);
+        if (refreshed) {
+          await updateFile.run(
+            { id: refreshed.id, content: refreshed.content },
+            context,
+          );
+        } else {
+          await deleteFile.run({ id: created.id, designId }, context);
+        }
         throw error;
       }
     }
@@ -436,8 +553,8 @@ export default defineAction({
     const frameSize = captureFrameSize(mode, viewport, size);
     const fixedHeight =
       mode === "visible" || (mode === "page" && size !== undefined);
-    const placed: { placement: "beside-source" | "next-row" } = {
-      placement: "next-row",
+    const placed: { placement: "beside-source" | "next-row" | "refreshed" } = {
+      placement: refreshed ? "refreshed" : "next-row",
     };
     await mutateDesignData({
       designId,
@@ -449,7 +566,7 @@ export default defineAction({
           ...createdGeometry,
           ...frameSize,
         };
-        if (isCompleteGeometry(sourceGeometry)) {
+        if (!refreshed && isCompleteGeometry(sourceGeometry)) {
           const occupied = Object.entries(frames)
             .filter(([frameId]) => frameId !== created.id)
             .map(([, geometry]) => geometry)
@@ -501,7 +618,16 @@ export default defineAction({
           parseCanvasFrameGeometryById(persisted.canvasFrames),
           created.id,
         );
-        return frame?.width === frameSize.width;
+        const metadata = isRecord(persisted.screenMetadata)
+          ? persisted.screenMetadata[created.id]
+          : undefined;
+        const appCapture = isRecord(metadata) ? metadata.appCapture : undefined;
+        return (
+          frame?.width === frameSize.width &&
+          (!savedCapture ||
+            (isRecord(appCapture) &&
+              appCapture.currentCaptureId === savedCapture.currentCaptureId))
+        );
       },
     });
 
@@ -516,9 +642,11 @@ export default defineAction({
       height: frameSize.height,
       urlPath: created.urlPath,
       message:
-        placement === "beside-source"
-          ? `Captured ${source.filename} as ${created.filename}, placed to its right.`
-          : `Captured ${source.filename} as ${created.filename}; the source screen has no canvas position, so the copy went on the next row.`,
+        placement === "refreshed"
+          ? `Refreshed ${created.filename} from ${source.filename}; its previous capture is kept in its history.`
+          : placement === "beside-source"
+            ? `Captured ${source.filename} as ${created.filename}, placed to its right.`
+            : `Captured ${source.filename} as ${created.filename}; the source screen has no canvas position, so the copy went on the next row.`,
       ...(savedCapture
         ? { appCapture: { firstCapture: firstAppCapture } }
         : {}),
