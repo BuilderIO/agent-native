@@ -21,11 +21,7 @@ import { DesignComposerContextProvider } from "@/components/editor/DesignCompose
 import { FigmaLinkComposerBubble } from "@/components/editor/FigmaLinkComposerBubble";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { Tooltip, TooltipTrigger } from "@/components/ui/tooltip";
 import { DESIGN_CHAT_STORAGE_KEY } from "@/lib/agent-chat";
 import { cn } from "@/lib/utils";
 

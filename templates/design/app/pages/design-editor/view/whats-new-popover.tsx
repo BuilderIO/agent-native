@@ -16,7 +16,7 @@ import {
 
 import changelog from "../../../../CHANGELOG.md?raw";
 
-const latestRelease = parseChangelog(changelog)[0];
+const latestRelease = parseChangelog(changelog).at(0);
 const latestUpdates = latestRelease?.body
   .split(/\r?\n/)
   .filter((line) => line.startsWith("- "))
@@ -78,7 +78,7 @@ export function WhatsNewPopover({
           ) : null}
         </div>
         <div className="border-t border-border px-3 py-2">
-          <Button asChild variant="link" size="sm" className="px-0">
+          <Button asChild variant="link" size="sm">
             <Link to="/settings/whats-new" data-design-whats-new-view-all>
               {viewAllLabel}
             </Link>
