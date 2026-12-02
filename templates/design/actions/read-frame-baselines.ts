@@ -19,6 +19,7 @@ export default defineAction({
       z.string(),
       z.object({
         html: z.string(),
+        capturedAt: z.string(),
         capturedAfterRunId: z.string().nullable(),
         elements: z.record(
           z.string(),
@@ -47,6 +48,7 @@ export default defineAction({
       string,
       {
         html: string;
+        capturedAt: string;
         capturedAfterRunId: string | null;
         elements: AppFrameCapture["elements"];
       }
@@ -56,6 +58,7 @@ export default defineAction({
       if (read) {
         baselines[frameId] = {
           html: read.html,
+          capturedAt: read.capture.capturedAt,
           capturedAfterRunId: read.capture.capturedAfterRunId,
           elements: read.capture.elements,
         };
