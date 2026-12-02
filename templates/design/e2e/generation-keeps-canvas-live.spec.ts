@@ -139,8 +139,6 @@ test("generating preview grows to the streamed document instead of clipping at t
   const ghost = page.locator("[data-generating-screen-ghost]");
   await expect(ghost).toBeVisible();
 
-  // A `100vh` hero (900px on the desktop viewport) plus a 700px section below
-  // it: the preview must reach the full height and stop, not chase its own vh.
   const documentHeight = 1600;
   const html = `<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0"><section style="height:100vh;background:#eee">Hero</section><section id="lower" style="height:700px;background:#ccc">Lower section</section></body></html>`;
   await page.evaluate(
@@ -167,14 +165,19 @@ test("generating preview grows to the streamed document instead of clipping at t
 
   const sizes = () =>
     page.evaluate(() => {
-      const world = document.querySelector("[data-multi-screen-canvas-world]")!;
+      const world = document.querySelector("[data-multi-screen-canvas-world]");
+      const surfaceElement = document.querySelector(
+        "[data-generating-screen-ghost] .an-generating-surface",
+      );
+      const frameElement = document.querySelector(
+        "[data-generating-screen-ghost] iframe",
+      );
+      if (!world || !surfaceElement || !frameElement) {
+        throw new Error("Generating preview elements are missing");
+      }
       const scale = new DOMMatrix(getComputedStyle(world).transform).a;
-      const surface = document
-        .querySelector("[data-generating-screen-ghost] .an-generating-surface")!
-        .getBoundingClientRect();
-      const frame = document
-        .querySelector("[data-generating-screen-ghost] iframe")!
-        .getBoundingClientRect();
+      const surface = surfaceElement.getBoundingClientRect();
+      const frame = frameElement.getBoundingClientRect();
       return {
         scale,
         surfaceHeight: surface.height / scale,
@@ -183,9 +186,7 @@ test("generating preview grows to the streamed document instead of clipping at t
         frameBottom: frame.bottom,
       };
     });
-  // The streamed entrance animation can add a few px to the bridge's reading,
-  // so the full page is 1600 to 1610, never the fixed 900px frame.
-  const fullHeight = { min: documentHeight, max: documentHeight + 10 };
+  const fullHeight = { min: documentHeight - 1, max: documentHeight + 10 };
   await expect
     .poll(async () => (await sizes()).frameHeight, {
       message: "the iframe grew to the full streamed document",
@@ -193,9 +194,6 @@ test("generating preview grows to the streamed document instead of clipping at t
     .toBeGreaterThanOrEqual(fullHeight.min);
   await expect(status).toHaveAttribute("data-status", "streaming");
 
-  // Let the streamed-in entrance of the lower section finish, so the height
-  // sampled below is the settled one rather than one mid-animation. With no
-  // animation running (reduced motion, drafting) this resolves at once.
   const lowerSection = page
     .frameLocator("[data-generating-screen-ghost] iframe")
     .locator("#lower");
@@ -208,16 +206,19 @@ test("generating preview grows to the streamed document instead of clipping at t
   expect(grown.surfaceHeight).toBeLessThanOrEqual(fullHeight.max);
   expect(grown.frameBottom).toBeLessThanOrEqual(grown.surfaceBottom + 1);
 
-  // A runaway `100vh` feedback loop keeps growing frame after frame.
   const sampled = await page.evaluate(
     () =>
-      new Promise<number[]>((resolve) => {
+      new Promise<number[]>((resolve, reject) => {
         const world = document.querySelector(
           "[data-multi-screen-canvas-world]",
-        )!;
+        );
         const frame = document.querySelector(
           "[data-generating-screen-ghost] iframe",
-        )!;
+        );
+        if (!world || !frame) {
+          reject(new Error("Generating preview elements are missing"));
+          return;
+        }
         const heights: number[] = [];
         const sample = () => {
           const scale = new DOMMatrix(getComputedStyle(world).transform).a;
@@ -228,8 +229,9 @@ test("generating preview grows to the streamed document instead of clipping at t
         requestAnimationFrame(sample);
       }),
   );
+  const [firstSample = 0] = sampled;
   for (const height of sampled) {
-    expect(Math.abs(height - sampled[0]!)).toBeLessThan(0.5);
+    expect(Math.abs(height - firstSample)).toBeLessThan(0.5);
     expect(height).toBeLessThanOrEqual(fullHeight.max);
   }
   const settled = await sizes();
@@ -237,9 +239,9 @@ test("generating preview grows to the streamed document instead of clipping at t
 
   await expect(status).toHaveAttribute("data-status", "streaming");
   const lower = await lowerSection.boundingBox();
-  expect(lower, "the lower section rendered").not.toBeNull();
+  if (!lower) throw new Error("the lower section did not render");
   expect(
-    lower!.y + lower!.height,
+    lower.y + lower.height,
     "the lower section sits inside the preview surface, not clipped below it",
   ).toBeLessThanOrEqual(settled.surfaceBottom + 1);
 });

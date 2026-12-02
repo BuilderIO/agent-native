@@ -19,7 +19,6 @@ import {
 } from "../../shared/canvas-dimensions";
 
 export interface GeneratingDesignPreview {
-  /** Stable for the tool call's lifetime; a new call gets a new key. */
   key: string;
   html: string;
   width: number;

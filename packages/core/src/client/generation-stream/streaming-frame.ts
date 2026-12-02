@@ -251,11 +251,6 @@ export function buildStreamingFrameDocument(
      * `isStreamingFrameReadyMessage`.
      */
     token?: string | undefined;
-    /**
-     * App-owned markup placed in the shell's head ahead of the streaming
-     * script, such as a bridge that reports the document's size. Inserted
-     * verbatim: never pass streamed or user-authored content.
-     */
     headMarkup?: string | undefined;
   } = {},
 ): string {

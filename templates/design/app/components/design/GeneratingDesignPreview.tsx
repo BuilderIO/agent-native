@@ -12,8 +12,6 @@ import type { GeneratingDesignPreview as Preview } from "@/hooks/use-generating-
 
 export const GENERATING_PREVIEW_DEFAULT_SIZE = { width: 1440, height: 900 };
 
-// The bridge pins `vh` units to the device viewport, so a full-height hero
-// cannot grow with the frame it is measured in.
 const CONTENT_SIZE_BRIDGE = contentSizeReportBridge();
 
 /**
@@ -40,7 +38,6 @@ export function GeneratingDesignPreview({
   const width = preview?.width ?? GENERATING_PREVIEW_DEFAULT_SIZE.width;
   const viewportHeight =
     preview?.height ?? GENERATING_PREVIEW_DEFAULT_SIZE.height;
-  // Remembered per tool call, and kept while the finished call settles.
   const [measured, setMeasured] = useState({ key: "", height: 0 });
   const contentHeight =
     preview && measured.key === preview.key ? measured.height : 0;
