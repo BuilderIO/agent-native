@@ -2645,6 +2645,50 @@ describe("local-folder Content source", () => {
     });
   });
 
+  it("deletes a source-backed local-folder workspace and its cache without touching the folder", async () => {
+    const deleteContentSpace = (await import("./delete-content-space.js"))
+      .default;
+    const folder = mkdtempSync(join(tmpdir(), "content-delete-space-"));
+    const marker = join(folder, "keep.md");
+    writeFileSync(marker, "# Keep\n\nOn disk.");
+    try {
+      const connection = await connectSourcePrimaryFolder(
+        "desktop-folder-delete-space",
+      );
+      const synced = await syncFolder(connection.sourceId, {
+        "keep.md": "# Keep\n\nOn disk.",
+      });
+      const pageId = synced.idByPath["keep.md"];
+      expect(
+        (await folderSourceState(connection)).pageIds.length,
+      ).toBeGreaterThan(0);
+
+      await expect(
+        runWithRequestContext({ userEmail: OWNER }, () =>
+          deleteContentSpace.run({ spaceId: connection.spaceId }),
+        ),
+      ).resolves.toMatchObject({ success: true, spaceId: connection.spaceId });
+
+      const db = getDb();
+      expect(await pageRow(pageId)).toBeUndefined();
+      expect(await folderSourceState(connection)).toMatchObject({
+        source: [],
+        rows: [],
+        changeSets: [],
+        pageIds: [],
+      });
+      await expect(
+        db
+          .select()
+          .from(schema.contentSpaces)
+          .where(eq(schema.contentSpaces.id, connection.spaceId)),
+      ).resolves.toHaveLength(0);
+      expect(readFileSync(marker, "utf8")).toBe("# Keep\n\nOn disk.");
+    } finally {
+      rmSync(folder, { force: true, recursive: true });
+    }
+  });
+
   it("preserves document source metadata when another folder source remains", async () => {
     const first = await runWithRequestContext({ userEmail: OWNER }, () =>
       connectLocalFolder.run({

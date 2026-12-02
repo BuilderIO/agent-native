@@ -1,3 +1,4 @@
+import { ActionContractError } from "@agent-native/core/action";
 import { and, eq } from "drizzle-orm";
 
 import { getDb, schema } from "../server/db/index.js";
@@ -18,8 +19,14 @@ async function deleteUserContentSpaceOnce(db: Db, spaceId: string) {
     const access = await resolveContentSpaceAccess(spaceId, "editor", {
       db: scopedDb,
     });
-    if (access.role !== "owner" || access.space.kind !== "user") {
-      throw new Error("Only user-created workspaces can be deleted");
+    if (
+      access.role !== "owner" ||
+      (access.space.kind !== "user" && access.space.kind !== "source_backed")
+    ) {
+      throw new ActionContractError(
+        "Only user-created workspaces can be deleted",
+        { errorCode: "FORBIDDEN", statusCode: 403 },
+      );
     }
 
     const [mapping] = await scopedDb
