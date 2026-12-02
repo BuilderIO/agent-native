@@ -80,6 +80,7 @@ import {
   claudeMcpConfig,
   codeAgentMcpConfigurationErrors,
   codexMcpConfigArgs,
+  httpOnlyCodeAgentMcpConfig,
   mergeCodeAgentMcpConfig,
   restrictCodeAgentMcpConfig,
 } from "./code-agent-mcp-config.js";
@@ -2216,9 +2217,24 @@ async function startCodeAgentMcpManager(
         return null;
       })
     : null;
-  const effectiveConfig = restrictCodeAgentMcpConfig(
-    mergeCodeAgentMcpConfig(config),
-  );
+  let effectiveConfig: McpConfig | null;
+  try {
+    const hostConfig = restrictCodeAgentMcpConfig(
+      mergeCodeAgentMcpConfig(config),
+    );
+    effectiveConfig = principal
+      ? hostConfig
+      : httpOnlyCodeAgentMcpConfig(hostConfig);
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    appendCodeAgentTranscriptEvent({
+      runId,
+      kind: "status",
+      message: `MCP tools unavailable: ${message}`,
+      metadata: { type: "mcp-config-error" },
+    });
+    return null;
+  }
   if (
     !effectiveConfig ||
     Object.keys(effectiveConfig.servers ?? {}).length === 0

@@ -13,7 +13,14 @@ export function isLocalMcpRuntime(): boolean {
   );
 }
 
+let desktopChildComputerMcpLoopbackAllowed = false;
+
+export function allowDesktopChildComputerMcpLoopback(allowed: boolean): void {
+  desktopChildComputerMcpLoopbackAllowed = allowed;
+}
+
 export function isDesktopChildComputerMcpOrigin(origin: string): boolean {
+  if (!desktopChildComputerMcpLoopbackAllowed) return false;
   const bridge = resolveDesktopChildComputerMcpServer({});
   return (
     bridge !== null &&

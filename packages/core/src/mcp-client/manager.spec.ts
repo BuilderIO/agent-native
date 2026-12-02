@@ -16,6 +16,7 @@ import {
   MCP_TOOL_PREFIX,
 } from "./manager.js";
 import { InvalidMcpHeaderConfigurationError } from "./remote-store.js";
+import { allowDesktopChildComputerMcpLoopback } from "./remote-url.js";
 
 type FakeTool = {
   name: string;
@@ -391,6 +392,11 @@ describe("McpClientManager", () => {
         `${bridgeOrigin}/mcp`,
       );
       vi.stubEnv("AGENT_NATIVE_DESKTOP_COMPUTER_MCP_TOKEN", "x".repeat(43));
+      allowDesktopChildComputerMcpLoopback(true);
+    });
+
+    afterEach(() => {
+      allowDesktopChildComputerMcpLoopback(false);
     });
 
     async function fetchThroughManager(origin: string): Promise<unknown> {
@@ -431,6 +437,26 @@ describe("McpClientManager", () => {
       await expect(fetchThroughManager(bridgeOrigin)).rejects.toThrow(
         "SSRF blocked",
       );
+    });
+
+    it("keeps blocking the bridge origin in a process Desktop's runner didn't start", async () => {
+      allowDesktopChildComputerMcpLoopback(false);
+      await expect(fetchThroughManager(bridgeOrigin)).rejects.toThrow(
+        "SSRF blocked",
+      );
+    });
+
+    it("doesn't follow a bridge redirect to localhost on the same port", async () => {
+      vi.mocked(globalThis.fetch).mockResolvedValueOnce(
+        new Response(null, {
+          status: 307,
+          headers: { location: "http://localhost:43123/mcp" },
+        }),
+      );
+      await expect(fetchThroughManager(bridgeOrigin)).rejects.toThrow(
+        "MCP destination changed origin",
+      );
+      expect(globalThis.fetch).toHaveBeenCalledTimes(1);
     });
   });
 

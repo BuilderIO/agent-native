@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
+  allowDesktopChildComputerMcpLoopback,
   isDesktopChildComputerMcpOrigin,
   maskRemoteUrl,
 } from "./remote-url.js";
@@ -86,14 +87,21 @@ describe("isDesktopChildComputerMcpOrigin", () => {
     vi.stubEnv("AGENT_NATIVE_DESKTOP_CHILD", "1");
     vi.stubEnv("AGENT_NATIVE_DESKTOP_COMPUTER_MCP_URL", `${bridgeOrigin}/mcp`);
     vi.stubEnv("AGENT_NATIVE_DESKTOP_COMPUTER_MCP_TOKEN", "x".repeat(43));
+    allowDesktopChildComputerMcpLoopback(true);
   });
 
   afterEach(() => {
+    allowDesktopChildComputerMcpLoopback(false);
     vi.unstubAllEnvs();
   });
 
   it("allows the exact bridge origin Desktop handed a packaged run", () => {
     expect(isDesktopChildComputerMcpOrigin(bridgeOrigin)).toBe(true);
+  });
+
+  it("refuses the bridge origin when Desktop's runner didn't allow it", () => {
+    allowDesktopChildComputerMcpLoopback(false);
+    expect(isDesktopChildComputerMcpOrigin(bridgeOrigin)).toBe(false);
   });
 
   it.each([

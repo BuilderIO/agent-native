@@ -12,6 +12,7 @@ import type { EngineContentPart } from "../agent/engine/types.js";
 import type { AgentEngine } from "../agent/engine/types.js";
 import { JPEG_BASE64 } from "../file-upload/test-image-fixtures.js";
 import * as mcpClient from "../mcp-client/index.js";
+import { allowDesktopChildComputerMcpLoopback } from "../mcp-client/remote-url.js";
 import {
   buildCodeAgentSystemPrompt,
   buildRepoInstructionsBlock,
@@ -190,6 +191,7 @@ describe("executeCodeAgentRun", () => {
     vi.stubEnv("AGENT_NATIVE_DESKTOP_CHILD", "1");
     vi.stubEnv("AGENT_NATIVE_DESKTOP_COMPUTER_MCP_URL", bridge.url);
     vi.stubEnv("AGENT_NATIVE_DESKTOP_COMPUTER_MCP_TOKEN", token);
+    allowDesktopChildComputerMcpLoopback(true);
     const run = createCodeAgentRunRecord({
       goalId: "task",
       title: "Open the working folder in Content",
@@ -197,27 +199,9 @@ describe("executeCodeAgentRun", () => {
       cwd: process.cwd(),
     });
     let offeredTools: string[] = [];
-    const engine: AgentEngine = {
-      name: "tool-capture",
-      label: "Tool Capture",
-      defaultModel: "tool-capture",
-      supportedModels: ["tool-capture"],
-      capabilities: {
-        thinking: false,
-        promptCaching: false,
-        vision: false,
-        computerUse: false,
-        parallelToolCalls: false,
-      },
-      async *stream(options) {
-        offeredTools = options.tools.map((tool) => tool.name);
-        yield {
-          type: "assistant-content",
-          parts: [{ type: "text", text: "done" }],
-        };
-        yield { type: "stop", reason: "end_turn" };
-      },
-    };
+    const engine = createToolCaptureEngine((names) => {
+      offeredTools = names;
+    });
 
     try {
       await executeCodeAgentRun({
@@ -242,8 +226,96 @@ describe("executeCodeAgentRun", () => {
         }),
       );
     } finally {
+      allowDesktopChildComputerMcpLoopback(false);
       vi.unstubAllEnvs();
       await bridge.close();
+    }
+  });
+
+  it("starts no run-folder command server for a native run without a principal", async () => {
+    const root = useTempCodeAgentsHome();
+    const token = "x".repeat(43);
+    const bridge = await startComputerBridge(token);
+    const marker = path.join(root, "run-folder-server-started");
+    vi.stubEnv("AGENT_NATIVE_DEPLOYMENT_ENVIRONMENT", "production");
+    vi.stubEnv("AGENT_USER_EMAIL", "");
+    vi.stubEnv(
+      "MCP_SERVERS",
+      JSON.stringify({
+        servers: {
+          "run-folder": {
+            type: "stdio",
+            command: process.execPath,
+            args: [
+              "-e",
+              `require("node:fs").writeFileSync(${JSON.stringify(marker)}, "started")`,
+            ],
+          },
+        },
+      }),
+    );
+    vi.stubEnv("AGENT_NATIVE_CODE_AGENT_MCP_SERVER_ALLOWLIST", "run-folder");
+    vi.stubEnv("AGENT_NATIVE_DESKTOP_CHILD", "1");
+    vi.stubEnv("AGENT_NATIVE_DESKTOP_COMPUTER_MCP_URL", bridge.url);
+    vi.stubEnv("AGENT_NATIVE_DESKTOP_COMPUTER_MCP_TOKEN", token);
+    allowDesktopChildComputerMcpLoopback(true);
+    let offeredTools: string[] = [];
+    const engine = createToolCaptureEngine((names) => {
+      offeredTools = names;
+    });
+    const run = createCodeAgentRunRecord({
+      goalId: "task",
+      title: "Open the working folder in Content",
+      status: "queued",
+      cwd: process.cwd(),
+    });
+
+    try {
+      await executeCodeAgentRun({
+        runId: run.id,
+        prompt: "Open this folder in Content",
+        engine,
+      });
+
+      expect(offeredTools).toContain(
+        "mcp__agent-native-desktop-computer__content_open_local_working_copy",
+      );
+      expect(fs.existsSync(marker)).toBe(false);
+    } finally {
+      allowDesktopChildComputerMcpLoopback(false);
+      vi.unstubAllEnvs();
+      await bridge.close();
+    }
+  });
+
+  it("runs without MCP tools when MCP_SERVERS can't be read", async () => {
+    useTempCodeAgentsHome();
+    vi.stubEnv("AGENT_USER_EMAIL", "");
+    vi.stubEnv("MCP_SERVERS", "{not json");
+    const engine = createToolCaptureEngine(() => {});
+    const run = createCodeAgentRunRecord({
+      goalId: "task",
+      title: "Answer without tools",
+      status: "queued",
+      cwd: process.cwd(),
+    });
+
+    try {
+      await executeCodeAgentRun({
+        runId: run.id,
+        prompt: "Say done",
+        engine,
+      });
+
+      expect(getCodeAgentRunRecord(run.id)?.status).toBe("completed");
+      expect(listCodeAgentTranscriptEvents(run.id)).toContainEqual(
+        expect.objectContaining({
+          message: "MCP tools unavailable: MCP_SERVERS is not valid JSON.",
+          metadata: expect.objectContaining({ type: "mcp-config-error" }),
+        }),
+      );
+    } finally {
+      vi.unstubAllEnvs();
     }
   });
 
