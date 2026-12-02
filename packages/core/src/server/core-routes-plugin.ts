@@ -53,7 +53,6 @@ import {
   setBuilderSignupVerifiedStarter,
   getBuilderSignupConnectError,
   getBuilderSignupTrackingIdentity,
-  HEADLESS_FAILED_CODE,
 } from "./builder-signup-experiment.js";
 export {
   normalizeAgentEngineStatusModel,
@@ -106,7 +105,6 @@ import {
   AN_STUDIO_FLAG,
   registerFeatureFlags,
 } from "../feature-flags/registry.js";
-import { isFeatureFlagEnabled } from "../feature-flags/store.js";
 import { uploadFile } from "../file-upload/index.js";
 import { ensureS3FileUploadProvider } from "../file-upload/s3.js";
 import { getFileUploadStatusForRequest } from "../file-upload/status.js";
@@ -269,10 +267,6 @@ import {
 import { getAnStudioServiceAccountEmail } from "./an-studio-service-account.js";
 import { createBuilderDesktopMessagesHandler } from "./builder-desktop-messages-route.js";
 import {
-  authorizeBuilderHeadless,
-  isBuilderHeadlessAuthConfigured,
-} from "./builder-headless-auth.js";
-import {
   BUILDER_OAUTH_SCOPE,
   builderOAuthScopeFor,
   canRoleConnectPersonalBuilder,
@@ -281,7 +275,6 @@ import {
   getBuilderOAuthGrants,
   AN_STUDIO_SERVICE_ACCOUNT_SCOPES,
   getBuilderOAuthStoredScope,
-  hasOwnStoredBuilderOAuthGrantForUse,
   hasUsableBuilderOAuthSessionForReadiness,
   hasStoredBuilderOAuthGrant,
   isBuilderOrgManagerRole,
@@ -1790,7 +1783,6 @@ export function recordBuilderConnectionAudit(input: {
   orgId: string | null | undefined;
   scope: "user" | "org";
   attribution: AuditAttribution;
-  path?: "headless";
 }): Promise<void> {
   const org = input.scope === "org";
   return recordOrgAdminAuditEvent({
@@ -1807,7 +1799,7 @@ export function recordBuilderConnectionAudit(input: {
     userEmail: input.ownerEmail,
     orgId: input.orgId,
     personal: !org,
-    args: { scope: input.scope, ...(input.path ? { path: input.path } : {}) },
+    args: { scope: input.scope },
     attribution: input.attribution,
   });
 }
@@ -2518,7 +2510,6 @@ export type BuilderAccountActivationResult =
 
 interface BuilderAccountActivationInput {
   newAccountOnly?: boolean;
-  headless?: boolean;
   signupActivationReceipt?: string;
   ownerEmail: string;
   session: AuthSession | null;
@@ -2542,13 +2533,11 @@ export async function reconcileBuilderSignupActivation(
   const member = await resolveBuilderOrgMutation(event, {
     allowMemberInitiation: true,
   });
-  return (
-    (await hasCompletedAutomaticBuilderSignup(
-      session.email,
-      `${owner.experimentId}:${owner.attempt}`,
-      owner.startedAt,
-      member,
-    )) || (await hasOwnStoredBuilderOAuthGrantForUse(session.email))
+  return hasCompletedAutomaticBuilderSignup(
+    session.email,
+    `${owner.experimentId}:${owner.attempt}`,
+    owner.startedAt,
+    member,
   );
 }
 
@@ -2574,17 +2563,12 @@ export async function activateBuilderAccount(
       ...builderConnectTrackingProperties(input.tracking),
       reason,
       stage: "provision",
-      ...(input.headless ? { path: "headless" } : {}),
       ...diagnostics,
     });
     return { ok: false, status, message, reason, ...(code ? { code } : {}) };
   };
 
-  if (
-    !(input.headless
-      ? isBuilderHeadlessAuthConfigured()
-      : isBuilderAccountProvisioningEnabled())
-  ) {
+  if (!isBuilderAccountProvisioningEnabled()) {
     return fail(
       503,
       "Builder account activation is not available.",
@@ -2624,35 +2608,13 @@ export async function activateBuilderAccount(
       return fail(status, message, reason, code);
     }
     const activationOrg = activation.write;
-    const headlessRedirectUri = input.headless
-      ? resolveBuilderConnectCallbackUrl(event)
-      : null;
-    if (input.headless && !headlessRedirectUri) {
-      return fail(
-        400,
-        "This deployment cannot connect Builder from the current origin.",
-        "callback_url_unavailable",
-      );
-    }
-    const credentials = input.headless
-      ? null
-      : await provisionBuilderAccount({
-          ...(input.newAccountOnly ? { newAccountOnly: true } : {}),
-          email: ownerEmail,
-          name: session.name,
-          agentNativeApp: input.tracking.agentNativeApp,
-          agentNativeTemplate: input.tracking.agentNativeTemplate,
-        });
-    if (headlessRedirectUri) {
-      await authorizeBuilderHeadless({
-        ownerEmail,
-        ...(session.name ? { name: session.name } : {}),
-        ...(input.tracking.agentNativeApp
-          ? { agentNativeApp: input.tracking.agentNativeApp }
-          : {}),
-        redirectUri: headlessRedirectUri,
-      });
-    }
+    const credentials = await provisionBuilderAccount({
+      ...(input.newAccountOnly ? { newAccountOnly: true } : {}),
+      email: ownerEmail,
+      name: session.name,
+      agentNativeApp: input.tracking.agentNativeApp,
+      agentNativeTemplate: input.tracking.agentNativeTemplate,
+    });
     const { writeBuilderCredentials } =
       await import("./credential-provider.js");
     let written: Awaited<ReturnType<typeof writeBuilderCredentials>>;
@@ -2663,9 +2625,11 @@ export async function activateBuilderAccount(
             automaticSignupReceipt: input.signupActivationReceipt,
           }
         : (activationOrg ?? undefined);
-      written = credentials
-        ? await writeBuilderCredentials(ownerEmail, credentials, writeOptions)
-        : { scope: "user" as const, scopeId: ownerEmail };
+      written = await writeBuilderCredentials(
+        ownerEmail,
+        credentials,
+        writeOptions,
+      );
     } catch (error) {
       captureError(error, { route: "builder.provision.credential-write" });
       return fail(
@@ -2696,7 +2660,6 @@ export async function activateBuilderAccount(
           stage: "provision",
           credential_scope: written.scope,
           account_provisioned: true,
-          ...(input.headless ? { path: "headless" } : {}),
         },
       );
       track(
@@ -2715,7 +2678,6 @@ export async function activateBuilderAccount(
         orgId: activationOrg?.orgId ?? null,
         scope: written.scope,
         attribution: routeAuditAttribution(event),
-        ...(input.headless ? { path: "headless" as const } : {}),
       });
     } catch (error) {
       captureError(error, {
@@ -3517,12 +3479,7 @@ export function createCoreRoutesPlugin(
         );
         if ("deny" in authorization)
           return { ok: false, code: authorization.deny.reason };
-        const headless = await isFeatureFlagEnabled(
-          DESIGN_BUILDER_HEADLESS_AUTH_FLAG,
-          { userEmail: session.email },
-        );
         const result = await activateBuilderAccount(event, {
-          ...(headless ? { headless } : {}),
           ownerEmail: session.email,
           session,
           provisioningToken: signBuilderProvisioningToken(
@@ -3539,9 +3496,7 @@ export function createCoreRoutesPlugin(
         if (result.ok) return result;
         return {
           ok: false,
-          code: headless
-            ? HEADLESS_FAILED_CODE
-            : (result.code ?? result.reason),
+          code: result.code ?? result.reason,
           message: result.message,
         };
       },

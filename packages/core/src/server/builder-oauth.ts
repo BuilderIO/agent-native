@@ -30,13 +30,6 @@ const resolveOrgIdForEmail: (typeof import("../org/context.js"))["resolveOrgIdFo
     );
 
 export const BUILDER_OAUTH_ISSUER = "https://mcp.builder.io";
-export const BUILDER_DESIGN_CLIENT_ID = "agent-native-design";
-/** Pre-registered public client: Builder issues its codes only to the headless endpoint. */
-export const BUILDER_DESIGN_CLIENT_INFORMATION = {
-  client_id: BUILDER_DESIGN_CLIENT_ID,
-  issuer: BUILDER_OAUTH_ISSUER,
-  token_endpoint_auth_method: "none",
-};
 export const BUILDER_OAUTH_RESOURCE = "https://api.builder.io";
 export const BUILDER_OAUTH_SCOPE = "builder:ai:invoke";
 export const BUILDER_ASSETS_WRITE_SCOPE = "builder:assets:write";
@@ -344,7 +337,6 @@ export async function startBuilderOAuthAuthorization(input: {
   ownerEmail: string;
   redirectUri: string;
   state: string;
-  clientInformation?: typeof BUILDER_DESIGN_CLIENT_INFORMATION;
   scopes?: readonly string[];
 }): Promise<{ authorizationUrl: string; pending: BuilderOAuthPendingFlow }> {
   normalizeOwnerEmail(input.ownerEmail);
@@ -352,9 +344,6 @@ export async function startBuilderOAuthAuthorization(input: {
     serverUrl: BUILDER_OAUTH_RESOURCE,
     redirectUrl: input.redirectUri,
     state: input.state,
-    ...(input.clientInformation
-      ? { clientInformation: input.clientInformation }
-      : {}),
     scope: (input.scopes ?? BUILDER_OAUTH_SCOPES).join(" "),
     resourceMetadataUrl: BUILDER_OAUTH_PROTECTED_RESOURCE_METADATA,
   });

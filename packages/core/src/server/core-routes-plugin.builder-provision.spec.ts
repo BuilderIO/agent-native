@@ -6,8 +6,6 @@ const mocks = vi.hoisted(() => ({
   isRestricted: vi.fn(async () => false),
   writeBuilderCredentials: vi.fn(),
   hasCompletedAutomaticBuilderSignup: vi.fn(async () => true),
-  hasOwnGrant: vi.fn(async () => false),
-  authorizeHeadless: vi.fn(async () => undefined),
   settings: new Map<string, Record<string, unknown>>(),
   track: vi.fn(),
   recordAudit: vi.fn(async () => undefined),
@@ -26,16 +24,6 @@ vi.mock("./credential-provider.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("./credential-provider.js")>()),
   writeBuilderCredentials: mocks.writeBuilderCredentials,
   hasCompletedAutomaticBuilderSignup: mocks.hasCompletedAutomaticBuilderSignup,
-}));
-
-vi.mock("./builder-oauth.js", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("./builder-oauth.js")>()),
-  hasOwnStoredBuilderOAuthGrantForUse: mocks.hasOwnGrant,
-}));
-
-vi.mock("./builder-headless-auth.js", () => ({
-  authorizeBuilderHeadless: mocks.authorizeHeadless,
-  isBuilderHeadlessAuthConfigured: () => true,
 }));
 
 vi.mock("../settings/store.js", async (importOriginal) => ({
@@ -212,45 +200,6 @@ describe("POST /builder/provision", () => {
       OWNER,
       expect.anything(),
       { automaticSignupReceipt: "design_builder_signup_v1:server-attempt" },
-    );
-  });
-
-  it("gets a headless grant instead of creating account keys, tagged as headless", async () => {
-    const app = createApp();
-    app.use(
-      PATH,
-      defineEventHandler((event) =>
-        activateBuilderAccount(event, {
-          headless: true,
-          ownerEmail: OWNER,
-          session: session(),
-          provisioningToken: signBuilderProvisioningToken(OWNER, SESSION_TOKEN),
-          requestedScope: null,
-          connectAttemptId: null,
-          tracking: {},
-          newAccountOnly: true,
-        }),
-      ),
-    );
-    const response = await app.fetch(
-      new Request(`${ORIGIN}${PATH}`, { method: "POST" }),
-    );
-    expect(await response.json()).toEqual({ ok: true, scope: "user" });
-    expect(mocks.authorizeHeadless).toHaveBeenCalledWith(
-      expect.objectContaining({
-        ownerEmail: OWNER,
-        redirectUri: expect.stringMatching(
-          /\/_agent-native\/builder\/callback$/,
-        ),
-      }),
-    );
-    expect(upstream).not.toHaveBeenCalled();
-    expect(mocks.writeBuilderCredentials).not.toHaveBeenCalled();
-    expect(trackedEvents("builder connect succeeded")[0]).toMatchObject({
-      path: "headless",
-    });
-    expect(mocks.recordAudit).toHaveBeenCalledWith(
-      expect.objectContaining({ args: { scope: "user", path: "headless" } }),
     );
   });
 
@@ -847,28 +796,6 @@ describe("automatic signup receipt custody", () => {
       );
     },
   );
-  it("reconciles a headless attempt from its stored grant, which has no receipt", async () => {
-    mocks.getOrgContext.mockResolvedValue({
-      email: OWNER,
-      orgId: null,
-      role: null,
-    });
-    mocks.hasCompletedAutomaticBuilderSignup.mockResolvedValueOnce(false);
-    mocks.hasOwnGrant.mockResolvedValueOnce(true);
-    const app = createApp();
-    app.use(
-      "/receipt",
-      defineEventHandler(async (event) => ({
-        recovered: await reconcileBuilderSignupActivation(event, session(), {
-          experimentId: "design_builder_signup_v1",
-          attempt: "headless-attempt",
-          startedAt: 100,
-        }),
-      })),
-    );
-    const r = await app.fetch(new Request(ORIGIN + "/receipt"));
-    expect(await r.json()).toEqual({ recovered: true });
-  });
   it("does not read receipts when organization membership cannot be checked", async () => {
     mocks.getOrgContext.mockRejectedValue(
       new SessionResolutionUnavailableError(),

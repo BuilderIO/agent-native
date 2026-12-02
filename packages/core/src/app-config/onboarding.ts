@@ -23,10 +23,6 @@ export const onboardingConfig = z.object({
     env: "BUILDER_SIGNUP_EXPERIMENT",
     doc: "Enable the pre-signup automatic Builder account experiment for this app.",
   }),
-  builderHeadlessAuthSecret: z.string().min(32).optional().meta({
-    env: "BUILDER_HEADLESS_AUTH_SECRET",
-    doc: "Secret that signs headless Builder authorization requests for Design signups. At least 32 characters; the flagged path is off without it.",
-  }),
   anStudioBuilderAccount: z.string().email().optional().meta({
     env: "AN_STUDIO_BUILDER_ACCOUNT",
     doc: "Email of the AN account whose Builder OAuth grant is the AN Studio service account. AN Studio Fusion calls are off without it.",

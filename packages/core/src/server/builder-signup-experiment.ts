@@ -19,8 +19,6 @@ import {
 import { z } from "zod";
 
 import { getAppConfig } from "../app-config/index.js";
-import { AN_STUDIO_FLAG } from "../feature-flags/registry.js";
-import { isFeatureFlagEnabled } from "../feature-flags/store.js";
 import { trackingIdentityProperties } from "../observability/tracking-identity.js";
 import {
   deleteSetting,
@@ -45,23 +43,10 @@ export const BUILDER_SIGNUP_EXPERIMENT = "design_builder_signup_v1";
 export const BUILDER_SIGNUP_POLICY = "builder-signup-2026-11-06";
 export const BUILDER_SIGNUP_COOKIE = "an_builder_signup";
 export const BUILDER_SIGNUP_LANDING_COOKIE = "an_builder_signup_landing";
-export const HEADLESS_FAILED_CODE = "headless_failed";
-const HEADLESS_RETRY_COOLDOWN_MS = 10_000;
 const MAGIC_LINK_CHALLENGE_TTL_MS = 10 * 60 * 1000;
 const DEFERRED_GOOGLE_RECEIPT_TTL_MS = 5 * 60 * 1000;
 // The first page can probe readiness while the auth callback is provisioning.
 const SIGNUP_READINESS_REFRESH_WINDOW_MS = 60_000;
-
-async function builderTermsHidden(): Promise<boolean> {
-  return (
-    Boolean(getAppConfig().onboarding.builderHeadlessAuthSecret) &&
-    (await isFeatureFlagEnabled(AN_STUDIO_FLAG))
-  );
-}
-
-function isHeadlessFailure(record: Record<string, unknown> | null): boolean {
-  return record?.status === "fallback" && record.code === HEADLESS_FAILED_CODE;
-}
 
 function justConnected(record: Record<string, unknown>): boolean {
   if (record.status !== "connected" || typeof record.completedAt !== "number")
@@ -650,7 +635,7 @@ export async function prepareMagicLinkLandingBuilderSignup(
       maxAge: Math.ceil(MAGIC_LINK_CHALLENGE_TTL_MS / 1000),
     },
   );
-  return !(await builderTermsHidden());
+  return true;
 }
 
 export async function confirmMagicLinkLandingBuilderSignup(
@@ -988,7 +973,6 @@ export function createBuilderSignupExperiment(dependencies: {
         status: "assigned" as const,
         ...assignment,
         experimentId: experimentId(),
-        ...((await builderTermsHidden()) ? { termsHidden: true } : {}),
       };
     }
     if (
@@ -1088,8 +1072,6 @@ export function createBuilderSignupExperiment(dependencies: {
             )) ?? { status: "pending" as const }
           );
         }
-        if (isHeadlessFailure(existing))
-          return { status: "fallback" as const, code: HEADLESS_FAILED_CODE };
         deleteCookie(event, "an_builder_signup_pending", { path: "/" });
         if (body.data.operation === "start" && justConnected(existing))
           return { status: "connected" as const };
@@ -1218,11 +1200,7 @@ export function createBuilderSignupExperiment(dependencies: {
       return terminal("fallback", "identity_ineligible");
     const key = `${experimentId()}:${session.userId}`;
     const existing = await getSetting(key);
-    const rearm =
-      body.data.operation === "activate" &&
-      isHeadlessFailure(existing) &&
-      Date.now() - Number(existing?.completedAt) >= HEADLESS_RETRY_COOLDOWN_MS;
-    if (existing && !rearm) {
+    if (existing) {
       const status = existingSignupStatusSchema.parse(existing.status);
       if (status === "control") {
         deleteCookie(event, "an_builder_signup_pending", { path: "/" });
@@ -1231,8 +1209,7 @@ export function createBuilderSignupExperiment(dependencies: {
       if (
         status !== "started" &&
         body.data.operation === "start" &&
-        !justConnected(existing) &&
-        !isHeadlessFailure(existing)
+        !justConnected(existing)
       ) {
         deleteCookie(event, "an_builder_signup_pending", { path: "/" });
         return { status: "disabled" as const, code: "already_completed" };
@@ -1255,16 +1232,16 @@ export function createBuilderSignupExperiment(dependencies: {
       return { status: "pending" as const };
     }
     const attempt = randomBytes(16).toString("hex");
-    const record = await mutateSetting(key, (current) =>
-      current && !(rearm && isHeadlessFailure(current))
-        ? current
-        : {
-            ...assignment,
-            status: "started",
-            startedAt: Date.now(),
-            attempt,
-            userId: session.userId,
-          },
+    const record = await mutateSetting(
+      key,
+      (current) =>
+        current ?? {
+          ...assignment,
+          status: "started",
+          startedAt: Date.now(),
+          attempt,
+          userId: session.userId,
+        },
     );
     if (record.attempt !== attempt) return { status: "pending" as const };
     track(

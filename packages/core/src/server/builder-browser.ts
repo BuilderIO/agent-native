@@ -2517,7 +2517,7 @@ async function resolveBuilderApiAuthorization(
   return authorization;
 }
 
-export async function fetchBuilderApi(
+async function fetchBuilderApi(
   input: URL,
   init: RequestInit,
   operation: string,
@@ -2539,7 +2539,7 @@ export async function fetchBuilderApi(
   }
 }
 
-export class BuilderApiTimeoutError extends Error {}
+class BuilderApiTimeoutError extends Error {}
 
 async function readBuilderApiObject(
   response: Response,
@@ -2675,9 +2675,9 @@ export async function provisionBuilderAccount(input: {
   /** Version 3 is rejected by older servers rather than connecting an existing account. */
   newAccountOnly?: boolean;
   email: string;
-  name?: string | undefined;
-  agentNativeApp?: string | undefined;
-  agentNativeTemplate?: string | undefined;
+  name?: string;
+  agentNativeApp?: string;
+  agentNativeTemplate?: string;
 }): Promise<BuilderRelayCredentials> {
   const email = input.email.trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 320) {
