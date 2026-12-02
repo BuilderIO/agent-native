@@ -47,6 +47,7 @@ import { useEditorSelectionAndStyles } from "./design-editor/domains/use-editor-
 import { useEditorSourceAndSync } from "./design-editor/domains/use-editor-source-and-sync";
 import { useEditorToolsAndVectors } from "./design-editor/domains/use-editor-tools-and-vectors";
 import type { EditorMode } from "./design-editor/types";
+import { useAppSelectionEvent } from "./design-editor/use-app-selection-event";
 import { useEditorPreviewCache } from "./design-editor/use-editor-preview-cache";
 import { usePendingChanges } from "./design-editor/use-pending-changes";
 
@@ -314,6 +315,12 @@ function DesignEditor() {
     getScreenContent: editorCanvasAndScreens.getScreenContent,
     applyFileContentUpdate: editorContentAndComponents.applyFileContentUpdate,
   });
+  useAppSelectionEvent(
+    !!editorCore.activeFileId &&
+      !!pendingChanges.elementsByFrame?.[editorCore.activeFileId],
+    editorCore.activeFileId,
+    editorCore.selectedElement?.sourceId,
+  );
   const { data: designRole } = useActionQuery<{
     role: AppEventProperties["app_review_commented"]["role"] | null;
   }>(

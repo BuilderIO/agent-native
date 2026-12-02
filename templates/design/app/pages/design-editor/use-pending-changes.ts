@@ -8,7 +8,9 @@ import {
   setJustThisOne,
   type PendingChange,
 } from "@shared/pending-changes";
-import { useCallback, useMemo, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
+
+import { trackAppEventRelay } from "@/lib/app-events";
 
 import type { DesignFile } from "./types";
 
@@ -16,6 +18,7 @@ export const MAX_PENDING_FRAMES = 50;
 
 interface Baseline {
   html: string;
+  capturedAt: string;
   capturedAfterRunId: string | null;
   elements: AppFrameCapture["elements"];
 }
@@ -106,6 +109,27 @@ export function usePendingChanges({
     }
     return counts;
   }, [baselines, changes]);
+
+  const editedFrames = useRef(new Set<string>());
+  const seenUnedited = useRef(new Set<string>());
+  useEffect(() => {
+    if (!baselines) return;
+    for (const [frameId, baseline] of Object.entries(baselines)) {
+      const count = countsByFrame[frameId] ?? 0;
+      if (count === 0) {
+        seenUnedited.current.add(frameId);
+      } else if (seenUnedited.current.delete(frameId)) {
+        trackAppEventRelay("app_frame_edited", {
+          msSinceFirstCapture: Math.max(
+            0,
+            Date.now() - Date.parse(baseline.capturedAt),
+          ),
+          first: !editedFrames.current.has(frameId),
+        });
+        editedFrames.current.add(frameId);
+      }
+    }
+  }, [baselines, countsByFrame]);
 
   const dismiss = useCallback(
     (change: PendingChange) => {

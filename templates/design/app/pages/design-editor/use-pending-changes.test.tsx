@@ -16,11 +16,22 @@ const baseHtml =
 const editedHtml = baseHtml.replace("red", "blue");
 const anchor = { file: "src/Card.tsx", line: 1, column: 1 };
 const baselines = {
-  baselines: { f1: { html: baseHtml, elements: { a: { anchor } } } },
+  baselines: {
+    f1: {
+      html: baseHtml,
+      capturedAt: new Date(Date.now() - 5000).toISOString(),
+      elements: { a: { anchor } },
+    },
+  },
 };
 
 vi.mock("@agent-native/core/client/hooks", () => ({
   useActionQuery: () => ({ data: baselines, isPending: false, isError: false }),
+}));
+
+const trackAppEvent = vi.fn();
+vi.mock("@/lib/app-events", () => ({
+  trackAppEventRelay: (...args: unknown[]) => trackAppEvent(...args),
 }));
 
 const files = [{ id: "f1", fileType: "html" }] as DesignFile[];
@@ -70,6 +81,24 @@ describe("usePendingChanges", () => {
     expect(view.apply).toHaveBeenCalledWith(
       "f1",
       expect.stringContaining("red"),
+    );
+  });
+
+  it("reports a frame edit only when an unedited frame changes", async () => {
+    trackAppEvent.mockClear();
+    const loaded = await mount(() => editedHtml);
+    await loaded.render(editedHtml);
+    expect(trackAppEvent).not.toHaveBeenCalled();
+
+    let html = baseHtml;
+    const view = await mount(() => html);
+    await view.render(html);
+    html = editedHtml;
+    await view.render(html);
+    expect(trackAppEvent).toHaveBeenCalledTimes(1);
+    expect(trackAppEvent).toHaveBeenCalledWith(
+      "app_frame_edited",
+      expect.objectContaining({ first: true }),
     );
   });
 });
