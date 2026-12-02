@@ -100,24 +100,51 @@ export function usePendingChanges({
     (change: PendingChange) => {
       const baseline = baselines?.[change.frameId];
       if (!baseline) return false;
-      const html = dismissPendingChange(
+      let html = dismissPendingChange(
         getScreenContent(change.frameId),
         change,
         baseline,
       );
       if (html === null) return false;
+      const nodeHasOthers = changes.some(
+        (other) =>
+          other.frameId === change.frameId &&
+          other.nodeId === change.nodeId &&
+          other.property !== change.property,
+      );
+      if (!nodeHasOthers) {
+        html = setJustThisOne(html, change.nodeId, false) ?? html;
+      }
       applyFileContentUpdate(change.frameId, html);
       return true;
     },
-    [baselines, getScreenContent, applyFileContentUpdate],
+    [baselines, changes, getScreenContent, applyFileContentUpdate],
+  );
+
+  const copiesCache = useRef(
+    new Map<
+      string,
+      {
+        html: string;
+        baseline: Baseline;
+        result: ReturnType<PendingChangesState["copiesOf"]>;
+      }
+    >(),
   );
 
   const copiesForNode = useCallback(
     (frameId: string, nodeId: string) => {
       const baseline = baselines?.[frameId];
-      return baseline
-        ? copiesOf(baseline.elements, getScreenContent(frameId), nodeId)
-        : null;
+      if (!baseline) return null;
+      const html = getScreenContent(frameId);
+      const key = `${frameId}\0${nodeId}`;
+      const cached = copiesCache.current.get(key);
+      if (cached?.html === html && cached.baseline === baseline) {
+        return cached.result;
+      }
+      const result = copiesOf(baseline.elements, html, nodeId);
+      copiesCache.current.set(key, { html, baseline, result });
+      return result;
     },
     [baselines, getScreenContent],
   );

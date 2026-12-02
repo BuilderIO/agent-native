@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 
+import { stripEditorOnlyAttributes } from "./code-layer";
 import {
+  copiesOf,
   diffFrameAgainstCapture,
   dismissPendingChange,
   setJustThisOne,
@@ -140,5 +142,33 @@ describe("copies", () => {
     expect(scopes(setJustThisOne(marked ?? "", "c2", false) ?? "")).toEqual([
       "all-copies",
     ]);
+  });
+
+  it("keeps all-copies for a unique anchor, an unknown node and a node with no anchor", () => {
+    const unique = {
+      html: cards.html,
+      elements: { c1: { anchor: at(5) }, c2: { anchor: at(6) } },
+    };
+    const marked = setJustThisOne(edited, "c2", true) ?? "";
+    const scopeOf = (capture: typeof cards) =>
+      diffFrameAgainstCapture({ id: "f1", html: marked }, capture).map(
+        (c) => c.scope,
+      );
+    expect(scopeOf(unique)).toEqual(["all-copies"]);
+    expect(scopeOf({ ...cards, elements: { c1: cards.elements.c1 } })).toEqual(
+      [],
+    );
+    expect(copiesOf(unique.elements, marked, "c2")).toBeNull();
+    expect(copiesOf(cards.elements, marked, "missing")).toBeNull();
+    expect(copiesOf(cards.elements, marked, "c2")).toEqual({
+      count: 2,
+      justThisOne: true,
+    });
+  });
+
+  it("drops the marker when the design is exported", () => {
+    const marked = setJustThisOne(edited, "c2", true) ?? "";
+    expect(marked).toContain("just-this-one");
+    expect(stripEditorOnlyAttributes(marked)).not.toContain("just-this-one");
   });
 });

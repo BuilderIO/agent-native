@@ -5,7 +5,11 @@ import {
 } from "parse5";
 
 import type { AppFrameCapture, SourceAnchor } from "./app-frames.js";
-import { applyVisualEdit, type EditIntent } from "./code-layer.js";
+import {
+  applyVisualEdit,
+  JUST_THIS_ONE_ATTRIBUTE,
+  type EditIntent,
+} from "./code-layer.js";
 import { itemAt } from "./item-at.js";
 
 export interface PendingChange {
@@ -19,7 +23,6 @@ export interface PendingChange {
 }
 
 const NODE_ID_ATTRIBUTE = "data-agent-native-node-id";
-export const JUST_THIS_ONE_ATTRIBUTE = "data-agent-native-just-this-one";
 const NOT_CONTENT_TAGS = new Set([
   "script",
   "style",
@@ -106,9 +109,11 @@ export function diffFrameAgainstCapture(
   const compare = (base: Tree.Element, current: Tree.Element, id: string) => {
     const anchor = elements.get(id)?.anchor;
     if (!anchor) return;
+    const copies = nodeIdsAtAnchor(capture.elements, anchor);
     const copyIndex =
-      attribute(current, JUST_THIS_ONE_ATTRIBUTE) === "true"
-        ? nodeIdsAtAnchor(capture.elements, anchor).indexOf(id)
+      attribute(current, JUST_THIS_ONE_ATTRIBUTE) === "true" &&
+      copies.length > 1
+        ? copies.indexOf(id)
         : -1;
     const scope = copyIndex === -1 ? "all-copies" : { copyIndex };
     const textBefore = ownText(base);

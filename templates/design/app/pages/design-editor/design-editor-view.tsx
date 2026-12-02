@@ -1265,7 +1265,14 @@ export function renderDesignEditorView({
   const copiesFrameId = activeFile?.id;
   const copiesNodeId = selectedElement?.sourceId;
   const appCopies =
-    anStudioEnabled && canEditDesign && copiesFrameId && copiesNodeId
+    anStudioEnabled &&
+    canEditDesign &&
+    copiesFrameId &&
+    copiesNodeId &&
+    pendingChanges.changes.some(
+      (change) =>
+        change.frameId === copiesFrameId && change.nodeId === copiesNodeId,
+    )
       ? pendingChanges.copiesOf(copiesFrameId, copiesNodeId)
       : null;
   const editPanelProps = {
