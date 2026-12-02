@@ -170,6 +170,7 @@ interface DesignListResult {
 const DESIGN_PAGE_SIZE = 50;
 const DESIGN_SEARCH_MAX_LENGTH = 200;
 const HOME_TEMPLATE_LIMIT = 8;
+const DAY_MS = 86_400_000;
 const RETURNING_DESIGN_PROMPT_TITLE_KEYS = [
   "home.designPromptTitleReturningNext",
   "home.designPromptTitleReturningNew",
@@ -178,10 +179,20 @@ const RETURNING_DESIGN_PROMPT_TITLE_KEYS = [
 ] as const;
 
 function getDailyReturningDesignPromptTitleIndex(): number {
-  return (
-    Math.floor(Date.now() / 86_400_000) %
-    RETURNING_DESIGN_PROMPT_TITLE_KEYS.length
+  const today = new Date();
+  const dayNumber =
+    Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) / DAY_MS;
+  return dayNumber % RETURNING_DESIGN_PROMPT_TITLE_KEYS.length;
+}
+
+function getMillisecondsUntilNextLocalDay(): number {
+  const now = new Date();
+  const nextLocalMidnight = new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate() + 1,
   );
+  return nextLocalMidnight.getTime() - now.getTime();
 }
 
 export default function Index() {
@@ -201,10 +212,12 @@ export default function Index() {
     return urlSearch.trim() && stored === "mine" ? "all" : stored;
   });
   const [page, setPage] = useState(1);
-  const [dailyReturningDesignPromptTitleIndex] = useState(
-    getDailyReturningDesignPromptTitleIndex,
-  );
+  const [
+    dailyReturningDesignPromptTitleIndex,
+    setDailyReturningDesignPromptTitleIndex,
+  ] = useState(getDailyReturningDesignPromptTitleIndex);
   const [deleteId, setDeleteId] = useState<string | null>(null);
+
   const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
   const [selectedDesignIds, setSelectedDesignIds] = useState<Set<string>>(
     () => new Set(),
@@ -239,6 +252,25 @@ export default function Index() {
   const [renameDraft, setRenameDraft] = useState("");
   const renameOriginalTitleRef = useRef("");
   const renameInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    let timeout: ReturnType<typeof setTimeout>;
+    const refreshAtLocalMidnight = () => {
+      setDailyReturningDesignPromptTitleIndex(
+        getDailyReturningDesignPromptTitleIndex(),
+      );
+      timeout = setTimeout(
+        refreshAtLocalMidnight,
+        getMillisecondsUntilNextLocalDay(),
+      );
+    };
+
+    timeout = setTimeout(
+      refreshAtLocalMidnight,
+      getMillisecondsUntilNextLocalDay(),
+    );
+    return () => clearTimeout(timeout);
+  }, []);
 
   useLayoutEffect(() => {
     const unsubscribe = subscribeToDesignHomeLibraryTab((tab) => {

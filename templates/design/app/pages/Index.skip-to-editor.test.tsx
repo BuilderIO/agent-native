@@ -1176,18 +1176,32 @@ describe("home library", () => {
   });
 
   it("keeps the first-design title for empty users and rotates returning titles daily", async () => {
-    const title = () =>
-      container.querySelector(".agent-prompt-home-hero h2")?.textContent;
+    const title = () => {
+      const heading = container.querySelector(".agent-prompt-home-hero h2");
+      if (!heading) throw new Error("Missing home prompt title");
+      return heading.textContent ?? "";
+    };
     const returningTitles = [
       "What do you want to design next?",
       "Let’s create something new",
       "What are we creating today?",
       "Let’s bring your next app to life",
     ];
+    const advanceToNextLocalDay = async () => {
+      const now = new Date();
+      const nextLocalMidnight = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate() + 1,
+      );
+      await act(async () => {
+        vi.advanceTimersByTime(nextLocalMidnight.getTime() - now.getTime());
+      });
+    };
 
     await act(async () => root.unmount());
-    vi.useFakeTimers({ toFake: ["Date"] });
-    vi.setSystemTime(new Date("2026-12-01T12:00:00.000Z"));
+    vi.useFakeTimers({ toFake: ["Date", "setTimeout", "clearTimeout"] });
+    vi.setSystemTime(new Date(2026, 11, 1, 23, 59, 59));
     root = createRoot(container);
     mocks.ownCount = 4;
     mocks.ownStatus = "pending";
@@ -1208,14 +1222,22 @@ describe("home library", () => {
     await act(async () => root.render(<Index />));
     expect(title()).toBe(dailyTitles[0]);
 
-    for (let day = 2; day <= 4; day += 1) {
-      await act(async () => root.unmount());
-      root = createRoot(container);
-      vi.setSystemTime(new Date(`2026-12-0${day}T12:00:00.000Z`));
-      await act(async () => root.render(<Index />));
+    await act(async () => {
+      vi.advanceTimersByTime(1_000);
+    });
+    dailyTitles.push(title());
+    expect(returningTitles).toContain(dailyTitles[dailyTitles.length - 1]);
+    expect(dailyTitles[dailyTitles.length - 1]).not.toBe(
+      dailyTitles[dailyTitles.length - 2],
+    );
+
+    for (let day = 3; day <= 4; day += 1) {
+      await advanceToNextLocalDay();
       dailyTitles.push(title());
-      expect(returningTitles).toContain(dailyTitles.at(-1));
-      expect(dailyTitles.at(-1)).not.toBe(dailyTitles.at(-2));
+      expect(returningTitles).toContain(dailyTitles[dailyTitles.length - 1]);
+      expect(dailyTitles[dailyTitles.length - 1]).not.toBe(
+        dailyTitles[dailyTitles.length - 2],
+      );
     }
     expect(new Set(dailyTitles)).toEqual(new Set(returningTitles));
 
