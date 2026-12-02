@@ -4227,6 +4227,11 @@ describe("content collection", () => {
         "The UTC month was ending, so the run stopped to keep its reads in November 2026; the next run reads on.",
       );
       expect(run.cost_usd).toBeCloseTo(0.00051, 8);
+      const [{ id: runId }] = await rows(
+        "SELECT id FROM analytics_content_collection_runs WHERE step = 'x'",
+      );
+      expect((await cursorOf("1")).coveredRunId).toBe(runId);
+      expect((await cursorOf("2")).coveredRunId).toBeNull();
 
       requests = [];
       await runX("2026-12-01T08:00:00.000Z");
@@ -4422,6 +4427,7 @@ describe("content collection", () => {
       expect((await xRun()).detail).toContain(
         "TwitterAPI.io's next page of @builderio's posts was the same page again, so the run stopped reading them; the next run reads them again from the newest.",
       );
+      expect((await cursorOf("1")).coveredRunId).toBeNull();
     });
 
     it("fails a run whose account TwitterAPI.io no longer finds", async () => {

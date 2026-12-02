@@ -479,6 +479,7 @@ export const xStep: ContentStep = {
     const rule = { links: config.links, terms: config.terms };
     const fresh: ReadPost[] = [];
     const seen = new Set<string>();
+    const finished = new Set<string>();
     const notes: string[] = [];
     let rowCount = 0;
     let stopped: ContentRunOutcome["stopped"];
@@ -648,6 +649,7 @@ export const xStep: ContentStep = {
                 `@${user.username} has more new posts than a run reads (${X_MAX_TIMELINE_PAGES} pages), so posts before ${oldestAt ? day(oldestAt) : "the last page read"} weren't read.`,
               );
               await saveAccount(entry, advanced(), [], []);
+              finished.add(user.id);
               break;
             }
             const page = await dispatch(
@@ -694,6 +696,7 @@ export const xStep: ContentStep = {
             if (oldest) oldestAt = oldest.createdAt;
             if (!page.nextCursor || (oldest !== null && !isNew(oldest))) {
               await saveAccount(entry, advanced(), items, snapshots);
+              finished.add(user.id);
               break;
             }
             await saveAccount(entry, held, items, snapshots);
@@ -869,7 +872,9 @@ export const xStep: ContentStep = {
       ? []
       : config.accounts.flatMap((account) => {
           const entry = known.get(account.handle.slice(1).toLowerCase());
-          return entry ? [accountItem({ ...entry, coveredRunId: runId })] : [];
+          return entry && finished.has(entry.user.id)
+            ? [accountItem({ ...entry, coveredRunId: runId })]
+            : [];
         });
     return {
       items: covered,
