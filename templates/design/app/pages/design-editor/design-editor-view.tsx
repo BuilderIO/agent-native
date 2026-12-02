@@ -18,6 +18,7 @@ import {
 } from "@tabler/icons-react";
 
 import { BreakpointDeviceControl } from "@/components/design/BreakpointBar";
+import { BuildMenu } from "@/components/design/BuildMenu";
 import { DesignEditorSkeleton } from "@/components/design/DesignEditorSkeleton";
 import { AskAgentDock } from "@/components/design/editor/AskAgentBar";
 import { DesignBottomToolbar } from "@/components/design/editor/DesignBottomToolbar";
@@ -26,6 +27,7 @@ import { ShortcutTooltipContent } from "@/components/design/editor/shortcut-tool
 import { UrlScreenControls } from "@/components/design/editor/UrlScreenControls";
 import { FusionAppEditsMenu } from "@/components/design/FusionAppEditsMenu";
 import { FusionAppMenu } from "@/components/design/FusionAppMenu";
+import { InviteCommenterButton } from "@/components/design/InviteCommenterButton";
 import { KeyboardShortcutsDialog } from "@/components/design/KeyboardShortcutsDialog";
 import { NudgeAmountDialog } from "@/components/design/NudgeAmountDialog";
 import { QuestionFlow } from "@/components/design/QuestionFlow";
@@ -102,6 +104,7 @@ import { mergePresenceUsers } from "./presence-users";
 import { shouldDisableExportsUntilCanvasFramesExist } from "./selection-state";
 import { getDesignBottomToolbarMode } from "./tool-state";
 import { type EditorMode } from "./types";
+import type { PendingChangesState } from "./use-pending-changes";
 import { CodePanel } from "./view/code-panel";
 import { renderEditorCanvasArea } from "./view/editor-canvas-area";
 import { renderEditorDialogs } from "./view/editor-dialogs";
@@ -158,6 +161,7 @@ export function renderDesignEditorView({
   editorSourceAndSync,
   editorScreenRendering,
   canvasImagesReady,
+  pendingChanges,
 }: {
   editorCore: EditorCore;
   editorHistory: EditorHistory;
@@ -181,6 +185,7 @@ export function renderDesignEditorView({
   editorSourceAndSync: EditorSourceAndSync;
   editorScreenRendering: EditorScreenRendering;
   canvasImagesReady: boolean;
+  pendingChanges: PendingChangesState;
 }) {
   const {
     t,
@@ -997,6 +1002,20 @@ export function renderDesignEditorView({
       return sessionResolved ? signedOutPersistenceActions : null;
     }
 
+    if (
+      anStudioEnabled &&
+      (pendingChanges.changes.length > 0 || pendingChanges.status === "error")
+    ) {
+      return (
+        <div className="flex shrink-0 items-center">
+          <BuildMenu
+            pending={pendingChanges}
+            triggerClassName={shareSegmentClassName}
+          />
+        </div>
+      );
+    }
+
     return (
       <div className="flex shrink-0 items-center [&_[data-slot=button-group]>button+button]:size-[var(--design-control-height)] [&_[data-slot=button-group]>button]:h-[var(--design-control-height)]">
         {canEditDesign && activeOverviewScreen?.sourceType === "localhost" ? (
@@ -1007,6 +1026,9 @@ export function renderDesignEditorView({
             tunnelUrl={activeOverviewScreen.tunnelUrl}
             liveCollaborationEnabled={liveCollaborationEnabled}
           />
+        ) : null}
+        {anStudioEnabled && fusionApp && design.accessRole === "editor" ? (
+          <InviteCommenterButton designId={id} />
         ) : null}
         <ShareButton
           resourceType="design"

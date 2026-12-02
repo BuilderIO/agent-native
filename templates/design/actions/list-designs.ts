@@ -7,6 +7,9 @@ import { and, desc, eq, inArray, sql } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import { isAnStudioEnabled } from "../server/lib/an-studio.js";
+import { newestCapturedFrameIds } from "../server/lib/frame-captures.js";
+import { isAppScreenFile } from "../server/lib/fusion-screens.js";
 import { isOverviewScreenFile } from "../shared/design-files.js";
 
 const DESIGN_LIST_DEFAULT_PAGE_SIZE = 12;
@@ -149,6 +152,7 @@ export default defineAction({
       const ids = rows.map((r) => r.id);
       const fileRows = await db
         .select({
+          id: schema.designFiles.id,
           designId: schema.designFiles.designId,
           filename: schema.designFiles.filename,
           content: sql<string>`substr(${schema.designFiles.content}, 1, ${PREVIEW_MAX_BYTES})`,
@@ -162,17 +166,25 @@ export default defineAction({
           ),
         );
 
+      const skipAppScreens = await isAnStudioEnabled();
+      const newestCaptures = skipAppScreens
+        ? await newestCapturedFrameIds(ids)
+        : new Map<string, string>();
       const byDesign = new Map<string, typeof fileRows>();
       for (const f of fileRows) {
         if (!isOverviewScreenFile(f)) continue;
+        if (skipAppScreens && isAppScreenFile(f)) continue;
         const list = byDesign.get(f.designId);
         if (list) list.push(f);
         else byDesign.set(f.designId, [f]);
       }
 
       for (const [designId, files] of byDesign) {
+        const newestCapture = newestCaptures.get(designId);
         const indexFile =
-          files.find((f) => f.filename === "index.html") ?? files[0];
+          files.find((f) => f.id === newestCapture) ??
+          files.find((f) => f.filename === "index.html") ??
+          files[0];
         if (!indexFile?.content) continue;
         const trimmed =
           indexFile.content.length > PREVIEW_MAX_BYTES
