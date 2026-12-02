@@ -902,7 +902,8 @@ export default {
     stop: "중지",
     merge: "main에 병합",
     discard: "초안 폐기",
-    discardWarning: "초안의 병합되지 않은 변경 사항이 사라지고 main에서 새 초안이 시작됩니다.",
+    discardWarning:
+      "초안의 병합되지 않은 변경 사항이 사라지고 main에서 새 초안이 시작됩니다.",
     cancel: "취소",
     broken: "앱이 작동을 멈췄습니다. 마지막 변경 거부",
     reject: "거부",

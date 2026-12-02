@@ -831,7 +831,8 @@ export default {
     stop: "Stop",
     merge: "Merge to main",
     discard: "Discard draft",
-    discardWarning: "The draft's unmerged changes are lost and a fresh draft starts from main.",
+    discardWarning:
+      "The draft's unmerged changes are lost and a fresh draft starts from main.",
     cancel: "Cancel",
     broken: "The app stopped working. Reject the last change",
     reject: "Reject",

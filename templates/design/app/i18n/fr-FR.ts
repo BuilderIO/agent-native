@@ -913,9 +913,11 @@ export default {
     stop: "Arrêter",
     merge: "Fusionner dans main",
     discard: "Abandonner le brouillon",
-    discardWarning: "Les modifications non fusionnées du brouillon sont perdues et un nouveau brouillon repart de main.",
+    discardWarning:
+      "Les modifications non fusionnées du brouillon sont perdues et un nouveau brouillon repart de main.",
     cancel: "Annuler",
-    broken: "L'application ne fonctionne plus. Rejeter la dernière modification",
+    broken:
+      "L'application ne fonctionne plus. Rejeter la dernière modification",
     reject: "Rejeter",
     undo: "Demander à l'agent d'annuler ceci",
     merged: "Fusionné dans main",

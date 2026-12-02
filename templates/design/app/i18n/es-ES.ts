@@ -912,7 +912,8 @@ export default {
     stop: "Detener",
     merge: "Combinar con main",
     discard: "Descartar borrador",
-    discardWarning: "Los cambios sin combinar del borrador se pierden y un borrador nuevo empieza desde main.",
+    discardWarning:
+      "Los cambios sin combinar del borrador se pierden y un borrador nuevo empieza desde main.",
     cancel: "Cancelar",
     broken: "La app dejó de funcionar. Rechazar el último cambio",
     reject: "Rechazar",

@@ -909,7 +909,8 @@ export default {
     stop: "停止",
     merge: "mainにマージ",
     discard: "下書きを破棄",
-    discardWarning: "下書きのマージされていない変更は失われ、mainから新しい下書きが始まります。",
+    discardWarning:
+      "下書きのマージされていない変更は失われ、mainから新しい下書きが始まります。",
     cancel: "キャンセル",
     broken: "アプリが動作しなくなりました。直前の変更を却下",
     reject: "却下",

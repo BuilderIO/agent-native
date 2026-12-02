@@ -909,7 +909,8 @@ export default {
     stop: "Parar",
     merge: "Mesclar na main",
     discard: "Descartar rascunho",
-    discardWarning: "As alterações não mescladas do rascunho serão perdidas e um novo rascunho começa a partir da main.",
+    discardWarning:
+      "As alterações não mescladas do rascunho serão perdidas e um novo rascunho começa a partir da main.",
     cancel: "Cancelar",
     broken: "O app parou de funcionar. Rejeitar a última alteração",
     reject: "Rejeitar",

@@ -917,7 +917,8 @@ export default {
     stop: "Stopp",
     merge: "In Main zusammenführen",
     discard: "Entwurf verwerfen",
-    discardWarning: "Die nicht zusammengeführten Änderungen des Entwurfs gehen verloren und ein neuer Entwurf startet von Main.",
+    discardWarning:
+      "Die nicht zusammengeführten Änderungen des Entwurfs gehen verloren und ein neuer Entwurf startet von Main.",
     cancel: "Abbrechen",
     broken: "Die App funktioniert nicht mehr. Letzte Änderung ablehnen",
     reject: "Ablehnen",
