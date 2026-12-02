@@ -13,6 +13,7 @@ const sessionMocks = vi.hoisted(() => ({
 vi.mock("./use-session.js", () => sessionMocks);
 
 import {
+  ActionCircuitOpenError,
   recordActionFailure,
   resetActionFailureCircuits,
 } from "./action-failure-circuit.js";
@@ -1662,6 +1663,49 @@ describe("actionErrorMessage", () => {
     );
 
     const error: any = await callAction("create-room").catch((err) => err);
+
+    expect(actionErrorMessage(error, "fallback")).toBe("fallback");
+    expect(actionErrorMessage(error)).toBeUndefined();
+  });
+
+  it("returns the authored 4xx text through a circuit-open error", async () => {
+    const errorI18n = await catalogInstance({
+      name_taken: "Name unavailable.",
+    });
+    vi.stubGlobal("fetch", async () =>
+      jsonResponse(
+        {
+          error: "A room with that name already exists.",
+          errorCode: "name_taken",
+        },
+        { status: 409, headers: actionServerHeaders },
+      ),
+    );
+
+    const last: any = await callAction("create-room", undefined, {
+      errorI18n,
+    }).catch((err) => err);
+    const error = new ActionCircuitOpenError(last);
+
+    expect(error.actionMessage).toBe("Name unavailable.");
+    expect(actionErrorMessage(error, "fallback")).toBe(
+      "A room with that name already exists.",
+    );
+    expect(actionErrorMessage(error)).toBe(
+      "A room with that name already exists.",
+    );
+  });
+
+  it("falls back through a circuit-open error wrapping an unmarked 4xx with no catalog entry", async () => {
+    vi.stubGlobal("fetch", async () =>
+      jsonResponse(
+        { error: "Rejected by upstream", errorCode: "upstream_rejected" },
+        { status: 400, headers: unmarkedActionHeaders },
+      ),
+    );
+
+    const last: any = await callAction("create-room").catch((err) => err);
+    const error = new ActionCircuitOpenError(last);
 
     expect(actionErrorMessage(error, "fallback")).toBe("fallback");
     expect(actionErrorMessage(error)).toBeUndefined();

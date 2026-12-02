@@ -413,7 +413,7 @@ if (!email) {
 }
 ```
 
-O navegador recebe `{ error, errorCode, details }`. `useActionQuery()`, `useActionMutation()` e `callAction()` expõem isso como um `Error` carregando `status`, `errorCode`, `details` e `actionMessage`.
+O navegador recebe `{ error, errorCode, details }`. `useActionQuery()`, `useActionMutation()` e `callAction()` expõem isso como um `Error` carregando `status`, `errorCode` e `details`. Mostre a mensagem dele com `actionErrorMessage()`, descrito abaixo.
 
 `error.message` mantém um prefixo `Action <name> failed:`, que cabe em um console e soa errado em um toast. `actionErrorMessage()` escolhe a mensagem nesta ordem. Uma recusa 4xx da action confiável e segura devolve a mensagem que a action escreveu. Sem ela, devolve o texto conhecido do catálogo do app. Caso contrário, devolve o fallback informado, ou `undefined` se nenhum for informado. `action_execution_failed`, respostas 5xx, quedas de rede, erros HTML ou JSON de proxy e linhas de status soltas nunca viram texto escrito pela action: resultam no texto do catálogo ou no fallback:
 

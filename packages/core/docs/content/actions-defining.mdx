@@ -412,7 +412,7 @@ if (!email) {
 }
 ```
 
-The browser receives `{ error, errorCode, details }`. `useActionQuery()`, `useActionMutation()`, and `callAction()` all surface it as an `Error` carrying `status`, `errorCode`, `details`, and `actionMessage`.
+The browser receives `{ error, errorCode, details }`. `useActionQuery()`, `useActionMutation()`, and `callAction()` all surface it as an `Error` carrying `status`, `errorCode`, and `details`. Show its message with `actionErrorMessage()`, described below.
 
 `error.message` keeps an `Action <name> failed:` prefix, which belongs in a console and reads wrong in a toast. `actionErrorMessage()` picks the message in this order. A trusted, safe 4xx action refusal returns the message the action wrote. Without one, known app catalog copy is returned. Otherwise it returns the fallback you pass, or `undefined` if you pass none. `action_execution_failed`, 5xx responses, network drops, proxy HTML or JSON errors, and bare status lines never become authored text, so they get the catalog copy or fallback:
 

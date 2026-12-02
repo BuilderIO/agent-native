@@ -218,6 +218,9 @@ export function actionErrorMessage(
   error: unknown,
   fallback?: string,
 ): string | undefined {
+  if (isActionCircuitOpenError(error)) {
+    return actionErrorMessage(error.cause) ?? fallback;
+  }
   if (error instanceof ActionError) {
     // Only a 4xx refusal's authored text is safe to show; the server stamps an
     // unexpected failure's body with a generic message under this code.

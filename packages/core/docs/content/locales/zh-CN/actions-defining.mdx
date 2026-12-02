@@ -407,7 +407,7 @@ if (!email) {
 }
 ```
 
-浏览器收到 `{ error, errorCode, details }`。`useActionQuery()`、`useActionMutation()` 和 `callAction()` 都会把它暴露为带有 `status`、`errorCode`、`details` 和 `actionMessage` 的 `Error`。
+浏览器收到 `{ error, errorCode, details }`。`useActionQuery()`、`useActionMutation()` 和 `callAction()` 都会把它暴露为带有 `status`、`errorCode` 和 `details` 的 `Error`。请使用下文介绍的 `actionErrorMessage()` 显示其消息。
 
 `error.message` 会保留 `Action <name> failed:` 前缀，它适合出现在控制台，放进 toast 里则读起来别扭。`actionErrorMessage()` 按以下顺序选择消息。可信且安全的 4xx action 拒绝返回 action 写下的消息。没有时，返回应用已知的目录文案。否则返回你传入的 fallback，未传入时返回 `undefined`。`action_execution_failed`、5xx、网络中断、代理返回的 HTML 或 JSON 错误以及仅有状态行的响应，都不会变成 action 编写的文本，而是得到目录文案或 fallback：
 

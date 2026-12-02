@@ -412,7 +412,7 @@ if (!email) {
 }
 ```
 
-ブラウザーは `{ error, errorCode, details }` を受け取ります。`useActionQuery()`、`useActionMutation()`、`callAction()` はいずれも `status`、`errorCode`、`details`、`actionMessage` を持つ `Error` として公開します。
+ブラウザーは `{ error, errorCode, details }` を受け取ります。`useActionQuery()`、`useActionMutation()`、`callAction()` はいずれも `status`、`errorCode`、`details` を持つ `Error` として公開します。そのメッセージは、以下で説明する `actionErrorMessage()` で表示します。
 
 `error.message` には `Action <name> failed:` という接頭辞が残ります。これはコンソール向けであり、トーストでは不自然に読めます。`actionErrorMessage()` は次の順でメッセージを選びます。信頼でき安全な 4xx のアクション拒否であれば、アクションが書いたメッセージを返します。それがなければ、アプリの既知のカタログ文言を返します。どちらもなければ、渡したフォールバックを返し、フォールバックがなければ `undefined` を返します。`action_execution_failed`、5xx、ネットワーク切断、プロキシの HTML や JSON エラー、ステータス行だけの応答が、アクションの書いたテキストとして扱われることはなく、カタログ文言またはフォールバックになります。
 

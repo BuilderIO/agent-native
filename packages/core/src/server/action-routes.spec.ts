@@ -6113,18 +6113,22 @@ describe("mountActionRoutes", () => {
           }),
         } as unknown as Record<string, ActionEntry>,
       );
-      const result = await mounted[0].handler({
+      const event: any = {
         _method: "POST",
         _headers: {},
         req: {
           url: "http://app.test/_agent-native/actions/rename-title",
           json: async () => ({ title: 5 }),
         },
-      });
+      };
+      const result = await mounted[0].handler(event);
       expect(result).toMatchObject({
         error: expect.stringMatching(/^Invalid action parameters/),
         errorCode: "action_invalid_parameters",
       });
+      expect(event._responseHeaders).not.toHaveProperty(
+        "x-agent-native-action-message",
+      );
       expect(recordActionAudit).toHaveBeenCalledTimes(1);
       expect(recordActionAudit.mock.calls[0]![0]).toMatchObject({
         status: "error",
