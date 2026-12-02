@@ -12,6 +12,7 @@ import { z } from "zod";
 import { schema } from "../server/db/index.js";
 import { isAnStudioEnabled } from "../server/lib/an-studio.js";
 import { failureMessage } from "../server/lib/fusion-errors.js";
+import { withOwnerBuilderAccess } from "../server/lib/owner-access.js";
 import {
   deleteVisualEditSnapshotBlobs,
   queueVisualEditSnapshotBlobCleanupInTransaction,
@@ -58,7 +59,9 @@ export default defineAction({
           );
     if (fusionApp?.draftBranchId) {
       try {
-        await deleteFusionProject(fusionApp.projectId);
+        await withOwnerBuilderAccess(id, () =>
+          deleteFusionProject(fusionApp.projectId),
+        );
       } catch (error) {
         fail(failureMessage(error), {
           errorCode: "fusion_project_delete_failed",

@@ -2,12 +2,12 @@ import {
   sendFusionBranchMessage,
   type SendFusionMessageResult,
 } from "@agent-native/core/server";
-import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { eq } from "drizzle-orm";
 import { nanoid } from "nanoid";
 
 import { getDb, schema } from "../db/index.js";
 import { isAnStudioEnabled } from "./an-studio.js";
+import { assertOwnerCredits, withOwnerBuilderAccess } from "./owner-access.js";
 
 export type AppRunKind = "prompt" | "build" | "interact-chat" | "reject";
 export type AppRunOutcome =
@@ -99,11 +99,20 @@ export async function runFusionAgent(
   args: SendArgs,
 ): Promise<SendFusionMessageResult> {
   if (!(await isAnStudioEnabled())) return sendFusionBranchMessage(args);
+  return withOwnerBuilderAccess(run.designId, async (requestedBy) => {
+    if (!requestedBy) {
+      throw new Error("An agent run needs a signed-in user to log it against");
+    }
+    await assertOwnerCredits();
+    return logFusionRun(run, args, requestedBy);
+  });
+}
 
-  const requestedBy = args.userEmail ?? getRequestUserEmail();
-  if (!requestedBy) {
-    throw new Error("An agent run needs a signed-in user to log it against");
-  }
+async function logFusionRun(
+  run: { designId: string; kind: AppRunKind; buildBatchId?: string },
+  args: SendArgs,
+  requestedBy: string,
+): Promise<SendFusionMessageResult> {
   const id = nanoid();
   const db = getDb();
   await db.insert(schema.designAppRuns).values({
@@ -133,7 +142,11 @@ export async function runFusionAgent(
   const fireAndForget = args.fireAndForget ?? true;
   let result: SendFusionMessageResult;
   try {
-    result = await sendFusionBranchMessage({ ...args, onEvent });
+    result = await sendFusionBranchMessage({
+      ...args,
+      userEmail: requestedBy,
+      onEvent,
+    });
   } catch (error) {
     await finishRun(id, {
       outcome: "failed",

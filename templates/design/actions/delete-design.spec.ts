@@ -153,6 +153,9 @@ const mocks = vi.hoisted(() => {
 vi.mock("@agent-native/core/action", () => ({
   defineAction: (config: unknown) => config,
 }));
+vi.mock("../server/lib/owner-access.js", () => ({
+  withOwnerBuilderAccess: (_id: string, fn: () => Promise<unknown>) => fn(),
+}));
 vi.mock("../server/lib/an-studio.js", () => ({
   isAnStudioEnabled: mocks.anStudio,
 }));

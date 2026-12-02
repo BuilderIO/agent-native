@@ -11,7 +11,11 @@ import {
 } from "../../shared/full-app.js";
 import { runFusionAgent } from "./app-runs.js";
 import { mutateDesignData } from "./design-data-mutation.js";
-import { failureMessage } from "./fusion-errors.js";
+import {
+  APP_LIMIT_CODE,
+  failureMessage,
+  isProjectCapError,
+} from "./fusion-errors.js";
 
 function buildConnectUrl(origin: string): string {
   const base = origin.replace(/\/+$/, "");
@@ -62,8 +66,10 @@ export async function createDesignAppProject({
     draft = await createFusionProject({ name: title });
   } catch (error) {
     fail(failureMessage(error), {
-      errorCode: "fusion_project_create_failed",
-      statusCode: 502,
+      errorCode: isProjectCapError(error)
+        ? APP_LIMIT_CODE
+        : "fusion_project_create_failed",
+      statusCode: isProjectCapError(error) ? 409 : 502,
     });
   }
 
