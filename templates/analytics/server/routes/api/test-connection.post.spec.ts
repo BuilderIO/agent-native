@@ -110,6 +110,14 @@ describe("test-connection", () => {
     );
 
     vi.mocked(fetch).mockResolvedValueOnce(
+      new Response(JSON.stringify({}), { status: 200 }),
+    );
+    await expect(handler({} as never)).resolves.toEqual({
+      ok: false,
+      error: expect.stringContaining("without a number of recharge_credits"),
+    });
+
+    vi.mocked(fetch).mockResolvedValueOnce(
       new Response(
         JSON.stringify({
           error: "Unauthorized",

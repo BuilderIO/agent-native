@@ -366,6 +366,24 @@ function fieldsMissing(
   );
 }
 
+function accountProblem(message: string): "missing" | "unavailable" | null {
+  if (
+    /\b(?:user|account)\b.*\b(?:not\s*found|does(?:n't| not) exist)/i.test(
+      message,
+    )
+  ) {
+    return "missing";
+  }
+  if (
+    /\bsuspended\b|\bprotected\b|\bprivate\b|\b(?:user|account)\b.*\bunavailable\b/i.test(
+      message,
+    )
+  ) {
+    return "unavailable";
+  }
+  return null;
+}
+
 export type XUserLookup =
   | { user: XUser; billed: number }
   | { user: null; missing: boolean; reason: string; billed: number };
@@ -379,9 +397,11 @@ export async function lookupXUser(
   const body = await send(token, path, { userName: username }, signal);
   const failed = failedMessage(body);
   if (failed !== null) {
+    const problem = accountProblem(failed);
+    if (!problem) requireSuccess(path, body);
     return {
       user: null,
-      missing: /user not found/i.test(failed),
+      missing: problem === "missing",
       reason: failed,
       billed: 1,
     };
@@ -421,14 +441,15 @@ export type XTimelinePage = {
 };
 
 function timelineFailure(path: string, message: string): XRequestError {
-  if (/not\s*found|does not exist/i.test(message)) {
+  const problem = accountProblem(message);
+  if (problem === "missing") {
     return xError(
       `TwitterAPI.io has no account behind this id: ${message}`,
       "x_account_not_found",
       1,
     );
   }
-  if (/suspend|unavailable|protected|private/i.test(message)) {
+  if (problem === "unavailable") {
     return xError(
       `TwitterAPI.io won't serve this account's posts: ${message}`,
       "x_account_unavailable",
@@ -562,9 +583,16 @@ export async function lookupXPosts(
   };
 }
 
-export async function testXApiKey(
-  token: string,
-): Promise<{ credits: number | null }> {
-  const body = await send(token, "/oapi/my/info", {});
-  return { credits: count(body.recharge_credits) };
+export async function testXApiKey(token: string): Promise<{ credits: number }> {
+  const path = "/oapi/my/info";
+  const body = await send(token, path, {});
+  const credits = body.recharge_credits;
+  if (typeof credits !== "number" || !Number.isFinite(credits)) {
+    throw xError(
+      `TwitterAPI.io ${path} answered without a number of recharge_credits.`,
+      "x_unexpected_response",
+      null,
+    );
+  }
+  return { credits };
 }

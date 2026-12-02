@@ -207,6 +207,25 @@ describe("TwitterAPI.io client", () => {
     expect(first(requests).apiKey).toBe("test-token");
   });
 
+  it("names an account lookup problem unavailable only for account wording, and fails on any other reported problem", async () => {
+    for (const msg of ["User is suspended", "This account is protected"]) {
+      serve(() => ({ body: { status: "error", msg } }));
+      expect(await lookupXUser("test-token", "someone")).toEqual({
+        user: null,
+        missing: false,
+        reason: msg,
+        billed: 1,
+      });
+    }
+    for (const msg of ["upstream unavailable", "Internal error"]) {
+      serve(() => ({ body: { status: "error", msg } }));
+      await expect(lookupXUser("test-token", "someone")).rejects.toMatchObject({
+        errorCode: "x_request_failed",
+        billed: 1,
+      });
+    }
+  });
+
   it("reads a timeline page by user id and cursor without replies, telling posts from reposts and replies", async () => {
     const requests = serve(() => ({
       body: timeline(
@@ -294,6 +313,8 @@ describe("TwitterAPI.io client", () => {
       ["user not found", "x_account_not_found"],
       ["User is suspended", "x_account_unavailable"],
       ["Internal error", "x_request_failed"],
+      ["upstream unavailable", "x_request_failed"],
+      ["Service temporarily unavailable", "x_request_failed"],
     ]) {
       serve(() => ({ body: { status: "error", msg } }));
       await expect(
@@ -500,8 +521,12 @@ describe("TwitterAPI.io client", () => {
     expect(await testXApiKey("test-token")).toEqual({ credits: 250_000 });
     expect(requests).toHaveLength(1);
     expect(first(requests).url.pathname).toBe("/oapi/my/info");
-    serve(() => ({ body: {} }));
-    expect(await testXApiKey("test-token")).toEqual({ credits: null });
+    for (const body of [{}, { recharge_credits: "250000" }]) {
+      serve(() => ({ body }));
+      await expect(testXApiKey("test-token")).rejects.toMatchObject({
+        errorCode: "x_unexpected_response",
+      });
+    }
     serve(() => ({
       status: 401,
       body: { error: "Unauthorized", message: "API key is invalid" },

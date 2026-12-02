@@ -305,7 +305,7 @@ export default defineEventHandler(async (event) => {
           if (!token) return { ok: false, error: "Missing API key" };
           const { testXApiKey } = await import("../../lib/x-api");
           const { credits } = await testXApiKey(token);
-          return credits === null ? { ok: true } : { ok: true, credits };
+          return { ok: true, credits };
         }
 
         case "youtube": {
