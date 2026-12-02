@@ -176,7 +176,10 @@ export function createStagedUploadHandler() {
     const ownerEmail = session.email;
     try {
       return await runWithRequestContext(
-        { userEmail: ownerEmail, orgId: session.orgId },
+        {
+          userEmail: ownerEmail,
+          ...(session.orgId ? { orgId: session.orgId } : {}),
+        },
         () => dispatch(event, segment, method, ownerEmail),
       );
     } catch (error) {

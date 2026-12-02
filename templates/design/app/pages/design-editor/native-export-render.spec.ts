@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { RuntimeSnapshotResource } from "../../components/design/bridge/runtime-snapshot-resources";
 
@@ -69,21 +69,25 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-it("rejects a snapshot over the transport ceiling that has nothing to stage", async () => {
+it("stages a snapshot over the transport ceiling that has nothing else to stage", async () => {
   stagedUploads.getTransportCeilingBytes.mockResolvedValue(4_000_000);
+  actionClient.callActionBlob.mockResolvedValueOnce(pngResponse());
 
-  await expect(
-    renderNativeExportPng({
-      html: "é".repeat(2_500_000),
-      width: 1,
-      height: 1,
-      scale: 1,
-    }),
-  ).rejects.toMatchObject({
-    name: "NativeExportRenderError",
-    code: "export_too_large",
+  await renderNativeExportPng({
+    html: "é".repeat(2_500_000),
+    width: 1,
+    height: 1,
+    scale: 1,
   });
-  expect(actionClient.callActionBlob).not.toHaveBeenCalled();
+
+  expect(stagedUploads.stageUpload).toHaveBeenCalledOnce();
+  expect(stagedUploads.stageUpload).toHaveBeenCalledWith(
+    expect.objectContaining({ type: "text/html" }),
+    expect.objectContaining({ purpose: "design-export" }),
+  );
+  const [, request] = actionClient.callActionBlob.mock.calls[0] ?? [];
+  expect(request).toMatchObject({ htmlHandle: "staged-upload:text/html" });
+  expect(request).not.toHaveProperty("html");
 });
 
 it("sends the inlined snapshot when the host has no transport ceiling", async () => {
@@ -312,4 +316,94 @@ it("sends an optional crop rectangle with the render request", async () => {
     }),
     { timeoutMs: 45_000, uiOnly: true },
   );
+});
+
+describe("staged HTML fallback", () => {
+  const isHtmlBlob = expect.objectContaining({ type: "text/html" });
+  const purpose = expect.objectContaining({ purpose: "design-export" });
+
+  it("stages the HTML and sends htmlHandle when the placeholder request is over the ceiling", async () => {
+    stagedUploads.getTransportCeilingBytes.mockResolvedValue(10_000);
+    actionClient.callActionBlob.mockResolvedValueOnce(pngResponse());
+    const html = `${snapshotHtml}<p>${"x".repeat(10_000)}</p>`;
+
+    await renderNativeExportPng({
+      html,
+      resources: [ownedImage(), localFont()],
+      width: 800,
+      height: 600,
+      scale: 1,
+    });
+
+    expect(stagedUploads.stageUpload).toHaveBeenCalledWith(isHtmlBlob, purpose);
+    const [, request] = actionClient.callActionBlob.mock.calls[0] ?? [];
+    expect(request).toMatchObject({
+      htmlHandle: "staged-upload:text/html",
+      resources: [
+        { key: "r0", ownedUrl: "https://uploads.example.com/a.png" },
+        { key: "r1", handle: "staged-upload:font/woff2" },
+      ],
+    });
+    expect(request).not.toHaveProperty("html");
+  });
+
+  it("does not stage the HTML when the placeholder request fits", async () => {
+    stagedUploads.getTransportCeilingBytes.mockResolvedValue(6_000);
+    actionClient.callActionBlob.mockResolvedValueOnce(pngResponse());
+
+    await renderNativeExportPng({
+      html: snapshotHtml,
+      resources: [ownedImage(), localFont()],
+      width: 800,
+      height: 600,
+      scale: 1,
+    });
+
+    expect(stagedUploads.stageUpload).toHaveBeenCalledOnce();
+    expect(stagedUploads.stageUpload).not.toHaveBeenCalledWith(
+      isHtmlBlob,
+      purpose,
+    );
+    const [, request] = actionClient.callActionBlob.mock.calls[0] ?? [];
+    expect(request).toMatchObject({ html: snapshotHtml });
+    expect(request).not.toHaveProperty("htmlHandle");
+  });
+
+  it("stages the HTML instead of throwing when there are zero resources and the HTML is over the ceiling", async () => {
+    stagedUploads.getTransportCeilingBytes.mockResolvedValue(10_000);
+    actionClient.callActionBlob.mockResolvedValueOnce(pngResponse());
+
+    await renderNativeExportPng({
+      html: `<p>${"x".repeat(10_000)}</p>`,
+      width: 800,
+      height: 600,
+      scale: 1,
+    });
+
+    expect(stagedUploads.stageUpload).toHaveBeenCalledOnce();
+    expect(stagedUploads.stageUpload).toHaveBeenCalledWith(isHtmlBlob, purpose);
+    const [, request] = actionClient.callActionBlob.mock.calls[0] ?? [];
+    expect(request).toMatchObject({
+      htmlHandle: "staged-upload:text/html",
+      resources: [],
+    });
+    expect(request).not.toHaveProperty("html");
+  });
+
+  it("throws export_too_large when the htmlHandle request still exceeds the ceiling", async () => {
+    stagedUploads.getTransportCeilingBytes.mockResolvedValue(50);
+
+    await expect(
+      renderNativeExportPng({
+        html: "x".repeat(100),
+        width: 800,
+        height: 600,
+        scale: 1,
+      }),
+    ).rejects.toMatchObject({
+      name: "NativeExportRenderError",
+      code: "export_too_large",
+    });
+    expect(actionClient.callActionBlob).not.toHaveBeenCalled();
+  });
 });

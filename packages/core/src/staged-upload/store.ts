@@ -426,7 +426,7 @@ async function assertWithinQuota(
   byteLength: number,
   now: number,
 ): Promise<void> {
-  const [held] = await getDb()
+  const rows = await getDb()
     .select({
       bytes: sql<
         string | number
@@ -439,6 +439,10 @@ async function assertWithinQuota(
         gt(stagedUploads.expiresAt, now),
       ),
     );
+  const held = rows.at(0);
+  if (!held) {
+    throw new Error("Staged upload quota query returned no row.");
+  }
   const quota = getAppConfig().stagedUploads.perUserQuotaBytes;
   if (Number(held.bytes) + byteLength > quota) {
     throw new StagedUploadError(

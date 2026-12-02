@@ -31,7 +31,8 @@ export class NativeExportRenderError extends Error {
 }
 
 type RenderArgs = {
-  html: string;
+  html?: string;
+  htmlHandle?: string;
   width: number;
   height: number;
   scale: number;
@@ -92,6 +93,21 @@ function isLikelyOwnedUpload(resource: RuntimeSnapshotResource): boolean {
   } catch {
     // coercion-ok: an unparseable source is staged, never sent as owned.
     return false;
+  }
+}
+
+async function stageHtml(html: string): Promise<string> {
+  try {
+    const { handle } = await stageUpload(
+      new Blob([html], { type: "text/html" }),
+      { purpose: EXPORT_STAGED_UPLOAD_PURPOSE },
+    );
+    return handle;
+  } catch (error) {
+    throw new NativeExportRenderError(
+      error instanceof Error ? error.message : RENDER_ERROR_FALLBACK,
+      stagedUploadErrorCode(error),
+    );
   }
 }
 
@@ -195,8 +211,6 @@ export async function renderNativeExportPng(args: {
       return readRenderedPng(await requestRender(inlined));
     }
   }
-  if (resources.length === 0) throw tooLarge();
-
   const owned = resources.filter(isLikelyOwnedUpload);
   const handles = await stageResources(
     resources.filter((resource) => !owned.includes(resource)),
@@ -212,15 +226,25 @@ export async function renderNativeExportPng(args: {
       }
       return { key: resource.key, handle };
     });
-  const staged = (ownedKeys: ReadonlySet<string>): RenderArgs => {
-    const request = { ...renderArgs, resources: manifest(ownedKeys) };
-    if (byteLength(JSON.stringify(request)) > requestLimit) throw tooLarge();
-    return request;
+  let htmlHandle: string | undefined;
+  const staged = async (
+    ownedKeys: ReadonlySet<string>,
+  ): Promise<RenderArgs> => {
+    const request: RenderArgs = {
+      ...renderArgs,
+      resources: manifest(ownedKeys),
+    };
+    if (byteLength(JSON.stringify(request)) <= requestLimit) return request;
+    htmlHandle ??= await stageHtml(renderArgs.html);
+    const byHandle: RenderArgs = { ...request, htmlHandle };
+    delete byHandle.html;
+    if (byteLength(JSON.stringify(byHandle)) > requestLimit) throw tooLarge();
+    return byHandle;
   };
 
   const ownedKeys = new Set(owned.map((resource) => resource.key));
   try {
-    return readRenderedPng(await requestRender(staged(ownedKeys)));
+    return readRenderedPng(await requestRender(await staged(ownedKeys)));
   } catch (error) {
     if (
       !(error instanceof NativeExportRenderError) ||
@@ -238,6 +262,6 @@ export async function renderNativeExportPng(args: {
       handles.set(key, handle);
       ownedKeys.delete(key);
     }
-    return readRenderedPng(await requestRender(staged(ownedKeys)));
+    return readRenderedPng(await requestRender(await staged(ownedKeys)));
   }
 }

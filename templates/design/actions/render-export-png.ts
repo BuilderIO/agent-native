@@ -556,6 +556,53 @@ async function resolveStagedResources(
   );
 }
 
+async function resolveSnapshotHtml(
+  inlineHtml: string | undefined,
+  htmlHandle: string | undefined,
+): Promise<string> {
+  if ((inlineHtml === undefined) === (htmlHandle === undefined)) {
+    fail("PNG export needs exactly one of html or htmlHandle.", {
+      errorCode: "export_resources_unavailable",
+      statusCode: 400,
+    });
+  }
+  if (inlineHtml !== undefined) return inlineHtml;
+  if (!isStagedUploadHandle(htmlHandle)) {
+    fail("PNG export HTML handle is not a staged upload.", {
+      errorCode: "export_resources_unavailable",
+      statusCode: 400,
+    });
+  }
+  let upload: Awaited<ReturnType<typeof readStagedUpload>>;
+  try {
+    upload = await readStagedUpload(htmlHandle);
+  } catch (error) {
+    failStagedUpload(error);
+  }
+  if (upload.mimeType.split(";")[0]?.trim() !== "text/html") {
+    fail("PNG export HTML handle does not hold HTML.", {
+      errorCode: "export_resources_unavailable",
+      statusCode: 400,
+    });
+  }
+  if (upload.byteLength > MAX_EXPORT_RESOURCE_BYTES) {
+    fail("PNG export HTML is over the per-file limit.", {
+      errorCode: "export_file_too_large",
+      statusCode: 413,
+      details: { limitBytes: MAX_EXPORT_RESOURCE_BYTES },
+    });
+  }
+  try {
+    return new TextDecoder("utf-8", { fatal: true }).decode(upload.bytes);
+  } catch {
+    // coercion-ok: a decode failure becomes a typed 400, never a partial snapshot.
+    fail("PNG export HTML is not valid UTF-8.", {
+      errorCode: "export_resources_unavailable",
+      statusCode: 400,
+    });
+  }
+}
+
 function streamPng(png: Buffer): Response {
   const body = new ReadableStream<Uint8Array>({
     start(controller) {
@@ -614,7 +661,8 @@ async function deliverPng(
 export default defineAction({
   description: "Render a self-contained Design export snapshot as a PNG.",
   schema: z.object({
-    html: z.string().min(1),
+    html: z.string().min(1).optional(),
+    htmlHandle: z.string().min(1).max(1024).optional(),
     width: z.number().int().min(1).max(MAX_RENDER_SIDE),
     height: z.number().int().min(1).max(MAX_RENDER_SIDE),
     scale: z.number().min(0.1).max(4),
@@ -651,9 +699,18 @@ export default defineAction({
   agentTool: false,
   maxBodyBytes: MAX_EXPORT_REQUEST_BYTES,
   http: { method: "POST" },
-  run: async ({ html, width, height, scale, clip, resources = [] }) => {
+  run: async ({
+    html: inlineHtml,
+    htmlHandle,
+    width,
+    height,
+    scale,
+    clip,
+    resources = [],
+  }) => {
     assertRasterSize(width, height, scale);
     if (clip) assertRasterSize(clip.width, clip.height, scale);
+    const html = await resolveSnapshotHtml(inlineHtml, htmlHandle);
     if (new Set(resources.map(({ key }) => key)).size !== resources.length) {
       fail("PNG export resource keys must be unique.", {
         errorCode: "export_resources_unavailable",

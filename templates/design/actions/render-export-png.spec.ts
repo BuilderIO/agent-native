@@ -767,4 +767,154 @@ describe("render-export-png action", () => {
       await expect(runAction()).rejects.toBe(mismatch);
     });
   });
+
+  describe("staged HTML snapshot", () => {
+    const stagedHtml =
+      "<!doctype html><html><body><p>Staged Design</p></body></html>";
+
+    it("renders from htmlHandle and sends the staged HTML to the page", async () => {
+      storageMocks.readStagedUpload.mockResolvedValue({
+        bytes: Buffer.from(stagedHtml),
+        mimeType: "text/html",
+        sha256: "unused",
+        byteLength: Buffer.byteLength(stagedHtml),
+      });
+      const { page } = makeRenderer([
+        undefined,
+        completeResources,
+        { width: 800, height: 600 },
+      ]);
+
+      await expect(
+        action.run(
+          {
+            htmlHandle: "staged-upload:html",
+            width: 800,
+            height: 600,
+            scale: 1,
+          },
+          { caller: "frontend" },
+        ),
+      ).resolves.toMatchObject({ status: 200 });
+
+      expect(storageMocks.readStagedUpload).toHaveBeenCalledWith(
+        "staged-upload:html",
+      );
+      expect(String(page.setContent.mock.calls[0]?.[0])).toContain(
+        "Staged Design",
+      );
+    });
+
+    it("rejects a request with both html and htmlHandle", async () => {
+      await expect(
+        action.run(
+          {
+            html: stagedHtml,
+            htmlHandle: "staged-upload:html",
+            width: 800,
+            height: 600,
+            scale: 1,
+          },
+          { caller: "frontend" },
+        ),
+      ).rejects.toMatchObject({
+        errorCode: "export_resources_unavailable",
+        statusCode: 400,
+      });
+      expect(storageMocks.readStagedUpload).not.toHaveBeenCalled();
+      expect(playwrightMocks.launchChromium).not.toHaveBeenCalled();
+    });
+
+    it("rejects a request with neither html nor htmlHandle", async () => {
+      await expect(
+        action.run(
+          { width: 800, height: 600, scale: 1 },
+          { caller: "frontend" },
+        ),
+      ).rejects.toMatchObject({
+        errorCode: "export_resources_unavailable",
+        statusCode: 400,
+      });
+      expect(playwrightMocks.launchChromium).not.toHaveBeenCalled();
+    });
+
+    it("rejects an htmlHandle whose upload is not text/html", async () => {
+      storageMocks.readStagedUpload.mockResolvedValue({
+        bytes: Buffer.from(stagedHtml),
+        mimeType: "text/plain",
+        sha256: "unused",
+        byteLength: Buffer.byteLength(stagedHtml),
+      });
+
+      await expect(
+        action.run(
+          {
+            htmlHandle: "staged-upload:plain",
+            width: 800,
+            height: 600,
+            scale: 1,
+          },
+          { caller: "frontend" },
+        ),
+      ).rejects.toMatchObject({
+        errorCode: "export_resources_unavailable",
+        statusCode: 400,
+      });
+      expect(playwrightMocks.launchChromium).not.toHaveBeenCalled();
+    });
+
+    it("rejects an htmlHandle over the per-file cap", async () => {
+      const { MAX_EXPORT_RESOURCE_BYTES } =
+        await import("../shared/export-limits.js");
+      storageMocks.readStagedUpload.mockResolvedValue({
+        bytes: Buffer.from(stagedHtml),
+        mimeType: "text/html",
+        sha256: "unused",
+        byteLength: MAX_EXPORT_RESOURCE_BYTES + 1,
+      });
+
+      await expect(
+        action.run(
+          {
+            htmlHandle: "staged-upload:big",
+            width: 800,
+            height: 600,
+            scale: 1,
+          },
+          { caller: "frontend" },
+        ),
+      ).rejects.toMatchObject({
+        errorCode: "export_file_too_large",
+        statusCode: 413,
+        details: { limitBytes: MAX_EXPORT_RESOURCE_BYTES },
+      });
+      expect(playwrightMocks.launchChromium).not.toHaveBeenCalled();
+    });
+
+    it("rejects staged HTML that is not valid UTF-8", async () => {
+      storageMocks.readStagedUpload.mockResolvedValue({
+        bytes: Buffer.from([0xff, 0xfe]),
+        mimeType: "text/html",
+        sha256: "unused",
+        byteLength: 2,
+      });
+
+      await expect(
+        action.run(
+          {
+            htmlHandle: "staged-upload:garbled",
+            width: 800,
+            height: 600,
+            scale: 1,
+          },
+          { caller: "frontend" },
+        ),
+      ).rejects.toMatchObject({
+        errorCode: "export_resources_unavailable",
+        statusCode: 400,
+        message: "PNG export HTML is not valid UTF-8.",
+      });
+      expect(playwrightMocks.launchChromium).not.toHaveBeenCalled();
+    });
+  });
 });

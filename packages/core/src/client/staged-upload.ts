@@ -165,7 +165,7 @@ export async function stageUpload(
       mimeType: data.type || "application/octet-stream",
       purpose: options.purpose,
     }),
-    signal,
+    ...(signal ? { signal } : {}),
   });
   rememberLimits(started);
   if ("handle" in started) {
@@ -186,7 +186,7 @@ export async function stageUpload(
       method: "PUT",
       headers: { "Content-Type": "application/octet-stream" },
       body,
-      signal,
+      ...(signal ? { signal } : {}),
     };
     try {
       await request(path, init);
@@ -218,7 +218,7 @@ export async function stageUpload(
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ uploadId }),
-    signal,
+    ...(signal ? { signal } : {}),
   });
   return { handle: finished.handle };
 }
