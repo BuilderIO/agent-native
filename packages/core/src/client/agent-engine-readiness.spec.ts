@@ -98,15 +98,12 @@ describe("the chat readiness gate", () => {
 
   it("does not reject a dispatch with no explicit timeout before a status answer delayed 12 seconds arrives", async () => {
     vi.useFakeTimers();
-    const outcome = requireAgentEngineConfiguredForDispatch({
+    const readiness = requireAgentEngineConfiguredForDispatch({
       source: {
         fetch: answersAfter(12_000, { engine: "builder", chatEligible: true }),
       },
-    }).then(
-      () => "resolved",
-      (error: unknown) => error,
-    );
+    });
     await vi.advanceTimersByTimeAsync(12_000);
-    await expect(outcome).resolves.toBe("resolved");
+    await expect(readiness).resolves.toBeUndefined();
   });
 });
