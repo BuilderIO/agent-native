@@ -2156,6 +2156,25 @@ export const interactCaptureBridgeScript: string = `"use strict";
       });
       return found2;
     }
+    async function locatedElements() {
+      var sources = /* @__PURE__ */ new Map();
+      document.body.querySelectorAll("*").forEach(function(el, index) {
+        if (!isOverlay(el)) sources.set(String(index), el);
+      });
+      var found2 = await codeLocations(sources);
+      var byNode = /* @__PURE__ */ new Map();
+      Object.entries(found2).forEach(function([index, entry]) {
+        var el = sources.get(index);
+        if (!el) return;
+        var nodeId = nodeIdFor(el);
+        var seen = byNode.get(nodeId);
+        byNode.set(
+          nodeId,
+          seen ? { ...seen, copies: (seen.copies ?? 1) + 1 } : entry
+        );
+      });
+      return Object.fromEntries(byNode);
+    }
     function answerReview(data) {
       var correlationId = data.correlationId;
       if (typeof correlationId !== "string" || !correlationId) return;
@@ -2194,6 +2213,16 @@ export const interactCaptureBridgeScript: string = `"use strict";
           correlationId,
           selectorStatus: resolution.status,
           rect: boxOf(element)
+        });
+        return;
+      }
+      if (data.type === "agent-native:review-source-elements") {
+        void locatedElements().then(function(elements2) {
+          postReviewReply({
+            type: "agent-native:review-source-elements-result",
+            correlationId,
+            elements: elements2
+          });
         });
         return;
       }

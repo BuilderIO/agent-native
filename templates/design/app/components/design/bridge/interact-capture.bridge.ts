@@ -373,6 +373,26 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     return found;
   }
 
+  async function locatedElements(): Promise<Record<string, CapturedElement>> {
+    var sources = new Map<string, Element>();
+    document.body.querySelectorAll("*").forEach(function (el, index) {
+      if (!isOverlay(el)) sources.set(String(index), el);
+    });
+    var found = await codeLocations(sources);
+    var byNode = new Map<string, CapturedElement>();
+    Object.entries(found).forEach(function ([index, entry]) {
+      var el = sources.get(index);
+      if (!el) return;
+      var nodeId = nodeIdFor(el);
+      var seen = byNode.get(nodeId);
+      byNode.set(
+        nodeId,
+        seen ? { ...seen, copies: (seen.copies ?? 1) + 1 } : entry,
+      );
+    });
+    return Object.fromEntries(byNode);
+  }
+
   function answerReview(data: Record<string, unknown>): void {
     var correlationId = data.correlationId;
     if (typeof correlationId !== "string" || !correlationId) return;
@@ -414,6 +434,16 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
         correlationId: correlationId,
         selectorStatus: resolution.status,
         rect: boxOf(element),
+      });
+      return;
+    }
+    if (data.type === "agent-native:review-source-elements") {
+      void locatedElements().then(function (elements) {
+        postReviewReply({
+          type: "agent-native:review-source-elements-result",
+          correlationId: correlationId,
+          elements: elements,
+        });
       });
       return;
     }

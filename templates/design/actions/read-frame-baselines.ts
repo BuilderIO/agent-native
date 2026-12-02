@@ -19,6 +19,7 @@ export default defineAction({
       z.string(),
       z.object({
         html: z.string(),
+        capturedAfterRunId: z.string().nullable(),
         elements: z.record(
           z.string(),
           z.object({
@@ -44,13 +45,18 @@ export default defineAction({
 
     const baselines: Record<
       string,
-      { html: string; elements: AppFrameCapture["elements"] }
+      {
+        html: string;
+        capturedAfterRunId: string | null;
+        elements: AppFrameCapture["elements"];
+      }
     > = {};
     for (const frameId of frameIds) {
       const read = await readFrameCapture(designId, frameId);
       if (read) {
         baselines[frameId] = {
           html: read.html,
+          capturedAfterRunId: read.capture.capturedAfterRunId,
           elements: read.capture.elements,
         };
       }

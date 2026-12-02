@@ -14,6 +14,15 @@ export function useFrameElements(
   return frameId === null ? undefined : byFrame[frameId];
 }
 
+export const FramePinRunIdsContext = createContext<
+  Readonly<Record<string, string | null>>
+>({});
+
+export function useFrameCaptureRunId(frameId: string | null): string | null {
+  const byFrame = useContext(FramePinRunIdsContext);
+  return frameId === null ? null : (byFrame[frameId] ?? null);
+}
+
 export function useAllFrameElements(): FrameElements {
   return useContext(FramePinSourcesContext);
 }

@@ -1226,7 +1226,7 @@ export default {
       noLayer: "Dieser Teil der Seite ist keine Ebene dieses Screens.",
       pickPath: "Pfad der ausgewählten Ebene",
     },
-    pinsNotShown: "Auf diesem Frame nicht angezeigte Pins: {{count}}",
+    pinsNotShown: "Hier nicht angezeigte Pins: {{count}}",
     codePanel: {
       title: "Code",
       close: "Code schließen",

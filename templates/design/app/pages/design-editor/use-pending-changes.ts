@@ -16,6 +16,7 @@ export const MAX_PENDING_FRAMES = 50;
 
 interface Baseline {
   html: string;
+  capturedAfterRunId: string | null;
   elements: AppFrameCapture["elements"];
 }
 
@@ -25,6 +26,7 @@ export interface PendingChangesState {
   status: "loading" | "error" | "ready";
   truncated: boolean;
   elementsByFrame?: Readonly<Record<string, AppFrameCapture["elements"]>>;
+  captureRunIdByFrame?: Readonly<Record<string, string | null>>;
   dismiss: (change: PendingChange) => boolean;
   designSystemMarks: (
     frameId: string,
@@ -228,12 +230,24 @@ export function usePendingChanges({
     [baselines],
   );
 
+  const captureRunIdByFrame = useMemo(
+    () =>
+      Object.fromEntries(
+        Object.entries(baselines ?? {}).map(([frameId, baseline]) => [
+          frameId,
+          baseline.capturedAfterRunId,
+        ]),
+      ),
+    [baselines],
+  );
+
   return {
     changes,
     countsByFrame,
     designSystemMarks,
     setVariant,
     elementsByFrame,
+    captureRunIdByFrame,
     copiesOf: copiesForNode,
     setJustThisOne: markJustThisOne,
     anchorFileOf: (frameId: string, nodeId: string) =>
