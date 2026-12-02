@@ -316,10 +316,12 @@ export const designFusionEdits = table("design_fusion_edits", {
   // unconfirmed: dispatched, but Builder never confirmed the run finished
   // (timed out or cut off); held out of the queue until explicitly retried.
   status: text("status", {
-    enum: ["pending", "sent", "unconfirmed", "error"],
+    enum: ["pending", "sent", "unconfirmed", "error", "landed", "missed"],
   })
     .notNull()
     .default("pending"),
+  frameId: text("frame_id"),
+  change: text("change"),
   batchId: text("batch_id"),
   error: text("error"),
   sentAt: text("sent_at"),

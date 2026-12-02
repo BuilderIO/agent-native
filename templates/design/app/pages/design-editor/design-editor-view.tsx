@@ -1007,6 +1007,7 @@ export function renderDesignEditorView({
       return (
         <div className="flex shrink-0 items-center">
           <BuildMenu
+            designId={id}
             pending={pendingChanges}
             triggerClassName={shareSegmentClassName}
           />

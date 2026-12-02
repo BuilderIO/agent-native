@@ -1434,6 +1434,8 @@ export default {
       cannotDismiss: "Diese Änderung kann hier nicht verworfen werden",
       added: "Hinzugefügt",
       removed: "Entfernt",
+      run: "Build starten",
+      finished: "Build abgeschlossen",
     },
     signUpToSave: "Registrieren",
     signUpToSaveDescription:

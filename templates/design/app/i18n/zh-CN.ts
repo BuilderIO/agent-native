@@ -1368,6 +1368,8 @@ export default {
       cannotDismiss: "此更改无法在此放弃",
       added: "已添加",
       removed: "已删除",
+      run: "构建更改",
+      finished: "构建完成",
     },
     signUpToSave: "注册",
     signUpToSaveDescription:

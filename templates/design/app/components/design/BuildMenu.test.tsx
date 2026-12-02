@@ -7,8 +7,14 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { BuildMenu } from "./BuildMenu";
 
-const toastError = vi.hoisted(() => vi.fn());
-vi.mock("sonner", () => ({ toast: { error: toastError } }));
+const mocks = vi.hoisted(() => ({ toastError: vi.fn(), mutate: vi.fn() }));
+const toastError = mocks.toastError;
+vi.mock("sonner", () => ({
+  toast: { error: mocks.toastError, success: vi.fn() },
+}));
+vi.mock("@agent-native/core/client/hooks", () => ({
+  useActionMutation: () => ({ mutate: mocks.mutate, isPending: false }),
+}));
 vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
 }));
@@ -33,6 +39,7 @@ async function openMenu(dismiss: (change: PendingChange) => boolean) {
   await act(async () => {
     root.render(
       <BuildMenu
+        designId="d1"
         pending={{
           changes: [change],
           status: "ready",
@@ -71,6 +78,20 @@ describe("BuildMenu", () => {
     await clickDismiss();
     expect(dismiss).toHaveBeenCalledWith(change);
     expect(toastError).not.toHaveBeenCalled();
+    await close();
+  });
+
+  it("builds the design's changes from the menu", async () => {
+    const close = await openMenu(() => true);
+    await act(async () => {
+      Array.from(document.querySelectorAll("button"))
+        .find((button) => button.textContent === "designEditor.build.run")
+        ?.click();
+    });
+    expect(mocks.mutate).toHaveBeenCalledWith(
+      { designId: "d1" },
+      expect.any(Object),
+    );
     await close();
   });
 

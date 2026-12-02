@@ -1386,6 +1386,8 @@ export default {
       cannotDismiss: "لا يمكن تجاهل هذا التغيير هنا",
       added: "مضاف",
       removed: "محذوف",
+      run: "بناء التغييرات",
+      finished: "اكتمل البناء",
     },
     signUpToSave: "سجل",
     signUpToSaveDescription:

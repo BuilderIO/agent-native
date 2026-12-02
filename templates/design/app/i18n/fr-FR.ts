@@ -1427,6 +1427,8 @@ export default {
       cannotDismiss: "Cette modification ne peut pas être ignorée ici",
       added: "Ajouté",
       removed: "Supprimé",
+      run: "Lancer le Build",
+      finished: "Build terminé",
     },
     signUpToSave: "S'inscrire",
     signUpToSaveDescription:

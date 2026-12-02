@@ -1395,6 +1395,8 @@ export default {
       cannotDismiss: "इस बदलाव को यहाँ हटाया नहीं जा सकता",
       added: "जोड़ा गया",
       removed: "हटाया गया",
+      run: "बदलाव बिल्ड करें",
+      finished: "बिल्ड पूरा हुआ",
     },
     signUpToSave: "साइन अप करें",
     signUpToSaveDescription:

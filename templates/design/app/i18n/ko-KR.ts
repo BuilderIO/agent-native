@@ -1404,6 +1404,8 @@ export default {
       cannotDismiss: "이 변경은 여기서 취소할 수 없습니다",
       added: "추가됨",
       removed: "삭제됨",
+      run: "변경 사항 빌드",
+      finished: "빌드 완료",
     },
     signUpToSave: "가입",
     signUpToSaveDescription:

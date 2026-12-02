@@ -1424,6 +1424,8 @@ export default {
       cannotDismiss: "Este cambio no se puede descartar aquí",
       added: "Añadido",
       removed: "Eliminado",
+      run: "Ejecutar Build",
+      finished: "Build terminado",
     },
     signUpToSave: "Registrarse",
     signUpToSaveDescription:

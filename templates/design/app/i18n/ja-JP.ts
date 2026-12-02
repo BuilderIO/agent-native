@@ -1421,6 +1421,8 @@ export default {
       cannotDismiss: "この変更はここでは破棄できません",
       added: "追加",
       removed: "削除",
+      run: "変更をビルド",
+      finished: "ビルドが完了しました",
     },
     signUpToSave: "登録",
     signUpToSaveDescription:

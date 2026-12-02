@@ -1418,6 +1418,8 @@ export default {
       cannotDismiss: "Esta alteração não pode ser descartada aqui",
       added: "Adicionado",
       removed: "Removido",
+      run: "Executar Build",
+      finished: "Build concluído",
     },
     signUpToSave: "Criar conta",
     signUpToSaveDescription:

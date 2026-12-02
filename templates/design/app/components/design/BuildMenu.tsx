@@ -1,3 +1,4 @@
+import { useActionMutation } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import type { PendingChange } from "@shared/pending-changes";
 import { IconX } from "@tabler/icons-react";
@@ -9,9 +10,11 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { Spinner } from "@/components/ui/spinner";
 import type { PendingChangesState } from "@/pages/design-editor/use-pending-changes";
 
 export interface BuildMenuProps {
+  designId: string;
   pending: PendingChangesState;
   triggerClassName?: string;
 }
@@ -20,8 +23,21 @@ function elementTag(html: string): string {
   return /^<([a-z][a-z0-9-]*)/i.exec(html)?.[1] ?? "";
 }
 
-export function BuildMenu({ pending, triggerClassName }: BuildMenuProps) {
+export function BuildMenu({
+  designId,
+  pending,
+  triggerClassName,
+}: BuildMenuProps) {
   const t = useT();
+  const build = useActionMutation("build-frame-changes");
+  const runBuild = () =>
+    build.mutate(
+      { designId },
+      {
+        onSuccess: () => toast.success(t("designEditor.build.finished")),
+        onError: (error) => toast.error(error.message),
+      },
+    );
   const dismiss = (change: PendingChange) => {
     if (!pending.dismiss(change))
       toast.error(t("designEditor.build.cannotDismiss"));
@@ -96,6 +112,16 @@ export function BuildMenu({ pending, triggerClassName }: BuildMenuProps) {
             {t("designEditor.build.truncated")}
           </p>
         ) : null}
+        <div className="flex justify-end border-t border-border p-1 pt-2">
+          <Button
+            size="sm"
+            disabled={build.isPending || pending.changes.length === 0}
+            onClick={runBuild}
+          >
+            {build.isPending ? <Spinner /> : null}
+            {t("designEditor.build.run")}
+          </Button>
+        </div>
       </PopoverContent>
     </Popover>
   );

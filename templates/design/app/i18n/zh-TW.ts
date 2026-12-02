@@ -1580,6 +1580,8 @@ export default {
       cannotDismiss: "此變更無法在此捨棄",
       added: "已新增",
       removed: "已刪除",
+      run: "建置變更",
+      finished: "建置完成",
     },
     signUpToSave: "註冊",
     signUpToSaveDescription: "登入即可儲存這個設計的可編輯副本。",
