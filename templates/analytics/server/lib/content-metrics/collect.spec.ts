@@ -4265,9 +4265,11 @@ describe("content collection", () => {
         "The UTC month was ending, so the run stopped to keep its reads in November 2026; the next run reads on.",
       );
       expect(run.cost_usd).toBeCloseTo(0.00051, 8);
-      const [{ id: runId }] = await rows(
-        "SELECT id FROM analytics_content_collection_runs WHERE step = 'x'",
-      );
+      const runId = first(
+        await rows(
+          "SELECT id FROM analytics_content_collection_runs WHERE step = 'x'",
+        ),
+      ).id;
       expect((await cursorOf("1")).coveredRunId).toBe(runId);
       expect((await cursorOf("2")).coveredRunId).toBeNull();
 
