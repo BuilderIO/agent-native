@@ -527,9 +527,11 @@ OpenAI's `text-embedding-3-small`.
   another later embeds every page again.
 - **Room for searches.** A family can set `documentBudget`: how many indexing
   calls its credentials may make in a window, and the account the provider
-  counts them against. Builder's family allows two calls a minute per key,
-  out of the three a minute its gateway allowed a free space, keyed by a hash
-  of the key rather than the key. Every drain on every server takes each call
+  counts them against. Builder's text model allows 20 calls a minute per key,
+  each up to 32 chunks, and its multimodal model two, out of the three a
+  minute its gateway allowed a free space in testing. Each is keyed by a
+  hash of the key rather than the key, and counted apart, since they reach
+  different providers. Every drain on every server takes each call
   from that budget, through the shared provider budgets in
   `provider-api/provider-budget.ts`, so indexing stays below the provider's
   rate limit and searches have room. That's headroom, not a promise: the
@@ -582,7 +584,11 @@ OpenAI's `text-embedding-3-small`.
   minutes; a check that fails isn't remembered, so the next drain or search
   checks again.
 - **Provider.** Pages embed with the organization's embedding family, Builder's
-  gateway by default. A page with no organization, such as one in a personal
+  gateway by default. The lane embeds text alone, so it asks for Builder's
+  text model (`builder-text-embedding`, OpenAI's `text-embedding-3-small` at
+  1,024 dimensions) rather than the multimodal one callers with images keep
+  (`builder-multimodal-embedding`, voyage-multimodal-3.5); other providers'
+  families are the same for both. A page with no organization, such as one in a personal
   space, embeds as its owner, whose credentials resolve to their active
   organization (else their first), so that organization's provider embeds it.
   With no provider, the row records `no-provider` and keeps any vectors it
@@ -623,10 +629,13 @@ OpenAI's `text-embedding-3-small`.
   ids in order, `off`, or `unavailable` with a reason: `no-provider`,
   `no-vector-store` or `error`.
 - **The similarity floor.** Each model scores on its own scale, so each family
-  sets its own floor, from an eval run. Builder's model and
-  voyage-multimodal-3.5 use 0.30. On the question-search eval corpus, every
-  judged page scored 0.326 or more, and no off-topic question scored above
-  0.250. Gemini and Cohere have none yet and keep every match.
+  sets its own floor, from an eval run over the question-search eval's 116
+  invented pages, 56 judged searches and 12 off-topic questions. Builder's
+  multimodal model and voyage-multimodal-3.5 use 0.30: every judged page
+  scored 0.326 or more, and no off-topic question scored above 0.250.
+  Builder's text model uses 0.22: every judged page scored 0.248 or more (the
+  typo "roadmpa"; the next lowest was 0.302), and no off-topic question scored
+  above 0.192. Gemini and Cohere have none yet and keep every match.
 
 ### Hybrid search in Content
 

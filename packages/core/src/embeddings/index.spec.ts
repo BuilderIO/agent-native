@@ -23,6 +23,7 @@ vi.mock("../server/credential-provider.js", () => ({
 import {
   availableEmbeddingFamilies,
   createBuilderEmbeddingFamily,
+  createBuilderTextEmbeddingFamily,
   defaultEmbeddingFamily,
   EmbeddingProviderError,
   readEmbeddingFamilyAvailability,
@@ -122,6 +123,23 @@ describe("embedding family availability", () => {
       expect(mocks.readServiceProviderChoice).toHaveBeenCalledWith(
         "embeddings",
       );
+    });
+
+    it("uses Builder.io's text model for a caller that embeds text only", async () => {
+      const text = await resolveDefaultEmbeddingFamily({ textOnly: true });
+      expect(text).toMatchObject({
+        id: "builder:builder-text-embedding:1024",
+        provider: "builder",
+        model: "builder-text-embedding",
+        version: "3-small",
+        dimensions: 1024,
+        minSimilarity: 0.22,
+      });
+      expect(text?.supportedImageMimeTypes).toBeUndefined();
+      expect(await resolveDefaultEmbeddingFamily()).toMatchObject({
+        id: "builder:builder-multimodal-embedding:1024",
+        minSimilarity: 0.3,
+      });
     });
 
     it("uses Gemini when the organization chooses it", async () => {
@@ -389,6 +407,60 @@ describe("embedding family availability", () => {
       }).documentBudget?.scope,
     ).not.toEqual(budget?.scope);
     expect(JSON.stringify(budget)).not.toContain("bpk-space-key");
+  });
+
+  it("asks the gateway for its text model, and refuses images before calling it", async () => {
+    const family = createBuilderTextEmbeddingFamily({
+      authorization: "Bearer builder-session",
+      spaceId: null,
+      userId: null,
+    });
+    const fetchMock = vi.fn(
+      async (_url: string | URL | Request, _init: RequestInit) =>
+        Response.json({
+          data: [{ index: 0, embedding: Array(1024).fill(0.25) }],
+        }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(
+      family.embed([{ text: "refund policy" }], "query"),
+    ).resolves.toHaveLength(1);
+    expect(JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body))).toEqual({
+      model: "builder-text-embedding",
+      inputType: "query",
+      inputs: [{ text: "refund policy", images: [] }],
+    });
+
+    fetchMock.mockClear();
+    await expect(
+      family.embed(
+        [
+          {
+            text: "slide",
+            images: [{ mimeType: "image/png", base64: "AA==" }],
+          },
+        ],
+        "document",
+      ),
+    ).rejects.toThrow("embeds text only");
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("budgets the text model apart from the multimodal one, at a faster pace", () => {
+    const credentials = {
+      authorization: "Bearer bpk-space-key",
+      spaceId: "space-a",
+      userId: "user-1",
+    };
+    const text = createBuilderTextEmbeddingFamily(credentials).documentBudget;
+    const multimodal = createBuilderEmbeddingFamily(credentials).documentBudget;
+    expect(text?.policy).toEqual({ capacity: 20, windowMs: 60_000 });
+    expect(text?.scope).toEqual({
+      ...multimodal?.scope,
+      providerId: "builder-text-embeddings",
+    });
+    expect(JSON.stringify(text)).not.toContain("bpk-space-key");
   });
 
   it("batches Builder embeddings within the service input size limits", async () => {

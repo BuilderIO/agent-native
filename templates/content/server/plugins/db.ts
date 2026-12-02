@@ -2050,6 +2050,10 @@ export const runContentMigrations = runMigrations(
       CREATE INDEX IF NOT EXISTS content_page_name_key_idx
         ON content_page_names (name_key)`,
     },
+    semanticSearchMigration(documentSearchIndex, {
+      version: 152,
+      name: "search-embeddings-documents-text-model",
+    }),
   ],
   { table: "content_migrations" },
 );
