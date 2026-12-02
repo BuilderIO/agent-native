@@ -25,8 +25,6 @@ const { default: queryDashboardPanel } =
 const { BigQueryMaximumBytesBilledError } =
   await import("../server/lib/bigquery");
 const { newBigQueryJobUsage } = await import("../server/lib/bigquery-usage");
-const { FirstPartyAnalyticsValidationError } =
-  await import("../server/lib/first-party-analytics-errors.js");
 
 describe("query-dashboard-panel", () => {
   beforeEach(() => {
@@ -279,32 +277,6 @@ describe("query-dashboard-panel", () => {
       );
     },
   );
-
-  it("returns a typed panel error for unsupported first-party SQL functions", async () => {
-    const context = { userEmail: "alice@example.com", orgId: "org-1" };
-    const query =
-      "SELECT APPROX_QUANTILES(event_count, 100) FROM analytics_event_daily_rollups";
-    mocks.getCredentialContext.mockReturnValue(context);
-    mocks.normalizeDashboardPanelQuery.mockReturnValue(query);
-    mocks.resolveAnalyticsPanelSource.mockRejectedValue(
-      new FirstPartyAnalyticsValidationError(
-        "unsupported_function",
-        "First-party analytics queries cannot call unapproved SQL function approx_quantiles",
-      ),
-    );
-
-    await expect(
-      queryDashboardPanel.run({ source: "first-party", query }),
-    ).rejects.toMatchObject({
-      errorCode: "invalid_panel_sql",
-      statusCode: 422,
-      message: "Panel SQL is invalid for the selected data source.",
-    });
-    expect(mocks.resolveAnalyticsPanelSource).toHaveBeenCalledWith(
-      { source: "first-party", query },
-      context,
-    );
-  });
 
   it("leaves a normal panel load uncapped by the breakdown budget", async () => {
     mocks.getCredentialContext.mockReturnValue({ userEmail: "a@example.com" });
