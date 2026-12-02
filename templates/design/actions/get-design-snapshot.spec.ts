@@ -235,10 +235,7 @@ describe("get-design-snapshot", () => {
 
     it("uses the default result limit outside the agent loop", async () => {
       mocks.buildDesignSnapshot.mockResolvedValue(
-        snapshotWith([
-          screen("home", 30_000),
-          screen("pricing", 30_000),
-        ]),
+        snapshotWith([screen("home", 30_000), screen("pricing", 30_000)]),
       );
 
       const result = await action.run({ designId: "design_123" });
