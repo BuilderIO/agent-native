@@ -5,6 +5,7 @@ const mocks = vi.hoisted(() => ({
   holdsCredential: vi.fn(),
   holdsGrant: vi.fn(),
   ownedApps: vi.fn(),
+  ownedDesigns: vi.fn(),
   userId: vi.fn(),
   settings: new Map<string, Record<string, unknown>>(),
 }));
@@ -34,6 +35,7 @@ vi.mock("../db/index.js", () => ({
     select: () => ({
       from: () => ({
         innerJoin: () => ({ where: () => ({ limit: mocks.ownedApps }) }),
+        where: () => ({ limit: mocks.ownedDesigns }),
       }),
     }),
   }),
@@ -54,6 +56,7 @@ describe("AN Studio net-new check", () => {
     mocks.holdsCredential.mockReset().mockResolvedValue(false);
     mocks.holdsGrant.mockReset().mockResolvedValue(false);
     mocks.ownedApps.mockReset().mockResolvedValue([]);
+    mocks.ownedDesigns.mockReset().mockResolvedValue([]);
     mocks.userId.mockReset().mockReturnValue("an_user_1");
     mocks.settings.clear();
   });
@@ -75,6 +78,20 @@ describe("AN Studio net-new check", () => {
     mocks.settings.clear();
     mocks.holdsGrant.mockResolvedValue(false);
     mocks.ownedApps.mockResolvedValue([{ id: "d1" }]);
+    await recordAnStudioAccount();
+    await expect(
+      serviceAccountUserId("person@example.com"),
+    ).resolves.toBeNull();
+
+    mocks.settings.clear();
+    mocks.ownedApps.mockResolvedValue([]);
+    mocks.ownedDesigns.mockResolvedValue([
+      {
+        data: JSON.stringify({
+          fusionApp: { projectId: "p", branchName: "b" },
+        }),
+      },
+    ]);
     await recordAnStudioAccount();
     await expect(
       serviceAccountUserId("person@example.com"),

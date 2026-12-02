@@ -10,6 +10,7 @@ import {
 import { getUserSetting, putUserSetting } from "@agent-native/core/settings";
 import { eq } from "drizzle-orm";
 
+import { readFusionApp } from "../../shared/full-app.js";
 import { getDb, schema } from "../db/index.js";
 
 const ACCOUNT_KEY = "an-studio-account";
@@ -31,8 +32,11 @@ async function readRecord(
     : null;
 }
 
+const OWNED_DESIGN_SCAN_LIMIT = 200;
+
 async function ownsFusionApp(email: string): Promise<boolean> {
-  const rows = await getDb()
+  const db = getDb();
+  const runs = await db
     .select({ id: schema.designAppRuns.id })
     .from(schema.designAppRuns)
     .innerJoin(
@@ -41,7 +45,13 @@ async function ownsFusionApp(email: string): Promise<boolean> {
     )
     .where(eq(schema.designs.ownerEmail, email))
     .limit(1);
-  return rows.length > 0;
+  if (runs.length > 0) return true;
+  const designs = await db
+    .select({ data: schema.designs.data })
+    .from(schema.designs)
+    .where(eq(schema.designs.ownerEmail, email))
+    .limit(OWNED_DESIGN_SCAN_LIMIT);
+  return designs.some((design) => readFusionApp(design.data) !== null);
 }
 
 export async function recordAnStudioAccount(): Promise<void> {

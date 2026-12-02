@@ -15,7 +15,6 @@ vi.mock("@agent-native/core/server/request-context", () => ({
 }));
 vi.mock("./an-studio.js", () => ({ isAnStudioEnabled: mocks.enabled }));
 vi.mock("./owner-access.js", () => ({
-  assertOwnerCredits: vi.fn(),
   withOwnerBuilderAccess: (
     _designId: string,
     fn: (caller: string) => Promise<unknown>,

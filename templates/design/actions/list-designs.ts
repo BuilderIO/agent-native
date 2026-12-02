@@ -84,7 +84,14 @@ export default defineAction({
     openWorldHint: false,
   },
   run: async (args) => {
-    if (await isAnStudioEnabled()) await recordAnStudioAccount();
+    if (await isAnStudioEnabled()) {
+      await recordAnStudioAccount().catch((error) => {
+        console.error(
+          "[design] Could not record the AN Studio account:",
+          error,
+        );
+      });
+    }
     const includeAll = args.includeAll === true;
     const page = includeAll ? 1 : (args.page ?? 1);
     const pageSize = includeAll

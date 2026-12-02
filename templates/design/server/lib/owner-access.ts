@@ -1,9 +1,10 @@
 import { fail } from "@agent-native/core/action";
+import { resolveOrgIdForEmail } from "@agent-native/core/org";
+import { runAsAnStudioServiceAccount } from "@agent-native/core/server";
 import {
-  getBuilderCreditUsage,
-  runAsAnStudioServiceAccount,
-} from "@agent-native/core/server";
-import { getRequestUserEmail } from "@agent-native/core/server/request-context";
+  getRequestUserEmail,
+  runWithRequestContext,
+} from "@agent-native/core/server/request-context";
 import { assertAccess } from "@agent-native/core/sharing";
 
 import {
@@ -11,12 +12,6 @@ import {
   serviceAccountUserId,
 } from "./an-studio-account.js";
 import { isAnStudioEnabled } from "./an-studio.js";
-
-export const CREDITS_EXHAUSTED_CODE = "credits_exhausted";
-
-export function creditsExhaustedMessage(period: "daily" | "monthly"): string {
-  return `Credits exhausted. This app's credits reset ${period === "daily" ? "every day" : "every month"}.`;
-}
 
 export async function withOwnerBuilderAccess<T>(
   designId: string,
@@ -38,23 +33,11 @@ export async function withOwnerBuilderAccess<T>(
     await recordAnStudioAccount();
   }
   const anUserId = await serviceAccountUserId(ownerEmail);
-  if (!anUserId) return fn(caller);
-  return runAsAnStudioServiceAccount(anUserId, () => fn(caller));
-}
-
-export async function assertOwnerCredits(): Promise<void> {
-  const usage = await getBuilderCreditUsage();
-  if (!usage) {
-    fail("Builder isn't connected for this app's owner.", {
-      errorCode: "builder_owner_not_connected",
-      statusCode: 409,
-    });
-  }
-  if (usage.quota.remaining <= 0) {
-    fail(creditsExhaustedMessage(usage.quota.period), {
-      errorCode: CREDITS_EXHAUSTED_CODE,
-      statusCode: 402,
-      details: { period: usage.quota.period },
-    });
-  }
+  if (anUserId) return runAsAnStudioServiceAccount(anUserId, () => fn(caller));
+  if (caller.toLowerCase() === ownerEmail.toLowerCase()) return fn(caller);
+  const orgId = await resolveOrgIdForEmail(ownerEmail);
+  return runWithRequestContext(
+    { userEmail: ownerEmail, ...(orgId ? { orgId } : {}) },
+    () => fn(caller),
+  );
 }
