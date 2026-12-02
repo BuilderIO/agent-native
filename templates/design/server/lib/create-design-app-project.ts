@@ -1,4 +1,5 @@
 import { fail } from "@agent-native/core/action";
+import { resolveOrgIdForEmail } from "@agent-native/core/org";
 import { createFusionProject } from "@agent-native/core/server";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 
@@ -9,6 +10,7 @@ import {
   writeFusionApp,
   type DesignFusionApp,
 } from "../../shared/full-app.js";
+import { assertCanCreateApp, recordAnStudioApp } from "./an-studio-limits.js";
 import { runFusionAgent } from "./app-runs.js";
 import { mutateDesignData } from "./design-data-mutation.js";
 import {
@@ -55,6 +57,11 @@ export async function createDesignAppProject({
   }
 
   const ownerEmail = getRequestUserEmail();
+  if (!ownerEmail) fail("Not signed in", { statusCode: 401 });
+  await assertCanCreateApp({
+    email: ownerEmail,
+    orgId: await resolveOrgIdForEmail(ownerEmail),
+  });
   const preamble =
     `You are building a brand-new full application for the design project ` +
     `"${title}". This is a fresh app — there is no existing code to ` +
@@ -98,13 +105,14 @@ export async function createDesignAppProject({
       },
     });
   await writeApp(startingApp);
+  await recordAnStudioApp(designId, ownerEmail);
 
   const sent = await runFusionAgent(
     { designId, kind: "prompt" },
     {
       ...draft,
       prompt: preamble,
-      ...(ownerEmail ? { userEmail: ownerEmail } : {}),
+      userEmail: ownerEmail,
     },
   );
   if (!sent.sent && !sent.timedOut) {

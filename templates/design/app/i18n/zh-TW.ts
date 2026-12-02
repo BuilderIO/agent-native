@@ -1062,6 +1062,11 @@ export default {
       },
     },
   },
+  anStudioLimit: {
+    daily: "你今天的額度已用完，將於 {{time}} 重置。",
+    monthly: "你的工作區本月的額度已用完，將於 {{time}} 重置。",
+    apps: "你已達到 {{count}} 個應用程式的上限。請刪除一個後再建立。",
+  },
   appRuns: {
     title: "智慧代理回合",
     stop: "停止",

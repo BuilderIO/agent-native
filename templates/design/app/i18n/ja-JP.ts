@@ -904,6 +904,11 @@ export default {
       bottomRight: "右下",
     },
   },
+  anStudioLimit: {
+    daily: "今日のクレジットを使い切りました。{{time}} にリセットされます。",
+    monthly: "ワークスペースの今月のクレジットを使い切りました。{{time}} にリセットされます。",
+    apps: "アプリの上限 {{count}} 個に達しました。新しく作成するには 1 つ削除してください。",
+  },
   appRuns: {
     title: "エージェントのターン",
     stop: "停止",

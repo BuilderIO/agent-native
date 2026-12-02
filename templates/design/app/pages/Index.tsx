@@ -9,7 +9,7 @@ import {
   useAvatarUrl,
   useSession,
 } from "@agent-native/core/client/hooks";
-import { useT } from "@agent-native/core/client/i18n";
+import { useFormatters, useT } from "@agent-native/core/client/i18n";
 import { useLab } from "@agent-native/core/client/labs";
 import { reportWriteFailure } from "@agent-native/core/client/write-failure";
 import {
@@ -122,6 +122,7 @@ import {
   trackDesignHomeSuggestionClick,
 } from "@/home-suggestions";
 import { sendToDesignAgentChat } from "@/lib/agent-chat";
+import { anStudioLimitNotice } from "@/lib/an-studio-limit";
 import {
   readStoredDesignFilter,
   writeStoredDesignFilter,
@@ -173,6 +174,7 @@ const HOME_TEMPLATE_LIMIT = 8;
 
 export default function Index() {
   const t = useT();
+  const { formatDate: formatLocaleDate } = useFormatters();
   const location = useLocation();
   const navigationType = useNavigationType();
   const navigate = useNavigate();
@@ -997,6 +999,17 @@ export default function Index() {
               error instanceof Error && error.message
                 ? error.message
                 : String(error);
+            const limitNotice = anStudioLimitNotice(error, t, formatLocaleDate);
+            if (limitNotice) {
+              sendToDesignAgentChat({
+                message: prompt,
+                context:
+                  `Design ${id} could not start its app. Tell the user exactly ` +
+                  `this and nothing else: "${limitNotice}" Do not retry, and do not offer an upgrade.`,
+                submit: true,
+              });
+              return;
+            }
             if (
               (error as { errorCode?: unknown } | null)?.errorCode ===
               "app_limit_reached"

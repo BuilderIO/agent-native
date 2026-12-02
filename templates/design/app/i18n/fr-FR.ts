@@ -908,6 +908,11 @@ export default {
       bottomRight: "En bas à droite",
     },
   },
+  anStudioLimit: {
+    daily: "Vous avez utilisé les crédits du jour. Ils sont réinitialisés à {{time}}.",
+    monthly: "Votre espace de travail a utilisé les crédits du mois. Ils sont réinitialisés à {{time}}.",
+    apps: "Vous avez atteint la limite de {{count}} applications. Supprimez-en une pour en créer une autre.",
+  },
   appRuns: {
     title: "Tours de l'agent",
     stop: "Arrêter",

@@ -57,6 +57,8 @@ export interface BuilderBranchStatus {
   archived: boolean;
   prStatus: BuilderBranchPrStatus | null;
   prUrl: string | null;
+  /** `null` until Fusion has billed the branch once; not the same as 0. */
+  creditsBilled: number | null;
 }
 
 export interface SendBuilderBranchMessageOptions extends BuilderBranchRef {
@@ -145,6 +147,7 @@ const branchStatusResponseSchema = z.object({
       .nullish(),
     prUrl: z.string().nullish(),
   }),
+  creditsBilled: z.number().nonnegative().optional(),
 });
 
 function requireValue(
@@ -380,6 +383,7 @@ function parseBranchStatus(text: string): BuilderBranchStatus {
     archived: state === "archived",
     prStatus: branch.prStatus ?? null,
     prUrl: branch.prUrl?.trim() || null,
+    creditsBilled: parsed.data.creditsBilled ?? null,
   };
 }
 

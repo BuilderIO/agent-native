@@ -5,6 +5,8 @@ const mocks = vi.hoisted(() => ({
   send: vi.fn(),
   insert: vi.fn(),
   update: vi.fn(),
+  limits: vi.fn(),
+  record: vi.fn(),
 }));
 
 vi.mock("@agent-native/core/server", () => ({
@@ -14,8 +16,17 @@ vi.mock("@agent-native/core/server/request-context", () => ({
   getRequestUserEmail: () => "pat@example.com",
 }));
 vi.mock("./an-studio.js", () => ({ isAnStudioEnabled: mocks.enabled }));
+vi.mock("@agent-native/core/org", () => ({
+  resolveOrgIdForEmail: async () => "org-1",
+}));
+vi.mock("@agent-native/core/sharing", () => ({
+  assertAccess: async () => ({ resource: { ownerEmail: "pat@example.com" } }),
+}));
+vi.mock("./an-studio-limits.js", () => ({
+  assertWithinCreditLimits: mocks.limits,
+  recordBranchCredits: mocks.record,
+}));
 vi.mock("./owner-access.js", () => ({
-  assertOwnerCredits: vi.fn(),
   withOwnerBuilderAccess: (
     _designId: string,
     fn: (caller: string) => Promise<unknown>,
@@ -58,6 +69,17 @@ describe("runFusionAgent", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.enabled.mockResolvedValue(true);
+  });
+
+  it("refuses a run at a limit without sending it", async () => {
+    mocks.limits.mockRejectedValueOnce(new Error("an_studio_limit_reached"));
+
+    await expect(
+      runFusionAgent({ designId: "d1", kind: "build" }, args),
+    ).rejects.toThrow("an_studio_limit_reached");
+
+    expect(mocks.send).not.toHaveBeenCalled();
+    expect(mocks.insert).not.toHaveBeenCalled();
   });
 
   it("logs a completed run with the files its edit tools wrote", async () => {

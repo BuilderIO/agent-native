@@ -752,6 +752,30 @@ CREATE INDEX IF NOT EXISTS design_motion_bridge_receipt_challenges_chain_idx
     name: "design-app-runs-one-running-build",
     sql: `CREATE UNIQUE INDEX IF NOT EXISTS design_app_runs_one_running_build ON design_app_runs (design_id) WHERE kind = 'build' AND outcome = 'running'`,
   },
+  {
+    version: 60,
+    name: "design-credit-metering",
+    sql: `CREATE TABLE IF NOT EXISTS design_credit_readings (
+      owner_email TEXT NOT NULL,
+      project_id TEXT NOT NULL,
+      branch_name TEXT NOT NULL,
+      credits_read DOUBLE PRECISION NOT NULL DEFAULT 0,
+      PRIMARY KEY (project_id, branch_name)
+    );
+    CREATE TABLE IF NOT EXISTS design_credit_usage (
+      owner_email TEXT NOT NULL,
+      org_id TEXT NOT NULL DEFAULT '',
+      day TEXT NOT NULL,
+      credits DOUBLE PRECISION NOT NULL DEFAULT 0,
+      PRIMARY KEY (owner_email, org_id, day)
+    );
+    CREATE INDEX IF NOT EXISTS design_credit_usage_org_day_idx ON design_credit_usage (org_id, day);
+    CREATE TABLE IF NOT EXISTS an_studio_apps (
+      design_id TEXT PRIMARY KEY REFERENCES designs (id) ON DELETE CASCADE,
+      owner_email TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS an_studio_apps_owner_idx ON an_studio_apps (owner_email)`,
+  },
 ];
 
 export const designVisualEditPendingBigintRevisionMigration =
