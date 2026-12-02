@@ -2488,6 +2488,10 @@ export default {
     starterPricingPrompt:
       "月払い・年払いの切り替え、機能チェックリスト、おすすめプランの強調表示を備えた3段階の料金ページ。",
     designPromptTitle: "最初のデザインを作りましょう",
+    designNextPromptTitle: "次は何をデザインしますか？",
+    designSomethingNewPromptTitle: "新しいものを作りましょう",
+    designTodayPromptTitle: "今日は何を作りますか？",
+    designNextAppPromptTitle: "次のアプリを形にしましょう",
     recent: "最近",
     browseAllTemplates: "すべて見る",
     connectBuilderIo: "Builder.io を使う",

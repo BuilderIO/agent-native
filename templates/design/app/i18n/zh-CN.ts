@@ -2378,6 +2378,10 @@ export default {
     starterPricingPrompt:
       "一个三档定价页面，包含月付/年付切换、功能清单，并突出显示推荐方案。",
     designPromptTitle: "让我们创建你的第一个设计",
+    designNextPromptTitle: "接下来想设计什么？",
+    designSomethingNewPromptTitle: "让我们创作点新东西",
+    designTodayPromptTitle: "今天要创作什么？",
+    designNextAppPromptTitle: "让你的下一个应用成为现实",
     recent: "最近",
     browseAllTemplates: "浏览全部",
     connectBuilderIo: "使用 Builder.io",
