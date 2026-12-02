@@ -769,7 +769,7 @@ describe("Content view dashboard", () => {
     for (const [errorCode, message] of [
       [
         "x_bearer_token_missing",
-        "**X posts aren't connected yet**: waiting for an X API Bearer token under Data Sources.",
+        "**X posts aren't connected yet**: waiting for a TwitterAPI.io API key under Data Sources.",
       ],
       [
         "x_accounts_not_configured",

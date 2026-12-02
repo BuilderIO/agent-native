@@ -1,6 +1,7 @@
 import { AppConfigurationError, getAppConfig } from "../../app-config/index.js";
 import { CHATGPT_SUBSCRIPTION_LAB } from "../../labs/core-labs.js";
 import { registerLabs } from "../../labs/registry.js";
+import { getCachedBuilderSupportedModels } from "../builder-gateway-models.js";
 import { CHATGPT_SUBSCRIPTION_ENGINE_NAME } from "../chatgpt-subscription-contract.js";
 import {
   createAISDKEngine,
@@ -21,7 +22,6 @@ import {
   createBuilderEngine,
   BUILDER_CAPABILITIES,
   BUILDER_DEFAULT_MODEL,
-  BUILDER_SUPPORTED_MODELS,
 } from "./builder-engine.js";
 import { createChatGPTSubscriptionEngine } from "./chatgpt-subscription-engine.js";
 import {
@@ -76,7 +76,9 @@ function builtinEngineEntries(): AgentEngineEntry[] {
         "Managed LLM access via Builder.io — Claude, GPT, Gemini, and more through a single connection.",
       capabilities: BUILDER_CAPABILITIES,
       defaultModel: BUILDER_DEFAULT_MODEL,
-      supportedModels: BUILDER_SUPPORTED_MODELS,
+      get supportedModels() {
+        return getCachedBuilderSupportedModels();
+      },
       requiredEnvVars: ["BUILDER_PRIVATE_KEY", "BUILDER_PUBLIC_KEY"],
       alternateRequiredEnvVars: [
         {

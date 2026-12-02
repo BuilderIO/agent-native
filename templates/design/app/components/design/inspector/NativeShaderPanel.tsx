@@ -460,6 +460,7 @@ export async function persistNativeShaderEdit(
 }
 
 const parsedNativeEffects = memoizeByContent(4, parseEffectsFromHtml);
+const NATIVE_EFFECT_MANIFEST_MARKER = /agent-native-effects/i;
 
 export function selectedNativeInstances(
   content: string | undefined,
@@ -471,7 +472,11 @@ export function selectedNativeInstances(
   definitions: EffectDefinition[];
   errors: string[];
 } {
-  if (!content || (!nodeId && !selector))
+  if (
+    !content ||
+    (!nodeId && !selector) ||
+    !NATIVE_EFFECT_MANIFEST_MARKER.test(content)
+  )
     return { instances: [], definitions: [], errors: [] };
   const parsed = parsedNativeEffects(content);
   const placed = (parsed.document?.instances ?? []).filter(

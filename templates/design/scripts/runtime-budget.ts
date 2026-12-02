@@ -882,21 +882,25 @@ async function runSession() {
         await modeSelect.click();
         await page.getByRole("option", { name: "Hex", exact: true }).click();
       }
-      await hex.fill(iteration % 2 ? "2563EB" : "DC2626");
+      const hexValue = iteration % 2 ? "2563EB" : "DC2626";
+      await hex.fill(hexValue);
       await hex.press("Enter");
-      const applied = (await hex.inputValue())
-        .toUpperCase()
-        .includes(iteration % 2 ? "2563EB" : "DC2626");
       await page.keyboard.press("Escape");
       await page.waitForTimeout(1500);
+      const applied = await heading.evaluate((el, hex) => {
+        const expected = el.ownerDocument.createElement("span").style;
+        expected.color = `#${hex}`;
+        return getComputedStyle(el).color === expected.color;
+      }, hexValue);
       // Choosing Hex rewrites an OKLCH color as a history step of its own, so
       // undo until the heading is back to the color it started with.
       for (let undo = 0; undo < 3; undo += 1) {
         await page.keyboard.press("ControlOrMeta+z");
         await page.waitForTimeout(1500);
-        if ((await heading.evaluate(computedColor)) === originalColor) break;
+        if ((await heading.evaluate(computedColor)) === originalColor)
+          return applied;
       }
-      return applied;
+      return false;
     });
     await page.keyboard.press("Escape");
     await page.keyboard.press("Escape");
@@ -971,7 +975,7 @@ try {
 }
 
 await page.waitForTimeout(4000);
-metrics.liveEditorsAfterSettle = await page
+const liveEditorsAfterSettle = await page
   .locator("iframe[data-design-preview-iframe]")
   .count();
 // Each refresh is named by the step it happened in, so a failing count points at the change.
@@ -1001,27 +1005,32 @@ const refreshes = (
         (window) => refresh.at >= window.start && refresh.at <= window.end,
       )?.name ?? "between steps",
   }));
-metrics.visibleRefreshes = refreshes.length;
-metrics.editorBootsPerZoomCycle = zoomCycleBoots / budgets.iterations;
-metrics.previewRemountsPerZoomCycle = zoomCycleRemounts / budgets.iterations;
-const end = heapSeries[heapSeries.length - 1]!;
-metrics.editorHeapEndMB = end.editorHeapMB;
-metrics.totalHeapEndMB = end.totalHeapMB;
-metrics.editorDocumentsEnd = end.editorDocuments;
-metrics.totalDocumentsEnd = end.totalDocuments;
-// The first iteration fills caches; growth after it is what a long session keeps paying.
-const afterWarmUp = heapSeries.slice(2);
-const growthPerIteration = (heapMB: (read: RendererMemory) => number) =>
-  afterWarmUp.length > 1
-    ? (heapMB(afterWarmUp[afterWarmUp.length - 1]!) - heapMB(afterWarmUp[0]!)) /
-      (afterWarmUp.length - 1)
-    : Number.NaN;
-metrics.editorHeapGrowthPerIterationMB = growthPerIteration(
-  (read) => read.editorHeapMB,
+metrics.completedIterations = heapSeries.length - 1;
+const end = heapSeries.find(
+  (_, round) => round > 0 && round === budgets.iterations,
 );
-metrics.totalHeapGrowthPerIterationMB = growthPerIteration(
-  (read) => read.totalHeapMB,
-);
+if (end) {
+  metrics.liveEditorsAfterSettle = liveEditorsAfterSettle;
+  metrics.visibleRefreshes = refreshes.length;
+  metrics.editorBootsPerZoomCycle = zoomCycleBoots / budgets.iterations;
+  metrics.previewRemountsPerZoomCycle = zoomCycleRemounts / budgets.iterations;
+  metrics.editorHeapEndMB = end.editorHeapMB;
+  metrics.totalHeapEndMB = end.totalHeapMB;
+  metrics.editorDocumentsEnd = end.editorDocuments;
+  metrics.totalDocumentsEnd = end.totalDocuments;
+  const warmIntervals = metrics.completedIterations - 2;
+  const firstWarmSample = heapSeries.find((_, round) => round === 2);
+  if (firstWarmSample && warmIntervals > 0) {
+    metrics.editorHeapGrowthPerIterationMB =
+      (end.editorHeapMB - firstWarmSample.editorHeapMB) / warmIntervals;
+    metrics.totalHeapGrowthPerIterationMB =
+      (end.totalHeapMB - firstWarmSample.totalHeapMB) / warmIntervals;
+  }
+} else {
+  failedSteps.push(
+    `session completed ${metrics.completedIterations}/${budgets.iterations} iterations`,
+  );
+}
 for (const [name, worst] of Object.entries(worstFrameByStep)) {
   metrics[`${name}WorstFrameMs`] = worst;
 }

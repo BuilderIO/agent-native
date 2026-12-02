@@ -2,7 +2,6 @@ import type { CanvasFrameGeometryById } from "@shared/canvas-frames";
 import { keepsPixelGrid } from "@shared/canvas-math";
 import type { MoveNodeEditIntent } from "@shared/code-layer";
 import { applyVisualEdit, buildCodeLayerProjection } from "@shared/code-layer";
-import { sourceContentHash } from "@shared/source-workspace";
 import {
   parseSvgShapeTranslate,
   svgShapeTranslateAfterMove,
@@ -51,7 +50,6 @@ import {
 export interface NudgeSelectionArgs {
   applyLinkedComponentEdit?: ApplyLinkedComponentEdit;
   activeFile: DesignFile;
-  activeBreakpointUpperBoundPx?: number | null;
   applyLocalContentUpdate: (
     nextContent: string,
     options?: {
@@ -143,7 +141,6 @@ export function runNudgeSelection(
   {
     applyLinkedComponentEdit,
     activeFile,
-    activeBreakpointUpperBoundPx,
     applyLocalContentUpdate,
     boardFileId,
     boardFrameGeometry,
@@ -287,15 +284,11 @@ export function runNudgeSelection(
         return;
       }
     }
-    const selectionKey = `${activeFile.id}:${activeBreakpointUpperBoundPx ?? "base"}:${[...ids].sort().join("\n")}`;
+    const selectionKey = `${activeFile.id}:${[...ids].sort().join("\n")}`;
     if (multiNudgeSelectionKey !== selectionKey) {
       multiNudgeChains.clear();
-      multiNudgeScopedSourceHash = undefined;
       multiNudgeSelectionKey = selectionKey;
     }
-    const scopedSourceMatches =
-      multiNudgeScopedSourceHash !== undefined &&
-      multiNudgeScopedSourceHash === sourceContentHash(content);
     const continued = new Map<string, MultiNudgeChain>();
     const measured = measurement.nodes.map((node) => {
       const chain = multiNudgeChains.get(node.id);
@@ -304,12 +297,9 @@ export function runNudgeSelection(
       );
       const position = measuredNudgePosition(node);
       if (!chain || !sourceNode || !position) return node;
-      const sourceMatches =
-        activeBreakpointUpperBoundPx != null
-          ? scopedSourceMatches
-          : Object.entries(chain.styles).every(
-              ([key, value]) => sourceNode.style[key] === value,
-            );
+      const sourceMatches = Object.entries(chain.styles).every(
+        ([key, value]) => sourceNode.style[key] === value,
+      );
       if (
         !sourceMatches ||
         !chain.positions.some((previous) => samePosition(previous, position))
@@ -344,7 +334,6 @@ export function runNudgeSelection(
       refuseMove("commit-failed");
       return;
     }
-    multiNudgeScopedSourceHash = committed.scopedSourceHash;
     for (const node of measured) {
       const patch = plan.patches.get(node.id);
       const position = measuredNudgePosition(node);
@@ -585,7 +574,6 @@ interface MultiNudgeChain {
   positions: NudgePosition[];
 }
 let multiNudgeSelectionKey = "";
-let multiNudgeScopedSourceHash: string | undefined;
 const multiNudgeChains = new Map<string, MultiNudgeChain>();
 
 interface NudgePosition {

@@ -419,6 +419,8 @@ const database = {
   checksOnly: "Apenas verificações",
   pushed: "Enviado",
   ready: "Pronto",
+  openFullScreen: "Abrir em tela cheia",
+  closeFullScreen: "Fechar tela cheia",
   openAsFullPage: "Abrir como página completa",
   pick: "e escolher",
   addAStatusSelectMultiSelectOrCheckboxPropertyToGroup:
@@ -1277,6 +1279,13 @@ const editor = {
     collapsibleBlockDescription: "Bloco dobrável",
     database: "Coleção",
     databaseDescription: "Coleção embutida nesta página",
+    linkedView: "Visualização vinculada de coleção",
+    linkedViewDescription:
+      "Mostre aqui uma coleção existente com suas próprias abas",
+    linkedViewSearch: "Pesquisar coleções…",
+    linkedViewLoading: "Carregando coleções…",
+    linkedViewLoadFailed: "Não foi possível carregar as coleções",
+    linkedViewEmpty: "Nenhuma coleção encontrada",
     collectionInline: "Coleção — embutida",
     collectionInlineDescription: "Adicione uma coleção nesta página",
     collectionFullPage: "Coleção — página inteira",

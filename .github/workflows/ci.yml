@@ -2685,6 +2685,10 @@ jobs:
         if: needs.change-scope.outputs.full == 'true'
         run: pnpm test:neon-transfer-alert
 
+      - name: Test model drift comparison
+        if: needs.change-scope.outputs.full == 'true'
+        run: pnpm test:model-drift
+
       - name: Build packages for source-backed guards
         run: >-
           pnpm

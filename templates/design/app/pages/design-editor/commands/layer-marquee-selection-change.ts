@@ -129,7 +129,11 @@ export function runLayerMarqueeSelectionChange(
       const node = resolveCodeLayerNodeFromElementInfo(projection, item.info);
       const canonical = canonicalizeElementInfoFromProjection(
         projection,
-        item.info,
+        {
+          ...item.info,
+          computedStyles:
+            (item.info as Partial<ElementInfo>).computedStyles ?? {},
+        },
         item.screenId,
         node,
       );

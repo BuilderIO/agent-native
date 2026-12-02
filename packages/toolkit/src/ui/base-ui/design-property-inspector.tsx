@@ -33,7 +33,6 @@ export interface DesignPropertyInspectorProps extends ComponentProps<
       | "fill"
       | "stroke"
       | "effects"
-      | "responsive"
       | "export",
       ReactNode
     >
@@ -66,7 +65,6 @@ export function DesignPropertyInspector({
           "fill",
           "stroke",
           "effects",
-          "responsive",
         ] as const
       ).map((key) => (
         <Fragment key={key}>{sections?.[key]}</Fragment>

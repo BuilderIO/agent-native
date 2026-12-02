@@ -13,6 +13,7 @@ import {
   discussionMessagesByLocale,
 } from "./discussion-messages";
 import { formCanvasMessagesByLocale } from "./form-canvas-messages";
+import { formInlineMessagesByLocale } from "./form-inline-messages";
 import { formShareMessagesByLocale } from "./form-share-messages";
 import { importMessagesByLocale } from "./import-messages";
 import { linkCardMessagesByLocale } from "./link-card-messages";
@@ -748,6 +749,8 @@ const databaseMessages = {
   currentBody: "Current body",
   proposedBody: "Proposed body",
   whereItWillGo: "Where it will go",
+  openFullScreen: "Open full screen",
+  closeFullScreen: "Close full screen",
   openAsFullPage: "Open as full page",
   pick: "& Pick",
   addAStatusSelectMultiSelectOrCheckboxPropertyToGroup:
@@ -1388,6 +1391,12 @@ const editorSlashMessages = {
   collapsibleBlockDescription: "Collapsible block",
   database: "Collection",
   databaseDescription: "Inline collection in this page",
+  linkedView: "Linked view of collection",
+  linkedViewDescription: "Show an existing collection here with its own tabs",
+  linkedViewSearch: "Search collections…",
+  linkedViewLoading: "Loading collections…",
+  linkedViewLoadFailed: "Couldn't load collections",
+  linkedViewEmpty: "No collections found",
   collectionInline: "Collection — inline",
   collectionInlineDescription: "Add a collection inside this page",
   collectionFullPage: "Collection — full page",
@@ -2641,6 +2650,7 @@ const enUS = {
   linkCard: linkCardMessagesByLocale["en-US"],
   formCanvas: formCanvasMessagesByLocale["en-US"],
   formShare: formShareMessagesByLocale["en-US"],
+  formInline: formInlineMessagesByLocale["en-US"],
   pageChecks: pageCheckMessagesByLocale["en-US"],
   backlinks: backlinkMessagesByLocale["en-US"],
   designScreen: designScreenMessagesByLocale["en-US"],
@@ -2715,6 +2725,7 @@ function mergeMessages(overrides: PartialMessages): Messages {
     linkCard: enUS.linkCard,
     formCanvas: enUS.formCanvas,
     formShare: enUS.formShare,
+    formInline: enUS.formInline,
     pageChecks: enUS.pageChecks,
     backlinks: enUS.backlinks,
     designScreen: enUS.designScreen,
@@ -3247,6 +3258,7 @@ function mergeMessagesForLocale(
     linkCard: linkCardMessagesByLocale[locale],
     formCanvas: formCanvasMessagesByLocale[locale],
     formShare: formShareMessagesByLocale[locale],
+    formInline: formInlineMessagesByLocale[locale],
     pageChecks: pageCheckMessagesByLocale[locale],
     backlinks: backlinkMessagesByLocale[locale],
     designScreen: designScreenMessagesByLocale[locale],

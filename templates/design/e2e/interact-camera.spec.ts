@@ -98,12 +98,23 @@ test("the zoom control scales the preview, keeps its choice across devices and r
 
   // The device picks the viewport and the zoom scales it: 402 CSS px at 100%.
   await choose("100%");
+  // oracle-change: the device is a toolbar button that opens a panel; presets are a dropdown in it.
+  await page
+    .locator("[data-design-bottom-toolbar] [data-design-interact-device]")
+    .click();
+  // oracle-change: the preset dropdown lists only the current device kind's presets, so a phone preset is reached through the Mobile kind first.
   await page
     .locator(
-      "[data-design-interact-floating-bar] [data-design-interact-device]",
+      '[data-design-interact-device-panel] [data-design-interact-device-kind] [aria-label="Mobile"]',
+    )
+    .click();
+  await page
+    .locator(
+      "[data-design-interact-device-panel] [data-design-interact-device-preset]",
     )
     .click();
   await page.getByRole("option", { name: /iPhone 17\b(?! P)/ }).click();
+  await page.keyboard.press("Escape");
   await expect(zoom).toHaveText("100%");
   await expect.poll(widthNow).toBeCloseTo(402, 0);
 
@@ -114,7 +125,7 @@ test("the zoom control scales the preview, keeps its choice across devices and r
   // Leaving Interact forgets the choice: the next visit starts at Fit.
   await choose("150%");
   await page
-    .locator('[data-design-bottom-toolbar] button[aria-label="Edit"]')
+    .locator('[data-design-bottom-toolbar] button[aria-label="Design"]')
     .click();
   await page
     .locator('[data-design-bottom-toolbar] button[aria-label="Interact"]')

@@ -365,6 +365,42 @@ beforeEach(async () => {
 });
 
 describe("scheduled automations that cannot run", () => {
+  it.each([
+    [
+      "daily",
+      "Update the dashboard.",
+      "This automation needs a valid schedule.",
+    ],
+    ["0 * * * *", "", "This automation needs instructions."],
+  ])(
+    "pauses an enabled scheduled automation with invalid configuration",
+    async (schedule, body, message) => {
+      const name = "invalid-scheduled-automation";
+      putJob(
+        "alice@agent-native.test",
+        name,
+        [
+          "triggerType: schedule",
+          `schedule: "${schedule}"`,
+          "enabled: true",
+          'orgId: "acme"',
+          'appId: "calendar"',
+        ],
+        body,
+      );
+
+      await tickAt(START);
+
+      expect(readJob("alice@agent-native.test", name)).toMatchObject({
+        enabled: false,
+        lastStatus: "paused",
+        pausedReason: "config_invalid",
+        lastError: message,
+      });
+      expect(createThreadMock).not.toHaveBeenCalled();
+    },
+  );
+
   it("keeps repeated declared no-ops enabled with skipped history and no failure email", async () => {
     runAgentLoopMock.mockImplementation(declaredNoOpRun);
     putOrgReminderJob();

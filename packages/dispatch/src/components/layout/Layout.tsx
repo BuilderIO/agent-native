@@ -62,6 +62,7 @@ import {
   useOwnershipChatHistory,
 } from "@agent-native/toolkit/app/chat/ownership-history";
 import { FeedbackButton } from "@agent-native/toolkit/app/feedback";
+import { NotificationsBell } from "@agent-native/toolkit/app/notifications";
 import { InvitationBanner, OrgSwitcher } from "@agent-native/toolkit/app/org";
 import { RunsTray } from "@agent-native/toolkit/app/progress";
 import { isSettingsPathname } from "@agent-native/toolkit/app/settings";
@@ -1250,6 +1251,14 @@ export function NavContent({
         )}
       >
         {BOTTOM_NAV_ITEMS.map(renderNavItem)}
+        <li>
+          <NotificationsBell
+            pollMs={30_000}
+            side={collapsible ? "right" : "top"}
+            variant="sidebar"
+            collapsed={collapsed}
+          />
+        </li>
       </ul>
     </nav>
   );

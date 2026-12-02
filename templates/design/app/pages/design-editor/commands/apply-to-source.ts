@@ -1,4 +1,4 @@
-import { callAction } from "@agent-native/core/client/hooks";
+import { actionErrorCode, callAction } from "@agent-native/core/client/hooks";
 import type { Dispatch, RefObject, SetStateAction } from "react";
 import { toast } from "sonner";
 
@@ -11,10 +11,16 @@ import {
 } from "@/pages/design-editor/editor-constants";
 import { resolveLocalhostSourceWriteContent } from "@/pages/design-editor/editor-state";
 
+import type {
+  LiveScreenSnapshot,
+  LocalhostSourceRevision,
+} from "../command-types";
+
 export interface ApplyToSourceArgs {
   activeLocalhostConnectionId: string;
   activeLocalhostRelPath: string | undefined;
-  activeLocalhostSourceSnapshotHtml: string | undefined;
+  snapshot: LiveScreenSnapshot | undefined;
+  onWritten: (previous: LocalhostSourceRevision, versionHash: string) => void;
   canEditDesign: boolean;
   id: string | undefined;
   latestActiveContentRef: RefObject<string | null>;
@@ -31,7 +37,8 @@ export interface ApplyToSourceArgs {
 export function runApplyToSource({
   activeLocalhostConnectionId,
   activeLocalhostRelPath,
-  activeLocalhostSourceSnapshotHtml,
+  snapshot,
+  onWritten,
   canEditDesign,
   id,
   latestActiveContentRef,
@@ -55,7 +62,7 @@ export function runApplyToSource({
   const rawContent = resolveLocalhostSourceWriteContent({
     extension: ext,
     persistedContent: latestActiveContentRef.current,
-    liveSnapshotHtml: activeLocalhostSourceSnapshotHtml,
+    liveSnapshotHtml: snapshot?.html,
   });
   if (!rawContent) {
     toast.error(NO_LOCALHOST_WRITE_CONTENT_MESSAGE);
@@ -68,39 +75,60 @@ export function runApplyToSource({
         )
       : rawContent;
 
+  const revision = snapshot?.sourceRevision;
+  if (
+    !revision ||
+    revision.designId !== id ||
+    revision.connectionId !== connectionId ||
+    revision.path !== relPath ||
+    !/^[a-f0-9]{64}$/i.test(revision.versionHash)
+  ) {
+    toast.error(
+      snapshot?.sourceReadError
+        ? t("designEditor.applyToSourceError", {
+            message: snapshot.sourceReadError,
+          })
+        : t("designEditor.applyToSourceConflict", { path: relPath }),
+    );
+    return;
+  }
+
   requestLocalhostWrite({
     files: [relPath],
     onGranted: () => {
       void (async () => {
         setApplyToSourcePending(true);
         try {
-          const readResult = (await callAction(
-            "read-local-file",
-            {
-              designId: id,
-              connectionId,
-              path: relPath,
-            },
-            { method: "GET" },
-          )) as { versionHash?: string } | undefined;
-          const expectedVersionHash = readResult?.versionHash;
-          if (!expectedVersionHash) {
-            throw new Error(
-              `Could not verify the current version of ${relPath}; no source was written.`,
-            );
-          }
-
-          await callAction("write-local-file", {
+          const result = await callAction<{
+            designId: string;
+            relPath: string;
+            written: boolean;
+            versionHash?: string;
+          }>("write-local-file", {
             designId: id,
             connectionId,
             relPath,
             content,
-            expectedVersionHash,
+            expectedVersionHash: revision.versionHash,
+            requireExpectedVersionHash: true,
           });
+          if (
+            result.written !== true ||
+            result.designId !== id ||
+            result.relPath !== relPath ||
+            !result.versionHash ||
+            !/^[a-f0-9]{64}$/i.test(result.versionHash)
+          ) {
+            toast.error(
+              t("designEditor.applyToSourceConflict", { path: relPath }),
+            );
+            return;
+          }
+          onWritten(revision, result.versionHash);
           toast.success(t("designEditor.appliedToSource", { path: relPath }));
         } catch (err) {
           const message = err instanceof Error ? err.message : String(err);
-          if (message.includes("version conflict")) {
+          if (actionErrorCode(err) === "local_file_version_conflict") {
             toast.error(
               t("designEditor.applyToSourceConflict", { path: relPath }),
             );
