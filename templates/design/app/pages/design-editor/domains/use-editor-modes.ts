@@ -706,11 +706,14 @@ export function useEditorModes({
           frame.id,
           {
             page: frame.state ? `${frame.route} · ${frame.state}` : frame.route,
-            badge: frameStatus.isError
-              ? ("status-unknown" as const)
-              : frameStatus.data?.frames[frame.id]?.codeChanged
-                ? ("code-changed" as const)
-                : undefined,
+            badge:
+              frameStatus.isError ||
+              (frameStatus.data?.truncated &&
+                !(frame.id in frameStatus.data.frames))
+                ? ("status-unknown" as const)
+                : frameStatus.data?.frames[frame.id]?.codeChanged
+                  ? ("code-changed" as const)
+                  : undefined,
           },
         ]),
       ),

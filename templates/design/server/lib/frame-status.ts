@@ -40,14 +40,15 @@ export function codeChangedFor(
   );
 }
 
-export interface FrameStatus {
-  codeChanged: boolean;
+export interface FrameStatuses {
+  frames: Record<string, { codeChanged: boolean }>;
+  truncated: boolean;
 }
 
 export async function readFrameStatuses(
   designId: string,
   now = Date.now(),
-): Promise<Record<string, FrameStatus>> {
+): Promise<FrameStatuses> {
   await assertAccess("design", designId, "viewer");
   const db = getDb();
   const captures = await db
@@ -65,8 +66,10 @@ export async function readFrameStatuses(
       schema.designFrameCaptures.frameId,
       desc(schema.designFrameCaptures.capturedAt),
     )
-    .limit(MAX_STATUS_FRAMES);
-  if (captures.length === 0) return {};
+    .limit(MAX_STATUS_FRAMES + 1);
+  const truncated = captures.length > MAX_STATUS_FRAMES;
+  captures.length = Math.min(captures.length, MAX_STATUS_FRAMES);
+  if (captures.length === 0) return { frames: {}, truncated };
   const oldest = captures.reduce(
     (min, capture) => (capture.capturedAt < min ? capture.capturedAt : min),
     captures[0]?.capturedAt ?? "",
@@ -96,22 +99,25 @@ export async function readFrameStatuses(
     if (outcome === "running") return [];
     return [
       {
-        endedAt: run.finishedAt ?? new Date(now).toISOString(),
+        endedAt: run.finishedAt ?? run.startedAt,
         changedFiles: run.finishedAt ? run.changedFiles : null,
       },
     ];
   });
-  return Object.fromEntries(
-    captures.map((capture) => [
-      capture.frameId,
-      {
-        codeChanged:
-          tooManyRuns ||
-          codeChangedFor(
-            new Set(capture.anchorFiles),
-            settled.filter((run) => run.endedAt > capture.capturedAt),
-          ),
-      },
-    ]),
-  );
+  return {
+    truncated,
+    frames: Object.fromEntries(
+      captures.map((capture) => [
+        capture.frameId,
+        {
+          codeChanged:
+            tooManyRuns ||
+            codeChangedFor(
+              new Set(capture.anchorFiles),
+              settled.filter((run) => run.endedAt > capture.capturedAt),
+            ),
+        },
+      ]),
+    ),
+  };
 }

@@ -46,6 +46,7 @@ import {
   type InteractCaptureMode,
 } from "../shared/interact-capture.js";
 import { itemAt } from "../shared/item-at.js";
+import { annotateScreenHtmlForPersist } from "../shared/screen-annotation.js";
 import createFile from "./create-file.js";
 import deleteFile from "./delete-file.js";
 import updateFile from "./update-file.js";
@@ -64,7 +65,9 @@ type CaptureErrorCode =
   | "capture_app_invalid"
   | "capture_file_storage_unavailable"
   | "capture_resource_type_refused"
-  | "capture_frame_not_found";
+  | "capture_frame_not_found"
+  | "capture_frame_has_edits"
+  | "capture_refresh_not_saved";
 
 const errors: ActionErrors<CaptureErrorCode> = defineActionErrors(
   "capture_needs_live_page",
@@ -80,6 +83,8 @@ const errors: ActionErrors<CaptureErrorCode> = defineActionErrors(
   "capture_file_storage_unavailable",
   "capture_resource_type_refused",
   "capture_frame_not_found",
+  "capture_frame_has_edits",
+  "capture_refresh_not_saved",
 );
 
 const DEFAULT_CAPTURE_WIDTH = 1440;
@@ -203,7 +208,30 @@ async function frameToRefresh(
       { statusCode: 400 },
     );
   }
-  const frame = itemAt(
+  const frame = await readFrameFile(designId, frameId);
+  const capture = frame ? await readFrameCapture(designId, frameId) : null;
+  if (!frame || !capture) {
+    errors.fail(
+      "The frame to refresh is no longer a captured app frame in this design.",
+      "capture_frame_not_found",
+      { statusCode: 404 },
+    );
+  }
+  if (frame.content !== annotateScreenHtmlForPersist(capture.html, "html")) {
+    errors.fail(
+      "This frame has edits that aren't in the code yet. Build or undo them before refreshing it.",
+      "capture_frame_has_edits",
+      { statusCode: 409 },
+    );
+  }
+  return frame;
+}
+
+async function readFrameFile(
+  designId: string,
+  frameId: string,
+): Promise<{ id: string; filename: string; content: string } | undefined> {
+  return itemAt(
     await getDb()
       .select({
         id: schema.designFiles.id,
@@ -220,14 +248,6 @@ async function frameToRefresh(
       .limit(1),
     0,
   );
-  if (!frame || !(await readFrameCapture(designId, frameId))) {
-    errors.fail(
-      "The frame to refresh is no longer a captured app frame in this design.",
-      "capture_frame_not_found",
-      { statusCode: 404 },
-    );
-  }
-  return frame;
 }
 
 export default defineAction({
@@ -474,6 +494,16 @@ export default defineAction({
         { id: refreshed.id, content: appFrame.html },
         context,
       );
+      const written = await readFrameFile(designId, refreshed.id);
+      if (
+        written?.content !== annotateScreenHtmlForPersist(appFrame.html, "html")
+      ) {
+        errors.fail(
+          "The refreshed frame was not saved; it still shows the previous capture.",
+          "capture_refresh_not_saved",
+          { statusCode: 409 },
+        );
+      }
     }
     const created = refreshed
       ? {
