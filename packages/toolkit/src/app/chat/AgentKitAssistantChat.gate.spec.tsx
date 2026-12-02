@@ -81,7 +81,9 @@ async function submitWithGate(allow: boolean) {
       '[data-agent-composer-slot="send-button"]',
     );
     if (!send) throw new Error("The shared Send button did not render");
-    unregister = registerBeforeAgentTurnGate(async () => allow);
+    await act(async () => {
+      unregister = registerBeforeAgentTurnGate(async () => allow);
+    });
     await act(async () => send.click());
     await act(async () => new Promise((resolve) => setTimeout(resolve, 300)));
     return {

@@ -274,9 +274,29 @@ export function registerBeforeAgentTurnGate(
 ): () => void {
   const context = currentBeforeTurnContext();
   context.gates.add(gate);
+  notifyGateListeners();
   return () => {
     context.gates.delete(gate);
+    notifyGateListeners();
   };
+}
+
+const gateListeners = new Set<() => void>();
+
+function notifyGateListeners() {
+  for (const listener of [...gateListeners]) listener();
+}
+
+export function subscribeBeforeAgentTurnGates(listener: () => void) {
+  gateListeners.add(listener);
+  return () => {
+    gateListeners.delete(listener);
+  };
+}
+
+/** Lets the composer skip its pre-submit path in apps that registered no gate. */
+export function hasBeforeAgentTurnGates(): boolean {
+  return currentBeforeTurnContext().gates.size > 0;
 }
 
 /**
