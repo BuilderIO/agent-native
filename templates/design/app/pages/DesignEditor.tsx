@@ -34,6 +34,7 @@ import { useEditorSelectionAndStyles } from "./design-editor/domains/use-editor-
 import { useEditorSourceAndSync } from "./design-editor/domains/use-editor-source-and-sync";
 import { useEditorToolsAndVectors } from "./design-editor/domains/use-editor-tools-and-vectors";
 import { useEditorPreviewCache } from "./design-editor/use-editor-preview-cache";
+import { usePendingChanges } from "./design-editor/use-pending-changes";
 
 export default function DesignEditorRoute() {
   const { id } = useParams<{ id: string }>();
@@ -288,8 +289,17 @@ function DesignEditor() {
     editorFilesAndSaving.files,
   );
   const canvasImagesReady = useCanvasImagesReady();
+  const pendingChanges = usePendingChanges({
+    designId: editorCore.id,
+    enabled: editorLiveEditsAndPresence.anStudioEnabled,
+    files: editorFilesAndSaving.files,
+    activeContent: editorCanvasAndScreens.activeContent,
+    getScreenContent: editorCanvasAndScreens.getScreenContent,
+    applyFileContentUpdate: editorContentAndComponents.applyFileContentUpdate,
+  });
   const view = renderDesignEditorView({
     canvasImagesReady,
+    pendingChanges,
     editorCore,
     editorHistory,
     editorGenerationAndAccess,

@@ -1426,6 +1426,16 @@ export default {
     },
     collaborators: "Collaborateurs",
     share: "Partager",
+    build: {
+      trigger: "Build",
+      dismiss: "Ignorer la modification",
+      text: "Texte",
+      loadError: "Impossible de charger vos modifications",
+      truncated: "Seuls les 50 premiers frames sont vérifiés",
+      cannotDismiss: "Cette modification ne peut pas être ignorée ici",
+      added: "Ajouté",
+      removed: "Supprimé",
+    },
     signUpToSave: "S'inscrire",
     signUpToSaveDescription:
       "Creez un compte gratuit pour enregistrer des designs, des mises en page et generer de nouvelles directions.",

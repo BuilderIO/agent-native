@@ -1433,6 +1433,16 @@ export default {
     },
     collaborators: "Mitwirkende",
     share: "Teilen",
+    build: {
+      trigger: "Build",
+      dismiss: "Änderung verwerfen",
+      text: "Text",
+      loadError: "Deine Änderungen konnten nicht geladen werden",
+      truncated: "Nur die ersten 50 Frames werden auf Änderungen geprüft",
+      cannotDismiss: "Diese Änderung kann hier nicht verworfen werden",
+      added: "Hinzugefügt",
+      removed: "Entfernt",
+    },
     signUpToSave: "Registrieren",
     signUpToSaveDescription:
       "Erstelle ein kostenloses Konto, um Designs und Screen-Layouts zu speichern und neue Richtungen zu generieren.",

@@ -1384,6 +1384,16 @@ export default {
     },
     collaborators: "المتعاونون",
     share: "مشاركة",
+    build: {
+      trigger: "تنفيذ",
+      dismiss: "تجاهل التغيير",
+      text: "النص",
+      loadError: "تعذّر تحميل تغييراتك",
+      truncated: "يتم فحص أول 50 إطارًا فقط بحثًا عن التغييرات",
+      cannotDismiss: "لا يمكن تجاهل هذا التغيير هنا",
+      added: "مضاف",
+      removed: "محذوف",
+    },
     signUpToSave: "سجل",
     signUpToSaveDescription:
       "انشئ حسابا مجانيا لحفظ التصاميم وتخطيطات الشاشة وانشاء اتجاهات جديدة.",
