@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 
 import { canonicalModelId } from "../packages/core/src/agent/model-catalog.js";
 import { AGENT_MODEL_CONFIG } from "../packages/core/src/agent/model-config.js";
+import { postSlackMessage } from "./lib/post-slack.ts";
 
 export const GATEWAY_DISCOVER_URL =
   "https://api.builder.io/agent-native/gateway/v1/discover";
@@ -26,6 +27,7 @@ export interface ModelLists {
 
 export interface NewProviderModel {
   id: string;
+  createdSeconds: number;
   createdOn: string;
   missingFrom: string[];
 }
@@ -61,8 +63,14 @@ export function findDrift(
 ): DriftReport {
   const builder = new Set(lists.builder);
   const gateway = new Set(lists.gateway);
-  const builderMissing = lists.gateway.filter((id) => !builder.has(id));
-  const builderExtra = lists.builder.filter((id) => !gateway.has(id));
+  const isIgnored = (id: string) =>
+    Object.hasOwn(ignored, canonicalModelId(id));
+  const builderMissing = lists.gateway.filter(
+    (id) => !builder.has(id) && !isIgnored(id),
+  );
+  const builderExtra = lists.builder.filter(
+    (id) => !gateway.has(id) && !isIgnored(id),
+  );
 
   const known = {
     gateway: canonicalSet(lists.gateway),
@@ -87,7 +95,7 @@ export function findDrift(
     }
     if (model.createdSeconds < windowStart) continue;
     const canonical = canonicalModelId(model.id);
-    if (Object.hasOwn(ignored, canonical)) continue;
+    if (isIgnored(model.id)) continue;
     const provider = model.id.split("/")[0] as keyof typeof providerLabels;
     const missingFrom = [
       ...(known.gateway.has(canonical) ? [] : ["Builder gateway"]),
@@ -97,6 +105,7 @@ export function findDrift(
     if (missingFrom.length === 0) continue;
     newProviderModels.push({
       id: model.id,
+      createdSeconds: model.createdSeconds,
       createdOn: new Date(model.createdSeconds * 1000)
         .toISOString()
         .slice(0, 10),
@@ -147,7 +156,7 @@ export function formatReport(report: DriftReport): string {
     lines.push(
       `## Provider models from the last ${NEW_MODEL_WINDOW_DAYS} days`,
       "",
-      `From [OpenRouter's model list](${OPENROUTER_MODELS_URL}). Builder gateway gaps are fixed in ai-services (\`packages/service/gateway/catalog.ts\` and \`genai/llm/model-configs.ts\`); key gaps in model-config.ts here. A model we skip on purpose goes in scripts/model-drift-ignore.json with the reason.`,
+      `From [OpenRouter's model list](${OPENROUTER_MODELS_URL}). Builder gateway gaps are fixed in ai-services (\`packages/service/gateway/catalog.ts\` and \`genai/llm/model-configs.ts\`); key gaps in model-config.ts here.`,
       "",
       "| Model | Released | Missing from |",
       "| --- | --- | --- |",
@@ -159,6 +168,10 @@ export function formatReport(report: DriftReport): string {
     }
     lines.push("");
   }
+  lines.push(
+    "A model we skip on purpose goes in scripts/model-drift-ignore.json, keyed by its dashed id (`gpt-6-2-astra-pro`), with the reason.",
+    "",
+  );
   return lines.join("\n");
 }
 
@@ -193,10 +206,10 @@ export function parseOpenRouterModels(body: unknown): ProviderModel[] {
 export function shouldPost(report: DriftReport, now: Date): boolean {
   if (!hasDrift(report)) return false;
   if (now.getUTCDay() === 1) return true;
-  const yesterday = new Date(now.getTime() - 24 * 60 * 60 * 1000)
-    .toISOString()
-    .slice(0, 10);
-  return report.newProviderModels.some((model) => model.createdOn >= yesterday);
+  const cutoff = now.getTime() / 1000 - 24 * 60 * 60;
+  return report.newProviderModels.some(
+    (model) => model.createdSeconds >= cutoff,
+  );
 }
 
 export function formatSlack(report: DriftReport, runUrl: string): string {
@@ -218,37 +231,6 @@ export function formatSlack(report: DriftReport, runUrl: string): string {
   }
   lines.push(`Full report: <${runUrl}|workflow run>`);
   return lines.join("\n");
-}
-
-async function postSlack(text: string): Promise<void> {
-  const token = process.env.QA_SLACK_BOT_TOKEN?.trim();
-  const channel = process.env.SLACK_CHANNEL?.trim();
-  if (!token || !channel) {
-    throw new Error("QA_SLACK_BOT_TOKEN and SLACK_CHANNEL are required.");
-  }
-  const response = await fetch("https://slack.com/api/chat.postMessage", {
-    method: "POST",
-    headers: {
-      "content-type": "application/json; charset=utf-8",
-      authorization: `Bearer ${token}`,
-    },
-    body: JSON.stringify({
-      channel,
-      text,
-      unfurl_links: false,
-      unfurl_media: false,
-    }),
-    signal: AbortSignal.timeout(15_000),
-  });
-  if (!response.ok) {
-    throw new Error(`Slack chat.postMessage returned HTTP ${response.status}.`);
-  }
-  const result = (await response.json()) as { ok?: boolean; error?: string };
-  if (!result.ok) {
-    throw new Error(
-      `Slack chat.postMessage failed: ${result.error ?? "no error returned"}.`,
-    );
-  }
 }
 
 async function main(): Promise<void> {
@@ -278,7 +260,7 @@ async function main(): Promise<void> {
   if (!shouldPost(report, now)) return;
   const { GITHUB_SERVER_URL, GITHUB_REPOSITORY, GITHUB_RUN_ID } = process.env;
   const runUrl = `${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}`;
-  await postSlack(formatSlack(report, runUrl));
+  await postSlackMessage(formatSlack(report, runUrl));
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

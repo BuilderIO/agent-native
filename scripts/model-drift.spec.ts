@@ -79,6 +79,16 @@ describe("model drift", () => {
     assert.match(formatReport(report), /Every picker offers/);
   });
 
+  it("applies the ignore list to the Builder comparison too", () => {
+    const report = findDrift(
+      lists,
+      [],
+      { "gemini-4-neon": "kept off on purpose", "gemini-3-1-pro": "legacy" },
+      NOW,
+    );
+    assert.equal(hasDrift(report), false);
+  });
+
   it("fails loudly on a response shape it does not understand", () => {
     assert.throws(() => parseGatewayModels({}), /no models/);
     assert.throws(
@@ -109,6 +119,19 @@ describe("model drift", () => {
       NOW,
     );
     assert.equal(shouldPost(released, NOW), true);
+    const lastNight = findDrift(
+      { ...lists, builder: lists.gateway },
+      [
+        {
+          id: "openai/gpt-6.3-sol",
+          createdSeconds: NOW.getTime() / 1000 - 25 * 3600,
+        },
+      ],
+      {},
+      NOW,
+    );
+    assert.equal(lastNight.newProviderModels[0]?.createdOn, "2026-12-01");
+    assert.equal(shouldPost(lastNight, NOW), false);
     assert.equal(
       shouldPost(
         findDrift({ ...lists, builder: lists.gateway }, [], {}, NOW),
