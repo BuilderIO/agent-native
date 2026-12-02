@@ -80,7 +80,7 @@ import {
   isDesignHostChatEmbed,
   sendToDesignAgentChatAndConfirm,
 } from "@/lib/agent-chat";
-import { useFrameElements } from "@/lib/frame-pin-sources";
+import { useAllFrameElements, useFrameElements } from "@/lib/frame-pin-sources";
 import {
   formatNodeRepromptSubmission,
   NODE_REPROMPT_PREVIEW_FAILED_EVENT,
@@ -1098,6 +1098,7 @@ export function ReviewCanvasPins({
     targetId !== null && !boardGeometry ? (screenId ?? targetId) : null;
   const t = useT();
   const frameElements = useFrameElements(targetId);
+  const allFrameElements = useAllFrameElements();
   const comments = useReviewComments(
     {
       resourceType,
@@ -1357,10 +1358,33 @@ export function ReviewCanvasPins({
     () => (frameElements ? indexFrameElements({ ...frameElements }) : null),
     [frameElements],
   );
+  const boardFrameIndexes = useMemo(
+    () =>
+      targetId === null
+        ? Object.values(allFrameElements).map((elements) =>
+            indexFrameElements({ ...elements }),
+          )
+        : [],
+    [allFrameElements, targetId],
+  );
   const { threads, hiddenPinCount } = useMemo(() => {
     const all = comments.data?.comments ?? [];
     const onFrame = new Map<string, Record<string, unknown>>();
+    const drawnOnAFrame = new Set<string>();
     let hidden = 0;
+    if (targetId === null && boardFrameIndexes.length > 0) {
+      for (const comment of all) {
+        if (comment.parentCommentId) continue;
+        if (
+          boardFrameIndexes.some(
+            (index) =>
+              anchorOnFrame(comment.anchor, index).status === "on-frame",
+          )
+        ) {
+          drawnOnAFrame.add(comment.threadId);
+        }
+      }
+    }
     if (targetId !== null && frameIndex) {
       for (const comment of all) {
         if (comment.targetId === targetId || comment.parentCommentId) continue;
@@ -1380,6 +1404,7 @@ export function ReviewCanvasPins({
           if (anchor) {
             return [comment.parentCommentId ? comment : { ...comment, anchor }];
           }
+          if (drawnOnAFrame.has(comment.threadId)) return [];
           const own =
             targetId === null
               ? comment.targetId === null ||
@@ -1389,7 +1414,13 @@ export function ReviewCanvasPins({
         }),
       ),
     };
-  }, [comments.data?.comments, coveredTargets, frameIndex, targetId]);
+  }, [
+    boardFrameIndexes,
+    comments.data?.comments,
+    coveredTargets,
+    frameIndex,
+    targetId,
+  ]);
   const discussion = comments.data?.discussion;
   const normalizedCurrentUserEmail =
     currentUserEmail?.trim().toLowerCase() || null;

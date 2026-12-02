@@ -3855,6 +3855,37 @@ describe("ReviewCanvasPins persisted thread popover", () => {
       expect(hidden()).toBe("designEditor.pinsNotShown");
     });
 
+    it("keeps the board from drawing a second copy of a pin a frame already shows", async () => {
+      reviewComments = [interactPin()];
+      const renderBoard = async () => {
+        await act(async () => {
+          root.render(
+            <FramePinSourcesContext.Provider
+              value={{ "frame-1": { card: { anchor: location } } }}
+            >
+              <ReviewCanvasPins
+                active={false}
+                onClose={vi.fn()}
+                canvasSelector=".review-test-canvas"
+                resourceType="design"
+                resourceId="design-1"
+                targetId={null}
+                canPost
+                canResolve
+              />
+            </FramePinSourcesContext.Provider>,
+          );
+        });
+      };
+      await renderBoard();
+      expect(pins()).toBe(0);
+      reviewComments = [
+        interactPin({ sourceAnchor: { ...location, line: 99 } }),
+      ];
+      await renderBoard();
+      expect(pins()).toBe(1);
+    });
+
     it("shows nothing from Interact on a frame with no captured elements", async () => {
       reviewComments = [interactPin()];
       await act(async () => {

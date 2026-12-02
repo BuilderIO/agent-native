@@ -43,9 +43,8 @@ export function anchorOnFrame(
     index.byLocation.get(
       locationKey(wanted.file, wanted.line, wanted.column),
     ) ?? [];
-  const own = matches.find((match) => match.nodeId === parsed.nodeId);
   const only = matches.length === 1 ? matches[0] : undefined;
-  const match = own ?? (only && only.copies <= 1 ? only : undefined);
+  const match = only && only.copies <= 1 ? only : undefined;
   if (!match) return { status: "missing" };
   return {
     status: "on-frame",

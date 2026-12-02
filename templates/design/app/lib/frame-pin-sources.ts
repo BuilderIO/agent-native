@@ -13,3 +13,7 @@ export function useFrameElements(
   const byFrame = useContext(FramePinSourcesContext);
   return frameId === null ? undefined : byFrame[frameId];
 }
+
+export function useAllFrameElements(): FrameElements {
+  return useContext(FramePinSourcesContext);
+}

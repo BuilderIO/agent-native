@@ -38,13 +38,13 @@ describe("anchorOnFrame", () => {
     ).toBe("unrelated");
   });
 
-  it("won't guess between copies, unless the pin's own element is one of them", () => {
+  it("won't guess between copies, even when the pin's element id coincides with one", () => {
     const shared = indexFrameElements({
       a: { anchor: at(12) },
       b: { anchor: at(12) },
     });
     expect(anchorOnFrame(pin("capture-1"), shared).status).toBe("missing");
-    expect(anchorOnFrame(pin("b"), shared).status).toBe("on-frame");
+    expect(anchorOnFrame(pin("b"), shared).status).toBe("missing");
     const repeated = indexFrameElements({ a: { anchor: at(12), copies: 3 } });
     expect(anchorOnFrame(pin("capture-1"), repeated).status).toBe("missing");
   });
