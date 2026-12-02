@@ -16,7 +16,13 @@ const baseHtml =
 const editedHtml = baseHtml.replace("red", "blue");
 const anchor = { file: "src/Card.tsx", line: 1, column: 1 };
 const baselines = {
-  baselines: { f1: { html: baseHtml, elements: { a: { anchor } } } },
+  baselines: {
+    f1: {
+      html: baseHtml,
+      capturedAt: new Date(Date.now() - 5000).toISOString(),
+      elements: { a: { anchor } },
+    },
+  },
 };
 
 vi.mock("@agent-native/core/client/hooks", () => ({
