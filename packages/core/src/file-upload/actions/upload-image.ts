@@ -321,9 +321,9 @@ function isLegacyStagedDeleteRetry(
   row: { updatedAt: number },
 ): boolean {
   if (!Number.isFinite(row.updatedAt)) {
-    throw new Error(
-      "Stored image upload receipt has an unreadable updatedAt timestamp.",
-    );
+    fail("Stored image upload receipt has an unreadable updatedAt timestamp.", {
+      statusCode: 500,
+    });
   }
   return (
     receipt.expiresAt - row.updatedAt < LEGACY_STAGED_RETRY_MAX_LIFETIME_MS
