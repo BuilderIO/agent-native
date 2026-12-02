@@ -224,6 +224,23 @@ describe("calculateCost pricing tiers", () => {
     expect(write).toBeGreaterThan(fresh);
   });
 
+  it("prices the current picker models from their providers' rates", () => {
+    const perMillion = (model: string) => [
+      calculateCost(1_000_000, 0, model),
+      calculateCost(0, 1_000_000, model),
+    ];
+    expect(perMillion("gemini-4-hydrogen")).toEqual([15_000, 75_000]);
+    expect(perMillion("google/gemini-4-neon")).toEqual([30_000, 150_000]);
+    expect(perMillion("gemini-4-argon")).toEqual([40_000, 200_000]);
+    expect(perMillion("gemini-4-carbon")).toEqual([40_000, 200_000]);
+    expect(perMillion("gpt-6-2-sol")).toEqual([20_000, 100_000]);
+    expect(perMillion("gpt-6.2-astra")).toEqual([80_000, 400_000]);
+    expect(perMillion("gpt-6-1-terra")).toEqual([10_000, 50_000]);
+    expect(perMillion("gpt-6-luna")).toEqual([1_000, 5_000]);
+    expect(perMillion("claude-fable-5-2")).toEqual([80_000, 400_000]);
+    expect(perMillion("claude-fable-5-1")).toEqual([100_000, 500_000]);
+  });
+
   it("never credits the bill when cache counts exceed the prompt", () => {
     expect(
       calculateCost(3, 0, "claude-sonnet-4-5", 36_734, 5_701),
