@@ -3,6 +3,11 @@
   "version": "0.237.0",
   "description": "Themable design tokens, brand color generation, and component CSS for Agent-Native apps.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BuilderIO/agent-native",
+    "directory": "packages/design-system"
+  },
   "files": [
     "css",
     "dist",
