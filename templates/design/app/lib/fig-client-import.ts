@@ -234,14 +234,38 @@ export function browserImageUploader(
   return async ({ data, filename, mimeType }) => {
     events.onStart?.();
     const idempotencyKey = `${importId}:${filename}`;
-    const uploaded = await callWithOneRetry<{ url?: string } | null>(
-      "upload-image",
-      {
-        data: `data:${mimeType};base64,${bytesToBase64(data)}`,
-        filename,
-        idempotencyKey,
-      },
-    );
+    let uploaded: { url?: string } | null;
+    try {
+      uploaded = await callWithOneRetry<{ url?: string } | null>(
+        "upload-image",
+        {
+          data: `data:${mimeType};base64,${bytesToBase64(data)}`,
+          filename,
+          idempotencyKey,
+        },
+      );
+    } catch (uploadError) {
+      // Lost responses can hide a write that landed, and no cleanup handle
+      // exists yet. `deleted: false` means the delete is queued on the
+      // in-flight upload, so only a rejected cleanup is a second failure.
+      try {
+        await callWithOneRetry("upload-image", {
+          idempotencyKey,
+          cleanup: "delete",
+        });
+      } catch (cleanupError) {
+        const uploadMessage =
+          uploadError instanceof Error
+            ? uploadError.message
+            : String(uploadError);
+        throw new AggregateError(
+          [uploadError, cleanupError],
+          `${uploadMessage} Storage cleanup for the failed upload also failed.`,
+          { cause: uploadError },
+        );
+      }
+      throw uploadError;
+    }
     events.onUploaded?.();
     if (!uploaded?.url) return null;
     return {
