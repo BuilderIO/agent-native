@@ -295,7 +295,13 @@ describe("importFigInBrowser", () => {
         return acceptFrames(input);
       });
 
-      await importFigInBrowser({ designId: "design-1", file });
+      const result = importFigInBrowser({ designId: "design-1", file });
+
+      await expect(result).rejects.toBeInstanceOf(FigClientImportError);
+      await expect(result).rejects.toMatchObject({
+        message: expect.stringContaining("1 embedded image was omitted"),
+        remoteMutationStarted: true,
+      });
 
       const calls = uploadCalls();
       expect(calls).toHaveLength(3);
