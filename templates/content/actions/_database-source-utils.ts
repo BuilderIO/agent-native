@@ -151,6 +151,7 @@ import {
   withBuilderCmsEditConflicts,
 } from "./_builder-cms-unpublished-changes.js";
 import {
+  builderCmsWriteModeConfirmed,
   builderCmsWriteSettingsFromJson,
   mergeBuilderCmsWriteSettingsIntoJson,
 } from "./_builder-cms-write-settings.js";
@@ -256,6 +257,7 @@ type SourceMetadataRecord = {
   pushModeLabel?: string | null;
   pushModeDescription?: string | null;
   writeMode?: ContentDatabaseSource["metadata"]["writeMode"];
+  writeModeModel?: string | null;
   allowPublicationTransitions?: boolean;
   notes?: string | null;
   readMode?: string | null;
@@ -363,6 +365,7 @@ export async function mutateContentDatabaseSourceMetadata(args: {
       .where(
         and(
           eq(schema.contentDatabaseSources.id, args.sourceId),
+          eq(schema.contentDatabaseSources.sourceTable, current.sourceTable),
           eq(
             schema.contentDatabaseSources.capabilitiesJson,
             current.capabilitiesJson,
@@ -999,7 +1002,7 @@ function maxRisk(
 function stagedPublicationTransitionForRow(args: {
   source: Pick<
     ContentDatabaseSourceRowDb,
-    "sourceType" | "capabilitiesJson" | "metadataJson"
+    "sourceType" | "sourceTable" | "capabilitiesJson" | "metadataJson"
   >;
   row:
     | Pick<ContentDatabaseSourceRecordRowDb, "sourceValuesJson">
@@ -6349,14 +6352,18 @@ async function loadSourceSnapshot(
     ),
   ];
   const metadata = parseObject<SourceMetadataRecord>(source.metadataJson) ?? {};
-  const normalizedWriteMode =
-    metadata.writeMode === "read_only" ||
-    metadata.writeMode === "stage_only" ||
-    metadata.writeMode === "publish_updates"
+  const sourceType = normalizeSourceType(source.sourceType);
+  const writeModeUnconfirmed =
+    sourceType === "builder-cms" &&
+    !builderCmsWriteModeConfirmed(source.sourceTable, metadata);
+  const normalizedWriteMode = writeModeUnconfirmed
+    ? "read_only"
+    : metadata.writeMode === "read_only" ||
+        metadata.writeMode === "stage_only" ||
+        metadata.writeMode === "publish_updates"
       ? metadata.writeMode
       : undefined;
   const capabilities = normalizeCapabilities(source.capabilitiesJson);
-  const sourceType = normalizeSourceType(source.sourceType);
   if (sourceType === LOCAL_FOLDER_SOURCE_TYPE) {
     capabilities.liveWritesEnabled =
       metadata.liveBridgeEnabled === true &&
@@ -6397,12 +6404,16 @@ async function loadSourceSnapshot(
       primaryKey: metadata.primaryKey ?? "id",
       titleField: metadata.titleField ?? "title",
       naturalKeyField: metadata.naturalKeyField ?? null,
-      pushMode: metadata.pushMode ?? "none",
-      pushModeLabel: metadata.pushModeLabel ?? null,
-      pushModeDescription: metadata.pushModeDescription ?? null,
+      pushMode: writeModeUnconfirmed ? "none" : (metadata.pushMode ?? "none"),
+      pushModeLabel: writeModeUnconfirmed
+        ? null
+        : (metadata.pushModeLabel ?? null),
+      pushModeDescription: writeModeUnconfirmed
+        ? null
+        : (metadata.pushModeDescription ?? null),
       writeMode: normalizedWriteMode,
       allowPublicationTransitions:
-        metadata.allowPublicationTransitions === true,
+        !writeModeUnconfirmed && metadata.allowPublicationTransitions === true,
       notes: metadata.notes ?? null,
       readMode: metadata.readMode ?? null,
       connectionId: metadata.connectionId ?? null,
@@ -9890,11 +9901,18 @@ export async function updateBuilderCmsSourceReadMetadata(args: {
         capabilitiesJson: schema.contentDatabaseSources.capabilitiesJson,
         metadataJson: schema.contentDatabaseSources.metadataJson,
         lastSourceUpdatedAt: schema.contentDatabaseSources.lastSourceUpdatedAt,
+        sourceTable: schema.contentDatabaseSources.sourceTable,
       })
       .from(schema.contentDatabaseSources)
       .where(eq(schema.contentDatabaseSources.id, args.sourceId))
       .limit(1);
     if (!currentSource) throw new Error("Builder source not found.");
+    if (currentSource.sourceTable !== args.sourceTable) {
+      fail(
+        "Builder source now reads a different model; this read is out of date.",
+        { errorCode: "builder_source_model_changed", statusCode: 409 },
+      );
+    }
     const currentMetadata = parseObject<SourceMetadataRecord>(
       currentSource.metadataJson,
     );
@@ -9954,6 +9972,7 @@ export async function updateBuilderCmsSourceReadMetadata(args: {
       .where(
         and(
           eq(schema.contentDatabaseSources.id, args.sourceId),
+          eq(schema.contentDatabaseSources.sourceTable, args.sourceTable),
           currentSource.metadataJson === null
             ? isNull(schema.contentDatabaseSources.metadataJson)
             : eq(

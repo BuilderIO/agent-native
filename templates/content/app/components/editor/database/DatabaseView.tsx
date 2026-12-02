@@ -52,6 +52,7 @@ import {
   type DocumentPropertyType,
   type DocumentPropertyValue,
   DATABASE_ROW_BATCH_LIMIT,
+  isBuilderCmsWritableModel,
 } from "@shared/api";
 import { contentRecentHref } from "@shared/content-personal-navigation";
 import { contentDatabaseFormQuestions } from "@shared/database-form";
@@ -635,6 +636,7 @@ export type PersonalDatabaseViewOverrides =
 
 type BuilderSourceWriteSettingsInput = {
   sourceId: string;
+  expectedSourceTable: string;
   writeMode: ContentDatabaseSourceWriteMode;
   allowPublicationTransitions?: boolean;
 };
@@ -4703,6 +4705,7 @@ function DatabaseTable({
           const request = {
             documentId: document.id,
             sourceId: settings.sourceId,
+            expectedSourceTable: settings.expectedSourceTable,
             writeMode: settings.writeMode,
             allowPublicationTransitions:
               settings.writeMode === "publish_updates" &&
@@ -9899,7 +9902,7 @@ export function builderMissingRequiredFields(
 ) {
   if (
     source?.sourceType !== "builder-cms" ||
-    source.sourceTable !== "agent-native-blog-article-test"
+    !isBuilderCmsWritableModel(source.sourceTable)
   ) {
     return [];
   }
