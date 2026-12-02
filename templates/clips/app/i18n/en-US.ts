@@ -595,6 +595,11 @@ const messages = {
       "This takes it out of the transcript and rebuilds the summary, action items, and Clip description, even if you wrote that description yourself. A generated title is rebuilt too; one you chose stays. Any chapters are deleted too.",
     couldNotRemoveEarlierAudio: "Couldn't remove earlier audio",
     generateNotesFailed: "Couldn't generate summary. Try again.",
+    notesSetupTitle: "Connect Builder.io to generate the summary",
+    notesSetupDescription:
+      "Clips writes the summary and action items from your transcript with Builder.io, which includes free credits.",
+    notesBuilderFailed:
+      "Builder.io is connected, but it didn't send back a summary. Try again.",
     attendee_one: "{{count}} attendee",
     attendee_other: "{{count}} attendees",
     joinCall: "Join call",
