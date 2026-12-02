@@ -31,13 +31,19 @@ describe("upgradeBuilderModelAlias", () => {
         "gpt-6.1-sol",
         BUILDER_MODEL_CONFIG.supportedModels,
       ),
-    ).toBe("gpt-6-1-sol");
+    ).toBe("gpt-6-2-sol");
     expect(
       upgradeBuilderModelAlias(
         "gemini-3-7-flash",
         BUILDER_MODEL_CONFIG.supportedModels,
       ),
-    ).toBe("gemini-3-8-flash");
+    ).toBe("gemini-4-hydrogen");
+    expect(
+      upgradeBuilderModelAlias(
+        "gemini-3-1-pro",
+        BUILDER_MODEL_CONFIG.supportedModels,
+      ),
+    ).toBe("gemini-4-argon");
   });
 
   it("leaves an alias unchanged when its replacement is unavailable", () => {
@@ -191,7 +197,10 @@ describe("normalizeModelForEngine", () => {
       "gpt-6-luna",
     );
     expect(normalizeModelForEngine(builderEngine, "gpt-6.1-sol")).toBe(
-      "gpt-6-1-sol",
+      "gpt-6-2-sol",
+    );
+    expect(normalizeModelForEngine(builderEngine, "gemini-3-8-flash")).toBe(
+      "gemini-4-hydrogen",
     );
     expect(normalizeModelForEngine(builderEngine, "totally-removed")).toBe(
       BUILDER_MODEL_CONFIG.defaultModel,

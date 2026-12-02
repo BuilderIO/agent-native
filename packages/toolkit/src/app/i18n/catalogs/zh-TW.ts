@@ -3422,8 +3422,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.modelDescription.auto": "使用預設模型",
   "composer.modelDescription.claude-opus-5-5":
     "最強的 Claude 模型，適合複雜工作",
-  "composer.modelDescription.gpt-6-1-sol": "最強的 GPT 模型，適合複雜推理",
-  "composer.modelDescription.gemini-3-1-pro":
+  "composer.modelDescription.gpt-6-2-sol": "最強的 GPT 模型，適合複雜推理",
+  "composer.modelDescription.gemini-4-carbon":
     "最強的 Gemini 模型，適合複雜工作",
   "composer.modelDescription.claude-sonnet-5-5": "速度與能力均衡，適合日常工作",
   "composer.modelDescription.gpt-5-6-terra":
@@ -3432,7 +3432,7 @@ const messages: ToolkitAgentChatTranslation = {
     "最快的 Claude 模型，適合快速任務",
   "composer.modelDescription.gpt-6-luna":
     "快速、低成本的 GPT 模型，適合日常任務",
-  "composer.modelDescription.gemini-3-8-flash":
+  "composer.modelDescription.gemini-4-hydrogen":
     "快速的 Gemini 模型，適合日常任務",
   "composer.modelDescription.gpt-5-4-mini": "小型低成本 GPT 模型",
   "composer.modelDescription.gpt-5-1-codex-mini":
