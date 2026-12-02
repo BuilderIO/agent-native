@@ -4,6 +4,7 @@ import {
   ActionContractError,
   type ActionRunContext,
 } from "@agent-native/core/action";
+import { recordChange } from "@agent-native/core/server";
 import { assertAccess, ForbiddenError } from "@agent-native/core/sharing";
 import { and, eq, inArray, isNull } from "drizzle-orm";
 
@@ -15,6 +16,7 @@ import {
 } from "../../shared/page-links-in-body.js";
 import { connectedWikiLinkEdits } from "../../shared/wiki-link-connect.js";
 import { getDb, schema } from "../db/index.js";
+import { documentChangeResource } from "./document-change-resource.js";
 import { documentRevisionToken } from "./document-revision.js";
 import { firstRow } from "./first-row.js";
 import { existingWikiPages } from "./wiki-link-targets.js";
@@ -26,6 +28,26 @@ const PAGE_HREF_PREFIX = "/page/";
 export interface ConnectedWikiLinksReport {
   pages: number;
   links: number;
+}
+
+// The calling action's change event names only the page that arrived, so an
+// editor open on a page whose links just connected would never hear of it.
+// Tell everyone who can read that page, as an edit-document on it would.
+function announceConnectedPage(documentId: string, actor: string): void {
+  try {
+    recordChange({
+      source: "action",
+      type: "change",
+      key: "edit-document",
+      owner: actor,
+      ...documentChangeResource(documentId),
+    });
+  } catch (error) {
+    console.warn(
+      `Could not announce connected links in Content page ${documentId}.`,
+      error,
+    );
+  }
 }
 
 export async function connectWikiLinksTo(input: {
@@ -177,6 +199,7 @@ async function connect(
       if (!result.applied) continue;
       report.pages += 1;
       report.links += connected.links;
+      announceConnectedPage(documentId, actor);
     } catch (error) {
       if (
         error instanceof ForbiddenError ||

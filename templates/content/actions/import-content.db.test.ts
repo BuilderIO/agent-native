@@ -141,6 +141,13 @@ vi.mock("@agent-native/core/extensions/url-safety", async (importOriginal) => ({
   ...(await importOriginal()),
   ssrfSafeFetch: signedFiles.fetch,
 }));
+const recordChangeSpy = vi.hoisted(() => vi.fn());
+vi.mock("@agent-native/core/server", async (importOriginal) => {
+  const original =
+    await importOriginal<typeof import("@agent-native/core/server")>();
+  recordChangeSpy.mockImplementation(original.recordChange);
+  return { ...original, recordChange: recordChangeSpy };
+});
 vi.mock("@agent-native/creative-context/server", async (importOriginal) => ({
   ...(await importOriginal<
     typeof import("@agent-native/creative-context/server")
@@ -1779,6 +1786,7 @@ describe("wiki links", () => {
       "[Arrives later](/wiki/Arrives%20later)",
     );
 
+    recordChangeSpy.mockClear();
     const created = await asOwner(() =>
       createDocument.run(
         { title: "Arrives later", parentId: PARENT_ID },
@@ -1787,6 +1795,15 @@ describe("wiki links", () => {
     );
     expect(await bodyOf(waitingId)).toContain(
       `[Arrives later](/page/${created.id})`,
+    );
+    // An editor open on the waiting page hears of it, as of an edit there.
+    expect(recordChangeSpy).toHaveBeenCalledWith(
+      expect.objectContaining({
+        source: "action",
+        key: "edit-document",
+        resourceType: "document",
+        resourceId: waitingId,
+      }),
     );
 
     const draft = await asOwner(() =>
