@@ -9,7 +9,8 @@
   "doctor": {
     "failOnBuild": false,
     "dbToolScopingDenylist": {
-      "design_app_runs": "Agent run history per design, read only through the design's access check; it holds no owner of its own."
+      "design_app_runs": "Agent run history per design, read only through the design's access check; it holds no owner of its own.",
+      "design_app_previews": "Frozen preview copies per design, opened only through the design's invite check; it holds no owner of its own."
     }
   }
 }

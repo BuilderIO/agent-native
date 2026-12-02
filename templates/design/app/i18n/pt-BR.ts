@@ -2758,6 +2758,13 @@ export default {
     teamDesign: "Equipe - Design",
     visualEdit: "Edicao visual - Design",
   },
+  appPreview: {
+    desktopOnly: "Melhor visualizado no computador",
+    starting: "Iniciando o app",
+    inviteRequired: "Você precisa de um convite para abrir esta prévia",
+    failed: "Não foi possível abrir esta prévia",
+    frameTitle: "Prévia do app",
+  },
   review: {
     comments: "Comentários",
     commentsTab: "Comentários · {{count}}",

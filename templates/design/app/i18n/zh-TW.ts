@@ -130,6 +130,13 @@ export default {
     notFoundSignIn: "登入",
     notFoundBackToDesigns: "返回設計",
   },
+  appPreview: {
+    desktopOnly: "建議在桌面版檢視",
+    starting: "正在啟動應用程式",
+    inviteRequired: "你需要受邀才能開啟此預覽",
+    failed: "無法開啟此預覽",
+    frameTitle: "應用程式預覽",
+  },
   review: {
     comments: "評論",
     commentsTab: "評論 · {{count}}",

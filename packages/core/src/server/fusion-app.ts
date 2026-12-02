@@ -47,7 +47,14 @@ export interface FusionBranchRef {
 export interface EnsureFusionContainerResult {
   status: "ready" | "provisioning" | "error";
   url?: string;
-  message?: string;
+  /**
+   * Set when the project requires a preview session: the caller sends it as
+   * `X-Builder-App-Session` on the preview's status-v2 poll so the browser
+   * gets the cookie, and asks again before `expiresAt` (epoch ms).
+   */
+  appSession?: string | undefined;
+  expiresAt?: number | undefined;
+  message?: string | undefined;
   /**
    * For an error: whether the container reported it failed (`container`), or
    * the request to Builder failed (`request`, e.g. this caller's credentials
@@ -272,6 +279,8 @@ export async function ensureFusionContainer(
   const timer = setTimeout(() => controller.abort(), timeoutMs);
 
   let readyUrl: string | undefined;
+  let appSession: string | undefined;
+  let expiresAt: number | undefined;
   let lastMessage: string | undefined;
   let errorMessage: string | undefined;
 
@@ -305,6 +314,8 @@ export async function ensureFusionContainer(
       if (message) lastMessage = message;
       const url = asString(chunk.url);
       if (url) readyUrl = url;
+      appSession = asString(chunk.appSession) ?? appSession;
+      if (typeof chunk.expiresAt === "number") expiresAt = chunk.expiresAt;
       const state = asString(chunk.state) ?? asString(chunk.type);
       if (state === "error" || state === "init-error") {
         errorMessage = message ?? "Container provisioning failed";
@@ -333,7 +344,15 @@ export async function ensureFusionContainer(
   if (errorMessage) {
     return { status: "error", errorSource: "container", message: errorMessage };
   }
-  if (readyUrl) return { status: "ready", url: readyUrl, message: lastMessage };
+  if (readyUrl) {
+    return {
+      status: "ready",
+      url: readyUrl,
+      message: lastMessage,
+      appSession,
+      expiresAt,
+    };
+  }
   return { status: "provisioning", message: lastMessage };
 }
 
@@ -629,7 +648,7 @@ function requireString(value: unknown, what: string): string {
 
 async function getFusionBranch(
   ref: FusionBranchRef,
-): Promise<{ id: string; gitBranch: string }> {
+): Promise<{ id: string; gitBranch: string; commit?: string | undefined }> {
   const result = await fusionJsonRequest(
     `/projects/${encodeURIComponent(ref.projectId)}/branches/${encodeURIComponent(ref.branchName)}`,
     "builder:projects:read",
@@ -639,6 +658,7 @@ async function getFusionBranch(
   return {
     id: requireString(branch.id, "the branch id"),
     gitBranch: asString(branch.gitAiBranch) ?? ref.branchName,
+    commit: asString(branch.lastCommitHash),
   };
 }
 
@@ -672,9 +692,16 @@ export async function createFusionProject(args: {
   };
 }
 
-/** A new draft branched from the project's `main`. */
+/**
+ * A new draft branched from the project's `main`, or, with `checkoutCommit`,
+ * a copy pinned to that commit of `checkoutBranch`.
+ */
 export async function createFusionBranch(args: {
   projectId: string;
+  checkoutBranch?: string;
+  checkoutCommit?: string;
+  hidden?: boolean;
+  metadata?: Record<string, unknown>;
 }): Promise<FusionBranchRef & { branchId: string }> {
   const auth = await resolveFusionAuth("builder:projects:write");
   const response = await fetch(
@@ -687,7 +714,10 @@ export async function createFusionBranch(args: {
       },
       body: JSON.stringify({
         projectId: args.projectId,
-        checkoutBranch: FUSION_MAIN_BRANCH,
+        checkoutBranch: args.checkoutBranch ?? FUSION_MAIN_BRANCH,
+        checkoutCommit: args.checkoutCommit,
+        hidden: args.hidden,
+        metadata: args.metadata,
         actor: "agent-native",
       }),
     },
@@ -730,6 +760,45 @@ export async function abortFusionBranchRun(
   );
   const reason = asString(result.reason);
   return { aborted: result.aborted === true, ...(reason ? { reason } : {}) };
+}
+
+/**
+ * A hidden copy of a draft frozen at its current commit. The draft is pushed
+ * first, because the copy's pod clones the remote and a commit that was never
+ * pushed would not be there to check out.
+ */
+export async function createFusionPreviewBranch(
+  draft: FusionBranchRef,
+  metadata: Record<string, unknown>,
+): Promise<
+  FusionBranchRef & {
+    branchId: string;
+    commit: string;
+    commitConfirmed: boolean;
+  }
+> {
+  const pushed = await pushFusionBranch(draft);
+  if (pushed.success !== true) {
+    throw new Error(
+      asString(pushed.reason) ?? "Fusion could not save the draft to share it",
+    );
+  }
+  const { gitBranch, commit } = await getFusionBranch(draft);
+  if (!commit || !/^[0-9a-f]{40}$/.test(commit)) {
+    throw new Error("Fusion did not return one commit for the draft");
+  }
+  const preview = await createFusionBranch({
+    projectId: draft.projectId,
+    checkoutBranch: gitBranch,
+    checkoutCommit: commit,
+    hidden: true,
+    metadata,
+  });
+  const pinned = (await getFusionBranch(preview)).commit;
+  if (pinned !== undefined && pinned !== commit) {
+    throw new Error("The preview copy is not at the commit being shared");
+  }
+  return { ...preview, commit, commitConfirmed: pinned === commit };
 }
 
 export async function archiveFusionBranch(branchId: string): Promise<void> {

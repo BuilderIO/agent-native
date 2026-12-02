@@ -2630,6 +2630,13 @@ export default {
     teamDesign: "团队 - Design",
     visualEdit: "视觉编辑 - Design",
   },
+  appPreview: {
+    desktopOnly: "建议在桌面端查看",
+    starting: "正在启动应用",
+    inviteRequired: "你需要受邀才能打开此预览",
+    failed: "无法打开此预览",
+    frameTitle: "应用预览",
+  },
   review: {
     comments: "评论",
     commentsTab: "评论 · {{count}}",

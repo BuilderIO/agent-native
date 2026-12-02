@@ -2779,6 +2779,13 @@ export default {
     teamDesign: "Équipe - Design",
     visualEdit: "Edition visuelle - Design",
   },
+  appPreview: {
+    desktopOnly: "Mieux vu sur ordinateur",
+    starting: "Démarrage de l'app",
+    inviteRequired: "Vous avez besoin d'une invitation pour ouvrir cet aperçu",
+    failed: "Impossible d'ouvrir cet aperçu",
+    frameTitle: "Aperçu de l'app",
+  },
   review: {
     comments: "Commentaires",
     commentsTab: "Commentaires · {{count}}",

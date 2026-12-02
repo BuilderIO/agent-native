@@ -709,6 +709,21 @@ CREATE INDEX IF NOT EXISTS design_motion_bridge_receipt_challenges_chain_idx
     name: "design-app-runs-undoes-run",
     sql: `ALTER TABLE design_app_runs ADD COLUMN IF NOT EXISTS undoes_run_id TEXT`,
   },
+  {
+    version: 58,
+    name: "design-app-previews",
+    sql: `CREATE TABLE IF NOT EXISTS design_app_previews (
+      id TEXT PRIMARY KEY,
+      design_id TEXT NOT NULL REFERENCES designs(id) ON DELETE CASCADE,
+      project_id TEXT NOT NULL,
+      branch_name TEXT NOT NULL,
+      branch_id TEXT NOT NULL,
+      commit_hash TEXT NOT NULL,
+      created_by TEXT NOT NULL,
+      created_at TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS design_app_previews_design_idx ON design_app_previews (design_id, created_at)`,
+  },
 ];
 
 export const designVisualEditPendingBigintRevisionMigration =
