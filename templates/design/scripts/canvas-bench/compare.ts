@@ -45,6 +45,8 @@ type Bench = {
   numbersValid: boolean;
   injectedJank?: { busyMs: number; everyMs: number } | null;
   breakInput?: boolean;
+  frameTrace?: boolean;
+  startZoomPct?: number | null;
   numbersInvalidReasons?: string[];
   failures?: { run: number; action: string; message: string }[];
   osFocusCheck?: string;
@@ -188,6 +190,16 @@ const assertComparable = (base: Bench, change: Bench) => {
     }
   } else if (base.copies !== change.copies) {
     problems.push(`copies ${base.copies} vs ${change.copies}`);
+  }
+  if ((base.frameTrace ?? false) !== (change.frameTrace ?? false)) {
+    problems.push(
+      `frameTrace ${base.frameTrace ?? false} vs ${change.frameTrace ?? false}: tracing adds overhead, so traced and untraced results cannot be compared`,
+    );
+  }
+  if ((base.startZoomPct ?? null) !== (change.startZoomPct ?? null)) {
+    problems.push(
+      `starting zoom ${base.startZoomPct ?? "default"} vs ${change.startZoomPct ?? "default"}`,
+    );
   }
   if (base.screenCount !== change.screenCount) {
     problems.push(`screenCount ${base.screenCount} vs ${change.screenCount}`);
