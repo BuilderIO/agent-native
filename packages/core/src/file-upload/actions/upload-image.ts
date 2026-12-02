@@ -307,6 +307,16 @@ async function settleUploadReceipt(
   return { idempotencyKey, deleted: false };
 }
 
+// Before failed deletes moved to `deleting`, they were requeued as `staged`
+// with a retry-delay expiry; a normal staged receipt is written with the full
+// staged TTL. The stored lifetime tells the two apart without a wall clock.
+function isLegacyStagedDeleteRetry(
+  receipt: UploadReceipt,
+  row: { updatedAt: number },
+): boolean {
+  return receipt.expiresAt - row.updatedAt < UPLOAD_RECEIPT_STAGED_TTL_MS / 2;
+}
+
 function receiptBelongsToRequest(receipt: UploadReceipt): boolean {
   const owner = requestReceiptOwner();
   return (
@@ -409,7 +419,10 @@ export async function runUploadReceiptCleanupOnce(options?: {
       failed += 1;
       continue;
     }
-    if (receipt.status === "staged") {
+    if (
+      receipt.status === "staged" &&
+      !isLegacyStagedDeleteRetry(receipt, row)
+    ) {
       if (
         await appStateCompareAndSet(row.sessionId, row.key, row.value, {
           ...receipt,

@@ -301,6 +301,7 @@ describe("upload-image idempotency receipts", () => {
       {
         key: "file-upload-receipt:fig-import:image-1",
         sessionId: "owner@example.com",
+        updatedAt: now - 1 - 24 * 60 * 60 * 1000,
         value: {
           expiresAt: now - 1,
           filename: "figma-image.png",
@@ -324,6 +325,47 @@ describe("upload-image idempotency receipts", () => {
         status: "committed",
         expiresAt: now + 24 * 60 * 60 * 1000,
       }),
+    );
+  });
+
+  it("retries the provider delete for a legacy staged receipt requeued with the retry delay", async () => {
+    const now = Date.now();
+    const retryDelayMs = 15 * 60 * 1000;
+    mocks.appStateListByKeyPrefix.mockResolvedValue([
+      {
+        key: "file-upload-receipt:fig-import:image-1",
+        sessionId: "owner@example.com",
+        updatedAt: now - 1 - retryDelayMs,
+        value: {
+          expiresAt: now - 1,
+          filename: "figma-image.png",
+          id: "asset-1",
+          provider: "builder",
+          status: "staged",
+          url: "https://cdn.builder.io/asset-1.png",
+        },
+      },
+    ]);
+    mocks.deleteUploadedFile.mockResolvedValue(true);
+
+    await expect(
+      runUploadReceiptCleanupOnce({ force: true, now }),
+    ).resolves.toMatchObject({
+      deleted: 1,
+      failed: 0,
+      released: 0,
+      scanned: 1,
+    });
+
+    expect(mocks.deleteUploadedFile).toHaveBeenCalledWith("builder", {
+      id: "asset-1",
+      url: "https://cdn.builder.io/asset-1.png",
+    });
+    expect(mocks.appStateCompareAndSet).toHaveBeenLastCalledWith(
+      "owner@example.com",
+      "file-upload-receipt:fig-import:image-1",
+      expect.objectContaining({ status: "deleting" }),
+      null,
     );
   });
 
