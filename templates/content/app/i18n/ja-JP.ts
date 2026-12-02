@@ -1379,6 +1379,8 @@ const editor = {
     orgLinkCanView: "組織内のリンクを知っている人は誰でも閲覧できます",
     pin: "固定",
     unpin: "固定解除",
+    fullWidth: "全幅",
+    fullWidthUpdateFailed: "ページの幅を変更できませんでした。",
     printDialogOpened: "印刷ダイアログが開いた",
     printDialogOpenedDescription:
       "[PDF として保存] を選択してエクスポートを完了します。",

@@ -531,6 +531,30 @@
   min-height: 0;
 }
 
+@property --content-table-reach {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@container page (min-width: 48rem) {
+  [data-content-page-body]:not([data-full-width]):not([data-review-margin]) {
+    --content-table-reach: calc((100cqw - 48rem) / 2 + 3rem);
+  }
+}
+
+[data-content-page-body]
+  .content-editor
+  > *
+  > .plan-block-node:is(
+    [data-block-type="inline-database"],
+    [data-block-type="linked-collection"]
+  )
+  [data-content-table-surface] {
+  max-width: none;
+  margin-inline-end: calc(-1 * var(--content-table-reach));
+}
+
 /* A new page's starting points float over its empty body, so the whole body
    still takes a click to start writing and nothing moves when they go. */
 .content-new-page-body {

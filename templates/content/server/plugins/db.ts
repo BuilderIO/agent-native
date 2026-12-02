@@ -2050,6 +2050,11 @@ export const runContentMigrations = runMigrations(
       CREATE INDEX IF NOT EXISTS content_page_name_key_idx
         ON content_page_names (name_key)`,
     },
+    {
+      version: 152,
+      name: "content-document-full-width",
+      sql: `ALTER TABLE documents ADD COLUMN IF NOT EXISTS full_width INTEGER NOT NULL DEFAULT 0`,
+    },
   ],
   { table: "content_migrations" },
 );

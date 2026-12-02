@@ -1399,6 +1399,8 @@ const editor = {
       "Cualquier persona de su organización que tenga el enlace puede ver",
     pin: "Fijar",
     unpin: "Desfijar",
+    fullWidth: "Ancho completo",
+    fullWidthUpdateFailed: "No se pudo cambiar el ancho de la página.",
     printDialogOpened: "Se abrió el cuadro de diálogo Imprimir",
     printDialogOpenedDescription:
       "Elija Guardar como PDF para finalizar la exportación.",

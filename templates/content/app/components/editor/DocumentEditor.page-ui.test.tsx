@@ -1570,6 +1570,30 @@ describe("the comment margin", () => {
     );
     expect(observed.filter((element) => element === lane)).toHaveLength(1);
   });
+
+  it("keeps collection tables beside the text while it holds comments", async () => {
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+      },
+    );
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(
+      DOMRect.fromRect({ width: 1600, height: 900 }),
+    );
+    await render(surface("page", "page"));
+
+    present(
+      container.querySelector<HTMLElement>("aside[data-comments-flow-lane]"),
+    );
+    expect(
+      present(
+        container.querySelector<HTMLElement>("[data-content-page-body]"),
+      ).hasAttribute("data-review-margin"),
+    ).toBe(true);
+  });
 });
 
 describe("a local file whose page history can't be updated", () => {
