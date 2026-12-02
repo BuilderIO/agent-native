@@ -9,6 +9,11 @@ import {
   resolveSourceEquivalentSelectorResult,
 } from "../../../../shared/source-equivalent-selector";
 import {
+  parseRawModule,
+  TEXT_FROM_DATA_ATTRIBUTE,
+  textInSource,
+} from "./data-bound-text";
+import {
   elementDebugProvenance,
   remapReactElementProvenance,
   type FrameworkDebugProvenance,
@@ -603,6 +608,75 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     });
   }
 
+  function ownTexts(el: Element): string[] {
+    return Array.from(el.childNodes)
+      .filter(function (node) {
+        return node.nodeType === Node.TEXT_NODE;
+      })
+      .map(function (node) {
+        return (node.textContent ?? "").replace(/\s+/g, " ").trim();
+      })
+      .filter(Boolean);
+  }
+
+  async function readSource(file: string): Promise<string> {
+    var res = await fetch(
+      new URL(
+        (file.charAt(0) === "/" ? "/@fs" + file : "/" + file) + "?raw",
+        window.location.origin,
+      ),
+      { signal: AbortSignal.timeout(SOURCE_MAP_WAIT_MS) },
+    );
+    var source = res.ok ? parseRawModule(await res.text()) : null;
+    if (source === null) throw new Error("source-unreadable");
+    return source;
+  }
+
+  async function addDataBoundMarks(
+    elements: Record<string, CapturedElement>,
+    sources: Map<string, Element>,
+    html: string,
+  ): Promise<string> {
+    var files = new Map<string, Promise<string>>();
+    var stamped = html;
+    await Promise.all(
+      Object.entries(elements).map(async function ([nodeId, entry]) {
+        var el = sources.get(nodeId);
+        var texts = el ? ownTexts(el) : [];
+        if (!texts.length) return;
+        var file = entry.anchor.file;
+        var pending = files.get(file) ?? readSource(file);
+        files.set(file, pending);
+        var [read] = await Promise.allSettled([pending]);
+        if (
+          read.status !== "fulfilled" ||
+          texts.every(function (text) {
+            return textInSource(read.value, entry.anchor.line, text);
+          })
+        ) {
+          return;
+        }
+        entry.dataBound = ["text"];
+        var anchorKey =
+          file + ":" + entry.anchor.line + ":" + entry.anchor.column;
+        stamped = stamped.replace(
+          NODE_ID_ATTRIBUTE + '="' + nodeId + '"',
+          function (match) {
+            return (
+              match +
+              " " +
+              TEXT_FROM_DATA_ATTRIBUTE +
+              '="' +
+              anchorKey.replace(/&/g, "&amp;").replace(/"/g, "&quot;") +
+              '"'
+            );
+          },
+        );
+      }),
+    );
+    return stamped;
+  }
+
   function frameLocation(): FrameLocation {
     var url = new URL(window.location.href);
     var state = url.searchParams.get(STATE_PARAM);
@@ -678,6 +752,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
         ? { location: frameLocation(), elements: await codeLocations(sources) }
         : null;
       if (app) addDesignSystemMarks(app.elements, sources);
+      if (app) html = await addDataBoundMarks(app.elements, sources, html);
       if (inlineResources) {
         var inlined = await inlineRuntimeSnapshotResources(
           html,

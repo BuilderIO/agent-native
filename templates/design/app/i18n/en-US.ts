@@ -1415,6 +1415,8 @@ export default {
       switchDescription: "Changes not in the app's code yet: {{count}}.",
       stay: "Stay",
       discard: "Discard",
+      textFromData: "This text comes from data. Ask the agent to change it.",
+      askAgent: "Ask agent",
       turnTitle: "Build your changes before asking the agent?",
       turnDescription: "Changes not in the app's code yet: {{count}}.",
       cancel: "Cancel",

@@ -1496,6 +1496,9 @@ export default {
       switchDescription: "まだアプリのコードにない変更: {{count}} 件。",
       stay: "とどまる",
       discard: "破棄",
+      textFromData:
+        "このテキストはデータから来ています。変更はエージェントに依頼してください。",
+      askAgent: "エージェントに依頼",
       turnTitle: "エージェントに依頼する前に変更をビルドしますか？",
       turnDescription: "アプリのコードにまだ入っていない変更: {{count}} 件。",
       cancel: "キャンセル",

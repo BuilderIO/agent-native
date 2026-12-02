@@ -1439,6 +1439,8 @@ export default {
       switchDescription: "尚未进入应用代码的更改：{{count}} 项。",
       stay: "留下",
       discard: "放弃",
+      textFromData: "此文本来自数据。请让智能体来修改。",
+      askAgent: "询问智能体",
       turnTitle: "询问智能体之前先构建你的更改？",
       turnDescription: "尚未进入应用代码的更改：{{count}} 项。",
       cancel: "取消",

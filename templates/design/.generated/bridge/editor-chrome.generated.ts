@@ -1341,6 +1341,9 @@ export const editorChromeBridgeScript: string = `"use strict";
     };
   }
 
+  // app/components/design/bridge/data-bound-text.ts
+  var TEXT_FROM_DATA_ATTRIBUTE = "data-agent-native-text-from-data";
+
   // ../../node_modules/.pnpm/@jridgewell+sourcemap-codec@1.5.5/node_modules/@jridgewell/sourcemap-codec/dist/sourcemap-codec.mjs
   var comma = ",".charCodeAt(0);
   var semicolon = ";".charCodeAt(0);
@@ -6972,6 +6975,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         runtimeSourceId: runtimeSourceId || void 0,
         repeat: repeatInstanceInfo(el) || void 0,
         hasOwnText: hasOwnTextContent(el),
+        textFromData: el.getAttribute(TEXT_FROM_DATA_ATTRIBUTE) || void 0,
         wholeTextStyleRoot: isWholeTextStyleRoot(el),
         pendingNodeId: pendingNodeId || void 0,
         selector: getSelector(el),
@@ -24074,6 +24078,15 @@ export const editorChromeBridgeScript: string = `"use strict";
               postElementSelect(selectedEl, e);
             }
           }
+        }
+        return;
+      }
+      if (target.closest("[" + TEXT_FROM_DATA_ATTRIBUTE + "]") || target.querySelector("[" + TEXT_FROM_DATA_ATTRIBUTE + "]")) {
+        var dataTextFallback = selectionTargetForHit(target);
+        if (dataTextFallback && !isLayerInteractionBlocked(dataTextFallback)) {
+          selectedEl = dataTextFallback;
+          positionOverlay(selectionOverlay, selectedEl);
+          postElementSelect(selectedEl, e);
         }
         return;
       }

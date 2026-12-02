@@ -1512,6 +1512,9 @@ export default {
         "Änderungen, die noch nicht im Code der App sind: {{count}}.",
       stay: "Bleiben",
       discard: "Verwerfen",
+      textFromData:
+        "Dieser Text stammt aus Daten. Bitte den Agenten, ihn zu ändern.",
+      askAgent: "Agent fragen",
       turnTitle: "Änderungen bauen, bevor du den Agenten fragst?",
       turnDescription:
         "Änderungen, die noch nicht im Code der App sind: {{count}}.",

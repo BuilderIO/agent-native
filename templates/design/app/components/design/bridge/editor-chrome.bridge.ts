@@ -69,6 +69,7 @@ import {
   ROTATE_HANDLE_RADIUS,
   watchOuterHandlePriority,
 } from "../multi-screen/handle-hit-zones";
+import { TEXT_FROM_DATA_ATTRIBUTE } from "./data-bound-text";
 import {
   elementDebugProvenance,
   frameworkDebugProvenance,
@@ -5887,6 +5888,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       runtimeSourceId: runtimeSourceId || undefined,
       repeat: repeatInstanceInfo(el) || undefined,
       hasOwnText: hasOwnTextContent(el),
+      textFromData: el.getAttribute(TEXT_FROM_DATA_ATTRIBUTE) || undefined,
       wholeTextStyleRoot: isWholeTextStyleRoot(el),
       pendingNodeId: pendingNodeId || undefined,
       selector: getSelector(el),
@@ -28839,6 +28841,18 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
             postElementSelect(selectedEl, e);
           }
         }
+      }
+      return;
+    }
+    if (
+      target.closest("[" + TEXT_FROM_DATA_ATTRIBUTE + "]") ||
+      target.querySelector("[" + TEXT_FROM_DATA_ATTRIBUTE + "]")
+    ) {
+      var dataTextFallback = selectionTargetForHit(target);
+      if (dataTextFallback && !isLayerInteractionBlocked(dataTextFallback)) {
+        selectedEl = dataTextFallback;
+        positionOverlay(selectionOverlay, selectedEl);
+        postElementSelect(selectedEl, e);
       }
       return;
     }
