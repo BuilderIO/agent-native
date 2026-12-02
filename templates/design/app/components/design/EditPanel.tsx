@@ -59,6 +59,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Tooltip,
@@ -375,6 +376,11 @@ interface EditPanelProps {
   selectedScreenSource?: ScreenSourceSelection | null;
   sourceLocationUnavailable?: boolean;
   sourceLocationSnapshotFailed?: boolean;
+  appCopies?: {
+    count: number;
+    justThisOne: boolean;
+    onJustThisOneChange: (on: boolean) => void;
+  } | null;
   localhostConnections?: LocalhostConnectionOption[];
   onScreenSourceChange?: (
     screenId: string,
@@ -2105,6 +2111,7 @@ export const EditPanel = memo(function EditPanel({
   selectedScreenSource,
   sourceLocationUnavailable = false,
   sourceLocationSnapshotFailed = false,
+  appCopies,
   localhostConnections,
   onScreenSourceChange,
   onScreenUrlChange,
@@ -2770,6 +2777,22 @@ export const EditPanel = memo(function EditPanel({
                       {
                         "No source locations available for this app." /* i18n-ignore design inspector status */
                       }
+                    </div>
+                  ) : null}
+                  {appCopies && selectedCount <= 1 ? (
+                    <div className="flex items-center justify-between gap-2 border-b border-border/80 px-3 py-2 text-xs">
+                      <span>
+                        {t("designEditor.build.copies", {
+                          count: appCopies.count,
+                        })}
+                      </span>
+                      <label className="flex shrink-0 items-center gap-1.5">
+                        {t("designEditor.build.justThisOne")}
+                        <Switch
+                          checked={appCopies.justThisOne}
+                          onCheckedChange={appCopies.onJustThisOneChange}
+                        />
+                      </label>
                     </div>
                   ) : null}
 

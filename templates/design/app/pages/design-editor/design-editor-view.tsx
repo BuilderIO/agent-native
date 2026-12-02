@@ -1284,6 +1284,19 @@ export function renderDesignEditorView({
   const alignDisabledReason = alignDisabledReasonKey
     ? t(alignDisabledReasonKey)
     : undefined;
+  const copiesFrameId = activeFile?.id;
+  const copiesNodeId = selectedElement?.sourceId;
+  const appCopies =
+    anStudioEnabled &&
+    canEditDesign &&
+    copiesFrameId &&
+    copiesNodeId &&
+    pendingChanges.changes.some(
+      (change) =>
+        change.frameId === copiesFrameId && change.nodeId === copiesNodeId,
+    )
+      ? pendingChanges.copiesOf(copiesFrameId, copiesNodeId)
+      : null;
   const editPanelProps = {
     appFrameOrigin: appFrameOriginFor({
       designId: id,
@@ -1294,6 +1307,18 @@ export function renderDesignEditorView({
       openInInteract: editorModes.openAppFrameInInteract,
       deleteFrame: handleRemoveSelectedScreen,
     }),
+    appCopies:
+      appCopies && copiesFrameId && copiesNodeId
+        ? {
+            ...appCopies,
+            onJustThisOneChange: (on: boolean) => {
+              if (
+                !pendingChanges.setJustThisOne(copiesFrameId, copiesNodeId, on)
+              )
+                toast.error(t("designEditor.build.justThisOneFailed"));
+            },
+          }
+        : null,
     selectedElement,
     textEditingState,
     selectionHidden: activeLayerHidden,

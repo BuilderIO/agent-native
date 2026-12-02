@@ -1469,6 +1469,9 @@ export default {
       cannotDismiss: "Esta alteração não pode ser descartada aqui",
       added: "Adicionado",
       removed: "Removido",
+      copies: "O Build altera todas as {{count}} cópias",
+      justThisOne: "Só este",
+      justThisOneFailed: "Não foi possível alterar esta configuração",
       run: "Executar Build",
       finished: "Build concluído",
       result:

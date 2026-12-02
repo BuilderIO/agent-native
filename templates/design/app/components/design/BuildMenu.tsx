@@ -117,6 +117,11 @@ export function BuildMenu({
                   </>
                 )}
               </span>
+              {change.scope === "all-copies" ? null : (
+                <span className="shrink-0 rounded-sm bg-muted px-1 text-muted-foreground">
+                  {t("designEditor.build.justThisOne")}
+                </span>
+              )}
               <Button
                 variant="ghost"
                 size="icon-xs"

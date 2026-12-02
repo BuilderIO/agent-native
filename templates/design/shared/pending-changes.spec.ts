@@ -1,10 +1,13 @@
 import { describe, expect, it } from "vitest";
 
+import { stripEditorOnlyAttributes } from "./code-layer";
 import {
   changeLanded,
+  copiesOf,
   diffFrameAgainstCapture,
   dismissPendingChange,
   reapplyChange,
+  setJustThisOne,
   type PendingChange,
 } from "./pending-changes";
 
@@ -120,6 +123,55 @@ describe("dismissPendingChange", () => {
         baseline,
       ),
     ).toBeNull();
+  });
+});
+
+describe("copies", () => {
+  const card = (id: string, color: string) =>
+    `<div data-agent-native-node-id="${id}" style="color: ${color}">A</div>`;
+  const cards = {
+    html: `<main>${card("c1", "red")}${card("c2", "red")}</main>`,
+    elements: { c1: { anchor: at(5) }, c2: { anchor: at(5) } },
+  };
+  const edited = `<main>${card("c1", "red")}${card("c2", "blue")}</main>`;
+  const scopes = (html: string) =>
+    diffFrameAgainstCapture({ id: "f1", html }, cards).map((c) => c.scope);
+
+  it("applies an edit to every copy unless the element is marked just this one", () => {
+    expect(scopes(edited)).toEqual(["all-copies"]);
+    const marked = setJustThisOne(edited, "c2", true);
+    expect(scopes(marked ?? "")).toEqual([{ copyIndex: 1 }]);
+    expect(scopes(setJustThisOne(marked ?? "", "c2", false) ?? "")).toEqual([
+      "all-copies",
+    ]);
+  });
+
+  it("keeps all-copies for a unique anchor, an unknown node and a node with no anchor", () => {
+    const unique = {
+      html: cards.html,
+      elements: { c1: { anchor: at(5) }, c2: { anchor: at(6) } },
+    };
+    const marked = setJustThisOne(edited, "c2", true) ?? "";
+    const scopeOf = (capture: Parameters<typeof diffFrameAgainstCapture>[1]) =>
+      diffFrameAgainstCapture({ id: "f1", html: marked }, capture).map(
+        (c) => c.scope,
+      );
+    expect(scopeOf(unique)).toEqual(["all-copies"]);
+    expect(scopeOf({ ...cards, elements: { c1: cards.elements.c1 } })).toEqual(
+      [],
+    );
+    expect(copiesOf(unique.elements, marked, "c2")).toBeNull();
+    expect(copiesOf(cards.elements, marked, "missing")).toBeNull();
+    expect(copiesOf(cards.elements, marked, "c2")).toEqual({
+      count: 2,
+      justThisOne: true,
+    });
+  });
+
+  it("drops the marker when the design is exported", () => {
+    const marked = setJustThisOne(edited, "c2", true) ?? "";
+    expect(marked).toContain("just-this-one");
+    expect(stripEditorOnlyAttributes(marked)).not.toContain("just-this-one");
   });
 });
 

@@ -1485,6 +1485,9 @@ export default {
       cannotDismiss: "Diese Änderung kann hier nicht verworfen werden",
       added: "Hinzugefügt",
       removed: "Entfernt",
+      copies: "Build ändert alle {{count}} Kopien",
+      justThisOne: "Nur dieses",
+      justThisOneFailed: "Diese Einstellung konnte nicht geändert werden",
       run: "Build starten",
       finished: "Build abgeschlossen",
       result:

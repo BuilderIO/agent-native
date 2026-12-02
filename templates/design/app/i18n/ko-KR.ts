@@ -1454,6 +1454,9 @@ export default {
       cannotDismiss: "이 변경은 여기서 취소할 수 없습니다",
       added: "추가됨",
       removed: "삭제됨",
+      copies: "빌드하면 사본 {{count}}개가 모두 바뀝니다",
+      justThisOne: "이것만",
+      justThisOneFailed: "이 설정을 변경하지 못했습니다",
       run: "변경 사항 빌드",
       finished: "빌드 완료",
       result:

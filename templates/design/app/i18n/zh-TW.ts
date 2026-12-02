@@ -1628,6 +1628,9 @@ export default {
       cannotDismiss: "此變更無法在此捨棄",
       added: "已新增",
       removed: "已刪除",
+      copies: "建置會變更全部 {{count}} 個副本",
+      justThisOne: "僅此一個",
+      justThisOneFailed: "無法變更此設定",
       run: "建置變更",
       finished: "建置完成",
       result:
