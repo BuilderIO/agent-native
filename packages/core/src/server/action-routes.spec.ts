@@ -7,6 +7,8 @@ import type { ActionRunContext } from "../action.js";
 import { defineAction } from "../action.js";
 import type { ActionEntry } from "../agent/production-agent.js";
 import { McpOAuthRefreshUnavailableError } from "../mcp-client/oauth-client.js";
+import { SAVE_CONFLICT_ERROR_CODE } from "../save-conflict/index.js";
+import { UI_CAPABILITY_REQUIRED_ERROR_CODE } from "../shared/action-error-codes.js";
 import type { AuthSession } from "./auth.js";
 import {
   getRequestContext,
@@ -1725,6 +1727,98 @@ describe("mountActionRoutes", () => {
     expect(event._responseHeaders ?? {}).not.toHaveProperty(
       "x-agent-native-action-message",
     );
+  });
+
+  describe("action-message marker", () => {
+    async function failWith(thrower: () => never) {
+      mockResolveOrgScopeForEmail.mockResolvedValue({ status: "personal" });
+      const { mountActionRoutes } = await import("./action-routes.js");
+      const mounted: Array<{ path: string; handler: any }> = [];
+      mountActionRoutes(
+        {
+          use: vi.fn((path: string, handler: any) =>
+            mounted.push({ path, handler }),
+          ),
+        },
+        {
+          updateItem: {
+            run: vi.fn(async () => thrower()),
+            http: { method: "POST" as const },
+          },
+        } as any,
+        { getOwnerFromEvent: async () => "owner@example.com" },
+      );
+      const event: any = { _method: "POST", req: { json: async () => ({}) } };
+      const result = await mounted[0].handler(event);
+      return {
+        result,
+        status: event._status,
+        marked: Boolean(
+          event._responseHeaders?.["x-agent-native-action-message"],
+        ),
+      };
+    }
+
+    it("marks fail() and explicit access explanations as authored", async () => {
+      const { ForbiddenError } = await import("../sharing/errors.js");
+      const { fail } = await import("../scripts/utils.js");
+
+      await expect(
+        failWith(() =>
+          fail("No such meeting", { errorCode: "not_found", statusCode: 404 }),
+        ),
+      ).resolves.toMatchObject({ status: 404, marked: true });
+      await expect(
+        failWith(() => {
+          throw new ForbiddenError("No access to this resource.");
+        }),
+      ).resolves.toEqual({
+        result: {
+          error: "No access to this resource.",
+          errorCode: "action_http_403",
+        },
+        status: 403,
+        marked: true,
+      });
+    });
+
+    it("leaves a default ForbiddenError unmarked", async () => {
+      const { ForbiddenError } = await import("../sharing/errors.js");
+
+      await expect(
+        failWith(() => {
+          throw new ForbiddenError();
+        }),
+      ).resolves.toEqual({
+        result: { error: "Forbidden", errorCode: "action_http_403" },
+        status: 403,
+        marked: false,
+      });
+    });
+
+    it.each([
+      ["transaction_conflict", 409],
+      [SAVE_CONFLICT_ERROR_CODE, 409],
+      ["approval_required", 409],
+      [UI_CAPABILITY_REQUIRED_ERROR_CODE, 403],
+      ["invalid_action_request_body", 400],
+      ["mcp_widget_query_too_large", 400],
+    ])("leaves a typed %s refusal unmarked", async (errorCode, statusCode) => {
+      const { ActionContractError } = await import("../action.js");
+
+      await expect(
+        failWith(() => {
+          throw new ActionContractError("Written for the agent.", {
+            errorCode,
+            statusCode,
+          });
+        }),
+      ).resolves.toMatchObject({
+        result: { error: "Written for the agent.", errorCode },
+        status: statusCode,
+        marked: false,
+      });
+    });
   });
 
   it("reports an unreadable action body as a contract error", async () => {

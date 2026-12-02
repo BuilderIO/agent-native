@@ -414,7 +414,7 @@ if (!email) {
 
 ब्राउज़र को `{ error, errorCode, details }` मिलता है। `useActionQuery()`, `useActionMutation()` और `callAction()` सभी इसे `status`, `errorCode` और `details` लिए हुए एक `Error` के रूप में सामने लाते हैं। इसका संदेश दिखाने के लिए नीचे बताए गए `actionErrorMessage()` का उपयोग करें।
 
-`error.message` में `Action <name> failed:` prefix बना रहता है, जो console के लिए ठीक है पर toast में गलत पढ़ा जाता है। `actionErrorMessage()` इस क्रम में message चुनता है। action द्वारा लिखा गया typed 4xx इनकार (उदाहरण के लिए `fail()`) action का लिखा message लौटाता है। वह न हो तो app की ज्ञात catalog copy लौटती है। अन्यथा आपका दिया fallback लौटता है, और fallback न देने पर `undefined`:
+`error.message` में `Action <name> failed:` prefix बना रहता है, जो console के लिए ठीक है पर toast में गलत पढ़ा जाता है। `actionErrorMessage()` इस क्रम में message चुनता है। action द्वारा लिखा गया typed 4xx इनकार (उदाहरण के लिए `fail()`, या स्पष्ट message वाला access इनकार) action का लिखा message लौटाता है। वह न हो तो app की ज्ञात catalog copy लौटती है। अन्यथा आपका दिया fallback लौटता है, और fallback न देने पर `undefined`:
 
 ```tsx
 import {
@@ -428,7 +428,7 @@ const reply = useActionMutation("reply-to-email", {
 });
 ```
 
-अप्रत्याशित server विफलता (`action_execution_failed`), 5xx response, नेटवर्क टूटना, validation error, proxy का HTML या JSON error, और सिर्फ़ एक status line server या proxy का text कभी action के लिखे message के रूप में सामने नहीं रखते। इसे हमेशा अपनी copy के साथ इस्तेमाल करें।
+अप्रत्याशित server विफलता (`action_execution_failed`), 5xx response, नेटवर्क टूटना, validation error, proxy का HTML या JSON error, और सिर्फ़ एक status line server या proxy का text कभी action के लिखे message के रूप में सामने नहीं रखते। framework द्वारा agent के लिए लिखे गए message (`transaction_conflict`, `save_conflict`, `approval_required`, `ui_capability_required`) या request validation के लिए लिखे गए message (`invalid_action_request_body`, `mcp_widget_query_too_large`) भी action के लिखे text नहीं माने जाते। इसे हमेशा अपनी copy के साथ इस्तेमाल करें।
 
 ### हर throw क्या पैदा करता है {#failure-shapes}
 

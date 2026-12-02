@@ -1608,6 +1608,22 @@ describe("actionErrorMessage", () => {
     expect(error.message).toBe("Something went wrong. Try again.");
   });
 
+  it("returns a marked 403 access explanation", async () => {
+    vi.stubGlobal("fetch", async () =>
+      jsonResponse(
+        { error: "No access to this resource.", errorCode: "action_http_403" },
+        { status: 403, headers: actionServerHeaders },
+      ),
+    );
+
+    const error: any = await callAction("get-meeting").catch((err) => err);
+
+    expect(error.status).toBe(403);
+    expect(actionErrorMessage(error, "fallback")).toBe(
+      "No access to this resource.",
+    );
+  });
+
   it("prefers trusted authored 4xx text over a mapped catalog message", async () => {
     const errorI18n = await catalogInstance({
       name_taken: "Name unavailable.",
