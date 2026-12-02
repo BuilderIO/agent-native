@@ -78,7 +78,10 @@ import {
   prepareProcessRunRequest,
 } from "../agent/durable-background.js";
 import { verifyDispatchedTurnGrant } from "../agent/durable-turn-grant.js";
-import { refreshBuilderModelCatalog } from "../agent/engine/builder-model-catalog.js";
+import {
+  builderModelListVerified,
+  refreshBuilderModelCatalog,
+} from "../agent/engine/builder-model-catalog.js";
 import { listChatGPTSubscriptionModels } from "../agent/engine/chatgpt-subscription-engine.js";
 import { getEngineLlmConnectionSource } from "../agent/engine/credential-owner.js";
 import {
@@ -6610,6 +6613,16 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
             }
           }
           if (entry.name === "builder") await refreshBuilderModelCatalog();
+          if (
+            entry.name === "builder" &&
+            !builderModelListVerified() &&
+            !entry.supportedModels.includes(model)
+          ) {
+            setResponseStatus(event, 503);
+            return {
+              error: `Builder.io's model list can't be read right now, so "${model}" can't be checked. Try again in a minute.`,
+            };
+          }
           if (
             entry.name === "builder" &&
             normalizeModelForEngine(entry, model) !== model

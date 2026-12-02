@@ -312,7 +312,6 @@ import {
   mintDurableTurnGrant,
   reissueDurableTurnGrant,
 } from "./durable-turn-grant.js";
-import { refreshBuilderModelCatalog } from "./engine/builder-model-catalog.js";
 import { applyContextXrayTransformForIteration } from "./engine/context-directives-transform.js";
 import { attemptContinuationDispatch } from "./engine/continuation-dispatch-retry.js";
 import {
@@ -16700,7 +16699,6 @@ export function createProductionAgentHandler(
       appId: options.appId,
       credentialIdentity,
     });
-    if (engine.name === "builder") await refreshBuilderModelCatalog();
     workerStep("engine_done");
 
     workerStep("model_start");

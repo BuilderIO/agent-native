@@ -219,6 +219,34 @@ describe("normalizeSelectedModels", () => {
 });
 
 describe("selection scopes", () => {
+  it("keeps a saved Builder model it can't check while the gateway's list is unreadable", async () => {
+    orgStore.set(`${ORG}::agent-provider-models:builder`, {
+      models: ["gpt-6-3-sol", "gpt-6-luna"],
+    });
+
+    const row = await readProviderModelSelection(
+      { userEmail: OWNER, orgId: ORG },
+      "builder",
+      "org",
+    );
+
+    expect(row.models).toEqual(["gpt-6-3-sol", "gpt-6-luna"]);
+  });
+
+  it("refuses to save a Builder model it can't check, as unavailable rather than unknown", async () => {
+    await expect(
+      writeProviderModelSelection(
+        { userEmail: OWNER, orgId: ORG },
+        "builder",
+        "org",
+        ["gpt-6-3-sol"],
+      ),
+    ).rejects.toMatchObject({
+      statusCode: 503,
+      message: expect.stringMatching(/can't be read right now/),
+    });
+  });
+
   it("upgrades retired Builder ids in saved selections", async () => {
     orgStore.set(`${ORG}::agent-provider-models:builder`, {
       models: ["claude-haiku-4-5", "gpt-5-6-luna"],

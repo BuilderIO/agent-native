@@ -1,4 +1,19 @@
-import { describe, expect, it, beforeEach, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import { BUILDER_MODEL_CONFIG } from "../../agent/model-config.js";
+
+function stubGatewayDiscover(models: readonly string[]) {
+  const fetch = vi.fn(async (input: RequestInfo | URL) => {
+    if (!String(input).endsWith("/agent-native/gateway/v1/discover")) {
+      throw new Error(`unexpected fetch: ${String(input)}`);
+    }
+    return Response.json({
+      models: models.map((publicId) => ({ publicId })),
+    });
+  });
+  vi.stubGlobal("fetch", fetch);
+  return fetch;
+}
 
 describe("list-agent-engines", () => {
   let readAppSecrets: ReturnType<typeof vi.fn>;
@@ -12,7 +27,12 @@ describe("list-agent-engines", () => {
   let defaultAuthority: { allowed: boolean };
   let defaultScopeResolved: boolean;
 
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
   beforeEach(() => {
+    stubGatewayDiscover(BUILDER_MODEL_CONFIG.supportedModels);
     vi.doUnmock("../../agent/engine/index.js");
     vi.doUnmock("../../server/credential-provider.js");
     vi.resetModules();
@@ -123,6 +143,21 @@ describe("list-agent-engines", () => {
     expect(result.defaultSource).toBe("unresolved");
     expect(result.canUpdateDefault).toBe(false);
     expect(result.engines.length).toBeGreaterThan(0);
+  });
+
+  it("lists the models the gateway serves for Builder, and says so", async () => {
+    stubGatewayDiscover(["auto", "gpt-6-2-sol", "gpt-6-3-sol"]);
+    const { run } = await import("./list-agent-engines.js");
+
+    const result = JSON.parse(await run());
+    const builder = result.engines.find(
+      (engine: { name: string }) => engine.name === "builder",
+    );
+
+    expect(builder).toMatchObject({
+      runtimeSupportedModels: ["auto", "gpt-6-2-sol", "gpt-6-3-sol"],
+      modelCatalogSource: "gateway",
+    });
   });
 
   it("prefetches installed provider keys in one catalog batch", async () => {

@@ -40,6 +40,7 @@ import {
   putUserSetting,
 } from "../settings/index.js";
 import {
+  builderModelListVerified,
   currentBuilderSupportedModels,
   refreshBuilderModelCatalog,
 } from "./engine/builder-model-catalog.js";
@@ -106,8 +107,8 @@ export type EffectiveProviderModelSelection =
 
 /** A request the selection store refuses before touching anything. */
 export class ProviderModelSelectionError extends Error {
-  readonly statusCode: 400 | 401 | 403;
-  constructor(message: string, statusCode: 400 | 401 | 403) {
+  readonly statusCode: 400 | 401 | 403 | 503;
+  constructor(message: string, statusCode: 400 | 401 | 403 | 503) {
     super(message);
     this.name = "ProviderModelSelectionError";
     this.statusCode = statusCode;
@@ -204,6 +205,12 @@ export function normalizeSelectedModels(
   if (provider === "builder") {
     const catalog = new Set<string>(currentBuilderSupportedModels());
     const unknown = normalized.filter((id) => !catalog.has(id));
+    if (unknown.length > 0 && !builderModelListVerified()) {
+      throw new ProviderModelSelectionError(
+        `Builder.io's model list can't be read right now, so ${unknown.join(", ")} can't be checked. Try again in a minute.`,
+        503,
+      );
+    }
     if (unknown.length > 0) {
       throw new ProviderModelSelectionError(
         `Builder.io doesn't offer ${unknown.join(", ")}.`,
@@ -357,7 +364,7 @@ function parseRow(
     scope,
     ...customModelMetadata,
     models:
-      provider === "builder"
+      provider === "builder" && builderModelListVerified()
         ? currentModels.filter((model) => supportedModels.includes(model))
         : currentModels,
     ...(typeof stored.updatedAt === "number" &&

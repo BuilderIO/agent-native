@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import { BUILDER_MODEL_CONFIG } from "../agent/model-config.js";
 
 const secretReads = vi.hoisted(() => ({
   readAppSecret: vi.fn(),
@@ -153,7 +155,24 @@ const originalAgentEngine = process.env.AGENT_ENGINE;
 const originalNodeEnv = process.env.NODE_ENV;
 const originalLambdaFunctionName = process.env.AWS_LAMBDA_FUNCTION_NAME;
 
+beforeEach(() => {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (input: RequestInfo | URL) => {
+      if (!String(input).endsWith("/agent-native/gateway/v1/discover")) {
+        throw new Error(`unexpected fetch: ${String(input)}`);
+      }
+      return Response.json({
+        models: BUILDER_MODEL_CONFIG.supportedModels.map((publicId) => ({
+          publicId,
+        })),
+      });
+    }),
+  );
+});
+
 afterEach(() => {
+  vi.unstubAllGlobals();
   resetAppConfigForTests();
   if (originalAgentEngine === undefined) delete process.env.AGENT_ENGINE;
   else process.env.AGENT_ENGINE = originalAgentEngine;
