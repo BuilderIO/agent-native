@@ -4279,6 +4279,28 @@ describe("content collection", () => {
       expect(await postIds()).toEqual(["1000", "2000"]);
     });
 
+    it("keeps accounts already on the Content view when a run in the UTC month's last 2 minutes reads nothing", async () => {
+      await xOnly();
+      posts = [builderPost("1000"), { ...builderPost("2000"), authorId: "2" }];
+      await runX("2026-11-29T08:00:00.000Z");
+      requests = [];
+
+      expect(
+        await runX(
+          "2026-11-30T23:58:00.000Z",
+          () => new Date("2026-11-30T23:58:30.000Z"),
+        ),
+      ).toEqual([expect.objectContaining({ status: "succeeded" })]);
+      expect(requests).toEqual([]);
+      const latest = first(
+        await rows(
+          "SELECT id FROM analytics_content_collection_runs WHERE step = 'x' ORDER BY started_at DESC LIMIT 1",
+        ),
+      ).id;
+      expect((await cursorOf("1")).coveredRunId).toBe(latest);
+      expect((await cursorOf("2")).coveredRunId).toBe(latest);
+    });
+
     it("releases a reservation the UTC month ended under and sends nothing more", async () => {
       await xOnly();
       posts = [builderPost("1000")];

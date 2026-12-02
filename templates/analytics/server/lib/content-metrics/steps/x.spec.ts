@@ -279,6 +279,27 @@ describe("X links taken out of the text", () => {
       "See example.com/a and example.com/a/Agent-Nat…",
     );
   });
+
+  it("leaves a displayed address alone when it starts with another link's address", () => {
+    expect(
+      xPostExcerpt(
+        post("Go https://x.co/a or https://t.co/zzz", [
+          {
+            url: "https://x.co/a",
+            expandedUrl: "https://x.co/a",
+            unwoundUrl: null,
+            displayUrl: "x.co/a",
+          },
+          {
+            url: "https://t.co/zzz",
+            expandedUrl: "https://x.co/a/VeryLongPath",
+            unwoundUrl: null,
+            displayUrl: "https://x.co/a/VeryLong…",
+          },
+        ]),
+      ),
+    ).toBe("Go x.co/a or https://x.co/a/VeryLong…");
+  });
 });
 
 describe("X post excerpt", () => {

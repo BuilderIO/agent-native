@@ -199,7 +199,7 @@ function requireSuccess(path: string, body: Record<string, unknown>): void {
     throw xError(
       `TwitterAPI.io ${path} reported a problem: ${failed}`,
       "x_request_failed",
-      1,
+      null,
     );
   }
   if (body.status !== "success") {
@@ -235,7 +235,13 @@ export function parseXCreatedAt(value: unknown): string | null {
   const [, monthName, day, hour, minute, second, sign, offH, offM, year] =
     match;
   const month = MONTHS.indexOf(String(monthName));
-  if (month === -1 || Number(offH) > 14 || Number(offM) >= 60) return null;
+  if (
+    month === -1 ||
+    Number(offM) >= 60 ||
+    Number(offH) * 60 + Number(offM) > 14 * 60
+  ) {
+    return null;
+  }
   const local = Date.UTC(
     Number(year),
     month,
@@ -369,14 +375,14 @@ function fieldsMissing(
 
 function accountProblem(message: string): "missing" | "unavailable" | null {
   if (
-    /\b(?:user|account)\b.*\b(?:not\s*found|does(?:n't| not) exist)/i.test(
+    /\b(?:user|account|profile)\s+(?:(?:is|was|has been)\s+)?(?:not\s*found|does(?:n't| not) exist)\b/i.test(
       message,
     )
   ) {
     return "missing";
   }
   if (
-    /\bsuspended\b|\bprotected\b|\bprivate\b|\b(?:user|account)\b.*\bunavailable\b/i.test(
+    /\b(?:user|account|profile)\s+(?:(?:is|was|has been)\s+)?(?:suspended|protected|private|unavailable)\b/i.test(
       message,
     )
   ) {
@@ -447,20 +453,20 @@ function timelineFailure(path: string, message: string): XRequestError {
     return xError(
       `TwitterAPI.io has no account behind this id: ${message}`,
       "x_account_not_found",
-      1,
+      null,
     );
   }
   if (problem === "unavailable") {
     return xError(
       `TwitterAPI.io won't serve this account's posts: ${message}`,
       "x_account_unavailable",
-      1,
+      null,
     );
   }
   return xError(
     `TwitterAPI.io ${path} reported a problem: ${message}`,
     "x_request_failed",
-    1,
+    null,
   );
 }
 

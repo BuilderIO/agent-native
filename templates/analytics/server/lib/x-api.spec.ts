@@ -113,6 +113,8 @@ describe("TwitterAPI.io client", () => {
     expect(parseXCreatedAt("Tue Dec 10 07:00:30 +0060 2024")).toBeNull();
     expect(parseXCreatedAt("Tue Dec 10 07:00:30 -0199 2024")).toBeNull();
     expect(parseXCreatedAt("Tue Dec 10 07:00:30 +1500 2024")).toBeNull();
+    expect(parseXCreatedAt("Tue Dec 10 07:00:30 +1459 2024")).toBeNull();
+    expect(parseXCreatedAt("Tue Dec 10 07:00:30 -1401 2024")).toBeNull();
   });
 
   it("maps the six counts and the links, with no unwound address, and links a quoted post", () => {
@@ -226,11 +228,15 @@ describe("TwitterAPI.io client", () => {
         billed: 1,
       });
     }
-    for (const msg of ["upstream unavailable", "Internal error"]) {
+    for (const msg of [
+      "upstream unavailable",
+      "Internal error",
+      "Upstream user lookup service unavailable",
+    ]) {
       serve(() => ({ body: { status: "error", msg } }));
       await expect(lookupXUser("test-token", "someone")).rejects.toMatchObject({
         errorCode: "x_request_failed",
-        billed: 1,
+        billed: null,
       });
     }
   });
@@ -320,15 +326,17 @@ describe("TwitterAPI.io client", () => {
   it("names an account TwitterAPI.io can't find or won't serve, and keeps other reported problems general", async () => {
     for (const [msg, errorCode] of [
       ["user not found", "x_account_not_found"],
+      ["This profile does not exist", "x_account_not_found"],
       ["User is suspended", "x_account_unavailable"],
       ["Internal error", "x_request_failed"],
       ["upstream unavailable", "x_request_failed"],
       ["Service temporarily unavailable", "x_request_failed"],
+      ["Upstream user lookup service unavailable", "x_request_failed"],
     ]) {
       serve(() => ({ body: { status: "error", msg } }));
       await expect(
         listXUserPostsPage("test-token", "1", ""),
-      ).rejects.toMatchObject({ errorCode, billed: 1 });
+      ).rejects.toMatchObject({ errorCode, billed: null });
     }
   });
 
@@ -421,6 +429,16 @@ describe("TwitterAPI.io client", () => {
         Array.from({ length: 51 }, (_, n) => String(n + 1)),
       ),
     ).rejects.toMatchObject({ errorCode: "x_too_many_posts", billed: 0 });
+  });
+
+  it("keeps the whole reservation of a re-read TwitterAPI.io answers with a reported problem", async () => {
+    serve(() => ({ body: { status: "error", msg: "Internal error" } }));
+    await expect(
+      lookupXPosts(
+        "test-token",
+        Array.from({ length: 50 }, (_, n) => String(n + 1)),
+      ),
+    ).rejects.toMatchObject({ errorCode: "x_request_failed", billed: null });
   });
 
   it("names a missing key as not set up", async () => {

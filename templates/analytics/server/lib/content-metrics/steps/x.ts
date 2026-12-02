@@ -138,11 +138,15 @@ function replaceLinks(
       ),
     )
     .sort((a, b) => b.href.length - a.href.length);
-  let text = post.text;
-  for (const { href, link } of hrefs) {
-    text = text.split(href).join(replacement(link));
-  }
-  return text;
+  if (hrefs.length === 0) return post.text;
+  const pattern = new RegExp(
+    hrefs.map(({ href }) => escapeRegExp(href)).join("|"),
+    "g",
+  );
+  return post.text.replace(pattern, (match) => {
+    const hit = hrefs.find(({ href }) => href === match);
+    return hit ? replacement(hit.link) : match;
+  });
 }
 
 function textWithoutLinks(post: XPost): string {
@@ -878,7 +882,8 @@ export const xStep: ContentStep = {
       ? []
       : config.accounts.flatMap((account) => {
           const entry = known.get(account.handle.slice(1).toLowerCase());
-          return entry && finished.has(entry.user.id)
+          return entry &&
+            (finished.has(entry.user.id) || entry.coveredRunId !== null)
             ? [accountItem({ ...entry, coveredRunId: runId })]
             : [];
         });
