@@ -152,7 +152,7 @@ describe("copies", () => {
       elements: { c1: { anchor: at(5) }, c2: { anchor: at(6) } },
     };
     const marked = setJustThisOne(edited, "c2", true) ?? "";
-    const scopeOf = (capture: typeof cards) =>
+    const scopeOf = (capture: Parameters<typeof diffFrameAgainstCapture>[1]) =>
       diffFrameAgainstCapture({ id: "f1", html: marked }, capture).map(
         (c) => c.scope,
       );
