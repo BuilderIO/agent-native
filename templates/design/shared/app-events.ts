@@ -7,7 +7,7 @@ export interface AppEventProperties {
     ms: number;
     firstCapture: boolean;
   };
-  app_frame_edited: { msSinceFirstCapture: number; first: boolean };
+  app_frame_edited: { msSinceCapture: number; first: boolean };
   app_element_selected: { reselectedWithin2s: boolean };
   app_build_finished: { changes: number; landed: number; ms: number };
   app_preview_shared: { ms: number };

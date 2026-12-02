@@ -648,10 +648,11 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
         var pending = files.get(file) ?? readSource(file);
         files.set(file, pending);
         var [read] = await Promise.allSettled([pending]);
+        if (read.status !== "fulfilled") return;
+        var source = read.value;
         if (
-          read.status !== "fulfilled" ||
           texts.every(function (text) {
-            return textInSource(read.value, entry.anchor.line, text);
+            return textInSource(source, entry.anchor.line, text);
           })
         ) {
           return;
