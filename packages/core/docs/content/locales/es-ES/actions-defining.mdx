@@ -414,7 +414,7 @@ if (!email) {
 
 El navegador recibe `{ error, errorCode, details }`. `useActionQuery()`, `useActionMutation()` y `callAction()` lo exponen como un `Error` que lleva `status`, `errorCode` y `details`. Muestra su mensaje con `actionErrorMessage()`, descrito abajo.
 
-`error.message` conserva un prefijo `Action <name> failed:`, que encaja en una consola y se lee mal en un toast. `actionErrorMessage()` elige el mensaje en este orden. Un rechazo 4xx de la acción que sea de confianza y seguro devuelve el mensaje que escribió la acción. Si no hay ninguno, devuelve el texto conocido del catálogo de la app. En otro caso devuelve el fallback que pases, o `undefined` si no pasas ninguno. `action_execution_failed`, las respuestas 5xx, las caídas de red, los errores HTML o JSON de un proxy y las líneas de estado sueltas nunca se convierten en texto escrito por la acción: dan el texto del catálogo o el fallback:
+`error.message` conserva un prefijo `Action <name> failed:`, que encaja en una consola y se lee mal en un toast. `actionErrorMessage()` elige el mensaje en este orden. Un rechazo 4xx tipado escrito por la acción (por ejemplo, con `fail()`) devuelve el mensaje que escribió la acción. Si no hay ninguno, devuelve el texto conocido del catálogo de la app. En otro caso devuelve el fallback que pases, o `undefined` si no pasas ninguno:
 
 ```tsx
 import {
@@ -428,7 +428,7 @@ const reply = useActionMutation("reply-to-email", {
 });
 ```
 
-Un fallo inesperado del servidor (`action_execution_failed`), una respuesta 5xx, un corte de red, un error de validación, un error HTML o JSON de un proxy y una simple línea de estado nunca exponen texto del servidor o del proxy como mensaje escrito por la acción. Si no existe un mensaje de catálogo conocido para ellos, `actionErrorMessage()` devuelve tu fallback, o `undefined` si no pasas ninguno. Combínala siempre con tus propios textos.
+Un fallo inesperado del servidor (`action_execution_failed`), una respuesta 5xx, un corte de red, un error de validación, un error HTML o JSON de un proxy y una simple línea de estado nunca exponen texto del servidor o del proxy como mensaje escrito por la acción. Combínala siempre con tus propios textos.
 
 ### Qué produce cada lanzamiento {#failure-shapes}
 

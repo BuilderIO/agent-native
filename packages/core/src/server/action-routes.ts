@@ -1962,8 +1962,14 @@ function mountActionRoutesInternal(
                 // Only typed refusals vouch for their text; validation and
                 // arbitrary explicit-status errors share this body shape. The
                 // client only surfaces 4xx authored messages, so typed 5xx
-                // responses stay unmarked.
-                if (isContractError && status >= 400 && status < 500) {
+                // responses stay unmarked. A transaction conflict's text is
+                // written for the agent, not the user.
+                if (
+                  isContractError &&
+                  status >= 400 &&
+                  status < 500 &&
+                  err?.errorCode !== "transaction_conflict"
+                ) {
                   setResponseHeader(
                     event,
                     "X-Agent-Native-Action-Message",

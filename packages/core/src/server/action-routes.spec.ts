@@ -1687,6 +1687,44 @@ describe("mountActionRoutes", () => {
       errorCode: "SCHEMA_REVISION_CONFLICT",
       details: { expected: "before", actual: "after" },
     });
+    expect((event as any)._responseHeaders).toMatchObject({
+      "x-agent-native-action-message": "1",
+    });
+  });
+
+  it("types a transaction conflict as a 409 without marking its text as user-authored", async () => {
+    const { mountActionRoutes } = await import("./action-routes.js");
+    const mounted: Array<{ path: string; handler: any }> = [];
+    const nitroApp = {
+      use: vi.fn((path: string, handler: any) =>
+        mounted.push({ path, handler }),
+      ),
+    };
+    mountActionRoutes(nitroApp, {
+      updateItem: defineAction({
+        description: "Update an item",
+        schema: z.object({}),
+        http: { method: "POST" },
+        run: async () => {
+          throw Object.assign(new Error("deadlock detected"), {
+            code: "40P01",
+          });
+        },
+      }) as any,
+    });
+    const event: any = { _method: "POST", req: { json: async () => ({}) } };
+    const result = await mounted[0].handler(event);
+
+    expect(event._status).toBe(409);
+    expect(result).toEqual({
+      error:
+        "The database rolled back this action's transaction because it conflicted with another transaction running at the same time. Anything the action saved outside that transaction stays saved, so read the current state and redo only what is missing.",
+      errorCode: "transaction_conflict",
+      details: { sqlState: "40P01" },
+    });
+    expect(event._responseHeaders ?? {}).not.toHaveProperty(
+      "x-agent-native-action-message",
+    );
   });
 
   it("reports an unreadable action body as a contract error", async () => {

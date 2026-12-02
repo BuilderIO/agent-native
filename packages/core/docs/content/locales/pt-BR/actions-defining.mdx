@@ -415,7 +415,7 @@ if (!email) {
 
 O navegador recebe `{ error, errorCode, details }`. `useActionQuery()`, `useActionMutation()` e `callAction()` expõem isso como um `Error` carregando `status`, `errorCode` e `details`. Mostre a mensagem dele com `actionErrorMessage()`, descrito abaixo.
 
-`error.message` mantém um prefixo `Action <name> failed:`, que cabe em um console e soa errado em um toast. `actionErrorMessage()` escolhe a mensagem nesta ordem. Uma recusa 4xx da action confiável e segura devolve a mensagem que a action escreveu. Sem ela, devolve o texto conhecido do catálogo do app. Caso contrário, devolve o fallback informado, ou `undefined` se nenhum for informado. `action_execution_failed`, respostas 5xx, quedas de rede, erros HTML ou JSON de proxy e linhas de status soltas nunca viram texto escrito pela action: resultam no texto do catálogo ou no fallback:
+`error.message` mantém um prefixo `Action <name> failed:`, que cabe em um console e soa errado em um toast. `actionErrorMessage()` escolhe a mensagem nesta ordem. Uma recusa 4xx tipada escrita pela action (por exemplo, com `fail()`) devolve a mensagem que a action escreveu. Sem ela, devolve o texto conhecido do catálogo do app. Caso contrário, devolve o fallback informado, ou `undefined` se nenhum for informado:
 
 ```tsx
 import {
@@ -429,7 +429,7 @@ const reply = useActionMutation("reply-to-email", {
 });
 ```
 
-Uma falha inesperada do servidor (`action_execution_failed`), uma resposta 5xx, uma queda de rede, um erro de validação, um erro HTML ou JSON de um proxy e uma simples linha de status nunca expõem texto do servidor ou do proxy como mensagem escrita pela action. Se não existir uma mensagem de catálogo conhecida para eles, `actionErrorMessage()` devolve o seu fallback, ou `undefined` se nenhum for informado. Combine sempre com o seu próprio texto.
+Uma falha inesperada do servidor (`action_execution_failed`), uma resposta 5xx, uma queda de rede, um erro de validação, um erro HTML ou JSON de um proxy e uma simples linha de status nunca expõem texto do servidor ou do proxy como mensagem escrita pela action. Combine sempre com o seu próprio texto.
 
 ### O que cada lançamento produz {#failure-shapes}
 

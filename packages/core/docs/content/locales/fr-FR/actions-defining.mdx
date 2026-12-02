@@ -414,7 +414,7 @@ if (!email) {
 
 Le navigateur reçoit `{ error, errorCode, details }`. `useActionQuery()`, `useActionMutation()` et `callAction()` l’exposent comme une `Error` portant `status`, `errorCode` et `details`. Affichez son message avec `actionErrorMessage()`, décrit ci-dessous.
 
-`error.message` conserve un préfixe `Action <name> failed:`, qui a sa place dans une console et se lit mal dans un toast. `actionErrorMessage()` choisit le message dans cet ordre. Un refus 4xx d’action fiable et sûr renvoie le message écrit par l’action. À défaut, le texte connu du catalogue de l’application est renvoyé. Sinon, la fonction renvoie le repli que vous passez, ou `undefined` si vous n’en passez pas. `action_execution_failed`, les réponses 5xx, les coupures réseau, les erreurs HTML ou JSON d’un proxy et les simples lignes d’état ne deviennent jamais un texte rédigé par l’action : elles donnent le texte du catalogue ou le repli :
+`error.message` conserve un préfixe `Action <name> failed:`, qui a sa place dans une console et se lit mal dans un toast. `actionErrorMessage()` choisit le message dans cet ordre. Un refus 4xx typé rédigé par l’action (par exemple avec `fail()`) renvoie le message écrit par l’action. À défaut, le texte connu du catalogue de l’application est renvoyé. Sinon, la fonction renvoie le repli que vous passez, ou `undefined` si vous n’en passez pas:
 
 ```tsx
 import {
@@ -428,7 +428,7 @@ const reply = useActionMutation("reply-to-email", {
 });
 ```
 
-Une défaillance inattendue du serveur (`action_execution_failed`), une réponse 5xx, une coupure réseau, une erreur de validation, une erreur HTML ou JSON d’un proxy et une simple ligne de statut n’exposent jamais de texte du serveur ou du proxy comme message rédigé par l’action. Si aucun message de catalogue connu n’existe pour eux, `actionErrorMessage()` renvoie votre repli, ou `undefined` si vous n’en passez pas. Associez toujours cette fonction à vos propres textes.
+Une défaillance inattendue du serveur (`action_execution_failed`), une réponse 5xx, une coupure réseau, une erreur de validation, une erreur HTML ou JSON d’un proxy et une simple ligne de statut n’exposent jamais de texte du serveur ou du proxy comme message rédigé par l’action. Associez toujours cette fonction à vos propres textes.
 
 ### Ce que produit chaque levée {#failure-shapes}
 

@@ -409,7 +409,7 @@ if (!email) {
 
 浏览器收到 `{ error, errorCode, details }`。`useActionQuery()`、`useActionMutation()` 和 `callAction()` 都会把它暴露为带有 `status`、`errorCode` 和 `details` 的 `Error`。请使用下文介绍的 `actionErrorMessage()` 显示其消息。
 
-`error.message` 会保留 `Action <name> failed:` 前缀，它适合出现在控制台，放进 toast 里则读起来别扭。`actionErrorMessage()` 按以下顺序选择消息。可信且安全的 4xx action 拒绝返回 action 写下的消息。没有时，返回应用已知的目录文案。否则返回你传入的 fallback，未传入时返回 `undefined`。`action_execution_failed`、5xx、网络中断、代理返回的 HTML 或 JSON 错误以及仅有状态行的响应，都不会变成 action 编写的文本，而是得到目录文案或 fallback：
+`error.message` 会保留 `Action <name> failed:` 前缀，它适合出现在控制台，放进 toast 里则读起来别扭。`actionErrorMessage()` 按以下顺序选择消息。action 自己编写的类型化 4xx 拒绝（例如 `fail()`）会返回 action 写下的消息。没有时，返回应用已知的目录文案。否则返回你传入的 fallback，未传入时返回 `undefined`：
 
 ```tsx
 import {
@@ -423,7 +423,7 @@ const reply = useActionMutation("reply-to-email", {
 });
 ```
 
-意外的服务器故障（`action_execution_failed`）、5xx 响应、网络中断、验证错误、代理返回的 HTML 或 JSON 错误以及单纯的状态行，都不会把服务器或代理的文本当作 action 编写的消息暴露出来。若它们没有已知的目录消息，`actionErrorMessage()` 会返回你传入的 fallback，未传入时返回 `undefined`。请始终搭配你自己的文案使用。
+意外的服务器故障（`action_execution_failed`）、5xx 响应、网络中断、验证错误、代理返回的 HTML 或 JSON 错误以及单纯的状态行，都不会把服务器或代理的文本当作 action 编写的消息暴露出来。请始终搭配你自己的文案使用。
 
 ### 每种抛出产生什么 {#failure-shapes}
 

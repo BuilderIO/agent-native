@@ -414,7 +414,7 @@ if (!email) {
 
 ブラウザーは `{ error, errorCode, details }` を受け取ります。`useActionQuery()`、`useActionMutation()`、`callAction()` はいずれも `status`、`errorCode`、`details` を持つ `Error` として公開します。そのメッセージは、以下で説明する `actionErrorMessage()` で表示します。
 
-`error.message` には `Action <name> failed:` という接頭辞が残ります。これはコンソール向けであり、トーストでは不自然に読めます。`actionErrorMessage()` は次の順でメッセージを選びます。信頼でき安全な 4xx のアクション拒否であれば、アクションが書いたメッセージを返します。それがなければ、アプリの既知のカタログ文言を返します。どちらもなければ、渡したフォールバックを返し、フォールバックがなければ `undefined` を返します。`action_execution_failed`、5xx、ネットワーク切断、プロキシの HTML や JSON エラー、ステータス行だけの応答が、アクションの書いたテキストとして扱われることはなく、カタログ文言またはフォールバックになります。
+`error.message` には `Action <name> failed:` という接頭辞が残ります。これはコンソール向けであり、トーストでは不自然に読めます。`actionErrorMessage()` は次の順でメッセージを選びます。アクション自身が書いた型付きの 4xx 拒否（例: `fail()`）であれば、アクションが書いたメッセージを返します。それがなければ、アプリの既知のカタログ文言を返します。どちらもなければ、渡したフォールバックを返し、フォールバックがなければ `undefined` を返します。
 
 ```tsx
 import {
@@ -428,7 +428,7 @@ const reply = useActionMutation("reply-to-email", {
 });
 ```
 
-予期しないサーバー障害 (`action_execution_failed`)、5xx レスポンス、ネットワーク切断、検証エラー、プロキシーの HTML や JSON エラー、素のステータス行は、サーバーやプロキシーのテキストをアクションが書いたメッセージとして公開することはありません。これらに該当する既知のカタログ メッセージがない場合、`actionErrorMessage()` は渡したフォールバックを返し、フォールバックがなければ `undefined` を返します。必ず自前の文言と組み合わせてください。
+予期しないサーバー障害 (`action_execution_failed`)、5xx レスポンス、ネットワーク切断、検証エラー、プロキシーの HTML や JSON エラー、素のステータス行は、サーバーやプロキシーのテキストをアクションが書いたメッセージとして公開することはありません。必ず自前の文言と組み合わせてください。
 
 ### 各 throw が生成するもの {#failure-shapes}
 
