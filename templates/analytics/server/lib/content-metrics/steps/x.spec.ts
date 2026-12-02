@@ -252,6 +252,35 @@ describe("X counting rule", () => {
   });
 });
 
+describe("X links taken out of the text", () => {
+  const nested = [
+    {
+      url: "https://example.com/a",
+      expandedUrl: "https://example.com/a",
+      unwoundUrl: null,
+      displayUrl: "example.com/a",
+    },
+    {
+      url: "https://example.com/a/Agent-Native",
+      expandedUrl: "https://example.com/a/Agent-Native",
+      unwoundUrl: null,
+      displayUrl: "example.com/a/Agent-Nat…",
+    },
+  ];
+  const text =
+    "See https://example.com/a and https://example.com/a/Agent-Native";
+
+  it("doesn't let a shorter address leave the rest of a longer one behind as a term", () => {
+    expect(xCountedBy(post(text, nested), STEVE, RULE)).toBeNull();
+  });
+
+  it("shows each address as X displays it when one starts another", () => {
+    expect(xPostExcerpt(post(text, nested))).toBe(
+      "See example.com/a and example.com/a/Agent-Nat…",
+    );
+  });
+});
+
 describe("X post excerpt", () => {
   it("shows link addresses as X displays them and shortens a long post", () => {
     expect(

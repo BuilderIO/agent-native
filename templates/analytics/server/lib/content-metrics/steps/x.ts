@@ -11,6 +11,7 @@ import {
   xBearerToken,
   xErrorBilled,
   type XPost,
+  type XPostLink,
   type XTimelineEntry,
   type XUser,
 } from "../../x-api.js";
@@ -126,14 +127,26 @@ export function xTermMatches(text: string, term: string): boolean {
   return pattern.test(plainHyphens(text));
 }
 
-function textWithoutLinks(post: XPost): string {
+function replaceLinks(
+  post: XPost,
+  replacement: (link: XPostLink) => string,
+): string {
+  const hrefs = post.links
+    .flatMap((link) =>
+      [link.url, link.expandedUrl].flatMap((href) =>
+        href ? [{ href, link }] : [],
+      ),
+    )
+    .sort((a, b) => b.href.length - a.href.length);
   let text = post.text;
-  for (const link of post.links) {
-    for (const href of [link.url, link.expandedUrl]) {
-      if (href) text = text.split(href).join(" ");
-    }
+  for (const { href, link } of hrefs) {
+    text = text.split(href).join(replacement(link));
   }
   return text;
+}
+
+function textWithoutLinks(post: XPost): string {
+  return replaceLinks(post, () => " ");
 }
 
 export function xCountedBy(
@@ -161,12 +174,7 @@ export function xCountedBy(
 }
 
 export function xPostExcerpt(post: XPost): string | null {
-  let text = post.text;
-  for (const link of post.links) {
-    for (const href of [link.url, link.expandedUrl]) {
-      if (href) text = text.split(href).join(link.displayUrl ?? "");
-    }
-  }
+  const text = replaceLinks(post, (link) => link.displayUrl ?? "");
   const flat = text.replace(/\s+/g, " ").trim();
   if (!flat) return null;
   return flat.length > 140 ? `${flat.slice(0, 139).trimEnd()}…` : flat;
