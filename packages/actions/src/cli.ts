@@ -703,11 +703,7 @@ const VIRTUAL_MODULE_ERRORS = new Set([
   "ERR_INVALID_URL_SCHEME",
 ]);
 
-// Package managers expose the bin as a symlink; Node keeps that path in argv[1]
-// but resolves import.meta.url to the real file, so compare real paths.
 function isDirectExecutionPath(entry: string): boolean {
-  // A host that imports this module can have any string in argv[1]
-  // (`node -e ... <arg>`); a value that cannot be resolved is not a bin run.
   let entryReal: string;
   try {
     entryReal = fs.realpathSync(entry);
@@ -720,8 +716,6 @@ function isDirectExecutionPath(entry: string): boolean {
     throw error;
   }
 
-  // A bundled or virtual module has no file behind import.meta.url and cannot
-  // be a bin; any other failure resolving our own file is a real fault.
   try {
     return entryReal === fs.realpathSync(fileURLToPath(import.meta.url));
   } catch (error) {

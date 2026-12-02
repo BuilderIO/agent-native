@@ -19,9 +19,6 @@ function makeTempDir(prefix: string): string {
 
 let builtCli = "";
 
-// The published `bin` entries point at the bundled CLI, so the shipped behavior
-// only exists after a build. Build the CLI entry from the package's own tsup
-// config into a temp dir, from tracked source every run, never touching dist.
 beforeAll(async () => {
   const configPath = path.join(packageRoot, "tsup.config.ts");
   const loaded = (await import(configPath)) as { default: Options[] };
@@ -35,8 +32,6 @@ beforeAll(async () => {
     throw new Error(`No CLI entry found in ${configPath}`);
   }
 
-  // The bundle leaves jiti, zod, and the MCP server external, so the temp
-  // build dir must resolve them like an installed package would.
   const buildRoot = makeTempDir("an-cli-build-");
   fs.symlinkSync(
     path.join(packageRoot, "node_modules"),
@@ -118,8 +113,6 @@ describe("built CLI invoked as a package bin", () => {
     const dir = makeProject();
     const script = `import(${JSON.stringify(pathToFileURL(builtCli).href)}).then(() => console.log("imported"))`;
 
-    // An over-long name is not a resolvable path on any platform; the import
-    // must neither crash nor run the CLI against the host's arguments.
     const result = spawnSync(
       process.execPath,
       ["-e", script, "a".repeat(5000), "--list"],
