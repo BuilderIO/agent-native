@@ -1,7 +1,7 @@
 ===================================================================
 --- a/.agents/skills/frontend-design/SKILL.md
 +++ b/.agents/skills/frontend-design/SKILL.md
-@@ -50,11 +50,18 @@
+@@ -50,13 +50,29 @@
  or dialog for a small edit, a focused flow for multi-step work.
  
  ## Use the app's design system
@@ -13,7 +13,7 @@
 +`app/global.css` are a placeholder, not a design to preserve. Every app must
 +look impressive on first load even when the build prompt gives no design
 +direction: commit to one deliberate visual world, set a product-fitting accent
-+family in the light and dark tokens, and establish a clear type hierarchy,
++family in the light and dark tokens (`app/tokens/tokens.css`), and establish a clear type hierarchy,
 +spacing rhythm, and one signature detail. Do not ship the gray placeholder and
 +do not average toward generic SaaS. If an app already has a real brand, preserve
 +it. Keep shared behavior and semantic token names consistent; palette, density,
@@ -21,5 +21,16 @@
 +semantic color tokens over raw palette colors, and avoid generic gradients,
  glass effects, decorative blobs, and hero sections without a product purpose.
  
++Build every screen from the Base UI parts in `@/components/ui/base-ui` (Button,
++Input, Select, Dialog, Menu, Tabs, Card, Text, Heading, and the rest of that
++file) and the tokens in `app/tokens/tokens.css`. Choose a part's `variant`, `color`
++and `size` props instead of hand-written classes. Set the brand color, type,
++spacing, radius and shadow by editing token values there, and reference tokens
++(`var(--space-3)`, `var(--brand-9)`), never raw hex or pixel values, so the
++Design properties panel can find them by name. Reach for a Tailwind class or a
++new component only when no part fits.
++
  Use the app's local UI adapter for standard controls. In an Agent-Native app,
  check the configured design system and toolkit provider before changing how
+ shared controls look. Read `shadcn-ui` when implementing or composing a
+ standard control; keep product-specific layout and visual decisions here.

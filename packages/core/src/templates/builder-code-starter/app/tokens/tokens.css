@@ -1,0 +1,60 @@
+/*
+ * This app's design tokens, set on the toolkit's Base UI parts. Edit values
+ * here, never in a component: the parts and the Design properties panel find
+ * a token by its name. Doubled selectors outrank the toolkit's own scoped
+ * rules.
+ */
+
+/* Color: brand steps the parts read; set --brand-9 and the rest follows. */
+:root:root {
+  --brand-9: #1a70eb;
+  --brand-10: color-mix(in oklab, var(--brand-9) 88%, black);
+  --brand-11: color-mix(in oklab, var(--brand-9) 78%, black);
+  --brand-contrast: #ffffff;
+  --brand-a3: color-mix(in srgb, var(--brand-9) 9%, transparent);
+  --brand-a4: color-mix(in srgb, var(--brand-9) 15%, transparent);
+  --brand-a5: color-mix(in srgb, var(--brand-9) 21%, transparent);
+}
+
+:root.dark {
+  --brand-9: #3b82f6;
+  --brand-10: color-mix(in oklab, var(--brand-9) 88%, white);
+  --brand-11: color-mix(in oklab, var(--brand-9) 70%, white);
+  --brand-a3: color-mix(in srgb, var(--brand-9) 14%, transparent);
+  --brand-a4: color-mix(in srgb, var(--brand-9) 22%, transparent);
+  --brand-a5: color-mix(in srgb, var(--brand-9) 30%, transparent);
+}
+
+/* Type */
+:root:root {
+  --font-family-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-family-heading: var(--font-family-sans);
+  --font-size-2: 13px;
+  --font-size-3: 16px;
+  --font-size-5: 20px;
+  --font-size-7: 28px;
+  --font-weight-medium: 480;
+  --font-weight-semibold: 600;
+}
+
+/* Spacing */
+:root:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+}
+
+/* Radius: every part's corner follows --theme-radius. */
+:root:root {
+  --theme-radius: 0.5rem;
+}
+
+/* Shadow */
+:root:root {
+  --shadow-1: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-2: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-3: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
