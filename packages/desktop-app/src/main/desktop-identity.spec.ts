@@ -2804,6 +2804,7 @@ describe("DesktopIdentityBroker", () => {
           JSON.stringify({
             token: "desktop-session",
             email: "steve@example.com",
+            expiresAt: 1_800_000_000_000,
           }),
           { status: 200 },
         ),
@@ -2868,6 +2869,7 @@ describe("DesktopIdentityBroker", () => {
       expect.objectContaining({
         name: "an_session_dispatch",
         value: "desktop-session",
+        expirationDate: 1_800_000_000,
       }),
     );
   });
@@ -2885,6 +2887,7 @@ describe("DesktopIdentityBroker", () => {
           JSON.stringify({
             token: "desktop-session",
             email: "steve@example.com",
+            expiresAt: Date.now() + 60_000,
           }),
           { status: 200 },
         ),
@@ -3047,6 +3050,7 @@ describe("DesktopIdentityBroker", () => {
             JSON.stringify({
               token: "desktop-session",
               email: "owner@example.com",
+              expiresAt: Date.now() + 60_000,
             }),
             { status: 200 },
           );
@@ -3453,6 +3457,7 @@ describe("DesktopIdentityBroker", () => {
               JSON.stringify({
                 token: "desktop-session",
                 email: "owner@example.com",
+                expiresAt: Date.now() + 60_000,
               }),
               { status: 200 },
             );

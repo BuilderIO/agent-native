@@ -1272,6 +1272,7 @@ describe("server/auth", () => {
       ).resolves.toEqual({
         token: "magic-session-token",
         email: "owner@example.com",
+        expiresAt: expect.any(Number),
       });
       expect(mockExecute).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -7981,6 +7982,7 @@ describe("server/auth", () => {
       expect(result).toEqual({
         token: "session-token-abc",
         email: "user@gmail.com",
+        expiresAt: expect.any(Number),
       });
       expect(event.res.headers.get("set-cookie")).toContain(
         "session-token-abc",
@@ -8094,6 +8096,7 @@ describe("server/auth", () => {
       ).resolves.toEqual({
         token: "session-token-persisted",
         email: "user@gmail.com",
+        expiresAt: expect.any(Number),
       });
       await expect(
         exchangeHandler(
@@ -8175,16 +8178,16 @@ describe("server/auth", () => {
         exchangeHandler(makeEvent()),
       ]);
       expect(results).toHaveLength(2);
-      expect(
-        results.filter(
-          (result: unknown) =>
-            JSON.stringify(result) ===
-            JSON.stringify({
-              token: "session-token-concurrent",
-              email: "user@gmail.com",
-            }),
-        ),
-      ).toHaveLength(1);
+      const tokenResults = results.filter(
+        (result: unknown) =>
+          typeof result === "object" && result !== null && "token" in result,
+      );
+      expect(tokenResults).toHaveLength(1);
+      expect(tokenResults[0]).toEqual({
+        token: "session-token-concurrent",
+        email: "user@gmail.com",
+        expiresAt: expect.any(Number),
+      });
       expect(
         results.filter(
           (result: unknown) =>

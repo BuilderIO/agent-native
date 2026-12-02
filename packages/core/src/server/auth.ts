@@ -6674,11 +6674,12 @@ async function mountBetterAuthRoutes(
           email: entry.email,
         });
       }
+      const expiresAt = Date.now() + sessionMaxAge * 1000;
       if (isElectronRequest(event)) {
         await writeDesktopSso({
           email: entry.email,
           token: entry.token,
-          expiresAt: Date.now() + sessionMaxAge * 1000,
+          expiresAt,
         });
       }
       setResponseHeader(event, "Referrer-Policy", "no-referrer");
@@ -6686,7 +6687,7 @@ async function mountBetterAuthRoutes(
         flowId,
         emailDomain: entry.email.split("@")[1] || "",
       });
-      return { token: entry.token, email: entry.email };
+      return { token: entry.token, email: entry.email, expiresAt };
     }),
   );
 
