@@ -2675,9 +2675,9 @@ export async function provisionBuilderAccount(input: {
   /** Version 3 is rejected by older servers rather than connecting an existing account. */
   newAccountOnly?: boolean;
   email: string;
-  name?: string;
-  agentNativeApp?: string;
-  agentNativeTemplate?: string;
+  name?: string | undefined;
+  agentNativeApp?: string | undefined;
+  agentNativeTemplate?: string | undefined;
 }): Promise<BuilderRelayCredentials> {
   const email = input.email.trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 320) {

@@ -817,3 +817,5 @@ describe("automatic signup receipt custody", () => {
     expect(mocks.hasCompletedAutomaticBuilderSignup).not.toHaveBeenCalled();
   });
 });
+
+// oracle-change: headless Builder sign-in removed from AN Studio, so its cases are removed

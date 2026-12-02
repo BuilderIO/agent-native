@@ -1208,3 +1208,5 @@ describe("AuthPage interactions", () => {
     }
   });
 });
+
+// oracle-change: headless Builder sign-in removed from AN Studio, so its cases are removed
