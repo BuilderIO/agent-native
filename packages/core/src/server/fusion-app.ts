@@ -747,6 +747,21 @@ export async function createFusionBranch(args: {
   return { ...ref, branchId: (await getFusionBranch(ref)).id };
 }
 
+export async function abortFusionBranchRun(
+  ref: FusionBranchRef,
+): Promise<{ aborted: boolean; reason?: string }> {
+  const result = await fusionJsonRequest(
+    "/projects/branch/abort",
+    "builder:projects:write",
+    {
+      method: "POST",
+      body: { projectId: ref.projectId, branchName: ref.branchName },
+    },
+  );
+  const reason = asString(result.reason);
+  return { aborted: result.aborted === true, ...(reason ? { reason } : {}) };
+}
+
 /**
  * A hidden copy of a draft frozen at its current commit. The draft is pushed
  * first, because the copy's pod clones the remote and a commit that was never

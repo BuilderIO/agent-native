@@ -4,6 +4,7 @@ const mocks = vi.hoisted(() => ({
   enabled: vi.fn(),
   merge: vi.fn(),
   assertAccess: vi.fn(),
+  noRunning: vi.fn(),
 }));
 
 vi.mock("@agent-native/core/action", () => ({
@@ -19,6 +20,9 @@ vi.mock("@agent-native/core/sharing", () => ({
   assertAccess: mocks.assertAccess,
 }));
 vi.mock("../server/db/index.js", () => ({ schema: {} }));
+vi.mock("../server/lib/app-runs.js", () => ({
+  assertNoRunningAppRun: mocks.noRunning,
+}));
 vi.mock("../server/lib/design-data-mutation.js", () => ({
   mutateDesignData: vi.fn(async () => undefined),
 }));
@@ -56,6 +60,7 @@ describe("merge-draft", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.assertAccess.mockResolvedValue({ resource: design });
+    mocks.noRunning.mockResolvedValue(undefined);
   });
 
   it("refuses when an-studio is off", async () => {
@@ -77,5 +82,17 @@ describe("merge-draft", () => {
     expect(mocks.merge).toHaveBeenCalledWith(
       expect.objectContaining({ projectId: "p1", branchName: "dev" }),
     );
+  });
+
+  it("refuses while the agent is still working", async () => {
+    mocks.enabled.mockResolvedValue(true);
+    mocks.noRunning.mockRejectedValue(
+      Object.assign(new Error("working"), { errorCode: "run_in_progress" }),
+    );
+
+    await expect(action.run({ designId: "d1" }, {})).rejects.toMatchObject({
+      errorCode: "run_in_progress",
+    });
+    expect(mocks.merge).not.toHaveBeenCalled();
   });
 });

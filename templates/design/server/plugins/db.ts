@@ -728,6 +728,11 @@ CREATE INDEX IF NOT EXISTS design_motion_bridge_receipt_challenges_chain_idx
     ALTER TABLE design_fusion_edits ADD COLUMN IF NOT EXISTS change TEXT`,
   },
   {
+    version: 57,
+    name: "design-app-runs-undoes-run",
+    sql: `ALTER TABLE design_app_runs ADD COLUMN IF NOT EXISTS undoes_run_id TEXT`,
+  },
+  {
     version: 58,
     name: "design-app-previews",
     sql: `CREATE TABLE IF NOT EXISTS design_app_previews (

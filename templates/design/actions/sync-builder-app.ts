@@ -8,8 +8,9 @@ import { and, count, eq } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
-import { mutateDesignData } from "../server/lib/design-data-mutation.js";
+import { trackAppRunning } from "../server/lib/app-events.js";
 import "../server/db/index.js";
+import { mutateDesignData } from "../server/lib/design-data-mutation.js";
 import { isFullAppBuildingEnabled } from "../server/lib/full-app-lab.js";
 import {
   DEFAULT_FUSION_SCREEN_HEIGHT,
@@ -206,6 +207,7 @@ export default defineAction({
     if (!previewUrl) {
       throw new Error("Container reported ready but returned no preview URL");
     }
+    if (fusionApp.status !== "ready") void trackAppRunning(designId);
 
     const existingScreenMetadata = isRecord(data.screenMetadata)
       ? (data.screenMetadata as Record<string, unknown>)
