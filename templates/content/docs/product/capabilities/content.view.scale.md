@@ -29,7 +29,7 @@ evidence:
     "../../../scripts/seed-perf-database.test.ts",
   ]
 superseded_by: null
-last_reviewed: "2026-11-11"
+last_reviewed: "2026-12-01"
 ---
 
 # Large Collection performance

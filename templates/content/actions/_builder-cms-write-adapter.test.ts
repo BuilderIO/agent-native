@@ -4,7 +4,10 @@ import type {
   ContentDatabaseSource,
   ContentDatabaseSourceChangeSet,
 } from "../shared/api";
-import { BUILDER_CMS_SAFE_WRITE_MODEL } from "../shared/api";
+import {
+  BUILDER_CMS_SAFE_WRITE_MODEL,
+  BUILDER_CMS_WRITABLE_MODELS_LABEL,
+} from "../shared/api";
 import {
   BUILDER_CMS_BODY_BLOCKS_HASH_KEY,
   builderCmsReferenceIdKey,
@@ -147,7 +150,7 @@ describe("Builder CMS write adapter plan", () => {
       adapter: "builder-cms",
       pushMode: "autosave",
       state: "blocked",
-      lastError: `Live Builder writes are only allowed for ${BUILDER_CMS_SAFE_WRITE_MODEL}.`,
+      lastError: `Live Builder writes are only allowed for ${BUILDER_CMS_WRITABLE_MODELS_LABEL}.`,
       idempotencyKey: "builder-cms:source-1:change-1:autosave",
       payload: {
         sourceTable: "blog_article",
@@ -179,7 +182,7 @@ describe("Builder CMS write adapter plan", () => {
           liveWritesEnabled: false,
           dryRunOnly: true,
           blockers: [
-            `Live Builder writes are only allowed for ${BUILDER_CMS_SAFE_WRITE_MODEL}.`,
+            `Live Builder writes are only allowed for ${BUILDER_CMS_WRITABLE_MODELS_LABEL}.`,
           ],
         },
       },
@@ -1560,7 +1563,7 @@ describe("Builder CMS write adapter plan", () => {
           liveWritesEnabled: true,
           dryRunOnly: true,
           blockers: [
-            `Live Builder writes are only allowed for ${BUILDER_CMS_SAFE_WRITE_MODEL}.`,
+            `Live Builder writes are only allowed for ${BUILDER_CMS_WRITABLE_MODELS_LABEL}.`,
           ],
         },
       },
@@ -1589,7 +1592,7 @@ describe("Builder CMS write adapter plan", () => {
         effect: "publish",
         safety: {
           blockers: [
-            `Live Builder writes are only allowed for ${BUILDER_CMS_SAFE_WRITE_MODEL}.`,
+            `Live Builder writes are only allowed for ${BUILDER_CMS_WRITABLE_MODELS_LABEL}.`,
           ],
         },
       },
@@ -1709,6 +1712,35 @@ describe("Builder CMS write adapter plan", () => {
         safety: {
           blockers: expect.arrayContaining([
             "Builder body diff could not be converted to Builder blocks.",
+          ]),
+        },
+      },
+    });
+  });
+
+  it("names why a body diff could not become Builder blocks", () => {
+    const plan = buildBuilderCmsExecutionPlan({
+      source: source(true, BUILDER_CMS_SAFE_WRITE_MODEL),
+      changeSet: {
+        ...approvedChangeSet(),
+        kind: "body_update",
+        fieldChanges: [],
+        bodyChange: {
+          summary: "Body changed",
+          currentExcerpt: "Old",
+          proposedExcerpt: "New",
+          warnings: ["Unsupported Builder table attribute: table.header-row."],
+        },
+      },
+      pushModeConfirmation: "autosave",
+    });
+
+    expect(plan).toMatchObject({
+      state: "blocked",
+      payload: {
+        safety: {
+          blockers: expect.arrayContaining([
+            "Builder body diff could not be converted to Builder blocks: Unsupported Builder table attribute: table.header-row.",
           ]),
         },
       },

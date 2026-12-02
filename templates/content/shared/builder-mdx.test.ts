@@ -949,8 +949,8 @@ describe("Builder MDX conversion", () => {
     ).resolves.toMatchObject([
       {
         component: {
-          name: "Text",
-          options: { text: expect.stringContaining("&lt;empty-block/&gt;") },
+          name: "Code Block",
+          options: { code: "<empty-block/>", language: "mdx" },
         },
       },
     ]);
@@ -1088,6 +1088,565 @@ describe("Builder MDX conversion", () => {
     });
   });
 
+  it("writes Content's italics, escapes and code spans as Builder HTML", async () => {
+    const blocks = await builderMdxBodyToBuilderBlocks(
+      "Some *italic*, ***both***, `a*b*_c_` and \\$5 \\*not italic\\*.",
+      {},
+    );
+
+    expect(blocks).toMatchObject([
+      {
+        component: {
+          name: "Text",
+          options: {
+            text: "<p>Some <em>italic</em>, <em><strong>both</strong></em>, <code>a*b*_c_</code> and $5 *not italic*.</p>",
+          },
+        },
+      },
+    ]);
+  });
+
+  it("converts fenced code into Builder's Code Block component", async () => {
+    const blocks = await builderMdxBodyToBuilderBlocks(
+      [
+        "```ts",
+        'const greeting: string = "hello";',
+        "console.log(greeting);",
+        "```",
+        "",
+        "```",
+        "plain text",
+        "```",
+        "",
+        "```json",
+        '{ "a": 1 }',
+        "```",
+      ].join("\n"),
+      {},
+    );
+
+    expect(blocks).toMatchObject([
+      {
+        component: {
+          name: "Code Block",
+          options: {
+            code: 'const greeting: string = "hello";\nconsole.log(greeting);',
+            language: "typescript",
+            dark: true,
+          },
+        },
+      },
+      {
+        component: {
+          name: "Code Block",
+          options: { code: "plain text", language: "plain", dark: true },
+        },
+      },
+      {
+        component: {
+          name: "Code Block",
+          options: { code: '{ "a": 1 }', language: "json", dark: true },
+        },
+      },
+    ]);
+  });
+
+  it("converts a Content table with a header row into Builder's Material Table", async () => {
+    const body = [
+      '<table header-row="true" fit-page-width="true">',
+      "<tr>",
+      "<td>Field</td>",
+      '<td align="center">**Type**</td>',
+      "</tr>",
+      "<tr>",
+      "<td>*id*</td>",
+      "<td>`string`</td>",
+      "</tr>",
+      "<tr>",
+      "<td>port</td>",
+      "<td></td>",
+      "</tr>",
+      "</table>",
+    ].join("\n");
+
+    const first = await builderMdxBodyToBuilderBlocks(body, {});
+    const second = await builderMdxBodyToBuilderBlocks(body, {});
+    const cellText = (block: unknown, row: number, column: number) =>
+      (
+        block as {
+          component: {
+            options: {
+              bodyRows: Array<{
+                columns: Array<{
+                  content: Array<{ component: { options: { text: string } } }>;
+                }>;
+              }>;
+            };
+          };
+        }
+      ).component.options.bodyRows
+        .find((_, index) => index === row)
+        ?.columns.find((_, index) => index === column)
+        ?.content.find((_, index) => index === 0)?.component.options.text;
+
+    expect(first).toEqual(second);
+    expect(first).toMatchObject([
+      {
+        component: {
+          name: "Material Table",
+          options: {
+            headColumns: [{ label: "Field" }, { label: "Type" }],
+            density: "comfortable",
+          },
+        },
+      },
+    ]);
+    expect(cellText(first[0], 0, 0)).toBe("<p><em>id</em></p>");
+    expect(cellText(first[0], 0, 1)).toBe("<p><code>string</code></p>");
+    expect(cellText(first[0], 1, 0)).toBe("<p>port</p>");
+    expect(cellText(first[0], 1, 1)).toBe("<p></p>");
+  });
+
+  it("asks for a header row before saving a Content table without one", async () => {
+    await expect(
+      builderMdxBodyToBuilderBlocks(
+        [
+          '<table fit-page-width="true">',
+          "<tr>",
+          "<td>a</td>",
+          "</tr>",
+          "</table>",
+        ].join("\n"),
+        {},
+      ),
+    ).rejects.toThrow("Builder tables need a header row");
+  });
+
+  it("keeps a new article's code blocks and tables when Builder's copy is read back", async () => {
+    const blocks = await builderMdxBodyToBuilderBlocks(
+      [
+        "Intro with *italic* text.",
+        "",
+        "```bash",
+        "pnpm install",
+        "```",
+        "",
+        '<table header-row="true">',
+        "<tr>",
+        "<td>Name</td>",
+        "<td>Value</td>",
+        "</tr>",
+        "<tr>",
+        "<td>a</td>",
+        "<td>1</td>",
+        "</tr>",
+        "</table>",
+      ].join("\n"),
+      {},
+    );
+    const article: BuilderContentEntry = {
+      id: "article-new-formatting",
+      model: "blog-article",
+      name: "Article New Formatting",
+      data: { title: "Article New Formatting", blocks },
+    };
+    const [readable, lossless] = await Promise.all([
+      builderEntryToReadableMdxBundle(article),
+      builderEntryToMdxBundle(article),
+    ]);
+    const sidecars = Object.fromEntries(
+      Object.entries(lossless.files).filter(
+        ([path]) => path !== lossless.mdx.path,
+      ),
+    );
+
+    await expect(
+      builderReadableBodyToBuilderBlocks({
+        localContent: readable.mdx.body,
+        losslessContent: lossless.mdx.body,
+        sidecars,
+      }),
+    ).resolves.toEqual({ blocks, warnings: [] });
+  });
+
+  it("checks a link's address after reading its escapes, and keeps escaped backticks out of code", async () => {
+    const blocks = await builderMdxBodyToBuilderBlocks(
+      "[bad](ftp\\://example.com), [good](https://example.com/a\\_b) and \\`not code\\` but ``a`b``.",
+      {},
+    );
+
+    expect(blocks).toMatchObject([
+      {
+        component: {
+          name: "Text",
+          options: {
+            text: '<p>bad, <a href="https://example.com/a_b">good</a> and `not code` but <code>a`b</code>.</p>',
+          },
+        },
+      },
+    ]);
+  });
+
+  it("leaves Builder's own prose alone when a save changes another block", async () => {
+    const textBlock = (id: string, text: string) => ({
+      "@type": "@builder.io/sdk:Element",
+      "@version": 2,
+      id,
+      component: { name: "Text", options: { text } },
+    });
+    const article: BuilderContentEntry = {
+      id: "article-untouched-prose",
+      model: "blog-article",
+      name: "Article Untouched Prose",
+      data: {
+        title: "Article Untouched Prose",
+        blocks: [
+          textBlock("untouched", "<p>Use src/*.ts and test/*.ts.</p>"),
+          textBlock("edited", "<p>Old line</p>"),
+        ],
+      },
+    };
+    const [readable, lossless] = await Promise.all([
+      builderEntryToReadableMdxBundle(article),
+      builderEntryToMdxBundle(article),
+    ]);
+    const sidecars = Object.fromEntries(
+      Object.entries(lossless.files).filter(
+        ([path]) => path !== lossless.mdx.path,
+      ),
+    );
+
+    await expect(
+      builderReadableBodyToBuilderBlocks({
+        localContent: readable.mdx.body.replace("Old line", "New line"),
+        losslessContent: lossless.mdx.body,
+        sidecars,
+      }),
+    ).resolves.toMatchObject({
+      blocks: [
+        {
+          id: "untouched",
+          component: {
+            options: { text: "<p>Use src/*.ts and test/*.ts.</p>" },
+          },
+        },
+        {
+          id: "edited",
+          component: { options: { text: "<p>New line</p>" } },
+        },
+      ],
+      warnings: [],
+    });
+  });
+
+  it("keeps underlines and literal code in a table cell, and gives identical tables their own IDs", async () => {
+    const table = [
+      '<table header-row="true">',
+      "<tr>",
+      "<td>Name</td>",
+      "</tr>",
+      "<tr>",
+      '<td><span underline="true">first</span> `a<br>b`</td>',
+      "</tr>",
+      "</table>",
+    ].join("\n");
+
+    const blocks = await builderMdxBodyToBuilderBlocks(
+      `${table}\n\n${table}`,
+      {},
+    );
+
+    expect(blocks).toMatchObject([
+      {
+        component: {
+          name: "Material Table",
+          options: {
+            bodyRows: [
+              {
+                columns: [
+                  {
+                    content: [
+                      {
+                        component: {
+                          options: {
+                            text: "<p><u>first</u> <code>a&lt;br&gt;b</code></p>",
+                          },
+                        },
+                      },
+                    ],
+                  },
+                ],
+              },
+            ],
+          },
+        },
+      },
+      { component: { name: "Material Table" } },
+    ]);
+    expect(
+      new Set(blocks.map((block) => (block as { id: string }).id)).size,
+    ).toBe(2);
+  });
+
+  it("ignores a fence's options and reads code with backticks back in a longer fence", async () => {
+    const options = await builderMdxBodyToBuilderBlocks(
+      [
+        '```{wrap="true"}',
+        "plain",
+        "```",
+        "",
+        '```ts {wrap="true"}',
+        "let a = 1;",
+        "```",
+      ].join("\n"),
+      {},
+    );
+    const blocks = await builderMdxBodyToBuilderBlocks(
+      ["````md", "```ts", "let a = 1;", "```", "````"].join("\n"),
+      {},
+    );
+    const article: BuilderContentEntry = {
+      id: "article-nested-fence",
+      model: "blog-article",
+      name: "Article Nested Fence",
+      data: { title: "Article Nested Fence", blocks },
+    };
+    const [readable, lossless] = await Promise.all([
+      builderEntryToReadableMdxBundle(article),
+      builderEntryToMdxBundle(article),
+    ]);
+    const sidecars = Object.fromEntries(
+      Object.entries(lossless.files).filter(
+        ([path]) => path !== lossless.mdx.path,
+      ),
+    );
+
+    expect(options).toMatchObject([
+      {
+        component: {
+          name: "Code Block",
+          options: { code: "plain", language: "plain" },
+        },
+      },
+      {
+        component: {
+          name: "Code Block",
+          options: { code: "let a = 1;", language: "typescript" },
+        },
+      },
+    ]);
+    expect(readable.mdx.body).toContain(
+      "````markdown\n```ts\nlet a = 1;\n```\n````",
+    );
+    await expect(
+      builderReadableBodyToBuilderBlocks({
+        localContent: readable.mdx.body,
+        losslessContent: lossless.mdx.body,
+        sidecars,
+      }),
+    ).resolves.toEqual({ blocks, warnings: [] });
+  });
+
+  it("keeps underscores inside words literal and writes Content's strikethrough", async () => {
+    const blocks = await builderMdxBodyToBuilderBlocks(
+      "Use snake_case_name, _italic_ and ~~old~~.",
+      {},
+    );
+
+    expect(blocks).toMatchObject([
+      {
+        component: {
+          name: "Text",
+          options: {
+            text: "<p>Use snake_case_name, <em>italic</em> and <s>old</s>.</p>",
+          },
+        },
+      },
+    ]);
+  });
+
+  it("keeps typed marker characters as text and drops mixed-slash network links", async () => {
+    const open = String.fromCharCode(0xe000);
+    const close = String.fromCharCode(0xe001);
+    const escapeOpen = String.fromCharCode(0xe002);
+    const escapeClose = String.fromCharCode(0xe003);
+    const blocks = await builderMdxBodyToBuilderBlocks(
+      `a ${open}0${close} \`x\` and \`${escapeOpen}0${escapeClose}\` \\* [n](/\\example.org)`,
+      {},
+    );
+
+    expect(blocks).toMatchObject([
+      {
+        component: {
+          name: "Text",
+          options: {
+            text: `<p>a ${open}0${close} <code>x</code> and <code>${escapeOpen}0${escapeClose}</code> * n</p>`,
+          },
+        },
+      },
+    ]);
+  });
+
+  it("shows an edit that only changes how Content reads underscores", async () => {
+    const article: BuilderContentEntry = {
+      id: "article-underscore-edit",
+      model: "blog-article",
+      name: "Article Underscore Edit",
+      data: {
+        title: "Article Underscore Edit",
+        blocks: [
+          {
+            "@type": "@builder.io/sdk:Element",
+            "@version": 2,
+            id: "underscores",
+            component: { name: "Text", options: { text: "<p>a_b_c</p>" } },
+          },
+        ],
+      },
+    };
+    const [readable, lossless] = await Promise.all([
+      builderEntryToReadableMdxBundle(article),
+      builderEntryToMdxBundle(article),
+    ]);
+    const sidecars = Object.fromEntries(
+      Object.entries(lossless.files).filter(
+        ([path]) => path !== lossless.mdx.path,
+      ),
+    );
+
+    expect(readable.mdx.body).toContain("a_b_c");
+    await expect(
+      builderReadableBodyToBuilderBlocks({
+        localContent: readable.mdx.body.replace("a_b_c", "a*b*c"),
+        losslessContent: lossless.mdx.body,
+        sidecars,
+      }),
+    ).resolves.toMatchObject({
+      blocks: [
+        {
+          id: "underscores",
+          component: { options: { text: "<p>a<em>b</em>c</p>" } },
+        },
+      ],
+      warnings: [],
+    });
+  });
+
+  it("keeps synced code as Builder stored it until the code itself changes", async () => {
+    const created = await builderMdxBodyToBuilderBlocks(
+      ["Old line", "", "```python", "print(1)", "```"].join("\n"),
+      {},
+    );
+    const blocks = created.map((block) => {
+      const component = (
+        block as {
+          component?: { name?: string; options?: Record<string, unknown> };
+        }
+      ).component;
+      return component?.name === "Code Block"
+        ? {
+            ...(block as Record<string, unknown>),
+            component: {
+              ...component,
+              options: { ...component.options, code: "print(1)  \n" },
+            },
+          }
+        : block;
+    });
+    const article: BuilderContentEntry = {
+      id: "article-synced-code",
+      model: "blog-article",
+      name: "Article Synced Code",
+      data: { title: "Article Synced Code", blocks },
+    };
+    const [readable, lossless] = await Promise.all([
+      builderEntryToReadableMdxBundle(article),
+      builderEntryToMdxBundle(article),
+    ]);
+    const sidecars = Object.fromEntries(
+      Object.entries(lossless.files).filter(
+        ([path]) => path !== lossless.mdx.path,
+      ),
+    );
+    const edited = readable.mdx.body.replace("Old line", "New line");
+
+    expect(readable.mdx.body).toContain("```python\nprint(1)\n```");
+    await expect(
+      builderReadableBodyToBuilderBlocks({
+        localContent: edited,
+        losslessContent: lossless.mdx.body,
+        sidecars,
+      }),
+    ).resolves.toMatchObject({
+      blocks: [
+        { component: { options: { text: "<p>New line</p>" } } },
+        {
+          component: { name: "Code Block", options: { code: "print(1)  \n" } },
+        },
+      ],
+      warnings: [],
+    });
+    await expect(
+      builderReadableBodyToBuilderBlocks({
+        localContent: edited.replace("print(1)\n```", "print(2)\n````"),
+        losslessContent: lossless.mdx.body,
+        sidecars,
+      }),
+    ).resolves.toMatchObject({
+      blocks: [
+        { component: { options: { text: "<p>New line</p>" } } },
+        { component: { name: "Code Block", options: { code: "print(2)" } } },
+      ],
+      warnings: [],
+    });
+  });
+
+  it("keeps a table header's escaped text and a cell's strikethrough", async () => {
+    const blocks = await builderMdxBodyToBuilderBlocks(
+      [
+        '<table header-row="true">',
+        "<tr>",
+        "<td>&lt;</td>",
+        "<td>Status</td>",
+        "</tr>",
+        "<tr>",
+        "<td>a</td>",
+        "<td>~~Deprecated~~</td>",
+        "</tr>",
+        "</table>",
+      ].join("\n"),
+      {},
+    );
+
+    expect(blocks).toMatchObject([
+      {
+        component: {
+          name: "Material Table",
+          options: {
+            headColumns: [{ label: "&lt;" }, { label: "Status" }],
+            bodyRows: [
+              {
+                columns: [
+                  {
+                    content: [{ component: { options: { text: "<p>a</p>" } } }],
+                  },
+                  {
+                    content: [
+                      {
+                        component: {
+                          options: { text: "<p><s>Deprecated</s></p>" },
+                        },
+                      },
+                    ],
+                  },
+                ],
+              },
+            ],
+          },
+        },
+      },
+    ]);
+  });
   it("keeps inline prose images inside a Builder Text block", async () => {
     const blocks = await builderMdxBodyToBuilderBlocks(
       "Before ![inline](https://example.com/inline.png) after.",
