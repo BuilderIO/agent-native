@@ -1,6 +1,6 @@
 {
   "name": "@agent-native/core",
-  "version": "0.237.0",
+  "version": "0.237.1",
   "description": "The agentic application framework for building autonomous agents with intuitive UIs",
   "homepage": "https://github.com/BuilderIO/agent-native#readme",
   "bugs": {
@@ -741,6 +741,7 @@
     "./shared/test-traffic": "./dist/shared/test-traffic.js",
     "./shared/workspace-app-audience": "./dist/shared/workspace-app-audience.js",
     "./shared/workspace-app-id": "./dist/shared/workspace-app-id.js",
+    "./shared/workspace-links": "./dist/shared/workspace-links.js",
     "./user-profile/shared": "./dist/user-profile/shared.js",
     "./workspace-connections/groups": "./dist/workspace-connections/groups.js",
     "./client/agentkit-chat": "./dist/client/tombstone/agentkit-chat.js",
