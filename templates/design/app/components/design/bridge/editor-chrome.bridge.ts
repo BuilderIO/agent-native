@@ -987,7 +987,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       "[data-agent-native-drawn-caret]{caret-color:transparent!important}" +
       "[data-agent-native-inspector-styling-range] ::selection{background:transparent!important}" +
       "[data-yield-outer-handles] :is([data-agent-native-edit-handle],[data-agent-native-edge-handle],[data-agent-native-rotate-handle]){pointer-events:none!important}" +
-      "[data-agent-native-edge-handle],[data-agent-native-edit-handle],[data-agent-native-rotate-handle]{transition:width 150ms ease-out,height 150ms ease-out,border-width 150ms ease-out,top 150ms ease-out,bottom 150ms ease-out,left 150ms ease-out,right 150ms ease-out}" +
+      "[data-agent-native-edit-handle],[data-agent-native-rotate-handle]{transition:width 150ms ease-out,height 150ms ease-out,border-width 150ms ease-out,top 150ms ease-out,bottom 150ms ease-out,left 150ms ease-out,right 150ms ease-out}" +
       "[data-agent-native-suppress-handle-transition] [data-agent-native-edge-handle],[data-agent-native-suppress-handle-transition] [data-agent-native-edit-handle],[data-agent-native-suppress-handle-transition] [data-agent-native-rotate-handle]{transition:none!important}" +
       // A selected line is its two ends: no box, no box handles.
       "[data-agent-native-line-endpoint-handle],[data-agent-native-line-endpoint-segment]{display:none}" +
@@ -9766,7 +9766,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   // pixels; callers multiply by chromeLineScale() so the hit area keeps a
   // constant on-screen size regardless of canvas zoom, matching how the
   // handle line's own thickness (chromeLineScale()) is derived.
-  var PADDING_HANDLE_HIT_TOLERANCE_BASE = 4;
+  var PADDING_HANDLE_HIT_TOLERANCE_BASE = 6;
 
   function hitRectForPaddingHandle(
     line: { x: number; y: number; width: number; height: number } | undefined,
@@ -9865,6 +9865,23 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
               config.elementRect || { width: 0, height: 0 },
             )
           : roundedRegion;
+    if (config.kind === "padding" || config.kind === "margin") {
+      var axis = config.orientation === "vertical" ? "x" : "y";
+      var extent = axis === "x" ? "width" : "height";
+      var near = config.side === "top" || config.side === "left";
+      var boundary =
+        config.kind === "padding"
+          ? roundedRegion[axis] + (near ? 0 : roundedRegion[extent])
+          : near
+            ? 0
+            : config.elementRect[extent];
+      var positive = config.line[axis] + config.line[extent] / 2 > boundary;
+      var band = chromeLineScale();
+      var end = hit[axis] + hit[extent];
+      if (positive) hit[axis] = Math.max(hit[axis], boundary + band);
+      else end = Math.min(end, boundary - band);
+      hit[extent] = Math.max(0, end - hit[axis]);
+    }
     return {
       key: config.key,
       groupKey: config.groupKey || config.key,
@@ -10450,7 +10467,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     regionNode.style.boxSizing = "border-box";
     regionNode.style.pointerEvents = "auto";
     regionNode.style.zIndex =
-      handle.kind === "padding" ? "3" : handle.kind === "margin" ? "1" : "0";
+      handle.kind === "padding" || handle.kind === "margin" ? "3" : "0";
     regionNode.style.backgroundSize = hatchTile + " " + hatchTile;
     regionNode.style.cursor =
       handle.orientation === "vertical" ? "ew-resize" : "ns-resize";
@@ -10705,7 +10722,14 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var spacingKey = spacingKeyFromTarget(
       e.target && e.target.nodeType === 1 ? e.target : null,
     );
-    if (!spacingKey) return;
+    if (!spacingKey) {
+      if (hoveredSpacingHandleKey) {
+        clearSpacingHoverTimer();
+        hoveredSpacingHandleKey = "";
+        updateSpacingOverlay(selectedEl);
+      }
+      return;
+    }
     if (e.altKey) {
       handleShieldPointerMove(e);
       return;
@@ -10714,60 +10738,17 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     activateSpacingHandle(spacingKey);
   }
 
-  function spacingHandleKeyAtPoint(clientX: number, clientY: number): string {
-    if (!selectedEl || !document.documentElement.contains(selectedEl)) {
-      return "";
-    }
-    var rect = selectedEl.getBoundingClientRect();
-    var localX = clientX - rect.left;
-    var localY = clientY - rect.top;
-    var keys = Object.keys(spacingHandleStateByKey);
-    for (var i = 0; i < keys.length; i += 1) {
-      var handle = spacingHandleStateByKey[keys[i]];
-      if (!handle) continue;
-      var hit = handle.hit || handle.region;
-      if (!hit) continue;
-      if (
-        localX >= hit.x &&
-        localX <= hit.x + hit.width &&
-        localY >= hit.y &&
-        localY <= hit.y + hit.height
-      ) {
-        return handle.key;
-      }
-    }
-    return "";
-  }
-
-  function spacingRegionFromPoint(
-    clientX: number,
-    clientY: number,
-  ): Element | null {
-    var targets = document.elementsFromPoint
-      ? document.elementsFromPoint(clientX, clientY)
-      : [document.elementFromPoint(clientX, clientY)];
-    for (var i = 0; i < targets.length; i += 1) {
-      var target = targets[i];
-      if (!target || target.nodeType !== 1 || !target.closest) continue;
-      var region = target.closest("[data-agent-native-spacing-region]");
-      if (region) return region;
-    }
-    return null;
-  }
-
   function selectedSpacingSurfaceContainsPoint(
     clientX: number,
     clientY: number,
   ): boolean {
     if (!selectedEl || !document.documentElement.contains(selectedEl))
       return false;
-    var region = spacingRegionFromPoint(clientX, clientY);
-    if (region) {
-      var spacingKey = region.getAttribute
-        ? region.getAttribute("data-spacing-key")
-        : "";
-      if (spacingKey) activateSpacingHandle(spacingKey);
-      setHoverToSelectedElementFromSpacingSurface();
+    var spacingKey = spacingKeyFromTarget(
+      document.elementFromPoint(clientX, clientY),
+    );
+    if (spacingKey) {
+      activateSpacingHandle(spacingKey);
       return true;
     }
     var hit = elementFromEditorPoint(clientX, clientY);
@@ -11286,10 +11267,16 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       el.getAttribute("data-agent-native-primitive") ||
       ""
     ).toLowerCase();
-    if (kind !== "rectangle" && kind !== "polygon" && kind !== "star")
+    if (
+      kind !== "frame" &&
+      kind !== "rectangle" &&
+      kind !== "polygon" &&
+      kind !== "star"
+    )
       return [];
     if (!cornerRadiusHasVisiblePaint(el)) return [];
-    if (kind === "rectangle") return ["nw", "ne", "se", "sw"];
+    if (kind === "frame" || kind === "rectangle")
+      return ["nw", "ne", "se", "sw"];
     var path = radiusPathData(el);
     if (!path || path.malformed) return [];
     if (kind === "star") return ["vertex-0"];
@@ -11666,40 +11653,69 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         var heightNormal = box.height * yLength * sine;
         var discClearance = size / 2 + selectionOverlay.clientLeft + 0.5 * line;
         var clearance = CORNER_HIT_REACH_PX * Math.max(sx, sy) + discClearance;
-        if (Math.min(widthNormal, heightNormal) < 2 * (clearance + size / 2)) {
-          handle.style.display = "none";
-          return;
-        }
-        if (
-          isNewSelectionTarget ||
-          !isRadiusHandleVisible ||
-          handle.radiusInset === undefined
-        ) {
-          var radiusX = radii.x * xLength * sine;
-          var radiusY = radii.y * yLength * sine;
-          var edgeClearance = 5 * Math.max(sx, sy) + discClearance;
-          var desiredInset = Math.max(
-            4 * line * sine,
-            clearance - Math.max(radiusX, radiusY),
-            edgeClearance - Math.min(radiusX, radiusY),
+        if (radiusPrimitiveKind(el) === "frame") {
+          var frameInset = Math.max(
+            clearance,
+            Math.min(radii.x * xLength, radii.y * yLength) * (1 - Math.SQRT1_2),
           );
-          var inset = Math.min(
-            desiredInset,
-            Math.min(widthNormal - radiusX, heightNormal - radiusY) - clearance,
+          var frameX = Math.min(frameInset, (widthNormal - size) / 2);
+          var frameY = Math.min(frameInset, (heightNormal - size) / 2);
+          if (
+            Math.min(frameX, frameY) < 5 * line + discClearance ||
+            Math.max(frameX, frameY) < clearance
+          ) {
+            handle.style.display = "none";
+            return;
+          }
+          targetPoint = radiusLocalBoxPointToViewport(
+            targetGeometry,
+            west
+              ? frameX / (xLength * sine)
+              : box.width - frameX / (xLength * sine),
+            north
+              ? frameY / (yLength * sine)
+              : box.height - frameY / (yLength * sine),
           );
-          handle.radiusInset = {
-            x: Math.max(edgeClearance - radiusX, inset) / (sine * line),
-            y: Math.max(edgeClearance - radiusY, inset) / (sine * line),
-          };
+        } else {
+          if (
+            Math.min(widthNormal, heightNormal) <
+            2 * (clearance + size / 2)
+          ) {
+            handle.style.display = "none";
+            return;
+          }
+          if (
+            isNewSelectionTarget ||
+            !isRadiusHandleVisible ||
+            handle.radiusInset === undefined
+          ) {
+            var radiusX = radii.x * xLength * sine;
+            var radiusY = radii.y * yLength * sine;
+            var edgeClearance = 5 * Math.max(sx, sy) + discClearance;
+            var desiredInset = Math.max(
+              4 * line * sine,
+              clearance - Math.max(radiusX, radiusY),
+              edgeClearance - Math.min(radiusX, radiusY),
+            );
+            var inset = Math.min(
+              desiredInset,
+              Math.min(widthNormal - radiusX, heightNormal - radiusY) -
+                clearance,
+            );
+            handle.radiusInset = {
+              x: Math.max(edgeClearance - radiusX, inset) / (sine * line),
+              y: Math.max(edgeClearance - radiusY, inset) / (sine * line),
+            };
+          }
+          var insetX = handle.radiusInset.x * line;
+          var insetY = handle.radiusInset.y * line;
+          targetPoint.x +=
+            (insetX * signX * matrix.a) / xLength +
+            (insetY * signY * matrix.c) / yLength;
+          targetPoint.y +=
+            (insetX * signX * matrix.b) / xLength +
+            (insetY * signY * matrix.d) / yLength;
         }
-        var insetX = handle.radiusInset.x * line;
-        var insetY = handle.radiusInset.y * line;
-        targetPoint.x +=
-          (insetX * signX * matrix.a) / xLength +
-          (insetY * signY * matrix.c) / yLength;
-        targetPoint.y +=
-          (insetX * signX * matrix.b) / xLength +
-          (insetY * signY * matrix.d) / yLength;
         var overlayBox = borderBoxDimensions(
           window.getComputedStyle(selectionOverlay),
         );
@@ -11749,7 +11765,14 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       document.documentElement.contains(selectedEl)
     ) {
       var threshold = 22 * chromeLineScale();
-      var nearestDistance = threshold;
+      var bounds = selectionOverlay.getBoundingClientRect();
+      var insideFrame =
+        radiusPrimitiveKind(selectedEl) === "frame" &&
+        e.clientX >= bounds.left &&
+        e.clientX <= bounds.right &&
+        e.clientY >= bounds.top &&
+        e.clientY <= bounds.bottom;
+      var nearestDistance = insideFrame ? Infinity : threshold;
       selectionOverlay
         .querySelectorAll("[data-agent-native-radius-handle]")
         .forEach(function (handle) {
@@ -27767,7 +27790,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var radii = normalizeCornerRadiusMap(authoredRadii, elWidthPx, elHeightPx);
     var radiiWereNormalized = radii !== authoredRadii;
     var originRadius = radii[corner] || { x: 0, y: 0 };
-    var wholeShape = radiusPrimitiveKind(radiusEl) === "rectangle" && !e.altKey;
+    var wholeShape =
+      !e.altKey &&
+      ["rectangle", "frame"].includes(radiusPrimitiveKind(radiusEl));
     var maxRadius =
       wholeShape && radiiWereNormalized
         ? uniformCornerRadiusMaximums(corner, radii, elWidthPx, elHeightPx)
@@ -30205,7 +30230,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         clearSpacingHoverTimer();
         lastSpacingPointerPoint = { x: e.clientX, y: e.clientY };
         updateSpacingOverlay(selectedEl);
-        var pointSpacingKey = spacingHandleKeyAtPoint(e.clientX, e.clientY);
+        var pointSpacingKey = spacingKeyFromTarget(e.target);
         if (pointSpacingKey) {
           activateSpacingHandle(pointSpacingKey);
         } else if (hoveredSpacingHandleKey) {
