@@ -131,6 +131,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.summaryExpired":
     "摘要尚未顯示。你可以重試，但代理程式可能仍在處理。",
   "onboarding.back": "返回",
+  "onboarding.authSocialSignInLabel": "在主機上設定社群登入",
+  "onboarding.authSocialSignInDescription":
+    "為 Google 登入設定 GOOGLE_SIGN_IN_CLIENT_ID 和 GOOGLE_SIGN_IN_CLIENT_SECRET，或設定 GOOGLE_CLIENT_ID 和 GOOGLE_CLIENT_SECRET。為 GitHub 登入設定 GITHUB_CLIENT_ID 和 GITHUB_CLIENT_SECRET。",
   "onboarding.chooseRole": "選擇你的角色",
   "onboarding.customizeRole": "讓我們為你客製化。",
   "onboarding.roleQuestion": "哪一項最符合你的角色？",

@@ -134,6 +134,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.summaryExpired":
     "अभी तक कोई सारांश दिखाई नहीं दिया है। आप फिर से कोशिश कर सकते हैं, लेकिन एजेंट अभी भी काम कर रहा हो सकता है।",
   "onboarding.back": "वापस",
+  "onboarding.authSocialSignInLabel": "होस्ट पर सोशल साइन-इन कॉन्फ़िगर करें",
+  "onboarding.authSocialSignInDescription":
+    "Google साइन-इन के लिए GOOGLE_SIGN_IN_CLIENT_ID और GOOGLE_SIGN_IN_CLIENT_SECRET, या GOOGLE_CLIENT_ID और GOOGLE_CLIENT_SECRET सेट करें। GitHub साइन-इन के लिए GITHUB_CLIENT_ID और GITHUB_CLIENT_SECRET सेट करें।",
   "onboarding.chooseRole": "अपनी भूमिका चुनें",
   "onboarding.customizeRole": "आइए इसे आपके लिए अनुकूलित करें।",
   "onboarding.roleQuestion": "आपकी भूमिका का सबसे अच्छा वर्णन क्या है?",

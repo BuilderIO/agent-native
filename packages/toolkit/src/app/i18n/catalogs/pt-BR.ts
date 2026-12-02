@@ -138,6 +138,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.summaryExpired":
     "Ainda não apareceu um resumo. Você pode tentar novamente, mas o agente ainda pode estar trabalhando.",
   "onboarding.back": "Voltar",
+  "onboarding.authSocialSignInLabel": "Configurar o login social no host",
+  "onboarding.authSocialSignInDescription":
+    "Defina GOOGLE_SIGN_IN_CLIENT_ID e GOOGLE_SIGN_IN_CLIENT_SECRET, ou GOOGLE_CLIENT_ID e GOOGLE_CLIENT_SECRET, para o login com Google. Defina GITHUB_CLIENT_ID e GITHUB_CLIENT_SECRET para o login com GitHub.",
   "onboarding.chooseRole": "Escolha sua função",
   "onboarding.customizeRole": "Vamos personalizar isso para você.",
   "onboarding.roleQuestion": "O que melhor descreve sua função?",
