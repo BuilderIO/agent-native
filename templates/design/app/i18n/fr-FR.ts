@@ -1202,6 +1202,11 @@ export default {
       statusUnknown: "Statut inconnu",
       statusUnknownHint:
         "Impossible de vérifier si le code de ce cadre a changé.",
+      origin: "Capturé depuis",
+      originWidth: "{{width}} px de large",
+      askAgent: "Demander à l'agent",
+      openInInteract: "Ouvrir dans Interact",
+      deleteFrame: "Supprimer le cadre",
       captured: "Capturé sur le canevas sous le nom {{name}}",
       capturedPageTop:
         "Les {{max}} px du haut d’une page de {{height}} px ont été capturés sur le canevas sous le nom {{name}}",
@@ -1211,6 +1216,7 @@ export default {
       noLayer: "Cette partie de la page n’est pas un calque de cet écran.",
       pickPath: "Chemin du calque sélectionné",
     },
+    pinsNotShown: "Épingles non affichées sur ce cadre : {{count}}",
     codePanel: {
       title: "Code",
       close: "Fermer le code",

@@ -1208,6 +1208,11 @@ export default {
       statusUnknown: "Status unbekannt",
       statusUnknownHint:
         "Konnte nicht prüfen, ob sich der Code dieses Frames geändert hat.",
+      origin: "Erfasst von",
+      originWidth: "{{width}} px breit",
+      askAgent: "Agent fragen",
+      openInInteract: "In Interact öffnen",
+      deleteFrame: "Rahmen löschen",
       captured: "Auf die Zeichenfläche erfasst als {{name}}",
       capturedPageTop:
         "Die oberen {{max}} px einer {{height}} px hohen Seite auf die Zeichenfläche erfasst als {{name}}",
@@ -1217,6 +1222,7 @@ export default {
       noLayer: "Dieser Teil der Seite ist keine Ebene dieses Screens.",
       pickPath: "Pfad der ausgewählten Ebene",
     },
+    pinsNotShown: "Auf diesem Frame nicht angezeigte Pins: {{count}}",
     codePanel: {
       title: "Code",
       close: "Code schließen",

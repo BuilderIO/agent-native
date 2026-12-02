@@ -76,6 +76,10 @@ import {
 } from "@/pages/design-editor/png-export-render";
 import type { EditorMode } from "@/pages/design-editor/types";
 
+import {
+  AppFrameOriginSection,
+  type AppFrameOrigin,
+} from "./edit-panel/app-frame-origin-section";
 import { AppearanceProperties } from "./edit-panel/appearance-properties";
 import {
   alpineDataValueLiteral,
@@ -397,6 +401,7 @@ interface EditPanelProps {
   onRemoveScreen?: () => void;
   screenSourcePending?: boolean;
   screenBreakpointControls?: ReactNode;
+  appFrameOrigin?: AppFrameOrigin;
   pageStyles?: Record<string, string>;
   selectedScreenElement?: ElementInfo | null;
   onSelectedScreenStyleChange?: StyleChangeHandler;
@@ -2120,6 +2125,7 @@ export const EditPanel = memo(function EditPanel({
   onRemoveScreen,
   screenSourcePending,
   screenBreakpointControls,
+  appFrameOrigin,
   pageStyles = {},
   selectedScreenElement,
   onSelectedScreenStyleChange,
@@ -2863,6 +2869,9 @@ export const EditPanel = memo(function EditPanel({
 
                   {!inspectorElement && selectedScreenGeometry ? (
                     <>
+                      {appFrameOrigin ? (
+                        <AppFrameOriginSection origin={appFrameOrigin} />
+                      ) : null}
                       <ScreenGeometryProperties
                         screen={selectedScreenGeometry}
                         {...(!readOnly && onScreenGeometryChange !== undefined

@@ -1197,6 +1197,11 @@ export default {
       statusUnknown: "状態不明",
       statusUnknownHint:
         "このフレームのコードが変更されたか確認できませんでした。",
+      origin: "キャプチャ元",
+      originWidth: "幅 {{width}} px",
+      askAgent: "エージェントに質問",
+      openInInteract: "Interact で開く",
+      deleteFrame: "フレームを削除",
       captured: "{{name}} としてキャンバスにキャプチャしました",
       capturedPageTop:
         "{{height}}px のページの上部 {{max}}px を {{name}} としてキャンバスにキャプチャしました",
@@ -1206,6 +1211,7 @@ export default {
       noLayer: "ページのその部分は、この画面のレイヤーではありません。",
       pickPath: "選択したレイヤーのパス",
     },
+    pinsNotShown: "このフレームに表示されていないピン: {{count}}",
     codePanel: {
       title: "コード",
       close: "コードを閉じる",

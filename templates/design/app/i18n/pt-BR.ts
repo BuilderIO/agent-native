@@ -1192,6 +1192,11 @@ export default {
       statusUnknown: "Status desconhecido",
       statusUnknownHint:
         "Não foi possível verificar se o código deste quadro mudou.",
+      origin: "Capturado de",
+      originWidth: "{{width}} px de largura",
+      askAgent: "Perguntar ao agente",
+      openInInteract: "Abrir no Interact",
+      deleteFrame: "Excluir quadro",
       captured: "Capturado no canvas como {{name}}",
       capturedPageTop:
         "Os {{max}} px do topo de uma página de {{height}} px foram capturados no canvas como {{name}}",
@@ -1201,6 +1206,7 @@ export default {
       noLayer: "Essa parte da página não é uma camada desta tela.",
       pickPath: "Caminho da camada selecionada",
     },
+    pinsNotShown: "Pins não exibidos neste quadro: {{count}}",
     codePanel: {
       title: "Código",
       close: "Fechar código",

@@ -1177,6 +1177,11 @@ export default {
         "एक एजेंट ने इस फ़्रेम का कोड बदला है। ऐप को इस पेज पर खोलें, फिर कैप्चर में रीफ़्रेश चुनें।",
       statusUnknown: "स्थिति अज्ञात",
       statusUnknownHint: "यह जाँचा नहीं जा सका कि इस फ़्रेम का कोड बदला या नहीं।",
+      origin: "यहाँ से कैप्चर किया गया",
+      originWidth: "{{width}} px चौड़ा",
+      askAgent: "एजेंट से पूछें",
+      openInInteract: "Interact में खोलें",
+      deleteFrame: "फ़्रेम हटाएँ",
       captured: "{{name}} नाम से कैनवास पर कैप्चर किया गया",
       capturedPageTop:
         "{{height}}px पेज के ऊपरी {{max}}px को {{name}} नाम से कैनवास पर कैप्चर किया गया",
@@ -1185,6 +1190,7 @@ export default {
       noLayer: "पेज का वह हिस्सा इस स्क्रीन की कोई परत नहीं है।",
       pickPath: "चुनी गई परत का पथ",
     },
+    pinsNotShown: "इस फ़्रेम पर न दिखने वाले पिन: {{count}}",
     codePanel: {
       title: "कोड",
       close: "कोड बंद करें",
