@@ -56,6 +56,8 @@ async function openMenu(
           dismiss,
           copiesOf: () => null,
           setJustThisOne: () => true,
+          designSystemMarks: () => undefined,
+          setVariant: () => false,
           dismissAll: () => true,
         }}
       />,
@@ -121,6 +123,17 @@ describe("BuildMenu", () => {
     await clickDismiss();
     expect(dismiss).toHaveBeenCalledWith(change);
     expect(toastError).not.toHaveBeenCalled();
+    await close();
+  });
+
+  it("lists a variant switch with the variant before and after", async () => {
+    const close = await openMenu(
+      vi.fn(() => true),
+      { ...change, property: "variant", before: "solid", after: "ghost" },
+    );
+    expect(document.body.textContent).toContain("variant");
+    expect(document.body.textContent).toContain("solid");
+    expect(document.body.textContent).toContain("ghost");
     await close();
   });
 

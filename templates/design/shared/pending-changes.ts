@@ -23,6 +23,7 @@ export interface PendingChange {
 }
 
 const NODE_ID_ATTRIBUTE = "data-agent-native-node-id";
+export const VARIANT_ATTRIBUTE = "data-variant";
 const NOT_CONTENT_TAGS = new Set([
   "script",
   "style",
@@ -120,6 +121,11 @@ export function diffFrameAgainstCapture(
     const textAfter = ownText(current);
     if (textBefore !== textAfter)
       emit(id, anchor, "text", textBefore, textAfter, scope);
+    const variantBefore = attribute(base, VARIANT_ATTRIBUTE) ?? "";
+    const variantAfter = attribute(current, VARIANT_ATTRIBUTE) ?? "";
+    if (variantBefore !== variantAfter) {
+      emit(id, anchor, "variant", variantBefore, variantAfter, scope);
+    }
     const was = styleDeclarations(base);
     const now = styleDeclarations(current);
     for (const property of new Set([...was.keys(), ...now.keys()])) {
@@ -237,6 +243,20 @@ function reinsertRemoved(
   return html.slice(0, at) + change.before + html.slice(at);
 }
 
+export function setElementVariant(
+  html: string,
+  nodeId: string,
+  variant: string,
+): string | null {
+  const edit = applyVisualEdit(html, {
+    kind: "attribute",
+    target: { selector: selectorFor(nodeId) },
+    name: VARIANT_ATTRIBUTE,
+    value: variant,
+  });
+  return edit.result.status === "applied" ? edit.content : null;
+}
+
 export function dismissPendingChange(
   html: string,
   change: Pick<PendingChange, "nodeId" | "property" | "before">,
@@ -251,19 +271,27 @@ export function dismissPendingChange(
       ? { kind: "deleteNode", target }
       : change.property === "text"
         ? { kind: "textContent", target, value: change.before }
-        : change.before
+        : change.property === "variant"
           ? {
-              kind: "style",
+              kind: "attribute",
               target,
-              property: change.property,
+              name: VARIANT_ATTRIBUTE,
               value: change.before,
+              ...(change.before ? {} : { operation: "remove" as const }),
             }
-          : {
-              kind: "style",
-              operation: "remove",
-              target,
-              property: change.property,
-            };
+          : change.before
+            ? {
+                kind: "style",
+                target,
+                property: change.property,
+                value: change.before,
+              }
+            : {
+                kind: "style",
+                operation: "remove",
+                target,
+                property: change.property,
+              };
   const edit = applyVisualEdit(html, intent);
   return edit.result.status === "applied" ? edit.content : null;
 }

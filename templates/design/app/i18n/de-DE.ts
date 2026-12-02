@@ -1068,6 +1068,10 @@ export default {
       generate: "Generieren",
       migrationFailed: "Migration fehlgeschlagen. Bitte versuche es erneut.",
     },
+    designSystem: {
+      variant: "Variante",
+      tokens: "Tokens",
+    },
     componentProps: {
       alpineTooComplexToEdit:
         "Diese Eigenschaft kann nicht sicher inline bearbeitet werden – der Alpine-Zustand dieser Komponente ist zu komplex. Bearbeite stattdessen den Quellcode.",

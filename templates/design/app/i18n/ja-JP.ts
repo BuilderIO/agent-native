@@ -1060,6 +1060,10 @@ export default {
       generate: "生成",
       migrationFailed: "移行に失敗しました。もう一度お試しください。",
     },
+    designSystem: {
+      variant: "バリアント",
+      tokens: "トークン",
+    },
     componentProps: {
       alpineTooComplexToEdit:
         "このプロパティはインラインで安全に編集できません — このコンポーネントの Alpine の状態が複雑すぎます。代わりにソースを編集してください。",

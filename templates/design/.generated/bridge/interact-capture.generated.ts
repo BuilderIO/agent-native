@@ -2268,6 +2268,59 @@ export const interactCaptureBridgeScript: string = `"use strict";
       settled = true;
       return found2;
     }
+    function tokenRefs(declarations) {
+      var found2 = {};
+      Array.from(declarations).forEach(function(property) {
+        var name = /var\\(\\s*(--(?!_|tw-)[\\w-]+)/.exec(
+          declarations.getPropertyValue(property)
+        )?.[1];
+        if (name) found2[property] = name;
+      });
+      return found2;
+    }
+    function collectTokenRules(rules, out) {
+      Array.from(rules).forEach(function(rule) {
+        if (rule instanceof CSSStyleRule) {
+          var refs = tokenRefs(rule.style);
+          if (Object.keys(refs).length && CSS.supports("selector(" + rule.selectorText + ")")) {
+            out.push({ selector: rule.selectorText, refs });
+          }
+        } else if (rule instanceof CSSMediaRule && !window.matchMedia(rule.conditionText).matches) {
+          return;
+        }
+        if (rule instanceof CSSGroupingRule) {
+          collectTokenRules(rule.cssRules, out);
+        }
+      });
+    }
+    function readableTokenRules() {
+      var out = [];
+      Array.from(document.styleSheets).forEach(function(sheet) {
+        if (sheet.href && new URL(sheet.href).origin !== window.location.origin) {
+          return;
+        }
+        collectTokenRules(sheet.cssRules, out);
+      });
+      return out;
+    }
+    function addDesignSystemMarks(elements, sources) {
+      var rules = readableTokenRules();
+      Object.entries(elements).forEach(function([nodeId, entry]) {
+        var el = sources.get(nodeId);
+        if (!el) return;
+        var source = el;
+        var variant = source.getAttribute("data-variant");
+        if (variant) entry.variant = variant;
+        var tokens = {};
+        rules.forEach(function(rule) {
+          if (source.matches(rule.selector)) Object.assign(tokens, rule.refs);
+        });
+        if (source instanceof HTMLElement) {
+          Object.assign(tokens, tokenRefs(source.style));
+        }
+        if (Object.keys(tokens).length) entry.tokens = tokens;
+      });
+    }
     function frameLocation() {
       var url = new URL(window.location.href);
       var state = url.searchParams.get(STATE_PARAM);
@@ -2330,6 +2383,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
         var documentHeight = documentScrollHeight();
         var html = snapshot.html;
         var app = withCodeLocations ? { location: frameLocation(), elements: await codeLocations(sources) } : null;
+        if (app) addDesignSystemMarks(app.elements, sources);
         if (inlineResources) {
           var inlined = await inlineRuntimeSnapshotResources(
             html,

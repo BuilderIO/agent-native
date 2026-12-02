@@ -4,6 +4,7 @@ import {
   copiesOf,
   diffFrameAgainstCapture,
   dismissPendingChange,
+  setElementVariant,
   setJustThisOne,
   type PendingChange,
 } from "@shared/pending-changes";
@@ -25,6 +26,11 @@ export interface PendingChangesState {
   truncated: boolean;
   elementsByFrame?: Readonly<Record<string, AppFrameCapture["elements"]>>;
   dismiss: (change: PendingChange) => boolean;
+  designSystemMarks: (
+    frameId: string,
+    nodeId: string,
+  ) => { variant?: string; tokens?: Record<string, string> } | undefined;
+  setVariant: (frameId: string, nodeId: string, variant: string) => boolean;
   copiesOf: (
     frameId: string,
     nodeId: string,
@@ -161,6 +167,31 @@ export function usePendingChanges({
     [getScreenContent, applyFileContentUpdate],
   );
 
+  const designSystemMarks = useCallback(
+    (frameId: string, nodeId: string) => {
+      const element = baselines?.[frameId]?.elements[nodeId];
+      if (!element || (!element.variant && !element.tokens)) return undefined;
+      return {
+        ...(element.variant ? { variant: element.variant } : {}),
+        ...(element.tokens ? { tokens: element.tokens } : {}),
+      };
+    },
+    [baselines],
+  );
+
+  const setVariant = useCallback(
+    (frameId: string, nodeId: string, variant: string) => {
+      const html = setElementVariant(
+        getScreenContent(frameId),
+        nodeId,
+        variant,
+      );
+      if (html === null) return false;
+      applyFileContentUpdate(frameId, html);
+      return true;
+    },
+    [getScreenContent, applyFileContentUpdate],
+  );
   const dismissAll = useCallback(() => {
     let allDismissed = true;
     for (const [frameId, baseline] of Object.entries(baselines ?? {})) {
@@ -199,6 +230,8 @@ export function usePendingChanges({
   return {
     changes,
     countsByFrame,
+    designSystemMarks,
+    setVariant,
     elementsByFrame,
     copiesOf: copiesForNode,
     setJustThisOne: markJustThisOne,

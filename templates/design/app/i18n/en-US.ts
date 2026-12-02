@@ -979,6 +979,10 @@ export default {
       generate: "Generate",
       migrationFailed: "Migration failed. Please try again.",
     },
+    designSystem: {
+      variant: "Variant",
+      tokens: "Tokens",
+    },
     componentProps: {
       alpineTooComplexToEdit:
         "Can’t safely edit this prop inline — this component’s Alpine state is too complex. Edit the source instead.",

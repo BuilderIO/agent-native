@@ -100,6 +100,10 @@ import {
 } from "./edit-panel/component-section";
 import { DesignColorTokensProvider } from "./edit-panel/design-color-tokens";
 import {
+  DesignSystemSection,
+  type DesignSystemSectionProps,
+} from "./edit-panel/design-system-section";
+import {
   type DocumentColorCountCache,
   type DocumentColorSourceFile,
   type SelectionColorValue,
@@ -350,6 +354,7 @@ const EMPTY_SCREEN_SIZE_CONSTRAINTS: ScreenSizeConstraints = {
 };
 
 interface EditPanelProps {
+  designSystem?: DesignSystemSectionProps | undefined;
   selectedElement: ElementInfo | null;
   textEditingState?: TextEditingState;
   selectionHidden?: boolean;
@@ -2094,6 +2099,7 @@ function useDocumentColorPalette(files?: DocumentColorSourceFile[]) {
 }
 
 export const EditPanel = memo(function EditPanel({
+  designSystem,
   selectedElement,
   textEditingState,
   selectionHidden = false,
@@ -2848,6 +2854,10 @@ export const EditPanel = memo(function EditPanel({
                         : {})}
                     />
                   )}
+
+                  {designSystem && selectedCount <= 1 ? (
+                    <DesignSystemSection {...designSystem} />
+                  ) : null}
 
                   {aiActions ? (
                     <div className="px-2 py-1.5 shadow-[inset_0_-1px_var(--design-editor-control-border)]">

@@ -1028,6 +1028,10 @@ export default {
       generate: "生成",
       migrationFailed: "迁移失败，请重试。",
     },
+    designSystem: {
+      variant: "变体",
+      tokens: "令牌",
+    },
     componentProps: {
       alpineTooComplexToEdit:
         "无法就地安全编辑此属性——此组件的 Alpine 状态过于复杂。请改为编辑源代码。",

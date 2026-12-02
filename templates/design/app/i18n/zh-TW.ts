@@ -1311,6 +1311,10 @@ export default {
       generate: "生成",
       migrationFailed: "遷移失敗，請再試一次。",
     },
+    designSystem: {
+      variant: "變體",
+      tokens: "權杖",
+    },
     componentProps: {
       alpineTooComplexToEdit:
         "無法安全地就地編輯此屬性——此元件的 Alpine 狀態過於複雜。請改為編輯原始碼。",

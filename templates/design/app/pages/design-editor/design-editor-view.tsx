@@ -1286,6 +1286,23 @@ export function renderDesignEditorView({
     : undefined;
   const copiesFrameId = activeFile?.id;
   const copiesNodeId = selectedElement?.sourceId;
+  const selectedMarks =
+    anStudioEnabled &&
+    canEditActiveVisualScreen &&
+    copiesFrameId &&
+    copiesNodeId
+      ? pendingChanges.designSystemMarks(copiesFrameId, copiesNodeId)
+      : undefined;
+  const designSystem =
+    copiesFrameId && copiesNodeId && selectedMarks
+      ? {
+          ...selectedMarks,
+          onVariantChange: (variant: string) =>
+            pendingChanges.setVariant(copiesFrameId, copiesNodeId, variant),
+          onTokenChange: (property: string, cssVar: string) =>
+            handleStyleChange(property, `var(${cssVar})`),
+        }
+      : undefined;
   const appCopies =
     anStudioEnabled &&
     canEditDesign &&
@@ -1298,6 +1315,7 @@ export function renderDesignEditorView({
       ? pendingChanges.copiesOf(copiesFrameId, copiesNodeId)
       : null;
   const editPanelProps = {
+    designSystem,
     appFrameOrigin: appFrameOriginFor({
       designId: id,
       selectedScreenId: selectedScreenGeometry?.id,

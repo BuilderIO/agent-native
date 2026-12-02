@@ -54,14 +54,14 @@ const PIXEL_PNG = Buffer.from(
 
 async function openRunningApp(
   page: Page,
-  options: { largeImageBytes?: number; path?: string } = {},
+  options: { largeImageBytes?: number; path?: string; part?: boolean } = {},
 ): Promise<Frame> {
   await page.route(`${RUNNING_APP}/**`, (route) => {
     const path = new URL(route.request().url()).pathname;
     if (path === "/app.css") {
       return route.fulfill({
         contentType: "text/css",
-        body: ".card{padding:24px;background:url(/dot.png)}",
+        body: ".card{padding:24px;background:url(/dot.png)} .part{background-color:var(--brand-9);padding:var(--_private)}",
       });
     }
     if (path === "/dot.png") {
@@ -76,6 +76,10 @@ async function openRunningApp(
     return route.fulfill({
       contentType: "text/html",
       body: `<!doctype html><html><head><link rel="stylesheet" href="/app.css"></head><body><div id="card" class="card" data-source-file="src/Card.tsx" data-source-line="12" data-source-column="5">Card</div><img src="/dot.png" alt="">${
+        options.part
+          ? '<button class="part" data-variant="soft" data-source-file="src/Part.tsx" data-source-line="3" data-source-column="1">Part</button>'
+          : ""
+      }${
         options.largeImageBytes ? '<img src="/large.png" alt="">' : ""
       }${INTERACT_CAPTURE_BRIDGE_SCRIPT}</body></html>`,
     });
@@ -250,6 +254,26 @@ describe("interact capture bridge", () => {
     ).toMatchObject({
       correlationId: "pin-1",
       sourceAnchor: { file: "src/Card.tsx", line: 12, column: 5 },
+    });
+    await page.close();
+  });
+
+  it("records a part's variant and the tokens its styles read, and no private ones", async () => {
+    const page = await browser.newPage();
+    await openRunningApp(page, { part: true });
+    await waitForMessage(page, INTERACT_READY);
+    await post(page, {
+      type: INTERACT_CAPTURE,
+      requestId: 7,
+      mode: "page",
+      codeLocations: true,
+    });
+    const result = await waitForMessage(page, INTERACT_CAPTURE_RESULT);
+    const app = result.app as { elements: Record<string, unknown> };
+    expect(Object.values(app.elements)).toContainEqual({
+      anchor: { file: "src/Part.tsx", line: 3, column: 1 },
+      variant: "soft",
+      tokens: { "background-color": "--brand-9" },
     });
     await page.close();
   });

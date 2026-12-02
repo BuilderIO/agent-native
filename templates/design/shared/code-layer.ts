@@ -519,6 +519,7 @@ export interface TextEditIntent {
 
 export interface AttributeEditIntent {
   kind: "attribute";
+  operation?: "remove";
   target: EditIntentTarget;
   name: string;
   value: string;
@@ -8441,9 +8442,14 @@ function applyAttributeEdit(
   if (!intent.name || !SAFE_ATTRIBUTE_NAME.test(intent.name)) {
     return "unsupported";
   }
-  if (!isSafeAttributeValue(intent.name, intent.value)) return "unsupported";
+  if (
+    intent.operation !== "remove" &&
+    !isSafeAttributeValue(intent.name, intent.value)
+  ) {
+    return "unsupported";
+  }
   const attributes: Record<string, string | null> = {
-    [intent.name]: intent.value,
+    [intent.name]: intent.operation === "remove" ? null : intent.value,
   };
   if (intent.name.toLowerCase() === "fill-opacity") {
     const marker = updateOpenPenPathFillOpacityAttribute(element, intent.value);
