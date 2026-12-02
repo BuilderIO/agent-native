@@ -325,6 +325,30 @@ describe("TwitterAPI.io client", () => {
     ).rejects.toMatchObject({ errorCode: "x_unexpected_response", billed: 1 });
   });
 
+  it("refuses a page whose has_next_page is missing or not a boolean, or true without a string cursor, billing the posts it returned", async () => {
+    const posts = [rawPost("1"), rawPost("2")];
+    for (const body of [
+      (({ has_next_page: _, ...rest }) => rest)(timeline(posts)),
+      { ...timeline(posts), has_next_page: "false" },
+      { ...timeline(posts), has_next_page: null },
+      { ...timeline(posts), has_next_page: true, next_cursor: 7 },
+    ]) {
+      serve(() => ({ body }));
+      await expect(
+        listXUserPostsPage("test-token", "1", ""),
+      ).rejects.toMatchObject({
+        errorCode: "x_unexpected_response",
+        billed: 2,
+      });
+    }
+    serve(() => ({
+      body: (({ next_cursor: _, ...rest }) => rest)(timeline(posts)),
+    }));
+    expect(
+      (await listXUserPostsPage("test-token", "1", "")).nextCursor,
+    ).toBeNull();
+  });
+
   it("looks posts up by id, at most 50 a request, counting posts it left out as unavailable and skipping empty ids", async () => {
     const requests = serve(() => ({
       body: {
@@ -342,6 +366,7 @@ describe("TwitterAPI.io client", () => {
       unavailable: ["3"],
       billed: 3,
     });
+
     expect(first(requests).url.pathname).toBe("/twitter/tweets");
     expect(first(requests).url.searchParams.get("tweet_ids")).toBe("1,2,3");
 

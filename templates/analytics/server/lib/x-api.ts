@@ -497,9 +497,15 @@ export async function listXUserPostsPage(
   if (entries.length < raws.length) {
     throw fieldsMissing(path, raws.length - entries.length, raws.length);
   }
-  const hasNext = body.has_next_page === true;
+  if (typeof body.has_next_page !== "boolean") {
+    throw xError(
+      `TwitterAPI.io ${path} didn't say whether more posts follow.`,
+      "x_unexpected_response",
+      billed,
+    );
+  }
   const nextCursor = textOf(body.next_cursor) ?? null;
-  if (hasNext && !nextCursor) {
+  if (body.has_next_page && !nextCursor) {
     throw xError(
       `TwitterAPI.io ${path} said more posts follow but sent no cursor for them.`,
       "x_unexpected_response",
@@ -509,7 +515,7 @@ export async function listXUserPostsPage(
   return {
     entries,
     pinnedId,
-    nextCursor: hasNext ? nextCursor : null,
+    nextCursor: body.has_next_page ? nextCursor : null,
     billed,
   };
 }
