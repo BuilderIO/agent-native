@@ -443,7 +443,11 @@ describe("Content space provisioning", () => {
           spaceId: provisioned.personalSpaceId,
         }),
       ),
-    ).rejects.toThrow("Only user-created workspaces can be deleted");
+    ).rejects.toMatchObject({
+      message: "Personal and organization workspaces cannot be deleted.",
+      errorCode: "CONTENT_SPACE_NOT_DELETABLE",
+      statusCode: 409,
+    });
 
     const workspace = await runWithRequestContext(
       { userEmail: WORKSPACE_OWNER },
