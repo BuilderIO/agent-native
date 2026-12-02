@@ -1658,7 +1658,7 @@ describe("actionErrorMessage", () => {
           error: "Internal server error",
           errorCode: "action_execution_failed",
         },
-        { status: 409, headers: actionServerHeaders },
+        { status: 503, headers: actionServerHeaders },
       ),
     );
 
