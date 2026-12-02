@@ -926,6 +926,7 @@ export default {
     kindBuild: "Build",
     kindInteractChat: "Chat do Interact",
     kindReject: "Desfazer",
+    outsideSelection: "O agente alterou {{count}} arquivos fora da sua seleção",
   },
   designEditor: {
     standaloneHtmlDescription:

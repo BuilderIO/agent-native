@@ -37,6 +37,7 @@ export interface PendingChangesState {
   ) => { count: number; justThisOne: boolean } | null;
   setJustThisOne: (frameId: string, nodeId: string, on: boolean) => boolean;
   dismissAll: () => boolean;
+  anchorFileOf: (frameId: string, nodeId: string) => string | null;
 }
 
 export function usePendingChanges({
@@ -235,6 +236,9 @@ export function usePendingChanges({
     elementsByFrame,
     copiesOf: copiesForNode,
     setJustThisOne: markJustThisOne,
+    anchorFileOf: (frameId: string, nodeId: string) =>
+      new Map(Object.entries(baselines?.[frameId]?.elements ?? {})).get(nodeId)
+        ?.anchor.file ?? null,
     dismissAll,
     status: !active
       ? "ready"

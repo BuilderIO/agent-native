@@ -418,3 +418,19 @@ export function reapplyChange(
   }
   return applied ? content : null;
 }
+
+export function filesOutsideSelection(
+  changedFiles: readonly string[],
+  selectedFile: string,
+): string[] {
+  const bare = (file: string) => file.replace(/^\.?\//, "");
+  const selected = bare(selectedFile);
+  return changedFiles.filter((file) => {
+    const changed = bare(file);
+    return !(
+      changed === selected ||
+      changed.endsWith(`/${selected}`) ||
+      selected.endsWith(`/${changed}`)
+    );
+  });
+}

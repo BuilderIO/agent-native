@@ -6,6 +6,7 @@ import {
   copiesOf,
   diffFrameAgainstCapture,
   dismissPendingChange,
+  filesOutsideSelection,
   reapplyChange,
   setJustThisOne,
   type PendingChange,
@@ -248,5 +249,17 @@ describe("changeLanded and reapplyChange", () => {
         baseline.elements,
       ),
     ).toBeNull();
+  });
+});
+
+describe("filesOutsideSelection", () => {
+  it("flags files other than the selection's, however the path is written", () => {
+    expect(
+      filesOutsideSelection(
+        ["./src/Card.tsx", "app/src/Card.tsx", "src/Other.tsx", "styles.css"],
+        "src/Card.tsx",
+      ),
+    ).toEqual(["src/Other.tsx", "styles.css"]);
+    expect(filesOutsideSelection(["src/Card.tsx"], "src/Card.tsx")).toEqual([]);
   });
 });

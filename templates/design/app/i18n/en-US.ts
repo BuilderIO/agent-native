@@ -848,6 +848,8 @@ export default {
     kindBuild: "Build",
     kindInteractChat: "Interact chat",
     kindReject: "Undo",
+    outsideSelection:
+      "The agent changed {{count}} files outside your selection",
   },
   designEditor: {
     standaloneHtmlDescription:

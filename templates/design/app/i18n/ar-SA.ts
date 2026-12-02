@@ -914,6 +914,7 @@ export default {
     kindBuild: "بناء",
     kindInteractChat: "دردشة Interact",
     kindReject: "تراجع",
+    outsideSelection: "غيّر الوكيل {{count}} ملفات خارج تحديدك",
   },
   designEditor: {
     standaloneHtmlDescription:
