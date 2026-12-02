@@ -12,6 +12,7 @@ const mocks = vi.hoisted(() => {
   selectChain.where.mockImplementation(() => selectChain);
   selectChain.limit.mockImplementation(() => Promise.resolve(sourceRows));
   return {
+    selectLimit: selectChain.limit,
     db: { select: vi.fn(() => selectChain) },
     schema: {
       designFiles: {
@@ -23,6 +24,8 @@ const mocks = vi.hoisted(() => {
     },
     assertAccess: vi.fn(),
     createFileRun: vi.fn(),
+    updateFileRun: vi.fn(),
+    readFrameCapture: vi.fn(async (): Promise<unknown> => null),
     anStudioEnabled: vi.fn(async () => false),
     uploadFile: vi.fn(),
     saveFrameCapture: vi.fn(),
@@ -62,6 +65,9 @@ vi.mock("./create-file.js", () => ({
   default: { run: mocks.createFileRun },
 }));
 vi.mock("./delete-file.js", () => ({ default: { run: vi.fn() } }));
+vi.mock("./update-file.js", () => ({
+  default: { run: mocks.updateFileRun },
+}));
 vi.mock("../server/lib/an-studio.js", () => ({
   isAnStudioEnabled: mocks.anStudioEnabled,
 }));
@@ -74,6 +80,7 @@ vi.mock("@agent-native/core/server/request-context", () => ({
 vi.mock("../server/lib/frame-captures.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../server/lib/frame-captures.js")>()),
   saveFrameCapture: mocks.saveFrameCapture,
+  readFrameCapture: mocks.readFrameCapture,
   hasFrameCapture: async () => false,
 }));
 
@@ -321,6 +328,61 @@ describe("capture-screen-to-canvas", () => {
       ).rejects.toMatchObject({
         errorCode: "capture_file_storage_unavailable",
       });
+      expect(mocks.createFileRun).not.toHaveBeenCalled();
+      expect(mocks.saveFrameCapture).not.toHaveBeenCalled();
+    });
+
+    it("refreshes a captured frame in place and keeps its place on the canvas", async () => {
+      mocks.uploadFile.mockResolvedValue({
+        url: "https://cdn.example.com/capture.png",
+        provider: "test",
+      });
+      mocks.selectLimit
+        .mockResolvedValueOnce([
+          { id: "home", filename: "home.html", fileType: "html" },
+        ])
+        .mockResolvedValueOnce([
+          { id: "about", filename: "about.html", content: "<p>old</p>" },
+        ]);
+      mocks.readFrameCapture.mockResolvedValueOnce({ html: "<p>old</p>" });
+      const result = await action.run({
+        designId: "design-1",
+        sourceFileId: "home",
+        mode: "page",
+        html,
+        app,
+        refreshFrameId: "about",
+      });
+      expect(mocks.createFileRun).not.toHaveBeenCalled();
+      expect(mocks.updateFileRun).toHaveBeenCalledWith(
+        { id: "about", content: expect.stringContaining(">Card") },
+        undefined,
+      );
+      expect(mocks.saveFrameCapture).toHaveBeenCalledWith(
+        expect.objectContaining({ frameId: "about" }),
+      );
+      expect(result.placement).toBe("refreshed");
+      expect(
+        (mocks.getDesignData().canvasFrames as Record<string, unknown>).about,
+      ).toMatchObject({ x: 1496, y: 0 });
+    });
+
+    it("refuses to refresh a frame that is not a captured app frame", async () => {
+      mocks.uploadFile.mockResolvedValue({
+        url: "https://cdn.example.com/capture.png",
+        provider: "test",
+      });
+      await expect(
+        action.run({
+          designId: "design-1",
+          sourceFileId: "home",
+          mode: "page",
+          html,
+          app,
+          refreshFrameId: "about",
+        }),
+      ).rejects.toMatchObject({ errorCode: "capture_frame_not_found" });
+      expect(mocks.updateFileRun).not.toHaveBeenCalled();
       expect(mocks.createFileRun).not.toHaveBeenCalled();
       expect(mocks.saveFrameCapture).not.toHaveBeenCalled();
     });

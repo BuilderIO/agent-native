@@ -1109,6 +1109,7 @@ export default {
       selectToEditHint: "페이지에서 바꿀 요소를 선택하세요",
       capture: "캔버스에 캡처",
       captureHint: "페이지의 일부를 캔버스에 복사해 디자인에 사용하세요",
+      captureRefresh: "{{name}} 새로 고침",
       captureWholePage: "전체 페이지",
       captureVisible: "화면에 보이는 영역",
       capturePick: "일부 선택",
@@ -1142,6 +1143,12 @@ export default {
       nothingPicked: "먼저 페이지의 일부를 선택하세요.",
       unreadable: "캡처하려고 페이지를 읽지 못했습니다.",
       failed: "캔버스에 캡처하지 못했습니다.",
+      refreshed: "앱에서 {{name}}을(를) 새로 고침했습니다",
+      codeChanged: "코드 변경됨",
+      codeChangedHint:
+        "에이전트가 이 프레임의 코드를 변경했습니다. 이 페이지에서 앱을 연 다음 캡처에서 새로 고침을 선택하세요.",
+      statusUnknown: "상태 알 수 없음",
+      statusUnknownHint: "이 프레임의 코드가 변경되었는지 확인할 수 없습니다.",
       captured: "캔버스에 캡처됨: {{name}}",
       capturedPageTop:
         "{{height}}px 페이지의 상단 {{max}}px를 캔버스에 캡처됨: {{name}}",

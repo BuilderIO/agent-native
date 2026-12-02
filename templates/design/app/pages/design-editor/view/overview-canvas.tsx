@@ -323,6 +323,8 @@ export function renderOverviewCanvas({
         exportPreviewScreenId={exportPreviewScreenId}
         hiddenScreenIds={hiddenLayerIds}
         lockedScreenIds={lockedLayerIds}
+        appFrameLabels={editorModes.appFrameLabels}
+        onOpenAppFrame={editorModes.openAppFrameInInteract}
         pixelGridEnabled={pixelGrid}
         snapToPixelGrid={snapToPixelGrid}
         showRulers={rulers}

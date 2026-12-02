@@ -1549,7 +1549,10 @@ export function renderDesignEditorView({
                         }
                       : {})}
                     {...(canEditDesign
-                      ? { onCapture: interactCapture.capture }
+                      ? {
+                          onCapture: interactCapture.capture,
+                          refreshFrameName: interactCapture.refreshFrameName,
+                        }
                       : {})}
                     onModeChange={handleToolbarModeChange}
                     showModeTabs

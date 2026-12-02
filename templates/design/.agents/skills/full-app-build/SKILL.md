@@ -126,6 +126,13 @@ parameter, such as `/orders?an-state=empty`, and that changes nothing when the
 parameter is absent. Then add that URL with `add-builder-screens`; a capture
 taken there keeps the state name.
 
+`read-app-frame-status` `{designId}` lists the captured frames that show
+`Code changed`: an agent run since the capture changed a file behind the
+frame, a shared style or config file, or used tools whose files can't be
+listed. A capture needs the live page, so you can't refresh a frame yourself;
+tell the user to click the frame's `Code changed` badge, which opens the app
+at that page, then choose `Refresh` under Capture.
+
 ## Drafts
 
 The running app is the draft. `merge-draft` `{designId}` merges it into the

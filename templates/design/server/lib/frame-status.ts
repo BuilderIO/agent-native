@@ -1,0 +1,117 @@
+import { assertAccess } from "@agent-native/core/sharing";
+import { and, desc, eq, gt, isNull, or, sql } from "drizzle-orm";
+
+import { getDb, schema } from "../db/index.js";
+import { readAppRunOutcome } from "./app-runs.js";
+
+export const MAX_STATUS_FRAMES = 200;
+const MAX_RUNS = 500;
+
+const SHARED_FILE_RE =
+  /\.(?:css|scss|sass|less|styl|pcss)$|(?:^|\/)(?:tailwind|postcss|vite|next|nuxt|svelte|astro|webpack|tsconfig|package|components)(?:\.[^/]*)?$|(?:^|\/)[^/]*(?:tokens?|theme)[^/]*$/i;
+
+function normalizePath(file: string): string {
+  return file
+    .replace(/^[a-z][a-z0-9+.-]*:\/\/\/?/i, "")
+    .replace(/[?#].*$/, "")
+    .replace(/^(?:\.\.?\/)+/, "")
+    .replace(/^\/+/, "");
+}
+
+function samePath(a: string, b: string): boolean {
+  return a === b || a.endsWith(`/${b}`) || b.endsWith(`/${a}`);
+}
+
+export function codeChangedFor(
+  anchorFiles: ReadonlySet<string>,
+  runs: ReadonlyArray<{ changedFiles: string[] | null }>,
+): boolean {
+  const anchors = [...anchorFiles].map(normalizePath);
+  return runs.some(
+    ({ changedFiles }) =>
+      changedFiles === null ||
+      changedFiles
+        .map(normalizePath)
+        .some(
+          (changed) =>
+            SHARED_FILE_RE.test(changed) ||
+            anchors.some((anchor) => samePath(anchor, changed)),
+        ),
+  );
+}
+
+export interface FrameStatus {
+  codeChanged: boolean;
+}
+
+export async function readFrameStatuses(
+  designId: string,
+  now = Date.now(),
+): Promise<Record<string, FrameStatus>> {
+  await assertAccess("design", designId, "viewer");
+  const db = getDb();
+  const captures = await db
+    .selectDistinctOn([schema.designFrameCaptures.frameId], {
+      frameId: schema.designFrameCaptures.frameId,
+      capturedAt: schema.designFrameCaptures.capturedAt,
+      anchorFiles: sql<
+        string[]
+        // guard:allow-unbounded-read — walks one capture row's elements JSON, not a table
+      >`(SELECT coalesce(array_agg(DISTINCT element.value->'anchor'->>'file'), '{}') FROM jsonb_each(${schema.designFrameCaptures.elements}) AS element)`,
+    })
+    .from(schema.designFrameCaptures)
+    .where(eq(schema.designFrameCaptures.designId, designId))
+    .orderBy(
+      schema.designFrameCaptures.frameId,
+      desc(schema.designFrameCaptures.capturedAt),
+    )
+    .limit(MAX_STATUS_FRAMES);
+  if (captures.length === 0) return {};
+  const oldest = captures.reduce(
+    (min, capture) => (capture.capturedAt < min ? capture.capturedAt : min),
+    captures[0]?.capturedAt ?? "",
+  );
+  const runs = await db
+    .select({
+      startedAt: schema.designAppRuns.startedAt,
+      finishedAt: schema.designAppRuns.finishedAt,
+      outcome: schema.designAppRuns.outcome,
+      changedFiles: schema.designAppRuns.changedFiles,
+    })
+    .from(schema.designAppRuns)
+    .where(
+      and(
+        eq(schema.designAppRuns.designId, designId),
+        or(
+          isNull(schema.designAppRuns.finishedAt),
+          gt(schema.designAppRuns.finishedAt, oldest),
+        ),
+      ),
+    )
+    .orderBy(desc(schema.designAppRuns.startedAt))
+    .limit(MAX_RUNS + 1);
+  const tooManyRuns = runs.length > MAX_RUNS;
+  const settled = runs.flatMap((run) => {
+    const outcome = readAppRunOutcome(run, now);
+    if (outcome === "running") return [];
+    return [
+      {
+        endedAt: run.finishedAt ?? new Date(now).toISOString(),
+        changedFiles: run.finishedAt ? run.changedFiles : null,
+      },
+    ];
+  });
+  return Object.fromEntries(
+    captures.map((capture) => [
+      capture.frameId,
+      {
+        codeChanged:
+          tooManyRuns ||
+          codeChangedFor(
+            new Set(capture.anchorFiles),
+            settled.filter((run) => run.endedAt > capture.capturedAt),
+          ),
+      },
+    ]),
+  );
+}

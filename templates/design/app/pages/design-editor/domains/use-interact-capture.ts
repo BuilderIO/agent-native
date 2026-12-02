@@ -72,6 +72,7 @@ export interface InteractCaptureControls {
   stopSelect: () => void;
   capture: (target: InteractCaptureTarget) => void;
   capturing: boolean;
+  refreshFrameName: string | null;
   pick: InteractPick | null;
   selectPickStep: (layerId: string) => void;
   selectCaptureDisabledReason: string | null;
@@ -191,7 +192,9 @@ export function useInteractCapture({
   selectLayer,
   setActiveFileId,
   onRuntimeLayerSnapshot,
+  refreshFrame = null,
 }: {
+  refreshFrame?: { id: string; name: string; mode: "page" | "visible" } | null;
   t: Translate;
   designId: string | undefined;
   interactActive: boolean;
@@ -331,6 +334,7 @@ export function useInteractCapture({
       frame: HTMLIFrameElement,
       sourceFileId: string,
       mode: InteractCaptureMode,
+      refreshing?: { id: string; name: string },
     ) => {
       const { t } = latestRef.current;
       if (!designId) return;
@@ -362,6 +366,7 @@ export function useInteractCapture({
           html: result.html,
           mode,
           ...(result.app ? { app: result.app } : {}),
+          ...(refreshing ? { refreshFrameId: refreshing.id } : {}),
           viewport: {
             width: capDimension(result.viewport.width),
             height: capDimension(result.viewport.height),
@@ -386,6 +391,14 @@ export function useInteractCapture({
               }
             : {}),
         });
+        if (refreshing) {
+          toast.success(
+            t("designEditor.interactCapture.refreshed", {
+              name: refreshing.name,
+            }),
+          );
+          return;
+        }
         if (saved.appCapture) {
           const captured: AppEventProperties["app_frame_captured"] = {
             scope:
@@ -437,12 +450,19 @@ export function useInteractCapture({
         toast.error(t("designEditor.interactCapture.notLoaded"));
         return;
       }
+      if (target === "refresh") {
+        if (refreshFrame) {
+          void saveCapture(frame, screenId, refreshFrame.mode, refreshFrame);
+        }
+        return;
+      }
       void saveCapture(frame, screenId, target === "page" ? "page" : "visible");
     },
     [
       activeScreen?.id,
       canEditDesign,
       capturing,
+      refreshFrame,
       refuseUnsupported,
       saveCapture,
       startSelect,
@@ -696,6 +716,7 @@ export function useInteractCapture({
     stopSelect,
     capture,
     capturing,
+    refreshFrameName: refreshFrame?.name ?? null,
     pick,
     selectPickStep,
     selectCaptureDisabledReason,
