@@ -201,11 +201,14 @@ async function prepareAppFrame(
   };
 }
 
-const changeKey = (change: {
-  nodeId: string;
-  property: string;
-  after: string;
-}) => `${change.nodeId}|${change.property}|${change.after}`;
+const builtChangeSchema = z.object({
+  nodeId: z.string(),
+  property: z.string(),
+  after: z.string(),
+});
+
+const changeKey = (change: z.infer<typeof builtChangeSchema>) =>
+  `${change.nodeId}|${change.property}|${change.after}`;
 
 async function sentChangeKeys(
   designId: string,
@@ -226,9 +229,12 @@ async function sentChangeKeys(
     )
     .limit(MAX_BUILD_CHANGES);
   return new Set(
-    rows.flatMap((row) =>
-      row.change ? [changeKey(JSON.parse(row.change))] : [],
-    ),
+    rows.flatMap((row) => {
+      const change = builtChangeSchema.safeParse(
+        JSON.parse(row.change ?? "null"),
+      );
+      return change.success ? [changeKey(change.data)] : [];
+    }),
   );
 }
 
@@ -379,9 +385,7 @@ export default defineAction({
     urlPath: z.string().nullable(),
     message: z.string(),
     appCapture: z.object({ firstCapture: z.boolean() }).optional(),
-    build: z
-      .object({ landed: z.number(), missed: z.number(), reapplied: z.number() })
-      .optional(),
+    build: z.object({ landed: z.number(), missed: z.number() }).optional(),
     _receipt: z.object({
       changed: z.boolean(),
       verified: z.boolean(),
@@ -408,6 +412,13 @@ export default defineAction({
       actionName: "capture-screen-to-canvas",
     });
     await assertAccess("design", designId, "editor");
+    if (buildBatchId && !refreshFrameId) {
+      errors.fail(
+        "A Build's batch id only goes with the frame being refreshed.",
+        "capture_app_invalid",
+        { statusCode: 400 },
+      );
+    }
 
     if (!html?.trim()) {
       errors.fail(
@@ -680,7 +691,7 @@ export default defineAction({
 
     const settled =
       refreshed && buildBatchId
-        ? await settleBuildBatch(designId, buildBatchId, refreshed.id, context)
+        ? await settleBuildBatch(designId, buildBatchId, refreshed.id)
         : null;
 
     const { placement } = placed;

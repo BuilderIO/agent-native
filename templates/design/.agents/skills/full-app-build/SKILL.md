@@ -141,7 +141,10 @@ returns the files the run changed (`null` means unknown, not none). One Build
 runs at a time per design. A change then counts as landed or missed only after
 the user refreshes its frame (Refresh under Capture): `read-build-batch`
 `{designId}` shows each change as sent (waiting for that refresh), landed or
-missed, and missed ones come back as pending edits on the refreshed frame.
+missed. Missed changes are not re-applied to the refreshed frame: they stay
+listed as missed for the user to decide. A change counts as landed only when
+the refreshed capture shows its inline value or text, so a style the app's
+agent wrote as a class reads as missed.
 
 ## Drafts
 

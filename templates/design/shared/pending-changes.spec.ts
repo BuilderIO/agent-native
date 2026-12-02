@@ -4,7 +4,6 @@ import {
   changeLanded,
   diffFrameAgainstCapture,
   dismissPendingChange,
-  reapplyChange,
   type PendingChange,
 } from "./pending-changes";
 
@@ -123,7 +122,7 @@ describe("dismissPendingChange", () => {
   });
 });
 
-describe("changeLanded and reapplyChange", () => {
+describe("changeLanded", () => {
   const edited = baseline.html
     .replace('style="color: red"', 'style="color: blue"')
     .replace(">One<", ">Uno<");
@@ -143,20 +142,5 @@ describe("changeLanded and reapplyChange", () => {
         baseline.elements,
       ),
     ).toBe(true);
-  });
-
-  it("puts a missed change back on the refreshed frame so it stays pending", () => {
-    const reapplied = reapplyChange(baseline.html, color, baseline.elements);
-    expect(reapplied).not.toBeNull();
-    expect(summary(diff(reapplied ?? ""))).toEqual([
-      ["a", "color", "red", "blue"],
-    ]);
-    expect(
-      reapplyChange(
-        baseline.html,
-        { anchor: at(1), property: "add", after: "<b>x</b>" },
-        baseline.elements,
-      ),
-    ).toBeNull();
   });
 });
