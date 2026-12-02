@@ -2,11 +2,17 @@
 
 import type { ContentDatabaseItem, DocumentProperty } from "@shared/api";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, type ReactNode } from "react";
+import { act, type ReactNode, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { toast } from "sonner";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
 import { richEditor, setRichEditorValue } from "../comment-composer-test-utils";
@@ -561,6 +567,71 @@ describe("Comments on a Collection table cell", () => {
     await act(async () => root.unmount());
     root = createRoot(container);
     dialog.remove();
+  });
+
+  it("starts a comment from a cell in a full-screen view, whose dialog keeps focus inside it", async () => {
+    stored = [comment("t-status", "status")];
+    function FullScreen({ children }: { children: ReactNode }) {
+      const [element, setElement] = useState<HTMLDivElement | null>(null);
+      return (
+        <Dialog open>
+          <DialogContent ref={setElement} closeLabel="Close">
+            <DialogTitle>Tasks</DialogTitle>
+            <DialogDescription>Tasks</DialogDescription>
+            <DatabaseCellCommentsContainerContext.Provider value={element}>
+              {children}
+            </DatabaseCellCommentsContainerContext.Provider>
+          </DialogContent>
+        </Dialog>
+      );
+    }
+    await render(
+      <FullScreen>
+        {cell(
+          row(
+            { canComment: true, canEdit: true },
+            {
+              open: 1,
+              properties: { status: { open: 1, latestThreadId: "t-status" } },
+            },
+          ),
+        )}
+      </FullScreen>,
+    );
+    const dialog = document.querySelector<HTMLElement>('[role="dialog"]')!;
+    const start = dialog.querySelector<HTMLButtonElement>(
+      "[data-database-cell-comment-start]",
+    )!;
+    // A mouse press focuses the button before its click.
+    start.focus();
+    await act(async () => start.click());
+    await settle();
+    expect(card()?.getAttribute("data-database-cell-comment-card")).toBe(
+      "start",
+    );
+    expect(dialog.contains(card())).toBe(true);
+    expect(document.activeElement).toBe(richEditor(card()!));
+
+    await act(async () => start.click());
+    await settle();
+    expect(card()).toBeNull();
+
+    const marker = dialog.querySelector<HTMLButtonElement>(
+      "[data-database-cell-comments]",
+    )!;
+    marker.focus();
+    await act(async () => marker.click());
+    await settle();
+    expect(card()?.getAttribute("data-database-cell-comment-card")).toBe(
+      "read",
+    );
+    start.focus();
+    await act(async () => start.click());
+    await settle();
+    expect(card()?.getAttribute("data-database-cell-comment-card")).toBe(
+      "start",
+    );
+    expect(document.activeElement).toBe(richEditor(card()!));
   });
 
   it("offers no way to start a comment to someone who can only view", async () => {

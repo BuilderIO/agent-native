@@ -2352,12 +2352,18 @@ function CommentsSidebarBody({
     // none at all (null) and stays put. A new comment takes focus from the
     // page, which keeps it through the toolbar click or shortcut that opened
     // the comment, so typing goes into the comment. A restored draft only
-    // takes focus nobody else holds.
+    // takes focus nobody else holds. Focus on something around the composer,
+    // such as the page or the popover holding focus while the composer
+    // mounts, is held by nobody else.
     const isNew =
       pendingFocus.current !== null && pendingFocus.current.start === undefined;
+    const heldElsewhere = (node: Node) => {
+      const card = pendingCardRef.current;
+      return !card?.contains(node) && !(card && node.contains(card));
+    };
     let movedAway = false;
     const relinquish = (event: FocusEvent) => {
-      if (!pendingCardRef.current?.contains(event.target as Node))
+      if (event.target instanceof Node && heldElsewhere(event.target))
         movedAway = true;
     };
     document.addEventListener("focusin", relinquish);
@@ -2371,14 +2377,7 @@ function CommentsSidebarBody({
       if (input && card) {
         if (card.contains(document.activeElement)) return;
         const active = document.activeElement;
-        if (
-          !isNew &&
-          active &&
-          active !== document.body &&
-          active !== document.documentElement &&
-          active.isConnected
-        )
-          return;
+        if (!isNew && active?.isConnected && heldElsewhere(active)) return;
         input.focus();
         if (saved.start !== undefined && saved.end !== undefined)
           input.setSelection(saved.start, saved.end, saved.direction);
