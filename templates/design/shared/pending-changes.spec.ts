@@ -53,6 +53,33 @@ describe("diffFrameAgainstCapture", () => {
     expect(diff(stamped)).toEqual([]);
   });
 
+  it("lists a variant switch as one change and undoes it, and ignores an unchanged variant", () => {
+    const withVariant = {
+      ...baseline,
+      html: baseline.html.replace(
+        '<p data-agent-native-node-id="b">',
+        '<p data-agent-native-node-id="b" data-variant="solid">',
+      ),
+    };
+    const switched = withVariant.html.replace("solid", "ghost");
+    const changes = diffFrameAgainstCapture(
+      { id: "f1", html: switched },
+      withVariant,
+    );
+    expect(summary(changes)).toEqual([["b", "variant", "solid", "ghost"]]);
+    expect(
+      changes.map((change) =>
+        dismissPendingChange(switched, change, withVariant),
+      )[0],
+    ).toContain('data-variant="solid"');
+    expect(
+      diffFrameAgainstCapture(
+        { id: "f1", html: withVariant.html },
+        withVariant,
+      ),
+    ).toEqual([]);
+  });
+
   it("lists a deleted element and an added one", () => {
     const deleted = baseline.html.replace(
       '<p data-agent-native-node-id="b">One</p>',

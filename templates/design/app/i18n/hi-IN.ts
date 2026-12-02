@@ -1043,6 +1043,10 @@ export default {
       generate: "जनरेट करें",
       migrationFailed: "माइग्रेशन विफल रहा। कृपया फिर से कोशिश करें।",
     },
+    designSystem: {
+      variant: "वेरिएंट",
+      tokens: "टोकन",
+    },
     componentProps: {
       alpineTooComplexToEdit:
         "इस प्रॉप को इनलाइन सुरक्षित रूप से संपादित नहीं किया जा सकता — इस कॉम्पोनेंट की Alpine स्थिति बहुत जटिल है। इसके बजाय सोर्स संपादित करें।",

@@ -2268,6 +2268,53 @@ export const interactCaptureBridgeScript: string = `"use strict";
       settled = true;
       return found2;
     }
+    function tokenRefs(declarations, found2) {
+      Array.from(declarations).forEach(function(property) {
+        var name = /var\\(\\s*(--(?!_|tw-)[\\w-]+)/.exec(
+          declarations.getPropertyValue(property)
+        )?.[1];
+        if (name) found2[property] = name;
+      });
+    }
+    function styleRules(rules, out) {
+      Array.from(rules).forEach(function(rule) {
+        if (rule instanceof CSSStyleRule) {
+          out.push(rule);
+        } else if (rule instanceof CSSMediaRule && !window.matchMedia(rule.conditionText).matches) {
+          return;
+        } else if (rule instanceof CSSGroupingRule) {
+          styleRules(rule.cssRules, out);
+        }
+      });
+    }
+    function readableStyleRules() {
+      var out = [];
+      Array.from(document.styleSheets).forEach(function(sheet) {
+        if (sheet.href && new URL(sheet.href).origin !== window.location.origin) {
+          return;
+        }
+        styleRules(sheet.cssRules, out);
+      });
+      return out;
+    }
+    function addDesignSystemMarks(elements, sources) {
+      var rules = readableStyleRules().filter(function(rule) {
+        return rule.cssText.indexOf("var(--") !== -1;
+      });
+      Object.entries(elements).forEach(function([nodeId, entry]) {
+        var el = sources.get(nodeId);
+        if (!el) return;
+        var source = el;
+        var variant = source.getAttribute("data-variant");
+        if (variant) entry.variant = variant;
+        var tokens = {};
+        rules.forEach(function(rule) {
+          if (source.matches(rule.selectorText)) tokenRefs(rule.style, tokens);
+        });
+        if (source instanceof HTMLElement) tokenRefs(source.style, tokens);
+        if (Object.keys(tokens).length) entry.tokens = tokens;
+      });
+    }
     function frameLocation() {
       var url = new URL(window.location.href);
       var state = url.searchParams.get(STATE_PARAM);
@@ -2330,6 +2377,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
         var documentHeight = documentScrollHeight();
         var html = snapshot.html;
         var app = withCodeLocations ? { location: frameLocation(), elements: await codeLocations(sources) } : null;
+        if (app) addDesignSystemMarks(app.elements, sources);
         if (inlineResources) {
           var inlined = await inlineRuntimeSnapshotResources(
             html,

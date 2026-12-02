@@ -3,6 +3,7 @@ import type { AppFrameCapture } from "@shared/app-frames";
 import {
   diffFrameAgainstCapture,
   dismissPendingChange,
+  setElementVariant,
   type PendingChange,
 } from "@shared/pending-changes";
 import { useCallback, useMemo, useRef } from "react";
@@ -22,6 +23,11 @@ export interface PendingChangesState {
   status: "loading" | "error" | "ready";
   truncated: boolean;
   dismiss: (change: PendingChange) => boolean;
+  designSystemMarks: (
+    frameId: string,
+    nodeId: string,
+  ) => { variant?: string; tokens?: Record<string, string> } | undefined;
+  setVariant: (frameId: string, nodeId: string, variant: string) => boolean;
 }
 
 export function usePendingChanges({
@@ -105,9 +111,37 @@ export function usePendingChanges({
     [baselines, getScreenContent, applyFileContentUpdate],
   );
 
+  const designSystemMarks = useCallback(
+    (frameId: string, nodeId: string) => {
+      const element = baselines?.[frameId]?.elements[nodeId];
+      if (!element || (!element.variant && !element.tokens)) return undefined;
+      return {
+        ...(element.variant ? { variant: element.variant } : {}),
+        ...(element.tokens ? { tokens: element.tokens } : {}),
+      };
+    },
+    [baselines],
+  );
+
+  const setVariant = useCallback(
+    (frameId: string, nodeId: string, variant: string) => {
+      const html = setElementVariant(
+        getScreenContent(frameId),
+        nodeId,
+        variant,
+      );
+      if (html === null) return false;
+      applyFileContentUpdate(frameId, html);
+      return true;
+    },
+    [getScreenContent, applyFileContentUpdate],
+  );
+
   return {
     changes,
     countsByFrame,
+    designSystemMarks,
+    setVariant,
     status: !active
       ? "ready"
       : isError

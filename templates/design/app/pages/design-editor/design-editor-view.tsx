@@ -1261,7 +1261,30 @@ export function renderDesignEditorView({
   const alignDisabledReason = alignDisabledReasonKey
     ? t(alignDisabledReasonKey)
     : undefined;
+  const selectedLayer = selectedElement?.sourceLayerIdentity;
+  const selectedMarks =
+    anStudioEnabled && canEditActiveVisualScreen && selectedLayer
+      ? pendingChanges.designSystemMarks(
+          selectedLayer.screenId,
+          selectedLayer.nodeId,
+        )
+      : undefined;
+  const designSystem =
+    selectedLayer && selectedMarks
+      ? {
+          ...selectedMarks,
+          onVariantChange: (variant: string) =>
+            pendingChanges.setVariant(
+              selectedLayer.screenId,
+              selectedLayer.nodeId,
+              variant,
+            ),
+          onTokenChange: (property: string, cssVar: string) =>
+            handleStyleChange(property, `var(${cssVar})`),
+        }
+      : undefined;
   const editPanelProps = {
+    designSystem,
     selectedElement,
     textEditingState,
     selectionHidden: activeLayerHidden,

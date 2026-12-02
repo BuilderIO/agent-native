@@ -1038,6 +1038,10 @@ export default {
       generate: "إنشاء",
       migrationFailed: "فشل الترحيل. يُرجى المحاولة مرة أخرى.",
     },
+    designSystem: {
+      variant: "النمط",
+      tokens: "الرموز",
+    },
     componentProps: {
       alpineTooComplexToEdit:
         "تعذّر تعديل هذه الخاصية مضمّنًا بأمان — حالة Alpine لهذا المكوّن معقّدة جدًا. عدّل الشيفرة المصدرية بدلاً من ذلك.",

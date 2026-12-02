@@ -1046,6 +1046,10 @@ export default {
       generate: "생성",
       migrationFailed: "마이그레이션에 실패했습니다. 다시 시도해 주세요.",
     },
+    designSystem: {
+      variant: "변형",
+      tokens: "토큰",
+    },
     componentProps: {
       alpineTooComplexToEdit:
         "이 속성은 인라인으로 안전하게 편집할 수 없습니다 — 이 컴포넌트의 Alpine 상태가 너무 복잡합니다. 대신 소스를 편집하세요.",

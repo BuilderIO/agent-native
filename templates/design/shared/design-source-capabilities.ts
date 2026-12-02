@@ -151,9 +151,7 @@ export const FUSION_CONNECTED_CAPABILITIES: DesignSourceCapabilities = {
   captureState: available(),
   indexComponents: available(),
   indexTokens: available(),
-  writeTokens: planned(
-    "Token write-back remains planned until bridge hardening",
-  ),
+  writeTokens: available(),
   branch: available(),
   deployPreview: available(),
   deploy: available(),

@@ -151,6 +151,26 @@ function boundedString(value: unknown, max: number): value is string {
   return typeof value === "string" && value.length > 0 && value.length <= max;
 }
 
+const MAX_TOKENS_PER_ELEMENT = 24;
+
+function parseTokens(value: unknown): Record<string, string> | undefined {
+  if (!value || typeof value !== "object") return undefined;
+  const tokens: Record<string, string> = {};
+  for (const [property, name] of Object.entries(value).slice(
+    0,
+    MAX_TOKENS_PER_ELEMENT,
+  )) {
+    if (
+      boundedString(property, 64) &&
+      boundedString(name, 64) &&
+      /^--[\w-]+$/.test(name)
+    ) {
+      tokens[property] = name;
+    }
+  }
+  return Object.keys(tokens).length ? tokens : undefined;
+}
+
 export function parseInteractCaptureApp(
   value: unknown,
 ): InteractCaptureApp | null {
@@ -183,8 +203,12 @@ export function parseInteractCaptureApp(
     ) {
       return null;
     }
+    const marks = raw as { variant?: unknown; tokens?: unknown };
+    const tokens = parseTokens(marks.tokens);
     elements[nodeId] = {
       anchor: { file: anchor.file, line: anchor.line, column: anchor.column },
+      ...(boundedString(marks.variant, 64) ? { variant: marks.variant } : {}),
+      ...(tokens ? { tokens } : {}),
     };
   }
   return {

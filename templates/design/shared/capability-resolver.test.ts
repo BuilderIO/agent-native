@@ -44,6 +44,15 @@ describe("resolveFusionCapabilities", () => {
     expect(hasCapability(caps, "deploy")).toBe(false);
   });
 
+  it("token write-back is on for a connected app and off before it connects", () => {
+    expect(hasCapability(resolveFusionCapabilities(true), "writeTokens")).toBe(
+      true,
+    );
+    expect(hasCapability(resolveFusionCapabilities(false), "writeTokens")).toBe(
+      false,
+    );
+  });
+
   it("connected fusion also has indexComponents available", () => {
     const caps = resolveFusionCapabilities(true);
     expect(hasCapability(caps, "indexComponents")).toBe(true);
