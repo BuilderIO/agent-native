@@ -1159,6 +1159,7 @@ export default {
       unreadable: "페이지의 소스 파일을 읽을 수 없습니다.",
       notLoaded: "{{file}}은(는) 이 페이지에 로드되지 않았습니다.",
       truncated: "처음 일부 파일만 표시합니다.",
+      partial: "파일 {{count}}개를 읽을 수 없습니다.",
     },
     applyToSource: "소스에 적용",
     applyToSourcePath: "소스에 적용({{path}})",

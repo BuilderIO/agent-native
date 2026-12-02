@@ -191,6 +191,7 @@ import {
 import {
   buildInteractPreviewDocument,
   INTERACT_CAPTURE_BRIDGE_SCRIPT,
+  interactSourceBridgeScriptFor,
 } from "./design-canvas/interact-document";
 import {
   inlineDesignStylesheets,
@@ -2496,7 +2497,11 @@ export function DesignCanvas({
     if (!urlBackedFrame) return "";
     if (interactMode) {
       return reportRouteInInteract
-        ? LIVE_ROUTE_BRIDGE_SCRIPT + INTERACT_CAPTURE_BRIDGE_SCRIPT
+        ? LIVE_ROUTE_BRIDGE_SCRIPT +
+            interactSourceBridgeScriptFor(
+              typeof window === "undefined" ? "" : window.location.origin,
+            ) +
+            INTERACT_CAPTURE_BRIDGE_SCRIPT
         : INTERACT_CAPTURE_BRIDGE_SCRIPT;
     }
     return (

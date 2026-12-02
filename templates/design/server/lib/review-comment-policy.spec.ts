@@ -37,15 +37,18 @@ describe("design comment rules", () => {
     ).resolves.toBeTruthy();
   });
 
-  it("refuses a Commenter resolving a thread", async () => {
-    role = "commenter";
-    await expect(
-      assertReviewableResourceAccess(
-        "design-policy-test",
-        "d1",
-        ctx,
-        resolveRole(),
-      ),
-    ).rejects.toThrow();
-  });
+  it.each(["commenter", "viewer"] as const)(
+    "refuses a %s resolving a thread",
+    async (heldRole) => {
+      role = heldRole;
+      await expect(
+        assertReviewableResourceAccess(
+          "design-policy-test",
+          "d1",
+          ctx,
+          resolveRole(),
+        ),
+      ).rejects.toThrow();
+    },
+  );
 });

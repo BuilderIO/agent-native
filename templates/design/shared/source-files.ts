@@ -1,3 +1,5 @@
+import type { SourceAnchor } from "./app-frames.js";
+
 export interface RawSourceMap {
   mapUrl: string;
   sourceRoot?: string;
@@ -8,6 +10,54 @@ export interface RawSourceMap {
 export interface SourceFile {
   path: string;
   content: string;
+}
+
+export function parseRawSourceMaps(value: unknown): {
+  maps: RawSourceMap[];
+  invalid: number;
+} {
+  if (!Array.isArray(value)) return { maps: [], invalid: 1 };
+  const maps: RawSourceMap[] = [];
+  let invalid = 0;
+  for (const entry of value as unknown[]) {
+    const map = entry as Partial<Record<keyof RawSourceMap, unknown>> | null;
+    if (
+      !map ||
+      typeof map.mapUrl !== "string" ||
+      !Array.isArray(map.sources) ||
+      !map.sources.every((source) => typeof source === "string") ||
+      !Array.isArray(map.sourcesContent) ||
+      (map.sourceRoot !== undefined && typeof map.sourceRoot !== "string")
+    ) {
+      invalid += 1;
+      continue;
+    }
+    maps.push({
+      mapUrl: map.mapUrl,
+      ...(map.sourceRoot ? { sourceRoot: map.sourceRoot } : {}),
+      sources: map.sources as string[],
+      sourcesContent: map.sourcesContent as Array<string | null>,
+    });
+  }
+  return { maps, invalid };
+}
+
+export function parseSourceAnchor(value: unknown): SourceAnchor | null {
+  const anchor = value as Partial<Record<keyof SourceAnchor, unknown>> | null;
+  if (
+    !anchor ||
+    typeof anchor.file !== "string" ||
+    !anchor.file ||
+    typeof anchor.line !== "number" ||
+    !Number.isInteger(anchor.line) ||
+    anchor.line < 1 ||
+    typeof anchor.column !== "number" ||
+    !Number.isInteger(anchor.column) ||
+    anchor.column < 0
+  ) {
+    return null;
+  }
+  return { file: anchor.file, line: anchor.line, column: anchor.column };
 }
 
 export const MAX_SOURCE_FILES = 400;

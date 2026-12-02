@@ -1177,6 +1177,7 @@ export default {
         "No se pudieron leer los archivos de código fuente de la página.",
       notLoaded: "{{file}} no está cargado en esta página.",
       truncated: "Solo se muestran los primeros archivos.",
+      partial: "No se pudieron leer {{count}} archivos.",
     },
     applyToSource: "Aplicar al código fuente",
     applyToSourcePath: "Aplicar al código fuente ({{path}})",

@@ -1140,6 +1140,7 @@ export default {
       unreadable: "无法读取页面的源文件。",
       notLoaded: "此页面未加载 {{file}}。",
       truncated: "仅显示前面的文件。",
+      partial: "有 {{count}} 个文件无法读取。",
     },
     applyToSource: "应用到源文件",
     applyToSourcePath: "应用到源文件（{{path}}）",

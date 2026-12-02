@@ -1156,6 +1156,7 @@ export default {
       unreadable: "पेज की सोर्स फ़ाइलें पढ़ी नहीं जा सकीं।",
       notLoaded: "{{file}} इस पेज पर लोड नहीं है।",
       truncated: "केवल शुरुआती फ़ाइलें दिखाई जा रही हैं।",
+      partial: "{{count}} फ़ाइलें पढ़ी नहीं जा सकीं।",
     },
     applyToSource: "स्रोत पर लागू करें",
     applyToSourcePath: "स्रोत पर लागू करें ({{path}})",

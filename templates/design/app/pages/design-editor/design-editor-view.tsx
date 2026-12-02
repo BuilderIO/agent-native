@@ -83,6 +83,7 @@ import type { EditorSelectionAndStyles } from "./domains/use-editor-selection-an
 import type { EditorSourceAndSync } from "./domains/use-editor-source-and-sync";
 import type { EditorToolsAndVectors } from "./domains/use-editor-tools-and-vectors";
 import { useInteractSourceFiles } from "./domains/use-interact-source-files";
+import { usePickedSourceAnchor } from "./domains/use-picked-source-anchor";
 import {
   LOCALHOST_COMPILED_SOURCE_EXTENSIONS,
   NO_LOCALHOST_WRITE_CONTENT_MESSAGE,
@@ -437,6 +438,11 @@ export function renderDesignEditorView({
       editorModes.interactLocationEnabled &&
       mode === "interact",
     screenId: activeFile?.id ?? null,
+  });
+  const pickedAnchor = usePickedSourceAnchor({
+    enabled: codePanelOpen && editorModes.interactLocationEnabled,
+    screenId: activeFile?.id ?? null,
+    pickRect: interactCapture.pick?.anchor ?? null,
   });
   const {
     frameToolDraws,
@@ -1579,7 +1585,7 @@ export function renderDesignEditorView({
           <div className="fixed bottom-0 right-0 top-12 z-[60]">
             <CodePanel
               state={sourceFiles.state}
-              anchor={null}
+              anchor={pickedAnchor}
               onClose={() => setCodePanelOpen(false)}
               onRefresh={sourceFiles.refresh}
             />

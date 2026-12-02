@@ -1151,6 +1151,7 @@ export default {
       unreadable: "تعذّرت قراءة الملفات المصدرية للصفحة.",
       notLoaded: "الملف {{file}} غير محمّل في هذه الصفحة.",
       truncated: "يتم عرض الملفات الأولى فقط.",
+      partial: "تعذّرت قراءة {{count}} ملفات.",
     },
     applyToSource: "تطبيق على المصدر",
     applyToSourcePath: "تطبيق على المصدر ({{path}})",

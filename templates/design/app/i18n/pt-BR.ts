@@ -1169,6 +1169,7 @@ export default {
       unreadable: "Não foi possível ler os arquivos de código-fonte da página.",
       notLoaded: "{{file}} não está carregado nesta página.",
       truncated: "Mostrando apenas os primeiros arquivos.",
+      partial: "Não foi possível ler {{count}} arquivos.",
     },
     applyToSource: "Aplicar à origem",
     applyToSourcePath: "Aplicar à origem ({{path}})",

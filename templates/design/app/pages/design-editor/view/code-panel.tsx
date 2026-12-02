@@ -40,6 +40,7 @@ export function CodePanel({
       : null;
   const first = files.find((_file, index) => index === 0);
   const truncated = state.status === "ready" && state.truncated;
+  const failedCount = state.status === "ready" ? state.failed : 0;
   const current =
     files.find((file) => file.path === picked) ?? anchored ?? first ?? null;
   const highlightLine =
@@ -99,6 +100,11 @@ export function CodePanel({
         {truncated ? (
           <p className="border-t border-border p-3 text-sm text-muted-foreground">
             {t("designEditor.codePanel.truncated")}
+          </p>
+        ) : null}
+        {failedCount > 0 ? (
+          <p className="border-t border-border p-3 text-sm text-muted-foreground">
+            {t("designEditor.codePanel.partial", { count: failedCount })}
           </p>
         ) : null}
       </div>

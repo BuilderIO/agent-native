@@ -1093,6 +1093,7 @@ export default {
       unreadable: "Couldn't read the page's source files.",
       notLoaded: "{{file}} isn't loaded on this page.",
       truncated: "Showing the first files only.",
+      partial: "{{count}} files couldn't be read.",
     },
     applyToSource: "Apply to source",
     applyToSourcePath: "Apply to source ({{path}})",

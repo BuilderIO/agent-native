@@ -1174,6 +1174,7 @@ export default {
       unreadable: "ページのソースファイルを読み取れませんでした。",
       notLoaded: "{{file}} はこのページに読み込まれていません。",
       truncated: "最初のファイルのみ表示しています。",
+      partial: "{{count}} 個のファイルを読み取れませんでした。",
     },
     applyToSource: "ソースに適用",
     applyToSourcePath: "ソースに適用（{{path}}）",

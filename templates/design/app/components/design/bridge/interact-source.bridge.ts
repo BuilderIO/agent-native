@@ -7,14 +7,18 @@
   interface ModuleMap {
     mapUrl: string;
     sourceRoot: string;
-    sources: unknown[];
-    sourcesContent: unknown[];
+    sources: string[];
+    sourcesContent: string[];
   }
   var REQUEST = "agent-native:list-source-files";
   var REPLY = "agent-native:source-files";
   var MAX_SCRIPTS = 400;
   var CONCURRENCY = 8;
+  var MAX_FILE_BYTES = 200000;
+  var MAX_TOTAL_BYTES = 4000000;
   var MODULE_PATH = /\.(m?[jt]sx?)$/;
+  var script = document.currentScript;
+  var HOST_ORIGIN = script ? script.getAttribute("data-host-origin") || "" : "";
 
   function loadedModuleUrls(): string[] {
     var urls: string[] = [];
@@ -41,7 +45,40 @@
     return JSON.parse(decodeURIComponent(payload));
   }
 
-  function readMap(moduleUrl: string): Promise<ModuleMap | null> {
+  function ownSources(
+    moduleUrl: string,
+    map: SourceMapJson,
+  ): { module: ModuleMap | null; dropped: boolean } {
+    var sources = map.sources;
+    var contents = map.sourcesContent;
+    if (!Array.isArray(sources) || !Array.isArray(contents)) {
+      return { module: null, dropped: false };
+    }
+    var kept: ModuleMap = {
+      mapUrl: moduleUrl,
+      sourceRoot: typeof map.sourceRoot === "string" ? map.sourceRoot : "",
+      sources: [],
+      sourcesContent: [],
+    };
+    var dropped = false;
+    var contentList: unknown[] = contents;
+    sources.forEach(function (source: unknown, index: number) {
+      var content: unknown = contentList[index];
+      if (typeof source !== "string" || typeof content !== "string") return;
+      if (source.indexOf("node_modules/") >= 0) return;
+      if (content.length > MAX_FILE_BYTES) {
+        dropped = true;
+        return;
+      }
+      kept.sources.push(source);
+      kept.sourcesContent.push(content);
+    });
+    return { module: kept.sources.length > 0 ? kept : null, dropped: dropped };
+  }
+
+  function readMap(
+    moduleUrl: string,
+  ): Promise<{ module: ModuleMap | null; dropped: boolean }> {
     return fetch(moduleUrl, { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("module " + response.status);
@@ -60,14 +97,9 @@
         });
       })
       .then(function (map) {
-        if (!map || !Array.isArray(map.sources)) return null;
-        if (!Array.isArray(map.sourcesContent)) return null;
-        return {
-          mapUrl: moduleUrl,
-          sourceRoot: typeof map.sourceRoot === "string" ? map.sourceRoot : "",
-          sources: map.sources,
-          sourcesContent: map.sourcesContent,
-        };
+        return map
+          ? ownSources(moduleUrl, map)
+          : { module: null, dropped: false };
       });
   }
 
@@ -75,17 +107,31 @@
     maps: ModuleMap[];
     scanned: number;
     failed: number;
+    truncated: boolean;
   }> {
     var urls = loadedModuleUrls();
     var scanned = urls.length;
     var maps: ModuleMap[] = [];
     var failed = 0;
+    var truncated = false;
+    var totalBytes = 0;
     function worker(): Promise<void> {
       var url = urls.shift();
       if (url === undefined) return Promise.resolve();
       return readMap(url)
-        .then(function (map) {
-          if (map) maps.push(map);
+        .then(function (result) {
+          if (result.dropped) truncated = true;
+          var module = result.module;
+          if (!module) return;
+          var bytes = module.sourcesContent.reduce(function (sum, content) {
+            return sum + content.length;
+          }, 0);
+          if (totalBytes + bytes > MAX_TOTAL_BYTES) {
+            truncated = true;
+            return;
+          }
+          totalBytes += bytes;
+          maps.push(module);
         })
         .catch(function () {
           failed += 1;
@@ -97,7 +143,12 @@
       workers.push(worker());
     }
     return Promise.all(workers).then(function () {
-      return { maps: maps, scanned: scanned, failed: failed };
+      return {
+        maps: maps,
+        scanned: scanned,
+        failed: failed,
+        truncated: truncated || scanned >= MAX_SCRIPTS,
+      };
     });
   }
 
@@ -105,8 +156,7 @@
     var data = event.data;
     if (event.source !== window.parent || !data || data.type !== REQUEST)
       return;
-    if (event.origin.indexOf("http") !== 0) return;
-    var origin = event.origin;
+    if (!HOST_ORIGIN || event.origin !== HOST_ORIGIN) return;
     void collect().then(function (result) {
       window.parent.postMessage(
         {
@@ -115,8 +165,9 @@
           maps: result.maps,
           scanned: result.scanned,
           failed: result.failed,
+          truncated: result.truncated,
         },
-        origin,
+        HOST_ORIGIN,
       );
     });
   });

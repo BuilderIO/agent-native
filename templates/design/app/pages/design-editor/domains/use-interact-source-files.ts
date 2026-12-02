@@ -1,6 +1,6 @@
 import {
+  parseRawSourceMaps,
   sourceFilesFromMaps,
-  type RawSourceMap,
   type SourceFile,
 } from "@shared/source-files";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -15,7 +15,12 @@ const REQUEST_TIMEOUT_MS = 15_000;
 
 export type InteractSourceFiles =
   | { status: "idle" | "loading" }
-  | { status: "ready"; files: SourceFile[]; truncated: boolean }
+  | {
+      status: "ready";
+      files: SourceFile[];
+      truncated: boolean;
+      failed: number;
+    }
   | { status: "error"; reason: "timeout" | "unreadable" | "no-frame" };
 
 export function useInteractSourceFiles({
@@ -52,19 +57,28 @@ export function useInteractSourceFiles({
       const data = event.data as {
         type?: string;
         requestId?: number;
-        maps?: RawSourceMap[];
-        failed?: number;
+        maps?: unknown;
+        failed?: unknown;
+        truncated?: unknown;
       } | null;
       if (data?.type !== "agent-native:source-files") return;
       if (data.requestId !== requestId) return;
       if (interactFrameForMessage(event) !== frame) return;
       window.clearTimeout(timer);
-      const maps = Array.isArray(data.maps) ? data.maps : [];
-      if (maps.length === 0 && (data.failed ?? 0) > 0) {
+      const { maps, invalid } = parseRawSourceMaps(data.maps);
+      const failed =
+        invalid + (typeof data.failed === "number" ? data.failed : 0);
+      if (maps.length === 0 && failed > 0) {
         setState({ status: "error", reason: "unreadable" });
         return;
       }
-      setState({ status: "ready", ...sourceFilesFromMaps(maps) });
+      const found = sourceFilesFromMaps(maps);
+      setState({
+        status: "ready",
+        files: found.files,
+        truncated: found.truncated || data.truncated === true,
+        failed,
+      });
     }
     window.addEventListener("message", onMessage);
     if (

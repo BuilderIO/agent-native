@@ -1344,6 +1344,7 @@ export default {
       unreadable: "無法讀取頁面的原始檔。",
       notLoaded: "此頁面未載入 {{file}}。",
       truncated: "僅顯示前面的檔案。",
+      partial: "有 {{count}} 個檔案無法讀取。",
     },
     applyToSource: "套用至來源",
     applyToSourcePath: "套用至來源（{{path}}）",

@@ -1185,6 +1185,7 @@ export default {
       unreadable: "Die Quelldateien der Seite konnten nicht gelesen werden.",
       notLoaded: "{{file}} ist auf dieser Seite nicht geladen.",
       truncated: "Es werden nur die ersten Dateien angezeigt.",
+      partial: "{{count}} Dateien konnten nicht gelesen werden.",
     },
     applyToSource: "Auf Quelle anwenden",
     applyToSourcePath: "Auf Quelle anwenden ({{path}})",
