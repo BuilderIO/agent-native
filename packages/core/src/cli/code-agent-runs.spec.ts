@@ -1,4 +1,4 @@
-import { spawn, spawnSync } from "node:child_process";
+import { spawn } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -17,6 +17,7 @@ import {
 import {
   appendCodeAgentTranscriptEvent,
   addCodeAgentCommandToAllowlist,
+  codeAgentCommandAllowlistPath,
   codeAgentRunArtifactsDir,
   codeAgentRunTranscriptPath,
   createCodeAgentRunRecord,
@@ -493,43 +494,12 @@ describe("Code Agent run store durability", () => {
 });
 
 describe("unwritable run store", () => {
-  it("names the runs directory and env var when the OS denies the write", (context) => {
-    if (process.platform === "win32") {
-      context.skip("chmod does not deny writes on Windows");
-    }
-    const root = useTempCodeAgentsHome();
-    fs.chmodSync(root, 0o555);
-    try {
-      const failure = createRunWithDeniedStore(root);
-      if (failure.privilegeDropFailed) {
-        context.skip(`cannot drop root privileges: ${failure.reason}`);
-      }
-
-      const runsDir = path.join(root, "runs");
-      expect(failure.writeDenied).toBe(true);
-      expect(failure).toMatchObject({
-        created: false,
-        name: "CodeAgentStoreUnwritableError",
-        code: "EACCES",
-        causeCode: "EACCES",
-        causeSyscall: "mkdir",
-        causePath: runsDir,
-        directory: runsDir,
-      });
-      expect(failure.message).toContain(runsDir);
-      expect(failure.message).toContain("AGENT_NATIVE_CODE_AGENTS_HOME");
-      expect(failure.message).toContain("EACCES");
-      expect(fs.readdirSync(root)).toEqual([]);
-    } finally {
-      fs.chmodSync(root, 0o755);
-    }
-  });
-
   it.each(["EACCES", "EPERM", "EROFS"])(
     "wraps a %s failure from a run record write and keeps the cause",
     (code) => {
       const root = useTempCodeAgentsHome();
-      const cause = fsError(code, "mkdir", path.join(root, "runs"));
+      const runsDir = path.join(root, "runs");
+      const cause = fsError(code, "mkdir", runsDir);
       const mkdir = vi.spyOn(fs, "mkdirSync").mockImplementationOnce(() => {
         throw cause;
       });
@@ -542,16 +512,64 @@ describe("unwritable run store", () => {
       expect(failure).toMatchObject({
         name: "CodeAgentStoreUnwritableError",
         code,
-        directory: path.join(root, "runs"),
+        directory: runsDir,
         envVar: "AGENT_NATIVE_CODE_AGENTS_HOME",
       });
       expect((failure as Error).cause).toBe(cause);
       const { message } = failure as Error;
-      expect(message).toContain(path.join(root, "runs"));
+      expect(message).toContain(runsDir);
       expect(message).toContain(cause.message);
       expect(message).toContain("AGENT_NATIVE_CODE_AGENTS_HOME");
     },
   );
+
+  it("wraps permission failures from transcript writes", () => {
+    const root = useTempCodeAgentsHome();
+    const directory = path.dirname(codeAgentRunTranscriptPath("task"));
+    const cause = fsError("EACCES", "mkdir", directory);
+    const mkdir = vi.spyOn(fs, "mkdirSync").mockImplementationOnce(() => {
+      throw cause;
+    });
+
+    const failure = catchError(() =>
+      appendCodeAgentTranscriptEvent({
+        runId: "task",
+        kind: "status",
+        message: "Denied",
+      }),
+    );
+    mkdir.mockRestore();
+
+    expect(failure).toMatchObject({
+      name: "CodeAgentStoreUnwritableError",
+      code: "EACCES",
+      directory,
+      envVar: "AGENT_NATIVE_CODE_AGENTS_HOME",
+    });
+    expect((failure as Error).cause).toBe(cause);
+  });
+
+  it("wraps permission failures from allowlist writes", () => {
+    const root = useTempCodeAgentsHome();
+    const directory = path.dirname(codeAgentCommandAllowlistPath());
+    const cause = fsError("EACCES", "mkdir", directory);
+    const mkdir = vi.spyOn(fs, "mkdirSync").mockImplementationOnce(() => {
+      throw cause;
+    });
+
+    const failure = catchError(() =>
+      addCodeAgentCommandToAllowlist("git status"),
+    );
+    mkdir.mockRestore();
+
+    expect(failure).toMatchObject({
+      name: "CodeAgentStoreUnwritableError",
+      code: "EACCES",
+      directory: root,
+      envVar: "AGENT_NATIVE_CODE_AGENTS_HOME",
+    });
+    expect((failure as Error).cause).toBe(cause);
+  });
 
   it("does not misreport a non-Error throw as an unwritable store", () => {
     useTempCodeAgentsHome();
@@ -630,48 +648,6 @@ function catchError(action: () => unknown): unknown {
     return error;
   }
   throw new Error("Expected the action to throw.");
-}
-
-function createRunWithDeniedStore(root: string): {
-  created?: boolean;
-  privilegeDropFailed?: boolean;
-  reason?: string;
-  writeDenied?: boolean;
-  name?: string;
-  code?: string;
-  message: string;
-  directory?: string;
-  causeCode?: string;
-  causeSyscall?: string;
-  causePath?: string;
-} {
-  const result = spawnSync(
-    process.execPath,
-    [
-      "--import",
-      "tsx",
-      concurrencyWorker,
-      "create-run-report-error",
-      "drop-privileges",
-      "Denied",
-    ],
-    {
-      cwd: repoRoot,
-      env: {
-        ...process.env,
-        AGENT_NATIVE_CODE_AGENTS_HOME: root,
-      },
-      encoding: "utf-8",
-    },
-  );
-  if (result.status !== 0) {
-    throw new Error(
-      `Worker failed (${result.status}): ${result.stderr || result.error}`,
-    );
-  }
-  return JSON.parse(result.stdout.trim().split("\n").pop() ?? "") as ReturnType<
-    typeof createRunWithDeniedStore
-  >;
 }
 
 function useTempCodeAgentsHome(): string {

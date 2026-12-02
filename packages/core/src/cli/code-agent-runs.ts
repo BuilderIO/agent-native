@@ -220,11 +220,13 @@ export function readCodeAgentCommandAllowlist(): string[] {
 
 export function addCodeAgentCommandToAllowlist(command: string): void {
   const filePath = codeAgentCommandAllowlistPath();
-  withFileLockSync(filePath, () => {
-    const current = readCodeAgentCommandAllowlist();
-    if (current.includes(command)) return;
-    writeJsonFileAtomically(filePath, [...current, command], { mode: 0o600 });
-  });
+  withRunStoreDiagnostics(path.dirname(filePath), () =>
+    withFileLockSync(filePath, () => {
+      const current = readCodeAgentCommandAllowlist();
+      if (current.includes(command)) return;
+      writeJsonFileAtomically(filePath, [...current, command], { mode: 0o600 });
+    }),
+  );
 }
 
 export function isCodeAgentCommandAllowed(command: string): boolean {
@@ -349,10 +351,9 @@ export function appendCodeAgentTranscriptEvent(
     ...(input.signal ? { signal: input.signal } : {}),
   };
 
-  const persisted = appendUniqueJsonLineAtomically(
-    codeAgentRunTranscriptPath(input.runId),
-    event,
-    readTranscriptValue,
+  const transcriptPath = codeAgentRunTranscriptPath(input.runId);
+  const persisted = withRunStoreDiagnostics(path.dirname(transcriptPath), () =>
+    appendUniqueJsonLineAtomically(transcriptPath, event, readTranscriptValue),
   );
   touchCodeAgentRunRecord(input.runId, createdAt);
   return persisted.value;
