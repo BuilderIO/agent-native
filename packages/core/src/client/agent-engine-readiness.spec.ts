@@ -106,4 +106,18 @@ describe("the chat readiness gate", () => {
     await vi.advanceTimersByTimeAsync(12_000);
     await expect(readiness).resolves.toBeUndefined();
   });
+
+  it("reports unavailable when the default readiness probe does not answer", async () => {
+    vi.useFakeTimers();
+    const readiness = requireAgentEngineConfiguredForDispatch({
+      source: { fetch: neverAnswers },
+    });
+    const failure = expect(readiness).rejects.toMatchObject({
+      name: AgentChatAiSetupRequiredError.name,
+      state: "unavailable",
+    });
+
+    await vi.advanceTimersByTimeAsync(15_000);
+    await failure;
+  });
 });
