@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 
 import { z } from "zod";
 
-import { defineAction } from "../../action.js";
+import { defineAction, fail, isActionContractError } from "../../action.js";
 import {
   compareAndSetAppState,
   readAppState,
@@ -175,9 +175,9 @@ async function reserveUploadReceipt(
         : receipt.expiresAt;
     if (leaseExpiresAt > now) {
       if (now >= deadline) {
-        throw new Error(
-          "Image upload is still being reconciled. Please retry the import.",
-        );
+        fail("Image upload is still being reconciled. Please retry the import.", {
+          statusCode: 409,
+        });
       }
       await waitForUploadReceipt();
       continue;
@@ -188,14 +188,16 @@ async function reserveUploadReceipt(
       try {
         settled = await settleUploadReceipt(idempotencyKey, "delete");
       } catch (error) {
+        if (isActionContractError(error)) throw error;
         const message = error instanceof Error ? error.message : String(error);
-        throw new Error(
-          `Image upload cleanup is still pending (${message}). Please retry.`,
-        );
+        fail(`Image upload cleanup is still pending (${message}). Please retry.`, {
+          statusCode: 409,
+        });
       }
       if ("deleted" in settled && settled.deleted === false) {
-        throw new Error(
+        fail(
           "Image upload cleanup is still pending: the provider kept the previous object. Please retry.",
+          { statusCode: 409 },
         );
       }
       continue;
@@ -309,12 +311,23 @@ async function settleUploadReceipt(
 
 // Before failed deletes moved to `deleting`, they were requeued as `staged`
 // with a retry-delay expiry; a normal staged receipt is written with the full
-// staged TTL. The stored lifetime tells the two apart without a wall clock.
+// staged TTL. The stored lifetime tells the two apart without a wall clock;
+// the cutoff is a small multiple of the retry delay so write timing skew does
+// not misclassify, yet it stays far below the staged TTL.
+const LEGACY_STAGED_RETRY_MAX_LIFETIME_MS = UPLOAD_RECEIPT_RETRY_DELAY_MS * 2;
+
 function isLegacyStagedDeleteRetry(
   receipt: UploadReceipt,
   row: { updatedAt: number },
 ): boolean {
-  return receipt.expiresAt - row.updatedAt < UPLOAD_RECEIPT_STAGED_TTL_MS / 2;
+  if (!Number.isFinite(row.updatedAt)) {
+    throw new Error(
+      "Stored image upload receipt has an unreadable updatedAt timestamp.",
+    );
+  }
+  return (
+    receipt.expiresAt - row.updatedAt < LEGACY_STAGED_RETRY_MAX_LIFETIME_MS
+  );
 }
 
 function receiptBelongsToRequest(receipt: UploadReceipt): boolean {
@@ -609,8 +622,8 @@ function uploadNotConfiguredError(): string {
 export default defineAction({
   description:
     "Upload an image to the configured file-upload provider (Builder.io by default) and return a hosted CDN URL. " +
-    "With `idempotencyKey`, retries reuse the existing URL while its receipt exists. The receipt is staged for 24h, then committed for another 24h (or 24h from an early release) before it expires, so the key is not idempotent indefinitely. Receipt expiry never deletes the image, and no release is required to retain it. " +
-    'Pass `cleanup: "delete"` with the key to explicitly delete the uploaded image, or `cleanup: "release"` to commit the receipt early. ' +
+    "With `idempotencyKey`, retries reuse the existing URL only while its receipt exists, so the key is not idempotent indefinitely. A staged receipt transitions after 24h; receipt expiry never deletes the image, and no release is required to retain it. " +
+    'Pass `cleanup: "delete"` with the key to request deletion of the uploaded image, or `cleanup: "release"` to commit the receipt early. ' +
     "Use this to turn a base64 data URL, a chat-attached image, or a transient remote URL into a hosted URL that " +
     'can be embedded in <img src="...">, slide HTML, documents, or shared with other apps. Returns storage setup guidance when no provider is configured.',
   schema: z
@@ -640,7 +653,7 @@ export default defineAction({
         .max(200)
         .optional()
         .describe(
-          "Optional retry key. Reusing the same key returns the existing URL while its receipt exists instead of uploading again. The receipt is staged for 24h, then committed for another 24h (or 24h from an early release), after which the key no longer replays. Receipt expiry does not delete the image.",
+          "Optional retry key. Reusing the same key returns the existing URL while its receipt exists instead of uploading again. A staged receipt transitions after 24h, and once the receipt is gone the key no longer replays. Receipt expiry does not delete the image.",
         ),
       cleanup: z
         .enum(["delete", "release"])
