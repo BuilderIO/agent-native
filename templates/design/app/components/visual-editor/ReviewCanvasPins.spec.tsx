@@ -23,6 +23,7 @@ import {
   REVIEW_AGENT_TEST_NOW,
 } from "@/lib/review-agent/test-review-agent-request";
 import type { ReviewAgentController } from "@/lib/review-agent/use-review-agent-requests";
+import { ReviewCommentEventContext } from "@/lib/review-comment-events";
 
 const mocks = vi.hoisted(() => ({
   createMutate: vi.fn(),
@@ -3733,20 +3734,23 @@ describe("ReviewCanvasPins persisted thread popover", () => {
     "keeps the element's code location on a pin only when asked for it (%s)",
     async (recordSourceAnchors) => {
       const { fromFrame, requests } = crossOriginFrame();
+      const reported = vi.fn();
       await act(async () => {
         root.render(
-          <ReviewCanvasPins
-            active
-            onClose={vi.fn()}
-            canvasSelector=".review-test-canvas"
-            resourceType="design"
-            resourceId="design-1"
-            targetId="screen-1"
-            canPost
-            canResolve
-            sourceType="fusion"
-            recordSourceAnchors={recordSourceAnchors}
-          />,
+          <ReviewCommentEventContext.Provider value={reported}>
+            <ReviewCanvasPins
+              active
+              onClose={vi.fn()}
+              canvasSelector=".review-test-canvas"
+              resourceType="design"
+              resourceId="design-1"
+              targetId="screen-1"
+              canPost
+              canResolve
+              sourceType="fusion"
+              recordSourceAnchors={recordSourceAnchors}
+            />
+          </ReviewCommentEventContext.Provider>,
         );
       });
       await act(async () => {
@@ -3792,6 +3796,10 @@ describe("ReviewCanvasPins persisted thread popover", () => {
         recordSourceAnchors
           ? { file: "app/routes/home.tsx", line: 12, column: 4 }
           : undefined,
+      );
+      mocks.createMutate.mock.calls[0]?.[1]?.onSuccess?.(comment);
+      expect(reported).toHaveBeenCalledWith(
+        recordSourceAnchors ? "interact" : "design",
       );
     },
   );

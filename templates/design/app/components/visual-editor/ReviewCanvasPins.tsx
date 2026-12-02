@@ -96,6 +96,7 @@ import {
   isDefaultAgentMention,
 } from "@/lib/review-agent/review-agent-models";
 import type { ReviewAgentController } from "@/lib/review-agent/use-review-agent-requests";
+import { useReportReviewComment } from "@/lib/review-comment-events";
 import type { ReviewThreadAgentAction } from "@/lib/review-thread-agent-actions";
 import { cn } from "@/lib/utils";
 
@@ -1127,6 +1128,7 @@ export function ReviewCanvasPins({
     [peopleMentionOptions, reviewAgent?.mentionOptions],
   );
   const createComment = useCreateReviewComment();
+  const reportReviewComment = useReportReviewComment();
   const deleteComment = useDeleteReviewComment();
   const reactToComment = useReactToReviewComment();
   const replyComment = useReplyReviewComment();
@@ -2919,6 +2921,7 @@ export function ReviewCanvasPins({
         },
         {
           onSuccess: (comment) => {
+            reportReviewComment?.(recordSourceAnchors ? "interact" : "design");
             cancelDraft();
             // A failed reprompt posted as a comment never was the screen's
             // kept comment, so that stays.
@@ -2940,6 +2943,8 @@ export function ReviewCanvasPins({
       cancelDraft,
       createComment,
       onDispatchCommentToAgent,
+      recordSourceAnchors,
+      reportReviewComment,
       resourceId,
       resourceType,
       startAgentFromComment,

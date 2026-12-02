@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { useActionQuery } from "@agent-native/core/client/hooks";
+import type { AppEventProperties } from "@shared/app-events";
+import { useState, useMemo } from "react";
 import { useParams } from "react-router";
 
 import { useCanvasImagesReady } from "@/components/design/design-canvas/canvas-image-sources";
@@ -7,9 +9,14 @@ import {
   designStylesheetsKey,
 } from "@/components/design/design-canvas/linked-stylesheets";
 import { useContainHorizontalOverscroll } from "@/hooks/use-contain-horizontal-overscroll";
+import { trackAppEventRelay } from "@/lib/app-events";
 import { FramePinSourcesContext } from "@/lib/frame-pin-sources";
 import { ReviewAgentProvider } from "@/lib/review-agent/review-agent-context";
 import { useReviewAgentRequests } from "@/lib/review-agent/use-review-agent-requests";
+import {
+  ReviewCommentEventContext,
+  type ReportReviewComment,
+} from "@/lib/review-comment-events";
 
 import { AgentChatContextBookkeeping } from "./design-editor/agent-chat-context-bookkeeping";
 import { useDesignAgentSelect } from "./design-editor/design-agent-select";
@@ -302,6 +309,19 @@ function DesignEditor() {
     getScreenContent: editorCanvasAndScreens.getScreenContent,
     applyFileContentUpdate: editorContentAndComponents.applyFileContentUpdate,
   });
+  const { data: designRole } = useActionQuery<{
+    role: AppEventProperties["app_review_commented"]["role"] | null;
+  }>(
+    "get-design-role",
+    { designId: editorCore.id ?? "" },
+    { enabled: editorLiveEditsAndPresence.anStudioEnabled && !!editorCore.id },
+  );
+  const reportReviewComment = useMemo<ReportReviewComment | null>(() => {
+    const role = designRole?.role;
+    if (!editorLiveEditsAndPresence.anStudioEnabled || !role) return null;
+    return (surface) =>
+      trackAppEventRelay("app_review_commented", { role, surface });
+  }, [designRole?.role, editorLiveEditsAndPresence.anStudioEnabled]);
   const [switchTarget, setSwitchTarget] = useState<EditorMode | null>(null);
   const view = renderDesignEditorView({
     canvasImagesReady,
@@ -344,7 +364,9 @@ function DesignEditor() {
         <FramePinSourcesContext.Provider
           value={pendingChanges.elementsByFrame ?? NO_FRAME_ELEMENTS}
         >
-          {view}
+          <ReviewCommentEventContext.Provider value={reportReviewComment}>
+            {view}
+          </ReviewCommentEventContext.Provider>
         </FramePinSourcesContext.Provider>
       </ReviewAgentProvider>
     </DesignStylesheetsContext.Provider>
