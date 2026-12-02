@@ -1177,6 +1177,8 @@ export default {
       unreadable: "Não foi possível ler a página para capturá-la.",
       failed: "Não foi possível capturar no canvas.",
       refreshed: "{{name}} atualizado a partir do app",
+      refreshedBuild:
+        "{{name}} atualizado: {{landed}} aplicadas, {{missed}} perdidas",
       pending: "{{count}} pendentes",
       pendingHint:
         "Edições neste quadro que ainda não estão no código. Aplique-as pelo menu Build.",
@@ -1199,6 +1201,16 @@ export default {
         "As camadas desta tela ainda estão carregando. Selecione novamente em instantes.",
       noLayer: "Essa parte da página não é uma camada desta tela.",
       pickPath: "Caminho da camada selecionada",
+    },
+    codePanel: {
+      title: "Código",
+      close: "Fechar código",
+      refresh: "Recarregar arquivos",
+      empty: "Esta página não carregou nenhum arquivo de código-fonte.",
+      unreadable: "Não foi possível ler os arquivos de código-fonte da página.",
+      notLoaded: "{{file}} não está carregado nesta página.",
+      truncated: "Mostrando apenas os primeiros arquivos.",
+      partial: "Não foi possível ler {{count}} arquivos.",
     },
     applyToSource: "Aplicar à origem",
     applyToSourcePath: "Aplicar à origem ({{path}})",
@@ -1457,6 +1469,21 @@ export default {
       cannotDismiss: "Esta alteração não pode ser descartada aqui",
       added: "Adicionado",
       removed: "Removido",
+      run: "Executar Build",
+      finished: "Build concluído",
+      result:
+        "{{landed}} aplicadas, {{missed}} perdidas, {{waiting}} aguardando atualização",
+      files: "Arquivos alterados: {{files}}",
+      filesUnknown: "Não se sabe quais arquivos mudaram",
+      statusLanded: "Aplicada",
+      statusMissed: "Perdida",
+      statusSent: "Aguardando atualização",
+      statusFailed: "Não aplicada",
+      switchTitle: "Sair com alterações não construídas?",
+      switchDescription:
+        "Alterações que ainda não estão no código do app: {{count}}.",
+      stay: "Ficar",
+      discard: "Descartar",
     },
     signUpToSave: "Criar conta",
     signUpToSaveDescription:

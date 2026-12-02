@@ -255,3 +255,94 @@ export function dismissPendingChange(
   const edit = applyVisualEdit(html, intent);
   return edit.result.status === "applied" ? edit.content : null;
 }
+
+function nodeIdsAtAnchor(elements: Elements, anchor: SourceAnchor): string[] {
+  return Object.entries(elements)
+    .filter(
+      ([, element]) =>
+        element.anchor.file === anchor.file &&
+        element.anchor.line === anchor.line &&
+        element.anchor.column === anchor.column,
+    )
+    .map(([id]) => id);
+}
+
+function* descendants(parent: Parent): Generator<Tree.Element> {
+  for (const kid of parent.childNodes) {
+    if (!("tagName" in kid)) continue;
+    yield kid;
+    yield* descendants(kid);
+  }
+}
+
+export function changeLanded(
+  change: Pick<PendingChange, "anchor" | "property" | "after">,
+  html: string,
+  elements: Elements,
+): boolean {
+  const root = parseFragment(html);
+  const targets = nodeIdsAtAnchor(elements, change.anchor).flatMap((id) => {
+    const found = findById(root, id);
+    return found ? [found] : [];
+  });
+  if (change.property === "remove") return targets.length === 0;
+  if (targets.length === 0) return false;
+  if (change.property === "add") {
+    const added = itemAt(elementChildren(parseFragment(change.after)), 0);
+    return (
+      !!added &&
+      targets.some((target) =>
+        [...descendants(target)].some(
+          (el) =>
+            el.tagName === added.tagName && ownText(el) === ownText(added),
+        ),
+      )
+    );
+  }
+  if (change.property === "text") {
+    return targets.every((el) => ownText(el) === change.after);
+  }
+  const wanted = change.after.toLowerCase().replace(/\s+/g, " ").trim();
+  return targets.every(
+    (el) =>
+      styleDeclarations(el).get(change.property)?.compared ===
+      (wanted || undefined),
+  );
+}
+
+export function reapplyChange(
+  html: string,
+  change: Pick<PendingChange, "anchor" | "property" | "after">,
+  elements: Elements,
+): string | null {
+  if (change.property === "add") return null;
+  let content = html;
+  let applied = false;
+  for (const id of nodeIdsAtAnchor(elements, change.anchor)) {
+    const target = { selector: selectorFor(id) };
+    const intent: EditIntent =
+      change.property === "remove"
+        ? { kind: "deleteNode", target }
+        : change.property === "text"
+          ? { kind: "textContent", target, value: change.after }
+          : change.after
+            ? {
+                kind: "style",
+                target,
+                property: change.property,
+                value: change.after,
+              }
+            : {
+                kind: "style",
+                operation: "remove",
+                target,
+                property: change.property,
+              };
+    const edit = applyVisualEdit(content, intent);
+    if (edit.result.status === "applied") {
+      content = edit.content;
+      applied = true;
+    }
+  }
+  return applied ? content : null;
+}

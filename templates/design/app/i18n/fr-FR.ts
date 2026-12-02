@@ -1187,6 +1187,8 @@ export default {
       unreadable: "Impossible de lire la page pour la capturer.",
       failed: "Impossible de capturer sur le canevas.",
       refreshed: "{{name}} actualisé depuis l'app",
+      refreshedBuild:
+        "{{name}} actualisé : {{landed}} appliqués, {{missed}} manqués",
       pending: "{{count}} en attente",
       pendingHint:
         "Modifications de ce cadre qui ne sont pas encore dans le code. Appliquez-les depuis le menu Build.",
@@ -1209,6 +1211,16 @@ export default {
         "Les calques de cet écran sont encore en cours de chargement. Réessayez dans un instant.",
       noLayer: "Cette partie de la page n’est pas un calque de cet écran.",
       pickPath: "Chemin du calque sélectionné",
+    },
+    codePanel: {
+      title: "Code",
+      close: "Fermer le code",
+      refresh: "Recharger les fichiers",
+      empty: "Cette page n'a chargé aucun fichier source.",
+      unreadable: "Impossible de lire les fichiers source de la page.",
+      notLoaded: "{{file}} n'est pas chargé sur cette page.",
+      truncated: "Seuls les premiers fichiers sont affichés.",
+      partial: "{{count}} fichiers n'ont pas pu être lus.",
     },
     applyToSource: "Appliquer à la source",
     applyToSourcePath: "Appliquer à la source ({{path}})",
@@ -1467,6 +1479,21 @@ export default {
       cannotDismiss: "Cette modification ne peut pas être ignorée ici",
       added: "Ajouté",
       removed: "Supprimé",
+      run: "Lancer le Build",
+      finished: "Build terminé",
+      result:
+        "{{landed}} appliqués, {{missed}} manqués, {{waiting}} en attente d'actualisation",
+      files: "Fichiers modifiés : {{files}}",
+      filesUnknown: "Les fichiers modifiés ne sont pas connus",
+      statusLanded: "Appliqué",
+      statusMissed: "Manqué",
+      statusSent: "En attente d'actualisation",
+      statusFailed: "Non appliqué",
+      switchTitle: "Quitter avec des modifications non construites ?",
+      switchDescription:
+        "Modifications pas encore dans le code de l'app : {{count}}.",
+      stay: "Rester",
+      discard: "Annuler les modifications",
     },
     signUpToSave: "S'inscrire",
     signUpToSaveDescription:

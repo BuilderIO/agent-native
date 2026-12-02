@@ -722,6 +722,12 @@ CREATE INDEX IF NOT EXISTS design_motion_bridge_receipt_challenges_chain_idx
     CREATE INDEX IF NOT EXISTS design_frame_captures_frame_idx ON design_frame_captures (design_id, frame_id, captured_at)`,
   },
   {
+    version: 56,
+    name: "design-fusion-edits-build-log",
+    sql: `ALTER TABLE design_fusion_edits ADD COLUMN IF NOT EXISTS frame_id TEXT;
+    ALTER TABLE design_fusion_edits ADD COLUMN IF NOT EXISTS change TEXT`,
+  },
+  {
     version: 57,
     name: "design-app-runs-undoes-run",
     sql: `ALTER TABLE design_app_runs ADD COLUMN IF NOT EXISTS undoes_run_id TEXT`,
@@ -740,6 +746,11 @@ CREATE INDEX IF NOT EXISTS design_motion_bridge_receipt_challenges_chain_idx
       created_at TEXT NOT NULL
     );
     CREATE INDEX IF NOT EXISTS design_app_previews_design_idx ON design_app_previews (design_id, created_at)`,
+  },
+  {
+    version: 59,
+    name: "design-app-runs-one-running-build",
+    sql: `CREATE UNIQUE INDEX IF NOT EXISTS design_app_runs_one_running_build ON design_app_runs (design_id) WHERE kind = 'build' AND outcome = 'running'`,
   },
 ];
 
