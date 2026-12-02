@@ -5,7 +5,7 @@ import {
 } from "@agent-native/core/action";
 import { createFusionAgentFeed } from "@agent-native/core/server";
 import { assertAccess } from "@agent-native/core/sharing";
-import { and, eq, gt } from "drizzle-orm";
+import { and, eq, lt } from "drizzle-orm";
 import { nanoid } from "nanoid";
 import { z } from "zod";
 
@@ -16,8 +16,21 @@ import {
   buildPrompt,
   collectPendingChanges,
   describeChange,
+  MAX_CHANGES_PER_BUILD,
 } from "../server/lib/build-frame-changes.js";
 import { readFusionApp } from "../shared/full-app.js";
+import { itemAt } from "../shared/item-at.js";
+
+const ONE_BUILD_INDEX = "design_app_runs_one_running_build";
+
+function lostTheBuildClaim(error: unknown): boolean {
+  let link: unknown = error;
+  while (link instanceof Error) {
+    if (link.message.includes(ONE_BUILD_INDEX)) return true;
+    link = (link as { cause?: unknown }).cause;
+  }
+  return false;
+}
 
 export default defineAction({
   mcpAnnotations: {
@@ -26,18 +39,18 @@ export default defineAction({
     openWorldHint: true,
   },
   description:
-    "Build: send every pending change on the design's captured frames (the frame compared with its capture) to the app's coding agent in one run, so it writes them into the draft. Returns how many changes were sent and which files changed. Changes that did not land stay pending.",
+    "Build: send the pending changes on the design's captured frames (each frame compared with its capture) to the app's coding agent in one run, so it writes them into the draft. Returns how many changes were sent and which files changed (null when the run's files are unknown). The changes stay pending until each frame is refreshed, which marks them landed or missed.",
   schema: z.object({
     designId: z.string().describe("Design project ID backed by a Builder app."),
   }),
   outputSchema: z.object({
     sentCount: z.number(),
     batchId: z.string().optional(),
-    changedFiles: z.array(z.string()),
+    changedFiles: z.array(z.string()).nullable(),
     message: z.string(),
   }),
   needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
-  mcpTool: "search",
+  mcpTool: false,
   run: async ({ designId }, ctx) => {
     await requireAnStudio();
     const access = await assertAccess("design", designId, "editor");
@@ -49,73 +62,86 @@ export default defineAction({
       });
     }
 
-    const changes = await collectPendingChanges(designId);
-    if (changes.length === 0) {
+    const pending = await collectPendingChanges(designId);
+    if (pending.length === 0) {
       return {
         sentCount: 0,
         changedFiles: [],
         message: "There are no pending changes to build.",
       };
     }
+    const changes = pending.slice(0, MAX_CHANGES_PER_BUILD);
 
     const db = getDb();
-    const inFlight = await db
-      .select({ id: schema.designFusionEdits.id })
-      .from(schema.designFusionEdits)
+    const startedAt = new Date().toISOString();
+    await db
+      .update(schema.designAppRuns)
+      .set({ outcome: "unconfirmed", finishedAt: startedAt })
       .where(
         and(
-          eq(schema.designFusionEdits.designId, designId),
-          eq(schema.designFusionEdits.status, "unconfirmed"),
-          gt(
-            schema.designFusionEdits.updatedAt,
+          eq(schema.designAppRuns.designId, designId),
+          eq(schema.designAppRuns.kind, "build"),
+          eq(schema.designAppRuns.outcome, "running"),
+          lt(
+            schema.designAppRuns.startedAt,
             new Date(Date.now() - APP_RUN_MAX_WAIT_MS).toISOString(),
           ),
         ),
-      )
-      .limit(1);
-    if (inFlight.length > 0) {
-      fail("A Build is already running for this design.", {
-        errorCode: "build_in_progress",
-        statusCode: 409,
-      });
-    }
+      );
 
     const batchId = nanoid();
-    const startedAt = new Date().toISOString();
-    const rows = changes.map((change) => ({
-      id: nanoid(),
-      designId,
-      screenFileId: change.frameId,
-      frameId: change.frameId,
-      instruction: describeChange(change),
-      change: JSON.stringify(change),
-      status: "unconfirmed" as const,
-      batchId,
-      sentAt: startedAt,
-      updatedAt: startedAt,
-    }));
-    await db.insert(schema.designFusionEdits).values(rows);
+    const forBatch = eq(schema.designFusionEdits.batchId, batchId);
+    await db.insert(schema.designFusionEdits).values(
+      changes.map((change) => ({
+        id: nanoid(),
+        designId,
+        screenFileId: change.frameId,
+        frameId: change.frameId,
+        instruction: describeChange(change),
+        change: JSON.stringify(change),
+        status: "unconfirmed" as const,
+        batchId,
+        sentAt: startedAt,
+        updatedAt: startedAt,
+      })),
+    );
 
     const feed = createFusionAgentFeed({
-      send: ctx?.send,
+      ...(ctx?.send ? { send: ctx.send } : {}),
       agent: "Builder",
       agentCallId: `fusion-${nanoid(10)}`,
     });
-    const result = await runFusionAgent(
-      { designId, kind: "build", buildBatchId: batchId },
-      {
-        projectId: fusionApp.projectId,
-        branchName: fusionApp.branchName,
-        prompt: buildPrompt(changes),
-        fireAndForget: false,
-        timeoutMs: APP_RUN_MAX_WAIT_MS,
-        onEvent: feed.onEvent,
-      },
-    ).catch(async (error: unknown) => {
-      await markBatch(batchId, "error", String(error));
+    let result: Awaited<ReturnType<typeof runFusionAgent>>;
+    try {
+      result = await runFusionAgent(
+        { designId, kind: "build", buildBatchId: batchId },
+        {
+          projectId: fusionApp.projectId,
+          branchName: fusionApp.branchName,
+          prompt: buildPrompt(changes),
+          fireAndForget: false,
+          timeoutMs: APP_RUN_MAX_WAIT_MS,
+          onEvent: feed.onEvent,
+        },
+      );
+    } catch (error) {
+      if (lostTheBuildClaim(error)) {
+        await db.delete(schema.designFusionEdits).where(forBatch);
+        fail("A Build is already running for this design.", {
+          errorCode: "build_in_progress",
+          statusCode: 409,
+        });
+      }
+      await markBatch(batchId, "error", String(error)).catch(
+        (markError: unknown) =>
+          console.error(
+            "[design:build] could not record the failure",
+            markError,
+          ),
+      );
       throw error;
-    });
-    const summary = feed.finish(result);
+    }
+    feed.finish(result);
 
     if (!result.completed) {
       const unconfirmed = result.unconfirmed === true;
@@ -139,14 +165,29 @@ export default defineAction({
     }
 
     await markBatch(batchId, "sent");
+    const run = itemAt(
+      await db
+        .select({ changedFiles: schema.designAppRuns.changedFiles })
+        .from(schema.designAppRuns)
+        .where(eq(schema.designAppRuns.buildBatchId, batchId))
+        .limit(1),
+      0,
+    );
+    const changedFiles = run?.changedFiles ?? null;
+    const more =
+      pending.length > changes.length
+        ? ` ${pending.length - changes.length} more are still pending: Build again to send them.`
+        : "";
     return {
       sentCount: changes.length,
       batchId,
-      changedFiles: summary.changedFiles,
+      changedFiles,
       message:
-        summary.changedFiles.length > 0
-          ? `Builder changed ${summary.changedFiles.length} file(s) for ${changes.length} change(s).`
-          : `Builder finished without changing files.`,
+        (changedFiles === null
+          ? `Builder finished ${changes.length} change(s); which files it changed isn't known.`
+          : changedFiles.length > 0
+            ? `Builder changed ${changedFiles.length} file(s) for ${changes.length} change(s).`
+            : `Builder finished without changing files.`) + more,
     };
   },
 });

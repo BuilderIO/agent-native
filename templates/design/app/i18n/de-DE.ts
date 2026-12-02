@@ -1170,6 +1170,8 @@ export default {
       unreadable: "Die Seite konnte zum Erfassen nicht gelesen werden.",
       failed: "Konnte nicht auf die Zeichenfläche erfassen.",
       refreshed: "{{name}} aus der App aktualisiert",
+      refreshedBuild:
+        "{{name}} aktualisiert: {{landed}} übernommen, {{missed}} verfehlt",
       pending: "{{count}} ausstehend",
       pendingHint:
         "Änderungen an diesem Frame, die noch nicht im Code sind. Übernimm sie über das Build-Menü.",
@@ -1447,6 +1449,19 @@ export default {
       removed: "Entfernt",
       run: "Build starten",
       finished: "Build abgeschlossen",
+      result:
+        "{{landed}} übernommen, {{missed}} verfehlt, {{waiting}} warten auf Aktualisierung",
+      files: "Geänderte Dateien: {{files}}",
+      filesUnknown: "Welche Dateien geändert wurden, ist nicht bekannt",
+      statusLanded: "Übernommen",
+      statusMissed: "Verfehlt",
+      statusSent: "Wartet auf Aktualisierung",
+      statusFailed: "Nicht angewendet",
+      switchTitle: "Mit nicht gebauten Änderungen verlassen?",
+      switchDescription:
+        "Änderungen, die noch nicht im Code der App sind: {{count}}.",
+      stay: "Bleiben",
+      discard: "Verwerfen",
     },
     signUpToSave: "Registrieren",
     signUpToSaveDescription:

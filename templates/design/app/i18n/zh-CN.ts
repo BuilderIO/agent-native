@@ -1126,6 +1126,8 @@ export default {
       unreadable: "无法读取页面以进行捕获。",
       failed: "无法捕获到画布。",
       refreshed: "已从应用刷新 {{name}}",
+      refreshedBuild:
+        "已刷新 {{name}}：{{landed}} 项已生效，{{missed}} 项未生效",
       pending: "{{count}} 项待处理",
       pendingHint: "此画框中尚未写入代码的编辑。请从 Build 菜单中构建。",
       codeChanged: "代码已更改",
@@ -1379,6 +1381,18 @@ export default {
       removed: "已删除",
       run: "构建更改",
       finished: "构建完成",
+      result:
+        "{{landed}} 项已生效，{{missed}} 项未生效，{{waiting}} 项等待刷新",
+      files: "已更改的文件：{{files}}",
+      filesUnknown: "不确定哪些文件已更改",
+      statusLanded: "已生效",
+      statusMissed: "未生效",
+      statusSent: "等待刷新",
+      statusFailed: "未应用",
+      switchTitle: "要带着未构建的更改离开吗？",
+      switchDescription: "尚未进入应用代码的更改：{{count}} 项。",
+      stay: "留下",
+      discard: "放弃",
     },
     signUpToSave: "注册",
     signUpToSaveDescription:

@@ -1154,6 +1154,8 @@ export default {
       unreadable: "Não foi possível ler a página para capturá-la.",
       failed: "Não foi possível capturar no canvas.",
       refreshed: "{{name}} atualizado a partir do app",
+      refreshedBuild:
+        "{{name}} atualizado: {{landed}} aplicadas, {{missed}} perdidas",
       pending: "{{count}} pendentes",
       pendingHint:
         "Edições neste quadro que ainda não estão no código. Aplique-as pelo menu Build.",
@@ -1431,6 +1433,19 @@ export default {
       removed: "Removido",
       run: "Executar Build",
       finished: "Build concluído",
+      result:
+        "{{landed}} aplicadas, {{missed}} perdidas, {{waiting}} aguardando atualização",
+      files: "Arquivos alterados: {{files}}",
+      filesUnknown: "Não se sabe quais arquivos mudaram",
+      statusLanded: "Aplicada",
+      statusMissed: "Perdida",
+      statusSent: "Aguardando atualização",
+      statusFailed: "Não aplicada",
+      switchTitle: "Sair com alterações não construídas?",
+      switchDescription:
+        "Alterações que ainda não estão no código do app: {{count}}.",
+      stay: "Ficar",
+      discard: "Descartar",
     },
     signUpToSave: "Criar conta",
     signUpToSaveDescription:

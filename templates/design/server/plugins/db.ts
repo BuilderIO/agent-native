@@ -742,6 +742,11 @@ CREATE INDEX IF NOT EXISTS design_motion_bridge_receipt_challenges_chain_idx
     );
     CREATE INDEX IF NOT EXISTS design_app_previews_design_idx ON design_app_previews (design_id, created_at)`,
   },
+  {
+    version: 59,
+    name: "design-app-runs-one-running-build",
+    sql: `CREATE UNIQUE INDEX IF NOT EXISTS design_app_runs_one_running_build ON design_app_runs (design_id) WHERE kind = 'build' AND outcome = 'running'`,
+  },
 ];
 
 export const designVisualEditPendingBigintRevisionMigration =

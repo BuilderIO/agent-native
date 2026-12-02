@@ -1,4 +1,7 @@
-import { useActionMutation } from "@agent-native/core/client/hooks";
+import {
+  useActionMutation,
+  useActionQuery,
+} from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import type { PendingChange } from "@shared/pending-changes";
 import { IconX } from "@tabler/icons-react";
@@ -38,6 +41,25 @@ export function BuildMenu({
         onError: (error) => toast.error(error.message),
       },
     );
+  const batch = useActionQuery("read-build-batch", { designId }).data?.batch;
+  const lastBuild = batch
+    ? {
+        changedFiles: batch.changedFiles,
+        changes: batch.changes,
+        counts: {
+          landed: batch.changes.filter((c) => c.status === "landed").length,
+          missed: batch.changes.filter((c) => c.status === "missed").length,
+          waiting: batch.changes.filter((c) => c.status === "sent").length,
+        },
+      }
+    : null;
+  const statusLabel = {
+    landed: t("designEditor.build.statusLanded"),
+    missed: t("designEditor.build.statusMissed"),
+    sent: t("designEditor.build.statusSent"),
+    unconfirmed: t("designEditor.build.statusFailed"),
+    error: t("designEditor.build.statusFailed"),
+  };
   const dismiss = (change: PendingChange) => {
     if (!pending.dismiss(change))
       toast.error(t("designEditor.build.cannotDismiss"));
@@ -111,6 +133,37 @@ export function BuildMenu({
           <p className="px-2 py-1.5 text-xs text-muted-foreground">
             {t("designEditor.build.truncated")}
           </p>
+        ) : null}
+        {lastBuild ? (
+          <div className="border-t border-border px-2 py-1.5 text-xs">
+            <p>
+              {t("designEditor.build.result", {
+                landed: lastBuild.counts.landed,
+                missed: lastBuild.counts.missed,
+                waiting: lastBuild.counts.waiting,
+              })}
+            </p>
+            <p className="text-muted-foreground">
+              {lastBuild.changedFiles
+                ? t("designEditor.build.files", {
+                    files: lastBuild.changedFiles.join(", "),
+                  })
+                : t("designEditor.build.filesUnknown")}
+            </p>
+            <ul className="mt-1">
+              {lastBuild.changes.map((change, index) => (
+                <li
+                  key={`${change.frameId}:${change.file}:${change.property}:${index}`}
+                  className="flex justify-between gap-2"
+                >
+                  <span className="truncate">{change.file}</span>
+                  <span className="shrink-0 text-muted-foreground">
+                    {statusLabel[change.status]}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
         ) : null}
         <div className="flex justify-end border-t border-border p-1 pt-2">
           <Button

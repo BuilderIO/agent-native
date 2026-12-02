@@ -352,6 +352,9 @@ export const designAppRuns = table(
   },
   (row) => [
     index("design_app_runs_design_idx").on(row.designId, row.startedAt),
+    uniqueIndex("design_app_runs_one_running_build")
+      .on(row.designId)
+      .where(sql`${row.kind} = 'build' and ${row.outcome} = 'running'`),
   ],
 );
 

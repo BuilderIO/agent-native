@@ -1163,6 +1163,8 @@ export default {
       unreadable: "Impossible de lire la page pour la capturer.",
       failed: "Impossible de capturer sur le canevas.",
       refreshed: "{{name}} actualisé depuis l'app",
+      refreshedBuild:
+        "{{name}} actualisé : {{landed}} appliqués, {{missed}} manqués",
       pending: "{{count}} en attente",
       pendingHint:
         "Modifications de ce cadre qui ne sont pas encore dans le code. Appliquez-les depuis le menu Build.",
@@ -1440,6 +1442,19 @@ export default {
       removed: "Supprimé",
       run: "Lancer le Build",
       finished: "Build terminé",
+      result:
+        "{{landed}} appliqués, {{missed}} manqués, {{waiting}} en attente d'actualisation",
+      files: "Fichiers modifiés : {{files}}",
+      filesUnknown: "Les fichiers modifiés ne sont pas connus",
+      statusLanded: "Appliqué",
+      statusMissed: "Manqué",
+      statusSent: "En attente d'actualisation",
+      statusFailed: "Non appliqué",
+      switchTitle: "Quitter avec des modifications non construites ?",
+      switchDescription:
+        "Modifications pas encore dans le code de l'app : {{count}}.",
+      stay: "Rester",
+      discard: "Annuler les modifications",
     },
     signUpToSave: "S'inscrire",
     signUpToSaveDescription:

@@ -7,13 +7,18 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { BuildMenu } from "./BuildMenu";
 
-const mocks = vi.hoisted(() => ({ toastError: vi.fn(), mutate: vi.fn() }));
+const mocks = vi.hoisted(() => ({
+  toastError: vi.fn(),
+  mutate: vi.fn(),
+  batch: null as unknown,
+}));
 const toastError = mocks.toastError;
 vi.mock("sonner", () => ({
   toast: { error: mocks.toastError, success: vi.fn() },
 }));
 vi.mock("@agent-native/core/client/hooks", () => ({
   useActionMutation: () => ({ mutate: mocks.mutate, isPending: false }),
+  useActionQuery: () => ({ data: { batch: mocks.batch } }),
 }));
 vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
@@ -46,6 +51,7 @@ async function openMenu(dismiss: (change: PendingChange) => boolean) {
           status: "ready",
           truncated: false,
           dismiss,
+          dismissAll: () => true,
         }}
       />,
     );
@@ -69,7 +75,38 @@ const clickDismiss = () =>
   });
 
 describe("BuildMenu", () => {
-  afterEach(() => toastError.mockClear());
+  afterEach(() => {
+    toastError.mockClear();
+    mocks.batch = null;
+  });
+
+  it("shows how the last Build went and says when its files are unknown", async () => {
+    mocks.batch = {
+      batchId: "b1",
+      changedFiles: null,
+      changes: [
+        {
+          frameId: "f1",
+          file: "src/Card.tsx",
+          property: "color",
+          status: "landed",
+        },
+        {
+          frameId: "f1",
+          file: "src/Hero.tsx",
+          property: "text",
+          status: "missed",
+        },
+      ],
+    };
+    const close = await openMenu(() => true);
+    expect(document.body.textContent).toContain("designEditor.build.result");
+    expect(document.body.textContent).toContain("src/Hero.tsx");
+    expect(document.body.textContent).toContain(
+      "designEditor.build.filesUnknown",
+    );
+    await close();
+  });
 
   it("shows each change with its before and after, and dismisses one", async () => {
     const dismiss = vi.fn(() => true);
