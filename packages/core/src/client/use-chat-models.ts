@@ -606,10 +606,6 @@ export function useChatModels({
             finish();
             return;
           }
-          // A catalog that lacks a known model is a state of the catalog, not
-          // a decision by the user: persisting the substitute would make one
-          // such load permanent after the catalog recovers. Retired or
-          // unknown ids still get replaced.
           const savedModelIsKnown =
             !!selection.selectedEngine &&
             MODEL_CATALOG.some((entry) => entry.id === selection.selectedModel);
