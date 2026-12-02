@@ -9720,7 +9720,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   }
 
   function spacingColor(kind: string): string {
-    return kind === "padding" ? "var(--design-editor-accent-color)" : "#ff4fd8";
+    return kind === "padding"
+      ? "var(--design-editor-accent-color)"
+      : "var(--design-editor-spacing-fuchsia, fuchsia)";
   }
 
   function spacingFill(kind: string, orientation: string): string {
@@ -9880,6 +9882,14 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       var end = hit[axis] + hit[extent];
       if (positive) hit[axis] = Math.max(hit[axis], boundary + band);
       else end = Math.min(end, boundary - band);
+      if (config.kind === "padding" && config.elementRect) {
+        var reach = Math.min(
+          4 * band,
+          config.elementRect[extent] * HANDLE_MAX_INWARD_FRACTION - band,
+        );
+        if (positive) end = Math.max(end, boundary + band + reach);
+        else hit[axis] = Math.min(hit[axis], boundary - band - reach);
+      }
       hit[extent] = Math.max(0, end - hit[axis]);
     }
     return {
@@ -9958,6 +9968,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         makeSpacingHandle({
           key: "padding:top",
           kind: "padding",
+          elementRect: rect,
           property: "paddingTop",
           oppositeProperty: "paddingBottom",
           side: "top",
@@ -9983,6 +9994,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         makeSpacingHandle({
           key: "padding:bottom",
           kind: "padding",
+          elementRect: rect,
           property: "paddingBottom",
           oppositeProperty: "paddingTop",
           side: "bottom",
@@ -10008,6 +10020,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         makeSpacingHandle({
           key: "padding:left",
           kind: "padding",
+          elementRect: rect,
           property: "paddingLeft",
           oppositeProperty: "paddingRight",
           side: "left",
@@ -10033,6 +10046,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         makeSpacingHandle({
           key: "padding:right",
           kind: "padding",
+          elementRect: rect,
           property: "paddingRight",
           oppositeProperty: "paddingLeft",
           side: "right",
@@ -28663,6 +28677,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     "pointerdown",
     function (e) {
       if (readOnly || e.button !== 0) return;
+      if ((e.metaKey || e.ctrlKey) && spacingKeyFromTarget(e.target)) {
+        beginPotentialShieldDrag(e);
+        return;
+      }
       if (rerouteStaleSelectionHandleHitToMove(e)) return;
       if (
         e.pointerId !== undefined &&

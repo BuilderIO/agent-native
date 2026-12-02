@@ -82,6 +82,41 @@ async function deepSelectAt(
 }
 
 describe("padding interaction bridge", () => {
+  it("deep-selects the neighboring layer through a margin tick", async () => {
+    const browser = await chromium.launch({ headless: true });
+    try {
+      const page = await browser.newPage();
+      await page.setContent(
+        MARGIN_LEAF.replace(
+          "</body>",
+          '<div id="neighbor" data-agent-native-node-id="neighbor" style="position:absolute;left:240px;top:280px;width:160px;height:30px;background:navy">Neighbor</div></body>',
+        ),
+      );
+      await installBridge(page);
+      await deepSelectAt(page, 320, 230);
+      const margin = page.locator('[data-spacing-key="margin:bottom"]');
+      await margin.waitFor();
+      const box = (await margin.boundingBox())!;
+      const point = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+      expect(
+        await page.evaluate(
+          ({ x, y }) =>
+            document.elementFromPoint(x, y)?.getAttribute("data-spacing-key"),
+          point,
+        ),
+      ).toBe("margin:bottom");
+      await deepSelectAt(page, point.x, point.y);
+      const selection = page.locator(
+        '[data-agent-native-edit-overlay="selection"]',
+      );
+      expect(await selection.boundingBox()).toEqual(
+        await page.locator("#neighbor").boundingBox(),
+      );
+    } finally {
+      await browser.close();
+    }
+  });
+
   it("uses one visual tick length for horizontal and vertical padding indicators", async () => {
     const browser = await chromium.launch({ headless: true });
     try {

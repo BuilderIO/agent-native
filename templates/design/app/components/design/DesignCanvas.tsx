@@ -520,6 +520,7 @@ const EDITOR_BRIDGE_VAR_NAMES = [
   "--design-editor-component-strong-color",
   "--design-editor-component-contrast-color",
   "--design-editor-measure-color",
+  "--design-editor-spacing-fuchsia",
 ];
 
 let editorBridgeThemeVarsCache: {

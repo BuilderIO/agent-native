@@ -9100,7 +9100,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       });
     }
     function spacingColor(kind) {
-      return kind === "padding" ? "var(--design-editor-accent-color)" : "#ff4fd8";
+      return kind === "padding" ? "var(--design-editor-accent-color)" : "var(--design-editor-spacing-fuchsia, fuchsia)";
     }
     function spacingFill(kind, orientation) {
       var color = spacingColor(kind);
@@ -9191,6 +9191,14 @@ export const editorChromeBridgeScript: string = `"use strict";
         var end = hit[axis] + hit[extent];
         if (positive) hit[axis] = Math.max(hit[axis], boundary + band);
         else end = Math.min(end, boundary - band);
+        if (config.kind === "padding" && config.elementRect) {
+          var reach = Math.min(
+            4 * band,
+            config.elementRect[extent] * HANDLE_MAX_INWARD_FRACTION - band
+          );
+          if (positive) end = Math.max(end, boundary + band + reach);
+          else hit[axis] = Math.min(hit[axis], boundary - band - reach);
+        }
         hit[extent] = Math.max(0, end - hit[axis]);
       }
       return {
@@ -9246,6 +9254,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           makeSpacingHandle({
             key: "padding:top",
             kind: "padding",
+            elementRect: rect,
             property: "paddingTop",
             oppositeProperty: "paddingBottom",
             side: "top",
@@ -9271,6 +9280,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           makeSpacingHandle({
             key: "padding:bottom",
             kind: "padding",
+            elementRect: rect,
             property: "paddingBottom",
             oppositeProperty: "paddingTop",
             side: "bottom",
@@ -9296,6 +9306,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           makeSpacingHandle({
             key: "padding:left",
             kind: "padding",
+            elementRect: rect,
             property: "paddingLeft",
             oppositeProperty: "paddingRight",
             side: "left",
@@ -9321,6 +9332,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           makeSpacingHandle({
             key: "padding:right",
             kind: "padding",
+            elementRect: rect,
             property: "paddingRight",
             oppositeProperty: "paddingLeft",
             side: "right",
@@ -23399,6 +23411,10 @@ export const editorChromeBridgeScript: string = `"use strict";
       "pointerdown",
       function(e) {
         if (readOnly || e.button !== 0) return;
+        if ((e.metaKey || e.ctrlKey) && spacingKeyFromTarget(e.target)) {
+          beginPotentialShieldDrag(e);
+          return;
+        }
         if (rerouteStaleSelectionHandleHitToMove(e)) return;
         if (e.pointerId !== void 0 && e.target && e.target.getAttribute && e.target.getAttribute("data-agent-native-radius-handle")) {
           activeRadiusPointerId = e.pointerId;
