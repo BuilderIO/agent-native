@@ -162,10 +162,10 @@ describe("normalizeSelectedModels", () => {
   it("trims and de-duplicates in order", () => {
     expect(
       normalizeSelectedModels("openai", [" gpt-6-sol", "gpt-5.6-luna", ""]),
-    ).toEqual(["gpt-6.1-sol", "gpt-6-luna"]);
+    ).toEqual(["gpt-6.2-sol", "gpt-6-luna"]);
     expect(
       normalizeSelectedModels("openai", ["gpt-6-sol", "gpt-6-sol"]),
-    ).toEqual(["gpt-6.1-sol"]);
+    ).toEqual(["gpt-6.2-sol"]);
   });
 
   it("accepts ids outside the catalog for key providers", () => {
@@ -191,8 +191,8 @@ describe("normalizeSelectedModels", () => {
     ).toEqual([
       "claude-haiku-5-5",
       "claude-sonnet-5-5",
-      "gpt-6-1-sol",
-      "gemini-3-8-flash",
+      "gpt-6-2-sol",
+      "gemini-4-hydrogen",
     ]);
   });
 
@@ -453,7 +453,7 @@ describe("selection scopes", () => {
       "openai",
       "org",
     );
-    expect(row.models).toEqual(["gpt-6.1-sol"]);
+    expect(row.models).toEqual(["gpt-6.2-sol"]);
     expect(row.updatedBy).toBe(OWNER);
   });
 
@@ -493,7 +493,7 @@ describe("selection scopes", () => {
       "openai",
       "user",
     );
-    expect(org.models).toEqual(["gpt-6.1-sol", "gpt-6-luna"]);
+    expect(org.models).toEqual(["gpt-6.2-sol", "gpt-6-luna"]);
     expect(ownerPersonal.models).toBeNull();
   });
 
@@ -546,7 +546,7 @@ describe("resolveEffectiveProviderModelSelection", () => {
       state: "selected",
       provider: "openai",
       scope: "org",
-      models: ["gpt-6.1-sol"],
+      models: ["gpt-6.2-sol"],
     });
   });
 
@@ -621,7 +621,7 @@ describe("resolveEffectiveProviderModelSelection", () => {
     ).toMatchObject({
       state: "selected",
       scope: "org",
-      models: ["gpt-6.1-sol"],
+      models: ["gpt-6.2-sol"],
     });
   });
 });
@@ -661,7 +661,7 @@ describe("resolveUncheckedDefaultModelReplacement", () => {
         name: "ai-sdk:openai",
         defaultModel: "gpt-5.6-luna",
       }),
-    ).toBe("gpt-6.1-sol");
+    ).toBe("gpt-6.2-sol");
   });
 
   it("does not upgrade a checked default against the public catalog for a custom endpoint", async () => {

@@ -3996,9 +3996,9 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.modelDescription.auto": "Utilise le modèle par défaut",
   "composer.modelDescription.claude-opus-5-5":
     "Le modèle Claude le plus performant pour les tâches complexes",
-  "composer.modelDescription.gpt-6-1-sol":
+  "composer.modelDescription.gpt-6-2-sol":
     "Le modèle GPT le plus performant pour le raisonnement complexe",
-  "composer.modelDescription.gemini-3-1-pro":
+  "composer.modelDescription.gemini-4-carbon":
     "Le modèle Gemini le plus performant pour les tâches complexes",
   "composer.modelDescription.claude-sonnet-5-5":
     "Vitesse et capacité équilibrées pour le travail quotidien",
@@ -4008,7 +4008,7 @@ const messages: ToolkitAgentChatTranslation = {
     "Le modèle Claude le plus rapide pour les tâches courtes",
   "composer.modelDescription.gpt-6-luna":
     "Modèle GPT rapide et moins cher pour les tâches courantes",
-  "composer.modelDescription.gemini-3-8-flash":
+  "composer.modelDescription.gemini-4-hydrogen":
     "Modèle Gemini rapide pour les tâches courantes",
   "composer.modelDescription.gpt-5-4-mini": "Petit modèle GPT peu coûteux",
   "composer.modelDescription.gpt-5-1-codex-mini":

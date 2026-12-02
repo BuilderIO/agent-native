@@ -3659,8 +3659,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.modelDescription.auto": "डिफ़ॉल्ट मॉडल का उपयोग करता है",
   "composer.modelDescription.claude-opus-5-5":
     "जटिल काम के लिए सबसे सक्षम Claude मॉडल",
-  "composer.modelDescription.gpt-6-1-sol": "जटिल तर्क के लिए सबसे सक्षम GPT मॉडल",
-  "composer.modelDescription.gemini-3-1-pro":
+  "composer.modelDescription.gpt-6-2-sol": "जटिल तर्क के लिए सबसे सक्षम GPT मॉडल",
+  "composer.modelDescription.gemini-4-carbon":
     "जटिल काम के लिए सबसे सक्षम Gemini मॉडल",
   "composer.modelDescription.claude-sonnet-5-5":
     "रोज़मर्रा के काम के लिए संतुलित गति और क्षमता",
@@ -3670,7 +3670,7 @@ const messages: ToolkitAgentChatTranslation = {
     "त्वरित कामों के लिए सबसे तेज़ Claude मॉडल",
   "composer.modelDescription.gpt-6-luna":
     "रोज़मर्रा के कामों के लिए तेज़, कम लागत वाला GPT मॉडल",
-  "composer.modelDescription.gemini-3-8-flash":
+  "composer.modelDescription.gemini-4-hydrogen":
     "रोज़मर्रा के कामों के लिए तेज़ Gemini मॉडल",
   "composer.modelDescription.gpt-5-4-mini": "छोटा, कम लागत वाला GPT मॉडल",
   "composer.modelDescription.gpt-5-1-codex-mini":
