@@ -14,7 +14,10 @@ const useActionQueryMock = vi.hoisted(() => vi.fn());
 vi.mock("@agent-native/core/client/hooks", () => ({
   callAction: callActionMock,
   usePinchZoom: () => {},
-  useActionQuery: useActionQueryMock,
+  useActionQuery: (name: string, ...rest: unknown[]) =>
+    name === "list-app-runs"
+      ? { data: { runs: [] } }
+      : useActionQueryMock(name, ...rest),
   useSession: () => ({ session: null }),
 }));
 
