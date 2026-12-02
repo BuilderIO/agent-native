@@ -380,6 +380,7 @@ import {
 import { databaseCanCreateItems, databaseCreateTarget } from "./create-target";
 import {
   DatabaseCellComments,
+  DatabaseCellCommentsContainerContext,
   databaseItemCommentAccess,
 } from "./database-cell-comments";
 import {
@@ -443,6 +444,7 @@ import {
   DATABASE_ROW_NESTED_CONTROL_SELECTOR,
   databaseRowOpenTarget,
   databaseRowOpenTargetAt,
+  isDatabasePreviewPortalInteraction,
 } from "./row-open-target";
 import type { DatabaseRowView } from "./row-view-layout";
 import { scopedDatabaseRowTitleUpdateRequest } from "./scoped-row-write";
@@ -484,6 +486,7 @@ export interface DatabaseViewProps {
   foreground?: boolean;
   onExportContextChange?: (context: DatabaseExportContext | null) => void;
   linkedViews?: LinkedDatabaseViews | null;
+  layerContainer?: HTMLElement | null;
 }
 
 const CONTENT_DATABASE_PAGE_SIZE = 100;
@@ -1013,6 +1016,7 @@ export function DatabaseView({
   foreground = false,
   onExportContextChange,
   linkedViews = null,
+  layerContainer,
 }: DatabaseViewProps) {
   const { data: document } = useDocument(databaseDocumentId);
 
@@ -1041,6 +1045,7 @@ export function DatabaseView({
       foreground={foreground}
       onExportContextChange={onExportContextChange}
       linkedViews={linkedViews}
+      layerContainer={layerContainer}
     />
   );
 }
@@ -1048,15 +1053,19 @@ export function DatabaseView({
 function DatabaseViewContexts({
   openComments,
   columnFill,
+  layerContainer,
   children,
 }: {
   openComments: OpenDatabaseItemComments | null;
   columnFill: Omit<ComponentProps<typeof ColumnFillProvider>, "children">;
+  layerContainer: HTMLElement | null;
   children: ReactNode;
 }) {
   return (
     <DatabaseItemCommentsContext.Provider value={openComments}>
-      <ColumnFillProvider {...columnFill}>{children}</ColumnFillProvider>
+      <DatabaseCellCommentsContainerContext.Provider value={layerContainer}>
+        <ColumnFillProvider {...columnFill}>{children}</ColumnFillProvider>
+      </DatabaseCellCommentsContainerContext.Provider>
     </DatabaseItemCommentsContext.Provider>
   );
 }
@@ -1074,6 +1083,7 @@ function DatabaseTable({
   foreground,
   onExportContextChange,
   linkedViews,
+  layerContainer,
 }: {
   document: Document;
   databaseId: string;
@@ -1087,6 +1097,7 @@ function DatabaseTable({
   foreground: boolean;
   onExportContextChange?: (context: DatabaseExportContext | null) => void;
   linkedViews: LinkedDatabaseViews | null;
+  layerContainer?: HTMLElement | null;
 }) {
   const t = useT();
   const navigate = useNavigate();
@@ -1482,6 +1493,13 @@ function DatabaseTable({
   const { session } = useSession();
   const currentUserEmail =
     typeof session?.email === "string" ? session.email.trim() : "";
+  const formChoices = useMemo(
+    () =>
+      viewConfig.views
+        .filter((view) => view.type === "form")
+        .map((view) => ({ id: view.id, name: view.name })),
+    [viewConfig.views],
+  );
   const filterFields = useMemo(
     () =>
       contentFilterFields(orderedProperties, {
@@ -1492,9 +1510,10 @@ function DatabaseTable({
             orderedProperties,
             items,
             currentUserEmail,
+            formChoices,
           ),
       }),
-    [orderedProperties, items, currentUserEmail],
+    [orderedProperties, items, currentUserEmail, formChoices],
   );
   const filterKit = useContentFilterKitState({
     filters,
@@ -4194,6 +4213,7 @@ function DatabaseTable({
           openComments={
             document.mcpDirectoryWidgetReadOnly ? null : previewItemComments
           }
+          layerContainer={layerContainer ?? null}
           columnFill={{
             databaseId,
             databaseDocumentId: document.id,
@@ -4552,6 +4572,7 @@ function DatabaseTable({
 
       <DatabaseItemPreviewSheet
         item={previewItem}
+        container={layerContainer}
         rowView={activeView}
         collectionEditable={document.canEdit === true}
         transitionPending={previewTransitionPending}
@@ -4587,6 +4608,7 @@ function DatabaseTable({
       />
 
       <DatabaseSettingsPanelSheet
+        container={layerContainer}
         triggerRef={settingsTriggerRef}
         open={settingsOpen}
         panel={settingsPanel}
@@ -5920,6 +5942,7 @@ export function databaseItemPreviewPosition(
 
 function DatabaseItemPreviewSheet({
   item,
+  container,
   rowView,
   collectionEditable,
   previousItem,
@@ -5938,6 +5961,7 @@ function DatabaseItemPreviewSheet({
   commentIntent,
 }: {
   item: ContentDatabaseItem | null;
+  container?: HTMLElement | null;
   rowView: DatabaseRowView;
   collectionEditable: boolean;
   previousItem: ContentDatabaseItem | null;
@@ -5982,6 +6006,7 @@ function DatabaseItemPreviewSheet({
     <Sheet open={open} onOpenChange={onOpenChange} modal={false}>
       <SheetContent
         side="right"
+        container={container}
         showOverlay={false}
         showClose={false}
         onEscapeKeyDown={(event) => {
@@ -6004,6 +6029,16 @@ function DatabaseItemPreviewSheet({
             active instanceof HTMLElement ? active : null;
         }}
         onCloseAutoFocus={(event) => {
+          const active = window.document.activeElement;
+          if (
+            active instanceof HTMLElement &&
+            active !== window.document.body &&
+            active !== container &&
+            event.target instanceof HTMLElement &&
+            !event.target.contains(active)
+          ) {
+            return;
+          }
           if (returnFocusRef.current?.isConnected) {
             event.preventDefault();
             returnFocusRef.current.focus();
@@ -6012,7 +6047,7 @@ function DatabaseItemPreviewSheet({
         onInteractOutside={(event) => {
           if (
             transitionPending ||
-            isDatabasePreviewPortalInteraction(event.target)
+            isDatabasePreviewPortalInteraction(event.target, container)
           ) {
             event.preventDefault();
             return;
@@ -6058,13 +6093,6 @@ function DatabaseItemPreviewSheet({
 }
 
 const DATABASE_ROW_REST_BEFORE_READ_MS = 80;
-
-function isDatabasePreviewPortalInteraction(target: EventTarget | null) {
-  if (!(target instanceof Element)) return false;
-  return !!target.closest(
-    '[data-database-preview-portal], [data-radix-popper-content-wrapper], [role="dialog"], [role="alertdialog"]',
-  );
-}
 
 function DatabaseItemPreview({
   item,
@@ -7823,6 +7851,7 @@ function sourceNavTitle(
 }
 
 function DatabaseSettingsPanelSheet({
+  container,
   open,
   triggerRef,
   panel,
@@ -7867,6 +7896,7 @@ function DatabaseSettingsPanelSheet({
   onHideEmptyGroupsChange,
   onGroupsCollapsedChange,
 }: {
+  container?: HTMLElement | null;
   open: boolean;
   triggerRef: { current: HTMLButtonElement | null };
   panel: DatabaseSettingsPanel;
@@ -7994,10 +8024,11 @@ function DatabaseSettingsPanelSheet({
     >
       <SheetContent
         side="right"
+        container={container}
         showOverlay={false}
         showClose={false}
         aria-describedby={undefined}
-        className="bottom-0 top-12 z-40 flex h-auto w-[320px] max-w-[calc(100vw-1rem)] flex-col gap-0 p-0 sm:max-w-[calc(100vw-1rem)]"
+        className="bottom-0 top-12 z-40 flex h-auto w-[320px] max-w-[calc(100%-1rem)] flex-col gap-0 p-0 sm:max-w-[calc(100%-1rem)]"
         onInteractOutside={(event) => event.preventDefault()}
         onCloseAutoFocus={(event) => {
           event.preventDefault();
@@ -8005,6 +8036,7 @@ function DatabaseSettingsPanelSheet({
           if (
             activeElement instanceof HTMLElement &&
             activeElement !== window.document.body &&
+            activeElement !== container &&
             event.target instanceof HTMLElement &&
             !event.target.contains(activeElement)
           ) {
@@ -16754,8 +16786,12 @@ export function databaseFilterOptionChoices(
   properties: DocumentProperty[],
   items: ContentDatabaseItem[] = [],
   currentUserEmail = "",
+  forms: ReadonlyArray<{ id: string; name: string }> = [],
 ): DatabaseFilterChoice[] {
   const property = databaseFilterPropertyForKey(key, properties);
+  if (property?.definition.type === "form_response") {
+    return forms.map((form) => ({ ...form, color: "gray" }));
+  }
   if (property?.definition.type === "person") {
     return databaseFilterPersonChoices(
       property.definition.id,

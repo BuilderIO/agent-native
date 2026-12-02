@@ -1,5 +1,40 @@
 # @agent-native/dispatch
 
+## 0.43.7
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [b3da817]
+- Updated dependencies
+  - @agent-native/toolkit@0.237.1
+  - @agent-native/agentkit@0.237.1
+
+## 0.43.6
+
+### Patch Changes
+
+- cb47fca: Guide workspace app builders to scope user data and safely manage synthetic samples in the shared database.
+- Release all public npm packages with a patch version bump.
+- 28528c9: A Slack bot token that comes from the server's environment, on a deployment that isn't a trusted self-hosted one, now counts as shared. When Slack rejects a shared token, the Slack status no longer counts it as this workspace's: the channel isn't configured unless a managed Slack workspace is connected, `details.botTokenShared` is set, and the error says the server's token was rejected and how to connect instead. Dispatch's Messaging page then shows the ordinary unfinished setup ("Not configured", "Finish setup to connect") instead of "Token rejected" and advice to reinstall an app the workspace never installed, and the legacy token row shows the token as not set. The note points to Add to Slack, since a hosted deployment verifies inbound Slack messages with its owner's credentials. The panel also rereads the channel status after a managed Slack workspace is tested or disconnected, so it no longer shows "Connected" for a workspace it just disconnected. "Connected" now needs the channel both enabled and configured, so a channel enabled for the whole deployment without credentials that work here no longer shows "Connected" or "Messages are flowing".
+- Updated dependencies [146f471]
+- Updated dependencies [9cfb56a]
+- Updated dependencies [c78129f]
+- Updated dependencies [c770674]
+- Updated dependencies [6ad3f7a]
+- Updated dependencies [ea5b112]
+- Updated dependencies [a026ff7]
+- Updated dependencies
+- Updated dependencies [b36a38c]
+- Updated dependencies [0de29d0]
+- Updated dependencies [45c40e2]
+- Updated dependencies [4465d33]
+- Updated dependencies [532732b]
+- Updated dependencies [2214716]
+- Updated dependencies [24227f2]
+  - @agent-native/toolkit@0.237.0
+  - @agent-native/agentkit@0.237.0
+
 ## 0.43.5
 
 ### Patch Changes
@@ -1757,22 +1792,5 @@
 - Release all public npm packages with a patch version bump.
 - Updated dependencies
   - @agent-native/toolkit@0.17.1
-
-## 0.31.22
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-- Updated dependencies [cf473dc]
-  - @agent-native/toolkit@0.17.0
-
-## 0.31.21
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-  - @agent-native/toolkit@0.16.16
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

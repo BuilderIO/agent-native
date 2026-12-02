@@ -1,6 +1,6 @@
 {
   "name": "@agent-native/agent-browser-extension",
-  "version": "0.1.367",
+  "version": "0.1.369",
   "private": true,
   "description": "Public Agent-Native browser context and chat extension.",
   "type": "module",

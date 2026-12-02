@@ -137,13 +137,22 @@ declare var __INTERACTION_MODE__: boolean;
     return ":root" + (parts.length ? ">" + parts.join(">") : "");
   }
 
-  function animationSafetyRules(): string {
+  var managedNamesCache: Set<string> | null = null;
+  function managedNames(): Set<string> {
+    if (managedNamesCache) return managedNamesCache;
     var managed = new Set<string>();
     var styles = document.querySelectorAll("style[data-agent-native-motion]");
     for (var i = 0; i < styles.length; i++) {
       var sheet = (styles[i] as HTMLStyleElement).sheet;
       if (sheet) managedAnimationNames(sheet.cssRules, managed);
     }
+    managedNamesCache = managed;
+    return managed;
+  }
+
+  function animationSafetyRules(): string {
+    managedNamesCache = null;
+    var managed = managedNames();
     var output = "";
     var inspected = new Set<string>();
     frozenAnimationTargets.clear();
@@ -302,7 +311,10 @@ declare var __INTERACTION_MODE__: boolean;
           : record.target.parentElement;
       var style = target && target.closest("style");
       if (style) {
-        if (style !== freezeStyle) checkAnimationsAfterLayout(true);
+        if (style !== freezeStyle) {
+          managedNamesCache = null;
+          checkAnimationsAfterLayout(true);
+        }
         continue;
       }
       if (!target || target.closest("[data-agent-native-edit-overlay]"))
@@ -324,6 +336,12 @@ declare var __INTERACTION_MODE__: boolean;
         checkAnimationsAfterLayout(true);
         continue;
       }
+      if (
+        freezeStyle &&
+        Array.from(record.removedNodes).includes(freezeStyle)
+      ) {
+        checkAnimationsAfterLayout(true);
+      }
       for (var node of [...record.addedNodes, ...record.removedNodes]) {
         if (
           !(node instanceof Element) ||
@@ -331,10 +349,10 @@ declare var __INTERACTION_MODE__: boolean;
           node.hasAttribute("data-agent-native-edit-overlay")
         )
           continue;
+        var hasStyle = node.matches("style") || !!node.querySelector("style");
+        if (hasStyle) managedNamesCache = null;
         checkAnimationsAfterLayout(
-          node.matches("style") ||
-            !!node.querySelector("style") ||
-            containsFrozenAnimationTarget(node),
+          hasStyle || containsFrozenAnimationTarget(node),
         );
       }
     }
@@ -349,24 +367,30 @@ declare var __INTERACTION_MODE__: boolean;
   window.addEventListener("resize", function () {
     checkAnimationsAfterLayout(true);
   });
-  // :hover, :focus and attribute selectors can start a loop without a mutation.
   document.addEventListener(
     "animationstart",
     function (event) {
       var target = event.target;
       if (
-        editingSafetyEnabled &&
-        target instanceof Element &&
-        !frozenAnimationSlots.has(
+        !editingSafetyEnabled ||
+        !(target instanceof Element) ||
+        frozenAnimationSlots.has(
           animationTargetSelector(target) + (event.pseudoElement || ""),
-        ) &&
-        getComputedStyle(target, event.pseudoElement || null)
-          .animationIterationCount.split(",")
-          .some(function (count) {
-            return count.trim() === "infinite";
-          })
+        )
       )
-        syncEditingSafetyStyle();
+        return;
+      var style = getComputedStyle(target, event.pseudoElement || null);
+      var iterations = style.animationIterationCount.split(",");
+      var managed = managedNames();
+      if (
+        style.animationName.split(",").some(function (name, index) {
+          return (
+            managed.has(name.trim()) ||
+            iterations[index % iterations.length].trim() === "infinite"
+          );
+        })
+      )
+        checkAnimationsAfterLayout(true);
     },
     true,
   );
@@ -374,9 +398,9 @@ declare var __INTERACTION_MODE__: boolean;
   document.addEventListener(
     "load",
     function (event) {
-      if (editingSafetyEnabled && event.target instanceof HTMLLinkElement) {
-        checkAnimationsAfterLayout(true);
-      }
+      if (!(event.target instanceof HTMLLinkElement)) return;
+      managedNamesCache = null;
+      checkAnimationsAfterLayout(true);
     },
     true,
   );
@@ -801,8 +825,10 @@ declare var __INTERACTION_MODE__: boolean;
             });
           }
         }
-        editingSafetyEnabled = nextEditingSafetyEnabled;
-        syncEditingSafetyStyle();
+        if (nextEditingSafetyEnabled !== editingSafetyEnabled) {
+          editingSafetyEnabled = nextEditingSafetyEnabled;
+          syncEditingSafetyStyle();
+        }
       }
     }
   }

@@ -3692,6 +3692,15 @@ function isPinnedDocument(html: string, sourceKey: string): boolean {
   return false;
 }
 
+function isPinnedForAnySource(html: string): boolean {
+  for (const pinned of pinnedDocumentsByOwner.values()) {
+    for (const pinnedHtml of pinned.values()) {
+      if (pinnedHtml === html) return true;
+    }
+  }
+  return false;
+}
+
 function storeProjectionBuild(
   html: string,
   source: CodeLayerSource,
@@ -3911,6 +3920,19 @@ function projectionBuildForSameNodeIds(
     };
   }
   return null;
+}
+
+export function releaseRetiredCodeLayerDocument(html: string): void {
+  if (!html || isPinnedForAnySource(html)) return;
+  const builds = projectionCache.get(html);
+  if (builds) {
+    for (const key of builds.keys()) {
+      projectionCacheChars -= projectionCacheEntryChars(html, key);
+    }
+    projectionCache.delete(html);
+    forgetRecentHtml(html);
+  }
+  if (parsedElementsCache.delete(html)) parsedElementsCacheChars -= html.length;
 }
 
 export function clearCodeLayerProjectionCache(): void {

@@ -153,10 +153,11 @@ describe("TokenScrubInput", () => {
     if (!input) throw new Error("missing field");
     act(() => input.focus());
     key(input, "ArrowDown");
-    key(input, "ArrowDown");
     expect(onChange).toHaveBeenLastCalledWith(79, expect.anything());
+    key(input, "ArrowDown");
+    expect(onChange).toHaveBeenLastCalledWith(78, expect.anything());
     key(input, "ArrowUp");
-    expect(onChange).toHaveBeenLastCalledWith(80, expect.anything());
+    expect(onChange).toHaveBeenLastCalledWith(79, expect.anything());
   });
 
   it("opens on ↓ with the accepted tokens grouped, aliases before scales", () => {

@@ -3089,6 +3089,20 @@ audio.media-block__content {
   outline: none;
 }
 
+.content-editor [data-content-form-inline] .content-form-inline-title {
+  margin: 0;
+  font-size: 1.25em;
+  line-height: 1.4;
+}
+
+.content-editor [data-content-form-inline] .content-form-inline-label {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  letter-spacing: normal;
+}
+
 .form-canvas--fill .content-editor p.is-empty,
 .form-canvas--fill
   .content-editor
@@ -3373,7 +3387,10 @@ button.discussion-subject-quote:hover {
 .database-cell-comment-card {
   z-index: 290;
   width: 20rem;
-  max-width: calc(100vw - 1.5rem);
+  max-width: min(
+    calc(100vw - 1.5rem),
+    var(--radix-popover-content-available-width, 100vw)
+  );
   outline: none;
   --comment-popover-max-height: min(
     32rem,
@@ -3386,6 +3403,9 @@ button.discussion-subject-quote:hover {
 .database-cell-comment-card[data-overflowing] {
   overflow-y: auto;
   overscroll-behavior: contain;
+}
+.database-cell-comment-card[data-overflowing] [data-comment-thread-body] {
+  overscroll-behavior-y: auto;
 }
 .comment-margin {
   overflow-anchor: none;

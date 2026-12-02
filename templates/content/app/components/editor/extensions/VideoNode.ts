@@ -3,6 +3,7 @@ import type { EditorView } from "@tiptap/pm/view";
 import { ReactNodeViewRenderer } from "@tiptap/react";
 import { defaultMarkdownSerializer } from "prosemirror-markdown";
 
+import { blankMediaWithoutReact } from "./media-without-react";
 import { VideoBlock } from "./VideoBlock";
 
 export interface ContentVideoOptions {
@@ -158,6 +159,10 @@ export const VideoNode = Node.create<ContentVideoOptions>({
 
   addNodeView() {
     return ReactNodeViewRenderer(VideoBlock);
+  },
+
+  addProseMirrorPlugins() {
+    return [blankMediaWithoutReact(this.name)];
   },
 
   addStorage() {

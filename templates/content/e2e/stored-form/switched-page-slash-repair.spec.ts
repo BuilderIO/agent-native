@@ -8,6 +8,7 @@ import {
   gotoEditor,
   postAction,
   postUiAction,
+  READ_RETRIES,
 } from "../helpers";
 
 // A switched page saves no body: its body is the live copy. The slash menu's
@@ -41,6 +42,7 @@ async function switchToLiveCopy(page: Page, id: string): Promise<void> {
   const read = await page.request.get("/_agent-native/actions/get-document", {
     params: { id },
     headers: ACTION_HEADERS,
+    maxRetries: READ_RETRIES,
   });
   expect(((await read.json()) as { writePath?: string }).writePath).toBe(
     "live_copy",

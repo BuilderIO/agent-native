@@ -17,6 +17,10 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { syncAnalyticsChartCitations } from "../server/lib/analytics-chart-citations.js";
+import {
+  announceContentRecordsCreated,
+  contentRecordOrigin,
+} from "../server/lib/content-record-events.js";
 import { documentAttributionActor } from "../server/lib/document-attribution.js";
 import { firstRow } from "../server/lib/first-row.js";
 import { assertInteractiveHtmlBlocks } from "../server/lib/interactive-html-blocks.js";
@@ -58,6 +62,7 @@ import {
   assertNoContentFormSubmission,
   assertSameContentFormSubmission,
   contentFormAnswersDigest,
+  contentFormOverHourlyLimit,
   ContentFormSubmissionExists,
   deleteContentFormDraftRow,
   findContentFormSubmission,
@@ -1196,7 +1201,10 @@ export default defineAction({
     }
     const { record } = prepared;
     let created: CollectionFormRecordCreated & {
-      inserted: ContentFormSubmissionRow;
+      inserted: {
+        submission: ContentFormSubmissionRow;
+        overHourlyLimit: boolean;
+      };
     };
     try {
       created = await writeCollectionFormRecord({
@@ -1251,7 +1259,13 @@ export default defineAction({
             },
           });
           if (actor) await deleteContentFormDraftRow(tx, form, actor);
-          return submission;
+          const overHourlyLimit = await contentFormOverHourlyLimit(
+            tx,
+            form,
+            settings?.audience ?? null,
+            inserted.now,
+          );
+          return { submission, overHourlyLimit };
         },
       });
     } catch (error) {
@@ -1260,6 +1274,15 @@ export default defineAction({
       }
       throw error;
     }
+    await announceContentRecordsCreated(
+      [{ database, itemId: created.itemId, documentId: created.documentId }],
+      contentRecordOrigin(ctx, "form"),
+      {
+        viewId: formView.id,
+        sender: sender.kind,
+        overHourlyLimit: created.inserted.overHourlyLimit,
+      },
+    );
 
     await writeAppState("refresh-signal", { ts: Date.now() });
     return submitContentDatabaseFormResponse({

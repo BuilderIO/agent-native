@@ -1,5 +1,44 @@
 # @agent-native/toolkit
 
+## 0.237.1
+
+### Patch Changes
+
+- b3da817: Adding or removing an agent chat context item without focusing the composer no longer blocks the page while the chat re-renders.
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [4857951]
+- Updated dependencies
+  - @agent-native/design-system@0.237.1
+  - @agent-native/agentkit@0.237.1
+
+## 0.237.0
+
+### Minor Changes
+
+- 6ad3f7a: Remove breakpoint authoring from the design inspector. `DesignSelectionProperties` no longer renders a Responsive rule section, `DesignLayerGeometry` drops its `responsive` field, `DesignPropertyInspector` drops the `responsive` section slot, and the design system drops the `responsive-rule` part and `--inspector-rule-width`. Core's Design action lists drop the retired breakpoint actions.
+
+### Patch Changes
+
+- 146f471: `TiptapComposerHandle.focus`, `setText`, and `setSelection` accept `{ preventScroll: true }`, so a host can focus a composer that is still moving into place without scrolling the page to wherever it happens to be. A composer that clears itself after a send keeps focus without scrolling its container.
+- 9cfb56a: Add `composerHeaderSlot` to the agent chat, a row an app can put inside the message box above its context chips, and let `AgentSidebar` pass `composerHeaderSlot` and `hiddenComposerContextItemKeys` through. Export `AGENT_RESOURCE_CONTEXT_KEY`, the key of the chip that names the resource a scoped chat is open on. Editing and resending an earlier message now keeps the context items an app hides with `hiddenComposerContextItemKeys`, as a normal send already did.
+- c78129f: Open the composer's model menu below its trigger when it fits there, and keep opening it above the composer when it doesn't.
+- c770674: Send browser analytics events with a cookieless keepalive `fetch` (`credentials: "omit"`) instead of `navigator.sendBeacon`, so visitors' session cookies no longer reach the analytics service and signed-in visitors' events stop failing the CSRF check. Events still deliver while the page hides or unloads. Keepalive analytics bodies share the page's 64 KiB keepalive budget with action calls and application state writes, behind actions; a payload that does not fit goes without keepalive. Browsers without keepalive `fetch` fall back to `sendBeacon`.
+- ea5b112: `FileStorageSetupPopover` takes an optional `side` (`"top"` or `"left"`), so a small upload button at the right edge of a panel can open the storage prompt beside it.
+- a026ff7: Menus share a 240px base width (`--menu-min-width`, up from 160px) and now stop at 384px tall and scroll, as selects already did. A select popup opens at its trigger's width instead of a 160px minimum; `--menu-min-width` still sets a floor when given. Grid Size Picker's popover takes the same width with an 8px inset, 8px between its fields and 4px between its sections; its matrix sits in fixed 18px square cells holding 16px marks, 2px apart, and the previewed size gets an accent edge. Its Columns and Rows fields carry column and row icons, and the Rows field stays in place while rows are auto: it reads "Auto", typing a number fixes the count, clearing it returns to auto, and the Auto/Fixed choice opens from a chevron on the field's edge. Inspector selects (constraints, the selection properties, property tokens and the Grid Size Picker) open through the new `InspectorSelectPopup`, whose rows are 24px to match the inspector's fields. A bound property token's chip is outlined in the field's own edge color and text color instead of a filled gray badge, at the same 16px height with 4px sides. Input, Number Field, Select, Text Area, OTP Field, Button, Icon Button, Toggle and Segmented Control round their default size at 4px (`--radius-2`) instead of 6px, as Radix does at that height; the small size already did. A Slider's thumb is a plain raised dot with a 1px gray ring instead of an accent-colored border, and it stops at the track's ends instead of overhanging them. Medium text weight (`--font-weight-medium`) is 450, down from 480. A strong text weight (`--font-weight-strong`, 550) sits between medium and semibold, and the new `label-strong` text style (12/16 at that weight) sets section and popover headers; Text and Heading take `weight="strong"`. An inspector's trailing action column (`--inspector-action-width`) defaults to 24px instead of 32px, and neighbouring actions sit 4px apart with the field 8px before them. Menu, Select and Autocomplete popups pad 8px instead of 4px, so rows and their highlights sit 8px in from the edge, and highlighted rows round at 2px (`--radius-1`). A new Font Picker (`@agent-native/toolkit/ui/base-ui/font-picker`, part `font-picker`) opens a 272 × 448 popover from a font field with Fonts and Tokens tabs, a search field, a sources menu (all fonts, Google Fonts, or the fonts in this design), an optional Add font button, and a virtualized 24px list that draws each name in its own face; `@agent-native/design-system/components/font-picker.css` loads just its styles.
+- Release all public npm packages with a patch version bump.
+- b36a38c: Avoid a duplicate chat-context write when the local editor stages a passive selection.
+- 0de29d0: A registry block no longer selects itself and focuses the editor when someone presses inside a panel, dialog or menu it opened, so those layers stay open. `SheetContent` takes a `container`, like `DialogContent`, so a sheet can open inside another layer.
+- 45c40e2: Scrub inputs show the real value again when an edit is committed but the host never applies it, instead of keeping the rejected text.
+- 4465d33: Core's search index ranks a title the query completes just below an exact match: "task prio" puts "Task Priorities" above "Task Priorities board", whichever is newer. Exact title matches are now tier 6 in `matchTier`, completions 5, and the lower tiers keep their numbers. The shared command menu keeps the selected row in view as results change, and moves the highlight to the first result when results reorder without changing how many there are, unless the person has moved the selection themselves.
+- 532732b: When text saved elsewhere changes a page, the editor now replaces only the changed characters, separately for each place that changed, so the cursor stays where it was and Undo still reverts earlier typing, both inside a paragraph whose words changed and in untouched text between two changes.
+- 2214716: The T3 Code row's Connect dialog now sends people to T3 Code's Settings › Sharing & access › Use in another app (MCP) › Something else… for the address to paste. Its first step used to point at Settings › Environments, which only lists other computers, so there was no address there for the computer T3 itself runs on.
+- 24227f2: Load the design-system stylesheets from the toolkit styles so Base UI parts render styled.
+- Updated dependencies [6ad3f7a]
+- Updated dependencies [a026ff7]
+- Updated dependencies
+  - @agent-native/design-system@0.237.0
+  - @agent-native/agentkit@0.237.0
+
 ## 0.236.0
 
 ### Minor Changes
@@ -1839,23 +1878,6 @@
 - Release all public npm packages with a patch version bump.
 
 ## 0.17.1
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.17.0
-
-### Minor Changes
-
-- cf473dc: Allow mention providers to show custom text or images with optional background
-  colors, or to omit leading media, while preserving the existing icon fallback.
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.16.16
 
 ### Patch Changes
 

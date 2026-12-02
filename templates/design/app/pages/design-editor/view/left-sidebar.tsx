@@ -1,7 +1,8 @@
 import { AgentChatSurface } from "@agent-native/toolkit/app/chat";
 import { FeedbackButton } from "@agent-native/toolkit/app/feedback";
 import { OrgSwitcher } from "@agent-native/toolkit/app/org";
-import { ReaderIcon } from "@radix-ui/react-icons";
+import { openCommandMenu } from "@agent-native/toolkit/app/shared";
+import { MagnifyingGlassIcon, ReaderIcon } from "@radix-ui/react-icons";
 import { IconClipboard } from "@tabler/icons-react";
 import { memo, type ReactElement } from "react";
 import { Link } from "react-router";
@@ -12,6 +13,7 @@ import {
 } from "@/components/design/DesignExtensionsPanel";
 import { LeftPanelHeader } from "@/components/design/editor/LeftPanelHeader";
 import { ReadOnlyEditorPanel } from "@/components/design/editor/ReadOnlyEditorPanel";
+import { ShortcutTooltipContent } from "@/components/design/editor/shortcut-tooltip";
 import { SidebarResizeHandle } from "@/components/design/editor/SidebarResizeHandle";
 import { FirstRunStart } from "@/components/design/FirstRunStart";
 import { LayersPanel } from "@/components/design/LayersPanel";
@@ -236,6 +238,27 @@ export function renderLeftSidebar({
                 <div className="min-w-0 shrink">{projectTitleControl}</div>
                 {saveStatus}
               </div>
+              {isSignedIn && !hostEmbeddedEditor ? (
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon-sm"
+                      className="shrink-0"
+                      aria-label={t("designEditor.columnHead.search")}
+                      data-design-column-head-search
+                      onClick={openCommandMenu}
+                    >
+                      <MagnifyingGlassIcon className="size-4" />
+                    </Button>
+                  </TooltipTrigger>
+                  <ShortcutTooltipContent
+                    label={t("designEditor.columnHead.search")}
+                    shortcut="$mod+k"
+                  />
+                </Tooltip>
+              ) : null}
               {minimalUiToggle}
             </div>
             {tabsShown ? (

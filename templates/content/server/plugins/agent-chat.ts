@@ -4,6 +4,7 @@ import {
   loadActionsFromStaticRegistry,
 } from "@agent-native/core/server";
 import { assertAccess } from "@agent-native/core/sharing";
+import { setAutomationEventGate } from "@agent-native/core/triggers";
 import { and, eq } from "drizzle-orm";
 
 import actionsRegistry from "../../.generated/actions-registry.js";
@@ -12,6 +13,7 @@ import { QUIET_AGENT_RUN_SCOPE_TYPES } from "../../shared/quiet-agent-runs.js";
 import { getDb, schema } from "../db/index.js";
 import { CHATGPT_DIRECTORY_PROFILE } from "../lib/chatgpt-directory-tools.js";
 import { resolveCommentAiActionSurface } from "../lib/comment-ai.js";
+import { contentRecordAutomationGate } from "../lib/content-record-automation-gate.js";
 import { requireCreatedPageLinks } from "../lib/created-page-links.js";
 import {
   documentChatStartVersionId,
@@ -21,6 +23,8 @@ import {
   publicDocumentExtraContext,
   resolvePublicViewerOwner,
 } from "../lib/public-documents.js";
+
+setAutomationEventGate(contentRecordAutomationGate);
 
 const INJECTED_INITIAL_TOOL_NAMES = [
   "provider-api-catalog",
