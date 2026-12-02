@@ -1,4 +1,8 @@
-import { defineAction, type ActionRunContext } from "@agent-native/core/action";
+import {
+  type ActionRunContext,
+  defineAction,
+  fail,
+} from "@agent-native/core/action";
 import { buildDeepLink } from "@agent-native/core/server";
 import {
   getRequestOrgId,
@@ -272,7 +276,8 @@ export default defineAction({
   },
   mcpScript: "read",
   run: async (args, ctx): Promise<GetDocumentResult> => {
-    if (!args.id) throw new Error("--id is required");
+    if (!args.id)
+      fail("--id is required", { errorCode: "action_invalid_parameters" });
 
     let access = await resolveDocumentAccess(args.id);
     // A GitHub file's page says so; a pull request's row is an ordinary

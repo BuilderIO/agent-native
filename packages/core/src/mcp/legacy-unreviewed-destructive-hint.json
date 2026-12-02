@@ -385,7 +385,6 @@
   ],
   "design": [
     "acknowledge-visual-edit-pending",
-    "add-breakpoint",
     "add-localhost-screens",
     "apply-component-prop-edit",
     "apply-design-state",
@@ -421,7 +420,6 @@
     "migrate-board-objects-to-file",
     "navigate",
     "open-visual-edit",
-    "remove-breakpoint",
     "rename-component",
     "rename-screen",
     "request-localhost-write-consent",
@@ -429,7 +427,6 @@
     "save-design-as-template",
     "set-layout-grid",
     "swap-component-instance",
-    "update-breakpoint",
     "update-design",
     "update-file",
     "update-screen-source",

@@ -57,7 +57,10 @@ import {
 import { getLocalhostRouteSourceFile } from "../editor-state";
 import { getBodyInlineStyles } from "../html-layer-positioning";
 import { hasScopedLayerState } from "../layer-state-scope";
-import { deriveStatePreviewTarget } from "../pending-edits";
+import {
+  deriveStatePreviewTarget,
+  resolveOverviewScreenSourceType,
+} from "../pending-edits";
 import {
   measurePositionCoordinateContext,
   positionCoordinateRenderOffsetForWindow,
@@ -82,6 +85,7 @@ import type { EditorLayoutAndStructure } from "./use-editor-layout-and-structure
 import type { EditorLiveEditsAndPresence } from "./use-editor-live-edits-and-presence";
 import type { EditorSelectionAndStyles } from "./use-editor-selection-and-styles";
 import type { EditorToolsAndVectors } from "./use-editor-tools-and-vectors";
+import { useInteractCapture } from "./use-interact-capture";
 
 function readRenderedLayerInfo(
   owner: {
@@ -202,6 +206,7 @@ export function useEditorLayerActions({
     id,
     isSignedIn,
     queryClient,
+    mode,
     setMode,
     setActiveTool,
     viewMode,
@@ -252,6 +257,7 @@ export function useEditorLayerActions({
     applyMarqueeSelectionChange,
     design,
     canEditDesign,
+    canCommentDesign,
     canEditLiveScreens,
     renameScreenMutation,
   } = editorGenerationAndAccess;
@@ -267,6 +273,7 @@ export function useEditorLayerActions({
     boardFileIdRef,
     overviewScreens,
     updateLiveScreenSnapshotContent,
+    handleScreenRuntimeLayerSnapshot,
   } = editorFilesAndSaving;
   const {
     handleGeometryCommit,
@@ -306,14 +313,19 @@ export function useEditorLayerActions({
     handleStyleChange,
     canvasContextMenuRef,
   } = editorSelectionAndStyles;
-  const { setRuntimeStructureDeleteRequest, getActiveFileSelectedNodeIds } =
-    editorLayoutAndStructure;
+  const {
+    setRuntimeStructureDeleteRequest,
+    getActiveFileSelectedNodeIds,
+    viewSettings,
+    showComments,
+  } = editorLayoutAndStructure;
   const {
     setRuntimeStructureMoveRequest,
     runtimeStructureMoveRevisionRef,
     setRuntimeLayerRenameRequest,
   } = editorEditCommands;
   const {
+    codeLayerModelsByFile,
     codeLayerOwnerByNodeId,
     effectiveCodeLayerState,
     visualScreenFileIds,
@@ -1042,6 +1054,7 @@ export function useEditorLayerActions({
           ),
         screenId: owner.fileId,
         selector: preferredCodeLayerSelector(owner.node),
+        share: true,
       }).then((measured) => {
         if (!measured) return;
         cache(layerId, owner, measured);
@@ -1069,6 +1082,7 @@ export function useEditorLayerActions({
             ),
           screenId: owner.fileId,
           selector: preferredCodeLayerSelector(owner.node),
+          share: true,
         }).then((measured) => {
           if (
             !measured ||
@@ -1112,6 +1126,7 @@ export function useEditorLayerActions({
         currentSelectedIds?: string[];
         id: string;
         range: boolean;
+        preserveMode?: boolean;
       },
     ) => {
       if (!sameStringIds(selectedLayerIdsStateRef.current, ids)) {
@@ -1582,8 +1597,39 @@ export function useEditorLayerActions({
     },
     [boardFileId, handleScreenElementMarqueeSelect],
   );
+  const interactCapture = useInteractCapture({
+    t,
+    designId: id,
+    interactActive: mode === "interact",
+    singleScreenView: viewMode === "single",
+    activeScreen: activeOverviewScreen
+      ? {
+          ...activeOverviewScreen,
+          sourceType: resolveOverviewScreenSourceType(
+            activeOverviewScreen,
+            designSourceType,
+          ),
+        }
+      : null,
+    canEditDesign,
+    canComment: canCommentDesign,
+    commentsHidden: viewSettings.commentsHidden,
+    showComments,
+    getFileModel: (fileId) =>
+      codeLayerModelsByFile.find((model) => model.fileId === fileId) ?? null,
+    selectLayer: (layerId) =>
+      handleLayerSelectionChange([layerId], {
+        additive: false,
+        id: layerId,
+        range: false,
+        preserveMode: true,
+      }),
+    setActiveFileId,
+    onRuntimeLayerSnapshot: handleScreenRuntimeLayerSnapshot,
+  });
 
   return {
+    interactCapture,
     publishWaitlistJoined,
     joiningPublishWaitlist,
     publishWaitlistError,

@@ -43,6 +43,7 @@ const KIT_FIELD_TYPES: Partial<Record<DocumentPropertyType, FilterFieldType>> =
     date: "date",
     created_time: "date",
     last_edited_time: "date",
+    form_response: "choice",
   };
 
 export interface ContentFilterChoice {
@@ -122,7 +123,7 @@ function propertyTypeFor(
 }
 
 function picksOneOption(type: DocumentPropertyType) {
-  return type === "select" || type === "status";
+  return type === "select" || type === "status" || type === "form_response";
 }
 
 function picksManyOptions(type: DocumentPropertyType) {

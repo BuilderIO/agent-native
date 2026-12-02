@@ -46,6 +46,7 @@ import {
 } from "@/components/ui/tooltip";
 
 import { deleteNodeFromMenu } from "../editor-transaction-meta";
+import { useFormMediaSrc } from "../form-canvas/form-media-links";
 import { createImagePickerId, pickedAssetImageFile } from "../image-upload";
 import {
   releaseImageUploadPreview,
@@ -522,7 +523,7 @@ export function ImageBlock({
   const deleteNode = () => deleteNodeFromMenu({ editor, getPos, node });
   const editorEditable = useEditorEditable(editor);
   const isEditable = editorEditable && (options.canMutateMedia?.() ?? true);
-  const src = node.attrs.src as string;
+  const src = useFormMediaSrc(node.attrs.src as string);
   const displaySrc = imageDisplaySrc(src);
   const alt = (node.attrs.alt as string) || "";
   const quietAlt = useQuietAltText({ currentAlt: alt });

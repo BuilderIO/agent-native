@@ -7,7 +7,17 @@ import type {
 import { formQuestionBlockRaw } from "@shared/form-question-block";
 import { act, useContext } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  onTestFinished,
+  vi,
+} from "vitest";
+
+const SLEEP_CHART = vi.hoisted(() => "/api/uploads/sleep-chart.png");
 
 const mocks = vi.hoisted(() => ({
   read: {
@@ -68,6 +78,11 @@ vi.mock("@/components/editor/VisualEditor", async () => {
     await import("@/components/editor/form-canvas/form-canvas-context");
   const { FormQuestionRead } =
     await import("@/components/editor/form-canvas/FormQuestionBlock");
+  const { useFormMediaSrc } =
+    await import("@/components/editor/form-canvas/form-media-links");
+  const PageImage = () => (
+    <img data-testid="page-image" alt="" src={useFormMediaSrc(SLEEP_CHART)} />
+  );
   return {
     VisualEditor: ({ content }: { content: string }) => {
       const fill = useContext(FormCanvasContext);
@@ -75,6 +90,7 @@ vi.mock("@/components/editor/VisualEditor", async () => {
       return (
         <>
           <p data-testid="page-body">{content.split("\n")[0]}</p>
+          <PageImage />
           {[...fill.questions].map(([blockId, question]) => (
             <FormQuestionRead
               key={blockId}
@@ -96,10 +112,17 @@ vi.mock("@/components/editor/VisualEditor", async () => {
 });
 
 import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+
+import {
   FORM_LINK_DRAFT_PREFIX,
   FORM_LINK_SIGN_IN_PREFIX,
 } from "./form-link-drafts";
-import { FormLinkPage, formLinkSignInHref } from "./FormLinkPage";
+import { FormLinkPage, formLinkSignInHref, FormLinkView } from "./FormLinkPage";
 
 const TOKEN = "AbCdEfGhIjKlMnOpQrStUvWx";
 
@@ -146,6 +169,7 @@ function studyForm(overrides: Partial<ContentFormRead> = {}): ContentFormRead {
     answerSchema: {},
     answering: { as: "anonymous", canSubmit: true, refusal: null },
     sent: [],
+    hostIsFormPage: false,
     ...overrides,
   };
 }
@@ -157,7 +181,12 @@ function loaded(read: ContentFormRead) {
     isFetching: false,
     data: read,
     error: null,
-    refetch: vi.fn(),
+    refetch: vi.fn(
+      async (): Promise<{ isError: boolean; error: unknown }> => ({
+        isError: false,
+        error: null,
+      }),
+    ),
   };
 }
 
@@ -168,7 +197,12 @@ function refused(errorCode: string) {
     isFetching: false,
     data: undefined,
     error: Object.assign(new Error(errorCode), { errorCode, status: 403 }),
-    refetch: vi.fn(),
+    refetch: vi.fn(
+      async (): Promise<{ isError: boolean; error: unknown }> => ({
+        isError: false,
+        error: null,
+      }),
+    ),
   };
 }
 
@@ -249,7 +283,7 @@ async function reopen() {
 }
 
 function input(id: string) {
-  return container.querySelector<HTMLInputElement>(`#form-answer-${id}`);
+  return container.querySelector<HTMLInputElement>(`[id$="form-answer-${id}"]`);
 }
 
 function type(field: HTMLInputElement | null, text: string) {
@@ -293,16 +327,15 @@ describe("a form's link page", () => {
     const bedtime = input("bedtime");
     expect(bedtime?.type).toBe("date");
     expect(bedtime?.getAttribute("aria-required")).toBe("true");
-    expect(bedtime?.getAttribute("aria-describedby")).toBe(
-      "form-answer-bedtime-help",
-    );
     expect(
-      container.querySelector("#form-answer-bedtime-help")?.textContent,
+      document.getElementById(bedtime?.getAttribute("aria-describedby") ?? "")
+        ?.textContent,
     ).toBe("Your usual time on a weeknight");
     const choices = container.querySelector('[role="radiogroup"]');
-    expect(choices?.getAttribute("aria-labelledby")).toBe(
-      "form-answer-sleep-label",
-    );
+    expect(
+      document.getElementById(choices?.getAttribute("aria-labelledby") ?? "")
+        ?.textContent,
+    ).toContain("How did you sleep last week?");
     expect(
       [...(choices?.querySelectorAll('[role="radio"]') ?? [])].length,
     ).toBe(2);
@@ -401,14 +434,14 @@ describe("a form's link page", () => {
     });
 
     expect(
-      container.querySelector("#form-answer-name-error")?.textContent,
+      container.querySelector('[id$="form-answer-name-error"]')?.textContent,
     ).toBe('"Name" is required.');
     expect(input("name")?.getAttribute("aria-invalid")).toBe("true");
     expect(input("name")?.getAttribute("aria-describedby")).toContain(
-      "form-answer-name-error",
+      `${input("name")?.id}-error`,
     );
     expect(
-      container.querySelector("#form-answer-bedtime-error")?.textContent,
+      container.querySelector('[id$="form-answer-bedtime-error"]')?.textContent,
     ).toContain("use a real ISO calendar date");
     expect(document.activeElement).toBe(input("name"));
     expect(container.querySelector('[role="alert"]')?.textContent).toContain(
@@ -1092,5 +1125,345 @@ describe("a second device's first visit", () => {
     expect(button("formShare.submit")?.disabled).toBe(false);
     await press("formShare.submit");
     expect(submitCalls()).toHaveLength(1);
+  });
+});
+
+describe("a form shown inline on another page", () => {
+  async function showInline(
+    options: {
+      unreadable?: (code: string) => React.ReactNode;
+      token?: string;
+      host?: { documentId: string; formPage: React.ReactNode };
+      laterCopy?: React.ReactNode;
+    } = {},
+  ) {
+    await act(async () => {
+      root.render(
+        <FormLinkView
+          token={options.token ?? TOKEN}
+          layout="inline"
+          unreadable={options.unreadable}
+          controls={<button type="button">Share form</button>}
+          host={options.host}
+          laterCopy={options.laterCopy}
+        />,
+      );
+    });
+    await act(async () => {
+      await vi.dynamicImportSettled();
+    });
+  }
+
+  it("sits in the page as a section named by the form, under its own heading, and leaves the page's title alone", async () => {
+    document.title = "Sleep study: project page";
+    await showInline();
+    const section = container.querySelector(
+      "section[data-content-form-inline]",
+    );
+    expect(section?.getAttribute("aria-label")).toBe("Sleep study intake");
+    expect(container.querySelector("h1")).toBeNull();
+    expect(container.querySelector("h2")?.textContent).toBe(
+      "Sleep study intake",
+    );
+    expect(button("Share form")).toBeDefined();
+    expect(document.title).toBe("Sleep study: project page");
+  });
+
+  it("leaves the page's own text alone when a dialog opens over it", async () => {
+    await act(async () => {
+      root.render(
+        <>
+          <div data-testid="page">
+            <p>Recruits answer the intake form below.</p>
+            <FormLinkView
+              token={TOKEN}
+              layout="inline"
+              controls={<button type="button">Share form</button>}
+            />
+            <p>Week 1: participants keep a sleep diary.</p>
+          </div>
+          <AlertDialog open>
+            <AlertDialogContent>
+              <AlertDialogTitle>Make a new link?</AlertDialogTitle>
+              <AlertDialogDescription>
+                The old link stops working.
+              </AlertDialogDescription>
+            </AlertDialogContent>
+          </AlertDialog>
+        </>,
+      );
+    });
+    await act(async () => {
+      await vi.dynamicImportSettled();
+    });
+
+    expect(input("name")).not.toBeNull();
+    expect(document.querySelector('[role="alertdialog"]')).not.toBeNull();
+    expect(
+      container.querySelectorAll('[data-testid="page"] [data-aria-hidden]'),
+    ).toHaveLength(0);
+    expect(
+      [...container.querySelectorAll('[data-testid="page"] > p')].map(
+        (paragraph) => paragraph.getAttribute("aria-hidden"),
+      ),
+    ).toEqual([null, null]);
+  });
+
+  it("shows a later copy's notice in place of the form, but the page's own notice when the link no longer opens a form", async () => {
+    const laterCopy = <p data-testid="later-copy">already on this page</p>;
+    await showInline({ laterCopy });
+    expect(container.textContent).toBe("already on this page");
+    expect(input("name")).toBeNull();
+
+    act(() => root.unmount());
+    root = createRoot(container);
+    mocks.read.current = refused("form_not_found");
+    await showInline({
+      laterCopy,
+      unreadable: (code) => <p data-testid="explained">{code}</p>,
+    });
+    expect(container.textContent).toBe("form_not_found");
+  });
+
+  it("lets the page explain a link that no longer opens a form", async () => {
+    mocks.read.current = refused("form_not_found");
+    await showInline({
+      unreadable: (code) => <p data-testid="explained">{code}</p>,
+    });
+    expect(
+      container.querySelector('[data-testid="explained"]')?.textContent,
+    ).toBe("form_not_found");
+  });
+
+  it("starts clean when its block is relinked to another form, sending nothing typed for the old one", async () => {
+    const relinked = "ZyXwVuTsRqPoNmLkJiHgFeDc";
+    mocks.callAction.mockResolvedValue({
+      outcome: "submitted",
+      replayed: false,
+      message: "",
+      receipt: receipt(),
+    });
+    await showInline();
+    type(input("name"), "Ada");
+    type(input("bedtime"), "2026-11-29");
+
+    await showInline({ token: relinked });
+
+    expect(input("name")?.value).toBe("");
+    const reads = mocks.params.filter(
+      ({ name }) => name === "get-content-form",
+    );
+    expect(reads.pop()?.params).toMatchObject({ link: relinked });
+    type(input("name"), "Grace");
+    type(input("bedtime"), "2026-11-30");
+    await press("formShare.submit");
+    const sent = submitCalls();
+    expect(sent).toEqual([
+      ["submit-content-form", expect.objectContaining({ link: relinked })],
+    ]);
+    expect(JSON.stringify(sent)).not.toContain("Ada");
+  });
+
+  it("asks the form whether the page it's on is the form's own page, and shows the page's notice there instead of the form", async () => {
+    mocks.read.current = loaded(studyForm({ hostIsFormPage: true }));
+    await showInline({
+      host: {
+        documentId: "form-page-1",
+        formPage: <p data-testid="own-page">on its own page</p>,
+      },
+    });
+
+    expect(
+      mocks.params.find(({ name }) => name === "get-content-form")?.params,
+    ).toMatchObject({ link: TOKEN, hostDocumentId: "form-page-1" });
+    expect(container.textContent).toBe("on its own page");
+    expect(input("name")).toBeNull();
+  });
+
+  it("reads the form again before its private images' links expire, so a page left open keeps its images", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    const read = loaded(
+      studyForm({
+        media: {
+          expiresAt: new Date(Date.now() + 60 * 60_000).toISOString(),
+          links: [],
+        },
+      }),
+    );
+    mocks.read.current = read;
+    await showInline();
+
+    await act(async () => {
+      vi.advanceTimersByTime(54 * 60_000);
+    });
+    expect(read.refetch).not.toHaveBeenCalled();
+    await act(async () => {
+      vi.advanceTimersByTime(60_000);
+    });
+    expect(read.refetch).toHaveBeenCalledOnce();
+  });
+
+  it("keeps the form and what's typed when reading it again fails, lets a Submit on its way finish once, and tries again later", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    const read = loaded(
+      studyForm({
+        media: {
+          expiresAt: new Date(Date.now() + 60 * 60_000).toISOString(),
+          links: [],
+        },
+      }),
+    );
+    const unavailable = Object.assign(new Error("Service unavailable"), {
+      status: 503,
+    });
+    read.refetch.mockImplementation(async () => {
+      mocks.read.current = {
+        ...read,
+        isError: true,
+        error: unavailable,
+      };
+      return { isError: true, error: unavailable };
+    });
+    mocks.read.current = read;
+    const submitted = deferred<unknown>();
+    mocks.callAction.mockReturnValueOnce(submitted.promise);
+    await showInline();
+    type(input("name"), "Ada");
+    type(input("bedtime"), "2026-11-29");
+    await act(async () => {
+      button("formShare.submit")?.click();
+    });
+
+    await act(async () => {
+      vi.advanceTimersByTime(55 * 60_000);
+    });
+    await showInline();
+
+    expect(read.refetch).toHaveBeenCalledOnce();
+    expect(input("name")?.value).toBe("Ada");
+    await act(async () =>
+      submitted.resolve({
+        outcome: "submitted",
+        replayed: false,
+        message: "",
+        receipt: receipt(),
+      }),
+    );
+    expect(submitCalls()).toHaveLength(1);
+    expect(container.textContent).toContain(
+      "Thanks! We'll email you about your first night.",
+    );
+    const readsBeforeRetry = read.refetch.mock.calls.length;
+    await act(async () => {
+      vi.advanceTimersByTime(14_000);
+    });
+    expect(read.refetch).toHaveBeenCalledTimes(readsBeforeRetry);
+    await act(async () => {
+      vi.advanceTimersByTime(1_000);
+    });
+    expect(read.refetch).toHaveBeenCalledTimes(readsBeforeRetry + 1);
+  });
+
+  it("shows the page's notice once reading the form again says its link was replaced, and stops reading it", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    const read = loaded(
+      studyForm({
+        media: {
+          expiresAt: new Date(Date.now() + 60 * 60_000).toISOString(),
+          links: [],
+        },
+      }),
+    );
+    const replaced = refused("form_not_found");
+    read.refetch.mockImplementation(async () => {
+      mocks.read.current = { ...replaced, refetch: read.refetch };
+      return { isError: true, error: replaced.error };
+    });
+    mocks.read.current = read;
+    const unreadable = (code: string) => <p data-testid="explained">{code}</p>;
+    await showInline({ unreadable });
+
+    await act(async () => {
+      vi.advanceTimersByTime(55 * 60_000);
+    });
+    await showInline({ unreadable });
+    await act(async () => {
+      vi.advanceTimersByTime(10 * 60_000);
+    });
+
+    expect(
+      container.querySelector('[data-testid="explained"]')?.textContent,
+    ).toBe("form_not_found");
+    expect(input("name")).toBeNull();
+    expect(read.refetch).toHaveBeenCalledOnce();
+  });
+
+  it("swaps in new image links without redrawing the page, so focus and the caret stay in the field", async () => {
+    const canvas = [
+      `![Sleep chart](${SLEEP_CHART})`,
+      studyForm().canvas ?? "",
+    ].join("\n");
+    mocks.read.current = loaded(
+      studyForm({
+        canvas,
+        media: {
+          expiresAt: new Date(Date.now() + 60 * 60_000).toISOString(),
+          links: [{ src: SLEEP_CHART, url: "https://media.example/first" }],
+        },
+      }),
+    );
+    await showInline();
+    const name = input("name");
+    type(name, "Ada");
+    act(() => {
+      name?.focus();
+      name?.setSelectionRange(1, 1);
+    });
+
+    mocks.read.current = loaded(
+      studyForm({
+        canvas,
+        media: {
+          expiresAt: new Date(Date.now() + 120 * 60_000).toISOString(),
+          links: [{ src: SLEEP_CHART, url: "https://media.example/second" }],
+        },
+      }),
+    );
+    await showInline();
+
+    expect(
+      container
+        .querySelector('[data-testid="page-image"]')
+        ?.getAttribute("src"),
+    ).toBe("https://media.example/second");
+    expect(input("name")).toBe(name);
+    expect(document.activeElement).toBe(name);
+    expect(name?.selectionStart).toBe(1);
+    expect(name?.value).toBe("Ada");
+  });
+
+  it("moves focus to the thank-you message once it's on screen, however late the page draws it", async () => {
+    const frames = vi
+      .spyOn(window, "requestAnimationFrame")
+      .mockImplementation((frame) => {
+        frame(0);
+        return 0;
+      });
+    onTestFinished(() => frames.mockRestore());
+    mocks.callAction.mockResolvedValueOnce({
+      outcome: "submitted",
+      replayed: false,
+      message: "",
+      receipt: receipt(),
+    });
+    await showInline();
+    type(input("name"), "Ada");
+    type(input("bedtime"), "2026-11-29");
+    await press("formShare.submit");
+
+    expect(document.activeElement?.textContent).toBe(
+      "Thanks! We'll email you about your first night.",
+    );
+    expect(document.activeElement?.tagName).toBe("H2");
   });
 });

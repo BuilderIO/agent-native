@@ -1,4 +1,8 @@
 import {
+  parseWorkspaceLinkApps,
+  resolveWorkspaceLink,
+} from "@agent-native/core/shared/workspace-links";
+import {
   normalizeWorkspaceAppConfigs,
   WORKSPACE_APP_LIST_FLAG_KEY,
 } from "@agent-native/shared-app-config";
@@ -140,7 +144,16 @@ export async function loadDesktopWorkspaceApps(options: {
     if (!isWorkspaceAppInventory(inventory)) {
       throw new Error("Workspace app inventory response was malformed");
     }
-    const apps = normalizeWorkspaceAppConfigs(inventory, { baseUrl: origin });
+    const registry = parseWorkspaceLinkApps(inventory);
+    const apps = normalizeWorkspaceAppConfigs(inventory, {
+      launchUrl: (appId) => {
+        const resolved = resolveWorkspaceLink(
+          { apps: registry, fallbackOrigin: origin },
+          { kind: "app-home", appId },
+        );
+        return resolved.ok ? resolved.url : null;
+      },
+    });
     return {
       enabled: true,
       apps,

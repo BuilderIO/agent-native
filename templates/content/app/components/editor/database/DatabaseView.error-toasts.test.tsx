@@ -665,7 +665,9 @@ describe("DatabaseView UI regressions", () => {
     });
   }
 
-  async function renderWorkspaceFilesView() {
+  async function renderWorkspaceFilesView({
+    layerContainer,
+  }: { layerContainer?: HTMLElement } = {}) {
     const { QueryClientProvider } = await import("@tanstack/react-query");
     act(() => {
       root.render(
@@ -677,6 +679,7 @@ describe("DatabaseView UI regressions", () => {
                 <DatabaseView
                   databaseId="database-3"
                   databaseDocumentId="document-3"
+                  layerContainer={layerContainer}
                 />
               </TooltipProvider>
             </MemoryRouter>
@@ -1093,6 +1096,35 @@ describe("DatabaseView UI regressions", () => {
         '[role="dialog"] [data-database-preview-controls]',
       ),
     ).toBeTruthy();
+  });
+
+  it("opens a row's panel inside the full-screen dialog that shows the view", async () => {
+    createDocumentMutation.mutateAsync.mockResolvedValue({
+      id: "created-document",
+      spaceId: "space-foobar",
+    });
+    const createdItem = workspaceFilesItem("created-document");
+    databaseRefetchMock.mockResolvedValue({
+      data: { ...workspaceFilesResponse, items: [createdItem] },
+      isError: false,
+    });
+    const dialog = window.document.createElement("div");
+    window.document.body.append(dialog);
+    await renderWorkspaceFilesView({ layerContainer: dialog });
+
+    const newButton = findButtonByText(container, "New");
+    await act(async () => {
+      newButton?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    });
+
+    await vi.waitFor(() =>
+      expect(
+        dialog.querySelector(
+          '[role="dialog"] [data-database-preview-controls]',
+        ),
+      ).toBeTruthy(),
+    );
+    dialog.remove();
   });
 
   it("reports a failed collection refresh after the page was created", async () => {

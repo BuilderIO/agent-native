@@ -1,5 +1,9 @@
 import { ActionContractError } from "@agent-native/core";
-import { defineAction, type ActionRunContext } from "@agent-native/core/action";
+import {
+  type ActionRunContext,
+  defineAction,
+  fail,
+} from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
 import { agentTouchDocument } from "@agent-native/core/collab";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
@@ -338,7 +342,8 @@ export default defineAction({
       });
     };
     const id = args.id;
-    if (!id) throw new Error("--id is required");
+    if (!id)
+      fail("--id is required", { errorCode: "action_invalid_parameters" });
     const actor = requireDocumentRequestActor(ctx);
 
     const isAgentCaller =

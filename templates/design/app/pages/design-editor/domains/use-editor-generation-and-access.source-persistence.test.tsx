@@ -519,6 +519,7 @@ describe("automatic canonical source persistence", () => {
       access().onSourceDemandChange({
         pinned: [FILE_ID, "failed"],
         preview: [],
+        inView: [],
       }),
     );
     await vi.waitFor(() =>
@@ -552,7 +553,11 @@ describe("automatic canonical source persistence", () => {
     );
     const committed = access().awaitCommittedSources(["second"]);
     await act(async () =>
-      access().onSourceDemandChange({ pinned: ["second"], preview: [] }),
+      access().onSourceDemandChange({
+        pinned: ["second"],
+        preview: [],
+        inView: [],
+      }),
     );
     await expect(committed).resolves.toBeUndefined();
     expect(
@@ -610,7 +615,11 @@ describe("automatic canonical source persistence", () => {
     expect(access().sourceMetadata).toHaveLength(500);
     expect(mocks.reads).toEqual([FILE_ID]);
     await act(async () =>
-      access().onSourceDemandChange({ pinned: ["screen-500"], preview: [] }),
+      access().onSourceDemandChange({
+        pinned: ["screen-500"],
+        preview: [],
+        inView: [],
+      }),
     );
     await vi.waitFor(() =>
       expect(access().design?.files.map((file) => file.id)).toContain(

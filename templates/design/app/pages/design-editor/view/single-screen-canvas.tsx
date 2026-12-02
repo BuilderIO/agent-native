@@ -147,7 +147,6 @@ export function renderSingleScreenCanvas({
     handleLiveEditCapabilityChange,
     handleLiveEditRegistrationCapabilityChange,
     handleActiveScreenRuntimeReload,
-    interactDeviceSize,
   } = editorActiveScreenAndGeometry;
   const {
     activeContent,
@@ -226,6 +225,7 @@ export function renderSingleScreenCanvas({
   const {
     responsiveInteractActive,
     interactZoom,
+    interactPreviewSize,
     previewColorScheme,
     screenReloadNonces,
     handleExitReviewCommentMode,
@@ -244,6 +244,7 @@ export function renderSingleScreenCanvas({
     statePreviewTarget,
     handleElementMarqueeSelect,
     activeLocalhostWritablePath,
+    interactCapture,
   } = editorLayerActions;
   const { handleIframeHotkey, handleKScaleStyleBatchChange } =
     editorScreenRendering;
@@ -458,11 +459,11 @@ export function renderSingleScreenCanvas({
         appStarting={fusionAppStarting}
         previewWidthPx={
           responsiveInteractActive
-            ? interactDeviceSize.width
+            ? interactPreviewSize.width
             : activeBreakpointWidthState
         }
         previewHeightPx={
-          responsiveInteractActive ? interactDeviceSize.height : undefined
+          responsiveInteractActive ? interactPreviewSize.height : undefined
         }
         onComponentSourceJump={handleComponentSourceJump}
         gradientEditTarget={inScreenGradientEditTarget}
@@ -532,9 +533,17 @@ export function renderSingleScreenCanvas({
         }
         onElementDblClickText={handleElementDblClickText}
         tweakValues={cssVarValues}
-        pinMode={pinMode}
-        commentPinsHidden={commentPinsHidden}
-        onExitPinMode={handleExitReviewCommentMode}
+        pinMode={mode === "interact" ? interactCapture.commentActive : pinMode}
+        commentPinsHidden={
+          mode === "interact"
+            ? !interactCapture.commentPinsShown
+            : commentPinsHidden
+        }
+        onExitPinMode={
+          mode === "interact"
+            ? interactCapture.stopComment
+            : handleExitReviewCommentMode
+        }
         designId={id}
         reviewCanPost={canCommentDesign}
         reviewCanResolve={canEditDesign}

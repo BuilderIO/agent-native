@@ -1,4 +1,9 @@
 export default {
+  renderedLayerStyle: {
+    title: "Leer estilos calculados de una capa",
+    description:
+      "Lee las propiedades CSS de una capa por su ID persistente. Omite breakpointWidth para usar la pantalla principal o indica un punto de interrupción cargado. Devuelve el tamaño del área visible y los estados de foco y del puntero.",
+  },
   responseGuard: {
     noDesignChangesSaved: "No se guardó ningún cambio de diseño en este turno.",
   },
@@ -276,7 +281,6 @@ export default {
       fill: "Llenar",
       stroke: "Trazo",
       effects: "Efectos",
-      responsive: "Responsive",
       codeConfidence: "Código",
       export: "Export",
     },
@@ -339,6 +343,8 @@ export default {
       removeGrid: "Eliminar cuadrícula",
       showGrid: "Mostrar cuadrícula",
       hideGrid: "Ocultar cuadrícula",
+      gridColumnsAuto: "Automático",
+      gridColumnMinWidth: "Ancho mínimo",
       reorderLayer: "Reordenar capa",
       linkSides: "Vincular lados",
       unlinkSides: "Desvincular lados",
@@ -746,6 +752,7 @@ export default {
     fontPicker: {
       catalogUnavailable:
         "No se pudo cargar la biblioteca completa de fuentes.",
+      uploadFont: "Subir fuente",
     },
     fontFamilies: {
       inherit: "Heredar",
@@ -1061,34 +1068,45 @@ export default {
     columnHead: {
       comments: "Comentarios",
       unreadComments: "Comentarios no leídos",
+      shareAndPeople: "Compartir y personas",
       resizeLeftPanel: "Cambiar tamaño del panel izquierdo",
       resizeInspector: "Cambiar tamaño del inspector",
       whatsNew: "Novedades",
-    },
-    breakpointBar: {
-      base: "Base",
-      editBaseWidth: "Editar ancho de base",
-      addBreakpoint: "Añadir punto de quiebre",
-      remove: "Quitar punto de quiebre",
-      options: "Opciones de punto de quiebre",
-      changeWidth: "Cambiar ancho",
-      customWidth: "Ancho personalizado",
-      add: "Añadir",
-      showAllBreakpoints: "Mostrar todos los puntos de quiebre",
-      desktop: "Escritorio",
-      tablet: "Tablet",
-      phone: "Teléfono",
-      scope: {
-        label: "Ámbito de edición adaptable",
-        cascadeSmaller: "Este punto y tamaños menores",
-        only: "Solo este punto",
-        firstEditGuidance:
-          "Las ediciones adaptables afectan este punto y tamaños menores de forma predeterminada. Cambia el ámbito junto al control.",
-      },
+      viewAllUpdates: "Ver todas las actualizaciones",
+      search: "Buscar",
+      hideFilePanel: "Ocultar panel de archivos",
+      showFilePanel: "Mostrar panel de archivos",
+      switchPage: "Cambiar de página",
     },
     responsiveInteract: {
       device: "Dispositivo",
       deviceCustom: "Personalizado · {{width}}×{{height}}",
+      deviceScreen: "Pantalla",
+      deviceSummary: "{{device}} · {{size}}",
+      deviceSize: "{{width}} × {{height}}",
+      devicePreset: "Preajuste de dispositivo",
+      deviceDesktop: "Escritorio",
+      deviceTablet: "Tableta",
+      devicePhone: "Teléfono",
+      format: "Formato",
+      formatResponsive: "Responsivo",
+      formatFixed: "Fijo",
+      size: "Tamaño",
+      width: "Ancho",
+      widthShort: "W",
+      height: "Altura",
+      heightShort: "H",
+      pixels: "px",
+      themeLabel: "Tema",
+      goTo: "Ir a",
+      goToPage: "Ir a una página",
+      selectToEdit: "Selecciona para editar",
+      selectToEditHint: "Elige algo de la página para cambiarlo",
+      capture: "Capturar en el lienzo",
+      captureHint: "Copia parte de la página al lienzo para diseñar con ella",
+      captureWholePage: "Página completa",
+      captureVisible: "Lo que se ve en pantalla",
+      capturePick: "Elegir una parte",
       theme: "Tema de la vista previa",
       themeLight: "Claro",
       themeDark: "Oscuro",
@@ -1107,9 +1125,28 @@ export default {
       zoomToPreset: "Zoom al {{percent}}%",
       zoomFit: "Ajustado al lienzo",
       zoomFitOption: "Ajustar",
-      exit: "Salir de la vista previa adaptable",
       noScreens: "Este diseño no tiene páginas para previsualizar.",
       unknownScreen: "Esa página no forma parte de este diseño.",
+    },
+    interactCapture: {
+      unsupportedUrlPage:
+        "Seleccionar y Capturar funcionan en pantallas HTML. Esta página se carga desde otro sitio, y Design no puede leerla.",
+      noScreen: "Abre una pantalla para usar Seleccionar o Capturar.",
+      notLoaded:
+        "La página aún no ha terminado de cargarse. Inténtalo de nuevo en un momento.",
+      tooLarge:
+        "Esta página es demasiado grande para capturarla. Prueba con What's on screen o Pick a part.",
+      nothingPicked: "Primero selecciona una parte de la página.",
+      unreadable: "No se pudo leer la página para capturarla.",
+      failed: "No se pudo capturar en el lienzo.",
+      captured: "Capturado en el lienzo como {{name}}",
+      capturedPageTop:
+        "Se capturaron en el lienzo los {{max}} px superiores de una página de {{height}} px como {{name}}",
+      pickPrompt: "Haz clic en la parte de la página que quieres capturar",
+      layersLoading:
+        "Las capas de esta pantalla todavía se están cargando. Vuelve a elegir en un momento.",
+      noLayer: "Esa parte de la página no es una capa de esta pantalla.",
+      pickPath: "Ruta de la capa seleccionada",
     },
     applyToSource: "Aplicar al código fuente",
     applyToSourcePath: "Aplicar al código fuente ({{path}})",
@@ -1397,7 +1434,48 @@ export default {
       pen: "Pen",
       hand: "Hand",
       scale: "Scale",
+      askAgent: "Preguntar al agente",
+      more: "Más herramientas",
       options: "Opciones de {{tool}}",
+    },
+    toolHelp: {
+      move: "Seleccionar, mover y cambiar el tamaño de los elementos",
+      hand: "Arrastra para desplazarte por el lienzo",
+      scale:
+        "Cambiar el tamaño de los elementos junto con todo lo que contienen",
+      frame:
+        "Un cuadro que contiene otros elementos, como una sección o una tarjeta",
+      screen: "Una página completa de tu app, con el tamaño de un dispositivo",
+      rect: "Arrastra para dibujar un rectángulo",
+      ellipse: "Arrastra para dibujar un círculo o un óvalo",
+      line: "Arrastra para dibujar una línea recta",
+      arrow: "Arrastra para dibujar una línea con punta de flecha",
+      polygon: "Arrastra para dibujar una forma con lados rectos",
+      star: "Arrastra para dibujar una estrella",
+      text: "Haz clic donde deben aparecer las palabras",
+      pen: "Dibuja tu propia forma punto por punto",
+      askAgent:
+        "Pregúntale al agente lo que quieras o dale contexto del lienzo",
+      comment:
+        "Deja una nota en cualquier elemento para un compañero o para el agente",
+      interact: "Usa la app en ejecución",
+      design: "Edita en el lienzo",
+    },
+    askAgentBar: {
+      placeholder: "Pide algo al agente o selecciona capas primero",
+      placeholderSelection_one:
+        "¿Qué debe hacer el agente con {{count}} elemento?",
+      placeholderSelection_many:
+        "¿Qué debe hacer el agente con estos {{count}}?",
+      placeholderSelection_other:
+        "¿Qué debe hacer el agente con estos {{count}}?",
+      moreLayers: "+{{count}}",
+      escKey: "esc",
+      onIt: "El agente se está encargando",
+      onItWithLayers: "El agente se está encargando · {{layers}}",
+      openChat: "Abrir chat",
+      sendFailed:
+        "No se pudo enviar eso al agente. Tu mensaje sigue en la barra.",
     },
     keyboardShortcuts: {
       title: "Atajos de teclado",
@@ -1552,6 +1630,7 @@ export default {
     currentScreen: "Página actual",
     viewSettingOverviewOnly: "Disponible en la vista general de páginas",
     viewSettingPageOnly: "Disponible cuando hay una página abierta",
+    layoutGrids: "Cuadrículas de diseño",
     screenOverview: "Vista general de páginas",
     devicePreview: "Vista previa del dispositivo",
     devices: {
@@ -1608,7 +1687,7 @@ export default {
     addTweakControls: "Agregar controles de ajuste",
     closeTweaks: "Cerrar ajustes",
     tweaksHelp:
-      "Los ajustes son modificaciones visuales por punto de quiebre y estado superpuestas al diseño base. Restablece un control para volver al valor heredado.",
+      "Los ajustes son modificaciones visuales por estado superpuestas al diseño base. Restablece un control para volver al valor heredado.",
     tweaksDocs: "Más información.",
     noTweakControls: "Aún no hay controles de ajuste.",
     extensions: "Extensiones",
@@ -2040,8 +2119,6 @@ export default {
     },
   },
   multiScreenCanvas: {
-    addBreakpointToAllScreens:
-      "Añadir el punto de quiebre {{label}} ({{width}}px) a todas las páginas",
     preparingLiveEditor: "Preparando el editor en vivo…",
     duplicate: "Duplicar",
     fork: "Bifurcar",
@@ -2429,6 +2506,10 @@ export default {
     starterPricingPrompt:
       "Una página de precios con tres planes, un selector mensual/anual, listas de funciones y el plan recomendado destacado.",
     designPromptTitle: "Vamos a crear tu primer diseño",
+    designNextPromptTitle: "¿Qué quieres diseñar ahora?",
+    designSomethingNewPromptTitle: "Vamos a crear algo nuevo",
+    designTodayPromptTitle: "¿Qué creamos hoy?",
+    designNextAppPromptTitle: "Demos vida a tu próxima app",
     recent: "Recientes",
     browseAllTemplates: "Ver todo",
     connectBuilderIo: "Usar Builder.io",

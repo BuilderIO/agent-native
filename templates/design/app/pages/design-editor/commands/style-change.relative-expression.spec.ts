@@ -532,8 +532,6 @@ describe("runStyleChange screen routing", () => {
         fileId: "library",
         layerId: "library-node",
         elementInfo: capturedElement,
-        upperBoundPx: null,
-        lowerBoundPx: null,
       },
     ];
 
@@ -607,8 +605,6 @@ describe("runStyleChange screen routing", () => {
             fileId: "library",
             layerId: "library-title",
             elementInfo: capturedElement,
-            upperBoundPx: null,
-            lowerBoundPx: null,
           },
         ],
       },

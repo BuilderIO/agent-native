@@ -18,6 +18,7 @@ export * from "./context-menu.js";
 export * from "./data-list.js";
 export * from "./dialog.js";
 export * from "./drawer.js";
+export * from "./font-picker.js";
 export * from "./grid-size-picker.js";
 export * from "./heading.js";
 export * from "./input.js";

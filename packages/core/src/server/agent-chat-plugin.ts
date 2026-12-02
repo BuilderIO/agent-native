@@ -63,6 +63,7 @@ import {
   writeAgentAppModelDefaultSettings,
 } from "../agent/app-model-defaults.js";
 import { approvalKeyWithArguments } from "../agent/approval-key.js";
+import { ensureBuilderModelKnown } from "../agent/builder-gateway-models.js";
 import { CHATGPT_SUBSCRIPTION_ENGINE_NAME } from "../agent/chatgpt-subscription-contract.js";
 import { readDefaultAgentEngineSetting } from "../agent/default-agent-engine.js";
 import { DEFAULT_ANTHROPIC_MODEL } from "../agent/default-model.js";
@@ -6265,6 +6266,9 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                   })) ??
                   engine.defaultModel ??
                   resolvedModel;
+                if (engine.name === "builder") {
+                  await ensureBuilderModelKnown(modelCandidate);
+                }
                 const model = normalizeModelForEngine(engine, modelCandidate);
                 // Intentionally NOT setting `initialToolNames` here (unlike
                 // schedulerDeps/dispatcher above). `AgentTeamRunConfig.actions`
@@ -6607,6 +6611,9 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
                   "Choose a visible model from the selected ChatGPT account's model list.",
               };
             }
+          }
+          if (entry.name === "builder") {
+            await ensureBuilderModelKnown(model);
           }
           if (
             entry.name === "builder" &&

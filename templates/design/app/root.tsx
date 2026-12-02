@@ -242,7 +242,7 @@ function designFirstPaintCopy(messages: typeof designEnglish) {
   return {
     appName: messages.navigation.brand,
     pageTitle: messages.home.pageTitle,
-    promptTitle: messages.home.designPromptTitle,
+    promptTitle: messages.home.designTodayPromptTitle,
     promptPlaceholder: messages.home.describeBuild,
     suggestedPromptsLabel: messages.home.suggestedPrompts,
     sidebarItems: [

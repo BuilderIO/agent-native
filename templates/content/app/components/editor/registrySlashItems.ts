@@ -38,6 +38,7 @@ const ALWAYS_HIDDEN_BLOCK_TYPES = new Set([
   "link-card",
   "design-screen",
   "form-question",
+  "content-form",
   "callout",
   "source-component",
   "builder-text",
