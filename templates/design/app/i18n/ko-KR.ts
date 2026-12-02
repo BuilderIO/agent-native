@@ -2695,6 +2695,13 @@ export default {
     teamDesign: "팀 - Design",
     visualEdit: "시각 편집 - Design",
   },
+  appPreview: {
+    desktopOnly: "데스크톱에서 보는 것이 가장 좋습니다",
+    starting: "앱을 시작하는 중",
+    inviteRequired: "이 미리보기를 열려면 초대가 필요합니다",
+    failed: "이 미리보기를 열 수 없습니다",
+    frameTitle: "앱 미리보기",
+  },
   review: {
     comments: "댓글",
     commentsTab: "댓글 · {{count}}",
