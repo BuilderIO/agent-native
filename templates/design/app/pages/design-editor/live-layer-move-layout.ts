@@ -37,11 +37,11 @@ type LivePreviewDocumentResult =
   | { status: "stale" };
 
 export function getLivePreviewDocument(args: {
-  activeBreakpointWidthState?: number;
+  activeBreakpointWidthState?: number | undefined;
   activeFileId?: string;
-  boardFileId?: string;
+  boardFileId?: string | undefined;
   fileId: string;
-  overviewScreens?: readonly OverviewScreen[];
+  overviewScreens?: readonly OverviewScreen[] | undefined;
 }): LivePreviewDocumentResult {
   if (typeof document === "undefined" || !document.body) {
     return { status: "unavailable" };
@@ -74,11 +74,11 @@ export function getLivePreviewDocument(args: {
 }
 
 export function readLiveLayerMoveLayout(args: {
-  activeBreakpointWidthState?: number;
+  activeBreakpointWidthState?: number | undefined;
   activeFileId?: string;
-  boardFileId?: string;
+  boardFileId?: string | undefined;
   destination: LiveLayerMoveEndpoint;
-  overviewScreens?: readonly OverviewScreen[];
+  overviewScreens?: readonly OverviewScreen[] | undefined;
   placement: "before" | "after" | "inside";
   source: LiveLayerMoveEndpoint;
 }): LiveLayerMoveLayout {

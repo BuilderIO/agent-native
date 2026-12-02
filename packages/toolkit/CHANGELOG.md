@@ -1,5 +1,76 @@
 # @agent-native/toolkit
 
+## 0.237.1
+
+### Patch Changes
+
+- b3da817: Adding or removing an agent chat context item without focusing the composer no longer blocks the page while the chat re-renders.
+- Release all public npm packages with a patch version bump.
+- Updated dependencies [4857951]
+- Updated dependencies
+  - @agent-native/design-system@0.237.1
+  - @agent-native/agentkit@0.237.1
+
+## 0.237.0
+
+### Minor Changes
+
+- 6ad3f7a: Remove breakpoint authoring from the design inspector. `DesignSelectionProperties` no longer renders a Responsive rule section, `DesignLayerGeometry` drops its `responsive` field, `DesignPropertyInspector` drops the `responsive` section slot, and the design system drops the `responsive-rule` part and `--inspector-rule-width`. Core's Design action lists drop the retired breakpoint actions.
+
+### Patch Changes
+
+- 146f471: `TiptapComposerHandle.focus`, `setText`, and `setSelection` accept `{ preventScroll: true }`, so a host can focus a composer that is still moving into place without scrolling the page to wherever it happens to be. A composer that clears itself after a send keeps focus without scrolling its container.
+- 9cfb56a: Add `composerHeaderSlot` to the agent chat, a row an app can put inside the message box above its context chips, and let `AgentSidebar` pass `composerHeaderSlot` and `hiddenComposerContextItemKeys` through. Export `AGENT_RESOURCE_CONTEXT_KEY`, the key of the chip that names the resource a scoped chat is open on. Editing and resending an earlier message now keeps the context items an app hides with `hiddenComposerContextItemKeys`, as a normal send already did.
+- c78129f: Open the composer's model menu below its trigger when it fits there, and keep opening it above the composer when it doesn't.
+- c770674: Send browser analytics events with a cookieless keepalive `fetch` (`credentials: "omit"`) instead of `navigator.sendBeacon`, so visitors' session cookies no longer reach the analytics service and signed-in visitors' events stop failing the CSRF check. Events still deliver while the page hides or unloads. Keepalive analytics bodies share the page's 64 KiB keepalive budget with action calls and application state writes, behind actions; a payload that does not fit goes without keepalive. Browsers without keepalive `fetch` fall back to `sendBeacon`.
+- ea5b112: `FileStorageSetupPopover` takes an optional `side` (`"top"` or `"left"`), so a small upload button at the right edge of a panel can open the storage prompt beside it.
+- a026ff7: Menus share a 240px base width (`--menu-min-width`, up from 160px) and now stop at 384px tall and scroll, as selects already did. A select popup opens at its trigger's width instead of a 160px minimum; `--menu-min-width` still sets a floor when given. Grid Size Picker's popover takes the same width with an 8px inset, 8px between its fields and 4px between its sections; its matrix sits in fixed 18px square cells holding 16px marks, 2px apart, and the previewed size gets an accent edge. Its Columns and Rows fields carry column and row icons, and the Rows field stays in place while rows are auto: it reads "Auto", typing a number fixes the count, clearing it returns to auto, and the Auto/Fixed choice opens from a chevron on the field's edge. Inspector selects (constraints, the selection properties, property tokens and the Grid Size Picker) open through the new `InspectorSelectPopup`, whose rows are 24px to match the inspector's fields. A bound property token's chip is outlined in the field's own edge color and text color instead of a filled gray badge, at the same 16px height with 4px sides. Input, Number Field, Select, Text Area, OTP Field, Button, Icon Button, Toggle and Segmented Control round their default size at 4px (`--radius-2`) instead of 6px, as Radix does at that height; the small size already did. A Slider's thumb is a plain raised dot with a 1px gray ring instead of an accent-colored border, and it stops at the track's ends instead of overhanging them. Medium text weight (`--font-weight-medium`) is 450, down from 480. A strong text weight (`--font-weight-strong`, 550) sits between medium and semibold, and the new `label-strong` text style (12/16 at that weight) sets section and popover headers; Text and Heading take `weight="strong"`. An inspector's trailing action column (`--inspector-action-width`) defaults to 24px instead of 32px, and neighbouring actions sit 4px apart with the field 8px before them. Menu, Select and Autocomplete popups pad 8px instead of 4px, so rows and their highlights sit 8px in from the edge, and highlighted rows round at 2px (`--radius-1`). A new Font Picker (`@agent-native/toolkit/ui/base-ui/font-picker`, part `font-picker`) opens a 272 × 448 popover from a font field with Fonts and Tokens tabs, a search field, a sources menu (all fonts, Google Fonts, or the fonts in this design), an optional Add font button, and a virtualized 24px list that draws each name in its own face; `@agent-native/design-system/components/font-picker.css` loads just its styles.
+- Release all public npm packages with a patch version bump.
+- b36a38c: Avoid a duplicate chat-context write when the local editor stages a passive selection.
+- 0de29d0: A registry block no longer selects itself and focuses the editor when someone presses inside a panel, dialog or menu it opened, so those layers stay open. `SheetContent` takes a `container`, like `DialogContent`, so a sheet can open inside another layer.
+- 45c40e2: Scrub inputs show the real value again when an edit is committed but the host never applies it, instead of keeping the rejected text.
+- 4465d33: Core's search index ranks a title the query completes just below an exact match: "task prio" puts "Task Priorities" above "Task Priorities board", whichever is newer. Exact title matches are now tier 6 in `matchTier`, completions 5, and the lower tiers keep their numbers. The shared command menu keeps the selected row in view as results change, and moves the highlight to the first result when results reorder without changing how many there are, unless the person has moved the selection themselves.
+- 532732b: When text saved elsewhere changes a page, the editor now replaces only the changed characters, separately for each place that changed, so the cursor stays where it was and Undo still reverts earlier typing, both inside a paragraph whose words changed and in untouched text between two changes.
+- 2214716: The T3 Code row's Connect dialog now sends people to T3 Code's Settings › Sharing & access › Use in another app (MCP) › Something else… for the address to paste. Its first step used to point at Settings › Environments, which only lists other computers, so there was no address there for the computer T3 itself runs on.
+- 24227f2: Load the design-system stylesheets from the toolkit styles so Base UI parts render styled.
+- Updated dependencies [6ad3f7a]
+- Updated dependencies [a026ff7]
+- Updated dependencies
+  - @agent-native/design-system@0.237.0
+  - @agent-native/agentkit@0.237.0
+
+## 0.236.0
+
+### Minor Changes
+
+- 6c84762: Add the opt-in "Connect to your agent" UX flow (`connect-to-your-agent` feature flag + Core Lab toggle), public app-aware `/mcp/connect/llms.txt` instructions endpoint covering desktop side-browser, CLI, and ChatGPT/Claude Web MCP App side-view modes, and one-click prompt copy surfaces under full-page prompt composers, in the empty chat sidebar, and in the chat header overflow menu.
+- f8ad67d: `@agent-native/toolkit/app/filters` exports `FilterMenu`, the Filter menu apps should use: a list of filter lines joined by "and" or "or", with groups two deep, drag to reorder, a bottom sheet on phones and a field's pinned options above the lines. `FilterMenuWords` lists the filters in words for the button's hover. `FilterButton`, `FilterPanel` and `FilterBar` keep working. The toolkit now depends on `@dnd-kit/core`, `@dnd-kit/sortable` and `@dnd-kit/utilities`.
+
+  `FilterField` takes `manyPerRow` for a choice field whose rows can hold several of its options, such as a sharing field, so a second pick from the menu adds its own line instead of widening the first.
+
+  A filter with no finished rules is the default whatever its match mode: `isDefaultFilterState` ignores the mode then, and the URL leaves out `match=any` until a rule is finished.
+
+- a1af52d: Finish connecting Google once. Mail's and Calendar's own Google sign-in now records a connection for every Google service the account's token holds, so connecting in either app makes both ready, and Calendar's connect flow asks for Gmail in the same consent. Adds the `GoogleServicesCard` toolkit component, which shows each Google service as ready or needing access with an incremental request for the missing one, and the idempotent `sync-google-connections` action that records accounts connected before this change. All behind the `google-suite-connect` lab.
+
+### Patch Changes
+
+- 1094e57: Only close an agent chat tab with Alt+W (Ctrl+W on macOS) or Ctrl+Alt+W when the keystroke comes from inside the agent panel, so host apps keep those chords.
+- 4916392: Reloading a page while the agent is replying no longer leaves the saved part of the reply as a second copy above the full reply, and the reply no longer reappears starting mid-sentence. The "Connect AI to chat" notice is no longer hidden behind the attached Connect AI card.
+- d1b2511: Escape during an inspector scrub now restores the field's starting value and keeps the layer selected, instead of leaving the scrubbed value in place and clearing the selection.
+- 086321b: Scrub inputs no longer drop the first few pixels of a drag. The drag that crosses the jitter threshold now counts from the press point, so a pointer that moves 10px changes the value by 10px.
+- c874ba0: Ensure Dispatch's "Open in new tab" always opens the standalone app URL (never Dispatch's `/apps/<id>` iframe host), add "Open in new tab" to the sidebar app context menu, and auto-detect iframes and embedded desktop/chat browsers (Electron, T3 Code, ChatGPT/Codex, Claude Desktop, Cursor, Windsurf, Tauri) so opening an app navigates directly to the standalone app at its root URL instead of loading inside Dispatch's iframe.
+- 3812bcb: Fix Alt-drag on pixel scrub fields: fine steps now add up instead of rounding back to the starting value.
+- 21d839a: Keep the Desktop app's chat sidebar open or closed state in sync across every app, so a closed sidebar stays closed after relaunch.
+- Release all public npm packages with a patch version bump.
+- 040332c: Stop the react-i18next "pass in an i18next instance" warning when first-paint chrome calls `useT()` before the i18n provider mounts, and render the runtime configuration notice and environment badge inside the app's locale.
+- d6190e4: A click beside a selected block lets go of it and puts the caret in the next text the page shows, skipping hidden or see-through text such as an HTML block's closed source.
+- 0d32852: The share popover's Invite button stays disabled until the typed text is an email address (or a group or agent is picked), instead of sending a value the server refuses with a generic error.
+- 004a270: Give the desktop Share popover an accessible dialog name, matching the mobile sheet's title.
+- b1e9f0e: Add the T3 Code agents Lab: with it on, Settings › Model has a T3 Code row under ChatGPT plan access that signs in to a person's own T3 Code through T3 Connect, shows the computer, access level and agents, and disconnects. New actions `get-t3-code-status`, `check-t3-code-address`, `disconnect-t3-code` and `search-t3-code-threads` back the row and let an app list that person's T3 threads.
+- Updated dependencies
+  - @agent-native/agentkit@0.236.0
+  - @agent-native/design-system@0.236.0
+
 ## 0.235.1
 
 ### Patch Changes
@@ -1807,29 +1878,6 @@
 - Release all public npm packages with a patch version bump.
 
 ## 0.17.1
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.17.0
-
-### Minor Changes
-
-- cf473dc: Allow mention providers to show custom text or images with optional background
-  colors, or to omit leading media, while preserving the existing icon fallback.
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.16.16
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.16.15
 
 ### Patch Changes
 

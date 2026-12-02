@@ -1,4 +1,9 @@
-import { defineAction, embedApp, isOutsideAgentCall } from "@agent-native/core";
+import {
+  defineAction,
+  embedApp,
+  fail,
+  isOutsideAgentCall,
+} from "@agent-native/core";
 import {
   signShortLivedToken,
   buildDeepLink,
@@ -14,6 +19,7 @@ import {
   buildHandoffZipUrl,
   buildRawHandoffUrl,
   normalizeHandoffFormat,
+  normalizeHandoffOrigin,
 } from "../server/lib/coding-handoff.js";
 import {
   trackDesignExported,
@@ -99,6 +105,12 @@ export default defineAction({
       ttlSeconds: HANDOFF_TTL_SECONDS,
     });
     const handoffFormat = normalizeHandoffFormat(format);
+    if (origin !== undefined && normalizeHandoffOrigin(origin) === null) {
+      fail(
+        `Invalid origin "${origin}": expected an absolute http(s) origin such as https://design.example.com.`,
+        { errorCode: "invalid_handoff_origin", statusCode: 422 },
+      );
+    }
     const resolvedOrigin =
       origin || getRequestContext()?.requestOrigin || getAppProductionUrl();
     const rawUrl = buildRawHandoffUrl({

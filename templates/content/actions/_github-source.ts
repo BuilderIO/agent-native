@@ -18,6 +18,10 @@ import { and, eq, inArray, sql } from "drizzle-orm";
 
 import { getDb, schema } from "../server/db/index.js";
 import {
+  announceContentRecordsCreated,
+  type CreatedContentRecord,
+} from "../server/lib/content-record-events.js";
+import {
   assertLegacyBodyWriter,
   lockLegacyBodyWrites,
 } from "../server/lib/document-body-revision.js";
@@ -1775,6 +1779,7 @@ async function applyFile(
   const linkedRow = file.row ?? file.renamedFrom;
   const previous = linkedRow ? rowState(linkedRow) : null;
 
+  let created: CreatedContentRecord[] = [];
   const outcome = await withAppendPositions(run, () =>
     run.db.transaction(async (tx: Db): Promise<FileOutcome> => {
       await lockLinkedCollection(tx, run);
@@ -1886,10 +1891,11 @@ async function applyFile(
           .delete(schema.contentDatabaseSourceRows)
           .where(eq(schema.contentDatabaseSourceRows.id, linked.id));
       }
-      await insertNewPages(tx, run, [built]);
+      created = await insertNewPages(tx, run, [built]);
       return "created";
     }),
   );
+  await announceContentRecordsCreated(created, "sync");
   countSavedImages(built);
   return outcome;
 }
@@ -1936,12 +1942,13 @@ async function applyNewFiles(
     }
   }
   if (pages.length > 0) {
-    await withAppendPositions(run, () =>
+    const created = await withAppendPositions(run, () =>
       run.db.transaction(async (tx: Db) => {
         await lockLinkedCollection(tx, run);
-        await insertNewPages(tx, run, pages);
+        return insertNewPages(tx, run, pages);
       }),
     );
+    await announceContentRecordsCreated(created, "sync");
     for (const page of pages) countSavedImages(page);
   }
   return { outcomes, cutShort, failure };
@@ -2036,7 +2043,11 @@ async function inStatements<T extends object>(
  * frontmatter's values, and the records that tie each page to its file. The
  * caller's transaction holds the collection's lock.
  */
-async function insertNewPages(tx: Db, run: SyncRun, pages: BuiltFile[]) {
+async function insertNewPages(
+  tx: Db,
+  run: SyncRun,
+  pages: BuiltFile[],
+): Promise<CreatedContentRecord[]> {
   // The sync settled these ids before it built the pages. One is taken by
   // now only when a restore released the file's page from the collection
   // while this sync read the file: that page keeps its id.
@@ -2210,6 +2221,11 @@ async function insertNewPages(tx: Db, run: SyncRun, pages: BuiltFile[]) {
   for (const record of records) {
     if (!inserted.has(record.rowId)) await upsertSourceRow(tx, run, record);
   }
+  return records.map((record) => ({
+    database: run.database,
+    itemId: record.itemId,
+    documentId: record.documentId,
+  }));
 }
 
 /**

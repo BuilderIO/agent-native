@@ -385,6 +385,8 @@ export function TypographyProperties({
   const canUploadFonts =
     fileUploadStatus.isSuccess && fileUploadStatus.data.configured === true;
   const fontUploadInputRef = useRef<HTMLInputElement>(null);
+  const fontUploadButtonRef = useRef<HTMLButtonElement>(null);
+  const showFontUpload = Boolean(designId && onFontUploaded);
   const [fontUploading, setFontUploading] = useState(false);
   const [storageSetupOpen, setStorageSetupOpen] = useState(false);
   const fileStorageMissing =
@@ -619,69 +621,71 @@ export function TypographyProperties({
           overlap the weight/size row below (bug: trigger extended ~12 px into
           the next row, causing clicks meant for the size input to open this
           dropdown instead). */}
-      <InspectorGrid>
-        <InspectorGridCell span={28} className="h-6 overflow-hidden">
-          <div className="flex min-w-0 items-center gap-1">
-            <div className="min-w-0 flex-1">
-              <VisualFontFamilyPicker
-                label={t("editPanel.labels.font")}
-                value={fontFamily}
-                options={fontFamilyOptions}
-                mixed={fontFamilyIsMixed}
-                mixedLabel={MIXED_VALUE}
-                searchable
-                searchPlaceholder={t("root.commandSearch")}
-                labels={{
-                  catalogUnavailable: t(
-                    "editPanel.fontPicker.catalogUnavailable",
-                  ),
-                }}
-                contentProps={{
-                  "data-design-chrome-region": "right-panel",
-                }}
-                className="h-6 w-full rounded-md border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] px-1.5 !text-[11px] shadow-none focus:ring-1 focus:ring-[var(--design-editor-accent-color)]"
-                onChange={(value) => onStyleChange("fontFamily", value)}
-              />
-            </div>
-            {designId && onFontUploaded ? (
-              <>
-                <input
-                  ref={fontUploadInputRef}
-                  type="file"
-                  accept=".woff2,.woff,.ttf,.otf,font/woff2,font/woff,font/ttf,font/otf"
-                  className="sr-only"
-                  aria-label={t("promptDialog.uploadFile")}
-                  disabled={!canUploadFonts}
-                  onChange={(event) => {
-                    const file = event.target.files?.[0];
-                    event.target.value = "";
-                    if (file) void handleFontUpload(file);
-                  }}
-                />
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon"
-                      disabled={fontUploading}
-                      aria-label={t("promptDialog.uploadFile")}
-                      className="size-6 shrink-0"
-                      onClick={requestFontUpload}
-                    >
-                      <IconUpload className="size-3.5" />
-                    </Button>
-                  </TooltipTrigger>
-                  <TooltipContent>
-                    {t("promptDialog.uploadFile")}
-                  </TooltipContent>
-                </Tooltip>
-              </>
-            ) : null}
-          </div>
+      <InspectorGrid
+        className="items-center"
+        layout={showFontUpload ? "field-action" : "columns"}
+      >
+        <InspectorGridCell
+          span={showFontUpload ? 24 : 28}
+          className="h-6 overflow-hidden"
+        >
+          <VisualFontFamilyPicker
+            label={t("editPanel.labels.font")}
+            value={fontFamily}
+            options={fontFamilyOptions}
+            mixed={fontFamilyIsMixed}
+            mixedLabel={MIXED_VALUE}
+            searchable
+            searchPlaceholder={t("root.commandSearch")}
+            labels={{
+              catalogUnavailable: t("editPanel.fontPicker.catalogUnavailable"),
+            }}
+            contentProps={{
+              "data-design-chrome-region": "right-panel",
+            }}
+            className="h-6 w-full rounded-md border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] px-1.5 !text-[11px] shadow-none focus:ring-1 focus:ring-[var(--design-editor-accent-color)]"
+            onChange={(value) => onStyleChange("fontFamily", value)}
+          />
         </InspectorGridCell>
+        {showFontUpload ? (
+          <InspectorGridCell span={4} className="flex justify-center">
+            <input
+              ref={fontUploadInputRef}
+              type="file"
+              accept=".woff2,.woff,.ttf,.otf,font/woff2,font/woff,font/ttf,font/otf"
+              className="sr-only"
+              aria-label={t("editPanel.fontPicker.uploadFont")}
+              disabled={!canUploadFonts}
+              onChange={(event) => {
+                const file = event.target.files?.[0];
+                event.target.value = "";
+                if (file) void handleFontUpload(file);
+              }}
+            />
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  ref={fontUploadButtonRef}
+                  type="button"
+                  variant="ghost"
+                  size="icon-xs"
+                  disabled={fontUploading}
+                  aria-label={t("editPanel.fontPicker.uploadFont")}
+                  onClick={requestFontUpload}
+                >
+                  <IconUpload className="size-3.5" />
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>
+                {t("editPanel.fontPicker.uploadFont")}
+              </TooltipContent>
+            </Tooltip>
+          </InspectorGridCell>
+        ) : null}
       </InspectorGrid>
       <FileStorageSetupPopover
+        anchorRef={fontUploadButtonRef}
+        side="left"
         open={
           storageSetupOpen &&
           (fileStorageMissing || !fileUploadStatus.isSuccess)

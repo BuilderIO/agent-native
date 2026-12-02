@@ -23,6 +23,7 @@ async function listVersions(page: Page, designId: string) {
       id: string;
       source: string;
       fileCount: number;
+      screenCount: number;
     }>;
   };
 }
@@ -94,7 +95,7 @@ async function openHistory(page: Page): Promise<void> {
   await expect(page.getByRole("heading", { name: "History" })).toBeVisible();
 }
 
-test("an editor checkpoint survives reopening the editor, and restoring it brings Home back with its id and content and leaves the URL screen intact", async ({
+test("an editor checkpoint survives reopening the editor, and restores Home after its filename is reused while preserving the URL screen", async ({
   app,
   page,
 }) => {
@@ -156,21 +157,32 @@ test("an editor checkpoint survives reopening the editor, and restoring it bring
   await expect
     .poll(async () =>
       (await listVersions(page, designId)).versions.some(
-        (version) => version.source === "editor" && version.fileCount === 3,
+        (version) =>
+          version.source === "editor" &&
+          version.fileCount === 3 &&
+          version.screenCount === 2,
       ),
     )
     .toBe(true);
   await app.settled();
 
   await page.goto("about:blank");
+  await postAction(page, "create-file", {
+    designId,
+    filename: "index.html",
+    fileType: "html",
+    content: HOME_HTML.replace(/Home/g, "Replacement"),
+  });
+  const replacementId = await fileIdByFilename(page, designId, "index.html");
+  expect(replacementId).not.toBe(homeId);
   await resetPersistedCanvasState(page);
   await openEditor(page, designId);
   await expect(layerRow(page, "Second")).toHaveCount(1);
-  await expect(layerRow(page, "Home")).toHaveCount(0);
+  await expect.poll(() => overviewScreenIds(page)).toContain(replacementId);
   await openHistory(page);
   await page
     .getByRole("button")
-    .filter({ hasText: /3 screens/ })
+    .filter({ hasText: /2 screens/ })
     .first()
     .click();
   const restoreButton = page.getByRole("button", {

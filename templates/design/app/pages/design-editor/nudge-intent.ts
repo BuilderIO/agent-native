@@ -157,7 +157,9 @@ export function describeFlowContainer(
     return {
       kind: "flex",
       axis: direction.startsWith("column") ? "vertical" : "horizontal",
-      reversed: direction.endsWith("-reverse"),
+      reversed:
+        direction.endsWith("-reverse") !==
+        (direction.startsWith("row") && style.direction === "rtl"),
       wraps: wrap === "wrap" || wrap === "wrap-reverse",
       lineLength: null,
     };
@@ -176,7 +178,7 @@ export function describeFlowContainer(
     return {
       kind: "grid",
       axis: columnFlow ? "vertical" : "horizontal",
-      reversed: false,
+      reversed: !columnFlow && style.direction === "rtl",
       wraps: true,
       lineLength: columnFlow
         ? countGridTracks(templateRows)
@@ -417,10 +419,27 @@ export function resolveElementNudgeIntent(
     (escapesFlow(undefined, node.classes) ? "absolute" : undefined) ??
     args.selectedElement.computedStyles?.position;
 
-  const parsedContainer = describeFlowContainer(parent);
   const rendered =
     args.selectedElement.parentDisplay ??
     args.selectedElement.parentLayout?.display;
+  const renderedFlexDirection =
+    args.selectedElement.parentLayout?.flexDirection;
+  const parsedContainer = describeFlowContainer(
+    parent &&
+      (rendered === "flex" || rendered === "inline-flex") &&
+      renderedFlexDirection
+      ? {
+          classes: parent.classes,
+          style: {
+            ...parent.style,
+            "flex-direction": renderedFlexDirection,
+            ...(args.selectedElement.parentLayout?.direction
+              ? { direction: args.selectedElement.parentLayout.direction }
+              : {}),
+          },
+        }
+      : parent,
+  );
   const renderedGrid =
     parsedContainer.kind === "none" &&
     !escapesFlow(position) &&
@@ -428,6 +447,9 @@ export function resolveElementNudgeIntent(
       ? describeFlowContainer({
           style: {
             display: rendered,
+            ...(args.selectedElement.parentLayout?.direction
+              ? { direction: args.selectedElement.parentLayout.direction }
+              : {}),
             ...(args.selectedElement.parentLayout?.gridTemplateColumns
               ? {
                   "grid-template-columns":
@@ -457,8 +479,6 @@ export function resolveElementNudgeIntent(
   ) {
     return { kind: "none" };
   }
-  const renderedFlexDirection =
-    args.selectedElement.parentLayout?.flexDirection;
   if (
     parsedContainer.kind === "none" &&
     !escapesFlow(position) &&

@@ -1,11 +1,7 @@
 import { configureTracking } from "@agent-native/core/client/analytics";
 import { appBasePath, appPath } from "@agent-native/core/client/api-path";
-import {
-  createAgentNativeQueryClient,
-  useDbSync,
-  getBrowserTabId,
-  useSession,
-} from "@agent-native/core/client/hooks";
+import { getBrowserTabId } from "@agent-native/core/client/browser-tab-id";
+import { createAgentNativeQueryClient } from "@agent-native/core/client/create-query-client";
 import {
   getEmbedAuthToken,
   isEmbedAuthActive,
@@ -16,7 +12,9 @@ import {
   useT,
   type LocaleCode,
 } from "@agent-native/core/client/i18n";
-import { getThemeInitScript } from "@agent-native/core/client/ui";
+import { getThemeInitScript } from "@agent-native/core/client/theme";
+import { useDbSync } from "@agent-native/core/client/use-db-sync";
+import { useSession } from "@agent-native/core/client/use-session";
 import {
   createHomeSuggestionOrder,
   createHomeSuggestionRandom,
@@ -60,6 +58,7 @@ import {
 } from "react-router";
 import type { LinksFunction } from "react-router";
 
+import { DesignEditorSkeleton } from "@/components/design/DesignEditorSkeleton";
 import {
   DesignHomeLibrary,
   type DesignHomeLibraryTab,
@@ -243,7 +242,7 @@ function designFirstPaintCopy(messages: typeof designEnglish) {
   return {
     appName: messages.navigation.brand,
     pageTitle: messages.home.pageTitle,
-    promptTitle: messages.home.designPromptTitle,
+    promptTitle: messages.home.designTodayPromptTitle,
     promptPlaceholder: messages.home.describeBuild,
     suggestedPromptsLabel: messages.home.suggestedPrompts,
     sidebarItems: [
@@ -579,7 +578,7 @@ export default function Root() {
       ),
     [homeSuggestionOrder, homeSuggestionRole, homeSuggestionSeed],
   );
-  const firstPaintHome =
+  const firstPaint =
     location.pathname === "/" || location.pathname === "/home" ? (
       <QueryClientProvider client={queryClient}>
         <AppShellSkeleton
@@ -596,6 +595,10 @@ export default function Root() {
           }}
         />
       </QueryClientProvider>
+    ) : isPrivateDesignEditorPath(location.pathname) ? (
+      <div className="h-dvh">
+        <DesignEditorSkeleton />
+      </div>
     ) : undefined;
   return (
     <HomeSuggestionSeedProvider
@@ -608,7 +611,7 @@ export default function Root() {
           builderSignupHostedHosts={BUILDER_SIGNUP_HOSTED_HOSTS}
           queryClient={queryClient}
           skeletonLayout="prompt-library"
-          {...(firstPaintHome ? { clientOnlyFallback: firstPaintHome } : {})}
+          {...(firstPaint ? { clientOnlyFallback: firstPaint } : {})}
           sessionBypass={sessionBypass}
           {...(supportsUnsupportedDeviceNotice(location.pathname)
             ? {

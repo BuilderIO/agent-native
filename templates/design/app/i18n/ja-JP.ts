@@ -1,4 +1,9 @@
 export default {
+  renderedLayerStyle: {
+    title: "レイヤーの計算済みスタイルを読み取る",
+    description:
+      "永続 ID を指定してレイヤーの CSS プロパティを読み取ります。メイン画面では breakpointWidth を省略し、読み込み済みのブレークポイントを使う場合は幅を指定します。ビューポートのサイズ、フォーカス状態、ホバー状態を返します。",
+  },
   responseGuard: {
     noDesignChangesSaved:
       "このターンではデザインの変更は保存されませんでした。",
@@ -277,7 +282,6 @@ export default {
       fill: "埋める",
       stroke: "線",
       effects: "効果",
-      responsive: "レスポンシブ",
       codeConfidence: "コード",
       export: "Export",
     },
@@ -340,6 +344,8 @@ export default {
       removeGrid: "グリッドを削除",
       showGrid: "グリッドを表示",
       hideGrid: "グリッドを非表示",
+      gridColumnsAuto: "自動",
+      gridColumnMinWidth: "最小幅",
       reorderLayer: "レイヤーを並べ替え",
       linkSides: "辺をリンク",
       unlinkSides: "辺のリンクを解除",
@@ -743,6 +749,7 @@ export default {
     },
     fontPicker: {
       catalogUnavailable: "フォントライブラリ全体を読み込めませんでした。",
+      uploadFont: "フォントをアップロードする",
     },
     fontFamilies: {
       inherit: "継承する",
@@ -1060,34 +1067,44 @@ export default {
     columnHead: {
       comments: "コメント",
       unreadComments: "未読のコメント",
+      shareAndPeople: "共有と参加者",
       resizeLeftPanel: "左パネルのサイズを変更",
       resizeInspector: "インスペクターのサイズを変更",
       whatsNew: "新機能",
-    },
-    breakpointBar: {
-      base: "ベース",
-      editBaseWidth: "ベース幅を編集",
-      addBreakpoint: "ブレークポイントを追加",
-      remove: "ブレークポイントを削除",
-      options: "ブレークポイント オプション",
-      changeWidth: "幅を変更",
-      customWidth: "カスタム幅",
-      add: "追加",
-      showAllBreakpoints: "すべてのブレークポイントを表示",
-      desktop: "デスクトップ",
-      tablet: "タブレット",
-      phone: "モバイル",
-      scope: {
-        label: "レスポンシブ編集範囲",
-        cascadeSmaller: "このブレークポイント以下",
-        only: "このブレークポイントのみ",
-        firstEditGuidance:
-          "レスポンシブ編集は既定でこのブレークポイント以下に適用されます。横のコントロールで範囲を変更できます。",
-      },
+      search: "検索",
+      hideFilePanel: "ファイルパネルを非表示",
+      showFilePanel: "ファイルパネルを表示",
+      switchPage: "ページを切り替え",
     },
     responsiveInteract: {
       device: "デバイス",
       deviceCustom: "カスタム · {{width}}×{{height}}",
+      deviceScreen: "画面",
+      deviceSummary: "{{device}} · {{size}}",
+      deviceSize: "{{width}} × {{height}}",
+      devicePreset: "デバイスのプリセット",
+      deviceDesktop: "デスクトップ",
+      deviceTablet: "タブレット",
+      devicePhone: "モバイル",
+      format: "フォーマット",
+      formatResponsive: "レスポンシブ",
+      formatFixed: "固定",
+      size: "サイズ",
+      width: "幅",
+      widthShort: "W",
+      height: "高さ",
+      heightShort: "H",
+      pixels: "px",
+      themeLabel: "テーマ",
+      goTo: "移動",
+      goToPage: "ページに移動",
+      selectToEdit: "選択して編集",
+      selectToEditHint: "ページ上の要素を選んで変更します",
+      capture: "キャンバスに取り込む",
+      captureHint: "ページの一部をキャンバスにコピーして、デザインに使います",
+      captureWholePage: "ページ全体",
+      captureVisible: "画面に表示中の部分",
+      capturePick: "部分を選ぶ",
       theme: "プレビューのテーマ",
       themeLight: "ライト",
       themeDark: "ダーク",
@@ -1105,9 +1122,28 @@ export default {
       zoomToPreset: "{{percent}}% にズーム",
       zoomFit: "キャンバスに合わせて拡大縮小",
       zoomFitOption: "フィット",
-      exit: "レスポンシブプレビューを終了",
       noScreens: "このデザインにはプレビューできるページがありません。",
       unknownScreen: "そのページはこのデザインに含まれていません。",
+    },
+    interactCapture: {
+      unsupportedUrlPage:
+        "選択とキャプチャは HTML 画面で使えます。このページは別のサイトから読み込まれているため、Design では読み取れません。",
+      noScreen: "選択またはキャプチャを使うには、画面を開いてください。",
+      notLoaded:
+        "ページの読み込みがまだ完了していません。少し待ってから再試行してください。",
+      tooLarge:
+        "このページは大きすぎてキャプチャできません。What's on screen または Pick a part を試してください。",
+      nothingPicked: "先にページの一部を選択してください。",
+      unreadable: "キャプチャするためのページを読み取れませんでした。",
+      failed: "キャンバスへのキャプチャに失敗しました。",
+      captured: "{{name}} としてキャンバスにキャプチャしました",
+      capturedPageTop:
+        "{{height}}px のページの上部 {{max}}px を {{name}} としてキャンバスにキャプチャしました",
+      pickPrompt: "キャプチャするページの部分をクリックしてください",
+      layersLoading:
+        "この画面のレイヤーはまだ読み込み中です。少し待ってから選び直してください。",
+      noLayer: "ページのその部分は、この画面のレイヤーではありません。",
+      pickPath: "選択したレイヤーのパス",
     },
     applyToSource: "ソースに適用",
     applyToSourcePath: "ソースに適用（{{path}}）",
@@ -1305,6 +1341,7 @@ export default {
     signInToRequestAccessTitle: "ログインしてアクセスをリクエスト",
     signInToRequestAccessDescription:
       "ログインするかアカウントを作成して、所有者にアクセスをリクエストしてください。",
+    designLoadFailed: "このデザインを読み込めませんでした。",
     accessCheckFailed: "このデザインへのアクセスを確認できませんでした。",
     retryAccessCheck: "再試行",
     saveAsTemplate: "テンプレートとして保存…",
@@ -1333,6 +1370,10 @@ export default {
       help: "ヘルプ",
       docs: "ドキュメント",
       joinDiscord: "Discord に参加",
+    },
+    versionHistory: {
+      loadListError: "バージョン履歴を読み込めませんでした",
+      loadVersionError: "このバージョンを読み込めませんでした",
     },
     fileMenu: {
       pendingEditsBlocked:
@@ -1389,7 +1430,40 @@ export default {
       pen: "Pen",
       hand: "Hand",
       scale: "Scale",
+      askAgent: "エージェントに質問",
+      more: "その他のツール",
       options: "{{tool}}のオプション",
+    },
+    toolHelp: {
+      move: "要素を選択、移動、リサイズ",
+      hand: "ドラッグしてキャンバス内を移動",
+      scale: "中身も含めて一緒にサイズを変更",
+      frame: "セクションやカードのように、ほかの要素を入れておく枠",
+      screen: "デバイスに合わせたサイズの、アプリのページ全体",
+      rect: "ドラッグして長方形を描画",
+      ellipse: "ドラッグして円または楕円を描画",
+      line: "ドラッグして直線を描画",
+      arrow: "ドラッグして矢印付きの線を描画",
+      polygon: "ドラッグして直線の辺を持つ図形を描画",
+      star: "ドラッグして星を描画",
+      text: "文字を入れたい場所をクリック",
+      pen: "点を打ちながら自由な図形を描画",
+      askAgent: "エージェントに質問する、またはキャンバスの文脈を伝える",
+      comment: "チームメンバーやエージェント向けに、どの要素にもメモを残す",
+      interact: "実行中のアプリを使う",
+      design: "キャンバス上で編集",
+    },
+    askAgentBar: {
+      placeholder: "エージェントに質問、または先にレイヤーを選択",
+      placeholderSelection_other:
+        "選択した{{count}}件に、エージェントに何をさせますか？",
+      moreLayers: "+{{count}}",
+      escKey: "esc",
+      onIt: "エージェントが対応中",
+      onItWithLayers: "エージェントが対応中 · {{layers}}",
+      openChat: "チャットを開く",
+      sendFailed:
+        "エージェントに送信できませんでした。プロンプトはバーに戻っています。",
     },
     keyboardShortcuts: {
       title: "キーボードショートカット",
@@ -1544,6 +1618,7 @@ export default {
     currentScreen: "現在のページ",
     viewSettingOverviewOnly: "ページ概要で使用できます",
     viewSettingPageOnly: "ページを開いているときに使用できます",
+    layoutGrids: "レイアウトグリッド",
     screenOverview: "ページの概要",
     devicePreview: "デバイスプレビュー",
     devices: {
@@ -1601,7 +1676,7 @@ export default {
     addTweakControls: "微調整コントロールを追加する",
     closeTweaks: "微調整を閉じる",
     tweaksHelp:
-      "調整はベースデザインに重ねる、ブレークポイントおよび状態固有の視覚的オーバーライドです。コントロールをリセットすると継承値に戻ります。",
+      "調整はベースデザインに重ねる、状態固有の視覚的オーバーライドです。コントロールをリセットすると継承値に戻ります。",
     tweaksDocs: "詳細を見る。",
     noTweakControls: "まだ調整コントロールはありません。",
     extensions: "拡張機能",
@@ -2028,8 +2103,6 @@ export default {
     },
   },
   multiScreenCanvas: {
-    addBreakpointToAllScreens:
-      "すべてのページに {{label}} ブレークポイント（{{width}}px）を追加",
     preparingLiveEditor: "ライブエディターを準備しています…",
     duplicate: "複製",
     fork: "分岐",
@@ -2415,6 +2488,10 @@ export default {
     starterPricingPrompt:
       "月払い・年払いの切り替え、機能チェックリスト、おすすめプランの強調表示を備えた3段階の料金ページ。",
     designPromptTitle: "最初のデザインを作りましょう",
+    designNextPromptTitle: "次は何をデザインしますか？",
+    designSomethingNewPromptTitle: "新しいものを作りましょう",
+    designTodayPromptTitle: "今日は何を作りますか？",
+    designNextAppPromptTitle: "次のアプリを形にしましょう",
     recent: "最近",
     browseAllTemplates: "すべて見る",
     connectBuilderIo: "Builder.io を使う",

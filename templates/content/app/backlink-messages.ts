@@ -15,6 +15,7 @@ const en = {
   loadFailed: "Couldn't load the pages that link here",
   retry: "Try again",
   loading: "Loading the pages that link here",
+  noPageYet: "No page called “{{name}}” yet",
 } as const;
 
 type BacklinkMessages = Record<keyof typeof en, string>;
@@ -41,6 +42,7 @@ const translations: Record<
     loadFailed: "No se pudieron cargar las páginas que enlazan aquí",
     retry: "Reintentar",
     loading: "Cargando las páginas que enlazan aquí",
+    noPageYet: "Aún no hay ninguna página llamada «{{name}}»",
   },
   "fr-FR": {
     title: "Pages qui renvoient ici",
@@ -60,6 +62,7 @@ const translations: Record<
     loadFailed: "Impossible de charger les pages qui renvoient ici",
     retry: "Réessayer",
     loading: "Chargement des pages qui renvoient ici",
+    noPageYet: "Aucune page ne s’appelle encore « {{name}} »",
   },
   "de-DE": {
     title: "Verlinkt von",
@@ -77,6 +80,7 @@ const translations: Record<
       "Die Seiten, die hierher verlinken, konnten nicht geladen werden",
     retry: "Erneut versuchen",
     loading: "Seiten, die hierher verlinken, werden geladen",
+    noPageYet: "Noch keine Seite namens „{{name}}“",
   },
   "pt-BR": {
     title: "Páginas que apontam para cá",
@@ -96,6 +100,7 @@ const translations: Record<
     loadFailed: "Não foi possível carregar as páginas que apontam para cá",
     retry: "Tentar de novo",
     loading: "Carregando as páginas que apontam para cá",
+    noPageYet: "Ainda não há uma página chamada “{{name}}”",
   },
   "zh-CN": {
     title: "反向链接",
@@ -109,6 +114,7 @@ const translations: Record<
     loadFailed: "无法加载链接到此处的页面",
     retry: "重试",
     loading: "正在加载链接到此处的页面",
+    noPageYet: "还没有名为“{{name}}”的页面",
   },
   "zh-TW": {
     title: "反向連結",
@@ -122,6 +128,7 @@ const translations: Record<
     loadFailed: "無法載入連結到這裡的頁面",
     retry: "重試",
     loading: "正在載入連結到這裡的頁面",
+    noPageYet: "還沒有名為「{{name}}」的頁面",
   },
   "ja-JP": {
     title: "このページへのリンク",
@@ -135,6 +142,7 @@ const translations: Record<
     loadFailed: "このページにリンクしているページを読み込めませんでした",
     retry: "再試行",
     loading: "このページにリンクしているページを読み込んでいます",
+    noPageYet: "「{{name}}」という名前のページはまだありません",
   },
   "ko-KR": {
     title: "백링크",
@@ -149,6 +157,7 @@ const translations: Record<
     loadFailed: "이 페이지에 링크한 페이지를 불러오지 못했습니다",
     retry: "다시 시도",
     loading: "이 페이지에 링크한 페이지를 불러오는 중",
+    noPageYet: "아직 “{{name}}” 페이지가 없습니다",
   },
   "hi-IN": {
     title: "यहाँ लिंक करने वाले पेज",
@@ -165,6 +174,7 @@ const translations: Record<
     loadFailed: "यहाँ लिंक करने वाले पेज लोड नहीं हो सके",
     retry: "फिर से कोशिश करें",
     loading: "यहाँ लिंक करने वाले पेज लोड हो रहे हैं",
+    noPageYet: "“{{name}}” नाम का कोई पेज अभी नहीं है",
   },
   "ar-SA": {
     title: "صفحات تشير إلى هنا",
@@ -193,6 +203,7 @@ const translations: Record<
     loadFailed: "تعذّر تحميل الصفحات التي تشير إلى هنا",
     retry: "إعادة المحاولة",
     loading: "جارٍ تحميل الصفحات التي تشير إلى هنا",
+    noPageYet: "لا توجد صفحة باسم «{{name}}» بعد",
   },
 };
 

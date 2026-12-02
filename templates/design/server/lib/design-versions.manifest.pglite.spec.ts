@@ -5,10 +5,12 @@ import { closeDbExec, type DbExec } from "@agent-native/core/db";
 import { runWithRequestContext } from "@agent-native/core/server/request-context";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
+import { BOARD_FILENAME } from "../../shared/board-file.js";
 import {
   COMPONENT_DELETE_CHECKPOINT_LABEL,
   createDesignChatBeginningSnapshot,
   createDesignVersionSnapshot,
+  listDesignVersions,
   readDesignVersionFile,
   readDesignVersionSnapshot,
   restoreDesignVersion,
@@ -449,18 +451,25 @@ describe("restoring", () => {
       ],
     });
 
-    await asOwner(() =>
-      restoreDesignVersion({ designId: "reused-name", versionId: version.id }),
-    );
-
-    expect(
-      await rows<{ id: string }>(
-        "SELECT id FROM design_files WHERE design_id = ? ORDER BY filename",
+    const files = () =>
+      rows<{ id: string; content: string }>(
+        "SELECT id, content FROM design_files WHERE design_id = ? ORDER BY filename",
         ["reused-name"],
-      ),
-    ).toEqual([
-      { id: "reused-name:screen-00.html" },
-      { id: "reused-name:screen-01.html" },
+      );
+    const restore = (versionId: string) =>
+      asOwner(() =>
+        restoreDesignVersion({ designId: "reused-name", versionId }),
+      );
+    const { beforeRestoreVersionId } = await restore(version.id);
+    const original = screens(2).map(({ filename, content }) => ({
+      id: `reused-name:${filename}`,
+      content,
+    }));
+    expect(await files()).toEqual(original);
+    await restore(beforeRestoreVersionId);
+    expect(await files()).toEqual([
+      original[0],
+      { id: "reused-name:newer", content: "<main>newer</main>" },
     ]);
   });
 
@@ -663,5 +672,23 @@ describe("retention", () => {
       const snapshot = await snapshotOf("retention", id);
       expect(snapshot.files).toHaveLength(1);
     }
+  });
+});
+
+describe("the version list", () => {
+  it("does not count the board file as a screen", async () => {
+    await seedDesign(exec, "board-count", [
+      ...screens(2),
+      { filename: BOARD_FILENAME, content: "<body></body>" },
+    ]);
+    const { id } = await checkpoint("board-count");
+
+    const { versions } = await asOwner(() =>
+      listDesignVersions("board-count", 10),
+    );
+    expect(versions.find((version) => version.id === id)).toMatchObject({
+      fileCount: 3,
+      screenCount: 2,
+    });
   });
 });

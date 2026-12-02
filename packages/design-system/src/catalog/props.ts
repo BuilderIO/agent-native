@@ -218,6 +218,7 @@ export const TEXT_WEIGHTS = [
   "light",
   "regular",
   "medium",
+  "strong",
   "semibold",
   "bold",
 ] as const;

@@ -8,6 +8,7 @@ import {
   resolveEnvironmentTargets,
   withBuilderUtmTrackingParams,
 } from "@agent-native/core/shared";
+import { resolveWorkspaceLink } from "@agent-native/core/shared/workspace-links";
 
 import { workspaceAppRoute } from "../shared/workspace-app-route";
 import {
@@ -67,16 +68,6 @@ interface WorkspaceAppHrefSource {
   path?: string | null;
   url?: string | null;
   workspaceSso?: boolean;
-}
-
-function stripHostPageUrl<T extends WorkspaceAppHrefSource>(app: T): T {
-  if (!app.id || !app.url?.trim() || !app.path?.trim()) return app;
-  const origin =
-    typeof window === "undefined" ? undefined : window.location.origin;
-  if (!isWorkspaceAppHostPageUrl({ id: app.id, url: app.url }, origin)) {
-    return app;
-  }
-  return { ...app, url: null };
 }
 
 export function isDispatchWorkspaceAppId(appId: string): boolean {
@@ -350,25 +341,18 @@ export function workspaceAppIdFromRoute(pathname: string): string | null {
   }
 }
 
-// A mounted app's registry `url` is the Dispatch page that hosts it
-// (`<dispatch>/apps/<id>`). Read from that same Dispatch, it is the page doing
-// the framing, so framing it again nests Dispatch inside itself.
-export function isWorkspaceAppHostPageUrl(
-  app: Pick<WorkspaceAppSummary, "id" | "url">,
+export function isSameOriginWorkspaceApp(
+  app: Pick<WorkspaceAppSummary, "url">,
   dispatchOrigin: string | undefined,
 ): boolean {
   const rawUrl = app.url?.trim();
   if (!rawUrl || !dispatchOrigin) return false;
-  let url: URL;
   try {
-    url = new URL(rawUrl);
+    return new URL(rawUrl).origin === dispatchOrigin;
   } catch {
-    // coercion-ok: a URL that does not parse is not Dispatch's page for the app.
+    // coercion-ok: a URL that does not parse cannot share Dispatch's origin.
     return false;
   }
-  if (url.origin !== dispatchOrigin) return false;
-  const pathname = url.pathname.replace(/\/+$/, "").toLowerCase();
-  return pathname.endsWith(workspaceAppRoute(app.id.trim()).toLowerCase());
 }
 
 export function workspaceAppHref(app: WorkspaceAppSummary): string | null {
@@ -380,10 +364,9 @@ export function workspaceAppHref(app: WorkspaceAppSummary): string | null {
         })
       : null;
   }
-  const normalized = stripHostPageUrl(app);
-  const base = normalized.path || normalized.url || null;
-  if (!base || normalized.isDispatch) return base;
-  return workspaceAppDirectHref(normalized, workspaceAppTargetPath(normalized));
+  const base = app.path || app.url || null;
+  if (!base || app.isDispatch) return base;
+  return workspaceAppDirectHref(app, workspaceAppTargetPath(app));
 }
 
 export function workspaceAppTargetPath(app: {
@@ -392,12 +375,11 @@ export function workspaceAppTargetPath(app: {
   homePath?: string | null;
   url?: string | null;
 }): string {
-  const normalized = stripHostPageUrl(app);
-  if (typeof normalized.homePath === "string") {
-    return normalizeWorkspaceAppHomePath(normalized.homePath);
+  if (typeof app.homePath === "string") {
+    return normalizeWorkspaceAppHomePath(app.homePath);
   }
 
-  const rawUrl = normalized.url?.trim();
+  const rawUrl = app.url?.trim();
   if (rawUrl) {
     try {
       const url = new URL(rawUrl);
@@ -434,110 +416,19 @@ export function workspaceAppEmbedTarget(
   return path.startsWith("/") ? { path } : path ? { url: path } : {};
 }
 
-function collapseRepeatedLeadingMountSegment(
-  pathname: string,
-  mountSegment?: string | null,
-): string {
-  const segments = pathname.split("/").filter(Boolean);
-  const firstSegment = segments[0];
-  const secondSegment = segments[1];
-  if (!firstSegment || !secondSegment) return pathname;
-  const first = firstSegment.toLowerCase();
-  const second = secondSegment.toLowerCase();
-  if (first !== second) return pathname;
-  if (mountSegment && first !== mountSegment.toLowerCase()) return pathname;
-  let start = 0;
-  while (start + 1 < segments.length) {
-    const current = segments[start];
-    const next = segments[start + 1];
-    if (!current || !next || current.toLowerCase() !== next.toLowerCase()) {
-      break;
-    }
-    start += 1;
-  }
-  return `/${segments.slice(start).join("/")}`;
-}
-
 export function workspaceAppDirectHref(
   app: WorkspaceAppHrefSource,
   targetPath: string,
 ): string | null {
-  const normalized = stripHostPageUrl(app);
-  const target = targetPath.trim();
-  if (!target || !target.startsWith("/") || target.startsWith("//")) {
-    return null;
-  }
-
-  let targetUrl: URL;
-  try {
-    targetUrl = new URL(target, "https://agent-native.invalid");
-  } catch {
-    // coercion-ok: invalid relative target input has no safe href.
-    return null;
-  }
-  const targetPathname = targetUrl.pathname || "/";
-
-  let absoluteBase: URL | null = null;
-  const rawUrl = normalized.url?.trim();
-  if (rawUrl) {
-    try {
-      const parsedBase = new URL(rawUrl);
-      if (parsedBase.protocol === "http:" || parsedBase.protocol === "https:") {
-        absoluteBase = parsedBase;
-      }
-      // coercion-ok: invalid app URLs use the mounted path fallback below.
-    } catch {
-      absoluteBase = null;
-    }
-  }
-
-  const mountedPath = normalized.path?.trim();
-  const normalizedMountedPath = mountedPath
-    ? `/${mountedPath.replace(/^[/\\]+/, "").split(/[?#]/, 1)[0]}`.replace(
-        /\/+$/,
-        "",
-      ) || "/"
-    : null;
-  const basePath = absoluteBase ? absoluteBase.pathname : normalizedMountedPath;
-  if (!basePath) return null;
-
-  const mountSegment =
-    normalizedMountedPath && normalizedMountedPath !== "/"
-      ? normalizedMountedPath.split("/").filter(Boolean)[0]
-      : basePath.split("/").filter(Boolean)[0];
-  const normalizedBasePath =
-    collapseRepeatedLeadingMountSegment(
-      basePath.replace(/\/+$/, "") || "/",
-      mountSegment,
-    ) || "/";
-  const cleanedTargetPathname = collapseRepeatedLeadingMountSegment(
-    targetPathname,
-    mountSegment,
+  const id = app.id?.trim() || "app";
+  const resolved = resolveWorkspaceLink(
+    {
+      apps: [{ id, path: app.path ?? null, url: app.url ?? null }],
+      fallbackOrigin: "same-origin",
+    },
+    { kind: "app-path", appId: id, path: targetPath.trim() },
   );
-  const lowerBasePath = normalizedBasePath.toLowerCase();
-  const lowerTargetPath = cleanedTargetPathname.toLowerCase();
-  const targetIsMountedPath =
-    normalizedBasePath !== "/" &&
-    (lowerTargetPath === lowerBasePath ||
-      lowerTargetPath.startsWith(`${lowerBasePath}/`));
-  const resolvedPath = targetIsMountedPath
-    ? cleanedTargetPathname === "/"
-      ? normalizedBasePath
-      : `${normalizedBasePath}${cleanedTargetPathname.slice(normalizedBasePath.length)}`
-    : normalizedBasePath === "/"
-      ? cleanedTargetPathname
-      : cleanedTargetPathname === "/"
-        ? normalizedBasePath
-        : `${normalizedBasePath}/${cleanedTargetPathname.replace(/^\/+/, "")}`;
-
-  if (absoluteBase) {
-    absoluteBase.pathname = resolvedPath;
-    if (target.includes("?")) absoluteBase.search = targetUrl.search;
-    if (target.includes("#")) absoluteBase.hash = targetUrl.hash;
-    return absoluteBase.toString();
-  }
-
-  return `${resolvedPath}${targetUrl.search}${targetUrl.hash}`;
+  return resolved.ok ? resolved.url : null;
 }
 
 export function isPendingBuilderHref(app: WorkspaceAppSummary): boolean {
