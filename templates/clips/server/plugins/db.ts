@@ -18,10 +18,6 @@ import {
   captureTablesMigration,
 } from "../lib/capture-tables-schema.js";
 import { orderMigrationsByVersion } from "../lib/migration-order.js";
-import {
-  addMissingRecordingCommentsToReviewKit,
-  type RecordingCommentCopyReport,
-} from "../lib/recording-comment-mirror.js";
 import { recordingMediaCleanupMigration } from "../lib/recording-media-cleanup-schema.js";
 import {
   uploadLeaseExpiry,
@@ -1507,7 +1503,7 @@ export const migrations = runMigrations(
       version: 109,
       name: "recording-comments-add-missing-to-review-kit",
       sql: {},
-      run: addMissingRecordingComments,
+      run: async () => {},
     },
     {
       version: 110,
@@ -1520,23 +1516,6 @@ export const migrations = runMigrations(
   ]),
   { table: "clips_migrations" },
 );
-
-async function addMissingRecordingComments(): Promise<MigrationRunResult> {
-  let report: RecordingCommentCopyReport;
-  try {
-    report = await addMissingRecordingCommentsToReviewKit();
-  } catch (error) {
-    console.error(
-      "[db] Couldn't copy recording comments to the review kit; it runs again on the next start:",
-      error instanceof Error ? error.message : error,
-    );
-    return deferMigration();
-  }
-  console.log(
-    `[db] Checked ${report.comments} comment(s) on ${report.recordings} recording(s); added ${report.added} the review kit lacked and linked ${report.linked} reply(ies) to their thread`,
-  );
-  if (report.failedRecordings.length > 0) return deferMigration();
-}
 
 async function syncWorkspacesToOrganizations(): Promise<MigrationRunResult> {
   const exec = getDbExec();
