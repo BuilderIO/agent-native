@@ -1495,6 +1495,10 @@ export default {
         "Cambios que aún no están en el código de la app: {{count}}.",
       stay: "Quedarme",
       discard: "Descartar",
+      turnTitle: "¿Compilar tus cambios antes de preguntar al agente?",
+      turnDescription:
+        "Cambios que aún no están en el código de la app: {{count}}.",
+      cancel: "Cancelar",
     },
     signUpToSave: "Registrarse",
     signUpToSaveDescription:

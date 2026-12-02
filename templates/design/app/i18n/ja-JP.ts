@@ -1490,6 +1490,9 @@ export default {
       switchDescription: "まだアプリのコードにない変更: {{count}} 件。",
       stay: "とどまる",
       discard: "破棄",
+      turnTitle: "エージェントに依頼する前に変更をビルドしますか？",
+      turnDescription: "アプリのコードにまだ入っていない変更: {{count}} 件。",
+      cancel: "キャンセル",
     },
     signUpToSave: "登録",
     signUpToSaveDescription:

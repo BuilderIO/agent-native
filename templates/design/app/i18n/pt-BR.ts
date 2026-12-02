@@ -1488,6 +1488,10 @@ export default {
         "Alterações que ainda não estão no código do app: {{count}}.",
       stay: "Ficar",
       discard: "Descartar",
+      turnTitle: "Executar o Build das alterações antes de falar com o agente?",
+      turnDescription:
+        "Alterações que ainda não estão no código do app: {{count}}.",
+      cancel: "Cancelar",
     },
     signUpToSave: "Criar conta",
     signUpToSaveDescription:

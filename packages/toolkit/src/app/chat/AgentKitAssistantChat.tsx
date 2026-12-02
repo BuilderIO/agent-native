@@ -79,6 +79,7 @@ import {
   fileUploadUrlForChatApi,
 } from "@agent-native/core/client/agentkit-chat/transport";
 import { agentNativePath } from "@agent-native/core/client/api-path";
+import { runBeforeAgentTurnGates } from "@agent-native/core/client/application-state";
 import {
   compareAndSetClientAppState,
   deleteClientAppState,
@@ -6427,6 +6428,7 @@ function AgentKitComposerSurface({
           contextButtonTooltipDisabled={fileStoragePromptOpen}
           onAttachmentError={setComposerError}
           onAttachmentsChange={props.onComposerAttachmentsChange}
+          onBeforeSubmit={runBeforeAgentTurnGates}
           onSubmit={submitComposer}
           composerRef={composerRef}
           stopButton={stopButton}

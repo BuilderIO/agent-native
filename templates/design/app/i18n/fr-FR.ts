@@ -1498,6 +1498,10 @@ export default {
         "Modifications pas encore dans le code de l'app : {{count}}.",
       stay: "Rester",
       discard: "Annuler les modifications",
+      turnTitle: "Construire vos modifications avant de solliciter l'agent ?",
+      turnDescription:
+        "Modifications pas encore dans le code de l'app : {{count}}.",
+      cancel: "Annuler",
     },
     signUpToSave: "S'inscrire",
     signUpToSaveDescription:

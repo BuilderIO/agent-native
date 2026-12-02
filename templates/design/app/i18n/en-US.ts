@@ -1407,6 +1407,9 @@ export default {
       switchDescription: "Changes not in the app's code yet: {{count}}.",
       stay: "Stay",
       discard: "Discard",
+      turnTitle: "Build your changes before asking the agent?",
+      turnDescription: "Changes not in the app's code yet: {{count}}.",
+      cancel: "Cancel",
     },
     signUpToSave: "Sign up",
     signUpToSaveDescription:

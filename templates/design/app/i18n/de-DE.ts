@@ -1504,6 +1504,10 @@ export default {
         "Änderungen, die noch nicht im Code der App sind: {{count}}.",
       stay: "Bleiben",
       discard: "Verwerfen",
+      turnTitle: "Änderungen bauen, bevor du den Agenten fragst?",
+      turnDescription:
+        "Änderungen, die noch nicht im Code der App sind: {{count}}.",
+      cancel: "Abbrechen",
     },
     signUpToSave: "Registrieren",
     signUpToSaveDescription:

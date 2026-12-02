@@ -1454,6 +1454,9 @@ export default {
       switchDescription: "التغييرات التي ليست في كود التطبيق بعد: {{count}}.",
       stay: "البقاء",
       discard: "تجاهل",
+      turnTitle: "هل تريد بناء تغييراتك قبل سؤال الوكيل؟",
+      turnDescription: "تغييرات ليست في كود التطبيق بعد: {{count}}.",
+      cancel: "إلغاء",
     },
     signUpToSave: "سجل",
     signUpToSaveDescription:

@@ -713,6 +713,7 @@ vi.mock("./agentkit-chat/parity-renderers.js", () => ({
 }));
 
 vi.mock("@agent-native/core/client/application-state", () => ({
+  runBeforeAgentTurnGates: vi.fn(async () => true),
   compareAndSetClientAppState: vi.fn(
     async (key: string, expected: unknown, next: unknown) => {
       const current = chatMocks.appState.get(key) ?? null;
@@ -985,6 +986,7 @@ import {
 import {
   deleteClientAppState,
   readClientAppState,
+  runBeforeAgentTurnGates,
 } from "@agent-native/core/client/application-state";
 
 import { AgentKitActionWidget } from "./agentkit-chat/action-widget.js";
@@ -5054,7 +5056,9 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(
       container.querySelector('[data-testid="provider-preflight-pending"]'),
     ).toBeNull();
-    expect(chatMocks.composerProps.onBeforeSubmit).toBeUndefined();
+    expect(chatMocks.composerProps.onBeforeSubmit).toBe(
+      runBeforeAgentTurnGates,
+    );
   });
 
   it("keeps the composer editable and attaches one setup card after confirmed missing status", async () => {
@@ -5104,7 +5108,9 @@ describe("AgentKitAssistantChat host behavior", () => {
 
     expect(chatMocks.composerProps.disabled).toBe(false);
     expect(chatMocks.composerProps.submissionDisabled).toBe(true);
-    expect(chatMocks.composerProps.onBeforeSubmit).toBeUndefined();
+    expect(chatMocks.composerProps.onBeforeSubmit).toBe(
+      runBeforeAgentTurnGates,
+    );
     expect(chatMocks.control.sendMessage).not.toHaveBeenCalled();
   });
 

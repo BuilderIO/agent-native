@@ -70,6 +70,8 @@ export {
 
 export {
   registerBeforeAgentTurnFlush,
+  registerBeforeAgentTurnGate,
+  runBeforeAgentTurnGates,
   registerBeforeAgentTurnStateKeys,
   flushClientAppStateBeforeAgentTurn,
 } from "../application-state.js";
