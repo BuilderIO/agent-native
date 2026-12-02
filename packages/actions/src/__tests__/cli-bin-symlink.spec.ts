@@ -3,27 +3,59 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
+import { build, type Options } from "tsup";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 const packageRoot = path.resolve(import.meta.dirname, "../..");
-const builtCli = path.join(packageRoot, "dist/cli.js");
-const builtIndex = path.join(packageRoot, "dist/index.js");
-const tsupBin = path.join(packageRoot, "node_modules/tsup/dist/cli-default.js");
 
 const tmpDirs: string[] = [];
 
-// The published `bin` entries point at dist/cli.js, so the shipped behavior
-// only exists after a build. Build with the package's own tsup config so the
-// test never runs against a stale or missing dist.
-beforeAll(() => {
-  const build = spawnSync(process.execPath, [tsupBin], {
-    cwd: packageRoot,
-    encoding: "utf8",
+function makeTempDir(prefix: string): string {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), prefix));
+  tmpDirs.push(dir);
+  return dir;
+}
+
+let builtCli = "";
+
+// The published `bin` entries point at the bundled CLI, so the shipped behavior
+// only exists after a build. Build the CLI entry from the package's own tsup
+// config into a temp dir, from tracked source every run, never touching dist.
+beforeAll(async () => {
+  const configPath = path.join(packageRoot, "tsup.config.ts");
+  const loaded = (await import(configPath)) as { default: Options[] };
+  const cliConfig = loaded.default.find(
+    (item) =>
+      typeof item.entry === "object" &&
+      !Array.isArray(item.entry) &&
+      "cli" in item.entry,
+  );
+  if (!cliConfig) {
+    throw new Error(`No CLI entry found in ${configPath}`);
+  }
+
+  // The bundle leaves jiti, zod, and the MCP server external, so the temp
+  // build dir must resolve them like an installed package would.
+  const buildRoot = makeTempDir("an-cli-build-");
+  fs.symlinkSync(
+    path.join(packageRoot, "node_modules"),
+    path.join(buildRoot, "node_modules"),
+    "dir",
+  );
+  const outDir = path.join(buildRoot, "dist");
+  await build({
+    ...cliConfig,
+    entry: { cli: path.join(packageRoot, "src/cli.ts") },
+    tsconfig: path.join(packageRoot, "tsconfig.json"),
+    config: false,
+    outDir,
+    clean: false,
+    silent: true,
   });
-  if (build.status !== 0 || !fs.existsSync(builtCli)) {
-    throw new Error(
-      `Building @agent-native/actions failed (exit ${build.status}):\n${build.stdout}\n${build.stderr}`,
-    );
+
+  builtCli = path.join(outDir, "cli.js");
+  if (!fs.existsSync(builtCli)) {
+    throw new Error(`tsup did not emit ${builtCli}`);
   }
 }, 180_000);
 
@@ -32,17 +64,16 @@ afterAll(() => {
 });
 
 function makeProject(): string {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "an-cli-bin-"));
-  tmpDirs.push(dir);
+  const dir = makeTempDir("an-cli-bin-");
   fs.mkdirSync(path.join(dir, "actions"), { recursive: true });
   fs.writeFileSync(
     path.join(dir, "actions/hello.ts"),
     [
-      `import { defineAction } from ${JSON.stringify(builtIndex)};`,
-      "export default defineAction({",
+      "export default {",
+      "  __agentNativeAction: true,",
       '  description: "Say hello",',
       '  run: async () => ({ greeting: "hello" }),',
-      "});",
+      "};",
       "",
     ].join("\n"),
   );

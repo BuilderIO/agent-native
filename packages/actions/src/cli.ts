@@ -692,15 +692,23 @@ export async function runActionCli(argv: readonly string[]): Promise<number> {
 // Package managers expose the bin as a symlink; Node keeps that path in argv[1]
 // but resolves import.meta.url to the real file, so compare real paths.
 function isDirectExecutionPath(entry: string): boolean {
-  let entryReal: string;
   try {
-    entryReal = fs.realpathSync(entry);
+    return (
+      fs.realpathSync(entry) === fs.realpathSync(fileURLToPath(import.meta.url))
+    );
   } catch (error) {
-    // `node -e ... <arg>` leaves a non-path in argv[1]; it cannot be this file.
-    if ((error as NodeJS.ErrnoException).code === "ENOENT") return false;
+    // `node -e ... <arg>` leaves a non-path in argv[1], and a bundled or
+    // virtual module has no file behind import.meta.url; neither is a bin run.
+    const code = (error as NodeJS.ErrnoException).code;
+    if (
+      code === "ENOENT" ||
+      code === "ENOTDIR" ||
+      code === "ERR_INVALID_URL_SCHEME"
+    ) {
+      return false;
+    }
     throw error;
   }
-  return entryReal === fs.realpathSync(fileURLToPath(import.meta.url));
 }
 
 const isDirectExecution =
