@@ -997,6 +997,21 @@ export default function Index() {
               error instanceof Error && error.message
                 ? error.message
                 : String(error);
+            if (
+              (error as { errorCode?: unknown } | null)?.errorCode ===
+              "app_limit_reached"
+            ) {
+              sendToDesignAgentChat({
+                message: prompt,
+                context:
+                  `Design ${id} could not start its app: ${message} ` +
+                  `Offer to delete one of the user's older apps (list-designs, ` +
+                  `then delete-design once they pick one), and only then ` +
+                  `retry create-builder-app.`,
+                submit: true,
+              });
+              return;
+            }
             sendToDesignAgentChat({
               message: prompt,
               context:

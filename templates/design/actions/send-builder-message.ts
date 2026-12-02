@@ -79,7 +79,7 @@ export default defineAction({
         projectId: fusionApp.projectId,
         branchName: fusionApp.branchName,
         prompt,
-        userEmail: ownerEmail ?? undefined,
+        ...(ownerEmail ? { userEmail: ownerEmail } : {}),
         fireAndForget: false,
         timeoutMs: 15 * 60_000,
         onEvent: feed.onEvent,
