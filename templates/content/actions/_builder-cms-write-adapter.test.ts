@@ -1715,6 +1715,35 @@ describe("Builder CMS write adapter plan", () => {
     });
   });
 
+  it("names why a body diff could not become Builder blocks", () => {
+    const plan = buildBuilderCmsExecutionPlan({
+      source: source(true, BUILDER_CMS_SAFE_WRITE_MODEL),
+      changeSet: {
+        ...approvedChangeSet(),
+        kind: "body_update",
+        fieldChanges: [],
+        bodyChange: {
+          summary: "Body changed",
+          currentExcerpt: "Old",
+          proposedExcerpt: "New",
+          warnings: ["Unsupported Builder table attribute: table.header-row."],
+        },
+      },
+      pushModeConfirmation: "autosave",
+    });
+
+    expect(plan).toMatchObject({
+      state: "blocked",
+      payload: {
+        safety: {
+          blockers: expect.arrayContaining([
+            "Builder body diff could not be converted to Builder blocks: Unsupported Builder table attribute: table.header-row.",
+          ]),
+        },
+      },
+    });
+  });
+
   it("requires approved outbound changes", () => {
     expect(() =>
       buildBuilderCmsExecutionPlan({
