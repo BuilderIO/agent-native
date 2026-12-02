@@ -49,6 +49,7 @@ export interface DesignReviewAnchor {
   worldRegion?: ReviewAnchorWorldRegion;
   canvasPoint?: ReviewCanvasPoint;
   sourceAnchor?: SourceAnchor;
+  captureRunId?: string;
 }
 
 export interface ResolvedReviewAnchor {
@@ -168,6 +169,8 @@ export function parseReviewAnchor(value: unknown): DesignReviewAnchor | null {
       ? (record.canvasPoint as Record<string, unknown>)
       : null;
   const sourceAnchor = parseSourceAnchor(record.sourceAnchor);
+  const captureRunId =
+    typeof record.captureRunId === "string" ? record.captureRunId.trim() : "";
   const canvasX = canvasPointRecord?.x;
   const canvasY = canvasPointRecord?.y;
   const canvasPoint =
@@ -188,6 +191,7 @@ export function parseReviewAnchor(value: unknown): DesignReviewAnchor | null {
     ...(worldRegion ? { worldRegion } : {}),
     ...(canvasPoint ? { canvasPoint } : {}),
     ...(sourceAnchor ? { sourceAnchor } : {}),
+    ...(sourceAnchor && captureRunId ? { captureRunId } : {}),
   };
 }
 

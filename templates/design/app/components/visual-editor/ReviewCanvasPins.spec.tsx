@@ -33,6 +33,7 @@ const mocks = vi.hoisted(() => ({
   unreadMutate: vi.fn(),
   updateMutate: vi.fn(),
   deleteMutate: vi.fn(),
+  appRuns: { runs: [{ id: "run-9", finishedAt: "2026-12-02T10:00:00Z" }] },
   callAction: vi.fn().mockResolvedValue({ cancelled: true }),
   setClientAppState: vi.fn().mockResolvedValue(undefined),
   sendToAgent: vi.fn().mockResolvedValue({ delivered: true }),
@@ -127,6 +128,13 @@ function makeReply(overrides: Partial<ReviewComment> = {}): ReviewComment {
 vi.mock("@agent-native/core/client/hooks", () => ({
   callAction: mocks.callAction,
   setClientAppState: mocks.setClientAppState,
+  useActionQuery: (
+    _name: string,
+    _params: unknown,
+    options?: { enabled?: boolean },
+  ) => ({
+    data: options?.enabled ? mocks.appRuns : undefined,
+  }),
   useAvatarUrl: () => null,
   useSession: () => ({ session: mocks.session }),
 }));
@@ -3797,6 +3805,9 @@ describe("ReviewCanvasPins persisted thread popover", () => {
           ? { file: "app/routes/home.tsx", line: 12, column: 4 }
           : undefined,
       );
+      expect(anchor?.captureRunId).toBe(
+        recordSourceAnchors ? "run-9" : undefined,
+      );
       mocks.createMutate.mock.calls[0]?.[1]?.onSuccess?.(comment);
       expect(reported).toHaveBeenCalledWith(
         recordSourceAnchors ? "interact" : "design",
@@ -3805,6 +3816,7 @@ describe("ReviewCanvasPins persisted thread popover", () => {
   );
 
   describe("pins placed in Interact", () => {
+    afterEach(() => vi.useRealTimers());
     const location = { file: "app/routes/home.tsx", line: 12, column: 4 };
     const interactPin = (overrides: Record<string, unknown> = {}) => ({
       ...comment,
@@ -3840,6 +3852,54 @@ describe("ReviewCanvasPins persisted thread popover", () => {
     const pins = () => document.querySelectorAll("[data-review-pin]").length;
     const hidden = () =>
       document.querySelector("[data-review-hidden-pins]")?.textContent;
+
+    it.each([
+      [
+        "finds one element there",
+        { "app/routes/home.tsx:12:4": "capture-live" },
+        1,
+      ],
+      ["finds none", {}, 0],
+    ])(
+      "shows a pin placed on a frame at the same line of code only when the app %s",
+      async (_name, nodes, shown) => {
+        vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+        const { fromFrame, requests } = crossOriginFrame();
+        reviewComments = [{ ...interactPin(), targetId: "frame-1" }];
+        await act(async () => {
+          root.render(
+            <ReviewCanvasPins
+              active={false}
+              onClose={vi.fn()}
+              canvasSelector=".review-test-canvas"
+              resourceType="design"
+              resourceId="design-1"
+              targetId="interact-screen"
+              canPost
+              canResolve
+              recordSourceAnchors
+            />,
+          );
+        });
+        expect(pins()).toBe(0);
+        await act(async () => {
+          await vi.advanceTimersByTimeAsync(450);
+        });
+        const request = itemAt(
+          requests("agent-native:review-source-nodes"),
+          -1,
+        );
+        expect(request?.anchors).toEqual([location]);
+        await act(async () => {
+          fromFrame({
+            type: "agent-native:review-source-nodes-result",
+            correlationId: request?.correlationId,
+            nodes,
+          });
+        });
+        expect(pins()).toBe(shown);
+      },
+    );
 
     it("shows the pin on the frame's element from the same line of code", async () => {
       reviewComments = [interactPin()];

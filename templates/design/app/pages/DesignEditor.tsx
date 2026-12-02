@@ -10,7 +10,10 @@ import {
 } from "@/components/design/design-canvas/linked-stylesheets";
 import { useContainHorizontalOverscroll } from "@/hooks/use-contain-horizontal-overscroll";
 import { trackAppEventRelay } from "@/lib/app-events";
-import { FramePinSourcesContext } from "@/lib/frame-pin-sources";
+import {
+  FramePinRunIdsContext,
+  FramePinSourcesContext,
+} from "@/lib/frame-pin-sources";
 import { ReviewAgentProvider } from "@/lib/review-agent/review-agent-context";
 import { useReviewAgentRequests } from "@/lib/review-agent/use-review-agent-requests";
 import {
@@ -47,6 +50,7 @@ import { useEditorPreviewCache } from "./design-editor/use-editor-preview-cache"
 import { usePendingChanges } from "./design-editor/use-pending-changes";
 
 const NO_FRAME_ELEMENTS = {};
+const NO_FRAME_RUN_IDS = {};
 
 export default function DesignEditorRoute() {
   const { id } = useParams<{ id: string }>();
@@ -364,9 +368,13 @@ function DesignEditor() {
         <FramePinSourcesContext.Provider
           value={pendingChanges.elementsByFrame ?? NO_FRAME_ELEMENTS}
         >
-          <ReviewCommentEventContext.Provider value={reportReviewComment}>
-            {view}
-          </ReviewCommentEventContext.Provider>
+          <FramePinRunIdsContext.Provider
+            value={pendingChanges.captureRunIdByFrame ?? NO_FRAME_RUN_IDS}
+          >
+            <ReviewCommentEventContext.Provider value={reportReviewComment}>
+              {view}
+            </ReviewCommentEventContext.Provider>
+          </FramePinRunIdsContext.Provider>
         </FramePinSourcesContext.Provider>
       </ReviewAgentProvider>
     </DesignStylesheetsContext.Provider>

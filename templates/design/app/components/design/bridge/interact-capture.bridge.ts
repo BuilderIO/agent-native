@@ -373,6 +373,34 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     return found;
   }
 
+  function locationKey(at: SourceAnchor): string {
+    return at.file + ":" + at.line + ":" + at.column;
+  }
+
+  async function nodesAtSourceKeys(
+    wanted: Set<string>,
+  ): Promise<Record<string, string>> {
+    var elements = new Map<string, Element>();
+    var all = Array.from(document.body.querySelectorAll("*")).slice(0, 3000);
+    all.forEach(function (el, index) {
+      if (!isOverlay(el)) elements.set(String(index), el);
+    });
+    var found = await codeLocations(elements);
+    var matches = new Map<string, Element[]>();
+    Object.entries(found).forEach(function ([index, entry]) {
+      var key = locationKey(entry.anchor);
+      var el = elements.get(index);
+      if (!el || !wanted.has(key)) return;
+      matches.set(key, (matches.get(key) ?? []).concat(el));
+    });
+    var nodes: Record<string, string> = {};
+    matches.forEach(function (list, key) {
+      var only = itemAt(list, 0);
+      if (list.length === 1 && only) nodes[key] = nodeIdFor(only);
+    });
+    return nodes;
+  }
+
   function answerReview(data: Record<string, unknown>): void {
     var correlationId = data.correlationId;
     if (typeof correlationId !== "string" || !correlationId) return;
@@ -414,6 +442,30 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
         correlationId: correlationId,
         selectorStatus: resolution.status,
         rect: boxOf(element),
+      });
+      return;
+    }
+    if (data.type === "agent-native:review-source-nodes") {
+      var wanted = new Set<string>();
+      (Array.isArray(data.anchors) ? data.anchors : [])
+        .slice(0, 200)
+        .forEach(function (value: unknown) {
+          var at = value as Partial<SourceAnchor> | null;
+          if (
+            at &&
+            typeof at.file === "string" &&
+            Number.isInteger(at.line) &&
+            Number.isInteger(at.column)
+          ) {
+            wanted.add(locationKey(at as SourceAnchor));
+          }
+        });
+      void nodesAtSourceKeys(wanted).then(function (nodes) {
+        postReviewReply({
+          type: "agent-native:review-source-nodes-result",
+          correlationId: correlationId,
+          nodes: nodes,
+        });
       });
       return;
     }

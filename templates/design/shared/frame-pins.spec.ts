@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { anchorOnFrame, indexFrameElements } from "./frame-pins.js";
+import {
+  anchorOnFrame,
+  anchorOnLiveNode,
+  indexFrameElements,
+  recordPinCode,
+} from "./frame-pins.js";
 
 const at = (line: number, column = 4, file = "app/routes/home.tsx") => ({
   file,
@@ -47,5 +52,40 @@ describe("anchorOnFrame", () => {
     expect(anchorOnFrame(pin("b"), shared).status).toBe("missing");
     const repeated = indexFrameElements({ a: { anchor: at(12), copies: 3 } });
     expect(anchorOnFrame(pin("capture-1"), repeated).status).toBe("missing");
+  });
+});
+
+describe("anchorOnLiveNode", () => {
+  it("places a pin on the app's element for its line of code, and not without one", () => {
+    const nodes = { "app/routes/home.tsx:12:4": "capture-live" };
+    expect(anchorOnLiveNode(pin("card"), nodes)).toMatchObject({
+      nodeId: "capture-live",
+      relativePoint: { xPct: 50, yPct: 50 },
+    });
+    expect(anchorOnLiveNode(pin("card", at(99)), nodes)).toBeNull();
+    expect(
+      anchorOnLiveNode({ ...pin("card"), sourceAnchor: undefined }, nodes),
+    ).toBeNull();
+  });
+});
+
+describe("recordPinCode", () => {
+  const elements = {
+    card: { anchor: at(12) },
+    row: { anchor: at(30), copies: 3 },
+  };
+  it("records a frame element's code location and the run it was captured after", () => {
+    const { sourceAnchor, ...bare } = pin("card");
+    expect(recordPinCode(bare as never, elements, "run-1")).toMatchObject({
+      sourceAnchor: at(12),
+      captureRunId: "run-1",
+    });
+  });
+
+  it("leaves a pin on one of several copies without a location", () => {
+    const { sourceAnchor, ...bare } = pin("row");
+    expect(recordPinCode(bare as never, elements, "run-1")).not.toHaveProperty(
+      "sourceAnchor",
+    );
   });
 });

@@ -3,7 +3,7 @@ import {
   useActionQuery,
 } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
-import { APP_RUN_ACTIONS } from "@shared/app-run-actions";
+import { APP_RUN_ACTIONS, APP_RUNS_SHOWN } from "@shared/app-run-actions";
 import {
   IconArrowBackUp,
   IconGitMerge,
@@ -71,14 +71,13 @@ interface AppRunsResult {
 
 const POLL_MS = 10000;
 const RUNNING_POLL_MS = 3000;
-const SHOWN_RUNS = 5;
 
 export function FusionAppRunsMenu({ designId }: { designId: string }) {
   const t = useT();
   const [confirmDiscard, setConfirmDiscard] = useState(false);
   const { data } = useActionQuery<AppRunsResult>(
     APP_RUN_ACTIONS.list,
-    { designId, limit: SHOWN_RUNS },
+    { designId, limit: APP_RUNS_SHOWN },
     {
       refetchInterval: (query) =>
         query.state.data?.runs[0]?.outcome === "running"
