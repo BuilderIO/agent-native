@@ -223,8 +223,9 @@ function relativeFramePositions({
 
 /**
  * Uploads a rendered .fig's embedded images to file storage. Each upload is
- * held until `finalize` releases it or `cleanup` deletes it, so a failed
- * import or attachment leaves no orphaned images behind.
+ * staged until `finalize` releases it on a successful import, or rollback
+ * `cleanup` explicitly deletes it. An upload whose delete cleanup is never
+ * sent is retained once its staged receipt expires.
  */
 export function browserImageUploader(
   importId: string,

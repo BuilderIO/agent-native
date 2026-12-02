@@ -2,4 +2,4 @@
 "@agent-native/core": patch
 ---
 
-Keep idempotent `upload-image` uploads available when their staged receipt expires; only an explicit `cleanup: "delete"` removes the uploaded image.
+Retain the uploaded image when an idempotent `upload-image` staged receipt expires, instead of deleting it.
