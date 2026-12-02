@@ -347,6 +347,7 @@ export const designAppRuns = table(
     summary: text("summary"),
     changedFiles: jsonb("changed_files").$type<string[]>(),
     buildBatchId: text("build_batch_id"),
+    undoesRunId: text("undoes_run_id"),
   },
   (row) => [
     index("design_app_runs_design_idx").on(row.designId, row.startedAt),

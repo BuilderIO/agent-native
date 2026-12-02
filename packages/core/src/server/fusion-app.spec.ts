@@ -15,6 +15,7 @@ vi.mock("./builder-browser.js", () => ({
 }));
 
 import {
+  abortFusionBranchRun,
   archiveFusionBranch,
   createFusionBranch,
   createFusionPreviewBranch,
@@ -686,5 +687,52 @@ describe("Fusion project and draft lifecycle", () => {
     expect(new URL(String(deleteUrl)).pathname).toBe("/projects");
     expect(deleteInit?.method).toBe("DELETE");
     expect(JSON.parse(String(deleteInit?.body))).toEqual({ projectId: "p1" });
+  });
+});
+
+describe("abortFusionBranchRun", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    resolveBuilderRequestAuthorizationMock.mockResolvedValue({
+      token: "<OAUTH_TOKEN_EXAMPLE>",
+      authorization: "Bearer <OAUTH_TOKEN_EXAMPLE>",
+      source: "oauth",
+      oauthScope: "user",
+    });
+    vi.stubGlobal("fetch", vi.fn());
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("reports whether a turn was stopped and why not", async () => {
+    vi.mocked(fetch)
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ aborted: true }), { status: 200 }),
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            aborted: false,
+            reason: "Container is not running",
+          }),
+          { status: 200 },
+        ),
+      );
+    const ref = { projectId: "p", branchName: "dev" };
+    await expect(abortFusionBranchRun(ref)).resolves.toEqual({ aborted: true });
+    await expect(abortFusionBranchRun(ref)).resolves.toEqual({
+      aborted: false,
+      reason: "Container is not running",
+    });
+    expect(String(fetchCall(0)[0])).toContain("/projects/branch/abort");
+  });
+
+  it("throws when Fusion refuses", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(new Response("{}", { status: 500 }));
+    await expect(
+      abortFusionBranchRun({ projectId: "p", branchName: "dev" }),
+    ).rejects.toThrow();
   });
 });

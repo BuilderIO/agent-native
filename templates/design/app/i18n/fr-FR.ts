@@ -908,6 +908,30 @@ export default {
       bottomRight: "En bas à droite",
     },
   },
+  appRuns: {
+    title: "Tours de l'agent",
+    stop: "Arrêter",
+    merge: "Fusionner dans main",
+    discard: "Abandonner le brouillon",
+    discardWarning:
+      "Les modifications non fusionnées du brouillon sont perdues et un nouveau brouillon repart de main.",
+    cancel: "Annuler",
+    broken:
+      "L'application ne fonctionne plus. Rejeter la dernière modification",
+    reject: "Rejeter",
+    undo: "Demander à l'agent d'annuler ceci",
+    merged: "Fusionné dans main",
+    discarded: "Brouillon abandonné",
+    running: "En cours",
+    completed: "Terminé",
+    failed: "Échec",
+    unconfirmed: "Non confirmé",
+    stopped: "Arrêté",
+    kindPrompt: "Premier prompt",
+    kindBuild: "Build",
+    kindInteractChat: "Chat Interact",
+    kindReject: "Annuler",
+  },
   designEditor: {
     standaloneHtmlDescription:
       "Un fichier HTML ; les ressources externes peuvent nécessiter une connexion.",

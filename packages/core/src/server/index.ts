@@ -935,6 +935,7 @@ export {
   getFusionDeploys,
   createFusionProject,
   createFusionBranch,
+  abortFusionBranchRun,
   createFusionPreviewBranch,
   archiveFusionBranch,
   mergeFusionBranch,

@@ -722,6 +722,11 @@ CREATE INDEX IF NOT EXISTS design_motion_bridge_receipt_challenges_chain_idx
     CREATE INDEX IF NOT EXISTS design_frame_captures_frame_idx ON design_frame_captures (design_id, frame_id, captured_at)`,
   },
   {
+    version: 57,
+    name: "design-app-runs-undoes-run",
+    sql: `ALTER TABLE design_app_runs ADD COLUMN IF NOT EXISTS undoes_run_id TEXT`,
+  },
+  {
     version: 58,
     name: "design-app-previews",
     sql: `CREATE TABLE IF NOT EXISTS design_app_previews (

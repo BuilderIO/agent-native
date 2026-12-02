@@ -8,6 +8,7 @@ import { z } from "zod";
 
 import { schema } from "../server/db/index.js";
 import { requireAnStudio } from "../server/lib/an-studio.js";
+import { assertNoRunningAppRun } from "../server/lib/app-runs.js";
 import { mutateDesignData } from "../server/lib/design-data-mutation.js";
 import "../server/db/index.js";
 import { isFullAppBuildingEnabled } from "../server/lib/full-app-lab.js";
@@ -44,6 +45,7 @@ export default defineAction({
     }
     await requireAnStudio();
     const access = await assertAccess("design", designId, "editor");
+    await assertNoRunningAppRun(designId);
     const design = access.resource as typeof schema.designs.$inferSelect;
     const fusionApp = readFusionApp(design.data);
     if (!fusionApp?.draftBranchId) {
