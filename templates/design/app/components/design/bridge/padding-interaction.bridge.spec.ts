@@ -96,7 +96,8 @@ describe("padding interaction bridge", () => {
       await deepSelectAt(page, 320, 230);
       const margin = page.locator('[data-spacing-key="margin:bottom"]');
       await margin.waitFor();
-      const box = (await margin.boundingBox())!;
+      const box = await margin.boundingBox();
+      if (!box) throw new Error("Missing bottom margin handle");
       const point = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
       expect(
         await page.evaluate(
