@@ -57,6 +57,7 @@ interface UploadReceipt extends Record<string, unknown> {
   expiresAt: number;
   reservationId?: string;
   leaseExpiresAt?: number;
+  deleteRequested?: boolean;
   ownerEmail?: string;
   orgId?: string;
 }
@@ -73,6 +74,8 @@ function parseUploadReceipt(value: Record<string, unknown>): UploadReceipt {
     (value.url !== undefined && typeof value.url !== "string") ||
     (value.provider !== undefined && typeof value.provider !== "string") ||
     (value.id !== undefined && typeof value.id !== "string") ||
+    (value.deleteRequested !== undefined &&
+      typeof value.deleteRequested !== "boolean") ||
     (value.expiresAt !== undefined &&
       (typeof value.expiresAt !== "number" ||
         !Number.isFinite(value.expiresAt)))
@@ -108,6 +111,7 @@ function parseUploadReceipt(value: Record<string, unknown>): UploadReceipt {
     ...(typeof value.leaseExpiresAt === "number"
       ? { leaseExpiresAt: value.leaseExpiresAt }
       : {}),
+    ...(value.deleteRequested === true ? { deleteRequested: true } : {}),
     ...(typeof value.ownerEmail === "string"
       ? { ownerEmail: value.ownerEmail }
       : {}),
@@ -243,6 +247,51 @@ async function cleanupUnrecordedUpload(
   throw new Error("Image upload cleanup failed: the provider kept the object.");
 }
 
+// An explicit delete arrived while the upload was in flight and its staging
+// write lost to the marked pending receipt. Always fails with a typed 409,
+// except it returns "lost" when the marked receipt changed under us so the
+// caller can fall back to its generic path.
+async function failUploadDeletedInFlight(
+  key: string,
+  marked: Record<string, unknown>,
+  uploaded: UploadReceipt & { url: string; provider: string },
+): Promise<"lost"> {
+  const leaseExpiresAt = Date.now() + UPLOAD_RECEIPT_DELETE_LEASE_MS;
+  const deleting: UploadReceipt = {
+    ...uploaded,
+    status: "deleting",
+    expiresAt: leaseExpiresAt,
+    leaseExpiresAt,
+  };
+  if (!(await compareAndSetAppState(key, marked, deleting))) return "lost";
+
+  let deleted = false;
+  try {
+    deleted = await deleteReceiptProviderObject(deleting);
+  } catch (error) {
+    console.error(
+      "[file-upload] Failed to delete an upload deleted in flight:",
+      error,
+    );
+  }
+  if (deleted) {
+    await compareAndSetAppState(key, deleting, null);
+    fail("Image upload was deleted before the upload result returned.", {
+      statusCode: 409,
+    });
+  }
+  const retryAt = Date.now() + UPLOAD_RECEIPT_RETRY_DELAY_MS;
+  await compareAndSetAppState(key, deleting, {
+    ...deleting,
+    expiresAt: retryAt,
+    leaseExpiresAt: retryAt,
+  });
+  fail(
+    "Image upload was deleted before the upload result returned, but the provider delete is still queued for retry.",
+    { statusCode: 409 },
+  );
+}
+
 async function settleUploadReceipt(
   idempotencyKey: string,
   cleanup: "delete" | "release",
@@ -273,6 +322,17 @@ async function settleUploadReceipt(
 
     if (receipt.status === "pending") {
       if (receipt.expiresAt > Date.now()) {
+        if (receipt.deleteRequested) return { idempotencyKey, deleted: false };
+        // Record the intent so the in-flight upload deletes its object instead
+        // of staging it.
+        if (
+          !(await compareAndSetAppState(key, stored, {
+            ...receipt,
+            deleteRequested: true,
+          }))
+        ) {
+          continue;
+        }
         return { idempotencyKey, deleted: false };
       }
       const released = await compareAndSetAppState(key, stored, null);
@@ -741,6 +801,17 @@ export default defineAction({
           const current = await readAppState(uploadReceiptKey(idempotencyKey));
           if (current) {
             const existing = parseUploadReceipt(current);
+            if (
+              existing.status === "pending" &&
+              existing.deleteRequested &&
+              existing.reservationId === pendingReceipt.reservationId
+            ) {
+              await failUploadDeletedInFlight(
+                uploadReceiptKey(idempotencyKey),
+                current,
+                unrecordedReceipt,
+              );
+            }
             if (receiptHasProviderData(existing)) {
               await cleanupUnrecordedUpload(unrecordedReceipt);
               return {

@@ -221,6 +221,101 @@ describe("upload-image idempotency receipts", () => {
     );
   });
 
+  it("records delete intent on a live pending receipt without deleting anything", async () => {
+    mocks.readAppState.mockResolvedValue({
+      expiresAt: Date.now() + 60_000,
+      filename: "figma-image.png",
+      reservationId: "reservation-1",
+      status: "pending",
+    });
+
+    await expect(
+      action.run({
+        cleanup: "delete",
+        idempotencyKey: "fig-import:image-1",
+      }),
+    ).resolves.toEqual({ idempotencyKey: "fig-import:image-1", deleted: false });
+
+    expect(mocks.compareAndSetAppState).toHaveBeenCalledWith(
+      "file-upload-receipt:fig-import:image-1",
+      expect.objectContaining({ status: "pending" }),
+      expect.objectContaining({
+        status: "pending",
+        reservationId: "reservation-1",
+        deleteRequested: true,
+      }),
+    );
+    expect(mocks.deleteUploadedFile).not.toHaveBeenCalled();
+  });
+
+  describe("when delete was requested while the upload was in flight", () => {
+    const key = "file-upload-receipt:fig-import:image-1";
+
+    function markPendingAfterReservation() {
+      mocks.readAppState.mockReset().mockImplementation(async () => {
+        const reserved = mocks.compareAndSetAppState.mock.calls[0]?.[2];
+        return reserved ? { ...reserved, deleteRequested: true } : null;
+      });
+      mocks.compareAndSetAppState
+        .mockReset()
+        .mockResolvedValueOnce(true)
+        .mockResolvedValueOnce(false)
+        .mockResolvedValue(true);
+    }
+
+    it("deletes the uploaded object and rejects instead of returning its URL", async () => {
+      markPendingAfterReservation();
+      mocks.deleteUploadedFile.mockResolvedValue(true);
+
+      await expect(action.run(uploadArgs)).rejects.toMatchObject({
+        statusCode: 409,
+        message:
+          "Image upload was deleted before the upload result returned.",
+      });
+
+      expect(mocks.deleteUploadedFile).toHaveBeenCalledWith("builder", {
+        id: "asset-1",
+        url: "https://cdn.builder.io/asset-1.png",
+      });
+      expect(mocks.compareAndSetAppState).toHaveBeenCalledWith(
+        key,
+        expect.objectContaining({ status: "pending", deleteRequested: true }),
+        expect.objectContaining({ status: "deleting", id: "asset-1" }),
+      );
+      expect(mocks.compareAndSetAppState).toHaveBeenCalledWith(
+        key,
+        expect.objectContaining({ status: "deleting" }),
+        null,
+      );
+    });
+
+    it("keeps a retryable deleting receipt and rejects when the provider delete fails", async () => {
+      markPendingAfterReservation();
+      mocks.deleteUploadedFile.mockResolvedValue(false);
+
+      await expect(action.run(uploadArgs)).rejects.toMatchObject({
+        statusCode: 409,
+        message: expect.stringContaining("still queued for retry"),
+      });
+
+      expect(mocks.compareAndSetAppState).toHaveBeenCalledWith(
+        key,
+        expect.objectContaining({ status: "deleting" }),
+        expect.objectContaining({
+          status: "deleting",
+          id: "asset-1",
+          url: "https://cdn.builder.io/asset-1.png",
+          leaseExpiresAt: expect.any(Number),
+        }),
+      );
+      expect(mocks.compareAndSetAppState).not.toHaveBeenCalledWith(
+        key,
+        expect.objectContaining({ status: "deleting" }),
+        null,
+      );
+    });
+  });
+
   it("marks a receipt committed instead of deleting it during release", async () => {
     mocks.readAppState.mockResolvedValue({
       filename: "figma-image.png",
