@@ -1,7 +1,6 @@
 import { useActionQuery } from "@agent-native/core/client/hooks";
 import type { AppEventProperties } from "@shared/app-events";
-import type { SourceAnchor } from "@shared/app-frames";
-import { useMemo, useRef, useState } from "react";
+import { useState, useMemo } from "react";
 import { useParams } from "react-router";
 
 import { useCanvasImagesReady } from "@/components/design/design-canvas/canvas-image-sources";
@@ -119,11 +118,7 @@ function DesignEditor() {
     editorContentAndComponents,
     reviewAgent: reviewAgent.enabled ? reviewAgent : null,
   });
-  const dataBoundTextAnchor = useRef<
-    (frameId: string, nodeId: string) => SourceAnchor | null
-  >(() => null);
   const editorSelectionAndStyles = useEditorSelectionAndStyles({
-    dataBoundTextAnchor,
     editorCore,
     editorHistory,
     editorGenerationAndAccess,
@@ -314,7 +309,6 @@ function DesignEditor() {
     getScreenContent: editorCanvasAndScreens.getScreenContent,
     applyFileContentUpdate: editorContentAndComponents.applyFileContentUpdate,
   });
-  dataBoundTextAnchor.current = pendingChanges.dataBoundTextAnchor;
   const { data: designRole } = useActionQuery<{
     role: AppEventProperties["app_review_commented"]["role"] | null;
   }>(

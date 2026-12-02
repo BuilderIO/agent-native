@@ -1,5 +1,4 @@
 import { sendToAgentChat } from "@agent-native/core/client/agent-chat";
-import type { SourceAnchor } from "@shared/app-frames";
 import {
   applyVisualEdit,
   buildCodeLayerProjection,
@@ -41,6 +40,7 @@ import type {
   EditorMode,
 } from "@/pages/design-editor/types";
 
+import { TEXT_FROM_DATA_ATTRIBUTE } from "../../../components/design/bridge/data-bound-text";
 import type { ApplyLocalContentUpdateResult } from "./apply-local-content-update";
 import { runRepeatItemEdit } from "./repeat-item-edit";
 import {
@@ -114,10 +114,6 @@ export interface TextContentChangeArgs {
   ) => ApplyLocalContentUpdateResult;
   canEditDesign: boolean;
   canEditLiveScreen?: boolean;
-  dataBoundTextAnchor?: (
-    frameId: string,
-    nodeId: string,
-  ) => SourceAnchor | null;
   prepareTextCreationFinalization: (
     fileId: string,
     nodeIds: readonly (string | null | undefined)[],
@@ -158,7 +154,6 @@ export function runTextContentChange(
     applyLocalContentUpdate,
     canEditDesign,
     canEditLiveScreen,
-    dataBoundTextAnchor,
     getFreshActiveContent,
     liveScreenSnapshotsById,
     prepareTextCreationFinalization,
@@ -211,17 +206,14 @@ export function runTextContentChange(
           ) ?? null)
         : null))
     : resolveCodeLayerNodeFromBridge(projection, selector);
-  const boundNodeId = targetNode?.dataAttributes["data-agent-native-node-id"];
-  const boundAnchor = boundNodeId
-    ? dataBoundTextAnchor?.(activeFile.id, boundNodeId)
-    : null;
-  if (boundAnchor) {
+  const textFromData = targetNode?.dataAttributes[TEXT_FROM_DATA_ATTRIBUTE];
+  if (textFromData) {
     toast.error(t("designEditor.build.textFromData"), {
       action: {
         label: t("designEditor.build.askAgent"),
         onClick: () =>
           sendToAgentChat({
-            message: `The text of the element at ${boundAnchor.file}:${boundAnchor.line}:${boundAnchor.column} comes from data. Change it where that data is defined, not in this element.`,
+            message: `The text of the element at ${textFromData} comes from data. Change it to "${value}" where that data is defined, not in this element.`,
             submit: true,
           }),
       },

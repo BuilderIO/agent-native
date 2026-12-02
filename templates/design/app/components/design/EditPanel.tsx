@@ -1,3 +1,4 @@
+import { sendToAgentChat } from "@agent-native/core/client/agent-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import { recorder } from "@agent-native/core/client/recorder";
 import { readVisualScrubInputs } from "@agent-native/toolkit/design-tweaks";
@@ -2799,6 +2800,24 @@ export const EditPanel = memo(function EditPanel({
                           onCheckedChange={appCopies.onJustThisOneChange}
                         />
                       </label>
+                    </div>
+                  ) : null}
+
+                  {selectedElement?.textFromData && selectedCount <= 1 ? (
+                    <div className="flex items-center justify-between gap-2 border-b border-border/80 px-3 py-2 text-xs">
+                      <span>{t("designEditor.build.textFromData")}</span>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() =>
+                          sendToAgentChat({
+                            message: `The text of the element at ${selectedElement.textFromData} comes from data. Change it where that data is defined, not in this element.`,
+                            submit: true,
+                          })
+                        }
+                      >
+                        {t("designEditor.build.askAgent")}
+                      </Button>
                     </div>
                   ) : null}
 

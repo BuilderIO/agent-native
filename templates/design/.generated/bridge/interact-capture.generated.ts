@@ -335,6 +335,13 @@ export const interactCaptureBridgeScript: string = `"use strict";
     return current && current !== doc.body ? { status: "matched", element: current } : { status: "not-found" };
   }
 
+  // app/components/design/bridge/data-bound-text.ts
+  var TEXT_FROM_DATA_ATTRIBUTE = "data-agent-native-text-from-data";
+  function textInSource(source, text) {
+    const flat = source.replace(/\\s+/g, " ");
+    return flat.includes(text) || flat.includes(JSON.stringify(text).slice(1, -1));
+  }
+
   // ../../node_modules/.pnpm/@jridgewell+sourcemap-codec@1.5.5/node_modules/@jridgewell/sourcemap-codec/dist/sourcemap-codec.mjs
   var comma = ",".charCodeAt(0);
   var semicolon = ";".charCodeAt(0);
@@ -2328,30 +2335,45 @@ export const interactCaptureBridgeScript: string = `"use strict";
         return node.textContent ?? "";
       }).join("").replace(/\\s+/g, " ").trim();
     }
-    function addDataBoundMarks(elements, sources) {
-      var byAnchor = /* @__PURE__ */ new Map();
-      Object.entries(elements).forEach(function([nodeId, entry]) {
-        var key = entry.anchor.file + ":" + entry.anchor.line + ":" + entry.anchor.column;
-        var el = sources.get(nodeId);
-        byAnchor.set(
-          key,
-          (byAnchor.get(key) ?? []).concat({
-            entry,
-            text: el ? ownText(el) : ""
-          })
-        );
-      });
-      byAnchor.forEach(function(copies) {
-        var texts = new Set(
-          copies.map(function(copy) {
-            return copy.text;
-          }).filter(Boolean)
-        );
-        if (texts.size < 2) return;
-        copies.forEach(function(copy) {
-          copy.entry.dataBound = ["text"];
-        });
-      });
+    async function readSource(file) {
+      var res = await fetch(
+        new URL(
+          file.charAt(0) === "/" ? "/@fs" + file : "/" + file,
+          window.location.origin
+        ),
+        { signal: AbortSignal.timeout(SOURCE_MAP_WAIT_MS) }
+      );
+      if (!res.ok || /html/.test(res.headers.get("content-type") ?? "")) {
+        throw new Error("source-unreadable");
+      }
+      return res.text();
+    }
+    async function addDataBoundMarks(elements, sources, html) {
+      var files = /* @__PURE__ */ new Map();
+      var stamped = html;
+      await Promise.all(
+        Object.entries(elements).map(async function([nodeId, entry]) {
+          var el = sources.get(nodeId);
+          var text = el ? ownText(el) : "";
+          if (!text) return;
+          var file = entry.anchor.file;
+          var pending = files.get(file) ?? readSource(file);
+          files.set(file, pending);
+          var [read] = await Promise.allSettled([pending]);
+          if (read.status !== "fulfilled" || textInSource(read.value, text)) {
+            return;
+          }
+          entry.dataBound = ["text"];
+          var anchorKey = file + ":" + entry.anchor.line + ":" + entry.anchor.column;
+          stamped = stamped.replace(
+            NODE_ID_ATTRIBUTE + '="' + nodeId + '"',
+            function(match) {
+              return match + " " + TEXT_FROM_DATA_ATTRIBUTE + '="' + anchorKey.replace(/&/g, "&amp;").replace(/"/g, "&quot;") + '"';
+            }
+          );
+        })
+      );
+      return stamped;
     }
     function frameLocation() {
       var url = new URL(window.location.href);
@@ -2416,7 +2438,7 @@ export const interactCaptureBridgeScript: string = `"use strict";
         var html = snapshot.html;
         var app = withCodeLocations ? { location: frameLocation(), elements: await codeLocations(sources) } : null;
         if (app) addDesignSystemMarks(app.elements, sources);
-        if (app) addDataBoundMarks(app.elements, sources);
+        if (app) html = await addDataBoundMarks(app.elements, sources, html);
         if (inlineResources) {
           var inlined = await inlineRuntimeSnapshotResources(
             html,

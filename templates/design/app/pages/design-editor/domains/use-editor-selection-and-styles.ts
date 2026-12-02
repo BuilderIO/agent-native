@@ -1,5 +1,4 @@
 import type { ScrubRelativeExpression } from "@agent-native/toolkit/design-tweaks";
-import type { SourceAnchor } from "@shared/app-frames";
 import {
   getBreakpointOverrideState,
   removeBreakpointMediaDeclaration,
@@ -110,7 +109,6 @@ export function useEditorSelectionAndStyles({
   editorLiveEditsAndPresence,
   editorContentAndComponents,
   editorToolsAndVectors,
-  dataBoundTextAnchor,
 }: {
   editorCore: EditorCore;
   editorHistory: EditorHistory;
@@ -121,9 +119,6 @@ export function useEditorSelectionAndStyles({
   editorLiveEditsAndPresence: EditorLiveEditsAndPresence;
   editorContentAndComponents: EditorContentAndComponents;
   editorToolsAndVectors: EditorToolsAndVectors;
-  dataBoundTextAnchor: {
-    current: (frameId: string, nodeId: string) => SourceAnchor | null;
-  };
 }) {
   const {
     t,
@@ -1502,7 +1497,6 @@ export function useEditorSelectionAndStyles({
           applyLocalContentUpdate,
           canEditDesign,
           canEditLiveScreen: canEditActiveVisualScreen,
-          dataBoundTextAnchor: dataBoundTextAnchor.current,
           prepareTextCreationFinalization,
           getFreshActiveContent,
           liveScreenSnapshotsById,

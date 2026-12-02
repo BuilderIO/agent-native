@@ -8,6 +8,7 @@ import {
   buildSourceEquivalentSelector,
   resolveSourceEquivalentSelectorResult,
 } from "../../../../shared/source-equivalent-selector";
+import { TEXT_FROM_DATA_ATTRIBUTE, textInSource } from "./data-bound-text";
 import {
   elementDebugProvenance,
   remapReactElementProvenance,
@@ -586,39 +587,58 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
       .trim();
   }
 
-  function addDataBoundMarks(
+  async function readSource(file: string): Promise<string> {
+    var res = await fetch(
+      new URL(
+        file.charAt(0) === "/" ? "/@fs" + file : "/" + file,
+        window.location.origin,
+      ),
+      { signal: AbortSignal.timeout(SOURCE_MAP_WAIT_MS) },
+    );
+    if (!res.ok || /html/.test(res.headers.get("content-type") ?? "")) {
+      throw new Error("source-unreadable");
+    }
+    return res.text();
+  }
+
+  async function addDataBoundMarks(
     elements: Record<string, CapturedElement>,
     sources: Map<string, Element>,
-  ): void {
-    var byAnchor = new Map<
-      string,
-      { entry: CapturedElement; text: string }[]
-    >();
-    Object.entries(elements).forEach(function ([nodeId, entry]) {
-      var key =
-        entry.anchor.file + ":" + entry.anchor.line + ":" + entry.anchor.column;
-      var el = sources.get(nodeId);
-      byAnchor.set(
-        key,
-        (byAnchor.get(key) ?? []).concat({
-          entry: entry,
-          text: el ? ownText(el) : "",
-        }),
-      );
-    });
-    byAnchor.forEach(function (copies) {
-      var texts = new Set(
-        copies
-          .map(function (copy) {
-            return copy.text;
-          })
-          .filter(Boolean),
-      );
-      if (texts.size < 2) return;
-      copies.forEach(function (copy) {
-        copy.entry.dataBound = ["text"];
-      });
-    });
+    html: string,
+  ): Promise<string> {
+    var files = new Map<string, Promise<string>>();
+    var stamped = html;
+    await Promise.all(
+      Object.entries(elements).map(async function ([nodeId, entry]) {
+        var el = sources.get(nodeId);
+        var text = el ? ownText(el) : "";
+        if (!text) return;
+        var file = entry.anchor.file;
+        var pending = files.get(file) ?? readSource(file);
+        files.set(file, pending);
+        var [read] = await Promise.allSettled([pending]);
+        if (read.status !== "fulfilled" || textInSource(read.value, text)) {
+          return;
+        }
+        entry.dataBound = ["text"];
+        var anchorKey =
+          file + ":" + entry.anchor.line + ":" + entry.anchor.column;
+        stamped = stamped.replace(
+          NODE_ID_ATTRIBUTE + '="' + nodeId + '"',
+          function (match) {
+            return (
+              match +
+              " " +
+              TEXT_FROM_DATA_ATTRIBUTE +
+              '="' +
+              anchorKey.replace(/&/g, "&amp;").replace(/"/g, "&quot;") +
+              '"'
+            );
+          },
+        );
+      }),
+    );
+    return stamped;
   }
 
   function frameLocation(): FrameLocation {
@@ -696,7 +716,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
         ? { location: frameLocation(), elements: await codeLocations(sources) }
         : null;
       if (app) addDesignSystemMarks(app.elements, sources);
-      if (app) addDataBoundMarks(app.elements, sources);
+      if (app) html = await addDataBoundMarks(app.elements, sources, html);
       if (inlineResources) {
         var inlined = await inlineRuntimeSnapshotResources(
           html,
