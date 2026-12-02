@@ -1,9 +1,11 @@
 import { assertAccess } from "@agent-native/core/sharing";
 import { and, eq, isNotNull } from "drizzle-orm";
 
+import updateFile from "../../actions/update-file.js";
 import {
   changeLanded,
   diffFrameAgainstCapture,
+  reapplyChange,
   type PendingChange,
 } from "../../shared/pending-changes.js";
 import { getDb, schema } from "../db/index.js";
@@ -80,12 +82,14 @@ export function buildPrompt(changes: readonly PendingChange[]): string {
 export interface SettledBatch {
   landed: number;
   missed: number;
+  reapplied: number;
 }
 
 export async function settleBuildBatch(
   designId: string,
   batchId: string,
   frameId: string,
+  context?: Parameters<typeof updateFile.run>[1],
 ): Promise<SettledBatch> {
   await assertAccess("design", designId, "editor");
   const db = getDb();
@@ -107,7 +111,7 @@ export async function settleBuildBatch(
         isNotNull(schema.designFusionEdits.change),
       ),
     );
-  if (waiting.length === 0) return { landed: 0, missed: 0 };
+  if (waiting.length === 0) return { landed: 0, missed: 0, reapplied: 0 };
 
   const refreshed = await readFrameCapture(designId, frameId);
   if (!refreshed) {
@@ -116,13 +120,24 @@ export async function settleBuildBatch(
   const { elements } = refreshed.capture;
   const landedIds: string[] = [];
   const missedIds: string[] = [];
+  let content = refreshed.html;
+  let reapplied = 0;
   for (const row of waiting) {
     const change = JSON.parse(row.change ?? "null") as PendingChange | null;
     if (!change) continue;
-    (changeLanded(change, refreshed.html, elements)
-      ? landedIds
-      : missedIds
-    ).push(row.id);
+    if (changeLanded(change, refreshed.html, elements)) {
+      landedIds.push(row.id);
+      continue;
+    }
+    missedIds.push(row.id);
+    const next = reapplyChange(content, change, elements);
+    if (next !== null) {
+      content = next;
+      reapplied += 1;
+    }
+  }
+  if (content !== refreshed.html) {
+    await updateFile.run({ id: frameId, content }, context);
   }
 
   const now = new Date().toISOString();
@@ -159,5 +174,5 @@ export async function settleBuildBatch(
       ms: finished - started,
     });
   }
-  return { landed: landedIds.length, missed: missedIds.length };
+  return { landed: landedIds.length, missed: missedIds.length, reapplied };
 }

@@ -385,7 +385,9 @@ export default defineAction({
     urlPath: z.string().nullable(),
     message: z.string(),
     appCapture: z.object({ firstCapture: z.boolean() }).optional(),
-    build: z.object({ landed: z.number(), missed: z.number() }).optional(),
+    build: z
+      .object({ landed: z.number(), missed: z.number(), reapplied: z.number() })
+      .optional(),
     _receipt: z.object({
       changed: z.boolean(),
       verified: z.boolean(),
@@ -691,7 +693,7 @@ export default defineAction({
 
     const settled =
       refreshed && buildBatchId
-        ? await settleBuildBatch(designId, buildBatchId, refreshed.id)
+        ? await settleBuildBatch(designId, buildBatchId, refreshed.id, context)
         : null;
 
     const { placement } = placed;

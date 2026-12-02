@@ -81,6 +81,7 @@ vi.mock("../server/lib/build-frame-changes.js", async (importOriginal) => ({
   collectPendingChanges: mocks.collect,
 }));
 vi.mock("../server/lib/frame-captures.js", () => ({}));
+vi.mock("./update-file.js", () => ({ default: { run: vi.fn() } }));
 
 import action from "./build-frame-changes.js";
 
