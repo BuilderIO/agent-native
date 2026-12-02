@@ -9,12 +9,16 @@ import { z } from "zod";
 import { getDb, schema } from "../server/db/index.js";
 import { requireAnStudio } from "../server/lib/an-studio.js";
 import { assertPreviewInvite } from "../server/lib/app-preview-access.js";
+import { withOwnerBuilderAccess } from "../server/lib/owner-access.js";
 import { APP_STARTING_MESSAGE } from "../shared/full-app.js";
 
-const wakePreviewAsOwner = (preview: {
-  projectId: string;
-  branchName: string;
-}) => ensureFusionContainer(preview);
+const wakePreviewAsOwner = (
+  designId: string,
+  preview: { projectId: string; branchName: string },
+) =>
+  withOwnerBuilderAccess(designId, () => ensureFusionContainer(preview), {
+    minRole: "commenter",
+  });
 
 export default defineAction({
   mcpTool: false,
@@ -51,7 +55,7 @@ export default defineAction({
       fail("Preview not found", { errorCode: "not_found", statusCode: 404 });
     }
 
-    const result = await wakePreviewAsOwner(latest);
+    const result = await wakePreviewAsOwner(designId, latest);
     if (result.status === "error") {
       return { status: "error" as const, message: result.message };
     }

@@ -2517,7 +2517,7 @@ async function resolveBuilderApiAuthorization(
   return authorization;
 }
 
-export async function fetchBuilderApi(
+async function fetchBuilderApi(
   input: URL,
   init: RequestInit,
   operation: string,
@@ -2539,7 +2539,7 @@ export async function fetchBuilderApi(
   }
 }
 
-export class BuilderApiTimeoutError extends Error {}
+class BuilderApiTimeoutError extends Error {}
 
 async function readBuilderApiObject(
   response: Response,

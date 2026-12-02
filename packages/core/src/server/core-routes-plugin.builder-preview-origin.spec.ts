@@ -12,7 +12,6 @@ const mocks = vi.hoisted(() => ({
   resolveCredentialSource: vi.fn(),
   getCredentialAuthFailure: vi.fn(),
   startOAuth: vi.fn(),
-  designStudio: { on: false as boolean | "throws", reconnect: false },
   exchangeOAuth: vi.fn(),
   saveOAuth: vi.fn(),
   track: vi.fn(),
@@ -55,22 +54,6 @@ vi.mock("../settings/store.js", async (importOriginal) => ({
     Array.from(mocks.settings.entries())
       .filter(([key]) => key.startsWith(prefix))
       .map(([key, value]) => ({ key, value })),
-}));
-
-vi.mock("./builder-signup-experiment.js", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("./builder-signup-experiment.js")>()),
-  getBuilderSignupTrackingIdentity: () => ({ agentNativeApp: "design" }),
-  getBuilderSignupConnectError: async () =>
-    mocks.designStudio.reconnect
-      ? { code: "account_exists", message: "exists", at: 0 }
-      : undefined,
-}));
-vi.mock("../feature-flags/store.js", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("../feature-flags/store.js")>()),
-  evaluateFeatureFlagStrict: async () => {
-    if (mocks.designStudio.on === "throws") throw new Error("flag unreadable");
-    return mocks.designStudio.on;
-  },
 }));
 
 vi.mock("./builder-oauth.js", async (importOriginal) => ({
@@ -218,8 +201,6 @@ beforeEach(() => {
         pending: { codeVerifier: "test-verifier", redirectUri },
       }),
     );
-  mocks.designStudio.on = false;
-  mocks.designStudio.reconnect = false;
   mocks.exchangeOAuth.mockReset().mockResolvedValue({ accessToken: "fake" });
   mocks.saveOAuth.mockReset().mockResolvedValue("user");
   mocks.track.mockReset().mockResolvedValue(undefined);
@@ -241,64 +222,6 @@ afterEach(() => {
 });
 
 describe("Builder preview-origin routes", () => {
-  async function startInteractiveConnect() {
-    const nitroApp = createNitroApp();
-    await createCoreRoutesPlugin()(nitroApp);
-    const status = await dispatch(nitroApp, LOOPBACK_ORIGIN + STATUS_PATH, {
-      host: "127.0.0.1:8080",
-      origin: PREVIEW_ORIGIN,
-      "sec-fetch-site": "same-origin",
-      "x-agent-native-preview-origin": PREVIEW_ORIGIN,
-    });
-    const connect = new URL(getStatusConnectUrl(status.body));
-    return dispatch(
-      nitroApp,
-      LOOPBACK_ORIGIN + connect.pathname + connect.search,
-      {
-        host: "127.0.0.1:8080",
-        "sec-fetch-site": "cross-site",
-      },
-    );
-  }
-
-  it("connects as the Design client only for a Design account that needs to reconnect", async () => {
-    mocks.designStudio.on = true;
-    mocks.designStudio.reconnect = true;
-    await startInteractiveConnect();
-
-    expect(mocks.startOAuth).toHaveBeenCalledWith(
-      expect.objectContaining({
-        clientInformation: expect.objectContaining({
-          client_id: "agent-native-design",
-        }),
-      }),
-    );
-  });
-
-  it.each([
-    ["an-studio is off", false, true],
-    ["there is nothing to reconnect", true, false],
-  ])("keeps the standard client when %s", async (_label, on, reconnect) => {
-    mocks.designStudio.on = on;
-    mocks.designStudio.reconnect = reconnect;
-    await startInteractiveConnect();
-
-    expect(mocks.startOAuth.mock.calls[0][0]).not.toHaveProperty(
-      "clientInformation",
-    );
-  });
-
-  it("keeps the standard client and still redirects when the flag cannot be read", async () => {
-    mocks.designStudio.on = "throws";
-    mocks.designStudio.reconnect = true;
-    const connect = await startInteractiveConnect();
-
-    expect(connect.status).toBe(302);
-    expect(mocks.startOAuth.mock.calls[0][0]).not.toHaveProperty(
-      "clientInformation",
-    );
-  });
-
   it("carries a Fusion alias from status through pending OAuth state and callback", async () => {
     const nitroApp = createNitroApp();
     await createCoreRoutesPlugin()(nitroApp);
@@ -404,3 +327,5 @@ describe("Builder preview-origin routes", () => {
     );
   });
 });
+
+// oracle-change: headless Builder sign-in removed from AN Studio, so its cases are removed

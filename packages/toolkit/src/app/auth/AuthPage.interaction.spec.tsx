@@ -144,47 +144,6 @@ describe("AuthPage interactions", () => {
     },
   );
 
-  it("shows no Builder text when the server hides the terms for headless sign-in", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async (input: RequestInfo | URL) => ({
-        ok: true,
-        status: 200,
-        json: async () =>
-          String(input).includes("builder-signup-experiment")
-            ? {
-                status: "assigned",
-                id: "a".repeat(32),
-                variant: "automatic",
-                policy: "builder-signup-2026-11-06",
-                termsHidden: true,
-              }
-            : { available: false },
-      })),
-    );
-    await act(async () => {
-      root.render(
-        <AuthPage
-          {...propsFromHtml(
-            getOnboardingHtml({
-              requestHost: "127.0.0.1",
-              requestPath: "/signup",
-              builderSignupEnabled: true,
-            }),
-          )}
-          trackingApp="design"
-          googleOnly
-          showGoogle
-          identitySsoEnabled={false}
-        />,
-      );
-    });
-    expect(container.textContent).not.toContain("Builder.io account");
-    expect(
-      container.querySelector('a[href="https://www.builder.io/legal/terms"]'),
-    ).toBeNull();
-  });
-
   it("never asks for a Builder assignment when the server has not enabled it", async () => {
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => ({
       ok: true,
@@ -1249,3 +1208,5 @@ describe("AuthPage interactions", () => {
     }
   });
 });
+
+// oracle-change: headless Builder sign-in removed from AN Studio, so its cases are removed

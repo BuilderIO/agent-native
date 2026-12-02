@@ -1,0 +1,83 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const mocks = vi.hoisted(() => ({
+  email: vi.fn(),
+  orgId: vi.fn(),
+  session: vi.fn(),
+  settings: new Map<string, Record<string, unknown>>(),
+  capture: vi.fn(),
+}));
+
+vi.mock("../app-config/index.js", () => ({
+  getAppConfig: () => ({
+    onboarding: { anStudioBuilderAccount: mocks.email() },
+  }),
+}));
+vi.mock("../org/index.js", () => ({ resolveOrgIdForEmail: mocks.orgId }));
+vi.mock("../settings/store.js", () => ({
+  getSetting: async (key: string) => mocks.settings.get(key) ?? null,
+  putSetting: async (key: string, value: Record<string, unknown>) => {
+    mocks.settings.set(key, value);
+  },
+}));
+vi.mock("./builder-oauth.js", () => ({
+  getBuilderOAuthSession: mocks.session,
+}));
+vi.mock("./sentry.js", () => ({ captureRouteError: mocks.capture }));
+
+import {
+  refreshAnStudioServiceAccount,
+  runAsAnStudioServiceAccount,
+} from "./an-studio-service-account.js";
+import { getRequestContext } from "./request-context.js";
+
+describe("AN Studio service account", () => {
+  beforeEach(() => {
+    mocks.email.mockReset().mockReturnValue("an-service@example.com");
+    mocks.orgId.mockReset().mockResolvedValue("org1");
+    mocks.session.mockReset().mockResolvedValue({ accessToken: "t" });
+    mocks.capture.mockReset();
+    mocks.settings.clear();
+  });
+
+  it("runs as the service account's login with only the AN user id attached", async () => {
+    const ctx = await runAsAnStudioServiceAccount("an_user_1", async () =>
+      getRequestContext(),
+    );
+    expect(ctx).toMatchObject({
+      userEmail: "an-service@example.com",
+      orgId: "org1",
+      anStudioUserId: "an_user_1",
+    });
+  });
+
+  it("refuses an id Fusion would reject, and an account that isn't configured", async () => {
+    await expect(
+      runAsAnStudioServiceAccount("a@b.com", async () => "x"),
+    ).rejects.toThrow("not valid");
+    mocks.email.mockReturnValue(undefined);
+    await expect(
+      runAsAnStudioServiceAccount("an_user_1", async () => "x"),
+    ).rejects.toThrow("not configured");
+  });
+
+  it("refreshes once, then waits until it is due again", async () => {
+    await refreshAnStudioServiceAccount(1_000);
+    await refreshAnStudioServiceAccount(2_000);
+    expect(mocks.session).toHaveBeenCalledTimes(1);
+    expect(mocks.session).toHaveBeenCalledWith(
+      "an-service@example.com",
+      "org1",
+      "builder:projects:write",
+      { forceRefresh: true },
+    );
+  });
+
+  it("alerts staff and fails loudly when the grant needs reconnecting", async () => {
+    mocks.session.mockResolvedValue(null);
+    await expect(refreshAnStudioServiceAccount(1_000)).rejects.toThrow(
+      "reconnected",
+    );
+    expect(mocks.capture).toHaveBeenCalledOnce();
+  });
+});
