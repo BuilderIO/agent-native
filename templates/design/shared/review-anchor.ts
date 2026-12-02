@@ -1,3 +1,6 @@
+import type { SourceAnchor } from "./app-frames.js";
+import { parseSourceAnchor } from "./source-files.js";
+
 export interface ReviewAnchorPoint {
   xPct: number;
   yPct: number;
@@ -45,6 +48,7 @@ export interface DesignReviewAnchor {
   worldPoint?: ReviewAnchorWorldPoint;
   worldRegion?: ReviewAnchorWorldRegion;
   canvasPoint?: ReviewCanvasPoint;
+  sourceAnchor?: SourceAnchor;
 }
 
 export interface ResolvedReviewAnchor {
@@ -163,6 +167,7 @@ export function parseReviewAnchor(value: unknown): DesignReviewAnchor | null {
     !Array.isArray(record.canvasPoint)
       ? (record.canvasPoint as Record<string, unknown>)
       : null;
+  const sourceAnchor = parseSourceAnchor(record.sourceAnchor);
   const canvasX = canvasPointRecord?.x;
   const canvasY = canvasPointRecord?.y;
   const canvasPoint =
@@ -182,6 +187,7 @@ export function parseReviewAnchor(value: unknown): DesignReviewAnchor | null {
     ...(worldPoint ? { worldPoint } : {}),
     ...(worldRegion ? { worldRegion } : {}),
     ...(canvasPoint ? { canvasPoint } : {}),
+    ...(sourceAnchor ? { sourceAnchor } : {}),
   };
 }
 
