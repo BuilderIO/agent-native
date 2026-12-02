@@ -353,6 +353,11 @@ describe("upload-image idempotency receipts", () => {
       scanned: 1,
     });
 
+    expect(mocks.appStateListByKeyPrefix).toHaveBeenCalledWith(
+      "file-upload-receipt:",
+      expect.any(Number),
+      { excludeStatus: "committed" },
+    );
     expect(mocks.appStateCompareAndSet).not.toHaveBeenCalled();
     expect(mocks.deleteUploadedFile).not.toHaveBeenCalled();
   });

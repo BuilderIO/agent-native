@@ -382,6 +382,7 @@ export async function runUploadReceiptCleanupOnce(options?: {
   const rows = await appStateListByKeyPrefix(
     UPLOAD_RECEIPT_PREFIX,
     options?.limit ?? UPLOAD_RECEIPT_CLEANUP_BATCH_SIZE,
+    { excludeStatus: "committed" },
   );
   let deleted = 0;
   let released = 0;

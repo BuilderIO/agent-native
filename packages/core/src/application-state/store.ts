@@ -458,15 +458,28 @@ export async function appStateListUpdatedAt(
 export async function appStateListByKeyPrefix(
   keyPrefix: string,
   limit = 100,
+  options: { excludeStatus?: string } = {},
 ): Promise<
   Array<{ sessionId: string; key: string; value: Record<string, unknown> }>
 > {
   await ensureTable();
   const client = getDbExec();
   const boundedLimit = Math.max(1, Math.min(Math.floor(limit), 2_048));
+  const args: unknown[] = [escapeLike(keyPrefix) + "%"];
+  let statusFilter = "";
+  if (options.excludeStatus !== undefined) {
+    // Values are compact JSON text; a quoted `"status":"x"` pair can only come
+    // from a JSON member, since string contents escape their quotes. It also
+    // matches nested members, so use it only with flat status-bearing values.
+    statusFilter = ` AND value NOT LIKE ? ESCAPE '!'`;
+    args.push(
+      `%${escapeLike(`"status":${JSON.stringify(options.excludeStatus)}`)}%`,
+    );
+  }
+  args.push(boundedLimit);
   const { rows } = await client.execute({
-    sql: `SELECT session_id, key, value FROM application_state WHERE key LIKE ? ESCAPE '!' ORDER BY updated_at ASC LIMIT ?`,
-    args: [escapeLike(keyPrefix) + "%", boundedLimit],
+    sql: `SELECT session_id, key, value FROM application_state WHERE key LIKE ? ESCAPE '!'${statusFilter} ORDER BY updated_at ASC LIMIT ?`,
+    args,
   });
   return rows.map((row) => ({
     sessionId: row.session_id as string,
