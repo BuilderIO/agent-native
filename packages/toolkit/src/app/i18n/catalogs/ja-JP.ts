@@ -4128,6 +4128,18 @@ const messages: ToolkitAgentChatTranslation = {
     "プロンプトをコピーしました — Claude、ChatGPT、Codex、またはエージェントに貼り付けてください",
   "connectAgent.pillAriaLabel":
     "このアプリをエージェントに接続するプロンプトをコピー",
+  "notifications.title": "通知",
+  "notifications.markAllRead": "すべて既読にする",
+  "notifications.empty": "通知はまだありません。",
+  "notifications.browserPrompt":
+    "新しい通知をシステムのポップアップで受け取ります。",
+  "notifications.enableBrowser": "有効にする",
+  "notifications.dismiss": "通知を閉じる",
+  "notifications.unread_one": "未読 {{count}} 件",
+  "notifications.unread_other": "未読 {{count}} 件",
+  "notifications.severity.info": "情報",
+  "notifications.severity.warning": "警告",
+  "notifications.severity.critical": "重大",
 };
 
 export default messages;
