@@ -624,7 +624,13 @@ export const xStep: ContentStep = {
         const bound: { sinceId: string } | { startTime: string } =
           cursor.sinceId
             ? { sinceId: cursor.sinceId }
-            : { startTime: cursor.startTime ?? isoSeconds(backfillStart) };
+            : {
+                startTime:
+                  cursor.startTime &&
+                  Date.parse(cursor.startTime) > backfillStart.getTime()
+                    ? cursor.startTime
+                    : isoSeconds(backfillStart),
+              };
         const isNew = (read: XTimelineEntry) =>
           "sinceId" in bound
             ? compareXIds(read.id, bound.sinceId) > 0

@@ -4137,6 +4137,44 @@ describe("content collection", () => {
       );
     });
 
+    it("rescans a first read retried days later only back to the current 30 days, without reading a saved post as new", async () => {
+      await xOnly({ accounts: [{ handle: "@builderio", allPosts: true }] });
+      const older = builderPost("1000", "2026-10-30T08:00:00.000Z");
+      const newer = builderPost("1001", "2026-11-25T08:00:00.000Z");
+      posts = [older, newer];
+      failWith = (url) => {
+        if (!isTimeline(url, "1")) return null;
+        return url.searchParams.get("cursor") === ""
+          ? { status: 200, body: page([raw(newer), raw(older)], "more") }
+          : { status: 503, body: { error: "Service Unavailable" } };
+      };
+
+      expect(await runX("2026-11-26T08:00:00.000Z")).toEqual([
+        expect.objectContaining({ status: "failed" }),
+      ]);
+      expect(await postIds()).toEqual(["1000", "1001"]);
+      expect(await cursorOf("1")).toEqual(
+        expect.objectContaining({
+          sinceId: null,
+          startTime: "2026-10-27T08:00:00Z",
+        }),
+      );
+
+      failWith = () => null;
+      expect(await runX("2026-12-05T08:00:00.000Z")).toEqual([
+        expect.objectContaining({ status: "succeeded" }),
+      ]);
+      expect((await xRun()).detail).toContain("0 of 0 new posts counted");
+      expect(
+        await rows(
+          `SELECT metric_date FROM analytics_content_metric_snapshots WHERE item_id = '${storedItemId("1000")}' AND metric = 'x_views'`,
+        ),
+      ).toEqual([{ metric_date: "2026-11-26" }]);
+      expect(await cursorOf("1")).toEqual(
+        expect.objectContaining({ sinceId: "1001", startTime: null }),
+      );
+    });
+
     it("holds a request's most in the run's cost before sending it, and keeps it when the request dies", async () => {
       await xOnly();
       posts = [builderPost("1000")];
