@@ -1,5 +1,9 @@
-import { useT } from "@agent-native/core/client/i18n";
-import { IconMessage, IconPointer, IconTrash } from "@tabler/icons-react";
+import { useFormatters, useT } from "@agent-native/core/client/i18n";
+import {
+  ChatBubbleIcon,
+  CursorArrowIcon,
+  TrashIcon,
+} from "@radix-ui/react-icons";
 
 import { Button } from "@/components/ui/button";
 
@@ -19,13 +23,14 @@ const BUTTON_CLASS =
 
 export function AppFrameOriginSection({ origin }: { origin: AppFrameOrigin }) {
   const t = useT();
+  const { formatDate } = useFormatters();
   const details = [
     origin.page,
     origin.width === undefined
       ? null
       : t("designEditor.interactCapture.originWidth", { width: origin.width }),
     origin.capturedAt
-      ? new Date(origin.capturedAt).toLocaleString(undefined, {
+      ? formatDate(origin.capturedAt, {
           dateStyle: "medium",
           timeStyle: "short",
         })
@@ -53,7 +58,7 @@ export function AppFrameOriginSection({ origin }: { origin: AppFrameOrigin }) {
               className={BUTTON_CLASS}
               onClick={origin.onAskAgent}
             >
-              <IconMessage className="size-3.5 shrink-0" />
+              <ChatBubbleIcon className="size-3.5 shrink-0" />
               <span className="truncate">
                 {t("designEditor.interactCapture.askAgent")}
               </span>
@@ -67,7 +72,7 @@ export function AppFrameOriginSection({ origin }: { origin: AppFrameOrigin }) {
               className={BUTTON_CLASS}
               onClick={origin.onOpenInInteract}
             >
-              <IconPointer className="size-3.5 shrink-0" />
+              <CursorArrowIcon className="size-3.5 shrink-0" />
               <span className="truncate">
                 {t("designEditor.interactCapture.openInInteract")}
               </span>
@@ -83,7 +88,7 @@ export function AppFrameOriginSection({ origin }: { origin: AppFrameOrigin }) {
               className={`${BUTTON_CLASS} flex-none hover:text-destructive`}
               onClick={origin.onDelete}
             >
-              <IconTrash className="size-3.5" />
+              <TrashIcon className="size-3.5" />
             </Button>
           ) : null}
         </div>

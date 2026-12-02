@@ -11,6 +11,7 @@ import {
 
 vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
+  useFormatters: () => ({ formatDate: (value: string) => value }),
 }));
 
 async function render(origin: AppFrameOrigin) {
