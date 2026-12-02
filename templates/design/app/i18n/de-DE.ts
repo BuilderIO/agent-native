@@ -1425,6 +1425,11 @@ export default {
     },
     collaborators: "Mitwirkende",
     share: "Teilen",
+    build: {
+      trigger: "Build",
+      dismiss: "Änderung verwerfen",
+      text: "Text",
+    },
     signUpToSave: "Registrieren",
     signUpToSaveDescription:
       "Erstelle ein kostenloses Konto, um Designs und Screen-Layouts zu speichern und neue Richtungen zu generieren.",

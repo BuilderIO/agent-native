@@ -1395,6 +1395,11 @@ export default {
     },
     collaborators: "공동 작업자",
     share: "공유",
+    build: {
+      trigger: "빌드",
+      dismiss: "변경 취소",
+      text: "텍스트",
+    },
     signUpToSave: "가입",
     signUpToSaveDescription:
       "무료 계정을 만들어 디자인과 화면 레이아웃을 저장하고 새 방향을 생성하세요.",

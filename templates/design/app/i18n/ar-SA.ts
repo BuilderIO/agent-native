@@ -1377,6 +1377,11 @@ export default {
     },
     collaborators: "المتعاونون",
     share: "مشاركة",
+    build: {
+      trigger: "تنفيذ",
+      dismiss: "تجاهل التغيير",
+      text: "النص",
+    },
     signUpToSave: "سجل",
     signUpToSaveDescription:
       "انشئ حسابا مجانيا لحفظ التصاميم وتخطيطات الشاشة وانشاء اتجاهات جديدة.",

@@ -1418,6 +1418,11 @@ export default {
     },
     collaborators: "Collaborateurs",
     share: "Partager",
+    build: {
+      trigger: "Build",
+      dismiss: "Ignorer la modification",
+      text: "Texte",
+    },
     signUpToSave: "S'inscrire",
     signUpToSaveDescription:
       "Creez un compte gratuit pour enregistrer des designs, des mises en page et generer de nouvelles directions.",

@@ -1415,6 +1415,11 @@ export default {
     },
     collaborators: "Colaboradores",
     share: "Compartir",
+    build: {
+      trigger: "Build",
+      dismiss: "Descartar cambio",
+      text: "Texto",
+    },
     signUpToSave: "Registrarse",
     signUpToSaveDescription:
       "Crea una cuenta gratis para guardar diseños, diseños de pantalla y generar nuevas direcciones.",

@@ -1564,6 +1564,11 @@ export default {
     },
     collaborators: "協作者",
     share: "分享",
+    build: {
+      trigger: "建置",
+      dismiss: "捨棄變更",
+      text: "文字",
+    },
     signUpToSave: "註冊",
     signUpToSaveDescription: "登入即可儲存這個設計的可編輯副本。",
     signUpToShare: "註冊以分享",

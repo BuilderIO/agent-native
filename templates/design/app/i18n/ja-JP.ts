@@ -1412,6 +1412,11 @@ export default {
     },
     collaborators: "共同編集者",
     share: "共有",
+    build: {
+      trigger: "ビルド",
+      dismiss: "変更を破棄",
+      text: "テキスト",
+    },
     signUpToSave: "登録",
     signUpToSaveDescription:
       "無料アカウントを作成して、デザインや画面レイアウトを保存し、新しい案を生成できます。",

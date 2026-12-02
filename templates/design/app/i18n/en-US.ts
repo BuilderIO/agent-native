@@ -1330,6 +1330,11 @@ export default {
     },
     collaborators: "Collaborators",
     share: "Share",
+    build: {
+      trigger: "Build",
+      dismiss: "Dismiss change",
+      text: "Text",
+    },
     signUpToSave: "Sign up",
     signUpToSaveDescription:
       "Sign up for a free account to save designs, screen layouts, and generate new ones.",

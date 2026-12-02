@@ -18,6 +18,7 @@ import {
 } from "@tabler/icons-react";
 
 import { BreakpointDeviceControl } from "@/components/design/BreakpointBar";
+import { BuildMenu } from "@/components/design/BuildMenu";
 import { DesignEditorSkeleton } from "@/components/design/DesignEditorSkeleton";
 import { AskAgentDock } from "@/components/design/editor/AskAgentBar";
 import { DesignBottomToolbar } from "@/components/design/editor/DesignBottomToolbar";
@@ -102,6 +103,7 @@ import { mergePresenceUsers } from "./presence-users";
 import { shouldDisableExportsUntilCanvasFramesExist } from "./selection-state";
 import { getDesignBottomToolbarMode } from "./tool-state";
 import { type EditorMode } from "./types";
+import { usePendingChanges } from "./use-pending-changes";
 import { renderEditorCanvasArea } from "./view/editor-canvas-area";
 import { renderEditorDialogs } from "./view/editor-dialogs";
 import { DesignFirstOutputNextStep } from "./view/first-output-next-step";
@@ -336,6 +338,15 @@ export function renderDesignEditorView({
     handleShaderSourceEdit,
     handleToggleMinimalUi,
   } = editorContentAndComponents;
+  const { changes: pendingChanges, dismiss: dismissPendingChange } =
+    usePendingChanges({
+      designId: id,
+      enabled: anStudioEnabled,
+      files: editorFilesAndSaving.files,
+      activeContent,
+      getScreenContent: editorCanvasAndScreens.getScreenContent,
+      applyFileContentUpdate: editorContentAndComponents.applyFileContentUpdate,
+    });
   const {
     vectorEditingState,
     handleVectorCornerRadiusChange,
@@ -1006,29 +1017,37 @@ export function renderDesignEditorView({
             liveCollaborationEnabled={liveCollaborationEnabled}
           />
         ) : null}
-        <ShareButton
-          resourceType="design"
-          resourceId={id}
-          resourceTitle={design.title}
-          actionEvent={actionEvent}
-          hideTriggerIcon
-          autoFocusInvite
-          defaultOpen={shouldOpenShare}
-          shareUrl={editorShareUrl}
-          shareUrlLabel={t(
-            hasLocalhostScreens
-              ? "designEditor.liveCanvasLink"
-              : "designEditor.shareEditorLink",
-          )}
-          shareUrlDescription={t("designEditor.shareEditorLinkDescription")}
-          shareTabs={designShareTabs}
-          sendTo={designShareSendTo}
-          popoverClassName="z-[100010]"
-          triggerClassName={cn(
-            shareSegmentClassName,
-            "px-[var(--design-baseline-unit)] text-xs",
-          )}
-        />
+        {anStudioEnabled && pendingChanges.length > 0 ? (
+          <BuildMenu
+            changes={pendingChanges}
+            onDismiss={dismissPendingChange}
+            triggerClassName={shareSegmentClassName}
+          />
+        ) : (
+          <ShareButton
+            resourceType="design"
+            resourceId={id}
+            resourceTitle={design.title}
+            actionEvent={actionEvent}
+            hideTriggerIcon
+            autoFocusInvite
+            defaultOpen={shouldOpenShare}
+            shareUrl={editorShareUrl}
+            shareUrlLabel={t(
+              hasLocalhostScreens
+                ? "designEditor.liveCanvasLink"
+                : "designEditor.shareEditorLink",
+            )}
+            shareUrlDescription={t("designEditor.shareEditorLinkDescription")}
+            shareTabs={designShareTabs}
+            sendTo={designShareSendTo}
+            popoverClassName="z-[100010]"
+            triggerClassName={cn(
+              shareSegmentClassName,
+              "px-[var(--design-baseline-unit)] text-xs",
+            )}
+          />
+        )}
       </div>
     );
   };

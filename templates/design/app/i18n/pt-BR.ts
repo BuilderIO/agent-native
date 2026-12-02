@@ -1409,6 +1409,11 @@ export default {
     },
     collaborators: "Colaboradores",
     share: "Compartilhar",
+    build: {
+      trigger: "Build",
+      dismiss: "Descartar alteração",
+      text: "Texto",
+    },
     signUpToSave: "Criar conta",
     signUpToSaveDescription:
       "Crie uma conta gratis para salvar designs, layouts de tela e gerar novas direcoes.",
