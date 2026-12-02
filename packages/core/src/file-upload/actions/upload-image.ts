@@ -257,7 +257,7 @@ async function failUploadDeletedInFlight(
   uploaded: UploadReceipt & { url: string; provider: string },
 ): Promise<"lost"> {
   const leaseExpiresAt = Date.now() + UPLOAD_RECEIPT_DELETE_LEASE_MS;
-  const deleting: UploadReceipt = {
+  const deleting: UploadReceipt & { url: string; provider: string } = {
     ...uploaded,
     status: "deleting",
     expiresAt: leaseExpiresAt,

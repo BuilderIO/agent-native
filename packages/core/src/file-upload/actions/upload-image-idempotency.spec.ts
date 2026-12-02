@@ -234,7 +234,10 @@ describe("upload-image idempotency receipts", () => {
         cleanup: "delete",
         idempotencyKey: "fig-import:image-1",
       }),
-    ).resolves.toEqual({ idempotencyKey: "fig-import:image-1", deleted: false });
+    ).resolves.toEqual({
+      idempotencyKey: "fig-import:image-1",
+      deleted: false,
+    });
 
     expect(mocks.compareAndSetAppState).toHaveBeenCalledWith(
       "file-upload-receipt:fig-import:image-1",
@@ -269,8 +272,7 @@ describe("upload-image idempotency receipts", () => {
 
       await expect(action.run(uploadArgs)).rejects.toMatchObject({
         statusCode: 409,
-        message:
-          "Image upload was deleted before the upload result returned.",
+        message: "Image upload was deleted before the upload result returned.",
       });
 
       expect(mocks.deleteUploadedFile).toHaveBeenCalledWith("builder", {
