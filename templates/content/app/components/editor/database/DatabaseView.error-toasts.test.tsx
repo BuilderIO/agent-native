@@ -984,6 +984,32 @@ describe("DatabaseView UI regressions", () => {
     expect(findButtonByText(container, "New")).toBeTruthy();
   });
 
+  it("draws a sorted view's rows the tab already read at once, while it rereads them", async () => {
+    const sorted = createDatabaseView("Sorted", "sorted", {
+      sorts: [{ key: "name", label: "Name", direction: "asc" }],
+    });
+    databaseResponse.database.viewConfig = {
+      activeViewId: sorted.id,
+      views: [sorted],
+      sorts: sorted.sorts,
+      filters: sorted.filters,
+      columnWidths: sorted.columnWidths,
+    };
+    databaseItemsState.settled = true;
+    databaseQueryState.tableQueryAnswered = false;
+    await renderDatabaseView();
+    await act(async () => {
+      await Promise.resolve();
+    });
+
+    expect(contentDatabaseQueryMock).toHaveBeenLastCalledWith(
+      "document-1",
+      expect.any(Number),
+      expect.objectContaining({ sorts: sorted.sorts }),
+    );
+    expect(findButtonByText(container, "New")).toBeTruthy();
+  });
+
   it("shows a retryable error instead of rows when the view's rows cannot be read", async () => {
     databaseItemsState.failed = true;
     await renderDatabaseView();

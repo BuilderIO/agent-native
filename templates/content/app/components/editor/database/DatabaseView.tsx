@@ -1710,11 +1710,12 @@ function DatabaseTable({
   );
   // A failed read has no rows to expand, so calendar and timeline views would
   // otherwise count it as an expansion still pending and never draw.
-  const isDatabaseViewLoading =
+  const isDatabaseViewRowsPending =
     !database.itemsFailed &&
-    (isDatabaseInitialLoading ||
-      isClientQueryExpansionPending ||
-      (database.isFetching && Boolean(tableQuery)));
+    (isDatabaseInitialLoading || isClientQueryExpansionPending);
+  const isDatabaseViewLoading =
+    isDatabaseViewRowsPending ||
+    (!database.itemsFailed && database.isFetching && Boolean(tableQuery));
   const searchFindsNothing =
     searchQuery.trim().length > 0 &&
     activeFilters.length > 0 &&
@@ -1773,7 +1774,7 @@ function DatabaseTable({
     !(
       hydratedDatabaseId === databaseId &&
       database.itemsSettled &&
-      !isDatabaseViewLoading
+      !isDatabaseViewRowsPending
     );
   useEffect(() => {
     if (firstViewPending) return;
