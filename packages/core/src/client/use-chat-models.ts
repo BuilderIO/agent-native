@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { DEFAULT_MODEL } from "../agent/default-model.js";
+import { MODEL_CATALOG } from "../agent/model-catalog.js";
 import {
   upgradeModelForProvider,
   type ModelEngineConfig,
@@ -605,10 +606,14 @@ export function useChatModels({
             finish();
             return;
           }
-          // A catalog that lacks an engine-scoped choice is a state of the
-          // catalog, not a decision by the user: persisting the substitute
-          // would make one such load permanent after the catalog recovers.
-          applyFallback(!selection.selectedEngine);
+          // A catalog that lacks a known model is a state of the catalog, not
+          // a decision by the user: persisting the substitute would make one
+          // such load permanent after the catalog recovers. Retired or
+          // unknown ids still get replaced.
+          const savedModelIsKnown =
+            !!selection.selectedEngine &&
+            MODEL_CATALOG.some((entry) => entry.id === selection.selectedModel);
+          applyFallback(!savedModelIsKnown);
           finish();
         })
         .catch(() => {
