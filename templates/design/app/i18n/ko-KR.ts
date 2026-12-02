@@ -1395,6 +1395,16 @@ export default {
     },
     collaborators: "공동 작업자",
     share: "공유",
+    build: {
+      trigger: "빌드",
+      dismiss: "변경 취소",
+      text: "텍스트",
+      loadError: "변경 사항을 불러오지 못했습니다",
+      truncated: "처음 50개 프레임만 변경 사항을 확인합니다",
+      cannotDismiss: "이 변경은 여기서 취소할 수 없습니다",
+      added: "추가됨",
+      removed: "삭제됨",
+    },
     signUpToSave: "가입",
     signUpToSaveDescription:
       "무료 계정을 만들어 디자인과 화면 레이아웃을 저장하고 새 방향을 생성하세요.",

@@ -18,6 +18,7 @@ import {
 } from "@tabler/icons-react";
 
 import { BreakpointDeviceControl } from "@/components/design/BreakpointBar";
+import { BuildMenu } from "@/components/design/BuildMenu";
 import { DesignEditorSkeleton } from "@/components/design/DesignEditorSkeleton";
 import { AskAgentDock } from "@/components/design/editor/AskAgentBar";
 import { DesignBottomToolbar } from "@/components/design/editor/DesignBottomToolbar";
@@ -103,6 +104,7 @@ import { mergePresenceUsers } from "./presence-users";
 import { shouldDisableExportsUntilCanvasFramesExist } from "./selection-state";
 import { getDesignBottomToolbarMode } from "./tool-state";
 import { type EditorMode } from "./types";
+import type { PendingChangesState } from "./use-pending-changes";
 import { renderEditorCanvasArea } from "./view/editor-canvas-area";
 import { renderEditorDialogs } from "./view/editor-dialogs";
 import { DesignFirstOutputNextStep } from "./view/first-output-next-step";
@@ -158,6 +160,7 @@ export function renderDesignEditorView({
   editorSourceAndSync,
   editorScreenRendering,
   canvasImagesReady,
+  pendingChanges,
 }: {
   editorCore: EditorCore;
   editorHistory: EditorHistory;
@@ -181,6 +184,7 @@ export function renderDesignEditorView({
   editorSourceAndSync: EditorSourceAndSync;
   editorScreenRendering: EditorScreenRendering;
   canvasImagesReady: boolean;
+  pendingChanges: PendingChangesState;
 }) {
   const {
     t,
@@ -994,6 +998,20 @@ export function renderDesignEditorView({
       }
     } else if (!canRenderAuthenticatedShare) {
       return sessionResolved ? signedOutPersistenceActions : null;
+    }
+
+    if (
+      anStudioEnabled &&
+      (pendingChanges.changes.length > 0 || pendingChanges.status === "error")
+    ) {
+      return (
+        <div className="flex shrink-0 items-center">
+          <BuildMenu
+            pending={pendingChanges}
+            triggerClassName={shareSegmentClassName}
+          />
+        </div>
+      );
     }
 
     return (

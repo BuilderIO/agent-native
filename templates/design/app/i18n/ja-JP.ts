@@ -1412,6 +1412,16 @@ export default {
     },
     collaborators: "共同編集者",
     share: "共有",
+    build: {
+      trigger: "ビルド",
+      dismiss: "変更を破棄",
+      text: "テキスト",
+      loadError: "変更を読み込めませんでした",
+      truncated: "変更の確認は最初の50フレームのみです",
+      cannotDismiss: "この変更はここでは破棄できません",
+      added: "追加",
+      removed: "削除",
+    },
     signUpToSave: "登録",
     signUpToSaveDescription:
       "無料アカウントを作成して、デザインや画面レイアウトを保存し、新しい案を生成できます。",
