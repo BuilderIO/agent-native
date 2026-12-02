@@ -2067,6 +2067,9 @@ describe("mountActionRoutes", () => {
     const result = await mounted[0].handler(event);
 
     expect(event._status).toBe(500);
+    expect(event._responseHeaders).not.toHaveProperty(
+      "x-agent-native-action-message",
+    );
     expect(result).toEqual({
       error: "Verification timed out",
       errorCode: "workspace_feature_flag_verification_timeout",

@@ -1960,8 +1960,10 @@ function mountActionRoutesInternal(
                   isAgentActionStopError(err) ||
                   markedExpected;
                 // Only typed refusals vouch for their text; validation and
-                // arbitrary explicit-status errors share this body shape.
-                if (isContractError) {
+                // arbitrary explicit-status errors share this body shape. The
+                // client only surfaces 4xx authored messages, so typed 5xx
+                // responses stay unmarked.
+                if (isContractError && status >= 400 && status < 500) {
                   setResponseHeader(
                     event,
                     "X-Agent-Native-Action-Message",
