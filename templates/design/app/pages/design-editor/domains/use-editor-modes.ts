@@ -685,11 +685,36 @@ export function useEditorModes({
     () =>
       interactLocationEnabled
         ? overviewScreens.flatMap((screen) => {
-            const metadata = screenMetadata[screen.id];
+            const metadata = screenMetadata[screen.id] as
+              | {
+                  title?: unknown;
+                  appCapture?: {
+                    location?: { width?: unknown };
+                    capturedAt?: unknown;
+                  };
+                }
+              | undefined;
             const route = appFrameScope(metadata)
               ? frameRoute(screen, metadata)
               : null;
-            return route ? [{ id: screen.id, ...route }] : [];
+            if (!route) return [];
+            const width = metadata?.appCapture?.location?.width;
+            const capturedAt = metadata?.appCapture?.capturedAt;
+            return [
+              {
+                id: screen.id,
+                ...route,
+                page: route.state
+                  ? `${route.route} · ${route.state}`
+                  : route.route,
+                name:
+                  typeof metadata?.title === "string" && metadata.title
+                    ? metadata.title
+                    : prettyScreenName(screen.filename),
+                ...(typeof width === "number" ? { width } : {}),
+                ...(typeof capturedAt === "string" ? { capturedAt } : {}),
+              },
+            ];
           })
         : [],
     [interactLocationEnabled, overviewScreens, screenMetadata],
@@ -705,7 +730,7 @@ export function useEditorModes({
         capturedFrames.map((frame) => [
           frame.id,
           {
-            page: frame.state ? `${frame.route} · ${frame.state}` : frame.route,
+            page: frame.page,
             badge:
               frameStatus.isError ||
               (frameStatus.data?.truncated &&
@@ -720,22 +745,17 @@ export function useEditorModes({
     [capturedFrames, frameStatus.isError, frameStatus.data],
   );
   const appFrameRefresh = useMemo(() => {
-    const frame = capturedFrameAtPage
-      ? overviewScreens.find((screen) => screen.id === capturedFrameAtPage)
-      : undefined;
+    const frame = capturedFrames.find(
+      (captured) => captured.id === capturedFrameAtPage,
+    );
     const scope = frame ? appFrameScope(screenMetadata[frame.id]) : null;
     if (!frame || (scope !== "page" && scope !== "viewport")) return null;
-    const title = (screenMetadata[frame.id] as { title?: unknown } | undefined)
-      ?.title;
     return {
       id: frame.id,
-      name:
-        typeof title === "string" && title
-          ? title
-          : prettyScreenName(frame.filename),
+      name: frame.name,
       mode: scope === "page" ? ("page" as const) : ("visible" as const),
     };
-  }, [capturedFrameAtPage, overviewScreens, screenMetadata]);
+  }, [capturedFrameAtPage, capturedFrames, screenMetadata]);
   const requestDarkStyles = useCallback(() => {
     runRequestDarkStyles({
       designId: id,
@@ -1491,6 +1511,8 @@ export function useEditorModes({
     openAppFrameInInteract,
     appFrameRefresh,
     appFrameLabels,
+    capturedFrames,
+    appScreenId,
     suppressOverviewPopForExplicitZoomRef,
     handleModeChange,
     handleOverviewFrameAction,

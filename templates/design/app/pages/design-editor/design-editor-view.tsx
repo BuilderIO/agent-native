@@ -52,7 +52,7 @@ import {
 } from "@/components/ui/tooltip";
 import { SaveStatusIndicator } from "@/components/visual-editor/SaveStatusIndicator";
 import { getDesignHostChannel } from "@/host/design-host-channel";
-import { isDesignHostChatEmbed } from "@/lib/agent-chat";
+import { isDesignHostChatEmbed, sendToDesignAgentChat } from "@/lib/agent-chat";
 import {
   DESIGN_IMPORT_FORMATS,
   importFormatsAccept,
@@ -1261,7 +1261,39 @@ export function renderDesignEditorView({
   const alignDisabledReason = alignDisabledReasonKey
     ? t(alignDisabledReasonKey)
     : undefined;
+  const selectedAppFrame = editorModes.capturedFrames.find(
+    (frame) => frame.id === selectedScreenGeometry?.id,
+  );
   const editPanelProps = {
+    appFrameOrigin: selectedAppFrame
+      ? {
+          page: selectedAppFrame.page,
+          ...(selectedAppFrame.width === undefined
+            ? {}
+            : { width: selectedAppFrame.width }),
+          ...(selectedAppFrame.capturedAt === undefined
+            ? {}
+            : { capturedAt: selectedAppFrame.capturedAt }),
+          onAskAgent: () =>
+            sendToDesignAgentChat({
+              message: "",
+              context: JSON.stringify({
+                designId: id,
+                capturedAppFrame: selectedAppFrame,
+              }),
+              contextLabel: selectedAppFrame.name,
+              submit: false,
+              openSidebar: true,
+            }),
+          ...(editorModes.appScreenId
+            ? {
+                onOpenInInteract: () =>
+                  editorModes.openAppFrameInInteract(selectedAppFrame.id),
+              }
+            : {}),
+          ...(canEditDesign ? { onDelete: handleRemoveSelectedScreen } : {}),
+        }
+      : undefined,
     selectedElement,
     textEditingState,
     selectionHidden: activeLayerHidden,

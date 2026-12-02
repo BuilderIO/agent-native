@@ -1359,6 +1359,11 @@ export default {
         "代理程式變更了此畫框的程式碼。在此頁面開啟應用程式，然後在擷取中選擇重新整理。",
       statusUnknown: "狀態不明",
       statusUnknownHint: "無法確認此畫框的程式碼是否已變更。",
+      origin: "擷取來源",
+      originWidth: "寬 {{width}} px",
+      askAgent: "詢問代理程式",
+      openInInteract: "在 Interact 中開啟",
+      deleteFrame: "刪除畫框",
       captured: "已擷取到畫布，名稱為 {{name}}",
       capturedPageTop:
         "已將 {{height}}px 頁面頂部的 {{max}}px 擷取到畫布，名稱為 {{name}}",

@@ -1175,6 +1175,11 @@ export default {
         "에이전트가 이 프레임의 코드를 변경했습니다. 이 페이지에서 앱을 연 다음 캡처에서 새로 고침을 선택하세요.",
       statusUnknown: "상태 알 수 없음",
       statusUnknownHint: "이 프레임의 코드가 변경되었는지 확인할 수 없습니다.",
+      origin: "캡처 위치",
+      originWidth: "너비 {{width}}px",
+      askAgent: "에이전트에게 묻기",
+      openInInteract: "Interact에서 열기",
+      deleteFrame: "프레임 삭제",
       captured: "캔버스에 캡처됨: {{name}}",
       capturedPageTop:
         "{{height}}px 페이지의 상단 {{max}}px를 캔버스에 캡처됨: {{name}}",

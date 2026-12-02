@@ -1155,6 +1155,11 @@ export default {
         "智能体更改了此画框的代码。在此页面打开应用，然后在捕获中选择刷新。",
       statusUnknown: "状态未知",
       statusUnknownHint: "无法检查此画框的代码是否已更改。",
+      origin: "捕获来源",
+      originWidth: "宽 {{width}} px",
+      askAgent: "询问智能体",
+      openInInteract: "在 Interact 中打开",
+      deleteFrame: "删除画框",
       captured: "已捕获到画布，名称为 {{name}}",
       capturedPageTop:
         "已将 {{height}}px 页面顶部的 {{max}}px 捕获到画布，名称为 {{name}}",
