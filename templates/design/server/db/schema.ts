@@ -16,6 +16,12 @@ import {
   uniqueIndex,
 } from "drizzle-orm/pg-core";
 
+import type {
+  CapturedElement,
+  FrameCaptureScope,
+  FrameLocation,
+} from "../../shared/app-frames.js";
+
 export const designs = table("designs", {
   id: text("id").primaryKey(),
   title: text("title").notNull(),
@@ -345,6 +351,33 @@ export const designAppRuns = table(
   },
   (row) => [
     index("design_app_runs_design_idx").on(row.designId, row.startedAt),
+  ],
+);
+
+export const designFrameCaptures = table(
+  "design_frame_captures",
+  {
+    id: text("id").primaryKey(),
+    designId: text("design_id")
+      .notNull()
+      .references(() => designs.id, { onDelete: "cascade" }),
+    frameId: text("frame_id").notNull(),
+    html: text("html").notNull(),
+    elements: jsonb("elements")
+      .$type<Record<string, CapturedElement>>()
+      .notNull(),
+    location: jsonb("location").$type<FrameLocation>().notNull(),
+    scope: jsonb("scope").$type<FrameCaptureScope>().notNull(),
+    capturedAt: text("captured_at").notNull(),
+    capturedAfterRunId: text("captured_after_run_id"),
+    capturedBy: text("captured_by").notNull(),
+  },
+  (row) => [
+    index("design_frame_captures_frame_idx").on(
+      row.designId,
+      row.frameId,
+      row.capturedAt,
+    ),
   ],
 );
 

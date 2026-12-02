@@ -1,5 +1,6 @@
 import { parse, serialize, type DefaultTreeAdapterTypes } from "parse5";
 
+import type { CapturedElement, FrameLocation } from "./app-frames.js";
 import { itemAt } from "./item-at.js";
 
 export const INTERACT_SELECT = "agent-native:interact-select";
@@ -18,6 +19,7 @@ export const CAPTURE_FRAME_STYLE_ATTRIBUTE = "data-agent-native-capture-frame";
 
 export const CAPTURE_MAX_CHARS = 5_000_000;
 export const CAPTURE_MAX_DIMENSION_PX = 20_000;
+export const CAPTURE_MAX_ELEMENTS = 20_000;
 
 export type InteractCaptureMode = "page" | "visible" | "part";
 
@@ -42,6 +44,11 @@ export interface InteractCaptureViewport {
   scrollY: number;
 }
 
+export interface InteractCaptureApp {
+  location: FrameLocation;
+  elements: Record<string, CapturedElement>;
+}
+
 export type InteractCaptureResult =
   | {
       ok: true;
@@ -49,6 +56,7 @@ export type InteractCaptureResult =
       viewport: InteractCaptureViewport;
       documentHeight: number;
       part?: { nodeId: string; width: number; height: number };
+      app?: InteractCaptureApp;
     }
   | {
       ok: false;
@@ -139,6 +147,56 @@ function parseViewport(value: unknown): InteractCaptureViewport | null {
   };
 }
 
+function boundedString(value: unknown, max: number): value is string {
+  return typeof value === "string" && value.length > 0 && value.length <= max;
+}
+
+export function parseInteractCaptureApp(
+  value: unknown,
+): InteractCaptureApp | null {
+  if (!value || typeof value !== "object") return null;
+  const app = value as Record<string, unknown>;
+  const location = app.location as Record<string, unknown> | null;
+  if (
+    !location ||
+    typeof location !== "object" ||
+    !boundedString(location.route, 4096) ||
+    !location.route.startsWith("/") ||
+    (location.state !== undefined && !boundedString(location.state, 256)) ||
+    !finite(location.width) ||
+    location.width <= 0
+  ) {
+    return null;
+  }
+  if (!app.elements || typeof app.elements !== "object") return null;
+  const entries = Object.entries(app.elements as Record<string, unknown>);
+  if (entries.length > CAPTURE_MAX_ELEMENTS) return null;
+  const elements: Record<string, CapturedElement> = {};
+  for (const [nodeId, raw] of entries) {
+    const anchor = (raw as { anchor?: Record<string, unknown> } | null)?.anchor;
+    if (
+      !boundedString(nodeId, 256) ||
+      !anchor ||
+      !boundedString(anchor.file, 1024) ||
+      !finite(anchor.line) ||
+      !finite(anchor.column)
+    ) {
+      return null;
+    }
+    elements[nodeId] = {
+      anchor: { file: anchor.file, line: anchor.line, column: anchor.column },
+    };
+  }
+  return {
+    location: {
+      route: location.route,
+      ...(location.state !== undefined ? { state: location.state } : {}),
+      width: location.width,
+    },
+    elements,
+  };
+}
+
 export function parseInteractCaptureResult(
   value: unknown,
 ): InteractCaptureResult {
@@ -179,12 +237,22 @@ export function parseInteractCaptureResult(
     }
     part = { nodeId: raw.nodeId, width: raw.width, height: raw.height };
   }
+  const elementCount = Object.keys(
+    (result.app as { elements?: object } | undefined)?.elements ?? {},
+  ).length;
+  if (elementCount > CAPTURE_MAX_ELEMENTS) {
+    return { ok: false, reason: "snapshot-too-large" };
+  }
+  const app =
+    result.app === undefined ? undefined : parseInteractCaptureApp(result.app);
+  if (app === null) return unavailable;
   return {
     ok: true,
     html: result.html,
     viewport,
     documentHeight: result.documentHeight,
     ...(part ? { part } : {}),
+    ...(app ? { app } : {}),
   };
 }
 
