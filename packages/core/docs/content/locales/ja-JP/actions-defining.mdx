@@ -414,7 +414,7 @@ if (!email) {
 
 ブラウザーは `{ error, errorCode, details }` を受け取ります。`useActionQuery()`、`useActionMutation()`、`callAction()` はいずれも `status`、`errorCode`、`details` を持つ `Error` として公開します。そのメッセージは、以下で説明する `actionErrorMessage()` で表示します。
 
-`error.message` には `Action <name> failed:` という接頭辞が残ります。これはコンソール向けであり、トーストでは不自然に読めます。`actionErrorMessage()` は次の順でメッセージを選びます。アクション自身が書いた型付きの 4xx 拒否（例: `fail()`、または明示的なメッセージを持つアクセス拒否）であれば、アクションが書いたメッセージを返します。それがなければ、アプリの既知のカタログ文言を返します。どちらもなければ、渡したフォールバックを返し、フォールバックがなければ `undefined` を返します。
+`error.message` には `Action <name> failed:` という接頭辞が残ります。これはコンソール向けであり、トーストでは不自然に読めます。`actionErrorMessage()` は次の順でメッセージを選びます。信頼できる、型付きで呼び出し元が読める 4xx 拒否（例: `fail()` や明示的なアクセス拒否）であれば、そのメッセージを返します。それがなければ、アプリの既知のカタログ文言を返します。どちらもなければ、渡したフォールバックを返し、フォールバックがなければ `undefined` を返します。
 
 ```tsx
 import {

@@ -409,7 +409,7 @@ if (!email) {
 
 浏览器收到 `{ error, errorCode, details }`。`useActionQuery()`、`useActionMutation()` 和 `callAction()` 都会把它暴露为带有 `status`、`errorCode` 和 `details` 的 `Error`。请使用下文介绍的 `actionErrorMessage()` 显示其消息。
 
-`error.message` 会保留 `Action <name> failed:` 前缀，它适合出现在控制台，放进 toast 里则读起来别扭。`actionErrorMessage()` 按以下顺序选择消息。action 自己编写的类型化 4xx 拒绝（例如 `fail()`，或带有明确消息的访问拒绝）会返回 action 写下的消息。没有时，返回应用已知的目录文案。否则返回你传入的 fallback，未传入时返回 `undefined`：
+`error.message` 会保留 `Action <name> failed:` 前缀，它适合出现在控制台，放进 toast 里则读起来别扭。`actionErrorMessage()` 按以下顺序选择消息。可信、类型化且调用方可读的 4xx 拒绝（例如 `fail()` 或明确的访问拒绝）会返回其自身的消息。没有时，返回应用已知的目录文案。否则返回你传入的 fallback，未传入时返回 `undefined`：
 
 ```tsx
 import {

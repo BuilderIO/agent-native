@@ -415,7 +415,7 @@ if (!email) {
 
 O navegador recebe `{ error, errorCode, details }`. `useActionQuery()`, `useActionMutation()` e `callAction()` expõem isso como um `Error` carregando `status`, `errorCode` e `details`. Mostre a mensagem dele com `actionErrorMessage()`, descrito abaixo.
 
-`error.message` mantém um prefixo `Action <name> failed:`, que cabe em um console e soa errado em um toast. `actionErrorMessage()` escolhe a mensagem nesta ordem. Uma recusa 4xx tipada escrita pela action (por exemplo, com `fail()` ou uma recusa de acesso com mensagem explícita) devolve a mensagem que a action escreveu. Sem ela, devolve o texto conhecido do catálogo do app. Caso contrário, devolve o fallback informado, ou `undefined` se nenhum for informado:
+`error.message` mantém um prefixo `Action <name> failed:`, que cabe em um console e soa errado em um toast. `actionErrorMessage()` escolhe a mensagem nesta ordem. Uma recusa 4xx confiável, tipada e legível pelo chamador (por exemplo, `fail()` ou uma negação de acesso explícita) devolve a própria mensagem. Sem ela, devolve o texto conhecido do catálogo do app. Caso contrário, devolve o fallback informado, ou `undefined` se nenhum for informado:
 
 ```tsx
 import {
