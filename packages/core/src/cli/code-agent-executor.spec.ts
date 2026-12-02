@@ -1,8 +1,11 @@
 import fs from "node:fs";
+import http from "node:http";
+import type { AddressInfo } from "node:net";
 import os from "node:os";
 import path from "node:path";
 import { Writable } from "node:stream";
 
+import { createMcpHandler, McpServer } from "@modelcontextprotocol/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { EngineContentPart } from "../agent/engine/types.js";
@@ -174,6 +177,74 @@ describe("executeCodeAgentRun", () => {
         { type: "text", text: "Describe this image" },
       ],
     });
+  });
+
+  it("offers the Desktop computer bridge's tools to a packaged native run", async () => {
+    useTempCodeAgentsHome();
+    const token = "x".repeat(43);
+    const bridge = await startComputerBridge(token);
+    vi.stubEnv("AGENT_NATIVE_DEPLOYMENT_ENVIRONMENT", "production");
+    vi.stubEnv("AGENT_USER_EMAIL", "");
+    vi.stubEnv("MCP_SERVERS", JSON.stringify({ servers: {} }));
+    vi.stubEnv("AGENT_NATIVE_CODE_AGENT_MCP_SERVER_ALLOWLIST", "__none__");
+    vi.stubEnv("AGENT_NATIVE_DESKTOP_CHILD", "1");
+    vi.stubEnv("AGENT_NATIVE_DESKTOP_COMPUTER_MCP_URL", bridge.url);
+    vi.stubEnv("AGENT_NATIVE_DESKTOP_COMPUTER_MCP_TOKEN", token);
+    const run = createCodeAgentRunRecord({
+      goalId: "task",
+      title: "Open the working folder in Content",
+      status: "queued",
+      cwd: process.cwd(),
+    });
+    let offeredTools: string[] = [];
+    const engine: AgentEngine = {
+      name: "tool-capture",
+      label: "Tool Capture",
+      defaultModel: "tool-capture",
+      supportedModels: ["tool-capture"],
+      capabilities: {
+        thinking: false,
+        promptCaching: false,
+        vision: false,
+        computerUse: false,
+        parallelToolCalls: false,
+      },
+      async *stream(options) {
+        offeredTools = options.tools.map((tool) => tool.name);
+        yield {
+          type: "assistant-content",
+          parts: [{ type: "text", text: "done" }],
+        };
+        yield { type: "stop", reason: "end_turn" };
+      },
+    };
+
+    try {
+      await executeCodeAgentRun({
+        runId: run.id,
+        prompt: "Open this folder in Content",
+        engine,
+      });
+
+      expect(offeredTools).toContain(
+        "mcp__agent-native-desktop-computer__content_open_local_working_copy",
+      );
+      expect(bridge.authorizations.length).toBeGreaterThan(0);
+      expect(new Set(bridge.authorizations)).toEqual(
+        new Set([`Bearer ${token}`]),
+      );
+      expect(listCodeAgentTranscriptEvents(run.id)).toContainEqual(
+        expect.objectContaining({
+          message: "Connected 1 MCP tool for this run.",
+          metadata: expect.objectContaining({
+            servers: ["agent-native-desktop-computer"],
+          }),
+        }),
+      );
+    } finally {
+      vi.unstubAllEnvs();
+      await bridge.close();
+    }
   });
 
   it("pauses with a credential hint when no provider key is available", async () => {
@@ -2044,6 +2115,72 @@ function createReadAttemptEngine(filePaths: string[]): AgentEngine {
       };
       yield { type: "stop", reason: "end_turn" };
     },
+  };
+}
+
+async function startComputerBridge(token: string): Promise<{
+  url: string;
+  authorizations: string[];
+  close: () => Promise<void>;
+}> {
+  const handler = createMcpHandler(
+    () => {
+      const server = new McpServer({ name: "computer", version: "1.0.0" });
+      server.registerTool(
+        "content_open_local_working_copy",
+        { description: "Open the run's working folder in Content" },
+        async () => ({ content: [{ type: "text", text: "opened" }] }),
+      );
+      return server;
+    },
+    { legacy: "stateless", responseMode: "auto" },
+  );
+  const authorizations: string[] = [];
+  const respond = async (
+    request: http.IncomingMessage,
+    response: http.ServerResponse,
+  ): Promise<void> => {
+    authorizations.push(request.headers.authorization ?? "");
+    if (request.headers.authorization !== `Bearer ${token}`) {
+      response.writeHead(401).end();
+      return;
+    }
+    const chunks: Buffer[] = [];
+    for await (const chunk of request) chunks.push(chunk as Buffer);
+    const headers = new Headers();
+    for (let index = 0; index < request.rawHeaders.length; index += 2) {
+      headers.append(
+        request.rawHeaders[index] ?? "",
+        request.rawHeaders[index + 1] ?? "",
+      );
+    }
+    const reply = await handler.fetch(
+      new Request(`http://127.0.0.1${request.url ?? "/"}`, {
+        method: request.method,
+        headers,
+        ...(chunks.length > 0 ? { body: Buffer.concat(chunks) } : {}),
+      }),
+    );
+    response.writeHead(reply.status, Object.fromEntries(reply.headers));
+    response.end(Buffer.from(await reply.arrayBuffer()));
+  };
+  const server = http.createServer((request, response) => {
+    respond(request, response).catch((error: unknown) => {
+      response.destroy(error instanceof Error ? error : undefined);
+    });
+  });
+  await new Promise<void>((resolve) =>
+    server.listen(0, "127.0.0.1", () => resolve()),
+  );
+  const { port } = server.address() as AddressInfo;
+  return {
+    url: `http://127.0.0.1:${port}/mcp`,
+    authorizations,
+    close: () =>
+      new Promise<void>((resolve) => {
+        server.closeAllConnections();
+        server.close(() => resolve());
+      }),
   };
 }
 
