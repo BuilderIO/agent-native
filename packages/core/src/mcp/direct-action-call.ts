@@ -96,6 +96,7 @@ import {
   type McpConnectionRequiredDetails,
 } from "./execute-action-call.js";
 import { mcpResponseOutputCheck } from "./output-contract.js";
+import { isMcpScriptApprovalRequestState } from "./script-approvals.js";
 
 /**
  * The direct `tools/call` adapter's action branch, and the only caller of
@@ -378,7 +379,8 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
       },
       approval: {
         state: () =>
-          isMcpActionConnectionState(rawRequestState)
+          isMcpActionConnectionState(rawRequestState) ||
+          isMcpScriptApprovalRequestState(rawRequestState)
             ? undefined
             : rawRequestState,
         decision: () =>
