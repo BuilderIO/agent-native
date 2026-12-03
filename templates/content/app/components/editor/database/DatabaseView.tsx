@@ -16711,7 +16711,10 @@ function databaseFilterDefaultValueForNewItem(
         databasePropertyOptionIdForFilterValue(property, value) ?? value,
     );
   }
-  if (property.definition.type === "person" && filter.operator === "contains") {
+  if (
+    property.definition.type === "person" &&
+    (filter.operator === "contains" || filter.operator === "equals")
+  ) {
     const viewer = viewerEmail.trim();
     const values = databaseFilterSelectedValues(filter.value).flatMap((value) =>
       contentDatabaseFilterValueIsMe(value)

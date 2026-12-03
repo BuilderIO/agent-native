@@ -13,6 +13,7 @@ import {
 } from "@agent-native/toolkit/app/filters";
 import type { DocumentProperty, DocumentPropertyType } from "@shared/api";
 import {
+  CONTENT_DATABASE_FILTER_ME,
   contentDatabaseFilterDateRangeValues,
   contentDatabaseFilterOperatorsForType,
   contentDatabaseFilterTree,
@@ -181,7 +182,8 @@ function optionIds(
       options.find(
         (option) =>
           option.id.toLowerCase() === wanted ||
-          option.label.trim().toLowerCase() === wanted,
+          (option.id !== CONTENT_DATABASE_FILTER_ME &&
+            option.label.trim().toLowerCase() === wanted),
       )?.id ?? value
     );
   });

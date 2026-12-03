@@ -1593,9 +1593,16 @@ describe("new database item defaults", () => {
         "ada@example.com",
       ),
       databasePropertyValuesForNewItem([meFilter], [ownerProperty], "and"),
+      databasePropertyValuesForNewItem(
+        [{ ...meFilter, operator: "equals" }],
+        [ownerProperty],
+        "and",
+        "ada@example.com",
+      ),
     ]).toEqual([
       { owner: ["ada@example.com", "lin@example.com"] },
       { owner: ["lin@example.com"] },
+      { owner: ["ada@example.com", "lin@example.com"] },
     ]);
   });
 

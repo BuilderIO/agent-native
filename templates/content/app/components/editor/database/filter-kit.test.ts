@@ -173,6 +173,35 @@ describe("contentFiltersToKitState", () => {
     ]);
   });
 
+  it("keeps a person saved by the name me apart from Me", () => {
+    const meAndPeople = [
+      { id: "@me", name: "Me" },
+      { id: "ME", name: "ME" },
+    ];
+    const read = (choices: Array<{ id: string; name: string }>) =>
+      contentFiltersToKitState(
+        [
+          {
+            key: "owner",
+            label: "Owner",
+            operator: "contains",
+            value: '["me"]',
+          },
+        ],
+        "and",
+        properties,
+        contentFilterFields(properties, {
+          nameLabel,
+          choices: (candidate) =>
+            candidate.definition.id === "owner" ? choices : [],
+        }),
+      ).items;
+    expect([read(meAndPeople), read(meAndPeople.slice(0, 1))]).toMatchObject([
+      [{ kind: "rule", value: ["ME"] }],
+      [{ kind: "rule", value: ["me"] }],
+    ]);
+  });
+
   it("reads a range by its two ends and keeps a half-filled one", () => {
     const state = contentFiltersToKitState(
       [
