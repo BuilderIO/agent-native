@@ -1,6 +1,17 @@
 import { ActionContractError } from "@agent-native/core/action";
 import { accessFilter, resolveAccess } from "@agent-native/core/sharing";
-import { and, eq, exists, inArray, isNull, or, sql } from "drizzle-orm";
+import {
+  and,
+  asc,
+  eq,
+  exists,
+  inArray,
+  isNotNull,
+  isNull,
+  like,
+  or,
+  sql,
+} from "drizzle-orm";
 
 import { schema } from "../server/db/index.js";
 import type {
@@ -9,8 +20,11 @@ import type {
 } from "../shared/api.js";
 import {
   MAX_RELATION_TARGETS,
+  SUB_ITEM_LOOP_MESSAGE,
+  isSubItemsParentProperty,
   normalizeRelationIds,
   parsePropertyOptions,
+  parsePropertyValue,
 } from "../shared/properties.js";
 import { chunks } from "./_batch-utils.js";
 import { sortRowIds } from "./_row-lock-order.js";
@@ -192,10 +206,12 @@ export async function validateRelationWrite(
   db: Db,
   {
     definition,
+    documentId,
     nextValue,
     previousValue,
   }: {
-    definition: { optionsJson?: string | null };
+    definition: { id: string; optionsJson?: string | null };
+    documentId: string | null;
     nextValue: unknown;
     previousValue: unknown;
   },
@@ -211,6 +227,13 @@ export async function validateRelationWrite(
       "RELATION_LIMIT_EXCEEDED",
       `A relation can link to at most ${MAX_RELATION_TARGETS} pages`,
     );
+  }
+  const parentRelation =
+    parsePropertyOptions(definition.optionsJson).relation?.parent === true;
+  if (parentRelation && ids.length > 1) {
+    relationError("SUB_ITEM_ONE_PARENT", "A row can have only one parent.", {
+      documentId,
+    });
   }
   const previous = new Set(normalizeRelationIds(previousValue));
   const added = ids.filter((id) => !previous.has(id));
@@ -254,7 +277,233 @@ export async function validateRelationWrite(
       { invalidIds },
     );
   }
+  const [parentId] = ids;
+  if (parentRelation && documentId && parentId) {
+    await assertNoSubItemLoop(db, {
+      propertyId: definition.id,
+      documentId,
+      parentId,
+    });
+  }
   return ids;
+}
+
+async function assertNoSubItemLoop(
+  db: Db,
+  {
+    propertyId,
+    documentId,
+    parentId,
+  }: { propertyId: string; documentId: string; parentId: string },
+) {
+  const seen = new Set<string>();
+  let current: string | undefined = parentId;
+  while (current && !seen.has(current)) {
+    if (current === documentId) {
+      relationError("SUB_ITEM_LOOP", SUB_ITEM_LOOP_MESSAGE, {
+        documentId,
+        parentId,
+      });
+    }
+    seen.add(current);
+    const [stored] = await db
+      .select({ valueJson: schema.documentPropertyValues.valueJson })
+      .from(schema.documentPropertyValues)
+      .where(
+        and(
+          eq(schema.documentPropertyValues.documentId, current),
+          eq(schema.documentPropertyValues.propertyId, propertyId),
+        ),
+      )
+      .limit(1);
+    [current] = normalizeRelationIds(parsePropertyValue(stored?.valueJson));
+  }
+}
+
+async function trashedMembers(
+  db: Db,
+  databaseId: string,
+  documentIds: string[],
+): Promise<Set<string>> {
+  const trashed = new Set<string>();
+  for (const chunk of chunks(documentIds, 200)) {
+    const rows: Array<{ id: string }> = await db
+      .select({ id: schema.documents.id })
+      .from(schema.documents)
+      .innerJoin(
+        schema.contentDatabaseItems,
+        and(
+          eq(schema.contentDatabaseItems.documentId, schema.documents.id),
+          eq(schema.contentDatabaseItems.databaseId, databaseId),
+        ),
+      )
+      .where(
+        and(
+          inArray(schema.documents.id, chunk),
+          isNotNull(schema.documents.trashedAt),
+        ),
+      );
+    for (const row of rows) trashed.add(row.id);
+  }
+  return trashed;
+}
+
+async function readableSubItemsDatabase(db: Db, databaseId: string) {
+  const database = await liveDatabase(db, databaseId);
+  return database && !database.systemRole && (await canReadDatabase(database))
+    ? database
+    : null;
+}
+
+export async function nearestLiveSubItemAncestors(
+  db: Db,
+  {
+    databaseId,
+    propertyId,
+    parentIds,
+  }: { databaseId: string; propertyId: string; parentIds: string[] },
+): Promise<Map<string, string | null>> {
+  const result = new Map<string, string | null>();
+  if (parentIds.length === 0) return result;
+  if (!(await readableSubItemsDatabase(db, databaseId))) return result;
+  const parentOfTrashed = new Map<string, string | null>();
+  const seen = new Set<string>();
+  let pending = normalizeRelationIds(parentIds);
+  while (pending.length > 0) {
+    for (const id of pending) seen.add(id);
+    const trashed = await trashedMembers(db, databaseId, pending);
+    const next: string[] = [];
+    for (const chunk of chunks([...trashed], 200)) {
+      const rows: Array<{ documentId: string; valueJson: string | null }> =
+        await db
+          .select({
+            documentId: schema.documentPropertyValues.documentId,
+            valueJson: schema.documentPropertyValues.valueJson,
+          })
+          .from(schema.documentPropertyValues)
+          .where(
+            and(
+              eq(schema.documentPropertyValues.propertyId, propertyId),
+              inArray(schema.documentPropertyValues.documentId, chunk),
+            ),
+          );
+      const stored = new Map(
+        rows.map((row) => [row.documentId, row.valueJson]),
+      );
+      for (const id of chunk) {
+        const [parentId] = normalizeRelationIds(
+          parsePropertyValue(stored.get(id) ?? null),
+        );
+        const parent = parentId && parentId !== id ? parentId : null;
+        parentOfTrashed.set(id, parent);
+        if (parent && !seen.has(parent)) next.push(parent);
+      }
+    }
+    pending = next;
+  }
+  for (const parentId of parentIds) {
+    if (!parentOfTrashed.has(parentId)) continue;
+    const visited = new Set<string>();
+    let ancestor: string | null = parentId;
+    while (
+      ancestor &&
+      parentOfTrashed.has(ancestor) &&
+      !visited.has(ancestor)
+    ) {
+      visited.add(ancestor);
+      ancestor = parentOfTrashed.get(ancestor) ?? null;
+    }
+    result.set(
+      parentId,
+      ancestor && !parentOfTrashed.has(ancestor) ? ancestor : null,
+    );
+  }
+  return result;
+}
+
+async function directSubItemIds(
+  db: Db,
+  {
+    databaseId,
+    propertyId,
+    documentId,
+  }: { databaseId: string; propertyId: string; documentId: string },
+): Promise<string[]> {
+  const rows: Array<{ documentId: string; valueJson: string | null }> = await db
+    .select({
+      documentId: schema.documentPropertyValues.documentId,
+      valueJson: schema.documentPropertyValues.valueJson,
+    })
+    .from(schema.documentPropertyValues)
+    .innerJoin(
+      schema.contentDatabaseItems,
+      and(
+        eq(
+          schema.contentDatabaseItems.documentId,
+          schema.documentPropertyValues.documentId,
+        ),
+        eq(schema.contentDatabaseItems.databaseId, databaseId),
+      ),
+    )
+    .where(
+      and(
+        eq(schema.documentPropertyValues.propertyId, propertyId),
+        like(schema.documentPropertyValues.valueJson, `%${documentId}%`),
+      ),
+    )
+    .orderBy(
+      asc(schema.contentDatabaseItems.position),
+      asc(schema.contentDatabaseItems.id),
+    );
+  return rows.flatMap((row) => {
+    const [parentId] = normalizeRelationIds(parsePropertyValue(row.valueJson));
+    return parentId === documentId && row.documentId !== documentId
+      ? [row.documentId]
+      : [];
+  });
+}
+
+export async function resolveSubItemTargets(
+  db: Db,
+  {
+    databaseId,
+    propertyId,
+    documentId,
+  }: { databaseId: string; propertyId: string; documentId: string },
+): Promise<DocumentPropertyRelationTarget[]> {
+  const subItemIds = await directSubItemIds(db, {
+    databaseId,
+    propertyId,
+    documentId,
+  });
+  const seen = new Set([documentId, ...subItemIds]);
+  let trashed = await trashedMembers(db, databaseId, subItemIds);
+  if (trashed.size > 0 && (await readableSubItemsDatabase(db, databaseId))) {
+    while (trashed.size > 0) {
+      const lifted: string[] = [];
+      for (const trashedId of trashed) {
+        for (const id of await directSubItemIds(db, {
+          databaseId,
+          propertyId,
+          documentId: trashedId,
+        })) {
+          if (seen.has(id)) continue;
+          seen.add(id);
+          lifted.push(id);
+        }
+      }
+      subItemIds.push(...lifted);
+      trashed = await trashedMembers(db, databaseId, lifted);
+    }
+  }
+  const resolved = await resolveRelationTargets(db, {
+    targetDatabaseId: databaseId,
+    documentIds: subItemIds,
+  });
+  return subItemIds.flatMap((id) => {
+    const target = resolved.get(id);
+    return target ? [target] : [];
+  });
 }
 
 /**
@@ -295,17 +544,60 @@ export async function withRelationTargets(
     );
   }
 
+  const missingParents = new Map<
+    string,
+    { databaseId: string; propertyId: string; parentIds: Set<string> }
+  >();
+  for (const properties of propertyLists) {
+    for (const property of properties) {
+      const targetId = property.definition.options.relation?.databaseId;
+      if (!targetId || !isSubItemsParentProperty(property.definition)) continue;
+      const [parentId] = normalizeRelationIds(property.value);
+      if (!parentId || resolvedByTarget.get(targetId)?.has(parentId)) continue;
+      const key = JSON.stringify([targetId, property.definition.id]);
+      let missing = missingParents.get(key);
+      if (!missing) {
+        missing = {
+          databaseId: targetId,
+          propertyId: property.definition.id,
+          parentIds: new Set(),
+        };
+        missingParents.set(key, missing);
+      }
+      missing.parentIds.add(parentId);
+    }
+  }
+  const ancestorsByKey = new Map<string, Map<string, string | null>>();
+  for (const [key, missing] of missingParents) {
+    ancestorsByKey.set(
+      key,
+      await nearestLiveSubItemAncestors(db, {
+        databaseId: missing.databaseId,
+        propertyId: missing.propertyId,
+        parentIds: [...missing.parentIds],
+      }),
+    );
+  }
+
   return propertyLists.map((properties) =>
     properties.map((property) => {
       if (property.definition.type !== "relation") return property;
       const targetId = property.definition.options.relation?.databaseId;
       const resolved = targetId ? resolvedByTarget.get(targetId) : undefined;
+      const [parentId] = normalizeRelationIds(property.value);
+      const ancestors = ancestorsByKey.get(
+        JSON.stringify([targetId, property.definition.id]),
+      );
+      const nearestAncestorId = parentId ? ancestors?.get(parentId) : undefined;
       return {
         ...property,
         relationTargets: normalizeRelationIds(property.value).flatMap((id) => {
           const target = resolved?.get(id);
           return target ? [target] : [];
         }),
+        ...(parentId && nearestAncestorId !== undefined
+          ? { subItemParentInTrash: { parentId, nearestAncestorId } }
+          : {}),
       };
     }),
   );

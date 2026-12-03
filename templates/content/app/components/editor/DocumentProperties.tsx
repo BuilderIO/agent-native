@@ -1,6 +1,7 @@
 import { emailToName } from "@agent-native/core/client/collab";
 import { useSession } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
+import { useLabState } from "@agent-native/core/client/labs";
 import { useFileUploadStatus } from "@agent-native/core/client/uploads";
 import { reportWriteFailure } from "@agent-native/core/client/write-failure";
 import {
@@ -28,6 +29,7 @@ import type {
   DocumentProperty,
   DocumentPropertyRelationTarget,
 } from "@shared/api";
+import { CONTENT_SUB_ITEMS } from "@shared/labs";
 import { privateMediaIdFromSrc } from "@shared/private-media";
 import {
   CONTENT_FORM_RESPONSE_ANONYMOUS,
@@ -42,6 +44,7 @@ import {
   isEmptyPropertyValue,
   isComputedPropertyType,
   isOnlyBlocksFieldDeletion,
+  isSubItemsParentProperty,
   isUrlPropertyValue,
   MAX_RELATION_TARGETS,
   normalizeDatePropertyValue,
@@ -196,6 +199,7 @@ import {
 } from "./database/row-view-layout";
 import { databaseSortDirectionLabel } from "./database/sort-direction";
 import type { DatabaseFilter, DatabaseSort } from "./database/types";
+import { DocumentSubItems } from "./DocumentSubItems";
 import { EmojiPicker } from "./EmojiPicker";
 import { imageUploadErrorMessage, uploadImageFile } from "./image-upload";
 import {
@@ -1153,6 +1157,14 @@ export function DocumentProperties({
   const properties = (loaded ? data.properties : []).filter(
     (property) => property.definition.type !== "blocks",
   );
+  const subItemsLab = useLabState(CONTENT_SUB_ITEMS).enabled;
+  const subItemsProperty = subItemsLab
+    ? (properties.find(
+        (property) =>
+          isSubItemsParentProperty(property.definition) &&
+          property.subItems !== undefined,
+      ) ?? null)
+    : null;
   const layout = databaseRowPropertyLayout(properties, rowView);
   const emptyWhenOpened = useEmptyWhenOpened(
     `${documentId}\n${databaseId}`,
@@ -1282,6 +1294,21 @@ export function DocumentProperties({
             />
           ) : null}
         </CollapsedProperties>
+      ) : null}
+
+      {subItemsProperty &&
+      databaseId &&
+      databaseDocumentId &&
+      !rowViewPending &&
+      (!readFailed || leaveReadFailureToPage) ? (
+        <DocumentSubItems
+          key={documentId}
+          property={subItemsProperty}
+          documentId={documentId}
+          databaseId={databaseId}
+          databaseDocumentId={databaseDocumentId}
+          canAdd={canEditValues}
+        />
       ) : null}
 
       {showSchemaRows &&
@@ -3239,6 +3266,7 @@ function RelationValueEditor({
     databaseDocumentId,
   );
   const targetDatabaseId = property.definition.options.relation?.databaseId;
+  const parentRelation = isSubItemsParentProperty(property.definition);
   // Every pick and removal saves at once. Saves run one at a time and always
   // send the latest list, so a slow or failed save can't undo a newer one.
   // `savedRef` is the last value the server accepted, for rolling back.
@@ -3380,6 +3408,10 @@ function RelationValueEditor({
 
   function add(id: string) {
     const current = selectedRef.current;
+    if (parentRelation) {
+      if (id !== documentId && current[0] !== id) commit([id]);
+      return;
+    }
     if (current.includes(id) || current.length >= MAX_RELATION_TARGETS) {
       return;
     }
@@ -3430,14 +3462,16 @@ function RelationValueEditor({
   }
 
   const unselectedRows = rows.filter(
-    (row) => !selected.includes(row.documentId),
+    (row) =>
+      !selected.includes(row.documentId) &&
+      !(parentRelation && row.documentId === documentId),
   );
   const needle = query.trim().toLowerCase();
   const canCreate =
     searchIsCurrent &&
     !!firstPage?.rowCreation &&
     !!needle &&
-    selected.length < MAX_RELATION_TARGETS &&
+    (parentRelation || selected.length < MAX_RELATION_TARGETS) &&
     !rows.some((row) => row.title.trim().toLowerCase() === needle);
   const visibleSelected = selected.filter((id) => {
     if (!needle) return true;
@@ -3517,7 +3551,7 @@ function RelationValueEditor({
         unselectedRows.length === 0 ? null : (
           <>
             <div className="px-2 pb-1 pt-2 text-xs font-medium text-muted-foreground">
-              {selected.length > 0
+              {selected.length > 0 && !parentRelation
                 ? t("editor.properties.selectMore")
                 : t("editor.properties.selectAPage")}
             </div>
@@ -3555,7 +3589,8 @@ function RelationValueEditor({
                   key={row.documentId}
                   className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-sm hover:bg-accent disabled:opacity-50"
                   disabled={
-                    !searchIsCurrent || selected.length >= MAX_RELATION_TARGETS
+                    !searchIsCurrent ||
+                    (!parentRelation && selected.length >= MAX_RELATION_TARGETS)
                   }
                   onClick={() => add(row.documentId)}
                 >

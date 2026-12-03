@@ -2,6 +2,21 @@ import { commentAttributionMessagesByLocale } from "../../shared/comment-attribu
 import { buildMessagesForLocale } from "../i18n-data";
 
 const database = {
+  subItems: "Subelementos",
+  subItemsParentColumnName: "Elemento principal",
+  addSubItem: "Añadir subelemento",
+  newSubItemTitle: "Título del nuevo subelemento",
+  openSubItemsOf: "Mostrar subelementos de {{title}}",
+  closeSubItemsOf: "Ocultar subelementos de {{title}}",
+  subItemsContextRow: "Se muestra porque coincide un subelemento",
+  failedToAddSubItem: "No se pudo añadir el subelemento",
+  subItemAddedAtTopLevel: "Se añadió la fila, pero no como subelemento",
+  subItemLoop:
+    "Una fila no puede anidarse en sí misma ni en uno de sus propios subelementos.",
+  subItemOneParent: "Una fila solo puede tener un elemento principal.",
+  failedToTurnOnSubItems: "No se pudieron activar los subelementos",
+  searchForAParent: "Buscar un elemento principal",
+  removeParent: "Quitar elemento principal",
   githubLinkTitle: "Vincular una carpeta de GitHub",
   githubNewCollectionTitle: "Nueva colección desde una carpeta de GitHub",
   githubLinkDescription:
@@ -2346,6 +2361,9 @@ const overrides = {
     labRules: "Reglas",
     labRulesDescription:
       "Rellena una columna de la colección automáticamente cuando se añade una fila o cambia otra columna.",
+    labSubItems: "Subelementos",
+    labSubItemsDescription:
+      "Anida las filas de una colección bajo una fila principal en las vistas de tabla y lista, y muestra los subelementos de cada fila en su página.",
     labSlashAdvancedCode: "Bloques de código avanzados",
     labSlashAdvancedCodeDescription:
       "Añade bloques de código y pestañas de código al menú de comandos.",

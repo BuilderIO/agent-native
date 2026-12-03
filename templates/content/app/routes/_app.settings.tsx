@@ -18,6 +18,7 @@ import {
   CONTENT_SLASH_DEVELOPER_DOCS,
   CONTENT_SLASH_LAYOUTS,
   CONTENT_SLASH_VISUALS,
+  CONTENT_SUB_ITEMS,
 } from "@shared/labs";
 import { useMemo } from "react";
 
@@ -70,29 +71,34 @@ export default function SettingsRoute() {
                 displayName: t("settings.labRules"),
                 description: t("settings.labRulesDescription"),
               }
-            : lab.key === CONTENT_SLASH_ADVANCED_CODE.key
+            : lab.key === CONTENT_SUB_ITEMS.key
               ? {
-                  displayName: t("settings.labSlashAdvancedCode"),
-                  description: t("settings.labSlashAdvancedCodeDescription"),
+                  displayName: t("settings.labSubItems"),
+                  description: t("settings.labSubItemsDescription"),
                 }
-              : lab.key === CONTENT_SLASH_LAYOUTS.key
+              : lab.key === CONTENT_SLASH_ADVANCED_CODE.key
                 ? {
-                    displayName: t("settings.labSlashLayouts"),
-                    description: t("settings.labSlashLayoutsDescription"),
+                    displayName: t("settings.labSlashAdvancedCode"),
+                    description: t("settings.labSlashAdvancedCodeDescription"),
                   }
-                : lab.key === CONTENT_SLASH_VISUALS.key
+                : lab.key === CONTENT_SLASH_LAYOUTS.key
                   ? {
-                      displayName: t("settings.labSlashVisuals"),
-                      description: t("settings.labSlashVisualsDescription"),
+                      displayName: t("settings.labSlashLayouts"),
+                      description: t("settings.labSlashLayoutsDescription"),
                     }
-                  : lab.key === CONTENT_SLASH_DEVELOPER_DOCS.key
+                  : lab.key === CONTENT_SLASH_VISUALS.key
                     ? {
-                        displayName: t("settings.labSlashDeveloperDocs"),
-                        description: t(
-                          "settings.labSlashDeveloperDocsDescription",
-                        ),
+                        displayName: t("settings.labSlashVisuals"),
+                        description: t("settings.labSlashVisualsDescription"),
                       }
-                    : {}),
+                    : lab.key === CONTENT_SLASH_DEVELOPER_DOCS.key
+                      ? {
+                          displayName: t("settings.labSlashDeveloperDocs"),
+                          description: t(
+                            "settings.labSlashDeveloperDocsDescription",
+                          ),
+                        }
+                      : {}),
       })),
     [t],
   );

@@ -2,6 +2,20 @@ import { commentAttributionMessagesByLocale } from "../../shared/comment-attribu
 import { buildMessagesForLocale } from "../i18n-data";
 
 const database = {
+  subItems: "하위 항목",
+  subItemsParentColumnName: "상위 항목",
+  addSubItem: "하위 항목 추가",
+  newSubItemTitle: "새 하위 항목 제목",
+  openSubItemsOf: "{{title}}의 하위 항목 펼치기",
+  closeSubItemsOf: "{{title}}의 하위 항목 접기",
+  subItemsContextRow: "일치하는 하위 항목이 있어 표시됨",
+  failedToAddSubItem: "하위 항목을 추가하지 못했습니다",
+  subItemAddedAtTopLevel: "행이 추가되었지만 하위 항목으로 추가되지 않았습니다",
+  subItemLoop: "행을 자기 자신이나 자신의 하위 항목 아래에 중첩할 수 없습니다.",
+  subItemOneParent: "행에는 상위 항목을 하나만 지정할 수 있습니다.",
+  failedToTurnOnSubItems: "하위 항목을 켜지 못했습니다",
+  searchForAParent: "상위 항목 검색",
+  removeParent: "상위 항목 제거",
   fitToWidth: "너비에 맞추기",
   githubLinkTitle: "GitHub 폴더 연결",
   githubNewCollectionTitle: "GitHub 폴더로 새 컬렉션 만들기",
@@ -2039,6 +2053,9 @@ const overrides = {
     labRules: "규칙",
     labRulesDescription:
       "행이 추가되거나 다른 열이 바뀌면 컬렉션의 열을 자동으로 설정합니다.",
+    labSubItems: "하위 항목",
+    labSubItemsDescription:
+      "표 보기와 목록 보기에서 컬렉션의 행을 상위 행 아래에 중첩하고, 각 행의 페이지에 하위 항목을 나열합니다.",
     labSlashAdvancedCode: "고급 코드 블록",
     labSlashAdvancedCodeDescription:
       "슬래시 메뉴에 코드 및 코드 탭 블록을 추가합니다.",

@@ -2,6 +2,22 @@ import { commentAttributionMessagesByLocale } from "../../shared/comment-attribu
 import { buildMessagesForLocale } from "../i18n-data";
 
 const database = {
+  subItems: "Unterelemente",
+  subItemsParentColumnName: "Übergeordnet",
+  addSubItem: "Unterelement hinzufügen",
+  newSubItemTitle: "Titel des neuen Unterelements",
+  openSubItemsOf: "Unterelemente von {{title}} einblenden",
+  closeSubItemsOf: "Unterelemente von {{title}} ausblenden",
+  subItemsContextRow: "Angezeigt, weil ein Unterelement passt",
+  failedToAddSubItem: "Unterelement konnte nicht hinzugefügt werden",
+  subItemAddedAtTopLevel:
+    "Die Zeile wurde hinzugefügt, aber nicht als Unterelement",
+  subItemLoop:
+    "Eine Zeile kann nicht unter sich selbst oder unter einem ihrer eigenen Unterelemente angeordnet werden.",
+  subItemOneParent: "Eine Zeile kann nur eine übergeordnete Zeile haben.",
+  failedToTurnOnSubItems: "Unterelemente konnten nicht aktiviert werden",
+  searchForAParent: "Übergeordnete Zeile suchen",
+  removeParent: "Übergeordnete Zeile entfernen",
   fitToWidth: "An Breite anpassen",
   githubLinkTitle: "GitHub-Ordner verknüpfen",
   githubNewCollectionTitle: "Neue Sammlung aus einem GitHub-Ordner",
@@ -2114,6 +2130,9 @@ const overrides = {
     labRules: "Regeln",
     labRulesDescription:
       "Setzt eine Spalte einer Sammlung automatisch, wenn eine Zeile hinzukommt oder sich eine andere Spalte ändert.",
+    labSubItems: "Unterelemente",
+    labSubItemsDescription:
+      "Ordnet die Zeilen einer Sammlung in Tabellen- und Listenansichten unter einer übergeordneten Zeile an und listet die Unterelemente jeder Zeile auf ihrer Seite auf.",
     labSlashAdvancedCode: "Erweiterte Codeblöcke",
     labSlashAdvancedCodeDescription:
       "Fügt Code- und Code-Tab-Blöcke zum Slash-Menü hinzu.",

@@ -2,6 +2,21 @@ import { commentAttributionMessagesByLocale } from "../../shared/comment-attribu
 import { buildMessagesForLocale } from "../i18n-data";
 
 const database = {
+  subItems: "Sous-éléments",
+  subItemsParentColumnName: "Parent",
+  addSubItem: "Ajouter un sous-élément",
+  newSubItemTitle: "Titre du nouveau sous-élément",
+  openSubItemsOf: "Afficher les sous-éléments de {{title}}",
+  closeSubItemsOf: "Masquer les sous-éléments de {{title}}",
+  subItemsContextRow: "Affiché car un sous-élément correspond",
+  failedToAddSubItem: "Impossible d’ajouter le sous-élément",
+  subItemAddedAtTopLevel: "La ligne a été ajoutée, mais pas comme sous-élément",
+  subItemLoop:
+    "Une ligne ne peut pas être imbriquée sous elle-même ni sous l’un de ses propres sous-éléments.",
+  subItemOneParent: "Une ligne ne peut avoir qu’un seul parent.",
+  failedToTurnOnSubItems: "Impossible d’activer les sous-éléments",
+  searchForAParent: "Rechercher un parent",
+  removeParent: "Retirer le parent",
   fitToWidth: "Ajuster à la largeur",
   githubLinkTitle: "Lier un dossier GitHub",
   githubNewCollectionTitle: "Nouvelle collection à partir d’un dossier GitHub",
@@ -2116,6 +2131,9 @@ const overrides = {
     labRules: "Règles",
     labRulesDescription:
       "Remplit automatiquement une colonne de la collection quand une ligne est ajoutée ou qu'une autre colonne change.",
+    labSubItems: "Sous-éléments",
+    labSubItemsDescription:
+      "Imbrique les lignes d’une collection sous une ligne parente dans les vues Tableau et Liste, et affiche les sous-éléments de chaque ligne sur sa page.",
     labSlashAdvancedCode: "Blocs de code avancés",
     labSlashAdvancedCodeDescription:
       "Ajoutez des blocs de code et d’onglets de code au menu slash.",

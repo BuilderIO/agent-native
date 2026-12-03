@@ -23,6 +23,21 @@ import { trashMessagesByLocale } from "./trash-messages";
 import { trashRetentionMessagesByLocale } from "./trash-retention-messages";
 
 const databaseMessages = {
+  subItems: "Sub-items",
+  subItemsParentColumnName: "Parent",
+  addSubItem: "Add sub-item",
+  newSubItemTitle: "New sub-item title",
+  openSubItemsOf: "Show sub-items of {{title}}",
+  closeSubItemsOf: "Hide sub-items of {{title}}",
+  subItemsContextRow: "Shown because a sub-item matches",
+  failedToAddSubItem: "Couldn’t add the sub-item",
+  subItemAddedAtTopLevel: "The row was added, but not as a sub-item",
+  subItemLoop:
+    "A row can't be nested under itself or under one of its own sub-items.",
+  subItemOneParent: "A row can have only one parent.",
+  failedToTurnOnSubItems: "Couldn’t turn on sub-items",
+  searchForAParent: "Search for a parent",
+  removeParent: "Remove parent",
   githubLinkTitle: "Link a GitHub folder",
   githubNewCollectionTitle: "New collection from a GitHub folder",
   githubLinkDescription:
@@ -1684,6 +1699,9 @@ const enUS = {
     labRules: "Rules",
     labRulesDescription:
       "Set a collection column automatically when a row is added or another column changes.",
+    labSubItems: "Sub-items",
+    labSubItemsDescription:
+      "Nest a collection’s rows under a parent row in Table and List views, and list each row’s sub-items on its page.",
     labSlashAdvancedCode: "Advanced code blocks",
     labSlashAdvancedCodeDescription:
       "Add structured code and code-tabs blocks to the slash menu.",

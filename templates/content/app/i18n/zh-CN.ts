@@ -2,6 +2,20 @@ import { commentAttributionMessagesByLocale } from "../../shared/comment-attribu
 import { buildMessagesForLocale } from "../i18n-data";
 
 const database = {
+  subItems: "子项",
+  subItemsParentColumnName: "父项",
+  addSubItem: "添加子项",
+  newSubItemTitle: "新子项标题",
+  openSubItemsOf: "展开 {{title}} 的子项",
+  closeSubItemsOf: "收起 {{title}} 的子项",
+  subItemsContextRow: "因有子项匹配而显示",
+  failedToAddSubItem: "无法添加子项",
+  subItemAddedAtTopLevel: "已添加该行，但未能将其设为子项",
+  subItemLoop: "行不能嵌套在自身或其子项之下。",
+  subItemOneParent: "一行只能有一个父项。",
+  failedToTurnOnSubItems: "无法开启子项",
+  searchForAParent: "搜索父项",
+  removeParent: "移除父项",
   githubLinkTitle: "关联 GitHub 文件夹",
   githubNewCollectionTitle: "从 GitHub 文件夹新建集合",
   githubLinkDescription:
@@ -2054,6 +2068,9 @@ const overrides = {
       "在 Content 中连接并复用受管控的参考上下文。",
     labRules: "规则",
     labRulesDescription: "在添加行或其他列发生变化时，自动设置集合中的某一列。",
+    labSubItems: "子项",
+    labSubItemsDescription:
+      "在表格和列表视图中将集合的行嵌套在父行之下，并在每一行的页面上列出其子项。",
     labSlashAdvancedCode: "高级代码块",
     labSlashAdvancedCodeDescription: "在斜杠菜单中添加代码和代码标签页块。",
     labSlashLayouts: "布局块",
