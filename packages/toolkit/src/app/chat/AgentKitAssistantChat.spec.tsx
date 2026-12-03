@@ -12107,7 +12107,7 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(chatMocks.setupCardProps.statusUnavailable).toBeUndefined();
   });
 
-  it("keeps the model catalog retry reachable beside the unavailable setup card", async () => {
+  it("uses one setup card for unavailable readiness and retries both status sources", async () => {
     const onRetryModelList = vi.fn();
     chatMocks.readiness = {
       canChat: false,
@@ -12119,15 +12119,20 @@ describe("AgentKitAssistantChat host behavior", () => {
 
     expect(chatMocks.setupCardProps).toMatchObject({
       statusUnavailable: true,
+      onRetry: expect.any(Function),
     });
-    expect(chatMocks.providerGateProps).toMatchObject({
-      modelListUnavailable: true,
-    });
-    expect(container.textContent).toContain(
-      "agentChat.setup.modelListUnavailable",
+    expect(chatMocks.providerGateProps).toBeNull();
+    expect(
+      container.querySelector('[data-testid="provider-status-gate"]'),
+    ).toBeNull();
+
+    const dispatchEvent = vi.spyOn(window, "dispatchEvent");
+    await act(async () => chatMocks.setupCardProps.onRetry());
+    expect(dispatchEvent).toHaveBeenCalledWith(
+      expect.objectContaining({ type: "agent-engine:configured-changed" }),
     );
-    await act(async () => chatMocks.providerGateProps.onRetry());
     expect(onRetryModelList).toHaveBeenCalledOnce();
+    dispatchEvent.mockRestore();
   });
 
   it("still shows the provider unavailable gate when the hint has no card to carry it", async () => {

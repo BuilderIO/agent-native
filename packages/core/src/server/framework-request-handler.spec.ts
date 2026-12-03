@@ -364,6 +364,7 @@ describe("framework request handler", () => {
     expect(result).toEqual({
       error: "Use Builder.io or a provider API key before chatting.",
       code: "AGENT_CHAT_AI_SETUP_REQUIRED",
+      state: "missing",
     });
     expect(event.res.status).toBe(403);
   });

@@ -8,6 +8,7 @@ import {
   agentEngineStatusUrlForChatApi,
   ensureAgentEngineReadiness,
   getAgentEngineReadiness,
+  getAgentEngineSetupHint,
   getAgentEngineReadinessStoreCountForTests,
   invalidateAgentEngineReadiness,
   requireAgentEngineConfiguredForDispatch,
@@ -367,6 +368,27 @@ describe("useAgentEngineConfigured", () => {
         "fetch",
         vi.fn(async () => answer()),
       );
+    });
+
+    it("shares a setup hint between same-origin credential modes", async () => {
+      const statusUrl = new URL(
+        "/_agent-native/agent-engine/status",
+        window.location.origin,
+      ).toString();
+      const credentialedSource = { statusUrl, credentials: "include" as const };
+      const defaultSource = { statusUrl };
+
+      answer = missing;
+      await expect(
+        ensureAgentEngineReadiness({ source: credentialedSource }),
+      ).resolves.toBe("missing");
+      expect(getAgentEngineSetupHint(credentialedSource)).toBe(true);
+
+      answer = unreadable;
+      await expect(
+        ensureAgentEngineReadiness({ source: defaultSource }),
+      ).resolves.toBe("unavailable");
+      expect(getAgentEngineSetupHint(defaultSource)).toBe(true);
     });
 
     it("gives no hint when a configured status becomes unreadable", async () => {

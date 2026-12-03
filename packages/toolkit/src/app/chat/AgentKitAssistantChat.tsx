@@ -6341,14 +6341,21 @@ function AgentKitComposerSurface({
                 )
               }
               {...(readinessUnavailable
-                ? { statusUnavailable: true, onRetry: retryProviderStatus }
+                ? {
+                    statusUnavailable: true,
+                    onRetry: () => {
+                      retryProviderStatus();
+                      if (modelListUnavailable) props.onRetryModelList?.();
+                    },
+                  }
                 : {})}
             />
           ))
         : null}
       {!setupMissing &&
+      !setupCardVisible &&
       (modelListUnavailable ||
-        (!setupCardVisible && !canChat && providerStatus !== "configured")) ? (
+        (!canChat && providerStatus !== "configured")) ? (
         <GuidedQuestionProviderGate
           providerStatus={providerStatus}
           modelListUnavailable={modelListUnavailable}

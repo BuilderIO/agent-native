@@ -66,6 +66,7 @@ interface ReadinessSubscriber {
 
 interface AgentEngineReadinessStore {
   key: string;
+  setupHintKey: string;
   statusUrl: string;
   source?: AgentEngineReadinessSource;
   state: AgentEngineConfiguredState;
@@ -163,6 +164,29 @@ function normalizedHeaderEntries(headers: HeadersInit): [string, string[]][] {
     .map(([name, values]) => [name, values]);
 }
 
+function setupHintKeyFor(
+  statusUrl: string,
+  source: AgentEngineReadinessSource | undefined,
+  storeKey: string,
+): string {
+  if (
+    typeof window === "undefined" ||
+    (source?.fetch && source.fetch !== globalThis.fetch) ||
+    source?.headers
+  ) {
+    return storeKey;
+  }
+  const canonicalUrl = canonicalStatusUrl(statusUrl);
+  try {
+    if (new URL(canonicalUrl).origin === window.location.origin) {
+      return `same-origin:${canonicalUrl}`;
+    }
+  } catch {
+    return storeKey;
+  }
+  return storeKey;
+}
+
 function readinessSourceKey(
   statusUrl: string,
   source?: AgentEngineReadinessSource,
@@ -227,10 +251,12 @@ function storeFor(
   const statusUrl =
     source?.statusUrl ?? agentNativePath(AGENT_ENGINE_STATUS_PATH);
   const key = readinessSourceKey(statusUrl, source);
+  const setupHintKey = setupHintKeyFor(statusUrl, source, key);
   let store = stores.get(key);
   if (!store) {
     store = {
       key,
+      setupHintKey,
       statusUrl,
       ...(source ? { source } : {}),
       state: "unknown",
@@ -253,8 +279,8 @@ function rememberLastAnswer(
   store: AgentEngineReadinessStore,
   answer: "configured" | "missing",
 ): void {
-  lastAnswersByKey.delete(store.key);
-  lastAnswersByKey.set(store.key, answer);
+  lastAnswersByKey.delete(store.setupHintKey);
+  lastAnswersByKey.set(store.setupHintKey, answer);
   while (lastAnswersByKey.size > MAX_READINESS_STORES) {
     const oldestKey = lastAnswersByKey.keys().next().value;
     if (oldestKey === undefined) break;
@@ -516,7 +542,7 @@ export function getAgentEngineSetupHint(
   return (
     store.state === "missing" ||
     (store.state === "unavailable" &&
-      lastAnswersByKey.get(store.key) === "missing")
+      lastAnswersByKey.get(store.setupHintKey) === "missing")
   );
 }
 
