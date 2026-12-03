@@ -788,18 +788,17 @@ function livePreflightBlockMessage(args: {
       }));
   const written = builderCmsWrittenSourceFields(args.request);
   const baselineBlocksHash = args.bodyChange?.currentHash ?? null;
-  if (
-    liveTimestampsDiffer({
-      liveLastUpdated: args.liveState.lastUpdated,
-      baselineLastUpdated: args.baselineLastUpdated,
-    })
-  ) {
+  const liveValues = args.liveState.values;
+  const timestampsDiffer = liveTimestampsDiffer({
+    liveLastUpdated: args.liveState.lastUpdated,
+    baselineLastUpdated: args.baselineLastUpdated,
+  });
+  if (timestampsDiffer) {
     // A save sends only the fields it changes, so an edit elsewhere in the
     // entry is no conflict. Publication changes still need a fresh review.
     const fieldLevel =
       isBuilderCmsUnpublishedSaveEffect(args.effect) ||
       args.effect === "update_in_place";
-    const liveValues = args.liveState.values;
     // The body check below skips a missing hash, which is only safe while
     // the timestamps still vouch for the body.
     const bodyUnverifiable =
@@ -807,6 +806,12 @@ function livePreflightBlockMessage(args: {
     if (!fieldLevel || !liveValues || bodyUnverifiable) {
       return "Builder entry changed since this diff was approved; refresh and re-review.";
     }
+  }
+  if (
+    liveValues &&
+    (timestampsDiffer ||
+      (isBuilderCmsUnpublishedSaveEffect(args.effect) && args.baselineValues))
+  ) {
     const changedFields = written.fieldKeys.filter(
       (key) => !fieldStillReviewed(key, liveValues),
     );

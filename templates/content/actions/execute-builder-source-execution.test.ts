@@ -2740,6 +2740,26 @@ describe("Builder unpublished saves", () => {
     expect(deps.executeWrite).not.toHaveBeenCalled();
   });
 
+  it("blocks a draft save over a field Builder changed before Content's last save", async () => {
+    const { deps, run } = unpublishedSave({
+      readLiveEntry: {
+        exists: true,
+        published: "draft",
+        lastUpdated: BUILDER_LAST_UPDATED_MS,
+        blocksHash: null,
+        id: "builder-entry-1",
+        values: { "data.title": "Edited in Builder" },
+      },
+    });
+
+    await expect(run()).rejects.toMatchObject({
+      statusCode: 409,
+      message:
+        "Title changed in Builder since you edited it; refresh and re-review.",
+    });
+    expect(deps.executeWrite).not.toHaveBeenCalled();
+  });
+
   it("saves without touching an entry name Builder changed", async () => {
     const { deps, run } = unpublishedSave({
       rows: [

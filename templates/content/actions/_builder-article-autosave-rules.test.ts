@@ -120,6 +120,18 @@ describe("Builder article autosave rules", () => {
     ).toBeNull();
   });
 
+  it("waits at most two minutes for a Builder save dated ahead of Content's clock", () => {
+    expect(liveStop(editorSaving, { msSinceLiveSave: -60_000 })).not.toBeNull();
+    expect(
+      liveStop(editorSaving, {
+        msSinceLiveSave: -BUILDER_ARTICLE_AUTOSAVE_EDITOR_QUIET_MS,
+      }),
+    ).toBeNull();
+    expect(
+      liveStop(editorSaving, { msSinceLiveSave: -24 * 60 * 60_000 }),
+    ).toBeNull();
+  });
+
   it("saves when Content has read Builder's last save, though Builder still marks editor changes", () => {
     expect(
       liveStop(editorSaving, { readAt: liveSavedAt, msSinceLiveSave: 1_000 }),

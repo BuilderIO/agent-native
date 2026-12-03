@@ -73,7 +73,11 @@ function builderEditorSavedRecently(args: {
   const now = timestampMs(args.now);
   if (live === null || now === null) return false;
   if (live === timestampMs(args.baselineLastUpdated)) return false;
-  return now - live < BUILDER_ARTICLE_AUTOSAVE_EDITOR_QUIET_MS;
+  const age = now - live;
+  return (
+    age < BUILDER_ARTICLE_AUTOSAVE_EDITOR_QUIET_MS &&
+    age > -BUILDER_ARTICLE_AUTOSAVE_EDITOR_QUIET_MS
+  );
 }
 
 export function builderArticleAutosaveLiveStop(args: {

@@ -939,13 +939,16 @@ describe("Builder article autosave", () => {
 
   it("waits while Builder's editor is saving the draft, then saves once it goes quiet", async () => {
     const ids = await seedArticle();
-    const { deps, executeWrite, readLiveEntry } = harness({
+    const builderSavedAt = Date.parse("2026-06-29T15:00:30.000Z");
+    let now = builderSavedAt + 30_000;
+    const { deps, executeWrite } = harness({
       entryId: ids.entryId,
       live: {
         ...liveDraft(ids.entryId),
         hasAutosaves: true,
-        lastUpdated: Date.now() - 30_000,
+        lastUpdated: builderSavedAt,
       },
+      executionDeps: { now: () => new Date(now).toISOString() },
     });
     const run = () =>
       asOwner(() =>
@@ -964,11 +967,7 @@ describe("Builder article autosave", () => {
       reason: "builder_editor_changes",
     });
 
-    readLiveEntry.mockResolvedValue({
-      ...liveDraft(ids.entryId),
-      hasAutosaves: true,
-      lastUpdated: Date.now() - BUILDER_ARTICLE_AUTOSAVE_EDITOR_QUIET_MS,
-    });
+    now = builderSavedAt + BUILDER_ARTICLE_AUTOSAVE_EDITOR_QUIET_MS;
     await age(ids.sourceId);
     const saved = await run();
 
@@ -982,9 +981,21 @@ describe("Builder article autosave", () => {
 
   it("saves a draft Builder still marks with editor changes once Content has read them", async () => {
     const ids = await seedArticle();
+    const builderSavedAt = Date.parse("2026-06-29T15:00:30.000Z");
+    await getDb()
+      .update(schema.contentDatabaseSourceRows)
+      .set({ lastSourceUpdatedAt: String(builderSavedAt) })
+      .where(eq(schema.contentDatabaseSourceRows.sourceId, ids.sourceId));
     const { deps, executeWrite } = harness({
       entryId: ids.entryId,
-      live: { ...liveDraft(ids.entryId), hasAutosaves: true },
+      live: {
+        ...liveDraft(ids.entryId),
+        hasAutosaves: true,
+        lastUpdated: builderSavedAt,
+      },
+      executionDeps: {
+        now: () => new Date(builderSavedAt + 30_000).toISOString(),
+      },
     });
 
     const status = await asOwner(() =>
