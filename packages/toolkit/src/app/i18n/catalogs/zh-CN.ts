@@ -3781,6 +3781,12 @@ const messages: ToolkitAgentChatTranslation = {
   "connectAgent.copiedToast":
     "已复制提示词 — 粘贴到 Claude、ChatGPT、Codex 或你的代理中",
   "connectAgent.pillAriaLabel": "复制提示词以将此应用连接到你的代理",
+  "approvalsTab.noApprovals": "无需批准",
+  "approvalsTab.askBeforeRowChanges": "代理更改数据行前先询问",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "代理在更改集合中的数据行之前会先询问你。",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "“无需批准”已开启，因此代理不会询问。",
   "notifications.title": "通知",
   "notifications.markAllRead": "全部标为已读",
   "notifications.empty": "暂无通知。",

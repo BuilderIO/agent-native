@@ -4398,6 +4398,13 @@ const messages: ToolkitAgentChatTranslation = {
     "Invite copiée — collez-la dans Claude, ChatGPT, Codex ou votre agent",
   "connectAgent.pillAriaLabel":
     "Copier l’invite pour connecter cette application à votre agent",
+  "approvalsTab.noApprovals": "Aucune approbation",
+  "approvalsTab.askBeforeRowChanges":
+    "Demander avant que les agents modifient des lignes",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "Les agents vous demandent avant de modifier des lignes d’une collection.",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "« Aucune approbation » est activé, donc les agents ne demandent pas.",
   "notifications.title": "Notifications",
   "notifications.markAllRead": "Tout marquer comme lu",
   "notifications.empty": "Aucune notification pour l’instant.",

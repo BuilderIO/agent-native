@@ -219,6 +219,16 @@ export const IDENTITY_REKEY_COLUMNS: readonly IdentityColumn[] = [
     column: "owner_email",
     offboard: "retain",
   },
+  {
+    table: "mcp_script_continuations",
+    column: "owner_email",
+    offboard: "retain",
+  },
+  {
+    table: "mcp_script_approval_batches",
+    column: "owner_email",
+    offboard: "retain",
+  },
   // A missing connect-token row reads as "not revoked", so revoke, never delete.
   { table: "mcp_connect_tokens", column: "owner_email", offboard: "revoke" },
   { table: "mcp_connect_tokens", column: "created_by" },
