@@ -5,6 +5,7 @@ import { resolveAccess } from "@agent-native/core/sharing";
 import { z } from "zod";
 
 import "../server/db/index.js";
+import { isAnStudioEnabled } from "../server/lib/an-studio.js";
 import { withOwnerBuilderAccess } from "../server/lib/owner-access.js";
 import { resolveBuilderStatus } from "../shared/builder-app.js";
 
@@ -87,7 +88,9 @@ export default defineAction({
       };
     }
 
-    if (!status.builderEnabled) {
+    // AN Studio creates a Fusion project per app, so no shared branch project
+    // is needed.
+    if (!status.builderEnabled && !(await isAnStudioEnabled())) {
       return {
         connected: true,
         builderEnabled: false,
