@@ -1,6 +1,6 @@
 import { ActionContractError, embedApp } from "@agent-native/core";
 import type { ActionRunContext } from "@agent-native/core/action";
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, fail } from "@agent-native/core/action";
 import { getDbExec } from "@agent-native/core/db";
 import {
   ensureSuggestionTables,
@@ -484,8 +484,10 @@ export default defineAction({
   },
   run: async (args, ctx) => {
     const id = args.id;
-    if (!id) throw new Error("--id is required");
-    if (!args.find) throw new Error("--find is required");
+    if (!id)
+      fail("--id is required", { errorCode: "action_invalid_parameters" });
+    if (!args.find)
+      fail("--find is required", { errorCode: "action_invalid_parameters" });
     if (args.proposalId && !args.summary?.trim()) {
       throw new ActionContractError(
         "Appending to a proposal requires the same summary returned by its first suggested edit.",

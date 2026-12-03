@@ -86,6 +86,7 @@ export interface DragSnapResult {
 }
 
 export interface ResizeSnapOptions extends CanvasSnapOptions {
+  origin?: FrameGeometry;
   preserveAspectRatio?: boolean;
   minWidth?: number;
   minHeight?: number;
@@ -1169,7 +1170,6 @@ export function resizeFrameFromDelta(
           origin.width,
           width,
           handleAffectsWest(handle),
-          handleAffectsEast(handle),
           options.resizeFromCenter ||
             (!affectsHorizontal && width !== origin.width),
         ),
@@ -1186,7 +1186,6 @@ export function resizeFrameFromDelta(
           origin.height,
           height,
           handleAffectsNorth(handle),
-          handleAffectsSouth(handle),
           options.resizeFromCenter ||
             (!affectsVertical && height !== origin.height),
         ),
@@ -1717,7 +1716,7 @@ export function computeResizeSnap(
       sizeLimits,
     );
     const snappedFrame = clampFrameSize(
-      applyResizeSnapStep(aspect.frame, aspect.guides, options, true),
+      applyResizeSnapStep(aspect.frame, aspect.guides, handle, options, true),
       handle,
       maximumOnlyFrameSizeLimits(sizeLimits),
     );
@@ -1776,7 +1775,7 @@ export function computeResizeSnap(
   }
 
   const snappedFrame = clampFrameSize(
-    applyResizeSnapStep(nextFrame, guides, options, false),
+    applyResizeSnapStep(nextFrame, guides, handle, options, false),
     handle,
     maximumOnlyFrameSizeLimits(sizeLimits),
   );
@@ -1819,6 +1818,7 @@ function guidesMatchingResizedEdges(
 function applyResizeSnapStep(
   frame: FrameGeometry,
   guides: readonly AlignmentGuide[],
+  handle: ResizeHandle,
   options: ResizeSnapOptions,
   aspectLocked: boolean,
 ): FrameGeometry {
@@ -1826,18 +1826,32 @@ function applyResizeSnapStep(
   if (step <= 0) return frame;
   const claimedX = guides.some((guide) => guide.orientation === "vertical");
   const claimedY = guides.some((guide) => guide.orientation === "horizontal");
+  const fromCenter = options.resizeFromCenter ?? false;
+  function snap(key: "x" | "y" | "width" | "height") {
+    const start = options.origin?.[key];
+    if (start !== undefined && (step === 1 || frame[key] === start)) {
+      return start + Math.round(frame[key] - start);
+    }
+    return quantizeToStep(frame[key], step);
+  }
+  const snapWidth =
+    !claimedX &&
+    !aspectLocked &&
+    (!fromCenter || handleAffectsWest(handle) || handleAffectsEast(handle));
+  const snapHeight =
+    !claimedY &&
+    !aspectLocked &&
+    (!fromCenter || handleAffectsNorth(handle) || handleAffectsSouth(handle));
+  const width = snapWidth ? snap("width") : frame.width;
+  const height = snapHeight ? snap("height") : frame.height;
+  if (fromCenter)
+    return resizeFrameAtAnchor(frame, handle, width, height, true);
   return {
     ...frame,
-    x: claimedX ? frame.x : quantizeToStep(frame.x, step),
-    y: claimedY ? frame.y : quantizeToStep(frame.y, step),
-    width:
-      claimedX || aspectLocked
-        ? frame.width
-        : quantizeToStep(frame.width, step),
-    height:
-      claimedY || aspectLocked
-        ? frame.height
-        : quantizeToStep(frame.height, step),
+    x: claimedX ? frame.x : snap("x"),
+    y: claimedY ? frame.y : snap("y"),
+    width,
+    height,
   };
 }
 
@@ -1995,8 +2009,7 @@ function computeAspectPreservingResizeSnap(
         frame.height,
         nextHeight,
         handleAffectsNorth(handle),
-        handleAffectsSouth(handle),
-        !affectsVertical && nextHeight !== frame.height,
+        sizeLimits.resizeFromCenter || !affectsVertical,
       ),
     };
     return { frame: rescaled, guides: [xCandidate.guide] };
@@ -2019,8 +2032,7 @@ function computeAspectPreservingResizeSnap(
         frame.width,
         nextWidth,
         handleAffectsWest(handle),
-        handleAffectsEast(handle),
-        !affectsHorizontal && nextWidth !== frame.width,
+        sizeLimits.resizeFromCenter || !affectsHorizontal,
       ),
     };
     return { frame: rescaled, guides: [yCandidate.guide] };
@@ -2034,14 +2046,10 @@ function getResizedAxisStart(
   originSize: number,
   nextSize: number,
   affectsStart: boolean,
-  affectsEnd: boolean,
-  fromCenter: boolean,
+  fromCenter = false,
 ) {
-  if (fromCenter && (affectsStart || affectsEnd)) {
-    return originStart - (nextSize - originSize) / 2;
-  }
   if (fromCenter) return originStart + (originSize - nextSize) / 2;
-  if (affectsStart) return originStart + originSize - nextSize;
+  if (affectsStart) return originStart + (originSize - nextSize);
   return originStart;
 }
 
@@ -2395,23 +2403,49 @@ function applyResizeSnapOffset(
     minHeight: MIN_CANVAS_FRAME_HEIGHT,
   },
 ) {
-  if (axis === "x") {
-    return clampFrameSize(
-      handleAffectsWest(handle)
-        ? { ...frame, x: frame.x + offset, width: frame.width - offset }
-        : { ...frame, width: frame.width + offset },
-      handle,
-      sizeLimits,
-    );
-  }
-
+  const fromCenter = sizeLimits.resizeFromCenter ?? false;
+  const affectsStart =
+    axis === "x" ? handleAffectsWest(handle) : handleAffectsNorth(handle);
+  const sizeDelta = offset * (affectsStart ? -1 : 1) * (fromCenter ? 2 : 1);
   return clampFrameSize(
-    handleAffectsNorth(handle)
-      ? { ...frame, y: frame.y + offset, height: frame.height - offset }
-      : { ...frame, height: frame.height + offset },
+    resizeFrameAtAnchor(
+      frame,
+      handle,
+      frame.width + (axis === "x" ? sizeDelta : 0),
+      frame.height + (axis === "y" ? sizeDelta : 0),
+      fromCenter,
+    ),
     handle,
     sizeLimits,
   );
+}
+
+function resizeFrameAtAnchor(
+  frame: FrameGeometry,
+  handle: ResizeHandle,
+  width: number,
+  height: number,
+  fromCenter: boolean,
+): FrameGeometry {
+  return {
+    ...frame,
+    x: getResizedAxisStart(
+      frame.x,
+      frame.width,
+      width,
+      handleAffectsWest(handle),
+      fromCenter,
+    ),
+    y: getResizedAxisStart(
+      frame.y,
+      frame.height,
+      height,
+      handleAffectsNorth(handle),
+      fromCenter,
+    ),
+    width,
+    height,
+  };
 }
 
 function clampFrameSize(
@@ -2431,40 +2465,12 @@ function clampFrameSize(
     resizeFromCenter?: boolean;
   } = {},
 ) {
-  let next = { ...frame };
-  if (next.width < minWidth) {
-    if (handleAffectsWest(handle)) {
-      next.x = next.x + next.width - minWidth;
-    } else if (resizeFromCenter) {
-      next.x -= (minWidth - next.width) / 2;
-    }
-    next.width = minWidth;
-  }
-  if (maxWidth != null && next.width > maxWidth) {
-    if (handleAffectsWest(handle)) {
-      next.x = next.x + next.width - maxWidth;
-    } else if (resizeFromCenter) {
-      next.x += (next.width - maxWidth) / 2;
-    }
-    next.width = maxWidth;
-  }
-  if (next.height < minHeight) {
-    if (handleAffectsNorth(handle)) {
-      next.y = next.y + next.height - minHeight;
-    } else if (resizeFromCenter) {
-      next.y -= (minHeight - next.height) / 2;
-    }
-    next.height = minHeight;
-  }
-  if (maxHeight != null && next.height > maxHeight) {
-    if (handleAffectsNorth(handle)) {
-      next.y = next.y + next.height - maxHeight;
-    } else if (resizeFromCenter) {
-      next.y += (next.height - maxHeight) / 2;
-    }
-    next.height = maxHeight;
-  }
-  return next;
+  const width = Math.min(Math.max(frame.width, minWidth), maxWidth ?? Infinity);
+  const height = Math.min(
+    Math.max(frame.height, minHeight),
+    maxHeight ?? Infinity,
+  );
+  return resizeFrameAtAnchor(frame, handle, width, height, resizeFromCenter);
 }
 
 function getVerticalGuide(

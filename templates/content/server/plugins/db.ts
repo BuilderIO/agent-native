@@ -2050,6 +2050,21 @@ export const runContentMigrations = runMigrations(
       CREATE INDEX IF NOT EXISTS content_page_name_key_idx
         ON content_page_names (name_key)`,
     },
+    {
+      version: 152,
+      name: "content-document-full-width",
+      sql: `ALTER TABLE documents ADD COLUMN IF NOT EXISTS full_width INTEGER NOT NULL DEFAULT 0`,
+    },
+    {
+      version: 153,
+      name: "content-document-version-names",
+      sql: `ALTER TABLE document_versions ADD COLUMN IF NOT EXISTS name TEXT;
+      ALTER TABLE document_versions ADD COLUMN IF NOT EXISTS named_by TEXT;
+      ALTER TABLE document_versions ADD COLUMN IF NOT EXISTS named_at TEXT;
+      CREATE UNIQUE INDEX IF NOT EXISTS document_versions_owner_document_name_unique
+        ON document_versions (owner_email, document_id, lower(name))
+        WHERE name IS NOT NULL`,
+    },
   ],
   { table: "content_migrations" },
 );

@@ -42,6 +42,7 @@ export interface FormCanvasFillQuestion {
 
 export interface FormCanvasFillValue {
   mode: "fill";
+  choices?: "menu" | "rows";
   columns: ReadonlyMap<string, FormCanvasColumn>;
   questions: ReadonlyMap<string, FormCanvasFillQuestion>;
   answers: Readonly<Record<string, DocumentPropertyValue>>;

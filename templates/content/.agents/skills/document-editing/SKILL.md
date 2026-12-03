@@ -251,6 +251,19 @@ edit commits. Restore it before editing. A local-folder sync
 (`import-content-source`) leaves a page in Trash unchanged and lists it in
 `skipped`.
 
+A page a local folder owns (linked with `truthPolicy: "source_primary"`)
+refuses title, body and description edits, moves and Trash with
+`SOURCE_READ_ONLY` (409), naming the folder. So do batch row titles, Notion
+link and pull, deleting a collection's last Blocks field, row migrations, and
+Trash of a page that holds one; `import-content-source` lists its file in
+`skipped`, as it does a new place for one in its front matter. A page is the
+folder's only while the folder's link to it remains and stores that policy; a
+one-time Markdown import or a folder with no stored policy stays editable in
+Content. Don't retry another writer: the file on the device that holds the
+folder is the only place to change it. Without a revision, `edit-document`
+asks an open Content tab on that device to write the file. When none can, it
+refuses the same way.
+
 ### undo-document-change
 
 Undo one History entry on a page, such as one agent's edits, keeping every
@@ -332,8 +345,8 @@ pnpm action update-document --id abc123 --description "Stable guidance for what 
 ```
 
 A page in Trash refuses `update-document` (except a favorite toggle),
-`restore-document-version` and a Blocks value set with `set-document-property`,
-with `DOCUMENT_NOT_FOUND`, like `edit-document`.
+`restore-document-version`, `name-document-version` and a Blocks value set
+with `set-document-property`, with `DOCUMENT_NOT_FOUND`, like `edit-document`.
 
 ### Suggested edits
 
@@ -846,6 +859,8 @@ failures stop the run.
 | "What links to this page?"   | `list-backlinks --documentId ...` lists the pages you can open that link to or mention it     |
 | "This note was also called…" | `set-page-names --id ... --names '["Old file name","Alias"]'` so `[[Old file name]]` links  |
 | "Show me the document tree"  | `list-documents`                                                                              |
+| "Name this version"          | `name-document-version --documentId ... --name "Week of Nov 17"`                              |
+| "What changed since then?"   | `compare-document-versions --documentId ... --fromVersionName "Week of Nov 17"`               |
 
 Always run `refresh-list` after any create, update, or delete operation.
 

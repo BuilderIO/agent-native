@@ -8,14 +8,26 @@ import {
 import { writeAppState } from "@agent-native/core/application-state";
 import { isOrgMember } from "@agent-native/core/org";
 import { runWithRequestContext } from "@agent-native/core/server";
-import { assertAccess } from "@agent-native/core/sharing";
+import { getRequestContext } from "@agent-native/core/server/request-context";
+import {
+  assertAccess,
+  resolveAccess,
+  roleSatisfies,
+} from "@agent-native/core/sharing";
 import { and, eq, isNull } from "drizzle-orm";
 
 import { getDb, schema } from "../server/db/index.js";
+import {
+  announceContentRecordsCreated,
+  contentRecordOrigin,
+} from "../server/lib/content-record-events.js";
 import { documentAttributionActor } from "../server/lib/document-attribution.js";
 import { firstRow } from "../server/lib/first-row.js";
+import { boundPrivateMediaAgentLinks } from "../server/lib/private-media-agent-links.js";
+import { isPublicViewerOwner } from "../server/lib/public-documents.js";
 import type { ContentDatabaseView } from "../shared/api.js";
 import {
+  CONTENT_FORM_ANSWERING_ANONYMOUSLY,
   CONTENT_FORM_AUDIENCES,
   contentFormLinkPath,
   parseContentFormLink,
@@ -30,7 +42,14 @@ import {
   type ContentFormSettings,
   type ContentFormSubmitResult,
 } from "../shared/content-forms.js";
+import {
+  contentFormCanvasClips,
+  contentFormCanvasMediaIds,
+  contentFormLinkCanvas,
+  withoutUngrantedContentFormMedia,
+} from "../shared/form-link-canvas.js";
 import { FORM_TITLE_QUESTION_KEY } from "../shared/form-question-block.js";
+import { serializePropertyOptions } from "../shared/properties.js";
 import { lockContentDatabaseMutation } from "./_content-database-mutation-lock.js";
 import {
   CONTENT_FORM_FLOOD_WINDOW_MS,
@@ -46,6 +65,7 @@ import {
   linkContentFormQuestions,
   loadContentFormQuestions,
   publicContentFormQuestion,
+  readContentFormCanvas,
   readContentFormRow,
   type AnswerableContentFormQuestion,
   type ContentFormCanvas,
@@ -56,6 +76,7 @@ import {
   assertNoContentFormSubmission,
   assertSameContentFormSubmission,
   contentFormAnswersDigest,
+  contentFormOverHourlyLimit,
   contentFormReceipt,
   ContentFormSubmissionExists,
   countRecentContentFormSubmissions,
@@ -66,7 +87,7 @@ import {
   type ContentFormSubmissionRow,
 } from "./_content-form-receipts.js";
 import { assertCollectionAcceptsNewRows } from "./_document-source.js";
-import { parseDatabaseViewConfig } from "./_property-utils.js";
+import { nanoid, parseDatabaseViewConfig } from "./_property-utils.js";
 import { lockDocumentRows } from "./_row-lock-order.js";
 import {
   prepareCollectionFormRecord,
@@ -90,6 +111,7 @@ const REFUSAL_STATUS: Record<ContentFormRefusalCode, number> = {
   idempotency_conflict: 409,
   form_changed: 409,
   drafts_unavailable: 403,
+  sender_changed: 409,
 };
 
 const SENT_RECEIPTS_LIMIT = 20;
@@ -119,7 +141,13 @@ function alreadyAnswered(submission: ContentFormSubmissionRow) {
 }
 
 export function newContentFormLinkToken(): string {
-  return randomBytes(24).toString("base64url");
+  return randomBytes(32).toString("base64url");
+}
+
+export function assertContentFormAcceptingAnswers(
+  linked: Pick<LinkedContentForm, "settings">,
+) {
+  if (linked.settings.acceptingAnswers !== 1) refuseContentForm(FORM_CLOSED);
 }
 
 function parseContentFormAudience(value: string): ContentFormAudience {
@@ -136,10 +164,13 @@ function parseContentFormAudience(value: string): ContentFormAudience {
 export function contentFormSettings(
   form: ContentFormIdentity,
   row: ContentFormRow | undefined,
+  database: Pick<ContentDatabaseRow, "orgId">,
 ): ContentFormSettings {
+  const canLimitToOrganization = !!database.orgId;
   if (!row) {
     return {
       ...form,
+      canLimitToOrganization,
       configured: false,
       audience: "signed_in",
       oneAnswerPerPerson: false,
@@ -151,6 +182,7 @@ export function contentFormSettings(
   }
   return {
     ...form,
+    canLimitToOrganization,
     configured: true,
     audience: parseContentFormAudience(row.audience),
     oneAnswerPerPerson: row.oneAnswerPerPerson === 1,
@@ -163,6 +195,29 @@ export function contentFormSettings(
 
 function invalidSettings(message: string): never {
   return fail(message, { errorCode: "invalid_form_settings", statusCode: 400 });
+}
+
+export function contentFormCollectionNotFound(databaseId: string): never {
+  fail(`Collection "${databaseId}" not found.`, {
+    errorCode: "collection_not_found",
+    statusCode: 404,
+  });
+}
+
+export function contentFormViewOf(
+  database: Pick<ContentDatabaseRow, "viewConfigJson">,
+  viewId: string,
+) {
+  const view = parseDatabaseViewConfig(database.viewConfigJson).views.find(
+    (candidate) => candidate.id === viewId,
+  );
+  if (view?.type !== "form") {
+    fail(`View "${viewId}" is not a form view of this collection.`, {
+      errorCode: "not_a_form_view",
+      statusCode: 400,
+    });
+  }
+  return view;
 }
 
 export async function loadEditableContentForm(form: ContentFormIdentity) {
@@ -178,23 +233,9 @@ export async function loadEditableContentForm(form: ContentFormIdentity) {
       )
       .limit(1),
   );
-  if (!database) {
-    fail(`Collection "${form.databaseId}" not found.`, {
-      errorCode: "collection_not_found",
-      statusCode: 404,
-    });
-  }
+  if (!database) contentFormCollectionNotFound(form.databaseId);
   await assertAccess("document", database.documentId, "editor");
-  const view = parseDatabaseViewConfig(database.viewConfigJson).views.find(
-    (candidate) => candidate.id === form.viewId,
-  );
-  if (view?.type !== "form") {
-    fail(`View "${form.viewId}" is not a form view of this collection.`, {
-      errorCode: "not_a_form_view",
-      statusCode: 400,
-    });
-  }
-  return { database, view };
+  return { database, view: contentFormViewOf(database, form.viewId) };
 }
 
 async function assertContentFormCanvas(
@@ -273,6 +314,58 @@ async function isLiveContentFormCanvas(
   );
 }
 
+export const CONTENT_FORM_RESPONSE_COLUMN_NAME = "Form";
+
+function uniquePropertyName(wanted: string, taken: readonly string[]) {
+  const names = new Set(taken.map((name) => name.trim().toLowerCase()));
+  let name = wanted;
+  for (let copy = 2; names.has(name.toLowerCase()); copy += 1) {
+    name = `${wanted} ${copy}`;
+  }
+  return name;
+}
+
+export async function ensureContentFormResponseColumnLocked(
+  tx: ContentDb,
+  database: Pick<ContentDatabaseRow, "id" | "ownerEmail" | "orgId">,
+): Promise<{ id: string; name: string; added: boolean }> {
+  const definitions = await tx
+    .select({
+      id: schema.documentPropertyDefinitions.id,
+      name: schema.documentPropertyDefinitions.name,
+      type: schema.documentPropertyDefinitions.type,
+      position: schema.documentPropertyDefinitions.position,
+    })
+    .from(schema.documentPropertyDefinitions)
+    .where(eq(schema.documentPropertyDefinitions.databaseId, database.id));
+  const existing = definitions.find(
+    (definition) => definition.type === "form_response",
+  );
+  if (existing) return { id: existing.id, name: existing.name, added: false };
+  const name = uniquePropertyName(
+    CONTENT_FORM_RESPONSE_COLUMN_NAME,
+    definitions.map((definition) => definition.name),
+  );
+  const now = new Date().toISOString();
+  const id = nanoid();
+  await tx.insert(schema.documentPropertyDefinitions).values({
+    id,
+    ownerEmail: database.ownerEmail,
+    orgId: database.orgId,
+    databaseId: database.id,
+    name,
+    description: "",
+    type: "form_response",
+    visibility: "hide_when_empty",
+    optionsJson: serializePropertyOptions({}),
+    position:
+      Math.max(-1, ...definitions.map((definition) => definition.position)) + 1,
+    createdAt: now,
+    updatedAt: now,
+  });
+  return { id, name, added: true };
+}
+
 export async function configureContentForm(
   input: ConfigureContentFormInput,
   ctx?: ActionRunContext,
@@ -284,7 +377,7 @@ export async function configureContentForm(
     await assertContentFormCanvas(getDb(), database, input.canvasDocumentId);
   }
   const actor = documentAttributionActor(ctx);
-  await getDb().transaction(async (tx) => {
+  const columnAdded = await getDb().transaction(async (tx) => {
     const lockedDb = tx as unknown as ContentDb;
     await lockContentDatabaseMutation(lockedDb, database.id);
     const locked = firstRow(
@@ -314,6 +407,7 @@ export async function configureContentForm(
     const current = contentFormSettings(
       form,
       await readContentFormRow(lockedDb, form),
+      database,
     );
     const keepsLivePage =
       input.keepLivePage === true &&
@@ -362,22 +456,33 @@ export async function configureContentForm(
         linkToken: newContentFormLinkToken(),
         createdAt: now,
       });
-      return;
+    } else {
+      await tx
+        .update(schema.contentForms)
+        .set({
+          ...values,
+          ...(input.rotateLink ? { linkToken: newContentFormLinkToken() } : {}),
+        })
+        .where(
+          and(
+            eq(schema.contentForms.databaseId, form.databaseId),
+            eq(schema.contentForms.viewId, form.viewId),
+          ),
+        );
     }
-    await tx
-      .update(schema.contentForms)
-      .set({
-        ...values,
-        ...(input.rotateLink ? { linkToken: newContentFormLinkToken() } : {}),
-      })
-      .where(
-        and(
-          eq(schema.contentForms.databaseId, form.databaseId),
-          eq(schema.contentForms.viewId, form.viewId),
-        ),
-      );
+    if (!input.canvasDocumentId) return false;
+    const column = await ensureContentFormResponseColumnLocked(
+      lockedDb,
+      database,
+    );
+    return column.added;
   });
-  return contentFormSettings(form, await readContentFormRow(getDb(), form));
+  if (columnAdded) await writeAppState("refresh-signal", { ts: Date.now() });
+  return contentFormSettings(
+    form,
+    await readContentFormRow(getDb(), form),
+    database,
+  );
 }
 
 export async function getContentFormSettings(
@@ -388,6 +493,7 @@ export async function getContentFormSettings(
   return contentFormSettings(
     identity,
     await readContentFormRow(getDb(), identity),
+    database,
   );
 }
 
@@ -485,14 +591,19 @@ export async function resolveLinkedContentForm(
   };
 }
 
+function signedInSenderEmail(ctx?: ActionRunContext): string | null {
+  const email = documentAttributionActor(ctx);
+  return email && !isPublicViewerOwner(email) ? email : null;
+}
+
 export async function contentFormSender(
   linked: LinkedContentForm,
   ctx?: ActionRunContext,
-): Promise<{ sender: ContentFormSender; refusal: ContentFormRefusal | null }> {
+): Promise<ContentFormAnswering> {
   if (linked.audience === "anonymous") {
     return { sender: { kind: "anonymous" }, refusal: null };
   }
-  const email = documentAttributionActor(ctx);
+  const email = signedInSenderEmail(ctx);
   if (!email) {
     return {
       sender: { kind: "anonymous" },
@@ -521,6 +632,53 @@ export async function contentFormSender(
   return { sender, refusal: null };
 }
 
+export interface ContentFormAnswering {
+  sender: ContentFormSender;
+  refusal: ContentFormRefusal | null;
+}
+
+function answersAs(answeringAs: string, sender: ContentFormSender) {
+  const named = answeringAs.trim().toLowerCase();
+  return sender.kind === "anonymous"
+    ? named === CONTENT_FORM_ANSWERING_ANONYMOUSLY
+    : named === sender.email.trim().toLowerCase();
+}
+
+function senderChanged(
+  answeringAs: string,
+  sender: ContentFormSender,
+): ContentFormRefusal {
+  const nextStep =
+    "Read the form again to see who you'd answer as, and check with your person before you send.";
+  return {
+    code: "sender_changed",
+    message:
+      answeringAs.trim().toLowerCase() === CONTENT_FORM_ANSWERING_ANONYMOUSLY
+        ? `This form now records who you are, so nothing was read or saved. ${nextStep}`
+        : `You're now answering as someone else, so nothing was read or saved. ${nextStep}`,
+  };
+}
+
+export function assertContentFormAnswering(
+  answering: ContentFormAnswering,
+  answeringAs: string | undefined,
+  compare: "recorded" | "shown" = "recorded",
+): ContentFormSender {
+  const { sender, refusal } = answering;
+  if (refusal?.code === "sign_in_required") refuseContentForm(refusal);
+  if (
+    answeringAs !== undefined &&
+    !(compare === "shown" && sender.kind === "anonymous") &&
+    !answersAs(answeringAs, sender)
+  ) {
+    refuseContentForm(senderChanged(answeringAs, sender), {
+      answeringAs: sender.kind,
+    });
+  }
+  if (refusal) refuseContentForm(refusal);
+  return sender;
+}
+
 async function linkFormQuestions(linked: LinkedContentForm): Promise<{
   questions: AnswerableContentFormQuestion[];
   canvas: ContentFormCanvas | null;
@@ -545,33 +703,98 @@ function contentFormTitle(
   return canvas?.title.trim() || linked.view.name;
 }
 
-export async function readContentFormByLink(
-  link: string,
-  ctx?: ActionRunContext,
+function linkCanvasForReader(
+  canvas: ContentFormCanvas,
+  questions: AnswerableContentFormQuestion[],
+) {
+  return contentFormLinkCanvas(
+    canvas.content,
+    questions.map((question) => question.key),
+    getRequestContext()?.requestOrigin ?? null,
+  );
+}
+
+async function sentBy(linked: LinkedContentForm, sender: ContentFormSender) {
+  return sender.kind === "signed_in"
+    ? listSenderContentFormSubmissions(
+        getDb(),
+        linked.identity,
+        sender.email,
+        SENT_RECEIPTS_LIMIT,
+      )
+    : [];
+}
+
+async function readClosedContentForm(
+  linked: LinkedContentForm,
+  sender: ContentFormSender,
+  hostIsFormPage: boolean,
 ): Promise<ContentFormRead> {
-  const linked = await resolveLinkedContentForm(link);
-  const { sender, refusal } = await contentFormSender(linked, ctx);
-  if (refusal) refuseContentForm(refusal);
-  const { questions, canvas } = await linkFormQuestions(linked);
-  const sent =
-    sender.kind === "signed_in"
-      ? await listSenderContentFormSubmissions(
-          getDb(),
-          linked.identity,
-          sender.email,
-          SENT_RECEIPTS_LIMIT,
-        )
-      : [];
-  const latest = firstRow(sent);
-  const answeringRefusal =
-    linked.settings.acceptingAnswers !== 1
-      ? FORM_CLOSED
-      : linked.settings.oneAnswerPerPerson === 1 && latest
-        ? alreadyAnswered(latest)
-        : null;
+  const canvas = linked.settings.canvasDocumentId
+    ? await readContentFormCanvas(linked.database, linked.settings)
+    : null;
+  const sent = await sentBy(linked, sender);
   return {
     title: contentFormTitle(linked, canvas),
-    canvas: canvas?.content ?? null,
+    canvas: null,
+    media: null,
+    questions: [],
+    answerSchema: contentFormAnswerSchema([]),
+    answering: {
+      as: linked.audience === "anonymous" ? "anonymous" : "signed_in",
+      canSubmit: false,
+      refusal: FORM_CLOSED,
+    },
+    sent: sent.map((submission) => contentFormReceipt(submission)),
+    hostIsFormPage,
+  };
+}
+
+export async function readContentFormByLink(
+  input: {
+    link: string;
+    answeringAs?: string | undefined;
+    hostDocumentId?: string | undefined;
+  },
+  ctx?: ActionRunContext,
+): Promise<ContentFormRead> {
+  const linked = await resolveLinkedContentForm(input.link);
+  const sender = assertContentFormAnswering(
+    await contentFormSender(linked, ctx),
+    input.answeringAs,
+    "shown",
+  );
+  const hostIsFormPage =
+    input.hostDocumentId !== undefined &&
+    input.hostDocumentId === linked.settings.canvasDocumentId;
+  if (linked.settings.acceptingAnswers !== 1) {
+    return readClosedContentForm(linked, sender, hostIsFormPage);
+  }
+  const { questions, canvas } = await linkFormQuestions(linked);
+  const sent = await sentBy(linked, sender);
+  const latest = firstRow(sent);
+  const answeringRefusal =
+    linked.settings.oneAnswerPerPerson === 1 && latest
+      ? alreadyAnswered(latest)
+      : null;
+  const shown = canvas ? await linkCanvasForReader(canvas, questions) : null;
+  const media =
+    canvas && shown !== null
+      ? await boundPrivateMediaAgentLinks({
+          documentId: canvas.documentId,
+          mediaIds: contentFormCanvasMediaIds(shown),
+        })
+      : undefined;
+  return {
+    title: contentFormTitle(linked, canvas),
+    canvas:
+      shown === null
+        ? null
+        : withoutUngrantedContentFormMedia(
+            shown,
+            (media?.links ?? []).map((granted) => granted.src),
+          ),
+    media: media ? { expiresAt: media.expiresAt, links: media.links } : null,
     questions: questions.map(publicContentFormQuestion),
     answerSchema: contentFormAnswerSchema(questions),
     answering: {
@@ -580,7 +803,44 @@ export async function readContentFormByLink(
       refusal: answeringRefusal,
     },
     sent: sent.map((submission) => contentFormReceipt(submission)),
+    hostIsFormPage,
   };
+}
+
+export async function readContentFormLocation(link: string): Promise<{
+  databaseId: string;
+  databaseDocumentId: string;
+  viewId: string;
+  viewName: string;
+  canvasDocumentId: string | null;
+} | null> {
+  const linked = await resolveLinkedContentForm(link);
+  const access = await resolveAccess("document", linked.database.documentId);
+  if (!access || !roleSatisfies(access.role, "editor")) return null;
+  return {
+    databaseId: linked.database.id,
+    databaseDocumentId: linked.database.documentId,
+    viewId: linked.identity.viewId,
+    viewName: linked.view.name,
+    canvasDocumentId: linked.settings.canvasDocumentId,
+  };
+}
+
+export async function readContentFormClipPage(
+  link: string,
+  recordingId: string,
+  ctx?: ActionRunContext,
+): Promise<{ documentId: string; orgId: string | null } | null> {
+  const linked = await resolveLinkedContentForm(link);
+  const { refusal } = await contentFormSender(linked, ctx);
+  if (refusal) refuseContentForm(refusal);
+  assertContentFormAcceptingAnswers(linked);
+  const { questions, canvas } = await linkFormQuestions(linked);
+  if (!canvas) return null;
+  const shown = await linkCanvasForReader(canvas, questions);
+  return (await contentFormCanvasClips(shown)).has(recordingId)
+    ? { documentId: canvas.documentId, orgId: linked.database.orgId }
+    : null;
 }
 
 function submittedMessage(receipt: ContentFormReceipt) {
@@ -628,7 +888,7 @@ async function assertFloodAllows(
   idempotencyKey: string,
 ) {
   const sourceKey = contentFormSourceKey({
-    email: documentAttributionActor(ctx),
+    email: signedInSenderEmail(ctx),
     headers: ctx?.requestHeaders,
   });
   const slot = takeContentFormFloodSlot([
@@ -782,12 +1042,15 @@ export async function submitContentFormByLink(
     link: string;
     idempotencyKey: string;
     answers: ContentFormAnswerEntry[];
+    answeringAs?: string | undefined;
   },
   ctx?: ActionRunContext,
 ): Promise<ContentFormSubmitResult> {
   const linked = await resolveLinkedContentForm(input.link);
-  const { sender, refusal } = await contentFormSender(linked, ctx);
-  if (refusal) refuseContentForm(refusal);
+  const sender = assertContentFormAnswering(
+    await contentFormSender(linked, ctx),
+    input.answeringAs,
+  );
   const entries = input.answers.map(
     ({ question, value }) => [question, value] as const,
   );
@@ -822,7 +1085,7 @@ async function submitNewContentFormAnswers(
   const { sender, idempotencyKey } = attempt;
   const db = getDb();
   await assertNoContentFormSubmission(db, linked.identity, idempotencyKey);
-  if (linked.settings.acceptingAnswers !== 1) refuseContentForm(FORM_CLOSED);
+  assertContentFormAcceptingAnswers(linked);
   await assertFloodAllows(linked, ctx, idempotencyKey);
   await assertNotAnsweredYet(db, linked, sender, idempotencyKey);
   await assertLinkedCollectionOpen(linked, db);
@@ -854,71 +1117,84 @@ async function submitNewContentFormAnswers(
   const { record } = prepared;
   const { database } = linked;
   let created: CollectionFormRecordCreated & {
-    inserted: ContentFormSubmissionRow;
+    inserted: {
+      submission: ContentFormSubmissionRow;
+      overHourlyLimit: boolean;
+    };
+  };
+  const asCollectionOwner = {
+    userEmail: database.ownerEmail,
+    ...(database.orgId ? { orgId: database.orgId } : {}),
   };
   try {
-    created = await runWithRequestContext(
-      {
-        userEmail: database.ownerEmail,
-        ...(database.orgId ? { orgId: database.orgId } : {}),
-      },
-      async () => {
-        const written = await writeCollectionFormRecord({
-          database,
-          databaseDocument: linked.databaseDocument,
-          definitionsFingerprint: propertyDefinitionFingerprint(
-            linked.definitions,
-          ),
-          record,
-          createdBy: sender.kind === "signed_in" ? sender.email : null,
-          shareCreatedBy: database.ownerEmail,
-          privateMediaActor: false,
-          assertNotSubmitted: (tx) =>
-            assertNoContentFormSubmission(tx, linked.identity, idempotencyKey),
-          verifyLocked: async (tx) => {
-            await assertContentFormUnchanged(tx, linked.identity, {
-              settings: linked.settings,
-              canvas,
-            });
-            await assertNotAnsweredYet(tx, linked, sender, idempotencyKey);
-            await assertLinkedCollectionOpen(linked, tx);
-          },
-          afterInsert: async (tx, inserted) => {
-            const submission = await insertContentFormSubmission(tx, {
-              form: linked.identity,
-              created: inserted,
-              channel: "link",
-              sender,
-              idempotencyKey,
-              digest: attempt.digest,
-              receipt: {
-                formTitle: contentFormTitle(linked, canvas),
-                answers: contentFormReceiptAnswers(questions, record),
-                thankYouMessage: linked.settings.thankYouMessage,
-                submittedProperties: record.submittedProperties,
-                submittedContent: record.documentContent !== "",
-              },
-            });
-            if (sender.kind === "signed_in") {
-              await deleteContentFormDraftRow(
-                tx,
-                linked.identity,
-                sender.email,
-              );
-            }
-            return submission;
-          },
-        });
-        await writeAppState("refresh-signal", { ts: Date.now() });
-        return written;
-      },
+    created = await runWithRequestContext(asCollectionOwner, () =>
+      writeCollectionFormRecord({
+        database,
+        databaseDocument: linked.databaseDocument,
+        definitionsFingerprint: propertyDefinitionFingerprint(
+          linked.definitions,
+        ),
+        record,
+        createdBy: sender.kind === "signed_in" ? sender.email : null,
+        shareCreatedBy: database.ownerEmail,
+        privateMediaActor: false,
+        assertNotSubmitted: (tx) =>
+          assertNoContentFormSubmission(tx, linked.identity, idempotencyKey),
+        verifyLocked: async (tx) => {
+          await assertContentFormUnchanged(tx, linked.identity, {
+            settings: linked.settings,
+            canvas,
+          });
+          await assertNotAnsweredYet(tx, linked, sender, idempotencyKey);
+          await assertLinkedCollectionOpen(linked, tx);
+        },
+        afterInsert: async (tx, inserted) => {
+          const submission = await insertContentFormSubmission(tx, {
+            form: linked.identity,
+            created: inserted,
+            channel: "link",
+            sender,
+            idempotencyKey,
+            digest: attempt.digest,
+            receipt: {
+              formTitle: contentFormTitle(linked, canvas),
+              answers: contentFormReceiptAnswers(questions, record),
+              thankYouMessage: linked.settings.thankYouMessage,
+              submittedProperties: record.submittedProperties,
+              submittedContent: record.documentContent !== "",
+            },
+          });
+          if (sender.kind === "signed_in") {
+            await deleteContentFormDraftRow(tx, linked.identity, sender.email);
+          }
+          const overHourlyLimit = await contentFormOverHourlyLimit(
+            tx,
+            linked.identity,
+            linked.audience,
+            inserted.now,
+          );
+          return { submission, overHourlyLimit };
+        },
+      }),
     );
   } catch (error) {
     const takenKey = naturalKeyQuestion(error, questions);
     if (!takenKey) throw error;
     return needsChanges(questions, [takenKey]);
   }
-  const receipt = contentFormReceipt(created.inserted);
+  await announceContentRecordsCreated(
+    [{ database, itemId: created.itemId, documentId: created.documentId }],
+    contentRecordOrigin(ctx, "form"),
+    {
+      viewId: linked.identity.viewId,
+      sender: sender.kind,
+      overHourlyLimit: created.inserted.overHourlyLimit,
+    },
+  );
+  await runWithRequestContext(asCollectionOwner, () =>
+    writeAppState("refresh-signal", { ts: Date.now() }),
+  );
+  const receipt = contentFormReceipt(created.inserted.submission);
   return {
     outcome: "submitted",
     replayed: false,

@@ -1,3 +1,5 @@
+import type { Locator, Page } from "@playwright/test";
+
 import { expect, styleOf, test, type App } from "./rails";
 
 const SCREEN_HTML = `<!doctype html>
@@ -29,6 +31,27 @@ async function openScreen(app: App) {
   return designId;
 }
 
+async function waitForTokenOption(page: Page, field: Locator, name: string) {
+  const chevron = field.locator(
+    "xpath=following-sibling::button[@data-token-field-chevron]",
+  );
+  const option = page.locator(`[data-token-field-option="${name}"]`);
+  if (await chevron.count()) {
+    await chevron.click();
+    await expect(option).toBeVisible();
+    await chevron.click();
+  } else {
+    const axis = (await field.getAttribute("aria-label"))?.[0];
+    if (!axis) throw new Error("token field has no axis label");
+    await page
+      .getByRole("button", { name: new RegExp(`^${axis} sizing mode`) })
+      .click();
+    await expect(option).toBeVisible();
+    await page.keyboard.press("Escape");
+  }
+  await field.focus();
+}
+
 test("W binds to a token from its list, keeps it through reload, and Detach keeps the value", async ({
   app,
   page,
@@ -39,6 +62,7 @@ test("W binds to a token from its list, keeps it through reload, and Detach keep
   await expect(width).toHaveValue("120");
 
   await width.focus();
+  await waitForTokenOption(page, width, "container-sm");
   await page.keyboard.press("ArrowDown");
   const list = page.getByRole("listbox");
   await expect(list.getByRole("option").first()).toBeVisible();
@@ -95,6 +119,7 @@ test("H binds to a rem spacing token and a rem radius detaches to its rem value"
   await selectLayer(app, "card");
   const height = page.getByRole("combobox", { name: "H size in pixels" });
   await height.focus();
+  await waitForTokenOption(page, height, "space-rem");
   await page.keyboard.press("ArrowDown");
   await page
     .getByRole("listbox")
@@ -135,6 +160,7 @@ test("binding W with proportions locked scales H to match", async ({
   ).toHaveAttribute("aria-pressed", "true");
   const width = page.getByRole("combobox", { name: "W size in pixels" });
   await width.focus();
+  await waitForTokenOption(page, width, "container-sm");
   await page.keyboard.press("ArrowDown");
   await page
     .getByRole("listbox")
@@ -148,6 +174,7 @@ test("binding W with proportions locked scales H to match", async ({
 
   const height = page.getByRole("combobox", { name: "H size in pixels" });
   await height.focus();
+  await waitForTokenOption(page, height, "space-rem");
   await page.keyboard.press("ArrowDown");
   await page
     .getByRole("listbox")
@@ -170,6 +197,7 @@ test("opacity and font size keep their token names through reload and detach to 
     name: string,
   ) => {
     await field.focus();
+    await waitForTokenOption(page, field, name);
     await page.keyboard.press("ArrowDown");
     await page
       .getByRole("listbox")

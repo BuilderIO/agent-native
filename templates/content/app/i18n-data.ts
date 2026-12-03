@@ -2,6 +2,7 @@ import { type BuiltinLocaleCode as LocaleCode } from "@agent-native/core/client/
 import { creativeContextMessagesByLocale } from "@agent-native/creative-context/messages";
 
 import { commentAttributionMessagesByLocale } from "../shared/comment-attribution-messages";
+import { agentContextMessagesByLocale } from "./agent-context-messages";
 import { analyticsChartMessagesByLocale } from "./analytics-chart-messages";
 import { backlinkMessagesByLocale } from "./backlink-messages";
 import { builderAutosaveMessagesByLocale } from "./builder-autosave-messages";
@@ -12,6 +13,8 @@ import {
   discussionMessagesByLocale,
 } from "./discussion-messages";
 import { formCanvasMessagesByLocale } from "./form-canvas-messages";
+import { formInlineMessagesByLocale } from "./form-inline-messages";
+import { formShareMessagesByLocale } from "./form-share-messages";
 import { importMessagesByLocale } from "./import-messages";
 import { linkCardMessagesByLocale } from "./link-card-messages";
 import { pageCheckMessagesByLocale } from "./page-check-messages";
@@ -746,6 +749,8 @@ const databaseMessages = {
   currentBody: "Current body",
   proposedBody: "Proposed body",
   whereItWillGo: "Where it will go",
+  openFullScreen: "Open full screen",
+  closeFullScreen: "Close full screen",
   openAsFullPage: "Open as full page",
   pick: "& Pick",
   addAStatusSelectMultiSelectOrCheckboxPropertyToGroup:
@@ -1327,6 +1332,8 @@ const editorToolbarMessages = {
   pageBreadcrumb: "Page breadcrumb",
   pin: "Pin",
   unpin: "Unpin",
+  fullWidth: "Full width",
+  fullWidthUpdateFailed: "Couldn't change the page width.",
   printDialogOpened: "Print dialog opened",
   printDialogOpenedDescription: "Choose Save as PDF to finish the export.",
   pulledFromNotion: "Pulled from Notion.",
@@ -1386,6 +1393,12 @@ const editorSlashMessages = {
   collapsibleBlockDescription: "Collapsible block",
   database: "Collection",
   databaseDescription: "Inline collection in this page",
+  linkedView: "Linked view of collection",
+  linkedViewDescription: "Show an existing collection here with its own tabs",
+  linkedViewSearch: "Search collections…",
+  linkedViewLoading: "Loading collections…",
+  linkedViewLoadFailed: "Couldn't load collections",
+  linkedViewEmpty: "No collections found",
   collectionInline: "Collection — inline",
   collectionInlineDescription: "Add a collection inside this page",
   collectionFullPage: "Collection — full page",
@@ -1701,6 +1714,9 @@ const enUS = {
     pageMissing: "This page doesn't exist",
     pageInTrash: "This page is in the trash",
     pageInTrashAskOwner: "Ask the owner to restore it.",
+    pageInTrashFileDeleted:
+      "Its file was deleted or moved out of the folder, so this page moved to Trash. Restoring it won't recreate the file.",
+    localFileGone: "File no longer available",
     openTrash: "Open Trash",
     goToMyPages: "Go to my pages",
     documentNotFound: "Document not found",
@@ -1854,6 +1870,8 @@ const enUS = {
       "The file changed on disk while this page had unsaved edits.",
     localFileReadOnlySnapshot:
       "Read-only snapshot · Last synced from {{device}} at {{date}}",
+    localFileMissing:
+      "File no longer available. It was moved or deleted on disk, so this page can't be edited.",
     githubSourceReadOnly:
       "View only. This page follows a file in GitHub and updates after each push.",
     githubSourceOpenFile: "Open in GitHub",
@@ -2031,6 +2049,27 @@ const enUS = {
     historyGroupGitHub: "Synced from GitHub",
     historyGroupOperation: "Operation",
     historyGroupRestore: "Restore",
+    historyGroupNamed: "Named version",
+    historyAllChanges: "All changes",
+    historyCompareIdentical: "This version matches the current page.",
+    historyCompareLabel: "Changes from this version to the current page",
+    historyCompareLoadError: "Could not compare with the current page.",
+    historyCompareTitle: "Title",
+    historyCompareWithCurrent: "Compare with current",
+    historyNameCurrentVersion: "Name current version",
+    historyNameVersion: "Name this version",
+    historyNamedVersions: "Named versions",
+    historyPreview: "Preview",
+    historyRemoveVersionName: "Remove name",
+    historyRenameVersion: "Rename",
+    historySaveVersionName: "Save name",
+    historyVersionNameFailed: "Could not name this version.",
+    historyVersionNameLabel: "Version name",
+    historyVersionNameRemoved: "Name removed.",
+    historyVersionNameTaken:
+      "Another version of this page is already named “{{name}}”.",
+    historyVersionNamed: "Saved as “{{name}}”.",
+    historyViewMode: "Show",
     historyGroupUndo: "Undo",
     historyGroupAgentUndo: "Agent undo",
     historyViewChanges: "View changes",
@@ -2612,10 +2651,13 @@ const enUS = {
   analyticsChart: analyticsChartMessagesByLocale["en-US"],
   linkCard: linkCardMessagesByLocale["en-US"],
   formCanvas: formCanvasMessagesByLocale["en-US"],
+  formShare: formShareMessagesByLocale["en-US"],
+  formInline: formInlineMessagesByLocale["en-US"],
   pageChecks: pageCheckMessagesByLocale["en-US"],
   backlinks: backlinkMessagesByLocale["en-US"],
   designScreen: designScreenMessagesByLocale["en-US"],
   builderAutosave: builderAutosaveMessagesByLocale["en-US"],
+  agentContext: agentContextMessagesByLocale["en-US"],
 };
 
 type Messages = typeof enUS;
@@ -2684,10 +2726,13 @@ function mergeMessages(overrides: PartialMessages): Messages {
     analyticsChart: enUS.analyticsChart,
     linkCard: enUS.linkCard,
     formCanvas: enUS.formCanvas,
+    formShare: enUS.formShare,
+    formInline: enUS.formInline,
     pageChecks: enUS.pageChecks,
     backlinks: enUS.backlinks,
     designScreen: enUS.designScreen,
     builderAutosave: enUS.builderAutosave,
+    agentContext: enUS.agentContext,
     creativeContext: {
       ...enUS.creativeContext,
       ...overrides.creativeContext,
@@ -3214,10 +3259,13 @@ function mergeMessagesForLocale(
     analyticsChart: analyticsChartMessagesByLocale[locale],
     linkCard: linkCardMessagesByLocale[locale],
     formCanvas: formCanvasMessagesByLocale[locale],
+    formShare: formShareMessagesByLocale[locale],
+    formInline: formInlineMessagesByLocale[locale],
     pageChecks: pageCheckMessagesByLocale[locale],
     backlinks: backlinkMessagesByLocale[locale],
     designScreen: designScreenMessagesByLocale[locale],
     builderAutosave: builderAutosaveMessagesByLocale[locale],
+    agentContext: agentContextMessagesByLocale[locale],
   };
 }
 

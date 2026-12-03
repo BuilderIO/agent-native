@@ -65,6 +65,8 @@ function row(
     node: { id, name: id, selectable },
     rowKey: id,
     depth: ancestorIds.length,
+    positionInSet: 1,
+    setSize: 1,
     ancestorIds,
     hasChildren: false,
     canAcceptChildren: false,
@@ -502,6 +504,27 @@ describe("LayersPanel row order convention (L5)", () => {
       "parent",
       "child-b",
       "child-a",
+    ]);
+  });
+
+  it("numbers each row among its own siblings in display order", () => {
+    const nodes: LayersPanelNode[] = [
+      {
+        id: "parent",
+        name: "parent",
+        children: [
+          { id: "child-a", name: "child-a" },
+          { id: "child-b", name: "child-b" },
+        ],
+      },
+      { id: "sibling", name: "sibling" },
+    ];
+    const rows = flattenRows(nodes, new Set(["parent"]), false);
+    expect(rows.map((r) => [r.node.id, r.positionInSet, r.setSize])).toEqual([
+      ["sibling", 1, 2],
+      ["parent", 2, 2],
+      ["child-b", 1, 2],
+      ["child-a", 2, 2],
     ]);
   });
 

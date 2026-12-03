@@ -168,7 +168,14 @@ interface DesignListResult {
 }
 
 const DESIGN_PAGE_SIZE = 50;
+const DESIGN_SEARCH_MAX_LENGTH = 200;
 const HOME_TEMPLATE_LIMIT = 8;
+const RETURNING_DESIGN_PROMPT_TITLES = [
+  "home.designNextPromptTitle",
+  "home.designSomethingNewPromptTitle",
+  "home.designTodayPromptTitle",
+  "home.designNextAppPromptTitle",
+] as const;
 
 export default function Index() {
   const t = useT();
@@ -284,7 +291,7 @@ export default function Index() {
     new Map<string, { key: string; id: string }>(),
   );
 
-  const normalizedSearch = search.trim();
+  const normalizedSearch = search.trim().slice(0, DESIGN_SEARCH_MAX_LENGTH);
   const listDesignsParams = useMemo(
     () => ({
       page,
@@ -331,6 +338,18 @@ export default function Index() {
     compact: "true",
     includePreview: "false",
   });
+  const [returningPromptTitle] = useState(() => {
+    const utcDay = Math.floor(Date.now() / 86_400_000);
+    return (
+      RETURNING_DESIGN_PROMPT_TITLES[
+        utcDay % RETURNING_DESIGN_PROMPT_TITLES.length
+      ] ?? RETURNING_DESIGN_PROMPT_TITLES[0]
+    );
+  });
+  const homePromptTitle =
+    ownedDesignsSummary.isSuccess && ownedDesignsSummary.data.totalCount === 0
+      ? "home.designTodayPromptTitle"
+      : returningPromptTitle;
   const hasSearchResultsSection = normalizedSearch.length > 0;
   const revealRecentSearch = useCallback(() => {
     homeLibraryTabWasSelectedRef.current = true;
@@ -1286,6 +1305,7 @@ export default function Index() {
         placeholder={t("home.searchPlaceholder")}
         aria-label={t("home.searchPlaceholder")}
         data-home-search="true"
+        maxLength={DESIGN_SEARCH_MAX_LENGTH}
         className="h-9 w-full pe-3 ps-8"
       />
     </div>
@@ -1295,7 +1315,7 @@ export default function Index() {
       {newDesignHandoffPending ? <NewDesignHandoffOverlay /> : null}
       {homeContext.dialogs}
       <PromptHome
-        title={t("home.designPromptTitle")}
+        title={t(homePromptTitle)}
         focusComposer={focusComposer}
         connectionAttached={agentEngine.state !== "configured"}
         connection={

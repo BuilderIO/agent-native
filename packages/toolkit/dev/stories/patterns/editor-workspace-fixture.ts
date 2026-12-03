@@ -1037,7 +1037,6 @@ export interface LayerGeometry extends LayoutDimensionsValue {
   shadow: number;
   login: boolean;
   state: "Default" | "Hover" | "Focus";
-  responsive: { maxWidth: number; padding: number } | null;
   blend: "normal" | "multiply" | "screen";
   auto: AutoLayoutValue | null;
   paints: readonly Paint[] | null;
@@ -1121,8 +1120,6 @@ export function originalGeometry(layer: WorkspaceLayer): LayerGeometry {
     shadow: 0,
     login: true,
     state: "Default",
-    responsive:
-      layer.sourceId === "nav" ? { maxWidth: 640, padding: 24 } : null,
     blend: "normal",
     auto: null,
     paints: null,

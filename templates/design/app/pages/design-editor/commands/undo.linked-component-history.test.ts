@@ -1020,7 +1020,6 @@ describe("pending live multi-target style gestures", () => {
 
     runRecordPendingVisualStyleEdit(
       {
-        activeBreakpointUpperBoundPx: null,
         activeBreakpointWidthState: undefined,
         activeFile: { id: "file-a" } as any,
         canEditDesign: true,
@@ -1071,7 +1070,6 @@ describe("pending live multi-target style gestures", () => {
     (state.args as any).activeFile.id = "file-a";
 
     const recordingArgs = {
-      activeBreakpointUpperBoundPx: null,
       activeBreakpointWidthState: undefined,
       activeFile: state.args.activeFile,
       canEditDesign: true,
@@ -1093,7 +1091,6 @@ describe("pending live multi-target style gestures", () => {
       pendingVisualStyleUndoStackRef: state.args.pendingVisualStyleUndoStackRef,
       recordPendingHistoryEntry: (kind: string) =>
         state.args.historyOrderRef.current.push(kind),
-      responsiveEditScopeRef: { current: "cascade-smaller" as const },
       runtimeLayerSnapshotsById: {},
       selectedElement,
       setPatchProof: vi.fn(),
@@ -1130,8 +1127,6 @@ describe("pending live multi-target style gestures", () => {
     const applyLinkedComponentEdit = vi.fn();
     const commitArgs = {
       activeCanvasSourceType: "localhost",
-      activeBreakpointUpperBoundPx: null,
-      activeBreakpointWidthStateRef: { current: undefined },
       activeContent: source,
       activeFile: state.args.activeFile,
       applyFileContentUpdate,
@@ -1145,7 +1140,6 @@ describe("pending live multi-target style gestures", () => {
       getProjectionContentForScreen: () => source,
       lastLocalContentRef: { current: null },
       latestActiveContentRef: { current: null },
-      responsiveEditScopeRef: { current: "cascade-smaller" as const },
       selectedLayerTargetsRef: { current: targets },
       selectedLayerIdsStateRef: {
         current: targets.map((target) => target.layerId),

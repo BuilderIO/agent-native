@@ -135,6 +135,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.summaryExpired":
     "아직 요약이 표시되지 않았습니다. 다시 시도할 수 있지만 에이전트가 계속 작업 중일 수 있습니다.",
   "onboarding.back": "뒤로",
+  "onboarding.authSocialSignInLabel": "호스트에서 소셜 로그인 구성",
+  "onboarding.authSocialSignInDescription":
+    "Google 로그인을 사용하려면 GOOGLE_SIGN_IN_CLIENT_ID와 GOOGLE_SIGN_IN_CLIENT_SECRET 또는 GOOGLE_CLIENT_ID와 GOOGLE_CLIENT_SECRET을 설정하세요. GitHub 로그인을 사용하려면 GITHUB_CLIENT_ID와 GITHUB_CLIENT_SECRET을 설정하세요.",
   "onboarding.chooseRole": "역할 선택",
   "onboarding.customizeRole": "맞춤 설정을 시작해 보세요.",
   "onboarding.roleQuestion": "현재 역할을 가장 잘 설명하는 것은 무엇인가요?",
@@ -3233,7 +3236,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsModel.t3CodeDialogDescription":
     "태그는 내 컴퓨터의 T3 Code로 전달됩니다. Claude Code와 Codex 로그인 정보는 그곳에 남고, 이 앱은 볼 수 없습니다.",
   "settingsModel.t3CodeDialogStep1":
-    "T3 Code에서 Settings › Environments를 열고, 이 컴퓨터의 메뉴에서 Copy MCP URL을 선택하세요.",
+    "에이전트를 실행할 컴퓨터의 T3 Code에서 Settings › Sharing & access를 열고 Use in another app (MCP)를 선택한 다음 Something else…를 골라 URL을 복사하세요.",
   "settingsModel.t3CodeDialogStep2":
     "여기에 붙여 넣으세요. 이 앱이 내 컴퓨터에 닿으려면 T3 Connect가 켜져 있어야 합니다.",
   "settingsModel.t3CodeAddressLabel": "T3 Code의 MCP URL",
@@ -3671,8 +3674,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.modelDescription.auto": "기본 모델 사용",
   "composer.modelDescription.claude-opus-5-5":
     "복잡한 작업에 가장 뛰어난 Claude 모델",
-  "composer.modelDescription.gpt-6-1-sol": "복잡한 추론에 가장 뛰어난 GPT 모델",
-  "composer.modelDescription.gemini-3-1-pro":
+  "composer.modelDescription.gpt-6-2-sol": "복잡한 추론에 가장 뛰어난 GPT 모델",
+  "composer.modelDescription.gemini-4-carbon":
     "복잡한 작업에 가장 뛰어난 Gemini 모델",
   "composer.modelDescription.claude-sonnet-5-5":
     "일상 작업에 맞게 속도와 성능의 균형을 갖춘 모델",
@@ -3682,7 +3685,7 @@ const messages: ToolkitAgentChatTranslation = {
     "빠른 작업에 가장 빠른 Claude 모델",
   "composer.modelDescription.gpt-6-luna":
     "일상 작업을 위한 빠르고 저렴한 GPT 모델",
-  "composer.modelDescription.gemini-3-8-flash":
+  "composer.modelDescription.gemini-4-hydrogen":
     "일상 작업을 위한 빠른 Gemini 모델",
   "composer.modelDescription.gpt-5-4-mini": "소형 저비용 GPT 모델",
   "composer.modelDescription.gpt-5-1-codex-mini":
@@ -4057,6 +4060,23 @@ const messages: ToolkitAgentChatTranslation = {
   "connectAgent.copiedToast":
     "프롬프트가 복사되었습니다 — Claude, ChatGPT, Codex 또는 에이전트에 붙여 넣으세요",
   "connectAgent.pillAriaLabel": "이 앱을 에이전트에 연결하는 프롬프트 복사",
+  "approvalsTab.noApprovals": "승인 없음",
+  "approvalsTab.askBeforeRowChanges": "에이전트가 행을 변경하기 전에 확인",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "에이전트가 컬렉션의 행을 변경하기 전에 먼저 확인합니다.",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "'승인 없음'이 켜져 있어 에이전트가 확인하지 않습니다.",
+  "notifications.title": "알림",
+  "notifications.markAllRead": "모두 읽음으로 표시",
+  "notifications.empty": "아직 알림이 없습니다.",
+  "notifications.browserPrompt": "새 알림을 시스템 팝업으로 받습니다.",
+  "notifications.enableBrowser": "사용",
+  "notifications.dismiss": "알림 닫기",
+  "notifications.unread_one": "읽지 않음 {{count}}개",
+  "notifications.unread_other": "읽지 않음 {{count}}개",
+  "notifications.severity.info": "정보",
+  "notifications.severity.warning": "경고",
+  "notifications.severity.critical": "심각",
 };
 
 export default messages;

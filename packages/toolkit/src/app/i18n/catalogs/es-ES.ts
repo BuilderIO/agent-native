@@ -140,6 +140,10 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.summaryExpired":
     "Aún no hay ningún resumen. Puedes volver a intentarlo, aunque el agente podría seguir trabajando.",
   "onboarding.back": "Atrás",
+  "onboarding.authSocialSignInLabel":
+    "Configurar el inicio de sesión social en el host",
+  "onboarding.authSocialSignInDescription":
+    "Define GOOGLE_SIGN_IN_CLIENT_ID y GOOGLE_SIGN_IN_CLIENT_SECRET, o GOOGLE_CLIENT_ID y GOOGLE_CLIENT_SECRET, para iniciar sesión con Google. Define GITHUB_CLIENT_ID y GITHUB_CLIENT_SECRET para iniciar sesión con GitHub.",
   "onboarding.chooseRole": "Elige tu rol",
   "onboarding.customizeRole": "Personalicemos esto para ti.",
   "onboarding.roleQuestion": "¿Qué describe mejor tu función?",
@@ -3488,7 +3492,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsModel.t3CodeDialogDescription":
     "Tus menciones van a T3 Code en tu ordenador. Tus sesiones de Claude Code y Codex se quedan allí; esta app nunca las ve.",
   "settingsModel.t3CodeDialogStep1":
-    "En T3 Code, abre Settings › Environments, abre el menú de este ordenador y elige Copy MCP URL.",
+    "En el ordenador donde se ejecutarán tus agentes, abre Settings › Sharing & access en T3 Code, elige Use in another app (MCP), luego Something else… y copia la URL.",
   "settingsModel.t3CodeDialogStep2":
     "Pégala aquí. T3 Connect tiene que estar activado para que esta app llegue a tu ordenador.",
   "settingsModel.t3CodeAddressLabel": "URL de MCP de T3 Code",
@@ -3956,9 +3960,9 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.modelDescription.auto": "Usa el modelo predeterminado",
   "composer.modelDescription.claude-opus-5-5":
     "El modelo Claude más capaz para trabajo complejo",
-  "composer.modelDescription.gpt-6-1-sol":
+  "composer.modelDescription.gpt-6-2-sol":
     "El modelo GPT más capaz para razonamiento complejo",
-  "composer.modelDescription.gemini-3-1-pro":
+  "composer.modelDescription.gemini-4-carbon":
     "El modelo Gemini más capaz para trabajo complejo",
   "composer.modelDescription.claude-sonnet-5-5":
     "Velocidad y capacidad equilibradas para el trabajo diario",
@@ -3968,7 +3972,7 @@ const messages: ToolkitAgentChatTranslation = {
     "El modelo Claude más rápido para tareas rápidas",
   "composer.modelDescription.gpt-6-luna":
     "Modelo GPT rápido y económico para tareas diarias",
-  "composer.modelDescription.gemini-3-8-flash":
+  "composer.modelDescription.gemini-4-hydrogen":
     "Modelo Gemini rápido para tareas diarias",
   "composer.modelDescription.gpt-5-4-mini":
     "Modelo GPT pequeño y de bajo coste",
@@ -4351,6 +4355,26 @@ const messages: ToolkitAgentChatTranslation = {
     "Prompt copiado — pégalo en Claude, ChatGPT, Codex o tu agente",
   "connectAgent.pillAriaLabel":
     "Copiar prompt para conectar esta aplicación con tu agente",
+  "approvalsTab.noApprovals": "Sin aprobaciones",
+  "approvalsTab.askBeforeRowChanges":
+    "Preguntar antes de que los agentes cambien filas",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "Los agentes te preguntan antes de cambiar filas de una colección.",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "«Sin aprobaciones» está activado, así que los agentes no preguntan.",
+  "notifications.title": "Notificaciones",
+  "notifications.markAllRead": "Marcar todo como leído",
+  "notifications.empty": "Aún no hay notificaciones.",
+  "notifications.browserPrompt":
+    "Recibe un aviso del sistema con cada notificación nueva.",
+  "notifications.enableBrowser": "Activar",
+  "notifications.dismiss": "Descartar notificación",
+  "notifications.unread_one": "{{count}} sin leer",
+  "notifications.unread_many": "{{count}} sin leer",
+  "notifications.unread_other": "{{count}} sin leer",
+  "notifications.severity.info": "Información",
+  "notifications.severity.warning": "Advertencia",
+  "notifications.severity.critical": "Crítica",
 };
 
 export default messages;

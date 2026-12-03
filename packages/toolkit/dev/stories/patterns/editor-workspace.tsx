@@ -438,9 +438,7 @@ function Canvas({
                     padding: layout.paddingY + "px " + layout.paddingX + "px",
                     overflow: layout.clip ? "hidden" : "visible",
                   }
-                : geo.responsive && artWidth < geo.responsive.maxWidth
-                  ? { insetInline: geo.responsive.padding }
-                  : undefined
+                : undefined
             }
           >
             {children

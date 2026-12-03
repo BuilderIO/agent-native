@@ -134,6 +134,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.summaryExpired":
     "अभी तक कोई सारांश दिखाई नहीं दिया है। आप फिर से कोशिश कर सकते हैं, लेकिन एजेंट अभी भी काम कर रहा हो सकता है।",
   "onboarding.back": "वापस",
+  "onboarding.authSocialSignInLabel": "होस्ट पर सोशल साइन-इन कॉन्फ़िगर करें",
+  "onboarding.authSocialSignInDescription":
+    "Google साइन-इन के लिए GOOGLE_SIGN_IN_CLIENT_ID और GOOGLE_SIGN_IN_CLIENT_SECRET, या GOOGLE_CLIENT_ID और GOOGLE_CLIENT_SECRET सेट करें। GitHub साइन-इन के लिए GITHUB_CLIENT_ID और GITHUB_CLIENT_SECRET सेट करें।",
   "onboarding.chooseRole": "अपनी भूमिका चुनें",
   "onboarding.customizeRole": "आइए इसे आपके लिए अनुकूलित करें।",
   "onboarding.roleQuestion": "आपकी भूमिका का सबसे अच्छा वर्णन क्या है?",
@@ -3226,7 +3229,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsModel.t3CodeDialogDescription":
     "आपके टैग आपके कंप्यूटर पर T3 Code को जाते हैं। आपके Claude Code और Codex साइन-इन वहीं रहते हैं; यह ऐप उन्हें कभी नहीं देखता।",
   "settingsModel.t3CodeDialogStep1":
-    "T3 Code में Settings › Environments खोलें, इस कंप्यूटर का मेन्यू खोलें और Copy MCP URL चुनें।",
+    "जिस कंप्यूटर पर आपके एजेंट चलेंगे, वहाँ T3 Code में Settings › Sharing & access खोलें, Use in another app (MCP) चुनें, फिर Something else… चुनें और URL कॉपी करें।",
   "settingsModel.t3CodeDialogStep2":
     "इसे यहाँ पेस्ट करें। T3 Connect चालू होना चाहिए, ताकि यह ऐप आपके कंप्यूटर तक पहुँच सके।",
   "settingsModel.t3CodeAddressLabel": "T3 Code का MCP URL",
@@ -3659,8 +3662,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.modelDescription.auto": "डिफ़ॉल्ट मॉडल का उपयोग करता है",
   "composer.modelDescription.claude-opus-5-5":
     "जटिल काम के लिए सबसे सक्षम Claude मॉडल",
-  "composer.modelDescription.gpt-6-1-sol": "जटिल तर्क के लिए सबसे सक्षम GPT मॉडल",
-  "composer.modelDescription.gemini-3-1-pro":
+  "composer.modelDescription.gpt-6-2-sol": "जटिल तर्क के लिए सबसे सक्षम GPT मॉडल",
+  "composer.modelDescription.gemini-4-carbon":
     "जटिल काम के लिए सबसे सक्षम Gemini मॉडल",
   "composer.modelDescription.claude-sonnet-5-5":
     "रोज़मर्रा के काम के लिए संतुलित गति और क्षमता",
@@ -3670,7 +3673,7 @@ const messages: ToolkitAgentChatTranslation = {
     "त्वरित कामों के लिए सबसे तेज़ Claude मॉडल",
   "composer.modelDescription.gpt-6-luna":
     "रोज़मर्रा के कामों के लिए तेज़, कम लागत वाला GPT मॉडल",
-  "composer.modelDescription.gemini-3-8-flash":
+  "composer.modelDescription.gemini-4-hydrogen":
     "रोज़मर्रा के कामों के लिए तेज़ Gemini मॉडल",
   "composer.modelDescription.gpt-5-4-mini": "छोटा, कम लागत वाला GPT मॉडल",
   "composer.modelDescription.gpt-5-1-codex-mini":
@@ -4047,6 +4050,23 @@ const messages: ToolkitAgentChatTranslation = {
     "प्रॉम्प्ट कॉपी हो गया — इसे Claude, ChatGPT, Codex या अपने एजेंट में पेस्ट करें",
   "connectAgent.pillAriaLabel":
     "इस ऐप को अपने एजेंट से कनेक्ट करने के लिए प्रॉम्प्ट कॉपी करें",
+  "approvalsTab.noApprovals": "अनुमति की ज़रूरत नहीं",
+  "approvalsTab.askBeforeRowChanges": "एजेंट के पंक्तियाँ बदलने से पहले पूछें",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "एजेंट किसी संग्रह की पंक्तियाँ बदलने से पहले आपसे पूछते हैं।",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "“अनुमति की ज़रूरत नहीं” चालू है, इसलिए एजेंट नहीं पूछते।",
+  "notifications.title": "सूचनाएँ",
+  "notifications.markAllRead": "सभी को पढ़ा हुआ चिह्नित करें",
+  "notifications.empty": "अभी कोई सूचना नहीं है।",
+  "notifications.browserPrompt": "नई सूचनाओं के लिए सिस्टम पॉपअप पाएँ।",
+  "notifications.enableBrowser": "चालू करें",
+  "notifications.dismiss": "सूचना हटाएँ",
+  "notifications.unread_one": "{{count}} अपठित",
+  "notifications.unread_other": "{{count}} अपठित",
+  "notifications.severity.info": "जानकारी",
+  "notifications.severity.warning": "चेतावनी",
+  "notifications.severity.critical": "गंभीर",
 };
 
 export default messages;

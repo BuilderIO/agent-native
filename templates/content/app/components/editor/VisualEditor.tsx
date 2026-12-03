@@ -236,6 +236,11 @@ import {
 import { TablePresentation } from "./extensions/TablePresentation";
 import { VideoBlockIds } from "./extensions/VideoBlockIds";
 import { VideoNode, type ContentVideoOptions } from "./extensions/VideoNode";
+import { useFormCanvas } from "./form-canvas/form-canvas-context";
+import {
+  ContentFormPaste,
+  type ContentFormPasteOptions,
+} from "./form-inline/content-form-paste";
 import {
   getImageFiles,
   getAudioFiles,
@@ -2461,6 +2466,7 @@ interface VisualEditorExtensionOptions {
   analyticsChartPaste?: AnalyticsChartPasteOptions["getContext"];
   linkCardPaste?: LinkCardPasteOptions["getContext"];
   designScreenPaste?: DesignScreenPasteOptions["getContext"];
+  contentFormPaste?: ContentFormPasteOptions["getContext"];
 }
 
 export function hasAncestorType(
@@ -3530,6 +3536,7 @@ export function createVisualEditorExtensions({
   analyticsChartPaste,
   linkCardPaste,
   designScreenPaste,
+  contentFormPaste,
 }: VisualEditorExtensionOptions = {}): Extensions {
   return createSharedEditorExtensions({
     preset: "content",
@@ -3654,6 +3661,9 @@ export function createVisualEditorExtensions({
         : []),
       ...(designScreenPaste
         ? [DesignScreenPaste.configure({ getContext: designScreenPaste })]
+        : []),
+      ...(contentFormPaste
+        ? [ContentFormPaste.configure({ getContext: contentFormPaste })]
         : []),
       MarkdownPasteDetection,
       SelectAllDocument,
@@ -4460,6 +4470,19 @@ export function VisualEditor({
         : null,
     [documentId, localFileMode],
   );
+  const onFormPageRef = useRef(false);
+  onFormPageRef.current = useFormCanvas() !== null;
+  const getContentFormPasteContext = useCallback(
+    () =>
+      documentId && !localFileMode
+        ? {
+            canEdit: !suggestingRef.current,
+            appOrigin: window.location.origin,
+            onFormPage: onFormPageRef.current,
+          }
+        : null,
+    [documentId, localFileMode],
+  );
   const designLinks = useActionQuery(
     "get-design-links",
     {},
@@ -4554,6 +4577,7 @@ export function VisualEditor({
         analyticsChartPaste: getAnalyticsChartPasteContext,
         linkCardPaste: getLinkCardPasteContext,
         designScreenPaste: getDesignScreenPasteContext,
+        contentFormPaste: getContentFormPasteContext,
       }),
       Extension.create({
         name: "suggestingCaretOnPageSwap",
@@ -4640,6 +4664,7 @@ export function VisualEditor({
       getAnalyticsChartPasteContext,
       getLinkCardPasteContext,
       getDesignScreenPasteContext,
+      getContentFormPasteContext,
     ],
   );
 
@@ -4768,6 +4793,7 @@ export function VisualEditor({
   const selectionSyncTimerRef = useRef<
     ReturnType<typeof setTimeout> | undefined
   >(undefined);
+  const editableRef = useRef(editable);
   const editor = useEditor({
     onCreate: ({ editor }) => {
       if (editor.isDestroyed || !editor.view.dom.isConnected) return;
@@ -4784,9 +4810,10 @@ export function VisualEditor({
     extensions,
     content: ydoc ? undefined : nfmToDoc(content),
     editorProps: {
-      attributes: {
+      attributes: () => ({
         class: "content-editor",
-      },
+        ...(editableRef.current ? {} : { role: "none" }),
+      }),
       handleDrop(view, event) {
         const droppedFiles = Array.from(event.dataTransfer?.files ?? []);
         if (
@@ -5135,7 +5162,10 @@ export function VisualEditor({
         }
         return parsedTexts.get(text) ?? null;
       };
-      const next = request.merge(live, (text) => parse(text) !== null);
+      const next = request.merge(
+        hasUserEditIntentRef.current ? live : null,
+        (text) => parse(text) !== null,
+      );
       if (next === null || next === live) return;
       const parsed = parse(next);
       if (!parsed) return;
@@ -5983,6 +6013,7 @@ export function VisualEditor({
   }, [editor, editable, documentId, visitKey, suggesting, editorMountMode]);
   useEffect(() => {
     if (!editor || editor.isDestroyed) return;
+    editableRef.current = editable;
     editor.setEditable(editable);
   }, [editor, editable]);
   useEffect(() => {

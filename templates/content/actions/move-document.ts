@@ -1,4 +1,8 @@
-import { ActionContractError, defineAction } from "@agent-native/core/action";
+import {
+  ActionContractError,
+  defineAction,
+  fail,
+} from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
 import type { Visibility } from "@agent-native/core/sharing";
 import { and, eq, sql } from "drizzle-orm";
@@ -17,6 +21,7 @@ import {
 import { assertEditableDocument } from "./_document-edit-mutation.js";
 import { assertDocumentMutationAccess } from "./_document-mutation-access.js";
 import {
+  assertLocalFolderAllowsPageEdit,
   assertSourceAllowsPageEdit,
   linkedNestedLocalFile,
 } from "./_document-source.js";
@@ -271,13 +276,16 @@ export default defineAction({
   }),
   run: async (args) => {
     const id = args.id;
-    if (!id) throw new Error("--id is required");
+    if (!id)
+      fail("--id is required", { errorCode: "action_invalid_parameters" });
     if (
       args.parentId === undefined &&
       args.position === undefined &&
       args.spaceId === undefined
     ) {
-      throw new Error("--parentId, --position, or --spaceId is required");
+      fail("--parentId, --position, or --spaceId is required", {
+        errorCode: "action_invalid_parameters",
+      });
     }
     if (args.parentId === id) {
       throw new ActionContractError("A document cannot be moved under itself", {
@@ -293,6 +301,7 @@ export default defineAction({
       (args.parentId !== undefined && args.parentId !== existing.parentId)
     ) {
       assertSourceAllowsPageEdit(existing, "move");
+      await assertLocalFolderAllowsPageEdit(existing, "move");
     }
     const ownerEmail = existing.ownerEmail as string;
     const db = getDb();

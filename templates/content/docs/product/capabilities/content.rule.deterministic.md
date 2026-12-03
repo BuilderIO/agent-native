@@ -31,7 +31,7 @@ proof_requirements:
   ]
 evidence: []
 superseded_by: null
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # Rules
@@ -66,7 +66,9 @@ Given a Rule condition cannot be evaluated, when its source is unavailable, then
 
 ## Current evidence
 
-Rule substrate is in progress, but complete subscription, idempotency, authority, receipt, and recovery proof is incomplete. This Capability remains `in_progress`.
+No Rule model exists yet: nothing lets a person subscribe a typed condition and an Action to a committed Event. The pieces Rules will build on are partial. The webhook outbox records property-change and comment events in the mutation's transaction and retries them with a stable event ID (see Committed Events). A collection's tab freeze rule is stored on the tab's column and refuses every save to a row's tab while the row's status or select column has a chosen value, for people and agents alike; it is a guard on writes, not a trigger. Shared Actions carry validation and access checks that Rule effects would reuse.
+
+Missing: Rule definitions and versions, subscriptions, expression conditions, owner authority, idempotent claims, causal receipts, disablement, retries with visible failures, and an inspection surface. This Capability remains `in_progress`.
 
 ## Proof plan
 

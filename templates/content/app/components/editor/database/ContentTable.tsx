@@ -1,5 +1,8 @@
 import { DataGrid, type DataGridProps } from "@agent-native/toolkit/data-grid";
-import { DATABASE_TABLE_GUTTER_WIDTH } from "@shared/database-table-columns";
+import {
+  DATABASE_TABLE_CHECKBOX_GUTTER_WIDTH,
+  DATABASE_TABLE_GUTTER_WIDTH,
+} from "@shared/database-table-columns";
 import {
   IconCheck,
   IconChevronLeft,
@@ -60,7 +63,10 @@ export function deviceCannotHover() {
  * gives its width back to content until a row is selected or keyboard focus
  * enters it. Spread `containerProps` on an element wrapping every row.
  */
-export function useContentTableSelectionGutter(selecting: boolean) {
+export function useContentTableSelectionGutter(
+  selecting: boolean,
+  rowsCanBeDragged = true,
+) {
   const cannotHover = useSyncExternalStore(
     subscribeToNoHover,
     deviceCannotHover,
@@ -69,7 +75,11 @@ export function useContentTableSelectionGutter(selecting: boolean) {
   const [focused, setFocused] = useState(false);
   return {
     gutterWidth:
-      !cannotHover || selecting || focused ? DATABASE_TABLE_GUTTER_WIDTH : 0,
+      cannotHover && !selecting && !focused
+        ? 0
+        : rowsCanBeDragged
+          ? DATABASE_TABLE_GUTTER_WIDTH
+          : DATABASE_TABLE_CHECKBOX_GUTTER_WIDTH,
     containerProps: {
       onFocus: (event: FocusEvent<HTMLElement>) => {
         if (

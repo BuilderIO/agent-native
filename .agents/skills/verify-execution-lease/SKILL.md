@@ -11,8 +11,8 @@ scope: dev
 # Verify the execution lease
 
 `verification/execution-lease/ExecutionLease.tla` models one turn's execution
-lease, its runs, and one durable execution step. TLC checks it exhaustively for
-three runs. The promise it guards:
+lease, its runs, and one durable execution step. The verifier checks it
+exhaustively for three runs. The promise it guards:
 
 - **P8.** A step whose replay policy is `never` runs its external effect at
   most once, across every run and lease generation, including deposed workers
@@ -36,15 +36,14 @@ is left out, the results, the known findings, and a code-to-action map.
 pnpm verify:execution-lease
 ```
 
-- Needs Java 11 or newer (`brew install openjdk@21`, or any `java` on PATH). The
-  first run downloads the pinned TLA+ tools to `.tmp/tla/` and checks their
-  sha256.
-- About 3 to 5 minutes. `--quick` runs only the two checks (2 to 3 minutes).
+- The fast default is `everystate`, installed with the workspace dependencies.
+  It requires zero Java setup. `--quick` runs only `checks` in the manifest.
+- Pass `--engine tlc` to use TLC with Java 11 or newer. This fallback downloads
+  and verifies the pinned TLA+ tools on its first run.
 - Exit 0: every check passed, every mutation still fails, every known finding
   still reproduces, and no covered function changed.
 - Exit 1: one of those did not hold; the output names it.
-- Exit 2: could not run (no Java, tools not verified, TLC error). Never read
-  exit 2 as a pass.
+- Exit 2 means the verifier could not run or the checker could not finish.
 
 ## When your change touches covered code
 
@@ -65,7 +64,7 @@ exactly once, it exits 2 until you update the anchors.
 ## Reading a failure
 
 A violation in `ExecutionLease.cfg` or `ExecutionLeasePolicyFlip.cfg` is
-either a real bug or a modelling error. Walk the TLC trace step by step
+either a real bug or a modelling error. Walk the checker trace step by step
 against the cited code.
 
 - If every step is something the code can do, it is a bug. Report it as a
