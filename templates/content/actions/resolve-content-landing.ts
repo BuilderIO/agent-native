@@ -191,9 +191,23 @@ async function resolveUsableSpaceTarget(
     .limit(1);
   if (!membership) return null;
   if (!target.databaseId) return { documentId: target.documentId };
-  const database = await resolveSavedDatabase(target);
+  const [database] = await db
+    .select({
+      id: schema.contentDatabases.id,
+      documentId: schema.contentDatabases.documentId,
+      viewConfigJson: schema.contentDatabases.viewConfigJson,
+    })
+    .from(schema.contentDatabases)
+    .where(
+      and(
+        eq(schema.contentDatabases.id, target.databaseId),
+        eq(schema.contentDatabases.documentId, target.documentId),
+        isNull(schema.contentDatabases.deletedAt),
+      ),
+    )
+    .limit(1);
   if (!database) return null;
-  const { config } = database;
+  const config = parseDatabaseViewConfig(database.viewConfigJson);
   const viewId = target.viewId
     ? config.views.some((view) => view.id === target.viewId)
       ? target.viewId
@@ -203,14 +217,16 @@ async function resolveUsableSpaceTarget(
         )?.id
     : undefined;
   return {
-    documentId: target.documentId,
-    databaseId: database.databaseId,
+    documentId: database.documentId,
+    databaseId: database.id,
     ...(viewId ? { viewId } : {}),
   };
 }
 
-async function resolveSavedDatabase(target: ContentLastLocationState) {
-  if (!target.databaseId) return null;
+async function resolveSavedView(
+  target: ContentLastLocationState,
+): Promise<Pick<ContentLastLocationState, "databaseId" | "viewId">> {
+  if (!target.databaseId) return {};
   const [database] = await getDb()
     .select({
       id: schema.contentDatabases.id,
@@ -225,27 +241,13 @@ async function resolveSavedDatabase(target: ContentLastLocationState) {
       ),
     )
     .limit(1);
-  if (!database) return null;
-  return {
-    databaseId: database.id,
-    config: parseDatabaseViewConfig(database.viewConfigJson),
-  };
-}
-
-async function resolveSavedView(
-  target: ContentLastLocationState,
-): Promise<Pick<ContentLastLocationState, "databaseId" | "viewId">> {
-  const database = await resolveSavedDatabase(target);
   if (!database) return {};
+  const { views } = parseDatabaseViewConfig(database.viewConfigJson);
   const viewId =
-    target.viewId &&
-    database.config.views.some((view) => view.id === target.viewId)
+    target.viewId && views.some((view) => view.id === target.viewId)
       ? target.viewId
       : undefined;
-  return {
-    databaseId: database.databaseId,
-    ...(viewId ? { viewId } : {}),
-  };
+  return { databaseId: database.id, ...(viewId ? { viewId } : {}) };
 }
 
 async function resolveWelcomeDocument(spaceId: string, documentId: string) {
