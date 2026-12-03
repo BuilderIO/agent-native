@@ -199,6 +199,49 @@ describe("useAgentEngineConfigured", () => {
     expect(container.querySelector("output")?.dataset.canChat).toBe("true");
   });
 
+  it("keeps missing readiness when a refresh cannot be answered", async () => {
+    let statusChecks = 0;
+    let answer: () => Response = () =>
+      jsonResponse({ configured: false, chatEligible: false });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => {
+        statusChecks += 1;
+        return answer();
+      }),
+    );
+
+    await act(async () => {
+      root.render(<Probe />);
+    });
+    await flushAfterPaint();
+    expect(container.textContent).toBe("missing");
+
+    answer = () => new Response("Unavailable", { status: 503 });
+    const checksBeforeRefresh = statusChecks;
+    await act(async () => {
+      window.dispatchEvent(new Event("agent-engine:configured-changed"));
+      await Promise.resolve();
+      await Promise.resolve();
+      // Joins the refresh and reports its own result, which stays truthful.
+      await expect(ensureAgentEngineReadiness()).resolves.toBe("unavailable");
+    });
+
+    expect(statusChecks).toBeGreaterThan(checksBeforeRefresh);
+    expect(getAgentEngineReadiness()).toBe("missing");
+    expect(container.textContent).toBe("missing");
+    expect(container.querySelector("output")?.dataset.canChat).toBe("false");
+
+    answer = () => jsonResponse({ configured: true, chatEligible: true });
+    await act(async () => {
+      window.dispatchEvent(new Event("agent-engine:configured-changed"));
+      await vi.waitFor(() =>
+        expect(getAgentEngineReadiness()).toBe("configured"),
+      );
+    });
+    expect(container.textContent).toBe("configured");
+  });
+
   it("does not let a stale missing-key event override current Builder status", async () => {
     vi.stubGlobal(
       "fetch",

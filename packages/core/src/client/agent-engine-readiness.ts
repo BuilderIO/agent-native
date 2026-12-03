@@ -562,6 +562,14 @@ async function ensureStoreReadiness(
         publish(store, "unavailable");
         return nextState;
       }
+      if (nextState === "unavailable" && store.state === "missing") {
+        // An unanswered refresh is not evidence the setup was completed or
+        // lost: keep the last authoritative "missing" so the setup callout
+        // stays actionable. Callers still receive "unavailable" and the
+        // expired cache makes the next check re-probe.
+        store.resolvedAt = 0;
+        return nextState;
+      }
       store.resolvedAt = Date.now();
       publish(store, nextState);
       return nextState;
