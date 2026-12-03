@@ -120,10 +120,14 @@ function hasExpectedSignature(ext: string, data: Uint8Array): boolean {
   return !data.subarray(0, 4096).includes(0);
 }
 
-function truncateExtractedText(text: string): {
+type ExtractedUploadText = {
   textContent?: string;
   textTruncated?: boolean;
-} {
+  /** The file has text this upload could not read; distinct from having none. */
+  textUnreadable?: boolean;
+};
+
+function truncateExtractedText(text: string): ExtractedUploadText {
   const normalized = text.replace(/\0/g, "").trim();
   if (!normalized) return {};
   if (normalized.length <= MAX_EXTRACTED_TEXT_CHARS) {
@@ -135,12 +139,19 @@ function truncateExtractedText(text: string): {
   };
 }
 
-async function extractUploadText(
+export async function extractUploadText(
   ext: string,
   data: Uint8Array,
-): Promise<{ textContent?: string; textTruncated?: boolean }> {
+): Promise<ExtractedUploadText> {
   if (TEXT_EXTENSIONS.has(ext)) {
-    return truncateExtractedText(Buffer.from(data).toString("utf8"));
+    try {
+      // A lenient decode turns invalid bytes into U+FFFD, which reads as text.
+      return truncateExtractedText(
+        new TextDecoder("utf-8", { fatal: true }).decode(data),
+      );
+    } catch {
+      return { textUnreadable: true };
+    }
   }
 
   if (ext === ".pdf") {
@@ -150,7 +161,7 @@ async function extractUploadText(
       const result = await pdf.getText();
       return truncateExtractedText(result.text ?? "");
     } catch {
-      return {};
+      return { textUnreadable: true };
     }
   }
 
@@ -165,6 +176,7 @@ type UploadedFileResult = {
   size: number;
   textContent?: string;
   textTruncated?: boolean;
+  textUnreadable?: boolean;
 };
 
 type InternalUploadedFileResult = UploadedFileResult & {

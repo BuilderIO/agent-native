@@ -5,6 +5,11 @@ import type { Dispatch, RefObject, SetStateAction } from "react";
 
 import type { UploadedFile } from "@/components/editor/PromptDialog";
 import { isAgentRunSettled, readAgentRunStatus } from "@/lib/agent-run-status";
+import {
+  ATTACHMENT_ONLY_DIRECTIVE,
+  ATTACHMENT_ONLY_MESSAGE,
+  isAttachmentOnlyGeneration,
+} from "@/lib/attachment-only-generation";
 import { formatComposerContext } from "@/lib/composer-context";
 import { figmaReferenceDirectives } from "@/lib/figma-attachment";
 import {
@@ -144,6 +149,13 @@ async function startRetryGeneration(
     if (!settled) return;
   }
   const fileContext = formatUploadedFileContext(promptState.files);
+  const attachmentOnly = isAttachmentOnlyGeneration(
+    promptState.prompt,
+    promptState.files,
+  );
+  const message = attachmentOnly ? ATTACHMENT_ONLY_MESSAGE : promptState.prompt;
+  // The file's text, not the placeholder message, is what directives read.
+  const directivePrompt = attachmentOnly ? "" : promptState.prompt;
   let images: string[];
   try {
     images = imageAttachmentsFromUploadedFiles(promptState.files);
@@ -174,7 +186,7 @@ async function startRetryGeneration(
           promptState.templateId,
           images.length,
         )
-      : designGenerationDirectives(id, images.length, promptState.prompt);
+      : designGenerationDirectives(id, images.length, directivePrompt);
   } catch (error) {
     if (!(error instanceof InvalidCanvasDimensionsError)) throw error;
     setGenerationIssue(invalidCanvasDimensionsMessage);
@@ -184,12 +196,15 @@ async function startRetryGeneration(
   const context = [
     promptState.templateId
       ? `The user picked the "${promptState.source ?? "template"}" template (id: "${promptState.templateId}").`
-      : `The user has design "${id}" (title: "${design.title}") open and wants to fill it with design files.`,
-    `User request: "${promptState.prompt}"`,
+      : attachmentOnly
+        ? `The user has design "${id}" (title: "${design.title}") open.`
+        : `The user has design "${id}" (title: "${design.title}") open and wants to fill it with design files.`,
+    ...(attachmentOnly ? [] : [`User request: "${promptState.prompt}"`]),
     formatComposerContext(promptState.contextItems),
     fileContext,
     "",
     retryLine,
+    ...(attachmentOnly ? [ATTACHMENT_ONLY_DIRECTIVE] : []),
     ...generationDirectives,
     ...figmaReferenceDirectives(promptState.contextItems),
   ].join("\n");
@@ -220,7 +235,7 @@ async function startRetryGeneration(
     effort: promptState.effort,
     references: promptState.references,
   };
-  const runTabId = agentSubmit(promptState.prompt, context, {
+  const runTabId = agentSubmit(message, context, {
     model: promptState.model,
     engine: promptState.engine,
     effort: promptState.effort,

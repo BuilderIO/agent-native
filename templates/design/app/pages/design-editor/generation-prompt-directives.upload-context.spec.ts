@@ -26,22 +26,33 @@ describe("formatUploadedFileContext", () => {
     expect(context).not.toContain("unavailable");
   });
 
-  it("marks truncated text as incomplete", () => {
+  it("marks truncated text as incomplete and does not imply a full read", () => {
     const context = formatUploadedFileContext([
       file({ textContent: "First 8000 chars", textTruncated: true }),
     ]);
 
     expect(context).toContain("Extracted text (truncated):");
-    expect(context).toContain("The rest of this file was not extracted");
+    expect(context).toContain(
+      "Only the first 16 characters were extracted and the rest of this file was not read",
+    );
+  });
+
+  it("reports a file whose text could not be read as unavailable", () => {
+    const context = formatUploadedFileContext([file({ textUnreadable: true })]);
+
+    expect(context).toContain("Extracted text: unavailable");
+    expect(context).toContain("rather than guessing");
+    expect(context).not.toContain("Extracted text: none");
   });
 
   it.each([undefined, "", "   \n"])(
-    "reports empty or unreadable text (%j) as unavailable",
+    "reports empty text (%j) as none, not as readable",
     (textContent) => {
       const context = formatUploadedFileContext([file({ textContent })]);
 
-      expect(context).toContain("Extracted text: unavailable");
+      expect(context).toContain("Extracted text: none");
       expect(context).toContain("rather than guessing");
+      expect(context).not.toContain("unavailable");
     },
   );
 

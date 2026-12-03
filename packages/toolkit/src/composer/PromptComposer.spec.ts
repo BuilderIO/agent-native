@@ -92,16 +92,47 @@ describe("buildPromptComposerSubmission", () => {
     expect(result.files[0]).toBe(file);
     expect(read).not.toHaveBeenCalled();
   });
-  it("still inlines synthetic pasted text when ordinary upload inlining is disabled", async () => {
-    const file = new File(["Pasted notes"], "pasted-text-example.txt", {
-      type: "text/plain",
+  describe("synthetic pasted text", () => {
+    function pastedFile() {
+      return new File(["Pasted notes"], "pasted-text-example.txt", {
+        type: "text/plain",
+      });
+    }
+    function attachmentOf(file: File) {
+      return [{ file, name: file.name, id: "paste", type: "document" }];
+    }
+
+    it("stays an attachment, with blank text, when the host extracts uploads", async () => {
+      const file = pastedFile();
+      const read = vi.spyOn(file, "text");
+      const result = await buildPromptComposerSubmission({
+        text: "",
+        inlineTextAttachments: false,
+        attachments: attachmentOf(file),
+      });
+      expect(result).toEqual({ text: "", files: [file] });
+      expect(result.files[0]).toBe(file);
+      expect(read).not.toHaveBeenCalled();
     });
-    const result = await buildPromptComposerSubmission({
-      text: "Review",
-      inlineTextAttachments: false,
-      attachments: [{ file, name: file.name, id: "paste", type: "document" }],
+
+    it("leaves typed text as the whole request when the host extracts uploads", async () => {
+      const file = pastedFile();
+      const result = await buildPromptComposerSubmission({
+        text: "Review",
+        inlineTextAttachments: false,
+        attachments: attachmentOf(file),
+      });
+      expect(result).toEqual({ text: "Review", files: [file] });
+      expect(result.text).not.toContain("Pasted notes");
     });
-    expect(result).toEqual({ text: "Review\n\nPasted notes", files: [] });
+
+    it("still inlines into the prompt for hosts that submit a single string", async () => {
+      const result = await buildPromptComposerSubmission({
+        text: "Review",
+        attachments: attachmentOf(pastedFile()),
+      });
+      expect(result).toEqual({ text: "Review\n\nPasted notes", files: [] });
+    });
   });
   it("passes images through files only — never inlines base64 into prompt text", async () => {
     const file = new File(["fake image"], "sketch.png", {

@@ -41,12 +41,16 @@ export function formatUploadedFileContext(files: UploadedFile[]): string {
       );
       if (file.textTruncated) {
         lines.push(
-          "The rest of this file was not extracted; say so rather than guessing at it.",
+          `Only the first ${text.length} characters were extracted and the rest of this file was not read; say so rather than guessing at it.`,
         );
       }
+    } else if (file.textUnreadable) {
+      lines.push(
+        "Extracted text: unavailable (the file's text could not be read); say so rather than guessing at its contents.",
+      );
     } else if (!file.type?.startsWith("image/")) {
       lines.push(
-        "Extracted text: unavailable (the file is empty or its text could not be read); say so rather than guessing at its contents.",
+        "Extracted text: none (the file is empty or has no extractable text); say so rather than guessing at its contents.",
       );
     }
   });

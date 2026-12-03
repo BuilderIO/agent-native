@@ -529,6 +529,12 @@ export async function buildPromptComposerSubmission(options: {
     if ("file" in a && a.file instanceof File) {
       const file = a.file;
       if (isPastedTextAttachmentName(file.name)) {
+        // A host that extracts uploaded text itself must see pasted text as the
+        // attachment it is, never as part of what the user typed.
+        if (options.inlineTextAttachments === false) {
+          files.push(file);
+          continue;
+        }
         try {
           pastedTextBlocks.push(await file.text());
         } catch {
@@ -1205,7 +1211,8 @@ function PromptComposerInner({
       // attachment send pipeline. TiptapComposer auto-converts large pastes
       // into a "Pasted text" chip, which would otherwise disappear into an
       // unprocessed File. Inline the chip body back into the prompt text so
-      // newlines and full content survive the round-trip.
+      // newlines and full content survive the round-trip. Hosts that pass
+      // `inlineTextAttachments={false}` upload files themselves and keep it a file.
       const { text: finalText, files } = await buildPromptComposerSubmission({
         text,
         attachments,

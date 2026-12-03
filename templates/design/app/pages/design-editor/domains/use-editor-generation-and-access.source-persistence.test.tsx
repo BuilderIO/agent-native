@@ -16,6 +16,10 @@ import {
 import * as Y from "yjs";
 
 import type { DesignSaveOutboxEntry } from "@/lib/design-save-outbox";
+import {
+  readPendingGeneration,
+  writePendingGeneration,
+} from "@/lib/pending-generation";
 import type { FileContentSaveRequest } from "@/pages/design-editor/editor-state";
 
 import { runPublishCanonicalContent } from "../commands/publish-canonical-content";
@@ -43,6 +47,12 @@ const mocks = vi.hoisted(() => ({
   access: { current: { data: undefined as unknown, updatedAt: 1 } },
   reads: [] as string[],
   failIds: new Set<string>(),
+  agentGenerating: {
+    current: undefined as
+      | undefined
+      | { onComplete?: () => void; onFailed?: (tabId: string | null) => void },
+  },
+  outputStatus: { current: "no_output" as string },
   toast: {
     error: vi.fn(),
     warning: vi.fn(),
@@ -88,6 +98,9 @@ vi.mock("@agent-native/core/client/hooks", () => {
     },
     actionErrorMessage: () => undefined,
     callAction: async (name: string, params: { fileId?: string }) => {
+      if (name === "get-design-generation-output") {
+        return { status: mocks.outputStatus.current };
+      }
       if (name === "get-design" && params.fileId) {
         mocks.reads.push(params.fileId);
         if (mocks.failIds.has(params.fileId))
@@ -128,7 +141,15 @@ vi.mock("@/hooks/use-agent-generating", () => {
     reset: () => {},
     track: () => {},
   };
-  return { useAgentGenerating: () => generation };
+  return {
+    useAgentGenerating: (options?: {
+      onComplete?: () => void;
+      onFailed?: (tabId: string | null) => void;
+    }) => {
+      if (options?.onComplete) mocks.agentGenerating.current = options;
+      return generation;
+    },
+  };
 });
 
 vi.mock("@/hooks/use-question-flow", () => {
@@ -947,5 +968,119 @@ describe("an open design whose read is lost", () => {
 
     expect(access().design).toBeNull();
     expect(access().designReadState).toBe("lost");
+  });
+});
+
+describe("a generation run that completes with nothing saved", () => {
+  const SPEC_FILE = {
+    path: "prompt.txt",
+    originalName: "prompt.txt",
+    filename: "prompt.txt",
+    type: "text/plain",
+    size: 12,
+    textContent: "Some notes",
+  };
+  const RUN = {
+    runTabId: "tab-run",
+    currentRunId: "run-1",
+    currentTurnId: "turn-1",
+  };
+
+  beforeEach(() => {
+    (
+      globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }
+    ).IS_REACT_ACT_ENVIRONMENT = true;
+    for (const fn of Object.values(mocks.toast)) fn.mockClear();
+    window.sessionStorage.clear();
+    mocks.outputStatus.current = "no_output";
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+  });
+
+  afterEach(async () => {
+    vi.useRealTimers();
+    window.sessionStorage.clear();
+    while (unmounts.length) await required(unmounts.pop())();
+  });
+
+  async function complete(
+    pending: Parameters<typeof writePendingGeneration>[1],
+  ) {
+    const { access } = await mountAccess(
+      { isSignedIn: true, isVisualEditSurface: false },
+      designData({}),
+    );
+    access().generationOutputReadyRef.current = false;
+    writePendingGeneration(DESIGN_ID, {
+      ...pending,
+      ...RUN,
+      startedAt: Date.now(),
+    });
+    await act(async () => {
+      required(mocks.agentGenerating.current?.onComplete)();
+      await vi.advanceTimersByTimeAsync(4000);
+    });
+    return access;
+  }
+
+  it("settles an attachment-only turn quietly, since the agent may have only replied", async () => {
+    const access = await complete({ prompt: "", files: [SPEC_FILE] });
+
+    expect(access().generationIssue).toBeNull();
+    expect(access().retryablePrompt).toBeNull();
+    expect(mocks.toast.error).not.toHaveBeenCalled();
+    expect(
+      readPendingGeneration(DESIGN_ID, { allowUntimestamped: true }),
+    ).toBeNull();
+  });
+
+  it("still reports a typed request that saved nothing, with a retry", async () => {
+    const access = await complete({
+      prompt: "Make a pricing page",
+      files: [SPEC_FILE],
+    });
+
+    expect(access().generationIssue).toBe(
+      "designEditor.generationStoppedRetry",
+    );
+    expect(access().retryablePrompt).toMatchObject({
+      prompt: "Make a pricing page",
+    });
+    expect(mocks.toast.error).toHaveBeenCalledTimes(1);
+  });
+
+  it("still reports an attachment-only turn whose output could not be checked", async () => {
+    mocks.outputStatus.current = "unreadable";
+    const access = await complete({ prompt: "", files: [SPEC_FILE] });
+
+    expect(access().generationIssue).toBe(
+      "designEditor.generationMayHaveStopped",
+    );
+    expect(mocks.toast.error).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps an attachment-only turn retryable when the run fails", async () => {
+    const { access } = await mountAccess(
+      { isSignedIn: true, isVisualEditSurface: false },
+      designData({}),
+    );
+    access().generationOutputReadyRef.current = false;
+    writePendingGeneration(DESIGN_ID, {
+      prompt: "",
+      files: [SPEC_FILE],
+      ...RUN,
+      startedAt: Date.now(),
+    });
+    await act(async () => {
+      required(mocks.agentGenerating.current?.onFailed)("tab-run");
+      await vi.advanceTimersByTimeAsync(0);
+    });
+
+    expect(access().generationIssue).toBe(
+      "designEditor.generationStoppedRetry",
+    );
+    expect(access().retryablePrompt).toMatchObject({
+      prompt: "",
+      files: [SPEC_FILE],
+    });
   });
 });

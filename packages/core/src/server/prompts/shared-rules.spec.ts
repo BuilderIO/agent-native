@@ -5,6 +5,7 @@ import { buildFrameworkCoreCompact } from "./framework-core-compact.js";
 import { buildFrameworkCore } from "./framework-core.js";
 import {
   ATTACHMENT_ONLY_TURN_RULE,
+  ATTACHMENT_ONLY_TURN_RULE_COMPACT,
   RESPONSE_TYPOGRAPHY_GUIDANCE,
   sharedRule8,
 } from "./shared-rules.js";
@@ -59,13 +60,21 @@ describe("shared framework prompt rules", () => {
     }
   });
 
-  it("tells the full prompt how to handle an attachment-only turn", () => {
-    const prompt = buildFrameworkCore();
-
-    expect(prompt).toContain(ATTACHMENT_ONLY_TURN_RULE);
-    expect(ATTACHMENT_ONLY_TURN_RULE).toContain(
-      `\`${ATTACHMENT_ONLY_MESSAGE}\``,
+  it("tells both prompts how to handle an attachment-only turn", () => {
+    expect(buildFrameworkCore()).toContain(ATTACHMENT_ONLY_TURN_RULE);
+    expect(buildFrameworkCoreCompact()).toContain(
+      ATTACHMENT_ONLY_TURN_RULE_COMPACT,
     );
+    for (const rule of [
+      ATTACHMENT_ONLY_TURN_RULE,
+      ATTACHMENT_ONLY_TURN_RULE_COMPACT,
+    ]) {
+      expect(rule).toContain(`\`${ATTACHMENT_ONLY_MESSAGE}\``);
+      expect(rule).toContain("Typed text");
+      expect(rule).toContain("never guess");
+      expect(rule).toContain("change nothing yet");
+    }
+    expect(ATTACHMENT_ONLY_TURN_RULE_COMPACT).toContain("2-3 next actions");
     expect(ATTACHMENT_ONLY_TURN_RULE).toContain(
       "Typed text alongside a file always wins",
     );
