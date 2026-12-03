@@ -19,7 +19,10 @@ import { and, eq, isNull, ne } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
-import { pagesAboveLeftOutFor } from "../server/lib/agent-leave-out.js";
+import {
+  agentDatabaseMembership,
+  pagesAboveLeftOutFor,
+} from "../server/lib/agent-leave-out.js";
 import { readDocumentContextPath } from "../server/lib/document-context.js";
 import { parseDocumentHideFromSearch } from "../server/lib/documents.js";
 import { liveBodyWriterGate } from "../server/lib/live-body-writer.js";
@@ -650,7 +653,13 @@ export default defineAction({
         : undefined,
       databaseMembership: databaseMembership
         ? hasPropertyDatabaseAccess
-          ? serializeDatabaseMembership(databaseMembership)
+          ? agentDatabaseMembership(
+              serializeDatabaseMembership(databaseMembership),
+              {
+                pagesAboveLeftOut: contextPathLeftOut,
+                collectionReadable: true,
+              },
+            )
           : {
               databaseId: null,
               databaseDocumentId: null,
