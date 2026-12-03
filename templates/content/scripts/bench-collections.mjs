@@ -48,6 +48,11 @@ spread between the two main blocks, "better" when it is lower by more than that,
 COMPARE PASS exits 0 when nothing is worse or broke, COMPARE FAIL exits 1, and
 COMPARE UNMEASURED exits 2.
 
+--seed-only seeds and prepares the collections (with --base-url, or with
+--main-url in compare mode) and exits, so a runner can wait for the server to
+finish any work the new rows set off before it measures. A later run reuses the
+seeded collections.
+
 Judge a saved report again, with no browser or server, against the budgets
 file (single reports) or the compare rule (compare reports):
 
@@ -548,6 +553,34 @@ function gestureInPage() {
 
 class HarnessError extends Error {}
 
+class StallError extends Error {}
+
+async function withDeadline(promise, ms, label) {
+  let timer;
+  const deadline = new Promise((_, reject) => {
+    timer = setTimeout(
+      () =>
+        reject(
+          new StallError(
+            `The page stopped responding for over ${ms} ms ${label}`,
+          ),
+        ),
+      ms,
+    );
+  });
+  try {
+    return await Promise.race([promise, deadline]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function stepDeadlineMs(step) {
+  const gestures =
+    step === "load-more" ? LOAD_MORE_CLICKS : step.startsWith("open") ? 0 : 1;
+  return timeoutMs * 3 + settleMs * 2 + gestures * (timeoutMs + 6000) + 10000;
+}
+
 async function newContext(browser, url, cookie) {
   const context = await browser.newContext({
     viewport: { width: viewportWidth, height: viewportHeight },
@@ -644,11 +677,15 @@ async function clickMenuItem(page, name) {
 async function timedGesture(page, gesture, wait) {
   await page.evaluate(armInPage);
   await gesture();
-  const result = await page.evaluate(waitInPage, {
-    timeout: timeoutMs,
-    topRows: TOP_ROWS,
-    ...wait,
-  });
+  const result = await withDeadline(
+    page.evaluate(waitInPage, {
+      timeout: timeoutMs,
+      topRows: TOP_ROWS,
+      ...wait,
+    }),
+    timeoutMs + 5000,
+    "after the gesture",
+  );
   await page.waitForTimeout(150);
   const gestureResult = await page.evaluate(gestureInPage);
   if (!gestureResult.input) {
@@ -806,38 +843,50 @@ async function interactionResult(page, timed) {
 async function runStep(context, url, cookie, collection, step, run) {
   await resetViews(url, cookie, collection);
   const page = await context.newPage();
-  try {
-    if (step === "open") return await openStep(page, url, collection, "all");
+  const body = () => {
+    if (step === "open") return openStep(page, url, collection, "all");
     if (step === "open-filtered") {
-      return await openStep(page, url, collection, "all-up");
+      return openStep(page, url, collection, "all-up");
     }
-    if (step === "sort") return await sortStep(page, url, collection);
-    if (step === "filter") return await filterStep(page, url, collection);
-    if (step === "load-more") return await loadMoreStep(page, url, collection);
-    return await editStep(page, url, collection, run);
+    if (step === "sort") return sortStep(page, url, collection);
+    if (step === "filter") return filterStep(page, url, collection);
+    if (step === "load-more") return loadMoreStep(page, url, collection);
+    return editStep(page, url, collection, run);
+  };
+  try {
+    return await withDeadline(body(), stepDeadlineMs(step), "during the step");
   } catch (error) {
+    if (error instanceof StallError) {
+      return { error: error.message, stalled: true };
+    }
     if (error instanceof HarnessError) return { unmeasured: error.message };
     const firstLine = String(error?.message ?? error).split("\n")[0];
     return { unmeasured: `The harness hit an error: ${firstLine}` };
   } finally {
-    await page.close().catch(() => {});
+    await withDeadline(page.close(), 10000, "while closing").catch(() => {});
   }
 }
 
 async function warmContext(context, url, collection) {
   const page = await context.newPage();
   const warmLimitMs = Math.max(timeoutMs, 180_000);
-  await page.goto(viewUrl(url, collection, "all"), {
-    waitUntil: "commit",
-    timeout: warmLimitMs,
-  });
-  if ((await waitForFirstRow(page, warmLimitMs)) === null) {
-    throw new Error(
-      `The ${collection.size}-row collection drew no row within ${warmLimitMs} ms while warming`,
-    );
+  const warm = async () => {
+    await page.goto(viewUrl(url, collection, "all"), {
+      waitUntil: "commit",
+      timeout: warmLimitMs,
+    });
+    if ((await waitForFirstRow(page, warmLimitMs)) === null) {
+      throw new Error(
+        `The ${collection.size}-row collection drew no row within ${warmLimitMs} ms while warming`,
+      );
+    }
+    await page.waitForTimeout(settleMs);
+  };
+  try {
+    await withDeadline(warm(), warmLimitMs + 30000, "while warming");
+  } finally {
+    await withDeadline(page.close(), 10000, "while closing").catch(() => {});
   }
-  await page.waitForTimeout(settleMs);
-  await page.close();
 }
 
 async function measureBlock({
@@ -847,9 +896,10 @@ async function measureBlock({
   collections,
   runCount,
   label,
+  onResult = () => {},
 }) {
   const results = [];
-  const context = await newContext(browser, url, cookie);
+  let context = await newContext(browser, url, cookie);
   try {
     await warmContext(context, url, collections[0]);
     for (const collection of collections) {
@@ -864,6 +914,14 @@ async function measureBlock({
             run,
           );
           results.push({ size: collection.size, step, run, ...result });
+          onResult(results);
+          if (result.stalled) {
+            await withDeadline(context.close(), 15000, "while closing").catch(
+              () => {},
+            );
+            context = await newContext(browser, url, cookie);
+            await warmContext(context, url, collection);
+          }
           const shown = result.metrics
             ? JSON.stringify(result.metrics)
             : result.error
@@ -876,7 +934,7 @@ async function measureBlock({
       }
     }
   } finally {
-    await context.close();
+    await withDeadline(context.close(), 15000, "while closing").catch(() => {});
   }
   return results;
 }
@@ -1102,6 +1160,19 @@ async function runSingle(browser) {
     collections,
     runCount: runs,
     label: "run",
+    onResult: (soFar) =>
+      writeReport(
+        {
+          mode: "single",
+          partial: true,
+          baseUrl,
+          sizes,
+          steps,
+          runs,
+          results: soFar,
+        },
+        { quiet: true },
+      ),
   });
   const summary = summarize(results);
   const { verdict, misses } = budgetVerdict(summary);
@@ -1146,6 +1217,19 @@ async function runCompare(browser) {
       collections,
       runCount: runsPerBlock,
       label: `${side} block ${index + 1}/${blockCount}`,
+      onResult: (soFar) =>
+        writeReport(
+          {
+            mode: "compare",
+            partial: true,
+            mainUrl,
+            laneUrl,
+            sizes,
+            steps,
+            blocks: [...blocks, { side, results: soFar }],
+          },
+          { quiet: true },
+        ),
     });
     blocks.push({ side, results });
   }
@@ -1191,7 +1275,7 @@ function printCompare(outcome) {
   return EXIT[outcome.verdict];
 }
 
-function writeReport(report) {
+function writeReport(report, { quiet = false } = {}) {
   if (!outPath) return;
   const target = resolve(outPath);
   mkdirSync(dirname(target), { recursive: true });
@@ -1199,7 +1283,7 @@ function writeReport(report) {
     target,
     `${JSON.stringify({ measuredAt: new Date().toISOString(), viewport: `${viewportWidth}x${viewportHeight}`, ...report }, null, 2)}\n`,
   );
-  console.log(`[bench] report written to ${target}`);
+  if (!quiet) console.log(`[bench] report written to ${target}`);
 }
 
 function judge(report) {
@@ -1212,6 +1296,18 @@ function judge(report) {
 }
 
 if (judged) process.exit(judge(judged));
+
+if (args.get("seed-only") === "true") {
+  const url = compare ? mainUrl : baseUrl;
+  const cookie = await signIn(url);
+  for (const size of sizes) {
+    const collection = await prepareCollection(url, cookie, size);
+    console.log(
+      `[bench] seeded ${collection.size} rows: ${url}/page/${collection.documentId}`,
+    );
+  }
+  process.exit(0);
+}
 
 const browser = await chromium.launch({ headless: !headed });
 let exitCode = EXIT.UNMEASURED;
