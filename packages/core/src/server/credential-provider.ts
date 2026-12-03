@@ -36,6 +36,8 @@ import {
   personalRunProviderKeyOrgId,
 } from "./personal-provider-key-policy.js";
 import { PublicServerError } from "./public-server-error.js";
+
+export { getBuilderGatewayBaseUrl } from "../agent/builder-gateway-models.js";
 export {
   isHostedWorkspaceRuntime,
   resolveVercelDeploymentProtectionHeaders,
@@ -2906,13 +2908,6 @@ export function getBuilderProxyOrigin(): string {
     process.env.AIR_HOST ||
     process.env.BUILDER_API_HOST ||
     "https://api.builder.io"
-  );
-}
-
-export function getBuilderGatewayBaseUrl(): string {
-  return (
-    process.env.BUILDER_GATEWAY_BASE_URL ||
-    "https://api.builder.io/agent-native/gateway/v1"
   );
 }
 
