@@ -9,7 +9,7 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import {
-  leaveOutCollectionName,
+  agentDatabaseMembership,
   pagesAboveLeftOut,
 } from "../server/lib/agent-leave-out.js";
 import { readDocumentContextPath } from "../server/lib/document-context.js";
@@ -57,6 +57,7 @@ import {
   getDatabaseItemByDocumentId,
   serializeDatabaseMembership,
 } from "./_database-utils.js";
+import { accessibleDocumentIds } from "./_document-access.js";
 import {
   listPropertiesForDocument,
   serializeDatabase,
@@ -967,6 +968,12 @@ export default defineAction({
         const doc = access.resource;
         const database = await getDatabaseByDocumentId(doc.id);
         const databaseMembership = await getDatabaseItemByDocumentId(doc.id);
+        const collectionDocumentId = databaseMembership?.database.documentId;
+        const collectionReadable =
+          !collectionDocumentId ||
+          (await accessibleDocumentIds([collectionDocumentId])).has(
+            collectionDocumentId,
+          );
         const contentSummary = documentContentPreview(doc.content);
         screen.document = {
           id: doc.id,
@@ -983,9 +990,12 @@ export default defineAction({
             ? serializeDatabase(database, doc.description)
             : undefined,
           databaseMembership: databaseMembership
-            ? leaveOutCollectionName(
+            ? agentDatabaseMembership(
                 serializeDatabaseMembership(databaseMembership),
-                pagesAboveLeftOut(),
+                {
+                  pagesAboveLeftOut: pagesAboveLeftOut(),
+                  collectionReadable,
+                },
               )
             : undefined,
           properties: await listPropertiesForDocument(doc),

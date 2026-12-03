@@ -502,6 +502,44 @@ describe("get-document context and properties", () => {
     }
   });
 
+  it("leaves out the name of the collection a shared row on screen sits in when its reader can't open it", async () => {
+    await addCollection({
+      id: "unshared-tracker",
+      documentId: "unshared-tracker-page",
+      ownerEmail: OTHER,
+    });
+    await addDocument({
+      id: "shared-row",
+      parentId: "unshared-tracker-page",
+      ownerEmail: OTHER,
+    });
+    await addItem({
+      id: "shared-row-item",
+      databaseId: "unshared-tracker",
+      documentId: "shared-row",
+      position: 0,
+      createdAt: "2026-02-01T00:00:00.000Z",
+    });
+    await shareWithOwner("shared-row");
+
+    try {
+      onScreen.navigation = { documentId: "shared-row" };
+      const screen = (await readAs(OWNER, () => viewScreenAction.run({}))) as {
+        document: {
+          databaseMembership?: Awaited<
+            ReturnType<typeof getDocument>
+          >["databaseMembership"];
+        };
+      };
+      expect(screen.document.databaseMembership).toMatchObject({
+        databaseId: "unshared-tracker",
+        databaseTitle: null,
+      });
+    } finally {
+      onScreen.navigation = null;
+    }
+  });
+
   it("keeps the pages above out of the collection on screen when the reader moves on mid-read", async () => {
     await addDocument({ id: "moving-folder" });
     await addCollection({

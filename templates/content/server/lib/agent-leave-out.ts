@@ -26,11 +26,12 @@ export async function pagesAboveLeftOutFor(
   );
 }
 
-export function leaveOutCollectionName(
+export function agentDatabaseMembership(
   membership: ContentDatabaseMembership,
-  pagesAboveAreLeftOut: boolean,
+  reader: { pagesAboveLeftOut: boolean; collectionReadable: boolean },
 ): ContentDatabaseMembership {
-  return pagesAboveAreLeftOut && !membership.systemRole
-    ? { ...membership, databaseTitle: null }
-    : membership;
+  const nameHidden =
+    !reader.collectionReadable ||
+    (reader.pagesAboveLeftOut && !membership.systemRole);
+  return nameHidden ? { ...membership, databaseTitle: null } : membership;
 }

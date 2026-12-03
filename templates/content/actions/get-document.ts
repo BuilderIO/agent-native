@@ -20,7 +20,7 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import {
-  leaveOutCollectionName,
+  agentDatabaseMembership,
   pagesAboveLeftOutFor,
 } from "../server/lib/agent-leave-out.js";
 import { readDocumentContextPath } from "../server/lib/document-context.js";
@@ -653,9 +653,12 @@ export default defineAction({
         : undefined,
       databaseMembership: databaseMembership
         ? hasPropertyDatabaseAccess
-          ? leaveOutCollectionName(
+          ? agentDatabaseMembership(
               serializeDatabaseMembership(databaseMembership),
-              contextPathLeftOut,
+              {
+                pagesAboveLeftOut: contextPathLeftOut,
+                collectionReadable: true,
+              },
             )
           : {
               databaseId: null,
