@@ -1,11 +1,12 @@
 // Internal: not exported from package.json. Public callers use the function.
 /**
- * Text of `resolveMcpAppEmbedBasePath` for the first-paint script. It is a
+ * Text of `resolveMcpAppEmbedBasePath` for inline browser scripts. It is a
  * literal, not `fn.toString()`: the SSR and client bundles compile this module
  * differently (renames, minification, lowering), and React hydrates the
- * `<script>` body against the server markup byte for byte. Keep it behaviorally
- * identical to `resolveMcpAppEmbedBasePath` in `mcp-app-widget-embed.ts`; `mcp-app-widget-embed.spec.ts` runs both
- * over one table.
+ * first-paint `<script>` body against the server markup byte for byte. Keep it
+ * behaviorally identical to `resolveMcpAppEmbedBasePath` in
+ * `mcp-app-widget-embed.ts`; `mcp-app-widget-embed.spec.ts` runs both over one
+ * table.
  */
 export const MCP_APP_EMBED_BASE_PATH_RESOLVER_SOURCE = String.raw`function resolveMcpAppEmbedBasePath(mode, value, options) {
   if (options === undefined) options = {};
