@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 
+import { MCP_APP_EMBED_BASE_PATH_RESOLVER_SOURCE } from "./mcp-app-widget-embed-source.js";
 import {
   EMBED_TOKEN_STORAGE_KEY,
   embedTokenStorageKey,
   getMcpAppWidgetEmbedBootScriptBody,
-  MCP_APP_EMBED_BASE_PATH_RESOLVER_SOURCE,
   MCP_CHAT_BRIDGE_STORAGE_KEY,
   mcpChatBridgeStorageKey,
   resolveExternalEmbedTargetBasePath,
