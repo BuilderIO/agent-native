@@ -144,7 +144,6 @@ beforeEach(() => {
   vi.mocked(useAgentEngineConfigured).mockReturnValue({
     canChat: true,
     missing: false,
-    setupHint: false,
     state: "configured",
   });
   stored = [];
@@ -334,7 +333,6 @@ describe("Fill with AI", () => {
     vi.mocked(useAgentEngineConfigured).mockReturnValue({
       canChat: false,
       missing: true,
-      setupHint: true,
       state: "missing",
     });
     await render();

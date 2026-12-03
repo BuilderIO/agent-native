@@ -25,7 +25,7 @@ export interface UseAgentEngineConfiguredResult {
    * session's last authoritative answer said missing. For keeping a setup callout actionable;
    * `state` and `missing` stay truthful.
    */
-  setupHint: boolean;
+  setupHint?: boolean;
   state: AgentEngineConfiguredState;
 }
 

@@ -2170,7 +2170,7 @@ const AgentKitAssistantChatBody = forwardRef<
   // on screen, but it is not an answer: `setupMissing` and `providerStatus`
   // keep reporting the unreadable status, and the card says so.
   const setupStatusHint =
-    providerChecksEnabled && !setupMissing && readiness.setupHint;
+    providerChecksEnabled && !setupMissing && readiness.setupHint === true;
   // The card reports the live status whichever signal put it on screen.
   const readinessUnavailable =
     providerChecksEnabled && effectiveReadiness === "unavailable";

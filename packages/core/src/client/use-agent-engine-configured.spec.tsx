@@ -332,6 +332,93 @@ describe("useAgentEngineConfigured", () => {
     expect(output?.dataset.setupHint).toBe("false");
   });
 
+  describe("setup hint after an unreadable refresh", () => {
+    let answer: () => Response;
+
+    function StatusProbe() {
+      const status = useAgentEngineConfigured();
+      return (
+        <output
+          data-state={status.state}
+          data-missing={String(status.missing)}
+          data-setup-hint={String(status.setupHint)}
+        />
+      );
+    }
+    const readStatus = () => {
+      const output = container.querySelector("output");
+      return {
+        state: output?.dataset.state,
+        missing: output?.dataset.missing,
+        setupHint: output?.dataset.setupHint,
+      };
+    };
+    const refresh = async () => {
+      await act(async () => {
+        window.dispatchEvent(new Event("agent-engine:configured-changed"));
+        await Promise.resolve();
+        await Promise.resolve();
+        await ensureAgentEngineReadiness();
+      });
+    };
+    const configured = () => jsonResponse({ chatEligible: true });
+    const missing = () => jsonResponse({ chatEligible: false });
+    const unreadable = () => new Response("Unavailable", { status: 503 });
+
+    beforeEach(() => {
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async () => answer()),
+      );
+    });
+
+    it("gives no hint when a configured status becomes unreadable", async () => {
+      answer = configured;
+      await act(async () => {
+        root.render(<StatusProbe />);
+      });
+      await flushAfterPaint();
+      expect(readStatus()).toEqual({
+        state: "configured",
+        missing: "false",
+        setupHint: "false",
+      });
+
+      answer = unreadable;
+      await refresh();
+      expect(readStatus()).toEqual({
+        state: "unavailable",
+        missing: "false",
+        setupHint: "false",
+      });
+    });
+
+    it("clears the hint once an authoritative configured answer follows missing", async () => {
+      answer = missing;
+      await act(async () => {
+        root.render(<StatusProbe />);
+      });
+      await flushAfterPaint();
+      expect(readStatus().setupHint).toBe("true");
+
+      answer = configured;
+      await refresh();
+      expect(readStatus()).toEqual({
+        state: "configured",
+        missing: "false",
+        setupHint: "false",
+      });
+
+      answer = unreadable;
+      await refresh();
+      expect(readStatus()).toEqual({
+        state: "unavailable",
+        missing: "false",
+        setupHint: "false",
+      });
+    });
+  });
+
   it("does not let a stale missing-key event override current Builder status", async () => {
     vi.stubGlobal(
       "fetch",
