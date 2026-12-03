@@ -1498,7 +1498,7 @@ describe("live suggestion presentation", () => {
       await act(() =>
         vi.waitFor(
           () => {
-            expect(emitted.at(-1)).toBe(
+            expect(emitted[emitted.length - 1]).toBe(
               "Alpha one two three FOUR five.\nBeta paragraph stays put.\ntyped by tab B",
             );
           },
