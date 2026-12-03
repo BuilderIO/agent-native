@@ -364,6 +364,7 @@ export default defineAction({
     "Resolve the signed-in user's safe Content landing page, restoring an authorized last page when possible.",
   automatic: true,
   schema: z.object({ spaceId: z.string().min(1).max(256).optional() }),
+  mcpTool: false,
   run: async (args) => {
     const userEmail = getRequestUserEmail();
     if (!userEmail) throw new Error("no authenticated user");
