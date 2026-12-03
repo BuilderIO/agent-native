@@ -672,6 +672,11 @@ const messages = {
     couldNotRemoveEarlierAudio: "開始前の音声を削除できませんでした",
     generateNotesFailed:
       "要約を生成できませんでした。もう一度やり直してください。",
+    notesSetupTitle: "要約を生成するには Builder.io を接続してください",
+    notesSetupDescription:
+      "Clips は Builder.io を使って文字起こしから要約とアクションアイテムを作成します。無料クレジットが含まれています。",
+    notesBuilderFailed:
+      "Builder.io は接続されていますが、要約が返されませんでした。もう一度お試しください。",
     attendee_one: "{{count}} 出席者",
     attendee_other: "{{count}} 出席者",
     joinCall: "通話に参加する",
