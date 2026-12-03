@@ -125,8 +125,10 @@ completed.
 What still fails:
 
 - Table search, filters, and sorts read at most 5,000 rows and evaluate them in
-  application code, not through indexed queries. On a larger Collection, a filtered
-  or sorted table read fails with an error naming the 5,000-row limit.
+  application code, not through indexed queries. On a larger Collection, the server
+  rejects a filtered or sorted table read with an error naming the 5,000-row limit.
+  The table briefly shows rows, then replaces them with a generic "Something went
+  wrong" and a Retry button, which doesn't say why or what would help.
 - Calendar and timeline Views, and any filtered or grouped View that is not a table,
   load up to 5,000 rows into the browser.
 - No View windows its rendering: every loaded row is drawn, so each "Load more rows"
