@@ -584,6 +584,16 @@ describe("isMissingCoreUndiciModuleError", () => {
     ).toBe(true);
   });
 
+  it("allows fallback when Vite's dev module runner cannot find the dedicated Core package", () => {
+    expect(
+      isMissingCoreUndiciModuleError(
+        moduleNotFound(
+          "Cannot find module '@agent-native/core-undici' imported from '/repo/packages/core/src/extensions/url-safety.ts'",
+        ),
+      ),
+    ).toBe(true);
+  });
+
   it("does not fall back for a present Core package with a missing entry point", () => {
     expect(
       isMissingCoreUndiciModuleError(

@@ -228,7 +228,9 @@ export function isMissingCoreUndiciModuleError(error: unknown): boolean {
   if (typeof error !== "object" || error === null) return false;
   if (!("code" in error) || error.code !== "ERR_MODULE_NOT_FOUND") return false;
   if (!("message" in error) || typeof error.message !== "string") return false;
-  const missing = error.message.match(/^Cannot find package ['"]([^'"]+)['"]/);
+  const missing = error.message.match(
+    /^Cannot find (?:package|module) ['"]([^'"]+)['"]/,
+  );
   return missing?.[1] === CORE_UNDICI_SPECIFIER;
 }
 
