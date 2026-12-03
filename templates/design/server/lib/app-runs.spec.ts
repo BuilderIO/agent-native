@@ -7,6 +7,7 @@ const mocks = vi.hoisted(() => ({
   update: vi.fn(),
   limits: vi.fn(),
   record: vi.fn(),
+  asServiceAccount: false,
 }));
 
 vi.mock("@agent-native/core/server", () => ({
@@ -20,7 +21,11 @@ vi.mock("@agent-native/core/org", () => ({
   resolveOrgIdForEmail: async () => "org-1",
 }));
 vi.mock("@agent-native/core/sharing", () => ({
-  assertAccess: async () => ({ resource: { ownerEmail: "pat@example.com" } }),
+  // The service account has no access to the user's design.
+  assertAccess: async () => {
+    if (mocks.asServiceAccount) throw new Error("No access to design d1");
+    return { resource: { ownerEmail: "pat@example.com" } };
+  },
 }));
 vi.mock("./an-studio-limits.js", () => ({
   assertWithinCreditLimits: mocks.limits,
@@ -30,7 +35,12 @@ vi.mock("./owner-access.js", () => ({
   withOwnerBuilderAccess: (
     _designId: string,
     fn: (caller: string) => Promise<unknown>,
-  ) => fn("pat@example.com"),
+  ) => {
+    mocks.asServiceAccount = true;
+    return fn("pat@example.com").finally(() => {
+      mocks.asServiceAccount = false;
+    });
+  },
 }));
 vi.mock("../db/index.js", () => ({
   schema: { designAppRuns: { id: "id" } },
