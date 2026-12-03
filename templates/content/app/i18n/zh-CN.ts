@@ -687,6 +687,7 @@ const localFiles = {
   localWorkingCopies: "本地工作副本",
   workingCopyAdded: "{{time}}添加",
   workingCopyUnavailable: "工作副本已不可用",
+  workingCopyMediaUnavailable: "无法向工作副本页面添加图片和媒体。",
   interruptedPicker:
     "上次文件夹选择器未能完成，因此已在此浏览器配置文件中停用。请使用 Agent-Native Desktop、Chrome、Edge 或其他 Chromium 浏览器。",
   unsupportedElectron:

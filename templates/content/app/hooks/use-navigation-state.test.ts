@@ -27,9 +27,7 @@ describe("navigationStateForLocation", () => {
   });
 
   it("names a working-copy page without its folder or file", () => {
-    expect(
-      stateFor("/working-copy/folder-1?path=drafts%2Froundtrip.md"),
-    ).toEqual({ view: "working-copy" });
+    expect(stateFor("/working-copy")).toEqual({ view: "working-copy" });
   });
 
   it("keeps the other views as they were", () => {

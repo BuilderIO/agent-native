@@ -257,6 +257,11 @@ import {
   legacyContentFilesGrantId,
   persistentContentFilesGrantId,
 } from "./content-files/grant-ids";
+import {
+  resolveContentFolderPath,
+  withoutTemporaryGrantAliases,
+  withoutTemporaryGrantsAt,
+} from "./content-files/grant-store";
 import { deriveContentFilesRepositoryIdentity } from "./content-files/local-identity";
 import { readCookieHeaderForUrl } from "./cookie-header.js";
 import { DesktopDesignPreviewManager } from "./design-preview-manager";
@@ -5807,7 +5812,7 @@ async function initializeDesktopComputerMcpBridge(): Promise<void> {
       const grant = attachTemporaryContentFilesWorkingCopy(folder, name);
       void sendDesktopShortcutActivation({
         app: "content",
-        path: `/local-files?workingCopyId=${encodeURIComponent(grant.id)}`,
+        path: `/working-copy#working-copy=${encodeURIComponent(grant.id)}`,
       });
       const { path: _path, ...safeFolder } = contentFilesFolderInfo(grant);
       return {
@@ -9623,15 +9628,9 @@ function contentFilesStorePath(): string {
 }
 
 function resolveUsableContentFolder(value: unknown): string | null {
-  const folder = resolveUsableDirectory(value);
-  if (!folder) return null;
-  try {
-    const stat = fs.lstatSync(folder);
-    if (stat.isSymbolicLink() || !stat.isDirectory()) return null;
-    return folder;
-  } catch {
-    return null;
-  }
+  return resolveContentFolderPath(
+    typeof value === "string" ? expandPathCandidate(value) : null,
+  );
 }
 
 function contentFilesSourcePrefixBase(name: string): string {
@@ -9749,23 +9748,33 @@ function loadContentFilesStore(): ContentFilesStore {
         removedTemporaryGrant = true;
       }
     }
-    const grantIds = Object.keys(grants);
+    const storedActiveGrantId = firstStringValue(raw.activeGrantId);
+    const requestedActiveGrantId =
+      storedActiveGrantId && storedActiveGrantId in grants
+        ? storedActiveGrantId
+        : undefined;
+    const aliases = withoutTemporaryGrantAliases(
+      grants,
+      requestedActiveGrantId,
+    );
+    for (const id of aliases.removed) stopContentFilesWatcher(id);
+    const changed = removedTemporaryGrant || aliases.removed.length > 0;
+    const grantIds = Object.keys(aliases.grants);
     if (grantIds.length === 0) {
       const store = { version: 1 as const, grants: {} };
-      if (removedTemporaryGrant) saveContentFilesStore(store);
+      if (changed) saveContentFilesStore(store);
       return store;
     }
     const activeGrantId =
-      firstStringValue(raw.activeGrantId) &&
-      grants[firstStringValue(raw.activeGrantId)!]
-        ? firstStringValue(raw.activeGrantId)
-        : grantIds[0];
+      requestedActiveGrantId && aliases.removed.includes(requestedActiveGrantId)
+        ? aliases.activeGrantId
+        : (aliases.activeGrantId ?? grantIds[0]);
     const store: ContentFilesStore = {
       version: 1,
       activeGrantId,
-      grants,
+      grants: aliases.grants,
     };
-    if (removedTemporaryGrant) saveContentFilesStore(store);
+    if (changed) saveContentFilesStore(store);
     return store;
   } catch {
     return { version: 1, grants: {} };
@@ -9857,7 +9866,9 @@ function setContentFilesGrant(folder: string): {
   grants: ContentFilesGrant[];
 } {
   const store = loadContentFilesStore();
-  const grants = { ...(store.grants ?? {}) };
+  const { grants: withoutCopies, removed: replacedCopies } =
+    withoutTemporaryGrantsAt({ ...(store.grants ?? {}) }, folder);
+  const grants = { ...withoutCopies };
   const id = persistentContentFilesGrantId(
     folder,
     grants,
@@ -9883,6 +9894,10 @@ function setContentFilesGrant(folder: string): {
   };
   grants[id] = grant;
   saveContentFilesStore({ version: 1, activeGrantId: id, grants });
+  for (const copyId of replacedCopies) {
+    stopContentFilesWatcher(copyId);
+    emitContentFilesChange(copyId, true);
+  }
   return { grant, grants: Object.values(grants) };
 }
 
@@ -10004,6 +10019,7 @@ function requireContentFilesWebviewAccess(
   console.warn("[content-files] rejected webview request", { denialReason });
   return {
     ok: false,
+    code: "denied",
     error: "Content local files are only available to the Content desktop app.",
   };
 }

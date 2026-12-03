@@ -2365,6 +2365,7 @@ const overrides = {
     localWorkingCopies: "本機工作副本",
     workingCopyAdded: "{{time}}新增",
     workingCopyUnavailable: "工作副本已無法使用",
+    workingCopyMediaUnavailable: "無法在工作副本頁面中加入圖片和媒體。",
     interruptedPicker:
       "上次資料夾選擇器未能完成，因此已在此瀏覽器設定檔中停用。請使用 Agent-Native Desktop、Chrome、Edge 或其他 Chromium 瀏覽器。",
     unsupportedElectron:

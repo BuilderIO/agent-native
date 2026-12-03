@@ -3,30 +3,29 @@
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 import { act, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
-import {
-  MemoryRouter,
-  Route,
-  Routes,
-  useLocation,
-  useParams,
-  useSearchParams,
-} from "react-router";
-import { describe, expect, it, onTestFinished, vi } from "vitest";
+import { MemoryRouter, Route, Routes, useLocation } from "react-router";
+import { beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 
 import { messagesByLocale } from "@/i18n-data";
 import type {
   DesktopContentFilesChange,
   DesktopContentFilesFolder,
+  DesktopContentFilesResult,
 } from "@/lib/desktop-content-files";
 
-import { WorkingCopyPage } from "./WorkingCopyPage";
-
-const { toastMock, editorChanges } = vi.hoisted(() => ({
+const { toastMock, editorChanges, clipboardWrites } = vi.hoisted(() => ({
   toastMock: Object.assign(vi.fn(), { error: vi.fn(), success: vi.fn() }),
   editorChanges: [] as Array<(markdown: string) => void>,
+  clipboardWrites: [] as string[],
 }));
 
 vi.mock("sonner", () => ({ toast: toastMock }));
+vi.mock("@agent-native/toolkit/clipboard", () => ({
+  writeClipboardText: vi.fn(async (text: string) => {
+    clipboardWrites.push(text);
+    return true;
+  }),
+}));
 vi.mock("@/components/editor/VisualEditor", () => ({
   VisualEditor: ({
     content,
@@ -52,6 +51,9 @@ vi.mock("@/hooks/use-content-spaces", () => ({
   }),
 }));
 
+type Store = typeof import("@/lib/working-copies");
+type PageModule = typeof import("./WorkingCopyPage");
+
 const MAIN: DesktopContentFilesFolder = {
   id: "main-folder",
   name: "agent-native",
@@ -66,16 +68,41 @@ const COPY: DesktopContentFilesFolder = {
   kind: "temporary",
   repository: { localId: "repo-1", branch: "codex/content-local-sync" },
 };
+const PATH = "drafts/roundtrip.md";
 const SOURCE = "---\ntitle: Roundtrip\n---\nCopy body\n";
 
 function stubDesktop() {
   const folders = [MAIN, COPY];
+  const disk: Record<string, string> = { [PATH]: SOURCE };
   const listeners = new Set<(change: DesktopContentFilesChange) => void>();
-  const writeFile = vi.fn(async () => ({
-    ok: true as const,
-    folder: COPY,
-    revisions: { "drafts/roundtrip.md": "c".repeat(64) },
-  }));
+  const revisionOf = (content: string) =>
+    String(content.length % 10).repeat(64);
+  const writeFile = vi.fn(
+    async (request: {
+      path: string;
+      content: string;
+    }): Promise<DesktopContentFilesResult> => {
+      disk[request.path] = request.content;
+      return {
+        ok: true,
+        folder: COPY,
+        revisions: { [request.path]: revisionOf(request.content) },
+      };
+    },
+  );
+  const readFiles = vi.fn(
+    async (): Promise<DesktopContentFilesResult> => ({
+      ok: true,
+      folder: COPY,
+      sources: { ...disk },
+      revisions: Object.fromEntries(
+        Object.entries(disk).map(([path, content]) => [
+          path,
+          revisionOf(content),
+        ]),
+      ),
+    }),
+  );
   (
     window as { agentNativeDesktop?: { contentFiles: unknown } }
   ).agentNativeDesktop = {
@@ -87,14 +114,13 @@ function stubDesktop() {
         const folder = folders.find((item) => item.id === request.folderId);
         return folder
           ? { ok: true, folder }
-          : { ok: false, error: "No local folder is linked." };
+          : {
+              ok: false,
+              code: "not-found",
+              error: "No local folder is linked.",
+            };
       }),
-      readFiles: vi.fn(async () => ({
-        ok: true,
-        folder: COPY,
-        sources: { "drafts/roundtrip.md": SOURCE },
-        revisions: { "drafts/roundtrip.md": "a".repeat(64) },
-      })),
+      readFiles,
       writeFile,
       subscribeChanges: vi.fn(async () => ({ ok: true, folder: COPY })),
       onChange: vi.fn(
@@ -109,7 +135,9 @@ function stubDesktop() {
     delete (window as { agentNativeDesktop?: unknown }).agentNativeDesktop;
   });
   return {
+    disk,
     writeFile,
+    readFiles,
     remove() {
       folders.splice(folders.indexOf(COPY), 1);
       for (const listener of listeners) {
@@ -127,18 +155,19 @@ function stubDesktop() {
 
 function Location({ onChange }: { onChange: (path: string) => void }) {
   const location = useLocation();
-  onChange(`${location.pathname}${location.search}`);
+  onChange(`${location.pathname}${location.search}${location.hash}`);
   return null;
 }
 
-async function renderPage(initialPath: string) {
-  let current = initialPath;
+async function renderPage(open: { folderId: string; path: string | null }) {
+  vi.resetModules();
+  const store: Store = await import("@/lib/working-copies");
+  const { WorkingCopyPage }: PageModule = await import("./WorkingCopyPage");
+  store.openWorkingCopyPage(open.folderId, open.path);
+  let current = "/working-copy";
   const container = document.createElement("div");
   document.body.append(container);
   const root = createRoot(container);
-  (
-    globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
-  ).IS_REACT_ACT_ENVIRONMENT = true;
   onTestFinished(() => {
     act(() => root.unmount());
     container.remove();
@@ -153,82 +182,191 @@ async function renderPage(initialPath: string) {
           messages: messagesByLocale["en-US"],
         }}
       >
-        <MemoryRouter initialEntries={[initialPath]}>
+        <MemoryRouter initialEntries={["/working-copy"]}>
           <Location onChange={(path) => (current = path)} />
           <Routes>
-            <Route path="/working-copy/:folderId" element={<RoutedPage />} />
+            <Route path="/working-copy" element={<WorkingCopyPage />} />
             <Route path="*" element={null} />
           </Routes>
         </MemoryRouter>
       </AgentNativeI18nProvider>,
     );
   });
-  return { container, location: () => current };
+  return { container, store, location: () => current };
 }
 
-function RoutedPage() {
-  const { folderId = "" } = useParams();
-  const [searchParams] = useSearchParams();
-  return (
-    <WorkingCopyPage folderId={folderId} path={searchParams.get("path")} />
+function present<T>(value: T | null | undefined): T {
+  if (value === null || value === undefined) {
+    throw new Error("Expected a value");
+  }
+  return value;
+}
+
+function lastEditorChange() {
+  return present(editorChanges[editorChanges.length - 1]);
+}
+
+function button(container: Element | null, label: string) {
+  return present(
+    [...present(container).querySelectorAll("button")].find(
+      (candidate) => candidate.textContent === label,
+    ),
   );
 }
 
-describe("WorkingCopyPage", () => {
-  it("opens the copy's first page and saves edits to its file with the revision it read", async () => {
-    const desktop = stubDesktop();
-    const page = await renderPage(`/working-copy/${COPY_ID}`);
+async function waitForTitle(container: HTMLElement, title: string) {
+  await act(() =>
+    vi.waitFor(() =>
+      expect(container.querySelector("h1")?.textContent).toBe(title),
+    ),
+  );
+}
 
-    await act(() =>
-      vi.waitFor(() =>
-        expect(page.container.querySelector("h1")?.textContent).toBe(
-          "Roundtrip",
-        ),
-      ),
-    );
-    expect(page.location()).toBe(
-      `/working-copy/${COPY.id}?path=drafts%2Froundtrip.md`,
-    );
-    expect(page.container.querySelector("h1")?.textContent).toBe("Roundtrip");
+beforeEach(() => {
+  (
+    globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
+  ).IS_REACT_ACT_ENVIRONMENT = true;
+  window.sessionStorage.clear();
+  toastMock.mockClear();
+  toastMock.error.mockClear();
+  clipboardWrites.length = 0;
+});
+
+describe("WorkingCopyPage", () => {
+  it("opens the copy's first page on the bare route and saves edits to its file with the revision it read", async () => {
+    const desktop = stubDesktop();
+    const page = await renderPage({ folderId: COPY_ID, path: null });
+
+    await waitForTitle(page.container, "Roundtrip");
+    expect(page.location()).toBe("/working-copy");
     expect(
       page.container.querySelector("[data-editor-body]")?.textContent,
     ).toBe("Copy body\n");
+    expect(
+      page.container
+        .querySelector("[data-working-copy-page]")
+        ?.hasAttribute("data-an-block"),
+    ).toBe(true);
 
     vi.useFakeTimers();
-    act(() => editorChanges[editorChanges.length - 1]?.("Edited body\n"));
-    await act(async () => {
-      await vi.advanceTimersByTimeAsync(400);
-    });
+    act(() => lastEditorChange()("Edited body\n"));
+    await act(() => vi.advanceTimersByTimeAsync(400));
     vi.useRealTimers();
 
     expect(desktop.writeFile).toHaveBeenCalledWith({
-      folderId: COPY.id,
-      path: "drafts/roundtrip.md",
+      folderId: COPY_ID,
+      path: PATH,
       content: "---\ntitle: Roundtrip\n---\nEdited body\n",
-      expectedRevision: "a".repeat(64),
+      expectedRevision: String(SOURCE.length % 10).repeat(64),
     });
   });
 
   it("reports a vanished working copy and returns to the main folder", async () => {
     const desktop = stubDesktop();
-    const page = await renderPage(
-      `/working-copy/${COPY.id}?path=drafts%2Froundtrip.md`,
-    );
-    await act(() =>
-      vi.waitFor(() =>
-        expect(page.container.querySelector("h1")?.textContent).toBe(
-          "Roundtrip",
-        ),
-      ),
-    );
+    const page = await renderPage({ folderId: COPY_ID, path: PATH });
+    await waitForTitle(page.container, "Roundtrip");
 
     act(() => desktop.remove());
     await act(() => vi.waitFor(() => expect(toastMock).toHaveBeenCalled()));
 
     expect(toastMock).toHaveBeenCalledWith("Working copy no longer available", {
-      id: `working-copy-unavailable:${COPY.id}`,
+      id: `working-copy-unavailable:${COPY_ID}`,
     });
     expect(page.location()).toBe("/home?spaceId=space-1");
     expect(page.container.querySelector("h1")).toBeNull();
+  });
+
+  it("keeps a draft whose save failed and saves it again, even after a rejected bridge call", async () => {
+    const desktop = stubDesktop();
+    const page = await renderPage({ folderId: COPY_ID, path: PATH });
+    await waitForTitle(page.container, "Roundtrip");
+    desktop.writeFile
+      .mockRejectedValueOnce(new Error("IPC closed"))
+      .mockResolvedValueOnce({
+        ok: false,
+        code: "denied",
+        error: "Content local files are only available to the Content app.",
+      });
+
+    vi.useFakeTimers();
+    act(() => lastEditorChange()("Draft body\n"));
+    await act(() => vi.advanceTimersByTimeAsync(400));
+    expect(toastMock.error).toHaveBeenCalledTimes(1);
+    await act(() => vi.advanceTimersByTimeAsync(2_100));
+    await act(() => vi.advanceTimersByTimeAsync(2_100));
+    vi.useRealTimers();
+
+    expect(desktop.writeFile).toHaveBeenCalledTimes(3);
+    expect(toastMock.error).toHaveBeenCalledTimes(1);
+    expect(desktop.disk[PATH]).toBe("---\ntitle: Roundtrip\n---\nDraft body\n");
+  });
+
+  it("reads the file again before taking the disk version after a conflict", async () => {
+    const desktop = stubDesktop();
+    const page = await renderPage({ folderId: COPY_ID, path: PATH });
+    await waitForTitle(page.container, "Roundtrip");
+    desktop.disk[PATH] = "---\ntitle: Roundtrip\n---\nChanged on disk\n";
+    desktop.writeFile.mockResolvedValueOnce({
+      ok: false,
+      code: "conflict",
+      error: "changed on disk",
+    });
+
+    vi.useFakeTimers();
+    act(() => lastEditorChange()("My draft\n"));
+    await act(() => vi.advanceTimersByTimeAsync(400));
+    vi.useRealTimers();
+    const banner = () =>
+      page.container.querySelector("[data-local-source-conflict]");
+    await act(() => vi.waitFor(() => expect(banner()).not.toBeNull()));
+    desktop.disk[PATH] = "---\ntitle: Roundtrip\n---\nNewest on disk\n";
+    const readsBefore = desktop.readFiles.mock.calls.length;
+
+    const useDisk = button(banner(), "Use disk version");
+    await act(async () => useDisk.click());
+    await act(() => vi.waitFor(() => expect(banner()).toBeNull()));
+
+    expect(desktop.readFiles.mock.calls.length).toBeGreaterThan(readsBefore);
+    expect(
+      page.container.querySelector("[data-editor-body]")?.textContent,
+    ).toBe("Newest on disk\n");
+  });
+
+  it("keeps a conflicted draft copyable when the file was deleted", async () => {
+    const desktop = stubDesktop();
+    const page = await renderPage({ folderId: COPY_ID, path: PATH });
+    await waitForTitle(page.container, "Roundtrip");
+    desktop.writeFile.mockResolvedValueOnce({
+      ok: false,
+      code: "conflict",
+      error: "changed on disk",
+    });
+
+    vi.useFakeTimers();
+    act(() => lastEditorChange()("My draft\n"));
+    await act(() => vi.advanceTimersByTimeAsync(400));
+    vi.useRealTimers();
+    await act(() =>
+      vi.waitFor(() =>
+        expect(
+          page.container.querySelector("[data-local-source-conflict]"),
+        ).not.toBeNull(),
+      ),
+    );
+    delete desktop.disk[PATH];
+
+    const useDisk = button(
+      page.container.querySelector("[data-local-source-conflict]"),
+      "Use disk version",
+    );
+    await act(async () => useDisk.click());
+    const missing = () =>
+      page.container.querySelector("[data-local-source-missing]");
+    await act(() => vi.waitFor(() => expect(missing()).not.toBeNull()));
+
+    expect(page.container.querySelector("[data-editor-body]")).not.toBeNull();
+    const copy = button(missing(), "Copy my unsaved text");
+    await act(async () => copy.click());
+    expect(clipboardWrites).toEqual(["My draft\n"]);
   });
 });

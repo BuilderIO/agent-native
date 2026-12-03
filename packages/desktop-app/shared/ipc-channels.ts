@@ -493,7 +493,12 @@ export type DesktopContentFilesResult =
   | {
       ok: false;
       error: string;
-      code?: "conflict" | "unavailable" | "invalid-request";
+      code?:
+        | "conflict"
+        | "unavailable"
+        | "invalid-request"
+        | "not-found"
+        | "denied";
       canceled?: boolean;
       folder?: DesktopContentFilesFolder;
       folders?: DesktopContentFilesFolder[];

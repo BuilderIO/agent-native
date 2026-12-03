@@ -6,7 +6,8 @@ import {
   IconFolderOpen,
   IconGitBranch,
 } from "@tabler/icons-react";
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
+import { useLocation } from "react-router";
 
 import { useCommentTimestamp } from "@/components/editor/CommentRow";
 import {
@@ -27,15 +28,48 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useContentSpaces } from "@/hooks/use-content-spaces";
 import type { DesktopContentFilesFolder } from "@/lib/desktop-content-files";
+import { liveLocalFolderDatabaseId } from "@/lib/local-folder-live-sync";
 import { cn } from "@/lib/utils";
 import {
+  WORKING_COPY_ROUTE,
+  isWorkingCopyRoute,
+  openWorkingCopyPage,
   reloadWorkingCopyFiles,
+  useWorkingCopies,
   useWorkingCopyFiles,
-  workingCopyPath,
   workingCopyTree,
   type WorkingCopyTreeNode,
 } from "@/lib/working-copies";
+
+export function useWorkingCopyMainFolderPath(
+  folder: DesktopContentFilesFolder | undefined,
+) {
+  const { folders } = useWorkingCopies();
+  const spaces = useContentSpaces().data?.spaces;
+  const repositoryId = folder?.repository?.localId;
+  const main = repositoryId
+    ? folders.find(
+        (candidate) =>
+          candidate.kind !== "temporary" &&
+          candidate.repository?.localId === repositoryId,
+      )
+    : undefined;
+  const databaseId = main ? liveLocalFolderDatabaseId(main) : undefined;
+  const space = spaces?.find((space) => space.filesDatabaseId === databaseId);
+  return space ? `/home?spaceId=${encodeURIComponent(space.id)}` : "/home";
+}
+
+function isPlainClick(event: MouseEvent) {
+  return (
+    event.button === 0 &&
+    !event.metaKey &&
+    !event.ctrlKey &&
+    !event.shiftKey &&
+    !event.altKey
+  );
+}
 
 function WorkingCopyRevision({
   folder,
@@ -146,6 +180,8 @@ export function WorkingCopyFilesTree({
   navigationLabel: string;
 }) {
   const t = useT();
+  const location = useLocation();
+  const onWorkingCopyRoute = isWorkingCopyRoute(location.pathname);
   const files = useWorkingCopyFiles(folderId);
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(
     () => new Set(ancestorPaths(activePath)),
@@ -178,7 +214,11 @@ export function WorkingCopyFilesTree({
         <div key={page.path} className="group relative min-w-0">
           <SidebarDepthGuides depth={depth} />
           <SidebarNavigationRow
-            to={workingCopyPath(folderId, page.path)}
+            to={WORKING_COPY_ROUTE}
+            replace={onWorkingCopyRoute}
+            onClick={(event) => {
+              if (isPlainClick(event)) openWorkingCopyPage(folderId, page.path);
+            }}
             icon={page.icon}
             active={page.path === activePath}
             title={page.title}

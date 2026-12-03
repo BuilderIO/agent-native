@@ -683,6 +683,142 @@ describe("local-folder Content source", () => {
       const again = await syncFolder(main.sourceId, mainFiles);
       expect(again.retired).toEqual([]);
     });
+
+    it("finishes a sync whose retirement finds the emptied source already disconnected", async () => {
+      const main = await connectSourcePrimaryFolder(
+        "desktop-folder-retire-race-main",
+      );
+      const mainFiles = { "roundtrip.md": "# Roundtrip\n\nMain." };
+      await syncFolder(main.sourceId, mainFiles);
+      const copy = await connectEarlierWorkingCopy(
+        "working-copy-retire-race",
+        main.filesDatabaseId,
+        { "roundtrip.md": "# Roundtrip\n\nCopy." },
+      );
+      const copyPageIds: string[] = (await folderSourceState(copy)).rows.map(
+        (row: { documentId: string }) => row.documentId,
+      );
+      expect(copyPageIds).toHaveLength(1);
+      const copyPageId = copyPageIds.join("");
+      const disconnect = disconnectLocalFolder.run.bind(disconnectLocalFolder);
+      const otherSyncWins = vi
+        .spyOn(disconnectLocalFolder, "run")
+        .mockImplementationOnce(async (args) => {
+          await disconnect(args);
+          return disconnect(args);
+        });
+
+      try {
+        const result = await syncFolder(main.sourceId, mainFiles);
+
+        expect(otherSyncWins).toHaveBeenCalledWith({
+          sourceId: copy.sourceId,
+        });
+        expect(result.retired.map((page: { id: string }) => page.id)).toEqual([
+          copyPageId,
+        ]);
+      } finally {
+        otherSyncWins.mockRestore();
+      }
+      expect((await folderSourceState(copy)).source).toEqual([]);
+      expect(await pageRow(copyPageId)).toMatchObject({
+        trashedAt: expect.any(String),
+        trashOrigin: "local-folder",
+      });
+    });
+
+    it("lets two syncs of the main folder retire the same copy at once", async () => {
+      const main = await connectSourcePrimaryFolder(
+        "desktop-folder-retire-concurrent-main",
+      );
+      const mainFiles = { "roundtrip.md": "# Roundtrip\n\nMain." };
+      await syncFolder(main.sourceId, mainFiles);
+      const copy = await connectEarlierWorkingCopy(
+        "working-copy-retire-concurrent",
+        main.filesDatabaseId,
+        {
+          "roundtrip.md": "# Roundtrip\n\nCopy.",
+          "drafts/note.md": "# Note\n\nCopy.",
+        },
+      );
+      const copyPageIds = (await folderSourceState(copy)).rows.map(
+        (row: { documentId: string }) => row.documentId,
+      );
+
+      const results = await Promise.all([
+        syncFolder(main.sourceId, mainFiles),
+        syncFolder(main.sourceId, mainFiles),
+      ]);
+
+      expect(
+        results
+          .flatMap((result) => result.retired)
+          .map((page: { id: string }) => page.id)
+          .sort((left: string, right: string) => left.localeCompare(right)),
+      ).toEqual(
+        [...copyPageIds].sort((left: string, right: string) =>
+          left.localeCompare(right),
+        ),
+      );
+      expect((await folderSourceState(copy)).source).toEqual([]);
+      for (const id of copyPageIds) {
+        expect(await pageRow(id)).toMatchObject({
+          trashedAt: expect.any(String),
+          trashOrigin: "local-folder",
+        });
+      }
+    });
+
+    it("retires only the syncing person's pages and keeps the copy's source while someone else's remain", async () => {
+      const main = await connectSourcePrimaryFolder(
+        "desktop-folder-retire-mixed-main",
+      );
+      const mainFiles = { "roundtrip.md": "# Roundtrip\n\nMain." };
+      await syncFolder(main.sourceId, mainFiles);
+      const copy = await connectEarlierWorkingCopy(
+        "working-copy-retire-mixed",
+        main.filesDatabaseId,
+        {
+          "mine.md": "# Mine\n\nCopy.",
+          "theirs.md": "# Theirs\n\nCopy.",
+        },
+      );
+      const rows = (await folderSourceState(copy)).rows as Array<{
+        documentId: string;
+        sourceDisplayKey: string | null;
+        sourceValuesJson: string | null;
+      }>;
+      const ids = (name: string) =>
+        rows
+          .filter((row) =>
+            `${row.sourceDisplayKey} ${row.sourceValuesJson}`.includes(name),
+          )
+          .map((row) => row.documentId);
+      expect(ids("theirs")).toHaveLength(1);
+      expect(ids("mine")).toHaveLength(1);
+      const theirs = ids("theirs").join("");
+      const mine = ids("mine").join("");
+      await getDb()
+        .update(schema.documents)
+        .set({ ownerEmail: "someone-else@example.com" })
+        .where(eq(schema.documents.id, theirs));
+
+      const result = await syncFolder(main.sourceId, mainFiles);
+
+      expect(result.retired.map((page: { id: string }) => page.id)).toEqual([
+        mine,
+      ]);
+      expect(await pageRow(mine)).toMatchObject({
+        trashedAt: expect.any(String),
+        trashOrigin: "local-folder",
+      });
+      expect(await pageRow(theirs)).toMatchObject({ trashedAt: null });
+      const remaining = await folderSourceState(copy);
+      expect(remaining.source).toHaveLength(1);
+      expect(
+        remaining.rows.map((row: { documentId: string }) => row.documentId),
+      ).toEqual([theirs]);
+    });
   });
 
   it("records concurrent source-primary changes for review without overwriting Content", async () => {

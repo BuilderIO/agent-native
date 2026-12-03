@@ -66,7 +66,7 @@ import {
   refreshFilesAfterLocalFolderDisconnect,
 } from "@/lib/local-folder-sync-refresh";
 import { cn } from "@/lib/utils";
-import { selectWorkingCopy, workingCopyPath } from "@/lib/working-copies";
+import { WORKING_COPY_ROUTE, openWorkingCopyPage } from "@/lib/working-copies";
 
 type PermissionState = "granted" | "denied" | "prompt";
 type LocalWritable = {
@@ -813,8 +813,8 @@ export default function LocalFilesRoute() {
 
   useEffect(() => {
     if (!workingCopyId) return;
-    selectWorkingCopy(workingCopyId);
-    void navigate(workingCopyPath(workingCopyId), { replace: true });
+    openWorkingCopyPage(workingCopyId, null);
+    void navigate(WORKING_COPY_ROUTE, { replace: true });
   }, [navigate, workingCopyId]);
 
   useEffect(() => {

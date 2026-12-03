@@ -1541,6 +1541,8 @@ const localFilesMessages = {
   localWorkingCopies: "Local working copies",
   workingCopyAdded: "Added {{time}}",
   workingCopyUnavailable: "Working copy no longer available",
+  workingCopyMediaUnavailable:
+    "Images and media can't be added to a working copy page.",
   metaTitle: "Local files - Content",
   noFoldersLinked: "No folders linked",
   previewReady: "Preview ready",

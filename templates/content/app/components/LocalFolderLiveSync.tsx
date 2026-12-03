@@ -66,7 +66,7 @@ export function LocalFolderLiveSync() {
       void desktop.getFolder().then((result) => {
         if (!active || !result.ok) return;
         for (const folder of result.folders ?? [result.folder]) {
-          if (!folder.id) continue;
+          if (!folder.id || folder.kind === "temporary") continue;
           void desktop.subscribeChanges?.({ folderId: folder.id });
           reconcile(folder.id);
         }

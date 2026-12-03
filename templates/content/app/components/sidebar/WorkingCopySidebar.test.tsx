@@ -180,10 +180,36 @@ describe("working-copy sidebar", () => {
 
     const tree = container.querySelector("[data-working-copy-files]");
     expect(tree?.textContent).toBe("draftsRoundtripOnly In Copy");
-    expect(
-      tree?.querySelector('[aria-current="page"]')?.getAttribute("href"),
-    ).toBe(`/working-copy/${FIX.id}?path=drafts%2Froundtrip.md`);
+    const links = [...(tree?.querySelectorAll("a") ?? [])];
+    expect(links.map((link) => link.getAttribute("href"))).toEqual([
+      "/working-copy",
+      "/working-copy",
+    ]);
+    expect(tree?.querySelector('[aria-current="page"]')?.textContent).toBe(
+      "Roundtrip",
+    );
     expect(readFiles).toHaveBeenCalledWith({ folderId: FIX.id });
     expect(readFiles).not.toHaveBeenCalledWith({ folderId: MAIN.id });
+
+    const { useWorkingCopies } = await import("@/lib/working-copies");
+    let selection: ReturnType<typeof useWorkingCopies> | undefined;
+    function Selection() {
+      selection = useWorkingCopies();
+      return null;
+    }
+    await render(<Selection />);
+    const onlyInCopy = links.find(
+      (link) => link.textContent === "Only In Copy",
+    );
+    expect(onlyInCopy).toBeDefined();
+    await act(async () =>
+      onlyInCopy?.dispatchEvent(
+        new MouseEvent("click", { bubbles: true, cancelable: true }),
+      ),
+    );
+    expect(selection).toMatchObject({
+      selectedId: FIX_ID,
+      activePath: "only-in-copy.md",
+    });
   });
 });

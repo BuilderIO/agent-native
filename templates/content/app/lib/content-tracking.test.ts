@@ -18,6 +18,12 @@ describe("Content's analytics on a form's link page", () => {
     expect(shouldCaptureContentPath("/form")).toBe(true);
   });
 
+  it("records no session replay or page content on a working copy page", () => {
+    expect(shouldCaptureContentPath("/working-copy")).toBe(false);
+    expect(shouldCaptureContentPath("/content/working-copy/")).toBe(false);
+    expect(shouldCaptureContentPath("/working-copy-notes")).toBe(true);
+  });
+
   it("sends the link page's path without its token in page views and error reports", () => {
     expect(routePathname(`/form/${TOKEN}`)).toBe("/form/:id");
     expect(

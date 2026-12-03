@@ -1,4 +1,5 @@
 import { useT } from "@agent-native/core/client/i18n";
+import { SESSION_REPLAY_BLOCK_PROPS } from "@agent-native/core/client/session-replay-privacy";
 import { BlockRegistryProvider } from "@agent-native/toolkit/app/blocks";
 import { writeClipboardText } from "@agent-native/toolkit/clipboard";
 import { parseContentSourceFile } from "@shared/content-source";
@@ -21,24 +22,30 @@ import { DocumentEditorSkeleton } from "@/components/editor/DocumentEditorSkelet
 import { VisualEditor } from "@/components/editor/VisualEditor";
 import { useSidebarTrigger } from "@/components/layout/sidebar-trigger";
 import { QueryErrorState } from "@/components/QueryErrorState";
+import { useWorkingCopyMainFolderPath } from "@/components/sidebar/WorkingCopySidebar";
 import { Button } from "@/components/ui/button";
-import { useContentSpaces } from "@/hooks/use-content-spaces";
-import type { DesktopContentFilesFolder } from "@/lib/desktop-content-files";
-import { liveLocalFolderDatabaseId } from "@/lib/local-folder-live-sync";
 import { cn } from "@/lib/utils";
 import {
+  WorkingCopyPagesContext,
+  acknowledgeVanishedWorkingCopy,
   firstWorkingCopyPagePath,
+  openWorkingCopyPage,
+  readWorkingCopyPage,
   reloadWorkingCopyFiles,
-  selectWorkingCopy,
   useWorkingCopies,
   useWorkingCopyFiles,
-  workingCopyPath,
   workingCopyTree,
   writeWorkingCopyPage,
   type WorkingCopyPage as WorkingCopyFilePage,
+  type WorkingCopyWriteResult,
 } from "@/lib/working-copies";
 
 const SAVE_DELAY_MS = 300;
+const SAVE_RETRY_MS = 2_000;
+
+function holdsDraft(pending: { current: string | null }) {
+  return pending.current !== null;
+}
 
 function PageHeader({ title }: { title?: string | undefined }) {
   const sidebarTrigger = useSidebarTrigger();
@@ -55,9 +62,13 @@ function PageHeader({ title }: { title?: string | undefined }) {
 function WorkingCopyPageEditor({
   folderId,
   page,
+  pages,
+  missing,
 }: {
   folderId: string;
   page: WorkingCopyFilePage;
+  pages: readonly WorkingCopyFilePage[];
+  missing: boolean;
 }) {
   const t = useT();
   const [editor, setEditor] = useState(() => ({
@@ -65,92 +76,161 @@ function WorkingCopyPageEditor({
     content: parseContentSourceFile(page.path, page.source).content,
   }));
   const [conflict, setConflict] = useState(false);
+  const [draftPending, setDraftPending] = useState(false);
+  const [readingDisk, setReadingDisk] = useState(false);
   const baseRef = useRef({ source: page.source, revision: page.revision });
   const pendingRef = useRef<string | null>(null);
+  const latestRef = useRef(editor.content);
   const writingRef = useRef(false);
   const conflictRef = useRef(false);
+  const missingRef = useRef(missing);
+  missingRef.current = missing;
+  const failingRef = useRef(false);
+  const mountedRef = useRef(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const queueRef = useRef<Promise<void>>(Promise.resolve());
+  const saveRef = useRef<() => Promise<void>>(() => Promise.resolve());
   const blockContext = useMemo(
     () => createContentBlockRenderContext({ canEdit: true }),
     [],
   );
+  const references = useMemo(() => ({ folderId, pages }), [folderId, pages]);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
 
   const adopt = useCallback((next: WorkingCopyFilePage) => {
     baseRef.current = { source: next.source, revision: next.revision };
-    setEditor((current) => ({
-      generation: current.generation + 1,
-      content: parseContentSourceFile(next.path, next.source).content,
-    }));
+    const content = parseContentSourceFile(next.path, next.source).content;
+    latestRef.current = content;
+    setEditor((current) => ({ generation: current.generation + 1, content }));
   }, []);
 
   useEffect(() => {
     if (page.source === baseRef.current.source) return;
     if (pendingRef.current !== null || writingRef.current) return;
+    if (conflictRef.current) return;
     adopt(page);
   }, [adopt, page]);
+
+  const scheduleSave = useCallback((delay: number) => {
+    if (timerRef.current) clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => void saveRef.current(), delay);
+  }, []);
 
   const save = useCallback(() => {
     if (timerRef.current) clearTimeout(timerRef.current);
     timerRef.current = null;
     queueRef.current = queueRef.current.then(async () => {
       const markdown = pendingRef.current;
-      if (markdown === null || conflictRef.current) return;
+      if (markdown === null || conflictRef.current || missingRef.current) {
+        return;
+      }
       pendingRef.current = null;
       writingRef.current = true;
+      let result: WorkingCopyWriteResult;
       try {
-        const result = await writeWorkingCopyPage({
+        result = await writeWorkingCopyPage({
           folderId,
           path: page.path,
           baseSource: baseRef.current.source,
           baseRevision: baseRef.current.revision,
           markdown,
         });
-        if (result.ok) {
-          baseRef.current = {
-            source: result.source,
-            revision: result.revision,
-          };
-          return;
-        }
-        pendingRef.current ??= markdown;
-        if (result.conflict) {
-          conflictRef.current = true;
-          setConflict(true);
-          return;
-        }
-        toast.error(t("editor.couldNotSaveLocalFile"), {
-          description: result.error,
-        });
+      } catch (error) {
+        result = {
+          ok: false,
+          conflict: false,
+          error: error instanceof Error ? error.message : String(error),
+        };
       } finally {
         writingRef.current = false;
       }
+      if (result.ok) {
+        baseRef.current = { source: result.source, revision: result.revision };
+        failingRef.current = false;
+        if (!holdsDraft(pendingRef) && mountedRef.current) {
+          setDraftPending(false);
+        }
+        return;
+      }
+      pendingRef.current ??= markdown;
+      if (result.conflict) {
+        conflictRef.current = true;
+        if (mountedRef.current) setConflict(true);
+        return;
+      }
+      if (!failingRef.current && mountedRef.current) {
+        toast.error(t("editor.couldNotSaveLocalFile"), {
+          description: result.error,
+        });
+      }
+      failingRef.current = true;
+      scheduleSave(SAVE_RETRY_MS);
     });
     return queueRef.current;
-  }, [folderId, page.path, t]);
+  }, [folderId, page.path, scheduleSave, t]);
+  saveRef.current = save;
 
   useEffect(() => () => void save(), [save]);
 
   const onChange = useCallback(
     (markdown: string) => {
+      latestRef.current = markdown;
       pendingRef.current = markdown;
-      if (conflictRef.current) return;
-      if (timerRef.current) clearTimeout(timerRef.current);
-      timerRef.current = setTimeout(() => void save(), SAVE_DELAY_MS);
+      setDraftPending(true);
+      if (conflictRef.current || missingRef.current) return;
+      scheduleSave(SAVE_DELAY_MS);
     },
-    [save],
+    [scheduleSave],
   );
 
-  const adoptDiskVersion = () => {
+  const copyDraft = () => {
+    void writeClipboardText(pendingRef.current ?? latestRef.current).then(
+      (copied) => {
+        if (copied) toast.success(t("editor.unsavedTextCopied"));
+        else toast.error(t("editor.toolbar.clipboardAccessUnavailable"));
+      },
+    );
+  };
+
+  const adoptDiskVersion = async () => {
+    setReadingDisk(true);
+    const read = await readWorkingCopyPage(folderId, page.path);
+    if (!mountedRef.current) return;
+    setReadingDisk(false);
+    if (read.status === "unavailable") {
+      toast.error(t("editor.couldNotReadLocalSourceFile"));
+      return;
+    }
+    if (read.status !== "ready") return;
     pendingRef.current = null;
     conflictRef.current = false;
     setConflict(false);
-    adopt(page);
+    setDraftPending(false);
+    adopt(read.page);
   };
 
   return (
     <>
-      {conflict ? (
+      {missing ? (
+        <div
+          className="flex flex-wrap items-center gap-2 border-b bg-muted/40 px-4 py-2 text-sm"
+          role="alert"
+          data-local-source-missing
+        >
+          <span className="me-auto">{t("editor.localFileMissing")}</span>
+          {draftPending ? (
+            <Button type="button" size="sm" variant="ghost" onClick={copyDraft}>
+              {t("editor.copyUnsavedText")}
+            </Button>
+          ) : null}
+        </div>
+      ) : conflict ? (
         <div
           className="flex flex-wrap items-center gap-2 border-b bg-muted/40 px-4 py-2 text-sm"
           role="alert"
@@ -159,23 +239,15 @@ function WorkingCopyPageEditor({
           <span className="me-auto">
             {t("editor.localFileChangedWithUnsavedEdits")}
           </span>
+          <Button type="button" size="sm" variant="ghost" onClick={copyDraft}>
+            {t("editor.copyUnsavedText")}
+          </Button>
           <Button
             type="button"
             size="sm"
-            variant="ghost"
-            onClick={() => {
-              void writeClipboardText(pendingRef.current ?? "").then(
-                (copied) => {
-                  if (copied) toast.success(t("editor.unsavedTextCopied"));
-                  else
-                    toast.error(t("editor.toolbar.clipboardAccessUnavailable"));
-                },
-              );
-            }}
+            disabled={readingDisk}
+            onClick={() => void adoptDiskVersion()}
           >
-            {t("editor.copyUnsavedText")}
-          </Button>
-          <Button type="button" size="sm" onClick={adoptDiskVersion}>
             {t("editor.useDiskVersion")}
           </Button>
         </div>
@@ -198,20 +270,26 @@ function WorkingCopyPageEditor({
             </h1>
           </div>
           <div className={documentEditorBodyClassName("page")}>
-            <BlockRegistryProvider
-              registry={contentBlockRegistry}
-              ctx={blockContext}
-            >
-              <VisualEditor
-                key={editor.generation}
-                editorMountMode="editing"
-                content={editor.content}
-                onChange={onChange}
-                localFileMode
-                localFilePath={page.path}
-                showCommentIndicators={false}
-              />
-            </BlockRegistryProvider>
+            <WorkingCopyPagesContext.Provider value={references}>
+              <BlockRegistryProvider
+                registry={contentBlockRegistry}
+                ctx={blockContext}
+              >
+                <VisualEditor
+                  key={editor.generation}
+                  editorMountMode="editing"
+                  content={editor.content}
+                  onChange={onChange}
+                  editable={!missing}
+                  localFileMode
+                  localFilePath={page.path}
+                  mediaUploadsBlockedMessage={t(
+                    "localFiles.workingCopyMediaUnavailable",
+                  )}
+                  showCommentIndicators={false}
+                />
+              </BlockRegistryProvider>
+            </WorkingCopyPagesContext.Provider>
           </div>
         </div>
       </div>
@@ -219,55 +297,39 @@ function WorkingCopyPageEditor({
   );
 }
 
-function useMainFolderPath(folder: DesktopContentFilesFolder | undefined) {
-  const { folders } = useWorkingCopies();
-  const spaces = useContentSpaces().data?.spaces;
-  const repositoryId = folder?.repository?.localId;
-  const main = repositoryId
-    ? folders.find(
-        (candidate) =>
-          candidate.kind !== "temporary" &&
-          candidate.repository?.localId === repositoryId,
-      )
-    : undefined;
-  const databaseId = main ? liveLocalFolderDatabaseId(main) : undefined;
-  const space = spaces?.find((space) => space.filesDatabaseId === databaseId);
-  return space ? `/home?spaceId=${encodeURIComponent(space.id)}` : "/home";
-}
-
-export function WorkingCopyPage({
-  folderId,
-  path,
-}: {
-  folderId: string;
-  path: string | null;
-}) {
+export function WorkingCopyPage() {
   const t = useT();
   const navigate = useNavigate();
-  const { loaded, folders } = useWorkingCopies();
+  const { loaded, folders, selectedId, activePath, vanishedId } =
+    useWorkingCopies();
   const folder = folders.find(
-    (candidate) => candidate.id === folderId && candidate.kind === "temporary",
+    (candidate) =>
+      candidate.id === selectedId && candidate.kind === "temporary",
   );
-  const mainFolderPath = useMainFolderPath(folder);
+  const mainFolderPath = useWorkingCopyMainFolderPath(folder);
   const returnPathRef = useRef(mainFolderPath);
   useEffect(() => {
     if (folder) returnPathRef.current = mainFolderPath;
   }, [folder, mainFolderPath]);
-  const files = useWorkingCopyFiles(folder ? folderId : null);
-  const gone = loaded && !folder;
+  const files = useWorkingCopyFiles(folder ? selectedId : null);
 
-  const present = Boolean(folder);
+  const leavingRef = useRef(false);
   useEffect(() => {
-    if (present) selectWorkingCopy(folderId);
-  }, [folderId, present]);
-
-  useEffect(() => {
-    if (!gone) return;
+    if (!vanishedId) return;
+    leavingRef.current = true;
     toast(t("localFiles.workingCopyUnavailable"), {
-      id: `working-copy-unavailable:${folderId}`,
+      id: `working-copy-unavailable:${vanishedId}`,
     });
+    acknowledgeVanishedWorkingCopy();
     void navigate(returnPathRef.current, { replace: true });
-  }, [folderId, gone, navigate, t]);
+  }, [navigate, t, vanishedId]);
+
+  const unselected = loaded && !selectedId && !vanishedId;
+  useEffect(() => {
+    if (unselected && !leavingRef.current) {
+      void navigate("/home", { replace: true });
+    }
+  }, [navigate, unselected]);
 
   const pages = files?.status === "ready" ? files.pages : null;
   const firstPath = useMemo(
@@ -275,36 +337,56 @@ export function WorkingCopyPage({
     [pages],
   );
   useEffect(() => {
-    if (path || !firstPath) return;
-    void navigate(workingCopyPath(folderId, firstPath), { replace: true });
-  }, [firstPath, folderId, navigate, path]);
+    if (!selectedId || activePath || !firstPath) return;
+    openWorkingCopyPage(selectedId, firstPath);
+  }, [activePath, firstPath, selectedId]);
 
-  if (gone) return null;
-  if (!files || files.status === "loading" || (!path && firstPath)) {
+  const page = pages?.find((candidate) => candidate.path === activePath);
+  const lastPageRef = useRef<{
+    key: string;
+    page: WorkingCopyFilePage;
+  } | null>(null);
+  const pageKey = `${selectedId}:${activePath}`;
+  if (page) lastPageRef.current = { key: pageKey, page };
+  const shownPage =
+    page ??
+    (pages && lastPageRef.current?.key === pageKey
+      ? lastPageRef.current.page
+      : undefined);
+
+  if (!selectedId) return null;
+  if (
+    !folder ||
+    !files ||
+    files.status === "loading" ||
+    (!activePath && firstPath)
+  ) {
     return <DocumentEditorSkeleton iconRow="none" />;
   }
   if (files.status === "error") {
     return (
       <div className="flex min-h-0 flex-1 flex-col bg-background">
-        <PageHeader title={folder?.name} />
-        <QueryErrorState onRetry={() => reloadWorkingCopyFiles(folderId)} />
+        <PageHeader title={folder.name} />
+        <QueryErrorState onRetry={() => reloadWorkingCopyFiles(selectedId)} />
       </div>
     );
   }
-  const page = files.pages.find((candidate) => candidate.path === path);
   return (
     <div
       className="flex min-h-0 flex-1 flex-col bg-background"
-      data-working-copy-page={folderId}
+      data-working-copy-page
+      {...SESSION_REPLAY_BLOCK_PROPS}
     >
-      <PageHeader title={page?.title ?? folder?.name} />
-      {page ? (
+      <PageHeader title={shownPage?.title ?? folder.name} />
+      {shownPage ? (
         <WorkingCopyPageEditor
-          key={`${folderId}:${page.path}`}
-          folderId={folderId}
-          page={page}
+          key={pageKey}
+          folderId={selectedId}
+          page={shownPage}
+          pages={files.pages}
+          missing={!page}
         />
-      ) : path ? (
+      ) : activePath ? (
         <div
           className="border-b bg-muted/40 px-4 py-2 text-sm"
           role="alert"

@@ -59,7 +59,12 @@ export type DesktopContentFilesResult =
       canceled?: boolean;
       folder?: DesktopContentFilesFolder;
       folders?: DesktopContentFilesFolder[];
-      code?: "conflict" | "unavailable" | "invalid-request";
+      code?:
+        | "conflict"
+        | "unavailable"
+        | "invalid-request"
+        | "not-found"
+        | "denied";
       conflict?: DesktopContentFileConflict;
     };
 

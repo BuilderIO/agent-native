@@ -763,6 +763,8 @@ const localFiles = {
   localWorkingCopies: "Copies de travail locales",
   workingCopyAdded: "Ajoutée {{time}}",
   workingCopyUnavailable: "Copie de travail plus disponible",
+  workingCopyMediaUnavailable:
+    "Impossible d’ajouter des images ou des médias à une page de copie de travail.",
   interruptedPicker:
     "Le sélecteur de dossiers ne s’est pas terminé la dernière fois. Il a donc été désactivé dans ce profil de navigateur. Utilisez Agent-Native Desktop, Chrome, Edge ou un autre navigateur Chromium.",
   unsupportedElectron:

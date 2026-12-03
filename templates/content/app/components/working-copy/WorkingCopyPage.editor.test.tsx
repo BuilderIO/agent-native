@@ -1,0 +1,287 @@
+// @vitest-environment happy-dom
+
+import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import type { Editor } from "@tiptap/core";
+import { act } from "react";
+import { createRoot } from "react-dom/client";
+import { MemoryRouter } from "react-router";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  onTestFinished,
+  vi,
+} from "vitest";
+
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { messagesByLocale } from "@/i18n-data";
+import type {
+  DesktopContentFilesFolder,
+  DesktopContentFilesResult,
+} from "@/lib/desktop-content-files";
+
+const captured = vi.hoisted(() => ({ editors: [] as Editor[] }));
+const { toastMock } = vi.hoisted(() => ({
+  toastMock: Object.assign(vi.fn(), { error: vi.fn(), success: vi.fn() }),
+}));
+
+vi.mock("sonner", () => ({ toast: toastMock }));
+vi.mock("@tiptap/react", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@tiptap/react")>();
+  return {
+    ...actual,
+    useEditor: (...args: Parameters<typeof actual.useEditor>) => {
+      const editor = actual.useEditor(...args);
+      if (!captured.editors.includes(editor)) {
+        captured.editors.push(editor);
+      }
+      return editor;
+    },
+  };
+});
+vi.mock("@agent-native/core/client/uploads", () => ({
+  useFileUploadStatus: () => ({
+    isSuccess: true,
+    isError: false,
+    isFetching: false,
+    data: { configured: true },
+    refetch: vi.fn(),
+  }),
+}));
+vi.mock("@/hooks/use-content-spaces", () => ({
+  useContentSpaces: () => ({ data: { spaces: [] } }),
+}));
+
+type Store = typeof import("@/lib/working-copies");
+type PageModule = typeof import("./WorkingCopyPage");
+
+const COPY_ID = "working-copy-1";
+const COPY: DesktopContentFilesFolder = {
+  id: COPY_ID,
+  name: "Fix Content sync",
+  kind: "temporary",
+  repository: { localId: "repo-1", branch: "codex/content-local-sync" },
+};
+const PATH = "drafts/roundtrip.md";
+const ORIGINAL = "---\ntitle: Roundtrip\n---\nOriginal text";
+
+function stubDesktop(disk: Record<string, string>) {
+  const revisionOf = (content: string) =>
+    String(content.length % 10).repeat(64);
+  const writeFile = vi.fn(
+    async (request: {
+      path: string;
+      content: string;
+    }): Promise<DesktopContentFilesResult> => {
+      disk[request.path] = request.content;
+      return {
+        ok: true,
+        folder: COPY,
+        revisions: { [request.path]: revisionOf(request.content) },
+      };
+    },
+  );
+  (
+    window as { agentNativeDesktop?: { contentFiles: unknown } }
+  ).agentNativeDesktop = {
+    contentFiles: {
+      getFolder: vi.fn(async () => ({
+        ok: true,
+        folder: COPY,
+        folders: [COPY],
+      })),
+      readFiles: vi.fn(async () => ({
+        ok: true,
+        folder: COPY,
+        sources: { ...disk },
+        revisions: Object.fromEntries(
+          Object.entries(disk).map(([path, content]) => [
+            path,
+            revisionOf(content),
+          ]),
+        ),
+      })),
+      writeFile,
+      subscribeChanges: vi.fn(async () => ({ ok: true, folder: COPY })),
+      onChange: vi.fn(() => () => {}),
+    },
+  };
+  onTestFinished(() => {
+    delete (window as { agentNativeDesktop?: unknown }).agentNativeDesktop;
+  });
+  return { writeFile };
+}
+
+async function renderPage() {
+  vi.resetModules();
+  const store: Store = await import("@/lib/working-copies");
+  const { WorkingCopyPage }: PageModule = await import("./WorkingCopyPage");
+  store.openWorkingCopyPage(COPY_ID, PATH);
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  });
+  const container = document.createElement("div");
+  document.body.append(container);
+  const root = createRoot(container);
+  onTestFinished(async () => {
+    await act(async () => root.unmount());
+    queryClient.clear();
+    container.remove();
+  });
+  await act(async () => {
+    root.render(
+      <AgentNativeI18nProvider
+        initialLocale="en-US"
+        persistPreference={false}
+        catalog={{
+          sourceLocale: "en-US",
+          messages: messagesByLocale["en-US"],
+        }}
+      >
+        <QueryClientProvider client={queryClient}>
+          <TooltipProvider>
+            <MemoryRouter initialEntries={["/working-copy"]}>
+              <WorkingCopyPage />
+            </MemoryRouter>
+          </TooltipProvider>
+        </QueryClientProvider>
+      </AgentNativeI18nProvider>,
+    );
+  });
+  await act(() =>
+    vi.waitFor(() =>
+      expect(container.querySelector(".ProseMirror")).not.toBeNull(),
+    ),
+  );
+  const editor = present(
+    captured.editors.find(
+      (candidate) =>
+        candidate.view.dom === container.querySelector(".ProseMirror"),
+    ),
+  );
+  return { container, editor };
+}
+
+function present<T>(value: T | null | undefined): T {
+  if (value === null || value === undefined) {
+    throw new Error("Expected a value");
+  }
+  return value;
+}
+
+let fetchMock: ReturnType<typeof vi.fn<typeof fetch>>;
+
+beforeEach(() => {
+  (
+    globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
+  ).IS_REACT_ACT_ENVIRONMENT = true;
+  window.sessionStorage.clear();
+  captured.editors.length = 0;
+  toastMock.mockClear();
+  fetchMock = vi.fn<typeof fetch>(async () => new Response("{}"));
+  vi.stubGlobal("fetch", fetchMock);
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+function requestedUrls() {
+  return fetchMock.mock.calls.map(([url]) =>
+    typeof url === "string" ? url : url instanceof URL ? url.href : url.url,
+  );
+}
+
+describe("WorkingCopyPage with the real editor", () => {
+  it("writes the original text back when an edit is undone after it saved", async () => {
+    const disk: Record<string, string> = { [PATH]: ORIGINAL };
+    const desktop = stubDesktop(disk);
+    const { editor } = await renderPage();
+    expect(editor.getText()).toBe("Original text");
+
+    act(() => {
+      editor.view.dispatch(
+        editor.state.tr.insertText(
+          " changed",
+          editor.state.doc.content.size - 1,
+        ),
+      );
+    });
+    await act(() =>
+      vi.waitFor(() => expect(desktop.writeFile).toHaveBeenCalledTimes(1)),
+    );
+    expect(disk[PATH]).toContain("Original text changed");
+
+    act(() => {
+      editor.commands.undo();
+    });
+    expect(editor.getText()).toBe("Original text");
+    await act(() =>
+      vi.waitFor(() => expect(desktop.writeFile).toHaveBeenCalledTimes(2)),
+    );
+
+    expect(disk[PATH]).toMatch(/---\nOriginal text\n?$/);
+  });
+
+  it("refuses a pasted image with a notice and uploads nothing", async () => {
+    stubDesktop({ [PATH]: ORIGINAL });
+    const { editor } = await renderPage();
+    const file = new File(["image"], "photo.png", { type: "image/png" });
+    const event = new Event("paste", { cancelable: true });
+    Object.defineProperty(event, "clipboardData", {
+      value: { files: [file], getData: () => "" },
+    });
+    const handlePaste = (
+      editor.options.editorProps as unknown as {
+        handlePaste: (view: typeof editor.view, event: Event) => boolean;
+      }
+    ).handlePaste;
+
+    await act(async () => {
+      expect(handlePaste(editor.view, event)).toBe(true);
+    });
+    await act(() => new Promise((resolve) => setTimeout(resolve, 20)));
+
+    expect(event.defaultPrevented).toBe(true);
+    expect(toastMock).toHaveBeenCalledWith(
+      "Images and media can't be added to a working copy page.",
+      { id: "media-uploads-blocked" },
+    );
+    expect(editor.getJSON().content.some((node) => node.type === "image")).toBe(
+      false,
+    );
+    expect(
+      requestedUrls().some((url) => url.includes("/_agent-native/file-upload")),
+    ).toBe(false);
+  });
+
+  it("previews a relative Content reference from the copy's own files without asking the server", async () => {
+    stubDesktop({
+      [PATH]:
+        '---\ntitle: Roundtrip\n---\nBefore\n\n<ContentReference sourcePath="../shared/snippet.md" />\n\nAfter\n',
+      "shared/snippet.md":
+        "---\ntitle: Snippet\n---\nSnippet text from the copy\n",
+    });
+    const { container } = await renderPage();
+
+    await act(() =>
+      vi.waitFor(() =>
+        expect(
+          container.querySelector(
+            '[data-content-reference="shared/snippet.md"]',
+          )?.textContent,
+        ).toContain("Snippet text from the copy"),
+      ),
+    );
+    const preview = container.querySelector(
+      '[data-content-reference="shared/snippet.md"]',
+    );
+    expect(preview?.textContent).toContain("Snippet");
+    expect(
+      requestedUrls().some((url) => url.includes("resolve-content-links")),
+    ).toBe(false);
+  });
+});

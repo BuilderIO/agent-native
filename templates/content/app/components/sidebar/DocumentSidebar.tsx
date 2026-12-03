@@ -199,9 +199,10 @@ import {
 import { startupAnchor } from "@/lib/startup-timing";
 import { cn } from "@/lib/utils";
 import {
+  WORKING_COPY_ROUTE,
+  isWorkingCopyRoute,
   selectWorkingCopy,
   useWorkingCopies,
-  workingCopyPath,
   workingCopyRepresentation,
 } from "@/lib/working-copies";
 
@@ -238,6 +239,7 @@ import { useMovePageDialog } from "./use-move-page-dialog";
 import {
   WorkingCopyFilesTree,
   WorkingCopySwitcher,
+  useWorkingCopyMainFolderPath,
 } from "./WorkingCopySidebar";
 import {
   WorkspaceSourceMenu,
@@ -785,35 +787,39 @@ function WorkspaceSidebarItem({
       return rootPath ? [rootPath] : [];
     }) ?? [],
   );
+  const isSpaceMainFolder = (folder: DesktopContentFilesFolder) => {
+    const databaseId = liveLocalFolderDatabaseId(folder);
+    if (databaseId) return databaseId === space.filesDatabaseId;
+    const sourceId = folder.id ? liveLocalFolderSourceId(folder.id) : null;
+    const rootPath = folder.sourcePrefix ?? folder.name;
+    return (
+      (typeof sourceId === "string" && workspaceSourceIds.has(sourceId)) ||
+      workspaceRootPaths.has(folder.id ?? rootPath) ||
+      workspaceRootPaths.has(rootPath)
+    );
+  };
+  const onWorkingCopyRoute = isWorkingCopyRoute(location.pathname);
   const {
     main: mainFolder,
     workingCopies: spaceWorkingCopies,
     selected: selectedWorkingCopy,
   } = workingCopyRepresentation(
     localFolders,
-    workingCopies.selectedId,
-    (folder) => {
-      const databaseId = liveLocalFolderDatabaseId(folder);
-      if (databaseId) return databaseId === space.filesDatabaseId;
-      const sourceId = folder.id ? liveLocalFolderSourceId(folder.id) : null;
-      const rootPath = folder.sourcePrefix ?? folder.name;
-      return (
-        (typeof sourceId === "string" && workspaceSourceIds.has(sourceId)) ||
-        workspaceRootPaths.has(folder.id ?? rootPath) ||
-        workspaceRootPaths.has(rootPath)
-      );
-    },
+    onWorkingCopyRoute ? workingCopies.selectedId : null,
+    isSpaceMainFolder,
   );
-  const activeWorkingCopyPath = location.pathname.startsWith("/working-copy/")
-    ? new URLSearchParams(location.search).get("path")
-    : null;
+  const workingCopyMainFolderPath =
+    useWorkingCopyMainFolderPath(selectedWorkingCopy);
   const selectRepresentation = (folder: DesktopContentFilesFolder | null) => {
-    selectWorkingCopy(folder?.id ?? null);
     if (folder?.id) {
-      void navigate(workingCopyPath(folder.id));
-    } else if (location.pathname.startsWith("/working-copy/")) {
-      onActivate(space);
+      selectWorkingCopy(folder.id);
+      void navigate(WORKING_COPY_ROUTE, { replace: onWorkingCopyRoute });
+      return;
     }
+    selectWorkingCopy(null);
+    if (!onWorkingCopyRoute) return;
+    if (mainFolder && isSpaceMainFolder(mainFolder)) onActivate(space);
+    else void navigate(workingCopyMainFolderPath);
   };
   const visibleFilesDatabaseData = filesDatabaseData
     ? {
@@ -1040,7 +1046,7 @@ function WorkspaceSidebarItem({
             <WorkingCopyFilesTree
               key={selectedWorkingCopy.id}
               folderId={selectedWorkingCopy.id}
-              activePath={activeWorkingCopyPath}
+              activePath={workingCopies.activePath}
               navigationLabel={`${selectedWorkingCopy.name} ${t("sidebar.files")}`}
             />
           ) : failed ? (

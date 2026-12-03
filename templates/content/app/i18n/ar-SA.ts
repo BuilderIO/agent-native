@@ -716,6 +716,8 @@ const localFiles = {
   localWorkingCopies: "نسخ العمل المحلية",
   workingCopyAdded: "أُضيفت {{time}}",
   workingCopyUnavailable: "لم تعد نسخة العمل متاحة",
+  workingCopyMediaUnavailable:
+    "لا يمكن إضافة الصور والوسائط إلى صفحة نسخة العمل.",
   interruptedPicker:
     "لم يكتمل منتقي المجلدات في المرة السابقة، لذلك تم تعطيله في ملف تعريف المتصفح هذا. استخدم Agent-Native Desktop أو Chrome أو Edge أو متصفح Chromium آخر.",
   unsupportedElectron:

@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import {
   defineAction,
   fail,
+  isActionContractError,
   type ActionRunContext,
 } from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
@@ -424,11 +425,24 @@ async function retireTemporaryWorkingCopies(
       .from(schema.contentDatabaseSourceRows)
       .where(eq(schema.contentDatabaseSourceRows.sourceId, source.id))
       .limit(1);
-    if (remaining.length === 0) {
-      await disconnectLocalFolderSource.run({ sourceId: source.id });
-    }
+    if (remaining.length === 0) await disconnectRetiredSource(source.id);
   }
   return retired;
+}
+
+async function disconnectRetiredSource(sourceId: string) {
+  try {
+    await disconnectLocalFolderSource.run({ sourceId });
+  } catch (error) {
+    if (
+      isActionContractError(error) &&
+      (error.errorCode === "LOCAL_FOLDER_SOURCE_NOT_FOUND" ||
+        error.errorCode === "LOCAL_FOLDER_SOURCE_DISCONNECTED")
+    ) {
+      return;
+    }
+    throw error;
+  }
 }
 
 export default defineAction({
