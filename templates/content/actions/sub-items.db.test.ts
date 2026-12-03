@@ -395,6 +395,7 @@ describe("sub-items", () => {
       ((await parentProperty(documentId)).subItems ?? []).map(
         (target) => target.title,
       );
+    await setParent(budget, [sketches]);
     expect(await titles(launch)).toEqual(["Design"]);
 
     await asOwner(() => deleteDocument.run({ id: design } as never));

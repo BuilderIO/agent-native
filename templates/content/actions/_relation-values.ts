@@ -326,6 +326,17 @@ async function trashedMembers(
   documentIds: string[],
 ): Promise<Set<string>> {
   const trashed = new Set<string>();
+  if (documentIds.length === 0) return trashed;
+  const database = await liveDatabase(db, databaseId);
+  if (
+    !database ||
+    database.systemRole ||
+    !(await resolveAccess("document", database.documentId, undefined, {
+      skipResourceBody: true,
+    }))
+  ) {
+    return trashed;
+  }
   for (const chunk of chunks(documentIds, 200)) {
     const rows: Array<{ id: string }> = await db
       .select({ id: schema.documents.id })
@@ -478,23 +489,21 @@ export async function resolveSubItemTargets(
   });
   const seen = new Set([documentId, ...subItemIds]);
   let trashed = await trashedMembers(db, databaseId, subItemIds);
-  if (trashed.size > 0 && (await readableSubItemsDatabase(db, databaseId))) {
-    while (trashed.size > 0) {
-      const lifted: string[] = [];
-      for (const trashedId of trashed) {
-        for (const id of await directSubItemIds(db, {
-          databaseId,
-          propertyId,
-          documentId: trashedId,
-        })) {
-          if (seen.has(id)) continue;
-          seen.add(id);
-          lifted.push(id);
-        }
+  while (trashed.size > 0) {
+    const lifted: string[] = [];
+    for (const trashedId of trashed) {
+      for (const id of await directSubItemIds(db, {
+        databaseId,
+        propertyId,
+        documentId: trashedId,
+      })) {
+        if (seen.has(id)) continue;
+        seen.add(id);
+        lifted.push(id);
       }
-      subItemIds.push(...lifted);
-      trashed = await trashedMembers(db, databaseId, lifted);
     }
+    subItemIds.push(...lifted);
+    trashed = await trashedMembers(db, databaseId, lifted);
   }
   const resolved = await resolveRelationTargets(db, {
     targetDatabaseId: databaseId,

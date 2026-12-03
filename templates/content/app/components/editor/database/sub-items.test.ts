@@ -118,7 +118,7 @@ describe("nestDatabaseRows", () => {
 
   it("nests a row whose parent is in Trash under that parent's nearest live ancestor", () => {
     const lifted = row("sketches", "design");
-    const [parentProperty] = lifted.properties;
+    const parentProperty = lifted.properties.at(0);
     if (!parentProperty) throw new Error("Expected the Parent column");
     parentProperty.subItemParentInTrash = {
       parentId: "design",
@@ -214,7 +214,10 @@ describe("saved sub-item view settings", () => {
         },
       ],
     } as never);
-    const [table, plain, off] = config.views;
+    const [table, plain, off] = [0, 1, 2].map((index) =>
+      config.views.at(index),
+    );
+    if (!table || !plain || !off) throw new Error("Expected three views");
     expect(table.nestSubItems).toBe(true);
     expect(table.collapsedSubItemIds).toEqual(["launch"]);
     expect("nestSubItems" in plain).toBe(false);
