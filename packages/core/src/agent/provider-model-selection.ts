@@ -40,7 +40,9 @@ import {
   putUserSetting,
 } from "../settings/index.js";
 import {
+  BuilderModelNotSelectableError,
   getCachedBuilderSupportedModels,
+  readBuilderGatewayModels,
   resolveBuilderSupportedModels,
 } from "./builder-gateway-models.js";
 import {
@@ -106,8 +108,8 @@ export type EffectiveProviderModelSelection =
 
 /** A request the selection store refuses before touching anything. */
 export class ProviderModelSelectionError extends Error {
-  readonly statusCode: 400 | 401 | 403;
-  constructor(message: string, statusCode: 400 | 401 | 403) {
+  readonly statusCode: 400 | 401 | 403 | 503;
+  constructor(message: string, statusCode: 400 | 401 | 403 | 503) {
     super(message);
     this.name = "ProviderModelSelectionError";
     this.statusCode = statusCode;
@@ -160,6 +162,15 @@ export function recommendedProviderModels(
  * Live-aware version of `recommendedProviderModels`: for Builder.io, refreshes
  * the cached gateway `/discover` catalog (falling back to the bundled list).
  */
+async function builderListReadable(
+  provider: ProviderModelSelectionProvider,
+): Promise<boolean> {
+  return (
+    provider !== "builder" ||
+    (await readBuilderGatewayModels()).state === "available"
+  );
+}
+
 export async function recommendedProviderModelsAsync(
   provider: ProviderModelSelectionProvider,
 ): Promise<readonly string[]> {
@@ -185,6 +196,7 @@ export function normalizeSelectedModels(
   options: {
     preserveCustomModels?: boolean;
     supportedModels?: readonly string[];
+    builderListUnreadable?: boolean;
   } = {},
 ): string[] {
   if (models.length > MAX_SELECTED_MODELS) {
@@ -220,10 +232,11 @@ export function normalizeSelectedModels(
     const catalog = new Set<string>(supportedModels);
     const unknown = normalized.filter((id) => !catalog.has(id));
     if (unknown.length > 0) {
-      throw new ProviderModelSelectionError(
-        `Builder.io doesn't offer ${unknown.join(", ")}.`,
-        400,
+      const error = new BuilderModelNotSelectableError(
+        unknown,
+        options.builderListUnreadable ? null : supportedModels,
       );
+      throw new ProviderModelSelectionError(error.message, error.statusCode);
     }
   }
   return normalized;
@@ -346,6 +359,7 @@ function parseRow(
   stored: Record<string, unknown> | null,
   preserveCustomModels = false,
   supportedModels: readonly string[] = recommendedProviderModels(provider),
+  builderListReadable = true,
 ): ProviderModelSelectionRow {
   const customModelMetadata =
     provider === "openai" && preserveCustomModels
@@ -372,7 +386,7 @@ function parseRow(
     scope,
     ...customModelMetadata,
     models:
-      provider === "builder"
+      provider === "builder" && builderListReadable
         ? currentModels.filter((model) => supportedModels.includes(model))
         : currentModels,
     ...(typeof stored.updatedAt === "number" &&
@@ -425,6 +439,7 @@ export async function readProviderModelSelection(
     stored,
     preserveCustomModels,
     supportedModels,
+    await builderListReadable(provider),
   );
 }
 
@@ -463,6 +478,7 @@ export async function writeProviderModelSelection(
   const normalized = normalizeSelectedModels(provider, models, {
     preserveCustomModels,
     supportedModels,
+    builderListUnreadable: !(await builderListReadable(provider)),
   });
   const scopeId = scopeIdFor(ctx, scope);
   const key = providerModelSelectionSettingsKey(provider);

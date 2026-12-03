@@ -235,6 +235,36 @@ describe("selection scopes", () => {
     expect(row.models).toEqual(["claude-haiku-5-5", "gpt-6-luna"]);
   });
 
+  it("keeps a saved Builder id it can't check while the gateway's list can't be read", async () => {
+    orgStore.set(`${ORG}::agent-provider-models:builder`, {
+      models: ["gpt-6-luna", "gemini-5-nova"],
+    });
+
+    const row = await readProviderModelSelection(
+      { userEmail: OWNER, orgId: ORG },
+      "builder",
+      "org",
+    );
+
+    expect(row.models).toEqual(["gpt-6-luna", "gemini-5-nova"]);
+  });
+
+  it("refuses to save a Builder id it can't check with 503, not 400", async () => {
+    await expect(
+      writeProviderModelSelection(
+        { userEmail: OWNER, orgId: ORG },
+        "builder",
+        "org",
+        ["gemini-5-nova"],
+      ),
+    ).rejects.toMatchObject({
+      statusCode: 503,
+      message:
+        "Builder.io's model list can't be read right now, so gemini-5-nova can't be checked. Try again in a minute.",
+    });
+    expect(orgStore.has(`${ORG}::agent-provider-models:builder`)).toBe(false);
+  });
+
   it("upgrades saved model selections when newer provider models are available", async () => {
     orgStore.set(`${ORG}::agent-provider-models:openai`, {
       models: ["gpt-5.6-luna", "gpt-5.6-sol"],

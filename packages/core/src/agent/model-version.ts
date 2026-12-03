@@ -81,6 +81,8 @@ export interface ModelEngineConfig {
   selectableModels?: readonly string[];
   acceptsCustomModels?: boolean;
   preserveCustomModels?: boolean;
+  /** Upgrade an id outside `supportedModels` but never downgrade or default it: the provider rejects unknown ids itself. */
+  keepsUnlistedModels?: boolean;
 }
 
 function parseVersionedModelId(model: string): ParsedVersionedModelId | null {
@@ -255,6 +257,8 @@ export function normalizeModelForEngine(
   if (versionMatch && isNewerVersionedModel(candidate, versionMatch)) {
     return versionMatch;
   }
+
+  if (engine.keepsUnlistedModels) return candidate;
 
   if (versionMatch) return versionMatch;
 
