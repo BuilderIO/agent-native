@@ -47,6 +47,7 @@ export interface Document {
   agentTextLocked?: boolean;
   /** What agents can do on this page. */
   agentLevel?: AgentLevel;
+  fullWidth?: boolean;
   notionPageId?: string | null;
   notionPageUrl?: string | null;
   visibility?: "private" | "org" | "public";
@@ -65,6 +66,7 @@ export interface Document {
   databaseMembership?: ContentDatabaseMembership;
   bodyHydration?: ContentDocumentBodyHydration;
   contextPath?: ContentContextPathEntry[];
+  parentNotShared?: boolean;
   createdAt: string;
   updatedAt: string;
   revision?: string;

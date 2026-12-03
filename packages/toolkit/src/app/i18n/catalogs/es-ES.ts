@@ -4355,6 +4355,13 @@ const messages: ToolkitAgentChatTranslation = {
     "Prompt copiado — pégalo en Claude, ChatGPT, Codex o tu agente",
   "connectAgent.pillAriaLabel":
     "Copiar prompt para conectar esta aplicación con tu agente",
+  "approvalsTab.noApprovals": "Sin aprobaciones",
+  "approvalsTab.askBeforeRowChanges":
+    "Preguntar antes de que los agentes cambien filas",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "Los agentes te preguntan antes de cambiar filas de una colección.",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "«Sin aprobaciones» está activado, así que los agentes no preguntan.",
   "notifications.title": "Notificaciones",
   "notifications.markAllRead": "Marcar todo como leído",
   "notifications.empty": "Aún no hay notificaciones.",

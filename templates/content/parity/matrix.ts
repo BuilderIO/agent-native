@@ -929,6 +929,30 @@ export const parityMatrix: ParityRow[] = [
     ],
   },
   {
+    id: "header.page-full-width",
+    surface: "header",
+    label: "Turn a page's Full width layout on or off",
+    uiEntrypoints: [
+      "app/components/editor/DocumentToolbar.tsx",
+      "app/components/editor/use-page-full-width.ts",
+    ],
+    durableEffect:
+      "The setting is stored on the page, so everyone who opens it sees the same layout. On, the page's text and tables use the page's whole width; off, its text keeps the reading width.",
+    uiImplementation:
+      "The page's ••• menu has a Full width switch that calls the set-document-full-width Action and redraws the open page at once.",
+    status: "action-backed",
+    actions: ["set-document-full-width"],
+    exception: null,
+    reliabilityRisk: "none",
+    spinePriority: "P2",
+    testCoverage: "covered",
+    followUpPR: null,
+    coverageRefs: [
+      "actions/set-document-full-width.db.test.ts",
+      "app/components/editor/DocumentToolbar.full-width.ui.test.tsx",
+    ],
+  },
+  {
     id: "header.import-markdown-files",
     surface: "header",
     label: "Import Markdown files as pages and undo the import",
@@ -1984,15 +2008,16 @@ export const parityMatrix: ParityRow[] = [
   {
     id: "versions.history-and-restore",
     surface: "versions",
-    label: "Open version history and restore a previous document version",
+    label:
+      "Open version history, name versions, compare one with the current page, and restore a previous document version",
     uiEntrypoints: [
       "app/components/editor/VersionHistoryPanel.tsx",
       "app/hooks/use-document-versions.ts",
     ],
     durableEffect:
-      "Document versions are listed and selected versions can restore the document while snapshotting current state; one History entry's changes can be read, and undone while later edits stay.",
+      "Document versions are listed with named ones first, can be named or unnamed, compare with the current page, and restore the document while snapshotting current state; one History entry's changes can be read, and undone while later edits stay.",
     uiImplementation:
-      "Version panel reads and restores through document version actions.",
+      "Version panel reads, names, compares, and restores through document version actions.",
     status: "action-backed",
     actions: [
       "list-document-versions",
@@ -2000,6 +2025,8 @@ export const parityMatrix: ParityRow[] = [
       "list-document-history-checkpoints",
       "get-document-history-checkpoint",
       "get-document-history-change",
+      "name-document-version",
+      "compare-document-versions",
       "restore-document-version",
       "undo-document-change",
     ],

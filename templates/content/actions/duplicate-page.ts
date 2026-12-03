@@ -165,6 +165,12 @@ export default defineAction({
         } as any);
         copies.set(page.id, created.id);
         if (isRoot) rootCopyId = created.id;
+        if (current.fullWidth) {
+          await db
+            .update(schema.documents)
+            .set({ fullWidth: 1 })
+            .where(eq(schema.documents.id, created.id));
+        }
       }
 
       if (sameSpace) {

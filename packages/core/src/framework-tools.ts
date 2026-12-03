@@ -274,6 +274,8 @@ export const CORE_ACTION_GROUPS: Record<string, FrameworkToolGroup> = {
   "context-pin": "contextXray",
   "context-evict": "contextXray",
   "context-restore": "contextXray",
+  "context-leave-out-list": "contextXray",
+  "context-leave-out-set": "contextXray",
   "context-report": "contextXray",
   "context-compact": "contextXray",
   "context-compaction-get": "contextXray",

@@ -244,6 +244,7 @@ export default defineAction({
         position: nextPosition,
         isFavorite: 0,
         hideFromSearch: lockedRow.document.hideFromSearch,
+        fullWidth: lockedRow.document.fullWidth,
         visibility: lockedRow.document.visibility,
         ...documentCreationAttribution(actor),
         createdAt: now,

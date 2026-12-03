@@ -33,6 +33,7 @@ export const documents = table("documents", {
   hideFromSearch: integer("hide_from_search").notNull().default(0),
   // 1 when a person has set agents to Can comment on this page.
   agentTextLocked: integer("agent_text_locked").notNull().default(0),
+  fullWidth: integer("full_width").notNull().default(0),
   sourceMode: text("source_mode"),
   sourceKind: text("source_kind"),
   sourcePath: text("source_path"),
@@ -216,6 +217,9 @@ export const documentVersions = table(
     groupId: text("group_id"),
     operation: text("operation"),
     checkpointKind: text("checkpoint_kind"),
+    name: text("name"),
+    namedBy: text("named_by"),
+    namedAt: text("named_at"),
     createdAt: text("created_at").notNull().default(now()),
     updatedAt: text("updated_at"),
   },
@@ -238,6 +242,9 @@ export const documentVersions = table(
       version.documentId,
       version.bodyRevision,
     ),
+    uniqueIndex("document_versions_owner_document_name_unique")
+      .on(version.ownerEmail, version.documentId, sql`lower(${version.name})`)
+      .where(sql`${version.name} IS NOT NULL`),
   ],
 );
 
