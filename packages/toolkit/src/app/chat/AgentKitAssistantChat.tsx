@@ -6345,9 +6345,8 @@ function AgentKitComposerSurface({
           ))
         : null}
       {!setupMissing &&
-      !setupCardVisible &&
       (modelListUnavailable ||
-        (!canChat && providerStatus !== "configured")) ? (
+        (!setupCardVisible && !canChat && providerStatus !== "configured")) ? (
         <GuidedQuestionProviderGate
           providerStatus={providerStatus}
           modelListUnavailable={modelListUnavailable}

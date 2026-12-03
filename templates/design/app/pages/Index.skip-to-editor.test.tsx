@@ -748,6 +748,54 @@ describe("Index skip to editor", () => {
     expect(mocks.createFromTemplate).not.toHaveBeenCalled();
   });
 
+  it("bounces the visible card instead of toasting when unavailable follows a missing answer", async () => {
+    mocks.agentEngine = {
+      state: "unavailable",
+      missing: false,
+      setupHint: true,
+      canChat: false,
+    };
+    mocks.requireAgentEngineConfiguredForDispatch.mockRejectedValue(
+      new AgentChatAiSetupRequiredError("unavailable"),
+    );
+    await act(async () => root.render(<Index />));
+    await act(async () => {
+      mocks.promptProps?.onTemplateChange("saved-template");
+    });
+    await act(async () => {
+      await mocks.promptProps?.onSkip();
+    });
+
+    expect(mocks.toastError).not.toHaveBeenCalled();
+    expect(
+      container
+        .querySelector("[data-testid='ai-setup-card']")
+        ?.getAttribute("data-bounce-pulse"),
+    ).toBe("1");
+  });
+
+  it("rethrows unexpected dispatch errors when skipping with a template", async () => {
+    mocks.requireAgentEngineConfiguredForDispatch.mockRejectedValue(
+      new Error("boom"),
+    );
+    await act(async () => root.render(<Index />));
+    await act(async () => {
+      mocks.promptProps?.onTemplateChange("saved-template");
+    });
+    let thrown: unknown;
+    await act(async () => {
+      try {
+        await mocks.promptProps?.onSkip();
+      } catch (error) {
+        thrown = error;
+      }
+    });
+
+    expect(thrown).toMatchObject({ message: "boom" });
+    expect(mocks.toastError).not.toHaveBeenCalled();
+    expect(mocks.createFromTemplate).not.toHaveBeenCalled();
+  });
+
   it("explains an unreadable AI status when skipping with a template and no setup card", async () => {
     mocks.agentEngine = {
       state: "unavailable",

@@ -12093,6 +12093,29 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(chatMocks.setupCardProps.statusUnavailable).toBeUndefined();
   });
 
+  it("keeps the model catalog retry reachable beside the unavailable setup card", async () => {
+    const onRetryModelList = vi.fn();
+    chatMocks.readiness = {
+      canChat: false,
+      missing: false,
+      setupHint: true,
+      state: "unavailable",
+    };
+    await mount(baseProps({ modelListError: true, onRetryModelList }));
+
+    expect(chatMocks.setupCardProps).toMatchObject({
+      statusUnavailable: true,
+    });
+    expect(chatMocks.providerGateProps).toMatchObject({
+      modelListUnavailable: true,
+    });
+    expect(container.textContent).toContain(
+      "agentChat.setup.modelListUnavailable",
+    );
+    await act(async () => chatMocks.providerGateProps.onRetry());
+    expect(onRetryModelList).toHaveBeenCalledOnce();
+  });
+
   it("still shows the provider unavailable gate when the hint has no card to carry it", async () => {
     chatMocks.readiness = {
       canChat: false,
