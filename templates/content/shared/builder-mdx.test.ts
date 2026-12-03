@@ -3500,7 +3500,6 @@ describe("Builder MDX line breaks", () => {
       textBlock("second", "<p>Gamma<br>delta</p>"),
       textBlock("edited", "<p>Old line</p>"),
     ]);
-    // How Content read these blocks before: each line break as a newline.
     const syncedBefore = "Alpha\nbeta\n\nGamma\ndelta\n\nOld line";
 
     const result = await builderReadableBodyToBuilderBlocks({
@@ -3539,7 +3538,13 @@ describe("Builder MDX line breaks", () => {
   });
 
   it("keeps a native Builder table with a line break untouched when another block changes", async () => {
-    const table = "<table><tbody><tr><td>one<br>two</td></tr></tbody></table>";
+    const table = [
+      "<table>",
+      "<tbody><tr>",
+      "<td>one<br>two</td>",
+      "</tr></tbody>",
+      "</table>",
+    ].join("\n");
     const { readable, lossless, sidecars } = await bundles([
       textBlock("table", table),
       textBlock("edited", "<p>Old line</p>"),

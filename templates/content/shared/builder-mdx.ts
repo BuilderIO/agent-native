@@ -1470,7 +1470,6 @@ interface ReadableEditableSegment {
   kind: "text" | "table" | "code" | "image" | "video" | "tab-label";
   block: Record<string, unknown>;
   baseline: string;
-  /** A text block as Content read it before line breaks read back as `<br>`. */
   legacyBaseline?: string;
 }
 
@@ -1741,8 +1740,6 @@ async function mergeReadableBodyToBuilderBlocks(args: {
       if (
         next !== normalizeMarkdownForCompare(segment.baseline) &&
         nextHtml !== markdownToBuilderTextHtml(segment.baseline) &&
-        // A page synced before line breaks read back as `<br>` holds them as
-        // newlines; that is the same text, so Builder keeps its `<br>`.
         next !==
           normalizeMarkdownForCompare(
             segment.legacyBaseline ?? segment.baseline,
@@ -1761,8 +1758,6 @@ async function mergeReadableBodyToBuilderBlocks(args: {
           ],
         };
       }
-      // An untouched table keeps Builder's own HTML, so a `<br>` in it isn't
-      // rewritten as the `<br />` that MDX parsing needed.
       if (table === contentLineBreaksAsMdx(segment.baseline)) continue;
       const options = ensureComponentOptions(segment.block, "Text");
       options.text = table;
@@ -1821,9 +1816,6 @@ export async function builderReadableBodyToBuilderBlocks(args: {
       lineBreaks: "hard",
     });
     if (result.blocks) return result;
-    // A page synced before Builder's line breaks read back as `<br>` holds
-    // them as newlines. Read Builder's copy that way too before refusing, so
-    // such a page saves exactly as it did then.
     const legacy = await mergeReadableBodyToBuilderBlocks({
       ...args,
       lineBreaks: "legacy",
@@ -2087,14 +2079,6 @@ function lineBreaksAsMdxInLine(line: string) {
   return result;
 }
 
-/**
- * Content writes a line break (Shift+Enter) as `<br>`, which MDX reads as an
- * element with no closing tag and refuses ("Expected a closing tag for
- * `<br>`"). Before Content's Markdown is parsed as MDX, each `<br>` outside
- * code becomes the self-closing `<br />`, which every Builder text conversion
- * turns back into `<br>`. Fenced code, code spans and an escaped `\<br>` stay
- * as typed.
- */
 function contentLineBreaksAsMdx(markdown: string) {
   if (!/<br[ \t]*>/i.test(markdown)) return markdown;
   let fence: string | null = null;
@@ -2423,7 +2407,7 @@ function possibleNativeTableHtml(value: string) {
 async function validatedNativeTableHtml(value: string) {
   const candidate = possibleNativeTableHtml(value);
   if (!candidate) return null;
-  const root = await parseMdxRoot(candidate);
+  const root = await parseMdxRoot(contentLineBreaksAsMdx(candidate));
   const children = root.children ?? [];
   if (children.length !== 1 || children[0]?.name !== "table") return null;
   assertSafeBuilderTableNode(children[0]);
@@ -3055,8 +3039,6 @@ function applyTextData(
   const block = rawBlockForData(data, sidecars);
   const rawOptions = componentOptions(block);
   const body = normalizeMarkdownForCompare(unescapeBuilderMdxText(data.body));
-  // A file written before Builder's line breaks read back as `<br>` holds
-  // them as newlines; it is unchanged if it matches either form.
   const unchanged = (["hard", "legacy"] as const).some(
     (lineBreaks) =>
       body ===
@@ -3317,23 +3299,12 @@ function stripHtml(value: string) {
     .trim();
 }
 
-/**
- * How Builder's `<br>` reads back into Content's Markdown.
- *
- * - `hard`: a single `<br>` with text on both sides becomes Content's own line
- *   break, `<br>`, so a Shift+Enter line break survives a save and a Sync.
- *   Every other `<br>` (an empty `<p><br></p>` spacer, one at the start or end
- *   of a paragraph, or two in a row) still reads back as a newline, as before.
- * - `legacy`: every `<br>` reads back as a newline, which is how Content read
- *   them before. A page synced before `hard` existed holds this form, so saves
- *   compare against it too (see builderReadableBodyToBuilderBlocks).
- */
 type HtmlLineBreakMode = "hard" | "legacy";
 
-const HTML_LINE_BREAK_MARK = "\u0000";
-const MARKDOWN_HARD_BREAK_MARK = "\u0001";
-const HTML_LINE_BREAK_MARKS = /[\u0000\u0001]/g;
-const HTML_LINE_BREAK_RUN = /[ \t]*\u0000(?:\s*\u0000)*[ \t]*/g;
+const HTML_LINE_BREAK_MARK = "";
+const MARKDOWN_HARD_BREAK_MARK = "";
+const HTML_LINE_BREAK_MARKS = /[]/g;
+const HTML_LINE_BREAK_RUN = /[ \t]*(?:\s*)*[ \t]*/g;
 
 function resolveHtmlLineBreaks(text: string, lineBreaks: HtmlLineBreakMode) {
   return text.replace(HTML_LINE_BREAK_RUN, (run, offset: number) => {
@@ -3346,7 +3317,7 @@ function resolveHtmlLineBreaks(text: string, lineBreaks: HtmlLineBreakMode) {
     ) {
       return MARKDOWN_HARD_BREAK_MARK;
     }
-    return run.replaceAll(HTML_LINE_BREAK_MARK, "\n");
+    return run.split(HTML_LINE_BREAK_MARK).join("\n");
   });
 }
 
@@ -3497,7 +3468,9 @@ export function htmlToMarkdown(
   return htmlToMarkdownWithBreakMarks(
     html.replace(HTML_LINE_BREAK_MARKS, ""),
     options.lineBreaks ?? "hard",
-  ).replaceAll(MARKDOWN_HARD_BREAK_MARK, "<br>");
+  )
+    .split(MARKDOWN_HARD_BREAK_MARK)
+    .join("<br>");
 }
 
 function htmlToMarkdownWithBreakMarks(
@@ -3692,20 +3665,26 @@ type MarkdownListNode = {
   children: MarkdownListNode[];
 };
 
+function builderTextInlineHtml(value: string | undefined) {
+  return inlineMarkdownToHtml(value ?? "", { breaks: true });
+}
+
 function renderMarkdownListNodes(nodes: MarkdownListNode[]): string {
   const html: string[] = [];
-  for (let index = 0; index < nodes.length; ) {
-    const type = nodes[index].type;
-    const items: string[] = [];
-    while (index < nodes.length && nodes[index].type === type) {
-      const node = nodes[index];
-      items.push(
-        `<li>${inlineMarkdownToHtml(node.value, { breaks: true })}${renderMarkdownListNodes(node.children)}</li>`,
-      );
-      index += 1;
+  let list: { type: MarkdownListNode["type"]; items: string[] } | undefined;
+  const closeList = () => {
+    if (list) html.push(`<${list.type}>${list.items.join("")}</${list.type}>`);
+  };
+  for (const node of nodes) {
+    if (list?.type !== node.type) {
+      closeList();
+      list = { type: node.type, items: [] };
     }
-    html.push(`<${type}>${items.join("")}</${type}>`);
+    list.items.push(
+      `<li>${builderTextInlineHtml(node.value)}${renderMarkdownListNodes(node.children)}</li>`,
+    );
   }
+  closeList();
   return html.join("");
 }
 
@@ -3751,16 +3730,14 @@ export function markdownToBuilderTextHtml(markdown: string) {
     if (heading) {
       flushList();
       const level = heading[1].length;
-      html.push(
-        `<h${level}>${inlineMarkdownToHtml(heading[2], { breaks: true })}</h${level}>`,
-      );
+      html.push(`<h${level}>${builderTextInlineHtml(heading[2])}</h${level}>`);
       continue;
     }
     const quote = trimmed.match(/^>\s?(.*)$/);
     if (quote) {
       flushList();
       html.push(
-        `<blockquote><p>${inlineMarkdownToHtml(quote[1], { breaks: true })}</p></blockquote>`,
+        `<blockquote><p>${builderTextInlineHtml(quote[1])}</p></blockquote>`,
       );
       continue;
     }
@@ -3775,7 +3752,7 @@ export function markdownToBuilderTextHtml(markdown: string) {
       continue;
     }
     flushList();
-    html.push(`<p>${inlineMarkdownToHtml(trimmed, { breaks: true })}</p>`);
+    html.push(`<p>${builderTextInlineHtml(trimmed)}</p>`);
   }
   flushList();
   return html.join("\n");
