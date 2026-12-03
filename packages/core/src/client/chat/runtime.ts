@@ -1482,6 +1482,7 @@ async function readHttpRuntimeError(response: Response): Promise<Error> {
   const activeRunIdValue =
     typeof activeRunId === "string" && activeRunId.length > 0;
   const explicitCode = typeof code === "string" ? code : undefined;
+  const setupState = data?.state ?? payload?.state ?? nestedError?.state;
   const runSlotBusy =
     status === 409 &&
     (explicitCode === "run_slot_busy" ||
@@ -1506,7 +1507,7 @@ async function readHttpRuntimeError(response: Response): Promise<Error> {
   Object.assign(error, {
     code: runSlotBusy ? "run_slot_busy" : errorCode,
     ...(errorCode === AGENT_CHAT_AI_SETUP_REQUIRED_CODE &&
-    data?.state === "missing"
+    setupState === "missing"
       ? { state: "missing" }
       : {}),
     ...(hasActiveRunId ? { activeRunId } : {}),

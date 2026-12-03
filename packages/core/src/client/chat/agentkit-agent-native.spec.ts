@@ -4778,10 +4778,8 @@ describe("createAgentNativeAgentKitTransport", () => {
       json(
         {
           error: "Use Builder.io or a provider API key before chatting.",
-          data: {
-            code: "AGENT_CHAT_AI_SETUP_REQUIRED",
-            state: "missing",
-          },
+          code: "AGENT_CHAT_AI_SETUP_REQUIRED",
+          state: "missing",
         },
         403,
       );

@@ -9169,7 +9169,7 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(container.querySelector('[data-notice="queue-failed"]')).toBeNull();
   });
 
-  it("surfaces a server-confirmed missing refusal when readiness is unavailable", async () => {
+  it("uses a server-confirmed missing refusal to update an unavailable setup card", async () => {
     chatMocks.thread.messages = [
       {
         id: "plan-reply",
@@ -9218,13 +9218,10 @@ describe("AgentKitAssistantChat host behavior", () => {
       "error",
     );
     expect(onSetupRequired).toHaveBeenCalledOnce();
-    expect(chatMocks.setupCardProps).toMatchObject({
-      statusUnavailable: true,
-      onRetry: expect.any(Function),
-    });
-    expect(
-      container.querySelector('[data-notice="queue-failed"]'),
-    ).not.toBeNull();
+    expect(chatMocks.setupCardProps).toMatchObject({ attached: true });
+    expect(chatMocks.setupCardProps.statusUnavailable).toBeUndefined();
+    expect(chatMocks.providerGateProps).toBeNull();
+    expect(container.querySelector('[data-notice="queue-failed"]')).toBeNull();
     expect(container.textContent).not.toContain(
       "Private setup refusal details",
     );
