@@ -21,6 +21,7 @@ export interface PendingChange {
   before: string;
   after: string;
   scope: "all-copies" | { copyIndex: number };
+  placedAfter?: SourceAnchor;
 }
 
 const NODE_ID_ATTRIBUTE = "data-agent-native-node-id";
@@ -97,6 +98,7 @@ export function diffFrameAgainstCapture(
     before: string,
     after: string,
     scope: PendingChange["scope"] = "all-copies",
+    placedAfter?: SourceAnchor,
   ) =>
     changes.push({
       frameId: frame.id,
@@ -106,6 +108,7 @@ export function diffFrameAgainstCapture(
       before,
       after,
       scope,
+      ...(placedAfter ? { placedAfter } : {}),
     });
 
   const compare = (base: Tree.Element, current: Tree.Element, id: string) => {
@@ -174,7 +177,17 @@ export function diffFrameAgainstCapture(
     for (const kid of unmatched) {
       const id = idOf(kid);
       if (id && inherited) {
-        emit(id, inherited, "add", "", serializeOuter(kid));
+        const previous = currentKids[currentKids.indexOf(kid) - 1];
+        const previousId = previous && idOf(previous);
+        emit(
+          id,
+          inherited,
+          "add",
+          "",
+          serializeOuter(kid),
+          "all-copies",
+          previousId ? elements.get(previousId)?.anchor : undefined,
+        );
       }
     }
 
@@ -297,17 +310,16 @@ export function dismissPendingChange(
   return edit.result.status === "applied" ? edit.content : null;
 }
 
+function sameAnchor(a: SourceAnchor, b: SourceAnchor): boolean {
+  return a.file === b.file && a.line === b.line && a.column === b.column;
+}
+
 export function nodeIdsAtAnchor(
   elements: Elements,
   anchor: SourceAnchor,
 ): string[] {
   return Object.entries(elements)
-    .filter(
-      ([, element]) =>
-        element.anchor.file === anchor.file &&
-        element.anchor.line === anchor.line &&
-        element.anchor.column === anchor.column,
-    )
+    .filter(([, element]) => sameAnchor(element.anchor, anchor))
     .map(([id]) => id);
 }
 
@@ -385,22 +397,50 @@ export function changeLanded(
 
 function reinsertAdded(
   html: string,
-  change: Pick<PendingChange, "anchor" | "after">,
+  change: Pick<PendingChange, "anchor" | "after" | "placedAfter">,
   elements: Elements,
 ): string | null {
+  const added = itemAt(elementChildren(parseFragment(change.after)), 0);
+  const addedId = added && idOf(added);
   const root = parseFragment(html, { sourceCodeLocationInfo: true });
-  for (const id of nodeIdsAtAnchor(elements, change.anchor)) {
-    const at = findById(root, id)?.sourceCodeLocation?.endTag?.startOffset;
-    if (at !== undefined) {
-      return html.slice(0, at) + change.after + html.slice(at);
-    }
+  const inserts: Array<[number, string]> = [];
+  let found = false;
+  nodeIdsAtAnchor(elements, change.anchor).forEach((id, copy) => {
+    const parent = findById(root, id);
+    const location = parent?.sourceCodeLocation;
+    if (!parent || !location) return;
+    found = true;
+    if (addedId && elementChildren(parent).some((kid) => idOf(kid) === addedId))
+      return;
+    const previous = change.placedAfter
+      ? elementChildren(parent).find((kid) => {
+          const kidId = idOf(kid);
+          const anchor = kidId ? elements[kidId]?.anchor : undefined;
+          return anchor && sameAnchor(anchor, change.placedAfter!);
+        })
+      : undefined;
+    const at = change.placedAfter
+      ? (previous?.sourceCodeLocation?.endOffset ??
+        location.endTag?.startOffset ??
+        location.endOffset)
+      : (location.startTag?.endOffset ?? location.startOffset);
+    const markup =
+      copy > 0 && addedId
+        ? change.after.replace(addedId, `${addedId}-${copy}`)
+        : change.after;
+    inserts.push([at, markup]);
+  });
+  if (!found) return null;
+  let content = html;
+  for (const [at, markup] of inserts.sort((a, b) => b[0] - a[0])) {
+    content = content.slice(0, at) + markup + content.slice(at);
   }
-  return null;
+  return content;
 }
 
 export function reapplyChange(
   html: string,
-  change: Pick<PendingChange, "anchor" | "property" | "after">,
+  change: Pick<PendingChange, "anchor" | "property" | "after" | "placedAfter">,
   elements: Elements,
 ): string | null {
   if (change.property === "add") return reinsertAdded(html, change, elements);
