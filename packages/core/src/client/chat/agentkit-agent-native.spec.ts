@@ -3075,6 +3075,58 @@ describe("createAgentNativeAgentKitTransport", () => {
   });
 
   it.each([
+    [
+      "a missing state on another error code",
+      { code: "forbidden", state: "missing" },
+      { code: "forbidden" },
+    ],
+    [
+      "a nested setup refusal",
+      {
+        error: {
+          code: "AGENT_CHAT_AI_SETUP_REQUIRED",
+          state: "missing",
+        },
+      },
+      { code: "AGENT_CHAT_AI_SETUP_REQUIRED", state: "missing" },
+    ],
+  ])(
+    "preserves only authoritative setup state from %s",
+    async (_shape, payload, expected) => {
+      const fetcher = vi.fn(
+        async (input: string | URL | Request, init?: RequestInit) => {
+          if (String(input).endsWith("/threads/parser-thread")) {
+            return json({ error: "Thread not found" }, 404);
+          }
+          if (String(input).endsWith("/threads") && init?.method === "POST") {
+            return json(payload, 403);
+          }
+          return json({ error: "Not found" }, 404);
+        },
+      );
+      const transport = createAgentNativeAgentKitTransport({
+        apiUrl: "/_agent-native/agent-chat",
+        fetch: fetcher as typeof fetch,
+      });
+
+      const result = transport.persistThreadSnapshot?.({
+        threadId: "parser-thread",
+        snapshot: {
+          id: "parser-thread",
+          createdAt: "2026-09-30T00:00:00.000Z",
+          updatedAt: "2026-09-30T00:00:00.000Z",
+          messages: [],
+        },
+      });
+      await expect(result).rejects.toMatchObject({ ...expected, status: 403 });
+      if (_shape === "a missing state on another error code") {
+        await expect(result).rejects.not.toHaveProperty("state");
+      }
+      await transport.dispose();
+    },
+  );
+
+  it.each([
     {
       isolateHistoryByScope: true,
       expectedQuery: "?scopeType=workspace-app&scopeId=app-one",
@@ -4830,6 +4882,99 @@ describe("createAgentNativeAgentKitTransport", () => {
     respond = () => json({ code: "run_slot_busy" }, 409);
     await expect(start()).rejects.toMatchObject({ status: 409 });
     expect(reports).toHaveLength(1);
+    await transport.dispose();
+  });
+
+  it.each([
+    ["a non-setup error code", { code: "forbidden", state: "missing" }],
+    [
+      "a top-level setup state when the data envelope disagrees",
+      {
+        code: "AGENT_CHAT_AI_SETUP_REQUIRED",
+        state: "missing",
+        data: { state: "configured" },
+      },
+    ],
+  ])(
+    "does not infer a missing setup refusal from %s",
+    async (_shape, payload) => {
+      const fetcher = vi.fn(async (input: RequestInfo | URL) =>
+        String(input).includes("agent-engine/status")
+          ? json({ chatEligible: true })
+          : json(payload, 403),
+      );
+      const transport = createAgentNativeAgentKitTransport({
+        apiUrl: "/_agent-native/agent-chat",
+        fetch: fetcher as typeof fetch,
+      });
+
+      let error: unknown;
+      try {
+        await transport.startRun({
+          threadId: "thread-1",
+          messages: [
+            {
+              id: "user-1",
+              role: "user",
+              parts: [{ type: "text", text: "Hello" }],
+            },
+          ],
+        });
+      } catch (caught) {
+        error = caught;
+      }
+
+      expect(error).toMatchObject({
+        code:
+          _shape === "a non-setup error code"
+            ? "forbidden"
+            : "AGENT_CHAT_AI_SETUP_REQUIRED",
+        status: 403,
+      });
+      expect(error).not.toHaveProperty("state");
+      expect(
+        fetcher.mock.calls.some(
+          ([input]) => !String(input).includes("agent-engine/status"),
+        ),
+      ).toBe(true);
+      await transport.dispose();
+    },
+  );
+
+  it("preserves a nested setup refusal state", async () => {
+    const transport = createAgentNativeAgentKitTransport({
+      apiUrl: "/_agent-native/agent-chat",
+      fetch: vi.fn(async (input: RequestInfo | URL) =>
+        String(input).includes("agent-engine/status")
+          ? json({ chatEligible: true })
+          : json(
+              {
+                error: {
+                  code: "AGENT_CHAT_AI_SETUP_REQUIRED",
+                  state: "missing",
+                },
+              },
+              403,
+            ),
+      ) as typeof fetch,
+    });
+
+    await expect(
+      transport.startRun({
+        threadId: "thread-1",
+        messages: [
+          {
+            id: "user-1",
+            role: "user",
+            parts: [{ type: "text", text: "Hello" }],
+          },
+        ],
+      }),
+    ).rejects.toMatchObject({
+      code: "AGENT_CHAT_AI_SETUP_REQUIRED",
+      state: "missing",
+      status: 403,
+    });
     await transport.dispose();
   });
 
