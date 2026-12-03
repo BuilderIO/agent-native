@@ -91,9 +91,7 @@ export function fitHeadings(
   const levels = [...new Set(headings.map((heading) => heading.level))].sort(
     (a, b) => a - b,
   );
-  for (let keep = levels.length - 1; keep >= 1; keep--) {
-    const deepest = levels[keep - 1];
-    if (deepest === undefined) continue;
+  for (const deepest of levels.slice(0, -1).reverse()) {
     const kept = headings.filter((heading) => heading.level <= deepest);
     if (fits(kept)) {
       return { headings: kept, omitted: headings.length - kept.length };
