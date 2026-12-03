@@ -11,6 +11,18 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("@agent-native/core/server", () => ({
+  AN_STUDIO_ACCOUNT_KEY: "an-studio-account",
+  readAnStudioAccountRecord: async () => {
+    const stored = mocks.settings.get("an-studio-account");
+    return stored && typeof stored.netNew === "boolean"
+      ? {
+          netNew: stored.netNew,
+          ...(typeof stored.userId === "string"
+            ? { userId: stored.userId }
+            : {}),
+        }
+      : null;
+  },
   getAnStudioServiceAccountEmail: mocks.serviceEmail,
   hasBuilderApiCredentialCustody: mocks.holdsCredential,
   hasStoredBuilderApiOAuthGrant: mocks.holdsGrant,

@@ -949,8 +949,11 @@ export {
   type SendFusionMessageResult,
 } from "./fusion-app.js";
 export {
+  AN_STUDIO_ACCOUNT_KEY,
   getAnStudioServiceAccountEmail,
+  readAnStudioAccountRecord,
   refreshAnStudioServiceAccount,
+  registerAnStudioChatHooks,
   registerAnStudioServiceAccountRefresh,
   runAsAnStudioServiceAccount,
 } from "./an-studio-service-account.js";

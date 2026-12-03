@@ -30,13 +30,13 @@ import {
 import type { EventHandler as H3EventHandler } from "h3";
 
 import { parseA2AAgentActivityPart } from "../a2a/activity.js";
-import "../authorization/check-action.js";
 import type { A2AConnectionRequestMetadata, Task } from "../a2a/types.js";
 import {
   actionCallIsRetrySafe,
   actionChangeResource,
   classifyActionCall,
 } from "../action-call-classification.js";
+import "../authorization/check-action.js";
 import {
   actionExecutionStorage,
   runOutsideActionInvocation,
@@ -196,6 +196,11 @@ import {
   parseSkillFrontmatter,
   sortResourceSkills,
 } from "../server/agent-chat/skill-frontmatter.js";
+import {
+  getAnStudioChatHooks,
+  isAnStudioChatEngine,
+  resolveAnStudioChatIdentity,
+} from "../server/an-studio-service-account.js";
 import { captureError } from "../server/capture-error.js";
 import {
   canUseDeployCredentialFallbackForRequest,
@@ -353,6 +358,7 @@ import {
 } from "./engine/output-tokens.js";
 import { SYSTEM_PROMPT_CACHE_SPLIT } from "./engine/prompt-cache.js";
 import { PROVIDER_TO_ENV } from "./engine/provider-env-vars.js";
+import { createAnStudioChatEngine } from "./engine/registry.js";
 import {
   JOURNALED_TOOL_REPLAY_PREFIX,
   RECOVERED_TOOL_REPLAY_PREFIX,
@@ -1268,6 +1274,10 @@ export async function resolveChatEngine(input: {
   appId?: string;
   credentialIdentity: ResolveEngineConfig["credentialIdentity"];
 }): Promise<AgentEngine> {
+  if (input.engineOption === undefined) {
+    const anStudio = await resolveAnStudioChatIdentity();
+    if (anStudio) return createAnStudioChatEngine(anStudio);
+  }
   const key = {
     apiKey: input.ownerKey.apiKey,
     apiKeyEnvVar: input.ownerKey.apiKeyEnvVar,
@@ -16699,6 +16709,12 @@ export function createProductionAgentHandler(
       appId: options.appId,
       credentialIdentity,
     });
+    if (isAnStudioChatEngine(engine) && ownerEmail) {
+      await getAnStudioChatHooks()?.assertWithinLimits({
+        email: ownerEmail,
+        orgId: getRequestOrgId() ?? null,
+      });
+    }
     workerStep("engine_done");
 
     workerStep("model_start");
@@ -19524,6 +19540,22 @@ export function createProductionAgentHandler(
             }
           } catch {
             // Usage recording failed — don't break the run
+          }
+          if (isAnStudioChatEngine(engine) && ownerEmail) {
+            // shortcut: when the gateway reports no credits for a turn, that turn goes uncounted against the daily limit; count it once the gateway always reports credits.
+            if (turnUsage.builderCreditsUsed != null) {
+              await getAnStudioChatHooks()
+                ?.recordCredits(
+                  { email: ownerEmail, orgId: getRequestOrgId() ?? null },
+                  turnUsage.builderCreditsUsed,
+                )
+                .catch((error: unknown) =>
+                  console.error(
+                    "[agent-native] AN Studio chat credits not recorded",
+                    error,
+                  ),
+                );
+            }
           }
         }
       },

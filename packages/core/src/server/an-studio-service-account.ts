@@ -1,9 +1,17 @@
+import type { AgentEngine } from "../agent/engine/types.js";
 import { getAppConfig } from "../app-config/index.js";
+import { AN_STUDIO_FLAG } from "../feature-flags/registry.js";
+import { evaluateFeatureFlag } from "../feature-flags/store.js";
 import { registerRecurringSweepHandler } from "../jobs/sweep-hooks.js";
 import { resolveOrgIdForEmail } from "../org/index.js";
 import { getSetting, putSetting } from "../settings/store.js";
+import { getUserSetting } from "../settings/user-settings.js";
 import { getBuilderOAuthSession } from "./builder-oauth.js";
-import { runWithRequestContext } from "./request-context.js";
+import {
+  getRequestOrgId,
+  getRequestUserEmail,
+  runWithRequestContext,
+} from "./request-context.js";
 import { captureRouteError } from "./sentry.js";
 
 export const AN_USER_ID_HEADER = "x-agent-native-user-id";
@@ -95,4 +103,87 @@ export function registerAnStudioServiceAccountRefresh(): () => void {
           : null,
     },
   );
+}
+
+export const AN_STUDIO_ACCOUNT_KEY = "an-studio-account";
+
+export interface AnStudioAccountRecord {
+  netNew: boolean;
+  userId?: string;
+}
+
+export async function readAnStudioAccountRecord(
+  email: string,
+): Promise<AnStudioAccountRecord | null> {
+  const stored = await getUserSetting(email, AN_STUDIO_ACCOUNT_KEY);
+  return stored && typeof stored.netNew === "boolean"
+    ? {
+        netNew: stored.netNew,
+        ...(typeof stored.userId === "string" ? { userId: stored.userId } : {}),
+      }
+    : null;
+}
+
+export interface AnStudioChatIdentity {
+  email: string;
+  orgId: string | null;
+  anUserId: string;
+}
+
+export interface AnStudioChatUser {
+  email: string;
+  orgId: string | null;
+}
+
+export interface AnStudioChatHooks {
+  assertWithinLimits(user: AnStudioChatUser): Promise<void>;
+  recordCredits(user: AnStudioChatUser, credits: number): Promise<void>;
+}
+
+let chatHooks: AnStudioChatHooks | null = null;
+
+// Without hooks an app has no limits to enforce, so its chat stays on the user's own credentials.
+export function registerAnStudioChatHooks(
+  hooks: AnStudioChatHooks,
+): () => void {
+  chatHooks = hooks;
+  return () => {
+    if (chatHooks === hooks) chatHooks = null;
+  };
+}
+
+export function getAnStudioChatHooks(): AnStudioChatHooks | null {
+  return chatHooks;
+}
+
+// Null leaves chat on the user's own credentials.
+export async function resolveAnStudioChatIdentity(): Promise<AnStudioChatIdentity | null> {
+  const email = getAnStudioServiceAccountEmail();
+  const userEmail = getRequestUserEmail();
+  if (!email || !userEmail || !chatHooks) return null;
+  const enabled = await evaluateFeatureFlag(AN_STUDIO_FLAG.key, {
+    userEmail,
+    orgId: getRequestOrgId() ?? null,
+  });
+  if (!enabled) return null;
+  const record = await readAnStudioAccountRecord(userEmail);
+  if (!record?.netNew || !record.userId) return null;
+  return {
+    email,
+    orgId: (await resolveOrgIdForEmail(email)) ?? null,
+    anUserId: record.userId,
+  };
+}
+
+const chatEngineIdentities = new WeakMap<object, AnStudioChatIdentity>();
+
+export function tagAnStudioChatEngine(
+  engine: AgentEngine,
+  identity: AnStudioChatIdentity,
+): void {
+  chatEngineIdentities.set(engine, identity);
+}
+
+export function isAnStudioChatEngine(engine: AgentEngine): boolean {
+  return chatEngineIdentities.has(engine);
 }
