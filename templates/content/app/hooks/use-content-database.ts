@@ -655,14 +655,29 @@ export function readCachedContentDatabaseResponse(
   );
   const seed = canSeedContentDatabaseRead(exact)
     ? exact
-    : queryClient
-        .getQueriesData<ContentDatabaseResponse>(
+    : largestContentDatabaseRead(
+        queryClient.getQueriesData<ContentDatabaseResponse>(
           contentDatabaseQueryFilter(documentId),
-        )
-        .find(([, data]) => canSeedContentDatabaseRead(data))?.[1];
+        ),
+      );
   return seed && limit !== undefined
     ? firstContentDatabaseRows(seed, limit)
     : seed;
+}
+
+function largestContentDatabaseRead(
+  reads: ReadonlyArray<readonly [unknown, ContentDatabaseResponse | undefined]>,
+) {
+  let largest: ContentDatabaseResponse | undefined;
+  for (const [, data] of reads) {
+    if (
+      canSeedContentDatabaseRead(data) &&
+      (!largest || data.items.length > largest.items.length)
+    ) {
+      largest = data;
+    }
+  }
+  return largest;
 }
 
 function firstContentDatabaseRows(
