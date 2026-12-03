@@ -1428,7 +1428,8 @@ describe("workspace provider OAuth", () => {
   });
 
   it("accepts explicit BigQuery read-only scopes without changing the default", () => {
-    const provider = getWorkspaceConnectionProvider("bigquery")!;
+    const provider = getWorkspaceConnectionProvider("bigquery");
+    if (!provider) throw new Error("BigQuery OAuth provider is missing");
     const base = {
       provider,
       clientId: "test-client",
