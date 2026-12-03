@@ -1,7 +1,4 @@
-import {
-  setAgentChatContextItem,
-  removeAgentChatContextItem,
-} from "@agent-native/core/client/agent-chat";
+import { registerBeforeAgentTurnFlush } from "@agent-native/core/client/navigation";
 import { reportWriteFailure } from "@agent-native/core/client/write-failure";
 import type { ReviewComment } from "@agent-native/core/review";
 import { type PromptComposerSubmitOptions } from "@agent-native/toolkit/app/chat/composer/index";
@@ -24,7 +21,6 @@ import { useState, useEffect, useCallback, useRef, useMemo } from "react";
 import { flushSync } from "react-dom";
 import { toast } from "sonner";
 
-import { type CodeWorkbenchActiveFile } from "@/components/design/code-workbench/CodeWorkbench";
 import type { CreatePrimitiveSpec } from "@/components/design/design-canvas/creation";
 import type { ScaleToolControls } from "@/components/design/edit-panel/scale-properties";
 import { isKeyboardShortcutsDialogTarget } from "@/components/design/KeyboardShortcutsDialog";
@@ -43,14 +39,18 @@ import {
 } from "@/components/design/ReviewCommentsPanel";
 import type { ElementSelectionIntent } from "@/components/design/types";
 import type { UploadedFile } from "@/components/editor/PromptDialog";
-import { type DrawAnnotation } from "@/components/visual-editor/DrawOverlay";
 import { createReviewActiveThreadReporter } from "@/components/visual-editor/review-active-thread-reporter";
 import { useReviewFocusRequest } from "@/hooks/use-review-focus-request";
 import {
   isDesignHotkeyEditableTarget,
   isNativeKeyboardActivationTarget,
 } from "@/hooks/useDesignHotkeys";
-import { sendToDesignAgentChat } from "@/lib/agent-chat";
+import {
+  isDesignHostChatEmbed,
+  sendDesignHostFollowUp,
+  sendToDesignAgentChat,
+} from "@/lib/agent-chat";
+import { isDefaultAgentMention } from "@/lib/review-agent/review-agent-models";
 import type { ReviewAgentController } from "@/lib/review-agent/use-review-agent-requests";
 import {
   buildReviewThreadAgentContext,
@@ -74,25 +74,28 @@ import {
   type PrimitiveCreatedHistorySelectionArgs,
 } from "../commands/primitive-created";
 import { runScaleSelection } from "../commands/scale-selection";
-import { runSendOverviewAnnotations } from "../commands/send-overview-annotations";
 import { runTweakPromptSubmit } from "../commands/tweak-prompt-submit";
 import {
   clearOverviewInteractTarget,
   getCreatedScreenNavigationPlan,
 } from "../created-screen-navigation";
 import { resolveUrlScreen } from "../derive/url-screen";
+import { pageHasWebMcpHost } from "../design-editor-shared";
 import {
   EMPTY_TEXT_CLEANUP_MAX_ATTEMPTS,
   EMPTY_TEXT_CLEANUP_RETRY_MS,
 } from "../editor-constants";
 import { buildSignInHrefForComment } from "../editor-helpers";
-import { runMirrorSelectionToAgentChat } from "../effects/mirror-selection-to-agent-chat";
 import {
+  flushPendingMirroredSelectionToAgentChat,
+  runMirrorSelectionToAgentChat,
+} from "../effects/mirror-selection-to-agent-chat";
+import {
+  flushPendingAgentSelectionContext,
   runPublishAgentSelectionContext,
   summarizeAgentSelectionScreens,
   type ScreenFrameTypeCache,
 } from "../effects/publish-agent-selection-context";
-import { loadDesignSystemGenerationContext } from "../generation-prompt-directives";
 import {
   captureContentUndoStackTop,
   captureYjsUndoHistoryUpdate,
@@ -101,6 +104,8 @@ import {
   type ContentUndoStackTop,
 } from "../history";
 import { resolveScreenTitle } from "../interact-routes";
+import { agentPanelAvailable, visibleLeftPanel } from "../left-panel-tabs";
+import { isCommentsPanelShown } from "../minimal-inspector";
 import { getScreenFrameOriginCanvas } from "../overview-camera";
 import { blurActiveDesignEditableTarget } from "../png-export-render";
 import {
@@ -195,10 +200,17 @@ export function useEditorToolsAndVectors({
     setHoveredElement,
     activeFileId,
     setActiveFileId,
+    hostOwnsChrome,
+    hostEmbeddedEditor,
+    isVisualEditSurface,
   } = editorCore;
   const {
     activeLeftPanel,
     setActiveLeftPanel,
+    commentsPanelOpen,
+    designLeftPanel,
+    minimalUi,
+    isMobileViewport,
     selectedLayerIdsState,
     setSelectedLayerIdsState,
     codeLayerOwnerByNodeIdRef,
@@ -209,7 +221,6 @@ export function useEditorToolsAndVectors({
     pendingOverviewLayerSelectionRef,
     pendingTextCreationHistoryRef,
     clearPendingOverviewLayerSelectionTimer,
-    motionDockOpen,
     activeBreakpointWidthState,
     activeBreakpointWidthStateRef,
     selectedLayerIdsStateRef,
@@ -227,7 +238,6 @@ export function useEditorToolsAndVectors({
     pendingPersistedSelectionWriteRef,
     persistedSelectionWriteTimerRef,
     designSelectionOwnerIdRef,
-    setDrawMode,
     setPinMode,
     pendingQuestions,
     design,
@@ -255,12 +265,11 @@ export function useEditorToolsAndVectors({
     remoteVisualEditPending,
   } = editorFilesAndSaving;
   const {
-    responsiveEditScope,
     activeFile,
     handleBreakpointBarSelect,
-    overviewCanvasZoom,
     interactDeviceName,
     interactDeviceSize,
+    interactFormat,
     interactTheme,
     setCameraCommand,
     cameraCommandNonceRef,
@@ -276,20 +285,15 @@ export function useEditorToolsAndVectors({
   const {
     selectedStateId,
     zoom,
-    canvasContainerRef,
     activeProjectionContent,
     selectedCodeLayerNode,
-    motionAutoKeyframeEnabled,
-    motionDockLiveState,
-    motionDurationMs,
-    motionPlayhead,
-    motionPlaybackMode,
-    motionTimelineId,
+    initialGenerationChromeLimited,
   } = editorLiveEditsAndPresence;
   const {
     applyLocalContentUpdate,
     applyFileContentUpdate,
     contentHistorySelectionAfterRef,
+    uiHidden,
   } = editorContentAndComponents;
 
   const [shapeTool, setShapeTool] = useState<ShapeTool>("rect");
@@ -325,8 +329,6 @@ export function useEditorToolsAndVectors({
   );
   const openedReviewHashRef = useRef<string | null>(null);
   const layersRevealedForFirstCreateRef = useRef(false);
-  const [activeCodeFile, setActiveCodeFile] =
-    useState<CodeWorkbenchActiveFile | null>(null);
   const pendingTextEditNodeIdRef = useRef<string | null>(null);
   const overviewPrimitiveHistoryByScreenRef = useRef(
     new Map<string, Map<string, { entry?: ContentUndoStackTop }>>(),
@@ -338,13 +340,6 @@ export function useEditorToolsAndVectors({
     settled: boolean;
   } | null>(null);
   const selectionRevisionRef = useRef(0);
-  const [overviewAnnotationResetSignal, setOverviewAnnotationResetSignal] =
-    useState(0);
-  const [focusedAnnotationResetSignal, setFocusedAnnotationResetSignal] =
-    useState(0);
-  const [overviewAnnotationSending, setOverviewAnnotationSending] =
-    useState(false);
-  const overviewAnnotationSendingRef = useRef(false);
   const signInToCommentHref = buildSignInHrefForComment();
 
   const selectedScreenIds = useMemo(
@@ -378,10 +373,48 @@ export function useEditorToolsAndVectors({
 
   const handleDispatchCommentToAgent = useCallback(
     (comment: ReviewComment) => {
-      if (!canEditDesign) return;
+      if (!canEditDesign || !id) return;
+      if (
+        isDesignHostChatEmbed() &&
+        comment.mentions.some(isDefaultAgentMention)
+      ) {
+        const threadComments = [
+          ...new Map(
+            [
+              ...reviewComments.filter(
+                (item) => item.threadId === comment.threadId,
+              ),
+              comment,
+            ].map((item) => [item.id, item]),
+          ).values(),
+        ];
+        const root =
+          threadComments.find((item) => item.parentCommentId === null) ??
+          comment;
+        const replies = threadComments.filter(
+          (item) => item.id !== root.id && item.parentCommentId !== null,
+        );
+        const prompt = comment.body.replace(/^\s*@agent\b\s*/i, "").trim();
+        void sendDesignHostFollowUp({
+          message: prompt || "Please review this comment on the design.", // i18n-ignore agent dispatch prompt
+          context: buildReviewThreadAgentContext({
+            designId: id,
+            root,
+            replies,
+          }),
+          submit: true,
+        }).then((result) => {
+          if (result.delivered === "unconfirmed") {
+            toast.message(t("review.agent.hostChatUnconfirmed"));
+          } else if (!result.delivered) {
+            toast.error(t("review.agent.startFailed"));
+          }
+        });
+        return;
+      }
       dispatchReviewFeedbackToAgent(comment);
     },
-    [canEditDesign, dispatchReviewFeedbackToAgent],
+    [canEditDesign, dispatchReviewFeedbackToAgent, id, reviewComments, t],
   );
 
   const handleSendReviewThreadToAgent = useCallback(
@@ -1258,7 +1291,6 @@ export function useEditorToolsAndVectors({
     flushSync(() => {
       setActiveTool("move");
       setMode("edit");
-      setDrawMode(false);
       setPinMode(false);
     });
   }, [canEditDesign]);
@@ -1272,7 +1304,6 @@ export function useEditorToolsAndVectors({
         setShapeTool(tool);
         if (viewModeRef.current === "single" && activeFile) {
           setMode("edit");
-          setDrawMode(false);
           setPinMode(false);
           setSelectedElement(null);
           return;
@@ -1280,7 +1311,6 @@ export function useEditorToolsAndVectors({
         viewModeRef.current = "overview";
         setViewMode("overview");
         setMode("edit");
-        setDrawMode(false);
         setPinMode(false);
         setSelectedElement(null);
       });
@@ -1594,54 +1624,6 @@ export function useEditorToolsAndVectors({
     ],
   );
 
-  const handleExitOverviewDrawMode = useCallback(() => {
-    setDrawMode(false);
-    setPinMode(false);
-    setActiveTool("move");
-    setMode("edit");
-    setOverviewAnnotationResetSignal((signal) => signal + 1);
-  }, []);
-
-  const handleExitFocusedDrawMode = useCallback(() => {
-    setDrawMode(false);
-    setPinMode(false);
-    setActiveTool("move");
-    setMode("edit");
-    setFocusedAnnotationResetSignal((signal) => signal + 1);
-  }, []);
-
-  const handleSendOverviewAnnotations = useCallback(
-    async (
-      annotations: DrawAnnotation[],
-      instruction: string,
-      canvasSize: { width: number; height: number },
-    ) =>
-      runSendOverviewAnnotations(
-        {
-          canvasContainerRef,
-          design,
-          handleExitOverviewDrawMode,
-          id,
-          overviewAnnotationSendingRef,
-          overviewCanvasZoom,
-          overviewScreens,
-          setOverviewAnnotationSending,
-          t,
-        },
-        annotations,
-        instruction,
-        canvasSize,
-      ),
-    [
-      design?.title,
-      handleExitOverviewDrawMode,
-      id,
-      overviewCanvasZoom,
-      overviewScreens,
-      t,
-    ],
-  );
-
   const handleTweakPromptSubmit = useCallback(
     (
       prompt: string,
@@ -1678,6 +1660,26 @@ export function useEditorToolsAndVectors({
     ],
   );
 
+  const canChatWithAgent =
+    canEditDesign && (isSignedIn || hostEmbeddedEditor || pageHasWebMcpHost());
+  const shownLeftPanel = visibleLeftPanel(
+    mode,
+    designLeftPanel,
+    agentPanelAvailable({
+      hostEmbeddedEditor,
+      isVisualEditSurface,
+      canChatWithAgent,
+    }),
+  );
+  const commentsPanelShown = isCommentsPanelShown({
+    commentsPanelOpen,
+    commentsAvailable: reviewCommentsPanelProps !== undefined,
+    hostOwnsChrome,
+    isMobileViewport,
+    uiHidden,
+    initialGenerationChromeLimited,
+    minimalUi,
+  });
   const selectionPublishFailedLabel = t("designEditor.selectionPublishFailed");
   const screenFrameTypeCacheRef = useRef<ScreenFrameTypeCache>(new Map());
   const agentSelectionScreens = useMemo(
@@ -1693,9 +1695,9 @@ export function useEditorToolsAndVectors({
     () =>
       runPublishAgentSelectionContext({
         activeBreakpointWidthState,
-        activeCodeFile,
         activeFile,
-        activeLeftPanel,
+        activeLeftPanel: shownLeftPanel,
+        commentsPanelShown,
         activeTool,
         design,
         designDataJson,
@@ -1708,22 +1710,15 @@ export function useEditorToolsAndVectors({
           width: interactDeviceSize.width,
           height: interactDeviceSize.height,
         },
+        interactFormat,
         interactTheme,
         isSignedIn,
         selectionPublishFailedLabel,
         mode,
-        motionAutoKeyframeEnabled,
-        motionDockOpen,
-        motionDockLiveState,
-        motionDurationMs,
-        motionPlayhead,
-        motionPlaybackMode,
-        motionTimelineId,
         pendingPersistedSelectionWriteRef,
         persistedSelectionContextRef,
         persistedSelectionStateRef,
         persistedSelectionWriteTimerRef,
-        responsiveEditScope,
         reviewThreadId: openReviewThreadId,
         screens: agentSelectionScreens,
         selectedElement,
@@ -1742,20 +1737,12 @@ export function useEditorToolsAndVectors({
       hoveredElement,
       mode,
       activeTool,
-      activeLeftPanel,
-      activeCodeFile,
+      shownLeftPanel,
+      commentsPanelShown,
       overviewSelectedScreenIds,
       viewMode,
       zoom,
-      motionDockOpen,
-      motionAutoKeyframeEnabled,
-      motionDockLiveState,
-      motionDurationMs,
-      motionPlayhead,
-      motionPlaybackMode,
-      motionTimelineId,
       activeBreakpointWidthState,
-      responsiveEditScope,
       designDataJson,
       layoutGrids,
       selectedStateId,
@@ -1765,6 +1752,7 @@ export function useEditorToolsAndVectors({
       interactDeviceName,
       interactDeviceSize.width,
       interactDeviceSize.height,
+      interactFormat,
       interactTheme,
     ],
   );
@@ -1773,6 +1761,41 @@ export function useEditorToolsAndVectors({
   const mirroredExcerptRef = useRef<string | null>(null);
   const sentSelectionIdRef = useRef<string | null>(null);
   const composerContextHasOurKeyRef = useRef(true);
+  const mirrorDebounceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(
+    null,
+  );
+  const pendingMirroredItemRef = useRef<{
+    key: string;
+    title: string;
+    context: string;
+    openSidebar: boolean;
+    focus: boolean;
+  } | null>(null);
+
+  useEffect(() => {
+    const unregister = registerBeforeAgentTurnFlush(() => {
+      flushPendingMirroredSelectionToAgentChat({
+        debounceTimerRef: mirrorDebounceTimerRef,
+        pendingItemRef: pendingMirroredItemRef,
+        composerContextHasOurKeyRef,
+      });
+      return flushPendingAgentSelectionContext({
+        pendingPersistedSelectionWriteRef,
+        persistedSelectionStateRef,
+        persistedSelectionContextRef,
+        persistedSelectionWriteTimerRef,
+        selectionPublishFailedLabel,
+      });
+    });
+    return () => {
+      unregister();
+      if (mirrorDebounceTimerRef.current !== null) {
+        globalThis.clearTimeout(mirrorDebounceTimerRef.current);
+        mirrorDebounceTimerRef.current = null;
+      }
+      pendingMirroredItemRef.current = null;
+    };
+  }, [selectionPublishFailedLabel]);
 
   useEffect(
     () =>
@@ -1788,6 +1811,9 @@ export function useEditorToolsAndVectors({
         selectedCodeLayerNode,
         selectedElement,
         sentSelectionIdRef,
+        excerptDebounceMs: 300,
+        debounceTimerRef: mirrorDebounceTimerRef,
+        pendingItemRef: pendingMirroredItemRef,
       }),
     [
       activeFile,
@@ -1800,53 +1826,6 @@ export function useEditorToolsAndVectors({
     ],
   );
 
-  useEffect(() => {
-    const key = "design:design-system";
-    if (!isSignedIn) return;
-    const designSystemId = design?.designSystemId;
-    if (!designSystemId) {
-      removeAgentChatContextItem(key);
-      return;
-    }
-
-    let cancelled = false;
-    void loadDesignSystemGenerationContext(designSystemId).then((context) => {
-      if (cancelled || !context.trim()) return;
-      setAgentChatContextItem({
-        key,
-        title: "Selected design system" /* i18n-ignore agent context label */,
-        context,
-        openSidebar: false,
-      });
-    });
-
-    return () => {
-      cancelled = true;
-      removeAgentChatContextItem(key);
-    };
-  }, [design?.designSystemId, isSignedIn]);
-  // PF8: rare, discrete interactions (add/activate a breakpoint) — not a
-  // per-frame gesture path. addBreakpointMutation/setActiveBreakpointMutation
-  // are useActionMutation(...) results (packages/core/src/client/use-action.ts),
-  // which return a fresh object every render (untyped passthrough of
-  // TanStack Query's useMutation with an inline mutationFn/onSuccess), so
-  // these deps still change every render — same as the ~24 other
-  // useCallback([...Mutation...]) call sites already in this file. Hoisting
-  // still centralizes the closure and keeps the JSX prop list declarative;
-  // full stabilization would require a latest-ref wrapper around
-  // useActionMutation itself, out of scope for a call-site-only fix.
-  // (handleBreakpointBarSelect itself now lives up near designBreakpoints'
-  // own declaration — see the comment there — so handleEscapeHotkey, which
-  // is defined earlier in this component than this line, can reference it.)
-  // BP-DEEP item 5 — Framer-style click-to-target: picking a BASE screen
-  // frame (a regular Screen, not one of its breakpoint sub-frames) always
-  // returns the active edit target to Base. This mirrors clicking the Base
-  // chip in BreakpointBar (handleBreakpointBarSelect(undefined)) so the two
-  // entry points ("click the frame" vs "click the chip") stay in sync
-  // instead of leaving activeBreakpointWidthState pointed at a breakpoint
-  // that's no longer the visibly-focused frame. Only resets when a
-  // breakpoint is ACTUALLY active, so plain screen-to-screen picking while
-  // already on Base doesn't fire a redundant mutation on every click.
   // PF8: onPick has no unstable deps (state setters + refs + a
   // zero-dep useCallback) — hoisting removes a fresh-arrow-per-render prop
   // on MultiScreenCanvas without changing behavior.
@@ -1942,17 +1921,15 @@ export function useEditorToolsAndVectors({
     runtimeStructureInsertRevisionRef,
     reviewFocusRequest,
     setOpenReviewThreadId,
-    activeCodeFile,
-    setActiveCodeFile,
     selectionRevisionRef,
-    overviewAnnotationResetSignal,
-    focusedAnnotationResetSignal,
-    overviewAnnotationSending,
     selectedScreenIds,
     canvasBackgroundRef,
     handleDispatchCommentToAgent,
     handleSendReviewThreadToAgent,
     reviewCommentsPanelProps,
+    canChatWithAgent,
+    shownLeftPanel,
+    commentsPanelShown,
     handleCreatePrimitive,
     handlePrimitiveCreated,
     handleOverviewCreatePrimitive,
@@ -1974,9 +1951,6 @@ export function useEditorToolsAndVectors({
     spacePanActive,
     shiftKeyHeldRef,
     scaleToolControls,
-    handleExitOverviewDrawMode,
-    handleExitFocusedDrawMode,
-    handleSendOverviewAnnotations,
     handleTweakPromptSubmit,
     handleOverviewScreenPick,
     handleOverviewScreenGestureSelect,

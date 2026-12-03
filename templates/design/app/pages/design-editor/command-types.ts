@@ -26,7 +26,16 @@ export type DesignCanvasEmbeddedFrame = {
 
 export type TextCommitStatus = "accepted" | "refused";
 
+export interface LocalhostSourceRevision {
+  designId: string;
+  connectionId: string;
+  path: string;
+  versionHash: string;
+}
+
 export interface LiveScreenSnapshot {
+  sourceRevision?: LocalhostSourceRevision;
+  sourceReadError?: string;
   url: string;
   html: string;
   status?: number;
@@ -121,8 +130,6 @@ export interface PatchProofState {
   createdAt: number;
 }
 
-export type ResponsiveEditScope = "cascade-smaller" | "only";
-
 export interface RetryablePrompt {
   prompt: string;
   files: UploadedFile[];
@@ -131,7 +138,6 @@ export interface RetryablePrompt {
   effort?: PromptComposerSubmitOptions["effort"];
   contextItems?: PromptComposerSubmitOptions["contextItems"];
   references?: PromptComposerSubmitOptions["references"];
-  designSystemId?: string | null;
   attempt?: number;
   autoRetry?: boolean;
   source?: string;

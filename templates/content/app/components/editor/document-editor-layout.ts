@@ -11,11 +11,12 @@ export const DOCUMENT_EDITOR_COLUMN_CONTAINER_CLASS_NAME = "@container/page";
 export function documentEditorTitleRegionClassName(
   hasDatabase: boolean,
   host: "page" | "preview" = "page",
+  fullWidth = false,
 ) {
   if (host === "preview") {
     return hasDatabase
-      ? "shrink-0 w-full max-w-none px-4 pb-2 pt-2 sm:px-6 sm:pt-6 group/title"
-      : "shrink-0 mx-auto w-full max-w-3xl px-4 pb-3 pt-2 @min-[40rem]/page:px-6 sm:pt-6 group/title";
+      ? "shrink-0 w-full max-w-none px-4 pb-2 pt-16 sm:px-6 sm:pt-8 group/title"
+      : "shrink-0 mx-auto w-full max-w-3xl px-4 pb-3 pt-16 @min-[40rem]/page:px-6 sm:pt-8 group/title";
   }
   if (hasDatabase) {
     return cn(
@@ -24,9 +25,16 @@ export function documentEditorTitleRegionClassName(
   }
 
   return cn(
-    "shrink-0 w-full max-w-3xl mx-auto px-4 pt-14 @min-[40rem]/page:px-8 @min-[48rem]/page:px-16 md:pt-16 group/title",
+    "shrink-0 w-full mx-auto px-4 pt-14 @min-[40rem]/page:px-8 @min-[48rem]/page:px-16 md:pt-16 group/title",
+    fullWidth ? "max-w-none" : "max-w-3xl",
     "pb-8",
   );
+}
+
+export function documentEditorIconRowClassName(
+  host: "page" | "preview" = "page",
+) {
+  return host === "preview" ? "mb-1 sm:min-h-8" : "mb-1";
 }
 
 // The size class sets the line height. The title textarea grows to its
@@ -45,9 +53,13 @@ export function documentEditorDatabaseRegionClassName() {
   return "shrink-0 min-w-0 w-full max-w-none px-4 pb-8 sm:px-8 lg:px-10";
 }
 
-export function documentEditorBodyClassName(host: "page" | "preview") {
+export function documentEditorBodyClassName(
+  host: "page" | "preview",
+  fullWidth = false,
+) {
   return cn(
-    "mx-auto w-full max-w-3xl flex-1 cursor-text px-4",
+    "mx-auto w-full flex-1 cursor-text px-4",
+    fullWidth && host === "page" ? "max-w-none" : "max-w-3xl",
     host === "preview"
       ? "pb-10 @min-[40rem]/page:px-6"
       : "pb-16 @min-[40rem]/page:px-8 @min-[48rem]/page:px-16",

@@ -1353,7 +1353,7 @@ export function useChatThreads(
               if (local.preview) next.preview = local.preview;
               if (local.title) next.title = local.title;
             }
-            if (local.scope && !server.scope) {
+            if (local.scope && newlyCreatedRef.current.has(server.id)) {
               next.scope = local.scope;
             }
             return next;
@@ -2131,6 +2131,13 @@ export function useChatThreads(
         };
         let saved = await putThread();
         if (saved.absent) {
+          if (
+            serverConfirmedThreadIdsRef.current.has(
+              serverConfirmedThreadKey(apiUrl, historyScopeKey, id),
+            )
+          ) {
+            return false;
+          }
           const created = await fetch(
             withChatThreadScope(`${apiUrl}/threads`, historyScope),
             {

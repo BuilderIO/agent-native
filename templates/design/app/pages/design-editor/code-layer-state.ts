@@ -310,7 +310,12 @@ export function previewCodeLayerTreeMove(
 
 const panelNodesByTree = new WeakMap<
   CodeLayerTreeNode[],
-  { locked: string; hidden: string; nodes: LayersPanelNode[] }
+  {
+    screenId: string | undefined;
+    locked: string;
+    hidden: string;
+    nodes: LayersPanelNode[];
+  }
 >();
 
 // Cached per layer tree, so an edit to one screen rebuilds only that screen's
@@ -319,15 +324,27 @@ export function cachedCodeLayerTreeToPanelNodes(
   tree: CodeLayerTreeNode[],
   lockedIds: Set<string>,
   hiddenIds: Set<string>,
+  screenId: string | undefined,
 ): LayersPanelNode[] {
   const locked = [...lockedIds].sort().join("\n");
   const hidden = [...hiddenIds].sort().join("\n");
   const cached = panelNodesByTree.get(tree);
-  if (cached && cached.locked === locked && cached.hidden === hidden) {
+  if (
+    cached &&
+    cached.screenId === screenId &&
+    cached.locked === locked &&
+    cached.hidden === hidden
+  ) {
     return cached.nodes;
   }
-  const nodes = codeLayerTreeToPanelNodes(tree, lockedIds, hiddenIds);
-  panelNodesByTree.set(tree, { locked, hidden, nodes });
+  const nodes = codeLayerTreeToPanelNodes(
+    tree,
+    lockedIds,
+    hiddenIds,
+    screenId !== undefined && lockedIds.has(screenId),
+    screenId !== undefined && hiddenIds.has(screenId),
+  );
+  panelNodesByTree.set(tree, { screenId, locked, hidden, nodes });
   return nodes;
 }
 
@@ -776,19 +793,46 @@ export function refreshedBoundingRectSize(
   };
 }
 
-function codeLayerNodeMatchesSourceId(
-  node: CodeLayerNode,
+const SOURCE_ID_DATA_ATTRIBUTES = [
+  "data-agent-native-node-id",
+  "data-code-layer-id",
+  "data-layer-id",
+  "data-builder-id",
+  "data-loc",
+] as const;
+
+function sourceIdsOf(node: CodeLayerNode): string[] {
+  return [
+    node.id,
+    node.attributes.id,
+    ...SOURCE_ID_DATA_ATTRIBUTES.map(
+      (attribute) => node.dataAttributes[attribute],
+    ),
+  ].filter((key): key is string => typeof key === "string" && !!key);
+}
+
+const sourceIdIndexByNodes = new WeakMap<
+  CodeLayerNode[],
+  Map<string, CodeLayerNode[]>
+>();
+
+function codeLayerNodesMatchingSourceId(
+  nodes: CodeLayerNode[],
   sourceId: string,
-): boolean {
-  return (
-    node.id === sourceId ||
-    node.dataAttributes["data-agent-native-node-id"] === sourceId ||
-    node.dataAttributes["data-code-layer-id"] === sourceId ||
-    node.dataAttributes["data-layer-id"] === sourceId ||
-    node.dataAttributes["data-builder-id"] === sourceId ||
-    node.dataAttributes["data-loc"] === sourceId ||
-    node.attributes.id === sourceId
-  );
+): CodeLayerNode[] {
+  let index = sourceIdIndexByNodes.get(nodes);
+  if (!index) {
+    index = new Map();
+    for (const node of nodes) {
+      for (const key of new Set(sourceIdsOf(node))) {
+        const bucket = index.get(key);
+        if (bucket) bucket.push(node);
+        else index.set(key, [node]);
+      }
+    }
+    sourceIdIndexByNodes.set(nodes, index);
+  }
+  return index.get(sourceId) ?? [];
 }
 
 export function codeLayerNodeMatchesBridgeTarget(
@@ -796,7 +840,7 @@ export function codeLayerNodeMatchesBridgeTarget(
   selector?: string,
   sourceId?: string,
 ): boolean {
-  if (sourceId && codeLayerNodeMatchesSourceId(node, sourceId)) return true;
+  if (sourceId && sourceIdsOf(node).includes(sourceId)) return true;
   return codeLayerSelectorMatches(node, selector);
 }
 
@@ -826,8 +870,9 @@ export function resolveCodeLayerTargetFromBridge(
   sourceId?: string,
 ): CodeLayerResolution {
   if (sourceId) {
-    const idMatches = projection.nodes.filter((node) =>
-      codeLayerNodeMatchesSourceId(node, sourceId),
+    const idMatches = codeLayerNodesMatchingSourceId(
+      projection.nodes,
+      sourceId,
     );
     if (idMatches.length === 1) {
       return { status: "resolved", node: idMatches[0]! };
@@ -1592,20 +1637,50 @@ export function removeEmptyGeneratedGroupWrappers(
   return next;
 }
 
-export function collectCodeLayerAncestors(
-  nodes: CodeLayerTreeNode[],
-  targetId: string,
-  ancestors: string[] = [],
-): string[] {
-  for (const node of nodes) {
-    if (node.id === targetId) return ancestors;
-    const match = collectCodeLayerAncestors(node.children, targetId, [
-      ...ancestors,
-      node.id,
-    ]);
-    if (match.length > 0) return match;
+interface CodeLayerAncestorLink {
+  id: string;
+  parent: CodeLayerAncestorLink | null;
+}
+
+const codeLayerAncestorLinksByTree = new WeakMap<
+  readonly CodeLayerTreeNode[],
+  Map<string, CodeLayerAncestorLink | null>
+>();
+
+function codeLayerAncestorLinks(tree: readonly CodeLayerTreeNode[]) {
+  let links = codeLayerAncestorLinksByTree.get(tree);
+  if (links) return links;
+  links = new Map<string, CodeLayerAncestorLink | null>();
+  const stack: Array<{
+    node: CodeLayerTreeNode;
+    parent: CodeLayerAncestorLink | null;
+  }> = [];
+  for (const node of [...tree].reverse()) stack.push({ node, parent: null });
+  for (let entry = stack.pop(); entry; entry = stack.pop()) {
+    const { node, parent } = entry;
+    if (!links.has(node.id)) links.set(node.id, parent);
+    const self = { id: node.id, parent };
+    for (const child of [...node.children].reverse()) {
+      stack.push({ node: child, parent: self });
+    }
   }
-  return [];
+  codeLayerAncestorLinksByTree.set(tree, links);
+  return links;
+}
+
+export function collectCodeLayerAncestors(
+  nodes: readonly CodeLayerTreeNode[],
+  targetId: string,
+): string[] {
+  const ancestors: string[] = [];
+  for (
+    let link = codeLayerAncestorLinks(nodes).get(targetId) ?? null;
+    link;
+    link = link.parent
+  ) {
+    ancestors.push(link.id);
+  }
+  return ancestors.reverse();
 }
 
 export function collectCodeLayerSubtreeDataNodeIds(

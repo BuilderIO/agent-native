@@ -3,7 +3,8 @@ import { useT } from "@agent-native/core/client/i18n";
 import { useFileUploadStatus } from "@agent-native/core/client/uploads";
 import { FileStorageSetupPopover } from "@agent-native/toolkit/app/chat/FileStorageSetupPopover";
 import { IconX } from "@tabler/icons-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -43,7 +44,6 @@ type UploadImageResult = {
 };
 
 let nextImageUploadRequestId = 0;
-let nextUnscopedImageUploadTargetId = 0;
 const imageUploadRequestsByTarget = new Map<
   string,
   { latestId: number; pendingIds: Set<number> }
@@ -80,8 +80,6 @@ const FIT_MODES: Array<{ mode: ImageFitMode; label: string }> = [
   { mode: "crop", label: "Crop" }, // i18n-ignore image fit mode
   { mode: "tile", label: "Tile" }, // i18n-ignore image fit mode
 ];
-
-// ─── CSS serialization ─────────────────────────────────────────────────────────
 
 /**
  * Escape a URL for embedding inside a double-quoted CSS url("...") token.
@@ -321,11 +319,8 @@ export function ImageFillControls({
   const latestOnChangeRef = useRef(onChange);
   const latestUploadTargetKeyRef = useRef(uploadTargetKey);
   const activeUploadRequestIdRef = useRef(0);
-  const fallbackUploadTargetKeyRef = useRef<string | null>(null);
+  const fallbackUploadTargetKey = useId();
   const unmountedRef = useRef(false);
-  if (!fallbackUploadTargetKeyRef.current) {
-    fallbackUploadTargetKeyRef.current = `unscoped-image-upload-${++nextUnscopedImageUploadTargetId}`;
-  }
   latestValueRef.current = value;
   latestOnChangeRef.current = onChange;
   latestUploadTargetKeyRef.current = uploadTargetKey;
@@ -343,10 +338,22 @@ export function ImageFillControls({
     setUrlDraft(value.url);
   }, [focused, value.url]);
 
+  const currentUploadTargetKey = () =>
+    latestUploadTargetKeyRef.current ?? fallbackUploadTargetKey;
+
+  const changeImageSource = (next: ImageFillValue) => {
+    imageUploadRequestsByTarget.delete(currentUploadTargetKey());
+    setUploadingImage(false);
+    setUploadError(null);
+    urlDraftRef.current = next.url;
+    setUrlDraft(next.url);
+    onChange(next);
+  };
+
   const commitUrl = () => {
     const url = urlDraftRef.current.trim();
     if (url === value.url) return;
-    onChange({ ...value, url });
+    changeImageSource({ ...value, url });
   };
 
   const requestImageUpload = () => {
@@ -360,8 +367,7 @@ export function ImageFillControls({
     const file = input.files?.[0];
     if (!file || !canUploadImages) return;
     input.value = "";
-    const uploadTargetKey =
-      latestUploadTargetKeyRef.current ?? fallbackUploadTargetKeyRef.current!;
+    const uploadTargetKey = currentUploadTargetKey();
     const uploadRequestId = beginImageUpload(uploadTargetKey);
     activeUploadRequestIdRef.current = uploadRequestId;
     const onChangeAtStart = latestOnChangeRef.current;
@@ -369,8 +375,17 @@ export function ImageFillControls({
     const isCurrentLocalUpload = () =>
       !unmountedRef.current &&
       activeUploadRequestIdRef.current === uploadRequestId &&
-      (latestUploadTargetKeyRef.current ??
-        fallbackUploadTargetKeyRef.current) === uploadTargetKey;
+      currentUploadTargetKey() === uploadTargetKey;
+    const reportFailure = (message: string) => {
+      if (!isLatestImageUpload(uploadTargetKey, uploadRequestId)) return;
+      if (isCurrentLocalUpload()) {
+        setUploadError(message);
+        return;
+      }
+      toast.error(t("designEditor.import.errors.uploadFailed"), {
+        description: message,
+      });
+    };
     setUploadingImage(true);
     setUploadError(null);
     try {
@@ -398,25 +413,15 @@ export function ImageFillControls({
           );
         }
       } else {
-        if (
-          isCurrentLocalUpload() &&
-          isLatestImageUpload(uploadTargetKey, uploadRequestId)
-        ) {
-          setUploadError(
-            result.error ||
-              "File storage is not configured. Connect an upload provider before using local images.",
-          );
-        }
-      }
-    } catch (error) {
-      if (
-        isCurrentLocalUpload() &&
-        isLatestImageUpload(uploadTargetKey, uploadRequestId)
-      ) {
-        setUploadError(
-          error instanceof Error ? error.message : t("common.genericError"),
+        reportFailure(
+          result.error ||
+            "File storage is not configured. Connect an upload provider before using local images.",
         );
       }
+    } catch (error) {
+      reportFailure(
+        error instanceof Error ? error.message : t("common.genericError"),
+      );
     } finally {
       finishImageUpload(uploadTargetKey, uploadRequestId);
       if (isCurrentLocalUpload()) {
@@ -427,7 +432,6 @@ export function ImageFillControls({
 
   return (
     <div className={cn("space-y-2 px-3 py-3", className)}>
-      {/* ── Preview ───────────────────────────────────────────────────────── */}
       <div
         className="relative h-40 w-full overflow-hidden rounded-md border border-border/60"
         style={{
@@ -453,10 +457,7 @@ export function ImageFillControls({
                 type="button"
                 aria-label={"Remove image" /* i18n-ignore */}
                 disabled={disabled}
-                onClick={() => {
-                  setUrlDraft("");
-                  onChange({ ...value, url: "" });
-                }}
+                onClick={() => changeImageSource({ ...value, url: "" })}
                 className="absolute right-1 top-1 flex size-5 items-center justify-center rounded bg-black/50 text-white hover:bg-black/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <IconX className="size-3" />
@@ -467,7 +468,6 @@ export function ImageFillControls({
         )}
       </div>
 
-      {/* ── Image URL ─────────────────────────────────────────────────────── */}
       <Input
         value={urlDraft}
         disabled={disabled}
@@ -493,7 +493,6 @@ export function ImageFillControls({
         }}
       />
 
-      {/* ── Choose image, Fit ─────────────────────────────────────────────── */}
       <div className="grid grid-cols-[minmax(0,1fr)_6.5rem] items-center gap-2">
         <Button
           type="button"
@@ -506,11 +505,15 @@ export function ImageFillControls({
         </Button>
         <Select
           value={value.fit}
-          onValueChange={(v) =>
-            onChange(
-              mergeImageFitDraft(value, urlDraftRef.current, v as ImageFitMode),
-            )
-          }
+          onValueChange={(v) => {
+            const next = mergeImageFitDraft(
+              value,
+              urlDraftRef.current,
+              v as ImageFitMode,
+            );
+            if (next.url === value.url) onChange(next);
+            else changeImageSource(next);
+          }}
           disabled={disabled}
         >
           <SelectTrigger

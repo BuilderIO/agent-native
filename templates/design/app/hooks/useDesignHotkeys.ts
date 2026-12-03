@@ -18,7 +18,6 @@ export type DesignHotkeyTool =
   | "pen"
   | "hand"
   | "comment"
-  | "draw"
   | "scale";
 
 export type DesignHotkeyDirection = "up" | "right" | "down" | "left";
@@ -72,7 +71,9 @@ export type DesignHotkeyToolHandler = (
 export type DesignHotkeyNudgeHandler = (
   details: DesignHotkeyNudgeDetails,
 ) => void;
-export type DesignHotkeyTabHandler = (details: DesignHotkeyTabDetails) => void;
+export type DesignHotkeyTabHandler = (
+  details: DesignHotkeyTabDetails,
+) => boolean | void;
 export type DesignHotkeyOpacityHandler = (
   details: DesignHotkeyOpacityDetails,
 ) => void;
@@ -101,7 +102,6 @@ export interface UseDesignHotkeysProps {
   onPenTool?: DesignHotkeyHandler;
   onHandTool?: DesignHotkeyHandler;
   onCommentTool?: DesignHotkeyHandler;
-  onDrawTool?: DesignHotkeyHandler;
   onScaleTool?: DesignHotkeyHandler;
   onCopy?: DesignHotkeyHandler;
   onCopyAsPng?: DesignHotkeyHandler;
@@ -193,7 +193,6 @@ const SHIFT_TOOL_SHORTCUTS: Record<
   { tool: DesignHotkeyTool; handler: keyof UseDesignHotkeysProps }
 > = {
   l: { tool: "arrow", handler: "onArrowTool" },
-  y: { tool: "draw", handler: "onDrawTool" },
 };
 
 export function isDesignHotkeyEditableTarget(target: EventTarget | null) {
@@ -237,7 +236,7 @@ export function isDesignHotkeyBlockedByOpenLayer(target: EventTarget | null) {
   }
   const targetElement = target instanceof Element ? target : null;
   const layer = targetElement?.closest(
-    '[role="menu"], [role="listbox"], [role="dialog"], [data-radix-popper-content-wrapper]',
+    '[role="menu"], [role="listbox"], [role="dialog"], [role="alertdialog"], [data-radix-popper-content-wrapper]',
   );
   if (
     layer &&
@@ -253,6 +252,7 @@ export function isDesignHotkeyBlockedByOpenLayer(target: EventTarget | null) {
         '[role="menu"][data-state="open"]:not([aria-hidden="true"]):not([hidden])',
         '[role="listbox"][data-state="open"]:not([aria-hidden="true"]):not([hidden])',
         '[role="dialog"][data-state="open"]:not([aria-hidden="true"]):not([hidden])',
+        '[role="alertdialog"][data-state="open"]:not([aria-hidden="true"]):not([hidden])',
         '[data-radix-popper-content-wrapper] [data-state="open"]',
       ].join(","),
     ),
@@ -320,6 +320,7 @@ function isFocusableChromeTarget(target: EventTarget | null) {
   if (target === document.body || target === document.documentElement) {
     return false;
   }
+  if (target.matches('[data-hotkeys-scope="canvas"]')) return false;
   if (target.closest("[data-layer-row-button]")) return false;
   return Boolean(
     target.closest(
@@ -628,7 +629,13 @@ export function handleDesignHotkey(
     return runSharedCanvasCommand();
   }
 
-  if (event.key === "Escape") return run(props.onEscape);
+  if (event.key === "Escape") {
+    if (cancelActiveScrubInputs()) {
+      prevent();
+      return true;
+    }
+    return run(props.onEscape);
+  }
   if (event.key === "Enter") {
     if (
       isNativeKeyboardActivationTarget(event.target) &&
@@ -656,8 +663,9 @@ export function handleDesignHotkey(
     !isFocusableChromeTarget(event.target) &&
     !isDesignHotkeyEditableTarget(document.activeElement)
   ) {
+    if (props.onTab({ ...details, backwards: event.shiftKey }) === false)
+      return false;
     prevent();
-    props.onTab({ ...details, backwards: event.shiftKey });
     return true;
   }
   if ((event.key === "Delete" || event.key === "Backspace") && !primary) {

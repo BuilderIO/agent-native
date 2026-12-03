@@ -6,12 +6,16 @@ import {
 import { useT } from "@agent-native/core/client/i18n";
 import { useReviewComments } from "@agent-native/core/client/review";
 import { buildSignInReturnHref } from "@agent-native/core/client/sign-in-return";
-import { normalizeDocumentTitle } from "@agent-native/core/shared";
+import {
+  injectDocumentMarkup,
+  normalizeDocumentTitle,
+} from "@agent-native/core/shared";
 import {
   buildReviewThreads,
   type ReviewThread,
 } from "@agent-native/toolkit/app/review";
 import { ReviewStatusBadge } from "@agent-native/toolkit/app/review";
+import { isOverviewScreenFile } from "@shared/design-files";
 import { readDesignReviewSummary } from "@shared/review-summary";
 import { IconMessageCircle } from "@tabler/icons-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -24,6 +28,7 @@ import {
 } from "react-router";
 
 import { appendHitTestResponder } from "@/components/design/design-canvas/hit-test";
+import { INTERACT_LINKS_BRIDGE_SCRIPT } from "@/components/design/design-canvas/interact-document";
 import {
   connectNativePreviewSurface,
   nativePreviewSurfaceDocumentKey,
@@ -36,6 +41,7 @@ import {
 import { reviewThreadIdFromHash } from "@/components/design/review-link";
 import { ReviewCommentsPanel } from "@/components/design/ReviewCommentsPanel";
 import { useNativeShaderApprovals } from "@/components/design/use-native-shader-approvals";
+import { DesignAccessState } from "@/components/DesignAccessState";
 import { QueryErrorState } from "@/components/QueryErrorState";
 import { Button } from "@/components/ui/button";
 import {
@@ -54,7 +60,11 @@ import { prettyScreenName } from "@/lib/screen-names";
 
 import { withLocalRuntimes } from "../components/design/design-canvas/local-runtime";
 import {
+  isPresentControlKey,
+  PRESENT_KEY_FORWARDER_SCRIPT,
+  readPresentForwardedKey,
   resolvePresentEscapeAction,
+  resolvePresentLinkTarget,
   shouldBlockPresentPageNavigation,
 } from "./present-review-state";
 
@@ -91,6 +101,7 @@ export default function Present() {
 
   const {
     data: design,
+    error,
     isLoading,
     isError,
     isFetching,
@@ -110,7 +121,10 @@ export default function Present() {
     };
   }, [design]);
 
-  const files: DesignFile[] = design?.files ?? [];
+  const files = useMemo<DesignFile[]>(
+    () => (design?.files ?? []).filter(isOverviewScreenFile),
+    [design?.files],
+  );
   const activeFile = files[currentPage] ?? files[0];
   const reviewQuery = useReviewComments(
     {
@@ -144,7 +158,12 @@ export default function Present() {
   const previewDocument = useMemo(
     () =>
       preparePrivateReplayScreenshotPreviewDocument(
-        withLocalRuntimes(reviewableContent),
+        withLocalRuntimes(
+          injectDocumentMarkup(
+            reviewableContent,
+            PRESENT_KEY_FORWARDER_SCRIPT + INTERACT_LINKS_BRIDGE_SCRIPT,
+          ),
+        ),
         { designId: id },
       ),
     [id, reviewableContent],
@@ -267,7 +286,7 @@ export default function Present() {
       }
       if (shouldBlockPresentPageNavigation({ commentsOpen, commentMode }))
         return;
-      if (files.length <= 1) return;
+      if (files.length <= 1 || isPresentControlKey(e.key, e.target)) return;
       if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === " ") {
         e.preventDefault();
         setCurrentPage((p) => Math.min(p + 1, files.length - 1));
@@ -281,9 +300,24 @@ export default function Present() {
   );
 
   useEffect(() => {
+    const handleFrameMessage = (event: MessageEvent) => {
+      const frame = previewFrameRef.current;
+      if (!frame || event.source !== frame.contentWindow) return;
+      const key = readPresentForwardedKey(event.data);
+      if (key) handleKeyDown(new KeyboardEvent("keydown", { key }));
+      const linked = resolvePresentLinkTarget(
+        files.map((file) => file.filename),
+        event.data,
+      );
+      if (linked !== null) setCurrentPage(linked);
+    };
     document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [handleKeyDown]);
+    window.addEventListener("message", handleFrameMessage);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("message", handleFrameMessage);
+    };
+  }, [files, handleKeyDown]);
 
   if (!id) {
     void navigate("/");
@@ -295,6 +329,16 @@ export default function Present() {
       <div className="h-screen w-screen bg-black flex items-center justify-center p-10">
         <Skeleton className="h-full w-full max-w-5xl rounded-xl bg-white/5" />
       </div>
+    );
+  }
+
+  if (isError && (error as { status?: unknown } | null)?.status === 404) {
+    return (
+      <DesignAccessState
+        signInHref={signInHref}
+        onRequestAccess={() => {}}
+        onRetryAccessCheck={() => void refetch()}
+      />
     );
   }
 
@@ -427,12 +471,14 @@ export default function Present() {
         </>
       ) : null}
 
-      {/* Page indicator */}
       {files.length > 1 && (
         <div className="fixed bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-black/80 rounded-full px-3 py-1.5">
-          {files.map((_, i) => (
+          {reviewScreens.map((screen, i) => (
             <button
-              key={i}
+              key={screen.id}
+              type="button"
+              aria-label={screen.name}
+              aria-current={i === currentPage ? "page" : undefined}
               onClick={() => setCurrentPage(i)}
               className={`w-2 h-2 rounded-full cursor-pointer ${
                 i === currentPage ? "bg-white" : "bg-white/30"
@@ -442,9 +488,8 @@ export default function Present() {
         </div>
       )}
 
-      {/* Exit hint */}
       {!reviewEmbed ? (
-        <div className="fixed left-4 top-4 text-xs text-foreground/20">
+        <div className="pointer-events-none fixed left-4 top-4 rounded-full bg-foreground/60 px-2.5 py-1 text-xs text-background">
           {t("pages.presentExitHint")}
         </div>
       ) : null}

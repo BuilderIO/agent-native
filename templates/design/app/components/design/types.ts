@@ -250,6 +250,7 @@ export interface ElementInfo {
   };
   parentLayout?: {
     display?: string;
+    direction?: string;
     flexDirection?: string;
     alignItems?: string;
     justifyContent?: string;
@@ -277,6 +278,7 @@ export interface TextEditingState {
   selector?: string;
   sourceId?: string;
   hasRange?: boolean;
+  dirty?: boolean;
   computedStyles?: Record<string, string>;
   inlineStyles?: Record<string, string>;
   rect?: { width: number; height: number };
@@ -342,14 +344,3 @@ export interface ViewportTab {
 export const ZOOM_PRESETS = [50, 75, 100, 125, 150, 200] as const;
 
 export type ZoomPreset = (typeof ZOOM_PRESETS)[number];
-
-export interface DrawAnnotation {
-  id: string;
-  type: "path" | "text";
-  pathData?: string;
-  text?: string;
-  position: { x: number; y: number };
-  color: string;
-  lineWidth: number;
-  elementContext?: ElementInfo;
-}

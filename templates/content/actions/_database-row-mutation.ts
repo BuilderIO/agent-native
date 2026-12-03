@@ -13,6 +13,11 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import {
+  announceContentRecordsCreated,
+  contentRecordOrigin,
+  type ContentRecordOriginContext,
+} from "../server/lib/content-record-events.js";
+import {
   documentCreationAttribution,
   documentEditAttribution,
   requireDocumentRequestActor,
@@ -20,6 +25,7 @@ import {
 import { syncPrivateMediaReferences } from "../server/lib/private-media-references.js";
 import type {
   ContentDatabaseMutationContract,
+  ContentDatabaseReceiptReplay,
   ContentDatabaseRowMutationReceipt,
   ContentDatabaseRowMutationResult,
   ContentDatabaseRowPatchBatchResult,
@@ -36,7 +42,11 @@ import {
   type DocumentPropertyType,
   type DocumentPropertyValue,
 } from "../shared/properties.js";
-import { contentDatabaseSourceManagedPropertyIds } from "../shared/source-field-policy.js";
+import {
+  contentDatabaseSourceManagedPropertyIds,
+  contentDatabaseSourceWritebackPropertyIds,
+  contentDatabaseSourceWritebackValueError,
+} from "../shared/source-field-policy.js";
 import {
   lockContentDatabaseMutation,
   touchContentDatabase,
@@ -54,6 +64,8 @@ import {
 import { assertAgentsMayEditPageText } from "./_document-agent-lock.js";
 import {
   assertCollectionAcceptsNewRows,
+  assertLocalFolderAllowsPageEdit,
+  assertLocalFolderAllowsPagesEdit,
   assertSourceAllowsPageEdit,
 } from "./_document-source.js";
 import {
@@ -74,7 +86,11 @@ import {
   unguardablePropertyIds,
   type PropertyGenerations,
 } from "./_property-generations.js";
-import { nanoid } from "./_property-utils.js";
+import {
+  nanoid,
+  sourceAllowsValueEdit,
+  sourceSavesValueEdits,
+} from "./_property-utils.js";
 import { lockDocumentRows } from "./_row-lock-order.js";
 
 const databaseMutationAuthorityScopeSchema = z.discriminatedUnion("kind", [
@@ -96,7 +112,7 @@ export const databaseMutationTargetInputSchema = z.object({
   authorityScope: databaseMutationAuthorityScopeSchema
     .optional()
     .describe(
-      "Optional legacy assertion only. Agents must omit it; the authenticated server derives authority from the selected collection.",
+      "Optional. Copy it unchanged from the read that returned this target, or leave it out: the server derives authority from the collection and refuses a scope that is not the collection's own.",
     ),
   spaceId: z
     .string()
@@ -185,6 +201,7 @@ export interface MutationContext {
   databaseDocument: typeof schema.documents.$inferSelect;
   definitions: DefinitionRow[];
   sourceManagedPropertyIds: Set<string>;
+  sourceWritebackPropertyIds: Set<string>;
   schemaRevision: string;
 }
 
@@ -292,6 +309,20 @@ function conflict(
   throw new ActionContractError(message, { errorCode, details });
 }
 
+export const CLOSED_KEY_OPERATION = "closed-key";
+
+export function assertReceiptKeyOpen(
+  stored: { operation: string },
+  idempotencyKey: string,
+): void {
+  if (stored.operation !== CLOSED_KEY_OPERATION) return;
+  conflict(
+    "IDEMPOTENCY_KEY_CLOSED",
+    "This idempotency key was closed because a script's write sent with it could not be confirmed. Nothing was written with it; send the change again with a new idempotency key.",
+    { idempotencyKey },
+  );
+}
+
 function invalidProperty(
   definition: Pick<DefinitionRow, "id" | "name" | "type">,
   reason: string,
@@ -311,10 +342,15 @@ function invalidProperty(
   );
 }
 
+type SourcePropertySets = Pick<
+  MutationContext,
+  "sourceManagedPropertyIds" | "sourceWritebackPropertyIds"
+>;
+
 function schemaPayload(
   database: DatabaseRow,
   definitions: DefinitionRow[],
-  sourceManagedPropertyIds: Set<string>,
+  sets: SourcePropertySets,
 ) {
   return {
     naturalKeyPropertyId: database.naturalKeyPropertyId,
@@ -327,7 +363,10 @@ function schemaPayload(
         systemRole: definition.systemRole,
         visibility: definition.visibility,
         options: parsePropertyOptions(definition.optionsJson),
-        sourceManaged: sourceManagedPropertyIds.has(definition.id),
+        sourceManaged: sets.sourceManagedPropertyIds.has(definition.id),
+        ...(sourceSavesValueEdits(sets, definition.id, definition.type)
+          ? { sourceWriteback: true }
+          : {}),
       }))
       .sort((left, right) => left.id.localeCompare(right.id)),
   };
@@ -336,9 +375,9 @@ function schemaPayload(
 function schemaRevisionFor(
   database: DatabaseRow,
   definitions: DefinitionRow[],
-  sourceManagedPropertyIds: Set<string>,
+  sets: SourcePropertySets,
 ) {
-  return digest(schemaPayload(database, definitions, sourceManagedPropertyIds));
+  return digest(schemaPayload(database, definitions, sets));
 }
 
 function acceptedShape(type: DocumentPropertyType): string {
@@ -381,6 +420,7 @@ export type LoadedDatabaseSchema = {
   database: DatabaseRow;
   definitions: DefinitionRow[];
   sourceManagedPropertyIds: Set<string>;
+  sourceWritebackPropertyIds: Set<string>;
 };
 
 export async function loadContext(
@@ -467,11 +507,8 @@ export async function loadContext(
       databaseDocument,
       definitions: loaded.definitions,
       sourceManagedPropertyIds: loaded.sourceManagedPropertyIds,
-      schemaRevision: schemaRevisionFor(
-        database,
-        loaded.definitions,
-        loaded.sourceManagedPropertyIds,
-      ),
+      sourceWritebackPropertyIds: loaded.sourceWritebackPropertyIds,
+      schemaRevision: schemaRevisionFor(database, loaded.definitions, loaded),
     };
   }
   const definitions = await db
@@ -483,6 +520,11 @@ export async function loadContext(
       propertyId: schema.contentDatabaseSourceFields.propertyId,
       writeOwner: schema.contentDatabaseSourceFields.writeOwner,
       readOnly: schema.contentDatabaseSourceFields.readOnly,
+      mappingType: schema.contentDatabaseSourceFields.mappingType,
+      sourceFieldKey: schema.contentDatabaseSourceFields.sourceFieldKey,
+      sourceType: schema.contentDatabaseSources.sourceType,
+      sourceTable: schema.contentDatabaseSources.sourceTable,
+      sourceMetadataJson: schema.contentDatabaseSources.metadataJson,
     })
     .from(schema.contentDatabaseSourceFields)
     .innerJoin(
@@ -493,18 +535,18 @@ export async function loadContext(
       ),
     )
     .where(eq(schema.contentDatabaseSources.databaseId, database.id));
-  const sourceManagedPropertyIds =
-    contentDatabaseSourceManagedPropertyIds(sourceFields);
+  const sets: SourcePropertySets = {
+    sourceManagedPropertyIds:
+      contentDatabaseSourceManagedPropertyIds(sourceFields),
+    sourceWritebackPropertyIds:
+      contentDatabaseSourceWritebackPropertyIds(sourceFields),
+  };
   return {
     database,
     databaseDocument,
     definitions,
-    sourceManagedPropertyIds,
-    schemaRevision: schemaRevisionFor(
-      database,
-      definitions,
-      sourceManagedPropertyIds,
-    ),
+    ...sets,
+    schemaRevision: schemaRevisionFor(database, definitions, sets),
   };
 }
 
@@ -542,7 +584,7 @@ export async function getDatabaseMutationContract(
         );
         const writable =
           !definition.systemRole &&
-          !sourceManaged &&
+          sourceAllowsValueEdit(context, definition.id, type) &&
           type !== "relation" &&
           !isComputedPropertyType(type) &&
           !isBlocksPropertyType(type);
@@ -629,7 +671,7 @@ function strictDate(
   };
 }
 
-async function strictValue(
+export async function strictValue(
   definition: DefinitionRow,
   value: unknown,
 ): Promise<DocumentPropertyValue> {
@@ -737,7 +779,7 @@ async function normalizePatch(
     const type = definition.type as DocumentPropertyType;
     if (
       definition.systemRole ||
-      context.sourceManagedPropertyIds.has(propertyId) ||
+      !sourceAllowsValueEdit(context, propertyId, type) ||
       type === "relation" ||
       isComputedPropertyType(type) ||
       isBlocksPropertyType(type)
@@ -751,10 +793,16 @@ async function normalizePatch(
         },
       );
     }
-    normalized.set(
-      propertyId,
-      serializePropertyValue(await strictValue(definition, input)),
-    );
+    const value = await strictValue(definition, input);
+    const writebackReason = context.sourceWritebackPropertyIds.has(propertyId)
+      ? contentDatabaseSourceWritebackValueError(
+          type,
+          value,
+          parsePropertyOptions(definition.optionsJson).options,
+        )
+      : null;
+    if (writebackReason) invalidProperty(definition, writebackReason);
+    normalized.set(propertyId, serializePropertyValue(value));
     if (
       propertyId === context.database.naturalKeyPropertyId &&
       (typeof input !== "string" || !input.trim())
@@ -765,9 +813,14 @@ async function normalizePatch(
   return normalized;
 }
 
-async function ensureNaturalKeyClaim(
+export async function ensureNaturalKeyClaim(
   db: Db,
-  context: MutationContext,
+  context: {
+    database: Pick<
+      DatabaseRow,
+      "id" | "naturalKeyPropertyId" | "ownerEmail" | "orgId"
+    >;
+  },
   args: {
     itemId: string;
     documentId: string;
@@ -1178,6 +1231,7 @@ async function replayReceipt(
       ),
     );
   if (!stored) return null;
+  assertReceiptKeyOpen(stored, idempotencyKey);
   if (!expectedPayloadDigests.includes(stored.payloadDigest)) {
     conflict(
       "IDEMPOTENCY_KEY_REUSED",
@@ -1205,7 +1259,19 @@ async function replayReceipt(
     receipt: {
       ...parsed.receipt,
       idempotency: { ...parsed.receipt.idempotency, result: "replayed" },
+      replay: replayedReceiptNote(context.database.id, stored.createdAt),
     },
+  };
+}
+
+function replayedReceiptNote(
+  databaseId: string,
+  recordedAt: string,
+): ContentDatabaseReceiptReplay {
+  return {
+    readback: "historical",
+    recordedAt,
+    freshRead: { action: "get-content-database", databaseId },
   };
 }
 
@@ -1414,6 +1480,7 @@ async function writeRowTitle(
   args: { title: string; expectedRowRevision: string },
 ) {
   assertSourceAllowsPageEdit(before.document);
+  await assertLocalFolderAllowsPageEdit(before.document, "edit", tx);
   const [updatedDocument] = await tx
     .update(schema.documents)
     .set({
@@ -1600,8 +1667,33 @@ async function updateInsideTransaction(
   };
 }
 
+async function announceCreatedRow(
+  context: MutationContext,
+  result: ContentDatabaseRowMutationResult,
+  ctx: ContentRecordOriginContext | undefined,
+) {
+  const { receipt } = result;
+  if (
+    receipt.outcome !== "created" ||
+    receipt.idempotency.result !== "applied"
+  ) {
+    return;
+  }
+  await announceContentRecordsCreated(
+    [
+      {
+        database: context.database,
+        itemId: receipt.row.itemId,
+        documentId: receipt.row.documentId,
+      },
+    ],
+    contentRecordOrigin(ctx, "direct"),
+  );
+}
+
 export async function createDatabaseRow(
   input: CreateDatabaseRowMutationInput,
+  ctx?: ContentRecordOriginContext,
 ): Promise<ContentDatabaseRowMutationResult> {
   const initial = await loadContext(input.target, "editor");
   const inputDigest = databaseMutationPayloadDigest("create", input);
@@ -1676,6 +1768,7 @@ export async function createDatabaseRow(
       return built;
     });
   });
+  await announceCreatedRow(initial, result, ctx);
   return result;
 }
 
@@ -2014,6 +2107,7 @@ export async function upsertDatabaseRow(
       return built;
     });
   });
+  await announceCreatedRow(initial, result, ctx);
   return result;
 }
 
@@ -2376,6 +2470,7 @@ async function replayRowPatchReceipt(
       ),
     );
   if (!stored) return null;
+  assertReceiptKeyOpen(stored, idempotencyKey);
   if (
     stored.operation !== ROW_PATCH_RECEIPT_OPERATION ||
     stored.payloadDigest !== payloadDigest
@@ -2408,9 +2503,157 @@ async function replayRowPatchReceipt(
     receipt: {
       ...parsed.receipt,
       idempotency: { ...parsed.receipt.idempotency, result: "replayed" },
+      replay: replayedReceiptNote(context.database.id, stored.createdAt),
       rows: ordered as ContentDatabaseRowPatchReceipt[],
     },
   };
+}
+
+export interface RowPatchReceiptLocator {
+  scope: string;
+  idempotencyKey: string;
+  payloadDigest: string;
+}
+
+export type RowPatchReconcileResult =
+  | { status: "committed"; receipt: { receiptId: string } }
+  | { status: "absent" };
+
+export type RowPatchFenceResult =
+  | { status: "committed"; receipt: { receiptId: string } }
+  | { status: "fenced" };
+
+export function rowPatchReceiptLocator(
+  input: PatchDatabaseRowsMutationInput,
+): RowPatchReceiptLocator {
+  return {
+    scope: input.target.databaseId,
+    idempotencyKey: input.idempotencyKey,
+    payloadDigest: rowPatchPayloadDigest(
+      input,
+      canonicalRowPatches(input.rows),
+    ),
+  };
+}
+
+async function locatorCollection(
+  locator: RowPatchReceiptLocator,
+  role: "viewer" | "editor",
+): Promise<DatabaseRow> {
+  const found = await getDb()
+    .select()
+    .from(schema.contentDatabases)
+    .where(
+      and(
+        eq(schema.contentDatabases.id, locator.scope),
+        isNull(schema.contentDatabases.deletedAt),
+      ),
+    );
+  const database = found.find((row) => row.id === locator.scope);
+  if (!database) {
+    throw new ActionContractError("Content database not found.", {
+      errorCode: "DATABASE_NOT_FOUND",
+      statusCode: 404,
+    });
+  }
+  await assertAccess("document", database.documentId, role);
+  return database;
+}
+
+async function locatorRecord(
+  locator: RowPatchReceiptLocator,
+): Promise<{ id: string; operation: string } | undefined> {
+  const found = await getDb()
+    .select({
+      id: schema.contentDatabaseRowMutationReceipts.id,
+      operation: schema.contentDatabaseRowMutationReceipts.operation,
+      idempotencyKey: schema.contentDatabaseRowMutationReceipts.idempotencyKey,
+      payloadDigest: schema.contentDatabaseRowMutationReceipts.payloadDigest,
+    })
+    .from(schema.contentDatabaseRowMutationReceipts)
+    .where(
+      and(
+        eq(schema.contentDatabaseRowMutationReceipts.databaseId, locator.scope),
+        eq(
+          schema.contentDatabaseRowMutationReceipts.idempotencyKey,
+          locator.idempotencyKey,
+        ),
+      ),
+    );
+  const stored = found.find(
+    (record) => record.idempotencyKey === locator.idempotencyKey,
+  );
+  if (stored && stored.payloadDigest !== locator.payloadDigest) {
+    conflict(
+      "IDEMPOTENCY_KEY_REUSED",
+      "This idempotency key was already used for a different row mutation.",
+      { idempotencyKey: locator.idempotencyKey },
+    );
+  }
+  return stored;
+}
+
+export async function reconcileRowPatchReceipt(
+  locator: RowPatchReceiptLocator,
+): Promise<RowPatchReconcileResult> {
+  await locatorCollection(locator, "viewer");
+  const stored = await locatorRecord(locator);
+  return stored && stored.operation !== CLOSED_KEY_OPERATION
+    ? { status: "committed", receipt: { receiptId: stored.id } }
+    : { status: "absent" };
+}
+
+export async function fenceRowPatchReceipt(
+  locator: RowPatchReceiptLocator,
+): Promise<RowPatchFenceResult> {
+  const database = await locatorCollection(locator, "editor");
+  await getDb().transaction(async (tx) => {
+    const db = tx as unknown as Db;
+    await lockContentDatabaseMutation(db, database.id);
+    const editable = await editableDocumentIds(db, [database.documentId]);
+    if (!editable.has(database.documentId)) {
+      throw new ForbiddenError(
+        `Requires editor role on document ${database.documentId}`,
+      );
+    }
+    const now = new Date().toISOString();
+    await db
+      .insert(schema.contentDatabaseRowMutationReceipts)
+      .values({
+        id: nanoid(),
+        ownerEmail: database.ownerEmail,
+        orgId: database.orgId,
+        spaceId: database.spaceId ?? "",
+        databaseId: database.id,
+        databaseDocumentId: database.documentId,
+        operation: CLOSED_KEY_OPERATION,
+        itemId: "",
+        documentId: "",
+        idempotencyKey: locator.idempotencyKey,
+        payloadDigest: locator.payloadDigest,
+        schemaRevision: "",
+        postRowRevision: "",
+        createdAt: now,
+        updatedAt: now,
+      })
+      .onConflictDoNothing({
+        target: [
+          schema.contentDatabaseRowMutationReceipts.databaseId,
+          schema.contentDatabaseRowMutationReceipts.idempotencyKey,
+        ],
+      });
+  });
+  const stored = await locatorRecord(locator);
+  if (!stored) {
+    conflict(
+      "RECEIPT_MISMATCH",
+      "The record under this idempotency key went missing.",
+      { idempotencyKey: locator.idempotencyKey },
+    );
+  }
+  return stored.operation === CLOSED_KEY_OPERATION
+    ? { status: "fenced" }
+    : { status: "committed", receipt: { receiptId: stored.id } };
 }
 
 async function patchRowsInsideTransaction(
@@ -2514,7 +2757,10 @@ async function patchRowsInsideTransaction(
     }
     const titleChanged =
       row.title !== undefined && row.title.trim() !== snapshot.document.title;
-    if (titleChanged) assertAgentsMayEditPageText(snapshot.document, ctx);
+    if (titleChanged) {
+      assertSourceAllowsPageEdit(snapshot.document);
+      assertAgentsMayEditPageText(snapshot.document, ctx);
+    }
     return {
       documentId: row.documentId,
       snapshot,
@@ -2529,6 +2775,10 @@ async function patchRowsInsideTransaction(
     plan.titleChanged
       ? [{ index, snapshot: plan.snapshot, title: rows[index].title!.trim() }]
       : [],
+  );
+  await assertLocalFolderAllowsPagesEdit(
+    tx,
+    titleWrites.map((write) => write.snapshot.document.id),
   );
   const staleTitles: RowPatchIssue[] = [];
   for (const chunk of chunked(titleWrites, ROW_PATCH_WRITE_CHUNK)) {

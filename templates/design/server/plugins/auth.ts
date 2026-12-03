@@ -36,13 +36,13 @@ export default createToolkitAuthPlugin({
       "Design and prototype by describing what you want. The AI agent turns your ideas into interactive, fully responsive designs in seconds.",
     features: [
       "Create polished prototypes just by describing them",
-      "Build and apply design systems to keep everything on-brand",
       "Export your work or share it with a link",
     ],
   },
   publicPaths: [
     "/api/builder-identity/exchange",
     "/api/design-handoff",
+    "/api/canvas-image",
     // Agent-readable context link: fetched with no session cookie, so the
     // gate must not 401 before the handler verifies its scoped token.
     DESIGN_AGENT_CONTEXT_ENDPOINT,

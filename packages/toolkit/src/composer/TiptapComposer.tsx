@@ -13,14 +13,16 @@ import {
   IconLoader2,
   IconRefresh,
 } from "@tabler/icons-react";
-import type { Editor } from "@tiptap/core";
+import type { Editor, JSONContent } from "@tiptap/core";
 import Placeholder from "@tiptap/extension-placeholder";
 import type { Node as ProseMirrorNode } from "@tiptap/pm/model";
 import { TextSelection } from "@tiptap/pm/state";
 import type { EditorView } from "@tiptap/pm/view";
-import { useEditor, EditorContent } from "@tiptap/react";
+import { useEditor, EditorContent, type UseEditorOptions } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import React, {
+  createContext,
+  useContext,
   useState,
   useRef,
   useEffect,
@@ -72,6 +74,7 @@ import { MentionReference } from "./extensions/MentionReference.js";
 import { SkillReference } from "./extensions/SkillReference.js";
 import { MentionItemMedia } from "./MentionItemMedia.js";
 import { MentionPopover, type MentionPopoverRef } from "./MentionPopover.js";
+import { modelMenuRoom } from "./model-menu-room.js";
 import {
   curateModelPickerRows,
   filterModelGroupsForAgent,
@@ -152,6 +155,8 @@ function stableJson(value: unknown): string {
   return JSON.stringify(value) ?? "null";
 }
 
+const workspacePickerReference = Symbol("workspacePickerReference");
+
 const attachmentFileInstances = new WeakMap<object, number>();
 let nextAttachmentFileInstance = 0;
 
@@ -199,8 +204,12 @@ export function sameComposerDraft(
   );
 }
 
+export interface ComposerFocusOptions {
+  preventScroll?: boolean;
+}
+
 export interface TiptapComposerHandle {
-  focus(): void;
+  focus(options?: ComposerFocusOptions): void;
   /** Add a file through the same attachment pipeline as paste and drop. */
   addAttachment(file: File): Promise<unknown>;
   /** Insert text through the editor's normal input path. */
@@ -215,7 +224,11 @@ export interface TiptapComposerHandle {
    * `text.slice(start, end)`; one that overlaps another or crosses a line
    * break stays text.
    */
-  setText(text: string, references?: readonly ComposerTextReference[]): void;
+  setText(
+    text: string,
+    references?: readonly ComposerTextReference[],
+    options?: ComposerFocusOptions,
+  ): void;
   /** Submit replacement text with the current attachments and context, without editing the draft on failure. */
   submitWithText(text: string): Promise<boolean>;
   /** Submit the current draft as if the person pressed send. */
@@ -229,6 +242,7 @@ export interface TiptapComposerHandle {
     start: number,
     end?: number,
     direction?: ComposerTextSelection["direction"],
+    options?: ComposerFocusOptions,
   ): void;
   dismissPopover(): boolean;
 }
@@ -247,6 +261,7 @@ export interface ComposerTextReference {
 }
 
 export type ComposerSubmitIntent = "immediate" | "queued";
+export type ComposerEnterSubmitMode = "default" | "plain";
 
 export const DEFAULT_VOICE_DICTATION_ENABLED = false;
 
@@ -316,6 +331,35 @@ export function canRemoveVoicePreview(options: {
     return false;
   }
   return options.currentText === options.previewText;
+}
+
+// The editor can be cleared or edited (message sent, draft replaced) while
+// dictation is live, leaving the stored anchor past the end of the document.
+function isVoicePreviewIntact(
+  ed: Editor,
+  anchor: number,
+  previewText: string,
+): boolean {
+  const documentSize = ed.state.doc.content.size;
+  if (!previewText) {
+    return (
+      anchor >= 1 &&
+      anchor <= documentSize &&
+      ed.state.selection.empty &&
+      ed.state.selection.from === anchor
+    );
+  }
+  const end = anchor + previewText.length;
+  const currentText =
+    anchor >= 1 && end <= documentSize
+      ? ed.state.doc.textBetween(anchor, end, "", "\n")
+      : "";
+  return canRemoveVoicePreview({
+    documentSize,
+    anchor,
+    previewText,
+    currentText,
+  });
 }
 
 export function getComposerSendTooltipKey(
@@ -651,16 +695,23 @@ export function getOversizedDocumentAttachmentError(
   return null;
 }
 
+/** What a plain Enter does in the composer; Mod+Enter always sends. */
+export type ComposerEnterKey = "send" | "newline";
+
+export const ComposerEnterKeyContext = createContext<ComposerEnterKey>("send");
+
 export function getComposerSubmitIntentForEnterKey(
   event: Pick<KeyboardEvent, "key" | "shiftKey" | "metaKey" | "ctrlKey">,
   isMac: boolean,
+  enterKey: ComposerEnterKey = "send",
 ): ComposerSubmitIntent | null {
   if (event.key !== "Enter" || event.shiftKey) return null;
 
   const queuedModifierPressed = isMac ? event.metaKey : event.ctrlKey;
   if (queuedModifierPressed) return "immediate";
 
-  if (!event.metaKey && !event.ctrlKey) return "immediate";
+  if (enterKey === "send" && !event.metaKey && !event.ctrlKey)
+    return "immediate";
 
   return null;
 }
@@ -1218,6 +1269,10 @@ export interface TiptapComposerProps {
   conversationStarted?: boolean;
   /** Accessible name for the editable prompt surface. */
   ariaLabel?: string;
+  /** Enable inline rich-text marks and links. Defaults to false. */
+  richTextEnabled?: boolean;
+  /** Text inserted between blocks and hard breaks when submitting. Defaults to a newline. */
+  textBlockSeparator?: string;
   disabled?: boolean;
   /** Unset preserves generic references; false excludes inactive chats; true reports sidebar readiness. */
   isReferenceTarget?: boolean;
@@ -1225,6 +1280,8 @@ export interface TiptapComposerProps {
   contextControlsDisabled?: boolean;
   /** Prevent submission without making the editable surface lose focus. */
   submissionDisabled?: boolean;
+  /** `plain` submits only an unmodified Enter; the default keeps generic chat key behavior. */
+  enterSubmitMode?: ComposerEnterSubmitMode;
   /** Disable only the send control while the submission is being accepted. */
   sendButtonDisabled?: boolean;
   /** Show progress in the send control while a pre-submit check is running. */
@@ -1400,6 +1457,7 @@ export interface TiptapComposerProps {
    * model name instead of a setup label.
    */
   modelTriggerNamesSelectionOnly?: boolean;
+  modelTriggerLabel?: string | undefined;
   /** Callback when user picks a model */
   onModelChange?: (model: string, engine: string) => void;
   /** Callback when user picks an effort */
@@ -1562,6 +1620,7 @@ export function isComposerEditorUsable<T extends { isDestroyed?: boolean }>(
 
 export function focusComposerEditorWhenVisible(
   editor: Editor | null | undefined,
+  options?: ComposerFocusOptions,
 ): void {
   if (!isComposerEditorUsable(editor)) return;
   const dom = editor.view.dom;
@@ -1578,37 +1637,65 @@ export function focusComposerEditorWhenVisible(
       }
       if (isInsideHiddenShell(dom)) return;
       disconnect();
-      if (isComposerEditorUsable(editor)) editor.commands.focus("end");
+      if (isComposerEditorUsable(editor))
+        editor.commands.focus("end", focusScroll(options));
     });
     editor.on("destroy", disconnect);
     observer.observe(dom);
     return;
   }
-  editor.commands.focus("end");
+  editor.commands.focus("end", focusScroll(options));
+}
+
+function focusScroll(options: ComposerFocusOptions | undefined) {
+  return { scrollIntoView: !options?.preventScroll };
 }
 
 export function createTiptapComposerExtensions(
   getPlaceholder: () => string | undefined,
+  richTextEnabled = false,
 ) {
+  const blockTextExtensions = new Set([
+    "blockquote",
+    "bulletList",
+    "code",
+    "heading",
+    "orderedList",
+  ]);
+  const starterKit = richTextEnabled
+    ? StarterKit.extend({
+        addExtensions() {
+          return (this.parent?.() ?? []).map((extension) =>
+            blockTextExtensions.has(extension.name)
+              ? extension.extend({
+                  addKeyboardShortcuts: () => ({}),
+                })
+              : extension,
+          );
+        },
+      })
+    : StarterKit;
   return [
-    StarterKit.configure({
-      heading: false,
+    starterKit.configure({
+      heading: richTextEnabled ? { levels: [1, 2, 3, 4, 5, 6] } : false,
       horizontalRule: false,
-      bulletList: false,
-      orderedList: false,
-      listItem: false,
-      listKeymap: false,
-      blockquote: false,
+      bulletList: richTextEnabled ? {} : false,
+      orderedList: richTextEnabled ? {} : false,
+      listItem: richTextEnabled ? {} : false,
+      listKeymap: richTextEnabled ? {} : false,
+      blockquote: richTextEnabled ? {} : false,
       codeBlock: false,
-      strike: false,
-      italic: false,
-      bold: false,
-      code: false,
+      strike: richTextEnabled ? {} : false,
+      italic: richTextEnabled ? {} : false,
+      bold: richTextEnabled ? {} : false,
+      code: richTextEnabled ? {} : false,
       dropcursor: false,
       gapcursor: false,
-      link: false,
+      link: richTextEnabled
+        ? { markdownLinks: true, openOnClick: false }
+        : false,
       trailingNode: false,
-      underline: false,
+      underline: richTextEnabled ? {} : false,
     }),
     Placeholder.configure({
       placeholder: () => getPlaceholder() ?? "",
@@ -1620,6 +1707,91 @@ export function createTiptapComposerExtensions(
     SkillReference,
     MentionReference,
   ];
+}
+
+function normalizeComposerContentForProfile(
+  content: JSONContent,
+  richTextEnabled: boolean,
+): JSONContent {
+  if (richTextEnabled) return content;
+
+  const paragraphs: JSONContent[] = [];
+  const textBlockNames = new Set(["paragraph", "heading", "codeBlock"]);
+  const inlineNodeNames = new Set([
+    "hardBreak",
+    "fileReference",
+    "mentionReference",
+    "skillReference",
+  ]);
+
+  const collectInline = (node: JSONContent): JSONContent[] => {
+    if (node.type === "text") {
+      return node.text ? [{ type: "text", text: node.text }] : [];
+    }
+    if (node.type && inlineNodeNames.has(node.type)) {
+      return [
+        {
+          type: node.type,
+          ...(node.attrs ? { attrs: node.attrs } : {}),
+        },
+      ];
+    }
+    return (node.content ?? []).flatMap(collectInline);
+  };
+
+  const collectBlocks = (node: JSONContent) => {
+    if (node.type && textBlockNames.has(node.type)) {
+      paragraphs.push({
+        type: "paragraph",
+        content: (node.content ?? []).flatMap(collectInline),
+      });
+      return;
+    }
+    for (const child of node.content ?? []) collectBlocks(child);
+  };
+
+  collectBlocks(content);
+  return {
+    type: "doc",
+    content: paragraphs.length > 0 ? paragraphs : [{ type: "paragraph" }],
+  };
+}
+
+type ComposerProfileHandoff = {
+  content: JSONContent;
+  ownerKey: string;
+  targetRichTextEnabled: boolean;
+  sourceEditor: Editor;
+};
+
+type MigratedComposerProfile = {
+  editor: Editor;
+  ownerKey: string;
+};
+
+function getComposerProfileOwnerKey(options: {
+  draftKey: string | null;
+  initialText?: string | undefined;
+  initialTextKey?: string | number | undefined;
+}): string {
+  return JSON.stringify([
+    options.draftKey,
+    options.initialTextKey ?? options.initialText ?? null,
+  ]);
+}
+
+function useRichTextProfileEditor(
+  options: UseEditorOptions,
+  richTextEnabled: boolean,
+) {
+  const editor = useEditor(options, [richTextEnabled]);
+  useEffect(() => {
+    if (!isComposerEditorUsable(editor)) return;
+    // Tiptap skips its default setOptions pass when deps are nonempty and
+    // unchanged, so refresh event handlers and editorProps on host rerenders.
+    editor.setOptions({ ...options, editable: editor.isEditable });
+  });
+  return editor;
 }
 
 const FRIENDLY_MODEL_NAMES: Record<string, string> = {
@@ -1950,6 +2122,7 @@ function ModelSelector({
   onModelSelectorOpenChange,
   providerConnectStatusEnabled = true,
   modelTriggerNamesSelectionOnly = false,
+  modelTriggerLabel,
   onConnectProvider,
   onConnectLocalRuntime,
   terminalModeControl,
@@ -1981,6 +2154,7 @@ function ModelSelector({
   onAgentChange?: (agent: string) => void;
   providerConnectStatusEnabled?: boolean;
   modelTriggerNamesSelectionOnly?: boolean;
+  modelTriggerLabel?: string | undefined;
   onConnectProvider?: () => void;
   onConnectLocalRuntime?: (engine: string) => void;
   terminalModeControl?: ComposerTerminalModeControl;
@@ -2110,6 +2284,7 @@ function ModelSelector({
   // The model menu sits above its trigger, but the reply box extends further up than the trigger
   // does, so a 6px offset let the menu cover the box. On open, clear the whole
   // composer root instead of only the button.
+  const [modelMenuSide, setModelMenuSide] = useState<"top" | "bottom">("top");
   const [modelMenuOffset, setModelMenuOffset] = useState(6);
   // The space above the trigger is what the menu may occupy. A menu taller than that overflows back
   // over the reply box (re-measured at 102px of overlap with a hit test landing
@@ -2119,20 +2294,39 @@ function ModelSelector({
     null,
   );
   const modelTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const modelMenuRef = useRef<HTMLDivElement | null>(null);
+  // Measured on every open, whichever path opened it: the keyboard and screen-reader path flips the
+  // controlled `open` prop with a bare click, so Radix's onOpenChange never fires for it.
+  const measureModelMenuRoom = useCallback(() => {
+    const trigger = modelTriggerRef.current;
+    if (!trigger) return;
+    const root = trigger.closest(".agent-composer-root");
+    const triggerRect = trigger.getBoundingClientRect();
+    const room = modelMenuRoom({
+      triggerTop: triggerRect.top,
+      triggerBottom: triggerRect.bottom,
+      composerTop: root ? root.getBoundingClientRect().top : null,
+      viewportHeight: window.innerHeight,
+      menuHeight: modelMenuRef.current?.scrollHeight ?? null,
+    });
+    setModelMenuSide(room.side);
+    setModelMenuOffset(room.offset);
+    setModelMenuMaxHeight(room.maxHeight);
+  }, []);
+  const measureMountedModelMenu = useCallback(
+    (menu: HTMLDivElement | null) => {
+      modelMenuRef.current = menu;
+      if (menu) measureModelMenuRoom();
+    },
+    [measureModelMenuRoom],
+  );
   const handleModelMenuOpenChange = (next: boolean) => {
     setPickerOpen(next);
-    if (!next) return;
-    const trigger = modelTriggerRef.current;
-    const root = trigger?.closest(".agent-composer-root");
-    if (!trigger) return;
-    const triggerTop = trigger.getBoundingClientRect().top;
-    if (root) {
-      const clearance = triggerTop - root.getBoundingClientRect().top;
-      setModelMenuOffset(Math.max(6, Math.round(clearance) + 8));
-    }
-    // 16px keeps the menu off the window's own top edge and off the composer's border.
-    setModelMenuMaxHeight(Math.max(160, Math.round(triggerTop - 16)));
+    if (next) measureModelMenuRoom();
   };
+  useEffect(() => {
+    if (open) measureModelMenuRoom();
+  }, [open, measureModelMenuRoom]);
   const [openSection, setOpenSection] = useState<ModelPickerSection | null>(
     null,
   );
@@ -2313,14 +2507,15 @@ function ModelSelector({
   // row's own label wins when it has one.
   // `modelTriggerNamesSelectionOnly` opts out of the setup label; the picker keeps its setup rows.
   const selectedModelButtonLabel =
-    selectedModelNeedsConnection && !modelTriggerNamesSelectionOnly
+    modelTriggerLabel ??
+    (selectedModelNeedsConnection && !modelTriggerNamesSelectionOnly
       ? t("agentChat.composer.connectAgent", { defaultValue: "Connect agent" })
       : model === "auto" || model === ""
         ? (autoRow?.label ??
           t("agentChat.composer.auto", { defaultValue: "Auto" }))
         : (selectedModelDisplayName ??
           selectedModelDescription?.shortName ??
-          selectedModelFriendlyName);
+          selectedModelFriendlyName));
   const openLlmSettings = useCallback(() => {
     try {
       window.location.hash = "llm";
@@ -2388,11 +2583,13 @@ function ModelSelector({
                         defaultValue: "Use Builder.io",
                       })}
                 </span>
-                <span className="block agent-kit-caption-copy text-muted-foreground">
-                  {t("agentPanel.builderModelCredits", {
-                    defaultValue: "Free credits for Claude, OpenAI & Gemini",
-                  })}
-                </span>
+                {adapters.builder?.creditsOffered?.() !== false ? (
+                  <span className="block agent-kit-caption-copy text-muted-foreground">
+                    {t("agentPanel.builderModelCredits", {
+                      defaultValue: "Free credits for Claude, OpenAI & Gemini",
+                    })}
+                  </span>
+                ) : null}
               </DropdownMenuItem>
             </BuilderConnectPopover>
             {!onConnectProvider && builderFlow.error && (
@@ -2861,7 +3058,8 @@ function ModelSelector({
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent
-        side="top"
+        ref={measureMountedModelMenu}
+        side={modelMenuSide}
         align="end"
         sideOffset={modelMenuOffset}
         collisionPadding={8}
@@ -2985,10 +3183,13 @@ function TiptapComposerSurface({
   replyPlaceholder,
   conversationStarted = false,
   ariaLabel,
+  richTextEnabled = false,
+  textBlockSeparator = "\n",
   disabled = false,
   isReferenceTarget,
   contextControlsDisabled = false,
   submissionDisabled = false,
+  enterSubmitMode = "default",
   sendButtonDisabled = false,
   sendButtonBusy = false,
   submitting = false,
@@ -3052,6 +3253,7 @@ function TiptapComposerSurface({
   onModelSelectorOpenChange,
   providerConnectStatusEnabled,
   modelTriggerNamesSelectionOnly,
+  modelTriggerLabel,
   onConnectProvider,
   onConnectLocalRuntime,
   setupCardVisible = false,
@@ -3250,6 +3452,8 @@ function TiptapComposerSurface({
   onAttachmentErrorRef.current = onAttachmentError ?? setAttachmentError;
   const onSubmitRef = useRef(onSubmit);
   onSubmitRef.current = onSubmit;
+  const enterSubmitModeRef = useRef(enterSubmitMode);
+  enterSubmitModeRef.current = enterSubmitMode;
   const onSubmitStartRef = useRef(onSubmitStart);
   onSubmitStartRef.current = onSubmitStart;
   const onOptimisticAttachmentsChangeRef = useRef(
@@ -3260,6 +3464,9 @@ function TiptapComposerSurface({
   onEscapeRef.current = onEscape;
   const onRecallLastMessageRef = useRef(onRecallLastMessage);
   onRecallLastMessageRef.current = onRecallLastMessage;
+  const enterKey = useContext(ComposerEnterKeyContext);
+  const enterKeyRef = useRef(enterKey);
+  enterKeyRef.current = enterKey;
 
   const {
     items: mentionItems,
@@ -3484,6 +3691,15 @@ function TiptapComposerSurface({
     hasDraftScope || initialText === undefined
       ? getComposerDraftKey(draftScope)
       : null;
+  const profileOwnerKey = getComposerProfileOwnerKey({
+    draftKey,
+    initialText,
+    initialTextKey,
+  });
+  const profileOwnerKeyRef = useRef(profileOwnerKey);
+  profileOwnerKeyRef.current = profileOwnerKey;
+  const editorContentOwnerKeyRef = useRef(profileOwnerKey);
+  const editorContentDraftKeyRef = useRef(draftKey);
   const draftKeyRef = useRef(draftKey);
   const draftScopeGenerationRef = useRef(0);
   const attachmentCleanupRef = useRef<Promise<void>>(Promise.resolve());
@@ -3732,6 +3948,9 @@ function TiptapComposerSurface({
         if (draftKeyRef.current !== key || draftEditorRef.current !== ed) {
           return;
         }
+        if (profileEditorRef.current !== ed || !isComposerEditorUsable(ed)) {
+          return;
+        }
         persistComposerDraft(key, ed, slotReferencesRef.current);
       }, COMPOSER_DRAFT_SAVE_DELAY_MS);
     },
@@ -3759,11 +3978,62 @@ function TiptapComposerSurface({
   const applyingInitialContentRef = useRef(false);
   const editorReferenceSignatureRef = useRef("[]");
   const initialTextSyncCompleteRef = useRef(false);
+  const richTextEnabledRef = useRef(richTextEnabled);
+  richTextEnabledRef.current = richTextEnabled;
+  const editorProfileRef = useRef(richTextEnabled);
+  const profileEditorRef = useRef<Editor | null>(null);
+  const profileChangeContentRef = useRef<ComposerProfileHandoff | null>(null);
+  const profileMigratedEditorRef = useRef<MigratedComposerProfile | null>(null);
 
-  const editor = useEditor({
-    extensions: createTiptapComposerExtensions(() => placeholderRef.current),
+  const editorOptions = {
+    extensions: createTiptapComposerExtensions(
+      () => placeholderRef.current,
+      richTextEnabled,
+    ),
+    ...(richTextEnabled
+      ? { enableInputRules: ["bold", "italic", "link", "strike"] }
+      : {}),
+    ...(richTextEnabled ? { enablePasteRules: false } : {}),
     immediatelyRender: false,
     editable: !editorLocked,
+    onDestroy: () => {
+      profileEditorRef.current = null;
+    },
+    onBeforeCreate: ({ editor: createdEditor }) => {
+      profileMigratedEditorRef.current = null;
+      const handoff = profileChangeContentRef.current;
+      profileChangeContentRef.current = null;
+      const canMigrate = Boolean(
+        !handoff ||
+        (handoff.ownerKey === profileOwnerKeyRef.current &&
+          handoff.targetRichTextEnabled === richTextEnabledRef.current &&
+          handoff.sourceEditor !== createdEditor &&
+          editorProfileRef.current !== richTextEnabledRef.current),
+      );
+      if (handoff && canMigrate) {
+        createdEditor.setOptions({
+          content: normalizeComposerContentForProfile(
+            handoff.content,
+            richTextEnabledRef.current,
+          ),
+        });
+        editorContentOwnerKeyRef.current = handoff.ownerKey;
+        editorContentDraftKeyRef.current = draftKeyRef.current;
+        profileMigratedEditorRef.current = {
+          editor: createdEditor,
+          ownerKey: handoff.ownerKey,
+        };
+      } else {
+        editorContentOwnerKeyRef.current = profileOwnerKeyRef.current;
+        editorContentDraftKeyRef.current = draftKeyRef.current;
+      }
+      profileEditorRef.current = createdEditor;
+      editorProfileRef.current = richTextEnabledRef.current;
+    },
+    onCreate: ({ editor: createdEditor }) => {
+      profileEditorRef.current = createdEditor;
+      editorProfileRef.current = richTextEnabledRef.current;
+    },
     onUpdate: ({ editor: ed }) => {
       // Drive the send button's enabled state from the actual editor contents;
       // the composer runtime is only synced on submit, so its isEmpty lags.
@@ -3806,8 +4076,8 @@ function TiptapComposerSurface({
         setSelectedContextItemKey(null);
       }
     },
-    onFocus,
-    onBlur,
+    ...(onFocus ? { onFocus } : {}),
+    ...(onBlur ? { onBlur } : {}),
     editorProps: {
       attributes: {
         "aria-label": ariaLabel ?? resolvedPlaceholder,
@@ -3871,9 +4141,11 @@ function TiptapComposerSurface({
         if (!attachmentsEnabled) {
           if (event.clipboardData?.files.length) {
             event.preventDefault();
-            const pastedText = readClipboardPaste(event.clipboardData).text;
-            if (pastedText) {
-              view.pasteText(pastedText, new Event("paste") as ClipboardEvent);
+            const paste = readClipboardPaste(event.clipboardData);
+            if (richTextEnabled && paste.html) {
+              view.pasteHTML(paste.html, new Event("paste") as ClipboardEvent);
+            } else if (paste.text) {
+              view.pasteText(paste.text, new Event("paste") as ClipboardEvent);
             }
             return true;
           }
@@ -4002,7 +4274,22 @@ function TiptapComposerSurface({
           // plain text: Enter submits it and a late result changes nothing.
           const highlighted =
             pop.type === "@" ? popoverRef.current?.getSelectedMention() : null;
-          if (event.key === "Enter" && pop.type === "@" && !highlighted) {
+          // Likewise a "/" with no matching command or skill (a typed path) is
+          // plain text, so Enter submits instead of being swallowed.
+          const command =
+            pop.type === "/" ? popoverRef.current?.getSelectedCommand() : null;
+          const idx = popoverRef.current?.getSelectedIndex() ?? 0;
+          const skill =
+            pop.type === "/"
+              ? filteredSkillsRef.current[
+                  idx - filteredCommandsRef.current.length
+                ]
+              : undefined;
+          if (
+            event.key === "Enter" &&
+            (event.shiftKey ||
+              (pop.type === "@" ? !highlighted : !command && !skill))
+          ) {
             closePopover();
           } else if (event.key === "Tab" && !event.shiftKey && highlighted) {
             event.preventDefault();
@@ -4010,22 +4297,12 @@ function TiptapComposerSurface({
             return true;
           } else if (event.key === "Enter") {
             event.preventDefault();
-            const idx = popoverRef.current?.getSelectedIndex() ?? 0;
-            const currentCommands = filteredCommandsRef.current;
-            const currentSkills = filteredSkillsRef.current;
             if (pop.type === "@") {
               const item = popoverRef.current?.getSelectedMention();
               if (item) selectMention(view, pop, item);
             } else if (pop.type === "/") {
-              const cmd = popoverRef.current?.getSelectedCommand();
-              if (cmd) {
-                executeCommand(view, pop, cmd);
-              } else {
-                const skillIdx = idx - currentCommands.length;
-                if (currentSkills[skillIdx]) {
-                  selectSkill(view, pop, currentSkills[skillIdx]);
-                }
-              }
+              if (command) executeCommand(view, pop, command);
+              else if (skill) selectSkill(view, pop, skill);
             }
             return true;
           }
@@ -4118,12 +4395,35 @@ function TiptapComposerSurface({
         // Submit on Enter. Shift+Enter inserts a newline and keeps the
         // composer scrolled to the caret.
         // Cmd+Enter on macOS / Ctrl+Enter elsewhere steers the active run.
-        if (event.key === "Enter" && event.shiftKey) {
+        if (
+          event.key === "Enter" &&
+          (event.shiftKey ||
+            (enterKeyRef.current === "newline" &&
+              !event.metaKey &&
+              !event.ctrlKey))
+        ) {
           event.preventDefault();
           return insertComposerHardBreakAndScrollIntoView(view);
         }
 
-        const submitIntent = getComposerSubmitIntentForEnterKey(event, isMac);
+        if (
+          event.key === "Enter" &&
+          enterSubmitModeRef.current === "plain" &&
+          (event.altKey || event.ctrlKey || event.metaKey) &&
+          !(
+            enterKeyRef.current === "newline" &&
+            !event.altKey &&
+            (isMac ? event.metaKey : event.ctrlKey)
+          )
+        ) {
+          return false;
+        }
+
+        const submitIntent = getComposerSubmitIntentForEnterKey(
+          event,
+          isMac,
+          enterKeyRef.current,
+        );
         if (submitIntent) {
           event.preventDefault();
           void submitComposer(
@@ -4211,7 +4511,41 @@ function TiptapComposerSurface({
         return false;
       },
     },
-  });
+  } satisfies UseEditorOptions;
+  const editor = useRichTextProfileEditor(editorOptions, richTextEnabled);
+  useLayoutEffect(() => {
+    if (!isComposerEditorUsable(editor)) return;
+    if (
+      profileEditorRef.current === editor &&
+      editorContentOwnerKeyRef.current !== profileOwnerKeyRef.current
+    ) {
+      // Save against the previous owner's key before a profile change can
+      // destroy this editor and its pending debounce. The next scope's normal
+      // initializer will then load its own draft without receiving this one.
+      persistComposerDraft(
+        editorContentDraftKeyRef.current,
+        editor,
+        slotReferencesRef.current,
+      );
+    }
+    if (editorProfileRef.current === richTextEnabled) {
+      profileChangeContentRef.current = null;
+      return;
+    }
+    if (
+      profileEditorRef.current === editor &&
+      editorContentOwnerKeyRef.current === profileOwnerKeyRef.current
+    ) {
+      profileChangeContentRef.current = {
+        content: editor.getJSON(),
+        ownerKey: profileOwnerKeyRef.current,
+        targetRichTextEnabled: richTextEnabled,
+        sourceEditor: editor,
+      };
+    } else {
+      profileChangeContentRef.current = null;
+    }
+  }, [editor, profileOwnerKey, richTextEnabled]);
 
   // Tiptap builds its decorations once, so a placeholder that changes while the composer is mounted
   // (an instructional hint that cycles, or a mode/thread switch) keeps painting the old string.
@@ -4226,7 +4560,12 @@ function TiptapComposerSurface({
     draftEditorRef.current = editor;
     const flush = () => {
       cancelScheduledDraftPersist();
-      persistComposerDraft(draftKey, editor, slotReferencesRef.current);
+      if (
+        profileEditorRef.current === editor &&
+        isComposerEditorUsable(editor)
+      ) {
+        persistComposerDraft(draftKey, editor, slotReferencesRef.current);
+      }
     };
     window.addEventListener("pagehide", flush);
     window.addEventListener("beforeunload", flush);
@@ -4234,7 +4573,13 @@ function TiptapComposerSurface({
       window.removeEventListener("pagehide", flush);
       window.removeEventListener("beforeunload", flush);
       cancelScheduledDraftPersist();
-      persistComposerDraft(draftKey, editor, slotReferencesRef.current);
+      if (
+        profileEditorRef.current === editor &&
+        editorProfileRef.current === richTextEnabledRef.current &&
+        isComposerEditorUsable(editor)
+      ) {
+        persistComposerDraft(draftKey, editor, slotReferencesRef.current);
+      }
       if (draftEditorRef.current === editor) draftEditorRef.current = null;
     };
   }, [cancelScheduledDraftPersist, draftKey, editor]);
@@ -4427,18 +4772,18 @@ function TiptapComposerSurface({
 
   useImperativeHandle(focusRef, () => {
     const handle: TiptapComposerHandle = {
-      focus() {
+      focus(options) {
         if (
           !isComposerEditorUsable(editor) ||
           callsBeforeEditorRef.current.length > 0
         ) {
-          callsBeforeEditorRef.current.push((latest) => latest.focus());
+          callsBeforeEditorRef.current.push((latest) => latest.focus(options));
           return;
         }
         // An editor inside a hidden session shell cannot take focus, and
         // nothing re-runs this when the shell is shown. Focus on the first
         // size change.
-        focusComposerEditorWhenVisible(editor);
+        focusComposerEditorWhenVisible(editor, options);
       },
       addAttachment(file: File) {
         return addAttachmentForCurrentScope(file);
@@ -4504,18 +4849,18 @@ function TiptapComposerSurface({
         popoverStateRef.current = state;
         setPopover(state);
       },
-      setText(text: string, references?: readonly ComposerTextReference[]) {
+      setText(text, references, options) {
         if (
           !isComposerEditorUsable(editor) ||
           callsBeforeEditorRef.current.length > 0
         ) {
           callsBeforeEditorRef.current.push((latest) =>
-            latest.setText(text, references),
+            latest.setText(text, references, options),
           );
           return;
         }
         editor.commands.setContent(plainTextToDoc(text, textChips(references)));
-        editor.commands.focus("end");
+        editor.commands.focus("end", focusScroll(options));
         const trimmed = editor.getText({ blockSeparator: "\n" }).trim();
         setEditorHasText(trimmed.length > 0);
         updateSlotReferences([]);
@@ -4612,13 +4957,13 @@ function TiptapComposerSurface({
             anchor === head ? "none" : anchor > head ? "backward" : "forward",
         };
       },
-      setSelection(start, end = start, direction = "none") {
+      setSelection(start, end = start, direction = "none", options) {
         if (
           !isComposerEditorUsable(editor) ||
           callsBeforeEditorRef.current.length > 0
         ) {
           callsBeforeEditorRef.current.push((latest) =>
-            latest.setSelection(start, end, direction),
+            latest.setSelection(start, end, direction, options),
           );
           return;
         }
@@ -4627,7 +4972,7 @@ function TiptapComposerSurface({
         const boundedEnd = Math.max(1, Math.min(end, maxPosition));
         const anchor = direction === "backward" ? boundedEnd : boundedStart;
         const head = direction === "backward" ? boundedStart : boundedEnd;
-        editor.commands.focus();
+        editor.commands.focus(null, focusScroll(options));
         editor.view.dispatch(
           editor.state.tr.setSelection(
             TextSelection.create(editor.state.doc, anchor, head),
@@ -4658,11 +5003,22 @@ function TiptapComposerSurface({
   // --- Live voice transcription: text appears in the editor as the user speaks ---
   const voiceAnchorRef = useRef<number | null>(null);
   const prevVoiceInsertRef = useRef("");
-
   const handleLiveUpdate = useCallback(
     (finalText: string, interimText: string) => {
       const ed = editor;
       if (!isComposerEditorUsable(ed)) return;
+
+      if (
+        voiceAnchorRef.current != null &&
+        !isVoicePreviewIntact(
+          ed,
+          voiceAnchorRef.current,
+          prevVoiceInsertRef.current,
+        )
+      ) {
+        voiceAnchorRef.current = null;
+        prevVoiceInsertRef.current = "";
+      }
 
       if (voiceAnchorRef.current == null) {
         const { from } = ed.state.selection;
@@ -4695,9 +5051,14 @@ function TiptapComposerSurface({
     (text: string) => {
       const ed = editor;
       if (!isComposerEditorUsable(ed)) return;
+      let anchor = voiceAnchorRef.current;
+      if (
+        anchor != null &&
+        !isVoicePreviewIntact(ed, anchor, prevVoiceInsertRef.current)
+      ) {
+        anchor = null;
+      }
       const formattedText = formatVoiceTranscriptForComposer(text);
-
-      const anchor = voiceAnchorRef.current;
       if (anchor != null) {
         const prevLen = prevVoiceInsertRef.current.length;
         if (formattedText) {
@@ -4711,8 +5072,6 @@ function TiptapComposerSurface({
             .deleteRange({ from: anchor, to: anchor + prevLen })
             .run();
         }
-        voiceAnchorRef.current = null;
-        prevVoiceInsertRef.current = "";
       } else if (formattedText) {
         const { from } = ed.state.selection;
         const prevChar =
@@ -4723,6 +5082,8 @@ function TiptapComposerSurface({
           .insertContent((needsLead ? " " : "") + formattedText)
           .run();
       }
+      voiceAnchorRef.current = null;
+      prevVoiceInsertRef.current = "";
     },
     [editor],
   );
@@ -4819,19 +5180,7 @@ function TiptapComposerSurface({
       const anchor = voiceAnchorRef.current;
       const prevLen = prevVoiceInsertRef.current.length;
       if (isComposerEditorUsable(editor) && prevLen > 0) {
-        const documentSize = editor.state.doc.content.size;
-        const currentText =
-          anchor >= 1 && anchor + prevLen <= documentSize
-            ? editor.state.doc.textBetween(anchor, anchor + prevLen, "", "\n")
-            : "";
-        if (
-          canRemoveVoicePreview({
-            documentSize,
-            anchor,
-            previewText: prevVoiceInsertRef.current,
-            currentText,
-          })
-        ) {
+        if (isVoicePreviewIntact(editor, anchor, prevVoiceInsertRef.current)) {
           editor
             .chain()
             .deleteRange({ from: anchor, to: anchor + prevLen })
@@ -4925,13 +5274,13 @@ function TiptapComposerSurface({
       } else if (node.type.name === "skillReference") {
         textParts.push(`/${node.attrs.name}`);
       } else if (node.type.name === "hardBreak") {
-        textParts.push("\n");
+        textParts.push(textBlockSeparator);
       } else if (
-        node.type.name === "paragraph" &&
+        node.isTextblock &&
         textParts.length > 0 &&
-        textParts[textParts.length - 1] !== "\n"
+        textParts[textParts.length - 1] !== textBlockSeparator
       ) {
-        textParts.push("\n");
+        textParts.push(textBlockSeparator);
       }
     });
     const rawText = textParts.join("").trim();
@@ -4961,7 +5310,7 @@ function TiptapComposerSurface({
     });
 
     return { text, references };
-  }, [editor]);
+  }, [editor, textBlockSeparator]);
 
   const referencesSignatureRef = useRef("");
   useEffect(() => {
@@ -5054,7 +5403,7 @@ function TiptapComposerSurface({
       const ed = editor;
       if (isComposerEditorUsable(ed)) {
         ed.commands.clearContent();
-        ed.commands.focus("end");
+        ed.commands.focus("end", { scrollIntoView: false });
         setEditorHasText(false);
         resetComposerRuntimeState();
       }
@@ -5893,7 +6242,7 @@ function TiptapComposerSurface({
           cancelActiveVoice();
           cancelScheduledDraftPersist();
           ed.commands.clearContent();
-          ed.commands.focus("end");
+          ed.commands.focus("end", { scrollIntoView: false });
           setEditorHasText(false);
           setSlotReferences((current) =>
             current.filter(
@@ -6349,6 +6698,7 @@ function TiptapComposerSurface({
   useEffect(() => {
     if (!isComposerEditorUsable(editor)) return;
     if (initialText !== undefined) return;
+    if (profileMigratedEditorRef.current?.editor === editor) return;
     if (previousDraftKeyRef.current !== draftKey) return;
     if (composerText !== "") return;
     if (editor.isEmpty) return;
@@ -6358,6 +6708,14 @@ function TiptapComposerSurface({
   useEffect(() => {
     if (!isComposerEditorUsable(editor)) return;
     initialTextSyncCompleteRef.current = true;
+    const pendingMigration = profileMigratedEditorRef.current;
+    if (
+      pendingMigration?.editor === editor &&
+      pendingMigration.ownerKey !== profileOwnerKeyRef.current
+    ) {
+      editor.commands.clearContent(false);
+      profileMigratedEditorRef.current = null;
+    }
     const draftKeyChanged = previousDraftKeyRef.current !== draftKey;
     previousDraftKeyRef.current = draftKey;
     if (draftKeyChanged) {
@@ -6387,6 +6745,28 @@ function TiptapComposerSurface({
         });
       if (!suppressInitialTextChange) onTextChangeRef.current?.("");
     }
+    const migratedProfile = profileMigratedEditorRef.current;
+    if (
+      migratedProfile?.editor === editor &&
+      migratedProfile.ownerKey === profileOwnerKeyRef.current
+    ) {
+      const { text } = extractComposerPayload();
+      initialTextKeyRef.current = initialTextKey ?? initialText;
+      hasCheckedInitialDraftRef.current = true;
+      editorContentOwnerKeyRef.current = profileOwnerKeyRef.current;
+      editorContentDraftKeyRef.current = draftKey;
+      setEditorHasText(
+        composerDocumentHasContent(editor.state.doc) ||
+          slotReferencesRef.current.length > 0,
+      );
+      composerRuntime.setText(text);
+      if (!suppressInitialTextChange) onTextChangeRef.current?.(text);
+      scheduleComposerDraftPersist(editor);
+      profileMigratedEditorRef.current = null;
+      return;
+    }
+    editorContentOwnerKeyRef.current = profileOwnerKeyRef.current;
+    editorContentDraftKeyRef.current = draftKey;
     const key = initialTextKey ?? initialText;
     let saved: string | null = null;
     if (draftKey && composerDraftBelongsToThisSession(draftKey)) {
@@ -6469,6 +6849,7 @@ function TiptapComposerSurface({
     composerRuntime,
     draftKey,
     editor,
+    extractComposerPayload,
     initialText,
     initialTextKey,
     initialTextOverridesSavedDraft,
@@ -6534,9 +6915,13 @@ function TiptapComposerSurface({
     };
     visit(contextMenuItems ?? []);
     const pickerFor = (filter?: { referenceType: string; source: string }) => {
-      const available = new Map<string, MentionItem>();
       return {
         identityScope: "workspace" as const,
+        ...(filter
+          ? {
+              refreshKey: JSON.stringify([filter.source, filter.referenceType]),
+            }
+          : {}),
         presentation: { type: "dialog" as const, mode: "action" as const },
         searchPlaceholder: t("agentChat.composer.menu.searchWorkspace", {
           defaultValue: "Search workspace…",
@@ -6577,10 +6962,10 @@ function TiptapComposerSurface({
           );
           if (signal.aborted)
             throw new DOMException("The operation was aborted.", "AbortError");
-          available.clear();
-          for (const item of entries) available.set(item.id, item);
+          const available = new Map(entries.map((item) => [item.id, item]));
           return {
             items: Array.from(available.values()).map((item) => ({
+              [workspacePickerReference]: item,
               id: item.id,
               title: item.label,
               ...(item.description === undefined
@@ -6608,8 +6993,11 @@ function TiptapComposerSurface({
             })),
           };
         },
-        onSelect: (item: { id: string }) => {
-          const reference = available.get(item.id);
+        onSelect: (item: {
+          id: string;
+          [workspacePickerReference]?: MentionItem;
+        }) => {
+          const reference = item[workspacePickerReference];
           if (!reference)
             throw new Error(
               t("agentChat.composer.contextLoadFailed", {
@@ -7016,6 +7404,7 @@ function TiptapComposerSurface({
             onModelSelectorOpenChange={onModelSelectorOpenChange}
             providerConnectStatusEnabled={providerConnectStatusEnabled}
             modelTriggerNamesSelectionOnly={modelTriggerNamesSelectionOnly}
+            modelTriggerLabel={modelTriggerLabel}
             onConnectProvider={onConnectProvider}
             onConnectLocalRuntime={onConnectLocalRuntime}
             terminalModeControl={terminalModeControl}

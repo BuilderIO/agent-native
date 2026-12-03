@@ -13,15 +13,25 @@ import type { InferSelectModel } from "drizzle-orm";
 
 import { ensureDocumentFilesMembership } from "../../actions/_content-files.js";
 import {
+  assertAgentsMayCommentOnPageId,
   assertAgentsMayEditPagesText,
   type CallProvenance,
   isAgentTextLockRefusal,
 } from "../../actions/_document-agent-lock.js";
+import {
+  assertLocalFolderAllowsPageEdit,
+  assertLocalFolderAllowsPagesEdit,
+  isSourceReadOnlyRefusal,
+} from "../../actions/_document-source.js";
+import { interactiveHtmlUrls } from "../../actions/_interactive-html-blocks.js";
 import type { DocumentSyncStatus } from "../../shared/api.js";
 import { keepVideoBlockIds } from "../../shared/comment-block-anchor.js";
+import { interactiveHtmlForNotion } from "../../shared/interactive-html-fallback.js";
 import {
   canonicalizeNotionNfm,
+  keepCodeBlockWrap,
   nfmToDoc,
+  notionMarkdownToNfm,
   type PMNode,
 } from "../../shared/nfm.js";
 import { getDb, schema } from "../db/index.js";
@@ -69,6 +79,13 @@ function iconAfterNotionSync(
     : serializeIconValue(remoteIcon);
 }
 
+async function notionContent(documentId: string, content: string) {
+  return interactiveHtmlForNotion(
+    content,
+    await interactiveHtmlUrls(documentId, content),
+  );
+}
+
 function nanoid(size = 12): string {
   const chars =
     "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
@@ -97,6 +114,10 @@ async function replaceDocumentFromExternal(args: {
       tx as unknown as ReturnType<typeof getDb>,
       [args.document.id],
       args.ctx,
+    );
+    await assertLocalFolderAllowsPagesEdit(
+      tx as unknown as ReturnType<typeof getDb>,
+      [args.document.id],
     );
     const applied = await tx
       .update(schema.documents)
@@ -171,10 +192,11 @@ async function replaceDocumentFromExternal(args: {
   });
 }
 
-// Baselines hashed before this canonical form have no prefix. One that no
-// longer matches may differ only because the parse changed, so it cannot say
-// whether the content did.
-const CONTENT_HASH_PREFIX = "v2:";
+// Baselines hashed before this canonical form have an older prefix, or none.
+// One that no longer matches may differ only because the parse changed, so it
+// cannot say whether the content did. v3 reads text between backticks
+// literally.
+const CONTENT_HASH_PREFIX = "v3:";
 
 function hashContent(content: string | null | undefined): string {
   return `${CONTENT_HASH_PREFIX}${crypto
@@ -191,7 +213,24 @@ function changedSinceSync(
   if (!baseline) return null;
   const hash = hashContent(content);
   if (baseline.startsWith(CONTENT_HASH_PREFIX)) return hash !== baseline;
-  return hash.slice(CONTENT_HASH_PREFIX.length) === baseline ? false : null;
+  const digest = baseline.slice(baseline.indexOf(":") + 1);
+  return hash.slice(CONTENT_HASH_PREFIX.length) === digest ? false : null;
+}
+
+/**
+ * Whether a page last synced before v3 shows a <br> between backticks as text
+ * where Notion shows a line break. Content read that tag as a line break then,
+ * as Notion's markdown still does, so the page pulls Notion's copy once to get
+ * the break back.
+ */
+function showsNotionLineBreakAsTag(
+  content: string | null | undefined,
+  baseline: string | null | undefined,
+): boolean {
+  if (!content || !baseline || baseline.startsWith(CONTENT_HASH_PREFIX))
+    return false;
+  if (!content.includes("`") || !content.includes("<br")) return false;
+  return notionMarkdownToNfm(content) !== canonicalizeNotionNfm(content);
 }
 
 function parseWarnings(link: Pick<LinkRow, "warningsJson"> | null): string[] {
@@ -289,11 +328,16 @@ function buildStatus(args: {
   const remoteKnown =
     args.remoteUpdatedAt ?? link?.lastKnownRemoteUpdatedAt ?? null;
   const localUpdatedAt = args.documentUpdatedAt ?? null;
-  const remoteChanged = Boolean(
-    remoteKnown &&
-    link?.lastPulledRemoteUpdatedAt &&
-    remoteKnown > link.lastPulledRemoteUpdatedAt,
-  );
+  const remoteChanged =
+    Boolean(
+      remoteKnown &&
+      link?.lastPulledRemoteUpdatedAt &&
+      remoteKnown > link.lastPulledRemoteUpdatedAt,
+    ) ||
+    showsNotionLineBreakAsTag(
+      args.documentContent,
+      link?.lastSyncedContentHash,
+    );
   const localChanged =
     (args.documentContent != null
       ? changedSinceSync(args.documentContent, link?.lastSyncedContentHash)
@@ -788,7 +832,11 @@ async function syncChildPagesFromPulledContent(args: {
 export async function unlinkDocumentFromNotion(
   owner: string,
   documentId: string,
+  ctx?: CallProvenance,
 ) {
+  // Unlinking deletes the comments Notion brought in, which agents can't do on
+  // a page set to Can view.
+  await assertAgentsMayCommentOnPageId(documentId, ctx);
   const db = getDb();
   await db
     .delete(schema.documentSyncLinks)
@@ -891,7 +939,7 @@ export async function linkDocumentToNotionPage(
     owner,
     "linking a page",
   );
-  await getDocument(documentId, owner);
+  await assertLocalFolderAllowsPageEdit(await getDocument(documentId, owner));
   // Linking ends in a pull that writes Notion's body to the page.
   await assertLegacyBodyWriter(documentId, { operation: "Notion link" });
   const pageId = normalizeNotionPageId(pageIdOrUrl);
@@ -912,7 +960,11 @@ export async function linkDocumentToNotionPage(
     // The page took its live copy, or a person locked it, after the checks
     // above. Linking changed nothing at Notion, so the page keeps the link it
     // had, if any.
-    if (isUnsupportedBodyWriter(error) || isAgentTextLockRefusal(error)) {
+    if (
+      isUnsupportedBodyWriter(error) ||
+      isAgentTextLockRefusal(error) ||
+      isSourceReadOnlyRefusal(error)
+    ) {
       await restoreSyncLink(previousLink, installed);
     }
     throw error;
@@ -1094,10 +1146,24 @@ async function pullDocumentFromNotionInner(
     });
   }
 
+  // Auto-sync pulls when only Notion looked changed. If an edit was saved here
+  // by the time both sides are read and Notion's content hasn't changed,
+  // pulling would replace that edit; leave it for a push.
+  if (!force && localChanged && !remoteChanged) {
+    return buildStatus({
+      connected: true,
+      documentId,
+      link,
+      remoteUpdatedAt: pageContent.lastEditedTime,
+      documentUpdatedAt: freshDocument.updatedAt,
+      documentContent: freshDocument.content,
+    });
+  }
+
   const newTitle = pageContent.title || freshDocument.title;
-  const newContent = keepVideoBlockIds(
+  const newContent = keepCodeBlockWrap(
     freshDocument.content,
-    pageContent.content,
+    keepVideoBlockIds(freshDocument.content, pageContent.content),
   );
   const newIcon = iconAfterNotionSync(freshDocument.icon, pageContent.icon);
   const contentChanged =
@@ -1255,12 +1321,17 @@ async function pushDocumentToNotionInner(
 
   const page = await fetchNotionPage(connection.accessToken, link.remotePageId);
   const remoteUpdatedAt = page.last_edited_time || null;
-  const timestampBumped = Boolean(
-    link.lastKnownRemoteUpdatedAt &&
-    remoteUpdatedAt &&
-    remoteUpdatedAt > link.lastKnownRemoteUpdatedAt,
-  );
-  let remoteChanged = timestampBumped;
+  // Recording a conflict moves lastKnownRemoteUpdatedAt to the remote edit's
+  // time, so after one the timestamp alone can't see that edit. Until a hash
+  // says otherwise, the recorded conflict stands.
+  const remoteChangedByTime =
+    Boolean(link.hasConflict) ||
+    Boolean(
+      link.lastKnownRemoteUpdatedAt &&
+      remoteUpdatedAt &&
+      remoteUpdatedAt > link.lastKnownRemoteUpdatedAt,
+    );
+  let remoteChanged = remoteChangedByTime;
   let remotePageContent: Awaited<
     ReturnType<typeof readNotionPageAsDocument>
   > | null = null;
@@ -1271,7 +1342,7 @@ async function pushDocumentToNotionInner(
     );
     remoteChanged =
       changedSinceSync(remotePageContent.content, link.lastSyncedContentHash) ??
-      timestampBumped;
+      remoteChangedByTime;
   }
   const localChanged =
     changedSinceSync(document.content, link.lastSyncedContentHash) ??
@@ -1343,12 +1414,15 @@ async function pushDocumentToNotionInner(
     accessToken: connection.accessToken,
     pageId: link.remotePageId,
     title: document.title,
-    content: document.content,
+    content: await notionContent(documentId, document.content),
     icon: document.icon,
   });
 
   const freshDocument = await getDocument(documentId, owner);
-  const newContent = keepVideoBlockIds(document.content, remote.content);
+  const newContent = keepCodeBlockWrap(
+    document.content,
+    keepVideoBlockIds(document.content, remote.content),
+  );
   const newTitle = remote.title || document.title;
   const newIcon = iconAfterNotionSync(freshDocument.icon, remote.icon);
   const contentChanged =
@@ -1370,7 +1444,11 @@ async function pushDocumentToNotionInner(
       updatedAt: pushedAt,
       ctx,
     }).catch((error: unknown) => {
-      if (!isUnsupportedBodyWriter(error) && !isAgentTextLockRefusal(error)) {
+      if (
+        !isUnsupportedBodyWriter(error) &&
+        !isAgentTextLockRefusal(error) &&
+        !isSourceReadOnlyRefusal(error)
+      ) {
         throw error;
       }
       // The page took its live copy, or is locked against the agent pushing it,
@@ -1696,7 +1774,7 @@ export async function createAndLinkNotionPage(
     accessToken: connection.accessToken,
     parentPageId: parentId,
     title: document.title,
-    content: document.content,
+    content: await notionContent(documentId, document.content),
     icon: document.icon,
   });
 

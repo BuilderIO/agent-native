@@ -49,7 +49,6 @@ import {
 import type {
   LiveScreenSnapshot,
   PatchProofState,
-  ResponsiveEditScope,
 } from "@/pages/design-editor/command-types";
 import { commitAfterPaint } from "@/pages/design-editor/commit-after-paint";
 import { clearAutoTextColorMarkerOnExplicitColorCommit } from "@/pages/design-editor/cross-screen-text-color";
@@ -81,8 +80,6 @@ import { prepareCanonicalSourceContent } from "../source-publication";
 import type { FileContentSaveCompletion } from "./save-file-content";
 
 export interface CommitVisualStylesArgs {
-  activeBreakpointUpperBoundPx: number | null;
-  activeBreakpointWidthStateRef: RefObject<number | undefined>;
   activeCanvasSourceType: "inline" | "localhost" | "fusion";
   activeCodeLayerProjection: CodeLayerProjection;
   activeFile: DesignFile;
@@ -154,7 +151,6 @@ export interface CommitVisualStylesArgs {
     selector?: string | null,
     options?: { forceFullDocument?: boolean },
   ) => PreviewContentReplaceResult;
-  responsiveEditScopeRef: RefObject<ResponsiveEditScope>;
   selectedElement: ElementInfo | null;
   selectedElementRef: RefObject<ElementInfo | null>;
   setCollabContent: Dispatch<SetStateAction<string | null>>;
@@ -171,11 +167,6 @@ export interface CommitVisualStylesArgs {
     html: string,
     options?: { recordHistory?: boolean },
   ) => boolean;
-  upsertMotionKeyframesFromStyles: (
-    styles: Record<string, string>,
-    elementInfo?: ElementInfo,
-    selector?: string,
-  ) => void;
   viewModeRef: RefObject<"single" | "overview">;
   ydoc: Y.Doc | null;
 }
@@ -217,8 +208,6 @@ export function runCommitVisualStyles(
 function commitVisualStylesWithOutcome(
   op: CanvasOperationHandle,
   {
-    activeBreakpointUpperBoundPx,
-    activeBreakpointWidthStateRef,
     activeCanvasSourceType,
     activeCodeLayerProjection,
     activeFile,
@@ -242,7 +231,6 @@ function commitVisualStylesWithOutcome(
     recordLocalContentHistoryEntry,
     recordPendingVisualStyleEdit,
     replacePreviewContent,
-    responsiveEditScopeRef,
     selectedElement,
     selectedElementRef,
     setCollabContent,
@@ -255,7 +243,6 @@ function commitVisualStylesWithOutcome(
     t,
     undoManagerRef,
     updateLiveScreenSnapshotContent,
-    upsertMotionKeyframesFromStyles,
     viewModeRef,
     ydoc,
   }: CommitVisualStylesArgs,
@@ -347,12 +334,10 @@ function commitVisualStylesWithOutcome(
     onNoRenderedBox?.();
     return op.fail("no_rendered_box");
   }
-  upsertMotionKeyframesFromStyles(styles, options.elementInfo, selector);
   if (isRunningAppSourceType(activeCanvasSourceType)) {
     const targetInfo = liveTargetInfo;
     if (
       (!options.runtimeApplied || runtimePreviewStale) &&
-      activeBreakpointUpperBoundPx == null &&
       typeof (window as any).__designCanvasSendStyleForScreen === "function"
     ) {
       replayPendingVisualStyleRuntimePatch(
@@ -421,7 +406,6 @@ function commitVisualStylesWithOutcome(
           targetNode.attributes["preserveaspectratio"] === undefined),
     ) &&
     (!options.runtimeApplied || runtimePreviewStale) &&
-    activeBreakpointUpperBoundPx == null &&
     typeof sendStyleChange === "function";
   const sendRuntimeStylePreview = (): void => {
     if (!runtimeStyleApplied) return;
@@ -450,17 +434,6 @@ function commitVisualStylesWithOutcome(
   if (targetNode && linkedComponentRootForNode(targetNode, projection)) {
     const durableNodeId =
       targetNode.dataAttributes["data-agent-native-node-id"];
-    const lowerBoundPx =
-      responsiveEditScopeRef.current === "only"
-        ? (activeBreakpointWidthStateRef.current ?? null)
-        : null;
-    if (activeBreakpointUpperBoundPx !== null || lowerBoundPx !== null) {
-      toast.error(
-        t("designEditor.componentInstances.linkedEditScopeUnsupported"),
-        { duration: 4000 },
-      );
-      return op.fail("linked_scope_unsupported");
-    }
     if (!durableNodeId) {
       toast.error(t("designEditor.patchProof.selectorMissing"), {
         duration: 4000,
@@ -605,25 +578,6 @@ function commitVisualStylesWithOutcome(
   function commitStylesAfterPaint(op: CanvasOperationHandle): void {
     const latestContent = getScreenContent(activeFile.id);
 
-    // §6.4 — Breakpoint-scoped editing (Framer cascade). Reuses the
-    // `projection` and `targetNode` resolved above for the patch-proof
-    // block; the patch targets the node id, so it holds on the latest
-    // content even if a commit landed in between. When a non-base breakpoint frame is
-    // active, EVERY property routes through the single class-vs-media
-    // decision (planBreakpointStyleWrite):
-    //
-    // - Tailwind-utility values become width-scoped responsive classes
-    //   (`max-[<bound>px]:text-lg`), replacing any same-stem token at the
-    //   same bound.
-    // guard:allow-raw-color - prose naming CSS value kinds, not a color literal
-    // - Raw CSS values (exact px from drags, rgb()/calc(), …) become
-    //   managed `@media (max-width: <bound>px)` rules in the
-    //   `<style data-agent-native-breakpoints>` block, targeting the
-    //   element's stable node id.
-    //
-    // Base edits (no active breakpoint, or the active frame is the widest
-    // context) keep the plain inline-style path and cascade down to every
-    // narrower breakpoint unless overridden there.
     // `selector` was resolved against `baseContent`; on a newer document it
     // can match a different element, so only a node id may carry the write.
     const selectorIsCurrent = latestContent === baseContent;
@@ -639,11 +593,6 @@ function commitVisualStylesWithOutcome(
           property,
           value,
           source: projection.source,
-          upperBoundPx: activeBreakpointUpperBoundPx,
-          lowerBoundPx:
-            responsiveEditScopeRef.current === "only"
-              ? activeBreakpointWidthStateRef.current
-              : null,
         });
         if (patch.result.status !== "applied") {
           return {
@@ -665,20 +614,16 @@ function commitVisualStylesWithOutcome(
       },
     );
     const legacyFallbackContent =
-      stylePatch.failed &&
-      activeBreakpointUpperBoundPx == null &&
-      selectorIsCurrent
+      stylePatch.failed && selectorIsCurrent
         ? applyInlineStylesToHtml(latestContent, selector, {
             ...Object.fromEntries(entries),
           })
         : null;
-    const resizedNodeId =
-      activeBreakpointUpperBoundPx == null &&
-      entries.some(
-        ([property]) => property === "width" || property === "height",
-      )
-        ? targetNode?.dataAttributes["data-agent-native-node-id"]
-        : undefined;
+    const resizedNodeId = entries.some(
+      ([property]) => property === "width" || property === "height",
+    )
+      ? targetNode?.dataAttributes["data-agent-native-node-id"]
+      : undefined;
     const scopedContent =
       resizedNodeId && !stylePatch.failed
         ? pinFixedFlexSiblingsOfNode(stylePatch.content, resizedNodeId)
@@ -688,7 +633,6 @@ function commitVisualStylesWithOutcome(
       scopedContent,
       scopedFailure: stylePatch.failed,
       legacyFallbackContent,
-      breakpointScoped: activeBreakpointUpperBoundPx != null,
     });
     if ("error" in commitResolution) {
       const failureMessage = codeLayerPatchMessage(

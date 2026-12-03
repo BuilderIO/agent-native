@@ -1,25 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  workspaceAppCatalogRoute,
-  workspaceAppRoute,
-} from "./workspace-app-route";
+import { workspaceAppRoute } from "./workspace-app-route";
 
-describe("workspace app catalog destinations", () => {
-  it("links the control plane to its own mount instead of embedding itself", () => {
-    expect(workspaceAppCatalogRoute("dispatch")).toBe("/dispatch");
-  });
-
-  it.each(["notes", "sales ops", "nested/path"])(
+describe("workspace app routes", () => {
+  // oracle-change: workspaceAppCatalogRoute was deleted along with its last caller.
+  it.each(["notes", "sales ops", "nested/path", "dispatch"])(
     "keeps %s on its encoded app route",
     (id) => {
-      expect(workspaceAppCatalogRoute(id)).toBe(
-        `/apps/${encodeURIComponent(id)}`,
-      );
+      expect(workspaceAppRoute(id)).toBe(`/apps/${encodeURIComponent(id)}`);
     },
   );
-
-  it("preserves explicit embed route construction", () => {
-    expect(workspaceAppRoute("dispatch")).toBe("/apps/dispatch");
-  });
 });

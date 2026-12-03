@@ -4,6 +4,7 @@ import { ReactNodeViewRenderer } from "@tiptap/react";
 import { defaultMarkdownSerializer } from "prosemirror-markdown";
 
 import { ImageBlock } from "./ImageBlock";
+import { blankMediaWithoutReact } from "./media-without-react";
 
 export interface ContentImageOptions extends ImageOptions {
   documentId?: string;
@@ -139,5 +140,9 @@ export const ImageNode = Image.extend<ContentImageOptions>({
 
   addNodeView() {
     return ReactNodeViewRenderer(ImageBlock);
+  },
+
+  addProseMirrorPlugins() {
+    return [...(this.parent?.() ?? []), blankMediaWithoutReact(this.name)];
   },
 });

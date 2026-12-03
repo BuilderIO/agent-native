@@ -7,6 +7,7 @@ import {
   type AttachmentAdapter,
 } from "@assistant-ui/react";
 import { Editor } from "@tiptap/core";
+import { EditorView } from "@tiptap/pm/view";
 import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { toast } from "sonner";
@@ -627,6 +628,77 @@ describe("createTiptapComposerExtensions", () => {
     expect(
       container.querySelector(".agent-composer-prosemirror")?.textContent,
     ).toBe("");
+  });
+
+  it("focuses, fills, and selects without scrolling when the caller prevents it", async () => {
+    const focusRef = React.createRef<TiptapComposerHandle>();
+    const dispatch = vi.spyOn(EditorView.prototype, "dispatch");
+    const scrollRequests = () =>
+      dispatch.mock.calls.filter(
+        ([transaction]) => transaction.scrolledIntoView,
+      ).length;
+    function Harness() {
+      const runtime = useLocalRuntime(emptyChatModelAdapter);
+      return React.createElement(
+        AssistantRuntimeProvider,
+        { runtime },
+        React.createElement(
+          TooltipProvider,
+          null,
+          React.createElement(TiptapComposer, {
+            focusRef,
+            draftScope: "focus-without-scroll",
+            includeDefaultSlashSkills: false,
+            plusMenuMode: "hidden",
+            voiceEnabled: false,
+          }),
+        ),
+      );
+    }
+    const nextFrame = () =>
+      act(
+        async () =>
+          new Promise<void>((resolve) =>
+            window.requestAnimationFrame(() => resolve()),
+          ),
+      );
+    const editable = () =>
+      container.querySelector<HTMLElement>(".agent-composer-prosemirror");
+    const blur = () => act(() => editable()?.blur());
+
+    try {
+      act(() => root.render(React.createElement(Harness)));
+      await vi.waitFor(() => expect(editable()).not.toBeNull());
+      await nextFrame();
+      dispatch.mockClear();
+
+      act(() => focusRef.current?.focus({ preventScroll: true }));
+      await nextFrame();
+      expect(document.activeElement).toBe(editable());
+      blur();
+      act(() =>
+        focusRef.current?.setText("Reply text", undefined, {
+          preventScroll: true,
+        }),
+      );
+      await nextFrame();
+      blur();
+      act(() =>
+        focusRef.current?.setSelection(1, 3, "forward", {
+          preventScroll: true,
+        }),
+      );
+      await nextFrame();
+      expect(document.activeElement).toBe(editable());
+      expect(scrollRequests()).toBe(0);
+
+      blur();
+      act(() => focusRef.current?.focus());
+      await nextFrame();
+      expect(scrollRequests()).toBeGreaterThan(0);
+    } finally {
+      dispatch.mockRestore();
+    }
   });
 
   it("does not hand a draft from another session to a fresh composer", async () => {
@@ -2806,6 +2878,33 @@ describe("createTiptapComposerExtensions", () => {
     ).toBeNull();
   });
 
+  it("sends only on Mod+Enter when plain Enter is set to a new line", () => {
+    const enter = {
+      key: "Enter",
+      shiftKey: false,
+      metaKey: false,
+      ctrlKey: false,
+    };
+
+    expect(
+      getComposerSubmitIntentForEnterKey(enter, true, "newline"),
+    ).toBeNull();
+    expect(
+      getComposerSubmitIntentForEnterKey(
+        { ...enter, metaKey: true },
+        true,
+        "newline",
+      ),
+    ).toBe("immediate");
+    expect(
+      getComposerSubmitIntentForEnterKey(
+        { ...enter, ctrlKey: true },
+        false,
+        "newline",
+      ),
+    ).toBe("immediate");
+  });
+
   it("scrolls the composer caret into view for Shift+Enter line breaks", () => {
     const editor = new Editor({
       element: document.createElement("div"),
@@ -3873,6 +3972,61 @@ describe("TiptapComposer references", () => {
 });
 
 describe("TiptapComposer slash commands", () => {
+  it("submits literal paths when the slash menu has no match", async () => {
+    const onSubmit = vi.fn();
+    function Harness() {
+      const runtime = useLocalRuntime(emptyChatModelAdapter);
+      return React.createElement(
+        AssistantRuntimeProvider,
+        { runtime },
+        React.createElement(
+          TooltipProvider,
+          null,
+          React.createElement(TiptapComposer, {
+            onSubmit,
+            includeDefaultSlashSkills: false,
+            plusMenuMode: "hidden",
+            voiceEnabled: false,
+          }),
+        ),
+      );
+    }
+    act(() => root.render(React.createElement(Harness)));
+    const dom = container.querySelector(
+      ".agent-composer-prosemirror",
+    ) as HTMLElement;
+    const tiptap = (dom as HTMLElement & { editor: Editor }).editor;
+    const prompt =
+      "Please open /analytics/project/prj_example/latest and describe it.";
+    dom.focus();
+    for (const key of prompt) {
+      act(() => {
+        dom.dispatchEvent(
+          new KeyboardEvent("keydown", {
+            bubbles: true,
+            cancelable: true,
+            key,
+          }),
+        );
+        tiptap.commands.insertContent(key);
+      });
+      await act(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      });
+    }
+    await act(async () => {
+      dom.dispatchEvent(
+        new KeyboardEvent("keydown", {
+          bubbles: true,
+          cancelable: true,
+          key: "Enter",
+        }),
+      );
+    });
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+    expect(onSubmit.mock.calls[0][0]).toBe(prompt);
+  });
+
   it("locks submission without blurring the editable surface", () => {
     const focusRef = React.createRef<TiptapComposerHandle>();
 

@@ -22,7 +22,7 @@ import {
   type Selection,
   type Transaction,
 } from "@tiptap/pm/state";
-import { ReplaceStep } from "@tiptap/pm/transform";
+import type { ReplaceStep } from "@tiptap/pm/transform";
 import { Decoration, DecorationSet, type EditorView } from "@tiptap/pm/view";
 
 import { buildDocText } from "../comment-anchors";
@@ -31,6 +31,7 @@ import {
   commentHighlightKey,
   type CommentHighlightState,
 } from "./CommentHighlight";
+import { isReplaceStep } from "./replace-step";
 
 export type SuggestionHighlightKind =
   | "delete"
@@ -199,6 +200,7 @@ function insertionClass(spec: SuggestionHighlightSpec) {
 
 interface SettlingCommentHighlight {
   threadId: string;
+  threadIds: string[];
   className: string;
 }
 
@@ -211,12 +213,18 @@ function settlingCommentHighlight(
   spec: SuggestionHighlightSpec,
 ): SettlingCommentHighlight | null {
   if (!comments) return null;
-  const threadIds = comments.specs
-    .filter(
-      (comment) =>
-        !comment.blockId && comment.to > spec.from && spec.to > comment.from,
-    )
-    .map((comment) => comment.threadId);
+  const threadIds = [
+    ...new Set(
+      comments.specs
+        .filter(
+          (comment) =>
+            !comment.blockId &&
+            comment.to > spec.from &&
+            spec.to > comment.from,
+        )
+        .map((comment) => comment.threadId),
+    ),
+  ];
   const threadId =
     threadIds.find(
       (id) => id === comments.activeId || id === comments.hoveredId,
@@ -224,7 +232,10 @@ function settlingCommentHighlight(
   if (!threadId) return null;
   return {
     threadId,
-    className: `comment-highlight${commentHighlightEmphasis(
+    threadIds,
+    className: `comment-highlight${
+      threadIds.length > 1 ? " comment-highlight--overlap" : ""
+    }${commentHighlightEmphasis(
       threadIds,
       comments.activeId,
       comments.hoveredId,
@@ -245,6 +256,7 @@ function settlingWidget(
       parent = document.createElement("span");
       parent.className = comment.className;
       parent.setAttribute("data-comment-thread", comment.threadId);
+      parent.setAttribute("data-comment-threads", comment.threadIds.join(" "));
       widget.append(parent);
     }
     appendSuggestionText(
@@ -841,6 +853,7 @@ function buildDecorations(
               spec.insertedPresentation?.from,
               spec.insertedPresentation?.to,
               comment?.threadId,
+              comment?.threadIds.join(" "),
               comment?.className,
               side,
             ]),
@@ -1109,10 +1122,10 @@ function typedDraftSpecs(
 ): SuggestionHighlightSpec[] {
   const step = tr.steps.length === 1 ? tr.steps[0] : null;
   const removed =
-    step instanceof ReplaceStep ? typedRemoval(tr.before, step) : null;
+    step && isReplaceStep(step) ? typedRemoval(tr.before, step) : null;
   let next = specs;
   let typed: SuggestionHighlightSpec | null = null;
-  if (step instanceof ReplaceStep && removed !== null) {
+  if (step && isReplaceStep(step) && removed !== null) {
     const drafts = specs.filter((spec) => spec.draft && !spec.settling);
     const inside = drafts.some(
       (spec) => spec.from <= step.from && step.to <= spec.to,

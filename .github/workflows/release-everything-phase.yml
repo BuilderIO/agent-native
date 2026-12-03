@@ -867,6 +867,21 @@ jobs:
               throw new Error("The stable package Version Packages PR was not created in time.");
             }
 
+            async function releaseMergeRunFailureReason(run) {
+              try {
+                const messages = [];
+                for (const job of await listWorkflowRunJobs(run.id)) {
+                  if (job.conclusion !== "failure") continue;
+                  messages.push(...(await failureAnnotations(job)));
+                }
+                return messages
+                  .filter((message) => !/^Process completed with exit code \d+\.$/.test(message))
+                  .join(" ");
+              } catch (error) {
+                return `its failure annotations could not be read: ${describeRequestFailure(error)}`;
+              }
+            }
+
             async function waitForReleaseMerge(pr) {
               const deadline = phaseDeadline(210 * 60_000);
               if (deadline <= Date.now()) {
@@ -874,12 +889,64 @@ jobs:
                   `Not enough coordinator time remains to wait for stable release PR #${pr.number}.`,
                 );
               }
-              while (Date.now() < deadline) {
-                const current = (await github.rest.pulls.get({
+              // A brief GitHub error must not end a wait that lasts hours, but this
+              // long with every read of one kind failing still ends it.
+              const maxReadFailureMs = 3 * 60_000;
+              let lastMergeRunState = "";
+
+              // The returned reader resolves undefined when a transient failure
+              // left it unread.
+              function toleratingBriefFailures(label, read, isBrief = isTransientDispatchFailure) {
+                let failingSince = null;
+                return async (...args) => {
+                  try {
+                    const result = await read(...args);
+                    failingSince = null;
+                    return result;
+                  } catch (error) {
+                    if (!isBrief(error, ...args)) throw error;
+                    failingSince ??= Date.now();
+                    if (Date.now() - failingSince >= maxReadFailureMs) {
+                      throw new Error(
+                        `Could not read ${label} for ${maxReadFailureMs / 60_000} minutes: ${describeRequestFailure(error)}`,
+                        { cause: error },
+                      );
+                    }
+                    core.warning(`Could not read ${label} (${describeRequestFailure(error)}); retrying.`);
+                    return undefined;
+                  }
+                };
+              }
+
+              const readReleasePull = toleratingBriefFailures(
+                `stable release PR #${pr.number}`,
+                async () => (await github.rest.pulls.get({
                   owner,
                   repo,
                   pull_number: pr.number,
-                })).data;
+                })).data,
+              );
+              const readMergeRunIds = new Set();
+              const readMergeRun = toleratingBriefFailures(
+                `the merge run for stable release PR #${pr.number}`,
+                async (runId) => {
+                  const run = await getRun(runId);
+                  readMergeRunIds.add(runId);
+                  return run;
+                },
+                // GitHub can answer 404 for a run it has just returned from a
+                // dispatch; once the run has been read, a 404 means it is gone.
+                (error, runId) =>
+                  isTransientDispatchFailure(error) ||
+                  ((error?.status ?? error?.response?.status) === 404 &&
+                    !readMergeRunIds.has(runId)),
+              );
+              const mergeRuns = new Map();
+
+              // Resolves the merge commit once the PR merges, otherwise null.
+              async function pollReleaseMerge() {
+                const current = await readReleasePull();
+                if (!current) return null;
                 if (current.merged) {
                   // Production treats a blank source_ref as "latest main".
                   if (!/^[0-9a-f]{40}$/.test(current.merge_commit_sha || "")) {
@@ -893,6 +960,54 @@ jobs:
                 if (current.state === "closed") {
                   throw new Error(`Stable release PR #${pr.number} closed without merging: ${pr.html_url}`);
                 }
+                const head = current.head?.sha;
+                if (!/^[0-9a-f]{40}$/.test(head || "") ||
+                    !/^[0-9a-f]{40}$/.test(current.base?.sha || "") ||
+                    !Number.isFinite(Date.parse(current.updated_at))) {
+                  throw new Error(`Stable release PR #${pr.number} has no exact dispatch metadata.`);
+                }
+                let dispatchReceipt = mergeRuns.get(head);
+                if (!dispatchReceipt) {
+                  // This merge workflow runs on main so it never publishes a
+                  // pending check against the PR it is responsible for merging.
+                  dispatchReceipt = await dispatch("auto-merge-version-packages.yml", "main", {
+                    pull_request_number: String(current.number),
+                    base_sha: current.base.sha,
+                    head_sha: head,
+                    pr_updated_at: current.updated_at,
+                  });
+                  mergeRuns.set(head, dispatchReceipt);
+                }
+                const mergeRun = await readMergeRun(dispatchReceipt.id);
+                if (mergeRun === undefined) return null;
+                const mergeRunState = mergeRun
+                  ? `${mergeRun.status}/${mergeRun.conclusion || "pending"}`
+                  : "not started";
+                if (mergeRunState !== lastMergeRunState) {
+                  core.info(
+                    `Stable release PR #${pr.number} merge run: ${mergeRunState}${mergeRun ? ` ${mergeRun.html_url}` : ""}`,
+                  );
+                  lastMergeRunState = mergeRunState;
+                }
+                if (mergeRun?.status !== "completed" || mergeRun.conclusion === "success") {
+                  return null;
+                }
+                // A new head cancels the old head's merge run, possibly between the
+                // PR read above and the run read, so only the still-current head's
+                // run is final.
+                const latest = await readReleasePull();
+                if (!latest || latest.merged || latest.head?.sha !== current.head.sha) {
+                  return null;
+                }
+                const reason = await releaseMergeRunFailureReason(mergeRun);
+                throw new Error(
+                  `Stable release PR #${pr.number} will not merge: its merge run ended ${mergeRun.conclusion}${reason ? ` (${reason})` : ""}: ${mergeRun.html_url}`,
+                );
+              }
+
+              while (Date.now() < deadline) {
+                const mergeSha = await pollReleaseMerge();
+                if (mergeSha) return mergeSha;
                 const remaining = deadline - Date.now();
                 if (remaining <= 0) break;
                 await sleep(Math.min(pollIntervalMs, remaining));

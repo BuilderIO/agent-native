@@ -102,11 +102,7 @@ Every Agent-Native app exposes one canonical MCP URL:
 https://<your-app>.agent-native.com/mcp
 ```
 
-In the app, open **Settings → Connections → Integrations** and search for the host name you
-already know: Claude, Claude Cowork, Claude Code, Anthropic, ChatGPT, OpenAI,
-Codex, Grok, or xAI. The one external-host result opens **Settings → MCP server** with
-the closest guide selected. Copy the **MCP server URL** and paste it into the AI
-host. The URL is the deployed app base URL plus `/mcp`.
+In the app, open **Settings → MCP server** and select your host. Copy the **MCP server URL** and paste it into your host. The URL is the deployed app base URL followed by `/mcp`.
 
 For workspace or cross-app work, use Dispatch:
 
@@ -186,10 +182,13 @@ and static-token fallback.
 
 ### Claude and ChatGPT OAuth {#oauth}
 
-Claude / Claude Desktop: add a custom connector, paste the MCP URL, click
-**Connect**, sign in with your Agent-Native account, approve the MCP scopes,
-and enable the connector in a chat. Claude Code uses the same URL: add it as a
-remote HTTP MCP server, run `/mcp`, then choose **Authenticate**.
+Claude and Claude Desktop: **Add to Claude** opens **Customize → Connectors**. If the setup form is empty, add a custom connector and enter the app name and MCP URL. Sign in to Agent-Native, approve access, and enable the connector in a chat.
+
+Claude Code: run the command below, then run `claude mcp get <server-name>` in the same terminal to check the registration. Open a new Claude Code session, run `/mcp`, and choose **Authenticate**.
+
+```bash
+claude mcp add --transport http --scope user <server-name> <mcp-url>
+```
 
 ChatGPT: custom MCP apps require a supported ChatGPT web workspace. If you have
 access, open **Settings → Apps → Advanced settings**, enable developer mode when
@@ -212,13 +211,15 @@ covered in [Standard remote MCP OAuth](#standard-oauth) below.
 
 ### Cursor, VS Code, and Codex {#install-links}
 
-The **Cursor** and **VS Code** tabs in **Settings → MCP server** and on
-`/mcp/connect` have install buttons. **Add to Cursor** opens Cursor's
-**Install MCP server?** prompt. **Add to VS Code** and **Add to VS Code
-Insiders** open a server page with an **Install** button. A link carries only
-the server name, the transport, and the MCP URL; it never carries a token,
+The **Claude**, **Cursor**, and **VS Code** guides in **Settings → MCP server**
+and on `/mcp/connect` have install buttons. **Add to Claude** opens Claude's
+add-connector dialog with the name and URL filled in. **Add to Cursor** opens
+Cursor's **Install MCP server?** prompt. **Add to VS Code** and **Add to VS Code
+Insiders** open a server page with an **Install** button. A link carries only a name and the MCP URL, plus the transport for VS Code; it never carries a token,
 header, or account detail. The client runs its own OAuth sign-in the first time
 it connects. In VS Code, the tools then appear in the Chat view in Agent mode.
+Without the button, run **Chat: Open Customizations**, open **MCP Servers**,
+select **+**, choose **HTTP**, and paste the MCP URL.
 
 For Codex, run `codex mcp add <server-name> --url <mcp-url>`, then
 `codex mcp login <server-name>` to sign in with OAuth. The **Codex** tab fills

@@ -36,6 +36,7 @@ export interface ScreenFile {
   id: string;
   filename: string;
   content: string;
+  contentBytes?: number | null;
   sourceState?: "unloaded" | "loading" | "deferred" | "ready" | "error";
   source?: string;
   sourceType?: string;
@@ -50,6 +51,7 @@ export interface ScreenFile {
   heightMode?: ScreenHeightMode;
   url?: string;
   previewUrl?: string;
+  tunnelUrl?: string;
   bridgeUrl?: string;
   codeLayerSource?: CodeLayerSource;
   connectionId?: string;
@@ -99,7 +101,6 @@ export type MultiScreenCanvasTool =
   | "pen"
   | "hand"
   | "comment"
-  | "draw"
   | "scale";
 
 export interface CanvasToolProps {
@@ -180,6 +181,7 @@ export interface MultiScreenCanvasProps {
   onSourceDemandChange?: (demand: {
     pinned: readonly string[];
     preview: readonly string[];
+    inView: readonly string[];
   }) => void;
   onSourceRetry?: (screenId: string) => void;
   zoom: number;
@@ -339,17 +341,9 @@ export interface MultiScreenCanvasProps {
   ) => void;
   selectAllRequest?: number;
   clearSelectionRequest?: number;
-  onAddBreakpoint?: (widthPx: number) => void;
-  breakpointMutationPending?: boolean;
   onActiveBreakpointChange?: (
     screenId: string,
     widthPx: number | undefined,
-  ) => void;
-  onRemoveBreakpoint?: (screenId: string, widthPx: number) => void;
-  onChangeBreakpointWidth?: (
-    screenId: string,
-    widthPx: number,
-    nextWidthPx: number,
   ) => void;
   onEditBreakpoint?: (screenId: string, widthPx: number) => void;
   onSelectionChange?: (
@@ -533,7 +527,7 @@ export interface MultiScreenCanvasProps {
   gradientEditTarget?: GradientEditOverlayTarget | null;
   onDropFiles?: (
     files: File[],
-    target: { canvasPoint: Point; frameId?: string },
+    target: { point: Point; screenId?: string },
   ) => void;
   cameraCommand?: {
     fitBounds: FrameBounds;
@@ -633,11 +627,7 @@ export type MultiScreenCanvasBoardProps = Pick<
 
 export type MultiScreenCanvasBreakpointsProps = Pick<
   MultiScreenCanvasProps,
-  | "onAddBreakpoint"
-  | "breakpointMutationPending"
   | "onActiveBreakpointChange"
-  | "onRemoveBreakpoint"
-  | "onChangeBreakpointWidth"
   | "onEditBreakpoint"
   | "renderBreakpointContent"
   | "onBreakpointContentHeightChange"
@@ -899,6 +889,7 @@ export interface ResizeDragState {
   type: "resize";
   originClient: Point;
   originFrames: FrameGeometryById;
+  startFrames: FrameGeometryById;
   savedFrames: FrameGeometryById;
   originBounds: FrameGeometry;
   targetIds: string[];

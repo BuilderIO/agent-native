@@ -8,6 +8,7 @@ import {
   CredentialStoreUnavailableError,
   runWithRequestContext,
 } from "@agent-native/core/server";
+import { workspaceAppAddressProblem } from "@agent-native/core/shared/workspace-links";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
@@ -17,6 +18,7 @@ import {
   listAvailableWorkspaceTemplates,
   listOrganizationVisibleWorkspaceApps,
   listWorkspaceApps,
+  getWorkspaceInfo,
   scaffoldWorkspaceAppFromTemplate,
   setAppCreationSettings,
   startWorkspaceAppCreation,
@@ -126,6 +128,7 @@ const mocks = vi.hoisted(() => {
         })),
       })),
     })),
+    resolveBuilderRequestAuthorization: vi.fn(),
     resolveBuilderCredentialsDetailed: vi.fn(async () => ({
       privateKey: null as string | null,
       publicKey: null as string | null,
@@ -232,6 +235,8 @@ vi.mock("@agent-native/core/server", async (importOriginal) => {
   return {
     ...actual,
     readOrgMemberRole: (...args: any[]) => mocks.readOrgMemberRole(...args),
+    resolveBuilderRequestAuthorization: (...args: unknown[]) =>
+      mocks.resolveBuilderRequestAuthorization(...args),
     resolveBuilderCredentialsDetailed: (...args: any[]) =>
       mocks.resolveBuilderCredentialsDetailed(...args),
     createBuilderProject: (...args: any[]) =>
@@ -319,6 +324,7 @@ afterEach(() => {
   }));
   mocks.resolveAccess.mockReset();
   mocks.resolveAccess.mockResolvedValue({ role: "viewer", resource: {} });
+  mocks.resolveBuilderRequestAuthorization.mockReset();
   mocks.resolveBuilderCredentialsDetailed.mockResolvedValue({
     privateKey: null,
     publicKey: null,
@@ -386,6 +392,25 @@ describe("getAppCreationSettings", () => {
 });
 
 describe("listWorkspaceApps", () => {
+  let isolatedCwd: string | null = null;
+  let isolatedCwdSpy: ReturnType<typeof vi.spyOn> | null = null;
+
+  beforeEach(() => {
+    isolatedCwd = fs.mkdtempSync(
+      path.join(os.tmpdir(), "dispatch-list-workspace-apps-"),
+    );
+    isolatedCwdSpy = vi.spyOn(process, "cwd").mockReturnValue(isolatedCwd);
+  });
+
+  afterEach(() => {
+    isolatedCwdSpy?.mockRestore();
+    isolatedCwdSpy = null;
+    if (isolatedCwd) {
+      fs.rmSync(isolatedCwd, { recursive: true, force: true });
+      isolatedCwd = null;
+    }
+  });
+
   function stubNoPendingContext() {
     for (const key of [
       "BRANCH",
@@ -607,7 +632,7 @@ describe("listWorkspaceApps", () => {
     ],
     ["APP_BASE_PATH", "https://beta.agent-workspace.builder.io", "/dispatch"],
   ] as const)(
-    "keeps mounted Workspace prefixes on gateway app URLs with %s",
+    "passes manifest app addresses through unchanged with %s",
     async (_mountConfig, gatewayUrl, appBasePath) => {
       const fetchMock = vi.fn(async () => {
         return new Response(
@@ -639,12 +664,58 @@ describe("listWorkspaceApps", () => {
       );
 
       expect(apps.find((app) => app.id === "customer-ticket-triage")?.url).toBe(
-        "https://beta.agent-workspace.builder.io/dispatch/apps/customer-ticket-triage",
+        "https://beta.agent-workspace.builder.io/customer-ticket-triage",
       );
     },
   );
 
-  it("applies APP_BASE_PATH to locally resolved workspace app URLs", async () => {
+  it("writes only app addresses into the registry for every manifest shape", async () => {
+    stubManifest([
+      { id: "dispatch", name: "Dispatch", path: "/dispatch" },
+      { id: "notes", name: "Notes", path: "/notes", url: "/notes" },
+      {
+        id: "atlas",
+        name: "Atlas",
+        path: "/atlas",
+        url: "https://beta.agent-workspace.builder.io/atlas/",
+      },
+      {
+        id: "mail",
+        name: "Mail",
+        path: "/mail",
+        url: "https://mail.example.test",
+      },
+    ]);
+    mocks.settings.set(settingsKey, { pendingApps: [pendingApp("drafts")] });
+    vi.stubEnv(
+      "WORKSPACE_GATEWAY_URL",
+      "https://beta.agent-workspace.builder.io/dispatch",
+    );
+    vi.stubEnv("APP_BASE_PATH", "");
+    vi.stubEnv("VITE_APP_BASE_PATH", "");
+
+    const apps = await runWithRequestContext(
+      {
+        userEmail: "dev@example.test",
+        requestOrigin: "https://beta.agent-workspace.builder.io",
+      },
+      () => listWorkspaceApps({ includeAgentCards: false }),
+    );
+
+    const urls = Object.fromEntries(apps.map((app) => [app.id, app.url]));
+    expect(urls).toEqual({
+      dispatch: "https://beta.agent-workspace.builder.io/dispatch",
+      notes: "https://beta.agent-workspace.builder.io/notes",
+      atlas: "https://beta.agent-workspace.builder.io/atlas",
+      mail: "https://mail.example.test",
+      drafts: null,
+    });
+    for (const app of apps) {
+      expect(workspaceAppAddressProblem(app)).toBeNull();
+    }
+  });
+
+  it("keeps Dispatch's APP_BASE_PATH out of locally resolved workspace app URLs", async () => {
     stubNoPendingContext();
     stubManifest([
       {
@@ -670,7 +741,7 @@ describe("listWorkspaceApps", () => {
     );
 
     expect(apps.find((app) => app.id === "customer-ticket-triage")?.url).toBe(
-      "https://beta.agent-workspace.builder.io/dispatch/apps/customer-ticket-triage",
+      "https://beta.agent-workspace.builder.io/customer-ticket-triage",
     );
   });
 
@@ -783,7 +854,7 @@ describe("listWorkspaceApps", () => {
     );
 
     expect(apps.find((app) => app.id === "todo")?.url).toBe(
-      "https://workspace-preview.vercel.app/apps/todo",
+      "https://workspace-preview.vercel.app/todo",
     );
   });
 
@@ -835,7 +906,7 @@ describe("listWorkspaceApps", () => {
       }),
     );
     expect(apps.map((app) => app.id)).toEqual(["atlas"]);
-    expect(apps[0]?.url).toBe("https://agent-workspace.builder.io/apps/atlas");
+    expect(apps[0]?.url).toBe("https://agent-workspace.builder.io/atlas");
   });
 
   it("signs the hosted registry request as the member with the deployment secret", async () => {
@@ -1454,7 +1525,7 @@ describe("listWorkspaceApps", () => {
       "https://beta.agent-workspace.builder.io/_agent-native/actions/list-workspace-apps?includeAgentCards=false&audience=all",
     );
     expect(apps[0]?.url).toBe(
-      "https://beta.agent-workspace.builder.io/apps/private-app",
+      "https://beta.agent-workspace.builder.io/private-app",
     );
   });
 
@@ -1830,6 +1901,121 @@ describe("listWorkspaceApps", () => {
     }
   });
 
+  it("reads an app icon from the deployment manifest", async () => {
+    stubNoPendingContext();
+    stubManifest([
+      { id: "dispatch", name: "Dispatch", path: "/dispatch" },
+      { id: "notes", name: "Notes", path: "/notes", icon: " users " },
+    ]);
+
+    const apps = await runWithRequestContext(
+      { userEmail: "dev@example.test" },
+      () => listWorkspaceApps({ includeAgentCards: false }),
+    );
+
+    expect(apps.find((app) => app.id === "notes")?.icon).toBe("users");
+    expect(apps.find((app) => app.id === "dispatch")).not.toHaveProperty(
+      "icon",
+    );
+  });
+
+  function writeFilesystemWorkspace(
+    workspaceRoot: string,
+    appDirs: string[],
+    files: Record<string, unknown> = {},
+  ) {
+    fs.writeFileSync(
+      path.join(workspaceRoot, "package.json"),
+      JSON.stringify({
+        name: "test-workspace",
+        "agent-native": { workspaceCore: "workspace-core" },
+      }),
+    );
+    for (const dir of appDirs) {
+      const appDir = path.join(workspaceRoot, dir);
+      fs.mkdirSync(appDir, { recursive: true });
+      const id = path.basename(dir);
+      fs.writeFileSync(
+        path.join(appDir, "package.json"),
+        JSON.stringify({ name: id, displayName: id }),
+      );
+    }
+    for (const [file, value] of Object.entries(files)) {
+      fs.mkdirSync(path.dirname(path.join(workspaceRoot, file)), {
+        recursive: true,
+      });
+      fs.writeFileSync(path.join(workspaceRoot, file), JSON.stringify(value));
+    }
+  }
+
+  async function listFilesystemWorkspaceApps(workspaceRoot: string) {
+    const cwdSpy = vi.spyOn(process, "cwd").mockReturnValue(workspaceRoot);
+    try {
+      stubNoPendingContext();
+      vi.stubEnv("NODE_ENV", "test");
+      vi.stubEnv("AGENT_NATIVE_WORKSPACE_APPS_JSON", "");
+      mocks.readConfiguredWorkspaceAppHomePath.mockResolvedValue(undefined);
+      return await runWithRequestContext(
+        { userEmail: "dev@example.test" },
+        () => listWorkspaceApps({ includeAgentCards: false }),
+      );
+    } finally {
+      cwdSpy.mockRestore();
+    }
+  }
+
+  it("discovers every app under apps/ without icons by default", async () => {
+    const workspaceRoot = fs.mkdtempSync(
+      path.join(os.tmpdir(), "dispatch-workspace-"),
+    );
+    try {
+      writeFilesystemWorkspace(workspaceRoot, [
+        "apps/dispatch",
+        "apps/notes",
+        "templates/elsewhere",
+      ]);
+
+      const apps = await listFilesystemWorkspaceApps(workspaceRoot);
+
+      expect(apps.map((app) => app.id)).toEqual(["dispatch", "notes"]);
+      for (const app of apps) expect(app).not.toHaveProperty("icon");
+    } finally {
+      fs.rmSync(workspaceRoot, { recursive: true, force: true });
+    }
+  });
+
+  it("honors the workspace app directory, include patterns, and icon overrides", async () => {
+    const workspaceRoot = fs.mkdtempSync(
+      path.join(os.tmpdir(), "dispatch-workspace-"),
+    );
+    try {
+      writeFilesystemWorkspace(
+        workspaceRoot,
+        ["apps/notes", "templates/notes-next", "templates/excluded"],
+        {
+          "agent-native.json": {
+            deployment: {
+              workspace: {
+                appsDirectory: "templates",
+                appInclude: ["*-next"],
+              },
+            },
+          },
+          ".agent-native/workspace-apps.json": {
+            apps: [{ id: "notes-next", path: "/notes-next", icon: "users" }],
+          },
+        },
+      );
+
+      const apps = await listFilesystemWorkspaceApps(workspaceRoot);
+
+      expect(apps.map((app) => app.id)).toEqual(["notes-next"]);
+      expect(apps[0]?.icon).toBe("users");
+    } finally {
+      fs.rmSync(workspaceRoot, { recursive: true, force: true });
+    }
+  });
+
   it("keeps healthy filesystem apps discoverable when config or routes cannot load", async () => {
     const workspaceRoot = fs.mkdtempSync(
       path.join(os.tmpdir(), "dispatch-workspace-"),
@@ -1882,6 +2068,39 @@ describe("listWorkspaceApps", () => {
 
       expect(apps.map((app) => app.id)).toEqual(["dispatch", "healthy"]);
       expect(mocks.readConfiguredWorkspaceAppHomePath).toHaveBeenCalledTimes(4);
+    } finally {
+      cwdSpy.mockRestore();
+      fs.rmSync(workspaceRoot, { recursive: true, force: true });
+    }
+  });
+
+  it("names an unloadable workspace config instead of listing a guessed apps directory", async () => {
+    const workspaceRoot = fs.mkdtempSync(
+      path.join(os.tmpdir(), "dispatch-workspace-"),
+    );
+    const cwdSpy = vi.spyOn(process, "cwd").mockReturnValue(workspaceRoot);
+    try {
+      writeFilesystemWorkspace(workspaceRoot, ["apps/healthy"]);
+      fs.writeFileSync(
+        path.join(workspaceRoot, "agent-native.config.ts"),
+        "export default {\n",
+      );
+      stubNoPendingContext();
+      vi.stubEnv("NODE_ENV", "test");
+
+      await expect(
+        runWithRequestContext({ userEmail: "dev@example.test" }, () =>
+          listWorkspaceApps({ includeAgentCards: false }),
+        ),
+      ).rejects.toMatchObject({
+        name: "WorkspaceAppLayoutUnreadableError",
+        message: expect.stringContaining(
+          "The workspace config could not be loaded",
+        ),
+      });
+      await expect(getWorkspaceInfo()).rejects.toMatchObject({
+        name: "WorkspaceAppLayoutUnreadableError",
+      });
     } finally {
       cwdSpy.mockRestore();
       fs.rmSync(workspaceRoot, { recursive: true, force: true });
@@ -2566,6 +2785,7 @@ describe("listWorkspaceApps", () => {
     expect(apps.find((app) => app.id === "mail")?.builderUrl).toContain(
       "feature-a",
     );
+    expect(apps.find((app) => app.id === "mail")?.url).toBeNull();
   });
 
   it("keeps the curated source id on a pending app summary", async () => {
@@ -3180,6 +3400,48 @@ describe("startWorkspaceAppCreation", () => {
     });
   });
 
+  it("gives local and hosted builders the same mounted route and readiness gates", async () => {
+    const local = await create();
+    expect(local.mode).toBe("local-agent");
+    if (local.mode !== "local-agent")
+      throw new Error("Expected a local prompt");
+    expect(local.prompt).toContain(
+      "The default workspace mount is /onboarding",
+    );
+    expect(local.prompt).toContain("resolve the actual mount and home");
+    expect(local.prompt).toContain("reuse the existing scoped connection");
+    expect(local.prompt).toContain('navigate("/review")');
+    expect(local.prompt).not.toContain("/apps/onboarding");
+    for (const requirement of [
+      "app-quality-bar/patterns/",
+      "apps/onboarding/DESIGN.md",
+      "apps/onboarding/app.manifest.ts",
+      "screens, entities, viewPolicy, and suggestableCapabilities",
+      "chosen and rejected UX options",
+      "12-row rubric and automatic fails",
+      "blind reviewer",
+      "60-second automated Playwright",
+      "empty, populated, narrow split pane at 520 px or less, and error",
+      "every nav item",
+      "three manifest-driven chat prompts",
+      "visible Loading..., native alert/confirm/prompt, or unexpected full-page reloads",
+    ]) {
+      expect(local.prompt).toContain(requirement);
+    }
+
+    stubHostedRuntime();
+    stubBuilderProjectConfigured();
+    mocks.runBuilderAgent.mockResolvedValueOnce({
+      branchName: "onboarding",
+      url: "https://builder.io/app/projects/project-1/branch/onboarding",
+      status: "processing",
+    });
+    await expect(create()).resolves.toMatchObject({ mode: "builder" });
+    expect(mocks.runBuilderAgent).toHaveBeenCalledWith(
+      expect.objectContaining({ prompt: local.prompt }),
+    );
+  });
+
   it("persists the curated source id for local-agent app creation", async () => {
     const result = await runWithRequestContext(
       { userEmail: "dev@example.test", orgId: "org-123" },
@@ -3405,6 +3667,56 @@ describe("startWorkspaceAppCreation", () => {
     expect(mocks.mutateSetting).toHaveBeenCalled();
   });
 
+  it("hands ordinary app creation data-scope and sample lifecycle guidance to Builder", async () => {
+    stubHostedRuntime();
+    stubBuilderProjectConfigured();
+    mocks.resolveBuilderCredentialsDetailed.mockResolvedValue(
+      credentials({
+        privateKey: "priv",
+        publicKey: "pub",
+        userId: "builder-user-42",
+      }),
+    );
+    mocks.runBuilderAgent.mockResolvedValue({
+      branchName: "tracker1",
+      url: "https://builder.io/app/projects/project-1/tracker1",
+      status: "processing",
+    });
+
+    const result = await runWithRequestContext(
+      { userEmail: "dev@example.test", orgId: "org-123" },
+      () =>
+        startWorkspaceAppCreation({
+          prompt: "Build a personal activity tracker",
+          appId: "tracker",
+        }),
+    );
+
+    expect(result.mode).toBe("builder");
+    expect(mocks.runBuilderAgent).toHaveBeenCalledOnce();
+    const { prompt } = mocks.runBuilderAgent.mock.calls[0][0];
+    expect(prompt).toMatch(
+      /authenticated caller.*access scope.*all domain reads and writes/i,
+    );
+    expect(prompt).toMatch(/scope private user records to their owner/i);
+    expect(prompt).toMatch(
+      /scope organization records to the active organization/i,
+    );
+    expect(prompt).toMatch(/enforce access checks for shared records/i);
+    expect(prompt).toMatch(/do not make all data private/i);
+    expect(prompt).toMatch(/visibly identify.*samples.*UI/i);
+    expect(prompt).toMatch(/mark.*stored records as samples/i);
+    expect(prompt).toMatch(/seed samples per user/i);
+    expect(prompt).toMatch(/scope sample reads and clearing to that user/i);
+    expect(prompt).toMatch(
+      /remember dismissal.*cleared samples do not return/i,
+    );
+    expect(prompt).toMatch(/never silently put samples in real accounts/i);
+    expect(prompt).toMatch(
+      /if any of these safeguards cannot be ensured, use an empty state/i,
+    );
+  });
+
   it("persists the curated source id with a hosted pending reservation", async () => {
     stubHostedRuntime();
     stubBuilderProjectConfigured();
@@ -3499,6 +3811,38 @@ describe("startWorkspaceAppCreation", () => {
     ).rejects.toThrow("already registered");
   });
 
+  it("refuses to scaffold when only the TS config moves the apps directory", async () => {
+    const workspaceRoot = fs.mkdtempSync(
+      path.join(os.tmpdir(), "dispatch-workspace-"),
+    );
+    const cwd = vi.spyOn(process, "cwd").mockReturnValue(workspaceRoot);
+    try {
+      fs.writeFileSync(
+        path.join(workspaceRoot, "package.json"),
+        JSON.stringify({
+          name: "test-workspace",
+          "agent-native": { workspaceCore: "workspace-core" },
+        }),
+      );
+      fs.writeFileSync(
+        path.join(workspaceRoot, "agent-native.config.ts"),
+        'export default { deployment: { workspace: { appsDirectory: "templates" } } };\n',
+      );
+
+      await expect(
+        runWithRequestContext(
+          { userEmail: "dev@example.test", orgId: "org-123" },
+          () => scaffoldWorkspaceAppFromTemplate({ template: "mail" }),
+        ),
+      ).rejects.toThrow(/add-app cannot read/);
+      expect(fs.existsSync(path.join(workspaceRoot, "apps"))).toBe(false);
+      expect(fs.existsSync(path.join(workspaceRoot, "templates"))).toBe(false);
+    } finally {
+      cwd.mockRestore();
+      fs.rmSync(workspaceRoot, { recursive: true, force: true });
+    }
+  });
+
   it("returns builder-error with the raw failure in detail when runBuilderAgent throws", async () => {
     stubHostedRuntime();
     stubBuilderProjectConfigured();
@@ -3519,6 +3863,34 @@ describe("startWorkspaceAppCreation", () => {
     expect(result.reason).toBe("builder-error");
     expect(result.detail).toBe("Builder keys are not configured");
     expect(result.message).not.toContain(leakedProjectId);
+  });
+
+  it("names the missing Builder membership instead of calling the failure temporary", async () => {
+    stubHostedRuntime();
+    stubBuilderProjectConfigured();
+    mocks.resolveBuilderCredentialsDetailed.mockResolvedValue(credentials());
+    mocks.runBuilderAgent.mockRejectedValue(
+      new ActionContractError(
+        "Builder could not find qa@example.com as a member of this Builder space.",
+        {
+          errorCode: "builder_space_membership_required",
+          statusCode: 400,
+        },
+      ),
+    );
+
+    const result = (await create("onboarding", {
+      userEmail: "dev@example.test",
+      orgId: "org-123",
+    })) as { mode: string; reason: string; message: string };
+
+    expect(result.mode).toBe("builder-unavailable");
+    expect(result.reason).toBe("builder-error");
+    expect(result.message).toContain("member of the connected Builder space");
+    expect(result.message).not.toContain("temporary");
+    expect(
+      mocks.settings.get("dispatch-app-creation-settings:org:org-123"),
+    ).toMatchObject({ pendingApps: [] });
   });
 
   it("classifies a disconnected Builder as builder-not-connected with a connect action", async () => {
@@ -3739,6 +4111,114 @@ describe("startWorkspaceAppCreation", () => {
       ),
     ).rejects.toMatchObject({ errorCode: "invalid_attachment" });
     expect(mocks.runBuilderAgent).not.toHaveBeenCalled();
+  });
+
+  function stubBuilderBranchStarted() {
+    mocks.runBuilderAgent.mockResolvedValueOnce({
+      branchName: "onboarding",
+      url: "https://builder.io/app/projects/project-1/branch/onboarding",
+      status: "processing",
+    });
+  }
+
+  it.each([
+    [400, "qa@example.test"],
+    [422, "member@example.test"],
+  ])(
+    "starts the branch after an email lookup rejection (%i)",
+    async (builderStatus, userEmail) => {
+      stubHostedRuntime();
+      stubBuilderProjectConfigured();
+      mocks.state.orgRole = "member";
+      mocks.resolveBuilderRequestAuthorization.mockResolvedValueOnce({
+        source: "legacy",
+        userId: "connected-space-user",
+      });
+      mocks.runBuilderAgent.mockRejectedValueOnce(
+        Object.assign(new Error("User not found for the provided email"), {
+          builderStatus,
+        }),
+      );
+      stubBuilderBranchStarted();
+
+      const result = await create("onboarding", {
+        userEmail,
+        orgId: "org-123",
+      });
+
+      expect(result).toMatchObject({ mode: "builder", appId: "onboarding" });
+      expect(mocks.resolveBuilderRequestAuthorization).toHaveBeenCalledWith({
+        requiredScope: "builder:agents:run",
+      });
+      expect(mocks.runBuilderAgent).toHaveBeenCalledTimes(2);
+      expect(mocks.runBuilderAgent).toHaveBeenNthCalledWith(
+        1,
+        expect.objectContaining({ projectId: leakedProjectId, userEmail }),
+      );
+      expect(mocks.runBuilderAgent).toHaveBeenNthCalledWith(
+        2,
+        expect.objectContaining({
+          projectId: leakedProjectId,
+          userId: "connected-space-user",
+        }),
+      );
+      expect(mocks.runBuilderAgent.mock.calls[1]?.[0]).not.toHaveProperty(
+        "userEmail",
+      );
+      expect(
+        mocks.settings.get("dispatch-app-creation-settings:org:org-123"),
+      ).toMatchObject({
+        pendingApps: [
+          expect.objectContaining({ id: "onboarding", createdBy: userEmail }),
+        ],
+      });
+    },
+  );
+
+  it("keeps missing workspace actor actionable and releases the reservation", async () => {
+    stubHostedRuntime();
+    stubBuilderProjectConfigured();
+    mocks.resolveBuilderRequestAuthorization.mockResolvedValueOnce({
+      source: "oauth",
+    });
+    mocks.runBuilderAgent.mockRejectedValueOnce(
+      Object.assign(new Error("User not found for the provided email"), {
+        builderStatus: 400,
+      }),
+    );
+
+    await expect(create()).resolves.toMatchObject({
+      mode: "builder-unavailable",
+      message: expect.stringContaining(
+        "check the connected account and space membership",
+      ),
+    });
+    expect(mocks.runBuilderAgent).toHaveBeenCalledOnce();
+    stubBuilderBranchStarted();
+    await expect(create()).resolves.toMatchObject({ mode: "builder" });
+  });
+
+  it("retains membership guidance when the fallback actor lookup fails", async () => {
+    stubHostedRuntime();
+    stubBuilderProjectConfigured();
+    mocks.resolveBuilderRequestAuthorization.mockRejectedValueOnce(
+      new Error("Unable to look up the workspace actor"),
+    );
+    mocks.runBuilderAgent.mockRejectedValueOnce(
+      Object.assign(new Error("User not found for the provided email"), {
+        builderStatus: 400,
+      }),
+    );
+
+    await expect(create()).resolves.toMatchObject({
+      mode: "builder-unavailable",
+      message: expect.stringContaining(
+        "check the connected account and space membership",
+      ),
+    });
+    expect(mocks.runBuilderAgent).toHaveBeenCalledOnce();
+    stubBuilderBranchStarted();
+    await expect(create()).resolves.toMatchObject({ mode: "builder" });
   });
 
   it("logs why Builder could not start the branch", async () => {

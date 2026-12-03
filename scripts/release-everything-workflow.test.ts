@@ -1208,16 +1208,78 @@ return removeSupersededReservations;`,
     });
   });
 
-  it("waits through the observed stable release review and CI delay", async () => {
+  const releaseHeadSha = "b".repeat(40);
+
+  function openReleasePull(headSha = releaseHeadSha) {
+    return {
+      number: 9132,
+      merged: false,
+      state: "open",
+      head: { sha: headSha },
+      base: { sha: "d".repeat(40) },
+      updated_at: "2026-12-01T18:17:31Z",
+    };
+  }
+
+  function releaseMergeRun(
+    id: number,
+    status: string,
+    conclusion: string | null,
+  ) {
+    return {
+      id,
+      status,
+      conclusion,
+      html_url: `https://github.com/BuilderIO/agent-native/actions/runs/${id}`,
+    };
+  }
+
+  const httpError = (status: number, message: string) =>
+    Object.assign(new Error(message), { status });
+
+  async function loadWaitForReleaseMerge({
+    pullsGet,
+    getRun,
+    dispatch = async () => ({
+      id: 2,
+      url: "https://github.com/BuilderIO/agent-native/actions/runs/2",
+    }),
+    sleep,
+    pollIntervalMs,
+    core = { info: () => {}, warning: () => {} },
+    listWorkflowRunJobs = async () => [],
+    failureAnnotations = async () => [],
+  }: {
+    pullsGet: () => Promise<Workflow>;
+    getRun: (runId: number) => Promise<Workflow>;
+    dispatch?: (
+      workflow: string,
+      ref: string,
+      inputs: Record<string, string>,
+    ) => Promise<{ id: number; url: string }>;
+    sleep: (ms: number) => Promise<void>;
+    pollIntervalMs: number;
+    core?: Workflow;
+    listWorkflowRunJobs?: (runId: number) => Promise<Workflow[]>;
+    failureAnnotations?: (job: Workflow) => Promise<string[]>;
+  }): Promise<(pr: Workflow) => Promise<string>> {
     const source = String((coordinator.with as Workflow).script);
     const helperStart = source.indexOf(
-      "async function waitForReleaseMerge(pr)",
+      "async function releaseMergeRunFailureReason(",
     );
     const helperEnd = source.indexOf(
       "\n\nasync function waitForStablePackagePublish",
       helperStart,
     );
+    const requestHelperStart = source.indexOf(
+      "function isTransientDispatchFailure(",
+    );
+    const requestHelperEnd = source.indexOf(
+      "\n\nasync function findDispatchedRun",
+      requestHelperStart,
+    );
     assert(helperStart >= 0 && helperEnd > helperStart);
+    assert(requestHelperStart >= 0 && requestHelperEnd > requestHelperStart);
     const AsyncFunction = Object.getPrototypeOf(
       async function () {},
     ).constructor;
@@ -1229,72 +1291,338 @@ return removeSupersededReservations;`,
       "sleep",
       "pollIntervalMs",
       "core",
-      `${source.slice(helperStart, helperEnd)}
+      "dispatch",
+      "getRun",
+      "listWorkflowRunJobs",
+      "failureAnnotations",
+      `${source.slice(requestHelperStart, requestHelperEnd)}
+${source.slice(helperStart, helperEnd)}
 return waitForReleaseMerge;`,
-    ) as (
-      github: Workflow,
-      owner: string,
-      repo: string,
-      phaseDeadline: (timeoutMs: number) => number,
-      sleep: (ms: number) => Promise<void>,
-      pollIntervalMs: number,
-      core: Workflow,
-    ) => (pr: Workflow) => Promise<string>;
+    );
+    return createWaitForReleaseMerge(
+      { rest: { pulls: { get: async () => ({ data: await pullsGet() }) } } },
+      "BuilderIO",
+      "agent-native",
+      (timeoutMs: number) => Math.min(350 * 60_000, Date.now() + timeoutMs),
+      sleep,
+      pollIntervalMs,
+      core,
+      dispatch,
+      getRun,
+      listWorkflowRunJobs,
+      failureAnnotations,
+    );
+  }
 
+  it("waits through the observed stable release review and CI delay", async () => {
     const realNow = Date.now;
     let now = 0;
     Date.now = () => now;
+    const sleep = async (ms: number) => {
+      now += ms;
+    };
+    const getRun = async () => releaseMergeRun(2, "in_progress", null);
     try {
-      const github = {
-        rest: {
-          pulls: {
-            get: async () => ({
-              data:
-                now >= 196 * 60_000
-                  ? { merged: true, merge_commit_sha: "a".repeat(40) }
-                  : { merged: false, state: "open" },
-            }),
-          },
-        },
-      } as Workflow;
-      const waitForReleaseMerge = await createWaitForReleaseMerge(
-        github,
-        "BuilderIO",
-        "agent-native",
-        (timeoutMs) => Math.min(350 * 60_000, Date.now() + timeoutMs),
-        async (ms) => {
-          now += ms;
-        },
-        20 * 60_000,
-        { info: () => {} },
-      );
+      const waitForReleaseMerge = await loadWaitForReleaseMerge({
+        pullsGet: async () =>
+          now >= 196 * 60_000
+            ? { merged: true, merge_commit_sha: "a".repeat(40) }
+            : openReleasePull(),
+        getRun,
+        sleep,
+        pollIntervalMs: 20 * 60_000,
+      });
       assert.equal(await waitForReleaseMerge({ number: 8062 }), "a".repeat(40));
       assert(now < 210 * 60_000);
 
       now = 120 * 60_000;
-      const noMergeGithub = {
-        rest: {
-          pulls: {
-            get: async () => ({ data: { merged: false, state: "open" } }),
-          },
-        },
-      } as Workflow;
-      const reserveBoundedWait = await createWaitForReleaseMerge(
-        noMergeGithub,
-        "BuilderIO",
-        "agent-native",
-        (timeoutMs) => Math.min(350 * 60_000, Date.now() + timeoutMs),
-        async (ms) => {
-          now += ms;
-        },
-        20 * 60_000,
-        { info: () => {} },
-      );
+      const reserveBoundedWait = await loadWaitForReleaseMerge({
+        pullsGet: async () => openReleasePull(),
+        getRun,
+        sleep,
+        pollIntervalMs: 20 * 60_000,
+      });
       await assert.rejects(
         reserveBoundedWait({ number: 8102 }),
         /did not merge in time/,
       );
       assert.equal(now, 330 * 60_000);
+    } finally {
+      Date.now = realNow;
+    }
+  });
+
+  it("stops waiting for the release PR once its merge run ends without merging", async () => {
+    const realNow = Date.now;
+    let now = 0;
+    Date.now = () => now;
+    const sleep = async (ms: number) => {
+      now += ms;
+    };
+    let runReads = 0;
+    const getRun = async (runId: number) => {
+      assert.equal(runId, 2);
+      runReads += 1;
+      if (runReads === 2) throw httpError(503, "Service Unavailable");
+      return now >= 29 * 60_000
+        ? releaseMergeRun(2, "completed", "failure")
+        : releaseMergeRun(2, "in_progress", null);
+    };
+    const warnings: string[] = [];
+    try {
+      const waitForReleaseMerge = await loadWaitForReleaseMerge({
+        pullsGet: async () => openReleasePull(),
+        getRun,
+        sleep,
+        pollIntervalMs: 15_000,
+        core: {
+          info: () => {},
+          warning: (message: string) => warnings.push(message),
+        },
+        listWorkflowRunJobs: async (runId) => {
+          assert.equal(runId, 2);
+          return [
+            { id: 20, conclusion: "failure" },
+            { id: 21, conclusion: "success" },
+          ];
+        },
+        failureAnnotations: async (job) => {
+          assert.equal(job.id, 20);
+          return [
+            "Required release PR checks are not green: Fast tests.",
+            "Process completed with exit code 1.",
+          ];
+        },
+      });
+      await assert.rejects(waitForReleaseMerge({ number: 9132 }), {
+        message:
+          "Stable release PR #9132 will not merge: its merge run ended failure (Required release PR checks are not green: Fast tests.): https://github.com/BuilderIO/agent-native/actions/runs/2",
+      });
+      assert.equal(now, 29 * 60_000);
+      assert.equal(warnings.length, 1);
+      assert.match(warnings[0], /HTTP 503: Service Unavailable/);
+
+      now = 29 * 60_000;
+      const unreadableReason = await loadWaitForReleaseMerge({
+        pullsGet: async () => openReleasePull(),
+        getRun,
+        sleep,
+        pollIntervalMs: 15_000,
+        listWorkflowRunJobs: async () => {
+          throw httpError(403, "Forbidden");
+        },
+      });
+      await assert.rejects(unreadableReason({ number: 9132 }), {
+        message:
+          "Stable release PR #9132 will not merge: its merge run ended failure (its failure annotations could not be read: HTTP 403: Forbidden): https://github.com/BuilderIO/agent-native/actions/runs/2",
+      });
+    } finally {
+      Date.now = realNow;
+    }
+  });
+
+  it("keeps waiting when the release PR head moves while its old merge run is cancelled", async () => {
+    const realNow = Date.now;
+    let now = 0;
+    Date.now = () => now;
+    const movedHeadSha = "c".repeat(40);
+    let pullReads = 0;
+    const dispatchedHeads: string[] = [];
+    try {
+      const waitForReleaseMerge = await loadWaitForReleaseMerge({
+        pullsGet: async () => {
+          pullReads += 1;
+          if (pullReads === 1) return openReleasePull();
+          return now >= 10 * 60_000
+            ? { merged: true, merge_commit_sha: "a".repeat(40) }
+            : openReleasePull(movedHeadSha);
+        },
+        dispatch: async (_workflow, _ref, inputs) => {
+          dispatchedHeads.push(inputs.head_sha);
+          const id = inputs.head_sha === releaseHeadSha ? 1 : 2;
+          return {
+            id,
+            url: `https://github.com/BuilderIO/agent-native/actions/runs/${id}`,
+          };
+        },
+        getRun: async (runId) =>
+          runId === 1
+            ? releaseMergeRun(1, "completed", "cancelled")
+            : releaseMergeRun(2, "in_progress", null),
+        sleep: async (ms) => {
+          now += ms;
+        },
+        pollIntervalMs: 15_000,
+      });
+      assert.equal(await waitForReleaseMerge({ number: 9132 }), "a".repeat(40));
+      assert.equal(now, 10 * 60_000);
+      assert.deepEqual(dispatchedHeads, [releaseHeadSha, movedHeadSha]);
+    } finally {
+      Date.now = realNow;
+    }
+  });
+
+  it("waits out a merge run GitHub cannot read yet, but not one that is gone", async () => {
+    const realNow = Date.now;
+    let now = 0;
+    Date.now = () => now;
+    const sleep = async (ms: number) => {
+      now += ms;
+    };
+    const warnings: string[] = [];
+    try {
+      let runReads = 0;
+      const notYetReadable = await loadWaitForReleaseMerge({
+        pullsGet: async () =>
+          now >= 60_000
+            ? { merged: true, merge_commit_sha: "a".repeat(40) }
+            : openReleasePull(),
+        getRun: async () => {
+          runReads += 1;
+          if (runReads <= 2) throw httpError(404, "Not Found");
+          return releaseMergeRun(2, "queued", null);
+        },
+        sleep,
+        pollIntervalMs: 15_000,
+        core: {
+          info: () => {},
+          warning: (message: string) => warnings.push(message),
+        },
+      });
+      assert.equal(await notYetReadable({ number: 9132 }), "a".repeat(40));
+      assert.deepEqual(warnings, [
+        "Could not read the merge run for stable release PR #9132 (HTTP 404: Not Found); retrying.",
+        "Could not read the merge run for stable release PR #9132 (HTTP 404: Not Found); retrying.",
+      ]);
+
+      now = 0;
+      const neverReadable = await loadWaitForReleaseMerge({
+        pullsGet: async () => openReleasePull(),
+        getRun: async () => {
+          throw httpError(404, "Not Found");
+        },
+        sleep,
+        pollIntervalMs: 15_000,
+      });
+      await assert.rejects(neverReadable({ number: 9132 }), {
+        message:
+          "Could not read the merge run for stable release PR #9132 for 3 minutes: HTTP 404: Not Found",
+      });
+      assert.equal(now, 3 * 60_000);
+
+      now = 0;
+      let goneReads = 0;
+      const gone = await loadWaitForReleaseMerge({
+        pullsGet: async () => openReleasePull(),
+        getRun: async () => {
+          goneReads += 1;
+          if (goneReads === 1) return releaseMergeRun(2, "queued", null);
+          throw httpError(404, "Not Found");
+        },
+        sleep,
+        pollIntervalMs: 15_000,
+      });
+      await assert.rejects(gone({ number: 9132 }), { message: "Not Found" });
+      assert.equal(now, 15_000);
+    } finally {
+      Date.now = realNow;
+    }
+  });
+
+  it("rides out brief GitHub read errors but not three minutes of them", async () => {
+    const realNow = Date.now;
+    let now = 0;
+    Date.now = () => now;
+    const sleep = async (ms: number) => {
+      now += ms;
+    };
+    const unavailable = () => httpError(503, "Service Unavailable");
+    const getRun = async () =>
+      now >= 29 * 60_000
+        ? releaseMergeRun(2, "completed", "failure")
+        : releaseMergeRun(2, "in_progress", null);
+    const readsAt = new Map<number, number>();
+    const warnings: string[] = [];
+    try {
+      const briefErrors = await loadWaitForReleaseMerge({
+        pullsGet: async () => {
+          const reads = (readsAt.get(now) ?? 0) + 1;
+          readsAt.set(now, reads);
+          if (
+            now === 15_000 ||
+            now === 30_000 ||
+            (now === 29 * 60_000 && reads === 2)
+          ) {
+            throw unavailable();
+          }
+          return openReleasePull();
+        },
+        getRun,
+        sleep,
+        pollIntervalMs: 15_000,
+        core: {
+          info: () => {},
+          warning: (message: string) => warnings.push(message),
+        },
+        listWorkflowRunJobs: async () => [{ id: 20, conclusion: "failure" }],
+        failureAnnotations: async () => [
+          "Required release PR checks are not green: Fast tests.",
+        ],
+      });
+      await assert.rejects(briefErrors({ number: 9132 }), {
+        message:
+          "Stable release PR #9132 will not merge: its merge run ended failure (Required release PR checks are not green: Fast tests.): https://github.com/BuilderIO/agent-native/actions/runs/2",
+      });
+      assert.equal(now, 29 * 60_000 + 15_000);
+      assert.deepEqual(warnings, [
+        "Could not read stable release PR #9132 (HTTP 503: Service Unavailable); retrying.",
+        "Could not read stable release PR #9132 (HTTP 503: Service Unavailable); retrying.",
+        "Could not read stable release PR #9132 (HTTP 503: Service Unavailable); retrying.",
+      ]);
+
+      now = 0;
+      const sustainedErrors = await loadWaitForReleaseMerge({
+        pullsGet: async () => {
+          throw unavailable();
+        },
+        getRun,
+        sleep,
+        pollIntervalMs: 15_000,
+      });
+      await assert.rejects(sustainedErrors({ number: 9132 }), {
+        message:
+          "Could not read stable release PR #9132 for 3 minutes: HTTP 503: Service Unavailable",
+      });
+      assert.equal(now, 3 * 60_000);
+
+      now = 0;
+      const sustainedRunErrors = await loadWaitForReleaseMerge({
+        pullsGet: async () => openReleasePull(),
+        getRun: async () => {
+          throw unavailable();
+        },
+        sleep,
+        pollIntervalMs: 15_000,
+      });
+      await assert.rejects(sustainedRunErrors({ number: 9132 }), {
+        message:
+          "Could not read the merge run for stable release PR #9132 for 3 minutes: HTTP 503: Service Unavailable",
+      });
+      assert.equal(now, 3 * 60_000);
+
+      now = 0;
+      const deniedRead = await loadWaitForReleaseMerge({
+        pullsGet: async () => {
+          throw httpError(403, "Forbidden");
+        },
+        getRun,
+        sleep,
+        pollIntervalMs: 15_000,
+      });
+      await assert.rejects(deniedRead({ number: 9132 }), {
+        message: "Forbidden",
+      });
+      assert.equal(now, 0);
     } finally {
       Date.now = realNow;
     }

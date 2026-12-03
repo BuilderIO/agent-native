@@ -1,4 +1,3 @@
-import { computeReparentedChildPosition } from "@shared/board-file";
 import type {
   CodeLayerNode,
   CodeLayerProjection,
@@ -59,8 +58,7 @@ import {
   stampContentHistorySelectionAfter,
 } from "@/pages/design-editor/history";
 import {
-  authoredAbsoluteChildOriginForNode,
-  getAbsolutePositioningForNodeInHtml,
+  authoredReparentedChildPosition,
   setAbsolutePositioningForNodeInHtml,
 } from "@/pages/design-editor/html-layer-positioning";
 import {
@@ -132,10 +130,6 @@ export interface LayerMoveArgs {
   handleScreenLayerMove: (intent: LayersPanelMoveIntent) => void;
   recordContentHistoryEntry: (entry: ContentHistoryEntry) => void;
   recordLocalContentHistoryEntry: (change: ContentHistoryChange) => void;
-  remapMotionTracksForClone: (
-    nodeIdMap: Map<string, string>,
-    targetFileId: string,
-  ) => void;
   runtimeStructureMoveRevisionRef: RefObject<number>;
   runtimeStructureInsertRevisionRef?: RefObject<number>;
   runtimeLayerSnapshotsById?: Record<string, { html: string }>;
@@ -252,24 +246,6 @@ function isNodeParentFlow(
   return isFlowDisplay(node.layout.parentDisplay);
 }
 
-function authoredReparentedChildPosition(
-  content: string,
-  nodeAttrId: string,
-  newParentAttrId: string,
-): { x: number; y: number } | null {
-  const sourcePosition = getAbsolutePositioningForNodeInHtml(
-    content,
-    nodeAttrId,
-  );
-  const childOrigin = authoredAbsoluteChildOriginForNode(
-    content,
-    newParentAttrId,
-  );
-  return sourcePosition && childOrigin
-    ? computeReparentedChildPosition(sourcePosition, childOrigin)
-    : null;
-}
-
 function tryDuplicateOnPanelDrop(
   intent: LayersPanelMoveIntent,
   targetOwner: CodeLayerOwner,
@@ -285,7 +261,6 @@ function tryDuplicateOnPanelDrop(
     getFreshActiveContent,
     getScreenContent,
     overviewSelectedScreenIds,
-    remapMotionTracksForClone,
     setSelectedElement,
     setSelectedLayerIdsState,
   }: Pick<
@@ -301,7 +276,6 @@ function tryDuplicateOnPanelDrop(
     | "getFreshActiveContent"
     | "getScreenContent"
     | "overviewSelectedScreenIds"
-    | "remapMotionTracksForClone"
     | "setSelectedElement"
     | "setSelectedLayerIdsState"
   >,
@@ -361,7 +335,6 @@ function tryDuplicateOnPanelDrop(
     },
   );
   if (publication.status !== "accepted") return "handled";
-  remapMotionTracksForClone(duplicated.nodeIdMap, targetOwner.fileId);
   const candidateProjection = buildCodeLayerProjection(duplicated.content, {
     source: { kind: "design-file", fileId: targetOwner.fileId },
   });
@@ -425,7 +398,6 @@ export function runLayerMove(
     contentUndoStackRef,
     recordContentHistoryEntry,
     recordLocalContentHistoryEntry,
-    remapMotionTracksForClone,
     runtimeLayerSnapshotsById,
     runtimeStructureMoveRevisionRef,
     runtimeStructureInsertRevisionRef,
@@ -491,7 +463,6 @@ export function runLayerMove(
             getFreshActiveContent,
             getScreenContent,
             overviewSelectedScreenIds,
-            remapMotionTracksForClone,
             setSelectedElement,
             setSelectedLayerIdsState,
           })

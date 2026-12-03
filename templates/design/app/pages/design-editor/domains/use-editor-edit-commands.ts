@@ -1,13 +1,8 @@
-import type { MotionAnimationClip } from "@shared/motion-timeline";
-import {
-  copyLayerAnimation,
-  pasteLayerAnimation,
-} from "@shared/motion-timeline";
 import { isRunningAppSourceType } from "@shared/source-mode";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { toast } from "sonner";
 
-import { type MotionDockTrack } from "@/components/design/MotionDock";
+import { flipScale } from "@/components/design/edit-panel/transform-helpers";
 import { resolveScreenHeightMode } from "@/components/design/multi-screen/screen-height";
 import type {
   RuntimeLayerRenameRequest,
@@ -50,6 +45,7 @@ import {
 import {
   overviewNudgeTargetsElement,
   overviewSelectionTargetsElement,
+  selectionIncludesLockedLayer,
 } from "../selection-state";
 import { type DesignFile } from "../types";
 import type { EditorActiveScreenAndGeometry } from "./use-editor-active-screen-and-geometry";
@@ -138,7 +134,6 @@ export function useEditorEditCommands({
     latestClipboardMutationContentRef,
     clipboardPasteUndoStackRef,
     clipboardPasteRedoStackRef,
-    activeBreakpointWidthStateRef,
     undoManagerRef,
     contentUndoStackRef,
     contentRedoStackRef,
@@ -169,7 +164,6 @@ export function useEditorEditCommands({
     resetGeometryCommitCoalescing,
     canEditDesign,
     canEditLiveScreens,
-    rawServerFilesByIdRef,
     historyFilesRef,
     leaseSources,
     pendingLocalFileContentsRef,
@@ -194,13 +188,11 @@ export function useEditorEditCommands({
     updateLiveScreenSnapshotContent,
   } = editorFilesAndSaving;
   const {
-    responsiveEditScopeRef,
     applyGeometryHistoryContentChangesRef,
     enqueueFrameGeometryDataSave,
     writeFrameGeometrySnapshot,
     handleGeometryCommit,
     activeFile,
-    activeBreakpointUpperBoundPx,
     activeCanvasSourceType,
   } = editorActiveScreenAndGeometry;
   const {
@@ -216,9 +208,6 @@ export function useEditorEditCommands({
   } = editorCanvasAndScreens;
   const {
     setContentRenderRevision,
-    motionTracks,
-    setMotionTracks,
-    selectedMotionTargetNodeId,
     canEditLiveScreen,
     replacePreviewContent,
     syncLiveScreenSnapshotPreview,
@@ -227,13 +216,13 @@ export function useEditorEditCommands({
   const {
     contentHistorySelectionAfterRef,
     suppressContentHistoryRef,
-    markMotionTracksDirty,
     applyLocalContentUpdate,
     applyFileContentUpdate,
   } = editorContentAndComponents;
   const { runtimeStructureInsertRevisionRef, selectionRevisionRef } =
     editorToolsAndVectors;
   const {
+    effectiveCodeLayerStateRef,
     selectedLayerTargetsRef,
     canEditActiveVisualScreen,
     applyLinkedComponentEdit,
@@ -255,6 +244,9 @@ export function useEditorEditCommands({
     setRuntimeStructureRollbackRequest,
     runtimeStructureRollbackRevisionRef,
     boardFrameGeometry,
+    getActiveFileSelectedNodeIds,
+    measureAlignSelection,
+    commitNodePositions,
   } = editorLayoutAndStructure;
 
   const [runtimeStructureMoveRequest, setRuntimeStructureMoveRequest] =
@@ -267,8 +259,6 @@ export function useEditorEditCommands({
     (RuntimeLayerRenameRequest & { screenId: string; layerId: string }) | null
   >(null);
   const [hasPropsClipboard, setHasPropsClipboard] = useState(false);
-  const copiedLayerAnimationRef = useRef<MotionAnimationClip | null>(null);
-  const [hasAnimationClipboard, setHasAnimationClipboard] = useState(false);
   const copiedStylePropsRef = useRef<Record<string, string> | null>(null);
   const handleRuntimeStructureRollbackResult = useCallback(
     (details: {
@@ -582,31 +572,6 @@ export function useEditorEditCommands({
       writeFrameGeometrySnapshot,
     ],
   );
-  const handleDeleteInlineFile = useCallback(
-    async (fileId: string) => {
-      if (!canEditDesign) return;
-      if (fileHistoryMutationPendingRef.current) {
-        throw new Error(t("common.genericError"));
-      }
-      const file =
-        files.find((candidate) => candidate.id === fileId) ??
-        rawServerFilesByIdRef.current.get(fileId) ??
-        historyFilesRef.current.find((candidate) => candidate.id === fileId);
-      if (!file) throw new Error(t("common.genericError"));
-
-      const targetFile = file;
-      let deleted = false;
-      await performDeleteFiles([targetFile], {
-        recordDeletionHistory: true,
-        onMutationSettled: (deletedFiles) => {
-          deleted = deletedFiles.some((candidate) => candidate.id === fileId);
-        },
-      });
-      if (!deleted) throw new Error(t("common.genericError"));
-    },
-    [canEditDesign, files, id, performDeleteFiles, queryClient, t],
-  );
-
   const handleOverviewNudgeSelection = useCallback(
     (targetScreenIds: string[]) =>
       !overviewNudgeTargetsElement({
@@ -736,69 +701,31 @@ export function useEditorEditCommands({
     handleStylesChange(styles);
   }, [canEditActiveVisualScreen, handleStylesChange, selectedElement]);
 
-  const handleCopyAnimation = useCallback(() => {
-    if (!selectedMotionTargetNodeId) return;
-    const clip = copyLayerAnimation(motionTracks, selectedMotionTargetNodeId);
-    if (!clip) return;
-    copiedLayerAnimationRef.current = clip;
-    setHasAnimationClipboard(true);
-  }, [motionTracks, selectedMotionTargetNodeId]);
-
-  const handlePasteAnimation = useCallback(() => {
-    if (!canEditDesign) return;
-    const clip = copiedLayerAnimationRef.current;
-    if (!clip || !selectedMotionTargetNodeId) return;
-    const targetNodeId = selectedMotionTargetNodeId;
-    setMotionTracks(
-      (current) =>
-        pasteLayerAnimation(current, clip, targetNodeId) as MotionDockTrack[],
-    );
-    markMotionTracksDirty();
-  }, [canEditDesign, markMotionTracksDirty, selectedMotionTargetNodeId]);
-
-  const parseSelectionScaleValue = useCallback(
-    (value: string | undefined): [number, number] => {
-      const trimmed = (value ?? "").trim();
-      if (!trimmed || trimmed === "none") return [1, 1];
-      const parts = trimmed
-        .split(/\s+/)
-        .filter((token) => token !== "")
-        .map(Number);
-      const sx = Number.isFinite(parts[0]) ? parts[0]! : 1;
-      const sy = Number.isFinite(parts[1]) ? parts[1]! : sx;
-      return [sx, sy];
-    },
-    [],
-  );
-
   const handleFlipHorizontal = useCallback(() => {
     if (!canEditDesign || !selectedElement) return;
-    const [sx, sy] = parseSelectionScaleValue(
-      selectedElement.computedStyles.scale,
+    handleStyleChange(
+      "flipX",
+      flipScale(selectedElement.computedStyles.scale, "flipX"),
     );
-    handleStyleChange("scale", `${sx === -1 ? 1 : -1} ${sy}`);
-  }, [
-    canEditDesign,
-    handleStyleChange,
-    parseSelectionScaleValue,
-    selectedElement,
-  ]);
+  }, [canEditDesign, handleStyleChange, selectedElement]);
 
   const handleFlipVertical = useCallback(() => {
     if (!canEditDesign || !selectedElement) return;
-    const [sx, sy] = parseSelectionScaleValue(
-      selectedElement.computedStyles.scale,
+    handleStyleChange(
+      "flipY",
+      flipScale(selectedElement.computedStyles.scale, "flipY"),
     );
-    handleStyleChange("scale", `${sx} ${sy === -1 ? 1 : -1}`);
-  }, [
-    canEditDesign,
-    handleStyleChange,
-    parseSelectionScaleValue,
-    selectedElement,
-  ]);
+  }, [canEditDesign, handleStyleChange, selectedElement]);
 
   const changeSelectedZIndex = useCallback(
     (mode: "forward" | "front" | "backward" | "back") => {
+      if (
+        selectionIncludesLockedLayer(
+          selectedLayerIdsState,
+          effectiveCodeLayerStateRef.current.lockedIds,
+        )
+      )
+        return;
       if (!canEditDesign && selectedLayerIdsState.length === 1) {
         const selectedId = selectedLayerIdsState[0]!;
         const owner = codeLayerOwnerByNodeIdRef.current.get(selectedId);
@@ -838,13 +765,11 @@ export function useEditorEditCommands({
           return;
         }
       }
-      if (!activeFile) return;
+      if (!activeFile && !selectedLayerIdsState.length) return;
       return runChangeSelectedZIndex(
         {
           activeFile,
           applyLinkedComponentEdit,
-          activeBreakpointUpperBoundPx,
-          activeBreakpointWidthStateRef,
           applyLocalContentUpdate,
           canEditDesign,
           codeLayerOwnerByNodeIdRef,
@@ -852,6 +777,16 @@ export function useEditorEditCommands({
           getFreshActiveContent,
           invalidateRenderedElementInfo,
           renderedElementInfoByLayerKeyRef,
+          resolveScreen: (fileId) => {
+            const file = files.find((candidate) => candidate.id === fileId);
+            if (!file) return undefined;
+            return {
+              file,
+              getContent: () => getScreenContent(fileId),
+              applyContent: (nextContent, options) =>
+                applyFileContentUpdate(fileId, nextContent, options),
+            };
+          },
           reportRefusal: (reason) =>
             toast.error(
               t(
@@ -861,7 +796,6 @@ export function useEditorEditCommands({
               ),
               { duration: 4000 },
             ),
-          responsiveEditScopeRef,
           selectedElement,
           selectedLayerIdsState,
           setSelectedElement,
@@ -871,13 +805,15 @@ export function useEditorEditCommands({
     },
     [
       activeFile,
-      activeBreakpointUpperBoundPx,
       applyLinkedComponentEdit,
       applyLocalContentUpdate,
       canEditDesign,
       canEditLiveScreen,
       commitVisualStyles,
+      files,
       getFreshActiveContent,
+      getScreenContent,
+      applyFileContentUpdate,
       invalidateRenderedElementInfo,
       t,
       selectedElement,
@@ -939,6 +875,13 @@ export function useEditorEditCommands({
   const handleNudgeSelection = useCallback(
     (direction: "up" | "right" | "down" | "left", largeStep: boolean) => {
       if (!activeFile) return;
+      if (
+        selectionIncludesLockedLayer(
+          selectedLayerIdsState,
+          effectiveCodeLayerStateRef.current.lockedIds,
+        )
+      )
+        return;
       return runNudgeSelection(
         {
           activeFile,
@@ -954,6 +897,9 @@ export function useEditorEditCommands({
           editorPreferences,
           files,
           getFreshActiveContent,
+          getActiveFileSelectedNodeIds,
+          measureAlignSelection,
+          commitNodePositions,
           handleGeometryCommit,
           hideSelectionChromeForNudge,
           refuseMove: (refusal) => toastLayoutMoveRefusal(t, refusal),
@@ -984,6 +930,9 @@ export function useEditorEditCommands({
       editorPreferences.nudge,
       files,
       getFreshActiveContent,
+      getActiveFileSelectedNodeIds,
+      measureAlignSelection,
+      commitNodePositions,
       handleGeometryCommit,
       hideSelectionChromeForNudge,
       liveScreenSnapshotsById,
@@ -1338,17 +1287,13 @@ export function useEditorEditCommands({
     runtimeStructureMoveRevisionRef,
     setRuntimeLayerRenameRequest,
     hasPropsClipboard,
-    hasAnimationClipboard,
     handleRuntimeStructureRollbackResult,
     handleRuntimeLayerRenameApplied,
     runtimeLayerRenameForScreen,
-    handleDeleteInlineFile,
     handleOverviewNudgeSelection,
     handleDeleteOverviewSelection,
     handleCopyProps,
     handlePasteProps,
-    handleCopyAnimation,
-    handlePasteAnimation,
     handleFlipHorizontal,
     handleFlipVertical,
     changeSelectedZIndex,

@@ -62,6 +62,7 @@ export {
 } from "./AgentSuggestionBar.js";
 export {
   TiptapComposer,
+  ComposerEnterKeyContext,
   canSubmitComposerContent,
   displayableComposerModeMessage,
   getComposerSubmitIntentForEnterKey,
@@ -73,6 +74,9 @@ export {
   composerDraftSnapshot,
   sameComposerDraft,
   type ComposerDraftSnapshot,
+  type ComposerEnterKey,
+  type ComposerFocusOptions,
+  type ComposerEnterSubmitMode,
   type ComposerSubmitIntent,
   type ComposerSubmitStart,
   type ComposerSubmitStartAttachment,

@@ -37,6 +37,8 @@ vi.mock("../../mcp/actions/service-token-access.js", () => ({
 
 let keySource: "user" | "org" | undefined = "org";
 vi.mock("../../server/credential-provider.js", () => ({
+  getBuilderGatewayBaseUrl: () =>
+    "https://api.builder.io/agent-native/gateway/v1",
   canUseDeployCredentialFallbackForRequest: vi.fn(() => false),
   readDeployCredentialEnv: vi.fn(() => undefined),
   resolveSecretDetailed: vi.fn(async () =>
@@ -81,7 +83,7 @@ describe("manage-provider-models", () => {
         },
         admin,
       ),
-    ).resolves.toMatchObject({ scope: "org", models: ["gpt-6.1-sol"] });
+    ).resolves.toMatchObject({ scope: "org", models: ["gpt-6.2-sol"] });
   });
 
   it("refuses a member's organization change with 403", async () => {
@@ -130,7 +132,7 @@ describe("get-provider-models", () => {
         action: "set",
         provider: "openai",
         scope: "org",
-        models: ["gpt-6.1-sol"],
+        models: ["gpt-6.2-sol"],
       },
       admin,
     );
@@ -142,10 +144,10 @@ describe("get-provider-models", () => {
       label: "OpenAI",
       state: "selected",
       scope: "org",
-      models: ["gpt-6.1-sol"],
+      models: ["gpt-6.2-sol"],
       rows: {
         user: { models: null },
-        org: { models: ["gpt-6.1-sol"] },
+        org: { models: ["gpt-6.2-sol"] },
       },
     });
     expect(result.providers[0].recommendedModels.length).toBeGreaterThan(0);
@@ -163,4 +165,8 @@ describe("get-provider-models", () => {
       "ollama",
     );
   });
+});
+
+it("keeps manage-provider-models in the app, off MCP", () => {
+  expect(manageAction.mcpTool).toBe(false);
 });

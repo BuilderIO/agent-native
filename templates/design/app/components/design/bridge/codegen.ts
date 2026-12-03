@@ -132,6 +132,25 @@ function camelCase(name: string): string {
 async function runCodegen(): Promise<void> {
   mkdirSync(generatedDir, { recursive: true });
   writeBuiltinMetadata();
+  const runtime = await esbuild.build({
+    entryPoints: [join(bridgeDir, "export-jsx-runtime.ts")],
+    bundle: true,
+    platform: "browser",
+    format: "iife",
+    globalName: "DesignJsxExport",
+    target: "es2020",
+    define: { "process.env.NODE_ENV": '"production"' },
+    minify: true,
+    write: false,
+  });
+  const output = runtime.outputFiles.pop();
+  if (!output) throw new Error("Missing standalone JSX export runtime.");
+  writeGeneratedFile(
+    join(generatedDir, "export-jsx-runtime.generated.ts"),
+    `${GENERATED_BANNER}
+export const exportJsxRuntime = ${JSON.stringify("// coercion-ok: Bundled upstream React browser code.\n" + output.text)};
+`,
+  );
   const workerSource = await compileBridge(
     join(bridgeDir, "native-worker-entry.ts"),
   );

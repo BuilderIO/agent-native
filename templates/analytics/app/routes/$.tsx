@@ -11,6 +11,10 @@ export function loader() {
   return data(null, { status: 404 });
 }
 
+export function clientLoader() {
+  return data(null, { status: 404 });
+}
+
 export default function CatchAllRoute() {
   return <NotFound />;
 }

@@ -96,6 +96,11 @@ function ChatModelsProbe({
           ? `${models.unavailableSelection.engine}:${models.unavailableSelection.model}`
           : ""}
       </span>
+      <span data-testid={`${id}-default-selection`}>
+        {models.defaultSelection
+          ? `${models.defaultSelection.engine}:${models.defaultSelection.model}`
+          : ""}
+      </span>
       <span data-testid={`${id}-ollama-models`}>
         {(
           models.availableModels.find(
@@ -283,7 +288,7 @@ describe("useChatModels", () => {
           name: "builder",
           label: "Builder.io Gateway",
           supportedModels: ["gpt-6-luna"],
-          runtimeSupportedModels: ["gpt-6-luna", "gemini-3-8-flash"],
+          runtimeSupportedModels: ["gpt-6-luna", "gemini-4-hydrogen"],
           requiredEnvVars: ["BUILDER_PRIVATE_KEY", "BUILDER_PUBLIC_KEY"],
         },
       ],
@@ -294,7 +299,7 @@ describe("useChatModels", () => {
 
     expect(catalog.state).toBe("available");
     if (catalog.state !== "available") return;
-    expect(catalog.defaultModel).toBe("gemini-3-8-flash");
+    expect(catalog.defaultModel).toBe("gemini-4-hydrogen");
   });
 
   it("preserves the default model for an engine with custom model IDs", async () => {
@@ -748,6 +753,53 @@ describe("useChatModels", () => {
     );
   });
 
+  it("keeps a saved Builder model across a reload that finds it missing from the catalog", async () => {
+    const storageKey = "deepseek-reload-selection";
+    const saved = {
+      engine: "builder",
+      model: "deepseek-v4-pro",
+      effort: "auto",
+    };
+    window.localStorage.setItem(storageKey, JSON.stringify(saved));
+    const mount = async (supportedModels: string[]) => {
+      invalidateClientStatusRequests();
+      stubCatalog({
+        builderConnected: true,
+        engines: [
+          {
+            name: "builder",
+            label: "Builder.io Gateway",
+            defaultModel: "gpt-6-luna",
+            supportedModels,
+            modelSelection: { state: "selected" },
+            requiredEnvVars: ["BUILDER_PRIVATE_KEY", "BUILDER_PUBLIC_KEY"],
+          },
+        ],
+        current: { engine: "builder", model: "gpt-6-luna" },
+      });
+      await act(async () => {
+        root.render(<ChatModelsProbe enabled storageKey={storageKey} />);
+        await Promise.resolve();
+        await Promise.resolve();
+      });
+    };
+    const selectedModel = () =>
+      container.querySelector('[data-testid="probe-selected-model"]')
+        ?.textContent;
+
+    await mount(["gpt-6-luna"]);
+    expect(selectedModel()).toBe("gpt-6-luna");
+    await act(async () => root.unmount());
+    root = createRoot(container);
+
+    await mount(["gpt-6-luna", "deepseek-v4-pro"]);
+
+    expect(selectedModel()).toBe("deepseek-v4-pro");
+    expect(JSON.parse(window.localStorage.getItem(storageKey) ?? "{}")).toEqual(
+      saved,
+    );
+  });
+
   it("replaces an unroutable default with a model the catalog can serve", async () => {
     stubCatalog({
       engines: [
@@ -963,6 +1015,52 @@ describe("useChatModels", () => {
       container.querySelector('[data-testid="probe-unavailable-selection"]')
         ?.textContent,
     ).toBe("");
+  });
+
+  it("offers the default engine's model while a stored choice is unavailable", async () => {
+    const storageKey = "comment-ai-model-selection";
+    window.localStorage.setItem(
+      storageKey,
+      JSON.stringify({ engine: "builder", model: "gpt-retired" }),
+    );
+    stubCatalog({
+      engines: [
+        {
+          name: "anthropic",
+          label: "Claude",
+          supportedModels: ["claude-sonnet-5"],
+          requiredEnvVars: ["ANTHROPIC_API_KEY"],
+        },
+        {
+          name: "ai-sdk:openrouter",
+          label: "OpenRouter",
+          supportedModels: ["claude-sonnet-5"],
+          requiredEnvVars: ["OPENROUTER_API_KEY"],
+        },
+      ],
+      configuredKeys: ["ANTHROPIC_API_KEY", "OPENROUTER_API_KEY"],
+      current: { engine: "ai-sdk:openrouter", model: "claude-sonnet-5" },
+    });
+
+    await act(async () => {
+      root.render(
+        <ChatModelsProbe
+          enabled
+          storageKey={storageKey}
+          unavailableSelectionPolicy="require-explicit"
+        />,
+      );
+      await Promise.resolve();
+    });
+
+    expect(
+      container.querySelector('[data-testid="probe-unavailable-selection"]')
+        ?.textContent,
+    ).toBe("builder:gpt-retired");
+    expect(
+      container.querySelector('[data-testid="probe-default-selection"]')
+        ?.textContent,
+    ).toBe("ai-sdk:openrouter:claude-sonnet-5");
   });
 
   it("replaces the static Ollama suggestion list with the server's installed models", async () => {

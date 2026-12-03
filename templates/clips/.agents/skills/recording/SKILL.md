@@ -128,7 +128,9 @@ AAC). It preserves audio and duplicates the last decoded video frame through
 missing-frame gaps. The action uploads to a new media object and atomically
 repoints the row only after verified output is stored; any transcode, audio
 verification, upload, or concurrent-update failure leaves the original URL and
-format untouched.
+format untouched. A Motion clip refuses it (`skipped-authoritative-source`):
+its source timestamps are the evidence. Repair only remuxes a Motion clip and
+never queues it for compression.
 
 ## Loom and YouTube import
 
@@ -263,7 +265,7 @@ When mode is `screen+camera`, "the bubble" is two different things:
 - **On-screen self-view.** `CameraBubble` renders a plain, unrecorded `<video>` element the user drags around to frame themselves during countdown/recording. It is never captured — it's just local framing UI.
 - **Recorded composite.** Display capture can't include that DOM element once the user records another window/app, so the saved video has to bake the camera circle in before `MediaRecorder` ever sees a frame. `createCameraCompositeStream` (`app/lib/camera-composite.ts`) draws the display video plus a clipped, mirrored camera circle onto an offscreen `<canvas>` and feeds `canvas.captureStream()` into a single `MediaRecorder`. There is **no** second `MediaRecorder` and **no** server-side ffmpeg stitching — the composite happens client-side, live, before upload.
 
-Because that draw loop runs continuously for the whole recording, keep its CPU/GPU cost bounded: a Worker-based timer drives the draw loop at the capture frame rate (`SCREEN_CAPTURE_FRAME_RATE`, 24fps — falling back to `requestAnimationFrame` only if Worker creation fails, e.g. under a strict CSP), the canvas is hard-capped to 1080p-class dimensions (1920px on its longest edge) even if the source display track is Retina/4K, and the bubble's drop shadow is pre-rendered into a small cached sprite (keyed by bubble size) instead of re-blurring with `shadowBlur` every frame.
+Because that draw loop runs continuously for the whole recording, keep its CPU/GPU cost bounded: a Worker-based timer drives the draw loop at the take's capture frame rate (`captureFrameRate`: 24fps Normal, 60fps Motion — falling back to `requestAnimationFrame` only if Worker creation fails, e.g. under a strict CSP), the canvas is hard-capped to 1080p-class dimensions (1920px on its longest edge) even if the source display track is Retina/4K, and the bubble's drop shadow is pre-rendered into a small cached sprite (keyed by bubble size) instead of re-blurring with `shadowBlur` every frame.
 
 ## Restart (desktop)
 
@@ -318,16 +320,46 @@ leaves — but the discard already closed the toolbar window. Restart therefore
 bumps `recordingChromeEpoch` to rebuild it. The countdown needs no such nudge;
 the recorder recreates it on every start.
 
+## Agent capture
+
+An agent can record only through a host a person armed in Clips Desktop or the
+Chrome extension: `get-capture-capabilities`, `start-capture`, `mark-capture`,
+`get-capture-session` and `stop-capture`. Arming does not start a recording,
+queued, starting or beginning is not READY, and an agent stops only its own
+session. The recorder begins only after the server's begin gate (`starting` to
+`beginning`, refused once a stop is asked for); a stop before READY discards
+the take as `cancelled` with no Clip, and a stop after READY keeps it.
+`docs/agent-motion-capture.md` is the full contract.
+
+- Desktop agent capture is full-screen only. Arming a window or region fails
+  with a typed refusal (`window_capture_unsupported`,
+  `region_capture_unsupported`), and the native recorder refuses a window or
+  region request that carries an agent duration bound.
+- Motion (60 fps) takes record without the Rich recordings tracks. The lab
+  setting stays on for the next Normal take, the desktop shows a note while
+  Motion is selected, the native recorder refuses a request that asks for
+  both, and the Chrome extension records a Motion take without its page
+  track.
+- Every agent-capture reply has a plain `message` with the state and the next
+  step. One arm covers one take; after any take ends, the person arms again.
+- During an agent take the Chrome extension keeps its recording toolbar off
+  the recorded page (`overlayParts`), and saving the take opens no tab and
+  copies no link. The person stops it from the popup.
+- Inspect the result with `get-recording-frames` and `timeline: "source"`;
+  see the video-sharing skill.
+
 ## Error recovery
 
 | Failure                        | Handling                                                                              |
 | ------------------------------ | ------------------------------------------------------------------------------------- |
 | Permission denied              | Mark the recording row `status: "failed"`, `failureReason: "permission"`.             |
 | Transient chunk upload failure | Pause delivery; replay the in-memory source only while the current tab remains open.  |
-| Gateway 502/503/504 at upload start or finalize | The Builder gateway calls retry with bounded backoff (3 attempts at start, 4 at finalize; never after finalize's own timeout), then fail as `BuilderGatewayError`; the `recording_failed` event carries `gateway_step`, `gateway_attempts` and `gateway_trace_id`, which finds the request in the upload function's logs. |
+| Gateway 500/502/503/504 at upload start or finalize | The Builder gateway calls retry with bounded backoff (3 attempts at start, 4 at finalize; never after finalize's own timeout), then fail as `BuilderGatewayError`; the `recording_failed` event carries `gateway_step`, `gateway_attempts` and `gateway_trace_id`, which finds the request in the upload function's logs. |
 | `IndexedDB` write failure      | Continue capture and upload; the local backup is unavailable for that specific chunk. |
 | `MediaRecorder` error event    | Stop, finalize what we have, set `failureReason`; let the user retry.                 |
 | User closes tab mid-recording  | No background resend or closed-tab recovery is promised.                              |
+
+Failure events carry facts, not a verdict: `recorder_stage` (the recorder's state when it aborted; `pickingSources` covers the countdown) and `status_at_timeout` (on `upload_timed_out`). Classify user dropoff vs. technical failure from those in analytics, so a changed rule reclassifies history.
 
 ## Code sketch
 

@@ -10,6 +10,7 @@ import {
 } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
 import {
+  createContext,
   type MutableRefObject,
   useContext,
   useEffect,
@@ -29,6 +30,7 @@ import {
   collectionRowsShowingDocumentFilter,
   useComments,
 } from "@/hooks/use-comments";
+import { useT3AgentRequestSync } from "@/hooks/use-t3-agents";
 import { cn } from "@/lib/utils";
 
 import {
@@ -58,6 +60,9 @@ const NO_THREADS: CommentThread[] = [];
 // Cards holding unsent text. While one does, no other cell opens a card,
 // which would replace the row's saved draft with an empty one.
 const cardsHoldingText = new Set<MutableRefObject<boolean>>();
+
+export const DatabaseCellCommentsContainerContext =
+  createContext<HTMLElement | null>(null);
 
 /** Who can start, and who can resolve, Comments on a row's Page. */
 export function databaseItemCommentAccess(item: ContentDatabaseItem) {
@@ -131,6 +136,7 @@ export function DatabaseCellComments({
     measure();
     return () => observer.disconnect();
   }, [layer, card?.key]);
+  const cardContainer = useContext(DatabaseCellCommentsContainerContext);
 
   if (!openComments) return null;
   const { canComment, canResolve } = databaseItemCommentAccess(item);
@@ -148,7 +154,7 @@ export function DatabaseCellComments({
     }
     // Switching an open card to a new comment remounts only the card, so
     // the composer takes focus once the clicked button lets go of it.
-    if (card && mode === "start") opener.blur();
+    if (card && mode === "start") layer?.focus({ preventScroll: true });
     openerRef.current = opener;
     skipFocusReturnRef.current = false;
     setCard({ mode, key: ++cardKeyRef.current });
@@ -247,21 +253,22 @@ export function DatabaseCellComments({
           </Tooltip>
         ) : null}
       </span>
-      <PopoverPrimitive.Portal>
+      <PopoverPrimitive.Portal container={cardContainer}>
         <PopoverPrimitive.Content
           ref={setLayer}
           align="end"
           sideOffset={4}
           collisionPadding={12}
+          collisionBoundary={cardContainer ?? []}
           className="database-cell-comment-card"
+          aria-label={t("comments.commentTitle")}
           data-database-cell-comment-card={card?.mode}
           data-overflowing={overflowing ? "" : undefined}
           onOpenAutoFocus={(event) => {
             if (card?.mode !== "start") return;
-            // The composer takes focus once it mounts, but only from the page.
             event.preventDefault();
-            if (globalThis.document.activeElement instanceof HTMLElement) {
-              globalThis.document.activeElement.blur();
+            if (event.target instanceof HTMLElement) {
+              event.target.focus({ preventScroll: true });
             }
           }}
           onCloseAutoFocus={(event) => {
@@ -306,6 +313,7 @@ export function DatabaseCellComments({
                 currentUserEmail={session?.email ?? undefined}
                 currentUserOrgId={session?.orgId ?? undefined}
                 keepOpenRef={keepOpenRef}
+                wrapper={layer}
                 onClose={close}
                 onSettled={settle}
                 onOpenRow={(threadId) => {
@@ -333,6 +341,7 @@ function DatabaseCellCommentCard({
   currentUserEmail,
   currentUserOrgId,
   keepOpenRef,
+  wrapper,
   onClose,
   onSettled,
   onOpenRow,
@@ -345,6 +354,7 @@ function DatabaseCellCommentCard({
   currentUserEmail?: string;
   currentUserOrgId?: string;
   keepOpenRef: MutableRefObject<boolean>;
+  wrapper: HTMLDivElement | null;
   onClose: () => void;
   onSettled: () => void;
   onOpenRow: (threadId: string) => void;
@@ -353,6 +363,7 @@ function DatabaseCellCommentCard({
   const queryClient = useQueryClient();
   const documentId = item.document.id;
   const propertyId = property.definition.id;
+  useT3AgentRequestSync(documentId);
   const { data: threads, isLoading, refetch } = useComments(documentId);
   // The marker can be newer than this row's cached threads, so a card opened
   // from it reads the threads again before deciding the cell has none.
@@ -483,9 +494,16 @@ function DatabaseCellCommentCard({
       onPendingChange={changePendingComment}
       onPendingDone={(id, threadId) => {
         if (!completePendingComment(id)) return;
-        if (threadId) setPostedThreadId(threadId);
-        else onClose();
+        if (!threadId) {
+          onClose();
+          return;
+        }
+        if (wrapper?.contains(document.activeElement)) {
+          wrapper.focus({ preventScroll: true });
+        }
+        setPostedThreadId(threadId);
       }}
+      pendingFocusHolder={wrapper}
       currentUserEmail={currentUserEmail}
       currentUserOrgId={currentUserOrgId}
       canComment={canComment}

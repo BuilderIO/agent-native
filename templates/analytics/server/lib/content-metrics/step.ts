@@ -4,6 +4,7 @@ import type {
   ContentItemInput,
   ContentRunFailure,
   ContentRunOutcome,
+  ContentSearchQueryInput,
   ContentSnapshotInput,
 } from "./store.js";
 
@@ -11,13 +12,16 @@ export type ContentStepResult = {
   items?: ContentItemInput[];
   snapshots?: ContentSnapshotInput[];
   replaceSnapshots?: boolean;
+  searchQueries?: { weekStarts: string[]; rows: ContentSearchQueryInput[] };
   outcome: ContentRunOutcome;
 };
 
 export type ContentStepContext = {
   collection: ContentCollection;
+  runId: string;
   signal?: AbortSignal;
   now: Date;
+  clock: () => Date;
 };
 
 export type ContentStep = {

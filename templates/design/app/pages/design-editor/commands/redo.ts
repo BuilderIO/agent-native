@@ -53,7 +53,11 @@ import type {
   PreviewContentReplaceResult,
   UndoRedoOrderKind,
 } from "@/pages/design-editor/editor-state";
-import { previewContentReplaceNeedsRenderFallback } from "@/pages/design-editor/editor-state";
+import {
+  lastArrayValue,
+  previewContentReplaceNeedsRenderFallback,
+  undoRedoOrderKind,
+} from "@/pages/design-editor/editor-state";
 import type {
   ContentHistoryChange,
   ContentHistoryEntry,
@@ -80,6 +84,9 @@ import {
   restoreFileContentHistoryOrderToken,
 } from "@/pages/design-editor/history";
 import {
+  remapContentHistory,
+  remapGeometryHistory,
+  remapHistoryChange,
   resolveHistorySelection,
   resolveLocalHistorySelection,
 } from "@/pages/design-editor/history-identity";
@@ -548,10 +555,7 @@ export function runRedo({
   const pendingLiveRedoStack = pendingVisualStyleRedoStackRef.current;
   const pendingLiveRedo = pendingLiveRedoStack[pendingLiveRedoStack.length - 1];
   const redoHistoryKind = redoOrderRef.current[redoOrderRef.current.length - 1];
-  const pendingRedoKind =
-    redoHistoryKind === "pending-style" || redoHistoryKind === "pending-live"
-      ? redoHistoryKind
-      : undefined;
+  const pendingRedoKind = undoRedoOrderKind(redoHistoryKind);
   if (!canEditDesign && !pendingLiveRedo && !pendingNonStyleRedo) return;
   if (
     (pendingRedoKind === "pending-style" && !pendingLiveRedo) ||
@@ -560,13 +564,17 @@ export function runRedo({
     return;
   }
   const consumePendingRedoOrder = (kind: "pending-style" | "pending-live") => {
-    if (redoOrderRef.current[redoOrderRef.current.length - 1] !== kind) {
+    const redoEntry: UndoRedoOrderKind | undefined = lastArrayValue(
+      redoOrderRef.current,
+    );
+    if (!redoEntry) return;
+    if (undoRedoOrderKind(redoEntry) !== kind) {
       return;
     }
     redoOrderRef.current = redoOrderRef.current.slice(0, -1);
     historyOrderRef.current = [
       ...historyOrderRef.current.slice(-(MAX_DESIGN_UNDO_STACK - 1)),
-      kind,
+      redoEntry,
     ];
   };
   const redoPendingNonStyleFirst = shouldRedoPendingLiveNonStyleBeforeStyle(
@@ -1314,8 +1322,10 @@ export function runRedo({
     );
     return true;
   };
-  const redoGeometry = () => {
+  const redoGeometry = (hasOrderEntry = false): boolean => {
     if (!canUseOverviewHistory) return false;
+    const hasRemainingOrder = redoOrderRef.current.length > 0;
+    if (hasRemainingOrder && !hasOrderEntry) return false;
     const entry = geometryRedoStackRef.current.pop();
     if (!entry) return false;
     const stale = staleGeometryFrameIds(
@@ -1324,12 +1334,13 @@ export function runRedo({
       entry.before,
     );
     if (stale.length > 0) {
+      prunedRedoHistory += 1;
       console.debug(
         "[design] skipping stale geometry redo; frames changed since capture:",
         stale,
       );
       toast.info(t("designEditor.toasts.redoSkippedConcurrentEdit"));
-      return redoGeometry();
+      return !hasRemainingOrder && redoGeometry();
     }
     geometryUndoStackRef.current = [
       ...geometryUndoStackRef.current.slice(-(MAX_DESIGN_UNDO_STACK - 1)),
@@ -1765,6 +1776,24 @@ export function runRedo({
           return committedEntry;
         });
         entries.splice(0, entries.length, ...remappedEntries);
+        const redoHistory = remapContentHistory(
+          contentRedoStackRef.current,
+          contentRedoSelectionStackRef.current,
+          contentHistorySelectionAfterRef.current,
+          recreatedFileIdRemap,
+        );
+        contentRedoStackRef.current = redoHistory.stack;
+        contentRedoSelectionStackRef.current = redoHistory.selections;
+        geometryRedoStackRef.current = geometryRedoStackRef.current.map(
+          (item) => remapGeometryHistory(item, recreatedFileIdRemap),
+        );
+        localContentRedoStackRef.current = localContentRedoStackRef.current.map(
+          (item) => remapHistoryChange(item, recreatedFileIdRemap),
+        );
+        clipboardPasteRedoStackRef.current =
+          clipboardPasteRedoStackRef.current.map((item) =>
+            remapHistoryChange(item, recreatedFileIdRemap),
+          );
         const remapStackEntry = (item: FileCreationHistoryEntry) => {
           const index = indexByEntry.get(item);
           return index === undefined
@@ -1879,8 +1908,7 @@ export function runRedo({
         redoContent,
         redoGeometry,
       );
-    if (preferred === "geometry")
-      return tryRedoActions(redoGeometry, redoContent);
+    if (preferred === "geometry") return redoGeometry(true);
     if (preferred === "file-content") {
       const prunedBefore = prunedRedoHistory;
       if (redoContent("global")) return true;
