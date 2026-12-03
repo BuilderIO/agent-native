@@ -234,6 +234,7 @@ import {
   type RefusedTurnRetryContext,
 } from "../shared/agent-chat-run-not-started.js";
 import { ANALYTICS_CLIENT_PLATFORM_BODY_FIELD } from "../shared/analytics-platform.js";
+import { ATTACHMENT_ONLY_MESSAGE } from "../shared/attachment-only-message.js";
 import {
   isContextDegraded,
   preloadedContextUnavailableNote,
@@ -15325,7 +15326,7 @@ export function createProductionAgentHandler(
       setResponseStatus(event, 400);
       return { error: "message is required", code: "message_required" };
     }
-    let requestMessage = hasMessageText ? message : "Use the attached context.";
+    let requestMessage = hasMessageText ? message : ATTACHMENT_ONLY_MESSAGE;
     let requestAttachments = Array.isArray(attachments) ? attachments : [];
     const projection = isBackgroundWorker
       ? (body as unknown as Record<string, unknown>)[
@@ -15718,7 +15719,7 @@ export function createProductionAgentHandler(
       const queueText =
         typeof message === "string" && message.trim()
           ? message
-          : "Use the attached context.";
+          : ATTACHMENT_ONLY_MESSAGE;
       let parsedMessage: ReturnType<typeof parseQueueMessageInput>;
       try {
         parsedMessage = parseQueueMessageInput(

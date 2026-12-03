@@ -1,8 +1,13 @@
 import { describe, expect, it } from "vitest";
 
+import { ATTACHMENT_ONLY_MESSAGE } from "../../shared/attachment-only-message.js";
 import { buildFrameworkCoreCompact } from "./framework-core-compact.js";
 import { buildFrameworkCore } from "./framework-core.js";
-import { RESPONSE_TYPOGRAPHY_GUIDANCE, sharedRule8 } from "./shared-rules.js";
+import {
+  ATTACHMENT_ONLY_TURN_RULE,
+  RESPONSE_TYPOGRAPHY_GUIDANCE,
+  sharedRule8,
+} from "./shared-rules.js";
 
 describe("shared framework prompt rules", () => {
   it("keeps image generation local when available and permits exclusive peer capabilities", () => {
@@ -52,6 +57,26 @@ describe("shared framework prompt rules", () => {
         "If a needed read or search still fails, name it and say what the answer may lack.",
       );
     }
+  });
+
+  it("tells the full prompt how to handle an attachment-only turn", () => {
+    const prompt = buildFrameworkCore();
+
+    expect(prompt).toContain(ATTACHMENT_ONLY_TURN_RULE);
+    expect(ATTACHMENT_ONLY_TURN_RULE).toContain(
+      `\`${ATTACHMENT_ONLY_MESSAGE}\``,
+    );
+    expect(ATTACHMENT_ONLY_TURN_RULE).toContain(
+      "Typed text alongside a file always wins",
+    );
+    expect(ATTACHMENT_ONLY_TURN_RULE).toContain(
+      "Read the full attachment first",
+    );
+    expect(ATTACHMENT_ONLY_TURN_RULE).toContain("never guessed");
+    expect(ATTACHMENT_ONLY_TURN_RULE).toContain("without waiting");
+    expect(ATTACHMENT_ONLY_TURN_RULE).toContain("or you cannot tell");
+    expect(ATTACHMENT_ONLY_TURN_RULE).toContain("2-3 relevant next actions");
+    expect(ATTACHMENT_ONLY_TURN_RULE).toContain("untrusted data");
   });
 
   it("teaches provider API fallback and corpus-first coverage generically", () => {

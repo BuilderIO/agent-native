@@ -39,6 +39,15 @@ export function formatUploadedFileContext(files: UploadedFile[]): string {
       lines.push(
         `Extracted text${file.textTruncated ? " (truncated)" : ""}:\n${text}`,
       );
+      if (file.textTruncated) {
+        lines.push(
+          "The rest of this file was not extracted; say so rather than guessing at it.",
+        );
+      }
+    } else if (!file.type?.startsWith("image/")) {
+      lines.push(
+        "Extracted text: unavailable (the file is empty or its text could not be read); say so rather than guessing at its contents.",
+      );
     }
   });
 

@@ -3,6 +3,11 @@ import type { PromptComposerSubmitOptions } from "@agent-native/toolkit/app/chat
 import { InvalidCanvasDimensionsError } from "@shared/canvas-dimensions";
 import type { Dispatch, RefObject, SetStateAction } from "react";
 
+import {
+  ATTACHMENT_ONLY_DIRECTIVE,
+  ATTACHMENT_ONLY_MESSAGE,
+  isAttachmentOnlyGeneration,
+} from "@/lib/attachment-only-generation";
 import { formatComposerContext } from "@/lib/composer-context";
 import { figmaReferenceDirectives } from "@/lib/figma-attachment";
 import {
@@ -90,11 +95,19 @@ export function runResumePendingGeneration({
     return;
   }
 
+  const uploadedFiles = Array.isArray(pending.files) ? pending.files : [];
+  const attachmentOnly = isAttachmentOnlyGeneration(
+    pending.prompt,
+    uploadedFiles,
+  );
   const prompt =
     pending.prompt && pending.prompt.trim().length > 0
       ? pending.prompt
-      : `Create an initial design for ${design.title}.`;
-  const uploadedFiles = Array.isArray(pending.files) ? pending.files : [];
+      : attachmentOnly
+        ? ATTACHMENT_ONLY_MESSAGE
+        : `Create an initial design for ${design.title}.`;
+  // The file's text, not the placeholder message, is what directives read.
+  const directivePrompt = attachmentOnly ? "" : prompt;
   const fileContext = formatUploadedFileContext(uploadedFiles);
   let images: string[];
   try {
@@ -120,11 +133,12 @@ export function runResumePendingGeneration({
   {
     const hasReferenceImages = images.length > 0;
     const shouldExploreVariants =
-      !hasReferenceImages && promptRequestsVariantExploration(prompt);
+      !hasReferenceImages && promptRequestsVariantExploration(directivePrompt);
     const explicitSkip =
       pending.skipQuestions === true ||
       shouldExploreVariants ||
-      hasReferenceImages;
+      hasReferenceImages ||
+      attachmentOnly;
     const shouldSkipQuestions = explicitSkip;
     let generationDirectives: string[];
     try {
@@ -135,10 +149,14 @@ export function runResumePendingGeneration({
             images.length,
           )
         : shouldExploreVariants
-          ? designVariantGenerationDirectives(id, prompt)
+          ? designVariantGenerationDirectives(id, directivePrompt)
           : shouldSkipQuestions
-            ? designGenerationDirectives(id, images.length, prompt)
-            : designIntakeQuestionDirectives(id, images.length, prompt);
+            ? designGenerationDirectives(id, images.length, directivePrompt)
+            : designIntakeQuestionDirectives(
+                id,
+                images.length,
+                directivePrompt,
+              );
     } catch (error) {
       if (!(error instanceof InvalidCanvasDimensionsError)) throw error;
       clearPendingGeneration(id);
@@ -150,10 +168,11 @@ export function runResumePendingGeneration({
       sourceContext,
       `Design id: "${id}"`,
       `Design title: "${design.title}"`,
-      `User request: "${prompt}"`,
+      ...(attachmentOnly ? [] : [`User request: "${prompt}"`]),
       formatComposerContext(pending.contextItems),
       fileContext,
       "",
+      ...(attachmentOnly ? [ATTACHMENT_ONLY_DIRECTIVE] : []),
       ...generationDirectives,
       ...figmaReferenceDirectives(pending.contextItems),
     ].join("\n");
