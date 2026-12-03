@@ -41,6 +41,7 @@ export default defineAction({
   mcpOutputSchema: true,
   readOnly: true,
   grounding: true,
+  mcpTool: false, // Provider passthrough: waits on core approvals for outside callers.
   run: async ({ connectionIds }, ctx) => {
     const admin = await requireDbAdminContextFromRequest(ctx);
     const connections = await listDbAdminConnections(admin, {

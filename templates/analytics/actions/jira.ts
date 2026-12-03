@@ -65,6 +65,7 @@ export default defineAction({
   }),
   http: { method: "GET" },
   grounding: true,
+  mcpTool: false, // Provider passthrough: waits on core approvals for outside callers.
   run: async (args) => {
     const credentials = await requireActionCredentials(
       ["JIRA_BASE_URL", "JIRA_USER_EMAIL", "JIRA_API_TOKEN"],

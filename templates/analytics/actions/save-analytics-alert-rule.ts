@@ -74,6 +74,7 @@ export default defineAction({
     enabled: z.boolean().optional(),
   }),
   http: { method: "POST" },
+  mcpTool: false, // Alert, monitor and status page setup stays in the app.
   run: async (args) => {
     const email = getRequestUserEmail();
     if (!email) throw new Error("no authenticated user");

@@ -35,6 +35,7 @@ export default defineAction({
   }),
   http: { method: "GET" },
   readOnly: true,
+  mcpTool: false, // Runs warehouse jobs without the outside-agent budget gate.
   run: async ({ days = DEFAULT_DAYS }) => {
     const userEmail = getRequestUserEmail();
     if (!userEmail) {

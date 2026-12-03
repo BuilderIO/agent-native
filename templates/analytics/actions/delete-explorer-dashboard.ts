@@ -15,6 +15,7 @@ export default defineAction({
     id: z.string().describe("The explorer dashboard ID to delete"),
   }),
   http: { method: "DELETE" },
+  mcpTool: false, // Hard deletes stay off MCP.
   run: async (args) => {
     const email = getRequestUserEmail();
     if (!email) throw new Error("no authenticated user");

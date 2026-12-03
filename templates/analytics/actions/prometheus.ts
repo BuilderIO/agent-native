@@ -53,6 +53,7 @@ export default defineAction({
   }),
   readOnly: true,
   grounding: true,
+  mcpTool: false, // Provider passthrough: waits on core approvals for outside callers.
   run: async (args) => {
     const creds = await requireActionCredentials(
       ["PROMETHEUS_URL"],

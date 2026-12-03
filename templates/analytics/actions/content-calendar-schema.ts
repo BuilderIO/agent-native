@@ -12,6 +12,7 @@ export default defineAction({
   http: { method: "GET" },
   readOnly: true,
   grounding: true,
+  mcpTool: false, // Provider passthrough: waits on core approvals for outside callers.
   run: async ({ databaseId }) => {
     return await getContentCalendarSchema(databaseId);
   },

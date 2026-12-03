@@ -23,6 +23,7 @@ export default defineAction({
       .describe("The dashboard config object to persist (or a JSON string)"),
   }),
   http: { method: "POST" },
+  mcpTool: false, // Saves without a revision check and can replace any dashboard.
   run: async (args, actionContext?: ActionRunContext) => {
     const email = getRequestUserEmail();
     if (!email) throw new Error("no authenticated user");

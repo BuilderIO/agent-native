@@ -13,6 +13,7 @@ export default defineAction({
     id: z.string().describe("Status page id."),
   }),
   http: { method: "DELETE" },
+  mcpTool: false, // Hard deletes stay off MCP.
   run: async ({ id }) => {
     const email = getRequestUserEmail();
     if (!email) throw new Error("no authenticated user");

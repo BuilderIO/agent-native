@@ -19,6 +19,7 @@ export default defineAction({
   }),
   outputSchema: z.object({ id: z.string(), deleted: z.literal(true) }),
   publicAgent: { expose: true, readOnly: false, requiresAuth: true },
+  mcpTool: false, // Hard deletes stay off MCP.
   run: async ({ id }) => {
     const scope = await sessionReportActionScope();
     return deleteSessionReport(id, scope);

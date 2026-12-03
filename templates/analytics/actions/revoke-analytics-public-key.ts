@@ -24,6 +24,7 @@ export default defineAction({
   // call needs the user's approval, and "always allow" is not offered.
   needsApproval: true,
   allowPersistentApproval: false,
+  mcpTool: false, // Credentials and keys stay in the app.
   run: async (args) => {
     return revokeAnalyticsPublicKey(resolveScope(), args.id);
   },

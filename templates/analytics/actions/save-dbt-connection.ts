@@ -46,6 +46,7 @@ export default defineAction({
     environmentId: z.string(),
     semanticLayerBaseUrl: z.string(),
   }),
+  mcpTool: false, // Credentials and keys stay in the app.
   run: async (input, ctx) => {
     const admin = await requireAnalyticsAdminContext({
       userEmail: getRequestUserEmail() || ctx?.userEmail,

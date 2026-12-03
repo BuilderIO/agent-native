@@ -13,6 +13,7 @@ export default defineAction({
     id: z.string().describe("Status page id."),
     monitorId: z.string().describe("Monitor id to remove."),
   }),
+  mcpTool: false, // Hard deletes stay off MCP.
   run: async ({ id, monitorId }) => {
     const email = getRequestUserEmail();
     if (!email) throw new Error("no authenticated user");
