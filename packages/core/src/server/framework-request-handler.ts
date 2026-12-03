@@ -1,3 +1,4 @@
+import { isActionError } from "@agent-native/actions/contract";
 import type { EventHandler, H3Event } from "h3";
 import { getHeader, setResponseHeader, setResponseStatus } from "h3";
 
@@ -899,6 +900,14 @@ function createMountedMiddleware(
         // Clients name a failure by its code (no model connected, run slot
         // busy); a bare HTTP status reaches them as an unnamed "forbidden".
         ...(typeof e?.data?.code === "string" ? { code: e.data.code } : {}),
+        // A refusal like an AN Studio limit must reach the client by its code,
+        // or its 429 reads as a provider rate limit.
+        ...(status < 500 && isActionError(err)
+          ? {
+              errorCode: err.errorCode,
+              ...(err.details === undefined ? {} : { details: err.details }),
+            }
+          : {}),
         ...(status >= 500 &&
         process.env.AGENT_NATIVE_DEBUG_ERRORS === "1" &&
         e?.stack
