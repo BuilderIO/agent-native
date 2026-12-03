@@ -3,4 +3,4 @@ type: fixed
 date: 2026-12-03
 ---
 
-In Suggesting mode, when someone else types into the empty line at the end of the page, your view now takes in their text without keeping an extra empty line under it. Before, your next edit was saved together with a stray suggestion to add that empty line.
+Suggesting mode no longer keeps an extra empty line under text someone else types into the page's empty last line, so your next edit saves without a stray suggestion to add one.

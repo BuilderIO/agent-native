@@ -1409,7 +1409,7 @@ describe("live suggestion presentation", () => {
     });
     const emitted: string[] = [];
     const actEnvironment = globalThis as typeof globalThis & {
-      IS_REACT_ACT_ENVIRONMENT?: boolean;
+      IS_REACT_ACT_ENVIRONMENT?: boolean | undefined;
     };
     const previousActEnvironment = actEnvironment.IS_REACT_ACT_ENVIRONMENT;
     actEnvironment.IS_REACT_ACT_ENVIRONMENT = true;
@@ -1461,6 +1461,14 @@ describe("live suggestion presentation", () => {
           "",
         ]),
       );
+      const mounted = (
+        container.querySelector(".ProseMirror") as HTMLElement & {
+          editor: Editor;
+        }
+      ).editor;
+      act(() => {
+        mounted.commands.setTextSelection(mounted.state.doc.content.size - 1);
+      });
 
       act(() => {
         root.render(
@@ -1476,6 +1484,26 @@ describe("live suggestion presentation", () => {
           "Beta paragraph stays put.",
           "typed by tab B",
         ]),
+      );
+      expect(mounted.state.selection.$from.parent.textContent).toBe(
+        "typed by tab B",
+      );
+
+      const four = "Alpha one two three ".length + 1;
+      act(() => {
+        mounted.view.dispatch(
+          mounted.state.tr.insertText("FOUR", four, four + "four".length),
+        );
+      });
+      await act(() =>
+        vi.waitFor(
+          () => {
+            expect(emitted.at(-1)).toBe(
+              "Alpha one two three FOUR five.\nBeta paragraph stays put.\ntyped by tab B",
+            );
+          },
+          { timeout: 5000, interval: 20 },
+        ),
       );
       expect(
         emitted.filter((markdown) => markdown.includes("<empty-block/>")),
