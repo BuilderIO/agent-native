@@ -101,8 +101,6 @@ export const BUILDER_CAPABILITIES: EngineCapabilities = {
   parallelToolCalls: true,
 };
 
-export const BUILDER_SUPPORTED_MODELS = BUILDER_MODEL_CONFIG.supportedModels;
-
 const BUILDER_RECONNECT_MESSAGE =
   "Builder authentication failed. Sign in to Builder.io again in Settings (free tier available).";
 const BUILDER_CREDENTIAL_UNREADABLE_ERROR_CODE =
@@ -209,6 +207,7 @@ class BuilderEngine implements AgentEngine {
   get supportedModels(): readonly string[] {
     return getCachedBuilderSupportedModels();
   }
+  readonly keepsUnlistedModels = BUILDER_MODEL_CONFIG.keepsUnlistedModels;
   readonly capabilities = BUILDER_CAPABILITIES;
   readonly supportsPrivateContent = true;
 

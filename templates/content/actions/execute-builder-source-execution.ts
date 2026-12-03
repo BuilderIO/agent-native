@@ -2,6 +2,7 @@ import {
   defineAction,
   fail,
   isActionContractError,
+  isOutsideAgentCall,
 } from "@agent-native/core/action";
 import { assertAccess } from "@agent-native/core/sharing";
 import {
@@ -2619,6 +2620,8 @@ export default defineAction({
       .optional()
       .describe("Required explicit confirmation for unpublish transitions"),
   }),
+  needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
+  mcpTool: "search",
   run: async (
     args: ExecuteBuilderSourceExecutionRequest,
     context,

@@ -24,6 +24,7 @@ export interface WikiStandIns {
   restore: (value: string) => string;
   visible: (value: string) => string;
   pieces: (value: string) => Array<string | WrittenWikiLink>;
+  rewrite: (value: string, text: (found: WrittenWikiLink) => string) => string;
 }
 
 export interface ExistingWikiPage {
@@ -109,6 +110,11 @@ export function wikiLinkText(link: WikiLink): string {
 
 export function wikiNameKey(name: string): string {
   return name.normalize("NFC").trim().replace(/\s+/g, " ").toLowerCase();
+}
+
+export function wikiPageNameKey(name: string): string | null {
+  if (isExplicitPath(name)) return null;
+  return wikiNameKey(lastSegment(name)) || null;
 }
 
 export function wikiLinkNames(texts: Iterable<string>): Set<string> {
@@ -210,6 +216,7 @@ export function standInWikiLinks(source: string): WikiStandIns | null {
       if (end < value.length) out.push(value.slice(end));
       return out;
     },
+    rewrite: (value, text) => replaceWith(text)(value),
   };
 }
 

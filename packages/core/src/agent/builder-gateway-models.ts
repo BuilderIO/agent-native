@@ -251,6 +251,43 @@ export async function ensureBuilderModelKnown(
   return resolveBuilderSupportedModels(options);
 }
 
+export class BuilderModelNotSelectableError extends Error {
+  readonly statusCode: 400 | 503;
+  constructor(models: readonly string[], served: readonly string[] | null) {
+    super(
+      served
+        ? `Builder.io doesn't offer ${models.join(", ")}. Choose one of: ${served.join(", ")}.`
+        : `Builder.io's model list can't be read right now, so ${models.join(", ")} can't be checked. Try again in a minute.`,
+    );
+    this.name = "BuilderModelNotSelectableError";
+    this.statusCode = served ? 400 : 503;
+  }
+}
+
+/**
+ * For writes that persist a Builder model: throws 400 when the gateway's list
+ * lacks one of `models`, and 503 when that list can't be read, rather than
+ * judging a gateway-only id against the bundled list.
+ */
+export async function assertBuilderModelsSelectable(
+  models: readonly string[],
+  options: ReadBuilderGatewayModelsOptions = {},
+): Promise<void> {
+  const cached = getCachedBuilderSupportedModels(options.baseUrl);
+  const unchecked = models.filter(
+    (model) => model !== "auto" && !cached.includes(model),
+  );
+  if (unchecked.length === 0) return;
+  const result = await readBuilderGatewayModels(options);
+  if (result.state !== "available") {
+    throw new BuilderModelNotSelectableError(unchecked, null);
+  }
+  const unknown = unchecked.filter((model) => !result.modelIds.includes(model));
+  if (unknown.length > 0) {
+    throw new BuilderModelNotSelectableError(unknown, result.modelIds);
+  }
+}
+
 /** Clear cached gateway discovery results. Tests only. */
 export function __resetBuilderGatewayModelsCache(): void {
   cache.clear();

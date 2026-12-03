@@ -154,7 +154,17 @@ file name or `aliases:` entry matches. `![[file.png]]` embeds an imported
 image, and `![[Note]]` becomes a link. A link nothing matches stays greyed as
 `/wiki/<name>` and is noted as `wiki-link-not-in-content`; a name that two
 existing pages share is noted as `wiki-link-ambiguous`, naming both. Markdown
-export writes a greyed link back as `[[Name]]`.
+export writes a greyed link back as `[[Name]]`. A greyed link connects by
+itself when a page answering to its name arrives in the space (created,
+imported, renamed into it, or named with `set-page-names`), in the pages the
+caller can edit, unless more than one page answers to that name.
+
+For Markdown you write yourself from a wiki-linked notes app, pass
+`wikiLinks: true` to `create-document` or `edit-document` for the same
+handling, and `names` to `create-document` for the file name (without `.md`)
+and aliases the page answers to. `set-page-names` sets those names on a page
+already in Content. Leave `wikiLinks` off for other writes: `[[ ]]` then stays
+literal text.
 
 Pass an
 `idempotencyKey` on every apply, and reuse it only to retry the same files,
@@ -421,8 +431,9 @@ pnpm action delete-document --id abc123 \
 ```
 
 Before those 30 days pass, restore the receipt's `trashRootId` with its
-`trashedAt` (also listed by `list-content-trash`), or permanently delete it
-sooner, only after it is in Trash:
+`trashedAt` (also listed by `list-content-trash`). Inside Content, you can also
+permanently delete it sooner, only after it is in Trash; permanent deletion and
+purges aren't offered over MCP:
 
 ```bash
 pnpm action restore-document --id abc123 \
@@ -530,7 +541,8 @@ To act once per change, key on the change ID, not the generation. `get-document`
 
 ### refresh-list
 
-Trigger the UI to refresh the document list.
+Trigger the UI to refresh the document list. Only Content's own agent has it;
+it isn't offered over MCP.
 
 ```bash
 pnpm action refresh-list
@@ -847,6 +859,7 @@ failures stop the run.
 | "Add this Analytics chart"   | `capture-analytics-chart --documentId ... --link ...`, then `edit-document` with the tag       |
 | "Pin this Design screen"     | `capture-design-screen --documentId ... --link ...`, then `edit-document` with the tag         |
 | "What links to this page?"   | `list-backlinks --documentId ...` lists the pages you can open that link to or mention it     |
+| "This note was also called…" | `set-page-names --id ... --names '["Old file name","Alias"]'` so `[[Old file name]]` links  |
 | "Show me the document tree"  | `list-documents`                                                                              |
 | "Name this version"          | `name-document-version --documentId ... --name "Week of Nov 17"`                              |
 | "What changed since then?"   | `compare-document-versions --documentId ... --fromVersionName "Week of Nov 17"`               |
