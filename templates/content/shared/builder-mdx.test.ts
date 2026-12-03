@@ -3414,6 +3414,23 @@ describe("Builder MDX line breaks", () => {
     expect(texts(blocks)[2]).toContain("prose<br>continues");
   });
 
+  it("keeps a <br> MDX reads as text in an expression or a code span over two lines", async () => {
+    const blocks = await builderMdxBodyToBuilderBlocks(
+      ['a {"<br>"} after', "Use `one\nfoo<br>bar` now<br>here"].join("\n\n"),
+      {},
+    );
+
+    expect(texts(blocks)[0]).toBe("<p>a {&quot;&lt;br&gt;&quot;} after</p>");
+    expect(texts(blocks)[1]).toContain("foo&lt;br&gt;bar");
+    expect(texts(blocks)[1]).toContain("now<br>here");
+  });
+
+  it("saves MDX the rewrite can't parse exactly as before", async () => {
+    await expect(
+      builderMdxBodyToBuilderBlocks("before {/<br>/.source} after", {}),
+    ).resolves.toHaveLength(1);
+  });
+
   it("keeps a <br> inside a code block's code exactly as written", async () => {
     const code = "<p>one<br>two</p>\n<p>three<br >four</p>";
     const { readable, lossless, sidecars } = await bundles([
@@ -3529,6 +3546,7 @@ describe("Builder MDX line breaks", () => {
       "<tbody><tr>",
       "<td>one<br>two</td>",
       "<td>three<br></br>four</td>",
+      "<td>five<br>\n</br>six</td>",
       "</tr></tbody>",
       "</table>",
     ].join("\n");

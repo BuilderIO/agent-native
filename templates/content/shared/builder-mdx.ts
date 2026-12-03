@@ -2017,7 +2017,7 @@ export function normalizeBuilderMetadata(
   };
 }
 
-const HTML_LINE_BREAK_TAG = /<br(?=[\s/>])([^<>]*)>(?![ \t]*<\/br\s*>)/gi;
+const HTML_LINE_BREAK_TAG = /<br(?=[\s/>])([^<>]*)>(?!\s*<\/br\s*>)/gi;
 
 function collectMdxLineBreakOffsets(node: MdxNode, offsets: Set<number>) {
   const start = node.position?.start?.offset;
@@ -2081,7 +2081,7 @@ async function contentLineBreaksAsMdx(markdown: string) {
       new Set(),
     );
   } catch {
-    return everyTag;
+    return markdown;
   }
   return rewrite((tag) => offsets.has(tag.rewrittenStart));
 }
@@ -3551,7 +3551,7 @@ function inlineMarkdownToHtml(
       `[${label}](${destination.replace(/[*_]/g, (mark) => `&#${mark.charCodeAt(0)};`)})`,
   );
   const html = (
-    options.breaks ? linked.replace(/\s*&lt;br\s*\/?&gt;\s*/gi, "<br>") : linked
+    options.breaks ? linked.replace(/\s*&lt;br\s*\/&gt;\s*/gi, "<br>") : linked
   )
     .replace(CONTENT_INLINE_SPAN, (_match, attributes: string, inner: string) =>
       /\bunderline=&quot;true&quot;/.test(attributes)
