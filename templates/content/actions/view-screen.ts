@@ -8,7 +8,10 @@ import { and, asc, inArray, isNull } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
-import { pagesAboveLeftOut } from "../server/lib/agent-leave-out.js";
+import {
+  leaveOutCollectionName,
+  pagesAboveLeftOut,
+} from "../server/lib/agent-leave-out.js";
 import { readDocumentContextPath } from "../server/lib/document-context.js";
 import {
   documentDiscoveryFilter,
@@ -980,7 +983,10 @@ export default defineAction({
             ? serializeDatabase(database, doc.description)
             : undefined,
           databaseMembership: databaseMembership
-            ? serializeDatabaseMembership(databaseMembership)
+            ? leaveOutCollectionName(
+                serializeDatabaseMembership(databaseMembership),
+                pagesAboveLeftOut(),
+              )
             : undefined,
           properties: await listPropertiesForDocument(doc),
           createdAt: doc.createdAt,

@@ -449,6 +449,59 @@ describe("get-document context and properties", () => {
     }
   });
 
+  it("leaves out the name of the collection a row on screen sits in, with the pages above", async () => {
+    await addCollection({ id: "named-tracker", documentId: "named-page" });
+    await addDocument({ id: "named-row", parentId: "named-page" });
+    await addItem({
+      id: "named-row-item",
+      databaseId: "named-tracker",
+      documentId: "named-row",
+      position: 0,
+      createdAt: "2026-02-01T00:00:00.000Z",
+    });
+    type Membership = Awaited<
+      ReturnType<typeof getDocument>
+    >["databaseMembership"];
+    const readRow = (contextLeaveOut: string[]) =>
+      runWithRequestContext(
+        {
+          userEmail: OWNER,
+          run: { contextLeaveOut: new Set(contextLeaveOut) },
+        },
+        async () => {
+          const document = await getDocumentAction.run({ id: "named-row" }, {
+            userEmail: OWNER,
+          } as Parameters<typeof getDocumentAction.run>[1]);
+          const screen = (await viewScreenAction.run({})) as {
+            document: { databaseMembership?: Membership };
+          };
+          return [
+            document.databaseMembership,
+            screen.document.databaseMembership,
+          ];
+        },
+      );
+
+    try {
+      onScreen.navigation = { documentId: "named-row" };
+      for (const membership of await readRow([])) {
+        expect(membership).toMatchObject({
+          databaseId: "named-tracker",
+          databaseTitle: "named-tracker title",
+        });
+      }
+      for (const membership of await readRow(["pages-above"])) {
+        expect(membership).toMatchObject({
+          databaseId: "named-tracker",
+          databaseDocumentId: "named-page",
+          databaseTitle: null,
+        });
+      }
+    } finally {
+      onScreen.navigation = null;
+    }
+  });
+
   it("keeps the pages above out of the collection on screen when the reader moves on mid-read", async () => {
     await addDocument({ id: "moving-folder" });
     await addCollection({
