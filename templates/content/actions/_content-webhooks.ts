@@ -155,6 +155,13 @@ export async function withContentWebhookDelivery<T>(
   run: () => Promise<T>,
 ): Promise<T> {
   if (deliveryScope.getStore()) return run();
+  return withOwnContentWebhookDelivery(ctx, run);
+}
+
+export async function withOwnContentWebhookDelivery<T>(
+  ctx: Pick<ActionRunContext, "caller" | "userEmail"> | undefined,
+  run: () => Promise<T>,
+): Promise<T> {
   const scope: DeliveryScope = {
     actor: contentChangeActor(ctx),
     enqueued: false,

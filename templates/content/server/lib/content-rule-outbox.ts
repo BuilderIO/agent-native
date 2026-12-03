@@ -24,19 +24,58 @@ import { getDb, schema } from "../db/index.js";
 
 type Db = ReturnType<typeof getDb>;
 
-const ruleWriteScope = new AsyncLocalStorage<{ ruleId: string }>();
+export interface ContentRuleWrite {
+  ruleId: string;
+  ruleVersion: number;
+  runId: string;
+  leaseToken: string;
+}
+
+const ruleWriteScope = new AsyncLocalStorage<ContentRuleWrite>();
 
 const enqueueScope = new AsyncLocalStorage<{ enqueued: boolean }>();
 
-export function runAsContentRuleWrite<T>(
-  ruleId: string,
-  run: () => Promise<T>,
-): Promise<T> {
-  return ruleWriteScope.run({ ruleId }, run);
+const RUN_INSERT_CHUNK = 500;
+
+export class ContentRuleRunSuperseded extends Error {
+  constructor() {
+    super("This rule run is no longer this worker's to make.");
+    this.name = "ContentRuleRunSuperseded";
+  }
 }
 
-export function isContentRuleWrite(): boolean {
-  return ruleWriteScope.getStore() !== undefined;
+export function runAsContentRuleWrite<T>(
+  write: ContentRuleWrite,
+  run: () => Promise<T>,
+): Promise<T> {
+  return ruleWriteScope.run(write, run);
+}
+
+async function assertRuleRunHeld(db: Db, write: ContentRuleWrite) {
+  const rule = await db
+    .select({ id: schema.contentRules.id })
+    .from(schema.contentRules)
+    .where(
+      and(
+        eq(schema.contentRules.id, write.ruleId),
+        eq(schema.contentRules.version, write.ruleVersion),
+        eq(schema.contentRules.enabled, true),
+        isNull(schema.contentRules.pausedReason),
+      ),
+    )
+    .for("update");
+  const run = await db
+    .select({ id: schema.contentRuleRuns.id })
+    .from(schema.contentRuleRuns)
+    .where(
+      and(
+        eq(schema.contentRuleRuns.id, write.runId),
+        eq(schema.contentRuleRuns.leaseToken, write.leaseToken),
+        eq(schema.contentRuleRuns.status, "pending"),
+      ),
+    )
+    .for("update");
+  if (!rule.length || !run.length) throw new ContentRuleRunSuperseded();
 }
 
 export async function withContentRuleRuns<T>(
@@ -107,24 +146,27 @@ async function insertRuns(
   if (!runs.length) return 0;
   const now = new Date().toISOString();
   const timezone = getRequestDateTimezone() ?? null;
-  await db.insert(schema.contentRuleRuns).values(
-    runs.map((run) => ({
-      id: `rrun_${randomUUID().replace(/-/g, "")}`,
-      ruleId: run.rule.id,
-      ruleVersion: run.rule.version,
-      databaseId: run.rule.databaseId,
-      documentId: run.documentId,
-      eventType: run.eventType,
-      actorEmail: actor.email,
-      actorKind: actor.kind,
-      timezone,
-      status: "pending",
-      attempts: 0,
-      nextAttemptAt: now,
-      createdAt: now,
-      updatedAt: now,
-    })),
-  );
+  const values = runs.map((run) => ({
+    id: `rrun_${randomUUID().replace(/-/g, "")}`,
+    ruleId: run.rule.id,
+    ruleVersion: run.rule.version,
+    databaseId: run.rule.databaseId,
+    documentId: run.documentId,
+    eventType: run.eventType,
+    actorEmail: actor.email,
+    actorKind: actor.kind,
+    timezone,
+    status: "pending",
+    attempts: 0,
+    nextAttemptAt: now,
+    createdAt: now,
+    updatedAt: now,
+  }));
+  for (let start = 0; start < values.length; start += RUN_INSERT_CHUNK) {
+    await db
+      .insert(schema.contentRuleRuns)
+      .values(values.slice(start, start + RUN_INSERT_CHUNK));
+  }
   const scope = enqueueScope.getStore();
   if (scope) scope.enqueued = true;
   return runs.length;
@@ -138,7 +180,11 @@ export async function enqueuePropertyChangeRuleRuns(
     actor?: ContentChangeActor;
   },
 ): Promise<number> {
-  if (isContentRuleWrite()) return 0;
+  const write = ruleWriteScope.getStore();
+  if (write) {
+    await assertRuleRunHeld(tx, write);
+    return 0;
+  }
   const rows = args.rows
     .map((row) => ({
       documentId: row.documentId,
@@ -184,7 +230,12 @@ export async function enqueueRowAddedRuleRuns(
     actor?: ContentChangeActor;
   },
 ): Promise<number> {
-  if (isContentRuleWrite() || !args.documentIds.length) return 0;
+  const write = ruleWriteScope.getStore();
+  if (write) {
+    await assertRuleRunHeld(tx, write);
+    return 0;
+  }
+  if (!args.documentIds.length) return 0;
   const rules = (await activeRules(tx, args.databaseId)).filter(
     ({ trigger }) => trigger.kind === "row.added",
   );

@@ -108,7 +108,7 @@ function runOf(
 }
 
 let storedRules: ContentRule[];
-let storedRuns: ContentRuleRun[];
+let storedRuns: ContentRuleRun[] | null;
 const json = (body: unknown) =>
   new Response(JSON.stringify(body), {
     headers: { "content-type": "application/json" },
@@ -119,7 +119,11 @@ const fetch = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
   const url = urlOf(input);
   const body = init?.body ? JSON.parse(init.body as string) : {};
   if (url.includes("get-content-database")) return json(collection);
-  if (url.includes("list-content-rule-runs")) return json({ runs: storedRuns });
+  if (url.includes("list-content-rule-runs")) {
+    return storedRuns
+      ? json({ runs: storedRuns })
+      : new Response("Unavailable", { status: 500 });
+  }
   if (url.includes("list-content-rules")) return json({ rules: storedRules });
   if (url.includes("create-content-rule")) {
     const rule = { ...doneRule, ...body, id: "rule-new", version: 1 };
@@ -345,5 +349,72 @@ describe("ContentRulesDialog", () => {
       'contentRules.runRowAdded:{"who":"owner@example.com"}',
     );
     expect(text).toContain("contentRules.runByAgent");
+  });
+
+  it("sends only the part you changed, so choices the editor can't show stay", async () => {
+    storedRules = [
+      {
+        ...doneRule,
+        trigger: {
+          kind: "property.changed",
+          propertyId: "stage",
+          to: ["todo", "done"],
+        },
+        condition: { propertyId: "stage", anyOf: ["todo", "done"] },
+      },
+    ];
+    await open();
+
+    await click(byText("contentRules.edit"));
+    await choose(selectFor("contentRules.to"), "empty");
+    await click(byText("contentRules.save"));
+    await vi.waitFor(() =>
+      expect(bodiesOf("update-content-rule")).toHaveLength(1),
+    );
+
+    expect(bodiesOf("update-content-rule")).toEqual([
+      {
+        ruleId: "rule-1",
+        expectedVersion: 3,
+        action: {
+          kind: "set",
+          propertyId: "done-on",
+          value: { kind: "empty" },
+        },
+      },
+    ]);
+  });
+
+  it("names a run of an earlier version of its rule without today's sentence", async () => {
+    storedRules = [doneRule];
+    storedRuns = [runOf("old", { ruleVersion: 2 }), runOf("now")];
+    await open();
+
+    await click(byText("contentRules.tabRuns"));
+    await vi.waitFor(() =>
+      expect(
+        document.body.querySelectorAll("[data-content-rule-run]"),
+      ).toHaveLength(2),
+    );
+
+    const [old, now] = Array.from(
+      document.body.querySelectorAll("[data-content-rule-run]"),
+    );
+    expect(old.textContent).toContain("contentRules.runEarlierRule");
+    expect(old.textContent).not.toContain("contentRules.sentenceSet");
+    expect(now.textContent).toContain("contentRules.sentenceSet");
+    expect(now.textContent).not.toContain("contentRules.runEarlierRule");
+  });
+
+  it("says when the runs can't load instead of showing none", async () => {
+    storedRules = [doneRule];
+    storedRuns = null;
+    await open();
+
+    await click(byText("contentRules.tabRuns"));
+    await vi.waitFor(() =>
+      expect(document.body.textContent).toContain("contentRules.loadFailed"),
+    );
+    expect(document.body.textContent).not.toContain("contentRules.runsEmpty");
   });
 });

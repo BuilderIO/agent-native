@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { runWithRequestContext } from "@agent-native/core/server";
-import { and, asc, eq } from "drizzle-orm";
+import { and, asc, eq, inArray } from "drizzle-orm";
 import {
   afterAll,
   beforeAll,
@@ -67,6 +67,7 @@ let createRow: typeof import("../../actions/add-database-item.js").default;
 let updateRow: typeof import("../../actions/update-database-item.js").default;
 let setProperty: typeof import("../../actions/set-document-property.js").default;
 let createRuleAction: typeof import("../../actions/create-content-rule.js").default;
+let patchRows: typeof import("../../actions/patch-database-items.js").default;
 
 const as = async <T>(email: string, run: () => T): Promise<Awaited<T>> =>
   await runWithRequestContext({ userEmail: email }, async () => await run());
@@ -93,6 +94,7 @@ beforeAll(async () => {
     .default;
   createRuleAction = (await import("../../actions/create-content-rule.js"))
     .default;
+  patchRows = (await import("../../actions/patch-database-items.js")).default;
   const plugin = (await import("../plugins/db.js")).default;
   await plugin(undefined as never);
 }, 60_000);
@@ -696,5 +698,165 @@ describe("Content rules", () => {
         },
       }),
     ).rejects.toThrow();
+  });
+
+  it("reports a run that already wrote as done, even once its rule is off", async () => {
+    const ids = await fixture();
+    const rule = await doneSetsDate(ids);
+    const row = await addRow(ids, "Wrote, then off");
+    await setValue(ids, row.documentId, ids.stage, "done");
+    await drain();
+    const first = await onlyRun(rule.id);
+    await asOwner(() =>
+      rules.updateContentRule({
+        ruleId: rule.id,
+        expectedVersion: rule.version,
+        enabled: false,
+      }),
+    );
+    await getDb()
+      .update(schema.contentRuleRuns)
+      .set({ status: "pending", settledAt: null })
+      .where(eq(schema.contentRuleRuns.id, first.id));
+
+    await drain();
+
+    expect(await onlyRun(rule.id)).toMatchObject({
+      status: "done",
+      repeat: true,
+    });
+  });
+
+  it("writes nothing once another worker has taken the run over", async () => {
+    const ids = await fixture();
+    const rule = await doneSetsDate(ids);
+    const row = await addRow(ids, "Taken over");
+    await setValue(ids, row.documentId, ids.stage, "done");
+    const claimed = found(
+      (await rules.claimContentRuleRuns(50)).find(
+        (run) => run.ruleId === rule.id,
+      ),
+      "Claimed run",
+    );
+    await getDb()
+      .update(schema.contentRuleRuns)
+      .set({ leaseToken: "another-worker" })
+      .where(eq(schema.contentRuleRuns.id, claimed.id));
+
+    await rules.executeContentRuleRun(claimed);
+
+    expect(await cellValue(row.documentId, ids.doneOn)).toBeNull();
+    expect(await onlyRun(rule.id)).toMatchObject({
+      status: "pending",
+      leaseToken: "another-worker",
+    });
+  });
+
+  it("hands back runs it claimed but had no time to start", async () => {
+    const ids = await fixture();
+    const rule = await doneSetsDate(ids);
+    const row = await addRow(ids, "Out of time");
+    await setValue(ids, row.documentId, ids.stage, "done");
+    let checks = 0;
+    const signal = {
+      get aborted() {
+        checks += 1;
+        return checks > 1;
+      },
+    } as unknown as AbortSignal;
+    state.autoDrain = true;
+
+    const settled = await rules.drainContentRuleRuns({
+      deadlineAt: Date.now() + 60_000,
+      signal,
+    });
+
+    expect(settled).toBe(0);
+    expect(await onlyRun(rule.id)).toMatchObject({
+      status: "pending",
+      leaseToken: null,
+      leaseExpiresAt: null,
+      attempts: 0,
+    });
+    expect(await cellValue(row.documentId, ids.doneOn)).toBeNull();
+  });
+
+  it("records every run when one bulk change starts more than a batch of them", async () => {
+    const ids = await fixture();
+    const ruleIds: string[] = [];
+    for (let index = 0; index < 26; index += 1) {
+      const rule = await createRule(ids, {
+        trigger: { kind: "property.changed", propertyId: ids.stage },
+        action: {
+          kind: "set",
+          propertyId: ids.doneOn,
+          value: { kind: "today" },
+        },
+      });
+      ruleIds.push(rule.id);
+    }
+    const rows: Array<Awaited<ReturnType<typeof addRow>>> = [];
+    for (let index = 0; index < 20; index += 1) {
+      rows.push(await addRow(ids, `Bulk ${index + 1}`));
+    }
+    const contract = await contractOf(ids.databaseId);
+
+    await asOwner(() =>
+      patchRows.run({
+        target: {
+          spaceId: contract.target.spaceId,
+          databaseId: contract.target.databaseId,
+          databaseDocumentId: contract.target.databaseDocumentId,
+        },
+        expectedSchemaRevision: contract.schemaRevision,
+        idempotencyKey: `bulk-${crypto.randomUUID()}`,
+        rows: rows.map((row) => ({
+          itemId: row.itemId,
+          documentId: row.documentId,
+          expectedRowRevision: row.rowRevision,
+          propertyEntries: [
+            {
+              propertyId: ids.stage,
+              propertyType: "status" as const,
+              value: "done",
+            },
+          ],
+        })),
+      }),
+    );
+
+    const recorded = await getDb()
+      .select({ id: schema.contentRuleRuns.id })
+      .from(schema.contentRuleRuns)
+      .where(inArray(schema.contentRuleRuns.ruleId, ruleIds));
+    expect(recorded).toHaveLength(520);
+    await getDb()
+      .delete(schema.contentRuleRuns)
+      .where(inArray(schema.contentRuleRuns.ruleId, ruleIds));
+  });
+
+  it("refuses a rule on a collection synced from another source", async () => {
+    const ids = await fixture();
+    await getDb()
+      .insert(schema.contentDatabaseSources)
+      .values({
+        id: `source-${crypto.randomUUID()}`,
+        ownerEmail: OWNER,
+        databaseId: ids.databaseId,
+        sourceType: "builder",
+        sourceName: "Builder",
+        sourceTable: "articles",
+      });
+
+    await expect(
+      createRule(ids, {
+        trigger: { kind: "row.added" },
+        action: {
+          kind: "set",
+          propertyId: ids.stage,
+          value: { kind: "fixed", value: "todo" },
+        },
+      }),
+    ).rejects.toThrow(/synced from another source/);
   });
 });

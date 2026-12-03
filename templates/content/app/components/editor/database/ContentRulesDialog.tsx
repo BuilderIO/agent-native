@@ -190,8 +190,7 @@ function fixedValue(column: RuleColumn | undefined, text: string) {
   const type = column?.type;
   if (type === "number") return Number(text);
   if (type === "checkbox") return text === "true";
-  if (type === "multi_select") return text ? [text] : [];
-  if (type === "person") {
+  if (type === "multi_select" || type === "person") {
     return text
       .split(",")
       .map((entry) => entry.trim())
@@ -223,6 +222,21 @@ function draftToRule(draft: Draft, columns: RuleColumn[]) {
         : { kind: draft.valueKind },
   };
   return { trigger, condition, action };
+}
+
+function changedParts(
+  before: ReturnType<typeof draftToRule>,
+  after: ReturnType<typeof draftToRule>,
+) {
+  const same = (left: unknown, right: unknown) =>
+    JSON.stringify(left) === JSON.stringify(right);
+  return {
+    ...(same(before.trigger, after.trigger) ? {} : { trigger: after.trigger }),
+    ...(same(before.condition, after.condition)
+      ? {}
+      : { condition: after.condition }),
+    ...(same(before.action, after.action) ? {} : { action: after.action }),
+  };
 }
 
 function valueLabel(
@@ -662,10 +676,13 @@ export function ContentRulesDialog({
     try {
       const rule = draftToRule(draft, columns);
       if (draft.ruleId) {
+        const original = rulesById.get(draft.ruleId);
         await callAction("update-content-rule", {
           ruleId: draft.ruleId,
           ...(draft.version ? { expectedVersion: draft.version } : {}),
-          ...rule,
+          ...(original
+            ? changedParts(draftToRule(draftFromRule(original), columns), rule)
+            : rule),
         });
       } else {
         await callAction("create-content-rule", { databaseId, ...rule });
@@ -842,6 +859,10 @@ export function ContentRulesDialog({
           <TabsContent value="runs" className="grid gap-2 pt-2">
             {runs.isLoading ? (
               <Spinner className="h-4 w-4" />
+            ) : runs.isError ? (
+              <p className="text-sm text-destructive">
+                {t("contentRules.loadFailed")}
+              </p>
             ) : (runs.data?.runs ?? []).length === 0 ? (
               <p className="text-sm text-muted-foreground">
                 {t("contentRules.runsEmpty")}
@@ -869,7 +890,9 @@ export function ContentRulesDialog({
                       </div>
                       {rule ? (
                         <span className="text-xs text-muted-foreground">
-                          {contentRuleSentence(rule, columns, t)}
+                          {rule.version === run.ruleVersion
+                            ? contentRuleSentence(rule, columns, t)
+                            : t("contentRules.runEarlierRule")}
                         </span>
                       ) : null}
                       <span className="text-xs text-muted-foreground">

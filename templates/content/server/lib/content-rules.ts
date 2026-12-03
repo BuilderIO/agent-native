@@ -30,7 +30,7 @@ import {
 import {
   CONTENT_WEBHOOK_MAX_ATTEMPTS,
   CONTENT_WEBHOOK_RETRY_DELAYS_MS,
-  withContentWebhookDelivery,
+  withOwnContentWebhookDelivery,
 } from "../../actions/_content-webhooks.js";
 import {
   getDatabaseMutationContract,
@@ -66,7 +66,10 @@ import {
   parsePropertyValue,
 } from "../../shared/properties.js";
 import { getDb, schema } from "../db/index.js";
-import { runAsContentRuleWrite } from "./content-rule-outbox.js";
+import {
+  ContentRuleRunSuperseded,
+  runAsContentRuleWrite,
+} from "./content-rule-outbox.js";
 import { documentChangeResource } from "./document-change-resource.js";
 import { firstRow } from "./first-row.js";
 
@@ -246,6 +249,18 @@ async function validateRule(
     action: ContentRuleAction;
   },
 ): Promise<void> {
+  const source = firstRow(
+    await getDb()
+      .select({ id: schema.contentDatabaseSources.id })
+      .from(schema.contentDatabaseSources)
+      .where(eq(schema.contentDatabaseSources.databaseId, database.id))
+      .limit(1),
+  );
+  if (source) {
+    throw invalidRule(
+      "Rules don't run on a collection synced from another source yet.",
+    );
+  }
   const definitions = await loadDefinitions(database.id);
   const trigger = rule.trigger;
   if (trigger.kind === "property.changed") {
@@ -448,11 +463,11 @@ export async function deleteContentRule(ruleId: string): Promise<void> {
   await loadCollection(existing.databaseId, "editor");
   await getDb().transaction(async (tx) => {
     await tx
-      .delete(schema.contentRuleRuns)
-      .where(eq(schema.contentRuleRuns.ruleId, existing.id));
-    await tx
       .delete(schema.contentRules)
       .where(eq(schema.contentRules.id, existing.id));
+    await tx
+      .delete(schema.contentRuleRuns)
+      .where(eq(schema.contentRuleRuns.ruleId, existing.id));
   });
 }
 
@@ -552,18 +567,18 @@ function eventDate(run: Pick<RunRow, "createdAt" | "timezone">): string {
   }
 }
 
-async function receiptExists(databaseId: string, idempotencyKey: string) {
+async function receiptExists(run: RunRow) {
+  const receipts = schema.contentDatabaseRowMutationReceipts;
   const receipt = firstRow(
     await getDb()
-      .select({ id: schema.contentDatabaseRowMutationReceipts.id })
-      .from(schema.contentDatabaseRowMutationReceipts)
+      .select({ id: receipts.id })
+      .from(receipts)
       .where(
         and(
-          eq(schema.contentDatabaseRowMutationReceipts.databaseId, databaseId),
-          eq(
-            schema.contentDatabaseRowMutationReceipts.idempotencyKey,
-            idempotencyKey,
-          ),
+          eq(receipts.databaseId, run.databaseId),
+          eq(receipts.idempotencyKey, contentRuleIdempotencyKey(run.id)),
+          eq(receipts.documentId, run.documentId),
+          eq(receipts.operation, "update"),
         ),
       ),
   );
@@ -601,9 +616,6 @@ function ruleValue(
 async function applyRule(parsed: ParsedRule, run: RunRow): Promise<RunOutcome> {
   const rule = parsed.row;
   const idempotencyKey = contentRuleIdempotencyKey(run.id);
-  if (await receiptExists(run.databaseId, idempotencyKey)) {
-    return { status: "done", repeat: true };
-  }
   if (!(await canEditDocument(rule.databaseDocumentId))) {
     await pauseRule(rule, "owner-lost-access");
     return skip("owner-lost-access");
@@ -665,8 +677,14 @@ async function applyRule(parsed: ParsedRule, run: RunRow): Promise<RunOutcome> {
   const stored = snapshot.values.get(definition.id) ?? "null";
   if (JSON.stringify(normalized) === stored) return skip("already-set");
   const contract = await getDatabaseMutationContract(target);
-  await runAsContentRuleWrite(rule.id, () =>
-    withContentWebhookDelivery(undefined, () =>
+  const write = {
+    ruleId: rule.id,
+    ruleVersion: rule.version,
+    runId: run.id,
+    leaseToken: run.leaseToken ?? "",
+  };
+  await runAsContentRuleWrite(write, () =>
+    withOwnContentWebhookDelivery(undefined, () =>
       updateDatabaseRow({
         target: contract.target,
         expectedSchemaRevision: contract.schemaRevision,
@@ -690,18 +708,29 @@ async function applyRule(parsed: ParsedRule, run: RunRow): Promise<RunOutcome> {
   return { status: "done", repeat: false };
 }
 
-async function runOnce(run: RunRow): Promise<RunOutcome> {
+async function ruleGate(
+  run: RunRow,
+): Promise<{ skip: ContentRuleSkipReason } | { parsed: ParsedRule }> {
   const row = await loadRuleRow(run.ruleId);
-  if (!row) return skip("rule-deleted");
-  if (!row.enabled) return skip("rule-off");
-  if (row.pausedReason) return skip("rule-paused");
-  if (row.version !== run.ruleVersion) return skip("rule-changed");
+  if (!row) return { skip: "rule-deleted" };
+  if (!row.enabled) return { skip: "rule-off" };
+  if (row.pausedReason) return { skip: "rule-paused" };
+  if (row.version !== run.ruleVersion) return { skip: "rule-changed" };
   const parsed = parseRule(row);
-  if (!parsed) return skip("rule-changed");
+  if (!parsed) return { skip: "rule-changed" };
   const scope = row.orgId ? { orgId: row.orgId } : {};
   if (!(await getUserLabEnabled(row.ownerEmail, CONTENT_RULES.key, scope))) {
-    return skip("lab-off");
+    return { skip: "lab-off" };
   }
+  return { parsed };
+}
+
+async function runOnce(run: RunRow): Promise<RunOutcome> {
+  if (await receiptExists(run)) return { status: "done", repeat: true };
+  const gate = await ruleGate(run);
+  if ("skip" in gate) return skip(gate.skip);
+  const { parsed } = gate;
+  const row = parsed.row;
   return runWithRequestContext(
     { userEmail: row.ownerEmail, ...(row.orgId ? { orgId: row.orgId } : {}) },
     () => applyRule(parsed, run),
@@ -755,6 +784,18 @@ export async function executeContentRuleRun(run: RunRow): Promise<void> {
           },
     );
   } catch (error) {
+    if (error instanceof ContentRuleRunSuperseded) {
+      const gate = await ruleGate(run);
+      if ("skip" in gate) {
+        await settle(run, {
+          status: "skipped",
+          reason: gate.skip,
+          lastError: null,
+          settledAt: nowIso(),
+        });
+      }
+      return;
+    }
     const lastError = errorText(error);
     if (run.attempts >= CONTENT_WEBHOOK_MAX_ATTEMPTS) {
       await settle(run, { status: "failed", lastError, settledAt: nowIso() });
@@ -803,6 +844,7 @@ export async function claimContentRuleRuns(limit = CLAIM_BATCH) {
           due.map((run) => run.id),
         ),
         eq(runs.status, "pending"),
+        lte(runs.nextAttemptAt, now),
         leaseOpen,
       ),
     )
@@ -822,13 +864,40 @@ export async function drainContentRuleRuns(context: {
   while (Date.now() < context.deadlineAt && !context.signal?.aborted) {
     const claimed = await claimContentRuleRuns();
     if (!claimed.length) break;
-    for (const run of claimed) {
-      if (Date.now() >= context.deadlineAt || context.signal?.aborted) break;
+    for (const [index, run] of claimed.entries()) {
+      if (Date.now() >= context.deadlineAt || context.signal?.aborted) {
+        await releaseContentRuleRuns(claimed.slice(index));
+        break;
+      }
       await executeContentRuleRun(run);
       settled += 1;
     }
   }
   return settled;
+}
+
+async function releaseContentRuleRuns(unstarted: RunRow[]): Promise<void> {
+  const token = unstarted[0]?.leaseToken;
+  if (!token) return;
+  const runs = schema.contentRuleRuns;
+  await getDb()
+    .update(runs)
+    .set({
+      leaseToken: null,
+      leaseExpiresAt: null,
+      attempts: sql`${runs.attempts} - 1`,
+      updatedAt: nowIso(),
+    })
+    .where(
+      and(
+        inArray(
+          runs.id,
+          unstarted.map((run) => run.id),
+        ),
+        eq(runs.leaseToken, token),
+        eq(runs.status, "pending"),
+      ),
+    );
 }
 
 export async function purgeSettledContentRuleRuns(): Promise<number> {
