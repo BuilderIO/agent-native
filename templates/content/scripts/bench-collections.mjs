@@ -50,10 +50,14 @@ UNMEASURED means the harness could not take a measurement (a control it drives
 was missing before the timed gesture), not that the app was slow.
 
 Compare mode serves main and a lane side by side against one database, in
-alternating blocks (main, lane, main, lane), each block a fresh browser context.
-A metric is "worse" when the lane's p50 exceeds main's p50 by more than the
-spread between the two main blocks, "better" when it is lower by more than that,
-"broke" when the lane fails runs main passed, and "fixed" the reverse.
+blocks ordered main, lane, lane, main (repeating), each block a fresh browser
+context, so a machine that slows down or speeds up over the run moves both
+sides alike. A metric is "worse" when a lane run is slower than a main run in
+at least 85% of all pairings of the two sides' runs and the lane's p50 is at
+least 15% above main's, "better" when the reverse holds, "broke" when the lane
+fails runs main passed, and "fixed" the reverse. Two identical builds on a
+shared cloud machine differed by up to 41% in p50 with overlapping runs, so a
+smaller shift, or one the runs don't agree on, counts as the same.
 COMPARE PASS exits 0 when nothing is worse or broke, COMPARE FAIL exits 1, and
 COMPARE UNMEASURED exits 2.
 
@@ -1136,6 +1140,20 @@ function formatSummary(summary) {
   return lines.join("\n");
 }
 
+const COMPARE_AGREEMENT = 0.85;
+const COMPARE_SHIFT = 0.15;
+
+function laneSlowerShare(mainRuns, laneRuns) {
+  let slower = 0;
+  for (const lane of laneRuns) {
+    for (const main of mainRuns) {
+      if (lane > main) slower += 1;
+      else if (lane === main) slower += 0.5;
+    }
+  }
+  return slower / (mainRuns.length * laneRuns.length);
+}
+
 function compareVerdict(blocks) {
   const comparisons = [];
   let unmeasured = false;
@@ -1196,22 +1214,23 @@ function compareVerdict(blocks) {
           );
         const mainValues = values(mainBlocks);
         const laneValues = values(laneBlocks);
-        const mainP50 = percentile(mainValues.flat(), 50);
-        const laneP50 = percentile(laneValues.flat(), 50);
-        const blockP50s = mainValues.map((block) => percentile(block, 50));
-        if (mainP50 == null || laneP50 == null || blockP50s.length < 2) {
+        const mainRuns = mainValues.flat();
+        const laneRuns = laneValues.flat();
+        const mainP50 = percentile(mainRuns, 50);
+        const laneP50 = percentile(laneRuns, 50);
+        if (mainP50 == null || laneP50 == null) {
           if (mainFailed === 0 && laneFailed === 0) unmeasured = true;
           continue;
         }
-        if (blockP50s.some((value) => value == null)) {
-          unmeasured = true;
-          continue;
-        }
-        const spread = Math.max(...blockP50s) - Math.min(...blockP50s);
+        const slower = laneSlowerShare(mainRuns, laneRuns);
+        const shift =
+          mainP50 > 0
+            ? (laneP50 - mainP50) / mainP50
+            : Math.sign(laneP50 - mainP50);
         const verdict =
-          laneP50 > mainP50 + spread
+          slower >= COMPARE_AGREEMENT && shift >= COMPARE_SHIFT
             ? "worse"
-            : laneP50 < mainP50 - spread
+            : slower <= 1 - COMPARE_AGREEMENT && shift <= -COMPARE_SHIFT
               ? "better"
               : "same";
         comparisons.push({
@@ -1220,7 +1239,8 @@ function compareVerdict(blocks) {
           metric,
           mainP50,
           laneP50,
-          spread,
+          slower: Math.round(slower * 100) / 100,
+          shift: Math.round(shift * 100) / 100,
           verdict,
         });
       }
@@ -1298,7 +1318,7 @@ async function runCompare(browser) {
   }
   const blocks = [];
   for (let index = 0; index < blockCount; index += 1) {
-    const side = index % 2 === 0 ? "main" : "lane";
+    const side = ["main", "lane", "lane", "main"][index % 4];
     const results = await measureBlock({
       browser,
       url: urls[side],
@@ -1345,7 +1365,7 @@ function printCompare(outcome) {
     const detail =
       entry.metric === "runs"
         ? `failed runs main ${entry.mainFailed}, lane ${entry.laneFailed}`
-        : `main p50 ${entry.mainP50}, lane p50 ${entry.laneP50}, spread ${entry.spread}`;
+        : `main p50 ${entry.mainP50}, lane p50 ${entry.laneP50} (${entry.shift >= 0 ? "+" : ""}${Math.round(entry.shift * 100)}%), lane slower in ${Math.round(entry.slower * 100)}% of pairings`;
     console.log(
       `${String(entry.size).padStart(6)} ${entry.step.padEnd(13)} ${entry.metric.padEnd(8)} ${entry.verdict.padEnd(6)} ${detail}`,
     );

@@ -104,7 +104,20 @@ describe("collection benchmark compare verdict", () => {
     expect(judge("same", report)).toEqual({ code: 0, verdict: "COMPARE PASS" });
   });
 
-  it("calls a lane better only beyond the spread between main blocks", () => {
+  it("keeps a shift the runs don't agree on as same, even past main's block spread", () => {
+    const report = compare([
+      { side: "main", settled: [300, 500, 410] },
+      { side: "lane", settled: [480, 310, 470] },
+      { side: "lane", settled: [300, 530, 490] },
+      { side: "main", settled: [290, 520, 405] },
+    ]);
+    expect(judge("overlap", report)).toEqual({
+      code: 0,
+      verdict: "COMPARE PASS",
+    });
+  });
+
+  it("calls a lane better when its runs agree and its p50 drops", () => {
     const report = compare([
       { side: "main", settled: [400, 410, 420] },
       { side: "lane", settled: [200, 210, 220] },
@@ -117,7 +130,7 @@ describe("collection benchmark compare verdict", () => {
     });
   });
 
-  it("fails a lane that is slower beyond the spread", () => {
+  it("fails a lane whose runs agree it is slower", () => {
     const report = compare([
       { side: "main", settled: [400, 410, 420] },
       { side: "lane", settled: [600, 610, 620] },
