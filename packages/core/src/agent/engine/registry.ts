@@ -1453,6 +1453,11 @@ export async function resolveEngine(
     return engineOption as AgentEngine;
   }
 
+  // Ahead of explicit engine names: the client submits its stored engine, which
+  // would otherwise send a service-account user to their own missing keys.
+  const anStudio = await resolveAnStudioChatIdentity();
+  if (anStudio) return createAnStudioChatEngine(anStudio);
+
   if (
     engineOption &&
     typeof engineOption === "object" &&
@@ -1496,9 +1501,6 @@ export async function resolveEngine(
       apiKeyProvenance,
     );
   }
-
-  const anStudio = await resolveAnStudioChatIdentity();
-  if (anStudio) return createAnStudioChatEngine(anStudio);
 
   const envEngine = getAppConfig().agent.engine;
   if (envEngine) {
