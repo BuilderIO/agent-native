@@ -27167,8 +27167,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         }
         applyKScaleStyleTargets(kScaleTargetsForMove || [], kScaleFactor);
       }
-      // Flex and grid can reposition a child when its size changes. Anchor the
-      // rendered border box after layout, including any scaled padding.
       var bounds = resizeEl.getBoundingClientRect();
       var box = borderBoxDimensions(cs);
       var actualShift = parentDelta(
