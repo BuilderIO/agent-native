@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { stripEditorOnlyAttributes } from "./code-layer";
+import { itemAt } from "./item-at";
 import {
   changeLanded,
   copiesOf,
@@ -242,10 +243,33 @@ describe("changeLanded and reapplyChange", () => {
     expect(summary(diff(reapplied ?? ""))).toEqual([
       ["a", "color", "red", "blue"],
     ]);
+    const added = baseline.html.replace(
+      "<p ",
+      '<p data-agent-native-node-id="d">New</p><p ',
+    );
+    const addition = itemAt(diff(added), 0);
+    if (!addition) throw new Error("expected an added change");
+    expect(addition.placedAfter).toEqual(at(2));
+    const readded = reapplyChange(baseline.html, addition, baseline.elements);
+    expect(readded).toBe(added);
+    expect(diff(dismissAll(readded ?? ""))).toEqual([]);
+    const lookalike = baseline.html.replace(
+      "<p ",
+      '<p data-agent-native-node-id="e">One</p><p ',
+    );
+    const duplicate = itemAt(diff(lookalike), 0);
+    if (!duplicate) throw new Error("expected an added change");
+    expect(changeLanded(duplicate, baseline.html, baseline.elements)).toBe(
+      false,
+    );
+    expect(changeLanded(duplicate, lookalike, baseline.elements)).toBe(true);
+    expect(reapplyChange(readded ?? "", addition, baseline.elements)).toBe(
+      readded,
+    );
     expect(
       reapplyChange(
         baseline.html,
-        { anchor: at(1), property: "add", after: "<b>x</b>" },
+        { ...addition, anchor: at(99) },
         baseline.elements,
       ),
     ).toBeNull();

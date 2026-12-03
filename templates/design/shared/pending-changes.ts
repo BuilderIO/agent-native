@@ -21,6 +21,8 @@ export interface PendingChange {
   before: string;
   after: string;
   scope: "all-copies" | { copyIndex: number };
+  placedAfter?: SourceAnchor;
+  lookalikes?: number;
 }
 
 const NODE_ID_ATTRIBUTE = "data-agent-native-node-id";
@@ -97,6 +99,7 @@ export function diffFrameAgainstCapture(
     before: string,
     after: string,
     scope: PendingChange["scope"] = "all-copies",
+    extra?: Pick<PendingChange, "placedAfter" | "lookalikes">,
   ) =>
     changes.push({
       frameId: frame.id,
@@ -106,6 +109,7 @@ export function diffFrameAgainstCapture(
       before,
       after,
       scope,
+      ...extra,
     });
 
   const compare = (base: Tree.Element, current: Tree.Element, id: string) => {
@@ -174,7 +178,18 @@ export function diffFrameAgainstCapture(
     for (const kid of unmatched) {
       const id = idOf(kid);
       if (id && inherited) {
-        emit(id, inherited, "add", "", serializeOuter(kid));
+        const position = currentKids.indexOf(kid);
+        const previous =
+          position > 0 ? itemAt(currentKids, position - 1) : undefined;
+        const previousId = previous && idOf(previous);
+        const previousAnchor = previousId
+          ? elements.get(previousId)?.anchor
+          : undefined;
+        emit(id, inherited, "add", "", serializeOuter(kid), "all-copies", {
+          lookalikes: baseKids.filter((other) => sameElement(other, kid))
+            .length,
+          ...(previousAnchor ? { placedAfter: previousAnchor } : {}),
+        });
       }
     }
 
@@ -297,17 +312,16 @@ export function dismissPendingChange(
   return edit.result.status === "applied" ? edit.content : null;
 }
 
+function sameAnchor(a: SourceAnchor, b: SourceAnchor): boolean {
+  return a.file === b.file && a.line === b.line && a.column === b.column;
+}
+
 export function nodeIdsAtAnchor(
   elements: Elements,
   anchor: SourceAnchor,
 ): string[] {
   return Object.entries(elements)
-    .filter(
-      ([, element]) =>
-        element.anchor.file === anchor.file &&
-        element.anchor.line === anchor.line &&
-        element.anchor.column === anchor.column,
-    )
+    .filter(([, element]) => sameAnchor(element.anchor, anchor))
     .map(([id]) => id);
 }
 
@@ -340,16 +354,12 @@ export function setJustThisOne(
   return edit.result.status === "applied" ? edit.content : null;
 }
 
-function* descendants(parent: Parent): Generator<Tree.Element> {
-  for (const kid of parent.childNodes) {
-    if (!("tagName" in kid)) continue;
-    yield kid;
-    yield* descendants(kid);
-  }
+function sameElement(a: Tree.Element, b: Tree.Element): boolean {
+  return a.tagName === b.tagName && ownText(a) === ownText(b);
 }
 
 export function changeLanded(
-  change: Pick<PendingChange, "anchor" | "property" | "after">,
+  change: Pick<PendingChange, "anchor" | "property" | "after" | "lookalikes">,
   html: string,
   elements: Elements,
 ): boolean {
@@ -364,11 +374,10 @@ export function changeLanded(
     const added = itemAt(elementChildren(parseFragment(change.after)), 0);
     return (
       !!added &&
-      targets.some((target) =>
-        [...descendants(target)].some(
-          (el) =>
-            el.tagName === added.tagName && ownText(el) === ownText(added),
-        ),
+      targets.some(
+        (target) =>
+          elementChildren(target).filter((el) => sameElement(el, added))
+            .length > (change.lookalikes ?? 0),
       )
     );
   }
@@ -383,12 +392,56 @@ export function changeLanded(
   );
 }
 
-export function reapplyChange(
+function reinsertAdded(
   html: string,
-  change: Pick<PendingChange, "anchor" | "property" | "after">,
+  change: Pick<PendingChange, "anchor" | "after" | "placedAfter">,
   elements: Elements,
 ): string | null {
-  if (change.property === "add") return null;
+  const added = itemAt(elementChildren(parseFragment(change.after)), 0);
+  const addedId = added && idOf(added);
+  const root = parseFragment(html, { sourceCodeLocationInfo: true });
+  const inserts: Array<[number, string]> = [];
+  let parents = 0;
+  for (const [copy, id] of nodeIdsAtAnchor(elements, change.anchor).entries()) {
+    const parent = findById(root, id);
+    const location = parent?.sourceCodeLocation;
+    if (!parent || !location) continue;
+    parents += 1;
+    if (addedId && elementChildren(parent).some((kid) => idOf(kid) === addedId))
+      continue;
+    const placedAfter = change.placedAfter;
+    const previous = placedAfter
+      ? elementChildren(parent).find((kid) => {
+          const kidId = idOf(kid);
+          const anchor = kidId ? elements[kidId]?.anchor : undefined;
+          return anchor && sameAnchor(anchor, placedAfter);
+        })
+      : undefined;
+    const at = placedAfter
+      ? (previous?.sourceCodeLocation?.endOffset ??
+        location.endTag?.startOffset ??
+        location.endOffset)
+      : (location.startTag?.endOffset ?? location.startOffset);
+    const markup =
+      copy > 0 && addedId
+        ? change.after.replace(addedId, `${addedId}-${copy}`)
+        : change.after;
+    inserts.push([at, markup]);
+  }
+  if (parents === 0) return null;
+  let content = html;
+  for (const [at, markup] of inserts.sort((a, b) => b[0] - a[0])) {
+    content = content.slice(0, at) + markup + content.slice(at);
+  }
+  return content;
+}
+
+export function reapplyChange(
+  html: string,
+  change: Pick<PendingChange, "anchor" | "property" | "after" | "placedAfter">,
+  elements: Elements,
+): string | null {
+  if (change.property === "add") return reinsertAdded(html, change, elements);
   let content = html;
   let applied = false;
   for (const id of nodeIdsAtAnchor(elements, change.anchor)) {
