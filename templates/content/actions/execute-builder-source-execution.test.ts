@@ -2740,24 +2740,41 @@ describe("Builder unpublished saves", () => {
     expect(deps.executeWrite).not.toHaveBeenCalled();
   });
 
-  it("blocks a draft save over a field Builder changed before Content's last save", async () => {
-    const { deps, run } = unpublishedSave({
-      readLiveEntry: {
-        exists: true,
-        published: "draft",
-        lastUpdated: BUILDER_LAST_UPDATED_MS,
-        blocksHash: null,
-        id: "builder-entry-1",
-        values: { "data.title": "Edited in Builder" },
-      },
-    });
+  it("keeps the row's Builder time after saving over a Builder change, so the next write is still checked", async () => {
+    const savedAt = BUILDER_LAST_UPDATED_MS + 5_000;
+    const rowPatchAfterSave = async (rowLastUpdated: number) => {
+      const { deps, run } = unpublishedSave({
+        rows: [publishedRow({ lastSourceUpdatedAt: String(rowLastUpdated) })],
+        readLiveEntry: {
+          exists: true,
+          published: "published",
+          lastUpdated: BUILDER_LAST_UPDATED_MS,
+          blocksHash: null,
+          id: "builder-entry-1",
+          values: {
+            "data.title": "Old title",
+            "data.blurb": "Edited in Builder",
+          },
+        },
+        writeResult: {
+          ok: true,
+          status: 200,
+          entryId: "builder-entry-1",
+          responseBody: { id: "builder-entry-1", lastUpdated: savedAt },
+        },
+      });
+      await run();
+      expect(deps.executeWrite).toHaveBeenCalledTimes(1);
+      const reconciled = vi.mocked(deps.reconcileWrite).mock.lastCall?.[0];
+      return reconciled && builderCmsReconciledSourceRowPatch(reconciled);
+    };
 
-    await expect(run()).rejects.toMatchObject({
-      statusCode: 409,
-      message:
-        "Title changed in Builder since you edited it; refresh and re-review.",
-    });
-    expect(deps.executeWrite).not.toHaveBeenCalled();
+    const savedOver = await rowPatchAfterSave(STALE_BUILDER_LAST_UPDATED_MS);
+    expect(savedOver).toMatchObject({ sourceRowId: "builder-entry-1" });
+    expect(savedOver).not.toHaveProperty("lastSourceUpdatedAt");
+    expect(
+      (await rowPatchAfterSave(BUILDER_LAST_UPDATED_MS))?.lastSourceUpdatedAt,
+    ).toBe(String(savedAt));
   });
 
   it("saves without touching an entry name Builder changed", async () => {

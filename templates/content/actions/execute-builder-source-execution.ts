@@ -806,12 +806,6 @@ function livePreflightBlockMessage(args: {
     if (!fieldLevel || !liveValues || bodyUnverifiable) {
       return "Builder entry changed since this diff was approved; refresh and re-review.";
     }
-  }
-  if (
-    liveValues &&
-    (timestampsDiffer ||
-      (isBuilderCmsUnpublishedSaveEffect(args.effect) && args.baselineValues))
-  ) {
     const changedFields = written.fieldKeys.filter(
       (key) => !fieldStillReviewed(key, liveValues),
     );
@@ -967,6 +961,16 @@ export function builderCmsReconciledSourceRowPatch(args: {
     args.writeResult,
     args.now,
   );
+  const reviewedLastUpdated = args.plan.payload.target.reviewedLastUpdated;
+  const checkedLastUpdated = args.plan.payload.livePreflight?.lastUpdated;
+  const savedOverBuilderChange =
+    Boolean(reviewedLastUpdated) &&
+    checkedLastUpdated !== undefined &&
+    checkedLastUpdated !== null &&
+    liveTimestampsDiffer({
+      liveLastUpdated: checkedLastUpdated,
+      baselineLastUpdated: reviewedLastUpdated,
+    });
 
   return {
     sourceRowId: entryId,
@@ -982,7 +986,7 @@ export function builderCmsReconciledSourceRowPatch(args: {
     syncState: "idle",
     freshness: "fresh",
     lastSyncedAt: args.now,
-    lastSourceUpdatedAt: sourceUpdatedAt,
+    ...(savedOverBuilderChange ? {} : { lastSourceUpdatedAt: sourceUpdatedAt }),
     updatedAt: args.now,
   };
 }

@@ -120,8 +120,13 @@ describe("Builder article autosave rules", () => {
     ).toBeNull();
   });
 
-  it("waits at most two minutes for a Builder save dated ahead of Content's clock", () => {
+  it("ignores a Builder save dated two minutes or more ahead of Content's clock", () => {
     expect(liveStop(editorSaving, { msSinceLiveSave: -60_000 })).not.toBeNull();
+    expect(
+      liveStop(editorSaving, {
+        msSinceLiveSave: 1 - BUILDER_ARTICLE_AUTOSAVE_EDITOR_QUIET_MS,
+      }),
+    ).not.toBeNull();
     expect(
       liveStop(editorSaving, {
         msSinceLiveSave: -BUILDER_ARTICLE_AUTOSAVE_EDITOR_QUIET_MS,
@@ -149,6 +154,7 @@ describe("Builder article autosave rules", () => {
       liveStop({ ...liveDraft, exists: false, published: null }),
     ).toBeNull();
     expect(liveStop({ ...editorSaving, lastUpdated: null })).toBeNull();
+    expect(liveStop({ ...editorSaving, lastUpdated: "not a time" })).toBeNull();
   });
 });
 
