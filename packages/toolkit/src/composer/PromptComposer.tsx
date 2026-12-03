@@ -1211,10 +1211,6 @@ function PromptComposerInner({
       attachments?: ReadonlyArray<unknown>,
       submitOptions?: TiptapComposerSubmitOptions,
     ) => {
-      // PromptComposer hosts (NewWorkspaceAppFlow, create-extension, create-deck,
-      // …) submit a single string prompt — they don't run the assistant-ui
-      // attachment send pipeline. Inline pasted text by default so its body
-      // survives the round-trip; hosts can opt into uploading it as a file.
       const { text: finalText, files } = await buildPromptComposerSubmission({
         text,
         attachments,

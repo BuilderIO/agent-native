@@ -58,7 +58,9 @@ describe("formatUploadedFileContext", () => {
   it.each([undefined, "", "   \n"])(
     "reports empty text (%j) as none, not as readable",
     (textContent) => {
-      const context = formatUploadedFileContext([file({ textContent })]);
+      const context = formatUploadedFileContext([
+        file(textContent === undefined ? {} : { textContent }),
+      ]);
 
       expect(context).toContain("Extracted text: none");
       expect(context).toContain("rather than guessing");

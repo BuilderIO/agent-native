@@ -106,7 +106,6 @@ export function runResumePendingGeneration({
       : attachmentOnly
         ? ATTACHMENT_ONLY_MESSAGE
         : `Create an initial design for ${design.title}.`;
-  // The file's text, not the placeholder message, is what directives read.
   const directivePrompt = attachmentOnly ? "" : prompt;
   const fileContext = formatUploadedFileContext(uploadedFiles);
   let images: string[];

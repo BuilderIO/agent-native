@@ -442,9 +442,6 @@ export function useEditorGenerationAndAccess({
           return;
         }
 
-        // An attachment-only start may end as the agent's reply with nothing
-        // saved, when the file was reference material and the user was asked
-        // what to do next. That is a settled turn, not a stopped generation.
         const settledWithoutOutput =
           outputState === "no_output" &&
           isAttachmentOnlyGeneration(

@@ -145,7 +145,6 @@ export async function extractUploadText(
 ): Promise<ExtractedUploadText> {
   if (TEXT_EXTENSIONS.has(ext)) {
     try {
-      // A lenient decode turns invalid bytes into U+FFFD, which reads as text.
       return truncateExtractedText(
         new TextDecoder("utf-8", { fatal: true }).decode(data),
       );

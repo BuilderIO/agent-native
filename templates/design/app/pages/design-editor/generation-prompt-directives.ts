@@ -52,7 +52,7 @@ export function formatUploadedFileContext(files: UploadedFile[]): string {
       lines.push(
         "Extracted text: unavailable (this file format was not extracted); say so rather than guessing at its contents.",
       );
-    } else if (!file.type?.startsWith("image/")) {
+    } else if (!file.type.startsWith("image/")) {
       lines.push(
         "Extracted text: none (the file is empty or has no extractable text); say so rather than guessing at its contents.",
       );

@@ -154,7 +154,6 @@ async function startRetryGeneration(
     promptState.files,
   );
   const message = attachmentOnly ? ATTACHMENT_ONLY_MESSAGE : promptState.prompt;
-  // The file's text, not the placeholder message, is what directives read.
   const directivePrompt = attachmentOnly ? "" : promptState.prompt;
   let images: string[];
   try {
@@ -238,10 +237,12 @@ async function startRetryGeneration(
     references: promptState.references,
   };
   const runTabId = agentSubmit(message, context, {
-    model: promptState.model,
-    engine: promptState.engine,
-    effort: promptState.effort,
-    references: promptState.references,
+    ...(promptState.model !== undefined ? { model: promptState.model } : {}),
+    ...(promptState.engine !== undefined ? { engine: promptState.engine } : {}),
+    ...(promptState.effort !== undefined ? { effort: promptState.effort } : {}),
+    ...(promptState.references !== undefined
+      ? { references: promptState.references }
+      : {}),
     images,
   });
   setGenerationChatTabId(runTabId);
