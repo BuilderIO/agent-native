@@ -741,6 +741,11 @@ const NAV_SECTION_CONFIG: NavSectionConfig[] = [
         slug: "internationalization",
       },
       { id: "file-uploads", labelKey: "fileUploads", slug: "file-uploads" },
+      {
+        id: "staged-uploads",
+        labelKey: "stagedUploads",
+        slug: "staged-uploads",
+      },
       { id: "telemetry", labelKey: "telemetry", slug: "telemetry" },
       {
         id: "environment-variables",

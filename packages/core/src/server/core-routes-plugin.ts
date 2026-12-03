@@ -181,6 +181,7 @@ import {
   shouldAllowMcpEmbedCredentials,
 } from "../shared/mcp-embed-headers.js";
 import { getRuntimeConfigReport } from "../shared/runtime-config.js";
+import { startStagedUploadSweep } from "../staged-upload/sweep.js";
 import { captureException } from "../tracking/error-capture.js";
 import { track } from "../tracking/index.js";
 import { registerBuiltinProviders } from "../tracking/providers.js";
@@ -6723,6 +6724,16 @@ export function createCoreRoutesPlugin(
           };
         }),
       );
+
+      getH3App(nitroApp).use(
+        `${P}/staged-uploads`,
+        lazyRouteHandler(async () => {
+          const { createStagedUploadHandler } =
+            await import("../staged-upload/route.js");
+          return createStagedUploadHandler();
+        }),
+      );
+      nitroApp.hooks?.hook?.("close", startStagedUploadSweep());
 
       // ─── Voice transcription (Whisper) ───────────────────────────────
       // POST /_agent-native/transcribe-voice — multipart audio → text

@@ -52,8 +52,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import {
-  isContentDatabaseUnavailable,
-  useContentDatabase,
   useDuplicateDatabaseItem,
   useRemoveDatabaseItems,
 } from "@/hooks/use-content-database";
@@ -67,6 +65,7 @@ import { cn } from "@/lib/utils";
 
 import { ContentIcon, contentIconValue } from "../../icons/ContentIcon";
 import { OPTION_COLOR_CLASSES, TYPE_ICONS } from "../DocumentProperties";
+import { useDatabaseRowSources } from "./database-row-sources";
 import { databaseDuplicatedItemFromResponse } from "./navigation-state";
 import {
   databaseItemCanDuplicate,
@@ -485,7 +484,7 @@ export function RowActionsCell({
   const queryClient = useQueryClient();
   const contentSpaces = useContentSpaces();
   const { data: databaseDocument } = useDocument(databaseDocumentId);
-  const databaseQuery = useContentDatabase(databaseDocumentId);
+  const rowSources = useDatabaseRowSources(databaseDocumentId);
   const duplicateItem = useDuplicateDatabaseItem(databaseDocumentId);
   const removeItems = useRemoveDatabaseItems(databaseDocumentId);
   const deleteContentSpace = useDeleteContentSpace();
@@ -501,21 +500,15 @@ export function RowActionsCell({
   );
   const canDeleteWorkspace =
     isWorkspaceCatalog && workspaceSpace?.kind === "user";
-  const databaseData = isContentDatabaseUnavailable(databaseQuery.data)
-    ? undefined
-    : databaseQuery.data;
-  const databaseSources =
-    databaseData?.sources ??
-    (databaseData?.source ? [databaseData.source] : []);
   const canRemoveFromDatabase = removesFavoriteMembership
     ? databaseDocument?.canEdit === true
-    : databaseData !== undefined &&
+    : rowSources !== undefined &&
       databaseItemCanRemoveFromDatabase({
         item,
         databaseCanManage: databaseDocument?.canManage === true,
-        databaseSystemRole: databaseData.database.systemRole,
+        databaseSystemRole: rowSources.systemRole,
         isWorkspaceCatalog,
-        sources: databaseSources,
+        sources: rowSources.sources,
       });
   const canDuplicateRow = databaseItemCanDuplicate(item, isWorkspaceCatalog);
 

@@ -2684,6 +2684,7 @@ const ptBR = {
     internationalization: "Internacionalização",
     localFileMode: "Modo de arquivos locais",
     fileUploads: "Uploads de arquivos",
+    stagedUploads: "Uploads em etapas",
     deployment: "Deploy",
     deploymentOverview: "Visão geral",
     deploymentProviders: "Provedores de hospedagem",
