@@ -8858,6 +8858,12 @@ describe("Node preset external SSR runtime output", { timeout: 60_000 }, () => {
       path.join(appUndici, "index.js"),
       'export const undiciMarker = "from-app-workspace";\n',
     );
+    const appReactDom = path.join(workspace, "node_modules", "react-dom");
+    fs.mkdirSync(appReactDom, { recursive: true });
+    fs.writeFileSync(
+      path.join(appReactDom, "package.json"),
+      JSON.stringify({ name: "react-dom", version: "1.0.0" }),
+    );
 
     const coreUndici = path.join(workspace, "core", "node_modules", "undici");
     fs.mkdirSync(coreUndici, { recursive: true });
@@ -8911,6 +8917,10 @@ describe("Node preset external SSR runtime output", { timeout: 60_000 }, () => {
               'const coreUndiciSpecifier = "@agent-native/core-undici";\n' +
                 "export const { undiciMarker } = await import(" +
                 "/* @vite-ignore */ coreUndiciSpecifier);\n",
+            );
+            fs.writeFileSync(
+              path.join(instance.options.output.serverDir, "ssr-runtime.mjs"),
+              'export * from "react-dom";\n',
             );
           },
         },

@@ -3677,7 +3677,7 @@ export function copyInstalledExternalSsrPackages(
   for (const packageName of packagesToCopy) {
     if (undiciOnly && packageName === "undici" && keepTracedUndici) {
       console.log(
-        `[deploy] Kept the undici ${tracedUndici.version ?? "(version unknown)"} already traced at node_modules/undici for the app; Core uses its own copy at ${CORE_UNDICI_SPECIFIER}.`,
+        `[deploy] Kept the undici ${typeof tracedUndici.version === "string" ? tracedUndici.version : "(version unknown)"} already traced at node_modules/undici for the app; Core uses its own copy at ${CORE_UNDICI_SPECIFIER}.`,
       );
       continue;
     }
