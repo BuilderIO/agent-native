@@ -255,4 +255,18 @@ describe("builder-gateway-models", () => {
       ),
     ).resolves.toBeUndefined();
   });
+
+  it("keeps a model the real Builder entry's list lacks, and still upgrades a retired one", () => {
+    registerBuiltinEngines();
+    const builderEntry = getAgentEngineEntry("builder");
+    if (!builderEntry) throw new Error("builder engine is not registered");
+
+    expect(builderEntry.supportedModels).not.toContain("gemini-5-nova");
+    expect(normalizeModelForEngine(builderEntry, "gemini-5-nova")).toBe(
+      "gemini-5-nova",
+    );
+    expect(normalizeModelForEngine(builderEntry, "claude-sonnet-5")).toBe(
+      "claude-sonnet-5-5",
+    );
+  });
 });
