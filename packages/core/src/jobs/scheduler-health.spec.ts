@@ -19,12 +19,12 @@ const {
   AUTOMATION_SCHEDULER_LEASE_MS,
 } = await import("./scheduler-health.js");
 
-function statement(): { sql: string; args: unknown[] } {
+function statement(): { text: string; args: unknown[] } {
   expect(mocks.execute).toHaveBeenCalledTimes(1);
   const [sent] = mocks.execute.mock.calls[0] as [
     { sql: string; args: unknown[] },
   ];
-  return { sql: sent.sql.replace(/\s+/g, " ").trim(), args: sent.args };
+  return { text: sent.sql.replace(/\s+/g, " ").trim(), args: sent.args };
 }
 
 beforeEach(() => {
@@ -49,8 +49,8 @@ describe("acquireAutomationSchedulerLease", () => {
 
     expect(owner).toEqual(expect.any(String));
     expect(mocks.ready).toHaveBeenCalledTimes(1);
-    const { sql, args } = statement();
-    expect(sql).toBe(
+    const { text, args } = statement();
+    expect(text).toBe(
       "INSERT INTO automation_scheduler_health (id, app_id, org_id, last_checked_at, last_dispatched_at, last_error, runtime, updated_at, lease_owner, lease_expires_at) VALUES (?, ?, NULL, NULL, NULL, NULL, 'recurring-jobs', ?, ?, ?) ON CONFLICT (id) DO UPDATE SET lease_owner = excluded.lease_owner, lease_expires_at = excluded.lease_expires_at, updated_at = excluded.updated_at WHERE automation_scheduler_health.lease_owner IS NULL OR automation_scheduler_health.lease_expires_at IS NULL OR automation_scheduler_health.lease_expires_at <= ?",
     );
     expect(args).toEqual([
@@ -82,8 +82,8 @@ describe("recordAutomationSchedulerHealth", () => {
     await recordAutomationSchedulerHealth({});
 
     expect(mocks.ready).toHaveBeenCalledTimes(1);
-    const { sql, args } = statement();
-    expect(sql).toBe(
+    const { text, args } = statement();
+    expect(text).toBe(
       "INSERT INTO automation_scheduler_health (id, app_id, org_id, last_checked_at, last_dispatched_at, last_error, runtime, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET last_checked_at = excluded.last_checked_at, last_dispatched_at = COALESCE(excluded.last_dispatched_at, automation_scheduler_health.last_dispatched_at), last_error = excluded.last_error, runtime = COALESCE(excluded.runtime, automation_scheduler_health.runtime), updated_at = excluded.updated_at",
     );
     expect(args).toEqual([
