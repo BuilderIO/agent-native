@@ -1280,16 +1280,11 @@ describe("readCachedContentDatabaseResponse", () => {
   });
 
   it("starts a smaller read with only as many rows as it asked for", () => {
-    const base = databaseResponse();
-    const row = base.items[0]!;
-    const items = Array.from({ length: 600 }, (_, index) => ({
-      ...row,
-      id: `item-${index}`,
-    }));
+    const whole = databaseResponse();
     const queryClient = new QueryClient();
     queryClient.setQueryData<ContentDatabaseResponse>(
       contentDatabaseQueryKey("database-page"),
-      { ...base, items },
+      whole,
     );
 
     const seed = readCachedContentDatabaseResponse(
@@ -1299,12 +1294,12 @@ describe("readCachedContentDatabaseResponse", () => {
     );
 
     expect(seed?.items.map((item) => item.id)).toEqual(
-      items.slice(0, 200).map((item) => item.id),
+      whole.items.slice(0, 200).map((item) => item.id),
     );
     expect(seed?.pagination).toEqual({
       offset: 0,
       limit: 200,
-      totalItems: 600,
+      totalItems: 500,
       returnedItems: 200,
       hasMore: true,
     });
