@@ -72,11 +72,18 @@ const ORIGINAL = "---\ntitle: Roundtrip\n---\nOriginal text";
 function stubDesktop(disk: Record<string, string>) {
   const revisionOf = (content: string) =>
     String(content.length % 10).repeat(64);
+  const state: {
+    conflict: boolean;
+    pendingRead: Promise<DesktopContentFilesResult> | null;
+  } = { conflict: false, pendingRead: null };
   const writeFile = vi.fn(
     async (request: {
       path: string;
       content: string;
     }): Promise<DesktopContentFilesResult> => {
+      if (state.conflict) {
+        return { ok: false, code: "conflict", error: "changed on disk" };
+      }
       disk[request.path] = request.content;
       return {
         ok: true,
@@ -94,17 +101,21 @@ function stubDesktop(disk: Record<string, string>) {
         folder: COPY,
         folders: [COPY],
       })),
-      readFiles: vi.fn(async () => ({
-        ok: true,
-        folder: COPY,
-        sources: { ...disk },
-        revisions: Object.fromEntries(
-          Object.entries(disk).map(([path, content]) => [
-            path,
-            revisionOf(content),
-          ]),
-        ),
-      })),
+      readFiles: vi.fn(async () =>
+        state.pendingRead
+          ? state.pendingRead
+          : {
+              ok: true,
+              folder: COPY,
+              sources: { ...disk },
+              revisions: Object.fromEntries(
+                Object.entries(disk).map(([path, content]) => [
+                  path,
+                  revisionOf(content),
+                ]),
+              ),
+            },
+      ),
       writeFile,
       subscribeChanges: vi.fn(async () => ({ ok: true, folder: COPY })),
       onChange: vi.fn(() => () => {}),
@@ -113,7 +124,7 @@ function stubDesktop(disk: Record<string, string>) {
   onTestFinished(() => {
     delete (window as { agentNativeDesktop?: unknown }).agentNativeDesktop;
   });
-  return { writeFile };
+  return { writeFile, state };
 }
 
 async function renderPage() {
@@ -164,6 +175,14 @@ async function renderPage() {
     ),
   );
   return { container, editor };
+}
+
+function deferred<T>() {
+  let resolve!: (value: T) => void;
+  const promise = new Promise<T>((done) => {
+    resolve = done;
+  });
+  return { promise, resolve };
 }
 
 function present<T>(value: T | null | undefined): T {
@@ -386,6 +405,48 @@ describe("WorkingCopyPage with the real editor", () => {
     );
     expect(document.querySelector("iframe")).toBeNull();
     expect(requestedUrls().some((url) => url.includes("assets"))).toBe(false);
+  });
+
+  it("keeps the draft in the editor while Use disk version reads, and after a read that fails", async () => {
+    const desktop = stubDesktop({ [PATH]: ORIGINAL });
+    const { container, editor } = await renderPage();
+    desktop.state.conflict = true;
+    act(() => {
+      editor.view.dispatch(
+        editor.state.tr.insertText(
+          " my draft",
+          editor.state.doc.content.size - 1,
+        ),
+      );
+    });
+    const banner = await act(() =>
+      vi.waitFor(() =>
+        present(container.querySelector("[data-local-source-conflict]")),
+      ),
+    );
+    const read = deferred<DesktopContentFilesResult>();
+    desktop.state.pendingRead = read.promise;
+    const useDisk = present(
+      [...banner.querySelectorAll("button")].find(
+        (button) => button.textContent === "Use disk version",
+      ),
+    );
+    await act(async () => useDisk.click());
+    const blocked = () =>
+      container.querySelector(".ProseMirror")?.closest("[inert]") ?? null;
+
+    expect(editor.getText()).toBe("Original text my draft");
+    expect(blocked()).not.toBeNull();
+
+    await act(async () =>
+      read.resolve({ ok: false, error: "Desktop is busy." }),
+    );
+    desktop.state.pendingRead = null;
+    await act(() => vi.waitFor(() => expect(blocked()).toBeNull()));
+    expect(editor.getText()).toBe("Original text my draft");
+    expect(
+      container.querySelector("[data-local-source-conflict]"),
+    ).not.toBeNull();
   });
 
   it("previews a relative Content reference from the copy's own files without asking the server", async () => {

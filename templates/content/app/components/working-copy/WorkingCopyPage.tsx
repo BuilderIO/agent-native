@@ -278,7 +278,10 @@ function WorkingCopyPageEditor({
               {page.title}
             </h1>
           </div>
-          <div className={documentEditorBodyClassName("page")}>
+          <div
+            className={documentEditorBodyClassName("page")}
+            inert={missing || readingDisk}
+          >
             <WorkingCopyPagesContext.Provider value={references}>
               <BlockRegistryProvider
                 registry={workingCopyBlockRegistry}
@@ -290,7 +293,6 @@ function WorkingCopyPageEditor({
                   content={editor.content}
                   onChange={onChange}
                   onSaveContent={onSaveContent}
-                  editable={!missing && !readingDisk}
                   localFileMode
                   localFilePath={page.path}
                   mediaUploadsBlockedMessage={t(

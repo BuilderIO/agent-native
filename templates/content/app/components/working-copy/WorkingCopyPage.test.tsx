@@ -30,18 +30,12 @@ vi.mock("@/components/editor/VisualEditor", () => ({
   VisualEditor: ({
     content,
     onChange,
-    editable,
   }: {
     content: string;
     onChange: (markdown: string) => void;
-    editable?: boolean;
   }) => {
     editorChanges.push(onChange);
-    return (
-      <div data-editor-body data-editable={String(editable !== false)}>
-        {content}
-      </div>
-    );
+    return <div data-editor-body>{content}</div>;
   },
 }));
 vi.mock("@/blocks/contentBlockRegistry", () => ({
@@ -325,11 +319,11 @@ describe("WorkingCopyPage", () => {
     const banner = () =>
       page.container.querySelector("[data-local-source-conflict]");
     await act(() => vi.waitFor(() => expect(banner()).not.toBeNull()));
-    const editable = () =>
-      page.container
-        .querySelector("[data-editor-body]")
-        ?.getAttribute("data-editable");
-    expect(editable()).toBe("true");
+    const blocked = () =>
+      Boolean(
+        page.container.querySelector("[data-editor-body]")?.closest("[inert]"),
+      );
+    expect(blocked()).toBe(false);
 
     let finishRead!: () => void;
     const readImpl = desktop.readFiles.getMockImplementation();
@@ -343,10 +337,10 @@ describe("WorkingCopyPage", () => {
     await act(async () => button(banner(), "Use disk version").click());
     await act(() => vi.waitFor(() => expect(finishRead).toBeDefined()));
 
-    expect(editable()).toBe("false");
+    expect(blocked()).toBe(true);
     await act(async () => finishRead());
     await act(() => vi.waitFor(() => expect(banner()).toBeNull()));
-    expect(editable()).toBe("true");
+    expect(blocked()).toBe(false);
     expect(
       page.container.querySelector("[data-editor-body]")?.textContent,
     ).toBe("Newest on disk\n");
