@@ -29,10 +29,10 @@ describe("extractUploadText", () => {
   });
 
   it("keeps truncation explicit past the extraction cap", async () => {
-    const result = await extractUploadText(".md", bytes("a".repeat(9_000)));
+    const result = await extractUploadText(".md", bytes("a".repeat(61_000)));
 
     expect(result.textTruncated).toBe(true);
-    expect(result.textContent).toHaveLength(8_000);
+    expect(result.textContent).toHaveLength(60_000);
   });
 
   it("marks invalid UTF-8 unreadable instead of passing replacement characters off as text", async () => {

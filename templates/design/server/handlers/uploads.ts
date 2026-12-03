@@ -41,7 +41,7 @@ export function uploadsRootForRuntime(
 }
 
 const UPLOADS_ROOT = uploadsRootForRuntime();
-const MAX_EXTRACTED_TEXT_CHARS = 8_000;
+const MAX_EXTRACTED_TEXT_CHARS = 60_000;
 const TEXT_EXTENSIONS = new Set([
   ".html",
   ".css",
