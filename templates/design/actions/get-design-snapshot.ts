@@ -9,7 +9,7 @@ import {
   parseDesignTemplateData,
   readDesignTemplateSource,
 } from "../server/lib/design-template-data.js";
-import { parseDesignDataBlob } from "../shared/full-app.js";
+import { parseDesignDataBlob, readFusionApp } from "../shared/full-app.js";
 import { lockedLayerSnapshots } from "../shared/locked-layers.js";
 import { resolveScreenFrameType } from "../shared/screen-frame-type.js";
 import "../server/db/index.js";
@@ -105,6 +105,7 @@ export default defineAction({
       throw err;
     }
     const boundedFile = requestedFileId || requestedFilename ? files[0] : null;
+    const fusionApp = readFusionApp(designData);
 
     return {
       designId,
@@ -160,6 +161,17 @@ export default defineAction({
               `For an in-place refinement, call edit-design with designId ${designId} and fileId ${boundedFile.id} (${boundedFile.filename}). Use one pass or smaller sequential batches when appropriate. If a batch conflicts, none of its edits were saved; re-read the current file with get-design-snapshot and retry all intended edits in the rejected batch with unique context. ` +
               'For a requested HubSpot email rebuild, use this source to author a new email-safe HTML sibling with create-file and frameType "hubspot-email", and preserve the original. ' +
               "Do not call delete-file unless the user requests it.",
+          }
+        : {}),
+      ...(fusionApp
+        ? {
+            fusionApp: {
+              projectId: fusionApp.projectId,
+              branchName: fusionApp.branchName,
+              status: fusionApp.status,
+            },
+            // The screen files only hold the Fusion preview URL; editing them never changes the app.
+            nextRequiredAction: `This design is a Fusion app. Make every requested change by calling send-builder-message with designId ${designId} and the user's request. Never call edit-design, generate-design, or create-file for it.`,
           }
         : {}),
     };
