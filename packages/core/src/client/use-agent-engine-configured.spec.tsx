@@ -9,6 +9,7 @@ import {
   ensureAgentEngineReadiness,
   getAgentEngineReadiness,
   getAgentEngineReadinessStoreCountForTests,
+  getAgentEngineSetupHint,
   invalidateAgentEngineReadiness,
   requireAgentEngineConfiguredForDispatch,
   resetAgentEngineReadinessForTests,
@@ -199,7 +200,7 @@ describe("useAgentEngineConfigured", () => {
     expect(container.querySelector("output")?.dataset.canChat).toBe("true");
   });
 
-  it("keeps missing readiness when a refresh cannot be answered", async () => {
+  it("reports unavailable but keeps the setup hint when a refresh after missing cannot be answered", async () => {
     let statusChecks = 0;
     let answer: () => Response = () =>
       jsonResponse({ configured: false, chatEligible: false });
@@ -210,12 +211,57 @@ describe("useAgentEngineConfigured", () => {
         return answer();
       }),
     );
+    const dispatchResults: unknown[] = [];
+
+    // The host-owned setup callout shows whenever chat is not ready and the
+    // hint is set, so it can stay actionable through an unreadable refresh.
+    function SetupHost() {
+      const status = useAgentEngineConfigured();
+      return (
+        <div>
+          <output
+            data-state={status.state}
+            data-missing={String(status.missing)}
+            data-can-chat={String(status.canChat)}
+            data-setup-hint={String(status.setupHint)}
+          />
+          {!status.canChat && status.setupHint ? (
+            <button
+              type="button"
+              data-connect
+              onClick={() =>
+                window.dispatchEvent(
+                  new Event("agent-engine:configured-changed"),
+                )
+              }
+            >
+              Connect
+            </button>
+          ) : null}
+        </div>
+      );
+    }
+    const readState = () => {
+      const output = container.querySelector("output");
+      return {
+        state: output?.dataset.state,
+        missing: output?.dataset.missing,
+        canChat: output?.dataset.canChat,
+        setupHint: output?.dataset.setupHint,
+      };
+    };
 
     await act(async () => {
-      root.render(<Probe />);
+      root.render(<SetupHost />);
     });
     await flushAfterPaint();
-    expect(container.textContent).toBe("missing");
+    expect(readState()).toEqual({
+      state: "missing",
+      missing: "true",
+      canChat: "false",
+      setupHint: "true",
+    });
+    expect(container.querySelector("[data-connect]")).not.toBeNull();
 
     answer = () => new Response("Unavailable", { status: 503 });
     const checksBeforeRefresh = statusChecks;
@@ -223,23 +269,50 @@ describe("useAgentEngineConfigured", () => {
       window.dispatchEvent(new Event("agent-engine:configured-changed"));
       await Promise.resolve();
       await Promise.resolve();
-      // Joins the refresh and reports its own result, which stays truthful.
-      await expect(ensureAgentEngineReadiness()).resolves.toBe("unavailable");
+      dispatchResults.push(await ensureAgentEngineReadiness());
     });
 
     expect(statusChecks).toBeGreaterThan(checksBeforeRefresh);
-    expect(getAgentEngineReadiness()).toBe("missing");
-    expect(container.textContent).toBe("missing");
-    expect(container.querySelector("output")?.dataset.canChat).toBe("false");
+    // The answer stays truthful for dispatch and for every `state` reader.
+    expect(dispatchResults).toEqual(["unavailable"]);
+    await expect(
+      requireAgentEngineConfiguredForDispatch(),
+    ).rejects.toMatchObject({
+      name: AgentChatAiSetupRequiredError.name,
+      state: "unavailable",
+    });
+    expect(getAgentEngineReadiness()).toBe("unavailable");
+    expect(readState()).toEqual({
+      state: "unavailable",
+      missing: "false",
+      canChat: "false",
+      setupHint: "true",
+    });
+    expect(container.querySelector("[data-connect]")).not.toBeNull();
 
     answer = () => jsonResponse({ configured: true, chatEligible: true });
     await act(async () => {
-      window.dispatchEvent(new Event("agent-engine:configured-changed"));
+      container.querySelector<HTMLButtonElement>("[data-connect]")?.click();
       await vi.waitFor(() =>
         expect(getAgentEngineReadiness()).toBe("configured"),
       );
     });
-    expect(container.textContent).toBe("configured");
+    expect(readState()).toEqual({
+      state: "configured",
+      missing: "false",
+      canChat: "true",
+      setupHint: "false",
+    });
+    expect(container.querySelector("[data-connect]")).toBeNull();
+  });
+
+  it("does not show a setup hint when the first readiness answer is unavailable", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response("Unavailable", { status: 503 })),
+    );
+    await expect(ensureAgentEngineReadiness()).resolves.toBe("unavailable");
+    expect(getAgentEngineSetupHint()).toBe(false);
   });
 
   it("does not let a stale missing-key event override current Builder status", async () => {

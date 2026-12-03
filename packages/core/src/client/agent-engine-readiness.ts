@@ -68,6 +68,8 @@ interface AgentEngineReadinessStore {
   statusUrl: string;
   source?: AgentEngineReadinessSource;
   state: AgentEngineConfiguredState;
+  /** Last authoritative answer; unreadable refreshes never overwrite it. */
+  lastAnswer: "configured" | "missing" | null;
   resolvedAt: number;
   lastUsedAt: number;
   inFlight: Promise<AgentEngineConfiguredState> | null;
@@ -232,6 +234,7 @@ function storeFor(
       statusUrl,
       ...(source ? { source } : {}),
       state: "unknown",
+      lastAnswer: null,
       resolvedAt: 0,
       lastUsedAt: now,
       inFlight: null,
@@ -479,6 +482,22 @@ export function getAgentEngineReadiness(
   return storeFor(source).state;
 }
 
+/**
+ * Whether a setup affordance should stay visible: the status says setup is
+ * missing, or it is currently unreadable and the last authoritative answer
+ * said missing. It is a UI hint only; `state` and dispatch stay truthful.
+ */
+export function getAgentEngineSetupHint(
+  source?: AgentEngineReadinessSource,
+): boolean {
+  installInvalidationEvents();
+  const store = storeFor(source);
+  return (
+    store.state === "missing" ||
+    (store.state === "unavailable" && store.lastAnswer === "missing")
+  );
+}
+
 export function subscribeAgentEngineReadiness(
   listener: () => void,
   options?: {
@@ -562,13 +581,8 @@ async function ensureStoreReadiness(
         publish(store, "unavailable");
         return nextState;
       }
-      if (nextState === "unavailable" && store.state === "missing") {
-        // An unanswered refresh is not evidence the setup was completed or
-        // lost: keep the last authoritative "missing" so the setup callout
-        // stays actionable. Callers still receive "unavailable" and the
-        // expired cache makes the next check re-probe.
-        store.resolvedAt = 0;
-        return nextState;
+      if (nextState === "configured" || nextState === "missing") {
+        store.lastAnswer = nextState;
       }
       store.resolvedAt = Date.now();
       publish(store, nextState);

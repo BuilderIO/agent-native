@@ -688,13 +688,13 @@ export default function Index({ active = true }: { active?: boolean }) {
   const isSignedOut = sessionStatus === "unauthenticated";
   const agentEngine = useAgentEngineConfigured();
   const agentEngineConfigured = agentEngine.canChat;
-  const agentEngineMissing = agentEngine.missing;
+  const agentEngineSetupHint = agentEngine.setupHint;
   const [setupCardBouncePulse, setSetupCardBouncePulse] = useState(0);
   // Portaled menus (the model picker) bubble their events through React to
   // this wrapper; only a click or focus inside its own DOM should bounce.
   const bounceSetupCard = (event: React.SyntheticEvent) => {
     if (!event.currentTarget.contains(event.target as Node)) return;
-    if (agentEngineMissing) setSetupCardBouncePulse((pulse) => pulse + 1);
+    if (agentEngineSetupHint) setSetupCardBouncePulse((pulse) => pulse + 1);
   };
   const retryAgentEngineStatus = useCallback(() => {
     window.dispatchEvent(new Event("agent-engine:configured-changed"));
@@ -2834,7 +2834,7 @@ export default function Index({ active = true }: { active?: boolean }) {
         ) : null
       }
       connection={
-        agentEngineMissing ? (
+        agentEngineSetupHint ? (
           <BuilderSetupCard
             attached
             fullWidth
@@ -2848,7 +2848,7 @@ export default function Index({ active = true }: { active?: boolean }) {
         <div
           data-slides-home-composer
           className={
-            agentEngineMissing
+            agentEngineSetupHint
               ? "agent-composer-area--attached-above"
               : undefined
           }

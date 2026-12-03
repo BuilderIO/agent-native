@@ -137,6 +137,7 @@ const {
   agentEngine: {
     state: "configured",
     missing: false,
+    setupHint: false,
     get canChat() {
       return this.state === "configured" && !this.missing;
     },
@@ -600,6 +601,7 @@ beforeEach(() => {
   signedIn.unreachable = false;
   agentEngine.state = "configured";
   agentEngine.missing = false;
+  agentEngine.setupHint = false;
   headerActions.current = null;
   pageTitle.current = null;
   promptUploads.uploadPromptFiles.mockReset();
@@ -2192,6 +2194,7 @@ describe("Slides prompt-led home", () => {
   it("keeps the attached setup card and composer mounted without a provider", async () => {
     agentEngine.state = "missing";
     agentEngine.missing = true;
+    agentEngine.setupHint = true;
     renderHome();
     const prompt = await screen.findByRole("textbox", {
       name: "Presentation prompt",
@@ -2731,9 +2734,26 @@ describe("Slides prompt-led home", () => {
     },
   );
 
+  it("keeps the setup card when status is unreadable after a missing answer", async () => {
+    agentEngine.state = "unavailable";
+    agentEngine.missing = false;
+    agentEngine.setupHint = true;
+    renderHome();
+    expect(
+      await screen.findByRole("button", { name: "Use Builder.io" }),
+    ).toBeTruthy();
+
+    cleanup();
+    agentEngine.setupHint = false;
+    renderHome();
+    await screen.findByRole("textbox", { name: "Presentation prompt" });
+    expect(screen.queryByRole("button", { name: "Use Builder.io" })).toBeNull();
+  });
+
   it("prefills and tracks a role suggestion before AI setup", async () => {
     agentEngine.state = "missing";
     agentEngine.missing = true;
+    agentEngine.setupHint = true;
     suggestionQuery.profileRole = "design";
     renderHome();
     await completeFirstRun();

@@ -2155,15 +2155,20 @@ const AgentKitAssistantChatBody = forwardRef<
   // on screen to explain why.
   const ownsSetupCard =
     props.showMissingApiKeySetup !== false && props.setupCardOwner !== "host";
-  const setupMissing =
+  const setupReportedMissing =
     setupConfirmedMissing ||
     (providerChecksEnabled &&
       ownsSetupCard &&
       effectiveReadiness !== "configured" &&
       composerSetupRequired);
+  // An unreadable refresh after a confirmed "missing" keeps the setup card
+  // actionable, but it is not an answer: `providerStatus` and submit rejection
+  // reasons keep reporting the unreadable status.
+  const setupMissing =
+    setupReportedMissing || (providerChecksEnabled && readiness.setupHint);
   const setupCardVisibleRef = useRef(false);
   setupCardVisibleRef.current = composerShowsSetupCard({ setupMissing, props });
-  const providerStatus: AgentEngineConfiguredState = setupMissing
+  const providerStatus: AgentEngineConfiguredState = setupReportedMissing
     ? "missing"
     : modelListUnavailable
       ? "unavailable"
@@ -3956,7 +3961,7 @@ const AgentKitAssistantChatBody = forwardRef<
             throw error;
           }
         }
-        const reason = setupMissing
+        const reason = setupReportedMissing
           ? "engine-not-configured"
           : "submission-unavailable";
         reportAgentChatSubmitResult(options.submitMessageId, false, reason);
@@ -4042,7 +4047,7 @@ const AgentKitAssistantChatBody = forwardRef<
       isRestoring,
       isThreadRunning,
       props.tabId,
-      setupMissing,
+      setupReportedMissing,
       t,
       threadId,
     ],

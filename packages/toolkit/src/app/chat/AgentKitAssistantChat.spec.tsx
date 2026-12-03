@@ -766,7 +766,7 @@ vi.mock("@agent-native/core/client/agent-chat", async (importOriginal) => {
     useDevMode: () => ({ isDevMode: true }),
     useAgentEngineConfigured: (_enabled: boolean, options?: unknown) => {
       chatMocks.readinessOptions = options;
-      return chatMocks.readiness;
+      return { setupHint: false, ...chatMocks.readiness };
     },
     fetchAgentEngineConfiguredState: chatMocks.fetchProviderState,
     isLocalRuntimeEngine: (engine?: string) =>
@@ -4049,7 +4049,12 @@ describe("AgentKitAssistantChat host behavior", () => {
 
   it("closes the real editor to typing while AI setup is missing", async () => {
     chatMocks.useRealChat = true;
-    chatMocks.readiness = { canChat: false, missing: true, state: "missing" };
+    chatMocks.readiness = {
+      canChat: false,
+      missing: true,
+      setupHint: true,
+      state: "missing",
+    };
     await useRealComposer();
     await mount(baseProps({ showModelSelector: false }));
 
@@ -4365,7 +4370,12 @@ describe("AgentKitAssistantChat host behavior", () => {
 
   it("drops a docked chat's suggestion row while the setup card shows, so the card meets the composer", async () => {
     chatMocks.renderEmptyState = true;
-    chatMocks.readiness = { canChat: false, missing: true, state: "missing" };
+    chatMocks.readiness = {
+      canChat: false,
+      missing: true,
+      setupHint: true,
+      state: "missing",
+    };
     await useRealComposer();
     await mount(
       baseProps({
@@ -5000,7 +5010,12 @@ describe("AgentKitAssistantChat host behavior", () => {
     if (change === "disabled") next.composerDisabled = true;
     if (change === "inactive") next.isActiveComposer = false;
     if (change === "readiness")
-      chatMocks.readiness = { canChat: false, missing: true, state: "missing" };
+      chatMocks.readiness = {
+        canChat: false,
+        missing: true,
+        setupHint: true,
+        state: "missing",
+      };
     if (change === "account")
       chatMocks.session = {
         authUserId: "user-2",
@@ -5157,6 +5172,7 @@ describe("AgentKitAssistantChat host behavior", () => {
     chatMocks.readiness = {
       canChat: false,
       missing: true,
+      setupHint: true,
       state: "missing",
     };
     await mount(
@@ -5224,7 +5240,12 @@ describe("AgentKitAssistantChat host behavior", () => {
   });
 
   it("keeps the composer editable and attaches one setup card after confirmed missing status", async () => {
-    chatMocks.readiness = { canChat: false, missing: true, state: "missing" };
+    chatMocks.readiness = {
+      canChat: false,
+      missing: true,
+      setupHint: true,
+      state: "missing",
+    };
     await mount(baseProps());
 
     expect(chatMocks.composerProps.disabled).toBe(false);
@@ -5237,7 +5258,12 @@ describe("AgentKitAssistantChat host behavior", () => {
   });
 
   it("routes Send through the setup gate without starting a run while setup is missing", async () => {
-    chatMocks.readiness = { canChat: false, missing: true, state: "missing" };
+    chatMocks.readiness = {
+      canChat: false,
+      missing: true,
+      setupHint: true,
+      state: "missing",
+    };
     const blockedEvents: Event[] = [];
     const onBlocked = (event: Event) => blockedEvents.push(event);
     window.addEventListener("agent-chat:missing-api-key", onBlocked);
@@ -8398,6 +8424,7 @@ describe("AgentKitAssistantChat host behavior", () => {
     chatMocks.readiness = {
       canChat: false,
       missing: true,
+      setupHint: true,
       state: "missing",
     };
     const ref = createRef<AssistantChatHandle>();
@@ -8424,6 +8451,7 @@ describe("AgentKitAssistantChat host behavior", () => {
     chatMocks.readiness = {
       canChat: false,
       missing: true,
+      setupHint: true,
       state: "missing",
     };
     const ref = createRef<AssistantChatHandle>();
@@ -9115,7 +9143,12 @@ describe("AgentKitAssistantChat host behavior", () => {
         metadata: { requestMode: "plan" },
       },
     ];
-    chatMocks.readiness = { canChat: false, missing: true, state: "missing" };
+    chatMocks.readiness = {
+      canChat: false,
+      missing: true,
+      setupHint: true,
+      state: "missing",
+    };
     chatMocks.control.sendMessage.mockRejectedValueOnce(
       Object.assign(new Error("Setup required"), {
         code: "AGENT_CHAT_AI_SETUP_REQUIRED",
@@ -9195,7 +9228,12 @@ describe("AgentKitAssistantChat host behavior", () => {
         metadata: { requestMode: "plan" },
       },
     ];
-    chatMocks.readiness = { canChat: false, missing: true, state: "missing" };
+    chatMocks.readiness = {
+      canChat: false,
+      missing: true,
+      setupHint: true,
+      state: "missing",
+    };
     chatMocks.control.sendMessage.mockRejectedValueOnce(
       Object.assign(new Error("Setup required"), {
         code: "AGENT_CHAT_AI_SETUP_REQUIRED",
@@ -11556,6 +11594,7 @@ describe("AgentKitAssistantChat host behavior", () => {
     chatMocks.readiness = {
       canChat: false,
       missing: true,
+      setupHint: true,
       state: "missing",
     };
     chatMocks.thread.activeRunIds = ["run-1"];
@@ -11611,6 +11650,7 @@ describe("AgentKitAssistantChat host behavior", () => {
     chatMocks.readiness = {
       canChat: false,
       missing: true,
+      setupHint: true,
       state: "missing",
     };
     chatMocks.failureError = {
@@ -11777,6 +11817,7 @@ describe("AgentKitAssistantChat host behavior", () => {
     chatMocks.readiness = {
       canChat: false,
       missing: true,
+      setupHint: true,
       state: "missing",
     };
     chatMocks.failureError = {
@@ -11797,7 +11838,12 @@ describe("AgentKitAssistantChat host behavior", () => {
   });
 
   it("sends a prompt refused for missing AI setup again, once, after setup becomes ready", async () => {
-    chatMocks.readiness = { canChat: false, missing: true, state: "missing" };
+    chatMocks.readiness = {
+      canChat: false,
+      missing: true,
+      setupHint: true,
+      state: "missing",
+    };
     chatMocks.failureError = {
       code: "missing_credentials",
       message: "No LLM provider is connected.",
@@ -11854,11 +11900,43 @@ describe("AgentKitAssistantChat host behavior", () => {
 
     expect(chatMocks.composerProps.setupCardVisible).toBe(false);
 
-    chatMocks.readiness = { canChat: false, missing: true, state: "missing" };
+    chatMocks.readiness = {
+      canChat: false,
+      missing: true,
+      setupHint: true,
+      state: "missing",
+    };
     await act(async () => root.render(<AgentKitAssistantChat {...props} />));
     await flush();
 
     expect(chatMocks.composerProps.setupCardVisible).toBe(true);
+  });
+
+  it("keeps the setup card actionable when readiness is unreadable after a confirmed missing answer", async () => {
+    chatMocks.readiness = {
+      canChat: false,
+      missing: false,
+      setupHint: true,
+      state: "unavailable",
+    };
+    await mount(baseProps({}));
+
+    expect(chatMocks.setupCardProps).toMatchObject({ attached: true });
+    expect(chatMocks.providerGateProps).toBeNull();
+    expect(chatMocks.composerProps.setupCardVisible).toBe(true);
+
+    chatMocks.readiness = {
+      canChat: false,
+      missing: false,
+      setupHint: false,
+      state: "unavailable",
+    };
+    await unmount();
+    chatMocks.setupCardProps = null;
+    await mount(baseProps({}));
+
+    expect(chatMocks.setupCardProps).toBeNull();
+    expect(chatMocks.composerProps.setupCardVisible).toBe(false);
   });
 
   it("does not replay a refused prompt when only the model list guessed setup was missing", async () => {
@@ -12019,7 +12097,12 @@ describe("AgentKitAssistantChat host behavior", () => {
     }
 
     function refuse(error: { code: string; message: string }) {
-      chatMocks.readiness = { canChat: false, missing: true, state: "missing" };
+      chatMocks.readiness = {
+        canChat: false,
+        missing: true,
+        setupHint: true,
+        state: "missing",
+      };
       chatMocks.thread.messages = [refusedMessage];
       chatMocks.thread.runs = {
         "run-1": {
@@ -12244,6 +12327,7 @@ describe("AgentKitAssistantChat host behavior", () => {
     chatMocks.readiness = {
       canChat: false,
       missing: true,
+      setupHint: true,
       state: "missing",
     };
 

@@ -144,6 +144,7 @@ beforeEach(() => {
   vi.mocked(useAgentEngineConfigured).mockReturnValue({
     canChat: true,
     missing: false,
+    setupHint: false,
     state: "configured",
   });
   stored = [];
@@ -329,10 +330,28 @@ describe("Fill with AI", () => {
     ).toBe("database.fillWithAiLoadedOnly");
   });
 
+  it("keeps the setup prompt when status is unreadable after a missing answer", async () => {
+    vi.mocked(useAgentEngineConfigured).mockReturnValue({
+      canChat: false,
+      missing: false,
+      setupHint: true,
+      state: "unavailable",
+    });
+    await render();
+    await openDialog();
+    expect(
+      shownDialog().querySelector('[role="alert"]')?.textContent,
+    ).toContain("database.fillWithAiNeedsSetup");
+    expect(button(shownDialog(), "database.fillWithAiSetUp").disabled).toBe(
+      false,
+    );
+  });
+
   it("says AI isn't set up before anything starts", async () => {
     vi.mocked(useAgentEngineConfigured).mockReturnValue({
       canChat: false,
       missing: true,
+      setupHint: true,
       state: "missing",
     });
     await render();
