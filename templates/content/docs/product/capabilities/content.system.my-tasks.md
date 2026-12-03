@@ -21,7 +21,7 @@ proof_requirements:
   ]
 evidence: []
 superseded_by: null
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # My Tasks
@@ -61,8 +61,7 @@ or preview inference disappear from the person and agent context.
 
 ## Current evidence
 
-No current-user cross-membership query and fast List proof is recorded. This Capability
-remains `approved_shape`.
+No My Tasks View exists. A person filter lists the viewer as Me among its options, but the saved filter keeps that one person rather than following whoever opens the View, and no query gathers assigned rows across every Collection and membership a person can read. This Capability remains `approved_shape`.
 
 ## Proof plan
 

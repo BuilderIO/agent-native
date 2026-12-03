@@ -1,12 +1,10 @@
 import { configureTracking } from "@agent-native/core/client/analytics";
 import { appPath } from "@agent-native/core/client/api-path";
-import {
-  callAction,
-  createAgentNativeQueryClient,
-  useDbSync,
-} from "@agent-native/core/client/hooks";
+import { createAgentNativeQueryClient } from "@agent-native/core/client/create-query-client";
 import { getLocaleInitScript } from "@agent-native/core/client/i18n";
-import { getThemeInitScript } from "@agent-native/core/client/ui";
+import { getThemeInitScript } from "@agent-native/core/client/theme";
+import { callAction } from "@agent-native/core/client/use-action";
+import { useDbSync } from "@agent-native/core/client/use-db-sync";
 import { AppProviders } from "@agent-native/toolkit/app/providers";
 import { dashboardIdFromEventLocation } from "@shared/dashboard-event-location";
 import { useQueryClient } from "@tanstack/react-query";

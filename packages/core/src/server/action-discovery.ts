@@ -431,6 +431,8 @@ export const ALWAYS_ON_CORE_ACTIONS: ReadonlySet<string> = new Set([
   "list-mcp-client-connections",
   // Any app calling a provider API needs to see which scopes its connection holds.
   "list-workspace-connection-scopes",
+  "list-google-accounts",
+  "sync-google-connections",
   "get-agentkit-capabilities",
   "get-hosted-harness-config",
   "set-hosted-harness-enabled",
@@ -558,6 +560,10 @@ export function coreActionLoaderEntries(): Array<[string, () => Promise<any>]> {
       () => import("../problem-report/actions/save-problem-report.js"),
     ],
     [
+      "archive-notification",
+      () => import("../notifications/actions/archive-notification.js"),
+    ],
+    [
       "read-problem-report",
       () => import("../problem-report/actions/read-problem-report.js"),
     ],
@@ -594,6 +600,15 @@ export function coreActionLoaderEntries(): Array<[string, () => Promise<any>]> {
       "list-workspace-connection-scopes",
       () =>
         import("../workspace-connections/actions/list-workspace-connection-scopes.js"),
+    ],
+    [
+      "list-google-accounts",
+      () => import("../workspace-connections/actions/list-google-accounts.js"),
+    ],
+    [
+      "sync-google-connections",
+      () =>
+        import("../workspace-connections/actions/sync-google-connections.js"),
     ],
     [
       "upsert-workspace-user-group",
@@ -820,6 +835,14 @@ export function coreActionLoaderEntries(): Array<[string, () => Promise<any>]> {
     [
       "context-restore",
       () => import("../agent/context-xray/actions/context-restore.js"),
+    ],
+    [
+      "context-leave-out-list",
+      () => import("../agent/context-xray/actions/context-leave-out-list.js"),
+    ],
+    [
+      "context-leave-out-set",
+      () => import("../agent/context-xray/actions/context-leave-out-set.js"),
     ],
     [
       "context-report",

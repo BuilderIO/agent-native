@@ -142,6 +142,10 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.summaryExpired":
     "Aucun résumé n’est encore apparu. Vous pouvez réessayer, mais l’agent est peut-être toujours en train de travailler.",
   "onboarding.back": "Retour",
+  "onboarding.authSocialSignInLabel":
+    "Configurer la connexion sociale sur l’hôte",
+  "onboarding.authSocialSignInDescription":
+    "Définissez GOOGLE_SIGN_IN_CLIENT_ID et GOOGLE_SIGN_IN_CLIENT_SECRET, ou GOOGLE_CLIENT_ID et GOOGLE_CLIENT_SECRET, pour la connexion avec Google. Définissez GITHUB_CLIENT_ID et GITHUB_CLIENT_SECRET pour la connexion avec GitHub.",
   "onboarding.chooseRole": "Choisissez votre rôle",
   "onboarding.customizeRole": "Personnalisons cette expérience pour vous.",
   "onboarding.roleQuestion": "Quel choix décrit le mieux votre rôle ?",
@@ -3522,7 +3526,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsModel.t3CodeDialogDescription":
     "Vos mentions vont à T3 Code sur votre ordinateur. Vos connexions à Claude Code et Codex y restent ; cette app ne les voit jamais.",
   "settingsModel.t3CodeDialogStep1":
-    "Dans T3 Code, ouvrez Settings › Environments, ouvrez le menu de cet ordinateur et choisissez Copy MCP URL.",
+    "Sur l'ordinateur où tourneront vos agents, ouvrez Settings › Sharing & access dans T3 Code, choisissez Use in another app (MCP), puis Something else…, et copiez l'URL.",
   "settingsModel.t3CodeDialogStep2":
     "Collez-la ici. T3 Connect doit être activé pour que cette app puisse joindre votre ordinateur.",
   "settingsModel.t3CodeAddressLabel": "URL MCP de T3 Code",
@@ -3996,9 +4000,9 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.modelDescription.auto": "Utilise le modèle par défaut",
   "composer.modelDescription.claude-opus-5-5":
     "Le modèle Claude le plus performant pour les tâches complexes",
-  "composer.modelDescription.gpt-6-1-sol":
+  "composer.modelDescription.gpt-6-2-sol":
     "Le modèle GPT le plus performant pour le raisonnement complexe",
-  "composer.modelDescription.gemini-3-1-pro":
+  "composer.modelDescription.gemini-4-carbon":
     "Le modèle Gemini le plus performant pour les tâches complexes",
   "composer.modelDescription.claude-sonnet-5-5":
     "Vitesse et capacité équilibrées pour le travail quotidien",
@@ -4008,7 +4012,7 @@ const messages: ToolkitAgentChatTranslation = {
     "Le modèle Claude le plus rapide pour les tâches courtes",
   "composer.modelDescription.gpt-6-luna":
     "Modèle GPT rapide et moins cher pour les tâches courantes",
-  "composer.modelDescription.gemini-3-8-flash":
+  "composer.modelDescription.gemini-4-hydrogen":
     "Modèle Gemini rapide pour les tâches courantes",
   "composer.modelDescription.gpt-5-4-mini": "Petit modèle GPT peu coûteux",
   "composer.modelDescription.gpt-5-1-codex-mini":
@@ -4367,6 +4371,53 @@ const messages: ToolkitAgentChatTranslation = {
   "filters.menu.remove": "Retirer",
   "filters.menu.duplicate": "Dupliquer",
   "filters.menu.none": "Aucun filtre.",
+  "settingsShell.appGroup.connectToYourAgent": "Connecter à votre agent",
+  "settingsShell.appGroup.connectToYourAgentDescription":
+    "Affiche une invite en un clic pour ouvrir et piloter cette application depuis Claude, ChatGPT, Codex, Cursor ou un agent CLI.",
+  "settingsShell.appGroup.googleBrokerRevoke": "Révoquer",
+  "settingsShell.appGroup.googleBrokerAccount": "Choisir un compte Google",
+  "settingsShell.appGroup.googleBrokerAllow":
+    "Autoriser la liste des identifiants",
+  "settingsShell.appGroup.googleBroker": "Accès à Google entre applications",
+  "settingsShell.appGroup.googleBrokerDescription":
+    "Autoriser les applications approuvées à utiliser les services Google via Dispatch.",
+  "settingsShell.appGroup.googleSuiteConnect":
+    "Connecter Google une seule fois",
+  "settingsShell.appGroup.googleSuiteConnectDescription":
+    "Connecter Gmail ou Agenda demande les deux accès ensemble : le même compte Google fonctionne dans Mail et Agenda sans nouvelle connexion.",
+  "googleServices.ready": "Prêt",
+  "googleServices.allow": "Autoriser",
+  "googleServices.reconnect": "Reconnecter",
+  "googleServices.retry": "Réessayer",
+  "googleServices.loadFailed": "Impossible de vérifier l’accès à Google.",
+  "connectAgent.pillLabel": "Connecter à votre agent",
+  "connectAgent.copiedLabel": "Invite copiée",
+  "connectAgent.copyFailed": "Impossible de copier l’invite",
+  "connectAgent.menuItem": "Connecter à votre agent",
+  "connectAgent.copiedToast":
+    "Invite copiée — collez-la dans Claude, ChatGPT, Codex ou votre agent",
+  "connectAgent.pillAriaLabel":
+    "Copier l’invite pour connecter cette application à votre agent",
+  "approvalsTab.noApprovals": "Aucune approbation",
+  "approvalsTab.askBeforeRowChanges":
+    "Demander avant que les agents modifient des lignes",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "Les agents vous demandent avant de modifier des lignes d’une collection.",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "« Aucune approbation » est activé, donc les agents ne demandent pas.",
+  "notifications.title": "Notifications",
+  "notifications.markAllRead": "Tout marquer comme lu",
+  "notifications.empty": "Aucune notification pour l’instant.",
+  "notifications.browserPrompt":
+    "Recevez une alerte système pour chaque nouvelle notification.",
+  "notifications.enableBrowser": "Activer",
+  "notifications.dismiss": "Ignorer la notification",
+  "notifications.unread_one": "{{count}} non lue",
+  "notifications.unread_many": "{{count}} non lues",
+  "notifications.unread_other": "{{count}} non lues",
+  "notifications.severity.info": "Info",
+  "notifications.severity.warning": "Avertissement",
+  "notifications.severity.critical": "Critique",
 };
 
 export default messages;

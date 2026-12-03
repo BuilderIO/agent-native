@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import {
   ActionContractError,
   defineAction,
+  fail,
   isActionContractError,
   type ActionRunContext,
 } from "@agent-native/core/action";
@@ -14,6 +15,8 @@ import { z } from "zod";
 import { getDb, schema } from "../server/db/index.js";
 import { documentChangeResource } from "../server/lib/document-change-resource.js";
 import { deleteDocumentImports } from "../server/lib/document-imports.js";
+import { clearPageLinks, clearPageNames } from "../server/lib/page-links.js";
+import { LOCAL_FOLDER_TRASH_ORIGIN } from "../shared/content-trash.js";
 import { chunks } from "./_batch-utils.js";
 import { deleteBlocksFieldIdentity } from "./_blocks-field-identity.js";
 import {
@@ -46,8 +49,10 @@ import {
 } from "./_document-lifecycle.js";
 import { assertDocumentMutationAccess } from "./_document-mutation-access.js";
 import {
+  assertLocalFolderAllowsPageEdit,
+  assertLocalFolderAllowsPagesEdit,
   assertSourceAllowsPageEdit,
-  releaseRestoredPagesFromGitHubCollections,
+  releaseRestoredPagesFromSourceCollections,
 } from "./_document-source.js";
 import { lockDocumentRows, sortRowIds } from "./_row-lock-order.js";
 
@@ -731,6 +736,11 @@ export async function trashDocumentSubtree(
 ): Promise<string[]> {
   const { documentIds, ownedDatabaseIds } =
     await collectDocumentSubtreeForDelete(db, [id], ownerEmail);
+  if (origin !== LOCAL_FOLDER_TRASH_ORIGIN) {
+    await assertLocalFolderAllowsPagesEdit(db, documentIds, "trash", {
+      rootId: id,
+    });
+  }
   const memberships = await selectMembershipsForDocuments(db, documentIds);
   if (
     [
@@ -891,6 +901,7 @@ export async function restoreDocumentSubtree(
   rootId: string,
   ownerEmail: string,
   lockedGroup?: LifecycleGroupLocks,
+  release: { keepLocalFolderPages?: boolean } = {},
 ): Promise<string[]> {
   const locks =
     lockedGroup ??
@@ -916,11 +927,12 @@ export async function restoreDocumentSubtree(
   const now = new Date().toISOString();
   // First, so the restore takes a GitHub collection's lock before it writes
   // any page, in the same order a sync does.
-  const releasedFrom = await releaseRestoredPagesFromGitHubCollections(
+  const releasedFrom = await releaseRestoredPagesFromSourceCollections(
     db,
     documentIds,
     ownerEmail,
     now,
+    release,
   );
   for (const batch of chunks(documentIds, DELETE_BATCH_SIZE)) {
     await db
@@ -1232,6 +1244,8 @@ async function deleteCollectedDocuments(
 
   await deleteWhereIn(documentIds, async (documentIdBatch) => {
     await deleteDocumentImports(db, documentIdBatch);
+    await clearPageLinks(db, documentIdBatch);
+    await clearPageNames(db, documentIdBatch);
     await db
       .delete(schema.documentSyncLinks)
       .where(
@@ -1501,6 +1515,7 @@ async function trashDocumentWithReceipt(
   const origin = ctx?.caller;
   const access = await assertDocumentMutationAccess(input.id, "admin", "id");
   assertSourceAllowsPageEdit(access.resource, "trash");
+  await assertLocalFolderAllowsPageEdit(access.resource, "trash");
   assertAgentsMayEditPageText(access.resource, ctx);
   const ownerEmail = access.resource.ownerEmail as string;
   const result = await getDb().transaction(async (transaction) => {
@@ -1577,7 +1592,8 @@ export default defineAction({
       );
     const args = input as z.infer<typeof legacyTrashSchema>;
     const id = args.id;
-    if (!id) throw new Error("--id is required");
+    if (!id)
+      fail("--id is required", { errorCode: "action_invalid_parameters" });
 
     const db = getDb();
     if (args.databaseDocumentId) {
@@ -1629,6 +1645,7 @@ export default defineAction({
     const access = await assertDocumentMutationAccess(id, "admin", "id");
     const existing = access.resource;
     assertSourceAllowsPageEdit(existing, "trash");
+    await assertLocalFolderAllowsPageEdit(existing, "trash");
     assertAgentsMayEditPageText(existing, ctx);
     const [systemDatabase] = await db
       .select({ systemRole: schema.contentDatabases.systemRole })

@@ -419,6 +419,8 @@ const database = {
   checksOnly: "Apenas verificações",
   pushed: "Enviado",
   ready: "Pronto",
+  openFullScreen: "Abrir em tela cheia",
+  closeFullScreen: "Fechar tela cheia",
   openAsFullPage: "Abrir como página completa",
   pick: "e escolher",
   addAStatusSelectMultiSelectOrCheckboxPropertyToGroup:
@@ -816,6 +818,8 @@ const editor = {
   syncedPageSourceUnreadable:
     "Não foi possível verificar de onde vem esta página.",
   syncedPageCheckAgain: "Tentar novamente",
+  localFileMissing:
+    "O arquivo não está mais disponível. Ele foi movido ou excluído no disco, então esta página não pode ser editada.",
   textColor: "Cor do texto",
   resizeColumns: "Redimensionar colunas",
   backgroundColor: "Cor de fundo",
@@ -1167,6 +1171,8 @@ const editor = {
     noMatchingPropertyTypes: "Nenhum tipo de propriedade correspondente",
     typeChangeUnavailable:
       "Não é possível alterar o tipo da propriedade para proteger os valores existentes.",
+    propertyChangedElsewhere:
+      "Esta propriedade mudou em outro lugar, então sua alteração não foi salva. As configurações mais recentes dela aparecem agora.",
     notMappedToBuilder: "Não mapeado para o Builder.",
     onlyBlocksPropertyWarning:
       "Esta é a única propriedade de blocos presente neste tipo de objeto. Isso excluirá o conteúdo principal (corpo) de todos os objetos deste tipo.",
@@ -1273,6 +1279,13 @@ const editor = {
     collapsibleBlockDescription: "Bloco dobrável",
     database: "Coleção",
     databaseDescription: "Coleção embutida nesta página",
+    linkedView: "Visualização vinculada de coleção",
+    linkedViewDescription:
+      "Mostre aqui uma coleção existente com suas próprias abas",
+    linkedViewSearch: "Pesquisar coleções…",
+    linkedViewLoading: "Carregando coleções…",
+    linkedViewLoadFailed: "Não foi possível carregar as coleções",
+    linkedViewEmpty: "Nenhuma coleção encontrada",
     collectionInline: "Coleção — embutida",
     collectionInlineDescription: "Adicione uma coleção nesta página",
     collectionFullPage: "Coleção — página inteira",
@@ -1388,6 +1401,8 @@ const editor = {
       "Qualquer pessoa na sua organização com o link pode visualizar",
     pin: "Fixar",
     unpin: "Desafixar",
+    fullWidth: "Largura total",
+    fullWidthUpdateFailed: "Não foi possível alterar a largura da página.",
     printDialogOpened: "Caixa de diálogo de impressão aberta",
     printDialogOpenedDescription:
       "Escolha Salvar como PDF para finalizar a exportação.",
@@ -1841,6 +1856,45 @@ const history = {
   historyGroupGitHub: "Sincronizado do GitHub",
   historyGroupOperation: "Operação",
   historyGroupRestore: "Restauração",
+  historyGroupNamed: "Versão nomeada",
+  historyAllChanges: "Todas as alterações",
+  historyCompareIdentical: "Esta versão é igual à página atual.",
+  historyCompareLabel: "Alterações desta versão para a página atual",
+  historyCompareLoadError: "Não foi possível comparar com a página atual.",
+  historyCompareTitle: "Título",
+  historyCompareWithCurrent: "Comparar com a atual",
+  historyNameCurrentVersion: "Nomear versão atual",
+  historyNameVersion: "Nomear esta versão",
+  historyNamedVersions: "Versões nomeadas",
+  historyPreview: "Pré-visualização",
+  historyRemoveVersionName: "Remover nome",
+  historyRenameVersion: "Renomear",
+  historySaveVersionName: "Salvar nome",
+  historyVersionNameFailed: "Não foi possível nomear esta versão.",
+  historyVersionNameLabel: "Nome da versão",
+  historyVersionNameRemoved: "Nome removido.",
+  historyVersionNameTaken: "Outra versão desta página já se chama “{{name}}”.",
+  historyVersionNamed: "Salva como “{{name}}”.",
+  historyViewMode: "Mostrar",
+  historyGroupUndo: "Desfazer",
+  historyGroupAgentUndo: "Desfeito pelo agente",
+  historyViewChanges: "Ver alterações",
+  historyChangesLoadError: "Não foi possível carregar estas alterações.",
+  historyChangesNone: "Nenhuma alteração para mostrar.",
+  historyChangesInParts:
+    "Outra pessoa editou a página nesse meio-tempo, então estas alterações aparecem em partes.",
+  historyChangesMore: "Mostrando as primeiras 100 alterações.",
+  historyUndoChanges: "Desfazer estas alterações",
+  historyUndoingChanges: "Desfazendo…",
+  historyUndoTooMany:
+    "Alterações demais para desfazer de uma vez. Restaure um ponto de controle em vez disso.",
+  historyUndoFailed: "Não foi possível desfazer estas alterações.",
+  historyChangesUndone: "Alterações desfeitas.",
+  historyUndoAlreadyDone: "Estas alterações já foram desfeitas.",
+  historyUndoPartly:
+    "Desfeito, exceto os blocos que alguém editou depois, que ficam como estão. Veja o que estas alterações fizeram com eles.",
+  historyUndoNothing:
+    "Nada foi desfeito: alguém editou depois cada bloco alterado, então eles ficam como estão. Veja o que estas alterações fizeram com eles.",
   historyLoadError: "Não foi possível carregar o histórico de versões.",
   historyLoadMore: "Carregar mais",
   historyLinkedLocalRestoreUnavailable:
@@ -2039,6 +2093,9 @@ const overrides = {
     labCreativeContext: "Contexto criativo",
     labCreativeContextDescription:
       "Conecte e reutilize contexto de referência regulado no Content.",
+    labRules: "Regras",
+    labRulesDescription:
+      "Preenche uma coluna da coleção automaticamente quando uma linha é adicionada ou outra coluna muda.",
     labSlashAdvancedCode: "Blocos de código avançados",
     labSlashAdvancedCodeDescription:
       "Adiciona blocos de código e abas de código ao menu de comandos.",
@@ -2068,6 +2125,9 @@ const overrides = {
     pageMissing: "Esta página não existe",
     pageInTrash: "Esta página está na lixeira",
     pageInTrashAskOwner: "Peça ao proprietário para restaurá-la.",
+    pageInTrashFileDeleted:
+      "O arquivo dela foi excluído ou movido para fora da pasta, então esta página foi para a lixeira. Restaurá-la não recria o arquivo.",
+    localFileGone: "O arquivo não está mais disponível",
     openTrash: "Abrir a lixeira",
     goToMyPages: "Ir para minhas páginas",
     noPageDescription:

@@ -156,6 +156,7 @@ export const IDENTITY_REKEY_COLUMNS: readonly IdentityColumn[] = [
   { table: "workspace_apps", column: "owner_email" },
   { table: "private_icon_assets", column: "owner_email" },
   { table: "private_media", column: "owner_email" },
+  { table: "staged_uploads", column: "owner_email" },
   { table: "application_state", column: "session_id", mode: "state-session" },
   { table: "oauth_tokens", column: "owner", mode: "unsupported-oauth" },
   { table: "workspace_connections", column: "owner_email" },
@@ -216,6 +217,16 @@ export const IDENTITY_REKEY_COLUMNS: readonly IdentityColumn[] = [
   },
   {
     table: "mcp_script_calls",
+    column: "owner_email",
+    offboard: "retain",
+  },
+  {
+    table: "mcp_script_continuations",
+    column: "owner_email",
+    offboard: "retain",
+  },
+  {
+    table: "mcp_script_approval_batches",
     column: "owner_email",
     offboard: "retain",
   },

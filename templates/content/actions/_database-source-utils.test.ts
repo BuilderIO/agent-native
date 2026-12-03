@@ -1829,6 +1829,37 @@ describe("database source helpers", () => {
     });
   });
 
+  it("keeps image tags inside code as code when a new article is created", async () => {
+    const tag = '<img src="https://example.com/demo.png" alt="Example" />';
+    const bodyChange = await builderBodyChangeForUnsourcedLocalCreate({
+      documentId: "doc-1",
+      localContent: [
+        "```jsx",
+        tag,
+        "```",
+        "",
+        `Inline \`${tag}\` stays code.`,
+        "",
+        tag,
+      ].join("\n"),
+    });
+    const blocks = JSON.parse(bodyChange?.proposedBlocksJson ?? "[]") as Array<{
+      component?: { name?: string; options?: Record<string, unknown> };
+    }>;
+    const named = (name: string) =>
+      blocks.find((block) => block.component?.name === name)?.component
+        ?.options;
+
+    expect(bodyChange?.warnings).toEqual([]);
+    expect(named("Code Block")).toMatchObject({ code: tag, language: "jsx" });
+    expect(named("Text")?.text).toContain(
+      "<code>&lt;img src=&quot;https://example.com/demo.png&quot;",
+    );
+    expect(named("Image")).toMatchObject({
+      image: "https://example.com/demo.png",
+      altText: "Example",
+    });
+  });
   it("sends Builder a link in place of an interactive block it can't run", async () => {
     const localContent =
       "Intro\n```html interactive\n<title>Tap counter</title>\n<button>0</button>\n```";

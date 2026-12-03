@@ -1,6 +1,7 @@
 import { IconCheck, IconChevronDown } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 
+import { ShortcutTooltipContent } from "@/components/design/editor/shortcut-tooltip";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -20,6 +21,8 @@ import {
 import type { EditorActiveScreenAndGeometry } from "../domains/use-editor-active-screen-and-geometry";
 import type { EditorCanvasAndScreens } from "../domains/use-editor-canvas-and-screens";
 import type { EditorCore } from "../domains/use-editor-core";
+import type { EditorFilesAndSaving } from "../domains/use-editor-files-and-saving";
+import type { EditorGenerationAndAccess } from "../domains/use-editor-generation-and-access";
 import type { EditorLayoutAndStructure } from "../domains/use-editor-layout-and-structure";
 import type { EditorModes } from "../domains/use-editor-modes";
 import type { EditorScreenRendering } from "../domains/use-editor-screen-rendering";
@@ -30,15 +33,17 @@ function ZoomMenuRow({
   checked,
   shortcut,
   disabled,
+  disabledReason,
   onSelect,
 }: {
   label: ReactNode;
   checked?: boolean;
   shortcut?: string;
   disabled?: boolean;
+  disabledReason?: string;
   onSelect: () => void;
 }) {
-  return (
+  const item = (
     <DropdownMenuItem onClick={onSelect} disabled={disabled ?? false}>
       <span className="flex size-4 shrink-0 items-center justify-center">
         {checked ? <IconCheck className="size-3.5" /> : null}
@@ -51,12 +56,23 @@ function ZoomMenuRow({
       ) : null}
     </DropdownMenuItem>
   );
+  if (!disabled || !disabledReason) return item;
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <span className="block">{item}</span>
+      </TooltipTrigger>
+      <TooltipContent side="left">{disabledReason}</TooltipContent>
+    </Tooltip>
+  );
 }
 
 export function renderZoomMenu({
   editorCore,
   editorActiveScreenAndGeometry,
   editorCanvasAndScreens,
+  editorFilesAndSaving,
+  editorGenerationAndAccess,
   editorLayoutAndStructure,
   editorModes,
   editorScreenRendering,
@@ -66,6 +82,8 @@ export function renderZoomMenu({
   editorCore: EditorCore;
   editorActiveScreenAndGeometry: EditorActiveScreenAndGeometry;
   editorCanvasAndScreens: EditorCanvasAndScreens;
+  editorFilesAndSaving: EditorFilesAndSaving;
+  editorGenerationAndAccess: EditorGenerationAndAccess;
   editorLayoutAndStructure: EditorLayoutAndStructure;
   editorModes: EditorModes;
   editorScreenRendering: EditorScreenRendering;
@@ -78,6 +96,9 @@ export function renderZoomMenu({
   const { handleZoomToFit } = editorCanvasAndScreens;
   const { handleZoomToSelection } = editorSourceAndSync;
   const { suppressOverviewPopForExplicitZoomRef } = editorModes;
+  const { layoutGrids, handleToggleLayoutGrids } = editorFilesAndSaving;
+  const { canEditDesign } = editorGenerationAndAccess;
+  const layoutGridList = Object.values(layoutGrids);
   const {
     viewSettings: {
       pixelGrid,
@@ -126,7 +147,7 @@ export function renderZoomMenu({
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>
-        <TooltipContent>{t("designEditor.zoom")}</TooltipContent>
+        <ShortcutTooltipContent label={t("designEditor.zoom")} />
       </Tooltip>
       <DropdownMenuContent
         align="end"
@@ -209,19 +230,29 @@ export function renderZoomMenu({
           label={"Snap to pixel grid" /* i18n-ignore */}
           checked={snapToPixelGrid}
           disabled={viewMode !== "overview"}
+          disabledReason={t("designEditor.viewSettingOverviewOnly")}
           onSelect={() => toggleViewSetting("snapToPixelGrid")}
+        />
+        <ZoomMenuRow
+          label={t("designEditor.layoutGrids")}
+          checked={layoutGridList.some((grid) => grid.visible)}
+          shortcut={shortcut("ctrl+g")}
+          disabled={!canEditDesign || layoutGridList.length === 0}
+          onSelect={handleToggleLayoutGrids}
         />
         <ZoomMenuRow
           label={"Rulers" /* i18n-ignore */}
           checked={rulers}
           shortcut={shortcut("shift+r")}
           disabled={viewMode !== "overview"}
+          disabledReason={t("designEditor.viewSettingOverviewOnly")}
           onSelect={() => toggleViewSetting("rulers")}
         />
         <ZoomMenuRow
           label={"Multiplayer cursors" /* i18n-ignore */}
           checked={multiplayerCursors}
           disabled={viewMode === "overview"}
+          disabledReason={t("designEditor.viewSettingPageOnly")}
           onSelect={() => toggleViewSetting("multiplayerCursors")}
         />
         <DropdownMenuSeparator />

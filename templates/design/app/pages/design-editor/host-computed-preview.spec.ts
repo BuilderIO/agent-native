@@ -48,7 +48,7 @@ describe("host-computed edits must not suppress the canvas repaint", () => {
       editorSource.indexOf("const handleApplyLayoutFlow = useCallback("),
     );
     expect(commit).toContain(
-      "applyLocalContentUpdate(content, { forcePreviewFullDocument: true })",
+      "applyLocalContentUpdate(content, {\n        forcePreviewFullDocument: true,\n      })",
     );
     expect(commit).not.toContain("skipPreview");
   });
@@ -99,7 +99,9 @@ describe("host-computed edits must not suppress the canvas repaint", () => {
     );
     for (const source of [hostChannel, inPlaceChannel]) {
       expect(source).toContain("getEmbeddedFrameDocumentContent({");
-      expect(source).toContain("content: withLocalRuntimes(nextContent)");
+      expect(source).toContain(
+        "content: withCanvasRenderSources(withLocalRuntimes(nextContent))",
+      );
       expect(source).toContain("contentOffsetX: embeddedFrame?.contentOffsetX");
       expect(source).toContain("contentOffsetY: embeddedFrame?.contentOffsetY");
     }

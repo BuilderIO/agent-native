@@ -3,6 +3,7 @@ import path from "node:path";
 
 import {
   expect,
+  type APIRequestContext,
   type Page,
   type FrameLocator,
   type Locator,
@@ -188,6 +189,38 @@ export function appPath(path: string): string {
   url.search = route.search;
   url.hash = route.hash;
   return url.toString();
+}
+
+export async function postUiAction(
+  request: APIRequestContext,
+  baseUrl: string,
+  name: string,
+  input: Record<string, unknown>,
+): Promise<unknown> {
+  const origin = new URL(baseUrl).origin;
+  const capability = await request.get(
+    `${baseUrl}/_agent-native/ui-capability`,
+    { headers: { Origin: origin } },
+  );
+  if (!capability.ok()) {
+    throw new Error(
+      `ui-capability failed: ${capability.status()} ${await capability.text()}`,
+    );
+  }
+  const res = await request.post(`${baseUrl}/_agent-native/actions/${name}`, {
+    data: input,
+    headers: {
+      "Content-Type": "application/json",
+      Origin: origin,
+      "X-Agent-Native-Frontend": "1",
+    },
+  });
+  if (!res.ok()) {
+    throw new Error(
+      `action ${name} failed: ${res.status()} ${await res.text()}`,
+    );
+  }
+  return res.json();
 }
 
 /** This tab's selection: parallel workers share one user, so the global key is anyone's. */
@@ -557,7 +590,7 @@ export function must<T>(value: T | null | undefined, what: string): T {
 }
 
 export const EDIT_MODE_BUTTON =
-  '[data-design-bottom-toolbar] button[aria-label="Edit"]';
+  '[data-design-bottom-toolbar] button[aria-label="Design"]';
 export const INTERACT_MODE_BUTTON =
   '[data-design-bottom-toolbar] button[aria-label="Interact"]';
 
@@ -743,9 +776,7 @@ export async function enterInteractView(
     "true",
   );
   await expect(
-    page.locator(
-      "[data-design-interact-floating-bar] [data-design-interact-route]",
-    ),
+    page.locator("[data-design-bottom-toolbar] [data-design-interact-route]"),
   ).toBeVisible();
   // Interact loads the page afresh with only its own bridges, so the preview
   // is a new iframe; the screen still has exactly one.

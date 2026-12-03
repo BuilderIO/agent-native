@@ -421,6 +421,8 @@ const database = {
   checksOnly: "Solo comprobaciones",
   pushed: "Enviado",
   ready: "Listo",
+  openFullScreen: "Abrir en pantalla completa",
+  closeFullScreen: "Cerrar pantalla completa",
   openAsFullPage: "Abrir como página completa",
   pick: "y elegir",
   addAStatusSelectMultiSelectOrCheckboxPropertyToGroup:
@@ -816,6 +818,8 @@ const editor = {
   syncedPageSourceUnreadable:
     "No se pudo comprobar de dónde viene esta página.",
   syncedPageCheckAgain: "Reintentar",
+  localFileMissing:
+    "El archivo ya no está disponible. Se movió o se eliminó en el disco, así que esta página no se puede editar.",
   textColor: "Color de texto",
   resizeColumns: "Cambiar el ancho de las columnas",
   backgroundColor: "Color de fondo",
@@ -1164,6 +1168,8 @@ const editor = {
     noMatchingPropertyTypes: "No hay tipos de propiedad coincidentes",
     typeChangeUnavailable:
       "No se puede cambiar el tipo de propiedad para proteger los valores existentes.",
+    propertyChangedElsewhere:
+      "Esta propiedad cambió en otro lugar, así que tu cambio no se guardó. Ahora se muestra su configuración más reciente.",
     notMappedToBuilder: "No asignado al constructor.",
     onlyBlocksPropertyWarning:
       "Esta es la única propiedad de bloques presente en este tipo de objeto. Esto eliminará el contenido principal (cuerpo) de todos los objetos de este tipo.",
@@ -1270,6 +1276,13 @@ const editor = {
     collapsibleBlockDescription: "bloque plegable",
     database: "Colección",
     databaseDescription: "Colección integrada en esta página",
+    linkedView: "Vista vinculada de una colección",
+    linkedViewDescription:
+      "Muestra aquí una colección existente con sus propias pestañas",
+    linkedViewSearch: "Buscar colecciones…",
+    linkedViewLoading: "Cargando colecciones…",
+    linkedViewLoadFailed: "No se pudieron cargar las colecciones",
+    linkedViewEmpty: "No se encontraron colecciones",
     collectionInline: "Colección — integrada",
     collectionInlineDescription: "Añade una colección dentro de esta página",
     collectionFullPage: "Colección — página completa",
@@ -1386,6 +1399,8 @@ const editor = {
       "Cualquier persona de su organización que tenga el enlace puede ver",
     pin: "Fijar",
     unpin: "Desfijar",
+    fullWidth: "Ancho completo",
+    fullWidthUpdateFailed: "No se pudo cambiar el ancho de la página.",
     printDialogOpened: "Se abrió el cuadro de diálogo Imprimir",
     printDialogOpenedDescription:
       "Elija Guardar como PDF para finalizar la exportación.",
@@ -2093,6 +2108,46 @@ const history = {
   historyGroupGitHub: "Sincronizado desde GitHub",
   historyGroupOperation: "Operación",
   historyGroupRestore: "Restauración",
+  historyGroupNamed: "Versión con nombre",
+  historyAllChanges: "Todos los cambios",
+  historyCompareIdentical: "Esta versión coincide con la página actual.",
+  historyCompareLabel: "Cambios de esta versión a la página actual",
+  historyCompareLoadError: "No se pudo comparar con la página actual.",
+  historyCompareTitle: "Título",
+  historyCompareWithCurrent: "Comparar con la actual",
+  historyNameCurrentVersion: "Poner nombre a la versión actual",
+  historyNameVersion: "Poner nombre a esta versión",
+  historyNamedVersions: "Versiones con nombre",
+  historyPreview: "Vista previa",
+  historyRemoveVersionName: "Quitar nombre",
+  historyRenameVersion: "Cambiar nombre",
+  historySaveVersionName: "Guardar nombre",
+  historyVersionNameFailed: "No se pudo poner nombre a esta versión.",
+  historyVersionNameLabel: "Nombre de la versión",
+  historyVersionNameRemoved: "Nombre quitado.",
+  historyVersionNameTaken:
+    "Otra versión de esta página ya se llama «{{name}}».",
+  historyVersionNamed: "Guardada como «{{name}}».",
+  historyViewMode: "Mostrar",
+  historyGroupUndo: "Deshacer",
+  historyGroupAgentUndo: "Deshecho por el agente",
+  historyViewChanges: "Ver cambios",
+  historyChangesLoadError: "No se pudieron cargar estos cambios.",
+  historyChangesNone: "No hay cambios que mostrar.",
+  historyChangesInParts:
+    "Otra persona editó la página entre medias, así que estos cambios se muestran por partes.",
+  historyChangesMore: "Se muestran los primeros 100 cambios.",
+  historyUndoChanges: "Deshacer estos cambios",
+  historyUndoingChanges: "Deshaciendo…",
+  historyUndoTooMany:
+    "Hay demasiados cambios para deshacerlos de una vez. Restaura un punto de control en su lugar.",
+  historyUndoFailed: "No se pudieron deshacer estos cambios.",
+  historyChangesUndone: "Cambios deshechos.",
+  historyUndoAlreadyDone: "Estos cambios ya están deshechos.",
+  historyUndoPartly:
+    "Deshecho, salvo los bloques que alguien editó después, que se quedan como están. Esto es lo que les hicieron estos cambios.",
+  historyUndoNothing:
+    "No se deshizo nada: alguien editó después cada bloque cambiado, así que se quedan como están. Esto es lo que les hicieron estos cambios.",
   historyLoadError: "No se pudo cargar el historial de versiones.",
   historyLoadMore: "Cargar más",
   historyLinkedLocalRestoreUnavailable:
@@ -2288,6 +2343,9 @@ const overrides = {
     labCreativeContext: "Contexto creativo",
     labCreativeContextDescription:
       "Conecta y reutiliza contexto de referencia regulado en Content.",
+    labRules: "Reglas",
+    labRulesDescription:
+      "Rellena una columna de la colección automáticamente cuando se añade una fila o cambia otra columna.",
     labSlashAdvancedCode: "Bloques de código avanzados",
     labSlashAdvancedCodeDescription:
       "Añade bloques de código y pestañas de código al menú de comandos.",
@@ -2317,6 +2375,9 @@ const overrides = {
     pageMissing: "Esta página no existe",
     pageInTrash: "Esta página está en la papelera",
     pageInTrashAskOwner: "Pide al propietario que la restaure.",
+    pageInTrashFileDeleted:
+      "Su archivo se eliminó o se movió fuera de la carpeta, así que esta página se movió a la papelera. Restaurarla no volverá a crear el archivo.",
+    localFileGone: "El archivo ya no está disponible",
     openTrash: "Abrir la papelera",
     goToMyPages: "Ir a mis páginas",
     noPageDescription:

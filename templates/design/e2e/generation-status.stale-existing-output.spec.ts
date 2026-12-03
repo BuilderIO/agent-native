@@ -26,7 +26,7 @@ test("completed generation without output stays retryable", async ({
     waitUntil: "domcontentloaded",
   });
   await expect(
-    page.locator('[data-design-bottom-toolbar] button[aria-label="Edit"]'),
+    page.locator('[data-design-bottom-toolbar] button[aria-label="Design"]'),
   ).toHaveAttribute("aria-pressed", "true");
   const pendingKey = `design.pending-generation.${designId}`;
   let runTabId: string | null = null;
@@ -193,7 +193,7 @@ test("completed image edit with saved output shows no failure", async ({
     waitUntil: "domcontentloaded",
   });
   await expect(
-    page.locator('[data-design-bottom-toolbar] button[aria-label="Edit"]'),
+    page.locator('[data-design-bottom-toolbar] button[aria-label="Design"]'),
   ).toHaveAttribute("aria-pressed", "true");
   const pendingKey = `design.pending-generation.${designId}`;
   const readRunTabId = () =>
@@ -323,7 +323,7 @@ test("unknown output verification preserves pending generation without offering 
     waitUntil: "domcontentloaded",
   });
   await expect(
-    page.locator('[data-design-bottom-toolbar] button[aria-label="Edit"]'),
+    page.locator('[data-design-bottom-toolbar] button[aria-label="Design"]'),
   ).toHaveAttribute("aria-pressed", "true");
   const pendingKey = `design.pending-generation.${designId}`;
   let runTabId: string | null = null;

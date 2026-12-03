@@ -715,6 +715,18 @@ describe("embedApp", () => {
       "/deck/reports",
     );
 
+    await installedFetch("/deck/assets/auth-client.js?__an_build=abc123");
+    const staticAssetHeaders = new Headers(forwarded.pop()?.init?.headers);
+    expect(staticAssetHeaders.get("Authorization")).toBeNull();
+    expect(staticAssetHeaders.get("X-Agent-Native-Embed-Target")).toBeNull();
+
+    await installedFetch("/deck/api/assets/logo.png");
+    const apiAssetHeaders = new Headers(forwarded.pop()?.init?.headers);
+    expect(apiAssetHeaders.get("Authorization")).toBe("Bearer deck-token");
+    expect(apiAssetHeaders.get("X-Agent-Native-Embed-Target")).toBe(
+      "/deck/reports",
+    );
+
     const sameMountXhr = new MockXMLHttpRequest();
     sameMountXhr.open("GET", "/deck/_agent-native/actions/action");
     sameMountXhr.send();

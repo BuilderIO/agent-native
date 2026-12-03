@@ -1,24 +1,29 @@
 import type { CanvasFrameGeometryById } from "@shared/canvas-frames";
+import { getRotatedFrameAABB } from "@shared/canvas-math";
 import type { CodeLayerNode } from "@shared/code-layer";
 import { buildCodeLayerProjection } from "@shared/code-layer";
 import type { RefObject } from "react";
 
 import { getInitialFrameGeometry } from "@/components/design/multi-screen/frame-geometry";
 import type { FrameGeometry } from "@/components/design/multi-screen/types";
+import type { ElementInfo } from "@/components/design/types";
 import type { DesignHotkeyDistributeAxis } from "@/hooks/useDesignHotkeys";
 import type { OverviewScreen } from "@/pages/design-editor/derive/overview-screens";
 import {
-  cloneCanvasFrameGeometry,
   getCanvasFrameGeometry,
+  moveFramesToRectPositions,
 } from "@/pages/design-editor/design-data-geometry-utils";
 import type { AlignableRect } from "@/pages/design-editor/layout-operations";
 import { computeDistributedPositions } from "@/pages/design-editor/layout-operations";
+import { overviewSelectionTargetsElement } from "@/pages/design-editor/selection-state";
 import type { DesignFile } from "@/pages/design-editor/types";
 
 import {
   type CommitNodeStylePatches,
   type MeasureAlignSelection,
   runSharedLayoutMove,
+  selectedElementLayerIds,
+  toastLayoutMoveRefusal,
 } from "./align-selection";
 
 export interface DistributeSelectionArgs {
@@ -28,6 +33,7 @@ export interface DistributeSelectionArgs {
   canEditDesign: boolean;
   commitNodePositions: CommitNodeStylePatches;
   designDataJsonRef: RefObject<Record<string, unknown>>;
+  files: DesignFile[];
   getActiveFileSelectedNodeIds: (content: string) => string[];
   getFreshActiveContent: () => string;
   handleGeometryCommit: (
@@ -38,6 +44,8 @@ export interface DistributeSelectionArgs {
   measureSelection: MeasureAlignSelection;
   overviewScreens: OverviewScreen[];
   overviewSelectedScreenIds: string[];
+  selectedElement: ElementInfo | null;
+  selectedLayerIdsState: string[];
   t: (key: string) => string;
   viewModeRef: RefObject<"single" | "overview">;
 }
@@ -50,12 +58,15 @@ export function runDistributeSelection(
     canEditDesign,
     commitNodePositions,
     designDataJsonRef,
+    files,
     getActiveFileSelectedNodeIds,
     getFreshActiveContent,
     handleGeometryCommit,
     measureSelection,
     overviewScreens,
     overviewSelectedScreenIds,
+    selectedElement,
+    selectedLayerIdsState,
     t,
     viewModeRef,
   }: DistributeSelectionArgs,
@@ -63,10 +74,19 @@ export function runDistributeSelection(
 ) {
   if (!canEditDesign) return;
 
-  if (viewModeRef.current === "overview") {
+  if (
+    viewModeRef.current === "overview" &&
+    !overviewSelectionTargetsElement({
+      selectedElement,
+      selectedLayerIds: selectedLayerIdsState,
+      fileIds: files.map((file) => file.id),
+    })
+  ) {
     if (overviewSelectedScreenIds.length < 3) return;
     const before = getCanvasFrameGeometry(designDataJsonRef.current);
-    const screenRects: AlignableRect[] = [];
+    const screenRects: Array<
+      AlignableRect & { frame: { x: number; y: number } }
+    > = [];
     overviewSelectedScreenIds.forEach((screenId) => {
       const screenIndex = overviewScreens.findIndex(
         (screen) => screen.id === screenId,
@@ -84,22 +104,23 @@ export function runDistributeSelection(
             : undefined;
       if (!fallbackGeometry) return;
       const geometry = { ...fallbackGeometry, ...before[screenId] };
+      const visible = getRotatedFrameAABB(geometry);
       screenRects.push({
         id: screenId,
-        x: geometry.x,
-        y: geometry.y,
-        width: geometry.width,
-        height: geometry.height,
+        x: visible.left,
+        y: visible.top,
+        width: visible.width,
+        height: visible.height,
+        frame: { x: geometry.x, y: geometry.y },
       });
     });
     if (screenRects.length < 3) return;
     const positions = computeDistributedPositions(screenRects, axis);
     if (positions.size === 0) return;
-    const after = cloneCanvasFrameGeometry(before);
-    positions.forEach((position, screenId) => {
-      after[screenId] = { ...after[screenId]!, ...position };
-    });
-    handleGeometryCommit(before, after);
+    handleGeometryCommit(
+      before,
+      moveFramesToRectPositions(before, screenRects, positions),
+    );
     return;
   }
 
@@ -107,6 +128,13 @@ export function runDistributeSelection(
   const baseContent = getFreshActiveContent();
   const source = { kind: "design-file" as const, fileId: activeFile.id };
   const nodeIds = getActiveFileSelectedNodeIds(baseContent);
+  const selectedCount = selectedElementLayerIds(
+    selectedLayerIdsState,
+    files.map((file) => file.id),
+  ).length;
+  if (nodeIds.length < selectedCount) {
+    return toastLayoutMoveRefusal(t, "unmeasurable");
+  }
   if (nodeIds.length < 3) return;
   const projection = buildCodeLayerProjection(baseContent, { source });
   const nodesById = new Map(projection.nodes.map((node) => [node.id, node]));

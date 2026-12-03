@@ -6,7 +6,7 @@ name: "Public publication"
 user_promise: "Publish one chosen Page revision at a stable public destination while private work continues safely."
 primary_user_job: "Make an approved version public without accidentally publishing draft edits, comments, or private dependencies."
 kind: "workflow"
-state: "approved_shape"
+state: "in_progress"
 publicness: "public"
 availability: "configured"
 dependencies:
@@ -24,9 +24,13 @@ proof_requirements:
     "Audience-closure and private-collaboration leakage tests",
     "Publisher preview, publish, private follow-on edit, update, and unpublish interface workflow",
   ]
-evidence: []
+evidence:
+  [
+    "../../../server/lib/public-documents.spec.ts",
+    "../../../app/__tests__/public-document-route.test.ts",
+  ]
 superseded_by: null
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # Public publication
@@ -62,7 +66,9 @@ Given the selected revision references a private comment and inaccessible asset,
 
 ## Current evidence
 
-Donor evidence: `server/lib/public-documents.ts`, `server/lib/public-documents.spec.ts`, and `app/routes/p.$id.tsx` implement public Page substrate. They do not prove Page/Version/revision publication identity or lifecycle isolation; this record remains `approved_shape`.
+`server/lib/public-documents.ts` and `app/routes/p.$id.tsx` publish a live Page publicly. General access sets what the organization and anyone with the link can do, a public Page's sub-pages go public with it, signed-out visitors can read it from its editor link, and its link preview shows its description. Public pages carry no search-engine indexing, and a shared-cache window of seconds lets edits, a switch back to private, or Trash reach readers within a minute. Tests cover the public read and route.
+
+Missing: publication bound to an exact revision or named Version, a preview of the real audience closure, and lifecycle isolation from private collaboration. This Capability is `in_progress`.
 
 ## Proof plan
 

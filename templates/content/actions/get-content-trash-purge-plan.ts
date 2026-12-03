@@ -17,6 +17,7 @@ export default defineAction({
   }),
   http: { method: "GET" },
   readOnly: true,
+  mcpTool: false,
   run: async ({ planId, cursor, limit }) => {
     const email = getRequestUserEmail();
     if (!email)

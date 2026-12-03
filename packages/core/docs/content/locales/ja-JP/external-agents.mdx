@@ -99,12 +99,7 @@ search: "Claude Anthropic ChatGPT OpenAI Claude コード Codex カーソル Cla
 https://<your-app>.agent-native.com/mcp
 ```
 
-アプリで **Settings → Connections → Integrations** を開き、すでに知っているホスト名を検索
-します。Claude、Claude Cowork、Claude Code、Anthropic、ChatGPT、OpenAI、
-Codex、Grok、xAI のいずれでも検索できます。外部ホストの検索結果は 1 件だけ
-表示され、最も近いガイドを選択した状態で **Settings → MCP server** が開きます。
-**MCP server URL** をコピーして AI ホストに貼り付けます。URL はデプロイ済み
-アプリのベース URL に `/mcp` を付けたものです。
+アプリで **Settings → MCP server** を開き、クライアントを選択します。**MCP server URL** をコピーしてクライアントに貼り付けます。URL はアプリのベース URL の末尾に `/mcp` を付けたものです。
 
 ワークスペースまたはクロスアプリ作業の場合は、Dispatch を使用します。
 
@@ -151,12 +146,13 @@ Settings にはアプリのグループに **MCP server** ページがありま�
 
 ### Claude および ChatGPT OAuth {#oauth}
 
-Claude / Claude Desktop: **Claude に追加** を使うと、アプリ名と MCP URL が入力済みの
-**Add custom connector** ダイアログが **Customize → Connectors** で開きます。**Add** を選択し、
-Agent-Native アカウントでサインインして MCP スコープを承認し、チャットでコネクタを有効にします。
-Claude Code も同じ URL を使います。
-`claude mcp add --transport http --scope user <server-name> <mcp-url>` を実行すると、
-サーバーがすべてのプロジェクトで使えるようになります。その後 `/mcp` を実行し、**Authenticate** を選択します。
+Claude と Claude Desktop では、**Claude に追加**で **Customize → Connectors** を開きます。フォームが空の場合は、アプリ名と MCP URL を入力してカスタムコネクタを追加します。Agent-Native にサインインしてアクセスを許可し、チャットでコネクタを有効にします。
+
+Claude Code では、次のコマンドを実行し、同じターミナルで `claude mcp get <server-name>` を実行して登録を確認します。新しい Claude Code セッションを開き、`/mcp` を実行して **Authenticate** を選択します。
+
+```bash
+claude mcp add --transport http --scope user <server-name> <mcp-url>
+```
 
 ChatGPT: カスタム MCP アプリには、対応する ChatGPT web ワークスペースが必要です。
 アクセスできる場合は **Settings → Apps → Advanced settings** を開き、必要に応じて
