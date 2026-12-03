@@ -23,6 +23,7 @@ import {
   generateActionArtifacts,
   isActionError,
   isActionPostCommitError,
+  schemaToJsonSchema,
   toAiSdkTools,
   toAnthropicTools,
   toNodeHandler,
@@ -429,6 +430,81 @@ describe("MCP Streamable HTTP & AI SDK adapters", () => {
     expect(JSON.parse(oaiResult.content)).toMatchObject({
       title: "From OpenAI SDK",
     });
+  });
+
+  it("gives the Vercel AI SDK a schema every AI SDK version reads, with a JSON Schema for every action", async () => {
+    const titleSchema = z.object({ title: z.string() });
+    const actions = createActions({
+      actions: {
+        "with-schema": defineAction({
+          description: "Has a schema",
+          schema: titleSchema,
+          run: async ({ title }) => title,
+        }),
+        "with-tool-schema": defineAction({
+          description: "Has a schema and an explicit tool schema",
+          schema: titleSchema,
+          toolSchema: {
+            type: "object",
+            properties: { title: { type: "string", description: "Override" } },
+            required: ["title"],
+          },
+          run: async ({ title }) => title,
+        }),
+        "no-schema": defineAction({
+          description: "Takes no input",
+          run: async () => "ok",
+        }),
+      },
+    });
+    const tools = toAiSdkTools(actions, {
+      context: { caller: "agent", source: "agent", headers: new Headers() },
+    });
+
+    expect(tools["with-schema"]?.inputSchema).toBe(titleSchema);
+
+    const override = tools["with-tool-schema"]?.inputSchema;
+    expect(override?.["~standard"].vendor).toBe("agent-native");
+    expect(schemaToJsonSchema(override, "input")).toEqual({
+      type: "object",
+      properties: { title: { type: "string", description: "Override" } },
+      required: ["title"],
+    });
+    expect(
+      await override?.["~standard"].validate({ title: 42 }),
+    ).toHaveProperty("issues");
+    expect(
+      await override?.["~standard"].validate({ title: "ok" }),
+    ).toMatchObject({ value: { title: "ok" } });
+    expect(Reflect.get(Object(override), Symbol.for("vercel.ai.schema"))).toBe(
+      true,
+    );
+    expect(override).toMatchObject({
+      jsonSchema: { properties: { title: { description: "Override" } } },
+    });
+    const validateOverride = Reflect.get(Object(override), "validate");
+    await expect(validateOverride({ title: 42 })).resolves.toMatchObject({
+      success: false,
+      error: { message: expect.stringContaining('"with-tool-schema"') },
+    });
+    await expect(validateOverride({ title: "ok" })).resolves.toEqual({
+      success: true,
+      value: { title: "ok" },
+    });
+
+    const empty = tools["no-schema"]?.inputSchema;
+    expect(empty?.["~standard"].vendor).toBe("agent-native");
+    expect(schemaToJsonSchema(empty, "input")).toEqual({
+      type: "object",
+      properties: {},
+      additionalProperties: false,
+    });
+    expect(await empty?.["~standard"].validate({})).toEqual({ value: {} });
+    await expect(
+      Reflect.get(Object(empty), "validate")({ extra: 1 }),
+    ).resolves.toEqual({ success: true, value: { extra: 1 } });
+    expect(tools["no-schema"]?.parameters).toBe(empty);
+    await expect(tools["no-schema"]?.execute({})).resolves.toBe("ok");
   });
 });
 

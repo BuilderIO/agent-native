@@ -1427,6 +1427,47 @@ describe("workspace provider OAuth", () => {
     });
   });
 
+  it("accepts explicit BigQuery read-only scopes without changing the default", () => {
+    const provider = getWorkspaceConnectionProvider("bigquery");
+    if (!provider) throw new Error("BigQuery OAuth provider is missing");
+    const base = {
+      provider,
+      clientId: "test-client",
+      redirectUri: "https://example.test/_agent-native/google/callback",
+      state: "test-state",
+      challenge: "test-challenge",
+    };
+    const readOnly = [
+      "openid",
+      "email",
+      "profile",
+      "https://www.googleapis.com/auth/bigquery.readonly",
+      "https://www.googleapis.com/auth/cloud-platform.read-only",
+    ];
+    const requested = new URL(
+      buildWorkspaceProviderAuthorizationUrl({
+        ...base,
+        requestedScopes: readOnly,
+      }),
+    );
+    expect(requested.searchParams.get("scope")?.split(" ")).toEqual(
+      expect.arrayContaining(readOnly),
+    );
+    expect(requested.searchParams.get("scope")?.split(" ")).not.toContain(
+      "https://www.googleapis.com/auth/bigquery",
+    );
+    expect(requested.searchParams.get("access_type")).toBe("offline");
+    const defaultRequest = new URL(
+      buildWorkspaceProviderAuthorizationUrl(base),
+    );
+    expect(defaultRequest.searchParams.get("scope")?.split(" ")).toContain(
+      "https://www.googleapis.com/auth/bigquery",
+    );
+    expect(defaultRequest.searchParams.get("scope")?.split(" ")).not.toContain(
+      readOnly[3],
+    );
+  });
+
   it("builds a PKCE-bound Figma authorization request with the catalog scopes", () => {
     const provider = getWorkspaceConnectionProvider("figma")!;
     const url = new URL(
@@ -1818,6 +1859,65 @@ describe("workspace provider OAuth", () => {
       expect(resolveSecretMock).not.toHaveBeenCalled();
     },
   );
+
+  it("renders a reconnect error when Google rejects a Gmail authorization code", async () => {
+    const email = "qa-user@example.test";
+    defineAppConfig({ app: { id: "mail-test-app" } });
+    vi.stubEnv("BETTER_AUTH_SECRET", "test-only-oauth-secret");
+    resolveSecretMock.mockResolvedValue("test-only-oauth-client-value");
+    callbackMocks.getSession.mockResolvedValue({ email });
+    callbackMocks.getOrgContext.mockResolvedValue({
+      email,
+      orgId: "org-1",
+      role: "owner",
+    });
+    const start = await handleWorkspaceProviderOAuthStart(
+      {
+        req: new Request(
+          "https://example.test/_agent-native/connections/oauth/gmail/start?appId=mail-test-app&scope=user",
+        ),
+        res: { status: 200, headers: new Headers() },
+      } as never,
+      "gmail",
+    );
+    if (!(start instanceof Response)) throw new Error(JSON.stringify(start));
+    const authorization = new URL(start.headers.get("Location") ?? "");
+    const callback = new URL(
+      authorization.searchParams.get("redirect_uri") ?? "",
+    );
+    callback.searchParams.set("code", "rejected-test-code");
+    callback.searchParams.set(
+      "state",
+      authorization.searchParams.get("state") ?? "",
+    );
+    const cookie = start.headers
+      .getSetCookie()
+      .map((value) => value.split(";", 1)[0])
+      .join("; ");
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValue(
+          Response.json({ error: "invalid_grant" }, { status: 400 }),
+        ),
+    );
+
+    const result = await handleWorkspaceProviderOAuthCallback(
+      {
+        req: new Request(callback, {
+          headers: { cookie, accept: "text/html" },
+        }),
+        res: { status: 200, headers: new Headers() },
+      } as never,
+      "gmail",
+    );
+
+    if (!(result instanceof Response)) throw new Error(JSON.stringify(result));
+    expect(result.status).toBe(502);
+    expect(await result.text()).toContain("Start the connection again.");
+    expect(callbackMocks.saveOAuthTokens).not.toHaveBeenCalled();
+  });
 
   it("rejects a stored flow whose requested scopes no longer match the catalog", async () => {
     const email = "requester@example.com";

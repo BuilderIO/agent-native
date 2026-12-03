@@ -146,6 +146,7 @@ import {
   type WebContents,
 } from "electron";
 
+import { resolveBuilderSupportedModels } from "../../../core/src/agent/builder-gateway-models.js";
 import {
   AI_SDK_MODEL_CONFIG,
   ANTHROPIC_MODEL_CONFIG,
@@ -1036,12 +1037,6 @@ function listDesktopIdentityCleanupApps(): DesktopIdentityApp[] {
   return listDesktopIdentityApps({ forCleanup: true });
 }
 
-async function isDesktopIdentityAvailable(
-  authorityApp: DesktopIdentityApp,
-): Promise<boolean> {
-  return fetchDesktopIdentityAvailability(authorityApp, authorityApp.session);
-}
-
 function getOAuthInjectionTarget(
   sourceSession: Electron.Session | undefined,
   sourceUrl: string | undefined,
@@ -1869,7 +1864,7 @@ function ensureDesktopIdentityBroker(): DesktopIdentityBroker | null {
   desktopIdentityBroker = new DesktopIdentityBroker({
     identitySession: session.fromPartition(DESKTOP_IDENTITY_PARTITION),
     userAgent: app.userAgentFallback,
-    isAvailable: isDesktopIdentityAvailable,
+    isAvailable: fetchDesktopIdentityAvailability,
     resolveApp: (appId) =>
       resolveDesktopIdentityApp(appId, {
         allowDisabled: appId === "dispatch",
@@ -10071,7 +10066,7 @@ function noFollowOpenFlags(): number {
 
 function readContentMarkdownFileWithoutSymlink(
   filePath: string,
-): string | null {
+): { content: string } | "skipped" | "gone" {
   let fd: number | null = null;
   try {
     const stat = fs.lstatSync(filePath);
@@ -10080,7 +10075,7 @@ function readContentMarkdownFileWithoutSymlink(
       !stat.isFile() ||
       stat.size > CONTENT_SOURCE_FILE_MAX_BYTES
     ) {
-      return null;
+      return "skipped";
     }
 
     fd = fs.openSync(filePath, noFollowOpenFlags());
@@ -10089,14 +10084,13 @@ function readContentMarkdownFileWithoutSymlink(
       !openedStat.isFile() ||
       openedStat.size > CONTENT_SOURCE_FILE_MAX_BYTES
     ) {
-      return null;
+      return "skipped";
     }
-    return fs.readFileSync(fd, "utf-8");
+    return { content: fs.readFileSync(fd, "utf-8") };
   } catch (err) {
     const code = (err as NodeJS.ErrnoException).code;
-    if (code === "ENOENT" || code === "ENOTDIR" || code === "ELOOP") {
-      return null;
-    }
+    if (code === "ENOENT" || code === "ENOTDIR") return "gone";
+    if (code === "ELOOP") return "skipped";
     throw err;
   } finally {
     if (fd !== null) fs.closeSync(fd);
@@ -10188,6 +10182,7 @@ async function collectContentMarkdownFiles(
   prefix = "",
   identities?: Record<string, string>,
   identitySalt = "",
+  skipped: string[] = [],
 ): Promise<Record<string, string>> {
   const files: Record<string, string> = {};
   let entries: fs.Dirent[];
@@ -10200,8 +10195,11 @@ async function collectContentMarkdownFiles(
   }
 
   for (const entry of entries) {
-    if (entry.isSymbolicLink()) continue;
     const sourcePath = `${prefix}${entry.name}`;
+    if (entry.isSymbolicLink()) {
+      if (isContentSourceMarkdownPath(sourcePath)) skipped.push(sourcePath);
+      continue;
+    }
     const filePath = assertInsideContentFolder(
       folder,
       path.join(folder, entry.name),
@@ -10223,15 +10221,19 @@ async function collectContentMarkdownFiles(
           `${sourcePath}/`,
           identities,
           identitySalt,
+          skipped,
         ),
       );
       continue;
     }
 
-    if (!entry.isFile() || !isContentSourceMarkdownPath(sourcePath)) continue;
-    const content = readContentMarkdownFileWithoutSymlink(filePath);
-    if (content !== null) {
-      files[sourcePath] = content;
+    if (!isContentSourceMarkdownPath(sourcePath)) continue;
+    const read = entry.isFile()
+      ? readContentMarkdownFileWithoutSymlink(filePath)
+      : "skipped";
+    if (read === "skipped") skipped.push(sourcePath);
+    if (typeof read === "object") {
+      files[sourcePath] = read.content;
       if (identities) {
         const stat = await fs.promises.stat(filePath);
         identities[sourcePath] = createHash("sha256")
@@ -10739,6 +10741,11 @@ async function writeContentFileForRequest(
       folder: contentFilesFolderInfo(updatedGrant),
       folders: contentFilesFoldersInfo(grants),
       files: [written],
+      revisions: {
+        [written]: createHash("sha256")
+          .update(file.content, "utf-8")
+          .digest("hex"),
+      },
       controlResources: await collectLocalControlResources(updatedGrant.path),
     };
   } catch (err) {
@@ -10842,11 +10849,13 @@ async function readContentFilesForRequest(
     const root = await contentReadRoot(grant.path);
     await assertUsableContentFolder(root.folder);
     const identities: Record<string, string> = {};
+    const skipped: string[] = [];
     const sources = await collectContentMarkdownFiles(
       root.folder,
       root.prefix,
       identities,
       grant.id,
+      skipped,
     );
     const revisions = Object.fromEntries(
       Object.entries(sources).map(([filePath, content]) => [
@@ -10862,6 +10871,7 @@ async function readContentFilesForRequest(
       sources,
       revisions,
       identities,
+      skipped,
       controlResources: await collectLocalControlResources(updatedGrant.path),
     };
   } catch (err) {
@@ -12278,7 +12288,7 @@ async function getCodeAgentModelList(
       pushCodeAgentModelOptions(models, {
         engine: "builder",
         engineLabel: "Builder.io",
-        supportedModels: BUILDER_MODEL_CONFIG.supportedModels,
+        supportedModels: await resolveBuilderSupportedModels(),
         configured: true,
       });
     }

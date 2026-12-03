@@ -58,7 +58,7 @@ test("the Pin comment tool opens the Threads panel", async ({ app }) => {
   await expect(page.locator("[data-review-comments-panel]")).toHaveCount(0);
 
   await page
-    .locator('[data-design-bottom-toolbar] button[aria-label="Pin comment"]')
+    .locator('[data-design-bottom-toolbar] button[aria-label="Comment"]')
     .click();
 
   await expect(page.locator("[data-review-comments-panel]")).toBeVisible();
@@ -87,7 +87,7 @@ test("comments toolbar opens an anchored composer", async ({ app }) => {
   await openThreadsPanel(page);
   await expect(page.getByRole("button", { name: "Filter" })).toBeVisible();
   await page
-    .locator('[data-design-bottom-toolbar] button[aria-label="Pin comment"]')
+    .locator('[data-design-bottom-toolbar] button[aria-label="Comment"]')
     .click();
   const target = await app.designRect("deep-button");
   const click = await app.pagePoint(

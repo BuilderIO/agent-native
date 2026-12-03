@@ -130,6 +130,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.summaryExpired":
     "尚未显示摘要。你可以重试，但智能体可能仍在处理中。",
   "onboarding.back": "返回",
+  "onboarding.authSocialSignInLabel": "在主机上配置社交登录",
+  "onboarding.authSocialSignInDescription":
+    "为 Google 登录设置 GOOGLE_SIGN_IN_CLIENT_ID 和 GOOGLE_SIGN_IN_CLIENT_SECRET，或设置 GOOGLE_CLIENT_ID 和 GOOGLE_CLIENT_SECRET。为 GitHub 登录设置 GITHUB_CLIENT_ID 和 GITHUB_CLIENT_SECRET。",
   "onboarding.chooseRole": "选择你的角色",
   "onboarding.customizeRole": "让我们为你定制体验。",
   "onboarding.roleQuestion": "哪一项最符合你的角色？",
@@ -2990,7 +2993,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsModel.t3CodeDialogDescription":
     "你的提及会发送到你电脑上的 T3 Code。你的 Claude Code 和 Codex 登录信息留在那里，此应用永远看不到。",
   "settingsModel.t3CodeDialogStep1":
-    "在 T3 Code 中打开 Settings › Environments，打开这台电脑的菜单，选择 Copy MCP URL。",
+    "在运行智能体的电脑上，打开 T3 Code 的 Settings › Sharing & access，选择 Use in another app (MCP)，再选 Something else…，然后复制 URL。",
   "settingsModel.t3CodeDialogStep2":
     "粘贴到这里。必须开启 T3 Connect，此应用才能连到你的电脑。",
   "settingsModel.t3CodeAddressLabel": "T3 Code 的 MCP 地址",
@@ -3404,8 +3407,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.modelDescription.auto": "使用默认模型",
   "composer.modelDescription.claude-opus-5-5":
     "最强的 Claude 模型，适合复杂工作",
-  "composer.modelDescription.gpt-6-1-sol": "最强的 GPT 模型，适合复杂推理",
-  "composer.modelDescription.gemini-3-1-pro":
+  "composer.modelDescription.gpt-6-2-sol": "最强的 GPT 模型，适合复杂推理",
+  "composer.modelDescription.gemini-4-carbon":
     "最强的 Gemini 模型，适合复杂工作",
   "composer.modelDescription.claude-sonnet-5-5": "速度与能力均衡，适合日常工作",
   "composer.modelDescription.gpt-5-6-terra":
@@ -3414,7 +3417,7 @@ const messages: ToolkitAgentChatTranslation = {
     "最快的 Claude 模型，适合快速任务",
   "composer.modelDescription.gpt-6-luna":
     "快速、低成本的 GPT 模型，适合日常任务",
-  "composer.modelDescription.gemini-3-8-flash":
+  "composer.modelDescription.gemini-4-hydrogen":
     "快速的 Gemini 模型，适合日常任务",
   "composer.modelDescription.gpt-5-4-mini": "小型低成本 GPT 模型",
   "composer.modelDescription.gpt-5-1-codex-mini": "针对编程调优的小型 GPT 模型",
@@ -3754,6 +3757,47 @@ const messages: ToolkitAgentChatTranslation = {
   "filters.menu.remove": "移除",
   "filters.menu.duplicate": "创建副本",
   "filters.menu.none": "没有筛选条件。",
+  "settingsShell.appGroup.connectToYourAgent": "连接到你的代理",
+  "settingsShell.appGroup.connectToYourAgentDescription":
+    "显示一键提示词，以便从 Claude、ChatGPT、Codex、Cursor 或 CLI 代理打开并操作此应用。",
+  "settingsShell.appGroup.googleBrokerRevoke": "撤销",
+  "settingsShell.appGroup.googleBrokerAccount": "选择 Google 账号",
+  "settingsShell.appGroup.googleBrokerAllow": "允许列出 ID",
+  "settingsShell.appGroup.googleBroker": "跨应用访问 Google",
+  "settingsShell.appGroup.googleBrokerDescription":
+    "允许已获批准的应用通过 Dispatch 使用 Google 服务。",
+  "settingsShell.appGroup.googleSuiteConnect": "只需连接一次 Google",
+  "settingsShell.appGroup.googleSuiteConnectDescription":
+    "连接 Gmail 或日历时会同时请求两项权限，同一个 Google 账号即可在邮件和日历中使用，无需再次登录。",
+  "googleServices.ready": "已就绪",
+  "googleServices.allow": "允许",
+  "googleServices.reconnect": "重新连接",
+  "googleServices.retry": "重试",
+  "googleServices.loadFailed": "无法检查 Google 访问权限。",
+  "connectAgent.pillLabel": "连接到你的代理",
+  "connectAgent.copiedLabel": "已复制提示词",
+  "connectAgent.copyFailed": "无法复制提示词",
+  "connectAgent.menuItem": "连接到你的代理",
+  "connectAgent.copiedToast":
+    "已复制提示词 — 粘贴到 Claude、ChatGPT、Codex 或你的代理中",
+  "connectAgent.pillAriaLabel": "复制提示词以将此应用连接到你的代理",
+  "approvalsTab.noApprovals": "无需批准",
+  "approvalsTab.askBeforeRowChanges": "代理更改数据行前先询问",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "代理在更改集合中的数据行之前会先询问你。",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "“无需批准”已开启，因此代理不会询问。",
+  "notifications.title": "通知",
+  "notifications.markAllRead": "全部标为已读",
+  "notifications.empty": "暂无通知。",
+  "notifications.browserPrompt": "有新通知时弹出系统提醒。",
+  "notifications.enableBrowser": "启用",
+  "notifications.dismiss": "关闭通知",
+  "notifications.unread_one": "{{count}} 条未读",
+  "notifications.unread_other": "{{count}} 条未读",
+  "notifications.severity.info": "信息",
+  "notifications.severity.warning": "警告",
+  "notifications.severity.critical": "严重",
 };
 
 export default messages;

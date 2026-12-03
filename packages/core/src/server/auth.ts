@@ -3573,6 +3573,7 @@ function applyCorsHeaders(
   const mcpEmbedCorsRequest =
     isMcpEmbedCorsOrigin(origin) &&
     (requestHasEmbedAuthMarker(event) ||
+      requestedHeaders.includes("authorization") ||
       requestedHeaders.includes(EMBED_TARGET_HEADER.toLowerCase()) ||
       requestedHeaders.includes(EMBED_TRANSPLANT_HEADER) ||
       Boolean(getHeader(event, EMBED_TARGET_HEADER)) ||
@@ -4622,6 +4623,7 @@ function createAuthGuardFn(
       p === "/_agent-native/mcp/connect/device/start" ||
       p === "/_agent-native/mcp/connect/device/poll" ||
       p === "/_agent-native/mcp/connect/identity" ||
+      p === "/_agent-native/mcp/connect/llms.txt" ||
       p === "/_agent-native/mcp/oauth/authorize" ||
       p === "/_agent-native/mcp/oauth/token" ||
       p === "/_agent-native/mcp/oauth/register" ||
@@ -4629,6 +4631,7 @@ function createAuthGuardFn(
       p === `${MCP_PUBLIC_ROUTE_PREFIX}/connect/device/start` ||
       p === `${MCP_PUBLIC_ROUTE_PREFIX}/connect/device/poll` ||
       p === `${MCP_PUBLIC_ROUTE_PREFIX}/connect/identity` ||
+      p === `${MCP_PUBLIC_ROUTE_PREFIX}/connect/llms.txt` ||
       p === `${MCP_PUBLIC_ROUTE_PREFIX}/oauth/authorize` ||
       p === `${MCP_PUBLIC_ROUTE_PREFIX}/oauth/token` ||
       p === `${MCP_PUBLIC_ROUTE_PREFIX}/oauth/register`

@@ -443,8 +443,6 @@ const WEBHOOK_URL_RE =
   /https?:\/\/(?:hooks\.slack\.com\/services\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+|(?:canary\.|ptb\.)?discord(?:app)?\.com\/api\/webhooks\/\d+\/[A-Za-z0-9_-]+|[A-Za-z0-9.-]+\.webhook\.office\.com\/[^\s"'<>]+|hooks\.zapier\.com\/hooks\/[^\s"'<>]+|maker\.ifttt\.com\/use\/[A-Za-z0-9_-]+)/gi;
 const BEARER_RE = /\b(bearer)[ \t]+[A-Za-z0-9._~+/=-]+/gi;
 const BASIC_RE = /\b(basic)[ \t]+([A-Za-z0-9+/]{8,}={0,2})/gi;
-// A prefix that names a provider, then the key. The eyJ pattern caps its first
-// segment: a run of `eyJ-eyJ-...` restarts at every `eyJ` and scans to the end.
 const PROVIDER_KEY_RE = new RegExp(
   [
     String.raw`\b(?:AKIA|ASIA)[A-Z0-9]{16,}`,
@@ -461,10 +459,66 @@ const PROVIDER_KEY_RE = new RegExp(
     String.raw`\bpat-[A-Za-z0-9_-]+`,
     String.raw`\bnpm_[A-Za-z0-9_-]+`,
     String.raw`\bbpk-[A-Za-z0-9-]{8,}`,
-    String.raw`\beyJ[A-Za-z0-9_-]{4,1024}\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+`,
   ].join("|"),
   "g",
 );
+
+function isWordCharacter(code: number): boolean {
+  return (
+    (code >= 48 && code <= 57) ||
+    (code >= 65 && code <= 90) ||
+    (code >= 97 && code <= 122) ||
+    code === 95
+  );
+}
+
+function isBase64UrlCharacter(code: number): boolean {
+  return isWordCharacter(code) || code === 45;
+}
+
+function redactJwts(text: string, placeholder: string): string {
+  const len = text.length;
+  let out = "";
+  let copied = 0;
+  let cursor = 0;
+  while (cursor < len) {
+    const start = text.indexOf("eyJ", cursor);
+    if (start === -1) break;
+    if (start > 0 && isWordCharacter(text.charCodeAt(start - 1))) {
+      cursor = start + 3;
+      continue;
+    }
+    const seg1Start = start + 3;
+    let p = seg1Start;
+    while (p < len && isBase64UrlCharacter(text.charCodeAt(p))) p += 1;
+    if (p >= len || text.charCodeAt(p) !== 46) {
+      cursor = p;
+      continue;
+    }
+    if (p - seg1Start < 4) {
+      cursor = p + 1;
+      continue;
+    }
+    const seg2Start = p + 1;
+    let q = seg2Start;
+    while (q < len && isBase64UrlCharacter(text.charCodeAt(q))) q += 1;
+    if (q === seg2Start || q >= len || text.charCodeAt(q) !== 46) {
+      cursor = p + 1;
+      continue;
+    }
+    const seg3Start = q + 1;
+    let r = seg3Start;
+    while (r < len && isBase64UrlCharacter(text.charCodeAt(r))) r += 1;
+    if (r === seg3Start) {
+      cursor = p + 1;
+      continue;
+    }
+    out += text.slice(copied, start) + placeholder;
+    copied = r;
+    cursor = r;
+  }
+  return copied === 0 ? text : out + text.slice(copied);
+}
 
 function redactSchemes(text: string, placeholder: string): string {
   return text
@@ -596,6 +650,7 @@ export function redactSecretsInText(
     .replace(WEBHOOK_URL_RE, replacement);
   out = redactAssignments(out, placeholder, names);
   out = redactSchemes(out, placeholder).replace(PROVIDER_KEY_RE, replacement);
+  out = redactJwts(out, placeholder);
   out = redactUserinfo(out, placeholder);
   return tail ? redactTail(out, placeholder, tail === "truncated") : out;
 }

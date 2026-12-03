@@ -16,6 +16,7 @@ type FileStorageSetupPopoverCommonProps = {
   onOpenChange: (open: boolean, reason?: FileStorageSetupCloseReason) => void;
   onConnected?: () => void;
   anchorRef?: RefObject<HTMLElement | null>;
+  side?: "top" | "left";
 };
 
 export type FileStorageSetupCloseReason = "dismiss" | "setup" | "connected";
@@ -36,7 +37,7 @@ type VirtualPopoverAnchor =
 
 /** Show storage setup only from an upload attempt, anchored to that control. */
 export function FileStorageSetupPopover(props: FileStorageSetupPopoverProps) {
-  const { open, onOpenChange, onConnected, anchorRef } = props;
+  const { open, onOpenChange, onConnected, anchorRef, side } = props;
   const status = props.status ?? "missing";
   const onRetry = props.status === "unavailable" ? props.onRetry : undefined;
   const t = useT();
@@ -64,9 +65,11 @@ export function FileStorageSetupPopover(props: FileStorageSetupPopoverProps) {
 
   const title = t("onboarding.fileStorage.title");
   const description = t("onboarding.fileStorage.description");
-  // ponytail: wide home composers open left; add an explicit placement prop if a wide sidebar needs another side.
   const useLeftSide =
-    open && (anchorRef?.current?.getBoundingClientRect().width ?? 0) >= 500;
+    side === "left" ||
+    (!side &&
+      open &&
+      (anchorRef?.current?.getBoundingClientRect().width ?? 0) >= 500);
 
   return (
     <Popover

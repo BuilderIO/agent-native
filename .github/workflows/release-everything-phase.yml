@@ -896,7 +896,7 @@ jobs:
 
               // The returned reader resolves undefined when a transient failure
               // left it unread.
-              function toleratingBriefFailures(label, read) {
+              function toleratingBriefFailures(label, read, isBrief = isTransientDispatchFailure) {
                 let failingSince = null;
                 return async (...args) => {
                   try {
@@ -904,7 +904,7 @@ jobs:
                     failingSince = null;
                     return result;
                   } catch (error) {
-                    if (!isTransientDispatchFailure(error)) throw error;
+                    if (!isBrief(error, ...args)) throw error;
                     failingSince ??= Date.now();
                     if (Date.now() - failingSince >= maxReadFailureMs) {
                       throw new Error(
@@ -926,9 +926,20 @@ jobs:
                   pull_number: pr.number,
                 })).data,
               );
+              const readMergeRunIds = new Set();
               const readMergeRun = toleratingBriefFailures(
                 `the merge run for stable release PR #${pr.number}`,
-                (runId) => getRun(runId),
+                async (runId) => {
+                  const run = await getRun(runId);
+                  readMergeRunIds.add(runId);
+                  return run;
+                },
+                // GitHub can answer 404 for a run it has just returned from a
+                // dispatch; once the run has been read, a 404 means it is gone.
+                (error, runId) =>
+                  isTransientDispatchFailure(error) ||
+                  ((error?.status ?? error?.response?.status) === 404 &&
+                    !readMergeRunIds.has(runId)),
               );
               const mergeRuns = new Map();
 

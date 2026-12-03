@@ -139,6 +139,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.summaryExpired":
     "まだ要約が表示されていません。再試行できますが、エージェントが処理中の可能性があります。",
   "onboarding.back": "戻る",
+  "onboarding.authSocialSignInLabel": "ホストでソーシャルサインインを設定する",
+  "onboarding.authSocialSignInDescription":
+    "Google サインインには、GOOGLE_SIGN_IN_CLIENT_ID と GOOGLE_SIGN_IN_CLIENT_SECRET、または GOOGLE_CLIENT_ID と GOOGLE_CLIENT_SECRET を設定してください。GitHub サインインには、GITHUB_CLIENT_ID と GITHUB_CLIENT_SECRET を設定してください。",
   "onboarding.chooseRole": "役割を選択",
   "onboarding.customizeRole": "あなた向けにカスタマイズしましょう。",
   "onboarding.roleQuestion": "あなたの役割に最も当てはまるものは？",
@@ -3284,7 +3287,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsModel.t3CodeDialogDescription":
     "メンションはあなたのコンピューター上の T3 Code に送られます。Claude Code と Codex のサインイン情報はそこに残り、このアプリからは見えません。",
   "settingsModel.t3CodeDialogStep1":
-    "T3 Code で Settings › Environments を開き、このコンピューターのメニューから Copy MCP URL を選びます。",
+    "エージェントを動かすコンピューターの T3 Code で Settings › Sharing & access を開き、Use in another app (MCP)、Something else… の順に選んで URL をコピーします。",
   "settingsModel.t3CodeDialogStep2":
     "ここに貼り付けます。このアプリがコンピューターに届くよう、T3 Connect をオンにしておく必要があります。",
   "settingsModel.t3CodeAddressLabel": "T3 Code の MCP URL",
@@ -3734,9 +3737,9 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.modelDescription.auto": "デフォルトのモデルを使用",
   "composer.modelDescription.claude-opus-5-5":
     "複雑な作業に最も高性能な Claude モデル",
-  "composer.modelDescription.gpt-6-1-sol":
+  "composer.modelDescription.gpt-6-2-sol":
     "複雑な推論に最も高性能な GPT モデル",
-  "composer.modelDescription.gemini-3-1-pro":
+  "composer.modelDescription.gemini-4-carbon":
     "複雑な作業に最も高性能な Gemini モデル",
   "composer.modelDescription.claude-sonnet-5-5":
     "日常の作業に速度と性能のバランスが取れたモデル",
@@ -3746,7 +3749,7 @@ const messages: ToolkitAgentChatTranslation = {
     "短いタスク向けの最速の Claude モデル",
   "composer.modelDescription.gpt-6-luna":
     "日常タスク向けの高速で低コストな GPT モデル",
-  "composer.modelDescription.gemini-3-8-flash":
+  "composer.modelDescription.gemini-4-hydrogen":
     "日常タスク向けの高速な Gemini モデル",
   "composer.modelDescription.gpt-5-4-mini": "小型で低コストな GPT モデル",
   "composer.modelDescription.gpt-5-1-codex-mini":
@@ -4100,6 +4103,49 @@ const messages: ToolkitAgentChatTranslation = {
   "filters.menu.remove": "削除",
   "filters.menu.duplicate": "複製",
   "filters.menu.none": "フィルターはありません。",
+  "settingsShell.appGroup.connectToYourAgent": "エージェントに接続",
+  "settingsShell.appGroup.connectToYourAgentDescription":
+    "Claude、ChatGPT、Codex、Cursor、CLI エージェントからこのアプリを開いて操作するためのワンクリックプロンプトを表示します。",
+  "settingsShell.appGroup.googleBrokerRevoke": "取り消す",
+  "settingsShell.appGroup.googleBrokerAccount": "Google アカウントを選択",
+  "settingsShell.appGroup.googleBrokerAllow": "ID の一覧表示を許可",
+  "settingsShell.appGroup.googleBroker": "アプリ間の Google アクセス",
+  "settingsShell.appGroup.googleBrokerDescription":
+    "承認済みアプリが Dispatch 経由で Google サービスを使用できるようにします。",
+  "settingsShell.appGroup.googleSuiteConnect": "Googleを一度だけ接続",
+  "settingsShell.appGroup.googleSuiteConnectDescription":
+    "GmailまたはカレンダーをつなぐとMailとカレンダーの両方の権限をまとめて確認するため、同じGoogleアカウントで再ログインなしに両方を使えます。",
+  "googleServices.ready": "利用可能",
+  "googleServices.allow": "許可",
+  "googleServices.reconnect": "再接続",
+  "googleServices.retry": "再試行",
+  "googleServices.loadFailed": "Googleのアクセス状況を確認できませんでした。",
+  "connectAgent.pillLabel": "エージェントに接続",
+  "connectAgent.copiedLabel": "プロンプトをコピーしました",
+  "connectAgent.copyFailed": "プロンプトをコピーできませんでした",
+  "connectAgent.menuItem": "エージェントに接続",
+  "connectAgent.copiedToast":
+    "プロンプトをコピーしました — Claude、ChatGPT、Codex、またはエージェントに貼り付けてください",
+  "connectAgent.pillAriaLabel":
+    "このアプリをエージェントに接続するプロンプトをコピー",
+  "approvalsTab.noApprovals": "承認なし",
+  "approvalsTab.askBeforeRowChanges": "エージェントが行を変更する前に確認する",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "エージェントはコレクションの行を変更する前に確認します。",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "「承認なし」がオンのため、エージェントは確認しません。",
+  "notifications.title": "通知",
+  "notifications.markAllRead": "すべて既読にする",
+  "notifications.empty": "通知はまだありません。",
+  "notifications.browserPrompt":
+    "新しい通知をシステムのポップアップで受け取ります。",
+  "notifications.enableBrowser": "有効にする",
+  "notifications.dismiss": "通知を閉じる",
+  "notifications.unread_one": "未読 {{count}} 件",
+  "notifications.unread_other": "未読 {{count}} 件",
+  "notifications.severity.info": "情報",
+  "notifications.severity.warning": "警告",
+  "notifications.severity.critical": "重大",
 };
 
 export default messages;

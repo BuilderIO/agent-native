@@ -78,6 +78,7 @@ npx @agent-native/actions mcp
 Call actions programmatically in scripts, cron jobs, workers, or tests:
 
 ```ts
+// seed.ts
 import { createActions } from "@agent-native/actions";
 import createTodo from "./actions/create-todo";
 
@@ -88,6 +89,28 @@ const actions = createActions({
 const todo = await actions.call("create-todo", { title: "Ship docs" });
 ```
 
+### Run TypeScript Files {#run-typescript}
+
+The CLI and the `stdio` MCP server load `actions/*.ts` themselves. Your own files, such as `seed.ts` above or a server, need a TypeScript runner. These examples use ES module imports without file extensions and top-level `await`, so make the project an ES module (`npm init -y` writes `"type": "commonjs"`) and run them with [tsx](https://tsx.is):
+
+```bash
+npm pkg set type=module
+pnpm add -D tsx
+npx tsx seed.ts
+```
+
+Plain `node seed.ts` fails with `ERR_MODULE_NOT_FOUND`: Node's built-in TypeScript support needs file extensions on relative imports, and `.generated/actions.ts` leaves them off.
+
+### Regenerate After Adding an Action {#generate}
+
+With no dev server, nothing watches `actions/`. The CLI and `stdio` MCP scan it on every run, so a new action works there at once. Code that imports `.generated/actions`, such as a server or the `AppActions` type, sees it only after you regenerate:
+
+```bash
+npx @agent-native/actions generate
+```
+
+Run it after you add, rename, or remove an action, and before a production build.
+
 ## Server Adapters {#servers}
 
 Every registry exposes:
@@ -95,6 +118,7 @@ Every registry exposes:
 - `actions.handler` — combined Web Fetch handler serving `/actions/:name` and `/mcp`
 - `actions.fetchHandler` / `actions.mcpHandler` — separate handlers when HTTP and MCP need distinct mounts or auth middleware
 - `toNodeHandler(actions.handler)` — adapter for Node `IncomingMessage` / `ServerResponse` servers
+- `actions.createHandler(options)` — the combined handler with your own `basePath`, MCP auth, or MCP allowlist
 
 ### Hono / Cloudflare Workers / Bun
 
@@ -110,6 +134,14 @@ app.all("/api/agent-native/*", (c) =>
 );
 
 export default app;
+```
+
+Workers and Bun serve the default export. On Node, `export default app` starts nothing, so add `@hono/node-server` (`pnpm add @hono/node-server`) and serve the app yourself:
+
+```ts
+import { serve } from "@hono/node-server";
+
+serve({ fetch: app.fetch, port: 3000 });
 ```
 
 ### Express
@@ -134,6 +166,32 @@ const fastify = Fastify();
 const handler = toNodeHandler(actions.handler);
 
 fastify.all("/api/agent-native/*", (req, reply) => handler(req.raw, reply.raw));
+```
+
+## Production {#production}
+
+Bundle the server before you deploy it. A bundler resolves the extensionless imports in your own files and `.generated/actions.ts` and leaves packages in `node_modules` alone. For a Node server in `server.ts`, with esbuild:
+
+```bash
+npx @agent-native/actions generate
+npx esbuild server.ts --bundle --platform=node --format=esm --packages=external --outfile=dist/server.mjs
+NODE_ENV=production node dist/server.mjs
+```
+
+Until you add auth, every action and the MCP endpoint answer anyone who can reach the server:
+
+- Resolve the caller in `actions/context.ts` and check it in each action's `authorize` ([Auth & Migration](/docs/actions-package-auth-migration#auth-context)).
+- Mount a handler built with `actions.createHandler()` in place of `actions.handler`, so only MCP clients you accept can list and call the actions you choose:
+
+```ts
+const handler = actions.createHandler({
+  mcp: {
+    authenticate: async (request) => verifyBearerToken(request),
+    include: ["list-todos", "create-todo"],
+  },
+});
+
+app.all("/api/agent-native/*", (c) => handler(c.req.raw, { platform: c.env }));
 ```
 
 ## Vanilla Client (`@agent-native/actions/client`) {#vanilla-client}

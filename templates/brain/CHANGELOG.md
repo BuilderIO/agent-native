@@ -3,6 +3,12 @@
 All notable user-facing changes to Agent-Native Brain are documented here. Open it any
 time from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-11-29
+
+### Added
+
+- List Google Drive file IDs in agent chat using a Google account you shared from Dispatch.
+
 ## 2026-11-26
 
 ### Added

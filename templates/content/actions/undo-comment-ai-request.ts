@@ -29,6 +29,7 @@ export default defineAction({
   schema: z.object({
     requestId: z.string().min(1).describe("The comment AI request to undo"),
   }),
+  mcpTool: "search",
   run: async ({ requestId }, ctx) => {
     const request = await loadCommentAiRequest(requestId);
     const serialized = serializeCommentAiRequest(request);

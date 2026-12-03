@@ -3,19 +3,14 @@ import type { ComponentPropsWithoutRef } from "react";
 
 import { cn } from "../../utils.js";
 import { IconButton } from "./button.js";
+import { InspectorSelectPopup } from "./inspector.js";
 import {
   Popover,
   PopoverPopup,
   PopoverTitle,
   PopoverTrigger,
 } from "./popover.js";
-import {
-  Select,
-  SelectItem,
-  SelectPopup,
-  SelectTrigger,
-  SelectValue,
-} from "./select.js";
+import { Select, SelectItem, SelectTrigger, SelectValue } from "./select.js";
 
 const horizontal = ["left", "right", "left-right", "center", "scale"] as const;
 const vertical = ["top", "bottom", "top-bottom", "center", "scale"] as const;
@@ -141,13 +136,13 @@ function AxisSelect<Mode extends Horizontal | Vertical>({
       <SelectTrigger variant="soft">
         <SelectValue placeholder={labels.mixed} />
       </SelectTrigger>
-      <SelectPopup>
+      <InspectorSelectPopup>
         {items.map((item) => (
           <SelectItem key={item.value} value={item.value}>
             {item.label}
           </SelectItem>
         ))}
-      </SelectPopup>
+      </InspectorSelectPopup>
     </Select>
   );
 }

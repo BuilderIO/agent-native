@@ -5815,7 +5815,9 @@ export function createAgentNativeChatRuntime(
       let state = messageStates.get(stateKey);
       if (!state) {
         state = {
-          messageId: createRuntimeId("message"),
+          messageId: context.turnId
+            ? `message-${context.turnId}`
+            : createRuntimeId("message"),
           message: {
             content: [],
             started: false,

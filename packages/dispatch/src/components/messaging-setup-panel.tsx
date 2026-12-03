@@ -170,7 +170,7 @@ function ConnectionStatus({
       />
     );
   }
-  if (enabled) {
+  if (enabled && configured) {
     return <StatusPill tone="success" label="Connected" />;
   }
   if (configured) {
@@ -384,6 +384,7 @@ export function MessagingSetupPanel() {
         ? testManagedIntegrationInstallation(installation.id)
         : disconnectManagedIntegrationInstallation(installation.id));
       setInstallations(await listManagedIntegrationInstallations("slack"));
+      setStatuses(await listIntegrationStatuses());
       toast.success(
         action === "test"
           ? t("messaging.managed.connectionChecked")
@@ -479,8 +480,11 @@ export function MessagingSetupPanel() {
             );
           const configured = !!status?.configured || managedWorkspaceConnected;
           const enabled = !!status?.enabled;
+          const botTokenRevoked = status?.details?.botTokenHealth === "revoked";
+          const sharedBotTokenRejected =
+            botTokenRevoked && status.details?.botTokenShared === true;
           const legacyBotTokenRejected =
-            status?.details?.botTokenHealth === "revoked";
+            botTokenRevoked && !sharedBotTokenRejected;
           const botTokenRejected =
             legacyBotTokenRejected && !managedWorkspaceConnected;
           const botTokenError =
@@ -494,12 +498,15 @@ export function MessagingSetupPanel() {
           const legacyEnvKeys = envKeys.filter(
             (envKey) => envKey.key === "SLACK_BOT_TOKEN",
           );
+          const credentialSaved = (key: string) =>
+            Boolean(envStatusByKey.get(key)?.configured) &&
+            !(sharedBotTokenRejected && key === "SLACK_BOT_TOKEN");
           const missingRequiredCredentials = hasMissingRequiredCredentials(
             envKeys,
             (key) => Boolean(envStatusByKey.get(key)?.configured),
           );
-          const configuredCredentialCount = envKeys.filter(
-            (envKey) => envStatusByKey.get(envKey.key)?.configured,
+          const configuredCredentialCount = envKeys.filter((envKey) =>
+            credentialSaved(envKey.key),
           ).length;
           const credentialSummary = envLoading
             ? "Checking saved credentials"
@@ -542,7 +549,7 @@ export function MessagingSetupPanel() {
                       <p className="text-sm font-medium text-foreground">
                         {botTokenRejected
                           ? t("messaging.slackBotToken.rejectedTitle")
-                          : enabled
+                          : enabled && configured
                             ? "Messages are flowing"
                             : configured
                               ? "Ready to connect"
@@ -963,9 +970,22 @@ export function MessagingSetupPanel() {
                             <p className="text-xs text-muted-foreground">
                               {legacyEnvKeys[0]?.helpText}
                             </p>
+                            {sharedBotTokenRejected ? (
+                              <p className="text-xs text-muted-foreground">
+                                {botTokenError
+                                  ? `${t(
+                                      "messaging.slackBotToken.rejectedReason",
+                                      {
+                                        code: botTokenError,
+                                      },
+                                    )} `
+                                  : null}
+                                {t("messaging.slackBotToken.sharedRejected")}
+                              </p>
+                            ) : null}
                             {legacyEnvKeys.map((envKey) => {
                               const envStatus = envStatusByKey.get(envKey.key);
-                              const isConfigured = !!envStatus?.configured;
+                              const isConfigured = credentialSaved(envKey.key);
                               const helpText =
                                 envKey.helpText ?? envStatus?.helpText;
                               const label =
@@ -1018,8 +1038,7 @@ export function MessagingSetupPanel() {
                               );
                             })}
                             {legacyEnvKeys.some(
-                              (envKey) =>
-                                !envStatusByKey.get(envKey.key)?.configured,
+                              (envKey) => !credentialSaved(envKey.key),
                             ) ? (
                               <>
                                 {credentialScope.canChoose &&

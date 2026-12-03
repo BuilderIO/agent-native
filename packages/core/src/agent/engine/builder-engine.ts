@@ -12,7 +12,6 @@ import {
   isPersonalRunBuilderLookup,
   resolveBuilderGatewayCredentialsDetailed,
   resolvePersonalRunBuilderOrgId,
-  getBuilderGatewayBaseUrl,
   recordBuilderGatewayAuthFailure,
   type BuilderGatewayLane,
 } from "../../server/credential-provider.js";
@@ -31,6 +30,10 @@ import {
   clearBuilderCreditLimitNotice,
   sendBuilderCreditLimitNotice,
 } from "../../usage/builder-credit-notice.js";
+import {
+  getBuilderGatewayBaseUrl,
+  getCachedBuilderSupportedModels,
+} from "../builder-gateway-models.js";
 import { isInBackgroundFunctionRuntime } from "../durable-background.js";
 import { BUILDER_MODEL_CONFIG } from "../model-config.js";
 import { getBuilderGatewayRequestHeaders } from "./builder-gateway-headers.js";
@@ -52,6 +55,7 @@ import {
   isContextOverflowMessage,
   isCreditsLimitErrorCode,
   isGenericInternalServerErrorMessage,
+  isInvalidAttachmentProviderMessage,
   isProviderConnectionErrorMessage,
   isRejectedRequestErrorCode,
   PROVIDER_TRANSIENT_REJECTION_ERROR_CODE,
@@ -98,8 +102,6 @@ export const BUILDER_CAPABILITIES: EngineCapabilities = {
   computerUse: false,
   parallelToolCalls: true,
 };
-
-export const BUILDER_SUPPORTED_MODELS = BUILDER_MODEL_CONFIG.supportedModels;
 
 const BUILDER_RECONNECT_MESSAGE =
   "Builder authentication failed. Sign in to Builder.io again in Settings (free tier available).";
@@ -204,7 +206,10 @@ class BuilderEngine implements AgentEngine {
   readonly name = "builder";
   readonly label = "Builder.io Gateway";
   readonly defaultModel = BUILDER_DEFAULT_MODEL;
-  readonly supportedModels = BUILDER_SUPPORTED_MODELS;
+  get supportedModels(): readonly string[] {
+    return getCachedBuilderSupportedModels();
+  }
+  readonly keepsUnlistedModels = BUILDER_MODEL_CONFIG.keepsUnlistedModels;
   readonly capabilities = BUILDER_CAPABILITIES;
   readonly supportsPrivateContent = true;
 
@@ -783,6 +788,7 @@ interface GatewayErrorStopDetails {
   statusCode?: number;
   providerRetryable?: boolean;
   retryAfterMs?: number;
+  requestId?: string;
 }
 
 const RETRYABLE_GATEWAY_STATUSES = new Set([408, 429, 500, 502, 503, 504, 529]);
@@ -868,6 +874,9 @@ function gatewayErrorStop(
         }),
     ...(isContextOverflowMessage(error) || isContextOverflowCode(errorCode)
       ? { contextOverflow: true }
+      : {}),
+    ...(isInvalidAttachmentProviderMessage(error)
+      ? { attachmentRejection: true }
       : {}),
     ...(requestShape ? { requestShape } : {}),
     ...retry,
@@ -1436,10 +1445,21 @@ async function* parseJsonlStream(
               providerRetryable: true,
             });
           } else if (reason === "invalid_request") {
+            const messageFields: unknown[] = [
+              event.error,
+              event.message,
+              event.detail,
+            ];
             const errMsg =
-              event.error ||
-              event.message ||
-              "Builder gateway rejected the request as malformed.";
+              messageFields.find(
+                (value): value is string =>
+                  typeof value === "string" && value.length > 0,
+              ) ??
+              (messageFields.some(
+                (value) => value != null && typeof value !== "string",
+              )
+                ? "Builder gateway returned an invalid error detail."
+                : "Builder gateway rejected the request as malformed.");
             const gatewayErrCode =
               typeof event.errorCode === "string"
                 ? event.errorCode
@@ -1475,6 +1495,7 @@ async function* parseJsonlStream(
               providerRetryable:
                 gatewayErrCode !== undefined &&
                 errCode === BUILDER_GATEWAY_INTERNAL_ERROR_CODE,
+              ...(gatewayRequestId ? { requestId: gatewayRequestId } : {}),
               ...(isCreditsLimitErrorCode(errCode)
                 ? { upgradeUrl: await buildUpgradeUrl() }
                 : {}),

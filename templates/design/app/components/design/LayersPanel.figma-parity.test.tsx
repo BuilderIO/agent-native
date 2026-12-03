@@ -372,3 +372,70 @@ describe("LayersPanel collapse all", () => {
     ).toBe(true);
   });
 });
+
+describe("LayersPanel drag autoscroll", () => {
+  it("continues between rows and stops when the drag leaves the scroll container", async () => {
+    const { host } = await renderPanel({
+      layers: [
+        { id: "first", name: "First", type: "element" },
+        { id: "second", name: "Second", type: "element" },
+      ],
+      onMoveLayer: vi.fn(),
+    });
+    const first = rowButton(host, "first");
+    const second = rowButton(host, "second");
+    const scroller = first.closest('[role="tree"]')?.parentElement;
+    if (!scroller) throw new Error("Missing Layers scroller");
+    vi.spyOn(scroller, "getBoundingClientRect").mockReturnValue(
+      new DOMRect(0, 0, 240, 400),
+    );
+    const dataTransfer = new DataTransfer();
+    const drag = (
+      target: HTMLElement,
+      type: string,
+      relatedTarget: HTMLElement | null = null,
+    ) =>
+      target.dispatchEvent(
+        Object.assign(
+          new MouseEvent(type, {
+            bubbles: true,
+            cancelable: true,
+            clientY: 395,
+            relatedTarget,
+          }),
+          { dataTransfer },
+        ),
+      );
+
+    vi.useFakeTimers({
+      toFake: ["requestAnimationFrame", "cancelAnimationFrame"],
+    });
+    try {
+      await act(async () => {
+        drag(first, "dragstart");
+        drag(first, "dragover");
+        vi.advanceTimersToNextFrame();
+      });
+      const started = scroller.scrollTop;
+      expect(started).toBeGreaterThan(0);
+
+      await act(async () => {
+        drag(first, "dragleave", second);
+        vi.advanceTimersToNextFrame();
+      });
+      const stillScrolling = scroller.scrollTop;
+      expect(stillScrolling).toBeGreaterThan(started);
+
+      await act(async () => {
+        drag(second, "dragleave", host);
+        vi.advanceTimersToNextFrame();
+      });
+      expect(scroller.scrollTop).toBe(stillScrolling);
+    } finally {
+      await act(async () => {
+        drag(first, "dragend");
+      });
+      vi.useRealTimers();
+    }
+  });
+});

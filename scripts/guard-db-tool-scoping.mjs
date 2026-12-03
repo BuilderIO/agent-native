@@ -46,10 +46,16 @@ const INTENTIONAL_RAW_DB_DENYLIST = {
     "page-to-image links; the private image route checks the page's access before using one",
   "content:content_analytics_chart_citations":
     "page-to-dashboard links; list-analytics-chart-citations checks each page's access and saved body before returning it",
+  "content:content_page_links":
+    "page-to-page links; list-backlinks checks each linking page's access before returning it",
+  "content:content_page_names":
+    "file names and aliases an imported page answers to; import-content checks each matching page's access before linking to it",
   "content:content_webhook_deliveries":
     "webhook delivery outbox sent by the Content webhook sweep; list-content-webhooks shows delivery status to admins",
   "content:content_column_fill_cells":
     "each row's progress in a column fill; the fill actions read and change it only through the fill, which they check belongs to the caller",
+  "content:content_rule_runs":
+    "each collection rule's receipts; the rule actions read them for the collection's editors, and only the rule runner changes them",
   "content:content_page_checks":
     "checks a page holds; the check actions read them for the page's commenters and change them for its editors",
   "content:content_page_check_results":

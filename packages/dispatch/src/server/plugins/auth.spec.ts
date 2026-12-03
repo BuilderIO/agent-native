@@ -42,7 +42,11 @@ describe("dispatchAuthPlugin", () => {
     expect(mocks.createAuthPlugin).toHaveBeenCalledWith(
       expect.objectContaining({
         googleOnly: true,
-        publicPaths: [...publicPaths, "/_agent-native/private-icons"],
+        publicPaths: [
+          ...publicPaths,
+          "/_agent-native/private-icons",
+          "/_agent-native/a2a-google",
+        ],
         workspaceAppPublicPaths: ["/"],
       }),
     );

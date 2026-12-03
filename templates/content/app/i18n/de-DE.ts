@@ -422,6 +422,8 @@ const database = {
   checksOnly: "Nur Prüfungen",
   pushed: "Übertragen",
   ready: "Bereit",
+  openFullScreen: "Im Vollbild öffnen",
+  closeFullScreen: "Vollbild schließen",
   openAsFullPage: "Als vollständige Seite öffnen",
   pick: "und auswählen",
   addAStatusSelectMultiSelectOrCheckboxPropertyToGroup:
@@ -822,6 +824,8 @@ const editor = {
   syncedPageSourceUnreadable:
     "Es konnte nicht geprüft werden, woher diese Seite stammt.",
   syncedPageCheckAgain: "Erneut versuchen",
+  localFileMissing:
+    "Datei nicht mehr verfügbar. Sie wurde auf dem Datenträger verschoben oder gelöscht, daher kann diese Seite nicht bearbeitet werden.",
   textColor: "Textfarbe",
   resizeColumns: "Spaltenbreite ändern",
   backgroundColor: "Hintergrundfarbe",
@@ -1178,6 +1182,8 @@ const editor = {
     noMatchingPropertyTypes: "Keine passenden Immobilientypen",
     typeChangeUnavailable:
       "Der Eigenschaftstyp kann zum Schutz bestehender Werte nicht geändert werden.",
+    propertyChangedElsewhere:
+      "Diese Eigenschaft wurde an anderer Stelle geändert, daher wurde deine Änderung nicht gespeichert. Jetzt werden ihre neuesten Einstellungen angezeigt.",
     notMappedToBuilder: "Nicht dem Builder zugeordnet.",
     onlyBlocksPropertyWarning:
       "Dies ist die einzige Blockeigenschaft, die in diesem Objekttyp vorhanden ist. Dadurch wird der Hauptinhalt (Body) für alle Objekte dieses Typs gelöscht.",
@@ -1284,6 +1290,13 @@ const editor = {
     collapsibleBlockDescription: "Zusammenklappbarer Block",
     database: "Sammlung",
     databaseDescription: "Inline-Sammlung auf dieser Seite",
+    linkedView: "Verknüpfte Ansicht einer Sammlung",
+    linkedViewDescription:
+      "Eine vorhandene Sammlung hier mit eigenen Tabs zeigen",
+    linkedViewSearch: "Sammlungen suchen…",
+    linkedViewLoading: "Sammlungen werden geladen…",
+    linkedViewLoadFailed: "Sammlungen konnten nicht geladen werden",
+    linkedViewEmpty: "Keine Sammlungen gefunden",
     collectionInline: "Sammlung — eingebettet",
     collectionInlineDescription: "Eine Sammlung in dieser Seite hinzufügen",
     collectionFullPage: "Sammlung — ganze Seite",
@@ -1402,6 +1415,8 @@ const editor = {
       "Jeder in Ihrer Organisation, der über den Link verfügt, kann ihn ansehen",
     pin: "Anheften",
     unpin: "Lösen",
+    fullWidth: "Volle Breite",
+    fullWidthUpdateFailed: "Die Seitenbreite konnte nicht geändert werden.",
     printDialogOpened: "Druckdialog geöffnet",
     printDialogOpenedDescription:
       "Wählen Sie Als PDF speichern, um den Export abzuschließen.",
@@ -1857,6 +1872,47 @@ const history = {
   historyGroupGitHub: "Aus GitHub synchronisiert",
   historyGroupOperation: "Vorgang",
   historyGroupRestore: "Wiederherstellung",
+  historyGroupNamed: "Benannte Version",
+  historyAllChanges: "Alle Änderungen",
+  historyCompareIdentical: "Diese Version entspricht der aktuellen Seite.",
+  historyCompareLabel: "Änderungen von dieser Version zur aktuellen Seite",
+  historyCompareLoadError: "Vergleich mit der aktuellen Seite fehlgeschlagen.",
+  historyCompareTitle: "Titel",
+  historyCompareWithCurrent: "Mit aktueller Version vergleichen",
+  historyNameCurrentVersion: "Aktuelle Version benennen",
+  historyNameVersion: "Diese Version benennen",
+  historyNamedVersions: "Benannte Versionen",
+  historyPreview: "Vorschau",
+  historyRemoveVersionName: "Namen entfernen",
+  historyRenameVersion: "Umbenennen",
+  historySaveVersionName: "Namen speichern",
+  historyVersionNameFailed: "Diese Version konnte nicht benannt werden.",
+  historyVersionNameLabel: "Versionsname",
+  historyVersionNameRemoved: "Name entfernt.",
+  historyVersionNameTaken:
+    "Eine andere Version dieser Seite heißt bereits „{{name}}“.",
+  historyVersionNamed: "Als „{{name}}“ gespeichert.",
+  historyViewMode: "Anzeigen",
+  historyGroupUndo: "Rückgängig",
+  historyGroupAgentUndo: "Rückgängig durch Agent",
+  historyViewChanges: "Änderungen anzeigen",
+  historyChangesLoadError: "Diese Änderungen konnten nicht geladen werden.",
+  historyChangesNone: "Hier gibt es keine Änderungen.",
+  historyChangesInParts:
+    "Zwischendurch hat jemand anderes die Seite bearbeitet, daher erscheinen diese Änderungen in Teilen.",
+  historyChangesMore: "Die ersten 100 Änderungen werden angezeigt.",
+  historyUndoChanges: "Diese Änderungen rückgängig machen",
+  historyUndoingChanges: "Wird rückgängig gemacht…",
+  historyUndoTooMany:
+    "Zu viele Änderungen für einen Schritt. Stellen Sie stattdessen einen Prüfpunkt wieder her.",
+  historyUndoFailed:
+    "Diese Änderungen konnten nicht rückgängig gemacht werden.",
+  historyChangesUndone: "Änderungen rückgängig gemacht.",
+  historyUndoAlreadyDone: "Diese Änderungen sind bereits rückgängig gemacht.",
+  historyUndoPartly:
+    "Rückgängig gemacht, außer Blöcken, die seitdem jemand bearbeitet hat. Sie bleiben, wie sie sind. So hatten diese Änderungen sie verändert.",
+  historyUndoNothing:
+    "Nichts rückgängig gemacht: Jeder geänderte Block wurde seitdem bearbeitet und bleibt, wie er ist. So hatten diese Änderungen sie verändert.",
   historyLoadError: "Versionsverlauf konnte nicht geladen werden.",
   historyLoadMore: "Mehr laden",
   historyLinkedLocalRestoreUnavailable:
@@ -2055,6 +2111,9 @@ const overrides = {
     labCreativeContext: "Kreativer Kontext",
     labCreativeContextDescription:
       "Verbinden und Wiederverwenden von geregeltem Referenzkontext in Content.",
+    labRules: "Regeln",
+    labRulesDescription:
+      "Setzt eine Spalte einer Sammlung automatisch, wenn eine Zeile hinzukommt oder sich eine andere Spalte ändert.",
     labSlashAdvancedCode: "Erweiterte Codeblöcke",
     labSlashAdvancedCodeDescription:
       "Fügt Code- und Code-Tab-Blöcke zum Slash-Menü hinzu.",
@@ -2084,6 +2143,9 @@ const overrides = {
     pageMissing: "Diese Seite gibt es nicht",
     pageInTrash: "Diese Seite liegt im Papierkorb",
     pageInTrashAskOwner: "Bitte den Eigentümer, sie wiederherzustellen.",
+    pageInTrashFileDeleted:
+      "Ihre Datei wurde gelöscht oder aus dem Ordner verschoben, daher liegt diese Seite im Papierkorb. Beim Wiederherstellen wird die Datei nicht neu erstellt.",
+    localFileGone: "Datei nicht mehr verfügbar",
     openTrash: "Papierkorb öffnen",
     goToMyPages: "Zu meinen Seiten",
     noPageDescription:

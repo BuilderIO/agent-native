@@ -546,7 +546,7 @@ async function interactRoundTrip(page: Page, screenId: string) {
     .click();
   await expect(shell).toHaveAttribute("data-screen-interact-mode", "true");
   await page
-    .locator('[data-design-bottom-toolbar] button[aria-label="Edit"]')
+    .locator('[data-design-bottom-toolbar] button[aria-label="Design"]')
     .click();
   await expect(shell).toHaveAttribute("data-screen-interact-mode", "false");
 }
