@@ -104,6 +104,15 @@ export function formatInteractZoom(zoom: number): string {
   return Number.isFinite(zoom) ? zoom.toFixed(1) : "100.0";
 }
 
+/** Pixels at the container's bottom covered by the fixed bottom toolbar dock. */
+export function computeInteractBottomInset(
+  containerBottom: number,
+  dockTop: number | null,
+): number {
+  if (dockTop === null) return 0;
+  return Math.max(0, Math.round(containerBottom - dockTop));
+}
+
 export function computeInteractZoomToFit(params: {
   availableWidth: number;
   availableHeight: number;

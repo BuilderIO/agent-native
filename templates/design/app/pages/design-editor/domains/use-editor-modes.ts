@@ -52,6 +52,7 @@ import {
 import { discardPendingLiveEditCollections } from "../pending-edits";
 import { cancelPrototypeNavigationTransition } from "../prototype-navigation-transition";
 import {
+  computeInteractBottomInset,
   computeInteractZoomToFit,
   findInteractDevicePreset,
   resolveInteractPreviewSize,
@@ -220,6 +221,7 @@ export function useEditorModes({
     width: number;
     height: number;
   } | null>(null);
+  const [interactBottomInset, setInteractBottomInset] = useState(0);
   const interactPreviewSize = useMemo(
     () =>
       resolveInteractPreviewSize({
@@ -664,9 +666,20 @@ export function useEditorModes({
     if (!responsiveInteractActive) return;
     const container = canvasContainerRef.current;
     if (!container) return;
+    const dock = document.querySelector<HTMLElement>(
+      "[data-design-bottom-toolbar-dock]",
+    );
     const measureAvailableSize = () => {
+      const inset = computeInteractBottomInset(
+        container.getBoundingClientRect().bottom,
+        dock ? dock.getBoundingClientRect().top : null,
+      );
       const width = Math.max(1, Math.round(container.clientWidth - 48));
-      const height = Math.max(1, Math.round(container.clientHeight - 48));
+      const height = Math.max(
+        1,
+        Math.round(container.clientHeight - 48 - inset),
+      );
+      setInteractBottomInset(inset);
       setInteractAvailableSize((current) =>
         current?.width === width && current.height === height
           ? current
@@ -680,6 +693,7 @@ export function useEditorModes({
         ? null
         : new ResizeObserver(measureAvailableSize);
     observer?.observe(container);
+    if (dock) observer?.observe(dock);
     return () => {
       observer?.disconnect();
       window.removeEventListener("resize", measureAvailableSize);
@@ -1356,6 +1370,7 @@ export function useEditorModes({
 
   return {
     interactPreviewSize,
+    interactBottomInset,
     interactZoom,
     interactZoomChoice,
     handleInteractZoomChange: setInteractZoomChoice,
