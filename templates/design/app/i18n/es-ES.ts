@@ -1907,7 +1907,13 @@ export default {
       pngSaveError: "No se pudo guardar PNG",
       pngExportError: "No se pudo exportar PNG",
       exportTooLarge:
-        "La exportación es demasiado grande. Las solicitudes tienen un límite de 5 MB; reduce los recursos incrustados o las dimensiones de rasterización e inténtalo de nuevo.",
+        "La exportación es demasiado grande. Mantén las imágenes y fuentes incrustadas por debajo de 100 MB en total, o reduce las dimensiones de exportación, e inténtalo de nuevo.",
+      exportFileTooLarge:
+        "Una imagen o fuente de esta exportación supera el límite de {{limit}} MB por archivo. Usa un archivo más pequeño e inténtalo de nuevo.",
+      exportStorageUnavailable:
+        "Esta exportación es demasiado grande para enviarla sin almacenamiento de archivos. Conecta un almacenamiento de archivos o reduce las imágenes y fuentes incrustadas, e inténtalo de nuevo.",
+      exportDownloadBlocked:
+        "No se pudo descargar el PNG exportado desde el almacenamiento de archivos. Permite las solicitudes GET de origen cruzado desde esta app en el bucket de almacenamiento (CORS) e inténtalo de nuevo.",
       exportResourcesUnavailable:
         "No se pudo renderizar correctamente la exportación porque faltan una o más imágenes, fuentes u hojas de estilo. Revisa esos recursos e inténtalo de nuevo.",
       exportTimedOut:

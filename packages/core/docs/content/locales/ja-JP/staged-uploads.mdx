@@ -1,0 +1,114 @@
+---
+title: "Staged Uploads"
+description: "ホストのリクエスト上限を超えるファイルを、チャンクに分けてプライベートストレージへアップロードし、ハンドルをサーバーコードに渡して送信します。"
+---
+
+# Staged Uploads
+
+Staged Uploads は、1 回のリクエストボディに収まらない大きなファイルを送信します。ブラウザはファイルをチャンクに分けてプライベートストレージへアップロードし、サーバーコードはハンドルを使って後から完全なファイルを読み取ります。
+
+## 使うタイミング {#when-to-use}
+
+ファイルがホストのリクエスト上限を超える可能性があるときに Staged Uploads を使います。サーバーレスホストでは、この上限はデフォルトで 4 MB です。レスポンスにも同じ上限が適用されるため、大きなファイルを返すサーバーアクションも、ファイルをステージして リンクを返すことができます。
+
+上限未満のファイルは通常のリクエストで送信できます。ステージされたファイルはプライベートで、1 時間後に期限切れになります。恒久的な URL が必要なファイルには、代わりに [File Uploads](/docs/file-uploads) を使ってください。
+
+## 必要条件 {#requirements}
+
+プライベートストレージが接続されている必要があります。接続されていない場合、アップロードの開始やサーバーバイトのステージは `storage_unavailable`（HTTP 503）で失敗します。エラーメッセージは、Builder.io を接続するか、設定の File uploads で S3 互換ストレージを追加するよう案内します。
+
+ステージにはサインイン済みのユーザーが必要です。ハンドルは作成したユーザーに対してのみ有効です。
+
+## ブラウザ API {#browser-api}
+
+`@agent-native/core/client/staged-upload` の `stageUpload()` は `Blob` をアップロードし、ハンドルを返します。
+
+```ts
+import { stageUpload } from "@agent-native/core/client/staged-upload";
+
+const { handle } = await stageUpload(file, {
+  purpose: "design-export",
+  onProgress: (sentBytes, totalBytes) => {
+    setPercent(Math.round((sentBytes / totalBytes) * 100));
+  },
+});
+
+// `handle` をサーバーアクションに渡します。アクションは readStagedUpload() でファイルを読み取ります。
+```
+
+オプション:
+
+- `purpose`（必須）: 1〜64 文字。小文字の英字、数字、`.`、`_`、`-` を使い、英字または数字で始めます。
+- `onProgress(sentBytes, totalBytes)`: 任意の進捗コールバックです。
+- `signal`: アップロードを中止する `AbortSignal` です。
+
+この関数はブラウザでファイルの SHA-256 を計算し、アップロードを開始して、チャンクを 3 つずつ送信します。ネットワークエラーまたは 5xx 応答で失敗したチャンクは 1 回再送されます。同じユーザーが同じバイト列（同じハッシュ、サイズ、MIME タイプ）を既にステージしている場合は、既存のハンドルを返し、何も送信しません。
+
+失敗すると `StagedUploadClientError` をスローします。その `kind` は、サーバーのエラー種別、応答がなかった場合の `network`、またはステージアップロードのエラーではない応答だった場合の `unexpected_response` のいずれかです。
+
+## サーバー API {#server-api}
+
+サーバーコードは `@agent-native/core/staged-upload` の `readStagedUpload()` でハンドルを読み取ります。
+
+```ts
+import { readStagedUpload } from "@agent-native/core/staged-upload";
+
+const file = await readStagedUpload(handle);
+// file.bytes, file.mimeType, file.sha256, file.byteLength
+```
+
+同じモジュールの他の関数:
+
+- `stageServerBytes(bytes, { purpose, mimeType })` は、サーバーが生成したバイト列を保存し、`{ handle, expiresAt }` を返します。
+- `getStagedUploadReadUrl(handle, { contentType?, contentDisposition? })` は `{ url, expiresAt }` を返します。これは、アップロードの期限まで、ストレージから直接ファイルを読み取るリンクです。ストレージがリンクを発行できない場合は `null` を返します。Blob が暗号化されている場合、またはアップロードが 2 つ以上のチャンクから成る場合です。
+- `deleteStagedUploads(handles)` は、期限切れを待たずに、ユーザーのアップロードを今すぐ削除します。
+
+## HTTP ルート {#routes}
+
+クライアントは `/_agent-native/staged-uploads` 配下のこれらのルートを呼び出します。ほとんどのアプリはこれらを直接呼び出しません。
+
+- `GET limits` は `transportCeilingBytes` と `maxUploadBytes` を返します。
+- `POST start` は `byteLength`、`sha256`、`mimeType`、`purpose` を受け取ります。新規の場合は 201 で `uploadId` とチャンク構成を返し、バイト列が既にステージ済みの場合は 200 で `handle` を返します。
+- `PUT chunk?uploadId=…&index=…` は、生の `application/octet-stream` ボディとしてチャンクを受け取ります。
+- `POST finish` は `uploadId` を受け取り、SHA-256 を検証して `handle` と `expiresAt` を返します。
+
+## 設定 {#config}
+
+フィールドは、サーバーのアプリ設定の `stagedUploads` セクションにあります。各フィールドには環境変数があります。
+
+| フィールド              | 環境変数                                      | 設定内容                                                                                                                                                         |
+| ----------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `transportCeilingBytes` | `AGENT_NATIVE_TRANSPORT_CEILING_BYTES`        | 1 回の呼び出しでホストが通すリクエストまたはレスポンスボディの最大サイズ。未設定の場合はホストのデフォルトを使います。`null` は上限なしを意味します。最小 1 MB。 |
+| `maxUploadBytes`        | `AGENT_NATIVE_STAGED_UPLOAD_MAX_BYTES`        | ブラウザからのアップロードで扱える 1 ファイルの最大サイズ。                                                                                                      |
+| `perUserQuotaBytes`     | `AGENT_NATIVE_STAGED_UPLOAD_USER_QUOTA_BYTES` | 1 人のユーザーが、期限切れでない Staged Uploads として保持できる最大バイト数。                                                                                   |
+
+## 上限 {#limits}
+
+サイズはバイナリ単位で計算します。つまり 1 MB は 1,048,576 バイトです。
+
+| 上限                               | デフォルト                                    | フィールド              |
+| ---------------------------------- | --------------------------------------------- | ----------------------- |
+| リクエストとレスポンスの上限       | サーバーレスホストは 4 MB、それ以外は上限なし | `transportCeilingBytes` |
+| 1 ファイルの最大サイズ（ブラウザ） | 50 MB                                         | `maxUploadBytes`        |
+| ユーザーごとの未期限切れバイト数   | 256 MB                                        | `perUserQuotaBytes`     |
+
+- **チャンクサイズ。** ホストによってはバイナリボディを base64 でエンコードするため、チャンクは base64 にした後も上限に収まるようにサイズが決まります。4 MB のデフォルトでは、1 チャンクは約 3 MB です。
+- **クォータ。** クォータは期限切れでないアップロードを数え、アップロードの開始時に確認します。同時に 2 回開始すると、わずかに超える場合があります。
+- **期限。** アップロードは、最後に開始、完了、または再利用されてから 1 時間で期限切れになります。読み取りは、クリーンアップが削除する前でも、期限切れのアップロードを拒否します。
+- **クリーンアップ。** クリーンアップは、期限切れのチャンクと保存済みのバイト列を削除し、その後アップロードの行を削除します。サイト全体のスイープの一部として実行されます。長時間稼働するサーバーでは、起動から 30 秒後を起点に、15 分ごとにプロセス内でも実行されます。
+
+## エラー {#errors}
+
+サーバーのエラーは、以下の種別を含む `{ error, message }` として返されます。`StagedUploadClientError.kind` も同じ値を使います。
+
+| 種別                  | HTTP ステータス                                 | 意味                                                                                                                              |
+| --------------------- | ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `storage_unavailable` | 503                                             | プライベートストレージが接続されていません。                                                                                      |
+| `quota_exceeded`      | 413                                             | アップロードすると `perUserQuotaBytes` を超えます。                                                                               |
+| `expired`             | 410                                             | アップロードの期限を過ぎています。                                                                                                |
+| `not_found`           | 404                                             | この ID のアップロードはありません。                                                                                              |
+| `forbidden`           | 403。サインイン済みのユーザーがいない場合は 401 | アップロードは別のユーザーのものか、サインイン済みのユーザーがいません。                                                          |
+| `too_large`           | 413                                             | ファイルまたはチャンクが上限を超えています。                                                                                      |
+| `incomplete`          | 409                                             | チャンクが不足しているか、アップロードが完了していません。                                                                        |
+| `hash_mismatch`       | 422                                             | バイト列が宣言された SHA-256 と一致しないか、保存済みチャンクのサイズが正しくありません。サーバーはそのアップロードを削除します。 |
+| `invalid_request`     | 400（誤ったメソッドの場合は 405）               | ボディまたはフィールドの形式が正しくありません。                                                                                  |
