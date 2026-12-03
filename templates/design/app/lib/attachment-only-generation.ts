@@ -8,7 +8,8 @@ export function isAttachmentOnlyGeneration(
   prompt: string | undefined,
   files: readonly Pick<UploadedFile, "type">[],
 ): boolean {
-  if (prompt && prompt.trim().length > 0) return false;
+  const trimmedPrompt = prompt?.trim();
+  if (trimmedPrompt && trimmedPrompt !== ATTACHMENT_ONLY_MESSAGE) return false;
   return files.some((file) => !file.type.startsWith("image/"));
 }
 

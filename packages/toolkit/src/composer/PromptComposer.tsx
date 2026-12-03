@@ -1,3 +1,4 @@
+import { ATTACHMENT_ONLY_MESSAGE } from "@agent-native/core/shared";
 import {
   AssistantRuntimeProvider,
   ThreadPrimitive,
@@ -253,8 +254,6 @@ export interface PromptComposerProps {
   attachmentAdapter?: AttachmentAdapter;
   /** Let hosts extract ordinary uploaded text without also inlining it. */
   inlineTextAttachments?: boolean;
-  /** Keep synthetic pasted-text chips as files for hosts that extract uploads. */
-  pastedTextAsAttachment?: boolean;
   /**
    * Controls the shared "+" affordance. Defaults to upload-only for standalone
    * prompt forms; chat surfaces can opt into the full sidebar menu.
@@ -521,7 +520,6 @@ export async function buildPromptComposerSubmission(options: {
   text: string;
   attachments?: ReadonlyArray<unknown>;
   inlineTextAttachments?: boolean;
-  pastedTextAsAttachment?: boolean;
 }): Promise<{ text: string; files: File[] }> {
   const files: File[] = [];
   const pastedTextBlocks: string[] = [];
@@ -532,10 +530,7 @@ export async function buildPromptComposerSubmission(options: {
     if ("file" in a && a.file instanceof File) {
       const file = a.file;
       if (isPastedTextAttachmentName(file.name)) {
-        if (
-          options.pastedTextAsAttachment &&
-          options.inlineTextAttachments === false
-        ) {
+        if (options.inlineTextAttachments === false) {
           files.push(file);
           continue;
         }
@@ -567,10 +562,17 @@ export async function buildPromptComposerSubmission(options: {
     }
   }
 
+  const attachmentOnlyText =
+    options.inlineTextAttachments === false &&
+    !rawText.trim() &&
+    files.some(isInlineableTextFile);
+
   return {
-    text: pastedTextBlocks.length
-      ? [rawText.trim(), ...pastedTextBlocks].filter(Boolean).join("\n\n")
-      : rawText,
+    text: attachmentOnlyText
+      ? ATTACHMENT_ONLY_MESSAGE
+      : pastedTextBlocks.length
+        ? [rawText.trim(), ...pastedTextBlocks].filter(Boolean).join("\n\n")
+        : rawText,
     files,
   };
 }
@@ -886,7 +888,6 @@ function PromptComposerInner({
   onAttachmentRequest,
   contextButtonTooltipDisabled = false,
   inlineTextAttachments = true,
-  pastedTextAsAttachment = false,
   plusMenuMode,
   terminalModeControl,
   extensionTools = false,
@@ -1215,7 +1216,6 @@ function PromptComposerInner({
         text,
         attachments,
         inlineTextAttachments,
-        pastedTextAsAttachment,
       });
       await onSubmit(finalText, files, references, {
         references,
@@ -1246,7 +1246,6 @@ function PromptComposerInner({
       composerModel,
       onSubmit,
       inlineTextAttachments,
-      pastedTextAsAttachment,
     ],
   );
 

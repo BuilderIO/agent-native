@@ -46,6 +46,7 @@ vi.mock("@/pages/design-editor/generation-prompt-directives", () => ({
 
 import { InvalidCanvasDimensionsError } from "@shared/canvas-dimensions";
 
+import { ATTACHMENT_ONLY_MESSAGE } from "@/lib/attachment-only-generation";
 import { MissingVisualImagePayloadError } from "@/lib/chat-image-attachments";
 import { TEMPLATE_CONTEXT_KEY } from "@/lib/composer-context";
 import { FIGMA_REFERENCE_GENERATION_DIRECTIVE } from "@/lib/figma-attachment";
@@ -233,7 +234,7 @@ describe("runResumePendingGeneration", () => {
         "Extracted text:\nBuild a pricing page with three tiers.";
       mocks.formatUploadedFileContext.mockReturnValue(fileContext);
       mocks.readPendingGeneration.mockReturnValue({
-        prompt: "   ",
+        prompt: ATTACHMENT_ONLY_MESSAGE,
         files: [specFile],
       });
       const args = createArgs();
@@ -243,7 +244,7 @@ describe("runResumePendingGeneration", () => {
       await vi.waitFor(() => expect(args.agentSubmit).toHaveBeenCalledOnce());
       const [message, context] =
         vi.mocked(args.agentSubmit).mock.calls[0] ?? [];
-      expect(message).toBe("Use the attached context.");
+      expect(message).toBe(ATTACHMENT_ONLY_MESSAGE);
       expect(message).not.toContain("Create an initial design");
       expect(context).toContain(fileContext);
       expect(context).not.toContain("User request:");

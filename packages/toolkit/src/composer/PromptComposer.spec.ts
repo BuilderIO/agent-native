@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 
+import { ATTACHMENT_ONLY_MESSAGE } from "@agent-native/core/shared";
 import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -102,16 +103,15 @@ describe("buildPromptComposerSubmission", () => {
       return [{ file, name: file.name, id: "paste", type: "document" }];
     }
 
-    it("stays an attachment, with blank text, when the host extracts uploads", async () => {
+    it("uses the shared attachment-only message when a host extracts uploads", async () => {
       const file = pastedFile();
       const read = vi.spyOn(file, "text");
       const result = await buildPromptComposerSubmission({
         text: "",
         inlineTextAttachments: false,
-        pastedTextAsAttachment: true,
         attachments: attachmentOf(file),
       });
-      expect(result).toEqual({ text: "", files: [file] });
+      expect(result).toEqual({ text: ATTACHMENT_ONLY_MESSAGE, files: [file] });
       expect(result.files[0]).toBe(file);
       expect(read).not.toHaveBeenCalled();
     });
@@ -121,23 +121,21 @@ describe("buildPromptComposerSubmission", () => {
       const result = await buildPromptComposerSubmission({
         text: "Review",
         inlineTextAttachments: false,
-        pastedTextAsAttachment: true,
         attachments: attachmentOf(file),
       });
       expect(result).toEqual({ text: "Review", files: [file] });
       expect(result.text).not.toContain("Pasted notes");
     });
 
-    it("still inlines by default when uploads are extracted separately", async () => {
+    it("still inlines into the prompt when the host handles text itself", async () => {
       const result = await buildPromptComposerSubmission({
         text: "",
-        inlineTextAttachments: false,
         attachments: attachmentOf(pastedFile()),
       });
       expect(result).toEqual({ text: "Pasted notes", files: [] });
     });
 
-    it("still inlines into the prompt for hosts that submit a single string", async () => {
+    it("keeps typed text and inlines pasted content for hosts that submit one string", async () => {
       const result = await buildPromptComposerSubmission({
         text: "Review",
         attachments: attachmentOf(pastedFile()),
@@ -145,6 +143,19 @@ describe("buildPromptComposerSubmission", () => {
       expect(result).toEqual({ text: "Review\n\nPasted notes", files: [] });
     });
   });
+  it("uses the attachment-only sentinel for extracted uploaded text", async () => {
+    const file = new File(["Build a pricing page"], "prompt.txt", {
+      type: "text/plain",
+    });
+    const result = await buildPromptComposerSubmission({
+      text: "",
+      inlineTextAttachments: false,
+      attachments: [{ file, name: file.name, id: "prompt", type: "document" }],
+    });
+
+    expect(result).toEqual({ text: ATTACHMENT_ONLY_MESSAGE, files: [file] });
+  });
+
   it("passes images through files only — never inlines base64 into prompt text", async () => {
     const file = new File(["fake image"], "sketch.png", {
       type: "image/png",

@@ -276,7 +276,12 @@ describe("runStartRetryGeneration attachment-only retry", () => {
   it("resubmits the shared attachment-only message without a design request", async () => {
     const args = createArgs();
 
-    await runStartRetryGeneration(args, { prompt: "", files }, 2, "manual");
+    await runStartRetryGeneration(
+      args,
+      { prompt: ATTACHMENT_ONLY_MESSAGE, files },
+      2,
+      "manual",
+    );
 
     const [message, context] = vi.mocked(args.agentSubmit).mock.calls[0] ?? [];
     expect(message).toBe(ATTACHMENT_ONLY_MESSAGE);
@@ -286,7 +291,7 @@ describe("runStartRetryGeneration attachment-only retry", () => {
     expect(context).not.toContain("Use the `generate-design");
     expect(designGenerationDirectives).not.toHaveBeenCalled();
     for (const [, patch] of mocks.patchPendingGeneration.mock.calls) {
-      expect(patch).toHaveProperty("prompt", "");
+      expect(patch).toHaveProperty("prompt", ATTACHMENT_ONLY_MESSAGE);
     }
   });
 
