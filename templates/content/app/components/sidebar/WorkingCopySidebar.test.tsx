@@ -109,6 +109,8 @@ describe("working-copy sidebar", () => {
       "Explore editor fidelity65dfa621·Added 18m ago",
     ]);
     expect(menu?.textContent).toContain("Local working copies");
+    expect(trigger?.hasAttribute("data-an-block")).toBe(true);
+    expect(menu?.hasAttribute("data-an-block")).toBe(true);
     for (const id of [FIX.id, EXPLORE.id]) {
       const option = menu?.querySelector(`[data-working-copy-option="${id}"]`);
       expect(
@@ -211,5 +213,88 @@ describe("working-copy sidebar", () => {
       selectedId: FIX_ID,
       activePath: "only-in-copy.md",
     });
+    expect(tree?.hasAttribute("data-an-block")).toBe(true);
+  });
+
+  it("opens a page in a new tab on a modified or middle click, naming the copy and page only in the fragment", async () => {
+    (
+      window as { agentNativeDesktop?: { contentFiles: unknown } }
+    ).agentNativeDesktop = {
+      contentFiles: {
+        getFolder: vi.fn(async () => ({
+          ok: true,
+          folder: MAIN,
+          folders: [MAIN, FIX],
+        })),
+        readFiles: vi.fn(async () => ({
+          ok: true as const,
+          folder: FIX,
+          sources: {
+            "drafts/roundtrip.md": "---\ntitle: Roundtrip\n---\nCopy\n",
+          },
+          revisions: {},
+        })),
+        subscribeChanges: vi.fn(async () => ({ ok: true, folder: FIX })),
+        onChange: vi.fn(() => () => {}),
+      } as unknown as DesktopContentFilesApi,
+    };
+    const open = vi.spyOn(window, "open").mockReturnValue(null);
+    onTestFinished(() => open.mockRestore());
+    const { openWorkingCopyPage, useWorkingCopies } =
+      await import("@/lib/working-copies");
+    openWorkingCopyPage(FIX_ID, null);
+    let selection: ReturnType<typeof useWorkingCopies> | undefined;
+    function Selection() {
+      selection = useWorkingCopies();
+      return null;
+    }
+    const container = await render(
+      <>
+        <Selection />
+        <WorkingCopyFilesTree
+          folderId={FIX_ID}
+          activePath={null}
+          navigationLabel="Fix Content sync Files"
+        />
+      </>,
+    );
+    const roundtrip = () =>
+      [
+        ...container.querySelectorAll<HTMLAnchorElement>(
+          "[data-working-copy-files] a",
+        ),
+      ].find((link) => link.textContent === "Roundtrip");
+    const drafts = () =>
+      container.querySelector<HTMLButtonElement>(
+        "[data-working-copy-files] button[aria-expanded=false]",
+      );
+    await act(() => vi.waitFor(() => expect(drafts()).not.toBeNull()));
+    await act(async () => drafts()?.click());
+    expect(roundtrip()).toBeDefined();
+
+    const modified = new MouseEvent("click", {
+      bubbles: true,
+      cancelable: true,
+      button: 0,
+      ctrlKey: true,
+    });
+    await act(async () => roundtrip()?.dispatchEvent(modified));
+    const middle = new MouseEvent("auxclick", {
+      bubbles: true,
+      cancelable: true,
+      button: 1,
+    });
+    await act(async () => roundtrip()?.dispatchEvent(middle));
+
+    const expected = `/working-copy#working-copy=${encodeURIComponent(FIX_ID)}&path=${encodeURIComponent("drafts/roundtrip.md")}`;
+    expect(open.mock.calls).toEqual([
+      [expected, "_blank", "noopener"],
+      [expected, "_blank", "noopener"],
+    ]);
+    expect(modified.defaultPrevented).toBe(true);
+    expect(middle.defaultPrevented).toBe(true);
+    const target = new URL(expected, "https://content.example");
+    expect(`${target.pathname}${target.search}`).toBe("/working-copy");
+    expect(selection).toMatchObject({ selectedId: FIX_ID, activePath: null });
   });
 });

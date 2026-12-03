@@ -757,6 +757,9 @@ const localFiles = {
   workingCopyUnavailable: "A cópia de trabalho não está mais disponível",
   workingCopyMediaUnavailable:
     "Não é possível adicionar imagens e mídia a uma página de cópia de trabalho.",
+  workingCopyLocalMediaHidden:
+    "Mídias locais não são exibidas em uma cópia de trabalho.",
+  workingCopyBlockHidden: "Este bloco não é exibido em uma cópia de trabalho.",
   interruptedPicker:
     "O seletor de pastas não foi concluído da última vez, por isso foi desativado neste perfil do navegador. Use o Agent-Native Desktop, Chrome, Edge ou outro navegador Chromium.",
   unsupportedElectron:

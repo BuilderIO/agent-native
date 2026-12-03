@@ -1,4 +1,5 @@
 import { useT } from "@agent-native/core/client/i18n";
+import { SESSION_REPLAY_BLOCK_PROPS } from "@agent-native/core/client/session-replay-privacy";
 import {
   IconChevronDown,
   IconChevronRight,
@@ -14,6 +15,7 @@ import {
   SidebarDepthGuides,
   databaseSidebarRowIndent,
 } from "@/components/editor/database/sidebar";
+import { workingCopyIconValue } from "@/components/icons/ContentIcon";
 import { QueryErrorState } from "@/components/QueryErrorState";
 import {
   SidebarNavigationRow,
@@ -39,15 +41,31 @@ import {
   reloadWorkingCopyFiles,
   useWorkingCopies,
   useWorkingCopyFiles,
+  workingCopyOpenRequestUrl,
   workingCopyTree,
   type WorkingCopyTreeNode,
 } from "@/lib/working-copies";
+
+export function useWorkingCopyReturnPath(mainFolderId: string | null) {
+  const { folders } = useWorkingCopies();
+  const spaces = useContentSpaces().data?.spaces;
+  const main = mainFolderId
+    ? folders.find(
+        (candidate) =>
+          candidate.id === mainFolderId && candidate.kind !== "temporary",
+      )
+    : undefined;
+  const databaseId = main ? liveLocalFolderDatabaseId(main) : undefined;
+  const space = databaseId
+    ? spaces?.find((space) => space.filesDatabaseId === databaseId)
+    : undefined;
+  return space ? `/home?spaceId=${encodeURIComponent(space.id)}` : "/home";
+}
 
 export function useWorkingCopyMainFolderPath(
   folder: DesktopContentFilesFolder | undefined,
 ) {
   const { folders } = useWorkingCopies();
-  const spaces = useContentSpaces().data?.spaces;
   const repositoryId = folder?.repository?.localId;
   const main = repositoryId
     ? folders.find(
@@ -56,9 +74,7 @@ export function useWorkingCopyMainFolderPath(
           candidate.repository?.localId === repositoryId,
       )
     : undefined;
-  const databaseId = main ? liveLocalFolderDatabaseId(main) : undefined;
-  const space = spaces?.find((space) => space.filesDatabaseId === databaseId);
-  return space ? `/home?spaceId=${encodeURIComponent(space.id)}` : "/home";
+  return useWorkingCopyReturnPath(main?.id ?? null);
 }
 
 function isPlainClick(event: MouseEvent) {
@@ -69,6 +85,16 @@ function isPlainClick(event: MouseEvent) {
     !event.shiftKey &&
     !event.altKey
   );
+}
+
+function opensNewTab(event: MouseEvent) {
+  return (
+    event.button === 0 && (event.metaKey || event.ctrlKey || event.shiftKey)
+  );
+}
+
+function openWorkingCopyPageInNewTab(folderId: string, path: string) {
+  window.open(workingCopyOpenRequestUrl(folderId, path), "_blank", "noopener");
 }
 
 function WorkingCopyRevision({
@@ -120,6 +146,7 @@ export function WorkingCopySwitcher({
           type="button"
           className="mb-1 flex min-h-8 w-full min-w-0 items-center gap-2 rounded-md px-2 text-start text-xs hover:bg-accent/40"
           data-working-copy-switcher
+          {...SESSION_REPLAY_BLOCK_PROPS}
         >
           <span className="min-w-0 flex-1">
             <span className="block truncate font-medium">
@@ -130,7 +157,11 @@ export function WorkingCopySwitcher({
           <IconChevronDown size={13} className="shrink-0" />
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="w-64">
+      <DropdownMenuContent
+        align="start"
+        className="w-64"
+        {...SESSION_REPLAY_BLOCK_PROPS}
+      >
         <DropdownMenuItem onSelect={() => onSelect(null)}>
           {t("localFiles.mainFolder")}
         </DropdownMenuItem>
@@ -217,9 +248,19 @@ export function WorkingCopyFilesTree({
             to={WORKING_COPY_ROUTE}
             replace={onWorkingCopyRoute}
             onClick={(event) => {
-              if (isPlainClick(event)) openWorkingCopyPage(folderId, page.path);
+              if (isPlainClick(event)) {
+                openWorkingCopyPage(folderId, page.path);
+              } else if (opensNewTab(event)) {
+                event.preventDefault();
+                openWorkingCopyPageInNewTab(folderId, page.path);
+              }
             }}
-            icon={page.icon}
+            onAuxClick={(event) => {
+              if (event.button !== 1) return;
+              event.preventDefault();
+              openWorkingCopyPageInNewTab(folderId, page.path);
+            }}
+            icon={workingCopyIconValue(page.icon)}
             active={page.path === activePath}
             title={page.title}
             className={cn(
@@ -290,6 +331,7 @@ export function WorkingCopyFilesTree({
       aria-label={navigationLabel}
       className="grid min-w-0 gap-0.5 overflow-x-hidden py-1 ps-1"
       data-working-copy-files={folderId}
+      {...SESSION_REPLAY_BLOCK_PROPS}
     >
       {workingCopyTree(files.pages).map((node) => renderNode(node, 0))}
     </nav>

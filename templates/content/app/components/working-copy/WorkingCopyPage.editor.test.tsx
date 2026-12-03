@@ -258,6 +258,110 @@ describe("WorkingCopyPage with the real editor", () => {
     ).toBe(false);
   });
 
+  it("shows local media as a notice, loads only self-contained sources, and keeps the stored paths", async () => {
+    const disk: Record<string, string> = {
+      [PATH]:
+        "---\ntitle: Roundtrip\n---\n![Diagram](./images/diagram.png)\n\n![Remote](https://cdn.example.com/remote.png)\n\n![Private](/api/private-media/media-1)\n",
+    };
+    const desktop = stubDesktop(disk);
+    const { container, editor } = await renderPage();
+    act(() => {
+      editor.commands.insertContentAt(editor.state.doc.content.size, [
+        {
+          type: "video",
+          attrs: { src: "clips/demo.mp4", poster: "clips/poster.png" },
+        },
+        { type: "audio", attrs: { src: "../audio/theme.mp3" } },
+        {
+          type: "video",
+          attrs: {
+            src: "https://cdn.example.com/remote.mp4",
+            poster: "posters/local.png",
+          },
+        },
+      ]);
+    });
+
+    await act(() =>
+      vi.waitFor(() =>
+        expect(
+          container.querySelectorAll("[data-working-copy-media-hidden]"),
+        ).toHaveLength(4),
+      ),
+    );
+    expect(container.textContent).toContain(
+      "Local media isn't shown in a working copy.",
+    );
+    const loaded = [
+      ...container.querySelectorAll("img, video, audio, source"),
+    ].flatMap((element) =>
+      ["src", "poster"].flatMap((name) => element.getAttribute(name) ?? []),
+    );
+    expect(loaded).toEqual(
+      expect.arrayContaining([
+        "https://cdn.example.com/remote.png",
+        "https://cdn.example.com/remote.mp4",
+      ]),
+    );
+    for (const value of loaded) {
+      expect(value).toMatch(/^(?:https?:\/\/|data:|blob:)/);
+    }
+    for (const url of requestedUrls()) {
+      for (const path of [
+        "images/diagram",
+        "private-media",
+        "clips/",
+        "audio/theme",
+        "posters/local",
+      ]) {
+        expect(url).not.toContain(path);
+      }
+    }
+    await act(() =>
+      vi.waitFor(() => expect(desktop.writeFile).toHaveBeenCalled()),
+    );
+    expect(disk[PATH]).toContain("./images/diagram.png");
+    expect(disk[PATH]).toContain("/api/private-media/media-1");
+    expect(disk[PATH]).toContain("clips/demo.mp4");
+  });
+
+  it("refuses the Assets picker with the media notice", async () => {
+    stubDesktop({ [PATH]: ORIGINAL });
+    const { container, editor } = await renderPage();
+    act(() => {
+      editor.commands.insertContentAt(editor.state.doc.content.size, {
+        type: "image",
+        attrs: { src: "" },
+      });
+    });
+    const trigger = () =>
+      [
+        ...container.querySelectorAll<HTMLButtonElement>(
+          ".media-empty-block__trigger",
+        ),
+      ].find((candidate) => candidate.textContent === "Add an image");
+    await act(() => vi.waitFor(() => expect(trigger()).toBeDefined()));
+    await act(async () => trigger()?.click());
+    const panelButton = (label: string) =>
+      [
+        ...container.querySelectorAll<HTMLButtonElement>(
+          ".media-source-panel button",
+        ),
+      ].find((candidate) => candidate.textContent === label);
+    await act(() =>
+      vi.waitFor(() => expect(panelButton("Assets")).toBeDefined()),
+    );
+    await act(async () => panelButton("Assets")?.click());
+    await act(async () => panelButton("Choose from Assets")?.click());
+
+    expect(toastMock).toHaveBeenCalledWith(
+      "Images and media can't be added to a working copy page.",
+      { id: "media-uploads-blocked" },
+    );
+    expect(document.querySelector("iframe")).toBeNull();
+    expect(requestedUrls().some((url) => url.includes("assets"))).toBe(false);
+  });
+
   it("previews a relative Content reference from the copy's own files without asking the server", async () => {
     stubDesktop({
       [PATH]:

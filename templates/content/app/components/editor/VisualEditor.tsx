@@ -3593,6 +3593,7 @@ export function createVisualEditorExtensions({
         usesPrivateImageUploads,
         onPickedImageFile,
         canMutateMedia,
+        refuseUpload: refuseMediaUpload,
       }),
       VideoNode.configure({
         HTMLAttributes: { class: "content-video" },

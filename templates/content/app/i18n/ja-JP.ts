@@ -743,6 +743,9 @@ const localFiles = {
   workingCopyUnavailable: "作業コピーは利用できなくなりました",
   workingCopyMediaUnavailable:
     "作業コピーのページには画像やメディアを追加できません。",
+  workingCopyLocalMediaHidden:
+    "作業コピーではローカルのメディアは表示されません。",
+  workingCopyBlockHidden: "このブロックは作業コピーでは表示されません。",
   interruptedPicker:
     "前回フォルダーピッカーが完了しなかったため、このブラウザプロフィールでは無効になっています。Agent-Native Desktop、Chrome、Edge、または別の Chromium ブラウザを使用してください。",
   unsupportedElectron:

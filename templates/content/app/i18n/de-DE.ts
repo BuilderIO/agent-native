@@ -764,6 +764,10 @@ const localFiles = {
   workingCopyUnavailable: "Arbeitskopie nicht mehr verfügbar",
   workingCopyMediaUnavailable:
     "Bilder und Medien können einer Seite einer Arbeitskopie nicht hinzugefügt werden.",
+  workingCopyLocalMediaHidden:
+    "Lokale Medien werden in einer Arbeitskopie nicht angezeigt.",
+  workingCopyBlockHidden:
+    "Dieser Block wird in einer Arbeitskopie nicht angezeigt.",
   interruptedPicker:
     "Die Ordnerauswahl wurde beim letzten Mal nicht abgeschlossen und ist daher in diesem Browserprofil deaktiviert. Verwende Agent-Native Desktop, Chrome, Edge oder einen anderen Chromium-Browser.",
   unsupportedElectron:

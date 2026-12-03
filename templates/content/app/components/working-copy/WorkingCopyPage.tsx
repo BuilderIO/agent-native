@@ -8,8 +8,8 @@ import { useNavigate } from "react-router";
 import { toast } from "sonner";
 
 import {
-  contentBlockRegistry,
   createContentBlockRenderContext,
+  workingCopyBlockRegistry,
 } from "@/blocks/contentBlockRegistry";
 import {
   DOCUMENT_EDITOR_COLUMN_CONTAINER_CLASS_NAME,
@@ -22,7 +22,7 @@ import { DocumentEditorSkeleton } from "@/components/editor/DocumentEditorSkelet
 import { VisualEditor } from "@/components/editor/VisualEditor";
 import { useSidebarTrigger } from "@/components/layout/sidebar-trigger";
 import { QueryErrorState } from "@/components/QueryErrorState";
-import { useWorkingCopyMainFolderPath } from "@/components/sidebar/WorkingCopySidebar";
+import { useWorkingCopyReturnPath } from "@/components/sidebar/WorkingCopySidebar";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {
@@ -91,7 +91,7 @@ function WorkingCopyPageEditor({
   const queueRef = useRef<Promise<void>>(Promise.resolve());
   const saveRef = useRef<() => Promise<void>>(() => Promise.resolve());
   const blockContext = useMemo(
-    () => createContentBlockRenderContext({ canEdit: true }),
+    () => createContentBlockRenderContext({ canEdit: true, workingCopy: true }),
     [],
   );
   const references = useMemo(() => ({ folderId, pages }), [folderId, pages]);
@@ -272,7 +272,7 @@ function WorkingCopyPageEditor({
           <div className={documentEditorBodyClassName("page")}>
             <WorkingCopyPagesContext.Provider value={references}>
               <BlockRegistryProvider
-                registry={contentBlockRegistry}
+                registry={workingCopyBlockRegistry}
                 ctx={blockContext}
               >
                 <VisualEditor
@@ -280,7 +280,7 @@ function WorkingCopyPageEditor({
                   editorMountMode="editing"
                   content={editor.content}
                   onChange={onChange}
-                  editable={!missing}
+                  editable={!missing && !readingDisk}
                   localFileMode
                   localFilePath={page.path}
                   mediaUploadsBlockedMessage={t(
@@ -300,17 +300,20 @@ function WorkingCopyPageEditor({
 export function WorkingCopyPage() {
   const t = useT();
   const navigate = useNavigate();
-  const { loaded, folders, selectedId, activePath, vanishedId } =
-    useWorkingCopies();
+  const {
+    loaded,
+    folders,
+    selectedId,
+    activePath,
+    mainFolderId,
+    vanishedId,
+    returnFolderId,
+  } = useWorkingCopies();
   const folder = folders.find(
     (candidate) =>
       candidate.id === selectedId && candidate.kind === "temporary",
   );
-  const mainFolderPath = useWorkingCopyMainFolderPath(folder);
-  const returnPathRef = useRef(mainFolderPath);
-  useEffect(() => {
-    if (folder) returnPathRef.current = mainFolderPath;
-  }, [folder, mainFolderPath]);
+  const returnPath = useWorkingCopyReturnPath(returnFolderId ?? mainFolderId);
   const files = useWorkingCopyFiles(folder ? selectedId : null);
 
   const leavingRef = useRef(false);
@@ -321,8 +324,8 @@ export function WorkingCopyPage() {
       id: `working-copy-unavailable:${vanishedId}`,
     });
     acknowledgeVanishedWorkingCopy();
-    void navigate(returnPathRef.current, { replace: true });
-  }, [navigate, t, vanishedId]);
+    void navigate(returnPath, { replace: true });
+  }, [navigate, returnPath, t, vanishedId]);
 
   const unselected = loaded && !selectedId && !vanishedId;
   useEffect(() => {
@@ -365,7 +368,10 @@ export function WorkingCopyPage() {
   }
   if (files.status === "error") {
     return (
-      <div className="flex min-h-0 flex-1 flex-col bg-background">
+      <div
+        className="flex min-h-0 flex-1 flex-col bg-background"
+        {...SESSION_REPLAY_BLOCK_PROPS}
+      >
         <PageHeader title={folder.name} />
         <QueryErrorState onRetry={() => reloadWorkingCopyFiles(selectedId)} />
       </div>

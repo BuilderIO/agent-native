@@ -7,6 +7,8 @@ import {
 } from "@shared/private-media";
 import { useEffect, useState } from "react";
 
+import { useWorkingCopyEditor } from "@/lib/working-copies";
+
 const MAX_INLINED_IMAGES_LENGTH = 40_000_000;
 const IMAGES_AT_ONCE = 4;
 
@@ -74,7 +76,10 @@ export function useContentMediaWrittenIn(source: string): string | null {
     html: string;
   } | null>(null);
   const [images] = useState((): LoadedImages => new Map());
-  const needsImages = privateMediaIdsInContent(source).size > 0;
+  // A working copy's text stays on the device, so its media ids aren't sent.
+  const workingCopyEditor = useWorkingCopyEditor();
+  const needsImages =
+    !workingCopyEditor && privateMediaIdsInContent(source).size > 0;
   useEffect(() => {
     if (!needsImages) return;
     let cancelled = false;

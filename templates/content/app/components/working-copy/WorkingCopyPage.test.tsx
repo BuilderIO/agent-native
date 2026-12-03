@@ -30,16 +30,23 @@ vi.mock("@/components/editor/VisualEditor", () => ({
   VisualEditor: ({
     content,
     onChange,
+    editable,
   }: {
     content: string;
     onChange: (markdown: string) => void;
+    editable?: boolean;
   }) => {
     editorChanges.push(onChange);
-    return <div data-editor-body>{content}</div>;
+    return (
+      <div data-editor-body data-editable={String(editable !== false)}>
+        {content}
+      </div>
+    );
   },
 }));
 vi.mock("@/blocks/contentBlockRegistry", () => ({
   contentBlockRegistry: {},
+  workingCopyBlockRegistry: {},
   createContentBlockRenderContext: () => ({}),
 }));
 vi.mock("@agent-native/toolkit/app/blocks", () => ({
@@ -274,6 +281,75 @@ describe("WorkingCopyPage", () => {
     });
     expect(page.location()).toBe("/home?spaceId=space-1");
     expect(page.container.querySelector("h1")).toBeNull();
+  });
+
+  it("returns to the main folder it remembered when the copy is gone before the page loads", async () => {
+    const desktop = stubDesktop();
+    window.sessionStorage.setItem(
+      "content-working-copy-selection-v1",
+      JSON.stringify({
+        folderId: COPY_ID,
+        path: PATH,
+        mainFolderId: MAIN.id,
+      }),
+    );
+    desktop.remove();
+    const page = await renderPage({ folderId: COPY_ID, path: PATH });
+
+    await act(() =>
+      vi.waitFor(() =>
+        expect(toastMock).toHaveBeenCalledWith(
+          "Working copy no longer available",
+          { id: `working-copy-unavailable:${COPY_ID}` },
+        ),
+      ),
+    );
+    await act(() =>
+      vi.waitFor(() => expect(page.location()).toBe("/home?spaceId=space-1")),
+    );
+  });
+
+  it("keeps the editor read-only while it reads the disk version", async () => {
+    const desktop = stubDesktop();
+    const page = await renderPage({ folderId: COPY_ID, path: PATH });
+    await waitForTitle(page.container, "Roundtrip");
+    desktop.writeFile.mockResolvedValueOnce({
+      ok: false,
+      code: "conflict",
+      error: "changed on disk",
+    });
+    vi.useFakeTimers();
+    act(() => lastEditorChange()("My draft\n"));
+    await act(() => vi.advanceTimersByTimeAsync(400));
+    vi.useRealTimers();
+    const banner = () =>
+      page.container.querySelector("[data-local-source-conflict]");
+    await act(() => vi.waitFor(() => expect(banner()).not.toBeNull()));
+    const editable = () =>
+      page.container
+        .querySelector("[data-editor-body]")
+        ?.getAttribute("data-editable");
+    expect(editable()).toBe("true");
+
+    let finishRead!: () => void;
+    const readImpl = desktop.readFiles.getMockImplementation();
+    desktop.readFiles.mockImplementationOnce(async () => {
+      await new Promise<void>((resolve) => {
+        finishRead = resolve;
+      });
+      return present(readImpl)();
+    });
+    desktop.disk[PATH] = "---\ntitle: Roundtrip\n---\nNewest on disk\n";
+    await act(async () => button(banner(), "Use disk version").click());
+    await act(() => vi.waitFor(() => expect(finishRead).toBeDefined()));
+
+    expect(editable()).toBe("false");
+    await act(async () => finishRead());
+    await act(() => vi.waitFor(() => expect(banner()).toBeNull()));
+    expect(editable()).toBe("true");
+    expect(
+      page.container.querySelector("[data-editor-body]")?.textContent,
+    ).toBe("Newest on disk\n");
   });
 
   it("keeps a draft whose save failed and saves it again, even after a rejected bridge call", async () => {
