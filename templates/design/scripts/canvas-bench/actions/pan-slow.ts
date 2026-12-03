@@ -13,11 +13,6 @@ import {
 } from "../lib.ts";
 import { calibratePxPerTick } from "./pan.ts";
 
-// A slow hand pan: short trackpad-sized bursts with pauses longer than the
-// canvas's 120 ms view commit, so screens are admitted while the pan goes on.
-// Nothing waits for loading. About 330 px/s averaged over burst and pause.
-// Each leg covers this share of the board's vertical extent; the pan goes down
-// and then back to the start.
 const LEG_FRACTION = 0.25;
 const WHEEL_DELTA = 12;
 const TICK_INTERVAL_MS = 16;
@@ -36,9 +31,6 @@ const CAUSE_WINDOW_MS = 500;
 type Pause = { from: number; to: number };
 type Burst = { from: number; to: number };
 
-// Frames over CAUSE_FRAME_MS that end within CAUSE_WINDOW_MS after a load
-// start, against what chance gives: the share of the run covered by those
-// windows times the number of long frames.
 function causeCheck(
   frameEnds: { end: number; ms: number }[],
   loadStarts: number[],
@@ -74,6 +66,7 @@ async function slowLeg(
   sign: 1 | -1,
   pauses: Pause[],
   bursts: Burst[],
+  endsRun: boolean,
 ) {
   const { page } = ctx;
   let sent = 0;
@@ -87,6 +80,7 @@ async function slowLeg(
     sent += burst;
     const from = await pageNow(page);
     bursts.push({ from: burstFrom, to: from });
+    if (endsRun && sent >= ticks) return;
     await page.waitForTimeout(PAUSE_MS);
     pauses.push({ from, to: await pageNow(page) });
   }
@@ -138,22 +132,23 @@ const action: CanvasBenchAction = {
     await ctx.sampler.start();
     const samplerStart = await pageNow(page);
     const startedAt = performance.now();
-    await slowLeg(ctx, ticks, 1, pauses, bursts);
+    await slowLeg(ctx, ticks, 1, pauses, bursts, false);
     const atFarEnd = await readCamera(page);
     if (!atFarEnd) ctx.fail(`run ${run}: canvas camera vanished mid-pan`);
     const forwardLoadsEnd = await pageNow(page);
-    await slowLeg(ctx, ticks, -1, pauses, bursts);
-    const elapsedMs = performance.now() - startedAt;
+    await slowLeg(ctx, ticks, -1, pauses, bursts, true);
     const lastInputAt = performance.now();
-    const lastWheelPageMs = pauses[pauses.length - 1]?.from ?? 0;
+    const elapsedMs = lastInputAt - startedAt;
+    const lastWheelPageMs = bursts[bursts.length - 1]?.to ?? 0;
     const settleMs = await measureSettleMs(page, lastInputAt, END_TAIL_MS);
     const tailLeft = END_TAIL_MS - (performance.now() - lastInputAt);
     if (tailLeft > 0) await page.waitForTimeout(tailLeft);
-    const lateSettle =
+    const [sampled, lateSettle] = await Promise.all([
+      ctx.sampler.stop(),
       settleMs === null
         ? measureSettleMs(page, lastInputAt, SETTLE_BUDGET_MS)
-        : null;
-    const sampled = await ctx.sampler.stop();
+        : null,
+    ]);
     const firstFrameAt = await page.evaluate(
       () => window.__bench?.firstFrameAt ?? null,
     );
@@ -161,7 +156,7 @@ const action: CanvasBenchAction = {
       ctx.fail(`run ${run}: the sampler recorded no first frame time`);
     }
     const loads = await loadTracker.finish();
-    const settledMs = settleMs ?? (await lateSettle);
+    const settledMs = settleMs ?? lateSettle;
     if (settledMs === null) {
       const visible = await readVisibleScreens(page);
       const unloaded = visible.screens.filter((screen) => !screen.loaded);
@@ -232,7 +227,7 @@ const action: CanvasBenchAction = {
         `run ${run}: the camera ended ${Math.round(returnErrorPx)}px from where it started, over ${RETURN_TOLERANCE_FRACTION * 100}% of the ${Math.round(forwardPx)}px leg`,
       );
     }
-    const screenLoads = loads.extra.screenLoadsDuringAction ?? 0;
+    const screenLoads = loads.extra.screenLoadsDuringAction;
     if (screenLoads === 0) {
       ctx.fail(
         `run ${run}: no screen iframe started loading during the pan, so it tested nothing (zoom out or use a board with screens to reveal)`,

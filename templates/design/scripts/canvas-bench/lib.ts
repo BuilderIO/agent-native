@@ -12,8 +12,6 @@ import { tmpdir } from "node:os";
 
 import type { Page } from "@playwright/test";
 
-// Mutable on purpose: `--viewport` overwrites it once at startup, before any
-// context is created, so every reader (actions, result JSON) sees one size.
 export const VIEWPORT = { width: 1280, height: 720 };
 
 export function parseViewport(raw: string): { width: number; height: number } {
@@ -637,9 +635,6 @@ declare global {
 
 export type ScreenLoadWindow = { from: number; to: number };
 
-// A screen iframe starts loading the moment the canvas inserts it, so the
-// count is iframe elements added to the DOM (a culled screen that comes back
-// is a fresh iframe and counts again). Times are page `performance.now()`.
 async function installScreenLoadObserver(page: Page, selector: string) {
   await page.evaluate((sel) => {
     const state = { added: [] as number[] };
@@ -667,24 +662,24 @@ export const countInWindows = (times: number[], windows: ScreenLoadWindow[]) =>
 export const maxLoadsInWindow = (times: number[], windowMs: number) => {
   const sorted = [...times].sort((a, b) => a - b);
   let max = 0;
-  let from = 0;
-  for (let to = 0; to < sorted.length; to += 1) {
-    while (sorted[to]! - sorted[from]! > windowMs) from += 1;
-    max = Math.max(max, to - from + 1);
+  for (const [i, start] of sorted.entries()) {
+    let inWindow = 0;
+    for (const time of sorted.slice(i)) {
+      if (time - start > windowMs) break;
+      inWindow += 1;
+    }
+    max = Math.max(max, inWindow);
   }
   return max;
 };
 
 export type ScreenLoadTracker = {
-  // Loads while the sampler ran, as `extra` fields every pan-type action reports.
   finish(): Promise<{
     extra: Record<string, number>;
     added: number[];
   }>;
 };
 
-// Counts screen iframes that start loading while `ctx.sampler` is sampling, by
-// wrapping the sampler's start and stop. Call before the first sampler.start().
 export async function trackScreenLoads(
   ctx: ActionContext,
 ): Promise<ScreenLoadTracker> {
@@ -698,15 +693,14 @@ export async function trackScreenLoads(
     windows.push({ from: await pageNow(page), to: Infinity });
   };
   sampler.stop = async () => {
-    const open = windows[windows.length - 1];
-    if (open) open.to = await pageNow(page);
+    for (const open of windows.slice(-1)) open.to = await pageNow(page);
     return stop();
   };
   return {
     async finish() {
       sampler.start = start;
       sampler.stop = stop;
-      const state = await page.evaluate(() => window.__screenLoads ?? null);
+      const state = await page.evaluate(() => window.__screenLoads);
       if (!state) ctx.fail("screen load observer vanished from the page");
       const added = state.added.filter((t) => countInWindows([t], windows));
       return {

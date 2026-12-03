@@ -1,13 +1,10 @@
-import { createReadStream, createWriteStream, unlinkSync } from "node:fs";
+import { createReadStream, createWriteStream, rmSync } from "node:fs";
 import { createInterface } from "node:readline";
 
 import type { Browser, CDPSession } from "@playwright/test";
 
 import { SanityFailure, percentile, round } from "./lib.ts";
 
-// rAF on the top page cannot see stalls in the separate renderer that holds the
-// screen iframes or on the GPU main thread. A browser-level Chrome trace sees
-// all processes, so presented frames and long tasks come from it.
 const CATEGORIES = [
   "disabled-by-default-devtools.timeline.frame",
   "devtools.timeline",
@@ -42,9 +39,6 @@ export type PresentedMetrics = {
   presentedIntervalWorstMs: number | null;
   presentedGapsOver50Ms: number;
   presentedGapsOver100Ms: number;
-  // Set only when the action reported wheel bursts: gaps over 100 ms whose
-  // overlap with a burst exceeds 100 ms, so the pauses between bursts are not
-  // counted as freezes.
   presentedGapsOver100MsDuringInput?: number;
   longTaskThresholdMs: number;
   longTasks: {
@@ -61,6 +55,7 @@ type TraceEvent = {
   tid?: number;
   ts?: number;
   dur?: number;
+  id2?: { local?: string; global?: string };
   args?: Record<string, unknown>;
 };
 
@@ -106,14 +101,22 @@ export class FrameTraceWindow {
   }
 
   async stopToFile(): Promise<void> {
-    const complete = new Promise<string>((resolve, reject) => {
-      this.session.once("Tracing.tracingComplete", (event) => {
-        if (event.stream) resolve(event.stream);
-        else reject(new SanityFailure("Tracing.tracingComplete had no stream"));
-      });
-    });
+    const complete = new Promise<{ stream: string; dataLoss: boolean }>(
+      (resolve, reject) => {
+        this.session.once("Tracing.tracingComplete", (event) => {
+          if (event.stream) {
+            resolve({
+              stream: event.stream,
+              dataLoss: event.dataLossOccurred === true,
+            });
+          } else {
+            reject(new SanityFailure("Tracing.tracingComplete had no stream"));
+          }
+        });
+      },
+    );
     await this.session.send("Tracing.end");
-    const handle = await complete;
+    const { stream: handle, dataLoss } = await complete;
     const out = createWriteStream(this.file);
     try {
       for (;;) {
@@ -131,6 +134,11 @@ export class FrameTraceWindow {
         if (chunk.eof) break;
       }
       await this.session.send("IO.close", { handle });
+      if (dataLoss) {
+        throw new SanityFailure(
+          `trace ${this.file} lost events (the trace buffer overflowed); its metrics describe only part of the run`,
+        );
+      }
     } finally {
       await new Promise<void>((resolve) => out.end(() => resolve()));
       await this.session.detach().catch(() => {});
@@ -154,7 +162,6 @@ async function* traceEvents(file: string): AsyncGenerator<TraceEvent> {
       .trim()
       .replace(/^\{"traceEvents":\s*\[/, "")
       .replace(/,$/, "");
-    // The last event shares its line with the `],"metadata":` footer.
     const footer = line.indexOf('],"metadata":');
     if (footer !== -1) line = line.slice(0, footer);
     if (line.startsWith("{")) {
@@ -182,7 +189,8 @@ export async function analyzeTraceWindow(
   const processNames = new Map<number, string>();
   const threadNames = new Map<string, string>();
   const presentedTsByPid = new Map<number, number[]>();
-  const stateCounts = new Map<number, Record<string, number>>();
+  const stateCounts = new Map<number, Partial<Record<string, number>>>();
+  const openReporters = new Map<string, string>();
   const longTasks: { pid: number; tid: number; ms: number }[] = [];
   let pageRendererPid: number | null = null;
   let markTs: number | null = null;
@@ -208,19 +216,28 @@ export async function analyzeTraceWindow(
     }
     if (
       e.name === "PipelineReporter" &&
-      e.ph === "b" &&
+      (e.ph === "b" || e.ph === "e") &&
       e.pid !== undefined &&
       typeof e.ts === "number"
     ) {
-      const reporter = e.args?.frame_reporter as { state?: string } | undefined;
-      const state = reporter?.state ?? "UNKNOWN";
-      const counts = stateCounts.get(e.pid) ?? {};
-      counts[state] = (counts[state] ?? 0) + 1;
-      stateCounts.set(e.pid, counts);
-      if (PRESENTED_STATES.has(state)) {
-        const list = presentedTsByPid.get(e.pid) ?? [];
-        list.push(e.ts);
-        presentedTsByPid.set(e.pid, list);
+      const key = `${e.pid}:${e.id2?.local ?? e.id2?.global}`;
+      if (e.ph === "b") {
+        const reporter = e.args?.frame_reporter as
+          | { state?: string }
+          | undefined;
+        const state = reporter?.state ?? "UNKNOWN";
+        const counts = stateCounts.get(e.pid) ?? {};
+        counts[state] = (counts[state] ?? 0) + 1;
+        stateCounts.set(e.pid, counts);
+        openReporters.set(key, state);
+      } else {
+        const state = openReporters.get(key);
+        openReporters.delete(key);
+        if (state !== undefined && PRESENTED_STATES.has(state)) {
+          const list = presentedTsByPid.get(e.pid) ?? [];
+          list.push(e.ts);
+          presentedTsByPid.set(e.pid, list);
+        }
       }
     }
     if (
@@ -279,7 +296,6 @@ export async function analyzeTraceWindow(
     tracedMs: (maxTs - minTs) / 1000,
     pageRendererPid,
     intervalsMs,
-    // The mark's trace ts and its page performance.now() are the same instant.
     presentedAtPageMs: presented.map((ts) => (ts - markTs) / 1000 + markPageMs),
     presented: presented.length,
     dropped: counts.STATE_DROPPED ?? 0,
@@ -370,8 +386,6 @@ export function mergePresented(
         windows.map((w) => w.pageRendererPid),
         windows.map((w) => w.tasks.pageMain),
       ),
-      // No separate screens renderer means the screens share the page process;
-      // that is reported as not found, never as zero tasks.
       screensProcess: summarizeTasks(
         screensPids.length > 0,
         screensPids,
@@ -386,10 +400,4 @@ export function mergePresented(
   };
 }
 
-export const removeTrace = (file: string) => {
-  try {
-    unlinkSync(file);
-  } catch {
-    // a missing trace file is already gone
-  }
-};
+export const removeTrace = (file: string) => rmSync(file, { force: true });

@@ -246,6 +246,15 @@ try {
   console.error(error instanceof Error ? error.message : error);
   process.exit(2);
 }
+const navigationOwners = actions
+  .filter((action) => action.ownsNavigation)
+  .map((action) => action.name);
+if (navigationOwners.length && (frameTrace || startZoomPct !== null)) {
+  console.error(
+    `${navigationOwners.join(", ")} navigates and samples on its own, so --frame-trace and --zoom do not apply to it`,
+  );
+  process.exit(2);
+}
 const mutating = actions.filter((action) => action.mutatesDesign);
 if (values.design !== undefined && mutating.length) {
   console.error(
@@ -1018,12 +1027,12 @@ async function measureAction(
             const file = `${runDir}/run-${run}-${name}-frames-${index}.trace.json`;
             const mark = `${run}-${name}-${index}-${Date.now()}`;
             const opened = await FrameTraceWindow.start(browser, file, mark);
-            traceOpen.push({ window: opened, file, mark, markPageMs: 0 });
-            const markPageMs = await page.evaluate(
+            const entry = { window: opened, file, mark, markPageMs: 0 };
+            traceOpen.push(entry);
+            entry.markPageMs = await page.evaluate(
               (markName) => performance.mark(markName).startTime,
               opened.pidMark,
             );
-            traceOpen[traceOpen.length - 1]!.markPageMs = markPageMs;
           }
           sampledStartedAt = Date.now();
           osFocus.start();
@@ -1137,11 +1146,13 @@ async function measureAction(
 
     if (action.ownsNavigation) osFocus.start();
     const actionStartedAt = Date.now();
-    const { frames, longFrames, extra } = await action
-      .run(ctx)
-      .finally(async () => {
-        for (const open of traceOpen.splice(0)) await open.window.abort();
-      });
+    let outcome: ActionResult;
+    try {
+      outcome = await action.run(ctx);
+    } finally {
+      for (const open of traceOpen.splice(0)) await open.window.abort();
+    }
+    const { frames, longFrames, extra } = outcome;
     timings.actionMs = Date.now() - actionStartedAt;
     if (frameTrace) {
       const stats = [];
@@ -1155,7 +1166,6 @@ async function measureAction(
         );
         if (!values["keep-trace"]) removeTrace(traced.file);
       }
-      // Wheel bursts are ms since the sampler start; the trace is on page time.
       const samplerStart = extra.samplerStartPageMs;
       const bursts = extra.wheelBurstsMs;
       const inputBursts: [number, number][] | undefined =

@@ -112,8 +112,13 @@ const action: CanvasBenchAction = {
       await setCtrl(false);
       await page.mouse.up().catch(() => {});
     }
-    const sampled = await ctx.sampler.stop();
-    settleMs ??= await measureSettleMs(page, lastInputSettleSince, 30_000);
+    const [sampled, lateSettleMs] = await Promise.all([
+      ctx.sampler.stop(),
+      settleMs === null
+        ? measureSettleMs(page, lastInputSettleSince, 30_000)
+        : null,
+    ]);
+    settleMs ??= lateSettleMs;
     const seen = await page.evaluate(() => window.__replayInput);
     if (!seen || seen.wheel + seen.pointerdown + seen.pointermove === 0) {
       ctx.fail(`run ${run}: none of the replayed input reached the page`);
