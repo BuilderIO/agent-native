@@ -177,7 +177,9 @@ export function diffFrameAgainstCapture(
     for (const kid of unmatched) {
       const id = idOf(kid);
       if (id && inherited) {
-        const previous = currentKids[currentKids.indexOf(kid) - 1];
+        const position = currentKids.indexOf(kid);
+        const previous =
+          position > 0 ? itemAt(currentKids, position - 1) : undefined;
         const previousId = previous && idOf(previous);
         emit(
           id,
@@ -404,22 +406,23 @@ function reinsertAdded(
   const addedId = added && idOf(added);
   const root = parseFragment(html, { sourceCodeLocationInfo: true });
   const inserts: Array<[number, string]> = [];
-  let found = false;
-  nodeIdsAtAnchor(elements, change.anchor).forEach((id, copy) => {
+  let parents = 0;
+  for (const [copy, id] of nodeIdsAtAnchor(elements, change.anchor).entries()) {
     const parent = findById(root, id);
     const location = parent?.sourceCodeLocation;
-    if (!parent || !location) return;
-    found = true;
+    if (!parent || !location) continue;
+    parents += 1;
     if (addedId && elementChildren(parent).some((kid) => idOf(kid) === addedId))
-      return;
-    const previous = change.placedAfter
+      continue;
+    const placedAfter = change.placedAfter;
+    const previous = placedAfter
       ? elementChildren(parent).find((kid) => {
           const kidId = idOf(kid);
           const anchor = kidId ? elements[kidId]?.anchor : undefined;
-          return anchor && sameAnchor(anchor, change.placedAfter!);
+          return anchor && sameAnchor(anchor, placedAfter);
         })
       : undefined;
-    const at = change.placedAfter
+    const at = placedAfter
       ? (previous?.sourceCodeLocation?.endOffset ??
         location.endTag?.startOffset ??
         location.endOffset)
@@ -429,8 +432,8 @@ function reinsertAdded(
         ? change.after.replace(addedId, `${addedId}-${copy}`)
         : change.after;
     inserts.push([at, markup]);
-  });
-  if (!found) return null;
+  }
+  if (parents === 0) return null;
   let content = html;
   for (const [at, markup] of inserts.sort((a, b) => b[0] - a[0])) {
     content = content.slice(0, at) + markup + content.slice(at);

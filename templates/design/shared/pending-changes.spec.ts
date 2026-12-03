@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { stripEditorOnlyAttributes } from "./code-layer";
+import { itemAt } from "./item-at";
 import {
   changeLanded,
   copiesOf,
@@ -246,7 +247,8 @@ describe("changeLanded and reapplyChange", () => {
       "<p ",
       '<p data-agent-native-node-id="d">New</p><p ',
     );
-    const [addition] = diff(added);
+    const addition = itemAt(diff(added), 0);
+    if (!addition) throw new Error("expected an added change");
     expect(addition.placedAfter).toEqual(at(2));
     const readded = reapplyChange(baseline.html, addition, baseline.elements);
     expect(readded).toBe(added);
