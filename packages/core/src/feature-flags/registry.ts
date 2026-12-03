@@ -59,13 +59,6 @@ export const BUILDER_CREDIT_USAGE_REPORTING_FLAG = defineFeatureFlag({
   description: "Show connected Builder workspace referral details in Usage.",
 });
 
-export const AN_STUDIO_FLAG = defineFeatureFlag({
-  key: "an-studio",
-  displayName: "AN Studio",
-  description:
-    "Run Design on AN's Builder service account and its own Fusion project per app, with no Builder menus.",
-});
-
 export const CONNECT_TO_YOUR_AGENT_FLAG = defineFeatureFlag({
   key: "connect-to-your-agent",
   displayName: "Connect to your agent",

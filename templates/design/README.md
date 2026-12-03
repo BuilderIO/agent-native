@@ -44,7 +44,9 @@ questions for a deployment, set `DESIGN_SKIP_FIRST_PROMPT_QUESTIONS=false` (or
 configure `designFirstPrompt.skipIntakeQuestions: false` in
 `server/plugins/config.ts`).
 
-Under the `an-studio` flag, each app owner gets 15 credits per UTC day and 5
+AN Studio is off unless the `an-studio` LaunchDarkly flag is on for the
+design's owner; set `LAUNCHDARKLY_SDK_KEY` on the deployment, or it stays off.
+Under the flag, each app owner gets 15 credits per UTC day and 5
 apps. Override them with `DESIGN_AN_STUDIO_DAILY_CREDITS` and
 `DESIGN_AN_STUDIO_APPS_PER_OWNER`. `DESIGN_AN_STUDIO_MONTHLY_CREDITS_PER_ORG`
 adds a per-workspace monthly cap; it is off while unset.

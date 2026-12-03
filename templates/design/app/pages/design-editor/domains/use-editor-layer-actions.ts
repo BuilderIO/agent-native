@@ -1,6 +1,4 @@
 import { agentNativePath } from "@agent-native/core/client/api-path";
-import { useFeatureFlag } from "@agent-native/core/client/feature-flags";
-import { AN_STUDIO_FLAG } from "@agent-native/core/feature-flags/registry";
 import { type CodeLayerNode, type CodeLayerTreeNode } from "@shared/code-layer";
 import type { InteractionState } from "@shared/interaction-states";
 import { isRunningAppSourceType } from "@shared/source-mode";
@@ -30,6 +28,7 @@ import type {
   ElementSelectionIntent,
 } from "@/components/design/types";
 
+import { useAnStudioEnabled } from "../../../lib/an-studio";
 import {
   bridgeSourceIdForCodeLayerNode,
   canonicalElementInfoForCodeLayerNode,
@@ -1634,7 +1633,7 @@ export function useEditorLayerActions({
     onRuntimeLayerSnapshot: handleScreenRuntimeLayerSnapshot,
     refreshFrame: editorModes.appFrameRefresh,
   });
-  const anStudioEnabled = useFeatureFlag(AN_STUDIO_FLAG.key);
+  const anStudioEnabled = useAnStudioEnabled();
   const codePanel = useInteractCodePanel({
     enabled: anStudioEnabled && designSourceType === "fusion",
     interactActive: mode === "interact",

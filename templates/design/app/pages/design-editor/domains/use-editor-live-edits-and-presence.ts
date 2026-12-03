@@ -6,9 +6,7 @@ import {
   type AttributedRecentEdit,
   type OtherPresence,
 } from "@agent-native/core/client/collab";
-import { useFeatureFlag } from "@agent-native/core/client/feature-flags";
 import { useLab } from "@agent-native/core/client/labs";
-import { AN_STUDIO_FLAG } from "@agent-native/core/feature-flags/registry";
 import { resolveSourceCapabilities } from "@shared/capability-resolver";
 import {
   buildCodeLayerProjection,
@@ -34,6 +32,7 @@ import { toast } from "sonner";
 import { componentInstanceHasLocalOverrides } from "@/components/design/edit-panel/component-section";
 import { findCanvasIframeForScreen } from "@/components/design/multi-screen/iframe-targeting";
 
+import { useAnStudioEnabled } from "../../../lib/an-studio";
 import {
   bridgeSourceIdForCodeLayerNode,
   codeLayerSelectorAliases,
@@ -915,7 +914,7 @@ export function useEditorLiveEditsAndPresence({
     setBuilderHostConfirmed(true);
   }, [fusionApp?.source]);
 
-  const anStudioEnabled = useFeatureFlag(AN_STUDIO_FLAG.key);
+  const anStudioEnabled = useAnStudioEnabled();
   const fullAppBuildingEnabled =
     useLab(FULL_APP_BUILDING_LAB) || anStudioEnabled;
 

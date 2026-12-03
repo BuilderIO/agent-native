@@ -816,7 +816,6 @@ export {
   BUILDER_PUBLISH_MCP_RESOURCE,
   canAuthorizeBuilderApiRequest,
   hasBuilderApiCredentialCustody,
-  hasStoredBuilderApiOAuthGrant,
   resolveBuilderApiAuthorization,
   resolveBuilderLegacyRequestAuthorization,
   resolveBuilderRequestAuthorization,
@@ -942,7 +941,6 @@ export {
   archiveFusionBranch,
   mergeFusionBranch,
   deleteFusionProject,
-  getBuilderCreditUsage,
   getFusionBranchEditorUrl,
   getFusionHostingUrl,
   type FusionBranchRef,
@@ -950,8 +948,7 @@ export {
   type SendFusionMessageResult,
 } from "./fusion-app.js";
 export {
-  getAnStudioServiceAccountEmail,
-  refreshAnStudioServiceAccount,
+  isAnStudioFlagEnabled,
   registerAnStudioChatHooks,
   registerAnStudioServiceAccountRefresh,
   runAsAnStudioServiceAccount,

@@ -4,7 +4,6 @@ import {
   useAgentChatHomeHandoff,
   useAgentChatHomeHandoffLinks,
 } from "@agent-native/core/client/agent-chat";
-import { useFeatureFlag } from "@agent-native/core/client/feature-flags";
 import {
   getBrowserTabId,
   useActionQuery,
@@ -13,7 +12,6 @@ import {
 import { isEmbedAuthActive } from "@agent-native/core/client/host";
 import { useT } from "@agent-native/core/client/i18n";
 import { useIsMcpAppWidgetEmbed } from "@agent-native/core/client/mcp-app-host";
-import { AN_STUDIO_FLAG } from "@agent-native/core/feature-flags/registry";
 import { HeaderActionsProvider } from "@agent-native/toolkit/app-shell";
 import { AgentSidebar, focusAgentChat } from "@agent-native/toolkit/app/chat";
 import { useGuidedQuestionFlow } from "@agent-native/toolkit/app/chat/agentkit-chat";
@@ -40,6 +38,7 @@ import {
 import { isEmbedChromeRequested } from "@/lib/embed-chrome";
 import { cn } from "@/lib/utils";
 
+import { useAnStudioEnabled } from "../../lib/an-studio";
 import { DesignComposerContextProvider } from "../editor/DesignComposerContextProvider";
 import {
   FigmaLinkComposerBubble,
@@ -130,7 +129,7 @@ export function Layout({ children }: LayoutProps) {
     if (!designId) return null;
     return { type: "design" as const, id: designId };
   }, [location.pathname]);
-  const anStudioEnabled = useFeatureFlag(AN_STUDIO_FLAG.key);
+  const anStudioEnabled = useAnStudioEnabled();
   const { data: designRole } = useActionQuery<{ role: string | null }>(
     "get-design-role",
     { designId: designScope?.id ?? "" },

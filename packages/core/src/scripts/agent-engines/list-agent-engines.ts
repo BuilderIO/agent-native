@@ -273,8 +273,6 @@ export async function run(args: Record<string, string> = {}): Promise<string> {
       let configured: boolean | undefined;
       let configuredError: string | undefined;
       try {
-        // The service account supplies Builder's credentials, so the picker
-        // must not ask these users to connect.
         configured =
           (e.name === "builder" && (await isAnStudioChatActive())) ||
           (await isStoredEngineUsableForRequest(

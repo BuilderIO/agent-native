@@ -1,7 +1,6 @@
 import { fail } from "@agent-native/core/action";
-import { evaluateFeatureFlag } from "@agent-native/core/feature-flags";
-import { AN_STUDIO_FLAG } from "@agent-native/core/feature-flags/registry";
 import { getUserLabState } from "@agent-native/core/labs/server";
+import { isAnStudioFlagEnabled } from "@agent-native/core/server";
 import {
   getRequestOrgId,
   getRequestUserEmail,
@@ -20,11 +19,10 @@ export async function isFullAppBuildingEnabled(ctx?: {
       statusCode: 401,
     });
   }
-  // AN Studio is built on Fusion apps, so its flag turns full app building on.
   if (
-    await evaluateFeatureFlag(AN_STUDIO_FLAG.key, {
+    await isAnStudioFlagEnabled({
       userEmail,
-      orgId: ctx?.orgId ?? getRequestOrgId() ?? null,
+      orgId: ctx?.orgId ?? getRequestOrgId(),
     })
   )
     return true;

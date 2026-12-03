@@ -423,8 +423,10 @@ describe("list-agent-engines", () => {
     const result = JSON.parse(await run());
 
     expect(
-      result.engines.find((engine: any) => engine.name === "builder")
-        ?.configured,
+      result.engines.find(
+        (engine: { name: string; configured: boolean }) =>
+          engine.name === "builder",
+      )?.configured,
     ).toBe(true);
   });
 

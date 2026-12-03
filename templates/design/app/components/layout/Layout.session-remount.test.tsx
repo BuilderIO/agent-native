@@ -26,8 +26,8 @@ vi.mock("@agent-native/core/client/hooks", async (importOriginal) => ({
     data: roleState.role === undefined ? undefined : { role: roleState.role },
   }),
 }));
-vi.mock("@agent-native/core/client/feature-flags", () => ({
-  useFeatureFlag: () => roleState.studio,
+vi.mock("@agent-native/core/client/launchdarkly", () => ({
+  useLaunchDarklyFlag: () => roleState.studio,
 }));
 vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,

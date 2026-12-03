@@ -8,7 +8,7 @@ import { z } from "zod";
 
 import { getDb, schema } from "../db/index.js";
 
-export const AN_STUDIO_LIMIT_CODE = "an_studio_limit_reached";
+const AN_STUDIO_LIMIT_CODE = "an_studio_limit_reached";
 
 export type AnStudioLimitKind = "daily" | "monthly" | "apps";
 

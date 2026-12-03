@@ -31,8 +31,8 @@ vi.mock("@agent-native/core/client/hooks", () => ({
   actionErrorMessage: (error: unknown) =>
     error instanceof Error ? error.message : undefined,
 }));
-vi.mock("@agent-native/core/client/feature-flags", () => ({
-  useFeatureFlag: () => false,
+vi.mock("@agent-native/core/client/launchdarkly", () => ({
+  useLaunchDarklyFlag: () => false,
 }));
 vi.mock("sonner", () => ({
   toast: {

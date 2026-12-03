@@ -166,7 +166,6 @@ export async function sendPendingFirstPrompt(
     await keepForRetry(failureMessage(error));
     throw error;
   }
-  // A dispatched run can still fail (Fusion reports the error in its stream).
   if (!sent.error || sent.timedOut || sent.unconfirmed) return null;
   const error = failureMessage(sent.error ?? "The first prompt was not sent");
   await keepForRetry(error);

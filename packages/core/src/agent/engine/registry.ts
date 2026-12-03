@@ -1340,7 +1340,6 @@ export async function isResolvedEngineUsableForRequest(
     credentialIdentity?: BuilderCredentialLookupIdentity;
   } = {},
 ): Promise<boolean> {
-  // The service account supplies Builder's credentials, not the user.
   if (isAnStudioChatEngine(engine)) return true;
   const entry = _registry.get(engine.name);
   // Custom engines may have their own credential contract outside the core
@@ -1458,8 +1457,6 @@ export async function resolveEngine(
     return engineOption as AgentEngine;
   }
 
-  // Ahead of explicit engine names: the client submits its stored engine, which
-  // would otherwise send a service-account user to their own missing keys.
   const anStudio = await resolveAnStudioChatIdentity();
   if (anStudio) return createAnStudioChatEngine(anStudio);
 

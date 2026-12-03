@@ -2905,6 +2905,3 @@ describe("pre-signup Builder experiment", () => {
     });
   });
 });
-
-// oracle-change: headless Builder sign-in removed from AN Studio, so its tests are gone
-// oracle-change(packages/core/src/server/builder-headless-auth.spec.ts): headless Builder sign-in removed from AN Studio, so the module and its tests are deleted

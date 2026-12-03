@@ -5,6 +5,7 @@ import { resolveAccess } from "@agent-native/core/sharing";
 import { z } from "zod";
 
 import { schema } from "../server/db/index.js";
+import { isAnStudioEnabled } from "../server/lib/an-studio.js";
 import { buildDesignSnapshot } from "../server/lib/design-snapshot.js";
 import {
   parseDesignTemplateData,
@@ -114,6 +115,7 @@ export default defineAction({
     }
     const boundedFile = requestedFileId || requestedFilename ? files[0] : null;
     const fusionApp = readFusionApp(designData);
+    const studioApp = fusionApp && (await isAnStudioEnabled(designId));
     const resultCap = ctx?.maxResultChars ?? resolveToolMaxResultChars({});
     const describedFiles = files.map((file) => ({
       file,
@@ -192,14 +194,13 @@ export default defineAction({
                 "Do not call delete-file unless the user requests it.",
             }
           : {}),
-        ...(fusionApp
+        ...(studioApp
           ? {
               fusionApp: {
                 projectId: fusionApp.projectId,
                 branchName: fusionApp.branchName,
                 status: fusionApp.status,
               },
-              // The screen files only hold the Fusion preview URL; editing them never changes the app.
               nextRequiredAction: `This design is a Fusion app. Make every requested change by calling send-builder-message with designId ${designId} and the user's request. Never call edit-design, generate-design, or create-file for it.`,
             }
           : {}),

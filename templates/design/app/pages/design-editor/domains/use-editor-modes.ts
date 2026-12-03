@@ -1,9 +1,7 @@
-import { useFeatureFlag } from "@agent-native/core/client/feature-flags";
 import {
   useActionMutation,
   useActionQuery,
 } from "@agent-native/core/client/hooks";
-import { AN_STUDIO_FLAG } from "@agent-native/core/feature-flags/registry";
 import { getFrameGroupBounds } from "@shared/canvas-math";
 import { type CodeLayerNode } from "@shared/code-layer";
 import {
@@ -20,6 +18,7 @@ import { toast } from "sonner";
 import { isShowKeyboardShortcutsHotkey } from "@/hooks/useDesignHotkeys";
 import { prettyScreenName } from "@/lib/screen-names";
 
+import { useAnStudioEnabled } from "../../../lib/an-studio";
 import {
   boardRenderOffset,
   penPathForVectorEdit,
@@ -639,7 +638,7 @@ export function useEditorModes({
       }),
     [handleModeChange],
   );
-  const anStudioEnabled = useFeatureFlag(AN_STUDIO_FLAG.key);
+  const anStudioEnabled = useAnStudioEnabled();
   const interactLocationEnabled =
     anStudioEnabled && designSourceType === "fusion";
   const screenMetadata = useMemo(

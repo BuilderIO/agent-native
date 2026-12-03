@@ -4,11 +4,11 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   getUserLabState: vi.fn(),
   getRequestUserEmail: vi.fn<() => string | undefined>(),
-  evaluateFeatureFlag: vi.fn(async () => false),
+  anStudioFlag: vi.fn(async () => false),
 }));
 
-vi.mock("@agent-native/core/feature-flags", () => ({
-  evaluateFeatureFlag: mocks.evaluateFeatureFlag,
+vi.mock("@agent-native/core/server", () => ({
+  isAnStudioFlagEnabled: mocks.anStudioFlag,
 }));
 
 vi.mock("@agent-native/core/labs/server", () => ({
@@ -47,7 +47,7 @@ describe("full app building Labs gate", () => {
   });
 
   it("is on for AN Studio users even when their lab is off", async () => {
-    mocks.evaluateFeatureFlag.mockResolvedValueOnce(true);
+    mocks.anStudioFlag.mockResolvedValueOnce(true);
     mocks.getUserLabState.mockResolvedValue({
       enabled: false,
       source: "choice",

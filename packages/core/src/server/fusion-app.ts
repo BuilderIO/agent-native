@@ -518,14 +518,9 @@ export async function sendFusionBranchMessage(
         timedOut: true,
       };
     }
-    // fetch reports every network failure as "fetch failed"; the cause names it.
-    const cause =
-      error instanceof Error && error.cause instanceof Error
-        ? `: ${error.cause.message}`
-        : "";
     return {
       sent: false,
-      error: error instanceof Error ? error.message + cause : String(error),
+      error: error instanceof Error ? error.message : String(error),
     };
   } finally {
     clearTimeout(timer);

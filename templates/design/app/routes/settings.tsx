@@ -1,8 +1,6 @@
-import { useFeatureFlag } from "@agent-native/core/client/feature-flags";
 import { useT } from "@agent-native/core/client/i18n";
 import { buildSettingsRoute } from "@agent-native/core/client/navigation";
 import { useOrg } from "@agent-native/core/client/org";
-import { AN_STUDIO_FLAG } from "@agent-native/core/feature-flags/registry";
 import { ObservabilityDashboard } from "@agent-native/toolkit/app/observability";
 import {
   AccountSettingsCard,
@@ -17,6 +15,7 @@ import { useMemo } from "react";
 import enUSMessages from "@/i18n/en-US";
 
 import changelog from "../../CHANGELOG.md?raw";
+import { useAnStudioEnabled } from "../lib/an-studio";
 
 const OBSERVABILITY_KEYWORDS =
   "observability traces conversations evals experiments feedback review";
@@ -59,7 +58,7 @@ export default function SettingsRoute() {
       ]
     : [];
   const settingsTabs = [...agentSettingsTabs, ...observabilityTabs];
-  const anStudioEnabled = useFeatureFlag(AN_STUDIO_FLAG.key);
+  const anStudioEnabled = useAnStudioEnabled();
   const labs = useMemo(
     () => [
       {

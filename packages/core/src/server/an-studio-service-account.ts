@@ -1,8 +1,7 @@
 import type { AgentEngine } from "../agent/engine/types.js";
 import { getAppConfig } from "../app-config/index.js";
-import { AN_STUDIO_FLAG } from "../feature-flags/registry.js";
-import { evaluateFeatureFlag } from "../feature-flags/store.js";
 import { registerRecurringSweepHandler } from "../jobs/sweep-hooks.js";
+import { isLaunchDarklyFlagEnabled } from "../launchdarkly/evaluate.js";
 import { resolveOrgIdForEmail } from "../org/index.js";
 import { getSetting, putSetting } from "../settings/store.js";
 import { getBuilderOAuthSession } from "./builder-oauth.js";
@@ -21,6 +20,19 @@ const AN_USER_ID_PATTERN = /^[A-Za-z0-9_-]{1,128}$/;
 const REFRESHED_AT_KEY = "an-studio-service-account-refresh";
 const REFRESH_EVERY_MS = 12 * 60 * 60 * 1000;
 const RETRY_AFTER_FAILURE_MS = 60 * 60 * 1000;
+
+const AN_STUDIO_FLAG_KEY = "an-studio";
+
+export function isAnStudioFlagEnabled(actor: {
+  userEmail: string | null | undefined;
+  orgId: string | null | undefined;
+}): Promise<boolean> {
+  return isLaunchDarklyFlagEnabled(
+    AN_STUDIO_FLAG_KEY,
+    { userEmail: actor.userEmail ?? null, orgId: actor.orgId ?? null },
+    false,
+  );
+}
 
 export function getAnStudioServiceAccountEmail(): string | undefined {
   return getAppConfig().onboarding.anStudioBuilderAccount;
@@ -138,8 +150,6 @@ export function getAnStudioChatHooks(): AnStudioChatHooks | null {
 
 export async function isAnStudioChatActive(): Promise<boolean> {
   const userEmail = getRequestUserEmail();
-  // The engine path needs the AN user id; without it the setup check would
-  // report connected while the run falls back to the user's own keys.
   if (
     !getAnStudioServiceAccountEmail() ||
     !userEmail ||
@@ -148,10 +158,7 @@ export async function isAnStudioChatActive(): Promise<boolean> {
   ) {
     return false;
   }
-  return evaluateFeatureFlag(AN_STUDIO_FLAG.key, {
-    userEmail,
-    orgId: getRequestOrgId() ?? null,
-  });
+  return isAnStudioFlagEnabled({ userEmail, orgId: getRequestOrgId() });
 }
 
 export async function resolveAnStudioChatIdentity(): Promise<AnStudioChatIdentity | null> {

@@ -25,7 +25,7 @@ export default defineAction({
   }),
   outputSchema: z.object({ role: z.string() }),
   run: async ({ designId, email }) => {
-    await requireAnStudio();
+    await requireAnStudio(designId);
     const grant = await grantResourceAccess({
       resourceType: "design",
       resourceId: designId,

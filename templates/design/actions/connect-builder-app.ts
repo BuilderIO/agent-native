@@ -88,8 +88,6 @@ export default defineAction({
       };
     }
 
-    // AN Studio creates a Fusion project per app, so no shared branch project
-    // is needed.
     if (!status.builderEnabled && !(await isAnStudioEnabled())) {
       return {
         connected: true,

@@ -1,21 +1,34 @@
 import { fail } from "@agent-native/core/action";
-import { evaluateFeatureFlag } from "@agent-native/core/feature-flags";
-import { AN_STUDIO_FLAG } from "@agent-native/core/feature-flags/registry";
+import { isAnStudioFlagEnabled } from "@agent-native/core/server";
 import {
   getRequestOrgId,
   getRequestUserEmail,
 } from "@agent-native/core/server/request-context";
+import { eq } from "drizzle-orm";
 
-export function isAnStudioEnabled(): Promise<boolean> {
-  const userEmail = getRequestUserEmail();
-  return evaluateFeatureFlag(AN_STUDIO_FLAG.key, {
-    ...(userEmail ? { userEmail } : {}),
-    orgId: getRequestOrgId() ?? null,
-  });
+import { getDb, schema } from "../db/index.js";
+
+export async function isAnStudioEnabled(designId?: string): Promise<boolean> {
+  if (!designId) {
+    return isAnStudioFlagEnabled({
+      userEmail: getRequestUserEmail(),
+      orgId: getRequestOrgId(),
+    });
+  }
+  const rows = await getDb()
+    .select({
+      userEmail: schema.designs.ownerEmail,
+      orgId: schema.designs.orgId,
+    })
+    .from(schema.designs)
+    .where(eq(schema.designs.id, designId))
+    .limit(1);
+  const owner = rows.pop();
+  return owner ? isAnStudioFlagEnabled(owner) : false;
 }
 
-export async function requireAnStudio(): Promise<void> {
-  if (await isAnStudioEnabled()) return;
+export async function requireAnStudio(designId?: string): Promise<void> {
+  if (await isAnStudioEnabled(designId)) return;
   fail("Design app projects are not enabled", {
     errorCode: "an_studio_disabled",
     statusCode: 412,

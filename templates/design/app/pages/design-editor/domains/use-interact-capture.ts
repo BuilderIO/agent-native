@@ -1,9 +1,7 @@
-import { useFeatureFlag } from "@agent-native/core/client/feature-flags";
 import {
   actionErrorMessage,
   useActionMutation,
 } from "@agent-native/core/client/hooks";
-import { AN_STUDIO_FLAG } from "@agent-native/core/feature-flags/registry";
 import type { AppEventProperties } from "@shared/app-events";
 import type {
   CodeLayerProjection,
@@ -37,6 +35,7 @@ import {
 import { trackDesignRelay } from "@/lib/design-relay-tracking";
 import { resolveCodeLayerTargetFromBridge } from "@/pages/design-editor/code-layer-state";
 
+import { useAnStudioEnabled } from "../../../lib/an-studio";
 import type { RuntimeLayerSnapshot } from "../command-types";
 import {
   interactCaptureSupport,
@@ -245,7 +244,7 @@ export function useInteractCapture({
     onRuntimeLayerSnapshot,
     t,
   };
-  const anStudioEnabled = useFeatureFlag(AN_STUDIO_FLAG.key);
+  const anStudioEnabled = useAnStudioEnabled();
   const captureMutation = useActionMutation("capture-screen-to-canvas");
   const captureMutationRef = useRef(captureMutation.mutateAsync);
   captureMutationRef.current = captureMutation.mutateAsync;

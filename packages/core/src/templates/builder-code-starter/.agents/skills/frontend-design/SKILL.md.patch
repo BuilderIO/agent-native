@@ -1,7 +1,7 @@
 ===================================================================
 --- a/.agents/skills/frontend-design/SKILL.md
 +++ b/.agents/skills/frontend-design/SKILL.md
-@@ -50,13 +50,30 @@
+@@ -50,11 +50,18 @@
  or dialog for a small edit, a focused flow for multi-step work.
  
  ## Use the app's design system
@@ -21,17 +21,5 @@
 +semantic color tokens over raw palette colors, and avoid generic gradients,
  glass effects, decorative blobs, and hero sections without a product purpose.
  
-+In this starter the Base UI parts win over the shadcn adapter: build every
-+screen from `@/components/ui/base-ui` (Button, Input, Select, Dialog, Menu,
-+Tabs, Card, Text, Heading, and the rest of that file), and use the shadcn
-+adapter only for a control with no part. Choose a part's `variant`, `color` and
-+`size` props instead of hand-written classes. Set the brand color, type,
-+spacing, radius and shadow by adding the toolkit's token (`--brand-9`,
-+`--font-family-sans`, `--space-3`, `--theme-radius`, `--shadow-2`) to
-+`app/tokens/tokens.css`, and reference tokens (`var(--space-3)`) rather than
-+raw hex or pixel values, so the Design properties panel can find them by name.
-+
  Use the app's local UI adapter for standard controls. In an Agent-Native app,
  check the configured design system and toolkit provider before changing how
- shared controls look. Read `shadcn-ui` when implementing or composing a
- standard control; keep product-specific layout and visual decisions here.

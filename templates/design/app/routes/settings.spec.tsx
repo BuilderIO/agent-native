@@ -31,8 +31,8 @@ const mocks = vi.hoisted(() => ({
   appProjects: false,
 }));
 
-vi.mock("@agent-native/core/client/feature-flags", () => ({
-  useFeatureFlag: () => mocks.appProjects,
+vi.mock("@agent-native/core/client/launchdarkly", () => ({
+  useLaunchDarklyFlag: () => mocks.appProjects,
 }));
 
 vi.mock("@agent-native/core/client/changelog", () => ({

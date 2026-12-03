@@ -414,7 +414,10 @@ export default defineAction({
       actionName: "capture-screen-to-canvas",
     });
     await assertAccess("design", designId, "editor");
-    if (buildBatchId && !refreshFrameId) {
+    const studio =
+      (app ?? refreshFrameId ?? buildBatchId) !== undefined &&
+      (await isAnStudioEnabled(designId));
+    if (studio && buildBatchId && !refreshFrameId) {
       errors.fail(
         "A Build's batch id only goes with the frame being refreshed.",
         "capture_app_invalid",
@@ -548,13 +551,14 @@ export default defineAction({
     }
 
     const appFrame =
-      app !== undefined && (await isAnStudioEnabled())
+      studio && app !== undefined
         ? await prepareAppFrame(app, content, mode, nodeId)
         : null;
 
-    const refreshed = refreshFrameId
-      ? await frameToRefresh(designId, refreshFrameId, appFrame, buildBatchId)
-      : null;
+    const refreshed =
+      studio && refreshFrameId
+        ? await frameToRefresh(designId, refreshFrameId, appFrame, buildBatchId)
+        : null;
     if (refreshed && appFrame) {
       await updateFile.run(
         { id: refreshed.id, content: appFrame.html },

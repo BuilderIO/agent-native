@@ -1,7 +1,5 @@
-import { useFeatureFlagState } from "@agent-native/core/client/feature-flags";
 import { useActionMutation } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
-import { AN_STUDIO_FLAG } from "@agent-native/core/feature-flags/registry";
 import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router";
 
@@ -15,7 +13,7 @@ const SESSION_HEADER = "X-Builder-App-Session";
 const STATUS_PATH = "/_builder.io/api/status-v2";
 const REFRESH_MARGIN_MS = 60_000;
 
-type Failure = "invite" | "other";
+type Failure = "disabled" | "invite" | "other";
 
 function usePhone(): boolean | null {
   const [phone, setPhone] = useState<boolean | null>(null);
@@ -56,7 +54,6 @@ export default function SharePreview() {
     previewId: string;
   }>();
   const phone = usePhone();
-  const anStudio = useFeatureFlagState(AN_STUDIO_FLAG.key);
   const { mutateAsync } = useActionMutation("open-app-preview");
   const openPreview = useRef(mutateAsync);
   openPreview.current = mutateAsync;
@@ -64,7 +61,7 @@ export default function SharePreview() {
   const [failure, setFailure] = useState<Failure | null>(null);
 
   useEffect(() => {
-    if (phone !== false || !anStudio.enabled || !designId || !previewId) return;
+    if (phone !== false || !designId || !previewId) return;
     const controller = new AbortController();
     const { signal } = controller;
     let refreshTimer: ReturnType<typeof setTimeout> | undefined;
@@ -99,15 +96,21 @@ export default function SharePreview() {
     open().catch((error: unknown) => {
       if (error instanceof DOMException && error.name === "AbortError") return;
       const code = (error as { errorCode?: unknown }).errorCode;
-      setFailure(code === "invite_required" ? "invite" : "other");
+      setFailure(
+        code === "an_studio_disabled"
+          ? "disabled"
+          : code === "invite_required"
+            ? "invite"
+            : "other",
+      );
     });
     return () => {
       controller.abort();
       clearTimeout(refreshTimer);
     };
-  }, [designId, previewId, phone, anStudio.enabled]);
+  }, [designId, previewId, phone]);
 
-  if (anStudio.status !== "loading" && !anStudio.enabled) {
+  if (failure === "disabled") {
     return <NotFound />;
   }
   if (phone) {

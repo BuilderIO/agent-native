@@ -26,8 +26,9 @@ const mocks = vi.hoisted(() => {
 vi.mock("@agent-native/core/sharing", () => ({
   assertAccess: mocks.assertAccess,
 }));
-vi.mock("@agent-native/core/feature-flags", () => ({
-  evaluateFeatureFlag: mocks.anStudio,
+vi.mock("@agent-native/core/server", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@agent-native/core/server")>()),
+  isAnStudioFlagEnabled: mocks.anStudio,
 }));
 vi.mock("../db/index.js", () => ({
   getDb: () => ({

@@ -13,7 +13,7 @@ export async function withOwnerBuilderAccess<T>(
   fn: (caller: string | undefined) => Promise<T>,
   options: { minRole?: "editor" | "commenter" } = {},
 ): Promise<T> {
-  if (!(await isAnStudioEnabled())) return fn(getRequestUserEmail());
+  if (!(await isAnStudioEnabled(designId))) return fn(getRequestUserEmail());
   await assertAccess(
     "design",
     designId,

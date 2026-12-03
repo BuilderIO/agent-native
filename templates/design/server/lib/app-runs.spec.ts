@@ -21,7 +21,6 @@ vi.mock("@agent-native/core/org", () => ({
   resolveOrgIdForEmail: async () => "org-1",
 }));
 vi.mock("@agent-native/core/sharing", () => ({
-  // The service account has no access to the user's design.
   assertAccess: async () => {
     if (mocks.asServiceAccount) throw new Error("No access to design d1");
     return { resource: { ownerEmail: "pat@example.com" } };

@@ -28,8 +28,6 @@ const MAX_HTML_BYTES_PER_FILE = 80_000;
 // The scope `runBuilderAgent` authorizes with, so "connected" means "the
 // Builder call these actions make next will be accepted".
 const BUILDER_RUN_SCOPE = "builder:agents:run";
-// The AN Studio service account holds only the projects scopes, and its Fusion
-// calls authorize with them.
 const AN_STUDIO_FUSION_SCOPE = "builder:projects:write";
 
 /**

@@ -421,7 +421,7 @@ describe("capture-screen-to-canvas", () => {
       );
     });
 
-    it("refuses to refresh a frame that is not a captured app frame, or with an-studio off", async () => {
+    it("refuses to refresh a frame that is not a captured app frame", async () => {
       mocks.uploadFile.mockResolvedValue({
         url: "https://cdn.example.com/capture.png",
         provider: "test",
@@ -429,13 +429,20 @@ describe("capture-screen-to-canvas", () => {
       await expect(refresh()).rejects.toMatchObject({
         errorCode: "capture_frame_not_found",
       });
-      mocks.anStudioEnabled.mockResolvedValue(false);
-      await expect(refresh()).rejects.toMatchObject({
-        errorCode: "capture_app_invalid",
-      });
       expect(mocks.updateFileRun).not.toHaveBeenCalled();
-      expect(mocks.createFileRun).not.toHaveBeenCalled();
       expect(mocks.saveFrameCapture).not.toHaveBeenCalled();
+    });
+
+    it("ignores the app refresh fields with an-studio off", async () => {
+      mocks.uploadFile.mockResolvedValue({
+        url: "https://cdn.example.com/capture.png",
+        provider: "test",
+      });
+      mocks.anStudioEnabled.mockResolvedValue(false);
+      const result = await refresh();
+      expect(mocks.updateFileRun).not.toHaveBeenCalled();
+      expect(result.placement).not.toBe("refreshed");
+      expect(result).not.toHaveProperty("appCapture");
     });
   });
 

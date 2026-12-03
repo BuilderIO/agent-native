@@ -36,7 +36,7 @@ export default defineAction({
     sharePath: z.string(),
   }),
   run: async ({ designId }, ctx) => {
-    await requireAnStudio();
+    await requireAnStudio(designId);
     const createdBy = getRequestUserEmail();
     if (!createdBy) {
       fail("Sign in to share this app", {

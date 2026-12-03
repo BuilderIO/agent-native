@@ -21,8 +21,8 @@ vi.mock("../settings/store.js", () => ({
     mocks.settings.set(key, value);
   },
 }));
-vi.mock("../feature-flags/store.js", () => ({
-  evaluateFeatureFlag: mocks.flag,
+vi.mock("../launchdarkly/evaluate.js", () => ({
+  isLaunchDarklyFlagEnabled: mocks.flag,
 }));
 vi.mock("./builder-oauth.js", () => ({
   getBuilderOAuthSession: mocks.session,

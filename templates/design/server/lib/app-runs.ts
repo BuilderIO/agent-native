@@ -113,8 +113,6 @@ export async function runFusionAgent(
   args: SendArgs,
 ): Promise<SendFusionMessageResult> {
   if (!(await isAnStudioEnabled())) return sendFusionBranchMessage(args);
-  // Read as the caller: inside withOwnerBuilderAccess the request is the
-  // service account, which has no access to the design.
   const owner = await readDesignOwner(run.designId);
   return withOwnerBuilderAccess(run.designId, async (requestedBy) => {
     if (!requestedBy) {

@@ -37,7 +37,7 @@ export default defineAction({
     message: z.string().optional(),
   }),
   run: async ({ designId, previewId }) => {
-    await requireAnStudio();
+    await requireAnStudio(designId);
     await assertPreviewInvite(designId);
 
     const latest = await getDb()

@@ -30,13 +30,13 @@ import {
 import type { EventHandler as H3EventHandler } from "h3";
 
 import { parseA2AAgentActivityPart } from "../a2a/activity.js";
+import "../authorization/check-action.js";
 import type { A2AConnectionRequestMetadata, Task } from "../a2a/types.js";
 import {
   actionCallIsRetrySafe,
   actionChangeResource,
   classifyActionCall,
 } from "../action-call-classification.js";
-import "../authorization/check-action.js";
 import {
   actionExecutionStorage,
   runOutsideActionInvocation,

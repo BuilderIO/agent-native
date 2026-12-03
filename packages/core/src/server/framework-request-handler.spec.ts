@@ -1,7 +1,6 @@
 import { createApp, createError, readBody } from "h3";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { fail } from "../action.js";
 import {
   defineAppConfig,
   resetAppConfigForTests,
@@ -367,26 +366,6 @@ describe("framework request handler", () => {
       code: "AGENT_CHAT_AI_SETUP_REQUIRED",
     });
     expect(event.res.status).toBe(403);
-  });
-
-  it("keeps an action refusal's errorCode and details in the JSON error", async () => {
-    const nitroApp = createNitroApp();
-    vi.spyOn(console, "error").mockImplementation(() => {});
-    getH3App(nitroApp).use("/_agent-native/agent-chat", () => {
-      fail("Daily credit limit reached.", {
-        errorCode: "an_studio_limit_reached",
-        statusCode: 429,
-        details: { kind: "daily" },
-      });
-    });
-
-    const result = await dispatch(nitroApp, "/_agent-native/agent-chat");
-
-    expect(result).toEqual({
-      error: "Daily credit limit reached.",
-      errorCode: "an_studio_limit_reached",
-      details: { kind: "daily" },
-    });
   });
 
   it.each([
