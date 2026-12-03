@@ -3,6 +3,7 @@ import {
   useAgentEngineConfigured,
 } from "@agent-native/core/client/agent-chat";
 import { emailToColor, emailToName } from "@agent-native/core/client/collab";
+import { useFeatureFlag } from "@agent-native/core/client/feature-flags";
 import {
   useActionQuery,
   useActionMutation,
@@ -12,6 +13,7 @@ import {
 import { useFormatters, useT } from "@agent-native/core/client/i18n";
 import { useLab } from "@agent-native/core/client/labs";
 import { reportWriteFailure } from "@agent-native/core/client/write-failure";
+import { AN_STUDIO_FLAG } from "@agent-native/core/feature-flags/registry";
 import {
   AgentSuggestionBar,
   agentSuggestionPrompt,
@@ -217,10 +219,13 @@ export default function Index() {
   const [quickStartPending, setQuickStartPending] = useState(false);
   const quickStartRef = useRef(false);
   const submissionErrorRef = useRef(false);
-  const fullAppBuildingEnabled = useLab(FULL_APP_BUILDING_LAB);
+  const anStudioEnabled = useFeatureFlag(AN_STUDIO_FLAG.key);
+  const fullAppBuildingEnabled =
+    useLab(FULL_APP_BUILDING_LAB) || anStudioEnabled;
   const [newDesignHandoffPending, setNewDesignHandoffPending] = useState(false);
   const [newTemplateId, setNewTemplateId] = useState<string | null>(null);
-  const [newDesignMode] = useState<"design" | "app">("design");
+  // AN Studio only builds Fusion apps, so every new design starts as one.
+  const newDesignMode: "design" | "app" = anStudioEnabled ? "app" : "design";
   const [renameId, setRenameId] = useState<string | null>(null);
   const [renameDraft, setRenameDraft] = useState("");
   const renameOriginalTitleRef = useRef("");
