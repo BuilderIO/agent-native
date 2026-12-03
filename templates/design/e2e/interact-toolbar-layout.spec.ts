@@ -317,6 +317,37 @@ test("Interact controls stay inside the bottom toolbar at Damian's 1456×410 vie
   await cdpScreenshot(page, testInfo.outputPath("damian-interact.png"));
 });
 
+test("Interact keeps tall authored content reachable by scrolling the preview", async ({
+  app,
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  const cueText = "PAUSE / MOVE OVER THE POSTER TO RAISE THE TERRAIN";
+  const tallFixture = FIXTURE_HTML.replace(
+    "</main>",
+    `<p data-testid="interact-terrain-cue" style="margin:900px 0 0">${cueText}</p></main>`,
+  );
+  await app.open(await app.seed(tallFixture));
+  await enterInteractOnceSettled(page);
+
+  const cue = page
+    .locator(INTERACTIVE_FRAME)
+    .contentFrame()
+    .getByTestId("interact-terrain-cue");
+  const cueFitsPreview = () =>
+    cue.evaluate((element) => {
+      const rect = element.getBoundingClientRect();
+      return (
+        rect.top >= 0 && rect.bottom <= document.documentElement.clientHeight
+      );
+    });
+
+  await expect(cue).toBeVisible();
+  await expect.poll(cueFitsPreview).toBe(false);
+  await cue.scrollIntoViewIfNeeded();
+  await expect.poll(cueFitsPreview).toBe(true);
+});
+
 test("the Interact page starts below the right column head", async ({
   app,
   page,
