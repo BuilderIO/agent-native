@@ -7,6 +7,7 @@ const mocks = vi.hoisted(() => ({
   settings: new Map<string, Record<string, unknown>>(),
   capture: vi.fn(),
   flag: vi.fn(),
+  ownBuilder: vi.fn(),
   userSettings: new Map<string, Record<string, unknown>>(),
 }));
 
@@ -28,6 +29,19 @@ vi.mock("../feature-flags/store.js", () => ({
 vi.mock("../settings/user-settings.js", () => ({
   getUserSetting: async (email: string) =>
     mocks.userSettings.get(email) ?? null,
+}));
+vi.mock("./builder-api-auth.js", () => ({
+  hasBuilderApiCredentialCustody: mocks.ownBuilder,
+  hasStoredBuilderApiOAuthGrant: async () => false,
+}));
+vi.mock("../agent/default-agent-engine.js", () => ({
+  readDefaultAgentEngineSettingDetailed: async () => ({
+    value: null,
+    source: null,
+  }),
+}));
+vi.mock("./credential-provider.js", () => ({
+  resolveSecretDetailed: async () => ({ value: null, source: null }),
 }));
 vi.mock("./builder-oauth.js", () => ({
   getBuilderOAuthSession: mocks.session,
@@ -51,6 +65,7 @@ describe("AN Studio service account", () => {
     mocks.settings.clear();
     mocks.userSettings.clear();
     mocks.flag.mockReset().mockResolvedValue(true);
+    mocks.ownBuilder.mockReset().mockResolvedValue(false);
   });
 
   it("runs as the service account's login with only the AN user id attached", async () => {
@@ -118,6 +133,15 @@ describe("AN Studio service account", () => {
         orgId: "org1",
         anUserId: "an_user_1",
       });
+    });
+
+    it("hands chat back to a user who has since connected their own Builder", async () => {
+      mocks.userSettings.set("new@example.com", {
+        netNew: true,
+        userId: "an_user_1",
+      });
+      mocks.ownBuilder.mockResolvedValue(true);
+      expect(await asUser()).toBeNull();
     });
 
     it("leaves existing users and a switched-off flag on their own credentials", async () => {
