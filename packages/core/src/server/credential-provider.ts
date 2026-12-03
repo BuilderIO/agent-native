@@ -36,8 +36,6 @@ import {
   personalRunProviderKeyOrgId,
 } from "./personal-provider-key-policy.js";
 import { PublicServerError } from "./public-server-error.js";
-
-export { getBuilderGatewayBaseUrl } from "../agent/builder-gateway-models.js";
 export {
   isHostedWorkspaceRuntime,
   resolveVercelDeploymentProtectionHeaders,

@@ -81,7 +81,6 @@ vi.mock("../../server/credential-provider.js", async (importOriginal) => {
     }),
     recordBuilderGatewayAuthFailure:
       credentialState.recordBuilderGatewayAuthFailure,
-    getBuilderGatewayBaseUrl: original.getBuilderGatewayBaseUrl,
   };
 });
 
