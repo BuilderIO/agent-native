@@ -9,6 +9,7 @@ import {
   useContext,
   type HTMLAttributes,
   type ReactNode,
+  type Ref,
 } from "react";
 
 import { cn } from "@/lib/utils";
@@ -39,6 +40,7 @@ export function DatabaseTableGrid({
   actionWidth = 36,
   ...props
 }: HTMLAttributes<HTMLElement> & {
+  ref?: Ref<HTMLElement>;
   as?: "div" | "button";
   type?: "button";
   disabled?: boolean;
