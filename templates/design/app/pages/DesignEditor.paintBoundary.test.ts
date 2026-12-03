@@ -106,6 +106,7 @@ function assertBackdropBoundary(viewport: ts.JsxElement) {
   expect([...values.keys()].sort()).toEqual([
     "--design-editor-canvas-bg",
     "isolation",
+    "paddingBottom",
     "willChange",
   ]);
 

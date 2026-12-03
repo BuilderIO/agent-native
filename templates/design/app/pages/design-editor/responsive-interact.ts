@@ -106,7 +106,6 @@ export function formatInteractZoom(zoom: number): string {
 
 export const INTERACT_DOCK_SELECTOR = "[data-design-bottom-toolbar-dock]";
 
-/** Pixels at the container's bottom covered by the fixed bottom toolbar dock. */
 export function computeInteractBottomInset(
   containerBottom: number,
   dockTop: number | null,
@@ -119,13 +118,11 @@ export function computeInteractBottomInset(
   );
 }
 
-/** The mounted dock under `root`, or null when absent or detached. */
 export function findInteractDock(root: ParentNode): HTMLElement | null {
   const dock = root.querySelector<HTMLElement>(INTERACT_DOCK_SELECTOR);
   return dock?.isConnected ? dock : null;
 }
 
-/** Whether a mutation batch added or removed the dock (not ordinary canvas churn). */
 export function mutationsTouchInteractDock(
   records: ReadonlyArray<{
     addedNodes: ArrayLike<Node>;

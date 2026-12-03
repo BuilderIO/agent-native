@@ -304,15 +304,15 @@ test("Interact controls stay inside the bottom toolbar at Damian's 1456×410 vie
     if (control.rect) expectInsideBar(snapshot, name);
   }
 
-  // At 410px tall the preview is limited by height. It takes the space the
-  // bottom toolbar used to reserve and ends one 24px gutter above the window's
-  // bottom edge, where it used to end 72px above it.
-  await expect
-    .poll(async () => {
-      const box = await page.locator(INTERACTIVE_FRAME).boundingBox();
-      return box ? 410 - (box.y + box.height) : null;
-    })
-    .toBeLessThan(48);
+  const previewDockGap = async () => {
+    const [frame, dock] = await Promise.all([
+      page.locator(INTERACTIVE_FRAME).boundingBox(),
+      page.locator("[data-design-bottom-toolbar-dock]").boundingBox(),
+    ]);
+    return frame && dock ? dock.y - (frame.y + frame.height) : null;
+  };
+  await expect.poll(previewDockGap).toBeGreaterThanOrEqual(0);
+  await expect.poll(previewDockGap).toBeLessThan(48);
 
   await cdpScreenshot(page, testInfo.outputPath("damian-interact.png"));
 });
