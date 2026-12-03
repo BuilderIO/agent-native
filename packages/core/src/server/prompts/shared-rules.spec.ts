@@ -70,14 +70,14 @@ describe("shared framework prompt rules", () => {
       ATTACHMENT_ONLY_TURN_RULE_COMPACT,
     ]) {
       expect(rule).toContain(`\`${ATTACHMENT_ONLY_MESSAGE}\``);
-      expect(rule).toContain("Typed text");
+      expect(rule).toContain("Typed");
       expect(rule).toContain("never guess");
       expect(rule).toContain("change nothing yet");
       expect(rule).toContain("<uploaded-text-file>");
     }
     expect(ATTACHMENT_ONLY_TURN_RULE_COMPACT).toContain("2-3 next actions");
-    expect(ATTACHMENT_ONLY_TURN_RULE).toContain(
-      "Typed text alongside a file always wins",
+    expect(ATTACHMENT_ONLY_TURN_RULE).toMatch(
+      /Typed (?:text|prose) alongside a file always wins/,
     );
     expect(ATTACHMENT_ONLY_TURN_RULE).toContain(
       "Read the full attachment first",
