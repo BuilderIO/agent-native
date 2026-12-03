@@ -177,11 +177,7 @@ function providerCredentialEnvVar(
   return PROVIDER_ENV_META[provider]?.envVar;
 }
 
-/**
- * Trim, drop empties, and de-duplicate, keeping the caller's order. Builder
- * only routes its own catalog, so ids outside it are refused rather than
- * stored as choices the gateway would silently swap for its default.
- */
+/** Trim, drop empties, upgrade retired ids, and de-duplicate, keeping the caller's order. */
 export function normalizeSelectedModels(
   provider: ProviderModelSelectionProvider,
   models: readonly unknown[],
