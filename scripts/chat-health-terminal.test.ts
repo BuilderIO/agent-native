@@ -140,26 +140,24 @@ moduleApi.syncBuiltinESMExports();
       { encoding: "utf8", env: { PATH: process.env.PATH } },
     );
     if (text.error) throw text.error;
-    const header = text.stdout
-      .split("\n")
-      .find((l) => l.includes("fail+open%"));
+    const header = text.stdout.split("\n").find((l) => l.includes("fail%"));
     assert.ok(header, text.stdout);
-    assert.doesNotMatch(text.stdout, /stuck|fail%/);
+    assert.doesNotMatch(text.stdout, /stuck|fail\+open%/);
     const row = text.stdout
       .split("\n")
       .find(
-        (l) => l.includes("chat-health-terminal-fixture") && l.includes("75%"),
+        (l) => l.includes("chat-health-terminal-fixture") && l.includes("25%"),
       );
     assert.deepEqual(row?.trim().split(/\s+/).slice(-9, -4), [
       "4",
       "1",
       "1",
       "2",
-      "75%",
+      "25%",
     ]);
     assert.match(
       text.stdout,
-      /fleet: 3\/4 A2A tasks failed or remain open \(75\.0%\)/,
+      /fleet: 1\/4 A2A tasks failed; 2 open \(25\.0% failure rate\)/,
     );
     assert.deepEqual(
       measured.reasons.sort((a: { reason: string }, b: { reason: string }) =>
