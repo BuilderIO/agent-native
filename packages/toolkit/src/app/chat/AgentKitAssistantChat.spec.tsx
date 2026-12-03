@@ -11912,7 +11912,7 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(chatMocks.composerProps.setupCardVisible).toBe(true);
   });
 
-  it("keeps the setup card actionable when readiness is unreadable after a confirmed missing answer", async () => {
+  it("keeps a labelled, retryable setup card when readiness is unreadable after a confirmed missing answer", async () => {
     chatMocks.readiness = {
       canChat: false,
       missing: false,
@@ -11921,9 +11921,20 @@ describe("AgentKitAssistantChat host behavior", () => {
     };
     await mount(baseProps({}));
 
-    expect(chatMocks.setupCardProps).toMatchObject({ attached: true });
+    expect(chatMocks.setupCardProps).toMatchObject({
+      attached: true,
+      statusUnavailable: true,
+      onRetry: expect.any(Function),
+    });
     expect(chatMocks.providerGateProps).toBeNull();
     expect(chatMocks.composerProps.setupCardVisible).toBe(true);
+
+    const dispatchEvent = vi.spyOn(window, "dispatchEvent");
+    await act(async () => chatMocks.setupCardProps.onRetry());
+    expect(dispatchEvent).toHaveBeenCalledWith(
+      expect.objectContaining({ type: "agent-engine:configured-changed" }),
+    );
+    dispatchEvent.mockRestore();
 
     chatMocks.readiness = {
       canChat: false,
@@ -11937,6 +11948,40 @@ describe("AgentKitAssistantChat host behavior", () => {
 
     expect(chatMocks.setupCardProps).toBeNull();
     expect(chatMocks.composerProps.setupCardVisible).toBe(false);
+    expect(chatMocks.providerGateProps).toMatchObject({
+      providerStatus: "unavailable",
+    });
+  });
+
+  it("still shows the provider unavailable gate when the hint has no card to carry it", async () => {
+    chatMocks.readiness = {
+      canChat: false,
+      missing: false,
+      setupHint: true,
+      state: "unavailable",
+    };
+    await mount(baseProps({ showMissingApiKeySetup: false }));
+
+    expect(chatMocks.setupCardProps).toBeNull();
+    expect(chatMocks.composerProps.setupCardVisible).toBe(false);
+    expect(chatMocks.providerGateProps).toMatchObject({
+      providerStatus: "unavailable",
+      onRetry: expect.any(Function),
+    });
+  });
+
+  it("leaves the unavailable status to the host-owned card when the hint is set", async () => {
+    chatMocks.readiness = {
+      canChat: false,
+      missing: false,
+      setupHint: true,
+      state: "unavailable",
+    };
+    await mount(baseProps({ setupCardOwner: "host" }));
+
+    expect(chatMocks.setupCardProps).toBeNull();
+    expect(chatMocks.composerProps.setupCardVisible).toBe(true);
+    expect(chatMocks.providerGateProps).toBeNull();
   });
 
   it("does not replay a refused prompt when only the model list guessed setup was missing", async () => {

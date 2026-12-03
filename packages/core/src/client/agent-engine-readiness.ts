@@ -68,7 +68,7 @@ interface AgentEngineReadinessStore {
   statusUrl: string;
   source?: AgentEngineReadinessSource;
   state: AgentEngineConfiguredState;
-  /** Last authoritative answer; unreadable refreshes never overwrite it. */
+  /** Last authoritative answer while this store lives; unreadable refreshes keep it. */
   lastAnswer: "configured" | "missing" | null;
   resolvedAt: number;
   lastUsedAt: number;
@@ -484,8 +484,9 @@ export function getAgentEngineReadiness(
 
 /**
  * Whether a setup affordance should stay visible: the status says setup is
- * missing, or it is currently unreadable and the last authoritative answer
- * said missing. It is a UI hint only; `state` and dispatch stay truthful.
+ * missing, or it is currently unreadable and this store's last authoritative
+ * answer said missing (forgotten once the store is pruned idle). It is a UI
+ * hint only; `state` and dispatch stay truthful.
  */
 export function getAgentEngineSetupHint(
   source?: AgentEngineReadinessSource,

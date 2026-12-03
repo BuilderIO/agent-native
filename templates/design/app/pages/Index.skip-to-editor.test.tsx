@@ -99,19 +99,28 @@ vi.mock(
     BuilderSetupCard: ({
       bouncePulse = 0,
       onConnected,
+      onRetry,
+      statusUnavailable = false,
     }: {
       bouncePulse?: number;
       onConnected?: () => void;
+      onRetry?: () => void;
+      statusUnavailable?: boolean;
     }) => (
       <div
         data-setup-card
         data-testid="ai-setup-card"
         data-bounce-pulse={bouncePulse}
       >
-        Connect AI
+        {statusUnavailable ? "Status unavailable" : "Connect AI"}
         <button type="button" onClick={onConnected}>
           Use Builder.io
         </button>
+        {onRetry ? (
+          <button type="button" onClick={onRetry}>
+            Retry
+          </button>
+        ) : null}
         <a href="/settings/keys">Custom keys</a>
       </div>
     ),
@@ -832,7 +841,7 @@ describe("Index skip to editor", () => {
     ).toBe(false);
   });
 
-  it("keeps the connect card actionable when status is unreadable after a missing answer", async () => {
+  it("keeps the connect card labelled unavailable, with Connect and Retry, when status is unreadable after a missing answer", async () => {
     mocks.agentEngine = {
       state: "unavailable",
       missing: false,
@@ -840,19 +849,22 @@ describe("Index skip to editor", () => {
       canChat: false,
     };
     await act(async () => root.render(<Index />));
-    expect(
-      container.querySelector("[data-testid='ai-setup-card']"),
-    ).not.toBeNull();
+    const card = container.querySelector("[data-testid='ai-setup-card']");
+    expect(card?.textContent).toContain("Status unavailable");
+    expect(card?.textContent).not.toContain("Connect AI");
 
-    const connected = vi.fn();
-    window.addEventListener("agent-engine:configured-changed", connected);
-    await act(async () =>
-      [...container.querySelectorAll("button")]
-        .find((button) => button.textContent === "Use Builder.io")
-        ?.click(),
-    );
-    window.removeEventListener("agent-engine:configured-changed", connected);
-    expect(connected).toHaveBeenCalledOnce();
+    const checked = vi.fn();
+    window.addEventListener("agent-engine:configured-changed", checked);
+    const clickButton = async (label: string) =>
+      act(async () =>
+        [...container.querySelectorAll("button")]
+          .find((button) => button.textContent === label)
+          ?.click(),
+      );
+    await clickButton("Use Builder.io");
+    await clickButton("Retry");
+    window.removeEventListener("agent-engine:configured-changed", checked);
+    expect(checked).toHaveBeenCalledTimes(2);
 
     mocks.agentEngine = {
       state: "unavailable",

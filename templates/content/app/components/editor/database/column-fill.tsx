@@ -312,7 +312,7 @@ function FillWithAiDialog({
     property.definition.type === "select" ||
     property.definition.type === "multi_select";
   const name = property.definition.name;
-  const needsSetup = agentEngine.setupHint || setupRefused;
+  const needsSetup = agentEngine.missing || setupRefused;
   const canStart =
     !running &&
     !needsSetup &&

@@ -21,8 +21,8 @@ export interface UseAgentEngineConfiguredResult {
   /** True only when the authoritative status says interactive chat is ineligible. */
   missing: boolean;
   /**
-   * True while setup is missing, and while status is unreadable after the last
-   * authoritative answer said missing. For keeping a setup callout actionable;
+   * True while setup is missing, and while status is unreadable after this
+   * session's last authoritative answer said missing. For keeping a setup callout actionable;
    * `state` and `missing` stay truthful.
    */
   setupHint: boolean;

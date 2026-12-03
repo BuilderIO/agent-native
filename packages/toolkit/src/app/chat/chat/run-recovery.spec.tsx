@@ -126,6 +126,8 @@ vi.mock("@agent-native/core/client/i18n", () => ({
         "agentChat.common.connect": "Connect",
         "agentChat.common.continue": "Continue",
         "agentChat.common.retry": "Retry",
+        "agentChat.setup.providerStatusUnavailable":
+          "Couldn't confirm AI is ready.",
         "agentChat.common.details": "Details",
         "agentChat.common.dismiss": "Dismiss",
         "agentChat.common.copied": "Copied",
@@ -1761,6 +1763,42 @@ describe("run recovery surfaces", () => {
     });
     expect(onRetry).toHaveBeenCalledTimes(1);
     expect((retryButton as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it("labels the setup card unavailable and keeps Connect and a repeatable Retry", async () => {
+    const onRetry = vi.fn();
+
+    await act(async () => {
+      root.render(
+        <AgentNativeI18nProvider
+          initialLocale="en-US"
+          initialPreference="en-US"
+          persistPreference={false}
+        >
+          <BuilderSetupCard statusUnavailable onRetry={onRetry} />
+        </AgentNativeI18nProvider>,
+      );
+    });
+
+    expect(container.querySelector('[role="status"]')?.textContent).toBe(
+      "Couldn't confirm AI is ready.",
+    );
+    expect(container.textContent).not.toContain("Connect AI");
+    expect(
+      [...container.querySelectorAll("button")].some(
+        (button) => button.textContent?.trim() === "Use Builder.io",
+      ),
+    ).toBe(true);
+
+    const retryButton = container.querySelector<HTMLButtonElement>(
+      'button[aria-label="Retry"]',
+    );
+    await act(async () => {
+      retryButton?.click();
+      retryButton?.click();
+    });
+    expect(onRetry).toHaveBeenCalledTimes(2);
+    expect(retryButton?.disabled).toBe(false);
   });
 
   it("keeps the Builder mark out of the shared Use Builder.io button", async () => {

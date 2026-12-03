@@ -1326,6 +1326,12 @@ export default function Index() {
               layout="sidebar"
               bouncePulse={setupCardBouncePulse}
               onConnected={retryAgentEngineStatus}
+              statusUnavailable={agentEngine.state === "unavailable"}
+              onRetry={
+                agentEngine.state === "unavailable"
+                  ? retryAgentEngineStatus
+                  : undefined
+              }
             />
           ) : null
         }

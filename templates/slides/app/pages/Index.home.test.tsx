@@ -216,15 +216,24 @@ vi.mock(
     BuilderSetupCard: ({
       bouncePulse = 0,
       onConnected,
+      onRetry,
+      statusUnavailable = false,
     }: {
       bouncePulse?: number;
       onConnected?: () => void;
+      onRetry?: () => void;
+      statusUnavailable?: boolean;
     }) => (
       <div data-testid="builder-setup-card" data-bounce-pulse={bouncePulse}>
-        <h3>Connect AI</h3>
+        <h3>{statusUnavailable ? "Status unavailable" : "Connect AI"}</h3>
         <button type="button" onClick={onConnected}>
           Use Builder.io
         </button>
+        {onRetry ? (
+          <button type="button" onClick={onRetry}>
+            Retry
+          </button>
+        ) : null}
         <a href="/settings/keys">Custom keys</a>
       </div>
     ),
@@ -2734,14 +2743,20 @@ describe("Slides prompt-led home", () => {
     },
   );
 
-  it("keeps the setup card when status is unreadable after a missing answer", async () => {
+  it("keeps the setup card labelled unavailable, with Connect and Retry, when status is unreadable after a missing answer", async () => {
     agentEngine.state = "unavailable";
     agentEngine.missing = false;
     agentEngine.setupHint = true;
     renderHome();
     expect(
-      await screen.findByRole("button", { name: "Use Builder.io" }),
+      await screen.findByRole("heading", { name: "Status unavailable" }),
     ).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Use Builder.io" })).toBeTruthy();
+    const checked = vi.fn();
+    window.addEventListener("agent-engine:configured-changed", checked);
+    fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+    window.removeEventListener("agent-engine:configured-changed", checked);
+    expect(checked).toHaveBeenCalledOnce();
 
     cleanup();
     agentEngine.setupHint = false;

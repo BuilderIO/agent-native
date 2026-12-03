@@ -1485,6 +1485,8 @@ interface AgentKitSurfaceContextValue {
   hasRenderedMessages: boolean;
   canChat: boolean;
   setupMissing: boolean;
+  /** Status unreadable after a confirmed "missing": the card stays, labelled. */
+  setupStatusHint: boolean;
   /** Only the server's readiness answer, never the model list's early guess. */
   setupConfirmedMissing: boolean;
   providerStatus: AgentEngineConfiguredState;
@@ -2155,20 +2157,24 @@ const AgentKitAssistantChatBody = forwardRef<
   // on screen to explain why.
   const ownsSetupCard =
     props.showMissingApiKeySetup !== false && props.setupCardOwner !== "host";
-  const setupReportedMissing =
+  const setupMissing =
     setupConfirmedMissing ||
     (providerChecksEnabled &&
       ownsSetupCard &&
       effectiveReadiness !== "configured" &&
       composerSetupRequired);
   // An unreadable refresh after a confirmed "missing" keeps the setup card
-  // actionable, but it is not an answer: `providerStatus` and submit rejection
-  // reasons keep reporting the unreadable status.
-  const setupMissing =
-    setupReportedMissing || (providerChecksEnabled && readiness.setupHint);
+  // on screen, but it is not an answer: `setupMissing` and `providerStatus`
+  // keep reporting the unreadable status, and the card says so.
+  const setupStatusHint =
+    providerChecksEnabled && !setupMissing && readiness.setupHint;
   const setupCardVisibleRef = useRef(false);
-  setupCardVisibleRef.current = composerShowsSetupCard({ setupMissing, props });
-  const providerStatus: AgentEngineConfiguredState = setupReportedMissing
+  setupCardVisibleRef.current = composerShowsSetupCard({
+    setupMissing,
+    setupStatusHint,
+    props,
+  });
+  const providerStatus: AgentEngineConfiguredState = setupMissing
     ? "missing"
     : modelListUnavailable
       ? "unavailable"
@@ -2828,8 +2834,10 @@ const AgentKitAssistantChatBody = forwardRef<
   }, [prefillRevision, requestComposerFocus, threadId]);
 
   const bounceSetupCard = useCallback(() => {
-    if (setupMissing) setSetupBouncePulse((pulse) => pulse + 1);
-  }, [setupMissing]);
+    if (setupMissing || setupStatusHint) {
+      setSetupBouncePulse((pulse) => pulse + 1);
+    }
+  }, [setupMissing, setupStatusHint]);
   const lastCustomRunningStateRef = useRef<{
     custom: boolean;
     isRunning: boolean;
@@ -3961,7 +3969,7 @@ const AgentKitAssistantChatBody = forwardRef<
             throw error;
           }
         }
-        const reason = setupReportedMissing
+        const reason = setupMissing
           ? "engine-not-configured"
           : "submission-unavailable";
         reportAgentChatSubmitResult(options.submitMessageId, false, reason);
@@ -4047,7 +4055,7 @@ const AgentKitAssistantChatBody = forwardRef<
       isRestoring,
       isThreadRunning,
       props.tabId,
-      setupReportedMissing,
+      setupMissing,
       t,
       threadId,
     ],
@@ -5088,6 +5096,7 @@ const AgentKitAssistantChatBody = forwardRef<
     hasRenderedMessages,
     canChat,
     setupMissing,
+    setupStatusHint,
     setupConfirmedMissing,
     providerStatus,
     modelListUnavailable,
@@ -5859,6 +5868,7 @@ function AgentKitComposerSurface({
   composerContext,
   canChat,
   setupMissing,
+  setupStatusHint,
   providerStatus,
   modelListUnavailable,
   retryProviderStatus,
@@ -5902,6 +5912,7 @@ function AgentKitComposerSurface({
   composerContext?: AssistantChatComposerContext;
   canChat: boolean;
   setupMissing: boolean;
+  setupStatusHint: boolean;
   providerStatus: AgentEngineConfiguredState;
   modelListUnavailable: boolean;
   retryProviderStatus: () => void;
@@ -6228,9 +6239,14 @@ function AgentKitComposerSurface({
     showSuggestions &&
     suggestions.length > 0;
   const showSetupCard =
-    setupMissing &&
+    (setupMissing || setupStatusHint) &&
     props.showMissingApiKeySetup !== false &&
     props.setupCardOwner !== "host";
+  const setupCardVisible = composerShowsSetupCard({
+    setupMissing,
+    setupStatusHint,
+    props,
+  });
   // Starters for a docked chat share the follow-up row above the composer,
   // so the chips never move when the first message lands. The setup card
   // tucks under the composer, so the row steps aside while the card shows.
@@ -6256,7 +6272,8 @@ function AgentKitComposerSurface({
       ref={fileStorageAnchorRef}
       className={cn(
         "agentkit-host-composer",
-        setupMissing && "agent-composer-area--attached-above",
+        (setupMissing || setupCardVisible) &&
+          "agent-composer-area--attached-above",
         props.composerAreaClassName,
       )}
     >
@@ -6307,10 +6324,14 @@ function AgentKitComposerSurface({
                   new Event("agent-engine:configured-changed"),
                 )
               }
+              {...(setupStatusHint
+                ? { statusUnavailable: true, onRetry: retryProviderStatus }
+                : {})}
             />
           ))
         : null}
       {!setupMissing &&
+      !setupCardVisible &&
       (modelListUnavailable ||
         (!canChat && providerStatus !== "configured")) ? (
         <GuidedQuestionProviderGate
@@ -6381,7 +6402,7 @@ function AgentKitComposerSurface({
             props.contextScope?.id ?? null,
           ])}
           onSetupCardClick={
-            props.composerDisabled || !setupMissing
+            props.composerDisabled || !(setupMissing || setupCardVisible)
               ? undefined
               : () => {
                   bounceSetupCard();
@@ -6395,7 +6416,7 @@ function AgentKitComposerSurface({
           initialText={text}
           initialTextKey={`${props.tabId ?? threadId}:${prefillRevision}`}
           showMissingApiKeySetup={false}
-          setupCardVisible={composerShowsSetupCard({ setupMissing, props })}
+          setupCardVisible={setupCardVisible}
           onModelConnectionRequiredChange={onComposerSetupRequiredChange}
           onTextChange={onTextChange}
           announcePendingSubmission={!isThinkingVisibleInTranscript}
@@ -7649,10 +7670,13 @@ function AgentKitRefusedPromptSetup({ threadId }: { threadId: string }) {
 }
 
 function composerShowsSetupCard(
-  surface: Pick<AgentKitSurfaceContextValue, "setupMissing" | "props">,
+  surface: Pick<
+    AgentKitSurfaceContextValue,
+    "setupMissing" | "setupStatusHint" | "props"
+  >,
 ): boolean {
   return (
-    surface.setupMissing &&
+    (surface.setupMissing || surface.setupStatusHint) &&
     (surface.props.showMissingApiKeySetup !== false ||
       surface.props.setupCardOwner === "host")
   );
