@@ -9229,17 +9229,30 @@ describe("AgentKitAssistantChat host behavior", () => {
     );
 
     chatMocks.readiness = {
-      canChat: true,
-      missing: false,
-      setupHint: false,
+      canChat: false,
+      missing: true,
+      setupHint: true,
       answerRevision: 2,
-      state: "configured",
+      state: "missing",
     };
     await act(async () =>
       root.render(<AgentKitAssistantChat {...props} ref={ref} />),
     );
     await flush();
-    expect(chatMocks.composerProps.setupCardVisible).toBe(false);
+    expect(chatMocks.setupCardProps.statusUnavailable).toBeUndefined();
+
+    chatMocks.readiness = {
+      canChat: false,
+      missing: false,
+      setupHint: true,
+      answerRevision: 3,
+      state: "unavailable",
+    };
+    await act(async () =>
+      root.render(<AgentKitAssistantChat {...props} ref={ref} />),
+    );
+    await flush();
+    expect(chatMocks.setupCardProps.statusUnavailable).toBeUndefined();
   });
 
   it("clears a server-confirmed refusal after a newer configured answer", async () => {

@@ -2169,13 +2169,40 @@ const AgentKitAssistantChatBody = forwardRef<
     scopeKey: string;
     answerRevision: number | undefined;
   } | null>(null);
-  const currentReadinessAnswerRevisionRef = useRef(readiness.answerRevision);
-  currentReadinessAnswerRevisionRef.current = readiness.answerRevision;
+  const serverRefusalSupersededByConfiguredAnswer =
+    providerChecksEnabled &&
+    serverConfirmedSetupMissingForScope?.scopeKey === setupRefusalScopeKey &&
+    readiness.state === "configured" &&
+    typeof readiness.answerRevision === "number" &&
+    typeof serverConfirmedSetupMissingForScope.answerRevision === "number" &&
+    readiness.answerRevision >
+      serverConfirmedSetupMissingForScope.answerRevision;
+  useEffect(() => {
+    if (!serverRefusalSupersededByConfiguredAnswer) return;
+    const refusal = serverConfirmedSetupMissingForScope;
+    if (!refusal) return;
+    const current = serverConfirmedSetupMissingForScopeRef.current;
+    if (
+      current?.scopeKey !== refusal.scopeKey ||
+      current.answerRevision !== refusal.answerRevision
+    ) {
+      return;
+    }
+    serverConfirmedSetupMissingForScopeRef.current = null;
+    setServerConfirmedSetupMissingForScope((currentRefusal) =>
+      currentRefusal?.scopeKey === refusal.scopeKey &&
+      currentRefusal.answerRevision === refusal.answerRevision
+        ? null
+        : currentRefusal,
+    );
+  }, [
+    serverConfirmedSetupMissingForScope,
+    serverRefusalSupersededByConfiguredAnswer,
+  ]);
   const serverConfirmedSetupMissing =
     providerChecksEnabled &&
     serverConfirmedSetupMissingForScope?.scopeKey === setupRefusalScopeKey &&
-    serverConfirmedSetupMissingForScope.answerRevision ===
-      readiness.answerRevision;
+    !serverRefusalSupersededByConfiguredAnswer;
   const rememberServerSetupRefusal = useCallback(
     (error: unknown) => {
       if (
@@ -5031,8 +5058,7 @@ const AgentKitAssistantChatBody = forwardRef<
         const serverRefusal = serverConfirmedSetupMissingForScopeRef.current;
         const serverRefusalShowsSetupCardForScope =
           serverRefusal?.scopeKey === setupRefusalScopeKey &&
-          serverRefusal.answerRevision ===
-            currentReadinessAnswerRevisionRef.current &&
+          !serverRefusalSupersededByConfiguredAnswer &&
           serverRefusalShowsSetupCard;
         if (
           isCurrentAttempt() &&
@@ -5068,6 +5094,7 @@ const AgentKitAssistantChatBody = forwardRef<
     latestAssistant,
     send,
     serverRefusalShowsSetupCard,
+    serverRefusalSupersededByConfiguredAnswer,
     t,
     thread.messages,
   ]);
