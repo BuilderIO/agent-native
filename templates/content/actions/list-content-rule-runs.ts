@@ -9,7 +9,7 @@ import { contentRuleRunOutput } from "./_content-rule-output.js";
 
 export default defineAction({
   description:
-    "List a collection's latest rule runs, newest first: the row, what started the run and who, and whether it is waiting, done (repeat true when a retry found its change already made), skipped (with the reason), or failed (with the error and, while it retries, when it tries next). Requires edit access to the collection and the Rules Lab.",
+    "List a collection's latest rule runs, newest first: the row, what started the run and who, and whether it is waiting (with reason daily-limit and nextAttemptAt when its rule reached 200 AI fills in 24 hours), filling (a Fill with AI agent is working), done (value is what Fill with AI wrote; repeat true when a retry found its change already made), skipped (with the reason, and for nothing-to-fill the agent's reason as error), or failed (with the error and, while it retries, when it tries next). Requires edit access to the collection and the Rules Lab.",
   readOnly: true,
   http: { method: "GET" },
   mcpTool: true,
