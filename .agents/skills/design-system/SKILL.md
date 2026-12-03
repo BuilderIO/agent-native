@@ -135,7 +135,8 @@ row style checks), `references/app-shell.md` (shell model, frames, shell
 behaviour hooks and snapshot checks), `references/parts.md` (part anatomy and CSS contract),
 `references/tokens.md` (tiers, names, presets, generation),
 `references/themes.md` (app themes), `references/translating.md` (mapping an
-existing screen onto parts).
+existing screen onto parts), `references/reskinning.md` (the choices to get
+right when moving an app onto the parts).
 
 ## Asking Storybook
 

@@ -3,6 +3,7 @@ import { CHATGPT_SUBSCRIPTION_LAB } from "../../labs/core-labs.js";
 import { registerLabs } from "../../labs/registry.js";
 import { getCachedBuilderSupportedModels } from "../builder-gateway-models.js";
 import { CHATGPT_SUBSCRIPTION_ENGINE_NAME } from "../chatgpt-subscription-contract.js";
+import { BUILDER_MODEL_CONFIG } from "../model-config.js";
 import {
   createAISDKEngine,
   PROVIDER_CAPABILITIES,
@@ -79,6 +80,7 @@ function builtinEngineEntries(): AgentEngineEntry[] {
       get supportedModels() {
         return getCachedBuilderSupportedModels();
       },
+      keepsUnlistedModels: BUILDER_MODEL_CONFIG.keepsUnlistedModels,
       requiredEnvVars: ["BUILDER_PRIVATE_KEY", "BUILDER_PUBLIC_KEY"],
       alternateRequiredEnvVars: [
         {

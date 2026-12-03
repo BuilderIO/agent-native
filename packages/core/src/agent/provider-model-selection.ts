@@ -40,7 +40,10 @@ import {
   putUserSetting,
 } from "../settings/index.js";
 import {
+  assertBuilderModelsSelectable,
+  BuilderModelNotSelectableError,
   getCachedBuilderSupportedModels,
+  readBuilderGatewayModels,
   resolveBuilderSupportedModels,
 } from "./builder-gateway-models.js";
 import {
@@ -106,8 +109,8 @@ export type EffectiveProviderModelSelection =
 
 /** A request the selection store refuses before touching anything. */
 export class ProviderModelSelectionError extends Error {
-  readonly statusCode: 400 | 401 | 403;
-  constructor(message: string, statusCode: 400 | 401 | 403) {
+  readonly statusCode: 400 | 401 | 403 | 503;
+  constructor(message: string, statusCode: 400 | 401 | 403 | 503) {
     super(message);
     this.name = "ProviderModelSelectionError";
     this.statusCode = statusCode;
@@ -174,11 +177,7 @@ function providerCredentialEnvVar(
   return PROVIDER_ENV_META[provider]?.envVar;
 }
 
-/**
- * Trim, drop empties, and de-duplicate, keeping the caller's order. Builder
- * only routes its own catalog, so ids outside it are refused rather than
- * stored as choices the gateway would silently swap for its default.
- */
+/** Trim, drop empties, upgrade retired ids, and de-duplicate, keeping the caller's order. */
 export function normalizeSelectedModels(
   provider: ProviderModelSelectionProvider,
   models: readonly unknown[],
@@ -216,16 +215,6 @@ export function normalizeSelectedModels(
       ),
     ),
   ];
-  if (provider === "builder") {
-    const catalog = new Set<string>(supportedModels);
-    const unknown = normalized.filter((id) => !catalog.has(id));
-    if (unknown.length > 0) {
-      throw new ProviderModelSelectionError(
-        `Builder.io doesn't offer ${unknown.join(", ")}.`,
-        400,
-      );
-    }
-  }
   return normalized;
 }
 
@@ -345,8 +334,9 @@ function parseRow(
   scope: ProviderModelSelectionScope,
   stored: Record<string, unknown> | null,
   preserveCustomModels = false,
-  supportedModels: readonly string[] = recommendedProviderModels(provider),
+  servedModels: readonly string[] | null = recommendedProviderModels(provider),
 ): ProviderModelSelectionRow {
+  const supportedModels = servedModels ?? recommendedProviderModels(provider);
   const customModelMetadata =
     provider === "openai" && preserveCustomModels
       ? { preserveCustomModels: true }
@@ -372,8 +362,8 @@ function parseRow(
     scope,
     ...customModelMetadata,
     models:
-      provider === "builder"
-        ? currentModels.filter((model) => supportedModels.includes(model))
+      provider === "builder" && servedModels
+        ? currentModels.filter((model) => servedModels.includes(model))
         : currentModels,
     ...(typeof stored.updatedAt === "number" &&
     Number.isFinite(stored.updatedAt)
@@ -412,20 +402,18 @@ export async function readProviderModelSelection(
 ): Promise<ProviderModelSelectionRow> {
   const scopeId = scopeIdFor(ctx, scope);
   const key = providerModelSelectionSettingsKey(provider);
-  const [stored, preserveCustomModels, supportedModels] = await Promise.all([
+  const [stored, preserveCustomModels, servedModels] = await Promise.all([
     scope === "org"
       ? getOrgSetting(scopeId, key)
       : getUserSetting(scopeId, key),
     preserveCustomModelsForScope(provider, scope, ctx),
-    recommendedProviderModelsAsync(provider),
+    provider === "builder"
+      ? readBuilderGatewayModels().then((result) =>
+          result.state === "available" ? result.modelIds : null,
+        )
+      : recommendedProviderModels(provider),
   ]);
-  return parseRow(
-    provider,
-    scope,
-    stored,
-    preserveCustomModels,
-    supportedModels,
-  );
+  return parseRow(provider, scope, stored, preserveCustomModels, servedModels);
 }
 
 /**
@@ -464,6 +452,14 @@ export async function writeProviderModelSelection(
     preserveCustomModels,
     supportedModels,
   });
+  if (provider === "builder") {
+    try {
+      await assertBuilderModelsSelectable(normalized);
+    } catch (error) {
+      if (!(error instanceof BuilderModelNotSelectableError)) throw error;
+      throw new ProviderModelSelectionError(error.message, error.statusCode);
+    }
+  }
   const scopeId = scopeIdFor(ctx, scope);
   const key = providerModelSelectionSettingsKey(provider);
   const value: Record<string, unknown> = {

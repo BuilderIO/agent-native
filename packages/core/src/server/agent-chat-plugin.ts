@@ -63,7 +63,11 @@ import {
   writeAgentAppModelDefaultSettings,
 } from "../agent/app-model-defaults.js";
 import { approvalKeyWithArguments } from "../agent/approval-key.js";
-import { ensureBuilderModelKnown } from "../agent/builder-gateway-models.js";
+import {
+  assertBuilderModelsSelectable,
+  BuilderModelNotSelectableError,
+  ensureBuilderModelKnown,
+} from "../agent/builder-gateway-models.js";
 import { CHATGPT_SUBSCRIPTION_ENGINE_NAME } from "../agent/chatgpt-subscription-contract.js";
 import { readDefaultAgentEngineSetting } from "../agent/default-agent-engine.js";
 import { DEFAULT_ANTHROPIC_MODEL } from "../agent/default-model.js";
@@ -6613,16 +6617,15 @@ Non-code requests are still fine on this surface: read data, navigate the UI, su
             }
           }
           if (entry.name === "builder") {
-            await ensureBuilderModelKnown(model);
-          }
-          if (
-            entry.name === "builder" &&
-            normalizeModelForEngine(entry, model) !== model
-          ) {
-            setResponseStatus(event, 400);
-            return {
-              error: `Model "${model}" is not supported by Builder. Choose one of: ${entry.supportedModels.join(", ")}`,
-            };
+            try {
+              await assertBuilderModelsSelectable([model]);
+            } catch (error) {
+              if (!(error instanceof BuilderModelNotSelectableError)) {
+                throw error;
+              }
+              setResponseStatus(event, error.statusCode);
+              return { error: error.message };
+            }
           }
 
           await writeAgentAppModelDefaultSettings(

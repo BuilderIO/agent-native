@@ -230,6 +230,7 @@ const testEngine = {
 function mockOwnerMissing() {
   dbExecuteMock.mockImplementation(async (query: { sql?: string }) => ({
     rows: query.sql?.includes('FROM "user" LIMIT 1') ? [{ "1": 1 }] : [],
+    rowsAffected: 1,
   }));
 }
 
