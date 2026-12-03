@@ -7,6 +7,7 @@ import { assertAccess } from "@agent-native/core/sharing";
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
+import { firstRow } from "../server/lib/first-row";
 import {
   BUILDER_CMS_SAFE_WRITE_MODEL,
   type ExecuteBuilderSourceExecutionRequest,
@@ -526,12 +527,12 @@ describe("Builder article autosave", () => {
     expect(request.body.data).toMatchObject({ handle: "draft-fields-check" });
   });
 
-  it("keeps Builder fields read-only in Content outside Builder's test model", async () => {
+  it("keeps Builder fields read-only in Content outside Builder's blog article models", async () => {
     const ids = await seedArticle();
     const handle = await addBuilderField(ids, "Handle", "data.handle");
     await getDb()
       .update(schema.contentDatabaseSources)
-      .set({ sourceTable: "blog-article" })
+      .set({ sourceTable: "docs-content" })
       .where(eq(schema.contentDatabaseSources.id, ids.sourceId));
 
     await expect(
@@ -547,6 +548,47 @@ describe("Builder article autosave", () => {
         ),
       ),
     ).rejects.toMatchObject({ errorCode: "PROPERTY_NOT_WRITABLE" });
+  });
+
+  it("saves to the real blog only after its write mode is chosen again", async () => {
+    const ids = await seedArticle();
+    await getDb()
+      .update(schema.contentDatabaseSources)
+      .set({ sourceTable: "blog-article" })
+      .where(eq(schema.contentDatabaseSources.id, ids.sourceId));
+    const { deps, executeWrite } = harness({ entryId: ids.entryId });
+    const run = () =>
+      asOwner(() =>
+        autosave.runBuilderArticleAutosaveWithDeps(
+          { documentId: ids.rowDocumentId },
+          deps,
+        ),
+      );
+
+    await expect(run()).rejects.toMatchObject({
+      errorCode: "builder_autosave_not_available",
+    });
+    expect(executeWrite).not.toHaveBeenCalled();
+
+    const sources = await getDb()
+      .select({ metadataJson: schema.contentDatabaseSources.metadataJson })
+      .from(schema.contentDatabaseSources)
+      .where(eq(schema.contentDatabaseSources.id, ids.sourceId));
+    const metadata = JSON.parse(
+      firstRow(sources)?.metadataJson ?? "{}",
+    ) as Record<string, unknown>;
+    await getDb()
+      .update(schema.contentDatabaseSources)
+      .set({
+        metadataJson: JSON.stringify({
+          ...metadata,
+          writeModeModel: "blog-article",
+        }),
+      })
+      .where(eq(schema.contentDatabaseSources.id, ids.sourceId));
+    await run();
+
+    expect(executeWrite).toHaveBeenCalledTimes(1);
   });
 
   it("takes one web link for a Builder image and turns down links Builder can't read", async () => {

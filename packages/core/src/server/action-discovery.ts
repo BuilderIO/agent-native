@@ -837,6 +837,14 @@ export function coreActionLoaderEntries(): Array<[string, () => Promise<any>]> {
       () => import("../agent/context-xray/actions/context-restore.js"),
     ],
     [
+      "context-leave-out-list",
+      () => import("../agent/context-xray/actions/context-leave-out-list.js"),
+    ],
+    [
+      "context-leave-out-set",
+      () => import("../agent/context-xray/actions/context-leave-out-set.js"),
+    ],
+    [
       "context-report",
       () => import("../agent/context-xray/actions/context-report.js"),
     ],

@@ -26993,8 +26993,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       (resizeEl instanceof SVGSVGElement && resizeEl.hasAttribute("viewBox")) ||
       isInsideScaledSvgViewBox(resizeEl);
     var origin = {
-      left: readPx(resizeEl.style.left || cs.left),
-      top: readPx(resizeEl.style.top || cs.top),
+      left: readPx(cs.left),
+      top: readPx(cs.top),
       width: originW,
       height: originH,
       ratio: originW / Math.max(1, originH),
@@ -27005,8 +27005,14 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var resizeCos = Math.cos(resizeTheta);
     var resizeSin = Math.sin(resizeTheta);
     var ownScale = resizeScale(cs);
-    var originalPivot = cs.transformOrigin.split(" ");
-    var originTranslation = resizeTranslation(resizeEl, cs);
+    var initialBounds = resizeEl.getBoundingClientRect();
+    var initialBox = borderBoxDimensions(cs);
+    var parentMatrix = resizeEl.parentElement
+      ? radiusViewportLinearTransform(resizeEl.parentElement)
+      : null;
+    function parentDelta(x, y) {
+      return radiusInverseLinearDelta(parentMatrix, x, y) || { x: x, y: y };
+    }
     var resizeGestureViewport = bridgeGestureViewport();
     var RESIZE_DRAG_THRESHOLD = 3;
     var bridgeResizeController = createCanvasGestureController({
@@ -27056,22 +27062,19 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       return scaledStyleTargetsCache;
     }
     function nextRect(ev) {
-      var screenDx = ev.clientX - startX;
-      var screenDy = ev.clientY - startY;
+      var pointerDelta = parentDelta(ev.clientX - startX, ev.clientY - startY);
+      var screenDx = pointerDelta.x;
+      var screenDy = pointerDelta.y;
       var dx = (screenDx * resizeCos + screenDy * resizeSin) / ownScale.x;
       var dy = (-screenDx * resizeSin + screenDy * resizeCos) / ownScale.y;
-      var left = origin.left;
-      var top = origin.top;
       var width = origin.width;
       var height = origin.height;
       var grow = ev.altKey ? 2 : 1;
       if (handle.indexOf("w") !== -1) {
-        left = origin.left + dx;
         width = origin.width - dx * grow;
       }
       if (handle.indexOf("e") !== -1) width = origin.width + dx * grow;
       if (handle.indexOf("n") !== -1) {
-        top = origin.top + dy;
         height = origin.height - dy * grow;
       }
       if (handle.indexOf("s") !== -1) height = origin.height + dy * grow;
@@ -27095,22 +27098,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           else width = height * origin.ratio;
         }
       }
-      var anchorLeft =
-        handle.indexOf("w") !== -1 ? origin.left + origin.width : origin.left;
-      var anchorTop =
-        handle.indexOf("n") !== -1 ? origin.top + origin.height : origin.top;
-      var movingLeft =
-        handle.indexOf("w") !== -1 ? anchorLeft - width : anchorLeft + width;
-      var movingTop =
-        handle.indexOf("n") !== -1 ? anchorTop - height : anchorTop + height;
-      var widthCrossed = width < 0;
-      var heightCrossed = height < 0;
-      var flipX = widthCrossed;
-      var flipY = heightCrossed;
-      left = Math.min(anchorLeft, movingLeft);
-      width = Math.max(1, Math.abs(movingLeft - anchorLeft));
-      top = Math.min(anchorTop, movingTop);
-      height = Math.max(1, Math.abs(movingTop - anchorTop));
+      var flipX = width < 0;
+      var flipY = height < 0;
+      width = Math.max(1, Math.abs(width));
+      height = Math.max(1, Math.abs(height));
       var handlesWidth =
         handle.indexOf("w") !== -1 || handle.indexOf("e") !== -1;
       var handlesHeight =
@@ -27118,13 +27109,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       var aspectLocked = !!(ev.shiftKey || scaleToolEnabled);
       var touchesWidth = handlesWidth || (aspectLocked && handlesHeight);
       var touchesHeight = handlesHeight || (aspectLocked && handlesWidth);
-      if (touchesWidth && (ev.altKey || !handlesWidth))
-        left = origin.left - (width - origin.width) / 2;
-      if (touchesHeight && (ev.altKey || !handlesHeight))
-        top = origin.top - (height - origin.height) / 2;
       return {
-        left: left,
-        top: top,
         width: width,
         height: height,
         touchesWidth: touchesWidth,
@@ -27152,24 +27137,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         resizeEl.style.width = snapResize(rect.width, origin.width) + "px";
       if (heightTouched)
         resizeEl.style.height = snapResize(rect.height, origin.height) + "px";
-      if (resizeTheta || ownScale.x !== 1 || ownScale.y !== 1) {
-        var pivot = cs.transformOrigin.split(" ");
-        var pivotDx =
-          rect.left - origin.left + readPx(pivot[0]) - readPx(originalPivot[0]);
-        var pivotDy =
-          rect.top - origin.top + readPx(pivot[1]) - readPx(originalPivot[1]);
-        rect.left +=
-          (resizeCos * ownScale.x - 1) * pivotDx -
-          resizeSin * ownScale.y * pivotDy;
-        rect.top +=
-          resizeSin * ownScale.x * pivotDx +
-          (resizeCos * ownScale.y - 1) * pivotDy;
-      }
-      var translation = resizeTranslation(resizeEl, cs);
-      rect.left -= translation.x - originTranslation.x;
-      rect.top -= translation.y - originTranslation.y;
-      resizeEl.style.left = snapResize(rect.left, origin.left) + "px";
-      resizeEl.style.top = snapResize(rect.top, origin.top) + "px";
       if (rect.flipX || rect.flipY) {
         if (mirrorUsesScale) {
           scaleTouched = true;
@@ -27200,6 +27167,42 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         }
         applyKScaleStyleTargets(kScaleTargetsForMove || [], kScaleFactor);
       }
+      var bounds = resizeEl.getBoundingClientRect();
+      var box = borderBoxDimensions(cs);
+      var actualShift = parentDelta(
+        bounds.left -
+          initialBounds.left +
+          (bounds.width - initialBounds.width) / 2,
+        bounds.top -
+          initialBounds.top +
+          (bounds.height - initialBounds.height) / 2,
+      );
+      var halfWidthChange =
+        ((rect.flipX ? -box.width : box.width) - initialBox.width) / 2;
+      var halfHeightChange =
+        ((rect.flipY ? -box.height : box.height) - initialBox.height) / 2;
+      var shiftX = ev.altKey
+        ? 0
+        : (handle.includes("w") ? -1 : handle.includes("e") ? 1 : 0) *
+          halfWidthChange *
+          ownScale.x;
+      var shiftY = ev.altKey
+        ? 0
+        : (handle.includes("n") ? -1 : handle.includes("s") ? 1 : 0) *
+          halfHeightChange *
+          ownScale.y;
+      var left =
+        readPx(cs.left) +
+        resizeCos * shiftX -
+        resizeSin * shiftY -
+        actualShift.x;
+      var top =
+        readPx(cs.top) +
+        resizeSin * shiftX +
+        resizeCos * shiftY -
+        actualShift.y;
+      resizeEl.style.left = left + "px";
+      resizeEl.style.top = top + "px";
       var previewStyles: Record<string, string> = {
         position: resizeEl.style.position,
         left: resizeEl.style.left,

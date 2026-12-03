@@ -24,7 +24,6 @@ const SERVED = [
   "list-clip-comments",
   "list-comment-ai-requests",
   "list-document-properties",
-  "list-document-versions",
   "list-local-component-files",
   "list-notion-database-sources",
   "list-notion-links",

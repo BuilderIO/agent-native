@@ -9,6 +9,7 @@ import {
   type SetContentDatabaseSourceWriteModeRequest,
 } from "../shared/api.js";
 import {
+  assertBuilderCmsWriteModeModel,
   buildBuilderCmsWriteModeJson,
   builderCmsWriteSettingsFromJson,
   type BuilderCmsLiveWriteMode,
@@ -50,6 +51,12 @@ export default defineAction({
       .string()
       .optional()
       .describe("Target source ID (defaults to the primary source)"),
+    expectedSourceTable: z
+      .string()
+      .optional()
+      .describe(
+        "The Builder model the write mode was chosen for. Required to turn on writes for blog-article; the change is refused if the source now reads a different model.",
+      ),
     liveWritesEnabled: z
       .boolean()
       .optional()
@@ -120,8 +127,16 @@ export default defineAction({
           allowDraftWrites: args.allowDraftWrites,
           allowPublishWrites: args.allowPublishWrites,
         });
-        allowPublicationTransitions =
-          builderCmsWriteSettingsFromJson(next).allowPublicationTransitions;
+        const nextSettings = builderCmsWriteSettingsFromJson({
+          ...next,
+          sourceTable: current.sourceTable,
+        });
+        assertBuilderCmsWriteModeModel({
+          sourceTable: current.sourceTable,
+          expectedSourceTable: args.expectedSourceTable,
+          liveWritesEnabled: nextSettings.liveWritesEnabled,
+        });
+        allowPublicationTransitions = nextSettings.allowPublicationTransitions;
         return {
           capabilitiesJson: next.capabilitiesJson,
           metadataJson: next.metadataJson,

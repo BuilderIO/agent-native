@@ -130,6 +130,7 @@ export default defineAction({
         .select({
           capabilitiesJson: schema.contentDatabaseSources.capabilitiesJson,
           metadataJson: schema.contentDatabaseSources.metadataJson,
+          sourceTable: schema.contentDatabaseSources.sourceTable,
         })
         .from(schema.contentDatabaseSources)
         .where(eq(schema.contentDatabaseSources.id, target.source.id))

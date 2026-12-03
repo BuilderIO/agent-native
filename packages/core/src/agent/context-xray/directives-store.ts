@@ -7,6 +7,7 @@ import {
   type ContextDirectiveCreator,
   type ContextManifest,
 } from "../../shared/context-xray.js";
+import { contextLeaveOutItem, contextLeaveOutSegmentId } from "./leave-out.js";
 import { updateManifestSegmentStatus } from "./manifest.js";
 import { contextXrayStore } from "./schema-store.js";
 
@@ -147,6 +148,45 @@ export async function deactivateContextDirective(input: {
     args: [0, Date.now(), input.threadId, input.segmentId, input.ownerEmail],
   });
   return result.rowsAffected;
+}
+
+export async function loadContextLeaveOut(
+  threadId: string,
+  ownerEmail: string,
+): Promise<Set<string>> {
+  const directives = await loadContextDirectives(threadId, { ownerEmail });
+  const items = new Set<string>();
+  for (const directive of directives.values()) {
+    const item = contextLeaveOutItem(directive.segmentId);
+    if (item && directive.action === "evict") items.add(item);
+  }
+  return items;
+}
+
+export async function setContextLeaveOut(input: {
+  threadId: string;
+  item: string;
+  leftOut: boolean;
+  ownerEmail: string;
+  orgId?: string | null;
+}): Promise<Set<string>> {
+  const segmentId = contextLeaveOutSegmentId(input.item);
+  if (input.leftOut) {
+    await upsertContextDirective({
+      threadId: input.threadId,
+      segmentId,
+      action: "evict",
+      ownerEmail: input.ownerEmail,
+      orgId: input.orgId ?? null,
+    });
+  } else {
+    await deactivateContextDirective({
+      threadId: input.threadId,
+      segmentId,
+      ownerEmail: input.ownerEmail,
+    });
+  }
+  return loadContextLeaveOut(input.threadId, input.ownerEmail);
 }
 
 export async function readContextManifest(
