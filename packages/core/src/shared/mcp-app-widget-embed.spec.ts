@@ -4,9 +4,11 @@ import {
   EMBED_TOKEN_STORAGE_KEY,
   embedTokenStorageKey,
   getMcpAppWidgetEmbedBootScriptBody,
+  MCP_APP_EMBED_BASE_PATH_RESOLVER_SOURCE,
   MCP_CHAT_BRIDGE_STORAGE_KEY,
   mcpChatBridgeStorageKey,
   resolveExternalEmbedTargetBasePath,
+  resolveMcpAppEmbedBasePath,
   resolveWorkspaceAppMountPath,
 } from "./mcp-app-widget-embed.js";
 
@@ -113,5 +115,59 @@ describe("MCP app widget embed boot storage", () => {
       'resolveMcpAppEmbedBasePath("workspace-path", w.location.pathname',
     );
     expect(script).toContain("storageScopeAvailable = false");
+  });
+
+  it("keeps the embedded resolver source behaviorally identical to the function", () => {
+    const embedded = new Function(
+      `return (${MCP_APP_EMBED_BASE_PATH_RESOLVER_SOURCE});`,
+    )() as typeof resolveMcpAppEmbedBasePath;
+    const optionSets = [
+      undefined,
+      {},
+      { workspaceRuntime: true },
+      { workspaceRuntime: true, workspaceAppMountPaths: ["/mail", "/deck/"] },
+      {
+        workspaceRuntime: true,
+        workspaceAppPath: "/",
+        workspaceAppMountPaths: ["/mail"],
+      },
+      { workspaceRuntime: true, explicitRootPath: true },
+      { workspaceAppPath: "/event-finder", routerBasePath: "/event-finder" },
+      {
+        workspaceAppPath: "/a",
+        workspaceAppMountPaths: ["/a/b"],
+        preferDeclaredMounts: true,
+      },
+      { workspaceAppMountPaths: [7, "/mail"], fallbackPath: "/fallback" },
+      { frameworkRoutePrefix: "/custom", workspaceRuntime: true },
+    ];
+    const values = [
+      undefined,
+      "",
+      "/",
+      "reports",
+      "/mail/inbox",
+      "/deck/reports",
+      "/a/b/c",
+      "/a",
+      "/event-finder/inbox",
+      "/api/x",
+      "/reports/detail",
+      "/mail/_agent-native/route",
+      "/_agent-native/route",
+      "/custom/x",
+      "/team/custom/x?y=1#z",
+      "//double/slash",
+    ];
+    for (const mode of ["workspace-path", "external-target"] as const) {
+      for (const value of values) {
+        for (const options of optionSets) {
+          expect(
+            embedded(mode, value, options),
+            `${mode} ${JSON.stringify(value)} ${JSON.stringify(options)}`,
+          ).toBe(resolveMcpAppEmbedBasePath(mode, value, options));
+        }
+      }
+    }
   });
 });
