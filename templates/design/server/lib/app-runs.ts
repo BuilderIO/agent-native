@@ -99,6 +99,13 @@ const MAX_SUMMARY_LENGTH = 2000;
 
 type SendArgs = Parameters<typeof sendFusionBranchMessage>[0];
 
+// fetch reports every network failure as "fetch failed"; the cause names it.
+function errorSummary(error: unknown): string {
+  if (!(error instanceof Error)) return String(error);
+  const cause = error.cause instanceof Error ? error.cause.message : undefined;
+  return cause ? `${error.message}: ${cause}` : error.message;
+}
+
 function str(value: unknown): string | undefined {
   return typeof value === "string" && value ? value : undefined;
 }
@@ -209,7 +216,7 @@ async function logFusionRun(
   } catch (error) {
     await finishRun(id, {
       outcome: "failed",
-      summary: error instanceof Error ? error.message : String(error),
+      summary: errorSummary(error),
       changedFiles: null,
     });
     throw error;
