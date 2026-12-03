@@ -584,7 +584,7 @@ export function InteractScreenControls({
   return (
     <div
       data-design-interact-routes
-      className="flex min-w-0 items-center gap-0.5"
+      className="me-1.5 flex min-w-0 items-center gap-0.5"
     >
       <div className="hidden shrink-0 items-center gap-0.5 sm:flex">
         <DesignToolbarButton
