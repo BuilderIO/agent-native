@@ -364,7 +364,11 @@ function DatabaseCellCommentCard({
   const documentId = item.document.id;
   const propertyId = property.definition.id;
   useT3AgentRequestSync(documentId);
-  const { data: threads, isLoading, refetch } = useComments(documentId);
+  const {
+    data: threads,
+    isLoading,
+    refetch,
+  } = useComments(documentId, currentUserEmail);
   // The marker can be newer than this row's cached threads, so a card opened
   // from it reads the threads again before deciding the cell has none.
   const [listedSinceOpen, setListedSinceOpen] = useState(mode === "start");
