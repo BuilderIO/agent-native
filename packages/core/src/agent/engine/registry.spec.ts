@@ -4901,4 +4901,17 @@ describe("resolveEngine under AN Studio", () => {
     const engine = await resolveEngine({ engineOption: "anthropic" });
     expect(studio.isAnStudioChatEngine(engine)).toBe(true);
   });
+
+  it("treats the service-account engine as usable without the user's own Builder connection", async () => {
+    const studio = await import("../../server/an-studio-service-account.js");
+    vi.mocked(studio.resolveAnStudioChatIdentity).mockResolvedValueOnce({
+      email: "an-service@example.com",
+      orgId: "org1",
+      anUserId: "an_user_1",
+    });
+    const { resolveEngine, isResolvedEngineUsableForRequest } =
+      await import("./registry.js");
+    const engine = await resolveEngine({ engineOption: "builder" });
+    await expect(isResolvedEngineUsableForRequest(engine)).resolves.toBe(true);
+  });
 });

@@ -9,6 +9,7 @@ import { isBlockedExtensionUrlWithDns } from "../../extensions/url-safety.js";
 import {
   resolveAnStudioChatIdentity,
   tagAnStudioChatEngine,
+  isAnStudioChatEngine,
   type AnStudioChatIdentity,
 } from "../../server/an-studio-service-account.js";
 import {
@@ -1337,6 +1338,8 @@ export async function isResolvedEngineUsableForRequest(
     credentialIdentity?: BuilderCredentialLookupIdentity;
   } = {},
 ): Promise<boolean> {
+  // The service account supplies Builder's credentials, not the user.
+  if (isAnStudioChatEngine(engine)) return true;
   const entry = _registry.get(engine.name);
   // Custom engines may have their own credential contract outside the core
   // registry metadata, so do not block them speculatively.
