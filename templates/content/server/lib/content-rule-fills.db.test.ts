@@ -521,7 +521,11 @@ describe("Rules that fill a column with AI", () => {
     const runs = await asOwner(() =>
       rules.listContentRuleRuns({ databaseId: ids.databaseId }),
     );
-    expect(runs.find((run) => run.documentId === cappedRow)).toMatchObject({
+    expect(
+      runs.find(
+        (run) => run.documentId === cappedRow && run.ruleId === capped.id,
+      ),
+    ).toMatchObject({
       status: "pending",
       reason: "daily-limit",
       nextAttemptAt: resumesAt,
