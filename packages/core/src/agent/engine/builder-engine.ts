@@ -12,7 +12,6 @@ import {
   isPersonalRunBuilderLookup,
   resolveBuilderGatewayCredentialsDetailed,
   resolvePersonalRunBuilderOrgId,
-  getBuilderGatewayBaseUrl,
   recordBuilderGatewayAuthFailure,
   type BuilderGatewayLane,
 } from "../../server/credential-provider.js";
@@ -31,7 +30,10 @@ import {
   clearBuilderCreditLimitNotice,
   sendBuilderCreditLimitNotice,
 } from "../../usage/builder-credit-notice.js";
-import { getCachedBuilderSupportedModels } from "../builder-gateway-models.js";
+import {
+  getBuilderGatewayBaseUrl,
+  getCachedBuilderSupportedModels,
+} from "../builder-gateway-models.js";
 import { isInBackgroundFunctionRuntime } from "../durable-background.js";
 import { BUILDER_MODEL_CONFIG } from "../model-config.js";
 import { getBuilderGatewayRequestHeaders } from "./builder-gateway-headers.js";
