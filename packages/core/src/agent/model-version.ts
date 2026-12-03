@@ -81,7 +81,7 @@ export interface ModelEngineConfig {
   selectableModels?: readonly string[];
   acceptsCustomModels?: boolean;
   preserveCustomModels?: boolean;
-  /** Never replace an id outside `supportedModels`: the provider rejects unknown ids itself. */
+  /** Upgrade an id outside `supportedModels` but never downgrade or default it: the provider rejects unknown ids itself. */
   keepsUnlistedModels?: boolean;
 }
 
@@ -238,8 +238,6 @@ export function normalizeModelForEngine(
   );
   if (upgradedModel) return upgradedModel;
 
-  if (engine.keepsUnlistedModels) return candidate;
-
   if (
     candidate === "auto" ||
     engine.supportedModels.includes(candidate) ||
@@ -259,6 +257,8 @@ export function normalizeModelForEngine(
   if (versionMatch && isNewerVersionedModel(candidate, versionMatch)) {
     return versionMatch;
   }
+
+  if (engine.keepsUnlistedModels) return candidate;
 
   if (versionMatch) return versionMatch;
 

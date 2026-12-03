@@ -320,6 +320,7 @@ export async function run(args: Record<string, string> = {}): Promise<string> {
           : {}),
         acceptsCustomModels: await resolveEngineAcceptsCustomModels(e),
         preserveCustomModels: await resolveEnginePreservesCustomModels(e),
+        ...(e.keepsUnlistedModels ? { keepsUnlistedModels: true } : {}),
         capabilities: e.capabilities,
         requiredEnvVars: e.requiredEnvVars,
         installPackage: e.installPackage,

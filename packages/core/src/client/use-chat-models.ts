@@ -201,6 +201,9 @@ export async function loadChatModelCatalog(): Promise<ChatModelCatalogLoad> {
             ...(engine.preserveCustomModels
               ? { preserveCustomModels: true }
               : {}),
+            ...(engine.keepsUnlistedModels
+              ? { keepsUnlistedModels: true }
+              : {}),
           },
         ],
       ];

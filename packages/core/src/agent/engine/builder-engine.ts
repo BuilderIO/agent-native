@@ -207,7 +207,7 @@ class BuilderEngine implements AgentEngine {
   get supportedModels(): readonly string[] {
     return currentBuilderSupportedModels();
   }
-  readonly keepsUnlistedModels = true;
+  readonly keepsUnlistedModels = BUILDER_MODEL_CONFIG.keepsUnlistedModels;
   readonly capabilities = BUILDER_CAPABILITIES;
   readonly supportsPrivateContent = true;
 

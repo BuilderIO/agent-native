@@ -157,6 +157,7 @@ describe("list-agent-engines", () => {
     expect(builder).toMatchObject({
       runtimeSupportedModels: ["auto", "gpt-6-2-sol", "gpt-6-3-sol"],
       modelCatalogSource: "gateway",
+      keepsUnlistedModels: true,
     });
   });
 
