@@ -76,7 +76,6 @@ export function useContentMediaWrittenIn(source: string): string | null {
     html: string;
   } | null>(null);
   const [images] = useState((): LoadedImages => new Map());
-  // A working copy's text stays on the device, so its media ids aren't sent.
   const workingCopyEditor = useWorkingCopyEditor();
   const needsImages =
     !workingCopyEditor && privateMediaIdsInContent(source).size > 0;

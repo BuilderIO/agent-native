@@ -357,6 +357,11 @@ describe("working copies", () => {
     expect(probe.seen.state?.folders.map((folder) => folder.id)).toContain(
       COPY_ID,
     );
+
+    act(() => store.reloadWorkingCopyFiles(COPY_ID));
+    await act(() =>
+      vi.waitFor(() => expect(probe.seen.files?.status).toBe("ready")),
+    );
     probe.unmount();
   });
 
@@ -466,6 +471,13 @@ describe("working copies", () => {
     await expect(
       store.writeWorkingCopyPage({ ...base, markdown: "Third edit\n" }),
     ).resolves.toEqual({ ok: false, conflict: false, error: "IPC closed" });
+    await act(() =>
+      vi.waitFor(() =>
+        expect(desktop.api.readFiles).toHaveBeenCalledWith({
+          folderId: COPY_ID,
+        }),
+      ),
+    );
   });
 
   it("ignores a read that started before a write and answers after it", async () => {
@@ -478,6 +490,7 @@ describe("working copies", () => {
     );
     const edited = "---\ntitle: Roundtrip\n---\nEdited body\n";
     const stale = deferred<DesktopContentFilesResult>();
+    const readsBefore = desktop.api.readFiles.mock.calls.length;
     desktop.api.readFiles
       .mockReturnValueOnce(stale.promise)
       .mockResolvedValueOnce(
@@ -490,7 +503,9 @@ describe("working copies", () => {
     });
     act(() => desktop.emit({ folderId: COPY_ID, reason: "changed" }));
     await act(() =>
-      vi.waitFor(() => expect(desktop.api.readFiles).toHaveBeenCalledTimes(2)),
+      vi.waitFor(() =>
+        expect(desktop.api.readFiles).toHaveBeenCalledTimes(readsBefore + 1),
+      ),
     );
 
     await act(async () => {
@@ -512,7 +527,7 @@ describe("working copies", () => {
           )
         : undefined;
     expect(roundtrip?.source).toBe(edited);
-    expect(desktop.api.readFiles).toHaveBeenCalledTimes(3);
+    expect(desktop.api.readFiles).toHaveBeenCalledTimes(readsBefore + 2);
     probe.unmount();
   });
 

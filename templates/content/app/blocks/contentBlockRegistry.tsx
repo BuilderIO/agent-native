@@ -65,9 +65,6 @@ contentBlockRegistry.register(designScreenBlock);
 contentBlockRegistry.register(formQuestionBlock);
 contentBlockRegistry.register(contentFormBlock);
 
-// Blocks a working copy shows: each draws only the data in the file, with no
-// request to Content and no relative URL, image or frame. Any other block,
-// including one added later, shows a notice instead.
 const WORKING_COPY_BLOCK_TYPES = new Set([
   "checklist",
   "table-block",
@@ -126,7 +123,6 @@ export function createContentBlockRenderContext(options?: {
   canEdit?: boolean;
   /** Keep images a block uploads private to its page, as the body's are. */
   privateImageUploads?: boolean;
-  /** Draw nested blocks as a working copy does, with no uploads. */
   workingCopy?: boolean;
 }): BlockRenderContext {
   const documentId = options?.documentId;

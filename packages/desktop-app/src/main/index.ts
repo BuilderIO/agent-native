@@ -9758,7 +9758,9 @@ function loadContentFilesStore(): ContentFilesStore {
     const store: ContentFilesStore = Object.keys(settled.grants).length
       ? {
           version: 1,
-          activeGrantId: settled.activeGrantId,
+          ...(settled.activeGrantId
+            ? { activeGrantId: settled.activeGrantId }
+            : {}),
           grants: settled.grants,
         }
       : { version: 1, grants: {} };

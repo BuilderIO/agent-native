@@ -91,14 +91,10 @@ describe("VisualEditor on a local file", () => {
       editor.commands.setTextSelection(editor.state.doc.content.size - 1);
       editor.commands.insertContent(text);
     });
-    await act(async () => {
-      await new Promise((resolve) => setTimeout(resolve, 0));
-    });
   }
 
   it("saves an edit back to text it saved before, after the file went back to its old text on disk", async () => {
     const saved: string[] = [];
-    // The page shows what it last saved, as the local-file page does.
     const onChange = vi.fn((markdown: string) => {
       saved.push(markdown);
       render(markdown, onChange);
@@ -106,15 +102,16 @@ describe("VisualEditor on a local file", () => {
     await act(async () => render("Alpha", onChange));
 
     await typeAtEnd(" beta");
-    expect(saved).toEqual(["Alpha beta"]);
+    await act(() => vi.waitFor(() => expect(saved).toEqual(["Alpha beta"])));
 
-    // Another program puts the old text back, and the page takes it in place.
     await act(async () =>
       render("Alpha", onChange, { key: "disk:1", merge: () => "Alpha" }),
     );
     expect(liveEditor().getText()).toBe("Alpha");
 
     await typeAtEnd(" beta");
-    expect(saved).toEqual(["Alpha beta", "Alpha beta"]);
+    await act(() =>
+      vi.waitFor(() => expect(saved).toEqual(["Alpha beta", "Alpha beta"])),
+    );
   });
 });

@@ -200,8 +200,6 @@ export function LinkHoverPreview({
   if (!hoveredLink) return null;
 
   const pending = pendingWikiTarget(hoveredLink.url);
-  // A working copy's relative link would open a path from its file on
-  // Content's server, so it's shown without opening.
   const rawHref = hoveredLink.link.getAttribute("href") ?? "";
   const stayLocal =
     workingCopyEditor && !/^[a-z][a-z0-9+.-]*:/i.test(rawHref.trim());
