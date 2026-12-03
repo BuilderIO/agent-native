@@ -1305,6 +1305,38 @@ describe("readCachedContentDatabaseResponse", () => {
     });
   });
 
+  it("starts a larger read from the most rows already read", () => {
+    const whole = databaseResponse();
+    const firstRows = (count: number): ContentDatabaseResponse => ({
+      ...whole,
+      items: whole.items.slice(0, count),
+      pagination: {
+        offset: 0,
+        limit: count,
+        totalItems: whole.items.length,
+        returnedItems: count,
+        hasMore: true,
+      },
+    });
+    const opening = firstRows(100);
+    const shown = firstRows(200);
+    const queryClient = new QueryClient();
+    for (const read of [opening, shown]) {
+      queryClient.setQueryData<ContentDatabaseResponse>(
+        [
+          "action",
+          "get-content-database",
+          { documentId: "database-page", limit: read.items.length },
+        ],
+        read,
+      );
+    }
+
+    expect(
+      readCachedContentDatabaseResponse(queryClient, "database-page", 300),
+    ).toBe(shown);
+  });
+
   it("skips a cached read without page text for a List that shows it", () => {
     const showingPageText = (
       excerpt: string | undefined,
