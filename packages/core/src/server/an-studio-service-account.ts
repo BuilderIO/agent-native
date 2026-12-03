@@ -142,7 +142,6 @@ export interface AnStudioChatHooks {
 
 let chatHooks: AnStudioChatHooks | null = null;
 
-// Without hooks an app has no limits to enforce, so its chat stays on the user's own credentials.
 export function registerAnStudioChatHooks(
   hooks: AnStudioChatHooks,
 ): () => void {
@@ -156,7 +155,6 @@ export function getAnStudioChatHooks(): AnStudioChatHooks | null {
   return chatHooks;
 }
 
-// Null leaves chat on the user's own credentials.
 export async function resolveAnStudioChatIdentity(): Promise<AnStudioChatIdentity | null> {
   const email = getAnStudioServiceAccountEmail();
   const userEmail = getRequestUserEmail();
@@ -170,7 +168,7 @@ export async function resolveAnStudioChatIdentity(): Promise<AnStudioChatIdentit
   if (!record?.netNew || !record.userId) return null;
   return {
     email,
-    orgId: (await resolveOrgIdForEmail(email)) ?? null,
+    orgId: await resolveOrgIdForEmail(email),
     anUserId: record.userId,
   };
 }

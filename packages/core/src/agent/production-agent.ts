@@ -19542,7 +19542,6 @@ export function createProductionAgentHandler(
             // Usage recording failed — don't break the run
           }
           if (isAnStudioChatEngine(engine) && ownerEmail) {
-            // shortcut: when the gateway reports no credits for a turn, that turn goes uncounted against the daily limit; count it once the gateway always reports credits.
             if (turnUsage.builderCreditsUsed != null) {
               await getAnStudioChatHooks()
                 ?.recordCredits(
