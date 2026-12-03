@@ -467,7 +467,7 @@ export default defineAction({
       .max(50)
       .optional()
       .describe(
-        "Other names this page answers to in [[wiki links]], such as the file name it came from (without .md) or its aliases. Its title always counts. Greyed links to these names elsewhere in the workspace connect to it.",
+        "Other names this page answers to in [[wiki links]], such as the file name it came from (without .md) or its aliases. Its title counts too. Greyed links to these names elsewhere in the workspace connect to it.",
       ),
     preserveLeadingTitleHeading: z
       .boolean()
