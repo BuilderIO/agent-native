@@ -523,6 +523,7 @@ export async function buildPromptComposerSubmission(options: {
 }): Promise<{ text: string; files: File[] }> {
   const files: File[] = [];
   const pastedTextBlocks: string[] = [];
+  const pastedTextAttachmentBlocks: string[] = [];
   const rawText = options.text;
 
   for (const att of options.attachments ?? []) {
@@ -535,7 +536,11 @@ export async function buildPromptComposerSubmission(options: {
           continue;
         }
         try {
-          pastedTextBlocks.push(await file.text());
+          const text = await file.text();
+          pastedTextBlocks.push(text);
+          pastedTextAttachmentBlocks.push(
+            formatInlineTextFile(file.name, text),
+          );
         } catch {
           files.push(file);
         }
@@ -545,9 +550,9 @@ export async function buildPromptComposerSubmission(options: {
           isInlineableTextFile(file)
         ) {
           try {
-            pastedTextBlocks.push(
-              formatInlineTextFile(file.name, await file.text()),
-            );
+            const text = formatInlineTextFile(file.name, await file.text());
+            pastedTextBlocks.push(text);
+            pastedTextAttachmentBlocks.push(text);
           } catch {
             // Keep the upload path fallback below.
           }
@@ -563,13 +568,14 @@ export async function buildPromptComposerSubmission(options: {
   }
 
   const attachmentOnlyText =
-    options.inlineTextAttachments === false &&
     !rawText.trim() &&
-    files.some(isInlineableTextFile);
+    (pastedTextAttachmentBlocks.length > 0 || files.some(isInlineableTextFile));
 
   return {
     text: attachmentOnlyText
-      ? ATTACHMENT_ONLY_MESSAGE
+      ? [ATTACHMENT_ONLY_MESSAGE, ...pastedTextAttachmentBlocks]
+          .filter(Boolean)
+          .join("\n\n")
       : pastedTextBlocks.length
         ? [rawText.trim(), ...pastedTextBlocks].filter(Boolean).join("\n\n")
         : rawText,

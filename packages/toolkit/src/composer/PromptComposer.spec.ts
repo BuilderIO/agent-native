@@ -127,12 +127,17 @@ describe("buildPromptComposerSubmission", () => {
       expect(result.text).not.toContain("Pasted notes");
     });
 
-    it("still inlines into the prompt when the host handles text itself", async () => {
+    it("uses the sentinel before an inlined pasted-text attachment", async () => {
       const result = await buildPromptComposerSubmission({
         text: "",
         attachments: attachmentOf(pastedFile()),
       });
-      expect(result).toEqual({ text: "Pasted notes", files: [] });
+      expect(result.text.startsWith(`${ATTACHMENT_ONLY_MESSAGE}\n\n`)).toBe(
+        true,
+      );
+      expect(result.text).toContain('<uploaded-text-file name="pasted-text-');
+      expect(result.text).toContain("Pasted notes");
+      expect(result.files).toEqual([]);
     });
 
     it("keeps typed text and inlines pasted content for hosts that submit one string", async () => {
@@ -154,6 +159,20 @@ describe("buildPromptComposerSubmission", () => {
     });
 
     expect(result).toEqual({ text: ATTACHMENT_ONLY_MESSAGE, files: [file] });
+  });
+
+  it("prefixes inline uploaded text with the attachment-only sentinel", async () => {
+    const file = new File(["Build a pricing page"], "prompt.txt", {
+      type: "text/plain",
+    });
+    const result = await buildPromptComposerSubmission({
+      text: "",
+      attachments: [{ file, name: file.name, id: "prompt", type: "document" }],
+    });
+
+    expect(result.text.startsWith(`${ATTACHMENT_ONLY_MESSAGE}\n\n`)).toBe(true);
+    expect(result.text).toContain("Build a pricing page");
+    expect(result.files).toEqual([file]);
   });
 
   it("passes images through files only — never inlines base64 into prompt text", async () => {
