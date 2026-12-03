@@ -40,6 +40,7 @@ import {
   putUserSetting,
 } from "../settings/index.js";
 import {
+  assertBuilderModelsSelectable,
   BuilderModelNotSelectableError,
   getCachedBuilderSupportedModels,
   readBuilderGatewayModels,
@@ -162,15 +163,6 @@ export function recommendedProviderModels(
  * Live-aware version of `recommendedProviderModels`: for Builder.io, refreshes
  * the cached gateway `/discover` catalog (falling back to the bundled list).
  */
-async function builderListReadable(
-  provider: ProviderModelSelectionProvider,
-): Promise<boolean> {
-  return (
-    provider !== "builder" ||
-    (await readBuilderGatewayModels()).state === "available"
-  );
-}
-
 export async function recommendedProviderModelsAsync(
   provider: ProviderModelSelectionProvider,
 ): Promise<readonly string[]> {
@@ -196,7 +188,6 @@ export function normalizeSelectedModels(
   options: {
     preserveCustomModels?: boolean;
     supportedModels?: readonly string[];
-    builderListUnreadable?: boolean;
   } = {},
 ): string[] {
   if (models.length > MAX_SELECTED_MODELS) {
@@ -228,17 +219,6 @@ export function normalizeSelectedModels(
       ),
     ),
   ];
-  if (provider === "builder") {
-    const catalog = new Set<string>(supportedModels);
-    const unknown = normalized.filter((id) => !catalog.has(id));
-    if (unknown.length > 0) {
-      const error = new BuilderModelNotSelectableError(
-        unknown,
-        options.builderListUnreadable ? null : supportedModels,
-      );
-      throw new ProviderModelSelectionError(error.message, error.statusCode);
-    }
-  }
   return normalized;
 }
 
@@ -358,9 +338,9 @@ function parseRow(
   scope: ProviderModelSelectionScope,
   stored: Record<string, unknown> | null,
   preserveCustomModels = false,
-  supportedModels: readonly string[] = recommendedProviderModels(provider),
-  builderListReadable = true,
+  servedModels: readonly string[] | null = recommendedProviderModels(provider),
 ): ProviderModelSelectionRow {
+  const supportedModels = servedModels ?? recommendedProviderModels(provider);
   const customModelMetadata =
     provider === "openai" && preserveCustomModels
       ? { preserveCustomModels: true }
@@ -386,8 +366,8 @@ function parseRow(
     scope,
     ...customModelMetadata,
     models:
-      provider === "builder" && builderListReadable
-        ? currentModels.filter((model) => supportedModels.includes(model))
+      provider === "builder" && servedModels
+        ? currentModels.filter((model) => servedModels.includes(model))
         : currentModels,
     ...(typeof stored.updatedAt === "number" &&
     Number.isFinite(stored.updatedAt)
@@ -426,21 +406,18 @@ export async function readProviderModelSelection(
 ): Promise<ProviderModelSelectionRow> {
   const scopeId = scopeIdFor(ctx, scope);
   const key = providerModelSelectionSettingsKey(provider);
-  const [stored, preserveCustomModels, supportedModels] = await Promise.all([
+  const [stored, preserveCustomModels, servedModels] = await Promise.all([
     scope === "org"
       ? getOrgSetting(scopeId, key)
       : getUserSetting(scopeId, key),
     preserveCustomModelsForScope(provider, scope, ctx),
-    recommendedProviderModelsAsync(provider),
+    provider === "builder"
+      ? readBuilderGatewayModels().then((result) =>
+          result.state === "available" ? result.modelIds : null,
+        )
+      : recommendedProviderModels(provider),
   ]);
-  return parseRow(
-    provider,
-    scope,
-    stored,
-    preserveCustomModels,
-    supportedModels,
-    await builderListReadable(provider),
-  );
+  return parseRow(provider, scope, stored, preserveCustomModels, servedModels);
 }
 
 /**
@@ -478,8 +455,15 @@ export async function writeProviderModelSelection(
   const normalized = normalizeSelectedModels(provider, models, {
     preserveCustomModels,
     supportedModels,
-    builderListUnreadable: !(await builderListReadable(provider)),
   });
+  if (provider === "builder") {
+    try {
+      await assertBuilderModelsSelectable(normalized);
+    } catch (error) {
+      if (!(error instanceof BuilderModelNotSelectableError)) throw error;
+      throw new ProviderModelSelectionError(error.message, error.statusCode);
+    }
+  }
   const scopeId = scopeIdFor(ctx, scope);
   const key = providerModelSelectionSettingsKey(provider);
   const value: Record<string, unknown> = {

@@ -146,7 +146,6 @@ import {
   type WebContents,
 } from "electron";
 
-import { resolveBuilderSupportedModels } from "../../../core/src/agent/builder-gateway-models.js";
 import {
   AI_SDK_MODEL_CONFIG,
   ANTHROPIC_MODEL_CONFIG,
@@ -12288,7 +12287,7 @@ async function getCodeAgentModelList(
       pushCodeAgentModelOptions(models, {
         engine: "builder",
         engineLabel: "Builder.io",
-        supportedModels: await resolveBuilderSupportedModels(),
+        supportedModels: BUILDER_MODEL_CONFIG.supportedModels,
         configured: true,
       });
     }

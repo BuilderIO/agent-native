@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { __resetBuilderGatewayModelsCache } from "./builder-gateway-models.js";
 import { BUILDER_MODEL_CONFIG } from "./model-config.js";
 
 const orgStore = new Map<string, Record<string, unknown>>();
@@ -61,9 +62,9 @@ type KeySource =
 const keySources = new Map<string, KeySource>();
 let keyLookupFails = false;
 let builderSource: KeySource = undefined;
+let builderGatewayBaseUrl = "https://api.builder.io/agent-native/gateway/v1";
 vi.mock("../server/credential-provider.js", () => ({
-  getBuilderGatewayBaseUrl: () =>
-    "https://api.builder.io/agent-native/gateway/v1",
+  getBuilderGatewayBaseUrl: () => builderGatewayBaseUrl,
   canUseDeployCredentialFallbackForRequest: vi.fn(
     () => deploymentFallbackState.allowed,
   ),
@@ -176,12 +177,6 @@ describe("normalizeSelectedModels", () => {
     ).toEqual(["qwen3.8-code-131k:latest"]);
   });
 
-  it("refuses Builder.io ids outside its catalog", () => {
-    expect(() => normalizeSelectedModels("builder", ["gpt-9000"])).toThrow(
-      ProviderModelSelectionError,
-    );
-  });
-
   it("upgrades retired Builder IDs to the current public catalog", () => {
     expect(
       normalizeSelectedModels("builder", [
@@ -247,6 +242,45 @@ describe("selection scopes", () => {
     );
 
     expect(row.models).toEqual(["gpt-6-luna", "gemini-5-nova"]);
+  });
+
+  it("refuses to save a Builder id the gateway doesn't serve with 400", async () => {
+    __resetBuilderGatewayModelsCache();
+    builderGatewayBaseUrl = "https://gateway.example.test/v1";
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async () =>
+          new Response(
+            JSON.stringify({
+              models: [
+                { publicId: "gpt-6-luna" },
+                { publicId: "gemini-5-nova" },
+              ],
+            }),
+            { headers: { "content-type": "application/json" } },
+          ),
+      ),
+    );
+    try {
+      await expect(
+        writeProviderModelSelection(
+          { userEmail: OWNER, orgId: ORG },
+          "builder",
+          "org",
+          ["gemini-5-nova", "gpt-9000"],
+        ),
+      ).rejects.toMatchObject({
+        statusCode: 400,
+        message:
+          "Builder.io doesn't offer gpt-9000. Choose one of: gpt-6-luna, gemini-5-nova.",
+      });
+      expect(orgStore.has(`${ORG}::agent-provider-models:builder`)).toBe(false);
+    } finally {
+      vi.unstubAllGlobals();
+      builderGatewayBaseUrl = "https://api.builder.io/agent-native/gateway/v1";
+      __resetBuilderGatewayModelsCache();
+    }
   });
 
   it("refuses to save a Builder id it can't check with 503, not 400", async () => {
