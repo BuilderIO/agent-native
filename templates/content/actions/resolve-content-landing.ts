@@ -191,10 +191,29 @@ async function resolveUsableSpaceTarget(
     .limit(1);
   if (!membership) return null;
   if (!target.databaseId) return { documentId: target.documentId };
-  const [database] = await db
+  const database = await resolveSavedDatabase(target);
+  if (!database) return null;
+  const { config } = database;
+  const viewId = target.viewId
+    ? config.views.some((view) => view.id === target.viewId)
+      ? target.viewId
+      : (
+          config.views.find((view) => view.id === config.activeViewId) ??
+          config.views[0]
+        )?.id
+    : undefined;
+  return {
+    documentId: target.documentId,
+    databaseId: database.databaseId,
+    ...(viewId ? { viewId } : {}),
+  };
+}
+
+async function resolveSavedDatabase(target: ContentLastLocationState) {
+  if (!target.databaseId) return null;
+  const [database] = await getDb()
     .select({
       id: schema.contentDatabases.id,
-      documentId: schema.contentDatabases.documentId,
       viewConfigJson: schema.contentDatabases.viewConfigJson,
     })
     .from(schema.contentDatabases)
@@ -207,18 +226,24 @@ async function resolveUsableSpaceTarget(
     )
     .limit(1);
   if (!database) return null;
-  const config = parseDatabaseViewConfig(database.viewConfigJson);
-  const viewId = target.viewId
-    ? config.views.some((view) => view.id === target.viewId)
-      ? target.viewId
-      : (
-          config.views.find((view) => view.id === config.activeViewId) ??
-          config.views[0]
-        )?.id
-    : undefined;
   return {
-    documentId: database.documentId,
     databaseId: database.id,
+    config: parseDatabaseViewConfig(database.viewConfigJson),
+  };
+}
+
+async function resolveSavedView(
+  target: ContentLastLocationState,
+): Promise<Pick<ContentLastLocationState, "databaseId" | "viewId">> {
+  const database = await resolveSavedDatabase(target);
+  if (!database) return {};
+  const viewId =
+    target.viewId &&
+    database.config.views.some((view) => view.id === target.viewId)
+      ? target.viewId
+      : undefined;
+  return {
+    databaseId: database.databaseId,
     ...(viewId ? { viewId } : {}),
   };
 }
@@ -406,10 +431,12 @@ export default defineAction({
     // account it was resolved for and /home adopts it only for that account.
     const account = { email: userEmail, orgId: getRequestOrgId() ?? null };
     const lastLocation = await readAppState(CONTENT_LAST_LOCATION_STATE_KEY);
-    const lastDocumentId = savedDocumentId(lastLocation);
-    if (lastDocumentId && (await resolveUsableDocument(lastDocumentId))) {
+    const lastTarget = savedTarget(lastLocation);
+    const lastDocumentId = lastTarget?.documentId ?? null;
+    if (lastTarget && (await resolveUsableDocument(lastTarget.documentId))) {
       return {
-        documentId: lastDocumentId,
+        documentId: lastTarget.documentId,
+        ...(await resolveSavedView(lastTarget)),
         resolution: "restored" as const,
         account,
       };
