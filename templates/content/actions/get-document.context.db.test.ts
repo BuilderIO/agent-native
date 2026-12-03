@@ -509,21 +509,21 @@ describe("get-document context and properties", () => {
       ownerEmail: OTHER,
     });
     await addDocument({
-      id: "shared-row",
+      id: "unshared-tracker-row",
       parentId: "unshared-tracker-page",
       ownerEmail: OTHER,
     });
     await addItem({
-      id: "shared-row-item",
+      id: "unshared-tracker-row-item",
       databaseId: "unshared-tracker",
-      documentId: "shared-row",
+      documentId: "unshared-tracker-row",
       position: 0,
       createdAt: "2026-02-01T00:00:00.000Z",
     });
-    await shareWithOwner("shared-row");
+    await shareWithOwner("unshared-tracker-row");
 
     try {
-      onScreen.navigation = { documentId: "shared-row" };
+      onScreen.navigation = { documentId: "unshared-tracker-row" };
       const screen = (await readAs(OWNER, () => viewScreenAction.run({}))) as {
         document: {
           databaseMembership?: Awaited<

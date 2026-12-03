@@ -913,6 +913,14 @@ export async function screenContextPath(
   };
 }
 
+async function readerCanOpenCollectionOf(
+  membership: { database: { documentId: string } } | null,
+): Promise<boolean> {
+  if (!membership) return true;
+  const { documentId } = membership.database;
+  return (await accessibleDocumentIds([documentId])).has(documentId);
+}
+
 export default defineAction({
   description:
     "See what the user is currently looking at on screen. Returns bounded navigation, document previews, the current collection window, and the editor's current text selection (if any); use get-document for full page content.",
@@ -968,12 +976,8 @@ export default defineAction({
         const doc = access.resource;
         const database = await getDatabaseByDocumentId(doc.id);
         const databaseMembership = await getDatabaseItemByDocumentId(doc.id);
-        const collectionDocumentId = databaseMembership?.database.documentId;
         const collectionReadable =
-          !collectionDocumentId ||
-          (await accessibleDocumentIds([collectionDocumentId])).has(
-            collectionDocumentId,
-          );
+          await readerCanOpenCollectionOf(databaseMembership);
         const contentSummary = documentContentPreview(doc.content);
         screen.document = {
           id: doc.id,
