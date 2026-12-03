@@ -145,13 +145,6 @@ export async function closeOutStaleMeeting(args: {
   return { hasTranscript };
 }
 
-/**
- * Restore any meeting stuck in transcriptStatus='pending' for longer than
- * PENDING_STALE_MS back to 'failed'. Deliberately independent of `actualEnd`
- * because meetings reach the finalize CAS only after `actualEnd` is already
- * stamped. CAS-guarded on transcriptStatus='pending' so this can't race a
- * finalize call that completes concurrently.
- */
 async function sweepStalePendingFinalizes(db: ReturnType<typeof getDb>) {
   const staleBefore = new Date(
     Date.now() - PENDING_MEETING_FINALIZATION_STALE_MS,
@@ -164,6 +157,10 @@ async function sweepStalePendingFinalizes(db: ReturnType<typeof getDb>) {
       and(
         eq(schema.meetings.transcriptStatus, "pending"),
         lt(schema.meetings.updatedAt, staleBefore),
+        or(
+          isNull(schema.meetings.actualStart),
+          isNotNull(schema.meetings.actualEnd),
+        ),
       ),
     );
 

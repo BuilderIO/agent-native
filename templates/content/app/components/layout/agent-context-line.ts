@@ -1,4 +1,8 @@
 import type { ContextPreview } from "@agent-native/core/shared/context-xray";
+import {
+  AGENT_LEAVE_OUT_ITEMS,
+  type AgentLeaveOutRowKey,
+} from "@shared/agent-leave-out";
 import type { ContentContextPathEntry } from "@shared/api";
 import { countWords } from "@shared/properties";
 import { documentContentPreviewBody } from "@shared/screen-document-preview";
@@ -8,6 +12,7 @@ export interface AgentContextPage {
   content: string;
   contextPath?: readonly ContentContextPathEntry[] | undefined;
   spaceDatabaseId?: string | null | undefined;
+  parentNotShared?: boolean | undefined;
 }
 
 export type AgentContextRowKey =
@@ -22,6 +27,15 @@ export interface AgentContextRow {
   name: string;
   meta: string;
   detail: string;
+  leaveOutItem?: string;
+  leftOut?: boolean;
+  locked?: boolean;
+}
+
+export interface AgentContextSummary {
+  more: number;
+  left: number;
+  pagesNotRead: boolean;
 }
 
 type Translate = (key: string, options?: Record<string, unknown>) => string;
@@ -29,12 +43,14 @@ type Translate = (key: string, options?: Record<string, unknown>) => string;
 export interface AgentContextLabels {
   t: Translate;
   workspaceName?: string | null | undefined;
+  leftOut?: ReadonlySet<string> | undefined;
 }
 
 const NAME_SEPARATOR = " · ";
 const EMPTY_MEMORY_INDEX = "# Memory Index";
 const CODE_FENCE = "```";
 const SHARED_INSTRUCTION_OWNERS = ["workspace", "organization"];
+const MEMORY_FOLDER = "memory/";
 
 type PreviewSection = Pick<
   ContextPreview["sections"][number],
@@ -64,7 +80,8 @@ function isPersonalInstruction(section: PreviewSection) {
   return (
     sent(section) &&
     section.provenance === "personal" &&
-    sectionScope(section).startsWith("personal")
+    sectionScope(section).startsWith("personal") &&
+    !section.sourceRef?.path?.startsWith(MEMORY_FOLDER)
   );
 }
 
@@ -114,10 +131,36 @@ function pagesAbove(page: AgentContextPage): ContentContextPathEntry[] {
   return above;
 }
 
+function lockedPagesAboveRow(t: Translate): AgentContextRow {
+  return {
+    key: "pages-above",
+    name: t("agentContext.pagesAboveLocked"),
+    meta: t("agentContext.pagesAboveLockedMeta"),
+    detail: t("agentContext.pagesAboveLockedDetail"),
+    locked: true,
+  };
+}
+
+function withLeaveOut(
+  row: AgentContextRow & { key: AgentLeaveOutRowKey },
+  leftOut: ReadonlySet<string> | undefined,
+  t: Translate,
+): AgentContextRow {
+  const item = AGENT_LEAVE_OUT_ITEMS[row.key];
+  if (!leftOut?.has(item))
+    return { ...row, leaveOutItem: item, leftOut: false };
+  return {
+    ...row,
+    meta: t("agentContext.leftOut"),
+    leaveOutItem: item,
+    leftOut: true,
+  };
+}
+
 function pagesAboveRow(
   above: readonly ContentContextPathEntry[],
   t: Translate,
-): AgentContextRow {
+): AgentContextRow & { key: "pages-above" } {
   const count = above.length;
   return {
     key: "pages-above",
@@ -132,11 +175,13 @@ function pagesAboveRow(
 export function buildAgentContextRows(
   page: AgentContextPage,
   preview: Pick<ContextPreview, "sections"> | null | undefined,
-  { t, workspaceName }: AgentContextLabels,
+  { t, workspaceName, leftOut }: AgentContextLabels,
 ): [AgentContextRow, ...AgentContextRow[]] {
   const rows: [AgentContextRow, ...AgentContextRow[]] = [pageRow(page, t)];
   const above = pagesAbove(page);
-  if (above.length) rows.push(pagesAboveRow(above, t));
+  if (above.length)
+    rows.push(withLeaveOut(pagesAboveRow(above, t), leftOut, t));
+  else if (page.parentNotShared) rows.push(lockedPagesAboveRow(t));
   const sections = preview?.sections ?? [];
   if (sections.some(isWorkspaceInstruction)) {
     rows.push({
@@ -147,20 +192,50 @@ export function buildAgentContextRows(
     });
   }
   if (sections.some(isPersonalInstruction)) {
-    rows.push({
-      key: "instructions",
-      name: t("agentContext.instructions"),
-      meta: t("agentContext.instructionsMeta"),
-      detail: t("agentContext.instructionsDetail"),
-    });
+    rows.push(
+      withLeaveOut(
+        {
+          key: "instructions",
+          name: t("agentContext.instructions"),
+          meta: t("agentContext.instructionsMeta"),
+          detail: t("agentContext.instructionsDetail"),
+        },
+        leftOut,
+        t,
+      ),
+    );
   }
   if (sections.some(isMemory)) {
-    rows.push({
-      key: "memory",
-      name: t("agentContext.memory"),
-      meta: t("agentContext.memoryMeta"),
-      detail: t("agentContext.memoryDetail"),
-    });
+    rows.push(
+      withLeaveOut(
+        {
+          key: "memory",
+          name: t("agentContext.memory"),
+          meta: t("agentContext.memoryMeta"),
+          detail: t("agentContext.memoryDetail"),
+        },
+        leftOut,
+        t,
+      ),
+    );
   }
   return rows;
+}
+
+export function summarizeAgentContextRows(
+  rows: readonly AgentContextRow[],
+): AgentContextSummary {
+  const others = rows.filter((row) => row.key !== "page");
+  return {
+    more: others.filter((row) => !row.leftOut && !row.locked).length,
+    left: others.filter((row) => row.leftOut).length,
+    pagesNotRead: others.some((row) => row.locked),
+  };
+}
+
+export function agentContextSendCount(
+  thread: { runs: Readonly<Record<string, unknown>> } | undefined,
+): number {
+  if (!thread) return 0;
+  return Object.keys(thread.runs).length;
 }

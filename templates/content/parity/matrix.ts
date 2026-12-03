@@ -962,11 +962,11 @@ export const parityMatrix: ParityRow[] = [
       "app/components/editor/ContentImportDialog.tsx",
     ],
     durableEffect:
-      "Imported pages with an import History entry, provenance, and the original file; undo moves unedited imports to Trash.",
+      "Imported pages with an import History entry, provenance, and the original file; undo moves unedited imports to Trash. Each page records the file name and aliases it answers to in [[wiki links]], and greyed links elsewhere in the space connect to it when it arrives; set-page-names records those names on a page already in Content.",
     uiImplementation:
       "The page menu and a dropped .md file open one dialog that previews with dryRun, applies, and offers Undo through the import actions.",
     status: "action-backed",
-    actions: ["import-content", "undo-content-import"],
+    actions: ["import-content", "undo-content-import", "set-page-names"],
     exception: null,
     reliabilityRisk: "none",
     spinePriority: "P1",
@@ -2008,15 +2008,16 @@ export const parityMatrix: ParityRow[] = [
   {
     id: "versions.history-and-restore",
     surface: "versions",
-    label: "Open version history and restore a previous document version",
+    label:
+      "Open version history, name versions, compare one with the current page, and restore a previous document version",
     uiEntrypoints: [
       "app/components/editor/VersionHistoryPanel.tsx",
       "app/hooks/use-document-versions.ts",
     ],
     durableEffect:
-      "Document versions are listed and selected versions can restore the document while snapshotting current state; one History entry's changes can be read, and undone while later edits stay.",
+      "Document versions are listed with named ones first, can be named or unnamed, compare with the current page, and restore the document while snapshotting current state; one History entry's changes can be read, and undone while later edits stay.",
     uiImplementation:
-      "Version panel reads and restores through document version actions.",
+      "Version panel reads, names, compares, and restores through document version actions.",
     status: "action-backed",
     actions: [
       "list-document-versions",
@@ -2024,6 +2025,8 @@ export const parityMatrix: ParityRow[] = [
       "list-document-history-checkpoints",
       "get-document-history-checkpoint",
       "get-document-history-change",
+      "name-document-version",
+      "compare-document-versions",
       "restore-document-version",
       "undo-document-change",
     ],

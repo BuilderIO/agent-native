@@ -28,6 +28,10 @@ import {
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import {
+  pagesAboveLeftOut,
+  pagesAboveLeftOutFor,
+} from "../server/lib/agent-leave-out.js";
 import { getDocumentContextPath } from "../server/lib/document-context.js";
 import {
   documentDiscoveryFilter,
@@ -1498,6 +1502,7 @@ export async function getContentDatabaseResponse(
     accessRole?: ResolvedAccess["role"] | null;
     /** See `getContentDatabasePageResponse`. */
     pageText?: "include" | "omit";
+    onScreen?: boolean;
   } = {},
 ): Promise<ContentDatabaseResponse> {
   const db = getDb();
@@ -1531,7 +1536,7 @@ export async function getContentDatabaseResponse(
         ),
       ),
   ]);
-  const [page, contextPath, contracts] = await Promise.all([
+  const [page, contextPath, contracts, contextPathLeftOut] = await Promise.all([
     getContentDatabasePageResponse(database.id, {
       ...options,
       database,
@@ -1567,10 +1572,13 @@ export async function getContentDatabaseResponse(
           ),
         }))
       : undefined,
+    options.onScreen
+      ? pagesAboveLeftOut()
+      : pagesAboveLeftOutFor(database.documentId),
   ]);
   return {
     database: serializeDatabase(database, databaseDocument?.description ?? ""),
-    contextPath,
+    contextPath: contextPathLeftOut ? [] : contextPath,
     properties: page.properties,
     items: page.items,
     source: page.source,
