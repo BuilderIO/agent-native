@@ -11953,6 +11953,46 @@ describe("AgentKitAssistantChat host behavior", () => {
     });
   });
 
+  it("labels the setup card unavailable when the composer already reported setup required", async () => {
+    chatMocks.readiness = { canChat: false, missing: false, state: "unknown" };
+    const props = baseProps({});
+    await mount(props);
+    await act(async () =>
+      chatMocks.composerProps.onModelConnectionRequiredChange(true),
+    );
+    await flush();
+    expect(chatMocks.setupCardProps).toMatchObject({ attached: true });
+    expect(chatMocks.setupCardProps.statusUnavailable).toBeUndefined();
+
+    // No hint: the card is on screen only because the composer asked for it.
+    chatMocks.providerGateProps = null;
+    chatMocks.readiness = {
+      canChat: false,
+      missing: false,
+      setupHint: false,
+      state: "unavailable",
+    };
+    await act(async () => root.render(<AgentKitAssistantChat {...props} />));
+    await flush();
+
+    expect(chatMocks.setupCardProps).toMatchObject({
+      attached: true,
+      statusUnavailable: true,
+      onRetry: expect.any(Function),
+    });
+    expect(chatMocks.providerGateProps).toBeNull();
+
+    chatMocks.readiness = {
+      canChat: false,
+      missing: true,
+      setupHint: true,
+      state: "missing",
+    };
+    await act(async () => root.render(<AgentKitAssistantChat {...props} />));
+    await flush();
+    expect(chatMocks.setupCardProps.statusUnavailable).toBeUndefined();
+  });
+
   it("still shows the provider unavailable gate when the hint has no card to carry it", async () => {
     chatMocks.readiness = {
       canChat: false,

@@ -1487,6 +1487,8 @@ interface AgentKitSurfaceContextValue {
   setupMissing: boolean;
   /** Status unreadable after a confirmed "missing": the card stays, labelled. */
   setupStatusHint: boolean;
+  /** The readiness check itself is unreadable, whatever else shows the card. */
+  readinessUnavailable: boolean;
   /** Only the server's readiness answer, never the model list's early guess. */
   setupConfirmedMissing: boolean;
   providerStatus: AgentEngineConfiguredState;
@@ -2168,6 +2170,9 @@ const AgentKitAssistantChatBody = forwardRef<
   // keep reporting the unreadable status, and the card says so.
   const setupStatusHint =
     providerChecksEnabled && !setupMissing && readiness.setupHint;
+  // The card reports the live status whichever signal put it on screen.
+  const readinessUnavailable =
+    providerChecksEnabled && effectiveReadiness === "unavailable";
   const setupCardVisibleRef = useRef(false);
   setupCardVisibleRef.current = composerShowsSetupCard({
     setupMissing,
@@ -5097,6 +5102,7 @@ const AgentKitAssistantChatBody = forwardRef<
     canChat,
     setupMissing,
     setupStatusHint,
+    readinessUnavailable,
     setupConfirmedMissing,
     providerStatus,
     modelListUnavailable,
@@ -5869,6 +5875,7 @@ function AgentKitComposerSurface({
   canChat,
   setupMissing,
   setupStatusHint,
+  readinessUnavailable,
   providerStatus,
   modelListUnavailable,
   retryProviderStatus,
@@ -5913,6 +5920,7 @@ function AgentKitComposerSurface({
   canChat: boolean;
   setupMissing: boolean;
   setupStatusHint: boolean;
+  readinessUnavailable: boolean;
   providerStatus: AgentEngineConfiguredState;
   modelListUnavailable: boolean;
   retryProviderStatus: () => void;
@@ -6324,7 +6332,7 @@ function AgentKitComposerSurface({
                   new Event("agent-engine:configured-changed"),
                 )
               }
-              {...(setupStatusHint
+              {...(readinessUnavailable
                 ? { statusUnavailable: true, onRetry: retryProviderStatus }
                 : {})}
             />
