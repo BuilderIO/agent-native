@@ -290,6 +290,7 @@ import {
   buildSystemManifestSections,
   readContextXraySystemSections,
 } from "./context-xray/manifest.js";
+import { loadLeaveOutForRun } from "./context-xray/run-leave-out.js";
 import { AGENT_INTERNAL_CONTINUE_PROMPT } from "./continuation-prompt.js";
 import {
   AGENT_CHAT_BROWSER_SESSION_ID_FIELD,
@@ -16908,6 +16909,10 @@ export function createProductionAgentHandler(
       if (ownerEmail && !promptRunContext.owner) {
         promptRunContext.owner = ownerEmail;
       }
+      promptRunContext.contextLeaveOut = await loadLeaveOutForRun(
+        ownerEmail,
+        threadId,
+      );
     }
 
     const isChainedBackgroundContinuation =

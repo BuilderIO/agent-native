@@ -66,6 +66,7 @@ export interface Document {
   databaseMembership?: ContentDatabaseMembership;
   bodyHydration?: ContentDocumentBodyHydration;
   contextPath?: ContentContextPathEntry[];
+  parentNotShared?: boolean;
   createdAt: string;
   updatedAt: string;
   revision?: string;

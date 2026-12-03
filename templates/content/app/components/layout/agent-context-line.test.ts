@@ -3,7 +3,11 @@ import type { ContentContextPathEntry } from "@shared/api";
 import { describe, expect, it } from "vitest";
 
 import { SCREEN_DOCUMENT_PREVIEW_CHARS } from "../../../shared/screen-document-preview";
-import { buildAgentContextRows } from "./agent-context-line";
+import {
+  agentContextSendCount,
+  buildAgentContextRows,
+  summarizeAgentContextRows,
+} from "./agent-context-line";
 
 const t = (key: string, options?: Record<string, unknown>) =>
   options ? `${key} ${JSON.stringify(options)}` : key;
@@ -104,6 +108,8 @@ describe("buildAgentContextRows", () => {
       name: "2026 · Blog",
       meta: `agentContext.pagesAbove ${JSON.stringify({ count: 2 })}`,
       detail: `agentContext.pagesAboveDetail ${JSON.stringify({ count: 2 })}`,
+      leaveOutItem: "pages-above",
+      leftOut: false,
     });
   });
 
@@ -203,5 +209,122 @@ describe("buildAgentContextRows", () => {
       key: "workspace",
       name: "agentContext.workspace",
     });
+  });
+
+  it("doesn’t count the memory rules as your instructions", () => {
+    const preview = {
+      sections: [
+        section("personal", {
+          scope: "personal",
+          path: "memory/INSTRUCTIONS.md",
+        }),
+      ],
+    };
+    expect(
+      buildAgentContextRows(shortPage, preview, { t }).map((row) => row.key),
+    ).toEqual(["page"]);
+  });
+});
+
+describe("leaving things out of a chat", () => {
+  const preview = {
+    sections: [
+      section("organization", { scope: "organization", path: "AGENTS.md" }),
+      section("personal", { scope: "personal", path: "AGENTS.md" }),
+      section("memory", { scope: "personal", path: "memory/MEMORY.md" }),
+    ],
+  };
+  const page = {
+    ...shortPage,
+    contextPath: [
+      { id: "blog", kind: "page", title: "Blog", description: "" },
+    ] as ContentContextPathEntry[],
+  };
+
+  it("offers Leave out on the pages it’s in, your instructions and your memory only", () => {
+    const rows = buildAgentContextRows(page, preview, { t });
+    expect(rows.map((row) => [row.key, row.leaveOutItem])).toEqual([
+      ["page", undefined],
+      ["pages-above", "pages-above"],
+      ["workspace", undefined],
+      ["instructions", "personal-instructions"],
+      ["memory", "memory"],
+    ]);
+    expect(summarizeAgentContextRows(rows)).toEqual({
+      more: 4,
+      left: 0,
+      pagesNotRead: false,
+    });
+  });
+
+  it("strikes out what this chat left out and counts it apart", () => {
+    const rows = buildAgentContextRows(page, preview, {
+      t,
+      leftOut: new Set(["pages-above", "memory"]),
+    });
+    expect(
+      rows.map((row) => [row.key, row.leftOut ?? false, row.meta]),
+    ).toEqual([
+      ["page", false, "agentContext.pageAll"],
+      ["pages-above", true, "agentContext.leftOut"],
+      ["workspace", false, "agentContext.workspaceMeta"],
+      ["instructions", false, "agentContext.instructionsMeta"],
+      ["memory", true, "agentContext.leftOut"],
+    ]);
+    expect(summarizeAgentContextRows(rows)).toEqual({
+      more: 2,
+      left: 2,
+      pagesNotRead: false,
+    });
+  });
+
+  it("locks the pages it’s in when the page it’s in isn’t shared, without naming it", () => {
+    const rows = buildAgentContextRows(
+      { ...shortPage, contextPath: [], parentNotShared: true },
+      undefined,
+      { t, leftOut: new Set(["pages-above"]) },
+    );
+    expect(rows[1]).toEqual({
+      key: "pages-above",
+      name: "agentContext.pagesAboveLocked",
+      meta: "agentContext.pagesAboveLockedMeta",
+      detail: "agentContext.pagesAboveLockedDetail",
+      locked: true,
+    });
+    expect(summarizeAgentContextRows(rows)).toEqual({
+      more: 0,
+      left: 0,
+      pagesNotRead: true,
+    });
+  });
+
+  it("lists the pages it did read when it stopped higher up", () => {
+    const rows = buildAgentContextRows(
+      { ...page, parentNotShared: true },
+      undefined,
+      { t },
+    );
+    expect(rows[1]).toMatchObject({ key: "pages-above", name: "Blog" });
+    expect(rows[1]).not.toHaveProperty("locked");
+  });
+});
+
+describe("agentContextSendCount", () => {
+  const idle = { runs: { "run-1": {} } };
+
+  it("grows when a send starts a run", () => {
+    expect(agentContextSendCount(undefined)).toBe(0);
+    expect(agentContextSendCount(idle)).toBe(1);
+    expect(agentContextSendCount({ runs: { ...idle.runs, "run-2": {} } })).toBe(
+      2,
+    );
+  });
+
+  it("waits for a queued message to start its run", () => {
+    const queued = { ...idle, queuedMessages: [{ id: "message-3" }] };
+    expect(agentContextSendCount(queued)).toBe(agentContextSendCount(idle));
+    expect(agentContextSendCount({ runs: { ...idle.runs, "run-3": {} } })).toBe(
+      2,
+    );
   });
 });
