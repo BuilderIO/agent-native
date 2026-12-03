@@ -48,7 +48,26 @@ function comment(overrides: Partial<Comment> = {}): Comment {
   };
 }
 
-/** A fresh query client, as a page load makes. */
+type Variables = Record<string, unknown>;
+
+interface CommentsQueryOptions {
+  select: (data: unknown) => Array<{ comments: Comment[] }>;
+}
+
+interface CreateCommentOptions {
+  onMutate: (variables: Variables) => Promise<{ operationId: string }>;
+  onSuccess: (
+    result: { id: string; threadId: string },
+    variables: Variables,
+    context: unknown,
+  ) => void;
+  onError: (error: Error, variables: Variables, context: unknown) => void;
+  reconcileAmbiguous: (
+    documentId: string,
+    operationId: string,
+  ) => Promise<"confirmed" | "unresolved">;
+}
+
 function queryClient(initial = [comment()]) {
   let data: { comments: Comment[] } = { comments: initial };
   const client = {
@@ -80,23 +99,25 @@ function shown(
   email?: string | null,
 ): Comment[] {
   // eslint-disable-next-line react-hooks/rules-of-hooks -- Hook dependencies are mocked to expose query options without mounting React.
-  const commentsQuery = useComments("doc-1", email) as any;
+  const commentsQuery = useComments(
+    "doc-1",
+    email,
+  ) as unknown as CommentsQueryOptions;
   return commentsQuery
     .select(client.read())
-    .flatMap((thread: { comments: Comment[] }) => thread.comments);
+    .flatMap((thread) => thread.comments);
 }
 
 function create() {
   // eslint-disable-next-line react-hooks/rules-of-hooks -- Hook dependencies are mocked to expose mutation options without mounting React.
-  return useCreateComment(alice) as any;
+  return useCreateComment(alice) as unknown as CreateCommentOptions;
 }
 
 const timeout = () =>
   Object.assign(new Error("Timed out"), { timedOut: true as const });
 
-/** Sends a new comment whose save goes unanswered, then reloads the page. */
 async function unconfirmedThenReload(
-  variables: Record<string, unknown> = {
+  variables: Variables = {
     documentId: "doc-1",
     content: "Keep me",
     quotedText: "Quote",
@@ -107,8 +128,7 @@ async function unconfirmedThenReload(
   const mutation = create();
   const context = await mutation.onMutate(variables);
   mutation.onError(timeout(), variables, context);
-  const operationId: string = context.operationId;
-  return { operationId, client: queryClient() };
+  return { operationId: context.operationId, client: queryClient() };
 }
 
 beforeEach(() => {
@@ -151,7 +171,7 @@ describe("a new comment whose save went unanswered", () => {
       ({ content }) => content === "Keep me",
     );
     expect(saved).toHaveLength(1);
-    expect(saved[0].mutation).toBeUndefined();
+    expect(saved[0]?.mutation).toBeUndefined();
   });
 
   it("stays through another reload while the check can't find it, and goes once its retry saves", async () => {

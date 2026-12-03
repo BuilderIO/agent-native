@@ -258,14 +258,8 @@ function documentOperations(
   return operations;
 }
 
-/**
- * A new comment whose save went unanswered, kept in this browser so that a
- * reload still shows it, with its check, until the check or a retry settles
- * it. A reply isn't kept here: its draft comes back holding the same key.
- */
 interface StoredUnconfirmedComment {
   operationId: string;
-  /** Who sent it, lowercased: only they get it back. */
   email: string;
   comment: Comment;
 }
@@ -280,15 +274,6 @@ const MAX_UNCONFIRMED_COMMENTS = 20;
 
 export function unconfirmedCommentsStorageKey(documentId: string) {
   return `content-unconfirmed-comments:${JSON.stringify({ version: UNCONFIRMED_COMMENTS_VERSION, documentId })}`;
-}
-
-function browserStorage(): Storage | null {
-  if (typeof window === "undefined") return null;
-  try {
-    return window.localStorage;
-  } catch {
-    return null;
-  }
 }
 
 function isStoredUnconfirmedComment(
@@ -315,45 +300,46 @@ function isStoredUnconfirmedComment(
 function readUnconfirmedComments(
   documentId: string,
 ): StoredUnconfirmedComment[] {
-  const storage = browserStorage();
-  if (!storage) return [];
+  if (typeof window === "undefined") return [];
+  let parsed: Partial<StoredUnconfirmedComments> | null;
   try {
-    const raw = storage.getItem(unconfirmedCommentsStorageKey(documentId));
-    if (raw === null) return [];
-    const parsed = JSON.parse(raw) as Partial<StoredUnconfirmedComments>;
-    if (
-      parsed.version !== UNCONFIRMED_COMMENTS_VERSION ||
-      !Array.isArray(parsed.comments)
-    ) {
-      return [];
-    }
-    return parsed.comments.filter((entry) =>
-      isStoredUnconfirmedComment(entry, documentId),
+    const raw = window.localStorage.getItem(
+      unconfirmedCommentsStorageKey(documentId),
     );
+    parsed =
+      raw === null
+        ? null
+        : (JSON.parse(raw) as Partial<StoredUnconfirmedComments>);
   } catch {
+    // coercion-ok: blocked or unreadable storage has no unconfirmed comment to bring back
     return [];
   }
+  if (
+    parsed?.version !== UNCONFIRMED_COMMENTS_VERSION ||
+    !Array.isArray(parsed.comments)
+  ) {
+    return [];
+  }
+  return parsed.comments.filter((entry) =>
+    isStoredUnconfirmedComment(entry, documentId),
+  );
 }
 
 function writeUnconfirmedComments(
   documentId: string,
   comments: StoredUnconfirmedComment[],
 ) {
-  const storage = browserStorage();
-  if (!storage) return;
+  if (typeof window === "undefined") return;
   const key = unconfirmedCommentsStorageKey(documentId);
+  const record: StoredUnconfirmedComments = {
+    version: UNCONFIRMED_COMMENTS_VERSION,
+    comments: comments.slice(-MAX_UNCONFIRMED_COMMENTS),
+  };
   try {
-    if (comments.length === 0) {
-      storage.removeItem(key);
-      return;
-    }
-    const record: StoredUnconfirmedComments = {
-      version: UNCONFIRMED_COMMENTS_VERSION,
-      comments: comments.slice(-MAX_UNCONFIRMED_COMMENTS),
-    };
-    storage.setItem(key, JSON.stringify(record));
+    if (comments.length === 0) window.localStorage.removeItem(key);
+    else window.localStorage.setItem(key, JSON.stringify(record));
   } catch {
-    // Storage that is full or blocked keeps the comment for this visit only.
+    // coercion-ok: full or blocked storage keeps the unconfirmed card for this visit only
   }
 }
 
@@ -383,11 +369,6 @@ function forgetUnconfirmedComment(documentId: string, operationId: string) {
 
 const recoveredByClient = new WeakMap<object, Set<string>>();
 
-/**
- * Puts back the new comments this person sent from this browser whose save
- * was still unanswered when the page last closed, each waiting on its check
- * as it was. Runs once per document and person for a query client.
- */
 function recoverUnconfirmedComments(
   queryClient: ReturnType<typeof useQueryClient>,
   documentId: string,
@@ -794,11 +775,6 @@ function groupCommentThreads(data: unknown): CommentThread[] {
   return Array.from(threadMap.values());
 }
 
-/**
- * The page's comment threads. With the reader's email, a new comment they sent
- * from this browser whose save was unanswered when the page last closed comes
- * back too, waiting on its check.
- */
 export function useComments(
   documentId: string | null,
   currentUserEmail?: string | null,
