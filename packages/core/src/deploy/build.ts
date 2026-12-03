@@ -3682,8 +3682,11 @@ export function copyInstalledExternalSsrPackages(
       continue;
     }
     const packageDir =
-      undiciOnly && packageName === "undici" && coreUndiciDir
-        ? coreUndiciDir
+      undiciOnly && packageName === "undici"
+        ? (nodeModulesRoots
+            .map((root) => path.join(root, "undici"))
+            .find((dir) => readPackageManifest(dir)?.name === "undici") ??
+          coreUndiciDir)
         : findInstalledPackageRoot(packageName, nodeModulesRoots);
     if (!packageDir) {
       if (packageName === "undici") {
