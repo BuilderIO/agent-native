@@ -15,7 +15,7 @@ import {
 } from "./inline-attachment-limits.js";
 import { findFileUploadProviderOwningUrl } from "./registry.js";
 
-type OwnedUrlReadFailureCode =
+export type OwnedUrlReadFailureCode =
   | "invalid-url"
   | "ownership-check-failed"
   | "unowned-url"

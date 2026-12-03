@@ -18,7 +18,7 @@ export const DatabaseTableColumnOrder = createContext<readonly string[]>([]);
 export type DatabaseTableLayoutValue = {
   frozenThroughColumnId: string | null | undefined;
   viewportWidth: number | undefined;
-  gutterWidth?: number;
+  gutterWidth?: number | undefined;
 };
 
 export const DatabaseTableLayout = createContext<DatabaseTableLayoutValue>({

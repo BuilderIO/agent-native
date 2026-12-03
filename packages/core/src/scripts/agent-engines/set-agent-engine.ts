@@ -8,7 +8,11 @@ import {
   normalizeAgentAppModelDefaultAppId,
   readAgentAppModelDefaultSettings,
 } from "../../agent/app-model-defaults.js";
-import { ensureBuilderModelKnown } from "../../agent/builder-gateway-models.js";
+import {
+  assertBuilderModelsSelectable,
+  BuilderModelNotSelectableError,
+  ensureBuilderModelKnown,
+} from "../../agent/builder-gateway-models.js";
 import { CHATGPT_SUBSCRIPTION_ENGINE_NAME } from "../../agent/chatgpt-subscription-contract.js";
 import {
   recordDefaultAgentEngineRefusal,
@@ -304,6 +308,17 @@ export async function selectDefaultAgentEngine(
     acceptsCustomModels,
     preserveCustomModels,
   });
+  if (engineName === "builder") {
+    try {
+      await assertBuilderModelsSelectable([resolvedModel]);
+    } catch (error) {
+      if (!(error instanceof BuilderModelNotSelectableError)) throw error;
+      return {
+        status: error.statusCode === 503 ? "unavailable" : "invalid",
+        message: error.message,
+      };
+    }
+  }
 
   const config = getAppConfig();
   const appIdInput =

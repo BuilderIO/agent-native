@@ -1223,6 +1223,12 @@
       "checksum": null
     }
   ],
+  "staged_uploads": [
+    {
+      "name": "baseline",
+      "checksum": null
+    }
+  ],
   "sync_events": [
     {
       "name": "baseline",

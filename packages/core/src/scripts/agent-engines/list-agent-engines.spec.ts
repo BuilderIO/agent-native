@@ -125,6 +125,15 @@ describe("list-agent-engines", () => {
     expect(result.engines.length).toBeGreaterThan(0);
   });
 
+  it("tells the client Builder keeps model ids it doesn't list", async () => {
+    const { run } = await import("./list-agent-engines.js");
+    const result = JSON.parse(await run());
+    const byName = (name: string) =>
+      result.engines.find((engine: { name: string }) => engine.name === name);
+    expect(byName("builder")).toMatchObject({ keepsUnlistedModels: true });
+    expect(byName("anthropic")).not.toHaveProperty("keepsUnlistedModels");
+  });
+
   it("prefetches installed provider keys in one catalog batch", async () => {
     const { registerAgentEngine } = await import("../../agent/engine/index.js");
     const { runWithRequestContext } =

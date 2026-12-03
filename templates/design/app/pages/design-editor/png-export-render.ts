@@ -1,3 +1,4 @@
+import type { CollectedRuntimeSnapshot } from "@/components/design/bridge/runtime-snapshot-resources";
 import type { ElementInfo } from "@/components/design/types";
 import { isDesignHotkeyEditableTarget } from "@/hooks/useDesignHotkeys";
 
@@ -677,25 +678,24 @@ export async function renderExportDocumentCanvas({
     doc.defaultView as
       | (Window & {
           __anEditorChromeBridgeInstance?: {
-            inlineExportResources?: (html: string) => Promise<{
-              html: string;
-              complete: boolean;
-              errorCode?: "export_too_large" | "export_resources_unavailable";
-            }>;
+            collectExportResources?: (
+              html: string,
+            ) => Promise<CollectedRuntimeSnapshot>;
           };
         })
       | null
   )?.__anEditorChromeBridgeInstance;
-  const inlinedSnapshot =
-    await exportBridge?.inlineExportResources?.(serializedHtml);
-  if (inlinedSnapshot && !inlinedSnapshot.complete) {
+  const collectedSnapshot =
+    await exportBridge?.collectExportResources?.(serializedHtml);
+  if (collectedSnapshot && !collectedSnapshot.complete) {
     throw new NativeExportRenderError(
       "The export snapshot is too large or has unavailable resources.",
-      inlinedSnapshot.errorCode ?? "export_resources_unavailable",
+      collectedSnapshot.errorCode ?? "export_resources_unavailable",
     );
   }
   const png = await renderNativeExportPng({
-    html: inlinedSnapshot?.html ?? serializedHtml,
+    html: collectedSnapshot?.html ?? serializedHtml,
+    resources: collectedSnapshot?.resources,
     width: Math.max(1, iframe.clientWidth),
     height: Math.max(1, iframe.clientHeight),
     scale: effectiveScale,

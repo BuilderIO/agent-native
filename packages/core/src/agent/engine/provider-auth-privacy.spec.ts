@@ -106,6 +106,11 @@ vi.mock("../../usage/builder-credit-notice.js", () => ({
 // Only the Builder credential resolver/clear/base-url/is-configured seams are
 // replaced. `recordBuilderGatewayAuthFailure` is delegated straight to the real
 // provider sink with fixed synthetic values, so no credential resolver IO runs.
+vi.mock("../builder-gateway-models.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../builder-gateway-models.js")>()),
+  getBuilderGatewayBaseUrl: () => builderCredState.baseUrl(),
+}));
+
 vi.mock("../../server/credential-provider.js", async (importOriginal) => {
   const original =
     (await importOriginal()) as typeof import("../../server/credential-provider.js");
@@ -117,7 +122,6 @@ vi.mock("../../server/credential-provider.js", async (importOriginal) => {
     clearBuilderGatewayAuthFailure: (...args: unknown[]) =>
       builderCredState.clearCalls(...args),
     isBuilderGatewayDeployConfigured: () => builderCredState.isConfigured(),
-    getBuilderGatewayBaseUrl: () => builderCredState.baseUrl(),
     recordBuilderGatewayAuthFailure: async (details?: {
       status?: number;
       code?: string;

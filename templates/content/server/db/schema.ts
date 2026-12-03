@@ -1407,6 +1407,62 @@ export const contentColumnFillCells = table(
   ],
 );
 
+export const contentRules = table(
+  "content_rules",
+  {
+    id: text("id").primaryKey(),
+    ownerEmail: text("owner_email").notNull(),
+    orgId: text("org_id"),
+    databaseId: text("database_id").notNull(),
+    databaseDocumentId: text("database_document_id").notNull(),
+    enabled: boolean("enabled").notNull().default(true),
+    version: integer("version").notNull().default(1),
+    triggerJson: text("trigger_json").notNull(),
+    conditionJson: text("condition_json"),
+    actionJson: text("action_json").notNull(),
+    pausedReason: text("paused_reason"),
+    createdBy: text("created_by").notNull(),
+    createdAt: text("created_at").notNull().default(now()),
+    updatedAt: text("updated_at").notNull().default(now()),
+  },
+  (rule) => [
+    index("content_rules_database_idx").on(rule.databaseId, rule.createdAt),
+  ],
+);
+
+export const contentRuleRuns = table(
+  "content_rule_runs",
+  {
+    id: text("id").primaryKey(),
+    ruleId: text("rule_id").notNull(),
+    ruleVersion: integer("rule_version").notNull(),
+    databaseId: text("database_id").notNull(),
+    documentId: text("document_id").notNull(),
+    eventType: text("event_type").notNull(),
+    actorEmail: text("actor_email"),
+    actorKind: text("actor_kind").notNull(),
+    timezone: text("timezone"),
+    status: text("status").notNull().default("pending"),
+    reason: text("reason"),
+    lastError: text("last_error"),
+    repeat: boolean("repeat").notNull().default(false),
+    attempts: integer("attempts").notNull().default(0),
+    nextAttemptAt: text("next_attempt_at").notNull(),
+    // guard:allow-plaintext-secret-column — the claim a worker holds on one rule run, random per claim and cleared when the run settles; it grants no access
+    leaseToken: text("lease_token"),
+    leaseExpiresAt: text("lease_expires_at"),
+    createdAt: text("created_at").notNull().default(now()),
+    updatedAt: text("updated_at").notNull().default(now()),
+    settledAt: text("settled_at"),
+  },
+  (run) => [
+    index("content_rule_runs_due_idx").on(run.status, run.nextAttemptAt),
+    index("content_rule_runs_rule_idx").on(run.ruleId, run.createdAt),
+    index("content_rule_runs_database_idx").on(run.databaseId, run.createdAt),
+    index("content_rule_runs_settled_idx").on(run.status, run.updatedAt),
+  ],
+);
+
 export const contentPageChecks = table(
   "content_page_checks",
   {
