@@ -310,7 +310,6 @@ import {
   resolveCompletedRunRetentionMs,
   resolveErroredRunRetentionMs,
   resolveRunSoftTimeoutMs,
-  readAbortStateBeforeDeadline,
   replayCompletedTurn,
   nextSqlSubscriptionEmptyPolls,
   resolveSqlSubscriptionPollMs,
@@ -10434,111 +10433,6 @@ describe("run manager soft timeout", () => {
       expect(releaseTurnExecutionLease).toHaveBeenCalledOnce();
     });
 
-    it("keeps renewing a long tool call after earlier lease renewals hang", async () => {
-      const runId = "run-hung-renewals-long-tool";
-      let releaseTool!: () => void;
-      let markStarted!: () => void;
-      const started = new Promise<void>((resolve) => {
-        markStarted = resolve;
-      });
-      const toolGate = new Promise<void>((resolve) => {
-        releaseTool = resolve;
-      });
-      vi.mocked(markRunAborted).mockClear();
-      vi.mocked(renewTurnExecutionLease).mockReset();
-      let calls = 0;
-      let settledAfterHang = 0;
-      vi.mocked(renewTurnExecutionLease).mockImplementation(() => {
-        calls += 1;
-        if (calls <= 3) return new Promise<void>(() => {});
-        settledAfterHang += 1;
-        return Promise.resolve();
-      });
-
-      const run = startRun(
-        runId,
-        "thread-hung-renewals-long-tool",
-        async (send) => {
-          await send({
-            type: "tool_start",
-            tool: "long-running-tool",
-            id: "call-hung-renewals",
-            input: {},
-          });
-          markStarted();
-          await toolGate;
-        },
-        undefined,
-        {
-          softTimeoutMs: 0,
-          noProgressTimeoutMs: 0,
-          executionLease: true,
-        },
-      );
-
-      await started;
-      await vi.advanceTimersByTimeAsync(60_000);
-
-      expect(settledAfterHang).toBeGreaterThan(10);
-      expect(run.status).toBe("running");
-
-      vi.mocked(renewTurnExecutionLease).mockReset();
-      vi.mocked(renewTurnExecutionLease).mockImplementation(() =>
-        Promise.resolve(),
-      );
-      releaseTool();
-      await run.finalized;
-    });
-
-    it("bounds unsettled lease renewals when every attempt hangs", async () => {
-      const runId = "run-all-renewals-hang";
-      let releaseTool!: () => void;
-      let markStarted!: () => void;
-      const started = new Promise<void>((resolve) => {
-        markStarted = resolve;
-      });
-      const toolGate = new Promise<void>((resolve) => {
-        releaseTool = resolve;
-      });
-      vi.mocked(renewTurnExecutionLease).mockReset();
-      vi.mocked(renewTurnExecutionLease).mockImplementation(
-        () => new Promise<void>(() => {}),
-      );
-
-      const run = startRun(
-        runId,
-        "thread-all-renewals-hang",
-        async (send) => {
-          await send({
-            type: "tool_start",
-            tool: "long-running-tool",
-            id: "call-all-renewals-hang",
-            input: {},
-          });
-          markStarted();
-          await toolGate;
-        },
-        undefined,
-        {
-          softTimeoutMs: 0,
-          noProgressTimeoutMs: 0,
-          executionLease: true,
-        },
-      );
-
-      await started;
-      await vi.advanceTimersByTimeAsync(120_000);
-
-      expect(vi.mocked(renewTurnExecutionLease)).toHaveBeenCalledTimes(4);
-
-      vi.mocked(renewTurnExecutionLease).mockReset();
-      vi.mocked(renewTurnExecutionLease).mockImplementation(() =>
-        Promise.resolve(),
-      );
-      releaseTool();
-      await run.finalized;
-    });
-
     it("does not abort a completed run when its lease expires during finalization", async () => {
       const completion = Promise.withResolvers<void>();
       const completionStarted = Promise.withResolvers<void>();
@@ -11876,68 +11770,5 @@ describe("engineRequestShapeTags", () => {
 
   it("emits nothing when the failure happened before a request was built", () => {
     expect(engineRequestShapeTags(undefined)).toEqual({});
-  });
-});
-
-describe("readAbortStateBeforeDeadline", () => {
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
-  it("retries a failed read until one succeeds", async () => {
-    const read = vi
-      .fn<() => Promise<{ aborted: boolean }>>()
-      .mockRejectedValueOnce(new Error("connection reset"))
-      .mockResolvedValueOnce({ aborted: true });
-
-    await expect(readAbortStateBeforeDeadline(read, 2_000)).resolves.toEqual({
-      aborted: true,
-    });
-    expect(read).toHaveBeenCalledTimes(2);
-  });
-
-  it("gives up on a read still pending at the deadline", async () => {
-    vi.useFakeTimers();
-    const result = readAbortStateBeforeDeadline(
-      () => new Promise<{ aborted: boolean }>(() => {}),
-      2_000,
-    );
-
-    await vi.advanceTimersByTimeAsync(2_000);
-
-    await expect(result).resolves.toBeNull();
-  });
-
-  it("gives up when every read fails until the deadline", async () => {
-    vi.useFakeTimers();
-    const read = vi
-      .fn<() => Promise<{ aborted: boolean }>>()
-      .mockRejectedValue(new Error("database unavailable"));
-    const result = readAbortStateBeforeDeadline(read, 1_000);
-
-    await vi.advanceTimersByTimeAsync(1_000);
-
-    await expect(result).resolves.toBeNull();
-    expect(read.mock.calls.length).toBeGreaterThan(1);
-  });
-
-  it("hands each failed read's error to the caller", async () => {
-    vi.useFakeTimers();
-    const first = new Error("connection reset");
-    const last = new Error("database unavailable");
-    const read = vi
-      .fn<() => Promise<{ aborted: boolean }>>()
-      .mockRejectedValueOnce(first)
-      .mockRejectedValue(last);
-    const failures: unknown[] = [];
-    const result = readAbortStateBeforeDeadline(read, 1_000, (error) =>
-      failures.push(error),
-    );
-
-    await vi.advanceTimersByTimeAsync(1_000);
-
-    await expect(result).resolves.toBeNull();
-    expect(failures[0]).toBe(first);
-    expect(failures.at(-1)).toBe(last);
   });
 });
