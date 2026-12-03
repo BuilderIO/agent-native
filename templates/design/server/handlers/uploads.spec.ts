@@ -49,6 +49,14 @@ describe("extractUploadText", () => {
     expect(await extractUploadText(".txt", bytes("  \n"))).toEqual({});
   });
 
+  it("distinguishes unsupported office documents from empty text files", async () => {
+    expect(
+      await extractUploadText(".docx", Uint8Array.from([0x50, 0x4b])),
+    ).toEqual({
+      textUnsupported: true,
+    });
+  });
+
   it("leaves images without extraction", async () => {
     expect(
       await extractUploadText(".png", Uint8Array.from([0x89, 0x50])),

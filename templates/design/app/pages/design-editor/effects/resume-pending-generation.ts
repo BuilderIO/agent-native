@@ -142,21 +142,23 @@ export function runResumePendingGeneration({
     const shouldSkipQuestions = explicitSkip;
     let generationDirectives: string[];
     try {
-      generationDirectives = pending.templateId
-        ? designTemplateRefinementDirectives(
-            id,
-            pending.templateId,
-            images.length,
-          )
-        : shouldExploreVariants
-          ? designVariantGenerationDirectives(id, directivePrompt)
-          : shouldSkipQuestions
-            ? designGenerationDirectives(id, images.length, directivePrompt)
-            : designIntakeQuestionDirectives(
-                id,
-                images.length,
-                directivePrompt,
-              );
+      generationDirectives = attachmentOnly
+        ? []
+        : pending.templateId
+          ? designTemplateRefinementDirectives(
+              id,
+              pending.templateId,
+              images.length,
+            )
+          : shouldExploreVariants
+            ? designVariantGenerationDirectives(id, directivePrompt)
+            : shouldSkipQuestions
+              ? designGenerationDirectives(id, images.length, directivePrompt)
+              : designIntakeQuestionDirectives(
+                  id,
+                  images.length,
+                  directivePrompt,
+                );
     } catch (error) {
       if (!(error instanceof InvalidCanvasDimensionsError)) throw error;
       clearPendingGeneration(id);

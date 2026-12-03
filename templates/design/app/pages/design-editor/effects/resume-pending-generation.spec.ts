@@ -252,11 +252,8 @@ describe("runResumePendingGeneration", () => {
       expect(context).toContain(fileContext);
       expect(context).not.toContain("User request:");
       expect(context).toContain(ATTACHMENT_ONLY_DIRECTIVE);
-      expect(designGenerationDirectives).toHaveBeenCalledWith(
-        "design-1",
-        0,
-        "",
-      );
+      expect(context).not.toContain("Use the `generate-design");
+      expect(designGenerationDirectives).not.toHaveBeenCalled();
     });
 
     it("skips intake questions so a task file is not answered with a questionnaire", async () => {

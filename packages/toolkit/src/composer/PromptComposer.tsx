@@ -253,6 +253,8 @@ export interface PromptComposerProps {
   attachmentAdapter?: AttachmentAdapter;
   /** Let hosts extract ordinary uploaded text without also inlining it. */
   inlineTextAttachments?: boolean;
+  /** Keep synthetic pasted-text chips as files for hosts that extract uploads. */
+  pastedTextAsAttachment?: boolean;
   /**
    * Controls the shared "+" affordance. Defaults to upload-only for standalone
    * prompt forms; chat surfaces can opt into the full sidebar menu.
@@ -519,6 +521,7 @@ export async function buildPromptComposerSubmission(options: {
   text: string;
   attachments?: ReadonlyArray<unknown>;
   inlineTextAttachments?: boolean;
+  pastedTextAsAttachment?: boolean;
 }): Promise<{ text: string; files: File[] }> {
   const files: File[] = [];
   const pastedTextBlocks: string[] = [];
@@ -529,9 +532,10 @@ export async function buildPromptComposerSubmission(options: {
     if ("file" in a && a.file instanceof File) {
       const file = a.file;
       if (isPastedTextAttachmentName(file.name)) {
-        // A host that extracts uploaded text itself must see pasted text as the
-        // attachment it is, never as part of what the user typed.
-        if (options.inlineTextAttachments === false) {
+        if (
+          options.pastedTextAsAttachment &&
+          options.inlineTextAttachments === false
+        ) {
           files.push(file);
           continue;
         }
@@ -882,6 +886,7 @@ function PromptComposerInner({
   onAttachmentRequest,
   contextButtonTooltipDisabled = false,
   inlineTextAttachments = true,
+  pastedTextAsAttachment = false,
   plusMenuMode,
   terminalModeControl,
   extensionTools = false,
@@ -1208,15 +1213,13 @@ function PromptComposerInner({
     ) => {
       // PromptComposer hosts (NewWorkspaceAppFlow, create-extension, create-deck,
       // …) submit a single string prompt — they don't run the assistant-ui
-      // attachment send pipeline. TiptapComposer auto-converts large pastes
-      // into a "Pasted text" chip, which would otherwise disappear into an
-      // unprocessed File. Inline the chip body back into the prompt text so
-      // newlines and full content survive the round-trip. Hosts that pass
-      // `inlineTextAttachments={false}` upload files themselves and keep it a file.
+      // attachment send pipeline. Inline pasted text by default so its body
+      // survives the round-trip; hosts can opt into uploading it as a file.
       const { text: finalText, files } = await buildPromptComposerSubmission({
         text,
         attachments,
         inlineTextAttachments,
+        pastedTextAsAttachment,
       });
       await onSubmit(finalText, files, references, {
         references,
@@ -1247,6 +1250,7 @@ function PromptComposerInner({
       composerModel,
       onSubmit,
       inlineTextAttachments,
+      pastedTextAsAttachment,
     ],
   );
 

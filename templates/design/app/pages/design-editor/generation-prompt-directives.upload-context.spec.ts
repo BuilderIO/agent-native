@@ -37,6 +37,16 @@ describe("formatUploadedFileContext", () => {
     );
   });
 
+  it("reports an unsupported format without calling it empty", () => {
+    const context = formatUploadedFileContext([
+      file({ textUnsupported: true }),
+    ]);
+
+    expect(context).toContain("this file format was not extracted");
+    expect(context).toContain("rather than guessing");
+    expect(context).not.toContain("Extracted text: none");
+  });
+
   it("reports a file whose text could not be read as unavailable", () => {
     const context = formatUploadedFileContext([file({ textUnreadable: true })]);
 

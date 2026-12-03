@@ -68,6 +68,7 @@ export interface UploadedFile {
   textContent?: string;
   textTruncated?: boolean;
   textUnreadable?: boolean;
+  textUnsupported?: boolean;
   dataUrl?: string;
 }
 
@@ -636,6 +637,7 @@ export default function PromptPopover({
       attachmentsEnabled
       attachmentAdapter={attachmentAdapter}
       inlineTextAttachments={false}
+      pastedTextAsAttachment
       maxDocumentAttachmentBytes={MAX_UPLOAD_BYTES}
       disabled={
         disabled ||

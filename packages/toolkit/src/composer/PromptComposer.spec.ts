@@ -108,6 +108,7 @@ describe("buildPromptComposerSubmission", () => {
       const result = await buildPromptComposerSubmission({
         text: "",
         inlineTextAttachments: false,
+        pastedTextAsAttachment: true,
         attachments: attachmentOf(file),
       });
       expect(result).toEqual({ text: "", files: [file] });
@@ -120,10 +121,20 @@ describe("buildPromptComposerSubmission", () => {
       const result = await buildPromptComposerSubmission({
         text: "Review",
         inlineTextAttachments: false,
+        pastedTextAsAttachment: true,
         attachments: attachmentOf(file),
       });
       expect(result).toEqual({ text: "Review", files: [file] });
       expect(result.text).not.toContain("Pasted notes");
+    });
+
+    it("still inlines by default when uploads are extracted separately", async () => {
+      const result = await buildPromptComposerSubmission({
+        text: "",
+        inlineTextAttachments: false,
+        attachments: attachmentOf(pastedFile()),
+      });
+      expect(result).toEqual({ text: "Pasted notes", files: [] });
     });
 
     it("still inlines into the prompt for hosts that submit a single string", async () => {

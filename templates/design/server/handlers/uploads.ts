@@ -123,8 +123,8 @@ function hasExpectedSignature(ext: string, data: Uint8Array): boolean {
 type ExtractedUploadText = {
   textContent?: string;
   textTruncated?: boolean;
-  /** The file has text this upload could not read; distinct from having none. */
   textUnreadable?: boolean;
+  textUnsupported?: boolean;
 };
 
 function truncateExtractedText(text: string): ExtractedUploadText {
@@ -165,7 +165,7 @@ export async function extractUploadText(
     }
   }
 
-  return {};
+  return ext === ".docx" || ext === ".pptx" ? { textUnsupported: true } : {};
 }
 
 type UploadedFileResult = {
@@ -177,6 +177,7 @@ type UploadedFileResult = {
   textContent?: string;
   textTruncated?: boolean;
   textUnreadable?: boolean;
+  textUnsupported?: boolean;
 };
 
 type InternalUploadedFileResult = UploadedFileResult & {

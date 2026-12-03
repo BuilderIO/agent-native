@@ -180,13 +180,15 @@ async function startRetryGeneration(
       : "(Retrying — the previous attempt did not complete.)";
   let generationDirectives: string[];
   try {
-    generationDirectives = promptState.templateId
-      ? designTemplateRefinementDirectives(
-          id,
-          promptState.templateId,
-          images.length,
-        )
-      : designGenerationDirectives(id, images.length, directivePrompt);
+    generationDirectives = attachmentOnly
+      ? []
+      : promptState.templateId
+        ? designTemplateRefinementDirectives(
+            id,
+            promptState.templateId,
+            images.length,
+          )
+        : designGenerationDirectives(id, images.length, directivePrompt);
   } catch (error) {
     if (!(error instanceof InvalidCanvasDimensionsError)) throw error;
     setGenerationIssue(invalidCanvasDimensionsMessage);
